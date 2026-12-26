@@ -2,8 +2,9 @@
 // tanks and aerials. Each draws at a wall at z = 0, facing +z, and looks different for every `seed`. `far` is the cheap one, for
 // 40 m and beyond: under 150 triangles, the same place, size and colours. Near ones stay under 1,500. The test holds both.
 import type { Green } from '../green/green';
+import { fewer } from './fewer';
 import type { Paint, Shape, V3 } from '../parts/shape';
-import { CARD, CLOTHS, DARK, INOX, PLANK, PLASTICS, RUB, STEEL, ZINC, between, can, cloth, dye, hung, p, painted, pick, plain, plastic, dyed, turned, wire, type Dice, type RGB } from '../things/make';
+import { CARD, CLOTHS, DARK, INOX, PLANK, PLASTICS, RUB, STEEL, ZINC, between, can, cloth, dye, hung, least, p, painted, pick, plain, plastic, dyed, turned, wire, type Dice, type RGB } from '../things/make';
 import { dice } from '../stand/street';
 
 export interface Hang { seed: number; far?: boolean; /** where a creeper's leaves go. Left out, it is flat ones in the shape itself, for walls seen from across a street */ leaves?: Green }
@@ -21,9 +22,38 @@ function sheet(s: Shape, wide: number, out: number, drop: number, paint: Paint, 
     s.quad(a, b, e, d, c, { top: 9, base: 9 }); s.quad([b[0], b[1] - .012, b[2]], [a[0], a[1] - .012, a[2]], [d[0], d[1] - .012, d[2]], [e[0], e[1] - .012, e[2]], dye(c, .5), { top: 9, base: 9 }); s.quad([a[0], a[1] - .035, a[2]], [b[0], b[1] - .035, b[2]], b, a, c);
   }
 }
+const SOIL = plain([.035, .024, .016], { wet: .35, grime: .3 }), GREENS = [[.022, .085, .022], [.06, .13, .03]] as const, YELLOW = [.2, .16, .035] as const;
+/** The near plant, from one bent leaf: broad leaves that stand and lean over, long blades, or strings that hang down over the pot's edge. Two greens and now and then a yellowed leaf. 115 triangles with its pot, on a phone 99 (it had 103) */
+function grows(s: Shape, own: Dice, at: V3, size: number, first: number, n: number): void {
+  const kind = Math.min(2, Math.floor(own() * 3)), tall = between(own, .85, 1.15), young = own() < .5 ? 0 : 1;
+  const [long, wide, up, drop] = ([[.95, .2, 1.25, .55], [1.45, .06, 1.7, .75], [1.15, .1, .5, 1.75]] as const)[kind]!;
+  for (let i = 0; i < n; i++) {
+    const a = first + i * 2.4 + between(own, -.3, .3), inner = 1 - i / n, l = size * long * tall * between(own, .7, 1.1), rise = up * (.7 + .6 * inner), out = 1 - .45 * inner, w = size * wide * between(own, .75, 1.15), c = Math.cos(a), q = Math.sin(a), g = own() < .07 ? YELLOW : GREENS[(i + young) % 3 ? 0 : 1]!, k = between(own, .75, 1.3), paint = plain([g[0] * k, g[1] * k, g[2] * k], { wet: .5 });
+    // (along the leaf: 0 in the soil, 1 at its tip; it rises, bends, and hangs by its own weight)
+    const mid = (v: number): V3 => { const o = size * .06 + l * v * out * .8; return [at[0] + c * o, at[1] + size * .52 + l * (rise * v - drop * v * v) * .8, at[2] + q * o]; }, p0 = mid(0), p1 = mid(.42), p2 = mid(.76), p3 = mid(1), slope = Math.hypot(p2[0] - p1[0], p2[2] - p1[2]) || 1e-3, steep = (p2[1] - p1[1]) / slope, m = Math.hypot(1, steep);
+    for (const side of [1, -1]) {
+      const nn: V3 = [-c * steep / m * side, side / m, -q * steep / m * side], pt = (o: V3, e: number, v: number): number => s.point([o[0] - q * e * w, o[1], o[2] + c * e * w], nn, e * w, v * l, paint), ids = [pt(p0, -.25, 0), pt(p0, .25, 0), pt(p1, -1, .42), pt(p1, 1, .42), pt(p2, -.8, .76), pt(p2, .8, .76), pt(p3, 0, 1)] as const;
+      const tri = (x: number, y: number, z: number): void => { if (side > 0) s.tri(ids[x]!, ids[y]!, ids[z]!); else s.tri(ids[x]!, ids[z]!, ids[y]!); }; tri(0, 3, 2); tri(2, 3, 5); tri(2, 5, 4); tri(4, 5, 6);
+    }
+  }
+}
 function pot(s: Shape, r: Dice, at: V3, size: number, far?: boolean): void {
-  if (!far) turned(s, at, [[size * .3, 0], [size * .42, size * .6], [size * .34, size * .6], [0, size * .5]], pick(r, [p('tile-brown', [1.3, .8, .6]), plastic(pick(r, PLASTICS)), painted([.4, .38, .3])]), 7);
+  const paint = far ? null : pick(r, [p('tile-brown', [1.3, .8, .6]), plastic(pick(r, PLASTICS)), painted([.4, .38, .3])]);
+  if (paint) turned(s, at, [[size * .3, 0], [size * .42, size * .6], [size * .34, size * .6], [0, size * .5]], paint, 7, { paints: [paint, paint, SOIL] });
+  // (the plain one still throws every die it threw: far and near hang the same things in the same places)
+  if (!far && !least(s)) { const bush = r() < .5, hue = r(); let first = 0; for (let i = 0; i < 17; i++) { const a = r(); if (!i) first = a * 6.283; r(); if (!bush) r(); r(); r(); } grows(s, dice(Math.floor(hue * 99991) + 17), at, size, first, fewer.phone ? 8 : 10); return; }
   const n = far ? 4 : 17, bush = r() < .5, hue = r() * .03; for (let i = 0; i < n; i++) { const a = i * 2.4 + r(), k = far ? .7 : (i + 1) / n, l = size * (bush ? between(r, .2, .7) : between(r, .5, 1.25)), h = size * (bush ? .3 + k * 1.25 : between(r, .6, 1.6)), w = size * (far ? .3 : bush ? .12 : .06), c = Math.cos(a), q = Math.sin(a), g = plain([.02 + hue + r() * .02, .07 + r() * .07, .02], { wet: .5 }), y = at[1] + size * (bush && !far ? .25 + k * .9 : .5), from = bush && !far ? .35 : 0, m: V3 = [at[0] + c * l * (.5 + from / 2), y + (bush ? size * .12 : h * .8), at[2] + q * l * (.5 + from / 2)], e: V3 = [at[0] + c * l, y + (bush ? 0 : h * .6), at[2] + q * l], f: V3 = [at[0] + c * l * from, y, at[2] + q * l * from], u: V3 = [m[0] - q * w, m[1], m[2] + c * w], v: V3 = [m[0] + q * w, m[1], m[2] - c * w]; s.quad(f, v, e, u, g); s.quad(f, u, e, v, g); }
+}
+/** what a household keeps in boxes, near by: a fruit crate of three slats a side between two posts, dark between them. 50 triangles. `lo` and `hi` as a box has them (from a room one looks at its back through the window) */
+function crate(s: Shape, lo: V3, hi: V3, own: Dice): void {
+  const h = hi[1] - lo[1], e = .012, wood = dye(p('wood-dark', [1.9, 1.35, .85], { grime: .55, wet: .25 }), between(own, .75, 1.25)), dark = dye(wood, .22);
+  s.box([lo[0] + e, lo[1], lo[2] + e], [hi[0] - e, hi[1] - h * .06, hi[2] - e], dark, { skip: 'y' });
+  for (let i = 0; i < 3; i++) { const y0 = lo[1] + h * (i / 3 + .03), y1 = lo[1] + h * ((i + 1) / 3 - .03), c = dye(wood, between(own, .8, 1.15)); s.box([lo[0], y0, lo[2]], [hi[0], y1, hi[2]], c, { skip: 'yY' }); }
+  for (const x of [lo[0] - .004, hi[0] - .036]) s.box([x, lo[1], hi[2] - .034], [x + .04, hi[1], hi[2] + .01], dye(wood, 1.1), { skip: 'yz' });
+}
+/** a water butt: a little belly, a rolled rim, the water in it. 56 triangles */
+function butt(s: Shape, at: V3, radius: number, high: number, paint: Paint): void {
+  turned(s, at, [[radius * .84, 0], [radius, high * .48], [radius * .9, high], [radius * .8, high], [0, high * .88]], paint, 8, { paints: [paint, dye(paint, 1.06), dye(paint, 1.4), plain([.02, .035, .04], { wet: 1 })] });
 }
 /** the same with painted leaves on stems, that move in the wind: near the lens the plain ones were black squares */
 function strands(g: Green, r: Dice, x0: number, x1: number, y: number, z: number, long: number): void {
@@ -48,14 +78,14 @@ export function creeper(s: Shape, r: Dice, x0: number, x1: number, y: number, z:
 
 /** A window cage: bars, a tray of tin with a household on it, and mostly a roof. The origin is the lower middle of the window. */
 export function cage(s: Shape, o: Hang & { wide: number; tall: number; /** where its bars and its small household go, if not into `s` */ small?: Shape }): void {
-  const { far, small: q0 = s } = o, r = dice(o.seed), d = between(r, .45, .75), w = o.wide / 2 + .08, y0 = -between(r, .08, .3), y1 = o.tall + .08, paint = rust(r), belly = r() < .3 ? .13 : 0, mid = y0 + (y1 - y0) * .38, roof = r() < .75, shirt = r() < .5, vine = r() < .35, own = dice(o.seed + 700);
+  const { far, small: q0 = s } = o, simple = fewer.phone || least(s) > 0, r = dice(o.seed), d = between(r, .45, .75), w = o.wide / 2 + .08, y0 = -between(r, .08, .3), y1 = o.tall + .08, paint = rust(r), belly = r() < .3 ? .13 : 0, mid = y0 + (y1 - y0) * .38, roof = r() < .75, shirt = r() < .5, vine = r() < .35, own = dice(o.seed + 700);
   const f = (y: number): number => y < mid ? d + belly : d;
   s.box([-w, y0 - .03, 0], [w, y0, d + belly], tin(r), { skip: 'z' });
   const m = far ? 6 : Math.round(o.wide / .13); for (let i = 0; i <= m; i++) { const x = -w + 2 * w * i / m; bar(q0, [x, y0, f(y0)], [x, mid, f(y0)], far ? .011 : .006, paint, far); if (belly && !far) bar(q0, [x, mid, d + belly], [x, mid + .1, d], .006, paint); bar(q0, [x, mid + (belly ? .1 : 0), d], [x, y1, d], far ? .011 : .006, paint, far); }
   for (const x of [-w, w]) for (let i = 1; i < (far ? 2 : 4); i++) bar(q0, [x, y0, d * i / 4], [x, y1, d * i / 4], .006, paint, far);
   for (const y of far ? [mid, y1] : [y0 + .02, y0 + (mid - y0) / 2, mid, mid + (y1 - mid) / 2, y1]) { if (far) bar(s, [-w, y, f(y)], [w, y, f(y)], .012, paint, true); else for (const [a, b] of [[[-w, y, 0], [-w, y, f(y)]], [[-w, y, f(y)], [w, y, f(y)]], [[w, y, f(y)], [w, y, 0]]] as [V3, V3][]) bar(q0, a, b, .009, paint); }
   // what does not fit in the room
-  let x = -w + .12; while (x < w - .2) { const k = r(), q = between(r, .16, .32); if (k < .3) pot(q0, own, [x + q / 2, y0, d * .55], q, far); else if (k < .75) s.box([x, y0, d * .2], [x + q, y0 + between(r, .14, .5), d * .85], k < .5 ? CARD : k < .62 ? plastic(pick(r, PLASTICS)) : painted([.3, .3, .26]), { skip: 'y' }); else if (!far) { can(q0, [x + q / 2, y0, d * .5], q * .4, .28, plastic(pick(r, PLASTICS)), 8); } x += q + (far ? .22 : .06); }
+  let x = -w + .12; while (x < w - .2) { const k = r(), q = between(r, .16, .32); if (k < .3) pot(q0, own, [x + q / 2, y0, d * .55], q, far); else if (k < .75) { const lo: V3 = [x, y0, d * .2], hi: V3 = [x + q, y0 + between(r, .14, .5), d * .85], c = k < .5 ? CARD : k < .62 ? plastic(pick(r, PLASTICS)) : painted([.3, .3, .26]); if (far || simple || (k >= .5 && k < .62)) s.box(lo, hi, c, { skip: 'y' }); else crate(s, lo, hi, dice(o.seed + 1300 + Math.round(x * 50))); } else if (!far) { const c = plastic(pick(r, PLASTICS)), mid: V3 = [x + q / 2, y0, d * .5]; if (simple) can(q0, mid, q * .4, .28, c, 8); else butt(q0, mid, q * .4, .3, c); } x += q + (far ? .22 : .06); }
   if (shirt) { const X = between(own, -w * .5, w * .2), c = linen(own); if (far) s.quad([X, y1 - .7, d + .02], [X + .4, y1 - .66, d + .02], [X + .4, y1 - .02, d + .02], [X, y1 - .02, d + .02], c); else hung(q0, [X, X + .42], y1 - .01, .7, d + .035, c, { folds: 3, deep: .02, seed: o.seed }); }
   if (roof) s.at([0, y1 + .14, 0], 0, () => sheet(s, o.wide + between(own, .25, .6), d + between(own, .15, .4), .14, tin(own), own, far));
   if (vine) creeper(q0, own, -w * .2, w, y0, d + .02, .9, far, o.leaves);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Shape } from '../../src/look/parts/shape';
 import { aerial, airBox, cage, greens, homeBalcony, leanTo, line, tank, washing, type Hang } from '../../src/look/doors/hanging';
+import { fewer } from '../../src/look/doors/fewer';
 import { inside } from './inside';
 
 const PARTS: Record<string, (s: Shape, o: Hang) => void> = {
@@ -24,4 +25,10 @@ describe('what hangs on the walls', () => {
     }
     expect(shapes.size).toBe(24);
   });
+});
+
+// 4,400 plants and 1,500 cages hang in the city: what one of them costs, all of them cost
+it('a phone gets fewer leaves and plain boxes in the same places, and what is far off looks the same on both', () => {
+  const sum = (seeds: number, far: boolean): number => { let n = 0; for (let seed = 1; seed <= seeds; seed++) for (const name of ['cage', 'greens', 'balcony']) n += drawn(PARTS[name]!, seed, far).triangles; return n / seeds; };
+  const near = sum(60, false), far = sum(60, true); fewer.phone = true; try { expect(sum(60, false)).toBeLessThan(near * .92); expect(sum(60, true)).toBe(far); } finally { fewer.phone = false; }
 });

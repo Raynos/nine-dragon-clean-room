@@ -20,6 +20,7 @@ import type { StreetPrint } from '../../look/street/signs';
 import { RANKS } from '../../core/hands';
 import { SureWorker } from '../../core/sure-worker';
 import { comes } from '../comes';
+import { fewer } from '../../look/doors/fewer';
 import now from '../../../pages/city/now.json';
 import { didNotCome } from './again';
 import { NEAR, SQUARE } from '../rooms/open/near';
@@ -118,6 +119,6 @@ export const forgetsShapes = (id: string): void => { for (const k of made.keys()
 /** The shapes of a district: made once, and kept until `forgetsShapes`. Ask a little early (dress.ts), and they are there when he comes */
 export function shapesOf(id: string, { phone, breaks = foughtIn(id) }: For): Promise<Drawn> {
   const key = [id, phone, ...(breaks ? ['breaks'] : []), ...settledBy()].join(' '); let p = made.get(key); if (p) return p; forgetsShapes(id); /* (as they were before a mission changed the cards) */
-  p = asks(id, { phone, breaks }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); if (didNotCome(e)) dispatchEvent(new Event('filegone')); /* (the page can't see what a worker missed: pages/one/newer.ts) */ const [draws, rooms] = await Promise.all([here[path(id)]!(), roomsOf(now.city)]); return beforeDoors(draws({ phone, breaks }), rooms, id); });
+  p = asks(id, { phone, breaks }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); if (didNotCome(e)) dispatchEvent(new Event('filegone')); /* (the page can't see what a worker missed: pages/one/newer.ts) */ const [draws, rooms] = await Promise.all([here[path(id)]!(), roomsOf(now.city)]); fewer.phone = phone; return beforeDoors(draws({ phone, breaks }), rooms, id); });
   made.set(key, p); p.catch(() => { made.delete(key); }); return p;
 }
