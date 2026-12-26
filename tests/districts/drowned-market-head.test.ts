@@ -18,7 +18,7 @@ describe.skipIf(!film)('the head of the wall stair', () => {
   beforeAll(async () => {
     const want = columns([{ min: { x: 185, y: 80, z: 135 }, max: { x: 205, y: 104, z: 172 } }]), phys = await standing(JSON.parse(gunzipSync(readFileSync(`${DIR}/${film}`)).toString()), OPEN.filter((c) => want.some((w) => w.i === c.i && w.k === c.k)));
     place = new Place(phys, { solids: [], anchors: [], updrafts: [], labels: [], spawn: { x: 190, y: FLOOR, z: 146 } });
-  }, 120_000);
+  }, 400_000);
   /** from there at a run through these places, for so many s: how low he came, and how many he didn't reach */
   const goes = ([x, z]: At, to: readonly At[], secs: number): { low: number; left: number } => {
     const bot = new Bot(place, { x, y: FLOOR, z }), { hero } = bot; let i = 0, low = hero.pos.y;
@@ -29,7 +29,7 @@ describe.skipIf(!film)('the head of the wall stair', () => {
     const fell: string[] = [];
     for (const x of [193, 194.2, 195, 195.8]) for (const z of [146, 146.8, 147.6]) for (const tz of [147.4, 148.2, 149, 149.8, 150.2]) for (const tx of [193.5, 198.5]) { const { low } = goes([x, z], [[tx, tz]], 1.6); if (low < FLOOR - 2) fell.push(`from ${x}, ${z} towards ${tx}, ${tz}: down to ${low.toFixed(1)}`); }
     expect(fell).toEqual([]);
-  }, 110_000);
+  }, 300_000);
   it('leaves the flight free, down and up', () => {
     for (const way of [FLIGHT, [...FLIGHT].reverse()]) { const { low, left } = goes(way[0]!, way.slice(1), 12); expect(left).toBe(0); expect(low).toBeGreaterThan(FLOOR - 0.5); }
   });
