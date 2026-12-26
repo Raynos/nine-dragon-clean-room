@@ -17,6 +17,7 @@ import './kit';
 import { fillerOf, hangerOf, inCity, jointOf, THICK, type Bay, type Front, type Gives, type Here, type Stand } from './form';
 import { Middle, type Stuck } from './middle';
 import { CityFronts, hash, keyOf, ofTower, washOf } from './plain';
+import { doorOf, rockFront, seatOf, unpackRock } from './rock';
 
 /** m: the edges of a tile seen from some way off, and of one right before him */
 export const COARSE = 16, FINE = 8;
@@ -40,6 +41,7 @@ const WALLS = ['plaster-mossy', 'concrete-stained', 'concrete-cast', 'plaster-pi
 function coat(scan: string, colour: readonly number[]): Paint { const { mean, lift = 1 } = SCANS.find((s) => s.id === scan)! as { mean: number[]; lift?: number }; return p(scan, colour.map((v, i) => Math.min(2, v / (mean[i]! * lift))) as unknown as [number, number, number], { grime: .8, wet: .3 }); }
 const BOARDS = p('wood-dark', [1.1, 1, .9], { grime: .7, wet: .3 });
 /** the frames that stand before a wall without holes */ const FRAME = p('metal-sheet', [.55, .55, .55], { wet: .5, grime: 1 });
+/** what the windows in the rock sit in */ const SEAT = { stone: p('concrete-stained', [1.15, 1.12, 1.05], { wet: .25, grime: .35 }), wood: p('wood-planks', [1.5, 1.5, 1.6], { wet: .2, grime: .45 }), moss: p('plaster-mossy', [.3, .42, .1], { grime: .3 }), cut: p('rock-dark', [1, 1, 1.05], { wet: .2, grime: .3 }), rock: p('rock-dark', [1.9, 2, 2], { wet: .1, grime: .2 }), iron: p('metal-flaking', [.9, .8, .7], { grime: .5 }), leaf: (dye: readonly [number, number, number]): Paint => p('plaster-teal', [dye[0] / .25, dye[1] / .38, dye[2] / .36], { grime: .4 }) };
 interface Placed { f: Front; b: Bay; cell: CellId; rgb: number }
 
 export class Maker {
@@ -74,6 +76,10 @@ export class Maker {
   far(t: Tile): Made {
     const by = new Map<Tile, Placed[]>(); for (const q of this.tile(t, COARSE)) { const s = tileOf(FINE, Maker.at(q)), l = by.get(s); if (l) l.push(q); else by.set(s, [q]); } return this.made([...by], 1);
   }
+  /** the windows in the rock, by the small tiles they lie in; the file's tiles, for whoever has to ask for them */
+  private readonly rocks = new Map<Tile, Placed[]>();
+  digs(file: Uint8Array): Tile[] { for (const h of unpackRock(file)) { const f = rockFront(h), q: Placed = { f, b: f.bays[0]!, cell: 'rock' as CellId, rgb: 0 }, t = tileOf(FINE, h.at), l = this.rocks.get(t); if (l) l.push(q); else this.rocks.set(t, [q]); } return [...this.rocks.keys()]; }
+  dug(t: Tile): Made { return this.made([[t, this.rocks.get(t) ?? []]], 0); }
   near(t: Tile): Made { return this.made([[t, this.tile(t, FINE)]], 0); }
 
   private made(tiles: readonly (readonly [Tile, Placed[]])[], level: 0 | 1): Made {
@@ -93,8 +99,8 @@ export class Maker {
     const o = f.before ?? 0; if (!o) wallWith(block.walls, [b.x, b.y, b.x + b.wide, b.y + b.high], hole ? [hole] : [], wall, level ? .14 : THICK);
     // (floors are laid by eye: a wall that ends exactly at one lets the sky through under it)
     if (!o && (b.walk || b.y < .01)) block.walls.quad([b.x, b.y - .12, 0], [b.x + b.wide, b.y - .12, 0], [b.x + b.wide, b.y, 0], [b.x, b.y, 0], wall);
-    if (o && hole) { const [l, y, r, t] = hole; for (const e of [l - .1, r]) block.walls.box([e, y, -.02], [e + .1, t + .08, o], FRAME, { skip: 'z' }); block.walls.box([l, t, -.02], [r, t + .08, o], FRAME, { skip: 'zxX' }); }
-    const here: Here = { level, deep: b.deep ?? f.deep, out: f.reach, up: b.y, street: !!b.walk, phone: this.phone, wall }, takes = (g: Gives | void): void => { if (g?.stands) stands.push(...g.stands); };
+    if (f.rock && hole) { seatOf(hole, b.seed, block.walls, SEAT, f.rock); if (f.rock.door) doorOf(block.walls, hole, f.rock, SEAT); } else if (o && hole) { const [l, y, r, t] = hole; for (const e of [l - .1, r]) block.walls.box([e, y, -.02], [e + .1, t + .08, o], FRAME, { skip: 'z' }); block.walls.box([l, t, -.02], [r, t + .08, o], FRAME, { skip: 'zxX' }); }
+    const here: Here = { level, deep: b.deep ?? f.deep, out: f.reach, up: b.y, street: !!b.walk, phone: this.phone, wall, ...(f.rock && { seat: true as const }) }, takes = (g: Gives | void): void => { if (g?.stands) stands.push(...g.stands); };
     // (a part that breaks leaves its bay empty, and says so once: the others still stand)
     const tries = (what: string, draw: () => void): void => { try { draw(); } catch (e) { if (!TOLD.has(what)) { TOLD.add(what); console.error(`a front's ${what} could not be drawn (${f.id}):`, e); } } };
     if (b.fill.is !== 'wall') tries(b.fill.is, () => { const [x, y] = jointOf(b); block.at([x, y, o], 0, () => { takes(fillerOf(b.fill.is)?.(block, b.fill, b, here)); }); });

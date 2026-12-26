@@ -21,7 +21,7 @@ import type { Paint, V3 } from '../look/parts/shape';
 /** what a home's room is (behind glass it is reckoned in the shader; `rooms` builds it where one can go in) */
 export type Home = 'living' | 'kitchen' | 'bedroom' | 'workshop' | 'corridor' | 'mahjong';
 /** a room behind glass: its light (0: nobody is at home, up to 1), the light's colour, how far its curtain is drawn (0 to 1), and whether somebody stands in it */
-export interface Behind { home: Home; lit: number; hue: readonly [number, number, number]; curtain: number; somebody?: true }
+export interface Behind { home: Home; lit: number; hue: readonly [number, number, number]; curtain: number; somebody?: true; /** its lamp's place in LAMPS (middle.ts) and its cloth's number, where a die of its own says them and not `hue` and the bay's seed (rock.ts) */ own?: { lamp: number; cloth: number } }
 
 /** What fills a bay, and who draws it */
 export type Fill =
@@ -58,12 +58,12 @@ export interface Front {
   /** what the wall is made of. Left out: what the seed says */ wall?: Paint;
   /** one can walk up to it somewhere: see `walk` of its bays */ street: boolean;
   /** m before its wall that must stay free up to 2.3 m over the street (nothing stands or hangs there), and above that how far things may reach out */ free: number; reach: number;
-  /** its wall is drawn by somebody else and has no holes: only what fills and hangs is ours, in frames that stand so far out of it (m; feet.ts) */ before?: number;
+  /** its wall is drawn by somebody else and has no holes: only what fills and hangs is ours, in frames that stand so far out of it (m; feet.ts) */ before?: number; /** it is a window or a door in bare rock, and this is its die (rock.ts) */ rock?: { own: number; /** m the rock stands out round it */ lip: number; /** there is little rock round it */ tight: boolean; door?: true; lamp?: -1 | 0 | 1 };
   bays: readonly Bay[];
 }
 
 /** what a part is told about where it is wanted */
-export interface Here { level: 0 | 1; /** m it may go back behind the wall, and out before it at its height */ deep: number; out: number; /** m from the foot of the front to the bay's */ up: number; /** the bay's `walk` */ street: boolean; phone: boolean; wall: Paint }
+export interface Here { level: 0 | 1; /** m it may go back behind the wall, and out before it at its height */ deep: number; out: number; /** m from the foot of the front to the bay's */ up: number; /** the bay's `walk` */ street: boolean; phone: boolean; wall: Paint; /** it sits in a seat that has its sill already (rock.ts) */ seat?: true }
 /** A place for a person that a part has made: for the lane "people". x, y, z as the joint; turn in degrees from the joint's +z */
 export interface Stand { at: V3; turn: number; does: 'keeps' | 'buys' | 'sits' | 'leans' | 'looks' | 'cooks' | 'hangs-washing' | 'smokes' }
 /** what a part hands back besides its drawing. Its lamps are said on the block itself (`b.walls.lamp`), where light finds them */

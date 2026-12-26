@@ -16,7 +16,7 @@ export const IS = { wall: 0, glass: 1, part: 2, bars: 3, stripes: 4, ribs: 5, gl
 /** a rolled-down shutter: the three colours of the near one (src/look/doors/fronts.ts, shutter), as light, thrown by its dice */
 const SHUTTERS: readonly (readonly [number, number, number])[] = [[0.069, 0.088, 0.092], [0.082, 0.061, 0.052], [0.055, 0.073, 0.064]];
 /** the colours of the lamps in the rooms: two warm ones, a tube, a shrine, a screen */
-export const LAMPS = [[1, .43, .12], [1, .56, .22], [.62, .86, 1], [1, .24, .12], [.5, 1, .74]] as const;
+export const LAMPS = [[1, .43, .12], [1, .56, .22], [.62, .86, 1], [1, .24, .12], [.5, 1, .74], /* the two of the windows in the rock (rock.ts; pages/city/look.ts) */ [1, .6, .31], [1, .83, .62]] as const;
 /** what lights up on a board from near: the ground of each trade's real sign, or its tubes, as light. From afar a board has its trade's own colour; between the two it goes over (src/look/parts/middle.ts). The first is for a strip that isn't there from near */
 const TRADES = Object.keys(SELLS) as Trade[];
 export const SIGN_LIGHT: readonly (readonly [number, number, number])[] = [[.01, .01, .01], ...TRADES.map((t) => { const q = SIGNS.find((s) => s.id === SELLS[t].word)!, hex = (q.style === 'neon' ? undefined : q.bg) ?? q.fg; return [1, 3, 5].map((i) => { const c = (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2; /* (what the board's own material gives back at the light it has there, over the .75 times 4 of this one) */ return c * (c * .6 + .4) * .24 * (q.style === 'neon' ? .4 : 1); }) as [number, number, number]; })];

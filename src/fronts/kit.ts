@@ -21,7 +21,7 @@ const gay = (seed: number, k = 1): RGB => GAY[Math.floor(hash(seed) * GAY.length
 const FRAME = p('metal-green', [1.2, 1.25, 1.15], { wet: .3, grime: .6 }), SLAB = p('concrete-stained', [.9, .9, .92], { wet: .8, grime: 1 }), NIGHT: Paint = { scan: 'plain', tint: [.012, .012, .014] }, STEEL = p('metal-flaking', [.8, .75, .7], { wet: .6, grime: .6 }), TIN = p('metal-sheet', [.8, .78, .72], { wet: .8, grime: 1 });
 
 /** what the panes since `from` show: the same room, lamp and curtain as the front has from afar (src/look/parts/middle.ts, glassMaterial) */
-function shows(s: Shape, from: number, seed: number, o: { room?: number; lit: number; hue: number; curtain?: number; somebody?: boolean }): void { for (let i = from; i < s.panes.length; i++) { const q = s.panes[i]!; s.panes[i] = { ...q, room: (o.room ?? q.room) + (o.somebody ? 16 : 0), lit: o.lit, colour: [o.hue, Math.round(Math.min(1, o.curtain ?? 0) * 7), seedOf(seed)] }; } }
+function shows(s: Shape, from: number, seed: number, o: { room?: number; lit: number; hue: number; curtain?: number; somebody?: boolean; cloth?: number }): void { for (let i = from; i < s.panes.length; i++) { const q = s.panes[i]!; s.panes[i] = { ...q, room: (o.room ?? q.room) + (o.somebody ? 16 : 0), lit: o.lit, colour: [o.hue, Math.round(Math.min(1, o.curtain ?? 0) * 7), o.cloth ?? seedOf(seed)] }; } }
 /** glass with its room in a hole `wide` by `high`: with frames and a sill, or from farther off with plain bars, as many of them */
 function glass(s: Shape, level: 0 | 1, wide: number, high: number, behind: Behind, sill: boolean, seed: number): void {
   const from = s.panes.length, room = ROOM[behind.home], lit = behind.lit && .25 + .75 * behind.lit, n = Math.max(1, Math.round(wide / .8));
@@ -30,10 +30,10 @@ function glass(s: Shape, level: 0 | 1, wide: number, high: number, behind: Behin
     s.pane({ at: [-wide / 2, 0, -.13], wide, tall: high, room, lit }); const bar = (a: number, b: number, c: number, d: number): void => { s.quad([a, b, -.09], [c, b, -.09], [c, d, -.09], [a, d, -.09], FRAME); };
     for (let i = 0; i <= n; i++) { const x = -wide / 2 + wide * i / n; bar(Math.max(-wide / 2, x - .03), 0, Math.min(wide / 2, x + .03), high); } bar(-wide / 2, high * .68 - .03, wide / 2, high * .68 + .03); if (sill) s.box([-wide / 2 - .09, -.09, 0], [wide / 2 + .09, 0, .13], SLAB, { skip: 'zxX' });
   }
-  shows(s, from, seed, { room, lit, hue: lampOf(behind.hue), curtain: behind.curtain, somebody: !!behind.somebody });
+  shows(s, from, seed, { room, lit, hue: behind.own?.lamp ?? lampOf(behind.hue), curtain: behind.curtain, somebody: !!behind.somebody, ...(behind.own && { cloth: behind.own.cloth }) });
 }
-fills('window', (b, f, bay, { level }) => {
-  const { wide, high } = bay.hole!; glass(b.walls, level, wide, high, f.behind, true, bay.seed); if (f.kind !== 'shutters') return;
+fills('window', (b, f, bay, { level, seat }) => {
+  const { wide, high } = bay.hole!; glass(b.walls, level, wide, high, f.behind, !seat, bay.seed); if (f.kind !== 'shutters') return;
   // its two leaves stand open against the wall
   const wood = dyed(gay(bay.seed * 7 + 61, .8), { grime: .5, wet: .2 }), w = Math.min(wide * .46, (bay.wide - wide) / 2 - .04); if (w < .1) return;
   for (const e of [-1, 1]) { const x = e < 0 ? -wide / 2 - w - .02 : wide / 2 + .02; b.walls.box([x, -.03, .015], [x + w, high + .03, .05], wood, { skip: 'z', bevel: level ? 0 : .008 }); if (level === 0) for (let y = .08; y < high - .06; y += .09) b.walls.box([x + .05, y, .05], [x + w - .05, y + .03, .066], wood, { skip: 'z' }); }

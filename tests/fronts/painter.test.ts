@@ -12,7 +12,7 @@ const parts = (of: Box[]): never => of.map((b, no) => ({ no, kind: 'house', cell
 /** the worker's part, answering when it is told to */
 function rig(): { is: Fronts; scene: THREE.Scene; answers(): void } {
   const m = new Maker(new CityFronts(packFronts([...houses, street]))), late: Answer[] = [], scene = new THREE.Scene(), mat = new THREE.MeshBasicMaterial() as THREE.Material;
-  const port = { onmessage: null as ((e: MessageEvent) => void) | null, onerror: null, terminate: () => undefined, postMessage: (w: Wish) => { if ('open' in w) return; if ('stands' in w) { m.stands(w.stands, w.houses); return; } late.push('flat' in w ? { n: w.n, ms: 0, flat: m.flat(w.flat, w.at, w.rest) } : { n: w.n, ms: 0, made: 'far' in w ? m.far(w.far) : m.near(w.near) }); } };
+  const port = { onmessage: null as ((e: MessageEvent) => void) | null, onerror: null, terminate: () => undefined, postMessage: (w: Wish) => { if ('open' in w) return; if ('stands' in w) { m.stands(w.stands, w.houses); return; } late.push('digs' in w ? { n: w.n, ms: 0, tiles: [] } : 'flat' in w ? { n: w.n, ms: 0, flat: m.flat(w.flat, w.at, w.rest) } : { n: w.n, ms: 0, made: 'far' in w ? m.far(w.far) : 'dug' in w ? m.dug(w.dug) : m.near(w.near) }); } };
   const is = new Fronts({ scene, phone: false, plain: mat } as never, '', { walls: mat, leaves: mat, washing: mat, awnings: mat, goods: mat }, mat, { solid: mat, bars: mat }, { atlas: { rect: () => [0, 0, 1, 1], get: () => [0, 0, 1, 1] } as never, mat }, port as never);
   return { is, scene, answers: () => { for (const data of late.splice(0)) port.onmessage?.({ data } as MessageEvent); } };
 }

@@ -28,9 +28,11 @@ import { toGeometry } from '../../../page/draw';
 import { paints, type Painter, type Part, type Site } from '../painted';
 
 const FILES = import.meta.glob<string>('../fronts/*.fronts', { eager: true, query: '?url', import: 'default' }), fileOf = (city: string): string | undefined => FILES[`../fronts/${city}.fronts`];
+/** the windows in the rock (src/fronts/rock.ts) */
+const ROCKS = import.meta.glob<string>('../fronts/*.rock', { eager: true, query: '?url', import: 'default' });
 /** m from the eye to a tile's box: in at the first, out at the second. A phone sees both from half as far */
 /* small parts of the form beyond: in and out */ const SMALL = [48, 56] as const;
-const FAR = [14, 20] as const, NEAR = [7, 10] as const;
+const FAR = [14, 20] as const, NEAR = [7, 10] as const, /** the windows in the rock: from 7 m on, washing and boards came from nowhere, and large */ ROCK = [22, 26] as const;
 type Step = 'asked' | 'made' | 'in' | 'broken';
 /** a cell's walls, of which stretches can be left out: what is left is packed together, so that nothing is drawn, nor counted, that one doesn't see */
 class Cut {
@@ -69,11 +71,12 @@ export class Fronts implements Painter {
   private readonly cells = new Map<CellId, Cell>(); private readonly tiles = new Map<Tile, Piece>(); private readonly group = new THREE.Group(); private n = 0; private ended = false;
   private readonly waits = new Map<number, (a: Answer) => void>();  private readonly most = new URLSearchParams(globalThis.location?.search ?? '').get('fronts');
   /** ms in the worker, and triangles that are in: for whoever measures */ readonly took = { flat: 0, far: 0, near: 0 };
-  constructor(private readonly site: Site, url: string, private readonly skins: Record<SkinName, THREE.Material>, private readonly glass: THREE.Material, private readonly middle: { solid: THREE.Material; bars: THREE.Material }, private readonly boards: { atlas: Awaited<ReturnType<typeof boardAtlas>>; mat: THREE.Material }, private readonly worker: Pick<Worker, 'postMessage' | 'onmessage' | 'onerror' | 'terminate'>) {
+  constructor(private readonly site: Site, url: string, private readonly skins: Record<SkinName, THREE.Material>, private readonly glass: THREE.Material, private readonly middle: { solid: THREE.Material; bars: THREE.Material }, private readonly boards: { atlas: Awaited<ReturnType<typeof boardAtlas>>; mat: THREE.Material }, private readonly worker: Pick<Worker, 'postMessage' | 'onmessage' | 'onerror' | 'terminate'>, rock?: string) {
     // (it stands in the scene from the start, so that it gets the plain city's light: painted.ts)
     this.group.name = 'fronts'; for (const m of [middle.solid, middle.bars]) { const seed = new THREE.Mesh(drawn(new Middle([0, -500, 0]).seed()), m); seed.name = 'fronts'; seed.frustumCulled = true; this.group.add(seed); } for (const k of Object.keys(ROOM) as PoolName[]) this.pool(k); this.shared = new SharedMeshes(middle.solid, { shadow: true, name: 'fronts' }); this.bars = new SharedMeshes(middle.bars, { shadow: true, name: 'fronts, bars', vertices: 65_536, indices: 98_304 }); this.group.add(this.shared.group, this.bars.group); site.scene.add(this.group); (globalThis as { __fronts?: Fronts }).__fronts = this;
     this.worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = this.waits.get(data.n); this.waits.delete(data.n); if (data.wrong) console.warn('fronts:', data.wrong); w?.(data); };
     this.worker.onerror = (e) => { console.error('the worker of the fronts did not start:', e.message); }; this.tells({ open: url, phone: site.phone });
+    if (rock && !site.phone) this.asks((n) => ({ n, digs: rock }), ({ tiles }) => { this.dug = (tiles ?? []).map((t) => [t, placeOf(t, FINE)] as const); this.changes++; });
   }
   static async open(site: Site): Promise<Fronts> {
     const url = fileOf(now.city); if (!url) throw new Error(`no fronts for the city ${now.city}`);
@@ -81,7 +84,7 @@ export class Fronts implements Painter {
     const [leaf, cloth, sail, ware, atlas] = await Promise.all([leafSheet(), clothSheet(), awningSheets(), goodsSheets(), boardAtlas(ids.map((id) => ({ id, at: [0, 0, 0], right: [1, 0, 0], up: [0, 1, 0], wide: 1, tall: 1, glow: 0 }) satisfies Board))]);
     // (none of them goes through `site.lit`: that has only the districts' lamps, and a wall far from those stood dark blue beside warm concrete. They have the plain city's light, like all that stands round them)
     const skins = { walls: scanMaterial(site.wear.scans, dirt, sky), leaves: leafMaterial(leaf).material, washing: clothMaterial(cloth).material, awnings: awningMaterial(sail).material, goods: goodsMaterial(ware) };
-    return new Fronts(site, new URL(url, location.href).href, skins, glassMaterial(sky), middleMaterials(sky), { atlas, mat: boardMaterial(atlas, dirt.noise, sky) }, new Worker(new URL('../../../fronts/worker.ts', import.meta.url), { type: 'module' }));
+    return new Fronts(site, new URL(url, location.href).href, skins, glassMaterial(sky), middleMaterials(sky), { atlas, mat: boardMaterial(atlas, dirt.noise, sky) }, new Worker(new URL('../../../fronts/worker.ts', import.meta.url), { type: 'module' }), ROCKS[`../fronts/${now.city}.rock`] && new URL(ROCKS[`../fronts/${now.city}.rock`]!, location.href).href);
   }
   private tells(w: Wish): void { this.worker.postMessage(w); }
   private asks(w: (n: number) => Wish, then: (a: Answer) => void): void { const n = ++this.n; this.waits.set(n, then); this.tells(w(n)); }
@@ -111,6 +114,16 @@ export class Fronts implements Painter {
   }
   private lifts(id: CellId, c: Cell): void { c.near = false; for (const [t, p] of this.tiles) if (c.tiles.includes(t) || p.made?.cells.includes(id)) this.drops(t, p); c.tiles = []; c.flat?.end(); c.group?.removeFromParent(); c.flat = null; c.group = null; }
 
+  /** the small tiles that have windows in bare rock, and those of them that are in or asked for. They belong to no cell and to no larger tile: from farther off the rock's own shader draws them */
+  private dug: readonly (readonly [Tile, Pick<Piece, 'low' | 'high'>])[] = []; private readonly rocks = new Map<Tile, Piece>();
+  /** one of them comes in, or is asked for: then nothing else does in this picture */
+  private rock(eye: THREE.Vector3): boolean {
+    if (!this.dug.length) return false; for (const [t, p] of this.rocks) if (away(eye, p) > ROCK[1]) { this.leaves(p); this.rocks.delete(t); }
+    let best: Tile | null = null, d0: number = ROCK[0];
+    for (const p of this.rocks.values()) { if (p.is === 'made') { p.is = this.hangs(p) ? 'in' : 'broken'; return true; } if (p.is === 'asked') return false; }
+    for (const [t, b] of this.dug) { if (b.low[1]! - eye.y > d0 || eye.y - b.high[1]! > d0 || b.low[0]! - eye.x > d0 || eye.x - b.high[0]! > d0) continue; const d = away(eye, b); if (d < d0 && !this.rocks.has(t)) { best = t; d0 = d; } }
+    if (!best) return false; const id = best, p = pieceOf(id, FINE); this.rocks.set(id, p); this.asks((m) => ({ n: m, dug: id }), (a) => { if (this.ended || this.rocks.get(id) !== p) return; if (!a.made) { p.is = 'broken'; return; } p.made = a.made; p.is = 'made'; }); return true;
+  }
   private readonly pools = new Map<PoolName, Pool>();
   private pool(k: PoolName): Pool { let q = this.pools.get(k); if (!q) { const [v, t] = ROOM[k], m = k === 'panes' ? this.glass : k === 'boards' ? this.boards.mat : this.skins[k]; this.pools.set(k, (q = new Pool(m, `fronts, ${k}`, this.site.phone ? v / 2 : v, this.site.phone ? t / 2 : t))); this.group.add(q.mesh); } return q; }
   /** what a worker made goes into the pools. False: there is no room for it, and nothing has changed */
@@ -138,7 +151,7 @@ export class Fronts implements Painter {
     for (let f = this.ready.shift(); f; f = this.ready.shift()) if (f()) { this.idle = false; return; }
     // (hundreds of tiles are asked how far off they are: when nothing came of it, not again before the lens has gone a hand's breadth or a cell has changed)
     if (this.idle && this.waits.size === 0 && this.near2 === this.changes && eye.distanceToSquared(this.asked) < .04) return; this.idle = false; this.asked.copy(eye); this.near2 = this.changes;
-    if (this.most === 'flat') return; const k = this.site.phone ? .5 : 1, asked = [...this.tiles.values()].some((p) => p.is === 'asked' || [...p.small.values()].some((q) => q.is === 'asked'));
+    if (this.most === 'flat') return; if (!this.most && this.rock(eye)) return; const k = this.site.phone ? .5 : 1, asked = [...this.tiles.values()].some((p) => p.is === 'asked' || [...p.small.values()].some((q) => q.is === 'asked'));
     for (const [t, p] of this.tiles) { if (away(eye, p) > FAR[1] * k) { this.drops(t, p); continue; } for (const [s, q] of p.small) if (away(eye, q) > NEAR[1] * k) this.drops(s, q, p); }
     for (const c of this.cells.values()) if (c.flat?.looks(eye, k)) return;
     let best: { id: Tile; d: number; within?: Piece } | null = null; this.comesNext = true;
