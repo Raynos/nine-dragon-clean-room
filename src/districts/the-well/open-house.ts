@@ -4,7 +4,7 @@ import type { Set4 } from './own';
 import type { OpenRoom } from './rooms-open';
 
 /** the room of a front, or nothing on a phone, which keeps the painted one: the house is solid there again */
-export const opens = (s: Set4, q: OpenRoom | undefined): OpenRoom | undefined => { if (!q || !s.phone || ROOMS_ON_PHONE) return q; const plug = plugIn(q.made, q.foot, q.turn); s.solids.push(...plug); s.light.push(...plug.map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz, yaw: (q.turn * Math.PI) / 180 }))); return undefined; };
+export const opens = (s: Set4, q: OpenRoom | undefined): OpenRoom | undefined => { if (!q || !s.phone || ROOMS_ON_PHONE) return q; const plug = plugIn(q.made, q.foot, q.turn); s.solids.push(...plug); s.light.push(...plug.map(({ x, y, z, hx, hy, hz }) => ({ x, y, z, hx, hy, hz, yaw: (q.turn * Math.PI) / 180, inside: true as const }))); return undefined; };
 /** the hole in its front (house.ts, House.way): where its middle lies, how wide and how high */
 export const wayOf = ({ made: { line: { hole } } }: OpenRoom): readonly [number, number, number] => [0, hole.wide, hole.high];
 /** the room one walks into behind it: what is drawn, what stops him and what throws a shade */

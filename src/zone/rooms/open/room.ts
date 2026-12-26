@@ -162,8 +162,8 @@ function frame(s: Shape, m: Made, r: Dice): void {
 }
 /** Do a phone's streets have rooms? Not yet: until its memory is under the goal it keeps the painted fronts, and where the house was made hollow it is filled again (`plugIn`) */
 export const ROOMS_ON_PHONE = false;
-/** what stands in a room's place for whoever has none: the house, solid as it was */
-export const plugIn = (m: Made, foot: V3, turn: number): (BoxCol & { tone: 'wall' })[] => inCity([m.cut], foot, turn).map((b) => ({ ...b, tone: 'wall' }));
+/** what stands in a room's place for whoever has none: the house, solid as it was. It lies in the room and has to stay there (`inside`), or it goes with all that the room cuts out (district.ts, `withRooms`) */
+export const plugIn = (m: Made, foot: V3, turn: number): (BoxCol & { inside: true; tone: 'wall' })[] => inCity([m.cut], foot, turn).map((b) => ({ ...b, tone: 'wall', inside: true }));
 /** m: on a phone what is thinner than this is left out, pipes and pots have fewer sides, edges are sharp and cloth lies flat (Rough in look/things/make.ts) */
 const PLAINER = 0.03;
 /** the same shape under a plainer hand: it writes into the same lists, so a phone has no mesh, picture or draw more */
