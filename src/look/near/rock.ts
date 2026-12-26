@@ -3,7 +3,7 @@
 // two sides, by where the rock is in the city, so that no edge between two of its triangles shows.
 //
 // It is there from afar as well as from close by. A sheet is 14 m wide and would be seen to come again: so the rock lies in patches of 5 to 15 m, each from another place of the sheet, one
-// going over into the next where stone is dark. Nothing of it is solid, and nothing solid changes. Reads a dot: 2 beyond FAR and 1 beyond ALONE (1 from FAR on a phone, where the sheet comes again as a faint net); nearer 4, 8 where two sides meet, 2 more within 16 m.
+// going over into the next where stone is dark. Nothing of it is solid, and nothing solid changes. Reads a dot: 2 beyond FAR and none beyond ALONE, where the city's own rock gives light and dark: beds 12 m high and broad clefts, made for that distance (one read of the sheet came again every 14 m, and lay over far cliffs as a net of thick cracks). On a phone 1 from FAR to ALONE; nearer 4, 8 where two sides meet, 2 more within 16 m.
 import * as THREE from 'three/webgpu';
 import { If, mat3 } from 'three/tsl';
 import { common } from '../common';
@@ -14,7 +14,9 @@ import { Fn, abs, cameraPosition, clamp, dFdx, dFdy, dot, float, floor, fract, m
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 /** m from the eye: from here on it goes over into its colour alone, all of it at FAR */
-const NEARER = 45, FAR = 60, /** m: from LONE to ALONE the second read of it goes; beyond there is one */ LONE = 115, ALONE = 140;
+const NEARER = 45, FAR = 60, /** m: from LONE to ALONE the sheet goes; beyond there is none of it */ LONE = 95, ALONE = 140;
+/** the sheet's mean colour, and about how light the city's own rock is on the whole: so it stays as light on the way from one to the other */
+const MEAN = [0.1435, 0.1334, 0.0911] as const, OWN = 0.11;
 const none = (): THREE.Texture => { const t = new THREE.DataTexture(new Uint8Array([128, 128, 128, 255]), 1, 1); /* (read as the real ones will be: the shader is written now, and a picture without filters is read dot by dot) */ t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.MirroredRepeatWrapping; t.needsUpdate = true; return t; };
 /** the two pictures as the material reads them: grey until they are there, and until then the rock is what it was */
 export function rockPictures(load: () => Promise<{ paint: THREE.Texture; form: THREE.Texture }> = rockSheets): { paint: N; form: N; there: { value: number } } {
@@ -51,12 +53,13 @@ export function rockSurface(o: { pictures: ReturnType<typeof rockPictures>; colo
       If(off.greaterThan(0.001), () => {
         const x: N = step(0.5, turned), right: N = mix(vec3(face.z.sign(), 0, 0), vec3(0, 0, face.x.sign().negate()), x), lie = (v: N): N => vec2(dot(v, right), v.y).div(size), st: N = lie(P).toVar(), gx: N = lie(px).toVar(), gy: N = lie(py).toVar();
         const lay = (k: N): { paint: N; whole: N } => { const v: N = fract(st.y.add(k.mul(0.381966))).toVar(); return { paint: (texture(paint, vec2(st.x.add(fract(k.mul(0.618034))), v)) as N).grad(gx, gy).rgb.toVar(), whole: smoothstep(0.004, 0.06, min(v, v.oneMinus())) }; };
-        const foot = 1 - form.half, net = (): N => (texture(paint, vec2(st.x.add(drift.mul(0.55)), fract(st.y.add(drift.mul(0.21)).div(foot)).mul(foot))) as N).grad(gx, gy).rgb;
-        if (o.few) sum.assign(mix(sum, net(), off)); else {
-          const lone: N = smoothstep(LONE, ALONE, away).toVar(); If(lone.lessThan(0.999), () => {
+        const lone: N = smoothstep(LONE, ALONE, away).toVar(), plain: N = vec3(...MEAN).mul(clamp(grey(vec3(o.colour)).div(OWN), 0.3, 2.2));
+        If(lone.lessThan(0.999), () => {
+          if (o.few) { const foot = 1 - form.half; sum.assign(mix(sum, (texture(paint, vec2(st.x.add(drift.mul(0.55)), fract(st.y.add(drift.mul(0.21)).div(foot)).mul(foot))) as N).grad(gx, gy).rgb, off)); return; }
           const one = lay(first), next = lay(first.add(1)), t: N = smoothstep(0.36, 0.64, fract(at).add(grey(next.paint).sub(grey(one.paint)).mul(0.2))), a: N = t.oneMinus().mul(one.whole).add(0.0005), b: N = t.mul(next.whole);
-          sum.assign(mix(sum, mix(one.paint, next.paint, b.div(a.add(b))), off)); }); If(lone.greaterThan(0.001), () => { sum.assign(mix(sum, net(), lone)); });
-        } bend.mulAssign(off.oneMinus()); wet.mulAssign(off.oneMinus());
+          sum.assign(mix(sum, mix(one.paint, next.paint, b.div(a.add(b))), off));
+        }); sum.assign(mix(sum, plain, lone));
+        bend.mulAssign(off.oneMinus()); wet.mulAssign(off.oneMinus());
       });
       // (the moss is painted a bright green, and glowed in daylight: it is as light as before, and olive. Wide soft changes of colour, 60 to 100 m)
       const moss: N = smoothstep(0.01, 0.09, sum.g.sub(max(sum.r, sum.b))), tone: N = mix(vec3(0.7, 0.75, 0.8), vec3(1.18, 1.09, 0.98), sin(P.x.mul(0.043).add(P.z.mul(0.061)).sub(P.y.mul(0.052)).add(2.1)).mul(0.3).add(drift.mul(0.2)).add(0.5));

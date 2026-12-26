@@ -32,12 +32,12 @@ describe('the near material of the plain city', () => {
       expect([...seen].sort(), `face ${f}`).toEqual(['false 0', 'false 1', 'true 0', 'true 1']);
     }
   });
-  it('can be written out for the graphics chip, with four reads of the scans, fifteen of the two pictures of rock (the last alone, beyond 140 m), and one of the sheet of runs', () => {
+  it('can be written out for the graphics chip, with four reads of the scans, fourteen of the two pictures of rock (none beyond 140 m), and one of the sheet of runs', () => {
     const pic = (): THREE.CompressedArrayTexture => new THREE.CompressedArrayTexture([{ data: new Uint8Array(16 * SCANS.length), width: 4, height: 4 }] as never, 4, 4, SCANS.length, THREE.RGBA_BPTC_Format), scans = { nodes: {}, colour: pic(), relief: pic() };
     const sheet = new THREE.DataTexture(new Uint8Array(4), 1, 1); sheet.minFilter = THREE.LinearMipmapLinearFilter; sheet.magFilter = THREE.LinearFilter; const palette = Array.from({ length: 200 }, (_, i) => i * 70000), m = cityWalls(palette, float(1) as never, near({ scans: scans as never, dirt: { streaks: sheet } })), g = new THREE.BoxGeometry(); g.setAttribute('tone', new THREE.BufferAttribute(new Uint8Array(24 * 4), 4, true));
     const text = written(new THREE.Mesh(g, m));
     if (process.env.SHOW) writeFileSync(process.env.SHOW, text);
-    expect(text.match(/textureSampleGrad\(/g)?.length).toBe(20); expect(text).toContain('mat3x3');
+    expect(text.match(/textureSampleGrad\(/g)?.length).toBe(19); expect(text).toContain('mat3x3');
     // (nothing that asks its neighbour dots may stand behind the If)
     const of = [...text.matchAll(/var (\w+) : texture_2d_array/g)].map((q) => `textureSampleGrad( ${q[1]},`), at = of.flatMap((q) => [text.indexOf(q), text.lastIndexOf(q)]); expect(of).toHaveLength(2); const inside = text.slice(Math.min(...at), Math.max(...at)); expect(inside).not.toMatch(/dpdx|dpdy|textureSample\(/);
   });
