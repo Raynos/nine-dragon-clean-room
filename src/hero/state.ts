@@ -221,6 +221,10 @@ export interface HeroState {
 export type GroundProbe = ((x: number, z: number, yHint: number) => number) & {
   /** Place a new footfall inside a usable tread, before the boot comes down. */
   plant?: (x: number, z: number, yHint: number, yaw: number) => { x: number; z: number } | null;
+  /** Rise over run along the way he goes, if the asker knows it: then nothing is felt before and behind him. */
+  rise?: () => number;
+  /** How far a sole there is turned down at the toes (rad), looking along `yaw`: from the floor's own slope, if it is known. */
+  tilt?: (x: number, z: number, yaw: number) => number;
 };
 
 export function idleState(): HeroState {

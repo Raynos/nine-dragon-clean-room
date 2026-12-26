@@ -52,10 +52,11 @@ class Foot {
 /** Cadence, in strides a second, and the share of a stride a foot is down, for a ground speed. */
 export function gait(speed: number, sprint: boolean, slope = 0) {
   const run = ss(2.6, 5.6, speed);
-  // on stairs and steep ground the steps come shorter and quicker, or one stride spans three treads and the knee meets the chest
+  // on stairs and steep ground the steps come shorter and quicker, or one stride spans three treads and the knee meets the chest;
+  // and shorter still on the way down, or the foot behind is folded up level under him while the one before him reaches for the next tread
   const steep = ss(0.12, 0.5, Math.abs(slope));
-  const hz = (0.86 + 0.13 * Math.min(speed, 7.5) + (sprint ? 0.12 : 0)) * (1 + 0.5 * steep);
-  const reach = (0.86 - 0.07 * run) * (1 - 0.3 * steep);
+  const hz = (0.86 + 0.13 * Math.min(speed, 7.5) + (sprint ? 0.12 : 0)) * (1 + (slope < 0 ? 0.9 : 0.5) * steep);
+  const reach = (0.86 - 0.07 * run) * (1 - (slope < 0 ? 0.45 : 0.3) * steep);
   const duty = speed > 0.05 ? clamp((reach * hz) / speed, 0.2, 0.62) : 0.62;
   return { hz, duty, run, stride: speed / hz };
 }
@@ -153,6 +154,13 @@ const LEANS = [0.3, 14] as const;
 const LUNGE = [1, 1.3, 1.6, 1.9, 2.2] as const;
 /** how far the hips come down after a leg that has just landed, in a sixtieth of a second */
 const SINKS = 0.04;
+/** s: on a stair he is off it with both feet no longer than on a level floor */ const ALOFT = 0.1;
+/** the spring his hips are on where he goes up or down a stair (1/s), and how much faster or slower than the stair itself they may go (m/s: 3 cm in a sixtieth) */ const GLIDE = { k: 24, most: 1.8 };
+/** m: going up a stair, a foot goes over the line of its edges, and they lie half a tread before the middles it goes from and to */ const EDGE = 0.13;
+/** m: and so far over that line */ const OVER = 0.035;
+/** of half a stride: the longest step down a stair, for one who walks, and for one who runs (kept as short, he came down where the stair was still far under him) */ const STRIDES = 1.2, LEAPS = 1.8;
+/** of its swing: from here on it goes to the tread it has chosen */ const CHOSEN = 0.55; /** m: unless he turns or stops, and it would be this far off */ const ANEW = 0.35; /** (in the last fifth of it no other one at all) */ const LATE = 0.8;
+/** and how early it comes down to that line before it lands, going up. Still a hand over its tread one picture before, it fell the rest at once, and what makes jumps soft (flow.ts) held it up there for as long as it was to stand */ const LOWERS = 2.5;
 /** a foot's least way from its hip, of the leg's length: a knee folded by 160 degrees */
 const FOLD = 0.175;
 /** and in a blow no leg is quite straight: of its length. (From straight, a foot that comes 3 cm nearer throws the knee out by 12) */
@@ -217,7 +225,7 @@ export class Animator {
   private blinkT = 2; private flip = 0;
   private holds: Record<string, { k: number; y: number; from: number; u: number }> = {};
   private restBall: Record<Side, Vector3>; private restVec: Record<Side, Vector3>;
-  private plant: GroundProbe['plant'];
+  private plant: GroundProbe['plant']; private tilt: GroundProbe['tilt'];
   private ballH: number; private s: number; private legMax: number;
   private runBlend = 0;
   /** the weight of the body: which way it leans against a change of speed, as a turn (rad) along the world's x and z, and how
@@ -268,7 +276,7 @@ export class Animator {
   update(dt: number, st: HeroState, ground: GroundProbe | null = null) {
     const S = this.S, p = this.pose, s = this.s;
     const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing);
-    this.plant = ground?.plant;
+    this.plant = ground?.plant; this.tilt = ground?.tilt; const climbs = this.climbs = ground?.rise?.() ?? 0; this.descends = climbs < -0.1; this.stair = ss(0.08, 0.2, Math.abs(climbs));
     const gnd = (x: number, z: number) => (ground ? ground(x, z, st.pos.y) : st.pos.y);
     const vx = st.vel.x, vz = st.vel.z, speed = Math.hypot(vx, vz);
     const vf = vx * sinF + vz * cosF, vs = vx * cosF - vz * sinF;
@@ -367,8 +375,8 @@ export class Animator {
 
     // ---- on foot
     let rise = 0;
-    if (onGround && speed > 0.3) { const ax = (vx / speed) * 0.45, az = (vz / speed) * 0.45; rise = (gnd(st.pos.x + ax, st.pos.z + az) - gnd(st.pos.x - ax, st.pos.z - az)) / 0.9; }
-    this.slope = damp(this.slope, rise, 6, dt);
+    if (onGround && speed > 0.3) if (ground?.rise) rise = ground.rise(); else { const ax = (vx / speed) * 0.45, az = (vz / speed) * 0.45; rise = (gnd(st.pos.x + ax, st.pos.z + az) - gnd(st.pos.x - ax, st.pos.z - az)) / 0.9; }
+    this.slope = damp(this.slope, rise, /* (his first step down is a short one already) */ this.descends && rise < this.slope ? 16 : 6, dt);
     const g = gait(speed, !!st.sprinting, this.slope);
     this.runBlend = damp(this.runBlend, g.run, 8, dt);
     const run = this.runBlend, sprint = st.sprinting ? ss(7, 9.4, speed) : 0;
@@ -662,7 +670,7 @@ export class Animator {
         need = Math.max(need, f.planted ? want : inBlow ? (want - 0.04 * s) * ss(0.7, 1, f.u) : (want - 0.08 * s) * Math.max(ss(0.12, 0, f.u), ss(0.75, 1, f.u), 0.25));
       }
       need = clamp(need, 0, (inBlow ? PULL : 0.32) * s);
-      const was = this.drop, most = 0.035 * s * Math.max(1, dt * 60);
+      const was = this.drop, most = (this.descends ? /* (down a stair he saw it coming, and falls already) */ 0.022 : 0.035) * s * Math.max(1, dt * 60);
       this.drop = need > this.drop ? damp(this.drop, need, 40, dt) : damp(this.drop, need, 9, dt);
       if (need - this.drop > 0.03) this.drop = need - 0.03;
       // (never all at once: a leg may be too short for a picture or two, hips that fall 20 cm in one are seen)
@@ -728,6 +736,7 @@ export class Animator {
     for (const sd of SIDES) if (this.stands[sd]) { const f = this.feet[sd], at = this.flow.set[sd]; f.x += at.x; f.z += at.z; }
     this.settle(p, dt, keeps || stiff || !holds, inBlow);
     this.within(p, dt, stiff || keeps, inBlow, holds);
+    this.glides(p, dt, st.pos.y, speed, holds && !inBlow && !stiff && !keeps);
     // (both hands on one shaft: they go where his hips are carried, and then the left one stays on it, however the arms are)
     const both = carry === 'long' || !!st.pole;
     if (both) for (const sd of SIDES) {
@@ -815,7 +824,7 @@ export class Animator {
       f.x = st.pos.x + cosF * bx + sinF * bz; f.z = st.pos.z - sinF * bx + cosF * bz;
       const step = this.plant?.(f.x, f.z, st.pos.y, st.facing);
       if (step) { f.x = step.x; f.z = step.z; }
-      f.y = gnd(f.x, f.z) + this.ballH; f.yaw = st.facing; f.planted = true; f.u = 1; f.stance = 0; f.slope = 0; f.pitch = 0;
+      f.y = gnd(f.x, f.z) + this.ballH; f.yaw = st.facing; f.planted = true; f.u = 1; f.stance = 0; f.slope = this.tilt?.(f.x, f.z, f.yaw) ?? 0; f.pitch = 0;
     }
   }
 
@@ -847,6 +856,7 @@ export class Animator {
       f.ox = f.x - st.pos.x; f.oz = f.z - st.pos.z; f.fx = f.x; f.fy = f.y; f.fz = f.z; f.fyaw = f.yaw; f.u = 0; f.dur = clamp(f.dur * 0.7, 0.14, 0.22); f.lift = 0.04 * s;
     }
     this.wasMoving = moving;
+    this.aloft = this.feet.L.planted || this.feet.R.planted ? 0 : this.aloft + dt;
     let prev = this.phase;
     if (moving) this.phase = (this.phase + g.hz * dt) % 1;
     for (const sd of SIDES) {
@@ -867,7 +877,15 @@ export class Animator {
         const stance = st.action || st.armed ? 1 : 0, wide = ((st.travelling ? .072 : .045) + stance * (st.travelling ? .079 : .05)) * s * f.sx, stag = (st.leads ? 1 : -1) * ((st.travelling ? .048 : .02) + stance * .1) * s * f.sx;
         tx = base.x + cosF * (rb.x + wide) + sinF * (rb.z + stag); tz = base.z - sinF * (rb.x + wide) + cosF * (rb.z + stag);
       }
-      const step = this.plant?.(tx, tz, st.pos.y, st.facing);
+      // (down a stair no step is longer than the stair's own: the first one, begun on the landing at the landing's stride, went for the fifth tread, half a metre under him and out of his reach)
+      if (moving && this.descends && !f.planted) {
+        const o = this.feet[sd === 'L' ? 'R' : 'L'], dx = vx / speed, dz = vz / speed, by = (tx - (o.planted ? o.x : o.fx)) * dx + (tz - (o.planted ? o.z : o.fz)) * dz - (lerp(STRIDES, LEAPS, g.run) * speed) / g.hz / 2;
+        if (by > 0) { tx -= dx * by; tz -= dz * by; }
+      }
+      // (on a stair one that is nearly there keeps the tread it has chosen: at the edge between two it was drawn over the upper one until it landed on the lower)
+      if (moving && this.stair && !f.planted && f.u > CHOSEN && Math.hypot(tx - f.tx, tz - f.tz) < (f.u > LATE ? 0.6 : this.descends ? 0.2 : ANEW) * s) { tx = f.tx; tz = f.tz; }
+      // (in his stride only a foot that is about to come down looks where: one that stands stays there)
+      const step = moving && (f.planted || f.u < 0.4) ? null : this.plant?.(tx, tz, st.pos.y, st.facing);
       if (step) { tx = step.x; tz = step.z; }
       const other = this.feet[sd === 'L' ? 'R' : 'L'];
       if (f.planted) {
@@ -888,6 +906,8 @@ export class Animator {
           const late = (behind + speed * dt * 0.5 > half + (0.09 * g.run + 0.05) * s || wide) && f.stance > 0.02 && (g.duty < 0.5 || other.planted || other.u > 0.6);
           const byBeat = p0 < g.duty && p1 >= g.duty;
           lift = byBeat || late;
+          // (down a stair the foot he stands on waits for the other one: that one has further to go)
+          if (lift && this.descends && !other.planted && other.u < 0.8 && behind < 0.5 * s) lift = false;
           if (lift) { f.dur = clamp((1 - g.duty) / g.hz, 0.12, 0.5); f.lift = (lerp(0.07, 0.35, g.run) + (st.sprinting ? 0.07 : 0)) * s; }
           if (late && !byBeat) {
             // A foot left behind lifts off the beat, so the beat is moved to where this foot's swing will end: it comes down
@@ -906,7 +926,7 @@ export class Animator {
           const err = Math.hypot(f.x - tx, f.z - tz), yawErr = Math.abs(wrap(f.yaw - st.facing));
           const oErr = Math.hypot(other.x - (2 * base.x - tx), other.z - (2 * base.z - tz));
           lift = mark ? err > .004 * s || yawErr > .09
-            : (err > .09 * s || yawErr > .45) && (err >= oErr * .6 || !other.planted || yawErr > .45);
+            : (err > /* (a heel in the step behind it is not left there) */ (step ? .025 : .09) * s || yawErr > .45) && (!!step || err >= oErr * .6 || !other.planted || yawErr > .45);
           if (lift && !other.planted) lift = other.u > 0.9;
           if (lift) { f.dur = clamp(0.2 + err * 0.25, 0.2, 0.34); f.lift = (clamp(0.03 + err * 0.12, 0.03, 0.09) + (st.life ? 0.045 * Math.min(1, yawErr) : 0)) * s; }
         }
@@ -920,6 +940,12 @@ export class Animator {
         }
       }
       if (!f.planted) {
+        // (the beat of the stair is a quicker one: a foot that set out on the landing comes down by it, or both are in the air down three treads)
+        if (this.stair && moving) {
+          f.dur = Math.min(f.dur, Math.max(0.12, (1 - g.duty) / g.hz));
+          // (and once the other one is off the stair too, the one before him is on it in ALOFT)
+          const other = this.feet[sd === 'L' ? 'R' : 'L']; if (!this.descends && !other.planted && f.u > other.u && f.u < 1) f.dur = Math.min(f.dur, Math.max(0.07, ALOFT - this.aloft) / (1 - f.u));
+        }
         f.u = Math.min(1, f.u + dt / f.dur);
         f.tx = tx; f.tz = tz; f.ty = gnd(tx, tz) + this.ballH;
         const rise = f.ty - f.fy, run = g.run * (moving ? 1 : 0);
@@ -932,18 +958,28 @@ export class Animator {
         // clear whatever is between: lift more when stepping up; a runner's heel peaks early, behind
         const arc = Math.sin(Math.PI * Math.pow(f.u, rise > 0.04 ? 0.7 : lerp(0.9, 0.62, run)));
         // going up, the foot only has to clear the edge of the step: the climb itself lifts the knee
-        f.y = lerp(f.fy, f.ty, rise > 0 ? ss(0, 0.6, f.u) : ss(0.4, 1, f.u)) + (rise > 0.04 ? f.lift * 0.45 + rise * 0.1 : f.lift + Math.abs(rise) * 0.3) * arc;
+        // (going down a stair it comes down with him, not after him: held back at the step it left, it was up at his hip)
+        f.y = lerp(f.fy, f.ty, rise > 0 ? ss(0, 0.6, f.u) : lerp(ss(0.4, 1, f.u), f.u, ss(0.15, 0.45, -rise))) + (rise > 0.04 ? f.lift * 0.45 + rise * 0.1 : f.lift + Math.abs(rise) * 0.3) * arc;
+        // (on a stair no higher than it takes: over the line from the tread it left to the one it goes to by half a riser, where the edges are, and a hand's breadth.
+        // Lifted as on a level floor besides, the shin behind him folded up level, and past it)
+        if (this.stair) {
+          const gx = f.tx - f.fx, gz = f.tz - f.fz, on = clamp(((f.x - f.fx) * gx + (f.z - f.fz) * gz) / Math.max(1e-4, gx * gx + gz * gz), 0, 1);
+          f.y = lerp(f.y, Math.min(f.y, this.descends ? lerp(f.fy, f.ty, on) + 0.12 * s * Math.min(1, 6 * f.u, 6 * (1 - f.u) + 0.2)
+            : lerp(f.fy, f.ty, Math.min(1, on + (EDGE / Math.max(EDGE, Math.hypot(gx, gz))) * Math.min(1, 6 * f.u))) + OVER * s * Math.min(1, 6 * f.u, LOWERS * (1 - f.u))), this.stair);
+        }
         // (one snatched up off the beat has little time for its swing, and was a hand and a half up in its first picture)
-        if (f.torn) f.y = Math.min(f.y, high + RISES * s * dt);
+        if (f.torn) f.y = Math.min(f.y, high + (RISES * s + /* (and up a stair he rises himself) */ Math.max(0, this.climbs) * speed) * dt);
         f.yaw = f.fyaw + wrap(st.facing - f.fyaw) * e;
         // heel up as it leaves, toes up before it lands
-        f.pitch = lerp(lerp(0.55, 1.0, run), 0, ss(0, 0.5, f.u)) * (moving ? 1 : 0.3) - lerp(0.3, 0.06, run) * ss(0.45, 0.8, f.u) * ss(1.02, 0.86, f.u) * (moving ? 1 : 0);
+        // (going down it leaves the step level, over the edge: thrown up behind him, the heel was at his seat)
+        f.pitch = lerp(lerp(0.55, 1.0, run), 0, ss(0, 0.5, f.u)) * (moving ? 1 : 0.3) * (this.descends ? 1 - 0.7 * this.stair : 1) - lerp(0.3, 0.06, run) * ss(0.45, 0.8, f.u) * ss(1.02, 0.86, f.u) * (moving ? 1 : 0);
         f.slope = f.fslope * (1 - e);
         if (f.u >= 1) {
           f.planted = true; f.stance = 0; f.x = f.tx; f.z = f.tz; f.y = f.ty; f.yaw = st.facing;
           // A steel plate is level even when a probe beyond its lip hits
           // the top landing, only half a riser above it.
-          if (step) f.slope = 0;
+          if (this.tilt) f.slope = this.tilt(f.x, f.z, f.yaw);
+          else if (step) f.slope = 0;
           else {
             const fx = Math.sin(f.yaw), fz = Math.cos(f.yaw), d = 0.1 * s;
             const dy = gnd(f.x - fx * d * 1.6, f.z - fz * d * 1.6) - gnd(f.x + fx * d * 0.6, f.z + fz * d * 0.6);
@@ -975,10 +1011,25 @@ export class Animator {
       }
     }
     // (never all at once, however far off he set it down: a leg that is short for a picture is not seen, hips that fall are)
-    if (dt) this.sunk = Math.max(Math.min(need, inBlow ? Math.max(0, 0.085 * this.s - this.drop) : 0.32 * this.s, this.sunk + SINKS * this.s * Math.max(1, dt * 60)), damp(this.sunk, 0, 14, dt));
+    if (dt) this.sunk = Math.max(Math.min(need, inBlow ? Math.max(0, 0.085 * this.s - this.drop) : 0.32 * this.s, this.sunk + (this.descends ? 0.018 : SINKS) * this.s * Math.max(1, dt * 60)), damp(this.sunk, 0, 14, dt));
     if (this.sunk < 1e-4) return;
     p.hips.y -= this.sunk; p.handL.pos.y -= this.sunk; p.handR.pos.y -= this.sunk;
   }
+  /** on his way down a stair: there his whole body falls already, and hips that sank as fast besides were a jolt at every tread */ private descends = false; /** how much of a stair he is on, going up or down it: 0 to 1 */ private stair = 0; /** and how steeply, up or down */ private climbs = 0;
+  /** On a stair his hips go with its slope, on a spring: each tread's drop and each leg's reach came through to them, up to 15 cm in one picture. It may leave a foot a finger's breadth short of its
+   * tread for a moment, which is not seen. On a level floor it is not there at all */
+  private glides(p: Pose, dt: number, base: number, speed: number, holds: boolean): void {
+    const y = base + p.hips.y;
+    // (it begins at the height his hips had in the picture before, or the first tread would still come through)
+    if (holds && this.stair && !this.gliding) { this.gliding = true; this.glideV = 0; }
+    if (!holds || !this.gliding || (!this.stair && Math.abs(this.glide - y) < 0.002) || Number.isNaN(this.glide) || Math.abs(this.glide - y) > 0.6) { this.glide = holds ? y : NaN; this.glideV = 0; this.gliding = false; return; }
+    const way = this.climbs * speed; for (let left = dt; left > 1e-6; left -= 1 / 120) {
+      const h = Math.min(left, 1 / 120); this.glideV = clamp(this.glideV + (GLIDE.k * GLIDE.k * (y - this.glide) - 2 * GLIDE.k * this.glideV) * h, -GLIDE.most * this.s, GLIDE.most * this.s); this.glide += (way + this.glideV) * h;
+    }
+    const by = this.glide - y; p.hips.y += by; p.handL.pos.y += by; p.handR.pos.y += by;
+  }
+  /** s that neither foot has been on the floor */ private aloft = 0;
+  private glide = NaN; private glideV = 0; private gliding = false;
   private sunk = 0; private leans = 0;
   /** Who only stands there stands on his bones: the hips go up until the leg with his weight on it is all but straight (never quite: at the very end of its reach a knee
    * snaps), and the other one keeps a little more bend. A guard keeps the bend it has. On a slope or a stair the leg whose foot is lower is the one that says how high. */

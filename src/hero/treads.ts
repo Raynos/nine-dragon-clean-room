@@ -1,0 +1,142 @@
+// The floor under each of his feet, for the drawn body alone. His capsule is round: on a stair it rests on an edge, up to a third of a metre over the
+// tread that a foot is on, and both feet were drawn at that height. The animator (anim/animator.ts) sets feet on floors, bends the knees and lets the
+// hips down by itself, once it is told where the floor is. Here it is told, with two rays a picture at most.
+//
+// On a level floor the answer is his own height to the last bit, so nothing changes there. It fades in and out over FADE.
+import { G_PLATFORM, type Physics } from '../core/physics';
+import type { GroundProbe, HeroState } from './state';
+
+/** what a ray met: how far off, which way that face looks, and whether it is of something that stays where it is */
+export interface Met { t: number; nx: number; ny: number; nz: number; stays: boolean }
+export type Feels = (x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number) => Met | null;
+
+/** s until his feet are wholly on the treads, or wholly off them */ export const FADE = 0.12;
+/** rays a picture */ export const RAYS = 2;
+/** m: a floor so far under his feet is one a foot goes down to; so far over them, one it steps up to. Beyond that he stands at an edge, or before a crate. On his way up or down a stair a foot is a stride ahead of him or behind: that much of the climb more */
+const LOW = 0.42, HIGH = 0.3, STRIDE = 0.65;
+/** m: walking, that much further down: his body is on its way there */ const AHEAD = 0.16; /** (rise over run, s, s) how steep a stair is taken to be before he is on it; how long before its edge he begins to go down; and how long that takes him */ const PITCH = 0.6, BEFORE = 0.16, TAKES = 0.2;
+/** less climb than this is a level floor */ const LEVEL = 0.03;
+/** m: this near his own height it is the floor he stands on */ const SAME = 0.012;
+/** m and s: a foot that has stayed where it was is not asked for again */ const STILL = 0.004, KEEPS = 0.5;
+/** m: from the ball of his foot to the back of the heel, and to the tip of the boot; how high over the tread the step behind or before it is felt for; the furthest a foot is moved for it */
+const HEEL = 0.19, TOE = 0.1, SHIN = 0.07, MOST = 0.15;
+/** m: standing, a tread deeper than this is out of his reach, and he sets that foot nearer: so far at a time, and so far at most */
+const DEEP = 0.32, NEARER = 0.07, NEAREST = 0.21;
+
+/** a place a foot was asked for. `h`: its floor, null: none to stand on. `felt`: the ways a step was felt for; `by`: how far the foot goes for it, along his facing */
+interface Known { x: number; z: number; y: number; h: number | null; nx: number; ny: number; nz: number; at: number; felt: number; by: number; /** m nearer to him that the foot goes, for a tread within his reach */ near: number }
+
+export class Treads {
+  /** how much of it there is now, 0 to 1 */ on = 0;
+  /** rays sent in this picture */ rays = 0;
+  private time = 0; private readonly known: Known[] = []; private next = 0;
+  private x = 0; private y = 0; private z = 0; private seen = false; private climb = 0; private ux = 0; private uz = 0; private low = LOW; private speed = 0; /** the way down that he sees before him, and how far he has given in to it */ private sees = false; private soon = 0; private stands = true; private steps = -9;
+  private readonly probe: GroundProbe;
+  constructor(private readonly feels: Feels) {
+    this.probe = Object.assign((x: number, z: number, y: number): number => this.floor(x, z, y), {
+      plant: (x: number, z: number, y: number, yaw: number) => this.clear(x, z, y, yaw),
+      rise: (): number => { const c = this.goes; return Math.abs(c) < LEVEL ? 0 : c * this.on; },
+      tilt: (x: number, z: number, yaw: number): number => this.tilt(x, z, yaw),
+    });
+  }
+  /**
+   * Once a picture, before the body. `may`: he is on his own feet and nobody else says how he stands. Gives the body its floor, or null: as if all
+   * were level, which is also what it gets on a floor that is.
+   */
+  for(dt: number, st: HeroState, may: boolean): GroundProbe | null {
+    this.rays = 0; this.time += dt;
+    const { x, y, z } = st.pos, dx = x - this.x, dy = y - this.y, dz = z - this.z, went = Math.hypot(dx, dz);
+    // (how steep the way goes, from the way he went: a ray before him and one behind him would be two more)
+    // (and where he may not, he is in a fight or on a lift: how that goes up and down says nothing of a stair)
+    if (!this.seen || !may || went > 1 || Math.abs(dy) > 0.6) { this.climb = 0; this.known.length = 0; this.next = 0; }
+    else if (went > 1e-4) { this.ux = dx / went; this.uz = dz / went; this.climb += (Math.max(-1.2, Math.min(1.2, dy / went)) - this.climb) * (1 - Math.exp(-went / 0.35)); }
+    this.x = x; this.y = y; this.z = z; this.seen = true; this.stands = st.vel.x * st.vel.x + st.vel.z * st.vel.z < 0.1; this.low = LOW + (this.stands ? 0 : AHEAD);
+    this.speed = Math.hypot(st.vel.x, st.vel.z);
+    this.soon = this.sees && this.speed > 0.3 ? Math.max(-PITCH, this.soon - (dt * PITCH) / TAKES) : Math.min(0, this.soon + (dt * PITCH) / TAKES); this.sees = false;
+    const free = may && st.grounded && st.mode === 'move' && !st.action && !st.clip && !st.blow && !st.load && !st.pole && !st.contact && !st.carried;
+    this.on = Math.max(0, Math.min(1, this.on + (free ? dt : -dt) / FADE));
+    return this.on > 0 && st.grounded ? this.probe : null;
+  }
+  /** how steep his way is: as he has come, or as he is about to go down */
+  private get goes(): number { return this.soon < 0 ? Math.min(this.climb, this.soon) : this.climb; }
+  private find(x: number, z: number, near: number): Known | null {
+    let best: Known | null = null, least = near;
+    for (const k of this.known) { const d = Math.hypot(k.x - x, k.z - z); if (d < least) { least = d; best = k; } }
+    return best;
+  }
+  private fresh(): Known {
+    const k: Known = { x: 0, z: 0, y: 0, h: null, nx: 0, ny: 1, nz: 0, at: 0, felt: 0, by: 0, near: 0 };
+    if (this.known.length < 8) this.known.push(k); else { this.known[this.next] = k; this.next = (this.next + 1) % 8; }
+    return k;
+  }
+  private floor(x: number, z: number, y: number): number {
+    // (his own middle: the cloth asks for it, and there he is where he is)
+    if (Math.abs(x - this.x) + Math.abs(z - this.z) < 1e-6) return y;
+    // (a foot still on its way, further along the stair than he can reach yet: about so high, by the way he has come)
+    const goes = this.goes, more = Math.abs(goes) * STRIDE, along = (x - this.x) * this.ux + (z - this.z) * this.uz, about = y + (more > 0.1 ? goes * along * this.on : 0);
+    if (Math.abs(about - y) > more + 0.1) return about;
+    let k = this.find(x, z, STILL);
+    if (!k || this.time - k.at > KEEPS || Math.abs(k.y - y) > 0.25) {
+      if (this.rays < RAYS) k = this.ask(x, z, y, k); else k ??= this.find(x, z, 0.12);
+    }
+    if (!k) return about;
+    // (a stair down begins between him and there: where, by how deep it is there already)
+    if (!this.stands && this.climb < 0.1 && k.h !== null && along > 0.3 && k.h < y - 0.12 && k.h > y - along) { const edge = along - (y - k.h) / PITCH; if (edge < this.speed * BEFORE) this.sees = true; }
+    if (k.h === null || Math.abs(k.h - y) < SAME) return y;
+    return k.h < y - this.low - more || k.h > y + HIGH + more ? y : y + (k.h - y) * this.on;
+  }
+  private ask(x: number, z: number, y: number, over: Known | null): Known {
+    this.rays++;
+    const more = Math.abs(this.goes) * STRIDE, from = y + HIGH + more + 0.05, hit = this.feels(x, from, z, 0, -1, 0, HIGH + this.low + 2 * more + (this.stands ? 0.1 : 0.6));
+    const k = over ?? this.fresh(); k.x = x; k.z = z; k.y = y; k.at = this.time;
+    // (begun inside something: a wall or a rail beside him, and no floor. And what moves carries him itself)
+    if (!hit || hit.t < 1e-3 || !hit.stays || hit.ny < 0.6) { k.h = null; k.nx = k.nz = 0; k.ny = 1; } else { k.h = from - hit.t; k.nx = hit.nx; k.ny = hit.ny; k.nz = hit.nz; }
+    return k;
+  }
+  /** Where a foot meant for (x, z) goes, so that neither its heel stands in the step behind it nor its toes in the one before it. Null: where it was meant to */
+  private clear(x: number, z: number, y: number, yaw: number): { x: number; z: number } | null {
+    this.floor(x, z, y); const k = this.find(x, z, STILL); if (!k || k.h === null || k.ny < 0.9999) return null;
+    if (this.stands && k.h < y - DEEP) {
+      const dx = this.x - x, dz = this.z - z, l = Math.hypot(dx, dz);
+      for (;;) {
+        if (k.near) {
+          const at = { x: x + (dx / l) * k.near, z: z + (dz / l) * k.near }; this.floor(at.x, at.z, y); const n = this.find(at.x, at.z, STILL);
+          if (!n) return at; /* (not asked yet: in the next picture) */ if (n.h !== null && n.h >= y - DEEP) return this.clear(at.x, at.z, y, yaw) ?? at;
+        }
+        // (nothing nearer either: he stands at an edge)
+        if (k.near + NEARER > Math.min(NEAREST, l)) return null;
+        k.near += NEARER;
+      }
+    }
+    // (a level floor has no steps, and nothing is felt for)
+    if (Math.abs(k.h - y) >= SAME) this.steps = this.time; else if (this.time - this.steps > 1) return null;
+    const sin = Math.sin(yaw), cos = Math.cos(yaw);
+    // (going up it is the toes, going down the heel; standing first the one, then the other)
+    for (const [bit, way, long, may] of [[1, -1, HEEL, this.climb < 0.15], [2, 1, TOE, this.climb > -0.15]] as const) {
+      if (!may || k.felt & bit || k.by || this.rays >= RAYS) continue;
+      this.rays++; k.felt |= bit; const hit = this.feels(x, k.h + SHIN, z, sin * way, 0, cos * way, long);
+      if (hit && hit.t > 1e-3 && hit.stays) k.by = -way * Math.min(MOST, long - hit.t);
+    }
+    if (!k.by) return null;
+    const to = { x: x + sin * k.by, z: z + cos * k.by };
+    // (it is the same tread still)
+    if (!this.find(to.x, to.z, STILL)) Object.assign(this.fresh(), { ...k, x: to.x, z: to.z, felt: 3, by: 0, near: 0 });
+    return to;
+  }
+  /** how far a foot there is turned down at the toes (rad), looking along `yaw` */
+  private tilt(x: number, z: number, yaw: number): number {
+    const k = this.find(x, z, 0.02); if (!k || k.h === null || k.ny > 0.9999) return 0;
+    return Math.atan((k.nx * Math.sin(yaw) + k.nz * Math.cos(yaw)) / k.ny) * this.on;
+  }
+}
+
+/** Gives a body its treads for good. `may`: is he on his own feet now, with nobody else saying how he stands? */
+export function onTreads(body: { ground: GroundProbe | null; update(dt: number, st: HeroState): void }, phys: Pick<Physics, 'cast'>, may: () => boolean): Treads {
+  const treads = new Treads((x, y, z, dx, dy, dz, max) => {
+    const hit = phys.cast(x, y, z, dx, dy, dz, max); if (!hit) return null;
+    return { t: hit.t, nx: hit.nx, ny: hit.ny, nz: hit.nz, stays: !((hit.collider.collisionGroups() >>> 16) & G_PLATFORM) };
+  });
+  const update = body.update.bind(body);
+  body.update = (dt, st) => { body.ground = treads.for(dt, st, may()); update(dt, st); };
+  return treads;
+}

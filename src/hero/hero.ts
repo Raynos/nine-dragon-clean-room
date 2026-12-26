@@ -32,6 +32,7 @@ type Deck = { x: number; y: number; z: number; yaw: number };
 /** The names create() gives its sockets. */
 export type SocketName = 'gripR' | 'gripL' | 'hook' | 'sheath' | 'back' | 'head';
 
+/** m a unit of slope: how far over the treads of a stair he rides on their edges */ const RIDES = 0.25;
 let turns = 0;
 export class Hero {
   /** Add this to the scene. update() places and turns it. */
@@ -79,7 +80,8 @@ export class Hero {
   private st: HeroState = idleState();
   /** For the renderer, at the same instant as the current bones. */
   get grounded(): boolean { return this.st.grounded; }
-  private visY = NaN;
+  /** he is on a lift: his height is the lift's, and only the rest of the step onto it is still softened. (All of it softened, he hung a hand's breadth over its floor all the way down) */ lifted = false;
+  private visY = NaN; private wasY = 0; private lower = 0;
   private caps: { cap: Capsule; a: THREE.Bone; b: THREE.Bone; offA?: THREE.Vector3; offB?: THREE.Vector3 }[] = [];
   private frames = new Map<number, Frame>();
   private lastPos = new THREE.Vector3(1e9, 0, 0);
@@ -155,8 +157,13 @@ export class Hero {
     const calm = this.calm || this.owed > dt * 1.5; dt = Math.min(0.15, this.owed); this.owed = 0;
     const s = this.body.s, src = state ?? this.rest, st = this.st;
     // stairs arrive as jumps in height; the eye gets a ramp
+    if (this.lifted) this.visY += src.pos.y - this.wasY; this.wasY = src.pos.y;
     this.visY = Number.isNaN(this.visY) || !src.grounded || src.carried || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
-    Object.assign(st, src); st.pos = { x: src.pos.x, y: this.visY, z: src.pos.z };
+    // (down a stair that ramp trails a hand's length over him, and his round body rides on the edges, another hand over the treads: his legs did not reach them)
+    // (only while he goes: once he stands, the hips see to it)
+    const down = src.grounded ? Math.max(0, -(this.ground?.rise?.() ?? 0)) : 0, goes = Math.hypot(src.vel.x, src.vel.z), low = down * (Math.min(6, goes) / 16 + RIDES * Math.min(1, goes));
+    this.lower += (low - this.lower) * (1 - Math.exp(-12 * dt));
+    Object.assign(st, src); st.pos = { x: src.pos.x, y: this.visY - this.lower, z: src.pos.z };
     // (what is left out of a state stays as it last was; these are for now only)
     // The rack authors two-handed constraints only while wielding a pole.
     // Letting the last one persist overrides later attacks and speaking hands.
