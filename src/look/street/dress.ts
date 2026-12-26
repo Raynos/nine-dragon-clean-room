@@ -12,6 +12,7 @@ import { TRADES } from '../doors/fronts';
 import { dice, type RGB } from '../stand/street';
 import { drawStretch, hangOn, onStretch, stretches, type Stretch, shrine } from './edges';
 import { BY_DOORS, CUT, HUNG_OUT, PAINTED, TUBES, type SignName, type StreetPrint } from './signs';
+import { HOME_LIGHT, homeLit, quiet } from './tones';
 import { HEAD, onSteps, faults, footAt, joinRails, longOf, onWay, turnOf, type BridgeOver, type Front, type FrontDoor, type StreetPlan, type WayPoint } from './plan';
 
 /** One thing that hangs on a wall or stands before it. The origin is on the wall, +z is the street. */
@@ -35,7 +36,7 @@ interface House { front: Front; at: V3; turn: number; wide: number; low: number;
 export const PIECE = 35, GROUND = 3.7;
 const WALLS: readonly [string, RGB][] = [['concrete-stained', [1.05, 1.02, .98]], ['plaster-mossy', [1, 1, .95]], ['concrete-cast', [1, 1, 1]], ['tile-white', [.72, .8, .76]], ['plaster-pink', [.8, .78, .76]], ['concrete-boards', [1.05, 1.02, 1]], ['plaster-teal', [.8, .86, .84]], ['tile-worn', [1.4, 1.36, 1.3]], ['concrete-plain', [.92, .88, .82]]];
 const LOWER: readonly [string, RGB][] = [['tile-white', [.6, .7, .64]], ['tile-brown', [.95, .88, .82]], ['concrete-stained', [.95, .92, .88]], ['tile-worn', [1.5, 1.45, 1.4]], ['concrete-cast', [.85, .84, .82]]];
-const FRAMES: readonly RGB[] = [[.3, .5, .42], [.55, .28, .2], [.32, .32, .34], [.7, .66, .56]], LIT: readonly RGB[] = [[1.5, .92, .46], [1.5, 1, .55], [1.45, 1.08, .7], [1.5, .8, .36], [.8, 1.15, 1.4], [1.6, .46, .3], [.72, 1.3, .8], [1.5, .62, .95]];
+const FRAMES: readonly RGB[] = [[.3, .5, .42], [.55, .28, .2], [.32, .32, .34], [.7, .66, .56]];
 const PINK: RGB = [1, .16, .5], RED: RGB = [1, .12, .07], GREEN: RGB = [.1, 1, .4], GOLD: RGB = [1, .66, .16], TEAL: RGB = [.1, .9, .85];
 const NEONS: readonly [string, RGB, RGB][] = [['麵', RED, GOLD], ['茶', PINK, PINK], ['藥', PINK, TEAL], ['酒', GREEN, GREEN], ['押', GOLD, RED], ['冰', TEAL, TEAL]];
 const TIN: Paint = { scan: 'roof-tin', tint: [1, 1.05, 1.1], wet: 1, grime: .8 }, SLAB: Paint = { scan: 'concrete-stained', tint: [.7, .7, .7], wet: .9, grime: 1 }, IRON: Paint = { scan: 'metal-flaking', tint: [.8, .74, .7], wet: .9, grime: .9 };
@@ -66,14 +67,14 @@ interface Opening { /** somebody stands at it: how far to the side, 0 to 1 */ wh
 interface Upper { storeys: { y: number; tall: number; holes: Opening[]; rooms: { x0: number; x1: number; y0: number; y1: number; out: number; paint: Paint; holes: Opening[] }[] }[]; paint: Paint; lower: Paint }
 /** The floors over the shops: which windows, which rooms hung on the front, and what people have put outside. */
 function upper(h: House, hung: Hung[]): Upper {
-  const r = dice(h.seed + 5), skin = pick(r, WALLS), tone = 1.1 + r() * .4, tint = skin[1].map((c) => c * tone) as unknown as RGB, paint: Paint = { scan: skin[0], tint, wet: .85, grime: .75 }, below = pick(r, LOWER), n = Math.max(1, Math.round(h.wide / 2.3)), step = h.wide / n, frame = pick(r, FRAMES), out: Upper = { storeys: [], paint, lower: { scan: h.front.base?.scan ?? below[0], tint: h.front.base?.tint ?? below[1], wet: .8, grime: .9 } };
+  const r = dice(h.seed + 5), skin = pick(r, WALLS), tone = 1.1 + r() * .4, tint = skin[1].map((c) => c * tone) as unknown as RGB, paint = quiet({ scan: skin[0], tint, wet: .85, grime: .75 }), below = pick(r, LOWER), n = Math.max(1, Math.round(h.wide / 2.3)), step = h.wide / n, frame = pick(r, FRAMES), out: Upper = { storeys: [], paint, lower: { scan: h.front.base?.scan ?? below[0], tint: h.front.base?.tint ?? below[1], wet: .8, grime: .9 } };
   // (over a narrow way the houses may come close to each other, but daylight and a washing line must still find through)
   const most = Math.max(0, Math.min(1.25, h.over / 2 - 1)); let one = h.seed * 13;
   const put = (part: PartName, x: number, y: number, z: number, o: Partial<Ask> = {}): void => { hung.push({ part, at: from(h, x, y, z), turn: h.turn, ask: { seed: ++one, ...o } }); };
   for (let f = 0; f < h.floors; f++) {
     const y = h.ground + f * h.storey, tall = h.storey, row: Upper['storeys'][number] = { y, tall, holes: [], rooms: [] };
     for (let c = 0; c < n; c++) {
-      const x = step * (c + .5), k = r(), open = (w: number, t: number, sill: number, z = 0): Opening => ({ x: x - w / 2, y: y + sill, w, h: Math.min(t, tall - sill - .3), z, lit: r() < .42 ? .8 + r() * 1.3 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame });
+      const x = step * (c + .5), k = r(), open = (w: number, t: number, sill: number, z = 0): Opening => ({ x: x - w / 2, y: y + sill, w, h: Math.min(t, tall - sill - .3), z, lit: r() < .42 ? homeLit(r()) : 0, room: Math.floor(r() * 8), colour: pick(r, HOME_LIGHT), frame });
       if (isPlain(h, x, step / 2)) { row.holes.push(open(step * .5, 1.3, .8)); continue; }
       if (k < .2 && most > .45 && f > 0) { // a room hung on the front, with a tin roof of its own
         const w = step * (.72 + r() * .24), o = .45 + r() * (most - .45), coat: Paint = { scan: pick(r, ['metal-sheet', 'plaster-mossy', 'roof-tin', 'wood-planks', 'concrete-dark', 'metal-green']), tint: [1.1, 1.1, 1.08], wet: .9, grime: .75 };
@@ -178,7 +179,7 @@ function backWall(s: Shape, long: number, low: number, base: number, top: number
   wallWith(s, [0, low, long, top], holes.filter((q) => q !== null), paint, .16);
   for (const [i, q] of holes.entries()) {
     if (q) { const [x0, y0, x1, y1] = q, leaf: Paint = { scan: 'metal-flaking', tint: pick(r, FRAMES), wet: .7, grime: .85 };
-      if (kinds[i] === 'window') { windowIn(s, { x: x0, y: y0, w: x1 - x0, h: y1 - y0, z: 0, lit: r() < .55 ? .7 + r() * .7 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame: pick(r, FRAMES) }); for (let k = 1; k < 5; k++) s.tube([[x0 + (x1 - x0) * k / 5, y0, .02], [x0 + (x1 - x0) * k / 5, y1, .02]], .012, IRON, 4); s.box([x0 - .07, y0 - .08, 0], [x1 + .07, y0, .1], SLAB, { skip: 'z' }); }
+      if (kinds[i] === 'window') { windowIn(s, { x: x0, y: y0, w: x1 - x0, h: y1 - y0, z: 0, lit: r() < .55 ? homeLit(r()) : 0, room: Math.floor(r() * 8), colour: pick(r, HOME_LIGHT), frame: pick(r, FRAMES) }); for (let k = 1; k < 5; k++) s.tube([[x0 + (x1 - x0) * k / 5, y0, .02], [x0 + (x1 - x0) * k / 5, y1, .02]], .012, IRON, 4); s.box([x0 - .07, y0 - .08, 0], [x1 + .07, y0, .1], SLAB, { skip: 'z' }); }
       else { s.box([x0, y0, -.15], [x1, y1, -.09], leaf, { skip: 'z' }); if (kinds[i] === 'door') { s.box([x0 + .12, y0 + .2, -.09], [x1 - .12, y0 + .95, -.07], leaf, { skip: 'z' }); s.box([x0 + .12, y0 + 1.1, -.09], [x1 - .12, y1 - .2, -.07], leaf, { skip: 'z' }); s.box([x1 - .13, y0 + .98, -.09], [x1 - .07, y0 + 1.1, -.03], IRON, { skip: 'z' }); } else for (let y = y0 + .14; y < y1; y += .19) s.box([x0, y, -.09], [x1, y + .05, -.06], leaf, { skip: 'xz' }); } }
     if (r() < .5 || !q) s.bill(Math.floor(r() * 12), [Math.min(long - .25, Math.max(.25, i * w + .2)), base + 1.35 + r() * .4, .008], .32 + r() * .08);
   }
@@ -212,7 +213,7 @@ function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h]): R
       if (b.kind === 'free') continue;
       const mid = (b.x0 + b.x1) / 2, wide = b.x1 - b.x0, hole: Hole | null = b.door ? [b.door.at - b.door.wide / 2, b.door.y, b.door.at + b.door.wide / 2, b.door.y + b.door.high] : b.kind === 'shop' || b.kind === 'shut' ? [mid - wide / 2 + .25, b.base, mid + wide / 2 - .25, b.base + 2.6] : b.kind === 'home' ? [mid - .75, b.base + 1.1, mid + .75, b.base + 2.4] : null;
       wallWith(s, [b.x0, b.low, b.x1, h.ground], hole ? [hole] : [], u.lower, .3);
-      if (b.kind === 'home' && hole) windowIn(s, { x: hole[0], y: hole[1], w: 1.5, h: 1.3, z: 0, lit: r() < .75 ? 1.2 : 0, room: Math.floor(r() * 8), colour: pick(r, LIT), frame: pick(r, FRAMES), ...(r() < .25 ? { who: .2 + r() * .6 } : {}) });
+      if (b.kind === 'home' && hole) windowIn(s, { x: hole[0], y: hole[1], w: 1.5, h: 1.3, z: 0, lit: r() < .75 ? homeLit(.6) : 0, room: Math.floor(r() * 8), colour: pick(r, HOME_LIGHT), frame: pick(r, FRAMES), ...(r() < .25 ? { who: .2 + r() * .6 } : {}) });
       // bills beside the window, one half over another
       if (b.kind === 'home' && wide > 2.3 && r() < .75) for (let i = 0, n = 1 + Math.floor(r() * 3), x = mid - .75 - Math.min(.45, (wide / 2 - .75) / 2); i < n; i++) s.bill(Math.floor(r() * 12), [x + (r() - .5) * .3, b.base + 1.15 + i * .34 + r() * .1, .008 + i * .002], .32 + r() * .08);
       if (b.kind === 'blank' && wide > .6) for (let i = 0; i < 2 + r() * 3; i++) s.bill(Math.floor(r() * 12), [mid + (r() - .5) * (wide - .5), b.base + 1.2 + r() * .8, .008 + i * .002], .34 + r() * .1);

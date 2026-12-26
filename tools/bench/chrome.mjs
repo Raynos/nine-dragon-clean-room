@@ -1,7 +1,7 @@
 // One Chrome of its own for one timing: opens an address, runs code in it, slows it, presses a key. Used by draws.mjs and
 // new-parts.mjs. It is headless, silent and thrown away afterwards.
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { loadavg, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { clearsUp, endsWithMe } from '../browser-ends.mjs';
@@ -25,14 +25,14 @@ export function overWhenStopped(chrome, dir) {
 
 /** `ready`: code that is true once the page may be timed. An error in the page is thrown here. `free`: pictures come as fast as they can, not 60 a second. */
 export async function withPage(address, ready, work, { free = false, /** what the page says is wrong is written out, and ends nothing */ lets = false } = {}) {
-  clearsUp(); const port = 47800 + (process.pid % 90), dir = mkdtempSync(join(tmpdir(), 'nd-bench-'));
-  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--window-size=1440,900', ...(free ? ['--disable-frame-rate-limit', '--disable-gpu-vsync', '--enable-webgpu-developer-features'] : []), 'about:blank'], { stdio: 'ignore' });
+  clearsUp(); const dir = mkdtempSync(join(tmpdir(), 'nd-bench-'));
+  const chrome = spawn(process.env.CHROME_BIN || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--mute-audio', '--use-mock-keychain', '--password-store=basic', '--enable-unsafe-webgpu', '--window-size=1440,900', ...(free ? ['--disable-frame-rate-limit', '--disable-gpu-vsync', '--enable-webgpu-developer-features'] : []), 'about:blank'], { stdio: 'ignore' });
   let ws;
   // (ended from outside, for example because a quiet window is over: the browser goes too)
   const calm = overWhenStopped(chrome, dir); endsWithMe(chrome, dir, { away: true });
   try {
     let page;
-    for (let i = 0; i < 80 && !page; i++) { await wait(250); page = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).then((l) => l.find((t) => t.type === 'page')).catch(() => null); }
+    for (let i = 0; i < 80 && !page; i++) { await wait(250); /* (Chrome takes a free port itself and writes it into its own folder: a number of ours could be somebody else's browser) */ let port; try { port = readFileSync(join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0]; } catch { continue; } page = await fetch(`http://127.0.0.1:${port}/json`).then((r) => r.json()).then((l) => l.find((t) => t.type === 'page')).catch(() => null); }
     if (!page) throw new Error('Chrome did not start');
     ws = new WebSocket(page.webSocketDebuggerUrl); await new Promise((r) => { ws.onopen = r; });
     let id = 0; const open = new Map(), wrong = [];

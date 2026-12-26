@@ -7,7 +7,7 @@
 // without any, with a cooler or a pipe. Within a house they are alike, but for one in five. A flat is two windows wide, and its lamp and its curtains are its own.
 //
 // Cost: arithmetic only, no picture is read. It stands in the place of two older ones, for homes and for back walls, that were both reckoned at every dot.
-import { cos, abs, dot, float, floor, fract, fwidth, hash, max, min, mix, select as pick, smoothstep, step, vec2, vec3, vec4 } from 'three/tsl';
+import { Fn, If, cos, abs, dot, float, floor, fract, fwidth, hash, max, min, mix, select as pick, smoothstep, step, vec2, vec3, vec4 } from 'three/tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -18,7 +18,14 @@ export interface Front {
   /** the wall's own number */ own: N; /** how much of `across`, and of a metre, one dot covers */ side: N; soft: N;
   /** the wall's paint as its designer gave it */ base: N; /** where the plaster has come off, and where the rain has left its stains, 0 to 1 */ patch: N; stain: N;
   /** m over the ground of the cube */ y: N; /** m along the wall */ along: N; /** 1 right before one's eyes, 0 from 40 m on */ near: N;
+  /** its place on the ground, a little inside the wall, in pieces of 26 m: from afar what stands on one of them is one house, however many boxes its wall is made of */ plot: N;
 }
+/** the grounds by which houses are told apart from afar: pale plaster, brick, washed blue-green, bare concrete */
+const GROUNDS = [[.66, .6, .49], [.3, .115, .07], [.13, .3, .3], [.25, .255, .275]] as const;
+/** the long signs down a house's edge: red, sea green, amber, rose */
+const TUBES = [[1, .1, .05], [.1, .95, .72], [1, .55, .12], [1, .2, .5]] as const;
+/** pieces of 26 m, made uneven: houses of some 19 to 40 m, no two alike */
+const uneven = (v: N): N => v.add(cos(v.mul(2.3)).mul(.16));
 /** the washes of the houses: ochre, jade, rose, sky, cream, brick, sea green, and bare lime */
 const WASH = [[1.02, .72, .36], [.5, .82, .66], [1, .6, .54], [.52, .72, .96], [1.02, .94, .74], [.86, .42, .32], [.36, .68, .7], [.84, .84, .82]] as const;
 /** shutters, rails and washing */
@@ -27,47 +34,79 @@ const list = (all: readonly (readonly [number, number, number])[], k: N): N => {
 /** 1 between a and b, its edges as soft as a dot */
 const box = (x: N, a: N, b: N, w: N): N => smoothstep(float(a).sub(w), float(a).add(w), x).mul(smoothstep(float(b).sub(w), float(b).add(w), x).oneMinus());
 /** thin lines, `wide` of the way from one to the next; from afar their mean */
-const lines = (at: N, wide: number): N => { const w: N = fwidth(at); return mix(smoothstep(float(wide / 2), w.add(wide / 2), abs(fract(at).sub(.5))).oneMinus(), float(wide), smoothstep(.25, .8, w)); };
+const lines = (at: N, wide: number, /** how much of `at` one dot covers */ w: N = fwidth(at)): N => mix(smoothstep(float(wide / 2), w.add(wide / 2), abs(fract(at).sub(.5))).oneMinus(), float(wide), smoothstep(.25, .8, w));
 
-export function facade({ no, across, storey, high, tall, own, side, soft, base, patch, stain, y, along, near }: Front): { colour: N; shine: N } {
+type Wall = Pick<Front, 'no' | 'across' | 'storey' | 'high' | 'tall' | 'own' | 'side' | 'soft' | 'patch' | 'along' | 'near'> & { /** the house's wash, ready mixed */ paint: N };
+/** the wall alone: its wash, bare brick where the plaster is off, a darker course at every floor, and a pipe where two houses meet */
+function bricksOf({ no, across, storey, high, tall, own, side, soft, paint, patch, along, near }: Wall): { wall: N; course: N; pipes: N } {
+  const shift: N = floor(own.mul(1.7)), house: N = floor(no.add(shift).div(4)), tier: N = floor(storey.add(own.mul(3)).div(7)), H: N = hash(house.mul(13).add(tier.mul(71)).add(own.mul(29)).add(1700)), h = (k: number): N => fract(H.mul(k)), inHouse: N = fract(no.add(shift).add(across).div(4)).mul(4);
+  const row: N = high.div(.15), bricks: N = max(lines(row, .16), lines(along.div(.42).add(floor(row).mod(2).mul(.5)), .07)), brick: N = mix(vec3(.2, .105, .075), vec3(.24, .22, .19), bricks.mul(near.mul(.6).add(.2))), course: N = max(box(high, -.1, .14, soft), box(high, tall.sub(.05), tall.add(1), soft)), pipe: N = box(inHouse, -1, .035, side), pipe2: N = box(inHouse, 2.02, 2.05, side).mul(step(.5, h(41)));
+  return { wall: mix(paint, brick, patch.mul(mix(float(.45), float(.8), h(73)))), course, pipes: max(pipe, pipe2).mul(.75) };
+}
+/** a wall whose windows stand before it as things of their own (src/look/parts/middle.ts) */
+export function wallOf(w: Wall): N { const { wall, course } = bricksOf(w); return wall.mul(course.mul(.26).oneMinus()); }
+
+/** the light of a house from afar, before the gap between two of them: groups of windows, stairwells and long signs. `B` is the house's number, `front` m from its middle */
+function lampsAfar({ along, y, high, soft, front, blur, hole, flat, B }: Record<'along' | 'y' | 'high' | 'soft' | 'front' | 'blur' | 'hole' | 'flat' | 'B', N>): N {
+  const b = (n: number): N => fract(B.mul(n));
+  const group: N = hash(floor(along.div(11)).add(400).mul(7).add(floor(y.div(9)).mul(983)).add(floor(B.mul(97))).add(3700)).toVar(), lampAfar: N = select(fract(group.mul(23)).lessThan(.78), vec3(1, .58, .27), vec3(.7, .86, 1)), lit: N = step(.52, group).mul(step(.3, fract(flat.mul(131))));
+  // (and lines for the eye to hold on to from 300 m: in half of the houses the windows of a stairwell one over the other, and down the edge of one in four a long sign)
+  const well: N = b(13).sub(.5).mul(13), climbs: N = box(front, well.sub(.9), well.add(.9), blur).mul(step(.5, b(71))).mul(step(.3, hash(floor(y.div(38).add(b(5))).add(floor(B.mul(977)).mul(41)).add(60)))), stairs: N = climbs.mul(box(high, .5, 2.3, soft)), tube: N = mix(vec3(1, .66, .36), vec3(.72, 1, .82), step(.6, b(19)));
+  const down: N = fract(y.div(74).add(b(83))).mul(74), long: N = b(47).mul(13).add(15), sign: N = box(front, 10.1, 11.7, blur).mul(box(down, 8, long.add(8), soft)).mul(step(.74, b(29))), says: N = box(fract(down.div(1.7)), .14, .86, soft.div(1.7)).mul(.75).add(.25);
+  const homesAfar: N = lampAfar.mul(lit).mul(hole).mul(fract(group.mul(57)).mul(.5).add(.5)).mul(.85), all: N = mix(mix(homesAfar, tube.mul(.62), stairs), list(TUBES, b(67)).mul(says).mul(.8), sign);
+  return all;
+}
+
+export function facade({ no, across, storey, high, tall, own, side, soft, base, patch, stain, y, along, near, plot }: Front): { colour: N; shine: N; /** 1 where only the far form is left */ far: N } {
+  // from far off, where a window is a few dots wide: 0 up to some 200 m, 1 from some 500 m. There a cell's own colours are only noise, as rust is: so each house has one paint from its foot to its roof, its storeys show as
+  // lines, its windows are dark alike, and the lamps burn in groups in the colours of lamps
+  const far: N = smoothstep(.07, .17, side).toVar(), here: N = far.oneMinus();
+  // which house that is, its number and its ground, never the same as next door's; m along its front from its middle; and between two of them a gap of some 1.6 m, in the shade from top to bottom
+  const lot: N = floor(vec2(uneven(plot.x), uneven(plot.y))), B: N = hash(lot.x.add(400).mul(131).add(lot.y.add(400)).add(5200)).toVar(), b = (n: number): N => fract(B.mul(n)), ground: N = fract(lot.x.add(lot.y.mul(2)).add(801).div(4)).add(.01), front: N = fract(uneven(along.div(26))).sub(.5).mul(26).toVar(), blur: N = max(fwidth(along), .02).mul(.5), gap: N = smoothstep(float(12.2).sub(blur), float(12.2).add(blur), abs(front)).mul(far);
   // whose house it is: four windows wide on most walls, and seven storeys high; then another begins
-  const shift: N = floor(own.mul(1.7)), house: N = floor(no.add(shift).div(4)), tier: N = floor(storey.add(own.mul(3)).div(7)), H: N = hash(house.mul(13).add(tier.mul(71)).add(own.mul(29)).add(1700)).toVar(), h = (k: number): N => fract(H.mul(k)), cell: N = hash(no.mul(3).add(storey.mul(127)).add(own.mul(31)).add(500)).toVar(), c = (k: number): N => fract(cell.mul(k)), inHouse: N = fract(no.add(shift).add(across).div(4)).mul(4);
+  const shift: N = floor(own.mul(1.7)), house: N = floor(no.add(shift).div(4)), tier: N = floor(storey.add(own.mul(3)).div(7)), H: N = hash(house.mul(13).add(tier.mul(71)).add(own.mul(29)).add(1700)).toVar(), h = (k: number): N => fract(H.mul(k)), cell: N = hash(no.mul(3).add(storey.mul(127)).add(own.mul(31)).add(500)).toVar(), c = (k: number): N => fract(cell.mul(k));
   const up: N = smoothstep(70, 300, y), odd: N = step(.8, c(53)), K: N = select(odd.greaterThan(.5), c(131), h(37)).toVar(), barred: N = step(K, .24), wide: N = step(.24, K).mul(step(K, .5)), balcony: N = step(.5, K).mul(step(K, .78)), shut: N = step(.78, K), some: N = step(.1, c(17));
   // the opening: from left to right (0 to 1), from below to above (m)
   const x0: N = barred.mul(.3).add(wide.mul(.14)).add(balcony.mul(.16)).add(shut.mul(.32)).add(h(91).mul(.06)).toVar(), x1: N = barred.mul(.68).add(wide.mul(.84)).add(balcony.mul(.82)).add(shut.mul(.66)).toVar(), y0: N = barred.mul(1.3).add(wide.mul(.92)).add(balcony.mul(.12)).add(shut.mul(.8)).toVar(), y1: N = float(2.36).add(h(57).mul(.2)).toVar();
   const hole: N = box(across, x0, x1, side).mul(box(high, y0, y1, soft)).mul(some).toVar(), rim: N = box(across, x0.sub(.028), x1.add(.028), side).mul(box(high, y0.sub(.09), y1.add(.07), soft)).mul(some).mul(hole.oneMinus()), k: N = across.sub(x0).div(x1.sub(x0)).toVar();
   // its wall: the house's wash, lighter or darker, a course at every floor, a pipe where two houses meet, and bare brick where the plaster is off
-  const wash: N = list(WASH, h(7)), grey: N = dot(base, vec3(.3, .55, .15)), paint: N = mix(base.mul(h(19).mul(.35).add(.62)), max(grey, .16).mul(wash).mul(h(23).mul(.5).add(.95)), up.mul(.6).add(.32));
-  const row: N = high.div(.15), bricks: N = max(lines(row, .16), lines(along.div(.42).add(floor(row).mod(2).mul(.5)), .07)), brick: N = mix(vec3(.2, .105, .075), vec3(.24, .22, .19), bricks.mul(near.mul(.6).add(.2))), course: N = max(box(high, -.1, .14, soft), box(high, tall.sub(.05), tall.add(1), soft)), pipe: N = box(inHouse, -1, .035, side), pipe2: N = box(inHouse, 2.02, 2.05, side).mul(step(.5, h(41)));
-  let q: N = mix(paint, brick, patch.mul(mix(float(.45), float(.8), h(73))));
+  const wash: N = list(WASH, h(7)), grey: N = dot(base, vec3(.3, .55, .15)), block: N = list(GROUNDS, ground).mul(b(31).mul(.7).add(.65)).mul(min(grey, .5).mul(.9).add(.72)), painted: N = mix(base.mul(h(19).mul(.35).add(.62)), max(grey, .16).mul(wash).mul(h(23).mul(.5).add(.95)), up.mul(.6).add(.32)), paint: N = mix(painted, block, far.mul(.85));
+  const { wall, course, pipes } = bricksOf({ no, across, storey, high, tall, own, side, soft, paint, patch: patch.mul(far.mul(.8).oneMinus()), along, near }); let q: N = wall;
   // what the rain draws under a sill, and the shade in which a balcony puts the wall
-  const wept: N = box(across, x0.add(.04), x1.sub(.04), side.add(.03)).mul(smoothstep(0, 1.1, high)).mul(step(high, y0.sub(.08))).mul(some); q = q.mul(wept.mul(.34).oneMinus()).mul(course.mul(.26).oneMinus());
-  q = mix(q, vec3(.1, .09, .085), max(pipe, pipe2).mul(.75)); q = mix(q, mix(vec3(.3, .29, .27), paint.mul(1.25), h(29)), rim);
+  const wept: N = box(across, x0.add(.04), x1.sub(.04), side.add(.03)).mul(smoothstep(0, 1.1, high)).mul(step(high, y0.sub(.08))).mul(some); q = q.mul(wept.mul(.34).oneMinus()).mul(course.mul(far.mul(.24).add(.26)).oneMinus());
+  q = mix(q, vec3(.1, .09, .085), pipes); q = mix(q, mix(vec3(.3, .29, .27), paint.mul(1.25), h(29)), rim);
   // the glass: dark, with the light of the sky in its upper part; frames, bars, or an old blind
   const pane: N = mix(vec3(.022, .028, .036), vec3(.1, .125, .15), smoothstep(y0, y1, high).mul(c(97))), bar: N = max(max(box(k, .32, .35, side), box(k, .65, .68, side)).mul(wide), max(box(k, .485, .515, side), box(high, 1.86, 1.92, soft)).mul(max(shut, balcony))), grid: N = max(lines(k.mul(7), .2), lines(high.div(.5), .1)).mul(barred), blind: N = step(.64, c(211)).mul(step(mix(y0, y1, c(311).mul(.7).add(.1)), high)), cloth: N = list(GAY, c(401)).mul(.55).add(.12).mul(lines(high.div(.07), .34).mul(near).mul(.45).oneMinus());
   // (its reveal lies in the shade: without that a window is a dark sheet stuck on to the wall)
-  const reveal: N = max(box(high, y1.sub(.16), y1.add(.1), soft), box(k, -.1, .06, side)); q = mix(q, mix(mix(pane, cloth, blind), vec3(.16, .14, .12), max(bar, grid.mul(.8))).mul(reveal.mul(.6).oneMinus()), hole);
+  const reveal: N = max(box(high, y1.sub(.16), y1.add(.1), soft), box(k, -.1, .06, side)); q = mix(q, mix(mix(pane, cloth, blind.mul(here)), vec3(.16, .14, .12), max(bar, grid.mul(.8))).mul(reveal.mul(.6).oneMinus()), hole);
   // shutters to both sides of it, their slats and their colour
-  const wing: N = max(box(across, x0.sub(.17), x0.sub(.02), side), box(across, x1.add(.02), x1.add(.17), side)).mul(box(high, y0.sub(.03), y1.add(.03), soft)).mul(shut).mul(some), gay: N = list(GAY, h(61)); q = mix(q, gay.mul(up.mul(.5).add(.5)).mul(lines(high.div(.11), .3).mul(.4).oneMinus()).mul(stain.mul(.3).oneMinus()), wing);
+  const wing: N = max(box(across, x0.sub(.17), x0.sub(.02), side), box(across, x1.add(.02), x1.add(.17), side)).mul(box(high, y0.sub(.03), y1.add(.03), soft)).mul(shut).mul(some), gay: N = list(GAY, h(61)); q = mix(q, gay.mul(up.mul(.5).add(.5)).mul(lines(high.div(.11), .3).mul(.4).oneMinus()).mul(stain.mul(.3).oneMinus()), wing.mul(far.mul(.8).oneMinus()));
   // a balcony: its slab, a rail of bars or a painted parapet, and what hangs over it to dry
   const on: N = balcony.mul(some), span: N = box(across, .06, .94, side), solid: N = step(.45, h(83)), rail: N = span.mul(box(high, .14, 1.06, soft)).mul(on), slab: N = span.mul(box(high, -.02, .16, soft)).mul(on), bars: N = max(max(lines(across.mul(26), .24), box(high, .98, 1.06, soft)), solid), over: N = span.mul(box(high, 1.06, 2.75, soft)).mul(on);
-  q = q.mul(over.mul(hole.oneMinus()).mul(.38).oneMinus()); q = mix(q, mix(vec3(.07, .075, .075), mix(paint.mul(1.2), gay, step(.5, h(89))).mul(stain.mul(.35).oneMinus()), solid), rail.mul(bars)); q = mix(q, vec3(.33, .32, .3), slab);
-  const piece: N = floor(across.mul(6)), what: N = fract(cell.mul(77).add(piece.mul(.37))), hung: N = box(fract(across.mul(6)), .1, .9, side.mul(6)).mul(box(high, float(1.02).sub(what.mul(.6)), 1.12, soft)).mul(step(.45, fract(what.mul(13)))).mul(step(.5, c(173))).mul(span).mul(on); q = mix(q, list(GAY, fract(what.mul(29))).mul(1.15).add(.08), hung);
+  q = q.mul(over.mul(hole.oneMinus()).mul(.38).oneMinus()); q = mix(q, mix(vec3(.07, .075, .075), mix(paint.mul(1.2), gay, step(.5, h(89))).mul(stain.mul(.35).oneMinus()), solid), rail.mul(bars).mul(far.mul(.6).oneMinus())); q = mix(q, vec3(.33, .32, .3), slab);
+  const piece: N = floor(across.mul(6)), what: N = fract(cell.mul(77).add(piece.mul(.37))), hung: N = box(fract(across.mul(6)), .1, .9, side.mul(6)).mul(box(high, float(1.02).sub(what.mul(.6)), 1.12, soft)).mul(step(.45, fract(what.mul(13)))).mul(step(.5, c(173))).mul(span).mul(on); q = mix(q, list(GAY, fract(what.mul(29))).mul(1.15).add(.08), hung.mul(here));
   // a cooler under one window of four, with its fan and its drip, and a tin hood over some
   const cools: N = step(.74, c(229)).mul(barred.add(wide)).mul(some), cooler: N = box(across, .52, .8, side).mul(box(high, .3, .76, soft)).mul(cools), drip: N = box(across, .6, .64, side.add(.01)).mul(box(high, -1, .3, soft)).mul(cools); q = mix(q.mul(drip.mul(.4).oneMinus()), vec3(.46, .46, .43).mul(lines(high.div(.09), .4).mul(box(across, .54, .68, side)).mul(.6).oneMinus()).mul(stain.mul(.4).oneMinus()), cooler);
-  const hood: N = box(across, x0.sub(.06), x1.add(.06), side).mul(box(high, y1.add(.06), y1.add(.24), soft)).mul(step(.62, h(101))).mul(balcony.oneMinus()).mul(some); q = mix(q, mix(vec3(.3, .33, .32), gay.mul(.8), step(.5, h(103))).mul(lines(across.mul(18), .3).mul(.3).oneMinus()), hood);
+  const hood: N = box(across, x0.sub(.06), x1.add(.06), side).mul(box(high, y1.add(.06), y1.add(.24), soft)).mul(step(.62, h(101))).mul(balcony.oneMinus()).mul(some); q = mix(q, mix(vec3(.3, .33, .32), gay.mul(.8), step(.5, h(103))).mul(lines(across.mul(18), .3).mul(.3).oneMinus()), hood.mul(far.mul(.8).oneMinus()));
   // whose light is on: a flat is two windows wide. Lamps, tubes, a red shrine, a blue screen; a curtain drawn half across, or one of colour
   const flat: N = hash(floor(no.div(2)).add(storey.mul(29)).add(own.mul(53)).add(7)).toVar(), l = (n: number): N => fract(flat.mul(n)), awake: N = step(float(.67).add(up.mul(-.03)), flat), hue: N = select(l(91).lessThan(.62), mix(vec3(1, .48, .17), vec3(1, .72, .4), l(37)), select(l(91).lessThan(.8), vec3(.62, .86, 1), select(l(91).lessThan(.9), vec3(1, .24, .12), vec3(.5, 1, .74)))), drawn: N = mix(float(1), float(.3), step(l(17).mul(1.6), k)), lamp: N = mix(float(.45), float(1.3), smoothstep(y0, y1, high)), shade: N = mix(vec3(1), list(GAY, l(59)).mul(1.6).add(.25), step(.7, l(43)));
   // (close by a curtain hangs in folds, not two alike, and is darker at its hem: a whole window of one glowing colour was a sheet of card. An old blind has its slats)
   const veiled: N = max(step(.7, l(43)), step(l(17).mul(1.6), k)), fold: N = cos(k.mul(l(67).mul(16).add(30)).add(cos(k.mul(9).add(l(71).mul(6))).mul(1.6))).mul(.5).add(.5), folds: N = mix(float(1), fold.mul(.62).add(.38).mul(smoothstep(y0.sub(.1), y0.add(.45), high).mul(.4).add(.6)), veiled.mul(near));
   const shine: N = hue.mul(shade).mul(drawn).mul(folds).mul(lamp).mul(l(23).mul(l(23)).mul(1.9).add(.35)).mul(hole).mul(max(bar, grid.mul(.8)).oneMinus()).mul(awake).mul(rail.mul(bars).oneMinus()).mul(hung.oneMinus());
-  return { colour: min(q, .9), shine };
+  // (from afar: homes that are up lie beside and over each other, four windows by three storeys, and of all windows a third is lit. Three groups of four are amber, one is cool)
+  // (all that only where some of it shows: from 200 m on. What it needs is worked out before the question, or the chip would have it in one branch only)
+  const shineAfar: N = Fn(() => {
+    const sum: N = vec3(0).toVar(), a: N = vec4(along, y, high, soft).toVar(), g: N = vec4(front, blur, hole, flat).toVar(), own2: N = vec2(B, gap).toVar();
+    If(far.greaterThan(0), () => { sum.assign(lampsAfar({ along: a.x, y: a.y, high: a.z, soft: a.w, front: g.x, blur: g.y, hole: g.z, flat: g.w, B: own2.x }).mul(own2.y.oneMinus())); }); return sum;
+  })();
+  q = mix(q, q.mul(.09), gap);
+  return { colour: min(q, .9), shine: mix(shine, shineAfar, far), far };
 }
 
 /** The top of a house, for whoever flies over it: rolls of felt laid side by side and mended, or a coat of red, green or blue against the rain, worn pale where people walk */
-export function roofTop({ at, own, base, stain, trod, y, soft }: { /** its place on the ground, m */ at: N; own: N; base: N; stain: N; /** a slow noise, 0 to 1 */ trod: N; y: N; soft: N }): N {
+export function roofTop({ at, own, base, stain, trod, y, soft, covers = fwidth(at) }: { /** its place on the ground, m */ at: N; /** m that one dot covers, both ways: for whoever asks behind an If */ covers?: N; own: N; base: N; stain: N; /** a slow noise, 0 to 1 */ trod: N; y: N; soft: N }): N {
   const h = (n: number): N => fract(hash(own.mul(17).add(4100)).mul(n)), up: N = smoothstep(70, 300, y), sheet: N = at.div(vec2(1.1, 4.2)), roll: N = floor(sheet), one: N = hash(roll.x.mul(7).add(roll.y.mul(131)).add(own).add(9000)), fine: N = smoothstep(.5, .1, soft);
-  const coat: N = list([[.42, .16, .1], [.2, .3, .22], [.21, .2, .19], [.36, .34, .3], [.16, .26, .36], [.44, .3, .17]], h(3)), felt: N = coat.mul(one.mul(.45).add(.78)), seam: N = max(lines(sheet.x, .035), lines(sheet.y, .012)).mul(fine), mended: N = step(.9, one);
+  const coat: N = list([[.42, .16, .1], [.2, .3, .22], [.21, .2, .19], [.36, .34, .3], [.16, .26, .36], [.44, .3, .17]], h(3)), felt: N = coat.mul(one.mul(.45).add(.78)), seam: N = max(lines(sheet.x, .035, covers.x.div(1.1)), lines(sheet.y, .012, covers.y.div(4.2))).mul(fine), mended: N = step(.9, one);
   const path: N = smoothstep(.06, .015, abs(trod.sub(.5))), wet: N = smoothstep(.62, .72, stain.mul(.6).add(trod.mul(.45)));
   let c: N = mix(base.mul(.7), felt, up.mul(.5).add(.35)); c = mix(c, vec3(.13, .13, .135), mended.mul(.7)); c = c.mul(seam.mul(.45).oneMinus()); c = mix(c, c.mul(1.35).add(.05), path.mul(.6)); return c.mul(wet.mul(.35).oneMinus());
 }

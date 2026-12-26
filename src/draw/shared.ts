@@ -104,6 +104,13 @@ export class SharedMeshes {
     all.start = all.indexStart + start; all.count = Math.min(count, all.indexCount - start);
   }
 
+  /** Draws only these stretches of its triangles, from and how many numbers of `all`, the index it came with: they are packed one behind the other, so what is left out costs nothing */
+  only(id: string, all: ArrayLike<number>, stretches: readonly (readonly [from: number, count: number])[]): void {
+    const p = this.need(id), index = p.set.mesh.geometry.index!, to = index.array as Uint32Array, its = (p.set.mesh as unknown as { _geometryInfo: { vertexStart: number; indexStart: number; start: number; count: number }[] })._geometryInfo[p.geometry]!;
+    let at = its.indexStart; const { vertexStart: v } = its; for (const [from, count] of stretches) for (let i = from, end = from + count; i < end; i++) to[at++] = all[i]! + v;
+    its.start = its.indexStart; its.count = at - its.indexStart; if (its.count) { index.addUpdateRange(its.indexStart, its.count); index.needsUpdate = true; }
+  }
+
   remove(id: string): void {
     const p = this.pieces.get(id); if (!p) return;
     p.set.mesh.deleteInstance(p.instance);

@@ -1,0 +1,46 @@
+// The painter of the fronts: whatever happens to a cell while it is near, its walls stand in every picture.
+import * as THREE from 'three/webgpu';
+import { expect, test } from 'vitest';
+import type { Box } from '../../src/fronts/around';
+import { Maker } from '../../src/fronts/make';
+import { CityFronts, packFronts } from '../../src/fronts/plain';
+import type { Answer, Wish } from '../../src/fronts/worker';
+import { Fronts } from '../../src/zone/city/painters/fronts';
+
+const house = (x: number): Box => ({ x, y: 26, z: 16, hx: 6, hy: 6.5, hz: 6, paint: { as: 64, tint: 1, pitch: 2.9 } }), houses = [house(10), house(40)], cell = '4,0,4', street: Box = { x: 26, y: 19.75, z: 26, hx: 30, hy: .25, hz: 4, paint: { as: 18, tint: 1 } };
+const parts = (of: Box[]): never => of.map((b, no) => ({ no, kind: 'house', cell, x: b.x, y: b.y, z: b.z, tint: 0x9a8f7c, boxes: [b] })) as never;
+/** the worker's part, answering when it is told to */
+function rig(): { is: Fronts; scene: THREE.Scene; answers(): void } {
+  const m = new Maker(new CityFronts(packFronts([...houses, street]))), late: Answer[] = [], scene = new THREE.Scene(), mat = new THREE.MeshBasicMaterial() as THREE.Material;
+  const port = { onmessage: null as ((e: MessageEvent) => void) | null, onerror: null, terminate: () => undefined, postMessage: (w: Wish) => { if ('open' in w) return; if ('stands' in w) { m.stands(w.stands, w.houses); return; } late.push('flat' in w ? { n: w.n, ms: 0, flat: m.flat(w.flat, w.at, w.rest) } : { n: w.n, ms: 0, made: 'far' in w ? m.far(w.far) : m.near(w.near) }); } };
+  const is = new Fronts({ scene, phone: false, plain: mat } as never, '', { walls: mat, leaves: mat, washing: mat, awnings: mat, goods: mat }, mat, { solid: mat, bars: mat }, { atlas: { rect: () => [0, 0, 1, 1], get: () => [0, 0, 1, 1] } as never, mat }, port as never);
+  return { is, scene, answers: () => { for (const data of late.splice(0)) port.onmessage?.({ data } as MessageEvent); } };
+}
+/** what of a mesh is drawn, and where it stands: of shared buffers each piece by itself, or holes and hidden pieces would count */
+function drawnOf(q: THREE.Mesh): [from: number, count: number, m: THREE.Matrix4][] {
+  const many = q as unknown as { isBatchedMesh?: boolean; _instanceInfo: { active: boolean; visible: boolean; geometryIndex: number }[]; _geometryInfo: { start: number; count: number }[]; getMatrixAt(i: number, m: THREE.Matrix4): THREE.Matrix4 };
+  if (!many.isBatchedMesh) return [[0, q.geometry.index!.count, q.matrixWorld]];
+  return many._instanceInfo.flatMap((n, i) => { if (!n.active || !n.visible) return []; const g = many._geometryInfo[n.geometryIndex]!; return [[g.start, g.count, many.getMatrixAt(i, new THREE.Matrix4()).premultiply(q.matrixWorld)] as [number, number, THREE.Matrix4]]; });
+}
+/** m² of upright wall seen from the street side (+z), of all that is in the scene */
+function walls(scene: THREE.Scene, x: number): number {
+  let sum = 0; const [a, b, c] = [0, 1, 2].map(() => new THREE.Vector3()) as [THREE.Vector3, THREE.Vector3, THREE.Vector3]; scene.updateMatrixWorld(true);
+  scene.traverse((o) => { const q = o as THREE.Mesh; if (!q.isMesh || !q.visible) return; const p = q.geometry.attributes.position!, i = q.geometry.index!; for (const [from, count, m] of drawnOf(q)) for (let k = from; k < from + count; k += 3) { [a, b, c].forEach((v, e) => v.fromBufferAttribute(p, i.getX(k + e)).applyMatrix4(m)); if (Math.abs((a.x + b.x + c.x) / 3 - x) > 6.2 || Math.min(a.z, b.z, c.z) < 21.9 || Math.max(a.z, b.z, c.z) > 22.004) continue; const n = b.clone().sub(a).cross(c.clone().sub(a)); if (n.z > 0) sum += n.z / 2; } });
+  return sum;
+}
+// (less what the street hides at its foot)
+const FULL = 12 * 13;
+
+test('its walls stand before the worker has answered, and after', () => {
+  const { is, scene, answers } = rig(); is.stands(cell, parts(houses)); is.near(cell, true); expect(walls(scene, 10)).toBeGreaterThan(FULL - 4); answers(); expect(walls(scene, 10)).toBeGreaterThan(FULL - 4); is.near(cell, false); expect(walls(scene, 10)).toBe(0);
+});
+test('a district opens and takes one house away: the other one stays', () => {
+  const { is, scene, answers } = rig(); is.stands(cell, parts(houses)); is.near(cell, true); answers();
+  is.stands(cell, parts([houses[1]!])); expect(walls(scene, 10)).toBe(0); expect(walls(scene, 40)).toBeGreaterThan(FULL - 4); answers(); expect(walls(scene, 10)).toBe(0); expect(walls(scene, 40)).toBeGreaterThan(FULL - 4);
+  is.stands(cell, parts(houses)); expect(walls(scene, 10)).toBeGreaterThan(FULL - 4);
+});
+test('walking up to it and away: never a picture without a wall, never two', () => {
+  const { is, scene, answers } = rig(), eye = new THREE.Vector3(40, 22, 90); is.stands(cell, parts(houses)); is.near(cell, true); let near = 0;
+  for (const z of [90, 60, 40, 30, 27, 25, 40, 90]) for (let k = 0; k < 30; k++) { eye.z = z; is.draw(eye); if (k % 3 === 0) answers(); const s = is.stats; near = Math.max(near, s.near); const w = walls(scene, 40); expect(w).toBeGreaterThan(FULL * .4); expect(w).toBeLessThan(FULL * 1.25); }
+  expect(near).toBeGreaterThan(0); expect(is.stats.near).toBe(0); expect(walls(scene, 40)).toBeGreaterThan(FULL - 4);
+});

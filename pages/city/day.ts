@@ -15,7 +15,7 @@ import { softShade } from '../../src/look/light/soft-shade';
 import { farTowers, lowCity, withHills } from '../../src/look/light/hills';
 import type { Look } from '../../src/page/draw';
 import type { Tier } from '../../src/render/tier';
-import { HOURS, SUNS, TITLE, type CityLightFile } from './hours';
+import { HOURS, SUNS, type CityLightFile } from './hours';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -32,7 +32,7 @@ export class Day {
   private readonly lit = common(1); private readonly homes = common(1); private readonly dusk = common(1);
   /** TSL: 0 up to 55 m from the lens, 1 from 160 on */
   private readonly afar: N = smoothstep(55, 160, length(positionWorld.sub(cameraPosition)));
-  /** for the walls (look.ts): how strongly windows, signs and lanterns shine; behind the title those far off more than by themselves, for the evening sun on the walls round them drowns them */
+  /** for the walls (look.ts): how strongly windows, signs and lanterns shine; those far off more than by themselves, for the evening sun on the walls round them drowns them */
   readonly shines: N = this.lit.mul(mix(1, this.homes, this.afar));
   private readonly sunColour = colour(); private readonly sky = colour(); private readonly ground = colour(); private readonly zenith = colour(); private readonly skyline = colour(); private readonly glow = colour(); private readonly strip = colour(); private readonly under = colour();
   private readonly way = common(new THREE.Vector3(0, 1, 0)); private readonly which = common(0); private readonly cloud = common(0); private readonly thrown = common(1); private readonly far = common(0); private readonly least = common(0.2); private readonly own = common(0); private readonly he = common(new THREE.Vector3()); private readonly haze = common(new THREE.Vector2());
@@ -93,14 +93,8 @@ export class Day {
   set(name: keyof typeof HOURS): void {
     const h = HOURS[name]; this.now = name; const put = (u: N, v: readonly number[]): void => { (u.value as THREE.Color).setRGB(v[0]!, v[1]!, v[2]!); };
     for (const [u, v] of [[this.sunColour, h.sun], [this.sky, h.sky], [this.ground, h.ground], [this.zenith, h.zenith], [this.skyline, h.skyline], [this.glow, h.glow], [this.strip, h.strip], [this.under, h.under]] as const) put(u, v);
-    (this.way.value as THREE.Vector3).set(...SUNS[name].dir); this.which.value = name === 'noon' ? 1 : 0; this.cloud.value = h.cloud; this.thrown.value = h.thrown; this.lit.value = h.lit; this.far.value = h.far; this.least.value = h.least; this.own.value = h.own; (this.haze.value as THREE.Vector2).set(...h.haze); this.at.setScalar(1e9); if (this.misty) this.mist(this.misty);
+    (this.way.value as THREE.Vector3).set(...SUNS[name].dir); this.which.value = name === 'noon' ? 1 : 0; this.cloud.value = h.cloud; this.thrown.value = h.thrown; this.lit.value = h.lit; this.homes.value = h.homes; this.dusk.value = h.dusk; this.far.value = h.far; this.least.value = h.least; this.own.value = h.own; (this.haze.value as THREE.Vector2).set(...h.haze); this.at.setScalar(1e9);
     const { dark } = this; if (!dark) return; ['exposure', 'saturation', 'contrast', 'eye'].forEach((k, i) => { dark.tone[k].value = this.lens[k]! * [...h.lens, h.eye][i]!; }); if (dark.tone.glowFrom) dark.tone.glowFrom.value = h.glowFrom; dark.anew();
-  }
-  private misty = 0;
-  /** 0 to 1: so much of the title's haze lies over the evening's own (hours.ts, `TITLE`). Numbers only: no shader is made anew by it */
-  mist(k: number): void {
-    this.misty = k; const h = HOURS[this.now], mix = (a: number, b: number): number => a + (b - a) * (this.now === 'evening' ? k : 0); (this.haze.value as THREE.Vector2).set(mix(h.haze[0], TITLE.haze[0]), mix(h.haze[1], TITLE.haze[1])); this.lit.value = mix(h.lit, TITLE.lit); this.homes.value = mix(1, TITLE.homes); this.dusk.value = mix(1, TITLE.dusk);
-    (this.skyline.value as THREE.Color).setRGB(mix(h.skyline[0], TITLE.skyline[0]), mix(h.skyline[1], TITLE.skyline[1]), mix(h.skyline[2], TITLE.skyline[2]));
   }
   /** He is in a district that is dressed. Its floor, its walls and everybody in it stand in the districts' own light (src/zone/city/dress.ts), and this sun's shadow
    *  falls only on the plain city behind: then it isn't drawn anew in every frame */
