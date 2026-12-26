@@ -58,6 +58,10 @@ const DEEP = new Set<PartName>(['balcony', 'cage', 'washing', 'roof']);
 const WORK = [[-26.3, 12.62], [-20.4, 13.45]] as const, /** one where the way turns behind the small house */ TURN = [-19.36, -3.3] as const, /** and one outside, over the gorge: from the terrace the hoarding stood there like black boards */ OUTER = [-16.5, 10.6] as const;
 /** s0, s1, q0, q1, height: before the wall's stone base, to its top */
 const STOOP = [.533, .355, .178].map((high, i) => [20.35, 22.05, .3, .635 + i * .3, high] as const), STONE: Paint = { scan: 'concrete-stained', tint: [.78, .72, .64], wet: .5, grime: .7 };
+/** Where the terrace's paving and that of the south steps leave a metre of the city's bare ground between them, before the tailor's table. From, to, near, far */
+const BETWEEN = [31.4, 33.7, 4.86, 8.12] as const;
+/** Boards over the slot between the terrace's end and the coping behind its rail, up to 1.4 m deep: who leapt over the rail came down in there, out of everybody's reach. From, to, near, far */
+const BOARDS = [[31.7, 32.5, 8.1, 12.3], [32.5, 34.3, 7.9, 8.9]] as const, BOARD: Paint = { scan: 'wood-planks', tint: [.62, .52, .42], grime: .85, wet: .5 }, LOW = .012;
 const BULBS = [[-1.16, -4, -1], [-1.16, -10.5, -1], [-8.05, -4.4, 1], [23.16, -3, 1]] as const;
 const IRON: Paint = { scan: 'metal-flaking', tint: [.3, .28, .26], wet: .4 }, SHADE: Paint = { scan: 'metal-green', tint: [.9, 1, .9], grime: .6, wet: .5 };
 /** where the city's terrace ends 4.5 m before the stair tower, over a drop, he crosses on a floor of its own: from, to, near, far, how high. Then its kerb */
@@ -79,10 +83,12 @@ const own = (b: Block, down: boolean): void => {
   handrail(b.walls, END, { every: 1.6, paint: IRON });
   const w = b.walls, on = (s: number, q: number, up: number): V3 => { const [x, y, z] = spot(s, q, up); return [x, y, z]; };
   for (const [k, [s0, s1, q0, q1]] of [...FLOORS, STRIP].entries()) { const up = k < FLOORS.length ? .02 : .008; w.quad(on(s0, q1, up), on(s1, q1, up), on(s1, q0, up), on(s0, q0, up), SLABS, { uv: [[s0, -q1], [s1, -q1], [s1, -q0], [s0, -q0]] }); }
+  { const [s0, s1, q0, q1] = BETWEEN; w.quad(on(s0, q1, .02), on(s1, q1, .02), on(s1, q0, .02), on(s0, q0, .02), SLABS, { uv: [[s0, -q1], [s1, -q1], [s1, -q0], [s0, -q0]] }); }
   w.at(on(0, 0, 0), ALONG.turn, () => {
     for (const [s0, s1, q0, q1, high] of down ? SKIRTS.slice(2) : SKIRTS) w.box([s0, -.1, q0], [s1, high, q1], SKIRT, { bevel: .02 });
     if (!down) for (const [s0, s1, q0, q1, high] of STOOP) w.box([s0, -.1, q0], [s1, high, q1], STONE, { bevel: .02 });
     for (const [s0, s1, q0, q1, y0, y1] of LINK) w.box([s0, y0, q0], [s1, y1, q1], SKIRT, { bevel: .03 });
+    for (const [s0, s1, q0, q1] of BOARDS) { const along = q1 - q0 > s1 - s0, n = Math.round((along ? s1 - s0 : q1 - q0) / .2), wide = (along ? s1 - s0 : q1 - q0) / n; for (let i = 0; i < n; i++) { const a = i * wide + .004, b1 = (i + 1) * wide - .004, sag = ((i * 5) % 3) * .004; w.box(along ? [s0 + a, -.06, q0] : [s0, -.06, q0 + a], along ? [s0 + b1, -LOW - sag, q1] : [s1, -LOW - sag, q0 + b1], BOARD, { shift: i }); } }
     for (const [s0, s1] of PIERS) w.box([s0, .6, 4.3], [s1, 56, 4.57], PIER);
     // the hoarding: posts, and between them whatever was at hand
     for (const [k, [s0, q0, s1, q1]] of HOARDING.entries()) { const long = Math.hypot(s1 - s0, q1 - q0), n = Math.max(1, Math.round(long / 1.08)), wide = long / n; w.at([s0, 0, q0], Math.atan2(-(q1 - q0), s1 - s0) * 180 / Math.PI, () => {
@@ -135,7 +141,7 @@ const stoop = (): Solid[] => STOOP.map(([s0, s1, q0, q1, high]): Solid => { cons
 const HELD = [[-22.9, -20.6, -2, 4, .02], [-25, -22.8, 6.4, 7.6, .02], [39.7, 40.7, 9.9, 12.5, .27]] as const, UNDER_ROCK = [-8.4, 20, 3.2, 7.1] as const;
 const held = (): Solid[] => {
   const slab = ([x, y, z]: V3, degrees: number, long: number, deep: number): Solid => { const t = degrees * Math.PI / 360; return { x, y: y - .08, z, hx: long / 2, hy: .08, hz: deep / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: 'floor' }; };
-  const [s0, s1, q0, q1] = UNDER_ROCK; return [...HELD.map(([a, b, c, d, up]) => slab(spot((a + b) / 2, (c + d) / 2, up), ALONG.turn, b - a, d - c)), slab(inLane((s0 + s1) / 2, (q0 + q1) / 2, 0), LANE_TURN, s1 - s0, q1 - q0)];
+  const [s0, s1, q0, q1] = UNDER_ROCK; return [...[...HELD, ...BOARDS.map(([a, b, c, d]) => [a, b, c, d, -LOW] as const)].map(([a, b, c, d, up]) => slab(spot((a + b) / 2, (c + d) / 2, up), ALONG.turn, b - a, d - c)), slab(inLane((s0 + s1) / 2, (q0 + q1) / 2, 0), LANE_TURN, s1 - s0, q1 - q0)];
 };
 const link = (): Solid[] => LINK.map(([s0, s1, q0, q1, y0, y1], i): Solid => { const [x, y, z] = spot((s0 + s1) / 2, (q0 + q1) / 2, (y0 + y1) / 2), t = ALONG.turn * Math.PI / 360; return { x, y, z, hx: (s1 - s0) / 2, hy: (y1 - y0) / 2, hz: (q1 - q0) / 2, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) }, tone: i ? 'wall' : 'floor' }; });
 

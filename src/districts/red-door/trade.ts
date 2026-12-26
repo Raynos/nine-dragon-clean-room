@@ -16,15 +16,17 @@ const FACES_OUT = ALONG.turn, FACES_NORTH = ALONG.turn + 270;
 const by = (right: number, front: number): readonly [number, number] => [CART.s - front, CART.q - right];
 const IRON: Paint = { scan: 'metal-flaking', tint: [.5, .46, .42], wet: .8, grime: .8 }, SHADE: Paint = { scan: 'metal-green', tint: [.9, 1, .9], grime: .5, wet: .5 };
 
-export const TAILOR_SPOTS = { tailor: at(TABLE.s, TABLE.q + 1.1, IN), /* (beside it, between table and coats) */ 'tailor-keeper': at(TABLE.s - .92, TABLE.q + .05, OUT) } as const satisfies Card['spots'];
+export const TAILOR_SPOTS = { tailor: at(TABLE.s, TABLE.q + 1.1, IN), /* (before his coats) */ 'tailor-keeper': at(TABLE.s - 1.1, TABLE.q + .6, OUT) } as const satisfies Card['spots'];
 export const CART_SPOTS = { noodles: at(...by(0, 1.75), SOUTH), /* (at its end, by the pot: behind the cart the terrace is over) */ 'noodles-keeper': at(...by(1.6, .1), OUT) } as const satisfies Card['spots'];
 
 /** the lists' names in by-hand.ts */
 export const TAILOR = 'red-door-tailor', CARTS = 'red-door-cart';
 export const tailorThings = (): Placed[] => [
   { name: 'square-table', at: spot(TABLE.s, TABLE.q), turn: FACES_OUT }, { name: 'quilt', at: spot(TABLE.s + .02, TABLE.q - .04, .82), turn: FACES_OUT + 8, small: true },
-  { name: 'coat-rail', at: spot(TABLE.s - 2.05, WALL + .42), turn: FACES_OUT }, { name: 'folding-screen', at: spot(TABLE.s + 1.2, WALL + .2), turn: FACES_OUT, small: true },
-  { name: 'costume-chest', at: spot(TABLE.s - 3.35, WALL + .4), turn: FACES_OUT + 5 }, { name: 'red-robe', at: spot(TABLE.s + 1.18, WALL + .36, .52), turn: FACES_OUT, small: true },
+  /* (coats and chest close up to the table: in any gap between them one is caught) */ { name: 'coat-rail', at: spot(TABLE.s - 1.5, WALL + .42), turn: FACES_OUT }, { name: 'folding-screen', at: spot(TABLE.s + 1.2, WALL + .2), turn: FACES_OUT, small: true },
+  { name: 'costume-chest', at: spot(TABLE.s - 2.8, WALL + .4), turn: FACES_OUT + 5 }, { name: 'red-robe', at: spot(TABLE.s + 1.18, WALL + .36, .52), turn: FACES_OUT, small: true },
+  // (his stock, in the corner behind the rail: there the enemies had a floor that no way leads to, and Red Thread leapt on to it)
+  { name: 'costume-chest', at: spot(34.76, 8.38), turn: FACES_OUT - 39 },
 ];
 export const cartThings = (): Placed[] => [
   { name: 'noodle-cart', at: spot(CART.s, CART.q), turn: FACES_NORTH }, { name: 'soup-boiler', at: spot(...by(.65, -.02), 1), turn: FACES_NORTH + 10, small: true },

@@ -7,6 +7,7 @@ import now from '../../pages/city/now.json';
 import places from '../../pages/city/places.json';
 import { besideSteps, inCity, STOOP } from '../../src/districts/red-door/doorway';
 import { shapes } from '../../src/districts/red-door/shapes';
+import { spot } from '../../src/look/street/where';
 import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { M } from '../../src/metrics';
@@ -50,4 +51,18 @@ it.skipIf(!existsSync(path))('the arrow leads him round the steps\' low walls an
     if (t >= 15) held.push(`${from.join(' ')}, stands at ${hero.pos.x.toFixed(1)} ${hero.pos.z.toFixed(1)}`);
   }
   expect(held).toEqual([]);
+}, 120_000);
+// (25 December 2026: the tailor's table stood in the only passage, and mission 3 before it for 75 s; and Red Thread leapt at him over the rail, on to a floor that no way leads to)
+it.skipIf(!existsSync(path))('past the tailor\'s table he walks both ways, and no enemy who leaps at him there lands where no way leads', async () => {
+  const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file, EVERY); const near = (b: Solid): boolean => Math.hypot(b.x - 178, b.z - 64) < Math.hypot(b.hx, b.hz) + 18 && b.y + b.hy > 190 && b.y - b.hy < 197, set = shapes({ phone: false }).ground.solids.filter((b) => !b.edge && near(b));
+  const solids = [...(builtCity(file, places as never).geo.solids as Solid[]).filter((b) => !b.edge && near(b)), ...set], place = new Place(await Physics.create(), { solids, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 192, z: 0 } }), held: string[] = [];
+  for (const [, tris] of unpackLand(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/land/${now.city}.land`))).buffer)) place.phys.addStatic([], tris); place.phys.step(); place.phys.refreshQueries();
+  for (const [a, b] of [[37, 30.5], [30.5, 37]] as const) for (const q of [6.4, 6.7, 7]) {
+    const [x, , z] = spot(a, q), [tx, , tz] = spot(b, q), hero = new Climber(place, { x, y: 192.12, z }, 0), pad = new CodePad(), yaw = Math.atan2(tx - x, tz - z), look = { yaw: yaw + Math.PI, pitch: 0 }; hero.roams = true;
+    for (let t = 0; t < 3; t += M.tick) { pad.now += M.tick; pad.world(Math.sin(yaw), Math.cos(yaw), look); hero.tick(pad, look); place.phys.step(); } const got = (hero.pos.x - x) * Math.sin(yaw) + (hero.pos.z - z) * Math.cos(yaw); if (got < 6.5) held.push(`from ${a} at ${q}: ${got.toFixed(1)} m`);
+  }
+  expect(held).toEqual([]);
+  const ways = new Ways(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/ways/${now.city}.ways`))).buffer), all = new TileNav(); for (const id of ways.ids) { const t = ways.tile(id); if (t) all.put(id, t); all.gates(id, ways.gates(id)); } for (const b of set) { const { min, max, on, core } = shuts(b); if (max.y > min.y) all.close(min, max, '', on, core); }
+  const [hx, hy, hz] = spot(31, 6.5), hers = all.nearestId({ x: hx, y: hy, z: hz }, 1), got = new Set([hers]), todo = [hers], loose = new Set<string>(); while (todo.length) for (const g of all.beside(todo.pop()!)) if (g >= 0 && !got.has(g)) { const p = all.point(g); if (Math.hypot(p.x - hx, p.z - hz) < 25) { got.add(g); todo.push(g); } }
+  let asked = 0; for (let s = 28; s <= 37; s += .2) for (let q = 5.2; q <= 7.5; q += .2) { const [x, y, z] = spot(s, q), n = all.nearestId({ x, y, z }, 1.5); asked++; if (n >= 0 && !got.has(n)) loose.add(Object.values(all.point(n)).map((v) => v.toFixed(1)).join(' ')); } expect(hers).toBeGreaterThanOrEqual(0); expect(asked).toBeGreaterThan(500); expect([...loose]).toEqual([]);
 }, 120_000);
