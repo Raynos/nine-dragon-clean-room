@@ -6,7 +6,7 @@
 //
 // Cost: one material for everything, so as many draws as the plain look; five reads of the one noise picture (src/look/noise.ts) a dot, and one of the letters.
 import * as THREE from 'three/webgpu';
-import { abs, attribute, cameraPosition, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorldGeometry, positionWorld, select, smoothstep, step, texture, varying, vec2, vec3 } from 'three/tsl';
+import { abs, attribute, cameraPosition, clamp, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorldGeometry, positionWorld, select, smoothstep, step, texture, varying, vec2, vec3 } from 'three/tsl';
 import { commonList } from '../../src/look/common';
 import { bakeNoise } from '../../src/look/noise';
 import { INDOORS } from '../../src/page/pieces';
@@ -33,6 +33,7 @@ export interface Dot {
   /** a number of its box's own, 0 to 255 */ own: F; /** 0 none to 1 all: broad stains, paint that has come off, what runs down a wall */ stain: F; patch: F; runs: F;
   /** 1 at 6 m, 0 at 45; and 1 at 4 m, 0 at 18 */ close: F; by: F;
   /** 0 to 1: how much of it is the land's bare rock, not earth, paving, nor a home dug into it */ rock: F;
+  /** the slabs that lie on paving and old ground, wherever this dot is: a slab's own number (0 to 1), 1 in the joint between them, and which way its worn edge falls off (x and z) */ slab: { own: F; joint: F; lean: THREE.Node<'vec2'> };
   /** 1 on the floor of a room behind an open front (its `as` is that of its surface, as out of doors), 0 everywhere else */ indoors: F;
 }
 /** `normal`: as a material's normalNode has it, in the eye's space. What is left out stays as it was */
@@ -50,7 +51,8 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
   const close = smoothstep(45, 6, p.sub(cameraPosition as unknown as V).length()) as unknown as F, grit = texture(noise, askew.mul(0.37).add(vec2(0.53, 0.29))), by = smoothstep(18, 4, p.sub(cameraPosition as unknown as V).length()) as unknown as F, fine = texture(noise, askew.mul(1.9).add(vec2(0.17, 0.71))), pores = mix(float(1), grit.a.mul(0.34).add(0.8), close).mul(mix(float(1), fine.a.mul(0.3).add(fine.r.mul(0.36)).add(0.68), by)) as unknown as F;
   const stain = smoothstep(0.4, 0.68, big.r.mul(0.6).add(mid.r.mul(0.4)).add(grit.g.sub(0.5).mul(close).add(fine.r.sub(0.5).mul(by)).mul(0.2))) as unknown as F, /* (close by, paint and lime come off in flakes with an edge: they were soft clouds, like a picture out of focus) */ flake = grit.r.sub(0.5).mul(close).add(fine.r.sub(0.5).mul(by).mul(0.8)) as unknown as F, patch = smoothstep(mix(float(0.5), float(0.545), close), mix(float(0.6), float(0.555), close), big.g.mul(0.7).add(mid.g.mul(0.3)).add(flake.mul(0.16))) as unknown as F, runs = smoothstep(0.5, 0.85, texture(noise, vec2(along.mul(0.053).add(mid.g.mul(0.012)), p.y.mul(0.011))).b).mul(smoothstep(0.42, 0.62, mix(big.g, mid.r, 0.45))).mul(select(flat, float(0), float(1))) as unknown as F;
   const worn = (v: V): V => v.mul(mix(vec3(1.06, 1.05, 1.03), vec3(0.6, 0.6, 0.56), stain)).mul(runs.mul(0.42).oneMinus()).mul(mid.a.mul(0.16).add(0.92)).mul(pores) as unknown as V;
-  const set = slabs({ at: p.xz, grit: grit.r, close });
+  /* (the joints narrow in step with his way to them: in the picture they stay as wide from 20 m to 5 m, and grow from there on, 1.5 to 3 cm wide. So nobody sees them shrink) */
+  const set = slabs({ at: p.xz, grit: grit.r, close, ...(near && { fine: clamp(p.sub(cameraPosition as unknown as V).length().div(20), 0.26, 1) }) });
   let c = color(HEX[0]) as unknown as V; for (let i = 1; i < HEX.length; i++) c = select(as.greaterThan(i - 0.5), color(HEX[i]), c) as unknown as V;
   if (palette) {
     const paints = commonList(palette.map((v) => new THREE.Vector3(...[v >> 16, (v >> 8) & 255, v & 255].map((x) => Math.min(0.85, (x / 255) ** 2 * LIFT)))), 'vec3');
@@ -101,17 +103,20 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
   const steep = select(as.equal(4), step(normalWorldGeometry.y.abs(), 0.45), float(0)) as unknown as F, room = vec2(along.div(2.7), p.y.div(3.1)), cell = floor(room), dug = hash(cell.x.add(8000).add(cell.y.mul(71))) as unknown as F, among = step(0.76, hash(floor(cell.x.div(5)).add(900).add(floor(cell.y.div(3)).mul(47)))), at = fract(room), blurX = fwidth(room.x).max(0.004), blurY = fwidth(room.y).max(0.004);
   const mouth = smoothstep(float(0.17).sub(blurX), float(0.17).add(blurX), abs(at.x.sub(0.5))).oneMinus().mul(smoothstep(float(0.19).sub(blurY), float(0.19).add(blurY), abs(at.y.sub(0.45))).oneMinus()).mul(among).mul(step(0.35, dug)).mul(steep) as unknown as F;
   // (close by each is a window, not a lit square: a frame with a bar across and one up, curtains drawn back, and a rim of masonry where they broke through)
-  const inX = at.x.sub(0.5).div(0.17) as unknown as F, inY = at.y.sub(0.45).div(0.19) as unknown as F, bars = max(step(0.86, max(abs(inX), abs(inY))), max(step(abs(inX), 0.06), step(abs(inY.sub(0.3)), 0.05))).mul(close) as unknown as F, drawn = smoothstep(fract(dug.mul(91)).mul(0.6).add(0.15), 0.95, abs(inX)).mul(0.6).add(smoothstep(-0.4, 1, inY).mul(0.25)).mul(close) as unknown as F;
+  // (and it sits 20 cm deep in the wall: what he looks at through the opening is the pane where his line of sight meets it in there, or the stone of the opening's own sides)
+  const sight = p.sub(cameraPosition).normalize() as unknown as V, into = float(0.2).div(max(abs(sight.dot(normalWorldGeometry)), 0.12)).mul(near ? close : float(0)) as unknown as F, aside = mix(sight.x, sight.z, step(abs(normalWorldGeometry.z), abs(normalWorldGeometry.x))) as unknown as F;
+  const inX = at.x.sub(0.5).add(aside.mul(into).div(2.7)).div(0.17) as unknown as F, inY = at.y.sub(0.45).add(sight.y.mul(into).div(3.1)).div(0.19) as unknown as F, reveal = step(1, max(abs(inX), abs(inY))).mul(near ? close : float(0)) as unknown as F, sides = vec3(0.2, 0.185, 0.16).mul(grit.a.mul(0.4).add(0.75)).mul(select(inY.greaterThan(1), float(0.28), select(inY.lessThan(-1), float(1.1), float(0.55)))) as unknown as V, bars = max(step(0.86, max(abs(inX), abs(inY))), max(step(abs(inX), 0.06), step(abs(inY.sub(0.3)), 0.05))).mul(close) as unknown as F, drawn = smoothstep(fract(dug.mul(91)).mul(0.6).add(0.15), 0.95, abs(inX)).mul(0.6).add(smoothstep(-0.4, 1, inY).mul(0.25)).mul(close) as unknown as F;
   const masonry = step(max(abs(at.x.sub(0.5)).div(0.205), abs(at.y.sub(0.445)).div(0.23)), 1).mul(among).mul(step(0.35, dug)).mul(steep).mul(mouth.oneMinus()).mul(close) as unknown as F;
-  m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(mix(vec3(1, 0.5, 0.2), vec3(1, 0.7, 0.4), fract(dug.mul(37))).mul(mouth).mul(bars.oneMinus()).mul(drawn.oneMinus()).mul(step(0.55, dug)).mul(0.9).mul(lit as F)) as unknown as V;
+  /* (and what has run down from its sill) */ const wept = smoothstep(0.215, 0.02, at.y).oneMinus().mul(step(at.y, 0.215)).mul(smoothstep(0.2, 0.1, abs(at.x.sub(0.5)))).mul(runs.mul(0.5).add(0.5)).mul(among).mul(step(0.35, dug)).mul(steep).mul(close).mul(near ? 0.7 : 0) as unknown as F;
+  m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(mix(vec3(1, 0.5, 0.2), vec3(1, 0.7, 0.4), fract(dug.mul(37))).mul(mouth).mul(mix(bars.oneMinus().mul(drawn.oneMinus()), float(0.1), reveal)).mul(step(0.55, dug)).mul(0.9).mul(lit as F)) as unknown as V;
   // (level ground is no meadow in a walled city: old paving, with earth where it has gone)
   const bare = rough.mul(mix(float(1), grit.r.mul(0.4).add(grit.g.mul(0.35)).add(0.62), close)) as unknown as V, paved = oldPaving({ set, earth: bare, slow: big.r.mul(0.5).add(mid.r.mul(0.5)), grit: grit.r, close }), level = paved.w.mul(step(0.985, normalWorldGeometry.y)) as unknown as F;
   // (and the rock breaks up close by: thin beds with a pale upper edge and shade below each, and cracks across them)
   const bed = fract(p.y.mul(1.25).add(mid.r.mul(2.2)).add(grit.r.mul(0.5))) as unknown as F, lip = smoothstep(0.8, 0.95, bed).mul(smoothstep(0.95, 1, bed).oneMinus()), under = smoothstep(0.22, 0, bed), crack = smoothstep(0.035, 0, abs(texture(noise, vec2(along.mul(0.23).add(grit.g.mul(0.06)), p.y.mul(0.11))).g.sub(0.5))) as unknown as F;
   const hewn = face.mul(lip.mul(0.5).sub(under.mul(0.4)).sub(crack.mul(0.45)).mul(close).add(1)).mul(mix(float(1), fine.a.mul(0.6).add(0.7), by)) as unknown as V, built = mix(hewn, vec3(0.2, 0.185, 0.16).mul(grit.a.mul(0.4).add(0.75)), masonry) as unknown as V;
-  c = select(as.equal(4), mix(mix(built, mix(vec3(0.03, 0.03, 0.035), vec3(0.12, 0.085, 0.05), bars), mouth).mul(pores), mix(bare, (paved.xyz as unknown as V).mul(pores), level), moss), c) as unknown as V;
+  c = select(as.equal(4), mix(mix(built.mul(wept.oneMinus()), mix(mix(vec3(0.03, 0.03, 0.035), vec3(0.12, 0.085, 0.05), bars), sides, reveal), mouth).mul(pores), mix(bare, (paved.xyz as unknown as V).mul(pores), level), moss), c) as unknown as V;
   if (!near) { m.colorNode = c; return m; }
-  const made = near({ as, base: c, paint: dye, at: on as unknown as Dot['at'], flat: flat as unknown as Dot['flat'], across: t.z as unknown as F, high, own: floor(t.w.add(0.5)) as unknown as F, stain, patch, runs, close, by, rock: select(as.equal(4), moss.oneMinus().mul(max(mouth, masonry).oneMinus()), float(0)) as unknown as F, indoors });
+  const made = near({ as, base: c, paint: dye, at: on as unknown as Dot['at'], flat: flat as unknown as Dot['flat'], across: t.z as unknown as F, high, own: floor(t.w.add(0.5)) as unknown as F, stain, patch, runs, close, by, rock: select(as.equal(4), moss.oneMinus().mul(max(max(mouth, masonry), wept).oneMinus()), float(0)) as unknown as F, slab: { own: set.one, joint: set.joint, lean: set.lean } as unknown as Dot['slab'], indoors });
   m.colorNode = made.colour as typeof m.colorNode; if (made.normal) m.normalNode = made.normal as typeof m.normalNode; if (made.rough) m.roughnessNode = made.rough as typeof m.roughnessNode; if (made.metal) m.metalnessNode = made.metal as typeof m.metalnessNode; if (made.shine) m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(made.shine as unknown as V) as unknown as V;
   return m;
 }

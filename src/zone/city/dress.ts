@@ -55,6 +55,7 @@ import { Stale } from './stale';
 import { lidsFor, type Lid } from './lid';
 import { talkShown } from '../../game/talk-view';
 import { Indoors, SPARE } from './indoors';
+import { groundWater } from '../../look/near/wet';
 import { KEY, FADES, KeyLight } from './key-light';
 import { Lent } from './lent';
 import type { Ground } from '../grounds';
@@ -143,7 +144,7 @@ export class Dress {
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye);
     const { shade } = this.air.hours; if (shade) shade.around = this.shades;
-    this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.lent.draw(eye, this.air.light, this.spare, !!this.indoors.room); this.key.draw(dt, this.air.light, this.spare < 0 ? -1 : this.spare + SPARE.length, talkShown());
+    groundWater.outside.value = this.indoors.room ? 0 : 1; groundWater.rain.value = this.air.storm.wet; this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.lent.draw(eye, this.air.light, this.spare, !!this.indoors.room); this.key.draw(dt, this.air.light, this.spare < 0 ? -1 : this.spare + SPARE.length, talkShown());
     const film = this.film || talkShown() ? 1 : 0; if (film !== this.filmed) { this.filmed += Math.sign(film - this.filmed) * Math.min(Math.abs(film - this.filmed), dt / FADES); this.air.light.filmed(this.filmed); }
   }
   /** he is in a room of a house (indoors.ts), and where its lamps are in the list */ readonly indoors = new Indoors(); /** the same lamps, for what a story puts up outside */ readonly lent = new Lent(); private spare = -1; private readonly key = new KeyLight(); /** a scene holds the lens: its faces were lit by hand, and what lights people in the streets keeps out of it */ film = false; private filmed = 0;

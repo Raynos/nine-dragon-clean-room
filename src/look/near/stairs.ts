@@ -97,12 +97,13 @@ function sheetLying(s: Shape, xs: readonly number[], ys: readonly number[], pain
 
 /** (a tint ends at 2: on the dark scan of iron a bright red lost its red there and became purple. Such a paint lies on a paler scan) */
 const ironOf = (tint: number): Paint => { const c = lightOf(tint); return Math.max(c[0] * 6, c[1] * 4.2, c[2] * 9) <= 2 ? painted(c, { wet: .5, grime: .5 }) : p('concrete-plain', [c[0] / .21, c[1] / .2, c[2] / .18].map((v) => Math.min(2, v)) as unknown as RGB, { wet: .45, grime: .25 }); };
-/** the foot and the head of a post, drawn round its middle; `lies`: is there a floor right under it */
-export function postEnds(s: Shape, q: Piece, o: { phone?: boolean } = {}): void {
+/** The head of a post, drawn round its middle; and its foot, a plate with four bolts, only where `stands` says that it ends ON its floor. Of the plain city's 9,640 posts 8,078 end inside it, 5 to 60 cm deep and near
+ *  its edge: there the plate came out through the side of the concrete as red shards (25 December 2026) */
+export function postEnds(s: Shape, q: Piece, o: { phone?: boolean; stands?: boolean } = {}): void {
   // (a bar's length is its own x: the caller has turned it upright, so here y is up)
-  const t = Math.max(q.h, q.w), low = -q.l / 2, high = q.l / 2, c = ironOf(q.tint), plateOf = used(c, .8, .2), d = t * .5 + .045, r = dice(q.no * 13 + 5); weld(s, low + .008, t * .5, .016, 1, c); s.box([-d, low, -d], [d, low + .008, d], plateOf, { bevel: o.phone ? 0 : .002, skip: 'y' });
+  const t = Math.max(q.h, q.w), low = -q.l / 2, high = q.l / 2, c = ironOf(q.tint), plateOf = used(c, .8, .2), d = t * .5 + .045, r = dice(q.no * 13 + 5); weld(s, high - .004, t * .5, .012, -1, c); if (!o.stands) return;
+  weld(s, low + .008, t * .5, .016, 1, c); s.box([-d, low, -d], [d, low + .008, d], plateOf, { bevel: o.phone ? 0 : .002, skip: 'y' });
   if (!o.phone) for (const a of [-1, 1]) for (const b of [-1, 1]) if (r() > .08) standing(s, [a * (d - .016), low + .008, b * (d - .016)], .0085);
-  weld(s, high - .004, t * .5, .012, -1, c);
 }
 /** a bead of weld round a square iron of half width `a`, `h` high, thick where it begins */
 function weld(s: Shape, y: number, a: number, h: number, way: 1 | -1, c: Paint): void { const q = used(c, .55, .3), A = a + h * .9, Y = y + way * h; for (let k = 0; k < 4; k++) s.at([0, 0, 0], k * 90, () => { if (way > 0) s.quad([-A, y, A], [A, y, A], [a, Y, a], [-a, Y, a], q); else s.quad([-a, Y, a], [a, Y, a], [A, y, A], [-A, y, A], q); }); }
