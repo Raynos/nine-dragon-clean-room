@@ -4,7 +4,14 @@ import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
 import now from '../../pages/city/now.json';
-import type { Packed } from '../../src/page/city-file';
+import places from '../../pages/city/places.json';
+import { Physics } from '../../src/core/physics';
+import { Place, type Solid } from '../../src/core/place';
+import { M } from '../../src/metrics';
+import { CodePad } from '../../src/move/climb-bot';
+import { Climber } from '../../src/move/climber';
+import { builtCity, type Packed } from '../../src/page/city-file';
+import { hollows } from '../../src/zone/city/bodies';
 import { CARDS, EVERY, type Box, type Card } from '../../src/zone/city/district';
 import { bodiless, raise, undress } from '../../src/zone/city/undress';
 
@@ -28,6 +35,15 @@ test('no card hides a thing that he still bumps into, and none loses a floor, a 
     const last = row(b.max.x - .2, (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2, .3, .16, 1.4); expect(bodiless({ rows: [last, [b.max.x + .1, ...last.slice(1)]], bars: [] }, [c]).rows.size, `${c.id}: the last step stays`).toBe(0);
     const far = things(b.max.x + 400, b.max.y, b.max.z); expect(bodiless({ rows: Object.values(far.goes), bars: [far.bars.rack] }, [c]).rows.size, `${c.id}: elsewhere nothing goes`).toBe(0);
   }
+});
+
+/** the top of a stall and the box under it, as the city paints them; the top is as wide as a narrow floor */
+const stall = (x: number, y: number, z: number): [number[], number[]] => [row(x, y + .62, z, 1.7, .55, .72), row(x, y + .92, z, 1.8, .05, .82)];
+test('the top of a stall goes with its box, and a floor as thin and as wide stays: one on nothing, one on a box that stays, and one beside a box', () => {
+  const card = { ...CARDS[0]!, covers: [{ min: { x: -9, y: -1, z: -9 }, max: { x: 9, y: 9, z: 9 } }] } as Card, [box, top] = stall(0, 0, 0), went = (...rows: number[][]): number[] => [...bodiless({ rows, bars: [] }, [card]).rows].sort();
+  expect(went(box, top)).toEqual([0, 1]); expect(went(top, box), 'in either order').toEqual([0, 1]); expect(went(top)).toEqual([]);
+  expect(went(row(0, .5, 0, 3.4, 1.2, .72), row(0, 1.125, 0, 3.4, .05, .82)), 'a plank on a wall').toEqual([]); expect(went(box, row(.4, .92, 0, 1.8, .05, .82)), 'beside its middle').toEqual([0]); expect(went(box, row(0, 1.2, 0, 1.8, .05, .82)), 'over it').toEqual([0]);
+  const [far, farTop] = stall(40, 0, 0); expect(went(far, farTop), 'nobody hides it').toEqual([]);
 });
 
 const BOX: Box = { min: { x: -21, y: -1, z: -4 }, max: { x: 21, y: 7, z: 4 } }, without = (card: Partial<Card>): Card => ({ ...CARDS[0]!, covers: [], unpainted: [], rooms: [], gone: [BOX], ...card });
@@ -66,3 +82,15 @@ test.skipIf(!existsSync(FILE))('a roof that is shortened ends sooner on that one
   cut.drawn.rows.forEach((r, i) => { const was = plain.drawn.rows[i]!; if (r[5] === was[5]) { expect(r).toEqual(was); return; } n++; const [a, b] = ends(was), [c, d] = ends(r); expect([r[1], r[3], r[4], r[6]]).toEqual([was[1], was[3], was[4], was[6]]); expect(Math.hypot(b![0] - d![0], b![1] - d![1]), 'the other end').toBeLessThan(.001); expect(Math.hypot(a![0] - c![0], a![1] - c![1])).toBeCloseTo(.42, 3); expect(c![0], 'clear of the flight, whose edge lies at -215.87').toBeGreaterThan(-215.9); });
   expect(n).toBe(10);
 }, 60_000);
+/** (57 of them stood in Sparrow Town, the Drowned Market, the Four Towers and Red Door, .9 m over the street, and people stood in four) */
+test.skipIf(!existsSync(FILE))('in no district does the top of a hidden stall keep its body, and he walks through where three of them were', async () => {
+  const file = JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed, { rows } = file.drawn, bare = bodiless(file.drawn, EVERY).rows, top = (r: readonly number[], u: readonly number[]): boolean => r[4]! <= .08 && Math.min(r[3]!, r[5]!) >= .8 && Math.hypot(u[0]! - r[0]!, u[2]! - r[2]!) < .03 && Math.abs(r[1]! - r[4]! / 2 - u[1]! - u[4]! / 2) < .03;
+  const tops = rows.flatMap((r, i) => (i && top(r, rows[i - 1]!) && bare.has(i - 1) ? [i] : [])); expect(tops.length).toBeGreaterThan(50); expect(tops.filter((i) => !bare.has(i)).map((i) => rows[i]!.slice(0, 3))).toEqual([]);
+  const tried = [[189.64, 103.92, 201.62], [129.48, 331, -191.17], [147.7, 64.92, 69.77]].map((p) => rows[tops.find((i) => p.every((v, k) => Math.abs(rows[i]![k]! - v) < .02))!]!.slice()); undress(file, EVERY); const all = hollows(builtCity(file, places as never).geo.solids as Solid[]);
+  for (const r of tried) {
+    const [x, y, z, l, h, w, yaw] = r as [number, number, number, number, number, number, number], a = yaw * Math.PI / 360, plate: Solid = { x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }, tone: 'floor' }, near = all.filter((b) => !b.hollow && Math.hypot(Math.max(0, Math.abs(b.x - x) - Math.hypot(b.hx, b.hz)), Math.max(0, Math.abs(b.y - y) - b.hy), Math.max(0, Math.abs(b.z - z) - Math.hypot(b.hx, b.hz))) < 5);
+    // along the stall, from one end to the other: m he gets, of 3.6
+    const gets = async (solids: Solid[]): Promise<number> => { const to = [Math.cos(2 * a), -Math.sin(2 * a)] as const, p = new Place(await Physics.create(), { solids, anchors: [], updrafts: [], labels: [], spawn: { x, y, z } }); p.phys.step(); p.phys.refreshQueries(); const him = new Climber(p, { x: x - to[0] * 1.8, y: y - .9, z: z - to[1] * 1.8 }, 0), pad = new CodePad(), look = { yaw: Math.atan2(to[0], to[1]) + Math.PI, pitch: 0 }; for (let s = 0, n = 0; s < 1.6; s += M.tick, n++) { pad.now += M.tick; if (n > 10) pad.world(to[0], to[1], look); him.tick(pad, look); p.phys.step(); } return (him.pos.x - x) * to[0] + (him.pos.z - z) * to[1] + 1.8; };
+    const was = await gets([...near, plate]), is = await gets(near); console.log(`${x} ${y} ${z}: ${was.toFixed(2)} m with the plate, ${is.toFixed(2)} m without`); expect(was, `${x} ${z}: the plate held him`).toBeLessThan(1.2); expect(is, `${x} ${z}: free`).toBeGreaterThan(3.4);
+  }
+}, 120_000);

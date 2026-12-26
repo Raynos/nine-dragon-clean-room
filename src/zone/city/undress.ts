@@ -44,6 +44,8 @@ function finder(boxes: readonly Box[]): { at(x: number, y: number, z: number): S
   const at = (x: number, y: number, z: number): Square | undefined => { const n = square(x, z); return n >= 0 && y >= lo[n]! && y <= hi[n]! ? all[n] : undefined; };
   return { at, within(x, y, z) { const q = at(x, y, z); if (q) for (const { min, max } of q.boxes) if (x >= min.x && x <= max.x && y >= min.y && y <= max.y && z >= min.z && z <= max.z) return q; return undefined; } };
 }
+/** a stall's top, m: at most so thick, and so near to the middle and the upper edge of its box */
+const TOP = { thick: .08, off: .04 } as const;
 const metre = (x: number, z: number): number => Math.floor(x + 256) * 1024 + Math.floor(z + 256);
 /** The rule: what a district hides has no body either, or he bumps into what nobody sees. Only floors, steps, walls and railings keep theirs, for
  *  the district draws its own over them. Gives what goes, by its place in the file */
@@ -61,6 +63,10 @@ export function bodiless({ rows, bars }: { rows: readonly Row[]; bars: readonly 
     const r = bars[i]!, x = (r[0]! + r[3]!) / 2, y = (r[1]! + r[4]!) / 2, z = (r[2]! + r[5]!) / 2, q = within(x, y, z);
     if (q && !railing(r) && covers(q, roomOfBar(r))) out.bars.add(i);
   }
+  // The top of a stall is as wide as a narrow floor. It goes with the box it lies on: 57 of them stood in the air, .9 m over the street, where nobody saw them (25 December 2026)
+  const under = new Map<number, Row[]>(); for (const i of out.rows) { const r = rows[i]!, m = metre(r[0]!, r[2]!), had = under.get(m); if (had) had.push(r); else under.set(m, [r]); }
+  const lies = (r: Row): boolean => { for (const a of [-TOP.off, TOP.off]) for (const b of [-TOP.off, TOP.off]) for (const u of under.get(metre(r[0]! + a, r[2]! + b)) ?? []) if (Math.hypot(u[0]! - r[0]!, u[2]! - r[2]!) <= TOP.off && Math.abs(r[1]! - r[4]! / 2 - u[1]! - u[4]! / 2) <= TOP.off) return true; return false; };
+  for (const i of maybe) { const r = rows[i]!, q = r[4]! <= TOP.thick && Math.min(r[3]!, r[5]!) >= WIDE && !out.rows.has(i) ? within(r[0]!, r[1]!, r[2]!) : undefined; if (q && covers(q, roomOf(r)) && lies(r)) out.rows.add(i); }
   return out;
 }
 
