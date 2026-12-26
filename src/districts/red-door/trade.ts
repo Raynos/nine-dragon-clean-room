@@ -9,19 +9,18 @@ import type { Card } from '../../zone/city/district';
 import type { People } from '../../zone/people';
 import { at, IN, NORTH, OUT, SOUTH } from './frame';
 
-/** metres along the terrace and out from its wall: his table, and the cart */
-const TABLE = { s: 33.7, q: 6.3 } as const, CART = { s: 31.3, q: 10.5 } as const, WALL = 4.9;
+/** metres along the terrace and out from its wall: his table, close to the house's foot (it stood a metre farther out, in the middle of the only way from the swallow walk, and mission 3 stuck there), and the cart */
+const TABLE = { s: 33.7, q: 5.45 } as const, CART = { s: 31.3, q: 10.5 } as const, WALL = 4.9;
 const FACES_OUT = ALONG.turn, FACES_NORTH = ALONG.turn + 270;
 /** a place at the cart: m to its right as the cook's guests see it from behind him, and m before it */
 const by = (right: number, front: number): readonly [number, number] => [CART.s - front, CART.q - right];
 const IRON: Paint = { scan: 'metal-flaking', tint: [.5, .46, .42], wet: .8, grime: .8 }, SHADE: Paint = { scan: 'metal-green', tint: [.9, 1, .9], grime: .5, wet: .5 };
 
-export const TAILOR_SPOTS = { tailor: at(TABLE.s, TABLE.q + 1.25, IN), 'tailor-keeper': at(TABLE.s, TABLE.q - .95, OUT) } as const satisfies Card['spots'];
+export const TAILOR_SPOTS = { tailor: at(TABLE.s, TABLE.q + 1.1, IN), /* (beside it, between table and coats) */ 'tailor-keeper': at(TABLE.s - .92, TABLE.q + .05, OUT) } as const satisfies Card['spots'];
 export const CART_SPOTS = { noodles: at(...by(0, 1.75), SOUTH), /* (at its end, by the pot: behind the cart the terrace is over) */ 'noodles-keeper': at(...by(1.6, .1), OUT) } as const satisfies Card['spots'];
 
 /** the lists' names in by-hand.ts */
 export const TAILOR = 'red-door-tailor', CARTS = 'red-door-cart';
-// (behind his table one walks through: rail and chest stood so close to its northern end that whoever went in there was caught)
 export const tailorThings = (): Placed[] => [
   { name: 'square-table', at: spot(TABLE.s, TABLE.q), turn: FACES_OUT }, { name: 'quilt', at: spot(TABLE.s + .02, TABLE.q - .04, .82), turn: FACES_OUT + 8, small: true },
   { name: 'coat-rail', at: spot(TABLE.s - 2.05, WALL + .42), turn: FACES_OUT }, { name: 'folding-screen', at: spot(TABLE.s + 1.2, WALL + .2), turn: FACES_OUT, small: true },

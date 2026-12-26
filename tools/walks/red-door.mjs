@@ -21,7 +21,7 @@ const R = (x, z, up = 0.1) => [157.445 - 0.5122 * x + 0.8589 * z, 223 + up, 15.5
 export default [
   ['arrive', 150, (w) => w.arrives('red-door/stop')],
   ['cart', 40, (w) => buys(w, W(28.5, 8.35), OUT, 'noodle cart')],
-  ['tailor', 40, (w) => buys(w, W(33.7, 7.55), IN, 'tailor', 'Slate coat')],
+  ['tailor', 40, (w) => buys(w, W(33.7, 6.55), IN, 'tailor', 'Slate coat')],
   ['heap', 90, async (w) => {
     await goes(w, 'along the rail', W(27, 9.2)); await goes(w, 'to its foot', W(24.5, 9.2)); await goes(w, 'up the heap', W(24.5, -4), 1, 16); await goes(w, 'on to its top', W(14, -9.3), 1, 12);
     const v = await w.is(); w.check('he stands on its top', v.y > 199, w.text(v));

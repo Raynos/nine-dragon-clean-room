@@ -28,7 +28,7 @@ const COUNTERS = [
   ['letter-walk', 'trader', 'letter-walk/stop', [90.89, 250.09, 105.16], 0.69],
   ['mill-roofs', 'smith', 'mill-roofs/stop', [155.36, 457.73, -176.94], -1.6],
   ['night-market', 'trader', 'night-market/stop', [-7, 226.05, 90.15], 0.0],
-  ['red-door', 'tailor', 'red-door/stop', [177.41, 192.05, 65.42], 2.32],
+  ['red-door', 'tailor', 'red-door/stop', [178.14, 192.05, 64.74], 2.32],
   ['ring-above', 'trader', 'white-wards/travel', [-5.02, 362.28, -111.41], 3.01],
   ['ring-foot', 'tailor', 'ring-foot/stop', [3.83, 244.84, -117.81], 0.13],
   ['riverside', 'trader', 'riverside/stop', [-68.75, 64.05, -79.34], -1.8],
