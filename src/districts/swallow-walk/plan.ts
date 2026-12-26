@@ -20,7 +20,8 @@ export const QUARTER: Quarter = {
   lamps: [],
   goods: [
     ['stall', 199.4, 158.4, -90, 21], ['stall', 199.2, 154.6, -90, 26], ['stall', 193.2, 118.8, -83, 31], ['cart', 178.8, 91, 88, 28], ['crates', 198.9, 147, -82, 33], ['crates', 188.9, 104.6, -64, 37], ['crates', 185.1, 85.6, -105, 41], ['carton', 199.6, 151.2, 20, 5], ['basket', 200.3, 165.2, 0, 8], ['basket', 200.4, 164.4, 0, 12], ['gas', 193.4, 114.4, 0, 3],
-    ['pot', 193.9, 164.6, 0, 43], ['pot', 194.3, 158.3, 0, 46], ['pot', 191.6, 149.9, 0, 48], ['pot', 188.5, 116.8, 0, 51], ['pot', 183.4, 105, 0, 54], ['pot', 178.2, 87.4, 0, 57], ['pot', 181.6, 76.4, 0, 61], ['pot', 198.4, 144.3, 0, 63],
+    // (right against the rail and with a corner to the way: he who walked straight on stuck between the two, and then at their flat sides)
+    ['pot', 193.38, 164.45, 29, 43], ['pot', 193.79, 158.28, 42, 46], ['pot', 192.3, 149.86, 60, 48], ['pot', 188.02, 116.91, 58, 51], ['pot', 182.98, 105.22, 73, 54], ['pot', 177.86, 87.37, 39, 57], ['pot', 181.6, 76.4, 0, 61], ['pot', 198.4, 144.3, 0, 63],
   ],
   things: [['tea-counter', ...TEA], ['hamper', 192.6, 107.4, -72], ['grain-bins', 200.2, 161.6, -90], ['jute-sack', 186.6, 100.4, 20], ['loading-basket', 186.2, 79.6, 30]],
   more: own, also: solids, alone: true,

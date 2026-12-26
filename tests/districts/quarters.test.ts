@@ -174,3 +174,12 @@ test('the square and the street between them know the same ways', () => {
   for (const { card } of PARTS.filter((p) => p.card.partOf === square.id)) { const here = card.ways!.find((w) => w.to === square.id)!, there = square.ways!.find((w) => w.to === card.id)!; expect(Math.hypot(there.at.x - here.at.x, there.at.z - here.at.z), card.id).toBeLessThan(1); /* (the hoist goes up to the terrace as well, and is none of the street's) */ expect(stalls.joins!.filter((j) => j.to === card.id)).toHaveLength(card.joins!.filter((j) => j.to === stalls.id).length); }
 });
 test('the Kite Roofs\' first street and the makers\' know the same way', () => { const here = kiteCard.ways![0]!, there = kiteRoofs.ways!.find((w) => w.to === kiteCard.id)!; expect(here.to).toBe(kiteRoofs.id); expect(Math.hypot(there.at.x - here.at.x, there.at.z - here.at.z)).toBeLessThan(1); });
+test('along the swallow walk no pot leaves a pocket at the rail in which he who walks straight on stays', () => {
+  const near: string[] = [];
+  for (const [part, x, z, turn] of walk.QUARTER.goods) { if (part !== 'pot') continue;
+    for (const [ax, az, bx, bz] of walk.QUARTER.rails) { const dx = bx - ax, dz = bz - az, long = Math.hypot(dx, dz), k = ((x - ax) * dx + (z - az) * dz) / long / long, off = Math.abs((x - ax) * dz - (z - az) * dx) / long; if (/* (only the rails along the way: in the corner beside the steps nobody walks on) */ long < 2 || Math.abs(dx) > Math.abs(dz) || k < 0 || k > 1 || off > .9) continue;
+      // (right against it, and a corner to the way: at a flat side he stays as well)
+      const skew = ((turn * Math.PI / 180 - Math.atan2(-dz, dx)) % (Math.PI / 2) + Math.PI / 2) % (Math.PI / 2) * 180 / Math.PI; if (off > .22 || Math.abs(skew - 45) > 5) near.push(`${x} ${z}: ${off.toFixed(2)} m off the rail, turned ${skew.toFixed(0)}`); }
+  }
+  expect(near).toEqual([]);
+});
