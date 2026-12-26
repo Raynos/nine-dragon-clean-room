@@ -23,6 +23,7 @@ import { farFigure } from './figure';
 import { herOwn, openCoat } from './her';
 import { drawIn, looseTrousers, overSeam } from './loose';
 import { INNER, plainClothes, tiedApron, type Plain } from './near';
+import { hems, worn } from './seams';
 
 /** who it is: town/tailor.ts's order, and which of the street's looks it is */
 export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** loose trousers over their own (loose.ts): how loose */ loose?: number; /** how deep the skirt's pleats are, 1 as the hero's: a shirt has next to none */ pleats?: number; /** a shirt, blouse or singlet in place of the kit's coat, and an apron tied behind (near.ts) */ plain?: Plain; tied?: boolean; /** what hangs from the belt has the trousers' colour: a jacket and a skirt */ skirted?: boolean; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
@@ -60,6 +61,7 @@ function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   if (o.outfit.hood) wear.hood(W);
   if (o.outfit.scarf) wear.scarf(W);
   if (o.outfit.bracers) wear.bracers(W);
+  if (!o.hers && !o.outfit.apron && !o.skirted) pockets(W);
   gangPieces(W); tradePieces(W); ornaments(W, o.look, o.variation);
   }
   const s = hung(W, o.pleats ?? 1, !!o.hers), n = [g.verts, head.verts, s.pos.length / 3], all = n[0] + n[1] + n[2];
@@ -77,7 +79,33 @@ function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   for (let k = 0; k < all; k++) if (k < n[0] || k >= n[0] + n[1]) { const d = dyed(out.col[k * 4], out.col[k * 4 + 1], out.col[k * 4 + 2]); if (d) dye.push(k, ...(o.skirted && k >= n[0] + n[1] ? [0, 0, Math.max(...d)] : d)); }
   out.dye = new Float32Array(dye);
   valleys(out, n[0], n[0] + n[1], o.plain ? 0.3 : 0.62);
+  hems(out, n[0], n[0] + n[1], wear.beltY(B));
+  // (a coat that has been worn: its colours, and what whoever has this body wears, alike)
+  const id = rig.id, limbs = (['L', 'R'] as const).flatMap((q) => [[id['arm' + q], id['fore' + q]], [id['thigh' + q], id['shin' + q]]] as const), old = worn(out, n[0], n[0] + n[1], limbs, rig.m.H, o.seed % 97);
+  for (let v = 0; v < all; v++) { const k = old(v); for (let e = 0; e < 3; e++) out.col[v * 4 + e] *= k; }
+  for (let k = 0; k < out.dye.length; k += 4) { const w = old(out.dye[k]); for (let e = 1; e < 4; e++) out.dye[k + e] *= w; }
   return out;
+}
+
+/** Two patch pockets low on a coat's front, each a piece of cloth of its own on the pleats that hang there: their edges are what one sees of them (seams.ts) */
+function pockets({ B, cloth, sheets, sim }: wear.Wardrobe): void {
+  const { slot, patch } = sheets[0] ?? {}; if (slot === undefined || patch === undefined) return;
+  const { cols, rows, rest } = sim.patches[patch].spec, s = B.s, row0 = cloth.row0[slot], drop = Math.hypot(rest[0] - rest[(rows - 1) * cols * 3], rest[1] - rest[(rows - 1) * cols * 3 + 1], rest[2] - rest[(rows - 1) * cols * 3 + 2]), n = 6, tall = 0.15 * s, wide = 0.135 * s, from = 0.075 * s;
+  // (a jacket that ends by the hips has no room for them)
+  if (drop < from + tall + 0.06 * s) return;
+  // (the outer side of its cloth, row by row, as it was laid)
+  const outer: number[] = []; for (let v = 0; v < cloth.mat.length; v++) if (cloth.aSlope[v * 3 + 2] === 1 && cloth.aCloth[v * 4 + 1] >= row0 && cloth.aCloth[v * 4 + 1] <= row0 + rows - 1) outer.push(v);
+  for (const t0 of [0.215, 0.795]) {
+    const base = cloth.mat.length, girth = Math.hypot(rest[Math.round(t0 * (cols - 1)) * 3 + 3] - rest[Math.round(t0 * (cols - 1)) * 3], rest[Math.round(t0 * (cols - 1)) * 3 + 5] - rest[Math.round(t0 * (cols - 1)) * 3 + 2]);
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
+      const cu = t0 * (cols - 1) + (j / n - 0.5) * wide / (girth || 1), rv = (from + (i / n) * tall) / drop * (rows - 1); let at = outer[0], least = Infinity;
+      for (const v of outer) { const d = (cloth.aCloth[v * 4] - cu) ** 2 + ((cloth.aCloth[v * 4 + 1] - row0 - rv) * 1.4) ** 2; if (d < least) { least = d; at = v; } }
+      const edge = i === 0 || i === n || j === 0 || j === n, tone = i < 2 ? 0.82 : 0.93;
+      cloth.pos.push(cloth.pos[at * 3], cloth.pos[at * 3 + 1], cloth.pos[at * 3 + 2]); cloth.aCloth.push(cu, rv + row0, cloth.aCloth[at * 4 + 2] + (edge ? 0.003 : 0.0065) * s, 0); cloth.aSlope.push(cloth.aSlope[at * 3], cloth.aSlope[at * 3 + 1], 1);
+      cloth.uv.push(0, 0); cloth.col.push(cloth.col[at * 4] * tone, cloth.col[at * 4 + 1] * tone, cloth.col[at * 4 + 2] * tone, 1); cloth.mat.push(MAT.cloth);
+    }
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const a = base + i * (n + 1) + j, b = a + 1, c = a + n + 2, d = a + n + 1; cloth.idx.push(a, d, c, a, c, b); }
+  }
 }
 
 /** Trousers end a hand's width above the coat's hem: what nobody can see there comes through the cloth at a step. (The points stay, their triangles go) */
@@ -117,10 +145,12 @@ function rightWay(g: Geo, from: { v: number; i: number }, q: number): void {
 
 /** the skirt as it hangs at rest, with the pleats the simulated one gets in its shader (hero/cloth.ts), riding on hips and thighs */
 function hung({ sim, cloth, sheets }: wear.Wardrobe, pleats: number, lined: boolean) {
-  const n = cloth.mat.length, pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4);
+  const n = cloth.mat.length, pos = new Float32Array(n * 3), nrm = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4), uv = Float32Array.from(cloth.uv);
   for (const { slot, patch } of sheets) {
     const p = sim.patches[patch], { cols, rows, rest, bone, ride } = p.spec, row0 = cloth.row0[slot];
     p.pos.set(rest); p.normals();
+    // (how a pattern lies on it: evenly round and down. The simulated sheet's own goes by the width of each column, and leaps to and fro from one to the next)
+    const mid = (rows >> 1) * cols * 3, last = (rows - 1) * cols * 3; let girth = 0, drop = 0; for (let c = 1; c < cols; c++) girth += Math.hypot(rest[mid + c * 3] - rest[mid + c * 3 - 3], rest[mid + c * 3 + 1] - rest[mid + c * 3 - 2], rest[mid + c * 3 + 2] - rest[mid + c * 3 - 1]); drop = Math.hypot(rest[last] - rest[0], rest[last + 1] - rest[1], rest[last + 2] - rest[2]);
     const at = (a: ArrayLike<number>, size: number, cu: number, rv: number, k: number): number => {
       const c = Math.min(cols - 2, Math.floor(cu)), r = Math.min(rows - 2, Math.floor(rv)), x = cu - c, y = rv - r, g = (i: number, j: number): number => a[(j * cols + i) * size + k];
       return (g(c, r) * (1 - x) + g(c + 1, r) * x) * (1 - y) + (g(c, r + 1) * (1 - x) + g(c + 1, r + 1) * x) * y;
@@ -128,6 +158,7 @@ function hung({ sim, cloth, sheets }: wear.Wardrobe, pleats: number, lined: bool
     for (let i = 0; i < n; i++) {
       const cu = cloth.aCloth[i * 4], rv = cloth.aCloth[i * 4 + 1] - row0;
       if (rv < 0 || rv > rows - 1) continue;
+      uv[i * 2] = cu / (cols - 1) * girth; uv[i * 2 + 1] = -rv / (rows - 1) * drop;
       const side = cloth.aSlope[i * 3 + 2], su = cloth.aSlope[i * 3] * pleats, sv = cloth.aSlope[i * 3 + 1] * pleats, e = 0.02;
       // (flatter pleats, but never thinner cloth: its inside is dark, and would come through)
       const off = cloth.aCloth[i * 4 + 2] * pleats + (1 - pleats) * (0.022 + side * 0.003);
@@ -145,7 +176,7 @@ function hung({ sim, cloth, sheets }: wear.Wardrobe, pleats: number, lined: bool
   // (no lining but hers and a scarf's: thinned out, it comes through the cloth in dark specks, and the cloth's own inside is as dark)
   const idx: number[] = [], outer = (v: number): boolean => lined || cloth.mat[v] > 0.5 || cloth.aSlope[v * 3 + 2] > 0;
   for (let i = 0; i < cloth.idx.length; i += 3) if (outer(cloth.idx[i]) && outer(cloth.idx[i + 1]) && outer(cloth.idx[i + 2])) idx.push(cloth.idx[i], cloth.idx[i + 1], cloth.idx[i + 2]);
-  return { pos, nrm, uv: cloth.uv, col: cloth.col, mat: cloth.mat, si, sw, idx };
+  return { pos, nrm, uv, col: cloth.col, mat: cloth.mat, si, sw, idx };
 }
 const unit = (v: number[]): number[] => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
 

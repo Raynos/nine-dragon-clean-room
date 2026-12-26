@@ -11,8 +11,8 @@ import type { Plain } from './near';
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 /** brown, black and olive, wet, and one slate: under a blue sky whatever is grey turns blue */
 const COAT = [0x2f251d, 0x1d1a18, 0x35331f, 0x41301f, 0x24211d, 0x2c2e20, 0x4b3826, 0x191a1c, 0x39302a, 0x2c323a].map(hex);
-/** one in ten has something pale or faded, one in eight something warm; everybody else is in dark, wet cloth, as in the painted street (02b) */
-const PALE = [0xa99d87, 0x96948b, 0xa58f6e, 0x8c959a, 0x83938d, 0xada593].map(hex), WARM = [0x74301f, 0x7d5526, 0x5e2a26, 0x6b4a1e].map(hex);
+/** (a lamp two metres off makes a white shirt a white hole: pale down here is the colour of old linen) one in ten has something pale or faded, one in eight something warm; everybody else is in dark, wet cloth, as in the painted street (02b) */
+const PALE = [0x847b69, 0x75746d, 0x817056, 0x6d7478, 0x66736e, 0x878173].map(hex), WARM = [0x74301f, 0x7d5526, 0x5e2a26, 0x6b4a1e].map(hex);
 const TRIM = [0x6b2c1b, 0x6a4a22, 0x33302a, 0x2a2521, 0x2b3c37, 0x4d4434].map(hex);
 const LEGS = [0x25221e, 0x33291f, 0x1d1e20, 0x313225, 0x3b332a, 0x2a2e36].map(hex);
 const HIDE = hex(0x6a4a2f), INK = hex(0x17171a), ASH = hex(0x3a3a3c), LINEN = hex(0x8f8877), RUST = hex(0x8a3a22), OCHRE = hex(0x96692b), MOSS = hex(0x36423a);

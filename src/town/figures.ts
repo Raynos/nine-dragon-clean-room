@@ -90,7 +90,7 @@ export function material(first: THREE.DataTexture, press?: (p: any) => any): THR
   m.positionNode = set(p, how.y.mul(float(1).sub(how.z.mul(smoothstep(-0.01, 0.01, (cameraPosition as any).y.sub(mirrored))))));
   // (the camera of the shadow's own picture looks along the light)
   m.castShadowPositionNode = set(vec4(p.xyz.sub(n.mul(INSET)), 1), how.y).sub((cameraWorldMatrix as any).mul(vec4(0, 0, 1, 0)).xyz.mul(how.z.mul(BEHIND)));
-  m.normalNode = transformNormalToView(normalize(turn(vec3(r0.xyz.dot(n), r1.xyz.dot(n), r2.xyz.dot(n))))).toVarying();
+  m.normalNode = transformNormalToView(normalize(turn(vec3(r0.xyz.dot(n), r1.xyz.dot(n), r2.xyz.dot(n))))).toVarying(); /* (the edge of light round them goes by this: without it, it went by the body before it was turned, and lay as a stripe down a back) */ (m as any).smoothNode = m.normalNode;
   const own = float(1).sub(dye.x).sub(dye.y).sub(dye.z).max(0);
   m.colorNode = (attribute('color', 'vec3') as any).mul(own).add((attribute('iCoat', 'vec3') as any).mul(dye.x)).add((attribute('iTrim', 'vec3') as any).mul(dye.y)).add((attribute('iLegs', 'vec3') as any).mul(dye.z)).toVarying();
   return givesWay(steady(m), 'figure');

@@ -21,6 +21,7 @@ import type { TrueHead } from './true-head';
 import type { Cast, Cut, Wanted } from './cut';
 import { liteMaterial } from './lite';
 import { dayAir, skyLight } from './sky';
+import { clothed } from './cloth';
 import { placed } from '../look/before';
 import { endless } from '../core/ends';
 
@@ -67,6 +68,7 @@ function each(from: Asked, f: (n: Asked) => void, seen: Set<Asked>): void { if (
 /** one material for all of them. `face`: any one of their faces. `light`: by night cloth is as dark as it is dyed and has the sky's edge; by day the old street's warm light thrown back; in the sun nothing but the scene's own light */
 export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day' | 'sun' = 'day', /** for six metres and more (lite.ts) */ lite = false): THREE.Material {
   const { material: whole, uniforms: u } = heroMaterial({ face, hair: true }), m = lite ? liteMaterial({ face, wet: u.wet, skinWet: u.skinWet }) : whole; m.name = lite ? 'crowd, far' : 'crowd, near';
+  clothed(m, light === 'night');
   if (light === 'night') skyLight(m, true); else if (light === 'day') tailorLight(m); else { sunPrint(m); dayAir(m); }
   const bone: any = attribute('aBones', 'uvec4'), weight: any = attribute('aWeights', 'vec4');
   const row: any = uniform(0, 'int').onObjectUpdate(({ object }) => of(object)?.row ?? 0);

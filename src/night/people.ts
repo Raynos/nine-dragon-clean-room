@@ -66,7 +66,7 @@ class One implements Live {
 const NOTICED = 2.4, /** m before him, the way the lens looks */ AHEAD = [1.6, 3, 4.6];
 /** who buys in a light robe, so that not all of them are as dark as the stone behind: by where they stand, and one who goes up and down */
 const dyed = (coat: number, trim: number, legs: number): NonNullable<Live['wears']> => { const c = (h: number): [number, number, number] => new Color(h).toArray() as [number, number, number]; return { coat: c(coat), trim: c(trim), legs: c(legs) }; };
-const SAND = dyed(0xb6a080, 0x7a5a3c, 0x3c3630), SEA = dyed(0x648a83, 0xb6a080, 0x2e3638), LIGHT: readonly (readonly [number, number, NonNullable<Live['wears']>])[] = [[3.2, -2.4, SAND], [6.75, -2.4, SEA], [12.5, -2.35, SAND], [2.5, 1.4, SEA], [7.55, 1.4, SAND]], LIGHT_WALKS: Readonly<Record<number, NonNullable<Live['wears']>>> = { 1: SEA, 8: SAND };
+const SAND = dyed(0x8e7d64, 0x7a5a3c, 0x3c3630), SEA = dyed(0x587973, 0x8e7d64, 0x2e3638), LIGHT: readonly (readonly [number, number, NonNullable<Live['wears']>])[] = [[3.2, -2.4, SAND], [6.75, -2.4, SEA], [12.5, -2.35, SAND], [2.5, 1.4, SEA], [7.55, 1.4, SAND]], LIGHT_WALKS: Readonly<Record<number, NonNullable<Live['wears']>>> = { 1: SEA, 8: SAND };
 
 /** what those on the two stages wear */
 const ROBES: Readonly<Record<Robe, NonNullable<Live['wears']>>> = { red: dyed(0xb3221c, 0xe0a03a, 0x2a1614), gold: dyed(0xd19a35, 0x9c1f1a, 0x4a1714), jade: dyed(0x2f8f76, 0xe2c98a, 0x173a33), white: dyed(0xd9d2c0, 0x9c1f1a, 0x5a5248) };
