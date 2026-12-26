@@ -51,12 +51,14 @@ test('nobody of the city\'s people stands in a railing or walks through one', ()
   expect(said).toEqual([]);
 });
 
+test('the whole ring in the tower is one draw, so its own time stays what it was', () => { expect(together(LIST).filter((l) => l.some((r) => r.of === NOBODYS)).length).toBe(1); });
+
 /** before each straight piece of it, near and a step farther back, straight out and aslant */
 interface Run { from: V3; dx: number; dz: number }
 function runs({ line, on }: SideRail): Run[] {
   return line.slice(1).flatMap((b, i) => {
     const a = line[i]!, long = Math.hypot(b[0] - a[0], b[2] - a[2]), ux = (b[0] - a[0]) / long, uz = (b[2] - a[2]) / long; let ox = uz, oz = -ux; if ((on[0] - a[0]) * ox + (on[1] - a[2]) * oz > 0) { ox = -ox; oz = -oz; }
-    const many = Math.max(3, Math.round(Math.min(long, 3) / .5 + Math.max(0, long - 3) / 2)); return Array.from({ length: many }, (_, k) => (k + .5) / many).flatMap((t) => [0, -.5, .5, ...long < 1 ? /* (into a narrow slit he comes from along the railing) */ [-1, 1] : []].flatMap((turn) => [.75, 1.1, ...long < 1 ? /* (a dodge needs its run) */ [1.6, 2.1, 2.6] : []].map((back) => { const dx = ox * Math.cos(turn) - oz * Math.sin(turn), dz = ox * Math.sin(turn) + oz * Math.cos(turn); return { from: [a[0] + (b[0] - a[0]) * t - dx * back, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - dz * back] as V3, dx, dz }; })));
+    const many = Math.max(3, Math.round(Math.min(long, 3) / .5 + Math.max(0, long - 3) * (process.env.DENSE ? 3 : 1))); return Array.from({ length: many }, (_, k) => (k + .5) / many).flatMap((t) => [0, -.5, .5, ...long < 1 ? /* (into a narrow slit he comes from along the railing) */ [-1, 1] : []].flatMap((turn) => [.75, 1.1, ...long < 1 ? /* (a dodge needs its run) */ [1.6, 2.1, 2.6] : []].map((back) => { const dx = ox * Math.cos(turn) - oz * Math.sin(turn), dz = ox * Math.sin(turn) + oz * Math.cos(turn); return { from: [a[0] + (b[0] - a[0]) * t - dx * back, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - dz * back] as V3, dx, dz }; })));
   });
 }
 /** can he get there from his side, or does something stand between, or on that very place? (the next railing's own body threw him out over the edge) */

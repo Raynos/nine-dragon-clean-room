@@ -37,3 +37,11 @@ test.each(Object.entries(FILES).filter(([f, rows]) => f.includes(`/${now.city}/`
   const was = from(); for (const r of rows) { const { min, max, on } = shuts(bodyOf(r)); floors.close(min, max, 'bodies', on); } const is = from(); floors.open('bodies');
   expect(starts.flatMap(({ name }, i) => (is[i] === was[i] ? [] : [`${name}: no more from ${was[i]}`]))).toEqual([]);
 }, 60_000);
+
+// (the railing round the main tower's ring at 120 m: the stairs up and down from its inner edge are the only ways over it. Their landings, in degrees from the tower's middle)
+const LANDINGS = [-158.2, -10.6, 21.8, 169.4];
+test('the four stairs at the inner edge of the ring at 120 m stay open beside its railing', () => {
+  const at = (deg: number, r: number): { x: number; y: number; z: number } => ({ x: 2 + Math.sin(deg * Math.PI / 180) * r, y: 120, z: 4 + Math.cos(deg * Math.PI / 180) * r }), rows = FILES[`../../src/zone/city/bodies/${now.city}/${NOBODYS}.json`] ?? []; expect(rows.length).toBeGreaterThan(0);
+  const goes = (deg: number): boolean => { const to = at(deg, 31.7), way = floors.path(at(deg, 36), to, 4000, true), end = way?.at(-1); return !!end && Math.hypot(end.x - to.x, end.z - to.z) < 1; }, was = LANDINGS.map(goes);
+  for (const r of rows) { const { min, max, on } = shuts(bodyOf(r)); floors.close(min, max, 'ring', on); } const is = LANDINGS.map(goes); floors.open('ring'); expect(is).toEqual(was); expect(was).toContain(true);
+});
