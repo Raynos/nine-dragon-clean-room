@@ -1,0 +1,262 @@
+# The fights
+
+One against several with a sword and a crossbow: a sign over whoever strikes says what answers it. First the kinds of men in the streets, each in his own blow, then what he can do himself, then the bosses of the missions and the heads of the districts.
+
+Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions live in `tools/media/shots.js`; regenerate this file with `node tools/media/readme.mjs`.
+
+## Contents
+
+- [A cleaver](#a-cleaver)
+- [The runner who fetches help](#the-runner-who-fetches-help)
+- [A docker](#a-docker)
+- [A toll gun](#a-toll-gun)
+- [A slinger](#a-slinger)
+- [A lamp breaker](#a-lamp-breaker)
+- [A torch man](#a-torch-man)
+- [A winchman](#a-winchman)
+- [A hook man](#a-hook-man)
+- [A patrol](#a-patrol)
+- [A shield](#a-shield)
+- [A grenade man](#a-grenade-man)
+- [A marksman](#a-marksman)
+- [The yard dogs](#the-yard-dogs)
+- [A spear](#a-spear)
+- [Twin knives](#twin-knives)
+- [A dash sword](#a-dash-sword)
+- [Zhen's students](#zhens-students)
+- [Three cuts](#three-cuts)
+- [The draw cut](#the-draw-cut)
+- [A parry](#a-parry)
+- [Lantern Sweep](#lantern-sweep)
+- [Nine Dragons](#nine-dragons)
+
+## A cleaver
+
+<a href="cleaver-p.jpg"><img src="cleaver-p.jpg" height="180" alt="A cleaver, portrait 402x874"></a> <a href="cleaver-l.jpg"><img src="cleaver-l.jpg" height="180" alt="A cleaver, landscape 874x402"></a> <a href="cleaver-d.jpg"><img src="cleaver-d.jpg" height="180" alt="A cleaver, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A man of the tap gang swings his cleaver in from the shoulder, a blue sign on him that says Parry.
+- **Where:** Kitchen Line, levels 1 to 3.
+- **Why:** The first blow one learns to read: blue is parried, orange is dodged.
+
+## The runner who fetches help
+
+<a href="runner-p.jpg"><img src="runner-p.jpg" height="180" alt="The runner who fetches help, portrait 402x874"></a> <a href="runner-l.jpg"><img src="runner-l.jpg" height="180" alt="The runner who fetches help, landscape 874x402"></a> <a href="runner-d.jpg"><img src="runner-d.jpg" height="180" alt="The runner who fetches help, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A runner whistles for one more of them under a sky of paper umbrellas, a cleaver man at his side.
+- **Where:** The Low Bridge of Temple Street.
+- **Why:** He does no harm himself, and is the first who has to go down.
+
+## A docker
+
+<a href="docker-p.jpg"><img src="docker-p.jpg" height="180" alt="A docker, portrait 402x874"></a> <a href="docker-l.jpg"><img src="docker-l.jpg" height="180" alt="A docker, landscape 874x402"></a> <a href="docker-d.jpg"><img src="docker-d.jpg" height="180" alt="A docker, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A bare-chested docker winds up to heave, a slinger waiting behind him.
+- **Where:** The Foundry.
+- **Why:** Slow and heavy, with twice the health of a cleaver man.
+
+## A toll gun
+
+<a href="toll-gun-p.jpg"><img src="toll-gun-p.jpg" height="180" alt="A toll gun, portrait 402x874"></a> <a href="toll-gun-l.jpg"><img src="toll-gun-l.jpg" height="180" alt="A toll gun, landscape 874x402"></a> <a href="toll-gun-d.jpg"><img src="toll-gun-d.jpg" height="180" alt="A toll gun, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A toll man in red takes aim beside his friends, with the orange sign that says Dodge.
+- **Where:** Half-way up the East Stairs, by the swallow walk.
+- **Why:** One shot, then he loads: whoever closes in on him in time has only his gun butt to fear.
+
+## A slinger
+
+<a href="slinger-p.jpg"><img src="slinger-p.jpg" height="180" alt="A slinger, portrait 402x874"></a> <a href="slinger-l.jpg"><img src="slinger-l.jpg" height="180" alt="A slinger, landscape 874x402"></a> <a href="slinger-d.jpg"><img src="slinger-d.jpg" height="180" alt="A slinger, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A slinger lifts his weapon to let three bolts go, a lamp breaker beside him.
+- **Where:** The swallow walk between Sparrow Town and Red Door.
+- **Why:** He keeps away and has to be fetched, or shot.
+
+## A lamp breaker
+
+<a href="lamp-breaker-p.jpg"><img src="lamp-breaker-p.jpg" height="180" alt="A lamp breaker, portrait 402x874"></a> <a href="lamp-breaker-l.jpg"><img src="lamp-breaker-l.jpg" height="180" alt="A lamp breaker, landscape 874x402"></a> <a href="lamp-breaker-d.jpg"><img src="lamp-breaker-d.jpg" height="180" alt="A lamp breaker, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A lamp breaker lifts his long pole over his shoulder, beside the pool table that serves as a kitchen.
+- **Where:** Black Streets, under the river street.
+- **Why:** Where they have been it is dark, and they like it that way.
+
+## A torch man
+
+<a href="torch-p.jpg"><img src="torch-p.jpg" height="180" alt="A torch man, portrait 402x874"></a> <a href="torch-l.jpg"><img src="torch-l.jpg" height="180" alt="A torch man, landscape 874x402"></a> <a href="torch-d.jpg"><img src="torch-d.jpg" height="180" alt="A torch man, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The flame of a cutter's torch reaches him over the wet street and costs him 34 health.
+- **Where:** The Foundry's street.
+- **Why:** The flame reaches four metres. The blue sign over the man says that it can be parried in time.
+
+## A winchman
+
+<a href="winchman-p.jpg"><img src="winchman-p.jpg" height="180" alt="A winchman, portrait 402x874"></a> <a href="winchman-l.jpg"><img src="winchman-l.jpg" height="180" alt="A winchman, landscape 874x402"></a> <a href="winchman-d.jpg"><img src="winchman-d.jpg" height="180" alt="A winchman, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A winchman's cable runs low over the street to him; the green sign says Cut it.
+- **Where:** The Foundry's street, levels 10 to 12.
+- **Why:** He has a winch on each arm and hauls whoever he catches: a cut through the cable ends it.
+
+## A hook man
+
+<a href="hook-man-p.jpg"><img src="hook-man-p.jpg" height="180" alt="A hook man, portrait 402x874"></a> <a href="hook-man-l.jpg"><img src="hook-man-l.jpg" height="180" alt="A hook man, landscape 874x402"></a> <a href="hook-man-d.jpg"><img src="hook-man-d.jpg" height="180" alt="A hook man, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A hook man's cable is stretched to him across the quay; the green sign says Cut it.
+- **Where:** The quay of Riverside.
+- **Why:** He has a hook as the hero has one, and pulls one off one's feet with it.
+
+## A patrol
+
+<a href="baton-p.jpg"><img src="baton-p.jpg" height="180" alt="A patrol, portrait 402x874"></a> <a href="baton-l.jpg"><img src="baton-l.jpg" height="180" alt="A patrol, landscape 874x402"></a> <a href="baton-d.jpg"><img src="baton-d.jpg" height="180" alt="A patrol, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Two baton guards and their sergeant in the company's grey, one baton already up for the blow.
+- **Where:** Station Road.
+- **Why:** The company's men walk their beat through every district, and leave alone whoever leaves them alone.
+
+## A shield
+
+<a href="shield-p.jpg"><img src="shield-p.jpg" height="180" alt="A shield, portrait 402x874"></a> <a href="shield-l.jpg"><img src="shield-l.jpg" height="180" alt="A shield, landscape 874x402"></a> <a href="shield-d.jpg"><img src="shield-d.jpg" height="180" alt="A shield, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A contractor crouches behind his shield for a shove, a rifle behind him.
+- **Where:** The tunnel mouth of Hum Street.
+- **Why:** A shield stops every cut from the front: one gets behind it, by the hook if need be.
+
+## A grenade man
+
+<a href="grenade-p.jpg"><img src="grenade-p.jpg" height="180" alt="A grenade man, portrait 402x874"></a> <a href="grenade-l.jpg"><img src="grenade-l.jpg" height="180" alt="A grenade man, landscape 874x402"></a> <a href="grenade-d.jpg"><img src="grenade-d.jpg" height="180" alt="A grenade man, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He stands in the red ring that marks where a grenade will burst, between a shield and the man who threw it; the sign says Get clear.
+- **Where:** The bridge of the White Wards.
+- **Why:** The ring on the floor says how far one has to run.
+
+## A marksman
+
+<a href="marksman-p.jpg"><img src="marksman-p.jpg" height="180" alt="A marksman, portrait 402x874"></a> <a href="marksman-l.jpg"><img src="marksman-l.jpg" height="180" alt="A marksman, landscape 874x402"></a> <a href="marksman-d.jpg"><img src="marksman-d.jpg" height="180" alt="A marksman, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The thin red line of a marksman rests on him from far down the street, a baton guard in between.
+- **Where:** Goodnight Bridge, 88 m over the start square.
+- **Why:** One sees the shot coming for two seconds: enough to leave the line, or to go round a pillar.
+
+## The yard dogs
+
+<a href="hound-p.jpg"><img src="hound-p.jpg" height="180" alt="The yard dogs, portrait 402x874"></a> <a href="hound-l.jpg"><img src="hound-l.jpg" height="180" alt="The yard dogs, landscape 874x402"></a> <a href="hound-d.jpg"><img src="hound-d.jpg" height="180" alt="The yard dogs, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Two men who go on all fours; the first one gathers himself to leap.
+- **Where:** The scrap yard inside the Foundry's round tower.
+- **Why:** They are called hounds and fight like them, low and in pairs. They are nobody's pets, as the contract on the board says.
+
+## A spear
+
+<a href="spear-p.jpg"><img src="spear-p.jpg" height="180" alt="A spear, portrait 402x874"></a> <a href="spear-l.jpg"><img src="spear-l.jpg" height="180" alt="A spear, landscape 874x402"></a> <a href="spear-d.jpg"><img src="spear-d.jpg" height="180" alt="A spear, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A hired spear on the wet quay lowers his point, a swordsman beside him.
+- **Where:** Riverside, at the bottom of the gorge.
+- **Why:** He reaches further than a jian does: one parries and then steps in.
+
+## Twin knives
+
+<a href="knives-p.jpg"><img src="knives-p.jpg" height="180" alt="Twin knives, portrait 402x874"></a> <a href="knives-l.jpg"><img src="knives-l.jpg" height="180" alt="Twin knives, landscape 874x402"></a> <a href="knives-d.jpg"><img src="knives-d.jpg" height="180" alt="Twin knives, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A man with two short knives crouches for a crossed cut, two of his friends down the gallery.
+- **Where:** The hanging galleries of the New Tower.
+- **Why:** Quick, and always two of them at once.
+
+## A dash sword
+
+<a href="dash-sword-p.jpg"><img src="dash-sword-p.jpg" height="180" alt="A dash sword, portrait 402x874"></a> <a href="dash-sword-l.jpg"><img src="dash-sword-l.jpg" height="180" alt="A dash sword, landscape 874x402"></a> <a href="dash-sword-d.jpg"><img src="dash-sword-d.jpg" height="180" alt="A dash sword, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A swordsman sets his feet before he crosses the whole gallery in three steps.
+- **Where:** The hanging galleries of the New Tower.
+- **Why:** He strikes from nine metres away, so nobody is out of reach.
+
+## Zhen's students
+
+<a href="students-p.jpg"><img src="students-p.jpg" height="180" alt="Zhen's students, portrait 402x874"></a> <a href="students-l.jpg"><img src="students-l.jpg" height="180" alt="Zhen's students, landscape 874x402"></a> <a href="students-d.jpg"><img src="students-d.jpg" height="180" alt="Zhen's students, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** One of the school's seniors lunges with a long straight sword inside the chalk ring of the yard.
+- **Where:** The school's yard in Engine Row, under the wind engines.
+- **Why:** They fight as his own master taught him, so they know what comes next.
+
+## Three cuts
+
+<a href="light-cut-p.jpg"><img src="light-cut-p.jpg" height="180" alt="Three cuts, portrait 402x874"></a> <a href="light-cut-l.jpg"><img src="light-cut-l.jpg" height="180" alt="Three cuts, landscape 874x402"></a> <a href="light-cut-d.jpg"><img src="light-cut-d.jpg" height="180" alt="Three cuts, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A low cut takes two men of the tap gang at once, the numbers over them saying how much.
+- **Where:** Kitchen Line.
+- **Why:** Cut, back cut, thrust: the whole fight stands on these three.
+
+## The draw cut
+
+<a href="heavy-p.jpg"><img src="heavy-p.jpg" height="180" alt="The draw cut, portrait 402x874"></a> <a href="heavy-l.jpg"><img src="heavy-l.jpg" height="180" alt="The draw cut, landscape 874x402"></a> <a href="heavy-d.jpg"><img src="heavy-d.jpg" height="180" alt="The draw cut, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** One slow cut from the knee throws two grave robbers back at once.
+- **Where:** Temple Street, under the incense coils.
+- **Why:** It is slow, costs breath, and breaks a guard.
+
+## A parry
+
+<a href="parry-p.jpg"><img src="parry-p.jpg" height="180" alt="A parry, portrait 402x874"></a> <a href="parry-l.jpg"><img src="parry-l.jpg" height="180" alt="A parry, landscape 874x402"></a> <a href="parry-d.jpg"><img src="parry-d.jpg" height="180" alt="A parry, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Steel on steel: the cleaver stops on his sword, and the word over it says Perfect parry.
+- **Where:** Station Road.
+- **Why:** A parry costs nothing and opens the man for a counter.
+
+## Lantern Sweep
+
+<a href="lantern-sweep-p.jpg"><img src="lantern-sweep-p.jpg" height="180" alt="Lantern Sweep, portrait 402x874"></a> <a href="lantern-sweep-l.jpg"><img src="lantern-sweep-l.jpg" height="180" alt="Lantern Sweep, landscape 874x402"></a> <a href="lantern-sweep-d.jpg"><img src="lantern-sweep-d.jpg" height="180" alt="Lantern Sweep, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A full circle of the blade: all three men are hit, one is bent double and staggered.
+- **Where:** By the railing of Radio Lane, off Dragon Gate Square.
+- **Why:** At level 4, for the moment in which they have closed in on all sides.
+
+## Nine Dragons
+
+<a href="nine-dragons-p.jpg"><img src="nine-dragons-p.jpg" height="180" alt="Nine Dragons, portrait 402x874"></a> <a href="nine-dragons-l.jpg"><img src="nine-dragons-l.jpg" height="180" alt="Nine Dragons, landscape 874x402"></a> <a href="nine-dragons-d.jpg"><img src="nine-dragons-d.jpg" height="180" alt="Nine Dragons, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He goes down on one knee and everybody round him on the lawn is hit at once, for more than 450 each.
+- **Where:** Cloud Gardens, on the students' lawn.
+- **Why:** At level 5. Every different thing he does fills it a little more.
+

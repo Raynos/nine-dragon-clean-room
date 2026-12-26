@@ -45,7 +45,8 @@ const row = (s, name, views) => ordered(views).map((v) => {
   return `<a href="${f}"><img src="${f}" height="${HEIGHT}" alt="${attr(s.title + ', ' + viewName(v))}"></a>`;
 }).join(' ');
 
-const secs = [...new Set(ITEMS.map((s) => s.id.split('/')[0]))];
+/** v3/ holds the makers' own compare frames (v3.mjs): no section of the library */
+const secs = [...new Set(ITEMS.map((s) => s.id.split('/')[0]))].filter((s) => s !== 'v3');
 for (const sec of secs) {
   const items = ITEMS.filter((s) => s.id.startsWith(sec + '/'));
   const [title, intro] = SECTIONS[sec] || [sec[0].toUpperCase() + sec.slice(1), ''];
