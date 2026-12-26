@@ -6,8 +6,11 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 ## Contents
 
+- [Out in the streets](#out-in-the-streets)
 - [The way to the mission](#the-way-to-the-mission)
 - [In a fight](#in-a-fight)
+- [Under the umbrella](#under-the-umbrella)
+- [On the line](#on-the-line)
 - [In a talk](#in-a-talk)
 - [The first page](#the-first-page)
 - [Credits](#credits)
@@ -25,9 +28,22 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 - [At the smith's](#at-the-smiths)
 - [At the tailor's](#at-the-tailors)
 - [At the noodle stall](#at-the-noodle-stall)
-- [Work](#work)
+- [Work on the playbills](#work-on-the-playbills)
+- [A travel stop](#a-travel-stop)
 - [What a fight brings](#what-a-fight-brings)
+- [Beaten](#beaten)
 - [While it loads](#while-it-loads)
+- [Four strokes under one thumb](#four-strokes-under-one-thumb)
+
+## Out in the streets
+
+<a href="walking-p.jpg"><img src="walking-p.jpg" height="180" alt="Out in the streets, portrait 402x874"></a> <a href="walking-l.jpg"><img src="walking-l.jpg" height="180" alt="Out in the streets, landscape 874x402"></a> <a href="walking-d.jpg"><img src="walking-d.jpg" height="180" alt="Out in the streets, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** His health and breath, the round map, the mission he follows and the work he has taken, and an arrow under his feet towards the goal, with the Night Market busy round him.
+- **Where:** The Night Market.
+- **Why:** The plain screen: nothing on it that is not used all the time.
 
 ## The way to the mission
 
@@ -48,6 +64,26 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 - **What:** Three men in the lane: the bar of the one he fights, how many are left, and a blue sign over the one who strikes.
 - **Where:** Red Door.
 - **Why:** Blue is parried, orange is dodged. There is nothing else one has to know to win.
+
+## Under the umbrella
+
+<a href="gliding-p.jpg"><img src="gliding-p.jpg" height="180" alt="Under the umbrella, portrait 402x874"></a> <a href="gliding-l.jpg"><img src="gliding-l.jpg" height="180" alt="Under the umbrella, landscape 874x402"></a> <a href="gliding-d.jpg"><img src="gliding-d.jpg" height="180" alt="Under the umbrella, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He hangs under his umbrella over Dragon Gate Square, between the gate's roof and the cable cars.
+- **Where:** Over Dragon Gate Square.
+- **Why:** The umbrella turns every fall into a way.
+
+## On the line
+
+<a href="hooking-p.jpg"><img src="hooking-p.jpg" height="180" alt="On the line, portrait 402x874"></a> <a href="hooking-l.jpg"><img src="hooking-l.jpg" height="180" alt="On the line, landscape 874x402"></a> <a href="hooking-d.jpg"><img src="hooking-d.jpg" height="180" alt="On the line, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The line pulls him up a dark house wall, with the galleries of the lower streets under him.
+- **Where:** The east side of Dragon Gate Square.
+- **Why:** Whatever a hook would hold on shows it by a ring: one press throws it, another lets go.
 
 ## In a talk
 
@@ -219,15 +255,25 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 - **Where:** Dragon Gate Square.
 - **Why:** A meal mends him and helps for some minutes.
 
-## Work
+## Work on the playbills
 
-<a href="work-board-p.jpg"><img src="work-board-p.jpg" height="180" alt="Work, portrait 402x874"></a> <a href="work-board-l.jpg"><img src="work-board-l.jpg" height="180" alt="Work, landscape 874x402"></a> <a href="work-board-d.jpg"><img src="work-board-d.jpg" height="180" alt="Work, desktop 1440x900"></a>
+<a href="work-board-p.jpg"><img src="work-board-p.jpg" height="180" alt="Work on the playbills, portrait 402x874"></a> <a href="work-board-l.jpg"><img src="work-board-l.jpg" height="180" alt="Work on the playbills, landscape 874x402"></a> <a href="work-board-d.jpg"><img src="work-board-d.jpg" height="180" alt="Work on the playbills, desktop 1440x900"></a>
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The contracts that hang out: whom to beat, what to carry, what it pays.
+- **What:** Three contracts to choose from, each with what is to be done, where, and what it pays.
 - **Where:** The playbills on Dragon Gate Square.
 - **Why:** Each district has its own board, and its last contract is about its head.
+
+## A travel stop
+
+<a href="travel-stop-p.jpg"><img src="travel-stop-p.jpg" height="180" alt="A travel stop, portrait 402x874"></a> <a href="travel-stop-l.jpg"><img src="travel-stop-l.jpg" height="180" alt="A travel stop, landscape 874x402"></a> <a href="travel-stop-d.jpg"><img src="travel-stop-d.jpg" height="180" alt="A travel stop, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The round sign of a stop with the street's name under it, and the word Travel, which opens the map.
+- **Where:** West Market.
+- **Why:** There is one in almost every street, and each has to be found on foot once.
 
 ## What a fight brings
 
@@ -239,6 +285,16 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 - **Where:** Red Door.
 - **Why:** Only what is better than his own is said out loud.
 
+## Beaten
+
+<a href="defeat-p.jpg"><img src="defeat-p.jpg" height="180" alt="Beaten, portrait 402x874"></a> <a href="defeat-l.jpg"><img src="defeat-l.jpg" height="180" alt="Beaten, landscape 874x402"></a> <a href="defeat-d.jpg"><img src="defeat-d.jpg" height="180" alt="Beaten, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He has gone down on his knees, his bar is empty, and the runner who did it stands over him.
+- **Where:** Red Door.
+- **Why:** He wakes in the nearest street with his coins and his things: only the way back is lost.
+
 ## While it loads
 
 <a href="loading-p.jpg"><img src="loading-p.jpg" height="180" alt="While it loads, portrait 402x874"></a> <a href="loading-l.jpg"><img src="loading-l.jpg" height="180" alt="While it loads, landscape 874x402"></a> <a href="loading-d.jpg"><img src="loading-d.jpg" height="180" alt="While it loads, desktop 1440x900"></a>
@@ -249,3 +305,12 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 - **Where:** After Play, on a slow line.
 - **Why:** The first load is long, so the page tells him what it is doing and where he will be.
 
+## Four strokes under one thumb
+
+<a href="techniques-p.jpg"><img src="techniques-p.jpg" height="180" alt="Four strokes under one thumb, portrait 402x874"></a> <a href="techniques-l.jpg"><img src="techniques-l.jpg" height="180" alt="Four strokes under one thumb, landscape 874x402"></a>
+
+(portrait 402x874; landscape 874x402. Single view: On a computer each technique has a key of its own: the row of keys is in every desktop picture.)
+
+- **What:** The thumb holds the button down, and the learned techniques lie round it with the great one below: slide to one and let go.
+- **Where:** Dragon Gate Square.
+- **Why:** The same direction is always the same stroke, however many he has learned.

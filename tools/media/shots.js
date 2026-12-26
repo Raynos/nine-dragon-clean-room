@@ -14,7 +14,13 @@ const MS = {
   /** he hangs under his umbrella so many seconds after he is let go in the air at `to` */
   async glide(M, A, to, secs, o = {}) { const m = A.mark(to); M.cam(MS.own(m.facing, { pitch: -9, zoom: 1.3, ...o })); await A.go(to, M, { flies: true, still: 20 }); A.stay(null); A.g.hero.fly(false); await M.secs(0.15); A.press('jump', true); await MS.still(M, secs); M.note('he is ' + A.g.hero.st); },
   /** he hangs on his line: let go in the air at `to`, the hook thrown to the hold nearest to that point */
-  async zips(M, A, to, hold, secs = 0.3, o = {}) { const m = A.mark(to); M.cam(MS.own(m.facing, { pitch: 4, zoom: 1.3, ...o })); await A.go(to, M, { flies: true, still: 20 }); STAGE.drop('move', 0); await M.frames(3); if (!STAGE.hook(hold)) M.note('nothing to hang from there'); await MS.still(M, secs); M.note('he is ' + A.g.hero.st); },
+  async zips(M, A, to, hold, secs, eye) { // (eye: the lens, seen from him)
+    const S = STAGE, lens = (p = S.feet) => { return { pos: [p[0] + eye[0], p[1] + eye[1], p[2] + eye[2]], at: [p[0], p[1] + 1.15, p[2]], fov: 50, p: { fov: 66 } }; };
+    M.cam(lens(to)); await A.go(to, M, { flies: true, still: 20 }); S.drop('move', 0); await M.frames(3); if (!S.hook(hold)) M.note('nothing to hang from there');
+    let n = 0; await M.freezeWhen(() => { M.cam(lens()); return ++n > secs * 60; }, 120); M.note('he is ' + A.g.hero.st);
+  },
+  /** he walks along these points for so many seconds, seen from behind */
+  async walks(M, A, points, secs) { const S = STAGE, { input } = A.one, was = input.device; S.pace = 0.4; S.path(points, {}); S.on(() => { input.device = was; return true; }); await M.secs(secs); let n = 0; await M.freezeWhen(() => ++n > 1, 60); },
   /** he is steered (right, ahead); on the large view the screen still speaks of keys */
   steer(A, x, y) { const { input } = A.one, was = input.device; input.setTouchMove(x, y, true); input.device = was; },
   async behind(M, A, to, o = {}) {

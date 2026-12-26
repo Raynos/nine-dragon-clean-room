@@ -1,6 +1,6 @@
 # The fights
 
-One against several with a sword and a crossbow: a sign over whoever strikes says what answers it. First the kinds of men in the streets, each in his own blow, then what he can do himself, then the bosses of the missions and the heads of the districts.
+One against several with a sword and a hook on a line: a sign over whoever strikes says what answers it. First the kinds of men in the streets, each in his own blow, then what he can do himself, then the bosses of the missions and the heads of the districts.
 
 Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions live in `tools/media/shots.js`; regenerate this file with `node tools/media/readme.mjs`.
 
@@ -29,6 +29,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - [Three cuts](#three-cuts)
 - [The draw cut](#the-draw-cut)
 - [A parry](#a-parry)
+- [A dodge](#a-dodge)
 - [Rising Cut](#rising-cut)
 - [Hook Reversal](#hook-reversal)
 - [Lantern Sweep](#lantern-sweep)
@@ -267,6 +268,16 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **What:** Steel on steel: the cleaver stops on his sword, and the word over it says Perfect parry.
 - **Where:** Station Road.
 - **Why:** A parry costs nothing and opens the man for a counter.
+
+## A dodge
+
+<a href="dodge-p.jpg"><img src="dodge-p.jpg" height="180" alt="A dodge, portrait 402x874"></a> <a href="dodge-l.jpg"><img src="dodge-l.jpg" height="180" alt="A dodge, landscape 874x402"></a> <a href="dodge-d.jpg"><img src="dodge-d.jpg" height="180" alt="A dodge, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He throws himself aside, blade out behind him, before three collectors can close in on the wet quay.
+- **Where:** Riverside.
+- **Why:** What is marked orange can only be avoided.
 
 ## Rising Cut
 
