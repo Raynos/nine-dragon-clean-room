@@ -9,12 +9,12 @@ export interface Deck { x0: number; x1: number; z0: number; z1: number; y: numbe
 export const RAIL = 1.05;
 type Turned = Solid & { rot: NonNullable<Solid['rot']> };
 const upright = ([ax, az]: Flat, [bx, bz]: Flat, low: number, top: number, more: number): Turned => { const t = Math.atan2(-(bz - az), bx - ax) / 2; return { tone: 'wall', x: (ax + bx) / 2, y: (low + top) / 2, z: (az + bz) / 2, hx: Math.hypot(bx - ax, bz - az) / 2 + more, hy: (top - low) / 2, hz: .05, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }; };
-/** A railing from a to b, which may climb (then in six upright pieces, each from its lower end to a leap over its upper one). `inside`: a place on his side of it. `holds`: so far over the railing he is held, m; 0: not at all */
+/** A railing from a to b, which may climb: then its wall is one piece that follows the slope (`bar`; cut into six upright ones, each was .5 m over the step at its upper end, and he walked over it), and the edge over it stands in six, each from its lower end to a leap over its upper one. `inside`: a place on his side of it. `holds`: so far over the railing he is held, m; 0: not at all */
 export function railing(a: Flat, b: Flat, y0: number, y1: number, inside: Flat, holds = 3.4): Solid[] {
-  const many = Math.abs(y1 - y0) < .1 ? 1 : 6, at = (t: number): Flat => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; return Array.from({ length: many }, (_, i): Solid[] => {
-    const p = at(i / many), q = at((i + 1) / many), u = y0 + (y1 - y0) * i / many, v = y0 + (y1 - y0) * (i + 1) / many, lo = Math.min(u, v), hi = Math.max(u, v), wall = upright(p, q, lo - .1, lo + RAIL, .02); if (!holds) return [wall];
-    const e = upright(p, q, lo + RAIL, hi + RAIL + holds, .02), yaw = 2 * Math.atan2(e.rot.y, e.rot.w); return [wall, { ...e, edge: (e.x - inside[0]) * Math.sin(yaw) + (e.z - inside[1]) * Math.cos(yaw) > 0 ? 1 : -1 }];
-  }).flat();
+  const level = Math.abs(y1 - y0) < .1, many = level ? 1 : 6, whole: Solid[] = level ? [] : [bar([a[0], y0, a[1]], [b[0], y1, b[1]])], at = (t: number): Flat => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; return [...whole, ...Array.from({ length: many }, (_, i): Solid[] => {
+    const p = at(i / many), q = at((i + 1) / many), u = y0 + (y1 - y0) * i / many, v = y0 + (y1 - y0) * (i + 1) / many, lo = Math.min(u, v), hi = Math.max(u, v), wall = upright(p, q, lo - .1, lo + RAIL, .02); if (!holds) return level ? [wall] : [];
+    const e = upright(p, q, lo + RAIL, hi + RAIL + holds, .02), yaw = 2 * Math.atan2(e.rot.y, e.rot.w); return [...level ? [wall] : [], { ...e, edge: (e.x - inside[0]) * Math.sin(yaw) + (e.z - inside[1]) * Math.cos(yaw) > 0 ? 1 : -1 }];
+  }).flat()];
 }
 type V3 = readonly [x: number, y: number, z: number];
 /** m: so high a railing's body goes over the steps of a flight. They drop away under whoever runs down them, and at the drawn height he comes over it */

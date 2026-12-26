@@ -5,8 +5,8 @@ import now from '../../../pages/city/now.json';
 import type { Row } from './bodies';
 
 export type V3 = readonly [x: number, y: number, z: number];
-/** `of`: the district it comes and goes with, or NOBODYS. `line`: along its foot, on the floor, in the city's metres. `bars`: which of its pieces (0 is the first) get only a body, because the city's own bars are seen there. `on`: a place on his side of it, x and z. `ledge`: where no drop is at once behind it, but a ledge outside the railing as high as the way, off which he falls or where he is stuck (x, z, x, z). `why`: what was open there, and how deep */
-export interface SideRail { of: string; line: readonly V3[]; bars?: readonly number[]; on: readonly [x: number, z: number]; ledge?: readonly [x0: number, z0: number, x1: number, z1: number]; paint?: 'iron' | 'red' | 'green'; why: string }
+/** `of`: the district it comes and goes with, or NOBODYS. `line`: along its foot, on the floor, in the city's metres. `bars`: which of its pieces (0 is the first) get only a body, because the city's own bars are seen there. `on`: a place on his side of it, x and z. `ledge`: where no drop is at once behind it, but a ledge outside the railing as high as the way, off which he falls or where he is stuck (x, z, x, z). `from`: where it stands on a wall, the height he comes from, a bench before it, say. `why`: what was open there, and how deep */
+export interface SideRail { of: string; line: readonly V3[]; bars?: readonly number[]; on: readonly [x: number, z: number]; ledge?: readonly [x0: number, z0: number, x1: number, z1: number]; from?: number; slit?: true; paint?: 'iron' | 'red' | 'green'; why: string }
 /** on the city's own ground, where no district is: its bodies stand there from the start (open.ts) */ export const NOBODYS = 'city';
 const FILES = import.meta.glob<readonly SideRail[]>('./side-rails/*.json', { import: 'default' });
 export const sideRails = async (city = now.city): Promise<readonly SideRail[]> => (await FILES[`./side-rails/${city}.json`]?.()) ?? [];

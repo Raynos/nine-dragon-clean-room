@@ -18,6 +18,7 @@ import type { Shapes } from '../../zone/city/shapes';
 import { again } from '../kitchen-line/again';
 import bodies from './bodies.json';
 import { card } from './card';
+import { crackSolids, drawCrack } from './crack';
 import { strewn } from './strewn';
 import { fallen } from './fallen';
 import lit from './lit.json';
@@ -83,7 +84,7 @@ const own = (b: Block, down: boolean): void => {
   handrail(b.walls, END, { every: 1.6, paint: IRON });
   const w = b.walls, on = (s: number, q: number, up: number): V3 => { const [x, y, z] = spot(s, q, up); return [x, y, z]; };
   for (const [k, [s0, s1, q0, q1]] of [...FLOORS, STRIP].entries()) { const up = k < FLOORS.length ? .02 : .008; w.quad(on(s0, q1, up), on(s1, q1, up), on(s1, q0, up), on(s0, q0, up), SLABS, { uv: [[s0, -q1], [s1, -q1], [s1, -q0], [s0, -q0]] }); }
-  { const [s0, s1, q0, q1] = BETWEEN; w.quad(on(s0, q1, .012), on(s1, q1, .012), on(s1, q0, .012), on(s0, q0, .012), SLABS, { uv: [[s0, -q1], [s1, -q1], [s1, -q0], [s0, -q0]] }); }
+  drawCrack(w); { const [s0, s1, q0, q1] = BETWEEN; w.quad(on(s0, q1, .012), on(s1, q1, .012), on(s1, q0, .012), on(s0, q0, .012), SLABS, { uv: [[s0, -q1], [s1, -q1], [s1, -q0], [s0, -q0]] }); }
   w.at(on(0, 0, 0), ALONG.turn, () => {
     for (const [s0, s1, q0, q1, high] of down ? SKIRTS.slice(2) : SKIRTS) w.box([s0, -.1, q0], [s1, high, q1], SKIRT, { bevel: .02 });
     if (!down) for (const [s0, s1, q0, q1, high] of STOOP) w.box([s0, -.1, q0], [s1, high, q1], STONE, { bevel: .02 });
@@ -179,5 +180,5 @@ export const shapes: Shapes = () => {
   }
   // (the houses, floors and rails are the city's: only what stands on the ground is added)
   const stands = [...[plan, ...MORE].map((p) => p.id), ...setsNow(!!down)].flatMap(handSolids).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
-  return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...roofSolids(), ...roofHomeSolids(), ...link(), ...held(), ...well(), ...kerbs(), ...guards(plan), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
+  return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...roofSolids(), ...roofHomeSolids(), ...link(), ...held(), ...crackSolids(), ...well(), ...kerbs(), ...guards(plan), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
 };

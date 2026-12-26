@@ -13,7 +13,7 @@ import { Climber } from '../../src/move/climber';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { hollows } from '../../src/zone/city/bodies';
 import { CARDS, EVERY, type Box, type Card } from '../../src/zone/city/district';
-import { bodiless, moved, raise, undress } from '../../src/zone/city/undress';
+import { bodiless, moved, raise, taken, undress } from '../../src/zone/city/undress';
 import { folk } from '../../src/zone/folk/folk';
 
 const row = (x: number, y: number, z: number, l: number, h: number, w: number) => [x, y, z, l, h, w, 0, 0, 0, 1], size = ({ min, max }: Box): number => (max.x - min.x) * (max.z - min.z);
@@ -96,14 +96,32 @@ test.skipIf(!existsSync(FILE))('in no district does the top of a hidden stall ke
   }
 }, 120_000);
 /** (eleven drums stood right behind the railing of the ring at 120 m: he stepped onto them and over it. 26 December 2026) */
-test.skipIf(!existsSync(FILE))('the eleven drums along the railing of the ring at 120 m stand 0.6 m nearer to the houses, whole, and nothing else has moved', () => {
-  const { bars } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).drawn, was = bars.map((b) => [...b]); moved(bars); const far = bars.flatMap((b, i) => (b.some((v, k) => v !== was[i]![k]) ? [[i, b, was[i]!] as const] : [])); expect(far.map(([i]) => i)).toEqual([89965, 90011, 90092, 90130, 90165, 90238, 90297, 90308, 90342, 90522, 90523]);
-  for (const [i, b, a] of far) { const d = [0, 1, 2, 3, 4, 5].map((k) => b[k]! - a[k]!); expect(Math.hypot(d[0]!, d[2]!), `${i}`).toBeCloseTo(.6, 1); expect(d[3]).toBeCloseTo(d[0]!, 6); expect(d[5]).toBeCloseTo(d[2]!, 6); expect([d[1], d[4]]).toEqual([0, 0]); expect(b.slice(6)).toEqual(a.slice(6)); expect(Math.hypot(b[0]!, b[2]!), `${i} from the middle`).toBeGreaterThan(Math.hypot(a[0]!, a[2]!) + .4); }
+test.skipIf(!existsSync(FILE))('nine drums along the railing of the ring at 120 m stand nearer to the houses, whole, and nothing else has moved but a bicycle', () => {
+  const { bars } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).drawn, was = bars.map((b) => [...b]); moved(bars); const far = bars.flatMap((b, i) => (b.some((v, k) => v !== was[i]![k]) && (i < 90093 || i > 90097) ? [[i, b, was[i]!] as const] : [])); expect(far.map(([i]) => i)).toEqual([89965, 90011, 90130, 90165, 90238, 90297, 90308, 90342, 90522]);
+  for (const [i, b, a] of far) { const d = [0, 1, 2, 3, 4, 5].map((k) => b[k]! - a[k]!); expect(Math.hypot(d[0]!, d[2]!), `${i}`).toBeGreaterThan(1.35); expect(Math.hypot(d[0]!, d[2]!), `${i}`).toBeLessThan([90011, 90297, 90308].includes(i) ? 6.3 : 1.65); expect(d[3]).toBeCloseTo(d[0]!, 6); expect(d[5]).toBeCloseTo(d[2]!, 6); expect([d[1], d[4]]).toEqual([0, 0]); expect(b.slice(6)).toEqual(a.slice(6)); expect(Math.hypot(b[0]!, b[2]!), `${i} from the middle`).toBeGreaterThan(Math.hypot(a[0]!, a[2]!) + 1); }
   const again = bars.map((b) => [...b]); moved(bars); expect(bars).toEqual(again);
+}, 60_000);
+/** (from two more drums, and from a small table at the temple's stair, he got over the railing wherever they stood. 26 December 2026) */
+test.skipIf(!existsSync(FILE))('those two drums and that table are gone with every bar of theirs, nothing else is, and whatever stays keeps its number', () => {
+  const read = (): Packed => JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed, file = read(), { bars } = read().drawn, rows = file.drawn.rows.length, its = [...taken(bars)]; expect(its).toEqual([34867, 34868, 34869, 34870, 90092, 90523]);
+  for (const i of its.slice(0, 4)) expect([bars[i]![1], bars[i]![4], bars[i]![6]], 'the legs of one table').toEqual([160, 160.69, .04]); for (const i of its.slice(4)) expect(bars[i]![6], 'a drum').toBeGreaterThan(.25);
+  undress(file, []); expect(file.drawn.bars.length).toBe(bars.length - 6); expect(file.drawn.counts.bars).toBe(file.drawn.bars.length); expect(file.drawn.rows.length).toBe(rows);
+  const { no, all } = file.drawn.was!, kept = new Set(no); expect(all).toBe(rows + bars.length); expect(Array.from({ length: all }, (_, i) => i).filter((i) => !kept.has(i))).toEqual(its.map((i) => rows + i));
+  const left = file.drawn.bars.length; undress(file, []); expect(file.drawn.bars.length, 'and a second time takes no more').toBe(left);
+}, 60_000);
+/** (he climbed over its frame and fell 20 m. 26 December 2026) */
+test.skipIf(!existsSync(FILE))('no bicycle stands in the opening of the south landing of the ring at 120 m: it leans at a house there, whole, and far from every railing', () => {
+  const { bars } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).drawn, was = bars.map((b) => [...b]); moved(bars); const its = [90093, 90094, 90095, 90096, 90097], five = its.map((i) => bars[i]!);
+  // one bicycle: four bars of a frame in one colour and its handlebar, as far from each other as they were, and as high
+  expect(five.map((b) => b[6])).toEqual([.04, .04, .04, .04, .03]); expect(new Set(five.slice(0, 4).map((b) => b[7])).size).toBe(1); const ends = (all: readonly (readonly number[])[]): number[][] => its.flatMap((i) => [all[i]!.slice(0, 3), all[i]!.slice(3, 6)]), now = ends(bars), old = ends(was);
+  now.forEach((p, i) => { expect(p[1]).toBe(old[i]![1]); now.forEach((q, k) => { expect(Math.hypot(p[0]! - q[0]!, p[2]! - q[2]!)).toBeCloseTo(Math.hypot(old[i]![0]! - old[k]![0]!, old[i]![2]! - old[k]![2]!), 6); }); });
+  // where it stood only the railing's own bars are left; along the wall it is nowhere in the house and nowhere farther out than a bicycle is wide
+  const here = (b: readonly number[]): boolean => [0, 3].some((k) => b[k]! > 13.15 && b[k]! < 15.36 && b[k + 2]! > 34.2 && b[k + 2]! < 35.8 && b[k + 1]! > 119.9 && b[k + 1]! < 121.5); expect(bars.flatMap((b, i) => (here(b) ? [i] : []))).toEqual([78255, 78256, 78257, 78260]);
+  const front = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).drawn.rows[119292]!, a = front[6]! * Math.PI / 180; for (const [x, , z] of now) { const u = x! - front[0]!, w = z! - front[2]!, out = Math.abs(u * Math.sin(a) + w * Math.cos(a)) - front[5]! / 2, side = Math.abs(u * Math.cos(a) - w * Math.sin(a)); expect(out).toBeGreaterThan(.03); expect(out).toBeLessThan(.65); expect(side).toBeLessThan(front[3]! / 2); }
 }, 60_000);
 /** (tests/zone/folk-clear.test.ts looks only at what is painted. So whoever is near these bars is measured here) */
 test.skipIf(!existsSync(FILE))('nobody stands or walks in what was moved on the ring', () => {
-  const { bars } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).drawn, was = bars.map((b) => [...b]); moved(bars); const those = bars.flatMap((b, i) => (b[0] !== was[i]![0] ? [[i, b] as const] : [])); expect(those.length).toBe(11);
+  const { bars } = (JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed).drawn, was = bars.map((b) => [...b]); moved(bars); const those = bars.flatMap((b, i) => (b[0] !== was[i]![0] ? [[i, b] as const] : [])); expect(those.length).toBe(14);
   /** m from the middle of a body to a bar: its shoulder and a hand's breadth */ const FREE = .35, gap = (x: number, z: number, b: readonly number[]): number => { const u = b[3]! - b[0]!, w = b[5]! - b[2]!, l = u * u + w * w, t = l ? Math.max(0, Math.min(1, ((x - b[0]!) * u + (z - b[2]!) * w) / l)) : 0; return Math.hypot(x - b[0]! - t * u, z - b[2]! - t * w); };
   const { stands, rounds = [] } = folk(), said = new Map<string, string>(), looks = (id: string, x: number, y: number, z: number): void => { for (const [i, b] of those) if (Math.abs(y - 120) < 1.5 && gap(x, z, b) < FREE && !said.has(id)) said.set(id, `${id} at ${x.toFixed(2)}, ${z.toFixed(2)} is ${gap(x, z, b).toFixed(2)} m from bar ${i}`); };
   for (const s of stands) looks(s.id, s.at.x, s.at.y, s.at.z); for (const r of rounds) r.along.forEach((a, i) => { const b = r.along[i + 1] ?? a, n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / .1)); for (let k = 0; k <= n; k++) looks(r.id, a.x + (b.x - a.x) * k / n, a.y + (b.y - a.y) * k / n, a.z + (b.z - a.z) * k / n); });

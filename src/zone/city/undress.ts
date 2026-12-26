@@ -93,16 +93,31 @@ export function raise(p: CityPiece, at: { x: number; y: number; z: number }, to:
   if (Math.abs(dx * Math.cos(a) - dz * Math.sin(a)) > l / 2 || Math.abs(dx * Math.sin(a) + dz * Math.cos(a)) > w / 2) return p; return { ...p, c: [x, (to + top) / 2, z], size: [l, top - to, w] };
 }
 
-/** The drums of the ring at 120 m stood right behind where its railing is now: he stepped up onto one and over it. Each goes 0.6 m to the houses, with its body: its bar in the file, where that begins (x, z),
- *  and how far it goes. A bar that isn't there is left alone, for another city has other numbers. (The bicycles and tables there stay, and have a closed body: bodies/878defec/city.json) */
+/** The drums of the ring at 120 m stood right behind where its railing is now: he stepped up onto one and over it, or from one onto a table or a stall and over it. Six go 1.4 to 1.6 m to the houses, with their bodies, and three,
+ *  which had something else to climb between them and the railing, go to a house's wall: its bar in the file, where that begins (x, z), and how far it goes. A bar that isn't there is left alone, for another city has other
+ *  numbers. (The bicycles and tables there stay, and have a closed body: bodies/878defec/city.json) */
 const MOVED: readonly (readonly [bar: number, x: number, z: number, dx: number, dz: number])[] = [
-  /* drums */ [89965, 35.36, 5.62, .6, .03], [90011, 32.58, 17.56, .55, .24], [90092, 12.78, 35.59, .19, .57], [90130, -.63, 37.26, -.05, .6], [90165, -16.06, 32.17, -.32, .51], [90238, -27.4, 19.77, -.53, .28], [90297, -31.4, 2.72, -.6, -.02], [90308, -29.15, -8.22, -.56, -.22], [90342, -22.11, -19.21, -.43, -.42], [90522, 29.47, -15.11, .49, -.34], [90523, 28.24, -16.61, .47, -.37],
+  /* drums */ [89965, 35.36, 5.62, 1.4, .3], [90011, 32.58, 17.56, 2.65, 5.64], [90130, -.63, 37.26, -.75, 1.4], [90165, -16.06, 32.17, -1.32, .91], [90238, -27.4, 19.77, -1.33, .48], [90297, -31.4, 2.72, -4.7, -2.42], [90308, -29.15, -8.22, -4.56, -1.82], [90342, -22.11, -19.21, -1.13, -.82], [90522, 29.47, -15.11, 1.19, -.74],
 ];
+/** A bicycle stood in the opening of the ring's south landing: its bars were steps to him, and behind it he fell 20 m. It leans at a house on the same ring now, 4.6 m from the railing, whole: its first bar, where that
+ *  begins (x, z), how many they are (the wheels are drawn from them), its middle, where that goes, and how far it turns, in degrees */
+const PARKED: readonly (readonly [bar: number, x: number, z: number, many: number, from: readonly [number, number], to: readonly [number, number], turn: number])[] = [[90093, 13.59, 35.28, 5, [14.085, 35.13], [39.65, 9.31], 67.5]];
+/** Taken away with its body, for from it he got over a railing and there is no better place near it: the first bar, where that begins (x, z), and how many they are */
+const TAKEN: readonly (readonly [bar: number, x: number, z: number, many: number])[] = [
+  /* a small table at the foot of the temple's stair, .6 m from the railing and 260 m over the ground */ [34867, -105.26, -23.58, 4], /* two drums of the ring: beside its south landing, and at a stall whose roof his hands reached from it */ [90092, 12.78, 35.59, 1], [90523, 28.24, -16.61, 1],
+];
+/** is the thing that begins with this bar the one that is meant? */
+const isAt = (bars: readonly Row[], n: number, x: number, z: number): boolean => { const b = bars[n]; return !!b && Math.abs(b[0]! - x) < .02 && Math.abs(b[2]! - z) < .02; };
+/** the bars of everything that is taken away */
+export const taken = (bars: readonly Row[]): Set<number> => new Set(TAKEN.flatMap(([n, x, z, many]) => (isAt(bars, n, x, z) ? Array.from({ length: many }, (_, i) => n + i) : [])));
 /** the same bars, with those that were moved in their new places */
-export const moved = (bars: readonly Row[]): void => { for (const [n, x, z, dx, dz] of MOVED) { const b = bars[n]; if (b && Math.abs(b[0]! - x) < .02 && Math.abs(b[2]! - z) < .02) (bars as Row[])[n] = b.map((v, i) => v + (i === 0 || i === 3 ? dx : i === 2 || i === 5 ? dz : 0)); } };
+export const moved = (bars: readonly Row[]): void => {
+  for (const [n, x, z, dx, dz] of MOVED) if (isAt(bars, n, x, z)) (bars as Row[])[n] = bars[n]!.map((v, i) => v + (i === 0 || i === 3 ? dx : i === 2 || i === 5 ? dz : 0));
+  for (const [n, x, z, many, from, to, turn] of PARKED) if (isAt(bars, n, x, z)) for (let i = n, a = turn * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); i < n + many; i++) { const b = [...bars[i]!]; for (const k of [0, 3]) { const u = b[k]! - from[0], w = b[k + 2]! - from[1]; b[k] = to[0] + u * c + w * s; b[k + 2] = to[1] - u * s + w * c; } (bars as Row[])[i] = b; }
+};
 
 export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS): void {
-  moved(drawn.bars);
+  moved(drawn.bars); const lost = taken(drawn.bars);
   const land = city.land as { water?: CityWater[]; rooms?: Room[] }, cut = cards.flatMap((k) => k.rooms ?? []), gone = cards.flatMap((k) => k.gone ?? []), goes = finder(gone), plain = finder([...gone, ...cards.flatMap((k) => k.unpainted ?? [])]), bare = bodiless(drawn, cards);
   land.water = land.water?.filter(({ c }) => !DRY.some((b) => inside(point(...c), b)) && !cards.some((k) => k.covers?.some((b) => inside(point(...c), b))));
   if (cut.length) land.rooms = [...(land.rooms ?? []), ...cut];
@@ -112,7 +127,7 @@ export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS)
   for (const b of cards.flatMap((k) => k.carved ?? [])) city.pieces = city.pieces.flatMap((p) => carve(p, b) ?? [p]);
   const off = (x: number, y: number, z: number): boolean => !!plain.within(x, y, z);
   const many = drawn.rows.length, before = drawn.was, all = before?.all ?? many + drawn.bars.length, no: number[] = [], stays = (i: number): true => { no.push(before ? before.no[i]! : i); return true; };
-  drawn.rows = drawn.rows.filter((r, i) => !bare.rows.has(i) && !off(r[0]!, r[1]!, r[2]!) && stays(i)); drawn.bars = drawn.bars.filter((r, i) => !bare.bars.has(i) && !off((r[0]! + r[3]!) / 2, (r[1]! + r[4]!) / 2, (r[2]! + r[5]!) / 2) && stays(many + i)); /* (nothing hidden: every number is its own still) */ if (before || no.length < all) drawn.was = { no: Int32Array.from(no), all };
+  drawn.rows = drawn.rows.filter((r, i) => !bare.rows.has(i) && !off(r[0]!, r[1]!, r[2]!) && stays(i)); drawn.bars = drawn.bars.filter((r, i) => !bare.bars.has(i) && !lost.has(i) && !off((r[0]! + r[3]!) / 2, (r[1]! + r[4]!) / 2, (r[2]! + r[5]!) / 2) && stays(many + i)); /* (nothing hidden: every number is its own still) */ if (before || no.length < all) drawn.was = { no: Int32Array.from(no), all };
   for (const { in: b, by } of cards.flatMap((k) => k.shortened ?? [])) drawn.rows = drawn.rows.map((r) => { if (!inside(point(r[0]!, r[1]!, r[2]!), b)) return r; const a = r[6]! * Math.PI / 180, q = [...r]; q[0]! -= Math.sin(a) * by / 2; q[2]! -= Math.cos(a) * by / 2; q[5]! -= Math.abs(by); return q; });
   // (both files say how many they hold, and the city does not open if that is wrong)
   city.counts.pieces = city.pieces.length; drawn.counts = { rows: drawn.rows.length, bars: drawn.bars.length };

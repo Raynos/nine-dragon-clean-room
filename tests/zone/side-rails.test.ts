@@ -18,6 +18,7 @@ import { bodyOf, type Row } from '../../src/zone/city/bodies';
 import { CARDS, EVERY, spread } from '../../src/zone/city/district';
 import { unpackLand } from '../../src/zone/city/land';
 import type { Shapes } from '../../src/zone/city/shapes';
+import { roofSolids, type RoofRow } from '../../src/zone/city/roofs';
 import { undress } from '../../src/zone/city/undress';
 import { solids as foot, walks } from '../../src/districts/new-tower/foot';
 import { drawn, together } from '../../src/zone/city/painters/side-rails';
@@ -56,19 +57,20 @@ test('the whole ring in the tower is one draw, so its own time stays what it was
 
 /** before each straight piece of it, near and a step farther back, straight out and aslant */
 interface Run { from: V3; dx: number; dz: number }
-function runs({ line, on }: SideRail): Run[] {
+function runs({ line, on, from }: SideRail): Run[] {
   return line.slice(1).flatMap((b, i) => {
     const a = line[i]!, long = Math.hypot(b[0] - a[0], b[2] - a[2]), ux = (b[0] - a[0]) / long, uz = (b[2] - a[2]) / long; let ox = uz, oz = -ux; if ((on[0] - a[0]) * ox + (on[1] - a[2]) * oz > 0) { ox = -ox; oz = -oz; }
-    const many = Math.max(3, Math.round(Math.min(long, 3) / .5 + Math.max(0, long - 3) * (process.env.DENSE ? 3 : 1))); return Array.from({ length: many }, (_, k) => (k + .5) / many).flatMap((t) => [0, -.5, .5, ...long < 1 ? /* (into a narrow slit he comes from along the railing) */ [-1, 1] : []].flatMap((turn) => [.75, 1.1, ...long < 1 ? /* (a dodge needs its run) */ [1.6, 2.1, 2.6] : []].map((back) => { const dx = ox * Math.cos(turn) - oz * Math.sin(turn), dz = ox * Math.sin(turn) + oz * Math.cos(turn); return { from: [a[0] + (b[0] - a[0]) * t - dx * back, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - dz * back] as V3, dx, dz }; })));
+    const many = Math.max(3, Math.round(Math.min(long, 3) / .5 + Math.max(0, long - 3) * (process.env.DENSE ? 3 : 1))); return Array.from({ length: many }, (_, k) => (k + .5) / many).flatMap((t) => [0, -.5, .5, ...long < 1 ? /* (into a narrow slit he comes from along the railing) */ [-1, 1] : []].flatMap((turn) => [.75, 1.1, ...long < 1 || from !== undefined ? /* (a dodge needs its run, and the bench before a wall stands off it) */ [1.6, 2.1, 2.6] : []].map((back) => { const dx = ox * Math.cos(turn) - oz * Math.sin(turn), dz = ox * Math.sin(turn) + oz * Math.cos(turn); return { from: [a[0] + (b[0] - a[0]) * t - dx * back, from ?? a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - dz * back] as V3, dx, dz }; })));
   });
 }
-/** can he get there from his side, or does something stand between, or on that very place? (the next railing's own body threw him out over the edge) */
-function free({ phys }: Place, [ox, oz]: SideRail['on'], [x, y, z]: V3): boolean { const far = Math.hypot(x - ox, z - oz), dx = (x - ox) / (far || 1), dz = (z - oz) / (far || 1); return !phys.cast(ox, y + .8, oz, dx, 0, dz, far) && [0, 1, 2, 3, 4, 5, 6, 7].every((k) => !phys.cast(x, y + .8, z, Math.cos(k * Math.PI / 4), 0, Math.sin(k * Math.PI / 4), .2)); }
+/** can he get there from his side, or does something stand between, or so close that he has no room there? (the next railing's own body threw him out over the edge, and an air conditioner's) */
+function free({ phys }: Place, [ox, oz]: SideRail['on'], [x, y, z]: V3): boolean { const far = Math.hypot(x - ox, z - oz), dx = (x - ox) / (far || 1), dz = (z - oz) / (far || 1); return !phys.cast(ox, y + .8, oz, dx, 0, dz, far) && [0, 1, 2, 3, 4, 5, 6, 7].every((k) => [.4, .8].every((h) => !phys.cast(x, y + h, z, Math.cos(k * Math.PI / 4), 0, Math.sin(k * Math.PI / 4), .28))); }
 /** how far below the place he last stood on he gets, or null: there is no floor to run from. He roams, as in the open game: nothing unseen holds him then, only what stands there */
-function falls(place: Place, { on, ledge }: SideRail, { from: [x, y, z], dx, dz }: Run, dodge: boolean): number | null {
+function falls(place: Place, { on, ledge, line }: SideRail, { from: [x, y, z], dx, dz }: Run, dodge: boolean): number | null {
   const down = place.phys.cast(x, y + .9, z, 0, -1, 0, 2.2)?.t; if (down === undefined || !free(place, on, [x, y, z])) return null;
-  const foot = y + .9 - down; /* (he runs from the floor: whoever has jumped onto a table beside it may go over) */ if (foot - y > .2) return null; const h = new Climber(place, { x, y: foot + .05, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; let low = 0, stood = foot, off = 0;
-  for (let t = 0, n = 0; t < 1.7; t += M.tick, n++) { pad.now += M.tick; if (n > 8) pad.world(dx, dz, look); if (dodge && n === 10) pad.press('dodge'); if (n === 15) pad.release('dodge'); h.tick(pad, look); place.phys.step(); if (h.grounded) { stood = h.pos.y; off = Math.hypot(h.pos.x - x, h.pos.z - z); } low = Math.max(low, stood - h.pos.y); if (low > 3) { /* (a dodge down a flight of steps is none, and where he last stood 5 m on it is another railing's) */ if (off > 5 || place.phys.cast(h.pos.x, h.pos.y, h.pos.z, 0, -1, 0, 5)) low = 0; break; } }
+  const foot = y + .9 - down; /* (he runs from the floor, not from inside a box: whoever has jumped onto a table beside it may go over) */ if (foot - y > .2 || (place.phys.cast(x, y + 1.7, z, 0, -1, 0, 1.7)?.t ?? 9) < 1.5) return null; const h = new Climber(place, { x, y: foot + .05, z }, 0), pad = new CodePad(), look = { yaw: Math.atan2(dx, dz) + Math.PI, pitch: 0 }; h.roams = true; let low = 0, stood = foot, last = { x, z };
+  for (let t = 0, n = 0; t < 1.7; t += M.tick, n++) { pad.now += M.tick; if (n > 8) pad.world(dx, dz, look); if (dodge && n === 10) pad.press('dodge'); if (n === 15) pad.release('dodge'); h.tick(pad, look); place.phys.step(); if (h.grounded) { stood = h.pos.y; last = { x: h.pos.x, z: h.pos.z }; } low = Math.max(low, stood - h.pos.y); if (low > 3) break; }
+  /* (a dodge down a flight of steps is none, and where he last stood 3.2 m off this railing it is another one's: he had run on up the stair, or down it) */ if (low > 2 && (Math.min(...line.slice(1).map((b, i) => { const a = line[i]!, u = b[0] - a[0], v = b[2] - a[2], t = Math.min(1, Math.max(0, ((last.x - a[0]) * u + (last.z - a[2]) * v) / (u * u + v * v))); return Math.hypot(a[0] + u * t - last.x, a[2] + v * t - last.z); })) > 3.2 || place.phys.cast(h.pos.x, h.pos.y, h.pos.z, 0, -1, 0, 5))) low = 0;
   /* (out on the ledge counts as fallen) */ if (ledge && h.pos.y > y - .6 && h.pos.x > ledge[0] && h.pos.x < ledge[2] && h.pos.z > ledge[1] && h.pos.z < ledge[3]) low = Math.max(low, 9);
   place.phys.removeCapsule(h.cap); place.phys.step(); return low;
 }
@@ -76,7 +78,7 @@ describe.skipIf(!film)('with his real body', () => {
   const only = process.env.ONLY, SHAPES = import.meta.glob<Shapes>('../../src/districts/*/shapes.ts', { import: 'shapes' }), FLOORS = import.meta.glob<{ floors(): Solid[] }>('../../src/districts/*/floors.ts'), AWAY = 14;
   /** all that is solid in the city, read once for all of them: its blocks, what each district sets in, and the bodies. (Of it only what stands within AWAY of a place is taken: whole columns of the city took four minutes) */ let all: Solid[] = []; const land = film ? unpackLand(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/land/${now.city}.land`))).buffer) : [], /** the bodies of these railings, which each place sets up by itself */ rails = new Set(LIST.flatMap((r) => bodiesOfRail(r).map((b) => JSON.stringify(b))));
   beforeAll(async () => {
-    const file = JSON.parse(gunzipSync(readFileSync(`${DIR}/${film}`)).toString()) as Packed; undress(file, EVERY); all = [...builtCity(file, places as never).geo.solids as Solid[], ...Object.entries(BODIES).filter(([f]) => f.includes(`/${now.city}/`)).flatMap(([, rows]) => rows.filter((b) => !rails.has(JSON.stringify(b))).map(bodyOf))];
+    const file = JSON.parse(gunzipSync(readFileSync(`${DIR}/${film}`)).toString()) as Packed; undress(file, EVERY); all = [...builtCity(file, places as never).geo.solids as Solid[], .../* (what stands on roofs and terraces: air conditioners are steps) */ roofSolids(JSON.parse(readFileSync(`src/zone/city/roofs/${now.city}.json`, 'utf8')) as RoofRow[], undefined, EVERY), ...Object.entries(BODIES).filter(([f]) => f.includes(`/${now.city}/`)).flatMap(([, rows]) => rows.filter((b) => !rails.has(JSON.stringify(b))).map(bodyOf))];
     /* (only the districts within 40 m of a railing: all of them took over two minutes on a full machine) */ const near = (b: { min: { x: number; y: number; z: number }; max: { x: number; y: number; z: number } }): boolean => LIST.some((r) => r.line.some(([x, y, z]) => x > b.min.x - 40 && x < b.max.x + 40 && y > b.min.y - 40 && y < b.max.y + 40 && z > b.min.z - 40 && z < b.max.z + 40));
     for (const { id, open, box } of EVERY) if (open && near(box)) { const made = (await SHAPES[`../../src/districts/${id}/shapes.ts`]?.())?.({ phone: false }); all.push(.../* (it has no floors.ts, and without its railings he walked off the bridge beside the Sunken Court) */ id === 'new-tower' ? foot(true, walks()).filter((b) => !b.edge) : [], ...(await FLOORS[`../../src/districts/${id}/floors.ts`]?.())?.floors() ?? [], ...made ? placed(made) : []); }
   }, 300_000);
@@ -88,7 +90,7 @@ describe.skipIf(!film)('with his real body', () => {
       const all = runs(r), tried = all.flatMap((q) => [false, true].map((dodge) => ({ q, dodge, low: falls(place, r, q, dodge) }))); expect(tried.filter((t) => t.low !== null).length, `${nameOf(r)}: no floor to run from`).toBeGreaterThan(2);
       for (const { q, dodge, low } of tried) if (low !== null && low > 2) out.push(`${nameOf(r)}: from ${q.from.map((v) => v.toFixed(2)).join(' ')}${dodge ? ', a dodge' : ''}, ${low.toFixed(1)} m`);
       // (and without it)
-      const own = bodies.get(r)!; own.setEnabled(false); phys.step(); phys.refreshQueries(); if (!all.some((q) => [false, true].some((dodge) => (falls(place, r, q, dodge) ?? 0) > 2))) never.push(`${nameOf(r)}: he does not fall without it either`); own.setEnabled(true); phys.step(); phys.refreshQueries();
+      const own = bodies.get(r)!; own.setEnabled(false); phys.step(); phys.refreshQueries(); if (all.some((q) => [false, true].some((dodge) => (falls(place, r, q, dodge) ?? 0) > 2)) === !!r.slit) never.push(`${nameOf(r)}: ${r.slit ? 'called a slit, and he falls through' : 'he does not fall without it either'}`); own.setEnabled(true); phys.step(); phys.refreshQueries();
     }
     expect(out).toEqual([]); expect(never).toEqual([]);
   }, 300_000);
