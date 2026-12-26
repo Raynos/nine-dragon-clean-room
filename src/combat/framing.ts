@@ -129,7 +129,7 @@ export class Framing {
     this.on = damp(this.on, foe ? 1 : 0, FRAME.blend, dt);
     const late = fight.director.tells.some((t) => !t.struck && t.foe.open && !fight.inView(t.foe)), free = cam.handsOff > (late ? FRAME.handsOffLate : FRAME.handsOff);
     // (he comes first, before calm and before the player's hand: out of the picture, or the lens right over his hat, and it looks for another place at once)
-    cam.keeps = !!foe && !this.duel && !this.busy; this.gone = cam.keeps && dt > 0 && !cam.sees(feet, aspect) ? this.gone + dt : 0;
+    cam.fights = true; cam.keeps = !!foe && !this.duel && !this.busy; this.gone = cam.keeps && dt > 0 && !cam.sees(feet, aspect) ? this.gone + dt : 0;
     if (!foe || this.busy) this.stuck = false; else if (this.lose && this.close(feet) && !this.stuck) this.wait = Math.min(this.wait, 0);
     if ((this.wait -= dt) <= 0) { this.wait = this.duel ? this.own.every : FRAME.every; if (foe) this.plan(foe, feet, aspect, free); else this.room(feet, aspect); }
     this.upFor -= dt;

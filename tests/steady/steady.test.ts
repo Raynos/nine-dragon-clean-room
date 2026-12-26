@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
 import { pushAt, STEADY, SteadyLens } from '../../src/actors/steady';
-import { climb, fall, fight, FIGHT_IDS, TALL, talk, TIGHT, WIDE } from './runs';
+import { climb, fall, fight, FIGHT_IDS, still, TALL, talk, TIGHT, WIDE } from './runs';
 import { Watch } from './watch';
 
 const SCREENS = [['wide', WIDE, 60], ['wide', WIDE, 30], ['tall', TALL, 60], ['tall', TALL, 30]] as const;
@@ -37,6 +37,8 @@ describe.each(SCREENS)('the lens never starts, turns back or stops in one pictur
   it(`the whole climb, ${fps} a second`, async () => expect(wrong(await climb(aspect, fps), fps)).toEqual([]), 60_000);
   // (1, net, 1 ends in the water at 43 m/s, and the lens brakes as hard as it may: 0.36 m in one picture. And 0.29 m once as he steps out of there)
   it.each([[1, 'bare', 0], [1, 'bare', Math.PI], [1, 'bare', 2], [1, 'net', 0], [1, 'net', 1], [2, 'bare', 1], [2, 'bare', 4], [2, 'water', 0]] as const)(`a whole fall, ${fps} a second: %i, %s, steering %f`, async (drop, lane, way) => expect(wrong(await fall(drop, lane, aspect, fps, way), fps, lane === 'net' && way === 1 ? 1 : 0, lane === 'net' && way === 1 && fps === 60 ? 0.37 : undefined)).toEqual([]), 60_000);
+  // (his back in a corner, or anywhere with hardly room: it nodded 18 degrees down and up again, every second and a third, for as long as he stood)
+  it.each(Object.keys(TIGHT))(`he stands, ${fps} a second, and so does the picture: %s`, async (place) => { const nods: string[] = []; for (let q = 0; q < 16; q++) { const by = await still(place, (q * Math.PI) / 8, aspect, fps); if (by > 0.5) nods.push(`looking ${q * 22.5}: ${by.toFixed(1)} degrees`); } expect(nods).toEqual([]); }, 60_000);
   it.each(Object.keys(TIGHT))(`a talk, ${fps} a second: %s`, async (place) => expect(wrong(await talk(place, aspect, fps), fps)).toEqual([]));
 });
 

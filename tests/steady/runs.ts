@@ -78,6 +78,12 @@ export async function fall(drop: number, lane: LaneId, aspect: number, fps: numb
 export const DROPS = course.drops;
 
 export { TIGHT };
+/** He stands there for 5 s, looking that way, and nobody touches anything: by how much the picture still turns or tilts after the first second (degrees) */
+export async function still(place: string, look: number, aspect: number, fps: number): Promise<number> {
+  const d = TIGHT[place], { phys } = await rig(d.walls.map(([x, y, z, hx, hy, hz]) => box(x, y, z, hx, hy, hz))), cam = new SpringCamera(phys), feet = { x: d.him[0], y: 0.02, z: d.him[1] }, low = { yaw: Infinity, pitch: Infinity }, high = { yaw: -Infinity, pitch: -Infinity }; cam.yaw = look;
+  for (let t = 0; t < 5; t += 1 / fps) { cam.update(1 / fps, feet, aspect); if (t > 1) for (const k of ['yaw', 'pitch'] as const) { low[k] = Math.min(low[k], cam.look[k]); high[k] = Math.max(high[k], cam.look[k]); } }
+  return (Math.max(high.yaw - low.yaw, high.pitch - low.pitch) * 180) / Math.PI;
+}
 /** He looks about, somebody speaks to him for 8 s (two of them: by turns, 2 s each), and then the camera is his again. */
 export async function talk(place: string, aspect: number, fps: number): Promise<Watch> {
   const d = TIGHT[place], { phys } = await rig(d.walls.map(([x, y, z, hx, hy, hz]) => box(x, y, z, hx, hy, hz))), cam = new SpringCamera(phys), over = new TalkCam(cam, phys), w = new Watch(cam), feet = { x: d.him[0], y: 0.02, z: d.him[1] }, dt = 1 / fps;

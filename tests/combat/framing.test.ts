@@ -6,6 +6,7 @@ import { Framing, Glide, spin } from '../../src/combat/framing';
 import { angDiff, clamp, damp } from '../../src/core/rng';
 import { GridNav } from '../../src/foes/nav';
 import { Climber } from '../../src/move/climber';
+import { FallCam } from '../../src/move/fall-cam';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
 import { groundAt, stair } from '../../src/look/terrace/stair';
@@ -103,8 +104,15 @@ it.each([[45, 5], [135, 4]] as const)('comes round to them out of a corner, thou
 
 it.each([['wide', 16 / 9], ['upright', 0.462]] as const)('with a corner at his back it does not hang straight over his hat (%s)', { timeout: 60_000 }, async (_, aspect) => {
   const phys = await Physics.create(), at = { x: -8.3, y: 0.05, z: -8.3 }, place = new Place(phys, { solids: [block(-9, 9, -1, 0, -9, 9, 'floor'), block(-9.3, -9, 0, 5, -9, 9), block(-9, 9, 0, 5, -9.3, -9)], anchors: [], updrafts: [], labels: [], spawn: at });
-  const hero = new Climber(place, at, Math.PI / 4), fight = new Fight({ level: 8, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -9, y: -1, z: -9 }, max: { x: 9, y: 4, z: 9 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: -7.1, y: 0.05, z: -7.1 }), cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(); foe.begin = () => {}; foe.hold(1e6); cam.yaw = -2.36;
+  const hero = new Climber(place, at, Math.PI / 4), fight = new Fight({ level: 8, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -9, y: -1, z: -9 }, max: { x: 9, y: 4, z: 9 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: -7.1, y: 0.05, z: -7.1 }), cam = new SpringCamera(phys), framing = new Framing(cam, fight), hand = new Hand(); /* (awake: with nobody to fight nothing turns the picture but the player, tests/zone/rooms-lens.test.ts) */ foe.wake(); foe.begin = () => {}; foe.hold(1e6); cam.yaw = -2.36;
   for (let i = 0; i < 300; i++) { hand.now += 1 / 60; hero.teleport({ ...at }); Object.assign(foe.pos, { x: -7.1, z: -7.1 }); fight.tick(hand, { yaw: cam.yaw, pitch: cam.pitch }); fight.fighter.hp = fight.fighter.maxHp; framing.update(1 / 60, hero.pos, aspect); cam.update(1 / 60, hero.pos, aspect); }
   // (0.8 m beside him and 75 degrees down, before)
   const out = Math.hypot(cam.eye.x - at.x, cam.eye.z - at.z); expect(out).toBeGreaterThan(1.5); expect(Math.atan2(cam.eye.y - 1.1, out) * 57.3).toBeLessThan(68);
+});
+// (whoever sleeps is nobody to fight: there the rule for small rooms holds, and only the player turns the picture)
+it.each([['wide', 16 / 9], ['upright', 0.462]] as const)('beside somebody asleep, with a corner at his back, nothing turns the picture, and he is in it (%s)', { timeout: 60_000 }, async (_, aspect) => {
+  const phys = await Physics.create(), at = { x: -8.3, y: 0.05, z: -8.3 }, place = new Place(phys, { solids: [block(-9, 9, -1, 0, -9, 9, 'floor'), block(-9.3, -9, 0, 5, -9, 9), block(-9, 9, 0, 5, -9.3, -9)], anchors: [], updrafts: [], labels: [], spawn: at });
+  const hero = new Climber(place, at, Math.PI / 4), fight = new Fight({ level: 8, seed: 3, hero, place, nav: new GridNav(phys, { min: { x: -9, y: -1, z: -9 }, max: { x: 9, y: 4, z: 9 } }) }), foe = fight.spawn('cleaver_boy', 3, { x: -7.1, y: 0.05, z: -7.1 }), cam = new SpringCamera(phys), framing = new Framing(cam, fight), fall = new FallCam(hero, cam), hand = new Hand(); foe.wake = () => {}; cam.yaw = -2.36; let gone = 0, longest = 0;
+  for (let i = 0; i < 300; i++) { hand.now += 1 / 60; hero.teleport({ ...at }); fight.tick(hand, { yaw: cam.yaw, pitch: cam.pitch }); /* (as the game asks them: pages/one/game.ts) */ if (fight.fighting) framing.update(1 / 60, hero.pos, aspect); else fall.update(1 / 60, aspect); cam.update(1 / 60, hero.pos, aspect); expect(Math.abs(angDiff(cam.look.yaw, -2.36))).toBeLessThan(0.01); gone = cam.sees(hero.pos, aspect) ? 0 : gone + 1; longest = Math.max(longest, gone); }
+  expect(foe.awake).toBe(false); expect(cam.yaw).toBeCloseTo(-2.36, 9); expect(longest / 60, 's he was out of the picture').toBeLessThan(0.5); expect(cam.sees(hero.pos, aspect)).toBe(true);
 });

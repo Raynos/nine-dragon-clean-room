@@ -23,8 +23,6 @@ const SAVED = { down: 76, rise: 3, turn: 5, least: 0.3, low: 0.15 } as const;
 /** he hangs where he was caught: the lens goes this much further back, to show what he can do. It looks (rad) down on a lip he can
  *  stand on; up, if there is one more in reach when his leap and the jump after it have lifted him so far (m); or else aside, along the wall and down it, where he must drop */
 const HANG = { boom: 1.75, over: -0.24, next: 0.42, down: -0.62, aside: 1.1, leap: [2, 3.6, 5.2], turn: 2.6 } as const;
-/** the lens nearer than this (m), for so long (s): it looks round, this far (rad), this fast (rad/s) */
-const ROOM = { least: 2.2, after: 0.12, still: 0.6, turns: [0.5, 1, 1.5, 2, 2.6], speed: 3 } as const;
 /** in the air it never goes round. Near a wall it looks further down (rad), as little as gives it this much room (m) where he will be in so long (s), and asks again this often (s) */
 const STEEP = { room: 3, ahead: 0.35, more: [0, 0.2, 0.4, 0.6, 0.8, 1], every: 0.1, most: 1.33, haste: 4, rise: 9 } as const;
 
@@ -33,8 +31,6 @@ export class FallCam {
   k = 0;
   /** how far down it looks now for it (rad, over 0) */
   down = 0;
-  private cramped = 0;
-  private round = 0;
   private steep = 0; private steepTo = 0; private steepT = 0;
   private hasty = false;
   /** his hands caught him, and the lens is still on the wall's side of him */
@@ -68,21 +64,6 @@ export class FallCam {
     // (a dive has a mind of its own, and is a fall as well)
     // (over a deadly drop at once: looking down, it comes out over the edge above him and is not squeezed against it)
     return h.vel.y < 0 && h.drop > (h.ending?.what === 'dead' ? N.camFromDeadly : N.camFrom) ? 'fall' : null;
-  }
-
-  /** With a wall at his back the lens has no room behind him: it goes round to where there is some, the least it has to turn. */
-  private makeRoom(dt: number, aspect: number): void {
-    const { cam, hero: h } = this, pitch = this.k > 0 ? Math.min(cam.pitch + cam.shot.tilt, -0.6) : cam.pitch;
-    // (not where somebody else says how near it stands: in a small room it is always this near, and it would turn from the stove to a side wall as he comes in)
-    this.cramped = !cam.riding && cam.arm < ROOM.least ? this.cramped + dt : 0;
-    if (this.cramped > ROOM.after && !this.round) {
-      const at = { x: 0, y: 0, z: 0 };
-      let most = cam.probe(h.pos, aspect, cam.yaw, pitch, at) + 0.15;
-      for (const a of ROOM.turns) for (const s of [1, -1]) { const free = cam.probe(h.pos, aspect, cam.yaw + a * s, pitch, at); if (free > most + 0.1) { most = free; this.round = a * s; } }
-      this.cramped = 0;
-    }
-    const turn = Math.sign(this.round) * Math.min(Math.abs(this.round), ROOM.speed * dt);
-    this.round -= turn; if (turn) cam.ease(turn);
   }
 
   /** how much further down it must look for the lens to come out over him, clear of the wall at its back (rad) */
@@ -141,11 +122,8 @@ export class FallCam {
     const { hero: h, cam } = this, why = this.wants, held = cam.handsOff < N.camYield;
     const was = this.k;
     this.k = why ? Math.min(1, this.k + dt / N.camTurn) : Math.max(0, this.k - dt / (N.camTurn * (h.st === 'hang' ? 2 : 1)));
-    const s = this.k * this.k * (3 - 2 * this.k);
-    // on foot too, on a ledge with the wall behind the lens; but never while he walks, for it would turn his way
-    const still = h.grounded && h.st === 'move' && Math.hypot(h.push.x, h.push.z) < 0.1 && cam.handsOff > ROOM.still;
-    // (in the air the stick steers as the picture looks: turning it would turn his way for him)
-    if (!why && still) this.makeRoom(dt, aspect); else this.round = this.cramped = 0;
+    const s = this.k * this.k * (3 - 2 * this.k); /* (falling, or with his hands on a wall, the lens may go round him to find room, as in a fight) */ if (this.k > 0 || h.st === 'hang' || h.st === 'climb') cam.fights = true;
+    // (on foot nothing turns the picture for him, wherever the wall is: what the lens does without room is camera.ts's, wayOut)
     const more = this.higher(dt, aspect, why === 'fall' && !held && !h.dead);
     // (over him there is room at once: the boom need not take its time)
     if (more > 0.05) { cam.shot.haste = STEEP.haste; this.hasty = true; } else if (this.hasty) { cam.shot.haste = 1; this.hasty = false; }

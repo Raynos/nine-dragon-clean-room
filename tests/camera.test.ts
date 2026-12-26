@@ -155,13 +155,12 @@ it.each([TALL,WIDE])('keeps a held direction when a train or wall is close behin
       cam.update(1/hz,feet,aspect,undefined,i<hz*.66?resting:forward);
       expect(cam.yaw).toBeCloseTo(0,9);
     }
-    for(let i=0; i<hz*3; i++)cam.update(1/hz,feet,aspect,undefined,resting);
-    expect(Math.abs(cam.yaw)).toBeGreaterThan(.3);
+    // Left alone it stays turned as he was: it only comes higher and closer, until he no longer fills it.
+    for(let i=0; i<hz*3; i++) { cam.update(1/hz,feet,aspect,undefined,resting); expect(cam.yaw).toBeCloseTo(0,9); expect(cam.look.yaw).toBeCloseTo(0,2); }
     expect(cam.heroShown).toBe(true);
-    // Taking the stick back interrupts any remaining orbit immediately.
-    const yaw = cam.yaw;
+    // Walking on from there leads where the picture looks.
     for(let i=0; i<hz; i++)cam.update(1/hz,feet,aspect,undefined,{x:-.35,y:.04});
-    expect(cam.yaw).toBeCloseTo(yaw,9);
+    expect(cam.yaw).toBeCloseTo(0,9);
   }
 });
 

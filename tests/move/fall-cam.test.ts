@@ -84,18 +84,15 @@ describe('the camera on the way down', () => {
   });
 });
 
-/** stood on a ledge half way down, his back to the wall; how far off the lens is after 3 s, and what the stick meant before and after */
+/** stood on a ledge half way down, his back to the wall; how far off the lens is after 3 s, how far it has turned, and whether he is in the picture */
 function onLedge(help: boolean, push: number, frames = 180) {
   const d = yard.drops[1], h = new Hands(place, { x: d.x.hooks, y: 46.03, z: d.edge + 1 }, catches, 0), cam = new SpringCamera(place.phys), over = new FallCam(h.hero, cam);
   cam.yaw = Math.PI; const was = cam.yaw;
   for (let n = 0; n < frames; n++) { h.stick(push, 0); h.tick(); if (help) over.update(M.tick, 16 / 9); cam.update(M.tick, h.hero.pos, 16 / 9, undefined, { x: push, y: 0 }); }
-  h.remove(); return { arm: cam.arm, turned: Math.abs(cam.yaw - was) };
+  const sees = cam.sees(h.hero.pos, 16 / 9); h.remove(); return { arm: cam.arm, turned: Math.abs(cam.yaw - was), sees };
 }
 describe('the camera on ledges and walls', () => {
-  it('with the wall behind the lens it goes round to where there is room, while he stands', () => {
-    expect(onLedge(false, 0).arm).toBeLessThan(2); // (the broken one)
-    const r = onLedge(true, 0); expect(r.arm, JSON.stringify(r)).toBeGreaterThan(2.2);
-  });
+  it('with the wall behind the lens it stays as he turned it, and he is in the picture', () => { const r = onLedge(true, 0); expect(r.turned, JSON.stringify(r)).toBeLessThan(1e-6); expect(r.sees).toBe(true); });
   it('and never while he walks: it would turn his way', () => expect(onLedge(true, 0.2, 90).turned).toBeLessThan(1e-6));
   it('caught by a ledge that is between them, he stays in the picture; it turns only once the stick is let go, and ends behind him', () => {
     for (const aspect of [16 / 9, 9 / 19.5]) for (const side of [Math.PI, 0]) { // (the lens over the drop as he falls, or already behind him)
@@ -147,7 +144,7 @@ describe('with a wall at his back', () => {
     for (let n = 0; n < 120; n++) { h.tick(); over.update(M.tick, 16 / 9); cam.shot.boom = riding ? 0.45 : 1; cam.update(M.tick, h.hero.pos, 16 / 9); }
     h.remove(); return Math.abs(cam.yaw - Math.PI);
   };
-  it('it looks round for more room', async () => expect(await round(false)).toBeGreaterThan(0.4));
+  it('it does not look round for more room: only he turns the picture', async () => expect(await round(false)).toBeLessThan(1e-6));
   it('but not in a small room, where the lens is near because the room says so', async () => expect(await round(true)).toBeLessThan(0.01));
 });
 
