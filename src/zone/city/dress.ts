@@ -340,6 +340,7 @@ export class Dress {
     if (look.green?.triangles) { mesh(cutIn(look, 'green', TILE.rest), await this.thins('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 1 }))), MANY.leaves, false, 'green'); await breath(); }
     if (look.cloth?.triangles) { mesh(cutIn(look, 'cloth', TILE.rest), await this.thins('cloth', async () => this.wind(clothMaterial(await clothSheet()))), true, false, 'cloth'); await breath(); }
     if (look.awnings?.triangles) { mesh(cutIn(look, 'awnings', TILE.rest), await this.thins('awnings', async () => this.wind(awningMaterial(await awningSheets(), { plain: false }))), true, true, 'awnings'); await breath(); }
+    if (look.sails?.triangles) { mesh(cutIn(look, 'sails', TILE.whole), await this.thins('awnings', async () => this.wind(awningMaterial(await awningSheets(), { plain: false }))), true, false, 'sails'); await breath(); }
     if (look.goods?.triangles) { mesh(cutIn(look, 'goods', TILE.rest), await this.thins('goods', async () => goodsMaterial(await goodsSheets(), { plain: false })), MANY.goods, false, 'goods'); await breath(); }
     if (look.rock?.triangles) { mesh(cutIn(look, 'rock', TILE.rest), await this.thins('rock', async () => rockMaterial(await rockSheets())), true, true, 'rock'); await breath(); }
     const panes = shapes.flatMap((s) => s.panes), boards = shapes.flatMap((s) => s.boards), bills = shapes.flatMap((s) => s.bills);

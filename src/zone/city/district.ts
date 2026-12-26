@@ -12,6 +12,7 @@ import type { Soft } from '../../move/catches';
 import type * as THREE from 'three/webgpu';
 import type { Extra, Game, Mark, PlaceParts } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
+import type { Green } from '../../look/green/green';
 import type { Extra as ScanExtra } from '../../look/scans/material';
 import type { Veil } from '../../core/physics';
 import type { Room } from '../../page/rock';
@@ -76,7 +77,7 @@ export interface Asked { readonly phone: boolean;
 export interface Hands { carry(lamp: number, x: number, y: number, z: number): void; /** where it was carried last */ putDown(lamp: number): void; level(lamp: number, much: number, grids?: boolean): void }
 /** what a mission's place is made of (pages/one/types.ts), as streetLook and nightMarket give it */
 export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | 'lamps'> {
-  /** `lens`: what only the lens keeps out of, or it stands inside awnings and roofs. streetLook puts it there; a street drawn otherwise asks overWay (src/look/street/over-way.ts) */ look?: PlaceParts['look'] & { lens?: readonly Veil[]; /** its `wet` ground stays damp under any roof and in any weather (Extra, src/look/scans/material.ts) */ damp?: ScanExtra['damp'] };
+  /** `lens`: what only the lens keeps out of, or it stands inside awnings and roofs. streetLook puts it there; a street drawn otherwise asks overWay (src/look/street/over-way.ts) */ look?: PlaceParts['look'] & { lens?: readonly Veil[]; /** great sheets of canvas over one place (src/look/green/canvas.ts): the awnings' stuff, but one mesh that is never cut and throws no shadow */ sails?: Green; /** its `wet` ground stays damp under any roof and in any weather (Extra, src/look/scans/material.ts) */ damp?: ScanExtra['damp'] };
   /** where its zero lies in the city; left out: 0, 0, 0 */ at?: Vec;
   /** Where people have a candle at hand, on what it stands on; only for a district whose power `fails` (look/things/candles.ts) */ candles?: readonly (readonly [number, number, number])[];
   /** solid things of its own, such as stalls; `softs`: nets that take any fall, awnings that break one (src/move/catches.ts) */ ground?: Pick<PlaceParts['ground'], 'solids'> & { softs?: readonly Soft[] };

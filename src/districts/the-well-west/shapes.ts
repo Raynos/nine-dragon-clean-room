@@ -7,7 +7,7 @@ import type { V3 } from '../../look/parts/shape';
 import { P, type Paint } from '../../look/hall/paints';
 import type { Drawn, Shapes } from '../../zone/city/shapes';
 import { Set4 } from '../the-well/own';
-import { sail } from '../the-well/middle';
+import { canvas } from '../../look/green/canvas';
 import { shade } from '../the-well/street';
 import { AT, RAD } from '../the-well/where';
 import { HARD, STOOD } from './stands';
@@ -52,7 +52,7 @@ export const shapes: Shapes = () => {
     });
     for (const t of TRESTLES) for (const q of [-1, 1]) { const [x, , z] = along(t.m, q * 3.4); s.solids.push({ x, y: 1.5, z, hx: 0.12, hy: 1.5, hz: 0.12, tone: 'wall' } as Solid); }
     // canvas over some of the bays, tied to the trestles' heads: there the baskets run in the dry, and the lamps have something to shine on
-    for (const [i, tint] of CANVAS) { const a = TRESTLES[i]!, b = TRESTLES[i + 1]!, y = DECK.wire + 0.62; sail(s, along(a.m + 0.1, -3, y), along(b.m - 0.1, -3, y + 0.1), along(b.m - 0.1, 3, y + 0.45), along(a.m + 0.1, 3, y + 0.35), tint, 0.5); }
+    for (const [i, tint] of CANVAS) { const a = TRESTLES[i]!, b = TRESTLES[i + 1]!, y = DECK.wire + 0.62; canvas(s.sails, shape, [along(a.m + 0.1, -3, y), along(b.m - 0.1, -3, y + 0.1), along(b.m - 0.1, 3, y + 0.45), along(a.m + 0.1, 3, y + 0.35)], { seed: 80 + i, sag: 0.5, tint, fine: 0.27 }); }
     // cloths over the railings, and at the far end boards from side to side, for what the thieves have there nobody is to see from the cliff
     for (const [m, way, dye] of CLOTHS) { const l = LEGS[m < BEND ? 0 : 1]!, [x, , z] = along(m, way * (DECK.half - 0.2)); s.wash.at([x, 1.1, z], l.turn - way * 90 + 180, () => hang(s.dyed(dye), 'towel', [-0.3, 0, 0], { seed: Math.round(m), near: 1, size: 0.9 })); }
     { const [x, , z] = along(LONG - 0.22); shape.at([x, 0, z], LEGS[1]!.turn, () => { for (let k = 0; k < 26; k++) { const u = -w + 0.05 + k * 0.304, tall = 3.1 + hash2(k, 5) * 0.5; shape.box([u, 0.02 + hash2(k, 6) * 0.06, -0.03], [u + 0.285, tall, 0.02], { ...P.planks, tint: hash2(k, 7) < 0.25 ? [0.5, 0.9, 0.8] : [1.1, 0.85, 0.62] }); } for (const y of [0.7, 2.5]) shape.box([-w + 0.05, y, -0.09], [w - 0.05, y + 0.12, -0.03], posts); }); s.solids.push({ x, y: 1.8, z, hx: w, hy: 1.8, hz: 0.06, rot: turned(LEGS[1]!.turn), tone: 'wall' } as Solid); }
@@ -62,5 +62,5 @@ export const shapes: Shapes = () => {
     for (const q of [-1, 1]) { const [x, , z] = along(BEND, q * DECK.aside); shape.tube([[x, DECK.wire + 0.06, z], [x, DECK.wire + 0.18, z]], 0.22, P.iron, 16, true); shape.tube([[x, DECK.wire + 0.1, z], [x, DECK.wire + 0.44, z]], 0.02, rope, 5); }
   });
   for (const [name, m, by, turn, y = 0] of STOOD) { const h = HARD[name]; if (!h || y) continue; const [x, , z] = along(m, by), l = LEGS[m <= BEND ? 0 : 1]!; s.solids.push({ x, y: h[1] / 2, z, hx: h[0], hy: h[1] / 2, hz: h[2], rot: turned(l.turn + turn), tone: 'wall' } as Solid); }
-  return { look: { shapes: { 'the-well-west': shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens: [] }, lamps: shape.lamps, prints: [], solids: s.light as Drawn['solids'], at: AT, ground: { solids: s.solids } };
+  return { look: { shapes: { 'the-well-west': shape }, wet: s.wet, green: s.leaves, cloth: s.wash, sails: s.sails, lens: [] }, lamps: shape.lamps, prints: [], solids: s.light as Drawn['solids'], at: AT, ground: { solids: s.solids } };
 };

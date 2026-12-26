@@ -10,6 +10,7 @@ import { house, outlook } from './house';
 import { block, shade } from './street';
 import { ENDS, LIFT, RAD, RING, on, round, braced } from './where';
 import well from './well.json';
+import { canvas, guy } from '../../look/green/canvas';
 import { line as washing } from '../../look/green/washing';
 
 type Rows = readonly (readonly (number | readonly number[])[])[];
@@ -98,17 +99,19 @@ function trusses(s: Set4): void {
     if (at !== undefined) hut(s, [ax + (bx - ax) * at, y - 3.6, az + (bz - az) * at], turn, i, 1.3);
   });
 }
-/** one stretch of canvas between four points, sagging, seen from both sides */
-export function sail(s: Set4, a: V3, b: V3, c: V3, d: V3, tint: readonly [number, number, number], sag: number): void {
-  const paint: Paint = { ...P.cloth, tint, wet: 0.2 }, n = 7, at = (u: number, v: number): V3 => { const m = (k: 0 | 1 | 2): number => (a[k] * (1 - u) + b[k] * u) * (1 - v) + (d[k] * (1 - u) + c[k] * u) * v; return [m(0), m(1) - Math.sin(u * Math.PI) * Math.sin(v * Math.PI) * sag, m(2)]; };
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const q = [at(i / n, j / n), at((i + 1) / n, j / n), at((i + 1) / n, (j + 1) / n), at(i / n, (j + 1) / n)] as const, seam: Paint = j % 3 === 2 ? { ...paint, tint: [tint[0] * 0.8, tint[1] * 0.8, tint[2] * 0.8] } : paint; s.shape.quad(q[0], q[1], q[2], q[3], seam); s.shape.quad(q[3], q[2], q[1], q[0], seam); }
-}
 /** by the angles of the edge it hangs on, how far in it reaches, its height there and at its inner side. Below the street none hangs over the stairs (-36 to -77, 103 to 144) */
 const SAILS: readonly (readonly [from: number, to: number, r: number, inner: number, y: number, dy: number, tint: readonly [number, number, number]])[] = [
   [-70, -100, 40, 25, 8.4, -1.6, [0.44, 0.17, 0.1]], [-7, -23, 37, 27, 11.6, -1.2, [0.4, 0.33, 0.2]], [24, 50, 36, 25, 12.4, -1.4, [0.12, 0.25, 0.26]], [100, 138, 33, 15, 9, -1.8, [0.42, 0.27, 0.09]], [-130, -166, 33, 14, 7.2, 1.6, [0.3, 0.28, 0.22]], [165, 194, 33, 13, 4.6, 0.8, [0.36, 0.12, 0.09]],
   [14, 38, 32, 15, -5.4, -1, [0.24, 0.26, 0.24]], [-120, -160, 32, 15, -4.2, -1.4, [0.33, 0.22, 0.12]], [58, 98, 32, 14, -6, 0.9, [0.14, 0.2, 0.24]], [148, 184, 32, 17, -9.5, 0.5, [0.36, 0.2, 0.1]],
 ];
-function sails(s: Set4): void { for (const [from, to, r, inner, y, dy, tint] of SAILS) { const mid = (from + to) / 2, [a, b, c, d] = [pair(from, r, y), pair(to, r, y + 0.7), pair(mid + (to - mid) * 1.25, inner, y + dy), pair(mid + (from - mid) * 1.25, inner, y + dy - 0.5)]; sail(s, a, b, c, d, tint, 1.9); for (const [p, deg] of [[a, from], [b, to]] as const) s.shape.tube([p, pair(deg, y > 0 ? RING.front : RING.edge, p[1] + 0.8)], 0.018, P.black, 4); } }
+/** Each hangs on four ropes: its outer corners close to the wall, its inner ones up to the wall over it */
+function sails(s: Set4): void {
+  for (const [i, [from, to, r, inner, y, dy, tint]] of SAILS.entries()) {
+    const mid = (from + to) / 2, wide = [mid + (from - mid) * 1.25, mid + (to - mid) * 1.25] as const, [a, b, c, d] = [pair(from, r, y), pair(to, r, y + 0.7), pair(wide[1], inner, y + dy), pair(wide[0], inner, y + dy - 0.5)], wall = y > 0 ? RING.front : RING.edge;
+    canvas(s.sails, s.shape, [a, b, c, d], { seed: 40 + i, sag: 1.9, tint, fine: y > 0 ? 0.8 : 1.2 });
+    for (const [p, deg, up] of [[a, from, 0.8], [b, to, 0.8], [c, wide[1], 4.2], [d, wide[0], 4.2]] as const) guy(s.shape, p, pair(deg, wall, y > 0 ? p[1] + up : Math.min(-1.4, p[1] + up)));
+  }
+}
 /** the lift's four guides from top to bottom, and the head they hang in: two trusses side by side and the great sheaves */
 function guides(s: Set4): void {
   const { shape } = s, q = LIFT.half; for (const x of [-q, q]) for (const z of [-q, q]) shape.tube([[x, 13.6, z], [x, -34, z]], 0.035, P.iron, 5);

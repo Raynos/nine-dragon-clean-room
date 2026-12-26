@@ -2,6 +2,7 @@
 // through the middle, with sheds, lines and lamps on them; and sails under ring 2 that catch the drips. Seen, not walked: nothing here is
 // solid, and nothing hangs lower than 14 m over the hall or in the way of the four stairs (18 to 24 m from the middle there).
 import { hash2 } from '../../core/rng';
+import { canvas, guy } from '../../look/green/canvas';
 import { ROOMS } from '../../look/parts/panes';
 import { COLD, TEAL, WARM, balcony, cooler, lantern, pipes, wallWith, window, type Hole } from '../../look/parts/parts';
 import type { Set4 } from '../../look/hall/build';
@@ -20,11 +21,6 @@ function shed(s: Set4, seed: number): void {
   for (const x of [-2.2, 2.2]) shape.box([x - 0.05, 0, -1.4], [x + 0.05, 2.5, 1.4], P.brick); shape.box([-2.5, 2.5, -1.8], [2.5, 2.58, 1.8], TIN);
   for (const x of [-2, 2]) for (const z of [-1.3, 1.3]) shape.tube([[x, 2.58, z], [x * 0.25, 7.5, z * 0.2]], 0.018, P.iron, 5);
   shape.at([1.9, -0.35, 1.55], 0, () => lantern(shape, { size: 0.26, colour: seed % 2 ? [1, 0.4, 0.14] : [0.2, 0.9, 0.8] })); if (lit) shape.lamp({ at: [0, 1.6, 2.2], colour: WARM, power: 10, reach: 7, kind: 'room' });
-}
-/** one stretch of canvas between four points, sagging, seen from both sides */
-function sail(s: Set4, a: V3, b: V3, c: V3, d: V3, paint: Paint, sag: number): void {
-  const at = (u: number, v: number): V3 => { const m = (k: 0 | 1 | 2): number => (a[k] * (1 - u) + b[k] * u) * (1 - v) + (d[k] * (1 - u) + c[k] * u) * v; return [m(0), m(1) - Math.sin(u * Math.PI) * Math.sin(v * Math.PI) * sag, m(2)]; }, n = 6;
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const q = [at(i / n, j / n), at((i + 1) / n, j / n), at((i + 1) / n, (j + 1) / n), at(i / n, (j + 1) / n)] as const; s.shape.quad(q[0], q[1], q[2], q[3], paint); s.shape.quad(q[3], q[2], q[1], q[0], paint); }
 }
 /** Two old water mains, each crooked from wall to wall and over the middle, so that whoever looks up from the hall sees no round hole. Their ends
  *  are where the stairs are 11 m and more away from them. `houses`: the knees a shed hangs under */
@@ -95,9 +91,9 @@ export function hung(s: Set4): void {
   // the sails, one over the other with gaps: old lorry canvas, patched, green where the water stands in it
   const point = (deg: number, r: number, y: number): V3 => [Math.sin((deg * Math.PI) / 180) * r, y, Math.cos((deg * Math.PI) / 180) * r];
   for (const [i, [deg, wide, y]] of ([[10, 58, 57.5], [82, 52, 59], [150, 60, 56.5], [214, 50, 58.5], [286, 56, 57]] as const).entries()) {
-    const paint: Paint = { ...P.cloth, tint: ([[0.2, 0.18, 0.13], [0.09, 0.15, 0.13], [0.24, 0.13, 0.08], [0.12, 0.15, 0.17], [0.19, 0.17, 0.14]] as const)[i]! };
-    sail(s, point(deg - wide / 2, 24, y), point(deg + wide / 2, 24, y + 0.6), point(deg + wide / 2 + 14, 5, y - 1.5), point(deg - wide / 2 - 14, 5, y - 2), paint, 2.2);
-    for (const [a, r] of [[deg - wide / 2, 24], [deg + wide / 2, 24]] as const) shape.tube([point(a, r, y), point(a, 25.2, y + 1.6)], 0.02, P.black, 4);
+    const tint = ([[0.2, 0.18, 0.13], [0.09, 0.15, 0.13], [0.24, 0.13, 0.08], [0.12, 0.15, 0.17], [0.19, 0.17, 0.14]] as const)[i]!;
+    canvas(s.sails, shape, [point(deg - wide / 2, 24, y), point(deg + wide / 2, 24, y + 0.6), point(deg + wide / 2 + 14, 5, y - 1.5), point(deg - wide / 2 - 14, 5, y - 2)], { seed: 20 + i, sag: 2.2, tint, fine: 0.9 });
+    for (const [a, r] of [[deg - wide / 2, 24], [deg + wide / 2, 24]] as const) guy(shape, point(a, r, y), point(a, 25.2, y + 1.6));
   }
-  sail(s, [-6.5, 54.6, -6.5], [6.5, 55.2, -6.5], [6.5, 54.4, 6.5], [-6.5, 55, 6.5], { ...P.cloth, tint: [0.15, 0.14, 0.11] }, 1.4);
+  canvas(s.sails, shape, [[-6.5, 54.6, -6.5], [6.5, 55.2, -6.5], [6.5, 54.4, 6.5], [-6.5, 55, 6.5]], { seed: 29, sag: 1.4, tint: [0.15, 0.14, 0.11], fine: 0.9 });
 }

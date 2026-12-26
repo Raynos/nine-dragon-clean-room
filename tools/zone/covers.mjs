@@ -39,7 +39,7 @@ const ALL = join(ROOT, 'src/zone/city/covers-all.tmp.ts'); let every; try { writ
 const rows = [], told = [];
 for (const [file, shapes] of Object.entries(every)) {
   const id = file.split('/').at(-2), { at = { x: 0, y: 0, z: 0 }, look } = shapes({ phone: false }), cells = new Map();
-  for (const s of [...Object.values(look.shapes), look.awnings, look.cloth]) {
+  for (const s of [...Object.values(look.shapes), look.awnings, look.sails, look.cloth]) {
     if (!s?.triangles) continue; const g = s.build(), { array: p, itemSize: size } = g.getAttribute('position'), order = g.index?.array, many = order ? order.length : p.length / size;
     for (let t = 0; t < many; t += 3) {
       const [a, b, c] = [0, 1, 2].map((j) => { const q = (order ? order[t + j] : t + j) * size; return [p[q] + at.x, p[q + 1] + at.y, p[q + 2] + at.z]; }), u = b.map((v, j) => v - a[j]), w = c.map((v, j) => v - a[j]);

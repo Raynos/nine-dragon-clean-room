@@ -50,17 +50,20 @@ const WEAR = [.507, .406, .307] as const;
 export function awningMaterial(sheets: { paint: THREE.Texture; creases: THREE.Texture; wear: THREE.Texture }, o: { toSun?: readonly [number, number, number]; calm?: number; plain?: boolean } = {}): Leaves {
   const all = leafMaterial(sheets.paint, { ...o, cloth: true }), mat = all.material as LeafMaterial, back: N = float(1).sub(float(frontFacing as N).mul(2)); mat.name = 'awnings';
   // a cloth on the sheet is 3.9 m wide and half the sheet, and about 3.1 m high
-  const st: N = uv(), P: N = positionView, far: N = smoothstep(6, 22, length(P)), crease: N = texture(sheets.creases, st.mul(vec2(3.9, 3.1))), slope: N = crease.rg.sub(.5).mul(1.2).mul(mix(float(1), float(.35), far));
+  const st: N = uv(), P: N = positionView, far: N = smoothstep(6, 22, length(P)), crease: N = texture(sheets.creases, st.mul(vec2(3.9, 3.1))), /* (heavy canvas, .5 where an awning has 1: canvas.ts. It is thick and pulled tight: beside a lamp the awnings' small creases stood on it like burnt flakes) */ light: N = step(.75, attribute('aWind', 'vec4').z), slope: N = crease.rg.sub(.5).mul(mix(float(.32), float(1.2), light)).mul(mix(float(1), float(.35), far));
   // which way the sheet's right and its down lie here: from how it changes over the picture
   const px: N = dFdx(P), py: N = dFdy(P), ux: N = dFdx(st), uy: N = dFdy(st), turn: N = ux.x.mul(uy.y).sub(uy.x.mul(ux.y)).sign(), right: N = normalize(px.mul(uy.y).sub(py.mul(ux.y)).mul(turn)), up: N = normalize(py.mul(ux.x).sub(px.mul(uy.x)).mul(turn));
   const flat: N = transformNormalToView(normalGeometry); mat.normalNode = normalize(flat.sub(right.mul(slope.x)).add(up.mul(slope.y))).mul(back.negate());
   // no two are alike: each lies on another part of one sheet of old canvas (wear.webp), with its stains, runs and black corners. Where that is
   // pale the sun has bleached the stripes, and where it has a patch sewn on (its alpha) there are none
-  const own: N = attribute('aWind', 'vec4').w, side: N = step(.5, fract(own.mul(5.3))).mul(2).sub(1), aged: N = texture(sheets.wear, vec2(fract(st.x.mul(2)).mul(.92).mul(side).add(own.mul(7.31)), fract(st.y.mul(2)).mul(.94).add(.03))), pale: N = dot(aged.rgb, vec3(.3, .59, .11)), sewn: N = smoothstep(.75, .85, aged.a), much: N = fract(own.mul(3.7)).mul(.45).add(.55);
+  const own: N = attribute('aWind', 'vec4').w, side: N = step(.5, fract(own.mul(5.3))).mul(2).sub(1), aged: N = texture(sheets.wear, vec2(fract(st.x.mul(2)).mul(.92).mul(side).add(own.mul(7.31)), fract(st.y.mul(2)).mul(.94).add(.03))), pale: N = dot(aged.rgb, vec3(.3, .59, .11)), sewn: N = smoothstep(.75, .85, aged.a), much: N = fract(own.mul(3.7)).mul(.45).add(.55).mul(mix(float(.7), float(1), light));
   const look = (c: N): N => { const grey: N = dot(c, vec3(.3, .59, .11)); return mix(mix(c, vec3(grey).mul(1.12).add(.05).mul(vec3(1.05, 1, .92)), smoothstep(.52, .8, pale).mul(fract(own.mul(9.1)).mul(.42).add(.04))), vec3(.6, .54, .43), sewn.mul(.9)).mul(mix(vec3(1), clamp(pow(aged.rgb.div(vec3(WEAR[0], WEAR[1], WEAR[2])), vec3(1.25)), .08, 1.2), much)); };
   // dirt and shade sit in the creases' hollows, their ridges are rubbed pale
-  const worn: N = mix(vec3(.6, .57, .53), vec3(1.05), smoothstep(.02, .5, crease.b)); mat.roughnessNode = float(.86);
-  if (o.plain) { mat.colorNode = vec3(.62, .58, .5); mat.part = vec3(.12); } else { mat.colorNode = look(vec3(mat.colorNode as N)).mul(worn).mul(.8); mat.part = look(vec3(mat.part)).mul(worn).mul(.5); }
+  const worn: N = mix(mix(vec3(.82, .8, .77), vec3(.6, .57, .53), light), vec3(1.05), smoothstep(.02, .5, crease.b)); mat.roughnessNode = float(.86);
+  if (o.plain) { mat.colorNode = vec3(.62, .58, .5); mat.part = vec3(.12); } else { mat.colorNode = look(vec3(mat.colorNode as N)).mul(worn).mul(.8); 
+    // Heavy canvas (canvas.ts gives .5 where an awning has 1): the weave scatters what comes through. So it is paler and dimmer than the dye, and neither stains nor creases stand hard in it
+    const through: N = vec3(mat.part), thin: N = look(through).mul(worn).mul(.5), grey: N = dot(through, vec3(.3, .59, .11)), heavy: N = mix(vec3(grey), through, .6).mul(mix(vec3(1), clamp(aged.rgb.div(vec3(WEAR[0], WEAR[1], WEAR[2])), .5, 1.2), .45)).mul(.24);
+    mat.part = mix(heavy, thin, light); }
   if (o.toSun) mat.receivedShadowPositionNode = positionWorld.add(vec3(...o.toSun).mul(.02));
   return all;
 }

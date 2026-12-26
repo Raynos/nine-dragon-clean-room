@@ -29,12 +29,12 @@ export interface Drawn extends Pick<Looks, 'solids' | 'lamps'> { look: Omit<NonN
 export interface For { readonly phone: boolean; readonly breaks?: boolean }
 export type Shapes = (o: For) => Drawn;
 
-/** m, the tiles in which a shape is drawn: its walls, and all the rest */
-export const TILE = { walls: 32, rest: 80 };
+/** m, the tiles in which a shape is drawn: its walls, and all the rest. `whole`: sails, a few great sheets over one place. They are never cut, however many triangles they have */
+export const TILE = { walls: 32, rest: 80, whole: Infinity };
 /** what has more triangles than this in one of them is cut finer, m */
 const DENSE = { most: 25_000, fine: 24 };
-type Kind = 'shapes' | 'green' | 'cloth' | 'awnings' | 'goods' | 'rock' | 'wet';
-const REST = ['green', 'cloth', 'awnings', 'goods', 'rock', 'wet'] as const;
+type Kind = 'shapes' | 'green' | 'cloth' | 'awnings' | 'sails' | 'goods' | 'rock' | 'wet';
+const REST = ['green', 'cloth', 'awnings', 'sails', 'goods', 'rock', 'wet'] as const, sizeOf = (kind: Kind): number => (kind === 'shapes' ? TILE.walls : kind === 'sails' ? TILE.whole : TILE.rest);
 interface Cut extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { kind: Kind; name: string; tiles: Plain[] }
 export interface Packed { cut: Cut[]; rest: Omit<Drawn, 'look' | 'prints' | 'loose' | 'kept'>; lens: NonNullable<Looks['look']>['lens']; prints: { name: StreetPrint['name']; at: number[] }[]; loose: Loose[]; kept: { name: string; g: Plain; parts: Parted['parts'] }[] }
 interface Loose extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { name: string; g: Plain }
@@ -42,8 +42,9 @@ interface Loose extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> 
 /** as much of a Shape as is needed to put it into the picture */
 class Ready { constructor(readonly tiles: THREE.BufferGeometry[], readonly triangles: number, readonly panes: Shape['panes'], readonly boards: Shape['boards'], readonly bills: Shape['bills']) {}
   build(): never { throw new Error('this shape is cut already (src/zone/city/shapes.ts): draw on it in the district\'s shapes.ts'); } }
+const tiled = (g: THREE.BufferGeometry, size: number): THREE.BufferGeometry[] => (size === TILE.whole ? [g] : finely(g, size, DENSE));
 /** a shape in tiles, whoever cut it */
-export const cut = (s: { build(): THREE.BufferGeometry }, size: number): THREE.BufferGeometry[] => (s instanceof Ready ? s.tiles : finely(s.build(), size, DENSE));
+export const cut = (s: { build(): THREE.BufferGeometry }, size: number): THREE.BufferGeometry[] => (s instanceof Ready ? s.tiles : tiled(s.build(), size));
 /** The same for a look that stays: what was drawn on the page is let go once it is cut. Its lists of numbers are four times as large as its tiles, and nobody draws on it any more */
 export function cutIn(all: object, name: string, size: number): THREE.BufferGeometry[] { const of = all as Record<string, Shape>, s = of[name]!; if (!(s instanceof Ready)) of[name] = new Ready(cut(s, size), s.triangles, s.panes, s.boards, s.bills) as unknown as Shape; return name === 'wet' ? over(cut(of[name]!, size)) : cut(of[name]!, size); }
 /** Damp ground lies 3 mm over where it is drawn: nearly everywhere a dry floor runs on under it at the same height, and the two fought for every pixel */
@@ -51,7 +52,7 @@ const over = (tiles: THREE.BufferGeometry[]): THREE.BufferGeometry[] => { for (c
 
 /** what the worker sends: arrays only */
 export function pack({ look, prints, loose = [], kept = {}, ...rest }: Drawn): Packed {
-  const one = (kind: Kind, name: string, s: Shape): Cut => ({ kind, name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, tiles: s.triangles ? finely(s.build(), kind === 'shapes' ? TILE.walls : TILE.rest, DENSE).map(plain) : [] });
+  const one = (kind: Kind, name: string, s: Shape): Cut => ({ kind, name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, tiles: s.triangles ? tiled(s.build(), sizeOf(kind)).map(plain) : [] });
   return { cut: [...Object.entries(look.shapes).map(([name, s]) => one('shapes', name, s)), ...REST.flatMap((k) => (look[k] ? [one(k, k, look[k] as Shape)] : []))], rest, lens: look.lens, prints: prints.map(({ name, at }) => ({ name, at: at.toArray() })),
     loose: loose.map(({ name, shape: s }) => ({ name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, g: plain(s.build()) })), kept: Object.entries(kept).map(([name, { g, parts }]) => ({ name, g: plain(g), parts })) };
 }

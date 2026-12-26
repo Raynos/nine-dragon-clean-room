@@ -2,6 +2,7 @@
 // stands in it (furnish.ts). The walls come from the loaded city itself (drum.json, made by tools/zone/drum.py). What is a thing or a picture is in look.ts.
 import type { Solid } from '../../core/place';
 import { stall } from '../../look/hall/drum';
+import { Green } from '../../look/green/green';
 import { Set4 } from '../../look/hall/build';
 import { P, type Paint } from '../../look/hall/paints';
 import type { Shapes } from '../../zone/city/shapes';
@@ -94,9 +95,9 @@ const PARTS: readonly ((s: Set4) => void)[] = [
   lane, outside, head, lit,
 ];
 export const shapes: Shapes = () => {
-  const sets = PARTS.map((part) => { const s = new Set4(); s.shape.at([0, 0, 0], TURN, () => part(s)); return s; });
+  const sails = new Green(), sets = PARTS.map((part) => { const s = new Set4(undefined, sails); sails.at([0, 0, 0], TURN, () => s.shape.at([0, 0, 0], TURN, () => part(s))); return s; });
   return {
-    look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])) }, lamps: sets.flatMap((s) => s.shape.lamps), prints: [],
+    look: { shapes: Object.fromEntries(sets.map((s, i) => [`part ${i}`, s.shape])), sails }, lamps: sets.flatMap((s) => s.shape.lamps), prints: [],
     solids: sets.flatMap((s) => s.light.map((b) => ({ ...b, x: b.z, z: -b.x, yaw: (b.yaw ?? 0) + TURN * RAD }))), at: AT, ground: { solids: sets.flatMap((s) => s.solids.map(turned)) },
   };
 };

@@ -10,12 +10,14 @@ for (const [path, shapes] of Object.entries(all)) test(`${path.split('/').at(-2)
   const a = shapes({ phone: false }), sent = pack(shapes({ phone: false })), b = unpack(structuredClone(sent, { transfer: buffers(sent) })), json = (x: unknown): string => JSON.stringify(x);
   expect(json(b.lamps)).toBe(json(a.lamps)); expect(json(b.solids)).toBe(json(a.solids)); expect(json(b.ground)).toBe(json(a.ground)); expect(json(b.look.lens)).toBe(json(a.look.lens));
   expect(b.prints.map((p) => [p.name, ...p.at.elements])).toEqual(a.prints.map((p) => [p.name, ...p.at.elements]));
-  const of = (l: typeof a.look): [string, { build(): THREE.BufferGeometry; triangles: number }, number][] => [...Object.entries(l.shapes).map(([k, s]) => [k, s, TILE.walls] as [string, typeof s, number]), ...(['green', 'cloth', 'awnings', 'goods', 'rock', 'wet'] as const).flatMap((k) => (l[k] ? [[k, l[k], TILE.rest] as [string, NonNullable<typeof l[typeof k]>, number]] : []))];
+  const of = (l: typeof a.look): [string, { build(): THREE.BufferGeometry; triangles: number }, number][] => [...Object.entries(l.shapes).map(([k, s]) => [k, s, TILE.walls] as [string, typeof s, number]), ...(['green', 'cloth', 'awnings', 'sails', 'goods', 'rock', 'wet'] as const).flatMap((k) => (l[k] ? [[k, l[k], TILE.rest] as [string, NonNullable<typeof l[typeof k]>, number]] : [])).map(([k, q, size]) => [k, q, k === 'sails' ? TILE.whole : size] as [string, typeof q, number])];
   const one = of(a.look), two = of(b.look); expect(two.map(([k, s]) => [k, s.triangles])).toEqual(one.map(([k, s]) => [k, s.triangles]));
   for (const [i, [k, s, size]] of one.entries()) {
     if (!s.triangles) continue; const p = cut(s, size), q = cut(two[i]![1], size); expect(q.length, k).toBe(p.length);
     for (const [j, g] of p.entries()) for (const name of [...Object.keys(g.attributes), 'index']) { const at = (x: THREE.BufferGeometry): THREE.BufferAttribute => (name === 'index' ? x.index! : x.attributes[name]) as THREE.BufferAttribute, m = at(g), n = at(q[j]!); if (m.itemSize !== n.itemSize || m.normalized !== n.normalized || !Buffer.from(m.array.buffer, m.array.byteOffset, m.array.byteLength).equals(Buffer.from(n.array.buffer, n.array.byteOffset, n.array.byteLength))) throw new Error(`${k}, tile ${j}: ${name} differs`); }
   }
+  // (great sails, one mesh without a shadow, are for the canvas over these places alone: an awning keeps its own)
+  if (a.look.sails) { expect(['drowned-market', 'the-well', 'the-well-west']).toContain(path.split('/').at(-2)); expect(cut(a.look.sails, TILE.whole).length).toBe(1); }
   for (const [k, s] of Object.entries(a.look.shapes)) for (const w of ['panes', 'boards', 'bills'] as const) expect(json(b.look.shapes[k]![w]), `${k} ${w}`).toBe(json(s[w]));
 }, 60_000);
 test('the worker has the same cards as the page, whatever he has finished', () => {

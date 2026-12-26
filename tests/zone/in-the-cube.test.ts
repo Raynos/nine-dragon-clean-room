@@ -15,7 +15,7 @@ const ZEROS: Readonly<Record<string, { x: number; y: number; z: number }>> = { '
 const all = import.meta.glob<Shapes>('../../src/districts/*/shapes.ts', { import: 'shapes', eager: true });
 for (const [path, shapes] of Object.entries(all)) test(`${path.split('/').at(-2)} lies in the cube`, () => {
   const id = path.split('/').at(-2)!, { x, y, z } = ZEROS[id] ?? { x: 0, y: 0, z: 0 }, { look } = shapes({ phone: false }), out: string[] = [];
-  for (const [name, s] of [...Object.entries(look.shapes), ...(['green', 'cloth', 'awnings', 'goods', 'rock', 'wet'] as const).flatMap((k) => (look[k] ? [[k, look[k]] as const] : []))]) {
+  for (const [name, s] of [...Object.entries(look.shapes), ...(['green', 'cloth', 'awnings', 'sails', 'goods', 'rock', 'wet'] as const).flatMap((k) => (look[k] ? [[k, look[k]] as const] : []))]) {
     if (!s.triangles) continue; const p = (s as { build(): THREE.BufferGeometry }).build().attributes.position!.array; let most = 0, where = '', n = 0;
     for (let i = 0; i < p.length; i += 3) { const at = [p[i]! + x, p[i + 1]! + y, p[i + 2]! + z] as const, far = past(at[0], Math.max(0, at[1]), at[2]); if (far > .02) { n++; if (far > most) { most = far; where = at.map((v) => v.toFixed(1)).join(', '); } } }
     if (n) out.push(`${name}: ${n} corners, the worst ${most.toFixed(2)} m outside at ${where}`);

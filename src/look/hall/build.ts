@@ -2,12 +2,14 @@
 import type { PlaceParts } from '../../../pages/one/types';
 import type { Solid, Tone } from '../../core/place';
 import { block } from '../../kit/grey';
+import { Green } from '../green/green';
 import { Shape, type Paint, type RGB, type V3 } from './paints';
 
 export interface How { tone?: Tone; /** seen and not solid */ ghost?: boolean; /** solid and not seen */ unseen?: boolean; bevel?: number; /** his steps on it sound wet */ wet?: boolean; /** it stops no light: a pane, a rail */ clear?: boolean; top?: Paint }
 export class Set4 {
   readonly solids: Solid[] = []; readonly light: PlaceParts['solids'] = []; readonly wet = new Shape();
-  constructor(readonly shape = new Shape()) {}
+  /** `sails`: great sheets of canvas (../green/canvas.ts), for a look's `sails` */
+  constructor(readonly shape = new Shape(), readonly sails = new Green()) {}
   box(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, paint: Paint, o: How = {}): void {
     const s = block(x0, x1, y0, y1, z0, z1, o.tone ?? 'wall');
     if (!o.ghost) this.solids.push(o.wet ? { ...s, floor: 'wet' } : s);

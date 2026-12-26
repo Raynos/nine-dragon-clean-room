@@ -6,6 +6,7 @@ import type { Solid } from '../../core/place';
 import type { Set4 } from './own';
 import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { shade } from './street';
+import { canvas } from '../../look/green/canvas';
 import { line as washing } from '../../look/green/washing';
 
 /** its middle line, half its width, from the tower's wall to the building in the south */
@@ -19,8 +20,9 @@ export function deck(s: Set4): void {
   }
   // the roof, in three pieces that do not quite meet; over the gap in the middle washing, as everywhere
   for (const [a, b, ridge, cloth] of [[from + 0.2, from + 8.6, 0.7, false], [from + 12.4, from + 18.2, 0.35, true], [from + 19, to - 0.4, 0.6, false]] as const) {
-    const paint: Paint = cloth ? { ...P.cloth, tint: [0.44, 0.17, 0.1], wet: 0.2 } : tin, y = 3.6, n = Math.round((b - a) / 1.45);
-    for (let k = 0; k < n; k++) { const z0 = a + ((b - a) * k) / n, z1 = a + ((b - a) * (k + 1)) / n, d = cloth ? 0 : (hash2(k, 4) - 0.5) * 0.07, A = (z: number, u: number): V3 => [x + u * (half + 0.45), y + (1 - Math.abs(u)) * ridge + d, z]; for (const [u, v] of [[-1, 0], [0, 1]] as const) { shape.quad(A(z1, u), A(z1, v), A(z0, v), A(z0, u), paint); shape.quad(A(z1, v), A(z1, u), A(z0, u), A(z0, v), { ...paint, wet: 0 }); } }
+    const y = 3.6, n = Math.round((b - a) / 1.45);
+    if (cloth) for (const e of [-1, 1]) canvas(s.sails, shape, [[x, y + ridge, a], [x, y + ridge, b], [x + e * (half + 0.45), y, b], [x + e * (half + 0.45), y, a]], { seed: 61 + e, sag: 0.16, bays: 3, drawn: 0.012, tint: [0.44, 0.17, 0.1], fine: 0.5 });
+    else for (let k = 0; k < n; k++) { const z0 = a + ((b - a) * k) / n, z1 = a + ((b - a) * (k + 1)) / n, d = (hash2(k, 4) - 0.5) * 0.07, A = (z: number, u: number): V3 => [x + u * (half + 0.45), y + (1 - Math.abs(u)) * ridge + d, z]; for (const [u, v] of [[-1, 0], [0, 1]] as const) { shape.quad(A(z1, u), A(z1, v), A(z0, v), A(z0, u), tin); shape.quad(A(z1, v), A(z1, u), A(z0, u), A(z0, v), { ...tin, wet: 0 }); } }
     for (let z = a + 0.1; z <= b; z += (b - a - 0.2) / 3) { shape.tube([[l + 0.1, y - 0.06, z], [x, y + ridge - 0.08, z], [r - 0.1, y - 0.06, z]], 0.045, P.wood, 6); shape.tube([[l + 0.1, y - 0.1, z], [r - 0.1, y - 0.1, z]], 0.035, P.wood, 6); }
     s.light.push({ x, y: y + ridge / 2, z: (a + b) / 2, hx: half + 0.4, hy: 0.12, hz: (b - a) / 2 });
   }

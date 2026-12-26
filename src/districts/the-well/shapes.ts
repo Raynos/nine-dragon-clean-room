@@ -40,5 +40,5 @@ function overhead(): Veil[] {
 }
 export const shapes: Shapes = () => {
   const s = new Set4(); s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); lift(s); hall(s); stairwell(s); booms(s.shape); }); const lens = [...POCKETS, ...hard(s), ...overhead()];
-  return { look: { shapes: { 'the-well': s.shape }, wet: s.wet, green: s.leaves, cloth: s.wash, lens }, lamps: s.shape.lamps, prints: [], solids: s.light as Drawn['solids'], at: AT, ground: { solids: s.solids } };
+  return { look: { shapes: { 'the-well': s.shape }, wet: s.wet, green: s.leaves, cloth: s.wash, sails: s.sails, lens }, lamps: s.shape.lamps, prints: [], solids: s.light as Drawn['solids'], at: AT, ground: { solids: s.solids } };
 };
