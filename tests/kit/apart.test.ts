@@ -127,6 +127,13 @@ describe('a house he fights his way down through (M6)', () => {
     run(0.2); expect(up()).toBe(false); expect(k.stoops.rise).toBe(0); k.part = 'stair'; run(1); expect(up()).toBe(true); expect(k.stoops.rise).toBeLessThan(-0.2); expect(k.stoops.tilt).toBeGreaterThan(0.1);
     (k as unknown as { lurches: number }).lurches = 2; run(6); expect(Math.abs(k.stoops.rise)).toBeLessThan(0.01);
   });
+  it('a shield pushes a tenth of a second later on the stair, and only there', async () => {
+    const s = await open(houses[0], 1), k = houses[0].begin(s) as House, sends = (part: House['part']): Record<string, number> => {
+      k.part = part; const had = new Set(s.fight.foes); (k as unknown as { send(kind: string, at: Vec): void }).send('shield', s.hero.pos);
+      const one = s.fight.foes.find((f) => !had.has(f)) as unknown as { attacks: { id: string; wind: number }[] }; return Object.fromEntries(one.attacks.map((q) => [q.id, q.wind]));
+    };
+    const room = sends('fight'), stair = sends('stair'); expect(room.shove).toBe(0.75); expect(stair).toEqual({ ...room, shove: 0.85 });
+  });
   it('stands anywhere in the world, and is played there from the top to the street just as at its zero (M6 in the city)', { timeout: 100_000 }, async () => {
     const o = { x: 106, y: 200, z: 36 }, there: Bout<House> = { ...houses[0], yard: () => { const y = houses[0].yard(); return { ...y, solids: y.solids.map((b) => ({ ...b, x: b.x + o.x, y: b.y + o.y, z: b.z + o.z })), spawn: { x: y.spawn.x + o.x, y: y.spawn.y + o.y, z: y.spawn.z + o.z } }; }, begin: (s) => new House(s, 1, o) };
     const r = await play(there as Bout<any>, { how: 'well', seed: 1, secs: 260 }), g = r.game as House; expect(g.ended).toBe('done'); expect(g.children).toBe(true); expect(g.people.every((p) => p.x > o.x - 20 && p.y > o.y - 2)).toBe(true);

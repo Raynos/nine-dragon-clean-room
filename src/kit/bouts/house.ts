@@ -123,6 +123,9 @@ export const COMES = {
   dust: [{ floor: 1, left: 0, who: [['baton', -3]] }, { floor: 1, left: 0, who: [['baton', -4]] }, { floor: 2, left: 0, who: [['baton', 2], ['baton', 3.6]] }, { floor: 2, left: 0, who: [['baton', 2]] }, { floor: 2, left: 0, who: [['baton', 3]] }],
   stair: [{ left: 0, who: [['shield', 8.4], ['shield', 9.6]] }, { left: 0, who: [['shield', 8.6], ['shield', 9.6]] }, { left: 0, who: [['sergeant', 9.2]] }],
 } as const satisfies Partial<Record<Part, readonly { left: number; floor?: number; who: readonly (readonly [string, number])[] }[]>>;
+/** The shields on the stair push a tenth of a second later than elsewhere (0.75 s): with that, four of them on a stair beat him in 17 of 60 first tries, and in the middle he had 37 % of his health left.
+ *  With this it is none in 60 and 57 % (rolled on 26 December 2026: level 7, begun with 85 %, the first try) */
+const ON_STAIR: typeof OWN[string] = { ...OWN.shield, attacks: OWN.shield.attacks.map((a) => (a.id === 'shove' ? { ...a, wind: 0.85 } : a)) };
 const COME = COMES as Partial<Record<Part, readonly { left: number; floor?: number; who: readonly (readonly [string, number])[] }[]>>;
 /** next door, and the plank across to it from the open side of the top floor */
 const NEXT = { x: 11.5, y: TOP - 0.85 } as const;
@@ -209,7 +212,7 @@ export class House implements Game, Shows {
   private send(kind: string, at: Vec, dark = false): void {
     // (before he comes: whoever is put where no way is known is lost at once, src/foes/foe.ts)
     this.looks();
-    this.s.fight.spawn('cleaver_boy', 8, { ...at, y: at.y + 0.06 }, { facing: Math.PI / 2, committed: true, nav: this.ways, own: dark ? this.ears.wants(OWN[kind]) : kind === 'sergeant' ? ram(1.8) : OWN[kind] }).wake(); this.sent++;
+    this.s.fight.spawn('cleaver_boy', 8, { ...at, y: at.y + 0.06 }, { facing: Math.PI / 2, committed: true, nav: this.ways, own: dark ? this.ears.wants(OWN[kind]) : kind === 'sergeant' ? ram(1.8) : kind === 'shield' && this.part === 'stair' ? ON_STAIR : OWN[kind] }).wake(); this.sent++;
   }
   /** the next lot, when it is time for it; true: all of them have come, and none is left */
   private comes(floor = -1, at: (x: number) => Vec, dark = false): boolean {
