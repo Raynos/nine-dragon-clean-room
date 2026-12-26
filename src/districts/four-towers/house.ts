@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { Bend } from '../../crowd/poses';
 import { FloorShade } from '../../crowd/floor-shade';
+import { inCity } from '../../crowd/sky';
 import { CrowdView, type Live } from '../../crowd/view';
 import { nightDye } from '../../crowd/wardrobe';
 import { hash2 } from '../../core/rng';
@@ -27,7 +28,7 @@ function trayOf(): THREE.Group {
 export class House {
   private readonly view: CrowdView; private readonly trays: THREE.Group[]; private readonly all: Live[]; private t = 0; private ready = false; private over = false;
   constructor(private readonly scene: THREE.Scene, private readonly camera: THREE.Camera) {
-    const cut = evening(); this.view = new CrowdView(scene, camera, { bodies: DOORS.length, roster: WHO.map((i) => cut[i]!), most: 4, dye: nightDye, night: true, shade: new FloorShade() }); void this.view.make().then(() => { this.ready = true; if (this.over) this.view.stop(); });
+    const cut = evening(); this.view = inCity(() => new CrowdView(scene, camera, { bodies: DOORS.length, roster: WHO.map((i) => cut[i]!), most: 4, dye: nightDye, night: true, shade: new FloorShade() })); void inCity(() => this.view.make()).then(() => { this.ready = true; if (this.over) this.view.stop(); });
     this.trays = DOORS.map(() => { const g = trayOf(); g.visible = false; scene.add(g); return g; });
     this.all = DOORS.map((_, i): Live => ({ who: { id: `gallery-${i}`, role: 'watcher', voice: i === 1 ? 'shop' : 'porter', seed: 9001 + i * 53, pace: YEUNG.staff.pace, stops: [], walks: [] }, body: cut[WHO[i]!]!.key, pos: { x: 0, y: -99, z: 0 }, vel: { x: 0, y: 0, z: 0 }, facing: 0, doing: 'stand', look: null, far: 0, idle: false, act: null, job: null, pose: carries, holds: [], own: [.5, .5, .46], wears: { coat: [...WHITE], trim: [...BLACK], legs: [...BLACK] } }));
   }

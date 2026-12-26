@@ -4,6 +4,7 @@
 import { FloorShade } from '../../crowd/floor-shade';
 import { wanted, type Wanted } from '../../crowd/cut';
 import { Things } from '../../crowd/things';
+import { inCity } from '../../crowd/sky';
 import { CrowdView } from '../../crowd/view';
 import { nightDye } from '../../crowd/wardrobe';
 import type { Vec } from '../../core/hook';
@@ -35,7 +36,7 @@ export function dances(game: Game, ball: Ball, phone: boolean): Extra & { /** ma
   return {
     draw(dt) {
       const far = off(game.hero.pos); if (over) return;
-      if (!view) { if (far > MADE && !below(game.hero.pos)) return; view = new CrowdView(game.scene, game.camera, { bodies: phone ? 8 : WHO.length, roster: evening(), most: 44, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(48) }); view.group.name = 'ball'; const v = view; void v.make().then(() => { ready = true; if (over) v.stop(); }); return; }
+      if (!view) { if (far > MADE && !below(game.hero.pos)) return; view = inCity(() => new CrowdView(game.scene, game.camera, { bodies: phone ? 8 : WHO.length, roster: evening(), most: 44, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(48) })); view.group.name = 'ball'; const v = view; void inCity(() => v.make()).then(() => { ready = true; if (over) v.stop(); }); return; }
       const awake = ready && !still && far < AWAKE; view.group.visible = awake; if (!awake) return; t += dt; view.draw(dt, t, game.camera.position, ball.now(dt, game.hero.pos), null);
     },
     there: () => ready, sleeps(yes) { still = yes; if (view) view.group.visible = !yes; }, stop() { over = true; if (ready) view?.stop(); },

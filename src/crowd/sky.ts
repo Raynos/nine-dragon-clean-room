@@ -18,8 +18,18 @@ export function dayAir(m: THREE.Material): void {
 }
 /** TSL: whether the shops have power at a place, 0 to 1 (CityAir.weather().power): when a district goes dark, so do its people. Set it before anybody is made */
 export const POWER: { at: any } = { at: float(1) };
+/** TSL: how much of the open sky there is at a place, 0 to 1. `city`: the big city says it when it opens (zone/city/open.ts). `now`: whoever is made meanwhile gets the sky's light by it, corner by corner of the body
+ *  (nobody asks in any dot of the picture). Null: the same for everybody, `SKY.much`. Without it people on a stair deep in the city had the whole evening sky on them, and looked washed out against its walls (25 December 2026) */
+export const OPEN: { city: ((p: any) => any) | null; now: ((p: any) => any) | null; /** so much of it the big city's people get under the whole sky. A number of their own: a mission's crowd that stands in the city as well writes `SKY.much` in every picture */ readonly much: any } = { city: null, now: null, much: uniform(0) };
+let makers = 0;
+/** whoever is made in there stands in the open city, and has the sky's light by the place. (Two crowds of it may be made at once: the last one done ends it) */
+export function inCity<T>(does: () => T): T {
+  const ends = (): void => { if (!--makers) OPEN.now = null; }; makers++; OPEN.now = OPEN.city; let made: T; try { made = does(); } catch (e) { ends(); throw e; }
+  if (made instanceof Promise) made.then(ends, ends); else ends(); return made;
+}
 export function skyLight(m: THREE.Material, /** its points say what they are made of (hero/geo.ts, MAT) */ parts = false): void {
   const n = m as any, base: any = n.colorNode; let own: any = base.xyz ?? base;
+  const much: any = OPEN.now ? OPEN.much.mul(OPEN.now(positionWorld).toVertexStage()) : SKY.much;
   if (parts) {
     const low: any = positionGeometry.y, damp: any = smoothstep(0.34, 0.2, low.add(sin(positionGeometry.x.mul(41)).mul(sin(positionGeometry.z.mul(33))).mul(0.05))).mul(smoothstep(1.5, 1.1, attribute('mat', 'float'))).mul(SKY.hems);
     own = own.mul(damp.mul(0.45).oneMinus()); n.colorNode = base.mul(damp.mul(0.45).oneMinus()); n.roughnessNode = (n.roughnessNode ?? float(0.9)).mul(damp.mul(0.55).oneMinus());
@@ -32,13 +42,13 @@ export function skyLight(m: THREE.Material, /** its points say what they are mad
   // (edges of light go by the body's outline: by the folds, every one of them would shine and a coat be foil)
   const outline: any = (normalView as any).dot(positionViewDirection).abs().oneMinus();
   const facing: any = W.dot(SKY.from).max(0), edge: any = outline.pow(3).mul(soft), up: any = W.y.mul(0.5).add(0.5);
-  const light: any = facing.add(edge.mul(up).mul(SKY.edge)).add((SKY.around as any).mul(up.mul(0.7).add(0.3))), sky: any = (vec3 as any)(SKY.colour).mul(light).mul(SKY.much);
+  const light: any = facing.add(edge.mul(up).mul(SKY.edge)).add((SKY.around as any).mul(up.mul(0.7).add(0.3))), sky: any = (vec3 as any)(SKY.colour).mul(light).mul(much);
   // (an edge of wet cloth shines by itself, however dark it is dyed)
   const shops: any = (SHOPS.much as any).mul(POWER.at);
   let glow: any = own.mul(sky).add(sky.mul(edge).mul(0.035));
   // whoever stands between the lens and the pale end of the street has a line of it along hair, shoulder and sleeve
   const seen: any = (cameraWorldMatrix as any).mul(vec4(positionViewDirection as any, 0)).xyz, behind: any = smoothstep(0.55, 0.95, seen.z), brink: any = smoothstep(0.5, 0.97, outline);
-  glow = glow.add((vec3 as any)(SKY.colour).mul(SKY.much).mul(SKY.rim).mul(parts ? 1 : 0.35).mul(brink).mul(behind).mul(soft).mul(up.mul(0.75).add(0.25)));
+  glow = glow.add((vec3 as any)(SKY.colour).mul(much).mul(SKY.rim).mul(parts ? 1 : 0.35).mul(brink).mul(behind).mul(soft).mul(up.mul(0.75).add(0.25)));
   // the row of fronts on either side: broad on what faces them, bright along shoulder, sleeve and hair. Here a kitchen, there a pink tube
   // ... and from the fronts he does not see, behind the lens, a little on everything
   // (soft, and paler than the fronts themselves: it has come off wet stone and a hundred walls. Backs are what one sees most of in a street)
