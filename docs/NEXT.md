@@ -12,13 +12,6 @@ Nothing is running and nothing is half pushed. Start here if work goes on.
 
 ## Look at this first: checks still open on 26 December, 13:25
 
-- **The walk `engine-row` is red on `63243e3c0`** (run 51988696406). Two leaps
-  over a railing end in a fall at five places: (-216.5, -145), (-216.3, -158),
-  (-213.5, -175.8), (-218.3, -228.8), (-220.5, -214.1). The fitter also hardly
-  walks his round. Is it new? The same walk runs on `2d2c9a1e1`, before the
-  afternoon (51989281736), and on `decae1c87`, before the paving (51989284876).
-  If both are red too, it is old. If only the newest is, look at `842a4d942`
-  and `63243e3c0`. `rails-hold` for Engine Row: 4 passed, 9 skipped.
 - **Full tests on `63243e3c0`:** run 51987302718, parts 1 and 2 passed, the
   rest not through yet.
 - **Walks on `63243e3c0`:** mission 2 (51988689897) and mission 3
@@ -47,6 +40,11 @@ deleted. Each of these starts from main.
 
 - **Falls:** 20 open edges are known, 4 of them near a way (Wheel Makers).
   From 18 more edges a leap kills him.
+- **Engine Row's railings:** two leaps take him over at five places, and he
+  falls: (-216.5, -145), (-216.3, -158), (-213.5, -175.8), (-218.3, -228.8),
+  (-220.5, -214.1). The fitter there hardly walks his round. The walk
+  `engine-row` is red for both. That is older than 26 December's afternoon:
+  `2d2c9a1e1` fails at the same six points.
 - **Mission 6, the stair:** a clumsy player gets through within three tries in
   19 of 30. A 0.6 s pause after each blow made it 24; the goal is 27.
 - **Stuck fights:** a man nobody can reach should come another way, or run off
