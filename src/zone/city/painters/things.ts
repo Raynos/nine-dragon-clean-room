@@ -84,6 +84,8 @@ export class Things implements Painter {
   private readonly cloth: Layers; private readonly solid: Layers; private readonly nears: { cloth: Near; solid: Near }; private readonly forms = new Map<string, Made>(); private readonly close = new Map<string, Close>();
   private readonly by = new Map<number, Thing>(); private readonly squares = new Map<number, Thing[]>(); private readonly cells = new Map<CellId, readonly Part[]>(); private readonly was = new THREE.Vector3(1e9, 0, 0);
   /** forms and things that found no room */ full = 0; /** what is written into the near ones */ private readonly written = new Set<Thing>(); /** middle forms that were not worth a draw when it was last chosen */ private readonly lone = new Set<Made>();
+  /** squares where everything stands far off or out of sight: what of it is shown in its far form, and how far he may go from there before anything in it can change */
+  private readonly quiet = new Map<readonly Thing[], { eye: THREE.Vector3; room: number; far: readonly Thing[] }>(); /** how often somebody has told what stands there: what was read before that no longer counts */ private told = 0;
   private stale = true; private ended = false; /** cells that somebody has told of and that are not laid yet */ private readonly due = new Set<CellId>(); private lays: Promise<void> | null = null; /** things that are to be written into the near ones, the nearest first */ private wants: Thing[] = []; private draws: Promise<void> | null = null; private chooses: Promise<void> | null = null; /** a fault in one of the works between two pictures: said at the next one, so that the plain boxes come back (painted.ts) */ private broke: Error | null = null;
   constructor(private readonly site: Pick<Site, 'scene' | 'phone'>, skins: { cloth: THREE.Material; solid: THREE.Material; nearCloth: THREE.Material; nearSolid: THREE.Material }) {
     const room = ([vertices, indices]: number[], k = 1): { vertices: number; indices: number } => ({ vertices: vertices! * k, indices: indices! * k }), { all, near } = ROOM, k = site.phone ? 0.5 : 1;
@@ -117,7 +119,7 @@ export class Things implements Painter {
   /** A few in each picture: 17,000 things in one go took a fifth of a second */
   stands(id: CellId, parts: readonly Part[]): void {
     const had = this.cells.get(id); if (had && had.length === parts.length && parts.every((p, i) => p.no === had[i]!.no)) return; // (a district came that takes nothing of these away)
-    for (const p of had ?? []) { const t = this.by.get(p.no); if (t) t.there = false; }
+    this.quiet.clear(); this.told++; for (const p of had ?? []) { const t = this.by.get(p.no); if (t) t.there = false; }
     this.cells.set(id, parts); this.stale = true; let all = true; for (const p of parts) { const t = this.by.get(p.no); if (t) t.there = true; else all = false; } if (all) return;
     this.due.add(id); this.lays ??= this.lay();
   }
@@ -128,7 +130,7 @@ export class Things implements Painter {
       const id = this.due.values().next().value!; this.due.delete(id);
       for (const p of this.cells.get(id) ?? []) { if (this.ended) return; if (this.by.has(p.no)) continue; this.puts(p); if (++n % 40 === 0) yield; }
       // (what he was told of last counts: in the pictures between, a district may have taken some of them away)
-      for (const p of this.cells.get(id) ?? []) { const t = this.by.get(p.no); if (t) t.there = true; else this.due.add(id); } this.stale = true;
+      for (const p of this.cells.get(id) ?? []) { const t = this.by.get(p.no); if (t) t.there = true; else this.due.add(id); } this.stale = true; this.quiet.clear(); this.told++;
     }
   }
   near(): void { /* it is seen from afar as well, where the plain city shows none of it */ }
@@ -140,11 +142,13 @@ export class Things implements Painter {
   private *choosing(eye: THREE.Vector3): Generator<undefined, void> {
     const k = this.site.phone ? PHONE : 1, far = ENDS[2] * k, keeps = KEEPS * KEEPS, sq = (v: number): number => Math.floor((v + 512) / SQUARE), close: { t: Thing; d: number }[] = [], shows = (t: Thing, m: Made): void => { if (m.cloth >= 0) this.cloth.shows(t.cloth, m.cloth); if (m.solid >= 0) this.solid.shows(t.solid, m.solid); }; let n = 0; this.cloth.begins(); this.solid.begins();
     const middles = new Map<Made, { d: number; all: Thing[] }>(), wears = (t: Thing, d: number): void => { const e = middles.get(t.forms[0]); if (e) { e.d = Math.min(e.d, d); e.all.push(t); } else middles.set(t.forms[0], { d, all: [t] }); };
-    for (let i = sq(eye.x - far); i <= sq(eye.x + far); i++) for (let j = sq(eye.z - far); j <= sq(eye.z + far); j++) for (const t of this.squares.get(i * 64 + j) ?? []) {
+    const lists: (readonly Thing[])[] = []; for (let i = sq(eye.x - far); i <= sq(eye.x + far); i++) for (let j = sq(eye.z - far); j <= sq(eye.z + far); j++) { const l = this.squares.get(i * 64 + j); if (l) lists.push(l); }
+    for (const l of lists) { const still = this.quiet.get(l), { told } = this; if (still && eye.distanceTo(still.eye) < still.room) { for (const t of still.far) shows(t, t.forms[1]); continue; } const lies: Thing[] = []; let calm = Infinity; for (const t of l) {
       if (++n % 1500 === 0) { yield; if (this.ended) return; }
       if (!t.there) { t.is = -1; continue; } const d = (t.x - eye.x) ** 2 + (t.y - eye.y) ** 2 + (t.z - eye.z) ** 2, was = t.is, h = (l: number): number => (was >= 0 && was <= l ? keeps : 1);
-      t.is = d < (t.near * k) ** 2 * h(0) ? 0 : d < (t.middle * k) ** 2 * h(1) ? 1 : d < (t.far * k) ** 2 * h(2) ? 2 : -1; if (t.is === 0) close.push({ t, d }); else if (t.is === 1) wears(t, d); else if (t.is === 2) shows(t, t.forms[1]);
-    }
+      t.is = d < (t.near * k) ** 2 * h(0) ? 0 : d < (t.middle * k) ** 2 * h(1) ? 1 : d < (t.far * k) ** 2 * h(2) ? 2 : -1; if (t.is === 0) close.push({ t, d }); else if (t.is === 1) wears(t, d); else if (t.is === 2) { shows(t, t.forms[1]); lies.push(t); }
+      const m = Math.sqrt(d), most = Math.max(t.near, t.middle) * k; calm = Math.min(calm, t.is === 2 ? Math.min(m - most, t.far * k * KEEPS - m) : t.is < 0 ? m - Math.max(most, t.far * k) : 0);
+    } if ((calm -= .001) > 0 && told === this.told) this.quiet.set(l, { eye: eye.clone(), room: calm, far: lies }); else this.quiet.delete(l); }
     // the nearest come first, and whoever finds the room taken keeps the middle form. (A thing that is to be written keeps it as well until it is)
     close.sort((a, b) => a.d - b.d); const room = ROOM.near, half = this.site.phone ? 0.5 : 1; let cloths = room.cloth[0]! * half * 0.9, solids = room.solid[0]! * half * 0.9; const wants: Thing[] = [], keep = new Set<Thing>();
     for (const { t, d } of close) { const [c, q] = t.size ?? [800, 1200]; if (cloths < c || solids < q) { wears(t, d); continue; } cloths -= c; solids -= q; keep.add(t); if (!this.written.has(t)) { wants.push(t); wears(t, d); } }

@@ -132,6 +132,7 @@ export class Eyes {
   readonly group = new THREE.Group();
   private readonly balls: THREE.Mesh[] = [];
   private readonly each: Eye[] = [];
+  /** where one of them is, in the head */ get at(): THREE.Vector3 { return this.balls[0]!.position; }
   readonly triangles: number;
   /** the colour of the small light in them: set it with the light of the place, black in the dark */
   readonly glint = uniform(new THREE.Color(.5, .5, .5));

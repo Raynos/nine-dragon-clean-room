@@ -26,7 +26,20 @@ const SAME: Record<typeof MORPHS[number], Way> = {
 const JAW = .24, OPEN = .55;
 /** from this many pixels of picture between chin and crown on, the finer size is drawn; and the finest, where it was asked for */
 const NEAR = 105, CLOSE = 300, /** from here on the finest size is fetched, if it came without */ SOON = 170, /** below it eyes and teeth are less than a pixel and are left out: three draws of the eight that somebody far off costs */ DOT = 16;
-export interface WornOptions { /** load the size for a face that fills the picture as well */ close?: boolean; /** but only once he can move, quietly, or as soon as the lens comes near: while he plays, his head is some 40 pixels tall in a picture of 720 */ later?: boolean; /** the body keeps its own hat or helmet */ keep?: boolean }
+/** Whoever goes ahead of the lens shows it the back of his head, and three draws for his eyes and teeth went into it in every picture. Farther round than this (the cosine to where the face looks: 120 degrees)
+ *  nothing of them can be seen; and they go only after so many pictures in a row, so that a lens that comes round, or a cut, never finds a face without them */
+const ROUND = -.5, SURE = 12;
+export class Turned {
+  private pictures = 0; private readonly eye = new THREE.Vector3(); private readonly to = new THREE.Vector3(); private readonly ahead = new THREE.Vector3();
+  /** none of his lenses sees his face, nor has for a while */ get away(): boolean { return this.pictures > SURE; }
+  /** `skull`: the head as it stands in the world, `eye`: where an eye is in it. Asked for every lens that draws him: one that sees his face is enough */
+  sees(lens: THREE.Matrix4, skull: THREE.Matrix4, eye: THREE.Vector3): void {
+    const to = this.to.setFromMatrixPosition(lens).sub(this.eye.copy(eye).applyMatrix4(skull)), ahead = this.ahead.setFromMatrixColumn(skull, 2); if (to.dot(ahead) > ROUND * Math.sqrt(to.lengthSq() * ahead.lengthSq())) this.pictures = 0;
+  }
+  /** a picture more */ next(): void { this.pictures++; }
+  /** the picture jumps */ cut(): void { this.pictures = 0; }
+}
+export interface WornOptions { /** load the size for a face that fills the picture as well */ close?: boolean; /** but only once he can move, quietly, or as soon as the lens comes near: while he plays, his head is some 40 pixels tall in a picture of 720 */ later?: boolean; /** the body keeps its own hat or helmet */ keep?: boolean; /** he is the one who plays: the lens goes behind him, and stands in its place in every picture before he does. From behind, his eyes and teeth are not drawn */ plays?: boolean }
 
 const DARK = new THREE.Color(0, 0, 0);
 /** as the body does (hero/materials.ts): a flash of its own, and going dark and out of the picture grain by grain */
@@ -50,7 +63,7 @@ export class Worn {
   private readonly rest = { chest: new THREE.Matrix4(), neck: new THREE.Matrix4(), head: new THREE.Matrix4() };
   private readonly at = new THREE.Vector3();
   private tall = 0; private lens: THREE.PerspectiveCamera | null = null; private high = 0;
-  /** eyes and teeth, and whether they are left out just now */ private readonly fine: THREE.Mesh[] = []; private dot = false;
+  /** eyes and teeth, and whether they are left out just now */ private readonly fine: THREE.Mesh[] = []; private dot = false; private small = false; private turned: Turned | null = null;
   /** the body's (hero.ts), in the head's own measure */ private readonly ball = new THREE.Sphere();
   /** as large as the body's own head, which grows with the body */ private readonly size: number;
   /** every piece of it, and whether it throws a shadow */
@@ -116,10 +129,10 @@ export class Worn {
     const cloth = chains.length ? shoulders(body, place, size) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
     const as = { worn: true, over, back, chest, top: lookOf(name, head.file)?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined };
     const worn = new Worn(body, Person.of(name, head, close ? ['close', 'play', 'far'] : ['play', 'far'], as), place, !!o.keep, size, neckTone(head.file.skin, lookOf(name, head.file)?.sun ?? 0));
-    if (near && !close) { worn.fine_ = async () => { /* (all four, as the films ask for them: his body there shares these) */ const fine = await readHead(name, ['close', 'hair', 'play', 'far']); await Person.ahead(fine, ['close'], { worn: true }); return Person.of(name, fine, ['close'], as)[0]!; }; finer(RANK.walls, () => worn.brings(), async (p) => { await good(); worn.grows(p); }); } return worn;
+    if (o.plays) worn.turned = new Turned(); if (near && !close) { worn.fine_ = async () => { /* (all four, as the films ask for them: his body there shares these) */ const fine = await readHead(name, ['close', 'hair', 'play', 'far']); await Person.ahead(fine, ['close'], { worn: true }); return Person.of(name, fine, ['close'], as)[0]!; }; finer(RANK.walls, () => worn.brings(), async (p) => { await good(); worn.grows(p); }); } return worn;
   }
   /** the picture jumps to another place or time: the hair hangs still at once */
-  cut(): void { if (this.late && !this.raw.has(this.late)) this.late = null; this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
+  cut(): void { this.turned?.cut(); if (this.late && !this.raw.has(this.late)) this.late = null; this.follow(0); for (const p of this.people) { this.set(p); p.settle(); } }
 
   /** Ren Tao's hat: whole, as it is until Zhen cuts it (mission 1, C3), or with the piece gone; in every size, and at once */
   hat(whole: boolean): void { this.uncut = whole; for (const p of this.people) p.whole(whole); }
@@ -145,7 +158,7 @@ export class Worn {
   /** how large it stands in the picture; a shadow's camera does not count */
   private seen(renderer: THREE.WebGPURenderer, camera: THREE.Camera): void {
     const c = camera as THREE.PerspectiveCamera; if (!c.isPerspectiveCamera) return;
-    this.lens = c; this.high = renderer.domElement.height; this.measure();
+    this.lens = c; this.high = renderer.domElement.height; this.measure(); this.sees(c);
   }
   /** (measured again before each picture: after a cut to a close-up he must not stand there for one picture as he looks from far off) */
   private measure(): void {
@@ -153,6 +166,8 @@ export class Worn {
     const away = this.at.setFromMatrixPosition(this.people[0].group.matrixWorld).distanceTo(_v.setFromMatrixPosition(c.matrixWorld));
     this.tall = .22 / (2 * away * Math.tan(c.fov * Math.PI / 360) / c.zoom) * this.high;
   }
+
+  private sees(lens: THREE.Camera): void { if (!this.turned) return; const { skull, eyes } = this.now_; this.turned.sees(lens.matrixWorld, skull.matrixWorld, eyes.at); }
 
   /** the bone's turn away from its rest, in the body's own space */
   private bone(name: 'chest' | 'neck' | 'head', to: THREE.Matrix4): THREE.Matrix4 {
@@ -163,7 +178,7 @@ export class Worn {
 
   /** once a frame, after the body has moved */
   follow(dt: number): void {
-    this.measure(); if (this.fine_ && !this.asked && !this.old && this.tall > SOON) { this.asked = true; this.brings().then((p) => { this.grows(p); }, (e: unknown) => { console.warn('the finest size of a head does not come:', e); }); }
+    this.measure(); this.turned?.next(); if (this.lens) this.sees(this.lens); if (this.fine_ && !this.asked && !this.old && this.tall > SOON) { this.asked = true; this.brings().then((p) => { this.grows(p); }, (e: unknown) => { console.warn('the finest size of a head does not come:', e); }); }
     const at = this.people.indexOf(this.now_), n = this.people.length, big = (i: number): number => (i === n - 1 ? 0 : i === n - 2 ? NEAR : CLOSE) * (i === at ? .9 : 1);
     for (const [q, left] of this.raw) { let missing = false; q.group.traverseVisible((o) => { missing ||= left.has(o); }); if (q.group.visible && !missing) { this.raw.delete(q); q.group.traverse((o) => { if (o.userData.gone === UNSEEN) o.userData.gone = this.body.gone; if ((o as THREE.SkinnedMesh).isSkinnedMesh) inSight(o as THREE.Mesh, this.ball); else if ((o as THREE.Mesh).isMesh) o.frustumCulled = true; }); } }
     this.ball.center.copy(this.body.ball.center).sub(this.people[0]!.group.position).divideScalar(this.size); this.ball.radius = this.body.ball.radius / this.size;
@@ -181,7 +196,7 @@ export class Worn {
     this.now.jawOpen = Math.min(1, (this.now.jawOpen ?? 0) + Math.max(0, face.jaw) / JAW * OPEN);
     // (its lids already rest where the painting has them; only what goes past that closes them)
     this.now.eyeBlinkLeft = this.now.eyeBlinkRight = Math.max(0, Math.min(1, (face.lid - .16) / .64));
-    const dot = !this.raw.size && this.tall < (this.dot ? DOT * 1.15 : DOT); if (dot !== this.dot) { this.dot = dot; for (const m of this.fine) m.visible = !dot; }
+    const dot = !this.raw.size && (!!this.turned?.away || this.tall < (this.small ? DOT * 1.15 : DOT)); this.small = this.tall < (this.small ? DOT * 1.15 : DOT); if (dot !== this.dot) { this.dot = dot; for (const m of this.fine) m.visible = !dot; }
     p.set(this.now); p.eyes.look(p.up - face.eyePitch, face.eyeYaw);
   }
   /** chest, neck and head stand as the body's do */

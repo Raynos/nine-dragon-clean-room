@@ -161,8 +161,11 @@ function longWay(at: Float32Array, ids: number[], m: number[]): number[] {
 export class HandOver {
   readonly eye: N = common(new THREE.Vector3()); /** how much nearer the lens brings things than 60 degrees do */ readonly lens: N = common(1); /** 0: nothing gets thin, to see what that does */ readonly on: N = common(1);
   look(eye: { x: number; y: number; z: number }, fov = 60): void { this.eye.value.set(eye.x, eye.y, eye.z); this.lens.value = Math.tan(Math.PI / 6) / Math.tan(fov * Math.PI / 360); }
-  /** how far off a box is, as the lens sees it */
-  near(low: readonly number[], high: readonly number[]): number { const e = this.eye.value as THREE.Vector3; return this.on.value ? Math.hypot(...[e.x, e.y, e.z].map((v, k) => Math.max(low[k]! - v, 0, v - high[k]!))) / this.lens.value : 0; }
+  /** how far off a box is, as the lens sees it. `ahead`: so many metres nearer than it is, for whoever asks only once in a while */
+  near(low: readonly number[], high: readonly number[], ahead = 0): number {
+    if (!this.on.value) return 0; const e = this.eye.value as THREE.Vector3, x = Math.max(low[0]! - e.x, 0, e.x - high[0]!), y = Math.max(low[1]! - e.y, 0, e.y - high[1]!), z = Math.max(low[2]! - e.z, 0, e.z - high[2]!);
+    return Math.max(0, Math.sqrt(x * x + y * y + z * z) - ahead) / this.lens.value;
+  }
 }
 /** Lets a material's pieces get thin with the distance. After whatever else moves its corners */
 export function thinning<M extends THREE.MeshStandardNodeMaterial>(mat: M, over: HandOver, many?: Many): M {
