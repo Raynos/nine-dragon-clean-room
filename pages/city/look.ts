@@ -9,6 +9,7 @@ import * as THREE from 'three/webgpu';
 import { abs, attribute, cameraPosition, color, float, floor, fract, fwidth, hash, luminance, max, mix, normalWorldGeometry, positionWorld, select, smoothstep, step, texture, varying, vec2, vec3 } from 'three/tsl';
 import { commonList } from '../../src/look/common';
 import { bakeNoise } from '../../src/look/noise';
+import { INDOORS } from '../../src/page/pieces';
 import { concrete, facade, oldPaving, roofTop, slabs, streetSlabs, tinRoof, officePane, officeRoom } from './facade';
 import { bayOf, digitAt, lampOf, shopFront } from './fronts';
 import { ROWS, letters } from './letters';
@@ -32,15 +33,16 @@ export interface Dot {
   /** a number of its box's own, 0 to 255 */ own: F; /** 0 none to 1 all: broad stains, paint that has come off, what runs down a wall */ stain: F; patch: F; runs: F;
   /** 1 at 6 m, 0 at 45; and 1 at 4 m, 0 at 18 */ close: F; by: F;
   /** 0 to 1: how much of it is the land's bare rock, not earth, paving, nor a home dug into it */ rock: F;
+  /** 1 on the floor of a room behind an open front (its `as` is that of its surface, as out of doors), 0 everywhere else */ indoors: F;
 }
 /** `normal`: as a material's normalNode has it, in the eye's space. What is left out stays as it was */
-export type NearLook = (dot: Dot) => { colour: THREE.Node; normal?: THREE.Node; rough?: THREE.Node; metal?: THREE.Node };
+export type NearLook = (dot: Dot) => { colour: THREE.Node; normal?: THREE.Node; rough?: THREE.Node; metal?: THREE.Node; /** light it throws back, added to what shines */ shine?: THREE.Node };
 /** `lit`: how strongly all that shines does so, 0 to 1 */
 export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node, near?: NearLook): THREE.MeshStandardNodeMaterial {
   // (a hair further back than it is: whatever a district lays on the city's own floor, at the same height, lies on top. They fought for every pixel)
   const m = new THREE.MeshStandardNodeMaterial({ roughness: 0.88, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 }), n = abs(normalWorldGeometry), p = positionWorld, t = attribute<'vec4'>('tone', 'vec4').mul(255);
   // (the highest bit of the kind's byte is no part of the kind: it says that a corner lies at the high end of its face, src/page/cells.ts. Both are read at the corners: between two of them lies a mix)
-  const byte = floor(t.x.add(0.5)) as unknown as F, end = step(127.5, byte) as unknown as F, as = floor((varying(byte.sub(end.mul(128))) as unknown as F).add(0.5)) as unknown as F, high = varying(end) as unknown as F; let dye = vec3(0.5) as unknown as V;
+  const byte = floor(t.x.add(0.5)) as unknown as F, end = step(127.5, byte) as unknown as F, told = floor((varying(byte.sub(end.mul(128))) as unknown as F).add(0.5)) as unknown as F, /* (48 to 63: 16 to 31, in a room. src/page/pieces.ts, INDOORS) */ indoors = step(47.5, told).mul(step(told, 63.5)) as unknown as F, as = told.sub(indoors.mul(INDOORS)) as unknown as F, high = varying(end) as unknown as F; let dye = vec3(0.5) as unknown as V;
   const flat = n.y.greaterThan(0.6), along = select(n.x.greaterThan(n.z), p.z, p.x) as unknown as F, is = (surface: number) => as.equal(16 + surface);
   // what the rain and the years left: broad stains, smaller ones, and what runs down a wall (0 none, 1 all)
   const noise = bakeNoise(), on = select(flat, p.xz, vec2(along, p.y)), askew = vec2(on.x.mul(0.81).sub(on.y.mul(0.59)), on.x.mul(0.59).add(on.y.mul(0.81))), big = texture(noise, askew.mul(0.021)), mid = texture(noise, askew.mul(0.13).add(vec2(0.31, 0.17)));
@@ -109,7 +111,7 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
   const hewn = face.mul(lip.mul(0.5).sub(under.mul(0.4)).sub(crack.mul(0.45)).mul(close).add(1)).mul(mix(float(1), fine.a.mul(0.6).add(0.7), by)) as unknown as V, built = mix(hewn, vec3(0.2, 0.185, 0.16).mul(grit.a.mul(0.4).add(0.75)), masonry) as unknown as V;
   c = select(as.equal(4), mix(mix(built, mix(vec3(0.03, 0.03, 0.035), vec3(0.12, 0.085, 0.05), bars), mouth).mul(pores), mix(bare, (paved.xyz as unknown as V).mul(pores), level), moss), c) as unknown as V;
   if (!near) { m.colorNode = c; return m; }
-  const made = near({ as, base: c, paint: dye, at: on as unknown as Dot['at'], flat: flat as unknown as Dot['flat'], across: t.z as unknown as F, high, own: floor(t.w.add(0.5)) as unknown as F, stain, patch, runs, close, by, rock: select(as.equal(4), moss.oneMinus().mul(max(mouth, masonry).oneMinus()), float(0)) as unknown as F });
-  m.colorNode = made.colour as typeof m.colorNode; if (made.normal) m.normalNode = made.normal as typeof m.normalNode; if (made.rough) m.roughnessNode = made.rough as typeof m.roughnessNode; if (made.metal) m.metalnessNode = made.metal as typeof m.metalnessNode;
+  const made = near({ as, base: c, paint: dye, at: on as unknown as Dot['at'], flat: flat as unknown as Dot['flat'], across: t.z as unknown as F, high, own: floor(t.w.add(0.5)) as unknown as F, stain, patch, runs, close, by, rock: select(as.equal(4), moss.oneMinus().mul(max(mouth, masonry).oneMinus()), float(0)) as unknown as F, indoors });
+  m.colorNode = made.colour as typeof m.colorNode; if (made.normal) m.normalNode = made.normal as typeof m.normalNode; if (made.rough) m.roughnessNode = made.rough as typeof m.roughnessNode; if (made.metal) m.metalnessNode = made.metal as typeof m.metalnessNode; if (made.shine) m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(made.shine as unknown as V) as unknown as V;
   return m;
 }

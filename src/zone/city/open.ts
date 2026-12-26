@@ -79,7 +79,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   dress.air.light.plain = day;
   const anew = async (mission: string): Promise<void> => { if (done(mission)) return; over.add(mission); settle(done); for (const c of CARDS) if (laters(c).some((l) => l.mission === mission)) { if (c.gone?.length) ground.clears(`${c.id} after ${mission}`, c.gone); await rest(); await dress.remakes(c); } };
   // (in the districts' own material and light: private to dress.ts, and nobody else asks for them)
-  /* (who draws some of its parts in place of the plain boxes: painted.ts) */ await ground.paints(file, built.geo.solids, { scene, renderer, camera, phone: host.told.phone, wear: screen.wear, skin: dress['skin'], plain: ground.drawing.material, lit: (m) => dress['lit'](m) }); took('painted');
+  /* (who draws some of its parts in place of the plain boxes: painted.ts) */ await ground.paints(file, built.geo.solids, { scene, renderer, camera, phone: host.told.phone, wear: screen.wear, skin: dress['skin'], plain: ground.drawing.material, palette: file.palette, lit: (m) => dress['lit'](m) }); took('painted');
   const onRoofs = new RoofNear(dress['skin'], roofs, { phone: host.told.phone }); scene.add(onRoofs.group);
   const bodies = new StairBodies(scene, dress['skin'], climbs, host.told.phone); dress.beside = hung.map((l) => ({ ...l, circuit: 0 }));
   const shower = new Shower(scene, dress.air, day.dark, host.told.phone); void coversOf(now.city).then((b) => { if (b) dress.air.light.covers(b); });

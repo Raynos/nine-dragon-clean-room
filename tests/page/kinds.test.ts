@@ -6,6 +6,10 @@ import { cellOf } from '../../src/core/space';
 import { joinMesh } from '../../src/page/cells';
 import { drawnOf, type DrawnFile } from '../../src/page/drawn';
 import { kindAt, sortCity, sortDrawn } from '../../src/page/kinds';
+import type { Packed } from '../../src/page/city-file';
+import { INDOORS } from '../../src/page/pieces';
+import type { Card } from '../../src/zone/city/district';
+import { undress } from '../../src/zone/city/undress';
 import { both, paints, Painted, type Part, type Signed, type Site } from '../../src/zone/city/painted';
 
 const file = (rows: number[][], bars: number[][] = []): DrawnFile => ({ city: 'a', counts: { rows: rows.length, bars: bars.length }, rows, bars, tints: true });
@@ -17,6 +21,15 @@ describe('the kinds', () => {
   it('knows a thing by its size and by what stands beside it, and which rows are one thing', () => {
     const s = sortDrawn(file(ROWS, BARS)); expect(Array.from(s.kind, (_, i) => kindAt(s, i))).toEqual([...Array(5).fill('street stall'), 'awning', 'awning', 'step', 'step', 'air box', 'arm', ...Array(5).fill('bicycle')]);
     expect([...s.head]).toEqual([0, 0, 0, 0, 0, 5, 5, 7, 8, 9, 10, 11, 11, 11, 11, 11]);
+  });
+  it('tells a lift car from the other things that shine', () => {
+    const s = sortDrawn(file([[0, 60, 0, 1.9, 3, 1.9, 0, 0, 13, 1], [9, 60, 0, .5, .75, .5, 0, 0, 13, 1], [18, 60, 0, 2, .06, .2, 0, 0, 13, 1], [27, 60, 0, 1.9, 2, .2, 0, 0, 13, 1]])); expect(Array.from(s.kind, (_, i) => kindAt(s, i))).toEqual(['lift car', 'lantern', 'light strip', 'lit panel']);
+  });
+  it('marks the floors of rooms, of concrete or paving, for who wets the street, and nothing else', () => {
+    const rows = [[0, 60, 0, 4, .12, 2.2, 0, 1, 2, 1], [9, 60, 0, 2.2, .12, 3, 0, 1, 0, 1], [18, 60, 0, 4, .12, 2.2, 0, 1, 11, 1], [27, 60, 0, 4, .12, 3, 0, 1, 2, 1], [36, 60, 0, 4, .3, 2.2, 0, 1, 2, 1]], drawn = { ...file(rows), tints: true as const }, { solids } = drawnOf(drawn), s = sortDrawn(drawn);
+    expect(solids.map((b) => b.paint!.as)).toEqual([18 + INDOORS, 16 + INDOORS, 27, 18, 18]); expect(solids.map((b) => kindAt(s, b.nth!) === 'room floor')).toEqual([true, true, false, false, false]);
+    // (the byte still has room for the end of its face, and whoever draws such a floor is told its real surface)
+    const { nrm } = joinMesh(solids.slice(0, 1), undefined, [0, 0, 0]); expect(new Set([...nrm].filter((_, i) => i % 4 === 3).map((k) => k & 127))).toEqual(new Set([18 + INDOORS]));
   });
   it('is found again from the solid, painted or measured', () => {
     const { solids } = drawnOf(file(ROWS, BARS)), wall: Solid = { x: 0, y: 50, z: 0, hx: 5, hy: 6, hz: 5, tone: 'wall', piece: 0, nth: 16, paint: { as: 64, tint: 0 } }, s = sortCity(file(ROWS, BARS), [wall, ...solids]);
@@ -31,6 +44,11 @@ describe('who draws them', () => {
     expect(solids.some((b) => p.takes(b))).toBe(false); await p.opens(site); expect(solids.filter((b) => p.takes(b)).length).toBe(7); expect(solids.some((b) => p.takes(b, true))).toBe(false); expect(again.length).toBe(1);
     const all = [...got.values()].flat(), roof = all.find((q) => q.kind === 'awning')!; expect(all.length).toBe(2); expect(roof).toMatchObject({ no: 5, l: 3, w: 1.2, tint: 0x333333, surface: 14 }); expect(roof.yaw).toBeCloseTo(Math.PI / 2); expect(roof.rot).toBeUndefined(); expect(roof.boxes.length).toBe(2);
     const id = cellOf(9, 62, 0); p.near(id, true); expect(near).toEqual([[id, true]]); gone.add(roof.boxes[0]!); p.again(id); expect(got.get(id)!.some((q) => q.kind === 'awning')).toBe(false);
+  });
+  it('keeps the number of everything else when one more district hides a part', async () => {
+    const parts = async (hides: Card[]): Promise<Part[]> => { const drawn = file(ROWS, BARS), all: Part[] = []; undress({ city: { pieces: [], land: {}, counts: { pieces: 0 } }, drawn } as unknown as Packed, hides); const { solids } = drawnOf(drawn), p = new Painted({ drawn, palette: [1, 2, 3, 4] }, solids, { there: () => () => true, again() { /* */ } }, [paints({ kinds: ['street stall', 'awning', 'air box', 'bicycle'], opens: () => ({ stands: (_, l) => { all.push(...l); }, near() { /* */ } }) })]); await p.opens(site); return all; };
+    const hides = (x: number, z: number): Card => ({ unpainted: [{ min: { x: x - 1, y: 55, z: z - 1 }, max: { x: x + 1, y: 65, z: z + 1 } }] }) as unknown as Card, no = (l: Part[]): string[] => l.map((p) => `${p.kind} ${p.no}`).sort();
+    const all = no(await parts([])); expect(all).toEqual(['air box 9', 'awning 5', 'bicycle 11', 'street stall 0']); expect(no(await parts([hides(0, 0)]))).toEqual(all.filter((k) => !k.startsWith('street stall'))); expect(no(await parts([hides(0, 0), hides(9, 0)]))).toEqual(['air box 9', 'bicycle 11']);
   });
   it('goes back to the plain boxes when a painter breaks, and names a kind that two have signed for', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined), bad = paints({ kinds: ['awning'], opens: () => ({ stands() { /* */ }, near() { /* */ }, draw() { throw new Error('no'); } }) }), { p, solids, again } = setup([bad]);

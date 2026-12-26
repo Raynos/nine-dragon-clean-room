@@ -7,6 +7,7 @@
 // Nothing is drawn or built here, and no solid is changed by it.
 import type { Solid } from '../core/place';
 import type { DrawnFile } from './drawn';
+import { isRoomFloor } from './pieces';
 
 /** every kind, and which lane draws it. `null`: nobody has asked for it, it stays as it is */
 export const OWNERS = {
@@ -82,7 +83,7 @@ function single(rows: readonly Row[], i: number): Kind {
   }
   // (concrete, 0, and paving, 2)
   if (s === 0 && among(h, .45, .95) && among(short, .35, .62) && among(long, .48, 1)) return 'air box';
-  if (among(h, 2.6, 3) && short <= .13) return 'room wall'; if (near(h, .06, .012) && near(short, 2.2, .4)) return 'room lid'; if (near(h, .12, .012) && near(short, 2.2, .05)) return 'room floor';
+  if (among(h, 2.6, 3) && short <= .13) return 'room wall'; if (near(h, .06, .012) && near(short, 2.2, .4)) return 'room lid'; if (isRoomFloor(s, [l, h, w])) return 'room floor';
   if (short <= .14 && among(h, .45, 1.9) && long <= .8) return 'stair side'; if (h <= .13 && short <= .14) return 'rail';
   if ((among(h, 1.1, 1.8) && among(short, .5, 1.45) && long <= 1.8 && near(l, w, .75)) || (near(h, 2) && near(l, .5) && near(w, 2))) return 'duct';
   if (h <= .3 && s === 0 && among(w, .8, 1.5) && among(l, 1.4, 5)) return 'balcony'; if (h <= .75 && short >= .75) return 'floor'; if (h <= 1.5 && short >= .75) return long > 1.6 ? 'parapet' : 'crate';

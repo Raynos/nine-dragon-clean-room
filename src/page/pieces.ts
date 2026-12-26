@@ -35,6 +35,11 @@ export const paintOf = (surface: number, tint: number, foot?: number): Paint => 
 /** Bare concrete higher than a storey and a half and wider than two rooms is somebody's back wall: 80, with small barred windows (pages/city/look.ts). High round walls are stacked from panels of 5 to 9 m: with
  *  only those over 9 m, half of such a tower was one blank blotched sheet. A narrower panel is one too if it is thin: a pier is not. `size`: m, along, up, across */
 export const backOf = (paint: Paint, [l, h, w]: readonly number[]): Paint => { const wide = Math.max(l!, w!); return paint.as === 16 && h! > 5 && (wide > 7 || (wide > 5 && Math.min(l!, w!) < 1.5)) ? { ...paint, as: 80, pitch: 2.9 } : paint; };
+/** The floor of a room behind an open front: a plate 12 cm thick and 2.2 m deep, of concrete or paving. `size`: m, along, up, across */
+export const isRoomFloor = (surface: number, [l, h, w]: readonly number[]): boolean => (surface === 0 || surface === 2) && Math.abs(h! - .12) <= .012 && Math.abs(Math.min(l!, w!) - 2.2) <= .05;
+/** Its paint has 32 more, 48 to 63: it looks like the same surface out of doors, and whoever lays rain on the ground can leave it dry (pages/city/look.ts, `Dot.indoors`) */
+export const INDOORS = 32;
+export const indoorsOf = (paint: Paint, surface: number, size: readonly number[]): Paint => (isRoomFloor(surface, size) ? { ...paint, as: paint.as + INDOORS } : paint);
 const floorOf = (p: CityPiece): Floor => surfaceFloor(p.look?.surface) ?? (p.mat === 'steel' || p.mat === 'lattice' ? 'metal' : p.mat === 'timber' ? 'wood' : 'stone');
 
 /** A slice of an arch, upright at its sides: from x0 to x1 along, its underside at b0 and b1, its top flat. All about the piece's own middle */

@@ -2,13 +2,14 @@
 // piece, but he sees it and bumps into it: without it he walks through roofs and off edges that are closed. One row a part, in a
 // file beside the city's own (tools/join/drawn.py says what is left out and why).
 import type { Solid } from '../core/place';
-import { backOf, paintOf, solidsOf, startsOf, surfaceFloor, type CityBuilt, type CityFile } from './pieces';
+import { backOf, indoorsOf, paintOf, solidsOf, startsOf, surfaceFloor, type CityBuilt, type CityFile } from './pieces';
 
 export interface DrawnFile {
   /** the city it was painted on: the same as in the city's own file */ city: string;
   counts: { rows: number; bars: number };
   /** x, y, z of its middle, length, height, width, yaw (degrees), owner, surface, solid: 0 only seen, 1 a box, 2 an arch, then half its opening's width, its straight height and its rise */ rows: number[][];
   /** the owner's number is the colour's instead: a file made for a page to show in colour (tools/city-page.mjs) */ tints?: true;
+  /** Each part's number before a district hid anything (src/zone/city/undress.ts), rows first, then bars, and how many there were: whoever throws dice by a number gets the same ones, whatever else is hidden */ was?: { no: Int32Array; all: number };
   /** (each solid made of a row has the row's number, `nth`; of a bar, the bar's and as many as there are rows) round and leaning ones: from x, y, z to x, y, z, thickness, owner, surface */ bars: number[][];
 }
 
@@ -43,7 +44,7 @@ export function drawnOf(file: DrawnFile, bars = true): { solids: Solid[]; bad: n
   const solids: Solid[] = [...stallPosts(file)]; let bad = 0, nth = -1;
   for (const [x, y, z, l, h, w, yaw, tint, surface, solid, half, straight, rise] of file.rows) {
     nth++; if (![x, y, z, l, h, w, yaw].every(Number.isFinite) || Math.min(l, h, w) <= 0 || !inside(x, y, z) || (solid === 2 && !(half > 0 && straight >= 0 && rise >= 0))) { bad++; continue; }
-    if (!solid) continue; const a = (yaw * RAD) / 2, like = surfaceFloor(surface), floor = { ...(like && like !== 'stone' ? { floor: like } : {}), ...(file.tints ? { paint: solid === 2 ? paintOf(surface, tint) : backOf(paintOf(surface, tint), [l, h, w]) } : {}) };
+    if (!solid) continue; const a = (yaw * RAD) / 2, like = surfaceFloor(surface), floor = { ...(like && like !== 'stone' ? { floor: like } : {}), ...(file.tints ? { paint: solid === 2 ? paintOf(surface, tint) : indoorsOf(backOf(paintOf(surface, tint), [l, h, w]), surface, [l, h, w]) } : {}) };
     if (solid === 2) for (const { of: _, piece: __, ...s } of solidsOf({ id: '', kind: '', g: '', dist: 0, shape: 'arch', c: [x, y, z], size: [l, h, w], yaw, arch: [half, straight, rise] }, 0)) solids.push({ ...s, ...floor, near: true, nth });
     else solids.push({ x, y, z, hx: l / 2, hy: h / 2, hz: w / 2, tone: h < 0.6 && Math.min(l, w) > 0.6 ? 'floor' : 'wall', near: true, nth, ...floor, ...(Math.abs(Math.sin(a)) > 1e-6 ? { rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } } : {}) });
   }

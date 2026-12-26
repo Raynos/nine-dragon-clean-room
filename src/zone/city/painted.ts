@@ -19,16 +19,17 @@ import type { Solid } from '../../core/place';
 import { cellOf, type CellId } from '../../core/space';
 import type { DrawnFile } from '../../page/drawn';
 import { kindAt, KINDS, numberOf, sortCity, type Kind } from '../../page/kinds';
+import { INDOORS } from '../../page/pieces';
 
 /** One thing. Its place, size and turn are those of its largest box: the counter of a stall, the top of a table. A bar lies along its own x */
 export interface Part {
-  /** the same on every visit: for the dice */ no: number; kind: Kind; cell: CellId; x: number; y: number; z: number; /** m, along its own x, y and z */ l: number; h: number; w: number;
+  /** the same on every visit, and whatever else the districts hide: for the dice. (Of a measured piece only as long as no piece before it goes) */ no: number; kind: Kind; cell: CellId; x: number; y: number; z: number; /** m, along its own x, y and z */ l: number; h: number; w: number;
   /** how it is turned: about the upright (radians), and all of it if it leans */ yaw: number; rot?: Quat; /** its paint, 0xrrggbb as the city's file has it */ tint: number; /** what it is made of: 0 concrete, 3 tin, 14 cloth … (pages/city/look.ts) */ surface: number;
   /** all its boxes, the largest first, and the paint of each */ boxes: readonly Solid[]; dyes: readonly number[];
 }
 export interface Site {
   scene: THREE.Scene; renderer: THREE.WebGPURenderer; camera: THREE.PerspectiveCamera; phone: boolean; /** the scans, the dirt and the rooms, on the chip already */ wear: Wear;
-  /** the districts' own material of scans, in their lamps and their sun; and the same light for a material of one's own. Without it a material has the plain city's light, if it is in the scene when `opens` ends */ skin: THREE.Material; /** what the plain city itself is drawn with (attributes as src/page/draw.ts toGeometry makes them): for a wall that is to look as today, between one's own forms and the edge of the cell */ plain: THREE.Material; lit<M extends THREE.Material>(m: M): M;
+  /** the districts' own material of scans, in their lamps and their sun; and the same light for a material of one's own. Without it a material has the plain city's light, if it is in the scene when `opens` ends */ skin: THREE.Material; /** what the plain city itself is drawn with (attributes as src/page/draw.ts toGeometry makes them): for a wall that is to look as today, between one's own forms and the edge of the cell */ plain: THREE.Material; /** the city's paints, 0xrrggbb: a box has their number (`Paint.tint`) */ palette?: readonly number[]; lit<M extends THREE.Material>(m: M): M;
 }
 export interface Painter { stands(id: CellId, parts: readonly Part[]): void; near(id: CellId, yes: boolean): void; draw?(eye: THREE.Vector3, dt: number): void; end?(): void }
 export interface Signed { kinds: readonly Kind[]; /** it draws measured pieces from afar too: they go out of the far picture */ far?: true; /** it only lays something over them: the plain boxes stay, and others may lay something over them as well */ over?: true; opens(site: Site): Painter | Promise<Painter> }
@@ -44,9 +45,9 @@ export async function signed(): Promise<Signed[]> {
 
 const partOf = (kind: Kind, no: number, boxes: Solid[], palette: readonly number[]): Part => {
   const b = boxes.sort((p, q) => q.hx * q.hy * q.hz - p.hx * p.hy * p.hz)[0]!, q = b.rot, as = b.paint?.as ?? 16, dye = (s: Solid): number => palette[s.paint?.tint ?? 0] ?? 0x999999;
-  return { no, kind, cell: cellOf(b.x, b.y, b.z), x: b.x, y: b.y, z: b.z, l: b.hx * 2, h: b.hy * 2, w: b.hz * 2, yaw: q ? Math.atan2(2 * (q.x * q.z + q.w * q.y), 1 - 2 * (q.x * q.x + q.y * q.y)) : 0, ...(q && Math.abs(q.x) + Math.abs(q.z) > 1e-6 ? { rot: q } : {}), tint: dye(b), surface: as >= 64 ? 1 : Math.max(0, as - 16), boxes, dyes: boxes.map(dye) };
+  return { no, kind, cell: cellOf(b.x, b.y, b.z), x: b.x, y: b.y, z: b.z, l: b.hx * 2, h: b.hy * 2, w: b.hz * 2, yaw: q ? Math.atan2(2 * (q.x * q.z + q.w * q.y), 1 - 2 * (q.x * q.x + q.y * q.y)) : 0, ...(q && Math.abs(q.x) + Math.abs(q.z) > 1e-6 ? { rot: q } : {}), tint: dye(b), surface: as >= 64 ? 1 : Math.max(0, as - 16) % INDOORS, boxes, dyes: boxes.map(dye) };
 };
-type City = { drawn: Pick<DrawnFile, 'rows' | 'bars'>; palette?: readonly number[] };
+type City = { drawn: Pick<DrawnFile, 'rows' | 'bars' | 'was'>; palette?: readonly number[] };
 /** what the ground (stream.ts) lends: is this part there now, and make these cells anew */
 interface Ground { there(id: CellId): (b: Solid) => boolean; again(cells: Iterable<CellId>, far: boolean): void }
 
@@ -54,9 +55,9 @@ export class Painted {
   /** by the number of a kind: 0 plain, 1 painted near by, 2 painted from afar as well */ private readonly how = new Uint8Array(KINDS.length); private readonly by: { is: Painter; of: Signed; cells: Map<CellId, Part[]> }[] = []; private readonly in = new Set<CellId>(); private ended = false;
   private readonly kind: Uint8Array;
   constructor(city: City, solids: readonly Solid[], private readonly ground: Ground, private readonly all: readonly Signed[]) {
-    const sorted = sortCity(city.drawn, solids), wanted = new Set(all.flatMap((s) => s.kinds)), groups = new Map<number, Solid[]>(); this.kind = sorted.kind;
+    const sorted = sortCity(city.drawn, solids), wanted = new Set(all.flatMap((s) => s.kinds)), groups = new Map<number, Solid[]>(), { rows, bars, was } = city.drawn, now = rows.length + bars.length, steady = (i: number): number => (!was ? i : i < now ? was.no[i]! : was.all + i - now); this.kind = sorted.kind;
     for (const s of solids) if (s.nth !== undefined && wanted.has(kindAt(sorted, s.nth))) { const h = sorted.head[s.nth]!, g = groups.get(h); if (g) g.push(s); else groups.set(h, [s]); }
-    for (const [no, boxes] of groups) { const p = partOf(kindAt(sorted, no), no, boxes, city.palette ?? []), l = this.parts.get(p.kind); if (l) l.push(p); else this.parts.set(p.kind, [p]); }
+    for (const [no, boxes] of groups) { const p = partOf(kindAt(sorted, no), steady(no), boxes, city.palette ?? []), l = this.parts.get(p.kind); if (l) l.push(p); else this.parts.set(p.kind, [p]); }
   }
   private readonly parts = new Map<Kind, Part[]>();
   /** is this box drawn by a painter, so that the plain city leaves it out? `far`: in the far picture */
