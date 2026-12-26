@@ -28,3 +28,13 @@ it('from a ledge, with somebody after him, he climbs up twice and then lets go; 
   let last: Ledge | null = null; const ups: boolean[] = []; for (let k = 0; k < 6; k++) { last = offLedge(last, corner, k * 1000); ups.push(last.up); } expect(ups).toEqual([true, true, false, true, true, false]);
   expect(offLedge(last, far, 6000)).toMatchObject({ n: 0, up: true }); expect(offLedge(last, corner, 60_000)).toMatchObject({ n: 0, up: true });
 });
+
+it('says so when the arrow changes its mind twice within a minute, once, and not for two changes far apart', async () => {
+  const { minds } = (await import('../../tools/chain/rounds.mjs' as string)) as { minds(within?: number): (by: string, now: number) => string[] | null }, one = minds();
+  expect([one('Drowned Market', 0), one('Drowned Market', 20_000), one('Riverside', 30_000), one('', 85_000)]).toEqual([null, null, null, ['Drowned Market', 'Riverside', '']]); expect(one('', 86_000)).toBeNull();
+  const slow = minds(); expect([slow('a', 0), slow('b', 1000), slow('c', 70_000), slow('c', 71_000)]).toEqual([null, null, null, null]);
+});
+it('and when its point lies in the pocket beside Drowned Market, on the way there and on no other', async () => {
+  const { inPocket } = (await import('../../tools/chain/rounds.mjs' as string)) as { inPocket(goal: string, p: At): boolean };
+  expect(inPocket('Drowned Market', { x: 81, y: 64, z: 111.5 })).toBe(true); expect(inPocket('Drowned Market', { x: 100, y: 64, z: 89.5 })).toBe(false); expect(inPocket('The Foundry', { x: 81, y: 64, z: 111.5 })).toBe(false);
+});

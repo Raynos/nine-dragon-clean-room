@@ -19,7 +19,7 @@ afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 it('tells of a fall while he is still falling: where from, the keys, the arrow and its way, and the wall', () => {
   keys.keydown!({ code: 'KeyW' }); runs(12, () => { hero.pos.z -= 5 / 60; }); expect(said).toEqual([]); hero.grounded = false; runs(2, () => { hero.pos.y -= 8 / 60; });
-  expect(said).toHaveLength(1); expect(said[0]).toContain(`${SAYS}: a fall`); for (const s of ['5.0 m/s', 'W, stick 0 1', 'arrow 3 100 -9 for 90 100 -9 by Riverside, 405 m', 'wall 0.40 m at 0']) expect(said[0]).toContain(s);
+  expect(said).toHaveLength(1); expect(said[0]).toContain(`${SAYS}: a fall`); for (const s of ['move 5.0 m/s', 'move IN THE AIR 5.0 m/s', 'W, stick 0 1', 'arrow 3 100 -9 for 90 100 -9 by Riverside, 405 m', 'wall 0.40 m at 0']) expect(said[0]).toContain(s);
   expect(said[0]!.split(' | ').length).toBeLessThanOrEqual(42);
 });
 it('of a hang once, and not while somebody talks', () => {
@@ -33,3 +33,9 @@ it('of a fight without an end, and who is in it', () => {
   fight.fighting = true; fight.foes = [thief]; runs(89); expect(said).toEqual([]); runs(60); expect(said).toHaveLength(1); expect(said[0]).toContain('a fight of 90 s'); expect(said[0]).toContain('after him Runner fight 1.4 m, 0 up');
 });
 it('and says nothing of a glide', () => { hero.grounded = false; hero.st = 'glide'; runs(4, () => { hero.pos.y -= 6 / 60; hero.pos.x += 0.1; }); expect(said).toEqual([]); });
+it('keeps his last looks for whoever asks sooner, and tells which turn of the lens nobody asked for', () => {
+  const w = window as unknown as { hisLooks: (n: number) => string; one: { game: { cam: { yaw: number; pitch?: number; arm?: number; turn?: (dx: number, dy: number) => void } } } };
+  const cam = (w.one.game.cam = { yaw: 0, pitch: -0.2, arm: 2.4, turn(dx: number, _dy: number) { this.yaw -= dx; } });
+  runs(2, () => { cam.turn(0.01, 0); }); expect(w.hisLooks(4).split(' | ')).toHaveLength(4); expect(w.hisLooks(4)).toContain('down 11, 2.4 m off'); expect(w.hisLooks(4)).not.toContain('BY ITSELF');
+  runs(1, () => { cam.yaw += 0.01; cam.turn(0.02, 0); }); expect(w.hisLooks(1)).toContain('turned 9 BY ITSELF'); expect(said).toEqual([]);
+});

@@ -36,3 +36,11 @@ export const leaps = (s, to, { backs, ms, leapt }) => (backs >= 2 || s.y - to.y 
 export const VAIN = 20_000;
 /** That time after one more fight, or null as soon as a blow has landed on either. `was`: what this gave after the fight before; `q`: where he stands, how long it was in ms, whether he was hurt, and their health before and after it */
 export const vain = (was, { at, ms, hurt, before, after }) => (hurt || after < before ? null : was && flat(was, at) < 2 && Math.abs(was.y - at.y) < 1.5 ? { ...was, ms: was.ms + ms } : { x: at.x, y: at.y, z: at.z, ms });
+
+/** The arrow changes its mind: twice within `within` ms it leads him by another place than before. Told each picture he looks (`by`: the name it gives, '' for none), it says so once with the names, and begins anew.
+ *  (Between the low road and Drowned Market it led him on, back and on again, in one walk of six. 25 December 2026) */
+export const minds = (within = 60_000) => { let last, turns = []; return (by, now) => { if (last === undefined) { last = by; return null; } if (by !== last) { turns.push({ from: last, to: by, t: now }); last = by; } turns = turns.filter((q) => now - q.t <= within); if (turns.length < 2) return null; const said = [turns[0].from, ...turns.map((q) => q.to)]; turns = []; return said; }; };
+/** Where the arrow's point must not lie on the way to that place: the pocket south-west of Drowned Market's hall has no way out to it. x, height and z from, to */
+export const POCKET = { to: 'Drowned Market', x: [60, 90], y: [62, 68], z: [105, 180] };
+/** it lies there */
+export const inPocket = (goal, p, q = POCKET) => goal === q.to && ['x', 'y', 'z'].every((k) => p[k] >= q[k][0] && p[k] <= q[k][1]);
