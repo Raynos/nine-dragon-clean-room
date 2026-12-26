@@ -20,33 +20,25 @@ anew; 370 test files green on that tree. The rule that ends a fight nobody
 can reach was not needed in any walk. It was seen only in a set scene, and
 its part "comes another way" never.
 
-**Not reached, most visible first:**
+**Added the same afternoon,** when every leftover was finished or deleted:
 
-| What                  | State                                        |
-|-----------------------|----------------------------------------------|
-| Clothes               | Patch works close by; no ms, look not judged |
-| Drowned Market arrow  | 258 m told, 1,291 m walked once; patch, own  |
-|                       | test green, the arrow's other tests not run  |
-| Homes in the rock     | Trial seen, right direction; five changes    |
-| Bare walls            | 2 places done; tools and list ready          |
-| Rooms                 | Half have a bare back wall; five fish shops  |
-|                       | alike; Rope burn's curtain hides him         |
-| Phones                | 51 of 53 rooms shut; peak about 2.1 GB, goal |
-|                       | 1.6; no real phone, no Safari yet            |
-| Temple hall           | Plan approved, not built                     |
-| Coffin maker, north   | Approved; need new floors felt first         |
-| arch, three pavings   |                                              |
-| Slow pictures, ring   | About 10 a lap over 33 ms, goal 2            |
-| Edges                 | 20 open spots, 4 near a way; 18 deadly leaps |
-| Mission 6, the stair  | A clumsy player gets through within three    |
-|                       | tries in 17 to 19 of 30; one attacker at a   |
-|                       | time and a pause made it 24, the aim is 27   |
-| Fuller plants         | Taken back: too high on two balconies, over  |
-|                       | the street's limit, gaps at 40 m             |
+| What                              | Commit      |
+|-----------------------------------|-------------|
+| 29 dressed walls, missions 2 to 5 | `40da38091` |
+| Clothes with folds and weave      | `cebfc8f0f` |
+| The arrow to Drowned Market       | `9230dde42` |
+| The handcart event, West Market   | `e97248569` |
+| Windows and doors in the rock     | `decae1c87` |
+| Paving in three districts         | `842a4d942` |
+| One floor column felt anew        | `63243e3c0` |
 
-Patches and a README for each lane lie in the build machine's handover
-folder, under `v3/left/`. Each README names the commit its patch fits,
-what is green and what is missing.
+The ten walks above were before these. After them the arrow's way was walked
+twice (456 and 459 m) and the handcart played to its end with scripted help.
+
+**Not reached:** most bare walls, the look of the rooms, rooms on phones, the
+temple hall, phone memory (goal 1.6 GB), a real phone and Safari, slow
+pictures on the ring. No patches are kept. What to do first, and the known
+faults, stand in [NEXT.md](../../NEXT.md).
 
 ## The plan as it was
 
