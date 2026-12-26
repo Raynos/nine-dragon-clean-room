@@ -86,6 +86,7 @@ window.MEDIA_ADAPTER = {
     this._calm = item.calm !== false;
     this._god = item.god !== false;
     this._hold = null; this._stay = null; this._clear = false;
+    if (!this.g && item.titleCard) return; // (the first page: no game stands behind it yet)
     this.patch();
     this.bare(item.hud === false);
     this.g.fight.dens.quiet = this._calm ? () => true : null;

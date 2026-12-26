@@ -9,6 +9,10 @@ const MEDIA_SECTIONS = {};
 const MS = {
   /** he stands at `to` (a place by name, or [x, y, z, degrees]) and the game's own lens looks over his shoulder. o: turn (degrees the lens looks off his facing), pitch (degrees), zoom, rise, fov;
    *  look: he and the lens face that way (degrees), whatever way the place faces */
+  /** he hangs under his umbrella so many seconds after he is let go in the air at `to` */
+  async glide(M, A, to, secs, o = {}) { const m = A.mark(to); M.cam(MS.own(m.facing, { pitch: -9, zoom: 1.3, ...o })); await A.go(to, M, { flies: true, still: 20 }); A.stay(null); A.g.hero.fly(false); await M.secs(0.15); A.press('jump', true); await M.secs(secs); M.note('he is ' + A.g.hero.st); },
+  /** he hangs on his line: let go in the air at `to`, the hook thrown to the hold nearest to that point */
+  async zips(M, A, to, hold, secs = 0.3, o = {}) { const m = A.mark(to); M.cam(MS.own(m.facing, { pitch: 4, zoom: 1.3, ...o })); await A.go(to, M, { flies: true, still: 20 }); STAGE.drop('move', 0); await M.frames(3); if (!STAGE.hook(hold)) M.note('nothing to hang from there'); await M.secs(secs); M.note('he is ' + A.g.hero.st); },
   /** he is steered (right, ahead); on the large view the screen still speaks of keys */
   steer(A, x, y) { const { input } = A.one, was = input.device; input.setTouchMove(x, y, true); input.device = was; },
   async behind(M, A, to, o = {}) {

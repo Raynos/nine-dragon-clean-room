@@ -17,7 +17,6 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - [The kite makers](#the-kite-makers)
 - [The bell makers' round](#the-bell-makers-round)
 - [White Wards](#white-wards)
-- [Seven houses on stilts](#seven-houses-on-stilts)
 - [The Hanging Village](#the-hanging-village)
 - [The Golden Carp](#the-golden-carp)
 - [Gold Street](#gold-street)
@@ -26,13 +25,11 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - [The Four Towers](#the-four-towers)
 - [Where the kites come down](#where-the-kites-come-down)
 - [Dragon Gate Square](#dragon-gate-square)
-- [The Lantern Terrace](#the-lantern-terrace)
 - [West Market](#west-market)
 - [Kitchen Line](#kitchen-line)
 - [Station Road](#station-road)
 - [The Night Market](#the-night-market)
 - [The Dyers' Hall](#the-dyers-hall)
-- [Hum Street](#hum-street)
 - [The Spiral](#the-spiral)
 - [The Well](#the-well)
 - [The Long Line](#the-long-line)
@@ -121,7 +118,7 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Seven jars under the terraces, into which the seeping water falls in single drops.
+- **What:** A circle of raked sand, moss between tall pillars, and big jars that the water of the terraces drips into.
 - **Where:** Under the Tea Terraces, 395 m up.
 - **Why:** Every jar has its note. Nothing is sold and nobody talks: one comes to listen.
 
@@ -151,7 +148,7 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Bells hung in the way of the wind that comes round the gardens' pier.
+- **What:** A bronze bell as high as a man in its red frame, a bamboo grove, and paper lanterns against the rock.
 - **Where:** On the ground under Cloud Gardens, 395 m up.
 - **Why:** The people who live here hung them so that they always know where the wind is.
 
@@ -164,16 +161,6 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **What:** White tiles, pale green light, and stairs that climb round the inside of the tower past the counters where people queue.
 - **Where:** White Wards, about 340 m up in the northern tower.
 - **Why:** The clinic's district, clean and cold against everything around it.
-
-## Seven houses on stilts
-
-<a href="stilt-houses-p.jpg"><img src="stilt-houses-p.jpg" height="180" alt="Seven houses on stilts, portrait 402x874"></a> <a href="stilt-houses-l.jpg"><img src="stilt-houses-l.jpg" height="180" alt="Seven houses on stilts, landscape 874x402"></a> <a href="stilt-houses-d.jpg"><img src="stilt-houses-d.jpg" height="180" alt="Seven houses on stilts, desktop 1440x900"></a>
-
-(portrait 402x874; landscape 874x402; desktop 1440x900)
-
-- **What:** Seven warm houses on stilts over a street of boards round the tower's crown.
-- **Where:** Over the White Wards, 379 m up.
-- **Why:** One sees them from anywhere on the ring, and from them the whole city, all the way round.
 
 ## The Hanging Village
 
@@ -255,16 +242,6 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **Where:** Dragon Gate Square, 250 m up, in the middle of the city.
 - **Why:** Home. The game begins here, with as much of the city above as below.
 
-## The Lantern Terrace
-
-<a href="lantern-terrace-p.jpg"><img src="lantern-terrace-p.jpg" height="180" alt="The Lantern Terrace, portrait 402x874"></a> <a href="lantern-terrace-l.jpg"><img src="lantern-terrace-l.jpg" height="180" alt="The Lantern Terrace, landscape 874x402"></a> <a href="lantern-terrace-d.jpg"><img src="lantern-terrace-d.jpg" height="180" alt="The Lantern Terrace, desktop 1440x900"></a>
-
-(portrait 402x874; landscape 874x402; desktop 1440x900)
-
-- **What:** Lanterns along a rail over the gorge, and the old men with their birds.
-- **Where:** South-west of Dragon Gate Square, 250 m up.
-- **Why:** From this rail one sees the gorge down and up at once.
-
 ## West Market
 
 <a href="west-market-p.jpg"><img src="west-market-p.jpg" height="180" alt="West Market, portrait 402x874"></a> <a href="west-market-l.jpg"><img src="west-market-l.jpg" height="180" alt="West Market, landscape 874x402"></a> <a href="west-market-d.jpg"><img src="west-market-d.jpg" height="180" alt="West Market, desktop 1440x900"></a>
@@ -314,16 +291,6 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **What:** A vat of green dye steaming under long hanging cloths in every colour.
 - **Where:** The storey under the Night Market, 211 m up.
 - **Why:** The city's cloth is dyed here: lanterns, banners, the opera's robes.
-
-## Hum Street
-
-<a href="hum-street-p.jpg"><img src="hum-street-p.jpg" height="180" alt="Hum Street, portrait 402x874"></a> <a href="hum-street-l.jpg"><img src="hum-street-l.jpg" height="180" alt="Hum Street, landscape 874x402"></a> <a href="hum-street-d.jpg"><img src="hum-street-d.jpg" height="180" alt="Hum Street, desktop 1440x900"></a>
-
-(portrait 402x874; landscape 874x402; desktop 1440x900)
-
-- **What:** Thin streets on steel needles over a bare cliff, with every front open and at work.
-- **Where:** Hum Street, the electricians' district, 211 m up.
-- **Why:** Rows that are live lie between yellow lines, and nobody on this street sleeps.
 
 ## The Spiral
 
@@ -471,9 +438,9 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** A quay on one bank, boats with lamps, and the river.
+- **What:** Stone arches with a lit shop under each, and dark paving that shines along the quay.
 - **Where:** The bottom of the gorge, 64 m up.
-- **Why:** The sky is a strip far overhead, and by every door stands a packed bag.
+- **Why:** The deepest street with a sky, a strip of it far overhead: from here on the city is under the river.
 
 ## The floating market
 
@@ -521,7 +488,7 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Dark boards over a buried river, a pool table that serves as a kitchen, and lights on the other bank.
+- **What:** Boards over a buried river, a pool table that serves as a kitchen with a pot steaming on it, and lights on the other bank.
 - **Where:** Black Streets, 18 m up, under the river street.
 - **Why:** Left in one night. A window that he lights stays lit.
 
