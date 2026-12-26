@@ -12,6 +12,8 @@ type At = readonly [x: number, z: number];
 const LINES: readonly { on: At; line: readonly At[] }[] = [
   // the platform: north, and the short piece down to the bridge; south as far as the stair, and on from it to the corner; down to the bridge there
   { on: [192, 145], line: [[183.8, 143.75], [183.65, 142.9], [199.1, 140.15]] }, { on: [192, 145], line: [[184.6, 148.7], [184.8, 149.55], [194.75, 147.8]] }, { on: [192, 145], line: [[197.05, 147.4], [200.3, 146.85]] },
+  // from the platform's rails on to the first flight's own, which begin 0.8 m farther down: on the east side one ran out there, 11 m down
+  { on: [196, 150], line: [[197.05, 147.4], [196.84, 148.35]] }, { on: [196, 150], line: [[194.75, 147.8], [194.86, 148.6]] },
   // the two landings below it: their side over the gorge, and the gap at the end before the next flight
   { on: [198, 156], line: [[195.4, 152.45], [195.72, 153.2], [196.24, 156.85], [196.4, 158.75]] }, { on: [197.4, 158], line: [[197.15, 160.62], [198.7, 160.42]] },
 ];
