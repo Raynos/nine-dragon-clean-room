@@ -22,22 +22,26 @@ const STAIR = { from: 23.1, to: 36.7, near: 5.28, far: 7.32 } as const;
 /** the paving, from the edge over the drop to the kerb before the cliff */
 export const EDGE = -3.98;
 export const paving = (wet: Shape): void => pave(wet, { on, LONG }, EDGE, 3.8);
-/** from the paving's edge to the foot of the cliff, a hand higher than the road, with a kerb */
+/** m over the road: the ground from its kerb to the cliff, on the floor the city has there. (Drawn a hand higher than the road it lay 22 cm over that floor, and he waded in it to his shins) */
+export const VERGE = -.1;
+/** m across: how far the ground behind the houses goes where it ends at their backs, and else by metres along */ const BACKS = 20.7;
+const backTo = (along: number): number => /* (in the south the floor ends behind the houses: painted on over the drop he fell 3 m through it) */ along >= 86 ? 29 : 21 + Math.max(0, along - 16) * .09;
+/** from the paving's edge to the foot of the cliff, with a kerb */
 export function verge(wet: Shape, s: Shape): void {
   const N = Math.ceil(LONG / 4), rim: V3[] = [];
-  for (let i = 0; i < N; i++) { const a = LONG * i / N, b = LONG * (i + 1) / N, strip = (m: number, n: number): void => { const [p, q, r, t] = [on(a, m, .1).at, on(b, m, .1).at, on(b, n, .1).at, on(a, n, .1).at]; wet.quad(p, t, r, q, SLABS, { normal: [0, 1, 0], uv: [[p[0], p[2]], [t[0], t[2]], [r[0], r[2]], [q[0], q[2]]] }); }; if (CUT && b > STAIR.from && a < STAIR.to) { strip(3.72, STAIR.near); strip(STAIR.far, 21); } else strip(3.72, 21); strip(21, 29); /* (behind the stalls in the north, as far as the rock) */ }
+  for (let i = 0; i < N; i++) { const a = LONG * i / N, b = LONG * (i + 1) / N, strip = (m: number, n: number, /** at its northern end */ to = n): void => { const [p, q, r, t] = [on(a, m, VERGE).at, on(b, m, VERGE).at, on(b, to, VERGE).at, on(a, n, VERGE).at]; wet.quad(p, t, r, q, SLABS, { normal: [0, 1, 0], uv: [[p[0], p[2]], [t[0], t[2]], [r[0], r[2]], [q[0], q[2]]] }); }; if (CUT && b > STAIR.from && a < STAIR.to) { strip(3.72, STAIR.near); strip(STAIR.far, BACKS); } else strip(3.72, backTo(b) > 21 ? 21 : BACKS); if (backTo(b) > 21) strip(21, backTo(a), backTo(b)); /* (behind the stalls in the north, as far as the rock) */ }
   // the ends of the hole are not the ends of the strips: this closes what is left open
-  if (CUT) for (const [a, b] of [[Math.floor(STAIR.from / (LONG / N)) * LONG / N, STAIR.from], [STAIR.to, Math.ceil(STAIR.to / (LONG / N)) * LONG / N]] as const) { const [p, q, r, t] = [on(a, STAIR.near, .1).at, on(b, STAIR.near, .1).at, on(b, STAIR.far, .1).at, on(a, STAIR.far, .1).at]; wet.quad(p, t, r, q, SLABS, { normal: [0, 1, 0], uv: [[p[0], p[2]], [t[0], t[2]], [r[0], r[2]], [q[0], q[2]]] }); }
-  for (let i = 0; i <= N; i++) rim.push(on(LONG * i / N, 3.7).at); s.sweep([[-.11, -.2], [.11, -.2], [.11, .11], [-.09, .11], [-.11, .09]], rim, KERB);
+  if (CUT) for (const [a, b] of [[Math.floor(STAIR.from / (LONG / N)) * LONG / N, STAIR.from], [STAIR.to, Math.ceil(STAIR.to / (LONG / N)) * LONG / N]] as const) { const [p, q, r, t] = [on(a, STAIR.near, VERGE).at, on(b, STAIR.near, VERGE).at, on(b, STAIR.far, VERGE).at, on(a, STAIR.far, VERGE).at]; wet.quad(p, t, r, q, SLABS, { normal: [0, 1, 0], uv: [[p[0], p[2]], [t[0], t[2]], [r[0], r[2]], [q[0], q[2]]] }); }
+  for (let i = 0; i <= N; i++) rim.push(on(LONG * i / N, 3.7, -.06).at); s.sweep([[-.11, -.2], [.11, -.2], [.11, .11], [-.09, .11], [-.11, .09]], rim, KERB);
 }
 
 /** where a lamp stands: metres along the road */
 export const LAMPS = [6, 19, 33, 46, 60, 74, 88, 102, 114] as const, /** two more by the cliff, where the railway takes the evening light */ INNER_LAMPS = [83, 110.5] as const;
 /** a yard lamp on a tall iron post at the drop, its enamel shade out over the road */
 export function lamps(s: Shape): void {
-  for (const [a, across, more] of [...LAMPS.map((q) => [q, -3.62, 180] as const), ...INNER_LAMPS.map((q) => [q, 4.4, 0] as const)]) { const { at, turn } = on(a, across, across > 0 ? .1 : 0); s.at(at, turn + more, () => yardLamp(s)); }
+  for (const [a, across, more] of [...LAMPS.map((q) => [q, -3.62, 180] as const), ...INNER_LAMPS.map((q) => [q, 4.4, 0] as const)]) { const { at, turn } = on(a, across, across > 0 ? VERGE : 0); s.at(at, turn + more, () => yardLamp(s)); }
   // over the departures, or nobody could read them after dark: a tin shade on two arms
-  const { along, across, turn: own = 0 } = ROAD[0]!, { at, turn } = on(along, across, .1); s.at(at, turn + own, () => { for (const x of [-.7, .7]) s.tube([[x, 2.3, 0], [x, 2.62, .12], [x, 2.6, .52]], .018, ARM, 5); s.box([-.95, 2.55, .44], [.95, 2.59, .66], ARM); s.tube([[-.8, 2.53, .55], [.8, 2.53, .55]], .022, { scan: 'plain', tint: [1, .86, .62], glow: .75, wet: 0 }, 6); s.lamp({ at: [0, 2.42, .8], colour: [1, .84, .6], power: 9, reach: 5, kind: 'lamp' }); });
+  const { along, across, turn: own = 0 } = ROAD[0]!, { at, turn } = on(along, across, VERGE); s.at(at, turn + own, () => { for (const x of [-.7, .7]) s.tube([[x, 2.3, 0], [x, 2.62, .12], [x, 2.6, .52]], .018, ARM, 5); s.box([-.95, 2.55, .44], [.95, 2.59, .66], ARM); s.tube([[-.8, 2.53, .55], [.8, 2.53, .55]], .022, { scan: 'plain', tint: [1, .86, .62], glow: .75, wet: 0 }, 6); s.lamp({ at: [0, 2.42, .8], colour: [1, .84, .6], power: 9, reach: 5, kind: 'lamp' }); });
 }
 
 /** lorries that stand on the verge, their right wheels to the road; `turn` 90 looks south, -90 north */
@@ -46,7 +50,7 @@ export const LORRIES: readonly { along: number; across: number; turn: number; lo
 ];
 export function lorriesOf(s: Shape): Solid[] {
   return LORRIES.flatMap((q): Solid[] => {
-    const { at, turn } = on(q.along, q.across, .1), way = turn + q.turn, t = way * RAD; s.at(at, way, () => lorry(s, q));
+    const { at, turn } = on(q.along, q.across, VERGE), way = turn + q.turn, t = way * RAD; s.at(at, way, () => lorry(s, q));
     const box = (z0: number, z1: number, y0: number, y1: number, half: number): Solid => { const z = (z0 + z1) / 2; return { x: at[0] + Math.sin(t) * z, y: at[1] + (y0 + y1) / 2, z: at[2] + Math.cos(t) * z, hx: half, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2, rot: boxTurn(way), tone: 'wall' }; };
     // (the bed as high as its boards, the cab, the nose: one can jump from one to the other)
     return [box(LORRY.back, .57, 0, q.load === 'canvas' ? 2.5 : q.load === 'none' ? LORRY.bed : 1.6, LORRY.wide / 2), box(.6, 1.9, 0, 2.32, .95), box(1.9, 2.95, 0, 1.45, .98)];

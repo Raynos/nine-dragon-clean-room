@@ -4,8 +4,8 @@ import { LIP_GAP, STANDS as SKY } from '../sky-cable/gap';
 export type V3 = [number, number, number];
 export type V2 = readonly [x: number, z: number];
 
-/** the row's boards, and the rock beside them */
-export const ROAD = 450.07, SHELF = 450;
+/** the row's boards, a finger over the rock, and the rock beside them (at 7 cm his soles were gone) */
+export const ROAD = 450.01, SHELF = 450;
 /** The wind engines from north to south, as the city has them: the middle between their four feet, and their turn in degrees. `n` is the number painted
  *  on the tail, the story's (docs/research/v2-for-real/story-v2/FOUNDATIONS.md): 1 and 10 have stopped, 8 is still missing in the city */
 export interface Engine { id: string; n: string; x: number; z: number; turn: number; stands?: true }

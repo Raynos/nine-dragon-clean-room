@@ -14,7 +14,7 @@ const DIR = '.vite/films', film = existsSync(DIR) ? readdirSync(DIR).find((f) =>
 /** m: places that lie so near each other are one */ const ONE = 6;
 /** m: his foot is round and rests on an edge as well */ const FOOT = [[0, 0], [0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]] as const;
 /** Columns (64 m, by number from west and north) felt before what stands in them today, with some floors in houses or on nothing. This list only gets shorter: bake them anew, look at the arrow there, and take them out */
-const OLD = ['0,6', '1,1', '1,2', '1,3', '1,4', '2,2', '2,4', '3,1', '3,2', '3,5', '3,6', '4,1', '4,2', '4,6', '5,5', '5,6', '6,4', '6,5', '6,6', '7,1'];
+const OLD = ['1,1', '1,2', '1,3', '1,4', '2,2', '2,4', '3,1', '3,2', '3,5', '3,6', '4,1', '4,2', '4,6', '5,5', '5,6', '6,4', '6,5', '6,6', '7,1'];
 /** every floor on GitHub, and every fourth one elsewhere (EVERY=1: all of them) */ const EACH = Number(process.env.EVERY ?? (process.env.CI ? 1 : 4));
 it.skipIf(!film)('every floor in the file lies on something, and in no house', { timeout: 900_000 }, async () => {
   const columns = process.env.COLUMNS_OF ? OPEN.filter((c) => process.env.COLUMNS_OF!.split(' ').includes(`${c.i},${c.k}`)) : OPEN, t0 = performance.now(), phys = await standing(JSON.parse(gunzipSync(readFileSync(`${DIR}/${film}`)).toString()), columns), t1 = performance.now();

@@ -6,7 +6,7 @@ import { lantern } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { BLACK, can, INOX, painted, plain, RED_WOOD, turned } from '../../look/things/make';
 import { shade } from './road';
-import { on } from './things';
+import { VERGE, on } from './things';
 
 const RED: Paint = { scan: 'plain', tint: [.33, .03, .022], wet: .4, grime: .7 }, CREAM: Paint = { scan: 'plain', tint: [.8, .59, .29], wet: .4, grime: .7 };
 /** a straight awning in stripes, its front edge in scallops: from the wall (z = 0) `out` m to the front and `down` m lower there */
@@ -26,7 +26,7 @@ const SAUCES = [plain([.2, .02, .012], { wet: .9 }), plain([.05, .025, .01], { w
 /** the sign for noodles, each stroke as a tube: from x, y to x, y (m) */
 const NOODLES = [[-.2, .23, .2, .23], [.02, .23, -.04, .11], [-.19, .11, .19, .11], [-.19, .11, -.19, -.23], [.19, .11, .19, -.23], [-.19, -.23, .19, -.23], [-.07, .11, -.07, -.23], [.07, .11, .07, -.23], [-.07, 0, .07, 0], [-.07, -.11, .07, -.11]] as const;
 /** its middle on the pavement, how it is turned, and half its size (m) */
-export const STALL = (() => { const { at, turn } = on(39.3, 5.05, .1); return { at, turn: turn + 36, half: [1.35, 1.2, .6] as const }; })();
+export const STALL = (() => { const { at, turn } = on(39.3, 5.05, VERGE); return { at, turn: turn + 36, half: [1.35, 1.2, .6] as const }; })();
 /** a place by the stall, as it stands: metres to the right of its middle for whoever looks at it, and towards him */
 export const byStall = (x: number, z: number): V3 => { const t = STALL.turn * Math.PI / 180, { at } = STALL; return [at[0] + Math.cos(t) * x + Math.sin(t) * z, at[1], at[2] - Math.sin(t) * x + Math.cos(t) * z]; };
 

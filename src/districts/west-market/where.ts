@@ -1,10 +1,10 @@
-// West Market's cliff street in the city's own metres: the 8 m wide ledge road at 250.15 m along the west wall, rock on its west side,
+// West Market's cliff street in the city's own metres: the 8 m wide ledge road at 250.1 m along the west wall, rock on its west side,
 // the gorge on its east side. A place is `s` metres north of the bridge from the start square and `q` metres out from the road's
 // middle, east plus, west minus.
 type V3 = [number, number, number];
 
-/** the paving of the road, and the rock shelf between it and the cliff, one kerb lower */
-export const ROAD = 250.15, SHELF = 250;
+/** the paving of the road, on the floor the city has there (it lay 5 cm over it, and his soles were gone), and the rock shelf between it and the cliff, one kerb lower */
+export const ROAD = 250.1, SHELF = 250;
 /** half the road's width */
 export const HALF = 4;
 /** the middle of the road, from south to north: the middles of the city's own floor pieces */

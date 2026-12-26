@@ -6,10 +6,10 @@ import type { Paint, V3 } from '../../look/parts/shape';
 import { BARE, BLACK, BRASS, dyed, DARK, painted, plain, RED_WOOD, turned, WOOD, worn } from '../../look/things/make';
 import { shade } from './road';
 import { striped } from './stall';
-import { on } from './things';
+import { VERGE, on } from './things';
 
 /** the counter's middle on the pavement and how it is turned: half to the road, half to whoever comes up from the south */
-export const LUGGAGE = (() => { const { at, turn } = on(59.8, 5.9, .1); return { at, turn: turn + 30, half: [1.25, .46, .32] as const }; })();
+export const LUGGAGE = (() => { const { at, turn } = on(59.8, 5.9, VERGE); return { at, turn: turn + 30, half: [1.25, .46, .32] as const }; })();
 /** a place as the counter stands: metres to the right for whoever looks at it, and towards him; and which way that is (rad) */
 export const byLuggage = (x: number, z: number): V3 => { const t = LUGGAGE.turn * Math.PI / 180, { at } = LUGGAGE; return [at[0] + Math.cos(t) * x + Math.sin(t) * z, at[1], at[2] - Math.sin(t) * x + Math.cos(t) * z]; };
 export const LOOKS_OUT = LUGGAGE.turn * Math.PI / 180;
