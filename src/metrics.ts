@@ -152,6 +152,8 @@ export const METRICS = {
   pivotTall: start(1.72, 'm', 'V1 portrait'),
   lensRadius: start(0.22, 'm', 'bible 9.5b; must hold the whole near plane'),
   boomOut: start(4.5, '1/s', 'V1: how fast the boom lets out again; it pulls in at once'),
+  crampedBoom: start(2.6, 'm', 'V3 lens: the longest boom it tries where something hides him; shorter ones come after it'),
+  crampedOut: start(2.4, 'm/s', 'V3 lens: the most the boom lets out by in a cramped place while he is in the picture'),
 } as const satisfies Record<string, Metric>;
 
 export type MetricName = keyof typeof METRICS;
