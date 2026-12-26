@@ -16,7 +16,7 @@ import { builtCity, type Packed } from '../../src/page/city-file';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
 import { bodiesOf, hollows } from '../../src/zone/city/bodies';
-import { away, CARDS, EVERY, NEAR, settle, spread, type Asked, type Box, type Card } from '../../src/zone/city/district';
+import { away, CARDS, EVERY, FIRST, NEAR, settle, spread, type Asked, type Box, type Card } from '../../src/zone/city/district';
 import { Dress } from '../../src/zone/city/dress';
 import { hallAt, tooMuch } from '../../src/zone/city/held-back';
 import { unpackLand } from '../../src/zone/city/land';
@@ -100,9 +100,22 @@ test('whoever rides keeps the district whose cage it is until he is off, whereve
 const dressed = (o: object): { to: Vec | null; seconds: number; away: Set<string>; heldBack(e: Vec): void; arrives(e: Vec): void } => Object.assign(Object.create(Dress.prototype) as object, { cards: CARDS, all: new Map(), needs: new Set(), under: new Needs(), hall: null, away: new Set(), bytes: new Map(), weighedAt: new Map(), seconds: 5, till: 60, dark: false, to: null, busy: true, ...o }) as never;
 const TOP = { x: -42, y: 250.1, z: 155.5 }, BESIDE_IT = { x: -42, y: 251.7, z: 142.5 }, city_ = (phone: boolean, covered = (): boolean => false): object => ({ phone, covered, camera: new THREE.PerspectiveCamera(), game: () => null });
 test('put somewhere near on a phone, whoever carries that floor stays until he is there', () => {
-  const d = dressed({ to: TOP, all: new Map([['lantern-hoist', 'comes']]), city: city_(true) }); d.arrives(BESIDE_IT); expect(d.to, '13 m off').toBe(TOP); d.heldBack(BESIDE_IT); expect(d.away.has('lantern-hoist')).toBe(false); expect(CARDS.filter((c) => !d.away.has(c.id) && !/gates|skyline/.test(c.id)).length, 'and not everybody else comes').toBeLessThan(6);
+  const d = dressed({ to: TOP, all: new Map([['lantern-hoist', 'comes']]), city: city_(true) }); d.arrives(BESIDE_IT); expect(d.to, '13 m off').toBe(TOP); d.heldBack(BESIDE_IT); expect(d.away.has('lantern-hoist')).toBe(false); expect(CARDS.filter((c) => !d.away.has(c.id) && off(BESIDE_IT, c) < NEAR && !/gates|skyline/.test(c.id)).length, 'and not everybody else comes').toBeLessThan(6);
   d.arrives(eyeOf(TOP)); expect(d.to).toBeNull(); d.heldBack(eyeOf(TOP)); expect(d.away.has('lantern-hoist')).toBe(false);
 });
+test('while the city is made ready somewhere ahead and he plays on, whoever carries his own floor comes all the same', () => {
+  const foot = { x: -57, y: 62.7, z: 114.6 }, d = dressed({ to: TOP, city: city_(true) }), under = dressed({ to: TOP, city: city_(true, () => true) }); expect(needs(CARDS, foot, null).has('black-streets')).toBe(true);
+  d.arrives(eyeOf(foot)); expect(d.to, 'nobody covers it, and he is 190 m off').toBe(TOP); d.heldBack(eyeOf(foot)); expect(d.away.has('black-streets'), 'on the stair').toBe(false); expect(d.away.has('lantern-hoist'), 'where he will be').toBe(false);
+  under.heldBack(eyeOf(foot)); expect(under.away.has('black-streets'), 'under the cover only where he will be').toBe(true); expect(under.away.has('lantern-hoist')).toBe(false);
+});
+test('and what he leaves behind meanwhile goes as ever, but for what stands by that place', () => {
+  const eye = eyeOf({ x: -57, y: 62.7, z: 114.6 }), all = new Map(CARDS.map((c) => [c.id, 'comes'])), away_ = (to: Vec | null): Set<string> => { const d = dressed({ to, all, city: city_(true) }); d.heldBack(eye); return d.away; }, near = (id: string): boolean => off(TOP, CARDS.find((c) => c.id === id)!) < FIRST;
+  const plays = [...away_(null)].filter((id) => !near(id)), waits = away_(TOP); expect(plays.length).toBeGreaterThan(3); expect(plays.filter((id) => !waits.has(id))).toEqual([]); expect([...waits].filter(near)).toEqual([]);
+});
+test('nor is a floor missing under him anywhere while the next place is made ready', () => {
+  const missing = new Map<string, number>(); let asked = 0, k = 0; for (const [n, h] of holds) { if (city[n] || k++ % 20) continue; asked++; const e = eyeOf(floor(n)), d = dressed({ to: TOP, city: city_(true) }); d.heldBack(e); if ([...h].every((id) => d.away.has(id))) { const id = [...h].join(' or '); missing.set(id, (missing.get(id) ?? 0) + 1); } }
+  expect(asked).toBeGreaterThan(5000); expect([...missing].map(([id, n]) => `${id}: ${n} of the floors asked`)).toEqual([]);
+}, 300_000);
 test('he has arrived as well once the cover has gone, or after a minute; a computer goes by 90 m as ever', () => {
   let dark = true; const d = dressed({ to: TOP, city: city_(true, () => dark) }); d.arrives(BESIDE_IT); expect(d.to).toBe(TOP); dark = false; d.arrives(BESIDE_IT); expect(d.to).toBeNull();
   const late = dressed({ to: TOP, seconds: 61, city: city_(true) }); late.arrives(BESIDE_IT); expect(late.to).toBeNull(); const desk = dressed({ to: TOP, city: city_(false) }); desk.arrives(BESIDE_IT); expect(desk.to).toBeNull();
