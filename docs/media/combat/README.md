@@ -11,12 +11,14 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - [A docker](#a-docker)
 - [A toll gun](#a-toll-gun)
 - [A slinger](#a-slinger)
+- [A dropper](#a-dropper)
 - [A lamp breaker](#a-lamp-breaker)
 - [A torch man](#a-torch-man)
 - [A winchman](#a-winchman)
 - [A hook man](#a-hook-man)
 - [A patrol](#a-patrol)
 - [A shield](#a-shield)
+- [A rifle](#a-rifle)
 - [A grenade man](#a-grenade-man)
 - [A marksman](#a-marksman)
 - [The yard dogs](#the-yard-dogs)
@@ -27,8 +29,14 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - [Three cuts](#three-cuts)
 - [The draw cut](#the-draw-cut)
 - [A parry](#a-parry)
+- [Rising Cut](#rising-cut)
+- [Hook Reversal](#hook-reversal)
 - [Lantern Sweep](#lantern-sweep)
 - [Nine Dragons](#nine-dragons)
+- [Zhen](#zhen)
+- [Kang](#kang)
+- [Tsang](#tsang)
+- [Luk](#luk)
 
 ## A cleaver
 
@@ -79,6 +87,16 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **What:** A slinger lifts his weapon to let three bolts go, a lamp breaker beside him.
 - **Where:** The swallow walk between Sparrow Town and Red Door.
 - **Why:** He keeps away and has to be fetched, or shot.
+
+## A dropper
+
+<a href="dropper-p.jpg"><img src="dropper-p.jpg" height="180" alt="A dropper, portrait 402x874"></a> <a href="dropper-l.jpg"><img src="dropper-l.jpg" height="180" alt="A dropper, landscape 874x402"></a> <a href="dropper-d.jpg"><img src="dropper-d.jpg" height="180" alt="A dropper, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A man in a hood comes down out of the air at him, and the red sign says Get clear.
+- **Where:** The swallow walk.
+- **Why:** They wait on roofs and come from over one's head.
 
 ## A lamp breaker
 
@@ -139,6 +157,16 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **What:** A contractor crouches behind his shield for a shove, a rifle behind him.
 - **Where:** The tunnel mouth of Hum Street.
 - **Why:** A shield stops every cut from the front: one gets behind it, by the hook if need be.
+
+## A rifle
+
+<a href="rifle-p.jpg"><img src="rifle-p.jpg" height="180" alt="A rifle, portrait 402x874"></a> <a href="rifle-l.jpg"><img src="rifle-l.jpg" height="180" alt="A rifle, landscape 874x402"></a> <a href="rifle-d.jpg"><img src="rifle-d.jpg" height="180" alt="A rifle, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A rifle takes aim from beside a baton guard and a shield, between the iron legs of a wind engine.
+- **Where:** The company gate of Engine Row, 450 m up.
+- **Why:** Up here the company does not send men with sticks.
 
 ## A grenade man
 
@@ -240,6 +268,26 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **Where:** Station Road.
 - **Why:** A parry costs nothing and opens the man for a counter.
 
+## Rising Cut
+
+<a href="rising-cut-p.jpg"><img src="rising-cut-p.jpg" height="180" alt="Rising Cut, portrait 402x874"></a> <a href="rising-cut-l.jpg"><img src="rising-cut-l.jpg" height="180" alt="Rising Cut, landscape 874x402"></a> <a href="rising-cut-d.jpg"><img src="rising-cut-d.jpg" height="180" alt="Rising Cut, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** One upward cut on the players' stage, and both men hang in the air behind it.
+- **Where:** The mask yard of Red Door.
+- **Why:** The first technique, at level 2. Another cut follows them into the air.
+
+## Hook Reversal
+
+<a href="hook-reversal-p.jpg"><img src="hook-reversal-p.jpg" height="180" alt="Hook Reversal, portrait 402x874"></a> <a href="hook-reversal-l.jpg"><img src="hook-reversal-l.jpg" height="180" alt="Hook Reversal, landscape 874x402"></a> <a href="hook-reversal-d.jpg"><img src="hook-reversal-d.jpg" height="180" alt="Hook Reversal, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The hook has carried him past the man, and the cut comes from behind, in the middle of three cleavers.
+- **Where:** Station Road.
+- **Why:** At level 3: the answer to a shield.
+
 ## Lantern Sweep
 
 <a href="lantern-sweep-p.jpg"><img src="lantern-sweep-p.jpg" height="180" alt="Lantern Sweep, portrait 402x874"></a> <a href="lantern-sweep-l.jpg"><img src="lantern-sweep-l.jpg" height="180" alt="Lantern Sweep, landscape 874x402"></a> <a href="lantern-sweep-d.jpg"><img src="lantern-sweep-d.jpg" height="180" alt="Lantern Sweep, desktop 1440x900"></a>
@@ -259,4 +307,44 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **What:** He goes down on one knee and everybody round him on the lawn is hit at once, for more than 450 each.
 - **Where:** Cloud Gardens, on the students' lawn.
 - **Why:** At level 5. Every different thing he does fills it a little more.
+
+## Zhen
+
+<a href="zhen-p.jpg"><img src="zhen-p.jpg" height="180" alt="Zhen, portrait 402x874"></a> <a href="zhen-l.jpg"><img src="zhen-l.jpg" height="180" alt="Zhen, landscape 874x402"></a> <a href="zhen-d.jpg"><img src="zhen-d.jpg" height="180" alt="Zhen, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Zhen in plum red, her left arm bound behind her, begins a cut across; the sign says Parry.
+- **Where:** The first mission, on the wooden roof over the start square.
+- **Why:** She beats him, and he falls through the whole city: that is how the game begins. She has no health bar here, for no blow of his ends this fight.
+
+## Kang
+
+<a href="kang-p.jpg"><img src="kang-p.jpg" height="180" alt="Kang, portrait 402x874"></a> <a href="kang-l.jpg"><img src="kang-l.jpg" height="180" alt="Kang, landscape 874x402"></a> <a href="kang-d.jpg"><img src="kang-d.jpg" height="180" alt="Kang, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Kang in red silk draws back for his iron bar on the steps of his house, and the sign says Hold.
+- **Where:** Mission 3, before the red door that gives the district its name.
+- **Why:** He teaches the stop: to stand still when the blow comes.
+
+## Tsang
+
+<a href="tsang-p.jpg"><img src="tsang-p.jpg" height="180" alt="Tsang, portrait 402x874"></a> <a href="tsang-l.jpg"><img src="tsang-l.jpg" height="180" alt="Tsang, landscape 874x402"></a> <a href="tsang-d.jpg"><img src="tsang-d.jpg" height="180" alt="Tsang, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Tsang in his corner of the ring, gloves up, about to send a straight left.
+- **Where:** The boxing hall on Station Road, level 3.
+- **Why:** The first head most people meet. He teaches a finisher after a dodge.
+
+## Luk
+
+<a href="luk-p.jpg"><img src="luk-p.jpg" height="180" alt="Luk, portrait 402x874"></a> <a href="luk-l.jpg"><img src="luk-l.jpg" height="180" alt="Luk, landscape 874x402"></a> <a href="luk-d.jpg"><img src="luk-d.jpg" height="180" alt="Luk, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Luk swings the pole on his shoulders with a full can on either end, between stacks of rice sacks.
+- **Where:** West Market, level 4.
+- **Why:** Whoever carries rice here pays him.
 

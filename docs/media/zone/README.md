@@ -6,10 +6,18 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 
 ## Contents
 
+- [The Mill Roofs](#the-mill-roofs)
 - [Engine Row](#engine-row)
+- [The last street](#the-last-street)
 - [Cloud Gardens](#cloud-gardens)
 - [The still pool](#the-still-pool)
+- [The Tea Terraces](#the-tea-terraces)
+- [The rain garden](#the-rain-garden)
+- [Kite Roofs](#kite-roofs)
+- [The kite makers](#the-kite-makers)
+- [The bell makers' round](#the-bell-makers-round)
 - [White Wards](#white-wards)
+- [Seven houses on stilts](#seven-houses-on-stilts)
 - [The Hanging Village](#the-hanging-village)
 - [The Golden Carp](#the-golden-carp)
 - [Gold Street](#gold-street)
@@ -18,14 +26,17 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - [The Four Towers](#the-four-towers)
 - [Where the kites come down](#where-the-kites-come-down)
 - [Dragon Gate Square](#dragon-gate-square)
+- [The Lantern Terrace](#the-lantern-terrace)
 - [West Market](#west-market)
 - [Kitchen Line](#kitchen-line)
 - [Station Road](#station-road)
 - [The Night Market](#the-night-market)
 - [The Dyers' Hall](#the-dyers-hall)
+- [Hum Street](#hum-street)
 - [The Spiral](#the-spiral)
 - [The Well](#the-well)
 - [The Long Line](#the-long-line)
+- [Red Door](#red-door)
 - [The mask yard](#the-mask-yard)
 - [The swallow walk](#the-swallow-walk)
 - [The coffin makers' street](#the-coffin-makers-street)
@@ -36,10 +47,23 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - [Temple Street](#temple-street)
 - [The Foundry](#the-foundry)
 - [The scrap yard](#the-scrap-yard)
+- [Riverside](#riverside)
 - [The floating market](#the-floating-market)
 - [The Sail Yard](#the-sail-yard)
 - [The Noodle Yard](#the-noodle-yard)
 - [The Drowned Market](#the-drowned-market)
+- [Black Streets](#black-streets)
+- [First Station](#first-station)
+
+## The Mill Roofs
+
+<a href="mill-roofs-p.jpg"><img src="mill-roofs-p.jpg" height="180" alt="The Mill Roofs, portrait 402x874"></a> <a href="mill-roofs-l.jpg"><img src="mill-roofs-l.jpg" height="180" alt="The Mill Roofs, landscape 874x402"></a> <a href="mill-roofs-d.jpg"><img src="mill-roofs-d.jpg" height="180" alt="The Mill Roofs, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The open cage of a goods lift at the edge of the roofs, lanterns on a line, and the bay under a pink sky.
+- **Where:** The Four Towers' roofs, 454 m up.
+- **Why:** Whoever carries the water for the rich below lives over their heads, and has the better view.
 
 ## Engine Row
 
@@ -50,6 +74,16 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **What:** A food stall, a red engine house, and the bladed rim of a wind engine turning over the end of the street.
 - **Where:** Engine Row, on top of the west cliff at 450 m.
 - **Why:** The city's air and light are made here. One sees these wheels from far below, and one day walks under them.
+
+## The last street
+
+<a href="last-street-p.jpg"><img src="last-street-p.jpg" height="180" alt="The last street, portrait 402x874"></a> <a href="last-street-l.jpg"><img src="last-street-l.jpg" height="180" alt="The last street, landscape 874x402"></a> <a href="last-street-d.jpg"><img src="last-street-d.jpg" height="180" alt="The last street, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Two rows of front doors with a lamp over each, laundry and pot plants, and a red wall at the end.
+- **Where:** Under the Last Roof, 400 m up.
+- **Why:** Nobody fights here and nobody opens: the quietest street of the main story.
 
 ## Cloud Gardens
 
@@ -71,6 +105,56 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **Where:** Cloud Gardens, over the narrow footbridge.
 - **Why:** After so much steel and neon, a place where nothing has to be climbed.
 
+## The Tea Terraces
+
+<a href="tea-terraces-p.jpg"><img src="tea-terraces-p.jpg" height="180" alt="The Tea Terraces, portrait 402x874"></a> <a href="tea-terraces-l.jpg"><img src="tea-terraces-l.jpg" height="180" alt="The Tea Terraces, landscape 874x402"></a> <a href="tea-terraces-d.jpg"><img src="tea-terraces-d.jpg" height="180" alt="The Tea Terraces, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Hedges of tea along the rail, and over them a copper teapot as large as a house that pours into a pond.
+- **Where:** The Tea Terraces of Cloud Gardens, 422 m up.
+- **Why:** The tea is drunk ten steps from where it grew.
+
+## The rain garden
+
+<a href="rain-garden-p.jpg"><img src="rain-garden-p.jpg" height="180" alt="The rain garden, portrait 402x874"></a> <a href="rain-garden-l.jpg"><img src="rain-garden-l.jpg" height="180" alt="The rain garden, landscape 874x402"></a> <a href="rain-garden-d.jpg"><img src="rain-garden-d.jpg" height="180" alt="The rain garden, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Seven jars under the terraces, into which the seeping water falls in single drops.
+- **Where:** Under the Tea Terraces, 395 m up.
+- **Why:** Every jar has its note. Nothing is sold and nobody talks: one comes to listen.
+
+## Kite Roofs
+
+<a href="kite-roofs-p.jpg"><img src="kite-roofs-p.jpg" height="180" alt="Kite Roofs, portrait 402x874"></a> <a href="kite-roofs-l.jpg"><img src="kite-roofs-l.jpg" height="180" alt="Kite Roofs, landscape 874x402"></a> <a href="kite-roofs-d.jpg"><img src="kite-roofs-d.jpg" height="180" alt="Kite Roofs, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Paper kites on poles over a long paved roof, a phoenix and a fish, with the tailor's awning and the roof race behind them.
+- **Where:** Kite Roofs, 395 m up on the lip of the east cliff.
+- **Why:** The one district that is crossed through the air: an umbrella goes up in this wind.
+
+## The kite makers
+
+<a href="kite-makers-p.jpg"><img src="kite-makers-p.jpg" height="180" alt="The kite makers, portrait 402x874"></a> <a href="kite-makers-l.jpg"><img src="kite-makers-l.jpg" height="180" alt="The kite makers, landscape 874x402"></a> <a href="kite-makers-d.jpg"><img src="kite-makers-d.jpg" height="180" alt="The kite makers, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A reel of kite string as high as a man's hip at the railing, and the shuttered workshops across the yard.
+- **Where:** Kite Roofs, north of the engine house, 395 m up.
+- **Why:** What the crews fly is made by hand here, a few doors from where it is let go.
+
+## The bell makers' round
+
+<a href="bell-round-p.jpg"><img src="bell-round-p.jpg" height="180" alt="The bell makers' round, portrait 402x874"></a> <a href="bell-round-l.jpg"><img src="bell-round-l.jpg" height="180" alt="The bell makers' round, landscape 874x402"></a> <a href="bell-round-d.jpg"><img src="bell-round-d.jpg" height="180" alt="The bell makers' round, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Bells hung in the way of the wind that comes round the gardens' pier.
+- **Where:** On the ground under Cloud Gardens, 395 m up.
+- **Why:** The people who live here hung them so that they always know where the wind is.
+
 ## White Wards
 
 <a href="white-wards-p.jpg"><img src="white-wards-p.jpg" height="180" alt="White Wards, portrait 402x874"></a> <a href="white-wards-l.jpg"><img src="white-wards-l.jpg" height="180" alt="White Wards, landscape 874x402"></a> <a href="white-wards-d.jpg"><img src="white-wards-d.jpg" height="180" alt="White Wards, desktop 1440x900"></a>
@@ -80,6 +164,16 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **What:** White tiles, pale green light, and stairs that climb round the inside of the tower past the counters where people queue.
 - **Where:** White Wards, about 340 m up in the northern tower.
 - **Why:** The clinic's district, clean and cold against everything around it.
+
+## Seven houses on stilts
+
+<a href="stilt-houses-p.jpg"><img src="stilt-houses-p.jpg" height="180" alt="Seven houses on stilts, portrait 402x874"></a> <a href="stilt-houses-l.jpg"><img src="stilt-houses-l.jpg" height="180" alt="Seven houses on stilts, landscape 874x402"></a> <a href="stilt-houses-d.jpg"><img src="stilt-houses-d.jpg" height="180" alt="Seven houses on stilts, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Seven warm houses on stilts over a street of boards round the tower's crown.
+- **Where:** Over the White Wards, 379 m up.
+- **Why:** One sees them from anywhere on the ring, and from them the whole city, all the way round.
 
 ## The Hanging Village
 
@@ -161,6 +255,16 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **Where:** Dragon Gate Square, 250 m up, in the middle of the city.
 - **Why:** Home. The game begins here, with as much of the city above as below.
 
+## The Lantern Terrace
+
+<a href="lantern-terrace-p.jpg"><img src="lantern-terrace-p.jpg" height="180" alt="The Lantern Terrace, portrait 402x874"></a> <a href="lantern-terrace-l.jpg"><img src="lantern-terrace-l.jpg" height="180" alt="The Lantern Terrace, landscape 874x402"></a> <a href="lantern-terrace-d.jpg"><img src="lantern-terrace-d.jpg" height="180" alt="The Lantern Terrace, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Lanterns along a rail over the gorge, and the old men with their birds.
+- **Where:** South-west of Dragon Gate Square, 250 m up.
+- **Why:** From this rail one sees the gorge down and up at once.
+
 ## West Market
 
 <a href="west-market-p.jpg"><img src="west-market-p.jpg" height="180" alt="West Market, portrait 402x874"></a> <a href="west-market-l.jpg"><img src="west-market-l.jpg" height="180" alt="West Market, landscape 874x402"></a> <a href="west-market-d.jpg"><img src="west-market-d.jpg" height="180" alt="West Market, desktop 1440x900"></a>
@@ -211,6 +315,16 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **Where:** The storey under the Night Market, 211 m up.
 - **Why:** The city's cloth is dyed here: lanterns, banners, the opera's robes.
 
+## Hum Street
+
+<a href="hum-street-p.jpg"><img src="hum-street-p.jpg" height="180" alt="Hum Street, portrait 402x874"></a> <a href="hum-street-l.jpg"><img src="hum-street-l.jpg" height="180" alt="Hum Street, landscape 874x402"></a> <a href="hum-street-d.jpg"><img src="hum-street-d.jpg" height="180" alt="Hum Street, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Thin streets on steel needles over a bare cliff, with every front open and at work.
+- **Where:** Hum Street, the electricians' district, 211 m up.
+- **Why:** Rows that are live lie between yellow lines, and nobody on this street sleeps.
+
 ## The Spiral
 
 <a href="spiral-p.jpg"><img src="spiral-p.jpg" height="180" alt="The Spiral, portrait 402x874"></a> <a href="spiral-l.jpg"><img src="spiral-l.jpg" height="180" alt="The Spiral, landscape 874x402"></a> <a href="spiral-d.jpg"><img src="spiral-d.jpg" height="180" alt="The Spiral, desktop 1440x900"></a>
@@ -240,6 +354,16 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **What:** Bamboo trestles with awnings and lanterns, and a line of baskets that runs over everybody's heads.
 - **Where:** The Well's western deck, 109 m long, 211 m up.
 - **Why:** What is cooked in Kitchen Line comes to The Well on this wire.
+
+## Red Door
+
+<a href="red-door-p.jpg"><img src="red-door-p.jpg" height="180" alt="Red Door, portrait 402x874"></a> <a href="red-door-l.jpg"><img src="red-door-l.jpg" height="180" alt="Red Door, landscape 874x402"></a> <a href="red-door-d.jpg"><img src="red-door-d.jpg" height="180" alt="Red Door, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A tailor's stall under a green awning, barbers' banners down the wall and a red neon bowl over the lane.
+- **Where:** Red Door, 192 m up on the east cliff.
+- **Why:** Kang's district until mission 6: a street that eats late, a few steps from the theatre.
 
 ## The mask yard
 
@@ -341,6 +465,16 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **Where:** Inside the Foundry's round tower, 74 m up.
 - **Why:** The hill can be climbed, and the hooks go on from its top.
 
+## Riverside
+
+<a href="riverside-p.jpg"><img src="riverside-p.jpg" height="180" alt="Riverside, portrait 402x874"></a> <a href="riverside-l.jpg"><img src="riverside-l.jpg" height="180" alt="Riverside, landscape 874x402"></a> <a href="riverside-d.jpg"><img src="riverside-d.jpg" height="180" alt="Riverside, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A quay on one bank, boats with lamps, and the river.
+- **Where:** The bottom of the gorge, 64 m up.
+- **Why:** The sky is a strip far overhead, and by every door stands a packed bag.
+
 ## The floating market
 
 <a href="floating-market-p.jpg"><img src="floating-market-p.jpg" height="180" alt="The floating market, portrait 402x874"></a> <a href="floating-market-l.jpg"><img src="floating-market-l.jpg" height="180" alt="The floating market, landscape 874x402"></a> <a href="floating-market-d.jpg"><img src="floating-market-d.jpg" height="180" alt="The floating market, desktop 1440x900"></a>
@@ -381,3 +515,22 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **Where:** In the flooded round tower at the gorge's foot.
 - **Why:** Madam Rain's hall. The company cut the light, and she stayed.
 
+## Black Streets
+
+<a href="black-streets-p.jpg"><img src="black-streets-p.jpg" height="180" alt="Black Streets, portrait 402x874"></a> <a href="black-streets-l.jpg"><img src="black-streets-l.jpg" height="180" alt="Black Streets, landscape 874x402"></a> <a href="black-streets-d.jpg"><img src="black-streets-d.jpg" height="180" alt="Black Streets, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Dark boards over a buried river, a pool table that serves as a kitchen, and lights on the other bank.
+- **Where:** Black Streets, 18 m up, under the river street.
+- **Why:** Left in one night. A window that he lights stays lit.
+
+## First Station
+
+<a href="first-station-p.jpg"><img src="first-station-p.jpg" height="180" alt="First Station, portrait 402x874"></a> <a href="first-station-l.jpg"><img src="first-station-l.jpg" height="180" alt="First Station, landscape 874x402"></a> <a href="first-station-d.jpg"><img src="first-station-d.jpg" height="180" alt="First Station, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Stone piers like a cathedral's, and between them a hall of long tables under strings of bulbs and hanging sheets.
+- **Where:** Under the river, 7 m up: the lowest place in the city.
+- **Why:** Everybody above says this power station has drowned. A town eats in its light.

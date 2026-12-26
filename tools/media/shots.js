@@ -9,9 +9,11 @@ const MEDIA_SECTIONS = {};
 const MS = {
   /** he stands at `to` (a place by name, or [x, y, z, degrees]) and the game's own lens looks over his shoulder. o: turn (degrees the lens looks off his facing), pitch (degrees), zoom, rise, fov;
    *  look: he and the lens face that way (degrees), whatever way the place faces */
+  /** he is steered (right, ahead); on the large view the screen still speaks of keys */
+  steer(A, x, y) { const { input } = A.one, was = input.device; input.setTouchMove(x, y, true); input.device = was; },
   async behind(M, A, to, o = {}) {
     const m = { ...A.mark(to) }; if (o.look !== undefined) m.facing = (o.look * Math.PI) / 180;
-    const hold = MS.own(m.facing, o);
+    const hold = MS.own(m.facing, o); A._clear = o.clear !== false;
     M.cam(hold); await A.go(m, M, o); M.cam(hold); await M.secs(o.secs ?? 1);
     return m;
   },
@@ -123,7 +125,7 @@ const MS = {
     const F = A.g.fight; if (o.him) MS.him(A, o.him); let who = null; MS.watch(M, A, () => MS.chief(A, o.name), o.lens);
     if (o.head) {
       // (counted as beaten once already, so that what is said before it is short; then spoken to, and all of it skipped)
-      const [zone, id] = o.head.split('/'), won = A.one.visit.won.heads, m = A.mark(o.head), way = A.g.marks[o.head + '-in']; if (!won.includes(id)) won.push(id); A.clear(200);
+      const [zone, id] = o.head.split('/'), won = A.one.visit.won.heads, m = A.mark(o.head), way = A.g.marks[o.head + '-in']; if (!won.includes(id)) won.push(id); A.clear(200); /* (and no word of that on the screen) */ { const log = document.querySelector('.mmo-log'); if (log) log.style.visibility = 'hidden'; }
       M.cam({ yaw: m.facing + Math.PI, pitch: -0.1 }); await A.go(way || m, M, { most: 60, still: 20 });
       const find = () => F.foes.find((f) => f.alive && Math.hypot(f.pos.x - m.at.x, f.pos.y - m.at.y, f.pos.z - m.at.z) < 3); if (!(await M.until(find, 5400))) { M.note('no ' + id + '. There are ' + F.foes.map((f) => f.name).join(', ')); return null; }
       A.g.put({ at: { x: m.at.x + Math.sin(m.facing) * 2.4, y: m.at.y + 0.05, z: m.at.z + Math.cos(m.facing) * 2.4 }, facing: m.facing + Math.PI }); await M.frames(20); let him = find();
