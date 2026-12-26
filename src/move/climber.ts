@@ -81,6 +81,7 @@ export class Climber extends Mover {
   /** the jump that is held now took him off a wall or a hold: it opens no umbrella */
   private spent = false;
   private heldWas = 0;
+  /** how often he had jumped when he last stood */ private stood = 0;
   /** how often he had jumped when that press began */
   private jumpsWas = 0;
   /** the marked lip he has pressed for: his hands go to it */
@@ -184,7 +185,7 @@ export class Climber extends Mover {
     if (!c.isHeld('jump') || held < this.heldWas || this.grounded || this.drop > N.ledgeByItself) this.spent = false;
     if (!c.isHeld('jump') || held < this.heldWas) this.jumpsWas = this.jumps;
     this.heldWas = held;
-    super.tick(c, look);
+    super.tick(c, look); if (this.grounded) this.stood = this.jumps;
     if (this.flies || this.softly) this.stillFlies();
     this.watch(c);
   }
@@ -201,7 +202,7 @@ export class Climber extends Mover {
       default:
     }
     const st = this.st;
-    if (!this.grounded && (st === 'move' || st === 'dive' || st === 'dodge')) {
+    if (!this.grounded && (st === 'move' || st === 'dive' || st === 'dodge') && !this.stillWalks()) {
       if (this.takeLip(c, wx, wz, wl) || this.takeHolds(c, wx, wz, wl)) return;
       if (st === 'move' && this.takeWall(wx, wz, wl)) return;
       // far down a fall a jump has nothing to push on: it opens the umbrella, at once
@@ -443,6 +444,8 @@ export class Climber extends Mover {
     this.catchLip(lip, true);
     return true;
   }
+  /** Running down a stair or a slope his feet leave it for up to 0.2 s, and he ran up the wall beside him or took whatever edge was there: he hung by the end of a stone. With the floor so near under him and no jump he walks */
+  private stillWalks(): boolean { const p = this.pos; return this.stood === this.jumps && this.st === 'move' && this.drop <= N.ledgeByItself && !!this.place.phys.below(p.x, p.y + 0.3, p.z, 0.3 + N.walksOver); }
   /** he has pressed for a marked lip: his hands go there, whatever the stick does meanwhile */
   private goTo(lip: Lip, now: Lip | null): boolean {
     const p = this.pos, v = this.vel, up = lip.y - p.y;

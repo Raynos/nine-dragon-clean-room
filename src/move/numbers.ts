@@ -12,6 +12,7 @@ export const MOVES = {
   // ---- hands on a lip
   handReach: start(2.2, 'm', 'feet to the highest lip his hands close on: he is 1.75 m tall'),
   handLow: start(0.45, 'm', 'a lip lower than this is a step, and the controller walks up it'),
+  walksOver: start(0.8, 'm', 'the floor this near under his feet, off it without a jump: he is walking down it, his hands stay where they are, and he runs up no wall'),
   hangBelow: start(1.25, 'm', 'lips nearer the feet than this are gone over in one, with no hang'),
   handOut: start(0.55, 'm', 'plan: lip within 0.5 m of his hands; from the front of his body'),
   handOutFalling: start(0.95, 'm', 'a lunge at a lip as it goes by, on a pressed jump'),
