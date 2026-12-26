@@ -1,8 +1,54 @@
 # V3: the city alive, at the level of a big console game
 
-> **State:** open, 2026-12-25, 15:00. This is the plan being built. V2 is
-> proven on 314681a31: all twenty missions whole on the live game, each at
-> the first try, and the full tests green.
+> **State:** stopped by the owner's word, 2026-12-26. What is live
+> and what is left stands in the next section. The bar below is NOT
+> reached over the whole city.
+
+## Where it stopped, 26 December 2026
+
+**Live:** 53 rooms one walks into (on computers), the far city with real
+fronts, New Tower and theatre in their own form from afar, house
+entrances, less sky light on people under roofs, lamps that light askew
+walls, two places with dressed walls, feet on stairs, railings, fewer
+districts held at once on phones.
+
+**Proof:** ten walks, all green. Seven on 34702a927 (missions 1, 3, 4, 6
+and three city pieces, one by finger), three on 442d352ae (mission 1,
+mission 3 by finger, a city piece). After them only two small commits:
+443525ccc took the fuller plants back, 2d2c9a1e1 felt one floor column
+anew; 370 test files green on that tree. The rule that ends a fight nobody
+can reach was not needed in any walk. It was seen only in a set scene, and
+its part "comes another way" never.
+
+**Not reached, most visible first:**
+
+| What                  | State                                        |
+|-----------------------|----------------------------------------------|
+| Clothes               | Patch works close by; no ms, look not judged |
+| Drowned Market arrow  | 258 m told, 1,291 m walked once; patch, own  |
+|                       | test green, the arrow's other tests not run  |
+| Homes in the rock     | Trial seen, right direction; five changes    |
+| Bare walls            | 2 places done; tools and list ready          |
+| Rooms                 | Half have a bare back wall; five fish shops  |
+|                       | alike; Rope burn's curtain hides him         |
+| Phones                | 51 of 53 rooms shut; peak about 2.1 GB, goal |
+|                       | 1.6; no real phone, no Safari yet            |
+| Temple hall           | Plan approved, not built                     |
+| Coffin maker, north   | Approved; need new floors felt first         |
+| arch, three pavings   |                                              |
+| Slow pictures, ring   | About 10 a lap over 33 ms, goal 2            |
+| Edges                 | 20 open spots, 4 near a way; 18 deadly leaps |
+| Mission 6, the stair  | A clumsy player gets through within three    |
+|                       | tries in 17 to 19 of 30; one attacker at a   |
+|                       | time and a pause made it 24, the aim is 27   |
+| Fuller plants         | Taken back: too high on two balconies, over  |
+|                       | the street's limit, gaps at 40 m             |
+
+Patches and a README for each lane lie in the build machine's handover
+folder, under `v3/left/`. Each README names the commit its patch fits,
+what is green and what is missing.
+
+## The plan as it was
 
 25 December 2026. V2 made the zone playable: one open cube, twenty
 missions in it, all of them walked through on the live game. It did not
