@@ -1,10 +1,16 @@
 # The trailer
 
-Thirty seconds of Nine Dragon: the city from outside, the play, the heads
-of the districts, and the name. All of it is the running game. The music,
-the effects and the voices are the game's own.
-
 ![The cover of the trailer](nine-dragon-stack-30s-poster.jpg)
+
+## Nine Dragon in 30 s
+
+One city stands five hundred metres high over a dark bay, every street of
+it with its own trade and its own light. Hook from roof to roof, fall past
+ten storeys and open an umbrella, and cross blades with the people who run
+each district. Every shot is the running game; the music, the effects and
+the voices are its own.
+
+## The files
 
 - `nine-dragon-stack-30s.mp4`: the master, 1920x1080, with sound
 - `nine-dragon-stack-30s-web.mp4`: the same at a smaller size, for a page
