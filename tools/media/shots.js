@@ -60,9 +60,15 @@ const MS = {
     if (!(await M.until(() => is(), secs * 60))) { M.note('nothing offered like ' + re); return null; }
     const u = is(); u.press(); await M.frames(2); return u.word;
   },
+  /** to a thing the round map has a sign for, by its name, on the side from which it is offered: he walks round it until the word stands there */
+  async sits(M, A, from, name, words) {
+    await A.go(from, M); await M.secs(1.5); const pin = A.one.mmo.pins.find((p) => name.test(p.name)); if (!pin) { M.note('no sign called ' + name + '. There are ' + A.one.mmo.pins.map((p) => p.name).join(', ').slice(0, 400)); return null; }
+    for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4, p = pin.at; await A.go([p.x + Math.sin(a) * 1.5, p.y + 0.1, p.z + Math.cos(a) * 1.5, (a * 180) / Math.PI + 180], M, { still: 2 }); await M.frames(20); const u = A.one.playing?.use?.(); if (u && words.test(u.word)) { u.press(); await M.frames(2); return pin; } }
+    M.note('nobody asks him to sit'); return null;
+  },
   /** talks go on by themselves here: presses on until `till()` holds or nobody speaks any more */
   async talks(M, A, till = () => false, most = 60) {
-    for (let i = 0; i < most * 4; i++) { if (till()) return true; if (!A.one.words?.talking) { await M.frames(30); if (!A.one.words?.talking) return till(); } await A.tap('interact', M, 4); await M.frames(14); }
+    for (let i = 0; i < most * 4; i++) { if (till()) return true; if (!A.one.words?.talking) { await M.frames(30); if (!A.one.words?.talking) return till(); } document.querySelector('.talk-words')?.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); await M.frames(40); }
     return till();
   },
   /** a place to stand `far` m before a mark, on the side he can come from (from: another mark), and the way he looks at it there */

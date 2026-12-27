@@ -31,6 +31,7 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - [Station Road](#station-road)
 - [The Night Market](#the-night-market)
 - [The Dyers' Hall](#the-dyers-hall)
+- [Hum Street](#hum-street)
 - [The Spiral](#the-spiral)
 - [The Well](#the-well)
 - [The Long Line](#the-long-line)
@@ -302,6 +303,16 @@ Re-shoot: `node tools/media/shoot.mjs zone/` (see `../README.md`). Captions live
 - **What:** A vat of green dye steaming under long hanging cloths in every colour.
 - **Where:** The storey under the Night Market, 211 m up.
 - **Why:** The city's cloth is dyed here: lanterns, banners, the opera's robes.
+
+## Hum Street
+
+<a href="hum-street-p.jpg"><img src="hum-street-p.jpg" height="180" alt="Hum Street, portrait 402x874"></a> <a href="hum-street-l.jpg"><img src="hum-street-l.jpg" height="180" alt="Hum Street, landscape 874x402"></a> <a href="hum-street-d.jpg"><img src="hum-street-d.jpg" height="180" alt="Hum Street, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A lamp shop with a whole wall of lit shades, a noodle counter beside it, and people of the night shift on its stools.
+- **Where:** Hum Street, the electricians' district, 211 m up.
+- **Why:** The electricians live here, and nobody on this street sleeps.
 
 ## The Spiral
 
