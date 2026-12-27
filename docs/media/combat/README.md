@@ -45,10 +45,17 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - [Captain Yip](#captain-yip)
 - [Doctor Lin](#doctor-lin)
 - [Old Sze](#old-sze)
+- [Siu](#siu)
 - [General Mok](#general-mok)
 - [Tsang](#tsang)
 - [Luk](#luk)
 - [Mrs Yiu](#mrs-yiu)
+- [The stoker](#the-stoker)
+- [Fok](#fok)
+- [Szeto](#szeto)
+- [Kwok](#kwok)
+- [Yeung](#yeung)
+- [Tsui](#tsui)
 
 ## A cleaver
 
@@ -440,6 +447,16 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **Where:** Mission 15, in the Hanging Village.
 - **Why:** He is slow until somebody comes near him.
 
+## Siu
+
+<a href="siu-p.jpg"><img src="siu-p.jpg" height="180" alt="Siu, portrait 402x874"></a> <a href="siu-l.jpg"><img src="siu-l.jpg" height="180" alt="Siu, landscape 874x402"></a> <a href="siu-d.jpg"><img src="siu-d.jpg" height="180" alt="Siu, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Siu hangs from a scaffold in the air above him and is about to let go; the orange sign says Dodge.
+- **Where:** Mission 16, on the Kite Roofs.
+- **Why:** She fights from the walls and from the air.
+
 ## General Mok
 
 <a href="general-mok-p.jpg"><img src="general-mok-p.jpg" height="180" alt="General Mok, portrait 402x874"></a> <a href="general-mok-l.jpg"><img src="general-mok-l.jpg" height="180" alt="General Mok, landscape 874x402"></a> <a href="general-mok-d.jpg"><img src="general-mok-d.jpg" height="180" alt="General Mok, desktop 1440x900"></a>
@@ -479,4 +496,64 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **What:** Mrs Yiu steps in with a landing hook on her deck over the shaft, and the sign says Parry.
 - **Where:** The Well, level 7.
 - **Why:** The boats and ropes of The Well are hers.
+
+## The stoker
+
+<a href="stoker-p.jpg"><img src="stoker-p.jpg" height="180" alt="The stoker, portrait 402x874"></a> <a href="stoker-l.jpg"><img src="stoker-l.jpg" height="180" alt="The stoker, landscape 874x402"></a> <a href="stoker-d.jpg"><img src="stoker-d.jpg" height="180" alt="The stoker, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The stoker comes over the slag with his torch, molten streaks running down the heap behind; the sign says Dodge.
+- **Where:** The slag heap by the Foundry, level 12.
+- **Why:** The ground is as hot as he is, and only so many flames stay in his tank.
+
+## Fok
+
+<a href="fok-p.jpg"><img src="fok-p.jpg" height="180" alt="Fok, portrait 402x874"></a> <a href="fok-l.jpg"><img src="fok-l.jpg" height="180" alt="Fok, landscape 874x402"></a> <a href="fok-d.jpg"><img src="fok-d.jpg" height="180" alt="Fok, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Fok, in a watchman's cap, swings his stave on a narrow wet walk; he has a lamp to put down, and the sign says Parry.
+- **Where:** Black Streets, level 14.
+- **Why:** He prefers not to be seen, and teaches that too.
+
+## Szeto
+
+<a href="szeto-p.jpg"><img src="szeto-p.jpg" height="180" alt="Szeto, portrait 402x874"></a> <a href="szeto-l.jpg"><img src="szeto-l.jpg" height="180" alt="Szeto, landscape 874x402"></a> <a href="szeto-d.jpg"><img src="szeto-d.jpg" height="180" alt="Szeto, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Szeto throws a glowing rivet along a rusty gangway, and the sign says Dodge.
+- **Where:** Sparrow Town, level 16.
+- **Why:** What he throws can be parried and sent on.
+
+## Kwok
+
+<a href="kwok-p.jpg"><img src="kwok-p.jpg" height="180" alt="Kwok, portrait 402x874"></a> <a href="kwok-l.jpg"><img src="kwok-l.jpg" height="180" alt="Kwok, landscape 874x402"></a> <a href="kwok-d.jpg"><img src="kwok-d.jpg" height="180" alt="Kwok, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Kwok chops at him in shirt and tie before a gilded door, a guest crouching by the lit counter; the sign says Parry.
+- **Where:** The Golden Carp, level 17.
+- **Why:** He waits for the heavy blow that misses.
+
+## Yeung
+
+<a href="yeung-p.jpg"><img src="yeung-p.jpg" height="180" alt="Yeung, portrait 402x874"></a> <a href="yeung-l.jpg"><img src="yeung-l.jpg" height="180" alt="Yeung, landscape 874x402"></a> <a href="yeung-d.jpg"><img src="yeung-d.jpg" height="180" alt="Yeung, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Yeung cuts with a long blade and holds a cup of tea in the other hand; two bowls count what each of them has spilt.
+- **Where:** The Four Towers, level 18, in his hall over the bay.
+- **Why:** He teaches the half step: a dodge as the blow comes.
+
+## Tsui
+
+<a href="tsui-p.jpg"><img src="tsui-p.jpg" height="180" alt="Tsui, portrait 402x874"></a> <a href="tsui-l.jpg"><img src="tsui-l.jpg" height="180" alt="Tsui, landscape 874x402"></a> <a href="tsui-d.jpg"><img src="tsui-d.jpg" height="180" alt="Tsui, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Tsui comes at him with a staff across the practice mats, and three cards say to which of his moves she has an answer.
+- **Where:** Goodnight Bridge, level 20, in the practice room.
+- **Why:** Every fight of the show is planned here, and she plans hers as she goes.
 

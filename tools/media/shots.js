@@ -149,10 +149,12 @@ const MS = {
       A.g.put({ at: { x: m.at.x + Math.sin(m.facing) * 2.4, y: m.at.y + 0.05, z: m.at.z + Math.cos(m.facing) * 2.4 }, facing: m.facing + Math.PI }); await M.frames(20); let him = find();
       const held = () => { him = find() || him; return him.heldT > 0; }; for (let i = 0; i < 40 && held(); i++) { if (A.one.words.talking) document.querySelector('.talk-skip')?.click(); else await A.tap('interact', M, 3); await M.frames(10); }
       if (held()) M.note(id + ' does not begin'); await M.secs(1.2); MS.quiet(A); await M.until(() => !him.act, 600); M.note(him.name + ': ' + him.attacks.map((x) => x.id + ' ' + x.strike).join(', ')); if (o.hp) him.hp = him.maxHp * o.hp;
+      // (o.wild: a head who comes from where he likes is not set out: he waits for him at his mark, and for his own blow)
+      if (o.wild) { MS.quiet(A, false); A.g.put({ at: { ...m.at }, facing: m.facing }); MS.watch(M, A, find, o.lens); await M.secs(1); return MS.blow(M, A, { near: 6, ...o, id: o.blow }); }
       return MS.set(M, A, [him], { men: [[2.5, 0.15]], ...o, blow: o.blow ?? him.attacks[0].id });
     }
     if (!(await M.until(() => (who = MS.foes(A).find((f) => (o.name ? f.name.includes(o.name) : f.boss || f.warden))), 60 * 60))) { M.note('nobody to fight. There are ' + F.foes.map((f) => f.name + ' ' + f.st).join(', ')); return null; }
-    A.hideClutter(); MS.watch(M, A, () => MS.chief(A, o.name), o.lens); await A.stand(M, { still: 15, most: 30 });
+    A.hideClutter(); MS.watch(M, A, () => MS.chief(A, o.name), o.lens); await A.stand(M, { still: 15, most: o.most ?? 30 }); if (o.waits) await M.secs(o.waits);
     // (o.nigh: he does not wait for him, he goes up to him, so many metres off)
     if (o.nigh) { const h = A.g.hero.pos, d = Math.atan2(h.x - who.pos.x, h.z - who.pos.z); A.stay(null); A.g.put({ at: { x: who.pos.x + Math.sin(d) * o.nigh, y: who.pos.y + 0.05, z: who.pos.z + Math.cos(d) * o.nigh }, facing: d + Math.PI }); await M.frames(10); }
     if (o.tell !== undefined) { M.note(who.name + ': ' + who.attacks.map((a) => `${a.id} "${a.name}" ${a.strike}`).join('; ')); }
