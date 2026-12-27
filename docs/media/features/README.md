@@ -38,9 +38,11 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - [Letters for upstairs](#letters-for-upstairs)
 - [Twelve breaths](#twelve-breaths)
 - [Looking out](#looking-out)
+- [The paper dragon](#the-paper-dragon)
 - [Rain](#rain)
 - [Sitting down](#sitting-down)
 - [The iron flower](#the-iron-flower)
+- [Up the wall](#up-the-wall)
 
 ## From hold to hold
 
@@ -362,6 +364,16 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - **Where:** The Mill Roofs, 454 m up.
 - **Why:** There are viewpoints in every district, and each shows him what lies round it.
 
+## The paper dragon
+
+<a href="paper-dragon-p.jpg"><img src="paper-dragon-p.jpg" height="180" alt="The paper dragon, portrait 402x874"></a> <a href="paper-dragon-l.jpg"><img src="paper-dragon-l.jpg" height="180" alt="The paper dragon, landscape 874x402"></a> <a href="paper-dragon-d.jpg"><img src="paper-dragon-d.jpg" height="180" alt="The paper dragon, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A dragon of lit paper goes through the square on its poles after a shining pearl, and people on the benches turn to look.
+- **Where:** Dragon Gate Square.
+- **Why:** The gate has its name from it. The people carry it for themselves, not for him.
+
 ## Rain
 
 <a href="rain-p.jpg"><img src="rain-p.jpg" height="180" alt="Rain, portrait 402x874"></a> <a href="rain-l.jpg"><img src="rain-l.jpg" height="180" alt="Rain, landscape 874x402"></a> <a href="rain-d.jpg"><img src="rain-d.jpg" height="180" alt="Rain, desktop 1440x900"></a>
@@ -391,4 +403,14 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - **What:** Melted iron thrown over the yard comes down as sparks round him, between the brick houses and the iron stair.
 - **Where:** The yard under the iron stair, in the Foundry.
 - **Why:** Whoever brings the founders old pans sees it five times in a row.
+
+## Up the wall
+
+<a href="wall-run-p.jpg"><img src="wall-run-p.jpg" height="180" alt="Up the wall, portrait 402x874"></a> <a href="wall-run-l.jpg"><img src="wall-run-l.jpg" height="180" alt="Up the wall, landscape 874x402"></a> <a href="wall-run-d.jpg"><img src="wall-run-d.jpg" height="180" alt="Up the wall, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He runs up a house front past balconies, plants and washing, with the lamps of the market beside him.
+- **Where:** West Market.
+- **Why:** Up a wall, or along it: with the hook and the umbrella it makes a way of every house.
 

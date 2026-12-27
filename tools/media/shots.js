@@ -140,7 +140,7 @@ const MS = {
    * o.name: part of his name; o.blow: the id of the blow, or a list; o.force: he is told to strike with it as soon as he stands before him (else it waits for his own); o.left, o.near, o.secs as for MS.blow; o.lens as for MS.watch
    */
   async boss(M, A, o = {}) {
-    const F = A.g.fight; if (o.him) MS.him(A, o.him); let who = null; MS.watch(M, A, () => MS.chief(A, o.name), o.lens);
+    const F = A.g.fight; A._clear = true; if (o.him) MS.him(A, o.him); let who = null; MS.watch(M, A, () => MS.chief(A, o.name), o.lens);
     if (o.head) {
       // (counted as beaten once already, so that what is said before it is short; then spoken to, and all of it skipped)
       const [zone, id] = o.head.split('/'), won = A.one.visit.won.heads, m = A.mark(o.head), way = A.g.marks[o.head + '-in']; if (!won.includes(id)) won.push(id); A.clear(200); /* (and no word of that on the screen) */ { const log = document.querySelector('.mmo-log'); if (log) log.style.visibility = 'hidden'; }
@@ -153,6 +153,8 @@ const MS = {
     }
     if (!(await M.until(() => (who = MS.foes(A).find((f) => (o.name ? f.name.includes(o.name) : f.boss || f.warden))), 60 * 60))) { M.note('nobody to fight. There are ' + F.foes.map((f) => f.name + ' ' + f.st).join(', ')); return null; }
     A.hideClutter(); MS.watch(M, A, () => MS.chief(A, o.name), o.lens); await A.stand(M, { still: 15, most: 30 });
+    // (o.nigh: he does not wait for him, he goes up to him, so many metres off)
+    if (o.nigh) { const h = A.g.hero.pos, d = Math.atan2(h.x - who.pos.x, h.z - who.pos.z); A.stay(null); A.g.put({ at: { x: who.pos.x + Math.sin(d) * o.nigh, y: who.pos.y + 0.05, z: who.pos.z + Math.cos(d) * o.nigh }, facing: d + Math.PI }); await M.frames(10); }
     if (o.tell !== undefined) { M.note(who.name + ': ' + who.attacks.map((a) => `${a.id} "${a.name}" ${a.strike}`).join('; ')); }
     if (o.force) { MS.quiet(A); await M.until(() => !who.act, 600); if (o.at) { const p = MS.by(A, o.at); who.stays(p); } MS.strike(A, who, o.blow, o.wind); }
     return MS.blow(M, A, { near: 9, ...o, id: o.blow });

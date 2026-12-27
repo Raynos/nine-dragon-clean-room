@@ -46,8 +46,8 @@ that. Where something is weak, the caption says so and starts "Weak:".
 | [clips/](clips/README.md)       | Gameplay videos, 10 s or less        |
 | [trailer/](trailer/README.md)   | The trailer, with sound              |
 
-166 stills in 497 pictures: 47 in `zone/`, 23 in `golden/`, 28 in `hud/`,
-32 in `combat/` and 36 in `features/`. Beside them stand 22 clips, and the
+179 stills in 536 pictures: 47 in `zone/`, 23 in `golden/`, 28 in `hud/`,
+43 in `combat/` and 38 in `features/`. Beside them stand 22 clips, and the
 trailer in three files.
 
 ## What is not here yet

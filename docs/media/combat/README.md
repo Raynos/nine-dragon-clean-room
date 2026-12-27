@@ -36,8 +36,19 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - [Nine Dragons](#nine-dragons)
 - [Zhen](#zhen)
 - [Kang](#kang)
+- [Madam Rain](#madam-rain)
+- [Foreman Wu](#foreman-wu)
+- [The winchman on the roof](#the-winchman-on-the-roof)
+- [Brother Shek](#brother-shek)
+- [Lady Sung](#lady-sung)
+- [Master Lo](#master-lo)
+- [Captain Yip](#captain-yip)
+- [Doctor Lin](#doctor-lin)
+- [Old Sze](#old-sze)
+- [General Mok](#general-mok)
 - [Tsang](#tsang)
 - [Luk](#luk)
+- [Mrs Yiu](#mrs-yiu)
 
 ## A cleaver
 
@@ -339,6 +350,106 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **Where:** Mission 3, before the red door that gives the district its name.
 - **Why:** He teaches the stop: to stand still when the blow comes.
 
+## Madam Rain
+
+<a href="madam-rain-p.jpg"><img src="madam-rain-p.jpg" height="180" alt="Madam Rain, portrait 402x874"></a> <a href="madam-rain-l.jpg"><img src="madam-rain-l.jpg" height="180" alt="Madam Rain, landscape 874x402"></a> <a href="madam-rain-d.jpg"><img src="madam-rain-d.jpg" height="180" alt="Madam Rain, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Above the water there is nothing of her: only her reflection shows in the black floor, and he turns his sword to where she must stand.
+- **Where:** Mission 4, in the Drowned Market.
+- **Why:** One reads her from below: rings at her feet, and a figure upside down.
+
+## Foreman Wu
+
+<a href="foreman-wu-p.jpg"><img src="foreman-wu-p.jpg" height="180" alt="Foreman Wu, portrait 402x874"></a> <a href="foreman-wu-l.jpg"><img src="foreman-wu-l.jpg" height="180" alt="Foreman Wu, landscape 874x402"></a> <a href="foreman-wu-d.jpg"><img src="foreman-wu-d.jpg" height="180" alt="Foreman Wu, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Between the live rows he stands on a rubber mat, and Foreman Wu pushes at him with a long pole; the sign says Parry.
+- **Where:** Mission 5, on Hum Street.
+- **Why:** The floor belongs to him: whoever steps between the yellow lines is burnt.
+
+## The winchman on the roof
+
+<a href="the-winchman-p.jpg"><img src="the-winchman-p.jpg" height="180" alt="The winchman on the roof, portrait 402x874"></a> <a href="the-winchman-l.jpg"><img src="the-winchman-l.jpg" height="180" alt="The winchman on the roof, landscape 874x402"></a> <a href="the-winchman-d.jpg"><img src="the-winchman-d.jpg" height="180" alt="The winchman on the roof, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A bald winchman hauls at his cable over a glass roof, with a crowd under their feet and the towers behind.
+- **Where:** Mission 7, on the roof of a hall at Red Door.
+- **Why:** What he catches he hauls to the edge.
+
+## Brother Shek
+
+<a href="brother-shek-p.jpg"><img src="brother-shek-p.jpg" height="180" alt="Brother Shek, portrait 402x874"></a> <a href="brother-shek-l.jpg"><img src="brother-shek-l.jpg" height="180" alt="Brother Shek, landscape 874x402"></a> <a href="brother-shek-d.jpg"><img src="brother-shek-d.jpg" height="180" alt="Brother Shek, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Brother Shek stands four metres off in his temple yard and comes for the blade; the sign says Parry.
+- **Where:** Mission 8, in Temple Street.
+- **Why:** He teaches the wrap: a parry, and then the heavy blow.
+
+## Lady Sung
+
+<a href="lady-sung-p.jpg"><img src="lady-sung-p.jpg" height="180" alt="Lady Sung, portrait 402x874"></a> <a href="lady-sung-l.jpg"><img src="lady-sung-l.jpg" height="180" alt="Lady Sung, landscape 874x402"></a> <a href="lady-sung-d.jpg"><img src="lady-sung-d.jpg" height="180" alt="Lady Sung, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Lady Sung in white turns on a red floor with her sleeve flying, while people watch from the billiard tables.
+- **Where:** Mission 9, in the billiard hall of Riverside.
+- **Why:** Half of what she begins is a lie, and she teaches it.
+
+## Master Lo
+
+<a href="master-lo-p.jpg"><img src="master-lo-p.jpg" height="180" alt="Master Lo, portrait 402x874"></a> <a href="master-lo-l.jpg"><img src="master-lo-l.jpg" height="180" alt="Master Lo, landscape 874x402"></a> <a href="master-lo-d.jpg"><img src="master-lo-d.jpg" height="180" alt="Master Lo, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Master Lo swings an iron that is still hot, and the open furnace glows across the whole wall behind him.
+- **Where:** Mission 10, in the Foundry.
+- **Why:** He takes a light blow and goes on with his own.
+
+## Captain Yip
+
+<a href="captain-yip-p.jpg"><img src="captain-yip-p.jpg" height="180" alt="Captain Yip, portrait 402x874"></a> <a href="captain-yip-l.jpg"><img src="captain-yip-l.jpg" height="180" alt="Captain Yip, landscape 874x402"></a> <a href="captain-yip-d.jpg"><img src="captain-yip-d.jpg" height="180" alt="Captain Yip, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Captain Yip comes along a grated walk with her pike level, under a string of bulbs in a flooded vault; the sign says Parry.
+- **Where:** Mission 12, by First Station.
+- **Why:** She teaches the turn: past the blow and to its side.
+
+## Doctor Lin
+
+<a href="doctor-lin-p.jpg"><img src="doctor-lin-p.jpg" height="180" alt="Doctor Lin, portrait 402x874"></a> <a href="doctor-lin-l.jpg"><img src="doctor-lin-l.jpg" height="180" alt="Doctor Lin, landscape 874x402"></a> <a href="doctor-lin-d.jpg"><img src="doctor-lin-d.jpg" height="180" alt="Doctor Lin, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Doctor Lin in green, with one short blade, attacks between his operating table and the tiled wall while somebody lies on it.
+- **Where:** Mission 14, in the White Wards.
+- **Why:** He never does the same twice.
+
+## Old Sze
+
+<a href="old-sze-p.jpg"><img src="old-sze-p.jpg" height="180" alt="Old Sze, portrait 402x874"></a> <a href="old-sze-l.jpg"><img src="old-sze-l.jpg" height="180" alt="Old Sze, landscape 874x402"></a> <a href="old-sze-d.jpg"><img src="old-sze-d.jpg" height="180" alt="Old Sze, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** On a plank walk along the cliff the old man sweeps a lead on its line over the boards, and the green sign says Jump. Weak: he stands small in it.
+- **Where:** Mission 15, in the Hanging Village.
+- **Why:** He is slow until somebody comes near him.
+
+## General Mok
+
+<a href="general-mok-p.jpg"><img src="general-mok-p.jpg" height="180" alt="General Mok, portrait 402x874"></a> <a href="general-mok-l.jpg"><img src="general-mok-l.jpg" height="180" alt="General Mok, landscape 874x402"></a> <a href="general-mok-d.jpg"><img src="general-mok-d.jpg" height="180" alt="General Mok, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The general stands on a pool with a hand on his sword, rings run out from his feet, and the sign over his cut says Parry.
+- **Where:** Mission 17, in the Cloud Gardens over the bay.
+- **Why:** One cut, charged to the end: he waits for it longer than anybody.
+
 ## Tsang
 
 <a href="tsang-p.jpg"><img src="tsang-p.jpg" height="180" alt="Tsang, portrait 402x874"></a> <a href="tsang-l.jpg"><img src="tsang-l.jpg" height="180" alt="Tsang, landscape 874x402"></a> <a href="tsang-d.jpg"><img src="tsang-d.jpg" height="180" alt="Tsang, desktop 1440x900"></a>
@@ -358,4 +469,14 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **What:** Luk swings the pole on his shoulders with a full can on either end, between stacks of rice sacks.
 - **Where:** West Market, level 4.
 - **Why:** Whoever carries rice here pays him.
+
+## Mrs Yiu
+
+<a href="mrs-yiu-p.jpg"><img src="mrs-yiu-p.jpg" height="180" alt="Mrs Yiu, portrait 402x874"></a> <a href="mrs-yiu-l.jpg"><img src="mrs-yiu-l.jpg" height="180" alt="Mrs Yiu, landscape 874x402"></a> <a href="mrs-yiu-d.jpg"><img src="mrs-yiu-d.jpg" height="180" alt="Mrs Yiu, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Mrs Yiu steps in with a landing hook on her deck over the shaft, and the sign says Parry.
+- **Where:** The Well, level 7.
+- **Why:** The boats and ropes of The Well are hers.
 
