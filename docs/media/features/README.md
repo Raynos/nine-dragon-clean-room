@@ -42,7 +42,9 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - [Rain](#rain)
 - [Sitting down](#sitting-down)
 - [The iron flower](#the-iron-flower)
+- [Head first](#head-first)
 - [Up the wall](#up-the-wall)
+- [Something hidden](#something-hidden)
 
 ## From hold to hold
 
@@ -404,6 +406,16 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - **Where:** The yard under the iron stair, in the Foundry.
 - **Why:** Whoever brings the founders old pans sees it five times in a row.
 
+## Head first
+
+<a href="dive-p.jpg"><img src="dive-p.jpg" height="180" alt="Head first, portrait 402x874"></a> <a href="dive-l.jpg"><img src="dive-l.jpg" height="180" alt="Head first, landscape 874x402"></a> <a href="dive-d.jpg"><img src="dive-d.jpg" height="180" alt="Head first, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He falls head first between the towers, with the lit streets far under him.
+- **Where:** The western gorge, from the height of the start square.
+- **Why:** It is the quickest way down, and the umbrella opens at the end of it.
+
 ## Up the wall
 
 <a href="wall-run-p.jpg"><img src="wall-run-p.jpg" height="180" alt="Up the wall, portrait 402x874"></a> <a href="wall-run-l.jpg"><img src="wall-run-l.jpg" height="180" alt="Up the wall, landscape 874x402"></a> <a href="wall-run-d.jpg"><img src="wall-run-d.jpg" height="180" alt="Up the wall, desktop 1440x900"></a>
@@ -414,3 +426,12 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - **Where:** West Market.
 - **Why:** Up a wall, or along it: with the hook and the umbrella it makes a way of every house.
 
+## Something hidden
+
+<a href="find-p.jpg"><img src="find-p.jpg" height="180" alt="Something hidden, portrait 402x874"></a> <a href="find-l.jpg"><img src="find-l.jpg" height="180" alt="Something hidden, landscape 874x402"></a> <a href="find-d.jpg"><img src="find-d.jpg" height="180" alt="Something hidden, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A shaft of light and a gold ring stand on a satchel that somebody left behind the benches, and the word is Open.
+- **Where:** Behind the benches of the Chess Yard.
+- **Why:** A lookout shows the hidden things round it on the map: getting there is his affair.

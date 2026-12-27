@@ -46,8 +46,8 @@ that. Where something is weak, the caption says so and starts "Weak:".
 | [clips/](clips/README.md)       | Gameplay videos, 10 s or less        |
 | [trailer/](trailer/README.md)   | The trailer, with sound              |
 
-186 stills in 557 pictures: 47 in `zone/`, 23 in `golden/`, 28 in `hud/`,
-50 in `combat/` and 38 in `features/`. Beside them stand 22 clips, and the
+191 stills in 571 pictures: 47 in `zone/`, 23 in `golden/`, 28 in `hud/`,
+54 in `combat/` and 39 in `features/`. Beside them stand 22 clips, and the
 trailer in three files.
 
 ## What is not here yet
@@ -70,6 +70,7 @@ None. Every section holds its floor in every view.
 ## Single-view shots
 
 - `hud/techniques`: On a computer each technique has a key of its own.
+- `combat/rail-king`: On a desktop most of the train's roof is missing under them.
 
 ## Hooks added
 

@@ -35,6 +35,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - [Lantern Sweep](#lantern-sweep)
 - [Nine Dragons](#nine-dragons)
 - [Zhen](#zhen)
+- [The Rail King](#the-rail-king)
 - [Kang](#kang)
 - [Madam Rain](#madam-rain)
 - [Foreman Wu](#foreman-wu)
@@ -49,13 +50,16 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - [General Mok](#general-mok)
 - [Tsang](#tsang)
 - [Luk](#luk)
+- [Pui](#pui)
 - [Mrs Yiu](#mrs-yiu)
+- [Chow](#chow)
 - [The stoker](#the-stoker)
 - [Fok](#fok)
 - [Szeto](#szeto)
 - [Kwok](#kwok)
 - [Yeung](#yeung)
 - [Tsui](#tsui)
+- [Mak](#mak)
 
 ## A cleaver
 
@@ -347,6 +351,16 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **Where:** The first mission, on the wooden roof over the start square.
 - **Why:** She beats him, and he falls through the whole city: that is how the game begins. She has no health bar here, for no blow of his ends this fight.
 
+## The Rail King
+
+<a href="rail-king-p.jpg"><img src="rail-king-p.jpg" height="180" alt="The Rail King, portrait 402x874"></a> <a href="rail-king-l.jpg"><img src="rail-king-l.jpg" height="180" alt="The Rail King, landscape 874x402"></a>
+
+(portrait 402x874; landscape 874x402. Single view: On a desktop most of the train's roof is missing under them.)
+
+- **What:** A bald giant swings a length of rail level across the roof of the train, with the city going by.
+- **Where:** Mission 2, on the ring line.
+- **Why:** Whoever learns to go under the rail has learned to slide.
+
 ## Kang
 
 <a href="kang-p.jpg"><img src="kang-p.jpg" height="180" alt="Kang, portrait 402x874"></a> <a href="kang-l.jpg"><img src="kang-l.jpg" height="180" alt="Kang, landscape 874x402"></a> <a href="kang-d.jpg"><img src="kang-d.jpg" height="180" alt="Kang, desktop 1440x900"></a>
@@ -487,6 +501,16 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **Where:** West Market, level 4.
 - **Why:** Whoever carries rice here pays him.
 
+## Pui
+
+<a href="pui-p.jpg"><img src="pui-p.jpg" height="180" alt="Pui, portrait 402x874"></a> <a href="pui-l.jpg"><img src="pui-l.jpg" height="180" alt="Pui, landscape 874x402"></a> <a href="pui-d.jpg"><img src="pui-d.jpg" height="180" alt="Pui, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Pui swings a wrecking bar from behind a bald man with an axe, one of the fire watch, and the whole Night Market goes on behind them.
+- **Where:** The Night Market, level 5.
+- **Why:** The fire watch fights as one line of four people. They are there once the second mission is done.
+
 ## Mrs Yiu
 
 <a href="mrs-yiu-p.jpg"><img src="mrs-yiu-p.jpg" height="180" alt="Mrs Yiu, portrait 402x874"></a> <a href="mrs-yiu-l.jpg"><img src="mrs-yiu-l.jpg" height="180" alt="Mrs Yiu, landscape 874x402"></a> <a href="mrs-yiu-d.jpg"><img src="mrs-yiu-d.jpg" height="180" alt="Mrs Yiu, desktop 1440x900"></a>
@@ -496,6 +520,16 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **What:** Mrs Yiu steps in with a landing hook on her deck over the shaft, and the sign says Parry.
 - **Where:** The Well, level 7.
 - **Why:** The boats and ropes of The Well are hers.
+
+## Chow
+
+<a href="chow-p.jpg"><img src="chow-p.jpg" height="180" alt="Chow, portrait 402x874"></a> <a href="chow-l.jpg"><img src="chow-l.jpg" height="180" alt="Chow, landscape 874x402"></a> <a href="chow-d.jpg"><img src="chow-d.jpg" height="180" alt="Chow, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** In a passage two metres wide Chow strikes from the left with an iron, and the sign says Parry.
+- **Where:** Coffin Row, level 10.
+- **Why:** He fights from touching distance, and teaches it.
 
 ## The stoker
 
@@ -557,3 +591,12 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 - **Where:** Goodnight Bridge, level 20, in the practice room.
 - **Why:** Every fight of the show is planned here, and she plans hers as she goes.
 
+## Mak
+
+<a href="mak-p.jpg"><img src="mak-p.jpg" height="180" alt="Mak, portrait 402x874"></a> <a href="mak-l.jpg"><img src="mak-l.jpg" height="180" alt="Mak, landscape 874x402"></a> <a href="mak-d.jpg"><img src="mak-d.jpg" height="180" alt="Mak, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Mak has come in behind him with a mallet raised for one blow, and the sign says Parry; the counter shows three wedges.
+- **Where:** The New Tower, level 18, in his round room of twelve doors.
+- **Why:** He comes through whichever door he likes, and a wedge under one shuts three.
