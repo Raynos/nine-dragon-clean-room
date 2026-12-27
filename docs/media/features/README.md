@@ -21,11 +21,21 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - [The man in the tank](#the-man-in-the-tank)
 - [Twelve a minute](#twelve-a-minute)
 - [Nine misses](#nine-misses)
+- [Half a house](#half-a-house)
 - [A hundred drawers](#a-hundred-drawers)
 - [The darkroom](#the-darkroom)
 - [The cricket seller](#the-cricket-seller)
 - [The smith](#the-smith)
 - [The tailor](#the-tailor)
+- [A bowl of noodles](#a-bowl-of-noodles)
+- [Dice](#dice)
+- [Three cards](#three-cards)
+- [A kite fight](#a-kite-fight)
+- [Through the hoops](#through-the-hoops)
+- [The bad rivet](#the-bad-rivet)
+- [Letters for upstairs](#letters-for-upstairs)
+- [Twelve breaths](#twelve-breaths)
+- [Looking out](#looking-out)
 
 ## From hold to hold
 
@@ -177,6 +187,16 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - **Where:** The roofs of the east cliff. A side story of level 17.
 - **Why:** He missed on purpose.
 
+## Half a house
+
+<a href="half-a-house-p.jpg"><img src="half-a-house-p.jpg" height="180" alt="Half a house, portrait 402x874"></a> <a href="half-a-house-l.jpg"><img src="half-a-house-l.jpg" height="180" alt="Half a house, landscape 874x402"></a> <a href="half-a-house-d.jpg"><img src="half-a-house-d.jpg" height="180" alt="Half a house, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He has carried their words from one half of the room to the other, and now two answers wait, both his own.
+- **Where:** Under Goodnight Bridge. A side story of level 13.
+- **Why:** He carries their messages, and may one day leave one out.
+
 ## A hundred drawers
 
 <a href="room-drawers-p.jpg"><img src="room-drawers-p.jpg" height="180" alt="A hundred drawers, portrait 402x874"></a> <a href="room-drawers-l.jpg"><img src="room-drawers-l.jpg" height="180" alt="A hundred drawers, landscape 874x402"></a> <a href="room-drawers-d.jpg"><img src="room-drawers-d.jpg" height="180" alt="A hundred drawers, desktop 1440x900"></a>
@@ -226,4 +246,94 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - **What:** Coats and bales of cloth in a pink-lit shop front, tea and lemons at the next one, and the word Clothes over him.
 - **Where:** Dragon Gate Square.
 - **Why:** He dyes the coat one has: it is still the same coat.
+
+## A bowl of noodles
+
+<a href="noodles-p.jpg"><img src="noodles-p.jpg" height="180" alt="A bowl of noodles, portrait 402x874"></a> <a href="noodles-l.jpg"><img src="noodles-l.jpg" height="180" alt="A bowl of noodles, landscape 874x402"></a> <a href="noodles-d.jpg"><img src="noodles-d.jpg" height="180" alt="A bowl of noodles, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Steam and hanging pans behind a striped awning, a bowl painted on the sign, and the word Eat.
+- **Where:** Dragon Gate Square.
+- **Why:** One eats standing, and it helps for some minutes.
+
+## Dice
+
+<a href="dice-p.jpg"><img src="dice-p.jpg" height="180" alt="Dice, portrait 402x874"></a> <a href="dice-l.jpg"><img src="dice-l.jpg" height="180" alt="Dice, landscape 874x402"></a> <a href="dice-d.jpg"><img src="dice-d.jpg" height="180" alt="Dice, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Three dice on a red plate, two players and the dealer round the green table, and three bets to choose from with what each pays.
+- **Where:** The tables of Dragon Gate Square.
+- **Why:** The house stops him by itself: one night costs a fifth of his coins at most.
+
+## Three cards
+
+<a href="cards-p.jpg"><img src="cards-p.jpg" height="180" alt="Three cards, portrait 402x874"></a> <a href="cards-l.jpg"><img src="cards-l.jpg" height="180" alt="Three cards, landscape 874x402"></a> <a href="cards-d.jpg"><img src="cards-d.jpg" height="180" alt="Three cards, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A green table under a lamp, his hat at its corner, and the stake he may set before the cards are dealt.
+- **Where:** The yard of the Drowned Market.
+- **Why:** Whoever sits across touches his ear when he lies. Mostly.
+
+## A kite fight
+
+<a href="kite-fight-p.jpg"><img src="kite-fight-p.jpg" height="180" alt="A kite fight, portrait 402x874"></a> <a href="kite-fight-l.jpg"><img src="kite-fight-l.jpg" height="180" alt="A kite fight, landscape 874x402"></a> <a href="kite-fight-d.jpg"><img src="kite-fight-d.jpg" height="180" alt="A kite fight, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** His kite with its red tail hangs in the dusk beside a tower, the other man's line runs across it, and the moment has come to pull.
+- **Where:** The cliff of the kite makers.
+- **Why:** One steers over the other's line and pulls. Three flyers, each better than the last.
+
+## Through the hoops
+
+<a href="race-p.jpg"><img src="race-p.jpg" height="180" alt="Through the hoops, portrait 402x874"></a> <a href="race-l.jpg"><img src="race-l.jpg" height="180" alt="Through the hoops, landscape 874x402"></a> <a href="race-d.jpg"><img src="race-d.jpg" height="180" alt="Through the hoops, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A hoop as high as two men, hung with red lanterns: the first gate of a race over the roofs.
+- **Where:** Kite Roofs, under the wind engines.
+- **Why:** By hook and under the umbrella against the clock: bronze, silver, gold.
+
+## The bad rivet
+
+<a href="rivets-p.jpg"><img src="rivets-p.jpg" height="180" alt="The bad rivet, portrait 402x874"></a> <a href="rivets-l.jpg"><img src="rivets-l.jpg" height="180" alt="The bad rivet, landscape 874x402"></a> <a href="rivets-d.jpg"><img src="rivets-d.jpg" height="180" alt="The bad rivet, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Before a board of old switches he taps along a row of rivets, listens for the loose ones, and marks three.
+- **Where:** First Station, under the river.
+- **Why:** One hears it, and whoever plays without sound sees it shiver.
+
+## Letters for upstairs
+
+<a href="sorting-p.jpg"><img src="sorting-p.jpg" height="180" alt="Letters for upstairs, portrait 402x874"></a> <a href="sorting-l.jpg"><img src="sorting-l.jpg" height="180" alt="Letters for upstairs, landscape 874x402"></a> <a href="sorting-d.jpg"><img src="sorting-d.jpg" height="180" alt="Letters for upstairs, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The letter office behind its counter: a wall of boxes, sacks of post, and a clerk whose letters he may sort against the clock.
+- **Where:** Letter Walk, in the New Tower.
+- **Why:** Against the clock, and the drawings are others each time.
+
+## Twelve breaths
+
+<a href="breaths-p.jpg"><img src="breaths-p.jpg" height="180" alt="Twelve breaths, portrait 402x874"></a> <a href="breaths-l.jpg"><img src="breaths-l.jpg" height="180" alt="Twelve breaths, landscape 874x402"></a> <a href="breaths-d.jpg"><img src="breaths-d.jpg" height="180" alt="Twelve breaths, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A ring closes in the click of the street, and when it shuts he presses the bag: twelve breaths for the bed in front of him.
+- **Where:** The White Wards.
+- **Why:** One hears that click all through the district, and here one learns what it is.
+
+## Looking out
+
+<a href="viewpoint-p.jpg"><img src="viewpoint-p.jpg" height="180" alt="Looking out, portrait 402x874"></a> <a href="viewpoint-l.jpg"><img src="viewpoint-l.jpg" height="180" alt="Looking out, landscape 874x402"></a> <a href="viewpoint-d.jpg"><img src="viewpoint-d.jpg" height="180" alt="Looking out, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** A telescope and a shaft of light mark the lookout, and behind the rail stands the whole lit city over the bay.
+- **Where:** The Mill Roofs, 454 m up.
+- **Why:** There are viewpoints in every district, and each shows him what lies round it.
 
