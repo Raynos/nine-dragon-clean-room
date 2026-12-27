@@ -47,13 +47,13 @@
     },
     /**
      * A lens on two who fight: beside the line between them and a little before him, so that his face is seen; it follows slowly, and comes nearer than a
-     * wall behind it. o.side: 1 or -1, which side of the line; o.front (0..1): how far round to his face; o.far, o.up, o.orbit (radians a second)
+     * wall behind it. o.side: 1 or -1, which side of the line; o.front (0..1): how far round to his face; o.lean (0 him, 1 the foe): whom the lens keeps nearer the middle; o.far, o.up, o.orbit (radians a second)
      */
     duel(M, foe, o = {}) {
       const { side = 1, front = 0.35, up = 1.5, low = 1.05, orbit = 0, soft = 0.045 } = o; let ang = null, mid = null, far = null, h0 = H.frame;
       return S.rig(M, () => {
         const a = S.feet, f = foe(), b = f ? V(f.pos) : a, d = Math.hypot(b[0] - a[0], b[2] - a[2]), line = f && d > 0.3 ? Math.atan2(b[0] - a[0], b[2] - a[2]) : ang === null ? A.g.hero.facing : ang - side * (Math.PI / 2 - front) - orbit * (H.frame - h0) / 60;
-        const want = line + side * (Math.PI / 2 - front) + orbit * (H.frame - h0) / 60, m = a.map((v, i) => v + (b[i] - v) * 0.5 * Math.min(1, 5 / Math.max(1, d))), r = Math.min(o.most ?? 9, Math.max(o.far ?? 3.1, Math.min(9, d) * 0.85 + 1.3));
+        const want = line + side * (Math.PI / 2 - front) + orbit * (H.frame - h0) / 60, m = a.map((v, i) => v + (b[i] - v) * (o.lean ?? 0.5) * Math.min(1, 5 / Math.max(1, d))), r = Math.min(o.most ?? 9, Math.max(o.far ?? 3.1, Math.min(9, d) * 0.85 + 1.3));
         if (ang === null) { ang = want; mid = m; far = r; } else { ang += Math.atan2(Math.sin(want - ang), Math.cos(want - ang)) * soft; mid = S.mix(mid, m, 0.1); far += (r - far) * 0.06; }
         const at = [mid[0], mid[1] + low, mid[2]], pos = S.clearOf(at, S.inside(o.room, [mid[0] + Math.sin(ang) * far, mid[1] + up, mid[2] + Math.cos(ang) * far])); return { pos, at, fov: o.fov ?? 46 };
       }, { live: true, quick: o.quick ?? 0.25 });

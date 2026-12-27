@@ -39,8 +39,11 @@ Times are seconds. 16 shots and the card.
    bass.
 5. 8.3, 3 beats, **hook**. Three hooks in a row from roof edge to roof
    edge beside the square, the lens flying at his side.
-6. 10.0, 3 beats, **train**. The Rail King on the roof of the 6:10, the
-   city streaming past. Blade against steel, then a cut.
+6. 10.0, 3 beats, **train**. The Rail King on the roof of the 6:10.
+   The lens stands over the edge of the roof, on the King's side: Ren
+   Tao's face, the King in profile, the lit windows under them, the next
+   coach behind, the city going by. Three cuts, on the three blows of the
+   sound.
 7. 11.7, 3 beats, **roofs**. He runs off the edge of Kite Roofs, leaps,
    dashes in the air over the gap and lands running on the next one, past
    a line of flags. The lens runs ahead of him.
@@ -83,6 +86,10 @@ Times are seconds. 16 shots and the card.
 - **luk** stands where the Golden Carp's kitchen was planned: Kwok's two
   cleavers weren't in his hands when it was filmed. Luk's cans fill the
   slot better, and the length is the same.
+- **train**: filmed a second time. In the first take the coaches were
+  not drawn, so the two stood over open luggage. The new take was set
+  into the finished master: every other frame, and the sound, are the
+  first cut's.
 - **hook**: beside Dragon Gate Square, not in The Well: the lanterns of
   the street lie under him there.
 - **szeto, tsui, tsang**: taken from the fights as they really go. No

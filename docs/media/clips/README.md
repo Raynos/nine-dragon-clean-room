@@ -211,9 +211,9 @@ Video: [cloud-gardens.mp4](cloud-gardens.mp4), 4.4 s, desktop 1440x900, 511 KB.
 
 [![On the roof of the 6:10](train-roof.jpg)](train-roof.mp4)
 
-Video: [train-roof.mp4](train-roof.mp4), 8 s, desktop 1440x900, 1284 KB.
+Video: [train-roof.mp4](train-roof.mp4), 8 s, desktop 1440x900, 1081 KB.
 
-- **What:** On the roof of a running train the Rail King swings a length of steel at him; behind them the lit walls of the city and its signs stream past.
+- **What:** On the roof of the running train Ren Tao cuts at the Rail King, who throws him back with one swing of a length of rail; the windows are lit under their feet, and the city and its signs go by behind.
 - **Where:** Mission 2, the 6:10
 - **Why:** The train is a road too, and somebody else's.
 

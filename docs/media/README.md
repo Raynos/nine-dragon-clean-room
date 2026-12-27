@@ -46,7 +46,7 @@ that. Where something is weak, the caption says so and starts "Weak:".
 | [clips/](clips/README.md)       | Gameplay videos, 10 s or less        |
 | [trailer/](trailer/README.md)   | The trailer, with sound              |
 
-191 stills in 571 pictures: 47 in `zone/`, 23 in `golden/`, 28 in `hud/`,
+191 stills in 572 pictures: 47 in `zone/`, 23 in `golden/`, 28 in `hud/`,
 54 in `combat/` and 39 in `features/`. Beside them stand 22 clips, and the
 trailer in three files.
 
@@ -70,7 +70,6 @@ None. Every section holds its floor in every view.
 ## Single-view shots
 
 - `hud/techniques`: On a computer each technique has a key of its own.
-- `combat/rail-king`: On a desktop most of the train's roof is missing under them.
 
 ## Hooks added
 
@@ -86,6 +85,9 @@ game source was changed.
 
 Every still was shot from the production build of commit `620d5cd5e`,
 served locally, on 2026-12-26.
+One came a day later, from `2f786361b`, in which the train of the second
+mission has its roof on a desktop: `combat/rail-king`, desktop view. The
+clip `train-roof` and the trailer's shot on that train are from there too.
 
 - **Stills** are shot three times, once per layout, each with that
   layout's own HUD: 402x874 portrait and 874x402 landscape (rendered at

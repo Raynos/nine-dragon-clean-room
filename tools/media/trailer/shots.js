@@ -51,10 +51,10 @@
     },
   });
   shot({
-    name: 't30-train', dur: 4, from: 'm2.king.king', stand: [187, 285.05, -3.4],
+    name: 't30-train', dur: 3.2, from: 'm2.king.king', stand: [187, 285.05, -3.4],
     async setup(M, A) {
       const S = window.STAGE; S.loud(); S.clear(); const king = () => A.g.fight.foes.filter((f) => f.alive).sort((a, b) => b.maxHp - a.maxHp)[0]; if (!await M.until(king, 2400)) throw new Error('nobody on the roof');
-      S.duel(M, king, { side: 1, far: 4.1, up: 1.7 }); await M.secs(1); S.fights({ who: king }); await M.secs(2);
+      S.duel(M, king, { side: 1, front: 0.74, far: 3.9, most: 4.8, up: 2.15, low: 0.72, fov: 54, orbit: 0.05 }); await M.secs(1); S.fights({ who: king }); await M.secs(2);
     },
   });
   shot({

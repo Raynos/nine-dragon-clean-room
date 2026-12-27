@@ -148,10 +148,10 @@ const MEDIA_CLIPS = [
   }),
   // ============================================================ the story's own rides
   CLIP('train-roof', {
-    title: 'On the roof of the 6:10', secs: 8, poster: 0.35, from: 'm2.king.king', stand: [187, 285.05, -3.4],
-    what: 'On the roof of a running train the Rail King swings a length of steel at him; behind them the lit walls of the city and its signs stream past.',
+    title: 'On the roof of the 6:10', secs: 8, lead: 14, poster: 0.473, from: 'm2.king.king', stand: [187, 285.05, -3.4],
+    what: 'On the roof of the running train Ren Tao cuts at the Rail King, who throws him back with one swing of a length of rail; the windows are lit under their feet, and the city and its signs go by behind.',
     where: 'Mission 2, the 6:10', why: 'The train is a road too, and somebody else\'s.',
-    async setup(M, A) { const S = STAGE; S.loud(); S.clear(); this.f = () => A.g.fight.foes.filter((f) => f.alive).sort((a, b) => b.maxHp - a.maxHp)[0]; if (!await M.until(this.f, 1800)) throw new Error('nobody on the roof'); S.duel(M, this.f, { side: 1, far: 4.1, up: 1.7 }); await M.secs(1); S.fights({ who: this.f }); await M.secs(1); },
+    async setup(M, A) { const S = STAGE; S.loud(); S.clear(); this.f = () => A.g.fight.foes.filter((f) => f.alive).sort((a, b) => b.maxHp - a.maxHp)[0]; if (!await M.until(this.f, 1800)) throw new Error('nobody on the roof'); S.duel(M, this.f, { side: 1, front: 0.74, far: 4.1, most: 7.5, up: 2.2, low: 0.72, fov: 54, orbit: 0.03, lean: 0.7 }); await M.secs(1); S.fights({ who: this.f }); await M.secs(1); },
   }),
   CLIP('zhen-lands', {
     title: 'Two swords on the cable car', secs: 8, poster: 0.35, from: 'm1.zhen.fight',

@@ -353,9 +353,9 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 ## The Rail King
 
-<a href="rail-king-p.jpg"><img src="rail-king-p.jpg" height="180" alt="The Rail King, portrait 402x874"></a> <a href="rail-king-l.jpg"><img src="rail-king-l.jpg" height="180" alt="The Rail King, landscape 874x402"></a>
+<a href="rail-king-p.jpg"><img src="rail-king-p.jpg" height="180" alt="The Rail King, portrait 402x874"></a> <a href="rail-king-l.jpg"><img src="rail-king-l.jpg" height="180" alt="The Rail King, landscape 874x402"></a> <a href="rail-king-d.jpg"><img src="rail-king-d.jpg" height="180" alt="The Rail King, desktop 1440x900"></a>
 
-(portrait 402x874; landscape 874x402. Single view: On a desktop most of the train's roof is missing under them.)
+(portrait 402x874; landscape 874x402; desktop 1440x900)
 
 - **What:** A bald giant swings a length of rail level across the roof of the train, with the city going by.
 - **Where:** Mission 2, on the ring line.
