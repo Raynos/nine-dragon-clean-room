@@ -507,7 +507,7 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Pui swings a wrecking bar from behind a bald man with an axe, one of the fire watch, and the whole Night Market goes on behind them.
+- **What:** Pui swings a wrecking bar from behind a bald man with an axe, one of the fire watch, and the whole Night Market goes on behind them. Weak: the bald man half hides Pui.
 - **Where:** The Night Market, level 5.
 - **Why:** The fire watch fights as one line of four people. They are there once the second mission is done.
 
@@ -597,6 +597,6 @@ Re-shoot: `node tools/media/shoot.mjs combat/` (see `../README.md`). Captions li
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** Mak has come in behind him with a mallet raised for one blow, and the sign says Parry; the counter shows three wedges.
+- **What:** Mak has come in behind him with a mallet raised for one blow, and the sign says Parry; the counter shows three wedges. Weak on phones: only a dark passage is behind them, no doors.
 - **Where:** The New Tower, level 18, in his round room of twelve doors.
 - **Why:** He comes through whichever door he likes, and a wedge under one shuts three.

@@ -72,7 +72,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 
 (portrait 402x874; landscape 874x402; desktop 1440x900)
 
-- **What:** The rising wind lifts him under his umbrella past the windows of the east cliff, with scraps of red paper in it.
+- **What:** The rising wind lifts him under his umbrella past the windows of the east cliff, with scraps of red paper in it. Weak: a plain wall fills the frame, and in the upright one the name of the district hides the umbrella.
 - **Where:** The lip of Kite Roofs, on the east cliff.
 - **Why:** Where kites stand still in the air, an umbrella goes up.
 
