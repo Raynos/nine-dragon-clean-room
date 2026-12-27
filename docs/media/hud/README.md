@@ -309,7 +309,7 @@ Re-shoot: `node tools/media/shoot.mjs hud/` (see `../README.md`). Captions live 
 
 <a href="techniques-p.jpg"><img src="techniques-p.jpg" height="180" alt="Four strokes under one thumb, portrait 402x874"></a> <a href="techniques-l.jpg"><img src="techniques-l.jpg" height="180" alt="Four strokes under one thumb, landscape 874x402"></a>
 
-(portrait 402x874; landscape 874x402. Single view: On a computer each technique has a key of its own: the row of keys is in every desktop picture.)
+(portrait 402x874; landscape 874x402. Single view: On a computer each technique has a key of its own.)
 
 - **What:** The thumb holds the button down, and the learned techniques lie round it with the great one below: slide to one and let go.
 - **Where:** Dragon Gate Square.

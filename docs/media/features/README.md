@@ -23,6 +23,7 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - [Nine misses](#nine-misses)
 - [Half a house](#half-a-house)
 - [A hundred drawers](#a-hundred-drawers)
+- [The tasting room](#the-tasting-room)
 - [The darkroom](#the-darkroom)
 - [The cricket seller](#the-cricket-seller)
 - [The smith](#the-smith)
@@ -32,10 +33,14 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - [Three cards](#three-cards)
 - [A kite fight](#a-kite-fight)
 - [Through the hoops](#through-the-hoops)
+- [Bowls for the train](#bowls-for-the-train)
 - [The bad rivet](#the-bad-rivet)
 - [Letters for upstairs](#letters-for-upstairs)
 - [Twelve breaths](#twelve-breaths)
 - [Looking out](#looking-out)
+- [Rain](#rain)
+- [Sitting down](#sitting-down)
+- [The iron flower](#the-iron-flower)
 
 ## From hold to hold
 
@@ -207,6 +212,16 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - **Where:** A room in West Market.
 - **Why:** Beside every door that opens hangs a small lit sign. No other door in the city has one.
 
+## The tasting room
+
+<a href="room-tea-p.jpg"><img src="room-tea-p.jpg" height="180" alt="The tasting room, portrait 402x874"></a> <a href="room-tea-l.jpg"><img src="room-tea-l.jpg" height="180" alt="The tasting room, landscape 874x402"></a> <a href="room-tea-d.jpg"><img src="room-tea-d.jpg" height="180" alt="The tasting room, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** The taster pours at his table under a bulb, three cups before him, tea chests and a brass urn round the walls.
+- **Where:** A room in West Market.
+- **Why:** Each room has one thing for the hands to do in it.
+
 ## The darkroom
 
 <a href="room-darkroom-p.jpg"><img src="room-darkroom-p.jpg" height="180" alt="The darkroom, portrait 402x874"></a> <a href="room-darkroom-l.jpg"><img src="room-darkroom-l.jpg" height="180" alt="The darkroom, landscape 874x402"></a> <a href="room-darkroom-d.jpg"><img src="room-darkroom-d.jpg" height="180" alt="The darkroom, desktop 1440x900"></a>
@@ -297,6 +312,16 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - **Where:** Kite Roofs, under the wind engines.
 - **Why:** By hook and under the umbrella against the clock: bronze, silver, gold.
 
+## Bowls for the train
+
+<a href="bowls-p.jpg"><img src="bowls-p.jpg" height="180" alt="Bowls for the train, portrait 402x874"></a> <a href="bowls-l.jpg"><img src="bowls-l.jpg" height="180" alt="Bowls for the train, landscape 874x402"></a> <a href="bowls-d.jpg"><img src="bowls-d.jpg" height="180" alt="Bowls for the train, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He stands at the rope by the cooks' table with a tray of rice, and the windows of the train wait above.
+- **Where:** The cooks' roofs of Kitchen Line, under the ring railway.
+- **Why:** One lets go before it is there: soup stops soon, buns fly.
+
 ## The bad rivet
 
 <a href="rivets-p.jpg"><img src="rivets-p.jpg" height="180" alt="The bad rivet, portrait 402x874"></a> <a href="rivets-l.jpg"><img src="rivets-l.jpg" height="180" alt="The bad rivet, landscape 874x402"></a> <a href="rivets-d.jpg"><img src="rivets-d.jpg" height="180" alt="The bad rivet, desktop 1440x900"></a>
@@ -336,4 +361,34 @@ Re-shoot: `node tools/media/shoot.mjs features/` (see `../README.md`). Captions 
 - **What:** A telescope and a shaft of light mark the lookout, and behind the rail stands the whole lit city over the bay.
 - **Where:** The Mill Roofs, 454 m up.
 - **Why:** There are viewpoints in every district, and each shows him what lies round it.
+
+## Rain
+
+<a href="rain-p.jpg"><img src="rain-p.jpg" height="180" alt="Rain, portrait 402x874"></a> <a href="rain-l.jpg"><img src="rain-l.jpg" height="180" alt="Rain, landscape 874x402"></a> <a href="rain-d.jpg"><img src="rain-d.jpg" height="180" alt="Rain, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Rain on West Market: the paving shines, the drops stand in the lamplight, and the traders stay under their awnings.
+- **Where:** West Market.
+- **Why:** It comes over the open streets for two minutes, and the stone shines for a while after it.
+
+## Sitting down
+
+<a href="bench-p.jpg"><img src="bench-p.jpg" height="180" alt="Sitting down, portrait 402x874"></a> <a href="bench-l.jpg"><img src="bench-l.jpg" height="180" alt="Sitting down, landscape 874x402"></a> <a href="bench-d.jpg"><img src="bench-d.jpg" height="180" alt="Sitting down, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** He sits on a bench among the stone jars and listens to the drops.
+- **Where:** The rain garden under the Tea Terraces.
+- **Why:** There are such benches all over the city, and nothing comes of them.
+
+## The iron flower
+
+<a href="iron-flower-p.jpg"><img src="iron-flower-p.jpg" height="180" alt="The iron flower, portrait 402x874"></a> <a href="iron-flower-l.jpg"><img src="iron-flower-l.jpg" height="180" alt="The iron flower, landscape 874x402"></a> <a href="iron-flower-d.jpg"><img src="iron-flower-d.jpg" height="180" alt="The iron flower, desktop 1440x900"></a>
+
+(portrait 402x874; landscape 874x402; desktop 1440x900)
+
+- **What:** Melted iron thrown over the yard comes down as sparks round him, between the brick houses and the iron stair.
+- **Where:** The yard under the iron stair, in the Foundry.
+- **Why:** Whoever brings the founders old pans sees it five times in a row.
 
