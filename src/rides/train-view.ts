@@ -1,7 +1,7 @@
 // The train as it is drawn (row K28): nine coaches of green steel with lit windows, the white 9 on the last roof, and what its
 // brake throws up. Four draws for the coaches and as many for their shadows; one for the sparks.
 import * as THREE from 'three/webgpu';
-import { attribute, cameraPosition, float, instanceIndex, mx_noise_float, normalGeometry, normalWorldGeometry, overrideNodes, positionGeometry, positionWorld, uniform, uniformArray, vec3 } from 'three/tsl';
+import { attribute, cameraPosition, cameraWorldMatrix, float, instanceIndex, mx_noise_float, normalGeometry, normalWorldGeometry, overrideNodes, positionGeometry, positionView, positionWorld, uniform, vec3, vec4 } from 'three/tsl';
 import type { Pose } from '../core/rides';
 import { Rng } from '../core/rng';
 import { Shape, type Paint } from '../look/parts/shape';
@@ -14,20 +14,21 @@ import { CAR, CARS, IRONS, NINE, RAIL } from './train';
 
 const hue = (hex: number, k = 1): [number, number, number] => { const c = new THREE.Color(hex); return [c.r * k, c.g * k, c.b * k]; };
 const ONE = new THREE.Vector3(1, 1, 1);
+type V3 = ReturnType<typeof vec3>;
 export const poseMatrix = (p: { x: number; y: number; z: number; rot: Pose['rot'] }, m = new THREE.Matrix4()): THREE.Matrix4 => m.compose(new THREE.Vector3(p.x, p.y, p.z), new THREE.Quaternion(p.rot.x, p.rot.y, p.rot.z, p.rot.w), ONE);
 
 export class TrainView {
   readonly group = new THREE.Group();
   /** the lamps inside: 1 lit, 0 a dead train */
   readonly power = uniform(1);
-  /** 1: the hatch in the last roof stands open */ readonly hatch = uniform(0); private readonly whole;
+  /** 1: the hatch in the last roof stands open */ readonly hatch = uniform(0); /** where a coach is there at all, at a place in its own metres */ private readonly whole: (p: V3) => unknown;
   private readonly parts: THREE.InstancedMesh[] = [];
   private readonly nine: THREE.Mesh;
   private readonly m = new THREE.Matrix4(); private readonly back: THREE.Matrix4;
   /** `turn`: how its cars stand in the world for good, about the upright (rad). The scanned surfaces are read along each car's own axes, and those have to be the world's */
   constructor(turn = 0, /** the last one is a room, with a hatch in its roof (car-nine.ts) */ private readonly hollow = false, /** with the low rail along its roofs that is solid there (train.ts, RAIL) */ railed = false) {
-    { const c = Math.cos(turn), s = Math.sin(turn), p = positionGeometry, x = p.x.mul(c).sub(p.z.mul(s)), z = p.x.mul(s).add(p.z.mul(c)), H = HATCH; const whole = instanceIndex.notEqual(NINE).or(p.y.lessThan(2.5)).or(this.hatch.lessThan(0.5)).or(x.lessThan(H.x0)).or(x.greaterThan(H.x1)).or(z.lessThan(H.z0)).or(z.greaterThan(H.z1));
-      /* (every coach has the rail across both its ends, and it is seen at the train's own two alone) */ this.whole = !railed ? whole : whole.and(p.y.lessThan(CAR.roof + 0.03).or(x.abs().greaterThan(CAR.hx - 0.12)).or(z.abs().lessThan(CAR.hz - 0.12)).or(z.abs().greaterThan(CAR.hz + 0.01)).or(instanceIndex.equal(0).and(z.greaterThan(0))).or(instanceIndex.equal(NINE).and(z.lessThan(0)))); }
+    this.whole = (p) => { const c = Math.cos(turn), s = Math.sin(turn), x = p.x.mul(c).sub(p.z.mul(s)), z = p.x.mul(s).add(p.z.mul(c)), H = HATCH; const whole = instanceIndex.notEqual(NINE).or(p.y.lessThan(2.5)).or(this.hatch.lessThan(0.5)).or(x.lessThan(H.x0)).or(x.greaterThan(H.x1)).or(z.lessThan(H.z0)).or(z.greaterThan(H.z1));
+      /* (every coach has the rail across both its ends, and it is seen at the train's own two alone) */ return !railed ? whole : whole.and(p.y.lessThan(CAR.roof + 0.03).or(x.abs().greaterThan(CAR.hx - 0.12)).or(z.abs().lessThan(CAR.hz - 0.12)).or(z.abs().greaterThan(CAR.hz + 0.01)).or(instanceIndex.equal(0).and(z.greaterThan(0))).or(instanceIndex.equal(NINE).and(z.lessThan(0)))); };
     this.back = new THREE.Matrix4().makeRotationY(-turn);
     const { hx, hz, roof, rails } = CAR, id = new THREE.Matrix4(), body = new Shape(), top = new Shape(), glow = new Bake(), r = new Rng('nine coaches'), pick = (a: number, z: number): number => a + (z - a) * r.next();
     const P = (scan: string, x: number, y: number, z: number, more: Partial<Paint> = {}): Paint => ({ scan, tint: [x, y, z], grime: 0.8, wet: 0.25, ...more }), b = { box: (_: THREE.Matrix4, x: number, y: number, z: number, hx: number, hy: number, hz: number, c: Paint): void => body.box([x - hx, y - hy, z - hz], [x + hx, y + hy, z + hz], c, { bevel: Math.min(hx, hy, hz) > 0.02 ? 0.012 : 0 }) };
@@ -78,25 +79,24 @@ export class TrainView {
     // the plate over the gap
     b.box(id, 0, roof - 0.06, hz + CAR.gap / 2, hx - 0.25, 0.04, CAR.gap / 2 + 0.1, steel);
     const tint = attribute('color', 'vec3') as unknown as ReturnType<typeof vec3>, plain = new THREE.MeshStandardNodeMaterial({ metalness: 0.15, roughness: 0.6 }); plain.colorNode = (attribute('aTint', 'vec4') as unknown as { rgb: ReturnType<typeof vec3> }).rgb.mul(mx_noise_float(positionGeometry.mul(3)).mul(0.05).add(0.12));
-    if (this.hollow) plain.maskNode = this.whole as never; const lamp = new THREE.MeshBasicNodeMaterial(); lamp.colorNode = tint.mul(this.power.mul(0.985).add(0.015));
+    if (this.hollow) plain.maskNode = this.whole(positionGeometry as unknown as V3) as never; const lamp = new THREE.MeshBasicNodeMaterial(); lamp.colorNode = tint.mul(this.power.mul(0.985).add(0.015));
     for (const [g, mat] of [[body.build(), plain], [top.build(), plain], [glow.geometry(), lamp]] as const) { if (turn) g.rotateY(turn); const mesh = new THREE.InstancedMesh(g, mat, CARS); mesh.frustumCulled = false; mesh.receiveShadow = mat !== lamp; mesh.castShadow = mat !== lamp && this.parts.length === 0; this.parts.push(mesh); this.group.add(mesh); }
     const c = document.createElement('canvas'); c.width = 256; c.height = 384; const x = c.getContext('2d')!; x.fillStyle = '#e9e4d4'; x.font = '700 400px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('9', 128, 200);
     x.globalCompositeOperation = 'destination-out'; const rng = new Rng('nine'); for (let i = 0; i < 420; i++) { x.globalAlpha = rng.next() * 0.7; x.fillRect(rng.next() * 256, rng.next() * 384, rng.next() * 9, 1 + rng.next() * 3); }
     const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
     this.nine = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 2.85), new THREE.MeshStandardNodeMaterial({ map, transparent: true, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2, depthWrite: false })); this.nine.receiveShadow = true; this.nine.matrixAutoUpdate = false; this.group.add(this.nine);
   }
-  /** where each coach stands, for the paint: its dirt goes with it */
-  private readonly stand = Array.from({ length: CARS }, () => new THREE.Vector4());
   /** Puts the scanned surfaces on, before the first picture. Until then it is painted plainly */
   dress(s: Surfaces, wet = 0.6): void {
     // (the kit's paint reads the place in the world; the train's page has him in the middle of it, whichever coach he is on. So each coach is read in its own metres, and no two alike)
-    const own = positionGeometry.add(vec3(0, 0, float(instanceIndex).mul(18.9))).toVarying(), eye = cameraPosition.sub((uniformArray(this.stand).element(instanceIndex) as unknown as { xyz: ReturnType<typeof vec3> }).xyz).add(vec3(0, 0, float(instanceIndex).mul(18.9))).toVarying(), sky = weather(); sky.wet.value = wet;
+    // (a shader may hand on 16 values from its corners to its dots and no more, or the coach is not drawn at all. So the lens is reckoned from the way to it, which every lit thing has, and the hatch from the same place as the paint)
+    const along = vec3(0, 0, float(instanceIndex).mul(18.9)), own = positionGeometry.add(along).toVarying(), eye = own.sub(cameraWorldMatrix.mul(vec4(positionView, 0)).xyz), sky = weather(); sky.wet.value = wet;
     const m = scanMaterial(s.scans, s.dirt, sky), as = <T>(n: T): T => overrideNodes([[positionWorld, own], [normalWorldGeometry, normalGeometry], [cameraPosition, eye]] as never, n as never) as unknown as T; for (const k of ['colorNode', 'roughnessNode', 'metalnessNode', 'aoNode', 'normalNode', 'emissiveNode'] as const) m[k] = as(m[k]) as never;
-    if (this.hollow) m.maskNode = this.whole as never; m.name = 'the coaches'; this.parts[0].material = m; this.parts[1].material = m;
+    if (this.hollow) m.maskNode = this.whole(own.sub(along) as unknown as V3) as never; m.name = 'the coaches'; this.parts[0].material = m; this.parts[1].material = m;
   }
   /** every coach where it is, in the frame everything is drawn in */
   draw(cars: readonly THREE.Matrix4[]): void {
-    for (const p of this.parts) { cars.forEach((m, i) => { p.setMatrixAt(i, this.m.multiplyMatrices(m, this.back)); this.stand[i].set(m.elements[12], m.elements[13], m.elements[14], 0); }); p.instanceMatrix.needsUpdate = true; }
+    for (const p of this.parts) { cars.forEach((m, i) => { p.setMatrixAt(i, this.m.multiplyMatrices(m, this.back)); }); p.instanceMatrix.needsUpdate = true; }
     // (to be read by somebody who looks towards the front)
     this.nine.matrix.copy(cars[NINE]).multiply(this.m.makeRotationFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI)).setPosition(0, CAR.roof + 0.014, -4.6)); this.nine.matrixWorldNeedsUpdate = true;
   }
