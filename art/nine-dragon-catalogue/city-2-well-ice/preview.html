@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#161315;color:#fcf1e8;font:16px system-ui}header{padding:18px 24px;border-bottom:1px solid #38272a}h1{margin:0;font-size:26px}article{display:flex;gap:2px} section{width:50%;background:#201819}h2{font-size:18px;padding:0 20px}canvas{display:block;width:100%}footer{padding:14px 24px;color:#e1bbb1}
+</style>
+<header><h1>The Well / Fish on Ice</h1>Existing 2.18 m counter · matched source geometry · not gameplay screenshots</header>
+<article id="grid"></article>
+<footer>Same lens, light and scale. First row: shopper height; second row: stock and trim inspection.</footer>
+<script type="module">
+import * as T from './three/three.module.js';
+const tabs=['baseline','after'];
+const pairs=await Promise.all(tabs.map(v=>Promise.all([fetch(`${v}/counter.json`).then(r=>r.json())])));
+const renderer = new T.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(720,355);
+renderer.setClearColor(0x242023,1);
+function capture(set,i) {
+ const scene=new T.Scene();
+ for(const a of set) {
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a.positions,3));g.setIndex(a.indices);
+  const tint=a.attributes.aTint.values;
+  const cols=Float32Array.from({length:a.positions.length},(_,k)=>tint[4*Math.floor(k/3)+k%3]*2/255);
+  g.setAttribute('color', new T.BufferAttribute(cols,3));
+  const n=a.attributes.normal;
+  g.setAttribute('normal',new T.BufferAttribute(Float32Array.from({length:3*a.positions.length/3},(_,k)=>n.values[4*Math.floor(k/3)+k%3]/127),3));
+  scene.add(new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.73,side:T.FrontSide})));
+ }
+ scene.add(new T.HemisphereLight(0xe6f2ff,0xa4785a,1.24));
+ const key=new T.DirectionalLight(0xffe2ba,2.1);
+ key.position.set(-1,3,2);scene.add(key);
+ const cam=new T.PerspectiveCamera(i?47:39,720/355,.01,40);
+ if(i===0){cam.position.set(-.76,1.59,2.22);cam.lookAt(0,.48,0);}
+ else {cam.position.set(.32,1.82,.98);cam.lookAt(0,.78,-.10);}
+ renderer.render(scene,cam);
+ const c=document.createElement('canvas');c.width=720;c.height=355;c.getContext('2d').drawImage(renderer.domElement,0,0);return c;
+}
+pairs.forEach((set,j)=>{const s=document.createElement('section');s.innerHTML=`<h2>${j?'Refit: ceramic base, split ice bed, sculpted stock':'Stock: flat stock and steel lip'}</h2>`;s.append(capture(set,0),capture(set,1));grid.append(s);});
+document.body.dataset.ready='yes';
+</script>

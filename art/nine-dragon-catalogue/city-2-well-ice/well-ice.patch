@@ -1,0 +1,135 @@
+--- a/src/districts/the-well/rooms-open.ts
++++ b/src/districts/the-well/rooms-open.ts
+@@ -6,6 +6,7 @@
+ import { roomOfCard, thresholdOf, turnOf } from '../../zone/rooms/open/card-room';
+ import { indoors } from './indoors';
+ import { AT, round } from './where';
++import { refitRingIce } from './ice-refit';
+ 
+ /** `front`: m, how wide the house is, whose own wall stays 0.6 m on either side; `box`: m, half the width and depth of its box, and how far its middle lies to the right of the house's */
+ interface House { angle: number; foot: number; r: number; kind: RoomLine['kind']; seed: number; wide: number; box: readonly [half: number, deep: number, aside: number]; /** RoomLine.flip */ flip?: boolean }
+@@ -65,7 +66,7 @@
+ export interface OpenRoom { made: Made; /** the middle of its threshold in the district's metres, and its turn */ foot: readonly [number, number, number]; turn: number }
+ /** Twenty-seven rooms in one street: whoever serves and three guests in each, not next to each other; only the noodle shop and the grocer by the stair are as full as they can be */
+ const fewer = (m: Made): Made => { const serves = m.stands.filter((p) => p.is === 'keeps' || p.is === 'cooks').slice(0, 1), rest = m.stands.filter((p) => !serves.includes(p)), n = Math.min(3, rest.length); return { ...m, stands: [...serves, ...Array.from({ length: n }, (_, i) => rest[Math.floor((i + 0.5) * rest.length / n)]!)] }; }, FULL = [129.375, 140.625];
+-const ROOMS: readonly OpenRoom[] = HOUSES.map((q) => { const [x, z] = round(q.angle, q.r), full = FULL.includes(q.angle); return { made: (full ? (m: Made): Made => m : fewer)(makeRoom({ id: `well ${q.angle}${q.foot === -15 ? '' : ` ${q.foot}`}`, kind: q.kind, seed: q.seed, hole: { wide: q.wide - 1.2, high: 2.6 }, wide: (q.box[0] - WALL) * 2, deep: q.box[1] - FRONT - WALL, high: HIGH, aside: q.box[2], ...(q.flip && { flip: true }), outside: q.kind === 'grocer' ? { sign: 3.25, cloth: 2.98 } : { sign: 3.25 } })), foot: [x, q.foot, z], turn: q.angle + 180 }; });
++const ROOMS: readonly OpenRoom[] = HOUSES.map((q) => { const [x, z] = round(q.angle, q.r), full = FULL.includes(q.angle); return { made: (full ? (m: Made): Made => m : fewer)(refitRingIce(makeRoom({ id: `well ${q.angle}${q.foot === -15 ? '' : ` ${q.foot}`}`, kind: q.kind, seed: q.seed, hole: { wide: q.wide - 1.2, high: 2.6 }, wide: (q.box[0] - WALL) * 2, deep: q.box[1] - FRONT - WALL, high: HIGH, aside: q.box[2], ...(q.flip && { flip: true }), outside: q.kind === 'grocer' ? { sign: 3.25, cloth: 2.98 } : { sign: 3.25 } }))), foot: [x, q.foot, z], turn: q.angle + 180 }; });
+ /** the room of the house whose front stands here, if it has one */
+ /** the heights they stand on */ export const FLOORS: readonly number[] = [...new Set(HOUSES.map((q) => q.foot))];
+ export const ringRooms = (): string[] => ROOMS.map((q) => q.made.line.id);
+--- /dev/null
++++ b/src/districts/the-well/ice-refit.ts
+@@ -0,0 +1,113 @@
++// The Well's ring-market fish ledges. Keeps the same Look name and footprint.
++import type { Shape, V3, Paint } from '../../look/parts/shape';
++import { plain, INOX, WORN_INOX, between, type RGB } from '../../look/things/make';
++import type { Look } from '../../look/things/thing';
++import type { Made } from '../../zone/rooms/open/room';
++
++const slots = new Set(['well -39.377', 'well 39.377', 'well 84.37', 'well -61.868 -33', 'well -174.379 0']);
++const grout = plain([.065,.093,.093], { wet: .45 });
++const steel = plain([.21,.26,.28], { wet: .62, metal: .72 });
++const iceD = plain([.29,.45,.49], { wet: .80 });
++const iceL = plain([.61,.74,.73], { wet: .66 });
++const ink = plain([.019,.027,.025]);
++const badge = plain([.72,.59,.37], { wet: .19 });
++const pale = plain([.73,.75,.69], { wet: .80 });
++const pales: readonly RGB[] = [[.44,.53,.55],[.50,.52,.46],[.53,.35,.20]];
++const backs: readonly RGB[] = [[.12,.20,.24],[.22,.28,.26],[.31,.15,.10]];
++
++function tri(s: Shape, a: V3, b: V3, c: V3, p: Paint): void {
++  const e = [b[0]-a[0], b[1]-a[1], b[2]-a[2]], f = [c[0]-a[0], c[1]-a[1], c[2]-a[2]];
++  const x = e[1]! * f[2]! - e[2]! * f[1]!, y = e[2]! * f[0]! - e[0]! * f[2]!, z = e[0]! * f[1]! - e[1]! * f[0]!;
++  const l = Math.hypot(x,y,z);
++  if (l < 1e-9) throw new Error('degenerate fish refit triangle');
++  const n: V3 = [x/l,y/l,z/l];
++  s.tri(s.point(a,n,0,0,p), s.point(b,n,1,0,p), s.point(c,n,0,1,p));
++}
++
++function fish(s: Shape, l: number, type: number, bright: number): void {
++  const width = [0.071,.095,.061][type]! * (l/.34);
++  const dark = backs[type]!, light = pales[type]!;
++  const shade = (mix: number): Paint => plain([
++    bright*(dark[0]+(light[0]-dark[0])*mix),
++    bright*(dark[1]+(light[1]-dark[1])*mix),
++    bright*(dark[2]+(light[2]-dark[2])*mix),
++  ], { wet: .86, metal: .16 });
++  // Cross-sections run from snout (+Z) to the tail wrist.
++  const N=6;
++  const ring = [[.5,.24,.24],[.36,.72,.59],[.14,1,1],[-.20,.74,.72],[-.41,.25,.31]].map(([z,rad,thick]) =>
++    Array.from({length:N},(_,j): V3 => {
++      const a=j*2*Math.PI/N;
++      return [Math.cos(a)*rad!*width/2, .027 + Math.sin(a)*thick!*width*.42, z!*l];
++    }));
++  for(let i=0;i<ring.length-1;i++) for(let j=0;j<N;j++) {
++    const k=(j+1)%N, p=shade([.32,.08,.31,.8,.92,.79][j]!);
++    s.quad(ring[i]![k]!,ring[i]![j]!,ring[i+1]![j]!,ring[i+1]![k]!,p);
++  }
++  for(let j=0;j<N;j++){
++    const k=(j+1)%N;
++    tri(s,[0,.026,l*.516],ring[0]![j]!,ring[0]![k]!,shade(.48));
++    tri(s,[0,.026,-l*.46],ring[4]![k]!,ring[4]![j]!,shade(.22));
++  }
++  const base: V3 = [0,.029,-l*.41], a: V3 = [-width*.55,.038,-l*.64], b: V3 = [0,.030,-l*.55], d: V3 = [width*.55,.022,-l*.65];
++  for(const [u,v] of [[a,b],[b,d]] as const){tri(s,base,u,v,shade(.27));tri(s,base,v,u,shade(.42));}
++  // Dark fin, eye glints. The slightly flattened cross-section is a fish lying on ice.
++  const fin: V3 = [0,.054,-l*.05], fin2: V3 = [0,.045,-l*.28], tip: V3 = [-width*.30,.071,-l*.15];
++  tri(s,fin,tip,fin2,shade(.12));tri(s,fin,fin2,tip,shade(.21));
++  s.box([-width*.21,.044,l*.337],[-width*.10,.047,l*.36],ink,{skip:'y'});
++  s.box([width*.10,.044,l*.337],[width*.21,.047,l*.36],ink,{skip:'y'});
++}
++
++const deck = (z: number): number => .75-.24*z;
++const look = (original: Look, wide: number): Look => ({ ...original, draw(s, r) {
++  const w = wide/2;
++  s.box([-w,0,-.357],[w,.119,.353],grout);
++  s.box([-w+.009,.119,-.355],[w-.009,.666,.352],plain([.105,.17,.17],{wet:.54}));
++  const n=Math.round(wide/.125), step=(wide-.02)/n;
++  for(let i=0;i<n;i++) for(let row=0;row<4;row++) {
++    const a=-w+.01+i*step, b=.132+row*.13, v=between(r,.72,1.22);
++    const sc: Paint={scan:'tile-white',tint:[.65*v,.83*v,.81*v],wet:.54,grime:.55};
++    const l: Paint=plain([.129*v,.214*v,.214*v],{ wet:.45 });
++    s.quad([a,b,.354],[a+step-.003,b,.354],[a+step-.003,b+.126,.354],[a,b+.126,.354], row===0||row===3?l:sc);
++  }
++  s.box([-w,.631,.348],[w,.692,.394],WORN_INOX,{bevel:.003});
++  s.box([-w,.815,-.394],[w,.869,-.359],INOX,{bevel:.003});
++  for(const k of [-1,1]) {
++    const x=k*(w-.013);
++    s.box([x-.012,.635,-.386],[x+.012,.861,.38],steel,{skip:'yY'});
++    s.tube([[x,.677,.376],[x,.858,-.378]],.010,INOX,6,true);
++  }
++  // A dark drain run between two white ice beds; no transparent material pass.
++  for(const [z0,z1] of [[-.355,-.041],[.023,.345]] as const){
++    s.quad([-w+.025,deck(z1),z1],[w-.025,deck(z1),z1],[w-.025,deck(z0),z0],[-w+.025,deck(z0),z0],iceD);
++    const count=Math.round(wide*21);
++    for(let i=0;i<count;i++) {
++      const x=-w+.062+((i+r()*.7)/count)*(wide-.124), z=between(r,z0+.022,z1-.025), y=deck(z), q=between(r,.008,.024);
++      const a: V3=[x-q,y,z-q], b: V3=[x-q*.48,y-.001,z+q], c: V3=[x+q,y,z+q*.35], tip: V3=[x+q*.35,y+between(r,.009,.022),z-q*.12];
++      tri(s,a,b,tip,iceL);tri(s,b,c,tip,iceD);tri(s,c,a,tip,pale);
++    }
++  }
++  s.quad([-w+.03,.742,.023],[w-.03,.742,.023],[w-.03,.752,-.041],[-w+.03,.752,-.041],steel);
++  for(let i=0;i<7;i++) { const x=(-.3+i*.10)*wide; s.box([x-.012,.75,-.017],[x+.012,.754,.004],ink,{skip:'y'}); }
++  const cols=Math.floor(wide/.24), gap=(wide-.14)/cols;
++  for(let j=0;j<2;j++) for(let i=0;i<cols;i++) {
++    if((i+2*j)%6===5)continue;
++    const z=j===0?-.174:.178, len=between(r,.26,.33), x=-w+.07+(i+.5+(r()-.5)*.25)*gap;
++    const a=between(r,-20,22)+(j===1&&i%3===0?180:0);
++    s.at([x,deck(z)+.006,z],a,()=>fish(s,len,(Math.floor(r()*3)+j)%3,between(r,.86,1.09)));
++  }
++  for(const x of [-w*.63,0,w*.63]){
++    s.box([x-.051,.543,.357],[x+.051,.593,.362],badge);
++    for(const k of [-1,0,1]){ const h=between(r,.02,.031);s.box([x+k*.024-.003,.55,.363],[x+k*.024+.004,.55+h,.365],ink,{skip:'y'}); }
++  }
++}});
++
++export function refitRingIce(m: Made): Made {
++  if (m.line.kind !== 'fish' || !slots.has(m.line.id)) return m;
++  const pieces=m.pieces.map((p,i)=>{
++    if(i!==0||p.it.name!=='fish on ice')return p;
++    const wide=p.it.size?.[0];
++    if (!wide || ![2.18,2.595,2.62].some(w=>Math.abs(w-wide)<1e-6)) return p;
++    return {...p,it:look(p.it,wide)};
++  });
++  return {...m,pieces};
++}
