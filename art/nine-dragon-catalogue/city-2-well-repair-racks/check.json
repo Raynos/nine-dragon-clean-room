@@ -1,0 +1,62 @@
+{
+  "main": "049726043ac62e634b1e81867733ae8253763554",
+  "changed": [
+    {
+      "room": "well -174.37",
+      "slot": 5,
+      "width": 3.3220000000000005,
+      "height": 1.15,
+      "before": 1260,
+      "after": 3232
+    },
+    {
+      "room": "well -106.881",
+      "slot": 5,
+      "width": 3.3220000000000005,
+      "height": 1.15,
+      "before": 1260,
+      "after": 3232
+    },
+    {
+      "room": "well -163.119 -33",
+      "slot": 5,
+      "width": 3.2945,
+      "height": 1.15,
+      "before": 1260,
+      "after": 3232
+    },
+    {
+      "room": "well -52.758 0",
+      "slot": 5,
+      "width": 2.7599999999999993,
+      "height": 1.15,
+      "before": 1084,
+      "after": 2764
+    },
+    {
+      "room": "well -52.758 0",
+      "slot": 6,
+      "width": 1.6299999999999997,
+      "height": 1.7,
+      "before": 978,
+      "after": 2568
+    }
+  ],
+  "untouchedFixtureDraws": 760,
+  "untouchedRoomRecords": 55,
+  "stackedFish": 5,
+  "representativeRoom": {
+    "stock": {
+      "fixed": 2770,
+      "near": 4490,
+      "phoneFixed": 2626,
+      "phoneNear": 3140
+    },
+    "refit": {
+      "fixed": 2770,
+      "near": 7760,
+      "phoneFixed": 2626,
+      "phoneNear": 4736
+    }
+  }
+}
