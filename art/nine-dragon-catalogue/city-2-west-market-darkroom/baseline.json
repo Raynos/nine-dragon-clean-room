@@ -1,0 +1,247 @@
+{
+  "commit": "049726043ac62e634b1e81867733ae8253763554",
+  "variant": "original",
+  "rooms": [
+    "darkroom",
+    "crickets",
+    "cloth",
+    "weights"
+  ],
+  "room": {
+    "size": [
+      3.6,
+      3.2,
+      2.6
+    ],
+    "door": {
+      "at": [
+        -228.4426257550324,
+        250,
+        156.22566319680791
+      ],
+      "out": 1.4365805073165303
+    },
+    "lamps": [
+      {
+        "at": [
+          0.1,
+          1.9,
+          -0.5
+        ],
+        "colour": [
+          1,
+          0.06,
+          0.025
+        ],
+        "power": 9
+      },
+      {
+        "at": [
+          0,
+          2.2,
+          0.4
+        ],
+        "colour": [
+          1,
+          0.06,
+          0.025
+        ],
+        "power": 5,
+        "bare": true
+      },
+      {
+        "at": [
+          -1.2,
+          1.2,
+          1
+        ],
+        "colour": [
+          1,
+          0.06,
+          0.025
+        ],
+        "power": 2.4,
+        "bare": true
+      }
+    ],
+    "lives": [
+      {
+        "at": [
+          0.95,
+          -1.25
+        ],
+        "turn": -50,
+        "does": "stand",
+        "pose": "over",
+        "voice": "shop",
+        "seed": 55
+      }
+    ],
+    "pieces": [
+      {
+        "it": "steel kitchen table",
+        "at": [
+          0,
+          -0.85
+        ],
+        "stands": true
+      },
+      {
+        "it": "enamel sink on pipe legs",
+        "at": [
+          1.35,
+          -0.2
+        ],
+        "turn": -90,
+        "stands": true
+      },
+      {
+        "it": "steel angle shelf",
+        "at": [
+          -1.55,
+          -0.6
+        ],
+        "turn": 90,
+        "stands": true
+      },
+      {
+        "it": "bottle crate",
+        "at": [
+          -1.45,
+          0.75
+        ],
+        "turn": 90,
+        "stands": true
+      },
+      {
+        "it": "round steel stool",
+        "at": [
+          1.1,
+          0.95
+        ],
+        "stands": true
+      },
+      {
+        "it": {
+          "name": "photographs on a string",
+          "size": [
+            3.2,
+            0.06,
+            0.3
+          ],
+          "use": "none"
+        },
+        "at": [
+          0,
+          -1.35
+        ],
+        "up": 1.72,
+        "stands": false
+      },
+      {
+        "it": {
+          "name": "photographs on a string",
+          "size": [
+            2.8,
+            0.06,
+            0.3
+          ],
+          "use": "none"
+        },
+        "at": [
+          0.1,
+          -0.35
+        ],
+        "up": 1.95,
+        "stands": false
+      },
+      {
+        "it": "bottles and a glass",
+        "at": [
+          -0.55,
+          -1
+        ],
+        "up": 0.9,
+        "stands": false
+      },
+      {
+        "it": "alarm clock",
+        "at": [
+          0.55,
+          -1.05
+        ],
+        "up": 0.9,
+        "stands": false
+      }
+    ],
+    "does": [
+      {
+        "id": "bath",
+        "at": [
+          -0.05,
+          -0.1
+        ],
+        "word": "Rock the tray",
+        "coins": 14,
+        "hands": {
+          "at": [
+            0,
+            0.9,
+            -0.72
+          ]
+        }
+      },
+      {
+        "id": "look",
+        "at": [
+          -0.85,
+          0.3
+        ],
+        "word": "Look at the pictures",
+        "says": [
+          "A door, and a man in his best shirt. On the next one only the door.",
+          "Five people before one door. The smallest one has moved.",
+          "Your own street, from before the pipes."
+        ]
+      },
+      {
+        "id": "talk",
+        "at": [
+          0.75,
+          0.2
+        ],
+        "word": "Talk",
+        "says": [
+          "“Shut the door. No, you did. Thank you.”",
+          "“People laugh at the camera. Doors never do.”",
+          "“Come on a Sunday, in a clean coat. Bring your door.”"
+        ]
+      }
+    ]
+  },
+  "faults": [],
+  "lines": [
+    {
+      "slot": 6,
+      "world": [
+        -232.6782534430758,
+        255.32,
+        158.07551672838284
+      ],
+      "vertices": 2152,
+      "triangles": 1076,
+      "sha256": "a8df59d2e7ecb3d3c141ad253aa2f234e8b1fce5b7a0b38a0435893588662706"
+    },
+    {
+      "slot": 7,
+      "world": [
+        -231.67386555103556,
+        255.54999999999998,
+        158.1102292956024
+      ],
+      "vertices": 1928,
+      "triangles": 964,
+      "sha256": "900d7eb002f69050988f16468efe76ced04c54ed091baf0c4945a09fb69ad647"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#161315;color:#fcf1e8;font:16px system-ui}header{padding:18px 24px;border-bottom:1px solid #38272a}h1{margin:0;font-size:26px}article{display:flex;gap:2px} section{width:50%;background:#201819}h2{font-size:18px;padding:0 20px}canvas{display:block;width:100%}footer{padding:14px 24px;color:#e1bbb1}
+</style>
+<header><h1>West Market / Red Light</h1>Existing drying lines · matched mesh fixtures · not gameplay screenshots</header>
+<article id="grid"></article>
+<footer>Room-local source positions and the same cameras on both sides. First row: neutral inspection; second row: red light probe.</footer>
+<script type="module">
+import * as T from './three/three.module.js';
+const tabs=['baseline','after'];
+const pairs=await Promise.all(tabs.map(v=>Promise.all([6,7].map(i=>fetch(`${v}/line-${i}.json`).then(r=>r.json())))));
+const renderer = new T.WebGLRenderer({antialias:true, preserveDrawingBuffer:true});renderer.setPixelRatio(1);renderer.setSize(720,355);
+renderer.setClearColor(0x242023,1);
+function capture(set,i) {
+ const scene=new T.Scene();
+ for(const a of set) {
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a.positions,3));g.setIndex(a.indices);
+  const tint=a.attributes.aTint.values;
+  const cols=Float32Array.from({length:a.positions.length},(_,k)=>tint[4*Math.floor(k/3)+k%3]*2/255);
+  g.setAttribute('color', new T.BufferAttribute(cols,3));
+  const n=a.attributes.normal;
+  g.setAttribute('normal',new T.BufferAttribute(Float32Array.from({length:3*a.positions.length/3},(_,k)=>n.values[4*Math.floor(k/3)+k%3]/127),3));
+  scene.add(new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.73,side:T.FrontSide})));
+ }
+ scene.add(new T.AmbientLight(i?0xff6050:0xffffff,i?.35:.58));
+ const key=new T.DirectionalLight(i?0xff4834:0xffe8d9,i?1.2:1.0);
+ key.position.set(-1,3,2);scene.add(key);
+ const cam=new T.PerspectiveCamera(i?47:39,720/355,.01,40);
+ if(i===0){cam.position.set(-.24,2.27,1.54);cam.lookAt(0,1.99,-.85);}
+ else {cam.position.set(-.63,2.05,.37);cam.lookAt(-.48,1.995,-.35);}
+ renderer.render(scene,cam);
+ const c=document.createElement('canvas');c.width=720;c.height=355;c.getContext('2d').drawImage(renderer.domElement,0,0);return c;
+}
+pairs.forEach((set,j)=>{const s=document.createElement('section');s.innerHTML=`<h2>${j?'Replacement: curled prints + clips':'Original: flat prints + pegs'}</h2>`;s.append(capture(set,0),capture(set,1));grid.append(s);});
+document.body.dataset.ready='yes';
+</script>

@@ -1,0 +1,126 @@
+--- a/src/districts/west-market/indoors.ts
++++ b/src/districts/west-market/indoors.ts
+@@ -1,6 +1,7 @@
+ // The rooms of West Market one can go into (src/zone/rooms/card.ts). Two lie in the towers on both sides of the yard, two in the low houses behind the stalls.
+ import type { RoomCard } from '../../zone/rooms/card';
+-import { cages, draped, drying, tube, windowOf } from '../../zone/rooms/own';
++import { dryingPrints } from '../../zone/rooms/drying-prints';
++import { cages, draped, tube, windowOf } from '../../zone/rooms/own';
+ import { bath, crickets, shadows, weighs } from '../../zone/rooms/things-to-do';
+ import { PLAN } from './plan';
+ import { SHELF, east, spot } from './where';
+@@ -19,7 +20,7 @@
+     lamps: [{ at: [0.1, 1.9, -0.5], colour: RED, power: 9 }, { at: [0, 2.2, 0.4], colour: RED, power: 5, bare: true }, { at: [-1.2, 1.2, 1], colour: RED, power: 2.4, bare: true }],
+     pieces: [
+       { it: 'steel kitchen table', at: [0, -0.85] }, { it: 'enamel sink on pipe legs', at: [1.35, -0.2], turn: -90 }, { it: 'steel angle shelf', at: [-1.55, -0.6], turn: 90 }, { it: 'bottle crate', at: [-1.45, 0.75], turn: 90 }, { it: 'round steel stool', at: [1.1, 0.95] },
+-      { it: drying(3.2), at: [0, -1.35], up: 1.72 }, { it: drying(2.8, 4), at: [0.1, -0.35], up: 1.95 }, { it: 'bottles and a glass', at: [-0.55, -1], up: 0.9 }, { it: 'alarm clock', at: [0.55, -1.05], up: 0.9 },
++      { it: dryingPrints(3.2), at: [0, -1.35], up: 1.72 }, { it: dryingPrints(2.8, 4), at: [0.1, -0.35], up: 1.95 }, { it: 'bottles and a glass', at: [-0.55, -1], up: 0.9 }, { it: 'alarm clock', at: [0.55, -1.05], up: 0.9 },
+     ],
+     lives: [{ at: [0.95, -1.25], turn: -50, does: 'stand', pose: 'over', voice: 'shop', seed: 55 }],
+     does: [
+--- /dev/null
++++ b/src/zone/rooms/drying-prints.ts
+@@ -0,0 +1,103 @@
++// West Market: red-safe-light dressing, baked through the same Shape path as the old line.
++// The image is silver densities in vertex tint: no new textures, lights or shader.
++import type { Shape, V3 } from '../../look/parts/shape';
++import { STEEL, plain } from '../../look/things/make';
++import type { Look } from '../../look/things/thing';
++
++const cord = plain([.065, .061, .055], { wet: .18 });
++const wire = plain([.22, .20, .17], { wet: .26, metal: .68 });
++const jaw = plain([.36, .22, .12], { wet: .12, grime: .23 });
++const back = plain([.66, .63, .55], { wet: .12 });
++const edge = plain([.79, .76, .68]);
++
++const saturate = (v: number): number => Math.max(0, Math.min(1, v));
++const band = (d: number, limit: number, softness = .028): number => saturate((limit + softness - Math.abs(d)) / (2 * softness));
++const rect = (u: number, v: number, x: number, y: number, w: number, h: number): number =>
++  band(u - x, w) * band(v - y, h);
++const grain = (a: number, b: number, t: number): number => {
++  const f = Math.sin(a * 31.267 + b * 19.195 + t * 7.713) * 12471.341;
++  return f - Math.floor(f);
++};
++
++// Four studies of doors and their residents, not a photographic texture repeated 30 times.
++// u/v are in print space, origin at the top left. Keep shapes broad enough for low light.
++function silver(u: number, v: number, i: number): number {
++  if (u <= .06 || u >= .94 || v <= .06 || v >= .94) return .79;
++  const type = i % 4, du = (i % 5 - 2) * .027, x = u + du;
++  const lintel = type === 1 ? .25 : .31, opening = type === 2 ? .30 : .22;
++  const door = rect(x, v, .54, .56, opening, .56 - lintel);
++  const frame = rect(x, v, .54, .55, opening + .055, .58 - lintel);
++  const jamb = .22 * (band(x - (.54 - opening), .026) + band(x - (.54 + opening), .02)) * band(v - .54, .26);
++  const cladding = (Math.sin(v * 135) > .59 ? .022 : 0) + (x < .34 ? .02 * Math.sin(x * 119) : 0);
++  let light = .57 - frame * .18 - door * .22 + jamb + cladding;
++  if (type === 1) light += rect(x, v, .45, .30, .31, .033) * .18 - rect(x, v, .46, .39, .31, .04) * .12;
++  if (type === 2) light += rect(x, v, .57, .39, .21, .10) * .14 - band(x - .57, .02) * band(v - .39, .10) * .19;
++  const cast = type === 0 ? [[.52, .57, 1]] : type === 1 ? [[.46, .55, 1], [.65, .68, .71]] : type === 2 ? [] : [[.36, .54, 1], [.57, .58, .9], [.72, .67, .72]];
++  for (const [px, py, scale] of cast) {
++    const head = band(Math.hypot((x - px!) / .88, v - py!), .052 * scale!);
++    const shirt = rect(x, v, px!, py! + .116 * scale!, .082 * scale!, .085 * scale!);
++    const feet = rect(x, v, px!, py! + .215 * scale!, .06 * scale!, .075 * scale!);
++    light = light * (1 - .91 * saturate(head + shirt + feet)) + head * .42 + shirt * (type === 0 ? .64 : .39) + feet * .13;
++  }
++  light -= .09 * saturate((v - .80) / .13);
++  return Math.max(.075, Math.min(.71, light + (grain(u, v, i) - .5) * .055));
++}
++
++function paper(s: Shape, x: number, y: number, i: number, r: () => number): void {
++  const w = .103 + r() * .04, h = .144 + r() * .033;
++  const lean = (r() - .5) * .022, curl = (.005 + r() * .009) * (i % 2 ? 1 : -1), twist = (r() - .5) * .01;
++  const pos = (u: number, v: number, rear = false): V3 => {
++    const p = u - .5;
++    return [x + p * w + v * lean, y - .011 - v * h + p * lean * .46,
++      .002 + curl * v ** 3 + twist * p * v + .009 * p ** 2 * v - (rear ? .0007 : 0)];
++  };
++  const sides = (a: V3, b: V3, c: V3, d: V3): void => s.quad(a, b, c, d, edge);
++  const skin = (nx: number, ny: number, rear: boolean): void => {
++    const ids: number[] = [];
++    for (let j = 0; j <= ny; j++) for (let k = 0; k <= nx; k++) {
++      const u = k / nx, v = j / ny, t = silver(u, v, i);
++      const dzdu = (twist + .018 * (u - .5)) * v, dzdv = 3 * curl * v * v + twist * (u - .5) + .009 * (u - .5) ** 2;
++      const vertical = dzdv - dzdu * lean / w, dx = (dzdu + vertical * lean * .46 / h) / w, dy = -vertical / h;
++      const sign = rear ? -1 : 1, n = Math.hypot(dx, dy, 1) * sign;
++      ids.push(s.point(pos(u, v, rear), [-dx / n, -dy / n, 1 / n], u * w, v * h,
++        rear ? back : plain([t, t * .973, t * .908], { wet: .12 + (i % 3) * .06 })));
++    }
++    for (let j = 0; j < ny; j++) for (let k = 0; k < nx; k++) {
++      const at = j * (nx + 1) + k, a = ids[at]!, b = ids[at + 1]!, c = ids[at + nx + 2]!, d = ids[at + nx + 1]!;
++      if (rear) { s.tri(a, b, d); s.tri(b, c, d); } else { s.tri(a, d, b); s.tri(b, d, c); }
++    }
++  };
++  skin(10, 13, false);
++  skin(2, 6, true);
++  for (let j = 0; j < 13; j++) {
++    const a = j / 13, b = (j + 1) / 13;
++    sides(pos(0, a), pos(0, a, true), pos(0, b, true), pos(0, b));
++    sides(pos(1, a, true), pos(1, a), pos(1, b), pos(1, b, true));
++  }
++  sides(pos(1, 0), pos(1, 0, true), pos(0, 0, true), pos(0, 0));
++  sides(pos(0, 1), pos(0, 1, true), pos(1, 1, true), pos(1, 1));
++  // Two wooden jaws straddle the paper; the steel loop grips the line.
++  s.box([x - .005, y - .028, .0028], [x + .005, y + .010, .008], jaw, { bevel: .0012 });
++  s.box([x - .005, y - .028, -.006], [x + .005, y + .010, .0007], jaw, { bevel: .0012 });
++  s.tube([[x - .0055, y - .007, .008], [x - .0055, y - .001, .004], [x - .0055, y - .001, -.001], [x - .0055, y - .008, -.006]], .00085, wire, 5, true);
++}
++
++export const dryingPrints = (wide: number, issue = 0): Look => ({
++  kind: 'own', name: 'photographs on a string', taste: [], use: 'none', size: [wide, .06, .3],
++  draw(s, r) {
++    const half = wide / 2, sag = (x: number): number => .27 - .051 * (1 - (x / half) ** 2);
++    s.tube(Array.from({length: 23}, (_, i): V3 => {
++      const x = (wide - .016) * i / 22 - half + .008;
++      return [x, sag(x), 0];
++    }), .0015, cord, 6, true);
++    for (const sign of [-1, 1]) {
++      const x = sign * (half - .008);
++      s.tube([[x, .27, 0], [x - sign * .012, .271, 0], [x - sign * .014, .274, -.007], [x - sign * .004, .274, -.012]], .0018, STEEL, 6, true);
++      s.box([x - .004, .262, -.016], [x + .004, .285, -.011], wire, { bevel: .001 });
++    }
++    for (let x = -half + .12, i = issue; x < half - .06; x += .19, i++) {
++      const p = x + (r() - .5) * .011;
++      paper(s, p, sag(p), i, r);
++    }
++  },
++});
