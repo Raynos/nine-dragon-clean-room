@@ -1,0 +1,84 @@
+--- a/tools/media/adapter.js
++++ b/tools/media/adapter.js
+@@ -183,7 +183,14 @@
+     const g = this.g, c = g && g.camera, n = (v) => Math.round(v * 1e5) / 1e5, xyz = (v) => ({ x: n(v.x), y: n(v.y), z: n(v.z) }), item = window.MEDIA.cur || {}, at = this._hold && this._hold.at;
+     if (!c) return null;
+     const e = c.matrixWorld.elements;
+-    return { position: { x: n(e[12]), y: n(e[13]), z: n(e[14]) }, quaternion: { ...xyz(c.quaternion), w: n(c.quaternion.w) }, ...(at && at.x !== undefined ? { target: xyz(at) } : {}),
++    const dress = this.city?.dress, ground = this.city?.ground, opts = new URLSearchParams(location.search);
++    const captured = { fronts: opts.get('fronts'), clock: opts.get('clock'), gl: opts.get('gl') };
++    const resident = dress?.cards?.filter(card => {
++      const row=dress.all.get(card.id);
++      return row && row !== 'broken' && row !== 'comes' && !row.entering && !dress.away?.has(card.id);
++    }).map(card => card.id);
++    return { readiness: this.lacks(), fronts: window.__fronts ? { busy: window.__fronts.busy, stats: window.__fronts.stats, probe: window.__fronts.viewProbe?.() ?? null } : null,
++      farCells: ground?.far?.counts ?? null, query: captured, resident: (resident ?? []).sort(), held: Array.from(dress?.away ?? []).sort(), position: { x: n(e[12]), y: n(e[13]), z: n(e[14]) }, quaternion: { ...xyz(c.quaternion), w: n(c.quaternion.w) }, ...(at && at.x !== undefined ? { target: xyz(at) } : {}),
+       fovVertical: n(c.fov), aspect: n(c.aspect), near: c.near, far: c.far, projection: c.projectionMatrix.elements.map(n), ...(c.view && c.view.enabled ? { offset: { ...c.view } } : {}),
+       hour: Number(new URLSearchParams(location.search).get('clock') ?? 18.64), weather: this._rain ? 'rain' : item.weather || this.defaults.weather, hero: { ...xyz(g.hero.pos), facing: n(g.hero.facing) } };
+   },
+@@ -239,6 +246,7 @@
+       if ((far(c, card.box) < 82 || far(h, card.box) < 25) && (!is || is === 'comes' || is.entering)) out.push(card.id);
+     }
+     if (dress.busy) out.push('a district');
++    if (window.__fronts?.busy) out.push('fronts worker');
+     if (ground.far.counts && ground.far.counts.missing) out.push('far cells');
+     if (shaders.here < shaders.asked) out.push('shaders ' + (shaders.asked - shaders.here));
+     if (!dress.air.light.still) out.push('lamps');
+@@ -246,13 +254,14 @@
+   },
+   /** frames go by until everything has stood for a second and nothing new was asked for; o.most in wall-clock seconds */
+   async stand(M, o = {}) {
+-    const by = performance.now() + (o.most ?? 90) * 1000, S = this.one.screen.shaders; let still = 0, asked = -1, why = [], lit = 0;
++    const by = performance.now() + (o.most ?? 90) * 1000, S = this.one.screen.shaders; let still = 0, asked = -1, why = [], lit = 0, front = '';
+     while (still < (o.still ?? 45) && performance.now() < by) {
+       await M.frames(1);
+       why = this.lacks();
+       // (where a lamp of the place always moves they are never still: once nothing else is missing, 4 s of them are enough)
+       if (why.length === 1 && why[0] === 'lamps') { if (++lit > 240) why = []; } else if (why.length) lit = 0;
+-      if (S.asked !== asked) { asked = S.asked; still = 0; } else still = why.length ? 0 : still + 1;
++      const brief = JSON.stringify([window.__fronts?.stats ?? null, window.__fronts?.viewProbe?.() ?? null]);
++      if (S.asked !== asked || brief !== front) { asked = S.asked; front = brief; still = 0; } else still = why.length ? 0 : still + 1;
+     }
+     if (still < (o.still ?? 45)) M.note('not all of it stood: ' + why.join(', '));
+     // the sun's shade and the eye once more, now that all of it is there
+--- a/src/zone/city/painters/fronts.ts
++++ b/src/zone/city/painters/fronts.ts
+@@ -151,19 +151,36 @@
+     for (let f = this.ready.shift(); f; f = this.ready.shift()) if (f()) { this.idle = false; return; }
+     // (hundreds of tiles are asked how far off they are: when nothing came of it, not again before the lens has gone a hand's breadth or a cell has changed)
+     if (this.idle && this.waits.size === 0 && this.near2 === this.changes && eye.distanceToSquared(this.asked) < .04) return; this.idle = false; this.asked.copy(eye); this.near2 = this.changes;
+-    if (this.most === 'flat') return; if (!this.most && this.rock(eye)) return; const k = this.site.phone ? .5 : 1, asked = [...this.tiles.values()].some((p) => p.is === 'asked' || [...p.small.values()].some((q) => q.is === 'asked'));
++    if (this.most === 'flat') return; if ((!this.most || this.most === 'coarse-only') && this.rock(eye)) return; const k = this.site.phone ? .5 : 1, asked = [...this.tiles.values()].some((p) => p.is === 'asked' || [...p.small.values()].some((q) => q.is === 'asked'));
+     for (const [t, p] of this.tiles) { if (away(eye, p) > FAR[1] * k) { this.drops(t, p); continue; } for (const [s, q] of p.small) if (away(eye, q) > NEAR[1] * k) this.drops(s, q, p); }
+     for (const c of this.cells.values()) if (c.flat?.looks(eye, k)) return;
+     let best: { id: Tile; d: number; within?: Piece } | null = null; this.comesNext = true;
+     for (const c of this.cells.values()) if (c.near) for (const id of c.tiles) if (!this.tiles.has(id)) { const d = away(eye, placeOf(id, COARSE)); if (d < FAR[0] * k && d < (best?.d ?? Infinity)) best = { id, d }; }
+     for (const p of this.tiles.values()) {
+-      if (p.is === 'made' && p.made!.cells.every((id) => this.cells.get(id)?.near)) { this.comes(p); return; } if (p.is !== 'in' || this.most === 'far') continue;
++      if (p.is === 'made' && p.made!.cells.every((id) => this.cells.get(id)?.near)) { this.comes(p); return; } if (p.is !== 'in' || this.most === 'far' || this.most === 'coarse-only') continue;
+       for (const q of p.small.values()) if (q.is === 'made') { this.comes(q, p); return; }
+       for (const id of Object.keys(p.made!.parts.walls)) if (!p.small.has(id)) { const d = away(eye, placeOf(id, FINE)); if (d < NEAR[0] * k && d < (best?.d ?? Infinity)) best = { id, d, within: p }; }
+     }
+     this.comesNext = !!best || asked; this.idle = !best && !asked; if (!best || asked) return; const { id, within } = best, all = within ? within.small : this.tiles, p = pieceOf(id, within ? FINE : COARSE); all.set(id, p);
+     this.asks((n) => (within ? { n, near: id } : { n, far: id }), (a) => { if (this.ended || all.get(id) !== p) return; if (!a.made) { p.is = 'broken'; return; } p.made = a.made; p.is = 'made'; this.took[within ? 'near' : 'far'] = a.ms; });
+   }
++  /** Read only by the media harness: tells a cold or rejected façade from intentional LOD. */
++  viewProbe(): { mode: string; phone: boolean; pending: number; queued: number; next: boolean;
++    flatFallback: number; flatBaked: number; coarse: Record<Step, number>; fine: Record<Step, number>; rock: Record<Step, number> } {
++    const counts = (): Record<Step, number> => ({ asked: 0, made: 0, in: 0, broken: 0 });
++    const coarse = counts(), fine = counts(), rock = counts();
++    let flatFallback = 0, flatBaked = 0;
++    for (const c of this.cells.values()) if (c.near && c.flat) {
++      if (c.group?.children.some((o) => o.name === 'fronts, flat')) flatFallback++; else flatBaked++;
++    }
++    for (const p of this.tiles.values()) {
++      coarse[p.is]++;
++      for (const q of p.small.values()) fine[q.is]++;
++    }
++    for (const p of this.rocks.values()) rock[p.is]++;
++    return { mode: this.most ?? 'stock', phone: this.site.phone, pending: this.waits.size,
++      queued: this.ready.length, next: this.comesNext, flatFallback, flatBaked, coarse, fine, rock };
++  }
+   /** meshes and triangles that are in */
+   get stats(): { draws: number; flat: number; near: number; pools: Record<string, number> } {
+     const pools: Record<string, number> = {}; let flat = 0, near = 0, draws = 0; for (const [k, q] of this.pools) { pools[k] = q.triangles; near += q.triangles; if (q.mesh.visible) draws++; } for (const c of this.cells.values()) if (c.flat) { flat += c.flat.triangles + (c.flat.bars?.triangles ?? 0); draws += c.flat.bars ? 2 : 1; } return { draws, flat, near, pools };
