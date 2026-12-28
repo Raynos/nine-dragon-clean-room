@@ -1,0 +1,16 @@
+--- a/src/districts/hanging-village/things.ts
++++ b/src/districts/hanging-village/things.ts
+@@ -47,7 +47,12 @@
+ export async function things(): Promise<{ things: THREE.Object3D[]; see: (eye: { x: number; y: number; z: number }) => void }> {
+   try {
+     const props = await openHangingVillage(), stood = new Stood(), far = new Green(); for (const [group, name, at, turn] of [...PUTS, ...ROPES_OUT, ...KITCHENS]) stood.put(group, props, name, at, turn);
+-    for (const [name, x, y, z, turn] of [...ON_ROOFS, ...BLOWN]) far.at([x, y, z], turn, () => { props.put(far, name, { near: 0 }); });
++    // Scratch-media control only: both arms rebuild the same mesh on navigation.
++    const trial = typeof location !== 'undefined' && new URLSearchParams(location.search).get('hv-roof-control') === 'cistern';
++    for (const [name, x, y, z, turn] of [...ON_ROOFS, ...BLOWN]) {
++      const target = name === 'cistern' && x === -165.6 && y === 352.72 && z === -107.6;
++      far.at([x, y, z], turn, () => { props.put(far, name, { near: trial && target ? 1 : 0 }); });
++    }
+     const roofs = props.mesh(far); roofs.castShadow = false; return { things: [await stood.done(), roofs], see: (eye) => stood.see(eye) };
+   } catch (e) { console.warn('the village\'s things did not come', e); return { things: [], see: () => {} }; }
+ }

@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box}body{margin:0;background:#151d21;color:#efe9dc;font:16px system-ui}header{padding:21px 24px;border-bottom:1px solid #42514f}h1{margin:0 0 5px;font-size:30px}article{display:flex;gap:2px}section{flex:1;min-width:0;background:#202a2a}h2,p,footer{margin:0;padding:12px 16px}h2{font-size:20px}p{padding-top:0;color:#d1c8b7}canvas{display:block;width:100%}footer{padding:20px 24px;color:#cbc3af}</style>
+<header><h1>Hanging Village / Existing roof cistern</h1>Decoded game geometry and atlas · identical cameras and lighting · isolated model views, not gameplay</header>
+<article id="grid"></article>
+<footer>Top row faces the cistern from across the gap; bottom row looks down from the other side. The 628-triangle trial is not installed in the game.</footer>
+<script type="module">
+import * as T from './three/three.module.js';
+const native=await fetch('./out/native-meshes.json').then(r=>r.json());
+const trial=await fetch('./out/mid-trial.json').then(r=>r.json());
+const tex=await new T.TextureLoader().loadAsync('./atlas.webp');tex.flipY=false;tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;tex.needsUpdate=true;
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(480,350);
+renderer.setClearColor(0x202a2a);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+function capture(a,i){
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a.pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(a.normal,3));g.setAttribute('uv',new T.Float32BufferAttribute(a.uv,2));g.setIndex(a.index);
+ g.setAttribute('color',new T.Float32BufferAttribute(a.paint.flatMap((v,j)=>j%4===3?[]:[v]),3));
+ const scene=new T.Scene();
+ scene.add(new T.Mesh(g,new T.MeshStandardMaterial({map:tex,vertexColors:true,roughness:.8,side:T.DoubleSide})));
+ scene.add(new T.HemisphereLight(0xe7eeff,0xaf9078,2.05));const key=new T.DirectionalLight(0xffe5c0,2.5);key.position.set(-2,4,1);scene.add(key);
+ const camera=new T.PerspectiveCamera(35,480/350,.01,40);
+ camera.position.set(...(i?[1.87,2.0,2.63]:[-1.52,1.7,-2.71]));camera.lookAt(0,.72,0);
+ renderer.render(scene,camera);
+ const c=document.createElement('canvas');c.width=480;c.height=350;c.getContext('2d').drawImage(renderer.domElement,0,0);return c;
+}
+[native.assets.cistern[0],trial,native.assets.cistern[1]].forEach((m,i)=>{
+ const s=document.createElement('section');s.innerHTML='<h2>'+['Stock far form','New mid-form trial','Stock close form'][i]+'</h2><p>'+m.triangles.toLocaleString('en-US')+' triangles</p>';s.append(capture(m,0),capture(m,1));grid.append(s);
+});
+document.body.dataset.ready='yes';
+</script>
