@@ -1,0 +1,35 @@
+{
+  "stockBunkTrianglesHit": [
+    52,
+    57,
+    65,
+    66,
+    67,
+    70,
+    71,
+    72
+  ],
+  "trialBunkTrianglesHit": [
+    52,
+    57,
+    65,
+    66,
+    67,
+    70,
+    71,
+    72
+  ],
+  "newBunkTrianglesHit": [],
+  "pairedTrialUnchangedBunkTrianglesHit": [
+    52,
+    57,
+    65,
+    66,
+    67,
+    72
+  ],
+  "centerlineRightEdgeX": -0.14041106234931486,
+  "originalSillFacesHit": 2,
+  "recutSillFacesHit": 13,
+  "method": "isolated shell triangle segment crossing; coplanar excluded; no avatar or gameplay"
+}

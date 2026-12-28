@@ -1,0 +1,76 @@
+{
+  "source": "049726043ac62e634b1e81867733ae8253763554",
+  "stockEqualsUnflagged": true,
+  "packedRackDraws": 701,
+  "unchangedPackedRackDraws": 699,
+  "changedCloseDraws": [
+    {
+      "name": "bed-home-b",
+      "origin": [
+        -86.809107,
+        159.42,
+        -105.59316
+      ],
+      "closeTrial": 462,
+      "farStockAndTrial": 10
+    },
+    {
+      "name": "bed-curtain-half",
+      "origin": [
+        -85.729272,
+        160.23,
+        -105.574311
+      ],
+      "closeTrial": 520,
+      "farStockAndTrial": 28
+    }
+  ],
+  "batches": [
+    {
+      "name": "coffin row low 0",
+      "nearBefore": 39877,
+      "nearTrial": 39877,
+      "farTriangles": 7511,
+      "farUnchanged": true
+    },
+    {
+      "name": "coffin row low 1",
+      "nearBefore": 23418,
+      "nearTrial": 23418,
+      "farTriangles": 4432,
+      "farUnchanged": true
+    },
+    {
+      "name": "coffin row low 2",
+      "nearBefore": 19240,
+      "nearTrial": 19240,
+      "farTriangles": 3887,
+      "farUnchanged": true
+    },
+    {
+      "name": "coffin row high 0",
+      "nearBefore": 37045,
+      "nearTrial": 37649,
+      "farTriangles": 12072,
+      "farUnchanged": true
+    },
+    {
+      "name": "coffin row high 1",
+      "nearBefore": 62394,
+      "nearTrial": 62394,
+      "farTriangles": 15015,
+      "farUnchanged": true
+    },
+    {
+      "name": "coffin row high 2",
+      "nearBefore": 18069,
+      "nearTrial": 18069,
+      "farTriangles": 4528,
+      "farUnchanged": true
+    }
+  ],
+  "packedCurtains": 62,
+  "withAutomaticFarForm": 49,
+  "fixedCloseRequests": 13,
+  "scope": "source runtime mesh build in Node; unrelated market stubbed; no live rendering, lighting or performance test"
+}

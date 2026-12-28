@@ -1,0 +1,145 @@
+--- a/src/look/catalogue/catalogue.ts
++++ b/src/look/catalogue/catalogue.ts
+@@ -32,10 +32,11 @@
+ export interface PutProp {
+   /** 2: at hand. 0: from about 25 m, flat pictures of its sides (nearer than 20 m you see the change). 1: between them, for the few big things that have it; the others then wear 2. Left out: 2, and from far off 0 by itself (forms.ts) */ near?: 0 | 1 | 2;
+   /** another of its paints; a name it does not have is an error */ paint?: string;
++  /** In-place art trial; omit near to retain automatic lighter geometry. */ detail?: (original: PropFormData) => PropFormData;
+   /** how dirty, 0 to 1: .5 if left out */ dirt?: number;
+ }
+ /** what is laid out for one fineness of one prop: read once, then copied as often as it stands somewhere */
+-interface Read { place: Float32Array; normal: Float32Array; at: Float32Array; mat: Uint8Array; rough: Uint8Array; open: Uint8Array; metal: Uint8Array; edge: Uint8Array; /** its own colour over the picture */ own: Float32Array; index: Uint32Array }
++export interface PropFormData { place: Float32Array; normal: Float32Array; at: Float32Array; mat: Uint8Array; rough: Uint8Array; open: Uint8Array; metal: Uint8Array; edge: Uint8Array; /** its own colour over the picture */ own: Float32Array; index: Uint32Array }
+ 
+ /** the triangles of the light forms, for each lot of props that is being drawn, and how many numbers its full ones are */
+ const lights = new WeakMap<Green, { far: number[]; full: number }>();
+@@ -43,18 +44,18 @@
+ /** ms: how long what was unpacked for a place is kept */ const TIDY = 8000;
+ /** the props of one list */
+ export class Props<K extends string = PropName> {
+-  private readonly read = new Map<string, Read>();
++  private readonly read = new Map<string, PropFormData>();
+   private paint: THREE.MeshStandardNodeMaterial | null = null;
+   constructor(private readonly facts: Readonly<Record<K, PropFacts>>, private readonly bytes: Uint8Array, private readonly page: THREE.Texture) {}
+ 
+   /** Draws a prop into `g`. Returns its triangles */
+   put(g: Green, name: K, o: PutProp = {}): number {
+-    const p = this.facts[name], q = this.level(name, o.near ?? 2), way = o.paint === undefined ? 0 : p.paints.indexOf(o.paint), dirt = o.dirt ?? .5; if (way < 0) throw new Error(`${name} has no paint ${o.paint}, only ${p.paints.join(', ')}`);
++    const p = this.facts[name], base = this.level(name, o.near ?? 2), q = o.detail?.(base) ?? base, way = o.paint === undefined ? 0 : p.paints.indexOf(o.paint), dirt = o.dirt ?? .5; if (way < 0) throw new Error(`${name} has no paint ${o.paint}, only ${p.paints.join(', ')}`);
+     const first = this.points(g, p, q, way, dirt); for (let i = 0; i < q.index.length; i += 3) g.tri(first + q.index[i]!, first + q.index[i + 1]!, first + q.index[i + 2]!);
+     let of = lights.get(g); if (!of) lights.set(g, of = { far: [], full: 0 }); of.full += q.index.length; /* (what has one form only wears it from everywhere) */ const l = o.near === undefined && p.near.length > 1 ? this.level(name, 0) : q, at = l === q ? first : this.points(g, p, l, way, dirt); for (const i of l.index) of.far.push(at + i);
+     return q.index.length / 3;
+   }
+-  private points(g: Green, p: PropFacts, q: Read, way: number, dirt: number): number {
++  private points(g: Green, p: PropFacts, q: PropFormData, way: number, dirt: number): number {
+     return g.copies(q, dirt, (mat) => way * p.steps[mat]!);
+   }
+   /**
+@@ -76,11 +77,11 @@
+   material(): THREE.MeshStandardNodeMaterial { return this.paint ??= propsMaterial(this.page); }
+ 
+   /** (while a place is laid out the same thing is asked for many times; afterwards nobody needs its loose numbers, and whoever does has them unpacked again) */ private tidies: ReturnType<typeof setTimeout> | undefined;
+-  private level(name: K, near: 0 | 1 | 2): Read {
++  private level(name: K, near: 0 | 1 | 2): PropFormData {
+     const key = `${name} ${near}`, had = this.read.get(key); if (!this.tidies) this.tidies = setTimeout(() => { this.tidies = undefined; this.read.clear(); }, TIDY); if (had) return had;
+     const p = this.facts[name], { corners: n, triangles, v, i } = p.near[near === 2 ? p.near.length - 1 : Math.min(near, p.near.length - 1)]!, raw = new Uint8Array(n * 20), index = new Uint32Array(triangles * 3), look = new DataView(raw.buffer), k = p.reach / 32767;
+     MeshoptDecoder.decodeVertexBuffer(raw, n, 20, this.bytes.subarray(v[0]!, v[0]! + v[1]!)); MeshoptDecoder.decodeIndexBuffer(new Uint8Array(index.buffer), index.length, 4, this.bytes.subarray(i[0]!, i[0]! + i[1]!));
+-    const r: Read = { place: new Float32Array(n * 3), normal: new Float32Array(n * 3), at: new Float32Array(n * 2), mat: new Uint8Array(n), rough: new Uint8Array(n), open: new Uint8Array(n), metal: new Uint8Array(n), edge: new Uint8Array(n), own: new Float32Array(n * 3), index };
++    const r: PropFormData = { place: new Float32Array(n * 3), normal: new Float32Array(n * 3), at: new Float32Array(n * 2), mat: new Uint8Array(n), rough: new Uint8Array(n), open: new Uint8Array(n), metal: new Uint8Array(n), edge: new Uint8Array(n), own: new Float32Array(n * 3), index };
+     for (let c = 0; c < n; c++) { const b = c * 20; for (let e = 0; e < 3; e++) { r.place[c * 3 + e] = look.getInt16(b + e * 2, true) * k - (e === 1 ? p.hang ? p.size[1]! : -(p.rise ?? 0) : 0); r.normal[c * 3 + e] = look.getInt8(b + 8 + e) / 127; } r.mat[c] = raw[b + 6]!; r.rough[c] = raw[b + 7]!; r.open[c] = raw[b + 11]!; r.at[c * 2] = look.getUint16(b + 12, true) / 65535; r.at[c * 2 + 1] = look.getUint16(b + 14, true) / 65535; r.metal[c] = raw[b + 16]!; r.edge[c] = raw[b + 17]!; const own = look.getUint16(b + 18, true); r.own[c * 3] = (own >> 11) / 31; r.own[c * 3 + 1] = (own >> 5 & 63) / 63; r.own[c * 3 + 2] = (own & 31) / 31; }
+     this.read.set(key, r); return r;
+   }
+--- a/src/districts/coffin-row/things.ts
++++ b/src/districts/coffin-row/things.ts
+@@ -3,6 +3,7 @@
+ import { hash2 } from '../../core/rng';
+ import { BULB, type CoffinRowName, openCoffinRow } from '../../look/catalogue/coffin-row';
+ import { Green } from '../../look/green/green';
++import { rack45Detail } from './rack45-detail';
+ import { INSIDE } from './lived';
+ import { cells, FULL, HOME, type Rack, RACKS } from './racks';
+ import { wares } from './stalls';
+@@ -12,12 +13,17 @@
+ const pieceOf = (r: Rack): string => `${r.y > 155 ? 'high' : 'low'} ${Math.floor((r.z + 125) / 25)}`;
+ 
+ export async function things(): Promise<THREE.Mesh[]> {
++  const trial = typeof location !== 'undefined' && new URLSearchParams(location.search).get('coffin-bunk-control') === 'rack45';
+   const props = await openCoffinRow(), all = new Map<string, Green>();
+   for (const r of RACKS) {
+     const key = pieceOf(r), g = all.get(key) ?? new Green(), far = r.up > 0; all.set(key, g);
+     g.at([r.x, r.y, r.z], r.turn, () => {
+       for (const c of cells(r)) {
+-        const [x, y, z] = c.at, put = (name: CoffinRowName, at: readonly [number, number, number], turn = 0, paint?: string): void => { g.at([x + at[0], y + at[1], z + at[2]], turn, () => props.put(g, name, { dirt: .45, paint, ...(far && c.row ? { near: 1 } : {}) })); }, n = (k: number): number => hash2(c.seed, k);
++        const [x, y, z] = c.at, target = trial && r.id === 45 && c.row === 1 && c.side === 1 && !far;
++        const put = (name: CoffinRowName, at: readonly [number, number, number], turn = 0, paint?: string): void => {
++          const detail = target && (name === 'bed-home-b' || name === 'bed-curtain-half') ? { detail: (q: Parameters<typeof rack45Detail>[1]) => rack45Detail(name, q) } : {};
++          g.at([x + at[0], y + at[1], z + at[2]], turn, () => props.put(g, name, { dirt: .45, paint, ...(far && c.row ? { near: 1 } : {}), ...detail }));
++        }, n = (k: number): number => hash2(c.seed, k);
+         const full = FULL.includes(r.id); if (full) { // (what is in them: lived.ts)
+           put('bed-home-bare', [0, 0, 0], 0, c.paint); if (INSIDE(c)) { put('bunk-lamp', [0, .8, .72]); put('bunk-lamp-bulb', [BULB['bunk-lamp'][0], .8 + BULB['bunk-lamp'][1], .72 + BULB['bunk-lamp'][2]]); }
+           if (r.id === 7 && c.row === 1 && c.side === 0) put('bird-cage', [.33, .18, .7], 20); if (c.row === 0) put('shoe-row', [0, -.03, HOME.deep / 2 + .24]); put(`bed-number-${NUMBERS[(r.id * 6 + c.row * 2 + c.side) % 10]!}`, [-.5, c.row === 0 ? .02 : -.01, 1.155]); continue;
+--- /dev/null
++++ b/src/districts/coffin-row/rack45-detail.ts
+@@ -0,0 +1,62 @@
++import type { PropFormData } from '../../look/catalogue/catalogue';
++
++// One rack, no separate material, mesh, streaming file, collision or new LOD.
++type Key = 'bed-curtain-half' | 'bed-home-b';
++type V3 = readonly [number,number,number];
++interface Vertex { p: V3; n: V3; uv: readonly [number,number]; own: V3; src: number }
++const lerp = (a: number, b: number, t: number) => a + (b-a)*t;
++const step = (a: number, b: number, c: number, d: number, u: number, w: number) => lerp(lerp(a,b,u),lerp(d,c,u),w);
++const unit = (x: number, y: number, z: number): V3 => { const l=Math.hypot(x,y,z)||1; return [x/l,y/l,z/l]; };
++const sub = (a: V3, b: V3): V3 => [a[0]-b[0],a[1]-b[1],a[2]-b[2]];
++const k3 = (a: (i: number) => number): V3 => [a(0),a(1),a(2)];
++export function rack45Detail(key: Key, q: PropFormData): PropFormData {
++  const cloth = key === 'bed-curtain-half', verts: Vertex[] = [], stock = q.index;
++  const n = q.mat.length, index = cloth ? [...stock.slice(54)] : [...stock.slice(0,210), ...stock.slice(216)];
++  const mask = cloth ? 0 : 4;
++  if (stock.length !== (cloth ? 102 : 1032)) return q; // fail closed if the packed art is revised
++  const check = cloth ? stock.slice(0,54) : stock.slice(210,216);
++  if (check.some(i => q.mat[i] !== mask)) return q;
++  const patch = (a: number,b: number,c: number,d: number,xs: readonly number[],ys: readonly number[]) => {
++    const gridIndex = n+verts.length;
++    const pull = (f: Float32Array,k: number,i: number,u: number,w: number) => step(f[a*k+i]!,f[b*k+i]!,f[c*k+i]!,f[d*k+i]!,u,w);
++    const offset = (u: number,w: number) => -.004*Math.sin(Math.PI*u)*Math.sin(Math.PI*w)**.75;
++    const sample = (u: number,w: number): V3 => k3(i => {
++      if (i===2 && cloth) return pull(q.place,3,2,(1-Math.cos(Math.PI*u))*.5,w);
++      return pull(q.place,3,i,u,w)+(i===2?offset(u,w):0);
++    });
++    for (const w of ys) for (const u of xs) {
++      const p = sample(u,w);
++      let normal: V3;
++      let tint: V3;
++      if (cloth) {
++        const x=sub(sample(u+.0001,w),sample(u-.0001,w)), y=sub(sample(u,w+.0001),sample(u,w-.0001));
++        normal=unit(x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]);
++        const t=w===.009?.84:w===0?.9:1;
++        tint=k3(i=>pull(q.own,3,i,u,w)*t);
++      } else {
++        const dx=(offset(Math.min(1,u+.001),w)-offset(Math.max(0,u-.001),w))/.002/(q.place[b*3]!-q.place[a*3]!);
++        const dy=(offset(u,Math.min(1,w+.001))-offset(u,Math.max(0,w-.001)))/.002/(q.place[d*3+1]!-q.place[a*3+1]!);
++        normal=unit(-dx,-dy,1);
++        const grain=.85+.10*Math.sin(2.8*u+5.4*w)+.047*Math.sin(19*u+30*w);
++        const dry=.76+.21*Math.sin(Math.PI*u)**.4*Math.sin(Math.PI*w)**.6;
++        tint=k3(i=>pull(q.own,3,i,u,w)*grain*dry*[.93,.84,.72][i]!);
++      }
++      verts.push({p,n:normal,uv:[pull(q.at,2,0,u,w),pull(q.at,2,1,u,w)],own:tint,src:a});
++    }
++    for(let y=0;y<ys.length-1;y++) for(let x=0;x<xs.length-1;x++) {
++      const i=gridIndex+y*xs.length+x;
++      index.push(i,i+1,i+xs.length+1,i,i+xs.length+1,i+xs.length);
++    }
++  };
++  if(cloth) {
++    for(let i=0;i<54;i+=6) patch(stock[i]!,stock[i+1]!,stock[i+2]!,stock[i+5]!,[0,.25,.5,.75,1],[0,.009,.021,.09,.29,.57,.84,1]);
++  } else {
++    patch(stock[211]!,stock[212]!,stock[215]!,stock[210]!,[0,.025,.05,.15,.25,.35,.5,.65,.75,.85,.95,.975,1],[0,.12,.3,.61,.86,1]);
++  }
++  const F=(orig: Float32Array, field:'p'|'n'|'uv'|'own', repeat:number):Float32Array=>{
++    const arr=new Float32Array(orig.length+verts.length*repeat);
++    arr.set(orig);verts.forEach((v,i)=>arr.set(v[field],orig.length+i*repeat));return arr;
++  };
++  const B=(orig: Uint8Array):Uint8Array=>{ const out=new Uint8Array(orig.length+verts.length);out.set(orig);verts.forEach((v,i)=>out[orig.length+i]=orig[v.src]!);return out; };
++  return { place:F(q.place,'p',3), normal:F(q.normal,'n',3), at:F(q.at,'uv',2), own:F(q.own,'own',3), mat:B(q.mat), rough:B(q.rough), open:B(q.open), metal:B(q.metal), edge:B(q.edge), index:new Uint32Array(index) };
++}
