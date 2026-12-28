@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine Dragon City 2 / Skyline pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171d24;color:#f0e4d9;font:14px system-ui,sans-serif}
+main{max-width:1420px;margin:auto;padding:19px 24px 18px}
+h1{font:600 29px/1.1 system-ui;margin:0 0 7px}header p,footer{margin:0;color:#c2b7b4}
+.grid{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0;position:relative;overflow:hidden;border:1px solid #706367;border-radius:7px;background:#282c35}
+canvas{display:block;width:100%;aspect-ratio:16/8.6;object-fit:contain}
+figcaption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#101217ee);padding:24px 12px 7px;font-size:13px}
+figcaption b{margin-right:.5em;color:#ffdfa5}footer{padding-top:10px;font-size:12px}
+@media(max-width:690px){.grid{grid-template-columns:1fr}main{padding:12px}}
+</style><script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script></head>
+<body><main><header><h1>Nine Dragon City 2 · Skyline pilot</h1><p>Two new residential profiles · matched size envelopes and cameras in each comparison</p></header><div class="grid"></div><footer>Standalone Three.js asset preview. Blockout controls are not game captures. No changes to gameplay or close-range assets.</footer></main>
+<script type="module">
+import * as T from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { bake } from './geometry.mjs';
+const dims=[616,331],renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(...dims,false);
+renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.26;
+const assets=await(new GLTFLoader().loadAsync('./generated/stair-slab-mid.glb')).then(async s=>{
+  const other=await Promise.all(['cliff-infill-mid','stair-slab-far','cliff-infill-far'].map(id=>new GLTFLoader().loadAsync('./generated/'+id+'.glb')));
+  return [s,...other].map(x=>x.scene);
+});
+const mesh=boxes=>{
+ const g=bake(boxes), geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.BufferAttribute(g.position,3));
+ geo.setAttribute('normal',new T.BufferAttribute(g.normal,3));
+ geo.setAttribute('color',new T.BufferAttribute(g.color,3,true));
+ geo.setIndex(new T.BufferAttribute(g.index,1));
+ return new T.Mesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.88}));
+};
+const box=(x,y,z,w,h,d,color)=>({x,y,z,w,h,d,color});
+function fill(scene){
+ const bg=[];const q=(x,y,z,w,h,d,c)=>bg.push(box(x,y,z,w,h,d,c));
+ // Neutral contextual massing, not imported game content.
+ q(0,-3,0,105,6,38,'#504a48');
+ q(-105,-27,-55,119,45,70,'#48434c');q(97,-19,-75,120,54,44,'#484954');
+ for(let i=0;i<33;i++){
+  const x=(i%17-8)*21 + Math.sin(i*37)*4,z=-80-Math.floor(i/17)*54-Math.cos(i*3)*13;
+  const h=18+((i*311)%31);
+  const cs=['#6b6371','#656274','#5f6269','#7b6c73'];
+  q(x,h/2-12,z,14+(i%5),h,11,cs[i%4]);
+  if(i%4!==1)q(x-2,h-10,z,8,4,7,cs[(i+1)%4]);
+  for(let j=0;j<Math.floor(h/4);j++) if((j+i)%3!==1)
+    q(x-1,j*4-10,z+5.54,9,.8,.08,'#817582');
+ }
+ q(0,-.28,10,81,.52,4,'#7a6d60');q(1,.34,11.85,81,.29,.2,'#9e8a74');
+ for(let x=-38;x<=38;x+=3.8)q(x,.32,11.85,.16,1.1,.15,'#746b66');
+ scene.add(mesh(bg));
+}
+function control(x,id) {
+ const h=id===0?54.125:53.6,z=id===0?.65:.525,w=id===0?25.6:25.06,d=id===0?16.56:16.85;
+ const boxes=[box(x,h/2,z,w,h,d,id===0?'#8e7a69':'#767466')];
+ for(let i=0;i<16;i++)for(let j=0;j<8;j++){
+  const tone=((i*3+j*11)%11<3)?'#c89962':'#38454a';
+  boxes.push(box(x+(j-3.5)*2.9,2.1+3.15*i,z+d/2+.025,1.44,1.27,.06,tone));
+  boxes.push(box(x-w/2-.026,2.1+3.15*i,z+(j-3.5)*1.76,.06,1.27,1.03,tone));
+ }return mesh(boxes);
+}
+function draw(pass,angle,newArt){
+ const scene=new T.Scene();scene.background=new T.Color('#ad8c95');
+ scene.fog=new T.FogExp2('#ad8c95',.0033);
+ const hemi=new T.HemisphereLight('#f6dbef','#4e535e',2.05),sun=new T.DirectionalLight('#ffd6a5',2.4);
+ sun.position.set(-80,70,62);scene.add(hemi,sun);fill(scene);
+ const xs=[-16.7,16.7];
+ if(newArt)for(const [i,x] of xs.entries()){
+  const model=assets[pass*2+i].clone();model.position.x=x;scene.add(model);
+ }else scene.add(...xs.map(control));
+ const camera=new T.PerspectiveCamera(angle===0?38:25,dims[0]/dims[1],.1,600);
+ camera.position.set(...(angle===0?[-72,52,98]:[74,63,160]));camera.lookAt(0,25,0);
+ renderer.render(scene,camera);
+ const f=document.createElement('figure'),c=document.createElement('canvas'),cap=document.createElement('figcaption');
+ [c.width,c.height]=dims;c.getContext('2d').drawImage(renderer.domElement,0,0);
+ cap.innerHTML='<b>'+ (newArt?'PILOT':'BLOCKOUT')+'</b> '+(angle===0?'Across gorge · 124 m · '+(newArt?'mid LOD':'control'):'From raised terrace · 181 m · '+(newArt?'far LOD':'control'));
+ f.append(c,cap);document.querySelector('.grid').append(f);
+ return {draws:renderer.info.render.calls,triangles:renderer.info.render.triangles};
+}
+const results=[];
+for(let angle=0;angle<2;angle++)for(const mod of [false,true])results.push(draw(angle,angle,mod));
+document.body.dataset.ready='true';
+document.body.dataset.results=JSON.stringify(results);
+</script></body></html>
