@@ -1,0 +1,26 @@
+{
+  "source": "049726043ac62e634b1e81867733ae8253763554",
+  "sourceFacadeRequests": 12,
+  "unchangedFacadeRequests": 10,
+  "unchangedPanes": 87,
+  "unchangedHungRequests": true,
+  "unchangedLightsAndSolidOutputs": true,
+  "stockUnflaggedEqual": true,
+  "details": [
+    {
+      "seed": 1780,
+      "trianglesStock": 3424,
+      "trianglesTrial": 3604,
+      "added": 180,
+      "existingTriangleAttributesPreserved": true
+    },
+    {
+      "seed": 1626,
+      "trianglesStock": 1550,
+      "trianglesTrial": 1640,
+      "added": 90,
+      "existingTriangleAttributesPreserved": true
+    }
+  ],
+  "scope": "native Shape and facade generator for pinned Gold Street rears with atlas lookup and hang calls recorded; no full game/visibility check"
+}
