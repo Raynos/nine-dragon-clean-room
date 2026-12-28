@@ -1,0 +1,13 @@
+priority,district,existing_placements,confirmed_keys,example_bank,example_key,example_origin_m,brief
+P0,hanging-village,7,cistern; vent-cowl; tank; turbine,hanging-village,cistern,"-163,342.52,-156.2","Test one existing roof-equipment silhouette only; use stock bank form 0 as control. Do not alter skyline, mounts, view, or district budgets."
+P0,hanging-village,5,blown-wash,hanging-village,blown-wash,"-165.93,335.19,-138.6","Test readable cloth bunches and negative space in the existing far form, not cloth simulation or an extra row across the gorge."
+P0,coffin-row,243,bed-home-b; bed-home; bed-home-bare,coffin-row,bed-home-b,"-85.822182,150.03,-119.314655",Develop three front-edge wear treatments against the same bunk opening; keep bed entry clearance and every authored slot.
+P1,coffin-row,62,bed-curtain-half; bed-curtain; bed-curtain-indigo,coffin-row,bed-curtain-half,"-84.844392,150.84,-113.356777",Art-direct leading edge and folded mass for the stocked curtain poses; keep opening silhouette and occupant clearance.
+P1,coffin-row,168,bunk-lamp; bunk-lamp-bulb,coffin-row,bunk-lamp,"-84.696294,150.83,-120.999421","Refinish housings and socket join, not lamp function; do not count fixture and existing bulb as duplicate finished lamps."
+P1,coffin-row,46,clip-fan; rice-cooker; alarm-clock; kettle,coffin-row,clip-fan,"-84.970721,150.09,-119.731685",Create a lived-in bunk essentials kit; test one furnished bed with all original offsets before expanding.
+P1,sparrow-town,10,rivet-forge; foot-bellows; plate-stack,rivet,rivet-forge,"186.827294,103.515,221.057032","Polish the existing workshop trio as a cohesive set; preserve workers, spaces, and bellows joints."
+P1,temple-street,14,offering-house; paper-lantern; paper-lantern-white,temple-street,offering-house,"-13.67585,0.03,6.307229",Improve seam silhouette and paper tone without new lights or moving ritual objects.
+P1,kite-roofs,16,paper-line; whirl-pole; whirl-wheel,kite-roofs,paper-line,"178.6,401.312,-146.9",Compare a single existing wind assembly with motion at fixed time; preserve axle and attachment points.
+P1,cloud-gardens,7,carp-bench; stone-planter; kumquat-jar,square,carp-bench,"208.1,412,-138","Refine nearby stone, drainage and wear at the existing garden seating."
+P1,station-road,11,case-stack; tied-parcel; platform-cart; sack-truck,station-road,case-stack,"183.339014,250.22,2.725984","Create a freight set with hand-painted cargo labels; fit exact footprints, handles and platform clearance."
+P2,four-towers,4,linen-trolley,ballroom,linen-trolley,"152.65,330.016,-138.67",Make a distinct linen silhouette and readable wheelbase for the existing hospital carts; preserve route width.

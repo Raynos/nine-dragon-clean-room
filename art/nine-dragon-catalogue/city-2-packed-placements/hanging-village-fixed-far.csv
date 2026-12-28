@@ -1,0 +1,20 @@
+district,authoring_path,bank,asset_key,x_m,y_m,z_m,width_m,height_m,depth_m,selected_forms,paint,near_triangles,far_triangles,draw_records_including_alternates,matrix_col_major
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,chimney,-162.2,350.6,-161.2,0.98,1.45,0.892,0,,612,162,1,0 0 1 0 0 1 0 0 -1 0 0 0 -162.2 350.6 -161.2 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,stove-pipe,-163.5,350.2,-167.2,0.3,1.4,0.236,0,,286,126,1,1 0 0 0 0 1 0 0 0 0 1 0 -163.5 350.2 -167.2 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,chimney,-162.9,347.4,-128.4,0.98,1.45,0.892,0,,612,162,1,0 0 1 0 0 1 0 0 -1 0 0 0 -162.9 347.4 -128.4 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,stove-pipe,-164.3,346.7,-121.4,0.3,1.4,0.236,0,,286,126,1,0 0 -1 0 0 1 0 0 1 0 0 0 -164.3 346.7 -121.4 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,pigeon-loft,-163,342.52,-146.7,1.5,1.58,1.06,0,,110,132,1,0 0 1 0 0 1 0 0 -1 0 0 0 -163 342.52 -146.7 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,weighed-tarp,-162.9,342.52,-149.6,1.995,0.159,1.503,0,,230,100,1,0.087156 0 -0.996195 0 0 1 0 0 0.996195 0 0.087156 0 -162.9 342.52 -149.6 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,cistern,-163,342.52,-156.2,1,1.398,1,0,,2516,216,1,1 0 0 0 0 1 0 0 0 0 1 0 -163 342.52 -156.2 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,vent-cowl,-163,342.52,-153.4,1.1,0.788,0.562,0,,944,196,1,0 0 1 0 0 1 0 0 -1 0 0 0 -163 342.52 -153.4 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,tank,-162.4,349.32,-141.8,1.47,1.878,1.31,0,,1620,182,1,0 0 1 0 0 1 0 0 -1 0 0 0 -162.4 349.32 -141.8 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,turbine,-163.8,349.32,-137.7,0.642,1.088,0.647,0,,1740,203,1,1 0 0 0 0 1 0 0 0 0 1 0 -163.8 349.32 -137.7 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,tank,-163.4,349.32,-116.5,1.47,1.878,1.31,0,,1620,182,1,0 0 1 0 0 1 0 0 -1 0 0 0 -163.4 349.32 -116.5 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,cistern,-165.6,352.72,-107.6,1,1.398,1,0,,2516,216,1,1 0 0 0 0 1 0 0 0 0 1 0 -165.6 352.72 -107.6 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,turbine,-164,355.95,-98.4,0.642,1.088,0.647,0,,1740,203,1,1 0 0 0 0 1 0 0 0 0 1 0 -164 355.95 -98.4 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,pigeon-loft,-165.9,352.72,-90.3,1.5,1.58,1.06,0,,110,132,1,0 0 1 0 0 1 0 0 -1 0 0 0 -165.9 352.72 -90.3 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,blown-wash,-165.93,335.19,-138.6,5.501,0.707,0.182,0,,416,120,1,0 0 1 0 0 1 0 0 -1 0 0 0 -165.93 335.19 -138.6 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,blown-wash,-167,336.89,-125.3,5.501,0.707,0.182,0,,416,120,1,0 0 1 0 0 1 0 0 -1 0 0 0 -167 336.89 -125.3 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,blown-wash,-166.17,340.69,-113.7,5.501,0.707,0.182,0,,416,120,1,0 0 1 0 0 1 0 0 -1 0 0 0 -166.17 340.69 -113.7 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,blown-wash,-168.13,334.69,-102.3,5.501,0.707,0.182,0,,416,120,1,0 0 1 0 0 1 0 0 -1 0 0 0 -168.13 334.69 -102.3 1
+hanging-village,src/districts/hanging-village/things.ts,hanging-village,blown-wash,-167,341.69,-124.8,5.501,0.707,0.182,0,,416,120,1,0 0 1 0 0 1 0 0 -1 0 0 0 -167 341.69 -124.8 1

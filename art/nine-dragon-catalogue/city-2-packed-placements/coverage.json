@@ -1,0 +1,101 @@
+{
+  "commit": "049726043ac62e634b1e81867733ae8253763554",
+  "coverage": [
+    {
+      "district": "hanging-village",
+      "input": "src/districts/hanging-village/things.ts",
+      "exportName": "things",
+      "placementRows": 78,
+      "putCalls": 196
+    },
+    {
+      "district": "cloud-gardens",
+      "input": "src/districts/cloud-gardens/things.ts",
+      "exportName": "things",
+      "placementRows": 40,
+      "putCalls": 40
+    },
+    {
+      "district": "coffin-row",
+      "input": "src/districts/coffin-row/things.ts",
+      "exportName": "things",
+      "placementRows": 716,
+      "putCalls": 716
+    },
+    {
+      "district": "kite-roofs",
+      "input": "src/districts/kite-roofs/things.ts",
+      "exportName": "stood",
+      "placementRows": 79,
+      "putCalls": 77
+    },
+    {
+      "district": "four-towers",
+      "input": "src/districts/four-towers/things.ts",
+      "exportName": "things",
+      "placementRows": 4,
+      "putCalls": 4
+    },
+    {
+      "district": "station-road",
+      "input": "src/districts/station-road/things.ts",
+      "exportName": "furniture",
+      "placementRows": 37,
+      "putCalls": 37
+    },
+    {
+      "district": "sparrow-town",
+      "input": "src/districts/sparrow-town/props.ts",
+      "exportName": "props",
+      "placementRows": 81,
+      "putCalls": 81
+    },
+    {
+      "district": "temple-street",
+      "input": "src/districts/temple-street/props.ts",
+      "exportName": "props",
+      "placementRows": 94,
+      "putCalls": 94
+    }
+  ],
+  "errors": [
+    {
+      "district": "dragon-gate",
+      "error": "Cannot find package '@dimforge/rapier3d-compat' imported from /tmp/nd2-audit-repo/src/foes/nav.ts"
+    }
+  ],
+  "noRows": [
+    {
+      "district": "floating-market",
+      "input": "src/districts/floating-market/things.ts",
+      "reason": "no tracked Props.put rows in returned meshes"
+    },
+    {
+      "district": "riverside",
+      "input": "src/districts/riverside/things.ts",
+      "reason": "no tracked Props.put rows in returned meshes"
+    },
+    {
+      "district": "dragon-gate",
+      "input": "src/districts/dragon-gate/props.ts",
+      "reason": "no tracked Props.put rows in returned meshes"
+    },
+    {
+      "district": "ring-above",
+      "input": "src/districts/ring-above/props.ts",
+      "reason": "no tracked Props.put rows in returned meshes"
+    },
+    {
+      "district": "ring-below",
+      "input": "src/districts/ring-below/props.ts",
+      "reason": "no tracked Props.put rows in returned meshes"
+    },
+    {
+      "district": "ring-foot",
+      "input": "src/districts/ring-foot/props.ts",
+      "reason": "no tracked Props.put rows in returned meshes"
+    }
+  ],
+  "placementRows": 1129,
+  "bankQualifiedPropKeys": 228
+}
