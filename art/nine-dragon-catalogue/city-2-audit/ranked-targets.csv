@@ -1,0 +1,261 @@
+id,priority,scope,proposed_asset_or_upgrade,reuse_gate,placement_source,status
+ND2-SKYLINE-01,P0,skyline,Slab base mass A,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-02,P0,skyline,Slab base mass B with offsets,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-03,P0,skyline,Slab base mass C with outer fire core,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-04,P0,skyline,Slab base mass D thin slab,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-05,P0,skyline,Cliff infill A terraced,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-06,P0,skyline,Cliff infill B clustered,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-07,P0,skyline,Cliff infill C two pocket courtyards,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-08,P0,skyline,Ridge block A stepped parapet,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-09,P0,skyline,Ridge block B overhang,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-10,P0,skyline,Bridge block slab face,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-11,P0,skyline,Disconnected underhang shell,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-12,P0,skyline,Tower-infill service band,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-13,P0,skyline,Caged gallery large facade,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-14,P0,skyline,Wet-tile floor grouping,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-15,P0,skyline,Patched concrete shaft,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-16,P0,skyline,Corrugated step-back,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-17,P0,skyline,Drying corridor facade,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-18,P0,skyline,Stacked casement facade,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-19,P0,skyline,Stateful service bay,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-20,P0,skyline,Bridge link vertical core,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-21,P0,skyline,Gorge rim hero cover,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-22,P0,skyline,Upper road hero cover,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-23,P0,skyline,Market slab hero cover,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-24,P0,skyline,Rail-view hero cover,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-25,P0,skyline,Cable-view hero cover,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-26,P0,skyline,Cliff-base hero cover,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-01,P1,skyline-secondary,Roof stairheads,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-02,P1,skyline-secondary,Water tank silhouette,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-03,P1,skyline-secondary,Shallow water-maintenance shed,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-04,P1,skyline-secondary,Rooftop chimney stacks,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-05,P1,skyline-secondary,Small roof gantry,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-06,P1,skyline-secondary,Antennas and aerial clusters,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-07,P1,skyline-secondary,Inset dormers,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-08,P1,skyline-secondary,Propped roof extension,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-09,P1,skyline-secondary,Steel transit truss,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-10,P1,skyline-secondary,Open lift core,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-11,P1,skyline-secondary,Transit bridge joins,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-12,P1,skyline-secondary,Sign relay racks,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-13,P1,skyline-secondary,Animated lift sheaves,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-SKYLINE-SECONDARY-14,P1,skyline-secondary,Rail gantry profiles,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-01,P1,crossing,Freight elevator service casing,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-02,P1,crossing,Cable car corner and carriage,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-03,P1,crossing,Track saddle and suspension node,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-04,P1,crossing,Buried tunnel head portal,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-05,P1,crossing,Constrained access walkway,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-06,P1,crossing,Transit control room,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-07,P1,crossing,Ticket corridor seating,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-08,P1,crossing,Power island marker,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-09,P1,crossing,Switchback stairs stairhead,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-10,P1,crossing,Landing jacks and brackets,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-11,P1,crossing,Drain intake,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-12,P1,crossing,Wayfinding stop tower,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-13,P1,crossing,Platform-side screens,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-14,P1,crossing,Repair bay toolboard,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-15,P1,crossing,Under-platform conduits,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-CROSSING-16,P1,crossing,Night versus day signal set,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-01,P1,interiors,Furnished one-room prototype,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-02,P1,interiors,Tiered bunk room,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-03,P1,interiors,Window alcove storage,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-04,P1,interiors,Narrow cooker cabinet,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-05,P1,interiors,Shop-backed residence,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-06,P1,interiors,Shared laundry step,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-07,P1,interiors,Indoor storage vestibule,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-08,P1,interiors,Quiet medical waiting room,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-09,P1,interiors,Two room rental,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-10,P1,interiors,Bamboo folding partition,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-11,P1,interiors,Shared service meter,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-12,P1,interiors,Retrofit vents and fan,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-13,P1,interiors,Ceiling structural beams,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-14,P1,interiors,Wet or flood-damaged room,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-15,P1,interiors,Workshop sleeping loft,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-16,P1,interiors,Stall locker wall,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-17,P1,interiors,Short-gallery interior facade,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-18,P1,interiors,Rail worker mess,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-19,P1,interiors,Cliff residence exterior wall return,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-INTERIORS-20,P1,interiors,Inset lantern lamp family,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-MEDICINE-YARD-01,P1,medicine-yard,Clinic back-yard brick-and-tile set,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-MEDICINE-YARD-02,P1,medicine-yard,Field treatment rack and linen,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-MEDICINE-YARD-03,P1,medicine-yard,Medicine crates and dispensing door,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-FREIGHT-YARD-01,P1,freight-yard,Cargo stacks with distinct profiles,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-FREIGHT-YARD-02,P1,freight-yard,Loading-apron wheel chocks and guides,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-FREIGHT-YARD-03,P1,freight-yard,Transfer dock overhang,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-HATLESS-STREET-01,P1,hatless-street,Story street closed-shop front variant,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-HATLESS-STREET-02,P1,hatless-street,High balcony rail and drying frames,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-HATLESS-STREET-03,P1,hatless-street,Newspaper and canopy trim kit,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-LAMPLESS-LANE-01,P1,lampless-lane,Failed lamp mounting and intact variant,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-LAMPLESS-LANE-02,P1,lampless-lane,Passage arch and overhead cable void,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-LAMPLESS-LANE-03,P1,lampless-lane,Dark doorway framing and reflected-light blocker,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-DRAGON-GATE-01,P1,dragon-gate,two-tier temple eave silhouette kit,proposal: match bank and active route before authoring,src/districts/dragon-gate/,not built or verified missing
+ND2-DRAGON-GATE-02,P1,dragon-gate,roof ridge and ceramic ornament cluster,proposal: match bank and active route before authoring,src/districts/dragon-gate/,not built or verified missing
+ND2-DRAGON-GATE-03,P1,dragon-gate,overlook parapet and lantern bracket,proposal: match bank and active route before authoring,src/districts/dragon-gate/,not built or verified missing
+ND2-DRAGON-GATE-04,P1,dragon-gate,center opening underside and strut dress,proposal: match bank and active route before authoring,src/districts/dragon-gate/,not built or verified missing
+ND2-DRAGON-GATE-05,P1,dragon-gate,tea-house front with folding shutters,proposal: match bank and active route before authoring,src/districts/dragon-gate/,not built or verified missing
+ND2-DRAGON-GATE-06,P1,dragon-gate,roof apartment water and stairhead group,proposal: match bank and active route before authoring,src/districts/dragon-gate/,not built or verified missing
+ND2-WEST-MARKET-01,P1,west-market,deep striped awning silhouette,proposal: match bank and active route before authoring,src/districts/west-market/,not built or verified missing
+ND2-WEST-MARKET-02,P1,west-market,bulk produce display cluster,proposal: match bank and active route before authoring,src/districts/west-market/,not built or verified missing
+ND2-WEST-MARKET-03,P1,west-market,stone-lion plinth variants,proposal: match bank and active route before authoring,src/districts/west-market/,not built or verified missing
+ND2-WEST-MARKET-04,P1,west-market,roof stair tower and hoist cap,proposal: match bank and active route before authoring,src/districts/west-market/,not built or verified missing
+ND2-WEST-MARKET-05,P1,west-market,stacked dry-store balcony kit,proposal: match bank and active route before authoring,src/districts/west-market/,not built or verified missing
+ND2-WEST-MARKET-06,P1,west-market,rain-runoff edge and scupper,proposal: match bank and active route before authoring,src/districts/west-market/,not built or verified missing
+ND2-KITCHEN-LINE-01,P1,kitchen-line,exhaust-chimney roof bank,proposal: match bank and active route before authoring,src/districts/kitchen-line/,not built or verified missing
+ND2-KITCHEN-LINE-02,P1,kitchen-line,commercial range and wok station,proposal: match bank and active route before authoring,src/districts/kitchen-line/,not built or verified missing
+ND2-KITCHEN-LINE-03,P1,kitchen-line,steam hood and fuel meter wall,proposal: match bank and active route before authoring,src/districts/kitchen-line/,not built or verified missing
+ND2-KITCHEN-LINE-04,P1,kitchen-line,side-track food conveyor supports,proposal: match bank and active route before authoring,src/districts/kitchen-line/,not built or verified missing
+ND2-KITCHEN-LINE-05,P1,kitchen-line,window-line heat glow and cool dormer counterpoint,proposal: match bank and active route before authoring,src/districts/kitchen-line/,not built or verified missing
+ND2-KITCHEN-LINE-06,P1,kitchen-line,industrial cookhouse service ladder,proposal: match bank and active route before authoring,src/districts/kitchen-line/,not built or verified missing
+ND2-RED-DOOR-01,P1,red-door,neon bowl sign silhouette with readable backing,proposal: match bank and active route before authoring,src/districts/red-door/,not built or verified missing
+ND2-RED-DOOR-02,P1,red-door,red exterior stair and curtain balcony,proposal: match bank and active route before authoring,src/districts/red-door/,not built or verified missing
+ND2-RED-DOOR-03,P1,red-door,tailor cutting bench and hanging cloth family,proposal: match bank and active route before authoring,src/districts/red-door/,not built or verified missing
+ND2-RED-DOOR-04,P1,red-door,barber tier props and fold-down kiosk,proposal: match bank and active route before authoring,src/districts/red-door/,not built or verified missing
+ND2-RED-DOOR-05,P1,red-door,theatre footlight truss,proposal: match bank and active route before authoring,src/districts/red-door/,not built or verified missing
+ND2-RED-DOOR-06,P1,red-door,overlook façade sidewall return,proposal: match bank and active route before authoring,src/districts/red-door/,not built or verified missing
+ND2-DROWNED-MARKET-01,P1,drowned-market,half-submerged stall remnant,proposal: match bank and active route before authoring,src/districts/drowned-market/,not built or verified missing
+ND2-DROWNED-MARKET-02,P1,drowned-market,floating fish-sign anchor,proposal: match bank and active route before authoring,src/districts/drowned-market/,not built or verified missing
+ND2-DROWNED-MARKET-03,P1,drowned-market,lower-hall flood line wall finish,proposal: match bank and active route before authoring,src/districts/drowned-market/,not built or verified missing
+ND2-DROWNED-MARKET-04,P1,drowned-market,flooded tower footing at medium distance,proposal: match bank and active route before authoring,src/districts/drowned-market/,not built or verified missing
+ND2-DROWNED-MARKET-05,P1,drowned-market,sluice intake and silt trap kit,proposal: match bank and active route before authoring,src/districts/drowned-market/,not built or verified missing
+ND2-DROWNED-MARKET-06,P1,drowned-market,wet basements salvage racks,proposal: match bank and active route before authoring,src/districts/drowned-market/,not built or verified missing
+ND2-HUM-STREET-01,P1,hum-street,lamp repair storefront-and-display,proposal: match bank and active route before authoring,src/districts/hum-street/,not built or verified missing
+ND2-HUM-STREET-02,P1,hum-street,stacked loom of utility lines,proposal: match bank and active route before authoring,src/districts/hum-street/,not built or verified missing
+ND2-HUM-STREET-03,P1,hum-street,rear breaker bank and vertical conduit,proposal: match bank and active route before authoring,src/districts/hum-street/,not built or verified missing
+ND2-HUM-STREET-04,P1,hum-street,night-shift noodle counter restock,proposal: match bank and active route before authoring,src/districts/hum-street/,not built or verified missing
+ND2-HUM-STREET-05,P1,hum-street,service shed ridge and duct silhouette,proposal: match bank and active route before authoring,src/districts/hum-street/,not built or verified missing
+ND2-HUM-STREET-06,P1,hum-street,different active/dead light sequences by floor,proposal: match bank and active route before authoring,src/districts/hum-street/,not built or verified missing
+ND2-THE-WELL-01,P1,the-well,ring apartment gallery modules,proposal: match bank and active route before authoring,src/districts/the-well/,not built or verified missing
+ND2-THE-WELL-02,P1,the-well,interior-facing railing depth,proposal: match bank and active route before authoring,src/districts/the-well/,not built or verified missing
+ND2-THE-WELL-03,P1,the-well,rope-line basket loading bracket,proposal: match bank and active route before authoring,src/districts/the-well/,not built or verified missing
+ND2-THE-WELL-04,P1,the-well,entry jamb and shallow storage bay,proposal: match bank and active route before authoring,src/districts/the-well/,not built or verified missing
+ND2-THE-WELL-05,P1,the-well,shared stair and landing silhouette,proposal: match bank and active route before authoring,src/districts/the-well/,not built or verified missing
+ND2-THE-WELL-06,P1,the-well,hot/cold vertical service pipe pair,proposal: match bank and active route before authoring,src/districts/the-well/,not built or verified missing
+ND2-COFFIN-ROW-01,P1,coffin-row,four-high bunk and shading mass,proposal: match bank and active route before authoring,src/districts/coffin-row/,not built or verified missing
+ND2-COFFIN-ROW-02,P1,coffin-row,cloth-door rail with closed/open variants,proposal: match bank and active route before authoring,src/districts/coffin-row/,not built or verified missing
+ND2-COFFIN-ROW-03,P1,coffin-row,long-life street timber crane,proposal: match bank and active route before authoring,src/districts/coffin-row/,not built or verified missing
+ND2-COFFIN-ROW-04,P1,coffin-row,bed-sized furnished interior kit,proposal: match bank and active route before authoring,src/districts/coffin-row/,not built or verified missing
+ND2-COFFIN-ROW-05,P1,coffin-row,structural shelf anchors and braces,proposal: match bank and active route before authoring,src/districts/coffin-row/,not built or verified missing
+ND2-COFFIN-ROW-06,P1,coffin-row,corridor projection safe occluder set,proposal: match bank and active route before authoring,src/districts/coffin-row/,not built or verified missing
+ND2-TEMPLE-STREET-01,P1,temple-street,soot-dark carved pilasters,proposal: match bank and active route before authoring,src/districts/temple-street/,not built or verified missing
+ND2-TEMPLE-STREET-02,P1,temple-street,incense coil hanging frames,proposal: match bank and active route before authoring,src/districts/temple-street/,not built or verified missing
+ND2-TEMPLE-STREET-03,P1,temple-street,ash-collecting altar plinth,proposal: match bank and active route before authoring,src/districts/temple-street/,not built or verified missing
+ND2-TEMPLE-STREET-04,P1,temple-street,paper offering shop interior,proposal: match bank and active route before authoring,src/districts/temple-street/,not built or verified missing
+ND2-TEMPLE-STREET-05,P1,temple-street,cliff hollow entrance lip,proposal: match bank and active route before authoring,src/districts/temple-street/,not built or verified missing
+ND2-TEMPLE-STREET-06,P1,temple-street,temple ridge contrast set,proposal: match bank and active route before authoring,src/districts/temple-street/,not built or verified missing
+ND2-RIVERSIDE-01,P1,riverside,quay arch storefront backing,proposal: match bank and active route before authoring,src/districts/riverside/,not built or verified missing
+ND2-RIVERSIDE-02,P1,riverside,river stairs tide-mark modular trims,proposal: match bank and active route before authoring,src/districts/riverside/,not built or verified missing
+ND2-RIVERSIDE-03,P1,riverside,floating market boat awning profiles,proposal: match bank and active route before authoring,src/districts/riverside/,not built or verified missing
+ND2-RIVERSIDE-04,P1,riverside,mooring bollard and fender family,proposal: match bank and active route before authoring,src/districts/riverside/,not built or verified missing
+ND2-RIVERSIDE-05,P1,riverside,loft loading door and pulley,proposal: match bank and active route before authoring,src/districts/riverside/,not built or verified missing
+ND2-RIVERSIDE-06,P1,riverside,repair lamps and long quay arches,proposal: match bank and active route before authoring,src/districts/riverside/,not built or verified missing
+ND2-FOUNDRY-01,P1,foundry,crane and gantry far silhouettes,proposal: match bank and active route before authoring,src/districts/foundry/,not built or verified missing
+ND2-FOUNDRY-02,P1,foundry,hot metal channel rail set,proposal: match bank and active route before authoring,src/districts/foundry/,not built or verified missing
+ND2-FOUNDRY-03,P1,foundry,slag yard conveyor modules,proposal: match bank and active route before authoring,src/districts/foundry/,not built or verified missing
+ND2-FOUNDRY-04,P1,foundry,furnace feed shutters,proposal: match bank and active route before authoring,src/districts/foundry/,not built or verified missing
+ND2-FOUNDRY-05,P1,foundry,rolling mill apron framing,proposal: match bank and active route before authoring,src/districts/foundry/,not built or verified missing
+ND2-FOUNDRY-06,P1,foundry,stack crowns with localized soot bands,proposal: match bank and active route before authoring,src/districts/foundry/,not built or verified missing
+ND2-BLACK-STREETS-01,P1,black-streets,half-lit abandoned fronts,proposal: match bank and active route before authoring,src/districts/black-streets/,not built or verified missing
+ND2-BLACK-STREETS-02,P1,black-streets,buried river galleries and rails,proposal: match bank and active route before authoring,src/districts/black-streets/,not built or verified missing
+ND2-BLACK-STREETS-03,P1,black-streets,patched boardways and bridge ends,proposal: match bank and active route before authoring,src/districts/black-streets/,not built or verified missing
+ND2-BLACK-STREETS-04,P1,black-streets,old flooded tenement stairs,proposal: match bank and active route before authoring,src/districts/black-streets/,not built or verified missing
+ND2-BLACK-STREETS-05,P1,black-streets,improvised domestic kitchen kit,proposal: match bank and active route before authoring,src/districts/black-streets/,not built or verified missing
+ND2-BLACK-STREETS-06,P1,black-streets,dark overhead ventilation shafts,proposal: match bank and active route before authoring,src/districts/black-streets/,not built or verified missing
+ND2-FIRST-STATION-01,P1,first-station,powerhall column chunk silhouettes,proposal: match bank and active route before authoring,src/districts/first-station/,not built or verified missing
+ND2-FIRST-STATION-02,P1,first-station,upper gallery scaffold and long shadows,proposal: match bank and active route before authoring,src/districts/first-station/,not built or verified missing
+ND2-FIRST-STATION-03,P1,first-station,switchboard and analog breaker bays,proposal: match bank and active route before authoring,src/districts/first-station/,not built or verified missing
+ND2-FIRST-STATION-04,P1,first-station,turbine wheel surrounds,proposal: match bank and active route before authoring,src/districts/first-station/,not built or verified missing
+ND2-FIRST-STATION-05,P1,first-station,communal long table silhouettes,proposal: match bank and active route before authoring,src/districts/first-station/,not built or verified missing
+ND2-FIRST-STATION-06,P1,first-station,ceiling pipe bends and egress lights,proposal: match bank and active route before authoring,src/districts/first-station/,not built or verified missing
+ND2-NIGHT-MARKET-01,P1,night-market,block-long canopy rhythm,proposal: match bank and active route before authoring,src/districts/night-market/,not built or verified missing
+ND2-NIGHT-MARKET-02,P1,night-market,wholesale stall crates with bank reuse,proposal: match bank and active route before authoring,src/districts/night-market/,not built or verified missing
+ND2-NIGHT-MARKET-03,P1,night-market,shawl awning cluster and fixture lines,proposal: match bank and active route before authoring,src/districts/night-market/,not built or verified missing
+ND2-NIGHT-MARKET-04,P1,night-market,high window opening kit,proposal: match bank and active route before authoring,src/districts/night-market/,not built or verified missing
+ND2-NIGHT-MARKET-05,P1,night-market,service duct and humid wall layers,proposal: match bank and active route before authoring,src/districts/night-market/,not built or verified missing
+ND2-NIGHT-MARKET-06,P1,night-market,hall span infill with vents and shutters,proposal: match bank and active route before authoring,src/districts/night-market/,not built or verified missing
+ND2-WHITE-WARDS-01,P1,white-wards,white curved gallery segment,proposal: match bank and active route before authoring,src/districts/white-wards/,not built or verified missing
+ND2-WHITE-WARDS-02,P1,white-wards,clinic wayfinding and door hierarchy,proposal: match bank and active route before authoring,src/districts/white-wards/,not built or verified missing
+ND2-WHITE-WARDS-03,P1,white-wards,sterile roofs with green rim,proposal: match bank and active route before authoring,src/districts/white-wards/,not built or verified missing
+ND2-WHITE-WARDS-04,P1,white-wards,curved staircase surround,proposal: match bank and active route before authoring,src/districts/white-wards/,not built or verified missing
+ND2-WHITE-WARDS-05,P1,white-wards,medical waiting-room kit,proposal: match bank and active route before authoring,src/districts/white-wards/,not built or verified missing
+ND2-WHITE-WARDS-06,P1,white-wards,distinct pale tower crown light,proposal: match bank and active route before authoring,src/districts/white-wards/,not built or verified missing
+ND2-HANGING-VILLAGE-01,P1,hanging-village,structural timber bracket silhouette,proposal: match bank and active route before authoring,src/districts/hanging-village/,not built or verified missing
+ND2-HANGING-VILLAGE-02,P1,hanging-village,staggered wood house massing,proposal: match bank and active route before authoring,src/districts/hanging-village/,not built or verified missing
+ND2-HANGING-VILLAGE-03,P1,hanging-village,under-floor village slab signature,proposal: match bank and active route before authoring,src/districts/hanging-village/,not built or verified missing
+ND2-HANGING-VILLAGE-04,P1,hanging-village,rope haul point and hanging gangway,proposal: match bank and active route before authoring,src/districts/hanging-village/,not built or verified missing
+ND2-HANGING-VILLAGE-05,P1,hanging-village,remote plank and small roof forms,proposal: match bank and active route before authoring,src/districts/hanging-village/,not built or verified missing
+ND2-HANGING-VILLAGE-06,P1,hanging-village,layered shading under overhangs,proposal: match bank and active route before authoring,src/districts/hanging-village/,not built or verified missing
+ND2-SPARROW-TOWN-01,P1,sparrow-town,worker housing irregular stack profile,proposal: match bank and active route before authoring,src/districts/sparrow-town/,not built or verified missing
+ND2-SPARROW-TOWN-02,P1,sparrow-town,public bath roof and vent crown,proposal: match bank and active route before authoring,src/districts/sparrow-town/,not built or verified missing
+ND2-SPARROW-TOWN-03,P1,sparrow-town,kitchen eating beam backdrop,proposal: match bank and active route before authoring,src/districts/sparrow-town/,not built or verified missing
+ND2-SPARROW-TOWN-04,P1,sparrow-town,bird-market hanging lamp frames,proposal: match bank and active route before authoring,src/districts/sparrow-town/,not built or verified missing
+ND2-SPARROW-TOWN-05,P1,sparrow-town,cliff-face metal plate footings,proposal: match bank and active route before authoring,src/districts/sparrow-town/,not built or verified missing
+ND2-SPARROW-TOWN-06,P1,sparrow-town,labor camp service hoist,proposal: match bank and active route before authoring,src/districts/sparrow-town/,not built or verified missing
+ND2-KITE-ROOFS-01,P1,kite-roofs,aerial course pole and banner silhouette,proposal: match bank and active route before authoring,src/districts/kite-roofs/,not built or verified missing
+ND2-KITE-ROOFS-02,P1,kite-roofs,long roof extension masses,proposal: match bank and active route before authoring,src/districts/kite-roofs/,not built or verified missing
+ND2-KITE-ROOFS-03,P1,kite-roofs,drying and kite repair workbench,proposal: match bank and active route before authoring,src/districts/kite-roofs/,not built or verified missing
+ND2-KITE-ROOFS-04,P1,kite-roofs,wind engine service catwalk,proposal: match bank and active route before authoring,src/districts/kite-roofs/,not built or verified missing
+ND2-KITE-ROOFS-05,P1,kite-roofs,rooftop tarp and cable peaks,proposal: match bank and active route before authoring,src/districts/kite-roofs/,not built or verified missing
+ND2-KITE-ROOFS-06,P1,kite-roofs,winder shed and paper storage racks,proposal: match bank and active route before authoring,src/districts/kite-roofs/,not built or verified missing
+ND2-FOUR-TOWERS-01,P1,four-towers,four skyline-distinct crowns,proposal: match bank and active route before authoring,src/districts/four-towers/,not built or verified missing
+ND2-FOUR-TOWERS-02,P1,four-towers,plinth transition and recessed vertical cores,proposal: match bank and active route before authoring,src/districts/four-towers/,not built or verified missing
+ND2-FOUR-TOWERS-03,P1,four-towers,offset floor bay family,proposal: match bank and active route before authoring,src/districts/four-towers/,not built or verified missing
+ND2-FOUR-TOWERS-04,P1,four-towers,terrace planter and exterior stair system,proposal: match bank and active route before authoring,src/districts/four-towers/,not built or verified missing
+ND2-FOUR-TOWERS-05,P1,four-towers,podium service entrances,proposal: match bank and active route before authoring,src/districts/four-towers/,not built or verified missing
+ND2-FOUR-TOWERS-06,P1,four-towers,subdued occupied-floor lighting map,proposal: match bank and active route before authoring,src/districts/four-towers/,not built or verified missing
+ND2-CLOUD-GARDENS-01,P1,cloud-gardens,hill-edge tree canopies,proposal: match bank and active route before authoring,src/districts/cloud-gardens/,not built or verified missing
+ND2-CLOUD-GARDENS-02,P1,cloud-gardens,tea house side and back silhouettes,proposal: match bank and active route before authoring,src/districts/cloud-gardens/,not built or verified missing
+ND2-CLOUD-GARDENS-03,P1,cloud-gardens,water-overlook pavilion,proposal: match bank and active route before authoring,src/districts/cloud-gardens/,not built or verified missing
+ND2-CLOUD-GARDENS-04,P1,cloud-gardens,teapot landmark distal shell,proposal: match bank and active route before authoring,src/districts/cloud-gardens/,not built or verified missing
+ND2-CLOUD-GARDENS-05,P1,cloud-gardens,pot and hedge groups,proposal: match bank and active route before authoring,src/districts/cloud-gardens/,not built or verified missing
+ND2-CLOUD-GARDENS-06,P1,cloud-gardens,bridged terrace parapet and tree well,proposal: match bank and active route before authoring,src/districts/cloud-gardens/,not built or verified missing
+ND2-NEW-TOWER-01,P1,new-tower,construction mast long-range silhouette,proposal: match bank and active route before authoring,src/districts/new-tower/,not built or verified missing
+ND2-NEW-TOWER-02,P1,new-tower,stacked exterior lift shafts,proposal: match bank and active route before authoring,src/districts/new-tower/,not built or verified missing
+ND2-NEW-TOWER-03,P1,new-tower,partial-clad mechanical levels,proposal: match bank and active route before authoring,src/districts/new-tower/,not built or verified missing
+ND2-NEW-TOWER-04,P1,new-tower,truss bridge landing,proposal: match bank and active route before authoring,src/districts/new-tower/,not built or verified missing
+ND2-NEW-TOWER-05,P1,new-tower,mesh scaffold-edge proxy,proposal: match bank and active route before authoring,src/districts/new-tower/,not built or verified missing
+ND2-NEW-TOWER-06,P1,new-tower,building skin alternates for corner masking,proposal: match bank and active route before authoring,src/districts/new-tower/,not built or verified missing
+ND2-GOODNIGHT-BRIDGE-01,P1,goodnight-bridge,under-bridge truss and bolted nodes,proposal: match bank and active route before authoring,src/districts/goodnight-bridge/,not built or verified missing
+ND2-GOODNIGHT-BRIDGE-02,P1,goodnight-bridge,rope walkway side rail,proposal: match bank and active route before authoring,src/districts/goodnight-bridge/,not built or verified missing
+ND2-GOODNIGHT-BRIDGE-03,P1,goodnight-bridge,blue-lit deck edge and column indicator,proposal: match bank and active route before authoring,src/districts/goodnight-bridge/,not built or verified missing
+ND2-GOODNIGHT-BRIDGE-04,P1,goodnight-bridge,painted scenic wall structure,proposal: match bank and active route before authoring,src/districts/goodnight-bridge/,not built or verified missing
+ND2-GOODNIGHT-BRIDGE-05,P1,goodnight-bridge,bridge lantern crosswire silhouette,proposal: match bank and active route before authoring,src/districts/goodnight-bridge/,not built or verified missing
+ND2-GOODNIGHT-BRIDGE-06,P1,goodnight-bridge,wood materials sorting cart and storage,proposal: match bank and active route before authoring,src/districts/goodnight-bridge/,not built or verified missing
+ND2-ENGINE-ROW-01,P1,engine-row,wind engine blades and nacelle silhouette,proposal: match bank and active route before authoring,src/districts/engine-row/,not built or verified missing
+ND2-ENGINE-ROW-02,P1,engine-row,service building stepped roof,proposal: match bank and active route before authoring,src/districts/engine-row/,not built or verified missing
+ND2-ENGINE-ROW-03,P1,engine-row,lift machine-house district crown,proposal: match bank and active route before authoring,src/districts/engine-row/,not built or verified missing
+ND2-ENGINE-ROW-04,P1,engine-row,tin-roof street side massing,proposal: match bank and active route before authoring,src/districts/engine-row/,not built or verified missing
+ND2-ENGINE-ROW-05,P1,engine-row,red engine door louver bays,proposal: match bank and active route before authoring,src/districts/engine-row/,not built or verified missing
+ND2-ENGINE-ROW-06,P1,engine-row,powerline anchors and distant beacons,proposal: match bank and active route before authoring,src/districts/engine-row/,not built or verified missing
+ND2-STATION-ROAD-01,P1,station-road,station roof truss and lamp edge,proposal: match bank and active route before authoring,src/districts/station-road/,not built or verified missing
+ND2-STATION-ROAD-02,P1,station-road,through-tower road bridge shell,proposal: match bank and active route before authoring,src/districts/station-road/,not built or verified missing
+ND2-STATION-ROAD-03,P1,station-road,plaster stair flank at slope bend,proposal: match bank and active route before authoring,src/districts/station-road/,not built or verified missing
+ND2-STATION-ROAD-04,P1,station-road,worn commercial frontage kit,proposal: match bank and active route before authoring,src/districts/station-road/,not built or verified missing
+ND2-STATION-ROAD-05,P1,station-road,upper bridge belly and physical light strips,proposal: match bank and active route before authoring,src/districts/station-road/,not built or verified missing
+ND2-STATION-ROAD-06,P1,station-road,gantry clearance and stair flag set,proposal: match bank and active route before authoring,src/districts/station-road/,not built or verified missing
+ND2-STREET-01,P2,street,Thin shopfront recessed doors,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-02,P2,street,Roll-down shutters,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-03,P2,street,Bicycle and handcart family,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-04,P2,street,City trash and sanitation bins,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-05,P2,street,Market floor drainage,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-06,P2,street,Junction cover plates,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-07,P2,street,Benches with repeated parts,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-08,P2,street,Public drinking stand,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-09,P2,street,Winter shop screens,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-10,P2,street,Hanging textile poles,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-11,P2,street,Fruit crates and basket carriers,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-12,P2,street,Fire escape catswalk,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-13,P2,street,Improvised pipe garden,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-14,P2,street,Laundry drying racks,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-15,P2,street,Corner warning decals,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-16,P2,street,Bridge service cabinet,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-17,P2,street,Cliff retaining stone,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STREET-18,P2,street,Stair tread edge kit,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-01,P2,story,Named-shop identity signs,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-02,P2,story,Modular crowd profession clothes,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-03,P2,story,Street trade hand props,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-04,P2,story,Locked and open shop window states,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-05,P2,story,Before/after mission damage shell,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-06,P2,story,Power-outage electrical facade state,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-07,P2,story,Procedural wet/dry surface changes,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-08,P2,story,Approved region material treatments,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-09,P2,story,Reusable dialogue portrait crop separate from skins,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing
+ND2-STORY-10,P2,story,Readability-readable silhouettes of scripted faction leaders,proposal: match bank and active route before authoring,city-wide; bind to reviewed route/LOD first,not built or verified missing

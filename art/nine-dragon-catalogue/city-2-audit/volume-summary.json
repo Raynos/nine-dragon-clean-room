@@ -1,0 +1,112 @@
+{
+  "city": "878defec",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "pieces": 59506,
+  "paint": 187719,
+  "bars": 96382,
+  "pieceCategories": {
+    "unspecified": 40330,
+    "slab": 10127,
+    "shell": 8857,
+    "bridge": 103,
+    "truss": 89
+  },
+  "shapeTypes": {
+    "box": 38047,
+    "bar": 12292,
+    "homes": 8857,
+    "arch": 310
+  },
+  "paintSolidFlags": {
+    "1": 187555,
+    "2": 164
+  },
+  "landRoomRecords": 199,
+  "waterRecords": 42,
+  "cellCenterHits": 323,
+  "cellAnyRecords": 335,
+  "structureTouchCells": 325,
+  "invalidBoxes": 0,
+  "verticalBands": [
+    {
+      "range": [
+        0,
+        64
+      ],
+      "cells": 45,
+      "pieces": 3556,
+      "paint": 3936,
+      "bars": 1951
+    },
+    {
+      "range": [
+        64,
+        128
+      ],
+      "cells": 51,
+      "pieces": 13660,
+      "paint": 40299,
+      "bars": 19096
+    },
+    {
+      "range": [
+        128,
+        192
+      ],
+      "cells": 51,
+      "pieces": 13843,
+      "paint": 42135,
+      "bars": 25040
+    },
+    {
+      "range": [
+        192,
+        256
+      ],
+      "cells": 53,
+      "pieces": 11171,
+      "paint": 37211,
+      "bars": 22868
+    },
+    {
+      "range": [
+        256,
+        320
+      ],
+      "cells": 53,
+      "pieces": 7760,
+      "paint": 22876,
+      "bars": 9554
+    },
+    {
+      "range": [
+        320,
+        384
+      ],
+      "cells": 41,
+      "pieces": 6132,
+      "paint": 25048,
+      "bars": 10078
+    },
+    {
+      "range": [
+        384,
+        448
+      ],
+      "cells": 25,
+      "pieces": 3050,
+      "paint": 14618,
+      "bars": 6735
+    },
+    {
+      "range": [
+        448,
+        512
+      ],
+      "cells": 16,
+      "pieces": 334,
+      "paint": 1596,
+      "bars": 1060
+    }
+  ]
+}

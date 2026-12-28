@@ -1,0 +1,133 @@
+id	parent	number	name	story	flags	look	floor	indoor	home	carves
+arch-foot	arch-foot	0	Medicine Yard	True	always-open	True	True	False	False	True
+bell-round	kite-roofs	18	Kite Roofs	False	unconditional-flag-true	True	True	False	False	True
+bird-market	sparrow-town	17	Sparrow Town	False	always-open	True	True	True	False	False
+black-streets	black-streets	12	Black Streets	False	always-open	True	True	True	True	False
+black-streets-west	black-streets	12	Black Streets	False	always-open	True	True	False	False	False
+boat-yards	riverside	10	Riverside	False	always-open	True	True	False	False	False
+carousel-yard	riverside	10	Riverside	False	always-open	True	True	False	False	False
+casting-floor	foundry	11	The Foundry	False	unconditional-flag-true	True	True	False	False	False
+chess-yard	riverside	10	Riverside	False	unconditional-flag-true	True	True	False	False	False
+cliff-stair	hanging-village	16	Hanging Village	False	always-open	True	True	False	False	False
+cloud-gardens	cloud-gardens	20	Cloud Gardens	False	always-open	True	True	True	False	False
+coffin-river	coffin-row	8	Coffin Row	False	always-open	True	True	True	False	False
+coffin-row	coffin-row	8	three people’s homes	False	always-open	True	True	True	False	True
+coffin-stair	coffin-row	8	Coffin Row	False	always-open	True	True	False	True	False
+coffin-wall	coffin-row	8	Coffin Row	False	always-open	True	True	True	False	False
+dam-gardens	kitchen-line	3	Kitchen Line	False	always-open	True	True	False	False	False
+dam-meadow	kitchen-line	3	Kitchen Line	False	always-open	True	True	False	False	False
+door-room	new-tower	21	The New Tower	False	always-open	True	False	False	False	False
+dragon-gate	dragon-gate	1	Dragon Gate Square	False	always-open	True	True	True	False	False
+drowned-market	drowned-market	5	Drowned Market	False	always-open	True	True	True	False	False
+dyers-hall	night-market	14	Night Market	False	unconditional-flag-true	True	True	True	False	True
+east-bridge	four-towers	19	The Four Towers	False	always-open	True	True	False	False	False
+east-stairs	sparrow-town	17	Sparrow Town	False	always-open	True	True	False	False	False
+edge-gate-yard	edge-gate-yard	0	The Freight Yard	True	always-open	True	False	False	False	False
+engine-row	engine-row	23	the last tin roof	False	always-open	True	False	True	False	False
+engine-row-last	engine-row	23	Engine Row	False	always-open	True	False	False	True	False
+first-station	first-station	13	First Station	False	always-open	True	True	True	False	False
+first-station-wheels	first-station	13	First Station	False	always-open	True	True	False	False	False
+floating-market	riverside	10	Riverside	False	always-open	True	True	False	False	True
+foundry	foundry	11	the tin roof	False	always-open	True	True	True	False	False
+foundry-homes	foundry	11	The Foundry	False	unconditional-flag-true; waits fallback	True	True	True	False	False
+foundry-rolls	foundry	11	The Foundry	False	always-open	True	True	True	False	False
+foundry-stair	foundry	11	The Foundry	False	always-open	True	True	False	False	False
+four-towers	four-towers	19	the canopy	False	always-open; after state	True	True	True	False	True
+gold-street	hanging-village	16	Hanging Village	False	always-open	True	True	False	False	False
+golden-carp	hanging-village	16	Hanging Village	False	always-open	True	True	False	False	False
+goodnight-bridge	goodnight-bridge	22	Goodnight Bridge	False	always-open	True	True	True	False	True
+goodnight-bridge-east	goodnight-bridge	22	Goodnight Bridge	False	always-open	True	True	True	False	False
+goodnight-bridge-end	goodnight-bridge	22	Goodnight Bridge	False	always-open	True	True	False	False	False
+goodnight-bridge-west	goodnight-bridge	22	Goodnight Bridge	False	always-open	True	True	True	False	False
+gorge-lift	night-market	14	Night Market	False	unconditional-flag-true	True	True	False	False	False
+gorge-stairs	coffin-row	8	Coffin Row	False	always-open	True	True	False	False	False
+hanging-galleries	new-tower	21	The New Tower	False	always-open	True	True	False	False	False
+hanging-village	hanging-village	16	Hanging Village	False	always-open	True	True	True	False	False
+hatless-street	hatless-street	0	Hatless Street	True	always-open; after state	True	True	True	False	False
+hum-stair	station-road	24	Station Road	False	always-open	True	True	False	False	False
+hum-street	hum-street	6	Hum Street	False	always-open	True	True	True	False	False
+ice-yard	drowned-market	5	Drowned Market	False	unconditional-flag-true	True	True	False	False	False
+kitchen-line	kitchen-line	3	under the rails	False	always-open	True	False	True	False	False
+kitchen-line-arm	kitchen-line	3	Kitchen Line	False	always-open	True	False	False	False	False
+kite-fall	kite-roofs	18	Kite Roofs	False	unconditional-flag-true	True	True	False	False	False
+kite-lift	kite-roofs	18	Kite Roofs	False	always-open	True	True	False	False	False
+kite-makers	kite-roofs	18	Kite Roofs	False	always-open	True	True	True	False	False
+kite-roofs	kite-roofs	18	Kite Roofs	False	always-open	True	True	True	False	False
+kite-stair	kite-roofs	18	Kite Roofs	False	always-open	True	True	False	False	False
+lampless-lane	lampless-lane	0	Lampless Lane	True	always-open	True	False	False	False	False
+lantern-hoist	foundry	11	The Foundry	False	unconditional-flag-true	True	True	False	False	False
+lantern-terrace	dragon-gate	1	Dragon Gate Square	False	always-open	True	True	False	False	False
+lantern-yard	riverside	10	Riverside	False	always-open	True	True	False	False	False
+last-roof	engine-row	23	Engine Row	False	always-open	True	True	False	False	True
+last-stair	engine-row	23	Engine Row	False	always-open	True	True	False	False	False
+letter-walk	new-tower	21	The New Tower	False	always-open	True	True	True	False	False
+low-bridge	temple-street	9	Temple Street	False	unconditional-flag-true	True	True	False	False	False
+low-road	riverside	10	Riverside	False	unconditional-flag-true; waits fallback	True	True	False	False	False
+low-road-east	riverside	10	Riverside	False	unconditional-flag-true	True	True	False	False	False
+lunch-line	kitchen-line	3	Kitchen Line	False	unconditional-flag-true	True	True	False	False	False
+market-bank	drowned-market	5	Drowned Market	False	always-open	True	True	False	False	False
+mask-yard	red-door	4	Red Door	False	always-open	True	True	False	False	False
+mill-roofs	four-towers	19	The Four Towers	False	always-open	True	True	False	False	False
+new-tower	new-tower	21	The New Tower	False	always-open	True	False	False	False	False
+night-market	night-market	14	Night Market	False	always-open; after state	True	True	True	False	True
+noodle-yard	riverside	10	Riverside	False	always-open	True	True	False	False	False
+north-dam	kitchen-line	3	Kitchen Line	False	always-open	True	True	False	False	False
+north-road	kitchen-line	3	Kitchen Line	False	always-open	True	True	False	False	False
+north-road-east	kitchen-line	3	Kitchen Line	False	always-open	True	True	False	False	False
+painters-yard	red-door	4	Red Door	False	unconditional-flag-true	True	True	False	False	False
+porters-row	west-market	2	West Market	False	always-open	True	False	True	False	False
+pot-line	foundry	11	The Foundry	False	unconditional-flag-true	True	True	False	False	False
+radio-lane	dragon-gate	1	Dragon Gate Square	False	always-open	True	True	False	False	False
+rain-garden	cloud-gardens	20	Cloud Gardens	False	unconditional-flag-true	True	True	False	False	False
+red-door	red-door	4	the small house	False	conditional unresolved; after state	True	False	True	False	False
+ring-above	white-wards	15	White Wards	False	always-open	True	True	False	False	False
+ring-below	white-wards	15	White Wards	False	always-open	True	True	False	False	False
+ring-foot	hum-street	6	Hum Street	False	always-open	True	True	False	False	False
+river-bank	riverside	10	Riverside	False	always-open	True	True	False	False	False
+riverside	riverside	10	Riverside	False	always-open	True	True	True	False	False
+riverside-street	riverside	10	Riverside	False	always-open	True	True	False	False	False
+rope-street	west-market	2	West Market	False	always-open	True	True	True	False	False
+round-hall	first-station	13	First Station	False	unconditional-flag-true; waits fallback	True	True	False	False	True
+round-tower	foundry	11	The Foundry	False	unconditional-flag-true	True	True	False	False	False
+sail-yard	riverside	10	Riverside	False	always-open	True	True	False	False	False
+scrap-yard	foundry	11	The Foundry	False	unconditional-flag-true	True	True	False	False	False
+shadow-yard	riverside	10	Riverside	False	always-open	True	True	False	False	False
+shutter-street	dragon-gate	1	Dragon Gate Square	False	always-open	True	True	False	False	False
+sign-yard	drowned-market	5	Drowned Market	False	unconditional-flag-true	True	True	False	False	False
+sky-cable	cloud-gardens	20	Cloud Gardens	False	unconditional-flag-true	True	True	False	False	False
+slag-heap	foundry	11	The Foundry	False	unconditional-flag-true; waits fallback	True	True	False	False	False
+slag-road	foundry	11	The Foundry	False	always-open	True	True	False	False	False
+sparrow-town	sparrow-town	17	Sparrow Town	False	always-open; after state	True	False	True	False	False
+sparrow-town-below	sparrow-town	17	Sparrow Town	False	always-open	True	True	False	True	False
+sparrow-town-steps	sparrow-town	17	Sparrow Town	False	always-open	True	False	False	False	False
+stair-below-red-door	red-door	4	Red Door	False	always-open	True	True	False	False	False
+stair-to-red-door	station-road	24	Station Road	False	always-open	True	True	True	False	False
+station-road	station-road	24	the station roof	False	always-open	True	True	True	False	False
+station-road-bridge	station-road	24	Station Road	False	always-open	True	False	False	False	False
+station-road-end	station-road	24	Station Road	False	always-open	True	True	False	False	False
+station-road-north	station-road	24	Station Road	False	always-open	True	False	True	False	False
+station-road-south	station-road	24	Station Road	False	always-open	True	False	False	False	False
+steel-door	hanging-village	16	Hanging Village	False	always-open	True	True	False	False	False
+sunken-court	new-tower	21	The New Tower	False	always-open	True	True	False	False	False
+swallow-walk	sparrow-town	17	Sparrow Town	False	always-open	True	True	True	False	False
+tea-terraces	cloud-gardens	20	Cloud Gardens	False	unconditional-flag-true	True	True	False	False	False
+temple-stair	coffin-row	8	Coffin Row	False	always-open	True	True	False	False	False
+temple-stair-low	coffin-row	8	Coffin Row	False	always-open	True	True	False	False	False
+temple-street	temple-street	9	Temple Street	False	always-open	True	True	True	False	False
+temple-yard	temple-street	9	Temple Street	False	always-open	True	True	False	False	False
+the-arches	west-market	2	West Market	False	always-open	True	True	False	False	False
+the-drains	black-streets	12	Black Streets	False	always-open	True	True	False	False	True
+the-well	the-well	7	the terrace	False	always-open	True	False	True	False	False
+the-well-west	the-well	7	The Well	False	always-open	True	False	False	False	False
+tower-bridge	hum-street	6	Hum Street	False	always-open	True	True	False	False	False
+tower-lift	first-station	13	First Station	False	unconditional-flag-true; waits fallback	True	True	False	False	False
+tower-stair	new-tower	21	The New Tower	False	unconditional-flag-true	True	True	False	False	False
+tower-walk	station-road	24	Station Road	False	always-open	True	True	False	False	False
+under-market	night-market	14	Night Market	False	unconditional-flag-true	True	True	False	False	False
+village-wheel	hanging-village	16	Hanging Village	False	unconditional-flag-true	True	True	False	False	False
+wash-steps	riverside	10	Riverside	False	always-open	True	True	False	False	False
+west-market	west-market	2	the market’s roofs	False	always-open	True	False	True	False	False
+wheel-makers	engine-row	23	Engine Row	False	always-open	True	True	False	False	False
+white-wards	white-wards	15	White Wards	False	always-open	True	False	True	False	False
+wire-bridge	hum-street	6	Hum Street	False	always-open	True	True	False	False	False
+yard-stair	foundry	11	The Foundry	False	always-open	True	True	False	False	False

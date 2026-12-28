@@ -1,0 +1,52 @@
+id	type	name	level	place_definition	count_steps	opens	ordered_step_origins	primary_goal_markers
+a-place-in-the-queue	side	A Place in the Queue	3	rice-shop-cards	5	"{""level"": 2}"	The step; Three hands	rice-shop-table; three-hands-of-cards; card-room-backers; rice-shop-step
+complaint-number-one	side	Complaint Number One	20	company-front-hall	7	"{""done"": ""m20""}"	The desk; Withdrawn; 4a. The oldest; 4b. The worst; The sign	miss-ngan; orchid-room; company-front-hall; stair-rail; dead-stair-fan; market-half-sign
+dead-on-paper	side	Dead on Paper	8	dead-stair	5	"{""level"": 7}"	The stair; The hall; Before midnight; 4b. Stay dead	cards-woman; five-that-dont-fit; records-guards; cellar-fan
+four-families-one-grandmother	side	Four Families, One Grandmother	6	four-flats	4	"{""level"": 3}"	The landing	mrs-kwong-landing; four-flats-race; inspector-hong; widowers-table
+four-ropes	side	Four Ropes	14	rope-store	4	"{""level"": 14}"	The rope store; 4b. Underneath	wings-wife; riggers-ledge; one-long-catch
+half-a-house	side	Half a House	13	covered-bridge-house	5	"{""level"": 13}"	Three metres	tongs-line; bridge-lamp-wire; tongs-mat
+he-never-used-to-write	side	He Never Used to Write	8	letter-landing	6	"{""done"": ""m7""}"	The landing; The bottom	mrs-ko; postmans-round; fourth-letterbox; station-long-tables
+let-him-sleep	side	Let Him Sleep	16	rich-tower-face	9	"{""past"": [""m16"", ""ridge""]}"	The window; Inside; The nursery; 4a. Wake him; Nobody stops you; Afterwards	mui-window; nanny-door; mui-room; packed-bag; yat-bed; laundry-guards; ; yat-front-step; yat-front-door
+m1	main	One Hand	1	valley-car	6	null	1. The bucket; 2. Three on the roof; 4. The gap; 5. Ten; C2, Zhen lands; 8. The wreck	m1-up-to-the-roof; m1-line-stops; far-car-brake; zhen-on-the-car; m1-fight-one; fong-lamp-post
+m10	main	The Gate	10	gate-foundry	8	"{""done"": ""m9""}"	The play	lo-bench; master-lo; gate-yard; m10-first-part; m10-second-part; m10-last-part; foundry-gate
+m11	main	The Count	11	behind-the-gate	5	"{""done"": ""m10""}"	1. Behind the gate; 2. The pump pit; 4. The drop; 5. The iron door	pump-pit; masks-on-the-hatch; hoist-shaft; 811; 812
+m12	main	The First Station	12	back-door	6	"{""done"": ""m11""}"	1. The back door; 4. The telephone; 7. One lamp; 8. The old board; 9. The cable	captain-yip; high-water-gate; grain-store-ladder; wen-old-board; wen-cable
+m13	main	Nobody Believes a Screen	13	station-nave	7	"{""done"": ""m12""}"	1. The front door; 3. Showtime; 5. Going up; 6. Tea; The player picks; 8. Done; 9. Slowly	relay-gantry; m13-in-the-beam; shing-studio; red-door-frame; fong-valve-hall; clinic-ring
+m14	main	Left Arm	14	clinic-ring	6	"{""done"": ""m13""}"	1. The ring; 2. The twelfth; 3. The white room; 4. Light; 6. The stool; The player picks	m14-three-counters; white-room; doctor-lin; ring-breaker; lin-stool; ward-beds
+m15	main	Supper	15	start-square	6	"{""done"": ""m14""}"	1. The square; 2. The path; 4. The anchor; 6. Finish your fish; 8. Out	plank-path; old-sze; rope-anchor; fong-round-table; 1
+m16	main	Their Windows	16	kite-ridge	5	"{""done"": ""m15""}"	1. The ridge; 4. The door; 5. The sun; 6. The supper; 8. He goes	engine-four-mast; m16-the-door; sun-wheel; zhen-ridge-end; rich-tower-ledge
+m17	main	The Cut	17	rich-tower	5	"{""done"": ""m16""}"	1. Up through the cloud; 2. An evening of dancing; 6. The footbridge; 9. Leave it off	garden-ballroom; m17-the-dance; 3; general-mok; new-tower-lift
+m18	main	Quiet	18	new-tower	2	"{""done"": ""m17""}"	2. Forty floors; 7. The next one	m18-quiet-tower; red-door-frame
+m19	main	The Last Day	19	red-door-frame	4	"{""done"": ""m18""}"	1. Downhill; 3. The market; 6. Lights out; 9. Three	fong-market-seat; fong-valve-hall; shing-studio; tower-last-street
+m2	main	The Rent	2	east-wall	7	"{""done"": ""m1""}"	1. The wall; 2. The station; 3. Car nine; 5. The bag; 6. The rent	east-station; fong-tea-table; fei-footbridge; ; the-rail-king; tailor-bag; fong-market-seat
+m20	main	Both Hands	20	tower-last-street	9	"{""done"": ""m19""}"	1. Nobody believes a screen; 2. The click; 4. The four towers; C10. Both hands; 3. The boss: fight five; 4. The choice; 8. The switch; 7. Afterwards	m20-the-click; zhen-tower-roof; switch-house-lamp; m20-the-paper; zhen-both-hands; tower-roof; city-lever; m20-afterwards
+m3	main	The Door	3	stair-street	7	"{""done"": ""m2""}"	1. The stair street; 2. The red door; 4. One step; 5. The gate; 6. No door; 7. A uniform	m3-good-evening; m3-kang-on-his-step; m3-old-stair; m3-slit; m3-fourteen-in-the-gap; red-door-frame; kang-red-door
+m4	main	The Show	4	theatre-table	7	"{""done"": ""m3""}"	1. Addresses; 2. The queue; 3. The hall; 5. The list; 6. The favour; 7. Minding the door; 8. The coat	old-ward; rain-hall; madam-rain; red-door-steps; 88; squad-behind-the-stage
+m5	main	Nine O'Clock	5	theatre-table	5	"{""done"": ""m4""}"	1. Unopened; 2. One gate; 3. The hall; 5. The strip; 7. The step	switch-gallery; switch-gate; foreman-wu; red-door-steps; yun-parapet
+m6	main	One More Cut	6	red-door-steps	15	"{""done"": ""m5""}"	The block	kang-red-door; theatre-roof; ; steps-table; roof-stair-head; m6-exchange; m6-roof; m6-cart; fall-open-room; fall-well; fall-corridor; cuffs-sergeant; fall-old-floors; fall-theatre; zhen-in-the-dust
+m7	main	Six Hundred and Eleven	7	the-heap	8	"{""done"": ""m6""}"	The play	heap-slab; heap-bottom; roll-call-line; fei-by-the-screen; ; changing-room; red-door-frame
+m8	main	The Burying	8	temple-street	7	"{""done"": ""m7""}"	The play	burial-wall; white-flowers; m8-last-scene; hats-off-squad; temple-courtyard; brother-shek; shek-stair-wall
+m9	main	Goodnight	9	burial-stair	8	"{""done"": ""m8""}"	The play	; sung-collectors; m9-cup; m9-first-bet; m9-second-bet; sung-table; m9-winding-gate; sung-balcony
+nine-misses	side	Nine Misses	17	clock-tower-roof	6	"{""done"": ""m17""}"	The post; 4a. Break it	clock-tower-roof; ngai-tank; between-two-rifles; ngais-old-teacher; grey-blanket
+one-bed-two-men	side	One Bed, Two Men	12	wheel-bench	6	"{""done"": ""m12""}"	The warm seat; Three bunks	shum-table; three-folds-bunk; kau-bunk; kau-bench
+put-out-that-light	side	Put Out That Light	12	lampless-lane	5	"{""level"": 12}"	The lane; 4b. Brick it up	wet-scarf; sau-overhead; copper-thieves; sau-corner; last-row
+seven-doors	side	Seven Doors	2	door-gallery	8	"{""level"": 1}"	The gallery; The stair; The last door; 4a. With the bolt; 4b. Without it	gallery-neighbour; seven-doors-lenders; fu-door; fu-daughter
+the-dark-tour	side	The Dark Tour	14	sparrow-dark-stair	5	"{""level"": 14}"	The red cord	sparrow-dark-stair; grey-driver; one-lamp-at-a-time; lone-visitor
+the-eleventh-guard	side	The Eleventh Guard	7	medicine-yard	6	"{""all"": [{""done"": ""m1""}, {""level"": 7}]}"	The back stair; 4b. The lace	cheuk-back-stair; cheuks-night-shift; medicine-yard
+the-goddess-wants-duck	side	The Goddess Wants Duck	5	net-temple	8	"{""level"": 1}"	The Goddess Wants Duck; The queue; The net; If they come early; The fight; 5a. Come down; 5b. Stay up	keeper-yee; temple-net; choi-in-the-net; good-coat-seven; choi-temple-floor
+the-long-hour	side	The Long Hour	3	two-stairs-clock	5	"{""level"": 1}"	The foot of the ladder; Inside the clock; 4a. The new tooth	old-chu; clock-guards; clock-wheel
+the-man-in-the-tank	side	The Man in the Tank	3	roof-tank-stair	8	"{""level"": 1}"	The kettle; The tank; The register; 5b. If I know	kettle-woman; roof-tank; tank-guards; washing-line; kam-flat; station-register; kam-stair
+the-odds	side	The Odds	5	chau-tea-counter	8	"{""level"": 1}"	The sugar cupboard; Friday; Two hundred months	chau-tea-counter; one-coin-on-himself; cupboard-guards
+the-other-pot	side	The Other Pot	16	three-kitchen-flat	7	"{""done"": ""m15""}"	The back stair; 3a. Give me a pan; The bodyguard	kitchen-boy; blue-pot; bik-ha-stove; three-jars-of-twenty; haus-bodyguard
+the-other-uncle	side	The Other Uncle	19	sunken-court	6	"{""past"": [""m19"", ""studio""]}"	The rope; The court; The front door	gold-jacket-crowd; mr-tai-crowd; through-a-crowd-unhurt; sunken-court; tower-front-porch
+the-polite-man	side	The Polite Man	15	clinic-queue-stair	5	"{""done"": ""m15""}"	The queue	mr-suen-queue; clinic-waiting-room; polite-man; mr-suen-chair
+the-red-scarf	side	The Red Scarf	10	chair-lane	4	"{""level"": 8}"	The rain barrel	chor-daughter; three-swings; rain-barrel; chair-in-the-road
+the-tenth-family	side	The Tenth Family	16	edge-gate-yard	5	"{""level"": 16}"	The signal box; The gate house; 4b. Let it go	madam-yim; unseen-between-the-cars; signal-box
+the-wall	side	The Wall	7	walled-up-flat	8	"{""level"": 7}"	The wire; The noodles	wire-end-wall; leung-through-bricks; mings-stall; walled-up-flat; clearing-crew; mrs-leung; leung-landing
+the-windows-still-dark	side	The Windows Still Dark	3	meter-stair	8	"{""level"": 2}"	The rail; The landing; Three doors; The fourth	rail-crowd; mr-chiu; book-takers; three-front-doors; chiu-own-room
+the-wrong-hand	side	The Wrong Hand	15	dusk-training-roof	9	"{""done"": ""m15""}"	The first lesson; The second lesson; The third lesson	jun-on-the-roof; jun-moves-too-soon; jun-grips-too-hard; jun-watches-his-hand; juns-left-hand-bout
+three-bows	side	Three Bows	9	seventh-landing	2	"{""level"": 3}"	The landing	brides-mother; red-paper-door
+twelve-a-minute	side	Twelve a Minute	18	yes-street	8	"{""done"": ""m17""}"	The sheet of paper; The bag; 4b. Leave it shut	man-downstairs; tam-flat; hin-bed; clinic-last-bed
+use-both-hands	main	Both Hands	1	valley-car	1	"{""past"": [""m1"", ""zhen""]}"	missions/m01-m05.md, M1, C2, Zhen lands	
+what-a-hat-is-for	side	What a Hat Is For	19	hatless-street	5	"{""on"": ""m19""}"	The step; One sound	step-woman; one-sound; over-black-roofs; black-ridge
+whos-on-the-stairs	side	Who's on the Stairs	4	nine-homes-block	7	"{""level"": 4}"	The shop; Listening; Going up; 4a. Tell her; 4b. Say you saw nobody	auntie-kiu; whos-on-the-stairs-listening; whos-on-the-stairs-going-up; wah-ninth-floor; third-stair
