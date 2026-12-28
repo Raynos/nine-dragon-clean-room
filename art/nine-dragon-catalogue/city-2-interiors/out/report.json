@@ -1,0 +1,13 @@
+{
+  "commit": "049726043ac62e634b1e81867733ae8253763554",
+  "doorModules": 39,
+  "errors": [],
+  "roomDefinitions": 134,
+  "handAnchors": 115,
+  "propSlots": 1607,
+  "distinctLookNames": 112,
+  "counts": {
+    "named": 1251,
+    "inline": 356
+  }
+}
