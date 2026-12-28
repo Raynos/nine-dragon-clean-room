@@ -1,0 +1,70 @@
+{
+  "main": "049726043ac62e634b1e81867733ae8253763554",
+  "changed": [
+    {
+      "room": "rope-burn",
+      "slot": 13,
+      "from": 785,
+      "to": 2402,
+      "footprint": [
+        1.35,
+        0.36,
+        1.02
+      ]
+    },
+    {
+      "room": "rope-burn",
+      "slot": 15,
+      "from": 597,
+      "to": 1360,
+      "footprint": [
+        1.1,
+        0.36,
+        0.72
+      ]
+    },
+    {
+      "room": "black-eyes",
+      "slot": 13,
+      "from": 775,
+      "to": 2300,
+      "footprint": [
+        1.35,
+        0.36,
+        1.02
+      ]
+    },
+    {
+      "room": "black-eyes",
+      "slot": 15,
+      "from": 586,
+      "to": 1326,
+      "footprint": [
+        1.1,
+        0.36,
+        0.72
+      ]
+    }
+  ],
+  "previousRefitsInStack": {
+    "shelves of televisions": 5,
+    "fish on ice": 5,
+    "serving counter": 1
+  },
+  "otherFixtureDrawsUnchanged": 761,
+  "unchangedRoomRecords": 55,
+  "ropeBurn": {
+    "stock": {
+      "fixed": 531,
+      "near": 7159,
+      "phoneFixed": 267,
+      "phoneNear": 3463
+    },
+    "refit": {
+      "fixed": 531,
+      "near": 9539,
+      "phoneFixed": 267,
+      "phoneNear": 3925
+    }
+  }
+}
