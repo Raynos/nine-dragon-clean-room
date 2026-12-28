@@ -1,0 +1,13 @@
+design_id,priority,look,source_symbol,affected_source_slots,room_count,example_slot,dimensions_metres,target
+ice-ledge,P0,fish on ice,goods.ice,5,5,the-well:well -174.379 0:1,"[2.18,0.8,0.95]","Replace flat stock read with a sloped bed of crushed ice, clear gutters and three fish silhouettes. Test first at the 0 m ring front."
+mender-crt,P0,shelves of televisions,goods.sets,5,4,the-well:well -52.758 0:5,"[2.76,0.46,1.15]","Keep shelf widths and front access; add missing-control and intact casings, recessed glass and rear vents. Screen lit areas must not become scene lights."
+mender-bench,P0,bench of a mender,goods.workbench,4,4,the-well:well -52.758 0:1,"[1.6,0.74,1.25]","Splintered work surface, rosin marks and distinct repair tools. Keep the authored working plane and purchaser anchor."
+tailor-cut,P0,cutting table,goods.cutting,4,4,the-well:well 118.131 0:1,"[2.18,0.74,1.2]","Give fabric offcuts, tailor’s shears and paper patterns readable silhouettes without changing the working height."
+tailor-rail,P1,clothes on hangers,goods.gowns,4,4,the-well:well 118.131 0:2,"[1.3516,0.42,1.07]","Keep existing rail lengths; author thin folded panels, distinctive collars and closer hanger hooks."
+tailor-rolls,P1,shelves of cloth,goods.rolls,8,4,the-well:well 118.131 0:3,"[0.95,0.42,0.72]",Make folded selvage and fabric color blocks do the work; retain all shelf fronts and dimensions.
+tea-set,P1,teapot and cups,look/things (shared LOOKS),17,6,the-well:well -26.001 0:2,"[0.38,0.28,0.19]","One placeable service with paired vessel, rim and glazed clay variants; test an exact tea room first, not a global swap."
+shelf-stock,P1,full shelves,goods.stocked,40,26,the-well:well -174.379 0:3,"[0.95,0.36,0.6]","Split tins, jars, books and bakery stock into legible stock families. Do not replace every shelf with a single kit."
+baked-display,P1,steps of cakes,goods.pastry,4,4,the-well:well 106.868 0:1,"[2.18,0.74,1.05]",Different silhouette and liner for steamed buns versus printed pastries. Preserve display slopes.
+herb-counter,P1,baskets of remedies,goods.remedies,4,4,the-well:well 129.376 0:1,"[2.18,0.74,1.2]","Replace ambiguous stock with distinct paper packets, mesh weights and lidded drawers. Preserve the buying position."
+hardware-counter,P1,steps of iron wares,goods.bins,3,3,the-well:well -16.881:1,"[2.62,0.74,1.1]","Worn dividers and readable nested fasteners, with dither-safe broad shapes rather than visible individual screws at a distance."
+clinic-shelves,P1,full shelves,open/card-room.ts::medicine,4,2,the-well:rope-burn:13,"[1.35,0.36,1.02]",Differentiate dressings and chemical jars in the two clinics. This row excludes trade-stock shelves.
