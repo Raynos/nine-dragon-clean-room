@@ -1,0 +1,88 @@
+{
+  "source": "049726043ac62e634b1e81867733ae8253763554",
+  "changed": 1,
+  "unchanged": 764,
+  "unchangedRoomRecords": 55,
+  "phoneRing": false,
+  "fishBuy": [
+    {
+      "id": "buy",
+      "is": "buy",
+      "at": [
+        0,
+        0,
+        0.45
+      ],
+      "turn": 180,
+      "word": "Buy a fish"
+    }
+  ],
+  "baseline": [
+    {
+      "room": "black-eyes beside 1",
+      "slot": 1,
+      "size": [
+        1.9000000000000001,
+        0.55,
+        1.02
+      ],
+      "local": [
+        0,
+        0,
+        -0.6
+      ],
+      "turn": 0,
+      "seed": 682,
+      "triangles": 82,
+      "aabb": [
+        -0.949999988079071,
+        0,
+        -0.2750000059604645,
+        0.949999988079071,
+        1.0199999809265137,
+        0.2750000059604645
+      ]
+    }
+  ],
+  "refit": [
+    {
+      "room": "black-eyes beside 1",
+      "slot": 1,
+      "size": [
+        1.9000000000000001,
+        0.55,
+        1.02
+      ],
+      "local": [
+        0,
+        0,
+        -0.6
+      ],
+      "turn": 0,
+      "seed": 682,
+      "triangles": 2584,
+      "aabb": [
+        -0.949999988079071,
+        0,
+        -0.2750000059604645,
+        0.949999988079071,
+        1.0180000066757202,
+        0.2750000059604645
+      ]
+    }
+  ],
+  "representativeNativeRoomGeometry": {
+    "before": {
+      "fixed": 133,
+      "near": 412,
+      "phoneFixed": 109,
+      "phoneNear": 373
+    },
+    "after": {
+      "fixed": 133,
+      "near": 2914,
+      "phoneFixed": 109,
+      "phoneNear": 1043
+    }
+  }
+}
