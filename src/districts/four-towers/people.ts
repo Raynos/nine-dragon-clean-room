@@ -8,10 +8,33 @@ const one = (id: string, x: number, z: number, turn: number, does: Stands['does'
 const way = (y: number, ...p: readonly (readonly [number, number])[]): { x: number; y: number; z: number }[] => p.map(([x, z]) => ({ x, y: y + .03, z }));
 const dry = { dry: true } as const, C_DOOR = moved(C, 137.1, -121.9), D_DOOR = moved(D, 137.1, -125.5), STAIR_TOP = onTerrace(5.3, 2), TERRACE_NIGHT = onTerrace(3.9, 1.6);
 const CLEANER: Partial<Stands> = { ...dry, is: 'night-cleaner', voice: 'granny', dye: { coat: [.1, .17, .15], trim: [.34, .32, .26], legs: [.05, .055, .06] } }, LIFTS: Partial<Stands> = { ...dry, is: 'lift-attendant', voice: 'bun', dye: { coat: [.33, .06, .045], trim: [.42, .29, .1], legs: [.035, .035, .04] } }, OFF: Partial<Stands> = { ...dry, is: 'doorman-off', voice: 'porter', dye: { coat: [.3, .24, .16], trim: [.03, .1, .07], legs: [.06, .055, .05] } };
+const gardener: Partial<Stands> = {
+  ...dry, is: 'sze-wai', name: 'Gardener Sze-wai', voice: 'tiles',
+  dye: { coat: [.075, .249, .141], trim: [.62, .477, .265], legs: [.148, .107, .064] },
+};
+const second: Partial<Stands> = {
+  ...dry, is: 'steward-luk', name: 'Luk, Yeung’s second', voice: 'shop',
+  dye: { coat: [.072, .073, .081], trim: [.561, .32, .12], legs: [.048, .042, .046] },
+};
+const cook: Partial<Stands> = {
+  ...dry, is: 'ping', name: 'The night cook', voice: 'granny',
+  dye: { coat: [.462, .303, .194], trim: [.64, .061, .026], legs: [.097, .092, .084] },
+};
 export const people: People = {
   sky: [{ box: HALL, sky: 0 }],
   stands: [
     one('door-south', 137.1, -121.9, W, 'behind', RAFT, { ...dry, voice: 'shop' }), one('door-north', 137.1, -125.5, W, 'behind', RAFT, { ...dry, voice: 'porter' }),
+    // The net comes up before a leaf touches the water. Fresh gloves for the afternoon tea run.
+    one('sze-leaf', 130.46, -122.67, W, 'rakes', Y, { ...gardener, hours: [5, 10] }),
+    one('sze-gloves', 130.29, -130.43, W, 'fold', Y, { ...gardener, hours: [10, 15] }),
+    one('sze-tea', 144.37, LANE.z0 + .868, N, 'cup', ROCK, { ...gardener, hours: [15, 20] }),
+    one('ping-water', 130.44, -125.04, W, 'over', Y, { ...cook, hours: [5, 8] }),
+    one('ping-lids', 136.97, LANE.z1 - .733, S, 'up', ROCK, { ...cook, hours: [8, 13] }),
+    one('ping-spoons', 145.96, LANE.z0 + .836, N, 'fold', ROCK, { ...cook, hours: [14, 19] }),
+    // The steward keeps his appointment in the gallery. His second does these inspections when he cannot leave it.
+    one('luk-water', 130.37, -124.08, W, 'over', Y, { ...second, hours: [6, 9] }),
+    one('luk-spoon', 135.29, -147.68, E, 'cup', 330.45, { ...second, hours: [11, 15] }),
+    one('luk-door', 134.92, -140.35, E, 'listen', Y, { ...second, hours: [18, 22] }),
     // at the hatch
     one('eats-1', 141.6, LANE.z0 + .75, 150, 'bowl', ROCK, { ...dry, voice: 'bun', role: 'customer' }), one('eats-2', 145.3, LANE.z0 + .75, 205, 'eat', ROCK, { ...dry, voice: 'porter', role: 'customer' }),
     one('cuts-tree', 130.3, -136.1, W, 'up', Y, { ...dry, voice: 'tiles' }), one('bird', 129.1, -133.2, E, 'cage', Y, { voice: 'granny', role: 'sitter', seat: .5 }),
