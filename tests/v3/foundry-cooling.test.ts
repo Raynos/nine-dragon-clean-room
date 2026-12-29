@@ -143,7 +143,13 @@ it('brings the travelling jacket to the axle and drops the light entirely below 
   for (let i = 0; i < 90; i++) shift.tick(1 / 60, 18, MARK, true);
   expect(offset(0)).toEqual(axle);
   expect(offset(1)).toEqual(axle);
-  expect(offset(3)[1]).toBeGreaterThan(counterweight[1]);
+  // The blind lifts a final 6 cm as the counterweight falls. Its edge
+  // clears the signal hand seen from the mark, even at full reach.
+  const blind = new Matrix4();
+  pieces[2]!.at(0, blind);
+  expect(offset(2)[1] - 1.73 * blind.elements[5] - DECK).toBeGreaterThan(1.65);
+  expect(offset(3)[1]).toBeLessThan(counterweight[1]);
+  expect(offset(3)[1]).toBeGreaterThan(2.4);
   expect(offset(4)[1] + .234).toBeLessThan(0);
 });
 

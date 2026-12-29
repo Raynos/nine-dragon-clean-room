@@ -3,7 +3,7 @@
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { turned } from '../../look/things/make';
-import { BLACK, GREEN, IRON, RUST, STEEL, STONE, TIN, WATER, WHITE, strokes } from '../edge-gate-yard/paint';
+import { BLACK, GREEN, IRON, RUST, STEEL, TIN, WATER, WHITE, strokes } from '../edge-gate-yard/paint';
 import { DEEP, FLOOR } from '../foundry/where';
 import { SOOT } from '../foundry/works';
 import { GROUND, SHOPS } from './where';
@@ -11,6 +11,9 @@ import { GROUND, SHOPS } from './where';
 export const BRASS: Paint = { scan: 'plain', tint: [.76, .41, .11], metal: .65, wet: .4, grime: .38 };
 export const BLUE: Paint = { ...GREEN, tint: [.38, .84, 1.34] };
 export const ZINC: Paint = { ...IRON, tint: [1.06, 1.12, 1.15] };
+// Bright edges on the faces that turn away from the furnace. Leave the
+// castings dark. The replaced foot still shows its new rolled finish.
+const ROLLED: Paint = { ...STEEL, tint: [.72, .78, .8], metal: .58, grime: .31 };
 const SCALE: Paint = { scan: 'concrete-stained', tint: [.69, .63, .53], grime: .9, wet: .86 };
 const DRY: Paint = { scan: 'paving-slabs', tint: [.83, .78, .7], grime: .64, wet: .22 };
 const SAND: Paint = { scan: 'rock-dark', tint: [1.54, 1.22, .83], grime: .91, wet: .96 };
@@ -95,7 +98,7 @@ export function rails(s: Shape, wet: Shape, at: V3, yaw: number): void {
 /** A trunnion seat. A piece of bright plate under the right leg takes the
  * place of the old casting. The shoe bears on the actual slab at 65. */
 function saddle(s: Shape, x: number, renewed: boolean): void {
-  const foot = renewed ? ZINC : RUST;
+  const foot = renewed ? ROLLED : RUST;
   s.box([x - .35, 65 - FLOOR, -2], [x + .35, .13, -.25], foot, { bevel: .025, skip: 'y' });
   s.box([x - .22, .13, -1.84], [x + .22, .61, -.47], IRON);
   s.box([x - .29, .48, -1.91], [x + .29, .62, -.54], foot);
@@ -113,13 +116,13 @@ function vessel(s: Shape, water: boolean): void {
     [1.31, 1.41], [1.38, 1.44], [1.38, 1.55], [1.31, 1.59],
     [1.31, h - .72], [1.38, h - .69], [1.38, h - .58], [1.31, h - .54],
     [1.31, h], [1.16, h + .19], [.36, h + .4], [0, h + .4]],
-  water ? BLUE : RUST, 16, { paints: [IRON, IRON, ZINC, IRON, IRON, STEEL, ZINC, water ? BLUE : RUST, IRON, STEEL, ZINC] });
+  water ? BLUE : RUST, 16, { paints: [IRON, IRON, ZINC, IRON, IRON, ROLLED, ZINC, water ? BLUE : RUST, IRON, ROLLED, ZINC] });
   s.tube([[0, h + .36, -1.46], [0, h + .85, -1.46], [0, h + 1.2, -1.82], [0, h + 1.2, -3.1]], .27, IRON, 10);
   s.tube([[0, h + .41, -1.46], [0, h + .56, -1.46]], .38, ZINC, 10, true);
   if (water) {
     // Water behind the scale, with a stain up to the old high-water line.
     s.box([-.23, 1.69, -.22], [.23, 4.25, -.05], BLACK);
-    s.box([-.18, 1.73, -.06], [.18, 4.21, -.03], STONE);
+    s.box([-.18, 1.73, -.06], [.18, 4.21, -.03], WHITE);
     s.box([-.13, 1.75, -.04], [.03, 3.19, -.02], BLUE);
     for (let n = 0; n < 12; n++) s.box([n % 3 ? .05 : -.04, 1.89 + n * .2, -.022], [.18, 1.92 + n * .2, -.006], n === 9 ? RUST : BLACK);
     for (const a of [-1, 1]) s.tube([[a * .25, 1.63, -.15], [a * .25, 4.32, -.15]], .047, BRASS, 6, true);
@@ -129,8 +132,8 @@ function vessel(s: Shape, water: boolean): void {
     // Two sheets folded back 30 mm at the rim. Clear gaps at the ties so
     // the dented orange shell shows right through to the service side.
     for (const [x, y, wide] of [[-.78, 1.76, 1.5], [-.18, 2.7, 1.32]] as const) {
-      s.box([x, y, -.22], [x + wide, y + .81, -.11], ZINC, { bevel: .018 });
-      for (const up of [y, y + .78]) s.box([x - .03, up, -.29], [x + wide + .03, up + .03, -.08], STEEL);
+      s.box([x, y, -.22], [x + wide, y + .81, -.11], ROLLED, { bevel: .018 });
+      for (const up of [y, y + .78]) s.box([x - .03, up, -.29], [x + wide + .03, up + .03, -.08], ZINC);
       for (const u of [x + .09, x + wide - .09]) s.tube([[u, y + .65, -.55], [u, y + .65, -.075]], .055, IRON, 6, true);
     }
   }

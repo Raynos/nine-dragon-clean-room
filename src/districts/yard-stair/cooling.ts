@@ -62,9 +62,14 @@ function drying(s: Shape): void {
     const x = 2.21 + i * .281;
     s.box([x, .74 + (i % 3) * .071, 4.51], [x + .19, 1.84, 4.594], i === 3 ? BRASS : RUST, { bevel: .018 });
   }
-  s.box([-.25, 2.4, 4.32], [2.88, DECK, 5.72], STEEL, { bevel: .014 });
+  // The crossbar seats the sill on the ribs, above 2.40 m clear. Its
+  // flange is visible from under the worker even on the narrow lens.
+  s.box([-.25, 2.443, 4.32], [2.88, DECK, 5.72], STEEL, { bevel: .012 });
+  s.box([-.216, 2.4, 5.01], [2.85, 2.447, 5.11], ZINC);
+  s.box([-.19, 2.414, 5.59], [2.824, 2.455, 5.711], GREEN);
   for (const x of [.04, .84, 1.68, 2.61]) {
-    s.box([x - .057, 2.4, 4.38], [x + .057, 2.437, 5.69], RUST);
+    s.box([x - .057, 2.405, 4.38], [x + .057, 2.445, 5.69], RUST);
+    for (const z of [4.61, 5.44]) s.box([x - .072, 2.401, z], [x + .072, 2.448, z + .058], ZINC);
     s.box([x - .047, 2.48, 5.49], [x + .047, 3.28, 5.58], GREEN);
   }
   for (const y of [2.73, 3.29]) s.tube([[.035, y, 4.49], [.035, y, 5.56], [2.62, y, 5.56], [2.62, y, 4.49]], .036, y > 3 ? BRASS : GREEN, 7);
@@ -134,7 +139,7 @@ function base(s: Shape, half: number, face: number, kind: 'works' | 'wash' | 'ho
   // Two municipal wash screens facing the drip trench. The south face is
   // kept for the existing street doors and the people at them.
   for (const k of [-1, 1]) {
-    const c = half * k / 2, w = half / 2 - .395, wet = kind === 'wash' && k < 0;
+    const c = half * k / 2, w = half / 2 - .31, wet = kind === 'wash' && k < 0;
     s.box([c - w, .19, face - .047], [c + w, 1.951, face + .032], wet ? GREEN : k < 0 ? WOOD : TIN);
     for (const h of [.31, 1.81]) s.box([c - w, h, face + .025], [c + w, h + .11, face + .104], wet ? ZINC : IRON);
     for (const u of [-.82, 0, .82]) {

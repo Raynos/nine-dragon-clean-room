@@ -86,11 +86,11 @@ export function fittings(shift: ColdShift): Mover[] {
     piece(s => {
       s.box([.09, -1.73, -.04], [2.63, 0, .014], BLUE);
       for (let i = 0; i < 8; i++) s.box([.09, -1.66 + i * .21, .01], [2.63, -1.62 + i * .21, .051], i === 0 ? BRASS : GREEN);
-    }, () => place(0, 4.195, 5.65, 0, 1, 1 - .916 * shift.lift + .079 * shift.fit)),
+    }, () => place(0, 4.195, 5.65, 0, 1, 1 - .944 * shift.lift - .036 * shift.fit)),
     piece(s => {
       s.box([-.092, 0, -.069], [.092, .44, .077], RUST, { bevel: .014 });
       for (const y of [.074, .33]) s.box([-.097, y, -.072], [.097, y + .045, .081], STEEL);
-    }, () => place(-.2, 3.57 - 1.076 * shift.lift + .124 * shift.fit, 5.602)),
+    }, () => place(-.2, 3.57 - 1.076 * shift.lift - .061 * shift.fit, 5.602)),
     piece(s => {
       s.quad([-.041, 0, STOP - 4.7], [.041, 0, STOP - 4.7], [.064, 0, 0], [-.064, 0, 0], slit);
       s.box([-.06, -.005, -.025], [.06, .234, .008], slit);
@@ -108,7 +108,7 @@ function tender(shift: ColdShift): Live {
     d.q[d.rig.id.head!]!.multiply(q.setFromAxisAngle(axis, .24 - lean));
     d.solve();
     d.reach('armL', 'foreL', 'handL', to.set(.27, .87, .465), elbow.set(.6, -.8, -.18));
-    d.reach('armR', 'foreR', 'handR', to.set(-.31 - .15 * up, 1.01 + .63 * up + reach, .34 + .07 * shift.fit), elbow.set(-.72, -.9, -.1));
+    d.reach('armR', 'foreR', 'handR', to.set(-.31 - .23 * up, 1.01 + .49 * up + reach, .34 + .07 * shift.fit), elbow.set(-.72, -.9, -.1));
   };
   return {
     who: { id: 'yard-stair/vent', role: 'watcher', voice: 'porter', seed: 19451, pace: 0, stops: [], walks: [] },
