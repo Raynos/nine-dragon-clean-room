@@ -23,7 +23,7 @@ export const stops = {
   steams: foot(-2, -1.17, 1.77),
   mangle: foot(-26, -.84, -1.65),
   pumps: foot(-9, 0, -3.09),
-  frame: foot(34, .88, -7.48, H),
+  frame: foot(34, -.06, -8.89, H),
   eye: foot(34, box[0], (box[3] + box[4]) / 2, H + box[2]),
   first: foot(3, -.34, 3.57), second: foot(4, -.44, 3.39), third: foot(5),
   blue: foot(7), amber: foot(8), red: foot(9), white: foot(10),
