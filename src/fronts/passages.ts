@@ -1,0 +1,139 @@
+// Plain shopfronts are drawn a second time by the tile worker, after
+// the physical boxes have been cut. Clip their measured bays too, before
+// the flat, distant and close meshes split. Otherwise a counter or pane
+// can still stand across an open room without a body to stop the player.
+import type { Room } from '../zone/city/cut';
+import type { Interior } from '../zone/city/district';
+import { inCity, type Bay, type Front } from './form';
+
+interface Band {
+  id: string;
+  left: number;
+  right: number;
+  low: number;
+  high: number;
+}
+interface Cut {
+  room: Room;
+  s: number;
+  c: number;
+  r: number;
+}
+const index = (n: number): number => Math.floor(n / 16);
+const key = (x: number, z: number): number => x * 1024 + z;
+const spare = .012;
+
+// Clip the line of the façade against the actual oriented cut. A doorway
+// on the far face, a deep reveal, a thin shop board in front of the house
+// and an oblique return can all cross the same old room.
+function band(f: Front, a: number, b: number, { room: { box, id }, s, c }: Cut): Band | undefined {
+  const x = f.at[0] + a * (f.before ?? 0) - box.x, z = f.at[2] + b * (f.before ?? 0) - box.z;
+  let left = 0, right = f.wide;
+  const clip = (origin: number, travel: number, half: number): boolean => {
+    if (Math.abs(travel) < 1e-6) return Math.abs(origin) <= half + spare;
+    const u = (-half - spare - origin) / travel, v = (half + spare - origin) / travel;
+    left = Math.max(left, Math.min(u, v)); right = Math.min(right, Math.max(u, v));
+    return right - left > .001;
+  };
+  if (!clip(x * c - z * s, b * c + a * s, box.hx) || !clip(x * s + z * c, b * s - a * c, box.hz)) return;
+  return { id, left, right, low: box.y - box.hy - f.at[1] - .04, high: box.y + box.hy - f.at[1] + spare };
+}
+
+function trim(b: Bay, q: Band): Bay[] {
+  const right = b.x + b.wide, top = b.y + b.high;
+  const left = Math.max(q.left, b.x), end = Math.min(q.right, right);
+  const low = Math.max(q.low, b.y), high = Math.min(q.high, top);
+  if (end < left + .001) return [b];
+  if (high < low + .001) {
+    // A flat balcony bakes a dark quad down the wall underneath. Stop
+    // that quad at the lintel while keeping the balcony and its laundry.
+    if (q.high <= b.y + .001 && q.high > b.y - 1.4 && b.fill.is === 'balcony')
+      return [{ ...b, shadeFrom: Math.max(b.shadeFrom ?? 0, q.high) }];
+    return [b];
+  }
+  const wall: Bay[] = [];
+  // The room has its own trim and lamp. Retain the original colour on
+  // the four untouched strips without duplicating a sign or resident.
+  const put = (x: number, y: number, to: number, up: number) => {
+    if (to - x > .001 && up - y > .001) wall.push({ x, y, wide: to - x, high: up - y,
+      col: b.col, row: b.row, seed: b.seed, dice: b.dice, fill: { is: 'wall' }, hung: [] });
+  };
+  put(b.x, b.y, left, top); put(end, b.y, right, top);
+  put(left, b.y, end, low); put(left, high, end, top);
+  return wall;
+}
+
+export class Passages {
+  private readonly bins = new Map<number, Cut[]>();
+  private readonly approaches = new Map<number, Interior[]>();
+  constructor(rooms: readonly Room[], sills: readonly Interior[]) {
+    for (const s of sills) {
+      if (!s.apron) continue;
+      const [x, , z] = s.centre, r = s.deep + s.apron + 3;
+      for (let i = index(x - r); i <= index(x + r); i++) for (let j = index(z - r); j <= index(z + r); j++) {
+        const k = key(i, j), l = this.approaches.get(k);
+        if (l) l.push(s); else this.approaches.set(k, [s]);
+      }
+    }
+    for (const room of rooms) {
+      // Earlier shops on the two rings have their own authored fronts.
+      if (!room.id.startsWith(room.group + '-')) continue;
+      const { box: p } = room, r = Math.hypot(p.hx, p.hz) + spare;
+      const angle = p.rot ? Math.atan2(p.rot.y, p.rot.w) * 2 : 0;
+      const cut = { room, s: Math.sin(angle), c: Math.cos(angle), r };
+      for (let x = index(p.x - r); x <= index(p.x + r); x++) for (let z = index(p.z - r); z <= index(p.z + r); z++) {
+        const k = key(x, z);
+        const l = this.bins.get(k);
+        if (l) l.push(cut); else this.bins.set(k, [cut]);
+      }
+    }
+  }
+  bands(f: Front): Band[] {
+    const [x, y, z] = f.at, w = f.wide, angle = f.turn * Math.PI / 180, a = Math.sin(angle), b = Math.cos(angle);
+    const u = x + b * w, v = z - a * w, margin = (f.before ?? 0) + .03;
+    const out: Band[] = [];
+    for (let i = index(Math.min(x, u) - margin); i <= index(Math.max(x, u) + margin); i++)
+      for (let j = index(Math.min(z, v) - margin); j <= index(Math.max(z, v) + margin); j++) {
+        const list = this.bins.get(key(i, j));
+        if (!list) continue;
+        for (const q of list) {
+          const p = q.room.box;
+          if (p.y + p.hy + spare <= y || p.y - p.hy - .04 >= y + f.high ||
+              Math.abs((x - p.x) * a + (z - p.z) * b) > q.r + margin || out.some(k => k.id === q.room.id)) continue;
+          const slice = band(f, a, b, q);
+          if (slice) out.push(slice);
+        }
+      }
+    return out;
+  }
+  private clears(f: Front, b: Bay): Bay {
+    // The old condenser drain hangs 1.4 m lower than its mounting point.
+    // It can come from the storey above or across a narrow lane.
+    // A window cage on the opposite wall can reach the same threshold.
+    const hung = b.hung.filter(item => {
+      if (item.is !== 'airbox' && item.is !== 'cage') return true;
+      const [x, y, z] = inCity(f, [b.x + b.wide / 2 + item.x, b.y + item.y, .28]);
+      const list = this.approaches.get(key(index(x), index(z)));
+      return !list?.some(s => {
+        const [cx, cy, cz] = s.centre;
+        if (y + item.high + .15 < cy || y - (item.is === 'airbox' ? 1.4 : .15) > cy + 2.53) return false;
+        const u = (x - cx) * s.cos - (z - cz) * s.sin, v = (x - cx) * s.sin + (z - cz) * s.cos;
+        return Math.abs(u) < s.apron! + item.wide / 2 + .13 && (v > 0 || s.through) && Math.abs(Math.abs(v) - s.deep - .5) < 1.56;
+      });
+    });
+    return hung.length === b.hung.length ? b : { ...b, hung };
+  }
+  bays(f: Front): readonly Bay[] {
+    const cuts = this.bands(f);
+    const a = f.turn * Math.PI / 180;
+    const [x, , z] = f.at, endX = x + Math.cos(a) * f.wide, endZ = z - Math.sin(a) * f.wide;
+    let close = false;
+    for (let i = index(Math.min(x, endX) - 1); i <= index(Math.max(x, endX) + 1) && !close; i++)
+      for (let j = index(Math.min(z, endZ) - 1); j <= index(Math.max(z, endZ) + 1); j++)
+        if (this.approaches.has(key(i, j))) { close = true; break; }
+    if (!cuts.length && !close) return f.bays;
+    let bays = f.bays;
+    for (const q of cuts) bays = bays.flatMap(b => trim(b, q));
+    return close ? bays.map(b => b.hung.some(q => q.is === 'airbox' || q.is === 'cage') ? this.clears(f, b) : b) : bays;
+  }
+}

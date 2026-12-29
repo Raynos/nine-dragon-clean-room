@@ -16,6 +16,7 @@ import { p } from '../look/things/make';
 import './kit';
 import { fillerOf, hangerOf, inCity, jointOf, THICK, type Bay, type Front, type Gives, type Here, type Stand } from './form';
 import { Middle, type Stuck } from './middle';
+import type { Passages } from './passages';
 import { CityFronts, hash, keyOf, ofTower, washOf } from './plain';
 import { doorOf, rockFront, seatOf, unpackRock } from './rock';
 
@@ -46,12 +47,12 @@ interface Placed { f: Front; b: Bay; cell: CellId; rgb: number }
 
 export class Maker {
   private readonly there = new Map<CellId, Map<string, Standing>>(); private readonly kept = new Map<CellId, Placed[]>();
-  constructor(private readonly city: CityFronts, private readonly phone = false) {}
+  constructor(private readonly city: Pick<CityFronts, 'in'>, private readonly phone = false, private readonly doors?: Passages) {}
   /** these houses of a cell stand now; the others have gone, or a district has its own there */
   stands(cell: CellId, houses: readonly Standing[]): void { this.there.set(cell, new Map(houses.map((h) => [h[0], h]))); this.kept.delete(cell); }
   /** (some forty cells at most are kept: the bays of all of them take 100 MB) */
   private in(cell: CellId): Placed[] {
-    let l = this.kept.get(cell); if (l) return l; const there = this.there.get(cell); l = there ? this.city.in(cell).flatMap((f) => { const h = there.get(keyOf(f)); return h ? f.bays.map((b) => ({ f, b, cell, rgb: h[2] })) : []; }) : [];
+    let l = this.kept.get(cell); if (l) return l; const there = this.there.get(cell); l = there ? this.city.in(cell).flatMap((f) => { const h = there.get(keyOf(f)); return h ? (this.doors?.bays(f) ?? f.bays).map((b) => ({ f, b, cell, rgb: h[2] })) : []; }) : [];
     if (this.kept.size > 40) this.kept.delete(this.kept.keys().next().value!); this.kept.set(cell, l); return l;
   }
   private static at({ f, b }: Placed): readonly [number, number, number] { return inCity(f, [b.x + b.wide / 2, b.y + b.high / 2, 0]); }

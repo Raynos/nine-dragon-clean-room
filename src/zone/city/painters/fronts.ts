@@ -8,6 +8,7 @@
 import * as THREE from 'three/webgpu';
 import now from '../../../../pages/city/now.json';
 import { cellMid, type CellId } from '../../../core/space';
+import { EVERY } from '../district';
 import { Middle } from '../../../fronts/middle';
 import { Pool, type Piece as InPool } from '../../../fronts/pool';
 import type { Answer, Wish } from '../../../fronts/worker';
@@ -75,7 +76,7 @@ export class Fronts implements Painter {
     // (it stands in the scene from the start, so that it gets the plain city's light: painted.ts)
     this.group.name = 'fronts'; for (const m of [middle.solid, middle.bars]) { const seed = new THREE.Mesh(drawn(new Middle([0, -500, 0]).seed()), m); seed.name = 'fronts'; seed.frustumCulled = true; this.group.add(seed); } for (const k of Object.keys(ROOM) as PoolName[]) this.pool(k); this.shared = new SharedMeshes(middle.solid, { shadow: true, name: 'fronts' }); this.bars = new SharedMeshes(middle.bars, { shadow: true, name: 'fronts, bars', vertices: 65_536, indices: 98_304 }); this.group.add(this.shared.group, this.bars.group); site.scene.add(this.group); (globalThis as { __fronts?: Fronts }).__fronts = this;
     this.worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = this.waits.get(data.n); this.waits.delete(data.n); if (data.wrong) console.warn('fronts:', data.wrong); w?.(data); };
-    this.worker.onerror = (e) => { console.error('the worker of the fronts did not start:', e.message); }; this.tells({ open: url, phone: site.phone });
+    this.worker.onerror = (e) => { console.error('the worker of the fronts did not start:', e.message); }; this.tells({ open: url, phone: site.phone, sills: EVERY.flatMap(c => c.interiors ?? []) });
     if (rock && !site.phone) this.asks((n) => ({ n, digs: rock }), ({ tiles }) => { this.dug = (tiles ?? []).map((t) => [t, placeOf(t, FINE)] as const); this.changes++; });
   }
   static async open(site: Site): Promise<Fronts> {
