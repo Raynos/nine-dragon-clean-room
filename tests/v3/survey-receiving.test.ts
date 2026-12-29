@@ -1,3 +1,4 @@
+import { houses } from '../../src/districts/receiving-floors/homes';
 import { expect, test } from 'vitest';
 import { rooms, work, levels, floor, opens, OUTER, INNER } from '../../src/districts/receiving-floors/plan';
 import { atSite, depthOf, WALL } from '../../src/zone/rooms/street/plan';
@@ -29,4 +30,19 @@ test('the receiving floors stay below the story, around an open well and inside 
       expect(r).toBeLessThan(OUTER - .65);
     }
   }
+});
+test('the eighteen flats each have a different fit-out without inhabitants or working lamps', () => {
+  const keys = new Set<string>();
+  expect(houses()).toHaveLength(70);
+  for (const [i, h] of houses().entries()) {
+    expect(h.people).toHaveLength(0);
+    if (h.site.purpose === 'home') {
+      expect(h.made.lamps).toHaveLength(0);
+      expect(h.made.pieces).toHaveLength(2);
+      keys.add(h.made.pieces.map(q => q.it.name).join(' / '));
+    }
+    if (h.site.purpose === 'home' || h.site.purpose === 'trade')
+      expect(h.inside?.at, h.site.id).toEqual(work[i]!.at);
+  }
+  expect(keys.size).toBe(18);
 });

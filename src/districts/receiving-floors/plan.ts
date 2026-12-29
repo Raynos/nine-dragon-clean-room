@@ -54,7 +54,7 @@ function pair(q: Pair | null, i: number, face: number): Lot[] {
   const lot = (door: string, use: Use, sign: number): Lot => {
     const [wide, deep] = size(use), yaw = turn(face), side = sign * (width - wide) / 2;
     const [x, y, z] = place(pivot(i), yaw, [side, 0, -FRONT]);
-    const inward = use === 'secret' ? deep - .83 : ['hardware', 'repair', 'tailor'].includes(use) ? .888 : 0;
+    const inward = use === 'home' ? 2.24 : use === 'secret' ? deep - .83 : ['hardware', 'repair', 'tailor'].includes(use) ? .888 : 0;
     return [door, use, 'court', owner, [x, y, z, yaw], wide, deep, inward ? [0, inward] : undefined];
   };
   return [lot(first, a, -1), lot(second, b, 1)];
