@@ -13,6 +13,7 @@ import { headed } from '../../one/standing';
 import { floorRound, makesRoom } from '../floor';
 import { headTalk } from '../head-talk';
 import { headFight } from '../heads';
+import { trading } from '../neighbourhood/west-market/yard';
 import type { Part, Zone } from '../open';
 import { foePay } from '../pay';
 import { deedOf, onMaps } from '../wardens';
@@ -28,6 +29,7 @@ const CREWS = crews.luk;
 const markOf = (o: Zone): Mark | undefined => o.game.marks[ID];
 
 class Yard {
+  private stall?: ReturnType<typeof trading>;
   private foe: Foe | null = null; private luk: Luk | null = null; private view: LukView | null = null; private rice: Rice | null = null; private sacks: RiceView | null = null;
   private asked = false; private over = false; private parts: Parts | undefined; private tries = 0; private level: number = LEVELS[0]; private spoke = false; /** he has beaten him before this */ private won = false; private fights = false; private away = 0; private done = false;
   constructor(private readonly o: Zone, private readonly mark: Mark) {}
@@ -46,6 +48,7 @@ class Yard {
     this.foe = foe; this.luk = luk; this.fights = false; this.away = 0; foe.hold(1e9); headFight(fight, o.visit, foe, ID);
     const view = this.view = new LukView(foe, luk, this.parts); void headed(view.body.body, ID); game.wears(foe, view); game.light.edge?.on(view.group);
     void RiceView.of(rice).then((v) => { if (this.over || this.rice !== rice) { v.end(); return; } this.sacks = v; game.scene.add(v.mesh); }).catch((e: unknown) => { console.warn('no rice in the yard:', e); });
+    this.stall ??= trading(o,this.mark);
     this.offers();
   }
   private offers(): void {
@@ -71,6 +74,7 @@ class Yard {
   /** s until he says the last of it */ private says = 0;
   tick(dt: number): void {
     const { o, mark: { at }, foe } = this;
+    this.stall?.update(this.view,!!foe?.waits && !this.fights && !this.done);
     if (!this.asked && o.near(at, NEAR)) { this.asked = true; void Promise.all([partsOf(LUK, 'npc'), layLuggage([{ name: 'sack', at: [0, 0, 0] }])]).then(([p]) => { if (this.over) return; this.parts = p; this.came = true; }).catch((e: unknown) => { console.warn('Luk does not come:', e); }); }
     if (!foe) { if (this.came && (this.late -= dt) <= 0) this.stands(); return; }
     if (this.says > 0 && (this.says -= dt) <= 0 && !o.plays(this.talk('after'))) this.says = 0.5;
@@ -81,7 +85,7 @@ class Yard {
     this.away = this.fights && !o.near(at, LEFT.m) ? this.away + dt : 0; if (this.away > LEFT.s) { o.fight.remove(foe); this.stands(); }
   }
   draw(dt: number): void { this.sacks?.draw(dt); if (this.sacks) this.sacks.mesh.visible = this.o.near(this.mark.at, GONE); }
-  end(): void { this.over = true; if (this.foe) this.o.fight.remove(this.foe); this.sacks?.end(); this.rice?.end(); }
+  end(): void { this.over = true; this.stall?.stop(); if (this.foe) this.o.fight.remove(this.foe); this.sacks?.end(); this.rice?.end(); }
 }
 
 export default {

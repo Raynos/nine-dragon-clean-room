@@ -1,6 +1,8 @@
 // Luk as he is seen: his body, his pole, and the two cans that hang on it. The pole goes where his right hand has it (foes/clips/luk.ts). The cans are weights on a rope, so they lag behind, fly out in a turn, and roll away when their rope is cut.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
+import { emptyHands } from '../../hero/anim/pose';
+import type { HeroState } from '../../hero/state';
 import { FoeBody } from '../../yard/bodies';
 import type { Parts } from '../../yard/parts';
 import type { Foe } from '../foe';
@@ -40,6 +42,10 @@ class Can {
 }
 const UP = new THREE.Vector3(0, 1, 0), ACROSS = new THREE.Vector3(1, 0, 0);
 
+/** The same man does the weighing and accepts a challenge. These dimensions
+ * also place the wooden cradle under the pole when he sits down. */
+export const REST = { up: 1.11, out: .751, stool: .427, back: .36 } as const;
+export type YardWork = 'check' | 'price' | 'sit';
 export class LukView {
   readonly group = new THREE.Group(); readonly body: FoeBody; private readonly things: LukThings; private readonly left: Can; private readonly right: Can;
 /** how far along the pole its middle is from his right hand (m) */ private along: number = MIDDLE.across; /** where on the pole the last can hangs: 1 the end his hand points to, which is the heavy one */ private end = 0; private after = ''; private down = 0;
@@ -55,12 +61,39 @@ export class LukView {
   }
   /** which can has gone: 1 his left, -1 his right */
   cut(side: 1 | -1): void { (side === 1 ? this.left : this.right).cut(this.a.copy(this.dir).multiplyScalar(side)); }
+  work: YardWork | null = null;
+  private resting = 0;
+  private readonly gaze = new THREE.Vector3();
+  private readonly idle: HeroState = { pos: new THREE.Vector3(), vel: new THREE.Vector3(),
+    facing:0, grounded:true, mode:'move', armed:false, seat:REST.stool };
+  private attend(dt:number, him: Vec, work:YardWork) {
+    const {facing,pos} = this.foe, st=this.idle, s=Math.sin(facing), c=Math.cos(facing);
+    const sits=work==='sit', price=work==='price';
+    this.resting=Math.max(0,Math.min(1,this.resting+(sits?dt:-dt)/.45));
+    st.facing=facing;st.mode=sits?'sit':'move';
+    st.pos.x=pos.x-s*REST.back*this.resting;st.pos.y=pos.y;st.pos.z=pos.z-c*REST.back*this.resting;
+    st.stance=sits?null:price?'luk_cans':'luk_cans_spent';
+    st.talk=price ? .79 : 0;
+    st.lookAt=price
+      ? this.gaze.set(him.x,him.y+1.51,him.z)
+      : this.gaze.set(pos.x+s+c*.78,pos.y+.81,pos.z+c-s*.78);
+    emptyHands(this.body.body,true);
+    this.body.body.update(dt,st);
+  }
   draw(dt: number, him: Vec): void {
-    const { body: { body }, things: t, luk, foe, mid, dir, a, b, q } = this, { part } = luk; this.body.draw(dt, him, ''); this.group.updateMatrixWorld(true);
+    const { body: { body }, things: t, luk, foe, mid, dir, a, b, q } = this, { part } = luk;
+    if (this.work && foe.waits && !foe.yielded && part===1) this.attend(dt,him,this.work);
+    else { this.resting=0; this.body.draw(dt, him, ''); }
+    this.group.updateMatrixWorld(true);
     const { stance = 'cans' } = luk.look, act = foe.act?.a.id; if (act) this.after = act;
     const across = part === 1 || act === 'yoke' || part === 3 && stance === 'spent' && this.after === 'yoke', to = across ? MIDDLE.across : part === 2 ? MIDDLE.shoulder : MIDDLE.held, step = dt * 3;
     this.along += Math.max(-step, Math.min(step, to - this.along));
     const { gripR } = body.sockets; dir.set(0, 1, 0).transformDirection(gripR.matrixWorld); gripR.getWorldPosition(mid).addScaledVector(dir, this.along * body.body.s);
+    if(this.resting>0){
+      const k=Math.min(1,this.resting*1.88), s=Math.sin(foe.facing), c=Math.cos(foe.facing);
+      mid.lerp(a.set(foe.pos.x+s*REST.out,foe.pos.y+REST.up,foe.pos.z+c*REST.out),k);
+      dir.lerp(b.set(c,0,-s),k).normalize();
+    }
     // (with one can left that one is the heavy end, whichever side it hung on)
     const left = !this.left.loose; if (part === 1) this.end = 0; else this.end = Math.min(1, this.end + dt / 0.5); const last = left ? 1 : -1 + 2 * this.end;
     // beaten: he sets it down before him
