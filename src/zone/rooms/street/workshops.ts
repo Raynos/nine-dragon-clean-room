@@ -18,7 +18,7 @@ export function fitted<T extends Omit<Finish, 'pattern'>>(b: StreetBlock, skin: 
   function houses(): BuiltRoom[] {
     if (!made) made = streetRooms(card.id, rooms, q => ({
       trade: trades[q.id] ?? 'home', cloth: skin.cloth, trim: skin.colour, warm: skin.warm,
-      setDown: skin.setDown, footway: skin.footway,
+      setDown: skin.setDown, footway: skin.footway, sideBench: skin.sideBench,
     }));
     return made;
   }

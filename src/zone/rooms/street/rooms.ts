@@ -17,6 +17,8 @@ export interface Life {
   warm: RGB;
   /** Public foot crossings without delivery carts have their own flooring. */
   footway?: boolean;
+  /** A long clear aisle for carrying full-height fittings and upholstered goods. */
+  sideBench?: true;
   /** Black Streets has no overhead lighting. The household brings a low lamp. */
   setDown?: true;
 }

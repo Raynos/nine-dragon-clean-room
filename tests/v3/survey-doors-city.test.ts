@@ -10,11 +10,14 @@ import { whose } from '../../src/zone/city/district';
 import { edgesOf } from '../../src/zone/city/edges';
 import { atSite } from '../../src/zone/rooms/street/plan';
 import { Bot } from '../bot';
-import { lower, railway, streets, village, walkA } from './survey-doors';
+import { solids as gate, walks } from '../../src/districts/new-tower/foot';
+import { lidSolid, makSolids } from '../../src/districts/new-tower/mak';
+import { fitters, lower, railway, streets, village, walkA } from './survey-doors';
 
 const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
 
-for (const [name, names] of [['Walk A', walkA], ['low streets', lower], ['Station Road', railway], ['Hanging Village', village]] as const)
+for (const [name, names] of [['Walk A', walkA], ['low streets', lower], ['Station Road', railway], ['Hanging Village', village],
+  ['New Tower shut', fitters], ['New Tower open', fitters]] as const)
 test.runIf(existsSync(film))(name + ' enter from real city pavement and return on foot through each opening, including back gates', async () => {
   const groups = await streets(names);
   const cols = columns(groups.flatMap(b => b.card.walk!));
@@ -29,6 +32,7 @@ test.runIf(existsSync(film))(name + ' enter from real city pavement and return o
       physics.addStatic(ground.solids.filter(b => b.edge).map(b => at ?
         { ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z } : b));
     }
+    if (names === fitters) physics.addStatic([...gate(name === 'New Tower shut', walks()), ...makSolids(), lidSolid()]);
     physics.refreshQueries();
     for (const b of groups) for (const [i, q] of b.rooms.entries()) {
       const w = b.work[i], use = b.zone.inside?.find(a => a.id === q.id);

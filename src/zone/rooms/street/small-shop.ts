@@ -18,9 +18,39 @@ const benches: Partial<Record<Life['trade'], Bench>> = {
   hardware: () => [bins(1.89), stocked(2.92, 'tins', 2.13), coils(1.12), 'Find a fitting'],
   herbs: () => [remedies(1.89), stocked(2.92, 'jars', 2.13), coils(.84), 'Describe the smell'],
 };
+// These bays are set into the scaffold. The usual 4.4 m shop puts a
+// single cross-counter right behind the glass. The fitter needs to be able
+// to carry a complete door along the clear side and turn at the back.
+function fittersBench(q: StreetSite, life: Life, seed: number, stock: Bench): Made {
+  const { wide, deep, high, id, hole } = q, { trade: kind, warm, cloth } = life;
+  const [bench, shelves, rail, word] = stock();
+  const f = new Floor(wide, deep, high, hole.wide, 0, dice(seed * 97), seed);
+  const k = seed % 2 ? 1 : -1, side = k > 0 ? 'right' : 'left', other = k > 0 ? 'left' : 'right';
+  const z = kind === 'tailor' ? -2.41 : kind === 'repair' ? -2.25 : -2.15;
+  f.way(-.684, -1.59, .684, -.3);
+  f.way(-k * .147, -3.47, -k * 1.35, -.43);
+  if (!f.put(bench, k * .94, z) || !f.at('back', shelves, wide / 2) || !f.at(side, rail, deep * .56, 1.72))
+    throw new Error('Missing fittings in ' + id);
+  if (kind === 'tailor') f.at(other, 'clothes rail', 1.5);
+  else if (kind === 'repair') f.at(other, 'box fan on a cabinet', 1.28);
+  else f.at(other, 'tool rack', 1.69, .31);
+  f.at(side, 'tear-off calendar', k > 0 ? 3.26 : .774, 1.4);
+  f.stand('keeps', k * .841, z - .857, -k * 11);
+  f.stand('buys', k * 1.546, z + .916, k * 201);
+  f.stand('leans', -k * 1.748, kind === 'repair' ? -1.1 : -3.054, k * 82);
+  f.use('work', 'listen', 0, -1.364, 0, word);
+  f.lamp(kind === 'tailor' ? 'shade' : 'tube', k * .49, high - .249, z + .28, warm, 31, { reach: 4.5 });
+  f.lamp('none', 0, 1.61, -.448, warm, 4, { reach: 2.62 });
+  return finished({ id, wide, deep, high, hole, seed, kind }, {
+    ...f, cloth, taste: kind === 'tailor' ? 'neat' : 'trade', finish: seed % 23,
+  });
+}
+
 export function smallShop(q: StreetSite, life: Life, seed: number): (() => Made) | null {
   const { wide, deep, high, id, hole } = q, { trade: kind, warm, cloth } = life;
   const supply = benches[kind];
+  if (life.sideBench && q.purpose === 'trade' && wide === 4.4 && deep === 4 && supply)
+    return () => fittersBench(q, life, seed, supply);
   const serving = kind === 'cakes' || kind === 'roast';
   // A cliff counter opens straight off the ledge. As with the narrow
   // cut shops, set the hot board deep enough to enter with a tray.

@@ -16,7 +16,7 @@ const reed = plain([.61, .507, .232]), blue = plain([.26, .432, .49]);
 const glass = plain([.716, .69, .537], { wet: .6 });
 const skin: Omit<Finish, 'pattern'> = {
   front: pale, rear: jade, roof: copper, trim: frame, colour: [.28, .216, .097],
-  cloth: [.94, .79, .54], warm: [1, .784, .561], lamp: [1, .791, .553], lampSide: 1,
+  cloth: [.94, .79, .54], warm: [1, .784, .561], lamp: [1, .791, .553], lampSide: 1, sideBench: true,
 };
 
 // The back of each sample is physically supported by the left jamb. No
