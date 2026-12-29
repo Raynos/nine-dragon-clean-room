@@ -281,3 +281,65 @@ for (const route of [...causes,'freight'] as const) it(route+' reaches every wor
   line.dismiss();
   expect(atEnd(v,cause)).toBe(false);
 });
+
+it('Paper Bird calls off a missed run at the net, then waits at the start for a real rematch', () => {
+  const box = new SaveShelf(), v = visit(box), line = new Line(v,nav,()=>{}), id = 'paper-bird';
+  const d = duty(v,id)!, start = d.meeting.at, end = d.strip.stops[2].at, actor = Walker.make(nav,d,0)!;
+  line.answer(d,'take',start,0);
+  const advance = (p: typeof start) => {
+    actor.tick(.05,0,p,line.request);
+    line.advance(.05,d,actor,p,true,0);
+  };
+  for (let i=0; i<300 && !actor.ready; i++) advance(start);
+  expect(line.act(d,actor,start,line.hand(d,actor)!)).toMatch(/striped post/);
+  advance(start);
+  const fallen = { x:164.8, y:390.48, z:-158 };
+  advance(fallen);
+  expect(line.request).toMatchObject({ id, step:0,elapsed:0 });
+  expect(line.answer(d,'up',fallen,0).text).toMatch(/hold jump/i);
+  expect(line.answer(d,'help',fallen,0).text).toMatch(/rematch/i);
+  expect(line.file.met[id]?.best).toBeUndefined();
+  v.keep();
+  expect(box.visit().file.mine.get(wire).end).toMatchObject({ id,step:0,elapsed:0 });
+  for (let i=0; i<300 && !actor.ready; i++) advance(start);
+  expect(line.act(d,actor,end,line.hand(d,actor)!)).toBeNull();
+  expect(line.act(d,actor,start,line.hand(d,actor)!)).toBeTruthy();
+  for (let i=0; i<39; i++) advance({ x:start.x, y:start.y, z:start.z+(end.z-start.z)*i/39 });
+  expect(line.act(d,actor,end,line.hand(d,actor)!)).toMatch(/first/);
+  expect(line.file.met[id]?.best).toBeCloseTo(1.95);
+});
+
+it.each(['edge','pair'] as const)('Last Leaf inspects only the completed %s repair and keeps the shared seat free', choice => {
+  const v = visit(), line = new Line(v,nav,()=>{}), id = 'last-leaf';
+  const d = duty(v,id)!, life = streetLife(v), at = d.meeting.at, actor = Walker.make(nav,d,0)!;
+  const key = 'tale/engine-row/gaps';
+  life.start(key,{step:'inspect',occurrence:1,load:choice});
+  expect(line.answer(d,'news',at,0).text).not.toMatch(/loose sail|balanced pair/);
+  life.finish(key,1,{ result:'won',choice });
+  line.answer(d,'take',at,0);
+  for (let i=0; i<220 && !actor.ready; i++) actor.tick(.05,0,at,line.request);
+  const h = line.hand(d,actor)!;
+  expect(h.word).toMatch(/sail/);
+  expect(line.act(d,actor,at,h)).toMatch(choice === 'edge' ? /loose sail/ : /balanced pair/);
+  expect(line.next(d)?.name).toBe('garden seat');
+  expect(life.read(key)).toMatchObject({ result:'won',choice });
+});
+
+it('the forked flag appears only for a rescue and the five stitches require a patched sail', () => {
+  const v = visit(), scene = new Scene();
+  const race = new Kit(scene,nav,'paper-bird',duty(v,'paper-bird')!.strip);
+  const flag = scene.getObjectByName('Street Wire · forked tail')!;
+  expect(flag.visible).toBe(false);
+  race.move(.01,false,undefined,true);
+  expect(flag.visible).toBe(true); expect(flag.rotation.z).toBeGreaterThan(.7);
+  race.move(.01,false); expect(flag.visible).toBe(false);
+  race.end();
+  const bench = (patched: boolean) => {
+    const sit = new Kit(scene,nav,'last-leaf',duty(v,'last-leaf')!.strip,patched);
+    const tool = scene.getObjectByName('Street Wire · last-leaf · pickup') as import('three/webgpu').Mesh;
+    const count = tool.geometry.getAttribute('position').count;
+    sit.end(); return count;
+  };
+  expect(bench(true)-bench(false)).toBe(12*36);
+  expect(scene.children).toHaveLength(0);
+});

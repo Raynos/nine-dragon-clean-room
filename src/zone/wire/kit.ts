@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import type { Handle } from '../parts/wire';
 import type { Floors } from './path';
+import { redTail } from './wind';
 import { gap, type Strip } from './routes';
 
 const iron = 0x35454a, brass = 0xb48443, red = 0xa83b22, paper = 0xffdd94, black = 0x211b18;
@@ -63,7 +64,7 @@ export function handset(): Tool {
   return tool;
 }
 
-function workpiece(id: Handle, far: boolean): Tool {
+function workpiece(id: Handle, far: boolean, patched = false): Tool {
   const p = new Pieces();
   const table = (height: number, width = .49) => {
     for (const s of [1,-1]) {
@@ -165,6 +166,19 @@ function workpiece(id: Handle, far: boolean): Tool {
     case 'last-leaf':
       table(.43,far ? .73 : .54);
       if (!far) {
+        // A small sail hangs on the back of the shears bench. The scarlet corner and the
+        // direction of the seam read from both sides, even in late light.
+        for (const x of [-.216,.216]) p.box(x,.67,-.146,.028,.51,.028,dark);
+        p.box(0,.904,-.146,.48,.027,.029,brass);
+        p.box(0,.743,-.146,.38,.285,.016,patched ? 0x304868 : paper);
+        for (const side of [-1,1]) {
+          const z = -.146+side*.011;
+          p.box(0,.881,z,.381,.014,.007,patched ? brass : red);
+          if (patched) {
+            p.box(.127,.663,z,.117,.111,.006,0xb04231);
+            for (let i=0; i<5; i++) p.box(.027+i*.032,.633+i*.033,z+.006*side,.018,.008,.007,0xffe5b4,-.62);
+          }
+        }
         p.box(0,.465,0,.268,.082,.153,iron);
         p.box(.042,.516,0,.32,.024,.023,brass);
         p.box(-.135,.518,0,.098,.025,.047,red);
@@ -180,10 +194,12 @@ export class Kit {
   private readonly tools: Tool[] = [];
   private readonly finish: Tool;
   private fold?: Tool;
+  private pole?: Tool;
+  private tail?: Tool;
   private cloth?: Tool;
   private shift = 0;
   private wind = 0;
-  constructor(scene: THREE.Scene, floors: Floors, readonly id: Handle, strip: Strip) {
+  constructor(scene: THREE.Scene, floors: Floors, readonly id: Handle, strip: Strip, patched = false) {
     const put = (mesh: Tool, at: Vec, angle: number) => {
       this.tools.push(mesh); scene.add(mesh);
       mesh.position.set(at.x,at.y,at.z); mesh.rotation.y = angle;
@@ -194,7 +210,7 @@ export class Kit {
       const yaw = Math.atan2(at.x-start.x,at.z-start.z) - Math.PI/2;
       const side = id === 'last-leaf' && i===2 ? at : { x: at.x-.63*Math.sin(yaw), y:at.y, z:at.z-.63*Math.cos(yaw) };
       const on = floors.nearest(side,.55) ?? floors.nearest(at,.9) ?? at;
-      return put(workpiece(id,i===2),on,id === 'last-leaf' && i===2 ? 0 : yaw);
+      return put(workpiece(id,i===2,patched),on,id === 'last-leaf' && i===2 ? 0 : yaw);
     };
     const first = station(1); this.finish = station(2);
     if (id === 'hem') {
@@ -207,13 +223,29 @@ export class Kit {
       for (let i=0;i<5;i++) p.box(.051+i*.082,-.01*i,0,.08,.061,.021,i%2 ? paper : red);
       this.cloth = put(p.finish('tail'),this.finish.position,this.finish.rotation.y);
       this.cloth.translateX(.348); this.cloth.position.y += 1.34;
+      const pole = new Pieces(), tip = new Pieces();
+      pole.disc(0,.78,0,.027,1.56,dark,true);
+      for (const y of [.16,.22,1.29,1.43,1.54]) pole.disc(0,y,0,.038,.05,brass,true);
+      for (const side of [-1,1]) {
+        tip.box(.159,side*.057,0,.32,.104,.021,red);
+        tip.box(.331,side*.056,0,.036,.104,.023,paper);
+        tip.box(.435,side*.077,0,.173,.085,.021,red,side*.25);
+      }
+      this.pole = put(pole.finish('net pole'),{ ...redTail, x:redTail.x+.95 },0);
+      this.tail = put(tip.finish('forked tail'),this.pole.position,0);
+      this.tail.position.y += 1.43;
+      this.pole.visible = this.tail.visible = false;
     }
   }
-  move(dt: number, active: boolean, at?: Vec): void {
+  move(dt: number, active: boolean, at?: Vec, rescue = false): void {
     this.shift = active ? Math.min(1,this.shift+dt*2) : 0;
     if (this.fold) this.fold.position.y = this.tools[0]!.position.y + .965 - .34*this.shift*this.shift;
     this.wind += dt;
-    if (this.cloth) this.cloth.rotation.z = -.45+.32*Math.sin(this.wind*5);
+    if (this.cloth) this.cloth.rotation.z = (rescue ? .82 : -.45)+.32*Math.sin(this.wind*5);
+    if (this.pole && this.tail) {
+      this.pole.visible = this.tail.visible = rescue;
+      this.tail.rotation.z = .96+.12*Math.sin(this.wind*7);
+    }
     if (this.id === 'last-leaf' && at && gap(at,this.finish.position) > .55) {
       if (!this.tools[2]) {
         const seat = workpiece('last-leaf',true);

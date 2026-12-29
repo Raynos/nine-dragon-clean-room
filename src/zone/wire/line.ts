@@ -9,6 +9,7 @@ import type { Floors } from './path';
 import { regulars } from './regulars';
 import { gap, type Stop } from './routes';
 import { changed, closed, districtName, duty, type Duty, leadFor, matches, meet, stake, timeLeft } from './shift';
+import { belowRace, returnWay, sail } from './wind';
 import type { Walker } from './walker';
 
 export type Reply = Ask | 'take' | 'news' | 'bye';
@@ -110,6 +111,9 @@ export class Line {
       return { text, turn };
     }
     if (question === 'news') return { text: changed(this.v,d) };
+    if (id === 'paper-bird' && !event && belowRace(hero) && (question === 'up' || question === 'help')) {
+      return { text:returnWay(hero) };
+    }
     const path = directions(this.v,this.floors,hero,yaw,d,question);
     const next = actor?.heading ?? d.meeting.name;
     const previous = !event && question === 'help' ? leadFor(this.v,id) : undefined;
@@ -131,6 +135,12 @@ export class Line {
     const end = this.file.end;
     if (!end) return;
     if (!matches(d,end)) { this.dismiss(); return; }
+    if (end.kind === 'round' && end.id === 'paper-bird' && end.step && belowRace(hero)) {
+      // This attempt is over. Preserve the invitation without treating a fall as a time.
+      end.step = 0; end.elapsed = 0;
+      this.clearTurn(); this.keep();
+      return;
+    }
     if (!free || !actor || actor.work.key !== d.key || gap(hero,d.meeting.at) > 46) {
       if (this.joined) this.lift();
       return;
@@ -176,6 +186,10 @@ export class Line {
       end.step = 1; end.elapsed = 0;
       this.keep();
       const tail = id === 'offcut' ? 'Step back from the pour. ' : id === 'small-hours' ? 'Walk softly. ' : '';
+      if (id === 'last-leaf') {
+        const swatch = sail(this.v);
+        if (swatch.words) return swatch.words+' Meet at the '+d.strip.stops[2].name+'.';
+      }
       return tail + who.finish + ' · ' + d.strip.stops[2].name;
     }
     const late = id === 'tin-cup' ? end.elapsed > 18 : id === 'small-hours' ? end.loud

@@ -1,3 +1,4 @@
+import cityHours from '../../../story/city-hours.json';
 // The city-wide Wire has one listener, one pin and at most one request. As with a district's
 // actual residents, the near walkers belong to the crowd. The scheduler keeps no distant body.
 import { keyName } from '../../core/keys';
@@ -18,6 +19,7 @@ import { callsWith, connectWire, wireKey } from '../wire/pause';
 import { regulars } from '../wire/regulars';
 import { gap } from '../wire/routes';
 import { closed, duty, type Duty } from '../wire/shift';
+import { belowRace, returnWay, sail } from '../wire/wind';
 import { Walker } from '../wire/walker';
 import { sits } from './seats';
 
@@ -30,9 +32,10 @@ export default {
     const floor = floorsOf(o.fight.nav), line = new Line(visit,floor,() => o.soon());
     const actors = new Map<Handle,Walker>(), sets = counters(), receiver = new Receiver();
     let district = '', nearSet: Counter | undefined, kit: Kit | undefined, seat = false;
+    let rescue = false;
     let next = 0, shownPin: Turn | undefined, wet = false, host = '', signal = '', live = true;
     const blank = () => !live || closed(visit,district) || closed(visit,mmo.area?.id ?? '')
-      || visit.quests.on('m1') || !!o.film || o.fight.fighter.down;
+      || visit.quests.on(cityHours.boarding) || !!o.film || o.fight.fighter.down;
     const available = () => !blank() && o.calm && !game.line && !game.saying && !hero.dead;
     const present = (id: Handle) => {
       const d = duty(visit,id,wet), actor = actors.get(id);
@@ -92,11 +95,15 @@ export default {
       const key = d && open && act?.kind === 'round' && !d.event && actors.has(d.id) ? d.key : '';
       if (key !== host) {
         kit?.end(); kit = undefined; host = key;
-        if (key && d) kit = new Kit(scene,floor,d.id,d.strip);
+        if (key && d) kit = new Kit(scene,floor,d.id,d.strip,d.id === 'last-leaf' && sail(visit).patched);
       }
+      const low = !!kit && d?.id === 'paper-bird' && belowRace(hero.pos);
+      if (low && !rescue) tell(returnWay(hero.pos,hero.umbrella));
+      if (!low && rescue && kit && d?.id === 'paper-bird') tell('Rematch at '+landmark(d.meeting.name)+'.');
+      rescue = low;
       if (d && act?.kind === 'round') {
         const a = actors.get(d.id);
-        kit?.move(dt,!!act.step,a?.ready && act.step && !act.alone ? a.live.pos : undefined);
+        kit?.move(dt,!!act.step,a?.ready && act.step && !act.alone ? a.live.pos : undefined,rescue);
       }
     }
     function tell(text: string): void {

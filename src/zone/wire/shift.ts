@@ -1,3 +1,4 @@
+import cityHours from '../../../story/city-hours.json';
 // A regular on the same named round can be found again after a journey. Only a genuine public
 // handoff can borrow them. Merely listening never starts the shift, a job or an incident.
 import type { Vec } from '../../core/hook';
@@ -8,6 +9,7 @@ import wire, { type Handle, type Memory, type Request } from '../parts/wire';
 import { causes, incidents } from '../public/sites';
 import { publicShift, type PublicLead } from '../public/wire';
 import type { Visit } from '../visit';
+import { sail } from './wind';
 import { regulars } from './regulars';
 import { walks, type Stop, type Strip } from './routes';
 
@@ -24,8 +26,8 @@ export interface Duty {
   key: string;
 }
 export const districtName = (id: string): string => CARDS.find(c => c.id === id)?.name ?? 'the street';
-export const closed = (v: Visit, district: string): boolean => district === 'new-tower' || v.quests.on('m18')
-  || (v.quests.on('m8') && district === 'temple-street');
+export const closed = (v: Visit, district: string): boolean => district === cityHours.tower || v.quests.on(cityHours.quiet)
+  || (v.quests.on(cityHours.burial) && district === cityHours.procession);
 const causeOf = (id: Handle) => causes.find(c => incidents[c].handle === id);
 
 export function leadFor(v: Visit, id: Handle): PublicLead | undefined {
@@ -44,14 +46,14 @@ const nights: Record<Handle, readonly [number, number]> = {
 };
 export function shift(v: Visit, id: Handle, raining: boolean, memory?: Memory): 0 | 1 {
   const [a,b] = nights[id], other = v.city.clock.between(a,b,v.hour);
-  if (id === 'reed' && (raining || v.quests.done('m9'))) return 1;
+  if (id === 'reed' && (raining || v.quests.done(cityHours.river))) return 1;
   if (id === 'hem' && memory?.result) return 1;
   return other !== !!memory?.apart ? 1 : 0;
 }
 const keyOf = (s: Strip, side: 0 | 1): string => s.district + (side ? '-return' : '');
 const posed = (v: Visit, id: Handle): boolean => {
   const who = regulars[id];
-  return (!who.after || v.quests.done(who.after)) && !(id === 'wax' && v.quests.on('m8'));
+  return (!who.after || v.quests.done(who.after)) && !(id === 'wax' && v.quests.on(cityHours.burial));
 };
 export function duty(v: Visit, id: Handle, raining = false): Duty | null {
   if (!posed(v,id)) return null;
@@ -95,6 +97,10 @@ for (const { id, ways = [], partOf } of EVERY) for (const to of [...ways.map(w =
 export function changed(v: Visit, d: Duty): string {
   const { id, district } = d, personal = leadFor(v,id);
   if (personal?.outcome) return personal.outcome.report;
+  if (id === 'last-leaf') {
+    const sample = sail(v);
+    if (sample.words) return sample.words;
+  }
   const heard = new News(v.file.mine.get(news), near, v.city.clock).known(district);
   for (const { deed } of heard) {
     const key = causes.find(c => 'street-' + c === deed.id);

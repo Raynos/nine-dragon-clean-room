@@ -1,3 +1,4 @@
+import cityHours from '../../../story/city-hours.json';
 // The words belong to the person whose hands we can see. No cast member, quest line or voice take
 // is borrowed. Each greeting is for a different meeting on foot.
 import type { Pose } from '../../crowd/poses';
@@ -94,7 +95,7 @@ export const regulars: Record<Handle, Regular> = {
     done: 'Both steady. Leave the old knob at the radio repair bench.',
   },
   reed: {
-    name: 'Reed', level: 7, after: 'm6', coat: [.045,.22,.21], trim: [.74,.70,.5],
+    name: 'Reed', level: 7, after: cityHours.stair, coat: [.045,.22,.21], trim: [.74,.70,.5],
     habit: hand('pole','pole'), carry: hand('bag','bag'), hold: hand('shields'),
     shifts: ['drying a cloth on the ferry pole', 'taking the inner quay with the wet post'],
     meetings: [
@@ -107,7 +108,7 @@ export const regulars: Record<Handle, Regular> = {
     done: 'All the names made it. Wave when you see my cloth across the water.',
   },
   'small-hours': {
-    name: 'Small Hours', level: 7, after: 'm6', coat: [.125,.072,.19], trim: [.33,.37,.48],
+    name: 'Small Hours', level: 7, after: cityHours.stair, coat: [.125,.072,.19], trim: [.33,.37,.48],
     habit: hand('strap'), carry: hand('behind'), hold: hand('hears'),
     shifts: ['tying my slippers up by the low beds', 'bedding a peg on the upper row'],
     meetings: [
@@ -120,7 +121,7 @@ export const regulars: Record<Handle, Regular> = {
     done: 'No spoon moved. Leave the felt where it is.', late: 'A spoon shook. We stopped in time. Try walking beside me next time.',
   },
   wax: {
-    name: 'Wax', level: 7, after: 'm6', coat: [.29,.058,.023], trim: [.68,.45,.11],
+    name: 'Wax', level: 7, after: cityHours.stair, coat: [.29,.058,.023], trim: [.68,.45,.11],
     habit: hand('cup','bowl'), carry: hand('shields'), hold: hand('shields'),
     shifts: ['catching ash on the lid', 'bringing a light to the paper door'],
     meetings: [
@@ -133,7 +134,7 @@ export const regulars: Record<Handle, Regular> = {
     done: 'A clean flame at the door. That’s as far as I take it.',
   },
   offcut: {
-    name: 'Offcut', level: 10, after: 'm9', coat: [.18,.085,.046], trim: [.8,.22,.042],
+    name: 'Offcut', level: 10, after: cityHours.river, coat: [.18,.085,.046], trim: [.8,.22,.042],
     habit: hand('fold'), carry: hand('strap'), hold: hand('up'),
     shifts: ['matching the batch by its test strip', 'bringing moulds back along the cold road'],
     meetings: [
@@ -146,7 +147,7 @@ export const regulars: Record<Handle, Regular> = {
     done: 'A clear stamp on the bracket. The upstairs crew can take it now.',
   },
   'hook-eye': {
-    name: 'Hook Eye', level: 13, after: 'm12', coat: [.12,.21,.09], trim: [.71,.41,.075],
+    name: 'Hook Eye', level: 13, after: cityHours.station, coat: [.12,.21,.09], trim: [.71,.41,.075],
     habit: hand('winds'), carry: hand('strap'), hold: hand('grips'),
     shifts: ['counting knots with my thimble', 'returning the line under the houses'],
     meetings: [
@@ -159,7 +160,7 @@ export const regulars: Record<Handle, Regular> = {
     done: 'The plank’s level. I can let go now.',
   },
   'paper-bird': {
-    name: 'Paper Bird', level: 16, after: 'm15', coat: [.035,.20,.35], trim: [.63,.055,.032],
+    name: 'Paper Bird', level: 16, after: cityHours.supper, coat: [.035,.20,.35], trim: [.63,.055,.032],
     habit: hand('fan','fan'), carry: hand('pockets'), hold: hand('points'),
     shifts: ['testing the tail along the low roof', 'running back past the windbreak'],
     meetings: [
@@ -172,7 +173,7 @@ export const regulars: Record<Handle, Regular> = {
     done: 'You got there first. Another run?', late: 'My post. Watch the tail lift on the second gust. Race again?',
   },
   'last-leaf': {
-    name: 'Last Leaf', level: 16, after: 'm15', coat: [.062,.175,.028], trim: [.73,.65,.27],
+    name: 'Last Leaf', level: 16, after: cityHours.supper, coat: [.062,.175,.028], trim: [.73,.65,.27],
     habit: hand('fold'), carry: hand('behind'), hold: hand('chats'),
     shifts: ['sharpening shears at the wall', 'setting the water jars by the stair'],
     meetings: [
@@ -181,7 +182,7 @@ export const regulars: Record<Handle, Regular> = {
       'I left the seat facing the cable. There’s room for two.',
     ],
     offer: 'Try the small shears. Sit with me while we watch the high cable.',
-    start: 'Try the small shears', solo: 'Rack the small shears', finish: 'Rest beside the wall',
+    start: 'Inspect the sail by the shears', solo: 'Test the shears on spare cloth', finish: 'Rest beside the wall',
     done: 'Listen a moment. The cable carries every footstep.',
   },
 };
