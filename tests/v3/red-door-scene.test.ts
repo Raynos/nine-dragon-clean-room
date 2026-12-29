@@ -13,6 +13,11 @@ import { backs, decks } from '../../src/zone/neighbourhood/red-door/backs';
 import { passages, pulse, slits } from '../../src/zone/neighbourhood/red-door/wire';
 import { stops, name } from '../../src/zone/neighbourhood/red-door/stops';
 import { SIGN } from '../../src/districts/red-door/afar';
+import { bench } from '../../src/zone/neighbourhood/red-door/masks';
+import { painters } from '../../src/zone/neighbourhood/red-door/paint';
+import { LINES, FIT } from '../../src/zone/neighbourhood/red-door/jobs';
+import { PROGRAMME } from '../../src/zone/neighbourhood/red-door/programme';
+import { street as publicStreet } from '../../src/zone/people';
 import { SaveShelf } from './saves/shelf';
 
 afterEach(() => settle(() => false));
@@ -162,4 +167,56 @@ test('both cuts centre on the real high sign, five decks have distinct fronts an
   expect(a.prop('slit 0').visible).toBe(true);
   a.street.end();
   expect(a.scene.children).toHaveLength(0);
+});
+
+test('the cut swaps lamps, the brush follows both eyes, the same mask dries below after closure',async()=>{
+  settle(id=>id===hours.rent);
+  const a=visitStreet();
+  bench(a.street); painters(a.street);
+  await a.street.ready();
+  expect(a.prop('wall lamp').visible).toBe(true);
+  expect(a.prop('hand lamp').visible).toBe(false);
+  const keep=publicStreet.event;
+  try {
+    publicStreet.event='power'; a.tick();
+    expect(a.prop('wall lamp').visible).toBe(false);
+    expect(a.prop('hand lamp').visible).toBe(true);
+  } finally { publicStreet.event=keep; }
+  const tip=a.prop('eye brush').position.z;
+  a.tick();
+  expect(a.prop('eye brush').position.z).not.toBe(tip);
+  expect(a.prop('eye brush').position.z).toBe(a.prop('fitting 0').position.z);
+  a.life.start(FIT,{step:'dry',occurrence:1});
+  a.life.finish(FIT,1,{result:'won',choice:'boat',pending:'job'});
+  a.tick();
+  expect(a.prop('dry boat high').visible).toBe(true);
+  expect(a.prop('dry boat low').visible).toBe(false);
+  settle(id=>id===hours.rent||id===hours.stair);
+  a.tick();
+  expect(a.prop('dry boat high').visible).toBe(false);
+  expect(a.prop('dry boat low').visible).toBe(true);
+  expect(a.life.read(FIT)?.pending).toBe('job');
+  expect(a.prop('lower paper').visible).toBe(true);
+  a.life.start(PROGRAMME,{step:'paper',occurrence:1});
+  a.life.finish(PROGRAMME,1,{result:'won',choice:'backwards'});
+  a.tick();
+  expect(a.prop('lower paper').visible).toBe(false);
+  a.street.end();
+  expect(a.scene.children).toHaveLength(0);
+});
+
+test('the lower cue cords, branch and prow retain the three sight lines', async()=>{
+  const a=visitStreet();
+  painters(a.street);
+  await a.street.ready();
+  expect(a.prop('apron').scale.y).toBe(1);
+  expect(a.prop('prow').rotation.z).not.toBe(0);
+  a.life.start(LINES,{step:'boat',occurrence:1}); a.tick();
+  expect(a.prop('apron').scale.y).toBeLessThan(.5);
+  a.life.advance(LINES,1,{step:'hatch'}); a.tick();
+  expect(a.prop('prow').rotation.z).toBe(0);
+  expect(Math.abs(a.prop('branches').rotation.z)).toBeLessThan(.05);
+  a.life.finish(LINES,1,{result:'won',choice:'open'}); a.tick();
+  expect(a.prop('branches').rotation.z).toBeLessThan(-.6);
+  a.street.end();
 });
