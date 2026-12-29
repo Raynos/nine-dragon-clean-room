@@ -8,6 +8,7 @@ Keep the crooked silhouette, violet light in the shafts, the dry edges under cov
 
 | Bible | Work in the game | Starting values and rejection checks |
 | --- | --- | --- |
+| §4.8, §4.9, §5.9 | Public receiving shifts in Props across nine streets | A chalk tick cannot stand for a boarded bed, spent oil and inflated wages. Start with a 0.70 m work surface, one local silhouette and one moving handpiece per result. Retain damaged material after a repair. Two meshes at most per small piece, no new light or body. Check daylight, touch, reverse views, paid and unsigned work, 45 branches and the existing six hulls. |
 | §1.2, §1.4 | Tier at boot and visible blocks | Inspect desktop and both touch layouts at DPR 2, including 402 × 874. Measure against 184 draws and 671k triangles on the handset and the [city budgets](plans/NINE-DRAGON-CITY-SAGA/v3/CITY.md#the-cost-of-a-street). Check world transforms and locked borders before using the 100/200 m block and 0.15/0.3 m error references. Count the whole block cost. |
 | §2.1 | Saved hour and the existing CityAir and Day clocks | Keep the authored light, sky and exposure. Start at 18.5 or the held hour. Update at 0.005 simulated hour intervals, blend held changes, preserve valid clock overrides for captures. Reject a stationary shadow redraw every frame or a jump at midnight. |
 | §4.8 | Dragon Gate, static boarding band | 0.16 m wide, 0.02 m thick worn brass and cream. Check at playing distance and in motion. Never add collision to paint. |
