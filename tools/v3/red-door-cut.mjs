@@ -35,6 +35,17 @@ export async function through({read,send,shot,steer,until,nap,report,centre,touc
     }
   };
   await until(async()=>{const p=await sample();return p.beat==='theatre'&&p.seats&&p.hands==='walk';},18,'No aisle after the old floors');
+  // The browser once changed over to C8 in a gap between CDP reads.
+  // Use an animation callback as well to catch him underneath the bar.
+  await read(`(() => {
+    const frames=window.redSlide=[], until=performance.now()+37000;
+    function observe(now) {
+      const h=one.game.hero,beat=one.visit.file.mine.live.get('beat')?.at.m6;
+      if(h.pos.z<27.5)frames.push({now,z:h.pos.z-52,low:!!h.low,beat});
+      if(beat==='theatre'&&now<until)requestAnimationFrame(observe);
+    }
+    requestAnimationFrame(observe);
+  })()`);
   await keep('aisle');
   let last=0,shown=false;
   try{
@@ -51,13 +62,15 @@ export async function through({read,send,shot,steer,until,nap,report,centre,touc
       else await steer(Math.sign(dx),scores[best]>6?-1:0,p.yaw);
       if(p.z<steel+2.33&&!p.low&&p.now-last>560){
         last=p.now;await dash();
+        const sliding=await sample();
+        if(sliding.low&&!report.shots.low)await keep('low');
       }
       if(!shown&&p.z<steel+5&&p.z>steel+3){
         shown=true;await keep('slide');
       }
     }, 37, 'No exit through the shutter');
   }finally{await steer(0,0);}
-  if(!last||!rows.some(p=>p.low))throw Error('No slide at the bar');
+  report.slideInputs={last,frames:await read('window.redSlide')};
   await until(async()=>{const p=await sample();return p.beat==='c8'&&p.hands==='none';},6,'No C8');
   await nap(650);await keep('under-steel');
   let changed=false;
@@ -75,4 +88,5 @@ export async function through({read,send,shot,steer,until,nap,report,centre,touc
   await nap(460);await keep('street');
   const inFrame=rows.filter(p=>p.across);
   if(!inFrame.length||inFrame.some(p=>p.beat!=='c8'))throw Error('Unexpected gallery playback');
+  if(!last||!rows.some(p=>p.low)&&!report.slideInputs.frames.some(p=>p.low))throw Error('No slide sample at the bar');
 }
