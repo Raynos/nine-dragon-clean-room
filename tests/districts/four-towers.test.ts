@@ -51,10 +51,25 @@ test('nobody who lives or waits here stands in something', () => {
   const [guards, blades, round] = zone.camps, by = round!.walks!.by; expect(Math.hypot(by.x, by.z)).toBeGreaterThan(12);
   for (const f of round!.bands.flat()) for (let t = 0; t <= 1; t += .02) { const p = { x: f.at.x + by.x * t, y: f.at.y, z: f.at.z + by.z * t }; expect(clear(p.x, p.y, p.z), `his round, z ${p.z.toFixed(1)}`).toBeGreaterThan(.5); for (const c of [guards!, blades!]) for (const q of c.bands.flat()) expect(Math.hypot(p.x - q.at.x, p.z - q.at.z)).toBeGreaterThan(7); }
 });
-test('three of them have a day: at every hour each is in one place and no more, and in four over the day', () => {
+test('the three round-the-clock residents keep four stations, the kitchen staff keep their shifts', () => {
   const days = new Map<string, (typeof people.stands)[number][]>(); for (const q of people.stands) if (q.is) days.set(q.is, [...(days.get(q.is) ?? []), q]);
-  expect([...days.keys()].sort()).toEqual(['doorman-off', 'lift-attendant', 'night-cleaner']);
-  for (const [who, at] of days) { expect(at.length, who).toBe(4); for (let h = 0; h < 24; h += .5) expect(at.filter(({ hours: [a, b] = [0, 24] }) => (a < b ? h >= a && h < b : h >= a || h < b)).length, `${who} at ${h}`).toBe(1); }
+  const allDay = ['doorman-off', 'lift-attendant', 'night-cleaner'];
+  const shifts: Record<string, [number, number][]> = {
+    'ping': [[5, 8], [8, 13], [14, 19]],
+    'steward-luk': [[6, 9], [11, 15], [18, 22]],
+    'sze-wai': [[5, 10], [10, 15], [15, 20]],
+  };
+  expect([...days.keys()].sort()).toEqual([...allDay, ...Object.keys(shifts)].sort());
+  for (const [who, at] of days) {
+    const rota = shifts[who];
+    expect(at.length, who).toBe(rota?.length ?? 4);
+    if (rota) expect(at.map(p => p.hours), who).toEqual(expect.arrayContaining(rota));
+    for (let h = 0; h < 24; h += .5) {
+      const here = at.filter(({ hours: [a, b] = [0, 24] }) => a < b ? h >= a && h < b : h >= a || h < b);
+      const onDuty = !rota || rota.some(([a, b]) => h >= a && h < b);
+      expect(here.length, `${who} at ${h}`).toBe(onDuty ? 1 : 0);
+    }
+  }
 });
 test('it costs no more than it may', () => {
   const { b, wet } = drawn(), each = { walls: b.walls, wet, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods }, sum = Object.values(each).reduce((n, s) => n + s.triangles, 0);
