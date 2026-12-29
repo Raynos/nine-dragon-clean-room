@@ -191,3 +191,37 @@ For M2, start a local server and keep it open while running the second command i
 node tools/media/serve.mjs --dir dist-next --port 54102 --receipts /tmp/coach-m2-receipts.jsonl
 POCKET_METER=1 COACH_WARM=1 COACH_RECEIPTS=/tmp/coach-m2-receipts.jsonl COACH_SAVE=tests/v3/journey/kept/m2-king.json node tools/v3/coach.mjs http://127.0.0.1:54102/one/ /tmp/coach-m2-pair m2 portrait
 ```
+
+## Wall storage through the first minute
+
+The [fight replay](../../../../../tools/v3/fight.mjs) used `POCKET_METER=1` and `--minute` on local WebGPU. The baseline is the same `db8c7d8bb` copy as Yard Stair with the facade handover. Each row adds just one subsequent runtime change to that copy, in order. The portrait run used a 402 × 874 viewport, touch and DPR 2. Desktop used 1440 × 900 and DPR 1. Every run reached the ten fighters on normal with zero browser warnings or errors. These are individual observations. No claim about frame rate on a physical phone follows from them.
+
+| Tier and addition | Frames sampled | Renderer MB median / peak | Draws median / peak | Triangles in millions median / peak |
+| --- | ---: | ---: | ---: | ---: |
+| Portrait before compression | 1,643 | 562.68 / 621.40 | 306 / 512 | 1.916 / 4.405 |
+| Portrait after `7ce7d4a0` | 1,587 | 570.49 / 609.46 | 319 / 513 | 1.944 / 4.371 |
+| Desktop with the same change | 1,619 | 1,270.37 / 1,401.43 | 425 / 941 | 3.499 / 10.341 |
+| Desktop after `6345d765` | 1,630 | 1,220.45 / 1,399.01 | 446 / 950 | 3.756 / 10.202 |
+
+On desktop, the ordered wall allocation now includes the arriving tile. A tile larger than the last reservation previously opened another batch. At 60 s, 5,631,214 used corners were present on both runs. Batches decreased from 58 to 43, spare corners from 483,530 to 431,894, and [wall inventory](../../../../../tools/v3/pocket-meter.mjs) from 366.36 to 364.95 MB. Loading order still matters. At the hatch the later run had 51 batches against 50 and 520.03 MB against 508.09 MB. Its median and peak draws also rose. The late reduction measures allocation. A general speedup remains unproven.
+
+On portrait, the [first rain change](../../../../../src/look/scans/runs.ts) cut the pair of distances to the edges of a scanned wall from eight bytes to four per corner where both fit. At the hatch, 10.25 and 10.04 s into play, both runs had 39 batches. Rain bytes fell from 22.55 to 14.74 MB while the total renderer peak fell 11.93 MB. The median renderer reading **rose** 7.81 MB. At 60 s the same 31 batches had 1,214,262 corners in each run. Of these only 106,186 corners in three batches used the smaller pair. Rain storage fell from 9.71 to 9.29 MB there.
+
+### Why twenty-eight batches stayed large
+
+The [source scan](../../../../../tests/v3/pocket-stains.test.ts) checked every district shape module then present in both tiers, including the close fittings. It found no value outside 0…60 m. The [phone simplifier](../../../../../src/look/far/hand-over.ts) projects new corners onto the plane of an old triangle. A new corner can fall outside that triangle. Keeping its negative distance through interpolation matters. Clipping it to zero early moves the stain across the painted wall.
+
+The [post-order check](../../../../../tests/v3/pocket-orders.test.ts) builds the actual tile lists and compares the source, the projected corners and the batch copies. It can be repeated with `POCKET_ORDERED=dragon-gate,west-market,engine-row,coil-steps node tools/test.mjs tests/v3/pocket-orders.test.ts -- --silent=false --reporter=verbose`. After `15b033e8`, a 5,535 mm offset gives both the original and ordered batches the same simple linear transform. The shader subtracts that offset after interpolation. Only a checked source with a returned 24 m coarse level qualifies for negative values. A larger magnitude, authored negative, missing distance, unknown buffer layout or nonfinite sample keeps the original floating point distances. Each checked packed value was within 0.5 mm. The [live swap tests](../../../../../tests/v3/pocket-stains.test.ts) exercise the endpoints, a signed line, an overshoot and the return of a tile.
+
+| District | Min m after ordering | Negative components | Lots newly eligible | Packed / raw corners |
+| --- | ---: | ---: | ---: | ---: |
+| Dragon Gate | −3.2000 | 4,797 | 7 of 7 | 715,555 / 0 |
+| West Market | −8.1000 | 4,696 | 5 of 7 | 226,567 / 192,898 |
+| Engine Row | −3.2501 | 1,228 | 5 of 5 | 202,545 / 0 |
+| Coil Steps | 0 | 0 | 0 of 1 | 18,179 / 0 |
+
+### Returning to the paper wall
+
+The [return walk](../../../../../tools/v3/pocket-weather.mjs) started at (−127.26, 226.4, −37.94) in Coffin Row with the M7 lift state staged. Each local landscape run loaded a cold page, descended under actual touch input to y 224.7, turned back to y 226.7 and repeated on a fresh page in the same browser. The 2048 × 1536 paper sheet stayed allocated and retained its identity within each page. Both paired runs found 170 disk cache hits with matching cold transfers. All four returns kept 1,416 paper triangles. The stairs and camera clipped the doorway differently during the near shot, with 1,146–1,386 paper triangles there. The vertical lettering, orange notices, stained bands and pipe are visible in the earlier and later cold near views. The player's hat and the touch controls overlap at the top of the stairs, and the black railing cuts across the left foreground on descent.
+
+Cold near renderer readings changed from 270.3 to 265.9 MB. Both warm near readings were 294.4 MB. Only six wall batches were visible. This pair covered `7ce7d4a0` before the signed projection change. The paper numbers check that a surface survived the turn, without establishing identical framing.
