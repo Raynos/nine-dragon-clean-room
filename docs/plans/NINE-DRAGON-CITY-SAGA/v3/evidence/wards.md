@@ -57,6 +57,16 @@ The second production snapshot at `9906380afcbc50a684bc2793adb61dba2a8b894d` inc
 
 [The floor correction](../../../../../src/zone/neighbourhood/white-wards/linen.ts) at `90bc5f50` beds seven sleepers in the tile, with running faces 21 mm above it. The [geometry check](../../../../../tests/v3/wards-props.test.ts) and scene tests passed 7/7. No new solid. The input walk now leaves time to reopen the counter and accepts the small thumb-stick margin before asking the player to read the tracks.
 
+
+## Sixty-two comes back
+
+The next three walks used `b42550e0b4b25809fe87626e9958f62f48889b01`, before the pump rail change. The desktop player pressed Continue on the untouched after-mission-14 shelf. He arrived at (6.30, 336.65, −122.71), level 15, about 05:16 city time. The portrait player started at the bench at dusk via the staged entrance.
+
+* Both refused the first offer, checked the empty book, then accepted. Lift, hold to pause, lift again, [carry to the arch](wards-crossing.jpg), set down and look back. At the closest photographed holds the nearest watchman was 91 cm from the desktop player and 89 cm from the portrait player in plan. Neither watchman woke. Both players stepped away from the crank, saw the ordinary prompt return with passage off, engaged it again and held through a breath.
+* **Desktop, return.** Open the journal, follow the order, descend to the post, ride to Hum Street, walk up to [Chun’s counter](wards-trade.jpg) and choose the long spool. The existing wires cross the close view of the rack here. Ride back, climb to the eye and [fit the return](wards-reel.jpg). One fitting changed 2,820 coins to 2,990 and 516 XP to 7,119. The lower line and a returning slip appeared. Passage ended. Wait for the watch to leave the steps, then [ask at the bench](wards-return.jpg). No second payment. All 1,014 sampled positions were grounded. Across 169.33 m of sampled horizontal movement excluding travel, health stayed at 617 and there was no combat.
+* **Portrait, controls.** The [old winding label](wards-held.jpg) repeated the touch button’s hold instruction. The player reached the service ticket in 26 touch presses with zero key presses. All 98 samples were grounded over 12.05 m, at 208 health with no combat. The order was still open, with 25 coins and no XP. [The shorter prompt](../../../../../src/zone/neighbourhood/white-wards/chair.ts) at `44b19a99` leaves the hold instruction to the controls and preserves the 0.88 s pull.
+* **Portrait, crown.** A second jump reached 372.43 m. This time the player carried past the third box onto [the adjacent roof](wards-roof.jpg) at 372.38 m. The opening is on the box, 1.72 m lower. No discovery or payment.
+
 ## Costs and limits
 
 Each row below covers the entire visible game in one playthrough. The tab observer reads the production renderer counters once per animation callback from real street entry onwards. Callback intervals include captures, crossing between districts and game pauses. The browser reports sampled JavaScript heap usage. It cannot measure the GPU’s physical memory or prove performance on a phone. A mesh listed in the extra group has passed the district and distance checks. It may still be behind a wall or outside the camera.
@@ -69,5 +79,8 @@ Each row below covers the entire visible game in one playthrough. The tab observ
 | Desktop, lamp | 208 | 203 / 413 | 1,173,794 / 2,829,876 | 2.03 | 33.4 / 50.1 |
 | Desktop, first wash | 766 | 145 / 426 | 803,626 / 2,539,986 | 1.86 | 33.4 / 50.0 |
 | Portrait, first bell | 574 | 98 / 241 | 480,091 / 1,617,974 | 0.86 | 33.4 / 50.1 |
+| Desktop, return after M14 | 1,926 | 176 / 629 | 986,570 / 4,539,402 | 1.89 | 33.3 / 50.0 |
+| Portrait, service ticket | 518 | 110 / 234 | 506,682 / 1,245,073 | 0.75 | 33.4 / 50.1 |
+| Portrait, adjacent roof | 183 | 120 / 211 | 730,631 / 1,130,984 | 1.03 | 33.4 / 50.1 |
 
 The first two attempts had up to seven nearby ward groups with 8,472 triangles, including the crown in the same tower. No page exceptions. The optional versioned city film returned two 404 responses at each initial load. The matching `878defec-7f242b7d.city.gz` loaded with HTTP 200 in each case. These measurements leave costs above the city targets visible. A successful input route is separate from a performance sign-off.
