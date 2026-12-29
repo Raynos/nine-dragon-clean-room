@@ -9,6 +9,15 @@ const shot = (beat: string, clear: boolean, visible: boolean, id = 123) => ({
 const before = shot('knock', false, true), film = shot('that-night', true, false);
 const exit = shot('next', false, true);
 
+test('the recorded fortieth floor opens the night on an ordinary local Continue', () => {
+  const real = JSON.parse(readFileSync(new URL('./journey/kept/m18-knock.json', import.meta.url), 'utf8'));
+  const base = 'http://127.0.0.1:54102/one/';
+  expect(earnedNight(real, 'night', base)).toBe(real);
+  expect(() => earnedNight(real, 'walk', base)).toThrow();
+  expect(() => earnedNight(real, 'night', base + '?stories=all')).toThrow();
+  expect(() => earnedNight({ ...real, player: { ...real.player, coins: 0 } }, 'night', base)).toThrow();
+});
+
 test('night evidence spans the approach, every roof cut and a return', () => {
   expect(nightChecks(before, [film, film], exit)).toEqual([]);
   expect(nightChecks(before, [film, shot('that-night', true, true), film], exit)).toContain('Planters on stage');
