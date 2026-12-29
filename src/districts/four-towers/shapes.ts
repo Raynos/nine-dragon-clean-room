@@ -9,6 +9,7 @@ import { cradles, cradleSolids } from './cradles';
 import { shadeOfGallery, solidsInGallery } from './gallery';
 import { bridgeEnd } from '../goodnight-bridge-end/open';
 import { kiteStair } from '../kite-stair/open';
+import { openCrossings } from '../linen-walk/guards';
 import { GATES, POSTS, SILL, WALLS, court, courtFloor } from './court';
 import { lane, laneFloor } from './lane';
 import { A, B, BASIN, BENCHES, BRIDGE, C, COLUMN, COLUMNS, COLUMNS_B, COURT, D, DICE, DOOR, HALL, HATCH, HEDGED, HOUSES, LANE, LIFT, LIFT_B, LOBBY, OUT, RAFT, ROAD, ROCK, SHOP, TERRACE, TREE, TREES, Y, east, edge, moved, onTerrace } from './plan';
@@ -81,7 +82,7 @@ export const UNSEEN: readonly Flat[] = [span(bridgeEnd() ? 140.2 : 132.2, Y, COU
 export const edges = (): Solid[] => [...railRuns().map((r) => ({ ...r, more: .1, inside: (z: number) => [edge(z) + 4, z] as const })), ...TERRACE_RUNS.map((r, i) => ({ ...r, more: [2, 6].includes(i) ? .3 : .1, inside: () => onTerrace([2, 6].includes(i) ? 7.4 : 4.6, 0) })), /* (and both sides of the sill to the cliff's stair) */ ...[SILL.z0 - .12, SILL.z1 + .12].map((z) => ({ at: [COURT.x1, Y, z] as const, turn: 0, long: SILL.x1 - COURT.x1, more: 0, inside: () => [155.7, -105] as const }))].map(({ at: [x, foot, z], turn, long, more, inside }): Solid => {
   const t = turn * Math.PI / 180, mx = x + Math.cos(t) * long / 2, mz = z - Math.sin(t) * long / 2, [ix, iz] = inside(mz);
   return { ...stops({ x: mx, y: foot + 1.12 + 4, z: mz, hx: long / 2 + more, hy: 4, hz: .06, yaw: t }), /* (which side the drop is on) */ edge: Math.sin(t) * (ix - mx) + Math.cos(t) * (iz - mz) > 0 ? -1 : 1 };
-});
+}).flatMap(openCrossings);
 /** the tower itself, for the light alone: the city keeps its body */
 const BODY: readonly Flat[] = [span(LOBBY.back, RAFT, -132.8, 158.2, A.sill, -114.8), span(136.2, A.sill, -136.8, 162.2, 368, -110.8), span(139.6, 368, -133.4, 158.8, 373.2, -114.2), span(137.2, 373.2, -135.8, 161.2, A.neck, -111.8), span(134, 406, -139, 164.4, A.top, -108.6),
   span(LOBBY.back, RAFT, -161.6, 157.8, A.sill, -145.4), ...shadeOfGallery().map(({ x, y, z, hx, hy, hz }): Flat => ({ x, y, z, hx, hy, hz, yaw: 0 })), ...B.bodies.slice(1).map(([x, deep, wide, y0, y1]) => span(x - deep, y0, B.z - wide, x + deep, y1, B.z + wide)),
