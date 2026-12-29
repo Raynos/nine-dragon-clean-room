@@ -1,78 +1,120 @@
-// Supper tins go back to the range through these little shutters. The
-// press sends folded linen by colour. Everything fits the 27 cm deep
-// service ledge and stays out of the throughways.
-import { BRASS, CHINA, DARK, INOX, PAPER, RED_WOOD, WOOD, can, painted, plain } from '../../look/things/make';
+// A household leaves the sample seen in front above its own hatch as
+// well. The bowed bracket and the whole order fit inside a 27 cm ledge.
+import type { Paint, Shape } from '../../look/parts/shape';
+import { BRASS, CHINA, DARK, PAPER, RED_WOOD, WOOD } from '../../look/things/make';
 import type { Frame } from '../../zone/rooms/street/build';
-import type { StreetSite } from '../../zone/rooms/street/plan';
-import { blueTile, bronze, china, jade, trim } from './silk';
+import { depthOf, type StreetSite } from '../../zone/rooms/street/plan';
+import { goods, sample } from './samples';
+import { bronze, china, jade, trim } from './silk';
 
-const red = painted([.53, .071, .023]), straw = plain([.64, .4, .16]), ice = plain([.29, .54, .61]);
-const towels = [ice, CHINA, straw, PAPER, blueTile];
+function crossing(s: Shape, q: StreetSite, order: ReturnType<typeof sample>, hand: number): void {
+  // Opposite-handed as seen from behind, so that the signs identify
+  // the same jamb. The long white selvedge points to the stair end.
+  const { colour, food, row, bay } = order;
+  for (const back of [false, true]) {
+    s.at([0, 0, back ? -depthOf(q) : 0], back ? 180 : 0, () => {
+      const x = (back ? -hand : hand) * (q.hole.wide / 2 + .27), end = .68 + (bay % 3) * .073;
+      const base = 2.379 + (row - 1) * .019;
+      s.box([x - .033, 2.74, 0], [x + .033, 2.78, end + .03], trim, { skip: 'z' });
+      for (const depth of [.23, end - .09]) s.tube([[x, 2.64, depth], [x, 2.74, depth]], .013, BRASS, 4);
+      s.box([x - .028, base, .134], [x + .028, 2.65, end], colour);
+      s.box([x - .034, base - .028, .131], [x + .034, base, end + .003], food ? bronze : jade);
+      for (const side of [-1, 1]) {
+        const a = x + .03 * side;
+        // Rows of taps in the metal repeat the number of the storey.
+        const marks: [number, number][] = [[.154, .213], [end - .086, end - .023]];
+        for (let k = 0; k < row; k++) marks.push([.259 + k * .06, .283 + k * .06]);
+        for (const [low, high] of marks) {
+          const p = side > 0 ? high : low, r = side > 0 ? low : high;
+          const tap = low > .25 && low < end - .09, bottom = tap ? base + .047 : base, top = tap ? 2.589 : 2.648;
+          s.quad([a, bottom, p], [a, bottom, r], [a, top, r], [a, top, p], tap ? BRASS : food ? china : trim);
+        }
+      }
+    });
+  }
+}
+
+function blind(s: Shape, q: StreetSite, w: number, edge: Paint, panel: Paint, hand: number): void {
+  const h = q.purpose === 'fight' ? 1.294 : 1.416;
+  s.box([-w, .475, 0], [w, h, .029], trim, { skip: 'z' });
+  if (q.purpose === 'home') {
+    // A drawn curtain. Each fold has a slightly different hem. The
+    // opaque recess remains behind it, including behind the low points.
+    const pitch = (2 * w - .06) / 8;
+    for (let i = 0; i < 8; i++) {
+      const x = -w + .03 + pitch * i, a = i % 2 ? .073 : .03, b = i % 2 ? .03 : .073;
+      const y = .52 + .009 * i;
+      s.quad([x, y, a], [x + pitch, y + .009, b], [x + pitch, h - .029, b], [x, h - .029, a], panel);
+    }
+    s.box([-w, h - .078, .029], [w, h - .023, .083], edge, { skip: 'z' });
+  } else if (q.purpose === 'trade') {
+    for (const k of [-1, 1]) {
+      const a = k < 0 ? -w + .025 : .014, b = k < 0 ? -.014 : w - .025;
+      s.box([a, .51, .029], [b, h - .038, .069], panel, { skip: 'z' });
+      s.box([k * .103 - .018, .762, .069], [k * .103 + .018, .931, .098], BRASS, { skip: 'z' });
+    }
+  } else {
+    // Sliders, with the brass catch on the leading edge.
+    const split = hand * .174;
+    s.box([split - .026, .494, .029], [w - .022, h - .029, .052], edge, { skip: 'z' });
+    s.box([.022 - w, .494, .029], [split + .026, h - .029, .076], panel, { skip: 'z' });
+    s.box([split - .119, .73, .076], [split - .082, .931, .104], BRASS, { skip: 'z' });
+  }
+}
 
 export function orders({ s, phone }: Frame, q: StreetSite, seed: number): void {
-  const food = q.id.includes('-kitchens-'), edge = food ? bronze : jade, h = q.hole.high;
-  const v = q.wide / 2 - .19, hand = seed % 2 ? 1 : -1, width = q.hole.wide / 2;
-  // Each hatch has its own signal. A round single lantern is supper. The
-  // press hangs a bundle of long claim checks in a brass clip instead.
-  if (q.purpose === 'trade' || q.purpose === 'home') {
-    const x = -hand * v;
-    s.box([x - .034, 2.36, 0], [x + .034, 2.417, .26], trim);
-    if (food && q.purpose === 'trade') {
-      s.tube([[x, 2.37, .216], [x, 2.26, .216]], .012, DARK, 4);
-      can(s, [x, 1.93, .216], .134, .35, red, 8);
-      can(s, [x, 2.002, .216], .137, .174, china, 8);
-      for (const y of [1.9, 2.274]) can(s, [x, y, .216], .104, .039, BRASS, 7);
-    } else {
-      for (let j = 0; j < 1 + seed % 3; j++) {
-        const z = .07 + j * .072;
-        s.box([x - .01, 2.027 + j * .056, z], [x + .01, 2.36, z + .062], j ? CHINA : red);
-        if (!phone) s.box([x - .014, 2.06 + j * .056, z], [x + .014, 2.09 + j * .056, z + .062], BRASS);
-      }
-    }
-  }
-  if (q.rear) {
-    // A short blade points across the covered walk at each return. The
-    // arm and both hangers are visible from either stair.
-    for (const z of [0, -q.deep - .42]) {
-      s.at([0, 0, z], z ? 180 : 0, () => {
-        const x = hand * (width + .23);
-        s.box([x - .033, 2.74, 0], [x + .033, 2.78, .851], trim);
-        for (const depth of [.23, .72]) s.tube([[x, 2.64, depth], [x, 2.74, depth]], .013, BRASS, 4);
-        s.box([x - .028, h + .035, .134], [x + .028, 2.65, .82], edge);
-        for (const d of [.268, .424, .58])
-          s.box([x - .032, 2.414, d], [x + .032, 2.594, d + .077], food ? china : CHINA);
-      });
-    }
-    return;
-  }
-  s.at([0, 0, -q.deep - .42], 180, () => {
-    const size = Math.min(.95, v - .081), col = food ? RED_WOOD : jade;
-    s.box([-size, .46, .004], [size, 1.41, .035], trim);
+  const order = sample(q);
+  // Keep the right-hand shelf free to receive goods made inside.
+  const hand = q.purpose === 'secret' || seed % 2 ? -1 : 1;
+  if (q.rear) return crossing(s, q, order, hand);
+  const { food, row, bay } = order, edge = food ? bronze : jade;
+  const v = hand * (q.wide + q.hole.wide) / 4, height = 1.16 + .061 * ((row + bay) % 4);
+  s.box([v - .238, height - .048, 0], [v + .238, height, .221], edge, { skip: 'z' });
+  s.tube([[v, height - .201, 0], [v, height - .046, .185]], .017, BRASS, 4);
+  s.at([v, height, .034], 0, () => goods(s, order, phone));
+  if (!phone) {
+    s.box([v - .239, height - .039, .22], [v + .239, height - .02, .226], BRASS, { skip: 'z' });
     for (const k of [-1, 1]) {
-      const a = k < 0 ? -size : .014, b = k < 0 ? -.014 : size;
-      s.box([a, .49, .032], [b, 1.39, .072], col);
-      s.box([k * .104 - .014, .762, .072], [k * .104 + .014, .93, .099], BRASS);
-      s.tube([[k * (size - .072), .84, .079], [k * (size - .072), 1, .231]], .019, BRASS, 4);
+      const x = v + k * .224;
+      s.box([x - .012, height, 0], [x + .012, height + .066, .218], edge, { skip: 'yz' });
     }
-    s.box([-size, 1.003, .067], [size, 1.059, .27], edge);
-    // Receipts left in the shutter and the note run across the back edge.
-    const x = hand * (size - .179);
-    s.box([x - .093, 1.084, .073], [x + .093, 1.338, .08], PAPER);
-    s.box([x - .073, 1.238, .08], [x - .027, 1.312, .085], red);
-    if (food) {
-      const count = 1 + seed % 4;
-      for (let i = 0; i < count; i++) {
-        const a = (i - (count - 1) / 2) * .237;
-        can(s, [a, 1.06, .165], .082, .186, i % 2 ? INOX : CHINA, phone ? 5 : 8);
-        can(s, [a, 1.227, .165], .092, .028, i % 3 ? trim : red, 6);
-        if (!phone) s.tube([[a - .046, 1.251, .165], [a, 1.295, .165], [a + .046, 1.251, .165]], .009, BRASS, 4);
-      }
+  }
+  if (q.purpose === 'trade' || q.purpose === 'home') {
+    s.box([v - .034, 2.36, 0], [v + .034, 2.417, .229], trim, { skip: 'z' });
+    if (food && q.purpose === 'trade') {
+      s.tube([[v, 2.37, .153], [v, 2.266, .153]], .012, DARK, 4);
+      s.box([v - .093, 1.962, .049], [v + .093, 2.27, .249], RED_WOOD);
+      s.box([v - .096, 2.011, .047], [v + .096, 2.213, .252], china, { skip: 'z' });
     } else {
-      for (let k = 0; k < 2; k++) for (let j = 0; j < 1 + (seed + k * 7) % 4; j++) {
-        const a = k * .47 - .222 + .009 * j, b = 1.06 + j * .078;
-        s.box([a - .192, b, .076], [a + .192, b + .076, .232], towels[(seed + j + k) % towels.length]!);
-        if (!phone) s.box([a - .073, b, .232], [a - .045, b + .076, .233], j ? CHINA : WOOD);
+      for (const z of [.052, .129]) {
+        s.box([v - .01, 1.94 + z, z], [v + .01, 2.36, z + .059], z > .1 ? PAPER : order.colour, { skip: 'Y' });
       }
+    }
+  }
+  s.at([0, 0, -depthOf(q)], 180, () => {
+    const w = q.purpose === 'secret' ? .59 : q.purpose === 'fight' ? .722 : .92;
+    const panel = q.purpose === 'home' ? (food ? RED_WOOD : CHINA) : food ? WOOD : jade;
+    blind(s, q, w, edge, panel, hand);
+    s.box([-w, .997, .072], [w, 1.052, .27], edge);
+    for (const k of [-1, 1])
+      s.tube([[k * (w - .082), .846, 0], [k * (w - .082), 1, .231]], .019, BRASS, 4);
+    s.at([-hand * (w - .328), 1.052, .1], 0, () => goods(s, order, phone));
+
+    if (!phone) {
+      for (const k of [-1, 1]) {
+        const x = k * (w - .072);
+        s.box([x - .031, 1.052, .073], [x + .031, 1.084, .268], BRASS, { skip: 'y' });
+      }
+    }
+    // Signed stub pinned shut on the opposite panel. A practice room
+    // hangs a short belt here in place of a food order.
+    const x = hand * (w - .157);
+    if (q.purpose === 'fight') {
+      s.box([x - .047, .564, .071], [x + .047, .999, .114], order.colour, { skip: 'Yz' });
+      s.box([x - .049, .626, .114], [x + .049, .68, .12], DARK, { skip: 'z' });
+    } else {
+      s.quad([x - .091, 1.079, .086], [x + .083, 1.091, .086], [x + .063, 1.327, .086], [x - .111, 1.315, .086], PAPER);
+      s.box([x - .053, 1.25, .026], [x + .013, 1.313, .093], RED_WOOD, { skip: 'z' });
     }
   });
 }
