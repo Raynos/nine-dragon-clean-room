@@ -240,7 +240,12 @@ export default {
     /** A district longer than the floors that are in: to the gate at its other end nobody finds corners, and the arrow pointed through the houses (the river's bank, 180 m). Then first to that one of its own
      *  places that lies least out of the way, till he is there or near enough to the gate */
     const over = (at: Vec, of: string | undefined): Vec => {
-      const p = hero.pos, d = gap(p, at); /* (till he is there, or nearer to the gate than it is: on the line itself the arrow turned with every half step) */ if (me.between && gap(me.between.to, at) < 1 && gap(p, me.between.at) > 6 && d > gap(me.between.at, at)) return me.between.at; if (d < LONG) { me.between = null; return at; }
+      const p = hero.pos, d = gap(p, at), via = me.between;
+      // Hold the same intermediate stop through small turns. A failed search can put it
+      // behind a counter (Drowned Market). Once the gate is in range, ask for it directly.
+      if (via && gap(via.to, at) < 1 && gap(p, via.at) > 6 && d > gap(via.at, at) &&
+          !(d < LONG && ways.get(keyed(via.at))?.barren)) return via.at;
+      if (d < LONG) { me.between = null; return at; }
       const low = Math.min(p.y, at.y) - LEVEL, high = Math.max(p.y, at.y) + LEVEL, [best] = Object.values(CARDS.find((c) => c.id === of)?.spots ?? {}).map((s) => s.at).filter((s) => { const a = gap(p, s); return a > HOP[0]! && a < FAR - 10 && s.y > low && s.y < high && gap(s, at) < d - BRINGS; }).sort((a, b) => Number(gap(p, a) > HOP[1]!) - Number(gap(p, b) > HOP[1]!) || gap(p, a) + gap(a, at) - gap(p, b) - gap(b, at));
       me.between = best ? { to: { ...at }, at: { ...best } } : null; return best ?? at;
     };

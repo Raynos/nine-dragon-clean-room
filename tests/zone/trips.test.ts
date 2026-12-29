@@ -12,4 +12,10 @@ const trips = all.flatMap((a) => all.filter((b) => b !== a).map((b) => { const b
 /** those with the most steps that no other has yet, one after the other */
 const some = ((): typeof trips => { if (process.env.ALL) return trips; const left = new Set(trips.flatMap((t) => t.steps)), out: typeof trips = [], fresh = (t: (typeof trips)[number]): number => t.steps.filter((s) => left.has(s)).length; while (left.size) { const t = trips.reduce((x, y) => (fresh(y) > fresh(x) ? y : x)); out.push(t); for (const s of t.steps) left.delete(s); } return out; })();
 it('there is a way from every district to every other', () => { expect(all.length).toBeGreaterThan(20); expect(trips.filter((t) => !t.by).map((t) => `${t.from} to ${t.to}`)).toEqual([]); });
+// Keep this approach even when the sample above starts using another road through the market.
+it('leaves the unreachable noodle keeper behind when the Sparrow Town gate comes into range', async () => {
+  const goal = spot('sparrow-town', all.find(c => c.id === 'sparrow-town')!.n);
+  const r = await follows({ x: 126.5, y: 64, z: 42.5 }, goal);
+  expect(r.left, JSON.stringify(r)).toBeLessThan(3.1);
+}, 120_000);
 it.each(some)('$from to $to', async ({ a, b, by }) => { const r = await follows(spot(a.id, a.n), spot(b.id, b.n)); expect(r.left, `by way of ${by?.join(', ')}: ${JSON.stringify(r)}`).toBeLessThan(3.1); }, 120_000);
