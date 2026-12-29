@@ -98,13 +98,13 @@ export const rubbing: Work = {
   turns: {
     snag: outside({
       at: 'kite', word: 'Read the caught kite',
-      hint: 'Its tail is stuck under the chip in the rail. The paper is folded like the top of a crate.',
+      hint: 'Its tail is stuck under the chip in the rail. Folded like a crate lid. A child has written “Watch out for the toll men” along the edge.',
       acts: [{ label: 'Turn up the tail', next: 'up',
-        reply: 'One landing up, turn west into the yard. Follow the tail on the ground. A short hop east, towards the stair, lands on the marked lid.' }],
+        reply: 'The toll men fight for the yard one landing up, west of the stair. Once it’s quiet, follow the tail. Hop east to the marked lid.' }],
     }),
     up: outside({
       at: 'crate', word: 'Copy the mark on the lid',
-      hint: 'On the third landing turn west. Follow the torn tail, then tap jump towards the stair to reach the high carton.',
+      hint: 'The toll men work the west yard on the third landing. When it’s quiet, follow the torn tail. Tap jump towards the stair to reach the high carton.',
       acts: [{ label: 'Press the paper down', next: 'finger', load: 'lid',
         reply: 'Two charcoal strokes like a child’s fingers walking. Follow Letter Walk east past the paper shop. A child is drawing by the rail.' }],
     }),

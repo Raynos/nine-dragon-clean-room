@@ -77,6 +77,15 @@ test('only clearing the jam starts deliveries, only a new order changes the fold
   }
 });
 
+test('the kite warns of the stair toll before accepting and again after coming back', () => {
+  const saves = new SaveShelf('red-door'), v = saves.visit();
+  expect(move(v, rubbing, 'snag').hint).toMatch(/toll men/i);
+  v.keep();
+  const returned = saves.visit();
+  const up = turn(streetLife(returned), rubbing, returned.city.clock.now);
+  expect(up).toMatchObject({ step: 'up', at: 'crate', hint: expect.stringMatching(/toll men.*quiet/i) });
+});
+
 test('the rubbing leaves the gallery’s original find for the walker', () => {
   const saves = new SaveShelf('red-door'), v = saves.visit(), held = [...v.won.finds];
   for (const step of ['snag', 'up', 'finger', 'wash']) move(v, rubbing, step);
