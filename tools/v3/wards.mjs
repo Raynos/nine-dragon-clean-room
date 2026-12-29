@@ -277,7 +277,9 @@ try {
     await go(-2.16,-121.61,.58);
     await walk(-6.35,-123.43);
     await use('Wind on',3);
-    await hint('Hold to wind',3);
+    const windWord = await until(async () => {
+      for (const word of ['Wind ·', 'Hold to wind']) if (await centre('.hint-box',word)) return word;
+    },3,'No winding hold');
     await nap(315);
     await shot('leaving');
     await steer(-1,0,(await sample()).yaw);
@@ -288,7 +290,7 @@ try {
     await shot('released');
     await use('Wind on');
     await nap(255);
-    await hold('Hold to wind',3160,'winding');
+    await hold(windWord,3160,'winding');
     await phase('meter');
     await shot('service');
     if (report.shots.service.coins!==a.coins) throw Error('Paid before fitting');
@@ -302,6 +304,7 @@ try {
       await go(73.44,-140,.55);
       await walk(74.97,-137.4);
       await look('meter',75.83,-137.58,-.14);
+      await look('counter',75.95,-136.62,-.31);
       await use('Trade the service',3);
       await shot('choice');
       const seats=route==='seats';
@@ -376,7 +379,7 @@ try {
     await look('under',-10,-125,.21);
   }
   if (route==='eye') {
-    const targets=[[-.6,1.5],[-2,3],[-3.2,4.6]];
+    const targets=[[-.6,1.5],[-2,3],[-2.93,4.6]];
     await use('Read a wall',3);
     await row('Follow the thumbprints');
     await phase('high');
@@ -392,12 +395,18 @@ try {
       await jump();
       // The highest step rises another 1.60 m. Spring again in mid-air.
       if(i===2) { await nap(135); await jump(); }
-      await nap(113);
+      await nap(i===2 ? 235 : 113);
       await go(u,v,.35); await pause();
       await until(async ()=>(await sample()).grounded,2,'Could not land');
+      if (i===2 && (await sample()).y>371.6) {
+        await shot('roof');
+        await walk(...ascent(34,-2.87,-7.4),.39);
+        await until(async ()=>(await sample()).grounded,2,'Could not drop from the roof');
+      }
       await shot('box-'+(i+1));
       if (Math.abs((await sample()).y-366.06-h)>.3) throw Error('Missed box '+(i+1));
     }
+    await look('through',...ascent(34,-3.2,-6.14),-.28);
     await use('Look through',3);
     await look('queue',3.56,-120.85,-.75);
     const check=await phase('done');
@@ -448,6 +457,11 @@ try {
     await walk(...ascent(-26,-.89,1.73));
     if (route==='wash') {
       await ring(-26,-2);
+      if ((await sample()).fight) {
+        await ring(-2,1);
+        await nap(1500);
+        await ring(1,-2);
+      }
       await walk(17.23,-148.4);
       await hold('Fold it',951);
       const tx=await phase('done');
