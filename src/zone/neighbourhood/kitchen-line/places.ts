@@ -8,7 +8,10 @@ import { HIGH } from '../../../districts/meal-rail/site';
 export const site = card.id;
 export const foot = (x: number, z: number, y = FOOT) => ({ x, y: y + .04, z });
 export const stops = {
-  pot: foot(-179, .88), strip: foot(-184.95, 6.75),
+  pot: foot(-179, .88), strip: foot(-184.74, 5.53),
+  // Look back along the wire at the corner, before the narrow row
+  // between the high house and the cook's canvas.
+  ticket: foot(-184.97, 3.69),
   gate: foot(-171.19, -12.1), yard: foot(-168.62, -22.15),
   leaf: foot(-182.51, -3.27), clock: foot(-194.77, -5.31),
   lids: foot(-168.22, -28.60), joint: foot(-171.85, -5.15),

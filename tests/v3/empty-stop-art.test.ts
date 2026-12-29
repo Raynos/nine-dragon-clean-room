@@ -65,8 +65,16 @@ test('the two pulleys take the paper around the west corner of the actual plinth
     expect(Math.max(Math.abs(p.x+179),Math.abs(p.z-6.9))).toBeGreaterThan(3.28);
     Object.assign(prev,p);
   }
-  expect(prev.x).toBeCloseTo(-183.62,3);
-  expect(prev.z).toBeCloseTo(6.75,3);
+  expect(prev.x).toBeCloseTo(-184.7,3);
+  expect(prev.z).toBeCloseTo(4.91,3);
+  // Both ends sit outside the real awning lips, facing the hole studs.
+  expect(paper(0).z).toBeLessThan(3.55+.25-2.3-.24);
+  expect(prev.x).toBeLessThan(-182.35+.25-2.3-.24);
+  expect(prev.turn).toBeCloseTo(Math.PI*1.25);
+  for (const x of [-.239,.239]) {
+    const a=prev.x+x*Math.cos(prev.turn), b=prev.z-x*Math.sin(prev.turn);
+    expect(Math.abs((a+184.62)*Math.cos(prev.turn)-(b-4.99)*Math.sin(prev.turn)-x)).toBeLessThan(.001);
+  }
 });
 
 for (const receipt of ['none','meal','felt'] as const) test('both cooks and the two sleeves, previous kitchen choice ' + receipt, () => {

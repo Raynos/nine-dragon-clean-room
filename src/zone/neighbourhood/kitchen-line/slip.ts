@@ -9,15 +9,17 @@ import { site } from './places';
 import { EMPTY } from './supper';
 import { cord, jade, red, slip, white } from './ware';
 
+// Run outside the 2.3 m canvas. The last pulley faces back into the
+// square so the stop board clears the striped skirt and the house wall.
 const route: V3[] = [
-  [-179,2.36,2.516], [-182.76,2.4,2.51], [-183.61,2.38,3.28], [-183.62,2.34,6.75],
+  [-179,2.53,1.12], [-182.76,2.57,1.12], [-184.7,2.49,3.28], [-184.7,2.46,4.91],
 ];
 const sag = .093;
 export function paper(t: number) {
   const n = Math.max(0,Math.min(1,t))*3;
   const i = Math.min(2, Math.floor(n)), v = n-i, a = route[i]!, b = route[i+1]!;
   const x = a[0]+v*(b[0]-a[0]), y = a[1]+v*(b[1]-a[1])-4*v*(1-v)*sag, z = a[2]+v*(b[2]-a[2]);
-  return { x, y: FOOT+y, z, turn: Math.PI+Math.min(1,Math.max(0,n-1))*Math.PI/2 };
+  return { x, y: FOOT+y, z, turn: Math.PI+Math.min(1,Math.max(0,n-1))*Math.PI/4 };
 }
 
 function punched(s: Shape) {
@@ -35,16 +37,16 @@ function punched(s: Shape) {
 }
 
 export function slipWay(street: Scenery) {
-  const at = { x: -179, y: FOOT, z: 2.516 };
+  const at = { x: -179, y: FOOT, z: 1.12 };
   street.add(site, at, s => {
     const local = ([x,y,z]: V3): V3 => [x-at.x,y,z-at.z];
     for (let i=1; i<route.length; i++) wire(s,local(route[i-1]!),local(route[i]!),sag,.009,cord);
     for (const p of route) {
       const [x,y,z] = local(p);
-      s.tube([[Math.max(-3.21,x),y+.137,Math.max(1.14,z)],[x,y+.084,z],[x,y,z]],.024, WOOD, 6);
+      s.tube([[Math.max(-3.21,x),y+.137,Math.max(2.59,z)],[x,y+.084,z],[x,y,z]],.024, WOOD, 6);
       s.tube([[x,y+.1,z],[x,y,z]],.037,BRASS,7,true);
     }
-    s.at([-183.498-at.x,2.079,6.75-at.z],-90,()=>{
+    s.at([-184.62-at.x,2.199,4.99-at.z],-135,()=>{
       s.box([-.501,-.238,-.047],[.501,.246,.011],WOOD,{top:BARE});
       s.box([-.463,-.205,.011],[.463,.236,.033],jade);
       for (const x of [-.239,0,.239]) {
@@ -64,6 +66,7 @@ export function slipWay(street: Scenery) {
     const p = paper(travel), wash = trainAt(street.o.game.hero)?.wash(p.x) ?? 0;
     g.position.set(p.x,p.y,p.z);
     g.rotation.y=p.turn;
-    g.rotation.z=.046*Math.sin(t*3)+wash*.42;
+    // Let the two holes settle over their studs once the paper docks.
+    g.rotation.z=(.046*Math.sin(t*3)+wash*.42)*Math.min(1,(1-travel)*8);
   } }).name='kitchen/punched slip';
 }

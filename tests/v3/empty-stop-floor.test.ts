@@ -27,7 +27,7 @@ describe.runIf(existsSync(film))('The Empty Stop in the packed street', () => {
 
   const corner = foot(-184.95, -.74), turn = foot(-171.5, -10.08, stops.air.y - .04);
   const paths = {
-    window: [stops.pot, foot(-179.08,-.75), corner, stops.strip],
+    window: [stops.pot, foot(-179.08,-.75), corner, stops.ticket, stops.strip],
     clock: [stops.clock,foot(-193,-2.37),foot(-185.3,-1.41),foot(-183.46,-1.17),stops.leaf],
     covered: [stops.strip,corner,foot(-171.8,-.78),stops.joint,stops.gate,foot(-169.17,-15.81),
       foot(-169.14,-19.36),foot(-167.52,-19.52),foot(-167.43,-22.36),stops.yard],
