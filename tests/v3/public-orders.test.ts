@@ -1,17 +1,24 @@
 // Drive the actual order books through the save shelf. Manual grips and timing are exercised in their district suites.
 import { expect, test } from 'vitest';
 import gate from '../../src/zone/neighbourhood/dragon-gate/orders';
+import engine from '../../src/zone/neighbourhood/engine-row/orders';
+import towers from '../../src/zone/neighbourhood/four-towers/orders';
 import market from '../../src/zone/neighbourhood/night-market/orders';
+import well from '../../src/zone/neighbourhood/the-well/orders';
 import type { Lane } from '../../src/zone/neighbourhood/lanes';
 import { settle, take, turn, type Work } from '../../src/zone/neighbourhood/work';
 import { delivery, stops } from '../../src/zone/public/shifts';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
 
-const books: Lane[] = [gate,market];
+const books: Lane[] = [gate,market,well,towers,engine];
 const orders = [
   ['dragon-gate/head','dragon',['eaves','hall']],
   ['night-market/sleeve','till',['credit','seconds']],
+  ['the-well/window','meter',['shared','loop']],
+  ['four-towers/minute','ward',['table','pad']],
+  ['engine-row/gaps','seam',['edge']],
+  ['engine-row/gaps','kite',['pair']],
 ] as const;
 
 function through(work: Work, choice: string, step = work.first, taken: string[] = []): number[] | null {
