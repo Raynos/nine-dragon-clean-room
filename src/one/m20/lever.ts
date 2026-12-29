@@ -12,9 +12,10 @@ import type { Vec } from '../../core/hook';
 import { clamp, lerp } from '../../core/rng';
 import type { HeroState } from '../../hero/state';
 import { once } from '../m2/talks';
+import { LATCH, pullAt, stroke } from '../roof/pull';
 import { ROOF, roofOf } from '../roof/roof';
 import { shot } from '../standing';
-import { AT, hand, stands } from './both-hands';
+import { AT, stands } from './both-hands';
 import { atTheIron, goesDown, SHE, type Chose } from './end';
 import { Tags, type Tag } from './tags';
 import { onPaper, topOf, UP } from './up';
@@ -43,17 +44,23 @@ export const pen = once((game: Game) => {
   return { at, /** where the pen is now, 0 to 1 */ draws(k: number): void { most = Math.max(most, k); line.visible = nib.visible = true; g.setDrawRange(0, Math.floor(most * REDS) * 6); const a = at(k); nib.position.set(a.x - 0.012, a.y, a.z); }, away(): void { most = 0; line.visible = nib.visible = false; } };
 });
 
-/** where his two hands are on it, and hers beside him */
-const both = (game: Game, k: number, shared: boolean, weight = 1): HeroState['contact'] => { const g = roofOf(game).grip(Math.min(1.99, k)); return { weight, ...(shared ? { left: hand(V(g.x, g.y, g.z - 0.27)), right: hand(V(g.x, g.y, g.z - 0.08)) } : { left: hand(V(g.x, g.y, g.z - 0.2)), right: hand(V(g.x, g.y, g.z + 0.2)) }), lean: 0.2 + 0.7 * Math.min(1, k) }; };
-/** the iron comes down nearly to the stones: whoever holds it steps back from it, and goes down with it */ export const down = (k: number): { x: number; dips: number } => { const u = Math.min(1, k); return { x: AT.x - 0.5 * u * u, dips: u * u }; };
-export const his = (game: Game, k: number, shared: boolean, weight = 1): HeroState => { const { x, dips } = down(k); return stands(V(x, 0, shared ? AT.z - 0.24 : AT.z), EAST, { armed: false, dips, contact: both(game, k, shared, weight) }); };
-export function hersOn(game: Game, k: number, chosen: Chose): void { if (chosen !== 'hand') return; const her = atTheIron(game, chosen), g = roofOf(game).grip(Math.min(1.99, k)), { x, dips } = down(k); her.put(V(x, 0, AT.z + 0.42), EAST); her.st.dips = dips; her.hand = { at: V(g.x, g.y, g.z + 0.22), side: 'left' }; }
+export const his = (game: Game, k: number, shared: boolean, weight = 1): HeroState => {
+  const { at, dips, contact } = pullAt(roofOf(game), k, shared ? 'shared' : 'alone', weight);
+  return stands(at, EAST, { armed: false, dips, contact });
+};
+export function hersOn(game: Game, k: number, chosen: Chose): void {
+  if (chosen !== 'hand') return;
+  const her = atTheIron(game, chosen), { at, dips, contact } = pullAt(roofOf(game), k, 'zhen');
+  her.put(at, EAST);
+  her.st.dips = dips;
+  her.holds = contact;
+}
 
 export const leverOf = (chosen: () => Chose): Beat => ({ game }) => {
   const which = chosen(), shared = which === 'hand', roof = roofOf(game), top = topOf(game.id), pull = new Pull(), was = game.armed, line = pen(game), heard = new Set<string>(); let t = 0, out = false, low = 0; game.light.reset(); game.armed = false; game.put({ at: { ...AT, y: 0.02 }, facing: EAST }); roof.lever(0); line.away(); top.dawn = 0; atTheIron(game, which);
-  const grip = (e: number) => (): Vec => { const g = roof.grip(Math.min(1.99, pull.k)); return V(g.x - 0.05, g.y + 0.12, g.z + e); };
+  const grip = (e: number) => (): Vec => { const g = roof.grip(stroke(pull.k)); return V(g.x - 0.05, g.y + 0.12, g.z + e); };
   const sides: Tag[] = shared ? [{ id: 'his', text: 'Pull', act: 'interact', at: grip(-0.75) }] : [{ id: 'left', text: 'Left hand', act: 'interact', at: grip(-0.75) }, { id: 'right', text: 'Right hand', act: 'attack', at: grip(0.75) }], tags = new Tags(game, sides);
-  const first = (n: string, does: () => void): void => { if (!heard.has(n)) { heard.add(n); does(); } }, iron = V(L.x, L.y, L.z), CATCH = 0.42;
+  const first = (n: string, does: () => void): void => { if (!heard.has(n)) { heard.add(n); does(); } }, iron = V(L.x, L.y, L.z);
   const playing: Playing & { readonly pull: Pull; readonly tags: Tags } = {
     pull, tags, hands: 'none', skip() { if (pull.caught) out = true; },
     lens(): Lens {
@@ -64,7 +71,7 @@ export const leverOf = (chosen: () => Chose): Beat => ({ game }) => {
     },
     body: () => his(game, pull.k, shared), draw() { tags.draw(pull.progress); },
     tick(dt) {
-      t += dt; const before = pull.s; pull.tick(dt, !pull.caught && tags.pulling()); const { k, s } = pull; roof.lever(k <= 1 ? k : 1 + (k - 1) * CATCH); hersOn(game, k, which);
+      t += dt; const before = pull.s; pull.tick(dt, !pull.caught && tags.pulling()); const { k, s } = pull; roof.lever(stroke(k)); hersOn(game, k, which);
       if (pull.cut) { if (!heard.has('cut')) { heard.add('cut'); game.sound('lights-out', V(0, 14, -60)); } } else heard.delete('cut');
       if (before < 0 && s >= 0) game.sound('grapple_hit', iron); if (before >= 0 && s < 0) { game.sound('hit_metal', iron); game.sound('hum-back'); }
       if (s >= 0) line.draws(clamp((s / PULL.catches) * 0.16, 0, 0.16)); else if (pull.lost) line.draws(Math.max(0, 0.01));
@@ -73,7 +80,7 @@ export const leverOf = (chosen: () => Chose): Beat => ({ game }) => {
       PULL.stops.forEach((at, i) => { if (s > at) first(`engine ${i}`, () => { game.sound('hit_metal', V(-20 + 20 * i, 30, 60)); }); });
       return out || pull.over ? 'done' : 'on';
     },
-    stop() { tags.stop(); game.armed = was; roof.lever(1 + CATCH); top.dawn = 0.02; },
+    stop() { tags.stop(); game.armed = was; roof.lever(LATCH); top.dawn = 0.02; },
   };
   return playing;
 };

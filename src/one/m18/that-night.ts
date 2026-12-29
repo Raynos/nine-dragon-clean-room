@@ -18,6 +18,7 @@ import type { HeroState } from '../../hero/state';
 import { M } from '../../metrics';
 import { once } from '../m2/talks';
 import { PUBLIC } from '../m4/folk';
+import { pullAt } from '../roof/pull';
 import { ROOF, roofOf } from '../roof/roof';
 import { shot, Standing } from '../standing';
 import { bodyOf, Hers, swordLike } from './her';
@@ -25,7 +26,7 @@ import { bodyOf, Hers, swordLike } from './her';
 /** when each picture ends (s) */
 export const C4 = { ends: [4, 10, 16, 20, 23, 26, 30], /** in the fifth: the knock, and the cut two seconds later; in the second: the three blows, and the sword goes */ knock: 0.55, cut: 2.55, blows: [0.5, 1.9, 3.3], gone: 3.75, /** in the third: it is laid down, the comb, the clock, his back */ lays: 0.7, comb: 2.2, clock: 3.9, back: 4.9, slot: 5.2 } as const;
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z }), HER = V(3.4, 0, 1.15), HIM = V(5.3, 0, 1.15), TO_HER = -Math.PI / 2, TO_HIM = Math.PI / 2, { lever: L, stair: S, house: H } = ROOF;
-const REN = ((): GangRole => { const r = PUBLIC[1]!; return { ...r, seed: 1881, params: { sex: 0, age: 61, height: 1.76, build: -0.05, muscle: 0.5, skin: 0.42 }, outfit: { ...r.outfit, coat: { ...r.outfit.coat, col: [0.13, 0.15, 0.2], trim: [0.3, 0.27, 0.2] }, trousers: [0.09, 0.1, 0.13], sword: true } } as GangRole; })();
+export const REN = ((): GangRole => { const r = PUBLIC[1]!; return { ...r, seed: 1881, params: { sex: 0, age: 61, height: 1.76, build: -0.05, muscle: 0.5, skin: 0.42 }, outfit: { ...r.outfit, coat: { ...r.outfit.coat, col: [0.13, 0.15, 0.2], trim: [0.3, 0.27, 0.2] }, trousers: [0.09, 0.1, 0.13], sword: true } } as GangRole; })();
 /** who is in it: made with the place, so that nothing comes new in a film */
 export const cast = once((game: Game) => {
   const ren = new Standing(game.scene, REN, { x: HIM.x, z: HIM.z, facing: TO_HER }); game.extras.add(ren); ren.st.armed = true; const own = bodyOf(game)?.sword, blade = (name: string): THREE.Group => { const g = new THREE.Group(); if (own) { g.add(swordLike(own)); } g.name = name; g.visible = false; g.traverse((o) => { o.frustumCulled = false; }); game.scene.add(g); return g; };
@@ -50,8 +51,14 @@ export const thatNight: Beat = ({ game }) => {
       ren.put(x, HIM.z, k > C4.back ? TO_HIM : TO_HER); ren.st.contact = k > C4.comb && k < C4.comb + 1.2 ? { weight: 1, right: hand(HER.x + 0.02, 1.1, HER.z + 0.08), lean: 0.5 } : undefined; ren.looks = k > C4.clock ? () => V(H.x0, H.door.high - 1, H.door.z) : () => HER;
     }
     if (n >= 4) { // his whole weight on it
-      const pull = n === 4 ? clamp((k - 1.6) / 2.4, 0, 1) * 0.55 : n === 5 ? lerp(0.55, 1, clamp(k / C4.knock, 0, 1)) : 0, back = n === 6 ? Math.max(0, 1 - k / 0.7) : 0, l = n === 6 ? back : n === 7 ? 0 : pull; roof.lever(l); const g = roof.grip(l); ren.looks = null; ren.st.armed = false; his.visible = true; his.position.set(HIM.x - 0.3, 0.03, HIM.z - 0.55); his.rotation.set(Math.PI / 2, 0, Math.PI / 2);
-      ren.put(L.x - 1.02, L.z, TO_HIM); ren.st.contact = n < 6 ? { weight: 1, left: hand(g.x, g.y, g.z - 0.2), right: hand(g.x, g.y, g.z + 0.2), lean: 0.25 + 0.4 * l } : undefined; ren.st.mode = n >= 6 || (n === 5 && k > C4.cut + 0.18) ? 'down' : 'move'; if (n === 4 && k > 0) { roof.upper.power.value = 0; sound('blackout_down', 'midnight', V(0, 20, 0)); }
+      const pull = n === 4 ? clamp((k - 1.6) / 2.4, 0, 1) * 0.55 : n === 5 ? lerp(0.55, 1, clamp(k / C4.knock, 0, 1)) : 0, back = n === 6 ? Math.max(0, 1 - k / 0.7) : 0, l = n === 6 ? back : n === 7 ? 0 : pull; roof.lever(l); ren.looks = null; ren.st.armed = false; his.visible = true; his.position.set(HIM.x - 0.3, 0.03, HIM.z - 0.55); his.rotation.set(Math.PI / 2, 0, Math.PI / 2);
+      const { at, dips, contact } = pullAt(roof, n >= 6 ? 1 : l, 'alone');
+      const hit = n >= 6 || (n === 5 && k > C4.cut + 0.18);
+      ren.put(at.x, at.z, TO_HIM);
+      ren.st.contact = hit ? undefined : contact;
+      ren.st.dips = hit ? 0 : dips;
+      ren.st.mode = hit ? 'down' : 'move';
+      if (n === 4 && k > 0) { roof.upper.power.value = 0; sound('blackout_down', 'midnight', V(0, 20, 0)); }
       if (n === 5 && k > C4.knock) sound('steel_snap', 'the knock', V(L.x, L.y, L.z)); left.visible = n === 6; left.position.set(L.x - 1.35, 0.03, L.z + 0.62); left.rotation.set(Math.PI / 2, 0, 0.5 + 0.8 * clamp(k / 0.5, 0, 1)); if (n === 6) sound('hit_metal', 'falls', V(L.x - 1.3, 0, L.z));
       const on = n === 5 ? clamp((k - C4.cut + 0.55) / 0.5, 0, 1) : n > 5 ? 1 : 0; her.put({ ...HER, x: lerp(HER.x + 0.7, L.x - 2.35, on) }, TO_HIM); hold.mode = 'move'; her.bare = n >= 6; if (n === 5) { const u = clamp((k - C4.cut + 0.5) / 1.4, 0, 1); her.clipAt(u > 0 ? 'zhen back' : null, u); if (k > C4.cut) sound('jian_hit', 'the cut', HIM); } else her.clipAt(null);
       if (n === 7) { her.hand = { at: V(her.pos.x + 0.36, 1.18, her.pos.z - 0.1), side: 'left' }; her.looks = () => V(her.pos.x + 0.4, -0.4, her.pos.z - 0.1); roof.says('12:01'); if (k > 0.9) { roof.upper.power.value = 1; sound('blackout_up', 'back', V(0, 20, 0)); } } else her.looks = null;
@@ -68,7 +75,7 @@ export const thatNight: Beat = ({ game }) => {
     // Tao: at the slot in the wall below them, then running, then at the stairhead, out of breath, his hat still whole
     body(): HeroState | null { const { n, k } = pictureAt(t), up = n === 7, there = n === 2 || (n === 3 && k < C4.slot); return { pos: up ? { x: S.x1 + 1 + 0.02 * Math.sin(k * 6), y: -M.bodySkin, z: S.z0 - 1.5 } : { x: S.slot.x - 0.62, y: there ? S.slot.y - 1.58 : -9, z: S.slot.z }, facing: Math.PI / 2, vel: V(0, 0, 0), grounded: true, mode: 'move', armed: false, lookAt: up ? { ...HIM, y: 0.4 } : { ...HER, y: 1.2 }, action: null, clip: null, blow: null } as HeroState; },
     tick(dt) { was = t; t += dt; step(); void was; return out || t >= C4.ends.at(-1)! ? 'done' : 'on'; },
-    stop() { her.clipAt(null); her.stop(); ren.hide(true); ren.st.clip = null; for (const g of [right, left, his, c.comb]) g.visible = false; roof.upper.power.value = 1; game.hat?.(false); },
+    stop() { her.clipAt(null); her.stop(); ren.hide(true); ren.st.clip = null; ren.st.contact = undefined; ren.st.dips = 0; for (const g of [right, left, his, c.comb]) g.visible = false; roof.upper.power.value = 1; game.hat?.(false); },
   };
   game.hat?.(true); step(); return playing;
 };

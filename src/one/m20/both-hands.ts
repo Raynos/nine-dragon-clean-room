@@ -19,6 +19,7 @@ import { M } from '../../metrics';
 import { bodyOf, Hers, swordLike } from '../m18/her';
 import { once } from '../m2/talks';
 import type { Goes } from '../plain';
+import { pullAt } from '../roof/pull';
 import { ROOF, roofOf } from '../roof/roof';
 import { shot } from '../standing';
 import { BEFORE } from './lamps';
@@ -47,7 +48,10 @@ export const paperBeat: Beat = ({ game, fresh, tries }) => {
   const playing: Goes & Playing & { readonly on: string } = {
     get on() { return on; }, get hands() { return on === 'reads' || on === 'tries' ? 'none' as const : 'walk' as const; }, get to() { return on === 'comes' ? inside : on === 'back' ? lever : null; }, skip() { out = true; },
     lens(): Lens | null { const { x, y, z } = UP.paper, a = game.camera.aspect; if (on === 'reads') return t < PAPER.alone ? shot(V(x - 1.55, y + 0.02, z), V(x, y, z), 34, a) : shot(V(x - 1.05 + 0.1 * clamp((t - PAPER.line) / 5, 0, 1), y - 0.08, z - 0.12), V(x, y - 0.14, z - 0.06), 40, a); if (on === 'tries') return shot(V(L.x - 1.1, 1.75, L.z + 2.1), V(L.x - 0.4, 1.35, L.z), 44, a); return null; },
-    body(): HeroState | null { if (on === 'reads') return stands(READS, EAST, { armed: false, lookAt: { ...UP.paper } }); if (on !== 'tries') return null; const k = Math.sin(Math.PI * clamp(t / PAPER.tries, 0, 1)), g = roof.grip(0.035 * k); return stands(AT, EAST, { lookAt: t > PAPER.tries ? V(AT.x + 0.1, 0.7, AT.z + 0.4) : g, contact: { weight: clamp(t / 0.35, 0, 1) * clamp((PAPER.tries + 0.5 - t) / 0.4, 0, 1), left: hand(g), lean: 0.12 } }); },
+    body(): HeroState | null { if (on === 'reads') return stands(READS, EAST, { armed: false, lookAt: { ...UP.paper } }); if (on !== 'tries') return null; const k = Math.sin(Math.PI * clamp(t / PAPER.tries, 0, 1)), g = roof.grip(0.035 * k);
+      const w = clamp(t / .35, 0, 1) * clamp((PAPER.tries + .5 - t) / .4, 0, 1);
+      const { at, contact } = pullAt(roof, .035 * k, 'try', w);
+      return stands({ ...at, x: AT.x + (at.x - AT.x) * w }, EAST, { lookAt: t > PAPER.tries ? V(AT.x + .1, .7, AT.z + .4) : g, contact }); },
     tick(dt) {
       if (out) return 'done'; t += dt;
       if (on === 'comes') { if (hero.pos.x > H.x0 + 0.5 && flat(hero.pos, inside) < 1.1) { on = 'reads'; t = 0; game.sound('lever', inside); game.put({ at: { ...READS, y: 0.02 }, facing: EAST }); } }
@@ -82,7 +86,9 @@ export const c10: Beat = ({ game }) => {
   const playing: Playing & { readonly picture: number } = {
     film: true, hands: 'none', get picture() { return pictureAt(t).n; }, skip() { out = true; }, lens,
     // his hand comes off the iron, he turns, and his sword is up while she walks past the end of it
-    body(): HeroState { const { n, k } = pictureAt(t); if (n === 1 || (n === 2 && k < 1.9)) { const g = roof.grip(0); return stands(AT, EAST, { contact: { weight: n === 1 ? 1 : clamp((1.9 - k) / 0.4, 0, 1), left: hand(g), lean: 0.12 } }); } if (n >= 5) return stands(BEGINS.he, -EAST, { lookAt: { ...BEGINS.she, y: 1.5 } }); const turned = n > 2 ? 1 : clamp((k - 1.9) / 0.8, 0, 1); return stands(AT, EAST + Math.PI * turned, { lookAt: { ...her.pos, y: 1.5 } }); },
+    body(): HeroState { const { n, k } = pictureAt(t); if (n === 1 || (n === 2 && k < 1.9)) { const w = n === 1 ? 1 : clamp((1.9 - k) / .4, 0, 1);
+      const { at, contact } = pullAt(roof, 0, 'try', w);
+      return stands({ ...at, x: AT.x + (at.x - AT.x) * w }, EAST, { contact }); } if (n >= 5) return stands(BEGINS.he, -EAST, { lookAt: { ...BEGINS.she, y: 1.5 } }); const turned = n > 2 ? 1 : clamp((k - 1.9) / 0.8, 0, 1); return stands(AT, EAST + Math.PI * turned, { lookAt: { ...her.pos, y: 1.5 } }); },
     tick(dt) { t += dt; step(); return out || t >= C10.ends.at(-1)! ? 'done' : 'on'; },
     stop() { for (const s of said) s(); her.clipAt(null); her.stop(); b.leans.visible = false; game.put({ at: { ...BEGINS.he, y: 0.02 }, facing: -EAST }); },
   };

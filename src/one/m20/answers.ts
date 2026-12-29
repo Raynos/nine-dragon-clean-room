@@ -24,6 +24,7 @@ import { ROOF, roofOf } from '../roof/roof';
 import { shot, Standing } from '../standing';
 import { AT, hand, stands } from './both-hands';
 import { leaves, LIES, SHE, zhen, type Chose } from './end';
+import { LATCH as DOWN } from '../roof/pull';
 import { his, pen, PULL } from './lever';
 import { STAIR } from './stairs';
 import { nine } from './students';
@@ -61,7 +62,7 @@ const plain = (color: number, roughness = 0.8, metalness = 0): THREE.MeshStandar
 const glows = (r: number, g: number, b: number): { mat: THREE.MeshBasicNodeMaterial; set(k: number): void } => { const mat = new THREE.MeshBasicNodeMaterial({ color: 0, fog: false }); return { mat, set(k) { mat.color.setRGB(r * k, g * k, b * k); } }; };
 
 /** the lever as it lies in its catch: how far over (rad), the place on its iron where the sash goes round, and whoever ties it stands on the lever's south side */
-const DOWN = 1.42, LEANS = ROOF.lever.down + (ROOF.lever.catch - ROOF.lever.down) * (DOWN - 1), KNOT = V(ROOF.lever.x - Math.sin(LEANS) * 0.62, ROOF.lever.y + Math.cos(LEANS) * 0.62, ROOF.lever.z), TIES = V(KNOT.x - 0.04, 0, KNOT.z + 0.52);
+const LEANS = ROOF.lever.down + (ROOF.lever.catch - ROOF.lever.down) * (DOWN - 1), KNOT = V(ROOF.lever.x - Math.sin(LEANS) * 0.62, ROOF.lever.y + Math.cos(LEANS) * 0.62, ROOF.lever.z), TIES = V(KNOT.x - 0.04, 0, KNOT.z + 0.52);
 /** two hands at the knot, one over the other and back */ const knots = (w: number): Pick<NonNullable<HeroState['contact']>, 'left' | 'right' | 'lean'> => ({ left: hand(V(KNOT.x - 0.08, KNOT.y + 0.05 + w, KNOT.z + 0.09)), right: hand(V(KNOT.x + 0.08, KNOT.y + 0.05 - w, KNOT.z + 0.09)), lean: 0.6 });
 /** All that moves in them. Made once, with the roof, so that nothing comes new in a film */
 export const film = once((game: Game) => {

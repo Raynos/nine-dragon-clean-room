@@ -14,6 +14,8 @@ import { Set4 } from '../../look/hall/build';
 import { HOMES, PLAIN, type Piece } from '../../look/towers/clothe';
 import { max, mix, step, vec3 } from '../../look/tsl';
 import { Lit } from './lit';
+import { LATCH } from './pull';
+import { switchHouse } from './switch';
 import { vent } from './vent';
 import { block, crown, dice, HERE, hueOf, sign, STOREY, town } from './town';
 
@@ -21,7 +23,7 @@ const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
 export const ROOF = {
   /** half its length and its width; the low wall; how high it stands over the valley's floor */ hx: 12, hz: 9, wall: { high: 0.85, thick: 0.35 }, over: 230,
   /** the switch house: its open front, half its width, its back, how high; the door in the front */ house: { x0: 8.4, x1: 11.4, hz: 2.6, high: 3, door: { hz: 0.75, high: 2.2, z: -1.1 } },
-  /** the lever on its front, beside the door: the axle, how long it is, and its two ends (rad from upright, towards -x); the catch it falls into, a hand's width further */ lever: { x: 8.2, y: 0.95, z: 1.15, long: 1.35, up: 0.35, down: 2.35, catch: 2.55 },
+  /** the lever on its front, beside the door: the axle, how long it is, and its two ends (rad from upright, towards -x); the catch it falls into, a hand's width further */ lever: { x: 8.2, y: 0.95, z: 1.15, long: 1.35, pin: 0.14, up: 0.35, down: 2.35, catch: 2.55 },
   /** the mast */ mast: { x: -1.5, z: -5.6, high: 7.5 }, /** the stairhead, and the slot in the wall of its stair */ stair: { x0: -11.6, x1: -8.6, z0: 3.4, z1: 6.2, high: 2.6, slot: { x: -8.55, y: 0.42, z: 4.4 } },
   /** ten engines on the rim of the valley */ engines: { many: 10, r: 330, y: 26, size: 26 },
 } as const;
@@ -41,7 +43,7 @@ export const roofOf = (game: Pick<Game, 'id'>): Roof => { const r = made.get(gam
 
 const FLOOR: Paint = { scan: 'concrete-plain', tint: [0.42, 0.42, 0.41], wet: 0.3, grime: 0.35 }, WALL: Paint = { scan: 'concrete-plain', tint: [0.55, 0.53, 0.49], wet: 0.2, grime: 0.3 }, IRON: Paint = { scan: 'plain', tint: [0.14, 0.14, 0.14], metal: 0.7, wet: 0.45, grime: 0.4 }, BRONZE: Paint = { scan: 'plain', tint: [0.27, 0.19, 0.11], metal: 0.85, wet: 0.45, grime: 0.3 }, RED: Paint = { scan: 'plain', tint: [0.2, 0.024, 0.016], wet: 0.45, grime: 0.5 };
 const angle = (k: number): number => { const { up, down, catch: end } = ROOF.lever; return k <= 1 ? up + (down - up) * k : down + (end - down) * Math.min(1, k - 1); };
-const grip = (k: number): Vec => { const { x, y, z, long } = ROOF.lever, a = angle(k); return V(x - Math.sin(a) * long * 0.92, y + Math.cos(a) * long * 0.92, z); };
+const grip = (k: number): Vec => { const { x, y, z, long, pin } = ROOF.lever, a = angle(k); return V(x - Math.sin(a) * (long - pin) * 0.92, y + Math.cos(a) * (long - pin) * 0.92, z); };
 
 /** The valley round about, and the slopes behind it: its houses, and what else hangs and lies there. Above the middle line is the upper city, below it the lower */
 const MIDDLE = -96;
@@ -81,7 +83,8 @@ export function deck(s: Set4, look: RoofLook = {}, skirt = true): void {
   const { x0, x1, door } = house, d0 = door.z - door.hz, d1 = door.z + door.hz, T = 0.18; s.box(x0, x0 + T, 0, house.high, -house.hz, d0, WALL); s.box(x0, x0 + T, 0, house.high, d1, house.hz, WALL); s.box(x0, x0 + T, door.high, house.high, d0, d1, WALL); s.box(x1 - T, x1, 0, house.high, -house.hz, house.hz, WALL); for (const e of [-1, 1]) s.box(x0 + T, x1 - T, 0, house.high, e < 0 ? -house.hz : house.hz - T, e < 0 ? -house.hz + T : house.hz, WALL); s.box(x0 - 0.25, x1 + 0.15, house.high, house.high + 0.16, -house.hz - 0.2, house.hz + 0.2, BRONZE, { bevel: 0.03 });
   shape.at([x0 - 0.02, 0, d0], -76, () => shape.box([-2 * door.hz, 0.02, -0.03], [0, door.high - 0.02, 0.03], RED, { bevel: 0.01 })); if (lamps > 0) { s.lamp([x0 + 1.1, 2.5, door.z], [1, 0.72, 0.42], 26 * lamps, 9); s.lamp([x0 - 0.35, 2.62, lever.z + 0.5], [1, 0.74, 0.46], 20 * lamps, 9); }
   // the lever's stand, the plate it knocks against, and the catch under it
-  s.box(lever.x - 0.16, x0, 0, lever.y - 0.12, lever.z - 0.22, lever.z + 0.22, IRON, { bevel: 0.03 }); const low = V(lever.x - Math.sin(lever.catch) * lever.long, lever.y + Math.cos(lever.catch) * lever.long, lever.z); shape.box([low.x - 0.1, 0, low.z - 0.2], [low.x + 0.14, Math.max(0.05, low.y - 0.06), low.z + 0.2], IRON, { bevel: 0.02 });
+  s.box(lever.x - 0.16, x0, 0, lever.y - 0.12, lever.z - 0.22, lever.z + 0.22, IRON, { bevel: 0.03 });
+  switchHouse(shape, ROOF, angle(LATCH), lamps > 0);
   // the mast, and the stairhead with the slot in its wall
   shape.tube([[mast.x, 0, mast.z], [mast.x, mast.high, mast.z]], 0.07, IRON, 10); shape.box([mast.x - 0.35, 0, mast.z - 0.35], [mast.x + 0.35, 0.3, mast.z + 0.35], WALL, { bevel: 0.03 }); for (const a of [0.4, 2.5, 4.6]) shape.tube([[mast.x, 5.4, mast.z], [mast.x + Math.sin(a) * 2.6, 0.02, mast.z + Math.cos(a) * 2.6]], 0.012, IRON, 4); s.solids.push({ x: mast.x, y: 1.5, z: mast.z, hx: 0.3, hy: 1.5, hz: 0.3, tone: 'wall' });
   const { x0: a0, x1: a1, z0: b0, z1: b1, high, slot } = stair; s.box(a0, a1, high, high + 0.14, b0 - 0.1, b1 + 0.1, BRONZE, { bevel: 0.03 }); s.box(a0, a0 + T, 0, high, b0, b1, WALL); s.box(a0 + T, a1, 0, high, b1 - T, b1, WALL); s.box(a1 - T, a1, 0, slot.y - 0.1, b0 + 1, b1 - T, WALL); s.box(a1 - T, a1, slot.y + 0.1, high, b0 + 1, b1 - T, WALL); for (const [p, r] of [[b0 + 1, slot.z - 0.35], [slot.z + 0.35, b1 - T]] as const) if (r > p) s.box(a1 - T, a1, slot.y - 0.1, slot.y + 0.1, p, r, WALL); if (lamps > 0) s.lamp([a1 + 0.12, 2.35, b0 + 0.4], [1, 0.74, 0.46], 15 * lamps, 8);
@@ -89,7 +92,7 @@ export function deck(s: Set4, look: RoofLook = {}, skirt = true): void {
 /** what moves on it: the lever and the clock over the door. From now on `roofOf` a game of that name is this one */
 export function moves(look: RoofLook = {}, id = 'roof'): { own: Roof; arm: THREE.Group; face: ReturnType<typeof clockFace> | null } {
   const { lever } = ROOF, seen = typeof document !== 'undefined', upper = new Lit(), lower = new Lit(), candles = new Lit(); upper.power.value = look.upper?.[1] ?? 1; lower.power.value = look.lower?.[1] ?? 1; const arm = new THREE.Group(), iron = new THREE.MeshStandardNodeMaterial({ color: 0x3a3a3c, roughness: 0.45, metalness: 0.8 }), red = new THREE.MeshStandardNodeMaterial({ color: 0x8a1a10, roughness: 0.5 });
-  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.045, lever.long, 12).translate(0, lever.long / 2, 0), iron), knob = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.62, 12).rotateX(Math.PI / 2).translate(0, lever.long * 0.92, 0), red); for (const m of [bar, knob]) { m.castShadow = true; arm.add(m); } arm.position.set(lever.x, lever.y, lever.z); arm.name = 'the lever'; const face = seen ? clockFace(look.says ?? '11:59') : null;
+  const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.045, lever.long, 12).translate(0, lever.long / 2 - lever.pin, 0), iron), knob = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.62, 12).rotateX(Math.PI / 2).translate(0, (lever.long - lever.pin) * 0.92, 0), red); for (const m of [bar, knob]) { m.castShadow = true; arm.add(m); } arm.position.set(lever.x, lever.y, lever.z); arm.name = 'the lever'; const face = seen ? clockFace(look.says ?? '11:59') : null;
   const own: Roof = { upper, lower, candles, turns: 0.5, grip, lever(k) { arm.rotation.z = angle(k); }, says(t) { face?.says(t); } }; own.lever(0); made.set(id, own); return { own, arm, face };
 }
 export const roof = (look: RoofLook = {}, id = 'roof'): BuildPlace => () => {
