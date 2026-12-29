@@ -64,7 +64,7 @@ export function directions(v: Visit, floors: Floors, hero: Vec, yaw: number, d: 
   if (!turn || !path) return { text: 'I can’t see a clear turn. Ask me again on the landing.' };
   const via = gate ? districtName(gate.to) + ' gate' : aim.name;
   const rise = aim.at.y - hero.y;
-  const floor = Math.abs(rise) < 1.5 ? 'this level' : Math.round(Math.abs(rise)) + (rise > 0 ? ' m up' : ' m down');
+  const floor = Math.abs(rise) < 1.5 ? 'this level' : Math.round(Math.abs(rise)) + (rise > 0 ? '\u00a0m up' : '\u00a0m down');
   const text = 'Level ' + level + '. First turn ' + bearing(hero,turn,yaw) + ' towards ' + (gate ? 'the ' + via : landmark(via)) + ' · ' + floor + '.';
   return { text, turn: { id: d.id, ask, key, corner: turn, aim, via, level } };
 }

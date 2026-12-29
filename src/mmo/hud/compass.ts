@@ -43,7 +43,8 @@ export function routeLabel(mmo: Mmo, from: Vec, goal: Vec | null | undefined, al
   if (!goal || (aloft && road)) return { metres: '', via: '' };
   const level = goal.y - from.y, floor = level > 2.6 ? ' · ↑ Above' : level < -2.6 ? ' · ↓ Below' : '';
   const walk = road && road.long > FAR && !straight(road) ? ' on foot' : '';
-  const via = road?.says ?? (road?.name ? `Via ${road.name}` : '');
+  // A phone may wrap the note just before its last unit. Use the same spacing as the fight cue.
+  const via = road?.says?.replace(/(\d) m\b/g,'$1\u00a0m') ?? (road?.name ? `Via ${road.name}` : '');
   return { metres: `${mmo.metres(goal, from)} m${walk}${floor}`, via };
 }
 
@@ -104,7 +105,7 @@ export class Compass {
     if (is === this.tasksAre) return;
     this.tasksAre = is;
     this.tasks.replaceChildren(h('section', t.kind,
-      h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', metres)),
+      h('div', 'mmo-main', h('strong', 'mmo-quest', t.name), h('span', 'mmo-far', metres.replace(' m','\u00a0m'))),
       ...t.lines.map(l => h('p', l.above ? 'above' : '', h('span', '', l.above ? `⚠ ${l.text}` : l.text),
         ...(l.of !== undefined ? [h('b', '', `${l.have ?? 0}/${l.of}`)] : []))),
       ...(via ? [h('p', 'mmo-by', via)] : []),

@@ -55,3 +55,11 @@ it('uses the measured road and tells above from below independently of colour', 
   expect(routeLabel(m, goal, here, false).metres).toBe('18 m · ↑ Above');
   expect(routeLabel(m, here, null, false)).toEqual({ metres: '', via: '' });
 });
+
+it('keeps the last travel distance together when the note wraps on a phone', () => {
+  const m = new Mmo(), goal = { x: 3, y: 232, z: 1 };
+  m.roads = [{ goal, at:gate, long:840, says:'Quicker: travel stop, 20 m' }];
+  expect(routeLabel(m,here,goal,false).via).toBe('Quicker: travel stop, 20\u00a0m');
+  m.roads = [{ goal, at:gate, long:840, says:'Meet 2 makers at the gate' }];
+  expect(routeLabel(m,here,goal,false).via).toBe('Meet 2 makers at the gate');
+});
