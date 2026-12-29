@@ -18,6 +18,8 @@ export interface Turn {
   /** After acceptance a single physical action can happen in the street. */
   direct?: true;
   hold?: number;
+  /** A local game (turning a pole, balancing a load) supplies the interaction and calls take. */
+  manual?: true;
 }
 export interface Work {
   id: string;
