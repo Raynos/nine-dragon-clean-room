@@ -379,7 +379,7 @@ try {
     await look('under',-10,-125,.21);
   }
   if (route==='eye') {
-    const targets=[[-.6,1.5],[-2,3],[-2.93,4.6]];
+    const targets=[[-.6,1.5],[-2,3],[-2.82,4.6]];
     await use('Read a wall',3);
     await row('Follow the thumbprints');
     await phase('high');
@@ -395,12 +395,14 @@ try {
       await jump();
       // The highest step rises another 1.60 m. Spring again in mid-air.
       if(i===2) { await nap(135); await jump(); }
-      await nap(i===2 ? 235 : 113);
+      await nap(i===2 ? 290 : 113);
       await go(u,v,.35); await pause();
       await until(async ()=>(await sample()).grounded,2,'Could not land');
       if (i===2 && (await sample()).y>371.6) {
         await shot('roof');
-        await walk(...ascent(34,-2.87,-7.4),.39);
+        const [x,z] = ascent(34,-2.35,-7.48);
+        await step(x,z,p=> p.y<372.26 || Math.hypot(x-p.x,z-p.z)<.31,2400);
+        await pause();
         await until(async ()=>(await sample()).grounded,2,'Could not drop from the roof');
       }
       await shot('box-'+(i+1));
@@ -426,22 +428,40 @@ try {
       await row('Trace the second');
       await phase('bell');
     } else {
+      // A counter can open a second menu as the first gives the pointer
+      // back. Use the focused keyboard row on desktop in both menus.
+      const choose = async word => {
+        if (touch) return row(word);
+        await until(() => centre('button.menu-row', word), 3, 'Missing plate ' + word);
+        const tap = async k => {
+          await key('keyDown',k); await nap(85); await key('keyUp',k); await nap(135);
+        };
+        for (let n=0; n<4; n++) {
+          if (await centre('button.menu-row.on', word)) {
+            await tap('E');
+            await nap(345);
+            return;
+          }
+          await tap('S');
+        }
+        throw Error('Could not focus ' + word);
+      };
       const counter = async word => {
         for(let n=0; n<2; n++) {
           await use(word,3);
           await nap(460);
-          if(await centre('button.menu-row',word)) return row(word);
+          if(await centre('button.menu-row',word)) return choose(word);
           if(await centre('button.menu-row')) break;
         }
         throw Error('No visible counter for ' + word);
       };
       await counter('Match the folded');
       await shot('plates');
-      await row('Two short, one');
+      await choose('Two short, one');
       await phase('match');
       await nap(810);
       await counter('Match the folded');
-      await row('One long, two');
+      await choose('One long, two');
       await phase('press');
       await nap(580);
       await counter('Press a new tag');
@@ -469,12 +489,21 @@ try {
     } else {
       await ring(-26,-9);
       await go(...ascent(-9,-.6,-1.34));
-      await walk(...ascent(-9,0,-3.09),.53);
+      // There is only 1.44 m between the two pump housings. Step clear
+      // of the left plinth and square up to the track before entering.
+      const lineUp = async () => {
+        const [x,z] = ascent(-9,.09,-2.43);
+        await step(x,z,p=>Math.hypot(x-p.x,z-p.z)<.27,2400);
+        await pause();
+      };
+      await lineUp();
+      await walk(...ascent(-9,0,-3.14),.45);
       await look('siding',...ascent(-9,-1.49,-3.3),-.31);
       await use('Read the tracks',3);
       await phase('bell');
       await look('parcel',...ascent(-9,0,-5.2),-.64);
-      await walk(...ascent(-9,0,-4.72),.49);
+      await lineUp();
+      await walk(...ascent(-9,.03,-4.82),.6);
       await use('Open',3);
       await until(()=>read("one.visit.won.finds.includes('white-wards.behind-pumps')"),5,'Original parcel stayed closed');
       await shot('collected');
