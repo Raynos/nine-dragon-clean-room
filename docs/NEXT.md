@@ -1,5 +1,11 @@
 # Next session · Nine Dragon City
 
+## V3.1 whole-city graphics · 29 December 2026 UTC
+
+Start with [A city worth looking back at](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3.1-graphics-PLAN.md) and the [work map](plans/NINE-DRAGON-CITY-SAGA/v3.1/map.html). Build out the parts of each territory beyond its dressed streets first. The first large floor gaps are in Riverside, The Well and Black Streets. Finish the backs of the good streets too, then follow every way into the remaining accessible city. The [24 briefs](plans/NINE-DRAGON-CITY-SAGA/v3.1/DISTRICTS.md) and [outside approaches](plans/NINE-DRAGON-CITY-SAGA/v3.1/CROSSINGS.md) include staged first pictures and physical starts.
+
+The 44.34% district and 31.91% exterior allocations describe space. Visual acceptance is still open. The [evidence procedure](plans/NINE-DRAGON-CITY-SAGA/v3.1/PROOF.md) separates the map, building census and later room, stair and walking builds. Rebuild against the current candidate, retain the old evidence and continue through the V3 production rows below.
+
 ## V3 remake plan · 29 December 2026 UTC
 
 Start with the [remake plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) and [its first working session](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md#first-working-session). The first rows cover saves, the city baseline and the thirteen repairs. The [field atlas](plans/NINE-DRAGON-CITY-SAGA/v3/atlas.html) is a planning snapshot. Open it locally to inspect a floor or export a list.

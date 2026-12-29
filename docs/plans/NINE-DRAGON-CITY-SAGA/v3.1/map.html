@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102124">
+<title>Every way through · Nine Dragon City V3.1</title>
+<link rel="stylesheet" href="map.css">
+<script defer src="map-data.js"></script>
+<script defer src="map.js"></script>
+</head>
+<body>
+<header><div class="row"><b><span class="seal" lang="zh-Hant">九龍</span>Nine Dragon City</b><span>V3.1 &nbsp; / &nbsp; Construction survey</span></div>
+<nav><a href="../2026-12-29-codex-v3.1-graphics-PLAN.md">Plan</a><a href="DISTRICTS.md">Districts</a><a href="CROSSINGS.md">Beyond</a><a href="PROOF.md">Inspection</a></nav></header>
+<main>
+<section class="intro">
+<div><div class="eyebrow">City section &nbsp; / &nbsp; 500 × 500 × 500 m</div>
+<h1>Every way through</h1><p>Start where the built streets run out. Pick a deck, go down a level, or look beyond the district. Each square spans 20 m. Brightness measures how much to inspect. Quality is still open.</p></div>
+<div class="meter"><div class="strip"><i></i><i></i><i></i></div>
+<div class="key"><div><b>44.34%</b>24 territories</div><div><b>31.91%</b>Connected outside</div><div><b>23.75%</b>Blocked or isolated outside</div></div>
+<small>Territories include solid cores. Connected air can be too high to reach.</small></div>
+</section>
+
+<div class="tools"><label>Area<select id="owner"><option value="-1">Whole city</option></select></label>
+<label>Colour by<select id="lens"><option value="3">Beyond built streets</option><option value="2">All linked floors</option><option value="4">Connected air</option><option value="5">Estimated descent</option><option value="6">Blocked or isolated</option></select></label>
+<label>Find a cell or point<input id="find" autocomplete="off" placeholder="x12-y03-z05 or −1.5,64.2,−141"></label>
+<button id="go">Go</button><button id="next">Next gap <span aria-hidden="true">↗</span></button></div>
+<div id="error" role="alert"></div>
+<noscript>Enable JavaScript or use the coordinate tables in the district and crossing briefs.</noscript>
+<div class="layout">
+<section class="paper">
+<div class="row"><h2>Plan <small id="range"></small></h2><label class="check"><input type="checkbox" id="all"> Stack all heights</label></div>
+<div class="slider">
+<button id="down" aria-label="Go down one level">−</button>
+<input type="range" min="0" max="24" id="height" aria-label="Height band">
+<button id="up" aria-label="Go up one level">+</button>
+<output id="y" for="height"></output>
+</div>
+<div class="plot"><div class="row compass"><span>−250</span><span>↑ North &nbsp; −Z</span><span>+250</span></div>
+<canvas width="1100" height="1100" id="plan" tabindex="0" aria-label="Plan view. Arrow keys move east, west, north or south. Page up and page down change height."></canvas></div>
+<div class="row legend"><span>Lower</span><div></div><span id="max"></span></div>
+<p class="instruct">Select or use arrow keys. The gold square marks the current column. Page Up and Page Down change height.</p>
+</section>
+<section class="paper inspect">
+<div class="row"><span id="code" class="eyebrow"></span><a id="permalink">Link to cell</a></div>
+<h2 id="title"></h2><p id="readout" role="status"></p>
+<div id="stats" class="stats"></div>
+<div class="split"><h3>Elevation along this row</h3><small>West → east</small></div>
+<canvas id="side" width="900" height="320" tabindex="0" aria-label="Section through the selected north-south position. Left and right change X. Up and down change height."></canvas>
+<div class="split"><h3>Inspect a floor or air channel</h3><span id="count" class="badge"></span></div>
+<select id="floor" aria-label="Floor section or air channel"></select>
+<div id="address"></div>
+<details><summary>What exactly was counted?</summary>
+<p>Floor sections group two-way neighbours within the same 20 m cell, territory and 4 m height band. The first coordinate is a measured sample near the centre of any gap. A second may sit within a street. A mark can be a hook landing or a climb stop. Follow both directions in the actual game.</p>
+<p>The grid splits a boundary metre between its owners. Air estimates use one-metre capsule centres. An air coordinate is an inspection lead. A gap is a sample outside street bounds. No sample certifies safe play, visual quality or emptiness.</p><p id="hash"></p></details>
+</section>
+<aside class="paper priority"><div class="eyebrow">Inspection order</div><h2>Start here</h2>
+<p>Largest linked patches beyond built streets, one lead per territory. The eight exterior leads are spaced over 75 m apart.</p>
+<div id="thumb"></div>
+<div id="places" aria-label="Highest priority places"></div>
+</aside>
+</div>
+<section class="paper export">
+<div><h2>Take a list on the walk</h2>
+<p id="scope"></p>
+<small>CSV covers the selected area at every height. Each row links back to its own floor or volume. Unlinked samples are counted once per cell across the whole city.</small></div>
+<div class="row"><button id="floors">Floors</button><button id="volumes">Volumes</button><button id="unlinked">Unlinked cells</button></div>
+</section>
+<footer><span id="source"></span><span>Open for inspection &nbsp; / &nbsp; No automatic passes</span></footer>
+</main>
+</body>
+</html>
