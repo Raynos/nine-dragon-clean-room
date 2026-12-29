@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { SharedMeshes } from '../../src/draw/shared';
 import { Shape } from '../../src/look/parts/shape';
-import { fitsRain, RAIN_METRES, rainCopy } from '../../src/look/scans/runs';
+import { fitsRain, RAIN_METRES, RAIN_OFFSET, rainCopy } from '../../src/look/scans/runs';
 import { Dress, orderedWallRoom } from '../../src/zone/city/dress';
 import type { Shapes } from '../../src/zone/city/shapes';
 
@@ -60,7 +60,7 @@ test('the shared mesh gets only two unsigned millimetres per corner, the worker 
   expect(copy.aRun!.array).toBeInstanceOf(Uint16Array);
   expect(copy.aRun!.array.byteLength).toBe(run.array.byteLength / 2);
   for (let i = 0; i < floats.length; i++)
-    expect(Math.abs(copy.aRun!.getComponent(i >> 1, i % 2) * RAIN_METRES - floats[i]!)).toBeLessThanOrEqual(.0005);
+    expect(Math.abs(copy.aRun!.getComponent(i >> 1, i % 2) * RAIN_METRES - RAIN_OFFSET - floats[i]!)).toBeLessThanOrEqual(.0005);
   expect(g.attributes.aRun).toBe(run);
   expect(run.array).toEqual(floats);
   expect(() => rainCopy(g, () => { throw new Error('copy stopped'); })).toThrow('copy stopped');
@@ -77,12 +77,35 @@ test.each([-1, -.00001, 60.001, 65.535, Infinity, NaN])('a weather distance of %
   a.dispose(); b.dispose();
 });
 
+test('an extrapolated corner keeps its sign through interpolation at the dry line', () => {
+  const part = wall(), raw = part.attributes.aRun!;
+  raw.setXY(0, -5.535, 60);
+  raw.setXY(1, -3.1999984, 0);
+  raw.setXY(2, 3.2, 2.8);
+  expect(fitsRain([{ part }])).toBe(false);
+  expect(fitsRain([{ part, projected: true }])).toBe(true);
+  rainCopy(part, () => {
+    const packed = part.attributes.aRun!;
+    expect(packed.array[0]).toBe(0);
+    expect(packed.array[1]).toBe(65535);
+    const at = (t: number) => ((1 - t) * packed.getX(1) + t * packed.getX(2)) * RAIN_METRES - RAIN_OFFSET;
+    for (const t of [0, .25, .5, .75, 1])
+      expect(Math.abs(at(t) - ((1 - t) * raw.getX(1) + t * raw.getX(2)))).toBeLessThanOrEqual(.0005);
+    expect(at(.25)).toBeLessThan(0);
+  });
+  for (const edge of [-5.53501, -8.100012, 60.00001, NaN, Infinity, -Infinity]) {
+    raw.setX(0, edge);
+    expect(fitsRain([{ part, projected: true }])).toBe(false);
+  }
+  part.dispose();
+});
+
 interface Tile {
   geometry: THREE.BufferGeometry;
-  puts(data: { geometry: THREE.BufferGeometry }): (start: number, count: number) => void;
+  puts(data: { geometry: THREE.BufferGeometry; levels: { from: number }[] }): (start: number, count: number) => void;
 }
 
-test.each(['phone', 'new corner', 'desktop'])('the two wall tiles keep their ranges during a live handover on %s', async tier => {
+test.each(['phone', 'new corner', 'projected', 'overshoot', 'desktop'])('the two wall tiles keep their ranges during a live handover on %s', async tier => {
   const phone = tier !== 'desktop', skin = new THREE.MeshBasicMaterial(), packedSkin = new THREE.MeshBasicMaterial();
   const sent = { add() {}, shares() {} };
   const dress = Object.create(Dress.prototype) as {
@@ -109,13 +132,15 @@ test.each(['phone', 'new corner', 'desktop'])('the two wall tiles keep their ran
   expect(original.material).toBe(phone ? packedSkin : skin);
   const copies = tiles.map(t => t.geometry.clone());
   expect(copies[0]!.attributes.aRun!.array).toBeInstanceOf(Float32Array);
-  if (tier === 'new corner') copies[1]!.attributes.aRun!.setX(2, -1);
-  const first = tiles[0]!.puts({ geometry: copies[0]! });
+  const levels = [{ from: tier === 'projected' || tier === 'overshoot' ? 24 : 0 }];
+  if (tier === 'new corner' || tier === 'projected') copies[1]!.attributes.aRun!.setX(2, -1);
+  if (tier === 'overshoot') copies[1]!.attributes.aRun!.setX(2, -8.100012);
+  const first = tiles[0]!.puts({ geometry: copies[0]!, levels });
   first(0, 3);
   expect(retired).toBe(0);
   expect(batches()).toHaveLength(phone ? 1 : 2);
   if (phone) expect(batches()[0]).toBe(original);
-  const second = tiles[1]!.puts({ geometry: copies[1]! });
+  const second = tiles[1]!.puts({ geometry: copies[1]!, levels });
   first(0, 6); second(0, 3);
   const after = batches();
   expect(retired).toBe(1);
@@ -127,10 +152,13 @@ test.each(['phone', 'new corner', 'desktop'])('the two wall tiles keep their ran
     expect(mesh.geometry.attributes.position!.count).toBe(8);
     expect(mesh.geometry.index!.count).toBe(phone ? 12 : 22);
     expect(mesh.geometry.index!.array).toBeInstanceOf(Uint16Array);
-    expect(mesh.material).toBe(tier === 'phone' ? packedSkin : skin);
+    const packed = tier === 'phone' || tier === 'projected';
+    expect(mesh.material).toBe(packed ? packedSkin : skin);
     const runs = mesh.geometry.attributes.aRun!;
-    expect(runs.array).toBeInstanceOf(tier === 'phone' ? Uint16Array : Float32Array);
+    expect(runs.array).toBeInstanceOf(packed ? Uint16Array : Float32Array);
     if (tier === 'new corner') expect(runs.getX(6)).toBe(-1);
+    if (tier === 'overshoot') expect(runs.getX(6)).toBe(Math.fround(-8.100012));
+    if (tier === 'projected') expect(runs.getX(6) * RAIN_METRES - RAIN_OFFSET).toBeCloseTo(-1, 6);
   }
   for (const set of own) set.dispose();
   expect(retired).toBe(2);

@@ -422,7 +422,7 @@ export class Dress {
     // Each set of buffers is as large as what goes into it. (They had room for 400,000 corners each, a small district's too, and a big one took a second set for the rest: 120 MB stood empty round the square, here and on the chip.) What moves has
     // a set of its own: the first ones are given back as soon as every tile is in order
     const count = (all: readonly { part: THREE.BufferGeometry }[]): { vertices: number; indices: number } => ({ vertices: all.reduce((n, t) => n + t.part.attributes.position!.count, 0), indices: all.reduce((n, t) => n + t.part.index!.count, 0) });
-    const batch = (all: readonly { part: THREE.BufferGeometry }[]): SharedMeshes => {
+    const batch = (all: readonly { part: THREE.BufferGeometry; projected?: boolean }[]): SharedMeshes => {
       const size = count(all), by = this.city.phone && fitsRain(all) ? this.rainSkin() : this.skin;
       const set = new SharedMeshes(by, { shadow: true, pieces: all.length, opens: () => size });
       g.add(set.group); own.push(set);
@@ -434,7 +434,7 @@ export class Dress {
     };
     /* (on a phone in lots, each with sets of its own: the second set was made whole for its first tile and the first one stood until the last, 113 MB in the page and as much on the chip beside what is drawn, 25 December 2026) */
     const walls = lotsOfWalls(tiled, this.city.phone ? LOT : Infinity).map((all) => {
-      const late = new Set(all), pieces = batch(all), made = new Map<string, THREE.BufferGeometry>();
+      const late = new Set(all), pieces = batch(all), made = new Map<string, Ordered>();
       // Desktop reveals ordered tiles one by one. On a phone the complete
       // lot arrives together, so its layout can follow the new corners.
       let next: SharedMeshes | undefined;
@@ -443,19 +443,21 @@ export class Dress {
         next = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => orderedWallRoom(count([...late]), arriving) });
         g.add(next.group); own.push(next);
       }
-      const thin = (): SharedMeshes => next ??= batch([...made.values()].map(part => ({ part })));
+      const thin = (): SharedMeshes => next ??= batch([...made.values()].map(({ geometry: part, levels }) => ({
+        part, projected: pieces.material === this.packedSkin && levels[0]?.from === COARSE,
+      })));
       return { all, late, pieces, thin, made, arriving };
     });
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
     // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
     const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true, name = 'rest'): void => { for (const part of q) { did('streets'); const x = new THREE.Mesh(many ? whole(part) : part, by); x.userData.still = many ? 'tile' : 'own'; x.castShadow = throws; x.receiveShadow = true; g.add(x);
       if (!many) this.sent.add(part); else tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); empties(part); this.sent.add(geometry); return (start, count) => { geometry.setDrawRange(start, count); /* (an empty one is a draw all the same: the shops' goods are cut small, and most squares are too far off) */ if (many === SMALL) x.visible = count > 0; }; } }); } };
-    for (const { all, late, pieces, thin, made, arriving } of walls) for (const t of [...all]) { const { id, part } = t; did('streets'); put(pieces, id, whole(part), one); tiles.push({ name: id, geometry: part, lot: pieces, hides: (yes) => { pieces.show(id, !yes); }, puts: ({ geometry }) => { empties(part); late.delete(t);
+    for (const { all, late, pieces, thin, made, arriving } of walls) for (const t of [...all]) { const { id, part } = t; did('streets'); put(pieces, id, whole(part), one); tiles.push({ name: id, geometry: part, lot: pieces, hides: (yes) => { pieces.show(id, !yes); }, puts: order => { const { geometry } = order; empties(part); late.delete(t);
       if (this.city.phone) {
-        made.set(id, geometry); pieces.show(id, true);
+        made.set(id, order); pieces.show(id, true);
         if (!late.size) {
           const set = thin();
-          for (const [k, tile] of made) { put(set, k, tile, one); empties(tile); }
+          for (const [k, { geometry: tile }] of made) { put(set, k, tile, one); empties(tile); }
           made.clear();
         }
       } else {
