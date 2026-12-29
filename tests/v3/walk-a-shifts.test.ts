@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { expect, test } from 'vitest';
 import { Mmo } from '../../src/mmo/state';
+import { DAY } from '../../src/zone/clock';
 import type { Offer, Zone } from '../../src/zone/open';
 import big from '../../src/zone/open/big';
 import { byStreet, delivery, stops, type Piece } from '../../src/zone/public/shifts';
@@ -130,6 +131,24 @@ for (const stale of ['close','shift','leave','stairs','story','fight','other']) 
   a.tick();
   expect(a.mmo.shop).toBe(stale === 'other' ? other : null);
   if (stale !== 'leave') a.part.end?.();
+});
+
+test('the next shift at the same hour needs a new menu', async () => {
+  const box = from('ward','table',22), a = await enter(box,'ward');
+  const purse = a.visit.earner.person;
+  purse.coins = 200; a.hand().press();
+  const old = a.mmo.shop!;
+  a.visit.city.tick(DAY);
+  expect(old.buy('rice-porridge')).toBe(false);
+  expect(a.mmo.shop).toBeNull();
+  expect(purse.coins).toBe(200);
+  a.hand().press();
+  const fresh = a.mmo.shop!;
+  expect(old.buy('wonton-soup')).toBe(false);
+  expect(a.mmo.shop).toBe(fresh);
+  expect(fresh.buy('rice-porridge')).toBe(true);
+  expect(mealOf(box.copy().visit()).dish).toBe('rice-porridge');
+  a.part.end?.();
 });
 
 test('White Wards waits for the late hatch, takes coins once, saves the real meal and stops at two', async () => {

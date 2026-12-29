@@ -3,14 +3,12 @@ import type { Vec } from '../../core/hook';
 import { on } from '../../districts/coffin-row/where';
 import { storyHolds } from '../big';
 import type { Running, Zone } from '../open';
-import { eats } from '../open/food';
-import { stall } from '../shops/food';
-import type { Counter } from '../shops/stand';
 import { Cast } from '../stories/cast';
 import { Props } from '../stories/props';
 import { streetLife, type StreetResult } from '../street-life';
 import { aftermath } from './away';
 import { worker } from './cast';
+import { hatch } from './hatch';
 import { causes, freightReport, incidents, onFreight, type PublicCause } from './sites';
 import { distance } from './work';
 import * as art from './props';
@@ -108,18 +106,18 @@ const trace = (id: PublicCause, how: StreetResult, fixed: boolean): art.Draw => 
 
 export async function receiving(o: Zone, id: PublicCause): Promise<Running> {
   const life = streetLife(o.visit), account = tales[id];
-  let refresh = 0, last = '', props: Props | undefined;
-  let eaten: string | undefined;
+  let refresh = 0, last = '', ended = false, props: Props | undefined;
   const keeper = id === 'last-boat-up' && aftermath(o.visit, id)?.result === 'won' ? new Cast(o.game) : undefined;
   if (keeper) {
     try { await keeper.makes('soup', worker('last-boat-up', false), async () => {}); }
     catch (e) { keeper.stop(); throw e; }
   }
-  const counter: Counter = { id: 'third-boat', at: third, by: cook, reach: 1.7, stand: null };
+  const boat = id === 'last-boat-up' ? hatch(o, { id: 'third-boat', at: third, by: cook, reach: 1.8, stand: null },
+    'The third boat', 'Hot from the winch road', ['beef-noodles', 'wonton-soup']) : undefined;
   const show = (): void => {
     const event = aftermath(o.visit, id), how = event?.result;
     if (!event || !how) return;
-    const fixed = !!event.repaired, stamp = event.occurrence + '/' + fixed;
+    const fixed = !!event.repaired, stamp = event.occurrence + '/' + how + '/' + fixed;
     if (stamp === last) return;
     const market = id === 'last-boat-up' && how === 'won';
     const spot = o.ground.id === 'rope-street' ? 'road' : account.spot;
@@ -133,14 +131,20 @@ export async function receiving(o: Zone, id: PublicCause): Promise<Running> {
       keeper?.put('soup', { ...cook, facing: -Math.PI / 2, hangs: true });
     }
     else {
+      keeper?.hide('soup');
       const a = p.add(trace(id, how, fixed), at, anchor!.facing);
       a.name = 'witness/' + id + '/' + how; a.visible = true;
     }
     void p.readies().catch((e: unknown) => { if (last === stamp) console.warn('Receiving street', e); });
     const fromHall = id === 'blackout' && onFreight(event);
     const [word, words] = account[how], key = 'witness/' + id;
+    const current = (): boolean => {
+      if (ended || last !== stamp) return false;
+      const fresh = aftermath(o.visit, id);
+      return fresh?.occurrence === event.occurrence && fresh.result === how && !!fresh.repaired === fixed;
+    };
     o.offers([{ id: key, word, at, waits:3, reach: 1.65, press() {
-      if (last !== stamp || storyHolds(o) || o.mmo.shop || distance(at, o.game.hero.pos) > 1.8) return;
+      if (!o.calm || storyHolds(o) || o.mmo.shop || distance(at, o.game.hero.pos) > 1.8 || !current()) return;
       if (life.start(key, { occurrence: event.occurrence, step: 'seen', where: o.ground.id })) {
         life.finish(key, event.occurrence, { result: how });
         o.soon();
@@ -148,15 +152,15 @@ export async function receiving(o: Zone, id: PublicCause): Promise<Running> {
       const thanks = id === 'blackout' && how !== 'won' && (event.progress ?? 0) > 0 ? ' They counted your help on the lower shift.' : '';
       o.mmo.note({ type: 'say', text: (fixed ? account.mend : fromHall ? freightReport[how] : words) + thanks });
       o.game.sound(market ? 'cup' : 'block', at);
-      if (market) o.mmo.shop = stall({ id: counter.id, name: 'The third boat', word: 'Hot from the winch road' },
-        ['beef-noodles', 'wonton-soup'], o.visit, dish => { eaten = dish; o.mmo.shop = null; o.soon(); });
+      if (market) boat?.open(current);
     } }]);
   };
   return {
     tick(dt) {
+      if (ended) return;
+      boat?.tick();
       if ((refresh -= dt) <= 0) { refresh = .5; show(); }
-      if (eaten && o.plays(eats(o, eaten, counter))) eaten = undefined;
     },
-    end() { last = ''; props?.stop(); keeper?.stop(); o.offers([]); },
+    end() { if (ended) return; ended = true; last = ''; boat?.end(); props?.stop(); keeper?.stop(); o.offers([]); },
   };
 }

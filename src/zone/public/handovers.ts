@@ -1,14 +1,12 @@
 // No new errand when a delivery arrives. Its old decision is enough to change a working counter.
 import { storyHolds } from '../big';
 import type { Offer, Running, Zone } from '../open';
-import { eats } from '../open/food';
-import { stall } from '../shops/food';
-import type { Counter } from '../shops/stand';
 import { streetLife } from '../street-life';
 import { distance } from './work';
 import { delivery, stops, type byStreet, type Delivery, type Piece } from './shifts';
 import { arrange } from './delivery';
 import { askPair } from './callers';
+import { hatch } from './hatch';
 
 type Use = [string, string, string];
 function use(d: Delivery): Use | undefined {
@@ -50,26 +48,9 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
   type Name = (typeof counters)[number];
   const active = new Map<Name, Mount>(), life = streetLife(o.visit);
   const ward = stops.ward;
-  const soup: Counter = { id: 'late-soup', at: ward.at, by: ward.stand.at, reach: 1.65, stand: null };
-  let eaten: string | undefined, refresh = 0, ended = false;
-  let hatch: ReturnType<typeof stall> | undefined;
-  // A shop button can outlive the landing or the supper shift. It must still belong
-  // to this cook when it takes the money, even between refreshes.
-  function serving(): boolean {
-    return !!hatch && o.mmo.shop === hatch && o.calm && !storyHolds(o)
-      && distance(ward.at,o.game.hero.pos) <= 1.66 && !!delivery(o.visit,'ward')?.late;
-  }
-  function shut(): void {
-    if (hatch && o.mmo.shop === hatch) o.mmo.shop = null;
-    hatch = undefined;
-  }
-  function open(): void {
-    const shop = stall({ id: soup.id, name: 'The night hatch', word: 'Until two in the morning' },
-      ['wonton-soup','rice-porridge'], o.visit, dish => { eaten = dish; shut(); o.soon(); });
-    const buy = shop.buy;
-    shop.buy = id => hatch === shop && serving() && buy(id);
-    hatch = o.mmo.shop = shop;
-  }
+  const soup = hatch(o, { id: 'late-soup', at: ward.at, by: ward.stand.at, reach: 1.66, stand: null },
+    'The night hatch', 'Until two in the morning', ['wonton-soup','rice-porridge']);
+  let refresh = 0, ended = false;
   function hand(name: Name, item: Mount): Offer | undefined {
     const d = item.fitted, words = use(d);
     if (!words) return;
@@ -87,7 +68,10 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
       item.turn();
       o.game.sound(sound(d.piece), at);
       o.mmo.note({ type: 'say', text: seen ? again : first });
-      if (d.late) open();
+      if (d.late) {
+        const {clock} = o.visit.city, closes = clock.now + clock.until(2);
+        soup.open(() => active.get(name) === item && clock.now < closes && same(d,delivery(o.visit,name)));
+      }
     } };
   }
   function update(): void {
@@ -104,16 +88,15 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
     if (changed) o.offers(Array.from(active.values()).flatMap(i => i.offer ? [i.offer] : []));
   }
   function end(): void {
-    ended = true; shut(); for (const i of active.values()) i.stop();
+    ended = true; soup.end(); for (const i of active.values()) i.stop();
     active.clear(); o.offers([]);
   }
   try { update(); } catch (e) { end(); throw e; }
   return {
     tick(dt) {
       if (ended) return;
-      if (hatch && !serving()) shut();
+      soup.tick();
       if ((refresh -= dt) <= 0) { refresh = .4; update(); }
-      if (eaten && !o.played && o.calm && o.plays(eats(o,eaten,soup))) eaten = undefined;
       for (const i of active.values()) i.tick(dt);
     }, end,
   };
