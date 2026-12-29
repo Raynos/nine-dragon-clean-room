@@ -2,8 +2,9 @@
 // shutter), unless a mission still locks it. The cards say it, not a body: that a way can really be walked is for tools/walks.
 import { expect, it } from 'vitest';
 import type { Vec } from '../../src/core/hook';
-import { CARDS, type Box } from '../../src/zone/city/district';
+import { CARDS, type Box, type Interior } from '../../src/zone/city/district';
 import { doors, long, otherEnd, road } from '../../src/zone/city/road';
+import type { WorkPoint } from '../../src/zone/rooms/street/work';
 import { all as floors } from './follows';
 
 /** a hall behind one door of an open district, and the mission that opens this door: it waits by design, and is reached on foot after it */
@@ -21,12 +22,69 @@ it('a gate without a shutter stands at the district that it names, or that one n
   for (const c of open) for (const w of c.ways ?? []) { const there = open.find((q) => q.id === w.to); if (!there || w.until || otherEnd(c, w, there)) continue; const d = Math.min(...(there.walk ?? [there.box]).map((b) => off(w.at, b))); if (d > 3) bad.push(`${c.id}: ${w.to} is ${d.toFixed(0)} m from the gate at ${[w.at.x, w.at.y, w.at.z].map((v) => v.toFixed(0)).join(', ')}`); }
   expect(bad).toEqual([]);
 });
+// The same loading block can hold homes on different streets. It is not itself a
+// public passage. Check each measured entrance twice on its own storey, and a
+// through room all the way out the far side. Both ends must stand in the real
+// gate graph. Check traditional street connections separately below.
+function across(room: Interior, a: Vec, b: Vec): boolean {
+  const [x, y, z] = room.centre;
+  const near = (p: Vec) => {
+    const f = floors.nearestId(p, .78);
+    return f >= 0 && Math.abs(floors.point(f).y - p.y) < .39 ? f : -1;
+  };
+  const start = near(a), end = near(b);
+  if (start < 0 || end < 0 || start === end) return false;
+  const seen = new Set([start]);
+  for (const i of seen) {
+    if (i === end) return true;
+    for (const j of floors.beside(i)) {
+      if (j < 0 || seen.has(j)) continue;
+      const p = floors.point(j), dx = p.x - x, dz = p.z - z;
+      if (Math.abs(p.y - y) > .49 || Math.abs(dx * room.cos - dz * room.sin) > room.half ||
+        Math.abs(dx * room.sin + dz * room.cos) > room.deep + 2) continue;
+      seen.add(j);
+    }
+  }
+  return false;
+}
+
+const sites = import.meta.glob<{ work: WorkPoint[] }>('../../src/districts/*/site.ts');
+it('each street entrance has a walking floor to the room and back through its own doorway', async () => {
+  const bad: string[] = [];
+  let asked = 0;
+  for (const c of open) if (c.interiors) {
+    const { work } = await sites['../../src/districts/' + c.id + '/site.ts']!();
+    expect(work.length, c.id).toBe(c.interiors.length);
+    expect(c.joins?.length, c.id).toBe(c.interiors.length);
+    expect(c.ways ?? [], c.id).toEqual([]);
+    expect(Object.keys(c.stops ?? {}), c.id).toEqual([]);
+    for (const [i, room] of c.interiors.entries()) {
+      const { at, to } = c.joins![i]!;
+      // Stand where one can talk to the keeper, in front of the counter.
+      const { at: inside, back, door } = work[i]!;
+      expect(at).toEqual(door);
+      expect(!!back).toBe(!!room.through);
+      const name = c.id + ' at ' + [at.x, at.y, at.z].map(n => n.toFixed(1)).join(', ');
+      if (!gates.get(c.id)?.some(g => g.room === room && g.to === to) ||
+          !gates.get(to)?.some(g => g.room === room && g.to === c.id)) bad.push(name + ' lacks a return address');
+      for (const end of back ? [at, back] : [at]) {
+        asked += 2;
+        if (!across(room, end, inside)) bad.push(name + (end === at ? ' in front' : ' in back'));
+        if (!across(room, inside, end)) bad.push(name + (end === at ? ' out front' : ' out back'));
+      }
+    }
+  }
+  expect(asked).toBeGreaterThan(0);
+  expect(bad).toEqual([]);
+});
+
 it('in every open district the felt floors join each gate to an open neighbour with the others and with its stops, both ways', () => {
   const grown = 4, bad: string[] = []; let asked = 0;
   for (const c of open) {
+    if (c.interiors) continue; // per-entrance, above
     // (its own gates may stand outside its box: the gardeners' stair begins 17 m under the garden)
     const its = [c.box.min, c.box.max, ...(c.ways ?? []).map((w) => w.at)], all = (k: 'x' | 'y' | 'z'): number[] => its.map((q) => q[k]), boxes = [{ min: { x: Math.min(...all('x')), y: Math.min(...all('y')), z: Math.min(...all('z')) }, max: { x: Math.max(...all('x')), y: Math.max(...all('y')), z: Math.max(...all('z')) } }, ...(c.walk ?? [])], here = (p: Vec): boolean => boxes.some(({ min, max }) => p.x > min.x - grown && p.x < max.x + grown && p.y > min.y - grown && p.y < max.y + grown && p.z > min.z - grown && p.z < max.z + grown);
-    const free = (id: string): boolean => !!gates.get(c.id)?.some((g) => g.to === id), theirs = open.flatMap((q) => (q === c ? [] : [...(q.ways ?? []).filter((w) => w.to === c.id && !otherEnd(q, w, c)), /* (and where another's floor joins its own without a gate: a cable car's landing) */ ...(q.joins ?? []).filter((j) => j.to === c.id && !c.joins?.some((k) => k.to === q.id))].map((w) => ({ name: q.id, at: w.at }))));
+    const free = (id: string): boolean => !!gates.get(c.id)?.some((g) => g.to === id), theirs = open.flatMap((q) => (q === c || q.interiors ? [] : [...(q.ways ?? []).filter((w) => w.to === c.id && !otherEnd(q, w, c)), /* (and where another's floor joins its own without a gate: a cable car's landing) */ ...(q.joins ?? []).filter((j) => j.to === c.id && !c.joins?.some((k) => k.to === q.id))].map((w) => ({ name: q.id, at: w.at }))));
     const ends = [...[...(c.ways ?? []), ...(c.joins ?? [])].map((w) => ({ name: w.to, at: w.at })), ...theirs].filter(({ name }) => free(name)); for (const n of Object.keys(c.stops ?? {})) ends.push({ name: `its own ${n}`, at: c.spots[n]!.at });
     if (ends.length < 2) continue;
     // every floor within a metre and a half of each end; from one end's floors as far as one comes inside the district, never by a step higher than he climbs. The piece that most ends touch counts

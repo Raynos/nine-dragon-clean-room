@@ -1,12 +1,12 @@
 // The road on foot from one place of the city to another: through which gates he comes there. It is read off the cards (`ways`, `joins`), and leads only where he may go today: never through a
 // gate that is shut or locked, and never through a district that is not open. What lies between two gates is for the enemies' floors (../open/road.ts).
 import type { Vec } from '../../core/hook';
-import { CARDS, whose, type Card, type Way } from './district';
+import { CARDS, atRoom, whose, type Card, type Interior, type Way } from './district';
 import { closed, locked } from './edge';
 import { endless } from '../../core/ends';
 
 /** a gate he goes through: where it stands, and the district behind it */
-export interface Door { at: Vec; to: string; /** m more from it to whatever lies lower behind it, and to it from whatever lies lower before it (`round` of a card's joins) */ after?: number; before?: number }
+export interface Door { at: Vec; to: string; room?: Interior; /** m more from it to whatever lies lower behind it, and to it from whatever lies lower before it (`round` of a card's joins) */ after?: number; before?: number }
 /** a metre up or down is so many on foot: the stairs turn */ const CLIMBS = 4.5;
 const on = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.z - b.z) + Math.abs(a.y - b.y) * CLIMBS;
 type Gate = Pick<Way, 'at' | 'to'> & { readonly round?: number };
@@ -23,6 +23,15 @@ export function doors(cards: readonly Card[], done: (mission: string) => boolean
   for (const c of open.values()) for (const gate of [...(c.ways ?? []), ...(c.joins ?? [])]) {
     // (a lock on either end bars the way, for whoever comes over it as well)
     const { at, to, round = 0 } = gate as Gate, there = open.get(to), end = there && otherEnd(c, gate, there); if (!there || bars(gate) || bars(end)) continue;
+    // A set of apartments can share the art loader without sharing a hallway.
+    // Both directions of this gate lead to the same individual threshold.
+    if (c.interiors && c.joins) {
+      const room = c.interiors[c.joins.indexOf(gate)];
+      if (!room) throw new Error('Missing interior at a street entrance in ' + c.id);
+      out.get(c.id)!.push({ at, to, room });
+      out.get(to)!.push({ at, to: c.id, room });
+      continue;
+    }
     // (named by both: each goes to the gate as his own card has it)
     out.get(c.id)!.push(round ? { at, to, after: round } : { at, to }); if (!end) out.get(to)!.push(round ? { at, to: c.id, before: round } : { at, to: c.id });
   }
@@ -34,11 +43,21 @@ export function doors(cards: readonly Card[], done: (mission: string) => boolean
 const TURN_MARGIN = 2.5;
 /** The gates from `a` to `b`, in order; none if both are in one district. Null: no way on foot, or one of the two is nowhere */
 export function road(a: Vec, b: Vec, cards: readonly Card[], gates: ReadonlyMap<string, readonly Door[]>, /** he is in that one already, though `a` still lies in the one before it */ into?: string, /** The tracker just pointed at this gate on the same approach */ via?: Door): readonly Door[] | null {
-  const from = into === undefined ? whose(a, null, cards) : cards.find((c) => c.id === into), to = whose(b, null, cards); if (!from?.open || !to?.open) return null; if (from === to) return [];
+  const from = into === undefined ? whose(a, null, cards) : cards.find((c) => c.id === into), to = whose(b, null, cards); if (!from?.open || !to?.open) return null;
+  const start = from.interiors && atRoom(a, from.interiors);
+  const finish = to.interiors && atRoom(b, to.interiors);
+  // The tracker can have crossed the gate while still on the landing.
+  const leaving = from.interiors && (!start || start === 'street')
+    ? gates.get(from.id)?.reduce<Door | undefined>((best, d) => !best || on(a, d.at) < on(a, best.at) ? d : best, undefined)?.room
+    : start;
+  if (from === to && leaving === finish) return [];
   interface Step { door: Door; long: number; last: Step | null; done?: true }
   const best = new Map<Door, Step>();
   const leaves = (id: string, at: Vec, long: number, last: Step | null): void => {
     for (const door of gates.get(id) ?? []) {
+      // Enter exactly the destination room or leave exactly the starting
+      // room. A through passage is walked on its real floors in the street.
+      if (door.room && !(!last && door.room === leaving) && !(door.to === to.id && door.room === finish)) continue;
       // Only a tie at the first turn. Crossings, barred gates and reported distances stay exact.
       const extra = !last && via && door !== via ? TURN_MARGIN : 0;
       const l = long + leg(at, last?.door ?? null, door.at, door) + extra, was = best.get(door);

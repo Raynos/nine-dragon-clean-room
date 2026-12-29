@@ -48,7 +48,7 @@ export interface Card {
   /** all that it dresses. It is fetched when he is within `NEAR` of this */ box: Box;
   /** Only these interiors belong to it. Outside the sill, keep the street
    * underneath even while the rooms load or one was in them a moment ago. */
-  interiors?: readonly Interior[];
+  interiors?: readonly Interior[]; // same order as joins, one street entrance per interior
   /** Its own floor seen from above, corner by corner ([x, z]), where a neighbour's box lies over it: two streets side by side that part along a slanting
    *  railing have boxes that overlap. Whoever stands on it is here, however small the other box is, and where his own box ends too early (`whose`) */ floor?: readonly (readonly [x: number, z: number])[]; /** its floor lies high over other streets, and is its own only where he may `walk` */ aloft?: true;
   /** The city's plain pieces that lie wholly inside one of these are not drawn while the district is; they stay solid. Boxes and not
@@ -146,14 +146,14 @@ const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * 
 const onFloor = ({ x, z }: Vec, { floor }: Card): boolean => !!floor && floor.reduce((odd, [ax, az], i) => { const [bx, bz] = floor[(i + 1) % floor.length]!; return (az > z) !== (bz > z) && x < ax + (z - az) / (bz - az) * (bx - ax) ? !odd : odd; }, false);
 /** how much of a say its box has there: on its own floor before all others, and beside the floor it names after those that name none (a bank's box lay over the yard behind it) */
 const claims = (p: Vec, c: Card): number => (!c.floor ? 1 : onFloor(p, c) && /* (at his height, too: the great wheel's planks lie 60 m over the village's first row, and whoever stood there was taken for somebody in its basket) */ (!c.aloft || c.walk?.some((b) => away(p, b) < 1)) ? 2 : 0);
-const atRoom = (p: Vec, rooms: readonly Interior[]): 'street' | 'room' | null => {
+export const atRoom = (p: Vec, rooms: readonly Interior[]): 'street' | Interior | null => {
   let apron = false;
   for (const r of rooms) {
     const [x, y, z] = r.centre;
     if (p.y < y || p.y >= y + r.high) continue;
     const dx = p.x - x, dz = p.z - z;
     const side = Math.abs(dx * r.cos - dz * r.sin), out = dx * r.sin + dz * r.cos;
-    if (side <= r.half && Math.abs(out) <= r.deep) return 'room';
+    if (side <= r.half && Math.abs(out) <= r.deep) return r;
     if (r.apron && side <= r.apron && p.y < y + .42 && (out > 0 || r.through) && Math.abs(out) > r.deep && Math.abs(out) <= r.deep + 1.5)
       apron = true;
   }
@@ -171,7 +171,7 @@ export function whose(p: Vec, was: string | null, all: readonly Card[] = CARDS):
       if (!here) continue;
       const on = atRoom(p, c.interiors);
       if (on === 'street' && (!unclaimed || c.open)) unclaimed = c;
-      if (on !== 'room') continue;
+      if (!on || on === 'street') continue;
     } else if (!here && !(c.id === was && away(p, c.box) <= KEEPS) && !onFloor(p, c)) continue;
     const n = (c.open ? 4 : 0) + (c.interiors ? 3 : claims(p, c));
     if (n < rank || (n === rank && size(c.box) >= volume)) continue;
