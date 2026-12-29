@@ -31,7 +31,10 @@ export class Work {
   }
   get joined(): boolean { return this.mode !== 'warning'; }
   get rallied(): boolean { return this.mode === 'carriers'; }
-  get stop(): Address { return this.route[Math.min(this.index, this.route.length - 1)]!; }
+  get stop(): Address {
+    // A broken lamp is the current task, including the spoken place, timer and Wire destination.
+    return this.route[Math.min(this.index - this.dark, this.route.length - 1)]!;
+  }
   get boats(): number { return this.index >= 6 ? 6 : this.index >= 4 ? 5 : this.index >= 2 ? 1 : 0; }
   get haul(): number { return this.porters ? 8 : this.index === 3 ? 28 : 14; }
   get passes(): number { return Math.floor(this.wind / 12); }
@@ -76,7 +79,7 @@ export class Work {
     switch (this.id) {
       case 'last-boat-up': return [hand('work', at, action, this.index % 2 ? 1.4 : 0.7, true)];
       case 'lamp-line':
-        if (this.dark) return [hand('relight', sites[this.id][this.index - this.dark]!.at, 'Replace the broken lamp', 1.1, true)];
+        if (this.dark) return [hand('relight', at, 'Replace the broken lamp', 1.1, true)];
         return [hand('work', at, action, this.index ? 0.9 : undefined, true)];
       case 'the-knot': return [hand('work', at, action, this.index ? 1.25 : undefined, true)];
       case 'payday':

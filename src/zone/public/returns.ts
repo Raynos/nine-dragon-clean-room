@@ -2,7 +2,7 @@
 // shift stays unplayed. The remaining work is paid as a separate visit to the equipment.
 import type { StreetEntry, StreetResult } from '../street-life';
 import type { Visit } from '../visit';
-import { freight, incidents, onFreight, over, sites, type Address, type NewCause } from './sites';
+import { freight, garden, incidents, onFreight, over, sites, type Address, type NewCause } from './sites';
 
 type Papers = Readonly<StreetEntry> | undefined;
 type Handoff = readonly [finish: string, thanks: string];
@@ -60,7 +60,8 @@ export function follow(id: NewCause, s: Papers, how: StreetResult | undefined, a
     words = [action,...mends[id][how]];
   }
   if (!words) return;
-  const stops = porters ? freight : sites[id], first = stops[0]!, last = stops.at(-1)!;
+  const stops = porters ? freight : sites[id], last = stops.at(-1)!;
+  const first = id === 'runaway' && how === 'left' ? garden : stops[0]!;
   const [take, finish, thanks] = words;
   const next: Address = current ? { ...last, action:finish } : { ...first, action:take };
   const hold = !current ? 1.4 : id === 'runaway' || id === 'last-boat-up' ? 2.6 : 1.4;

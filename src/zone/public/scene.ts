@@ -10,7 +10,8 @@ import { Warm } from '../warm';
 import { Crew } from './cast';
 import { brake, freightBrake } from './circuit';
 import { Freight } from './freight';
-import { cable, knot, market, over, point, quay, road, sites, type NewCause } from './sites';
+import { awaitingHub } from './away';
+import { brokenHub, cable, knot, market, over, point, quay, road, sites, type NewCause } from './sites';
 import { FEEDS, type Work } from './work';
 import * as art from './props';
 
@@ -90,7 +91,7 @@ export class PublicScene {
         add('mast', art.mast, shaft); add('blades', art.blades(4), move(shaft, 0, 8.35, 1.2));
         add('flag', art.flag, move(shaft, 0, 14.75, 1.2));
         add('pennant', art.flag, move(shaft, 0.25, 2.1, 0.3)).scale.setScalar(0.46);
-        add('hub', art.blades(1), point(133, 330.65, -116)).rotation.x = Math.PI / 2;
+        add('hub', art.blades(1), brokenHub).rotation.x = Math.PI / 2;
         add('winch', art.wheel, point(136.45, 423.93, -115.6));
         add('winch-foot', art.post(false), point(136.45, 422.95, -115.81));
         add('coil', art.post(false), point(131.5, 330.12, -120.45));
@@ -191,7 +192,7 @@ export class PublicScene {
         const rotor = on('blades', live || win);
         rotor.rotation.z = live && n < 3 ? (n === 2 ? (work!.swing - 0.5) * Math.PI * 8 : t * 3) : 0;
         on('pennant', live || (fixed && how === 'lost')).rotation.z = work?.catchable && n === 2 ? -1.35 : 0.1 + Math.sin(t * 8) * 0.17;
-        on('flag', win); on('hub', missed && !fixed); break;
+        on('flag', win); on('hub', missed && !fixed && !awaitingHub(this.o.visit,id,how)); break;
       }
       case 'blackout':
         this.light(cut);

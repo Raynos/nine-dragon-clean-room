@@ -3,6 +3,7 @@ import type { Vec } from '../../core/hook';
 import type { Visit } from '../visit';
 import { streetLife, type StreetResult } from '../street-life';
 import events from '../parts/events';
+import { awaitingHub } from './away';
 import { follow, followKey, later } from './returns';
 import { causes, deadline, eligible, eventKey, freight, incidents, oldStop, onFreight, resultAt, where, type Address, type PublicCause } from './sites';
 
@@ -28,7 +29,7 @@ export function publicShift(v: Visit, id: PublicCause): PublicLead | undefined {
   const base = { id, name, district, level, occurrence: s?.occurrence ?? 1 };
   const how = s ? s.result : old?.how;
   const modern = id !== 'on-the-cart' && id !== 'one-tap';
-  const job = modern ? follow(id,s,how,later(v,id,!!s || !!old),life.read(followKey(id,how))) : undefined;
+  const job = modern && !awaitingHub(v,id,how) ? follow(id,s,how,later(v,id,!!s || !!old),life.read(followKey(id,how))) : undefined;
   if (!s && !old) return job ? { ...base, state:'aftermath', next:job.next } : undefined;
   if (how) {
     const repaired = !!s?.repaired, repair = how !== 'won' && !repaired;

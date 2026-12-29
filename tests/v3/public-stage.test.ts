@@ -14,7 +14,7 @@ import news from '../../src/zone/parts/news';
 import { street } from '../../src/zone/people';
 import { Stage, buildEvent } from '../../src/zone/public/stage';
 import { publicShift } from '../../src/zone/public/wire';
-import { sites, incidents, eventKey, freight, type NewCause } from '../../src/zone/public/sites';
+import { sites, incidents, eventKey, freight, brokenHub, garden, type NewCause } from '../../src/zone/public/sites';
 import { advanceAway, aftermath } from '../../src/zone/public/away';
 import { emergency, hoistStopped } from '../../src/zone/public/circuit';
 import { streetLife } from '../../src/zone/street-life';
@@ -231,6 +231,36 @@ for (const [id, past, tool, final] of [
   expect(publicShift(again.v,id)).toBeUndefined();
   expect(again.hands()).toHaveLength(0);
   again.open.end();
+},60000);
+
+test('the missing hub, the garden sling and the next direction all wait for the first morning', async () => {
+  const s = await scene('runaway');
+  s.v.city.tick(s.v.city.clock.until(20));
+  expect(s.go(3,()=>s.big.on)).toBe(true);
+  s.v.earner.person.played = s.stage.work.due+.1;
+  s.go(.1);
+  expect(aftermath(s.v,'runaway')).toMatchObject({ result:'left' });
+  const hub = s.game.scene.getObjectByName('street/runaway/hub')!;
+  expect(hub.visible).toBe(false);
+  expect(publicShift(s.v,'runaway')?.next).toBeUndefined();
+  expect(s.hands()).toHaveLength(0);
+  s.v.city.tick(s.v.city.clock.until(5.98)); s.go(.1);
+  expect(hub.visible).toBe(false);
+  s.v.city.tick(s.v.city.clock.until(6.01)); s.go(.1);
+  expect(hub.visible).toBe(true);
+  expect(hub.position).toMatchObject(brokenHub);
+  expect(publicShift(s.v,'runaway')?.next).toMatchObject(garden);
+  expect(s.hands()[0]?.at).toEqual(garden.at);
+  s.handle('return'); s.open.end();
+  const back = await scene('runaway',s.shelf);
+  back.go(.4);
+  expect(publicShift(back.v,'runaway')?.next?.landmark).toBe('The west roof cleat');
+  expect(back.game.scene.getObjectByName('street/runaway/hub')?.visible).toBe(true);
+  back.handle('return');
+  expect(back.game.scene.getObjectByName('street/runaway/hub')?.visible).toBe(false);
+  expect(aftermath(back.v,'runaway')).toMatchObject({ result:'left',repaired:'mend' });
+  expect(back.big.been?.won).toBe(0);
+  back.open.end();
 },60000);
 
 test('a distant main-story destination keeps a neighbouring incident playable but a shared hand blocks it', async () => {

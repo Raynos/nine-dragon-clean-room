@@ -48,8 +48,12 @@ test('a smashed lamp can be replaced. Three adjacent dark places turn the search
   const a = e.stop.at;
   e.tick(10, 11, a, true, false);
   expect(e.dark).toBe(1);
+  expect(e.save().where).toBe('River lamp 3');
   e = resume(e); expect(e.dark).toBe(1);
+  expect(e.stop.at).toEqual(sites['lamp-line'][2]!.at);
+  expect(e.actions()[0]?.at).toEqual(e.stop.at);
   use(e, 'relight'); expect(e.dark).toBe(0);
+  expect(e.stop.at).toEqual(a);
   e.tick(30, 41, a, true, false);
   expect(e.result).toBe('lost');
   const won = street('lamp-line');

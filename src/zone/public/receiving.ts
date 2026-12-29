@@ -68,7 +68,7 @@ const tales: Record<PublicCause, Tale> = {
     spot: 'lip',
     won: ['Match the keeper’s flag', '“See it on the high roof? The blade holds. It hasn’t turned an engine since.”'],
     lost: ['Feel the cut line', 'Every end has snapped in the same gust. There’s a place for a marker at the bare mast.'],
-    left: ['Read the broken hub tag', 'One blade landed with its hub in the empty garden. The clear-up crew has a cart there.'],
+    left: ['Read the broken hub tag', '“We lost a blade and its hub. Meet the clear-up crew by the lone pine after dawn.”'],
     mend: 'The keepers have returned their borrowed line.',
   },
   blackout: {

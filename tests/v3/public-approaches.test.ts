@@ -20,7 +20,7 @@ import { bodiesOf, hollows } from '../../src/zone/city/bodies';
 import { whose } from '../../src/zone/city/district';
 import { edgesOf } from '../../src/zone/city/edges';
 import { undress } from '../../src/zone/city/undress';
-import { freight, freightCrew, incidents, sites, type NewCause } from '../../src/zone/public/sites';
+import { freight, freightCrew, garden, incidents, sites, type NewCause } from '../../src/zone/public/sites';
 import { FEEDS } from '../../src/zone/public/work';
 import { rig } from '../bot';
 
@@ -38,6 +38,7 @@ test('every public hand has a live district, including the red bridge', () => {
     if (district !== incidents[id].district && !(id === 'payday' && district === 'cloud-gardens')) displaced.push(id + ' ' + landmark + ' in ' + district);
   }
   expect(displaced).toEqual([]);
+  expect(whose(garden.at,null)?.id).toBe('four-towers');
   expect(freight.map(s => whose(s.at, null)?.id)).toEqual(['porters-row', 'rope-street', 'rope-street', 'porters-row', 'porters-row']);
 });
 
@@ -47,14 +48,14 @@ test.runIf(existsSync(film))('every public hand is reachable on a real floor at 
   const { geo, land } = builtCity(file, places as never), edges = await edgesOf(now.city);
   const fixed = [...hollows(geo.solids), ...edges, ...await bodiesOf('city')];
   const failures: string[] = [];
-  const points = [...ids.flatMap(id => sites[id].map(s => s.at)), ...freight.map(s => s.at)];
+  const points = [...ids.flatMap(id => sites[id].map(s => s.at)), ...freight.map(s => s.at), garden.at];
   const verts: number[] = [], idx: number[] = [];
   land.mesh(t => {
     if (t.some(([x, , z]) => points.some(p => Math.abs(x! - p.x) < 8 && Math.abs(z! - p.z) < 8)))
       for (const a of t) { idx.push(idx.length); verts.push(...a); }
   });
   for (const id of ids) {
-    const list = id === 'blackout' ? [...sites[id], ...freight] : sites[id];
+    const list = id === 'blackout' ? [...sites[id], ...freight] : id === 'runaway' ? [...sites[id],garden] : sites[id];
     const extra = id === 'blackout' ? [...stairs(), ...await bodiesOf('rope-street'), ...await bodiesOf('porters-row'),
       ...hall().map(({ yaw, ...q }) => ({ ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }))] : [];
     const near = (q: BoxCol) => !q.hollow && list.some(({ at: p }) =>

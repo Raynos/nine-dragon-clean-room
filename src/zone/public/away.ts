@@ -1,5 +1,6 @@
 // An unloaded district leaves a named stop and a clock, never a running combat scene.
 import { News } from '../../news/news';
+import { DAY } from '../clock';
 import events from '../parts/events';
 import hour from '../parts/hour';
 import news from '../parts/news';
@@ -34,9 +35,23 @@ export function report(v: Visit, id: PublicCause, how: StreetResult, at = v.city
   if (last.news) { tell(reports[result]); life.reported(key, occurrence, last.news); }
   if (how === 'won' && repaired && life.mend(key, occurrence, repaired)) tell(reports[result] + ' The neighbours finished the repair.');
 }
+/** Count city days from 06:00 so a rest through an entire daylight period still crosses dawn.
+ * The held hour of a film cannot settle the night. A daylight closure can be visited at once. */
+function daylightSince(v: Visit, at: number): boolean {
+  const { clock } = v.city;
+  return clock.between(6,19,clock.hour(at)) || clock.day(clock.now-DAY/4) > clock.day(at-DAY/4);
+}
+export function awaitingHub(v: Visit, id: PublicCause, how?: StreetResult): boolean {
+  if (id !== 'runaway' || how !== 'left') return false;
+  const last = aftermath(v,id);
+  // finish() hides the falling blade just before the outcome creates its record.
+  return last ? !last.repaired && !daylightSince(v,last.at) : !v.city.clock.between(6,19);
+}
 const endOfNight = (v: Visit): boolean => {
   const life = streetLife(v), last = life.read(memory('blackout'));
-  if (!last?.result || !daylight(v) || !life.start('dawn/blackout', { occurrence: last.occurrence, step: 'roll-call', progress: last.progress, who: last.who })) return false;
+  if (!last?.result || !daylightSince(v,last.at)) return false;
+  const load = last.result === 'won' ? 'open' : last.result === 'lost' ? 'double-carry' : 'missed-trade';
+  if (!life.start('dawn/blackout', { occurrence:last.occurrence, step:'roll-call', progress:last.progress, who:last.who, load })) return false;
   const choice = last.result === 'won' ? 'meal' : last.result === 'left' ? 'lamps' : 'pairs';
   return life.finish('dawn/blackout', last.occurrence, { result: 'won', choice });
 };
@@ -47,12 +62,14 @@ export function unlit(v: Visit, district?: string): boolean {
   if (!current || current.result === 'won' || current.repaired) return false;
   if (district && district !== (onFreight(current) ? 'porters-row' : 'west-market')) return false;
   if (!current.result) return true;
-  return life.read('dawn/blackout')?.occurrence !== current.occurrence;
+  if (life.read('dawn/blackout')?.occurrence === current.occurrence) return false;
+  const report = aftermath(v,'blackout');
+  return !report || report.occurrence !== current.occurrence || !daylightSince(v,report.at);
 }
 export const missed = (s: Readonly<StreetEntry>): StreetResult => s.step === 'warning' || s.step === 'signal' ? 'left' : 'lost';
 export function advanceAway(v: Visit, live: string | null, paused: boolean, seconds: number): boolean {
   const life = streetLife(v), { played } = v.earner.person;
-  let changed = endOfNight(v);
+  let changed = false;
   for (const id of causes) {
     if (live === id) continue;
     const key = eventKey(id), s = life.read(key);
@@ -70,5 +87,5 @@ export function advanceAway(v: Visit, live: string | null, paused: boolean, seco
     report(v, id, how, Math.max(0, v.city.clock.now - (played - at)));
     changed = true;
   }
-  return changed;
+  return endOfNight(v) || changed;
 }

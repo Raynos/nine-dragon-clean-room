@@ -52,8 +52,8 @@ export const incidents: Record<PublicCause, Incident> = {
   },
   runaway: {
     name: 'Runaway', district: 'four-towers', receives: 'kite-roofs', level: 19, after: cityHours.lastDay, handle: 'paper-bird', task: 'Call the slack between gusts',
-    result: { won: 'One blade upright. The keepers tied a flag to it.', lost: 'Only the mast is left on the roof.', left: 'The hub came down with one blade in the empty garden.' },
-    repair: { lost: 'Tie a marker to the bare mast', left: 'Clear the broken hub from the garden' },
+    result: { won: 'One blade upright. The keepers tied a flag to it.', lost: 'Only the mast is left on the roof.', left: 'The shaft has lost its hub and one blade. Look by the lone pine after dawn.' },
+    repair: { lost: 'Tie a marker to the bare mast', left: 'Sling the broken hub beside the pine' },
   },
   blackout: {
     name: 'The Night Shift', district: 'west-market', receives: 'dragon-gate', level: 2, after: cityHours.rent, handle: 'spare-coil', task: 'Hold the contact at the brake',
@@ -102,6 +102,9 @@ export const freight = [
   stop(point(HALL.back + 2.1, 254.29, HALL.z + 1.42), 'The dry goods gallery', 'Throw the overhead contact'),
 ] as const;
 export const freightCrew = point(HALL.front + 1.8, 250.05, HALL.z + 1.82);
+/** West of the pine ring. Leave the stone paving and lift path through the hedge clear. */
+export const brokenHub = point(141.3,330.33,-106.5);
+export const garden = stop(point(brokenHub.x+1.1,330.15,brokenHub.z), 'The lone pine garden', incidents.runaway.repair.left);
 export const freightReport: Record<StreetResult, string> = {
   won: 'The freight lamp is up. The hall crew set a meal by the drum.',
   lost: 'The freight hall stayed dark. Two porters carried every bale.',

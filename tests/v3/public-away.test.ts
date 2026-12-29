@@ -1,6 +1,7 @@
 import { expect, test } from 'vitest';
 import { News } from '../../src/news/news';
-import { daylight, aftermath, advanceAway, newSignal, report } from '../../src/zone/public/away';
+import { DAY } from '../../src/zone/clock';
+import { daylight, aftermath, advanceAway, newSignal, report, unlit } from '../../src/zone/public/away';
 import { causes, eventKey, incidents, type PublicCause } from '../../src/zone/public/sites';
 import { streetLife } from '../../src/zone/street-life';
 import events from '../../src/zone/parts/events';
@@ -84,3 +85,27 @@ test('a blackout needs free night and a witnessed shift. Grounded work persists 
   expect(streetLife(box.visit()).read('dawn/blackout')).toMatchObject({ result: 'won', choice: 'pairs', progress: 1 });
   expect(aftermath(box.visit(), 'blackout')?.result).toBe('lost');
 });
+
+for (const [result, load] of [['left','missed-trade'],['lost','double-carry'],['won','open']] as const)
+  test('a whole skipped day closes a '+result+' night without cutting the next shift', () => {
+    const {box,v,life} = signal('blackout','warning');
+    v.city.tick(v.city.clock.until(20));
+    life.finish('event/blackout',1,{ result }); report(v,'blackout',result);
+    expect(unlit(v)).toBe(result!=='won');
+    v.holdHour(11); advanceAway(v,null,true,0);
+    expect(life.read('dawn/blackout')).toBeUndefined();
+    v.holdHour(null);
+    v.city.tick(v.city.clock.until(5.99));
+    expect(advanceAway(v,null,false,0)).toBe(false);
+    expect(unlit(v)).toBe(result!=='won');
+    v.keep();
+    const back = box.visit();
+    back.city.tick(DAY);
+    expect(daylight(back)).toBe(false);
+    expect(unlit(back)).toBe(false);
+    expect(advanceAway(back,null,false,0)).toBe(true);
+    expect(advanceAway(back,null,false,0)).toBe(false);
+    expect(streetLife(back).read('dawn/blackout')).toMatchObject({ occurrence:1, load, progress:2 });
+    expect(aftermath(back,'blackout')?.result).toBe(result);
+    expect(back.file.mine.get(news).deeds).toHaveLength(1);
+  });

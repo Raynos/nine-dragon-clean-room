@@ -3,7 +3,7 @@ import { storyHolds, type Been, type BigEvent, type How, type Staged } from '../
 import { street } from '../people';
 import type { Offer, Zone } from '../open';
 import { streetLife, type StreetEntry, type StreetStep } from '../street-life';
-import { missed, newSignal, report, unlit } from './away';
+import { awaitingHub, missed, newSignal, report, unlit } from './away';
 import { follow, followKey, later } from './returns';
 import { deadline, eventKey, freightReport, incidents, onFreight, over, type NewCause } from './sites';
 import { Work, distance, handReach, type Hand } from './work';
@@ -137,7 +137,7 @@ export class Stage implements Staged {
   /** After the historical window a new player can still help without inventing an old loss. */
   private returns(s: Readonly<StreetEntry> | undefined, how: How | undefined, late: boolean): void {
     const { id, life, o } = this, key = followKey(id,how), job = life.read(key);
-    const free = !this.paused && !street.event && !o.fight.fighter.down;
+    const free = !this.paused && !street.event && !o.fight.fighter.down && !awaitingHub(o.visit,id,how);
     const code = [free, how, s?.occurrence, s?.repaired, job?.occurrence, job?.result, late].join(':');
     if (this.route === code) return;
     this.clear(); this.route = code;
