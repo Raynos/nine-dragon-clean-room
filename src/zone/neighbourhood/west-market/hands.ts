@@ -11,10 +11,10 @@ import { shoe } from './shoe';
 import { stops } from './stops';
 
 type Stop = keyof typeof stops;
-function sit(o: Zone): void {
+function sit(o: Zone): boolean {
   const facing = east(87.5) * Math.PI / 180;
   let elapsed = 0;
-  o.plays({
+  return o.plays({
     hands: 'none', use: () => null,
     get prompt() { return elapsed > .48 ? { press: 'interact' as const, text: 'Get up' } : null; },
     tick(dt) {
@@ -58,6 +58,11 @@ export function hands(o: Zone, life: Life) {
         tell('Two tokens, one weight. “If either handle pulls again, bring it straight back here.”');
     }))show('');
   }
+  function rest() {
+    return live && !carry.pack && o.calm && !o.film && hero.grounded && !hero.how &&
+      o.near(stops.seat,1.28) && Math.abs(hero.pos.y-stops.seat.y)<.45 &&
+      life.read(shoe.id)?.choice==='together';
+  }
   function copper() {
     return live && !carry.pack && o.calm && !o.film && hero.grounded && o.near(stops.copper,1.27);
   }
@@ -73,6 +78,7 @@ export function hands(o: Zone, life: Life) {
         return;
       }
     }
+    if (work === shoe && (hero.how || !sit(o))) return;
     const result = take(life, work, t, index, now());
     if (!result?.changed) {
       if (work.kind === 'job' && lift(t.step)) carry.free();
@@ -85,7 +91,7 @@ export function hands(o: Zone, life: Life) {
     }
     tell(result.reply);
     o.game.sound('quest_step', stops[t.at as Stop]);
-    if (work === shoe) sit(o);
+
     o.soon();
     show('');
   }
@@ -113,6 +119,10 @@ export function hands(o: Zone, life: Life) {
       }
       if(local())return show('counter',{
         id:BASKET+'/counter', at:stops.porch, reach:1.56, word:'Test Fook’s scale', press:reweigh,
+      });
+      if(rest())return show('bench',{
+        id:shoe.id+'/bench', at:stops.seat, reach:1.28, word:'Sit with the porter again',
+        press(){ if(offered==='bench' && rest() && sit(o))show(''); },
       });
       if(copper()){
         const k=nextRing(o.visit), key='market/copper/'+k;

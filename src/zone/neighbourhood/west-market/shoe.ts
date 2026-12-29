@@ -22,7 +22,7 @@ export const shoe: Work = {
       acts: [{ label: 'Take it', load: 'shoe', next: 'rack', reply: 'A flat groove in the heel, just the width of a pole. There’s an old rack further back.' }] },
     rack: { at: 'rack', word: 'Slip it under the pole', direct: true, hold: .61,
       hint: 'Fit the shoe against the split foot of the abandoned rack.',
-      acts: [{ label: 'Fit', next: 'seat', load: 'wedge', reply: 'The rack stops rocking. “Do my other foot next.” A porter lifts his bare heel.' }] },
+      acts: [{ label: 'Fit', next: 'seat', load: 'wedge', reply: 'The rack stops rocking. “I used the other shoe on this bench. Try it.” The porter makes room.' }] },
     seat: { at: 'seat', word: 'Sit with the porter', manual: true,
       hint: 'Sit down beside the porter on the scale house roof.',
       acts: [{ label: 'Sit', choice: 'together',

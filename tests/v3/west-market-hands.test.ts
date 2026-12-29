@@ -181,6 +181,16 @@ test('the roof seat has a real Get up action and a stick exit, separate from sit
     Object.assign(q.o, { input, plays });
     q.press();
     expect(released).toBe(true);
+    const receipt=JSON.stringify(q.life.read('secret/west-market/shoe'));
+    expect(q.offer?.word).toBe('Sit with the porter again');
+    const old=q.offer!;
+    released=false; input.move.x=0;
+    q.tick(stops.shoe);old.press();
+    expect(released).toBe(false);
+    q.tick(stops.seat);q.press();
+    expect(released).toBe(true);
+    expect(q.notes).toHaveLength(1);
+    expect(JSON.stringify(q.life.read('secret/west-market/shoe'))).toBe(receipt);
     expect(q.awards).toEqual([]);
   }
 });
