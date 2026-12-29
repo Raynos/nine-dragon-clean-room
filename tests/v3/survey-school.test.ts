@@ -1,23 +1,17 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
+import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import now from '../../pages/city/now.json';
 import type { Vec } from '../../src/core/hook';
-import { Place } from '../../src/core/place';
 import { card } from '../../src/districts/bell-school/card';
 import { houses } from '../../src/districts/bell-school/rooms';
 import { shapes } from '../../src/districts/bell-school/shapes';
 import { area, bell, gates, local, plan, rooms, window, work } from '../../src/districts/bell-school/site';
 import { shapes as parent } from '../../src/districts/the-well/shapes';
-import type { Packed } from '../../src/page/city-file';
-import { columns, standing } from '../../src/zone/city/bake';
 import { whose } from '../../src/zone/city/district';
-import { edgesOf } from '../../src/zone/city/edges';
 import { gallery, STOREY } from '../../src/zone/rooms/street/gallery';
+import { film, loadCity } from '../../tools/v3/edges-city';
 import { Bot } from '../bot';
 import { step } from './survey-walk';
 
-const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
 test('there is a real window next to the second upper door, looking in from the ring', () => {
   const built = houses();
   expect(built).toHaveLength(10);
@@ -82,19 +76,22 @@ test('the moving canvas clears the upper windows, stair, roof and rail at full g
   }
 });
 test.runIf(existsSync(film))('cross both ring rails, both school stairs, ten passages and reach the bell on foot both ways', async () => {
-  const file = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
-  const physics = await standing(file, columns([card.box])), place = new Place(physics);
+  // Take the full column under the school, including the ring, one-way
+  // guards, terrain and newer floors. Stepping the far side of the city
+  // on every tick made this walk time out as more districts opened.
+  const { min, max } = card.box;
+  const middle = { x: (min.x + max.x) / 2, y: max.y, z: (min.z + max.z) / 2 };
+  const radius = Math.max(max.x - min.x, max.z - min.z) / 2 + 16;
+  const { place } = await (await loadCity())(middle, radius);
+  const physics = place.phys;
   const missed: string[] = [];
   try {
-    physics.addStatic(await edgesOf(now.city));
-    // standing() intentionally omits every one-way guard, including those
-    // at the old and new rails. The city has them all when a player walks.
-    for (const { ground, at } of [shapes({ phone: true }), parent({ phone: true })]) {
-      physics.addStatic(ground.solids.filter(b => b.edge).map(b => at ?
-        { ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z } : b));
-    }
+    const rails = (phone: boolean) => parent({ phone }).ground.solids.filter(b => b.edge);
+    expect(rails(true)).toEqual(rails(false));
     physics.refreshQueries();
     const round = (id: string, path: Vec[]) => {
+      for (const p of path)
+        expect(Math.max(Math.abs(p.x - middle.x), Math.abs(p.z - middle.z), p.y - middle.y), id).toBeLessThan(radius - 4);
       const bot = new Bot(place, { ...path[0]! });
       try {
         bot.run(.25);
