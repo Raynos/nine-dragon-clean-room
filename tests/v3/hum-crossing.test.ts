@@ -1,8 +1,9 @@
 import { existsSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { work as homes } from '../../src/districts/coil-houses/site';
 import { card } from '../../src/districts/coil-steps/card';
 import { shapes } from '../../src/districts/coil-steps/shapes';
-import { decks, flights, GO, HALF, LOW, MID, HIGH, STEPS, X } from '../../src/districts/coil-steps/where';
+import { decks, flights, GO, HALF, LOW, MID, HIGH, scissor, SOUTH, STEPS, X } from '../../src/districts/coil-steps/where';
 import { film, loadCity, type Scene } from '../../tools/v3/edges-city';
 import { Walk, at, show, type Point } from '../../tools/v3/edges-walk';
 
@@ -20,8 +21,9 @@ test('identical supports and rail edges on mobile and desktop, with no claim on 
     expect(solids.some(b => b.x === X && Math.abs(b.z - z) < .001 && Math.abs(b.y + b.hy - y) < .001)).toBe(true);
     expect(solids.filter(b => b.edge && Math.abs(b.z - z) < .001)).toHaveLength(2);
   }
-  expect(card.joins?.map(j => j.to)).toEqual(['coil-houses', 'coil-houses']);
-  expect(card.walk?.every(b => b.min.y > 140.75 && b.max.y < 151)).toBe(true);
+  expect(card.joins?.map(j => j.to)).toEqual(['noodle-yard']);
+  expect(card.walk?.filter(b => b.min.z < SOUTH).every(b => b.min.y > 140.75 && b.max.y < 151)).toBe(true);
+  expect(card.walk?.every(b => b.max.y - b.min.y <= 3.42 && b.max.z - b.min.z <= 8.33)).toBe(true);
   for (const part of built) {
     const mesh = part.look.shapes!['coil-steps']!.build();
     const pos = mesh.getAttribute('position');
@@ -41,6 +43,24 @@ describe.runIf(existsSync(film))('Hum Street in the full city column', () => {
   let scene: Scene;
   beforeAll(async () => { scene = await (await loadCity())({ x: 62.55, y: 146, z: -120 }, 22); }, 90000);
   afterAll(() => { scene?.place.phys.world.free(); });
+
+  const lower: Point[] = scissor.flatMap(({ before, after }) =>
+    [before, after].map(({ x, y, z }): Point => [x, y + .05, z]));
+  const { door, at: mat } = homes.find(h => h.id === 'coil-houses-small-hours')!;
+  lower.push([62.9, 141.05, -101.38], south, north, [door.x, door.y, door.z], [mat.x, mat.y, mat.z]);
+  for (const [direction, path] of [['up', lower], ['down', [...lower].reverse()]] as const)
+    test('walk ' + direction + ' the switchbacks, stair and Small Hours threshold in one go', () => {
+      const w = new Walk(scene, at(path[0]));
+      try {
+        w.stand();
+        for (const p of path.slice(1)) {
+          const reached = w.go(p, .28, 4);
+          expect(reached, show(w.pos) + ' towards ' + p.join(', ')).toBe(true);
+        }
+        w.stand(20);
+        expect(w.safe && w.h.grounded && w.h.vital.hp === 100, show(w.pos)).toBe(true);
+      } finally { w.end(); }
+    }, 30000);
 
   for (const direction of ['up', 'down']) for (const x of [61.02, X, 63.78])
     for (const mode of ['walk', 'sprint', 'jump']) test(mode + ' ' + direction + ' between original slabs at x=' + x, () => {

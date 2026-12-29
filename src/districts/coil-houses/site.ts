@@ -3,7 +3,7 @@
 import { block } from '../../zone/rooms/street/block';
 
 export const street = block('coil-houses', 'hum-street', 6, 'Hum Street', [4, 6], [
-  ['small-hours', 'fight', 'rim', 'hum-street', [63, 148, -135.686, 0], 6.4, 5.6],
+  ['small-hours', 'fight', 'rim', 'coil-steps', [63, 148, -135.686, 0], 6.4, 5.6],
   ['reed', 'home', 'cut', 'hum-street', [-3.56141, 141.28999, -166.96645, 7.5], 4.4, 4],
   ['straightedge', 'home', 'cut', 'hum-street', [65.26209, 124, -107.03887, -87.08], 4.4, 4],
   ['two-wheels', 'home', 'cut', 'hum-street', [-22.06158, 133.63, -124.06908, 127.5], 3.2, 3.1],

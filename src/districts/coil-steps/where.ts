@@ -18,6 +18,30 @@ export const bench = { x: 64.69, y: MID, z: -119.97 };
 export const tender = { x: 64.55, y: MID, z: -119.04 };
 export const work = { x: 63.52, y: MID, z: bench.z };
 
+// The old stair starts beside Noodle Yard. Its tread centres, measured
+// on the standing city, shift east at each of the four banks. The last
+// bank is shorter and skips two treads on each flight.
+export const TURN = 2.916, yard = { x: 62.62, y: 64, z: -98.49 };
+const banks = [
+  [63.7, -98.537, 67.667, -98.739],
+  [64.449, -98.575, 68.416, -98.777],
+  [65.448, -98.626, 69.415, -98.828],
+  [67.181, -98.714, 70.506, -98.883],
+] as const;
+export const scissor = banks.flatMap(([x, z, u, v], bank) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const east = i % 2 === 0, rise = (bank === 3 ? 17 : 20) / 6, n = bank === 3 ? 16 : 18;
+    const floor = 64 + bank * 20 + i * rise, top = floor + rise;
+    const a = east ? x : u - .142, b = east ? z : v - 2.786;
+    const c = east ? u : x - .142, d = east ? v : z - 2.786;
+    const side = east ? 1 : -1;
+    return { bank, east, n, floor, top, step: rise / (n + 1),
+      low: { x: a, z: b }, high: { x: c, z: d },
+      before: { x: a - side, y: floor, z: b + side * .051 },
+      after: { x: c + side, y: top, z: d - side * .051 },
+    };
+  }));
+
 // A streamed bench owns its shaft. If a replacement loads first, a late
 // retirement must leave the replacement's handle alone.
 export class Shaft {
