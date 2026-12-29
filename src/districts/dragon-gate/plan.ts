@@ -63,7 +63,7 @@ export const PLAN: StreetPlan = {
  *  so a thumb held up from the opening square stays on the platform all the way to the car (boarding.ts). */
 export const NECK = [
   [-11.85, -5.95, 81, 82.8, 249.8], [-11.7, -6.1, 78.8, 81, 249.6], [-11.55, -6.25, 76.9, 78.8, 249.4],
-  [-11.45, -6.35, 75.1, 76.9, 249.2], [-11.35, -6.45, 73.25, 75.1, 249],
+  [-11.45, -6.35, 75.1, 76.9, 249.2], [-11.35, -6.45, 74.02, 75.1, 249],
 ] as const;
 /** what else of the houses is seen: a tower's kind of wall, without a ground floor. [house, side] */
 export const PLAIN_SIDES: readonly (readonly [string, Side])[] = [['tea', 'w'], ['corner', 'n'], ['corner', 'w'], ['corner', 'e'], ['w1', 'n'], ['w1', 's'], ['e1', 'n'], ['e1', 's'], ['w6', 's'], ['e6', 's'], ['south0', 'w']];

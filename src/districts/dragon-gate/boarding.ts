@@ -67,7 +67,7 @@ export function neck(b: Block): void {
     s.tube([[.075, 1.74, .08], [.245, 1.93, .08], [.415, 1.74, .08]], .032, AMBER, 6, true);
   });
   // The lamp at the car, on a crooked iron outside the passenger's path.
-  s.tube([[left + .1, top + 1, front + .1], [left + .1, 251.55, front + .1], [-9.6, 251.55, 73.5]], .04, IRON, 8);
-  s.tube([[-9.6, 251.4, 73.5], [-9.6, 251.65, 73.5]], .13, { scan: 'plain', tint: [1, .74, .42], glow: .75 }, 10, true);
-  s.lamp({ at: [-9.4, 251.3, 73.7], colour: [1, .62, .3], power: 30, reach: 8, kind: 'lamp' });
+  s.tube([[left + .1, top + 1, front + .1], [left + .1, 251.55, front + .1], [-9.6, 251.55, front + .12]], .04, IRON, 8);
+  s.tube([[-9.6, 251.4, front + .12], [-9.6, 251.65, front + .12]], .13, { scan: 'plain', tint: [1, .74, .42], glow: .75 }, 10, true);
+  s.lamp({ at: [-9.4, 251.3, front + .32], colour: [1, .62, .3], power: 30, reach: 8, kind: 'lamp' });
 }
