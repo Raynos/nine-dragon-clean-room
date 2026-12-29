@@ -3,6 +3,7 @@
 //
 // He shows only what would help this hero: up to three single pieces, each the next step up from what is worn in that place and dear enough to save for,
 // and a plain one wherever a plain one is better than nothing. What everything costs is in game/items.ts, against what a camp pays in pay.ts.
+import { MAX_LEVEL } from '../../combat/balance';
 import { Rng } from '../../core/rng';
 import { usable } from '../../bow/inventory';
 import { asks, BASE_IDS, BASES, better, canDiscard, PART, pictureOf, price, rework, ROOM, slotOf, stow, titleOf, UNIQUE_REWARDS, type BaseId, type Gear, type Grade, type Item, type Slot } from '../../game/items';
@@ -31,7 +32,7 @@ export interface Piece { /** the same all day, for this level */ key: string; it
 export function goods(id: string, seed: number, day: number, level: number, gear: Gear): Piece[] {
   const dice = new Rng(`${seed}/${id}/${day}/${level}`); dice.next(); const out: Piece[] = [], today: Slot[] = [...SLOTS]; today.splice(dice.int(0, SLOTS.length - 1), SLOTS.length - SINGLES);
   for (const slot of SLOTS) {
-    const all = basesOf(slot), [one, other] = [dice.pick(all), dice.pick(all)], item = (base: BaseId, grade: Grade, over = 0): Item => ({ id: 0, base, grade, level: level + over }), helps = (i: Item): boolean => better(i, gear, level) > 0;
+    const all = basesOf(slot), [one, other] = [dice.pick(all), dice.pick(all)], item = (base: BaseId, grade: Grade, over = 0): Item => ({ id: 0, base, grade, level: Math.min(MAX_LEVEL, level + over) }), helps = (i: Item): boolean => better(i, gear, level) > 0;
     const cheap = item(one, 0); if (helps(cheap)) out.push({ key: `${day}/${id}/${level}/${slot}/0`, item: cheap, single: false });
     const step = today.includes(slot) ? STEPS.map(([grade, over]) => item(other, grade, over)).find(helps) : undefined; if (step) out.push({ key: `${day}/${id}/${level}/${slot}`, item: step, single: true });
   }
