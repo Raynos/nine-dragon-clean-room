@@ -9,9 +9,11 @@ import { ROOMS } from '../look/parts/panes';
 import { pipes, window } from '../look/parts/parts';
 import type { Paint, Shape } from '../look/parts/shape';
 import { dyed, p } from '../look/things/make';
-import { fills, hangs, type Behind, type Home } from './form';
+import { fills, hangs, type Bay, type Behind, type Home } from './form';
 import { lampOf, seedOf } from './middle';
 import { hash } from './plain';
+import { household, type Household } from './households';
+import { joinery, openLeaves } from './joinery';
 
 const ROOM: Record<Home, number> = { living: ROOMS.living, kitchen: ROOMS.kitchen, bedroom: ROOMS.bedroom, workshop: ROOMS.workshop, corridor: ROOMS.corridor, mahjong: ROOMS.mahjong };
 type RGB = readonly [number, number, number];
@@ -23,22 +25,31 @@ const FRAME = p('metal-green', [1.2, 1.25, 1.15], { wet: .3, grime: .6 }), SLAB 
 /** what the panes since `from` show: the same room, lamp and curtain as the front has from afar (src/look/parts/middle.ts, glassMaterial) */
 function shows(s: Shape, from: number, seed: number, o: { room?: number; lit: number; hue: number; curtain?: number; somebody?: boolean; cloth?: number }): void { for (let i = from; i < s.panes.length; i++) { const q = s.panes[i]!; s.panes[i] = { ...q, room: (o.room ?? q.room) + (o.somebody ? 16 : 0), lit: o.lit, colour: [o.hue, Math.round(Math.min(1, o.curtain ?? 0) * 7), o.cloth ?? seedOf(seed)] }; } }
 /** glass with its room in a hole `wide` by `high`: with frames and a sill, or from farther off with plain bars, as many of them */
-function glass(s: Shape, level: 0 | 1, wide: number, high: number, behind: Behind, sill: boolean, seed: number): void {
+function glass(s: Shape, level: 0 | 1, wide: number, high: number, behind: Behind, sill: boolean, seed: number, fit?: { bay: Bay; home: Household; phone: boolean }): void {
   const from = s.panes.length, room = ROOM[behind.home], lit = behind.lit && .25 + .75 * behind.lit, n = Math.max(1, Math.round(wide / .8));
-  if (level === 0) window(s, { at: [-wide / 2, 0], wide, tall: high, lit, room, sill, panes: n, tint: ([[1.2, 1.25, 1.15], [.9, 1.3, 1.1], [1.6, 1.5, 1.35], [.7, .9, 1.1]] as const)[seed % 4] });
+  if (fit) {
+    s.pane({ at: [-wide / 2, 0, -.13], wide, tall: high, room, lit });
+    joinery(s, fit.bay, fit.home, level, fit.phone, sill, n);
+  } else if (level === 0) window(s, { at: [-wide / 2, 0], wide, tall: high, lit, room, sill, panes: n, tint: ([[1.2, 1.25, 1.15], [.9, 1.3, 1.1], [1.6, 1.5, 1.35], [.7, .9, 1.1]] as const)[seed % 4] });
   else {
     s.pane({ at: [-wide / 2, 0, -.13], wide, tall: high, room, lit }); const bar = (a: number, b: number, c: number, d: number): void => { s.quad([a, b, -.09], [c, b, -.09], [c, d, -.09], [a, d, -.09], FRAME); };
     for (let i = 0; i <= n; i++) { const x = -wide / 2 + wide * i / n; bar(Math.max(-wide / 2, x - .03), 0, Math.min(wide / 2, x + .03), high); } bar(-wide / 2, high * .68 - .03, wide / 2, high * .68 + .03); if (sill) s.box([-wide / 2 - .09, -.09, 0], [wide / 2 + .09, 0, .13], SLAB, { skip: 'zxX' });
   }
   shows(s, from, seed, { room, lit, hue: behind.own?.lamp ?? lampOf(behind.hue), curtain: behind.curtain, somebody: !!behind.somebody, ...(behind.own && { cloth: behind.own.cloth }) });
 }
-fills('window', (b, f, bay, { level, seat }) => {
-  const { wide, high } = bay.hole!; glass(b.walls, level, wide, high, f.behind, !seat, bay.seed); if (f.kind !== 'shutters') return;
+fills('window', (b, f, bay, { level, seat, phone }) => {
+  const { wide, high } = bay.hole!, home = !seat ? household(bay) : undefined;
+  glass(b.walls, level, wide, high, f.behind, !seat, bay.seed, home && { bay, home, phone });
+  if (f.kind !== 'shutters') return;
+  if (home) { openLeaves(b.walls, bay, home, level); return; }
   // its two leaves stand open against the wall
   const wood = dyed(gay(bay.seed * 7 + 61, .8), { grime: .5, wet: .2 }), w = Math.min(wide * .46, (bay.wide - wide) / 2 - .04); if (w < .1) return;
   for (const e of [-1, 1]) { const x = e < 0 ? -wide / 2 - w - .02 : wide / 2 + .02; b.walls.box([x, -.03, .015], [x + w, high + .03, .05], wood, { skip: 'z', bevel: level ? 0 : .008 }); if (level === 0) for (let y = .08; y < high - .06; y += .09) b.walls.box([x + .05, y, .05], [x + w - .05, y + .03, .066], wood, { skip: 'z' }); }
 });
-fills('balcony', (b, f, bay, { level, out }) => { const { wide, high } = bay.hole!; glass(b.walls, level, wide, high, f.behind, false, bay.seed); homeBalcony(b.walls, { seed: bay.seed, wide: bay.wide * .88, out: Math.min(.95, out), far: level === 1, low: f.rail !== 'cage', kind: f.rail === 'bars' ? 'rail' : f.rail, same: true, ...(level === 0 && { leaves: b.leaves }) }); });
+fills('balcony', (b, f, bay, { level, out, phone }) => {
+  const { wide, high } = bay.hole!, home = household(bay);
+  glass(b.walls, level, wide, high, f.behind, false, bay.seed, home && { bay, home, phone });
+  homeBalcony(b.walls, { seed: bay.seed, wide: bay.wide * .88, out: Math.min(.95, out), far: level === 1, low: f.rail !== 'cage', kind: f.rail === 'bars' ? 'rail' : f.rail, same: true, ...(level === 0 && { leaves: b.leaves }) }); });
 fills('box', (b, f, bay, { level }) => {
   const w = bay.wide * .44, h = bay.high * .8, s = b.walls, d = f.out, skin = f.tin ? TIN : SLAB; s.box([-w, .1, 0], [w, .9, d], skin, { skip: 'z' }); s.box([-w, h - .15, 0], [w, h, d + .06], skin, { skip: 'z' });
   for (const e of [-1, 1]) s.box([e < 0 ? -w : w - .08, .9, 0], [e < 0 ? -w + .08 : w, h - .15, d], skin, { skip: 'zyY' }); s.at([0, .9, d - .02], 0, () => { glass(s, level, 2 * w - .16, h - 1.05, f.behind, false, bay.seed); });

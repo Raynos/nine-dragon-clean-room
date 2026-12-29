@@ -8,6 +8,7 @@ import { ROOMS } from '../look/parts/panes';
 import { SELLS, signShape, type Trade } from '../look/doors/fronts';
 import { SIGNS } from '../look/signs';
 import { hash, ofTower, washOf } from './plain';
+import { household, leafWidth } from './households';
 import { inCity, type Bay, type Behind, type Front, type Home, type Hung } from './form';
 
 /** what a corner's first byte says. `wall`: by is its colour, last byte its shade; tone is the wall's kind, how far along its window a corner lies, that window's number, and the wall's own. `glass`: at is where on the pane, last byte its light; by is its size in fortieths of a metre, its room (and 16 if somebody is in it), and its lamp's colour times 8 with its curtain.
@@ -76,16 +77,24 @@ export class Middle {
     if (h) {
       const x = b.x + h.x, y = b.y + h.y, w = h.wide, t = h.high, mid = x + w / 2, o = f.before;
       if (o) for (const [l, r] of [[x - .1, x], [x + w, x + w + .1]] as const) this.box(l, y, 0, r, y + t + .08, o, TIN, { under: false }); if (o) this.box(x, y + t, 0, x + w, y + t + .08, o, TIN, { sides: false });
+      const home = household(b);
       if (q.is === 'window' || q.is === 'balcony') this.window(x, y, w, t, .02, q.behind, b.seed);
+      if (home) {
+        // Combine the same screen with the original glass. The opaque
+        // rectangle replaces the narrow top face of the distant sill.
+        const l = mid + home.left, r = mid + home.right, low = y + home.foot, top = y + home.top;
+        this.face([[l, low, .045], [r, low, .045], [r, top, .045], [l, top, .045]],
+          IS.part, home.paint, [.65, .65, .9, .9], r - l, top - low, home.flat);
+      }
       if (q.is === 'window') {
-        this.box(x - .1, y - .1, 0, x + w + .1, y, .16, SLAB, { sides: false, under: false });
-        if (q.kind === 'shutters') { const e = Math.min(w * .46, (b.wide - w) / 2 - .04); if (e > .1) for (const p of [x - e - .02, x + w + .02]) this.face([[p, y - .03, .05], [p + e, y - .03, .05], [p + e, y + t + .03, .05], [p, y + t + .03, .05]], IS.ribs, dye, [.8, .8, 1, 1], e, t, b.seed); }
+        this.box(x - .1, y - .1, 0, x + w + .1, y, .16, SLAB, { sides: false, under: false, top: !home });
+        if (q.kind === 'shutters') { const e = home ? leafWidth(b) : Math.min(w * .46, (b.wide - w) / 2 - .04); if (e > .1) for (const p of [x - e - .02, x + w + .02]) this.face([[p, y - .03, .05], [p + e, y - .03, .05], [p + e, y + t + .03, .05], [p, y + t + .03, .05]], IS.ribs, home?.paint ?? dye, [.8, .8, 1, 1], e, t, b.seed); }
       } else if (q.is === 'balcony') {
         const l = b.x + b.wide * .06, r = b.x + b.wide * .94, o = .95, foot = y - .04, top = y + 1; this.box(l, foot - .14, 0, r, foot, o, SLAB, { big: true }); const low = Math.max(b.shadeFrom ?? 0, foot - 1.3);
         if (low < foot - .14) this.wall(b, wash, l - .05, low, r + .05, foot - .14, .008, .3, 1);
-        if (q.rail === 'wall') { const c: RGB = hash(b.seed + 89) < .5 ? [wash[0] * 1.15, wash[1] * 1.15, wash[2] * 1.15] : dye; this.box(l, foot, o - .08, r, top, o, c, { under: false, sides: false, seed: b.seed, big: true }); for (const e of [l, r]) this.face([[e, foot, 0], [e, foot, o], [e, top, o], [e, top, 0]], IS.part, c, [.4, .7, .85, .6], o, 1); }
-        else { this.face([[l, foot, o], [r, foot, o], [r, top, o], [l, top, o]], IS.bars, IRON, [1, 1, 1, 1], r - l, 1); for (const e of [l, r]) this.face([[e, foot, 0], [e, foot, o], [e, top, o], [e, top, 0]], IS.bars, IRON, [.6, 1, 1, .6], o, 1); this.box(l, top - .02, o - .05, r, top + .03, o + .01, IRON, { sides: false, under: false }); }
-        if (hash(b.seed + 7) < .4 && !phone) { const c = l + (r - l) * (.12 + .5 * hash(b.seed + 8)); this.box(c, foot, .2, c + .5, foot + .7 + .5 * hash(b.seed + 9), .7, pick([[.16, .1, .06], [.05, .11, .04], [.2, .2, .2]] as RGB[], b.seed + 10), { under: false }); }
+        if (q.rail === 'wall') { const c: RGB = hash(b.seed + 89) < .5 ? [wash[0] * 1.15, wash[1] * 1.15, wash[2] * 1.15] : dye; this.box(l, foot, o - .08, r, top, o, c, { under: false, sides: false, top: !home, seed: b.seed, big: true }); for (const e of [l, r]) this.face([[e, foot, 0], [e, foot, o], [e, top, o], [e, top, 0]], IS.part, c, [.4, .7, .85, .6], o, 1); }
+        else { this.face([[l, foot, o], [r, foot, o], [r, top, o], [l, top, o]], IS.bars, IRON, [1, 1, 1, 1], r - l, 1); for (const e of [l, r]) this.face([[e, foot, 0], [e, foot, o], [e, top, o], [e, top, 0]], IS.bars, IRON, [.6, 1, 1, .6], o, 1); this.box(l, top - .02, o - .05, r, top + .03, o + .01, IRON, { sides: false, under: false, top: !home }); }
+        if (!home && hash(b.seed + 7) < .4 && !phone) { const c = l + (r - l) * (.12 + .5 * hash(b.seed + 8)); this.box(c, foot, .2, c + .5, foot + .7 + .5 * hash(b.seed + 9), .7, pick([[.16, .1, .06], [.05, .11, .04], [.2, .2, .2]] as RGB[], b.seed + 10), { under: false }); }
       } else if (q.is === 'shutter') {
         const up = (q.up ?? 0) * t; this.face([[x, y + up, .02], [x + w, y + up, .02], [x + w, y + t, .02], [x, y + t, .02]], IS.ribs, SHUTTERS[Math.floor(dice(b.seed * 5 + 3)() * SHUTTERS.length)]!, [.75, .75, .5, .5], w, t - up, b.seed); if (up > .1) this.pane(x, y, w, up, .015, ROOMS.workshop, .5, 0, 0, false, b.seed);
       } else if (q.is === 'door') {
