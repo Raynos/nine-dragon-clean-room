@@ -1,0 +1,35 @@
+import { Box3, Scene } from 'three/webgpu';
+import { expect, test } from 'vitest';
+import { Scenery } from '../../src/zone/neighbourhood/scenery';
+import { TOWEL } from '../../src/zone/neighbourhood/west-market/jobs';
+import { laundry } from '../../src/zone/neighbourhood/west-market/laundry';
+import { stops } from '../../src/zone/neighbourhood/west-market/stops';
+import type { Zone } from '../../src/zone/open';
+import { streetLife } from '../../src/zone/street-life';
+import { SaveShelf } from './saves/shelf';
+
+test('the stolen towel hangs on the same rope as its owner’s place, at either end of the waiting load', async () => {
+  const scene = new Scene(), visit = new SaveShelf().visit(), life=streetLife(visit);
+  const s = new Scenery({ game:{ scene }, near:()=>true, visit } as unknown as Zone, life);
+  laundry(s);
+  await s.ready();
+  const item = (id:string)=>scene.getObjectByName('market/'+id)!;
+  const line=new Box3().setFromObject(item('towel-line'));
+  const checks=item('checks'),rice=item('waiting');
+  expect(line.containsPoint(checks.position)).toBe(true);
+  expect(checks.position.x).toBe(stops.towel.x);
+  expect(rice.position.x).toBe(stops.hook.x);
+  life.start(TOWEL,{step:'take',occurrence:1,load:'checks'});
+  s.draw();
+  expect(checks.visible).toBe(false);
+  expect(rice.visible).toBe(true);
+  expect(rice.position.x).toBe(stops.towel.x);
+  life.finish(TOWEL,1,{result:'won',choice:'checks'});
+  s.draw();
+  expect(rice.visible).toBe(false);
+  expect(checks.visible).toBe(true);
+  expect(checks.position.x).toBe(stops.hook.x);
+  expect(line.containsPoint(checks.position)).toBe(true);
+  s.end();
+  expect(scene.children).toHaveLength(0);
+});
