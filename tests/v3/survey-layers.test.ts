@@ -7,6 +7,19 @@ import { field } from '../../tools/survey/v3/volume.mjs';
 import { layers, volumes } from '../../tools/survey/v3/layers.mjs';
 // @ts-expect-error Offline survey tools are JavaScript.
 import { reverseGraph } from '../../tools/survey/v3/paths.mjs';
+// @ts-expect-error Offline survey tools are JavaScript.
+import { gapFrames } from '../../tools/survey/v3/contact.mjs';
+
+test('repeat the original approach from either survey format without running the script', () => {
+  const view = ['first-station', [-80, 64.05, 1, 90], 2208, 18, 1600, 'x08-y03-z13'];
+  const shots = gapFrames(JSON.stringify([view]));
+  expect(shots[0]).toMatchObject({ id: 'gaps/gap-first-station', at: view[1], where: view[5], hud: false, measure: true });
+  const script = '// Generated\nwindow.cityMap = ' + JSON.stringify({ stops: [view] }) + ';\n';
+  expect(gapFrames(script)).toEqual(shots);
+  expect(() => gapFrames(script + 'throw 1')).toThrow();
+  expect(() => gapFrames(JSON.stringify([view, view]))).toThrow();
+  expect(() => gapFrames(JSON.stringify([['../up', ...view.slice(1)]]))).toThrow();
+});
 
 const box = (x: number, right: number) => ({ min: { x, y: 0, z: -4 }, max: { x: right, y: 8, z: 4 } });
 

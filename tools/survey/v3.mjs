@@ -69,6 +69,12 @@ function census(out, city, root) {
 }
 
 async function main([verb, folder, sourcePath, tier, ...args]) {
+  if (verb === 'gaps') {
+    if (!folder || !sourcePath || tier) throw new Error('Use gaps <map-data.js or cameras.json> <empty scratch folder>');
+    const { gapKit } = await import('./v3/contact.mjs');
+    console.log(JSON.stringify(gapKit(folder, sourcePath)));
+    return;
+  }
   if (verb === 'kit') {
     const { kit } = await import('./v3/contact.mjs');
     console.log(JSON.stringify(kit(folder, sourcePath, tier, ...args)));
