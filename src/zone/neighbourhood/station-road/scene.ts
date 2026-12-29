@@ -1,4 +1,5 @@
 import type { Scenery } from '../scenery';
+import { brass } from './brass';
 import { moons } from './moons';
 import { marked } from './marked';
 import { people } from './shift';
@@ -9,4 +10,5 @@ export function show(street: Scenery) {
   moons(street);
   people(street);
   marked(street);
+  brass(street);
 }

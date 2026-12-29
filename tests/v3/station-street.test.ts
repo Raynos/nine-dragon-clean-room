@@ -3,6 +3,7 @@ import { expect, test } from 'vitest';
 import type { Zone } from '../../src/zone/open';
 import { guestsIn } from '../../src/zone/people';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
+import { board, punch } from '../../src/zone/neighbourhood/station-road/jobs';
 import lane from '../../src/zone/neighbourhood/station-road/orders';
 import { stub, STUB } from '../../src/zone/neighbourhood/station-road/stub';
 import { take, turn } from '../../src/zone/neighbourhood/work';
@@ -110,5 +111,32 @@ test.each(['table','shelf'])('New Tower sends back the %s decision only when the
   expect(get('original seat chart').visible).toBe(choice==='table');
   expect(get('returned tags').visible).toBe(choice==='shelf');
   expect(life.read(STUB)).toBeUndefined();
+  street.end();
+});
+
+test.each([false,true])('the real brass leaves the slot, slides, and stays on the right, phone %s',async phone=>{
+  const {life,visit,get,tick,street}=await load(phone);
+  const visible=(name:string)=>get(name).visible;
+  expect(visible('station fittings')).toBe(true);
+  expect(visible('loose arrow')).toBe(true);
+  expect(visible('shadow arrow')).toBe(false);
+  const work=(work:typeof board,index=0)=>{
+    const now=visit.city.clock.now;
+    expect(take(life,work,turn(life,work,now)!,index,now)?.changed).toBe(true);
+    tick(.05);
+  };
+  work(board);
+  expect(visible('loose arrow')).toBe(false);
+  expect(visible('shadow arrow')).toBe(true);
+  const arrow=get('shadow arrow'), middle=arrow.position.clone();
+  work(board);
+  expect(arrow.position.z-middle.z).toBeCloseTo(.21,3);
+  work(board);
+  expect(visible('favourite stop')).toBe(false);
+  work(punch,2);
+  tick(120);
+  expect(visible('favourite stop')).toBe(true);
+  expect(arrow.position.z-middle.z).toBeCloseTo(.21,3);
+  expect(visible('loose arrow')).toBe(false);
   street.end();
 });
