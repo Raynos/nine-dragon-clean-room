@@ -11,3 +11,10 @@ export const rim = lineOf(RIM), shops = lineOf(SHOPS);
 /** the paper moons over the road, z */ export const MOONS = [143.4, 150.6, 157.8, 165, 172.2] as const;
 /** benches at the rail: he who sits looks over the gorge */ export const BENCHES: readonly (readonly [x: number, z: number, turn: number])[] = [[213.6, 142.8, -98], [214.5, 150.4, -97], [215.6, 160.2, -95], [216.2, 167.4, -94]];
 /** the noodle stall: x, z, turn */ export const STALL = [219.6, 153.2, -97] as const;
+
+/** In the gaps between the paper moons. Form the crosswalks and cut
+ * the existing rail from these same points. */
+export const MOON_GATES = [
+  { z: 152.94, width: 2.24, level: 0 },
+  { z: 161.91, width: 1.96, level: 1 },
+] as const;
