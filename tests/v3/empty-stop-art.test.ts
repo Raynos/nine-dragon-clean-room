@@ -8,11 +8,52 @@ import { rig } from '../../src/zone/neighbourhood/kitchen-line/rig';
 import { kitchens } from '../../src/zone/neighbourhood/kitchen-line/pier';
 import { paper, slipWay } from '../../src/zone/neighbourhood/kitchen-line/slip';
 import { EMPTY } from '../../src/zone/neighbourhood/kitchen-line/supper';
+import { BLANK } from '../../src/zone/neighbourhood/kitchen-line/timetable';
+import { breath, trail } from '../../src/zone/neighbourhood/kitchen-line/trail';
 import { WINDOWS } from '../../src/zone/neighbourhood/kitchen-line/jobs';
 import { BOWL } from '../../src/zone/neighbourhood/meal-rail/orders';
 import { streetLife } from '../../src/zone/street-life';
 import type { Zone } from '../../src/zone/open';
 import { SaveShelf } from './saves/shelf';
+
+test('the cloth and steam agree on two short breaths and one long every cycle', () => {
+  const lengths:number[]=[];
+  let previous=0;
+  for(let n=0;n<480;n++) {
+    const t=(n+.5)/100, first=breath(t);
+    expect(breath(4.8+t)).toBeCloseTo(first,6);
+    if(first>.5 && previous<=.5) lengths.push(0);
+    if(first>.5) lengths[lengths.length-1]!++;
+    previous=first;
+  }
+  expect(lengths).toHaveLength(3);
+  expect(lengths[0]).toBe(lengths[1]);
+  expect(lengths[2]).toBeGreaterThan(3*lengths[0]!);
+});
+
+test('turning the scrap leaves it turned, and only the invitation opens behind the last cook', () => {
+  const visit=new SaveShelf().visit(), life=streetLife(visit), scene=new Scene();
+  const street=new Scenery({visit,game:{scene},near:()=>true} as unknown as Zone,life);
+  const group=(name:string)=>scene.getObjectByName('kitchen/'+name)!;
+  try {
+    trail(street);
+    life.start(BLANK,{occurrence:1,step:'high'});
+    street.draw();
+    expect(group('torn corner').rotation.x).toBeLessThan(.5);
+    const closed=group('invitation').rotation.y;
+    life.advance(BLANK,1,{step:'cross'});
+    street.draw();
+    expect(group('torn corner').rotation.x).toBeCloseTo(.82);
+    expect(group('invitation').rotation.y).toBe(closed);
+    life.advance(BLANK,1,{step:'unfold'});
+    life.finish(BLANK,1,{result:'won',choice:'seat'});
+    visit.city.clock.tick(1);
+    street.draw();
+    expect(closed-group('invitation').rotation.y).toBeCloseTo(2.95);
+    expect(group('other half').visible && group('roof clamp').visible).toBe(true);
+  } finally { street.end(); }
+  expect(scene.children).toHaveLength(0);
+});
 
 test('the two pulleys take the paper around the west corner of the actual plinth', () => {
   const prev=paper(0);
