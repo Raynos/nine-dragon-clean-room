@@ -1,5 +1,7 @@
 import { existsSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { ferries, returns } from '../../src/districts/tile-post/potters-shade-stamps';
+import { Shape } from '../../src/look/parts/shape';
 import { M } from '../../src/metrics';
 import { whose } from '../../src/zone/city/district';
 import { groundOf } from '../../src/zone/city/territory';
@@ -30,6 +32,51 @@ describe.runIf(existsSync(film))('the two shades under the spiral', () => {
   let scene: Scene;
   beforeAll(async () => { scene = await (await loadCity())(at(stage), 54); }, 90000);
   afterAll(() => { scene?.place.phys.world.free(); });
+  for (const phone of [true, false]) test('the worn tiles follow the slab and return underneath the two actual landings, phone=' + phone, () => {
+    const s = new Shape(), { phys } = scene.place;
+    ferries(s, phone);
+    const g = s.build(), pos = g.getAttribute('position');
+    let floors = 0, soffits = 0, tops = 0;
+    const misses: string[] = [];
+    try {
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+        const point = [x, y, z].map(q => q.toFixed(3)).join();
+        if (y < 66) {
+          if (Math.abs(x) > 12.375 || Math.abs(z + 140) > 12.375) {
+            if (y < 64 || y > 64.22 || Math.max(Math.abs(x), Math.abs(z + 140)) > 12.396)
+              misses.push('drain ' + point);
+            continue;
+          }
+          if (y < 64.2) continue;
+          const ground = phys.below(x, 64.24, z, .32);
+          if (!ground || Math.abs(ground.t - .04) > .001 || y > 64.22) misses.push('pavement ' + point);
+          floors++;
+          continue;
+        }
+        const [X, Y, Z, turn] = returns[x < 3 ? 0 : 1]!;
+        const t = turn * Math.PI / 180, depth = (x - X) * Math.sin(t) + (z - Z) * Math.cos(t);
+        if (depth > 1.299) {
+          if (depth > 1.365) misses.push('lip ' + point);
+        } else if (y < Y - .2) {
+          const beam = phys.cast(x, Y - .25, z, 0, 1, 0, .2);
+          const down = phys.below(x, Y - .25, z, 20);
+          if (!beam || Math.abs(beam.t - .05) > .001 || !down || down.t < 2.2)
+            misses.push('soffit ' + point + ' ' + [beam?.t, down?.t].join());
+          soffits++;
+        } else if (y > Y + .2) {
+          const top = phys.below(x, Y + .25, z, .2);
+          if (!top || Math.abs(top.t - .05) > .001 || y > Y + .22) misses.push('step ' + point);
+          tops++;
+        }
+      }
+      console.log({ floors, soffits, tops, missed: misses.length });
+      expect(misses.slice(0, 8)).toEqual([]);
+      expect(floors).toBeGreaterThan(300);
+      expect(soffits).toBeGreaterThan(100);
+      expect(tops).toBeGreaterThan(10);
+    } finally { g.dispose(); }
+  });
   for (const roams of [false, true]) for (const reverse of [false, true])
     test('walk the pinch, reverse=' + reverse + ', free=' + roams, () => {
       const stops = reverse ? [...path].reverse() : path;

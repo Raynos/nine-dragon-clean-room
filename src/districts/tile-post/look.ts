@@ -1,5 +1,38 @@
+import type { Asked, Looks } from '../../zone/city/district';
 import { streetLook } from '../../zone/rooms/street/look';
+import { levers } from './potters-shade-balance';
+import { Balance, hourAt, pivot, potter } from './potters-shade-hours';
 import { houses } from './shapes';
 import { zone } from './zone';
 
-export const load = streetLook(zone, houses);
+const shops = streetLook(zone, houses);
+export async function load(o: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> {
+  const street = await shops(o), scale = new Balance();
+  return { ...street,
+    look: { ...street.look!, movers: [...street.look?.movers ?? [], ...levers(scale)] },
+    begin(game) {
+      let close = false, retired = false;
+      const { hero } = game;
+      return {
+        tick(dt) {
+          if (retired) return;
+          const p = hero.pos;
+          if (Math.abs(p.x - potter.x) > 14 || Math.abs(p.z - potter.z) > 14 || Math.abs(p.y - potter.y) > 9) {
+            if (close) scale.reset();
+            close = false;
+            return;
+          }
+          const hour = hourAt(hero);
+          if (hour === undefined) {
+            if (close) scale.reset();
+            close = false;
+            return;
+          }
+          close = true;
+          if (scale.step(dt, p, hero.grounded && !hero.dead, hour)) game.sound('lever', pivot);
+        },
+        stop() { retired = true; scale.reset(); },
+      };
+    },
+  };
+}
