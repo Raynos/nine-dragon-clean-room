@@ -45,6 +45,34 @@ describe.skipIf(!process.env.CITY && !existsSync(film))('street openings in the 
     try { both(scene, market, .26); } finally { scene.place.phys.world.free(); }
   }, 60000);
 
+  test('a fast approach to either meter turn stays over its real landing', async () => {
+    const scene = await city(at([-222, 450, -169]), 32);
+    try {
+      // Long enough to carry a runner beyond the second turn. These angles
+      // left both ends of the stair, even in the fully streamed city.
+      for (const [x, z, heading] of [[-225.97, -171.64, 48], [-225.73, -166.5, 138], [-224.67, -160, 168],
+        [-226.02, -172.45, 42.55], [-225.985, -171.64, 42.36]]) {
+        for (const mode of ['run', 'dodge', 'twice']) {
+          const aim = Math.PI * heading / 180;
+          const walk = new Walk(scene, { x, z, y: 450.1 }, mode !== 'twice');
+          try {
+            walk.stand(12);
+            let low = walk.pos.y;
+            for (let i = 0; i < 144; i++) {
+              if (mode === 'twice' && (i % 70 === 14 || i % 70 === 34)) walk.pad.press('jump');
+              else if (i % 5 === 0) walk.pad.release('jump');
+              if (mode === 'dodge' && i % 45 === 14) walk.pad.press('dodge');
+              else if (i % 5 === 0) walk.pad.release('dodge');
+              walk.step(Math.sin(aim), Math.cos(aim));
+              low = Math.min(low, walk.pos.y);
+            }
+            expect([walk.safe, low > 446], mode + ' from ' + z + ' to ' + show(walk.pos)).toEqual([true, true]);
+          } finally { walk.end(); }
+        }
+      }
+    } finally { scene.place.phys.world.free(); }
+  }, 60000);
+
   test('turn onto the public stair or run straight at its facing rail', async () => {
     const scene = await city(at([-222, 450, -169]), 25);
     try {

@@ -5,7 +5,7 @@ import { bar } from '../../zone/city/railing';
 import type { Paint, Shape } from '../../look/parts/shape';
 import { IRON, OCHRE, RED, WOOD } from './engine';
 import type { Flat } from './shapes';
-import { LIP, ROAD, type V2 } from './where';
+import { LIP, ROAD, STAIR, STRING, type V2 } from './where';
 
 type Bay = readonly [V2, V2];
 /** A length of the existing handrail. */
@@ -14,7 +14,13 @@ function span(line: number, i: number, z0: number, z1: number): Bay {
   const at = (d: number): V2 => [x + (to - x) * (d - z) / (end - z), d];
   return [at(z0), at(z1)];
 }
+// Close the exposed ends, leaving the public way along the west side of
+// STRING and across the 1.50 m slab (26774) to the first descending flight.
+// Cap both impact lines with the same open timber stays as the next two bays.
+const METER: Bay = [[-224.59, STRING[0][1]], STRING[0]];
+const TURN: Bay = [[-223.4, -164.08], [-219.98, -164.08]];
 const BAYS: readonly Bay[] = [
+  METER, STRING, TURN,
   span(0, 1, -148, -142.5), span(0, 0, -161, -155),
   [LIP[4]![1]!, LIP[4]![2]!], [LIP[2]![0]!, LIP[2]![1]!],
   // Across the wind reader's door, above the lamp, with a post either side of the hut.
@@ -48,6 +54,11 @@ export function stays(s?: Shape): Flat[] {
 // The public stair has a metre of wall here, flush with the road on the far side of a shallow dip.
 // Further south, pick up the landing rail again below engine five and at the foot of its flight.
 const LANDINGS: readonly (readonly [number, readonly V2[]])[] = [
+  [ROAD, METER],
+  [ROAD, [LIP[0]![0]!, ...TURN, [-219.98, -165.49], [-221.18, -165.49]]],
+  // The uphill side of the open gorge entrance. Keep its centre clear
+  // all the way to the first wall of the public stair.
+  [ROAD, [[STAIR.x, STAIR.north], [-220.56, -187.57]]],
   [ROAD, [[-224.86, -176.34], [-218.85, -176.67]]],
   [441.62, [[-218.99, -107.84], [-219.35, -106.4]]],
   [438.88, [[-219.42, -102.1], [-219.85, -96.25], [-219.96, -93], [-221.8, -93.07]]],

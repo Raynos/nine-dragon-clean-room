@@ -44,7 +44,7 @@ export const RAIL: readonly V2[] = [...NEAR, ...FAR];
 const returnAt = (z: number): V2 => [-224.7 + .3 * (z + 172) / 6.5, z];
 /** Fold the facing rail down the side of the opening. The return turns
  * south along this rail before reaching the head of the first flight. */
-export const STRING: readonly [V2, V2] = [[-223.08, -171.2], [-223.08, -165.73]];
+export const STRING: readonly [V2, V2] = [[-223.08, -169.53], [-223.08, -165.73]];
 /** The open edge over the gorge, each list from north to south. The first two are the houses' and the sheds', with the gangway to the Last Stair between them; the others are the
  *  north's: round the end of the rock to the wind reader's hut, from there to the stair, and from the stair to the houses */
 export const LIP: readonly (readonly V2[])[] = [[[-223.4, -163.4], [-223.3, -150], [-223.1, -138], [-223, -126.4]], SKY ? [...NEAR, gap(-1)] : RAIL,

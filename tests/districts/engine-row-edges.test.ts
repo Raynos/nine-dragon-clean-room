@@ -19,6 +19,7 @@ import { Edge, closed, gateSolid } from '../../src/zone/city/edge';
 import { zone } from '../../src/districts/engine-row/zone';
 import { STANDS as SKY } from '../../src/districts/sky-cable/gap';
 import { barred, ground as landing } from '../../src/districts/sky-cable/made';
+import { solidsOf } from '../../src/page/pieces';
 import { CodePad } from '../../src/move/climb-bot';
 import { Climber } from '../../src/move/climber';
 
@@ -32,6 +33,27 @@ function rim(z: number): [number, number] {
 /** the city's own ground, houses, engine feet and gangway, as they stand there */
 function city(): Solid[] {
   const out: Solid[] = [], step = .5; for (let z = -226.6; z < -88.1; z += step) { const [w, e] = rim(z + step / 2); out.push(box(w, e, 446, ROAD, z, z + step)); }
+  // The rock carries the west approach to the meters beyond the return
+  // in the ironwork. RockLand.height is 450 to x = -223.25 on all of
+  // these rows. Stop there, before the rock drops away under the flight.
+  out.push(box(-224.65, -223.25, 446, 450, -169.53, -165.5));
+  // The gap in the lip at the meters leads onto the public stair. Its
+  // two turns sit beyond rim(). Use the real slabs and the 15 treads
+  // between them. Keep the void under and beside the open flight.
+  for (const [x, y, z, w, h, d, yaw] of [
+    [-226.616, 449.7, -168.083, 7.853, .75, 4.43, -86.684],
+    [-222.678, 449.875, -164.807, 1.5, .35, 5.5, -89.875],
+    [-222.405, 447.085, -170.358, 1.5, .35, 5.6, -89.875],
+  ]) {
+    const slab = box(x - w / 2, x + w / 2, y - h / 2, y + h / 2, z - d / 2, z + d / 2);
+    out.push(turned(slab, yaw * Math.PI / 180));
+  }
+  out.push(...solidsOf({
+    id: '26775', g: '3495', shape: 'bar', kind: '', dist: 0, mat: 'steel',
+    c: [-221.809, 448.468, -167.584], size: [5.107, .2, 1.15], yaw: -89.875,
+    ends: [[-221.813, 447.098, -169.675], [-221.804, 449.869, -165.385]], thick: [.2, 1.15],
+    steps: { n: 15, deep: .27, wide: 1.15, first: [-221.813, 447.434, -169.474], last: [-221.805, 449.876, -165.694] },
+  }, 26775));
   for (const h of HOUSES) out.push(box(h.x - h.deep, h.x, ROAD, h.top, h.north, h.south));
   for (const h of SHEDS) out.push(box(h.x0, h.x1, ROAD, h.top, h.z0, h.z1)); out.push(box(-224.9, -213.6, 449.4, 450, -187.2, -183.6));
   for (const e of ENGINES) for (const u of [-1, 1]) for (const v of [-1, 1]) { const [x, , z] = by(e, u * 3.2, v * 3.2); out.push(turned(box(x - 1.55, x + 1.55, 449, 450.4, z - 1.55, z + 1.55), e.turn * Math.PI / 180)); }
@@ -57,6 +79,7 @@ function tries(p: { x: number; y: number; z: number }, a: number, how: How, secs
     if (jumps || opens && n === 30) pad.press('jump'); else if (n % 5 === 0 && !opens) pad.release('jump'); else if (opens && n === 20) pad.release('jump'); if (how === 'sprints' && n === 1) pad.press('sprint'); if (how === 'dashes' && n % 45 === 14) pad.press('dodge'); else if (n % 5 === 0) pad.release('dodge');
     step(); low = Math.min(low, h.pos.y); if (floor - low > 7) break;
   }
+  place.phys.removeCapsule(h.cap);
   return { fell: floor - low, at: `${h.pos.x.toFixed(1)}, ${h.pos.y.toFixed(1)}, ${h.pos.z.toFixed(1)}` };
 }
 const HOWS: readonly How[] = ['jumps', 'twice', 'sprints'], fell: string[] = [], tell = (what: string, t: { fell: number; at: string }): void => { if (t.fell > 4) fell.push(`${what}: ${t.at}`); };
