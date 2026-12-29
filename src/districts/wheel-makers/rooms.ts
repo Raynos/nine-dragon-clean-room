@@ -22,13 +22,25 @@ function floorOf([x0, x1, z0, z1]: Rect, y0: number, y1: number, holes: readonly
 const over = (r: Rect, y: number): Rect[] => HOLES.filter((h) => h.y === y && h.rect[0] >= r[0] && h.rect[1] <= r[1] && h.rect[2] >= r[2] && h.rect[3] <= r[3]).map((h) => h.rect);
 const FLOORS = (): { at: Six; up: number }[] => [LOFT, TEA].flatMap((r) => [...floorOf(r, F1 - .35, F1, over(r, F1)).map((at) => ({ at, up: 1 })), ...floorOf(r, R - .3, R, over(r, R)).map((at) => ({ at, up: 2 }))]);
 const BOARDS: readonly Six[] = [[WIND[0] - T, WIND[1] + T, Y - .3, Y, WIND[2] - T, WIND[3] + T], [COUNT[0] - T, COUNT[1] + T, Y - .3, Y, WIND[3] + T, COUNT[3] + T]];
-/** the low walk beside the parapets of both roofs: they are open where one leaps over the alley */
-const PARAPETS = (): Six[] => [LOFT, TEA].flatMap(([x0, x1, z0, z1], i): Six[] => { const y0 = R, y1 = R + .9, row = (z: number, gap: boolean): Six[] => (gap ? [[x0, LEAP.x - LEAP.half, y0, y1, z, z + .2], [LEAP.x + LEAP.half, x1, y0, y1, z, z + .2]] : [[x0, x1, y0, y1, z, z + .2]]); return [[x0, x0 + .2, y0, y1, z0, z1], [x1 - .2, x1, y0, y1, z0, z1], ...row(z0, i === 1), ...row(z1 - .2, i === 0)]; });
+/** Two lower sills across the alley from one another. A run stops here and a jump still clears both. */
+const PARAPETS = (): Six[] => [LOFT, TEA].flatMap(([x0, x1, z0, z1], i): Six[] => {
+  const top = R + .9, row = (z: number, alley: boolean): Six[] => alley ? [
+    [x0, LEAP.x - LEAP.half, R, top, z, z + .2],
+    [LEAP.x - LEAP.half, LEAP.x + LEAP.half, R, R + .72, z, z + .2],
+    [LEAP.x + LEAP.half, x1, R, top, z, z + .2],
+  ] : [[x0, x1, R, top, z, z + .2]];
+  return [[x0, x0 + .2, R, top, z0, z1], [x1 - .2, x1, R, top, z0, z1], ...row(z0, i === 1), ...row(z1 - .2, i === 0)];
+});
 
 const treads = (): Six[] => FLIGHTS.flatMap((f) => { const n = stepsOf(f), up = (f.y1 - f.y0) / n; return Array.from({ length: n }, (_, k): Six => { const [dx, dz] = f.way, a = k * ON, b = a + ON, y = f.y0 + (k + 1) * up, /* (the lowest three down to the floor: the feeler took the floor under them, and from there the next step was too high) */ under = k < 3 ? f.y0 - .01 : y - .2, x = [f.from[0] + dx * a, f.from[0] + dx * b], z = [f.from[1] + dz * a, f.from[1] + dz * b]; return dx ? [Math.min(...x), Math.max(...x), under, y, f.from[1] - f.half, f.from[1] + f.half] : [f.from[0] - f.half, f.from[0] + f.half, under, y, Math.min(...z), Math.max(...z)]; }); });
 /** rails: from, to, and the height of the ground at both. Round the openings, along the bridge and the lower walk, and beside the stairs */
 type Run = readonly [ax: number, ay: number, az: number, bx: number, by: number, bz: number];
 const RAILS: readonly Run[] = [
+  // Between the great wheel's last post and the crates. Continue the Last Stair turn to the red door.
+  [-185.4, Y, -86.7, -187.7, Y, -86.7],
+  [-180.94, Y, -156.46, -180.94, Y, -131.9],
+  // The three narrow balconies below the lanterns share one outer rail.
+  [-176.42, 393.75, -155.19, -176.42, 393.75, -139.26],
   // (rods along the outer edges of the drying floors: whoever ran off the lowest one caught the parapet in the air, and was over it without a leap)
   ...DRY.map(({ x, z, half, top }): Run => [x + half - .05, top, z - half, x + half - .05, top, z + half]), ...DRY.slice(0, 1).map(({ x, z, half, top }): Run => [x - half, top, z - half + .05, x + half, top, z - half + .05]),
   ...HOLES.flatMap(({ y, rect: [x0, x1, z0, z1], open }): Run[] => ([['n', [x0, y, z0, x1, y, z0]], ['s', [x0, y, z1, x1, y, z1]], ['w', [x0, y, z0, x0, y, z1]], ['e', [x1, y, z0, x1, y, z1]]] as const).filter(([side, r]) => side !== open && !(side === 'w' && r[0] < LOFT[0] + .4) && !(side === 'n' && r[2] < TEA[2] + .4)).map(([, r]) => r)),

@@ -52,7 +52,7 @@ export const HOLES: readonly { y: number; rect: Rect; open: 'n' | 's' | 'w' | 'e
 ];
 /** the way over the lane, from the loft's floor to the terraces */ export const BRIDGE: Rect = [-206.75, -199.7, -115.1, -113.5];
 /** On the loft's roof: three drying floors, each one leap higher. (2 m from the parapets, with rods on that side: rooms.ts, RAILS. And no higher: the tower's belly hangs 3.6 m over the roof, and on 2.1 he could not stand up) */ export const DRY = [[-192.6, -113.8, .55], [-192.6, -111.6, 1.1], [-192.6, -109.4, 1.6]].map(([x, z, up]) => ({ x: x!, z: z!, half: 1, top: R + up! }));
-/** where one leaps from roof to roof over the alley: the parapets are open there */ export const LEAP = { x: -195.4, half: 1.1 } as const;
+/** where one leaps from roof to roof over the alley: the parapets dip there */ export const LEAP = { x: -195.4, half: 1.1 } as const;
 
 /** the yard under the tower: its rail on the north, and the wheel that is being tried there */
 export const YARD = { x0: -206.9, x1: -187.2, z: -127.6 } as const, WHEEL = { x: -195.5, y: Y + 3.9, z: -126, r: 3.1 } as const;

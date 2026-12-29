@@ -27,3 +27,29 @@ With sprint held independently of dodge, the same two four-tick presses counted 
 ### The fitter
 
 With every walking tile loaded, the real fitter and his guard went the length of the beat and back in 37 seconds. At 19 seconds their z coordinates were −171.59 and −173.29. At 37 seconds they were −189.01 and −190.71. This used the level 19 camp, its ordinary movement and dynamic closures from the dressed street. It leaves a question about streamed play. A clear line between two walkable points and a pair of observations six seconds apart cannot establish a full round.
+
+
+### The fitter in the built game
+
+I then ran the city at the same revision with the Engine Row walk's save, travelled to the stop and stood north-facing at (−226.4, 450.12, −165.6). In 48 seconds of streamed play the fitter and guard reached both ends and returned without a fight, a reset or a contract. The fitter moved from z = −189.05 to −171.59 and back to −189.01. The guard stayed 1.7 m behind.
+
+The previous walk measured the difference between two z coordinates six seconds apart. During that successful round I could reproduce two failures of the measurement.
+
+| Seconds after the first observation | First z | Turn z | Last z | Net distance | Distance walked |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 15 to 21 | −172.55 | −171.59 | −173.88 | 1.33 m | 3.25 m |
+| 33 to 39 | −187.08 | −189.01 | −187.70 | 0.62 m | 3.24 m |
+
+Each turn includes a three-second rest. I kept the patrol's route, timing and combat rules. The walk now samples every half-second, requires more than two metres walked in **every** six-second window including turns, and checks both straight directions. Both men must stay on the boards, reach an end, walk to the other end and come all the way back.
+
+## V03 · On the boards
+
+The five exposed bays have iron crossbars 2.36 m above the boards, with a projecting timber cap at 3.56 m. The spaces between members remain open. There is still a deliberate glide east at z = −140. Below engine five a short return meets the descending stair. Holding the same diagonal all the way down that flight also reached a second exposed edge, now railed on the lower balcony.
+
+At the foot of Last Stair, the south rail now turns either side of a planked crossing. The gap is 2.95 m wide between rail centres. The lamp moved clear and the lantern walk has a handrail all the way to the red entrance. The crates and lower balconies at Wheel Makers have continuous rails. The two roof parapets dip to a low sill across the old openings. A single jump still gets across the alley in both directions.
+
+The two marked Last Roof openings are legitimate lift stops. I tested each with the board below and a player walking into the gate, then kept walking as the board came up. The real gates held until the board was flush. No new Last Roof collision was needed.
+
+The [free-play tests](../../../../../tests/v3/engine.test.ts) check 135 jump approaches and the walk back, an unsteered shove, visibility at eye level, a grapple, a glide, closed gates, ordinary runs, both rooftops and the live lift gates. They cross x = −185 in both directions and follow the two corners all the way between the Last Stair shelf and Wheel Makers. For this first run I baked the crossing column into memory from the corrected ground. The joint bake needs to carry the same walk.
+
+The ten suites including Engine Row, its neighbours, the audio engine and the rail checks passed 120 active tests. The optional gap and run searches passed 126 active tests. Those searches also **print** candidates, including a dash over the side of the stair, a walk starting 95 cm above the Last Roof and a dash at the step below the wheel shop. They need separate inspection. None of the five marked running gaps at the crates, roof, balcony and stair still shows up.

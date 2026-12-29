@@ -12,6 +12,7 @@ import { END, KEPT, STAND } from './keepers';
 import { BARRELS_NORTH, HUT, JAR, POSTS, RACK, pavingNorth } from './north';
 import { PLAN } from './plan';
 import { deckSolids } from './six';
+import { landingRails, stays } from './stays';
 import { BACK, BRAKE, DECK, DRUM, FIVE, LIP, MOUTH, ROAD, SHELF, STAIR, TEA, by, type V2 } from './where';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
@@ -20,7 +21,7 @@ const RAD = Math.PI / 180;
 const wall = (a: V2, b: V2, y: number, high: number, thick: number): Flat => ({ x: (a[0] + b[0]) / 2, y: y + high / 2, z: (a[1] + b[1]) / 2, hx: Math.hypot(b[0] - a[0], b[1] - a[1]) / 2, hy: high / 2, hz: thick / 2, yaw: Math.atan2(-(b[1] - a[1]), b[0] - a[0]) });
 /** what of ours one bumps into or stands on. The houses, the shed and the engines' feet are the city's own */
 export function solidsOf(): Flat[] {
-  const out: Flat[] = [], at = (u: number, v: number): V2 => { const p = by(FIVE, u, v); return [p[0], p[2]]; };
+  const out: Flat[] = stays(), at = (u: number, v: number): V2 => { const p = by(FIVE, u, v); return [p[0], p[2]]; };
   for (const line of LIP) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, ROAD, 1.1, .1)));
   for (const line of BACK) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, SHELF, 1.3, .36)));
   out.push(wall([MOUTH.x, MOUTH.north], [MOUTH.x, MOUTH.south], ROAD, MOUTH.high, .1));
@@ -49,5 +50,5 @@ export const shapes: Shapes = () => {
   for (const l of lamps) if (l.kind !== 'lamp') l.power *= .25;
   // (and the dead shop's own cold ones, a hand's breadth over the tea stand's awning, only glow: the stand has two lanterns)
   for (const l of lamps) if (Math.abs(l.at[0] - STAND.x) < 1.6 && Math.abs(l.at[2] - STAND.z) < 1.8 && l.at[1] > ROAD + 2.4) { l.power *= .08; l.colour = [1, .46, .1]; }
-  return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...guards(), ...deckSolids()] } };
+  return { look, lamps, prints, solids: [...solids, ...own.filter((q) => q.hy > .5 && q.hx * q.hz > .2)], ground: { solids: [...own.map(solid), ...landingRails(), ...guards(), ...deckSolids()] } };
 };

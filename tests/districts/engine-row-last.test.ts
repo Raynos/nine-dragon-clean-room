@@ -12,6 +12,7 @@ import { people } from '../../src/districts/engine-row-last/people';
 import { PLAN, RAILS } from '../../src/districts/engine-row-last/plan';
 import { shapes, solidsOf } from '../../src/districts/engine-row-last/shapes';
 import { solids as stair } from '../../src/districts/last-stair/plan';
+import { ground as makers } from '../../src/districts/wheel-makers/shapes';
 import { EDGE, FRONTS, HOUSES, MOUTH, NORTH, PAIRS, ROAD, SOUTH, WAY, WEST, edgeAt, faceAt, frontAt, type V2 } from '../../src/districts/engine-row-last/where';
 import { zone } from '../../src/districts/engine-row-last/zone';
 import { doorPlan } from '../../src/look/doors/doors';
@@ -58,6 +59,13 @@ describe('its edge', () => {
   let place: Place; const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number): Solid => ({ tone: 'wall', x: (x0 + x1) / 2, y: (y0 + y1) / 2, z: (z0 + z1) / 2, hx: (x1 - x0) / 2, hy: (y1 - y0) / 2, hz: (z1 - z0) / 2 });
   beforeAll(async () => {
     const city: Solid[] = HOUSES.map((h) => box(-198, faceAt((h.north + h.south) / 2), 390, h.top, h.north, h.south)); for (let z = -199.3; z < -159; z += .5) city.push(box(z < -194.3 ? -191.3 : z > -166 ? -188.75 : -192, edgeAt(Math.min(z + .25, -159.01)) + .1, 396, ROAD, z, Math.min(z + .5, -158.9)));
+    // Beyond the new opening stand the tower's corner, the lantern walk and three low roofs.
+    // Same bounds as the adjoining city in 878defec. tests/v3/engine.test.ts uses the city itself.
+    city.push(box(-185.95, -182.91, 400.2, 410.6, -156.47, -131.87), box(-198.5, -185.94, 400.2, 403.6, -156.47, -153.45),
+      box(-182.91, -180.91, 399.85, ROAD, -156.47, -131.9), ...makers());
+    for (const [x, z] of [[-179.82, -152.71], [-179.66, -147.59], [-179.54, -142.47]] as const) {
+      city.push(box(x - 2.65, x + 2.65, 399.55, 399.69, z - 2.52, z + 2.52));
+    }
     place = new Place(await Physics.create(), { solids: [...city, /* the rock behind the last house, the narrow stair's top landing, and what the way up to the row has on them */ box(-216, -188.75, 396, ROAD, -166.05, -157), box(-183.5, -177.9, 399.6, 400.06, -165.52, -164.02), /* (and a floor for the flight that leads down from it) */ box(-180.45, -179.1, 398, 399.9, -172, -165.52), ...stair(), ...(card.ways ?? []).map(gateSolid), ...(process.env.NO_EDGES ? shapes({ phone: false }).ground!.solids.filter((q) => !(q as Solid).edge) : shapes({ phone: false }).ground!.solids)], anchors: [], updrafts: [], labels: [], spawn: { x: -187, y: ROAD + .1, z: -183 } }); place.phys.step(); place.phys.refreshQueries();
   }, 60_000);
   /** how deep he falls who goes that way for a while, jumping */
@@ -69,7 +77,9 @@ describe('its edge', () => {
   const HOWS = ['jumps', 'twice', 'sprints'] as const, RAD = Math.PI / 180;
   it('holds him at every rail and at both ends', () => {
     const fell: string[] = [], at = (a: V2, b: V2, out: number, name: string): void => { const long = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let s = .4; s < long; s += 1.4) for (const by of [0, 50, -50]) for (const how of HOWS) { const x = a[0] + (b[0] - a[0]) * s / long - Math.sin(out) * 1.2, z = a[1] + (b[1] - a[1]) * s / long - Math.cos(out) * 1.2; if (gap(x, z) < .3 || /* in the shutter */ z < -198.2) continue; if (falls(x, z, out + by * RAD, how) > 3) fell.push(`${name} + ${s.toFixed(1)}, ${by}, ${how}`); } };
-    RAILS.forEach(([a, b], i) => { for (const [p, q] of i === 2 && a[1] < EDGE[5]![1] ? [[a, EDGE[5]!], [EDGE[5]!, b]] as [V2, V2][] : [[a, b]] as [V2, V2][]) if (q[1] - p[1] > .3) at(p, q, 90 * RAD, `gorge ${i}`); }); WEST.forEach(([a, b], i) => at(a, b, -90 * RAD, `west ${i}`)); at(SOUTH[0], SOUTH[1], 0, 'south'); at([-191, -199], [-184.8, -199], 180 * RAD, 'north');
+    RAILS.forEach(([a, b], i) => { for (const [p, q] of i === 2 && a[1] < EDGE[5]![1] ? [[a, EDGE[5]!], [EDGE[5]!, b]] as [V2, V2][] : [[a, b]] as [V2, V2][]) if (q[1] - p[1] > .3) at(p, q, 90 * RAD, `gorge ${i}`); }); WEST.forEach(([a, b], i) => at(a, b, -90 * RAD, `west ${i}`));
+    at(SOUTH[0], EDGE[6]!, 0, 'south'); // keep testing the full width, including the opening
+    at([-191, -199], [-184.8, -199], 180 * RAD, 'north');
     expect(fell).toEqual([]);
   }, 240_000);
   it('holds him on the roofs of the narrow fronts too', () => { const fell: string[] = []; for (const h of FRONTS) for (const how of HOWS) /* (aslant he may leap on to the open stair between two of them) */ for (const a of [90]) { const z = (h.north + h.south) / 2; if (falls(edgeAt(z) - .6, z, a * RAD, how, h.top + .1) > 3) fell.push(`${h.north}, ${a}, ${how}`); } expect(fell).toEqual([]); }, 120_000);

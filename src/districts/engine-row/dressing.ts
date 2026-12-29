@@ -1,6 +1,7 @@
 // Where everything stands on Engine Row, by hand: the boards and the rock, the engines, the yard under engine five, and what people keep by their doors here:
 // all of it tied, weighted or with a lid on.
 import type { Block } from '../../look/kit/block';
+import { landingRails, stays } from './stays';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { Shape } from '../../look/parts/shape';
 import type { Green, RGB } from '../../look/green/green';
@@ -94,7 +95,7 @@ function works(s: Shape): void {
 /** Side walls that are plain up to the first floor: to the yard, where the forge is, and where a room has its door (indoors.ts): there no balcony and no counter may stand */
 const PLAIN = (house: number, south: boolean): boolean => (south ? house === 2 || house === 3 : house === 0);
 export function byHand(b: Block): void {
-  const s = b.walls;
+  const s = b.walls; stays(s); landingRails(s);
   for (const e of ENGINES) s.at([e.x, ROAD, e.z], e.turn, () => mast(s, e.n, e === FIVE));
   for (const line of BACK) line.slice(1).forEach((q, i) => parapet(s, line[i]!, q));
   // the free sides of the houses: north of the first, over the alley, and to the yard

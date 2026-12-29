@@ -4,11 +4,18 @@ import type { Paint, V3 } from '../../look/parts/shape';
 import type { Shape } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
 import { IRON, WOOD } from '../engine-row/engine';
-import { BENCH, DEEP, FRONTS, HOUSES, ROAD, edgeAt, faceAt, frontAt } from './where';
+import { BENCH, DEEP, FRONTS, HOUSES, ROAD, TURN, edgeAt, faceAt, frontAt } from './where';
 
 const BOARDS: Paint = { scan: 'wood-planks', tint: [.86, .72, .56], wet: .2, grime: .5 }, STONE: Paint = { scan: 'paving-blocks', tint: [.86, .8, .7], wet: .2, grime: .6 };
 /** old flags of stone, and a strip of boards worn pale down the middle, where everybody has walked home */
 export function paving(wet: Shape): void {
+  // At the turn the boards run across the joints in the old slabs. Bind their ends on both sides.
+  const { west, east, street, tower, top } = TURN, n = 9, dz = (tower - street) / n;
+  for (let i = 0; i < n; ++i) {
+    const z = street + i * dz;
+    wet.box([west, top - .18, z], [east, top, z + dz], i === 1 || i === 6 ? WOOD : BOARDS, { bevel: .009 });
+  }
+  for (const x of [west + .08, east - .08]) wet.box([x - .055, top, street], [x + .055, top + .015, tower], IRON);
   const r = dice(23), cell = 2.2;
   for (let z = -199.4; z < -159; z += cell) {
     const z1 = Math.min(z + cell, -158.95), west = z1 < -194.3 ? -191.1 : z > -166 ? -188.55 : faceAt((z + z1) / 2) - .1, east = Math.min(edgeAt(z + .01), edgeAt(Math.min(z1, -159.01))) + .12, mid = -187.75 + (z + 199) * .05;
