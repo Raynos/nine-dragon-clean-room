@@ -7,10 +7,12 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 import { walking } from './firstwalk-miss.mjs';
+import { auditGallery, watchGallery } from './pocket-gallery.mjs';
 
 const [address, save, out, view = 'desktop'] = process.argv.slice(2);
 const sizes = { desktop: [1440, 900], portrait: [402, 874], landscape: [874, 402] };
-const url = new URL(address), session = 'nine-dragon-v3-underpass';
+const url = new URL(address), session = process.env.GALLERY_SESSION || 'nine-dragon-v3-underpass';
+const audit = process.env.GALLERY_AUDIT === '1';
 if (!Object.hasOwn(sizes, view) || !out || !['localhost', '127.0.0.1'].includes(url.hostname)
     || url.pathname !== '/one/' || url.hash || url.search) throw Error('Give the ordinary local game address, save, output and layout.');
 const { kept } = JSON.parse(readFileSync(save, 'utf8'));
@@ -87,7 +89,9 @@ try {
         project: camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse).elements };
     })()`);
     report.shots[name] = p;
+    if (audit) p.before = await read('window.galleryFrame?.()');
     writeFileSync(join(out, name + '.jpg'), await page.shot(width, height, 1, 87));
+    if (audit) p.after = await read('window.galleryFrame?.()');
   };
   for (;;) {
     const play = await until(() => centre('button', 'Play'), 30, 'No Play button');
@@ -114,6 +118,7 @@ try {
   const west = 106, north = 36; // M6 house origin
   const walk = (x, z, done) => step(west + x, north + z, done);
   const wait = (test, seconds, why) => until(async () => test(await sample()), seconds, why);
+  if (audit) await read('(' + watchGallery + ')()');
   await shot('turn');
   if (report.shots.turn.part !== 'seam') throw Error('Unexpected arrival');
   await walk(10.1, 3, p => p.z > north + 1.75);
@@ -138,6 +143,13 @@ try {
   }
   await pause();
   await shot('old');
+  if (audit) {
+    const frames = await read('window.galleryAudit()');
+    writeFileSync(join(out, 'passes.json'), JSON.stringify(frames) + '\n');
+    report.gallery = auditGallery(frames);
+    if (!report.gallery.both || report.gallery.shared || report.gallery.unbound)
+      throw Error('No independent draw tables in the moving gallery');
+  }
   if (report.shots.old.on !== 'e-top') throw Error('Wrong floor after the jump');
   await wait(p => p.part === 'old', 25, 'No old stair');
   for (let lap = 0; lap < 4; lap++) {

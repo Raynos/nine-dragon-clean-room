@@ -32,6 +32,47 @@ interface Hole { geometry: number; vertices: number; indices: number }
 interface Set { mesh: THREE.BatchedMesh; holes: Hole[]; live: number; /** where its pieces' own corners lie */ box: THREE.Box3 }
 interface Piece { set: Set; geometry: number; instance: number; vertices: number; indices: number }
 
+// The sun can ask for a shadow after the camera has encoded a floor, but
+// before WebGPU submits its commands. Both passes used the last upload to
+// the batch's draw-to-instance table. In M6 slot 2 then placed the landing
+// at piece 2 instead of 89. Give the shadow its own small ID table on first
+// use. Geometry, transforms and colours are identical in both views.
+function separateShadow(mesh: THREE.BatchedMesh): void {
+  const table = mesh as unknown as { _indirectTexture: THREE.DataTexture };
+  const { onBeforeShadow, onAfterShadow, onBeforeRender, dispose } = mesh;
+  let sun: THREE.DataTexture | undefined, eye: THREE.DataTexture | undefined, from = -1;
+  const restore = (): void => {
+    if (eye) table._indirectTexture = eye;
+    eye = undefined;
+    from = -1;
+  };
+  mesh.onBeforeShadow = function (...args) {
+    onBeforeShadow.call(this, ...args);
+    if (!(args[0] as unknown as { isWebGPURenderer?: boolean }).isWebGPURenderer) return;
+    restore();
+    eye = table._indirectTexture;
+    from = args[2].id;
+    const { width, height } = eye.image;
+    table._indirectTexture = sun ??= new THREE.DataTexture(
+      new Uint32Array(width * height), width, height, THREE.RedIntegerFormat, THREE.UnsignedIntType);
+  };
+  mesh.onAfterShadow = function (...args) {
+    restore();
+    onAfterShadow.call(this, ...args);
+  };
+  mesh.onBeforeRender = function (...args) {
+    // A failed shadow pass can leave before its onAfterShadow.
+    if (eye && args[2].id !== from) restore();
+    onBeforeRender.call(this, ...args);
+  };
+  mesh.dispose = function () {
+    restore();
+    sun?.dispose();
+    sun = undefined;
+    dispose.call(this);
+  };
+}
+
 /** room is given out in steps of a quarter, so that a hole fits more than the one piece that left it */
 export function roomFor(count: number): number {
   let room = 64;
@@ -141,6 +182,7 @@ export class SharedMeshes {
     const { o } = this, most = { ...this.most, ...o.opens?.() }, mesh = new THREE.BatchedMesh(most.pieces, Math.max(most.vertices, vertices), Math.max(most.indices, indices), this.material);
     mesh.name = `${this.group.name} ${this.sets.length + 1}`;
     mesh.castShadow = mesh.receiveShadow = o.shadow ?? false;
+    if (mesh.castShadow) separateShadow(mesh);
     // the pieces are tested against the view one by one, so the whole is not
     mesh.sortObjects = o.sort ?? false; mesh.perObjectFrustumCulled = true; mesh.frustumCulled = false; mesh.matrixAutoUpdate = false;
     // (three asks for the middle of the buffers to put its draws in order. Without this it went through every corner of a district for it, in the picture that first showed him: 28 to 112 ms

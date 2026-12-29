@@ -54,3 +54,29 @@ FIGHT_ADDRESS=http://127.0.0.1:54102/one/ POCKET_METER=1 node tools/v3/fight.mjs
 FIGHT_ADDRESS=http://127.0.0.1:54102/one/ node tools/v3/fight.mjs /tmp/first-hands portrait --hands
 node tools/v3/public-walk.mjs http://127.0.0.1:54102/one/ /tmp/first-tap tap
 ```
+
+## The missing gallery in One More Cut
+
+A touch pilot continued an earned Normal stair clear into `old-floors` on a local production build at 874 × 402 CSS pixels, DPR 2. This isolates the point where the pilot reaches `g-6`. A separate real render ran for each image. The pilot crosses slightly different amounts of the same landing between captures.
+
+| Before, two metres from Down | After, three metres from Down |
+| --- | --- |
+| ![Feet over empty space, with the lit corridor and the entire landing missing](pocket/gallery-missing.jpg) | ![The floor reaches the lit corridor and its wooden ceiling, right wall and desk are present](pocket/gallery-landed.jpg) |
+
+Both builds use the published `7db01d2dd` scene and the same Normal [old-floors checkpoint](../../../../../tests/v3/gallery/old-floors.json). The second includes only the change in `src/draw/shared.ts`. These are controlled browser probes on the Mac. Physical phone results and a second human crossing are outstanding.
+
+| During the gallery | Frames observed | Camera and shadow together | Shadow encoded last | Shared tables with mismatched indices | Missing bindings |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 130 | 91 | 18 | 91 | 0 |
+| Separate table | 133 | 94 | 13 | 0 | 0 |
+
+In original frame 77 the camera put 46 entries into table 429 for the batch. They began `80 87 88 89 90 91`. Before submission, the light wrote 166 entries into 429 beginning `0 1 2 3 4 5`. The floor held his weight throughout. The camera lost its instance addresses. After the change frame 79 used camera table 450 for 43 entries and shadow table 470 for 166. The shadow still came last. The pilot continued to the theatre with both children. The new table costs 784 bytes in this gallery. The geometry, matrices, instance count, direction of the light and culling distance stay the same.
+
+### Repeating the crossing
+
+Serve the production build locally. Use a fresh output path. The optional observer reads the WebGPU instance bindings just before each draw. It leaves player and renderer state to the page. The audit requires a pair of draws and fails on a shared or unbound table. `passes.json` records the slot numbers for each frame. `walk.json` records the pilot, the shots and the counts.
+
+```sh
+GALLERY_AUDIT=1 GALLERY_SESSION=nine-dragon-v3-firstwalk node tools/v3/underpass.mjs http://127.0.0.1:54102/one/ tests/v3/gallery/old-floors.json /tmp/one-more-crossing landscape
+node tools/test.mjs tests/v3/pocket-shadows.test.ts
+```
