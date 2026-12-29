@@ -24,6 +24,16 @@ node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/checks" linen portrait
 
 On the next trip to the steamer the old [pile in front of Pak](public/market-bench-before.jpg) had moved [behind his working arm](public/market-bench-after.jpg). Both stacks still contain the same stock. The [view back towards the hoist](public/market-bench-side.jpg) catches Pak pointing to its next stop, with the grey spoon still on the blue cloth. His terrace duty now includes ten in the morning and leaves him time to walk back up the six flights before noon. The measured trip checks each step against the [joined ground](../../../../../tests/v3/west-market-walk.test.ts).
 
+## Both shoulders
+
+Starting with the same save on the desktop, return the checked towel and ask for **Upper end** at the top of the stair. Take the 18 kg shutter down six flights. Lower it at each of the five corners. Turn and lift again. The [first turn](public/market-bend-1.jpg) showed a blank rock wall where Chai mentioned the cut in a bench. At [halfway](public/market-bend-3.jpg) both hands are in view, the load suspended below the grips. The outside rope he mentioned was hard to see. These are the views before work on the landings.
+
+The player arrived at 250.03 m, handed over the shutter at 232.53 m and came back there on Continue. Their 995 coins rose to 1,022 after the queue and 1,049 for the two jobs together. The restored save showed 1,049 coins, one payment on each job, `delivered` on the shutter and the same story step. No page error occurred.
+
+```sh
+node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/upper" upper desktop
+```
+
 ## A different kind of witness
 
 The [duel check](../../../../../tests/v3/west-market-luk.test.ts) keeps one Luk on the floor through checking, calling, sitting and a challenge begun between updates. His map mark was three centimetres lower than his standing body on the test floor. His stool and pole supports now use the same measured height as his feet. When challenged he takes the pole back, with both cans on their ropes. The price he calls depends on which counter opened.
