@@ -82,6 +82,23 @@ export class Held {
 
 export type Kept = 'kept' | 'full' | 'newer';
 
+type Pair = { hero: File; mine: File; raw: { hero: string; mine: string } };
+/** Keep the exact two values that were loaded. After a cut between writes one of these can already be in .was. */
+function together(shelf: Shelf | null, hero: string, mine: string): Pair | 'newer' | null {
+  let best: Pair | null = null;
+  const read = (key: string) => ['', '.was'].map(end => {
+    const raw = shelf?.getItem(key + end) ?? null;
+    return { raw, file: parse(raw) };
+  });
+  const heroes = read(hero), worlds = read(mine);
+  if ([...heroes, ...worlds].some(x => x.file === 'newer')) return 'newer';
+  for (const h of heroes) for (const m of worlds) {
+    if (!h.file || !m.file || h.file === 'newer' || m.file === 'newer' || h.file.turn !== m.file.turn) continue;
+    if (!best || best.hero.turn < h.file.turn) best = { hero: h.file, mine: m.file, raw: { hero: h.raw!, mine: m.raw! } };
+  }
+  return best;
+}
+
 /** One hero and his own version of the city. Two files that must agree, so each keeps the one before it: whatever is cut
  *  off half way, there is a pair that belongs together. */
 export class HeroFile {
@@ -91,36 +108,42 @@ export class HeroFile {
   /** a later build wrote it: it is played on from nothing and never written over */
   readonly shut: boolean;
   private turn: number;
+  private saved: Pair['raw'] | undefined;
+  private unreadable = false;
   constructor(private readonly shelf: Shelf | null, readonly slot: string, parts: readonly AnyPart[]) {
-    const read = (w: 'hero' | 'mine') => ['', '.was'].map((end) => { try { return parse(shelf?.getItem(this.key(w) + end) ?? null); } catch { return null; } });
-    const heroes = read('hero'), mines = read('mine');
-    this.shut = [...heroes, ...mines].includes('newer');
-    const pairs = this.shut ? [] : heroes.flatMap((h) => mines.flatMap((m) => (h && m && h !== 'newer' && m !== 'newer' && h.turn === m.turn ? [[h, m] as const] : [])));
-    const best = pairs.sort((a, b) => b[0].turn - a[0].turn)[0] ?? null;
+    let pair: Pair | 'newer' | null;
+    try { pair = together(shelf, this.key('hero'), this.key('mine')); }
+    catch { this.unreadable = true; pair = null; }
+    this.shut = pair === 'newer';
+    const best = pair === 'newer' ? null : pair;
     this.isNew = !best;
-    if (!best && !this.shut) this.setAside();
-    this.turn = best?.[0].turn ?? 0;
-    this.hero = new Held('hero', parts, best?.[0] ?? null);
-    this.mine = new Held('mine', parts, best?.[1] ?? null);
+    if (!best && !this.shut && !this.unreadable) this.setAside();
+    this.saved = best?.raw;
+    this.turn = best?.hero.turn ?? 0;
+    this.hero = new Held('hero', parts, best?.hero ?? null);
+    this.mine = new Held('mine', parts, best?.mine ?? null);
   }
   private key(w: string): string { return `${ROOT}.${w}.${this.slot}`; }
   /** what cannot be read is kept beside it, for whoever looks into it */
   private setAside(): void {
-    for (const w of ['hero', 'mine']) try { const raw = this.shelf?.getItem(this.key(w)); if (raw) this.shelf!.setItem(`${this.key(w)}.bad`, raw); } catch { /* then not */ }
+    for (const w of ['hero', 'mine']) try { const raw = this.shelf?.getItem(this.key(w)); if (raw) this.shelf!.setItem(`${this.key(w)}.bad`, raw); } catch { this.unreadable = true; }
   }
   keep(): Kept {
     if (this.shut) return 'newer';
-    if (!this.shelf) return 'full';
+    if (!this.shelf || this.unreadable) return 'full';
     try {
-      for (const w of ['mine', 'hero']) { const now = this.shelf.getItem(this.key(w)); if (now && this.turn) this.shelf.setItem(`${this.key(w)}.was`, now); }
-      const turn = this.turn + 1;
-      this.shelf.setItem(this.key('mine'), this.mine.write(turn));
-      this.shelf.setItem(this.key('hero'), this.hero.write(turn));
-      this.turn = turn;
+      const last = together(this.shelf, this.key('hero'), this.key('mine'));
+      if (last === 'newer' || last?.raw.hero !== this.saved?.hero || last?.raw.mine !== this.saved?.mine) return 'newer';
+      const turn = this.turn + 1, mine = this.mine.write(turn), hero = this.hero.write(turn);
+      // A retry must never promote half of the interrupted turn into the only complete backup.
+      if (this.saved) for (const w of ['mine', 'hero'] as const) this.shelf.setItem(this.key(w) + '.was', this.saved[w]);
+      this.shelf.setItem(this.key('mine'), mine);
+      this.shelf.setItem(this.key('hero'), hero);
+      this.saved = { hero, mine }; this.turn = turn;
       return 'kept';
     } catch { return 'full'; }
   }
-  forget(): void { for (const w of ['hero', 'mine']) for (const end of ['', '.was']) try { this.shelf?.removeItem(this.key(w) + end); } catch { /* nothing to forget */ } }
+  forget(): void { for (const w of ['hero', 'mine']) for (const end of ['', '.was', '.bad']) try { this.shelf?.removeItem(this.key(w) + end); } catch { /* nothing to forget */ } }
 }
 
 /** the shared city. Whoever writes first takes in what is there, so nobody's camp or hour is lost */
@@ -140,7 +163,11 @@ export class CityFile {
   keep(): Kept {
     if (this.shut) return 'newer';
     if (!this.shelf) return 'full';
-    this.sync();
-    try { this.shelf.setItem(this.key, this.city.write(0)); return 'kept'; } catch { return 'full'; }
+    try {
+      const last = parse(this.shelf.getItem(this.key));
+      if (last === 'newer') return 'newer';
+      if (last) this.city.join(last);
+      this.shelf.setItem(this.key, this.city.write(0)); return 'kept';
+    } catch { return 'full'; }
   }
 }
