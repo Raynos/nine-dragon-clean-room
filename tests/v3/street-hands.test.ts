@@ -36,6 +36,19 @@ test('one tilt advances one notch, continuous pressure waits at the catch and th
   expect(atHand(h.visit, 'wash')).toBeUndefined();
 });
 
+test.each(['dial', 'bell'] as const)('a phone keeps its stick and can leave a %s before confirming', kind => {
+  const h = handTool(kind);
+  expect(h.play.lens).toBeUndefined();
+  h.release();
+  expect(h.advance(.25)).toBe(false);
+  expect(h.play.prompt?.text).toContain('back to leave');
+  h.move.y = -1;
+  expect(h.advance(.1)).toBe(true);
+  h.play.stop();
+  expect(h.tool.done).toBe(false);
+  expect(atHand(h.visit, 'wash')).toBeUndefined();
+});
+
 test('a wrong setting makes a sound but does not end the task, pulling away leaves the order where it was', () => {
   const h = handTool('dial'); h.release(); h.advance(.5); h.press();
   expect(h.advance(.1)).toBe(false);

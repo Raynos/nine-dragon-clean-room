@@ -86,6 +86,7 @@ async function ride(start: 0 | 1, y: number, steer: number): Promise<number> {
   const zone = { game: { hero, rides: fleet }, input: { move, letGo() { released++; } } } as unknown as Zone;
   enter();
   const seated = row(zone, car);
+  expect(seated.lens).toBeUndefined();
   while (elapsed < 34) {
     bot.tick(); elapsed += M.tick;
     move.x = steer * car.switchSide;
