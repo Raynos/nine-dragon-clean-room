@@ -84,14 +84,25 @@ function belongings(s: Shape, what: Belonging, phone: boolean) {
     cylinder(0, 1.4, .15, .058, .158, bell ? iron : ivory);
     if (bell) cylinder(0, 1.31, .15, .1, .043, brass);
     else line([0, 1.4, .15], [0, 1.08, .15]);
-  } else if (what === 'can' || what === 'wick') {
+  } else if (what === 'can') {
     strip(s, [-.239, 1.05, .02], [.239, 1.12, .29], iron);
     for (const x of [-.11, .11]) {
-      const h = x < 0 ? .4 : .275, can = what === 'can';
-      cylinder(x, 1.12, .174, h, .089, can ? jade : ivory);
-      cylinder(x, 1.125 + h, .174, can ? .05 : .11, can ? .04 : .019, can ? brass : flax);
-      if (!phone) cylinder(x, 1.21, .174, .048, .092, can ? red : cold);
+      const h = x < 0 ? .4 : .275;
+      cylinder(x, 1.12, .174, h, .089, jade);
+      cylinder(x, 1.12 + h, .174, .05, .04, brass);
+      if (!phone) cylinder(x, 1.21, .174, .048, .092, red);
     }
+  } else if (what === 'wick') {
+    // The hank hangs from the high peg. One end has been pulled free
+    // through the binding to trim a wick for the night shift.
+    strip(s, [-.189, 1.05, .02], [.189, 1.12, .29], teak);
+    cylinder(0, 1.12, .158, .136, .13, flax);
+    cylinder(0, 1.254, .158, .033, .053, black);
+    s.tube([[-.025, 1.896, .145], [-.097, 1.464, .162], [-.041, 1.374, .159],
+      [.048, 1.384, .159], [.086, 1.473, .16], [.026, 1.9, .143], [0, 1.977, .138], [-.025, 1.896, .145]],
+    .036, ivory, phone ? 4 : 6);
+    strip(s, [-.106, 1.669, .098], [.098, 1.738, .216], indigo);
+    line([.08, 1.684, .19], [.152, 1.333, .2], .014, ivory);
   } else if (what === 'braid' || what === 'cord' || what === 'net') {
     const net = what === 'net';
     for (let i = 0; i < (net ? 4 : 2); i++) {

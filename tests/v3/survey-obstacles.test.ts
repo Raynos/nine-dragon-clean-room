@@ -7,6 +7,9 @@ import { Ray, Vector3 } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import now from '../../pages/city/now.json';
 import places from '../../pages/city/places.json';
+import { landings, lanyards } from '../../src/districts/black-streets/lanyard';
+import { solidsOf } from '../../src/districts/black-streets/street';
+import { city, EDGE, FLOOR } from '../../src/districts/black-streets/where';
 import { stood as boat, weightRack } from '../../src/districts/boat-yards/shapes';
 import { fireScreen, screen } from '../../src/districts/foundry-stair/screen';
 import { also as sail, spar } from '../../src/districts/sail-yard/make';
@@ -66,6 +69,45 @@ test.each([true, false])('the stair return stays entirely on the old wall and me
     for (let n = -3.25; n <= 3.25; n += .5)
       expect(Math.abs(wall.hit(at(n, h, e * 1.37), at(n, h, e * depth)))).toBeLessThan(.09);
     expect(Math.abs(wall.hit(at(4 * e, h, 0), at(across * e, h, 0)))).toBeLessThan(.004);
+  }
+});
+
+test.runIf(existsSync(film))('the upper Nest brackets meet the existing slabs at the 3 cm guard overlap', () => {
+  const packed = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
+  undress(packed);
+  const all = builtCity(packed, places as never).geo.solids;
+  for (const y of landings) {
+    const slab = all.find(b => b.piece === (y === 32 ? 16188 : 16190))!;
+    const yaw = 2 * Math.atan2(slab.rot!.y, slab.rot!.w);
+    const inside = (d: number) => {
+      const [x, h, z] = city(11, 3, EDGE + d, y - FLOOR - .26);
+      const u = (x - slab.x) * Math.cos(yaw) - (z - slab.z) * Math.sin(yaw);
+      const v = (x - slab.x) * Math.sin(yaw) + (z - slab.z) * Math.cos(yaw);
+      return Math.abs(u) < slab.hx && Math.abs(v) < slab.hz && Math.abs(h - slab.y) < slab.hy;
+    };
+    expect(slab.y + slab.hy).toBeCloseTo(y);
+    expect(inside(-.027)).toBe(true);
+    expect(inside(.027)).toBe(false);
+  }
+}, 20000);
+
+test.each([false, true])('the Nest safety lines are inside the old guard on both upper streets, phone %s', phone => {
+  const g = solidsOf().ground.find(b => Math.abs(b.x + 57.548777) < .00001 && b.hy === 11)!;
+  expect(g.y).toBe(29);
+  const { local, at } = face(g.x, g.z, -16.68);
+  const line = painted(s => lanyards(s, phone));
+  // This is the exact obstructed line from the district safety survey.
+  expect(Math.abs(line.hit([-54, 32.5, 136], [-56.27954, 32.5, 138.27954]))).toBeLessThan(.054);
+  for (const p of line.points) {
+    const { u, out } = local(p), height = p.y - (p.y < 36 ? 32 : 39);
+    if (height < 0) continue; // plates below the paving
+    if (u > g.hx + .0001 || u < 1.05 || Math.abs(out) > g.hz + .0001 || p.y > g.y + g.hy)
+      throw Error('Outside guard at ' + JSON.stringify(p));
+  }
+  for (const y of landings) for (const e of [-1, 1]) for (const h of [.5, .887]) {
+    for (const u of [1.173, 1.31, 1.613])
+      expect(Math.abs(line.hit(at(u, y + h, e * 1.35), at(u, y + h, e * g.hz)))).toBeLessThan(.034);
+    expect(line.hit(at(0, y + h, 1), at(0, y + h, 0))).toBe(Infinity);
   }
 });
 
