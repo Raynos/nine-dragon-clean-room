@@ -36,3 +36,26 @@ On the same V02 staging build at 1440 × 900, the cook had a textured body at th
 The nearest projected figure without a full body on that approach was 1.92 m from the player. Among 685 approach samples, 111 included a head within 1.5 m of the player or lens. None of those 111 had a projected figure at that distance. This run reproduced loss of identity and detail. It cannot establish the original duration of a completely blank face.
 
 Use `--market` after the layout for the observation run. In addition to the images, `faces.json` records the visible rig meshes, texture versions and instances around the player. It excludes the mirror-only copies. Head projection uses 1.52 m above the feet and can include occluded people. Read the pictures alongside those counts.
+
+## V04 · Opening and controls
+
+The [launcher](../../../../../pages/one/title.ts) keeps one Play button. On return its note says Continue, the saved street and the level. The loading estimate still learns from completed loads in this browser. A missing or broken measurement falls back to the first estimate. There is a single progress bar with the destination and a detail from its district. The credit remains in Credits.
+
+In safety the full meters and keyboard strip rest after 2.5 seconds. Hold Tab to read the bindings and meters. Settings → Health and breath → Always keeps the meters on. On glass the bag button stays where it was. The small map can be folded without losing Map. Tap the next action for the log or press J on the default bindings. History keeps up to 32 recent entries during the current visit. An unselected contract and the board stay out of the task panel. Active timed events and danger warnings keep their counts and symbols.
+
+Fresh settings have the counter off. Explicit saved values are respected, including the old true value. F3 and Settings → FPS counter still control it. G has no flight action on an ordinary launch. Flight diagnostics require the explicit local developer query. The four dedicated flight walks request it.
+
+### Production checks
+
+| Layout and build | Play and return | At rest | Saved and resumed z |
+| --- | --- | --- | ---: |
+| Desktop 1440 × 900, `1cabc634c` plus the launcher and tracker changes | Enter on both visits, 104 px loading panel | 124 px bearing, one 250 × 74 px task | 117.15 m |
+| Touch 402 × 874, `59b24441a` | Play at y = 729–797 px with two smaller buttons below, 85 px loading panel | 90 px bearing, one 190 × 68 px task | 117.05 m |
+
+Both profiles started fresh. No warning, Fly, frame cost or credit was visible in the recorded launch, loading and play screens. After 6.5 seconds the full meters and action strip were gone. The remaining task said to get into the cable car. Both players opened History, Bag and Map. Desktop also checked the Tab labels, release, G inactive and F3 on and off.
+
+On the portrait return the probe blocked the local entry module through the automatic retries. The explanation offered a 192 × 44 px “Retry from last save” button. After network recovery a tap reopened the title and Play restored exactly the recorded position. The player then walked to the car, tapped Get in and saw Ho. At 0.5 s into the dialogue, the box, Log and Skip were visible and the fixed HUD and touch controls were gone.
+
+The [thumb cases](../../../../../tests/v3/hud-thumbs.test.ts) check both hands through six portrait and landscape combinations, including inset edges. The [damage check](../../../../../tests/v3/hud-damage.test.ts) projects a hit at the measured Zhen lesson. It previously rose to y = 183 px across “Watch the water”. It now clears the bottom of the lesson by 26 px and can use that space once the lesson disappears.
+
+Use `desktop --controls` or `portrait --tour` after the output path to repeat those checks. Remaining browser checks include the repaired landscape layout, `desktop --dev` for explicit flight and `inset --options` and `side --options` for the saved switches. These captures are scripted desktop and emulated touch. They do not establish a novice's unaided purchase or physical-device acceptance.
