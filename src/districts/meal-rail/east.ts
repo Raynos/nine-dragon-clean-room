@@ -4,7 +4,7 @@ import { hash2 } from '../../core/rng';
 import { BRASS, dye, hung, p, plain } from '../../look/things/make';
 import type { Shape } from '../../look/parts/shape';
 import { BLUE, BRICK, FLAME, Frame, INK, IRON, JADE, MILK, PLANK, PLASTER, SHEET, SILK, WOOD } from './kit';
-import { lamp } from './kitchen';
+import { china, lamp } from './kitchen';
 import { changing, trellis } from './wash';
 import { BED, bend, HIGH } from './site';
 
@@ -73,12 +73,17 @@ function beds(f: Frame): void {
         const open = x + ((i + j) % 2 ? 1.51 : .084);
         s.box([open, y + .153, -.75], [open + .381, y + .277, .203], MILK);
         s.box([x + .144, y + .89, .323], [x + .256, y + 1.063, .348], i === j ? SILK : MILK);
-        for (let k = 0; k < 2; k++) {
-          const a = x + .52 + k * .166;
-          s.box([a, .034 + j * .147, .213], [a + .124, .123 + j * .147, .504], IRON, { top: i === 2 ? BLUE : BRICK });
-        }
       }
-      for (let j = 0; j < 6; j++) s.box([x, 2.672 + .084 * j, -.409], [x + 1.973, 2.72 + .084 * j, .217], IRON, { top: BRASS });
+      if (i < 2) {
+        for (let j = 0; j < 6; j++) s.box([x, 2.672 + .084 * j, -.409], [x + 1.973, 2.72 + .084 * j, .217], IRON, { top: BRASS });
+      } else {
+        s.box([x, 2.599, -.97], [x + 1.973, 2.665, .286], PLANK);
+        s.box([x, 2.64, -.962], [x + 1.973, 3.209, -.93], WARM);
+        for (let a = 0; a < 3; a++) {
+          s.box([x + .093, 2.665 + .077 * a, -.238], [x + .654, 2.742 + .077 * a, .086], a === 1 ? BLUE : MILK, { bevel: .013 });
+        }
+        for (const dx of [1.041, 1.49]) china(s, [x + dx, 2.665, -.031], false, 9);
+      }
       s.box([x, .12, -1.566], [x + 1.973, 2.83, -1.481], PLASTER);
       for (let j = 0; j < 5; j++) s.box([x, 1.735 + .144 * j, -1.664], [x + 1.91, 1.83 + .144 * j, -1.562], JADE);
     }

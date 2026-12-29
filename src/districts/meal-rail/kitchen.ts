@@ -21,7 +21,7 @@ function bills(s: Shape, x: number, i: number, phone: boolean): void {
     const tint = plain(warm ? [.406, .216, .088] : [.095, .089, .079], { glow: warm ? .074 : .017 });
     s.box([a, 1.7, .192], [a + .355, 2.747, .2], tint);
     for (const y of [1.976, 2.566]) s.box([a - .024, y, .201], [a + .382, y + .018, .215], WOOD);
-    if (warm && i !== 2) {
+    if (warm && i !== 2 && !(i === 1 && j >= 2 && j < 5)) {
       const paper = j === 3 ? SILK : RICE;
       const bottom = 1.774 + (j % 4) * .041;
       s.tube([[a + .133, 2.565, .21], [a + .133, 2.565, .273], [a + .133, 2.601, .273]], .009, BRASS, 4);
@@ -140,6 +140,12 @@ export function scullery(f: Frame): void {
   s.at([57.7, h, -4.33], 0, () => {
     s.box([.16, .07, .004], [8.82, 2.17, .067], TILE);
     for (let i = 0; i < 3; i++) bills(s, .34 + i * 2.9, i, phone);
+    // The vanes turn on this spindle, driven by the draft over the pots.
+    s.tube([[4.51, 2.267, .201], [4.51, 2.267, .263]], .349, SOOT, 16, true);
+    for (let j = -2; j <= 2; j++) {
+      const x = 4.51 + .129 * j, h = Math.sqrt(.343 ** 2 - (.129 * j) ** 2);
+      s.tube([[x, 2.267 - h, .23], [x, 2.267 - h, .407], [x, 2.267 + h, .407], [x, 2.267 + h, .23]], .011, WOOD, 5);
+    }
     utensils(s, phone);
     // Pairs of bowls separated by a single hanging sample.
     s.box([1.15, .88, .61], [8.36, .943, 1.596], WOOD, { top: PLANK });
@@ -152,7 +158,7 @@ export function scullery(f: Frame): void {
       const x = 1.67 + j * .59;
       can(s, [x, .943, 1.14], .272, .28, IRON, 12, INOX);
       bowl(s, [x, 1.19, 1.14], .289, .098, BRASS, BROTH, 12);
-      if (j !== 1) {
+      if (j === 0) {
         turned(s, [x, 1.285, 1.14], [[.287, 0], [.24, .021], [.074, .067], [0, .067]], INOX, 12);
         can(s, [x, 1.347, 1.14], .051, .043, WOOD, 7);
       }

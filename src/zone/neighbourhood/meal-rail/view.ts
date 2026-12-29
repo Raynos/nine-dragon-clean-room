@@ -11,6 +11,7 @@ import { Props } from '../../stories/props';
 import type { Life } from '../work';
 import { balanceAt, dorm, felt, loadAt, onLine, pinAngle } from './line';
 import { BALANCE, BOWL, TILE } from './orders';
+import { Hatch } from './hatch';
 
 function spoon(s: Shape): void {
   s.tube([[0, -.042, 0], [0, -.314, 0]], .017, BRASS, 6, true);
@@ -68,6 +69,7 @@ function folded(s: Shape): void {
 
 export class LineView {
   private readonly props: Props;
+  private readonly hatch: Hatch;
   private readonly high: Group;
   private readonly low: Group;
   private readonly trolley: Group;
@@ -84,6 +86,7 @@ export class LineView {
 
   constructor(private readonly o: Zone, private readonly life: Life, private readonly table: Vec) {
     const p = this.props = new Props(o.game);
+    this.hatch = new Hatch(p);
     this.low = p.add((s) => cable(s, dorm));
     this.high = p.add((s) => cable(s, felt));
     this.trolley = p.add(basket);
@@ -130,6 +133,7 @@ export class LineView {
     const { o, life } = this, order = life.read(BOWL), job = life.read(BALANCE);
     const quiet = order?.choice === 'felt', eat = order?.choice === 'meal';
     const on = o.near(stops.brake, 65);
+    this.hatch.draw(on, o.visit.city.clock.now, order?.choice);
     this.quiet.visible = quiet && o.near(this.table, 21);
     this.extra.visible = eat && o.near(this.table, 21);
     this.high.visible = on && quiet;
