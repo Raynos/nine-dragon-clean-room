@@ -80,3 +80,50 @@ Serve the production build locally. Use a fresh output path. The optional observ
 GALLERY_AUDIT=1 GALLERY_SESSION=nine-dragon-v3-firstwalk node tools/v3/underpass.mjs http://127.0.0.1:54102/one/ tests/v3/gallery/old-floors.json /tmp/one-more-crossing landscape
 node tools/test.mjs tests/v3/pocket-shadows.test.ts
 ```
+
+## Sharing the picture decoder
+
+Pictures choose a compressed format before the renderer opens. Masonry and paving ask the renderer again later. Both can use the same Basis worker if all the format flags match. The [decoder](../../../../../src/look/decoder.ts) groups the probes by the resulting flags, so plain and compressed choices can coexist and neither silently changes the other. Each phone group starts at most one worker. When its last job ends, it retains the existing 1.5 s idle timeout. New work cancels the timeout.
+
+A bad picture leaves any jobs already in progress alone. A retry waits for the last reader, then creates a clean decoder. A worker that never replies is retired after a 45 s deadline. The [decoder tests](../../../../../tests/v3/pocket-decoder.test.ts) cover both simultaneous paths, an incompatible device, the idle deadline, a failure during an unrelated scan, an immediate retry and a silent worker.
+
+The [production worker probe](../../../../../tools/v3/pocket-workers.mjs) enumerates browser targets approximately every 110 ms. It recognises a Basis worker from the contents of the loader’s own script URL. Different kinds of geometry workers also use local scripts. Reloading the page without HTTP caching gives a second start. The probe checks for errors and first-page workers surviving the reload. Short-lived workers can escape a sample.
+
+The same held phone build on each side of `3852ffdd` was opened twice at 402 × 874 on the Mac with WebGPU. HTTP caching was disabled. Times below start at Play. Results are two observations per build.
+
+| Decoder | First control | Control on reload | Peak workers | Peak simultaneous Basis workers | Unique Basis workers per load |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Independent | 9.405 s | 8.163 s | 6 | 2 | 3 |
+| Shared | 8.203 s | 8.339 s | 5 | 1 | 2 |
+
+The original emitted two multiple-loader warnings. The shared run emitted none. Both reached zero live Basis workers after seven idle seconds. Neither retained a worker from the preceding document. Reload took 176 ms longer in the shared sample. That is too little evidence to assign a speed benefit from sharing workers.
+
+## Readable walls and faces on a moving phone view
+
+Three local production builds kept the same scene. The base held `16df2095b` with the empty geometry, close-body priority and shared decoder changes. The next incorporated [stored joint and strand attributes](../../../../../tests/v3/pocket-skin.test.ts) from `049edcde`. The last also applied [poster preparation](../../../../../tests/v3/pocket-posters.test.ts) from `0fed853b`. The two input pilots continued [the earned M2 roof](../../../../../tests/v3/journey/kept/m2-king.json) and [the M19 test checkpoint](../../../../../tests/v3/coach/m19.json), walked on the moving train and struck the enemy. All six arrived with zero page errors or warnings. These runs used new Chrome profiles on the Mac with touch input and WebGPU at DPR 2.
+
+| Roof and layout | Storage | Play to control | Median / peak renderer MB | Median / peak draws | Peak M triangles |
+| --- | --- | ---: | ---: | ---: | ---: |
+| M2 portrait | Base | 14.282 s | 355.51 / 355.51 | 158 / 275 | 1.75 |
+| M2 portrait | Packed skin | 12.463 s | 352.31 / 352.31 | 159 / 279 | 1.74 |
+| M2 portrait | Packed skin and deferred print upload | 11.832 s | 335.46 / 335.48 | 158 / 277 | 1.71 |
+| M19 landscape | Base | 17.012 s | 502.59 / 529.38 | 271 / 301 | 1.97 |
+| M19 landscape | Packed skin | 14.951 s | 464.64 / 491.41 | 273 / 303 | 2.04 |
+| M19 landscape | Packed skin and deferred print upload | 18.342 s | 492.75 / 516.58 | 273 / 303 | 1.94 |
+
+At M2 pursuit the attributed buffers dropped from 174.30 to 170.75 MB after skin packing. On M19 the corresponding samples at the fight were 277.12 and 253.46 MB. The number of other bodies resident during a crossing fluctuates. M19’s final run had 270.60 MB of buffers and a higher total than the preceding one. The final run on **each** roof removed the unused 16,773,022-byte print image, directly verified in the [resource breakdown](../../../../../tools/v3/pocket-meter.mjs). Both roofs remain above the 300 MB target.
+
+The old three-vertex warm-up for an empty wall brought a complete atlas onto the graphics card. The same shader now starts against one transparent pixel. A successful wall reservation binds the decoded, shared, full-resolution image before the first real poster draw. Turning back cannot replace it. The original sheet, wear, tearing, light and distance transitions remain in use.
+
+| Walking down Coffin Stair | Coming back up |
+| --- | --- |
+| ![Red paper adverts and a worn inscription behind the rail on the lower step.](pocket/papers-down.jpg) | ![At the upper landing, the pipe and the torn letters remain visible to the right of the traveller.](pocket/papers-return.jpg) |
+
+The staged `soap` observation at Coffin Stair used the live touch stick and lens in landscape at 874 × 402. At y 226.52, 224.64 and 226.67 the WebGPU resource was the same 2048 × 1536 image, id 69, with 1,416 print triangles. This is a local street check. An attempted Station Road comparison spawned inside the boxing gym, 3.44 m from the requested aisle, and failed the arrival guard. Its capture is excluded.
+
+```sh
+node tools/v3/pocket-workers.mjs http://127.0.0.1:54102/one/ /tmp/first-decoder
+STREET_SESSION=nine-dragon-v3-firstwalk node tools/v3/street.mjs http://127.0.0.1:54102/one/ /tmp/first-papers soap landscape
+POCKET_METER=1 COACH_SAVE=tests/v3/journey/kept/m2-king.json node tools/v3/coach.mjs http://127.0.0.1:54102/one/ /tmp/first-train m2 portrait
+POCKET_METER=1 node tools/v3/coach.mjs http://127.0.0.1:54102/one/ /tmp/last-train m19 landscape
+```
