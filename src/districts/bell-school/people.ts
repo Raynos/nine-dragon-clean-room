@@ -1,6 +1,7 @@
 // Tsang goes from the slates to the school copybooks through the air
 // balcony in daylight. Chiu brings the lamp glasses back after the bell.
 import type { Goes, People, Stands } from '../../zone/people';
+import { PORTER } from '../../zone/neighbourhood/the-well/workers';
 import { work, local, plan } from './site';
 
 const heading = plan.turn * Math.PI / 180;
@@ -24,6 +25,9 @@ export const people: People = {
     { ...keeper, id: 'bell-opens', hours: [5, 7], at: local(-5.36, .05, .69), does: 'wash', facing: heading + Math.PI },
   ],
   rounds: [
+    { ...PORTER, id: 'collect-satchels', hours: [6, 11], pace: .86, carries: 'parcel',
+      along: [-6.21, -4.39, -2.9, -2.21].map(x => local(x, 3.45, .82)),
+      stops: [{ at: 0, secs: 8, does: 'strap', facing: heading }, { at: 3, secs: 17, does: 'hears', facing: heading + Math.PI }] },
     trip('bell-copies', teacher, [7, 12], 9, 7, 'parcel'),
     trip('bell-practice', teacher, [15, 18], 2, 0, 'carry'),
     trip('bell-oil', keeper, [7, 10], 3, 1, 'crate'),

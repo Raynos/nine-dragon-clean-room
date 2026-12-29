@@ -4,6 +4,7 @@ import type { Vec } from '../../core/hook';
 import type { Does, Goes, People, Stands } from '../../zone/people';
 import { peopleOf } from '../../zone/rooms/open/inside';
 import { indoors } from './indoors';
+import { candleRounds, candleStops } from '../../zone/neighbourhood/the-well/workers';
 import { RAD, on, toCity } from './where';
 
 const at = (deg: number, r: number, by = 0, y = 0.03): Vec => toCity(...on(deg, r, y, by));
@@ -21,6 +22,7 @@ const BINDS: Partial<Stands> = { is: 'basket-porter', name: 'Basket porter', voi
 
 export const people: People = {
   stands: [
+    ...candleStops,
     // the counter's own guest; the porter who ties the dinner basket, and the one who holds the sacks off the rail
     stand('eats', -8.9, 37.4, 0, 'eat', 'customer', { by: -0.4 }), stand('ties-dinner', -3.4, 35, 90, 'strap', 'watcher', { ...BINDS, hours: [11, 21] }), stand('sacks', -3.5, 33.9, 180, 'up', 'watcher'),
     /* whose hen it is (hen-way.ts) */ stand('hen-owner', -13.3, 34.3, 90, 'hip', 'watcher', { voice: 'granny' }), stand('rope-seller', -15.7, 39.45, 180, 'sell', 'vendor', { by: 0.45 }), stand('rope-buyer', -15.7, 37.6, 0, 'haggles', 'customer', { by: -1 }), stand('tea-seller', -26, 37.8, 180, 'sell', 'vendor', { by: -1.1 }),
@@ -46,6 +48,7 @@ export const people: People = {
     // the deck and the hall at its end, where the porters eat; the street's end before the yard; and who has stopped on the crooked bridge
     { does: 'walks', along: [toCity(4.6, .03, 79), toCity(4.8, .03, 56)], many: 3 }, { does: 'stands', along: [toCity(3.2, .03, 86.6), toCity(7.4, .03, 87)], facing: 0, many: 3 }, { does: 'walks', along: arc(-54, -63, 36.2), many: 2 }, { does: 'stands', along: [toCity(12, .03, 17.6), toCity(16, .03, 17.8)], facing: Math.PI, many: 2 }], most: 19 },
   rounds: [
+    ...candleRounds,
     goes('up-down', [at(-5.4, 35.2), ...arc(-7, -42, 36.9), ...PAST, ...arc(-53, -63, 36.9), at(-64.4, 34.8)], 1.1, { stops: [{ at: 0, secs: 5 }, { at: 16, secs: 8, does: 'phone' }] }), goes('carries', [at(4.6, 60), at(4.6, 50), at(4, 41), ...arc(1, -36, 36.3), at(-34.7, 35.7)], 1, { carries: 'sack', stops: [{ at: 0, secs: 7 }, { at: 11, secs: 12, does: 'strap' }] }),
     goes('pole', [at(-55.4, 35.2), at(-53, 36.6), ...[...PAST].reverse(), ...arc(-42, -13, 36.6), at(-12.3, 35.4)], 0.95, { carries: 'pole', stops: [{ at: 0, secs: 9 }, { at: 13, secs: 6 }] }),
     goes('stair-porter', [toCity(10.6, 0.03, 85), toCity(4.4, 0.03, 85.2), toCity(4.6, 0.03, 78), toCity(5, 0.03, 66)], 1, { carries: 'crate', stops: [{ at: 0, secs: 5 }, { at: 3, secs: 9, does: 'strap' }] }),

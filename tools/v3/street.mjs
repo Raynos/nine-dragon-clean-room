@@ -9,6 +9,9 @@ import { hands, walking } from './firstwalk-miss.mjs';
 
 const [base,dir,route='tailor',layout='portrait'] = process.argv.slice(2);
 const visits = {
+  bell: { at: [25.63,214.49,-3.43], yaw: 1.963495, word: 'A bag comes round again', act: 'Count it past the window', id:'tale/the-well/window', next:'third' },
+  terrace: { at: [-24.52,211.05,30.52], yaw: -2.11 },
+  school: { at: [24.89,214.49,-3.07], yaw: 1.963495 },
   tailor: { at: [-15.5,226.06,91], word: 'Compare the sleeves', act: 'Borrow both scraps', id:'tale/night-market/sleeve', next:'air' },
   ticket: { at: [-5,226.06,99], word: 'Read the damp receipt', act:'Take the matching half', id:'job/night-market/oilskin', next:'sole' },
   cook: { at: [61.3,211.05,-1.8], word: 'One extra bowl', act:'Follow the full bowl', id:'tale/well/bowl', next:'brake' },
@@ -43,7 +46,7 @@ try {
     if(m.method==='Runtime.exceptionThrown') report.errors.push(m.params.exceptionDetails.text);
     if(m.method==='Runtime.consoleAPICalled' && ['warning','error'].includes(m.params.type)) {
       const message=m.params.args.map(q=>q.value??q.description).join(' ');
-      if(m.params.type==='error'||/street-life|Preparing /i.test(message)) report.errors.push(message);
+      if(m.params.type==='error'||/street-life|Preparing |not painted, the plain boxes stay/i.test(message)) report.errors.push(message);
       else report.warnings.push(message);
     }
   });
@@ -92,6 +95,22 @@ try {
   };
   if(visit.yaw!=null) await face(visit.yaw);
   await nap(1600); await shot('arrival');
+  report.paint=await read(`(() => {
+    const scene=one.game.scene, r=one.screen.renderer;
+    const names=['fronts','the cars of the lifts','signs of the city','tarpaulins and stalls of the city'];
+    const parts = names.map(name=>{
+      const group=scene.getObjectByName(name);
+      if(!group) return {name,missing:true};
+      let visible=0,meshes=0,instances=0;
+      group.traverse(g=>{ if(g.isMesh) {meshes++; if(g.visible) visible++;
+        const count = g.geometry?.instanceCount ?? g.count;
+        if(Number.isFinite(count)) instances+=count;
+      }});
+      return {name,visible,meshes,instances};
+    });
+    return {phone:one.game.told?.phone, gpu:!!r.backend?.isWebGPUBackend, parts,
+      js:performance.memory?.usedJSHeapSize, memory:r.info?.memory, calls:r.info?.render?.drawCalls};
+  })()`);
   const [x,y,z]=visit.at, p=report.arrival.at;
   if(Math.hypot(p.x-x,p.y-y,p.z-z)>2.4 || p.dead) throw new Error('Wrong floor at arrival');
   if(visit.word) {
@@ -101,6 +120,15 @@ try {
     await shot('accepted');
     if(report.accepted.job?.step!==visit.next || report.accepted.coins!==report.arrival.coins)
       throw new Error('Order or payment mismatch');
+    if(route==='bell') {
+      await use('Watch for the ink stain');
+      await nap(420); await shot('turn');
+      if(touch) await finger('touchStart',await hint('Hold for',5));
+      else await key('keyDown','E');
+      try { await until(async()=> (await state()).job?.step==='in',13,'Missed the buckle'); }
+      finally { if(touch) await finger('touchEnd'); else await key('keyUp','E'); }
+      await nap(560); await shot('caught');
+    }
     if(route==='ratchet') {
       await use('Lock the wheel');
       await nap(430); await shot('turn');
