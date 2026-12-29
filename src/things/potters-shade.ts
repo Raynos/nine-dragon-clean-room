@@ -15,6 +15,9 @@ const cord = dyed([.88, .42, .07], { wet: .55 });
 export const tarnished = dyed([.61, .346, .091], { metal: .26, wet: .56, grime: .31 });
 const FOOT = -1.1, SILL = FOOT + .80, POST = 1.54;
 const DEG = Math.PI / 180;
+// The deep sill carries the uprights. Set the pair at the service window
+// behind its edge, and the one on the inside of the stair turn beside them.
+const seat = (x: number, front: boolean, pots: boolean) => front ? .68 : pots && x < 0 ? -.712 : -1.052;
 
 // A blue sampan with a triangular sail recurs here and at the crossing.
 export function imprint(s: Shape, at: V3, angle: number, r: number): void {
@@ -62,7 +65,8 @@ function canopy(c: Cloth, s: Shape, angle: number, high: boolean, level: Level) 
   if (level === 2) return;
   // The two tops are skewed against their posts. A batten's end may be
   // inboard of its post, so take each brace to a seat under that roof.
-  for (const x of [-POST, POST]) for (const z of [-1.052, 1.052]) {
+  for (const x of [-POST, POST]) for (const front of [false, true]) {
+    const z = seat(x, front, high);
     const u = .5 + (x * co - z * si) / 4.4;
     const v = Math.min(.957, Math.max(.043, .5 + (x * si + z * co) / 3.6));
     s.tube([[x, 1.42, z], at(u, v, .009)], .039, WOOD, 5);
@@ -82,10 +86,12 @@ function canopy(c: Cloth, s: Shape, angle: number, high: boolean, level: Level) 
 function tied(c: Cloth, s: Shape, side: number, level: Level) {
   const a = side > 0 ? 1.21 : 1.07;
   const hem = (u: number, v: number): V3 => {
-    const gather = 1 - Math.min(1, Math.abs(v - .68) / (v > .68 ? .75 : .68)) ** 1.4;
-    const inner = .055 + a * gather;
+    const gather = v < .68 ? Math.min(1, 12 * v) : 1 - ((v - .68) / .75) ** 1.4;
+    const shoulder = Math.min(1, Math.max(0, (.62 - v) / .15));
+    const inner = .055 + (a + (1.365 - a) * shoulder) * gather;
     const fold = Math.cos(u * 31 + v * 1.9) * (.063 - .03 * gather);
-    return [side * (inner + (1.56 - inner) * u), 1.377 - 1.615 * v - .085 * Math.sin(Math.PI * u) * (1 - v), 1.025 + fold];
+    const depth = Math.min(1, v / .11, Math.max(0, (.605 - v) / .17));
+    return [side * (inner + (1.56 - inner) * u), 1.377 - 1.615 * v - .085 * Math.sin(Math.PI * u) * (1 - v), 1.025 + fold - .345 * depth];
   };
   c.lit = { inner: true, clean: .41, hue: [1, .94, .79] };
   c.sheet([18, 6, 2][level]!, [12, 4, 3][level]!, (u, v) => {
@@ -166,12 +172,13 @@ function shed(angle: number, pots: boolean, level: Level): Form {
     // A rolled blind over the side counter, seen going the other way.
     c.lit = { inner: true, clean: .24 };
     c.sheet([12, 5, 2][level]!, [5, 2, 1][level]!, (u, v) => {
-      const z = side * (1 - 2 * u);
-      return { at: [side * (1.54 + .018 * Math.sin(19 * u)), 1.35 - (.39 + .36 * u) * v, z],
+      const back = seat(side, false, pots), front = seat(side, true, pots);
+      const z = back + (front - back) * (side > 0 ? 1 - u : u);
+      return { at: [side * (1.54 + .018 * Math.sin(19 * u)), 1.424 - (.097 + .061 * u) * v, z],
         u: 2 * u, v: v * .7, wet: v * .56, loose: .26 * v, shade: .81 + .14 * Math.cos(u * 21) };
     });
     for (const end of [-1, 1]) {
-      const x = POST * side, z = 1.052 * end;
+      const x = POST * side, z = seat(side, end > 0, pots);
       if (level === 2) {
         c.lit = { is: 'goods', plain: true, hue: [.14, .09, .047] };
         c.box([x - .06, SILL, z - .06], [x + .06, 1.584, z + .06]);

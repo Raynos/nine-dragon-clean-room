@@ -9,7 +9,8 @@ import { here, pivot, plate, potter, TURN, yaw, type Balance } from './potters-s
 
 const ink = painted([.026, .14, .15], { wet: .44 });
 const wax = dyed([.56, .047, .014], { wet: .39 });
-const wide = .745;
+// Keep the left jamb inboard of the return past the tied curtain.
+const wide = .55;
 
 export function fulcrum(s: Shape, phone: boolean): void {
   s.at([potter.x, potter.y, potter.z], TURN, () => {
@@ -42,14 +43,14 @@ export function fulcrum(s: Shape, phone: boolean): void {
 
 function beam(): Shape {
   const s = new Shape();
-  s.box([-.69, -.032, -.032], [.69, .032, .032], RED_WOOD, { top: tarnished });
+  s.box([-.51, -.032, -.032], [.51, .032, .032], RED_WOOD, { top: tarnished });
   // Slip one clay weight out of the tie. A sealed letter balances it.
-  imprint(s, [-.494, -.037, .052], 0, .131);
-  s.box([.318, -.143, .03], [.67, .079, .061], CHINA, { bevel: .007 });
-  s.tube([[.326, .071, .063], [.498, -.062, .063], [.665, .071, .063]], .01, ink, 5);
-  s.tube([[.498, -.055, .063], [.498, -.055, .079]], .03, wax, 8, true);
+  imprint(s, [-.346, -.037, .052], 0, .131);
+  s.box([.206, -.143, .03], [.495, .079, .061], CHINA, { bevel: .007 });
+  s.tube([[.212, .071, .063], [.348, -.062, .063], [.49, .071, .063]], .01, ink, 5);
+  s.tube([[.348, -.055, .063], [.348, -.055, .079]], .03, wax, 8, true);
   for (let i = 0; i < 9; i++) {
-    const x = (i - 4) * .061;
+    const x = (i - 4) * .045;
     s.box([x - .004, i % 2 ? 0 : -.013, .032], [x + .004, .032, .036], ENAMEL);
   }
   return s;
