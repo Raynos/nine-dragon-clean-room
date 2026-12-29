@@ -5,14 +5,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { counts } from '../chain/tumbles.mjs';
+import { HANDS_OF } from '../chain/missions.mjs';
 import { watches } from '../chain/stands.mjs';
 import { cross } from './journey-street.mjs';
 import { census } from './journey-render.mjs';
 import { record } from './journey-save.mjs';
-const through = Number(process.env.NINE_THROUGH ?? 6);
+import { resume } from './journey-resume.mjs';
 const budget = Number(process.env.NINE_WALL_SECONDS ?? 5250);
-if (!Number.isInteger(through) || through < 1 || through > 6 || !(budget > 0))
-  throw new Error('Use a mission number from 1 to 6 and a positive wall time in seconds.');
 
 function watch() {
   const { one } = window, events = [], flight = [], counts = {}, peaks = {};
@@ -85,10 +84,10 @@ async function lookout(w) {
   return w.check('inspection begins', cabin.talks, w.text(cabin));
 }
 
-async function controller(w, n, module, ends, until = q => q.done) {
+async function controller(w, n, module, ends, until = q => q.done, label = 'M' + n + ' by keys') {
   await w.p.evaluate(async ([url, name]) => {
     window.journeyKeys = (await import(url))[name]();
-  }, [w.brings[module], n === 4 ? 'plays4' : 'plays']);
+  }, [w.brings[module], HANDS_OF['m' + n][1]]);
   let state, last = '', recent = Date.now(), stage = recent;
   try {
     while (performance.now() < ends) {
@@ -102,14 +101,24 @@ async function controller(w, n, module, ends, until = q => q.done) {
         await census(w, n, phrase);
         recent = Date.now(); last = phrase;
       }
-      if ((n === 2 && beat === 'king') || (n === 6 && beat === 'one-stair')) await keep(w, n, beat);
+      if ((n === 2 && beat === 'king') || (n === 6 && beat === 'one-stair') ||
+          (n === 18 && ['door-talk', 'edge', 'tassel', 'knock', 'that-night'].includes(beat)) ||
+          (n === 19 && beat === 'downhill')) await keep(w, n, beat);
       if (!beat && state.talking) await w.key('KeyE');
       if (keys.broke || until(state) || Date.now() - stage > (beat ? 230000 : 35000)) break;
     }
   } finally {
     await w.p.evaluate(() => { window.journeyKeys.stop(); delete window.journeyKeys; });
   }
-  return w.check('M' + n + ' by keys', state && until(state) && !state.keys.broke, JSON.stringify(state));
+  return w.check(label, state && until(state) && !state.keys.broke, JSON.stringify(state));
+}
+
+// The idle check starts in the same blank profile and has to reach the duel
+// by the ordinary fights too. Stop the keys before the player answers Zhen.
+export async function reachDuel(w, module) {
+  if (!await w.open('?gl=1') || !await lookout(w)) return false;
+  return controller(w, 1, module, performance.now() + 600000,
+    q => q.beat === 'both-hands' && q.talking, 'conversation before the duel');
 }
 
 const saved = new Set();
@@ -131,7 +140,11 @@ async function keep(w, n, beat) {
   if (!beat) w.check('normal M' + n + ' retained in the current save', false, 'missing at handoff');
 }
 
-export async function journey(w, modules) {
+export async function journey(w, modules, { previous, through = Number(process.env.NINE_THROUGH ?? 6), way } = {}) {
+  const after = previous?.n ?? 0;
+  if (!Number.isInteger(through) || through <= after || through > modules.length || !(budget > 0))
+    throw new Error('Expected a later mission within the build and a positive wall time');
+  if (through === 20 && !['cut', 'turn', 'hand'].includes(way)) throw Error('Choose the final input for the pilot');
   saved.clear();
   const ends = performance.now() + budget * 1000;
   if (process.env.NINE_EVIDENCE) mkdirSync(process.env.NINE_EVIDENCE);
@@ -139,21 +152,37 @@ export async function journey(w, modules) {
   await w.p.evaluate(counts);
   await w.p.evaluate(watches);
   await w.p.evaluate(watch);
-  let reached = 0;
+  let reached = after, chosen;
   try {
-    if (!(await lookout(w))) return;
-    if (!(await controller(w, 1, modules[0], ends))) return;
-    reached = 1;
-    await keep(w, 1);
-    for (let n = 2; n <= through; n++) {
+    if (previous) {
+      if (!await resume(w, previous)) return;
+      // Keep the exact incoming save alongside the earned outputs. An
+      // auditor can check every join without trusting a file name or time.
+      if (process.env.NINE_EVIDENCE)
+        writeFileSync(join(process.env.NINE_EVIDENCE, 'continued.json'),
+          JSON.stringify(record(previous.kept, after)), { flag: 'wx' });
+    } else {
+      if (!(await lookout(w))) return;
+      if (!(await controller(w, 1, modules[0], ends))) return;
+      reached = 1;
+      await keep(w, 1);
+    }
+    for (let n = reached + 1; n <= through; n++) {
+      // Only the input pilot reads this preference. Verify the actual choice
+      // made through the hold control independently from the quest log.
+      if (n === 20) await w.p.evaluate(x => sessionStorage.setItem('m20 way', x), way);
       if (!(await cross(w, n, modules[n - 1], ends, controller))) return;
       reached = n;
       await keep(w, n);
       await census(w, n, 'handoff');
+      if (n === 20) {
+        chosen = await w.p.evaluate(() => window.one.visit.quests.chose('m20', 'zhen'));
+        w.check('M20 saved the held choice', chosen === way, JSON.stringify({ way, chosen }));
+      }
     }
   } finally {
     const trace = await w.p.evaluate(() => window.journeyLog());
-    const result = JSON.stringify({ through, reached, saved: [...saved], ...trace });
+    const result = JSON.stringify({ after, through, reached, way, chosen, saved: [...saved], ...trace });
     if (process.env.NINE_EVIDENCE) writeFileSync(join(process.env.NINE_EVIDENCE, 'journey.json'), result + '\n', { flag: 'wx' });
     w.say('Journey', result);
     const falls = trace.falls.filter(e => e.how === 'fell');

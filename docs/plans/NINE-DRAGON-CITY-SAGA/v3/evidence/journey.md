@@ -102,7 +102,7 @@ The first full run of `8bd27fa07` started in a blank profile at Dragon Gate and 
 | [M6 on the single stair](../../../../../tests/v3/journey/kept/m6-one-stair.json) | 2,351.5 | 6 | 3,962 | 1,706 | |
 | [M6](../../../../../tests/v3/journey/kept/m6.json) | 2,475.1 | 7 | 4,282 | 2,082 | 1,859 |
 
-The final handoff held 51 fight listeners. The peak during M6 in the periodic samples was 53. The fixed-clock run skipped rasterisation and used no graphics device. Neither its reported page memory nor the peak object counts establish a live phone budget. Two stationary intervals of 65 and 21 seconds occurred around the return to Kang, and two of 58 and 79 seconds around One More Cut.
+Counting the observer, the final handoff held 52 fight listeners. In the first run the highest count during M6 was 55, in the second it was 53. The fixed-clock run skipped rasterisation and used no graphics device. Neither its reported page memory nor the peak object counts establish a live phone budget. Two stationary intervals of 65 and 21 seconds occurred around the return to Kang, and two of 58 and 79 seconds around One More Cut.
 
 The [save filter](../../../../../tools/v3/journey-save.mjs) keeps the original storage strings for play, world and position, including the previous good copies. It omits machine preferences, counters outside the game and analytics. The `player` summary is read from those strings. Its `played` clock differs from the seconds above, which also include waiting on the page. The [reader check](../../../../../tests/v3/journey-kept.test.ts) reconstructs each snapshot, checks continuous progression and verifies the city, story and inventory records.
 
@@ -111,3 +111,30 @@ node tools/test.mjs tests/v3/journey-kept.test.ts tests/v3/journey-saves.test.ts
 ```
 
 To repeat the roof test in a fresh profile, use the [cold train probe](coach.md#repeat-a-cold-read) with `COACH_SAVE=tests/v3/journey/kept/m2-king.json`. For the stair pilot, give [the stair probe](../../../../../tools/v3/stair-play.mjs) the M6 stair JSON as its second argument. The M6 completion save is the onward handoff.
+
+## The rooms that outlived their fights
+
+The first held build was `8bd27fa07`. Seven lesson callbacks appeared three times each after M6. The ordinary school should be the only one left. The total listener count rose from 36 at the M5 handoff to 52 after M6. The count alone did not identify what could be released. Repeating the actual start and stop on a live fight did.
+
+| Place | Before each visit | After one visit on the old code | After each of three visits on the repair |
+| --- | ---: | ---: | ---: |
+| The exchange on the roof | 9 | 17 | 9 |
+| The room as the house falls | 10 | 18 | 10 |
+
+Each loaned set of moves retained seven listeners. One extra callback in the exchange held the opponent. The last callback in the house kept listening for a parry. The same house left a reference to its lamp and kept its dust rule in the city's shared test for darkness. [The M6 check](../../../../../tests/v3/journey-step.test.ts) exercises both interruptions and the return to the street. `2dafa349` closes those paths. The tests of the forty seconds, both stair choices, the existing exits and the number at the end ran with that change.
+
+A second retention path appeared in the hearing warnings for M4 and M11. A warning had no stop method. Its three screen marks and both particle meshes could stay with the scene. `45dca72b` releases both buffers and materials, retires the mark and sound listeners and returns the last dimmed lamps and backdrop. The [transition test](../../../../../tests/v3/journey-ears.test.ts) interrupts a dark frame three times. It also gives another scene the lights, background and darkness rule first and checks they survive the previous room's exit. These are local component and mission tests. The five walks still use the original held build for comparison.
+
+
+## One save across later pages
+
+An [onward walk](../../../../../tools/walks/earned.mjs) takes a retained mission completion. It opens a new, empty browser profile, restores the allowed storage strings and chooses ordinary Continue. Before giving input, the [reload check](../../../../../tools/v3/journey-resume.mjs) compares the inventory, level, experience, coins, earlier outcomes, choices, flags, location and difficulty with that file. The player has to stand within three metres of the saved point on the same map. It writes a copy of the incoming handoff alongside every output. It makes no changes to the world marker, progress or difficulty.
+
+Use the existing preparation steps on a disposable copy with `earned` in place of `first-six`. The initial directory in the last command must contain a fresh walk's real log and saves. A later page can cover a sequence of missions up to the time limit. Choose a new output directory each time. When finishing M20, also set `WAY` to `cut`, `turn` or `hand`. The choice tells only the keyboard controller which key to hold. The walk checks the actual choice in the quest log.
+
+```sh
+NINE_SAVE=tests/v3/journey/kept/m6.json NINE_TO=7 NINE_EVIDENCE=after-six node tools/walk.mjs earned site
+node tools/v3/journey-line.mjs fresh-walk after-six
+```
+
+The [join audit](../../../../../tools/v3/journey-line.mjs) compares the complete incoming file with the previous outgoing one, including the old good copies. It requires successively earned completions and an advancing character clock. It reports a partial campaign as incomplete. It also returns a failing status for deaths, enemy losses or unexpected falls, even on a complete campaign. Running it on the first page alone found 148,333 frames through M6, the two known defeats and zero falls outside scenes. This is a controller record. It cannot establish how a human finds the route or score the game.
