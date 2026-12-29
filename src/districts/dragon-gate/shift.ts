@@ -60,7 +60,7 @@ function hand(id: string, n: number, coat: RGB, child = false): Live {
 type Place = { x: number; z: number; yaw: number; y?: number };
 const place = (x: number, z: number, yaw = 0, y = 250.03): Place => ({ x, z, yaw, y });
 const AHEAD: Partial<Record<Pose, Live['holds']>> = {
-  sweeps: ['broom'], fan: ['fan'], pole: ['pole'], crate: ['crate'], rakes: ['rod'], bag: ['bag'], bowl: ['bowl', 'sticks'],
+  fan: ['fan'], pole: ['pole'], crate: ['crate'], rakes: ['rod'], bag: ['bag'], bowl: ['bowl', 'sticks'],
 };
 const EMPTY: NonNullable<Live['holds']> = [];
 
@@ -90,6 +90,11 @@ export class Shift {
   readonly vendor = hand('canopy', 3, RED);
   readonly keeper = hand('counter', 4, JADE);
   readonly sweep = hand('sweep', 5, JADE);
+  stroke = 0;
+  private readonly brush: Live['pose'] = d => {
+    const c=Math.cos(this.stroke), s=Math.sin(this.stroke);
+    both(d,[.031*c+.393*s,.855,.393*c-.031*s],[-.046*c+.215*s,1.103,.215*c+.046*s]);
+  };
   readonly teacher = hand('teacher', 6, OLD);
   readonly regular: Live = { ...hand('regular', 13, JADE), seat: .43 };
   readonly trainee: Live = { ...hand('return', 14, OLD), seat: .43 };
@@ -128,7 +133,8 @@ export class Shift {
     }
     // The broom sweeps an ellipse between the shelf and the table. A heel shifts its path.
     const u = time * .35;
-    puts(this.sweep, place(3.6 + Math.sin(u) * 2, 136.75 + Math.cos(u) * 1.33, u + Math.PI / 2, 250.11), dt, 'sweeps', hero);
+    this.stroke = .48*Math.sin(time*2.48)*(.81+.19*Math.sin(time*.36));
+    puts(this.sweep, place(3.6 + Math.sin(u) * 2, 136.75 + Math.cos(u) * 1.33, u + Math.PI / 2, 250.11), dt, this.brush, hero);
     // A previous opponent gives up the stool, waits for the regular to sit, then enters the Ring.
     // Neither the gesture nor the seat starts a fight.
     const open = day.afterRing, t = time % 54, moment = Math.min(t, 54 - t);

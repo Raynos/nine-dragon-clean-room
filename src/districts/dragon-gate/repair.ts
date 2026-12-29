@@ -15,6 +15,20 @@ const THREAD = plain([1, .69, .22], { glow: .41 });
 const WOOD: Paint = { scan: 'wood-dark', tint: [.78, .46, .34], wet: .2, grime: .5 };
 const RUST: Paint = { scan: 'metal-flaking', tint: [.82, .28, .19], wet: .52, grime: .36 };
 
+// A tied broom, not part of the optional crowd luggage on a phone. The handle
+// runs through the two grips used by Shift, from above her shoulder to the binding.
+export function broom(): Shape {
+  const s = new Shape();
+  s.tube([[-.126,1.36,.03],[.233,.203,.862]],.022,CANE,7,true);
+  s.tube([[.216,.26,.821],[.245,.164,.891]],.043,TEAL,7,true);
+  for(let i=-5;i<=5;i++) {
+    const x=.24+i*.03;
+    s.tube([[.237+i*.003,.203,.86],[x,.012,.971-.022*Math.abs(i)]],.018,i%3?CANE:GOLD,4,true);
+  }
+  s.tube([[.142,.104,.891],[.24,.097,.918],[.339,.104,.891]],.019,RUST,6,true);
+  return s;
+}
+
 export function crown(shadow = false): Shape {
   const s = new Shape(), dye = shadow ? INK : JADE;
   for (const i of [-2, -1, 0, 1, 2]) {
@@ -47,10 +61,11 @@ export function crown(shadow = false): Shape {
 /** At the front wall, just left of the red couplet. Brass line level with the head of the door. */
 export function screen(): Shape {
   const s = new Shape();
-  s.box([-.72, 1.8, .01], [.72, 4.08, .028], PAPER);
+  s.box([-.72, 1.8, .01], [.72, 4.08, .028], plain([.67, .39, .22], { glow: .04 }));
   for (const y of [1.82, 4.07]) s.tube([[-.85, y, 0], [.85, y, 0]], .035, CANE, 6, true);
   for (const x of [-.65, .65]) s.tube([[x, 4.07, 0], [x, 4.68, .13]], .012, CANE, 4);
-  s.box([-.72, LINTEL - .021, -.011], [.72, LINTEL + .021, .01], THREAD);
+  s.box([-.72, LINTEL - .056, -.006], [.72, LINTEL + .056, .01], INK);
+  s.box([-.72, LINTEL - .032, -.011], [.72, LINTEL + .032, -.006], THREAD);
   for (const x of [-.68, .68]) s.box([x - .02, 1.87, 0], [x + .02, 4.03, .01], SILK);
   return s;
 }

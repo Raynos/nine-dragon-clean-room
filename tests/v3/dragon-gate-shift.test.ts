@@ -45,6 +45,23 @@ test('the original dance earns the first offer on its actual last step. Every gu
   expect(look.cart.m.getMaxScaleOnAxis()).toBeLessThan(.01);
 });
 
+test('a phone without crowd luggage still sees the brush and its worker in step', () => {
+  const { look, tick, stop } = square();
+  const who = look.crew.sweep;
+  tick(1);
+  expect(who.holds).not.toContain('broom');
+  expect(typeof who.pose).toBe('function');
+  const broom = look.movers.find(q => q.shape === look.broom.shape);
+  expect(broom).toBeDefined();
+  const mat=new Matrix4();
+  for(let i=0;i<18;i++){
+    tick(.25); broom!.at(0,mat);
+    expect(mat.elements.slice(12,15)).toEqual([who.pos.x,who.pos.y,who.pos.z]);
+  }
+  stop(); broom!.at(0,mat);
+  expect(mat.getMaxScaleOnAxis()).toBeLessThan(.01);
+});
+
 test('the profile and crown both reach the measured height. Neither jaw nor the tall point clips a door during the turn', () => {
   for (const shadow of [false, true]) {
     const mesh = crown(shadow).build(); mesh.computeBoundingBox();

@@ -40,6 +40,7 @@ export class SquareDay {
   readonly bill = new Part(form.programme());
   readonly cord = new Part(form.suspension());
   readonly kettle = new Part(form.kettle());
+  readonly broom = new Part(form.broom());
   readonly stool = new Part(form.stool());
   readonly cart = new Part(form.cart());
   readonly wheel = new Part(form.wheels());
@@ -55,7 +56,7 @@ export class SquareDay {
     this.group = [this.head, this.jaw, this.crest, this.pole, this.post, this.frame];
     this.movers = [...this.group, this.shadow, this.screen, this.toys, this.counter, this.hatch,
       this.netFruit, this.oranges, this.paper, this.handle, this.stitch, this.cart, this.wheel, this.first, this.last,
-      this.sleeve, this.bill, this.cord, this.kettle, this.stool];
+      this.sleeve, this.bill, this.cord, this.kettle, this.stool, this.broom];
     // The front of the hatch is clear of the arrow. The rail half a metre away remains passable.
     this.hatch.put(6.6, 231.55, 120.72);
     this.screen.put(-1.61, 250, 132.79);
@@ -70,7 +71,7 @@ export class SquareDay {
       stop(); this.crew.live.length = 0;
       // The renderer can keep the district to draw it for another visit.
       for (const part of [...this.group, this.paper, this.toys, this.cart, this.wheel, this.first, this.last,
-        this.shadow, this.cord, this.handle, this.bill, this.sleeve, this.netFruit, this.oranges, this.kettle]) part.hide();
+        this.shadow, this.cord, this.handle, this.bill, this.sleeve, this.netFruit, this.oranges, this.kettle, this.broom]) part.hide();
     };
   }
   tick(game: Game, dt: number): void {
@@ -78,6 +79,8 @@ export class SquareDay {
     if (!day) return;
     const p = game.hero.pos, { life, time, cartAt: c } = day;
     this.crew.tick(day, p, dt);
+    const { sweep } = this.crew;
+    this.broom.put(sweep.pos.x, sweep.pos.y, sweep.pos.z, sweep.facing + this.crew.stroke);
     const { seven } = this.crew, pot = seven.facing;
     this.kettle.put(seven.pos.x + Math.sin(pot) * .33, seven.pos.y + .9, seven.pos.z + Math.cos(pot) * .33, pot);
     const sale = life.read(FRUIT), yaw = game.hero.facing;

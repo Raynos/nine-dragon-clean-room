@@ -1,7 +1,7 @@
 // The temple stores the parade poles between dances. Its dressed walls and the empty room in
 // city piece 3398 share the same dimensions. Cut the room first, then the door in its front wall.
 import type { Solid } from '../../core/place';
-import type { Paint, Shape } from '../../look/parts/shape';
+import type { Paint, Shape, V3 } from '../../look/parts/shape';
 
 export const ROOM = { min: { x: -6.25, y: 250, z: 133.3 }, max: { x: 8.25, y: 254.45, z: 140.7 } };
 export const DOOR = { min: { x: -.35, y: 250, z: 133 }, max: { x: 2.35, y: 253.5, z: 133.3 } };
@@ -103,12 +103,22 @@ export function hall(s: Shape, near: Shape): void {
     for (const dx of [hx - .11, .11 - hx]) for (const dz of [hz - .11, .11 - hz])
       s.box([x + dx - .06, Y, z + dz - .06], [x + dx + .06, top - .12, z + dz + .06], WOOD, { skip: 'yY' });
   }
-  for (const x of [-.55, .48, 1.52, 2.55]) {
+  for (const [i, x] of [-.55, .48, 1.52, 2.55].entries()) {
     s.box([x - .48, Y + 1.1, 140.55], [x + .48, Y + 3.5, 140.68], BEAM);
-    near.box([x - .072, Y + 1.47, 140.52], [x + .072, Y + 3.17, 140.55], GOLD);
-    near.tube([[x, Y + .92, 139.87], [x, Y + 1.19, 139.87]], .048, RUST, 8);
-    near.tube([[x, Y + 1.19, 139.87], [x, Y + 1.26, 139.87]], .014, WICK, 5, true);
+    // A reed in four seasons. The last panel has only one gold leaf left.
+    const side = i < 2 ? 1 : -1, height = [2.5, 2.93, 2.8, 2.61][i];
+    near.box([x - .413, Y + 1.19, 140.53], [x + .413, Y + 3.41, 140.55], i === 1 ? JADE : WOOD);
+    for (const h of [1.23, 3.34]) near.box([x - .39, Y + h, 140.519], [x + .39, Y + h + .025, 140.53], GOLD);
+    near.tube([[x - side * .13, Y + 1.44, 140.511], [x, Y + 2.21, 140.507], [x + side * .11, Y + height, 140.51]], .018, GOLD, 4);
+    for (let k = 0; k < [4, 6, 5, 1][i]; k++) {
+      const d = side * (k % 2 ? -1 : 1), h = Y + 1.74 + k * .18, u = x + (k - 2.5) * side * .028;
+      near.tube([[u, h, 140.51], [u + d * .14, h + .17, 140.51], [u + d * .24, h + .2, 140.51]], .032, k % 3 ? GOLD : CANE, 4);
+    }
+    const tip = Y + 1.19 - .018 * (i * 7 % 4);
+    near.tube([[x, Y + .92, 139.87], [x, tip, 139.87]], .048, RUST, 8);
+    near.tube([[x, tip, 139.87], [x, tip + .07, 139.87]], .014, WICK, 5, true);
   }
+  offerings(near);
   // East wall. The loops on the used poles are at hand height, the uncut bamboo still has its nodes.
   for (const z of [134.66, 139.38]) s.box([7.3, Y, z - .07], [7.45, Y + 2.8, z + .07], BEAM);
   for (const dy of [.1, 1.26, 2.52]) s.box([7.31, Y + dy, 134.6], [7.85, Y + dy + .11, 139.45], WOOD);
@@ -124,3 +134,50 @@ export function hall(s: Shape, near: Shape): void {
 }
 
 const RUST: Paint = { scan: 'plain', tint: [.65, .06, .03], wet: .32 };
+
+function offerings(s: Shape): void {
+  // The vessels stay with the close detail. Their lips catch the two hanging lamps.
+  const floor = Y + .92, green: Paint = { scan: 'plain', tint: [.19, .56, .43], wet: .7 };
+  const fruit: Paint = { scan: 'plain', tint: [.93, .23, .025], wet: .3 };
+  function pot(x: number, z: number, paint: Paint, rings: [number, number][], sides = 10): void {
+    const ring = (i: number, k: number): V3 => {
+      const [h, r] = rings[k], a = i * 2 * Math.PI / sides;
+      return [x + r * Math.cos(a), floor + h, z + r * Math.sin(a)];
+    };
+    for (let i = 0; i < sides; i++) for (let k = 1; k < rings.length; k++)
+      s.quad(ring(i, k - 1), ring(i, k), ring(i + 1, k), ring(i + 1, k - 1), paint);
+  }
+  pot(1, 140, GOLD, [[0, .13], [.07, .11], [.11, .208], [.245, .202], [.27, .225], [.28, .192], [.225, .181]]);
+  s.tube([[1, floor + .203, 140], [1, floor + .229, 140]], .184, CANE, 10, true);
+  for (const i of [-2, -1, 0, 1, 2]) {
+    const x = 1 + i * .052, h = floor + .74 - .037 * Math.abs(i);
+    s.tube([[1 + i * .027, floor + .221, 140], [x, h, 140]], .009, RUST, 4);
+    s.tube([[x, h, 140], [x, h + .022, 140]], .01, WICK, 4);
+  }
+  for (const x of [-.77, 2.77]) {
+    pot(x, 140.23, green, [[0, .1], [.17, .16], [.31, .14], [.36, .064], [.51, .064], [.52, .097], [.54, .079]]);
+    for (const d of [-1, 1]) {
+      s.tube([[x, floor + .32, 140.23], [x + d * .09, floor + .79, 140.25], [x + d * .19, floor + .94, 140.24]], .014, CANE, 4);
+      s.tube([[x + d * .13, floor + .84, 140.24], [x + d * .204, floor + .9, 140.24]], .06, RUST, 6, true);
+    }
+  }
+  for (const x of [-.04, 2.05]) {
+    pot(x, 139.98, PAPER, [[0, .115], [.074, .228], [.082, .218], [.045, .1]]);
+    for (const [dx, dz, h] of [[0, -.08, .043], [-.092, .05, .053], [.09, .06, .049], [0, .02, .184]])
+      pot(x + dx, 139.98 + dz, fruit, [[h, .033], [h + .064, .09], [h + .112, .079], [h + .16, .02]], 7);
+  }
+  for (let k = 0; k < 3; k++) {
+    const x = 1.62 + k * .082, h = floor + .006 * k;
+    s.box([x, h, 140.12], [x + .121, h + .006, 140.35], k === 1 ? RUST : PAPER);
+    for (const z of [140.175, 140.24, 140.305]) s.box([x + .02, h + .006, z], [x + .038, h + .009, z + .034], WOOD);
+  }
+  // The replacement corner is visibly bluer. The teacher's end of the bench stays clear.
+  s.box([.2, floor - .69, 139.525], [1.8, floor, 139.55], RUST);
+  s.box([.2, floor - .69, 139.514], [.54, floor - .46, 139.528], JADE);
+  for (let i = 0; i < 14; i++) {
+    const x = .244 + i * .112;
+    s.box([x, floor - .621, 139.505], [x + .065, floor - .604, 139.524], GOLD);
+  }
+  s.box([-5.01, Y + .025, 140.61], [6.16, Y + .76, 140.67], WOOD);
+  s.box([-5.02, Y + .76, 140.55], [6.17, Y + .82, 140.68], BEAM);
+}
