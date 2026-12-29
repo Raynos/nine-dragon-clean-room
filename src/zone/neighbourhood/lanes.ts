@@ -3,6 +3,7 @@ import type { Quest } from '../../mmo/state';
 import type { Offer, Running, Zone } from '../open';
 import { streetLife } from '../street-life';
 import { Instrument } from './hands';
+import type { Show } from './scenery';
 import { settle, take, turn, type Life, type Ticket, type Work } from './work';
 
 export interface Clue {
@@ -15,6 +16,7 @@ export interface Lane {
   name: string;
   /** The main story may still own the street. Never invite someone behind a shutter. */
   open?: () => boolean;
+  scene?: () => Promise<{ show: Show }>;
   stops: Readonly<Record<string, Vec>>;
   work: readonly Work[];
   clues?: readonly Clue[];
