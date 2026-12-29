@@ -242,7 +242,7 @@ export class SungFight {
     const attacks = [{ ...CUTS.row, wind: pick(SUNG.wind, n), mul: CUTS.row.mul * ease }, { ...CUTS.answer, mul: CUTS.answer.mul * ease }];
     this.foe = fight.spawn('cleaver_boy', o.level ?? 9, o.at, { own: kindOf({ id: 'sung', name: 'Lady Sung', attacks, mind: (f, b) => (this.mind = new SungMind(f, b, this)) }), committed: true, nav: o.nav }); this.foe.warden = true; /* (the gold plate with the crown; it says no more about a lie than before) */
     this.before = fight.moves; this.lies = new Lies(this, fight.moves); fight.moves = this.lies; this.foe.wake();
-    fight.on((e) => { if (this.gone) return; if (e.type === 'evade' && e.tell.foe === this.foe) this.mind.slipped(); else if (e.type === 'hurt' && e.tell.foe === this.foe) this.tell({ type: 'hers' }); });
+    this.lies.own.listen((e) => { if (this.gone) return; if (e.type === 'evade' && e.tell.foe === this.foe) this.mind.slipped(); else if (e.type === 'hurt' && e.tell.foe === this.foe) this.tell({ type: 'hers' }); });
     if (o.first === 'his') this.mind.offers(); else if (o.first === 'hers') this.mind.strikes();
   }
   tell(e: SungEvent): void { this.o.on?.(e); }
@@ -282,5 +282,5 @@ export class SungFight {
     const way = Math.cos(u) > 0 ? 1 : -1, { yaw } = this.o.lamp!; if (this.fight.fighter.scathe('the lamp', L.hurts, { x: Math.sin(yaw) * way, y: 0, z: Math.cos(yaw) * way }, 3, 'flinch')) this.struck = 1.2;
   }
   /** nothing of hers stays; she herself does, if she `stays` */
-  stop(stays = false): void { this.gone = true; if (this.fight.moves === this.lies) this.fight.moves = this.before; if (!stays && !this.foe.gone) this.fight.remove(this.foe); }
+  stop(stays = false): void { this.gone = true; this.lies.own.end(); if (this.fight.moves === this.lies) this.fight.moves = this.before; if (!stays && !this.foe.gone) this.fight.remove(this.foe); }
 }

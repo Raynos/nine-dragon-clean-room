@@ -50,7 +50,7 @@ const hired = once((game: Game) => { const s = new Standing(game.scene, CREW[2]!
 /** One stage, and it runs. At the last post both his hooks are crossed, and only what comes from above gets through */
 export const siu: Beat = ({ game, fresh, tries }) => { ridgeLamps(true);
   const { fight, scene, hero } = game, he = boy(game), other = hired(game); if (fresh || tries || hero.pos.z > -179 || hero.pos.y < WALK - 1) game.put('ridge'); he.hide(true); other.hide(true);
-  const was = fight.moves, kite = new KiteLine(); fight.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) }); scene.add(kite.group); let said = 0, t = 0, over = -1, shows = -1, after = 9, hint = 0; const says: (() => void)[] = [];
+  const was = fight.moves, kite = new KiteLine(); const moves = fight.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) }); scene.add(kite.group); let said = 0, t = 0, over = -1, shows = -1, after = 9, hint = 0; const says: (() => void)[] = [];
   const { foe, siu: him } = siuIn(fight, fight.fighter.level, V(middle(-187.4), WALK, -187.4), 0, { posts: KEEPS, high: PERCH.y - WALK, tops: POSTS.map((p) => V(p.x, p.top, p.z)), across, tries, on(e) {
     if (e.type === 'driven') game.sound('boots', foe.pos); else if (e.type === 'caught') game.sound('duel_touch', foe.pos); else if (e.type === 'bounces') game.sound('hit_metal', foe.chest); else if (e.type === 'fooled') game.sound('clack', foe.chest);
     else if (e.type === 'leans') game.sound('rustle', V(hero.pos.x + 5 * e.side, hero.pos.y + 6, hero.pos.z)); else if (e.type === 'string') { after = 0; game.sound('sleeve_cut', hero.pos); } else if (e.type === 'shows') { shows = 0; hint++; } else if (e.type === 'crossed') game.sound('duel_point', foe.chest); else if (e.type === 'beaten') { over = 0; game.sound('land_heavy', foe.pos); }
@@ -69,7 +69,7 @@ export const siu: Beat = ({ game, fresh, tries }) => { ridgeLamps(true);
       if (shows >= 0) { const from = V(KEEPS[0]!.x + 1, PERCH.y + 0.4, KEEPS[0]!.z + 1.4); if (shows === 0) { other.hide(false); other.st.armed = true; } shows += dt; const k = Math.min(1, shows / 0.45); Object.assign(other.pos, V(from.x, from.y + (WALK - from.y) * k * k, from.z)); other.st.grounded = k >= 1; if (k >= 1 && shows - dt < 0.45) game.sound('land_heavy', other.pos); if (shows > 0.9) { other.st.mode = 'down'; other.st.down = { t: shows - 0.9 }; } if (shows > 4) { shows = -1; other.st.mode = 'move'; other.st.down = null; other.hide(true); } }
       if (over >= 0) { over += dt; return over > 1.4 ? 'done' : 'on'; } return fight.fighter.down || !fight.fighter.alive ? 'lost' : 'on';
     },
-    stop() { for (const s of says) s(); scene.remove(kite.group); fight.moves = was; other.hide(true); other.st.mode = 'move'; other.st.down = null; delete (he as { draw?: unknown }).draw; he.hide(true); if (!foe.gone) fight.remove(foe); },
+    stop() { for (const s of says) s(); scene.remove(kite.group); moves.end(); fight.moves = was; other.hide(true); other.st.mode = 'move'; other.st.down = null; delete (he as { draw?: unknown }).draw; he.hide(true); if (!foe.gone) fight.remove(foe); },
   } as Playing;
   return Object.defineProperties(playing, { siu: { value: him }, foe: { value: foe }, /* (for whoever plays it in a test) */ fight: { value: { siu: him, foe } } });
 };

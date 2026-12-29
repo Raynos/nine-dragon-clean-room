@@ -45,7 +45,7 @@ export class Siu implements Mind {
   private t = 0; private n = 0; private since = 0; private tried = 0; private begun = false; private from: Vec | null = null; private saw: Act | null = null; private struckBy = 0; private holds = 0; private readonly floors: number[];
   constructor(readonly f: Foe, private readonly b: Grip, readonly o: SiuSetup) {
     this.post = o.posts.length - 1; this.floors = o.posts.map((_, i) => Math.ceil((f.maxHp * (i + 1)) / o.posts.length));
-    f.fight.on((e) => { if (e.type === 'parry' && e.tell.foe === f && (e.tell.attack.id === 'snap' || e.tell.attack.id === 'back')) this.turned(); });
+    f.fight.on((e) => { if (e.type === 'parry' && e.tell.foe === f && (e.tell.attack.id === 'snap' || e.tell.attack.id === 'back')) this.turned(); }, f);
   }
   get last_(): boolean { return this.post === 0; }
   private get hero(): Vec { return this.f.fight.hero.pos; }

@@ -66,5 +66,5 @@ export class Rank {
     const tight = this.folk[0]! < this.o.end && this.folk[0]! < this.his + RANK.near + 0.1; if (tight && this.quiet <= 0) { this.cries++; this.quiet = RANK.again; this.tell('cry'); }
     if (this.folk[0]! >= this.o.end) { this.state = 'over'; if (foe.act) foe.act.over = true; this.tell('over'); } else if (this.cries >= RANK.cries || fight.fighter.down || !fight.fighter.alive) this.state = 'lost';
   }
-  stop(): void { if (this.fight.moves === this.moves) this.fight.moves = this.before; if (!this.foe.gone) this.fight.remove(this.foe); }
+  stop(): void { this.moves.end(); if (this.fight.moves === this.moves) this.fight.moves = this.before; if (!this.foe.gone) this.fight.remove(this.foe); }
 }

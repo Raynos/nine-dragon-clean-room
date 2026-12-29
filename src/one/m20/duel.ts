@@ -36,7 +36,7 @@ export function duelPrompt(her: BothHands): Playing['prompt'] {
 /** `door`: where the roof is (its own metres); the fight is in the city's */
 export const stageAt = (id: StageId, door: Doorway): Beat => ({ game, fresh, tries }) => {
   const { fight, hero } = game, from = id === 'gap' || fresh || tries ? null : stood.get(game) ?? null, { she, he } = HERE[id]; game.light.reset(); roofOf(game).lever(0); if (!from) game.put({ at: { ...he, y: 0.02 }, facing: -Math.PI / 2 });
-  const was = fight.moves; fight.moves = new Moves(fight, { does: (x) => KNOWS.includes(x) }); let twin: Twin | null = null, over = 0, landed = false, asked = false; const start = from ?? { at: door.to(she.x, she.y, she.z), facing: Math.PI / 2 + door.out }, inner = (p: Vec): Vec => door.from(p);
+  const was = fight.moves; const moves = fight.moves = new Moves(fight, { does: (x) => KNOWS.includes(x) }); let twin: Twin | null = null, over = 0, landed = false, asked = false; const start = from ?? { at: door.to(she.x, she.y, she.z), facing: Math.PI / 2 + door.out }, inner = (p: Vec): Vec => door.from(p);
   const hears = (e: BothEvent): void => { twin?.hears(e); if (e.type === 'lands' && !landed) { landed = true; game.cue('first-left-cut-lands'); } else if (e.type === 'stopped') game.sound('parry', inner(foe.chest)); else if (e.type === 'cut') game.sound('jian_hit', inner(foe.chest)); };
   const foe: Foe = fight.spawn('cleaver_boy', fight.fighter.level, { ...start.at }, { own: zhenBoth(id, hears), facing: start.facing, nav: game.ways as never, committed: true }), her = foe.mind as unknown as BothHands; foe.hp = foe.maxHp * STAGES[id].from; foe.wake(); twin = new Twin(game, foe, door); const t = twin; game.wears(foe, { group: new THREE.Group(), draw: (dt, him) => { t.draw(dt, inner(him)); } });
   const playing: Playing & { her: BothHands; foe: Foe } = {
@@ -45,7 +45,7 @@ export const stageAt = (id: StageId, door: Doorway): Beat => ({ game, fresh, tri
     tick(dt) {
       if (fight.fighter.down || !fight.fighter.alive) return 'lost'; if (her.phase !== 'over') return 'on'; over += dt; if (id === 'gap' && over > 0.6 && !asked) { asked = true; game.cue('after-stage-one'); } return over > ENDS[id] ? 'done' : 'on';
     },
-    stop() { hero.rooted = false; stood.set(game, { at: { ...foe.pos }, facing: foe.facing }); if (!foe.gone) fight.remove(foe); fight.moves = was; t.stop(); },
+    stop() { hero.rooted = false; stood.set(game, { at: { ...foe.pos }, facing: foe.facing }); if (!foe.gone) fight.remove(foe); moves.end(); fight.moves = was; t.stop(); },
   };
   return playing;
 };

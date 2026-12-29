@@ -60,7 +60,7 @@ export function keeperIn(game: Pick<Game, 'fight'>, on: (e: 'turns' | 'locks' | 
 
 /** He goes for the door, and she has to stop him. It can't be lost */
 export const clash: Beat = ({ game, fresh, tries }) => {
-  if (fresh || tries) game.put('before'); const { fight, hero } = game, body = new Stands(game, LEDGE.at, 0), was = fight.moves; fight.moves = new Moves(fight, { does: () => true }); let t = 0, held = 0, falls = -1, note = 0;
+  if (fresh || tries) game.put('before'); const { fight, hero } = game, body = new Stands(game, LEDGE.at, 0), was = fight.moves; const moves = fight.moves = new Moves(fight, { does: () => true }); let t = 0, held = 0, falls = -1, note = 0;
   const { foe, her } = keeperIn(game, (e) => { const at = home(foe.chest); if (e === 'turns') game.sound('duel_touch', at); else if (e === 'locks') { game.sound('land_heavy', at); game.sound('duel_roll', at); game.cam.shake?.(0.3); } else game.sound('rustle', at); }); body.looks = () => hero.pos; body.tick = () => { body.t += 1 / 60; Object.assign(body.pos, home(foe.pos)); body.facing = foe.facing - faces(0); }; game.wears(foe, { group: new THREE.Group(), draw() { /* her own body is drawn */ } });
   const from = home(foe.pos), at = (): number => ease(held / KEEP.holds), tip = (): number => (falls < 0 ? 0 : Math.min(1, (falls / 0.85) ** 2));
   const playing: Playing = {
@@ -74,7 +74,7 @@ export const clash: Beat = ({ game, fresh, tries }) => {
     draw() { body.locked = her.locked ? 0 : null; if (her.locked) body.t = t; if (!her.locked && her.turned < 0.3) (body as unknown as { st: HeroState }).st.action = { name: 'parry', t: her.turned }; RUNS.falls = tip(); if (falls >= 0 && body.body) { const a = tip() * (Math.PI / 2); body.body.group.position.set(from.x, Math.cos(a) * 0.05 + 0.12 * tip(), 0.2 - Math.sin(a) * 0.4 - tip() * 0.6); body.body.group.rotation.x = -a * 0.92; } },
     body(): HeroState | null { if (!her.locked) return null; const z = falls < 0 ? hero.pos.z : 0.42 + LOCK.apart - 2 * tip(); return { pos: V(from.x, 0.05 + 0.25 * tip(), z), facing: Math.PI, vel: V(0, 0, 0), grounded: true, mode: tip() > 0.6 ? 'cower' : 'move', armed: true, ...locks(t), blow: null, lookAt: V(from.x, 1.4, home(foe.pos).z) } as HeroState; },
     lens() { if (!her.locked) return null; if (falls < 0) return shot(V(from.x + 2.1, 1.5, home(foe.pos).z + 1.35), V(from.x, 1.28, home(foe.pos).z + 0.45), 44 - 5 * at(), game.camera.aspect); return shot(V(from.x + 0.9, 1.75, 4.1 - falls), V(0, 1.2 - 0.5 * tip(), -1.5), 50, game.camera.aspect); },
-    stop() { fight.moves = was; if (!foe.gone) fight.remove(foe); if (body.body) body.body.group.rotation.x = 0; body.stop(); },
+    stop() { moves.end(); fight.moves = was; if (!foe.gone) fight.remove(foe); if (body.body) body.body.group.rotation.x = 0; body.stop(); },
   } as Playing;
   return Object.defineProperties(playing, { her: { value: her }, foe: { value: foe }, /* (for whoever plays it in a test) */ fight: { value: { her, foe } } });
 };

@@ -107,7 +107,7 @@ export class MokFight {
     // (the Draw and the second hold are his to teach, so here they can be done before they are learnt; neither before its stage)
     const had = (fight.moves as { knows?: { does(id: string): boolean } } | null)?.knows; this.moves = new Moves(fight, { does: (id) => id === 'stop' || (id === 'draw' ? this.stage !== 'cut' : !!had?.does(id)) }); fight.moves = this.moves;
     this.foe = fight.spawn('cleaver_boy', o.level ?? 17, o.at, { own: kindOf({ attacks: this.cuts(), mind: (f, b) => (this.mind = new MokMind(f, b, this)) }), committed: true, ...(o.nav ? { nav: o.nav } : {}) });
-    fight.on((e) => { if (e.type === 'hurt' && e.tell.foe === this.foe) this.took = true; });
+    this.moves.listen((e) => { if (e.type === 'hurt' && e.tell.foe === this.foe) this.took = true; });
     this.foe.hp = Math.ceil(this.foe.maxHp * { cut: 1, draw: 2 * THIRD, hers: THIRD }[this.stage]); this.floor(); this.foe.wake(); this.comes = this.stage !== 'hers';
   }
   tell(e: MokEvent): void { this.o.on?.(e); }
@@ -149,5 +149,5 @@ export class MokFight {
     if (fight.fighter.down || !fight.fighter.alive) this.state = 'lost';
   }
   /** nothing of his stays; he himself does, if he `stays` */
-  stop(stays = false): void { if (this.fight.moves === this.moves) this.fight.moves = this.before; if (!stays && !this.foe.gone) this.fight.remove(this.foe); }
+  stop(stays = false): void { this.moves.end(); if (this.fight.moves === this.moves) this.fight.moves = this.before; if (!stays && !this.foe.gone) this.fight.remove(this.foe); }
 }

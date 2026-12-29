@@ -62,7 +62,7 @@ const duel = (part: QuietPart): Beat => ({ game, fresh, tries }) => {
   her.careful = () => doorBehind(hero.pos, one.foe.pos); /* the landing has no room to walk round him */ her.walks = () => {}; game.wears(one.foe, { group: new THREE.Group(), draw: () => { /* `one` draws her */ } }); scene.add(one.group); if (one.body.body) one.body.body.group.visible = true;
   let gone = false; moves.on((e) => { if (e.type === 'did' && e.id === 'change') her.changed(); });
   /** something heavy at the rail */
-  fight.on((e) => { if (gone || e.type !== 'swing' || !e.heavy || listens > 0 || rOf(hero.pos) - RING.rail > QUIET.rail || one.over) return; booms++; listens = QUIET.listens; her.listens(QUIET.listens); game.sound('boss_slam', at(degOf(hero.pos), RING.rail, 1)); });
+  moves.listen((e) => { if (gone || e.type !== 'swing' || !e.heavy || listens > 0 || rOf(hero.pos) - RING.rail > QUIET.rail || one.over) return; booms++; listens = QUIET.listens; her.listens(QUIET.listens); game.sound('boss_slam', at(degOf(hero.pos), RING.rail, 1)); });
   const rolls = (dt: number): void => {
     const b = bottle!, thing = b.n ? one2! : one1!, p = one.foe.pos; b.t += dt; thing.visible = true;
     if (b.n === 0) { // it goes over, she has it on the flat before it touches the stone, and sets it down
@@ -89,7 +89,7 @@ const duel = (part: QuietPart): Beat => ({ game, fresh, tries }) => {
       }
       if (bottle) rolls(dt); if (fight.fighter.down || !fight.fighter.alive) return 'lost'; if (!one.over) return 'on'; over += dt; return over > 0.8 ? 'done' : 'on';
     },
-    stop() { hero.rooted = false; stood.set(game, { her: { ...one.foe.pos }, facing: one.foe.facing }); gone = true; one.end(); if (one.foe && !one.foe.gone) fight.remove(one.foe); scene.remove(floor); fight.moves = was; for (const b of [one1!, one2!]) if (part !== 'bottles') b.visible = false; rests(game); },
+    stop() { hero.rooted = false; stood.set(game, { her: { ...one.foe.pos }, facing: one.foe.facing }); gone = true; one.end(); if (one.foe && !one.foe.gone) fight.remove(one.foe); scene.remove(floor); moves.end(); fight.moves = was; for (const b of [one1!, one2!]) if (part !== 'bottles') b.visible = false; rests(game); },
   };
   return playing;
 };

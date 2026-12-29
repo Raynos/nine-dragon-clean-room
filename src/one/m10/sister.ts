@@ -91,7 +91,7 @@ const duel = (part: Part, o: { mark: string; done?(one: OneOnOne): Playing | nul
       if (held > 0 && said < LINES.length) { held += dt; if (held > 0.5 + said * 3.4) talks = game.says(LINES[said++]); }
       if (fight.fighter.down || !fight.fighter.alive) return 'lost'; if (!one.over) return 'on'; over += dt; if (over < 0.7) return 'on'; end = o.done?.(one) ?? null; if (part === 'last') cheekOf(game, true); return end ? 'on' : 'done';
     },
-    stop() { talks?.(); end?.stop(); deaf?.(); fight.tip = null; one.end(); if (one.foe && !one.foe.gone) fight.remove(one.foe); city.remove(floor); fight.moves = was; w.her = null; const b = bodies.get(game); if (b) { scene.add(b.group); b.group.visible = false; } },
+    stop() { talks?.(); end?.stop(); deaf?.(); fight.tip = null; one.end(); if (one.foe && !one.foe.gone) fight.remove(one.foe); city.remove(floor); arts.end(); fight.moves = was; w.her = null; const b = bodies.get(game); if (b) { scene.add(b.group); b.group.visible = false; } },
   };
   return Object.assign(playing, { fight: { one, works: w } });
 };

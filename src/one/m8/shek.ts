@@ -251,7 +251,7 @@ export class ShekFight {
   }
   /** nothing of his stays; he himself does, if he `stays` */
   stop(stays = false): void {
-    this.less.end(); if (this.fight.moves === this.strap) this.fight.moves = this.before;
+    this.less.end(); this.strap.own.end(); if (this.fight.moves === this.strap) this.fight.moves = this.before;
     for (const f of [this.pipe, ...(stays ? [] : [this.foe])]) if (!f.gone) this.fight.remove(f);
   }
 }

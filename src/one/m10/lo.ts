@@ -181,7 +181,7 @@ export class LoFight {
     const kind = { id: 'lo', name: 'Master Lo', family: 'works', zh: '', levels: [1, 20], outline: 'Grey silk with the sleeves tied back, wooden clogs, a blade out of the fire.', asks: 'Bright iron is soft.', speed: LO.comes, keep: 2.4, poise: 999, radius: 0.36, height: 1.64, elite: true, strong: true, attacks: [], hp: 13, mind: (f: Foe, b: Grip) => (this.mind = new LoMind(f, b, this)) } as unknown as OwnKind;
     this.foe = fight.spawn('cleaver_boy', o.level ?? 10, o.at, { own: kind, committed: true, ...(o.nav ? { nav: o.nav } : {}) });
     this.before = fight.moves; this.moves = new Moves(fight, { does: (id) => KNOWS.includes(id) }); fight.moves = new Edge(this, this.moves); this.less = new Less(fight);
-    fight.on((e) => { if (e.type === 'parry' && this.stage === 2 && this.state === 'on' && (e as { tell: Tell }).tell.foe === this.foe) this.kept++; });
+    this.moves.listen((e) => { if (e.type === 'parry' && this.stage === 2 && this.state === 'on' && (e as { tell: Tell }).tell.foe === this.foe) this.kept++; });
     this.plates = o.plates.map((at) => new Plate({ at, hx: o.half, hz: o.half })); this.floor = new Hazards([...this.plates]); this.floor.onCue((cue) => this.tell({ type: 'plate', cue }));
     this.foe.wake(); this.ground();
   }
@@ -230,5 +230,5 @@ export class LoFight {
     if (this.fight.fighter.down || !this.fight.fighter.alive) this.state = 'lost';
   }
   /** nothing of hers stays; she herself does, if she `stays` */
-  stop(stays = false): void { this.less.end(); this.fight.moves = this.before; if (!stays && !this.foe.gone) this.fight.remove(this.foe); }
+  stop(stays = false): void { this.less.end(); this.moves.end(); this.fight.moves = this.before; if (!stays && !this.foe.gone) this.fight.remove(this.foe); }
 }
