@@ -24,7 +24,7 @@ The position of the idle duplicate reflects progress in Number sixty-one. The si
 
 Production starts at `7e8bfa968c05ac73e71bc373c00b6194492e98ae` including the scoped White Wards changes up to that point. The [LOOK receipt](../../../../LOOK.md) preceded art. An initial pass found that the first version of winding took the movement stick. Free walking restored an immediate way to leave. Sampling a full day also caught Chun briefly pointing at the intermediate door. He now walks past it. The first stop on the crown sat 3 cm from the contract board. It moved to the other side of the first box, 1.69 m from the board and 6.8 cm from a walk sample. The 20 stops all landed within 55 cm of a floor sample at the required height, including 30 cm to the one on top of the last box.
 
-Run the following through the city CPU slot. The 50 checks passed across eleven files on the second build, `9906380a`. With the four new patrol checks, all 54 passed across twelve files on `b42550e0b4b25809fe87626e9958f62f48889b01`. The scoped types were clean.
+Run the following through the city CPU slot. The 50 checks passed across eleven files on the second build, `9906380a`. With the four new patrol checks, all 54 passed across twelve files on `b42550e0b4b25809fe87626e9958f62f48889b01`. They passed again with the shorter caption in `44b19a99d2e48907621255ec4f878b5224e17263`. The scoped types were clean.
 
 ```sh
 node tools/test.mjs tests/v3/wards*.test.ts tests/v3/neighbourhood.test.ts tests/zone/way-out.test.ts tests/districts/white-wards*.test.ts tests/districts/ring-above*.test.ts
@@ -67,6 +67,14 @@ The next three walks used `b42550e0b4b25809fe87626e9958f62f48889b01`, before the
 * **Portrait, controls.** The [old winding label](wards-held.jpg) repeated the touch button’s hold instruction. The player reached the service ticket in 26 touch presses with zero key presses. All 98 samples were grounded over 12.05 m, at 208 health with no combat. The order was still open, with 25 coins and no XP. [The shorter prompt](../../../../../src/zone/neighbourhood/white-wards/chair.ts) at `44b19a99` leaves the hold instruction to the controls and preserves the 0.88 s pull.
 * **Portrait, crown.** A second jump reached 372.43 m. This time the player carried past the third box onto [the adjacent roof](wards-roof.jpg) at 372.38 m. The opening is on the box, 1.72 m lower. No discovery or payment.
 
+## The narrow way through
+
+Production `90bc5f50be00a75a2455a8bca8d881716c3d8f18`, still using the level-seven staged starts. Three more failures with health intact and no payment.
+
+* Desktop reached the wash counter after 114.31 m. This time [the plates reopened](wards-plates-again.jpg), but the click on the right answer left the first row highlighted and the receipt at `match`. The next walk uses S to move the highlight and E to choose.
+* Portrait reached the [exposed rails](wards-siding.jpg) without a fight. The parcel remained behind the two pumps. The player caught the left corner of the 1.44 m gap at (−15.11, 323.40, −158.74). The bell kept pointing at the parcel. All 356 samples were grounded over 91.73 m.
+* On desktop a second jump landed on the same high roof as on portrait. A short step back still left the player at 372.40 m, with the discovery waiting. The next walk allows more time to descend and a longer step back over the edge if needed.
+
 ## Costs and limits
 
 Each row below covers the entire visible game in one playthrough. The tab observer reads the production renderer counters once per animation callback from real street entry onwards. Callback intervals include captures, crossing between districts and game pauses. The browser reports sampled JavaScript heap usage. It cannot measure the GPU’s physical memory or prove performance on a phone. A mesh listed in the extra group has passed the district and distance checks. It may still be behind a wall or outside the camera.
@@ -82,5 +90,8 @@ Each row below covers the entire visible game in one playthrough. The tab observ
 | Desktop, return after M14 | 1,926 | 176 / 629 | 986,570 / 4,539,402 | 1.89 | 33.3 / 50.0 |
 | Portrait, service ticket | 518 | 110 / 234 | 506,682 / 1,245,073 | 0.75 | 33.4 / 50.1 |
 | Portrait, adjacent roof | 183 | 120 / 211 | 730,631 / 1,130,984 | 1.03 | 33.4 / 50.1 |
+| Desktop, reopened counter | 781 | 155 / 423 | 857,565 / 2,608,846 | 1.94 | 33.4 / 50.0 |
+| Portrait, pump corner | 658 | 99 / 238 | 477,512 / 1,663,725 | 0.90 | 33.4 / 50.1 |
+| Desktop, adjacent roof | 191 | 194 / 401 | 1,246,209 / 2,445,324 | 1.67 | 33.4 / 50.1 |
 
 The first two attempts had up to seven nearby ward groups with 8,472 triangles, including the crown in the same tower. No page exceptions. The optional versioned city film returned two 404 responses at each initial load. The matching `878defec-7f242b7d.city.gz` loaded with HTTP 200 in each case. These measurements leave costs above the city targets visible. A successful input route is separate from a performance sign-off.
