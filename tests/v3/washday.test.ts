@@ -86,3 +86,47 @@ test('cloth, lever and local case are real geometry and leave no scene children 
   expect(scene.children[0]!.children.filter((c) => c.visible).length).toBeGreaterThan(5);
   stage.end(); expect(scene.children).toHaveLength(0);
 });
+
+test('the bell follows the actual last metres of the cage and never swings on first load', async () => {
+  const q = shift(), scene = new Scene(), pose = { y: 64.04 };
+  const car = { at: 0 as number | null, cars: [{ pose }] };
+  const rides = { get: (id: string) => id === 'gorge-lift' ? car : undefined };
+  const stage = new Scenery({ visit: q.visit, game: { scene, rides }, near: () => true } as unknown as Zone, q.life);
+  show(stage); await stage.ready();
+  const bell = scene.getObjectByName('arrival bell')!;
+  const weight = scene.getObjectByName('lift weight')!, high = weight.position.y;
+  q.visit.city.tick(.12); stage.draw();
+  expect(bell.rotation.x).toBe(0);
+  car.at = null; pose.y += 1.11; stage.draw();
+  expect(high - weight.position.y).toBeCloseTo(1.223 / 2);
+  pose.y = 211; car.at = 1; stage.draw();
+  expect(high - weight.position.y).toBeCloseTo(1.223);
+  pose.y = 64.04; car.at = 0; stage.draw();
+  expect(weight.position.y).toBeCloseTo(high);
+  q.visit.city.tick(.12); stage.draw();
+  expect(bell.rotation.x).toBeGreaterThan(.2);
+  q.visit.city.tick(2); stage.draw(); expect(bell.rotation.x).toBe(0);
+  stage.end();
+});
+
+test('packing takes only the right case and the locked portrait line stays up across a save', async () => {
+  const shelf = new SaveShelf(), q = shift(shelf), scene = new Scene();
+  const make = async (state: typeof q) => {
+    const stage = new Scenery({ visit: state.visit, game: { scene }, near: () => true } as unknown as Zone, state.life);
+    show(stage); await stage.ready(); return stage;
+  };
+  const curtain = () => scene.getObjectByName('portrait curtain')!.scale.y;
+  const packed = () => scene.getObjectByName('case with a leather foot')!.visible;
+  const stage = await make(q);
+  expect(packed()).toBe(true); expect(curtain()).toBeGreaterThan(.95);
+  q.act(CASE, 'claim'); q.act(CASE, 'sole'); q.act(CASE, 'packer', 2); stage.draw();
+  expect(packed()).toBe(true);
+  q.act(CASE, 'packer', 1); stage.draw(); expect(packed()).toBe(false);
+  q.act(FACES, 'ratchet'); q.act(FACES, 'hold'); stage.draw();
+  expect(curtain()).toBeLessThan(.1);
+  q.act(FACES, 'step'); q.visit.keep(); stage.end();
+  const back = await make(shift(shelf));
+  expect(packed()).toBe(false); expect(curtain()).toBeLessThan(.1);
+  expect(scene.getObjectByName('foreman wheel')!.rotation.z).toBeCloseTo(Math.PI);
+  back.end(); expect(scene.children).toHaveLength(0);
+});

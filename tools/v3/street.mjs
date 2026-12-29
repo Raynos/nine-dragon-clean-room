@@ -1,0 +1,141 @@
+// Stage only a story start and a public street in a fresh local profile. After
+// arrival every walk, press and purchase is an ordinary input. Keep the game clock live.
+// node tools/v3/street.mjs http://127.0.0.1:54100/one/ <new output> tailor portrait
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
+import { hands, walking } from './firstwalk-miss.mjs';
+
+
+const [base,dir,route='tailor',layout='portrait'] = process.argv.slice(2);
+const visits = {
+  tailor: { at: [-15.5,226.06,91], word: 'Compare the sleeves', act: 'Borrow both scraps', id:'tale/night-market/sleeve', next:'air' },
+  ticket: { at: [-5,226.06,99], word: 'Read the damp receipt', act:'Take the matching half', id:'job/night-market/oilskin', next:'sole' },
+  cook: { at: [61.3,211.05,-1.8], word: 'One extra bowl', act:'Follow the full bowl', id:'tale/well/bowl', next:'brake' },
+  case: { at: [-16.91,178.05,117.07], yaw: Math.PI/2+.18 },
+  quay: { at: [-37.8,64.08,108.4], yaw: -Math.PI/2 },
+  ratchet: { at: [-3.5,220.4,101.5], yaw: .19, word:'One paddle is dry',act:'Test the catch',id:'secret/night-market/portraits',next:'hold' },
+};
+const visit=visits[route];
+const sizes={desktop:[1440,900],portrait:[402,874],landscape:[874,402]};
+if (!sizes[layout] || !visit || !dir || !['localhost','127.0.0.1'].includes(new URL(base).hostname))
+  throw new Error('Give a local game address, fresh output folder, route and layout.');
+const [width,height] = sizes[layout], touch = layout!=='desktop';
+const url = new URL(base); url.search = '?city=city&mute=1&stories=all&from=m7.lift&stand=' + visit.at.join(',');
+const session='nine-dragon-v3-street';
+const busy = async()=>JSON.parse(await ab(session,'session','info','--json')).data?.active;
+if (await busy()) throw new Error('Street walk is still in use.');
+mkdirSync(dir);
+const report = { route, layout, width, height, url:url.href, errors:[], warnings:[], trace:[] };
+const nap = ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function until(fn,secs,reason) {
+  for(let end=Date.now()+secs*1000;Date.now()<end;) {
+    const q=await fn(); if(q) return q;
+    await nap(60);
+  }
+  throw new Error(reason);
+}
+let page;
+try {
+  page=await connect(await browserUrlAsync(session));
+  const {send, eval:read}=page;
+  page.on(m=>{
+    if(m.method==='Runtime.exceptionThrown') report.errors.push(m.params.exceptionDetails.text);
+    if(m.method==='Runtime.consoleAPICalled' && ['warning','error'].includes(m.params.type)) {
+      const message=m.params.args.map(q=>q.value??q.description).join(' ');
+      if(m.params.type==='error'||/street-life|Preparing /i.test(message)) report.errors.push(message);
+      else report.warnings.push(message);
+    }
+  });
+  const centre=(css,text)=>read(`(() => {
+    const e=[...document.querySelectorAll(${JSON.stringify(css)})].find(q=>q.getClientRects().length && !q.disabled && q.innerText.includes(${JSON.stringify(text)}));
+    if(!e) return null;
+    const b=e.getBoundingClientRect();return {x:b.x+b.width/2,y:b.y+b.height/2};
+  })()`);
+  const sample=async()=>{
+    const p=await read(`(() => {
+      const h=one.game.hero;
+      return {...h.pos, hp:h.vital.hp,dead:h.dead,grounded:h.grounded,yaw:one.game.cam.yaw};
+    })()`);
+    report.trace.push(p);return p;
+  };
+  const state=()=>read(`(() => {
+    const job=one.visit.file.mine.live.get('street-life')?.entries?.[${JSON.stringify(visit.id??'')}];
+    return {word:one.playing?.use?.()?.word, body:document.body.innerText, time:one.visit.city.clock.now,
+      coins:one.visit.earner.person.coins, job, hp:one.game.hero.vital.hp, scene:one.game.scene.children.length};
+  })()`);
+  const shot=async name=>{
+    report[name]={...await state(), at:await sample()};
+    writeFileSync(join(dir,name+'.jpg'),await page.shot(width,height,1,85));
+  };
+  const finger=(type,p)=>send('Input.dispatchTouchEvent',{type,touchPoints:p?[{id:1,...p}]:[]});
+  const key=(type,k)=>send('Input.dispatchKeyEvent',{type,code:'Key'+k,key:k.toLowerCase(),windowsVirtualKeyCode:k.charCodeAt(0)});
+  const press=async p=>{
+    if(touch) {await finger('touchStart',p);await nap(110);await finger('touchEnd');}
+    else for(const type of ['mousePressed','mouseReleased']) await send('Input.dispatchMouseEvent',{type,...p,button:'left',clickCount:1});
+  };
+  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:touch?2:1,mobile:touch});
+  if(touch) await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+  await page.open(url.href);
+  await until(()=>read(`!!window.one?.game?.hero?.grounded && !one.veiled && one.playing?.hands === 'all' &&
+    document.body.classList.contains('mmo-on') && !document.body.classList.contains('loading')`),150,'No street after loading');
+  await nap(1000);
+  const stick=touch&&await until(()=>centre('#touch .ring',''),8,'No stick');
+  const controls={sample,read,shot,key,finger,press,centre,touch,stick,report,nap,until};
+  const { step,pause }=walking(controls,60), { use,row,face,hint }=hands(controls);
+  const hold=async(word,ms=880)=>{
+    const q=await hint(word);
+    if(touch) await finger('touchStart',q); else await key('keyDown','E');
+    await nap(ms);
+    if(touch) await finger('touchEnd'); else await key('keyUp','E');
+    await nap(500);
+  };
+  if(visit.yaw!=null) await face(visit.yaw);
+  await nap(1600); await shot('arrival');
+  const [x,y,z]=visit.at, p=report.arrival.at;
+  if(Math.hypot(p.x-x,p.y-y,p.z-z)>2.4 || p.dead) throw new Error('Wrong floor at arrival');
+  if(visit.word) {
+    if(report.arrival.job) throw new Error('Already accepted before the first press');
+    await use(visit.word,9);
+    await shot('offer'); await row(visit.act);
+    await shot('accepted');
+    if(report.accepted.job?.step!==visit.next || report.accepted.coins!==report.arrival.coins)
+      throw new Error('Order or payment mismatch');
+    if(route==='ratchet') {
+      await use('Lock the wheel');
+      await nap(430); await shot('turn');
+      if(touch) {
+        const q=await hint('Hold for',5);
+        await finger('touchStart',q);
+      } else await key('keyDown','E');
+      try { await until(async()=> (await state()).job?.step==='step',10,'The catch did not close'); }
+      finally { if(touch) await finger('touchEnd'); else await key('keyUp','E'); }
+      await nap(600); await shot('latched');
+      await step(-7,101.5); await pause(); await face(-.12); await shot('portraits');
+      await use('Look behind the cloth'); await nap(600); await shot('seen');
+      if(report.seen.job?.choice!=='seen') throw new Error('Portraits missed');
+    }
+    if(route==='tailor') {
+      for(const [x,z] of [[-10.4,97.2],[-5,103],[10,102.5],[17.5,99]]) {await step(x,z);await pause();}
+      await shot('leaving');
+      await hold('Lift the pin clear'); await shot('daylight');
+      if(report.daylight.job?.step!=='trail') throw new Error('Did not turn the pin');
+      for(const [x,z] of [[22.5,99.35],[27,99.35],[29,98.5]]) {await step(x,z);await pause();}
+      await use('Follow the wet crescents'); await nap(410); await shot('trail');
+      if(report.trail.job?.step!=='tag' || report.trail.coins!==report.arrival.coins) throw new Error('Missing mark or early payment');
+    }
+  }
+  if(report.errors.length) throw new Error('Reported errors');
+  console.log(route, report.arrival.word, report.accepted?.job?.step, report.trace.at(-1));
+} catch(error) {
+  report.failure=error.message; process.exitCode=1;
+  if(page) {
+    report.visible=await page.eval('document.body.innerText').catch(()=>'');
+    await page.shot(width,height,1,84).then(data=>writeFileSync(join(dir,'failure.jpg'),data)).catch(()=>{});
+  }
+  console.log(route,report.failure,report.trace.at(-1),report.errors);
+} finally {
+  page?.close();await closeSession(session);
+  await until(async()=>!(await busy()),6,'Session stayed open');
+  writeFileSync(join(dir,'trace.json'),JSON.stringify(report,null,2)+'\n');
+}
