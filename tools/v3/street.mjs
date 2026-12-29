@@ -5,13 +5,17 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 import { repair, repairs } from './repair.mjs';
+import { station, travel } from './station.mjs';
 import { hands, walking } from './firstwalk-miss.mjs';
 
 
 const [base,dir,route='tailor',layout='portrait'] = process.argv.slice(2);
 const testSet={ at:[74.32,215.05,-157.61], yaw:-Math.PI/2, word:'A radio answers late', act:'Try the spare set', id:'tale/hum-street/fan', next:'plug' };
 const visits = {
-  ...repairs,
+  ...repairs, ...station,
+  screen:{ at:[146.5,192.04,14.5], yaw:-2.6 },
+  'screen-guard':{ at:[146.5,192.04,14.5], yaw:-2.6 },
+  'screen-return':{ at:[141.71,192.04,25.68], yaw:-2.1 },
   fan: testSet, 'fan-quiet': testSet,
   soap: { at: [-127.26,226.4,-37.94], yaw: Math.atan2(.7057,-.7085), closer: [-129.28,-39.95] },
   papers: { at: [129.63,198.26,-38.33], yaw: Math.atan2(.7498,.6617), closer: [131.65,-40.61] },
@@ -64,8 +68,15 @@ try {
   })()`);
   const sample=async()=>{
     const p=await read(`(() => {
-      const h=one.game.hero;
-      return {...h.pos, hp:h.vital.hp,dead:h.dead,grounded:h.grounded,yaw:one.game.cam.yaw};
+      const g=one.game,h=g.hero,c=g.cam;
+      const p={...h.pos, hp:h.vital.hp,dead:h.dead,grounded:h.grounded,yaw:c.yaw};
+      if(!${route.startsWith('screen')})return p;
+      return {...p,pitch:c.pitch,eye:g.camera.position.toArray(),turn:g.camera.quaternion.toArray(),
+        near:g.camera.near,arm:c.arm,hub:{...c.hub},behind:c.behind,shown:c.heroShown,cramped:c.cramped,
+        stance:h.st,time:g.fight.time,foes:g.fight.foes.filter(m=>m.alive&&m.awake&&!m.gone&&!m.yielded)
+          .map(m=>({id:m.id,at:{...m.pos},hp:m.hp,d:Math.hypot(m.pos.x-h.pos.x,m.pos.z-h.pos.z),
+            left:m.act&&!m.act.tell.struck?m.act.tell.strikeAt-g.fight.time:null})).filter(m=>m.d<9)};
+
     })()`);
     report.trace.push(p);return p;
   };
@@ -127,7 +138,8 @@ try {
     await shot('accepted');
     if(report.accepted.job?.step!==visit.next || report.accepted.coins!==report.arrival.coins)
       throw new Error('Order or payment mismatch');
-    if(Object.hasOwn(repairs,route)) await repair(route,{...controls,use,row,send,width,height,hint,step,pause,state,face});
+    const play=Object.hasOwn(station,route)?travel:Object.hasOwn(repairs,route)?repair:null;
+    if(play)await play(route,{...controls,use,row,send,width,height,hint,step,pause,state,face});
     if(route==='fan'||route==='fan-quiet') {
       const check=async step=>until(async()=>(await state()).job?.step===step,8,'Missed '+step);
       const go=async(x,z,yaw)=>{ await step(x,z); await pause(); if(yaw!=null) await face(yaw); await nap(330); };
@@ -194,6 +206,44 @@ try {
       await use('Follow the wet crescents'); await nap(410); await shot('trail');
       if(report.trail.job?.step!=='tag' || report.trail.coins!==report.arrival.coins) throw new Error('Missing mark or early payment');
     }
+  }
+  if(route==='screen-return'){
+    for(const [i,yaw] of [-1.84,-1.38,-2.12,-1.79].entries()){
+      await face(yaw); await shot('awning-'+i);
+    }
+  }
+  if(route==='screen'||route==='screen-guard') {
+    const fight=route==='screen-guard';
+    const answer=async()=>{
+      if(!fight)return;
+      let cuts=0;
+      for(let i=0;i<60;i++){
+        const p=await sample(), enemies=p.foes.filter(m=>Math.abs(p.y-m.at.y)<1.8&&m.d<3.7);
+        if(p.dead||!p.grounded||Math.abs(p.y-192)>.16)throw Error('Lost the bridge in combat');
+        if(!enemies.length)return;
+        const danger=enemies.some(m=>m.d<3&&m.left>0&&m.left<.29);
+        const button=danger?'parry':'attack', code=danger?'X':'C';
+        if(touch)await press(await until(()=>centre('#touch .button.'+button,''),2,'No '+button));
+        else{await key('keyDown',code);await nap(55);await key('keyUp',code);}
+        if(!danger)cuts++;
+        await nap(86);
+      }
+      throw Error('Still fighting after '+cuts+' cuts');
+    };
+    const walk=async(x,z)=>{
+      await step(x,z,p=>Math.hypot(p.x-x,p.z-z)<.237);
+      const q=await pause();
+      if(!q.grounded||Math.abs(q.y-192)>.16)throw Error('Off the roof bridge');
+    };
+    await walk(148.43,17.49);await shot('tin');await answer();
+    await walk(149.23,19.52);await walk(147.59,21.32);
+    await answer();await face(1.03);await walk(143.12,24.38);await shot('mask');await answer();
+    await face(-2.1);await nap(500);await shot('reverse');
+    await walk(147.65,21.32);await walk(149.19,19.64);
+    await face(.52);await walk(149,17.5);await walk(146.5,14.5);await shot('return');
+    if(fight && !(report.return.hp>0&&!report.return.at.dead))throw Error('Lost in the tower toll');
+    if(!fight&&(report.return.hp!==report.arrival.hp||report.return.coins!==report.arrival.coins))
+      throw Error('Lost health or changed purse on the roof bridge');
   }
   if(route==='rib') {
     for(const [x,z,yaw,name] of [

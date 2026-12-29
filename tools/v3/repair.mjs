@@ -6,9 +6,9 @@ export const repairs = {
   winch: crossing, cord: crossing,
 };
 
-export async function repair(route,{sample,read,key,finger,stick,touch,until,nap,shot,report,use,row,send,width,height,hint,step,pause,state,face}){
+export function turning({sample,read,touch,until,nap,send,width,height,face}){
   let x=width-60;
-  const look=async yaw=>{
+  return async yaw=>{
     if(touch) return face(yaw);
     if(!await read('!!document.pointerLockElement')){
       x=width-60;
@@ -25,6 +25,11 @@ export async function repair(route,{sample,read,key,finger,stick,touch,until,nap
       await nap(150);
     }
   };
+}
+
+export async function repair(route,controls){
+  const {key,finger,stick,touch,until,nap,shot,report,use,row,hint,step,pause,state}=controls;
+  const look=turning(controls);
   const check=target=>until(async()=>(await state()).job?.step===target,7,'Missing '+target);
   const go=async(x,z)=>{await step(x,z);await pause();};
   const right=async word=>{
