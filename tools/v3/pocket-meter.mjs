@@ -13,6 +13,16 @@ export function sameTransfer(loaded, r) {
     !r.fromServiceWorker && loaded.get(r.url) > 0;
 }
 
+// The page's CDP session cannot see a transfer initiated in a worker.
+// A cold-page reuse still needs that exact response in this page's window.
+export function workerTransfer(seen, hit, start) {
+  const row = seen.get(hit.key);
+  return row && row.key === hit.key && row.url === hit.url && row.status === 200 &&
+    hit.status === 200 && hit.disk === true && Number.isSafeInteger(row.bytes) &&
+    row.bytes > 0 && hit.bytes === row.bytes && row.start >= start &&
+    row.end >= row.start && row.end <= hit.at ? row : null;
+}
+
 // Read the production renderer while the M1 input route runs. The texture
 // and buffer totals are from the renderer. Lists of array sizes are a CPU
 // inventory for attribution, never added a second time to that total.

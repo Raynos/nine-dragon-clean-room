@@ -4,7 +4,7 @@
 // (trailer/capture.js), so a frame never travels through the browser tool.
 // Same origin as the game, so no CORS.
 //
-//   node tools/media/serve.mjs --dir <built site> [--out <frames dir>] [--port 5211] [--no-cache]
+//   node tools/media/serve.mjs --dir <built site> [--out <frames dir>] [--port 5211] [--no-cache] [--receipts new.jsonl]
 //
 // Hashed build files under assets/ (Vite's name-<hash>.ext) are sent as
 // immutable, so a reload takes them from the browser's cache (and V8's code
@@ -27,6 +27,12 @@ const dir = resolve(opt('dir', 'dist'));
 const out = resolve(opt('out', 'tmp/media-frames'));
 const port = Number(opt('port', '5211'));
 const noCache = args.includes('--no-cache');
+// Optional local probe. An immutable response carries its own number through
+// the browser cache. Record only complete, query-free transfers of assets.
+const receipts = opt('receipts', '');
+if (receipts) writeFileSync(receipts, '', { flag: 'wx', mode: 0o600 });
+const batch = Date.now().toString(36);
+let sequence = 0;
 /** a Vite-hashed file under assets/: name-<8+ chars of hash>.ext */
 const hashed = (p) => !noCache && /^\/assets\/(.+\/)?[^/]+-[\w-]{8,}\.\w+$/.test(p);
 const TYPES = {
@@ -65,8 +71,19 @@ createServer(async (req, res) => {
   let file = join(dir, p);
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (!existsSync(file)) { res.writeHead(404); return res.end('not found'); }
-  res.writeHead(200, { 'Content-Type': TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream', 'Content-Length': statSync(file).size,
+  const bytes = statSync(file).size;
+  if (receipts && req.method === 'GET' && req.url === url.pathname && hashed(url.pathname) &&
+      ['127.0.0.1:' + port, 'localhost:' + port].includes(req.headers.host)) {
+    const key = batch + '-' + (++sequence).toString(36), start = Date.now(), asset = 'http://' + req.headers.host + url.pathname;
+    res.setHeader('X-Asset-Transfer', key);
+    res.once('finish', () => {
+      if (res.statusCode === 200 && stream.bytesRead === bytes && bytes > 0)
+        appendFileSync(receipts, JSON.stringify({ key, url: asset, status: 200, bytes, start, end: Date.now() }) + '\n');
+    });
+  }
+  res.writeHead(200, { 'Content-Type': TYPES[extname(file).toLowerCase()] ?? 'application/octet-stream', 'Content-Length': bytes,
     'Cache-Control': hashed(url.pathname) ? 'public, max-age=31536000, immutable' : 'no-store' });
   if (req.method === 'HEAD') return res.end();
-  createReadStream(file).pipe(res);
+  const stream = createReadStream(file);
+  stream.pipe(res);
 }).listen(port, '127.0.0.1', () => console.log(`serving ${dir} at http://127.0.0.1:${port}/, frames to ${out}${noCache ? ', no cache' : ''}`));

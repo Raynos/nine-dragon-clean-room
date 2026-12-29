@@ -6,6 +6,7 @@
 // selects the isolated browser profile. Both default to this probe's usual run.
 // COACH_WARM=1 adds a second trip, on the page's own new save. Serve without
 // --no-cache for that pair. The second report goes in a separate warm folder.
+// COACH_RECEIPTS can point to that server's optional --receipts file.
 // POCKET_METER=1 attributes the renderer's buffer and texture allocations.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,7 +15,7 @@ import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 import { record } from './journey-save.mjs';
 import { checkRide, checkSteel } from './coach-check.ts';
 import { followCoach, watchCoaches } from './coach-observe.mjs';
-import { inventoryBytes, sameTransfer, warmedAssets } from './pocket-meter.mjs';
+import { inventoryBytes, sameTransfer, warmedAssets, workerTransfer } from './pocket-meter.mjs';
 
 const [address, dir, mission, layout] = process.argv.slice(2);
 const sizes = { desktop: [1440, 900], portrait: [402, 874], landscape: [874, 402] };
@@ -39,6 +40,7 @@ const session = process.env.COACH_SESSION || 'nine-dragon-v3-coach';
 if (JSON.parse(await ab(session, 'session', 'info', '--json')).data?.active) throw new Error(`Close the occupied ${session} session first`);
 mkdirSync(dir);
 const pair = process.env.COACH_WARM === '1';
+const receipts = process.env.COACH_RECEIPTS;
 const transferred = new Map();
 function trip(warm) {
   const begin = Date.now(), output = warm ? join(dir, 'warm') : dir;
@@ -69,7 +71,7 @@ async function play({ warm, report, ms, save }, page) {
   report.browser = (await send('Browser.getVersion')).product;
   // Chrome can reuse an image loaded earlier on this very page. Require
   // evidence of the first network transfer before accepting such a repeat.
-  const requests = new Map(), loaded = new Map(), memory = new Set();
+  const requests = new Map(), loaded = new Map(), memory = new Set(), workers = [];
   page.on(({ method, params: p }) => {
     if (method === 'Network.requestWillBeSent' && /\/assets\/(start|city|edges-files)-[\w-]+\.js$/.test(p.request.url))
       network.chunks.push({ url: p.request.url, ms: ms() });
@@ -82,6 +84,12 @@ async function play({ warm, report, ms, save }, page) {
       const local = memory.delete(p.requestId);
       if (pair && p.type !== 'Document' && sameTransfer(loaded, r))
         network.reused.push({ url: r.url, type: p.type, firstBytes: loaded.get(r.url), disk: true });
+      else if (pair && !warm && receipts && p.type !== 'Document' && r.status === 200 &&
+          r.fromDiskCache && !r.fromPrefetchCache && !r.fromServiceWorker) {
+        const header = name => Object.entries(r.headers).find(([k]) => k.toLowerCase() === name)?.[1];
+        workers.push({ url: r.url, type: p.type, status: r.status, disk: true, at: Date.now(),
+          key: header('x-asset-transfer'), bytes: Number(header('content-length')) });
+      }
       else if (r.fromDiskCache || r.fromServiceWorker || r.fromPrefetchCache || r.status === 304)
         network.cached.push({ url: r.url, type: p.type, status: r.status });
       else if (local) {
@@ -112,6 +120,7 @@ async function play({ warm, report, ms, save }, page) {
     for (const [k,v] of Object.entries(${JSON.stringify(saved.kept)})) localStorage.setItem(k, v);
     window.coachContinued = true;
   }`);
+  const opening = Date.now();
   await page.open(address);
   if (warm) {
     const continuing = record(await read('({ ...localStorage })'), Number(mission.slice(1)), beat);
@@ -238,6 +247,17 @@ async function play({ warm, report, ms, save }, page) {
     network.warmed = warmedAssets(transferred, network.cached);
     if (!network.warmed.length) errors.push('No previously transferred asset used from cache');
   } else {
+    if (workers.length) {
+      const seen = new Map(readFileSync(receipts, 'utf8').split('\n').filter(Boolean).map(s => {
+        const row = JSON.parse(s);
+        return [row.key, row];
+      }));
+      for (const hit of workers) {
+        const worker = workerTransfer(seen, hit, opening);
+        if (worker) network.reused.push({ ...hit, firstBytes: worker.bytes, worker, opening });
+        else network.cached.push(hit);
+      }
+    }
     for (const [url, bytes] of loaded) transferred.set(url, bytes);
     if (network.cached.length || memory.size) errors.push('Not a cold city load');
   }
