@@ -55,7 +55,7 @@ function paperLeaf(s: Shape): void {
   s.box([-.064,-.368,.041],[.069,-.305,.054],red);
 }
 
-export function testSet(street: Scenery): void {
+export function testSet(street: Scenery, fixed: (s: Shape) => void): void {
   const phase = (now: number) => {
     const hand = street.hand(FAN);
     return hand?.tool.kind === 'bell' ? hand.fraction : bend(now);
@@ -63,6 +63,7 @@ export function testSet(street: Scenery): void {
   // Work in deck coordinates. Nothing on the test set touches the playable
   // radio at 4.66 m, or the repair stool at 3.6 m.
   street.add(district, at(0,0), s => {
+    fixed(s);
     s.box([2.362,.54,.014],[2.739,.859,.094],lacquer,{bevel:.015});
     s.box([2.409,.581,.092],[2.692,.796,.109],BLACK);
     for (const x of [2.433,2.67]) for (const y of [.61,.763]) s.tube([[x,y,.106],[x,y,.131]],.013,pin,6,true);
@@ -85,7 +86,7 @@ export function testSet(street: Scenery): void {
       s.box([x-.036,.38,3.531],[x+.036,1.847,3.583],lacquer);
       for (const y of [.56,1.05,1.776]) s.box([x-.06,y,3.52],[x+.058,y+.034,3.608],BRASS);
     }
-  },{face,range:34}).name='apprentice circuit';
+  },{face,range:38}).name='apprentice circuit';
 
   street.add(district,at(2.822,.197,.684),s=>{
     s.tube([[0,0,0],[-.142,0,0]],.017,ink,6);

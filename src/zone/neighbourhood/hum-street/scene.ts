@@ -7,7 +7,9 @@ import { stands } from '../../city/now';
 import { unlit } from '../../public/away';
 import { visitors } from '../residents';
 import type { Scenery } from '../scenery';
-import { bend, copper, district, face, ink, lacquer, paper, pickup, pin, red, testSet } from './gauge';
+import { bend, copper, district, ink, lacquer, paper, pickup, pin, red, testSet } from './gauge';
+import { rack, shadow } from './rack';
+import { winch } from './winch';
 import { at, stops } from './stops';
 import { FAN } from './voice';
 
@@ -73,7 +75,6 @@ function box(s: Shape): void {
 
 function answers(street: Scenery): void {
   const where=at(-3.984,3.924,1.523);
-  street.add(district,at(0,0),returnLead,{face,range:38}).name='rib cable';
   street.add(district,where,box,{face:180}).name='practice box';
   for (const [i,x] of [-.177,.156].entries()) {
     street.add(district,at(-4.091,3.924+x,1.456+RISE),s=>{
@@ -144,7 +145,9 @@ function lesson(street: Scenery): void {
 }
 
 export function show(street: Scenery): void {
-  testSet(street);
+  testSet(street, s => { returnLead(s); rack(s); });
+  shadow(street);
+  winch(street);
   pickup(street);
   answers(street);
   lesson(street);
