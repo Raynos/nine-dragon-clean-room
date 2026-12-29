@@ -112,7 +112,7 @@ try {
     return value;
   };
   await page.open(address);await enter();
-  const face=turning(page,width,height,touch);
+  let face=turning(page,width,height,touch);
   const stick=touch&&await until(()=>centre('#touch .ring',''),8,'No stick');
   const controls={sample,read,key,finger,press,centre,touch,stick,report:log,nap:sleep,until};
   const {step,pause}=walking(controls,231),{use,row,hint}=hands(controls);
@@ -237,6 +237,9 @@ try {
   await wait(async()=>(await state()).saved?.result==='won','No settlement',12500);
   const settle=await frame('paid');
   await send('Page.reload');await sleep(1050);await enter();
+  // Pointer lock ended with reload. Start a fresh mouse inside the new
+  // viewport before the next turn, irrespective of the last long sweep.
+  face=turning(page,width,height,touch);
   const second=await frame('returned');
   const expected={quiet:'low',brass:'public',linen:'checks',upper:'delivered',lower:'delivered',shoe:'together'}[route];
   const paid=route!=='shoe';

@@ -59,3 +59,13 @@ The camera still pointed up after the first grapple. The edge of the landing hid
 ```sh
 node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/roof" shoe desktop
 ```
+
+## When the player leads
+
+With **Lower end** selected on the same old desktop save, the player took the checked towel to the queue and led Chai down all six flights. The [view beside the cut bench](public/market-lower-carry.jpg) shows a remaining problem with the grip. The player faces downhill with both hands ahead of the shutter. Check the leading end from the side at each turn before accepting the carry.
+
+The second job paid at 232.53 m. The balance went from 995 to 1,022 to 1,049. Continue restored 1,049, `delivered` and the story step `lift`. No page error occurred. The browser lost pointer lock before the return climb. The test now starts with the mouse inside the viewport again after Continue. A simulated long sweep and reverse turn recovered the lock. The uphill replay in the actual browser is still open.
+
+```sh
+node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/lower" lower desktop
+```
