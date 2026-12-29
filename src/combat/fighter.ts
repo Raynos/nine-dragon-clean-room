@@ -5,6 +5,7 @@
 // Responsive first: a press made too early waits (RULES.buffer), a dodge cancels nearly anything, a jump
 // anything after the blow, and a swing turns to a foe near the stick by itself.
 import { BARE, PERKS, type RewardId, type Worn } from '../game/items';
+import type { Arc } from '../bow/arc';
 import type { Controls, Look, Mover, MoveAction } from '../actors/mover';
 import type { Anchor, Vec } from '../core/hook';
 import type { Action } from '../core/input';
@@ -28,6 +29,8 @@ export interface FightControls {
   isHeld(a: Action): boolean;
   heldFor(a: Action): number;
   consume(a: Action, buffer?: number): boolean;
+  /** Distinguish a real trigger release from loss of focus or cancellation. */
+  consumeRelease?(a: Action): number;
 }
 
 const DT = M.tick;
@@ -70,6 +73,8 @@ export class Fighter {
   maxHp: number;
   melee: MeleeId = 'jian';
   ranged: RangedId = 'crossbow';
+  /** Attached by the city's Haul. Other games keep their own loadout. */
+  arc?: Arc;
   /** which hand is up: melee is played in third person, ranged in first */
   drawn: 'melee' | 'ranged' = 'melee';
   /** 0 third person .. 1 first person, and 0 .. 1 down the sights */
@@ -139,7 +144,10 @@ export class Fighter {
     if (to.health !== was) this.grow(this.level, this.tier);
   }
   get weapon(): Melee | Ranged { return WEAPONS[this.drawn === 'melee' ? this.melee : this.ranged]; }
-  has(w: WeaponId): boolean { return this.level >= weaponLevel(w, this.stackKit); }
+  has(w: WeaponId): boolean {
+    if (this.arc && isRanged(w)) return w === 'crossbow' && this.arc.available;
+    return this.level >= weaponLevel(w, this.stackKit);
+  }
   keepWeapons(): WeaponSave { return { melee: this.melee, ranged: this.ranged, drawn: this.drawn, ammo: { ...this.magazines } }; }
   restoreWeapons(value: unknown): void {
     const kit = readWeapons(value, this.level, this.stackKit);
@@ -193,6 +201,7 @@ export class Fighter {
     const t = this.airTarget;
     if (t && (t.st !== 'air' || t.gone || Math.hypot(t.pos.x - h.pos.x, t.pos.z - h.pos.z) > FLIGHT.chaseRange || !this.fight.clear(this.eye, t.chest))) this.airTarget = null;
     if (!this.act) this.queued = null;
+    this.arc?.before();
     if (!this.alive) return STILL;
     if (this.fed.breath && h.st !== 'dodge' && h.st !== 'glide') h.stamina = Math.min(M.staminaMax, h.stamina + M.staminaRegen * this.fed.breath * DT);
 
@@ -252,17 +261,19 @@ export class Fighter {
   // ---------------------------------------------------------------- after the Mover
   after(look: Look): void {
     const h = this.hero;
+    this.arc?.after();
     if (this.act) h.facing += angDiff(h.facing, this.act.yaw) * RULES.turnIn; // (his body comes round in four or five ticks; the cut itself goes where it was aimed)
     else if (this.drawn === 'ranged' && this.fp > 0.5 && h.st === 'move') h.facing = look.yaw + Math.PI;
     const id = h.hook?.id;
     this.hookFoe = id?.startsWith('foe-') ? this.fight.foes.find((f) => `foe-${f.id}` === id) ?? null : null;
     if (this.plunge && h.grounded) this.slam();
-    this.finish = this.instead?.bare ? null : this.ripe();
+    this.finish = this.instead?.bare || this.worn.fit === 'arc' ? null : this.ripe();
   }
 
   // ---------------------------------------------------------------- weapons in hand
   private draw(to: 'melee' | 'ranged'): void {
-    if (to === 'ranged' && !this.has(this.ranged)) return;
+    if (to === 'ranged' && !this.has(this.ranged)) { this.arc?.explain(); return; }
+    if (to === 'melee') this.arc?.cancel();
     this.drawn = to; this.act = null; this.chain = 0; this.aiming = false; this.charge = 0;
     this.airTarget = null; this.queued = null; this.aimFoe = null;
     this.fight.emit({ type: 'draw', weapon: this.weapon.id });
@@ -271,7 +282,7 @@ export class Fighter {
     const act = this.act;
     if (act?.move === WEAPONS.guandao.heavy && act.t < act.move.next) return;
     if (c.consume('holster')) this.draw(this.drawn === 'melee' ? 'ranged' : 'melee');
-    if (c.consume('nextRanged') && this.has('crossbow')) {
+    if (c.consume('nextRanged') && !this.arc && this.has('crossbow')) {
       if (this.drawn === 'melee') this.draw('ranged');
       else {
         const next = this.nextWeapon(RANGED_IDS, this.ranged);
@@ -692,6 +703,7 @@ export class Fighter {
 
   // ---------------------------------------------------------------- first person
   private tickRanged(c: FightControls, look: Look): void {
+    if (this.arc) return this.arc.tick(c, look);
     const w = WEAPONS[this.ranged], h = this.hero;
     if (c.consume('aim')) this.aiming = !this.aiming; // a press, not a hold: the same for a mouse and a thumb
     if (h.st !== 'move') this.aiming = false;
@@ -868,6 +880,7 @@ export class Fighter {
     // (a shove hardly hurts and is meant to move him: he keeps his hands and his cut, and goes back all the same)
     const push = r !== 'flinch' || knock >= HURT.pushes;
     if (r !== 'flinch') {
+      this.arc?.cancel();
       this.sure = null; this.act = null; this.chain = 0; this.charge = 0; this.counter = 0; this.parryRest = 0;
       this.airTarget = null;
     }
@@ -878,6 +891,7 @@ export class Fighter {
   }
   private falls(tell: Tell | null): void {
     if (this.hp > 0) return;
+    this.arc?.cancel();
     this.hp = 0; this.alive = false; this.shove = null; this.floored = null;
     this.fight.emit({ type: 'hero_down', tell });
   }
@@ -927,6 +941,7 @@ export class Fighter {
     this.airTarget = null; this.airSwings = 0; this.queued = null; this.held = false;
     this.arts.clear();
     this.flinch = 0; this.floored = null; this.slipping = false; this.mercy = 1; this.magazines = fullMagazines(); this.reloading = 0; this.aiming = false; this.edge = 0;
+    this.arc?.reset();
   }
 }
 

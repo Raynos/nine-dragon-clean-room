@@ -13,6 +13,10 @@ export interface ShotSpec {
   tell?: Tell;
   onHero?(): void;
   onFoe?(f: Foe, at: Vec): void;
+  /** An unscripted shot may only hit a hostile. */
+  accepts?(f: Foe): boolean;
+  /** A practice target tests the same swept span as a body, after cover. */
+  target?(p: Vec, d: Vec, reach: number): { t: number; hit(): void } | null;
   onEnd?(at: Vec): void;
   charged?: boolean;
 }
@@ -92,11 +96,13 @@ export class Shots {
       if (s.by === 'hero') {
         let hit: Foe | null = null;
         for (const f of this.foes()) {
-          if (!f.open) continue;
+          if (!f.open || (s.accepts && !s.accepts(f))) continue;
           const r = f.kind.radius, n = nearUpright(s.p, s.d, reach, f.pos.x, f.pos.z, f.pos.y + r, f.pos.y + f.kind.height - r);
           if (this.contact(s.p, s.d, f.pos, n, r + s.r)) { hit = f; reach = n.t; }
         }
-        if (hit) { over = true; s.onFoe?.(hit, point(s.p, s.d, reach)); }
+        const target = s.target?.(s.p, s.d, reach);
+        if (target && target.t >= 0 && target.t <= reach) { over = true; reach = target.t; target.hit(); }
+        else if (hit) { over = true; s.onFoe?.(hit, point(s.p, s.d, reach)); }
       } else {
         const h = this.hero(), r = M.bodyRadius, n = nearUpright(s.p, s.d, reach, h.x, h.z, h.y + r, h.y + r + 2 * M.bodyHalfHeight);
         if (this.contact(s.p, s.d, h, n, r + s.r)) { over = true; reach = n.t; s.onHero?.(); }
