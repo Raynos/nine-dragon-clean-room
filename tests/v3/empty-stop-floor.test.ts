@@ -4,9 +4,9 @@ import { HANDS } from '../../src/districts/kitchen-line/empty-stop-rail';
 import { TRACK } from '../../src/rides/city-train';
 import { M } from '../../src/metrics';
 import { bowlAt, followBowl } from '../../src/zone/neighbourhood/kitchen-line/cord';
-import { stops } from '../../src/zone/neighbourhood/kitchen-line/places';
+import { foot, site, stops } from '../../src/zone/neighbourhood/kitchen-line/places';
 import { film, loadCity, type Scene } from '../../tools/v3/edges-city';
-import { Walk } from '../../tools/v3/edges-walk';
+import { show, Walk } from '../../tools/v3/edges-walk';
 
 describe.runIf(existsSync(film))('The Empty Stop in the packed street', () => {
   let scene: Scene;
@@ -23,6 +23,64 @@ describe.runIf(existsSync(film))('The Empty Stop in the packed street', () => {
         expect(Math.hypot(walk.pos.x - p.x, walk.pos.y - p.y, walk.pos.z - p.z), name).toBeLessThan(.055);
       } finally { walk.end(); }
     }
+  });
+
+  const corner = foot(-184.95, -.74), turn = foot(-171.5, -10.08, stops.air.y - .04);
+  const paths = {
+    window: [stops.pot, foot(-179.08,-.75), corner, stops.strip],
+    clock: [stops.clock,foot(-193,-2.37),foot(-185.3,-1.41),foot(-183.46,-1.17),stops.leaf],
+    covered: [stops.strip,corner,foot(-171.8,-.78),stops.joint,stops.gate,foot(-169.17,-15.81),
+      foot(-169.14,-19.36),foot(-167.52,-19.52),foot(-167.43,-22.36),stops.yard],
+    lids: [stops.lids,foot(-169.24,-27.49),foot(-170.18,-24.12),foot(-168.31,-24.03),stops.yard],
+    paper: [stops.sheet,foot(-173.24,-33.8),foot(-171.49,-26.15),foot(-170.18,-24.12),foot(-168.31,-24.03),stops.yard],
+    cord: [stops.air,turn,foot(-163.24,-10.08,stops.cord.y-.04),stops.cord],
+  };
+  for (const [name, path] of Object.entries(paths)) for (const back of [false,true]) {
+    test('walk ' + name + (back ? ' back' : ' out') + ' with both feet on the original route', () => {
+      const [first,...rest] = back ? path.slice().reverse() : path;
+      const walk = new Walk(scene,first!,false);
+      try {
+        walk.stand();
+        for(const p of rest) {
+          if(!walk.go([p.x,p.y,p.z],.29,4)) throw Error('From '+show(walk.pos)+' to '+show(p));
+          walk.stand(10);
+          expect(walk.safe && walk.h.grounded && Math.abs(p.y-walk.pos.y)<.10).toBe(true);
+        }
+      } finally { walk.end(); }
+    });
+  }
+
+  test('both irons from the square and both directions across the trestle gap', () => {
+    const walk = new Walk(scene,foot(-181,-11.9),false);
+    try {
+      walk.stand();
+      function hook(name:string,floor:number) {
+        const id=site+'/'+name;
+        if(!walk.line(id)) throw Error('From '+show(walk.pos)+' to '+id+' used '+walk.hooks.join(', '));
+        walk.stand(94);
+        expect(walk.safe && walk.h.grounded && Math.abs(walk.pos.y-floor)<.1,show(walk.pos)).toBe(true);
+      }
+      hook('gate-ledge',257);
+      hook('to-the-roofs',269.42);
+      expect(walk.go([turn.x,turn.y,turn.z])).toBe(true);
+      expect(walk.go([stops.air.x,stops.air.y,stops.air.z])).toBe(true);
+      walk.stand();
+      hook('across-south',269.42);
+      expect(walk.go([stops.other.x,stops.other.y,stops.other.z])).toBe(true);
+      // The return iron hangs at the east end, beyond a single hook's
+      // reach from the torn slip. Walk in front of the stove to see it.
+      expect(walk.go([-171.28,269.42,5.52])).toBe(true);
+      expect(walk.go([-164.08,269.42,5.95],.16)).toBe(true);
+      walk.stand();
+      // Heading is part of the hook aim. A camera turn on its own still
+      // points the body up the railway to a different iron nine metres up.
+      for(let i=0;i<7;i++) walk.step(.30,-.46);
+      walk.stand(2);
+      hook('across-north',269.42);
+      expect(walk.go([-154,269.42,-10.08])).toBe(true);
+      expect(walk.go([turn.x,turn.y,turn.z])).toBe(true);
+      expect(walk.go([stops.air.x,stops.air.y,stops.air.z])).toBe(true);
+    } finally { walk.end(); }
   });
 
   for (const tall of [false, true]) test('the eye and tray clear the steel from start to finish, tall=' + tall, () => {
