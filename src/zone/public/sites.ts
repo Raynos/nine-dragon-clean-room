@@ -1,3 +1,4 @@
+import cityHours from '../../../story/city-hours.json';
 // Points that both a stage and a street regular can name. All are in the joined city's metres.
 import type { Vec } from '../../core/hook';
 import { spot as arch } from '../../districts/black-streets/where';
@@ -30,17 +31,17 @@ export const incidents: Record<PublicCause, Incident> = {
     repair: { lost: 'Break the padlock', left: 'Set a second draw beside the chalk' },
   },
   'last-boat-up': {
-    name: 'Last Boat Up', district: 'riverside', receives: 'coffin-row', level: 7, after: 'm8', handle: 'reed', task: 'Mind the brake while the rope pays out',
+    name: 'Last Boat Up', district: 'riverside', receives: 'coffin-row', level: 7, after: cityHours.burial, handle: 'reed', task: 'Mind the brake while the rope pays out',
     result: { won: 'Six hulls swing below Coffin Row. The third one sells noodles.', lost: 'The flood doors shut with the boats outside.', left: 'The winch jammed. There is a ladder to the hanging boat.' },
     repair: { lost: 'Recover the names from the baggage', left: 'Secure the hanging ladder' },
   },
   'lamp-line': {
-    name: 'The Lamp Line', district: 'black-streets', receives: 'first-station', level: 10, after: 'm12', handle: 'wax', task: 'Shield the last light with the tin lid',
+    name: 'The Lamp Line', district: 'black-streets', receives: 'first-station', level: 10, after: cityHours.station, handle: 'wax', task: 'Shield the last light with the tin lid',
     result: { won: 'A white tick on every door. All four came home, and the dog.', lost: 'The ticks stop halfway down the street.', left: 'They left the lamps out. Every wick is cold.' },
     repair: { lost: 'Carry a search lamp back down the lane', left: 'Pick up the burnt lamps' },
   },
   'the-knot': {
-    name: 'The Knot', district: 'hanging-village', receives: 'gold-street', level: 13, after: 'm15', handle: 'hook-eye', task: 'Take the strain at the cleat',
+    name: 'The Knot', district: 'hanging-village', receives: 'gold-street', level: 13, after: cityHours.supper, handle: 'hook-eye', task: 'Take the strain at the cleat',
     result: { won: 'A red rope on every house now.', lost: 'Four bare hooks. They got the family out safely.', left: 'They saved the house one floor down. The door hangs crooked.' },
     repair: { lost: 'Carry the beams to the new lodging', left: 'Level the crooked entrance' },
   },
@@ -50,12 +51,12 @@ export const incidents: Record<PublicCause, Incident> = {
     repair: { lost: 'Take the overcharge slip to the broker', left: 'Unpick the route inside a lining' },
   },
   runaway: {
-    name: 'Runaway', district: 'four-towers', receives: 'kite-roofs', level: 19, after: 'm19', handle: 'paper-bird', task: 'Call the slack between gusts',
+    name: 'Runaway', district: 'four-towers', receives: 'kite-roofs', level: 19, after: cityHours.lastDay, handle: 'paper-bird', task: 'Call the slack between gusts',
     result: { won: 'One blade upright. The keepers tied a flag to it.', lost: 'Only the mast is left on the roof.', left: 'The hub came down with one blade in the empty garden.' },
     repair: { lost: 'Tie a marker to the bare mast', left: 'Clear the broken hub from the garden' },
   },
   blackout: {
-    name: 'The Night Shift', district: 'west-market', receives: 'dragon-gate', level: 2, after: 'm2', handle: 'spare-coil', task: 'Hold the contact at the brake',
+    name: 'The Night Shift', district: 'west-market', receives: 'dragon-gate', level: 2, after: cityHours.rent, handle: 'spare-coil', task: 'Hold the contact at the brake',
     result: { won: 'The shift reopened. There is a meal by the scale.', lost: 'The branch went dark. They carried the parcels in pairs.', left: 'Neighbours made a path of lanterns. The upper stalls shut early.' },
     repair: { lost: 'Test the spare feed with the night porter', left: 'Collect the neighbours’ hand lamps' },
   },
@@ -65,10 +66,10 @@ export const eventKey = (id: PublicCause): string => 'event/' + id;
 export const over = (v: Visit, id: PublicCause): boolean => {
   const q = v.quests;
   switch (id) {
-    case 'last-boat-up': return q.done('m9');
-    case 'payday': return q.done('m19');
-    case 'runaway': return q.done('m20') || q.past('m20', 'lever') || q.past('m20', 'lever-shared');
-    case 'blackout': return q.done('m19');
+    case 'last-boat-up': return q.done(cityHours.river);
+    case 'payday': return q.done(cityHours.lastDay);
+    case 'runaway': return q.done(cityHours.bothHands) || q.past(cityHours.bothHands, 'lever') || q.past(cityHours.bothHands, 'lever-shared');
+    case 'blackout': return q.done(cityHours.lastDay);
     default: return false;
   }
 };

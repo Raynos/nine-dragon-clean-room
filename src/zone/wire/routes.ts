@@ -1,3 +1,4 @@
+import cityHours from '../../../story/city-hours.json';
 // A round has three real stops. The middle one is where two hands meet. Long legs are walked
 // over the city's floors. In particular the switchback at the Well isn't a straight line in space.
 import type { Vec } from '../../core/hook';
@@ -52,7 +53,7 @@ function soft(high: boolean): Strip {
   return run('coffin-row', mat(high ? 'upper beds' : 'lower beds', -111), mat('third plank', -103.2),
     mat('soft step', -96.3), mat('north stair', -122));
 }
-const lights = run('temple-street', a('coil door', temple(-2.5, .04, 10.6)), a('tin lid', temple(-2.45, .04, 17.1)),
+const lights = run(cityHours.procession, a('coil door', temple(-2.5, .04, 10.6)), a('tin lid', temple(-2.45, .04, 17.1)),
   a('paper threshold', temple(-2.35, .04, 23.85)), a('north wall stair', temple(2.25, .04, -28.4)));
 const strips = run('foundry', a('cold moulds', cast(31, 2.65)), a('pour line', cast(38, 2.6)),
   a('bracket rack', cast(45, 2.65)), a('flood gate', cast(25, 2.8)));

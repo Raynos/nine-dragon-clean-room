@@ -1,3 +1,4 @@
+import cityHours from '../../../story/city-hours.json';
 // The keepers' sling is city ground, independent of a loaded district, its event or a power branch.
 import type { Vec } from '../../core/hook';
 import { turn, type BoxCol } from '../../core/physics';
@@ -50,7 +51,7 @@ function hang(o: Zone): Running {
   const steps = bridge(), walk = phys.addStatic(steps);
   const ride = new Ride(phys, motor);
   game.rides.rides.push(ride);
-  const unlocked = () => o.visit.quests.done('m19') || o.visit.quests.done('m20');
+  const unlocked = () => o.visit.quests.done(cityHours.lastDay) || o.visit.quests.done(cityHours.bothHands);
   // Both stepped approaches guard the original rim even for an earlier visitor. A stranded climber
   // can always summon the car to the high landing and go down, but cannot skip the tower story.
   const available = () => unlocked() || game.hero.pos.y >= 418;

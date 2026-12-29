@@ -1,3 +1,4 @@
+import cityHours from '../../../../story/city-hours.json';
 // A colour that lies under the tubes. Every decision is legible from the stitching too.
 import { settledBy } from '../../city/district';
 import type { Lane } from '../lanes';
@@ -113,5 +114,5 @@ const after: Lane['clues'] = [
   { at: 'case', word: 'Watch the packer', read: (life) => life.read(CASE)?.result ? 'The next case gets a strip of leather on both ends. No more wet feet.' : undefined },
 ];
 
-export default { name: 'Night Market', open: () => settledBy().includes('m2'), scene: () => import('./scene'), stops,
+export default { name: 'Night Market', open: () => settledBy().includes(cityHours.rent), scene: () => import('./scene'), stops,
   work: [sleeve, lost, load, wall], clues: after } satisfies Lane;

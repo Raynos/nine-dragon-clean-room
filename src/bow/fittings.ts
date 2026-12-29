@@ -1,3 +1,4 @@
+import cityHours from '../../story/city-hours.json';
 import type { Fit, Gear } from '../game/items';
 import type { Page, Row } from '../menu/data';
 import type { Offer } from '../mmo/state';
@@ -9,7 +10,7 @@ import type { Visit } from '../zone/visit';
 /** A later mission can count its prerequisites without actually playing
  * their last beats. Such a visit still has M3's beat in the save. */
 export const harness = (v: Visit): Harness | null =>
-  v.quests.done('m3') && !('m3' in v.file.mine.get(beatPart).at) ? v.file.hero.get(bowPart) : null;
+  v.quests.done(cityHours.door) && !(cityHours.door in v.file.mine.get(beatPart).at) ? v.file.hero.get(bowPart) : null;
 
 interface Fitting { name: string; move: string; trade: string; price: number; picture: PictureId; trim: string }
 export const FITTINGS: Record<Fit, Fitting> = {

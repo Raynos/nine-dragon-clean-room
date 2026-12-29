@@ -1,0 +1,15 @@
+{
+  "boarding": "m1",
+  "rent": "m2",
+  "door": "m3",
+  "stair": "m6",
+  "burial": "m8",
+  "river": "m9",
+  "station": "m12",
+  "supper": "m15",
+  "quiet": "m18",
+  "lastDay": "m19",
+  "bothHands": "m20",
+  "procession": "temple-street",
+  "tower": "new-tower"
+}

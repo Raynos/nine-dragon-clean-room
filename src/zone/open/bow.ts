@@ -1,3 +1,4 @@
+import cityHours from '../../../story/city-hours.json';
 // The working smith visits the theatre terrace while it still stands.
 // His shelf, lessons, repairs and book of sales are the city's own.
 import { at, IN } from '../../districts/red-door/frame';
@@ -18,10 +19,10 @@ const keeper: Keeper = {
 export default {
   id: 'bow', places: ['red-door'], beside: true,
   begin(o) {
-    if ('heap-top' in (o.ground.spots ?? {}) || o.visit.quests.done('m6')) return;
+    if ('heap-top' in (o.ground.spots ?? {}) || o.visit.quests.done(cityHours.stair)) return;
     let stand: Stand | null = null;
     function comes(): void {
-      if (stand || !o.haul.harness || o.visit.quests.done('m6')) return;
+      if (stand || !o.haul.harness || o.visit.quests.done(cityHours.stair)) return;
       const mark = at(16.85, 7.32, IN);
       stand = new Stand(o, keeper, mark);
       const { id, name, reach } = keeper;
@@ -40,7 +41,7 @@ export default {
     comes();
     return {
       tick(dt) {
-        if (stand && o.visit.quests.done('m6')) { stand.end(); stand = null; o.marks([]); o.offers([]); return; }
+        if (stand && o.visit.quests.done(cityHours.stair)) { stand.end(); stand = null; o.marks([]); o.offers([]); return; }
         if (!stand && o.calm) comes();
         stand?.tick(dt);
       },

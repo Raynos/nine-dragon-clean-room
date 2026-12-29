@@ -1,3 +1,4 @@
+import cityHours from '../../../story/city-hours.json';
 import type { Quest } from '../../mmo/state';
 import type { Offer, Zone } from '../open';
 import { settle, type Life, type Ticket } from '../neighbourhood/work';
@@ -37,7 +38,7 @@ export function counters(o: Zone, life: Life) {
     o.soon(); collect();
   }
   function rest(r: Line, item: Extra) {
-    if (!can(item.at) || !rescue(life, r, item, now(), visit.quests.done('m20'))) return;
+    if (!can(item.at) || !rescue(life, r, item, now(), visit.quests.done(cityHours.bothHands))) return;
     tell(item.read);
     game.sound('quest_step', addresses[item.at]); o.soon();
     if (life.read(item.id)?.result && mmo.followed === item.id) mmo.follows?.(null);
@@ -80,7 +81,7 @@ export function counters(o: Zone, life: Life) {
     const log: Quest[] = [], next: Offer[] = [], clock = now();
     for (const r of lines) {
       pay(r);
-      const job = orders[r.id], t = work(life,r,clock), extra = leftover(life,r,clock,visit.quests.done('m20'));
+      const job = orders[r.id], t = work(life,r,clock), extra = leftover(life,r,clock,visit.quests.done(cityHours.bothHands));
       const places = Object.keys(job.stops) as Site[];
       if (t?.started) {
         const site = t.at as Site;
