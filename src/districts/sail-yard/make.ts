@@ -68,9 +68,39 @@ function sewn(s: Shape): void {
   });
   s.at([SEWN.x, Y, SEWN.z], SEWN.turn, () => { for (const x of [-3.15, 3.15]) { s.tube([[x, 0, 0], [x, 2.5, 0]], .035, POLE, 6); s.tube([[x, 2.45, 0], [x * .8, 2.45, 0]], .016, POLE, 5); knob(s, [x * .8, 2.28, 0], .08, 1); s.lamp({ at: [x * .8, 2.1, 0], colour: WARM, power: 26, reach: 7, kind: 'lamp' }); } });
 }
-function spar(s: Shape): void {
+export function spar(s: Shape): void {
   const { a: [ax, az], b: [bx, bz], up, r } = SPAR, long = Math.hypot(bx - ax, bz - az), turn = Math.atan2(-(bz - az), bx - ax) * 180 / Math.PI;
-  s.at([ax, Y, az], turn, () => { s.tube([[0, up, 0], [long * .5, up, 0]], r, PINE, 12, true); s.tube([[long * .5, up, 0], [long, up, 0]], r * .84, PINE, 12, true); for (const x of [1, long / 2, long - 1]) { s.box([x - .06, up - r - .14, -.5], [x + .06, up - r, .5], OLD); for (const z of [-.4, .4]) for (const k of [-1, 1]) s.tube([[x + k * .24, 0, z], [x, up - r - .08, z]], .035, POLE, 5); } for (let i = 0; i < 30; i++) { const x = hash2(i, 1) * long, z = (hash2(i, 2) - .5) * 1.5; s.box([x, 0, z], [x + .12, .015, z + .03], PINE); } });
+  s.at([ax, Y, az], turn, () => {
+    s.tube([[0, up, 0], [long * .5, up, 0]], r, PINE, 12, true);
+    s.tube([[long * .5, up, 0], [long, up, 0]], r * .84, PINE, 12, true);
+    const frames = [1, long / 2, long - 1];
+    for (const x of frames) {
+      s.box([x - .06, up - r - .14, -.5], [x + .06, up - r, .5], OLD);
+      for (const z of [-.4, .4]) for (const k of [-1, 1])
+        s.tube([[x + k * .24, 0, z], [x, up - r - .08, z]], .035, POLE, 5);
+    }
+    // The mast and the trestles are one continuous obstacle. Fit the
+    // shavings tray down inside that footprint, leaving daylight between
+    // the toe rails and the edge boards so the legs still read.
+    s.box([.03, .093, -.437], [long - .03, .131, .437], OLD);
+    for (const e of [-1, 1]) {
+      const z = e * .454;
+      for (const y of [.065, .396])
+        s.box([0, y, z - .034], [long, y + .133, z + .034], y < .3 ? OLD : PINE);
+      const stop = e < 0 ? -.014 : long + .014;
+      s.box([stop - .028, .064, -.485], [stop + .028, .539, .485], OLD);
+      s.box([stop - .028, .54, -.49], [stop + .028, .591, .49], PINE);
+      for (const x of [.085, ...frames, long - .085]) {
+        s.box([x - .036, 0, z - .042], [x + .036, .537, z + .042], POLE);
+        s.box([x - .049, .441, z - .045], [x + .049, .482, z + .045], IRON);
+      }
+    }
+    for (let i = 0; i < 30; i++) {
+      const x = hash2(i, 1) * long, z = (hash2(i, 2) - .5) * 1.5;
+      const y = z > -.437 && z < .407 && x > .03 && x < long - .15 ? .132 : 0;
+      s.box([x, y, z], [x + .12, y + .015, z + .03], PINE);
+    }
+  });
 }
 function tubs(s: Shape): void {
   for (const [x, z, r] of TUBS) s.at([x, Y, z], 0, () => { const n = 16; s.tube([[0, 0, 0], [0, .4, 0], [0, .8, 0]], r, OLD, n); for (const y of [.18, .62]) s.tube(Array.from({ length: n + 1 }, (_, i): V3 => [Math.cos(i / n * 6.2832) * (r + .012), y, Math.sin(i / n * 6.2832) * (r + .012)]), .02, IRON, 5); for (let i = 0; i < n; i++) { const a = i / n * 6.2832, b = (i + 1) / n * 6.2832; s.quad([Math.cos(b) * r, .7, Math.sin(b) * r], [Math.cos(a) * r, .7, Math.sin(a) * r], [0, .7, 0], [0, .7, 0], BARK, { normal: [0, 1, 0] }); } s.tube([[r * .3, .5, 0], [r * 1.1, 1.5, .2]], .03, POLE, 6, true); });

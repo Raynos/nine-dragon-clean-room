@@ -10,6 +10,7 @@ import { lampOver } from '../station-road/road';
 import { stair } from '../station-road/stair';
 import { drum, heap } from '../the-arches/scrap';
 import { BARS, DRUMS, FENCE, FENCES, FLIGHTS, HEAPS, LAMPS, PIERS, POSTS, QUARTER, solids } from './plan';
+import { fireScreen } from './screen';
 import { GATE, LEVELS, on, Y } from './where';
 
 const TIN: Paint = { scan: 'roof-tin', tint: [.62, .66, .66], metal: .4, wet: .6, grime: .8, turn: true }, RUST: Paint = { scan: 'metal-flaking', tint: [.82, .42, .24], metal: .2, wet: .6, grime: .8, turn: true }, TEAL: Paint = { scan: 'plaster-teal', tint: [.5, 1.05, .95], wet: .6, grime: .7 }, IRON: Paint = { scan: 'metal-flaking', tint: [.4, .4, .42], metal: .5, wet: .7, grime: .7 }, BRICK: Paint = { scan: 'tile-worn', tint: [.9, .45, .32], wet: .5, grime: .9 }, WARM: Paint = { scan: 'metal-sheet', tint: [.7, .34, .2], metal: .7, wet: .3 }, HOT: Paint = { scan: 'plain', tint: [1, .3, .06], glow: .5 };
@@ -33,5 +34,6 @@ export const { edge, stood } = made, ground = () => [...made.ground(), ...solids
 export const shapes: Shapes = (asked) => {
   const q = made.shapes(asked), climb = new Shape(); stair(climb, FLIGHTS); for (const [x, y, z, top] of LAMPS) lampOver(climb, [x, y, z], top); for (const [l, a, b, turn] of POSTS) { const [x, z] = on(a, b); climb.at([x, LEVELS[l], z], turn, () => yardLamp(climb)); }
   for (const l of [0, 1] as const) { const y = LEVELS[l], [ax, az] = on(13.2, -5.8), [bx, bz] = on(13.2, 4.6), [mx, mz] = on(11, -.8); lanterns(climb, [ax, y + 4.2, az], [bx, y + 4.4, bz], { seed: 190 + l, count: 7 }); climb.lamp({ at: [mx, y + 3.4, mz], colour: [1, .56, .26], power: 90, reach: 10, kind: 'lamp' }); }
+  fireScreen(climb, asked.phone);
   q.look.shapes['the stair to the foundry'] = climb; return { ...q, lamps: [...q.lamps, ...climb.lamps], ground: { solids: [...q.ground.solids, ...solids()] } };
 };

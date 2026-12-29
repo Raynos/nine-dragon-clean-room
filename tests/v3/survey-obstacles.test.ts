@@ -1,0 +1,99 @@
+// Trace the actual painted triangles from the same approach that struck
+// the invisible obstacle. Catch a regression even if the sample count
+// falls below the reporting limit in tests/zone/bounds.test.ts.
+import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { Ray, Vector3 } from 'three/webgpu';
+import { expect, test } from 'vitest';
+import now from '../../pages/city/now.json';
+import places from '../../pages/city/places.json';
+import { stood as boat, weightRack } from '../../src/districts/boat-yards/shapes';
+import { fireScreen, screen } from '../../src/districts/foundry-stair/screen';
+import { also as sail, spar } from '../../src/districts/sail-yard/make';
+import { clinker } from '../../src/districts/slag-heap/yard';
+import { stood as heap } from '../../src/districts/slag-heap/shapes';
+import { Shape, type V3 } from '../../src/look/parts/shape';
+import { builtCity, type Packed } from '../../src/page/city-file';
+import { EVERY, inside, spread } from '../../src/zone/city/district';
+import { undress } from '../../src/zone/city/undress';
+
+const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
+function painted(draw: (s: Shape) => void) {
+  const s = new Shape();
+  draw(s);
+  const g = s.build(), v = g.getAttribute('position'), idx = g.index!;
+  const at = (i: number) => new Vector3(v.getX(i), v.getY(i), v.getZ(i));
+  const points = Array.from({ length: v.count }, (_, i) => at(i));
+  const triangles = Array.from({ length: idx.count / 3 }, (_, i) => [0, 1, 2].map(j => points[idx.getX(3 * i + j)]!) as [Vector3, Vector3, Vector3]);
+  g.dispose();
+  return { points, hit(from: V3, to: V3) {
+    const a = new Vector3(...from), b = new Vector3(...to), ray = new Ray(a, b.clone().sub(a).normalize());
+    let near = Infinity;
+    for (const [u, v, w] of triangles) {
+      const q = ray.intersectTriangle(u, v, w, true, new Vector3());
+      if (q) near = Math.min(near, a.distanceTo(q));
+    }
+    return near - a.distanceTo(b);
+  } };
+}
+function face(x: number, z: number, angle: number) {
+  const a = angle * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return {
+    at: (u: number, y: number, d: number): V3 => [x + c * u + s * d, y, z - s * u + c * d],
+    local: (v: Vector3) => ({ u: (v.x - x) * c - (v.z - z) * s, out: (v.x - x) * s + (v.z - z) * c }),
+  };
+}
+test.runIf(existsSync(film))('the wall beside Tin is the hidden city piece, in one stair cover', () => {
+  const packed = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
+  undress(packed);
+  const b = builtCity(packed, places as never).geo.solids.find(b => b.piece === screen.piece)!;
+  const { x, y, z, across, depth, high, turn } = screen;
+  expect(b).toMatchObject({ x, y, z, hx: depth, hz: across, hy: high });
+  expect(Math.atan2(b.rot!.y, b.rot!.w) * 360 / Math.PI).toBeCloseTo(turn - 90, 5);
+  expect(EVERY.filter(c => c.covers?.some(cover => inside(spread(b), cover))).map(c => c.id)).toEqual(['foundry-stair']);
+}, 20000);
+
+test.each([true, false])('the stair return stays entirely on the old wall and meets both approaches, phone %s', phone => {
+  const { x, y, z, across, depth, high, turn } = screen;
+  const wall = painted(s => fireScreen(s, phone)), { at, local } = face(x, z, turn);
+  expect(Math.abs(wall.hit([-197.5, 64.5, 194.5], [-196.109188, 64.5, 193.109188]))).toBeLessThan(.16);
+  for (const p of wall.points) {
+    const { u, out } = local(p);
+    if (Math.abs(u) > across + .0001 || Math.abs(p.y - y) > high + .0001 || Math.abs(out) > depth + .0001)
+      throw Error('Outside return at ' + JSON.stringify(p));
+  }
+  for (const e of [-1, 1]) for (const h of [64.22, 64.5, 65.53, 67.8, 69.6, 72.7, 77.87, 79.299]) {
+    for (let n = -3.25; n <= 3.25; n += .5)
+      expect(Math.abs(wall.hit(at(n, h, e * 1.37), at(n, h, e * depth)))).toBeLessThan(.09);
+    expect(Math.abs(wall.hit(at(4 * e, h, 0), at(across * e, h, 0)))).toBeLessThan(.004);
+  }
+});
+
+test('both ends, toe, tray and three trestles stay over the mast body', () => {
+  const body = sail().find(b => Math.abs(b.x - 16.1) < .01 && Math.abs(b.z + 171.05) < .01)!;
+  const turn = 2 * Math.atan2(body.rot!.y, body.rot!.w) * 180 / Math.PI;
+  const mast = painted(spar), { at } = face(body.x, body.z, turn);
+  expect(Math.abs(mast.hit([19.5, 64.53, -166.5], [21.43, 64.53, -168.43]))).toBeLessThan(.051);
+  for (const e of [-1, 1]) for (const y of [64.14, 64.53]) {
+    for (let n = -5.84; n < 5.89; n += .34)
+      expect(Math.abs(mast.hit(at(n, y, e), at(n, y, e * body.hz)))).toBeLessThan(.045);
+    expect(Math.abs(mast.hit(at(e * 6.45, y, 0), at(e * body.hx, y, 0)))).toBeLessThan(.025);
+  }
+});
+test('the dark corner of the slag rim and the catch under the scale really meet the old bodies', () => {
+  const toe = heap().find(b => b.x === -107.8 && b.z === 164.6 && Math.abs(b.hy - .45) < .001 &&
+    Math.abs((b.rot?.y ?? 0) - Math.SQRT1_2) < .0001)!;
+  const rack = boat().find(b => b.x === -72.7 && b.z === -206.5)!;
+  const slag = painted(clinker), scale = painted(weightRack);
+  expect(Math.abs(scale.hit([-73, 64.5, -208], [-72.67, 64.5, -207.21]))).toBeLessThan(.037);
+  expect(Math.abs(slag.hit([-111, 64.54, 156.5], [-109.77, 64.54, 159.47]))).toBeLessThan(.209);
+  for (const [model, body] of [[slag, toe], [scale, rack]] as const) {
+    const turn = body.rot ? 2 * Math.atan2(body.rot.y, body.rot.w) * 180 / Math.PI : 0;
+    const { local } = face(body.x, body.z, turn);
+    for (const p of model.points) {
+      const { u, out } = local(p);
+      if (Math.abs(u) > body.hx + .0001 || Math.abs(out) > body.hz + .0001 || Math.abs(p.y - body.y) > body.hy + .0001)
+        throw Error('Outside ' + body.x + ' at ' + JSON.stringify(p));
+    }
+  }
+});

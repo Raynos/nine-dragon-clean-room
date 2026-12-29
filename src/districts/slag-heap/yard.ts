@@ -16,7 +16,28 @@ const lump = (a: number, k: number): number => 1 + .1 * Math.sin(a * 3 + k * 4) 
 export function heapAt(a: number, k: number): V3 { const { x, z, r, high, bowl } = HEAP, out = (bowl + (r - bowl) * (1 - k) ** 1.15) * lump(a, k); return [x + Math.sin(a) * out, Y + high * k - .04, z + Math.cos(a) * out]; }
 /** where the red still runs down it: an angle at the top, how far it wanders, how far down it gets (1: to the foot), how wide it begins (m) */
 const RUNS: readonly (readonly [number, number, number, number])[] = [[-2.5, .5, 1, .5], [-1.75, -.35, .92, .62], [-1.2, .3, .55, .34], [-.55, .42, 1, .52], [.15, -.3, .7, .4], [.8, .4, .95, .56], [1.5, -.45, .6, .36], [2.2, .3, 1, .5], [2.9, -.3, .8, .42]];
+// One cold shoulder of the heap split off into the north-west corner.
+// Keep these clinker pieces within the foot of the same low body and
+// out of the ladle's hot runs. They do not consume its random stream.
+export function clinker(s: Shape): void {
+  const base = HEAP.z - HEAP.r * .9;
+  s.at([HEAP.x - 1.56, Y, base], 0, () => {
+    const seam = (a: number, b: number, z: number, high: number, wall: Paint) => {
+      const end = z + .135, ridge = high * .76;
+      s.quad([b, 0, z], [a, 0, end], [a + .022, ridge, end], [b - .081, high, z + .052], wall);
+      s.quad([a, 0, end], [a, 0, 1.62], [a + .069, high, 1.37], [a + .022, ridge, end], CINDER);
+      s.quad([b, 0, 1.64], [b, 0, z], [b - .081, high, z + .052], [b - .094, ridge, 1.545], CINDER);
+      s.quad([a + .022, ridge, end], [a + .069, high, 1.37], [b - .094, ridge, 1.545], [b - .081, high, z + .052], wall);
+    };
+    seam(-.64, .041, .004, .714, CINDER);
+    seam(-.021, .729, .062, .668, CRUST);
+    seam(.66, 1.184, .118, .536, CINDER);
+    s.box([-.412, .518, .381], [.084, .827, 1.26], CRUST, { bevel: .085, skip: 'y' });
+    s.box([.47, .46, .41], [.927, .703, 1.272], CINDER, { bevel: .064, skip: 'y' });
+  });
+}
 function heap(s: Shape): void {
+  clinker(s);
   const N = 66, M = 22, r = dice(77), rough = Array.from({ length: N * (M + 1) }, () => (r() - .5) * .34);
   /** its skin, broken: every corner stands a little out or in */
   const skin = (i: number, j: number): V3 => { const a = (i + (j % 2) * .5) / N * Math.PI * 2, k = j / M, [x, y, z] = heapAt(a, k), q = rough[j * N + (i % N)]! * (j === M ? .3 : 1); return [x + Math.sin(a) * q, y + (j && j < M ? q * .5 : 0), z + Math.cos(a) * q]; };
