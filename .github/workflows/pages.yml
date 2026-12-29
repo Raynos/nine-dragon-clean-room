@@ -71,7 +71,7 @@ jobs:
       - id: changed
         run: |
           online=https://raynos.github.io/nine-dragon-clean-room/
-          echo "pages=$(node tools/open-pages.mjs dist-site . next/one --list 1 --unless-online $online)" >> "$GITHUB_OUTPUT"
+          echo "pages=$(node tools/open-pages.mjs dist-site . --list 1 --unless-online $online)" >> "$GITHUB_OUTPUT"
 
   # The game is opened in Chrome, from the very files that will be published.
   open:
