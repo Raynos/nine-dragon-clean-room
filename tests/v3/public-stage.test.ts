@@ -6,6 +6,8 @@ import { Fight } from '../../src/combat/fight';
 import { GridNav } from '../../src/foes/nav';
 import { Carrier } from '../../src/kit/carry';
 import { Mmo } from '../../src/mmo/state';
+import { Shape } from '../../src/look/parts/shape';
+import { pattern, switchbox } from '../../src/zone/public/props';
 import { Big } from '../../src/zone/big';
 import { Haul } from '../../src/zone/haul';
 import { type Base, type Offer, Open, type Zone } from '../../src/zone/open';
@@ -110,10 +112,40 @@ test('Riverside calls hook men onto the floor and retains the line and surviving
   back.open.end();
 }, 90000);
 
+test('each dark isolator and tag can be felt from both sides, and the lid repeats the same casting', () => {
+  for (const id of [0,1,2]) {
+    for (const [of,lid] of [[pattern(id),false],[switchbox(id,false),true],[switchbox(id,true),true]] as const) {
+      const shape = new Shape(); of(shape);
+      const mesh = shape.build(), raw = mesh.getAttribute('position');
+      const sides = [[],[],[]] as [number[][],number[][],number[][]];
+      for (let i=0; i<raw.count; i++) {
+        const x=raw.getX(i), y=raw.getY(i), z=raw.getZ(i);
+        if (y>.54 && y<.93 && Math.abs(z)>.186) sides[z>0 ? 1 : 0].push([x,y-.735]);
+        if (y>1.114) sides[2].push([x,z]);
+      }
+      for (const points of sides.slice(0,lid ? 3 : 2)) {
+        expect(points.length).toBeGreaterThan(3);
+        const wide = Math.max(...points.map(([x])=>Math.abs(x!)));
+        const tall = Math.max(...points.map(([,y])=>Math.abs(y!)));
+        expect(wide<.055).toBe(id===0);
+        expect(tall<.08).toBe(id===1);
+        if (id===2) expect(points.every(([x,y])=>Math.hypot(x!,y!)>.07)).toBe(true);
+      }
+      mesh.dispose();
+    }
+  }
+});
+
 test('the blackout switch pattern, crew option, staged recovery and first award survive two returns', async () => {
   const s = await scene('blackout'); s.go(3, () => s.big.on);
   const before = s.v.earner.person.coins;
-  s.handle(); s.handle('feed-' + s.stage.work.shape); s.handle();
+  const tag = s.game.scene.getObjectByName('street/blackout/pattern'+s.stage.work.shape)!;
+  const post = s.game.scene.getObjectByName('street/blackout/handle0')!;
+  expect(tag.position).toEqual(post.position);
+  s.handle();
+  expect(tag.visible).toBe(true);
+  s.handle('feed-' + s.stage.work.shape); s.handle();
+  expect(tag.visible).toBe(false);
   expect(s.stage.work.index).toBe(2);
   s.v.keep(); const box = s.shelf.copy(); s.open.end();
   const back = await scene('blackout', box);

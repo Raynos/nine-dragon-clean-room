@@ -157,15 +157,43 @@ export const flag: Draw = s => {
   s.box([-0.03, 0, -0.02], [2.3, 1.38, 0.015], red);
   s.tube([[0, 0, 0], [0, 1.55, 0]], 0.056, gold, 6);
 };
+/** The bridge and the market approach the same isolator from opposite sides.
+ * The casting on the lid repeats its mark for someone standing over it. */
+function raised(s: Shape, shape: number, lid: boolean): void {
+  const p = (x:number,y:number,d:number): V3 => lid ? [x,1.093+d,y] : [x,.735+y,.164+d];
+  if (shape===0) s.box(p(-.04,-.137,0), p(.04,.137,.043),chalk,{ bevel:.008 });
+  else if (shape===1) {
+    for (const x of [-.083,.083]) s.tube([p(x,0,0),p(x,0,.052)],.06,chalk,10,true);
+  } else {
+    const ring = Array.from({ length:17 },(_,i) => p(.108*Math.cos(i*Math.PI/8),.108*Math.sin(i*Math.PI/8),.018));
+    s.tube(ring,.024,chalk,6);
+  }
+}
+function plate(s: Shape, shape: number): void {
+  s.box([-.191,.54,.134],[.191,.93,.165],black,{ bevel:.009 });
+  for (const x of [-.155,.155]) for (const y of [.575,.895]) {
+    s.tube([[x,y,.162],[x,y,.178]],.012,gold,5,true);
+  }
+  raised(s,shape,false);
+}
+export const pattern = (shape: number): Draw => s => {
+  s.box([-.208,.52,-.14],[.208,.95,.14],gold,{ bevel:.021 });
+  for (const yaw of [0,180]) s.at([0,0,0],yaw,()=>{
+    plate(s,shape);
+    for (const x of [-.14,.14]) s.tube([[x,.93,.135],[x,.997,.111],[x,.964,.055]],.012,rope,5);
+  });
+};
 export const switchbox = (shape: number, lit: boolean): Draw => s => {
-  s.box([-0.22, 0, -0.14], [0.22, 1.02, 0.14], iron, { bevel: 0.028 });
-  s.box([-0.24, 1, -0.17], [0.24, 1.08, 0.18], red);
-  s.box([-0.19, 0.54, 0.14], [0.19, 0.93, 0.159], black);
-  if (shape === 0) s.box([-0.04, 0.59, 0.15], [0.04, 0.89, 0.205], chalk);
-  else if (shape === 1) for (const x of [-0.08, 0.08]) s.tube([[x, 0.74, 0.15], [x, 0.74, 0.21]], 0.06, chalk, 10, true);
-  else hoop(s, 0.12, 0.74, 0.024, chalk, 0.18);
-  s.tube([[-0.18, 0.32, 0.19], [0.18, 0.32, 0.19]], 0.04, gold, 8, true);
-  if (lit) s.box([-0.13, 0.94, 0.145], [0.13, 0.99, 0.157], core);
+  s.box([-.22,0,-.14],[.22,1.02,.14],iron,{ bevel:.028 });
+  s.box([-.24,1,-.17],[.24,1.08,.18],red);
+  s.box([-.196,1.079,-.149],[.196,1.094,.149],black,{ bevel:.005 });
+  raised(s,shape,true);
+  for (const yaw of [0,180]) s.at([0,0,0],yaw,()=>{
+    plate(s,shape);
+    const y = lit ? .43 : .28;
+    s.tube([[-.164,.36,.128],[-.164,y,.227],[.164,y,.227],[.164,.36,.128]],.031,gold,7,true);
+    if (lit) s.box([-.13,.94,.139],[.13,.99,.158],core);
+  });
 };
 export const meal: Draw = s => {
   s.box([-0.7, 0, -0.28], [0.7, 0.61, 0.28], P.wood, { bevel: 0.024 });

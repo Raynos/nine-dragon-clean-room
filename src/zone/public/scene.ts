@@ -101,7 +101,7 @@ export class PublicScene {
         FEEDS.forEach((p, i) => {
           add('off' + i, art.switchbox(i, false), p, -1.3);
           add('on' + i, art.switchbox(i, true), p, -1.3);
-          add('pattern' + i, art.switchbox(i, false), move(first, -0.6), -1.3);
+          add('pattern' + i, art.pattern(i), move(first, .53), -1.3);
         });
         for (const [i, p] of sites.blackout.entries()) {
           add('flare' + i, art.lamp(true), move(p.at, 0.53, 0.16));
