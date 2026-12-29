@@ -49,6 +49,7 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   });
   if (idx.length) phys.addStatic([], { verts, idx });
   phys.step(); phys.refreshQueries();
+
   const trouble: string[] = [];
   function check(id: string, { x, y, z }: Vec): void {
     const p = settle(phys, x, y, z, .66);
@@ -59,6 +60,13 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   }
   for (const [id, p] of Object.entries(stops)) check(id, p);
   check('rope worker',helper);
+  check('Chai waiting',{...stops.towel,x:stops.towel.x+.32,z:stops.towel.z-1.124});
+  // A courier who brushes the edge of the rice baskets has to make the
+  // reverse trip too. Check both shoulders all the way past the two signs.
+  for(let x=stops.hook.x-.48;x<=stops.towel.x+.48;x+=.1) {
+    for(const d of [-.65,-.32,0,.32,.65])
+      check('freight hall '+d,{x,y:stops.hook.y,z:stops.hook.z+d});
+  }
   check('beside the dial',watching);
   for(let i=0;i<=170;i++){
     const z=crossing.north+i*.1;
@@ -107,6 +115,16 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   turns.slice(1).forEach(walk);
   h.empty();
   turns.slice(0, -1).reverse().forEach(walk);
+  for (const d of [-.5,0,.5]) {
+    const here={...stops.hook,z:stops.hook.z+d};
+    h=new Carrier(place,{...here},0);
+    pad.push(0,0);
+    for(let i=0;i<30;i++)tick();
+    expect(h.take({id:'rice',kilos:11,how:'front'},true)).toBeTruthy();
+    walk({...stops.towel,z:stops.towel.z+d});
+    walk(here);
+    h.empty();
+  }
   // Test the same ground in both directions between Pak and the gate.
   h=new Carrier(place,toHouse[0],0);
   pad.push(0,0);
