@@ -33,7 +33,10 @@ export function farForm(body: Hero): number {
   for (const mesh of body.meshes as THREE.Mesh[]) {
     const g = mesh.geometry, fine = g.index?.count ?? 0;
     if (!g.attributes.skinIndex || body.mask || body.costume.length) { far += fine / 3; continue; }
-    const face = mesh.name === 'head' || mesh.name === 'eyeShade', less = coarse(g, face ? FAR.head : FAR.cell, face), all = new Uint32Array(fine + less.length);
+    const face = mesh.name === 'head' || mesh.name === 'eyeShade', less = coarse(g, face ? FAR.head : FAR.cell, face);
+    // Both lists address the very same vertices. Leave 0xffff for primitive restart.
+    const Index = g.attributes.position.count <= 65535 ? Uint16Array : Uint32Array;
+    const all = new Index(fine + less.length);
     all.set(g.index!.array); all.set(less, fine); g.setIndex(new THREE.BufferAttribute(all, 1)); g.setDrawRange(0, fine);
     far += less.length / 3;
     let away = false; const was = mesh.onBeforeRender; // (sight.ts counts there)

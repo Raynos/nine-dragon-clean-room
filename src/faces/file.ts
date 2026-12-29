@@ -4,6 +4,7 @@ import { Few } from './few';
 import { atOnce, between } from '../core/breath';
 import { unpack } from '../core/packed';
 import * as THREE from 'three/webgpu';
+import { joints } from '../draw/joints';
 import { whole } from '../look/let-go';
 import { faceAt } from '../look/pictures';
 import type { Look } from './person';
@@ -159,27 +160,34 @@ function* shape(head: Head, name: string, turn: boolean, slim: boolean): Generat
   }
   g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
   if (p.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(data, p.uv[0], p.uv[1]), 2, true));
-  const whole = (run: Run, each: number, signed: boolean): THREE.BufferAttribute => {
-    const from = signed ? new Int8Array(data, run[0], run[1]) : new Uint8Array(data, run[0], run[1]);
-    return new THREE.BufferAttribute(Float32Array.from(from, (v) => v / (signed ? 127 : 255)), each);
-  };
-  if (p.shade) g.setAttribute('shade', whole(p.shade, 1, false));
-  if (p.low) g.setAttribute('low', whole(p.low, 1, false));
-  if (p.strip) g.setAttribute('strip', whole(p.strip, 4, false));
+  const scalar = (run: Run): THREE.BufferAttribute => new THREE.BufferAttribute(Float32Array.from(new Uint8Array(data, ...run), v => v / 255), 1);
+  if (p.shade) g.setAttribute('shade', scalar(p.shade));
+  if (p.low) g.setAttribute('low', scalar(p.low));
+  // Each strand brings exactly four bytes of mask coordinates and three
+  // signed bytes for its direction. Native normalisation keeps those values
+  // through the vertex input without four float words for each channel.
+  if (p.strip) g.setAttribute('strip', new THREE.BufferAttribute(new Uint8Array(data, ...p.strip), 4, true));
   if (p.along) { // as the tangent, so that it turns with the bones
-    const from = new Int8Array(data, p.along[0], p.along[1]), to = new Float32Array(p.points * 4);
-    for (let i = 0; i < p.points; i++) { to[i * 4] = from[i * 3] / 127; to[i * 4 + 1] = from[i * 3 + 1] / 127; to[i * 4 + 2] = from[i * 3 + 2] / 127; to[i * 4 + 3] = 1; }
-    g.setAttribute('tangent', new THREE.BufferAttribute(to, 4));
+    const from = new Int8Array(data, ...p.along);
+    // snorm clamps -128/127. Preserve an out-of-range file verbatim.
+    const compact = !from.includes(-128), unit = compact ? 127 : 1;
+    const to = compact ? new Int8Array(p.points * 4) : new Float32Array(p.points * 4);
+    for (let i = 0; i < p.points; i++) {
+      for (let c = 0; c < 3; c++) to[i * 4 + c] = from[i * 3 + c] * unit / 127;
+      to[i * 4 + 3] = unit;
+    }
+    g.setAttribute('tangent', new THREE.BufferAttribute(to, 4, compact));
   }
   // bone 0 is the body, 1 the head, then the joints of the hair
-  const bones = new Uint16Array(p.points * 4), much = new Float32Array(p.points * 4), chin = head.file.lips.chin[1] / 1000;
   const pair = p.bone && new Uint8Array(data, p.bone[0], p.bone[1]), share = p.share && new Uint8Array(data, p.share[0], p.share[1]);
+  const bones = new Uint16Array(p.points * 4), chin = head.file.lips.chin[1] / 1000;
+  const much = pair && share ? new Uint8Array(p.points * 4) : new Float32Array(p.points * 4);
   for (let i = 0; i < p.points; i++) {
-    if (pair && share) { bones[i * 4] = pair[i * 2] + 1; bones[i * 4 + 1] = pair[i * 2 + 1] + 1; much[i * 4 + 1] = share[i] / 255; much[i * 4] = 1 - share[i] / 255; continue; }
+    if (pair && share) { bones[i * 4] = pair[i * 2] + 1; bones[i * 4 + 1] = pair[i * 2 + 1] + 1; much[i * 4 + 1] = share[i]; much[i * 4] = 255 - share[i]; continue; }
     const s = Math.max(0, Math.min(1, (place[i * 3 + 1] - chin + .050) / .046)), w = s * s * (3 - 2 * s); // the neck twists between them
     bones[i * 4 + 1] = 1; much[i * 4] = 1 - w; much[i * 4 + 1] = w;
   }
-  g.setAttribute('skinIndex', new THREE.BufferAttribute(bones, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(much, 4));
+  g.setAttribute('skinIndex', joints(bones)); g.setAttribute('skinWeight', new THREE.BufferAttribute(much, 4, much instanceof Uint8Array));
   g.morphTargetsRelative = true;
   const rest = turn && same ? normals(place, index, same) : null, by: THREE.BufferAttribute[] = [], tilt: THREE.BufferAttribute[] = [];
   for (const move of head.file.moves) {

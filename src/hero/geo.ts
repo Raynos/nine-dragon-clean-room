@@ -1,6 +1,7 @@
 // A small mesh builder for skinned parts made in code: lofted tubes with
 // metric UVs, up to four bone weights a vertex, a material id and a tint.
-import { BufferGeometry, Float32BufferAttribute, Uint16BufferAttribute, Quaternion, Vector3 } from 'three/webgpu';
+import { BufferGeometry, Float32BufferAttribute, Quaternion, Vector3 } from 'three/webgpu';
+import { joints } from '../draw/joints';
 
 /** Material ids, read by the shader through the `mat` attribute. */
 export const MAT = { cloth: 0, wool: 1, leather: 2, straw: 3, metal: 4, skin: 5, eye: 6, hair: 7, sole: 8, glow: 9, face: 10, polish: 11, /** hard matt plastic: helmets and plates */ shell: 12, /** smooth thread: light runs along its folds (chest.ts, silken) */ silk: 13 } as const;
@@ -156,7 +157,7 @@ export class Geo {
     g.setAttribute('uv', new Float32BufferAttribute(this.uv, 2));
     g.setAttribute('uv1', new Float32BufferAttribute(this.uv1, 2));
     g.setAttribute('color', new Float32BufferAttribute(this.col, 4));
-    g.setAttribute('skinIndex', new Uint16BufferAttribute(this.si, 4));
+    g.setAttribute('skinIndex', joints(this.si));
     g.setAttribute('skinWeight', new Float32BufferAttribute(this.sw, 4));
     g.setAttribute('mat', new Float32BufferAttribute(this.mat, 1));
     g.setIndex(this.idx);
