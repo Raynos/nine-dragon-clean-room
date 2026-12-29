@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
+import { M } from '../../src/metrics';
+import { DINERS, TABLES } from '../../src/night/life';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
 import { settle, whose } from '../../src/zone/city/district';
@@ -34,6 +36,24 @@ test('all four trolley wheels stand on one level before the first ward stair', (
 });
 
 const walk = quietWay.map(stop => stop.at);
+// The nav floor under a removable table can pass a route search. Keep the
+// controller plus skin clear of the actual tops, every stool and seated people.
+function diningGap(p: {x:number;y:number;z:number}): void {
+  if (p.y<225.9 || p.x>30) return;
+  const rad = M.bodyRadius+M.bodySkin;
+  for (const [x,z,y] of TABLES) {
+    if (y || Math.hypot(x-p.x,z-p.z)>2) continue;
+    const dx = Math.abs(p.x-x), dz = Math.abs(p.z-z);
+    if (dx<.42+rad && dz<.42+rad) throw Error('Dining table at '+[x,z]+' blocks '+JSON.stringify(p));
+    for (let k=0;k<4;k++) {
+      const a = k*Math.PI/2+x;
+      const d = Math.hypot(x+.92*Math.cos(a)-p.x,z+.92*Math.sin(a)-p.z);
+      if (d<rad+.19) throw Error('Stool at '+[x,z,k]+' blocks '+JSON.stringify(p));
+    }
+  }
+  for (const {x,z,y} of DINERS) if (!y && Math.hypot(x-p.x,z-p.z)<rad+.28)
+    throw Error('Seated diner at '+[x,z]+' too close to '+JSON.stringify(p));
+}
 test('taking each turn as soon as the name changes misses no stair or floor', () => {
   const p = { ...walk[0]! };
   let stair = false;
@@ -48,6 +68,7 @@ test('taking each turn as soon as the name changes misses no stair or floor', ()
     // Movement input is horizontal. Every quarter metre the walking floor supplies the rise.
     const to = walk[next]!, d = Math.hypot(to.x-p.x,to.z-p.z);
     p.x += .25*(to.x-p.x)/d; p.z += .25*(to.z-p.z)/d;
+    diningGap(p);
     const q = nav.nearest(p,.8);
     if (!q || distance(p,q)>.64 || Math.abs(p.y-q.y)>.36)
       throw Error('Towards '+quietWay[next]?.name+' at '+JSON.stringify(p)+' misses floor '+JSON.stringify(q));
@@ -66,6 +87,7 @@ test('the private pair gives a two-way walking route down the hanging stair to t
     let missed=0;
     for (let t=0; t<=n; t++) {
       const p = {x:a.x+(b.x-a.x)*t/n,y:a.y+(b.y-a.y)*t/n,z:a.z+(b.z-a.z)*t/n};
+      diningGap(p);
       const q = nav.nearest(p,1);
       if (!q || distance(p,q)>.62 || Math.abs(p.y-q.y)>.32) {
         if (missed++<3) slips.push(i+' '+JSON.stringify(p)+' -> '+JSON.stringify(q));

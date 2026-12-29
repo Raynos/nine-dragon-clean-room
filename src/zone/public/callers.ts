@@ -12,8 +12,9 @@ const key = 'guide/hum-street/quiet', source = 'tale/hum-street/fan';
 const point = (name: string, x: number, z: number, y = 211.05) => ({name, at:{x,y,z}});
 export const quietWay = [
   {name:'Teaching strip',at:stops.dyer.at},
-  point('Past the dyer',18,98.6,226.05),
-  point('Stay by the wall',23,98.6,226.05),
+  point('Round the counter',18.42,102.35,226.05),
+  point('Past the dyer',18.42,99.49,226.05),
+  point('Between the diners',23.5,99.5,226.05),
   point('East opening',29,98.6,226.05),
   point('Hanging stair',34.25,98.6,226.05),
   point('Turn south',34.25,101,226.05),
@@ -60,7 +61,9 @@ export function nextTurning(p: Vec): number | 'arrived' | 'away' {
     if (d < best) { best = d; next = i; }
   }
   if (best > 8) return 'away';
-  if (distance(p,quietWay[next]!.at) <= 1.8) next++;
+  // Hold each direction around the stall and between the occupied stools.
+  // Turning early cuts the corner of the counter or the first dining table.
+  if (distance(p,quietWay[next]!.at) <= (next<=2 ? .43 : 1.8)) next++;
   return next === quietWay.length ? 'arrived' : next;
 }
 
