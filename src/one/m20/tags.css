@@ -1,10 +1,45 @@
-/* what he can do, hung in the world: mission 20's choice, and the two sides of the switch (tags.ts) */
+/* Mission 20 only. The controls leave with the choice or the lever. */
 .m20-tags { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
-.m20-tags[hidden] { display: none; }
-.m20-tags button { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 10px; min-height: 48px; min-width: 96px; max-width: 46vw; padding: 6px 16px; overflow: hidden; pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer;
-  font-family: inherit; font-size: 18px; font-weight: 600; line-height: 1.2; color: #f4efe4; background: #0e1319d9; border: 1px solid #d63a26; border-radius: 3px; box-shadow: inset 3px 0 0 #d63a26, 0 2px 18px #0008; }
-.m20-tags button::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #8f1f12, #d63a26); transform: scaleX(var(--full, 0)); transform-origin: 0 50%; }
-.m20-tags button > * { position: relative; }
-.m20-tags button b { font-size: 15px; font-weight: 600; color: #ffb4a6; }
-.m20-tags button b:empty { display: none; }
-@media (pointer: coarse) { .m20-tags button b { display: none; } .m20-tags button { min-height: 60px; } }
+.m20-tags[hidden], :is(.paused, .over, .loading, .titled) .m20-tags,
+body:has(.mmo-pane.on, .mmo-map.on, .mmo-bag.on) .m20-tags { display: none; }
+body:has(.m20-tags:not([hidden])) :is(.mmo-bar, .mmo-xp) { display: none; }
+/* The small shortcut under the compass would sit under the confirmation button on a phone. */
+body:has(.m20-tags:not([hidden])) .mmo-journal { visibility: hidden; }
+.m20-tags button {
+  color: #fff4df; font-family: inherit; font-weight: 600; line-height: 1.15; cursor: pointer;
+  box-sizing: border-box; border-radius: 4px; pointer-events: auto; touch-action: none;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.m20-tags button:focus-visible { outline: 3px solid #fff4df; outline-offset: 2px; }
+.m20-tag {
+  position: absolute; left: 0; top: 0; display: flex; justify-content: center; align-items: center;
+  gap: 10px; min-height: 48px; min-width: 100px; max-width: min(46vw, 254px); padding: 5px 14px;
+  font-size: 18px; border: 3px solid transparent;
+  background: linear-gradient(#201b1aef, #100f11fa) padding-box,
+    conic-gradient(#ffe6a6 calc(var(--full, 0) * 1turn), #c2402c 0) border-box;
+  box-shadow: 0 2px 12px #0008;
+}
+.m20-tag.held { box-shadow: inset 0 0 0 2px #f2a257, inset 0 0 24px #ba44286e, 0 2px 12px #0009; }
+.m20-tag b { font-size: 15px; font-weight: 600; color: #ffc2a9; }
+.m20-tag b:empty { display: none; }
+.m20-help {
+  position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 22px); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; box-sizing: border-box; padding: 4px 4px 4px 14px;
+  width: max-content; max-width: calc(100% - 26px); border-radius: 5px; text-align: center;
+  font-size: 16px; font-weight: 500; color: #fff4df; background: #100f11ed; box-shadow: 0 2px 12px #0007;
+}
+.m20-help button { flex: none; min-height: 44px; min-width: 90px; padding: 0 12px; border: 1px solid #bb945e; background: #382a1f; font-size: 15px; }
+@media (pointer: coarse) {
+  .m20-tag { min-height: 60px; padding: 4px 9px; }
+}
+@media (max-width: 960px), (max-height: 480px) {
+  .m20-help { max-width: min(342px, 94vw); padding-left: 10px; gap: 8px; font-size: 15px; top: calc(env(safe-area-inset-top, 0px) + 8px); }
+  .m20-help button { font-size: 14px; padding: 0 9px; }
+  .m20-tag { font-size: 16px; }
+}
+@media (orientation: portrait) and (pointer: coarse) {
+  .m20-help { top: calc(env(safe-area-inset-top, 0px) + 132px); }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .m20-help { left: 55%; max-width: min(330px, 45vw); }
+}

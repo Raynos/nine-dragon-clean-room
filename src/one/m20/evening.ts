@@ -30,7 +30,7 @@ import { COLD_LADY, MOTHER, PUBLIC, YUN } from '../m4/folk';
 import { Doorway } from '../m3/where';
 import { DOOR, high, SHOW, STAGE, way } from '../m8/show';
 import { NOON } from '../m8/where';
-import type { Chose } from './end';
+import { walkArrow, type Chose } from './end';
 import { hand, stands } from './both-hands';
 import { swordLike } from '../m18/her';
 import { headed, shot, Standing } from '../standing';
@@ -46,6 +46,12 @@ export const HOME = {
 /** before the door: the board with the pegs, the hat and the sword on it; Kang's table; the low step with the orange */
 export const PEGS = { hat: V(0.98, 1.7, DOOR.z + 0.2), sword: V(1.42, 1.72, DOOR.z + 0.12) } as const, TABLE = V(-2.5, 0, 6), STEP = V(1.35, 0.15, 5.75);
 export const DOOR_MARKS = { start: { at: V(1.9, 0.05, 6.6), facing: PI - 0.5 }, mat: { at: V(0, 0.05, 5.15), facing: PI } } as const;
+/** Which way to walk on the boards. The audience can hide the door, especially in portrait. */
+const HAT = V(PEGS.hat.x, 0, DOOR.z), MAT = V(0, 0, DOOR.mat.z);
+export function doorWalk(p: Vec, yaw: number, toHat: boolean): NonNullable<Playing['prompt']> {
+  const arrow = walkArrow(p, toHat ? HAT : MAT, yaw);
+  return { press: 'walk', text: arrow + (toHat ? ' Walk to the red door for your hat.' : ' Stand on the mat at the red door.') };
+}
 
 /** where that floor lies, in the terrace's metres turned as mission 8's: beside the heap, where nothing is in the gorge; and how far it reaches */
 export const EVE = new Doorway(NOON.to(8.5, 0, -11.8), NOON.out), FLOOR = { side: 5, back: -6, till: 9.1 } as const;
@@ -185,8 +191,14 @@ export const eveningOf = (chosen: () => Chose, asks: Asks): Beat => ({ game, fre
   /** in the third no button comes up: from the knock on it is a film */ const onMatFree = (): boolean => shared && leg >= way.length;
   if (which === 'cut' || shared) yun.looks = null; if (shared) c.only(lady, zhen);
   const playing: Playing & { readonly k: number; readonly on: string; readonly to: Vec | null } = {
-    get k() { return k; }, get on() { return on; }, get film() { return on === 'home' || on === 'opens' || onMatFree() ? true as const : undefined; }, get hands() { return on === 'home' || on === 'opens' || onMatFree() ? 'none' as const : 'walk' as const; }, get to() { return on === 'hat' ? V(PEGS.hat.x, 0, 5.1) : shared ? null : onMat() ? null : V(0, 0, DOOR.mat.z); },
-    use: () => (on === 'hat' && flat(hero.pos, V(PEGS.hat.x, 0, DOOR.z)) < 1.6 ? { at: V(PEGS.hat.x, 1.7, DOOR.z + 0.1), word: 'Take the hat', press: () => { c.hangs(false); on = 'comes'; t = 0; game.sound('cloth', hero.pos); } } : /* (asked once: again and again, and nobody would ever open) */ on === 'knocks' && !shared && asked < 0 && onMat() ? { at: V(0, 1.2, DOOR.z), word: 'Who is it?', press: asksIt } : null),
+    get k() { return k; }, get on() { return on; }, get film() { return on === 'home' || on === 'opens' || onMatFree() ? true as const : undefined; }, get hands() { return on === 'home' || on === 'opens' || onMatFree() ? 'none' as const : 'walk' as const; },
+    get to() { return on === 'hat' ? V(PEGS.hat.x, 0, 5.1) : shared || asked >= 0 || onMat() ? null : MAT; },
+    get prompt() {
+      if (on === 'hat' ? flat(hero.pos, HAT) < 1.6 : shared || asked >= 0 || onMat()) return null;
+      const back = game.camera.matrixWorld.elements;
+      return doorWalk(hero.pos, Math.atan2(back[8], back[10]), on === 'hat');
+    },
+    use: () => (on === 'hat' && flat(hero.pos, HAT) < 1.6 ? { at: V(PEGS.hat.x, 1.7, DOOR.z + 0.1), word: 'Take the hat', press: () => { c.hangs(false); on = 'comes'; t = 0; game.sound('cloth', hero.pos); } } : /* (asked once: again and again, and nobody would ever open) */ on === 'knocks' && !shared && asked < 0 && onMat() ? { at: V(0, 1.2, DOOR.z), word: 'Who is it?', press: asksIt } : null),
     skip() { if (on === 'hat') c.hangs(false); out = true; }, body: () => pose(), lens: () => lens(),
     tick(dt) {
       t += dt; talks -= dt; still += dt; if (talks <= 0) word = null; if (on === 'hat') return out ? 'done' : 'on';

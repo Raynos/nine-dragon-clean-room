@@ -79,7 +79,12 @@ export const clash: Beat = ({ game }) => {
 };
 
 /** where each of the three hangs: on her, on the switch, on his own empty hand */
-const OPTIONS = [{ id: 'cut', text: 'Cut', key: 'Digit1' }, { id: 'turn', text: 'Turn your back', key: 'Digit2' }, { id: 'hand', text: 'Hold out a hand', key: 'Digit3' }] as const;
+export const OPTIONS = [{ id: 'cut', text: 'Cut', key: 'nextMelee' }, { id: 'turn', text: 'Turn your back', key: 'rise' }, { id: 'hand', text: 'Hold out a hand', key: 'reversal' }] as const;
+/** The direction to press, even when a special shot looks back at him. */
+export function walkArrow(p: Vec, target: Vec, yaw: number): string {
+  const bearing = Math.round((Math.atan2(target.x - p.x, p.z - target.z) + yaw) * 4 / Math.PI);
+  return '↑↗→↘↓↙←↖'[(bearing % 8 + 8) % 8]!;
+}
 /** `chooses`: it is kept, once and for good */
 export const choiceOf = (chooses: (c: Chose) => void): Beat => ({ game, fresh, tries }) => {
   const { hero } = game, roof = roofOf(game), lever = game.marks.lever!.at, was = game.armed, L = ROOF.lever; let on: 'waits' | 'lays' | 'walks' | 'round' = 'waits', t = 0, stood = 0, said = false, hush: (() => void) | null = null, up = false, tags: Tags | null = null; game.light.reset(); roof.lever(0);
@@ -90,6 +95,11 @@ export const choiceOf = (chooses: (c: Chose) => void): Beat => ({ game, fresh, t
   /* (his lens was behind him as he began to walk: turned from there so far, or walking back) */ let ahead = 0; const looksRound = (): boolean => Math.abs(angDiff(ahead, game.cam.yaw)) > CHOICE.round || hero.vel.x < -0.8;
   const playing: Goes & Playing & { readonly on: string; readonly tags: Tags | null } = {
     get on() { return on; }, get tags() { return tags; }, get hands() { return on === 'lays' ? 'none' as const : 'walk' as const; }, get to() { return on === 'walks' ? lever : on === 'round' ? V(LAID.x, 0, LAID.z) : null; },
+    get prompt() {
+      if (on !== 'walks' && on !== 'round') return null;
+      const arrow = walkArrow(hero.pos, on === 'walks' ? lever : LAID, game.cam.yaw - ahead - EAST);
+      return { press: 'walk' as const, text: arrow + (on === 'walks' ? ' Walk to the lever.' : ' Go back for your sword.') };
+    },
     lens(): Lens | null {
       const a = game.camera.aspect; if (on === 'lays') return shot(V(HE.x + 0.4, 1.3, HE.z + 3.1), V(HE.x - 0.5, 0.75, HE.z), 42, a); if (on !== 'walks') return null;
       // (before him, and she behind him, small, with a sword in her left hand)

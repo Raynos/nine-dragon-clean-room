@@ -25,6 +25,8 @@ export const PULL = { /** s from the top until it touches; and back up */ down: 
 export class Pull {
   /** 0 up, 1 it touches, 2 in the catch */ k = 0; /** s since it has touched; below 0: it does not */ s = -1; caught = false; /** how often the weight has taken it back up after it had touched */ lost = 0; /** the engines are cut off */ cut = false;
   get over(): boolean { return this.s >= PULL.over; }
+  /** Includes the time on the stop before it clicks into the catch. */
+  get progress(): number { return this.caught ? 1 : (this.k * PULL.down + Math.max(0, this.s)) / (PULL.down + PULL.catches); }
   tick(dt: number, held: boolean): void {
     if (this.caught) { this.s += dt; this.k = Math.min(2, this.k + dt / 0.12); return; }
     if (!held) { if (this.s >= 0) this.lost++; this.s = -1; this.k = Math.max(0, this.k - dt / PULL.back); if (this.k < PULL.leaves) this.cut = false; return; }
@@ -50,7 +52,7 @@ export function hersOn(game: Game, k: number, chosen: Chose): void { if (chosen 
 export const leverOf = (chosen: () => Chose): Beat => ({ game }) => {
   const which = chosen(), shared = which === 'hand', roof = roofOf(game), top = topOf(game.id), pull = new Pull(), was = game.armed, line = pen(game), heard = new Set<string>(); let t = 0, out = false, low = 0; game.light.reset(); game.armed = false; game.put({ at: { ...AT, y: 0.02 }, facing: EAST }); roof.lever(0); line.away(); top.dawn = 0; atTheIron(game, which);
   const grip = (e: number) => (): Vec => { const g = roof.grip(Math.min(1.99, pull.k)); return V(g.x - 0.05, g.y + 0.12, g.z + e); };
-  const sides: Tag[] = shared ? [{ id: 'his', text: 'Hold', act: 'interact', says: 'E', at: grip(-0.75) }] : [{ id: 'left', text: 'Hold', act: 'interact', says: 'E', at: grip(-0.75) }, { id: 'right', text: 'Hold', act: 'attack', says: 'Mouse', at: grip(0.75) }], tags = new Tags(game, sides, 1e9);
+  const sides: Tag[] = shared ? [{ id: 'his', text: 'Pull', act: 'interact', at: grip(-0.75) }] : [{ id: 'left', text: 'Left hand', act: 'interact', at: grip(-0.75) }, { id: 'right', text: 'Right hand', act: 'attack', at: grip(0.75) }], tags = new Tags(game, sides);
   const first = (n: string, does: () => void): void => { if (!heard.has(n)) { heard.add(n); does(); } }, iron = V(L.x, L.y, L.z), CATCH = 0.42;
   const playing: Playing & { readonly pull: Pull; readonly tags: Tags } = {
     pull, tags, hands: 'none', skip() { if (pull.caught) out = true; },
@@ -60,9 +62,9 @@ export const leverOf = (chosen: () => Chose): Beat => ({ game }) => {
       // (over the edge of the roof and down: nothing there glows. And then one street)
       return shot(V(-2, 2.6, -9.9), V(-2.4 + 0.2 * s, -150, -58), 48, a);
     },
-    body: () => his(game, pull.k, shared), draw() { tags.draw(); },
+    body: () => his(game, pull.k, shared), draw() { tags.draw(pull.progress); },
     tick(dt) {
-      t += dt; const ks = sides.map((x) => tags.holds(x.id)), held = ks.every(Boolean), before = pull.s; pull.tick(dt, held); const { k, s } = pull; roof.lever(k <= 1 ? k : 1 + (k - 1) * CATCH); hersOn(game, k, which);
+      t += dt; const before = pull.s; pull.tick(dt, !pull.caught && tags.pulling()); const { k, s } = pull; roof.lever(k <= 1 ? k : 1 + (k - 1) * CATCH); hersOn(game, k, which);
       if (pull.cut) { if (!heard.has('cut')) { heard.add('cut'); game.sound('lights-out', V(0, 14, -60)); } } else heard.delete('cut');
       if (before < 0 && s >= 0) game.sound('grapple_hit', iron); if (before >= 0 && s < 0) { game.sound('hit_metal', iron); game.sound('hum-back'); }
       if (s >= 0) line.draws(clamp((s / PULL.catches) * 0.16, 0, 0.16)); else if (pull.lost) line.draws(Math.max(0, 0.01));

@@ -102,7 +102,9 @@ function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID], row = (): Row => rowOf(beat());
   const offer = { id: 'both hands', get at() { return waits(row()); }, reach: 2.4, get word() { return beat() ? 'Go on: Both Hands' : 'Watch the screen'; }, press: () => { void o.covered?.(() => { plays(t, it); }); } };
   return {
-    says: () => (/* (from the paper on nothing is asked of him in words: the last ones would stand there to the end) */ it.beats ? (nth(row().id) >= nth('paper') ? '' : null) : row().place === 'door' ? 'Go to where the theatre stood' : row().place === 'ridge' ? 'Go back up to the kite ridge' : 'Go to the last street of Engine Row'), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : leads(waits(row()), o.game.hero.pos)),
+    // From the paper on, the beat gives each instruction and takes it down again.
+    says: () => (it.beats ? (nth(row().id) >= nth('paper') ? '' : null) : row().place === 'door' ? 'Walk to the red door where the theatre stood' : row().place === 'ridge' ? 'Go back up to the kite ridge' : 'Go to the last street of Engine Row'),
+    offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : leads(waits(row()), o.game.hero.pos)),
     tick() {
       const { hero } = o.game, { places } = it; if (far(hero.pos, waits(row())) < MAKES) void makes(it); if (it.again && o.calm && !hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); }
       const to = it.beats && !it.back ? places.fallen(hero.pos, hero.grounded) : null; if (to) { it.back = true; void (o.covered?.(() => { o.game.put({ at: to, facing: hero.facing }); }) ?? Promise.resolve()).finally(() => { it.back = false; }); }
