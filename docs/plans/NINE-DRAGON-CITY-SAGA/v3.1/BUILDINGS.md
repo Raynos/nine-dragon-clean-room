@@ -1,6 +1,6 @@
 # Every building, from the drain to the top flat
 
-[Graphics plan](../2026-12-29-codex-v3.1-graphics-PLAN.md) · [The opening minute](OPENING.md) · [Building bands](building-bands.csv) · [Painted doors](building-doors.csv) · [Reproduce the survey](../v3/evidence/survey-rooms.md#the-packed-buildings-and-their-painted-openings)
+[Graphics plan](../2026-12-29-codex-v3.1-graphics-PLAN.md) · [The Sinker’s House and the 229-cut build](evidence/buildings.md) · [The opening minute](OPENING.md) · [Building bands](building-bands.csv) · [Painted doors](building-doors.csv) · [Reproduce the survey](../v3/evidence/survey-rooms.md#the-packed-buildings-and-their-painted-openings)
 
 **Pick a window from the cable car. Find it again from the stair below, then from the opposite roof after dark.** The bent hood should still throw its shadow to the left. A tray arrives in the serving window upstairs. Someone draws the curtain over the bed next door. Coming home in rain, you can follow the water from the faulty hood down two floors to the enamel bowl the grocer put out. If there is a path through that shop, a stranger can see the way in, enter, get served and leave by it. Give the return wall behind the grocer the same care as Dragon Gate's first five minutes.
 
