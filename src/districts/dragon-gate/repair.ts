@@ -88,11 +88,12 @@ export function orange(s: Shape, at: V3, paper = false): void {
   ball(s, at, .092, paper ? THREAD : SILK, paper ? 5 : 7);
   s.tube([[x, y + .08, z], [x + .046, y + .12, z + .03]], .019, JADE, 4);
 }
-export function fruit(rows: number): Shape {
+export function fruit(rows: number, inTray = false): Shape {
   const s = new Shape();
+  if (inTray) turned(s, [0, -.06, 0], [[0, 0], [.23, 0], [.27, .1], [.245, .11], [.19, .034], [0, .034]], CANE, 10);
   for (let k = 0; k < rows; k++) {
     for (let i = k; i < rows; i++) for (let j = k; j < rows; j++)
-      orange(s, [i * .18 - k * .09 - .18, .068 + .14 * k, j * .18 - k * .09 - .18]);
+      orange(s, [(2 * i - k - rows + 1) * .09, .068 + .14 * k, (2 * j - k - rows + 1) * .09], rows === 1);
   }
   return s;
 }
@@ -147,10 +148,54 @@ export function tabs(): Shape {
   const s = new Shape();
   for (let i = 0; i < 7; i++) {
     const y = i * .91;
-    cloth(s, (u, v) => [.06 + .08 * Math.sin(v * 4.3), y + v * .42, (u - .5) * .26 + v * .14], 2, 4, SILK);
+    cloth(s, (u, v) => [-.065 + .21 * Math.sin(v * 2.35), y + v * .42, (u - .5) * .26 + v * .14], 2, 4, SILK);
     for (const z of [-.024, .021]) for (let k = 0; k < 4; k++)
-      s.tube([[.15, y + k * .09, z + k * .031], [.15, y + k * .09 + .05, z + k * .031]], .009, THREAD, 4);
+      s.tube([[.21 * Math.sin(k * .5) - .05, y + k * .09, z + k * .031],
+        [.21 * Math.sin(k * .5 + .28) - .05, y + k * .09 + .05, z + k * .031]], .009, THREAD, 4);
   }
+  return s;
+}
+
+export function sleeve(): Shape {
+  const s = new Shape();
+  const fold = (u: number, v: number): V3 => [.038 * Math.sin(u * 7.5 + v * 2), v * .61, (u - .5) * (.47 - v * .19)];
+  cloth(s, fold, 7, 4, SILK);
+  for (const k of [.37, .51]) for (let i = 0; i < 9; i++) {
+    const a = fold(k, i / 9), b = fold(k, (i + .54) / 9);
+    s.tube([[a[0] + .01, a[1], a[2]], [b[0] + .01, b[1], b[2]]], .009, THREAD, 4);
+  }
+  return s;
+}
+
+/** A wheel of nine red strokes and a pencilled extra one on the unfolded programme. */
+export function programme(): Shape {
+  const s = new Shape();
+  for (const k of [-1, 0, 1]) s.at([k * .21, 0, 0], 0, () => {
+    s.box([-.104, 0, -.2], [.104, .01, .2], PAPER);
+    for (let i = 0; i < 3; i++) s.box([-.078 + .055 * i, .01, -.15], [-.051 + .055 * i, .015, .12 - i * .043], SILK);
+    if (k === 1) s.tube([[.064, .016, -.09], [.068, .016, .12]], .008, INK, 4);
+  });
+  return s;
+}
+
+export function suspension(): Shape {
+  const s = new Shape();
+  for (const x of [-1, 1]) s.tube([[x * .25, 1.9, 0], [x * .47, .54, 0]], .01, GOLD, 5);
+  return s;
+}
+
+export function stool(): Shape {
+  const s = new Shape();
+  turned(s, [0, 0, 0], [[.19, 0], [.145, .035], [.085, .16], [.1, .34], [.22, .37], [.225, .43], [0, .43]], SILK, 10);
+  turned(s, [0, .155, 0], [[.093, 0], [.093, .024]], GOLD, 10);
+  return s;
+}
+
+export function kettle(): Shape {
+  const s = new Shape();
+  turned(s, [0, 0, 0], [[.1, 0], [.13, .04], [.13, .12], [.087, .167], [.052, .18], [.024, .205], [0, .208]], TEAL, 10);
+  s.tube([[.09, .066, 0], [.18, .1, 0], [.24, .18, 0]], .021, TEAL, 6, true);
+  s.tube([[-.112, .11, 0], [-.123, .232, 0], [-.054, .28, 0], [.054, .28, 0], [.119, .23, 0], [.102, .11, 0]], .011, GOLD, 5);
   return s;
 }
 

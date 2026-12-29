@@ -8,8 +8,9 @@ export const stops = {
   bundle: at(-9.7, 144.8), pole: at(-5.6, 129.25), turn: at(1, 131.62), hall: at(1, 135.75, 250.11),
   eaves: at(-4, 131.75), bench: at(-4.68, 137.2, 250.11),
   net: at(4.65, 119.8, 231.58), market: at(8.8, 108.65, 226.05),
-  tea: at(-11.8, 90.45), fruit: at(-6, 100.15), fryer: at(-12.8, 106.5), torn: at(-12.8, 119.6),
-  gate: at(-9, 86), terrace: at(-37, 171.6, 250.15), tailor: at(-30.5, 168.6, 250.15),
+  tea: at(-12.77, 90.33), fruit: at(-6, 100.15), fryer: at(-12.8, 106.5), torn: at(-12.8, 119.6),
+  // Under the first lamp by the gorge, then one pace out from Kwan in the tailors' lane.
+  gate: at(-9, 86), terrace: at(-39, 173, 250.15), tailor: at(-22.66, 197.4, 250.15),
   awning: at(-9.6, 94.4), roof: at(-17.2, 94.4, 259.65),
 };
 export const PARADE = 'secret/dragon-gate/parade';
@@ -18,6 +19,7 @@ export const HEAD = 'tale/dragon-gate/head';
 export const CART = 'job/dragon-gate/buns';
 export const FRUIT = 'job/dragon-gate/oranges';
 export const HANDLE = 'job/dragon-gate/handle';
+export const SILK = 'secret/dragon-gate/programme';
 
 const timing: Turn = {
   at: 'turn', word: 'Turn together', manual: true,
@@ -97,7 +99,7 @@ export const buns: Work = {
 };
 
 const handle: Work = {
-  id: HANDLE, name: 'The part he left', kind: 'job', requires: TORN, again: 720, first: 'handle',
+  id: HANDLE, name: 'The part he left', kind: 'job', requires: TORN, first: 'handle',
   turns: {
     handle: {
       at: 'torn', word: 'Pick up the torn handle',
@@ -113,7 +115,7 @@ const handle: Work = {
 };
 
 const stitching: Work = {
-  id: 'secret/dragon-gate/programme', name: 'The missing sleeve', kind: 'secret', first: 'lining',
+  id: SILK, name: 'The missing sleeve', kind: 'secret', first: 'lining',
   turns: {
     lining: {
       at: 'tailor', word: 'Hold up the sleeve',

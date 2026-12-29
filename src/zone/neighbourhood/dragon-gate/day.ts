@@ -1,6 +1,7 @@
 // The Square streams in and out. Only the city has a save and a clock. Animation and use
 // read the same pose from this visit, including the clearance the player can see on the wall.
 import type { Vec } from '../../../core/hook';
+import { opens } from '../../rematches/roster';
 import { streetLife } from '../../street-life';
 import type { Zone } from '../../open';
 import { CART, HEAD, PARADE, TORN, stops } from './orders';
@@ -107,7 +108,7 @@ export class Day {
   private distance = 0;
   constructor(private readonly o: Zone) { this.life = streetLife(o.visit); }
   get hour(): number { return this.o.visit.hour; }
-  get afterRing(): boolean { return this.o.visit.quests.done('m15'); }
+  get afterRing(): boolean { return opens(id => this.o.visit.quests.done(id)); }
   get now(): number { return this.o.visit.city.clock.now; }
   get canCarry(): boolean { return this.life.read(PARADE)?.result === 'won'; }
   get cart() { return this.life.read(CART); }
@@ -134,7 +135,7 @@ export class Day {
     const serving = cart?.step === 'serve';
     const laid = !!cart?.result && this.now - cart.updated > 24;
     const active = !!cart && !laid && Math.abs(p.y - 250) < 1.5;
-    const target = laid ? 0 : !active ? this.distance : serving
+    const target = laid ? 0 : cart?.result ? 26.5 : !active ? this.distance : serving
       ? Math.max(11, 26.5 - Math.hypot(p.x + 9.05, p.z - 86))
       : Math.max(0, 11 - Math.hypot(p.x + 6, p.z - 99.58));
     const move = Math.min(5.8 * dt, Math.abs(target - this.distance)) * Math.sign(target - this.distance);

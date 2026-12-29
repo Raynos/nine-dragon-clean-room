@@ -3,6 +3,7 @@ import type { Lane } from '../../src/zone/neighbourhood/lanes';
 import { settle, take, turn } from '../../src/zone/neighbourhood/work';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
+import { CART, FRUIT, HANDLE, PARADE, SILK, TORN } from '../../src/zone/neighbourhood/dragon-gate/orders';
 
 const key = 'tale/dragon-gate/head';
 const lanes = Object.values(import.meta.glob<Lane>('../../src/zone/neighbourhood/*/orders.ts', { eager: true, import: 'default' }));
@@ -20,6 +21,41 @@ test('the Gate offers a repaired head, recurring hand deliveries and a clue reac
   }
   expect(gate.stops.roof).toMatchObject({ x: -17.2, z: 94.4 });
   expect(gate.stops.net?.y).toBeCloseTo(231.55, 1);
+});
+
+test.each([
+  [FRUIT, null, 'oranges', true],
+  [HANDLE, TORN, 'handle', false],
+  [CART, PARADE, 'six', true],
+  [SILK, null, 'lining', false],
+] as const)('a handoff of %s can be interrupted at every stop and settled only by the right person', (id, required, load, repeats) => {
+  const shelf = new SaveShelf('after-mission-6');
+  const job = gate.work.find(w => w.id === id)!;
+  const v = shelf.visit(), begin = streetLife(v);
+  if (required) {
+    expect(turn(begin, job, 1)).toBeNull();
+    begin.start(required, { occurrence: 1, step: 'started' }); begin.finish(required, 1, { result: 'won' });
+  }
+  const first = turn(begin, job, 1)!;
+  take(begin, job, first, 0, 1);
+  v.keep();
+  for (let n = 0; n < 3; n++) {
+    const again = shelf.visit(), life = streetLife(again), t = turn(life, job, 2);
+    if (!n) expect(life.read(id)?.load).toBe(load);
+    if (!t) break;
+    expect(t.started).toBe(true);
+    expect(take(life, job, first, 0, 2)).toBeNull();
+    take(life, job, t, t.step === 'cross' ? 1 : 0, 2);
+    again.keep();
+  }
+  const again = shelf.visit(), life = streetLife(again);
+  expect(life.read(id)?.result).toBe('won');
+  if (id === CART) expect(life.read(id)?.load).toBe('five');
+  const paid: string[] = [];
+  for (let i = 0; i < 2; i++) settle(life, job, kind => paid.push(kind));
+  expect(paid).toEqual(id === SILK ? [] : ['job']);
+  expect(turn(life, job, again.city.clock.now)).toBeNull();
+  expect(turn(life, job, again.city.clock.now + 800)?.occurrence).toBe(repeats ? 2 : undefined);
 });
 
 test.each(['eaves', 'hall'])('the original parade comes first, and the %s choice and its single payment survive a restart', choice => {

@@ -3,11 +3,11 @@ import { Matrix4, Vector3 } from 'three/webgpu';
 import type { Game } from '../../../pages/one/types';
 import type { Shape } from '../../look/parts/shape';
 import { gateAt, type Day } from '../../zone/neighbourhood/dragon-gate/day';
-import { FRUIT, HANDLE, PARADE, TORN } from '../../zone/neighbourhood/dragon-gate/orders';
+import { FRUIT, HANDLE, PARADE, SILK, TORN, stops } from '../../zone/neighbourhood/dragon-gate/orders';
 import { PIECE } from './dragon-look';
 import type { Moves } from './dragon';
 import * as form from './repair';
-import { Shift, shiftAt } from './shift';
+import { LAST, Shift, shiftAt } from './shift';
 
 class Part {
   readonly m = new Matrix4();
@@ -31,11 +31,16 @@ export class SquareDay {
   readonly toys = new Part(form.copies());
   readonly counter = new Part(form.stand());
   readonly hatch = new Part(form.hatch());
-  readonly netFruit = new Part(form.fruit(2));
+  readonly netFruit = new Part(form.fruit(2, true));
   readonly oranges = new Part(form.fruit(3));
   readonly paper = new Part(form.fruit(1));
   readonly handle = new Part(form.handle());
   readonly stitch = new Part(form.tabs());
+  readonly sleeve = new Part(form.sleeve());
+  readonly bill = new Part(form.programme());
+  readonly cord = new Part(form.suspension());
+  readonly kettle = new Part(form.kettle());
+  readonly stool = new Part(form.stool());
   readonly cart = new Part(form.cart());
   readonly wheel = new Part(form.wheels());
   readonly first = new Part(form.buns(5));
@@ -49,26 +54,40 @@ export class SquareDay {
     this.jaw = new Part(dragon.movers[PIECE.jaw]!.shape);
     this.group = [this.head, this.jaw, this.crest, this.pole, this.post, this.frame];
     this.movers = [...this.group, this.shadow, this.screen, this.toys, this.counter, this.hatch,
-      this.netFruit, this.oranges, this.paper, this.handle, this.stitch, this.cart, this.wheel, this.first, this.last];
+      this.netFruit, this.oranges, this.paper, this.handle, this.stitch, this.cart, this.wheel, this.first, this.last,
+      this.sleeve, this.bill, this.cord, this.kettle, this.stool];
     // The front of the hatch is clear of the arrow. The rail half a metre away remains passable.
     this.hatch.put(6.6, 231.55, 120.72);
     this.screen.put(-1.61, 250, 132.79);
     this.counter.put(7.52, 226, 108.69);
     this.stitch.put(-10.47, 253.66, 94.4);
+    this.stool.put(LAST.x, 250.03, LAST.z);
   }
   begin(game: Game): () => void {
     const stop = this.crew.begin(game.scene);
     this.tick(game, 0);
-    return () => { stop(); this.crew.live.length = 0; };
+    return () => {
+      stop(); this.crew.live.length = 0;
+      // The renderer can keep the district to draw it for another visit.
+      for (const part of [...this.group, this.paper, this.toys, this.cart, this.wheel, this.first, this.last,
+        this.shadow, this.cord, this.handle, this.bill, this.sleeve, this.netFruit, this.oranges, this.kettle]) part.hide();
+    };
   }
   tick(game: Game, dt: number): void {
     const day = gateAt(game.scene);
     if (!day) return;
     const p = game.hero.pos, { life, time, cartAt: c } = day;
     this.crew.tick(day, p, dt);
-    this.netFruit.put(4.99, 232.55, 120.78, .1);
-    if (life.read(FRUIT)?.load && !life.read(FRUIT)?.result)
-      this.netFruit.put(p.x, p.y + .95, p.z, game.hero.facing);
+    const { seven } = this.crew, pot = seven.facing;
+    this.kettle.put(seven.pos.x + Math.sin(pot) * .33, seven.pos.y + .9, seven.pos.z + Math.cos(pot) * .33, pot);
+    const sale = life.read(FRUIT), yaw = game.hero.facing;
+    if (sale?.load && !sale.result)
+      this.netFruit.put(p.x + Math.sin(yaw) * .44, p.y + .95, p.z + Math.cos(yaw) * .44, yaw);
+    else if (sale?.result && day.now - sale.updated < 30) this.netFruit.put(7.52, 226.94, 108.57);
+    else this.netFruit.put(5.07, 232.55, 120.78, .1);
+    this.sleeve.put(-23.23, 251.03, stops.tailor.z, Math.sin(time * 2.5) * .088);
+    if (life.read(SILK)?.result) this.bill.put(-16.56, 259.63, 94.49, -.37);
+    else this.bill.hide();
     if (life.read(TORN)?.result && !life.read(HANDLE)) this.handle.put(-12.82, 250.064, 119.64, .42);
     else if (life.read(HANDLE)?.result) this.handle.put(-11.8, 250.95, 91.02, pi).multiply(this.scratch.makeRotationX(pi / 2));
     else this.handle.hide();
@@ -89,7 +108,7 @@ export class SquareDay {
     if (day.carry.outside && day.carry.rest) {
       const f = time / 2.6 % 1, side = Math.floor(time / 2.6) % 2 ? -1 : 1;
       const lift = Math.min(1, f * 1.8);
-      this.paper.put(-4 + side * .44 * (1 - lift) + .18, 250.68 + .29 * lift, 130.64 + .44 * f + .18);
+      this.paper.put(-4 + side * .44 * (1 - lift), 250.68 + .29 * lift, 130.64 + .44 * f);
       this.toys.put(7.52, 226.92, 108.69);
     } else { this.paper.hide(); this.toys.hide(); }
   }
@@ -110,8 +129,9 @@ export class SquareDay {
       if (d < 2) for (const piece of this.group) piece.m.scale(this.scale.setScalar(Math.max(.0001, (d - 1.42) / .58)));
     }
     if (q.inside && q.rest) {
-      // The original iron under the terrace post takes the crown. Pendulum about its two pins.
-      this.crest.put(-37, 252.35, 171.6, Math.sin(day.time * 1.14) * .13);
-    }
+      // The shade of the original east-facing lamp starts at 254.30, 1.50 m out from the post.
+      this.crest.put(stops.terrace.x, 252.40, stops.terrace.z, Math.sin(day.time * 1.14) * .13);
+      this.cord.m.copy(this.crest.m);
+    } else this.cord.hide();
   }
 }

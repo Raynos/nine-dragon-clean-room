@@ -4,7 +4,7 @@ import type { Game } from '../../pages/one/types';
 import { Dragon, Moves, PACE, LONG, onRing } from '../../src/districts/dragon-gate/dragon';
 import { PIECE, RIB, RIBS } from '../../src/districts/dragon-gate/dragon-look';
 import { SquareDay } from '../../src/districts/dragon-gate/day-look';
-import { shiftAt } from '../../src/districts/dragon-gate/shift';
+import { LAST, shiftAt } from '../../src/districts/dragon-gate/shift';
 import { HOUSES, KIOSKS, WELL } from '../../src/districts/dragon-gate/plan';
 import { crown } from '../../src/districts/dragon-gate/repair';
 import { trouble } from '../../src/districts/dragon-gate/trouble';
@@ -14,8 +14,8 @@ import type { Zone } from '../../src/zone/open';
 import { guestsIn } from '../../src/zone/people';
 import { SaveShelf } from './saves/shelf';
 
-function square() {
-  const scene = {}, pos = { ...stops.bench }, visit = new SaveShelf().visit();
+function square(saved?: string) {
+  const scene = {}, pos = { ...stops.bench }, visit = new SaveShelf(saved).visit();
   const game = { scene, hero: { pos, roams: true }, fight: { foes: [] }, light: { film: false }, line: null } as unknown as Game;
   const day = new Day({ visit, game, soon() {}, calm: true, mmo: { note() {} } } as unknown as Zone);
   setGate(scene, day);
@@ -40,6 +40,9 @@ test('the original dance earns the first offer on its actual last step. Every gu
   expect(look.crew.live).toContain(look.crew.left);
   original.stop(); stop();
   expect([...guestsIn(scene)]).toEqual([]);
+  expect(look.crest.m.getMaxScaleOnAxis()).toBeLessThan(.01);
+  expect(look.head.m.getMaxScaleOnAxis()).toBeLessThan(.01);
+  expect(look.cart.m.getMaxScaleOnAxis()).toBeLessThan(.01);
 });
 
 test('the profile and crown both reach the measured height. Neither jaw nor the tall point clips a door during the turn', () => {
@@ -81,12 +84,31 @@ test.each(['hall', 'eaves'])('the settled %s decision changes both rooms after r
   if (choice === 'hall') {
     expect(look.crew.live).toContain(look.crew.teacher);
     expect(look.crest.m.elements[14]).toBeCloseTo(stops.terrace.z);
+    expect(look.crest.m.elements[12]).toBeCloseTo(stops.terrace.x);
+    expect(look.cord.m.elements).toEqual(look.crest.m.elements);
     expect(look.toys.m.getMaxScaleOnAxis()).toBeLessThan(.01);
   } else {
     expect(look.crew.live).toContain(look.crew.children[0]);
     expect(look.toys.m.elements[13]).toBeCloseTo(226.92);
     expect(look.head.m.elements[14]).toBeCloseTo(stops.eaves.z);
   }
+  stop();
+});
+
+test('only a returning fighter gives up the last stool before walking to the Ring', () => {
+  const first = square('after-mission-14');
+  first.tick(.1);
+  expect(first.look.crew.live).not.toContain(first.look.crew.trainee);
+  first.stop();
+  const { look, tick, stop } = square('all-over');
+  const { regular, trainee } = look.crew;
+  tick(1);
+  expect([trainee.doing, regular.doing]).toEqual(['sit', 'stand']);
+  tick(15);
+  expect(regular.pos).toMatchObject(LAST);
+  expect([trainee.doing, regular.doing]).toEqual(['walk', 'sit']);
+  tick(5);
+  expect(trainee.pos.x).toBeCloseTo(-1.67);
   stop();
 });
 

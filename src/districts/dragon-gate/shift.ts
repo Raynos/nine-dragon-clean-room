@@ -40,6 +40,12 @@ export function shiftAt(hour: number) {
   const t = (hour / 24 * Math.round(DAY / 170) * 170) % 170;
   return { a: step(seven, t), b: step(sing, t), c: step(lai, t), leg: Math.min(t, 170 - t) };
 }
+// Seven puts the last red stool aside by the east wall of the tea house.
+export const LAST = { x: -8.62, z: 96.1 };
+const toRing: Path = [
+  [0, LAST.x, LAST.z], [12, LAST.x, LAST.z], [13.6, -7.8, 95.14],
+  [17.3, -3.56, 94.62], [19, -1.67, 94.63], [27, -1.67, 94.63],
+];
 
 const OLD: RGB = [.17, .19, .28], JADE: RGB = [.04, .29, .21], ORANGE: RGB = [.66, .19, .04], RED: RGB = [.56, .052, .024];
 const voice = ['granny', 'porter', 'shop', 'skewer', 'tiles', 'bun'] as const;
@@ -54,7 +60,7 @@ function hand(id: string, n: number, coat: RGB, child = false): Live {
 type Place = { x: number; z: number; yaw: number; y?: number };
 const place = (x: number, z: number, yaw = 0, y = 250.03): Place => ({ x, z, yaw, y });
 const AHEAD: Partial<Record<Pose, Live['holds']>> = {
-  sweeps: ['broom'], fan: ['fan'], pole: ['pole'], crate: ['crate'], pot: ['pan', 'ladle'], bag: ['bag'], bowl: ['bowl', 'sticks'],
+  sweeps: ['broom'], fan: ['fan'], pole: ['pole'], crate: ['crate'], rakes: ['rod'], bag: ['bag'], bowl: ['bowl', 'sticks'],
 };
 const EMPTY: NonNullable<Live['holds']> = [];
 
@@ -85,6 +91,8 @@ export class Shift {
   readonly keeper = hand('counter', 4, JADE);
   readonly sweep = hand('sweep', 5, JADE);
   readonly teacher = hand('teacher', 6, OLD);
+  readonly regular: Live = { ...hand('regular', 13, JADE), seat: .43 };
+  readonly trainee: Live = { ...hand('return', 14, OLD), seat: .43 };
   readonly left = hand('jaw', 7, RED);
   readonly right = hand('pole', 8, ORANGE);
   readonly children = [hand('orange', 9, RED, true), hand('peel', 10, JADE, true)];
@@ -92,6 +100,7 @@ export class Shift {
   readonly live: Live[] = [];
   private bar = 1;
   private readonly grip: Live['pose'] = d => both(d, [.11, this.bar, .3], [-.11, this.bar, .3]);
+  private readonly pot: Live['pose'] = d => both(d, [.05, 1.17, .33], [-.08, .91, .33]);
   private readonly teach: Live['pose'] = (d, t) => {
     const reach = .19 * Math.sin(t * 1.74);
     both(d, [.2 + reach, 1.1 + reach, .32], [-.2 + reach, 1.1 - reach, .32]);
@@ -106,8 +115,8 @@ export class Shift {
     const teaching = q.inside && q.rest, feeding = q.outside && q.rest;
     this.live.length = 0;
     // During the slow rehearsal the onlookers give the two performers room.
-    this.live.push(this.seven, this.sing, this.lai, this.vendor, this.keeper, this.sweep, ...this.west);
-    puts(this.seven, a, dt, leg < 10 || leg >= 73 ? 'cup' : 'pot', hero);
+    this.live.push(this.seven, this.sing, this.lai, this.vendor, this.keeper, this.sweep, this.regular, ...this.west);
+    puts(this.seven, a, dt, this.pot, hero);
     puts(this.sing, b, dt, leg < 7 ? 'up' : leg >= 73 ? 'rakes' : 'pole', hero);
     puts(this.lai, c, dt, leg < 26 ? 'over' : leg >= 46 && leg < 61 ? 'bowl' : 'crate', hero);
     puts(this.vendor, place(4.4, 119.78, Math.PI, 231.58), dt, bounced ? 'flings' : 'calls', undefined, bounced ? hero : null);
@@ -120,6 +129,18 @@ export class Shift {
     // The broom sweeps an ellipse between the shelf and the table. A heel shifts its path.
     const u = time * .35;
     puts(this.sweep, place(3.6 + Math.sin(u) * 2, 136.75 + Math.cos(u) * 1.33, u + Math.PI / 2, 250.11), dt, 'sweeps', hero);
+    // A previous opponent gives up the stool, waits for the regular to sit, then enters the Ring.
+    // Neither the gesture nor the seat starts a fight.
+    const open = day.afterRing, t = time % 54, moment = Math.min(t, 54 - t);
+    const takes = open ? Math.max(0, Math.min(1, (moment - 13.7) / 1.6)) : Math.max(0, Math.min(1, (leg - 8) / 2));
+    puts(this.regular, place(LAST.x, LAST.z + (1 - takes) * 1.2, Math.PI), dt, takes === 1 ? 'cup' : 'listen');
+    if (takes === 1) this.regular.doing = 'sit';
+    if (open) {
+      this.live.push(this.trainee);
+      puts(this.trainee, along(toRing, moment), dt, moment < 10 ? 'cup' : moment < 14 ? 'up' : 'proud');
+      if (moment < 10) this.trainee.doing = 'sit';
+      if (t > 27 && moment > 12) this.trainee.facing += Math.PI;
+    }
     if (life.read(PARADE)?.result !== 'won') return;
     if (teaching) {
       this.live.push(this.teacher);
@@ -133,6 +154,10 @@ export class Shift {
       }
     }
     if (feeding || teaching) return;
+    if (q.atDoor && !q.slow) {
+      this.live.push(this.teacher);
+      puts(this.teacher, place(3.8, 130.67, -1.31), dt, 'calls');
+    }
     const active = life.read(HEAD);
     this.live.push(this.left, this.right);
     this.bar = q.rest ? .93 : Math.min(1.27, q.lift - .53);
