@@ -18,6 +18,8 @@ export interface BigEvent {
   /** s that he has been in the district before the first one */ first: number; /** s of play until it comes again, by how it ended last; Infinity: not by itself */ again: Readonly<Record<How, number>>;
   /** made, but not in the street yet: `?events=all` shows it */ shut?: true;
   /** `mends`: he has put right what was lost, by a short job of its own */ makes(o: Zone, mends: () => void): Promise<Staged>;
+  /** Leave a local witness in the same turn as a settlement or repair. */
+  witnessed?(o: Zone, how: How): void;
 }
 export interface Staged {
   /** may it begin now, from where he stands? Nobody may come into being before his eyes */ can(): boolean;
@@ -143,6 +145,7 @@ export class Big {
     const pending = how === 'won' ? paysAs(been) === 'side' ? 'first' : 'repeat' : undefined;
     if (this.life && !this.life.finish(this.id, this.occurrence, { result: how, pending })) return;
     this.kept[e.id] = { how, at: o.visit.earner.person.played, won: (been?.won ?? 0) + (how === 'won' ? 1 : 0) };
+    e.witnessed?.(o, how);
     this.claim = pending; this.pays();
     if (how !== 'left') o.mmo.note({ type: 'task', name: e.name, what: how === 'won' ? 'done' : 'failed' });
     o.soon();
@@ -156,6 +159,7 @@ export class Big {
     }
     if (life && !life.mend(this.id, this.occurrence, 'mend')) return;
     this.kept[e.id] = { ...been, how: 'won', at: o.visit.earner.person.played };
+    e.witnessed?.(o, 'won');
     this.claim = 'repair'; this.pays();
   }
   draw(dt: number): void { this.staged.draw?.(dt); }

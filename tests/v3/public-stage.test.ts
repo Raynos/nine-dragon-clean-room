@@ -1,0 +1,111 @@
+// The public shift in the real Open runner. The test floor isolates offers, real enemies and persistence.
+import * as THREE from 'three/webgpu';
+import { expect, test, afterEach } from 'vitest';
+import type { Game } from '../../pages/one/types';
+import { Fight } from '../../src/combat/fight';
+import { GridNav } from '../../src/foes/nav';
+import { Carrier } from '../../src/kit/carry';
+import { Mmo } from '../../src/mmo/state';
+import { Big } from '../../src/zone/big';
+import { Haul } from '../../src/zone/haul';
+import { type Base, Open, type Zone } from '../../src/zone/open';
+import events from '../../src/zone/parts/events';
+import news from '../../src/zone/parts/news';
+import { street } from '../../src/zone/people';
+import { Stage, buildEvent } from '../../src/zone/public/stage';
+import { sites, incidents, eventKey, type NewCause } from '../../src/zone/public/sites';
+import { advanceAway, aftermath } from '../../src/zone/public/away';
+import { streetLife } from '../../src/zone/street-life';
+import { SaveShelf } from './saves/shelf';
+import { rig } from '../bot';
+import { Ring } from '../combat/ring';
+
+afterEach(() => { street.event = street.soon = street.runs = null; street.posts.clear(); });
+
+async function scene(id: NewCause, shelf = new SaveShelf()) {
+  const v = shelf.visit(), { level, district, after } = incidents[id];
+  v.earner.person.level = level;
+  if (after && !v.quests.done(after)) v.quests.save.over.push({ id: after, how: 'done' });
+  if (id === 'blackout' || id === 'the-knot') v.city.tick(v.city.clock.until(20));
+  const a = sites[id][0]!.at, floor = await rig([{ x: a.x, y: a.y - 0.55, z: a.z, hx: 90, hy: 0.5, hz: 90 }]);
+  const nav = new GridNav(floor.phys, { min: { x: a.x - 55, y: a.y - 1.5, z: a.z - 55 }, max: { x: a.x + 55, y: a.y + 3, z: a.z + 55 } });
+  const hero = new Carrier(floor, { ...a, z: a.z + 24 }), r = new Ring(new Fight({ level, seed: 101, place: floor, hero, nav }));
+  r.run(0.1);
+  const haul = new Haul(v, v.quests.book.get('m3')!), heard: string[] = [];
+  const game = { id: 'city', scene: new THREE.Scene(), hero, fight: r.fight, camera: new THREE.PerspectiveCamera(46, 16 / 9),
+    extras: new Set(), light: {}, armed: true, line: null, cam: { yaw: 0, kick() {} }, marks: {}, hand: { isHeld: () => false },
+    wears() {}, sound(id: string) { heard.push(id); }, put() {} } as unknown as Game;
+  const base = { place: district, inside: true, game, visit: v, fight: r.fight, input: { held: () => false }, clock: v.city.clock, mmo: new Mmo(), haul,
+    ground: { id: district, name: district }, soon: () => v.keep() } as unknown as Base;
+  let stage!: Stage, big!: Big, zone!: Zone;
+  const open = await Open.begin(base, [{ id: 'one', async begin(o) {
+    zone = o; const event = { ...buildEvent(id), first: 0.2 };
+    stage = await event.makes(o, () => big.mends()) as Stage; big = new Big(o, event, stage);
+    return { tick: dt => big.tick(dt), draw: dt => big.draw(dt), end: () => big.end() };
+  } }]);
+  function go(s: number, until?: () => boolean): boolean {
+    for (let i = 0; i < s * 60; i++) {
+      open.tick(1/60); r.tick(); for (const e of game.extras) e.tick?.(1/60); open.draw(1/60);
+      if (until?.()) return true;
+    }
+    return false;
+  }
+  const hands = () => (open as unknown as { all: { offers: { id: string; press(): void; at: typeof a }[] }[] }).all.flatMap(x => x.offers);
+  function use(key = 'work') {
+    const action = hands().find(h => h.id === id + '-' + key);
+    expect(action?.id, hands().map(h => h.id).join(' ')).toBe(id + '-' + key);
+    hero.teleport(action!.at, 0); action!.press();
+  }
+  return { v, shelf, zone, open, stage, big, go, hero, game, fight: r.fight, hands, use, heard };
+}
+
+for (const id of Object.keys(sites) as NewCause[]) test(id + ' becomes a physical incident. On the next street a pass leaves exactly one local report', async () => {
+  const s = await scene(id);
+  expect(s.go(3, () => s.big.on)).toBe(true);
+  expect(s.hands().find(h => h.id === id + '-work')?.at).toEqual(sites[id][0]!.at);
+  expect(s.game.scene.children.some(g => g.visible && g.children.some(c => c.visible))).toBe(true);
+  const deadline = s.stage.work.due;
+  s.open.end();
+  expect(s.game.extras.size).toBe(0);
+  const back = s.shelf.visit();
+  back.earner.person.played = deadline + 4; back.city.tick(deadline + 4);
+  advanceAway(back, null, false, 0);
+  expect(aftermath(back, id)?.result).toBe('left');
+  expect(back.file.mine.get(news).deeds).toHaveLength(1);
+  expect(back.file.mine.get(events).been[id]?.won).toBe(0);
+}, 60000);
+
+test('Riverside calls hook men onto the floor and retains the line and surviving roles on return', async () => {
+  const s = await scene('last-boat-up');
+  s.go(3, () => s.big.on); s.use();
+  expect(s.go(8, () => s.fight.foes.some(f => String(f.kind.id) === 'hookman'))).toBe(true);
+  s.v.keep();
+  const box = s.shelf.copy(), key = eventKey('last-boat-up');
+  expect(streetLife(box.visit()).read(key)).toMatchObject({ progress: 1, threats: ['hookman'] });
+  s.open.end();
+  const back = await scene('last-boat-up', box);
+  expect(back.go(3, () => back.big.on)).toBe(true);
+  expect(back.stage.work.index).toBe(1);
+  expect(back.go(8, () => back.fight.foes.some(f => String(f.kind.id) === 'hookman'))).toBe(true);
+  back.open.end();
+}, 90000);
+
+test('the blackout switch pattern, crew option, staged recovery and first award survive two returns', async () => {
+  const s = await scene('blackout'); s.go(3, () => s.big.on);
+  const before = s.v.earner.person.coins;
+  s.use(); s.use('feed-' + s.stage.work.shape); s.use();
+  expect(s.stage.work.index).toBe(2);
+  s.v.keep(); const box = s.shelf.copy(); s.open.end();
+  const back = await scene('blackout', box);
+  expect(back.go(3, () => back.big.on)).toBe(true);
+  back.use('rally'); back.use(); back.use();
+  back.go(0.25);
+  const paid = back.v.earner.person.coins;
+  expect(paid).toBeGreaterThan(before);
+  expect(back.v.file.mine.get(events).been.blackout).toMatchObject({ how: 'won', won: 1 });
+  back.open.end();
+  const last = await scene('blackout', box); last.go(0.5);
+  expect(last.v.earner.person.coins).toBe(paid);
+  expect(last.v.file.mine.get(news).deeds).toHaveLength(1);
+  last.open.end();
+}, 90000);
