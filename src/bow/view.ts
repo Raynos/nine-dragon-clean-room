@@ -6,6 +6,7 @@ import type { Shot } from '../combat/shots';
 import type { Vec } from '../core/hook';
 import type { Input } from '../core/input';
 import { clamp } from '../core/rng';
+import type { Ahead } from '../look/ahead';
 import type { Haul } from '../zone/haul';
 import { Crossbow } from './model';
 import { Puddles } from './surface';
@@ -104,8 +105,17 @@ export class ArcView implements Extra {
       }
     }
     this.kick = Math.max(0, this.kick - dt * 5);
+    // Prepare the grip while the bow is still in the sling, including the
+    // covered pictures before practice on the line. No model before fitting.
+    if (arc?.ready && !this.model) {
+      this.model = new Crossbow(true);
+      this.model.group.visible = false;
+      stage.add(this.model.group);
+      const view = (g as { view?: Partial<Ahead> }).view;
+      void view?.makes?.(this.model.group).catch((e: unknown) => console.warn('The Arc needs a first picture:', e));
+    }
     if (!arc?.drawn) { if (this.model) this.model.group.visible = false; return; }
-    if (!this.model) { this.model = new Crossbow(true); stage.add(this.model.group); }
+    if (!this.model) return;
     const { group } = this.model;
     group.visible = true;
     const s = f.sights, dip = Math.sin(Math.PI * f.reloading / WEAPONS.crossbow.reload), recoil = this.kick ** 2;

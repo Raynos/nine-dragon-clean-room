@@ -130,6 +130,8 @@ export class Hud {
       this.root.classList.remove('resting', 'full', 'reading');
       this.target.draw(dt, g.fight, g.hero.pos);
       this.over.draw(dt, g, [this.target.root, this.frame]);
+      this.over.points(g, null, null, null, null, does => this.input.device === 'touch' ? '' :
+        press(does, this.input.device, settings.keys).caps.map(c => SHORT[c] ?? c).join('+'));
       this.lays(dt); return;
     }
     if (logs) { this.map.shut(); this.quests.turn(true); } if (this.mmo.shop && !this.shop.on) { this.map.shut(); this.shop.turn(true); } if (maps) this.map.turn(); if (this.mmo.trip) { this.mmo.trip = false; if (this.mmo.city) this.map.trip(); } if (bags) { this.map.shut(); this.bag.turn(true); }

@@ -31,6 +31,9 @@ for (const [width, height] of [[1440, 900], [402, 874], [874, 402]]) {
     const { fight, fighter: f, hand } = r;
     const scene = new T.Scene(), camera = new T.PerspectiveCamera(66, width / height), cam = new SpringCamera(fight.phys);
     const view = new ArcView({ scene, camera, cam, fight, id: 'city' }, haul, { device: 'desktop' });
+    // An earned bow is ready before draw, and still completely stowed.
+    view.draw(1 / 60);
+    expect(scene.getObjectByName('Arc crossbow')?.visible).toBe(false);
     hand.tap('holster'); r.run(.4);
     const arc = f.arc!;
     const check = (sight: boolean, charged: boolean) => {
@@ -41,6 +44,8 @@ for (const [width, height] of [[1440, 900], [402, 874], [874, 402]]) {
       camera.updateProjectionMatrix(); camera.updateMatrixWorld(true);
       view.draw(1 / 60); scene.updateMatrixWorld(true);
       const model = scene.getObjectByName('Arc crossbow')!;
+      expect(model.visible).toBe(true);
+      expect(model.children.every(o => !o.frustumCulled)).toBe(true);
       const ray = new T.Raycaster(), at = new T.Vector2();
       const first = (x: number, y: number) => {
         ray.setFromCamera(at.set(x, y), camera);

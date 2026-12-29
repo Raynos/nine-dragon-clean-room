@@ -132,6 +132,9 @@ export class Crossbow {
       const grip = hands();
       grip.name = 'Hands on the Arc';
       this.group.add(grip);
+      // The camera carries these few meshes. The previous orbit's depth
+      // cannot tell us which part of a newly drawn weapon is in sight.
+      this.group.traverse(o => { o.frustumCulled = false; });
     }
     else this.group.traverse(o => { o.castShadow = true; });
   }

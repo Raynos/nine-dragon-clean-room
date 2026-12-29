@@ -19,6 +19,10 @@
 .arc-strip.wound .arc-note { color: var(--brass-lit); }
 .mmo.rehearsal :is(.mmo-side,.mmo-log,.mmo-keys,.mmo-pocket,.mmo-buffs,.mmo-xp,.mmo-toast) { display: none; }
 .mmo.rehearsal .mmo-medal { pointer-events: none; }
+/* Keep the map and task text. A distant door or a shop icon must not
+   cover a plate under the sight. Enemy warnings still belong here. */
+.arc-strip.up:not([hidden]) ~ .mmo-over .mmo-pointer.goal,
+.arc-strip.up:not([hidden]) ~ .mmo-signs .mmo-sign { visibility: hidden; }
 @media (max-height: 540px) {
   .arc-change { left: calc(var(--l) + 40px); bottom: var(--b); }
   .arc-note { top: -50px; }
