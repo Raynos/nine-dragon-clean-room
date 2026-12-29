@@ -79,3 +79,22 @@ SAYS=1 ONLY=crane-pans,ladle-steps,peg-houses,tile-post node tools/test.mjs --mi
 ```
 
 [The household checks](../../../../../tests/v3/survey-households.test.ts) cross the opaque corner positions, lamp, curtain and silhouettes through all three ranges. [The passage checks](../../../../../tests/v3/survey-passages.test.ts) include 457 mouths and the 367 interiors. At the Nest, the original guard overlaps the edge of the higher paving by just 3 cm. The [two brackets](../../../../../src/districts/black-streets/lanyard.ts) tie the lines to slabs 16188 and 16190. Both ends are pinned at the 32 m and 39 m levels. [The survey rays](../../../../../tests/v3/survey-obstacles.test.ts) meet the line from either direction and leave the drop beyond it clear. The four affected cards now report zero invisible obstructions, unsupported crossings, behind-wall starts and air starts over 1,330 sampled positions.
+
+## What the solid walls hid at Station Road
+
+The survey bot crossed three completely brown doors. From the counter the old packed stair sleeves still sealed the street. The repair in `368bb488` lets the stair generator cut its lit and shaded panels against each room, using the original packing scale. Six intersecting pieces became 24 returns. All 94 unaffected records kept their original placement, shade and finish. An immediate second bake was identical. In the next area the same check found two more panels across Fine Wire’s apothecary, at Gold Street indices 2 and 27. The targeted regeneration in `07ff9d78` changed 77 pieces into 81 there, leaving the other 75 records intact.
+
+These are the full 1440 × 900 views at a 62° lens and 17.2 h, dry, in the isolated `8d74f19d` build and the December 29 19:31 joined build. The two builds include other changes. Per-frame counts include the visible city. The pair is useful for judging the opening and what becomes visible through it.
+
+| View | Eye and aim in metres | Before | Repaired |
+| --- | --- | --- | --- |
+| The apothecary from the stair | (113.7469, 251.75, -101.2907) toward (116.8581, 251.355, -101.2988) | [109 draws, 463,784 triangles](../field/architecture-shade-out-before.jpg) | [109 draws, 464,000 triangles](../field/architecture-shade-out-repaired.jpg) |
+| The apothecary from the counter | (117.0048, 251.75, -101.3121) toward (114.1308, 251.386, -101.2637) | [121 draws, 462,632 triangles](../field/architecture-shade-in-before.jpg) | [155 draws, 669,846 triangles](../field/architecture-shade-in-repaired.jpg) |
+| The repair shop from the stair | (124.0627, 193.58, -39.5451) toward (126.4306, 193.185, -41.5632) | [104 draws, 534,048 triangles](../field/architecture-battery-out-before.jpg) | [105 draws, 534,270 triangles](../field/architecture-battery-out-repaired.jpg) |
+| The repair shop from the counter | (126.5339, 193.58, -41.6681) toward (124.373, 193.216, -39.7727) | [152 draws, 630,995 triangles](../field/architecture-battery-in-before.jpg) | [268 draws, 1,807,237 triangles](../field/architecture-battery-in-repaired.jpg) |
+| The upper grocer from the stair | (124.0627, 232.2, -39.5451) toward (126.4306, 231.805, -41.5632) | [97 draws, 461,231 triangles](../field/architecture-larder-out-before.jpg) | [99 draws, 461,459 triangles](../field/architecture-larder-out-repaired.jpg) |
+| The upper grocer from the counter | (126.5339, 232.2, -41.6681) toward (124.373, 231.836, -39.7727) | [144 draws, 619,429 triangles](../field/architecture-larder-in-before.jpg) | [295 draws, 1,861,809 triangles](../field/architecture-larder-in-repaired.jpg) |
+
+From outside, read an illuminated medicine shelf, a stack of television sets or the green grocer’s counter. The power case at the left of the larder still projects into the sightline from the stair and should be inspected from a moving shoulder. The reverse views now show a wall lamp, a neighbour or the canyon across the threshold. The sunlit strip above the apothecary rail is severely bright. The two reverse views of the Red Door stair cost over 1.8 million triangles. The outward-facing camera sees far across the gorge. Profile those two actual views separately from the three quiet outside views before giving the stairs a performance verdict.
+
+Regenerate with `node tools/survey/v3/rooms/baked-gaps.mjs .vite/films/878defec-7f242b7d.city.gz`. A run without `--write` checks both packed representations. `tests/v3/survey-baked.test.ts` checks the whole tower inventory against live openings, the measured sill at three widths and three heights from both sides, and a retained wall above the lintel.
