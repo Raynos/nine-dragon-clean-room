@@ -47,6 +47,16 @@ Use a private local production build, the matching city film and the [input runn
 node tools/v3/wards.mjs http://127.0.0.1:54104/one/ output-dir desktop return after-mission-14
 ```
 
+## At the switch, the mangle and the pumps
+
+The second production snapshot at `9906380afcbc50a684bc2793adb61dba2a8b894d` includes Oi-yan carrying her spare. The staged `m7.lift` starts used a normal level-seven character with 208 health, 25 coins and zero XP. Desktop ran at 1440 × 900. Portrait used touch emulation at 402 × 874, device pixel ratio 2.
+
+* **Desktop, lamp.** Press E on [the rail switch](wards-steady.jpg), wait, then press E to restore the original pulse. Walk four turns uphill to [the waiting woman and the duplicate](wards-under.jpg). The switch and both prompts worked. Across 21.02 m of movement all 118 position samples were grounded. Thirteen trusted key presses, zero touches, unchanged health, empty local order book.
+* **Desktop, wash.** At the wash house choose the rubbing. The 113.9 m descent reached [the three plates](wards-plates.jpg). The original pump crew noticed the run on the way down. The fight cleared after 11.85 s with no health lost. The reversed plate was still unclaimed after a wrong answer. The runner missed the next counter menu and stopped with the match prompt visible. No payment.
+* **Portrait, bell.** Trace the second tag and climb from the mangle up to the pumps. After 91.17 m [the original parcel and the hint](wards-pumps-first.jpg) were both visible. The stick settled 36.2 cm from a 36 cm target. The script hadn't reached for the parcel yet. All 339 samples were grounded. No combat, no payment. This angle also exposed a drawing error. Both rails on the old siding finished 10 mm below the 25 mm tile skin of the [pump room](../../../../../src/districts/white-wards/room.ts).
+
+[The floor correction](../../../../../src/zone/neighbourhood/white-wards/linen.ts) at `90bc5f50` beds seven sleepers in the tile, with running faces 21 mm above it. The [geometry check](../../../../../tests/v3/wards-props.test.ts) and scene tests passed 7/7. No new solid. The input walk now leaves time to reopen the counter and accepts the small thumb-stick margin before asking the player to read the tracks.
+
 ## Costs and limits
 
 Each row below covers the entire visible game in one playthrough. The tab observer reads the production renderer counters once per animation callback from real street entry onwards. Callback intervals include captures, crossing between districts and game pauses. The browser reports sampled JavaScript heap usage. It cannot measure the GPU’s physical memory or prove performance on a phone. A mesh listed in the extra group has passed the district and distance checks. It may still be behind a wall or outside the camera.
@@ -56,5 +66,8 @@ Each row below covers the entire visible game in one playthrough. The tab observ
 | First desktop, interrupted | 347 | 189 / 407 | 1,230,236 / 2,735,949 | 1.52 | 33.4 / 50.0 |
 | First portrait, interrupted | 358 | 117 / 235 | 509,087 / 1,259,220 | 0.75 | 33.3 / 50.1 |
 | First portrait, two boxes | 268 | 104 / 211 | 656,129 / 1,106,614 | 1.00 | 33.4 / 50.1 |
+| Desktop, lamp | 208 | 203 / 413 | 1,173,794 / 2,829,876 | 2.03 | 33.4 / 50.1 |
+| Desktop, first wash | 766 | 145 / 426 | 803,626 / 2,539,986 | 1.86 | 33.4 / 50.0 |
+| Portrait, first bell | 574 | 98 / 241 | 480,091 / 1,617,974 | 0.86 | 33.4 / 50.1 |
 
 The first two attempts had up to seven nearby ward groups with 8,472 triangles, including the crown in the same tower. No page exceptions. The optional versioned city film returned two 404 responses at each initial load. The matching `878defec-7f242b7d.city.gz` loaded with HTTP 200 in each case. These measurements leave costs above the city targets visible. A successful input route is separate from a performance sign-off.
