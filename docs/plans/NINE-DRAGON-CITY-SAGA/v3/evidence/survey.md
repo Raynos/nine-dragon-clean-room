@@ -35,3 +35,95 @@ The graph keeps a step down one-way where the game does. Reverse Dijkstra uses t
 * [Southern lip](../atlas.html#x18-y03-z24) at (128.5, 64, 244.5) has two levels and an estimated 100% stand-in view from both floor and air. The [gantry turn](../atlas.html#x07-y16-z05) at (−93.5, 320.5, −150) has only 6 m². Check the landing reverse and the camera sweep at full travel speed.
 
 Every one of these records opens for inspection. **Independent visual passes recorded here remain zero.**
+
+## V05 · Volume, cameras and defects
+
+Use the same sorted baseline for both tiers. The two runs execute the actual district shape functions with the corresponding phone flag. The touch run produces separate portrait and landscape reviews. Keep the generated files in scratch storage. Each tier's triangle and floor data occupy over one gigabyte.
+
+```sh
+desktop=$(mktemp -d)
+touch=$(mktemp -d)
+python3 tools/ship/room.py run --gb 6 --kind strength -- nice -n 15 node --max-old-space-size=5000 tools/survey/v3.mjs volume "$desktop" "$out" desktop
+python3 tools/ship/room.py run --gb 6 --kind strength -- nice -n 15 node --max-old-space-size=5000 tools/survey/v3.mjs volume "$touch" "$out" touch
+node tools/survey/v3.mjs check "$desktop"
+node tools/survey/v3.mjs check "$touch"
+node tools/test.mjs --minutes 4 tests/v3/survey-volume.test.ts tests/v3/survey-routes.test.ts tests/v3/survey-ledger.test.ts
+```
+
+### Read the measurements
+
+`audit.json` records the build, tier, input digests and counts. `bins.rle` covers all 125,000,000 metre bins. The `bins.json` directory records the offset, byte count, digest, owner, all uses and the connected air channels in each 20 m cell. Each run is a little-endian unsigned 16-bit length and 16-bit mask, ordered east first, then south, then up. Every cell must decode to 8,000 bins. Its centre belongs to exactly one of solid, exterior air or possible enclosure. The remaining bits can overlap.
+
+The scan reads the rock height and mesh, removes the authored cavities and applies the cuts used by the all-rooms floor bake. It adds the remaining measured bodies, painted pieces, district colliders, post-cut floors and the shape worker's geometry. A full quaternion and the eight authored vertices of a skew hull survive. A triangle uses its plane and all nine edge cross products against each candidate metre. A zero-thickness sheet exactly on an integer wall is visible to both sides. A six-neighbour flood starts on all six outside faces. A second flood separates each piece of air inside each work cell. Every pocket has a camera or a reason to move the camera. No pocket receives an automatic exemption.
+
+| Question | Where to look |
+| --- | --- |
+| Which room, iron, ride or neighbourhood touches a cell? | `scene.json` keeps doors, cuts, lights, schedules, the opening and post-story hook sets, all 15 climbs, eight operating district ride tracks and the main train and first cable car corridors. Interpret a cut, a card and an occupied volume separately. Their counts overlap. |
+| What happened to an old empty cell? | `holes.json` names old air or solid cells with surface contact, exposed air within former solid cells, pockets, water, floors surrounded by core and original surfaces the new projection did not see. Review each discrepancy. |
+| What can actually be seen? | `faces.bin` stores 9 float32 coordinates per triangle, then a uint32 source per triangle, then one byte per face for front and reverse hits. `sources.json` labels each shape, material and trade. `face` returns any face and a candidate camera on each side. A collision at a proposed lens calls for another approach. |
+| Can a player turn and leave? | `floors.bin` has a 40-byte record for every half-metre floor. The `floor` command reports the tile id, position, warning bits, a downward face witness from the occupied metre, nearest objective, route to a mark and time at walking, running and sprint speed. `layers.json` preserves examples and a sample for every detached level. |
+| Is this a real crossing? | `campaign.json` pairs each quest with the original steps, including gated choices. Paths and returns are measured separately on the directed graph. A handoff retains both poses with no path between remote interiors. A flight estimate, mission-only leg or disconnected stop stays unresolved until played. `scene.json` also stores both sides of changes in drawn floor material or local walking level. |
+| Which views need review? | `cameras.json` indexes `views.jsonl`. Each camera retains the visited cells, nearest hits, side, face, distance and visible source. Every channel, reached and detached level, threshold, climb, landing, ride and campaign transfer has its own job. The survey records a low probe as a diagnostic lens. Use the actual controls in play. |
+
+```sh
+node tools/survey/v3.mjs cell "$desktop" x16-y10-z12
+node tools/survey/v3.mjs view "$desktop" x16-y10-z12/4
+node tools/survey/v3.mjs floor "$desktop" 276180
+node tools/survey/v3.mjs face "$desktop" 712
+node tools/survey/v3.mjs mission "$desktop" 20
+node tools/survey/v3.mjs sample "$desktop" 12
+```
+
+### First paired run
+
+Both tiers used game `8a68d5ad` and survey signature `fa0e259b538ec89e`. Each classifies 125,000,000 metre centres. A skin can touch a solid or either kind of air. A static ray measures a surface. It cannot judge the picture.
+
+| Question | Desktop | Touch |
+| --- | ---: | ---: |
+| Solid centres | 50,198,755 | 50,201,947 |
+| Exterior air centres | 74,739,889 | 74,734,730 |
+| Possible enclosure centres | 61,356 | 63,323 |
+| Metres touching rendered skin | 7,209,932 | 7,222,538 |
+| Exterior channels / enclosed components | 14,193 / 2,770 | 14,148 / 2,836 |
+| Triangles / still without direct ray contact | 25,624,076 / 25,295,947 | 25,615,598 / 25,287,864 |
+| Proposed cameras / static view rays | 107,440 / 1,074,400 | 107,505 / 1,075,050 |
+| Condition sequences to inspect | 532,864 | 1,066,368 |
+| Floor samples with centre clearance warnings | 2,439 | 4,923 |
+| Independent approvals | 0 | 0 |
+
+Both runs read 1,893,620 floor samples, cast 278,475 additional downward rays and found 13,667 changes of layer or material including 52 groups with only one direction. Keep 28,250 detached local layers in the check. Different ways to reach them include climbs, rides, jumps and story changes. The 634 hooks, 15 climbs, 134 door records and 53 cuts are overlapping evidence. A cut gives no automatic credit for entering a room.
+
+### First route checks and unknowns
+
+* All **20 quests** load. The 255 stops give 235 legs. On the reference desktop, 77 walks have both a directed outward path and a separately measured return. The other 69 proposed walks require the mission geometry or another approach. There are 57 explicit changes of space and 32 moving or airborne legs. No transformed stop lies outside the 500 m city. Four destination hints in the final mission are deliberately raised above the roof. Inspect the real stair and lever using the transformed local marks.
+* At **(−168.5, 250.54, 30.5–31)** two nodes have a directed approach and no marked street return. Check nodes 276180 and 276306. Nine more lie at **(176–177.5, 418.28–419.03, −216 to −214.5)**, starting at 1706939. Try a jump, hook and a return under story conditions. The floor graph alone cannot diagnose a trap.
+* The desktop sweep finds 142 former air cells and 401 former solid cells touching visible geometry. Check `x08-y03-z00`, `x07-y00-z03` and the water at `x10-y03-z00`. The older measure found a surface in 27 cells where the new projection found none. Start at `x20-y07-z16`. An outside face remains exposed even if its centre falls in a solid.
+* The shape pass includes people in the district files, generated crowds, schedules, routes through the street and room occupants. It cannot determine actual occupancy at an hour from the union of those paths. Check the doors and the opening and closing of a shift by eye. The water sets include the measured city sheets and the district extras in `water.mjs`. Small independent basins still need a look.
+* The floor clearance test checks the centre segment of the game's vertical capsule, then the radius against expanded hull planes. The second test is conservative at corners. Check a live collision before altering a wall. The static pass uses the all-rooms cut and records the changed footprint, exterior and return. Check the closed state, dynamic story geometry, moving veil, real camera boom, wet light and recovery in the game. A nearest lamp flag uses a 5 m sphere. It cannot tell how bright the scene is.
+* The ride times include boarding wait, door slide, acceleration, cruise and braking. A missed car, a blocked stop and the two story-controlled lines need a timed replay. Walking times assume full speed. Confirm elapsed time, recovery and a spent objective on the route.
+* Rays are diagnostic samples against static triangles. They can meet transparent paper or miss a narrow object. A skyward miss is a sight line into the sky. A miss straight down calls for a deck check. A missed face stays indexed with a proposed eye on both sides. Every visual verdict still requires actual images.
+
+### Make and validate a review
+
+Use the private media kit for a turn from the `view` sample. Pick a job from the current build's `cell` output first. The last argument can select directions 0–9. Omit it for the full turn, up and down. Keep the server, session and port private to the capture.
+
+```sh
+kit=$(mktemp -d)
+node tools/survey/v3.mjs kit "$desktop" x16-y10-z12/4 "$kit" dusk 2,6,8,9
+MEDIA_SESSION="$session" node "$kit/tools/media/shoot.mjs" --url "$site/one" --out "$kit/images" --workers 1 --view d survey/
+```
+
+Here `$site` serves the production folder containing `one/`, `assets/` and `films/`. Use the root URL if the game is at the root.
+
+**Trial on the Meal Rail crossing before the new work.** The earlier camera list called the same (79.5, 212.52, −0.5) eye `/2`. Four 1440 × 900 pictures on the later `af1ba7b5` build at 18.9 in dry weather took 133 seconds with one worker. East and west face similar black booth windows with no work visible behind them. A bright faceted lamp dominates the eastern opening. Overhead the wide green underside is blank beside the moving traffic. Underfoot the change from a plain sheltered slab to repeated dark paving is abrupt. Keep both railings and the view through the truss readable while adding activity. This exercises capture across builds. The images carry no approval for either build.
+
+Open `contacts.html` in that folder. `frames.json` records the source camera, proposed clock, weather and bearings. Repeat at night and in rain. The camera staging deliberately leaves the hero out of the fixed-eye view. Play the slow approach, reverse, normal crossing, story state and cut return independently. Keep the whole strip, film and the worst picture. A rating below records just **one** condition for one device and one camera.
+
+```sh
+node tools/survey/pass.mjs "$desktop" "$camera" --by "$viewer" --built "$builders" --picture "$still" --film "$film" --build "$commit" --device desktop --condition "dry dusk" --phase "$phase" --hour 18.9 --weather dry --purpose "$purpose" --why "$reason"
+node tools/survey/v3.mjs check "$regenerated" "$desktop"
+```
+
+Use `--no "$fault"` in place of a positive reason to reject a scene. A refusal can be recorded from the first bad picture. A passing observation needs the sequence film and a distinct picture. Both media files are hashed when recorded and checked again. A second person must be credited by name. The latest observation for each device, condition and pose controls the result. Opposite bearings, all visited neighbours and the whole mission remain open when a failure affects them. A change to any source tree invalidates the build stamp even outside the sampled sight lines. This deliberately invalidates more views than necessary until every moving silhouette has an exact dependency.
+
+The older single-cell `seen.json` format and shader mark are still readable by the original survey. Neither supplies V3 credit. The measurements above are open evidence for independent review.
