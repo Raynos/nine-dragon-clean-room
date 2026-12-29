@@ -96,6 +96,20 @@ const /** m: on a phone he stands where he was to be put */ PUT = 10, /** so muc
 /** m: how far off a tile counts while the sun's shadow is drawn. What is left out there is small, and its shadow with it. (Drawn as finely as the picture, one shadow in the Night Market had three times the triangles of the picture itself, 24 December 2026) */ const inShade = (d: number): number => Math.max(25, d * 2);
 /** the next turn of the page: a picture may come between */ const turn = (): Promise<void> => new Promise((r) => { setTimeout(r, 16); });
 /** the darkest that anything in the city looks: slate blue, where a white wall under a lamp gives back about 1 (CityLight.shade) */ const SHADE = [.09, .108, .138] as const;
+interface Space { vertices: number; indices: number }
+/** The first ordered tile has already left the waiting list. Include
+ *  that piece once. Never widen otherwise 16-bit indices or reserve
+ *  more than one extra lot at the first touch of a large district. */
+export function orderedWallRoom(later: Space, now: Space & { raw: number }): Space {
+  const estimate = Math.ceil(later.indices * LONGER);
+  const old = { vertices: Math.max(now.vertices, later.vertices), indices: Math.max(now.indices, estimate) };
+  const vertices = now.vertices + later.vertices;
+  const indices = Math.min(now.indices + estimate, Math.max(now.indices, Math.ceil((now.raw + later.indices) * LONGER)));
+  if (indices < now.indices + later.indices || (old.vertices <= 65_535 && vertices > 65_535) ||
+      vertices - old.vertices > LOT || indices - old.indices > LOT * LONGER) return old;
+  return { vertices, indices };
+}
+
 /** (what still breaks is written anew then, all of it: it keeps its full forms) */
 const lotsOf = (things: readonly THREE.Object3D[]): Lot[] => { const all: Lot[] = []; for (const t of things) t.traverse((o) => { const mesh = o as THREE.Mesh & { isInstancedMesh?: boolean }, forms = mesh.isMesh && !mesh.isInstancedMesh ? mesh.geometry.userData.forms as Forms | undefined : undefined; if (forms && mesh.geometry.boundingBox && !mesh.geometry.userData.changes) all.push({ mesh, forms, light: false, low: [], high: [], at: null }); }); return all; };
 /** Is it somebody or something that has come in, and is lit as such (light.ts, FOLK)? What has its light already belongs to a district. Its floors and walls pass here too as they come in: until 25 December 2026 they
@@ -424,21 +438,19 @@ export class Dress {
       // Desktop reveals ordered tiles one by one. On a phone the complete
       // lot arrives together, so its layout can follow the new corners.
       let next: SharedMeshes | undefined;
+      const arriving = { vertices: 0, indices: 0, raw: 0 };
       if (!this.city.phone) {
-        next = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => {
-          const { vertices, indices } = count([...late]);
-          return { vertices, indices: Math.ceil(indices * LONGER) };
-        } });
+        next = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => orderedWallRoom(count([...late]), arriving) });
         g.add(next.group); own.push(next);
       }
       const thin = (): SharedMeshes => next ??= batch([...made.values()].map(part => ({ part })));
-      return { all, late, pieces, thin, made };
+      return { all, late, pieces, thin, made, arriving };
     });
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
     // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
     const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true, name = 'rest'): void => { for (const part of q) { did('streets'); const x = new THREE.Mesh(many ? whole(part) : part, by); x.userData.still = many ? 'tile' : 'own'; x.castShadow = throws; x.receiveShadow = true; g.add(x);
       if (!many) this.sent.add(part); else tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); empties(part); this.sent.add(geometry); return (start, count) => { geometry.setDrawRange(start, count); /* (an empty one is a draw all the same: the shops' goods are cut small, and most squares are too far off) */ if (many === SMALL) x.visible = count > 0; }; } }); } };
-    for (const { all, late, pieces, thin, made } of walls) for (const t of [...all]) { const { id, part } = t; did('streets'); put(pieces, id, whole(part), one); tiles.push({ name: id, geometry: part, lot: pieces, hides: (yes) => { pieces.show(id, !yes); }, puts: ({ geometry }) => { empties(part); late.delete(t);
+    for (const { all, late, pieces, thin, made, arriving } of walls) for (const t of [...all]) { const { id, part } = t; did('streets'); put(pieces, id, whole(part), one); tiles.push({ name: id, geometry: part, lot: pieces, hides: (yes) => { pieces.show(id, !yes); }, puts: ({ geometry }) => { empties(part); late.delete(t);
       if (this.city.phone) {
         made.set(id, geometry); pieces.show(id, true);
         if (!late.size) {
@@ -446,7 +458,12 @@ export class Dress {
           for (const [k, tile] of made) { put(set, k, tile, one); empties(tile); }
           made.clear();
         }
-      } else { thin().add(id, geometry, one); empties(geometry); pieces.remove(id); }
+      } else {
+        arriving.vertices = geometry.attributes.position!.count;
+        arriving.indices = geometry.index!.count;
+        arriving.raw = part.index!.count;
+        thin().add(id, geometry, one); empties(geometry); pieces.remove(id);
+      }
       if (!late.size) { pieces.dispose(); tiled.length = all.length = 0; this.sent.add(...thin().full()); } return (start, n) => { if (!made.has(id)) thin().part(id, start, n); }; } }); await breath(); }
     for (const { pieces } of walls) this.sent.add(...pieces.full()); /* (on a slow phone the last tile is in order long after: until then the page held a district's walls twice, 66 and 81 MB for the Night Market, 24 December 2026) */
     if (movers.length) {

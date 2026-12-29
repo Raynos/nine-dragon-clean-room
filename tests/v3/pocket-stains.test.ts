@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import { SharedMeshes } from '../../src/draw/shared';
 import { Shape } from '../../src/look/parts/shape';
 import { fitsRain, RAIN_METRES, rainCopy } from '../../src/look/scans/runs';
-import { Dress } from '../../src/zone/city/dress';
+import { Dress, orderedWallRoom } from '../../src/zone/city/dress';
 import type { Shapes } from '../../src/zone/city/shapes';
 
 // The material also takes its big fittings from the near drawing.
@@ -104,27 +104,54 @@ test.each(['phone', 'new corner', 'desktop'])('the two wall tiles keep their ran
   expect(tiles).toHaveLength(2);
   expect(batches()).toHaveLength(1);
   const original = batches()[0]!;
+  let retired = 0;
+  original.geometry.addEventListener('dispose', () => { retired++; });
   expect(original.material).toBe(phone ? packedSkin : skin);
   const copies = tiles.map(t => t.geometry.clone());
   expect(copies[0]!.attributes.aRun!.array).toBeInstanceOf(Float32Array);
   if (tier === 'new corner') copies[1]!.attributes.aRun!.setX(2, -1);
   const first = tiles[0]!.puts({ geometry: copies[0]! });
   first(0, 3);
+  expect(retired).toBe(0);
   expect(batches()).toHaveLength(phone ? 1 : 2);
   if (phone) expect(batches()[0]).toBe(original);
   const second = tiles[1]!.puts({ geometry: copies[1]! });
   first(0, 6); second(0, 3);
   const after = batches();
-  expect(after.length).toBeGreaterThan(0);
-  if (phone) expect(after).toHaveLength(1);
+  expect(retired).toBe(1);
+  expect(after).toHaveLength(1);
   for (const mesh of after) {
     expect(mesh).not.toBe(original);
+    mesh.geometry.addEventListener('dispose', () => { retired++; });
+    expect(mesh.unusedVertexCount).toBe(0);
+    expect(mesh.geometry.attributes.position!.count).toBe(8);
+    expect(mesh.geometry.index!.count).toBe(phone ? 12 : 22);
+    expect(mesh.geometry.index!.array).toBeInstanceOf(Uint16Array);
     expect(mesh.material).toBe(tier === 'phone' ? packedSkin : skin);
     const runs = mesh.geometry.attributes.aRun!;
     expect(runs.array).toBeInstanceOf(tier === 'phone' ? Uint16Array : Float32Array);
     if (tier === 'new corner') expect(runs.getX(6)).toBe(-1);
   }
   for (const set of own) set.dispose();
+  expect(retired).toBe(2);
   expect(batches()).toHaveLength(0);
   skin.dispose(); packedSkin.dispose();
+});
+
+test('a returning desktop tile never widens a pair of short index sets', () => {
+  const later = { vertices: 40_000, indices: 60_000 };
+  const now = { vertices: 25_535, indices: 72_000, raw: 40_000 };
+  expect(orderedWallRoom(later, now)).toEqual({ vertices: 65_535, indices: 228_000 });
+  expect(orderedWallRoom(later, { ...now, vertices: 25_536 })).toEqual({ vertices: 40_000, indices: 156_000 });
+});
+
+test('a large returning tile and a very long list leave the initial reservation bounded', () => {
+  const later = { vertices: 120_000, indices: 180_000 };
+  expect(orderedWallRoom(later, { vertices: 100_000, indices: 150_000, raw: 150_000 }))
+    .toEqual({ vertices: 120_000, indices: 468_000 });
+  expect(orderedWallRoom(later, { vertices: 20_000, indices: 450_000, raw: 120_000 }))
+    .toEqual({ vertices: 120_000, indices: 468_000 });
+  const last = { vertices: 13_000, indices: 331_000, raw: 28_000 };
+  expect(orderedWallRoom({ vertices: 1000, indices: 1600 }, last)).toEqual({ vertices: 13_000, indices: 331_000 });
+  expect(orderedWallRoom({ vertices: 0, indices: 0 }, last)).toEqual({ vertices: 13_000, indices: 331_000 });
 });
