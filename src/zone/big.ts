@@ -6,6 +6,7 @@
 // It never begins in a fight, a talk, a side story, a shower's place or before his eyes. A stage may keep its last safe handoff. Older events
 // still begin again after a page close. The result and pay are kept in the same save.
 import type { Zone } from './open';
+import type { Den } from '../foes/dens';
 import eventsPart, { type Been, type How } from './parts/events';
 import { street } from './people';
 import streetPart from './parts/street-life';
@@ -24,11 +25,29 @@ export interface Staged {
   /** once a tick while it is not on: what goes on after it, and what stands there since */ rests(dt: number, been: Been | null): void; draw?(dt: number): void;
   /** Safe checkpoints are opt-in. Use both hooks together. Restore never creates a new occurrence. */
   save?(): StreetStep;
-  resume?(saved: Readonly<StreetEntry>): void;
+  /** Return an outcome instead of replaying anything when the handoff already settled. */
+  resume?(saved: Readonly<StreetEntry>): How | void;
   /** Null suspends a resumable stage when its district unloads. */
   away?(): How | null;
   /** he leaves the district in the middle of it: how did it end? */ leaves(): How; end(): void;
 }
+/** Keep the roles of the attackers the player still owes a fight. Do not repay a beaten or yielded man. */
+export function remaining(o: Zone, gangs: ReadonlyMap<string, Den>, except?: string): string[] {
+  const { dens } = o.fight, roles: string[] = [];
+  for (const [id, den] of gangs) {
+    if (id === except || !dens.box(id) || dens.cleared(id)) continue;
+    const men = dens.of(id);
+    if (!men.length) {
+      // The room has been saved after dispatch, before the fight has placed them.
+      for (const f of den.foes) if (f.own) roles.push(f.own.id);
+    } else for (const f of men) if (f.alive && !f.yielded) roles.push(f.kind.id);
+  }
+  return roles;
+}
+/** A checkpoint has no authority to call bosses or change a wave into a different kind of fight. */
+export const returning = (s: Readonly<StreetEntry>): string[] => (s.threats ?? []).filter(role => role === 'cleaver' || role === 'runner' || role === 'docker');
+/** Avoid a new save every tick from rounding drift between two clocks at 60 Hz. */
+export const until = (o: Zone, seconds: number): number => Math.round((o.visit.earner.person.played + Math.max(0, seconds)) * 60) / 60;
 /** s until it looks again where it could not begin */
 const LOOKS = 1.5;
 /** s ahead that the street's gathering is told of it and thins out; and for so long at most, by turns, while it cannot begin */
@@ -98,7 +117,10 @@ export class Big {
     if (!resume && !staged.can()) return;
     if (!resume && this.resumable && !this.start('signal')) return;
     this.on = true; street.event = e.id; this.hushes();
-    if (resume) staged.resume!(resume); else staged.begins();
+    if (resume) {
+      const settled = staged.resume!(resume);
+      if (settled) { this.ends(settled, true); return; }
+    } else staged.begins();
     if (this.resumable) { this.checkpoint(); o.soon(); }
     o.mmo.note({ type: 'task', name: e.name, what: 'new' });
   }
@@ -112,9 +134,10 @@ export class Big {
   }
   private hushes(): void { this.early = 0; if (street.soon === this.event.id) street.soon = null; }
   private off(): void { this.on = false; if (street.event === this.event.id) street.event = null; }
-  private ends(how: How): void {
+  private ends(how: How, fromSave = false): void {
     const { o, event: e, been } = this;
-    this.checkpoint(); this.off();
+    if (!fromSave) this.checkpoint();
+    this.off();
     // Original events restart after a page close. They need an identity only at settlement.
     if (!this.resumable && !this.start('end')) return;
     const pending = how === 'won' ? paysAs(been) === 'side' ? 'first' : 'repeat' : undefined;

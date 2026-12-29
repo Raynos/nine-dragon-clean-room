@@ -11,6 +11,10 @@ export interface StreetStep {
   where?: string;
   load?: string;
   progress?: number;
+  /** Unresolved opponents by role, with duplicates, excluding the actor held in `who`. */
+  threats?: readonly string[];
+  /** Active playing seconds still available to interrupt that actor. */
+  windup?: number;
   /** Absolute playing seconds for this hero. Null clears the deadline. */
   due?: number | null;
 }
@@ -45,7 +49,9 @@ export const payment = (p: unknown): p is StreetPay => validPay.has(p);
 export const result = (r: unknown): r is StreetResult => validResult.has(r);
 export const validStep = (s: StreetStep): boolean => text(s.step)
   && [s.where, s.who, s.load].every(v => v === undefined || typeof v === 'string')
-  && (s.progress === undefined || number(s.progress)) && (s.due == null || number(s.due));
+  && (s.progress === undefined || number(s.progress)) && (s.due == null || number(s.due))
+  && (s.windup === undefined || number(s.windup))
+  && (s.threats === undefined || (Array.isArray(s.threats) && s.threats.length <= 32 && s.threats.every(text)));
 
 function entry(raw: unknown): StreetEntry | null {
   const r = bag(raw);
@@ -54,6 +60,8 @@ function entry(raw: unknown): StreetEntry | null {
   const out: StreetEntry = { occurrence: r.occurrence, step: r.step, at, updated: number(r.updated) ? r.updated : at, paid: strings(r.paid).filter(payment) };
   for (const k of ['where', 'who', 'load'] as const) if (typeof r[k] === 'string') out[k] = r[k];
   if (number(r.progress)) out.progress = r.progress;
+  if (number(r.windup)) out.windup = r.windup;
+  if (Array.isArray(r.threats)) out.threats = r.threats.slice(0, 32).filter(text);
   if (r.due === null || number(r.due)) out.due = r.due;
   if (result(r.result)) {
     out.result = r.result;

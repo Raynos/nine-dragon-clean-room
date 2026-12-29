@@ -20,5 +20,11 @@ export class SaveShelf implements Shelf {
     this.entries.set(key, value);
   }
   removeItem(key: string): void { this.entries.delete(key); }
+  /** An abrupt page close keeps everything up to this write, before disposing the test rig. */
+  copy(): SaveShelf {
+    const back = new SaveShelf();
+    for (const [k, v] of this.entries) back.entries.set(k, v);
+    return back;
+  }
   visit(slot = '1'): Visit { return new Visit(new City(this), this, slot); }
 }

@@ -17,7 +17,7 @@ import { Haul } from '../../src/zone/haul';
 import { type Base, Open, type Zone } from '../../src/zone/open';
 import eventsPart from '../../src/zone/parts/events';
 import { street } from '../../src/zone/people';
-import type { Shelf } from '../../src/zone/saves';
+import { SaveShelf } from '../v3/saves/shelf';
 import { City, Visit } from '../../src/zone/visit';
 import { rig } from '../bot';
 import { Ring } from '../combat/ring';
@@ -36,14 +36,14 @@ it('goes where he pushes it, round corners more slowly than he turns, and never 
   expect(c.stage).toBe(STAGES); expect(c.rolled).toBeGreaterThan(50); expect(stageAt(STAGES)).toBeCloseTo(WAY.to);
 });
 
-async function scene(o: { film?: boolean } = {}) {
-  const m = new Map<string, string>(), s: Shelf = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }, visit = new Visit(new City(s), s), a = place(WAY.from, 0), b = place(WAY.to, 0), mid = { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 };
+async function scene(o: { film?: boolean; shelf?: SaveShelf; crossing?: boolean } = {}) {
+  const s = o.shelf ?? new SaveShelf(), visit = new Visit(new City(s), s), a = place(WAY.from, 0), b = place(WAY.to, 0), mid = { x: (a.x + b.x) / 2, z: (a.z + b.z) / 2 };
   // (a hero who can take something in his hands, as the page's can: the cart is a load like any other)
   const floor = await rig([{ x: mid.x, y: a.y - 0.52, z: mid.z, hx: 80, hy: 0.5, hz: 80 }]), nav = new GridNav(floor.phys, { min: { x: mid.x - 50, y: a.y - 1.5, z: mid.z - 50 }, max: { x: mid.x + 50, y: a.y + 3, z: mid.z + 50 } });
   const hero = new Carrier(floor, place(40, 0, 0.05)), r = new Ring(new Fight({ level: 5, seed: 7, place: floor, hero, nav })); r.run(0.1); const haul = new Haul(visit, visit.quests.book.get('m3')!), sounds: string[] = [];
   const game = { id: 'city', scene: new THREE.Scene(), hero, fight: r.fight, camera: new THREE.PerspectiveCamera(46, 16 / 9), extras: new Set(), light: {}, armed: true, line: null, cam: { yaw: 0, kick() {} }, marks: {}, hand: { isHeld: () => false }, wears() {}, sound(id: string) { sounds.push(id); }, put() {} } as unknown as Game;
   const base = { place: 'west-market', inside: true, game, visit, fight: r.fight, input: {}, clock: visit.city.clock, mmo: new Mmo(), haul, ground: { id: 'west-market', name: 'West Market' }, soon: () => visit.keep() } as unknown as Base; let cart!: OnTheCart, big!: Big, played: Playing | null = null;
-  const zone = await Open.begin(base, [{ id: 'one', async begin(z: Zone) { const plays = z.plays.bind(z); z.plays = (p, then) => { played = p; return o.film === false ? false : plays(p, then); }; cart = await OnTheCart.of(z); big = new Big(z, { ...event, first: 1 }, cart); return { tick: (dt) => { big.tick(dt); }, draw: () => { big.draw(1 / 60); }, end: () => { big.end(); } }; } }]);
+  const zone = await Open.begin(base, [{ id: 'one', async begin(z: Zone) { if (o.crossing) z = Object.create(z, { beside: { value: true } }); const plays = z.plays.bind(z); z.plays = (p, then) => { played = p; return o.film === false ? false : plays(p, then); }; cart = await OnTheCart.of(z); big = new Big(z, { ...event, first: 1 }, cart); return { tick: (dt) => { big.tick(dt); }, draw: () => { big.draw(1 / 60); }, end: () => { big.end(); } }; } }]);
   const tick = (): void => { zone.tick(1 / 60); r.tick(); for (const e of game.extras) e.tick?.(1 / 60); zone.draw?.(1 / 60); }, go = (secs: number, until?: () => boolean): boolean => { for (let i = 0; i < secs * 60; i++) { tick(); if (until?.()) return true; } return false; };
   const save = visit.file.mine.get(eventsPart), foes = () => r.fight.foes.filter((f) => f.alive && f.den.startsWith('west-market.cart')), kills = (): void => { for (const f of foes()) f.overboard(); }, use = () => zone.playing.use?.() as { word: string; press(): void } | undefined;
   /** along the road as his feet would, at `pace` m a second */
@@ -60,8 +60,8 @@ it('he takes it, lets go of it, and a blow or a leap parts him from it', async (
   expect(s.use()?.word).toBe('Let go'); s.use()!.press(); expect(s.cart.held).toBe(false); expect(street.runs).toBeNull(); const was = s.cart.cart.s; s.go(1); expect(s.cart.cart.s).toBe(was); s.use()!.press(); expect(s.cart.held).toBe(true); s.r.fight.fighter.hp -= 5; s.go(0.1); expect(s.cart.held).toBe(false);
 }, 60000);
 /** up the street: whoever comes is beaten, whoever holds the cart is pulled off */
-async function home(film: boolean) {
-  const s = await scene({ film }); s.starts(); s.use()!.press(); let men = 0, pulled = 0;
+async function home(film: boolean, shelf?: SaveShelf) {
+  const s = await scene({ film, shelf }); s.starts(); s.use()!.press(); let men = 0, pulled = 0;
   expect(s.pushes(200, () => { const w = s.use()?.word; if (w === 'Pull him off the cart') { pulled++; s.use()!.press(); } const n = s.foes().filter((f) => f.awake).length; if (n) { men += n; for (const f of s.foes()) if (f.awake) f.overboard(); } if (!s.cart.held && s.use()?.word === 'Take the handles') s.use()!.press(); return s.cart.phase === 'film'; })).toBe(true); return { ...s, men, pulled };
 }
 it('at every second stage somebody helps, three times one hangs on to it, and at the door it is won', async () => {
@@ -74,4 +74,52 @@ it('goes the same way without the film, and when it is passed over', async () =>
 it('left to them, one thing after the other flies off until there is no home on it', async () => {
   const s = await scene(); s.starts(); s.use()!.press(); expect(s.pushes(60, () => s.use()?.word === 'Pull him off the cart')).toBe(true); const was = s.cart.cart.left, at = s.cart.cart.s; for (const f of s.foes()) if (f.awake) f.overboard();
   expect(s.go(60, () => { s.r.fight.fighter.hp = 100; for (const f of s.foes()) if (f.awake) f.overboard(); return !s.big.on; })).toBe(true); expect(was).toBeGreaterThan(9); expect(s.cart.cart.s).toBeCloseTo(at, 0); expect(s.cart.cart.left).toBeLessThan(CART_RULES.least); expect(s.save.been['on-the-cart']?.how).toBe('lost'); s.zone.end(); expect(s.foes().length).toBe(0);
+}, 90000);
+
+it('a page closed during a grab restores the right landing, remaining cargo and attacker without another opening fight', async () => {
+  const shelf = new SaveShelf(), s = await scene({ shelf });
+  s.starts(); s.use()!.press();
+  expect(s.pushes(60, () => s.use()?.word === 'Pull him off the cart')).toBe(true);
+  expect(s.go(10, () => {
+    for (const f of s.foes()) if (f.awake) f.overboard();
+    return s.cart.cart.left < THINGS;
+  })).toBe(true);
+  expect(s.visit.keep()).toBe('kept');
+  const closed = shelf.copy(), landing = s.cart.cart.stage, left = s.cart.cart.left;
+  s.zone.end();
+  const back = await scene({ shelf: closed });
+  back.hero.teleport(place(stageAt(landing) - CART.reach, WAY.q, 0.05), 0);
+  expect(back.go(0.5, () => back.big.on)).toBe(true);
+  expect(back.cart.phase).toBe('goes'); expect(back.cart.cart.stage).toBe(landing);
+  expect(back.cart.cart.s).toBeCloseTo(stageAt(landing)); expect(back.cart.cart.left).toBe(left);
+  expect(back.cart.held).toBe(false); expect(street.runs).toBeNull();
+  expect(back.go(10, () => back.use()?.word === 'Pull him off the cart')).toBe(true);
+  expect(back.foes().map(f => f.kind.id)).toEqual(['docker']);
+  back.use()!.press(); back.kills(); back.go(0.5);
+  expect(back.use()?.word).toBe('Take the handles');
+  expect(back.save.been['on-the-cart']).toBeUndefined();
+  back.zone.end();
+}, 90000);
+
+it('a missed warning spends only played time away, with no reroll on returning to the street', async () => {
+  const shelf = new SaveShelf(), s = await scene({ shelf, crossing: true });
+  expect(s.go(6, () => s.big.on)).toBe(true);
+  s.zone.end(); expect(s.save.been['on-the-cart']).toBeUndefined();
+  const away = shelf.visit(); away.earner.person.played += CART_RULES.gone.s + 1; away.keep();
+  const back = await scene({ shelf }); back.go(0.25);
+  expect(back.big.on).toBe(false); expect(back.save.been['on-the-cart']).toMatchObject({ how: 'left', won: 0 });
+  expect(back.foes()).toHaveLength(0); back.zone.end();
+}, 60000);
+
+it('the bed is home at the first frame of its film, even if the page closes before the award', async () => {
+  const shelf = new SaveShelf(), s = await home(true, shelf);
+  expect(s.visit.keep()).toBe('kept');
+  const closed = shelf.copy(); s.zone.end();
+  const back = await scene({ shelf: closed }); back.go(0.3);
+  expect(back.save.been['on-the-cart']).toMatchObject({ how: 'won', won: 1 });
+  const coins = back.visit.earner.person.coins;
+  back.zone.end();
+  const again = await scene({ shelf: closed }); again.go(0.3);
+  expect(again.visit.earner.person.coins).toBe(coins); expect(again.save.been['on-the-cart']?.won).toBe(1);
+  again.zone.end();
 }, 90000);

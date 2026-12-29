@@ -18,7 +18,8 @@ import type { Outfit } from '../../hero/garments';
 import type { RGB } from '../../look/things/make';
 import { PAGE } from '../../sound/page';
 import { headed, shot, type Standing } from '../../one/standing';
-import type { Been, BigEvent, How, Staged } from '../../zone/big';
+import { remaining, returning, until, type Been, type BigEvent, type How, type Staged } from '../../zone/big';
+import type { StreetEntry, StreetStep } from '../../zone/street-life';
 import { onPhone } from '../../zone/city/now';
 import type { Zone } from '../../zone/open';
 import { Ahead, Warm } from '../../zone/warm';
@@ -83,8 +84,50 @@ export class OneTap implements Staged {
   private get tins(): Tins | null { if (!this.sound) { const to = PAGE.audio?.into('ambience'); if (to) this.sound = tins(to.ctx, to.to); } return this.sound; }
   private men(den: string): Foe[] { return this.o.fight.dens.of(den).filter((f) => f.alive); }
 
+  private crossing = false;
+  private resumedLock = 0;
+  /** Only full cans have changed hands. Carry the unfinished lock separately from the other men. */
+  save(): StreetStep {
+    const { phase, o, locks } = this, warning = phase === 'sign', over = phase === 'film' || phase === 'after';
+    const blocked = locks && !o.fight.dens.cleared(locks.den) && !o.fight.dens.of(locks.den).some(f => f.awake || !f.alive || f.yielded);
+    return {
+      step: over ? 'peace' : warning ? 'warning' : 'fill',
+      where: this.crossing ? 'crossing' : 'tap', progress: Math.floor(this.filled), load: 'can',
+      who: blocked ? 'lock' : '', windup: blocked ? Math.max(0, TAP_RULES.lock - (locks.k || this.resumedLock)) : 0,
+      threats: remaining(o, this.gangs, blocked ? locks.den : undefined),
+      due: this.crossing ? until(o, warning ? Math.min(TAP_RULES.sign - this.t, TAP_RULES.gone.s - this.gone) : TAP_RULES.far.s - this.far)
+        : warning ? until(o, TAP_RULES.sign - this.t) : null,
+    };
+  }
+  resume(saved: Readonly<StreetEntry>): How | void {
+    if (saved.step === 'peace') return 'won';
+    const warning = saved.step === 'warning';
+    if (saved.due != null && saved.due <= this.o.visit.earner.person.played) return warning ? 'left' : 'lost';
+    this.begins();
+    if (warning) {
+      const seconds = (saved.due ?? Infinity) - this.o.visit.earner.person.played;
+      this.t = Math.max(0, TAP_RULES.sign - seconds);
+      return;
+    }
+    this.opens(true);
+    this.filled = clamp(Math.floor(saved.progress ?? 0), 0, TAP_RULES.peace);
+    this.wave = WAVES.filter(w => w.at <= this.filled).length;
+    this.rows(0); this.tells();
+    const men = returning(saved);
+    if (men.length) this.sends(men, false);
+    if (saved.who === 'lock') {
+      this.resumedLock = clamp(TAP_RULES.lock - (saved.windup ?? TAP_RULES.lock), 0, TAP_RULES.lock);
+      this.locks = { den: this.sends(['docker'], true), k: 0, tick: 0 };
+    }
+  }
+  away(): How | null {
+    if (!this.o.beside || this.phase === 'film' || this.phase === 'after') return this.leaves();
+    this.crossing = true; return null;
+  }
+
   can(): boolean { const { o } = this, d = Math.hypot(this.hero.x - TAP.x, this.hero.y - TAP.y, this.hero.z - TAP.z); return this.warm.done && !o.fight.fighting && this.phase === 'rest' && !this.guests && d > 12 && d < 110 && (d > TAP_RULES.appears || !o.fight.seesAt({ ...TAP, y: TAP.y + 1.2 })); }
   begins(): void {
+    this.crossing = false; this.resumedLock = 0;
     const { o } = this; this.warm.stop(); this.phase = 'sign'; this.t = this.near = this.gone = this.far = this.filled = this.wave = 0; this.peace = false; this.ended = null; this.locks = null; this.dress('none'); this.q.begins(); this.guests = true; this.come = 0; this.rowAt.fill(0); this.rows(0); for (const n of ['rowA', 'rowB', 'fills', 'chalk']) this.show(n, true); this.tells(); this.asks(true);
     // (who rounds this corner and who looks over the rail beside them stand at the end of the queue meanwhile)
     for (const [i, id] of ['up-down', 'looks-2'].entries()) street.posts.set(`the-well/${id}`, { ...this.spot(-55.4 + i * 1.2, 36), look: { ...TAP, y: TAP.y + 1 }, pose: 'fold' }); this.waits();
@@ -99,16 +142,17 @@ export class OneTap implements Staged {
   private asks(on: boolean): void { this.o.offers(on ? [{ id: 'one-tap', at: at(TAPS.deg, 37.5, 0.9), reach: TAP_RULES.reach, word: 'Turn on the tap', press: () => { this.opens(); } }] : []); }
   /** A blow does it too, but beside a man who fights one's blows go to that one: so there is a button, in the middle of the fight */
   private pulls(him: Foe): void { this.o.offers([{ id: 'one-tap-pull', at: { ...LOCKS, y: LOCKS.y + 0.9 }, reach: 2.7, word: 'Pull him off the tap', always: true, press: () => { him.wake(); him.reel(0.7, false); this.o.game.sound('block', { ...LOCKS, y: LOCKS.y + 1 }); this.asks(false); } }]); }
-  private opens(): void { if (this.phase !== 'sign') return; this.phase = 'runs'; this.t = 0; this.asks(false); this.q.opens(); /* (the film looks where he may never have looked) */ this.ahead.sees(this.o.game.scene, [0, STEPS[B].t[0], STEPS.all].map((t) => this.lens(t))); this.o.game.sound('lever', { ...SPOUT, y: SPOUT.y + 1 }); this.tells(); }
+  private opens(resumed = false): void { if (this.phase !== 'sign') return; this.phase = 'runs'; this.t = 0; this.asks(false); this.q.opens(); /* (the film looks where he may never have looked) */ this.ahead.sees(this.o.game.scene, [0, STEPS[B].t[0], STEPS.all].map((t) => this.lens(t))); if (!resumed) this.o.game.sound('lever', { ...SPOUT, y: SPOUT.y + 1 }); this.tells(); }
 
   tick(dt: number): How | null {
+    if (this.o.played && this.phase !== 'film') return null;
     const { o, m } = this, done = this.ended; if (done) { this.ended = null; return done; } this.t += dt; if (this.phase === 'film') { this.moves(dt); return this.ended; }
     if (this.phase === 'sign') {
       if ((this.beat -= dt) <= 0) { this.beat = 5 + Math.random() * 3; if (this.ears < 60) this.tins?.beats(this.ears); }
       this.near = m < TAP_RULES.nears.m ? this.near + dt : 0; this.gone = this.ears > TAP_RULES.gone.m ? this.gone + dt : 0; this.moves(dt); if (this.near > TAP_RULES.nears.s && o.calm) this.opens(); if (this.t > TAP_RULES.sign || this.gone > TAP_RULES.gone.s) return this.closes('left'); return null;
     }
     this.far = m > TAP_RULES.far.m ? this.far + dt : 0; if (o.fight.fighter.down || this.far > TAP_RULES.far.s) return this.closes('lost'); const was = Math.floor(this.filled); if (this.locking(dt)) return this.closes('lost');
-    if (!this.locks?.k) this.filled = Math.min(TAP_RULES.peace, this.filled + dt / TAP_RULES.water); if (Math.floor(this.filled) !== was) { this.tells(); this.o.game.sound('cup', { ...SPOUT, y: SPOUT.y + 0.5 }); }
+    if (!this.locks?.k && !this.resumedLock) this.filled = Math.min(TAP_RULES.peace, this.filled + dt / TAP_RULES.water); if (Math.floor(this.filled) !== was) { this.tells(); this.o.game.sound('cup', { ...SPOUT, y: SPOUT.y + 0.5 }); }
     const w = WAVES[this.wave]; if (w && this.filled >= w.at) { this.wave++; this.comes(w); } this.moves(dt); if (this.filled >= TAP_RULES.peace && !this.locks?.k) this.makesPeace(); return null;
   }
   /** a way he doesn't see, or the one farthest from him */
@@ -123,8 +167,8 @@ export class OneTap implements Staged {
   }
   /** the man with the padlock; true: it is shut */
   private locking(dt: number): boolean {
-    const l = this.locks; if (!l) return false; const him = this.o.fight.dens.of(l.den)[0]; if (this.o.fight.dens.cleared(l.den) || him?.awake || (him && !him.alive)) { this.locks = null; this.show('chain', false); if (l.k) { this.asks(false); this.tells(); } return false; }
-    if (!him || flat(him.pos, LOCKS) > 1.1) return false; const first = !l.k; l.k += dt; if (first) { this.tells(); this.pulls(him); } if ((l.tick -= dt) <= 0) { l.tick = 0.85; this.o.game.sound('hit_metal', { ...SPOUT, y: SPOUT.y + 1.1 }); } this.show('chain', l.k > 2.5); return l.k > TAP_RULES.lock;
+    const l = this.locks; if (!l) return false; const him = this.o.fight.dens.of(l.den)[0]; if (this.o.fight.dens.cleared(l.den) || him?.awake || (him && !him.alive)) { this.locks = null; this.resumedLock = 0; this.show('chain', false); if (l.k) { this.asks(false); this.tells(); } return false; }
+    if (!him || flat(him.pos, LOCKS) > 1.1) return false; const first = !l.k; l.k += dt + this.resumedLock; this.resumedLock = 0; if (first) { this.tells(); this.pulls(him); } if ((l.tick -= dt) <= 0) { l.tick = 0.85; this.o.game.sound('hit_metal', { ...SPOUT, y: SPOUT.y + 1.1 }); } this.show('chain', l.k > 2.5); return l.k > TAP_RULES.lock;
   }
 
   /** The sixtieth can. It has his hands for nine seconds, ends by itself, and may be passed over */

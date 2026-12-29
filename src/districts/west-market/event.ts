@@ -17,7 +17,8 @@ import type { Outfit } from '../../hero/garments';
 import type { Person } from '../../kit/carry';
 import type { RGB } from '../../look/things/make';
 import { headed, shot } from '../../one/standing';
-import type { Been, BigEvent, How, Staged } from '../../zone/big';
+import { remaining, returning, until, type Been, type BigEvent, type How, type Staged } from '../../zone/big';
+import type { StreetEntry, StreetStep } from '../../zone/street-life';
 import { onPhone } from '../../zone/city/now';
 import type { Zone } from '../../zone/open';
 import { brings, street } from '../../zone/people';
@@ -25,7 +26,7 @@ import { Cast } from '../../zone/stories/cast';
 import { Props } from '../../zone/stories/props';
 import type { Role } from '../../zone/stories/story';
 import { Warm } from '../../zone/warm';
-import { CART, Cart, Neighbour, north, place, STAGES, THINGS, WAY } from './cart';
+import { CART, Cart, Neighbour, north, place, STAGES, stageAt, THINGS, WAY } from './cart';
 import { AXLE, bay, bed, boards, cage, doorLamp, frame, HOME, number, wheels } from './cart-things';
 import { east, outOf, SHELF, spot } from './where';
 
@@ -63,10 +64,62 @@ export class OnTheCart implements Staged {
   private get fights(): boolean { const { pos } = this.cart; return this.o.fight.foes.some((f) => f.alive && f.awake && !f.yielded && flat(f.pos, pos) < 9 && Math.abs(f.pos.y - pos.y) < 3); }
   private get m(): number { return Math.hypot(this.hero.x - this.cart.pos.x, this.hero.y - this.cart.pos.y, this.hero.z - this.cart.pos.z); }
 
+  private crossing = false;
+  /** A push resumes at the last complete landing. Hands and physics handles never survive a reload. */
+  save(): StreetStep {
+    const { cart, phase, o, grab } = this, warning = phase === 'sign', home = phase === 'film' || this.ended === 'won';
+    const held = grab && !o.fight.dens.cleared(grab.den) && !o.fight.dens.of(grab.den).some(f => f.awake || !f.alive || f.yielded);
+    return {
+      step: home ? 'home' : warning ? 'warning' : 'push',
+      where: this.crossing ? 'crossing' : 'landing/' + cart.stage, progress: cart.stage, load: String(cart.left),
+      who: held ? grab.on ? 'grabbing' : 'approaching' : '', windup: held ? Math.max(0, grab.next) : 0,
+      threats: remaining(o, this.gangs, held ? grab.den : undefined),
+      due: this.crossing ? until(o, warning ? Math.min(CART_RULES.sign - this.t, CART_RULES.gone.s - this.gone) : CART_RULES.far.s - this.far)
+        : warning ? until(o, CART_RULES.sign - this.t) : null,
+    };
+  }
+  resume(saved: Readonly<StreetEntry>): How | void {
+    if (saved.step === 'home') return 'won';
+    const warning = saved.step === 'warning', { o, cart } = this;
+    if (saved.due != null && saved.due <= o.visit.earner.person.played) return warning ? 'left' : 'lost';
+    const count = Number(saved.load);
+    if (!warning && Number.isInteger(count) && count < CART_RULES.least) return 'lost';
+    this.open(false);
+    const men = returning(saved);
+    if (warning) {
+      const seconds = (saved.due ?? Infinity) - o.visit.earner.person.played;
+      this.t = Math.max(0, CART_RULES.sign - seconds);
+      if (men.length) this.sends(men, null, WAY.from + 2.4, true);
+      return;
+    }
+    this.phase = 'goes';
+    const n = cart.stage = clamp(Math.floor(saved.progress ?? 0), 0, STAGES);
+    cart.stands(stageAt(n), WAY.q); cart.rolled = cart.s - WAY.from;
+    if (Number.isInteger(count)) for (let i = count; i < THINGS; ++i) cart.on[i] = false;
+    this.carries(true);
+    this.wave = GANGS.filter(g => g.stage <= n).length;
+    for (const h of this.helps.slice(0, Math.floor(n / 2))) h.comes(cart);
+    this.cast.put(M, { ...place(cart.s - 3.4, cart.q - 0.7), facing: cart.yaw });
+    this.cast.put(K, { ...place(cart.s - 3.1, cart.q + 0.4), facing: cart.yaw });
+    if (men.length) this.sends(men, null, cart.s + 8, false);
+    if (saved.who === 'grabbing' || saved.who === 'approaching') {
+      this.sends([], 'docker', cart.s + (saved.who === 'grabbing' ? 1.2 : 9), false);
+      if (this.grab) this.grab.next = clamp(saved.windup ?? CART_RULES.grabs.first, 0, CART_RULES.grabs.first);
+    }
+    this.tells(); this.asks();
+  }
+  /** Crossing a stream boundary is not yet walking away. The same played-time grace applies on the next side. */
+  away(): How | null {
+    if (!this.o.beside || this.phase === 'film') return this.leaves();
+    this.crossing = true; return null;
+  }
+
   can(): boolean { const { o } = this, at = place(WAY.from, 0, 1.2), d = Math.hypot(this.hero.x - at.x, this.hero.y - at.y, this.hero.z - at.z); return this.warm.done && !o.fight.fighting && this.phase === 'rest' && d < 120 && (d > 60 || (d > CART_RULES.appears && !o.fight.seesAt(at))); }
-  begins(): void {
+  begins(): void { this.open(true); }
+  private open(first: boolean): void {
+    this.crossing = false;
     const { cart } = this; this.warm.stop(); this.phase = 'sign'; this.t = this.gone = this.far = this.wave = this.step = 0; this.ended = null; this.grab = null; this.held = false; this.flies.clear(); this.dress('none'); cart.begins(); for (const h of this.helps) h.out = false; this.guests = true;
-    this.carries(true); this.show('bed', true); this.show('dark', true); this.sends(['cleaver', 'cleaver'], null, WAY.from + 2.4, true); this.keeps();
+    this.carries(true); this.show('bed', true); this.show('dark', true); if (first) this.sends(['cleaver', 'cleaver'], null, WAY.from + 2.4, true); this.keeps();
     this.cast.put(M, { ...place(13.6, -3), facing: north(13) + Math.PI - 0.4 }); this.cast.put(K, { ...place(13.1, -2.2), facing: north(13) + Math.PI - 0.2 }); for (const w of [M, K]) { const s = this.cast.get(w); s.looks = () => (this.m < 9 && this.phase !== 'film' ? this.hero : cart.pos); s.feels = () => (this.phase === 'film' ? FEELS['open smile'] : null); } this.tells(); this.asks();
   }
   /** the frame, the wheels, the birdcage and all that is still on it */
@@ -93,6 +146,7 @@ export class OnTheCart implements Staged {
   private drops(): void { if (!this.held) return; this.held = false; this.load = null; this.o.game.hero.empty(); this.cart.rests(); street.runs = null; this.o.game.sound('block', { ...this.cart.pos, y: this.cart.pos.y + 0.4 }); if (this.phase === 'goes') { this.tells(); this.asks(); } }
 
   tick(dt: number): How | null {
+    if (this.o.played && this.phase !== 'film') return null;
     const { o, cart, phase } = this, done = this.ended; if (done) { this.ended = null; return done; } this.t += dt; if (phase === 'film') { this.scene(); this.moves(dt); return null; }
     if (this.patrol) this.keeps();
     if (phase === 'sign') { this.gone = this.m > CART_RULES.gone.m ? this.gone + dt : 0; this.moves(dt); return this.t > CART_RULES.sign || this.gone > CART_RULES.gone.s ? this.closes('left') : null; }
@@ -114,7 +168,7 @@ export class OnTheCart implements Staged {
       const id = `west-market.cart.${this.sent++}`, at = place(s, q), den: Den = { id, name: 'The cart', level: clamp(o.haul.level, 1, 3), once: true, ...more, box: { min: { x: at.x - 26, y: at.y - 2, z: at.z - 26 }, max: { x: at.x + 26, y: at.y + 3, z: at.z + 26 } }, foes: names.map((own, i) => ({ kind: 'cleaver_boy' as const, own: OWN[own]!, at: place(s + (i % 2) * 0.8, q + (i - (names.length - 1) / 2) * 1.5), facing: north(s) + Math.PI })) };
       this.dens.push(id); this.gangs.set(id, den); o.fight.dens.add(den); return id;
     };
-    add(men, first ? 0.6 : -0.3, first ? {} : { coming: true }); if (holds && !this.grab) this.grab = { den: add([holds], WAY.q, { passive: true }), next: CART_RULES.grabs.first, on: false };
+    if (men.length) add(men, first ? 0.6 : -0.3, first ? {} : { coming: true }); if (holds && !this.grab) this.grab = { den: add([holds], WAY.q, { passive: true }), next: CART_RULES.grabs.first, on: false };
   }
   /** he has hold of it: it stands, nothing can be done with it, and every few seconds something flies off */
   private grabs(dt: number): void {
