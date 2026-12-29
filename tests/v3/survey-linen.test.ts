@@ -7,6 +7,7 @@ import { shapes as road } from '../../src/districts/four-towers/shapes';
 import { approaches } from '../../src/districts/linen-walk/landings';
 import { people } from '../../src/districts/linen-walk/people';
 import { shapes } from '../../src/districts/linen-walk/shapes';
+import { zone } from '../../src/districts/linen-walk/zone';
 import { houses } from '../../src/districts/linen-walk/rooms';
 import { rooms, spots, STREET, wings, work } from '../../src/districts/linen-walk/site';
 import { faults } from '../../src/zone/rooms/open/room';
@@ -72,7 +73,7 @@ describe('Four Towers staff galleries', () => {
         }
         if (q.purpose !== 'home' && q.purpose !== 'trade') check(q.id + ' centre', q.at);
       }
-      for (const q of houses()) if (q.inside) check(q.site.id + ' use', q.inside.at, .91);
+      for (const q of zone.inside!) check(q.id + ' use', q.at, q.card ? .85 : .9);
       for (const q of people.rounds) for (const p of q.along) check(q.id, p);
       expect(missed).toEqual([]);
     } finally {

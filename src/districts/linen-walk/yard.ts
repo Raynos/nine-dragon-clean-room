@@ -28,7 +28,10 @@ export function footings(f: Frame): void {
       const v = start + (end - start) * (j + 1) / count;
       for (const side of [-.11, .11]) {
         const a = j % 2 ? u : v, b = j % 2 ? v : u;
+        const dx = b - a, dy = top - low - .24, halfTurn = Math.atan2(dy, dx) / 2;
         s.tube([[a, low + .12, z + side], [b, top - .12, z + side]], .087, bronze, 4);
+        f.street.bodies.push({ x: (a + b) / 2, y: (low + top) / 2, z: z + side, hx: Math.hypot(dx, dy) / 2,
+          hy: .064, hz: .064, rot: { x: 0, y: 0, z: Math.sin(halfTurn), w: Math.cos(halfTurn) }, tone: 'wall' });
       }
       s.box([u - .18, low, z - .195], [u + .18, low + .41, z + .195], trim);
     }

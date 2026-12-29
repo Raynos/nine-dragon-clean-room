@@ -6,6 +6,7 @@ import type { KindId } from '../open/kinds';
 import { finished, lightsOf, type Box, type Made } from '../open/room';
 import { assembleRooms, type BuiltRoom, type RoomRecord } from '../open/sites';
 import { REVEAL, STEP, WALL, atSite, type StreetSite } from './plan';
+import { bench, shelf } from './actions';
 
 export interface Life {
   trade: KindId;
@@ -72,19 +73,29 @@ function drawClear(s: Shape, made: Made, q: StreetSite, life: Life, phone: boole
       s.box([x - .18, 1.63, rear + .064], [x + .18, 1.69, rear + .075], paper);
     }
   } else {
-    // A shallow records rack. One bundle is conspicuously missing.
+    // One work surface is cut into the records rack. A shelf either
+    // side holds returns while the centre belongs to the player's hands.
     const span = half - .28, gap = 2 * span / 7;
+    s.box([-.714, bench.high - .061, rear], [.714, bench.high, rear + .56], WOOD);
+    for (const x of [-.638, .638])
+      s.tube([[x, bench.high - .42, rear], [x, bench.high - .059, rear + .47]], .022, BRASS, 5);
+    s.box([-.74, .825, rear], [.74, 1.96, rear + .042], trim);
     for (let k = 0; k < 3; k++) {
       const y = .73 + k * .48;
-      s.box([-span, y, rear], [span, y + .05, rear + .16], WOOD);
+      for (const [a, b] of [[-span, -.76], [.76, span]] as const)
+        s.box([a, y, rear], [b, y + .05, rear + .16], WOOD);
       for (let j = 0; j < 7; j++) {
-        if (j + 7 * k === seed % 21) continue;
         const x = -span + j * gap;
+        if ((x < .76 && x + gap > -.76) || j + 7 * k === seed % 21) continue;
         s.box([x + .02, y + .05, rear], [x + gap - .02, y + .29 + .03 * ((seed + j) % 4), rear + .14],
           (seed + j + k) % 4 ? paper : trim);
         if (!phone) s.box([x + gap * .44, y + .05, rear + .14], [x + gap * .54, y + .31, rear + .15], DARK);
       }
     }
+    // Empty until something from this bench has been sent back outside.
+    const edge = q.hole.wide / 2 + shelf.offset - .26;
+    s.box([edge, shelf.above - .06, 0], [edge + .52, shelf.above, .269], WOOD);
+    s.box([edge, shelf.above, .246], [edge + .52, shelf.above + .024, .269], BRASS);
   }
   const light = made.lamps[0]!, [x, y, z] = light.at, width = q.purpose === 'fight' ? .58 : .19;
   s.box([x - width, y, z - .1], [x + width, y + .06, z + .1], plain(light.colour, { glow: .65 }));

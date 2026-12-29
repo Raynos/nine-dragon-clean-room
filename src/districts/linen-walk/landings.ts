@@ -1,6 +1,6 @@
 import type { Frame } from '../../zone/rooms/street/build';
 import { STOREY, type Flight } from '../../zone/rooms/street/gallery';
-import { BRASS, DARK, STEEL, WOOD, painted } from '../../look/things/make';
+import { BRASS, DARK, STEEL, WOOD, can, painted } from '../../look/things/make';
 import { FIRST, STREET, kitchens, linen, spans, starts } from './site';
 import { paving, china, iron, bronze, trim, jade } from './silk';
 
@@ -16,6 +16,15 @@ export const approaches: Flight[] = starts.map(z => ({
 // above head height and the foot of the stair turns along the kerb.
 export function entry(f: Frame): void {
   const { s } = f, low = x - side, high = x + side, y = FIRST, rise = (FIRST - STREET) / steps;
+  // These two posts of the old awning are still solid in the joined city.
+  // The house hid their drawing. Bring them back as a pair of braces.
+  for (const [u, z] of [[130.4, -179.87], [130, -182.33]] as const) {
+    can(s, [u, STREET, z], .046, 2.49, jade, 6);
+    can(s, [u, STREET, z], .081, .15, iron, 6);
+    can(s, [u, 332.48, z], .072, .1, BRASS, 6);
+    const end = Math.max(z, starts[1] - first + .04);
+    s.tube([[u, 332.57, z], [u, 332.72, z], [u, y - .208, end]], .042, jade, 6);
+  }
   for (const flight of approaches) {
     const z = flight.high[2] - first, a = z - first, b = z + first;
     f.block([main, y - .21, a], [high, y, b], iron, true, true, paving);
