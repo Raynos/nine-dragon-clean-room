@@ -58,8 +58,15 @@ export class Balance {
     this.pressed = on;
     this.hold = closed ? 0 : on ? .63 : Math.max(0, this.hold - dt);
     this.shut += Math.sign(+closed - this.shut) * Math.min(Math.abs(+closed - this.shut), dt * 2);
-    this.drop += (+on * .008 - this.drop) * (1 - Math.exp(-26 * dt));
+    const plate = +on * .008;
+    if (this.drop !== plate)
+      this.drop = Math.abs(plate - this.drop) < .000001 ? plate : plate + (this.drop - plate) * Math.exp(-26 * dt);
     const rest = closed ? 0 : this.hold ? .30 : -.27;
+    if (Math.abs(this.angle - rest) < .00001 && Math.abs(this.speed) < .0001) {
+      this.angle = rest;
+      this.speed = 0;
+      return strike;
+    }
     // Split a delayed frame to keep the damped return on the same arc.
     for (let left = Math.min(dt, .25); left > 0; left -= 1 / 60) {
       const t = Math.min(left, 1 / 60);

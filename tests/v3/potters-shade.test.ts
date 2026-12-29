@@ -1,11 +1,15 @@
 import { existsSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
+import { card as boat } from '../../src/districts/boat-yards/card';
+import { zone as wharf } from '../../src/districts/boat-yards/zone';
 import { ferries, returns } from '../../src/districts/tile-post/potters-shade-stamps';
+import { foot, waiting } from '../../src/districts/tile-post/potters-shade-watch';
 import { Shape } from '../../src/look/parts/shape';
 import { M } from '../../src/metrics';
 import { whose } from '../../src/zone/city/district';
 import { groundOf } from '../../src/zone/city/territory';
+import { scopeAt } from '../../src/zone/laid';
 import { film, loadCity, type Scene } from '../../tools/v3/edges-city';
 import { Walk, at, show, type Point } from '../../tools/v3/edges-walk';
 import { nearTheEye } from './potters-shade-optics';
@@ -18,7 +22,7 @@ const path: Point[] = [
   [2.6, 64.25, -143],
 ];
 const bank: Point[] = [
-  [-46.2, 67.85, -159.1], [-37.2, 67.8, -159.1], [-30.5, 64.37, -159.5],
+  [-46.2, 67.85, -159.1], [-46.2, 67.8, -160.16], [-37.2, 67.8, -160.16], [-30.5, 64.37, -159.5],
   [-31, 64.03, -157], [-32.5, 64.03, -155], [-18, 64.01, -148],
   [-7, 64.2, -142.5], ...path.slice(0, 3),
 ];
@@ -39,6 +43,19 @@ describe.runIf(existsSync(film))('the two shades under the spiral', () => {
   let scene: Scene;
   beforeAll(async () => { scene = await (await loadCity())(at(stage), 54); }, 90000);
   afterAll(() => { scene?.place.phys.world.free(); });
+  test('both feet beside the first flight, visible from the end of the tile line', () => {
+    const { phys } = scene.place;
+    for (let i = 0; i <= 20; i++) {
+      const z = foot.z + (waiting.z - foot.z) * i / 20, { x, y } = foot;
+      for (const side of [-.19, .19]) {
+        expect(phys.below(x + side, y + .1, z, .25)?.t).toBeCloseTo(.1, 3);
+      }
+      for (const rise of [.3, .76, 1.16]) expect(phys.holds(.28, { x, y: y + rise, z })).toBe(false);
+      const dx = -5.83 - x, dy = 65.86 - y - 1.1, dz = -144 - z;
+      const d = Math.hypot(dx, dy, dz);
+      expect(phys.cast(x, y + 1.1, z, dx / d, dy / d, dz / d, d)).toBeFalsy();
+    }
+  });
   for (const phone of [true, false]) test('the worn tiles follow the slab and return underneath the two actual landings, phone=' + phone, () => {
     const s = new Shape(), { phys } = scene.place;
     ferries(s, phone);
@@ -101,6 +118,14 @@ describe.runIf(existsSync(film))('the two shades under the spiral', () => {
 
   for (const [way, route] of [['east bank', bank], ['under the spiral', under]] as const) {
     for (const reverse of [false, true]) test(way + ', reverse=' + reverse, () => {
+      // A real touch walk hit the viewpoint telescope 30 cm off the
+      // starting mark. It is installed by Laid after loading the film.
+      const { phys } = scene.place;
+      const telescope = wharf.finds!.views.find(v => v.id === 'bridge')!;
+      const post = scopeAt(phys, { at: boat.spots.bridge!.at, out: (telescope.from + telescope.to) / 2 })!;
+      expect(post.x).toBeCloseTo(-45.35, 2);
+      const body = phys.addStatic([{ x: post.x, y: post.y + .75, z: post.z, hx: .2, hy: .75, hz: .2 }]);
+      phys.refreshQueries();
       const stops = reverse ? [...route].reverse() : route;
       const w = new Walk(scene, at(stops[0]!), false);
       try {
@@ -108,7 +133,7 @@ describe.runIf(existsSync(film))('the two shades under the spiral', () => {
         for (const goal of stops.slice(1)) expect(w.go(goal, .26, 5), show(w.pos)).toBe(true);
         w.stand();
         expect(w.safe && w.h.grounded && w.h.vital.hp === 100).toBe(true);
-      } finally { w.end(); }
+      } finally { w.end(); phys.removeBody(body); }
     });
   }
 

@@ -7,8 +7,10 @@ import { attend, Balance, here, hourAt, plate, potter, yaw } from '../../src/dis
 import { shapes } from '../../src/districts/tile-post/shapes';
 import { street } from '../../src/districts/tile-post/site';
 import { Beside } from '../../src/zone/city/beside';
+import { DAY } from '../../src/zone/clock';
 import type { Zone } from '../../src/zone/open';
 import post from '../../src/zone/open/potters-shade';
+import { guestsIn } from '../../src/zone/people';
 import { lowerStreet } from '../../src/zone/rooms/street/waterline';
 
 const home = here(0, .03, plate.z), past = here(1, .03, plate.z);
@@ -106,13 +108,18 @@ for (const phone of [true, false]) test('the loaded picture alone weighs a real 
   expect(cost).toBeLessThan(8500);
   const picture = await load({ phone }), zone = picture.zone!;
   expect(new Beside().at(home, [{ card: street.card, zone }])).toEqual([]);
-  const visit = { hour: 10 }, sound = vi.fn();
+  const visit = { hour: 10 }, sound = vi.fn(), scene = {};
   const hero = { pos: past, grounded: true, dead: false };
-  const game = { hero, sound } as unknown as Game;
+  const fight = { time: 0, seesAt: vi.fn(() => false) };
+  const game = { hero, sound, scene, fight } as unknown as Game;
   const play = { game, visit } as unknown as Zone;
   expect(post.begin({ ...play, inside: true })).toBeUndefined();
   const open = post.begin(play)!;
   const owner = await picture.begin!(game);
+  expect([...guestsIn(scene)]).toHaveLength(1);
+  const child = [...guestsIn(scene)][0]!;
+  expect(child.on).toBe('tile-post');
+  const waitingChild = () => child.now(1 / 60)[0];
   const at = (part: number) => {
     const m = new Matrix4();
     picture.look!.movers![part]!.at(0, m);
@@ -124,6 +131,8 @@ for (const phone of [true, false]) test('the loaded picture alone weighs a real 
     return at(0)[1]!;
   };
   try {
+    expect(waitingChild()?.who.kind).toBe('child');
+    expect(waitingChild()?.job).toBeNull();
     expect(stand(past)).toBeLessThan(-.24);
     const top = at(1)[13]!, door = at(3)[13]!;
     hero.grounded = false;
@@ -132,21 +141,43 @@ for (const phone of [true, false]) test('the loaded picture alone weighs a real 
     expect(stand(home)).toBeGreaterThan(.28);
     expect(at(1)[13]).toBeCloseTo(top - .008, 5);
     expect(sound).toHaveBeenCalledTimes(1);
+    // Whether the signal came while waiting or on the one-metre walk,
+    // there is time to finish the walk and answer the letter.
+    let waved = false;
+    for (let i = 0; i < 90; i++) {
+      fight.time += 1 / 60;
+      visit.hour += 24 / (60 * DAY);
+      const person = waitingChild()!;
+      if (person.job === 'wave') {
+        expect(person.idle).toBe(true);
+        waved = true;
+      }
+    }
+    expect(waved).toBe(true);
+    fight.time = 13;
+    expect(waitingChild()?.job).toBeNull();
+    fight.seesAt.mockReturnValue(true);
     visit.hour = 20;
+    expect(waitingChild()).toBeDefined();
+    fight.seesAt.mockReturnValue(false);
+    expect(waitingChild()).toBeUndefined();
     expect(stand(home)).toBeCloseTo(0, 3);
     expect(at(3)[13]).toBeCloseTo(door - .889, 4);
     expect(at(1)[13]).toBeCloseTo(top, 5);
     expect(sound).toHaveBeenCalledTimes(1);
     stand(here(64, .02, 8));
     visit.hour = 8;
+    expect(waitingChild()?.who.kind).toBe('child');
     expect(stand(past)).toBeLessThan(-.24);
     expect(stand(home)).toBeGreaterThan(.28);
     expect(sound).toHaveBeenCalledTimes(2);
     open.end();
+    expect(waitingChild()).toBeUndefined();
     expect(stand(home)).toBeLessThan(-.24);
     const after = post.begin(play)!;
     try {
       owner.stop();
+      expect([...guestsIn(scene)]).toEqual([]);
       stand(past);
       expect(stand(home)).toBeLessThan(-.24);
       expect(sound).toHaveBeenCalledTimes(2);
