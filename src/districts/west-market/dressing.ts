@@ -43,6 +43,14 @@ export function paving(wet: Shape, FROM = START, TO = END, deep = DEEP, feet: re
 }
 /** dark shades with a cool light under some of the shops' awnings (shapes.ts hangs the shop's own lamp under them) */
 export const SHADES = [[-25, -7.5], [22.8, -5.7], [34.4, -8], [62.6, -8.1], [73, -7.4], [83.4, -7.9]] as const;
+/** One low stack by the hoist, another at the end of the steamers' row.
+ * The two piles once occupied the hands and feet at the working tables.
+ * Their original seeds retain every sack, tie, colour and turned seam. */
+export function backStock(b: Block): void {
+  for(const [a,q,seed] of [[.8,-12.35,206],[-7.01,-12.44,276]] as const){
+    b.at(spot(a,q,.03),east(a),()=>sacks(b,{wide:2,high:3,seed}));
+  }
+}
 /** hands the street kit's block all that is ours */
 export function byHand(b: Block): void {
   const s = b.walls, kerb = ROAD - SHELF; b.at(GATE.at, GATE.turn, () => gate(b)); b.at(spot(HOIST.s, HOIST.q), east(HOIST.s), () => hoistTower(b));
@@ -68,7 +76,8 @@ export function byHand(b: Block): void {
   for (const [a, q] of SHADES) b.at(spot(a, q, 0), east(a), () => { s.tube([[0, 3.05, 0], [0, 2.5, 0]], .008, IRON, 4); turned(s, [0, 2.3, 0], [[.24, 0], [.235, .02], [.1, .13], [.04, .2]], plain([.03, .05, .05], { wet: .6, grime: .3 }), 10); turned(s, [0, 2.29, 0], [[.21, .012], [0, .03]], { scan: 'plain', tint: [.6, 1, .9], glow: .8 }, 8); });
   // the scale where loads are weighed before they go up, and what waits for it
   b.at(spot(-3.4, -8.6, .03), east(-3.4) + 8, () => beamScale(b));
-  for (const [a, q, wide, high, turn] of [[-1.2, -11.2, 3, 5, 4], [-5.6, -11.3, 2, 4, -8], [.6, -8.2, 2, 3, 85], [6.9, -11.6, 3, 6, 0], [7.6, -8.6, 2, 3, -20], [28.6, -6.6, 2, 4, 6], [-16.3, -10.4, 2, 5, 90]] as const) b.at(spot(a, q, .03), east(a) + turn, () => sacks(b, { wide, high, seed: Math.round(a * 10 + 200) }));
+  backStock(b);
+  for (const [a, q, wide, high, turn] of [[-1.2, -11.2, 3, 5, 4], [-5.6, -11.3, 2, 4, -8], [6.9, -11.6, 3, 6, 0], [28.6, -6.6, 2, 4, 6], [-16.3, -10.4, 2, 5, 90]] as const) b.at(spot(a, q, .03), east(a) + turn, () => sacks(b, { wide, high, seed: Math.round(a * 10 + 200) }));
   for (const [a, q, turn, cans] of [[-6.3, -8.7, 20, 0], [10.6, -8.8, 70, 1], [6.1, -6.7, 70, 0], [-15.6, -5.6, 4, 1], [10.2, -6, 8, 0], [38.2, -6.6, 80, 0]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 3 + 90), cans: !!cans }));
   // The porters leave their poles between the steamers and the rice door.
   b.at(spot(-5.75, -14.1, .012), east(-5.75), () => poleRack(s, 293));
