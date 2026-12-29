@@ -56,7 +56,7 @@ const YAW = (a: Vec, b: Vec): number => Math.atan2(b.x - a.x, b.z - a.z);
 type Phase = 'rest' | 'sign' | 'runs' | 'film' | 'after' | 'home';
 export class OneTap implements Staged {
   phase: Phase = 'rest'; filled = 0; private t = 0; private near = 0; private gone = 0; private far = 0; private beat = 1; private readonly q: Queues; private readonly things: Record<string, THREE.Group> = {}; private readonly dens: string[] = []; /** what the fight has of them: nobody in it wakes by himself once it is `passive` */ private readonly gangs = new Map<string, Den>(); private wave = 0; private sent = 0; private locks: { den: string; k: number; tick: number } | null = null; private peace = false; private over = false; private ended: How | null = null;
-  private readonly rowAt = [0, 0]; private sound: Tins | null = null; private readonly away: (() => void)[] = []; private stage: 'none' | 'won' | 'lost' | 'left' | null = null; private readonly sits: Waiter[]; private readonly carries: Waiter[]; private step = 0; private film = false; private mending: 'no' | 'broken' = 'no'; /** the two who come when it is broken */ private last = ''; private clears = 0; private guests = false;
+  private readonly rowAt = [0, 0]; private sound: Tins | null = null; private readonly cleanup: (() => void)[] = []; private stage: 'none' | 'won' | 'lost' | 'left' | null = null; private readonly sits: Waiter[]; private readonly carries: Waiter[]; private step = 0; private film = false; private mending: 'no' | 'broken' = 'no'; /** the two who come when it is broken */ private last = ''; private clears = 0; private guests = false;
   /** how many of the queues are there already: one comes after the other, out of his sight */ private come = 0; private readonly warm: Warm; private readonly ahead: Ahead;
   private constructor(private readonly o: Zone, private readonly mends: () => void, private readonly props: Props, private readonly cast: Cast) {
     this.warm = new Warm(o.game.camera, (g) => props.makes(g)); this.ahead = new Ahead(o.game.camera, (g) => props.makes(g));
@@ -72,7 +72,7 @@ export class OneTap implements Staged {
     }
     // (all of it is drawn beforehand, a mesh in a picture, and not when it begins; so are the bodies of the gang)
     for (const g of Object.values(T)) one.warm.adds(g); void o.game.readies?.({ cleaver: 2, runner: 1, docker: 2 })?.catch(() => undefined); for (const w of one.sits) { const n = one.sits.indexOf(w), deg = -61.9 + (n ? -0.62 : 0.62); w.put({ at: at(deg, 38.05), facing: (deg + 180 + (n ? 24 : -24)) * RAD }); w.doing = 'sit'; w.seat = 0.45; w.job = 'sit'; w.pose = n ? 'chats' : 'fan'; w.holds = n ? [] : ['fan']; }
-    one.away.push(brings(o.game.scene, { on: 'the-well', box: { min: { x: TAP.x - 14, y: TAP.y - 1, z: TAP.z - 14 }, max: { x: TAP.x + 14, y: TAP.y + 3, z: TAP.z + 14 } }, wakes: 30, now: () => { if (one.guests) one.come += 0.34; return one.who(); } })); return one;
+    one.cleanup.push(brings(o.game.scene, { on: 'the-well', box: { min: { x: TAP.x - 14, y: TAP.y - 1, z: TAP.z - 14 }, max: { x: TAP.x + 14, y: TAP.y + 3, z: TAP.z + 14 } }, wakes: 30, now: () => { if (one.guests) one.come += 0.34; return one.who(); } })); return one;
   }
   /** who is there now, for the street's crowd */
   private who(): Waiter[] { return [...(this.guests ? this.q.all.slice(0, Math.floor(this.come)) : []), ...(this.phase === 'rest' && this.stage === 'won' ? this.sits : []), ...(this.phase === 'rest' && this.stage === 'lost' ? this.carries : [])]; }
@@ -212,7 +212,7 @@ export class OneTap implements Staged {
   /** from a true hand, where it is in this picture. `size`: his is a child's can */
   private holds(name: string, who: Standing, size: number): void { const g = this.things[name]!, p = who.body.sockets.gripL.getWorldPosition(HAND); g.scale.setScalar(size); g.position.set(p.x, p.y - 0.425 * size, p.z); g.rotation.y = who.facing; g.visible = true; }
   private hangs(name: string, p: Vec, facing: number, y: number): void { const g = this.things[name]!; g.position.set(p.x + Math.cos(facing) * 0.25 + Math.sin(facing) * 0.06, p.y + y, p.z - Math.sin(facing) * 0.25 + Math.cos(facing) * 0.06); g.rotation.y = facing; g.visible = true; }
-  end(): void { if (this.over) return; this.over = true; for (const f of this.away) f(); for (const id of this.dens) this.o.fight.dens.remove(id); for (const id of ['up-down', 'looks-2']) street.posts.delete(`the-well/${id}`); this.o.marks([]); this.o.tasks([]); this.o.offers([]); this.sound?.stop(); this.ahead.stop(); this.warm.stop(); this.cast.stop(); this.props.stop(); }
+  end(): void { if (this.over) return; this.over = true; for (const f of this.cleanup) f(); for (const id of this.dens) this.o.fight.dens.remove(id); for (const id of ['up-down', 'looks-2']) street.posts.delete(`the-well/${id}`); this.o.marks([]); this.o.tasks([]); this.o.offers([]); this.sound?.stop(); this.ahead.stop(); this.warm.stop(); this.cast.stop(); this.props.stop(); }
 }
 
 export const event: BigEvent = { id: 'one-tap', name: 'One Tap', level: 4, first: 45, again: { won: 2400, lost: Infinity, left: 600 }, makes: (o, mends) => OneTap.of(o, mends) };

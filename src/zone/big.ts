@@ -3,11 +3,13 @@
 // the save keeps of it, and the pay. What happens in it is the district's own: src/districts/<id>/event.ts exports it as `event` and nothing here names it.
 //
 // An event is made as soon as he comes into its district, all of it, and drawn once under the floor: when it begins nothing new comes into the picture.
-// It never begins in a fight, a talk, a side story, a shower's place or before his eyes. If the page is closed in the middle nothing of it is written, and it
-// comes again; how it ended is written in the same moment.
+// It never begins in a fight, a talk, a side story, a shower's place or before his eyes. A stage may keep its last safe handoff. Older events
+// still begin again after a page close. The result and pay are kept in the same save.
 import type { Zone } from './open';
 import eventsPart, { type Been, type How } from './parts/events';
 import { street } from './people';
+import streetPart from './parts/street-life';
+import { streetLife, type StreetEntry, type StreetPay, type StreetStep } from './street-life';
 
 export type { Been, How };
 export interface BigEvent {
@@ -20,6 +22,11 @@ export interface Staged {
   /** may it begin now, from where he stands? Nobody may come into being before his eyes */ can(): boolean;
   begins(): void; /** once a tick while it is on, until it says how it ended */ tick(dt: number): How | null;
   /** once a tick while it is not on: what goes on after it, and what stands there since */ rests(dt: number, been: Been | null): void; draw?(dt: number): void;
+  /** Safe checkpoints are opt-in. Use both hooks together. Restore never creates a new occurrence. */
+  save?(): StreetStep;
+  resume?(saved: Readonly<StreetEntry>): void;
+  /** Null suspends a resumable stage when its district unloads. */
+  away?(): How | null;
   /** he leaves the district in the middle of it: how did it end? */ leaves(): How; end(): void;
 }
 /** s until it looks again where it could not begin */
@@ -32,25 +39,115 @@ export const paysAs = (been: Been | null): 'side' | 'event' => (been?.won ? 'eve
 export const dueIn = (e: Pick<BigEvent, 'again'>, been: Been | null, played: number): number => (been ? Math.max(0, been.at + e.again[been.how] - played) : 0);
 
 export class Big {
-  on = false; private wait: number; private early = 0; private over = false; private readonly kept: Record<string, Been>;
-  constructor(private readonly o: Zone, readonly event: BigEvent, private readonly staged: Staged) { this.wait = event.first; this.kept = o.visit.file.mine.get(eventsPart).been; }
+  on = false;
+  private wait: number;
+  private early = 0;
+  private over = false;
+  private readonly kept: Record<string, Been>;
+  private readonly life: ReturnType<typeof streetLife> | null;
+  private readonly id: string;
+  private readonly resumable: boolean;
+  private occurrence = 0;
+  private checkpointIn = 0;
+  private claim: StreetPay | undefined;
+  constructor(private readonly o: Zone, readonly event: BigEvent, private readonly staged: Staged) {
+    const mine = o.visit.file.mine;
+    this.kept = mine.get(eventsPart).been;
+    this.life = mine.parts?.some(p => p.id === streetPart.id) ? streetLife(o.visit) : null;
+    this.id = 'event/' + event.id;
+    this.resumable = !!(this.life && staged.save && staged.resume);
+    const last = this.life?.read(this.id);
+    this.occurrence = last?.occurrence ?? 0;
+    this.wait = this.resumable && last && !last.result ? 0 : event.first;
+    if (last?.pending === 'first' || last?.pending === 'repeat' || last?.pending === 'repair') this.claim = last.pending;
+    if (this.resumable) o.visit.before.push(this.before);
+  }
   get been(): Been | null { return this.kept[this.event.id] ?? null; }
   private get may(): boolean { const { o, event: e } = this; return o.calm && !o.busy && street.event === null && o.haul.level >= e.level && (!e.after || o.visit.quests.done(e.after)) && dueIn(e, this.been, o.visit.earner.person.played) <= 0; }
+  /** A pending claim can survive a failed award. The old Been already counts the win. */
+  private pays(): void {
+    const { o, event: e, life, claim } = this;
+    if (!claim) return;
+    const grant = () => o.haul.gives(o.visit.earner.errand(claim === 'repair' ? 'job' : claim === 'first' ? 'side' : 'event'), e.name, e.id);
+    if (life) life.pay(this.id, this.occurrence, claim, grant); else grant();
+    this.claim = undefined; o.soon();
+  }
+  private readonly before = (): void => { if (this.on) this.checkpoint(); };
+  private checkpoint(): boolean {
+    return !!(this.resumable && this.life!.advance(this.id, this.occurrence, this.staged.save!()));
+  }
   tick(dt: number): void {
-    const { o, staged, event: e } = this; if (this.on) { const how = staged.tick(dt); if (how) this.ends(how); return; }
-    staged.rests(dt, this.been); this.tells(dt); if ((this.wait -= dt) > 0) return; this.wait = LOOKS; if (!this.may || !staged.can()) return; this.on = true; street.event = e.id; this.hushes(); staged.begins(); o.mmo.note({ type: 'task', name: e.name, what: 'new' });
+    if (this.over) return;
+    const { o, staged, event: e } = this;
+    if (this.claim) this.pays();
+    if (this.on) {
+      const how = staged.tick(dt);
+      if (how) this.ends(how);
+      else if (this.resumable && (this.checkpointIn -= dt) <= 0) {
+        this.checkpointIn = 1;
+        if (this.checkpoint()) o.soon();
+      }
+      return;
+    }
+    staged.rests(dt, this.been); this.tells(dt);
+    if ((this.wait -= dt) > 0) return;
+    this.wait = LOOKS;
+    if (!this.may) return;
+    const last = this.resumable ? this.life!.read(this.id) : undefined;
+    const resume = last && !last.result ? last : undefined;
+    if (!resume && !staged.can()) return;
+    if (!resume && this.resumable && !this.start('signal')) return;
+    this.on = true; street.event = e.id; this.hushes();
+    if (resume) staged.resume!(resume); else staged.begins();
+    if (this.resumable) { this.checkpoint(); o.soon(); }
+    o.mmo.note({ type: 'task', name: e.name, what: 'new' });
+  }
+  private start(step: string): boolean {
+    if (this.life && !this.life.start(this.id, { occurrence: this.occurrence + 1, step })) return false;
+    ++this.occurrence; return true;
   }
   private tells(dt: number): void {
     const { o, event: e } = this, near = Math.max(this.wait, dueIn(e, this.been, o.visit.earner.person.played)) < SOON && street.event === null && o.haul.level >= e.level && (!e.after || o.visit.quests.done(e.after)); if (!near) { this.hushes(); return; }
     const told = this.early % (2 * TOLD) < TOLD; this.early += dt; if (told) street.soon ??= e.id; else if (street.soon === e.id) street.soon = null;
   }
   private hushes(): void { this.early = 0; if (street.soon === this.event.id) street.soon = null; }
+  private off(): void { this.on = false; if (street.event === this.event.id) street.event = null; }
   private ends(how: How): void {
-    const { o, event: e, been } = this; this.on = false; if (street.event === e.id) street.event = null; if (how === 'won') o.haul.gives(o.visit.earner.errand(paysAs(been)), e.name, e.id);
-    this.kept[e.id] = { how, at: o.visit.earner.person.played, won: (been?.won ?? 0) + (how === 'won' ? 1 : 0) }; if (how !== 'left') o.mmo.note({ type: 'task', name: e.name, what: how === 'won' ? 'done' : 'failed' }); o.soon();
+    const { o, event: e, been } = this;
+    this.checkpoint(); this.off();
+    // Original events restart after a page close. They need an identity only at settlement.
+    if (!this.resumable && !this.start('end')) return;
+    const pending = how === 'won' ? paysAs(been) === 'side' ? 'first' : 'repeat' : undefined;
+    if (this.life && !this.life.finish(this.id, this.occurrence, { result: how, pending })) return;
+    this.kept[e.id] = { how, at: o.visit.earner.person.played, won: (been?.won ?? 0) + (how === 'won' ? 1 : 0) };
+    this.claim = pending; this.pays();
+    if (how !== 'left') o.mmo.note({ type: 'task', name: e.name, what: how === 'won' ? 'done' : 'failed' });
+    o.soon();
   }
-  /** what was lost is put right: from now on the street is as after a win, but it was a short job and is paid as one */
-  mends(): void { const { o, event: e, been } = this; if (been?.how !== 'lost') return; this.kept[e.id] = { ...been, how: 'won', at: o.visit.earner.person.played }; o.haul.gives(o.visit.earner.errand('job'), e.name, e.id); o.soon(); }
+  /** Keep the street compatible with old events. A repair is a job, not a first victory. */
+  mends(): void {
+    const { o, event: e, been, life } = this;
+    if (this.on || this.over || !been || been.how === 'won') return;
+    if (life && !life.read(this.id)) {
+      if (!this.start('legacy') || !life.finish(this.id, this.occurrence, { result: been.how })) return;
+    }
+    if (life && !life.mend(this.id, this.occurrence, 'mend')) return;
+    this.kept[e.id] = { ...been, how: 'won', at: o.visit.earner.person.played };
+    this.claim = 'repair'; this.pays();
+  }
   draw(dt: number): void { this.staged.draw?.(dt); }
-  end(): void { if (this.over) return; this.over = true; this.hushes(); if (this.on) this.ends(this.staged.leaves()); this.staged.end(); }
+  end(): void {
+    if (this.over) return;
+    this.over = true; this.hushes();
+    if (this.resumable) {
+      const before = this.o.visit.before, i = before.indexOf(this.before);
+      if (i >= 0) before.splice(i, 1);
+    }
+    if (this.on) {
+      const result = this.staged.away ? this.staged.away() : this.staged.leaves();
+      if (result === null && this.resumable) { this.checkpoint(); this.off(); this.o.soon(); }
+      else this.ends(result ?? this.staged.leaves());
+    }
+    this.staged.end();
+  }
 }
