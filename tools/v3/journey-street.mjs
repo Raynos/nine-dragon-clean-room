@@ -35,6 +35,40 @@ export function stepOff(s, corner, still) {
   return { x: s.x + dx / d, z: s.z + dz / d };
 }
 
+// Hook is offered under the iron. The arrow has already moved past
+// the lip of the roof, outside the reach of an ordinary door press.
+export function roofCue(s) {
+  const q = s.goal?.to;
+  if (!q || !s.grounded || !s.roams || s.down || s.black || s.veiled || s.use ||
+      s.fights || s.prompt?.press !== 'grapple' || s.prompt.text !== 'Hook' || s.prompt.hold) return null;
+  const dx = s.x - q.x, dz = s.z - q.z, rise = q.y - s.y, flat = Math.hypot(dx, dz);
+  if (!(rise > 3 && flat < 10)) return null;
+  return { yaw: Math.atan2(dx, dz), pitch: Math.min(1.26, Math.atan2(rise, Math.max(1, flat * .5))) };
+}
+
+export function matchesRoof(s, ring) {
+  if (!roofCue(s) || !ring || ring.take) return false;
+  const q = s.goal.to;
+  return Math.abs(ring.y - q.y) < 2.5 && Math.hypot(ring.x - q.x, ring.z - q.z) < 5;
+}
+
+// The same bounded lens input as tools/zone/by-keys.mjs, in both axes.
+async function aim(w, { yaw, pitch }) {
+  for (let i = 0; i < 18; i++) {
+    const turned = await w.p.evaluate(([y, p]) => {
+      const cam = window.one.game.cam, delta = cam.yaw - y;
+      const dx = Math.atan2(Math.sin(delta), Math.cos(delta)), dy = cam.pitch - p;
+      if (Math.hypot(dx, dy) < .05) return true;
+      const scale = .26 / Math.max(.26, Math.hypot(dx, dy));
+      cam.turn(dx * scale, dy * scale);
+      return false;
+    }, [yaw, pitch]);
+    if (turned) return true;
+    await w.wait(75);
+  }
+  return false;
+}
+
 const far = (a, b) => Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
 const point = p => p && [p.x, p.y, p.z].map(x => +x.toFixed(1)).join(' ');
 const key = async (w, code, hold) => {
@@ -68,7 +102,7 @@ export async function cross(w, n, module, ends, controller) {
 async function follow(w, n, module, ends, controller) {
   const state = () => w.p.evaluate(inspect, n);
   let recent, seen = 0, last, moved = Date.now(), changed = moved;
-  let corner, prior = '', tried = 0, step = '', trips = 0;
+  let corner, prior = '', tried = 0, step = '', trips = 0, hooked = 0;
   while (performance.now() < ends) {
     await w.wait(100);
     const s = await state(), now = Date.now(), g = s.goal;
@@ -102,6 +136,29 @@ async function follow(w, n, module, ends, controller) {
       continue;
     }
     if (!g) { await w.wait(650); continue; }
+    const lens = roofCue(s);
+    if (lens && now - hooked > 4000) {
+      hooked = now;
+      await w.e.free();
+      if (await aim(w, lens)) {
+        await w.wait(200);
+        const ring = await w.p.evaluate(() => {
+          const a = window.one.game.hero.hook;
+          return a && { x: a.x, y: a.y, z: a.z, take: !!a.take };
+        });
+        const at = await state();
+        if (matchesRoof(at, ring)) {
+          w.say('Hook under arrow', point(at), 'marked ring', point(ring));
+          await w.key('KeyQ');
+          await w.wait(2600);
+          const landed = await state();
+          w.say('After Hook', point(landed), landed.grounded ? 'grounded' : landed.st);
+          if (landed.grounded && landed.roams) await aim(w, { yaw: lens.yaw, pitch: -.12 });
+          corner = null;
+        } else w.say('No matching hook', point(at), point(ring));
+      }
+      continue;
+    }
     if (g.by === 'a travel stop' && far(s, g.to) < 3 && trips < 2) {
       trips++;
       if (await travel(w)) { corner = null; continue; }
@@ -123,7 +180,7 @@ async function follow(w, n, module, ends, controller) {
       const t = await state();
       if (passed(t, corner)) corner.past = true;
       return !t.roams || t.talks || t.down || t.black || t.done || (t.after && t.fights) ||
-        !t.goal || far(t.goal.to, g.to) > .6 || ![null, prior].includes(presses(t, 2.5));
+        !t.goal || far(t.goal.to, g.to) > .6 || !!roofCue(t) || ![null, prior].includes(presses(t, 2.5));
     } });
   }
   return w.check('M' + n + ' within time budget', false, JSON.stringify(await state()));
