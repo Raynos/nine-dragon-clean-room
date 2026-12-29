@@ -3,17 +3,21 @@
 // node tools/v3/firstwalk.mjs http://127.0.0.1:54102/one/ <empty output directory> desktop
 // Also portrait and landscape. Chrome's touch emulation is not an iPhone.
 // Append miss to jump into the opening first and walk up the iron stair.
+// Use gallery for the longer detour at the second landing.
+// Use market to descend one more flight and trade the fruit for supper.
+// For the repaired dragon after the first parade, use hall or eaves instead.
 // No spawn selection, scripted time, placement, camera override or game writes.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
+import { gate } from './firstwalk-gate.mjs';
 import { miss } from './firstwalk-miss.mjs';
 
 const [address, output, kind = 'desktop', mode = 'straight'] = process.argv.slice(2);
 const views = new Map([['desktop', [1440, 900]], ['portrait', [402, 874]], ['landscape', [874, 402]]]);
 if (!output || !views.has(kind) || !address || new URL(address).search || new URL(address).hash)
   throw new Error('Give the ordinary entry address, an output directory, and desktop, portrait or landscape.');
-if (mode !== 'straight' && mode !== 'miss') throw new Error('Use straight or miss.');
+if (!['straight', 'miss', 'market', 'gallery', 'hall', 'eaves'].includes(mode)) throw new Error('Use straight, miss, market, gallery, hall or eaves.');
 const [width, height] = views.get(kind), touch = kind !== 'desktop';
 const session = process.env.FIRSTWALK_SESSION || 'nine-dragon-v3-firstwalk';
 if (!/^nine-dragon-v3-firstwalk[-a-z0-9]*$/.test(session)) throw new Error('Use a dedicated firstwalk session.');
@@ -33,9 +37,12 @@ async function until(question, secs, why) {
   throw new Error(why);
 }
 const trace = [], report = { kind, width, height, touch, mode, errors: [], trace };
-let page;
+let page, heartbeat;
 try {
   page = await connect(await browserUrlAsync(session));
+  // The CLI counts direct CDP calls as idle. The first normal parade is longer than its timer.
+  if (mode === 'hall' || mode === 'eaves')
+    heartbeat = setInterval(() => void ab(session, 'get', 'cdp-url').catch(() => {}), 45_000);
   const { send, eval: read } = page;
   page.on(m => { if (m.method === 'Runtime.exceptionThrown') report.errors.push(m.params.exceptionDetails.text); });
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: touch ? 2 : 1, mobile: touch });
@@ -75,7 +82,9 @@ try {
   };
   const spawn = await sample();
   if (Math.hypot(spawn.x + 10.3, spawn.y - 250, spawn.z - 120) > .5) throw new Error('Not a fresh start at Dragon Gate');
-  if (mode === 'miss') await miss({ sample, key, finger, press, centre, read, shot, touch, stick, send, report, nap });
+  const controls = { sample, key, finger, press, centre, read, shot, touch, stick, send, report, nap, until };
+  if (mode === 'hall' || mode === 'eaves') await gate(controls, mode);
+  if (mode === 'miss' || mode === 'market' || mode === 'gallery') await miss(controls, mode);
   const ramp = trace.length;
   if (touch) {
     await finger('touchStart', { x: stick.x, y: stick.y });
@@ -113,10 +122,11 @@ try {
   }
   process.exitCode = 1;
 } finally {
+  clearInterval(heartbeat);
   page?.close();
   await closeSession(session);
   // The CLI may resolve while its browser is still exiting. Leave a following layout a fresh profile.
   await until(async () => !(await inUse()), 6, 'Browser stayed open after the run');
   writeFileSync(join(dir, 'trace.json'), JSON.stringify(report, null, 2) + '\n');
-  console.log(kind, report.failure ?? 'Boarded', trace.at(-1), report.errors);
+  console.log(kind, report.failure ?? report.choice ?? 'Boarded', trace.at(-1), report.errors);
 }

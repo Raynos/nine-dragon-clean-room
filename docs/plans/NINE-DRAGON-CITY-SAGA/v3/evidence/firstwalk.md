@@ -62,3 +62,17 @@ On 29 December the V03 route changes through `7e13d2cd` were built in isolation 
 On a [deliberate miss](../../../../../tools/v3/firstwalk-miss.mjs), jump the west rail near z = 116.8. Feet first touch at y = 231.58. The tracker names the crossing and the stair. Cross to the amber stitching on the east side, follow it south to the gap in the rail and turn right. Climb beside the southern, western and northern walls. Turn left round the stalls and cross to the gate. The return clock stops at z = 86.5. No map, flight, rescue or reset was used.
 
 These are repeatable input runs with scripted landmarks, including Chrome touch emulation. The independent unassisted starts and the physical phone check still need their own evidence.
+
+## Repeats with the later square and HUD
+
+Starting with the six runs in the table, the 29 December series through `ab2695b4` reached inspection on **10 of 10 straight approaches** and **11 of 12 direct attempts to miss on purpose**. Every recorded net landing left the player at 100 HP. These totals span successive builds. They exclude the earlier development runs before the step clearance repair, optional jobs, a longer gallery test and the two full parade visits.
+
+| Layout | Straight to inspection | Time to settle with Get in | Net then direct stair to inspection | Net to gate on completed runs |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop | 4 / 4 | 7.57–7.75 s | 4 / 5 | 18.13–18.95 s |
+| Portrait | 3 / 3 | 7.70–7.79 s | 4 / 4 | 20.24–21.13 s |
+| Landscape | 3 / 3 | 7.70–7.79 s | 3 / 3 | 20.53–20.74 s |
+
+On the interrupted desktop attempt the script held west after reaching the 237 m landing. It walked down the open gallery and then kept pushing into the other side of the rail at x −7.99, z 106.11. The character stayed alive, grounded and free to walk. The tracker pointed back to the corner and said “Follow the gallery to the iron stair”. I changed the input script to lift off the key at the corner. A direct repeat reached the gate in 18.95 s. In a separate `gallery` run I deliberately took the wrong turn, checked those words, doubled back to the open corner and reached the gate in 21.71 s. Both entered the inspection conversation.
+
+The [Gate visit](dragon-gate.md) adds an ordinary paid reason to go down the last flight. The seller, the market and both ways of keeping the head have separate evidence there.
