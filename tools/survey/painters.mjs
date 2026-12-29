@@ -23,7 +23,8 @@ function keysOf(text, name) {
 /** the kinds one file signs for; null: it says so in a way that this can't read */
 function kindsIn(text) {
   const table = /kinds:\s*Object\.keys\((\w+)\)/.exec(text); if (table) { const keys = keysOf(text, table[1]); return keys.length ? keys : null; }
-  const said = /paints\(\s*\{[\s\S]*?kinds:\s*\[([\s\S]*?)\]/.exec(text)?.[1]; if (!said || /[^\s,]/.test(said.replace(/'[^']+'/g, ''))) return null; return [...said.matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  // Overlay painters have a real, empty list. They claim none of the surfaces below them.
+  const said = /paints\(\s*\{[\s\S]*?kinds:\s*\[([\s\S]*?)\]/.exec(text)?.[1]; if (said === undefined || /[^\s,]/.test(said.replace(/'[^']+'/g, ''))) return null; return [...said.matchAll(/'([^']+)'/g)].map((m) => m[1]);
 }
 
 /** What the tree `root` draws with real parts. `faults`: what this couldn't read, never left out in silence */
