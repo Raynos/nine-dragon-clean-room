@@ -55,6 +55,19 @@ FIGHT_ADDRESS=http://127.0.0.1:54102/one/ node tools/v3/fight.mjs /tmp/first-han
 node tools/v3/public-walk.mjs http://127.0.0.1:54102/one/ /tmp/first-tap tap
 ```
 
+### A second print wall and the Hum Street radio
+
+The [street probe](../../../../../tools/v3/street.mjs) staged a 402 × 874 touch view at the head of the Station Road stairs, then used the stick to go down and return. At (129.68, 198.38, −38.38), the paper advert sat above the blue railing. At (131.81, 196.06, −40.76) the camera could see the smaller portraits. The original advert reappeared at (129.57, 198.46, −38.26). All three views used the same resident 2,048 × 1,536 sheet, with 788 print triangles, zero warnings and zero errors.
+
+At (74.32, 215.05, −157.61) the Hum Street radio job produced three anonymous missing-part warnings on `db8c7d8bb`. A passive sample within 12 ms of the first warning found 116 shaders ready of 116 requested, no active hold and 98 outstanding entries. Some invisible costumes had last been requested 9.9 seconds earlier. The gate could retain stale parts indefinitely when the camera turned away and the admission clock stopped. The [cast checks](../../../../../tests/v3/pocket-cast.test.ts) cover expiration, a changed costume and the wait for a real missing part.
+
+With only `884a0fa7` applied, the same 402 × 874 radio walk produced no warnings across 265 samples. Both visits started with 25 coins and finished the two-tap choice with 115 coins. Neither reported an error. These are local WebGPU controls on a Mac with a phone viewport and staged starts.
+
+```sh
+STREET_SESSION=nine-dragon-v3-firstwalk node tools/v3/street.mjs http://127.0.0.1:54102/one/ /tmp/second-papers papers portrait
+STREET_SESSION=nine-dragon-v3-firstwalk node tools/v3/street.mjs http://127.0.0.1:54102/one/ /tmp/pocket-radio fan portrait
+```
+
 ## The missing gallery in One More Cut
 
 A touch pilot continued an earned Normal stair clear into `old-floors` on a local production build at 874 × 402 CSS pixels, DPR 2. This isolates the point where the pilot reaches `g-6`. A separate real render ran for each image. The pilot crosses slightly different amounts of the same landing between captures.

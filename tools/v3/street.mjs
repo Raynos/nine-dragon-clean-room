@@ -14,6 +14,7 @@ const visits = {
   ...repairs,
   fan: testSet, 'fan-quiet': testSet,
   soap: { at: [-127.26,226.4,-37.94], yaw: Math.atan2(.7057,-.7085), closer: [-129.28,-39.95] },
+  papers: { at: [129.63,198.26,-38.33], yaw: Math.atan2(.7498,.6617), closer: [131.65,-40.61] },
   rib: { at: [73.94,215.05,-155.62], yaw: -Math.PI/2 },
   bell: { at: [25.63,214.49,-3.43], yaw: 1.963495, word: 'A bag comes round again', act: 'Count it past the window', id:'tale/the-well/window', next:'third' },
   terrace: { at: [-24.52,211.05,30.52], yaw: -2.11 },
