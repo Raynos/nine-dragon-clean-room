@@ -1,0 +1,92 @@
+{
+  "scope": "Pinhole projection and rays against other steelyard parts only, not live pixels/HUD or room obstructions",
+  "rows": [
+    {
+      "w": 1440,
+      "h": 900,
+      "eye": [
+        0.14,
+        0.42,
+        1.22
+      ],
+      "target": [
+        0.09,
+        0.28,
+        0
+      ],
+      "fov": 39.70138337996867,
+      "ticks": 406,
+      "rays": 2436,
+      "occluded": {
+        "beam": 0,
+        "stand": 0,
+        "weight": 0,
+        "pan": 0
+      },
+      "margins": {
+        "beam": 186.6,
+        "stand": 253.5,
+        "weight": 320.6,
+        "pan": 333
+      }
+    },
+    {
+      "w": 874,
+      "h": 402,
+      "eye": [
+        0.14,
+        0.42,
+        1.22
+      ],
+      "target": [
+        0.09,
+        0.28,
+        0
+      ],
+      "fov": 36,
+      "ticks": 406,
+      "rays": 2436,
+      "occluded": {
+        "beam": 0,
+        "stand": 0,
+        "weight": 0,
+        "pan": 0
+      },
+      "margins": {
+        "beam": 70.3,
+        "stand": 103.5,
+        "weight": 136.8,
+        "pan": 142.9
+      }
+    },
+    {
+      "w": 402,
+      "h": 874,
+      "eye": [
+        0.14,
+        0.42,
+        1.22
+      ],
+      "target": [
+        0.09,
+        0.28,
+        0
+      ],
+      "fov": 70.56609913381932,
+      "ticks": 406,
+      "rays": 2436,
+      "occluded": {
+        "beam": 0,
+        "stand": 0,
+        "weight": 0,
+        "pan": 0
+      },
+      "margins": {
+        "beam": 70.3,
+        "stand": 154.1,
+        "weight": 112.2,
+        "pan": 99.1
+      }
+    }
+  ]
+}
