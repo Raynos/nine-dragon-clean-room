@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { EAST, SHUT } from '../../src/districts/new-tower/foot';
 import { film, loadCity } from '../../tools/v3/edges-city';
-import { Walk, at, show } from '../../tools/v3/edges-walk';
+import { Walk, apart, at, show } from '../../tools/v3/edges-walk';
 
 const doors = [
   ['station', [-64, 7.2, -58.95], 0, 1],
@@ -26,29 +26,45 @@ describe.skipIf(!process.env.CITY && !existsSync(film))('the M12 and M18 doors',
           try {
             w.stand();
             expect(w.h.grounded).toBe(true);
-            let high = w.pos.y;
+            // Count from actual contact, including the time spent recovering
+            // from a release and waiting before the controller turns around.
+            let high = w.pos.y, contact = Infinity, first = Infinity;
+            let foot = { ...w.pos };
+            const step = (vx = 0, vz = 0) => {
+              w.step(vx, vz);
+              high = Math.max(high, w.pos.y);
+              if (contact === Infinity && w.h.grounded && high - w.pos.y > 1.9) {
+                contact = w.elapsed;
+                foot = { ...w.pos };
+              }
+            };
             for (let n = 0; n < 100 && w.safe; n++) {
               if (n === 7 || n === 25) w.pad.press('jump');
               if (n === 15 || n === 32) w.pad.release('jump');
-              w.step(ux, uz);
-              high = Math.max(high, w.pos.y);
+              step(ux, uz);
             }
             const hangs = w.h.st === 'hang';
             if (hangs) {
               w.pad.press('dodge');
-              w.step();
+              step();
               w.pad.release('dodge');
-              w.stand(40);
+              for (let n = 0; n < 40 && w.safe; n++) step();
             }
-            w.stand(25);
-            const landed = { ...w.pos }, t = w.elapsed;
+            for (let n = 0; n < 25 && w.safe; n++) step();
+            const landed = { ...w.pos };
             const label = [name, side, show(w.pos)].join(' ');
             expect(w.safe && w.h.grounded, label).toBe(true);
             expect(high - landed.y, label).toBeGreaterThan(1.9);
             if (!open) expect((landed.x - x) * ux + (landed.z - z) * uz, label).toBeLessThan(0);
-            expect(w.go([origin.x, y, origin.z], .42, 3), label).toBe(true);
+            expect(Number.isFinite(contact), label).toBe(true);
+            const d = apart(landed, origin);
+            expect(w.go([origin.x, y, origin.z], .42, 3, () => {
+              if (apart(w.pos, origin) < d - .22) first = Math.min(first, w.elapsed - contact);
+            }), label).toBe(true);
             w.stand(12);
-            if (process.env.EDGES_LEDGER) console.log('GATE', name, open, side, show(origin), show(landed), (high - landed.y).toFixed(2), hangs ? 'release' : 'walk', (w.elapsed - t).toFixed(2), show(w.pos), 'no-map');
+            expect(first, label).toBeLessThanOrEqual(5);
+            expect(w.elapsed - contact, label).toBeLessThanOrEqual(60);
+            if (process.env.EDGES_LEDGER) console.log('GATE', name, open, side, show(origin), show(foot), (high - foot.y).toFixed(2), hangs ? 'release' : 'walk', first.toFixed(2), (w.elapsed - contact).toFixed(2), show(w.pos), 'no-map');
             expect(w.go([x + ux * 1.8, y, z + uz * 1.8], .36, 2), label).toBe(open);
             expect(w.safe && w.h.grounded, show(w.pos)).toBe(true);
           } finally { w.end(); }
