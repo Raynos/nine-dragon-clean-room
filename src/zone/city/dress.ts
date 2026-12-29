@@ -40,6 +40,7 @@ import { once } from '../../look/one-text';
 import { CityAir } from '../../look/light/air';
 import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
+import { fitsRain, rainCopy } from '../../look/scans/runs';
 import type { District } from '../../look/light/power';
 import { circuitAt, connect } from './streets';
 import { candleLamps, candles, type Candles } from '../../look/things/candles';
@@ -130,6 +131,11 @@ export class Dress {
   /** the same for what gets thinner */
   private thins(name: 'leaves' | 'cloth' | 'awnings' | 'goods' | 'near' | 'rock', make: () => Promise<THREE.Material>): Promise<THREE.Material> { return this.kit(name, async () => thinning(await make() as THREE.MeshStandardNodeMaterial, this.over, name === 'cloth' ? undefined : name === 'near' ? SMALL : MANY[name])); }
   private wind(l: Leaves): THREE.Material { this.blown.push(l); return l.material; }
+  private packedSkin?: THREE.Material;
+  private rainSkin(): THREE.Material {
+    const { wear } = this.city;
+    return this.packedSkin ??= this.lit(thinning(scanMaterial(wear.scans, wear.dirt, this.now, { rainInMillimetres: true }), this.over));
+  }
   private lit<M extends THREE.Material>(m: M): M { (m as unknown as { lightsNode: THREE.Node }).lightsNode = this.own; return m; }
 
   /** The catalogue's materials are everybody's, missions too: they have the districts' light only while he is in the city. A city he has left lends no more: a district that
@@ -402,25 +408,53 @@ export class Dress {
     // Each set of buffers is as large as what goes into it. (They had room for 400,000 corners each, a small district's too, and a big one took a second set for the rest: 120 MB stood empty round the square, here and on the chip.) What moves has
     // a set of its own: the first ones are given back as soon as every tile is in order
     const count = (all: readonly { part: THREE.BufferGeometry }[]): { vertices: number; indices: number } => ({ vertices: all.reduce((n, t) => n + t.part.attributes.position!.count, 0), indices: all.reduce((n, t) => n + t.part.index!.count, 0) });
+    const batch = (all: readonly { part: THREE.BufferGeometry }[]): SharedMeshes => {
+      const size = count(all), by = this.city.phone && fitsRain(all) ? this.rainSkin() : this.skin;
+      const set = new SharedMeshes(by, { shadow: true, pieces: all.length, opens: () => size });
+      g.add(set.group); own.push(set);
+      return set;
+    };
+    const put = (set: SharedMeshes, id: string, part: THREE.BufferGeometry, m: THREE.Matrix4): void => {
+      if (set.material === this.packedSkin) rainCopy(part, () => set.add(id, part, m));
+      else set.add(id, part, m);
+    };
     /* (on a phone in lots, each with sets of its own: the second set was made whole for its first tile and the first one stood until the last, 113 MB in the page and as much on the chip beside what is drawn, 25 December 2026) */
     const walls = lotsOfWalls(tiled, this.city.phone ? LOT : Infinity).map((all) => {
-      const late = new Set(all), pieces = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => count(all) }), /* (in order, a tile's list is two to three times as long) */ thin = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => { if (made.size) return count([...made.values()].map((part) => ({ part }))); const { vertices, indices } = count([...late]); return { vertices, indices: Math.ceil(indices * LONGER) }; } }), /** in order, and not in the picture yet */ made = new Map<string, THREE.BufferGeometry>();
-      for (const q of [pieces, thin]) { g.add(q.group); own.push(q); } return { all, late, pieces, thin, made };
+      const late = new Set(all), pieces = batch(all), made = new Map<string, THREE.BufferGeometry>();
+      // Desktop reveals ordered tiles one by one. On a phone the complete
+      // lot arrives together, so its layout can follow the new corners.
+      let next: SharedMeshes | undefined;
+      if (!this.city.phone) {
+        next = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => {
+          const { vertices, indices } = count([...late]);
+          return { vertices, indices: Math.ceil(indices * LONGER) };
+        } });
+        g.add(next.group); own.push(next);
+      }
+      const thin = (): SharedMeshes => next ??= batch([...made.values()].map(part => ({ part })));
+      return { all, late, pieces, thin, made };
     });
     let since = performance.now(); const breath = async (): Promise<void> => { if (!slowly || performance.now() - since < 4) return; await new Promise((r) => { setTimeout(r, 16); }); since = performance.now(); };
     // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
     const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true, name = 'rest'): void => { for (const part of q) { did('streets'); const x = new THREE.Mesh(many ? whole(part) : part, by); x.userData.still = many ? 'tile' : 'own'; x.castShadow = throws; x.receiveShadow = true; g.add(x);
       if (!many) this.sent.add(part); else tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); empties(part); this.sent.add(geometry); return (start, count) => { geometry.setDrawRange(start, count); /* (an empty one is a draw all the same: the shops' goods are cut small, and most squares are too far off) */ if (many === SMALL) x.visible = count > 0; }; } }); } };
-    for (const { all, late, pieces, thin, made } of walls) for (const t of [...all]) { const { id, part } = t; did('streets'); pieces.add(id, whole(part), one); tiles.push({ name: id, geometry: part, lot: pieces, hides: (yes) => { pieces.show(id, !yes); }, puts: ({ geometry }) => { empties(part); late.delete(t);
-      /* (a phone waits until all of a lot is there: only then is it known how much room it needs, and it changes places in one go) */ if (this.city.phone) { made.set(id, geometry); pieces.show(id, true); /* (no floor asks for the old one any more) */ if (!late.size) { for (const [k, g] of made) { thin.add(k, g, one); empties(g); } made.clear(); } } else { thin.add(id, geometry, one); empties(geometry); pieces.remove(id); }
-      if (!late.size) { pieces.dispose(); tiled.length = all.length = 0; /* (or `opens` keeps every shape) */ this.sent.add(...thin.full()); } return (start, n) => { if (!made.has(id)) thin.part(id, start, n); }; } }); await breath(); }
+    for (const { all, late, pieces, thin, made } of walls) for (const t of [...all]) { const { id, part } = t; did('streets'); put(pieces, id, whole(part), one); tiles.push({ name: id, geometry: part, lot: pieces, hides: (yes) => { pieces.show(id, !yes); }, puts: ({ geometry }) => { empties(part); late.delete(t);
+      if (this.city.phone) {
+        made.set(id, geometry); pieces.show(id, true);
+        if (!late.size) {
+          const set = thin();
+          for (const [k, tile] of made) { put(set, k, tile, one); empties(tile); }
+          made.clear();
+        }
+      } else { thin().add(id, geometry, one); empties(geometry); pieces.remove(id); }
+      if (!late.size) { pieces.dispose(); tiled.length = all.length = 0; this.sent.add(...thin().full()); } return (start, n) => { if (!made.has(id)) thin().part(id, start, n); }; } }); await breath(); }
     for (const { pieces } of walls) this.sent.add(...pieces.full()); /* (on a slow phone the last tile is in order long after: until then the page held a district's walls twice, 66 and 81 MB for the Night Market, 24 December 2026) */
     if (movers.length) {
-      const all = movers.map((v) => ({ v, part: whole(v.shape.build()) })), moving = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => count(all) }); g.add(moving.group); own.push(moving);
+      const all = movers.map((v) => ({ v, part: whole(v.shape.build()) })), moving = batch(all);
       const m = new THREE.Matrix4();
       for (const [i, { v, part }] of all.entries()) {
         const id = `mover ${i}`;
-        v.at(0, m.identity()); moving.add(id, part, m); shapes.push(v.shape);
+        v.at(0, m.identity()); put(moving, id, part, m); shapes.push(v.shape);
         moves.push(followMover(v, matrix => moving.move(id, matrix), own));
       }
       this.sent.add(...moving.full());
@@ -445,6 +479,7 @@ export class Dress {
   dispose(): void {
     this.ended = true; this.tiles.length = 0; rest(); for (const id of [...this.leaving.keys()]) this.finishes(id);
     for (const q of this.all.values()) if (typeof q !== 'string') { if (!q.awake && q.lives && q.lives !== 'comes') q.lives.stop(); /* (whoever is awake the game stops) */ q.looks.end?.(); for (const o of q.own) o.dispose(); }
+    this.packedSkin?.dispose();
     for (const m of this.made.values()) void m.then((x) => x.dispose()); for (const [m, was] of this.hung) m.emissiveNode = was as typeof m.emissiveNode; this.hung.clear(); for (const m of this.borrowed) { m.lightsNode = null; m.needsUpdate = true; } this.air.dispose();
     /* (the city is left; ahead.ts has one district drawn again for his way back) */ for (const q of this.all.values()) if (typeof q !== 'string') this.undresses(q.looks); for (const id of looksNow()) forgetsLook(id); for (const id of drawnNow()) forgetsShapes(id);
     this.all.clear(); this.borrowed.clear(); this.holds.clear();

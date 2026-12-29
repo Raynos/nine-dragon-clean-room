@@ -19,6 +19,7 @@ import {
 import { normalMap } from 'three/tsl';
 import { bakeNoise } from '../noise';
 import { SCANS, type Scans } from './scans';
+import { RAIN_METRES } from './runs';
 import streaksUrl from '../painted/streaks.webp?url';
 import { normalWorld } from 'three/tsl';
 import { CALM, everWet, smooth, streaks, water, wetness as howWet } from '../near/wet';
@@ -53,6 +54,8 @@ export async function dirtPictures(): Promise<{ streaks: THREE.Texture; noise: T
 }
 
 export interface Extra {
+  /** Distances from the two edges in normalised unsigned millimetres. */
+  rainInMillimetres?: boolean;
   /** For the street alone: a mirror leaves out everything that wears this material, so walls need one without it.
    *  What a level wet face mirrors, already blurred by its roughness: added by the mirror's strength (Fresnel) */
   mirror?: (rough: N, slope: N) => N;
@@ -90,7 +93,8 @@ export function scanMaterial(scans: Scans, dirt: { streaks: THREE.Texture; noise
 function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Texture }, sky: Weather, extra: Extra): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   mat.name = 'Scanned surfaces';
-  const surf: N = attribute('aSurf', 'vec4'), paint: N = attribute('aTint', 'vec4'), run: N = attribute('aRun', 'vec2').max(0); // (at a triangle's rim the card may guess it below 0, and exp of that runs away)
+  const surf: N = attribute('aSurf', 'vec4'), paint: N = attribute('aTint', 'vec4'), pair: N = attribute('aRun', 'vec2');
+  const run: N = (extra.rainInMillimetres ? pair.mul(RAIN_METRES) : pair).max(0); // (at a triangle's rim the card may guess it below 0, and exp of that runs away)
   const layer: N = surf.x.mul(255).add(.5).floor(), plain: N = step(254.5, layer), at: N = mix(min(layer, SCANS.length - 1), float(extra.through ? SCANS.length - 1 : PLASTER), plain).toInt();
   // What is known of each scan. Every table is a uniform buffer of its own, and a chip may allow no more than 12 in one shader,
   // the lights' among them: so all of it goes into four tables of four numbers, and new numbers find room in these.
