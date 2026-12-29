@@ -98,6 +98,25 @@ At that angle the price was one draw per pass, two on desktop with the shadow. T
 
 One suspended line without an outer support is still visible in the desktop turn. `washing[403]` in the existing city motion data runs from (219.3, 401.7, −239.5) to (220.1, 401.7, −251). That end extends beyond the cliff. The line is outside the local makers’ lot. The phone tier skips it. The source and both return views are retained for the city pass.
 
+## Return to the same edge after the shift
+
+At `1b06f7e9` a pale grip sits across the drum at (193.28, 395.96, −242.273), with bare cane beyond the wrapping where the palms rest. Some windward slats have stayed dark. The first moving part now submits the whole wing, patch and clipped shadow together. One frame can no longer show the old cut after the repair. The static addition is now 4,674 triangles within 172,666 for the makers, 622 moving and 13 or 14 projected. The district still has 304 solids. With the same packed film **213 tests in 13 suites passed**, including the six views, both levels of detail, a same-frame repair, 80 moving shade bounds, the 2,019 edge launches and [the route under the deck](../../../../../tests/v3/sail-court-walk.test.ts).
+
+| [Noon, touch portrait](sail-court/noon.jpg) | [After midnight, desktop](sail-court/night.jpg) |
+| --- | --- |
+| ![The working flyer and tether seen back across the chalk in hard sun.](sail-court/noon.jpg) | ![The same turn with the reel parked, the flyer gone and the audience beyond the handrail.](sail-court/night.jpg) |
+
+Both walks began on the outer rock at (197, 395.05, −246) using the completed-story fixture. The night walk used its saved clock. The day walk changed the same fixture’s time to 2,160 seconds, 12.50 hours. These are fresh `/one/` entries at two times. I did not wait through a full night. Neither opened the red bundle. Both kept 1,102 health and 2,710 coins. Both recorded zero warnings or page errors. The noon portrait panel covers part of the high kite on first arrival and some sunlit chalk loses its texture. The edge turn exposes the full length of line. In the night turn the reel, worn arcs, spectator and lit homes remain.
+
+| Walk | Distance | Samples | Draws mean / p95 | Triangles mean / p95 | Stationary callbacks ms p50 / p95 / max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Desktop at 0.72 h | 48.21 m | 258 | 221.29 / 363 | 1,522,200 / 2,810,511 | 33.4 / 50.1 / 1,049.9 |
+| Touch portrait at 12.52 h | 47.71 m | 213 | 178.62 / 279 | 1,013,008 / 1,858,804 | 33.4 / 50 / 66.6 |
+
+The desktop run lost over a second between two browser callbacks. The trace preserves that stall. I cannot attribute it to one part of the scene. For the final fixed view the desktop kit recorded 298 draws / 1,970,840 triangles, portrait 200 / 1,182,296 and landscape 268 / 1,458,455. Median / p95 through GPU completion were 9.9 / 11, 7 / 12 and 13.4 / 25.7 ms respectively. The last pass included other changes on the shared tree. Use the paired comparison above to measure the catalogue split.
+
+At the south opening the desktop player crossed from z −101 towards −90.4 and back at x 175.8, 177.3, 178.8 and 180.3. The eight crossings covered 91.94 m with 208 health throughout, no warnings or errors and the HUD visible. The 401 samples had 220.24 / 391 mean / p95 calls and 1,227,578 / 2,163,150 triangles. The fixed-tick suite keeps checking jump timings there.
+
 ## A second, lower edge on the washers’ lift
 
 The walking map above the railing at (174.43, 267.98, −57.48) allows 6.33 m of clearance. The [old data](../../../../../src/zone/city/edges/878defec/kite-lift.json) extended the unseen barrier 8.77 m above that point. Generating it from the current floor map at `33c8c4a0` changed this single height. The new top sits at 274.31 m. The city’s physical stairs and the rest of the rails are unchanged.
@@ -113,8 +132,11 @@ node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/benches" desktop 
 node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/rock" portrait outer
 node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/return" landscape court
 node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/below" desktop flight
+node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/south" desktop south
+node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/night" desktop midnight
+node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/noon" portrait noon
 ```
 
 Each invocation closes its browser. After the GPU job, run [the summary](../../../../../tools/v3/sail-court-stats.mjs) in the CPU queue with one directory per attempt. For the fixed views use [the private gaps kit](../PROOF.md) and `gaps/gap-kite-roofs` on all three layouts. [The extra eyes](../../../../../tools/v3/sail-court-views.mjs) append only to the private kit. They leave the first frame intact. To exercise the packed launch test set `KITE_CITY=.vite/films/878defec-7f242b7d.city.gz` in the test environment.
 
-The evidence folder keeps seven unedited frames. The full live traces, fixed measures, camera records, unsuccessful takes and numerical checks for this session are in `/tmp/nine-dragon-v3-live.1xQCrZ/lanes/breath/kite/`. The first control is `before1`, the original catalogue with the new court is `after1`. The failed umbrella take is `after1-flight` and the second is `after1-flight2`. The lower rail controls are `oldrail.log`, `rails.log` and `rails-check.log`.
+The evidence folder keeps nine unedited frames. The full live traces, fixed measures, camera records, unsuccessful takes and numerical checks for this session are in `/tmp/nine-dragon-v3-live.1xQCrZ/lanes/breath/kite/`. The first control is `before1`, the original catalogue with the new court is `after1`. The failed umbrella take is `after1-flight` and the second is `after1-flight2`. The lower rail controls are `oldrail.log`, `rails.log` and `rails-check.log`. The split uses `after2`, the final return `after3`. Packed tests and triangle counts are in `frame-packed.log` and `counts3.log`.
