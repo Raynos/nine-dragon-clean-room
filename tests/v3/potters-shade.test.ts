@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { SpringCamera } from '../../src/actors/camera';
 import { ferries, returns } from '../../src/districts/tile-post/potters-shade-stamps';
 import { Shape } from '../../src/look/parts/shape';
 import { M } from '../../src/metrics';
@@ -7,6 +8,7 @@ import { whose } from '../../src/zone/city/district';
 import { groundOf } from '../../src/zone/city/territory';
 import { film, loadCity, type Scene } from '../../tools/v3/edges-city';
 import { Walk, at, show, type Point } from '../../tools/v3/edges-walk';
+import { nearTheEye } from './potters-shade-optics';
 
 const stage: Point = [-1.5, 64.25, -141];
 const high: Point = [14.5, 99.18, -155];
@@ -19,6 +21,11 @@ const bank: Point[] = [
   [-46.2, 67.85, -159.1], [-37.2, 67.8, -159.1], [-30.5, 64.37, -159.5],
   [-31, 64.03, -157], [-32.5, 64.03, -155], [-18, 64.01, -148],
   [-7, 64.2, -142.5], ...path.slice(0, 3),
+];
+const under: Point[] = [
+  [1, 64.05, -153], [-2.5, 64.03, -152.23], [-4.35, 64.2, -151.99],
+  [-5.36, 64.2, -151.77], [-5.42, 64.2, -150.72], [-5.86, 64.2, -144.52],
+  [-6.02, 64.2, -142.42], ...path.slice(0, 3),
 ];
 
 test('the spiral and the narrow lane belong to Riverside, outside the named streets', () => {
@@ -92,14 +99,59 @@ describe.runIf(existsSync(film))('the two shades under the spiral', () => {
       } finally { w.end(); }
     });
 
-  for (const reverse of [false, true]) test('across the river and down the east bank, reverse=' + reverse, () => {
-    const stops = reverse ? [...bank].reverse() : bank;
-    const w = new Walk(scene, at(stops[0]!), false);
+  for (const [way, route] of [['east bank', bank], ['under the spiral', under]] as const) {
+    for (const reverse of [false, true]) test(way + ', reverse=' + reverse, () => {
+      const stops = reverse ? [...route].reverse() : route;
+      const w = new Walk(scene, at(stops[0]!), false);
+      try {
+        w.stand();
+        for (const goal of stops.slice(1)) expect(w.go(goal, .26, 5), show(w.pos)).toBe(true);
+        w.stand();
+        expect(w.safe && w.h.grounded && w.h.vital.hp === 100).toBe(true);
+      } finally { w.end(); }
+    });
+  }
+
+  for (const [screen, aspect] of [
+    ['desktop', 1440 / 900], ['portrait', 402 / 874], ['landscape', 874 / 402],
+  ] as const) test('a full turn each way between the two shoulders and out again on ' + screen, () => {
+    const eye = new SpringCamera(scene.place.phys);
+    const w = new Walk(scene, at(stage), false);
     try {
       w.stand();
-      for (const goal of stops.slice(1)) expect(w.go(goal, .26, 5), show(w.pos)).toBe(true);
+      eye.pitch = -.1;
+      const old = nearTheEye(true), fitted = nearTheEye(false);
+      let then = 0;
+      const now: string[] = [];
+      let seen = 0, shown = 0, least = Infinity, pressed = 0;
+      const frames = 180;
+      for (const direction of [-1, 1]) {
+        for (let i = 0; i < frames; i++) {
+          eye.turn(direction * Math.PI * 2 / frames, 0);
+          eye.update(1 / 30, w.pos, aspect);
+          least = Math.min(least, eye.arm);
+          if (eye.sees(w.pos, aspect)) seen++;
+          if (eye.heroShown) shown++;
+          if (old(eye.eye)) then++;
+          const at = fitted(eye.eye);
+          if (at) now.push(at);
+          if (scene.place.phys.holds(M.lensRadius - .005, eye.eye)) pressed++;
+        }
+      }
+      expect(w.go([-1.22, 64.2, -141.11], .16)).toBe(true);
+      for (const stop of path.slice(4)) {
+        expect(w.go(stop, .18, 3, () => eye.update(M.tick, w.pos, aspect))).toBe(true);
+      }
       w.stand();
-      expect(w.safe && w.h.grounded && w.h.vital.hp === 100).toBe(true);
+      // Look back across the flat side of the building after clearing the corner.
+      eye.turn(eye.yaw - 1.95, 0);
+      for (let i = 0; i < 60; i++) eye.update(1 / 30, w.pos, aspect);
+      console.log({ screen, frames: 2 * frames, least, seen, shown, pressed, then, now: now.length, back: eye.arm });
+      expect(now).toEqual([]);
+      expect(then).toBeGreaterThan(now.length);
+      expect(least).toBeLessThan(1.6);
+      expect(eye.sees(w.pos, aspect)).toBe(true);
+      expect(eye.arm).toBeGreaterThan(least + 1);
     } finally { w.end(); }
   });
 

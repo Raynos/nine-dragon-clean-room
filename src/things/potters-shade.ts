@@ -2,7 +2,7 @@
 // The body's long side and the roof have independent turns in the film.
 // Keep the existing collision outline legible even through the opening.
 import { Shape, type V3 } from '../look/parts/shape';
-import { BARE, BRASS, CHINA, DARK, ENAMEL, RED_WOOD, STEEL, WOOD, bowl, dyed, painted, turned } from '../look/things/make';
+import { BARE, CHINA, DARK, ENAMEL, RED_WOOD, STEEL, WOOD, bowl, dye, dyed, painted, turned } from '../look/things/make';
 import type { Part } from '../zone/city/painted';
 import { Cloth } from './cloth';
 import { PLANK, ROPE, type Form, type Level } from './forms';
@@ -11,7 +11,9 @@ const clay = dyed([.59, .184, .065], { grime: .33, wet: .22 });
 const slip = dyed([.88, .56, .31], { grime: .24, wet: .18 });
 const ink = painted([.035, .199, .19], { grime: .38, wet: .36 });
 const cord = dyed([.88, .42, .07], { wet: .55 });
-const FOOT = -1.1, SILL = FOOT + .80;
+// The river leaves the exposed brass dull, especially at the shoe.
+export const tarnished = dyed([.61, .346, .091], { metal: .26, wet: .56, grime: .31 });
+const FOOT = -1.1, SILL = FOOT + .80, POST = 1.54;
 const DEG = Math.PI / 180;
 
 // A blue sampan with a triangular sail recurs here and at the crossing.
@@ -33,7 +35,7 @@ function canopy(c: Cloth, s: Shape, angle: number, high: boolean, level: Level) 
   const at = (u: number, v: number, fall = 0): V3 => {
     const x = (u - .5) * 4.4, z = (v - .5) * 3.6;
     const sag = Math.sin(u * Math.PI) * Math.abs(v - .5);
-    return [x * co + z * si, 1.66 + (high ? .035 : -.045) - .074 * Math.abs(2 * v - 1) - .058 * sag - fall, z * co - x * si];
+    return [x * co + z * si, (high ? 1.714 : 1.654) - .04 * Math.abs(2 * v - 1) - .017 * sag - fall, z * co - x * si];
   };
   const n = [14, 5, 2][level]!;
   c.lit = { clean: .17 };
@@ -45,20 +47,22 @@ function canopy(c: Cloth, s: Shape, angle: number, high: boolean, level: Level) 
     c.lit = { hue: [.69, .68, .59] };
     c.sheet(n, level ? 1 : 3, (u, t) => {
       const x = side ? u : 1 - u;
-      const [a, b, d] = at(x, side, (.178 + .021 * Math.sin(x * 29)) * t);
-      const lip = (side ? 1 : -1) * t * t * .055;
+      // Fold back the old fringe where the camera moves under the cap.
+      const [a, b, d] = at(x, side, (.051 + .008 * Math.sin(x * 29)) * t);
+      const lip = (side ? -1 : 1) * t * t * .027;
       return { at: [a + si * lip, b, d + co * lip], u: x * 4.4, v: .19 * t,
         pale: t > .87 ? .8 : 0, shade: .93, wet: t, loose: .5 * t };
     });
     if (!level) {
-      s.tube([at(.015, side, .11), at(.5, side, .095), at(.985, side, .11)], .021, WOOD, 6);
-      s.tube([at(side, .014, .083), at(side, .5, .08), at(side, .986, .083)], .021, WOOD, 6);
+      const edge = side ? .988 : .012;
+      s.tube([at(.015, edge, .031), at(.5, edge, .029), at(.985, edge, .031)], .021, WOOD, 6);
+      s.tube([at(edge, .014, .028), at(edge, .5, .035), at(edge, .986, .028)], .021, WOOD, 6);
     }
   }
   if (level === 2) return;
   // The two tops are skewed against their posts. A batten's end may be
   // inboard of its post, so take each brace to a seat under that roof.
-  for (const x of [-1.574, 1.574]) for (const z of [-1.052, 1.052]) {
+  for (const x of [-POST, POST]) for (const z of [-1.052, 1.052]) {
     const u = .5 + (x * co - z * si) / 4.4;
     const v = Math.min(.957, Math.max(.043, .5 + (x * si + z * co) / 3.6));
     s.tube([[x, 1.42, z], at(u, v, .009)], .039, WOOD, 5);
@@ -128,7 +132,14 @@ function drying(s: Shape, pots: boolean) {
     for (let i = 0; i < 9; i++) {
       const x = -.83 + i * .205;
       s.at([x, y + .054, .79], 26 + 4 * (i % 3), () => {
-        s.box([-.022, 0, -.10], [.022, .244, .094], i % 3 ? clay : slip, { top: CHINA });
+        const y1 = .244 - .004 * (i % 4);
+        s.box([-.022, 0, -.10], [.022, y1, .094], dye(i % 3 ? clay : slip, .81 + (7*i % 5) * .075),
+          { top: CHINA, bevel: .004 });
+        // Test a brushload on the edge before firing the glaze.
+        if (i !== 3 && i !== 7) {
+          const t = .158 + .012 * (i % 4);
+          s.tube([[-.02, t, .094], [.006, t + .012, .094], [.022, t + .01, .087]], .009, ink, 4);
+        }
       });
     }
     imprint(s, [-.73, y + .22, .975], 5, .145);
@@ -160,7 +171,7 @@ function shed(angle: number, pots: boolean, level: Level): Form {
         u: 2 * u, v: v * .7, wet: v * .56, loose: .26 * v, shade: .81 + .14 * Math.cos(u * 21) };
     });
     for (const end of [-1, 1]) {
-      const x = 1.574 * side, z = 1.052 * end;
+      const x = POST * side, z = 1.052 * end;
       if (level === 2) {
         c.lit = { is: 'goods', plain: true, hue: [.14, .09, .047] };
         c.box([x - .06, SILL, z - .06], [x + .06, 1.584, z + .06]);
@@ -168,9 +179,9 @@ function shed(angle: number, pots: boolean, level: Level): Form {
       }
       s.box([x - .048, FOOT, z - .047], [x + .048, 1.49, z + .047], end === side ? RED_WOOD : WOOD);
       if (!level) {
-        s.box([x - .069, FOOT, z - .069], [x + .069, FOOT + .159, z + .069], STEEL, { top: BRASS });
+        s.box([x - .069, FOOT, z - .069], [x + .069, FOOT + .159, z + .069], STEEL, { top: tarnished });
         s.tube([[x, .983, z], [x - .4 * side, 1.366, z]], .036, PLANK, 5);
-        s.box([x - .055, .95, z - .056], [x + .055, 1.035, z + .056], BRASS);
+        s.box([x - .055, .95, z - .056], [x + .055, 1.035, z + .056], tarnished);
       }
     }
     if (level === 2) continue;

@@ -2,8 +2,8 @@
 // colour of the sail from the quay to the press, then around the back
 // to the next whole tile under the spiral.
 import type { Shape, V3 } from '../../look/parts/shape';
-import { BRASS, DARK, STEEL, dye, p, painted } from '../../look/things/make';
-import { imprint } from '../../things/potters-shade';
+import { DARK, STEEL, dye, p, painted } from '../../look/things/make';
+import { imprint, tarnished } from '../../things/potters-shade';
 
 const baked = p('tile-brown', [1.2, .61, .37], { wet: .53, grime: .41 });
 const pale = p('tile-worn', [1.24, 1.19, .91], { wet: .42, grime: .24 });
@@ -39,7 +39,7 @@ function repair(s: Shape, path: Stop[], phone: boolean) {
             const q = (a + b) / 2 + side * .046;
             s.box([q - .01, .01, -.017], [q + .01, .015, .017], DARK, { skip: 'y' });
           }
-          if (wear) s.box([a + step * .23, .012, -.007], [b - step * .23, .017, .006], BRASS, { skip: 'y' });
+          if (wear) s.box([a + step * .23, .012, -.007], [b - step * .23, .017, .006], tarnished, { skip: 'y' });
         } else if (!phone && wear > 7) {
           s.tube([[a + .046, .012, -.075], [a + .087, .012, -.018], [a + .072, .012, .021]], .004, seam, 3);
         }
@@ -52,7 +52,7 @@ function outlet(s: Shape, x: number, z: number, turn: number) {
   s.at([x, deck, z], turn, () => {
     s.box([-.376, -.185, -.018], [.376, -.012, .008], STEEL, { bevel: .006 });
     s.box([-.337, -.146, .007], [.337, -.044, .011], DARK);
-    for (let i = -4; i <= 4; i++) s.box([i * .073 - .009, -.176, .009], [i * .073 + .009, -.03, .019], BRASS);
+    for (let i = -4; i <= 4; i++) s.box([i * .073 - .009, -.176, .009], [i * .073 + .009, -.03, .019], tarnished);
     for (const d of [-1, 1]) {
       const u = .273 * d;
       s.box([u - .088, -.005, -.227], [u + .088, .011, .006], pale, { skip: 'y' });
@@ -73,7 +73,7 @@ function seal(s: Shape, at: V3, turn: number, down = false): void {
     line([[.027, -.131], [.128, .013], [.027, .013]]);
     for (const d of [-1, 1]) {
       const a = .194 * d * r;
-      s.tube([[a, k * .009, a], [a, k * .016, a]], .014*r, BRASS, 6, true);
+      s.tube([[a, k * .009, a], [a, k * .016, a]], .014*r, tarnished, 6, true);
     }
   });
 }
@@ -101,7 +101,7 @@ export function ferries(s: Shape, phone: boolean): void {
       imprint(s, [0, -.017, 1.331], 0, .155);
       for (const k of [.505, .72]) {
         s.box([k - .023, -.228, .219], [k + .023, -.198, 1.321], STEEL);
-        s.box([k - .024, -.228, 1.314], [k + .024, .144, 1.335], BRASS);
+        s.box([k - .024, -.228, 1.314], [k + .024, .144, 1.335], tarnished);
       }
       seal(s, [.61, -.2, .705], 180, true);
       // Leave clear space at the top and bottom tread.
