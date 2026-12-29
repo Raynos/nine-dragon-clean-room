@@ -29,6 +29,7 @@ const OUT: Readonly<Record<string, string>> = {
   'src/zone/neighbourhood/hands.ts': 'the lens stays free and keeps the stick. Pull back to leave a dial or bell. The Use prompt will also finish at the mark',
   'src/zone/neighbourhood/engine-row/hands.ts': 'the stick stays free. Pull back to leave the wheel, shade or handover, or wait 16 s without holding the prompt',
   'src/zone/neighbourhood/four-towers/hands.ts': 'the nod ends by itself after 1.25 s',
+  'src/zone/neighbourhood/west-market/hands.ts': 'Get up appears after sitting down for 0.48 s. Tap it or move the stick to leave.',
   'src/zone/open/sling.ts': 'no lens, the stick pumps and brakes. Even untouched or braking all the way the sling reaches the other landing and stands him up',
   'src/zone/open/radio.ts': 'a finger turns the knob, and Let go can be tapped',
   'src/zone/rooms/hands.ts': 'a finger drawn down over the picture, or 16 s of nothing; and Let go can be tapped wherever the button has no other use',

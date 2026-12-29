@@ -128,3 +128,31 @@ test('an actual clear landing offers the non-bell finish with no second payment'
   expect(q.life.read(BASKET)).toMatchObject({ result:'won', choice:'public' });
   expect(q.awards).toEqual(['The Weight of the Basket']);
 });
+
+test('the roof seat has a real Get up action and a stick exit, separate from sitting down', () => {
+  for (const stick of [false,true]) {
+    const q = fixture('secret/west-market/shoe', 'seat', stops.seat);
+    let pressed = true, released = false;
+    const input = {
+      move:{x:0,y:0},
+      consume: () => { const old = pressed; pressed = false; return old; },
+      letGo() { released = true; },
+    };
+    const plays = (p: import('../../pages/one/types').Playing) => {
+      expect(p.tick(.22)).toBe('on');
+      expect(p.prompt).toBeNull();
+      pressed = false;
+      expect(p.tick(.31)).toBe('on');
+      expect(p.prompt).toMatchObject({press:'interact',text:'Get up'});
+      if (stick) input.move.x = .84;
+      else pressed = true;
+      expect(p.tick(.02)).toBe('done');
+      p.stop();
+      return true;
+    };
+    Object.assign(q.o, { input, plays });
+    q.press();
+    expect(released).toBe(true);
+    expect(q.awards).toEqual([]);
+  }
+});
