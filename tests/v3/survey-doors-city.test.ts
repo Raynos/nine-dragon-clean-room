@@ -2,9 +2,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, test } from 'vitest';
 import now from '../../pages/city/now.json';
-import type { Vec } from '../../src/core/hook';
 import { Place } from '../../src/core/place';
-import { M } from '../../src/metrics';
+import { step } from './survey-walk';
 import type { Packed } from '../../src/page/city-file';
 import { columns, standing } from '../../src/zone/city/bake';
 import { whose } from '../../src/zone/city/district';
@@ -14,21 +13,6 @@ import { Bot } from '../bot';
 import { streets } from './survey-doors';
 
 const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
-function step(agent: Bot, to: Vec, tolerance = .155): void {
-  const p = agent.hero.pos;
-  for (let k = 0; k < 4 / M.tick; k++) {
-    const x = to.x - p.x, z = to.z - p.z, d = Math.hypot(x, z);
-    if (d < tolerance) {
-      agent.stick(0, 0); agent.run(.21);
-      if (!agent.hero.grounded || Math.abs(p.y - to.y) > .29) throw new Error('No landing ' + JSON.stringify(p));
-      return;
-    }
-    const gain = Math.min(.62 / d, 1.18);
-    agent.stick(x * gain, z * gain);
-    agent.tick();
-  }
-  throw new Error('Blocked at ' + JSON.stringify(p) + ' going to ' + JSON.stringify(to));
-}
 
 test.runIf(existsSync(film))('enter from real city pavement and return on foot through each opening, including back gates', async () => {
   const groups = await streets();

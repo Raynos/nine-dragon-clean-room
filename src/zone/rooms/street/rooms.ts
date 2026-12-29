@@ -15,6 +15,8 @@ export interface Life {
   trim: RGB;
   cloth: RGB;
   warm: RGB;
+  /** Public foot crossings without delivery carts have their own flooring. */
+  footway?: boolean;
 }
 
 function rearWall(boxes: readonly Box[], q: StreetSite): Box[] {
@@ -56,7 +58,10 @@ function drawClear(s: Shape, made: Made, q: StreetSite, life: Life, phone: boole
     s.box([x - .024, STEP, rear], [x + .024, h, -REVEAL], finish.low);
     s.box([x - .032, h, rear], [x + .032, h + .046, -REVEAL], trim);
   }
-  if (q.rear) {
+  if (q.rear && life.footway) {
+    const outer = q.hole.wide / 2 - .12;
+    for (const x of [-outer, outer]) s.box([x - .035, STEP, rear - WALL], [x + .035, STEP + .005, 0], trim);
+  } else if (q.rear) {
     // Continuous brass at wheel spacing marks the old trolley track.
     for (const x of [-.36, .36]) s.box([x - .023, STEP, rear - WALL], [x + .023, STEP + .006, 0], BRASS);
     const side = seed % 2 ? 1 : -1, x = side * (half - .09);
