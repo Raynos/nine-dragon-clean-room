@@ -42,7 +42,9 @@ const COMMON = 941 / Math.tan((23 * Math.PI) / 180);
 const CLOSE = 22;
 /** who has a body counts as nearer than they are, so that it does not go to and fro; and nobody nearer than that is a figure, if anybody farther off has a body like them (m) */
 const KEEP = 0.8, ANY = 12; /** the looks that wear an apron: whoever sells is given a body with one, if any can be had */ const APRONS: ReadonlySet<LookId> = new Set<LookId>(['bun', 'skewer']);
-/** m: whoever is in the picture and nearer than this keeps the body they have, whoever comes: else they turn into somebody else before one's eyes */ const HELD = 12;
+/** m: keep a visible body this close. In a full market, leave the last metre
+ *  outside speaking distance as a margin before lending it to someone nearer. */
+const HELD = 12, SPEAK = 3;
 /** bodies farther off than these move on every second frame, and on every third (m) */
 const HALF = 9, THIRD = 17;
 /** Whoever stands or sits gets a pose only once in so many seconds, near, farther than HALF and farther than THIRD, and goes from one to the next in the pictures between (Body.glides). Whose hands
@@ -65,6 +67,8 @@ export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonl
 /** Bodies past six metres have the light shader (lite.ts): five judges saw no loss (22 December). Off only to measure what it saves; set it before anybody is made */
 export const LITE = { on: true };
 export interface ViewOptions {
+  /** Follow people within speaking distance as well as close to the camera. */
+  player?: () => Vec;
   /** a finished head (src/faces) for whoever is cut under that name */ heads?: Readonly<Record<string, string>>; /** how many of the roster */ bodies?: number; /** figures of one look, at most */ most?: number;
   roster?: readonly Wanted[]; dye?: (seed: number, kind: string) => Dye;
   /** dark cloth, and no shadows in the lamps' own pictures: the floor's shade does that */ night?: boolean;
@@ -75,11 +79,13 @@ export interface ViewOptions {
 }
 /** a hat goes on nobody who has something on their head */
 const covered = (o: Outfit | undefined): boolean => !o || !!(o.hat || o.cap);
-const OWN = new Set<string>(), WORN: RGB = [0.02, 0.02, 0.022];
-interface One { a: Live; key: string; look: LookId; dye: Dye; tall: number; beat: number; /** m */ far: number; /** m before a common lens */ near: number; rank: number; /** in the picture, or no more than 4 m beside it */ inSight: boolean; seen: boolean }
+const WORN: RGB = [0.02, 0.02, 0.022];
+interface One { a: Live; key: string; look: LookId; dye: Dye; tall: number; beat: number; /** m */ far: number; /** m before a common lens */ near: number; /** m to the player or the lens */ reach: number; rank: number; /** in the picture, or no more than 4 m beside it */ inSight: boolean; seen: boolean }
 interface Shown { x: number; y: number; z: number; facing: number; vx: number; vz: number; round: number; frame: number }
 
 export class CrowdView {
+  /** A named body belongs to one resident of this crowd alone. */
+  private readonly reserved = new Set<string>();
   readonly group = new THREE.Group();
   /** what the last frame drew, and ms it took to say so */
   readonly seen = { bodies: 0, fine: 0, figures: 0, specks: 0, shapes: 0, ms: 0 };
@@ -165,25 +171,36 @@ export class CrowdView {
     this.frame++; this.bones.turnOver(); this.pace += (Math.min(0.1, dt) - this.pace) * 0.1;
     this.shapes?.frame(seconds);
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse), this.camera.coordinateSystem);
-    const { zoom, small, specks } = this, has = new Set(pool.map((b) => b.who)), all: One[] = [], reach = specks ? AFAR : PHONE ? NEARER : FAR;
+    const player = this.o.player?.(), { zoom, small, specks } = this, has = new Set(pool.map((b) => b.who)), all: One[] = [], limit = specks ? AFAR : PHONE ? NEARER : FAR;
     if (specks) {
       const given = tiny?.(); if (given === null) specks.again(seconds); else specks.begin(seconds);
       // (they stay for a few pictures: as many round it as may come into it until then)
       if (given) { for (const a of given) if (this.inSight(a.pos.x, a.pos.y, a.pos.z, 2 + Math.hypot(a.pos.x - eye.x, a.pos.y - eye.y, a.pos.z - eye.z) * 0.105)) this.speck(a, seconds); specks.keeps(); }
     }
     for (const a of street) {
+      if (a.body) this.reserved.add(a.body);
       const ox = a.pos.x - eye.x, oy = a.pos.y - eye.y, oz = a.pos.z - eye.z, far = Math.sqrt(ox * ox + oy * oy + oz * oz); // (of a market's 700, for every picture: Math.hypot takes several times as long)
-      if (far > reach) continue;
+      if (far > limit) continue;
       if (specks && far > small && !has.has(a.who.id)) {
         if (this.inSight(a.pos.x, a.pos.y, a.pos.z, 1)) this.speck(a, seconds); continue;
       }
       // (4 m round them: a long evening shadow comes into the picture before its owner does)
-      const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4), near = far / zoom, had = has.has(a.who.id);
+      const inSight = this.inSight(a.pos.x, a.pos.y, a.pos.z, 4), had = has.has(a.who.id);
+      // In the market the lens can sit a whole aisle behind the customer.
+      // Preserve the six fine places. Within three metres a face qualifies
+      // for the near light (six metres in body.ts), even on a short screen.
+      let near = far / zoom, reach = Infinity;
+      if (player && inSight && far < HELD) {
+        const dx = a.pos.x - player.x, dy = a.pos.y - player.y, dz = a.pos.z - player.z;
+        reach = Math.sqrt(Math.min(dx * dx + dy * dy + dz * dz, ox * ox + (oy + 1.5) ** 2 + oz * oz));
+        // Body.close switches to the whole material below 5.52 m.
+        near = Math.min(near, 1.8 * reach);
+      }
       // (whoever is neither in the picture nor near enough for a body is not reckoned at all: in the market that is most of its 700)
       if (!inSight && !had && ((near >= REACH && far >= FINE) || (a.many && near > MANY))) continue;
       const is = this.is(a), { look, dye, tall, beat } = is; if (PHONE && far > CLEAR && FOLK.hides) { is.row = FOLK.hides(a.pos.x, a.pos.y, a.pos.z) ? is.row + 1 : 0; if (is.row >= SURE) continue; }
       const seen = inSight && this.inSight(a.pos.x, a.pos.y, a.pos.z, 1);
-      all.push({ a, key: a.who.id, look, dye, tall, beat, far, near, seen, inSight, rank: near * (had ? KEEP : 1) + (seen ? 0 : inSight ? CLOSE : REACH + 10) });   // (whoever is in the picture comes first)
+      all.push({ a, key: a.who.id, look, dye, tall, beat, far, near, reach, seen, inSight, rank: near * (had ? KEEP : 1) + (seen ? 0 : inSight ? CLOSE : REACH + 10) });   // (whoever is in the picture comes first)
     }
     all.sort((p, q) => p.rank - q.rank);
     const got = this.hand(all.filter((x) => (x.near < REACH || x.far < FINE) && !(x.a.many && x.near * (has.has(x.key) ? KEEP : 1) > MANY)));
@@ -226,21 +243,39 @@ export class CrowdView {
 
   /** Who gets which body: whoever has one keeps it, then the nearest first. Those left over go to people who are nearly right for them (town/looks.ts, like) */
   private hand(want: readonly One[]): Map<string, Body> {
-    const got = new Map<string, Body>(), free = new Set(this.pool), named = new Set(this.pool.map((b) => b.key));
-    // (a body that is somebody's own is nobody else's)
-    for (const b of this.pool) if (OWN.has(b.key)) free.delete(b);
-    const whose = new Map<string, Body>(); for (const b of this.pool) if (b.who && !whose.has(b.who)) whose.set(b.who, b);
+    const got = new Map<string, Body>(), free = new Set(this.pool), own = this.reserved;
+    const named = new Map<string, Body>(), whose = new Map<string, Body>();
+    for (const b of this.pool) {
+      if (own.has(b.key)) { named.set(b.key, b); free.delete(b); }
+      else if (b.who) whose.set(b.who, b);
+    }
     const held = (x: One): boolean => x.seen && Math.min(x.near, x.far) < HELD, sells = (x: One): boolean => x.a.who.role === 'vendor' && APRONS.has(x.look);
-    // (whoever sells in a body without an apron asks for a better one, as long as he does not see them change: so theirs is put by)
-    const by = new Map<string, Body>(); for (const x of want) { const b = whose.get(x.key); if (b) { (sells(x) && !b.o.outfit.apron && !held(x) && !OWN.has(b.key) ? by : got).set(x.key, b); free.delete(b); } }
+    // Let the distant edge of a full crowd yield to a new arrival. Keep a
+    // metre between the thresholds so two neighbours never trade every frame.
+    const yields = (y: One, x: One): boolean => !held(y) || (x.seen && x.reach < SPEAK && y.reach > SPEAK + 1);
     const give = (x: One, b: Body): void => { free.delete(b); b.give(x.key, x.a.job, x.dye); got.set(x.key, b); };
-    for (const x of want) if (x.a.body && named.has(x.a.body)) { OWN.add(x.a.body); const b = this.pool.find((k) => k.key === x.a.body)!; if (b.who !== x.key) give(x, b); else got.set(x.key, b); free.delete(b); }
+    const by = new Map<string, Body>();
+    for (const x of want) {
+      const mine = x.a.body && named.get(x.a.body);
+      if (mine) {
+        if (mine.who !== x.key) give(x, mine); else got.set(x.key, mine);
+        named.delete(mine.key);
+        continue;
+      }
+      const old = whose.get(x.key);
+      if (!old) continue;
+      // Only ask for a different apron while the seller is out of sight.
+      (sells(x) && !old.o.outfit.apron && !held(x) ? by : got).set(x.key, old);
+      free.delete(old);
+    }
+    // A reserved body off duty must leave the picture too.
+    for (const b of named.values()) b.who = null;
     // (they choose first, but only those who are near enough for a body anyway: nobody nearer goes without one for it. From somebody who does not sell they take it in exchange for their own)
     for (let n = 0; n < Math.min(want.length, this.pool.length); n++) {
       const x = want[n]; if (got.has(x.key) || !sells(x)) continue;
       const old = by.get(x.key), fits = (b: Body): boolean => !!b.o.outfit.apron && like(b.look, x.look); let b = [...free].find(fits);
       if (!b) for (let i = want.length - 1; i >= 0; i--) {
-        const y = want[i], h = got.get(y.key), swaps = !!old && !sells(y) && like(old.look, y.look); if (!h || !fits(h) || OWN.has(h.key) || held(y) || !(i > n || swaps)) continue;
+        const y = want[i], h = got.get(y.key), swaps = !!old && !sells(y) && like(old.look, y.look); if (!h || !fits(h) || own.has(h.key) || held(y) || !(i > n || swaps)) continue;
         b = h; got.delete(y.key); if (swaps) { by.delete(x.key); give(y, old); } break;
       }
       if (b) give(x, b);
@@ -249,22 +284,22 @@ export class CrowdView {
     for (const x of want) {
       if (got.has(x.key)) continue;
       let b = [...free].find((k) => k.look === x.look);
-      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h?.look === x.look && !OWN.has(h.key) && !held(want[i])) { b = h; got.delete(want[i].key); break; } }
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h?.look === x.look && !own.has(h.key) && yields(want[i], x)) { b = h; got.delete(want[i].key); break; } }
       if (b) give(x, b);
     }
     for (const x of want) {
       if (got.has(x.key)) continue;
       let b = [...free].find((k) => like(k.look, x.look));
       // (whoever is behind the camera can do without)
-      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && !held(want[i]) && like(h.look, x.look) && (x.near < ANY || (x.seen && !want[i].seen))) { b = h; got.delete(want[i].key); break; } }
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !own.has(h.key) && yields(want[i], x) && like(h.look, x.look) && (x.near < ANY || (x.seen && !want[i].seen))) { b = h; got.delete(want[i].key); break; } }
       if (b) give(x, b);
     }
     // (whoever is close in the picture and still has none takes any that is their size, from somebody farther off if need be)
     for (const x of want) {
       if (got.has(x.key) || !x.seen || x.near > CLOSE) continue;
       const fits = (b: Body): boolean => (b.look === 'child') === (x.look === 'child');
-      let b = [...free].find((k) => !OWN.has(k.key) && fits(k));
-      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !OWN.has(h.key) && !held(want[i]) && fits(h)) { b = h; got.delete(want[i].key); break; } }
+      let b = [...free].find((k) => !own.has(k.key) && fits(k));
+      if (!b) for (let i = want.length - 1; i >= 0 && want[i].rank > x.rank; i--) { const h = got.get(want[i].key); if (h && !own.has(h.key) && yields(want[i], x) && fits(h)) { b = h; got.delete(want[i].key); break; } }
       if (b) give(x, b);
     }
     for (const b of free) b.who = null;
@@ -303,6 +338,7 @@ export class CrowdView {
     st.pos.x = s.x; st.pos.y = s.y; st.pos.z = s.z; st.facing = s.facing;
     st.vel.x = walks ? s.vx : 0; st.vel.z = walks ? s.vz : 0;
     st.lookAt = a.look; st.stare = a.stare ?? 0; st.gaze = a.stare ? a.look : null; st.action = a.act; st.seat = a.seat;
+    b.serving = !!this.o.player && (!!a.body || a.pose === 'pot' || a.pose === 'bowl');
     b.pose = a.pose ?? null;
     b.job = pace > 2.6 ? (a.job === 'parcel' ? 'parcel' : null) : pace > 0.25 && a.job !== 'carry' && a.job !== 'parcel' ? null : a.job;
     // (whoever is new begins in turn, so that not all of them come in the same picture)

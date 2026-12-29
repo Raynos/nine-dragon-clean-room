@@ -120,6 +120,10 @@ export class Body {
   readonly key: string;
   /** over the job, what their hands and head do */
   pose: Pose | Bend | null = null;
+  /** At a counter the last bend over the work comes after the animator's glance. */
+  serving = false;
+  private yaw = 0;
+  private pitch = 0;
   /** how they hold themselves, whatever they do: only the night's people have it. 0 to 1, theirs alone */
   private readonly own: boolean; private readonly habit: number;
   private readonly near: THREE.Mesh; private readonly far: THREE.Mesh; private readonly small: THREE.Mesh;
@@ -191,7 +195,7 @@ export class Body {
     colour.needsUpdate = true;
   }
   /** handed to somebody else: they are already at whatever that person does */
-  give(who: string, job: Job | null, dye: Dye): void { this.who = who; this.job = this.now = job; this.full = 1; this.fresh = true; this.due = 0; this.dye(dye); }
+  give(who: string, job: Job | null, dye: Dye): void { this.who = who; this.job = this.now = job; this.full = 1; this.fresh = true; this.due = this.yaw = this.pitch = 0; this.dye(dye); }
   /** who is close is cut finer, who is small in the picture coarser. `near`: metres, as a common lens would see them */
   close(yes: boolean, near = 0): void {
     // (with a margin, so that nobody at the border changes to and fro)
@@ -223,6 +227,36 @@ export class Body {
       bones.set(row, i, _q, _v.x, _v.y, _v.z);
     }
   }
+  /** Look up from the work without moving either hand. Aim from this frame's
+   *  bent head, then use the eyes for the remainder (§8.1). */
+  private glance(dt: number): void {
+    const { doll: d, st, rig: { id, localPos } } = this, at = st.lookAt;
+    let yaw = 0, pitch = 0, meets = false;
+    if (at) {
+      const s = Math.sin(st.facing), c = Math.cos(st.facing), x = at.x - st.pos.x, z = at.z - st.pos.z;
+      _customer.set(x * c - z * s, at.y - st.pos.y, x * s + z * c);
+      if (_customer.z > 0) {
+        d.solve();
+        _v.copy(_customer).sub(d.wp[id.head]).applyQuaternion(_q.copy(d.wq[id.head]).invert());
+        yaw = limit(Math.atan2(_v.x, _v.z) * .86, .8);
+        pitch = limit(-Math.atan2(_v.y, Math.hypot(_v.x, _v.z)) * .86, .8);
+        meets = true;
+      }
+    }
+    const k = Math.min(1, dt * 6);
+    this.yaw += (yaw - this.yaw) * k;
+    this.pitch += (pitch - this.pitch) * k;
+    d.q[id.neck].multiply(_q.setFromEuler(_turn.set(this.pitch * .35, this.yaw * .35, 0, 'YXZ')));
+    d.q[id.head].multiply(_q.setFromEuler(_turn.set(this.pitch * .65, this.yaw * .65, 0, 'YXZ')));
+    if (!meets) return;
+    d.solve();
+    const l = localPos[id.eyeL], r = localPos[id.eyeR];
+    _v.copy(_customer).sub(d.wp[id.head]).applyQuaternion(_q.copy(d.wq[id.head]).invert()).addScaledVector(l, -.5).addScaledVector(r, -.5);
+    const around = limit(.8 * Math.atan2(_v.x, _v.z), .4), down = limit(-.8 * Math.atan2(_v.y, Math.hypot(_v.x, _v.z)), .4);
+    const focus = Math.atan2(.5 * l.distanceTo(r), Math.max(3, _v.length()));
+    d.q[id.eyeL].setFromEuler(_turn.set(down, around - focus, 0, 'YXZ'));
+    d.q[id.eyeR].setFromEuler(_turn.set(down, around + focus, 0, 'YXZ'));
+  }
   /** A step of their pose, and its bones into the picture. `steps`: they get there in so many pictures, this one and the next (glides) */
   update(dt: number, ground: GroundProbe | null, steps = 1): void {
     const { st, anim, doll, rig, bones, row } = this, anew = this.fresh;
@@ -253,6 +287,7 @@ export class Body {
     if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t); }
     if (this.last) { this.turns += dt / OVER; if (this.turns >= 1) this.last = null; else { const k = this.turns * this.turns * (3 - 2 * this.turns); for (let i = 0; i < doll.q.length; i++) doll.q[i].copy(_q.copy(this.last[i]).slerp(doll.q[i], k)); doll.hips.copy(_v.copy(this.lastHips).lerp(doll.hips, k)); } }
     if (this.own) { doll.q.forEach((q, i) => { (this.drawn[i] ??= new THREE.Quaternion()).copy(q); }); this.drawnHips.copy(doll.hips); }
+    if (this.serving && (st.lookAt || Math.abs(this.yaw) + Math.abs(this.pitch) > .001)) this.glance(dt);
     doll.solve(); this.steps = this.step = 0;
     this.quick = Math.max(0, this.quick - dt); for (const [k, b] of ENDS.entries()) { const p = doll.wp[rig.id[b]], w = this.ends[k]; if (!anew && dt > 0 && p.distanceTo(w) > QUICK * dt) this.quick = CALMS; w.copy(p); }
     if (steps > 1 && !anew) { this.keeps(this.to ??= new Float32Array(doll.wq.length * 7)); this.steps = steps; this.glides(); } else this.lays();
@@ -261,3 +296,5 @@ export class Body {
   }
 }
 const _q = new THREE.Quaternion(), _v = new THREE.Vector3(), /** s from one pose to the next */ OVER = 0.28;
+const _customer = new THREE.Vector3(), _turn = new THREE.Euler();
+const limit = (angle: number, max: number): number => Math.min(max, Math.max(-max, angle));

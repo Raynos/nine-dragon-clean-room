@@ -37,11 +37,13 @@ const stairs = [[12.6, 90.6], [19.2, 90.6], [19.2, 87.4], [12.6, 87.4]];
 const into = [[-8.9, 94.6], [-8.9, 90.7], [3, 90.7], [9.5, 90.7], ...stairs, ...stairs, ...stairs, ...stairs];
 const at = (row, x, z) => Math.hypot(row.x - x, row.z - z) < .24;
 const cook = row => at(row, 5.85, 95.5);
-const body = row => row.kind !== 'figures' && row.texture > 0;
+const body = row => row.kind !== 'figures' && row.texture > 0 && row.image >= 256;
+const detailed = row => body(row) && row.kind === 'resident' && row.material === 'crowd, near';
 const near = r => r.inFrame && (r.player <= 1.5 || r.lens <= 1.5);
+const staff = [[5.85, 95.5], [3.45, 92.25], [6.9, 92.2], [2.05, 97.9]];
 const angle = r => Math.atan2(Math.sin(r), Math.cos(r));
 
-export async function market({ send, read, frame, finger, nap, touch, width, height }, visit, report) {
+export async function market({ send, read, frame, finger, nap, touch, width, height }, visit, report, check) {
   const trace = report[visit] = [], held = new Set();
   let stick, thumb = false;
   const sampleNow = async label => {
@@ -135,11 +137,40 @@ export async function market({ send, read, frame, finger, nap, touch, width, hei
       while (trace.at(-1).ms - arrived.ms < ms) { await nap(50); await sampleNow(); }
       await shot(label);
     }
+    // The hat can overlap the cook at the straight-on angle. Turn to the
+    // open side of the counter and stay for the return to the work.
+    if (visit === 'return' || check) {
+      await turn(Math.PI - .52);
+      await nap(550);
+      await shot('angle');
+      await nap(730);
+      await shot('stir');
+    }
     const reached = trace.filter(s => s.ms >= arrived.ms);
     const resolved = reached.find(s => s.rows.some(r => cook(r) && r.inFrame && body(r)));
+    const close = reached.find(s => s.rows.some(r => cook(r) && r.inFrame && detailed(r)));
     const blanks = trace.filter(s => s.rows.some(r => near(r) && !body(r)));
+    const ready = trace.find(s => s.label === 'ladle');
     const summary = report[visit + 'Result'] = { samples: trace.length, arm: trace.filter(s => s.rows.some(near)).length,
-      projectedFiguresWithinReach: blanks.length, cookMs: resolved ? resolved.ms - arrived.ms : null };
+      projectedFiguresWithinReach: blanks.length, cookMs: resolved ? resolved.ms - arrived.ms : null,
+      detailedMs: close ? close.ms - arrived.ms : null,
+      staff: staff.map(([x, z]) => ready.rows.find(r => at(r, x, z))?.row ?? null) };
     console.log(visit, summary);
+    if (check) {
+      assert(resolved && summary.cookMs <= 2000, 'No textured cook within two seconds');
+      assert(close && summary.detailedMs <= 2000, 'No detailed working face within two seconds');
+      assert(ready.rows.some(r => cook(r) && r.inFrame && r.front > .7 && detailed(r)), 'The cook turned away or lost detail');
+      assert.equal(blanks.length, 0, 'A nearby resident stayed a figure');
+      // The roster gives these four people distinct permanent bodies. The
+      // tea seller can be culled farther down the aisle behind the stove.
+      const rows = [4, 5, 14, 2];
+      for (let i = 0; i < staff.length; i++) {
+        if (i === 3 && summary.staff[i] == null) continue;
+        assert.equal(summary.staff[i], rows[i], 'Different seller at ' + staff[i]);
+      }
+      for (const s of reached) for (const r of s.rows) {
+        if (cook(r) && r.inFrame && r.player < 3) assert(detailed(r) && r.row === rows[0], 'Cook changed in sight');
+      }
+    }
   } finally { await steer(); }
 }
