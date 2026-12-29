@@ -78,4 +78,6 @@ The photograph above comes from the `reel desktop` run with the raised lip. At 6
 
 On the first `nod landscape` run at 874 × 402, DPR 2, the original satchel paid once. At 3.950 s the runner had 206 coins. The gesture owned both hands at 4.400 s, then released them without input by 5.383 s. After a second greeting and a walk left on the stick at 7.533 s, the runner still had 206 coins and 208 health, and no premature secret entry. The unit check measures the gesture itself at 1.25 s. A column blocked the right side of the first landscape picture near the glass.
 
+On `rounds landscape` at 874 × 402, DPR 2, the player followed the lid rubbings and tried Pong. At 21.633 s the rack offered another try and the purse still held 25 coins. Ping paid the job once, bringing it to 52 at 22.200 s. The same player followed the brass horns on foot. The steward put out four bowls at 49.217 s. The `kept` receipt left the player at 52 coins and 208 health. WebGPU reported no warnings or errors. A Travel Stop label crossed the last temporary caption in the picture.
+
 The browser uses touch emulation and muted audio. A real phone, listening and independent unassisted play remain separate checks. Earlier local runs reported the shared multiple-KTX2-loader warning.
