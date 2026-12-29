@@ -7,6 +7,7 @@ import { hang } from '../../look/green/washing';
 import { hash2 } from '../../core/rng';
 import type { Solid } from '../../core/place';
 import { BELOW } from './below';
+import { lower } from './lower';
 import { guards } from './guards';
 import { GAP, frame } from './hoist';
 import { behind, marks } from './marks';
@@ -175,6 +176,7 @@ function lowest({ shape }: Set4): void {
 }
 /** (the list: below.ts) */
 function below(s: Set4): void {
+  lower(s);
   for (const { y, deg, half, r } of BELOW) {
     const [x, z] = round(deg, r); s.shape.at([x, y, z], deg, () => { for (const h of [0.12, 0.6, 1.08]) s.shape.tube([[-half, h, 0], [half, h, 0]], h > 1 ? 0.035 : 0.02, P.iron, 6); for (let k = 0; k <= 4; k++) { const at = -half + half * k / 2; s.shape.tube([[at, 0, 0], [at, 1.08, 0]], k % 4 ? 0.014 : 0.035, P.iron, 5); } });
     block(s, deg, r, 0, y, [half * 2, 1.1, 0.1]);
