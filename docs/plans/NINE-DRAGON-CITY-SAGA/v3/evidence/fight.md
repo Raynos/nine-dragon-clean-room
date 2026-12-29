@@ -43,7 +43,27 @@ The control used the unmodified cases from `442d352ae`. The two lost-opponent fi
 TRACE=1 node tools/test.mjs tests/v3/fight-reach.test.ts tests/foes/out-of-reach.test.ts tests/foes/out-of-reach-city.test.ts tests/foes/comes-again.test.ts tests/foes/too-early.test.ts tests/foes/turns.test.ts -- --silent=false
 ```
 
-### Repeat
+## V04 · Return to the car
+
+All ten still drop from the pylon and clip on. Their landing points travel with the roof. The two at the hatch go first, then three take the open roof. In the next pair the first man braces his baton as he crosses. He can cover the other guard only by standing between Tao and that guard. A side step or a heavy cut beats the baton. A stopped cut names the baton using the existing contact word and hint. The last three give ground when their lead breaks. A man already swinging finishes his blow first.
+
+The two rear guards of the middle groups stay on their lines after a throw. A man stranded on a platform beyond the end is hauled back to fight with his current wounds. In the [stranded reserve test](../../../../../tests/v3/fight.test.ts) the tenth man was put there at 3.18 s, his line took his weight at 15.18 s, and he stood on the car again at 18.33 s. He still had to fight. No health values, damage amounts, difficulty or story outcomes were changed.
+
+With normal difficulty and the ordinary hand, the two lamp landings gave these times in seconds. The last column uses the first lamp and seed 27. The test runs at the game's tick rate with a moving car and the real camera.
+
+| Layout | Lamp 0 | Lamp 1 | 0.68 s between presses |
+| --- | ---: | ---: | ---: |
+| Desktop | 60.72 | 57.20 | 76.97 |
+| Portrait | 62.25 | 63.83 | 76.33 |
+| Landscape | 60.53 | 64.05 | 76.32 |
+
+The slow portrait input that originally took 125.78 s finished in **86.57 s**, with 14 blocked contacts and 3.50 s as the longest gap between damage. The passive player lost after 28.38 s. The six regular runs had ten clips each, no landing drift at centimetre precision, two guards fighting at most, one committed attack at most, all three next groups stepping out before the last man was down, and no yields away from the line. The braced baton crossed 1.69 to 2.18 m. The checks include Ho going over by himself and the authored result of Zhen's duel.
+
+```sh
+TRACE=1 node tools/test.mjs tests/foes/m1.test.ts tests/v3/fight.test.ts tests/duel/zhen.test.ts tests/one/one-hand-street.test.ts tests/one/one-hand-lessons.test.ts -- --silent=false
+```
+
+### Repeat the browser probe
 
 Serve the matching built game on 54111. Run each layout separately in an unused profile and give it a fresh output directory. The probe writes screenshots, first samples at changes of beat, one-second samples and the event log. It closes its own named browser. Summaries measure from the first sample of the ten to the next beat, including travel and the last quiet second.
 
