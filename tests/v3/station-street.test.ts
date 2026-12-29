@@ -1,0 +1,56 @@
+import { Scene, type Mesh } from 'three/webgpu';
+import { expect, test } from 'vitest';
+import type { Zone } from '../../src/zone/open';
+import { Scenery } from '../../src/zone/neighbourhood/scenery';
+import lane from '../../src/zone/neighbourhood/station-road/orders';
+import { stub, STUB } from '../../src/zone/neighbourhood/station-road/stub';
+import { take, turn } from '../../src/zone/neighbourhood/work';
+import { streetLife } from '../../src/zone/street-life';
+import { SaveShelf } from './saves/shelf';
+
+async function load(phone: boolean) {
+  const scene = new Scene(), visit = new SaveShelf('after-mission-6').visit();
+  const life = streetLife(visit);
+  let near = true;
+  const street = new Scenery({ visit, game:{ scene, told:{phone} }, near:()=>near } as unknown as Zone, life);
+  const { show } = await lane.scene();
+  show(street);
+  await street.ready();
+  const get = (name: string) => scene.getObjectByName(name)!;
+  const tick = (dt: number) => { visit.city.tick(dt);street.draw();street.draw(); };
+  const press = (index=0) => {
+    const now = visit.city.clock.now;
+    expect(take(life,stub,turn(life,stub,now)!,index,now)?.changed).toBe(true);
+    tick(.03);
+  };
+  tick(.01);
+  return {scene,street,life,visit,get,tick,press,leave(){near=false;tick(.1);}};
+}
+
+test.each([false,true])('the two tickets, cursor, teeth and sheets stream with Station Road, phone %s',async phone=>{
+  const {scene,street,life,get,tick,press,leave}=await load(phone);
+  expect(life.read(STUB)).toBeUndefined();
+  const slide=get('notice slide'),before=slide.position.clone();
+  expect(get('the two halves').visible).toBe(true);
+  expect(get('manual departures').visible).toBe(false);
+  press();press();
+  expect(slide.position.distanceTo(before)).toBeLessThan(.001);
+  press();
+  expect(slide.position.distanceTo(before)).toBeCloseTo(.378,3);
+  tick(100);
+  expect(slide.position.distanceTo(before)).toBeCloseTo(.378,3);
+  let triangles=0;
+  scene.traverse(m=>{
+    if(!(m as Mesh).isMesh)return;
+    const geo=(m as Mesh).geometry;
+    const p=geo.getAttribute('position');
+    expect(p.array.every(Number.isFinite)).toBe(true);
+    triangles+=(geo.index?.count??p.count)/3;
+  });
+  expect(triangles).toBeGreaterThan(1100);
+  expect(triangles).toBeLessThan(16000);
+  leave();
+  expect(slide.visible).toBe(false);
+  street.end();
+  expect(scene.children.length).toBe(0);
+});

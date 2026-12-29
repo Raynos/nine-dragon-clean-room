@@ -3,7 +3,7 @@ import { stops } from './stops';
 import { stub, STUB } from './stub';
 
 export default {
-  name: 'Station Road', stops, work: [stub],
+  name: 'Station Road', stops, work: [stub], scene: () => import('./scene'),
   clues: [
     { at: 'hatch', word: 'Check the supper tin', read: (life, hour) => {
       const end = life.read(STUB);
