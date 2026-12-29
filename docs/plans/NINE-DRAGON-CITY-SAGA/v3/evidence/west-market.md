@@ -49,3 +49,13 @@ node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/upper" upper desktop
 ## A different kind of witness
 
 The [duel check](../../../../../tests/v3/west-market-luk.test.ts) keeps one Luk on the floor through checking, calling, sitting and a challenge begun between updates. His map mark was three centimetres lower than his standing body on the test floor. His stool and pole supports now use the same measured height as his feet. When challenged he takes the pole back, with both cans on their ropes. The price he calls depends on which counter opened.
+
+## Two climbs for a spare shoe
+
+On the old desktop save at noon, turn the first bright binding over. Walk past the hoist, wait for the patrol’s backs and head for the tea counter. The second knot sends the player up the radio mender’s iron to 259.63 m. Look under the last loop and pull up again to [the roof at 266.63 m](public/market-shoe-before.jpg). Pick up the spare shoe, slip it under the cracked foot of the rack and [sit beside the porter](public/market-seat-before.jpg). Get up, reload and use Continue. The same spot, `together`, an empty payment list, 995 coins and the next story step `lift` survived. The lookout box stayed closed. The [two climbs](../../../../../tools/v3/west-market-shoe.mjs) used Q and mouse aim. No page errors were recorded.
+
+The camera still pointed up after the first grapple. The edge of the landing hid the last binding at that angle. The high roof had little except its ledge and chest. The seated porter wore both boots despite a line about his bare heel. The spare pair now belongs to the rack and the bench. The bench [takes visitors back](../../../../../tests/v3/west-market-hands.test.ts) without reopening the secret.
+
+```sh
+node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/roof" shoe desktop
+```

@@ -15,11 +15,13 @@ const id='tale/west-market/basket', towel='job/west-market/towel', pole='job/wes
 const signs={
   brass:{id,x:-222.948,y:250.05,z:136.682,yaw:1.38},
   quiet:{id,x:-222.948,y:250.05,z:136.682,yaw:1.38},
-  linen:{id:towel,x:-234.45,y:250.05,z:182.46,yaw:-1.57},
+  linen:{id:towel,x:-234.45,y:250.05,z:178.90,yaw:-1.57},
+  shoe:{id:'secret/west-market/shoe',x:-225.258,y:250.05,z:129.964,yaw:1.36},
 };
 signs.upper=signs.lower=signs.linen;
 const start=signs[route];
-if(!start || !out || !['desktop','portrait'].includes(layout))throw Error('Choose brass, quiet, linen, upper or lower, then desktop or portrait');
+if(!start || !out || !['desktop','portrait'].includes(layout))throw Error('Choose brass, quiet, linen, upper, lower or shoe, then desktop or portrait');
+if(route==='shoe' && touch)throw Error('The roof walk takes a desktop mouse');
 let watching=start.id;
 const {kept}=JSON.parse(readFileSync(new URL('../saves/after-mission-6.json',import.meta.url),'utf8'));
 const {city}=JSON.parse(readFileSync(new URL('../../pages/city/now.json',import.meta.url),'utf8'));
@@ -147,8 +149,10 @@ try {
       },
         'No balance on '+goal,4800);
     }finally{if(touch)await finger('touchEnd');else await key('keyUp',dir);}
-    await frame(next+'-balanced');
-    await use(readout);await atStep(next);
+    const active=await frame(next+'-balanced');
+    if(!active.props.includes('market/pull-'+(readout==='Read the mark'?'beam':'low'))) throw Error('Missing reed in the right hand');
+    await use(readout);
+    if(next!=='counter')await atStep(next);
   }
   await face(yaw);await sleep(500);
   const first=await frame('approach');
@@ -159,21 +163,30 @@ try {
     await stair(-.069,4.81,.65);await stair(-1.43,4.82);
     await face(1.488);await frame('top');
   }
-  if(start.id===towel){
+  if(route==='shoe'){
+    const {shoe}=await import('./west-market-shoe.mjs');
+    await shoe({read,send,sleep,face,sample,key,until,frame,reach,use,hold,row,atStep,width,height});
+  }else if(start.id===towel){
     await use('A gap on the towel line');await row('Hold Chai');
     await use('Take the waiting load');await atStep('snag');
-    await reach(-229.51,182.36,.44);await frame('towel');
+    await reach(-229.51,178.90,.44);await frame('towel');
     await hold('Catch the towel','back');
-    await reach(-234.45,182.46,.44);
+    const rim=await frame('checked-rim');
+    if(!rim.props.includes('market/checks-in-hand') || rim.props.includes('market/checks'))throw Error('Checks left the rim');
+    await reach(-234.45,178.90,.44);
     await hold('Hang it after','won');
     if(route!=='linen'){
       await frame('checks');watching=pole;
-      await reach(-229.51,182.36);await reach(-225.99,181.87);await reach(-219.66,181.52);
+      await reach(-229.51,178.90);await reach(-225.99,181.87);await reach(-219.66,181.52);
       await top();
       await use('Take an end');await row(route==='upper'?'Upper end':'Lower end');await atStep('lift0');
       for(let i=0;i<6;i++){
         await use(i?'Lift from the worn board':'Shoulder the shutter');await atStep('go'+i);
         if(i)await stair(i%2?-8.87:-1.43,i%2?2.03:4.82);
+        if(route==='lower' && (i===1 || i===3 || i===4)){
+          await face(i===1?.63:i===3?2.663:-1.54);await sleep(500);
+          await frame(['','bench-cut','','outside-line','rail-scar'][i]);
+        }
         if(i===1 || i===3)await frame('bend-'+i);
         await stair(i%2?-1.43:-8.87,i%2?2.03:4.82);
         await hold(i===5?'Set down by':'Rest on the ledge',i===5?'won':'lift'+(i+1));
@@ -216,7 +229,7 @@ try {
         if(i<5)await stair(a,i%2?4.82:2.03);
       }
       await stair(-.57,.226);await stair(-1.37,-1.1,.58);
-      await frame('porch');
+      await face(.91);await sleep(400);await frame('porch');
       await dial('Weigh at the low house','centre','A','match','Test both handles');
       await hold('Set out the second scale','won');
     }
@@ -225,10 +238,36 @@ try {
   const settle=await frame('paid');
   await send('Page.reload');await sleep(1050);await enter();
   const second=await frame('returned');
-  const expected={quiet:'low',brass:'public',linen:'checks',upper:'delivered',lower:'delivered'}[route];
-  if(second.story!==first.story || second.coins!==settle.coins || second.coins<=first.coins ||
-    second.job?.choice!==settle.job?.choice || second.job?.choice!==expected || second.job?.paid?.length!==1)
+  const expected={quiet:'low',brass:'public',linen:'checks',upper:'delivered',lower:'delivered',shoe:'together'}[route];
+  const paid=route!=='shoe';
+  if(second.story!==first.story || second.coins!==settle.coins || (paid?second.coins<=first.coins:second.coins!==first.coins) ||
+    second.job?.choice!==settle.job?.choice || second.job?.choice!==expected || second.job?.paid?.length!==(paid?1:0))
     throw Error('A changed payment, result or story on Continue');
+  if(route==='quiet'){
+    await face(.91);
+    await dial('Test Fook’s scale','centre','A','counter','Test both handles');
+    await sleep(500);
+    const open=await frame('free-repeat');
+    if(open.coins!==second.coins || open.job?.paid?.length!==1 || open.job?.choice!=='low')
+      throw Error('A repeat changed the receipt');
+  }
+  if(route==='lower'){
+    await face(1.488);
+    await frame('low-house');
+    for(let i=5;i>=0;i--){
+      const a=i%2?-8.87:-1.43;
+      await stair(a,i%2?2.03:4.82);
+      if(i)await stair(a,i%2?4.82:2.03);
+      if(i===3){
+        await face(-1.65);await sleep(490);await frame('below');
+      }
+    }
+    await stair(-.069,4.81);await stair(-.133,-3.01);await stair(-4.04,-3.31);
+    await stair(-10.6,-3.34);await reach(-219.66,181.52,.62);
+    const exit=await frame('exit');
+    if(exit.pos.y<249.8 || exit.coins!==second.coins || exit.story!==second.story)
+      throw Error('The return climb changed the story, floor or payment');
+  }
   if(log.errors.length)throw Error('Page errors');
 } catch(e) {
   log.failure=e.message;
