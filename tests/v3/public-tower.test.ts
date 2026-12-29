@@ -86,7 +86,18 @@ async function climb(startHigh = false, city?: BoxCol[], early = false) {
     part.end?.(); expect(rides.rides).toHaveLength(0); expect(phys.platforms.size).toBe(0);
     expect(scene.children).toHaveLength(0); expect(hands).toHaveLength(0);
   };
-  return { board, leave, end };
+  const leap = (x: number, y: number, dx: number, dz: number) => {
+    b.hero.teleport({ x, y, z: spindle.z }, 0); walk(.12);
+    for (let i = 0; i < 96; i++) {
+      if (i === 0 || i === 17) b.pad.tap('jump');
+      walk(M.tick, i < 68 ? dx : 0, undefined, i < 68 ? dz : 0);
+      const p = b.hero.pos;
+      expect(p.y, JSON.stringify(p)).toBeGreaterThan(y - .55);
+      expect(p.x, JSON.stringify(p)).toBeGreaterThan(spindle.x - .93);
+      expect(Math.abs(p.z - spindle.z), JSON.stringify(p)).toBeLessThan(1.07);
+    }
+  };
+  return { board, leave, end, leap };
 }
 
 test('the service sling is free in both directions after the campaign lever', async () => {
@@ -103,6 +114,16 @@ test('a keeper returning to an empty roof can call the car and get down', async 
 test('an early visitor can always leave the roof but the car never opens a short cut to the ballroom', async () => {
   const r = await climb(true, undefined, true);
   r.board(); r.leave(false); r.board(true); r.end();
+}, 60000);
+
+test('the closed gate, both gangways and the moving cage keep a double jump over the gorge', async () => {
+  const r = await climb(true);
+  r.leap(129.7, 424.2, -1, 0);
+  r.leap(129.7, 424.2, 0, 1);
+  r.leap(129.7, 424.2, 0, -1);
+  r.leap(128.3, 331.54, -1, 0);
+  r.leap(128.3, 331.54, 0, -1);
+  r.end();
 }, 60000);
 
 const film = '.vite/films/' + now.file.split('/').pop()!;

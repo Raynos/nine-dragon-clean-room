@@ -35,6 +35,12 @@ const coach = (pad: boolean): Draw => s => {
     s.box([-.95, -.15, sign * .83 - .04], [.95, -.068, sign * .83 + .04], brass);
   }
   s.box([-.18, 2.4, -.13], [.18, 2.63, .13], iron, { bevel: .022 });
+  // A slatted rain guard over the rider, held in the four uprights.
+  for (const x of [-.91, .91]) s.box([x - .04, 2.08, -.95], [x + .04, 2.18, .95], brass);
+  for (let i = 0; i < 10; i++) {
+    const z = i * .19 - .95;
+    s.box([-.9, 2.1, z], [.9, 2.165, z + .16], i % 3 ? P.teal : iron);
+  }
   s.tube([[0, 2.55, -.22], [0, 2.55, .22]], .079, brass, 9, true);
   // A gate handle worn smooth, and the cook's spare pad on the return side of the car.
   s.tube([[-.89, .89, -.12], [-.73, 1.19, -.12], [-.73, 1.19, .12], [-.89, .89, .12]], .04, signal, 7);
@@ -85,6 +91,7 @@ function platforms(s: Shape, steps: readonly BoxCol[], a: Vec, top: number): voi
       s.box([1.01, y + 1.04, z - .061], [1.21, y + 1.41, z + .061], signal);
     }
   }
+  for (const y of [0, top]) s.box([.94, y + 2.02, -1.06], [1.15, y + 2.18, 1.06], brass);
   s.box([-.18, top + 3.63, -1.08], [.18, top + 3.81, 1.08], iron);
   s.tube([[0, top + 3.59, -.25], [0, top + 3.59, .25]], .24, brass, 10, true);
 }

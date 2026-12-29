@@ -1,6 +1,6 @@
 // The keepers' sling is city ground, independent of a loaded district, its event or a power branch.
 import type { Vec } from '../../core/hook';
-import type { BoxCol } from '../../core/physics';
+import { turn, type BoxCol } from '../../core/physics';
 import { Ride, type RideSpec } from '../../core/rides';
 import type { Running, Zone } from '../open';
 import { streetLife } from '../street-life';
@@ -18,6 +18,7 @@ const motor: RideSpec = {
     gates: [{ x: gate, y: y + .84, z: spindle.z, hx: .04, hy: .84, hz: half }] })),
   car: { hx: half, hz: half, slide: .45, boxes: [
     { x: 0, y: -.09, z: 0, hx: half, hy: .09, hz: half },
+    { x: 0, y: 2.13, z: 0, hx: half, hy: .05, hz: half },
     { x: .04 - half, y: .86, z: 0, hx: .04, hy: .86, hz: half },
     ...[-1, 1].map(sign => ({ x: 0, y: .86, z: sign * (half - .04), hx: half, hy: .86, hz: .04 })),
   ], doors: [{ x: half - .04, y: .86, z: 0, hx: .04, hy: .86, hz: half }] },
@@ -33,6 +34,13 @@ function bridge(): BoxCol[] {
   for (const { y, step, floor, count } of stops) {
     run(gate - .035, step, y);
     for (let i = 0; i < count; ++i) run(step + i * .36, step + (i + 1) * .36, y - i * (y - floor) / count);
+    // A running second jump clears a closed gate. Continue its head and both handrails
+    // with the same one-way protection as the street. The car and ropes ignore these.
+    floors.push({ x: gate, y: y + 5.01, z: spindle.z, hx: 1.09, hy: 2.99, hz: .055, rot: turn('y', -Math.PI / 2), edge: 1 });
+    const end = step + count * .36, hx = (end - gate + .12) / 2;
+    for (const side of [-1, 1] as const) {
+      floors.push({ x: end - hx, y: floor + 5.08, z: spindle.z + side, hx, hy: 4.02, hz: .06, edge: side });
+    }
   }
   return floors;
 }
@@ -55,7 +63,7 @@ function hang(o: Zone): Running {
     if (Math.abs(p.y - stops[1]!.y) < .12) ride.load({ ...ride.save(), at: stops[1]!.id });
     else if (dy > .12 && dy < ride.track.length) ride.place(dy, dy > ride.track.length / 2 ? 1 : 0);
   }
-  const art = sling(game, ride, steps, streetLife(o.visit).read('tale/well/bowl')?.choice === 'meal');
+  const art = sling(game, ride, steps.filter(q => !q.edge), streetLife(o.visit).read('tale/well/bowl')?.choice === 'meal');
   let offered: number | null = null, moving = false;
   const ready = (): number | null => {
     if (ride.at === null || ride.to !== null || ride.aboard === null || !ride.gateOpen[ride.at] || !inside(game.hero.pos)) return null;
