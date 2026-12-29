@@ -1,9 +1,10 @@
 // The same small receipt drives the hands here, the other end of a delivery and what a passer-by
 // will see tomorrow. Walking past a counter, reading an order and closing it leave no receipt.
 import type { streetLife } from '../street-life';
+import type { Tool } from './hands';
 
 export type Life = ReturnType<typeof streetLife>;
-interface Action { label: string; note?: string; reply?: string }
+interface Action { label: string; note?: string; reply?: string; hold?: number }
 export type Act = Action & (
   | { next: string; load?: string; who?: string }
   | { choice: string; reply: string }
@@ -20,6 +21,11 @@ export interface Turn {
   hold?: number;
   /** A local game (turning a pole, balancing a load) supplies the interaction and calls take. */
   manual?: true;
+  /** A direct action that first needs a piece of street machinery. */
+  tool?: Tool;
+  /** Subsequent turns of a recurring order. The saved occurrence fixes the goods, route
+   * and possible answers until delivery, even when the clock rolls into another day. */
+  later?: readonly Partial<Omit<Turn, 'later'>>[];
 }
 export interface Work {
   id: string;
@@ -33,6 +39,11 @@ export interface Work {
 }
 export interface Ticket extends Turn { id: string; occurrence: number; step: string; started: boolean }
 
+function variation(t: Turn, occurrence: number): Turn {
+  const index = (occurrence - 1) % (1 + (t.later?.length ?? 0));
+  return index ? { ...t, ...t.later![index - 1] } : t;
+}
+
 /** No timer callback and no register of unloaded places. The next worker can pick up the order on either shore. */
 export function turn(life: Life, work: Work, now: number): Ticket | null {
   const old = life.read(work.id);
@@ -43,7 +54,8 @@ export function turn(life: Life, work: Work, now: number): Ticket | null {
   if (!started && work.requires && life.read(work.requires)?.result !== 'won') return null;
   const occurrence = (old?.occurrence ?? 0) + (started ? 0 : 1);
   const step = started ? old.step : work.first, t = work.turns[step];
-  return t ? { ...t, id: work.id, occurrence, step, started } : null;
+  if (!t) return null;
+  return { ...variation(t, occurrence), id: work.id, occurrence, step, started };
 }
 
 interface Feedback { changed: boolean; reply: string }
@@ -63,7 +75,7 @@ export function take(life: Life, work: Work, ticket: Ticket, index: number, now:
     return life.finish(id, occurrence, { result: 'won', choice: action.choice, pending: paid })
       ? { changed: true, reply: action.reply } : null;
   }
-  const next = work.turns[action.next];
+  const next = variation(work.turns[action.next], occurrence);
   const moved = life.advance(id, occurrence, { step: action.next, where: next.at, who: action.who, load: action.load });
   return moved ? { changed: true, reply: action.reply ?? next.hint } : null;
 }

@@ -2,6 +2,7 @@ import type { Vec } from '../../core/hook';
 import type { Quest } from '../../mmo/state';
 import type { Offer, Running, Zone } from '../open';
 import { streetLife } from '../street-life';
+import { Instrument } from './hands';
 import { settle, take, turn, type Life, type Ticket, type Work } from './work';
 
 export interface Clue {
@@ -12,6 +13,8 @@ export interface Clue {
 }
 export interface Lane {
   name: string;
+  /** The main story may still own the street. Never invite someone behind a shutter. */
+  open?: () => boolean;
   stops: Readonly<Record<string, Vec>>;
   work: readonly Work[];
   clues?: readonly Clue[];
@@ -31,10 +34,10 @@ export function lanes(o: Zone, streets: readonly Lane[]): Running {
     if (settle(life, work, (kind) => o.haul.gives(visit.earner.errand(kind), work.name, work.id))) o.soon();
   }
 
-  function order(work: Work, t: Ticket, at: Vec): Offer {
+  function order(work: Work, t: Ticket, at: Vec, open?: () => boolean): Offer {
     const direct = t.started && t.direct && t.acts.length === 1;
     const act = (index: number) => {
-      if (!active || !o.calm || !o.near(at, 2.5)) return;
+      if (!active || !o.calm || (open && !open()) || !o.near(at, 2.5)) return;
       const result = take(life, work, t, index, now());
       if (!result) return;
       say(result.reply);
@@ -50,13 +53,18 @@ export function lanes(o: Zone, streets: readonly Lane[]): Running {
       id: work.id + '/' + t.occurrence + '/' + t.step, at, word: t.word, waits: 6, reach: 2.25,
       hold: direct ? t.hold : undefined,
       press() {
-        if (!active || !o.calm) return;
+        if (!active || !o.calm || (open && !open())) return;
+        if (direct && t.tool) {
+          const hand = new Instrument(work.id, t.tool);
+          o.plays(hand.use(o, at), (how) => { if (how === 'done' && hand.done) act(0); });
+          return;
+        }
         if (direct) return act(0);
         o.menu((shut) => ({
           id: work.id, title: work.name, back: shut,
           rows: () => [
             { text: t.hint },
-            ...t.acts.map((a, index) => ({ act: a.label, note: a.note, do: () => { shut(); act(index); } })),
+            ...t.acts.map((a, index) => ({ act: a.label, note: a.note, hold: a.hold, do: () => { shut(); act(index); } })),
             { act: 'Leave it for now', do: shut },
           ],
         }));
@@ -67,6 +75,7 @@ export function lanes(o: Zone, streets: readonly Lane[]): Running {
   function collect(): void {
     const log: Quest[] = [], offers: Offer[] = [], clock = now(), hour = visit.hour;
     for (const lane of streets) {
+      if (lane.open && !lane.open()) continue;
       for (const work of lane.work) {
         if (life.read(work.id)?.pending && o.calm) pay(work);
         const t = turn(life, work, clock);
@@ -77,7 +86,7 @@ export function lanes(o: Zone, streets: readonly Lane[]): Running {
           id: work.id, kind: 'side', state: 'running', away: true, name: work.name,
           area: lane.name, lines: [{ text: t.hint }], at,
         });
-        if (!t.manual) offers.push(order(work, t, at));
+        if (!t.manual) offers.push(order(work, t, at, lane.open));
       }
       for (const q of lane.clues ?? []) {
         const at = lane.stops[q.at], line = q.read(life, hour);
