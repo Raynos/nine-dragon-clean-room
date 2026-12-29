@@ -25,7 +25,7 @@
 
 /* ---- he himself, top left */
 .mmo-me { position: absolute; left: var(--l); top: var(--t); display: flex; align-items: center; }
-.mmo-medal { position: relative; z-index: 1; width: 84px; height: 84px; flex: none; border-radius: 50%; background: conic-gradient(from 210deg, #6d4f25, #f6d58d 18%, #9c7435 34%, #5a411f 52%, #e6bd6b 70%, #7c5a2a 86%, #6d4f25); box-shadow: 0 0 0 1px #0a0708, 0 4px 14px #000a; }
+.mmo-medal { appearance: none; border: none; padding: 0; font: inherit; color: inherit; position: relative; z-index: 1; width: 84px; height: 84px; flex: none; border-radius: 50%; background: conic-gradient(from 210deg, #6d4f25, #f6d58d 18%, #9c7435 34%, #5a411f 52%, #e6bd6b 70%, #7c5a2a 86%, #6d4f25); box-shadow: 0 0 0 1px #0a0708, 0 4px 14px #000a; }
 .mmo-face { position: absolute; inset: 5px; border-radius: 50%; background: #1d1718 50% 12% / 150% no-repeat; box-shadow: inset 0 0 0 2px #0c0809, inset 0 -14px 22px #0009; }
 .mmo-medal .mmo-level { position: absolute; left: 50%; bottom: -7px; translate: -50% 0; min-width: 30px; height: 24px; font-size: 15.5px; border-radius: 4px; box-shadow: 0 0 0 2px #0d090a, 0 2px 5px #000a; }
 .mmo-me-bars { position: relative; width: 238px; margin-left: -20px; padding: 7px 12px 10px 32px; background: linear-gradient(90deg, #120d0ff2, #1f1718e6 70%, #1f1718b8); border: 1px solid var(--brass-dark); border-left: 0; border-radius: 0 7px 7px 0; box-shadow: inset 0 1px 0 #ffe1a026, 0 4px 14px #0007; }
@@ -173,7 +173,7 @@
 .mmo-fight { white-space: normal; margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #ffc2b2; }
 
 /* ---- what the page has already: the goal moved in above, the old health line is gone, captions stand over the bar */
-.has-mmo #hp { display: none; } .mmo-on { --caption-low: 126px; } .has-mmo /* (in the corner at the lower left, beside the bar with the blows: at the right the box with the goals grew over it. It breaks into lines where that corner is narrow) */ #rough { top: auto; left: calc(16px + var(--safe-left, 0px)); right: auto; bottom: calc(14px + var(--safe-bottom, 0px)); translate: none; box-sizing: border-box; max-width: calc(50vw - 294px); white-space: normal; text-wrap: balance; font-size: 12.5px; line-height: 1.25; } .has-mmo #count { right: auto; left: calc(20px + var(--safe-left, 0px)); top: calc(158px + var(--safe-top, 0px)); border-right: 0; border-left: 3px solid #f0c878; }
+.has-mmo #hp { display: none; } .mmo-on { --caption-low: 126px; } .has-mmo #count { right: auto; left: calc(20px + var(--safe-left, 0px)); top: calc(158px + var(--safe-top, 0px)); border-right: 0; border-left: 3px solid #f0c878; }
 @media (min-width: 701px) and (min-height: 501px) { .mmo-on .hint-box { top: calc(env(safe-area-inset-top, 0px) + max(136px, 19%)); } }
 /* a small laptop */
 @media (max-width: 1360px), (max-height: 780px) { .mmo-disc, .mmo-zone { width: 150px; } .mmo-disc { height: 150px; } .mmo-side { width: 224px; } .mmo-medal { width: 74px; height: 74px; } .mmo-me-bars { width: 208px; padding-top: 5px; padding-bottom: 8px; } .mmo-buffs { top: calc(var(--t) + 76px); } .mmo-slot { width: 45px; height: 45px; } .mmo-target { width: min(310px, 32vw); } .mmo-target.boss { width: min(500px, 40vw); } }
@@ -184,7 +184,7 @@
 @media (min-width: 701px) and (max-width: 1100px) and (min-height: 501px) and (pointer: fine) { .mmo-log { bottom: calc(var(--b) + 104px); } .mmo-target, .mmo-target.boss { left: calc(50% + 78px); width: min(360px, calc(100vw - 520px)); } .mmo-target.boss { width: min(500px, calc(100vw - 520px)); } .mmo-toast { max-width: calc(100vw - 530px); min-width: 0; padding: 12px 30px 14px; } }
 /* a low window: the bag is whole in it */
 @media (max-height: 640px) and (min-height: 501px) and (min-width: 701px) { .mmo-disc { width: 128px; height: 128px; } .mmo-zone { width: 150px; margin-top: 4px; font-size: 14px; } .mmo-zone small { font-size: 12px; } .mmo-track { width: 100%; margin-top: 7px; padding: 6px 10px 7px; } .mmo-main { gap: 10px; } .mmo-quest { font-size: 13.5px; } .mmo-far { font-size: 12.5px; } .mmo-track .goals { font-size: 13px; line-height: 1.28; } .mmo-track .goals p { margin-top: 2px; } .mmo-tasks section { margin-top: 6px; padding-top: 5px; } .mmo-tasks p { font-size: 12.5px; line-height: 1.28; margin-top: 1px; } }
-@media (max-height: 700px) and (min-height: 501px) and (min-width: 701px) { .mmo-doll-face { height: 150px; } .mmo-grid { grid-template-columns: repeat(8, 1fr); } .has-mmo:has(.mmo-bag.on) #rough { visibility: hidden; } .mmo-bag { padding: 10px 18px 12px; } .mmo-bag > header { margin-bottom: 8px; padding-bottom: 7px; } }
+@media (max-height: 700px) and (min-height: 501px) and (min-width: 701px) { .mmo-doll-face { height: 150px; } .mmo-grid { grid-template-columns: repeat(8, 1fr); } .mmo-bag { padding: 10px 18px 12px; } .mmo-bag > header { margin-bottom: 8px; padding-bottom: 7px; } }
 @media (pointer: coarse), (max-width: 700px), (max-height: 500px) {
   .mmo { --l: calc(env(safe-area-inset-left, 0px) + 10px); --r: calc(env(safe-area-inset-right, 0px) + 10px); --t: calc(env(safe-area-inset-top, 0px) + 10px); --b: calc(env(safe-area-inset-bottom, 0px) + 6px); }
   .mmo-medal { width: 54px; height: 54px; } .mmo-face { inset: 4px; } .mmo-medal .mmo-level { height: 19px; min-width: 24px; font-size: 13px; bottom: -6px; } .mmo-me-bars { width: 150px; margin-left: -14px; padding: 4px 8px 7px 21px; } .mmo-me-bars strong { font-size: 13px; margin-bottom: 3px; } .mmo-me .mmo-meter.hp { height: 15px; } .mmo-me .mmo-meter.hp span { font-size: 11.5px; } .mmo-me .mmo-meter.breath { height: 7px; margin-top: 4px; }
@@ -228,3 +228,40 @@ body[data-asks^=parry] #touch .button.parry, body[data-asks^=dodge] #touch .butt
 body[data-asks^=dodge] #touch .button.dodge { --is: #ffa53a; } body[data-asks^=jump] #touch .button.jump { --is: #7fe57a; }
 body[data-asks='parry again'] #touch .button.parry { animation: mmo-once-more .32s ease-in-out infinite alternate; } @keyframes mmo-once-more { from { box-shadow: 0 0 0 2px var(--is); } to { box-shadow: 0 0 0 9px color-mix(in srgb, var(--is) 55%, transparent); } }
 body[data-asks='parry now'] #touch .button.parry, body[data-asks='dodge now'] #touch .button.dodge, body[data-asks='jump now'] #touch .button.jump { background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--is) 60%, #fff), var(--is)); }
+
+/* At full health the portrait still has a job on glass. Keep its hit area
+   fixed as the meters come and go, and show what it opens. */
+.mmo-pocket { display: none; }
+.mmo-me-bars, .mmo-foot, .mmo-keys, body:not(.touch) .mmo-me { transition: opacity .16s; }
+.mmo.full .mmo-me-bars, body:not(.touch) .mmo.full .mmo-me,
+.mmo.resting :is(.mmo-foot, .mmo-keys) { opacity: 0; visibility: hidden; transition: opacity .28s, visibility 0s .28s; }
+.touch .mmo.full.has-bag .mmo-medal { background: var(--lacquer); box-shadow: inset 0 0 0 1px var(--brass-dark), 0 2px 8px #0008; }
+.touch .mmo.full.has-bag .mmo-medal :is(.mmo-level, .mmo-face) { display: none; }
+.touch .mmo.full.has-bag .mmo-pocket { display: block; position: absolute; inset: 23%; color: var(--brass-lit); }
+.mmo-pocket .icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Hold Tab to read the equipped actions and bindings on the street. */
+.mmo-slot.locked, .mmo-gap:not(:has(~ .mmo-slot:not(.locked))) { display: none; }
+.mmo-slot kbd, .mmo-keys kbd { font-size: 13px; min-width: 23px; text-align: center; padding-inline: 4px; }
+.mmo-xp { height: 16px; }
+.mmo-xp span { font-size: 12px; }
+.mmo.reading .mmo-keys span::before, .mmo.reading .mmo-slot:not(.lit)::before {
+  content: attr(aria-label); position: absolute; left: 50%; bottom: calc(100% + 9px); translate: -50% 0;
+  font: 600 13px/1.15 system-ui, sans-serif; color: var(--ink); text-align: center; text-shadow: 0 1px 4px #000, 0 0 3px #000;
+}
+@media (min-width: 1000px) {
+  .mmo.reading .mmo-keys { gap: 14px; }
+  .mmo.reading .mmo-slot { min-width: 56px; }
+}
+@media (max-width: 999px) and (pointer: fine) {
+  .mmo.reading .mmo-keys { display: flex; gap: 14px; bottom: calc(var(--b) + 118px); }
+  .mmo:not(.reading) .mmo-keys { display: none; }
+}
+@media (max-width: 700px) {
+  .mmo-slot kbd { font-size: 12px; padding-inline: 2px; }
+  .mmo.reading .mmo-slot:not(.lit)::before { display: none; }
+}
+@media (pointer: coarse) { .mmo-xp { height: 5px; } }
+@media (prefers-reduced-motion: reduce) {
+  .mmo .mmo-me-bars, body:not(.touch) .mmo .mmo-me, .mmo :is(.mmo-foot, .mmo-keys) { transition: none; }
+}

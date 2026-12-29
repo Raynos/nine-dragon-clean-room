@@ -27,3 +27,9 @@ export class Notices<T> {
     return now < this.until && calm >= 2 && !banner ? this.latest : null;
   }
 }
+
+/** Even at full strength keep the meters in view for a moment after a fight.
+ * The keys and the always-show preference can each reveal them on demand. */
+export function metersNeeded(calm: number, hp: number, maxHp: number, breath: number, maxBreath: number, winded: boolean, always: boolean): boolean {
+  return always || calm < NOTICE_SECONDS || winded || hp < maxHp || breath < maxBreath;
+}
