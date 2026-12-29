@@ -30,7 +30,12 @@ export function leads({ levels, owners }) {
 export function exportMap(source, out) {
   const input = JSON.parse(readFileSync(join(source, 'layers.json'), 'utf8'));
   const stops = leads(input);
-  const data = JSON.stringify({ ...input, stops }).replaceAll('<', '\\u003c');
+  const { ways, ground, trips } = JSON.parse(readFileSync(join(source, 'outside.json'), 'utf8'));
+  if (ways !== input.ways || ground !== input.ground || trips.length !== input.levels.filter(r => !r[1]).length)
+    throw new Error('Rebuild the corresponding two-way approaches first');
+  const roads = Object.fromEntries(trips.map(({ label, section, paths }) =>
+    [label + '/' + section, paths.filter(Boolean).map(t => [t.owner, t.distance, t.via, t.path.at(-1)])]));
+  const data = JSON.stringify({ ...input, stops, roads }).replaceAll('<', '\\u003c');
   const asScript = '// Generated from coverage.mjs by map.mjs. Measurements only.\nwindow.cityMap = ' + data + ';\n';
   if (Buffer.byteLength(asScript) > 1_990_000) throw new Error('Split the map before publishing.');
   writeFileSync(out, asScript);
