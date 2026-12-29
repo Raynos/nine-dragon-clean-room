@@ -47,6 +47,8 @@ export class Input {
   }
   /** true while a ranged weapon is drawn: LMB = fire, RMB = aim */
   rangedMode = false;
+  /** Menu, focus and layout changes cancel a draw, even between two ticks. */
+  releases = 0;
   mouseSens = 0.0023;
   touchSens = 0.0052;
   invertY = false;
@@ -68,6 +70,7 @@ export class Input {
   private inHand(a: Action): Action { return this.rangedMode ? (a === 'attack' ? 'fire' : a) : a === 'aim' ? 'heavy' : a; }
   /** everything held is let go, and what was pressed is forgotten: a menu comes or goes */
   letGo(): void {
+    this.releases++;
     this.keys.clear();
     this.owners.clear();
     this.held.clear();
@@ -182,7 +185,7 @@ export class Input {
     for (const held of this.owners.values()) if (held === a) return;
     this.held.delete(a);
     if (this.spent.delete(a)) return;
-    if (cancel) this.pressedAt.delete(a); else this.releasedAt.set(a, this.now);
+    if (cancel) { this.pressedAt.delete(a); this.releasedAt.delete(a); } else this.releasedAt.set(a, this.now);
   }
   tap(a: Action) {
     this.set(a, true);

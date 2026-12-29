@@ -37,6 +37,14 @@ export class RoofLens {
   }
   /** before a tick: from here to where he is after it is one picture's way */
   before(): void { Object.assign(this.was, this.run.hero.pos); this.wasIn.set(this.run.frame.now); this.ticked = true; }
+  /** The beam and the recovery hook need the third-person view. Leave the
+   * hand free for the same duck, brace or catch as on the first ride. */
+  get freeHands(): string {
+    const { passing, hero } = this.run;
+    if (passing.slip) return 'Catch the train with the hook first.';
+    if (passing.low || (passing.due(hero.pos)?.t ?? Infinity) < LENS.soon) return 'Low beam. Dodge to duck.';
+    return '';
+  }
   /** `k`: so far between the last tick and this one */
   update(dt: number, k: number, aspect: number, move?: { x: number; y: number }): void {
     const { run, cam, framing, rider, here, feet, eye, now, mid } = this, { hero, fight, passing, ride, frame, course } = run, mine = (this.mine = frame.between(k)); now.set(frame.now); mid.set(mine);
@@ -53,7 +61,7 @@ export class RoofLens {
     // (level with what is coming: on a roof this narrow the fight would be looked at from over his hat, and there would be no beam in the picture until it was there)
     { const { shot } = cam, most = LENS.steep - cam.pitch; if (!passing.slip && !framing.duel) { shot.tilt = Math.max(shot.tilt, Math.min(0, most)); shot.rise = Math.min(shot.rise, LENS.rise); shot.boom = Math.max(shot.boom, LENS.boom * (aspect < 1 ? 1 + (LENS.bend - 1) * clamp(Math.abs(lean) / 0.04, 0, 1) : 1) * (1 + this.apart)); if (aspect >= 1) shot.side = LENS.side * clamp((cam.arm - 1.4) / 2.2, 0, 1); } }
     // (the next beam: along the train, a little from the side, and on the side where the nearest of them does not stand before him)
-    let t = Infinity; if ((cam.handsOff > 0.3 || rider) && !passing.slip) {
+    let t = Infinity; if (!cam.aims && (cam.handsOff > 0.3 || rider) && !passing.slip) {
       for (const x of course.beams) if (x.s > run.at) t = Math.min(t, (x.s - run.at) / Math.max(4, v));
       this.kept += dt; if (t > LENS.soon) this.side = 0;
       else {
@@ -69,12 +77,12 @@ export class RoofLens {
     }
     // (the two of them had no room in the picture: along the train the arm is as long as it can be, and they stand one behind the other. A beam at hand comes first)
     this.full = Math.max(0, this.full - dt);
-    if (this.full > 0 && t > LENS.soon + (this.front > 0 ? 0 : 1) && !framing.duel && !passing.slip && (cam.handsOff > 0.3 || rider)) {
+    if (!cam.aims && this.full > 0 && t > LENS.soon + (this.front > 0 ? 0 : 1) && !framing.duel && !passing.slip && (cam.handsOff > 0.3 || rider)) {
       const off = angDiff(ride.cars[carAt(ride, feet).i].pose.yaw + (this.front > 0 ? Math.PI : 0), cam.yaw), to = clamp(off, -LENS.line, LENS.line);
       cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-8 * dt)), -LENS.round * dt, LENS.round * dt) - turns * Math.min(1, this.full / 0.4));
     }
     // (between walls a lens out to one side has no room, and an arm that is cut short shows his hat: it turns along the train, as far as it must)
-    if (cam.handsOff > 0.3 || rider) { const { i, l } = carAt(ride, feet), wall = room(course, alongAt(ride, i, l.z)), off = angDiff(ride.cars[i].pose.yaw, cam.yaw), out = Math.sin(off), free = Math.max(0.3, out > 0 ? wall.left - l.x : wall.right + l.x), most = Math.asin(clamp(free / Math.max(1, cam.boom(aspect)), 0, 1));
+    if (!cam.aims && (cam.handsOff > 0.3 || rider)) { const { i, l } = carAt(ride, feet), wall = room(course, alongAt(ride, i, l.z)), off = angDiff(ride.cars[i].pose.yaw, cam.yaw), out = Math.sin(off), free = Math.max(0.3, out > 0 ? wall.left - l.x : wall.right + l.x), most = Math.asin(clamp(free / Math.max(1, cam.boom(aspect)), 0, 1));
       if (Math.abs(out) > Math.sin(most)) { const back = this.full > 0 ? this.front < 0 : Math.cos(off) > 0, to = Math.sign(out) * (back && t > LENS.soon ? most : Math.PI - most); /* (`off` is from the coach's front here: while a beam comes it never ends up looking back) */ cam.ease(clamp(angDiff(off, to) * (1 - Math.exp(-12 * dt)), -6 * dt, 6 * dt)); } }
     // the rails under it all: small and quick, and none of it turns the picture
     this.rattle += dt * v; const jolt = Math.max(0, 1 - ((this.rattle % 11) / 11) * 9) * fast;

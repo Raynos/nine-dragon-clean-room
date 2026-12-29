@@ -12,6 +12,7 @@ import { Framing } from '../../combat/framing';
 import { Kit } from '../../combat/kit';
 import type { Vec } from '../../core/hook';
 import { drawn } from '../../core/rides';
+import { bowHands, bowLens, bowMode } from '../../bow/play';
 import { clamp, damp } from '../../core/rng';
 import { Worn } from '../../faces/worn';
 import type { Foe } from '../../foes/foe';
@@ -55,7 +56,7 @@ export class TrainGame implements PlayedGame {
   private time = 0; private drag = 1; private scrape = 0; private lifts = 0; private swung = 0; /** the terminus's lamp over the two of them as they talk: it still swings from the stop, slower and slower */ private readonly bulb = new THREE.PointLight(0xffb870, 0, 11, 1.5); private ducked = 0; private readonly slid = { x: 0, z: 0 };
 
   private constructor(private readonly host: Host, readonly run: Run, private readonly other: OtherRide) {
-    this.id = other.id ?? 'roof'; const { fight, course } = run, phone = host.told.phone; this.fight = fight; this.hero = run.hero as Carrier; this.rides = run.rides; this.kit = new Kit(fight, true); /* (up here it is steel against steel: no bow, so no button for one) */ this.cars = run.ride.cars.map(() => new THREE.Matrix4());
+    this.id = other.id ?? 'roof'; const { fight, course } = run, phone = host.told.phone; this.fight = fight; this.hero = run.hero as Carrier; this.rides = run.rides; this.kit = new Kit(fight, true); this.cars = run.ride.cars.map(() => new THREE.Matrix4());
     const cam = this.cam = new SpringCamera(run.place.phys), framing = new Framing(cam, fight), { scene, sun, rim, rail } = this; feel(fight, cam); cam.riding = true;
     this.body = new HeroBody(fight); new MovesBody(this.body, run.moves); this.him = this.body.body; this.ducks();
     this.world = new Scenery(course); this.world.group.matrixAutoUpdate = false; this.contact = new Contact(fight); this.throws();
@@ -72,6 +73,7 @@ export class TrainGame implements PlayedGame {
     return game;
   }
   get camera(): THREE.PerspectiveCamera { return this.host.screen.camera; }
+  bowPoint(p: Vec): Vec { return this.now.at(p); }
   get drift() { return this.host.drift; }
   get hand(): FightControls { return this.host.input; }
   get line(): string | null { return this.host.told.line; }
@@ -110,10 +112,10 @@ export class TrainGame implements PlayedGame {
   }
 
   tick(p: Playing | null, still: boolean): void {
-    const { run, fight, cam, host: { input } } = this; this.lensOf.before(); this.time += M.tick; input.rangedMode = false; fight.thumb = input.device === 'touch'; if (this.quiet) fight.shield = true;
-    // (nor does its key do anything: it would only break off the cut he is in)
-    input.consume('holster'); input.consume('nextRanged');
-    run.tick(still || (p?.hands ?? 'all') === 'none' ? NONE : input, cam); fight.fighter.drawn = 'melee'; for (const e of [...this.extras]) e.tick?.(M.tick);
+    const { run, fight, cam, host: { input } } = this; this.lensOf.before(); this.time += M.tick; fight.thumb = input.device === 'touch'; if (this.quiet) fight.shield = true;
+    const hands = still || this.quiet ? 'none' : p?.hands ?? 'all';
+    bowHands(this, input, hands, fight.fighter.arc?.ready ? this.lensOf.freeHands : '');
+    run.tick(hands === 'none' ? NONE : input, cam); bowMode(this, input); for (const e of [...this.extras]) e.tick?.(M.tick);
   }
   draw(dt: number, k: number, p: Playing | null): void {
     const { run, fight, cam, lensOf, now, world: view, inverse, cars, sun, hemi, rim, fog, lamps, wind, host } = this, { ride, course, frame, brake, hero } = run, c = host.screen.camera, { renderer } = host.screen;
@@ -121,7 +123,8 @@ export class TrainGame implements PlayedGame {
     const world = fight.slowed(dt), own = fight.frozen ? 0 : world; lensOf.duel = c.aspect >= 1 && !!run.king; /* (over his shoulder, both blades in the picture. An upright one is too narrow for it: the King was out of it one time in eight) */ lensOf.update(dt, k, c.aspect, host.input.move); const { mine, here, mid } = lensOf; now.set(frame.now); p?.draw?.(dt, k);
     const s = run.at, v = ride.v, fast = clamp(v / 21, 0, 1), rock = about(course, s).stretch.sort === 'rock';
     inverse.copy(poseMatrix(mine)).invert(); view.group.matrix.copy(inverse); view.group.matrixWorldNeedsUpdate = true; ride.cars.forEach((x, i) => { const q = drawn(x, k); cars[i].copy(inverse).multiply(poseMatrix({ ...q, rot: x.pose.rot })); }); this.train.draw(cars);
-    const lens = p?.lens?.(dt); if (lens) { c.position.set(lens.eye.x, lens.eye.y, lens.eye.z); c.rotation.set(lens.look.pitch, lens.look.yaw, lens.roll ?? 0, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; } else { const { eye, turned: t } = lensOf; c.position.set(eye.x, eye.y, eye.z); c.rotation.set(t.pitch, t.yaw, t.roll, 'YXZ'); c.fov = cam.fov; c.near = cam.near; }
+    const lens = bowLens(fight.fighter.arc, here, { yaw: cam.yaw - mine.yaw, pitch: cam.pitch }, p?.lens?.(dt));
+    if (lens) { c.position.set(lens.eye.x, lens.eye.y, lens.eye.z); c.rotation.set(lens.look.pitch, lens.look.yaw, lens.roll ?? 0, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; } else { const { eye, turned: t } = lensOf; c.position.set(eye.x, eye.y, eye.z); c.rotation.set(t.pitch, t.yaw, t.roll, 'YXZ'); c.fov = cam.fov; c.near = cam.near; }
     const near = view.near(s, 3);
     // light: the sky as it is there, a sun that turns against the train, and in the rock the lamps that go by
     view.update(dt, s, this.air(), rock ? 0.35 : 0.9, c.position); const w = view.air;
@@ -137,7 +140,7 @@ export class TrainGame implements PlayedGame {
     lamps.forEach((l, i) => { const lamp = near[i]; if (!lamp) { l.intensity = 0; return; } l.position.copy(lamp.at).applyMatrix4(inverse); l.intensity = 40 * lamp.k * clamp(1.5 - Math.hypot(l.position.x - here.x, l.position.z - here.z) / 16, 0, 1); });
     for (const x of view.shut(s, dt)) { void x; this.play('door', 0.9, 0.8 + 0.3 * Math.random()); } this.sparks.update(world, brake.glow, cars[carAt(ride, hero.pos).i], v);
     wind.z = -clamp(v * 0.62, 0, 13) * (rock ? 0.8 : 1); wind.x = Math.sin(this.time * 1.7) * 1.4 * fast; wind.y = 0.6 * fast;
-    this.body.st.armed = this.armed; this.body.draw(own, here); this.bodies(world); this.blade(world); for (const e of [...this.extras]) e.draw?.(world);
+    this.body.st.armed = this.armed; this.body.draw(own, here); this.him.group.visible = lens?.hero !== false; this.bodies(world); this.blade(world); for (const e of [...this.extras]) e.draw?.(world);
     const e = this.body.edge(); this.blur.draw(own, e?.[0] ?? null, e?.[1] ?? null); this.contact.update(world);
     const { audio } = host.told; audio.loop('wind', (0.12 + 0.5 * fast) * (rock ? 0.7 : 1), 0.8 + 0.45 * fast); audio.loop('monorail', (rock ? 0.75 : 0.42) * fast, 0.62 + 0.4 * fast); audio.setListener(hero.eye, { x: -Math.sin(cam.look.yaw), y: 0, z: -Math.cos(cam.look.yaw) });
     // (the page's other places paint their picture themselves; this one is painted as the train's own page paints it)

@@ -10,7 +10,7 @@ import './skin.css';
 import './techniques.css';
 
 const NAMES: Record<ThumbAction, string> = {
-  jump: 'Jump', dodge: 'Dodge', parry: 'Parry', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap', nextRanged: 'Swap ranged',
+  jump: 'Jump', dodge: 'Dodge', parry: 'Parry', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap', nextRanged: 'Swap ranged', draw: 'Bow',
 };
 
 /** what the buttons are now (combat/kit.ts) */
@@ -78,6 +78,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
     const safe = safeArea(), w = innerWidth, h = innerHeight;
     const next = [w, h, safe.top, safe.right, safe.bottom, safe.left, settings.left].join(',');
     if (next === placed) return;
+    if (placed && input.rangedMode) input.letGo();
     placed = next;
     gesture = null;
     thumbs.resize(thumbLayout(w, h, safe, settings.left));
@@ -164,7 +165,12 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
         const s = skills.find((x) => x.id === main) ?? skills[0]!;
         if (pictured !== s.id) { pictured = s.id; el.dataset.name = s.name; el.setAttribute('aria-label', s.name); el.innerHTML = deed(ICON[s.id]) + '<i></i><b></b>'; }
         el.style.setProperty('--wait', String(s.wait)); el.querySelector('b')!.textContent = s.count;
-      } else if (el.dataset.name !== name) { if (a === 'holster') pictured = null; el.dataset.name = name; el.setAttribute('aria-label', name); el.innerHTML = deed(NAMED[name]); }
+      } else if (el.dataset.name !== name) {
+        if (a === 'holster') pictured = null;
+        el.dataset.name = name;
+        el.setAttribute('aria-label', a === 'draw' ? name === 'Bow' ? 'Draw Arc' : 'Stow Arc' : name);
+        el.innerHTML = deed(NAMED[name]);
+      }
       el.classList.toggle('on', thumbs.uses(a) || !!kit?.lit?.includes(a) || (a === 'holster' && !!gesture));
       if (a === 'holster') {
         el.classList.toggle('technique', arts); el.classList.toggle('techniques', skills.length > (arts ? 1 : 0));

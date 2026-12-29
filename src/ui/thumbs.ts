@@ -2,7 +2,11 @@
 // way round, for a left hand: ui/settings.ts). The cut is the largest and under the thumb itself, the rest go round it, each in a place of its own, so no button ever moves under a thumb. Plain
 // numbers in CSS pixels, no DOM (touch.ts feeds and draws it), so the tests play the course through it.
 
-export type ThumbAction = 'jump' | 'dodge' | 'parry' | 'grapple' | 'attack' | 'fire' | 'aim' | 'holster' | 'nextMelee' | 'nextRanged';
+export type ThumbAction = 'jump' | 'dodge' | 'parry' | 'grapple' | 'attack' | 'fire' | 'aim' | 'holster' | 'nextMelee' | 'nextRanged' | 'draw';
+type Press = Exclude<ThumbAction, 'draw'> | 'sprint';
+/** The technique wheel keeps its place. A separate disc operates the same
+ * draw/stow binding as the keyboard and pad. */
+const press = (a: ThumbAction | 'sprint'): Press => a === 'draw' ? 'holster' : a;
 export const ALWAYS: readonly ThumbAction[] = ['jump', 'dodge', 'grapple'];
 /** never more than this many on the screen */
 export const MOST = 7;
@@ -10,8 +14,8 @@ export const MOST = 7;
 export interface ThumbSink {
   setTouchMove(x: number, y: number, active: boolean): void;
   addTouchLook(dx: number, dy: number): void;
-  set(a: ThumbAction | 'sprint', down: boolean): void;
-  cancel?(a: ThumbAction | 'sprint'): void;
+  set(a: Press, down: boolean): void;
+  cancel?(a: Press): void;
 }
 export interface Insets { top: number; right: number; bottom: number; left: number }
 export interface Disc { x: number; y: number; r: number }
@@ -96,7 +100,7 @@ export function thumbLayout(w: number, h: number, safe: Insets, left = false): T
       // an arc round it, from the hand up: what is done without looking
       dodge: at(155, 59, 30), parry: at(157, 119.5, 28), aim: at(157, 119.5, 28), jump: at(122.5, 170, 30), grapple: at(63, 189, 30),
       // and past the arc what is wanted once in a fight. On its side a phone has no room up there, and more beside
-      holster: art, nextMelee: swap, nextRanged: swap,
+      holster: art, nextMelee: swap, nextRanged: swap, draw: swap,
     },
   };
 }
@@ -155,7 +159,7 @@ export class Thumbs {
     this.fingers.set(id, { x, y, use });
     if (use.for === 'stick') { this.base.x = x; this.base.y = y; this.push(x, y); }
     else if (use.for === 'look') this.lookId = id;
-    else this.to.set(use.for, true);
+    else this.to.set(press(use.for), true);
   }
   private useAt(x: number, y: number): Use | null {
     for (const a of this.shown) {
@@ -210,7 +214,7 @@ export class Thumbs {
   }
   releaseAll(): void { for (const id of this.fingers.keys()) this.up(id, true); }
   private release(a: ThumbAction | 'sprint', cancelled: boolean): void {
-    if (cancelled && this.to.cancel) this.to.cancel(a); else this.to.set(a, false);
+    if (cancelled && this.to.cancel) this.to.cancel(press(a)); else this.to.set(press(a), false);
   }
   private rest(): void {
     this.base.x = this.layout.rest.x; this.base.y = this.layout.rest.y;
