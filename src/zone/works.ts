@@ -5,6 +5,7 @@ import type { Vec } from '../core/hook';
 import type { DenFoe } from '../foes/dens';
 import type { Mark } from '../mmo/state';
 import { hands, no, yes } from './aside/aside';
+import { Instrument, type Tool } from './neighbourhood/hands';
 import type { Offer, Zone } from './open';
 
 /** a place of it, and the word on the button there */
@@ -13,7 +14,7 @@ export type Work =
   /** taken at one place and given at another. `secs`: it is wanted hot, or not at all; `to`: the line in the tracker once he has it */
   | { kind: 'bring'; take: Stop; give: Stop; to: string; secs?: number; /** who wants to know how far it is, for what is brought may live: 0 it is to be fetched, 1 he has it, 2 it is given */ tells?: (have: number) => void }
   /** somebody at one of these places knows it, another one each time. `no`: what is said to him at the others */
-  | { kind: 'find'; at: readonly Vec[]; word: string; /** what a wrong one says, or each of them its own */ no: string | readonly string[]; /** and the right one */ yes?: string; /** He knocks instead of asking: what one hears, and from where it is answered, three times, when it was the right one: from there itself, if nothing else is said, and with the same sound */ knocks?: { sound: string; answers?: Vec; back?: string } }
+  | { kind: 'find'; prepare?: Stop & { guide: string; tool: Tool }; at: readonly Vec[]; word: string; /** what a wrong one says, or each of them its own */ no: string | readonly string[]; /** and the right one */ yes?: string; /** He knocks instead of asking: what one hears, and from where it is answered, three times, when it was the right one: from there itself, if nothing else is said, and with the same sound */ knocks?: { sound: string; answers?: Vec; back?: string } }
   /** from the first of these places over all the others, in order, before the time is up */
   | { kind: 'run'; word: string; through: readonly Vec[]; secs: number }
   /** He stays on this ground so long, and somebody wants him off it: two of these come from where he doesn't look, then two more */
@@ -27,16 +28,16 @@ const NEXT = 14, LATE = 8;
 const ANSWERS = 1.4, BETWEEN = .55;
 const clock = (s: number): string => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
 /** the steps of it: so many has the contract (Job.of) */
-export const stepsOf = (w: Work): number => (w.kind === 'bring' ? 2 : 1);
+export const stepsOf = (w: Work): number => (w.kind === 'bring' || (w.kind === 'find' && w.prepare) ? 2 : 1);
 /** all the places he has to reach for it, in the order he may come by */
-export const pointsOf = (w: Work): readonly Vec[] => (w.kind === 'bring' ? [w.take.at, w.give.at] : w.kind === 'find' ? w.at : w.kind === 'run' ? w.through : [w.at]);
+export const pointsOf = (w: Work): readonly Vec[] => (w.kind === 'bring' ? [w.take.at, w.give.at] : w.kind === 'find' ? (w.prepare ? [w.prepare.at, ...w.at] : w.at) : w.kind === 'run' ? w.through : [w.at]);
 
 export class Doing {
   /** for the tracker, the maps and the use button */
   lines: { text: string }[] = []; at: Vec | null = null; marks: readonly Mark[] = []; offers: readonly Offer[] = []; /** he has it on his back */ carries = false;
   private left = Infinity; private next = 0; private on = false; private readonly asked = new Set<number>(); private wave = 0; private since = 0; /** s since he knocked at the right one, whose answer comes first */ private heard: number | null = null; private readonly dens: string[] = []; private may = true;
   constructor(readonly id: string, private readonly name: string, private readonly text: string, readonly work: Work, /** steps behind him */ private have: number, /** another one each time: who knows it */ private readonly turn: number,
-    private readonly o: Pick<Zone, 'fight' | 'game' | 'mmo' | 'haul'> & Partial<Pick<Zone, 'voice' | 'film'>>, private readonly steps: (have: number) => void, remaining?: number) {
+    private readonly o: Zone | Pick<Zone, 'fight' | 'game' | 'mmo' | 'haul'> & Partial<Pick<Zone, 'voice' | 'film'>>, private readonly steps: (have: number) => void, remaining?: number) {
     if (work.kind === 'bring' && have) this.left = remaining ?? work.secs ?? Infinity;
     this.shows();
   }
@@ -68,9 +69,48 @@ export class Doing {
       return;
     }
     if (w.kind === 'find') {
+      if (w.prepare && !have) {
+        const p = w.prepare, { o } = this;
+        this.lines = [{ text: p.guide }]; this.at = p.at; this.marks = [goal(p.at)];
+        const active = () => this.offers[0] === prep && !this.have && this.far(p.at) < 2.65;
+        const prep: Offer = offer('prepare', p, () => {
+          if (!('plays' in o) || !active() || !o.calm || o.film) return;
+          const hand = new Instrument(id, p.tool);
+          o.plays(hand.use(o,p.at), how => {
+            if (how !== 'done' || !hand.done || !active() || o.film || o.fight.fighting) return;
+            this.step();
+            this.shows();
+            this.says(this.text);
+          });
+        });
+        this.offers = [prep];
+        return;
+      }
       if (this.heard !== null) { this.lines = [{ text: this.text }]; this.at = null; this.marks = []; return; }
       const open = w.at.map((at, i) => ({ at, i })).filter(({ i }) => !this.asked.has(i)); this.lines = [{ text: this.text }]; this.at = open.reduce((a, b) => (this.far(b.at) < this.far(a.at) ? b : a)).at; this.marks = open.map(({ at, i }) => goal(at, i));
-      this.offers = open.map(({ at, i }) => offer(`ask${i}`, { at, word: w.word }, () => { if (w.knocks) this.o.game.sound(w.knocks.sound, at); if (i === this.turn % w.at.length) { if (w.knocks) { this.heard = 0; this.shows(); } else { if (w.yes) this.says(w.yes); else yes(this.o, id, at); this.step(); } return; } this.asked.add(i); const text = typeof w.no === 'string' ? w.no : w.no[i] ?? w.no[0]!; this.says(text); if (!w.knocks) no(this.o, id, text, at); this.shows(); })); return;
+      this.offers = open.map(({ at, i }) => {
+        const ask: Offer = offer(`ask${i}`, { at, word: w.word }, () => {
+          if (w.prepare && (!this.offers.includes(ask) || this.far(at) > 2.5 ||
+            this.o.film || this.o.fight.fighting)) return;
+          if (w.knocks) this.o.game.sound(w.knocks.sound, at);
+          if (i === this.turn % w.at.length) {
+            if (w.knocks) { this.heard = 0; this.shows(); }
+            else {
+              if (w.yes) this.says(w.yes); else yes(this.o, id, at);
+              if (w.prepare) this.offers = [];
+              this.step();
+            }
+            return;
+          }
+          this.asked.add(i);
+          const text = typeof w.no === 'string' ? w.no : w.no[i] ?? w.no[0]!;
+          this.says(text);
+          if (!w.knocks) no(this.o, id, text, at);
+          this.shows();
+        });
+        return ask;
+      });
+      return;
     }
     if (w.kind === 'run') {
       const at = w.through[this.next]!; this.lines = [{ text: `${time}${this.text}` }]; this.at = at; this.marks = [goal(at)];

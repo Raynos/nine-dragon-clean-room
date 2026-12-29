@@ -236,11 +236,16 @@ export class Grounds {
       if (on.until === undefined || on.until > now + work.secs) { on.until = now + work.secs; this.soon(); }
       left = Math.max(0, on.until - now);
     }
-    return { job, work, have: on.have, turn: this.save.done, ...(left === undefined ? {} : { left }) };
+    // A saved find accepted before the shop added its tool already has
+    // the article. Only a fresh acceptance can send someone to the tool.
+    const prepared = work.kind === 'find' && work.prepare && !on.needsPrep;
+    const have = prepared ? Math.max(1, on.have) : on.have;
+    return { job, work, have, turn: this.save.done, ...(left === undefined ? {} : { left }) };
   }
   /** so many steps of it are behind him now */
   steps(job: Job, have: number): void {
     const on = this.on(job); if (!on) return;
+    if (job.work?.kind === 'find' && job.work.prepare && have > 0) delete on.needsPrep;
     if (job.work?.kind === 'bring' && job.work.secs) {
       if (have === 1 && !on.have) on.until = this.visit.city.clock.now + job.work.secs;
       if (!have) delete on.until;
@@ -314,6 +319,7 @@ export class Grounds {
     // A direct handoff has already put the parcel in his hands. In a
     // dungeon credit the gang members he beat before taking this job.
     on[this.key(job)] = { id, have: parcel ? 1 : bands[key] ?? 0, ...(parcel?.secs ? { until: this.visit.city.clock.now + parcel.secs } : {}) };
+    if (job.work?.kind === 'find' && job.work.prepare) on[this.key(job)]!.needsPrep = true;
     delete bands[key];
     this.t = 0; this.signs(job); this.soon();
     return true;
