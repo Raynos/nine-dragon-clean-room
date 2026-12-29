@@ -1,13 +1,18 @@
-import { Group } from 'three/webgpu';
+import { Box3, Group, PerspectiveCamera, Vector3 } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import type { Playing } from '../../pages/one/types';
+import cityHours from '../../story/city-hours.json';
+import { BEAT, STEP } from '../../src/districts/engine-row/beat';
+import { ENGINES } from '../../src/districts/engine-row/where';
+import { LOUVRES, stops as watch } from '../../src/districts/engine-watch/site';
 import type { Page } from '../../src/menu/data';
 import { sight } from '../../src/zone/neighbourhood/engine-row/beat';
 import { workAtFive } from '../../src/zone/neighbourhood/engine-row/hands';
-import { breath, GAPS, meal, MEAL } from '../../src/zone/neighbourhood/engine-row/orders';
+import { breath, GAPS, links, meal, MEAL } from '../../src/zone/neighbourhood/engine-row/orders';
 import { racks, shades, stations, stops, type Site } from '../../src/zone/neighbourhood/engine-row/places';
 import { show } from '../../src/zone/neighbourhood/engine-row/scene';
 import { keeperHour } from '../../src/zone/neighbourhood/engine-row/signal';
+import { CLASP, relay, RELAY } from '../../src/zone/neighbourhood/engine-watch/orders';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import { take, turn, type Work } from '../../src/zone/neighbourhood/work';
 import type { Offer, Zone } from '../../src/zone/open';
@@ -239,8 +244,9 @@ test('scenery, a mute keeper’s whole exchange and the food leave no mesh or gu
       phases.add(keeper.now(.25)[0]?.pose);
     }
     expect([...phases]).toEqual(expect.arrayContaining(['up', 'grips', 'push']));
+    expect(keeper.now(.25).map(person => person.who.id)).toEqual(['visitor/keeper-fung']);
     s.visit.quests.elsewhere = () => true;
-    expect(keeper.now(.25)).toHaveLength(0);
+    expect(keeper.now(.25).map(person => person.who.id)).toEqual(['visitor/keeper-lai']);
     s.visit.quests.elsewhere = () => false;
     const props = s.scene.children[0].children;
     const forge = props.find(p => p.name === 'tested forge pin')!;
@@ -265,6 +271,119 @@ test('scenery, a mute keeper’s whole exchange and the food leave no mesh or gu
     expect(s.scene.children).toHaveLength(0);
   }
   s.end();
+});
+
+test('Fung and her relief use the same pivoting handle. The night line stays at rest', async () => {
+  const s = here(), { scene, visit } = s;
+  const stage = new Scenery(s.o, s.life);
+  show(stage); await stage.ready(); s.go('flag');
+  const keeper = [...guestsIn(scene)].find(group => group.mute)!;
+  const bar = scene.getObjectByName('reply handle')!;
+  for (const relief of [false, true]) {
+    visit.quests.elsewhere = () => relief;
+    for (const [t, pose, ahead] of [[3.4, 'grips', .4], [4.56, 'push', .6]] as const) {
+      s.tick((8 + t - visit.city.clock.now % 8) % 8); stage.draw();
+      const [actor] = keeper.now(0);
+      expect(actor.pose).toBe(pose);
+      expect(bar.visible).toBe(true);
+      const angle = bar.rotation.z;
+      const handle = bar.position.x - .071 * Math.cos(angle) + 1.268 * Math.sin(angle);
+      expect(Math.abs(handle - actor.pos.x - ahead)).toBeLessThan(.025);
+    }
+  }
+  s.tick(visit.city.clock.until(13));
+  s.tick((8 + 6.1 - visit.city.clock.now % 8) % 8);
+  expect(keeper.now(0)[0]?.holds).toEqual(['bowl', 'sticks']);
+  s.tick(visit.city.clock.until(22)); s.tick(1 / 60); stage.draw();
+  expect(visit.hour).toBeGreaterThanOrEqual(22);
+  expect(keeper.now(0)).toHaveLength(0);
+  expect(bar.rotation.z).toBe(0);
+  s.go('knot');
+  const tug = scene.getObjectByName('tug handle')!;
+  for (const choice of [0, 1, 0, 0]) s.choose(links, choice);
+  stage.draw();
+  expect(tug.visible).toBe(true);
+  expect(tug.rotation.z).toBeLessThan(-.15);
+  s.tick(.64); stage.draw();
+  expect(Math.abs(tug.rotation.z)).toBe(0);
+  stage.end(); s.end();
+});
+
+test('the completed campaign save keeps the street jobs open with Lai on duty', async () => {
+  const s = here(new SaveShelf('all-over')), { scene, visit } = s;
+  expect(visit.quests.done(cityHours.bothHands)).toBe(true);
+  const stage = new Scenery(s.o, s.life);
+  show(stage); await stage.ready();
+  s.tick(visit.city.clock.until(16)); s.go('flag'); stage.draw();
+  const keeper = [...guestsIn(scene)].find(group => group.mute)!;
+  expect(keeper.now(0).map(person => person.who.id)).toEqual(['visitor/keeper-lai']);
+  s.choose(breath); s.choose(meal);
+  for (const choice of [0, 1, 0, 0]) s.choose(links, choice);
+  expect(s.life.read(links.id)).toMatchObject({ result: 'won', choice: 'joined' });
+  expect(visit.quests.done(cityHours.bothHands)).toBe(true);
+  stage.end(); s.end();
+});
+
+for (const id of ['red-door', 'all-over'] as const) test(id + ' · Tam’s gauges turn with the row and line up once per whistle, even after a night reload', async () => {
+  const box = new SaveShelf(id);
+  async function visit() {
+    const s = here(box), stage = new Scenery(s.o, s.life);
+    show(stage); await stage.ready();
+    const glass = s.scene.getObjectByName('Tam glass')!;
+    const dials = ENGINES.map(w => s.scene.getObjectByName('Tam wheel ' + w.id)!);
+    expect(glass.visible).toBe(false);
+    s.hero.pos = { ...watch.vent };
+    const read = () => {
+      stage.draw();
+      expect(glass.visible && dials.every(w => w.visible)).toBe(true);
+      return dials.map(w => w.rotation.z);
+    };
+    return { ...s, glass, dials, read, stop() { stage.end(); s.end(); expect(s.scene.children).toHaveLength(0); } };
+  }
+  const s = await visit(), start = s.read();
+  s.tick(BEAT);
+  const next = s.read();
+  for (const [i, e] of ENGINES.entries()) {
+    const still = e.stands || e.id === 'three' && id === 'all-over';
+    expect(start[i] - next[i]).toBeCloseTo(still ? 0 : STEP);
+  }
+  expect(s.life.read(RELAY)).toBeUndefined();
+  s.tick(s.visit.city.clock.until(23)); s.choose(relay);
+  expect(s.life.read(RELAY)?.step).toBe('vent');
+  expect(s.read()[1]).toBeCloseTo(-1.7);
+  s.choose(relay); s.tick(1);
+  expect(s.read().every(a => a === 0)).toBe(true);
+  // A strip against the inside face of the tin, above the whole opening.
+  // Its rear and all five blades clear both the slats and the stair sightline.
+  const top = LOUVRES.sill + LOUVRES.count * LOUVRES.pitch;
+  const bounds = new Box3().setFromObject(s.glass);
+  expect(bounds.min.x).toBeGreaterThan(LOUVRES.x + .065);
+  expect(bounds.min.y).toBeGreaterThan(top + .04);
+  for (const d of s.dials) {
+    const b = new Box3().setFromObject(d);
+    expect(b.min.y).toBeGreaterThan(top);
+    expect(b.min.x).toBeGreaterThan(LOUVRES.x + .1);
+    expect(b.min.z).toBeGreaterThan(bounds.min.z);
+    expect(b.max.z).toBeLessThan(bounds.max.z);
+  }
+  // Conservative 50 degree view from the bench side of the stove.
+  for (const [width, height] of [[1440, 900], [402, 874]]) {
+    const camera = new PerspectiveCamera(50, width / height, .1, 100);
+    camera.position.set(-194.3, 491.72, LOUVRES.z);
+    camera.lookAt(s.glass.position); camera.updateMatrixWorld();
+    const marks = s.dials.map(d => new Vector3().copy(d.position).project(camera));
+    expect(marks.every(p => Math.abs(p.x) < .8 && Math.abs(p.y) < .1 && p.z < 1)).toBe(true);
+    for (let i = 1; i < marks.length; i++) expect((marks[i - 1].x - marks[i].x) * width / 2).toBeGreaterThan(36);
+  }
+  s.visit.keep(); s.stop();
+  const back = await visit();
+  expect(back.visit.hour).toBeGreaterThanOrEqual(23);
+  expect(back.read().every(a => a === 0)).toBe(true);
+  back.tick(3.5); expect(back.read()[1]).toBeCloseTo(-1.7);
+  expect(back.life.read(RELAY)?.step).toBe('stamp');
+  expect(back.life.read(CLASP)).toBeUndefined();
+  expect(back.state.paid).toHaveLength(0);
+  back.stop();
 });
 
 for (const [index, choice] of ['edge', 'pair'].entries()) test(choice + ' reaches the next sunset after the street reloads', async () => {

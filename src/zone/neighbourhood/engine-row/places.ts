@@ -9,7 +9,8 @@ export const stops = {
   tea: foot(-226.72, -124.83),
   first: foot(-224.04, -122.42), second: foot(-224.06, -117.88), third: foot(-224.16, -113.12),
   cloth: foot(-231.08, -119.47), hub: foot(-233.18, -119.33),
-  order: foot(-226.97, -150.08), links: foot(-224.18, -144.21), knot: foot(-224.04, -132.44),
+  // The links face the gap between the travel sign and the washing pole.
+  order: foot(-226.97, -150.08), links: foot(-224.18, -143.09), knot: foot(-224.04, -132.44),
   kitchen: foot(-225.55, -136.48), drum: foot(-224.19, -127.42), door: foot(-227.16, -143.03),
   five: foot(-227.47, -119.74), three: foot(-224.56, -160.12),
   flag: foot(-227.93, -93.17), bench: foot(-227.49, -122.4),
@@ -35,6 +36,6 @@ export const racks: Record<Station, readonly [number, number, number, number]> =
   three: [-223.55, -160.12, 1.107, -90],
 };
 export const guests = {
-  fung: foot(-226.488, -92.73), aunt: foot(-226.84, -126.47),
+  fung: foot(-226.488, -92.73), aunt: foot(-226.79, -127.01),
   child: foot(-226.84, -125.82), points: foot(-226.49, -125.73),
 };

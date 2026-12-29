@@ -1,9 +1,14 @@
 import { expect, test } from 'vitest';
 import type { Vec } from '../../src/core/hook';
+import { card } from '../../src/districts/engine-row/card';
+import chart from '../../src/districts/engine-row/chart.json';
+import { AWNING } from '../../src/districts/engine-row/dressing';
+import { END } from '../../src/districts/engine-row/keepers';
 import { people as row } from '../../src/districts/engine-row/people';
 import { GUST } from '../../src/districts/engine-row/where';
 import { stops as watch } from '../../src/districts/engine-watch/site';
 import { people as cutters } from '../../src/districts/wheel-makers/people';
+import { besideOf, postAt } from '../../src/zone/city/stop-post';
 import { guests, stops } from '../../src/zone/neighbourhood/engine-row/places';
 import { MAN, OI } from '../../src/zone/neighbourhood/engine-row/workers';
 import { all as nav } from '../zone/follows';
@@ -51,6 +56,24 @@ test('the family fit around the tea board. The flag is within reach at Six, beyo
   walk(stops.flag, guests.fung);
   expect(guests.fung.z).toBeGreaterThan(GUST.to[1]);
   expect(Math.hypot(guests.child.x - guests.aunt.x, guests.child.z - guests.aunt.z)).toBeGreaterThan(.55);
+});
+
+test('the entire chain fits the gap between the travel board and the laundry post', () => {
+  const [, , z] = postAt(card.spots.stop!, besideOf(chart.post, 'stop'));
+  // The sign is 92 cm across, the rail measure extends 73.4 cm to either side.
+  expect(stops.links.z - .734).toBeGreaterThan(z + .46);
+  expect(stops.links.z + .734).toBeLessThan(-142 - .06);
+});
+
+test('at sunset the aunt and the child clear both awning poles, Oi and the kettles', () => {
+  const oi = row.stands.find(person => person.id === 'oi-tea')!.at;
+  for (const p of [guests.aunt, guests.child, guests.points]) {
+    for (const z of [AWNING.z0 + .05, AWNING.z1 - .05]) {
+      expect(Math.hypot(p.x - (AWNING.x1 - .05), p.z - z)).toBeGreaterThan(.45);
+    }
+    expect(Math.hypot(p.x - oi.x, p.z - oi.z)).toBeGreaterThan(.55);
+    expect(p.x - (END.x + END.half + .05)).toBeGreaterThan(.45);
+  }
 });
 
 test('the fitter and cloth cutter have one outfit, one visible job per hour and connected feet at every stop', () => {

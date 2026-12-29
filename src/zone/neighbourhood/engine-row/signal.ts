@@ -1,6 +1,7 @@
 // The gleam on the chain is a unit of measurement. At the far end the
 // keeper's hand, the answering line and its flag read a common clock.
 import cityHours from '../../../../story/city-hours.json';
+import type { Live } from '../../../crowd/view';
 import { ROAD } from '../../../districts/engine-row/where';
 import { BLUE, INK, IRON, JADE, MILK, SILK, WOOD } from '../../../districts/meal-rail/kit';
 import type { Shape, V3 } from '../../../look/parts/shape';
@@ -75,32 +76,52 @@ function signals(street: Scenery): void {
     const q = street.life.read(LINKS);
     return q?.result ? time - q.updated : time;
   };
-  // After the gate opens, the campaign owns Fung and her deck. Her line remains.
-  const keeper = visitRoute({
-    id: 'keeper-fung', voice: 'tiles', coat: [.32, .108, .036], pace: .7,
-    path: [{ at: guests.fung, wait: 8, pose: 'up', facing: Math.PI / 2 }],
-    arrives: (_, hour) => keeperHour(hour) !== 'away' && !visit.quests.behind(cityHours.bothHands),
-  });
+  // Fung's deck and the street share one gate. Lai takes the same signal
+  // line when the gate opens, even in a profile where that story lives elsewhere.
+  const path = [{ at: guests.fung, wait: 8, pose: 'up' as const, facing: Math.PI / 2 }];
+  const arrives = (_: number, hour: number) => keeperHour(hour) !== 'away';
+  const regular = visitRoute({ id: 'keeper-fung', voice: 'tiles', coat: [.32, .108, .036], pace: .7, path, arrives });
+  const relief = visitRoute({ id: 'keeper-lai', voice: 'porter', coat: [.066, .197, .274], pace: .74, path, arrives });
+  const lunch = ['bowl', 'sticks'] as const;
+  const here: Live[] = [];
   street.onEnd(brings(street.o.game.scene, {
     box: { min: line, max: line }, on: row, mute: true, wakes: 21,
     now() {
       const { hour } = visit, time = visit.city.clock.now;
+      here.length = 0;
+      const keeper = visit.quests.behind(cityHours.bothHands) ? relief : regular;
       const person = keeper(time, hour);
-      if (!person) return [];
+      if (!person) return here;
       const shift = keeperHour(hour), check = gesture(clock(time));
-      person.pose = check !== 'fold' ? check : shift === 'watch' ? 'shades' : shift === 'meal' ? 'cup' : 'over';
-      return [person];
+      person.pose = check !== 'fold' ? check : shift === 'watch' ? 'shades' : shift === 'meal' ? 'bowl' : 'over';
+      if (person.pose === 'bowl') person.holds = lunch;
+      here.push(person);
+      return here;
     },
   }));
   for (const [n, home] of [line, { x: -223.145, y: ROAD + .037, z: stops.knot.z }].entries()) {
     street.add(row, home, s => {
-      s.box([-.044, .02, -.062], [.042, 2.39, .019], JADE);
-      for (const y of [.56, 1.03, 1.58, 2.21]) s.tube([[0, y, -.12], [0, y, .092]], .054, BRASS, 7, true);
-      for (const x of [-.212, .212]) {
-        s.tube([[0, 2.23, .046], [x, 2.19, .01], [x, .959, .118]], .012, MILK, 5);
-      }
-      s.tube([[-.27, .962, .117], [.27, .962, .117]], .023, BRASS, 6, true);
+      // Leave a full swing in front of the post at Six.
+      const z = n ? -.016 : -.184;
+      s.box([-.044, -.03, z - .041], [.042, 2.39, z + .04], JADE);
+      s.box([-.12, -.05, z - .117], [.12, .039, z + .117], IRON, { bevel: .009 });
+      for (const y of [.56, 1.31, 1.58, 2.21]) s.tube([[0, y, z - .078], [0, y, .05]], .044, BRASS, 7, true);
+      s.tube([[-.24, 2.23, .046], [.24, 2.23, .046]], .023, BRASS, 6, true);
     }, { face: -90 });
+    // The handle follows the stock two-handed grip from 40 to 60 cm
+    // ahead of the keeper. Both cords swing from a fixed brass axle.
+    street.add(row, { x: home.x - .046, y: home.y + 2.23, z: home.z }, s => {
+      for (const z of [-.212, .212]) s.tube([[0, 0, z], [-.071, -1.268, z]], .012, MILK, 5);
+      s.tube([[-.071, -1.268, -.27], [-.071, -1.268, .27]], .023, BRASS, 6, true);
+    }, { range: 22, change(g, time, hour) {
+      if (n) {
+        const q = street.life.read(LINKS);
+        g.rotation.z = q?.result ? -.18 * Math.max(0, 1 - (time - q.updated) * 1.85) : 0;
+      } else {
+        const t = clock(time) % 8;
+        g.rotation.z = keeperHour(hour) === 'away' ? 0 : .147 * Math.max(0, Math.min(1, (t - 3.98) / .24, (5.58 - t) / .24));
+      }
+    } }).name = n ? 'tug handle' : 'reply handle';
     street.add(row, home, s => {
       s.box([-.166, -.006, .052], [.7, .351, .071], SILK);
       for (const x of [.057, .491]) s.box([x, -.012, .048], [x + .067, .354, .079], MILK);

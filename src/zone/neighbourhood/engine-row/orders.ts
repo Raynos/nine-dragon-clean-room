@@ -56,7 +56,7 @@ export const breath: Work = {
 export const links: Work = {
   id: LINKS, name: 'The Bright Links', kind: 'job', first: 'borrow',
   turns: {
-    borrow: { at: 'order', word: 'A keeper’s measuring cord', hint: 'Fung has knotted a cord every two fingers. Somebody has let a link slip in the signal line. The shiny ones show where she puts her hands.',
+    borrow: { at: 'order', word: 'A keeper’s measuring cord', hint: 'Fung knots her cord every two fingers. Lai takes the line when she’s on deck. A link has slipped. The shiny ones show where they put their hands.',
       acts: [{ label: 'Take the cord', who: 'keeper-fung', next: 'test', load: 'two-fingers',
         reply: 'Walk south from the rope stall. Look for three loops on the rail before the travel stop.' }] },
     test: { at: 'links', word: 'Compare the polished links', hint: 'Just north of the travel stop. Lay the knots over the three loops. Two fingers, four fingers, two fingers. Which pair has slipped?',
@@ -69,7 +69,7 @@ export const links: Work = {
       acts: [{ label: 'Catch', next: 'tug', load: 'joined', reply: 'Follow the cord south past the cake stall. A red flag hangs above the fruit.' }] },
     tug: { at: 'knot', word: 'Send a tug to Six', direct: true, hold: .58,
       hint: 'Under the red flag on the rail opposite the fruit. Hold to raise it, then watch the answering line.',
-      acts: [{ label: 'Tug', choice: 'joined', reply: 'The red flag goes up. Two firm pulls come back. Fung has felt the new spacing.' }] },
+      acts: [{ label: 'Tug', choice: 'joined', reply: 'The red flag goes up. Two firm pulls come back. The keeper can feel every knot again.' }] },
   },
 };
 
@@ -136,7 +136,7 @@ export default {
       if (report?.repaired) return 'A fresh splice, where the keepers slung a hub after the runaway at Four Towers.';
       if (report?.result === 'won') return 'An upright blade stitched in white. The flag from the mast saved at Four Towers.';
       if (report?.result) return 'A torn pennant from Four Towers. The keepers have sewn the date into the edge.';
-      if (hour >= 22 || hour < 5) return 'A mitten hangs on the line. Fung works the day watch, starting at five.';
+      if (hour >= 22 || hour < 5) return 'A mitten hangs on the line. The day watch starts at five. Lai stands in when Fung is on deck.';
       return life.read(LINKS)?.result ? 'Fung’s mark. A double knot means the line pulled clean.' : 'One lift asks a question. Two firm pulls mean the keeper felt it.';
     } },
   ],
