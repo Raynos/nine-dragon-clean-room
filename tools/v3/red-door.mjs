@@ -218,7 +218,11 @@ try {
     await view('guide',-.96,.03);
     await use('Turn ');
     if((await state()).programme)throw Error('Wrong angle counted');
-    await view('rings',-2.275,.783);
+    // The high sign is seen from the player's shoulder. Keep both
+    // observations. With the wide lens take a short step to the left.
+    await view('first-rim',-2.275,.783);
+    if(width>height)await go(134.594,14.412);
+    await view('rings',-2.275,width>height?.783:.856);
     await use('Sight through the flats');
     await shot('directions');
     if(report.directions.programme?.step!=='paper')throw Error('No route from the rings');
