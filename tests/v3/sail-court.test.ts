@@ -10,6 +10,7 @@ import { guestsIn } from '../../src/zone/people';
 import { SaveShelf } from './saves/shelf';
 
 const eye = { x: 197, y: 395, z: -246 };
+const camera = { position: new Vector3(eye.x, eye.y, eye.z) };
 function flight(phone = false) {
   const q = new FlyingGround(phone);
   const shade = q.shade.mesh;
@@ -85,7 +86,7 @@ test('the existing lee bundle alone repairs one hero’s wing, including after a
   const file = new SaveShelf(), visit = file.visit(), scene = new Scene();
   const find = zone.finds!.hidden!.find(x => x.id === 'ground')!;
   expect(find).toMatchObject({ paint: 'red', holds: { pockets: 14 } });
-  const active = q.begin({ scene });
+  const active = q.begin({ scene, camera });
   const first = lend(scene, visit), money = visit.earner.person.coins;
   q.draw(eye);
   expect(q.tip.m.equals(q.bird.m)).toBe(false);
@@ -105,12 +106,39 @@ test('the existing lee bundle alone repairs one hero’s wing, including after a
   expect(onRoof(scene)).toBeUndefined();
 });
 
+test('the first submitted mover changes the whole flock in the same frame', () => {
+  const { q, shade, end } = flight(true);
+  const scene = new Scene(), visit = new SaveShelf().visit();
+  const active = q.begin({ scene, camera }), finish = lend(scene, visit);
+  const first = new Matrix4(), tip = new Matrix4();
+  const submit = () => { q.bird.at(0, first); q.tip.at(0, tip); };
+  visit.city.clock.tick(visit.city.clock.until(18.6));
+  submit();
+  expect(tip.equals(first)).toBe(false);
+  visit.won.finds.push('kite-makers.ground');
+  for (let i = 0; i < 80; i++) {
+    visit.city.clock.tick(.08); submit();
+    expect(tip.equals(first)).toBe(true);
+    if (shade.visible) {
+      expect(shade.geometry.drawRange.count).toBe(42);
+      const points = shade.geometry.getAttribute('position');
+      for (let i = 0; i < points.count; i++)
+        expect(shade.geometry.boundingSphere!.containsPoint(new Vector3().fromBufferAttribute(points, i))).toBe(true);
+    }
+  }
+  visit.city.clock.tick(visit.city.clock.until(20.01));
+  submit();
+  expect(shade.visible).toBe(false);
+  expect(first.determinant()).toBeLessThan(.0001);
+  finish(); active.stop(); end();
+});
+
 test('the visitor shares the reel with the original spectator and leaves with the street', () => {
   const { q, end } = flight();
   const scene = new Scene(), visit = new SaveShelf().visit();
-  const a = q.begin({ scene });
+  const a = q.begin({ scene, camera });
   expect([...guestsIn(scene)][0].now(0)).toHaveLength(0);
-  const leave = lend(scene, visit), b = q.begin({ scene });
+  const leave = lend(scene, visit), b = q.begin({ scene, camera });
   a.stop();
   expect([...guestsIn(scene)]).toHaveLength(1);
   const g = [...guestsIn(scene)][0];

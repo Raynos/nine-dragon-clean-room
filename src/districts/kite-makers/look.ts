@@ -28,6 +28,5 @@ export async function load(o: Pick<Asked, 'phone'>): Promise<Looks> {
     things: [...made.things ?? [], ...catalogueLots(kites), flight.shade.mesh],
     look: { ...made.look!, movers: [...made.look?.movers ?? [], ...flight.movers] },
     begin: game => flight.begin(game),
-    draw(dt, eye) { made.draw?.(dt, eye); flight.draw(eye); },
   };
 }

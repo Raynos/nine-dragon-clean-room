@@ -88,7 +88,9 @@ export class PassingShade {
     this.geometry.setIndex([...triangles, 3, outline.length - 1, 4]);
     this.mesh.name = 'Swallow over the chalk';
     this.mesh.visible = false;
-    this.mesh.frustumCulled = false;
+    // Keep a constant bound over all possible projections. A bound
+    // computed at the first frame would cut out the moving tip.
+    this.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(196.25, floor, -246), 9.7);
   }
   project(m: THREE.Matrix4, hour: number, repaired: boolean, wet: number): void {
     const lit = hour >= 18 || hour < 7;

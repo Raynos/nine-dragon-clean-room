@@ -7,6 +7,7 @@ import { GROUND, Y } from './plan';
 export const STONE = 395;
 export const RAIL = GROUND.z0 - .12;
 export const REEL: V3 = [193.28, 396.08, -242.024];
+export const GRIP: V3 = [REEL[0], 395.96, -242.273];
 export const POST: V3 = [192.53, 396.37, RAIL - .1];
 export const cane: Paint = { scan: 'wood-planks', tint: [1.56, 1.17, .66], wet: .35, grime: .47 };
 export const red = plain([.67, .057, .021], { wet: .37 });
@@ -203,7 +204,7 @@ export function rub(s: Shape): void {
     const w = (right - left) / count;
     for (let i = 0; i < count; i++) {
       const x = left + w * i, v = x + w - .009;
-      s.box([x, top - .133, RAIL - .112], [v, top, RAIL - .10], slats[(i + 3) % 6]);
+      s.box([x, top - .133, RAIL - .112], [v, top, RAIL - .10], i % 3 ? slats[(i + 3) % 6] : soaked);
       s.box([x, top - .133, RAIL + .1], [v, top, RAIL + .112], slats[i % 6]);
       s.box([x, top, RAIL - .112], [v, top + .012, RAIL + .112], slats[(i + 1) % 6]);
     }
@@ -226,6 +227,15 @@ export function rub(s: Shape): void {
   for (const u of [-.14, -.101, .009, .138])
     s.tube([[x + u, y, z], [x + u + .025, y, z]], .116, silk, 12);
   s.tube([[x - .261, y, z], [x - .261, y + .141, z], [x - .365, y + .141, z]], .023, burnt, 6, true);
+  // The hands rest about 39 cm from the flyer’s feet, in front of
+  // the winding drum. The pale grip has worn through at either end.
+  const [, gy, gz] = GRIP;
+  s.tube([[x - .312, gy, gz], [x + .312, gy, gz]], .034, cane, 8, true);
+  s.tube([[x - .2, gy, gz], [x + .2, gy, gz]], .038, silk, 8);
+  for (const u of [-.245, .245]) {
+    s.tube([[x + u, gy, gz], [x + u, y, z]], .022, iron, 6);
+    s.tube([[x + u - .025, gy, gz], [x + u + .025, gy, gz]], .036, red, 8);
+  }
   s.tube([[POST[0], top - .14, RAIL], POST], .045, BRASS, 8, true);
   wire(s, POST, [x, y + .105, z], .056, .014, red);
   // The standing flyer holds the free end. Another wrap round a

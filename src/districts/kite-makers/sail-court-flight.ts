@@ -27,8 +27,8 @@ const hidden = new Matrix4().makeScale(.00001, .00001, .00001).setPosition(...PO
 
 class Piece {
   readonly m = hidden.clone();
-  constructor(readonly shape: Shape) {}
-  readonly at = (_: number, to: Matrix4): void => { to.copy(this.m); };
+  constructor(readonly shape: Shape, private readonly before?: () => void) {}
+  readonly at = (_: number, to: Matrix4): void => { this.before?.(); to.copy(this.m); };
 }
 
 function broken(): Shape {
@@ -79,7 +79,9 @@ function roll(): Shape {
 }
 
 export class FlyingGround {
-  readonly bird = new Piece(swallow());
+  // The district submits movers before its draw hook. Start the frame
+  // with the first mover so the tether, patch and shade never lag a tick.
+  readonly bird = new Piece(swallow(), () => { if (this.eye) this.draw(this.eye); });
   readonly tip = new Piece(patch());
   readonly cord = new Piece(tether());
   readonly furled = new Piece(roll());
@@ -105,6 +107,7 @@ export class FlyingGround {
     ],
   });
   private scene?: object;
+  private eye?: Vec;
   private retire?: () => void;
 
   constructor(phone: boolean) {
@@ -131,15 +134,16 @@ export class FlyingGround {
     this.here.push(person);
     return this.here;
   }
-  begin({ scene }: Pick<Game, 'scene'>): Extra {
+  begin({ scene, camera }: { scene: Game['scene']; camera: Pick<Game['camera'], 'position'> }): Extra {
     this.retire?.();
     this.scene = scene;
+    this.eye = camera.position;
     const leave = brings(scene, {
       on: 'kite-makers', box: { min: feet, max: feet }, wakes: 24, mute: true, now: () => this.visitors(),
     });
     const stop = () => {
       if (this.retire !== stop) return;
-      leave(); this.here.length = 0; this.scene = undefined; this.retire = undefined; this.close();
+      leave(); this.here.length = 0; this.scene = undefined; this.eye = undefined; this.retire = undefined; this.close();
     };
     this.retire = stop;
     return { stop };
