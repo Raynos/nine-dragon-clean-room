@@ -4,8 +4,6 @@ import { readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { expect, it } from 'vitest';
 import type { Piece } from '../../src/look/towers/clothe';
-import { bake as fromTheWall } from '../../src/one/m2/valley-bake';
-import wallList from '../../src/one/m2/valley/towers.json';
 import { bake as overTheStair } from '../../src/look/terrace/valley-bake';
 import stairList from '../../src/look/terrace/valley/towers.json';
 import { powered } from '../../src/rides/line';
@@ -22,7 +20,6 @@ it('the valley under the railway', () => {
   const now = bake(), c = powered(3); sound(now, list, '../../src/rides/valley/towers.bin', 66000);
   expect(across(c, { x: 0, y: 214, z: 4, hx: 2, hy: 6, hz: 2 })).not.toBeNull(); expect(now.blocks.filter((b) => across(c, b as never) !== null)).toEqual([]);
 }, 110000);
-it('what one sees from the top of the wall', () => { sound(fromTheWall(), wallList, '../../src/one/m2/valley/towers.bin', 12000); });
 it('the city over the stair street, and nothing of it in the street', () => {
   const now = overTheStair(); sound(now, stairList, '../../src/look/terrace/valley/towers.bin', 12000);
   expect(now.blocks.filter((b) => Math.abs(b.x) < 4.4 && b.z > -10 && b.z < 47)).toEqual([]);

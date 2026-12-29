@@ -10,7 +10,6 @@ import type { Shelf } from '../../src/zone/saves';
 import { Desk, pageFor } from './desk';
 
 vi.mock('../../src/crowd/view', () => ({ CrowdView: class { group = new THREE.Group(); async make(): Promise<void> {} drew: unknown[] = []; draw(): void {} } }));
-vi.mock('../../src/one/m2/crowd', () => ({ platformCrowd: async () => ({ stop() {} }) }));
 vi.mock('../../src/one/fong', () => ({ marketOf: async () => null }));
 vi.mock('../../src/one/m2/prints', () => ({ signs: async () => [] }));
 vi.mock('../../src/one/m2/heads', () => ({ head: async () => {} }));

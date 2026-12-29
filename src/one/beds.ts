@@ -17,7 +17,7 @@ const RAIN: Mix = { rain: 0.55, wind: 0.1, below: 0.1 }, door = (house: number, 
 /** high outside, over the city */ const HIGH: Mix = { wind: 0.28, town: 0.6, hum: 0.1, below: 0.1 };
 /** a dry terrace over the gorge towards evening, with a stall on it */ const EVENING: Mix = { town: 0.75, market: 0.22, wind: 0.14, hum: 0.12, below: 0.1 };
 /** the theatre's stairwell and the flats on it, with their neighbours behind the walls */ const HOUSE: Mix = { inside: 0.35, town: 0.2, hum: 0.12, below: 0.12 };
-/** nothing: a film, or something that makes its own sound (the train: m2/train.ts) */ const NONE: Mix = { below: 0.06 };
+/** nothing: a film, or something that makes its own sound (the train in m2/line.ts) */ const NONE: Mix = { below: 0.06 };
 
 /** a mission's places and beats; a beat goes before its place */
 export const BEDS: Readonly<Record<string, Readonly<Record<string, Bed>>>> = {
