@@ -198,7 +198,7 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
   for (const o of dressed(game, f, KANG).body.sockets.gripR.children) if (o instanceof THREE.Mesh) o.material = IRON;
   // (he has been here before: he has seen that nothing works)
   if (tries > 0) { mind.strikes = true; mind.thrown = RULES.shows; }
-  fight.on((e) => { if (on && e.type === 'hurt' && e.tell.foe === f) mind.hit(); });
+  fight.on((e) => { if (on && e.type === 'hurt' && e.tell.foe === f) mind.hit(); }, f);
   return { kang: mind, playing: {
     // (the task alone, and under it as his bar what is left of the way to the sill)
     hands: 'all', duel: true, only: true, get todo() { return { text: TASK, share: 1 - mind.heel / RULES.inches }; },

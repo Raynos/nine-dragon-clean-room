@@ -93,7 +93,7 @@ export const matAt = (door: Doorway, high: (z: number) => number, from: number):
     if (e.type === 'stopped') { his = fight.time; sound('table_tap', hero.pos); if (his - bar < MAT.same || gap.last()) push(); }
   });
   // his man lifts his arm, and Kang's man does the same: that one's blow is Kang's to stop, and takes nobody's turn from him
-  fight.on((e) => {
+  const deaf = fight.on((e) => {
     if (over || e.type !== 'tell' || e.tell.foe !== gap.mine) return;
     const k = gap.kangs, together = went++ >= MAT.learns; waited = 0;
     if (!k || !gap.ready(k)) return;
@@ -144,7 +144,7 @@ export const matAt = (door: Doorway, high: (z: number) => number, from: number):
       if (fight.fighter.down || game.hero.dead || inside >= MAT.most) return 'lost';
       quiet = sent === MAT.all && !n ? quiet + dt : 0; return quiet > 1.2 ? 'done' : 'on';
     },
-    stop() { over = true; free(); back(); stand.end(); for (const f of men) if (f.alive && !f.gone) fight.remove(f); },
+    stop() { over = true; deaf(); free(); back(); stand.end(); for (const f of men) if (f.alive && !f.gone) fight.remove(f); },
   } as Playing;
 };
 /** on the old stair */

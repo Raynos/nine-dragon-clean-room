@@ -4,7 +4,7 @@
 import type { Look } from '../actors/mover';
 import type { Move } from '../combat/data';
 import { RULES, WEAPONS } from '../combat/data';
-import type { Tell } from '../combat/events';
+import type { FightEvent, Tell } from '../combat/events';
 import type { Fight } from '../combat/fight';
 import type { FightControls } from '../combat/fighter';
 import type { Action } from '../core/input';
@@ -74,6 +74,11 @@ export interface Art {
 const STILL: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 export class Moves implements MoveLayer {
   private readonly ears: ((e: MoveEvent) => void)[] = [];
+  // A lesson may be lent for a single encounter in the long-lived city fight.
+  // Unsubscribe its arts when it ends, leaving the permanent school untouched.
+  private readonly ends: (() => void)[] = [];
+  listen(f: (e: FightEvent) => void): void { this.ends.push(this.fight.on(f)); }
+  end(): void { for (const off of this.ends.splice(0)) off(); }
   readonly arts: readonly Art[];
   /** what he has done, since this began */
   readonly found = new Set<string>();

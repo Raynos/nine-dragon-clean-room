@@ -27,7 +27,7 @@ export class Wrap implements Art {
   /** the thumb that did it is still down: one press is one blow, so it means nothing more until it lets go */
   private spent = false;
   constructor(private readonly m: Moves) {
-    m.fight.on((e) => { if (e.type === 'parry') this.last = e.near ? (e as { tell: Tell }).tell.foe : null; });
+    m.listen((e) => { if (e.type === 'parry') this.last = e.near ? (e as { tell: Tell }).tell.foe : null; });
   }
   private get foe(): Foe | null { const f = this.last; return f?.open && this.m.fight.fighter.counter > 0 && this.m.to(f).gap < WRAP.reach + 0.6 ? f : null; }
   chance(): boolean { return this.foe !== null; }

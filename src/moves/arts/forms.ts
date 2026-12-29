@@ -53,7 +53,7 @@ export class Toss implements Art {
   readonly id = 'toss'; readonly button = 'parry';
   private stick: number | null = null;
   held: { shot: Shot; speed: number; left: number; from: Foe; stick: number | null } | null = null;
-  constructor(private readonly m: Moves) { m.fight.on((e) => { if (e.type === 'parry' && !e.near && e.tell.attack.strike === 'shot' && m.knows.does('toss')) this.catches(e.tell.foe); }); }
+  constructor(private readonly m: Moves) { m.listen((e) => { if (e.type === 'parry' && !e.near && e.tell.attack.strike === 'shot' && m.knows.does('toss')) this.catches(e.tell.foe); }); }
   chance(): boolean { return this.held !== null; }
   /** The fighter sends it straight back in the same moment that he meets it (Fighter.turned). That one shot is stopped as it leaves: a tick later it is a metre off, and he is held by the parry for two */
   private catches(from: Foe): void {
@@ -95,7 +95,7 @@ export class Joint implements Art {
   readonly id = 'joint'; readonly button = 'attack';
   private missed: { foe: Foe; until: number } | null = null;
   constructor(private readonly m: Moves) {
-    m.fight.on((e) => {
+    m.listen((e) => {
       if (e.type === 'strike' && e.tell.attack.heavy && e.tell.attack.mul > 0) this.missed = { foe: e.tell.foe, until: m.fight.time + JOINT.within };
       if (e.type === 'hurt' && e.tell.foe === this.missed?.foe) this.missed = null;
     });

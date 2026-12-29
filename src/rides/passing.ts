@@ -125,13 +125,14 @@ export class Passing {
   turns(way: 1 | -1): void { this.way = way; this.was.clear(); }
   /** how close the rock will be, where he hangs, in a moment */
   closing = false;
+  private readonly deaf: () => void;
 
   constructor(readonly fight: Fight, readonly m: Moves, readonly ride: Ride, readonly course: Course) {
     this.duck = new Duck(m, this); this.slide = m.arts.find((a) => a.id === 'slide') as Slide;
     // (after the Slide, which is the answer when a blow and a beam come together)
     (m.arts as Art[]).push(this.duck, new Brace(m), new Climbs(m, this));
     this.shell = new Shell(fight);
-    fight.on((e) => {
+    this.deaf = fight.on((e) => {
       if (this.over || e.type !== 'hurt' || !e.tell.attack.heavy || (e.how !== 'down' && fight.fighter.hp > 0)) return;
       this.throws(e.dx, e.dz);
     });
@@ -141,7 +142,7 @@ export class Passing {
   private get hero(): Climber { return this.fight.hero as Climber; }
 
   /** nothing goes by any more */
-  end(): void { this.over = true; this.shell.end(); }
+  end(): void { this.over = true; this.deaf(); this.shell.end(); }
 
   // ---------------------------------------------------------------- where things are
   /** so far along the line somebody there is (m) */

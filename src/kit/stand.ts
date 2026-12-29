@@ -87,12 +87,13 @@ export class Stand {
   private readonly s: number; private readonly c: number;
   private order: Foe[] = [];
   private on = true;
+  private readonly deaf: () => void;
   constructor(readonly fight: Fight, readonly plan: StandPlan) {
     this.s = Math.sin(plan.out); this.c = Math.cos(plan.out);
     this.step = plan.step ?? STAND.step; this.steps = plan.steps ?? Infinity; this.front = plan.front ?? 2;
     this.fills = plan.fills ?? STAND.fills; this.tries = plan.tries ?? STAND.tries;
     this.goods = (plan.goods ?? []).map((g) => ({ ...g })); this.holds = this.goods.map(() => null);
-    fight.on((e) => {
+    this.deaf = fight.on((e) => {
       if (!this.on) return;
       if (e.type === 'parry' && e.near && this.rel(e.tell.foe.pos).out > -STAND.past) this.stops(e.tell, e.precise);
       if (e.type === 'hurt' && (plan.moves ?? ((t) => t.attack.heavy === true || (t.attack.knock ?? 0) >= STAND.moves))(e.tell)) this.drives();
@@ -101,7 +102,7 @@ export class Stand {
   onEvent(f: (e: StandEvent) => void): void { this.ears.push(f); }
   private emit(e: StandEvent): void { for (const f of this.ears) f(e); }
   /** it is over: nobody is counted any more, and nobody wants past */
-  end(): void { this.on = false; }
+  end(): void { this.on = false; this.deaf(); }
 
   /** as he sees it from the line: how far out, and how far to his left */
   rel(p: { x: number; z: number }): { out: number; side: number } {

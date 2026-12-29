@@ -20,7 +20,7 @@ export class Weight {
       this.won = { id: e.id, foe: e.foe, until: fight.time + WEIGHT.within };
       if (this.hit && fight.time - this.hit.at < M.tick / 2) this.lands(this.hit.foe);
     });
-    fight.on((e) => {
+    m.listen((e) => {
       if (e.type !== 'hit' || e.hit.blocked || e.hit.amount <= 0) return;
       this.hit = { foe: e.hit.foe, at: fight.time };
       this.lands(e.hit.foe);

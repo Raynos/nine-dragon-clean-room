@@ -100,7 +100,7 @@ class WuMind implements Mind {
 const WAITS = 0.45;
 /** The Inch without a lesson: at a live row, with his feet still, every cut is one, whether there is anybody to hit or not. (An ordinary cut would step in, on to it) */
 class Line implements MoveLayer {
-  constructor(private readonly own: Moves, private readonly w: WuFight) {}
+  constructor(readonly own: Moves, private readonly w: WuFight) {}
   /** when he last asked for a cut, on the fight's clock */
   private asked = -9;
   hands(c: FightControls, look: Look): FightControls {
@@ -127,7 +127,7 @@ export class WuFight {
   /** she is on her way behind the next row */ moving = false;
   /** the lamps are out */ dark = false;
   /** seconds he is still being thrown back for */ private thrown = 0;
-  private readonly him: Body; private mind!: WuMind; private readonly thrust: Attack; private readonly ears: ((e: WuEvent) => void)[] = []; private readonly layer: MoveLayer; private readonly before: MoveLayer | null; private readonly told = new Set<WuCue>(); private heel = 0; private t = 0;
+  private readonly him: Body; private mind!: WuMind; private readonly thrust: Attack; private readonly ears: ((e: WuEvent) => void)[] = []; private readonly layer: Line; private readonly before: MoveLayer | null; private readonly told = new Set<WuCue>(); private heel = 0; private t = 0;
   constructor(readonly fight: Fight, private readonly o: { /** how often he has lost to her */ tries?: number; cue?: (name: WuCue) => void; level?: number; /** she stands there yet (the hall's metres), and has to get behind her row first */ from?: Vec; door?: Doorway; /** the ways on that floor, where the fight's own know none */ nav?: Nav } = {}) {
     const door = this.door = o.door ?? new Doorway(), { out } = door, { y } = fight.hero.pos, at = (x: number, z: number): Vec => ({ ...door.to(x, 0, z), y });
     this.hit = (o.tries ?? 0) >= 2 ? WU.mild : [WU.hit, WU.again];
@@ -194,5 +194,5 @@ export class WuFight {
     if (fighter.down || !fighter.alive) this.state = 'lost';
   }
   /** nothing of hers stays; she herself does, if she `stays` */
-  stop(stays = false): void { if (this.fight.moves === this.layer) this.fight.moves = this.before; for (const f of [this.handle, ...(stays ? [] : [this.foe])]) if (!f.gone) this.fight.remove(f); }
+  stop(stays = false): void { this.layer.own.end(); if (this.fight.moves === this.layer) this.fight.moves = this.before; for (const f of [this.handle, ...(stays ? [] : [this.foe])]) if (!f.gone) this.fight.remove(f); }
 }

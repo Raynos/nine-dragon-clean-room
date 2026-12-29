@@ -89,5 +89,5 @@ export class CityKing {
     for (const a of this.arms) { const d = Math.abs(a.x - x), ahead = (a.x - x) * this.sign > 0; if (a.down) a.down = armed && d < RIDE.past; else if (armed && ahead && d < RIDE.sees && d > RIDE.late) { a.down = true; this.on({ type: 'arm', at: { x: a.x, y: TRACK.y + CAR.rails + HANGS, z: TRACK.z } }); } a.k = clamp(a.k + (a.down ? TICK : -TICK) / RIDE.falls, 0, 1); }
     passing.tick();
   }
-  end(): void { if (this.over) return; this.over = true; this.passing.end(); if (this.fight.moves === this.moves) this.fight.moves = this.before; if (this.fight.foes.includes(this.foe)) this.fight.remove(this.foe); }
+  end(): void { if (this.over) return; this.over = true; this.passing.end(); this.moves.end(); if (this.fight.moves === this.moves) this.fight.moves = this.before; if (this.fight.foes.includes(this.foe)) this.fight.remove(this.foe); }
 }

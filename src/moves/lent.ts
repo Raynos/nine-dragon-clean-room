@@ -11,7 +11,7 @@ const known = (layer: unknown): Knows | null => { for (let l = layer as { inner?
 export function lends(fight: Fight, id: string): () => void {
   if (known(fight.moves)?.does(id)) return () => {};
   const it: { was: MoveLayer | null } = { was: fight.moves }, mine = new Moves(fight, { does: (x) => x === id || !!known(it.was)?.does(x) }); under.set(mine, it); fight.moves = mine;
-  return () => { if (fight.moves === mine) fight.moves = it.was; };
+  return () => { if (fight.moves === mine) fight.moves = it.was; mine.end(); };
 }
 /** Sets what he knows for good, unless somebody has done it. Where the page opened in the middle of a beat something is lent already: then it goes under that. False: they were set before */
 export function sets(fight: Fight, moves: () => Moves): boolean {

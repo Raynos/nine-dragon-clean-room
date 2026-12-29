@@ -19,7 +19,7 @@ export class Turn implements Art {
   /** whoever is going round now */
   going: { foe: Foe; from: number; by: number; t: number } | null = null;
   constructor(private readonly m: Moves) {
-    m.fight.on((e) => { if (e.type === 'parry' && e.near) this.last = { foe: e.tell.foe, left: TURN.within, stick: this.stick }; });
+    m.listen((e) => { if (e.type === 'parry' && e.near) this.last = { foe: e.tell.foe, left: TURN.within, stick: this.stick }; });
   }
   chance(): boolean { return this.last !== null && this.last.foe.open; }
   hands(p: Press): void {

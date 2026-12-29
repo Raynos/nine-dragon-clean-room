@@ -187,7 +187,7 @@ export const rain = (hall: Game): Beat => (c) => {
       return heardOnce && (mind.stage < 2 || mind.listens) ? null : fight.director.tells.some(unseen) || mind.stage > 0 && !hero.vel.x && !hero.vel.z ? { press: 'parry' as const, text: 'Hold it, and listen' } : null;
     },
     get count() { return mind && mind.stage === 2 && !mind.beaten ? `Stopped in the dark ${mind.listens} of ${RAIN.listens}` : null; },
-    stop() { if (fight.moves === moves) fight.moves = was; if (!lamp.lit) lamps(true); ears.field.lamps = had; ears.k = 0; if (!foe.gone) fight.remove(foe); if (drawn.has(game)) draws(0); coat?.stop(); if (beside) game.cam.shot.side = 0; },
+    stop() { moves.end(); if (fight.moves === moves) fight.moves = was; if (!lamp.lit) lamps(true); ears.field.lamps = had; ears.k = 0; if (!foe.gone) fight.remove(foe); if (drawn.has(game)) draws(0); coat?.stop(); if (beside) game.cam.shot.side = 0; },
   };
   Object.assign(playing, { rain: () => mind }); return Object.defineProperty(playing, 'fight', { get: () => mind });
 };

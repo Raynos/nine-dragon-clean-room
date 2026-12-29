@@ -67,10 +67,10 @@ export class Leaving {
 export class Roof implements Extra {
   /** he neither fights nor helps, for so long already (s) */ idle = 0;
   mode: 'works' | 'drawn' = 'works'; t = 0; calm = 0; readonly leaving = new Leaving(); readonly squad: Foe[] = []; came = false; threads = 0;
-  readonly one: OneOnOne; /** what he has in his arms */ carried = false; cracked = false; private helped = 0; private quiet = 0; private fell = 0; private stayed = 0; private readonly told = new Set<string>(); private readonly was: unknown;
+  readonly one: OneOnOne; /** what he has in his arms */ carried = false; cracked = false; private helped = 0; private quiet = 0; private fell = 0; private stayed = 0; private readonly told = new Set<string>(); private readonly was: Game['fight']['moves']; private readonly moves: Moves;
   private seen: unknown = null; private leavers: Residents | null = null; private readonly names = new Map<Goes, Resident>(); private readonly were = new Map<Goes, Vec>(); private ho: Standing | null = null; private things: THREE.Group | null = null; private trunk: THREE.Object3D | null = null; private crack: THREE.Object3D | null = null; private stopped = false;
   constructor(readonly game: Game) {
-    const { fight } = game; this.was = fight.moves; fight.moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'slide' || id === 'listen' });
+    const { fight } = game; this.was = fight.moves; fight.moves = this.moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'slide' || id === 'listen' });
     const { city, door } = seat(game), floor = new THREE.Group(); city.scene.add(floor); this.nav = floors.get(game);
     this.one = new OneOnOne(fight, 'second', { start: () => ({ at: door.to(ROOF.work.at.x, 0, ROOF.work.at.z), facing: ROOF.work.facing + door.out }), floor, y: door.at.y, ...(this.nav && { nav: this.nav }) }, (e) => { if (e.type === 'cut') this.threads++; if (e.type === 'lifts') city.sound('duel_point', this.one.foe.chest); }, game.him, game.zhen);
     this.floor = floor; this.works(); game.wears(this.one.foe, { group: new THREE.Group(), draw: () => {} }); city.scene.add(this.one.group); game.extras.add(this); roofs.set(game, this);
@@ -159,7 +159,7 @@ export class Roof implements Extra {
   }
   private turn = 0;
   stop(): void {
-    if (this.stopped) return; this.stopped = true; const { game } = this; this.end(); this.one.end(); this.floor.removeFromParent(); game.fight.moves = this.was as typeof game.fight.moves;
+    if (this.stopped) return; this.stopped = true; const { game } = this; this.end(); this.one.end(); this.floor.removeFromParent(); this.moves.end(); game.fight.moves = this.was;
     this.things?.removeFromParent(); this.leavers?.stop(); Cast.of(game).give('ho', this); game.extras.delete(this); roofs.delete(game);
   }
 }

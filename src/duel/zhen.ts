@@ -143,7 +143,7 @@ export class OneHand implements Mind {
     this.pause = way.looks;
     f.fight.on((e) => {
       if (e.type === 'hurt' && e.tell.foe === f) { if (way.asks && !this.decided) this.slow = Math.min(SLOWER[1], this.slow + SLOWER[0]); const { fighter } = f.fight, least = Math.ceil(fighter.maxHp * way.least); if (fighter.hp < least) fighter.hp = least; }
-    });
+    }, f);
   }
   /** she means it */
   get earnest(): boolean { return this.meant > 0; }

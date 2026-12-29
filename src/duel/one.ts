@@ -97,6 +97,7 @@ export class OneOnOne {
   /** it goes on: she is there, and it is not over */
   get on(): boolean { return !!this.foe && !this.foe.gone && this.her.phase !== 'over'; }
   get over(): boolean { return !!this.her && this.her.phase === 'over'; }
+  private readonly deaf: () => void;
   private opened: Opened | null = null;
   private readonly rings: Rings; private readonly blur = new SteelBlur();
   private readonly was: Vec = { x: 0, y: 0, z: 0 }; private readonly now: Vec = { x: 0, y: 0, z: 0 }; private readonly at: Vec = { x: 0, y: 0, z: 0 };
@@ -104,7 +105,7 @@ export class OneOnOne {
   constructor(readonly fight: Fight, readonly id: WayId, readonly ground: Ground, private readonly tells: (e: OneEvent) => void = () => {}, /** his body, for the sleeve */ private readonly his?: Hero, /** hers, if she has been seen before; it stays whoever's it is */ private readonly hers?: Hero) {
     this.rings = new Rings(ground.floor, ground.y, ground.water);
     ground.floor.add(this.blur.mesh);
-    fight.on((e) => { if (e.type !== 'hurt' || e.tell.foe !== this.foe) return; this.drives(); if (e.how === 'down' || this.falls(e.tell.at)) this.room(); if (this.her.earnest && !this.opened) { this.opened = new Opened(this.body.body, this.his); this.tells({ type: 'opens' }); } });
+    this.deaf = fight.on((e) => { if (e.type !== 'hurt' || e.tell.foe !== this.foe) return; this.drives(); if (e.how === 'down' || this.falls(e.tell.at)) this.room(); if (this.her.earnest && !this.opened) { this.opened = new Opened(this.body.body, this.his); this.tells({ type: 'opens' }); } });
     this.again();
   }
   /** her finished head, before she is seen; without it she fights as well */
@@ -118,7 +119,7 @@ export class OneOnOne {
     if (this.body) this.body.begins(this.her); else { this.body = new ZhenBody(this.her, this.hers); this.group.add(this.body.body.group); }
     this.draw(0);
   }
-  end(): void { this.gone(); this.blur.mesh.removeFromParent(); this.group.removeFromParent(); this.group.clear(); }
+  end(): void { this.deaf(); this.gone(); this.blur.mesh.removeFromParent(); this.group.removeFromParent(); this.group.clear(); }
   private gone(): void {
     if (!this.foe) return;
     if (this.fight.foes.includes(this.foe)) this.fight.remove(this.foe);

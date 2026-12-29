@@ -14,7 +14,7 @@ export class Yoke implements Art {
   readonly id = 'yoke'; readonly button = 'heavy';
   private n = 0; private last = -9; private turn: { act: object; from: number } | null = null;
   constructor(private readonly m: Moves) {
-    m.fight.on((e) => {
+    m.listen((e) => {
       if (e.type !== 'swing') return;
       const light = !e.heavy && WEAPONS[m.fight.fighter.melee].lights.some((l) => l.id === e.move) || e.move === 'change' || e.move === 'relay' || e.move === 'inch';
       this.n = light ? (m.fight.time - this.last < YOKE.within ? this.n + 1 : 1) : 0; this.last = m.fight.time;
