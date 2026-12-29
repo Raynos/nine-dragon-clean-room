@@ -72,6 +72,8 @@ it.each([row.rounds![0]!, foundry.rounds![0]!])('$name identifies the selected m
   const stand = (i: number) => ({ ...headAt(r, i), y: r.start.y });
   const out = { ...r.from, x: r.from.x - 4, z: r.from.z - 4 };
   expect(metalPrompt(q, out, null)?.press).toBe('walk');
+  expect(metalPrompt(q, out, null, 0)?.text[0]).toMatch(/[↑↗→↘↓↙←↖]/);
+  expect(metalPrompt(q, out, null, 0)?.text[0]).not.toBe(metalPrompt(q, out, null, Math.PI)?.text[0]);
   for (let i = 0; i < r.heads; i++) {
     const at = stand(i), p = metalPrompt(q, at, null);
     expect(q.before(at)).toBe(i);

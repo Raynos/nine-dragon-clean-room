@@ -15,7 +15,7 @@ const AWAY = 9, REST = 1.2;
 const secs = (t: number): string => t.toFixed(1);
 type Tap = { i: number; sound: Heard };
 /** Only a tap tells him how it sounds. Before it he sees which piece is under his hand. */
-export function metalPrompt(q: Rivets, p: Vec, tap: Tap | null): Playing['prompt'] {
+export function metalPrompt(q: Rivets, p: Vec, tap: Tap | null, yaw = 0): Playing['prompt'] {
   if (q.over) return null;
   const i = q.before(p), r = q.at, noun = r.bells ? 'bell' : 'rivet';
   if (i === null) {
@@ -24,7 +24,9 @@ export function metalPrompt(q: Rivets, p: Vec, tap: Tap | null): Playing['prompt
       const h = headAt(r, n), d = Math.hypot(h.x - p.x, h.z - p.z);
       if (d < distance) { closest = n; distance = d; }
     }
-    return { press: 'walk', text: `Step up to ${noun} ${closest + 1}.` };
+    const h = headAt(r, closest), turn = Math.round((Math.atan2(h.x-p.x,p.z-h.z)+yaw)*4/Math.PI);
+    const arrow = distance < .25 ? '' : '↑↗→↘↓↙←↖'[(turn%8+8)%8] + ' ';
+    return { press: 'walk', text: `${arrow}Step up to ${noun} ${closest + 1}.` };
   }
   const piece = `${noun} ${i + 1}/${r.heads}`;
   if (tap?.i !== i) return { press: 'interact', text: `Tap ${piece} · Hold if dull` };
@@ -59,7 +61,7 @@ function runs(o: Zone, r: RoundAt, shows: () => void): { readonly on: boolean; o
         if (near === null && Math.min(...[0, r.heads - 1, r.heads >> 1].map((i) => { const h = headAt(r, i); return Math.hypot(h.x - p.x, h.z - p.z); })) > AWAY) return off(`You have left the ${r.bells ? 'row' : 'beam'}. The round is off.`); return 'on';
       },
       get count() { return `Found ${q.found} of ${r.finds}, ${Math.floor(q.t)} s`; },
-      get prompt() { return metalPrompt(q, game.hero.pos, tap); },
+      get prompt() { return metalPrompt(q, game.hero.pos, tap, game.cam.yaw); },
       draw() { look.before(q.over ? null : q.before(game.hero.pos)); },
     };
     if (!o.plays(playing, (how) => { if (how === 'done') result(q); })) return; now = q; blows = 0; game.put({ at: r.start, facing: r.facing }); shows();
