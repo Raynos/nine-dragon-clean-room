@@ -36,3 +36,21 @@ it('beside a hole it is still an edge', async () => {
   const phys = await Physics.create(); phys.addStatic([{ x: -51, y: 9, z: 0, hx: 1, hy: 1, hz: 5 }]); phys.step(); phys.refreshQueries();
   expect(phys.below(-49.998, 12, 0, 20)).toBeNull();
 });
+
+it('a second lip in the stride still catches him even when the final ray sees a stair', async () => {
+  // Two slabs at the same height with an intermediate seam. The upper
+  // lip is not wide enough for a waypoint. The lower step is four m down.
+  const phys = await Physics.create();
+  try {
+    phys.addStatic([
+      { x: 1, y: 50.9, z: 0, hx: 1.17, hy: .1, hz: 3 },
+      { x: -.81, y: 50.9, z: 0, hx: .211, hy: .1, hz: 3 },
+      { x: -1.85, y: 46.9, z: 0, hx: .95, hy: .1, hz: 3 },
+    ]);
+    phys.step(); phys.refreshQueries();
+    const q = feel(phys, { min: { x: -3, y: 46, z: -2 }, max: { x: 2, y: 54, z: 2 } }, 'all', []);
+    expect(Array.from(q.y).some(h => h === 47)).toBe(true);
+    expect(Array.from(q.y).some(h => h === 51)).toBe(true);
+    for (let i = 0; i < q.drops.length; i += 2) expect(q.y[q.drops[i]] - q.y[q.drops[i + 1]]).toBeLessThan(3);
+  } finally { phys.world.free(); }
+});

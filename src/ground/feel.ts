@@ -91,6 +91,12 @@ export function feel(phys: Physics, box: { min: Vec; max: Vec }, starts: readonl
       if (i < 0 || k < 0 || i >= nx || k >= nz || !room(fx, y, fz)) continue;
       let b = first[k * nx + i]; while (b < first[k * nx + i + 1] && ys[b] >= y - STEP) b++;
       if (b === first[k * nx + i + 1] || y - ys[b] > MAX_FALL) continue;
+      // A walking drop has to open beside his foot. On an oblique landing the
+      // first ray can miss the seam, the last ray sees a lower flight, yet
+      // part of the stride still crosses the upper slab. For a descent of
+      // more than two vertical samples he must fit in the gap one column
+      // before landing. A shallower step can run past the corner.
+      if (far === 3 && y - ys[b] > 2 * 1.2 && !room(fx - dx * PITCH, y - 1.2, fz - dz * PITCH)) continue;
       // nothing solid on the way (a floor nobody fits on, because a stool is there, is still a floor), and room for all of him
       // (the gap between two flights of a stair is too narrow to fall through)
       const land = phys.below(fx, y + 0.1, fz, MAX_FALL + 0.2);
