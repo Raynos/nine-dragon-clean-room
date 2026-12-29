@@ -14,6 +14,7 @@ const visits = {
   links: { at: [-226.62,450.06,-150.06], yaw: Math.PI/2, id: 'job/engine-row/links' },
   tray: { at: [-225.26,450.06,-136.51], yaw: -Math.PI/2, id: 'job/engine-row/tray' },
   mirrors: { at: [-193.2,400.18,-122], yaw: .46, id: 'secret/engine-row/spoke' },
+  vent: { at: [-209.94,490.12,-126.6], yaw: Math.PI, id: 'job/engine/pressure' },
   front: { at: [-225.74,450.06,-124.2], yaw: Math.PI/2 },
 };
 const visit=visits[route];
@@ -96,7 +97,11 @@ try {
   const stick=touch&&await until(()=>centre('#touch .ring',''),8,'No stick');
   const controls={sample,read,shot,key,finger,press,centre,touch,stick,report,nap,until};
   const { step,pause }=walking(controls,390), { use,row,face:swipe,hint }=hands(controls);
-  const face = touch ? swipe : turning(page,width,height,false);
+  let pointerX = width - 50;
+  const face = touch ? swipe : turning({ eval:read, send(method,event) {
+    if (method==='Input.dispatchMouseEvent') pointerX=event.x;
+    return send(method,event);
+  } },width,height,false);
   const hold=async(word,ms=880)=>{
     const q=await hint(word);
     await down(q); await nap(ms); await lift();
@@ -295,7 +300,54 @@ try {
     const other=await read("one.visit.file.mine.live.get('street-life')?.entries");
     if(other?.['secret/engine/clasp']||other?.['job/engine/pressure']) throw Error('Changed the stoker’s order');
   }
-  if (visit.id) {
+  if (route==='vent') {
+    // The existing stoker owns the key, shutters, pressure, payment and clasp.
+    // Repeat independently of the mirror walk, even without Tam's receipt.
+    const dials = () => read(`['one','ten','three','five','six'].map(id=>{
+      const g=one.game.scene.getObjectByName('Tam wheel '+id);
+      return g?.visible?g.rotation.z:null;
+    })`);
+    await walk(-203.79,-126.2,-1.48);
+    await walk(-199.32,-127.54,-.79); await shot('rear');
+    await walk(-198.85,-127.24); await walk(-196.48,-127.32); await walk(-195.1,-128.86,.2);
+    await use('Read the stoker'); await row('Take the key'); await phase('vent');
+    await walk(-196.61,-129.04,Math.PI/2); await hint('Turn the guarded vent');
+    // Closing the stoker's menu can leave the lens on the whistle and
+    // the pressure tabs. Keep that view, then look up at the top rail.
+    await shot('pressure');
+    let y=height/2;
+    for(let i=0;i<7;i++) {
+      const delta=(await sample()).pitch-.15;
+      if(Math.abs(delta)<.035) break;
+      if(touch) {
+        const p={x:width*.55,y:height*.47};
+        await finger('touchStart',p);
+        await finger('touchMove',{x:p.x,y:p.y+Math.max(-65,Math.min(65,106*delta))});
+        await finger('touchEnd');
+      } else {
+        y+=Math.max(-175,Math.min(175,Math.round(delta/.0023)));
+        await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:pointerX,y,button:'none'});
+      }
+      await nap(190);
+    }
+    await nap(390);
+    await shot('before'); report.closed=await dials();
+    const whistle = async age => {
+      await until(async()=>{
+        const { time,job }=await state();
+        return job?.step==='stamp' && time-job.updated>=age;
+      },8,'No whistle at '+age);
+    };
+    await hold('Turn the guarded vent',970); await whistle(.8); await phase('stamp');
+    report.opened=await dials();
+    if(report.closed.some(v=>v===null)||report.closed.every(v=>v===0)||report.opened.some(v=>v!==0))
+      throw Error('The five wheels did not line up');
+    await whistle(4.2); await shot('after'); report.release=await dials();
+    if(report.release.some(v=>v===null)||report.release.every(v=>v===0)) throw Error('The wheel strip stayed aligned');
+    const book=await read("one.visit.file.mine.live.get('street-life')?.entries");
+    if(report.after.job?.step!=='stamp'||report.after.coins!==report.arrival.coins||
+        book?.['secret/engine/clasp']||book?.['secret/engine-row/spoke']) throw Error('Changed a roof receipt');
+  } else if (visit.id) {
     const {job,coins}=report.done;
     const choice={edge:'edge',pair:'pair',links:'joined',tray:'five',mirrors:'reflected'}[route];
     if(job?.result!=='won'||job?.choice!==choice||job?.pending) throw Error('Wrong receipt');
