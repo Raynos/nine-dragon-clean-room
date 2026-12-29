@@ -76,3 +76,23 @@ test('the device inventory keeps shared draws, omitted references and texture la
   expect(report.totals).toEqual({ textures: 655360, attributes: 144 });
   expect(JSON.stringify(report)).not.toContain('retired');
 });
+
+test('a street still on the card during handover counts once across colour and shadow', () => {
+  const index = { count: 24 }, position = { count: 16 }, aRun = {}, batch = {
+    isBatchedMesh: true, id: 14, name: 'a brick wall', geometry: { index, attributes: { position, aRun } },
+    unusedVertexCount: 3, unusedIndexCount: 7,
+  };
+  const memoryMap = new WeakMap<object, unknown>([
+    [index, { size: 48 }], [position, { size: 192 }], [aRun, { size: 64 }],
+  ]);
+  const r = {
+    info: { memoryMap },
+    _objects: { _renderObjects: [{ object: batch }, { object: batch }] },
+    _attributes: { _tracked: [] }, _textures: { _tracked: [] },
+  };
+  expect(inventoryBytes(r).walls).toEqual([{
+    id: 14, owner: 'a brick wall', vertices: 16, spare: 3, indices: 24, free: 7, rain: 64, bytes: 304,
+  }]);
+  memoryMap.delete(index); memoryMap.delete(position); memoryMap.delete(aRun);
+  expect(inventoryBytes(r).walls).toEqual([]);
+});

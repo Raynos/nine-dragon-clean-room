@@ -101,7 +101,8 @@ export function measureMinute(inventory) {
 export function inventoryBytes(renderer) {
   const sizes = renderer.info.memoryMap;
   const attributes = new Map(), textures = new Map(), seen = new Set();
-  const usedBy = new Map(), sources = [];
+  const usedBy = new Map(), sources = [], walls = [], batches = new Set(), owners = new Map();
+  for (const [id, district] of globalThis.__city?.dress?.all ?? []) if (district?.group) owners.set(district.group, id);
   const totals = { attributes: 0, textures: 0 };
   const take = (name, a) => {
     if (!a) return;
@@ -117,6 +118,19 @@ export function inventoryBytes(renderer) {
     const g = object?.geometry;
     if (!g) continue;
     const owner = object.name || object.parent?.name || object.parent?.parent?.name || object.type;
+    // A second set may still be resident while an ordered tile replaces
+    // the first. Count its real allocation once, including any spare room.
+    if (object.isBatchedMesh && g.attributes.aRun && g.index && !batches.has(g)) {
+      batches.add(g);
+      const size = a => sizes.get(a)?.size ?? 0;
+      const bytes = size(g.index) + Object.values(g.attributes).reduce((n, a) => n + size(a), 0);
+      if (bytes) walls.push({
+        id: object.id, owner, district: owners.get(object.parent?.parent),
+        vertices: g.attributes.position.count, spare: object.unusedVertexCount,
+        indices: g.index.count, free: object.unusedIndexCount,
+        rain: size(g.attributes.aRun), bytes,
+      });
+    }
     // Access existing groups only. Asking the renderer for a new binding
     // while measuring it would create an allocation in the sample.
     for (const group of _bindings ?? []) for (const b of group.bindings) {
@@ -147,7 +161,7 @@ export function inventoryBytes(renderer) {
   }
   const top = values => Object.fromEntries([...values].sort((a, b) => b[1] - a[1]).slice(0, 100));
   sources.sort((a, b) => b.bytes - a.bytes);
-  return { totals, attributes: top(attributes), textures: top(textures), sources: sources.slice(0, 50) };
+  return { totals, attributes: top(attributes), textures: top(textures), sources: sources.slice(0, 50), walls };
 }
 
 // Compare backing arrays once, after input and timing stop. A byte-for-byte
