@@ -69,6 +69,8 @@ it('leaves the stick free and lets any step release the winding line', () => {
     h.pos = { ...stops.reel };
     const p = wind(o, done);
     expect(p.hands).toBe('walk');
+    expect(p.prompt?.text).toMatch(/^Wind · .+ · step away$/);
+    expect(p.prompt?.hold).toBe(.88);
     for (let i = 0; i < 10; i++) p.tick(.04);
     expect(turning(visit)).toBeDefined();
     Object.assign(o.input.move, { x,y });

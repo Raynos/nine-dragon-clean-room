@@ -115,7 +115,7 @@ export function wind(o: Zone, done: () => void): Playing {
   let ready = false, idle = 0, age = 0, signed = false;
   return {
     hands: 'walk', use: () => null,
-    get prompt() { return { press: 'interact' as const, text: 'Hold to wind · ' + caption() + ' · move to leave', hold: .88, far: w.pull }; },
+    get prompt() { return { press: 'interact' as const, text: 'Wind · ' + caption() + ' · step away', hold: .88, far: w.pull }; },
     tick(dt) {
       age += dt;
       const held = input.isHeld('interact');
