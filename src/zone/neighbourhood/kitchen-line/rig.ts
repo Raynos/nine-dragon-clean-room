@@ -10,6 +10,11 @@ import { site } from './places';
 import { EMPTY } from './supper';
 import { cord, guide, hot, iron, jade, punch, red, soot, white } from './ware';
 
+// The original attendant faces north at (HANDS,278.03,-4.25).
+// He works the T-bar with the near hand steady and the other sliding.
+// Set the swivel beyond his right elbow so the pole misses his chest.
+export const swivel={x:HANDS+.503,y:279.061,z:-4.594};
+
 function winch(s: Shape) {
   // Bear on the steel bridge lip, the other end on the low parapet.
   for (const side of [-1, 1]) {
@@ -26,6 +31,17 @@ function winch(s: Shape) {
     s.tube([[x,8.94,-.097],[x,-.162,-.097],[x,-.35,-.33]], .015, cord, 6);
   }
   s.box([-.238,8.872,.068],[.26,8.978,.141], red);
+  s.at([swivel.x-BASE.x,swivel.y-BASE.y,swivel.z-BASE.z],0,()=>{
+    for (const dx of [-.748,-.033]) {
+      s.box([dx-.036,-.556,-.131],[dx+.036,-.097,-.064],STEEL);
+      s.tube([[dx,-.384,-.098],[dx,-.089,.038]],.026,BRASS,6,true);
+    }
+    s.tube([[-.824,-.11,.042],[.028,-.11,.042],[.028,0,0]],.03,STEEL,7,true);
+    s.tube([[-.79,-.11,.042],[-.634,-.11,.042]],.048,BARE,7,true);
+    s.tube([[-.52,-.092,.042],[-.21,-.092,.042]],.048,red,7,true);
+    s.tube([[-.395,-.075,-.054],[-.393,-.073,.126]],.031,WOOD,6,true);
+    ball(s,[0,0,0],.065,BRASS,8);
+  });
   s.box([-.246,-.48,-.347],[.586,-.413,-.214], WOOD, { top: BARE });
   s.tube([[.399,-.44,-.28],[.417,.41,-.26],[.23,.58,-.243]], .031, STEEL, 7);
   iron(s,[.4,.097,-.245], 1);
@@ -109,7 +125,7 @@ export function rig(street: Scenery): void {
       g.position.copy(bowlAt(tray.up, tray.through));
     },
   }).name = 'kitchen/hot bowl';
-  const handle = { x: HANDS+.238, y:279.09, z:-4.25 };
+  const handle = swivel;
   street.add(site,handle,s=>{
     s.tube([[0,0,0],[0,0,1]],.023,BARE,7,true);
     s.tube([[0,0,.025],[0,0,.105]],.031,red,7,true);

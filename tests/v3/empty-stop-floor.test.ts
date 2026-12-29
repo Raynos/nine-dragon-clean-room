@@ -5,6 +5,7 @@ import { TRACK } from '../../src/rides/city-train';
 import { M } from '../../src/metrics';
 import { bowlAt, followBowl } from '../../src/zone/neighbourhood/kitchen-line/cord';
 import { foot, site, stops } from '../../src/zone/neighbourhood/kitchen-line/places';
+import { swivel } from '../../src/zone/neighbourhood/kitchen-line/rig';
 import { film, loadCity, type Scene } from '../../tools/v3/edges-city';
 import { show, Walk } from '../../tools/v3/edges-walk';
 
@@ -81,6 +82,20 @@ describe.runIf(existsSync(film))('The Empty Stop in the packed street', () => {
       expect(walk.go([turn.x,turn.y,turn.z])).toBe(true);
       expect(walk.go([stops.air.x,stops.air.y,stops.air.z])).toBe(true);
     } finally { walk.end(); }
+  });
+
+  test('the paddle bears on the crossbar, clear of the steelwork and the attendant', () => {
+    let closest=Infinity;
+    for(let i=0;i<=256;i++) {
+      const to=bowlAt(1,.546*i/256);
+      for(let j=0;j<=36;j++) {
+        const t=j/36;
+        const p={x:swivel.x+t*(to.x-swivel.x),y:swivel.y+t*(to.y-.089-swivel.y),z:swivel.z+t*(to.z-swivel.z)};
+        if(scene.place.phys.holds(.034,p))throw Error('Paddle hits steel at '+show(p));
+        if(p.y<279.84) closest=Math.min(closest,Math.hypot(p.x-HANDS,p.z+4.25));
+      }
+    }
+    expect(closest).toBeGreaterThan(.227);
   });
 
   for (const tall of [false, true]) test('the eye and tray clear the steel from start to finish, tall=' + tall, () => {
