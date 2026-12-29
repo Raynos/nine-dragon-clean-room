@@ -417,9 +417,12 @@ try {
       await shot('box-'+(i+1));
       if (Math.abs((await sample()).y-366.06-h)>.3) throw Error('Missed box '+(i+1));
     }
-    await look('through',...ascent(34,-3.2,-6.14),-.28);
+    await look('through',...ascent(34,-2.42,-4.75),-.22);
     await use('Look through',3);
-    await look('queue',3.56,-120.85,-.75);
+    await look('hollow',17.23,-148.4,-.83);
+    await look('shaft',0,-140,-1.13);
+    // Earlier builds asked for a turn towards the seated woman instead.
+    if (!(await entry(eye))?.result) await look('queue',3.56,-120.85,-.75);
     const check=await phase('done');
     if (check.paid.length || check.choice!=='looked') throw Error('Unexpected receipt for the eye');
   }
