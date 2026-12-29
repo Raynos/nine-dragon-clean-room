@@ -11,8 +11,9 @@ import type { Solid } from '../core/place';
 import { WEST_MARKET, type WestMarketName } from '../look/catalogue/west-market';
 import { lanterns } from '../look/doors/fronts';
 import { PARTS, type Block, type PartName } from '../look/kit/block';
-import type { Paint, Shape } from '../look/parts/shape';
+import type { Paint, Shape, V3 } from '../look/parts/shape';
 import { facade } from '../look/street/dress';
+import { handcart } from '../look/things/market';
 import { streetShapes } from '../look/street/look';
 import { turnOf, type StreetPlan } from '../look/street/plan';
 import type { Shapes } from '../zone/city/shapes';
@@ -66,6 +67,14 @@ function end(b: Block, { left, right, top, sign }: End, Y: number, seed: number)
   });
   facade(b, { left, right, from: Y + foot + .2, top, seed: 1500 + seed * 7, reach: .8 });
 }
+// A quarter's parking place is one metre across and two deep. The kit
+// draws the load along x, with the origin midway between the wheels.
+// Turn the shafts into the long axis and allow for the grip beyond them.
+export function parked(s: Shape, at: V3, turn: number, seed: number, far = false): void {
+  const load = (['baskets', 'cartons', 'crates', 'sacks'] as const)[seed % 4];
+  s.at(at, turn, () => s.at([0, 0, -.154], -90, () => handcart(s, { seed, load, parked: true, far })));
+}
+
 export function quarter(q: Quarter): { edge: Drop; stood(): Solid[]; ground(): Solid[]; shapes: Shapes } {
   const Y = q.y, edge = drop(q.rails, [], [], Y);
   /** what is solid of a thing `back` metres before its place */
@@ -87,7 +96,10 @@ export function quarter(q: Quarter): { edge: Drop; stood(): Solid[]; ground(): S
   const shapes: Shapes = () => {
     const { look, solids, lamps, prints } = streetShapes(q.plan, (b) => {
       const s = b.walls; edge.kerb(s); q.more?.(b); q.ends.forEach((e, i) => { end(b, e, Y, i); }); for (const [x, z, turn] of q.lamps) s.at([x, Y, z], turn, () => yardLamp(s));
-      for (const [part, x, z, turn, seed] of q.goods) b.draw(part, [x, Y, z], turn, { seed, ...(part === 'stall' ? { wide: 2.6, out: 1.05 } : part === 'pot' ? { high: .8 } : {}) });
+      for (const [part, x, z, turn, seed] of q.goods) {
+        if (part === 'cart') { parked(s, [x, Y, z], turn, seed); continue; }
+        b.draw(part, [x, Y, z], turn, { seed, ...(part === 'stall' ? { wide: 2.6, out: 1.05 } : part === 'pot' ? { high: .8 } : {}) });
+      }
       for (const [i, [ax, az, bx, bz, up]] of q.lines.entries()) lanterns(s, [ax, Y + up, az], [bx, Y + up + .2, bz], { seed: 120 + i, count: Math.max(3, Math.round(Math.hypot(bx - ax, bz - az) / 1.35)) });
     });
     // (every second lit sign lights the street as well: the lanterns and the posts do the rest. And tiled walls glared under their lamps)

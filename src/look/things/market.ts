@@ -159,12 +159,46 @@ export function stack(s: Shape, of: Kindly, o: Set & { count?: number }): void {
   if (of === 'bottles') { for (let i = 0; i < n; i++) go((i % 3 - 1) * .36 + between(r, -.02, .02), 0, Math.floor(i / 3) * .36 - .12, r() * 360, (k) => gasBottle(s, { seed: o.seed + k * 3, far: o.far, colour: (o.seed + k) % 3 ? 'orange' : 'blue' }), i); return; }
   let x = -.35, y = 0; for (let i = 0; i < n; i++) { const kind = of === 'mixed' ? pick(r, ['crates', 'baskets', 'cartons'] as const) : of, last = i === n - 1 || y > .5 && r() < .6, turn = between(r, -7, 7), full = r() < .6 ? pick(r, fill) : undefined; let up = 0; go(x + between(r, -.02, .02), y, between(r, -.06, .04), turn, () => { if (kind === 'crates') { plasticCrate(s, { seed: o.seed + i, far: o.far, colour: r() < .75 ? one : pick(r, hues), full: last ? full : undefined }); up = .28; } else if (kind === 'baskets') { const h = between(r, .24, .4); basket(s, { seed: o.seed + i, far: o.far, tall: h, size: between(r, .4, .5), full: last ? full ?? 'lid' : 'lid' }); up = h + .05; } else { const h = between(r, .22, .36); carton(s, { seed: o.seed + i, far: o.far, size: [between(r, .36, .5), h, between(r, .3, .38)] }); up = h; } }, i); y += up; if (last || y > .95) { x += .57; y = 0; } }
 }
-/** A handcart on its two wheels and its leg, loaded; its handles towards +x. The origin is on the ground between the wheels. */
-export function handcart(s: Shape, o: Set & { load?: 'baskets' | 'cartons' | 'crates' | 'sacks' }): void {
-  const r = dice(o.seed * 17 + 2), load = o.load ?? pick(r, ['baskets', 'cartons', 'crates', 'sacks'] as const), y = .5, x = .72, z = .36, c = flat(PLANK, 1.2); if (o.far) { for (const b of [-1, 1]) s.box([-.32, 0, b * .44 - .03], [.32, .62, b * .44 + .03], DARK); s.box([-x, y - .06, -z], [x, y, z], c); for (const b of [-1, 1]) s.tube([[x, y - .03, b * .28], [x + .55, .86, b * .26]], .03, WOOD, 3); }
-  else { for (const b of [-1, 1]) { tyre(s, [0, .32, b * .44], .32, 9, painted([.3, .06, .04])); s.tube([[-x, y - .05, b * .28], [x - .1, y - .05, b * .28], [x + .5, .84, b * .26], [x + .62, .87, b * .26]], .024, WOOD, 7, true); s.tube([[x - .12, y - .06, b * .24], [x - .08, 0, b * .27]], .018, STEEL, 6); } s.tube([[0, .32, -.46], [0, .32, .46]], .017, STEEL, 6); s.tube([[x + .45, .815, -.26], [x + .45, .815, .26]], .017, RUB, 7); for (const b of [-.27, .27]) s.box([-.09, .32, b - .02], [.09, y - .05, b + .02], STEEL); for (let i = 0; i < 6; i++) s.box([-x + i * x / 3 + .005, y - .025, -z - r() * .02], [-x + (i + 1) * x / 3 - .005, y, z + r() * .02], flat(PLANK, between(r, .9, 1.4))); }
-  const put = (X: number, Y: number, Z: number, i: number): void => s.at([X, Y, Z], between(r, -5, 5), () => { const q = { seed: o.seed * 5 + i, far: o.far }; if (load === 'baskets') basket(s, { ...q, size: .43, tall: .36, full: Y > .8 ? pick(r, ['greens', 'lid', 'oranges'] as const) : 'lid' }); else if (load === 'cartons') carton(s, { ...q, size: [.44, .34, .33] }); else if (load === 'crates') plasticCrate(s, { ...q, full: Y > 1 ? 'greens' : undefined }); else soft(s, [0, 0, 0], [.52, .24, .36], dyed([.36, .3, .2], { grime: .5 }), i, o.far ? 6 : 12, 3); });
-  const H = load === 'baskets' ? .43 : load === 'cartons' ? .34 : load === 'crates' ? .28 : .21; for (let k = 0; k < (load === 'baskets' ? 2 : 3); k++) for (let i = 0; i < 3; i++) for (const e of load === 'baskets' ? [0] : [-1, 1]) if (k < 2 || r() < .55) put(-.46 + i * .47, y + k * H, e * .18, k * 6 + i * 2 + (e > 0 ? 1 : 0)); if (!o.far) for (const X of [-.3, .22]) s.tube([[X, y, z + .03], [X + .02, y + H * 2 + .02, z - .06], [X, y + H * 2 + .05, 0], [X - .02, y + H * 2 + .02, -z + .06], [X, y, -z - .03]], .008, dyed([.42, .33, .18]), 4);
+/** A handcart on its two wheels and its leg, loaded; its handles towards +x. The origin is on the ground between the wheels.
+ * A parked cart has the grips folded, the leg latched and the top load bound for a 1.3 m shelter. */
+export function handcart(s: Shape, o: Set & { load?: 'baskets' | 'cartons' | 'crates' | 'sacks'; parked?: true }): void {
+  const r = dice(o.seed * 17 + 2), load = o.load ?? pick(r, ['baskets', 'cartons', 'crates', 'sacks'] as const);
+  const y = .5, x = .72, z = .36, c = flat(PLANK, 1.2), width = o.parked ? .424 : .44;
+  if (o.far) {
+    for (const b of [-1, 1]) s.box([-.32, 0, b * width - .03], [.32, .62, b * width + .03], DARK);
+    s.box([-x, y - .06, -z], [x, y, z], c);
+    for (const b of [-1, 1]) s.tube([[x, y - .03, b * .28], [x + (o.parked ? .303 : .55), .86, b * .26]], .03, WOOD, 3);
+  } else {
+    for (const b of [-1, 1]) {
+      tyre(s, [0, .32, b * width], .32, 9, painted([.3, .06, .04]));
+      s.tube([[-x, y - .05, b * .28], [x - .1, y - .05, b * .28],
+        [x + (o.parked ? .211 : .5), .84, b * .26], [x + (o.parked ? .326 : .62), .87, b * .26]], .024, WOOD, 7, true);
+      s.tube([[x - .12, y - .06, b * .24], [x - .08, 0, b * .27]], .018, STEEL, 6);
+    }
+    const axle = o.parked ? .451 : .46, tie = x + (o.parked ? .189 : .45);
+    s.tube([[0, .32, -axle], [0, .32, axle]], .017, STEEL, 6);
+    s.tube([[tie, .815, -.26], [tie, .815, .26]], .017, RUB, 7);
+    for (const b of [-.27, .27]) s.box([-.09, .32, b - .02], [.09, y - .05, b + .02], STEEL);
+    for (let i = 0; i < 6; i++) s.box([-x + i * x / 3 + .005, y - .025, -z - r() * .02], [-x + (i + 1) * x / 3 - .005, y, z + r() * .02], flat(PLANK, between(r, .9, 1.4)));
+  }
+  if (o.parked) {
+    // The old gap below the shafts is where feet met the invisible
+    // end of the cart. Show the latch and the two kick braces there.
+    s.box([x + .139, .394, -.341], [x + .272, .497, .341], c);
+    for (const b of [-1, 1]) s.tube([[x - .087, .013, b * .27], [x + .213, .457, b * .261], [x + .189, .815, b * .26]], .019, STEEL, 5);
+  }
+  const put = (X: number, Y: number, Z: number, i: number): void => s.at([X, Y, Z], between(r, -5, 5), () => {
+    const q = { seed: o.seed * 5 + i, far: o.far };
+    if (load === 'baskets') basket(s, { ...q, size: .43, tall: o.parked ? .275 : .36, full: Y > .8 ? pick(r, ['greens', 'lid', 'oranges'] as const) : 'lid' });
+    else if (load === 'cartons') carton(s, { ...q, size: o.parked ? [.44, .25, .33] : [.44, .34, .33], shut: o.parked });
+    else if (load === 'crates') plasticCrate(s, { ...q, full: Y > (o.parked ? .7 : 1) ? 'greens' : undefined });
+    else soft(s, [0, 0, 0], [.52, .24, .36], dyed([.36, .3, .2], { grime: .5 }), i, o.far ? 6 : 12, 3);
+  });
+  const H = load === 'baskets' ? (o.parked ? .358 : .43) : load === 'cartons' ? (o.parked ? .256 : .34) : load === 'crates' ? .28 : .21;
+  const rows = load === 'baskets' || o.parked && load === 'crates' ? 2 : 3;
+  for (let k = 0; k < rows; k++) for (let i = 0; i < 3; i++) for (const e of load === 'baskets' ? [0] : [-1, 1])
+    if (k < 2 || r() < .55) put(-.46 + i * .47, y + k * H, e * .18, k * 6 + i * 2 + (e > 0 ? 1 : 0));
+  if (!o.far) for (const X of [-.3, .22]) s.tube([[X, y, z + .03], [X + .02, y + H * 2 + .02, z - .06], [X, y + H * 2 + .05, 0], [X - .02, y + H * 2 + .02, -z + .06], [X, y, -z - .03]], .008, dyed([.42, .33, .18]), 4);
 }
 
 /** A round bamboo bird cage, .32 wide and .45 high under its hook. The origin is the hook, or the hand that carries it. */
