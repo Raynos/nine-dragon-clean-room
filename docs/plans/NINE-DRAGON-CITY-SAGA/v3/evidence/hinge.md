@@ -54,6 +54,8 @@ The [browser walk](../../../../../tools/v3/hinge.mjs) starts by the steps at `m7
 node tools/v3/hinge.mjs http://localhost:54103/one/ "$out/first-portrait-shelf" portrait shelf
 node tools/v3/hinge.mjs http://localhost:54103/one/ "$out/post-portrait-chute" portrait chute
 node tools/v3/hinge.mjs http://localhost:54103/one/ "$out/post-desktop-kite" desktop kite
+node tools/v3/hinge.mjs http://localhost:54103/one/ "$out/west-desktop-table" desktop table
+node tools/v3/hinge.mjs http://localhost:54103/one/ "$out/west-landscape-nine" landscape nine
 ```
 
 The first portrait run used Chromium WebGPU, 402 × 874 at scale 2, with a touch stick, swipes, taps and holds. After the loaded turn, the player seated the pin and held the shelf choice. The account stayed at 25 through the cut, rose to 115 at fitting and stayed there through the second look at the parcels. The player kept all 208 health. Both choices fit on screen. The gauge mallet, plane, pan of shavings and tray all appeared in the trace. From the near side the player can hide part of the porter as he turns. This is touch emulation on the host GPU. A physical phone still needs a look.
@@ -66,6 +68,14 @@ Raw local captures, including failures, are under `/tmp/nine-dragon-v3-live.1xQC
 | --- | ---: | ---: | ---: | ---: |
 | `first-portrait-shelf` | 18.97 m | 91 | 96 / 135 / 157 | 391,871 / 579,283 / 858,448 |
 | `post-portrait-chute` | 45.96 m | 150 | 128 / 159 / 258 | 660,587 / 832,113 / 1,190,992 |
+| `west-desktop-table` | 26.02 m | 117 | 216 / 485 / 696 | 1,494,238 / 3,117,983 / 4,897,567 |
+| `west-landscape-nine` | 5.38 m | 26 | 104 / 115 / 115 | 360,129 / 422,390 / 422,390 |
+
+### The loaded turn and the last shift
+
+The second desktop player used WASD, mouse look, E and a held mouse choice in a 1440 × 900 WebGPU session. The short brass lines stood apart above the hat as the six bowls came round. At the cut the lines made a single bar. The player held all 208 health, went from 25 coins to 115, then read the Station Road checker’s seat plan at (55.31, 250.03, 146.14). The script recorded no overrun, console warning or exception. Of the 117 samples, 23 exceeded at least one desktop target. The peak was walking west to the chart at (56.49, 250.03, 143.13), yaw −4.49, 22.43 city seconds.
+
+For landscape, `nine` loads the existing `all-over` save with the starting point by the bench and the clock at 287 before play. It uses Chromium touch emulation at 874 × 402, scale 2. The tray and plane were present at hour 20.914. At 21.010 both were gone, with the leaf at −0.781 radians. The player walked up and tapped the hours. At 21.171 the upright panel rested at (63.994, 250.912, 147.195) with zero turn. No new order or payment appeared. The account held 2,710 coins and health stayed at 1,102.
 
 ### The west yard still collects a toll
 
