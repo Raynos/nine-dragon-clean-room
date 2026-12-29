@@ -8,6 +8,7 @@ import type { Zone } from '../open';
 import { Props } from '../stories/props';
 import { Warm } from '../warm';
 import { Crew } from './cast';
+import { loadKit } from './load-kit';
 import { brake, freightBrake } from './circuit';
 import { Freight } from './freight';
 import { awaitingHub } from './away';
@@ -114,7 +115,8 @@ export class PublicScene {
         add('cloth', s => s.box([-0.52, 0, -0.018], [0.52, 1.18, 0.018], { scan: 'plain', tint: [0.8, 0.78, 0.64] }), market(-4.3, -7.5, 2.2), 1.32);
         break;
     }
-    await this.crew.prepare(warm,groups[hand]);
+    const kit=id==='blackout'? loadKit(add,!!this.freight) : undefined;
+    await this.crew.prepare(warm,groups[hand],kit);
   }
   get ready(): boolean { return this.warm.done; }
   private show(key: string, on = true): Group {
@@ -139,7 +141,7 @@ export class PublicScene {
   }
   update(dt: number, w: Work): void {
     this.t += dt;
-    this.crew.move(w.index);
+    this.crew.move(w.index,dt);
     this.look(w, undefined, false, this.id === 'blackout');
   }
   private look(work: Work | undefined, how: How | undefined, fixed: boolean, cut: boolean): void {
@@ -213,7 +215,8 @@ export class PublicScene {
   }
   pause(): void { this.light(false); }
   finish(how: How, w: Work): void {
-    this.active = false; this.release?.(); this.hide(); this.crew.hide();
+    this.active = false; this.release?.(); this.hide();
+    if (this.id!=='blackout' || how==='won') this.crew.hide();
     this.look(undefined, how, false, this.id === 'blackout' && how !== 'won');
     if (this.id === 'blackout' && how === 'won') this.o.game.sound('blackout_up', w.stop.at);
   }
@@ -240,12 +243,16 @@ export class PublicScene {
     if (this.active) return;
     this.t += dt;
     const key = [how, repaired, cut, paused, late].join('|');
-    if (this.state !== key) { this.hide(); this.crew.hide(); this.state = key; }
+    if (this.state !== key) {
+      this.hide();
+      if (!cut || paused || !how) this.crew.hide();
+      this.state = key;
+    }
     if (!how) { this.light(false); if (late && !paused) this.afterHours(); return; }
     this.warm.stop();
     this.look(undefined, how, repaired, cut && !paused);
     if (cut && !paused) {
-      this.crew.move(Math.floor(this.t / 7) % 2 ? 3 : 0);
+      this.crew.move(0,dt,how==='lost');
     }
   }
   draw(): void { if (!this.warm.done) this.warm.draw(); }

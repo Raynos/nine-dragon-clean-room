@@ -11,6 +11,9 @@ import type { Role } from '../stories/story';
 import type { Warm } from '../warm';
 import { cable, knot, market, point, quay, road, sites, type NewCause } from './sites';
 import { distance } from './work';
+import type { LoadKit } from './load-kit';
+import { Loads } from './loads';
+import { relay } from './load-route';
 
 const coat: Record<NewCause, RGB> = {
   'last-boat-up': [0.035, 0.17, 0.18], 'lamp-line': [0.18, 0.12, 0.06], 'the-knot': [0.31, 0.045, 0.025],
@@ -51,7 +54,7 @@ export class HandLamp {
     o.game.extras.add(this);
   }
   hold(): void {
-    if (this.raised) return;
+    if (this.raised) { this.lamp.visible = true; return; }
     this.prior = this.who.bears; this.who.bears = 'reaches';
     this.who.body.sockets.gripR.add(this.bail);
     this.raised = this.lamp.visible = true;
@@ -82,6 +85,7 @@ export class HandLamp {
 export class Crew {
   private readonly cast: Cast;
   private hand?: HandLamp;
+  private loads?: Loads;
   private index = [0, 0];
   private active = false;
   private request = 0;
@@ -91,23 +95,30 @@ export class Crew {
   private by = (i: number, n: number): Vec => this.porters
     ? point(-236.45 - Math.min(4, i) * 1.42, 250.05, 177.86 + n * 1.72)
     : follow(this.id, i, !!n);
-  async prepare(warm: Warm, lamp?: Group): Promise<void> {
+  async prepare(warm: Warm, lamp?: Group, kit?: LoadKit): Promise<void> {
     for (const n of [0, 1]) {
       const name = this.id + n;
       await this.cast.makes(name, worker(this.id, !!n), async () => {});
       warm.adds(this.cast.get(name).body.group);
     }
     if (lamp) this.hand = new HandLamp(this.o,this.cast.get(this.id+0),lamp,'public-'+this.id);
+    if (kit && this.hand) this.loads=new Loads(this.o,this.porters,this.cast.get(this.id+0),this.cast.get(this.id+1),this.hand,kit);
   }
   place(i: number): void {
     this.active = true; this.request = i; this.index = [i, i];
+    if (this.loads) {
+      const lane=relay(this.porters);
+      for(const n of [0,1]) this.cast.put(this.id+n,{...lane.at(0,n ? .55 : -.55),facing:lane.facing});
+      return;
+    }
     for (const n of [0, 1]) {
       const a = this.by(i, n), b = this.by(i + 1, n);
       this.cast.put(this.id + n, { ...a, facing: Math.atan2(b.x - a.x, b.z - a.z) });
     }
   }
-  move(to: number): void {
+  move(to: number, dt=0, both=false): void {
     if (!this.active) this.place(to);
+    if (this.loads) { this.loads.move(dt,both); return; }
     this.request = to;
     for (const n of [0, 1]) {
       const body = this.cast.get(this.id + n), i = this.index[n]!;
@@ -119,6 +130,6 @@ export class Crew {
     }
     this.hand?.hold();
   }
-  hide(): void { this.cast.hide(this.id + 0, this.id + 1); this.active = false; this.hand?.lower(); }
-  stop(): void { this.hand?.stop(); this.cast.stop(); }
+  hide(): void { this.cast.hide(this.id + 0, this.id + 1); this.active = false; this.loads?.hide(); this.hand?.lower(); }
+  stop(): void { this.loads?.stop(); this.hand?.stop(); this.cast.stop(); }
 }
