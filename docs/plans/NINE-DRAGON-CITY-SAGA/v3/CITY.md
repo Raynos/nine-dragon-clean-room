@@ -4,6 +4,8 @@
 
 A player can turn the camera faster than we can cut to another shot. Stand at a noodle stall and turn slowly. Somewhere behind you there should be a sink, water going somewhere, someone's drying apron and an alley worth leaving by. Lean over its rail. Look back up from the pipe it drains into. That is one piece of work.
 
+**First pass across the 24 territories.** Follow the [measured street gaps and clearance map](evidence/territory.md) from the busiest corner out to the boundary of each district. The opening minute is the reference at every height. Keep the next ring of unclaimed approaches on the same ledger.
+
 ## The two cells at 211 m
 
 | Looking one way | Looking back |
