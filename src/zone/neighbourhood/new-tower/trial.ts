@@ -98,10 +98,10 @@ export function apprentice() {
 
 export function brothers(street: Scenery) {
   const runner = porter(), yuen = apprentice();
-  const tray = held(street, bridge, stops.load, bowls, .602);
-  const mallet = held(street, bridge, gauge, hammer);
-  const blade = held(street, bridge, cut, plane, .175);
-  const pan = held(street, bridge, bin, curls);
+  const tray = held(street, bridge, stops.load, 'Six bowls', bowls, .602);
+  const mallet = held(street, bridge, gauge, 'Gauge mallet', hammer);
+  const blade = held(street, bridge, cut, 'Wood plane', plane, .175);
+  const pan = held(street, bridge, bin, 'Pan of shavings', curls);
   let now = 0, trial = -Infinity;
   const tap: Bend = d => {
     const t = now % period;

@@ -84,7 +84,7 @@ export function sample(street: Scenery) {
   const { o: { visit }, life } = street;
   const districtId = district('bench'), clear = () => !taken(visit.quests);
   const state = () => life.read(HINGE);
-  street.add(districtId, pivot, s => { bench(s); cross(s); }, { change: clear });
+  street.add(districtId, pivot, s => { bench(s); cross(s); }, { change: clear }).name = 'Yuen’s gauge';
   street.add(districtId, pivot, arc, { change() {
     const t = state()?.step;
     return clear() && !!t && t !== 'start' && t !== 'sweep';
@@ -115,9 +115,9 @@ export function sample(street: Scenery) {
       g.scale.x = cut ? -1 : 1;
       g.rotation.set(0, -swing(t, hour, cut) * Math.PI * .497, 0);
     }
-  } });
-  street.add(districtId, table, tableLegs, { change: () => clear() && state()?.choice === 'table' });
-  street.add(districtId, shelf, shelfLegs, { change: () => clear() && state()?.choice === 'shelf' });
+  } }).name = 'Trial leaf';
+  street.add(districtId, table, tableLegs, { change: () => clear() && state()?.choice === 'table' }).name = 'Spare seat chart';
+  street.add(districtId, shelf, shelfLegs, { change: () => clear() && state()?.choice === 'shelf' }).name = 'Saan’s shelf';
 
   // A knotted sling is still useful long after the cart has gone.
   street.add(districtId, pivot, s => {
@@ -139,6 +139,6 @@ export function sample(street: Scenery) {
       s.tube([[0, level - .091, .046], [0, level + .091, .046]], .017, BRASS, 6, true);
     }
     s.box([-.033, .063, .032], [-.014, .219, .036], blue);
-  }, { face: hinge.turn, range: 18, change: () => opened(visit.quests) && !!(state()?.result || life.read(MAP)?.result) });
+  }, { face: hinge.turn, range: 18, change: () => opened(visit.quests) && !!(state()?.result || life.read(MAP)?.result) }).name = 'Three witness cuts';
   taps(street, () => !state()?.result && state()?.step !== 'fit');
 }

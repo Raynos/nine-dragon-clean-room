@@ -37,8 +37,8 @@ const hand = (s: Shape, fresh: boolean) => {
 
 export function washing(street: Scenery) {
   const gallery = district('wash'), post = district('chute');
-  const offers = held(street, gallery, trade, s => hand(s, false));
-  const brings = held(street, gallery, trade, s => hand(s, true));
+  const offers = held(street, gallery, trade, 'White bar', s => hand(s, false));
+  const brings = held(street, gallery, trade, 'Bluing', s => hand(s, true));
   const route = visitRoute({
     id: 'yan-yi', coat: [.104, .338, .245], pace, voice: 'shop', arrives: () => true,
     path: [...errand, pots, corner].map(at => ({

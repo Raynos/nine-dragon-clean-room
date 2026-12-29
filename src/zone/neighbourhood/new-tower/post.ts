@@ -75,9 +75,9 @@ const tags: Bend = d => reach(d, 'R', -.198, 1.024, .228);
 
 export function rounds(street: Scenery) {
   const on = district('chute');
-  const parcel = held(street, on, stops.tea, s => bundle(s, false), .412, 77);
-  const letter = held(street, on, stops.tea, s => bundle(s, true), .412, 77);
-  const tag = held(street, on, stops.tea, returns, 0, 77);
+  const parcel = held(street, on, stops.tea, 'Tied parcel', s => bundle(s, false), .412, 77);
+  const letter = held(street, on, stops.tea, 'Red letter', s => bundle(s, true), .412, 77);
+  const tag = held(street, on, stops.tea, 'Returned tags', returns, 0, 77);
   const full = circuit(false, false), writing = circuit(false, true);
   const shelf = circuit(true, false), delivery = circuit(true, true);
   shiftAt(street, on, foot(55, 90), foot(109, 147), (now, hour) => {

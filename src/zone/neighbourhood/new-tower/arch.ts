@@ -131,14 +131,14 @@ export function sorting(street: Scenery) {
   const { life, o: { visit } } = street;
   const letter = district('chute'), gallery = district('wash');
   const clear = () => !taken(visit.quests);
-  street.add(letter, foot, posts, { face, range: 46, change: clear });
+  street.add(letter, foot, posts, { face, range: 46, change: clear }).name = 'Sorting arch';
   const position = (g: Group, now: number, hour: number) => {
     const q = life.read(CHUTE);
     const value = q?.step === 'slide' && !q.result ? chute(now, q.updated, rain()) : q?.result ? 0 : 1;
     railPoint(g, foot, run * (closed(hour) ? 0 : value), 0, 0);
     return clear();
   };
-  street.add(letter, foot, slide, { face, change: position });
+  street.add(letter, foot, slide, { face, change: position }).name = 'Sliding brass tongue';
   street.add(letter, foot, envelope, { face, change(g, now, hour) {
     return !life.read(CHUTE)?.result && position(g, now, hour);
   } });
@@ -152,6 +152,6 @@ export function sorting(street: Scenery) {
     g.scale.set(1 - open * .29, 1 - away * .94, 1);
     railPoint(g, head, side * (.007 + open * .779), 2.334, -.852);
     return true;
-  } });
-  street.add(gallery, head, folded, { face, change: () => supported() && !!life.read(MAP)?.result });
+  } }).name = 'Yan-yi’s sheet ' + side;
+  street.add(gallery, head, folded, { face, change: () => supported() && !!life.read(MAP)?.result }).name = 'Folded rubbing';
 }

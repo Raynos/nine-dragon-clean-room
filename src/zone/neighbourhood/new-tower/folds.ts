@@ -3,7 +3,7 @@
 import type { Bend } from '../../../crowd/poses';
 import { at, EDGE, frame, PAPER, TEA } from '../../../districts/letter-walk/plan';
 import { BLUE, INK, IRON, JADE, MILK, SILK, WOOD } from '../../../districts/meal-rail/kit';
-import type { Shape, V3 } from '../../../look/parts/shape';
+import type { Paint, Shape, V3 } from '../../../look/parts/shape';
 import { BRASS } from '../../../look/things/make';
 import { visitRoute } from '../residents';
 import type { Scenery } from '../scenery';
@@ -24,6 +24,11 @@ export const rail = {
   step: { at: foot(stops.shelf.x, 139.76, 251.08), angle: 0, on: district('shelf') },
 };
 function paperFold(s: Shape, kind: Fold) {
+  // The railing has no back wall. Even the thin creases have two sides.
+  const pleat = (a: V3, b: V3, c: V3, d: V3, paint: Paint) => {
+    s.quad(a, b, c, d, paint);
+    s.quad(d, c, b, a, paint);
+  };
   const colour = kind === 'fan' ? JADE : kind === 'beak' ? SILK : BLUE;
   s.box([-.164, 0, -.024], [.164, .235, .017], MILK, { bevel: .004 });
   for (const x of [-.162, .118]) s.box([x, .002, -.025], [x + .044, .234, .018], colour);
@@ -35,12 +40,12 @@ function paperFold(s: Shape, kind: Fold) {
         const a = (n - 3) * .327;
         return [r * Math.sin(a), .097 + r * Math.cos(a), n % 2 ? .026 : .065];
       };
-      s.quad(p(i, .011), p(i + 1, .011), p(i + 1, .271), p(i, .271), i % 2 ? JADE : chalk);
+      pleat(p(i, .011), p(i + 1, .011), p(i + 1, .271), p(i, .271), i % 2 ? JADE : chalk);
       s.tube([p(i, .01), p(i, .271)], .005, WOOD, 4);
     }
   } else if (kind === 'beak') {
-    s.quad([-.128, .129, .029], [-.056, .085, .029], [.213, .192, .069], [.052, .155, .052], patina);
-    s.quad([-.119, .132, .023], [.048, .217, .053], [.233, .373, .059], [-.097, .294, .027], SILK);
+    pleat([-.128, .129, .029], [-.056, .085, .029], [.213, .192, .069], [.052, .155, .052], patina);
+    pleat([-.119, .132, .023], [.048, .217, .053], [.233, .373, .059], [-.097, .294, .027], SILK);
     s.tube([[-.049, .225, .025], [-.049, .225, .049]], .019, INK, 9);
   } else {
     for (let i = 0; i < 3; i++) {

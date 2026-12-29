@@ -80,12 +80,12 @@ function lid(s: Shape) {
 export function snag(street: Scenery) {
   const clear = () => !taken(street.o.visit.quests);
   const k = district('kite'), chipAt = { x: X1, y: levelOf('kites') + RAIL, z: 104.4 };
-  street.add(k, chipAt, chip, { change: clear });
+  street.add(k, chipAt, chip, { change: clear }).name = 'Chipped stair';
   street.add(k, { ...chipAt, x: X1 + .197, y: chipAt.y + .046, z: 104.498 }, paper, { change(g, now) {
     if (!clear()) return false;
     const tug = street.life.read(MAP) ? -.23 : 0;
     g.rotation.set(.044 * Math.sin(.93 * now), -.45 + .112 * Math.cos(now * 1.71), tug + .074 * Math.sin(now));
   } });
   street.add(k, { x: 58.67, y: levelOf('yard'), z: 123.37 }, fragments, { range: 29, change: clear });
-  street.add(k, { ...stops.crate, y: stops.crate.y - .05 }, lid, { change: clear });
+  street.add(k, { ...stops.crate, y: stops.crate.y - .05 }, lid, { change: clear }).name = 'Marked lid';
 }

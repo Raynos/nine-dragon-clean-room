@@ -16,13 +16,14 @@ export function reach(d: Parameters<Bend>[0], hand: 'L' | 'R', x: number, y: num
   d.reach('arm' + hand, 'fore' + hand, 'hand' + hand, target.set(x, y, z), elbow);
 }
 
-export function held(street: Scenery, on: string, at: Vec, draw: (s: Shape) => void,
+export function held(street: Scenery, on: string, at: Vec, name: string, draw: (s: Shape) => void,
     span = 0, range = 29) {
   const { visit } = street.o;
   let stamp = -1, live = true;
   const piece = street.add(on, at, draw, {
     range, change: (_, time, hour) => stamp === time && !closed(hour) && !taken(visit.quests),
   });
+  piece.name = name;
   street.onEnd(() => { live = false; });
   const axis = new Vector3();
   return ({ doll, group }: Body) => {
