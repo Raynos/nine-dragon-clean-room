@@ -12,7 +12,7 @@ From the travel stop, walk up past the tea and the rack until you reach the two 
 * **Five Steps at a Time** starts after the fitting. A second chair goes two turns. Rest on the middle landing and come back to carry the last leg. The next shift, at least 720 city seconds later, starts along the same curve with a different destination.
 * **The Unclaimed Sheet** starts at Tip’s board. Read two short stitches and a long one. Below the pump hall at the red wheel, try a plate the wrong way around, then reverse the seam. Move right to flatten the new tag. Bring the folded linen back to the warm seat below the travel stop.
 * On the wet towel there is a second, backwards tag. Follow it back up to the old siding. The existing parcel behind the pumps must be opened before the hand bell will lift. It keeps its original find ID and reward. The bell and the climb pay nothing.
-* At the crown follow the paper clips around the back of the three existing boxes. Jump again while in the air to clear the third box. The highest one puts the back of a sign at eye level. Look down towards the waiting woman.
+* At the crown follow the paper clips around the back of the three existing boxes. Hold jump for a little longer on the third box. The highest one puts the back of a sign at eye level. Turn towards the open centre and look down the spiral.
 
 ## People and hours
 
@@ -75,6 +75,17 @@ Production `90bc5f50be00a75a2455a8bca8d881716c3d8f18`, still using the level-sev
 * Portrait reached the [exposed rails](wards-siding.jpg) without a fight. The parcel remained behind the two pumps. The player caught the left corner of the 1.44 m gap at (−15.11, 323.40, −158.74). The bell kept pointing at the parcel. All 356 samples were grounded over 91.73 m.
 * On desktop a second jump landed on the same high roof as on portrait. A short step back still left the player at 372.40 m, with the discovery waiting. The next walk allows more time to descend and a longer step back over the edge if needed.
 
+## Three seats and another chair
+
+At `44b19a99d2e48907621255ec4f878b5224e17263` both staged portrait walks passed on the actual touch controls, with 208 health and zero keyboard presses or combat.
+
+* **Seats.** At the arch a guard passed 89 cm from the occupied landing. Let go, turn to the woman, step away from the crank, come back and [wind with the new label](wards-compact.jpg). The ticket remained unpaid. Open the journal and follow the order, ride to Hum Street and turn a little to the right. [The rack marked 62](wards-rack.jpg) sits on the far corner of the meter counter with the feet folded beneath the spool. The customer can follow the painted footprints past the meter reader.
+* Ride back. The receipts advanced one door at a time, adding a seat by the bone setter at 339.68 m, the tooth at 340.64 m and [the foot at 341.59 m](wards-feet.jpg). The last hold added 90 coins and 1,035 XP. [The woman’s reply](wards-boy.jpg) mentions her boy and the new seats. The first two can be hard to pick out from the bottom behind other people and the telescope. All three remained in the scene after returning.
+* **Five Steps at a Time.** Go down to the glass beds, carry one door, [rest at the queue](wards-rest.jpg), resume and [deliver to the bench](wards-round.jpg). The extra chair retired. The three fixed ones remained. The job added 27 coins and 207 XP, leaving 142 coins and 1,242 XP. Across both errands, 68 touch presses, 759 of 759 grounded samples and 212.54 m of sampled movement excluding travel.
+* **Crown.** Two short taps and a longer press of 257 ms cleared the third box without overshooting it. Peak 371.23 m, landing 370.69 m. Twenty touch presses. The discovery recorded a look and no payment. [The eye on this build](wards-eave.jpg) runs into the eave and the turn towards the bench leaves the house in the way. At the time of the look Oi-yan’s spare moved from 337.75 to 338.17 m above datum. The roof hid the chair in this view.
+
+[The new arms](../../../../../src/zone/neighbourhood/white-wards/signs.ts) at `537ad1b4` take the sign out 1.85 m from the crate and towards the open centre. The hint now describes the sustained jump. The look turns past the eave instead of into the neighbouring house. The [clearance](../../../../../tests/v3/wards-props.test.ts) and [direction](../../../../../tests/v3/wards-hands.test.ts) checks passed 9/9. The full suite passed 55/55 and the scoped types were clean.
+
 ## Costs and limits
 
 Each row below covers the entire visible game in one playthrough. The tab observer reads the production renderer counters once per animation callback from real street entry onwards. Callback intervals include captures, crossing between districts and game pauses. The browser reports sampled JavaScript heap usage. It cannot measure the GPU’s physical memory or prove performance on a phone. A mesh listed in the extra group has passed the district and distance checks. It may still be behind a wall or outside the camera.
@@ -93,5 +104,7 @@ Each row below covers the entire visible game in one playthrough. The tab observ
 | Desktop, reopened counter | 781 | 155 / 423 | 857,565 / 2,608,846 | 1.94 | 33.4 / 50.0 |
 | Portrait, pump corner | 658 | 99 / 238 | 477,512 / 1,663,725 | 0.90 | 33.4 / 50.1 |
 | Desktop, adjacent roof | 191 | 194 / 401 | 1,246,209 / 2,445,324 | 1.67 | 33.4 / 50.1 |
+| Portrait, seats and round | 2,117 | 126 / 371 | 673,680 / 2,267,036 | 1.19 | 33.4 / 50.1 |
+| Portrait, high box | 233 | 126 / 211 | 785,356 / 1,134,344 | 1.00 | 33.4 / 50.0 |
 
 The first two attempts had up to seven nearby ward groups with 8,472 triangles, including the crown in the same tower. No page exceptions. The optional versioned city film returned two 404 responses at each initial load. The matching `878defec-7f242b7d.city.gz` loaded with HTTP 200 in each case. These measurements leave costs above the city targets visible. A successful input route is separate from a performance sign-off.
