@@ -13,7 +13,7 @@ import { BARRELS_NORTH, HUT, JAR, POSTS, RACK, pavingNorth } from './north';
 import { PLAN } from './plan';
 import { deckSolids } from './six';
 import { landingRails, stays } from './stays';
-import { BACK, BRAKE, DECK, DRUM, FIVE, LIP, MOUTH, ROAD, SHELF, STAIR, TEA, by, type V2 } from './where';
+import { BACK, BRAKE, DECK, DRUM, FIVE, LIP, MOUTH, ROAD, SHELF, STAIR, STRING, TEA, by, type V2 } from './where';
 
 export interface Flat { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }
 const RAD = Math.PI / 180;
@@ -22,6 +22,7 @@ const wall = (a: V2, b: V2, y: number, high: number, thick: number): Flat => ({ 
 /** what of ours one bumps into or stands on. The houses, the shed and the engines' feet are the city's own */
 export function solidsOf(): Flat[] {
   const out: Flat[] = stays(), at = (u: number, v: number): V2 => { const p = by(FIVE, u, v); return [p[0], p[2]]; };
+  out.push(wall(...STRING, ROAD, 1.1, .1));
   for (const line of LIP) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, ROAD, 1.1, .1)));
   for (const line of BACK) line.slice(1).forEach((b, i) => out.push(wall(line[i]!, b, SHELF, 1.3, .36)));
   out.push(wall([MOUTH.x, MOUTH.north], [MOUTH.x, MOUTH.south], ROAD, MOUTH.high, .1));

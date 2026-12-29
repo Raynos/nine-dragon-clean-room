@@ -39,10 +39,16 @@ const NEAR: readonly V2[] = [[-223, -124.6], [-223.1, -114], [-223.3, -108], [-2
 export const gap = (k: number): V2 => [LIP_GAP.x + k * LIP_GAP.half * LIP_GAP.dx, LIP_GAP.z + k * LIP_GAP.half * LIP_GAP.dz];
 /** the whole of that lip, as if there were no opening in it */
 export const RAIL: readonly V2[] = [...NEAR, ...FAR];
+/** At the meter shed a narrow return leads onto the public stair.
+ * Both posts lie on the old slant, above the solid landing at x −224. */
+const returnAt = (z: number): V2 => [-224.7 + .3 * (z + 172) / 6.5, z];
+/** Fold the facing rail down the side of the opening. The return turns
+ * south along this rail before reaching the head of the first flight. */
+export const STRING: readonly [V2, V2] = [[-223.08, -171.2], [-223.08, -165.73]];
 /** The open edge over the gorge, each list from north to south. The first two are the houses' and the sheds', with the gangway to the Last Stair between them; the others are the
  *  north's: round the end of the rock to the wind reader's hut, from there to the stair, and from the stair to the houses */
 export const LIP: readonly (readonly V2[])[] = [[[-223.4, -163.4], [-223.3, -150], [-223.1, -138], [-223, -126.4]], SKY ? [...NEAR, gap(-1)] : RAIL,
-  [[-234.5, -226.5], [-232.4, -221], [-230.3, -216.4]], winds[0], [[-225.25, -183.5], [-225, -179], [-224.7, -172], [-224.4, -165.5], [-223.4, -163.4]], ...(SKY ? [[gap(1), ...FAR]] : []), winds[1], winds[2]];
+  [[-234.5, -226.5], [-232.4, -221], [-230.3, -216.4]], winds[0], [[-225.25, -183.5], [-225, -179], [-224.7, -172], returnAt(-169.25)], ...(SKY ? [[gap(1), ...FAR]] : []), winds[1], winds[2], [returnAt(-166.85), [-224.4, -165.5], [-223.4, -163.4]]];
 /** the parapet round the yard of engine five and behind the shed, what ends the row in the south, and the same in the north */
 export const BACK: readonly (readonly V2[])[] = [[[-239, -121.2], [-241.5, -119.6], [-241.5, -108.2]], [[-241.5, -104.6], [-241.5, -88.1], [-229.6, -88.1], [-226.6, -90.8]], [[-234.5, -226.5], [-241.5, -226.5], [-241.5, -204], [-241.5, -182], [-241.5, -160.6], [-239.9, -159.6]]];
 /** the bolted gate to the deck behind the sixth engine, between them */

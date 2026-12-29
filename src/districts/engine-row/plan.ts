@@ -1,6 +1,6 @@
 // Engine Row as the street kit takes it (src/look/street/plan.ts): three houses with their backs to the rock's edge, and the keepers' shed between two engines.
 import type { Front, StreetPlan } from '../../look/street/plan';
-import { LIP, ROAD, SHELF, WAY } from './where';
+import { LIP, ROAD, SHELF, STRING, WAY } from './where';
 
 /** the city's houses here: their front's x, from the south end to the north end, and the roof (its pieces are 6.5 m high) */
 export const HOUSES = [
@@ -15,6 +15,7 @@ export const PLAN: StreetPlan = {
   way: WAY.map(([x, z, free]) => ({ at: [x, ROAD, z], free })),
   fronts: [
     ...HOUSES.map((h): Front => ({ id: h.id, left: [h.x, h.south], right: [h.x, h.north], foot: [SHELF, SHELF], top: h.top, deep: h.deep, doors: h.id === 'row 1' ? [{ id: 'row 1 door', at: DOOR, y: SHELF, wide: 1.24, high: 2.3, open: false, through: true }] : [], ...('sells' in h ? { sells: h.sells } : { ground: h.ground }) })),
+    rail('meter stair', ...STRING),
     ...LIP.flatMap((line, i) => line.slice(1).map((b, k) => rail(`lip ${i} ${k}`, line[k]!, b))),
   ],
 };
