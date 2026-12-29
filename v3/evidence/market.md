@@ -51,3 +51,17 @@ Run `node tools/test.mjs tests/v3/market-contracts.test.ts tests/mmo/board.test.
 ## Repeating the visits
 
 Use the local game server on port 54108 and an unused named session `nine-dragon-v3-market`. Each run of `node tools/v3/market.mjs board desktop <new-output-directory>` closes its own session and records frames and a trace. The routes are `board`, `beads`, `ceiling` and `sale`. Choose `desktop`, `portrait` or `landscape` for the controls and viewport. These are scripted interaction checks. A physical phone and unaided players still need independent review.
+
+The 390 × 844 touch board visit also showed Red Door on the selected job. It kept The Door on refusal and on acceptance, tracked the chosen job across a second load and retained the job when the player followed The Door again.
+
+# V08 room work by the builder
+
+## Site assembly
+
+The room survey describes the street side of one threshold, in city metres, and the clear dimensions behind its 30 cm reveal. The owning district and loaded ground can differ at a seam. Keep the records with that ground. The renderer and physics use the district origin once. People, available actions, light spill and the cut stay in city space.
+
+Use `assembleRooms(area, records, origin)` from `src/zone/rooms/open/sites.ts`. A record can use a furnished kind and seed or build a custom plan. Custom drawing replaces the shell in the same frame. A two-ended route supplies its own matching draw, solids, shade and exit lighting. Ordinary homes retain their back wall. The returned cut is the full room volume, before any street builder trims a sill. A serving counter cannot count as a walk-in.
+
+- The old test suite passed 13 checks, including blocking all 51 phone entrances on the rings. The replacement walk first caught all 51 and a repair bench on the centre line on desktop. Loading the complete city also found two 20 cm pavement blocks outside doors.
+- A custom shell initially drew the ordinary room and skipped its own drawing callback. Five tests in market-rooms and market-sites now cover the callback on both tiers, retained rear and lintel, the player's actual return walk, one cut between floors, transformed lights and furniture, invalid dimensions, duplicate sites and overlaps.
+- Graphics Bible §§1.2, 1.4, 1.8d, 2.8, 5.2, 5.5, 5.9 and 5.11. Keep the 12 cm walls, 2 cm sill, 35 cm clearance, separate near goods, lamp field and the actual visual opening in agreement. Test the result on the street, including a look back towards the exit.
