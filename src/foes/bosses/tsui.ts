@@ -32,8 +32,6 @@ export const TSUI = {
   /** s that she holds out for something new once she has nothing left; then anything will do */ waits: 16,
   eases: [1, 0.7, 0.45],
 } as const;
-const line = (word: string, l: string): Weak => ({ word, line: l });
-const CARD = (h: string): Weak => line('On the card', `${called(h)}: that is on her wall. Use something that isn't.`), TWICE = line('Seen it', 'She has just seen that one. Use something else first.'), NEW = line('Not that one', 'Finish it with a blow she has not seen in this fight.');
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, does: 'parry', strike: 'arc', from: [0, 3.4], wind: 0.95, recover: 0.4, cd: 0.1, mul: 0.8, reach: 2.7, arc: 120, lunge: 0.8, lock: 0.2, knock: 2, ...o });
 const thrown = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'ring', does: 'dodge', from: [0, 40], wind: 1.35, recover: 0.4, cd: 0.1, mul: 1.1, reach: 40, arc: 360, lock: 0, knock: 5, ...o });
 export const TSUI_BLOWS = {
@@ -141,12 +139,25 @@ export class Tsui implements Mind {
 
   // ---- what he does to her
   parried(): void { if (this.f.st === 'stagger') this.b.enter('fight'); if (this.round === 1 && this.sure) return; if (this.round < 3) this.opens(TSUI.turned); }
+  /** Check the same wall, short memory or final condition as the blow itself.
+   * A parry she has on her wall won't open her either. */
+  private reply(h: string): Weak {
+    const last = this.round === 3, word = last ? 'Used before' : this.round === 2 ? 'Seen it' : 'On the card';
+    const known = (move: string) => last ? this.landed.has(move) : this.round === 2 ? (this.debt.get(move) ?? 0) > 0 : this.cards.includes(move);
+    const reason = this.round === 1 ? `${called(h)} is on her wall.` : last ? 'She needs a new blow.' : 'She saw that one.';
+    if (this.f.fight.fighter.drawn === 'ranged') return { word, way: 'holster', line: `${reason} Switch to your blade.` };
+    if (h !== 'heavy' && !known('heavy')) return { word, way: 'heavy', line: `${reason} Try a heavy blow.` };
+    if (h !== 'cut' && !known('cut')) return { word, way: 'attack', line: `${reason} Pause, then try a light cut.` };
+    if (last) return { word, way: 'dodge', line: 'Dodge until she tires or land a new blow.' };
+    if (this.round === 2 || !this.sure) return { word, way: 'parry', line: 'Parry her cut. Strike while she’s open.' };
+    return { word, way: 'dodge', line: 'Dodge her pair of cuts. Strike in the pause.' };
+  }
   blow(b: Blow) {
     const h = this.name(b), plain = { poise: 0, knock: 0 };
-    if (this.asksNew) { if (this.landed.has(h) && this.last_ < TSUI.waits) { this.knows(h, 'last'); return { ...plain, amount: 0, blocked: true, weak: NEW }; } return { ...plain, amount: this.f.maxHp }; }
+    if (this.asksNew) { if (this.landed.has(h) && this.last_ < TSUI.waits) { this.knows(h, 'last'); return { ...plain, amount: 0, blocked: true, weak: this.reply(h) }; } return { ...plain, amount: this.f.maxHp }; }
     if (this.open > 0) { this.takes(h); return { ...plain, amount: this.kept(b.amount * TSUI.tells) }; }
-    if (this.round === 1 && this.cards.includes(h)) { this.knows(h, 'card'); if (!this.f.act) this.quick = 'rap'; return { ...plain, amount: b.amount * TSUI.carded, blocked: true, weak: CARD(h) }; }
-    const owes = this.round === 2 ? this.debt.get(h) ?? 0 : 0; if (owes > 0) { this.debt.set(h, owes - 1); this.knows(h, 'eyes'); return { ...plain, amount: b.amount * TSUI.seen, blocked: true, weak: TWICE }; }
+    if (this.round === 1 && this.cards.includes(h)) { this.knows(h, 'card'); if (!this.f.act) this.quick = 'rap'; return { ...plain, amount: b.amount * TSUI.carded, blocked: true, weak: this.reply(h) }; }
+    const owes = this.round === 2 ? this.debt.get(h) ?? 0 : 0; if (owes > 0) { this.debt.set(h, owes - 1); this.knows(h, 'eyes'); return { ...plain, amount: b.amount * TSUI.seen, blocked: true, weak: this.reply(h) }; }
     this.takes(h); return { ...plain, amount: this.kept(b.amount * (this.round === 3 ? TSUI.played : TSUI.free)) };
   }
   private name(b: Blow): string { return b.bolt ? 'shot' : b.drop ? 'drop' : this.o.habits.blow; }

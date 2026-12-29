@@ -27,8 +27,6 @@ export const FOK = {
   eases: [0.82, 0.6, 0.38],
   /** cuts in vain in the last round until he says why, and s until he says it again */ vain: 3, says: 15,
 } as const;
-/** by round: what brings him into a light */
-const DARK: readonly Weak[] = ['Put your lamp down and walk away from it: he comes to it.', 'Parry when the shutter squeaks: then he stands in his own light.', 'Light a window and walk away from it: he comes to it.'].map((line) => ({ word: 'Too dark', line: `In the dark your blade hardly finds him. ${line}` }));
 const blow = (id: string, name: string, o: Partial<Attack>): Attack => ({ id, name, strike: 'arc', from: [0, 4.6], wind: 1, recover: 0.6, cd: 0.2, mul: 1, reach: 4.7, arc: 34, lock: 0.22, ...o });
 export const FOK_BLOWS: Readonly<Record<'stave' | 'sweep' | 'glare', Attack>> = {
   stave: blow('stave', 'The stave', { does: 'parry', wind: 0.95, mul: 0.8, reach: 3.2, lunge: 1.5, knock: 3 }),
@@ -117,10 +115,22 @@ export class Fok implements Mind {
     const x = hero.pos.x - f.pos.x, z = hero.pos.z - f.pos.z, l = Math.hypot(x, z) || 1; fighter.hurt(act.tell, f.damageMul(act.a), { x: x / l, y: 0, z: z / l }, 0, true); this.blind = FOK.blind; this.tell({ type: 'blind' }); return true;
   }
   parried(): void { this.until = this.t + 1; if (this.f.st === 'stagger') this.b.enter('fight'); }
+  private darkness(): Weak {
+    const word = 'Too dark', bow = this.f.fight.fighter.drawn === 'ranged';
+    if (this.f.act?.a.id === 'glare' || (this.round === 2 && !this.goal)) {
+      if (bow) return { word, way: 'look', line: 'Look away when the shutter squeaks.' };
+      return { word, way: 'parry', line: 'Hold your guard when the shutter squeaks.' };
+    }
+    if (this.state === 'comes') return { word, way: bow ? 'fire' : 'attack', line: 'Wait for him to bend over the light. Strike then.' };
+    if (this.goal) return { word, way: 'walk', line: this.burning ? 'Move away from the lit window. He’ll come.' : 'Step away from the lamp. He’ll come.' };
+    if (this.round === 3) return { word, way: 'interact', line: 'Hold Use at an unlit window, then step away.' };
+    if (this.lamp) return { word, way: 'walk', line: 'Walk back to pick up your lamp.' };
+    return { word, way: 'interact', line: 'Set down your lamp and step away.' };
+  }
   blow(b: Blow) {
     if (this.round === 3 && !this.burning && !this.f.yielded && this.f.hp <= this.floor + 1e-6 && ++this.vain >= FOK.vain && this.mute <= 0) { this.vain = 0; this.mute = FOK.says; this.tell({ type: 'held' }); }
     if (this.lit) { let more = 1; if (b.heavy && !this.heavy) { this.heavy = true; more = FOK.heavy; } return { amount: b.amount * FOK.tells * more, poise: 0, knock: 0 }; }
-    const spent = this.state === 'dark' && this.t < this.until; return { amount: b.amount * (spent ? FOK.spent : FOK.dark), poise: 0, knock: 0, ...(spent ? {} : { blocked: true, weak: DARK[this.round - 1]! }) };
+    const spent = this.state === 'dark' && this.t < this.until; return { amount: b.amount * (spent ? FOK.spent : FOK.dark), poise: 0, knock: 0, ...(spent ? {} : { blocked: true, weak: this.darkness() }) };
   }
   struck(): void {
     const { f } = this; if (this.round === 3 || f.hp > this.floor) return; this.b.drop(); const { lamp } = this;

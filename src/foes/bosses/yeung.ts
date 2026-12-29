@@ -4,6 +4,7 @@
 //   Round two    the house goes on: maids and footmen cross with trays. Who walks into one has spilt; they themselves stop for anybody who stands in the way.
 //   Round three  the hall table. He puts his cup down and takes the sword in both hands. The hero may put his down too, or keep it full to the end.
 import { COUNTER } from '../../combat/data';
+import type { Weak } from '../../combat/events';
 import type { Fight } from '../../combat/fight';
 import type { Vec } from '../../core/hook';
 import { M } from '../../metrics';
@@ -130,7 +131,15 @@ export class Yeung implements Mind {
     if (act.a.id !== 'turn' || left > 0.75 || left < 0.3) return; const { f } = this, d = this.far || 1, x = (this.hero.x - f.pos.x) / d, z = (this.hero.z - f.pos.z) / d; this.b.step(z * this.side, -x * this.side, 3);
   }
   parried(): void { this.turned = true; if (this.f.st === 'stagger') this.b.enter('fight'); }
-  blow(b: Blow) { return this.open > 0 ? { amount: b.amount * YEUNG.tells, poise: 0, knock: 0 } : { amount: b.amount * YEUNG.through, poise: 0, knock: 0, blocked: true }; }
+  private guard(): Weak {
+    if (this.sets) return { word: 'At the table', way: 'walk', line: 'Follow him to the table. Keep your cup level.' };
+    if (this.f.fight.fighter.drawn === 'ranged') return { word: 'Guard up', way: 'holster', line: 'Draw your blade to parry his cuts.' };
+    const { act } = this.f;
+    if (act?.a.id === 'free' ? !act.tell.struck : this.owes) return { word: 'Spilt tea', way: 'parry', line: 'Parry the free cut he gets for the spill.' };
+    if (this.round === 3) return { word: 'Both hands', way: 'parry', line: 'Parry his cuts. Strike after the third.' };
+    return { word: 'Cup guard', way: 'parry', line: 'Parry to rock his tea. Cut as he steadies it.' };
+  }
+  blow(b: Blow) { return this.open > 0 ? { amount: b.amount * YEUNG.tells, poise: 0, knock: 0 } : { amount: b.amount * YEUNG.through, poise: 0, knock: 0, blocked: true, weak: this.guard() }; }
   struck(_: Blow, blocked: boolean): void {
     if (blocked) this.stirs(YEUNG.his.stopped); if (this.round < 3 && this.f.hp <= this.floor) { this.round = (this.round + 1) as 2 | 3; this.open = 0; this.his = 0; this.n = 0; this.wait = 1; this.owes = false; this.next = 0.4; this.b.drop(); this.begins(); this.sets = this.round === 3; this.tell({ type: 'round', round: this.round as 2 | 3 }); }
   }

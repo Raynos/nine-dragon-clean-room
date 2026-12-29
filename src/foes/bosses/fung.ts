@@ -7,6 +7,7 @@
 //                    shut and feels everything.
 //
 // Plain rules and no picture. The deck runs along z, the wind blows to +z. The wheel, the shadow and the wind are drawn by src/zone/open/fung.ts after `clock`.
+import type { Weak } from '../../combat/events';
 import type { Vec } from '../../core/hook';
 import { angDiff, clamp } from '../../core/rng';
 import { M } from '../../metrics';
@@ -83,7 +84,13 @@ export class Fung implements Mind {
   aim(act: Act): boolean { const { f } = this; this.b.face(this.mark, act.a.id === 'heel' ? 9 : 4); act.tell.at = { ...f.pos }; act.tell.yaw = f.facing; return true; }
   blow(b: Blow) {
     const plain = { poise: 0, knock: 0 }; if (b.drop) return { amount: b.amount * FUNG.air, ...plain }; if (this.state === 'heaves') return { amount: b.amount, ...plain }; if (this.open > 0) return { amount: b.amount * FUNG.jarred, ...plain };
-    return this.knows && Math.abs(angDiff(this.f.facing, Math.atan2(b.dx, b.dz))) > 1.3 ? { amount: b.amount * FUNG.met, ...plain, blocked: true } : { amount: b.amount * (this.knows ? 1 : FUNG.unseen), ...plain };
+    if (this.knows && Math.abs(angDiff(this.f.facing, Math.atan2(b.dx, b.dz))) > 1.3) {
+      const weak: Weak = this.part === 3
+        ? { word: 'Felt you', way: this.f.fight.fighter.drawn === 'ranged' ? 'fire' : 'attack', line: 'Stand still for a beat, then strike.' }
+        : { word: 'Felt you', way: 'walk', line: 'Move with the wind. Pause before striking.' };
+      return { amount: b.amount * FUNG.met, ...plain, blocked: true, weak };
+    }
+    return { amount: b.amount * (this.knows ? 1 : FUNG.unseen), ...plain };
   }
   struck(b: Blow): void {
     if (b.drop) { this.open = FUNG.stuns; this.f.act = null; this.b.enter('fight'); if (!this.fallen) { this.fallen = true; this.tell('falls'); } }

@@ -135,3 +135,23 @@ A cut pressed as a bullet turned used to disappear while the guard stayed up and
 ```sh
 TRACE=1 node tools/test.mjs tests/v3/fight-fittings.test.ts tests/v3/bow-combat.test.ts tests/v3/bow-fittings.test.ts tests/combat/moves.test.ts tests/combat/parry.test.ts tests/combat/step-in.test.ts tests/combat/dodge-way.test.ts tests/combat/counter-beside.test.ts tests/combat/skills.test.ts tests/move/stair-hands.test.ts tests/move/dodge-down-a-stair.test.ts tests/move/off-the-roof.test.ts tests/foes/hired-and-zhen.test.ts tests/zone/strong.test.ts -- --silent=false
 ```
+
+## V10 · Five opponents who stop a blow
+
+In the [contact tests](../../../../../tests/v3/fight-heads.test.ts) a level-matched player pressed attack twice on a training floor. Each pair met a real guard. Before the changes none of the five pairs gave an action on the second stop. The first two blows took the same amounts of health before and after the change.
+
+| Opponent | Earlier contact | Current contact | Action after two stops in this position | Damage |
+| --- | --- | --- | --- | --- |
+| Yeung | No reason | Cup guard | Parry his cuts to rock his tea | 34, 32 |
+| Fung | No reason | Felt you | Move with the wind, then pause | 63, 60 |
+| Tsang | Blocked | Gloves up | Dodge three punches up close | 2, 2 |
+| Tsui | On the card | On the card | Use a heavy blow, absent from this wall | 11, 10 |
+| Fok | Too dark | Too dark | Set the lamp down and move away | 14, 13 |
+
+Each answer resolved to desktop, touch and gamepad controls. A story instruction replaced the advice on all five, and the advice expired behind it. These are binding and combat checks. They do not measure legibility on a physical screen.
+
+The tests also exercise later states, including an extinguished lamp, a lit window, the stopped wheel, the bell, the uppercut, a spill and an open guard. Some checks select the round directly and ask the opponent how a blow would land. In a separate three-round fight with Tsui, light attacks, dodges and parries reached the last-blow rule without taking the optional close finisher. Two familiar blows brought up Heavy. Pressing it ended the fight and cleared the hint.
+
+```sh
+node tools/test.mjs tests/v3/fight-heads.test.ts
+```
