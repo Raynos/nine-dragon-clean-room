@@ -135,9 +135,9 @@ try {
     if((await state()).prompt!=='Clear millet husks')throw Error('No shift before closing');
     await leavePost(go);
     await view('to-loft',2.82);
-    await go(21,24);await face(2.25);await go(19,26);await go(16.5,28);
-    await go(11.5,29.5);await view('return',-1,.14);
-    await go(16.5,28);await go(19,26);await go(21,24);
+    await go(21,24);await face(2.25);
+    await aroundLoft(go);await view('return',-1,.14);
+    await aroundLoft(go,true);await go(21,24);
     await view('loft',1.48,-.22);
     await go(21.5,20.5);await go(28,26);
     await go(31.5,27);await view('sill',1,.17);
@@ -213,8 +213,8 @@ try {
     await go(21.5,20.5);await face(-1.2);await byPost(go);
     await view('recess',.12);await view('along',-1.7);
     await leavePost(go);await face(2.82);
-    await go(21,24);await face(2.25);await go(19,26);await go(16.5,28);
-    await go(11.5,29.5);await view('return',-1.00);
+    await go(21,24);await face(2.25);
+    await aroundLoft(go);await view('return',-1.00);
   }
   if(route==='below'){
     await view('soffit',.63,1.3);
@@ -279,6 +279,12 @@ function frames(){
   };
 }
 
+// Pass the western canopy on the outside of its produce crate.
+async function aroundLoft(go,back=false){
+  const steps=[[19,26],[16.5,27],[15.75,25.5],[12,25.5],[11.5,26.5]];
+  if(back){steps.pop();steps.reverse();}
+  for(const step of steps)await go(...step);
+}
 // Keep the keeper's working aisle free.
 async function byPost(go) {
   await go(24.55,21.85);await go(25.9,21.77);await go(25.8,20.55);

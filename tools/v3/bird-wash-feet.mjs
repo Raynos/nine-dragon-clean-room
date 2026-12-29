@@ -48,7 +48,9 @@ await withCity(out, async ({ root,load,nav,city,cards,groundOf }) => {
   const early=count();
   settle(()=>true);
   const all=[...hollowed(hollows(geo.solids)),...thingsOf(roofs,packed.palette)];
-  const bodies=all.filter(b=>!b.hollow && Math.hypot(b.x-26,b.z-20)<12+Math.hypot(b.hx,b.hy,b.hz) &&
+  // Include both ends of the walk. The western stall and bodies by the
+  // first riser lie outside a 12 m neighbourhood of the pulley.
+  const bodies=all.filter(b=>!b.hollow && Math.hypot(b.x-26,b.z-20)<22+Math.hypot(b.hx,b.hy,b.hz) &&
     Math.abs(b.y-104)<12+Math.hypot(b.hx,b.hy,b.hz));
   const bad=[];
   let floors=0, paths=0, sight=0;
@@ -78,7 +80,7 @@ await withCity(out, async ({ root,load,nav,city,cards,groundOf }) => {
   const pin=point(21.5,20.5,100.05), drain=cards.find(c=>c.id==='spout-court').spots.drain.at;
   if (groundOf(pin)!=='the-well') bad.push('This territory changed');
   // The shortest diagonal on the grid would cross the pigeon loft.
-  const around=[point(21,24),point(19,26),point(16.5,28),point(11.5,29.5)];
+  const around=[point(21,24),point(19,26),point(16.5,27),point(15.75,25.5),point(12,25.5),point(11.5,26.5)];
   walk([drain,point(28,26),pin,point(18.5,20.5),pin,...around],true);
   walk([socket,point(24.5,21),point(26,21),point(28,26)],true);
   const post=[pin,point(24.55,21.85),point(25.9,21.77),point(25.8,20.55)];
@@ -122,6 +124,9 @@ await withCity(out, async ({ root,load,nav,city,cards,groundOf }) => {
   });
   if(serving<.73||length(post.at(-1),brake)>1.06)bad.push('No clear route beside the working keeper');
   if(aisle<.35) bad.push('A solid in the lower aisle');
+  // The failed western diagonal ran through the crate in front of the
+  // second canopy. A grid-only test will say this segment is clear.
+  if (clear(point(14.318,28.670,100.38),100)>.001) bad.push('Missing the western crate from the sweep');
   const carrier={...basket,y:basket.y+lift.run};
   let line=Infinity;
   for(const [a,b] of [[basket,carrier],[weight,{...weight,y:basket.y}],[byTent(lift.x,lift.foot,lift.z),byTent(lift.x,lift.head,lift.z)]])
