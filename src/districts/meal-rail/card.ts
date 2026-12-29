@@ -5,7 +5,7 @@ import { stops } from './site';
 
 const spot = (name: keyof typeof stops, turn: number): Mark => ({ at: stops[name], facing: turn * Math.PI / 180 });
 export const card: Card = {
-  id: 'meal-rail', partOf: 'the-well', number: 7, name: 'The Well', open: true, stops: {},
+  id: 'meal-rail', partOf: 'the-well', number: 7, name: 'The Well', open: true, stops: {}, fails: true,
   box: { min: { x: 52.2, y: 204.8, z: -12.9 }, max: { x: 111.9, y: 217.6, z: 6.2 } },
   walk: [
     { min: { x: 52.2, y: 210.5, z: -4.7 }, max: { x: 95.05, y: 216.8, z: 3.3 } },

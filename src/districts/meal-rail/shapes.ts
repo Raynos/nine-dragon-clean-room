@@ -5,6 +5,10 @@ import type { Shapes } from '../../zone/city/shapes';
 import { Frame, FLAME, IRON, JADE, TILE } from './kit';
 import { bend, HIGH } from './site';
 import { gangway } from './stair';
+import { scullery } from './kitchen';
+import { pavilion } from './pavilion';
+import { east } from './east';
+import { line } from './line';
 
 function deck(f: Frame): void {
   const { s, wet } = f;
@@ -24,7 +28,7 @@ function deck(f: Frame): void {
   f.rail([72, HIGH, 3.2], [95.84, HIGH, 3.2]);
   f.rail([72, HIGH, 3.2], [72, HIGH, 3.72]);
   // The two rims meet the new angle at different x. Stop before the umbrella landing.
-  const n = bend(15.33, -3.9), e = bend(15.3, 3.9);
+  const n = bend(18.68, -3.9), e = bend(17.74, 3.9);
   f.rail([94.04, HIGH, -4.61], [n.x, HIGH, n.z]);
   f.rail([95.84, HIGH, 3.2], [e.x, HIGH, e.z]);
 }
@@ -33,6 +37,10 @@ export const shapes: Shapes = ({ phone }) => {
   const f = new Frame(phone);
   deck(f);
   gangway(f);
+  scullery(f);
+  pavilion(f);
+  east(f);
+  line(f);
   return {
     look: { shapes: { 'meal-rail': f.s }, wet: f.wet },
     prints: [], lamps: f.s.lamps, solids: f.shade, ground: { solids: f.bodies },
