@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 // @ts-expect-error JavaScript from the production page probe
-import { inventoryBytes, repeatedArrays, warmedAssets } from '../../tools/v3/pocket-meter.mjs';
+import { inventoryBytes, repeatedArrays, sameTransfer, warmedAssets } from '../../tools/v3/pocket-meter.mjs';
 
 test('the inventory counts each backing array once and compares actual bytes between samples', () => {
   const p = new Float32Array(3072), different = p.slice();
@@ -12,6 +12,18 @@ test('the inventory counts each backing array once and compares actual bytes bet
   expect(repeatedArrays(set)).toEqual({
     distinct: p.byteLength * 3, copied: p.byteLength, by: { 'neighbour / position': p.byteLength },
   });
+});
+
+test('a disk hit counts as same-page reuse only after the exact URL transferred on this page', () => {
+  const url = 'http://localhost/assets/city-abcdef01.land';
+  const reply = { status: 200, url, fromDiskCache: true };
+  const bytes = new Map<string, number>();
+  expect(sameTransfer(bytes, reply)).toBe(false);
+  bytes.set(url, 0); expect(sameTransfer(bytes, reply)).toBe(false);
+  bytes.set(url, 74128); expect(sameTransfer(bytes, reply)).toBe(true);
+  for (const changed of [{ url: url + '?other' }, { status: 304 }, { fromServiceWorker: true },
+    { fromDiskCache: false }, { fromPrefetchCache: true }])
+    expect(sameTransfer(bytes, { ...reply, ...changed })).toBe(false);
 });
 
 test('only assets transferred on the first page and reused on the second count as warm', () => {

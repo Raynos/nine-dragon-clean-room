@@ -14,7 +14,7 @@ import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 import { record } from './journey-save.mjs';
 import { checkRide, checkSteel } from './coach-check.ts';
 import { followCoach, watchCoaches } from './coach-observe.mjs';
-import { inventoryBytes, warmedAssets } from './pocket-meter.mjs';
+import { inventoryBytes, sameTransfer, warmedAssets } from './pocket-meter.mjs';
 
 const [address, dir, mission, layout] = process.argv.slice(2);
 const sizes = { desktop: [1440, 900], portrait: [402, 874], landscape: [874, 402] };
@@ -80,7 +80,9 @@ async function play({ warm, report, ms, save }, page) {
       const r = p.response;
       network.responses++;
       const local = memory.delete(p.requestId);
-      if (r.fromDiskCache || r.fromServiceWorker || r.fromPrefetchCache || r.status === 304)
+      if (pair && p.type !== 'Document' && sameTransfer(loaded, r))
+        network.reused.push({ url: r.url, type: p.type, firstBytes: loaded.get(r.url), disk: true });
+      else if (r.fromDiskCache || r.fromServiceWorker || r.fromPrefetchCache || r.status === 304)
         network.cached.push({ url: r.url, type: p.type, status: r.status });
       else if (local) {
         const firstBytes = loaded.get(r.url);

@@ -5,6 +5,14 @@ export function warmedAssets(previous, cached) {
     previous.get(url) > 0 && /^\/assets\/(.+\/)?[^/]+-[\w-]{8,}\.\w+$/.test(new URL(url).pathname)))];
 }
 
+// Under HTTP caching a second fetch in the very same document can reach
+// the disk cache. Require a completed, non-cache 200 response with bytes
+// from this page before attributing that reuse to the page itself.
+export function sameTransfer(loaded, r) {
+  return r.status === 200 && !!r.fromDiskCache && !r.fromPrefetchCache &&
+    !r.fromServiceWorker && loaded.get(r.url) > 0;
+}
+
 // Read the production renderer while the M1 input route runs. The texture
 // and buffer totals are from the renderer. Lists of array sizes are a CPU
 // inventory for attribution, never added a second time to that total.
