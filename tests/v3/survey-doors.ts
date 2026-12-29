@@ -6,7 +6,7 @@ import { CARDS } from '../../src/zone/city/district';
 
 export const walkA = ['fire-roofs', 'ash-rooms', 'dish-run', 'lamp-cellars', 'coil-houses', 'tongue-court', 'spout-court', 'pressure-hall', 'wheel-sheds', 'switch-houses'];
 export const village = ['coin-steps', 'gilders-yard', 'knot-houses', 'brass-bed', 'woven-steps', 'wicker-turn',
-  'brace-ends', 'fine-wire', 'wind-comb', 'tea-knots', 'chime-hill'];
+  'brace-ends', 'fine-wire', 'wind-comb', 'tea-knots', 'chime-hill', 'rope-lofts'];
 export const railway = ['lost-luggage', 'whistle-court', 'turnout-houses', 'night-porters', 'signal-stair', 'loop-steps'];
 export const lower = ['tile-post', 'ferry-lockers', 'river-clay', 'sampan-steps', 'ladle-steps',
   'mould-court', 'return-flue', 'crane-pans', 'peg-houses'];

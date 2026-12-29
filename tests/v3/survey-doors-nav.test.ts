@@ -57,7 +57,7 @@ test('every active room has a two-way walking path from its own sill to the publ
       path(front, near(use.at, use.kind, .84, true), 'use ' + use.kind);
     }
   }
-  expect(count).toBe(280 + 87 + 40 + 73);
-  expect(offers).toBe(161 + 53 + 23 + 43);
+  expect(count).toBe(280 + 87 + 40 + 80);
+  expect(offers).toBe(161 + 53 + 23 + 46);
   expect(missed).toEqual([]);
 }, 60000);

@@ -148,8 +148,8 @@ test('the old electric repair screen intersects the cotton gate and all three re
     points.push(mouth(q));
     if (q.rear) points.push(mouth(q, true));
   }
-  expect(points).toHaveLength(596);
-  expect(all).toHaveLength(480);
+  expect(points).toHaveLength(607);
+  expect(all).toHaveLength(487);
   points.push(...all.map(roomVolume));
   const bays = nearby(points);
   const original = inspect(bays, points, false, true);
