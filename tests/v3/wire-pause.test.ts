@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { paused } from '../../pages/one/pause';
 import { USUAL } from '../../src/core/keys';
 import { callsWith, connectWire, wireKey, wireRows } from '../../src/zone/wire/pause';
 
@@ -28,4 +29,18 @@ it('the advertised shortcut always yields to bindings, held keys, browser chords
   }
   expect(callsWith(event({ target: { closest: () => true } as unknown as Element }), keys)).toBe(false);
   expect(wireKey({ ...keys, fly: 'KeyU', parry: 'KeyH' })).toBeUndefined();
+});
+
+it('the city row stays out of practice and stand-alone missions', () => {
+  const end = connectWire({ available: () => true, keys: () => USUAL, open: () => ({ id: 'wire', title: 'Street Wire', rows: () => [] }) });
+  const offered = (city: boolean, practice = false) => paused({
+    here: '', shelf: null, ease: () => 'normal', setEase() {}, resume() {},
+    ...(city && { unstuck() {} }), ...(practice && { endPractice() {} }),
+  }).rows().some(r => 'go' in r && r.go === 'Street Wire');
+  try {
+    expect(offered(true)).toBe(true);
+    expect(offered(false)).toBe(false);
+    expect(offered(true, true)).toBe(false);
+  } finally { end(); }
+  expect(offered(true)).toBe(false);
 });

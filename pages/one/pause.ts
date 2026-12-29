@@ -6,6 +6,7 @@ import { Menu } from '../../src/menu/menu';
 import type { EaseId } from '../../src/combat/ease';
 import { easePage, NAMES } from '../../src/menu/pages/ease';
 import { settingsPage } from '../../src/menu/pages/settings';
+import { wireRows } from '../../src/zone/wire/pause';
 import { PARTS } from '../../src/zone/all-parts';
 import { CARDS } from '../../src/zone/city/district';
 import spotPart from '../../src/zone/parts/spot';
@@ -145,6 +146,7 @@ export const paused = (o: Does): Page => ({
     ...(o.endPractice ? [{ act: 'Back to smith', note: 'End train practice', do: () => { o.resume(); o.endPractice!(); } }] : []),
     ...(!o.endPractice && o.unstuck ? [{ act: 'Unstuck', note: 'Stand at the nearest safe place', do: () => { o.resume(); o.unstuck!(); } }] : []),
     ...(!o.endPractice && o.gear ? [{ go: 'Gear', note: 'What you wear and carry', open: o.gear }] : []),
+    ...(!o.endPractice && o.unstuck ? wireRows() : []),
     ...(!o.endPractice && o.leaves ? [{ act: 'Leave the mission', note: 'Go on with it later at its mark', do: o.leaves }] : []),
     ...(!o.endPractice ? [{ go: 'Difficulty', note: NAMES[o.ease()], open: () => easePage(o.ease, o.setEase) }] : []),
     { go: 'Settings', open: () => settingsPage(o.arc) },
