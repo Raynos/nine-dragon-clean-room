@@ -9,6 +9,10 @@ import { AUDIENCE } from '../../src/zone/neighbourhood/red-door/audience';
 import { receiving } from '../../src/zone/neighbourhood/red-door/screen';
 import { theatre } from '../../src/zone/neighbourhood/red-door/stage';
 import { answer, beats, windows } from '../../src/zone/neighbourhood/red-door/windows';
+import { backs, decks } from '../../src/zone/neighbourhood/red-door/backs';
+import { passages, pulse, slits } from '../../src/zone/neighbourhood/red-door/wire';
+import { stops, name } from '../../src/zone/neighbourhood/red-door/stops';
+import { SIGN } from '../../src/districts/red-door/afar';
 import { SaveShelf } from './saves/shelf';
 
 afterEach(() => settle(() => false));
@@ -120,4 +124,42 @@ test('only an open kitchen shutter answers and nothing queues on a return',async
     const active=[0,1,2].filter(k=>answer(i/10,16,k,true).open>0);
     expect(active.length).toBeLessThan(2);
   }
+});
+
+test('both cuts centre on the real high sign, five decks have distinct fronts and the breaking one leaves',async()=>{
+  const [x,z]=SIGN.at,ground=stops.slit;
+  expect(name.x).toBeCloseTo(x,5);
+  expect(name.z).toBeCloseTo(z,5);
+  expect(name.y).toBeGreaterThan(SIGN.from);
+  expect(name.y).toBeLessThan(SIGN.to);
+  const eye=ground.y+1.56;
+  for(const q of slits){
+    const t=(q.x-ground.x)/(x-ground.x);
+    expect(q.y).toBeCloseTo(eye+(name.y-eye)*t,5);
+    expect(q.z).toBeCloseTo(ground.z+(z-ground.z)*t,5);
+  }
+  expect(pulse(.63)).toBeCloseTo(1);
+  expect(pulse(.63+12)).toBeCloseTo(1);
+  expect(pulse(3.4)).toBe(0);
+  settle(id=>id===hours.rent);
+  const a=visitStreet();
+  backs(a.street); passages(a.street);
+  await a.street.ready();
+  expect(decks).toHaveLength(5);
+  const counts=new Set<number>();
+  for(let i=0;i<5;i++){
+    const g=a.prop('soffit '+i);
+    expect(g.visible).toBe(true);
+    expect(g.position.y).toBeCloseTo(190.57,4);
+    counts.add((g.children[0] as Mesh).geometry.index!.count);
+  }
+  expect(counts.size).toBe(5);
+  expect(a.prop('old paper').visible).toBe(true);
+  settle(id=>id===hours.rent||id===hours.stair);
+  a.tick();
+  for(let i=0;i<5;i++)expect(a.prop('soffit '+i).visible).toBe(i!==1);
+  expect(a.prop('old paper').visible).toBe(false);
+  expect(a.prop('slit 0').visible).toBe(true);
+  a.street.end();
+  expect(a.scene.children).toHaveLength(0);
 });

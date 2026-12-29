@@ -13,14 +13,15 @@ export const stops = {
   case: yard(132.52, 13.97), lowPin: low(80.54, 19.25),
   dye: low(96.5, 13.99), sea: low(80.54, 19.25), trees: low(95.8, 22.77),
   slit: yard(134.18, 14.9), scar: yard(134.18, 14.9),
-  ledge: p(134.75, 158, 22.85), trunk: low(94.23, 25.53),
+  ledge: p(134.5, 158, 21.25), trunk: low(94.23, 25.53),
   board: p(121.5, 124, 37), hall: p(177.397, 192.7, 48.991),
 };
 export type StopId = keyof typeof stops;
 
-// The aperture crosses the existing eastern rail towards the theatre's
-// name. Keep the same bearing when only the outline survives.
-export const name = terrace(16.35, 1.42, 8.19);
+// The vertical name in the gorge, on the north end of the theatre
+// (afar.ts). The sign itself is part of the streamed district.
+const end = terrace(-1.16, 0);
+export const name = p(end.x - 1.75, 224.1, end.z);
 export const bearing = Math.atan2(name.x - stops.slit.x, name.z - stops.slit.z);
 export const incline = Math.atan2(name.y - stops.slit.y - 1.56,
   Math.hypot(name.x - stops.slit.x, name.z - stops.slit.z));
