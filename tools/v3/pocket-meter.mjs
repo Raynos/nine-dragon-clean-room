@@ -83,6 +83,7 @@ export function measureMinute(inventory) {
 export function inventoryBytes(renderer) {
   const sizes = renderer.info.memoryMap;
   const attributes = new Map(), textures = new Map(), seen = new Set();
+  const usedBy = new Map(), sources = [];
   const totals = { attributes: 0, textures: 0 };
   const take = (name, a) => {
     if (!a) return;
@@ -94,10 +95,20 @@ export function inventoryBytes(renderer) {
     totals.attributes += n;
     attributes.set(name, (attributes.get(name) ?? 0) + n);
   };
-  for (const { object } of renderer._objects._renderObjects) {
+  for (const { object, _bindings } of renderer._objects._renderObjects) {
     const g = object?.geometry;
     if (!g) continue;
     const owner = object.name || object.parent?.name || object.parent?.parent?.name || object.type;
+    // Access existing groups only. Asking the renderer for a new binding
+    // while measuring it would create an allocation in the sample.
+    for (const group of _bindings ?? []) for (const b of group.bindings) {
+      if (!b.isSampledTexture) continue;
+      const t = b.texture;
+      if (!(sizes.get(t) >= 262144)) continue;
+      const list = usedBy.get(t) ?? new Set();
+      if (list.size < 6) list.add(owner);
+      usedBy.set(t, list);
+    }
     for (const [key, a] of Object.entries(g.attributes)) take(owner + ' / ' + key, a);
     take(owner + ' / index', g.index);
     take(owner + ' / instanceMatrix', object.instanceMatrix);
@@ -114,9 +125,11 @@ export function inventoryBytes(renderer) {
     const name = [t.name, kind, [width, height, depth].filter(Boolean).join('×')].filter(Boolean).join(' ');
     totals.textures += n;
     textures.set(name, (textures.get(name) ?? 0) + n);
+    if (usedBy.has(t)) sources.push({ name, bytes: n, owners: [...usedBy.get(t)] });
   }
   const top = values => Object.fromEntries([...values].sort((a, b) => b[1] - a[1]).slice(0, 100));
-  return { totals, attributes: top(attributes), textures: top(textures) };
+  sources.sort((a, b) => b.bytes - a.bytes);
+  return { totals, attributes: top(attributes), textures: top(textures), sources: sources.slice(0, 50) };
 }
 
 // Compare backing arrays once, after input and timing stop. A byte-for-byte

@@ -26,25 +26,30 @@ test('only assets transferred on the first page and reused on the second count a
 
 test('the device inventory keeps shared draws, omitted references and texture layers apart', () => {
   const index = {}, skin = {}, gone = {}, spare = {}, texture = {
-    isTexture: true, isDataArrayTexture: true, image: { width: 4, height: 8, depth: 5 },
+    isTexture: true, isDataArrayTexture: true, image: { width: 128, height: 256, depth: 5 },
   };
   const objects = [
     { name: 'shirt', geometry: { attributes: { skinIndex: skin, retired: gone }, index } },
     { name: 'shirt shadow', geometry: { attributes: { skinIndex: skin }, index } },
   ];
   const bytes = new WeakMap<object, unknown>([
-    [index, { size: 6 }], [skin, { size: 48 }], [spare, { size: 90 }], [texture, 2560],
+    [index, { size: 6 }], [skin, { size: 48 }], [spare, { size: 90 }], [texture, 655360],
   ]);
   const textures = [texture, texture, gone].map(x => new WeakRef(x));
   const r = {
     info: { memoryMap: bytes },
-    _objects: { _renderObjects: objects.map(object => ({ object })) },
+    _objects: { _renderObjects: objects.map(object => ({
+      object, _bindings: [{ bindings: [{ isSampledTexture: true, texture }] }],
+    })) },
     _attributes: { _tracked: [skin, index, spare].map(x => new WeakRef(x)) },
     _textures: { _tracked: textures },
   };
   const report = inventoryBytes(r);
   expect(report.attributes).toEqual({ 'shirt / skinIndex': 48, 'shirt / index': 6, unassigned: 90 });
-  expect(report.textures).toEqual({ 'array 4×8×5': 2560 });
-  expect(report.totals).toEqual({ textures: 2560, attributes: 144 });
+  expect(report.textures).toEqual({ 'array 128×256×5': 655360 });
+  expect(report.sources).toEqual([
+    { name: 'array 128×256×5', bytes: 655360, owners: ['shirt', 'shirt shadow'] },
+  ]);
+  expect(report.totals).toEqual({ textures: 655360, attributes: 144 });
   expect(JSON.stringify(report)).not.toContain('retired');
 });

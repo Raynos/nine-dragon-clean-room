@@ -4,6 +4,9 @@
 // Also m19, portrait and landscape. The touch layouts are Chrome emulations.
 // COACH_SAVE may name a normal active checkpoint from first-six. COACH_SESSION
 // selects the isolated browser profile. Both default to this probe's usual run.
+// COACH_WARM=1 adds a second trip, on the page's own new save. Serve without
+// --no-cache for that pair. The second report goes in a separate warm folder.
+// POCKET_METER=1 attributes the renderer's buffer and texture allocations.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { release, type } from 'node:os';
@@ -11,6 +14,7 @@ import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 import { record } from './journey-save.mjs';
 import { checkRide, checkSteel } from './coach-check.ts';
 import { followCoach, watchCoaches } from './coach-observe.mjs';
+import { inventoryBytes, warmedAssets } from './pocket-meter.mjs';
 
 const [address, dir, mission, layout] = process.argv.slice(2);
 const sizes = { desktop: [1440, 900], portrait: [402, 874], landscape: [874, 402] };
@@ -34,17 +38,22 @@ if (file) {
 const session = process.env.COACH_SESSION || 'nine-dragon-v3-coach';
 if (JSON.parse(await ab(session, 'session', 'info', '--json')).data?.active) throw new Error(`Close the occupied ${session} session first`);
 mkdirSync(dir);
-const begin = Date.now();
-const report = {
-  mission, beat, layout, width, height, deviceScaleFactor, os: [type(), release()],
-  start: new Date(begin).toISOString(), source: saved.source, story: parts.story.on,
-  errors: [], warnings: [], shots: [], actions: [],
-  network: { responses: 0, cached: [], reused: [], city: [], documents: [] },
-};
-const { network, errors, warnings } = report;
+const pair = process.env.COACH_WARM === '1';
+const transferred = new Map();
+function trip(warm) {
+  const begin = Date.now(), output = warm ? join(dir, 'warm') : dir;
+  if (warm) mkdirSync(output);
+  const report = {
+    mission, beat, layout, width, height, deviceScaleFactor, os: [type(), release()],
+    start: new Date(begin).toISOString(), source: warm ? 'Previous page exit' : saved.source, story: parts.story.on,
+    errors: [], warnings: [], shots: [], actions: [],
+    network: { responses: 0, cached: [], reused: [], city: [], documents: [], chunks: [] },
+  };
+  const ms = () => Date.now() - begin;
+  const save = (file, data) => writeFileSync(join(output, file), data);
+  return { warm, report, ms, save };
+}
 const sleep = ms => new Promise(done => setTimeout(done, ms));
-const ms = () => Date.now() - begin;
-const save = (file, data) => writeFileSync(join(dir, file), data);
 async function until(question, why, seconds = 15) {
   for (const end = Date.now() + seconds * 1000; Date.now() < end;) {
     const result = await question();
@@ -54,15 +63,16 @@ async function until(question, why, seconds = 15) {
   throw new Error(why);
 }
 
-let page, timer;
-async function play() {
-  page = await connect(await browserUrlAsync(session));
+async function play({ warm, report, ms, save }, page) {
+  const { network, errors, warnings } = report;
   const { send, eval: read } = page;
   report.browser = (await send('Browser.getVersion')).product;
   // Chrome can reuse an image loaded earlier on this very page. Require
   // evidence of the first network transfer before accepting such a repeat.
   const requests = new Map(), loaded = new Map(), memory = new Set();
   page.on(({ method, params: p }) => {
+    if (method === 'Network.requestWillBeSent' && /\/assets\/(start|city|edges-files)-[\w-]+\.js$/.test(p.request.url))
+      network.chunks.push({ url: p.request.url, ms: ms() });
     if (method === 'Network.requestServedFromCache') memory.add(p.requestId);
     if (method === 'Network.loadingFinished' && requests.has(p.requestId) && p.encodedDataLength > 0)
       loaded.set(requests.get(p.requestId), p.encodedDataLength);
@@ -91,20 +101,27 @@ async function play() {
   });
   await send('Log.enable');
   await send('Network.enable');
-  await send('Network.setCacheDisabled', { cacheDisabled: true });
+  await send('Network.setCacheDisabled', { cacheDisabled: !pair });
   await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor, mobile: touch });
   if (touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await page.initScript(`(${watchCoaches})()`);
   // Only the game's pagehide save, in an empty profile, before opening Play.
-  await page.initScript(`if (location.href === ${JSON.stringify(address)} && !localStorage.length) {
+  if (!warm) await page.initScript(`if (location.href === ${JSON.stringify(address)} && !localStorage.length) {
     for (const [k,v] of Object.entries(${JSON.stringify(saved.kept)})) localStorage.setItem(k, v);
     window.coachContinued = true;
   }`);
   await page.open(address);
-  if (!await read('!!window.coachContinued')) throw new Error('Profile was not empty');
+  if (warm) {
+    const continuing = record(await read('({ ...localStorage })'), Number(mission.slice(1)), beat);
+    if (!continuing || await read('!!window.coachContinued')) throw Error('Reload lost the active checkpoint');
+  } else if (!await read('!!window.coachContinued')) throw new Error('Profile was not empty');
   const shot = async name => {
     save(name + '.jpg', await page.shot(width, height, 1, 90));
     report.shots.push({ name, ms: ms(), frame: await read('window.coachRide?.frames.length') });
+    if (process.env.POCKET_METER) {
+      const costs = report.costs ??= {};
+      costs[name] = await read('(' + inventoryBytes + ')(one.screen.renderer)');
+    }
   };
   const centre = (selector, word = '') => read(`(() => {
     const b = Array.from(document.querySelectorAll(${JSON.stringify(selector)})).find(e => e.getClientRects().length && !e.disabled && e.innerText.includes(${JSON.stringify(word)}));
@@ -132,6 +149,8 @@ async function play() {
   };
   const playButton = () => until(() => centre('button', 'Play'), 'No Play button', 30);
   const start = await playButton();
+  const selected = ms();
+  network.play = selected;
   await tap(start);
   if (touch && /anyway/i.test(start.label)) {
     await until(() => read('!document.getElementById("phone")'), 'Phone warning stayed open', 10);
@@ -140,7 +159,13 @@ async function play() {
   await until(() => read(`!!window.one?.game?.hero?.grounded && !one.veiled && !one.playing?.black &&
     one.playing?.hands === 'all' && one.visit.file.mine.live.get('beat')?.at.${mission} === '${beat}' &&
     !!one.game.scene.getObjectByName('the 6:10 on its way') && one.game.hero.pos.y > 281`), 'Did not reach the moving roof', 80);
+  report.toControlMs = ms() - selected;
   await read(`(${followCoach})('${mission}')`);
+  // Keep the contact trace from the first frame. The loading cover may
+  // still be fading out for 900 ms. Wait it out before the first photo.
+  await until(() => read(`!document.getElementById('first') && !document.body.classList.contains('loading')`),
+    'The street did not uncover', 10);
+  report.toViewMs = ms() - selected;
   report.env = await read(`({
     webgpu: !!one.screen.renderer.backend.isWebGPUBackend, phone: one.game.told?.phone,
     viewport: [innerWidth, innerHeight, devicePixelRatio], coarse: matchMedia('(pointer: coarse)').matches,
@@ -202,37 +227,62 @@ async function play() {
   errors.push(...checked.errors);
   if (!report.actions.some(a => touch ? a.label.startsWith('Cut') : a.label === 'LMB')) errors.push('No strike input');
   network.unmatched = [...memory];
+  for (const item of network.chunks) item.bytes = loaded.get(item.url) ?? 0;
   network.bytes = Object.fromEntries([...network.documents, ...network.city].map(url => [url, loaded.get(url) ?? 0]));
-  if (network.cached.length || memory.size || !network.city.length || !network.city.every(url => loaded.has(url)) ||
-      network.documents.length !== 1 || network.documents[0] !== address || !loaded.has(address)) errors.push('Not a cold city load');
+  if (!network.city.length || !network.city.every(url => loaded.has(url)) ||
+      network.documents.length !== 1 || network.documents[0] !== address || !loaded.has(address))
+    errors.push('No network transfer for page and city');
+  if (warm) {
+    network.warmed = warmedAssets(transferred, network.cached);
+    if (!network.warmed.length) errors.push('No previously transferred asset used from cache');
+  } else {
+    for (const [url, bytes] of loaded) transferred.set(url, bytes);
+    if (network.cached.length || memory.size) errors.push('Not a cold city load');
+  }
+}
+
+async function ride(warm) {
+  const active = trip(warm);
+  const { report, ms, save } = active, { errors, warnings } = report;
+  let page, timer;
+  try {
+    page = await connect(await browserUrlAsync(session));
+    await Promise.race([play(active, page), new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Timed out waiting for play')), 160000);
+    })]);
+  } catch (e) {
+    errors.push(String(e));
+    if (page && ms() < 160000) try { save('failure.jpg', await page.shot(width, height, 1, 87)); } catch { /* crashed */ }
+  } finally {
+    clearTimeout(timer);
+    if (page) {
+      try {
+        report.gpu = await page.eval('coachGPU', 3000);
+        errors.push(...checkSteel(report.gpu));
+        report.shaders = await page.eval(`(() => {
+          const s = window.one?.screen?.shaders;
+          return s && { failed: s.failed, missing: s.missing, steel: s.names.filter(n => n.includes('the coaches')) };
+        })()`, 3000);
+        if (report.shaders?.failed?.length || report.shaders?.missing) errors.push('Renderer reported a rejected shader');
+        if (warnings.some(w => /validation error|invalid shader|GPUPipelineError/i.test(w))) errors.push('Graphics validation warning');
+        report.end = await page.eval('document.body.innerText', 3000);
+      } catch (e) { errors.push(String(e)); }
+      if (pair && !warm && !errors.length) {
+        try { await page.open('about:blank'); } catch (e) { errors.push(String(e)); }
+      }
+      page.close();
+    }
+    report.ms = ms();
+    save('report.json', JSON.stringify(report, null, 2) + '\n');
+    console.log({ mission, layout, ms: report.ms, measure: report.measure, errors });
+    if (errors.length) process.exitCode = 1;
+  }
+  return !errors.length;
 }
 
 try {
-  await Promise.race([play(), new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error('Timed out waiting for play')), 160000);
-  })]);
-} catch (e) {
-  errors.push(String(e));
-  if (page && ms() < 160000) try { save('failure.jpg', await page.shot(width, height, 1, 87)); } catch { /* crashed */ }
+  const clean = await ride(false);
+  if (pair && clean) await ride(true);
 } finally {
-  clearTimeout(timer);
-  if (page) {
-    try {
-      report.gpu = await page.eval('coachGPU', 3000);
-      errors.push(...checkSteel(report.gpu));
-      report.shaders = await page.eval(`(() => {
-        const s = window.one?.screen?.shaders;
-        return s && { failed: s.failed, missing: s.missing, steel: s.names.filter(n => n.includes('the coaches')) };
-      })()`, 3000);
-      if (report.shaders?.failed?.length || report.shaders?.missing) errors.push('Renderer reported a rejected shader');
-      if (warnings.some(w => /validation error|invalid shader|GPUPipelineError/i.test(w))) errors.push('Graphics validation warning');
-      report.end = await page.eval('document.body.innerText', 3000);
-    } catch (e) { errors.push(String(e)); }
-    page.close();
-  }
   await closeSession(session);
-  report.ms = ms();
-  save('report.json', JSON.stringify(report, null, 2) + '\n');
-  console.log({ mission, layout, ms: report.ms, measure: report.measure, errors });
-  if (errors.length) process.exitCode = 1;
 }
