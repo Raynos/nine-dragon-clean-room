@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
+import { circuit } from '../../src/zone/neighbourhood/new-tower/post';
 import now from '../../pages/city/now.json';
 import places from '../../pages/city/places.json';
 import type { Vec } from '../../src/core/hook';
@@ -84,6 +85,14 @@ describe.skipIf(!existsSync(city))('the public bridge and ring in the packed cit
     return { go, hero, stop: () => place.phys.removeBody(hero.cap.body) };
   }
 
+  test.each([[true, false], [true, true], [false, true]])('Saan’s delivery and return with shelf %s and letter %s', (shelf, letter) => {
+    const path = circuit(shelf, letter).path.map(p => p.at);
+    const w = walker(path[0]);
+    try {
+      for (const p of [...path.slice(1), ...path.slice(0, -1).reverse()]) w.go(p);
+      expect(w.hero.jumps).toBe(0);
+    } finally { w.stop(); }
+  });
   test('the porter’s turn, the whole arc, both fittings and all three public addresses', () => {
     const w = walker(stops.table);
     try {
