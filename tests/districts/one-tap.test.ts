@@ -93,6 +93,35 @@ it('closing on the padlock keeps the filled cans, the unanswered lock and its el
   back.zone.end();
 }, 90000);
 
+it('one can brings the existing toll yard back on return without a second wave or a revived guard', async () => {
+  const shelf = new SaveShelf(), id = 'the-well.toll';
+  const yard = async () => {
+    const s = await place({ shelf, crossing:true }), { dens } = s.r.fight;
+    dens.add({ id, name:'Toll men', passive:true, once:true, level:4,
+      box:{ min:{x:TAP.x-18,y:TAP.y-1,z:TAP.z-25}, max:{x:TAP.x+5,y:TAP.y+4,z:TAP.z+8} },
+      foes:[{ kind:'cleaver_boy', at:at(-80,37.4,.05), facing:0 }] });
+    return s;
+  };
+  const first = await yard();
+  expect(first.go(6,()=>first.big.on)).toBe(true);
+  first.hero.teleport(at(-65.4,35.6,.05),0); first.go(.3);
+  expect(first.r.fight.dens.of(id)[0]?.awake).toBe(false);
+  first.use()!.press();
+  expect(first.go(3,()=>first.tap.filled>=1)).toBe(true);
+  expect(first.tap.save()).toMatchObject({ progress:1,load:'yard',threats:[] });
+  first.zone.end();
+  const back = await yard(); back.hero.teleport(at(-65.4,35.6,.05),0);
+  expect(back.go(1,()=>back.r.fight.dens.of(id)[0]?.awake===true)).toBe(true);
+  expect(back.foes()).toHaveLength(0);
+  back.r.fight.dens.of(id)[0]!.overboard();
+  expect(back.go(3,()=>back.tap.save().load==='can')).toBe(true);
+  back.zone.end();
+  const done = await yard(); done.hero.teleport(at(-65.4,35.6,.05),0); done.go(.6);
+  expect(done.r.fight.dens.of(id)[0]?.awake).toBe(false);
+  expect(done.foes()).toHaveLength(0);
+  done.zone.end();
+},90000);
+
 it('the original offer deadline survives a quick round trip between the two streets', async () => {
   const shelf = new SaveShelf(), s = await place({ shelf, crossing: true });
   expect(s.go(6, () => s.big.on)).toBe(true);

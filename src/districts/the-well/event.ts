@@ -57,6 +57,8 @@ const YAW = (a: Vec, b: Vec): number => Math.atan2(b.x - a.x, b.z - a.z);
 
 type Phase = 'rest' | 'sign' | 'runs' | 'film' | 'after' | 'home';
 export class OneTap implements Staged {
+  /** The existing toll yard owns its bodies. A return can reawaken that yard only once. */
+  private yard = false;
   phase: Phase = 'rest'; filled = 0; private t = 0; private near = 0; private gone = 0; private far = 0; private beat = 1; private readonly q: Queues; private readonly things: Record<string, THREE.Group> = {}; private readonly dens: string[] = []; /** what the fight has of them: nobody in it wakes by himself once it is `passive` */ private readonly gangs = new Map<string, Den>(); private wave = 0; private sent = 0; private locks: { den: string; k: number; tick: number } | null = null; private peace = false; private over = false; private ended: How | null = null;
   private readonly rowAt = [0, 0]; private sound: Tins | null = null; private readonly cleanup: (() => void)[] = []; private stage: 'none' | 'won' | 'lost' | 'left' | null = null; private readonly sits: Waiter[]; private readonly carries: Waiter[]; private step = 0; private film = false; private mending: 'no' | 'broken' = 'no'; /** the two who come when it is broken */ private last = ''; private clears = 0; private guests = false;
   /** how many of the queues are there already: one comes after the other, out of his sight */ private come = 0; private readonly warm: Warm; private readonly ahead: Ahead;
@@ -93,7 +95,7 @@ export class OneTap implements Staged {
     const blocked = locks && !o.fight.dens.cleared(locks.den) && !o.fight.dens.of(locks.den).some(f => f.awake || !f.alive || f.yielded);
     return {
       step: over ? 'peace' : warning ? 'warning' : 'fill',
-      where: this.crossing ? 'crossing' : 'tap', progress: Math.floor(this.filled), load: 'can',
+      where: this.crossing ? 'crossing' : 'tap', progress: Math.floor(this.filled), load: this.yard ? 'yard' : 'can',
       who: blocked ? 'lock' : '', windup: blocked ? Math.max(0, TAP_RULES.lock - (locks.k || this.resumedLock)) : 0,
       threats: remaining(o, this.gangs, blocked ? locks.den : undefined),
       due: warning ? until(o, TAP_RULES.sign - this.t) : null,
@@ -113,6 +115,11 @@ export class OneTap implements Staged {
     this.opens(true);
     this.filled = clamp(Math.floor(saved.progress ?? 0), 0, TAP_RULES.peace);
     this.wave = WAVES.filter(w => w.at <= this.filled).length;
+    const { dens } = this.o.fight;
+    if (saved.load === 'yard' && this.wave && dens.box(YARD) && !dens.cleared(YARD)) {
+      this.yard = true;
+      dens.engage(YARD);
+    }
     this.rows(0); this.tells();
     const men = returning(saved);
     if (men.length) this.sends(men, false);
@@ -128,7 +135,7 @@ export class OneTap implements Staged {
 
   can(): boolean { const { o } = this, d = Math.hypot(this.hero.x - TAP.x, this.hero.y - TAP.y, this.hero.z - TAP.z); return this.warm.done && !o.fight.fighting && this.phase === 'rest' && !this.guests && d > 12 && d < 110 && (d > TAP_RULES.appears || !o.fight.seesAt({ ...TAP, y: TAP.y + 1.2 })); }
   begins(): void {
-    this.crossing = false; this.resumedLock = 0;
+    this.crossing = this.yard = false; this.resumedLock = 0;
     const { o } = this; this.warm.stop(); this.phase = 'sign'; this.t = this.near = this.gone = this.far = this.filled = this.wave = 0; this.peace = false; this.ended = null; this.locks = null; this.dress('none'); this.q.begins(); this.guests = true; this.come = 0; this.rowAt.fill(0); this.rows(0); for (const n of ['rowA', 'rowB', 'fills', 'chalk']) this.show(n, true); this.tells(); this.asks(true);
     // (who rounds this corner and who looks over the rail beside them stand at the end of the queue meanwhile)
     for (const [i, id] of ['up-down', 'looks-2'].entries()) street.posts.set(`the-well/${id}`, { ...this.spot(-55.4 + i * 1.2, 36), look: { ...TAP, y: TAP.y + 1 }, pose: 'fold' }); this.waits();
@@ -153,6 +160,7 @@ export class OneTap implements Staged {
       this.near = m < TAP_RULES.nears.m ? this.near + dt : 0; this.gone = this.ears > TAP_RULES.gone.m ? this.gone + dt : 0; this.moves(dt); if (this.near > TAP_RULES.nears.s && o.calm) this.opens(); if (this.t > TAP_RULES.sign || this.gone > TAP_RULES.gone.s) return this.closes('left'); return null;
     }
     this.far = m > TAP_RULES.far.m ? this.far + dt : 0; if (o.fight.fighter.down || this.far > TAP_RULES.far.s) return this.closes('lost'); const was = Math.floor(this.filled); if (this.locking(dt)) return this.closes('lost');
+    if (this.yard && o.fight.dens.cleared(YARD)) this.yard = false;
     if (!this.locks?.k && !this.resumedLock) {
       const hands = atEnd(this.o.visit, 'one-tap') ? 1.25 : 1;
       this.filled = Math.min(TAP_RULES.peace, this.filled + dt * hands / TAP_RULES.water);
@@ -168,7 +176,10 @@ export class OneTap implements Staged {
       foes: men.map((own, i) => { const d = (i - (men.length - 1) / 2) * 1.3, p = { x: from.x + side.x * d, y: from.y, z: from.z + side.z * d }; return { kind: 'cleaver_boy' as const, own: OWN[own]!, at: lock ? LOCKS : p, facing: lock ? TAPS.deg * RAD : to, ...(lock && { from: p }) }; }) }; this.gangs.set(id, den); o.fight.dens.add(den); return id;
   }
   private comes(w: (typeof WAVES)[number]): void {
-    const { dens } = this.o.fight; if (w.yard && dens.of(YARD).some((f) => f.alive && !f.yielded)) dens.engage(YARD); else if (w.men.length) this.sends(w.men, false); if (w.lock && !this.locks) this.locks = { den: this.sends(['docker'], true), k: 0, tick: 0 };
+    const { dens } = this.o.fight;
+    if (w.yard && dens.of(YARD).some(f => f.alive && !f.yielded)) { this.yard = true; dens.engage(YARD); }
+    else if (w.men.length) this.sends(w.men, false);
+    if (w.lock && !this.locks) this.locks = { den: this.sends(['docker'], true), k: 0, tick: 0 };
   }
   /** the man with the padlock; true: it is shut */
   private locking(dt: number): boolean {
