@@ -1,12 +1,36 @@
 import { expect, test } from 'vitest';
 import { Rides } from '../../src/core/rides';
 import { grip, landings, Sling } from '../../src/districts/meal-rail/car';
+import { web, WEB } from '../../src/districts/meal-rail/net';
 import { shapes } from '../../src/districts/meal-rail/shapes';
 import { STAIR } from '../../src/districts/meal-rail/site';
 import { M } from '../../src/metrics';
 import type { Zone } from '../../src/zone/open';
 import { row } from '../../src/zone/open/sling';
-import { Bot, rig } from '../bot';
+import { Bot, box, rig } from '../bot';
+
+test('a fall into the web has a continuous walking return, both flights without a jump or a hook', async () => {
+  // The load-bearing girder belongs to the packed city, outside the district dressing.
+  const truss = box(73.6, 208.7, -.7, 21.4, 2.3, 4);
+  const place = await rig([truss, ...shapes({ phone: false }).ground.solids, web()]);
+  const bot = new Bot(place, { x: 78, y: WEB + 8, z: 10.1 });
+  bot.run(2);
+  expect(bot.hero.grounded).toBe(true);
+  expect(bot.hero.pos.y).toBeCloseTo(WEB, 1);
+  for (const [x, z] of [[78, 6.85], [60.2, 6.85], [60.2, 4.67], [70.58, 4.67], [70.58, 1.7]]) {
+    const p = bot.hero.pos;
+    const walk = bot.run(9, () => {
+      const d = Math.hypot(x - p.x, z - p.z);
+      if (d < .13) return true;
+      bot.stick((x - p.x) / d * .72, (z - p.z) / d * .72);
+      return false;
+    });
+    expect(walk, JSON.stringify({ x, z, p })).toBe(true);
+    bot.stick(0, 0); bot.run(.24);
+  }
+  expect(bot.hero.pos.y).toBeCloseTo(211, 1);
+  bot.remove(); place.phys.world.free();
+});
 
 async function service(start: 0 | 1) {
   const place = await rig(shapes({ phone: false }).ground.solids);

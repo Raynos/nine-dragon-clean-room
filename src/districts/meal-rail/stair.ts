@@ -29,7 +29,7 @@ export function gangway(f: Frame): void {
   const { s } = f, { near, far, x, count, run } = STAIR;
   const rise = (HIGH - LOW) / count, step = run / count, land = x + run, end = 91.5;
   f.block([69.3, HIGH - .26, 3.26], [x, HIGH, far], IRON, true, true, PLANK);
-  f.rail([69.34, HIGH, 3.27], [69.34, HIGH, far]);
+  f.rail([69.34, HIGH, 3.27], [69.34, HIGH, near]);
   f.block([land, LOW - .24, near], [end, LOW, far], IRON, true, true, PLANK);
   f.rail([land, LOW, near], [end, LOW, near]);
   stations(f, end);
