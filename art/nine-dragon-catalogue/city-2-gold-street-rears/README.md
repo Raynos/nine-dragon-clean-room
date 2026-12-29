@@ -1,4 +1,6 @@
 # Gold Street rears / existing city façades
+
+> **Use the [worker-aware patch](../city-2-gold-street-worker/) for any actual game comparison.** This original patch was validated only in the isolated geometry harness; the real worker does not inherit the page query. The material and geometry study below is unchanged.
 Pinned city source: **049726043ac62e634b1e81867733ae8253763554**. This is an opt-in A/B for **two existing facades**, not new towers, scenery or a global distance change.
 
 Across the gap from Hanging Village, directly behind the existing roofs, the Gold Street back walls already have staggered bays and projected rooms. The trial draws three shallow, stepped masonry drip courses on the upper floors, with old jade or ochre glazed edges. They give the façades readable horizontal division at distance, rather than putting small props around every window. Sub-house widths, parapets, roof height and pane positions stay the same.

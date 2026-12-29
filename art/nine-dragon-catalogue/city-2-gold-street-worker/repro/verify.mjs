@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+const get = (id) => JSON.parse(readFileSync(id+'.json','utf8'));
+const stock=get('stock'), after=get('patched'), name='village-across';
+assert.deepEqual(stock.data,after.off);
+assert.deepEqual(after.messages.map(x=>x.goldRearCourses),[undefined,true,undefined,undefined]);
+assert.deepEqual(after.receipts.map(x=>x.across),[60209,60479,60209,null]);
+assert.ok(after.receipts.every(x=>x.error===null));
+assert.equal(after.fallback.off.look[name].triangles,60209);
+assert.equal(after.fallback.on.look[name].triangles,60479);
+const proof={source:'049726043ac62e634b1e81867733ae8253763554',stockMatchesPatchedOff:true,deltaOnly:'village-across',stockWorkerTriangles:stock.data.look[name].triangles,patchedWorkerRequests:after.messages,patchedWorkerReceipts:after.receipts,panesUnchanged:after.off.look[name].panes===after.on.look[name].panes,pageFallbackTriangles:[after.fallback.off.look[name].triangles,after.fallback.on.look[name].triangles],scope:'Node worker_threads transporting real source requests and arrays; not a browser render'};
+assert.ok(proof.panesUnchanged);
+writeFileSync('verification.json',JSON.stringify(proof,null,2)+'\n');
+console.log('Stock and unflagged worker output match; real worker reply confirms +270 triangles.');

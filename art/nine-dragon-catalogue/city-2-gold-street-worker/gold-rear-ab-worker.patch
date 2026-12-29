@@ -1,0 +1,133 @@
+diff --git a/src/districts/hanging-village/across.ts b/src/districts/hanging-village/across.ts
+index 73fd380..07d6110 100644
+--- a/src/districts/hanging-village/across.ts
++++ b/src/districts/hanging-village/across.ts
+@@ -48,10 +48,13 @@ function flank(s: Shape, { x0, x1, z, top, looks, from = YARD }: Flank, i: numbe
+   });
+ }
+ const TIN = (k: number): Paint => ({ scan: 'roof-tin', tint: ([[.92, .5, .38], [.7, .82, .82], [1.05, .98, .9]] as const)[k % 3]!, wet: .6, grime: .7 });
+-export function across(b: Block): void {
++export function across(b: Block, rear = false): void {
+   for (const [x, y, z] of WASH) for (const e of [-1, 1]) b.walls.tube([[x + .1, y - .25, z + e * 2.75], [x - OUT - .15, y + .02, z + e * 2.75]], .025, DARK, 5);
+   b.distant = true;
+-  WALLS.forEach((w, i) => facade(b, { ...w, seed: SEEDS[i]!, reach: .9 })); FLANKS.forEach((f, i) => flank(b.walls, f, i));
++  WALLS.forEach((w, i) => {
++    const seed = SEEDS[i]!, goldRear = rear && seed === 1780 ? 'jade' : rear && seed === 1626 ? 'ochre' : undefined;
++    facade(b, { ...w, seed, reach: .9, ...(goldRear && { goldRear }) });
++  }); FLANKS.forEach((f, i) => flank(b.walls, f, i));
+   for (const [i, [x, z0, z1, top]] of GAPS.entries()) b.walls.at([x, YARD, (z0 + z1) / 2], -90, () => { const w = (z1 - z0) / 2, s = b.walls; s.box([-w, 0, -.12], [w, top - YARD, 0], { scan: 'metal-sheet', tint: i % 2 ? [.5, .42, .36] : [.42, .5, .48], wet: .6, grime: .9 }, { skip: 'yxX' }); for (let y = 2.9; y < top - YARD; y += 2.95) s.box([-w, y, 0], [w, y + .14, .08], { scan: 'wood-dark', tint: [1, .82, .68], wet: .3, grime: .5 }, { skip: 'z' }); s.tube([[w - .25, .1, .14], [w - .25, top - YARD, .14]], .05, RUSTY, 6); });
+   // (a long front is two houses to the kit, and the second ends up to 1.4 m lower: plaster behind each, and behind its panes, or the city's plain wall looks over it and past its ends)
+   for (const [i, { left: [x0, z0], right: [x1, z1], from, top }] of WALLS.entries()) { const wide = Math.hypot(x1 - x0, z1 - z0); b.walls.at([x0, from, z0], Math.atan2(z0 - z1, x1 - x0) * 180 / Math.PI, () => b.walls.box([0, 0, -.215], [wide, top - from + .04, -.2], PLASTER[(i + 1) % 3]!, { skip: 'zy' })); }
+diff --git a/src/districts/hanging-village/shapes.ts b/src/districts/hanging-village/shapes.ts
+index 56b4eb8..e79f23e 100644
+--- a/src/districts/hanging-village/shapes.ts
++++ b/src/districts/hanging-village/shapes.ts
+@@ -19,10 +19,10 @@ import { FLIGHTS, HOUSES, LANDINGS, LOW, ROPES, TURNS, ropeAt } from './where';
+ /** the ropes hang a step before the rail, and nobody jumps through them */
+ export const solids = (): Solid[] => ROPES.flatMap((_, i) => [0, 1, 2, 3].map((k): Solid => { const y = LOW + 3 + k * 6, [x, , z] = ropeAt(i, y); return { x, y, z, hx: .26, hy: 3, hz: .26, tone: 'wall' }; }));
+ /** meshes of their own, so that what lies behind him or over his head is not drawn. `far`: the houses across the gap, made for no nearer than 9 m */
+-export const shapes: Shapes = () => {
++export const shapes: Shapes = ({ goldRearCourses }) => {
+   const ropes = new Shape(), low = new Shape(), high = new Shape(), second = new Shape(), way = new Shape(), over = new Shape(), b = new Block({ plain: true, ground: YARD });
+   // (the yards are seen from a step away: whole crates, not the thin ones of the far side, but leaves and cloth in the same meshes)
+-  const near = Object.assign(new Block({ ground: YARD }), { leaves: b.leaves, washing: b.washing, awnings: b.awnings, goods: b.goods }), yard = near.walls; across(b); yards(near, yard);
++  const near = Object.assign(new Block({ ground: YARD }), { leaves: b.leaves, washing: b.washing, awnings: b.awnings, goods: b.goods }), yard = near.walls; across(b, goldRearCourses); yards(near, yard);
+   for (const h of HOUSES) house(h.row ? high : low, h, h.row === 0);
+   for (const h of SECOND) house(second, h, h.row < 3); secondRow(second); stair(second, STAIR); deck(over); upper(over);
+   path(way); kitchen(high); mender(high); handline(low); planks(way); stair(way); ropeWork(low); hangingWalk(low); ties(high); ROPES.forEach((_, i) => greatRope(ropes, i, 354));
+diff --git a/src/look/street/dress.ts b/src/look/street/dress.ts
+index b558b38..71334f2 100644
+--- a/src/look/street/dress.ts
++++ b/src/look/street/dress.ts
+@@ -203,7 +203,20 @@ function groundFloor(s: Shape, h: House, u: Upper, all: readonly House[]): void
+   if (through) { for (const b of h.bays) if (b.kind === 'free') s.box([b.x0, y, -.3], [b.x1, h.ground, 0], u.lower, { skip: 'Y' }); const x = W / 2, z = (Z - D) / 2; s.tube([[x, y, z], [x, y - .3, z]], .014, IRON, 5); s.tube([[x, y - .42, z], [x, y - .3, z]], .2, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 10, true); s.tube([[x, y - .47, z], [x, y - .42, z]], .1, { scan: 'plain', tint: [1, .8, .5], glow: .9 }, 8, true); s.lamp({ at: [x, y - .6, z], colour: WARM, power: 26, reach: 10, kind: 'lamp' }); }
+   for (const [x, z] of postsOf(h, all)) { const p = POST / 2; s.box([x - p, h.low, z - p], [x + p, y, z + p], stone, { bevel: .03, skip: 'yY' }); s.box([x - p - .05, h.low, z - p - .05], [x + p + .05, base + .22, z + p + .05], SLAB, { bevel: .02, skip: 'y' }); s.box([x - p - .06, y - .18, z - p - .06], [x + p + .06, y, z + p + .06], stone, { skip: 'Y' }); }
+ }
+-function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h]): Roof {
++/** Raised drip courses on the Gold Street rear only. Kept above the panes and room additions; no layout features. */
++function goldRearCourses(s: Shape, h: House, u: Upper, style: 'jade' | 'ochre'): void {
++  const clay: Paint = { scan: 'tile-worn', tint: style === 'jade' ? [.42,.78,.65] : [.88,.68,.49], wet: .48, grime: .64 };
++  const undercut: Paint = { scan: 'concrete-dark', tint: [.42,.43,.39], wet: .5, grime: .68 };
++  const cap: Paint = { scan: 'concrete-stained', tint: style === 'jade' ? [.84,.89,.80] : [1.04,.87,.65], wet: .5, grime: .71 };
++  // Avoid projecting into windows, front-room roofs, rails, or openings. Two subtleties become one readable datum from the opposite walk.
++  for (const f of u.storeys.slice(-3)) {
++    const y = f.y + f.tall, x1 = h.wide - .045;
++    s.box([.045,y-.203,-.005],[x1,y-.126,.087],undercut,{skip:'z'});
++    s.box([.045,y-.126,-.005],[x1,y-.045,.121],clay,{skip:'z'});
++    s.box([.033,y-.045,-.005],[h.wide-.033,y+.012,.154],cap,{skip:'z'});
++  }
++}
++function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h], gold?: 'jade' | 'ochre'): Roof {
+   const roof: Roof = { front: h.front.id, at: [h.at[0], h.top, h.at[2]], turn: h.turn, wide: h.wide, deep: h.deep, y: h.top, edge: .45, shed: null }, r = dice(h.seed + 21), W = h.wide, roofed = (x0: number, x1: number, y: number, z: number): void => s.box([x0 - .1, y, 0], [x1 + .1, y + .06, z + .22], TIN, { skip: 'z' });
+   s.at(h.at, h.turn, () => {
+     // the body: sides, back and roof. What stands higher than its neighbour shows them
+@@ -225,6 +238,7 @@ function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h]): R
+       wallWith(s, [0, f.y, W, f.y + f.tall], f.holes.map((q): Hole => [q.x, q.y, q.x + q.w, q.y + q.h]), u.paint, .16); for (const q of f.holes) { windowIn(s, q); s.box([q.x - .08, q.y - .09, 0], [q.x + q.w + .08, q.y, .11], SLAB, { skip: 'z' }); }
+       for (const q of f.rooms) { s.box([q.x0, q.y0, 0], [q.x1, q.y1, q.out], q.paint, { skip: 'z' }); roofed(q.x0, q.x1, q.y1, q.out); for (const o of q.holes) windowIn(s, o); }
+     }
++    if (gold) goldRearCourses(s, h, u, gold);
+     // pipes and wires from the roof to the shops, and the edge of the roof
+     for (let i = 0, n = 1 + Math.floor(r() * 2.5); i < n; i++) { const x = r() < .5 ? .14 + i * .15 : W - .14 - i * .15; s.tube([[x, h.ground + .1, .08], [x, h.top - r() * 1.5, .08]], .035 + r() * .035, IRON, 5); }
+     for (let i = 0; i < 3; i++) { const sag = .06 + r() * .16; s.tube(Array.from({ length: 5 }, (_, j): V3 => [W * j / 4, h.ground - .22 - i * .06 - Math.sin(j / 4 * Math.PI) * sag, .05 + i * .015]), .012, { scan: 'plain', tint: [.025, .025, .028] }, 3); }
+@@ -238,11 +252,11 @@ function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h]): R
+ /** The upper floors of a street's house on any wall, for a tower that rises over a street: windows with rooms, curtains and people, balconies, cages, washing,
+  *  coolers, rooms hung out, pipes and the roof's edge. `left` and `right` as somebody sees them who stands before the wall; `from` and `top` are heights.
+  *  `reach`: how far it may stand out over the way, 1.25 m at most. Long walls are cut into houses 5 to 8.5 m wide. Says what stands in the way of light. */
+-export function facade(b: Block, o: { left: readonly [number, number]; right: readonly [number, number]; from: number; top: number; seed: number; reach?: number; /** somebody walks on its roof: neither tank, aerial nor shed up there */ bare?: boolean; /** from there to there (heights) nothing is hung on it: a gallery runs along it */ clear?: readonly [number, number] }): Turned[] {
++export function facade(b: Block, o: { left: readonly [number, number]; right: readonly [number, number]; from: number; top: number; seed: number; reach?: number; /** somebody walks on its roof: neither tank, aerial nor shed up there */ bare?: boolean; /** from there to there (heights) nothing is hung on it: a gallery runs along it */ clear?: readonly [number, number]; goldRear?: 'jade' | 'ochre' }): Turned[] {
+   const front: Front = { id: `facade ${o.seed}`, left: o.left, right: o.right, foot: [o.from, o.from], top: o.top, deep: 2.6, doors: [], ...(o.bare && { walked: true as const }) }, long = longOf(front), n = Math.max(1, Math.round(long / 6.8)), t = turnOf(front) * Math.PI / 180, out: Turned[] = [];
+   for (let i = 0; i < n; i++) {
+     const seed = o.seed * 97 + i * 101, d = dice(seed), x = long * i / n, top = i ? o.top - d() * Math.min(1.4, (o.top - o.from) * .15) : o.top, floors = Math.max(1, Math.round((top - o.from) / (2.75 + d() * .4))), h: House = { front, at: [o.left[0] + Math.cos(t) * x, 0, o.left[1] - Math.sin(t) * x], turn: turnOf(front), wide: long / n, low: o.from, ground: o.from, top, deep: 2.6, storey: (top - o.from) / floors, floors, bays: [], room: 9, over: 2 * ((o.reach ?? 1.25) + 1), seed }, hung: Hung[] = [], u = upper(h, hung); if (o.bare && ['cistern', 'aerial'].includes(hung.at(-1)?.part ?? '')) hung.pop();
+-    drawHouse(b.walls, h, u); for (const q of hung) if (!o.clear || q.at[1] < o.clear[0] || q.at[1] > o.clear[1]) b.hang(q.part as PartName, q.at, q.turn, q.ask); out.push(solidsOf(h, u)[1]!);
++    drawHouse(b.walls, h, u, undefined, o.goldRear); for (const q of hung) if (!o.clear || q.at[1] < o.clear[0] || q.at[1] > o.clear[1]) b.hang(q.part as PartName, q.at, q.turn, q.ask); out.push(solidsOf(h, u)[1]!);
+   }
+   return out;
+ }
+diff --git a/src/zone/city/shapes-worker.ts b/src/zone/city/shapes-worker.ts
+index 77ab09f..0dbf95b 100644
+--- a/src/zone/city/shapes-worker.ts
++++ b/src/zone/city/shapes-worker.ts
+@@ -13,6 +13,6 @@ const roofs = async ({ n, roofs: rows, what }: RoofWish): Promise<void> => {
+ };
+ self.onmessage = async ({ data }: MessageEvent<Wish | RoofWish>) => {
+   if ('roofs' in data) return roofs(data);
+-  const { id, phone, breaks, n } = data;
+-  try { const [shapes, rooms] = await Promise.all([all[`../../districts/${id}/shapes.ts`]!(), roomsOf(now.city)]); /* (nothing may wait from here on: another district would set the cards for itself meanwhile) */ asThere(data); const made = pack(beforeDoors(shapes({ phone, breaks }), rooms, id)); post({ n, made }, buffers(made)); } catch (e) { post({ n, wrong: String(e) }); }
++  const { id, phone, breaks, goldRearCourses, n } = data;
++  try { const [shapes, rooms] = await Promise.all([all[`../../districts/${id}/shapes.ts`]!(), roomsOf(now.city)]); /* (nothing may wait from here on: another district would set the cards for itself meanwhile) */ asThere(data); const made = pack(beforeDoors(shapes({ phone, breaks, goldRearCourses }), rooms, id)); post({ n, made }, buffers(made)); } catch (e) { post({ n, wrong: String(e) }); }
+ };
+diff --git a/src/zone/city/shapes.ts b/src/zone/city/shapes.ts
+index 46e4e36..0eb10b3 100644
+--- a/src/zone/city/shapes.ts
++++ b/src/zone/city/shapes.ts
+@@ -32,7 +32,7 @@ export interface Drawn extends Pick<Looks, 'solids' | 'lamps'> { look: Omit<NonN
+   /** What can move or change while he is there, each by its name: it is not cut into tiles, and stays the look's own */ loose?: { name: string; shape: Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> & { build(): THREE.BufferGeometry } }[];
+   /** goods and cloth of which parts come and go (Kept.of) */ kept?: Record<string, Parted>; /** how all that stands */ standing?: [name: string, look: string][]; /** open rooms (cuts.ts) whose district tells the lens itself what hangs before their doors: nobody reads it out of the drawing (before-doors.ts) */ veiled?: readonly string[]; /** the heights its open rooms stand on, in its own metres: their goods are cut by these (`near`) */ floors?: readonly number[] }
+ /** `breaks`: a mission is fought there that he has before him (`fought` on its card), so what it changes has to come loose */
+-export interface For { readonly phone: boolean; readonly breaks?: boolean }
++export interface For { readonly phone: boolean; readonly breaks?: boolean; /** Opt-in comparison on two Hanging Village rear facades. */ readonly goldRearCourses?: boolean }
+ export type Shapes = (o: For) => Drawn;
+ 
+ /** m, the tiles in which a shape is drawn: its walls, and all the rest. `whole`: sails, a few great sheets over one place. They are never cut, however many triangles they have */
+@@ -108,7 +108,7 @@ function sendsOnce(wish: (n: number) => Wish | RoofWish, phone: boolean): Promis
+   /* (whoever is at work already is taken only when there may be no more) */ const h = hands.length < most(phone) ? begins() : hands.reduce((a, b) => (b.waits.size < a.waits.size ? b : a));
+   return new Promise((yes, no) => { const n = ++last; h.waits.set(n, { yes, no }); h.worker.postMessage(wish(n)); });
+ }
+-const asks = async (id: string, { phone, breaks }: For): Promise<Packed> => (await sends((n) => ({ id, phone, ...(breaks && { breaks }), n, done: settledBy(), fence: FENCE }), phone)).made!;
++const asks = async (id: string, { phone, breaks, goldRearCourses }: For): Promise<Packed> => (await sends((n) => ({ id, phone, ...(breaks && { breaks }), ...(goldRearCourses && { goldRearCourses }), n, done: settledBy(), fence: FENCE }), phone)).made!;
+ /** see RoofWish. Without a worker there is none of it, and the plain boxes stay */
+ export const roofsDrawn = async (roofs: readonly RoofRow[], what: RoofWish['what'], phone: boolean): Promise<THREE.BufferGeometry> => drawn((await sends((n) => ({ n, roofs, what }), phone)).roofs!);
+ /** the districts whose shapes are here */
+@@ -117,7 +117,10 @@ export const drawnNow = (): string[] => [...new Set([...made.keys()].map((k) =>
+ export const forgetsShapes = (id: string): void => { for (const k of made.keys()) if (k.startsWith(`${id} `)) made.delete(k); };
+ /** The shapes of a district: made once, and kept until `forgetsShapes`. Ask a little early (dress.ts), and they are there when he comes */
+ export function shapesOf(id: string, { phone, breaks = foughtIn(id) }: For): Promise<Drawn> {
+-  const key = [id, phone, ...(breaks ? ['breaks'] : []), ...settledBy()].join(' '); let p = made.get(key); if (p) return p; forgetsShapes(id); /* (as they were before a mission changed the cards) */
+-  p = asks(id, { phone, breaks }).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); if (didNotCome(e)) dispatchEvent(new Event('filegone')); /* (the page can't see what a worker missed: pages/one/newer.ts) */ const [draws, rooms] = await Promise.all([here[path(id)]!(), roomsOf(now.city)]); return beforeDoors(draws({ phone, breaks }), rooms, id); });
++  // Only this page has the query. The worker's script URL is not the page URL.
++  const goldRearCourses = id === 'hanging-village' && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('gold-rear-control') === 'courses';
++  const forShapes: For = { phone, breaks, ...(goldRearCourses && { goldRearCourses }) };
++  const key = [id, phone, ...(breaks ? ['breaks'] : []), ...(goldRearCourses ? ['gold-rear-courses'] : []), ...settledBy()].join(' '); let p = made.get(key); if (p) return p; forgetsShapes(id); /* (as they were before a mission changed the cards) */
++  p = asks(id, forShapes).then(unpack, async (e: unknown) => { if (typeof Worker !== 'undefined') console.warn(`the shapes of ${id} are made on the page:`, e); if (didNotCome(e)) dispatchEvent(new Event('filegone')); /* (the page can't see what a worker missed: pages/one/newer.ts) */ const [draws, rooms] = await Promise.all([here[path(id)]!(), roomsOf(now.city)]); return beforeDoors(draws(forShapes), rooms, id); });
+   made.set(key, p); p.catch(() => { made.delete(key); }); return p;
+ }

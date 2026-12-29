@@ -1,0 +1,65 @@
+{
+  "source": "049726043ac62e634b1e81867733ae8253763554",
+  "stockMatchesPatchedOff": true,
+  "deltaOnly": "village-across",
+  "stockWorkerTriangles": 60209,
+  "patchedWorkerRequests": [
+    {
+      "id": "hanging-village",
+      "phone": false,
+      "n": 1,
+      "done": [],
+      "fence": true
+    },
+    {
+      "id": "hanging-village",
+      "phone": false,
+      "goldRearCourses": true,
+      "n": 2,
+      "done": [],
+      "fence": true
+    },
+    {
+      "id": "hanging-village",
+      "phone": false,
+      "n": 3,
+      "done": [],
+      "fence": true
+    },
+    {
+      "id": "mill-roofs",
+      "phone": false,
+      "n": 4,
+      "done": [],
+      "fence": true
+    }
+  ],
+  "patchedWorkerReceipts": [
+    {
+      "number": 1,
+      "error": null,
+      "across": 60209
+    },
+    {
+      "number": 2,
+      "error": null,
+      "across": 60479
+    },
+    {
+      "number": 3,
+      "error": null,
+      "across": 60209
+    },
+    {
+      "number": 4,
+      "error": null,
+      "across": null
+    }
+  ],
+  "panesUnchanged": true,
+  "pageFallbackTriangles": [
+    60209,
+    60479
+  ],
+  "scope": "Node worker_threads transporting real source requests and arrays; not a browser render"
+}
