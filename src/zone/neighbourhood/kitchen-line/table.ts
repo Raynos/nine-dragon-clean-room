@@ -20,6 +20,10 @@ export function relay(street: Scenery) {
 }
 
 export const porterTime=(h:number)=>h>=21 || h<4;
+// Between stools, never across the sitter opposite the clamped leaf.
+const [tx,tz] = TABLES[2], face = -58;
+const along = (by:number) => ({x:tx+by*Math.cos(face*Math.PI/180),y:FOOT+.02,z:tz-by*Math.sin(face*Math.PI/180)});
+export const nightSeat = along(1.11);
 export function lastTable(street: Scenery) {
   const [x,z]=TABLES[2], at={x,y:FOOT,z}, choice=()=>street.life.read(EMPTY)?.choice;
   street.add(site,at,s=>{
@@ -31,16 +35,22 @@ export function lastTable(street: Scenery) {
       s.tube([[.115,.28,edge],[.386,.738,edge]],.023,STEEL,6);
       s.tube([[.358,.704,edge],[.428,.705,edge],[.432,.623,edge],[.382,.621,edge]],.011,DARK,5);
     }
-  },{range:22}).name='kitchen/hinge';
-  street.add(site,{x:x+.382,y:FOOT+.783,z},s=>{
+  },{face,range:22}).name='kitchen/hinge';
+  street.add(site,{...along(.382),y:FOOT+.783},s=>{
     for(const side of [-1,1]) worn(s,[.005,-.034,side<0?-.28:.005],[.379,.02,side<0?-.005:.28],WOOD,BARE,.01);
     for(const d of [-.17,.17]) s.box([.016,-.044,d-.017],[.279,-.029,d+.017],STEEL);
-  },{range:21,change(g){g.rotation.z=choice()==='table'?0:-Math.PI/2;}}).name='kitchen/folding leaf';
+  },{face,range:21,change(g){g.rotation.z=choice()==='table'?0:-Math.PI/2;}}).name='kitchen/folding leaf';
   street.add(site,at,s=>{
     s.at([.559,.866,.054],0,()=>hot(s));
     for(const d of [-.029,.006])s.tube([[.45,.814,d-.117],[.692,.815,d-.137]],.009,BARE,5);
     can(s,[.626,.805,.189],.041,.085,jade,10,white);
-  },{range:16,change:()=>choice()==='table'}).name='kitchen/night supper';
+  },{face,range:16,change:()=>choice()==='table'}).name='kitchen/night supper';
+  street.add(site,nightSeat,s=>{
+    for(const i of [-1,1]) for(const k of [-1,1]) {
+      s.tube([[i*.163,-.02,k*.142],[i*.124,.331,k*.11]],.026,WOOD,6);
+    }
+    worn(s,[-.187,.318,-.168],[.187,.373,.168],red,BARE,.012);
+  },{face,range:17,change:(_g,_t,h)=>choice()==='table' && porterTime(h)}).name='kitchen/extra stool';
   street.add(site,at,s=>{
     returned(s,[.216,.8,.052],4);
     s.tube([[.106,.801,.052],[.169,1.039,.052],[.274,1.039,.052],[.321,.801,.052]],.008,red,5);

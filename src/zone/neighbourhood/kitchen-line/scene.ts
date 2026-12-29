@@ -2,6 +2,7 @@ import type { Scenery } from '../scenery';
 import { kitchens } from './pier';
 import { stops } from './places';
 import { rig } from './rig';
+import { afterSix } from './shift';
 import { slipWay } from './slip';
 import { lastTable, relay } from './table';
 
@@ -11,5 +12,6 @@ export function show(street: Scenery) {
   kitchens(street);
   slipWay(street);
   lastTable(street);
+  afterSix(street);
   rig(street);
 }

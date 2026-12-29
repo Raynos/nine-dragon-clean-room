@@ -41,19 +41,33 @@ const DAYS: readonly Stands[] = [
   ...day('Bowl washer', 'granny', [[6, 14, { id: 'washes', ...before(2, 1.95, 0.35), does: 'wash', role: 'vendor' }], [14, 17, { id: 'washer-sits', ...stool(3, 0), does: 'cup', role: 'sitter', seat: 0.3 }], [17, 22, { id: 'washes-late', ...before(2, 1.95, 0.35), does: 'wash', role: 'vendor' }], [22, 1, { id: 'washer-folds', ...freeAt(3), does: 'fold', role: 'sitter', seat: 0.3 }]]),
   ...day('Bone buyer', 'tiles', [[4, 10, { id: 'bones-early', ...before(0, 0.9, 1.05), does: 'haggles', role: 'customer' }], [10, 16, { id: 'bones-noon', ...freeAt(4), does: 'old', role: 'sitter', seat: 0.3 }], [16, 21, { id: 'bones-pier', ...before(6, 0.95, 1.05), does: 'haggles', role: 'customer' }], [21, 4, { id: 'bones-train', at: { x: -193.5, y: FOOT + 0.02, z: -0.4 }, facing: 1.5, does: 'bag', role: 'watcher' }]]),
 ];
+// Keep the cook and the two carriers and their original routes. These are
+// the same three people when the tins, towels or clean lids change hands.
+const pot = cooks[4]!;
+const kitchen = day('Po-ying', 'bun', [
+  [4, 8, { ...pot, id: 'latches-tins', does: 'fold' }],
+  [8, 18, pot],
+  [18, 21, { ...pot, id: 'teaches-pass', does: 'calls' }],
+  [21, 4, { ...pot, id: 'scrubs-wok', does: 'wash' }],
+]);
+cooks[4] = kitchen[1]!;
+const keeper = day('Shun','tiles',[
+  [16,19,{id:'counts-greens',at:{x:-170.6,y:FOOT+.02,z:-25.9},facing:1.97,role:'customer',does:'bag',wears:PORTER}],
+  [19,22,{id:'posts-water',at:{x:-171.04,y:FOOT+.02,z:-28.27},facing:1.01,role:'watcher',does:'pastes',wears:PORTER}],
+]);
 export const people: People = {
   stands: [
     ...DAYS, ...cooks.slice(0, 5), ...guests.slice(0, 6), ...round.slice(0, 3), ...cooks.slice(5), roofs[0]!, ...guests.slice(6), ...round.slice(3), ...roofs.slice(1),
     { id: 'hair-waits', at: { x: -153.9, y: FOOT + 0.02, z: -41.9 }, facing: 34.3 * RAD, does: 'phone', role: 'watcher' }, { id: 'mender', at: { x: -150.9, y: FOOT + 0.02, z: -43.6 }, facing: 10 * RAD, does: 'calls', role: 'vendor', wears: COOK },
     { id: 'waits-train', at: { x: -193.4, y: FOOT + 0.02, z: -3 }, facing: 1.2, does: 'phone', role: 'watcher' }, { id: 'waits-bag', at: { x: -192.9, y: FOOT + 0.02, z: 1.7 }, facing: 1.9, does: 'bag', role: 'watcher' },
     /* on the edge of the railway bridge, over the roofs: he takes the bowls off the lift (zone.ts, hoists) */ { id: 'takes-bowls', at: { x: -165.2, y: 278.03, z: -4.25 }, facing: Math.PI, does: 'over', role: 'watcher', dry: true, wears: COOK },
-    ...north, ...queue,
+    ...north, ...queue, kitchen[0]!, ...kitchen.slice(2), ...keeper,
   ],
   // (they turn round before the bend to the long tables, where a camp stands, and pass the Conductor's place at the northern end with 3 m between)
   rounds: [
     // bowls and sacks go from the yard through the gate to the square, and empty ones back
-    { id: 'carries-bowls', along: way(3, LAST, 0.7), carries: 'crate', pace: 1.2, stops: [{ at: 0, secs: 7 }, { at: LAST - 3, secs: 5 }], wears: PORTER },
-    { id: 'carries-water', along: way(LAST, 4, 0.6), carries: 'pole', pace: 1.05, stops: [{ at: 0, secs: 6 }, { at: LAST - 4, secs: 8 }], wears: PORTER },
+    { id: 'carries-bowls', name: 'Yan', voice: 'porter', hours: [5,18], along: way(3, LAST, 0.7), carries: 'crate', pace: 1.2, stops: [{ at: 0, secs: 7, does: 'fold' }, { at: LAST - 3, secs: 5 }], wears: PORTER },
+    { id: 'carries-water', name: 'Shun', voice: 'tiles', hours: [8,16], along: way(LAST, 4, 0.6), carries: 'pole', pace: 1.05, stops: [{ at: 0, secs: 6 }, { at: LAST - 4, secs: 8 }], wears: PORTER },
     { id: 'goes-to-eat', along: way(0, LAST, -0.8), pace: 0.95, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 9, does: 'over' }, { at: LAST, secs: 6 }] },
   ],
 };
