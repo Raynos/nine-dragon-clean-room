@@ -151,3 +151,19 @@ The same base as the two coaches above ran against a fourth build adding the pac
 | All three changes | 1,648 | 556.36 / 601.09 | 311 / 511 | 1.91 / 4.24 |
 
 At the hatch, 9.9 and 10.0 seconds into play, the two samples used 627.1 and 597.6 MB. Textures accounted for 206.5 and 189.7 MB. The later build still devoted 139.99 MB to the first batches of scanned surfaces alone. Combat divergence grew after the gap. The baton arrived at 51.4 and 56.6 seconds. One pair supports a local storage improvement and still leaves the 300 MB renderer target open.
+
+## The missing block at Yard Stair
+
+Both local desktop photographs were taken looking across the Foundry from (−124.60, 64.05, 197.00), yaw 2.61961, 1440 × 900. No movement had been requested. The two copies below have the same reduction and framing. Follow the right edge of the yard down from the objective.
+
+| Missing wall at 8.533 s | Same view with the handover at 9.107 s |
+| --- | --- |
+| ![The next block is missing and a dark strip of roof hangs over open paving. Windows from the opposite street are visible through the gap.](pocket/yard-before.jpg) | ![The lit windows and air conditioners of the near house fill the gap from roof to pavement. The tower across the yard is still visible at the left.](pocket/yard-after.jpg) |
+
+The clock here is navigation time at the sample, including startup. Both are staged cold arrivals from `m7.lift` on local WebGPU. The [approach route](../../../../../tools/v3/foundry-cooling.mjs) used a private browser session and an extra observer of camera draws, pending materials and the original wall tile. The old build was held at `db8c7d8bb`. The paired build adds only the runtime part of `52261ade`. Both predate the separate work on the seam below the windows.
+
+On the older desktop run, Yard Stair had already hidden the ordinary wall. Three house meshes were waiting at 7.963 s. Both samples at 7.963 and 8.533 s lacked the new walls. They were present at 10.392 s, **1.858 seconds after the first photograph** without walking. At the same place the revised run had both main house draws at 8.310 s, before the photograph. The second arrival sample was 0.347 s later in this pair. Streaming still continued. The light of these [houses](../../../../../src/look/towers/behind.ts) is baked into their paint, so waiting only for lit materials overlooked them.
+
+The [handover](../../../../../src/look/towers/facades.ts) now asks for a colour draw on the actual camera. If a pipeline takes too long, the control wait has a three-second limit. A late room can open while its solid walls keep their cheaper drawing. [Regression cases](../../../../../tests/v3/pocket-facades.test.ts) include rejected and late draws, returning to the same district and preserving the doorway.
+
+Every walk kept 17 views. The improved desktop run saw the windows again from (−131.51, 64.03, 209.15) at 14.571 s. The same house draws persisted during the return at 31.683 s and the finish at 42.919 s, 0.13 m from the start. Two portrait runs at 402 × 874 used 46 touches each and no keys or mouse. The cheaper house was still visible in **both** portrait opening shots. Each switched to the detailed walls by the close turn, at 15.605 s before and 17.005 s after. The new run retained them at 36.053 s and 47.181 s. All four runs had zero reported errors or warnings. This demonstrates a local repair of the desktop gap and continued phone coverage.
