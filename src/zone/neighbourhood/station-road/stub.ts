@@ -25,7 +25,7 @@ export const stub: Work = {
       hint: 'South of the departures board, slide the old notice under the red strip. The notch by the clock cuts through the six-minute line.',
       tool: { kind: 'dial', stops: ['the hour', 'six past', 'twelve past'], aim: 1, do: 'Press flat' },
       acts: [{ label: 'Press flat', next: 'hands', load: 'clock-cut',
-        reply: 'Light comes through the first cut at 8.06. A pinwheel is printed beside the other. Walk south past the freight yard to the two neighbours on the pinwheel street.' }] },
+        reply: 'The first cut reads 8.06. Follow the red paper wheels south. Keep beside the sea rail to slip past the patrol. Two neighbours are talking beyond the yard.' }] },
     hands: { at: 'hands', word: 'Read the reply',
       hint: 'A woman points to the stub, shows two open hands, then taps two fingers on her wrist. A train drowns out her answer. Ten and two. Which cut fits?',
       acts: [

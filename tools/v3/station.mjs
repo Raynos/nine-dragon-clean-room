@@ -77,7 +77,11 @@ export async function travel(route,controls) {
     await check('paste');await look(-2.71);
     await go(187.158,24.72,-1.18);await record('tear');
     await use('Match the torn edge');await dial('paper','Press flat');await check('hands');
-    await look(-2.875);await go(200.5,73.5);await record('coach');
+    // The sergeant walks the cliff side. The ordinary navigation shortcut through
+    // the carriageway at (194.3, 50.9) provoked all three guards in portrait.
+    await look(2.904);
+    await walk([[184.746,35.351,-2.81],[187.805,43.703],[190.566,52.148],[192.492,58.67]]);
+    await record('guard');await go(200.5,73.5);await record('coach');
     await go(208.963,92.057,-1.35);await record('talk');
     await use('Read the reply');await row('Two past eight');await check('hands');await record('again');
     await use('Read the reply');await row('Twelve past eight');await check('crossing');

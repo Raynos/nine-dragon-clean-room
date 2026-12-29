@@ -1,7 +1,7 @@
 import type { Vec } from '../../../core/hook';
 import type { RGB } from '../../../town/clothes';
 import type { Live } from '../../../crowd/view';
-import { trainAt } from '../../../districts/kitchen-line/empty-stop-rail';
+import { bell } from './pinwheel';
 import { brings } from '../../people';
 import { visitRoute, type Stop } from '../residents';
 import type { Scenery } from '../scenery';
@@ -60,10 +60,9 @@ export function people(street: Scenery) {
   group(east,needle(178,250,3),needle(184,251,15),(add,t,h,meeting)=>{
     const task=street.life.read(STUB);
     const check=kai(t,h)!;
-    const wind=trainAt(game.hero)?.wash(182)??0;
-    if(check.idle && Math.abs(wind)>.12){
+    if(check.idle && bell(t,h)>.12){
       check.pose='calls';
-      check.facing=wind>0 ? -2.43 : 2.61;
+      check.facing=-2.43;
     }
     if(h>=5 && h<23 || task?.step==='clock' || !task) add(check);
     if(!meeting && (h>=6 && h<20.1 || task?.step==='clock')) add(paste(t,h));
