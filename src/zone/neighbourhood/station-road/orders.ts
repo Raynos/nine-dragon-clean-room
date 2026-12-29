@@ -1,9 +1,10 @@
 import type { Lane } from '../lanes';
+import { board, punch, PUNCH, slip } from './jobs';
 import { stops } from './stops';
 import { answer, stub, STUB } from './stub';
 
 export default {
-  name: 'Station Road', stops, work: [stub], scene: () => import('./scene'),
+  name: 'Station Road', stops, work: [stub,board,slip,punch], scene: () => import('./scene'),
   clues: [
     { at: 'hatch', word: 'Check the supper tin', read: (life, hour) => {
       const end = life.read(STUB);
@@ -13,6 +14,8 @@ export default {
         ? 'Lap divides the cake. The third slice has already gone. Somebody has brought two mandarins instead.'
         : 'A clean tin drying on its side. At six past eight this evening the waiting hatch becomes a supper table.';
     } },
+    { at: 'hook', word: 'Follow the punch marks', read: life => life.read(PUNCH)?.result ? undefined
+      : 'Three punches rise up the wall like a ladder. Look up over the end of the name sign. A hook gleams on the lip of the station roof.' },
     { at: 'seats', word: 'Check the waiting list', read: life => {
       const { tower } = answer(life);
       if(tower==='table')return '“Keep the original here. Yuen’s new table takes the copy.” Kai rings two empty squares on the chart.';
