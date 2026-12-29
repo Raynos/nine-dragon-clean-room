@@ -15,6 +15,7 @@ import { lightAt, stairLamps } from '../zone/city/stair-lamps';
 import { undress } from '../zone/city/undress';
 import type { Land } from '../zone/city/land';
 import { Air, even, lengthOf, type P3, type Stone, sharpest } from './air';
+import { tieAcross, wallFixings } from './clotheslines';
 import type { Rows } from './rows';
 import { clears, mixes } from './screen-places';
 
@@ -81,14 +82,47 @@ export function steered(air: Air, says: (s: string) => void): { grand: number[][
   /* (over the square there is no wall near enough, and no draw to spare for it) */ const sides = [...barges, ...grand].map((b) => (b[1]! > 2400 ? b.flatMap((_, i) => (i % 3 ? [0] : [])) : beside(b))); says(`${sides.flat().filter((d) => d > 0).length} of ${sides.flat().length} places beside a wall`);
   return { grand, barges, sides };
 }
+const luck = (i: number, k: number): number => hash2(i, k), D = (a: P3, b: P3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const spread = <T>(all: readonly T[], at: (t: T) => P3, apart: number, most: number): T[] => { const cells = new Map<string, P3[]>(), out: T[] = [], k = (v: number): number => Math.floor(v / apart); for (const t of all) { const p = at(t), [x, y, z] = [k(p[0]), k(p[1]), k(p[2])]; let ok = true; for (let i = -1; ok && i <= 1; i++) for (let j = -1; ok && j <= 1; j++) for (let l = -1; ok && l <= 1; l++) if (cells.get(`${x + i},${y + j},${z + l}`)?.some((q) => D(p, q) < apart)) ok = false; if (!ok) continue; const id = `${x},${y},${z}`; (cells.get(id) ?? cells.set(id, []).get(id)!).push(p); out.push(t); if (out.length >= most) break; } return out; };
+/** first in the places where most is seen, closer together there, and then everywhere */
+const pick = <T>(all: readonly T[], at: (t: T) => P3, apart: number, most: number, /** of the whole, to the drop and to the square */ part = .14, /** so many in the ring street, and no more: that one is quiet */ ring = 0): T[] => { const free = all.filter((t) => !FREE.some((b) => inBox(at(t), b))), [drop, square, street] = FIRST, own = [...spread(free.filter((t) => street(at(t))), at, apart, ring), ...[drop, square].flatMap((f) => spread(free.filter((t) => f(at(t)) && !street(at(t))), at, apart * .62, Math.round(most * part)))]; return [...own, ...spread(free.filter((t) => { const p = at(t); return !street(p) && own.every((o) => D(at(o), p) >= apart * .62); }), at, apart, most - own.length)]; };
+const shuffled = <T>(all: readonly T[], seed: number): T[] => all.map((t, i) => [luck(i, seed), t] as const).sort((a, b) => a[0] - b[0]).map(([, t]) => t);
+
+interface Face { at: P3; /** which way it looks, radians: (sin, cos) */ yaw: number; own: boolean; high: number; top: number }
+type DistrictWalls = Pick<Felt, 'city' | 'own' | 'covered'>;
+function facades({ city, own, covered }: DistrictWalls): { walls: Face[]; upright: Wall[] } {
+  const faces: Face[] = [], upright: Wall[] = [];
+  for (const b of [...city, ...own]) {
+    if (b.hy < 1.2 || (b.rot && Math.hypot(b.rot.x, b.rot.z) > .02) || (!b.own && covered.some((c) => inBox([b.x, b.y, b.z], c)))) continue;
+    upright.push(b);
+    const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, c = Math.cos(a), s = Math.sin(a);
+    for (let side = 0; side < 4; side++) { const e = side < 2 ? 1 : -1, half = side % 2 ? b.hz : b.hx, along = side % 2 ? b.hx : b.hz; if (along < .9) continue; const ox = side % 2 ? s * e : c * e, oz = side % 2 ? c * e : -s * e, ax = side % 2 ? c : s, az = side % 2 ? -s : c; for (let q = -along + .8; q <= along - .8; q += 2.7) faces.push({ at: [b.x + ox * half + ax * q, b.y - b.hy, b.z + oz * half + az * q], yaw: Math.atan2(ox, oz), own: b.own, high: b.hy * 2, top: b.y + b.hy }); }
+  }
+  return { walls: shuffled(faces, 5), upright };
+}
+
+function clotheslines(air: Air, { walls, upright }: ReturnType<typeof facades>): number[][] {
+  const holds = wallFixings(upright);
+  const spans = walls.flatMap((w, i) => tieAcross(air, holds, w, w.at[1] + luck(i, 101) * w.high) ?? []);
+  // Take a first pass across the whole skyline before doubling up in busy alleys.
+  // Otherwise the supply of straight, facing walls gives almost all ties to the lower streets.
+  const seen = new Set<number>(), first: typeof spans = [], rest: typeof spans = [];
+  for (const span of spans) {
+    const [x, y, z] = span.at;
+    const block = (Math.floor(y / 64) * 8 + Math.floor((z + 256) / 64)) * 8 + Math.floor((x + 256) / 64);
+    (seen.has(block) ? rest : first).push(span);
+    seen.add(block);
+  }
+  return pick([...first, ...rest], (l) => l.at, 6.5, 480, .14, 6).map((l) => l.row);
+}
+
+/** Rehang the washing without changing a single flying route. */
+export function washingIn(city: DistrictWalls & Pick<Felt, 'far'>): number[][] {
+  return clotheslines(new Air(city.far), facades(city));
+}
+
 export function laysIn({ far, city, own, covered, drawn, lamps: burn }: Felt, /** rounds and ways of an earlier pass through the same air, kept as they are: finding them takes minutes */ kept: Partial<Rows> = {}): Laid {
   const said: string[] = [], says = talks(said), air = new Air(far);
-
-  const luck = (i: number, k: number): number => hash2(i, k), D = (a: P3, b: P3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-  const spread = <T>(all: readonly T[], at: (t: T) => P3, apart: number, most: number): T[] => { const cells = new Map<string, P3[]>(), out: T[] = [], k = (v: number): number => Math.floor(v / apart); for (const t of all) { const p = at(t), [x, y, z] = [k(p[0]), k(p[1]), k(p[2])]; let ok = true; for (let i = -1; ok && i <= 1; i++) for (let j = -1; ok && j <= 1; j++) for (let l = -1; ok && l <= 1; l++) if (cells.get(`${x + i},${y + j},${z + l}`)?.some((q) => D(p, q) < apart)) ok = false; if (!ok) continue; const id = `${x},${y},${z}`; (cells.get(id) ?? cells.set(id, []).get(id)!).push(p); out.push(t); if (out.length >= most) break; } return out; };
-  /** first in the places where most is seen, closer together there, and then everywhere */
-  const pick = <T>(all: readonly T[], at: (t: T) => P3, apart: number, most: number, /** of the whole, to the drop and to the square */ part = .14, /** so many in the ring street, and no more: that one is quiet */ ring = 0): T[] => { const free = all.filter((t) => !FREE.some((b) => inBox(at(t), b))), [drop, square, street] = FIRST, own = [...spread(free.filter((t) => street(at(t))), at, apart, ring), ...[drop, square].flatMap((f) => spread(free.filter((t) => f(at(t)) && !street(at(t))), at, apart * .62, Math.round(most * part)))]; return [...own, ...spread(free.filter((t) => { const p = at(t); return !street(p) && own.every((o) => D(at(o), p) >= apart * .62); }), at, apart, most - own.length)]; };
-  const shuffled = <T>(all: readonly T[], seed: number): T[] => all.map((t, i) => [luck(i, seed), t] as const).sort((a, b) => a[0] - b[0]).map(([, t]) => t);
 
   // roofs and decks under the open sky of their street: where something can be set down, 1 m over the floor, and flown off
   /** a roof and no street: no wall rises beside it, and on two sides at least it goes down 3 m or more */ const roof = (x: number, y: number, z: number): boolean => { if (air.clear(x, y + 2, z) < 3) return false; let down = 0; for (const [a, b] of [[7, 0], [-7, 0], [0, 7], [0, -7]] as const) { const f = air.clear(x + a, y + 1, z + b) ? air.floor(x + a, y + 1, z + b, 60) : null; if (air.clear(x + a, y + 1, z + b) && (f === null || y - f >= 3)) down++; } return down > 1; };
@@ -111,12 +145,7 @@ export function laysIn({ far, city, own, covered, drawn, lamps: burn }: Felt, /*
   const crafts = kept.crafts ?? rounds(14, 6, 5, 190, 11, 48, 5); says(`${crafts.length} cargo craft`); const patrols = kept.patrols ?? rounds(4, 5, 5, 150, 23, 48, 5); says(`${patrols.length} patrols`); const flocks = kept.flocks ?? [...rounds(2, 4, 4, 55, 57, 32, 4, well, 20), ...rounds(3, 4, 4, 80, 59, 32, 4, square, 26), ...rounds(14, 4, 4, 70, 37, 32, 4)]; says(`${flocks.length} flocks`);
 
   // the faces of all upright walls, by points along them. What a district has put its own front before is not drawn
-  interface Face { at: P3; /** which way it looks, radians: (sin, cos) */ yaw: number; own: boolean; high: number; top: number }
-  const faces: Face[] = []; for (const [n, b] of [...city, ...own].entries()) {
-    if (b.hy < 1.2 || (b.rot && Math.hypot(b.rot.x, b.rot.z) > .02) || (!b.own && covered.some((c) => inBox([b.x, b.y, b.z], c)))) continue; const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, c = Math.cos(a), s = Math.sin(a);
-    for (let side = 0; side < 4; side++) { const e = side < 2 ? 1 : -1, half = side % 2 ? b.hz : b.hx, along = side % 2 ? b.hx : b.hz; if (along < .9) continue; const ox = side % 2 ? s * e : c * e, oz = side % 2 ? c * e : -s * e, ax = side % 2 ? c : s, az = side % 2 ? -s : c; for (let q = -along + .8; q <= along - .8; q += 2.7) faces.push({ at: [b.x + ox * half + ax * q, b.y - b.hy, b.z + oz * half + az * q], yaw: Math.atan2(ox, oz), own: b.own, high: b.hy * 2, top: b.y + b.hy }); }
-    void n;
-  }
+  const fronts = facades({ city, own, covered }), { walls } = fronts;
   /** the edges of floors, decks and roofs that lie over a drop */ const edges: Face[] = []; for (const b of [...city, ...own]) {
     if (b.hy >= 1.2 || b.hy < .1 || Math.min(b.hx, b.hz) < 1.2 || (b.rot && Math.hypot(b.rot.x, b.rot.z) > .02)) continue; const a = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, c = Math.cos(a), s = Math.sin(a);
     for (let side = 0; side < 4; side++) {
@@ -124,7 +153,7 @@ export function laysIn({ far, city, own, covered, drawn, lamps: burn }: Felt, /*
       for (let q = -along + 1; q <= along - 1; q += 2.3) { const x = b.x + ox * half + ax * q, z = b.z + oz * half + az * q, top = b.y + b.hy; if (air.clear(x + ox * 1.9, top - 1, z + oz * 1.9) >= 1 && air.clear(x + ox * 1.9, top - 8, z + oz * 1.9) >= 1 && air.clear(x - ox * .8, top + 1.6, z - oz * .8) >= 1) edges.push({ at: [x, b.y - b.hy, z], yaw: Math.atan2(ox, oz), own: b.own, high: b.hy * 2, top }); }
     }
   }
-  const walls = shuffled(faces, 5), rims = shuffled(edges, 8), out =({ at: [x, , z], yaw }: Face, d: number, y: number): P3 => [x + Math.sin(yaw) * d, y, z + Math.cos(yaw) * d]; says(`${faces.length} places on walls, ${edges.length} on edges over a drop`);
+  const rims = shuffled(edges, 8), out =({ at: [x, , z], yaw }: Face, d: number, y: number): P3 => [x + Math.sin(yaw) * d, y, z + Math.cos(yaw) * d]; says(`${walls.length} places on walls, ${edges.length} on edges over a drop`);
   /** the floor under a place before a wall, and whether one can stand there */ const under = (p: P3, deep: number): number => air.floor(p[0], p[1], p[2], deep) ?? -1e4;
 
   // delivery drones: from a roof or a window to another one, 25 to 130 m away. (A window: it hovers before the wall and hands it in. The way's first two numbers: 1 a pad on a roof, 0 a window)
@@ -153,7 +182,7 @@ export function laysIn({ far, city, own, covered, drawn, lamps: burn }: Felt, /*
   const smokes = pick(walls.flatMap((w, i) => { const p = streets(w, 1, 2.2, 5, i + 9000); if (!p) return []; const c = air.roof(p[0], p[1], p[2], 16) ?? p[1] + 16; return c - p[1] < 4 ? [] : [{ at: p, row: [dm(w.at[0] + Math.sin(w.yaw) * .35), dm(p[1]), dm(w.at[2] + Math.cos(w.yaw) * .35), dm(Math.min(9, c - p[1] - 1)), Math.round(luck(i, 91) * 100)] }]; }), (s) => s.at, 9, 600, .14, 8).map((s) => s.row); says(`${smokes.length} plumes of steam`);
 
   // washing between two walls that look at each other, high over whoever goes under it
-  const lines2 = pick(walls.flatMap((w, i) => { const y = w.at[1] + luck(i, 101) * w.high; if (y > w.top - .6) return []; const a = out(w, 1.1, y); if (air.clear(...a) < 1) return []; for (let d = 3; d < 13; d += .5) { const q = out(w, d, y); if (air.clear(...q)) continue; if (d < 4.5) return []; const b = out(w, d + .5, y), f = Math.max(under(a, 40), under(out(w, d / 2, y), 40), under(out(w, d - 1.2, y), 40)); if (y - f < 4.6 || !air.line(out(w, 1.2, y - 1), out(w, d - 1.2, y - 1), 1) || air.clear(...out(w, d + .5, y - 1)) || air.clear(...out(w, d + .5, y + 1))) return []; return [{ at: out(w, d / 2, y), row: [...out(w, .02, y), ...b].map(dm) }]; } return []; }), (l) => l.at, 6.5, 480, .14, 6).map((l) => l.row); says(`${lines2.length} lines of washing`);
+  const lines2 = clotheslines(air, fronts); says(`${lines2.length} lines of washing`);
 
   // lamps on a cord under whatever is over a street; water that drips from an edge; and long falls down the drop
   const heads: { at: P3; y: number; f: number }[] = []; for (let x = -236; x <= 236; x += 3) for (let z = -236; z <= 236; z += 3) for (let y = 14; y < 470; y++) if (!air.clear(x, y + 1, z) && air.clear(x, y, z)) { const f = air.floor(x, y, z, 80); if (f !== null) heads.push({ at: [x, y, z], y: y + 1, f }); }
