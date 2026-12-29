@@ -1,0 +1,86 @@
+# One life from Dragon Gate to One More Cut
+
+[V3 remake](../../2026-12-29-codex-v3-remake-PLAN.md) · [Acceptance walks](../PLAY.md#repair-the-path-under-the-player) · [The first boarding](firstwalk.md)
+
+## What the walk measures
+
+The [first-six controller](../../../../../tools/walks/first-six.mjs) starts a fresh title on normal difficulty. It opens Play, holds W to the lookout, presses E to board and runs all six missions in the same page. It leaves storage, position, time of day, hit points and story progress to the game. It can press the travel button offered by the map. It has no Unstuck, flight command, mission jump or retry from a fabricated save.
+
+This is a bot test. The [street walker](../../../../../tools/v3/journey-street.mjs) reads the live quest marker, including the next turn, and selects replies and attacks. The existing mission pilots set camera yaw and pitch, dispatch keyboard events and read game state. The page clock advances in controlled frames. A renderer without a picture still submits objects and checks the game’s budgets. Its virtual time, heap and object counts say nothing about a phone's frame rate or a new player's judgment.
+
+The [recorder](../../../../../tools/v3/journey.mjs) retains raw airborne displacements separately from the [fall detector](../../../../../tools/chain/tumbles.mjs). The latter detects fast descents of at least five metres, separating a catch and a scene change. Walked stairs, an umbrella descent and a trip through a door are different events. The [stand detector](../../../../../tools/chain/stands.mjs) also flags time spent in place. The roster of visible, hidden and detached render entries and the active fight listeners is in [journey-render](../../../../../tools/v3/journey-render.mjs).
+
+## First joined diagnosis
+
+The build at `6f454b115` reached all six endings on 29 December 2026. **This run failed.** It exposed an unsafe approach to the market, a renderer budget breach and too many combat listeners. It took 2,365 game seconds and 2,559 wall seconds. Play led to control at 2.8 s, the boarding offer at 9.8 s with full health, and inspection by E. The fall detector joined after M1 in this diagnostic. The independent [opening walks](firstwalk.md) cover the boarding.
+
+| Mission | End in game seconds | Level | XP | Coins |
+| --- | ---: | ---: | ---: | ---: |
+| M1 | 293.8 | 2 | 485 | 190 |
+| M2 | 668.2 | 3 | 1,040 | 413 |
+| M3 | 1,128.4 | 4 | 2,111 | 814 |
+| M4 | 1,649.9 | 5 | 2,819 | 1,177 |
+| M5 | 1,872.3 | 6 | 2,921 | 1,483 |
+| M6 | 2,361.7 | 7 | 4,233 | 2,021 |
+
+The game registered no deaths. The stand detector recorded 65 and 21 seconds near the return to Kang and 58 and 76 seconds around the cart on One More Cut. It measures time on the spot, including waiting for a scene or a cue.
+
+## The umbrella over the market
+
+The diagnostic flagged two unprotected descents in M4, from (177.6, 114.7, 143.6) to (175.8, 109.7, 142.9) and from (175.1, 111.2, 144.9) to (174.9, 103.0, 146.0). The second ended at 88% health. An independent desktop WebGPU replay used Play → Continue from the earned M3 save, walked to Roof homes and then to the table, and let the same M4 pilot play the glide. The following samples are in city metres and seconds on the saved clock. The two replays differ slightly in their path over the buildings.
+
+| Build | Clock | x, y, z | Observed |
+| --- | ---: | --- | --- |
+| Before | 1,135.20 | 161.6, 226.0, 24.5 | Umbrella open, jump held |
+| Before | 1,148.48 | 190.0, 150.4, 106.4 | Still turning past the end of the street |
+| Before | 1,155.27 | 173.2, 113.0, 140.8 | Empty stamina bar, umbrella folds |
+| Before | 1,155.75 | 172.1, 104.1, 143.0 | Hard landing, 90% health |
+| After | 1,134.95 | 161.7, 226.0, 24.5 | Umbrella open, jump held |
+| After | 1,140.10 | 162.4, 196.9, 69.2 | Brief touch on an intervening roof, immediate relaunch |
+| After | 1,149.48 | 184.3, 150.0, 107.8 | On the street, 30 stamina |
+| After | 1,150.85 | 184.2, 150.0, 107.9 | Next jump after 1.37 s of rest |
+| After | 1,160.22 | 174.5, 103.1, 145.9 | Queue begins, 21 stamina and full health |
+
+![The first landing on Sparrow Town's street. The cue “Catch your breath here” is clear above the roofs, with full health and roughly a third of the stamina bar left.](journey/breath.jpg)
+
+A second 1,440 × 900 WebGPU replay using the filtered M3 strings showed the new cue on the street and reached the bridge with 22 stamina. A third replay from the next continuous walk's own M3 snapshot verified that the renderer was using WebGPU. It touched the street at (183.82, 150.08, 106.16), read “Catch your breath here”, and landed on the bridge at (175.65, 103.04, 145.72). Its lowest stamina was 22.68 and health stayed full. These rendered walks used `ccaf75dd6` with the local flight changes subsequently shipped as `61bac274`. These were desktop bot trials.
+
+The player has to aim. The old pilot aimed directly at each marker, then kept turning at full speed as it passed it. It held jump until exhaustion. The two [Climber tests](../../../../../tests/v3/journey-landing.test.ts) replay the final approaches with ordinary steering and check for walkable ground at the crossing height. Before the change they crossed the deck height 3.73 and 3.90 m off centre. The [local wind](../../../../../src/one/m4/roofs.ts) now slows horizontal travel under the eaves of these two landings. It leaves steering, descent speed, stamina recovery, maximum stamina and fall damage to the usual controls. The street asks for a breath before inviting the next jump. The [M4 pilot](../../../../../tests/one/m4-hands.ts) now releases jump and waits for that cue. It still takes the second jump itself. M5 shares the input routine without the new wait.
+
+## Returning to Kang
+
+At the district fork the next stop alternated four times in 0.8 seconds over two heights a tenth of a metre apart. The [regression](../../../../../tests/v3/journey-arrow.test.ts) keeps the last usable direction within 2.5 m of the best route. A new destination, actual change of floor, a lost route or a change of location clears the choice.
+
+At 1,055.5 s around (177.7, 192.8, 42.0) the renderer reported 2,503 entries, including 66 detached and 1,337 hidden. In a separate rendered Continue at the same return, 282 of 284 hidden entries belonged to character groups. A character can retain several passes for an eye, teeth or a face while the whole figure is hidden. [The eviction test](../../../../../tests/v3/journey-retention.test.ts) covers retiring long-hidden render entries without removing the characters or disposing their shared materials. The 2,500-entry alarm stays unchanged.
+
+A separate 16-stop circuit used direct test travel to inspect retention. It peaked at 1,814 entries on the comparison build and 1,834 on the changed one. This is useful for checking a return to an old district, too light to establish savings at the pressure seen here. The circuit is excluded from the campaign count.
+
+At the end of M6 the page held 2,061 MB and 106 listeners remained on the fight. The limit is 80.
+
+In the next continuous walk the bot stayed on the stair from the market, changing to the tower route at 249.4 m. The same return point at (177.7, 192.8, 42.0) had 1,800 render entries at 1,072.6 s, including 73 detached and 1,366 hidden. The largest M3 sample was 1,836. These samples occur on a change of stage or after 15 seconds and may miss a higher frame. The run included both the character retirement in `6e5d061f3` and the door lifetime change in `7d3360b0`.
+
+## Combat on a long-lived page
+
+A desktop Continue from that exact M6 save at (170.80, 192.63, 59.88) had 29 listeners and ten opponents for 29 seconds. The continuous run finished in the same place with the same ten opponents and 106 listeners. On the next instrumented walk the two Zhen handlers still appeared twice at the start of M2. After leaving the train each of seven temporary lesson handlers still appeared alongside the permanent school.
+
+Returning a borrowed move left 17 listeners in a small combat test instead of the baseline ten. Each retry against Zhen added a listener. Separate tests showed one callback each after the rail king, a stand and the guards left the encounter. In `e3c02eef` each temporary set now hands back its listeners, the encounter ends its own callbacks and removing a fighter drops the callbacks belonging to that fighter. The [regressions](../../../../../tests/v3/journey-combat.test.ts) compare counts with the original school and leave its moves usable. A [separate test](../../../../../tests/v3/journey-habits.test.ts) caught the same returned school recording each move in the save a second time. `66f0e013` registers each school only once while allowing an old one to be collected.
+
+The [late encounter test](../../../../../tests/v3/journey-late.test.ts) interrupts 15 separate encounters on a fresh combat instance each. Before the repairs their listener counts exceeded the original school by 81 in aggregate. Ten borrowed move sets accounted for 70. `bb2c3b30` and `c015baa6` release the extra handlers. After the repair each encounter leaves the original school and the baseline listener count intact. This covers interruption, separate from playing out those whole missions.
+
+## Reproducing the run
+
+Build a disposable copy with the same [walk workflow](../../../../../.github/workflows/walk.yml) used for the other key pilots. Use `first-six` as the walk name, with the generated `vite.walk.config.ts`, films and `site/index.html`. The copy needs a fresh output folder for every run. Use the normal machine queue for the build and the entire walk.
+
+```sh
+NINE_EVIDENCE="$PWD/run-1" node tools/walk.mjs first-six site
+```
+
+This runs all six unless `NINE_THROUGH` requests a shorter diagnosis. The recording contains `journey.json` for input, falls, waits, combat and peaks, `draws.jsonl` for the scene and combat census, and [normal Continue strings](../../../../../tools/v3/journey-save.mjs) after each mission. It also attempts to capture the King and One Stair while active. The local machine used a separate low-priority slot for one drawless page at a time. Its wrapper disabled the GPU and WebGPU, checked load and memory pressure before starting and reserved 9 GB. Budget alarms are still printed by the walk itself. Keep that output with the recording.
+
+To repeat just the camera and flight check, serve `site/next` at loopback, close any existing firstwalk session and run the [WebGPU probe](../../../../../tools/v3/journey-flight.mjs) from the rendering queue.
+
+```sh
+node tools/v3/journey-flight.mjs http://127.0.0.1:54102/one/ run-1/m3.json run-1-flight
+```
+
+The replay uses another profile. It copies only game save strings, presses the two title buttons and walks from the Red Door to the table. The report includes the trigger prompts, health, stamina, position, velocity, jump key state and floor contact. The images and report stay in the new folder.
