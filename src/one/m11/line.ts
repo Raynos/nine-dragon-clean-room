@@ -65,6 +65,7 @@ const above = (game: Game): Above => game.scene.getObjectByName(ABOVE)!.userData
 const LOOKS = 5;
 /** The flame leans away from the tunnel that is shut. Droppers in the long bend; and past the second fork three men who want his lamp out, and then come from behind */
 export const forks: Beat = ({ game, fresh, tries }) => {
+  let stopped = false;
   const d = drained(game), place = closedOf(game), { door, city } = place, there = (p: Vec): Vec => door.to(p.x, p.y, p.z), { rules } = d, { fight, hero } = game, level = fight.fighter.level, field = fieldOf(fight), nav = place.ways(V(2, TOP - 0.6, 6), V(36, TOP + 2.4, 57)); if (fresh || tries) game.put('start'); carried(game).rules = false; rules.lamp.light(); rules.breath.full();
   const perches: Perch[] = SHELVES.map((p) => ({ at: there(p.at), foot: there(p.foot) })); field.perches.push(...perches); const men: Foe[] = perches.map((p) => send(fight, 'dropper', level, { ...p.at }, { facing: Math.PI + door.out, nav })), dark: Foe[] = [];
   const his: Lit = { at: V(0, -99, 0), r: 5, lit: true }; let ears: Ears | null = null, hears: EarsView | null = null, over = false, still = 0, looks = tries ? 99 : -1; const sky = above(game), queue = behind(game); field.lamps.push(his); const up = (all: Foe[]): number => all.filter((f) => f.alive && !f.gone && !f.yielded).length;
@@ -82,7 +83,13 @@ export const forks: Beat = ({ game, fresh, tries }) => {
       if (fight.fighter.down || !fight.fighter.alive) return 'lost'; return h.x > 34.6 && dark.length && !up(dark) ? 'done' : 'on';
     },
     draw(dt) { hears?.draw(dt, city.hero.pos); const h = hero.pos; sky.see(h.y > TOP - 2 && h.x > 1 && h.x < 17 && h.z > 43 && h.z < 57, dt); },
-    stop() { for (const f of [...men, ...dark]) if (!f.gone) fight.remove(f); for (const p of perches) field.perches.splice(field.perches.indexOf(p), 1); field.lamps.splice(field.lamps.indexOf(his), 1); (hears as { stop?(): void; end?(): void } | null)?.stop?.(); if (!rules.lamp.lit) rules.lamp.light(); sky.stop(); queue.gone(); },
+    stop() {
+      if (stopped) return; stopped = true;
+      for (const f of [...men, ...dark]) if (!f.gone) fight.remove(f);
+      for (const p of perches) { const at = field.perches.indexOf(p); if (at >= 0) field.perches.splice(at, 1); }
+      const at = field.lamps.indexOf(his); if (at >= 0) field.lamps.splice(at, 1);
+      hears?.stop(); ears?.end(); if (!rules.lamp.lit) rules.lamp.light(); sky.stop(); queue.gone();
+    },
   } as Playing;
 };
 

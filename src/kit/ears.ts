@@ -75,7 +75,10 @@ export class Ears {
       }
     };
   }
-  onRing(f: (r: Ring) => void): void { this.ears.push(f); }
+  onRing(f: (r: Ring) => void): () => void {
+    this.ears.push(f);
+    return () => { const i = this.ears.indexOf(f); if (i >= 0) this.ears.splice(i, 1); };
+  }
   get dark(): boolean { return this.field.dark(this.fight.hero.pos); }
   /** the blows on their way: which side to turn to */
   get marks(): Mark[] {

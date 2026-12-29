@@ -15,16 +15,33 @@ const STEP = new THREE.Color(0.5, 0.75, 0.95), MINE = new THREE.Color(0.16, 0.14
 export class EarsView {
   private readonly rings = new Many(new THREE.RingGeometry(0.94, 1, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicNodeMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), 90);
   private readonly puffs = new Many(new THREE.IcosahedronGeometry(1, 2), new THREE.MeshBasicNodeMaterial({ transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), 40);
-  private readonly lights: { l: THREE.Light; was: number }[] = [];
+  private readonly lights: { l: THREE.Light; was: number; sent?: number }[] = [];
   private readonly edges: Record<'left' | 'right' | 'back', HTMLElement>;
-  private readonly m = new THREE.Matrix4(); private readonly c = new THREE.Color(); private readonly was: THREE.Color | null;
+  private readonly m = new THREE.Matrix4(); private readonly c = new THREE.Color();
+  private readonly wall?: { colour: THREE.Color; was: THREE.Color; sent: THREE.Color };
+  private readonly off: () => void;
+  private stopped = false;
   constructor(private readonly ears: Ears, private readonly scene: THREE.Scene) {
     scene.add(this.rings.mesh, this.puffs.mesh);
     scene.traverse((o) => { if ((o as THREE.Light).isLight) this.lights.push({ l: o as THREE.Light, was: (o as THREE.Light).intensity }); });
-    this.was = scene.background instanceof THREE.Color ? scene.background.clone() : null;
+    const colour = scene.background;
+    if (colour instanceof THREE.Color) this.wall = { colour, was: colour.clone(), sent: colour.clone() };
     const edge = (css: string): HTMLElement => { const e = document.createElement('i'); e.style.cssText = `position:fixed;pointer-events:none;opacity:0;background:#cfe6ff;border-radius:2px;${css}`; document.body.append(e); return e; };
     this.edges = { left: edge('left:10px;top:34%;width:3px;height:32%'), right: edge('right:10px;top:34%;width:3px;height:32%'), back: edge('left:36%;bottom:10px;height:3px;width:28%') };
-    ears.onRing((r) => this.hear(r));
+    this.off = ears.onRing((r) => this.hear(r));
+  }
+  stop(): void {
+    if (this.stopped) return;
+    this.stopped = true; this.off();
+    for (const edge of Object.values(this.edges)) edge.remove();
+    // A scene change may already have installed its own light and backdrop.
+    for (const { l, was, sent } of this.lights) if (l.intensity === sent) l.intensity = was;
+    const wall = this.wall;
+    if (wall && this.scene.background === wall.colour && wall.colour.equals(wall.sent)) wall.colour.copy(wall.was);
+    for (const { mesh } of [this.rings, this.puffs]) {
+      mesh.removeFromParent(); mesh.dispose(); mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose();
+    }
   }
   private hear(r: Ring): void {
     const s = Sounds.now;
@@ -33,8 +50,10 @@ export class EarsView {
   }
   draw(dt: number, _feet: Vec): void {
     const { ears, rings, puffs, m, c } = this, k = ears.k; void dt;
-    for (const { l, was } of this.lights) l.intensity = was * (1 - (1 - LEFT) * k);
-    if (this.was) (this.scene.background as THREE.Color).copy(this.was).multiplyScalar(1 - 0.985 * k);
+    if (this.stopped) return;
+    for (const light of this.lights) light.sent = light.l.intensity = light.was * (1 - (1 - LEFT) * k);
+    const wall = this.wall;
+    if (wall && this.scene.background === wall.colour) wall.colour.copy(wall.sent.copy(wall.was).multiplyScalar(1 - 0.985 * k));
     rings.begin(); puffs.begin();
     for (const r of ears.rings) {
       const u = r.t / EARS.lasts, fade = (1 - u) ** 1.6 * r.loud * Math.max(k, r.kind === 'lands' ? 0.4 : 0);

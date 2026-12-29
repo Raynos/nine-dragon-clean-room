@@ -140,15 +140,10 @@ export const rainKind = (mind: (f: Foe, b: Grip) => Rain, unseen: () => boolean)
 /** how far he has come with her, for whoever tries it again in the same hall */
 const reached = new WeakMap<Game, number>();
 
-/** one pair of ears for the hall, however often he tries */
-const eared = new WeakMap<Game, { ears: Ears; draws(dt: number): void }>(), drawn = new WeakSet<Game>();
-function earsOf(game: Game): { ears: Ears; draws(dt: number): void } {
-  let e = eared.get(game); if (!e) { const ears = new Ears(game.fight); let view: EarsView | null = null; eared.set(game, (e = { ears, draws(dt) { drawn.add(game); view ??= new EarsView(ears, game.scene); view.draw(dt, game.hero.pos); } })); } return e;
-}
-
 /** `hall`: where her talking body sits, in the hall's own metres. All the rest of it is the fight's, and in the city's */
 export const rain = (hall: Game): Beat => (c) => {
-  const { game } = c, { fight, hero } = game, was = fight.moves, moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'listen' }), { ears, draws } = earsOf(game), cast = Cast.in(hall); HallWater.in(game); hero.umbrella = false; cast.away('rain');
+  const { game } = c, { fight, hero } = game, was = fight.moves, moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'listen' }), ears = new Ears(fight), cast = Cast.in(hall); HallWater.in(game); hero.umbrella = false; cast.away('rain');
+  let hears: EarsView | null = null, stopped = false;
   if (c.fresh) game.put('mid'); else reached.delete(game);
   // one lamp that stands for all of them: too far off for him to light it again
   const lamp = { at: { x: C.x + 90, y: C.y, z: C.z }, r: 200, lit: true }; const had = ears.field.lamps; ears.field.lamps = [lamp]; fight.moves = moves;
@@ -176,7 +171,7 @@ export const rain = (hall: Game): Beat => (c) => {
       }
       return (over += dt) > 2.4 ? 'done' : 'on';
     },
-    draw(dt) { draws(dt); beside = true; game.cam.shot.side = 1.5 * Math.min(1, game.camera.aspect / 1.6); },
+    draw(dt) { hears ??= new EarsView(ears, game.scene); hears.draw(dt, hero.pos); beside = true; game.cam.shot.side = 1.5 * Math.min(1, game.camera.aspect / 1.6); },
     // (from a little lower and farther back: half of the picture is water, and she is to be found in it; and well to one side of him, or he stands before it)
     shot: { boom: 1.3, tilt: 0.1, rise: -0.15 },
     get prompt() {
@@ -187,7 +182,12 @@ export const rain = (hall: Game): Beat => (c) => {
       return heardOnce && (mind.stage < 2 || mind.listens) ? null : fight.director.tells.some(unseen) || mind.stage > 0 && !hero.vel.x && !hero.vel.z ? { press: 'parry' as const, text: 'Hold it, and listen' } : null;
     },
     get count() { return mind && mind.stage === 2 && !mind.beaten ? `Stopped in the dark ${mind.listens} of ${RAIN.listens}` : null; },
-    stop() { moves.end(); if (fight.moves === moves) fight.moves = was; if (!lamp.lit) lamps(true); ears.field.lamps = had; ears.k = 0; if (!foe.gone) fight.remove(foe); if (drawn.has(game)) draws(0); coat?.stop(); if (beside) game.cam.shot.side = 0; },
+    stop() {
+      if (stopped) return; stopped = true;
+      moves.end(); if (fight.moves === moves) fight.moves = was;
+      if (!lamp.lit) lamps(true); if (ears.field.lamps.includes(lamp)) ears.field.lamps = had;
+      if (!foe.gone) fight.remove(foe); hears?.stop(); ears.end(); coat?.stop(); if (beside) game.cam.shot.side = 0;
+    },
   };
   Object.assign(playing, { rain: () => mind }); return Object.defineProperty(playing, 'fight', { get: () => mind });
 };
