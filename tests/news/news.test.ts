@@ -20,11 +20,18 @@ import { DISTRICTS, NEAR, type District } from './land';
 const open = (save: NewsSave = part.fresh(), t = 5000) => { const time = { t, seed: 7 }, clock = new Clock(time); return { save, time, clock, news: new News(save, NEAR, clock) }; };
 const MIN = 60;
 
-describe('the forty facts', () => {
-  it('have words, no line twice, and none too long', () => { expect(faults()).toEqual([]); expect(FACTS.size).toBe(40); expect([...FACTS.values()].filter((f) => f.mission)).toHaveLength(20); });
+describe('the twenty missions, twenty deeds and eight public incidents', () => {
+  it('have words, no line twice, and none too long', () => {
+    const missions = Array.from({ length: 20 }, (_, i) => 'm' + (i + 1));
+    const deeds = 'robbed robbed-twice gave-back paid-up put-out sat-with den race floor-lower floor-upper tables-won tables-lost head camp rare find flat errand level-10 level-20'.split(' ');
+    const publicWork = 'on-the-cart one-tap last-boat-up lamp-line the-knot payday runaway blackout'.split(' ').map(id => 'street-' + id);
+    expect(faults()).toEqual([]);
+    expect([...FACTS.keys()].sort()).toEqual([...missions, ...deeds, ...publicWork].sort());
+    expect([...FACTS.values()].filter(f => f.mission)).toHaveLength(20);
+  });
   it('sees facts that are not finished', () => {
     const say = (text: string, here = false): Fact['talks'][number] => ({ key: text, lines: [{ text }], here }), bad: Fact[] = [{ id: 'a', about: '', talks: [] }, { id: 'b', about: '', talks: [say('Only here.', true), say('He took {what}.')] }, { id: 'c', about: '', talks: [say('Only here.', false)] }];
-    expect(faults(bad)).toEqual(['a: nobody has a word for it', 'a: nothing that can be said anywhere, without a name in it', 'b: nothing that can be said anywhere, without a name in it', 'c: "Only here." is there twice', 'c: "Only here." is there twice', 'there are 3 facts, and the plan has 40']);
+    expect(faults(bad)).toEqual(['a: nobody has a word for it', 'a: nothing that can be said anywhere, without a name in it', 'b: nothing that can be said anywhere, without a name in it', 'c: "Only here." is there twice', 'c: "Only here." is there twice', 'there are 3 facts, and the plan has 48']);
   });
   it('refuses a deed that nobody has a word for', () => expect(() => open().news.tell('flew', 'square')).toThrow());
 });

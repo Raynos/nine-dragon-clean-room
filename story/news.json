@@ -1,6 +1,6 @@
 {
   "note": "What people say about him (src/news). The words after a mission are the mission's own (story/lines, scene street-after): here stands only which of them can be said anywhere, and which only where it happened. A list in a list is an exchange. All the other lines are new, are said by whoever passes, and have no voice yet. {what}: the name of the thing or of the head; without a name the line is not said. before: the missions that begin away from a street. Their scene street-before is said by people in the open city (src/news/before.ts). names: the heads of the districts, as people call them.",
-  "count": 40,
+  "count": 48,
   "before": {
     
     
@@ -46,6 +46,30 @@
     "m20": { "away": [["pay", "dont", "ask"], "twice", "fan"], "here": ["sword", "cans", "round"] }
   },
   "deeds": {
+    "street-on-the-cart": { "about": "heard the cart rattle through West Market", "says": [
+      { "text": "Twelve landings with a bed. I could barely carry the birdcage." },
+      { "text": "The porter came back to tell us. {what}" } ] },
+    "street-one-tap": { "about": "saw the two queues meet", "says": [
+      { "text": "You can tell which side they came from by the handles on their cans." },
+      { "text": "From the Well. {what}" } ] },
+    "street-last-boat-up": { "about": "heard the winch under Coffin Row", "says": [
+      { "text": "They put a whole kitchen in the third boat. Even the stove." },
+      { "text": "Reed was down at the river. {what}" } ] },
+    "street-lamp-line": { "about": "heard what became of the search", "says": [
+      { "text": "They took a spare wick for every ten paces." },
+      { "text": "They brought the list back to the station. {what}" } ] },
+    "street-the-knot": { "about": "saw the rope order from the village", "says": [
+      { "text": "The birds knew first. One tug on the line woke every cage." },
+      { "text": "This came down with the rope order. {what}" } ] },
+    "street-payday": { "about": "heard where the pay went", "says": [
+      { "text": "They lock a box inside a cage and then put it over a drop." },
+      { "text": "They saw it from the red bridge. {what}" } ] },
+    "street-runaway": { "about": "heard the keepers call down from the rich tower", "says": [
+      { "text": "The shaft had already sheared. That wheel couldn’t light a single room." },
+      { "text": "The keepers sent word down. {what}" } ] },
+    "street-blackout": { "about": "worked through the West Market cut", "says": [
+      { "text": "They drew the marks up high enough to feel with a thumb." },
+      { "text": "The night porter sent word. {what}" } ] },
     "robbed": { "about": "took something, and they know that it was him", "says": [
       { "text": "He walked in, picked it up and walked out. In front of everybody." },
       { "text": "Count your spoons. He's in this street.", "here": true },

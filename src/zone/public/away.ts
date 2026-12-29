@@ -1,0 +1,72 @@
+// An unloaded district leaves a named stop and a clock, never a running combat scene.
+import { News } from '../../news/news';
+import events from '../parts/events';
+import hour from '../parts/hour';
+import news from '../parts/news';
+import { streetLife, type StreetEntry, type StreetResult } from '../street-life';
+import type { Visit } from '../visit';
+import { causes, deadline, eligible, eventKey, incidents, over, type PublicCause } from './sites';
+
+const memory = (id: PublicCause): string => 'street-record/' + id;
+export const aftermath = (v: Visit, id: PublicCause): Readonly<StreetEntry> | undefined => streetLife(v).read(memory(id));
+export const daylight = (v: Visit): boolean => v.city.clock.between(6, 19, v.hour);
+export function newSignal(v: Visit, id: PublicCause): boolean {
+  if (!eligible(v, id)) return false;
+  if (id === 'blackout') {
+    // Never borrow the time of a tutorial or a mission. Leave six unbroken minutes before dawn.
+    return v.file.mine.get(hour).held === null && !daylight(v) && v.city.clock.until(6) >= 360;
+  }
+  return id !== 'the-knot' || !daylight(v);
+}
+/** The first local witness stores the changed street and sends the news in the same save as the outcome. */
+export function report(v: Visit, id: PublicCause, how: StreetResult, at = v.city.clock.now): void {
+  const life = streetLife(v), key = memory(id), original = life.read(eventKey(id));
+  if (!original?.result) return;
+  const { occurrence, step, where, progress, result, repaired } = original;
+  if (life.start(key, { occurrence, step, where, progress, at })) {
+    life.finish(key, occurrence, { result, news: 'street-' + id });
+  }
+  const last = life.read(key);
+  if (!last || last.occurrence !== occurrence) return;
+  const { district, result: reports } = incidents[id];
+  const tell = (word: string) => new News(v.file.mine.get(news), {}, v.city.clock).tell('street-' + id, district, word, at);
+  if (last.news) { tell(reports[result]); life.reported(key, occurrence, last.news); }
+  if (how === 'won' && repaired && life.mend(key, occurrence, repaired)) tell(reports[result] + ' The neighbours finished the repair.');
+}
+const endOfNight = (v: Visit): boolean => {
+  const life = streetLife(v), last = life.read(memory('blackout'));
+  if (!last?.result || !daylight(v) || !life.start('dawn/blackout', { occurrence: last.occurrence, step: 'roll-call', progress: last.progress })) return false;
+  const choice = last.result === 'won' ? 'meal' : last.result === 'left' ? 'lamps' : 'pairs';
+  return life.finish('dawn/blackout', last.occurrence, { result: 'won', choice });
+};
+/** Only the unfinished cut from this night affects the switches. An old failure never cuts the next evening. */
+export function unlit(v: Visit): boolean {
+  if (daylight(v) || v.file.mine.get(hour).held !== null || over(v, 'blackout')) return false;
+  const life = streetLife(v), current = life.read(eventKey('blackout'));
+  if (!current || current.result === 'won' || current.repaired) return false;
+  if (!current.result) return true;
+  return life.read('dawn/blackout')?.occurrence !== current.occurrence;
+}
+export const missed = (s: Readonly<StreetEntry>): StreetResult => s.step === 'warning' || s.step === 'signal' ? 'left' : 'lost';
+export function advanceAway(v: Visit, live: string | null, paused: boolean, seconds: number): boolean {
+  const life = streetLife(v), { played } = v.earner.person;
+  let changed = endOfNight(v);
+  for (const id of causes) {
+    if (live === id) continue;
+    const key = eventKey(id), s = life.read(key);
+    if (!s || s.result) continue;
+    if (paused) {
+      if (seconds > 0 && life.advance(key, s.occurrence, { step: s.step, due: s.due == null ? undefined : s.due + seconds,
+        grace: s.grace == null ? undefined : s.grace + seconds })) changed = true;
+      continue;
+    }
+    const due = deadline(s);
+    if (due > played && !over(v, id)) continue;
+    const how = missed(s), at = Math.min(played, due), kept = v.file.mine.get(events).been;
+    if (!life.finish(key, s.occurrence, { result: how })) continue;
+    kept[id] = { how, at, won: kept[id]?.won ?? 0 };
+    report(v, id, how, Math.max(0, v.city.clock.now - (played - at)));
+    changed = true;
+  }
+  return changed;
+}
