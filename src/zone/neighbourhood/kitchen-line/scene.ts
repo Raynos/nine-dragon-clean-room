@@ -1,0 +1,15 @@
+import type { Scenery } from '../scenery';
+import { kitchens } from './pier';
+import { stops } from './places';
+import { rig } from './rig';
+import { slipWay } from './slip';
+import { lastTable, relay } from './table';
+
+export function show(street: Scenery) {
+  // The receiving shelf and the trestle are in separate streaming ranges.
+  if (street.o.near(stops.returns,74)) return relay(street);
+  kitchens(street);
+  slipWay(street);
+  lastTable(street);
+  rig(street);
+}
