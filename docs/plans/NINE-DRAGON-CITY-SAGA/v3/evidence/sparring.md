@@ -6,22 +6,27 @@ Builder observations from 29 December 2026. The encounters shipped in `3d7b6d8d`
 
 ## Finding a partner
 
-At the first survey the 43 fight sites in nine districts had no sparring part. Six Winding Rooms sites joined during the work. The open runner now reads each streamed district’s work points, including points beside the district where the player stands. Only a fight floor offers a spar. A room has an activity pin and a short-range prompt. Walking through or choosing Leave starts nothing.
+At the first survey the 43 fight sites in nine districts had no sparring part. Six Winding Rooms sites joined during the work. The spatial team added 14 more partners in `30ace9497`. The same runner found those rooms when their districts streamed in. It reads each district’s work points, including points beside the district where the player stands. Only a fight floor offers a spar. A room has an activity pin and a short-range prompt. Walking through or choosing Leave starts nothing.
 
 | District | Practice floors |
 | --- | ---: |
 | Coil Houses | 1 |
 | Dish Run | 2 |
+| Ferry Lockers | 2 |
 | Fire Roofs | 2 |
+| Ladle Steps | 2 |
 | Lamp Cellars | 5 |
 | Linen Walk | 14 |
 | Pressure Hall | 4 |
+| Return Flue | 5 |
+| River Clay | 3 |
+| Sampan Steps | 2 |
 | Spout Court | 3 |
 | Tongue Court | 7 |
 | Wheel Sheds | 5 |
 | Winding Rooms | 6 |
 
-All 49 partners have a local invitation, a reply, a weapon, three calls, a circling direction and a pause. A later room without a written part gets a stable practice sequence from its room ID. The live floor, headroom, nearby fighters and clear line to the player are checked when a round is accepted. The player keeps their footing. Only the partner spawns.
+All 63 partners have a local invitation, a reply, a weapon, three calls, a circling direction and a pause. A later room without a written part gets a stable practice sequence from its room ID. The live floor, headroom, nearby fighters and clear line to the player are checked when a round is accepted. The player keeps their footing. Only the partner spawns.
 
 A parry scores immediately. Dodge an overhand or jump a sweep, then hit back while the score says “Cut now”. Attacking into the guard earns nothing. The first player to three wins. The partner’s own taps restore exactly what they took before the game checks for a knockout. Outside damage still applies. A third fighter, an unloaded floor, leaving, or a 45-second timeout ends the bout without a score.
 
@@ -50,7 +55,7 @@ The first desktop walk showed an old repair counter and a lit shop panel in fron
 
 ## Repeating the checks
 
-Use the team CPU slot for the test, type and ship tools. The three suites below passed 210 tests. The separate Open, way out and combat ease suites passed 34. Use the GPU slot with a pages reservation for the complete server and named browser lifetime. Run `tools/v3/sparring.mjs` with the local `/one/` address, a fresh output directory, route and layout. The driver writes JPEGs and a JSON trace, then closes its browser.
+Use the team CPU slot for the test, type and ship tools. The three suites below passed 210 tests on the first 49 rooms and 266 after the next 14 arrived. The separate Open, way out and combat ease suites passed 34. Use the GPU slot with a pages reservation for the complete server and named browser lifetime. Run `tools/v3/sparring.mjs` with the local `/one/` address, a fresh output directory, route and layout. The driver writes JPEGs and a JSON trace, then closes its browser.
 
 - `tests/v3/sparring.test.ts` uses the room assembly and collision solids for each site. It covers the first prompt, rear and both sides, a one-health loss, timed wins in both modes, early strikes, streaming loss during a swing, difficulty and timeout.
 - `tests/v3/sparring-open.test.ts` uses the Open runner, Haul and the save shelf. It covers a stale invitation, carrying a passenger, outside harm, another fighter, interrupted saves, a second hero, repeated exits and crossing a streaming boundary.
