@@ -70,7 +70,9 @@ Read [The city at arm's length](v3/CITY.md) for the art direction, atlas, 22 con
 
 ## Progress
 
-Start with V01 and V02. The player-facing work is open. Mark a row Done once someone other than the builder has verified the result. Record the owner, build, route and evidence link. A player-facing change also needs a live walk. Count these rows as decisions of different sizes. Never turn the count into a completion percentage for the city.
+**29 December checkpoint.** The [single public game](v3/evidence/one-game.md) includes work from the first two district walks. The [room inventory](v3/evidence/survey-rooms.md) reached 567 of 1,120. The [joined campaign](v3/evidence/journey.md) reached M19. Keep the archive open for the remaining walks, M20, the two endings, device checks and independent reviews.
+
+Mark a row Done once someone other than the builder has verified the result. Record the owner, build, route and evidence link. A player-facing change also needs a live walk. Count these rows as decisions of different sizes. Never turn the count into a completion percentage for the city.
 
 | Row | Work | Needs | State | Evidence or next check |
 | --- | --- | --- | --- | --- |

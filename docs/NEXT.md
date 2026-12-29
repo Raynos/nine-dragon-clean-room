@@ -1,5 +1,7 @@
 # Next session · Nine Dragon City
 
+**29 December checkpoint.** [Play the one public game](https://raynos.github.io/nine-dragon-clean-room/). The [build and cleanup record](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/one-game.md) includes an earned M2 train ride and the Station Road ticket choice. The [campaign](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/journey.md) reached M19 and the [room survey](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/survey-rooms.md) counted 567 rooms. Keep the archive open.
+
 ## V3.1 whole-city graphics · 29 December 2026 UTC
 
 Start with [A city worth looking back at](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3.1-graphics-PLAN.md) and the [work map](plans/NINE-DRAGON-CITY-SAGA/v3.1/map.html). Build out the parts of each territory beyond its dressed streets first. The first large floor gaps are in Riverside, The Well and Black Streets. Finish the backs of the good streets too, then follow every way into the remaining accessible city. The [24 briefs](plans/NINE-DRAGON-CITY-SAGA/v3.1/DISTRICTS.md) and [outside approaches](plans/NINE-DRAGON-CITY-SAGA/v3.1/CROSSINGS.md) include staged first pictures and physical starts.
