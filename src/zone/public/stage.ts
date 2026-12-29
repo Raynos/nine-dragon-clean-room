@@ -30,6 +30,7 @@ export class Stage implements Staged {
   private crossing = false;
   private shown = '';
   private route = '';
+  private generation = 0;
   private last: number;
   private clears = 0;
   private readonly life;
@@ -51,7 +52,7 @@ export class Stage implements Staged {
     const { id, o } = this;
     if (o.beside || !this.set.ready || !newSignal(o.visit, id) || o.step < 45 || this.clears > 0) return false;
     for (const from of ['mend/', 'visit/']) {
-      const job = this.life.read(from + id); if (job && !job.result) return false;
+      const job = this.life.read(from + id); if (job && (!job.result || job.pending)) return false;
     }
     if (id === 'blackout' && this.life.read('event/on-the-cart')?.result === undefined && this.life.read('event/on-the-cart')) return false;
     return distance(this.hero, this.work.route[0]!.at) < (id === 'runaway' ? 150 : 110);
@@ -83,7 +84,7 @@ export class Stage implements Staged {
   }
   away(): How | null { this.crossing = true; return this.work.result ?? null; }
   leaves(): How { return this.work.result ?? (this.work.joined ? 'lost' : 'left'); }
-  private clear(): void { this.o.offers([]); this.o.tasks([]); this.o.marks([]); this.shown = ''; }
+  private clear(): void { ++this.generation; this.o.offers([]); this.o.tasks([]); this.o.marks([]); this.shown = ''; }
   private checkpoint(): void {
     const key = eventKey(this.id), saved = this.life.read(key);
     if (saved && this.life.advance(key, saved.occurrence, this.save())) this.o.soon();
@@ -111,7 +112,9 @@ export class Stage implements Staged {
     const route = [work.mode, work.index, work.dark, timed && work.catchable, work.faults].join('|');
     if (route !== this.route) {
       this.route = route;
-      o.offers(hands.map((h): Offer => ({ ...h, id: id + '-' + h.id, first: true, waits: 3, reach: handReach(h.id), press: () => this.act(h) })));
+      const own = ++this.generation;
+      o.offers(hands.map((h): Offer => ({ ...h, id: id + '-' + h.id, first: true, waits: 3, reach: handReach(h.id),
+        press: () => { if (own === this.generation) this.act(h); } })));
       o.marks([{ id, name: work.stop.landmark, at, kind: 'goal', rim: true }]);
     }
     const lines = [{ text: work.line }, { text: Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' · ' + work.stop.landmark, have: work.index, of: work.route.length }];
@@ -137,22 +140,28 @@ export class Stage implements Staged {
   /** After the historical window a new player can still help without inventing an old loss. */
   private returns(s: Readonly<StreetEntry> | undefined, how: How | undefined, late: boolean): void {
     const { id, life, o } = this, key = followKey(id,how), job = life.read(key);
-    const free = !this.paused && !street.event && !o.fight.fighter.down && !awaitingHub(o.visit,id,how);
+    const free = (!s || !!s.result) && o.calm && !o.mmo.shop && !this.paused && !street.event &&
+      !o.fight.fighter.down && !awaitingHub(o.visit,id,how);
     const code = [free, how, s?.occurrence, s?.repaired, job?.occurrence, job?.result, late].join(':');
     if (this.route === code) return;
     this.clear(); this.route = code;
     const action = free && follow(id,s,how,late,job);
     if (!action) return;
+    const own = this.generation;
     const { second, next, last, occurrence, hold, thanks } = action, { at, action:word } = next;
     o.offers([{ id: id + '-return', at, word, hold, waits:3, press: () => {
-      if (this.route !== code || street.event || this.paused || o.fight.fighter.down || distance(this.hero, at) > 2.3) return;
+      const current = life.read(eventKey(id));
+      if (this.generation !== own || this.route !== code || street.event || !o.calm || o.mmo.shop || this.paused
+        || current !== s || current?.repaired || (current && current.result !== how)
+        || o.fight.fighter.down || distance(this.hero, at) > 2.3) return;
       if (!second) {
         if (!life.start(key, { occurrence, step: 'carry', where: last.landmark })) return;
         const target = follow(id,s,how,late,life.read(key))!.next;
         o.mmo.note({ type: 'say', text: target.action + ' · ' + target.landmark });
       } else {
-        if (!life.finish(key, occurrence, { result:'won', choice:late ? 'late' : 'service' })) return;
-        if (how && how !== 'won') this.mend();
+        const repair = how && how !== 'won';
+        if (!life.finish(key, occurrence, { result:'won', choice:late ? 'late' : 'service', pending:repair ? undefined : 'job' })) return;
+        if (repair) this.mend();
         else life.pay(key, occurrence, 'job', () => o.haul.gives(o.visit.earner.errand('job'), word, key));
         o.mmo.note({ type:'say', text:thanks });
       }
@@ -161,6 +170,13 @@ export class Stage implements Staged {
     if (second) o.marks([{ id:key, at, name:next.landmark, kind:'goal', rim:true }]);
   }
   rests(dt: number, been: Been | null): void {
+    // A disconnected visit may have finished its last action and failed in
+    // the award callback. The saved claim owns its single retry, even after
+    // the story window has closed. A repair is settled by Big instead.
+    const key = 'visit/' + this.id, claim = this.life.read(key);
+    if (claim?.result === 'won' && claim.pending === 'job' &&
+      this.life.pay(key, claim.occurrence, 'job', () =>
+        this.o.haul.gives(this.o.visit.earner.errand('job'), incidents[this.id].name, key))) this.o.soon();
     if (this.clears > 0 && (this.clears -= dt) <= 0) this.waves.end();
     const s = this.life.read(eventKey(this.id));
     if (this.id === 'blackout' && onFreight(s) !== this.work.porters) {

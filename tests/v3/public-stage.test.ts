@@ -323,3 +323,57 @@ test('a distant main-story destination keeps a neighbouring incident playable bu
   expect(again.stage.work.index).toBe(1);
   again.open.end();
 },60000);
+
+for (const second of [false,true]) test('leaving a late visit retires the '+(second?'payment':'first')+' offer before its queued press',async()=>{
+  const box=new SaveShelf(), v=box.visit();
+  v.quests.save.over.push({id:'m19',how:'done'});v.keep();
+  const s=await scene('payday',box), key='visit/payday';
+  s.go(.45);
+  if(second) s.handle('return');
+  const old=s.hands().find(h=>h.id==='payday-return')!;
+  s.hero.teleport(old.at,0);
+  const purse=s.v.earner.person.coins;
+  s.open.end();
+  old.press();
+  expect(s.v.earner.person.coins).toBe(purse);
+  if(second) expect(streetLife(s.v).read(key)).toMatchObject({step:'carry',paid:[]});
+  else expect(streetLife(s.v).read(key)).toBeUndefined();
+  const again=await scene('payday',box);again.go(.45);
+  expect(again.hands().find(h=>h.id==='payday-return')?.word).toBe(old.word);
+  again.open.end();
+});
+
+test('a fresh event takes back the old hand even before the house can refresh',async()=>{
+  const box=new SaveShelf(), v=box.visit();
+  v.quests.save.over.push({id:'m19',how:'done'});v.keep();
+  const s=await scene('payday',box); s.go(.45);
+  const old=s.hands().find(h=>h.id==='payday-return')!;
+  const life=streetLife(s.v);
+  s.hero.teleport(old.at,0);
+  expect(life.start('event/payday',{occurrence:1,step:'warning'})).toBe(true);
+  old.press();
+  expect(life.read('visit/payday')).toBeUndefined();
+  s.open.end();
+});
+
+test('a title return retries one interrupted wage without inventing a win or another shift',async()=>{
+  const box=new SaveShelf(), v=box.visit(), life=streetLife(v), key='visit/payday';
+  v.quests.save.over.push({id:'m19',how:'done'});
+  life.start(key,{occurrence:1,step:'carry'});
+  life.finish(key,1,{result:'won',choice:'late'});
+  const purse=v.earner.person.coins;
+  expect(()=>life.pay(key,1,'job',()=>{v.earner.person.coins+=50;throw Error('stopped');})).toThrow('stopped');
+  expect(v.earner.person.coins).toBe(purse);
+  v.keep();
+  const s=await scene('payday',box);s.go(.55);
+  const paid=s.v.earner.person.coins;
+  expect(paid).toBeGreaterThan(purse);
+  expect(streetLife(s.v).read(key)).toMatchObject({paid:['job']});
+  expect(streetLife(s.v).read(key)?.pending).toBeUndefined();
+  expect(streetLife(s.v).read('event/payday')).toBeUndefined();
+  expect(s.hands()).toHaveLength(0);
+  s.open.end();
+  const again=await scene('payday',box);again.go(.6);
+  expect(again.v.earner.person.coins).toBe(paid);again.open.end();
+});
+
