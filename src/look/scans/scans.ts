@@ -8,8 +8,7 @@
 // On the site the sharpest step is a file of its own (tools/cut-pictures.ts), 12.3 of the 17.6 MB. The game begins without
 // it, and a laptop fetches it once he can move: `sharpen`.
 import * as THREE from 'three/webgpu';
-import { decoders, type Idle } from '../../draw/idle';
-import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { decoder, type Decode } from '../decoder';
 import { texture } from 'three/tsl';
 import { whole } from '../../core/ktx-cut';
 import { fetched, mbit } from '../../core/line';
@@ -80,11 +79,11 @@ export class Scans {
   /** the files without their sharpest step, until that has come */ private readonly low = new Map<string, Uint8Array<ArrayBuffer>>();
   private readonly here = new Set<string>();
   private readonly sent = new Set<Kind>();
-  private readonly renderer: THREE.WebGPURenderer; private readonly loader: KTX2Loader; private readonly idle: Idle;
+  private readonly renderer: THREE.WebGPURenderer; private readonly unpack: Decode;
   /** bytes on the graphics chip */ bytes = 0;
   /** steps of sharpness left out: 0 on a laptop, 1 on a phone */
   private constructor(renderer: THREE.WebGPURenderer, private readonly skip: number) {
-    this.renderer = renderer; this.loader = new KTX2Loader().detectSupport(renderer); this.idle = decoders(this.loader);
+    this.renderer = renderer; this.unpack = decoder(renderer);
   }
 
   static async load(renderer: THREE.WebGPURenderer, ids: readonly string[], phone = false): Promise<Scans> {
@@ -137,7 +136,7 @@ export class Scans {
     if (!two) t.mipmaps!.splice(0, this.skip);
     return t;
   }
-  private decoded(file: Uint8Array<ArrayBuffer>): Promise<THREE.CompressedTexture> { return new Promise<THREE.CompressedTexture>((done, no) => { this.loader.parse(file.buffer, (t) => done(t as THREE.CompressedTexture), no); }).finally(() => { this.idle.rests(); }); }
+  private decoded(file: Uint8Array<ArrayBuffer>): Promise<THREE.CompressedTexture> { return this.unpack(file.buffer, 'scanned surface'); }
 
   /**
    * Fetches the sharpest step of all that is here, a layer at a time when it is their turn (finer.ts), into a new picture beside the old one, and shows it when
