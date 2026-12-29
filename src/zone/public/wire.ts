@@ -3,7 +3,7 @@ import type { Vec } from '../../core/hook';
 import type { Visit } from '../visit';
 import { streetLife, type StreetEntry, type StreetResult } from '../street-life';
 import events from '../parts/events';
-import { causes, deadline, eligible, eventKey, incidents, oldStop, where, type Address, type PublicCause } from './sites';
+import { causes, deadline, eligible, eventKey, incidents, oldStop, onFreight, resultAt, where, type Address, type PublicCause } from './sites';
 
 export type { PublicCause } from './sites';
 export interface PublicLead {
@@ -22,13 +22,15 @@ export interface PublicLead {
 const local = (id: PublicCause, s: Readonly<StreetEntry>, result: StreetResult, job?: Readonly<StreetEntry>): Address => {
   if ((id === 'one-tap' || id === 'on-the-cart') && result !== 'won') return oldStop(id, result, job?.occurrence === s.occurrence && !job.result);
   const site = where(id, { ...s, where: '', progress: 0 });
-  if (job?.occurrence === s.occurrence && !job.result) return { ...where(id, job), action: id === 'blackout' ? 'Check the upper contact' : 'Fasten the new line' };
+  if (job?.occurrence === s.occurrence && !job.result) return { ...where(id, { ...job, who: s.who }), action: id === 'blackout' ? 'Check the upper contact' : 'Fasten the new line' };
   return { ...site, action: result === 'won' ? 'See the next shift' : incidents[id].repair[result] };
 };
 function lead(v: Visit, id: PublicCause): PublicLead | undefined {
-  const { name, district, level, result, task, handle } = incidents[id], life = streetLife(v);
+  const { name, level, task, handle } = incidents[id], life = streetLife(v);
   const s = life.read(eventKey(id)), old = v.file.mine.get(events).been[id];
   if (!s && !old) return;
+  const district = id === 'blackout' && onFreight(s) ? 'porters-row' : incidents[id].district;
+  const result = resultAt(id, s);
   const base = { id, name, district, level, occurrence: s?.occurrence ?? 1 };
   const how = s ? s.result : old?.how;
   if (how) {
@@ -48,7 +50,8 @@ function lead(v: Visit, id: PublicCause): PublicLead | undefined {
 export function publicLead(visit: Visit, district: string): Readonly<PublicLead> | undefined {
   let last: PublicLead | undefined;
   for (const id of causes) {
-    if (incidents[id].district !== district) continue;
+    if (incidents[id].district !== district && !(id === 'blackout' && (district === 'porters-row' || district === 'rope-street')
+      && onFreight(streetLife(visit).read(eventKey(id))))) continue;
     const candidate = lead(visit, id);
     if (!candidate) continue;
     if (!candidate.outcome) return candidate;

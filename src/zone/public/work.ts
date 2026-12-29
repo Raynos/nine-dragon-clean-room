@@ -1,7 +1,7 @@
 // The part of a public incident that has no bodies. A press identifies a real stop. Time alone cannot win one.
 import type { Vec } from '../../core/hook';
 import type { StreetResult, StreetStep } from '../street-life';
-import { sites, market, type NewCause, type Address } from './sites';
+import { sites, freight, freightCrew, market, type NewCause, type Address } from './sites';
 
 export interface Hand { id: string; at: Vec; word: string; hold?: number; always?: boolean }
 export const distance = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
@@ -25,12 +25,15 @@ export class Work {
   private now = 0;
   private aid = false;
   private foes = false;
-  constructor(readonly id: NewCause) {}
+  readonly route: readonly Address[];
+  constructor(readonly id: NewCause, readonly porters = false) {
+    this.route = porters ? freight : sites[id];
+  }
   get joined(): boolean { return this.mode !== 'warning'; }
   get rallied(): boolean { return this.mode === 'carriers'; }
-  get stop(): Address { return sites[this.id][Math.min(this.index, sites[this.id].length - 1)]!; }
+  get stop(): Address { return this.route[Math.min(this.index, this.route.length - 1)]!; }
   get boats(): number { return this.index >= 6 ? 6 : this.index >= 4 ? 5 : this.index >= 2 ? 1 : 0; }
-  get haul(): number { return this.index === 3 ? 28 : 14; }
+  get haul(): number { return this.porters ? 8 : this.index === 3 ? 28 : 14; }
   get passes(): number { return Math.floor(this.wind / 12); }
   get swing(): number { return (this.wind % 12) / 12; }
   get catchable(): boolean { return Math.abs(this.wind % 12 - 6) <= (this.aid ? 2.9 : 1.65); }
@@ -41,17 +44,17 @@ export class Work {
   }
   save(): StreetStep {
     return { step: this.mode, where: this.stop.landmark, progress: this.index, due: this.due, grace: null,
-      windup: Math.round(60 * this.wind) / 60, who: this.id === 'blackout' ? String(this.shape) : '',
+      windup: Math.round(60 * this.wind) / 60, who: this.porters ? 'freight' : this.id === 'blackout' ? String(this.shape) : '',
       load: String(this.id === 'lamp-line' ? this.dark : this.faults) };
   }
   restore(s: Readonly<StreetStep>): void {
     this.mode = moving.find(m => m === s.step) ?? 'warning';
-    this.index = clamp(Math.floor(s.progress ?? 0), sites[this.id].length - 1);
+    this.index = clamp(Math.floor(s.progress ?? 0), this.route.length - 1);
     this.wind = s.windup ?? 0; this.due = s.due ?? 0;
     this.shape = clamp(Math.floor(Number(s.who) || 0), 2);
     if (this.id === 'lamp-line') this.dark = clamp(Math.floor(Number(s.load) || 0), Math.min(3, this.index));
     else this.faults = clamp(Math.floor(Number(s.load) || 0), 3);
-    if (this.mode === 'secured') { this.index = sites[this.id].length; this.result = 'won'; }
+    if (this.mode === 'secured') { this.index = this.route.length; this.result = 'won'; }
     if (this.mode === 'failed') this.result = 'lost';
   }
   /** A new group only at a handoff. A resumed stop brings its saved survivors instead. */
@@ -82,6 +85,14 @@ export class Work {
         return [hand('work', at, catchIt && !this.catchable ? this.id === 'payday' ? 'Watch for the brass band' : 'Wait for the slack' : action, this.index === 3 ? 1.6 : undefined, true)];
       }
       case 'blackout':
+        if (this.porters) {
+          if (this.index === 2) return [hand('work', at, this.catchable ? action : 'Watch for the white loop')];
+          if (this.index === 3 && this.mode !== 'guard') return [
+            hand('rally', freightCrew, 'Call two porters onto the brake', 1.3),
+            hand('work', at, 'Challenge the freight collector'),
+          ];
+          return [hand('work', at, action, this.index ? 1.15 : undefined)];
+        }
         if (this.mode === 'inspect') return FEEDS.map((p, i) => hand('feed-' + i, p, 'Isolate ' + shapes[i], 0.45));
         if (this.index === 2 && this.mode !== 'guard') return [
           hand('rally', crew, 'Ask the carriers to stand together', 1.4),
@@ -91,6 +102,13 @@ export class Work {
     }
   }
   get line(): string {
+    if (this.porters) {
+      if (this.mode === 'pull') return 'Stay with the wheel while the freight lamp rises';
+      if (this.index === 2) return this.catchable ? 'Catch the white loop now' : 'Watch for the white loop · ' + (3 - this.faults) + ' brake pins';
+      if (this.index === 3 && this.mode !== 'guard') return 'Rally two porters outside or confront the collector at the drum';
+      if (this.index === 4) return 'Hook up to the dry goods gallery · throw the contact';
+      return this.stop.action;
+    }
     if (this.mode === 'pull') return 'Hold the wheel until the lashings clear the rail';
     if (this.id === 'lamp-line' && this.dark) return 'Replace the broken lamps before three go dark together';
     if (this.id === 'the-knot' && this.joined && this.wind > 9) return 'Take up the slack at the next cleat';
@@ -109,7 +127,7 @@ export class Work {
   }
   private forward(): boolean {
     this.index++; this.wind = 0;
-    if (this.index >= sites[this.id].length) this.finish('won');
+    if (this.index >= this.route.length) this.finish('won');
     else if (!this.rallied) this.mode = 'joined';
     return true;
   }
@@ -129,12 +147,17 @@ export class Work {
         if (this.index === 2 && !this.catchable) return false;
         break;
       case 'blackout':
-        if (!this.joined) { this.mode = 'inspect'; return true; }
+        if (!this.porters && !this.joined) { this.mode = 'inspect'; return true; }
+        if (this.porters && this.index === 1) { this.mode = 'pull'; this.wind = 0; return true; }
+        if (this.porters && this.index === 2 && !this.catchable) {
+          if (++this.faults === 3) this.finish('lost');
+          return false;
+        }
         if (this.mode === 'inspect' && id !== 'feed-' + this.shape) {
           if (++this.faults >= 3) this.finish('lost');
           return false;
         }
-        if (this.index === 2) {
+        if (this.index === (this.porters ? 3 : 2)) {
           if (id === 'rally' || this.aid) this.mode = 'carriers';
           else if (this.mode !== 'guard') { this.mode = 'guard'; return true; }
           else if (this.foes) return false;
@@ -148,9 +171,11 @@ export class Work {
     if (this.result) return;
     if (now >= this.due) { this.finish(this.joined ? 'lost' : 'left'); return; }
     if (!this.joined) return;
-    if (this.id === 'last-boat-up' && this.mode === 'pull') {
+    if ((this.id === 'last-boat-up' || this.porters) && this.mode === 'pull') {
       if (distance(hero, this.stop.at) <= 3.5 && !foes) this.wind += dt * (aid ? 1.35 : 1);
       if (this.wind >= this.haul) this.forward();
+    } else if (this.porters && this.index === 2) {
+      this.wind = (this.wind + dt) % 12;
     } else if (this.id === 'lamp-line') {
       if (foes && !aid) this.wind += dt;
       while (this.wind >= 10) {

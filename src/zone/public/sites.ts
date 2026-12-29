@@ -6,6 +6,8 @@ import { on, toCity } from '../../districts/the-well/where';
 import { spot, SHELF, HOIST } from '../../districts/west-market/where';
 import { ROW } from '../../districts/hanging-village/where';
 import { middle, STREET } from '../../districts/kite-roofs/where';
+import { HALL } from '../../districts/porters-row/plan';
+import { LEVELS, on as terrace } from '../../districts/rope-street/where';
 import type { Visit } from '../visit';
 import type { StreetEntry, StreetResult } from '../street-life';
 
@@ -88,6 +90,24 @@ export const hoist = (high: boolean): Vec => {
   return point(x, SHELF + (high ? 16.5 : 9.9), z);
 };
 const stop = (at: Vec, landmark: string, action: string): Address => ({ at, landmark, action });
+export const freightAt = (level: 0 | 1 | 2, out = 1.23, along = 3.75): Vec => {
+  const [x, z] = terrace(out, along); return point(x, LEVELS[level] + .05, z);
+};
+export const freight = [
+  stop(point(-220.6, 250.13, 181.7), 'The freight gate', 'Take the porters’ pennant'),
+  stop(freightAt(2), 'The second landing below', 'Winch up the freight lamp'),
+  stop(freightAt(1), 'The middle landing', 'Catch the white loop as it passes'),
+  stop(point(HALL.front - 2.2, 250.05, HALL.z), 'The hall drum', 'Route the lamp past the drum'),
+  stop(point(HALL.back + 2.1, 254.29, HALL.z + 1.42), 'The dry goods gallery', 'Throw the overhead contact'),
+] as const;
+export const freightCrew = point(HALL.front + 1.8, 250.05, HALL.z + 1.82);
+export const freightReport: Record<StreetResult, string> = {
+  won: 'The freight lamp is up. The hall crew set a meal by the drum.',
+  lost: 'The freight hall stayed dark. Two porters carried every bale.',
+  left: 'A line of hand lamps led to the freight gate. The gallery closed early.',
+};
+export const onFreight = (s: Readonly<Pick<StreetEntry, 'who'>> | undefined): boolean => s?.who === 'freight';
+export const resultAt = (id: PublicCause, s?: Readonly<StreetEntry>) => id === 'blackout' && onFreight(s) ? freightReport : incidents[id].result;
 export function oldStop(id: 'on-the-cart' | 'one-tap', how: 'left' | 'lost', second: boolean): Address {
   const action = incidents[id].repair[how];
   if (id === 'one-tap') return second
@@ -147,7 +167,11 @@ export const sites: Record<NewCause, readonly Address[]> = {
 export const where = (id: PublicCause, s: Readonly<StreetEntry>): Address => {
   if (id === 'on-the-cart') return stop(cart(s.progress), 'The bed cart', s.who === 'grabbing' ? 'Pull him off the cart' : 'Take the handles');
   if (id === 'one-tap') return stop(tap, 'The public tap', s.step === 'warning' ? 'Turn on the tap' : 'Keep the lock carrier back');
-  const list = sites[id];
-  return list.find(a => a.landmark === s.where) ?? list[Math.min(list.length - 1, Math.floor(s.progress ?? 0))]!;
+  const list = id === 'blackout' && onFreight(s) ? freight : sites[id];
+  const i = Math.min(list.length - 1, Math.floor(s.progress ?? 0));
+  if (id === 'lamp-line' && !s.result && Number(s.load) > 0) {
+    return { ...list[Math.max(0, i - Math.floor(Number(s.load)))]!, action: 'Replace the broken lamp' };
+  }
+  return list[i]!.landmark === s.where ? list[i]! : list.find(a => a.landmark === s.where) ?? list[i]!;
 };
 export const deadline = (s: Readonly<StreetEntry>): number => Math.min(s.due ?? Infinity, s.grace ?? Infinity);

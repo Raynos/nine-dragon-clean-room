@@ -1,13 +1,23 @@
 import { streetLife } from '../street-life';
 import type { Visit } from '../visit';
 import { newSignal } from './away';
-import { causes, eventKey, incidents, type PublicCause } from './sites';
+import { causes, eventKey, incidents, onFreight, type PublicCause } from './sites';
 
 /** One physical street owns the work. A worker crossing into the bridge's card retains the same occurrence. */
 export function daysWork(v: Visit, district: string): PublicCause[] {
+  if (district === 'west-market' || district === 'porters-row' || district === 'rope-street') {
+    const life = streetLife(v), cut = life.read(eventKey('blackout')), active = cut && !cut.result;
+    if (district === 'rope-street') return active && onFreight(cut) ? ['blackout'] : [];
+    if (district === 'porters-row') return active && !onFreight(cut) ? [] : ['blackout'];
+    if (active && onFreight(cut)) return ['on-the-cart'];
+  }
   if (district === 'cloud-gardens') {
     const cage = streetLife(v).read(eventKey('payday'));
-    return cage && (!cage.result || streetLife(v).read('mend/payday')?.step === 'carry') ? ['payday'] : [];
+    const carrying = ['mend/', 'visit/'].some(key => {
+      const job = streetLife(v).read(key + 'payday');
+      return job?.step === 'carry' && !job.result;
+    });
+    return (cage && !cage.result) || carrying ? ['payday'] : [];
   }
   return causes.filter(id => incidents[id].district === district);
 }

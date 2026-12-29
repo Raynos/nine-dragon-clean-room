@@ -13,8 +13,9 @@ import events from '../../src/zone/parts/events';
 import news from '../../src/zone/parts/news';
 import { street } from '../../src/zone/people';
 import { Stage, buildEvent } from '../../src/zone/public/stage';
-import { sites, incidents, eventKey, type NewCause } from '../../src/zone/public/sites';
+import { sites, incidents, eventKey, freight, type NewCause } from '../../src/zone/public/sites';
 import { advanceAway, aftermath } from '../../src/zone/public/away';
+import { emergency, hoistStopped } from '../../src/zone/public/circuit';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
 import { rig } from '../bot';
@@ -22,12 +23,13 @@ import { Ring } from '../combat/ring';
 
 afterEach(() => { street.event = street.soon = street.runs = null; street.posts.clear(); });
 
-async function scene(id: NewCause, shelf = new SaveShelf()) {
-  const v = shelf.visit(), { level, district, after } = incidents[id];
+async function scene(id: NewCause, shelf = new SaveShelf(), district = incidents[id].district) {
+  const v = shelf.visit(), { level, after } = incidents[id];
   v.earner.person.level = level;
   if (after && !v.quests.done(after)) v.quests.save.over.push({ id: after, how: 'done' });
-  if (id === 'blackout' || id === 'the-knot') v.city.tick(v.city.clock.until(20));
-  const a = sites[id][0]!.at, extra = sites[id].filter(s => s.at.y > a.y + 2);
+  if ((id === 'blackout' || id === 'the-knot') && v.city.clock.between(6, 19, v.hour)) v.city.tick(v.city.clock.until(20));
+  const route = id === 'blackout' && district !== 'west-market' ? freight : sites[id];
+  const a = route[0]!.at, extra = route.filter(s => Math.abs(s.at.y - a.y) > 2);
   const floor = await rig([{ x: a.x, y: a.y - 0.55, z: a.z, hx: 90, hy: 0.5, hz: 90 },
     ...extra.map(({ at: p }) => ({ x: p.x, y: p.y - .15, z: p.z, hx: 1.6, hy: .1, hz: 1.6 }))]);
   const nav = new GridNav(floor.phys, { min: { x: a.x - 55, y: a.y - 1.5, z: a.z - 55 }, max: { x: a.x + 55, y: a.y + 3, z: a.z + 55 } });
@@ -165,3 +167,27 @@ test('the keepers can catch a real slack interval and finish on the hand winch',
   expect(s.fight.foes).toHaveLength(0);
   s.open.end();
 }, 60000);
+
+test('one freight shift survives two real district handoffs, reload, a timed catch and the hall contact', async () => {
+  const source = await scene('blackout', new SaveShelf(), 'porters-row');
+  expect(source.go(3, () => source.big.on)).toBe(true);
+  source.handle();
+  const due = source.stage.work.due;
+  expect(emergency()).toBe(true); expect(hoistStopped()).toBe(false);
+  source.open.end();
+  expect(emergency()).toBe(false);
+  const low = await scene('blackout', source.shelf, 'rope-street');
+  expect(low.go(3, () => low.big.on)).toBe(true);
+  expect(low.stage.work.index).toBe(1);
+  low.handle();
+  expect(low.go(12, () => low.stage.work.index === 2)).toBe(true);
+  expect(low.go(9, () => low.stage.work.catchable)).toBe(true);
+  low.handle(); expect(low.stage.work.index).toBe(3); low.open.end();
+  const hall = await scene('blackout', source.shelf, 'porters-row');
+  expect(hall.go(3, () => hall.big.on)).toBe(true);
+  expect(hall.stage.work.due).toBeCloseTo(due);
+  hall.handle('rally'); hall.handle();
+  expect(aftermath(hall.v, 'blackout')).toMatchObject({ occurrence: 1, result: 'won', who: 'freight' });
+  expect(emergency()).toBe(false);
+  hall.open.end();
+}, 90000);

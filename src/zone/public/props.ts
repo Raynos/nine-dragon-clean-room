@@ -181,3 +181,28 @@ export const flagPost: Draw = s => {
   post(true)(s);
   s.at([0, 1.08, 0], 0, () => flag(s));
 };
+
+export const freightLines: Draw = s => {
+  for (const z of [-.21, .21]) s.tube([[0, -.38, z], [0, 38.49, z]], .027, rope, 6);
+  for (const high of [0, 17.5, 35]) {
+    s.tube([[-1.55, high - .3, -.41], [-1.55, high + 3.55, -.41], [.17, high + 3.55, -.41]], .063, iron, 7);
+    s.tube([[-1.55, high, -.42], [-.06, high + 3.53, -.42]], .043, P.wood, 6);
+    s.tube([[0, high + 3.39, -.49], [0, high + 3.39, .37]], .15, gold, 10, true);
+    for (const h of [.1, .85, 1.36]) s.tube([[-1.55, high + h, -.41], [-1.55, high + h + .09, -.41]], .086, h > 1 ? chalk : gold, 6);
+  }
+};
+export const freightBasket: Draw = s => {
+  s.tube([[0, 0, 0], [0, .06, 0]], .28, P.wood, 10, true);
+  for (let n = 0; n < 10; n++) {
+    const t = n * Math.PI / 5, x = Math.sin(t) * .25, z = Math.cos(t) * .25;
+    s.tube([[x, .05, z], [x, .49, z]], .022, n % 2 ? gold : P.wood, 5);
+  }
+  for (const y of [.06, .44]) s.tube([[0, y, 0], [0, y + .048, 0]], .28, y > .1 ? chalk : gold, 10);
+  s.at([0, .06, 0], 0, () => lamp(true)(s));
+  for (const z of [-.21, .21]) s.tube([[-.24, .45, 0], [0, .98, z], [.24, .45, 0]], .024, rope, 5);
+};
+export const loop = (band: boolean): Draw => s => {
+  hoop(s, .205, 0, .043, band ? chalk : gold);
+  s.tube([[0, -.4, 0], [0, -.21, 0]], .039, rope, 5);
+  if (band) for (const i of [-1, 0, 1]) s.box([i * .085 - .022, .151, -.05], [i * .085 + .022, .256, .05], chalk);
+};

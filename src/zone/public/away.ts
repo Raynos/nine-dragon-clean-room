@@ -5,7 +5,7 @@ import hour from '../parts/hour';
 import news from '../parts/news';
 import { streetLife, type StreetEntry, type StreetResult } from '../street-life';
 import type { Visit } from '../visit';
-import { causes, deadline, eligible, eventKey, incidents, over, type PublicCause } from './sites';
+import { causes, deadline, eligible, eventKey, incidents, onFreight, over, resultAt, type PublicCause } from './sites';
 
 const memory = (id: PublicCause): string => 'street-record/' + id;
 export const aftermath = (v: Visit, id: PublicCause): Readonly<StreetEntry> | undefined => streetLife(v).read(memory(id));
@@ -22,28 +22,30 @@ export function newSignal(v: Visit, id: PublicCause): boolean {
 export function report(v: Visit, id: PublicCause, how: StreetResult, at = v.city.clock.now): void {
   const life = streetLife(v), key = memory(id), original = life.read(eventKey(id));
   if (!original?.result) return;
-  const { occurrence, step, where, progress, result, repaired } = original;
-  if (life.start(key, { occurrence, step, where, progress, at })) {
+  const { occurrence, step, where, who, progress, result, repaired } = original;
+  if (life.start(key, { occurrence, step, where, who, progress, at })) {
     life.finish(key, occurrence, { result, news: 'street-' + id });
   }
   const last = life.read(key);
   if (!last || last.occurrence !== occurrence) return;
-  const { district, result: reports } = incidents[id];
+  const district = id === 'blackout' && onFreight(original) ? 'porters-row' : incidents[id].district;
+  const reports = resultAt(id, original);
   const tell = (word: string) => new News(v.file.mine.get(news), {}, v.city.clock).tell('street-' + id, district, word, at);
   if (last.news) { tell(reports[result]); life.reported(key, occurrence, last.news); }
   if (how === 'won' && repaired && life.mend(key, occurrence, repaired)) tell(reports[result] + ' The neighbours finished the repair.');
 }
 const endOfNight = (v: Visit): boolean => {
   const life = streetLife(v), last = life.read(memory('blackout'));
-  if (!last?.result || !daylight(v) || !life.start('dawn/blackout', { occurrence: last.occurrence, step: 'roll-call', progress: last.progress })) return false;
+  if (!last?.result || !daylight(v) || !life.start('dawn/blackout', { occurrence: last.occurrence, step: 'roll-call', progress: last.progress, who: last.who })) return false;
   const choice = last.result === 'won' ? 'meal' : last.result === 'left' ? 'lamps' : 'pairs';
   return life.finish('dawn/blackout', last.occurrence, { result: 'won', choice });
 };
 /** Only the unfinished cut from this night affects the switches. An old failure never cuts the next evening. */
-export function unlit(v: Visit): boolean {
+export function unlit(v: Visit, district?: string): boolean {
   if (daylight(v) || v.file.mine.get(hour).held !== null || over(v, 'blackout')) return false;
   const life = streetLife(v), current = life.read(eventKey('blackout'));
   if (!current || current.result === 'won' || current.repaired) return false;
+  if (district && district !== (onFreight(current) ? 'porters-row' : 'west-market')) return false;
   if (!current.result) return true;
   return life.read('dawn/blackout')?.occurrence !== current.occurrence;
 }

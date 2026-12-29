@@ -42,9 +42,12 @@ export class Crew {
   private active = false;
   private request = 0;
   private elapsed = 0;
-  constructor(private o: Zone, private id: NewCause) {
+  constructor(private o: Zone, private id: NewCause, private porters = false) {
     this.cast = new Cast(o.game); this.hand = new LampsHeld(o.game.scene);
   }
+  private by = (i: number, n: number): Vec => this.porters
+    ? point(-236.45 - Math.min(4, i) * 1.42, 250.05, 177.86 + n * 1.72)
+    : follow(this.id, i, !!n);
   async prepare(warm: Warm): Promise<void> {
     for (const n of [0, 1]) {
       const name = this.id + n;
@@ -55,7 +58,7 @@ export class Crew {
   place(i: number): void {
     this.active = true; this.request = i; this.index = [i, i];
     for (const n of [0, 1]) {
-      const a = follow(this.id, i, !!n), b = follow(this.id, i + 1, !!n);
+      const a = this.by(i, n), b = this.by(i + 1, n);
       this.cast.put(this.id + n, { ...a, facing: Math.atan2(b.x - a.x, b.z - a.z) });
     }
   }
@@ -65,9 +68,9 @@ export class Crew {
     this.request = to;
     for (const n of [0, 1]) {
       const body = this.cast.get(this.id + n), i = this.index[n]!;
-      if (i !== this.request && distance(body.pos, follow(this.id, i, !!n)) < 0.85) {
+      if (i !== this.request && distance(body.pos, this.by(i, n)) < 0.85) {
         const next = this.index[n] = i + Math.sign(this.request - i);
-        const at = follow(this.id, next, !!n), dest = follow(this.id, next + 1, !!n);
+        const at = this.by(next, n), dest = this.by(next + 1, n);
         body.goes(at.x, at.z, Math.atan2(dest.x - at.x, dest.z - at.z), n ? 1.55 : 1.82);
       }
     }

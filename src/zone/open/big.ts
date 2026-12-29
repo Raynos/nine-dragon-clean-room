@@ -57,7 +57,14 @@ async function start(o: Zone, id: PublicCause): Promise<Big | null> {
   let big: Big | null = null;
   const staged = await event.makes(o, () => { big?.mends(); });
   if (id === 'on-the-cart' || id === 'one-tap') oldRepair(o, id, staged, () => big?.mends());
-  if (owner !== o.ground.id) staged.can = () => false;
+  if (owner !== o.ground.id && !(id === 'blackout' && o.ground.id === 'porters-row')) staged.can = () => false;
+  if (id === 'on-the-cart') {
+    const can = staged.can.bind(staged), life = streetLife(o.visit);
+    staged.can = () => {
+      const cut = life.read('event/blackout');
+      return (!cut || !!cut.result) && can();
+    };
+  }
   return big = new Big(o, event, staged);
 }
 export default {

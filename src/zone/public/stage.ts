@@ -4,7 +4,7 @@ import { street } from '../people';
 import type { Offer, Zone } from '../open';
 import { streetLife, type StreetEntry, type StreetStep } from '../street-life';
 import { aftermath, missed, newSignal, report, unlit } from './away';
-import { deadline, eventKey, incidents, over, sites, type NewCause } from './sites';
+import { deadline, eventKey, freightReport, incidents, onFreight, over, type NewCause } from './sites';
 import { Work, distance, handReach, type Hand } from './work';
 import { atEnd } from './wire';
 import { Waves } from './waves';
@@ -33,9 +33,10 @@ export class Stage implements Staged {
   private clears = 0;
   private readonly life;
   private constructor(private o: Zone, readonly id: NewCause, private mend: () => void) {
-    this.work = new Work(id); this.waves = new Waves(o, id);
+    const porters = id === 'blackout' && o.ground.id !== 'west-market';
+    this.work = new Work(id, porters); this.waves = new Waves(o, id, porters);
     this.life = streetLife(o.visit); this.last = this.played;
-    this.set = new PublicScene(o, id);
+    this.set = new PublicScene(o, id, porters);
   }
   static async of(o: Zone, id: NewCause, mend: () => void): Promise<Stage> {
     const stage = new Stage(o, id, mend);
@@ -48,10 +49,11 @@ export class Stage implements Staged {
   can(): boolean {
     const { id, o } = this;
     if (o.beside || !this.set.ready || !newSignal(o.visit, id) || o.step < 45 || this.clears > 0) return false;
-    const job = this.life.read('mend/' + id) ?? this.life.read('visit/' + id);
-    if (job && !job.result) return false;
+    for (const from of ['mend/', 'visit/']) {
+      const job = this.life.read(from + id); if (job && !job.result) return false;
+    }
     if (id === 'blackout' && this.life.read('event/on-the-cart')?.result === undefined && this.life.read('event/on-the-cart')) return false;
-    return distance(this.hero, sites[id][0]!.at) < (id === 'runaway' ? 150 : 110);
+    return distance(this.hero, this.work.route[0]!.at) < (id === 'runaway' ? 150 : 110);
   }
   begins(): void {
     this.work.begin(this.played, this.o.clock.seed);
@@ -93,6 +95,7 @@ export class Stage implements Staged {
     const ok = work.act(h.id, this.hero);
     if (ok && (work.index !== index || work.mode !== mode)) this.waves.send(work.waves(), work.stop.at);
     if (!ok && h.id.startsWith('feed-')) o.mmo.note({ type: 'say', text: 'The spare fuse blew. Feel the mark on the cover.' });
+    if (!ok && work.porters && work.index === 2) o.mmo.note({ type: 'say', text: 'One brake pin snapped. Wait for the white loop.' });
     o.game.sound(ok ? h.id === 'relight' ? 'cup' : 'lever' : 'hit_metal', h.at);
     this.refresh(); this.checkpoint();
   }
@@ -103,14 +106,14 @@ export class Stage implements Staged {
     if (key === this.shown) return;
     const name = incidents[id].name, hands = work.actions(), at = hands.length === 1 ? hands[0]!.at : work.stop.at;
     // The actual offer object must survive the whole hold, including changes to a clock or a live cue.
-    const timed = id === 'payday' || id === 'runaway';
+    const timed = id === 'payday' || id === 'runaway' || work.porters;
     const route = [work.mode, work.index, work.dark, timed && work.catchable, work.faults].join('|');
     if (route !== this.route) {
       this.route = route;
       o.offers(hands.map((h): Offer => ({ ...h, id: id + '-' + h.id, first: true, reach: handReach(h.id), press: () => this.act(h) })));
       o.marks([{ id, name: work.stop.landmark, at, kind: 'goal', rim: true }]);
     }
-    const lines = [{ text: work.line }, { text: Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' · ' + work.stop.landmark, have: work.index, of: sites[id].length }];
+    const lines = [{ text: work.line }, { text: Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' · ' + work.stop.landmark, have: work.index, of: work.route.length }];
     o.tasks([{ id, kind: 'event', name, at, lines }]);
     this.shown = key;
   }
@@ -125,7 +128,7 @@ export class Stage implements Staged {
     const how = work.result ?? (over(o.visit, id) || (work.joined && o.fight.fighter.down) ? this.leaves() : null);
     if (how) {
       this.clear(); waves.disperse(); this.clears = 9; this.route = '';
-      set.finish(how, work); o.mmo.note({ type: 'say', text: incidents[id].result[how] }); return how;
+      set.finish(how, work); o.mmo.note({ type: 'say', text: (work.porters ? freightReport : incidents[id].result)[how] }); return how;
     }
     set.update(dt, work); this.refresh();
     return null;
@@ -142,7 +145,7 @@ export class Stage implements Staged {
     if (this.route === code) return;
     this.clear(); this.route = code;
     if (!show) return;
-    const first = sites[id][0]!, last = sites[id].at(-1)!;
+    const first = this.work.route[0]!, last = this.work.route.at(-1)!;
     const at = second ? last.at : first.at;
     const word = second ? (id === 'blackout' ? 'Check the upper contact' : 'Fasten the new line')
       : late ? lateJobs[id] : check ? 'Inspect the saved mechanism' : incidents[id].repair[how === 'lost' ? 'lost' : 'left'];
@@ -164,6 +167,9 @@ export class Stage implements Staged {
   rests(dt: number, been: Been | null): void {
     if (this.clears > 0 && (this.clears -= dt) <= 0) this.waves.end();
     const s = this.life.read(eventKey(this.id));
+    if (this.id === 'blackout' && onFreight(s) !== this.work.porters) {
+      this.set.rest(dt, undefined, false, false, true); return;
+    }
     this.set.rest(dt, s?.result ?? been?.how, !!s?.repaired, this.id === 'blackout' && unlit(this.o.visit), this.paused);
     this.returns(been);
   }

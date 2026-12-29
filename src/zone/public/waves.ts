@@ -4,7 +4,7 @@ import type { Den } from '../../foes/dens';
 import { OWN } from '../../foes/kinds';
 import { remaining } from '../big';
 import type { Zone } from '../open';
-import { cable, incidents, knot, market, quay, sites, type NewCause } from './sites';
+import { cable, incidents, knot, market, point, quay, sites, type NewCause } from './sites';
 
 const roles: Record<NewCause, readonly string[]> = {
   'last-boat-up': ['hookman', 'runner'], 'lamp-line': ['lampbreaker', 'slinger'], 'the-knot': ['cleaver', 'runner', 'docker'],
@@ -23,16 +23,17 @@ const entrances = (id: NewCause): readonly Vec[] => {
 export class Waves {
   private readonly gangs = new Map<string, Den>();
   private serial = 0;
-  constructor(private o: Zone, private id: NewCause) {
+  constructor(private o: Zone, private id: NewCause, private porters = false) {
     if (roles[id].length) void o.game.readies?.(Object.fromEntries(roles[id].map(kind => [kind, id === 'payday' ? 2 : 1])))?.catch(() => undefined);
   }
   send(list: readonly string[], at: Vec): void {
     const { o, id, gangs } = this, { level, name, district } = incidents[id];
     const kinds = list.filter(k => roles[id].includes(k) && OWN[k]).slice(0, 6);
     if (!kinds.length) return;
-    const [a, b] = entrances(id) as readonly [Vec, Vec], hero = o.game.hero.pos;
+    const doors = this.porters ? [point(-233, 250.05, 176.5), point(-224, 250.13, 184.9)] : entrances(id);
+    const [a, b] = doors as readonly [Vec, Vec], hero = o.game.hero.pos;
     const from = (p: Vec) => Math.hypot(p.x - hero.x, p.z - hero.z);
-    const far = from(a) >= from(b) ? a : b, bounds = [...entrances(id), at, hero];
+    const far = from(a) >= from(b) ? a : b, bounds = [...doors, at, hero];
     const x = bounds.map(p => p.x), z = bounds.map(p => p.z);
     const den: Den = {
       id: district + '.' + id + '.' + this.serial++, name, level: Math.min(level + 2, Math.max(level, o.haul.level)),

@@ -8,7 +8,8 @@ import type { Zone } from '../open';
 import { Props } from '../stories/props';
 import { Warm } from '../warm';
 import { Crew } from './cast';
-import { brake } from './circuit';
+import { brake, freightBrake } from './circuit';
+import { Freight } from './freight';
 import { cable, knot, market, point, quay, road, sites, type NewCause } from './sites';
 import { FEEDS, type Work } from './work';
 import * as art from './props';
@@ -27,8 +28,10 @@ export class PublicScene {
   private t = 0;
   private dark = false;
   private release?: () => void;
-  constructor(private o: Zone, private id: NewCause) {
-    this.props = new Props(o.game); this.crew = new Crew(o, id);
+  private readonly freight?: Freight;
+  constructor(private o: Zone, private id: NewCause, porters = false) {
+    if (porters) this.freight = new Freight();
+    this.props = new Props(o.game); this.crew = new Crew(o, id, porters);
     this.warm = new Warm(o.game.camera, g => this.props.makes(g));
   }
   async prepare(): Promise<void> {
@@ -93,6 +96,7 @@ export class PublicScene {
         add('coil', art.post(false), point(131.5, 330.12, -120.45));
         break;
       case 'blackout':
+        if (this.freight) { this.freight.make(add); break; }
         FEEDS.forEach((p, i) => {
           add('off' + i, art.switchbox(i, false), p, -1.3);
           add('on' + i, art.switchbox(i, true), p, -1.3);
@@ -118,7 +122,9 @@ export class PublicScene {
   private hide(): void { for (const g of Object.values(this.groups)) g.visible = false; }
   private light(dark: boolean): void {
     if (this.id !== 'blackout' || dark === this.dark) return;
-    this.dark = dark; brake(dark); power('west-market', !dark, dark ? 2.8 : 1.5);
+    this.dark = dark;
+    if (this.freight) freightBrake(dark); else brake(dark);
+    power(this.freight ? 'porters-row' : 'west-market', !dark, dark ? 2.8 : 1.5);
   }
   private cover(): void {
     if (this.id !== 'payday' || this.release) return;
@@ -189,6 +195,7 @@ export class PublicScene {
       }
       case 'blackout':
         this.light(cut);
+        if (this.freight) { this.freight.look(on, t, work, how, cut); break; }
         for (let i = 0; i < 3; i++) {
           on('pattern' + i, live && n === 0 && i === work?.shape);
           on('off' + i, live && (!n || i !== work?.shape)); on('on' + i, live && n > 0 && i === work?.shape);
@@ -215,7 +222,7 @@ export class PublicScene {
     this.t += dt;
     const key = [how, repaired, cut, paused].join('|');
     if (this.state !== key) { this.hide(); this.crew.hide(); this.state = key; }
-    if (!how) return;
+    if (!how) { this.light(false); return; }
     this.warm.stop();
     this.look(undefined, how, repaired, cut && !paused);
     if (cut && !paused) {

@@ -8,7 +8,7 @@ import { street, type Called } from '../people';
 import { Quarrel } from '../quarrel';
 import { Thief } from '../thief';
 import { inStreet, settled } from './trouble';
-import { hoistStopped } from '../public/circuit';
+import { emergency } from '../public/circuit';
 
 interface Happening { id: string; /** is this the place and the time for it? */ can(o: Zone, at: Vec): boolean; /** it is on: once a tick, until it says that it is over, or that it could not come ('none'); `end`: he leaves the city meanwhile */ begin(o: Zone): ((dt: number) => boolean | 'none') & { end?(): void } }
 /** s: before the first one, and between the end of one and the next */
@@ -46,7 +46,7 @@ function laugher(o: Zone): (t: number) => void {
 }
 let failed = -Infinity;
 const cut: Happening = {
-  id: 'power', can: (o, at) => !hoistStopped() && !!whose(at, null)?.fails && o.step > HAPPENS.story && o.clock.now - failed > HAPPENS.holds,
+  id: 'power', can: (o, at) => !emergency() && !!whose(at, null)?.fails && o.step > HAPPENS.story && o.clock.now - failed > HAPPENS.holds,
   begin(o) {
     const { pos } = o.game.hero, id = whose(pos, null)!.id, went = power(id, false); let left = between(HAPPENS.dark, Math.random()), back = !went;
     // (not at him: at the lanterns further on, over the longer side of the street)

@@ -10,7 +10,7 @@ import { Props } from '../stories/props';
 import { streetLife, type StreetResult } from '../street-life';
 import { aftermath } from './away';
 import { worker } from './cast';
-import { causes, incidents, type PublicCause } from './sites';
+import { causes, freightReport, incidents, onFreight, type PublicCause } from './sites';
 import { distance } from './work';
 import * as art from './props';
 
@@ -136,6 +136,7 @@ export async function receiving(o: Zone, id: PublicCause): Promise<Running> {
       a.name = 'witness/' + id + '/' + how; a.visible = true;
     }
     void p.readies().catch((e: unknown) => { if (last === stamp) console.warn('Receiving street', e); });
+    const fromHall = id === 'blackout' && onFreight(event);
     const [word, words] = account[how], key = 'witness/' + id;
     o.offers([{ id: key, word, at, reach: 1.65, press() {
       if (last !== stamp || o.played || o.busy || o.mmo.shop || distance(at, o.game.hero.pos) > 1.8) return;
@@ -143,7 +144,8 @@ export async function receiving(o: Zone, id: PublicCause): Promise<Running> {
         life.finish(key, event.occurrence, { result: how });
         o.soon();
       }
-      o.mmo.note({ type: 'say', text: fixed ? account.mend : words });
+      const thanks = id === 'blackout' && how !== 'won' && (event.progress ?? 0) > 0 ? ' They counted your help on the lower shift.' : '';
+      o.mmo.note({ type: 'say', text: (fixed ? account.mend : fromHall ? freightReport[how] : words) + thanks });
       o.game.sound(market ? 'cup' : 'block', at);
       if (market) o.mmo.shop = stall({ id: counter.id, name: 'The third boat', word: 'Hot from the winch road' },
         ['beef-noodles', 'wonton-soup'], o.visit, dish => { eaten = dish; o.mmo.shop = null; o.soon(); });
