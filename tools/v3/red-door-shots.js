@@ -35,8 +35,10 @@ for(const [i,[x,z,face]] of [[169.26,64.15,-48.65],[165.13,56.95,-47.94],[160.89
   [156.49,42.67,-46.37],[152,35.63,-45.63]].entries()) {
   const turn=face*Math.PI/180;
   const from=(v,y)=>[x+Math.sin(turn)*v,y,z+Math.cos(turn)*v];
-  fixed('under-'+(i+1),'Facing the underside of deck '+(i+1),from(2.61,187.48),from(-.45,190.47),57,
-    'Check the cheek plates, the fixings and the work done underneath this deck.');
+  fixed('under-'+(i+1),'Facing the lip of deck '+(i+1),from(3.62,188.04),from(.19,190.44),61,
+    'Check the two exposed cheek plates and the work on the outer edge.');
+  fixed('inside-'+(i+1),'Behind the arch of deck '+(i+1),from(-3.2,186.18),from(-2.1,190.4),61,
+    'Look up past the stone to check the rear shoe and the fixings underneath.');
 }
 fixed('cage','A note in the wire',[135.45,159.64,22.1],[133.95,159.36,20.225],47,
   'Check the swing clear of the handrail on the barred landing.');
