@@ -69,11 +69,14 @@ export class CityGround {
   /** The rooms of a cell of the plain city are open from now on, or shut (cut.ts): whoever draws them says so when they stand. In the same two steps; a district's own change with its walls. Never while he is near one: he would stand in the house */
   *opening(group: string, yes: boolean): Generator<undefined, () => void> { return yield* this.changing(group, [], yes); }
   private *changing(by: string, covers: readonly Box[], yes: boolean): Generator<undefined, () => void> {
-    const room = roomOf(by), cut = new Set(this.cells.holding('room', room)); if ((!covers.length && !cut.size) || yes === this.hidden.has(by)) return () => { /* it is so already */ };
+    // A door cut can precede its street's first rendered houses. Promoting
+    // that cut to the full cover leaves the open room and its physics alone.
+    const settled = () => yes === this.hidden.has(by) && !(yes && covers.length && !this.hidden.get(by)?.length);
+    const room = roomOf(by), cut = new Set(this.cells.holding('room', room)); if ((!covers.length && !cut.size) || settled()) return () => { /* it is so already */ };
     const at = this.turns, then = new Map(this.hidden), its = this.cells.ids.filter((id) => cut.has(id) || covers.some((b) => meets(id, b))); if (yes) then.set(by, covers); else then.delete(by); yield;
     for (const id of its) if (this.drawing.has(id)) { did('streets'); this.drawing.readies(id, by, this.made(id, this.bareIn(id, then), { room, open: yes })); yield; }
     return () => {
-      if (yes === this.hidden.has(by)) { this.drawing.unreadies(by); return; } this.turns++; if (cut.size) this.phys.openRoom(room, yes); if (yes) this.hidden.set(by, covers); else this.hidden.delete(by);
+      if (settled()) { this.drawing.unreadies(by); return; } this.turns++; if (cut.size && this.hidden.has(by) !== yes) this.phys.openRoom(room, yes); if (yes) this.hidden.set(by, covers); else this.hidden.delete(by);
       // (a cell that came in meanwhile, or in which something else has changed, is made now)
       for (const id of its) { this.far.again(id); if (this.drawing.has(id) && ((this.changed.get(id) ?? 0) > at || !this.drawing.shows(id, by))) this.drawing.again(id, this.fresh(id)); this.changed.set(id, this.turns); this.painted?.again(id); } this.drawing.unreadies(by);
     };

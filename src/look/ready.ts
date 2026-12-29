@@ -18,6 +18,7 @@ import { did, works } from '../core/works';
 import { letsTextsGo } from './modules';
 import { OnceMore, type Wants } from './once-more';
 import { Gate } from './turns';
+import { seeHouses } from './towers/facades';
 
 type Promises = Promise<unknown>[];
 /** three counts who needs it, and throws a finished shader away with the last one. One more is counted here: what the graphics chip has made once stays for as long as the page, and the next place finds it */
@@ -70,6 +71,7 @@ async function whole(o: Parameters<typeof firstPictures>[0]): Promise<void> {
 
 export function inBackground(renderer: THREE.WebGPURenderer): Ready {
   letsTextsGo(renderer);
+  seeHouses(renderer);
   const backend = renderer.backend as unknown as Backend, was = backend.createRenderPipeline; let asked = 0, here = 0, /** when a shader last came in: while they come, somebody who waits is not forgotten */ moved = 0; const names: string[] = [];
   /** how many shaders are on their way for a thing */ const coming = new Map<THREE.Object3D, number>(), gate = new Gate(personOf), misses = (person: THREE.Object3D): boolean => { if (gate.lacks(person)) return true; for (const o of coming.keys()) for (let at: THREE.Object3D | null = o; at; at = at.parent) if (at === person) return true; return false; };
   /** whose a thing is, as long as he has never been whole. After that he is drawn as he comes: a new sword must not make him blink */ const whose = new WeakMap<THREE.Object3D, THREE.Object3D | null>(), met = new WeakMap<THREE.Object3D, number>(), whole = new WeakSet<THREE.Object3D>();

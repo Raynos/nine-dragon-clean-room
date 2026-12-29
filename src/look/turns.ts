@@ -11,6 +11,7 @@
 // already drawn on a thing of the same make goes through at once, for its shader is there.
 import * as THREE from 'three/webgpu';
 import { full, takes } from '../core/breath';
+import { isHouse } from './towers/facades';
 
 export type Mode = 'over' | 'first' | 'slow' | 'all';
 /** pictures from one new thing to the next while he walks */ export const EVERY = 3;
@@ -28,7 +29,7 @@ export const within = (o: THREE.Object3D, whom: THREE.Object3D | null | undefine
 /** can the first view not do without it? `person`: is it part of somebody */
 export function first(o: THREE.Object3D, m: THREE.Material, him: THREE.Object3D | null | undefined, person: boolean): boolean {
   if (!top(o) || within(o, him)) return true; const lit = !!(m as { isMeshStandardMaterial?: boolean; isMeshStandardNodeMaterial?: boolean }).isMeshStandardNodeMaterial || !!(m as { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial;
-  return lit && !m.transparent && !person && !LATER.test(m.name);
+  return (lit || isHouse(o)) && !m.transparent && !person && !LATER.test(m.name);
 }
 
 /** what a shader is written for besides its material: how the thing is made. Two things alike in this share theirs */
