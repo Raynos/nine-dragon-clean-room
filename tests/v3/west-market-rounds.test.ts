@@ -1,0 +1,61 @@
+import { expect, test } from 'vitest';
+import { DAY } from '../../src/zone/clock';
+import type { Zone } from '../../src/zone/open';
+import { guestsIn } from '../../src/zone/people';
+import { hoistSignal } from '../../src/zone/public/circuit';
+import { Scenery } from '../../src/zone/neighbourhood/scenery';
+import { TOWEL, POLE } from '../../src/zone/neighbourhood/west-market/jobs';
+import { people } from '../../src/zone/neighbourhood/west-market/people';
+import { chaiRound, pakRound, roundTime } from '../../src/zone/neighbourhood/west-market/rounds';
+import { streetLife } from '../../src/zone/street-life';
+import { SaveShelf } from './saves/shelf';
+
+test('Pak takes all six flights each way, works on the porch and returns to the same bench', () => {
+  const sample=pakRound();
+  const at=(n:number)=>sample(10+n*24/DAY,false,false);
+  const start={...at(0).pos};
+  let prior=start, minimum=Infinity, waited=0;
+  for(let n=0;n<=roundTime.mend+3;n+=.25){
+    const q=at(n), p=q.pos;
+    minimum=Math.min(minimum,p.y);
+    if(p.y<233 && q.idle && q.pose==='winds')waited+=.25;
+    expect(Math.hypot(p.x-prior.x,p.z-prior.z)).toBeLessThan(.284);
+    expect(Math.abs(p.y-prior.y)).toBeLessThan(.23);
+    prior={...p};
+  }
+  expect(minimum).toBeCloseTo(232.55,1);
+  expect(waited).toBeGreaterThan(120);
+  expect(prior).toEqual(start);
+});
+
+test('a live net cue and a meal change the hands, and a second worker does not turn up beside Chai', () => {
+  const chai=chaiRound();
+  expect(chai(2,6).holds).toContain('crate');
+  expect(chai(15,13).holds).toContain('bowl');
+  expect(chai(roundTime.tea-4,13).holds).toContain('pole');
+  const visit=new SaveShelf().visit(),life=streetLife(visit);
+  visit.city.clock.tick(visit.city.clock.until(8));
+  const street=new Scenery({game:{scene:{add(){},remove(){}}},
+    near:()=>true,visit} as unknown as Zone, life);
+  people(street);
+  const cue=hoistSignal(17,6);
+  const all=()=>[...guestsIn(street.o.game.scene)].flatMap(h=>h.now(.016));
+  const worker=(id:string)=>all().find(q=>q.who.id==='visitor/'+id);
+  try {
+    cue.update(5);
+    expect(worker('mender-pak')?.pose).toBe('points');
+    cue.update(6.1);
+    expect(worker('mender-pak')?.pose).not.toBe('points');
+    expect(worker('one-shoe')?.job).toBe('sit');
+    expect(worker('copper-buyer')).toBeDefined();
+    expect(worker('runner-chai')).toBeDefined();
+    life.start(TOWEL,{step:'lift',occurrence:1});
+    expect(worker('runner-chai')?.pose).toBe('points');
+    life.finish(TOWEL,1,{result:'won'});
+    life.start(POLE,{step:'go1',occurrence:1});
+    expect(worker('runner-chai')).toBeUndefined();
+    life.finish(POLE,1,{result:'won'});
+    expect(worker('runner-chai')).toBeDefined();
+  } finally { cue.end();street.end(); }
+  expect(all()).toEqual([]);
+});

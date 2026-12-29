@@ -17,6 +17,7 @@ import { bodiesOf, hollows } from '../../src/zone/city/bodies';
 import { edgesOf } from '../../src/zone/city/edges';
 import { undress } from '../../src/zone/city/undress';
 import { stops, turns } from '../../src/zone/neighbourhood/west-market/stops';
+import { toBowl, toHouse } from '../../src/zone/neighbourhood/west-market/rounds';
 import { along, endOf, partner, pointAt, startOf } from '../../src/zone/neighbourhood/west-market/turns';
 import { Carrier } from '../../src/kit/carry';
 import { M } from '../../src/metrics';
@@ -35,7 +36,7 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
     ...await bodiesOf('west-market'), ...await bodiesOf('porters-row'),
     ...await bodiesOf('rope-street'), ...await bodiesOf('the-arches'), ...await bodiesOf('kitchen-line'),
   ];
-  const points = [...Object.values(stops), ...turns];
+  const points = [...Object.values(stops), ...turns, ...toBowl, ...toHouse];
   const near = (q: BoxCol) => !q.hollow && points.some(p =>
     Math.abs(q.y - p.y) < q.hy + 5 && Math.hypot(q.x - p.x, q.z - p.z) < Math.hypot(q.hx, q.hz) + 8);
   const place = await rig(fixed.filter(near)), { phys } = place;
@@ -56,6 +57,15 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   }
   for (const [id, p] of Object.entries(stops)) check(id, p);
   turns.forEach((p, i) => check('rest' + i, p));
+  for(const [who,path] of [['pak',toHouse],['chai',toBowl]] as const){
+    for(let i=1;i<path.length;i++){
+      const a=path[i-1], b=path[i], n=Math.ceil(Math.hypot(a.x-b.x,a.z-b.z)/.138);
+      for(let j=0;j<=n;j++) {
+        const t=j/n;
+        check(who+' '+i+' '+j,{x:a.x+t*(b.x-a.x), y:a.y+t*(b.y-a.y), z:a.z+t*(b.z-a.z)});
+      }
+    }
+  }
   for (let leg = 0; leg < 6; leg++) {
     const begin = startOf(leg), end = endOf(leg);
     for (let s = begin; s <= end; s += .17) {
