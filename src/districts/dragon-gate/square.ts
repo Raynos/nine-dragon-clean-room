@@ -5,17 +5,18 @@ import type { Block } from '../../look/kit/block';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import type { Solid } from '../../core/place';
+import { boardingStops } from './boarding';
 import { openingStops } from './opening';
 import { ALLEYS, CORNER } from './rim';
 import { TERRACE, southStops } from './south';
 import { stairway, stairwayStops } from './stairway';
-import { DECK, FLOOR, HOUSES, KIOSKS, NECK, PLAIN_SIDES, PLAN, RING, STAIR, WELL, wallOf } from './plan';
+import { DECK, FLOOR, HOUSES, KIOSKS, PLAIN_SIDES, PLAN, RING, STAIR, WELL, wallOf } from './plan';
 import { slabs, wayPieces } from './slabs';
 
 /** cool slate; and what single slabs are (slabs.ts) */
 const BRASS: Paint = { scan: 'plain', tint: [.17, .12, .075], metal: .3, wet: .3, grime: .3 };
 /** the paving of the deck is this many times lighter while the lamps burn (look.ts), or it is black under them */ export const STONE = 3;
-const NECKS: Paint = { scan: 'paving-slabs', tint: [1, 1.1, 1.42], wet: .3, grime: .28 }, SLABS: Paint = { ...NECKS, tint: [.83, .99, 1.61] }, WAY: Paint = { ...SLABS, tint: [1.22, 1.19, 1.42], wet: .2, grime: .12 }, CLAY: Paint = { ...SLABS, tint: [1.58, .99, .97], grime: .3 }, KERB: Paint = { scan: 'paving-granite', tint: [.52, .5, .47], wet: .3, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
+const SLABS: Paint = { scan: 'paving-slabs', tint: [.83, .99, 1.61], wet: .3, grime: .28 }, WAY: Paint = { ...SLABS, tint: [1.22, 1.19, 1.42], wet: .2, grime: .12 }, CLAY: Paint = { ...SLABS, tint: [1.58, .99, .97], grime: .3 }, KERB: Paint = { scan: 'paving-granite', tint: [.52, .5, .47], wet: .3, grime: .45 }, FELT: Paint = { scan: 'concrete-dark', tint: [.8, .8, .82], wet: .8, grime: .9 }, IRON: Paint = { scan: 'metal-green', tint: [.35, .5, .45], wet: .8, grime: .6 };
 const RED: Paint = { scan: 'plaster-pink', tint: [1.05, .18, .11], wet: .9, grime: .5 }, WARM = [1, .62, .3] as const;
 
 /** the deck in fields of about 4 m, round its two holes, with a band of granite along each edge */
@@ -37,13 +38,7 @@ export function paving(wet: Shape): void {
 export function edges(b: Block): void {
   const s = b.walls, [x0, x1, z0, z1] = DECK, y = FLOOR; for (const [lo, hi] of [[[x0 - .1, y - 3, z0 - .42], [x1 + .1, y, z0 - .3]], [[x0 - .42, y - 3, z0 - .3], [x0 - .3, y, z1]], [[x1 + .3, y - 3, z0 - .3], [x1 + .42, y, z1]]] as const) { s.box(lo, hi, { scan: 'concrete-stained', tint: [.86, .78, .68], wet: .8, grime: .85 }, { skip: 'y' }); s.box([lo[0] - .04, y - .5, lo[2] - .04], [hi[0] + .04, y - .28, hi[2] + .04], RED); }
 }
-/** the lookout before the gate: its paving, a rail all round it, a lamp at its tip */
-export function neck(b: Block): void {
-  const s = b.walls; NECK.forEach(([x0, x1, z0, z1, y], i) => { s.box([x0, y - .5, z0], [x1, y + .015, z1], NECKS, { bevel: .02 });
-    for (const [x, to] of [[x0 + .06, 0], [x1 - .06, 0]] as const) { s.tube([[x, y + 1.05, z0 + to], [x, y + 1.05, z1]], .024, IRON, 6); s.tube([[x, y + .55, z0], [x, y + .55, z1]], .016, IRON, 5); for (const z of [z0 + .05, z1 - .05]) s.tube([[x, y, z], [x, y + 1.05, z]], .022, IRON, 5); }
-    const next = NECK[i + 1], ends = next ? [[x0, next[0]], [next[1], x1]] as const : [[x0, x1]] as const; for (const [a, c] of ends) if (c - a > .08) for (const up of [.55, 1.05]) s.tube([[a + .06, y + up, z0 + .05], [c - .06, y + up, z0 + .05]], .02, IRON, 5); });
-  s.tube([[-9.6, 248.95, 73.5], [-9.6, 251.4, 73.5]], .04, IRON, 8); s.tube([[-9.6, 251.4, 73.5], [-9.6, 251.65, 73.5]], .13, { scan: 'plain', tint: [1, .74, .42], glow: .75 }, 10, true); s.lamp({ at: [-9.4, 251.3, 73.7], colour: WARM, power: 30, reach: 8, kind: 'lamp' });
-}
+export { neck } from './boarding';
 /** the sides that no street front covers, and what people keep on their roofs */
 export function houses(b: Block): void {
   PLAIN_SIDES.forEach(([id, looks], i) => { /* (the tea house's front stands there, 4.05 m high: art.ts) */ const f = wallOf(id, looks), low = FLOOR + (id === 'corner' && looks === 'w' ? 4.4 : 3.2); b.walls.box([Math.min(f.left[0], f.right[0]), FLOOR, Math.min(f.left[1], f.right[1])], [Math.max(f.left[0], f.right[0]) + .001, low, Math.max(f.left[1], f.right[1]) + .001], { scan: 'tile-worn', tint: [.7, .72, .68], wet: .8, grime: .8 }, { skip: 'yY' }); facade(b, { left: f.left, right: f.right, from: low, top: f.top, seed: 311 + i * 13, reach: .9, bare: id === 'e6' }); });
@@ -103,9 +98,7 @@ export function stops(): Solid[] {
   const box = (x: number, z: number, hx: number, hz: number, high: number, yaw = 0): Solid => ({ tone: 'wall', x, y: FLOOR + high / 2, z, hx, hy: high / 2, hz, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
   return [
     ...openingStops(), ...southStops(), ...stairwayStops(), box(10.2, 103.9, .9, .07, 1.1), ...ALLEYS.map(({ x, z0, z1 }) => box(x, (z0 + z1) / 2, .07, (z1 - z0) / 2, 1.1)), box(CORNER.x, CORNER.z, CORNER.half, .07, 1.1, CORNER.turn * Math.PI / 180), ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
-    ...NECK.flatMap(([x0, x1, z0, z1, y]) => [x0 + .05, x1 - .05].map((x): Solid => ({ tone: 'wall', x, y: y + .55, z: (z0 + z1) / 2, hx: .05, hy: .55, hz: (z1 - z0) / 2 }))),
-    // (and across, where it grows narrower: as drawn above)
-    ...NECK.flatMap(([x0, x1, z0, , y], i) => { const next = NECK[i + 1]; return next ? ([[x0, next[0]], [next[1], x1]] as const).filter(([a, c]) => c - a > .08).map(([a, c]): Solid => ({ tone: 'wall', x: (a + c) / 2, y: y + .55, z: z0 + .05, hx: (c - a) / 2, hy: .55, hz: .05 })) : []; }), { tone: 'wall', x: -8.7, y: 249.5, z: 73.3, hx: 1.05, hy: .55, hz: .05 },
+    ...boardingStops(),
     ...POSTS.map(([x, z]) => box(x, z, .16, .16, 5.8)), ...[-1, 1].map((e) => box(-9.05 + e * 3.75, 83.6, .55, .75, 5.3)), box(1, 129, .6, .6, 1.1),
     box(KIOSKS[8][0], KIOSKS[8][1], 1, 1.5, 2.6), ...CARTS.map(([x, z, turn]) => box(x, z, .45, .9, 1.1, turn * Math.PI / 180)),
   ];

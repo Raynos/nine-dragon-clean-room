@@ -27,6 +27,7 @@ import { clears, dark, fong, marketOf } from '../../fong';
 import { AWAY as GONE } from '../../../night/people';
 import { AFTER, fights, hallOf } from '../../m1/hall';
 import { FLOOR, Line, STOPS, X } from '../../m1/line';
+import { wayUp } from '../../m1/return-way';
 
 const ID = 'm1', FIRST = 'bucket', /** those in the hall of the Night Market */ BELOW: readonly string[] = ['wreck', 'dark', 'fong'], /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm1 amid', /** m: so far from the car, or from the hall, he has walked away */ AWAY = 45, /** somebody goes over the side of his car: its railing is folded there */ OVER: Readonly<Record<string, 'near' | 'far'>> = { ho: 'near', c2: 'near', c3: 'far' };
 /** the last step of the lookout: there the car's end hangs */
@@ -106,7 +107,17 @@ function act(t: Tools): Act {
   const offer = { id: 'one hand', get at() { return at(); }, reach: 3.2, get word() { return (beat() ?? FIRST) === FIRST ? 'Get in' : 'Go on: One Hand'; }, press: () => plays(t, it) };
   /** (told once: for the first minute he is about the square, before he has got in. Not asked of the quest: that is on from the opening) */ let told = 0; const why = (): boolean => told < READS && !it.beats && !beat() && !o.visit.quests.done(ID) && !(READ in o.visit.file.mine.get(beatPart).at) && o.near(LANDING, MAKES);
   const words = (id: string): string | null => { /* (he is on it already, on the platform behind it, and nothing there can be hooked) */ if (id === 'over' && it.line.under) return 'Jump twice, up to the roof'; const w = WAYS[id]; return typeof w === 'function' ? w(o.input.device) : w ?? null; };
-  return { says: () => (it.beats ? words(it.beats.beat) : BELOW.includes(beat() ?? '') ? 'Go back to where you fell, in the Night Market' : /* (and why: a new player was told to get into a car, and not whom he goes for) */ `Get into the cable car at Dragon Gate's lookout${why() ? '\nZhen will come. Make her use both hands' : ''}`), offers: () => (it.beats ? [] : [offer]), to: () => (it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : at()), tick(dt) { if (!it.beats && why() && (told += dt) >= READS) { o.visit.file.mine.get(beatPart).at[READ] = 'yes'; o.soon(); } lesson.part = it.beats ? PARTS[it.beats.beat] ?? null : beat() || o.visit.quests.done(ID) ? null : 'square'; if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } } };
+  // The entrance lies one tread short of the sill and well inside the offer's reach.
+  // Only the marker moves. Pressing at a stair never puts him in the car.
+  const entrance: Vec = { x: X, y: FLOOR + .25, z: 76.2 };
+  const back = () => !beat() ? wayUp(o.game.hero.pos) : undefined;
+  return {
+    says: () => it.beats ? words(it.beats.beat) : BELOW.includes(beat() ?? '') ? 'Go back to where you fell, in the Night Market' :
+      back()?.words ?? `Get into the cable car at Dragon Gate's lookout${why() ? '\nZhen will come. Make her use both hands' : ''}`,
+    offers: () => (it.beats ? [] : [offer]),
+    to: () => it.beats ? (it.beats.playing as Playing & { to?: Vec | null }).to ?? null : beat() ? at() : back()?.at ?? entrance,
+    tick(dt) { if (!it.beats && why() && (told += dt) >= READS) { o.visit.file.mine.get(beatPart).at[READ] = 'yes'; o.soon(); } lesson.part = it.beats ? PARTS[it.beats.beat] ?? null : beat() || o.visit.quests.done(ID) ? null : 'square'; if (o.near(LANDING, MAKES)) void makes(it); if (it.again && o.calm && !o.game.hero.dead) { it.again = false; void o.covered?.(() => { plays(t, it); }); } },
+  };
 }
 
 export const story: Story = {

@@ -59,8 +59,12 @@ export const PLAN: StreetPlan = {
     { id: 'askew', left: [30.5, 148.27], right: [17.86, 155.57], foot: [y, y], top: 257.3, deep: 8, ground: 'shops', sells: ['hardware', 'cakes'], doors: [door('askew', 7.3, true)] },
   ],
 };
-/** the lookout before the gate, in steps out over the city: x0, x1, z0, z1 and its floor. The city's own slabs, solid */
-export const NECK = [[-11.65, -6.15, 81.05, 82.8, 249.75], [-11.25, -6.55, 78.9, 81.05, 249.65], [-10.6, -7, 77, 78.9, 249.35], [-9.75, -7.25, 75.2, 77, 249.25], [-9.75, -7.65, 73.25, 75.2, 248.95]] as const;
+/** The lookout over the gorge. x0, x1, z0, z1 and tread height. The city's narrower stones sit inside these,
+ *  so a thumb held up from the opening square stays on the platform all the way to the car (boarding.ts). */
+export const NECK = [
+  [-11.85, -5.95, 81, 82.8, 249.8], [-11.7, -6.1, 78.8, 81, 249.6], [-11.55, -6.25, 76.9, 78.8, 249.4],
+  [-11.45, -6.35, 75.1, 76.9, 249.2], [-11.35, -6.45, 73.25, 75.1, 249],
+] as const;
 /** what else of the houses is seen: a tower's kind of wall, without a ground floor. [house, side] */
 export const PLAIN_SIDES: readonly (readonly [string, Side])[] = [['tea', 'w'], ['corner', 'n'], ['corner', 'w'], ['corner', 'e'], ['w1', 'n'], ['w1', 's'], ['e1', 'n'], ['e1', 's'], ['w6', 's'], ['e6', 's'], ['south0', 'w']];
 export const wallOf = (id: string, looks: Side): Front => side(id, looks);

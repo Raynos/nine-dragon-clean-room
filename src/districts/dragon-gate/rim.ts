@@ -1,7 +1,8 @@
 // Nobody leaves the square by a plain jump: over every rail at its outer rim stands an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`).
-// On a rope or under the umbrella he goes as he likes. The opening in the middle has none: it is 24 m down to the market's floor, which hurts and does not kill, and stairs lead up again.
+// On a rope or under the umbrella he goes as he likes. The opening stays open. A net next to the iron stair catches him above the market.
 import type { Solid } from '../../core/place';
-import { FLOOR, NECK, WELL } from './plan';
+import { RAIL } from './boarding';
+import { FLOOR } from './plan';
 
 type P2 = readonly [x: number, z: number];
 /** how high it stands over the deck, m: two jumps and a dash under his feet */ const HIGH = 9;
@@ -12,10 +13,13 @@ export const CORNER = { x: -30.2, z: 144.06, half: .87, turn: 80 } as const;
 /** from a to b; the drop lies to the right of whoever goes that way (1), or to the left */
 const over = ([ax, az]: P2, [bx, bz]: P2, right: 1 | -1, low = FLOOR, high = FLOOR + HIGH): Solid => { const yaw = Math.atan2(-(bz - az), bx - ax); return { tone: 'wall', x: (ax + bx) / 2, y: (low + high) / 2, z: (az + bz) / 2, hx: Math.hypot(bx - ax, bz - az) / 2 + .06, hy: (high - low) / 2, hz: .06, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) }, edge: right }; };
 export function guards(): Solid[] {
-  const [w, e] = ALLEYS, north = 83.1, line = (right: 1 | -1, ...at: P2[]): Solid[] => at.slice(1).map((b, i) => over(at[i]!, b, right)), [first] = NECK, end = NECK.at(-1)!;
+  const [w, e] = ALLEYS, north = 83.1, line = (right: 1 | -1, ...at: P2[]): Solid[] => at.slice(1).map((b, i) => over(at[i]!, b, right));
+  const gate = RAIL.map(([x, , z]): P2 => [x, z]);
   return [
     // the north rim up to the gate, down one side of the lookout, across its tip and up the other
-    ...line(-1, [w.x, north], [-12.7, north], [-12.7, first[3]], [first[0] + .05, first[3]], ...NECK.flatMap(([x0, , z0, z1]): P2[] => [[x0 + .05, z1], [x0 + .05, z0]]), [end[1] - .05, end[2]], ...[...NECK].reverse().flatMap(([, x1, z0, z1]): P2[] => [[x1 - .05, z0], [x1 - .05, z1]]), [-5.3, first[3]], [-5.3, north], [e.x, north]),
+    ...line(-1, [w.x, north], [-12.7, north], gate[0]!),
+    ...gate.slice(1).map((p, i) => over(gate[i]!, p, -1, Math.min(RAIL[i]![1], RAIL[i + 1]![1]))),
+    ...line(-1, gate.at(-1)!, [-5.3, north], [e.x, north]),
     // the east side down to the terrace and round the strip beside the bridge
     ...line(-1, [e.x, north], [e.x, e.z1], [LEDGE.x, LEDGE.z0], [LEDGE.x, LEDGE.z1]),
     // the west side, and the terrace's end over the rock

@@ -8,6 +8,7 @@ import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import { turned } from '../../look/things/make';
 import { bar } from '../../zone/city/railing';
+import { hangNet } from './market-net';
 import { FLOOR, WELL } from './plan';
 
 const [X0, X1, Z0, Z1] = WELL, MX = (X0 + X1) / 2, MZ = (Z0 + Z1) / 2;
@@ -21,7 +22,7 @@ const BROAD = 1.3;
 const LANDINGS = [[-7.5, -6.1, 242.1, 105.5, 110.05], [-6.1, -4.95, 242.1, 105.5, 106.9], [7.85, 9.3, FLOOR, 104, 106.9], [6.55, 9.45, 231.55, 120.7, 122.15], [-7.5, -4.85, 237.1, 120.4, 122.5]] as const;
 /** rails along the open edges of the corner between the two stairs: x0, z0 to x1, z1, on the upper gallery's floor; and on the top landing */
 const EDGES = [[-6.1, 106.9, -6.1, 109.95, 242.1], [-6.1, 106.9, -4.95, 106.9, 242.1], [9.3, 105.9, 9.3, 106.9, FLOOR],
-  [6.6, 122.1, 9.4, 122.1, 231.55], [9.4, 120.75, 9.4, 122.1, 231.55], [6.6, 120.75, 8.1, 120.75, 231.55], [-6.05, 120.45, -4.9, 120.45, 237.1], [-7.5, 122.45, -4.9, 122.45, 237.1]] as const;
+  [6.6, 122.1, 9.4, 122.1, 231.55], [9.4, 120.75, 9.4, 122.1, 231.55], [-6.05, 120.45, -4.9, 120.45, 237.1], [-7.5, 122.45, -4.9, 122.45, 237.1]] as const;
 /** Out of the ditch: whoever leaps over the deck's rail lands on the beams a metre lower, and had to leap back. Two iron steps lead from there up to the top landing, where its rail ends: x0, x1, top; and from where to where they are broad (z) */
 export const STEPS = { treads: [[9.28, 9.76, 249.67], [9.76, 10.24, 249.34]], z: [104.5, 105.8] } as const;
 /** where the galleries' rails and the deck's leave a way through: on the west side by z, on the north side by x */
@@ -68,6 +69,7 @@ export function opening(b: Block): void {
     if (i < 3) b.draw('climber', put((i - 1) * 3.4, BEAM[1] + .1, IN), turn, { seed: 81 + i * 3, wide: 3.4, high: 3.2 });
   });
   stairs(b);
+  hangNet(s);
   // lanterns from gallery to gallery, and washing across
   for (const [a, c, seed] of [[[X0 + 1.4, 246.4, 111], [X1 - 1.4, 245.6, 121], 21], [[X1 - 1.4, 241.2, 107.5], [X0 + 1.4, 241.6, 119], 22], [[-2, 241, Z0 + 1.4], [6, 240.6, Z1 - 1.4], 23]] as const) lanterns(s, a, c, { seed, count: 9 });
   for (const [a, to, seed] of [[[X0 + 1.4, 243.6, 114], [X1 - X0 - 2.8, .2, .8], 24], [[5.4, 240.4, Z0 + 1.4], [-.8, .1, Z1 - Z0 - 2.8], 26]] as const) b.draw('line', a, 0, { seed, to });

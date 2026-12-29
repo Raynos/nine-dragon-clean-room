@@ -9,6 +9,7 @@ import { insides } from './rooms-open';
 import { artThings } from './art';
 import { card } from './card';
 import { Dragon, Moves } from './dragon';
+import { MarketNet, marketNets } from './market-net';
 import { streetThings } from '../../look/street/look';
 import { lines } from '../../look/light/lines';
 import { PLAN } from './plan';
@@ -41,5 +42,17 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   const [{ prints, ...drawn }, { things: pieces, draw }, art, dragon] = await Promise.all([shapesOf(card.id, { phone }), props(), artThings(), Moves.drawn(phone), comes]);
   // the dragon that goes round the square (dragon.ts), with a light in its pearl and one in its middle
   const first = drawn.lamps?.length ?? 0, lamps: NonNullable<Looks['lamps']> = [...drawn.lamps ?? [], ...dragon.lights.map(({ x, y, z }, i) => ({ at: [x, y, z] as const, colour: [1, .5, .2] as const, power: i ? 22 : 18, reach: i ? 9 : 7, kind: 'lamp' as const }))];
-  return { ...drawn, lamps, carries(hands) { dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); }); }, begin: (game) => { comes ??= aloft(up); return new Dragon(game, dragon); }, look: { ...drawn.look, movers: dragon.movers, damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) }, things: [...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
+  const net = new MarketNet();
+  return { ...drawn, lamps, ground: { ...drawn.ground, softs: marketNets() },
+    carries(hands) { dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); }); },
+    begin(game) {
+      comes ??= aloft(up);
+      const dance = new Dragon(game, dragon);
+      return {
+        tick(dt) { dance.tick(dt); net.tick(game.hero.pos, game.hero.grounded, dt); },
+        draw() { dance.draw(); }, stop() { dance.stop(); },
+      };
+    },
+    look: { ...drawn.look, movers: [...dragon.movers, net], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
+    things: [...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
 };
