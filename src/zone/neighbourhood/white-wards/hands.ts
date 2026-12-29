@@ -32,7 +32,7 @@ function look(o: Zone, at: Vec, to: Vec, what: string, done: () => void): Playin
   };
 }
 
-export function hands(o: Zone): Running {
+export function hands(o: Zone, line?: { start(): void; stop(done: boolean): void }): Running {
   const { visit, game, mmo } = o, life = streetLife(visit), h = game.hero;
   const now = () => visit.city.clock.now;
   const say = (text: string) => mmo.note({ type: 'say', text });
@@ -69,11 +69,14 @@ export function hands(o: Zone): Running {
     } else if (t.step === 'wind') action = wind(o, done);
     else action = work === eye ? look(o, stops.eye, stops.patient, 'Towards the queue', done)
       : look(o, stops.arch, stops.patient, 'Down to the woman', done);
-    o.plays(action, how => {
+    const onLine = work === chair || work === round;
+    const started = o.plays(action, how => {
+      if (onLine) line?.stop(completed && how === 'done');
       if (how !== 'done' || !active) return;
       if (completed) finish();
       else if (work === round || t.step === 'lift') say('Oi-yan sets the empty chair back at the last landing.');
     });
+    if (onLine && started) line?.start();
   }
 
   function refresh(): void {

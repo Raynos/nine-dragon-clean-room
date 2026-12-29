@@ -37,7 +37,7 @@ function seats(street: Scenery): void {
   street.add(WARDS, stops.duplicate, s => seat(s, true), { range: 47, change(g) {
     const hand = carried(visit), line = life.read(CHAIR);
     if (hand?.tag) place(g, hand.held, hand.held.facing);
-    else if (line && line.step !== 'lift') place(g, post(6, -.317, .795, .013), (turnOf(6) - 85) * RAD);
+    else if (line && line.step !== 'lift') place(g, post(6, -.98, 2.45, .013), (turnOf(6) - 85) * RAD);
     else {
       const ahead = old.paid['white-wards.number'] !== undefined || old.on[WARDS]?.id === 'white-wards.number' && old.on[WARDS].have > 0;
       bay(g, 5, ahead ? -.928 : -1.527);

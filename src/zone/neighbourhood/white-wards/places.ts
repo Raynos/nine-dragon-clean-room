@@ -12,7 +12,7 @@ const box = CRATES[2]!;
 export const stops = {
   patient: foot(5, -1.03, 1.45),
   duplicate: foot(5, -.51, 3.37),
-  arch: foot(6, -.78, 1.22),
+  arch: foot(6, -.53, 2.25),
   reel: foot(7, -.47, 3.16),
   // The rack hangs on the back of Hum Street's meter counter. Keep the
   // lane in front free for the customer and the other repair delivery.
@@ -39,3 +39,11 @@ export const landing: Record<Leg, number> = {
 export const route = (occurrence: number): typeof circuits[number] => circuits[(occurrence - 1) % circuits.length]!;
 export const near = (a: Vec, b: Vec, r = 1.32): boolean =>
   Math.abs(a.y - b.y) < .46 && (a.x - b.x) ** 2 + (a.z - b.z) ** 2 <= r ** 2;
+
+/** The inside of the two short flights, beside the red cord. The bridge
+ * begins at radius 20.9. Leave the outer 1.6 m of the street to its watch. */
+export function onSteps(p: Vec): boolean {
+  if (p.x < -7.78 || p.x > 2.48 || p.y < 336.65 || p.y > 339.05 || p.z < -124.4 || p.z > -120.7) return false;
+  const r2 = p.x ** 2 + (p.z + 140) ** 2;
+  return r2 >= 16.4 ** 2 && r2 <= 19.3 ** 2;
+}
