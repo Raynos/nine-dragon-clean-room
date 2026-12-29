@@ -43,6 +43,7 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   // (the bracket lamp before the painting and the white one beside it washed it out)
   const lamps = drawn.lamps.map((l) => (l.kind === 'lamp' && Math.abs(l.at[1] - 252.7) < 0.2 && Math.hypot(l.at[0] + 153.4, l.at[2] + 64.5) < 1.8 ? { ...l, power: l.power * 0.35 } : /* (the leaves on the wall across the food counter hang right before it) */ l.kind === 'lamp' && Math.hypot(l.at[0] + 175, l.at[2] - 8) < 0.6 ? { ...l, power: l.power * 0.45 } : l)); lamps.push(/* over whoever takes the bowls from the lift */ { at: [-165.1, 279.9, -5.3], colour: [1, 0.72, 0.42], power: 9, reach: 5, kind: 'lamp' });
   return { ...drawn, look: { ...drawn.look!, damp }, lamps, things: all, zone,
+    begin: game => train.rail.attend(game.hero),
     shows(name, how) { if (name === 'train' && how === 'comes') train.comes(); else if (name === 'tap') lock.group.visible = how !== 'open'; else return false; return true; },
     draw: (dt, eye) => { train.step(dt); stood.see(eye); if (hands) hands.visible = Math.hypot(eye.x - hands.position.x, eye.z - hands.position.z) < 28; }, end: () => { train.end(); lock.end(); } };
 }
