@@ -30,7 +30,7 @@ export function under({ place }: Scene, from: Vec) {
 /** Try one direction without the overshoot reset that used to hide long
  * falls. 'double' is the old dash and two presses. The first press can be
  * eaten by the dash, so 'two' and 'high' try actual consecutive jumps too. */
-export function replay(scene: Scene, { from, dx, dz }: Aim, action: Action, roams = true) {
+export function replay(scene: Scene, { from, dx, dz }: Aim, action: Action, roams = true, returnFrom?: (w: Walk) => void) {
   const at = under(scene, from);
   if (!at) return;
   const w = new Walk(scene, at, roams), { h, pad } = w;
@@ -57,6 +57,8 @@ export function replay(scene: Scene, { from, dx, dz }: Aim, action: Action, roam
       if (stood.y - h.pos.y > fall) { fall = stood.y - h.pos.y; lip = stood; }
       if (n * M.tick > 2.2 && h.heldFast) break;
     }
+    // Continue from the actual catch before taking the capsule away.
+    returnFrom?.(w);
     return { from: at, fall, lip, end: { ...h.pos }, state: h.st, grounded: h.grounded,
       auto: w.auto, dead: h.dead, safe: w.safe, events: w.events, trace: w.trace, jumps: h.jumps };
   } finally {
