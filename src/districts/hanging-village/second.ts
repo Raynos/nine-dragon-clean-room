@@ -4,6 +4,7 @@ import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { edge } from '../../zone/city/edges';
 import { GAP } from '../steel-door/where';
+import { LOFT_TURN } from './below';
 import { GATE } from './deck';
 import { doorOf, lantern, luck } from './houses';
 import { rockAt } from './rock';
@@ -45,7 +46,11 @@ export function secondRow(s: Shape): void {
     // (on the lowest the path comes down through the gap in its rail)
     const x = front - .1, end = to - .08; const corner: V3[] = [[x, y, end], [k ? back + .9 : -174.3, y, end]];
     // (the topmost has a way through its rail, on to the deck)
-    if (k === TERRACES.length - 1) { poles(s, [[x, y, from + .1], [x, y, GATE[0]]], `terrace${k}`); poles(s, [[x, y, GATE[1]], ...corner], `terrace${k}`); } else poles(s, [[x, y, from + .1], ...corner], `terrace${k}`);
+    const gap = k === TERRACES.length - 1 ? GATE : k === 0 ? LOFT_TURN : undefined;
+    if (gap) {
+      poles(s, [[x, y, from + .1], [x, y, gap[0]]], `terrace${k}`);
+      poles(s, [[x, y, gap[1]], ...corner], `terrace${k}`);
+    } else poles(s, [[x, y, from + .1], ...corner], `terrace${k}`);
     // a lamp of oiled paper on the last house's end wall, or the path comes down into the dark
     if (k < 3) { const lx = front - 2.7, lz = from + .34, up = y + 2.15; s.tube([[lx, up + .22, from - .1], [lx, up + .22, lz], [lx, up + .1, lz]], .014, OLD, 5); lantern(s, [lx - .1, up - .22, lz - .1], [lx + .1, up + .1, lz + .1]); if (k < 2) s.lamp({ at: [lx + .1, up - .1, lz + .5], colour: [1, .68, .36], power: 15, reach: 5.5, kind: 'lamp' }); }
     // trays of greens that dry on a trestle by the rock
@@ -57,7 +62,8 @@ export function secondRow(s: Shape): void {
 export const terraceRails = (): Solid[] => TERRACES.flatMap(({ front, deep, from, to, y }, k): Solid[] => {
   const x = front - .1, end = to - .08, inner = k ? front - deep + .9 : -174.3, box = (cx: number, cz: number, hx: number, hz: number): Solid => ({ x: cx, y: y + .53, z: cz, hx, hy: .53, hz, tone: 'wall' });
   const along = (a: number, b: number): Solid => box(x, (a + b) / 2, .045, (b - a) / 2);
-  return [...(k === TERRACES.length - 1 ? [along(from, GATE[0]), along(GATE[1], end)] : [along(from, end)]), box((x + inner) / 2, end, (x - inner) / 2, .045),
+  const gap = k === TERRACES.length - 1 ? GATE : k === 0 ? LOFT_TURN : undefined;
+  return [...(gap ? [along(from, gap[0]), along(gap[1], end)] : [along(from, end)]), box((x + inner) / 2, end, (x - inner) / 2, .045),
     // (over the topmost one's end the tool lays no edge, for the felt floors don't reach it)
     ...(k === TERRACES.length - 1 ? [edge([(x + inner) / 2, y + 1, end, (x - inner) / 2, 7, 0])] : [])];
 });

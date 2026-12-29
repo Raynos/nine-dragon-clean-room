@@ -1,4 +1,4 @@
-// The second village: a walk of boards hung on ropes under the first row's floors, for whoever dares. No stair leads to it. One comes down on the line;
+// The second village: boards hung on ropes under the first row's floors. The new north turn brings a stair from the other terrace. One can still come down on the line,
 // irons under the front beams bring one up again. The boards are solid; the ropes beside them hold nobody.
 import type { Solid } from '../../core/place';
 import type { Shape, V3 } from '../../look/parts/shape';
@@ -6,6 +6,7 @@ import { HEMP, lashing, luck, slack } from './houses';
 import { ROW } from './where';
 
 export const BELOW = ROW - 2.9;
+export const LOFT_TURN = [-138.41, -136.29] as const;
 /** its pieces: from z, to z, the front edge. Each hangs a little further back than the one before, as the houses do */
 /** `hung`: where the front beam of the house over it is, from which its ropes hang. The boards themselves reach further out, on the struts' lower beams: a strut stands across them at the height
  *  of his chest every few metres, and between it and the drop there were 20 to 45 cm, too little for a thumb (24 December 2026) */
@@ -21,6 +22,6 @@ export function hangingWalk(s: Shape): void {
     for (const x of [front - .14, back + .14]) s.tube([[x, BELOW - .1, from - .1], [x, BELOW - .1, to + .1]], .05, HEMP, 6, true);
     // hung from the front beams, a pair of ropes to every two metres, with a hand line between them on the side of the drop
     const m = Math.max(1, Math.round((to - from) / 2.1)), at = (i: number, x: number, up: number): V3 => [x, BELOW + up, from + .25 + (to - from - .5) * i / m];
-    for (let i = 0; i <= m; i++) { for (const x of [front - .06, back + .06]) { s.tube([at(i, x, -.14), at(i, x, 1.3), [x === front - .06 ? hung - .11 : x + .08, ROW - .3, at(i, x, 0)[2]]], .024, HEMP, 5); lashing(s, at(i, x, -.12), .06, 2); } if (i < m) slack(s, at(i, front - .06, 1), at(i + 1, front - .06, 1), .09, .022); }
+    for (let i = 0; i <= m; i++) { for (const x of [front - .06, back + .06]) { s.tube([at(i, x, -.14), at(i, x, 1.3), [x === front - .06 ? hung - .11 : x + .08, ROW - .3, at(i, x, 0)[2]]], .024, HEMP, 5); lashing(s, at(i, x, -.12), .06, 2); } if (i < m && !(k < 2 && i === 0)) slack(s, at(i, front - .06, 1), at(i + 1, front - .06, 1), .09, .022); }
   });
 }
