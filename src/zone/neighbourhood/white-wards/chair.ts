@@ -112,17 +112,18 @@ export function carry(o: Zone, from: Leg, to: Leg, placed: () => void): Playing 
 
 export function wind(o: Zone, done: () => void): Playing {
   const { game, input, visit } = o, w = new Winder(), h = game.hero;
-  let ready = false, idle = 0, signed = false;
+  let ready = false, idle = 0, age = 0, signed = false;
   return {
-    hands: 'none', use: () => null,
-    get prompt() { return { press: 'interact' as const, text: 'Hold to wind · ' + caption() + ' · back to leave', hold: .88, far: w.pull }; },
+    hands: 'walk', use: () => null,
+    get prompt() { return { press: 'interact' as const, text: 'Hold to wind · ' + caption() + ' · move to leave', hold: .88, far: w.pull }; },
     tick(dt) {
+      age += dt;
       const held = input.isHeld('interact');
       input.consume('interact');
       if (!held) ready = true;
       idle = ready && held ? 0 : idle + dt;
       if (idle > 14 || !near(h.pos, stops.reel) || !h.grounded || h.dead ||
-          input.move.y < -.68 || o.fight.fighting || darkWard(game.scene)) return 'done';
+          (age > .21 && Math.hypot(input.move.x, input.move.y) > .28) || o.fight.fighting || darkWard(game.scene)) return 'done';
       winding.set(visit, w);
       const angle = Math.atan2(axle.x - h.pos.x, axle.z - h.pos.z) - h.facing;
       h.facing += Math.atan2(Math.sin(angle), Math.cos(angle)) * Math.min(1, dt * 7);

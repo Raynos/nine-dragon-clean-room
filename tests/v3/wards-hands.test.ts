@@ -3,7 +3,7 @@ import type { Playing } from '../../pages/one/types';
 import { EVERY, STREET } from '../../src/kit/breath';
 import { Shape } from '../../src/look/parts/shape';
 import { switches } from '../../src/zone/neighbourhood/white-wards/breath';
-import { carried, carry, direction, grip, seat, turning } from '../../src/zone/neighbourhood/white-wards/chair';
+import { carried, carry, direction, grip, seat, turning, wind } from '../../src/zone/neighbourhood/white-wards/chair';
 import { hands } from '../../src/zone/neighbourhood/white-wards/hands';
 import { stops } from '../../src/zone/neighbourhood/white-wards/places';
 import { CHAIR, chair } from '../../src/zone/neighbourhood/white-wards/work';
@@ -60,6 +60,22 @@ it('leaves the chair ready on cancellation, a campaign cut or a fall', () => {
     expect(carried(visit)).toBeUndefined();
     expect(h.soft).toBe('old');
     expect(placed).not.toHaveBeenCalled();
+  }
+});
+
+it('leaves the stick free and lets any step release the winding line', () => {
+  for (const [x,y] of [[0,-1],[0,1],[-1,0],[1,0],[0,0]]) {
+    const { o, h, visit } = room(), done = vi.fn();
+    h.pos = { ...stops.reel };
+    const p = wind(o, done);
+    expect(p.hands).toBe('walk');
+    for (let i = 0; i < 10; i++) p.tick(.04);
+    expect(turning(visit)).toBeDefined();
+    Object.assign(o.input.move, { x,y });
+    expect(p.tick(x || y ? .04 : 14)).toBe('done');
+    p.stop();
+    expect(turning(visit)).toBeUndefined();
+    expect(done).not.toHaveBeenCalled();
   }
 });
 
