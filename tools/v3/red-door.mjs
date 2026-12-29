@@ -5,9 +5,13 @@ import {mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {ab, browserUrlAsync, closeSession, connect} from '../media/cdp.mjs';
 import {hands, walking} from './firstwalk-miss.mjs';
+import {stairs} from './red-door-stairs.mjs';
 
 const [base,dir,route='wings',layout='desktop']=process.argv.slice(2);
+// The clear lane 1.8 m out from the kitchen wall, behind the theatre.
+const kitchen=s=>[168.66-.5123*s+.8588*1.8,192.05,20.71-.8588*s-.5123*1.8];
 const visits={
+  shutters:{at:kitchen(4),yaw:2.1},
   wings:{at:[163.78,192.05,42.66],yaw:-.82},
   road:{at:[115,250.28,-65.8],yaw:-2.3,from:'m7.lift'},
   roadLater:{at:[115,250.28,-65.8],yaw:-2.3,from:'m9.ride'},
@@ -165,7 +169,7 @@ try {
     await menu(ready,late?'Unfold the waiter':'Take the spare part');
     await shot('waiter');
     await dial(late?'Unfold the spoon':'Draw the first screen','Pin here',true);
-    if(!late) {await go(165.48,45.5);await view('second',-.65,-.07);}
+    if(!late) {await view('actor',-1,.04);await go(165.48,45.5);await view('second',-.65,-.07);}
     await bell(late?'Unfold the umbrella':'Open the second screen','umbrella');
     if(!late) await go(165.985,46.08);
     await menu('Name the other waiter','Fen, in the wings','audition');
@@ -218,45 +222,40 @@ try {
       // Follow the public flights to street 158, then down the second
       // stair to 64 after the change. There is no save or travel hop.
       const below=route==='lower';
-      const cross=async(x,z)=>{
-        const p=await step(x,z,undefined,4900);
-        if(p.hp!==report.arrival.hp)throw Error('Unsafe stair');
+      const road=stairs(below);
+      const photos={ first:[-1.05,-.54], landing:[2.02,-.42], street:[-.87,-.31], door:[.97,-.18],
+        middle:[-.86,-.45], foot:[1.1,-.21], trunk:[-2.48,-.37] };
+      const cross=async q=>{
+        const p=await step(q.x,q.z,undefined,5900);
+        if(p.hp!==report.arrival.hp||Math.abs(p.y-q.y)>.73)throw Error('Unsafe stair at '+[q.x,q.y,q.z]);
       };
-      await face(3,-.24);await go(133,20.5);await go(134.5,21.5);
-      await view('first',-1.05,-.54);
-      const flights=below?12:6;
-      for(let n=0;n<flights;n++){
-        await cross(141.5,18.5);await cross(142,21);
-        if(!n){await pause();await view('landing',2.02,-.42);}
-        await cross(137,23.5);
-        if(n===2){await pause();await view('street',-.87,-.31);}
-        if(n===5){
-          await go(134.5,21.25);await view('door',.97,-.18);
-          if(Math.abs((await sample()).y-158)>.45)throw Error('Missed the cage landing');
-          if(below&&report.door.prompt==='Open the folded paper')throw Error('The programme came back');
+      await face(3,-.24);
+      for(const q of road.slice(1)){
+        await cross(q);
+        if(!q.view)continue;
+        const actual=await pause();
+        if(Math.abs(actual.y-q.y)>.45)throw Error('Missed the '+q.view+' landing');
+        if(photos[q.view])await view(q.view,...photos[q.view]);
+        if(q.view==='door'&&below){
+          if(report.door.prompt==='Open the folded paper'||report.door.word==='Open the folded paper')
+            throw Error('The programme came back');
+          await face(2.37,-.23);
         }
-        if(n+1<flights)await cross(137,21);
       }
-      if(below){
-        await pause();await face(2.37,-.23);
-        await cross(130.5,31);await go(123.5,37.5);await view('middle',-.86,-.45);
-        await cross(125.6,39.25);
-        for(let n=0;n<9;n++){
-          await cross(131.53,35.52);await cross(132,37.58);
-          await cross(127.45,41.13);
-          if(n!==8)await cross(125.85,39.31);
-        }
-        await go(126,41);await view('foot',1.1,-.21);
-        if(Math.abs((await sample()).y-64)>.32)throw Error('No public floor');
-        await cross(115.5,34.5);await cross(105.5,26.5);await cross(96.5,21.5);
-        await go(94.23,25.53);await view('trunk',-2.48,-.37);
-        await hold('Open the prop trunk',883);
-      }else{
-        await hold('Open the folded paper',883);
-      }
+      await hold(below?'Open the prop trunk':'Open the folded paper',883);
       await result('programme','backwards','');
       await shot('reversed');
       if(report.reversed.coins!==report.arrival.coins)throw Error('Second discovery purse');
+      if(!below){
+        await face(-1.73,.17);
+        for(const q of [...road].reverse().slice(1)){
+          await cross(q);
+          if(q.view)await pause();
+        }
+        await view('home',-2.275,.783);
+        await result('programme','backwards','');
+        if(report.home.word==='Sight through the flats'||!report.home.at.grounded)throw Error('Unexpected return to the slit');
+      }
     }
   }
   if(route==='apron'){
@@ -279,6 +278,22 @@ try {
     const byName=id=>report.back.props.find(q=>q.name===id);
     if(byName('branches')?.angle[2]>-.6||byName('apron')?.height>.5||byName('prow')?.angle[2]!==0)
       throw Error('Lost a sight line');
+  }
+  if(route==='shutters'){
+    for(const [s,sound] of [[5.28,'bowCheck'],[6.96,'bowls'],[8.47,'tinRain']]){
+      const [x,,z]=kitchen(s);
+      await go(x,z);await face(2.11,-.08);
+      await until(async()=>{
+        const row=await state();
+        return row.props.some(p=>p.name==='moving '+sound)&&
+          row.props.some(p=>p.name==='swinging '+sound&&p.angle[1]<1.31);
+      },40,'No open window for '+sound);
+      await shot(sound);
+      if(report[sound].props.some(p=>p.name.startsWith('moving ')&&p.name!=='moving '+sound))
+        throw Error('Two windows answered');
+    }
+    const [x,,z]=kitchen(4);
+    await go(x,z);await view('away',.53,-.18);
   }
   if(route==='back'){
     await go(95,22.28);await view('branches',-1.91,-.22);
