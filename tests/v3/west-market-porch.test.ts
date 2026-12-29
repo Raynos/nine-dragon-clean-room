@@ -1,0 +1,32 @@
+import { Scene } from 'three/webgpu';
+import { expect, test } from 'vitest';
+import type { Zone } from '../../src/zone/open';
+import { Scenery } from '../../src/zone/neighbourhood/scenery';
+import { BASKET } from '../../src/zone/neighbourhood/west-market/basket';
+import { porch } from '../../src/zone/neighbourhood/west-market/porch';
+import { stove } from '../../src/zone/neighbourhood/west-market/stops';
+import { at, STANDS, stoolsOf } from '../../src/districts/kitchen-line/where';
+import { streetLife } from '../../src/zone/street-life';
+import { SaveShelf } from './saves/shelf';
+
+for (const choice of ['low','public']) test('a ' + choice + ' weighing reaches the correct stove on another visit', async () => {
+  const shelf = new SaveShelf('after-mission-6'), before = shelf.visit();
+  streetLife(before).start(BASKET,{occurrence:1,step:'finish'});
+  streetLife(before).finish(BASKET,1,{result:'won',choice});
+  before.keep();
+  const visit = shelf.copy().visit(), scene = new Scene();
+  const street = new Scenery({visit, game:{scene}, near:()=>true} as unknown as Zone,streetLife(visit));
+  porch(street);
+  await street.ready();
+  const has = (name: string) => scene.getObjectByName('market/'+name)!.visible;
+  expect(has('embers')).toBe(true);
+  expect(has('second-weighing')).toBe(choice==='low');
+  expect(has('kitchen-tokens')).toBe(choice==='low');
+  expect(has('kitchen-plate')).toBe(choice==='public');
+  const p = stove(1.83,.35);
+  const first = STANDS[0];
+  for (const [x,,z] of [...stoolsOf(first,0),at(first,-.35,-.55)]) expect(Math.hypot(x-p.x,z-p.z)).toBeGreaterThan(1.34);
+  expect(first.wide/2).toBeLessThan(1.83-.269);
+  street.end();
+  expect(scene.children).toHaveLength(0);
+});
