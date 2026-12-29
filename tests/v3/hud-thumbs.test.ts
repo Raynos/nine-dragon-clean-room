@@ -1,9 +1,34 @@
 // Rotating the phone used to put the technique disc on the opposite side of
 // Cut. Exercise the two orientations in pairs, including a notch and chin.
 import { expect, it } from 'vitest';
+import { clearHand, onGlass } from '../../src/mmo/hud/over';
 import { edgePlaces, SPRINT_R, TechniqueGesture, Thumbs, thumbLayout, type Disc, type Insets } from '../../src/ui/thumbs';
 
 type View = [number, number, Insets];
+it('keeps a goal and its metres away from the Night Market hand, even when the hand spans the centre', () => {
+  for (const left of [false,true]) for (const text of ['5 m','800 m','1120 m']) {
+    const x = left ? 26 : 294;
+    expect(onGlass(left ? -12 : 332,320,650)).toBe(x);
+    expect(onGlass(x,320,650)).toBe(x);
+    expect(onGlass(332,650,320)).toBe(332);
+    const hand = { top:289,bottom:362,left:left?12:58,right:left?262:308 };
+    const track = {top:128,bottom:251,left:left?12:120,right:left?200:308};
+    expect(clearHand(x,344,text,320,650,[hand],track,null)).toBe(394);
+    expect(clearHand(x,344,text,320,568,[hand],track,null)).toBeNull();
+    expect(clearHand(x,344,text,320,650,[],track,null)).toBe(344);
+    expect(clearHand(x,344,text,320,650,[hand],track,{left:0,right:320,top:355,bottom:423})).toBeNull();
+    expect(clearHand(x,344,text,1280,720,[hand],track,null)).toBe(344);
+    expect(clearHand(x,344,text,650,320,[hand],track,null)).toBe(344);
+  }
+});
+
+it('accounts for the extra width of a four-digit route label and chooses the nearest gap by the thumb', () => {
+  const side = { top:438,bottom:514,left:331,right:382 };
+  expect(clearHand(301,468,'1120 m',393,852,[side],null,null)).toBe(406);
+  expect(clearHand(301,468,'5 m',393,852,[side],null,null)).toBe(468);
+  expect(clearHand(366,471,'5 m',393,852,[side],null,null)).toBe(406);
+  expect(clearHand(366,480,'5 m',393,852,[side],null,null)).toBe(546);
+});
 const screens: [View, View][] = [
   [[320, 568, { top: 0, bottom: 0, left: 0, right: 0 }], [568, 320, { top: 0, bottom: 0, left: 0, right: 0 }]],
   [[375, 667, { top: 24, bottom: 21, left: 0, right: 0 }], [667, 331, { top: 0, bottom: 21, left: 44, right: 0 }]],

@@ -26,6 +26,29 @@ const SMALL = [26, 26, 118, 92] as const, LARGE = [54, 54, 140, 150] as const;
 export const offThumbs = (x: number, y: number, w: number, h: number, /** the buttons are at his left */ left = false): number => { const off = left ? x : w - x; return Math.min(w, h) >= 500 ? y : h > w ? Math.min(y, h - 256) : off < 205 ? Math.min(y, 128) : w - off < 170 ? Math.min(y, h - 194) : y; };
 /** px that its metres go to the side of where they start (the arrow is 40 wide): under the middle of it, and whole in the picture. Those of four digits stood off it, and were cut at the right edge ("1120 n") */
 export const farAt = (x: number, text: string, w: number): number => { const half = text.length * 4.3; return Math.max(half + 4, Math.min(w - half - 4, x)) - x + (half > 20 ? 20 - half : 0); };
+/** When a hand spans the centre, the outward slide can put the arrow beyond
+ * the edge even though farAt has brought its metres back into the picture. */
+export const onGlass = (x: number, w: number, h: number): number =>
+  w < 500 && h > w ? Math.max(SMALL[0], Math.min(x, w-SMALL[1])) : x;
+/** An off-screen goal can lie on a hand that spans the middle of a narrow phone.
+ * Radial motion alone cannot clear that box. Keep its side and pick the closest
+ * free height. The tracker still has the destination if the hand needs the whole edge. */
+export function clearHand(x: number, y: number, text: string, w: number, h: number, said: readonly Frame[], tasks: Frame | null, title: Frame | null): number | null {
+  if (w >= 500 || h <= w || !said.length) return y;
+  const half = text.length*4.3, centre = x + farAt(x,text,w) + Math.max(0,half-20);
+  const left = Math.min(x-20,centre-half)-6, right = Math.max(x+20,centre+half)+6;
+  const crosses = (b: Frame): boolean => left < b.right && right > b.left;
+  const free = (at: number, b: Frame): boolean => at <= b.top-32 || at >= b.bottom+32;
+  if (said.every(b => !crosses(b) || free(y,b))) return y;
+  const boxes = said.filter(crosses);
+  for (const q of [tasks,title]) if (q && crosses(q)) boxes.push(q);
+  let best: number | null = null;
+  for (const b of boxes) for (const at of [b.top-32,b.bottom+32]) {
+    if (at < SMALL[2] || at > offThumbs(x,h,w,h) || !boxes.every(q => free(at,q))) continue;
+    if (best === null || Math.abs(at-y) < Math.abs(best-y)) best = at;
+  }
+  return best;
+}
 /** and on a desk or an upright phone off the box with his tasks, under the round map: it lay behind it, and only its metres looked out. It stands under it */
 export const offTasks = (x: number, y: number, box: { left: number; right: number; top: number; bottom: number } | null): number => { if (!box || x < box.left - 24 || x > box.right + 24 || y < box.top - 34 || y > box.bottom + 22) return y; return box.bottom + 24; };
 /** On a phone held across the box with his tasks hangs left of the round map, and right under it is the jump button: an arrow that would lie behind the box stands left of it, at the same height */
@@ -75,7 +98,20 @@ export class Over {
   /** `to`: where he has to go; `comes`: where the next ones come from, before they are there; `learned`: what he knows of the bosses' blows; `key`: what he presses for it, '' on glass */
   points(g: Seen, to: Vec | null, comes: Vec | null, side: Vec | null = null, learned: Learned | null = null, key: (does: 'parry' | 'dodge' | 'jump') => string = () => '', /** m the tracker tells for the one and for the other; null: straight there */ metres: readonly [number | null, number | null] = [null, null], /** he is new: the key stands on every sign, not only on a boss's */ fresh = false): void {
     const { hero, fight } = g, far = (p: Vec): number => Math.hypot(p.x - hero.pos.x, p.y - hero.pos.y, p.z - hero.pos.z), men = fight.foes.filter((f) => f.awake && fights(f) && known(f)).sort((a, b) => Number(!!b.act) - Number(!!a.act) || far(a.pos) - far(b.pos)), all: { x: number; y: number; turn: number; out: boolean; cls: string; text: string }[] = [];
-    const add = (at: Vec, cls: string, always: boolean, m: number | null = null): void => { const s = this.find(g, at); if (cls.startsWith('goal')) this.yields(s, cls); else if (s.out) s.y = underSaid(s.x, s.y, this.said); if ((!s.out && !always) || all.length >= POINTERS || all.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < 46)) return; all.push({ ...s, cls: `${cls}${s.out ? '' : ' in'}`, text: `${m ?? Math.round(far(at))} m` }); };
+    const add = (at: Vec, cls: string, always: boolean, m: number | null = null): void => {
+      const s = this.find(g, at), text = `${m ?? Math.round(far(at))} m`;
+      if (cls.startsWith('goal')) {
+        this.yields(s, cls);
+        if (s.out) {
+          s.x = onGlass(s.x,innerWidth,innerHeight);
+          const y = clearHand(s.x,s.y,text,innerWidth,innerHeight,this.said,this.tasks,this.title);
+          if (y === null) return;
+          s.y = y;
+        }
+      } else if (s.out) s.y = underSaid(s.x, s.y, this.said);
+      if ((!s.out && !always) || all.length >= POINTERS || all.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < 46)) return;
+      all.push({ ...s, cls: `${cls}${s.out ? '' : ' in'}`, text });
+    };
     // (whoever strikes comes before everything else, the soonest first. One who only spars with another is `over` from the start)
     const blows = men.filter((f) => f.act && !f.act.tell.done && !f.act.over).sort((a, b) => comesIn(fight, b) - comesIn(fight, a)); for (const f of blows) add({ x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }, 'foe hot', false); this.warns(g, blows, learned, key, fresh);
     if (to && far(to) > 2.5) add({ x: to.x, y: to.y + 0.6, z: to.z }, 'goal', true, metres[0]); if (side && !men.length && far(side) > 2.5) add({ x: side.x, y: side.y + 0.6, z: side.z }, 'goal side', true, metres[1]);
@@ -128,7 +164,7 @@ export class Over {
   /** `under`: what lies on top of the picture and has to be read, such as the frame of whom he fights. No name stands on it or behind it, nor on a prompt */
   draw(dt: number, g: Seen, under: readonly HTMLElement[] = []): void {
     // (at once when a frame or a prompt comes, or says something else: it is often there for a moment only. The strip under the big bar, with a boss's blow on it, is one of them, and so is what is said)
-    this.dt = dt; const asks = this.asks(), is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; const box = document.querySelector('.mmo-track')?.getBoundingClientRect(); this.tasks = box && box.height > 4 ? box : null; this.title = document.querySelector('.mmo-toast.on')?.getBoundingClientRect() ?? null; this.said = [...document.querySelectorAll('.caption.on, .hint-box:not([hidden])')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); this.frames = [...[...under, ...asks, /* ("Travel stop" stood half under the button that lets him fly) */ ...document.querySelectorAll('#fly, .mmo-menu')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0), /* (on a phone held across the goals' box stands outside the round map's frame: a sign's name lay behind it) */ ...(this.tasks ? [this.tasks] : [])]; }
+    this.dt = dt; const asks = this.asks(), is = `${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`; if ((this.framed -= dt) <= 0 || is !== this.asked) { this.framed = 0.15; this.asked = is; const box = document.querySelector('.mmo-track')?.getBoundingClientRect(); this.tasks = box && box.height > 4 ? box : null; this.title = document.querySelector('.mmo-toast.on')?.getBoundingClientRect() ?? null; this.said = [...document.querySelectorAll('.caption.on, .hint-box:not([hidden]), .mmo-log .reply')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0); this.frames = [...[...under, ...asks, /* ("Travel stop" stood half under the button that lets him fly) */ ...document.querySelectorAll('#fly, .mmo-menu')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0), /* (on a phone held across the goals' box stands outside the round map's frame: a sign's name lay behind it) */ ...(this.tasks ? [this.tasks] : [])]; }
     // (as the camera stands now, not as it stood in the last picture)
     g.camera.updateMatrixWorld();
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };
