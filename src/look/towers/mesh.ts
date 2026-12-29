@@ -50,10 +50,17 @@ export interface Packed { n: number; span: number; wide: number; round: boolean;
 const LAMP_SPAN = 200, EACH = 36;
 /** The slow part, a second for fifty thousand: for a place that never changes do it beforehand and ship the bytes */
 /** `most`: in groups that stand close together, so many in each at most, so that those out of view cost nothing. One draw each */
-export function pack(all: readonly Piece[], line: Towers['line'], signs: readonly Lamp[] = [], most = Infinity): Packed[] {
+export function pack(all: readonly Piece[], line: Towers['line'], signs: readonly Lamp[] = [], most = Infinity, original?: readonly Piece[]): Packed[] {
   // (a tube of neon of two metres and more lights what stands near it)
   const lamps = [...signs, ...all.filter((b) => b.kind === 7 && b.hue && Math.max(b.hy, b.hx, b.hz) > 0.9).map((b): Lamp => ({ x: b.x, y: b.y, z: b.z, hy: b.hy, hue: b.hue! })), ...all.filter((b) => b.kind === 3).flatMap((b): Lamp[] => { const w = Math.max(b.hx, b.hz), n = Math.max(1, Math.round(w / 3)), c = Math.cos(b.yaw ?? 0), s = Math.sin(b.yaw ?? 0); return Array.from({ length: n }, (_, i) => { const a = ((i + 0.5) / n * 2 - 1) * w, u = b.hx > b.hz ? a : 0, v = b.hx > b.hz ? 0 : a; return { x: b.x + u * c - v * s, y: b.y, z: b.z + u * s + v * c, hy: 1, hue: [1, 0.55, 0.24] as const }; }); })];
-  return [false, true].flatMap((round) => { const list = all.filter((b) => !!b.round === round); return list.length ? (round || list.length <= most ? [list] : groups(list, most)).map((l) => lay(l, line, lamps, round, list)) : []; });
+  return [false, true].flatMap(round => {
+    const list = all.filter(b => !!b.round === round);
+    if (!list.length) return [];
+    // Cutting a doorway can split the widest wall. Keep the packing
+    // scale for its neighbours and still allow a taller new centre.
+    const scale = original ? list.concat(original.filter(b => !!b.round === round)) : list;
+    return (round || list.length <= most ? [list] : groups(list, most)).map(l => lay(l, line, lamps, round, scale));
+  });
 }
 /** halved along its longest side until each is small enough */
 function groups(list: readonly Piece[], most: number): Piece[][] {

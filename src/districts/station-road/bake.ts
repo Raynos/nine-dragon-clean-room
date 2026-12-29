@@ -5,6 +5,8 @@ import { pack } from '../../look/towers/mesh';
 import { awake, shaded } from '../../look/towers/shade';
 import { joined } from '../../look/towers/shipped';
 import { dice } from '../../look/stand/street';
+import { cutRooms, opened, type Room } from '../../zone/city/cut';
+import { ROOMS } from '../../zone/city/cuts-now';
 import type { Box } from '../../zone/city/district';
 import { EAVES, HOUSES, PLAN, Y } from './plan';
 
@@ -71,5 +73,29 @@ export function bake({ pieces, rows, bars, palette }: CityFile, S: Spec = ROAD) 
   // (but not the tin roof of a room that hung before one of the street kit's fronts)
   for (const { b, tint } of rest) if (!(toFront(b.x, b.z) < 3 && b.y < EAVES + 2 && Math.max(b.hx, b.hz) < 3) && Math.min(b.hx, b.hy, b.hz) > .06 && covers.some((c) => within({ min: { x: b.x - b.hx, y: b.y - b.hy, z: b.z - b.hz }, max: { x: b.x + b.hx, y: b.y + b.hy, z: b.z + b.hz } }, c))) { const n = palette[tint] ?? 0x777777; low.push({ ...b, kind: PLAIN, hue: [16, 8, 0].map((k) => (((n >> k) & 255) / 255) ** 2.2 * 1.2) as unknown as P3 }); }
   const houses = [...own, ...low], more = clothe(own, EYES, { near: 45, reach: 60, clear: 5, under: 3, over: 6, down: 12, up: 70, seed: S.seed, among: houses }), all = [...houses, ...more], off = new Set(loose(all)), left = shaded(all.filter((b) => !off.has(b)), houses, { sun: [-.6, .5, .3], dull: .2, least: .4 });
-  return { ...joined({ awake: pack(left.filter(awake), EYES, [], 3500), asleep: pack(left.filter((b) => !awake(b)), EYES, [], 3500) }), covers, stair, blocks: left.length, houses: own.length };
+  const lit = left.filter(awake), dark = left.filter(b => !awake(b));
+  const on = clippedHouses(lit), out = clippedHouses(dark);
+  return { ...joined({ awake: pack(on, EYES, [], 3500, lit), asleep: pack(out, EYES, [], 3500, dark) }),
+    covers, stair, blocks: on.length + out.length, houses: own.length };
+}
+
+/** A thin outer face and the tall sleeve behind it are packed separately.
+ * Cut both with the same boxes used by the city. Classify the original
+ * houses for lighting before this step. Keep the index of every surviving
+ * face so pack() gives the same window pattern to the neighbours. */
+export function clippedHouses(houses: readonly Piece[], rooms: readonly Room[] = ROOMS): Piece[] {
+  const blocks = houses.map((b, row) => {
+    const yaw = -(b.yaw ?? 0) / 2;
+    return { ...b, row, rot: { x: 0, y: Math.sin(yaw), z: 0, w: Math.cos(yaw) } };
+  });
+  const { cut, left } = cutRooms(blocks, rooms);
+  if (left.length) throw new Error('Uncut tower face at ' + left.map(f => f.room + ' ' + f.why).join(', '));
+  if (!cut) return [...houses];
+  const kept: (Piece | undefined)[] = Array(houses.length);
+  for (const { row, x, y, z, hx, hy, hz } of opened(blocks)) {
+    const part = { ...houses[row]!, x, y, z, hx, hy, hz };
+    if (kept[row]) kept.push(part);
+    else kept[row] = part;
+  }
+  return kept.filter((p): p is Piece => !!p);
 }
