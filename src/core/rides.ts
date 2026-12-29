@@ -61,6 +61,8 @@ export interface RideSpec {
   skin?: 'train';
   /** a lift's turn about y */
   yaw?: number;
+  /** The operator has to engage the lever. An empty car still answers its landing gates. */
+  handStart?: boolean;
   /** m/s, when it is slower than its kind: a cable car. Asked every tick when it is a way of finding out: a train that brakes for its bends, by no more than its kind can */
   speed?: number | (() => number);
   /** a rail's car that hangs: it rolls `deg` to each side, once in so many metres of its way, about a point `over` metres above its floor; not at its stops */
@@ -206,6 +208,18 @@ export class Ride {
   }
 
   private get vmax(): number { const { speed, kind } = this.spec; return typeof speed === 'function' ? speed() : speed ?? (kind === 'rail' ? M.railSpeed : M.liftSpeed); }
+
+  /** A district can leave while its world stays. Its landing gates belong to the ride too. */
+  retire(fleet: Rides): void {
+    const i = fleet.rides.indexOf(this);
+    if (i < 0) return;
+    fleet.rides.splice(i, 1);
+    for (const { body } of this.cars) {
+      this.phys.platforms.delete(body);
+      this.phys.removeBody(body);
+    }
+    for (const gate of this.gateBodies) this.phys.removeBody(gate);
+  }
 
   // ---------------------------------------------------------------- what the story and the save say
   isOpen(i: number): boolean { const id = this.spec.stops[i].id; return this.reached.has(id) && !this.shut.has(id); }
@@ -383,7 +397,7 @@ export class Ride {
     if (this.to === null) {
       this.wait += DT;
       if (this.spec.kind === 'rail') { if (this.wait >= M.railDwell) this.to = this.next(); }
-      else if (on) { if (this.pressed()) this.wait = 0; else if (this.wait >= (this.choices.length > 1 ? CHOOSE : this.stayed ? M.liftStay : M.liftWait)) { this.to = this.stayed ? this.onward() : this.next(); this.unasked = this.to !== null; } }
+      else if (on) { if (this.spec.handStart || this.pressed()) this.wait = 0; else if (this.wait >= (this.choices.length > 1 ? CHOOSE : this.stayed ? M.liftStay : M.liftWait)) { this.to = this.stayed ? this.onward() : this.next(); this.unasked = this.to !== null; } }
       else {
         this.wait = 0; if (this.stayed && !this.holds(h.pos)) this.stayed = false;
         if (h.grounded) this.to = this.callFrom(h.pos);

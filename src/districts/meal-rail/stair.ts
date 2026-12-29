@@ -1,6 +1,28 @@
 import { BRASS } from '../../look/things/make';
 import { HIGH, LOW, STAIR } from './site';
 import { FLAME, Frame, IRON, JADE, PLANK, SHEET, WOOD } from './kit';
+import { guide, landings, LIP, SUSPEND } from './car';
+
+function stations(f: Frame, end: number): void {
+  const { s } = f, { far, x, run } = STAIR;
+  for (const [i, station] of landings.entries()) {
+    const { x: a, y, z } = station;
+    f.rail([i ? x + run : 69.34, y, far], [a - LIP, y, far]);
+    f.rail([a + LIP, y, far], [i ? end : x, y, far]);
+    for (const post of [a - LIP, a + LIP]) {
+      f.block([post - .05, y - .12, far - .07], [post + .05, y + 2.84, far + .043], JADE);
+      s.box([post - .067, y + 1.36, far - .086], [post + .067, y + 1.58, far + .05], FLAME);
+    }
+    s.box([a - .86, y + 2.69, far - .09], [a + .86, y + 2.84, far + .097], IRON);
+    s.box([a - .06, y + 2.7, far], [a + .06, y + 2.85, z + .1], WOOD);
+    s.tube([[a, y + 2.83, z], [a, y + SUSPEND, z]], .043, BRASS, 6);
+    for (const q of [-1, 1]) {
+      s.tube([[a + q * .74, y + 2.74, far], [a, y + 2.7, z + .02]], .029, IRON, 5);
+      s.box([a + q * .63 - .038, y + .002, far - .41], [a + q * .63 + .038, y + .011, far], BRASS);
+    }
+  }
+  for (const q of [-1, 1]) s.tube(guide.map(({ x, y, z }) => [x, y + SUSPEND, z + q * .07]), .024, IRON, 6);
+}
 
 /** A person under the middle of the truss has 0.5 m overhead. Stay alongside, all the way. */
 export function gangway(f: Frame): void {
@@ -8,10 +30,9 @@ export function gangway(f: Frame): void {
   const rise = (HIGH - LOW) / count, step = run / count, land = x + run, end = 91.5;
   f.block([69.3, HIGH - .26, 3.26], [x, HIGH, far], IRON, true, true, PLANK);
   f.rail([69.34, HIGH, 3.27], [69.34, HIGH, far]);
-  f.rail([69.34, HIGH, far], [x, HIGH, far]);
   f.block([land, LOW - .24, near], [end, LOW, far], IRON, true, true, PLANK);
   f.rail([land, LOW, near], [end, LOW, near]);
-  f.rail([land, LOW, far], [end, LOW, far]);
+  stations(f, end);
   f.rail([end, LOW, near], [end, LOW, far], FLAME);
   for (let i = 0; i < count; i++) {
     const y = HIGH - rise * (i + 1), a = x + step * i, b = x + step * (i + 1);
