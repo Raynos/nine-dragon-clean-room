@@ -27,8 +27,6 @@ export const cut = [
   step(188.419,256.98,142.648,3,-2.16,'pockets'),
   step(188.717,256.98,143.235,3,2.43,'hears'),
 ];
-export const signing = [step(210.012,250.24,91.829,4,-1.35,'haggles'),
-  step(210.012,250.24,91.829,3,-1.35,'tells')];
 
 const here = () => true;
 export function people(street: Scenery) {
@@ -36,7 +34,6 @@ export function people(street: Scenery) {
   const kai=visitRoute({id:'checker-kai',coat:[.052,.207,.162],voice:'porter',pace:.91,path:checks,arrives:here});
   const paste=visitRoute({id:'paster-lap',coat:lap,voice:'porter',pace:.82,path:route,arrives:here});
   const cakes=visitRoute({id:'ka-yan',coat:sister,voice:'shop',pace:.78,path:cut,arrives:here});
-  const sign=visitRoute({id:'paper-aunt',coat:[.192,.07,.231],voice:'granny',pace:1,path:signing,arrives:here});
   const meet=visitRoute({id:'paster-lap',coat:lap,voice:'porter',pace:.76,arrives:here,
     path:[step(195.19,250.03,132.772,5,1.67,'tells'),step(195.19,250.03,132.772,6,1.67,'hears')]});
   const share=visitRoute({id:'ka-yan',coat:sister,voice:'shop',pace:.71,arrives:here,
@@ -66,9 +63,6 @@ export function people(street: Scenery) {
     }
     if(h>=5 && h<23 || task?.step==='clock' || !task) add(check);
     if(!meeting && (h>=6 && h<20.1 || task?.step==='clock')) add(paste(t,h));
-  });
-  group('station-road-south',needle(209,250,91),needle(211,251,93),(add,t,h)=>{
-    if(h>=8 && h<19 || street.life.read(STUB)?.step==='hands')add(sign(t,h));
   });
   group(mill,needle(187,256,142),needle(189,258,144),(add,t,h,meeting)=>{
     if(!meeting && (h>=8 && h<21 || street.life.read(STUB)?.step==='tin'))add(cakes(t,h));
