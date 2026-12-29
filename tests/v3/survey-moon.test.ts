@@ -53,6 +53,19 @@ test('Station Road has forty working addresses, including ten two-ended passages
   expect(whose({ x: 192.5, y: 250.2, z: 151.48 }, null)?.id).not.toBe(card.id);
 });
 
+test.each([true, false])('both sides of the paper-moon bench meet the tray, phone %s', phone => {
+  const { centre: c, approach: p } = pastry;
+  const { ground } = shapes({ phone });
+  const tray = ground.solids.filter(b => Math.hypot(b.x - c.x, b.z - c.z, b.y - c.y - .44) < .008);
+  expect(tray).toHaveLength(1);
+  const [body] = tray;
+  expect(body.tone).toBe('wall');
+  expect(body.hx * 2).toBeCloseTo(.54);
+  expect(body.hz * 2).toBeCloseTo(1.85);
+  expect(body.y + body.hy).toBeCloseTo(257.84);
+  expect(p.z - c.z - body.hx).toBeGreaterThan(.65);
+});
+
 const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
 test.runIf(existsSync(film))('walk both road landings, the service crossings, the bakehouse and every return', async () => {
   const city = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;

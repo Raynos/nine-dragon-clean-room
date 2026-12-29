@@ -28,9 +28,10 @@ export const { card, work } = street;
 card.box.min.z = 137.44;
 card.box.max.z = 170.81;
 
-// A removable bench is used by the station story. The deck and the view
-// toward the tower bridge remain when its painted board has gone.
+// A fitted workbench stands against the rail. The cut register and
+// goods can change with the station story without losing its base.
 export const pastry = {
+  size: { width: 1.85, height: .88, depth: .54 },
   centre: { x: 186.8, y: makers.at[1] + 6.8, z: 142.12 },
   approach: { x: 186.8, y: makers.at[1] + 6.85, z: 143.08 },
 };

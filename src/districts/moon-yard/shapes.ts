@@ -3,7 +3,7 @@ import { drawCourt, type CourtStyle, type Wear } from '../../zone/rooms/street/c
 import { STOREY } from '../../zone/rooms/street/gallery';
 import { enamel, iron, supports, vermilion } from './girders';
 import { moon, signal } from './hoops';
-import { academy, bridges, makers, street, wings } from './site';
+import { academy, bridges, makers, pastry, street, wings } from './site';
 
 const stone = p('paving-slabs', [1.27, 1.16, .99], { grime: .71, wet: .54 });
 const cream = p('tile-worn', [1.48, 1.27, 1.061], { grime: .38, wet: .67 });
@@ -88,6 +88,26 @@ const yard: CourtStyle = {
   floor(f, wing, level) {
     if (!level) supports(f, wing);
     const { s } = f, y = level * STOREY;
+    if (wing === makers && level === 2) {
+      // The story paints the pastry goods above this permanent top.
+      // Local paper-wing +x points south and +z points west.
+      const { centre, size } = pastry, x = centre.z - wing.at[2], z = wing.at[0] - centre.x;
+      const a = size.width / 2, b = size.depth / 2, h = size.height;
+      f.solid([x - b, y, z - a], [x + b, y + h, z + a], false, true);
+      s.at([x, y, z], 90, () => {
+        s.box([-a, h - .09, -b], [a, h, b], enamel);
+        s.box([-a + .04, .098, -b + .034], [a - .04, h - .09, b - .052], iron);
+        for (const side of [-1, 1]) {
+          const u = (a - .081) * side;
+          for (const d of [-.201, .201]) s.box([u - .041, 0, d - .036], [u + .041, h - .07, d + .036], pine);
+          s.box([-.768, .107, side * .219 - .018], [.768, .181, side * .219 + .018], vermilion);
+        }
+        for (const u of [-.566, 0, .566]) {
+          s.box([u - .261, .186, .214], [u + .261, .773, .241], pine);
+          s.box([u - .097, .655, .24], [u + .097, .701, .27], BRASS);
+        }
+      });
+    }
     const z = wing.walk + .063;
     for (const x of [-10.78, -7.57, -4.38, -1.31, 1.73, 4.67, 7.64, 10.85]) {
       if (wing.ports.some(g => g.level === level && g.side === 'front' && Math.abs(x - g.centre) < g.width / 2 + .61)) continue;
