@@ -1,7 +1,7 @@
 // The scullery is a through counter, facing the grate where the lid comes back.
 // A blue thumb stripe and a brass staple identify a bowl, even with the lamps out.
 import type { Shape, V3 } from '../../look/parts/shape';
-import { ball, bowl, BRASS, can, dye, INOX, p, plain, turned, wire } from '../../look/things/make';
+import { ball, bowl, BRASS, can, cloth, dye, hung, INOX, p, plain, turned, wire } from '../../look/things/make';
 import { BLUE, BRICK, FLAME, Frame, INK, IRON, JADE, MILK, PLANK, PLASTER, SHEET, SILK, WARM, WOOD } from './kit';
 import { HIGH } from './site';
 
@@ -9,6 +9,98 @@ const CELADON = plain([.53, .76, .65], { wet: .85 });
 const BROTH = plain([.59, .24, .054], { wet: .96 });
 const TILE = p('tile-white', [1, .92, .76], { grime: .83, wet: .78 });
 const DISH = plain([.83, .78, .63], { wet: .82 });
+const RICE = plain([.94, .86, .61], { wet: .29 });
+const SOOT = p('metal-flaking', [.34, .298, .213], { grime: .95 });
+
+/** Cut and glazed window slots. Between them the cook keeps the last few bills on hooks. */
+function bills(s: Shape, x: number, i: number, phone: boolean): void {
+  s.box([x, 1.58, .061], [x + 2.54, 2.85, .18], WOOD);
+  s.box([x + .065, 1.62, .18], [x + 2.475, 2.79, .193], i === 1 ? BLUE : IRON);
+  for (let j = 0; j < 6; j++) {
+    const a = x + .107 + .396 * j, warm = j % 3 === i;
+    const tint = plain(warm ? [.406, .216, .088] : [.095, .089, .079], { glow: warm ? .074 : .017 });
+    s.box([a, 1.7, .192], [a + .355, 2.747, .2], tint);
+    for (const y of [1.976, 2.566]) s.box([a - .024, y, .201], [a + .382, y + .018, .215], WOOD);
+    if (warm && i !== 2) {
+      const paper = j === 3 ? SILK : RICE;
+      const bottom = 1.774 + (j % 4) * .041;
+      s.tube([[a + .133, 2.565, .21], [a + .133, 2.565, .273], [a + .133, 2.601, .273]], .009, BRASS, 4);
+      s.box([a + .04, bottom, .245], [a + .239, 2.582, .255], paper);
+      s.box([a + .044, bottom + .02, .255], [a + .104, bottom + .093, .261], j === 3 ? RICE : SILK);
+      for (let k = 0; k < (phone ? 4 : 7); k++) {
+        const b = 2.439 - k * .064;
+        s.box([a + .059, b, .255], [a + .082 + .039 * ((j + k) % 4), b + .019, .262], INK);
+      }
+    }
+  }
+  s.box([x - .045, 1.53, .012], [x + 2.595, 1.61, .45], PLANK, { top: BRASS });
+  for (const a of [x + .163, x + 2.36]) s.tube([[a, 1.23, .043], [a, 1.534, .37]], .026, IRON, 5);
+  if (i === 2) return;
+  for (let j = 0; j < (i ? 4 : 2); j++) china(s, [x + .365 + .43 * j, 1.61, .292], false, phone ? 6 : 9);
+}
+
+function pot(s: Shape, i: number, phone: boolean): void {
+  const x = 6.168 + .448 * (i % 4) + .017 * Math.sin(i), y = i < 4 ? .943 : 1.61;
+  const z = i < 4 ? 1.139 + .108 * Math.cos(2 * i) : .319;
+  const h = .204 + .039 * (i % 3), r = .116 + .013 * (i % 4);
+  const glaze = [CELADON, BLUE, BRICK, DISH][(i + Math.floor(i / 4)) % 4];
+  const sides = phone ? 7 : 10;
+  turned(s, [x, y, z], [[r * .79, 0], [r, .032], [r, h * .7], [r * .754, h * .9], [r * .809, h], [0, h]], glaze, sides,
+    { paints: [WOOD, glaze, glaze, BRASS, WOOD] });
+  can(s, [x, y + h, z], r * .3, .034, WOOD, sides);
+  // Dark grains, red chilli or a pale slice, for anyone who cannot read the price slips.
+  const q = i % 3;
+  s.box([x - .059, y + .038, z + r - .014], [x + .059, y + .139, z + r + .003], q === 2 ? BLUE : RICE);
+  if (q === 0) {
+    for (const u of [-.025, .025]) s.tube([[x + u, y + .089, z + r], [x + u, y + .089, z + r + .008]], .019, INK, 6, true);
+  } else s.tube([[x - .032, y + .067, z + r + .009], [x + .012, y + .088, z + r + .009], [x + .022, y + .118, z + r + .009]], .014, q === 1 ? SILK : MILK, 6);
+}
+
+function utensils(s: Shape, phone: boolean): void {
+  for (let i = 0; i < 6; i++) {
+    const x = 1.368 + i * 1.133;
+    s.box([x, .076, 1.522], [x + 1.057, .842, 1.552], i === 1 ? SOOT : WOOD);
+    for (let j = 0; j < (phone ? 3 : 6); j++) {
+      const u = j * (phone ? .326 : .163);
+      s.box([x + .047 + u, .143, 1.55], [x + .044 + u + (phone ? .305 : .146), .663, 1.568], i >= 3 ? JADE : PLANK);
+    }
+    s.tube([[x + .392, .736, 1.536], [x + .392, .736, 1.606], [x + .667, .736, 1.606], [x + .667, .736, 1.536]], .016, BRASS, 5);
+  }
+  const x = 5.877;
+  can(s, [x, .943, 1.201], .104, .209, BLUE, 9, INK);
+  for (let i = 0; i < (phone ? 7 : 14); i++) {
+    const a = i * 2.432;
+    s.tube([[x + .047 * Math.cos(a), 1.092, 1.201 + .047 * Math.sin(a)],
+      [x + .123 * Math.cos(a), 1.302 + .043 * Math.sin(2 * a), 1.201 + .127 * Math.sin(a)]], .011, i % 3 ? WOOD : SILK, 5, true);
+  }
+  // The ladles hook around the rail at each end of the pot rack.
+  s.tube([[.43, 1.427, .067], [.43, 1.427, .284], [4.787, 1.427, .284], [4.787, 1.427, .067]], .027, JADE, 6);
+  for (const a of [.673, .924, 1.166, 3.698, 4.12, 4.526]) {
+    s.tube([[a, 1.372, .239], [a, 1.49, .255], [a, 1.49, .332], [a, 1.153, .354]], .013, WOOD, 5);
+    ball(s, [a, 1.125, .362], a < 2 ? .079 : .104, a === 4.12 ? BRASS : INOX, 7, 1.15);
+  }
+  hung(s, [3.145, 3.614], .945, .412, 1.643, BLUE, { folds: 2, stripes: CELADON, seed: 3, deep: .019, flare: .024 });
+  s.box([3.141, .943, 1.321], [3.618, .956, 1.649], BLUE);
+}
+
+/** An indigo split curtain. The interrupted bowl stamp and the two brass patches mimic the
+ * repaired lip the cook asks the player to find. */
+function split(s: Shape, i: number, phone: boolean): void {
+  const x = .125 + .885 * i, y = 2.546 - Math.sin(i * 1.58) * .043;
+  const at = (u: number, v: number): V3 => [
+    x + u * .849 + .024 * v * Math.sin(i + v), 3.16 + (y - 3.16) * v - .022 * Math.sin(u * Math.PI),
+    2.318 + .042 * Math.sin(13.5 * u + .86 * v + i) * (.41 + v * .59) + v * v * .042,
+  ];
+  const count = phone ? 6 : 11;
+  cloth(s, at, count, phone ? 3 : 5, dye(i === 6 ? FLAME : BLUE, .94 + .045 * (i % 3)));
+  s.tube(Array.from({ length: count + 1 }, (_, j) => at(j / count, .866)), .013, MILK, 4);
+  const ink = (u: number, v: number): V3 => {
+    const [a, b, c] = at(u, v); return [a, b, c + .012];
+  };
+  s.tube([ink(.324, .493), ink(.376, .623), ink(.461, .682), ink(.583, .682), ink(.669, .609), ink(.707, .493)], .016, RICE, 5);
+  s.tube([ink(.306, .472), ink(.523, .472), ink(.706, .472)], .016, RICE, 5);
+  for (const u of [.45, .584]) s.tube([ink(u, .409), ink(u + .033, .33), ink(u, .241)], .012, i === 6 ? BRASS : RICE, 4);
+}
 
 export function china(s: Shape, at: V3, full: boolean, sides = 12, rim = BLUE): void {
   const [x, y, z] = at;
@@ -47,17 +139,8 @@ export function scullery(f: Frame): void {
   for (const x of [57.86, 66.5]) f.block([x - .069, h, -2.59], [x + .069, h + 3.16, -2.45], JADE);
   s.at([57.7, h, -4.33], 0, () => {
     s.box([.16, .07, .004], [8.82, 2.17, .067], TILE);
-    for (const i of [0, 1, 2]) {
-      const x = .34 + i * 2.9;
-      s.box([x, 1.58, .085], [x + 2.54, 2.85, .18], WOOD);
-      s.box([x + .065, 1.62, .18], [x + 2.475, 2.79, .193], i === 1 ? BLUE : IRON);
-      for (let j = 0; j < 6; j++) {
-        const a = x + .107 + .396 * j;
-        s.box([a, 1.7, .192], [a + .355, 2.747, .2], plain(j % 3 === i ? [.4, .21, .09] : [.153, .123, .085], { glow: j % 3 === i ? .095 : .034 }));
-        if (j % 2 && !phone) s.box([a + .08, 1.65, .207], [a + .21, 1.93, .239], MILK);
-      }
-      s.box([x - .045, 1.53, .012], [x + 2.595, 1.61, .45], PLANK, { top: BRASS });
-    }
+    for (let i = 0; i < 3; i++) bills(s, .34 + i * 2.9, i, phone);
+    utensils(s, phone);
     // Pairs of bowls separated by a single hanging sample.
     s.box([1.15, .88, .61], [8.36, .943, 1.596], WOOD, { top: PLANK });
     s.box([1.133, .884, 1.596], [8.377, .933, 1.616], BRASS);
@@ -74,22 +157,14 @@ export function scullery(f: Frame): void {
         can(s, [x, 1.347, 1.14], .051, .043, WOOD, 7);
       }
     }
-    for (let i = 0; i < 8; i++) {
-      const x = 6.24 + .422 * (i % 4), y = i < 4 ? .96 : 1.61, z = i < 4 ? .989 : .276;
-      can(s, [x, y, z], .14, .245 + .018 * (i % 3), i % 3 ? CELADON : BLUE, phone ? 6 : 9, WOOD);
-      s.box([x - .069, y + .044, z + .13], [x + .069, y + .202, z + .142], i === 5 ? SILK : MILK);
-    }
+    for (let i = 0; i < 8; i++) pot(s, i, phone);
     for (const x of [.17, 2.82, 5.95, 8.81]) {
       s.box([x - .055, 2.95, -.12], [x + .055, 3.154, 2.52], JADE);
       s.tube([[x, 2.41, .097], [x, 3, 1.15]], .052, IRON, 6);
     }
     // Split curtains catch the light on both faces. Shelves and wiring continue around the back.
-    for (let i = 0; i < 10; i++) {
-      const x = .125 + .885 * i, y = 2.546 - Math.sin(i * 1.58) * .043;
-      s.box([x, y, 2.311], [x + .849, 3.16, 2.335], dye(i === 6 ? FLAME : BLUE, .94 + .045 * (i % 3)));
-      s.box([x, y + .041, 2.306], [x + .849, y + .079, 2.34], MILK);
-      if (i !== 6) s.tube([[x + .43, y + .261, 2.338], [x + .43, y + .261, 2.36]], .127, MILK, 9, true);
-    }
+    s.tube([[.075, 3.133, 2.319], [8.921, 3.133, 2.319]], .039, WOOD, 6);
+    for (let i = 0; i < 10; i++) split(s, i, phone);
     for (const x of [1.08, 7.88]) {
       s.tube([[x, 3.11, 2.15], [x, 2.579, 2.15]], .018, IRON, 6);
       lamp(s, [x, 2.37, 2.15]);

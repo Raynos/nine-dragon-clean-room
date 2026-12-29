@@ -18,8 +18,11 @@ export function bearing(s: Shape, at: V3, r: number, teeth = 8): void {
     for (const z of [-.07, .07]) s.tube(points.map(([x, y]) => [x, y, z] as V3), r * .082, z > 0 ? IRON : FLAME, 6);
     for (let i = 0; i < teeth; i++) {
       const a = 2 * Math.PI * i / teeth, x = Math.sin(a) * r, y = Math.cos(a) * r;
-      s.tube([[0, 0, 0], [x, y, 0]], r * .054, JADE, 5);
-      s.tube([[x, y, -.08], [x, y, .08]], .034, i ? IRON : BRASS, 5);
+      // A fork at each tip catches both faces of the casting.
+      s.tube([[0, 0, 0], [x * .78, y * .78, 0]], r * .064, JADE, 6);
+      for (const sign of [-1, 1]) s.tube([[x * .73, y * .73, 0], [x, y, sign * .07]], r * .046, JADE, 5);
+      s.tube([[x, y, -.099], [x, y, .099]], .034, i ? IRON : BRASS, 6, true);
+      for (const z of [-.103, .103]) s.tube([[x, y, z], [x, y, z * 1.13]], .025, BRASS, 6, true);
     }
     s.tube([[0, 0, -.193], [0, 0, .137]], r * .235, BRASS, 10, true);
     s.tube([[0, 0, .137], [0, 0, .186]], r * .129, IRON, 6, true);
@@ -91,9 +94,19 @@ export function pavilion(f: Frame): void {
     for (let i = 0; i < 4; i++) s.box([1.396, 1.63 + i * .279, .098], [1.634, 1.72 + i * .279, .183], MILK);
     for (const x of [3.12, 4.98]) {
       s.box([x - .065, .892, .437], [x + .065, 3.78, .596], IRON);
-      s.tube([[x, 1.741, .46], [x, 2.316, .079]], .047, JADE, 6);
+      s.tube([[x, 1.741, .46], [x, 2.316, .079], [x, 2.62, .079], [x, 2.692, .49]], .047, JADE, 6);
+      s.tube([[x, 2.323, .018], [x, 2.323, .168]], .071, BRASS, 7, true);
     }
     s.box([2.96, 1.735, .28], [5.146, 1.98, .528], JADE);
+    // Ratchet and the short hanging chain to release the pawl.
+    s.tube([[3.12, 2.323, .079], [3.52, 2.323, .079], [3.663, 2.172, .166]], .044, IRON, 6);
+    s.box([3.585, 2.108, .06], [3.705, 2.228, .295], WOOD);
+    for (let j = 0; j < 11; j++) {
+      const y = 2.326 - j * .092;
+      s.at([3.12, y, .024], j % 2 ? 90 : 0, () =>
+        s.tube([[-.026, .027, 0], [0, .061, 0], [.026, .027, 0], [.026, -.027, 0], [0, -.061, 0], [-.026, -.027, 0], [-.026, .027, 0]], .009, j % 3 ? IRON : BRASS, 4));
+    }
+    s.tube([[3.12, 1.358, .024], [3.12, 1.13, .024]], .035, FLAME, 7, true);
     s.at([4.04, 1.741, .178], 180, () => bearing(s, [0, 0, 0], .578));
     s.tube([[4.04, 1.741, .044], [3.714, 1.421, .01], [3.714, 1.421, -.251]], .04, BRASS, 7, true);
     for (const x of [.49, 2.68, 5.42]) china(s, [x, .893, .216], x === 2.68, phone ? 7 : 11);
