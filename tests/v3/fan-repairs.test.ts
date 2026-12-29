@@ -7,6 +7,7 @@ import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import { streetLife } from '../../src/zone/street-life';
 import street from '../../src/zone/neighbourhood/hum-street/orders';
 import { FAN } from '../../src/zone/neighbourhood/hum-street/voice';
+import { linesFor, progress } from '../../src/zone/supply/timetable';
 import { SaveShelf } from './saves/shelf';
 
 const site = async (phone = false) => {
@@ -68,6 +69,37 @@ test.each(['bench','private'])('the two apprentices leave different working equi
   expect(get('open lesson').visible).toBe(choice==='bench');
   expect(get('practice loop').visible).toBe(choice==='private');
   place.end();
+});
+
+test('both wheels stay out of the teaching bay through a return and the long empty sort', async () => {
+  const { scene, life, place, visit, tick } = await site();
+  life.start(FAN, { occurrence: 1, step: 'pair' });
+  life.finish(FAN, 1, { result: 'won', choice: 'bench' });
+  tick(visit.city.clock.until(10));
+  const line = linesFor('light'), meter = line.hands.find(q => q.id === 'meter')!;
+  // Record every apprentice and listener position. A later visit can put
+  // the same cart and these visitors at any phase against each other.
+  const desks = [street.stops.pair];
+  const met = new Set<string>();
+  for (let i = 0; i < 160; i++) {
+    tick(.25);
+    for (const at of guestsIn(scene)) for (const a of at.now(.25)) {
+      if (!['visitor/hei','visitor/kit','visitor/talkback-listener'].includes(a.who.id)) continue;
+      met.add(a.who.id); desks.push({ ...a.pos });
+    }
+  }
+  place.end();
+  expect(met.size).toBe(3);
+  let least = Infinity;
+  for (let t = 0; t < line.cycle; t += .08) {
+    const { at, yaw } = progress(line, meter, t);
+    if (at.z > -162) continue;
+    for (const ahead of [0, .44, .86]) {
+      const x = at.x + ahead*Math.sin(yaw), z = at.z + ahead*Math.cos(yaw);
+      for (const q of desks) least = Math.min(least,(x-q.x)**2+(z-q.z)**2);
+    }
+  }
+  expect(Math.sqrt(least)).toBeGreaterThan(.64);
 });
 
 test('the apprentices stay to finish an accepted call, then close for the night', async () => {

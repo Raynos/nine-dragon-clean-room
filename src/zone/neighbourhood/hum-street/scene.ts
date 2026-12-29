@@ -125,9 +125,9 @@ function lesson(street: Scenery): void {
       carrying:{pose:'bag',hands:['bag']},
       path:[
         {at:pen,wait:13,facing:.6,pose:'tells'},
-        {at:landing(-5.91,4.58),wait:3,facing:-2.41,pose:'hears'},
-        {at:landing(-7.42,4.37),wait:4,facing:1.81,pose:'strap'},
-        {at:landing(-5.98,4.21),wait:2,facing:.37,pose:'hears'},
+        {at:landing(-4.73,4.94),wait:3,facing:-2.41,pose:'hears'},
+        {at:landing(-4.4,4.91),wait:4,facing:1.81,pose:'strap'},
+        {at:landing(-4.44,4.44),wait:2,facing:.37,pose:'hears'},
       ] },
     { id:'kit', voice:'tiles', coat:[.337,.118,.068], pace:.9, arrives:rehearsal,
       path:[
@@ -138,7 +138,7 @@ function lesson(street: Scenery): void {
       arrives:(_,h)=>call()?.choice==='bench' && h>=9 && h<20 && !unlit(street.o.visit),
       path:[
         {at:landing(-6.46,2.54),wait:12,facing:-.532,pose:'hears'},
-        {at:landing(-7.69,1.39),wait:4,facing:1.83,pose:'tells'},
+        {at:landing(-6.83,2.21),wait:4,facing:1.83,pose:'tells'},
       ] },
   ]);
 }
