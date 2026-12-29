@@ -67,3 +67,25 @@ The first joint bake split the lower Hanging Village route into separate groups 
 The three extra samples in `71d1ef98b` follow the boards through those turns. They change neither the houses nor the rail. The [plank test](../../../../../tests/v3/engine-planks.test.ts) bakes the local column and drives the free player over its route in both directions, with no jump. It also checks the actual shipped tile. Both checks passed after `bbed0cf8e`.
 
 The [page walk](../../../../../tools/v3/engine-walk.mjs) separates the ordinary Shift sequence from two jumps without a dodge and includes a portrait stick variant. The original page trace recorded the first fall to 440.60 m and the full fitter round. Chrome disconnected on the repaired build during arrival. The repaired controller runs and lift checks above are independent of that browser attempt. A completed page walk and the comparison pictures are still outstanding.
+
+## V07 · Roof watch
+
+At (−186.5, 490.05, −127) heading west the original roof kit stopped the free player at x = −193.65. The solid tin hut was centred on (−195.5, 490, −127.8). A walk through the opening now crosses the scorched mat and reaches the far landing. The service room has a through door on the old boards, a west shutter and a south window. It shares the real tower floor. The outside stair still climbs from x = −187.02 at 480 m to x = −212.02 at 490 m in 59 treads. The lower hut and awning remain.
+
+[The roof check](../../../../../tests/v3/engine-watch.test.ts) loads the film, the surviving roof kit, Last Roof and the new watch. It tests fresh local floors at y level 7 in columns (0,1), (0,2), (1,1) and (1,2). Each working position routes to and from the join. The production climber walks both directions through the two jambs and up and down the stair with no jump. A sight line from the room clears the sill and the guard to the top stair lamp. The path round the aerial needed one extra metre before the turn.
+
+The phone and desktop shapes clear the workers and their stops. I checked all 24 hours in quarter-hour steps for workers sharing a name or leaving the watch empty. The live town crowd walked Kwai up from the lower shelf and Tin from the west post to the bench. The ordinary cut can begin at both drums, the workbench and the foot of the stair. The street's power falls to zero before the candles come on at the bench, tea table and spare sheave. Restoring the feed puts them out.
+
+### The Whistle Post
+
+Take the signed key from the bench, work the shutter on the scorched mat and count the raised tabs. The whistle has a visible reading. Facing the drum from the three brass footplates, step left for one, centre for two or right for three. A wrong stamp keeps the parcel and lets the player correct it. The first parcel takes gloves to the west post. The next trip carries an empty oil tin east. The trip lasts twelve seconds including the hoist and lowering. The pressure mark, direction and cargo follow the accepted order, even across a reload.
+
+[The relay check](../../../../../tests/v3/engine-relay.test.ts) uses the saved city clock, stored order, real offers and parcel meshes. It covers leaving a menu, stale presses, a failed stamp, reloading at the midpoint, waiting away from the roof, a single payment per delivery, both directions and the copper clasp at the lower landing. The clasp stays on the hat after the roof unloads.
+
+### The roof from the rock
+
+The joint navigation file at `f561d3f6e` has a public walk up the outside of Last Roof. From the entrance at 400.2 m, head east across the rock, then south on the Wheel Makers passage at x = −182. At z = −130.5 turn west up the first of nine flights. Four of the return flights run just outside the tower's old walking bounds. Recording their actual slopes puts them back inside the route search while keeping every existing fitting on the landings.
+
+The [exterior check](../../../../../tests/v3/engine-roof-link.test.ts) excludes the dungeon rooms. The player controller walked both ways from the rock to the watch with no jump or ride. The Governor's gate, both lift gates and the streaming box are unchanged. The two lift boarding checks still pass. The shared on-foot check reports 410 gates and stops joined.
+
+These are controller, town, power, mesh and save checks. The rendered fixed views on desktop and touch, visual shift and blackout review, and play through a streaming boundary still need a browser pass.

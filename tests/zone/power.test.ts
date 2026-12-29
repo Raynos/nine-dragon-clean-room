@@ -1,6 +1,7 @@
 // The power of a district in the open city: which street a lamp hangs on (src/zone/city/streets.ts), and the cut (src/zone/open/happens.ts).
 import { afterEach, expect, test } from 'vitest';
 import { stops as meal } from '../../src/districts/meal-rail/site';
+import { stops as watch } from '../../src/districts/engine-watch/site';
 import { Power } from '../../src/look/light/power';
 import { CARDS, whose } from '../../src/zone/city/district';
 import { cityIs } from '../../src/zone/city/now';
@@ -22,7 +23,11 @@ test('one district goes dark and comes back, the other keeps its light; and whoe
 });
 test('the cut: back after a minute, at once when a fight begins or a story goes on, by day it is no event, and twenty minutes lie between two', () => {
   const log: boolean[] = [], city = (night: boolean): void => { cityIs({} as never, { where: () => null, round: async () => {}, stands: () => true, phone: false, indoors() {}, weather: { now: 0, dry: () => false, begins() {} }, power: (_, on) => { if (!night) return false; log.push(on); return true; } }); };
-  const at = mid(open.find((c) => c.id === 'porters-row')!), clock = { now: 5000 }, state = { calm: true, step: Infinity, clock, game: { hero: { pos: at }, sound() {} } }, zone = state as unknown as Zone, cut = HAPPENINGS.find((h) => h.id === 'power')!; expect(CARDS.filter((c) => c.fails).map((c) => c.id).sort()).toEqual(['meal-rail', 'porters-row', 'west-market']);
+  const at = mid(open.find((c) => c.id === 'porters-row')!), clock = { now: 5000 }, state = { calm: true, step: Infinity, clock, game: { hero: { pos: at }, sound() {} } }, zone = state as unknown as Zone, cut = HAPPENINGS.find((h) => h.id === 'power')!; expect(CARDS.filter((c) => c.fails).map((c) => c.id).sort()).toEqual(['engine-watch', 'meal-rail', 'porters-row', 'west-market']);
+  for (const place of [watch.bench, watch.east, watch.west, watch.clasp]) {
+    expect(whose(place, null)?.id).toBe('engine-watch');
+    expect(cut.can(zone, place)).toBe(true);
+  }
   for (const place of [meal.cook, meal.brake, meal.bearing]) {
     expect(whose(place, null)?.id).toBe('meal-rail');
     expect(cut.can(zone, place)).toBe(true);

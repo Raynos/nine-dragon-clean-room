@@ -15,6 +15,9 @@ import { bolted } from '../../src/districts/engine-row/edge';
 import { shapes as row } from '../../src/districts/engine-row/shapes';
 import { PINS, zone } from '../../src/districts/engine-row/zone';
 import { shapes as street } from '../../src/districts/engine-row-last/shapes';
+import { shapes as watch } from '../../src/districts/engine-watch/shapes';
+import { stops as service } from '../../src/districts/engine-watch/site';
+import { card as tower } from '../../src/districts/last-roof/card';
 import { moving } from '../../src/districts/last-roof/moving';
 import { ground as roof } from '../../src/districts/last-roof/shapes';
 import { LIFTS, SHAFT, X0, Z0 } from '../../src/districts/last-roof/where';
@@ -60,7 +63,7 @@ describe.skipIf(!existsSync(city))('Engine Row in free play', () => {
     const rows = JSON.parse(readFileSync(`src/zone/city/roofs/${now.city}.json`, 'utf8')) as RoofRow[];
     solids.push(...roofSolids(rows.filter(([, x, y, z]) => x < -158 && y > 370 && z < -65), file.palette, EVERY));
     const bare = solids.length;
-    for (const make of [row, street, stair]) solids.push(...make({ phone: false }).ground.solids);
+    for (const make of [row, street, stair, watch]) solids.push(...make({ phone: false }).ground.solids);
     solids.push(...wheel(), ...village(), ...roof(), ...bolted());
     for (const id of ['engine-row', 'engine-row-last', 'last-stair', 'wheel-makers', 'village-wheel', 'last-roof']) solids.push(...await bodiesOf(id));
     for (const s of solids.slice(bare)) if (!s.edge) {
@@ -190,6 +193,25 @@ describe.skipIf(!existsSync(city))('Engine Row in free play', () => {
         expect(cast(a, 1.6, -.085), name).toBeNull();
       }
       expect(cast(facing, 3.56, 0)?.t, name).toBeLessThan(2);
+    }
+  });
+
+  it('walks the Last Roof exterior from the rock to the watch and back with no dungeon ride', () => {
+    const rock = tower.joins![0].at;
+    for (const [a, b] of [[rock, service.join], [service.join, rock]]) {
+      const path = nav.path(a, b, 100_000, true);
+      expect(path).not.toBeNull();
+      const { hero, pad, look, step, dispose } = play({ ...a, y: a.y + .08 }, 0);
+      try {
+        for (const p of [...path!, b]) {
+          for (let n = 0; n < 610 && pad.to(hero.pos, p.x, p.z, look, .85) > .18; n++) step();
+          const where = here(hero.pos) + ' going to ' + here(p);
+          expect(Math.hypot(hero.pos.x - p.x, hero.pos.z - p.z), where).toBeLessThan(.5);
+          expect(Math.abs(hero.pos.y - p.y), where).toBeLessThan(.5);
+          if (p.y > 401 && p.y < 489.9) expect(hero.pos.z, where).toBeGreaterThan(-132.5);
+        }
+        expect(hero.jumps).toBe(0);
+      } finally { dispose(); }
     }
   });
 

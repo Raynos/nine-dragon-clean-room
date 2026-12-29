@@ -6,11 +6,19 @@ import { CARVED, DOOR, FLOORS, GAP, ROOF, x, z } from './where';
 
 const mark = (i: number, a: number, c: number, facing: number): Mark => ({ at: { x: x(a), y: FLOORS[i]! + .05, z: z(c) }, facing: facing * Math.PI / 180 });
 const W = [-216.1, -182.9, -156.5, -131.9] as const, TOP = FLOORS[ROOF];
+// The public stair doubles back on the south face. Its inward flights already run beside
+// the tower. The four outward returns are on a second stringer, centred on z = −126.322.
+// Follow the slope between the two 2.5 m turns, leaving the fittings on the landings alone.
+const outside = [1, 3, 5, 7].flatMap(i => Array.from({ length: 5 }, (_, j) => {
+  const x = -209.52 + j * 4, rise = (FLOORS[i + 1]! - FLOORS[i]!) / 25;
+  const y = FLOORS[i]! + (2.5 + j * 4) * rise;
+  return { min: { x, y: y - .17, z: -127.922 }, max: { x: x + 4, y: y + 4 * rise + .17, z: -124.722 } };
+}));
 export const card: Card = {
   id: 'last-roof', partOf: 'engine-row', number: 23, name: 'Engine Row', open: true, stops: {},
   box: { min: { x: W[0], y: 399, z: W[2] - .2 }, max: { x: W[1], y: TOP + 9, z: W[3] } },
   floor: [[W[0], W[2] - .2], [W[1], W[2] - .2], [W[1], W[3]], [W[0], W[3]]],
-  walk: [{ min: { x: W[0], y: 399, z: W[2] - 2 }, max: { x: W[1], y: TOP + 9, z: W[3] } }, { min: { x: -203.4, y: 399, z: -161.4 }, max: { x: -197.6, y: 404, z: W[2] } }, /* the plank */ { min: { x: -207.6, y: TOP - 1, z: -159.4 }, max: { x: -205.2, y: TOP + 5, z: -156 } }],
+  walk: [{ min: { x: W[0], y: 399, z: W[2] - 2 }, max: { x: W[1], y: TOP + 9, z: W[3] } }, { min: { x: -203.4, y: 399, z: -161.4 }, max: { x: -197.6, y: 404, z: W[2] } }, /* the plank */ { min: { x: -207.6, y: TOP - 1, z: -159.4 }, max: { x: -205.2, y: TOP + 5, z: -156 } }, ...outside],
   joins: [{ at: { x: (GAP.from[0] + GAP.to[0]) / 2, y: FLOORS[0], z: -160 }, to: 'last-stair' }], leaps: [{ min: { x: -209, y: TOP - 1, z: -160 }, max: { x: -204, y: TOP + 4, z: -155.5 } }],
   carved: CARVED,
   // (a post of the city's that comes down through the roof into the hall)
