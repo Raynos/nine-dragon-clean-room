@@ -130,7 +130,10 @@ export function brothers(street: Scenery) {
   const empty: Bend = d => reach(d, 'R', -.257, .945, .321);
   shiftAt(street, bridge, floor(55, 144), floor(66, 147), (time, hour) => {
     const state = street.life.read(HINGE);
-    if (state?.step === 'pin') trial = state.updated;
+    if (state?.step === 'pin') {
+      const laps = Math.floor((time - state.updated) / period);
+      trial = state.updated + laps * period;
+    }
     const since = time - trial;
     // Finish the last test turn before starting the evening run. The
     // route goes right to the near edge of the new table at supper.

@@ -93,10 +93,10 @@ test('tray handles follow both solved wrists, the mallet strikes brass, tools re
   expect(q.scene.children).toHaveLength(0);
 });
 
-test('Yuen steps out of the reverse swing and the porter finishes his turn after the pin is cut', () => {
+test.each([0, 5])('Yuen steps aside and the porter finishes his turn after %i missed passes', laps => {
   const q = room();
   q.life.start(HINGE, { occurrence: 1, step: 'pin' });
-  q.clock.tick(6); const [porter] = q.all();
+  q.clock.tick(6 + period * laps); const [porter] = q.all();
   const x = porter.pos.x;
   expect(x).toBeGreaterThan(cut.x);
   expect(q.life.advance(HINGE, 1, { step: 'fit' })).toBe(true);
