@@ -9,6 +9,7 @@ import type { BoxCol } from '../../core/physics';
 import { angDiff, clamp } from '../../core/rng';
 import type { Foe } from '../../foes/foe';
 import { OWN } from '../../foes/kinds';
+import type { OwnKind } from '../../foes/mind';
 import { M } from '../../metrics';
 import { Moves } from '../../moves/moves';
 import { Apart, type PieceSpec, type Rider, type SectionSpec } from '../apart';
@@ -124,9 +125,36 @@ export const COMES = {
   dust: [{ floor: 1, left: 0, who: [['baton', -3]] }, { floor: 1, left: 0, who: [['baton', -4]] }, { floor: 2, left: 0, who: [['baton', 2], ['baton', 3.6]] }, { floor: 2, left: 0, who: [['baton', 2]] }, { floor: 2, left: 0, who: [['baton', 3]] }],
   stair: [{ left: 0, who: [['shield', 8.4], ['shield', 9.6]] }, { left: 0, who: [['shield', 8.6], ['shield', 9.6]] }, { left: 0, who: [['sergeant', 9.2]] }],
 } as const satisfies Partial<Record<Part, readonly { left: number; floor?: number; who: readonly (readonly [string, number])[] }[]>>;
-/** The shields on the stair push a tenth of a second later than elsewhere (0.75 s): with that, four of them on a stair beat him in 17 of 60 first tries, and in the middle he had 37 % of his health left.
- *  With this it is none in 60 and 57 % (rolled on 26 December 2026: level 7, begun with 85 %, the first try) */
-const ON_STAIR: typeof OWN[string] = { ...OWN.shield, attacks: OWN.shield.attacks.map((a) => (a.id === 'shove' ? { ...a, wind: 0.85 } : a)) };
+/** The shove on this 3 m landing has to leave a foothold after a hit from the middle.
+ * The same cue and push for the sergeant, but his full run keeps its own timing and force. */
+const onStair = (kind: OwnKind): OwnKind => ({
+  ...kind,
+  attacks: kind.attacks.map(a => a.id === 'shove' ? { ...a, wind: 1, knock: 8 } : a.id === 'poke' ? { ...a, wind: 1 } : a),
+});
+const SERGEANT = onStair(ram(1.8));
+
+/** Two shields still lock edges and press him. There's only room to swing one on this stair.
+ * Leave the whole recovery to answer even when he stops the blow early. Hard keeps overlapping attacks. */
+function stairShields(): OwnKind {
+  let next = 0;
+  return {
+    ...onStair(OWN.shield),
+    mind(f, body) {
+      const { fight } = f;
+      fight.on(e => {
+        if (e.type === 'tell' && e.tell.foe === f) next = e.tell.strikeAt + e.tell.attack.recover;
+        if (e.type === 'strike' && e.tell.foe === f) next = fight.time + e.tell.attack.recover;
+        if (e.type === 'parry' && e.near && e.tell.foe === f) next = fight.time + 1.25;
+      }, f);
+      const guard = OWN.shield.mind(f, {
+        ...body,
+        ask: (id, options) => (fight.ease.id === 'hard' || fight.time >= next) && body.ask(id, options),
+      });
+      // A wrapped mind still needs the ordinary shield's way out of a corner.
+      return Object.assign(guard, { restless: true });
+    },
+  };
+}
 const COME = COMES as Partial<Record<Part, readonly { left: number; floor?: number; who: readonly (readonly [string, number])[] }[]>>;
 /** next door, and the plank across to it from the open side of the top floor */
 const NEXT = { x: 11.5, y: TOP - 0.85 } as const;
@@ -139,6 +167,7 @@ export class House implements Game, Shows {
    *  that goes up goes through it, or is pressed on to him. So it stays low there and looks out over the drop (measured on 22 December, first 25 s: arm 3.7 m instead of 2.4, pressed on to him 15% of the time instead of 45%) */
   readonly stoops = { rise: 0, tilt: 0 };
   private lid = false;
+  private readonly shields = stairShields();
   readonly lamps = LAMPS;
   part: Part = 'fight'; t = 0; private partT = 0;
   /** who has been got out */ saved = 0; /** and how long each rescue took, from his first touch (s) */ readonly rescues: number[] = [];
@@ -200,7 +229,9 @@ export class House implements Game, Shows {
     if (part === 'well') return this.rings.find((q) => q.a.y < h.y + 0.6)?.a ?? this.here(-9, AT_HALL.y, 0);
     if (this.floor >= 0 && !ENDS.has(part)) return this.inHall(-7 + (WAYS[this.floor] + 0.5) * (14 / 6), this.floor, 0);
     if (part === 'cable') return apart.piece('d-top').top;
-    if (part === 'stair') return apart.piece('d-low').top;
+    // Line up the light with the middle of the treads that stay (-1.5 to 0.4),
+    // well clear of the outside panels that break off as he comes down.
+    if (part === 'stair') return apart.section('stair').world(V(9, -H, -0.55));
     if (part === 'seam') { const on = apart.on(h), i = on ? GALLERY.indexOf(on.id) : -1; return i >= SEAM.n - 1 || him.z > SEAM.z1 - 1 ? apart.piece('e-top').top : apart.piece(GALLERY[i + 1]).top; }
     if (part === 'out' || him.y < 1.5) return this.here(14, 0, AT_OLD.z);
     const on = apart.on(h), i = on ? OLD.run.indexOf(on.id) : -1;
@@ -213,7 +244,8 @@ export class House implements Game, Shows {
   private send(kind: string, at: Vec, dark = false): void {
     // (before he comes: whoever is put where no way is known is lost at once, src/foes/foe.ts)
     this.looks();
-    this.s.fight.spawn('cleaver_boy', 8, { ...at, y: at.y + 0.06 }, { facing: Math.PI / 2, committed: true, nav: this.ways, own: dark ? this.ears.wants(OWN[kind]) : kind === 'sergeant' ? ram(1.8) : kind === 'shield' && this.part === 'stair' ? ON_STAIR : OWN[kind] }).wake(); this.sent++;
+    const own = dark ? this.ears.wants(OWN[kind]) : kind === 'sergeant' ? SERGEANT : kind === 'shield' && this.part === 'stair' ? this.shields : OWN[kind];
+    this.s.fight.spawn('cleaver_boy', 8, { ...at, y: at.y + 0.06 }, { facing: Math.PI / 2, committed: true, nav: this.ways, own }).wake(); this.sent++;
   }
   /** the next lot, when it is time for it; true: all of them have come, and none is left */
   private comes(floor = -1, at: (x: number) => Vec, dark = false): boolean {
@@ -242,7 +274,11 @@ export class House implements Game, Shows {
     const DT = M.tick, { apart, s } = this, { fight, hero } = s, h = hero.pos;
     if (!this.riders.length) return;
     this.t += DT; this.partT += DT; this.offer = null;
-    const low = this.part === 'stair' && (this.lurches < 2 || this.apart.section('stair').moving) ? 1 : 0, w = this.stoops; w.rise += (STOOPS.rise * low - w.rise) * 0.05; w.tilt += (STOOPS.tilt * low - w.tilt) * 0.05;
+    // As his feet leave the last floor, stop looking through corridor walls.
+    // Waiting for touchdown let the camera cross the underside of that floor.
+    const dropping = this.part === 'cable' && this.cable.state === 'off' && apart.section('hall').local(h).y < -4 * H - THICK;
+    const low = dropping || (this.part === 'stair' && (this.lurches < 2 || apart.section('stair').moving)) ? 1 : 0, w = this.stoops;
+    w.rise += (STOOPS.rise * low - w.rise) * 0.05; w.tilt += (STOOPS.tilt * low - w.tilt) * 0.05;
     apart.tick(this.riders); this.ears.tick();
     this.dusty = clamp(this.dusty + (this.floor >= 0 && apart.section('hall').tilt > 0.1 ? DT : -DT) / 1.2, 0, 1);
     // nobody strikes while the house moves: everybody holds on to it

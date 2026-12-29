@@ -127,12 +127,18 @@ describe('a house he fights his way down through (M6)', () => {
     run(0.2); expect(up()).toBe(false); expect(k.stoops.rise).toBe(0); k.part = 'stair'; run(1); expect(up()).toBe(true); expect(k.stoops.rise).toBeLessThan(-0.2); expect(k.stoops.tilt).toBeGreaterThan(0.1);
     (k as unknown as { lurches: number }).lurches = 2; run(6); expect(Math.abs(k.stoops.rise)).toBeLessThan(0.01);
   });
-  it('a shield pushes a tenth of a second later on the stair, and only there', async () => {
-    const s = await open(houses[0], 1), k = houses[0].begin(s) as House, sends = (part: House['part']): Record<string, number> => {
-      k.part = part; const had = new Set(s.fight.foes); (k as unknown as { send(kind: string, at: Vec): void }).send('shield', s.hero.pos);
-      const one = s.fight.foes.find((f) => !had.has(f)) as unknown as { attacks: { id: string; wind: number }[] }; return Object.fromEntries(one.attacks.map((q) => [q.id, q.wind]));
+  it('only the stair extends the shield warnings, with the same short shove before and after the last drop', async () => {
+    const s = await open(houses[0], 1), k = houses[0].begin(s) as House, sends = (part: House['part'], kind = 'shield') => {
+      k.part = part; const had = new Set(s.fight.foes); (k as unknown as { send(kind: string, at: Vec): void }).send(kind, s.hero.pos);
+      const one = s.fight.foes.find(f => !had.has(f))!;
+      return Object.fromEntries(one.kind.attacks.map(({ id, wind, knock }) => [id, { wind, knock }]));
     };
-    const room = sends('fight'), stair = sends('stair'); expect(room.shove).toBe(0.75); expect(stair).toEqual({ ...room, shove: 0.85 });
+    const room = sends('fight'), stair = sends('stair');
+    expect(room).toEqual({ shove: { wind: 0.75, knock: 11 }, poke: { wind: 0.8, knock: 3 } });
+    expect(stair).toEqual({ shove: { wind: 1, knock: 8 }, poke: { wind: 1, knock: 3 } });
+    expect(sends('stair', 'sergeant')).toEqual({ shove: stair.shove, ram: { wind: 1.65, knock: 10 } });
+    expect(k.apart.on(k.light)?.id).toBe('d-low');
+    expect(k.apart.section('stair').local(k.light).z).toBeCloseTo(k.apart.piece('d-i-0').at.z);
   });
   it('stands anywhere in the world, and is played there from the top to the street just as at its zero (M6 in the city)', { timeout: 100_000 }, async () => {
     const o = { x: 106, y: 200, z: 36 }, there: Bout<House> = { ...houses[0], yard: () => { const y = houses[0].yard(); return { ...y, solids: y.solids.map((b) => ({ ...b, x: b.x + o.x, y: b.y + o.y, z: b.z + o.z })), spawn: { x: y.spawn.x + o.x, y: y.spawn.y + o.y, z: y.spawn.z + o.z } }; }, begin: (s) => new House(s, 1, o) };

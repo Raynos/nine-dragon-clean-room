@@ -14,6 +14,9 @@ const HIGH = 3.1, STOREYS = [-1, 0, 1, 2] as const;
 /** the wall across the stair, the one ahead of him, the ceiling, and the big hole in the wall ahead (z, y) */
 export const SHELL = { z: 1.05, x0: -3, x1: 7.3, end: 13.1, z0: -4.9, top: 10.3, hole: { z: -1.9, y: 5.6, wide: 1.7, tall: 2.5 } } as const;
 
+/** Inner face of the wall behind the upper landing, in metres along x. */
+export const LANDING_WALL = -3.4;
+
 export function shell(s: Shape, sheets: Sheet[], wears: readonly Finish[], leaf: (s: Shape, x: number, y: number, z: number, side: 1 | -1, n: number) => void): void {
   const r = rolls(611), { z, x0, x1, end, z0, top, hole } = SHELL, papers: readonly (Pattern | null)[] = ['stripes', 'gold', null, 'roses', 'blue', 'news'];
   // across the stair: four storeys of flats, each bay somebody else's. In some the door is shut, in one it stands open on a lit room, and where two bays meet the wall has cracked
@@ -47,7 +50,9 @@ export function shell(s: Shape, sheets: Sheet[], wears: readonly Finish[], leaf:
   const plain = wears[0]; s.box([9.6, -4, z0], [end, top, z0 + 0.2], plain.wall); s.box([1, 9.35, z0], [9.6, top, z0 + 0.2], plain.wall); s.box([9.6, 3.2, z0 + 0.2], [end, 3.26, z0 + 0.225], plain.band);
   // (the stair sinks as it breaks, with its own wall: behind that, and past its upper end, there is more house)
   for (let k = -1; k < 3; k++) for (let i = 0; i < 6; i++) { const w = wears[(k + 1 + i) % wears.length], a = -3.4 + i * 2.75; s.box([a, k * HIGH, z0 - 0.45], [Math.min(end, a + 2.75), k * HIGH + 1, z0 - 0.3], w.low); s.box([a, k * HIGH + 1, z0 - 0.45], [Math.min(end, a + 2.75), k === 2 ? top : (k + 1) * HIGH, z0 - 0.3], w.wall); }
-  s.box([-3.6, -4, z0 - 0.45], [-3.4, top, -2.25], plain.wall); s.box([-3.6, -4, -2.25], [-3.4, 7, z + 0.12], plain.wall); s.box([-3.5, top, z0 - 0.45], [1, top + 0.12, -2.25], BOARDS);
+  s.box([-3.6, -4, z0 - 0.45], [LANDING_WALL, top, -2.25], plain.wall);
+  s.box([-3.6, -4, -2.25], [LANDING_WALL, 7, z + 0.12], plain.wall);
+  s.box([-3.5, top, z0 - 0.45], [1, top + 0.12, -2.25], BOARDS);
   // over it: boards on joists, with a piece gone from the middle
   for (let u = 1; u < end; u += 0.4) { const gone = u > 4.2 && u < 7.4, m = -2.4 + 0.5 * r(), g = gone ? 0.7 + 0.7 * r() : 0; if (!gone) s.box([u, top, z0 - 0.45], [u + 0.4, top + 0.12, z + 0.12], BOARDS); else { s.box([u, top, z0 - 0.45], [u + 0.4, top + 0.12, m - g], BOARDS); s.box([u, top, m + g], [u + 0.4, top + 0.12, z + 0.12], BOARDS); } }
   for (let u = 1.5; u < end; u += 1.6) { const drop = u > 4.2 && u < 7.4 ? 0.5 * r() : 0; s.tube([[u, top - 0.1, z0 + 0.1], [u + 0.1 * r(), top - 0.1 - drop, z]], 0.09, BOARDS, 4, true); }

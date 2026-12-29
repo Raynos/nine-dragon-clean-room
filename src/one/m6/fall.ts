@@ -14,6 +14,7 @@ import { Homes } from './homes';
 import { Laden } from './laden';
 import { carries, COUNT, sceneOf, stairOf, type StairMark } from './more';
 import { seat } from './where';
+import { LANDING_WALL } from './shell';
 
 /**
  * Where Ren Tao is safe while the block above shears off: a brick pocket on the landing of the old stair, said here and nowhere else. Floor 6; `wide` and
@@ -149,7 +150,11 @@ export class Fall implements Extra {
     const { game, house: { part } } = this, { pos: p } = game.hero; this.call = null; if (part !== 'fight' && part !== 'stair') return;
     // (one word at a time: the blow that lands first, of those near him)
     const next = game.fight.foes.filter((f) => f.alive && f.act && !f.act.tell.done && !f.act.tell.struck && Math.hypot(f.pos.x - p.x, f.pos.z - p.z) < 8 && Math.abs(f.pos.y - p.y) < 4).sort((a, b) => a.act!.tell.strikeAt - b.act!.tell.strikeAt)[0]; if (!next?.act) return;
-    if (part === 'stair' && next.act.a.id === 'ram') this.calls('slide', next.act); else if (part === 'fight' && next.kind.name === 'Shield' && !next.act.a.heavy) this.calls('stop', next.act);
+    // A retry at the stair missed the call in the open room. On a continuous
+    // descent calls() remembers that she already said it.
+    // A dash during his run-up is just a dodge. Wait for the Slide itself.
+    if (part === 'stair' && next.act.a.id === 'ram' && this.house.moves.arts.find(a => a.id === 'slide')?.chance?.()) this.calls('slide', next.act);
+    else if (next.kind.name === 'Shield' && !next.act.a.heavy) this.calls('stop', next.act);
   }
   /** What holds him up here, and where. Without it the screen sent him to a floor that was not open yet, while the table slid away from him (or a door stood jammed) somewhere else */
   get first(): { text: string; at?: Vec; /** how much of the time is left, 1 to 0: the bar under it */ share?: number } | null {
@@ -208,7 +213,23 @@ export class Fall implements Extra {
   get shot(): { rise: number; tilt: number; boom?: number } | undefined {
     const table = this.atTable(); if (table) return table;
     // (on the stair, until its second lurch, the corridor he fell out of hangs low over him: the house itself says how to look under it)
-    const { stoops } = this.house; if (Math.abs(stoops.rise) > 0.002) { this.game.cam.riding = false; cutaway.z = 0; return stoops; }
+    const { stoops } = this.house;
+    if (this.house.part === 'stair' || Math.abs(stoops.rise) > 0.002) {
+      const { cam, camera } = this.game;
+      cam.riding = false; cutaway.z = 0;
+      // Follow him through the 2.33 m opening. The spring pays out again
+      // as soon as his feet touch the landing.
+      if (this.house.part === 'cable') return { ...stoops, boom: Math.min(1, 1.3 / cam.boom(camera.aspect)) };
+      // The upper landing sinks below the neighbours' end wall. Leave
+      // room in front of it for the lens when looking down the stair.
+      const west = -Math.sin(cam.yaw);
+      if (this.house.part === 'stair' && west > 0) {
+        const x = this.house.apart.section('upper').local(this.game.hero.pos).x;
+        const room = x - LANDING_WALL - 0.45;
+        return { ...stoops, boom: Math.min(1, Math.max(1, room / west) / cam.boom(camera.aspect)) };
+      }
+      return stoops;
+    }
     const { game: { cam, hero }, house } = this, inside = ['doors', 'dust', 'peng', 'cable'].includes(house.part), hall = house.apart.section('hall'), feet = hall.local(hero.pos), own = cam.pitch + cam.shot.tilt;
     let found: number | null = null, out = 0; if (inside && Math.abs(feet.x) < 7 && Math.abs(feet.z) < 2) {
       const at = hero.pos, low = Math.round(feet.y / STOREY) * STOREY, eye = { x: at.x, y: at.y + 1.6, z: at.z };
