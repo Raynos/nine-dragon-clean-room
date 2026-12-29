@@ -16,9 +16,10 @@ import { builtCity, type Packed } from '../../src/page/city-file';
 import { bodiesOf, hollows } from '../../src/zone/city/bodies';
 import { edgesOf } from '../../src/zone/city/edges';
 import { undress } from '../../src/zone/city/undress';
-import { crossing, middle, stops, tea, turns } from '../../src/zone/neighbourhood/west-market/stops';
+import { crossing, middle, stair, stops, tea, turns } from '../../src/zone/neighbourhood/west-market/stops';
 import { toBell, toBowl, toHouse } from '../../src/zone/neighbourhood/west-market/rounds';
 import { helper } from '../../src/zone/neighbourhood/west-market/splice';
+import { watching } from '../../src/zone/neighbourhood/west-market/people';
 import { along, endOf, partner, pointAt, startOf } from '../../src/zone/neighbourhood/west-market/turns';
 import { Carrier } from '../../src/kit/carry';
 import { M } from '../../src/metrics';
@@ -48,7 +49,6 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   });
   if (idx.length) phys.addStatic([], { verts, idx });
   phys.step(); phys.refreshQueries();
-
   const trouble: string[] = [];
   function check(id: string, { x, y, z }: Vec): void {
     const p = settle(phys, x, y, z, .66);
@@ -59,6 +59,7 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   }
   for (const [id, p] of Object.entries(stops)) check(id, p);
   check('rope worker',helper);
+  check('beside the dial',watching);
   for(let i=0;i<=170;i++){
     const z=crossing.north+i*.1;
     for(const d of [-crossing.half,0,crossing.half])
@@ -115,6 +116,25 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   walkTo.forEach(walk);
   [...walkTo].reverse().forEach(walk);
   walk(toHouse[0]);
+  pad.push(0,0);
+  // Each turn has room for a jump at either hand and for a wait on the
+  // blind side. Floor and ceiling come from the same film as Continue.
+  for(const p of [...turns,stair(-13.98,3.39,247.09),stair(-10.48,1.21,247.09),
+    stair(-1.43,3.37,244.17),stair(-10.63,5.61,241.25),stair(-1.43,3.37,238.33),
+    stair(-10.23,5.53,235.41)]){
+    check('turn',p);
+    h=new Carrier(place,{...p},0);
+    for(let i=0;i<20;i++)tick();
+    pad.tap('jump');
+    let highest=0;
+    for(let i=0;i<160;i++){
+      tick();
+      highest=Math.max(highest,h.pos.y-p.y);
+    }
+    expect(highest,JSON.stringify(p)).toBeGreaterThan(.59);
+    expect(h.grounded).toBe(true);
+    expect(Math.abs(h.pos.y-p.y)).toBeLessThan(.16);
+  }
   expect(trouble).toEqual([]);
 }, 120000);
 
