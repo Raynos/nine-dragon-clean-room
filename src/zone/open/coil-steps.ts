@@ -1,8 +1,12 @@
 // Pin the wire as its white lead passes through the fork. Three circuits
 // restore the little fan. A player passing through keeps the whole stair.
 import type { Playing } from '../../../pages/one/types';
-import { bench, shaftOf, work, type Shaft } from '../../districts/coil-steps/where';
+import { bench, FORK, shaftOf, work, type Shaft } from '../../districts/coil-steps/where';
 import type { Part } from '../open';
+
+// A press still has to be on the offered side of the landing. Allow
+// a little more room to move once someone has taken the treadle.
+const REACH = .91;
 
 export class Turns {
   caught = 0;
@@ -19,7 +23,7 @@ export class Turns {
   get done(): boolean { return this.caught === 3; }
   get ready(): boolean {
     const p = this.shaft.turns;
-    return !this.done && Math.round(p) > this.last && Math.abs(p - Math.round(p)) < .137;
+    return !this.done && Math.round(p) > this.last && Math.abs(p - Math.round(p)) < FORK;
   }
   tick(dt: number): boolean {
     this.idle += dt;
@@ -54,7 +58,7 @@ export default {
     const name = () => clock.between(6, 20) ? 'Ah So' : 'Uncle Chung';
     function take() {
       const shaft = shaftOf(hero);
-      if (!shaft || shaft.running || active || !safe() || !o.calm) return;
+      if (!shaft || shaft.running || active || !safe() || !o.calm || !o.near(work, REACH)) return;
       const turns = new Turns(shaft);
       let stopped = false;
       const here = () => !stopped && shaftOf(hero) === shaft && safe();
@@ -94,7 +98,7 @@ export default {
       tell(name() + ' · Pin the white stripe at the top three times. Step away to leave.');
     }
     o.marks([{ id: 'winder', kind: 'activity', at: work, name: 'Winding bench', over: null }]);
-    o.offers([{ id: 'winder', at: work, reach: 1.06, word: 'Wind a fan coil', press: take }]);
+    o.offers([{ id: 'winder', at: work, reach: REACH, word: 'Wind a fan coil', press: take }]);
     return { end() { retired = true; active?.stop(); } };
   },
 } satisfies Part;

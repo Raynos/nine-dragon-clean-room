@@ -2,8 +2,8 @@ import { existsSync } from 'node:fs';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { work as homes } from '../../src/districts/coil-houses/site';
 import { card } from '../../src/districts/coil-steps/card';
-import { shapes } from '../../src/districts/coil-steps/shapes';
-import { decks, flights, GO, HALF, LOW, MID, HIGH, scissor, SOUTH, STEPS, X } from '../../src/districts/coil-steps/where';
+import { shapes, treadTop } from '../../src/districts/coil-steps/shapes';
+import { decks, flights, GO, HALF, LOW, MID, HIGH, scissor, SOUTH, STEPS, TURN, X } from '../../src/districts/coil-steps/where';
 import { film, loadCity, type Scene } from '../../tools/v3/edges-city';
 import { Walk, at, show, type Point } from '../../tools/v3/edges-walk';
 
@@ -43,6 +43,37 @@ describe.runIf(existsSync(film))('Hum Street in the full city column', () => {
   let scene: Scene;
   beforeAll(async () => { scene = await (await loadCity())({ x: 62.55, y: 146, z: -120 }, 22); }, 90000);
   afterAll(() => { scene?.place.phys.world.free(); });
+
+  test('the painted strips sit on the old treads and each lamp hangs under a return', () => {
+    const { phys } = scene.place, angle = TURN * Math.PI / 180;
+    phys.step();
+    let tested = 0;
+    for (const { low, high, n, floor, step, top, east } of scissor) {
+      for (let i = 0; i < n; i++) for (const side of [-.91, .91]) {
+        const t = i / (n - 1);
+        const x = low.x + (high.x - low.x) * t + side * Math.sin(angle);
+        const z = low.z + (high.z - low.z) * t + side * Math.cos(angle);
+        const y = treadTop(floor, step, i);
+        const hit = phys.below(x, y + .08, z, .18);
+        expect(Math.abs((hit?.t ?? 0) - .08), [x, y, z].join(', ')).toBeLessThan(.001);
+        if (floor > scissor[0]!.floor) {
+          const support = floor + step * (i + 1) - .70;
+          const rail = Math.sign(side) * .8;
+          const a = low.x + (high.x - low.x) * t + rail * Math.sin(angle);
+          const b = low.z + (high.z - low.z) * t + rail * Math.cos(angle);
+          expect(phys.below(a, support, b, 2.2), [a, support, b].join(', ')).toBeNull();
+        }
+        tested++;
+      }
+      if (!east) continue;
+      const x = high.x + 1.208 * Math.cos(angle) - 1.395 * Math.sin(angle);
+      const z = high.z - 1.208 * Math.sin(angle) - 1.395 * Math.cos(angle);
+      const up = phys.cast(x, top - .733, z, 0, 1, 0, .6);
+      expect(Math.abs((up?.t ?? 0) - .283), [x, top, z].join(', ')).toBeLessThan(.001);
+      expect(phys.below(x, top - .733, z, 2.2)).toBeNull();
+    }
+    expect(tested).toBe(840);
+  });
 
   const lower: Point[] = scissor.flatMap(({ before, after }) =>
     [before, after].map(({ x, y, z }): Point => [x, y + .05, z]));

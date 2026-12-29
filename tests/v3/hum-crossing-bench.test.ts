@@ -3,7 +3,7 @@ import { Fight } from '../../src/combat/fight';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
 import { shapes } from '../../src/districts/coil-steps/shapes';
-import { install, Shaft, shaftOf, work } from '../../src/districts/coil-steps/where';
+import { install, Shaft, shaftOf, work, X } from '../../src/districts/coil-steps/where';
 import { GridNav } from '../../src/foes/nav';
 import { Carrier } from '../../src/kit/carry';
 import { M } from '../../src/metrics';
@@ -134,6 +134,23 @@ test('cancel, timeout and overlapping loads all release the old shaft and any st
     expect(fresh.running).toBe(false);
     remove();
     expect(shaftOf(hero)).toBeUndefined();
+    expect(open.broke).toBe(0);
+  } finally { close(); }
+});
+
+test('the centre lane stays free of work prompts and an old invitation cannot start from there', async () => {
+  const { hero, r, open, shaft, tick, close } = await landing();
+  try {
+    const offer = open.playing.use!()!;
+    expect(offer.word).toBe('Wind a fan coil');
+    r.hand.move.x = -1;
+    for (let i = 0; i < 48 && hero.pos.x > X; i++) tick();
+    r.hand.move.x = 0;
+    expect(Math.abs(hero.pos.x - X)).toBeLessThan(.18);
+    expect(open.playing.use?.()).toBeNull();
+    offer.press();
+    expect(open.calm).toBe(true);
+    expect(shaft.running).toBe(false);
     expect(open.broke).toBe(0);
   } finally { close(); }
 });

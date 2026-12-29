@@ -16,7 +16,9 @@ export const decks = [
 export const foot = { x: X, y: LOW, z: SOUTH }, head = { x: X, y: HIGH, z: NORTH };
 export const bench = { x: 64.69, y: MID, z: -119.97 };
 export const tender = { x: 64.55, y: MID, z: -119.04 };
-export const work = { x: 63.52, y: MID, z: bench.z };
+export const work = { x: 63.52, y: MID, z: bench.z - .60 };
+/** Half-width of the brass arc, in revolutions. */
+export const FORK = .137;
 
 // The old stair starts beside Noodle Yard. Its tread centres, measured
 // on the standing city, shift east at each of the four banks. The last

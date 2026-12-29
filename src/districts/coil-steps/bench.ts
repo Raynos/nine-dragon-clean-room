@@ -1,15 +1,42 @@
 import { Shape } from '../../look/parts/shape';
 import { BRASS, DARK, STEEL, WOOD, ENAMEL, painted, plain, can } from '../../look/things/make';
 import type { Frame } from '../../zone/rooms/street/build';
-import { bench } from './where';
+import { bench, FORK } from './where';
 
 const jacket = painted([.05, .27, .24], { grime: .43, wet: .55 });
 const copper = plain([.78, .29, .082], { metal: .8, wet: .48 });
+export const gauge = [-.28, 1.964, .286] as const;
+
+// The shaft end is visible from the side. Above the keeper's side of
+// the table, a second dial shows the same turn over a visitor's shoulder.
+function repeater(s: Shape): void {
+  s.at(gauge, 0, () => {
+    s.tube([[.11, -1.105, 0], [.11, 0, 0], [.044, 0, 0]], .034, STEEL, 6);
+    s.box([.066, -.494, -.059], [.156, -.406, .059], BRASS);
+    s.tube([[.008, 0, 0], [.088, 0, 0]], .22, jacket, 18, true);
+    s.tube([[0, 0, 0], [.009, 0, 0]], .193, DARK, 18, true);
+    s.tube(Array.from({ length: 13 }, (_, i) => {
+      const a = (i - 6) * FORK * Math.PI / 3;
+      return [-.013, .208 * Math.cos(a), .208 * Math.sin(a)];
+    }), .018, BRASS, 5);
+    s.box([-.036, .184, -.017], [.054, .247, .017], ENAMEL);
+    for (const z of [-.186, .186])
+      s.box([-.007, -.018, z - .016], [.019, .018, z + .016], BRASS);
+  });
+}
+
+export function needle(): Shape {
+  const s = new Shape();
+  s.box([-.028, -.059, -.023], [-.009, .163, .023], { ...ENAMEL, glow: .17 });
+  s.tube([[-.045, 0, 0], [-.002, 0, 0]], .042, BRASS, 8, true);
+  return s;
+}
 
 export function windingTable(f: Frame): void {
   const { x, y, z } = bench, { s, phone } = f;
   f.solid([x - .43, y, z - .69], [x + .43, y + 1.31, z + .53], false, true);
   s.at([x, y, z], 0, () => {
+    repeater(s);
     for (const a of [-.35, .35]) for (const b of [-.58, .43])
       s.box([a - .04, 0, b - .04], [a + .04, .82, b + .04], DARK);
     s.box([-.39, .15, -.63], [.39, .2, .46], WOOD);
