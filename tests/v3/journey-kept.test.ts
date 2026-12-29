@@ -5,7 +5,7 @@ import { record } from '../../tools/v3/journey-save.mjs';
 
 // These are the strings earned in sequence from a blank profile, ordinary Continues and retries included. Do not
 // normalize or merge a partial save with data from a previous run.
-const order = ['m1', 'm2-king', 'm2', 'm3', 'm4', 'm5', 'm6-one-stair', 'm6', 'm7'];
+const order = ['m1', 'm2-king', 'm2', 'm3', 'm4', 'm5', 'm6-one-stair', 'm6', 'm7', 'm8'];
 test('the retained normal campaign can be read from boarding to ' + order.at(-1), () => {
   let before = 0, lastXp = 0;
   for (const name of order) {
