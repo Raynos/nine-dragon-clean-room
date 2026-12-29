@@ -12,7 +12,7 @@ function inspect(n) {
   const after = f.foes.filter(x => x.alive && x.awake && !x.yielded && !x.gone &&
     Math.hypot(x.pos.x - h.pos.x, x.pos.z - h.pos.z) < 25 && Math.abs(x.pos.y - h.pos.y) < 4).length;
   return {
-    ...pos(h.pos), st: h.st, beat: o.visit.file.mine.live.get('beat')?.at[id],
+    ...pos(h.pos), grounded: h.grounded, st: h.st, beat: o.visit.file.mine.live.get('beat')?.at[id],
     on: !!q.on(id), step: q.step(id)?.id, done: q.done(id), after,
     roams: !!p?.roams, talks: !!o.words?.talking, asks: !!document.querySelector('.asks .talk-reply'),
     black: !!p?.black, veiled: !!o.veiled, down: !!h.dead || !f.fighter.alive || !!f.fighter.down,
@@ -23,6 +23,16 @@ function inspect(n) {
       to: pos(road?.at ?? goal.at), by: road?.name, long: road && Math.round(road.long) },
     mains: main.map(x => x.id + ' ' + (x.lines?.[0]?.text ?? '')),
   };
+}
+
+// Standing on a bench immediately over the next road point can put its
+// horizontal distance inside walk()'s 35 cm stopping radius. Keep walking
+// one ordinary pace along that bearing to step off, then read the arrow again.
+export function stepOff(s, corner, still) {
+  const dx = corner.x - s.x, dz = corner.z - s.z, d = Math.hypot(dx, dz);
+  if (!s.grounded || still < 1200 || s.use || s.prompt || !(s.goal?.long > 6) ||
+      d < .02 || d > .35 || s.y - corner.y < .65 || s.y - corner.y > 1.55) return null;
+  return { x: s.x + dx / d, z: s.z + dz / d };
 }
 
 const far = (a, b) => Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
@@ -106,7 +116,10 @@ async function follow(w, n, module, ends, controller) {
       continue;
     }
     corner = cornerOf(corner, s, g.to, g.id, now);
-    await w.e.walk(corner.x, corner.z, .35, 4, { flat: true, until: async () => {
+    const off = stepOff(s, corner, now - moved);
+    if (off) w.say('Step off above arrow', point(s), 'towards', point(corner));
+    const target = off ?? corner;
+    await w.e.walk(target.x, target.z, .35, 4, { flat: true, until: async () => {
       const t = await state();
       if (passed(t, corner)) corner.past = true;
       return !t.roams || t.talks || t.down || t.black || t.done || (t.after && t.fights) ||
