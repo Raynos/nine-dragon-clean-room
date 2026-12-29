@@ -110,13 +110,10 @@ lead:
   opens every changed page, and publishes nothing if one fails. All the other tests run beside
   it (`tests.yml`) and do not hold it back. Whoever broke it fixes it first.
 - **A look** is one small file, `project/looks/<row>-<name>.json`, with its pictures beside it.
-  Copy one that is there. It shows at
-  [next/looks/](https://raynos.github.io/nine-dragon-clean-room/next/looks/), and the owner's
-  page lists it by itself. Its state is `waiting` with a question (at most three), `try` for
-  something to play with, or `shown`. Nobody else's file needs a change.
-- **The owner's page** is [OWNER.md](OWNER.md), shown at
-  [next/owner/](https://raynos.github.io/nine-dragon-clean-room/next/owner/): what works, one
-  link, what is next, what went wrong, under 150 words. It changes there as soon as it is
-  shipped.
+  Its state is `waiting` with a question (at most three), `try` for something to play
+  with, or `shown`. Keep reviews and their pictures in the repository.
+- **The owner's page** is [OWNER.md](OWNER.md). Give it one link to the
+  [public game](https://raynos.github.io/nine-dragon-clean-room/), what works, what
+  comes next and what went wrong, under 150 words. Keep the owner's first word and notes.
 - To add a check for every commit, add a file to `tools/ship/checks/`.
 - `node tools/links.mjs --web` opens every link in the plan and its chapters.

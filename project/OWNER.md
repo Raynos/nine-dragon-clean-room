@@ -4,19 +4,19 @@ go
 
 ## What works
 
-Fight on a train, climb, fall, talk, enter homes, learn bosses' moves, in grey. One street has its real look. Both old cities are deleted.
+One game covers the city and its campaign. The route test reached mission 19. The survey counts 567 usable rooms, 140 with two exits.
 
 ## Open this
 
-[Fight on the train roof](https://raynos.github.io/nine-dragon-clean-room/next/train/). It is the best thing to play today.
+[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/)
 
 ## What is next
 
-Zhen's duel, the whole city in grey, then mission 1.
+Finish the campaign test through both endings. Check the remaining districts and 553 rooms against the opening street, including reverse views, glides and returns.
 
 ## What went wrong
 
-The planned city still breaks in a typhoon. Tests queue long.
+Three sessions stopped during the campaign test. Some walls still arrive late. Physical phones and two independent reviews remain open.
 
 ## Notes from you
 

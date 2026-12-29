@@ -1,6 +1,8 @@
 # Nine Dragon City · Project status
 
-**29 December 2026 UTC.** The [V3 remake plan](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) covers all 24 districts and the streets between them. Start with [the next session](../docs/NEXT.md) for the stopped build and [the new work list](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md#progress) for the proposed remake. The earlier status below records a prior stage of the project.
+**[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/)** · [Current status](OWNER.md) · [Evidence](../docs/NEXT.md)
+
+**29 December 2026 UTC.** One game carries the whole campaign. The [V3 remake](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) and [V3.1 graphics pass](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3.1-graphics-PLAN.md) share the same build and saves. The single public entry is `index.html` at the site root. The directories under `next/` hold assets and city data. The December 21 notes below are historical.
 
 ## 21 December snapshot
 
