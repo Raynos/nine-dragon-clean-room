@@ -42,3 +42,30 @@ it('bounds the session history even with the optional combat log on', () => {
   expect(log.entries).toEqual(Array.from({ length: 32 }, (_, i) => i + 168));
   expect(log.current(200, 2, false)).toBe(199);
 });
+
+it('gives one answer a full turn after that same district banner and half-second fade', () => {
+  const log = new Notices<string>();
+  log.add('A school bell', .01, 'hum-street');
+  expect(log.current(.1,3,true,'hum-street')).toBeNull();
+  expect(log.current(2.99,5,true,'hum-street')).toBeNull();
+  expect(log.current(3.02,5,false,'hum-street')).toBe('A school bell');
+  expect(log.current(5.51,7,false,'hum-street')).toBe('A school bell');
+  expect(log.current(5.53,8,false,'hum-street')).toBeNull();
+  expect(log.entries).toEqual(['A school bell']);
+});
+
+it('a reply can never follow the hero into a fight or a new district, or reappear behind a later line', () => {
+  for (const [when,calm,street] of [[1,0,'hum-street'],[1,3,'night-market'],[3.8,6,'hum-street']] as const) {
+    const log = new Notices<string>();
+    log.add('Pull here',0,'hum-street');
+    expect(log.current(when,calm,true,street)).toBeNull();
+    expect(log.current(when+.1,4,false,'hum-street')).toBeNull();
+    expect(log.entries).toEqual(['Pull here']);
+  }
+  const log = new Notices<string>();
+  log.add('Pull here',0,'hum-street'); log.add('Stop',.1,'hum-street');
+  expect(log.current(.5,2,false,'hum-street')).toBe('Stop');
+  log.remove('Stop'); expect(log.current(1,3,false,'hum-street')).toBeNull();
+  log.add('Pull here',2,'hum-street'); log.add('A coin',2.1);
+  expect(log.current(5,5,false,'hum-street')).toBeNull();
+});

@@ -203,7 +203,7 @@ export class Hud {
 
   private line(cls: string, ...kids: (Node | string)[]): Line {
     const line = { el: h('p', cls, ...kids), at: this.clock, place: this.mmo.area?.name ?? '' };
-    this.notices.add(line, this.clock);
+    this.notices.add(line, this.clock, cls === 'reply' && this.stands?.type === 'zone' ? this.mmo.area?.id : undefined);
     return line;
   }
   private history(): { text: string; place: string }[] {
@@ -213,7 +213,7 @@ export class Hud {
     }));
   }
   private drawNotice(): void {
-    const el = this.notices.current(this.clock, this.calm, this.toastLeft > -0.5)?.el ?? null;
+    const el = this.notices.current(this.clock, this.calm, this.toastLeft > -0.5, this.mmo.area?.id)?.el ?? null;
     if (this.logRows.firstElementChild === el) return;
     this.log.classList.toggle('has', !!el && this.input.device !== 'touch');
     if (el) this.logRows.replaceChildren(el);
@@ -248,7 +248,7 @@ export class Hud {
       const of = this.notices.entries.find((l) => l.tally && l.tally.from === n.from && this.clock - l.at < 0.3); if (of) { of.tally!.coins += n.amount; this.reads(of); } else line('coins', `+${n.amount} coins`, ...(n.from ? [h('small', '', n.from)] : []));
     }
     else if (n.type === 'loot') { const art = h('i'); if (n.picture) art.innerHTML = picture(n.picture); line(`loot q${n.quality}`, ...(n.picture ? [art] : []), `${n.name}${(n.count ?? 1) > 1 ? ` x${n.count}` : ''}`); }
-    else if (n.type === 'say') line('', n.text);
+    else if (n.type === 'say') line('reply', n.text);
     else {
       // History records it even if the large announcement cannot be shown.
       const small = n.type === 'task' && this.calm < 2;
