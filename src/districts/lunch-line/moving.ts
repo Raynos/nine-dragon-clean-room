@@ -33,9 +33,14 @@ function wheel(): Shape {
 function drops(): Shape {
   const s = new Shape(); for (let i = 0; i < 46; i++) { const x = (luck(i) - .5) * WHEEL.half * 1.9, z = -.6 + luck(i + 50) * 2.9, y = .5 + luck(i + 90) * 1.5, q = .012 + luck(i + 130) * .018; s.tube([[x, y, z], [x, y - .1 - q * 5, z]], q, SUDS, 4, true); } return s;
 }
-export function movers(): { shape: Shape; at(s: number, m: THREE.Matrix4): void }[] {
+export function movers(wind: () => number = () => 0): { shape: Shape; at(s: number, m: THREE.Matrix4): void }[] {
   return [
-    ...Array.from({ length: KINDS }, (_, k) => ({ shape: tins(k), at: (t: number, m: THREE.Matrix4): void => { m.makeTranslation(LINE.x, Y + LINE.up, LINE.from + .5 - (t * LINE.pace + k * LINE.every) % STEP); } })),
+    // All eight hooks in a draw lie on its local z axis. Keep their centres
+    // on the moving cable. The load swings out, away from the brass pulley.
+    ...Array.from({ length: KINDS }, (_, k) => ({ shape: tins(k), at: (t: number, m: THREE.Matrix4) => {
+      const wave=wind(), angle=-.112*Math.abs(wave)+.037*wave*Math.sin(t*3.1-k*.62);
+      m.makeRotationZ(angle).setPosition(LINE.x, Y + LINE.up, LINE.from + .5 - (t * LINE.pace + k * LINE.every) % STEP);
+    } })),
     { shape: wheel(), at: (t, m) => { m.makeRotationX(-t / WHEEL.turn * Math.PI * 2).setPosition(WHEEL.x, Y + WHEEL.up, WHEEL.z); } }, { shape: drops(), at: (t, m) => { m.makeTranslation(WHEEL.x, Y - (t * 3.2) % FALL, WHEEL.z); } },
   ];
 }

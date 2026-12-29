@@ -1,6 +1,7 @@
 // One order on one loaded cord. The quest book owns the receipt. This part
 // owns the hold, so its retirement never clears the other counters' offers.
 import { reserved, trainAt, WINDOW, type KitchenRail } from '../../../districts/kitchen-line/empty-stop-rail';
+import { lunchHours } from '../../../districts/kitchen-line/empty-stop-clock';
 import type { Offer, Running, Zone } from '../../open';
 import { streetLife } from '../../street-life';
 import { settle, take, turn, type Ticket, type Work } from '../work';
@@ -13,6 +14,7 @@ interface Order { train: KitchenRail; tray: Cord; work: Work; ticket: Ticket; of
 const here = stops.cord, reach = 1.64;
 export function service(o: Zone): Running {
   const { game, visit, mmo } = o, { hero } = game, life = streetLife(visit);
+  const close = lunchHours(hero, () => visit.hour);
   let active = true, elapsed = 0, held = false;
   let order: Order | undefined, departing: KitchenRail | undefined;
   const now = () => visit.city.clock.now;
@@ -99,6 +101,6 @@ export function service(o: Zone): Running {
       const train = trainAt(hero);
       if (train) call(train, tray);
     },
-    end() { active = false; withdraw(); },
+    end() { active = false; close(); withdraw(); },
   };
 }
