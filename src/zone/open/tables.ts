@@ -34,6 +34,8 @@ async function sitsAt(o: Zone, { spot, game: kind, name, word, hat }: Thrown): P
   const sits = (): void => {
     const sat = sitsDown(o, spot, {
       tick(dt) {
+        // The purse and the dealer's limit renew together, even if he waited at the stool.
+        if (!round && !house.night.hand && house.night.day !== o.clock.day()) table.opens();
         if (round) { t += dt; look.shaken = t > DOWN && t < DOWN + SHAKE ? 1 : 0; if (t > DOWN && t - dt <= DOWN) { if ('heap' in round.thrown) look.counts(round.thrown.heap); else look.shows(round.thrown); } if (t > DOWN + SHAKE) look.lifted = 1; if (t > DOWN + SHAKE + UP && (kind === 'dice' || look.draws(dt))) { const r = round; round = null; ends(r); } }
         return up && !round;
       },

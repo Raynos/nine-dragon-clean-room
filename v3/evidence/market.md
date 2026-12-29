@@ -15,3 +15,15 @@ Run `node tools/test.mjs tests/v3/market-baseline.test.ts` for the house's indep
 - On arrival at the Four Towers trader, before any interaction, “Not on the list” appeared on the tracker. A new level-one hero had `four-towers.the-names` at 0/3 in the save despite a null selection. It asked for three level-17 guards.
 - From `square` at `dragon-gate/start`, walk to the work board. “Not now” kept The Door in view. Reopen and select “Nobody pays to climb”. That one click both accepted the Red Door job and replaced the tracker. `red-door.no-toll` was still the selection after reloading. There was no separate tracking choice.
 - Load the existing `square` save at the Dragon Gate smith. Press E, buy the plain rail jian and wear it. Switch to Sell, move down from scrap and sell the old plain carp jian. The purse went 221 → 197 → 202. The original level-two blade (ID 1) left the bag. Only the level-three blade (ID 2) remained after a reload. The smith offered Buy, Sell and Improve with no undo or receipt.
+
+# V04 verification by the builder
+
+## B08 · Bead stakes
+
+I repeated the 32-coin route on local desktop Chrome at 1280 × 720. The seated window showed “Stake 4”, “Max stake 4” and a further six coins of loss allowance. All four guesses were live. The first press on 1 drew 50 beads, two left. It charged 4 once. The purse was 28 and the next stake was 2. After getting up, reloading and sitting again, the same round count, purse, net and stake remained.
+
+On a fresh 25-coin visit with Chrome touch emulation at 390 × 844, the stick and action prompt led to a stake of 3. Tapping “One left” dealt 75 beads, three left. The purse dropped to 22. “Get up”, reload and another tap on the prompt showed the same purse and a new stake of 2.
+
+The counter now uses the payout the house must cover. Beads start at the lesser of four and the legal maximum on each visit. An exhausted loss allowance, an uncovered payout, an unfinished hand or insufficient coins each explain why play is closed. The exit stays available. House odds, winnings, dice stakes and card stakes are unchanged.
+
+Run `node tools/test.mjs tests/v3/market-beads.test.ts tests/v3/market-baseline.test.ts tests/life/dice-table.test.ts`. These cover the opening guess, small purses, the upper step, the next city day, both payout ceilings and persistence.
