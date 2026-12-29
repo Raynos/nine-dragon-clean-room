@@ -1,0 +1,46 @@
+--- a/src/zone/rooms/more-to-do.ts
++++ b/src/zone/rooms/more-to-do.ts
+@@ -45,6 +45,43 @@
+   from: [0, 0.3, 0.36], to: [0, 0.03, 0.01], fov: 38, half: 0.21, keys: 'Hold, and keep the line under the needle', glass: 'Hold, and keep the line in place', holds: true,
+   parts: {
+     machine: (s) => {
++      if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('lanternSewing') === 'cast') {
++        const enamel = plain([0.037, 0.067, 0.057], { wet: 0.65 }), side = plain([0.019, 0.039, 0.034], { wet: 0.58 });
++        const nickel = plain([0.37, 0.37, 0.33], { metal: 0.82, wet: 0.46 }), gilt = plain([0.52, 0.33, 0.11], { metal: 0.77, wet: 0.48 });
++        const bronze = plain([0.18, 0.103, 0.043], { metal: 0.62, wet: 0.35 }), thread = plain([0.59, 0.25, 0.14], { wet: 0.16 });
++        s.box([-0.20, 0, -0.10], [0.20, 0.012, 0.09], WOOD, { bevel: 0.005 });
++        // Stock cloth draws at y=.0142. Do not intrude into it with the plate or decorative screws.
++        s.box([-0.043, 0.012, -0.034], [0.043, 0.0135, 0.035], nickel, { bevel: 0.0005 });
++        for (const x of [-0.031, 0.031]) for (const z of [-0.025, 0.025])
++          s.box([x - 0.005, 0.01351, z - 0.0005], [x + 0.005, 0.0137, z + 0.0005], side);
++        for (const z of [-0.018, -0.012, -0.006, 0.006, 0.012, 0.018])
++          s.box([-0.010, 0.01351, z - 0.0005], [0.010, 0.0137, z + 0.0005], side);
++        s.box([0.172, 0.011, -0.075], [0.189, 0.035, -0.012], side, { bevel: 0.003 });
++        s.box([0.122, 0.019, -0.072], [0.183, 0.164, -0.017], enamel, { bevel: 0.009 });
++        s.box([-0.040, 0.128, -0.069], [0.179, 0.180, -0.021], enamel, { bevel: 0.009 });
++        s.box([-0.026, 0.085, -0.061], [0.032, 0.152, -0.022], enamel, { bevel: 0.007 });
++        s.box([-0.016, 0.096, -0.024], [0.022, 0.145, -0.016], nickel, { bevel: 0.004 });
++        s.tube([[0, 0.091, 0], [0, 0.115, 0]], 0.005, nickel, 12, true);
++        s.tube([[0.009, 0.084, -0.013], [0.009, 0.104, -0.013]], 0.0025, nickel, 9, true);
++        // Flywheel: annular ring and five spokes, rather than a solid stamped disc.
++        const ring: V3[] = Array.from({length: 33}, (_, i) => {
++          const a = i * Math.PI / 16; return [0.191, 0.153 + Math.cos(a) * 0.032, -0.045 + Math.sin(a) * 0.032];
++        });
++        s.tube(ring, 0.0047, bronze, 8);
++        s.tube([[0.176, 0.153, -0.045], [0.199, 0.153, -0.045]], 0.009, nickel, 18, true);
++        for (let k = 0; k < 5; k++) {
++          const a = k * Math.PI * 0.4;
++          s.tube([[0.19, 0.153, -0.045], [0.191, 0.153 + Math.cos(a) * 0.030, -0.045 + Math.sin(a) * 0.030]], 0.0026, bronze, 8, true);
++        }
++        turned(s, [0.116, 0.173, -0.043], [[0.012, 0], [0.012, 0.003], [0.0065, 0.004], [0.0065, 0.019], [0.0115, 0.020], [0.0115, 0.023], [0, 0.023]], bronze, 18);
++        turned(s, [0.116, 0.177, -0.043], [[0.006, 0], [0.009, 0.004], [0.008, 0.016], [0.006, 0.017]], thread, 18);
++        s.tube([[0.107, 0.190, -0.043], [0.053, 0.188, -0.017], [0.006, 0.170, -0.014], [-0.009, 0.111, -0.013]], 0.00075, thread, 7);
++        s.tube([[0.021, 0.156, -0.019], [0.092, 0.156, -0.019], [0.115, 0.149, -0.019]], 0.00085, gilt, 6);
++        for (const [x,y] of [[0.137,0.056],[0.163,0.056],[0.137,0.079],[0.163,0.079]]) {
++          s.tube([[x, y, -0.0175], [x, y, -0.0157]], 0.0021, gilt, 10, true);
++        }
++        return;
++      }
+       const b = plain([0.02, 0.02, 0.024], { wet: 0.8 }); s.box([-0.2, 0, -0.1], [0.2, 0.012, 0.09], WOOD, { bevel: 0.004 }); s.box([-0.04, 0.012, -0.03], [0.04, 0.0135, 0.03], STEEL);
+       s.box([0.12, 0.012, -0.075], [0.18, 0.15, -0.015], b, { bevel: 0.012 }); s.box([-0.045, 0.13, -0.07], [0.18, 0.18, -0.02], b, { bevel: 0.014 }); s.box([-0.03, 0.085, -0.066], [0.03, 0.14, -0.024], b, { bevel: 0.01 }); s.tube([[0.18, 0.155, -0.045], [0.196, 0.155, -0.045]], 0.036, BRASS, 24, true); s.box([0.02, 0.15, -0.0195], [0.1, 0.162, -0.0185], BRASS);
+     },
