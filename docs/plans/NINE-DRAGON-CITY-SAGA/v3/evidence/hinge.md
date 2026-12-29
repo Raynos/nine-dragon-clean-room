@@ -35,14 +35,16 @@ The final walk test (`f008fcfd`) builds both forms of the gate with Station Road
 
 ## Cost of the street work
 
-At `11aaa345` the 14 suites below passed 56 tests. Run in the CPU queue from the project root with the current film under `.vite/films/`. To include the geometry figures, pass `env HINGE_COSTS=1` to the queue before `node`.
+At `d74b7209` the 14 suites below passed 58 tests. The scoped type check passed too. Run in the CPU queue from the project root with the current film under `.vite/films/`. To include the geometry figures, pass `env HINGE_COSTS=1` to the queue before `node`.
 
 ```sh
 node tools/test.mjs tests/v3/hinge-*.test.ts tests/v3/neighbourhood.test.ts tests/zone/nameless.test.ts tests/zone/way-out.test.ts -- --silent=false
 node tools/types.mjs src/zone/neighbourhood/new-tower/ src/zone/open/hinge.ts tests/v3/hinge-*.test.ts
 ```
 
-The [street measurement](../../../../../tests/v3/hinge-street.test.ts) counted 12,406 triangles resident across all options. For the resting, pin and fitted states at each stop it counted every visible part before frustum culling and added the largest object for each of four carriers, 1,252 triangles together. The guest bodies share the existing crowd budget and are excluded. The table peaked at 16 meshes and 8,100 triangles, the shelf at 16 and 7,836. Charging a second pass for each one gives a maximum 32 calls and 16,200 triangles in the sample. These are local estimates against the [historical part allowance](../CITY.md#the-cost-of-a-street). Whole-frame samples follow below.
+The [street measurement](../../../../../tests/v3/hinge-street.test.ts) counted 12,586 triangles resident across all options. For the resting, pin and fitted states at each stop it counted every visible part before frustum culling and added the largest object for each of four carriers, 1,252 triangles together. The guest bodies share the existing crowd budget and are excluded. The table peaked at 16 meshes and 8,244 triangles, the shelf at 16 and 7,980. Charging a second pass for each one gives a maximum 32 calls and 16,488 triangles in the sample. These are local estimates against the [historical part allowance](../CITY.md#the-cost-of-a-street). Whole-frame samples follow below.
+
+The two high marks added 180 resident triangles, 144 at the busiest stop and no new meshes. The door gauge inherited a 25 mm error from the shim under the frame. It now seats against the fixed line and the head meets the mallet at rest. The moving tip at the slot sits at 1.94 m. The two white stops are 99.96 mm either side of centre. The tests read back both meshes to check actual movement against the accepted intervals.
 
 ## Hands on the bridge
 
