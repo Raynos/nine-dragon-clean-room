@@ -49,6 +49,7 @@ function parse(raw: string | null): File | 'newer' | null {
     const f = bag(JSON.parse(raw));
     if (typeof f.v !== 'number') return null;
     if (f.v > VERSION) return 'newer';
+    if (!f.parts || typeof f.parts !== 'object' || Array.isArray(f.parts)) return null;
     return { v: f.v, turn: num(f.turn, 0, Number.MAX_SAFE_INTEGER, 0), at: num(f.at, 0, Number.MAX_SAFE_INTEGER, 0), parts: bag(f.parts) };
   } catch { return null; }
 }

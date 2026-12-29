@@ -55,3 +55,17 @@ test('a failed first save can be retried without inventing a second visit', () =
   box.writesLeft = Infinity; expect(v.keep()).toBe('kept');
   expect(box.visit().file.isNew).toBe(false);
 });
+
+test('a valid JSON envelope with missing parts cannot outrank a complete backup', () => {
+  for (const side of ['hero', 'mine']) {
+    const box = new SaveShelf('after-mission-6'), first = box.visit();
+    expect(first.keep()).toBe('kept');
+    const key = 'both-hands.' + side + '.1', body = JSON.parse(box.getItem(key)!);
+    body.parts = null; box.setItem(key, JSON.stringify(body));
+    const back = box.visit();
+    expect(back.earner.person.coins).toBe(995);
+    expect(back.quests.chose('m6', 'cart')).toBe('cut');
+    expect(back.keep()).toBe('kept');
+    expect(box.visit().quests.step('m7')?.id).toBe('lift');
+  }
+});
