@@ -1,7 +1,9 @@
+import { Object3D, type Group } from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import { hairOf } from '../../hero/cuts';
 import type { Outfit } from '../../hero/garments';
 import type { RGB } from '../../look/things/make';
+import type { Standing } from '../../one/standing';
 import type { Zone } from '../open';
 import { LampsHeld } from '../people';
 import { Cast } from '../stories/cast';
@@ -34,26 +36,68 @@ const follow = (id: NewCause, i: number, second: boolean): Vec => {
     case 'blackout': return second ? market(-4.5, -5.35 + Math.min(i, 2) * 0.35) : market(-1.4 + Math.min(i, 3), -1.55);
   }
 };
-/** The two people on the job advance one safe segment at a time. A held light follows its owner's hand. */
+// Cast draws before this extra. Read the grip after the pose, then hang the
+// wire vertically under it. A far walker has no live socket, only a facing.
+export class HandLamp {
+  private raised = false;
+  private prior: Standing['bears'] = null;
+  private readonly bail = new Object3D();
+  private readonly glow: LampsHeld;
+  constructor(private o: Zone, private who: Standing, private lamp: Group, private key: string) {
+    // emptyHands closes a fist on a socket child named held. Only the grip
+    // follows the wrist's rotation. The weighted lantern always hangs below.
+    this.bail.name = 'held';
+    this.glow = new LampsHeld(o.game.scene);
+    o.game.extras.add(this);
+  }
+  hold(): void {
+    if (this.raised) return;
+    this.prior = this.who.bears; this.who.bears = 'reaches';
+    this.who.body.sockets.gripR.add(this.bail);
+    this.raised = this.lamp.visible = true;
+  }
+  draw(): void {
+    const {lamp,who,glow} = this;
+    if (!this.raised) return;
+    const p = lamp.position, {facing,pos,body} = who;
+    if (body.group.visible) this.bail.getWorldPosition(p);
+    else {
+      const c = Math.cos(facing), s = Math.sin(facing);
+      p.set(pos.x+.44*s-.06*c, pos.y+1.22, pos.z+.44*c+.06*s);
+    }
+    p.y -= .52;
+    lamp.rotation.y = facing+Math.PI/2;
+    glow.at(this.key,p.x,p.y+.23,p.z);
+    glow.told();
+  }
+  lower(): void {
+    if (this.raised && this.who.bears==='reaches') this.who.bears = this.prior;
+    this.bail.removeFromParent();
+    this.raised = this.lamp.visible = false; this.glow.told();
+  }
+  stop(): void { this.lower(); this.o.game.extras.delete(this); }
+}
+
+/** The two people on the job advance one safe segment at a time. */
 export class Crew {
   private readonly cast: Cast;
-  private readonly hand: LampsHeld;
+  private hand?: HandLamp;
   private index = [0, 0];
   private active = false;
   private request = 0;
-  private elapsed = 0;
   constructor(private o: Zone, private id: NewCause, private porters = false) {
-    this.cast = new Cast(o.game); this.hand = new LampsHeld(o.game.scene);
+    this.cast = new Cast(o.game);
   }
   private by = (i: number, n: number): Vec => this.porters
     ? point(-236.45 - Math.min(4, i) * 1.42, 250.05, 177.86 + n * 1.72)
     : follow(this.id, i, !!n);
-  async prepare(warm: Warm): Promise<void> {
+  async prepare(warm: Warm, lamp?: Group): Promise<void> {
     for (const n of [0, 1]) {
       const name = this.id + n;
       await this.cast.makes(name, worker(this.id, !!n), async () => {});
       warm.adds(this.cast.get(name).body.group);
     }
+    if (lamp) this.hand = new HandLamp(this.o,this.cast.get(this.id+0),lamp,'public-'+this.id);
   }
   place(i: number): void {
     this.active = true; this.request = i; this.index = [i, i];
@@ -62,9 +106,8 @@ export class Crew {
       this.cast.put(this.id + n, { ...a, facing: Math.atan2(b.x - a.x, b.z - a.z) });
     }
   }
-  move(dt: number, to: number): Vec | undefined {
+  move(to: number): void {
     if (!this.active) this.place(to);
-    this.elapsed += dt;
     this.request = to;
     for (const n of [0, 1]) {
       const body = this.cast.get(this.id + n), i = this.index[n]!;
@@ -74,11 +117,8 @@ export class Crew {
         body.goes(at.x, at.z, Math.atan2(dest.x - at.x, dest.z - at.z), n ? 1.55 : 1.82);
       }
     }
-    if (this.id !== 'blackout' && this.id !== 'lamp-line') return;
-    const { pos } = this.cast.get(this.id + 0);
-    const held = point(pos.x + 0.27, pos.y + 0.71 + Math.cos(this.elapsed * 3.4) * 0.02, pos.z);
-    this.hand.holds('public-' + this.id, pos, 0); this.hand.told(); return held;
+    this.hand?.hold();
   }
-  hide(): void { this.cast.hide(this.id + 0, this.id + 1); this.active = false; this.hand.told(); }
-  stop(): void { this.hand.told(); this.cast.stop(); }
+  hide(): void { this.cast.hide(this.id + 0, this.id + 1); this.active = false; this.hand?.lower(); }
+  stop(): void { this.hand?.stop(); this.cast.stop(); }
 }

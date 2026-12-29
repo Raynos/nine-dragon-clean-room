@@ -114,7 +114,16 @@ export const lampsOf = (scene: object): ReadonlyMap<string, Vec> => lampsIn(scen
 export class LampsHeld {
   private readonly here: Map<string, Vec>; private readonly kept = new Map<string, Vec>(); private readonly now = new Set<string>();
   constructor(scene: object) { this.here = lampsIn(scene); }
-  holds(id: string, { x, y, z }: Vec, facing: number): void { let p = this.kept.get(id); if (!p) this.kept.set(id, (p = { x, y, z })); p.x = x + Math.cos(facing) * HAND.aside; p.y = y + HAND.up; p.z = z - Math.sin(facing) * HAND.aside; this.here.set(id, p); this.now.add(id); }
+  holds(id: string, { x, y, z }: Vec, facing: number): void {
+    this.at(id, x + Math.cos(facing) * HAND.aside, y + HAND.up, z - Math.sin(facing) * HAND.aside);
+  }
+  /** The centre of the glass when the carrier has a live hand socket. */
+  at(id: string, x: number, y: number, z: number): void {
+    let p = this.kept.get(id);
+    if (!p) this.kept.set(id, (p = {x,y,z}));
+    p.x = x; p.y = y; p.z = z;
+    this.here.set(id,p); this.now.add(id);
+  }
   told(): void { for (const id of this.kept.keys()) if (!this.now.has(id)) this.here.delete(id); this.now.clear(); }
 }
 

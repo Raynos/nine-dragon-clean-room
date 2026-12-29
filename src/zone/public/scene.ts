@@ -114,7 +114,7 @@ export class PublicScene {
         add('cloth', s => s.box([-0.52, 0, -0.018], [0.52, 1.18, 0.018], { scan: 'plain', tint: [0.8, 0.78, 0.64] }), market(-4.3, -7.5, 2.2), 1.32);
         break;
     }
-    await this.crew.prepare(warm);
+    await this.crew.prepare(warm,groups[hand]);
   }
   get ready(): boolean { return this.warm.done; }
   private show(key: string, on = true): Group {
@@ -139,8 +139,7 @@ export class PublicScene {
   }
   update(dt: number, w: Work): void {
     this.t += dt;
-    const p = this.crew.move(dt, w.index);
-    if (p) this.show(hand).position.set(p.x, p.y, p.z);
+    this.crew.move(w.index);
     this.look(w, undefined, false, this.id === 'blackout');
   }
   private look(work: Work | undefined, how: How | undefined, fixed: boolean, cut: boolean): void {
@@ -246,8 +245,7 @@ export class PublicScene {
     this.warm.stop();
     this.look(undefined, how, repaired, cut && !paused);
     if (cut && !paused) {
-      const p = this.crew.move(dt, Math.floor(this.t / 7) % 2 ? 3 : 0);
-      if (p) this.show(hand).position.set(p.x, p.y, p.z);
+      this.crew.move(Math.floor(this.t / 7) % 2 ? 3 : 0);
     }
   }
   draw(): void { if (!this.warm.done) this.warm.draw(); }
