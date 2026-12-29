@@ -1,3 +1,4 @@
+import { Scene } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import type { Vec } from '../../src/core/hook';
 import { Rides } from '../../src/core/rides';
@@ -5,9 +6,11 @@ import { M } from '../../src/metrics';
 import { banks, ports } from '../../src/zone/neighbourhood/drowned-market/boat';
 import { aboard } from '../../src/zone/neighbourhood/drowned-market/crossing';
 import { FERRY } from '../../src/zone/neighbourhood/drowned-market/ferry';
+import { boatView } from '../../src/zone/neighbourhood/drowned-market/hull';
 import { pilot } from '../../src/zone/neighbourhood/drowned-market/pilot';
 import { SANDAL } from '../../src/zone/neighbourhood/drowned-market/sandal';
 import { posts, stops } from '../../src/zone/neighbourhood/drowned-market/stops';
+import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import type { Offer, Zone } from '../../src/zone/open';
 import { streetLife } from '../../src/zone/street-life';
 import { Bot,rig } from '../bot';
@@ -21,7 +24,7 @@ async function launch(step:string,at:Vec=banks[0],old=true){
   const sounds:string[]=[],notes:string[]=[],paid:string[]=[];
   let action:Offer|undefined;
   const o={
-    game:{hero:b.hero,rides,fight:{phys:place.phys},sound(s:string){sounds.push(s);}},
+    game:{hero:b.hero,scene:new Scene(),rides,fight:{phys:place.phys},sound(s:string){sounds.push(s);}},
     visit,calm:true,film:false,input:{device:'keys'},
     near(p:Vec,r:number){const h=b.hero.pos;return Math.hypot(p.x-h.x,p.y-h.y,p.z-h.z)<r;},
     offers(list:Offer[]){action=list[0];},
@@ -102,6 +105,36 @@ test('the moving hold tracks the rail, with one payment at the far end',async()=
   expect(a.paid).toEqual([]);a.walk(banks[1]);a.press('Unload at');
   expect(a.life.read(FERRY)?.choice).toBe('west');
   expect(a.paid).toHaveLength(1);a.close();
+});
+
+test('the visible keel, cargo and wake stay with the deck round both bends and retire with it',async()=>{
+  const a=await launch('cast');
+  const street=new Scenery(a.o as unknown as Zone,a.life),scene=a.o.game.scene;
+  boatView(street);await street.ready();
+  const item=(name:string)=>scene.getObjectByName('drum/'+name)!;
+  const hull=item('skiff'),wake=item('wake'),cargo=item('load-mender');
+  expect(hull.visible).toBe(true);
+  expect(wake.visible).toBe(false);
+  expect(cargo.visible).toBe(true);
+  expect(item('load-porter').visible||item('load-seller').visible).toBe(false);
+  a.walk(ports[0]);a.press('Cast off');
+  const q=aboard(a.visit)!;
+  let samples=0;
+  for(let i=0;i<1960 && q.bank!==1;i+=10){
+    a.tick(10);street.draw();
+    if(q.ride.v<=.12)continue;
+    const p=q.ride.cars[0].pose;
+    expect(Math.hypot(hull.position.x-p.x,hull.position.y-p.y,hull.position.z-p.z)).toBeLessThan(.001);
+    expect(wake.visible).toBe(true);
+    expect(Math.cos(wake.rotation.y-p.yaw)).toBeCloseTo(1,5);
+    expect(cargo.position.distanceTo(hull.position)).toBeCloseTo(Math.hypot(.31,.366,1.27),4);
+    samples++;
+  }
+  expect(samples).toBeGreaterThan(90);
+  expect(q.bank).toBe(1);
+  a.close();street.draw();
+  expect([hull,wake,cargo].some(g=>g.visible)).toBe(false);
+  street.end();expect(scene.children).toHaveLength(0);
 });
 
 test('a bump returns a passenger with their hands full, a lost passenger earns no trip',async()=>{
