@@ -7,6 +7,8 @@ import { people } from './people';
 import { porch } from './porch';
 import { scale } from './scale';
 import { shoes } from './shoes';
+import { splice } from './splice';
+import { thread } from './thread';
 
 export const show: Show = street => {
   scale(street);
@@ -17,4 +19,6 @@ export const show: Show = street => {
   fellow(street);
   shoes(street);
   people(street);
+  splice(street);
+  thread(street);
 };
