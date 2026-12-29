@@ -17,7 +17,8 @@ const FOOT = -1.1, SILL = FOOT + .80, POST = 1.54;
 const DEG = Math.PI / 180;
 // The deep sill carries the uprights. Set the pair at the service window
 // behind its edge, and the one on the inside of the stair turn beside them.
-const seat = (x: number, front: boolean, pots: boolean) => front ? .68 : pots && x < 0 ? -.712 : -1.052;
+const seat = (x: number, front: boolean, pots: boolean) =>
+  front ? !pots && x < 0 ? -.18 : .68 : pots && x < 0 ? -.307 : -1.052;
 
 // A blue sampan with a triangular sail recurs here and at the crossing.
 export function imprint(s: Shape, at: V3, angle: number, r: number): void {
@@ -83,7 +84,7 @@ function canopy(c: Cloth, s: Shape, angle: number, high: boolean, level: Level) 
   }
 }
 
-function tied(c: Cloth, s: Shape, side: number, level: Level) {
+function tied(c: Cloth, s: Shape, side: number, level: Level, tucked: boolean) {
   const a = side > 0 ? 1.21 : 1.07;
   const hem = (u: number, v: number): V3 => {
     const gather = v < .68 ? Math.min(1, 12 * v) : 1 - ((v - .68) / .75) ** 1.4;
@@ -91,7 +92,8 @@ function tied(c: Cloth, s: Shape, side: number, level: Level) {
     const inner = .055 + (a + (1.365 - a) * shoulder) * gather;
     const fold = Math.cos(u * 31 + v * 1.9) * (.063 - .03 * gather);
     const depth = Math.min(1, v / .11, Math.max(0, (.605 - v) / .17));
-    return [side * (inner + (1.56 - inner) * u), 1.377 - 1.615 * v - .085 * Math.sin(Math.PI * u) * (1 - v), 1.025 + fold - .345 * depth];
+    return [side * (inner + (1.56 - inner) * u), 1.377 - 1.615 * v - .085 * Math.sin(Math.PI * u) * (1 - v),
+      (tucked ? -.18 : 1.025 - .345 * depth) + fold];
   };
   c.lit = { inner: true, clean: .41, hue: [1, .94, .79] };
   c.sheet([18, 6, 2][level]!, [12, 4, 3][level]!, (u, v) => {
@@ -102,15 +104,16 @@ function tied(c: Cloth, s: Shape, side: number, level: Level) {
   if (level) return;
   // A strap around the gathered folds and two twisted strands at the toggle.
   const y = .236, x = side * (a + 1.54) / 2;
+  const tie = tucked ? -1.205 : 0;
   for (const k of [-1, 1]) {
     const strand = Array.from({ length: 14 }, (_, i): V3 => {
       const r = i / 13, bend = k * Math.sin(3 * Math.PI * r);
       return [side * (a + (1.61 - a) * r), y + r * .055 + bend * .013,
-        1.10 + Math.sin(Math.PI * r) * .05 + k * Math.cos(3 * Math.PI * r) * .013];
+        tie + 1.10 + Math.sin(Math.PI * r) * .05 + k * Math.cos(3 * Math.PI * r) * .013];
     });
     s.tube(strand, .012, k === 1 ? cord : ROPE, 5);
   }
-  s.tube([[x - side * .064, y - .09, 1.147], [x + side * .04, y + .134, 1.156]], .021, BARE, 7, true);
+  s.tube([[x - side * .064, y - .09, tie + 1.147], [x + side * .04, y + .134, tie + 1.156]], .021, BARE, 7, true);
   // Tiny old triangular holes on the bound edge, above the new pull.
   for (let i = 0; i < 5; i++) {
     const [u, v, z] = hem(.045, .36 + i * .045);
@@ -168,7 +171,8 @@ function shed(angle: number, pots: boolean, level: Level): Form {
   const c = new Cloth(), s = new Shape();
   canopy(c, s, angle, pots, level);
   for (const side of [-1, 1]) {
-    tied(c, s, side, level);
+    const tucked = !pots && side < 0;
+    tied(c, s, side, level, tucked);
     // A rolled blind over the side counter, seen going the other way.
     c.lit = { inner: true, clean: .24 };
     c.sheet([12, 5, 2][level]!, [5, 2, 1][level]!, (u, v) => {
@@ -192,6 +196,9 @@ function shed(angle: number, pots: boolean, level: Level): Form {
       }
     }
     if (level === 2) continue;
+    // The tiles need room to stand and dry on the sill. Sling the short
+    // half of the blind on a second rail inside the service opening.
+    if (tucked) s.box([-1.54, 1.343, -.215], [1.54, 1.407, -.15], WOOD);
     s.box([-1.61, 1.342, side * 1.05 - .048], [1.61, 1.438, side * 1.05 + .048], WOOD);
     s.box([side * 1.545 - .042, 1.361, -1.12], [side * 1.545 + .042, 1.501, 1.12], WOOD);
     if (!level) {

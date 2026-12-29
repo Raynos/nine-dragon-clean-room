@@ -32,5 +32,9 @@ test('the 22 cm lens clears the return past the side blind and through the two c
     [-.2003, 66.2592, -140.7323], // portrait-under #139
     [-.3196, 66.0841, -140.7101], // landscape-bank #281
     [-.2884, 66.2544, -140.8484], // portrait-night #136
+    // Fresh walk through to the child and back under the rear collar.
+    [-.0038, 66.1104, -141.3125], [-.1313, 66.1079, -141.2674],
+    [-4.3598, 65.8933, -144.0049], [-4.5742, 65.8767, -143.9002],
+    [.0375, 66.0144, -141.042], [-.159, 66.2851, -140.7971],
   ] as const) expect(check({ x, y, z }), [x, y, z].join(', ')).toBeUndefined();
 });
