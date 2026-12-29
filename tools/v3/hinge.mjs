@@ -138,10 +138,20 @@ try {
     await nap(580);
   };
   const walk=async(x,z,yaw,name)=>{
-    await step(x,z,undefined,10500); const p=await pause();
-    if(p.dead||!p.grounded||p.hp<report.arrival.at.hp) throw Error('Unsafe approach to '+x+', '+z);
-    if(yaw!=null) await face(yaw);
-    if(name) { await nap(200); await shot(name); }
+    // A frame or a key release can be delayed after reaching the mark.
+    // Keep the overrun and the real walk back in the same trace.
+    for(let i=0;i<3;i++) {
+      const reached=await step(x,z,undefined,10500), p=await pause();
+      if(p.dead||!p.grounded||p.hp<report.arrival.at.hp) throw Error('Unsafe approach to '+x+', '+z);
+      if(Math.hypot(x-p.x,z-p.z)>.52) {
+        (report.overruns??=[]).push({x,z,reached,stopped:p});
+        continue;
+      }
+      if(yaw!=null) await face(yaw);
+      if(name) { await nap(200); await shot(name); }
+      return;
+    }
+    throw Error('Unable to stop at '+x+', '+z);
   };
   const phase=async(id,step)=>{
     await until(async()=>{const q=(await state())[id];return step==='won'?q?.result===step:q?.step===step;},
@@ -260,7 +270,7 @@ try {
       await walk(71.94,134.71);
       await rounded(17,30);
       await walk(166.27,135.39);
-      await walk(166.9,140,1.59,'door');
+      await walk(166.9,139.68,1.59,'door');
       await walk(162.86,139.41,-1.28,'hinges');
       if(!report.hinges.paint.pieces['Three witness cuts']) throw Error('No fitted hinge');
       await use('fitter’s hand'); await shot('repair');
