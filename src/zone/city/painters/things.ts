@@ -99,7 +99,13 @@ export class Things implements Painter {
     const room = ([vertices, indices]: number[], k = 1): { vertices: number; indices: number } => ({ vertices: vertices! * k, indices: indices! * k }), { all, near, walls } = ROOM, k = site.phone ? 0.5 : 1, more = (a: number[], b: number[]): number[] => a.map((v, i) => v * k + b[i]!);
     this.cloth = new Layers(skins.cloth, 24_000, room(all.cloth)); this.solid = new Layers(skins.solid, 24_000, room(all.solid)); this.cloth.name = 'tarpaulins and stalls of the city'; this.solid.name = 'tin of the city';
     const c = new Cloth(); c.box([0, 0, 0], [1, 1, 1]); const like = c.build(), own = like.getAttribute('position').count; like.setAttribute('aOwn', new THREE.BufferAttribute(new Uint8Array(own * 4), 4, true)); const s = BOX.form(1, 1, 0, 2).tin!.build();
-    this.nears = { cloth: new Near(skins.nearCloth, room(more(near.cloth, walls.cloth)), like, onCloth), solid: new Near(skins.nearSolid, room(more(near.solid, walls.solid)), s, onSolid) }; const flat = new Prints(); flat.puts('white', [0, 0, 0], 1, 1, 0); this.papers = new Near(skins.papers, room(walls.prints), flat.build(), () => undefined); this.papers.name = 'papers on the walls'; this.papers.receiveShadow = true; site.scene.add(this.papers); this.walls = new Walls(this.nears.cloth, this.nears.solid, this.papers, FIELDS as unknown as Field[]); this.nears.cloth.name = 'stalls right beside him'; this.nears.solid.name = 'tin and poles right beside him';
+    this.nears = {
+      cloth: new Near(skins.nearCloth, { ...room(more(near.cloth, walls.cloth)), warm: site.phone }, like, onCloth),
+      solid: new Near(skins.nearSolid, { ...room(more(near.solid, walls.solid)), warm: site.phone }, s, onSolid),
+    };
+    const flat = new Prints(); flat.puts('white', [0, 0, 0], 1, 1, 0);
+    this.papers = new Near(skins.papers, { ...room(walls.prints), warm: site.phone }, flat.build(), () => undefined);
+    this.papers.name = 'papers on the walls'; this.papers.receiveShadow = true; site.scene.add(this.papers); this.walls = new Walls(this.nears.cloth, this.nears.solid, this.papers, FIELDS as unknown as Field[]); this.nears.cloth.name = 'stalls right beside him'; this.nears.solid.name = 'tin and poles right beside him';
     for (const m of [this.cloth, this.solid, this.nears.cloth, this.nears.solid]) { m.castShadow = m.receiveShadow = true; site.scene.add(m); }
   }
   /** what it is from farther off, drawn when the first thing asks for it, brought to a length and width of 1 m so that it can be stretched to any. Each that is in view is a draw of its own: so there are few */
