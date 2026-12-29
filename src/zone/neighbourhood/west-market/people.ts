@@ -8,6 +8,7 @@ import { visitRoute } from '../residents';
 import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
 import { copper } from './copper';
+import { frames } from './frames';
 import { grips, weighing } from './grips';
 import { onStair, TOWEL } from './jobs';
 import { backAtScale, chaiRound, pakAway, pakRound, rad, toBowl, witnessRound } from './rounds';
@@ -36,7 +37,7 @@ function watch(who:Live & {idle:boolean},step:string,elapsed:number,since:number
   }else if(f>0)who.facing=rad(east(0)+82);
 }
 export function people(street: Scenery) {
-  const sort=copper(street);
+  const sort=copper(street), pair=frames(street);
   const pak=pakRound(), chai=chaiRound(), race=witnessRound(), kit=grips(street), {visit,game}=street.o;
   const port=visitRoute({id:'one-shoe',voice:'porter',pace:1,coat:[.198,.117,.061],arrives:arrive,
     path:[{at:roofing,pose:'hears',wait:5,facing:rad(east(87.5))}]});
@@ -64,7 +65,7 @@ export function people(street: Scenery) {
           show(porter);
         }
         const cut=unlit(visit,shelf);
-        if(id===shelf)kit.clear();
+        if(id===shelf){kit.clear();pair.hide();}
         const task=street.life.read(BASKET);
         const atWork=!!task && !task.result;
         if(hour>=5 && hour<22 || cut || atWork){
@@ -97,6 +98,7 @@ export function people(street: Scenery) {
           who.inHands=undefined;
           if(atWork && !posted)watch(who,task.step,time-task.at,time-task.updated);
           if(cut)kit.lit(who,'chai');
+          else if(who.pose==='pole'){who.inHands=pair.carry;who.holds=[];}
           else kit.stone(who,weighing(street,time));
           show(who);
         }

@@ -1,0 +1,54 @@
+import { Group, Scene, Vector3 } from 'three/webgpu';
+import { expect, test } from 'vitest';
+import type { Body } from '../../src/crowd/body';
+import { bend, carry, stance } from '../../src/crowd/poses';
+import { Animator } from '../../src/hero/anim/animator';
+import { resolveParams } from '../../src/hero/params';
+import { buildRig, sockets } from '../../src/hero/skeleton';
+import { Doll } from '../../src/town/jobs';
+import type { Zone } from '../../src/zone/open';
+import { Scenery } from '../../src/zone/neighbourhood/scenery';
+import { people } from '../../src/zone/neighbourhood/west-market/people';
+import { roundTime } from '../../src/zone/neighbourhood/west-market/rounds';
+import { guestsIn } from '../../src/zone/people';
+import { streetLife } from '../../src/zone/street-life';
+import { SaveShelf } from './saves/shelf';
+
+test('the two empty frames follow Chai’s shoulder and right hand all the way home',async()=>{
+  const visit=new SaveShelf().visit(),life=streetLife(visit),scene=new Scene();
+  const s=new Scenery({game:{scene},visit,near:()=>true} as unknown as Zone,life);
+  people(s);
+  await s.ready();
+  visit.city.clock.tick(roundTime.tea-9);
+  const sample=()=>[...guestsIn(scene)].flatMap(g=>g.now(1/30)).find(a=>a.who.id==='visitor/runner-chai')!;
+  const p=resolveParams({height:1.67,sex:0,age:27} as Parameters<typeof resolveParams>[0],5);
+  const rig=buildRig(p,.02,false),anim=new Animator(rig,sockets(rig),5,1),doll=new Doll(rig);
+  const group=new Group(),pair=scene.getObjectByName('market/empty-frames')!,loop=scene.getObjectByName('market/frame-loop')!;
+  const held=(key:string)=>doll.wp[rig.id[key]].clone().applyQuaternion(group.quaternion).add(group.position);
+  for(let i=0;i<269;i++){
+    const t=i/30,actor=sample();
+    expect(actor.pose).toBe('pole');
+    expect(actor.holds).toEqual([]);
+    expect(pair.children[0].visible).toBe(false);
+    group.position.copy(actor.pos);group.rotation.y=actor.facing;
+    const st={pos:{x:0,y:0,z:0},vel:actor.vel,facing:actor.facing,grounded:true,mode:'move' as const};
+    anim.update(1/30,st,null);
+    doll.set(anim.S.localQ,anim.S.hipsPos);doll.solve();
+    stance(doll,.6,t,'pole');carry(doll,.6,t,'pole');
+    doll.solve();bend(doll,'pole',t);doll.solve();
+    actor.inHands!({doll,group} as Body);
+    expect(pair.children[0].visible).toBe(true);
+    const strap=loop.localToWorld(new Vector3(0,1,0));
+    const ring=pair.localToWorld(new Vector3(0,-.015,.36));
+    expect(strap.distanceTo(ring)).toBeLessThan(.001);
+    expect(pair.position.distanceTo(held('armR'))).toBeCloseTo(.075,5);
+    expect(loop.position.distanceTo(held('handR'))).toBeLessThan(.001);
+    expect(loop.scale.y).toBeLessThan(.38);
+    visit.city.clock.tick(1/30);
+  }
+  visit.city.clock.tick(.24);
+  expect(sample().pose).not.toBe('pole');
+  expect(pair.children[0].visible).toBe(false);
+  s.end();
+  expect(scene.children).toHaveLength(0);
+});
