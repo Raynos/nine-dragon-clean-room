@@ -8,9 +8,10 @@ import type { Camp, Ground } from '../../zone/grounds';
 import { finds } from './finds';
 import { KITCHENS } from './kitchens';
 import { PORTERS } from './porters';
+import { TOLL, TOLL_BACK } from './toll';
 import { ROAD } from './where';
 
-const TOLL = 'west-market.toll', LOADS = 'west-market.loads', PATROL = 'west-market.patrol', PI = Math.PI;
+const LOADS = 'west-market.loads', PATROL = 'west-market.patrol', PI = Math.PI;
 /** he comes over the bridge from the east, and down the road from the north */
 const EAST = PI / 2, NORTH = PI;
 type Mid = { x: number; z: number };
@@ -28,7 +29,7 @@ export const zone: Ground = {
   inside: KITCHENS.map(q => q.inside!),
   // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
   camps: [
-    camp(TOLL, 'Bridge toll', toll, 5.5, { level: 3, respawn: 60, bands: [
+    camp(TOLL, 'Bridge toll', toll, 5.5, { level: 3, respawn: TOLL_BACK, bands: [
       [t('cleaver', 0.6, -1.5), t('cleaver', 0.8, 1.4), t('runner', -1.4, 0.2)],
       [t('tollgun', -1.8, 0.4), t('cleaver', 0.7, -1.2), t('docker', 0.4, 1.6), t('cleaver', -0.6, -2.4)],
     ] }),
