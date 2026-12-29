@@ -15,14 +15,15 @@ import { fireScreen, screen } from '../../src/districts/foundry-stair/screen';
 import { also as sail, spar } from '../../src/districts/sail-yard/make';
 import { clinker } from '../../src/districts/slag-heap/yard';
 import { stood as heap } from '../../src/districts/slag-heap/shapes';
+import { shapes as arch } from '../../src/districts/loop-steps/shapes';
+import { shapes as booth } from '../../src/districts/whistle-court/shapes';
 import { Shape, type V3 } from '../../src/look/parts/shape';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { EVERY, inside, spread } from '../../src/zone/city/district';
 import { undress } from '../../src/zone/city/undress';
 
 const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
-function painted(draw: (s: Shape) => void) {
-  const s = new Shape();
+function painted(draw: (s: Shape) => void, s = new Shape()) {
   draw(s);
   const g = s.build(), v = g.getAttribute('position'), idx = g.index!;
   const at = (i: number) => new Vector3(v.getX(i), v.getY(i), v.getZ(i));
@@ -138,4 +139,13 @@ test('the dark corner of the slag rim and the catch under the scale really meet 
         throw Error('Outside ' + body.x + ' at ' + JSON.stringify(p));
     }
   }
+});
+test.each([true, false])('the larder return and whistle hood meet the old bodies on approach, phone %s', phone => {
+  const wall = painted(() => {}, arch({ phone }).look.shapes['loop-steps']!);
+  const hood = painted(() => {}, booth({ phone }).look.shapes['whistle-court']!);
+  // Trace the surveyed first-hit contacts to their unrounded wall faces.
+  // The return is seen at a grazing angle so rounding loses a rib.
+  expect(Math.abs(hood.hit([232, 251.55, 146.5], [232, 251.55, 149.56137061]))).toBeLessThan(.08);
+  expect(Math.abs(wall.hit([124.5, 232.22, -40.5], [127.34956419, 232.22, -39.3196719]))).toBeLessThan(.08);
+  expect(Math.abs(wall.hit([128.5, 231.17, -38.5], [129.44574524, 231.17, -40.78431474]))).toBeLessThan(.08);
 });
