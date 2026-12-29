@@ -50,6 +50,8 @@ The [browser walk](../../../../../tools/v3/hinge.mjs) starts by the steps at `m7
 
 ```sh
 node tools/v3/hinge.mjs http://localhost:54103/one/ "$out/first-portrait-shelf" portrait shelf
+node tools/v3/hinge.mjs http://localhost:54103/one/ "$out/post-portrait-chute" portrait chute
+node tools/v3/hinge.mjs http://localhost:54103/one/ "$out/post-desktop-kite" desktop kite
 ```
 
 The first portrait run used Chromium WebGPU, 402 × 874 at scale 2, with a touch stick, swipes, taps and holds. After the loaded turn, the player seated the pin and held the shelf choice. The account stayed at 25 through the cut, rose to 115 at fitting and stayed there through the second look at the parcels. The player kept all 208 health. Both choices fit on screen. The gauge mallet, plane, pan of shavings and tray all appeared in the trace. From the near side the player can hide part of the porter as he turns. This is touch emulation on the host GPU. A physical phone still needs a look.
@@ -61,3 +63,12 @@ Raw local captures, including failures, are under `/tmp/nine-dragon-v3-live.1xQC
 | Folder | Ground distance | Samples | Calls mean / p95 / peak | Triangles mean / p95 / peak |
 | --- | ---: | ---: | ---: | ---: |
 | `first-portrait-shelf` | 18.97 m | 91 | 96 / 135 / 157 | 391,871 / 579,283 / 858,448 |
+| `post-portrait-chute` | 45.96 m | 150 | 128 / 159 / 258 | 660,587 / 832,113 / 1,190,992 |
+
+### The west yard still collects a toll
+
+On the first portrait postal run the brass tongue released the letter, then the fan went from the child to the rail opposite tea. The player kept 208 health and coins went from 25 to 52 to 79. At the slot, straight on, the hat covered the centre of the mouth. Keep `post-portrait-chute/sliding.jpg` for comparison. The first run used the low mark alone.
+
+At the crate on desktop, the player landed at (60.60, 245.23, 123.20). The level 4 [stair crew](../../../../../src/districts/tower-stair/zone.ts) had already taken 28 health. The prompt stayed shut during the fight. Waiting seven seconds for it cost the level 7 player the rest of his health. This take ends in `post-desktop-kite/failure.jpg`. The kite now warns about the toll before the job and again on returning (`44af5432`). The [keyboard walk](../../../../../tools/v3/hinge-toll.mjs) now answers the crew using the ordinary screen signs, keys and mouse. To reproduce the two original takes, use the walk at `d7ae868b`.
+
+The [whole-frame targets](../CITY.md#the-cost-of-a-street) are exceeded here. One portrait postal sample on the way to tea reached 1,190,992 triangles at (79.22, 250.07, 113.88), yaw 2.338, 14.82 city seconds. The next highest was 899,899. Eleven of 56 samples on the interrupted desktop table run and 70 of 153 on the interrupted climb exceeded 395 calls or 2.65 M triangles. The highest triangle count on the climb was 5,909,181 in 784 calls by the toll men at (58.52, 244.06, 121.19), 14.82 city seconds. These are the renderer's full counters in the current city. They include the rest of the street and cannot isolate the cost of any one part.
