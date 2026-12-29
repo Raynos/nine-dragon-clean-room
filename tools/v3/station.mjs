@@ -20,7 +20,23 @@ export async function travel(route,controls) {
     if(yaw!=null)await look(yaw);
   };
   const walk=async route=>{for(const target of route)await go(...target);};
-  const record=async(name,wait=520)=>{await nap(wait);await shot(name);};
+  const record=async(name,wait=520)=>{
+    await nap(wait);
+    await shot(name);
+    report[name].frame=await controls.read(`(() => {
+      const {scene,camera,cam}=one.game;
+      const kit=['stamp needle','stamp spring','stamp binding','folded timetable','loose arrow',
+        'shadow arrow','notice slide','tin compass','waiting hatch','the two halves','manual departures'];
+      const at=kit.flatMap(name=>{
+        const g=scene.getObjectByName(name);
+        if(!g)return [];
+        return [{name,shown:g.visible&&!!g.children[0]?.visible,where:g.position.toArray(),
+          screen:g.position.clone().project(camera).toArray()}];
+      });
+      return {at,eye:camera.position.toArray(),turn:camera.quaternion.toArray(),near:camera.near,
+        arm:cam.arm,behind:cam.behind,shown:cam.heroShown};
+    })()`);
+  };
   const dial=async(name,word)=>{
     await hint('Right');
     if(touch){await finger('touchStart',stick);await finger('touchMove',{x:stick.x+57,y:stick.y});}

@@ -3,16 +3,20 @@ import { BRASS, WOOD, wire } from '../../../look/things/make';
 import { unlit } from '../../public/away';
 import type { Scenery } from '../scenery';
 import { edge, enamel, ink, metal, pale, panel, red, sheet, ticket } from './metal';
+import { crown, stencil } from './cuts';
 import { STUB } from './stub';
 
 const street = 'station-road';
-// The existing station catalogue sits ten cm below the bare road. These
-// ornaments grip the post shafts rather than the centre of their pavements.
+// Street measurements in city metres, relative to y = 250. The cabinet
+// stands on the raised verge at 250.22, with a top at 252.57.
 const pole = {x:183.498,y:250,z:13.415}, clock = {x:179.337,y:250,z:4.694};
 const board = {x:185.588,y:250,z:17.08}, paper = {x:188.845,y:250,z:24.022};
 const facing = -65.747;
 
 function tickets(s: Shape) {
+  // Bundle the adjacent sign with the post, including its reverse face.
+  const dx=board.x-pole.x,dz=board.z-pole.z,a=facing*Math.PI/180;
+  s.at([dx*Math.cos(a)-dz*Math.sin(a),2.829,dz*Math.cos(a)+dx*Math.sin(a)],14,()=>crown(s));
   s.at([0,1.13,.183],0,()=>{
     panel(s,.37,.224);
     s.box([-.33,-.234,-.21],[.33,-.207,.103],metal);
@@ -52,11 +56,18 @@ function pasteMarks(s: Shape) {
     for(let k=0;k<i+1;k++)s.box([x-.03*i+k*.06-.014,1.552,.217],[x-.03*i+k*.06+.014,1.8,.226],edge);
     s.tube([[x,1.94,.201],[x,1.94,.229]],.024,metal,8,true);
   }
+  s.box([-.247,2.189,.086],[.247,2.281,.237],metal);
+  s.at([0,2.438,.292],0,()=>stencil(s,2));
   s.box([-.62,1.423,.214],[.62,1.469,.247],BRASS);
   s.box([-.702,1.145,-.04],[.699,1.194,.292],WOOD);
 }
 
 function rest(s: Shape) {
+  // Face the clock's two signs along the road.
+  s.at([0,2.012,0],90,()=>{
+    s.box([-.09,-.097,-.431],[.09,.097,.431],metal);
+    for(const e of [-1,1])s.at([0,0,.48*e],e<0?180:0,()=>stencil(s,1));
+  });
   // Sleeve around the existing clock. It still shows on both sides.
   for(const y of [.86,1.67]) s.tube([[0,y,0],[0,y+.049,0]],.153,metal,9,true);
   s.at([0,1.32,.16],0,()=>panel(s,.28,.397));
