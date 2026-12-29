@@ -4,7 +4,7 @@ import type { Body } from '../../src/crowd/body';
 import type { Zone } from '../../src/zone/open';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import { BASKET } from '../../src/zone/neighbourhood/west-market/basket';
-import { people } from '../../src/zone/neighbourhood/west-market/people';
+import { people, watching } from '../../src/zone/neighbourhood/west-market/people';
 import { toBell, roundTime } from '../../src/zone/neighbourhood/west-market/rounds';
 import { scale } from '../../src/zone/neighbourhood/west-market/scale';
 import { streetLife } from '../../src/zone/street-life';
@@ -49,6 +49,30 @@ test('the pebble stays away while Chai takes his bowl up the row',async()=>{
   expect(seen('pebble').visible).toBe(false);
   advance(roundTime.tea-16);
   expect(seen('pebble').visible).toBe(true);
+  street.end();
+});
+
+test('Chai steps clear of the pan and waits off both sides of the dial',async()=>{
+  const {actors,visit,life,street}=await shift();
+  const who=()=>actors().find(a=>a.who.id==='visitor/runner-chai')!;
+  life.start(BASKET,{occurrence:1,step:'left'});
+  const start={...who().pos};
+  const foot=(q:typeof start)=>Math.hypot(q.x-start.x,q.z-start.z);
+  visit.city.clock.tick(.35);
+  expect(who().doing).toBe('walk');
+  expect(foot(who().pos)).toBeCloseTo(.39,1);
+  visit.city.clock.tick(.36);
+  for(const step of ['short','right','long']){
+    life.advance(BASKET,1,{step});
+    expect(foot(who().pos)).toBeGreaterThan(.76);
+    expect(who().pos).toEqual(watching);
+    expect(who().pose).toBe('tells');
+  }
+  life.advance(BASKET,1,{step:'wrap'});
+  visit.city.clock.tick(.3);
+  expect(foot(who().pos)).toBeCloseTo(.44,1);
+  visit.city.clock.tick(.4);
+  expect(who().pos).toEqual(start);
   street.end();
 });
 

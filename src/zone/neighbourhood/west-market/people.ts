@@ -10,13 +10,31 @@ import { BASKET } from './basket';
 import { copper } from './copper';
 import { grips, weighing } from './grips';
 import { onStair, TOWEL } from './jobs';
-import { backAtScale, chaiRound, pakAway, pakRound, rad, witnessRound } from './rounds';
+import { backAtScale, chaiRound, pakAway, pakRound, rad, toBowl, witnessRound } from './rounds';
 import { road, stops } from './stops';
 
 const shelf='west-market';
 const district=(p:Vec)=>p.z<174.4?shelf:p.x<-217.4?'porters-row':'rope-street';
 const arrive=()=>true;
 export const roofing=road(86.68,-13.63,16.6);
+export const watching=road(1.665,-7.24);
+// He vacates the pan for the entire weighing. Returning to the stone as
+// the courier walks to the bench also puts him at the start of the bell run.
+function watch(who:Live & {idle:boolean},step:string,elapsed:number,since:number){
+  who.holds=[];who.pose='tells';
+  const back=step==='wrap';
+  if(!back && step!=='left' && step!=='short' && step!=='right' && step!=='long')return;
+  const a=toBowl[0],dx=watching.x-a.x,dz=watching.z-a.z;
+  const t=back?1-since/.69:elapsed/.69;
+  const f=Math.max(0,Math.min(t,1));
+  who.pos.x=a.x+dx*f;who.pos.z=a.z+dz*f;
+  if(t>0 && t<1){
+    who.doing='walk';who.pose=null;who.idle=false;
+    const speed=(back?-1:1)/.69;
+    who.vel.x=dx*speed;who.vel.z=dz*speed;
+    who.facing=Math.atan2(who.vel.x,who.vel.z);
+  }else if(f>0)who.facing=rad(east(0)+82);
+}
 export function people(street: Scenery) {
   const sort=copper(street);
   const pak=pakRound(), chai=chaiRound(), race=witnessRound(), kit=grips(street), {visit,game}=street.o;
@@ -77,7 +95,7 @@ export function people(street: Scenery) {
             : after!==undefined && after<backAtScale ? race(0,hour,after)
             : chai(atWork?0:after===undefined?time:after-backAtScale,hour);
           who.inHands=undefined;
-          if(atWork && !posted){who.pose='tells'; who.holds=[];}
+          if(atWork && !posted)watch(who,task.step,time-task.at,time-task.updated);
           if(cut)kit.lit(who,'chai');
           else kit.stone(who,weighing(street,time));
           show(who);
