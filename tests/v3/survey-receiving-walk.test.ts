@@ -1,3 +1,4 @@
+import { floors } from '../../src/districts/receiving-floors/floors';
 import type { Vec } from '../../src/core/hook';
 import { Physics } from '../../src/core/physics';
 import { Place } from '../../src/core/place';
@@ -25,6 +26,7 @@ function build(phone: boolean) {
 test('both tiers carry the same floors, 200 individual steps, service desks, handrails and steelwork', () => {
   const desktop = build(false), mobile = build(true);
   expect(mobile.bodies).toEqual(desktop.bodies);
+  expect(floors()).toEqual(desktop.bodies.filter(q => !q.edge));
   expect(mobile.shade).toEqual(desktop.shade);
   expect(mobile.s.lamps).toEqual(desktop.s.lamps);
   expect(mobile.s.triangles).toBeLessThanOrEqual(desktop.s.triangles);
