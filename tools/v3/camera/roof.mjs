@@ -1,18 +1,26 @@
-// Staged M20 and M18 inspection. The story owns its shot, the player owns any
+// Staged M20 and M18 inspection. CAMERA_SAVE with night selects an earned
+// M18 knock handoff on a fresh ordinary Continue. CAMERA_ADDRESS and
+// CAMERA_SESSION select a separate local /one/ and an empty named session.
+// The story owns its shot, the player owns any
 // turn on the roof. No choice is committed and no camera state is written.
 // Serve /one/ on 54110. Pass a new output folder, a layout and scenes,
 // e.g. desktop choice,walk,gap or desktop night,portrait/walk.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../../media/cdp.mjs';
 import { observe } from './trace.mjs';
 import { cover } from './readback.mjs';
 import { turning } from './turn.mjs';
+import { init } from '../journey-resume.mjs';
+import { earnedNight, nightChecks } from './earned.mjs';
 
 const [dir, layout = 'desktop', path = 'choice'] = process.argv.slice(2);
 const sizes = { desktop: [1280, 720], portrait: [402, 874], landscape: [874, 402] };
 const [width, height] = sizes[layout];
-const session = 'nine-dragon-v3-camera';
+const session = process.env.CAMERA_SESSION || 'nine-dragon-v3-camera';
+const base = process.env.CAMERA_ADDRESS || 'http://localhost:54110/one/';
+const file = process.env.CAMERA_SAVE;
+const earned = file && earnedNight(JSON.parse(readFileSync(file, 'utf8')), path, base);
 const roof = 'stand=-188,400.11,-196.4';
 const scenes = { choice: 'stories=all&from=m20.zhen.choice&' + roof, walk: 'stories=all&from=m20.lamp.last-lamp&' + roof,
   gap: 'stories=all&from=m20.duel.gap&' + roof,
@@ -20,7 +28,7 @@ const scenes = { choice: 'stories=all&from=m20.zhen.choice&' + roof, walk: 'stor
   night: 'stories=all&from=m18.forty.knock&stand=55.4,250.1,143.4' };
 const wait = ms => new Promise(ok => setTimeout(ok, ms));
 const start = Date.now();
-const report = { layout, width, height, staged: true, build: process.env.CAMERA_BUILD, visits: [] };
+const report = { layout, width, height, staged: !earned, build: process.env.CAMERA_BUILD, visits: [] };
 if (JSON.parse(await ab(session, 'session', 'info', '--json')).data?.active) throw new Error('Camera session already in use');
 mkdirSync(dir);
 let page, visit;
@@ -47,6 +55,7 @@ function state(tag, story) {
       bytes: o.geometry.index.array.byteLength, draws: o.draws });
   });
   const { x, y, z } = g.hero.pos;
+  const near = story === 'm18' && g.scene.getObjectByName('roofs, near');
   const rays = [];
   if (tag) {
     const c = g.camera, e = c.position, d = new one.THREE.Vector3();
@@ -57,6 +66,8 @@ function state(tag, story) {
     }
   }
   return {
+    deck: story === 'm18' ? { clear: window.__city.ground.clear.has('Quiet'),
+      near: near && { id: near.id, visible: near.visible } } : undefined,
     beat: one.visit?.file.mine.live.get('beat')?.at[story], step: one.visit?.quests.step(story)?.id,
     picture: one.playing?.picture, veiled: one.veiled,
     rays, camera: tag ? [...g.camera.matrixWorld.elements, ...g.camera.projectionMatrix.elements] : undefined,
@@ -72,7 +83,7 @@ async function record(id, mode) {
   if (!scenes[id]) throw new Error('Unknown scene ' + id);
   const [width, height] = sizes[mode], touch = mode !== 'desktop';
   const label = mode === layout ? id : mode + '-' + id;
-  const address = 'http://localhost:54110/one/?city=city&' + scenes[id];
+  const address = earned ? base : base + '?city=city&' + scenes[id];
   const night = id === 'night', story = night ? 'm18' : 'm20', beat = night ? 'that-night' : id === 'walk' ? 'last-lamp' : id;
   if (visit?.layout !== mode) {
     if (visit) await page.open('about:blank');
@@ -81,11 +92,31 @@ async function record(id, mode) {
   }
   visit = { id: label, layout: mode, width, height, address, samples: [], errors: [], warnings: [] };
   report.visits.push(visit);
+  if (earned) await page.initScript(init(earned.kept));
   await page.open(address);
   const end = Math.min(start + 145000, Date.now() + 90000);
   while (!await page.eval('!!window.one?.game?.hero && !!window.__city?.behind && !one.veiled')) {
     if (Date.now() > end) throw new Error('No roof');
-    if (touch) {
+    if (earned && !visit.play) {
+      const play = await page.eval(`(() => {
+        const b = [...document.querySelectorAll('button')].find(b =>
+          b.getClientRects().length && !b.disabled && /Play/.test(b.innerText));
+        if (!b) return;
+        const r = b.getBoundingClientRect();
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2, text: b.innerText, restored: window.journeyRestored };
+      })()`);
+      if (play) {
+        if (!play.restored || !/Continue|anyway/i.test(play.text)) throw Error('No intact Continue on the title');
+        const { x, y } = play;
+        if (touch) {
+          await page.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+          await wait(65);
+          await page.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+        } else for (const type of ['mousePressed', 'mouseReleased'])
+          await page.send('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 });
+        if (/Continue/i.test(play.text)) visit.play = play;
+      }
+    } else if (touch) {
       const play = await page.eval(`(() => {
         const hit = [...document.querySelectorAll('button')].find(b => b.getClientRects().length && b.innerText.includes('Play anyway'));
         if (hit) { const b = hit.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }
@@ -112,6 +143,15 @@ async function record(id, mode) {
   const onRoof = s => Math.abs(s.at[1] - 465.12) < 2 && !s.veiled && s.beat === beat && (!night || s.frame);
   const limit = Math.min(start + (night ? 130000 : 145000), Date.now() + (night ? 125000 : 65000));
   let row = await sample('load');
+  if (earned) {
+    if (!visit.play) throw Error('No real Continue click');
+    visit.opened = await page.eval(`(() => {
+      const { level, xp, coins } = one.visit.earner.person;
+      return { level, xp, coins, difficulty: one.game.fight.ease.id };
+    })()`);
+    if (visit.opened.difficulty !== 'normal' || ['level', 'xp', 'coins'].some(k => visit.opened[k] !== earned.player[k]))
+      throw Error('The saved player changed on Continue');
+  }
   while (!onRoof(row)) {
     if (Date.now() > limit) throw new Error('No ' + beat + ' on the roof');
     await wait(night && row.beat === 'knock' ? 500 : 160);
@@ -165,6 +205,15 @@ async function record(id, mode) {
   writeFileSync(join(dir, label + '-trace.json'), JSON.stringify(trace) + '\n');
   const last = visit.samples.at(-1);
   const actual = visit.samples.filter(onRoof);
+  if (earned) {
+    let exit;
+    while (Date.now() < start + 153000) {
+      exit = await sample();
+      if (!exit.veiled && exit.beat && exit.beat !== 'that-night') { exit = await sample('exit'); break; }
+      await wait(240);
+    }
+    visit.errors.push(...nightChecks(visit.samples[0], actual, exit));
+  }
   if (!actual.length || !actual.some(s => s.has && s.counts.asked > 0)) visit.errors.push('No active roof depth test');
   if (!actual.some(s => s.pieces.some(p => p.total && !p.bytes))) visit.errors.push('No released city buffer');
   if (actual.some(s => s.pieces.some(p => p.missing && !p.bytes))) visit.errors.push('Missing bounds after upload');
