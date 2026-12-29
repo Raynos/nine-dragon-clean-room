@@ -1,6 +1,6 @@
 --- a/src/zone/rooms/more-to-do.ts
 +++ b/src/zone/rooms/more-to-do.ts
-@@ -45,6 +45,43 @@
+@@ -45,6 +45,47 @@
    from: [0, 0.3, 0.36], to: [0, 0.03, 0.01], fov: 38, half: 0.21, keys: 'Hold, and keep the line under the needle', glass: 'Hold, and keep the line in place', holds: true,
    parts: {
      machine: (s) => {
@@ -22,20 +22,24 @@
 +        s.box([-0.016, 0.096, -0.024], [0.022, 0.145, -0.016], nickel, { bevel: 0.004 });
 +        s.tube([[0, 0.091, 0], [0, 0.115, 0]], 0.005, nickel, 12, true);
 +        s.tube([[0.009, 0.084, -0.013], [0.009, 0.104, -0.013]], 0.0025, nickel, 9, true);
-+        // Flywheel: annular ring and five spokes, rather than a solid stamped disc.
++        // Low side-offset crank, front of the column: the user can see its ring while sewing.
 +        const ring: V3[] = Array.from({length: 33}, (_, i) => {
-+          const a = i * Math.PI / 16; return [0.191, 0.153 + Math.cos(a) * 0.032, -0.045 + Math.sin(a) * 0.032];
++          const a = i * Math.PI / 16; return [0.143 + Math.cos(a) * 0.026, 0.106 + Math.sin(a) * 0.026, -0.002];
 +        });
-+        s.tube(ring, 0.0047, bronze, 8);
-+        s.tube([[0.176, 0.153, -0.045], [0.199, 0.153, -0.045]], 0.009, nickel, 18, true);
++        s.tube(ring, 0.0034, bronze, 8);
++        s.tube([[0.143, 0.106, -0.018], [0.143, 0.106, 0.003]], 0.0068, nickel, 18, true);
 +        for (let k = 0; k < 5; k++) {
 +          const a = k * Math.PI * 0.4;
-+          s.tube([[0.19, 0.153, -0.045], [0.191, 0.153 + Math.cos(a) * 0.030, -0.045 + Math.sin(a) * 0.030]], 0.0026, bronze, 8, true);
++          s.tube([[0.143, 0.106, -0.002], [0.143 + Math.cos(a) * 0.025, 0.106 + Math.sin(a) * 0.025, -0.002]], 0.0019, bronze, 8, true);
 +        }
-+        turned(s, [0.116, 0.173, -0.043], [[0.012, 0], [0.012, 0.003], [0.0065, 0.004], [0.0065, 0.019], [0.0115, 0.020], [0.0115, 0.023], [0, 0.023]], bronze, 18);
-+        turned(s, [0.116, 0.177, -0.043], [[0.006, 0], [0.009, 0.004], [0.008, 0.016], [0.006, 0.017]], thread, 18);
-+        s.tube([[0.107, 0.190, -0.043], [0.053, 0.188, -0.017], [0.006, 0.170, -0.014], [-0.009, 0.111, -0.013]], 0.00075, thread, 7);
-+        s.tube([[0.021, 0.156, -0.019], [0.092, 0.156, -0.019], [0.115, 0.149, -0.019]], 0.00085, gilt, 6);
++        s.tube([[0.163, 0.090, -0.003], [0.163, 0.090, 0.013]], 0.0033, nickel, 12, true);
++        s.tube([[0.163, 0.090, 0.009], [0.163, 0.090, 0.020]], 0.0048, side, 12, true);
++        // Face-mounted thread spool and a low guide rather than a cue above the close-up frame.
++        s.tube([[0.075, 0.142, -0.022], [0.075, 0.142, 0.007]], 0.0055, bronze, 14, true);
++        s.tube([[0.075, 0.142, -0.017], [0.075, 0.142, 0.003]], 0.0090, thread, 22, true);
++        for (const z of [-0.019, 0.004]) s.tube([[0.075, 0.142, z], [0.075, 0.142, z + 0.003]], 0.011, bronze, 22, true);
++        s.tube([[0.066, 0.141, 0.002], [0.032, 0.137, -0.009], [0.008, 0.123, -0.011], [-0.009, 0.110, -0.013]], 0.00085, thread, 7);
++        s.tube([[0.021, 0.161, -0.019], [0.092, 0.161, -0.019], [0.115, 0.155, -0.019]], 0.00085, gilt, 6);
 +        for (const [x,y] of [[0.137,0.056],[0.163,0.056],[0.137,0.079],[0.163,0.079]]) {
 +          s.tube([[x, y, -0.0175], [x, y, -0.0157]], 0.0021, gilt, 10, true);
 +        }

@@ -5,10 +5,10 @@ from mathutils import Vector
 root=Path(sys.argv[sys.argv.index('--')+1])
 def xyz(a): return (a[0], -a[2], a[1])
 def aim(o, at): o.rotation_euler=(Vector(at)-o.location).to_track_quat('-Z','Y').to_euler()
-for name in ('stock','cast'):
+for name in ('cast',):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc=bpy.context.scene; sc.render.engine='CYCLES'; sc.cycles.samples=36; sc.cycles.use_denoising=False
-    sc.render.resolution_x=640; sc.render.resolution_y=540; sc.render.resolution_percentage=100
+    sc.render.resolution_x=640; sc.render.resolution_y=400; sc.render.resolution_percentage=100
     sc.world=bpy.data.worlds.new('Ambient')
     sc.world.use_nodes=True; sc.world.node_tree.nodes['Background'].inputs[0].default_value=(.30,.34,.43,1); sc.world.node_tree.nodes['Background'].inputs[1].default_value=.26
     sc.view_settings.view_transform='AgX'
@@ -42,5 +42,8 @@ for name in ('stock','cast'):
         o=bpy.data.objects.new(name,d);sc.collection.objects.link(o);o.location=at;aim(o,(0,0,.095))
     light('soft key',(-.38,-.48,.62),20,.58,(1,.84,.67))
     light('rim',(.27,.36,.56),26,.38,(.64,.78,1))
-    bpy.ops.object.camera_add(location=(.365,-.57,.39));cam=bpy.context.object;aim(cam,(.008,.012,.072));cam.data.lens=61;sc.camera=cam
+    fit=json.loads((root.parent/'publish'/'fit.json').read_text())
+    q=next(a for a in fit['rows'] if a['w']==1440 and a['t']==.7)
+    bpy.ops.object.camera_add(location=xyz(q['eye']));cam=bpy.context.object;aim(cam,xyz(q['target']))
+    cam.data.sensor_fit='VERTICAL'; cam.data.angle_y=math.radians(q['fov']); cam.data.clip_start=.05;sc.camera=cam
     sc.render.filepath=str(root/(name+'.png'));bpy.ops.render.render(write_still=True)

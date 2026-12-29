@@ -129,7 +129,7 @@
   },
   "?lanternSewing=cast": {
     "hashes": {
-      "machine": "d4c0fa08c19edb1bd85682bbef5b560211cfe6b8cb06342792e12c4cd89e2b0e",
+      "machine": "fc9929f8e5d8004c794c14a43d2bcda9d91ea5db0aec068537e54e8e04af9827",
       "needle": "1ebb6c69146724d1e522139e009803254d82ea707d9a427ee3e633c764a6d55f",
       "cloth 0": "12abb2e9b9eb5c904bb18230e673aed970885a8272abb32065046fd17f17c54b",
       "cloth 1": "942874b380182b4c1b92268bdc11fca3d74930b2e6bd50df3078b05bffa799ae",
@@ -164,7 +164,7 @@
     },
     "motion": "a64d2149d39f281188a40ea3a636913359dc383d97740246e49897d2ec4e1ad6",
     "ticks": 858,
-    "triangles": 1684,
+    "triangles": 1770,
     "bounds": [
       [
         -0.20000000298023224,
@@ -173,7 +173,7 @@
       ],
       [
         0.20000000298023224,
-        0.19599999487400055,
+        0.18000000715255737,
         0.09000000357627869
       ]
     ],
