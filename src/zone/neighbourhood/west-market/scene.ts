@@ -5,6 +5,7 @@ import { forks } from './forks';
 import { laundry } from './laundry';
 import { people } from './people';
 import { porch } from './porch';
+import { reeds } from './reeds';
 import { scale } from './scale';
 import { shoes } from './shoes';
 import { splice } from './splice';
@@ -14,6 +15,7 @@ export const show: Show = street => {
   scale(street);
   bench(street);
   porch(street);
+  reeds(street);
   laundry(street);
   forks(street);
   fellow(street);

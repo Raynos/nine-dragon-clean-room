@@ -8,10 +8,10 @@ import type { Camp, Ground } from '../../zone/grounds';
 import { finds } from './finds';
 import { KITCHENS } from './kitchens';
 import { PORTERS } from './porters';
-import { TOLL, TOLL_BACK } from './toll';
+import { LOADS, TOLL, TOLL_BACK } from './toll';
 import { ROAD } from './where';
 
-const LOADS = 'west-market.loads', PATROL = 'west-market.patrol', PI = Math.PI;
+const PATROL = 'west-market.patrol', PI = Math.PI;
 /** he comes over the bridge from the east, and down the road from the north */
 const EAST = PI / 2, NORTH = PI;
 type Mid = { x: number; z: number };
