@@ -25,6 +25,7 @@ import { Physics } from '../../src/core/physics';
 import { Place, type Solid } from '../../src/core/place';
 import { cellMid } from '../../src/core/space';
 import { M } from '../../src/metrics';
+import { kindOfPiece } from '../../src/page/kinds';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
@@ -128,7 +129,19 @@ function placesIn(what: unknown, seen = new Set<unknown>(), deep = 0): Vec[] {
 const PEOPLE = import.meta.glob('../../src/districts/*/{people,zone,open,finds,lives,trouble,work}.ts');
 
 /** the largest thing that is drawn at that point: how much of it one sees from the side, and its size */
-function sizeAt(all: readonly Piece[], q: Vec): { m2: number; is: string } { let m2 = 0, is = 'many small ones'; for (const { row: r } of all) { const a = 4 * Math.max(r[3], r[5]) * r[4]; if (a > m2 && a < 400 && beside(r, { x: q.x, y: q.y - .5, z: q.z }, .1, 1.1) < .12) { m2 = a; is = [r[3], r[4], r[5]].map((v) => (v * 2).toFixed(1)).join(' x '); } } return { m2, is }; }
+function sizeAt(all: readonly Piece[], q: Vec): { m2: number; is: string; source?: string; row?: Row } {
+  let m2 = 0, is = 'many small ones', source: string | undefined, row: Row | undefined;
+  for (const { row: r, name } of all) {
+    const a = 4 * Math.max(r[3], r[5]) * r[4];
+    if (a > m2 && a < 400 && beside(r, { x: q.x, y: q.y - .5, z: q.z }, .1, 1.1) < .12) {
+      m2 = a;
+      source = name;
+      row = r;
+      is = [r[3], r[4], r[5]].map((v) => (v * 2).toFixed(1)).join(' x ');
+    }
+  }
+  return { m2, is, source, row };
+}
 /** every floor of the city's map in these boxes, on foot or not */
 function* everyFloor(areas: readonly Box[]): Generator<number> { for (const id of nav.loaded) for (let i = 0; i < nav.tile(id)!.cm.length; i++) { const f = nav.code(id, i), p = nav.point(f); if (areas.some(({ min, max }) => p.x > min.x && p.x < max.x && p.y > min.y - 1 && p.y < max.y && p.z > min.z && p.z < max.z)) yield f; } }
 
@@ -225,6 +238,29 @@ test.each(tried.map((c) => [c.id, c] as const))('%s', async (_, card) => {
   const G = [...ghosts.values()].filter((g) => g.n >= 3 && g.n / g.of > .4).sort((a, b) => b.n - a.n), T = [...seenAt.values()].filter((t) => t.n >= 3).map((t) => ({ ...t, ...sizeAt(pieces, t.q) })).filter((t) => t.m2 > .5).sort((a, b) => b.m2 - a.m2), B = [...behind.values()].filter((b) => b.n > 1).sort((a, b) => b.n * b.part - a.n * a.part), A = [...air.values()].sort((a, b) => b.n - a.n);
   mkdirSync('.vite/bounds', { recursive: true }); const say = (list: readonly string[], n = +(env.ROWS ?? 60)): string => list.slice(0, n).map((l) => `  ${l}\n`).join('') + (list.length > n ? `  and ${list.length - n} more\n` : '');
   writeFileSync(`.vite/bounds/${card.id}${env.ROOFS ? '.roofs' : ''}.txt`, `${card.id}: ${stands.length} places he gets to on foot; with ${cards.map((c) => c.id).join(' ')}\nghosts ${G.length}\n${say(G.map(({ n, of, b, from: f, p, q }) => `${n} of ${of}  ${f}  ${at3(b)} half ${f1(b.hx)} ${f1(b.hy)} ${f1(b.hz)}${b.rot ? ` turn ${Math.round(2 * Math.atan2(b.rot.y, b.rot.w) * 57.3)}` : ''}  from ${at3(p)} hit ${at3(q)}`))}through ${T.length}\n${say(T.map((t) => `${t.m2.toFixed(1)} m2 (${t.is})  ${t.n}  ${t.name}  at ${at3(t.q)} from ${at3(t.p)}`))}behind ${B.length}\n${say(B.map((b) => `${b.n} x ${Math.round(b.part * 100)} %  ${at3(b.p)}  ${b.name}`))}air ${A.length}\n${say(A.map((a) => `${a.n}  ${at3(a.p)}`))}`);
+  if (env.SAYS) {
+    // Independently trace a report back to the real collision body or
+    // source mesh. Most old city hulls have no id or seed. Keep those
+    // fields absent rather than make up a link from a rounded position.
+    const report = {
+      city: now.city, card: card.id, neighbours: cards.map(c => c.id), samples: stands.length,
+      roofs: !!env.ROOFS, completed: !!env.DONE, rays: { far: FAR, apart: APART, by: BY, high: HIGH, ways: WAYS },
+      ghosts: G.map(({ b, from, n, of, p, q }) => {
+        const { x, y, z, hx, hy, hz, rot, hull } = b;
+        const item = b as Solid & { id?: string | number; seed?: number };
+        return { from, family: b.room ? 'room' : from === 'city, hidden' ? 'hidden city' :
+          from === 'city' ? 'city' : 'district', id: item.id, seed: item.seed, group: b.of, room: b.room,
+          kind: kindOfPiece(b), piece: b.piece, nth: b.nth, paint: b.paint, original: b.was, body: { x, y, z, hx, hy, hz, rot, hull },
+          turn: rot ? 2 * Math.atan2(rot.y, rot.w) * 180 / Math.PI : 0,
+          n, of, floor: p, start: { ...p, y: q.y }, hit: q };
+      }),
+      through: T.map(({ name, n, p, q, source, row, m2 }) => ({
+        mesh: name, n, floor: p, start: { ...p, y: q.y }, hit: q, m2, source, row,
+      })),
+      behind: B, air: A,
+    };
+    writeFileSync(`.vite/bounds/${card.id}${env.ROOFS ? '.roofs' : ''}.json`, JSON.stringify(report, null, 2) + '\n');
+  }
   expect(stands.length).toBeGreaterThan(0);
 }, 600_000);
 test.skipIf(tried.length)('nothing asked', () => { expect(only).toEqual([]); });

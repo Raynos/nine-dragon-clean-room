@@ -134,3 +134,9 @@ ONLY=$(echo "$children" | tr ' ' ',') node tools/test.mjs --minutes 4 tests/zone
 ```
 
 The roof filter found thirteen obsolete reservations on the previous list. The 3,161 visible placements remained identical in order as the raw list went from 4,309 to 4,296. At Pearl (46.03, 64, −115.13) the projecting rail from the neighbouring workshop impinged on the jamb. It is now a tall pane with the same interior and light. Opposite Kickboard (−27.93, 64, 60.33) the distant hardware counter reached across the lane. It now has a shallow ledge. Keep both legacy failures and Cotton in the comparison test. Check all 457 mouths including second exits at every worker detail level and on both rendering tiers.
+
+## Follow the warning to a wall
+
+Run `SAYS=1 ONLY=crane-pans,ladle-steps,peg-houses,tile-post node tools/test.mjs --minutes 4 tests/zone/bounds.test.ts` for the four initial problem areas. Read `.vite/bounds/<area>.json` next to the existing text report. It preserves the exact starting floor, ray height, impact, body or nearest drawn box and source card. City pieces carry their original group, piece and index when present. Objects without an id or seed keep that field absent. The nearest drawing is a lead to inspect against the live scene, since the capture also contains streamed hardware and city fronts.
+
+The first search across the nine lower cards found 3,464 foot positions, six apparent invisible bodies, fifteen apparent unsupported surfaces, zero points behind the walls and zero in air. Twelve of those fifteen surface reports on different levels trace to one 7 m buttress on west pier 25 opposite Peg Houses. Three more identify east piers 11 and 12. Keep these addresses for comparison after repairing the projection and examine all six bodies at both foot and eye height. The ordinary tests and thresholds are unchanged.
