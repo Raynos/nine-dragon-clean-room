@@ -128,6 +128,14 @@ export function steps(s:Shape){
       const p=(u:number):V3=>[east?-7.34+4.24*u:-3.1-4.24*u,y+1.012-2.745*u,b];
       s.tube([p(.117),p(.926)],.042,i===0?rust:iron,6);
       for(const u of [.145,.817,.873])s.tube([p(u),p(u+.018)],.05,u===.873?BRASS:old,6);
+      if(i===0)for(let j=0;j<3;j++){
+        const [ax,ay]=p(.16+j*.24),[bx,by]=p(.39+j*.24);
+        const z=b+.045;
+        s.quad([bx,by-.59,z],[ax,ay-.59,z],[ax,ay-.381,z],[bx,by-.381,z],rust);
+        s.quad([ax,ay-.59,b],[bx,by-.59,b],[bx,by-.381,b],[ax,ay-.381,b],rust);
+        s.tube([[ax,ay-.39,z],[bx,by-.39,z]],.014,WOOD,4);
+        s.tube([[ax,ay-.57,z],[ax,ay-.407,z]],.021,BRASS,5);
+      }
     }
   });
 }

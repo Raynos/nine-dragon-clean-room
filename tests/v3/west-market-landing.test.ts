@@ -2,13 +2,23 @@ import { Box3,Scene,Vector3 } from 'three/webgpu';
 import { expect,test } from 'vitest';
 import { Shape } from '../../src/look/parts/shape';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
-import { forks } from '../../src/zone/neighbourhood/west-market/forks';
+import { forks,slot } from '../../src/zone/neighbourhood/west-market/forks';
 import { POLE } from '../../src/zone/neighbourhood/west-market/jobs';
 import { origin,steps } from '../../src/zone/neighbourhood/west-market/landings';
+import { turns } from '../../src/zone/neighbourhood/west-market/stops';
 import { endOf,partner,pointAt,startOf } from '../../src/zone/neighbourhood/west-market/turns';
 import type { Zone } from '../../src/zone/open';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
+
+test('the grates and the parcels at the top stay clear of every worn board',()=>{
+  for(const i of [0,1,3,5]){
+    const p=slot(i),q=turns[i===0?0:i*2-1];
+    const y=(p.x+203.28)*-.083+(p.z-185.35)*.9965;
+    expect(y+.521).toBeLessThan(i===0?6.3-.57/2:5.531);
+    expect(Math.hypot(q.x-p.x,q.z-p.z)).toBeGreaterThan(i===0?.62:1.16);
+  }
+});
 
 test('the folded bench and rail repairs leave room for both shoulders on either end of the load',()=>{
   const shape=new Shape();steps(shape);

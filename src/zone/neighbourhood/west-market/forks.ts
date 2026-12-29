@@ -12,9 +12,12 @@ import { turns } from './stops';
 
 const old = plain([.092,.073,.054], { wet:.9 });
 const landings = turns.filter((_,i) => !i || i%2);
-const slot = (index: number) => {
-  const p = landings[index], k = index && !(index%2) ? -1 : 1;
-  return { x:p.x-.083*k*.834,y:p.y-.05,z:p.z+.9965*k*.834 };
+export const slot = (index: number) => {
+  const p = landings[index];
+  // The broad landings have grates under their opened doors. Swing the
+  // forks west, off the sill. The first turn also has a parcel stack.
+  const a=index%2?-1.167:0, b=index===0?.636:index%2?.158:-.834;
+  return { x:p.x+.9965*a-.083*b,y:p.y-.05,z:p.z+.083*a+.9965*b };
 };
 
 export type Load = typeof objects[number];
