@@ -9,7 +9,7 @@ type Level = 'master' | 'speech' | 'sfx' | 'ambience' | 'music' | 'turn' | 'shak
 const slide = (k: Level, name: string, lo = 0, hi = 1): Row => ({ slide: name, lo, hi, step: 0.05, get: () => settings[k], set: (v: number) => change({ [k]: v }) });
 const flag = (k: 'invert' | 'mini' | 'left' | 'meters' | 'fps', name: string, off = 'Off', on = 'On'): Row => ({ pick: name, of: [['false', off], ['true', on]], get: () => String(settings[k]), set: (v: string) => change({ [k]: v === 'true' }) });
 
-export const settingsPage = (): Page => ({
+export const settingsPage = (arc = false): Page => ({
   id: 'settings', title: 'Settings', han: '設定',
   rows: () => [
     { head: 'Sound' },
@@ -25,35 +25,38 @@ export const settingsPage = (): Page => ({
     { pick: 'Picture', note: 'From the next start', of: [['auto', 'By device'], ['phone', 'Lighter'], ['desktop', 'Fuller']], get: () => settings.picture, set: (v: string) => change({ picture: v as Settings['picture'] }) },
     ...(PHONE.visits ? [{ go: 'Phone check', note: 'How the game runs on this phone', open: phoneCheck } satisfies Row] : []),
     { head: 'Keyboard' },
-    { go: 'Change the keys', open: keysPage },
+    { go: 'Change the keys', open: () => keysPage(arc) },
     { act: 'Set everything back', hold: 1, do: () => change('usual') },
   ],
 });
 
 /** A retired binding still has a place in a saved key map. It may also be
  * swapped with a live one, without putting the retired name back on screen. */
-function keyLabel(d: Deed): string | null {
+function keyLabel(d: Deed, arc: boolean): string | null {
   switch (d) {
     case 'fly': return new URLSearchParams(globalThis.location?.search).get('dev') === '1' ? DEEDS[d][0] : null;
-    case 'holster': case 'nextRanged': case 'reload': return null;
-    case 'attack': return 'Strike';
-    case 'aim': return 'Heavy strike';
+    case 'nextRanged': return null;
+    case 'holster': return arc ? 'Draw or stow Arc' : null;
+    case 'reload': return arc ? 'Reload Arc' : null;
+    case 'attack': return arc ? 'Strike or fire' : 'Strike';
+    case 'aim': return arc ? 'Heavy strike or toggle sights' : 'Heavy strike';
     default: return DEEDS[d][0];
   }
 }
 
-export const keysPage = (): Page => ({
+export const keysPage = (arc = false): Page => ({
   id: 'keys', title: 'Keys',
   rows: () => [
     { text: 'Move the mouse to look. Left click strikes, right click strikes hard. Arrows walk too. Hold Tab to see your keys and meters. Escape pauses.', quiet: true },
+    ...(arc ? [{ text: 'With Arc drawn, right click toggles sights. Tap left to fire, or hold to charge and release. Stow to cancel.', quiet: true }] : []),
     ...(Object.keys(DEEDS) as Deed[]).flatMap((d): Row[] => {
-      const key = keyLabel(d);
+      const key = keyLabel(d, arc);
       if (!key) return [];
       return [{
         key, get: () => keyName(settings.keys[d]),
         set: (code: string) => {
           if (taken(code)) return `${key} stays on ${keyName(settings.keys[d])}. That key has work of its own.`;
-          const keys = { ...settings.keys }, was = rebind(keys, d, code), previous = was && keyLabel(was);
+          const keys = { ...settings.keys }, was = rebind(keys, d, code), previous = was && keyLabel(was, arc);
           change({ keys });
           return previous && was ? `${previous} is on ${keyName(keys[was])} now.` : '';
         },

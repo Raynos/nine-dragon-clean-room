@@ -136,17 +136,18 @@ export function readHeard(shelf: Shelf | null): Record<string, string[]> {
   return Object.fromEntries(Object.entries(parsed(shelf?.getItem('heard'))).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, strings(v)]));
 }
 
-export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** out of the mission he is in, back to where he stood in the city */ leaves?: () => void; /** he can't get on where he is: on his feet at the nearest safe place. Only in the city */ unstuck?: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void }
+export interface Does { endPractice?: () => void; arc?: boolean; shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** out of the mission he is in, back to where he stood in the city */ leaves?: () => void; /** he can't get on where he is: on his feet at the nearest safe place. Only in the city */ unstuck?: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void }
 /** No list of missions or places, and no new game: it is one world. He travels by its map, and takes a mission up where its mark stands */
 export const paused = (o: Does): Page => ({
   id: 'pause', title: 'Paused', han: '暫停', back: () => o.resume(false),
   rows: () => [
     { act: 'Go on', main: true, do: () => o.resume() },
-    ...(o.unstuck ? [{ act: 'Unstuck', note: 'Stand at the nearest safe place', do: () => { o.resume(); o.unstuck!(); } }] : []),
-    ...(o.gear ? [{ go: 'Gear', note: 'What you wear and carry', open: o.gear }] : []),
-    ...(o.leaves ? [{ act: 'Leave the mission', note: 'Go on with it later at its mark', do: o.leaves }] : []),
-    { go: 'Difficulty', note: NAMES[o.ease()], open: () => easePage(o.ease, o.setEase) },
-    { go: 'Settings', open: settingsPage },
+    ...(o.endPractice ? [{ act: 'Back to smith', note: 'End train practice', do: () => { o.resume(); o.endPractice!(); } }] : []),
+    ...(!o.endPractice && o.unstuck ? [{ act: 'Unstuck', note: 'Stand at the nearest safe place', do: () => { o.resume(); o.unstuck!(); } }] : []),
+    ...(!o.endPractice && o.gear ? [{ go: 'Gear', note: 'What you wear and carry', open: o.gear }] : []),
+    ...(!o.endPractice && o.leaves ? [{ act: 'Leave the mission', note: 'Go on with it later at its mark', do: o.leaves }] : []),
+    ...(!o.endPractice ? [{ go: 'Difficulty', note: NAMES[o.ease()], open: () => easePage(o.ease, o.setEase) }] : []),
+    { go: 'Settings', open: () => settingsPage(o.arc) },
   ] satisfies Row[],
 });
 
