@@ -22,7 +22,7 @@ export function status(life: Life, line: Line, now: number) {
   const arrives = old?.due ?? 0, transit = arrives > now;
   const active = receipt && !receipt.result ? receipt : undefined;
   const left = active?.step === 'wait' ? Math.max(0, active.updated + 8 - now) : 0;
-  return { done: delivered(old, now), transit, arrives, active, left };
+  return { done: delivered(old, now), transit, arrives, active, left, receipt };
 }
 
 export function handle(life: Life, line: Line, t: Ticket, act: number, now: number) {

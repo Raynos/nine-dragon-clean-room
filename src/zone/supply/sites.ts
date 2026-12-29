@@ -6,7 +6,7 @@ export const point = ([x, y, z]: Point): Vec => ({ x, y, z });
 export const sites = {
   // The gap between the battered chair and the stair is for the night cook.
   kitchen: [-175, 250.1, 3.5], east: [181.5, 250.12, 12],
-  sash: [184.5, 250, 10.5], walk: [177.5, 250.12, 8.5],
+  sash: [185.5, 250, 11], walk: [177.5, 250.12, 8.5],
   well: [-25.5, 211, 30.5], stool: [68.5, 211, 2.5],
   // The long ropes hang off the east end of the beam. Hands stay on their own deck.
   scale: [-222, 250, 135], beam: [-202.5, 250, 185.5],
