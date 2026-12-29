@@ -4,12 +4,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
+import { repair, repairs } from './repair.mjs';
 import { hands, walking } from './firstwalk-miss.mjs';
 
 
 const [base,dir,route='tailor',layout='portrait'] = process.argv.slice(2);
 const testSet={ at:[74.32,215.05,-157.61], yaw:-Math.PI/2, word:'A radio answers late', act:'Try the spare set', id:'tale/hum-street/fan', next:'plug' };
 const visits = {
+  ...repairs,
   fan: testSet, 'fan-quiet': testSet,
   soap: { at: [-127.26,226.4,-37.94], yaw: Math.atan2(.7057,-.7085), closer: [-129.28,-39.95] },
   rib: { at: [73.94,215.05,-155.62], yaw: -Math.PI/2 },
@@ -124,6 +126,7 @@ try {
     await shot('accepted');
     if(report.accepted.job?.step!==visit.next || report.accepted.coins!==report.arrival.coins)
       throw new Error('Order or payment mismatch');
+    if(Object.hasOwn(repairs,route)) await repair(route,{...controls,use,row,send,width,height,hint,step,pause,state,face});
     if(route==='fan'||route==='fan-quiet') {
       const check=async step=>until(async()=>(await state()).job?.step===step,8,'Missed '+step);
       const go=async(x,z,yaw)=>{ await step(x,z); await pause(); if(yaw!=null) await face(yaw); await nap(330); };
