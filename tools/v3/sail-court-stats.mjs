@@ -8,6 +8,13 @@ if (!dirs.length) throw Error('Supply at least one output directory');
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
 const round = n => Math.round(n * 100) / 100;
 const rank = (list, q) => list[Math.ceil(list.length * q) - 1];
+const counters = rows => {
+  const values = key => {
+    const ns = rows.map(t => t[key]).sort((a,b) => a-b);
+    return [round(ns.reduce((sum,n)=>sum+n, 0)/ns.length),rank(ns,.95)];
+  };
+  return {n:rows.length, callsMean95:values('calls'),trianglesMean95:values('triangles')};
+};
 const times = rows => {
   const series = key => rows.map(t => t[key]).sort((a,b) => a-b);
   const ms = series('dt');
@@ -28,6 +35,8 @@ for (const dir of dirs) {
   const record=json(live);
   const { route, layout, warnings, errors, failure, stats, trace, frames }=record;
   console.log(name, route, layout, JSON.stringify({ warnings, errors, failure, stats, final:trace.at(-1) }));
+  if (trace.length) console.log(name,'trace',JSON.stringify(counters(trace)));
+  if (frames?.length) console.log(name,'rest',JSON.stringify(counters(frames)));
   if (frames?.length) console.log(name, JSON.stringify(times(frames)));
   for (const [step, p] of Object.entries(record)) {
     if(!p?.at || typeof p.at !== 'object') continue;
