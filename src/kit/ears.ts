@@ -59,9 +59,21 @@ export class Ears {
   /** cuts that went past somebody he had not heard */
   missed = 0;
   private own = 0;
-  constructor(readonly fight: Fight) {
+  readonly end: () => void;
+  constructor(readonly fight: Fight, dark?: Field['dark']) {
     this.field = fieldOf(fight);
-    fight.on((e) => { if (this.dark && e.type === 'parry') { this.met.set(e.tell.foe, fight.time); this.ring('lands', e.at, 1, e.tell.foe); } });
+    // Dust in a collapsing room can make the street's lamps irrelevant. Its
+    // rule and the listener must leave with that room on every retry.
+    const previous = this.field.dark, own = Object.hasOwn(this.field, 'dark');
+    if (dark) this.field.dark = dark;
+    const off = fight.on((e) => { if (this.dark && e.type === 'parry') { this.met.set(e.tell.foe, fight.time); this.ring('lands', e.at, 1, e.tell.foe); } });
+    this.end = () => {
+      off();
+      if (dark && this.field.dark === dark) {
+        if (own) this.field.dark = previous;
+        else Reflect.deleteProperty(this.field, 'dark');
+      }
+    };
   }
   onRing(f: (r: Ring) => void): void { this.ears.push(f); }
   get dark(): boolean { return this.field.dark(this.fight.hero.pos); }

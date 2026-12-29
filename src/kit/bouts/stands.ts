@@ -151,7 +151,7 @@ export class Step extends Holds {
       fighter.hp = Math.max(fighter.hp, Math.ceil(fighter.maxHp * FORGIVES.left)); if (this.backT > 0) return;
       // (that it was a miss he feels as after any blow: he staggers or falls, is driven off his spot, and has to get back to it)
       if (++this.missed <= this.forgives) this.returns = 0; else this.begins();
-    });
+    }, this.her.foe);
   }
   get forgives(): number { return this.lostTries >= FORGIVES.tries ? FORGIVES.later : FORGIVES.first; }
   /** once more, from her first cut */

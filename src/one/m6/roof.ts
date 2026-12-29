@@ -195,7 +195,7 @@ export const exchange: Beat = ({ game, fresh, tries }) => {
       }
       view.draw(dt);
     },
-    stop() { if (step) { step.stand.end(); if (fight.foes.includes(step.her.foe)) fight.remove(step.her.foe); if (step.ended === 'done') game.cue('exchange-over'); } fight.moves = was; own.removeFromParent(); game.zhen?.group.removeFromParent(); },
+    stop() { if (step) { step.stand.end(); step.moves.end(); if (fight.foes.includes(step.her.foe)) fight.remove(step.her.foe); if (step.ended === 'done') game.cue('exchange-over'); } fight.moves = was; own.removeFromParent(); game.zhen?.group.removeFromParent(); },
   } as Playing;
 };
 

@@ -187,7 +187,7 @@ export class House implements Game, Shows {
     const { fight, place } = s;
     this.apart = new Apart(fight.phys, house(o), seed); /* (a place that has ways of another kind knows nothing of these floors) */ this.ways = fight.nav instanceof Ways ? fight.nav : new Ways(fight.phys); this.stop = { ...s.hero.pos };
     fight.moves = this.moves = new Moves(fight, { does: (id) => id === 'stop' || id === 'listen' || id === 'slide' });
-    this.ears = new Ears(fight); Object.assign(this.ears.field, { dark: () => this.dusty > 0.5 });
+    this.ears = new Ears(fight, () => this.dusty > 0.5);
     s.moves = () => { this.riders = [heroRides(fight), ...fight.foes.filter((f) => f.alive && !f.gone).map(foeRides)]; this.apart.moves(this.riders); };
     s.aboard = () => this.apart.moving;
     this.jams = [

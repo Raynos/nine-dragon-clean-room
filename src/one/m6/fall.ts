@@ -266,7 +266,9 @@ export class Fall implements Extra {
     return own as unknown as THREE.Scene;
   }
   stop(): void {
-    if (this.broken) return; this.broken = true; if (worn.by === this.house) worn.by = null; this.free(); const { game, house, scene } = this, { world } = game.fight.phys;
+    if (this.broken) return; this.broken = true; this.free(); const { game, house, scene } = this, { world } = game.fight.phys;
+    if (worn.by === house) { worn.by = null; delete worn.way; }
+    house.ears.end(); house.moves.end();
     for (const s of house.apart.sections) { for (const p of [...s.pieces, ...s.loads]) world.removeRigidBody(p.body); if (s.frame) world.removeRigidBody(s.frame); }
     world.removeRigidBody((house as unknown as Inside).bar); for (const r of house.rings) scene.place.anchors.removeBuilding(r.a.id);
     // (and who is in it goes with it: in the city nobody else clears them away, and after a lost try a guard of the last one stood in the new corridor, a floor under him)
