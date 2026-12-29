@@ -32,7 +32,7 @@ export interface CellGeo { boxes: readonly BoxCol[]; tris?: TriCol; veils?: read
 export const turn = (axis: 'x' | 'y' | 'z', a: number): Quat => ({ x: 0, y: 0, z: 0, w: Math.cos(a / 2), [axis]: Math.sin(a / 2) });
 
 export interface RayHit { t: number; nx: number; ny: number; nz: number; collider: RAPIER.Collider; /** left out: stone */ floor?: Floor }
-export interface Capsule { body: RAPIER.RigidBody; collider: RAPIER.Collider; halfH: number; radius: number }
+export interface Capsule { body: RAPIER.RigidBody; collider: RAPIER.Collider; halfH: number; radius: number; /** Rest on the same moving floor across ticks. */ restOnDeck?: boolean }
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const NO_TURN: Quat = { x: 0, y: 0, z: 0, w: 1 };
@@ -322,7 +322,7 @@ export class Physics {
     // At 252.8 m the controller can snap down 0.003 mm on every tick while
     // its float32 capsule stays at exactly the same height. Do not add that
     // same step to the passenger's double precision feet over and over.
-    if (on && dy === 0 && out.y !== 0 && Math.fround(t.y + out.y) === t.y) out.y = 0;
+    if (c.restOnDeck && on && want === 0 && dy === 0 && out.y !== 0 && Math.fround(t.y + out.y) === t.y) out.y = 0;
     this.aim(c, out);
     return on && this.held(c.radius, t.x + out.x, t.y + out.y - c.halfH, t.z + out.z, mask);
   }

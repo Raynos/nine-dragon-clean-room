@@ -43,6 +43,18 @@ async function aboard() {
   };
 }
 
+it('leaves the usual movement and fighting rules intact off the cable line', async () => {
+  const c = await aboard();
+  try {
+    expect(c.hero.cap.restOnDeck).toBe(true);
+    c.line.on(false);
+    expect(c.hero.cap.restOnDeck).toBe(false);
+    c.line.on(true);
+    expect(c.hero.cap.restOnDeck).toBe(true);
+  } finally { c.end(); }
+  expect(c.hero.cap.restOnDeck).toBe(false);
+});
+
 it('keeps Tao standing while Zhen waits for an answer on the cable car', async () => {
   const c = await aboard();
   try {
