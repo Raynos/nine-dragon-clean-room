@@ -3,6 +3,7 @@
 // the first two is the well. src/kit/apart.ts is the house; what a mission places is in here only as an example.
 import RAPIER from '@dimforge/rapier3d-compat';
 import type * as THREE from 'three/webgpu';
+import type { Tell } from '../../combat/events';
 import type { Anchor, Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
 import { angDiff, clamp } from '../../core/rng';
@@ -501,6 +502,8 @@ export class Faller implements Player {
     if (hero.hook && Math.hypot(hero.hook.x - r.a.x, hero.hook.y - r.a.y, hero.hook.z - r.a.z) < 0.4) { if (this.hookT <= 0) { hand.tap('grapple'); this.hookT = 0.5; } }
     else if (hero.grounded) this.go(on?.startsWith('w-') ? V(h.x, 0, g.o.z) : g.here(-9.6, 0, 0));
   }
+  /** What this player notices, in seconds since a blow first came within sight. */
+  protected notices(_tell: Tell, age: number): boolean { return age > 0.2; }
   private fights(): void {
     const { hand, how, g } = this, { fight, hero } = this.s, h = hero.pos;
     // in the dust nobody sees a blow come: he holds the block for a second, hears it, and answers. One hold for one blow
@@ -509,7 +512,7 @@ export class Faller implements Player {
       return;
     }
     const near = fight.director.tells.filter((t) => !t.struck && !t.cancelled && !t.attack.feint && t.attack.mul > 0 && t.foe.open && flat(t.foe.pos, h) < 5.4)
-      .filter((t) => { const at = this.seen.get(t) ?? fight.time; this.seen.set(t, at); return fight.time - at > 0.2; });
+      .filter((t) => { const at = this.seen.get(t) ?? fight.time; this.seen.set(t, at); return this.notices(t, fight.time - at); });
     const left = Math.min(9, ...near.map((t) => t.strikeAt - fight.time));
     if (how !== 'blind' && left < 0.32 && fight.fighter.act === null) { hand.press('parry'); return; }
     if (hand.isHeld('parry')) { hand.release('parry'); return; }
