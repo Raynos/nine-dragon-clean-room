@@ -201,7 +201,7 @@ try {
     }
     await nap(320);
   };
-  const go = (x,z,d=.36) => step(x,z,p=>Math.hypot(x-p.x,z-p.z)<d,4500);
+  const go = (x,z,d=.36) => step(x,z,p=>Math.hypot(x-p.x,z-p.z)<(touch ? Math.max(.41,d) : d),4500);
   const walk = async (x,z,d) => { await go(x,z,d); return pause(); };
   const ascent = (b,x=-1.18,z=2.35) => {
     const a=(b+.5)*Math.PI/12;
@@ -267,7 +267,7 @@ try {
     await go(.98,-122.04,.53);
     await pause();
     await shot('carried');
-    await walk(-1.91,-121.44,.26);
+    await walk(-1.91,-121.44,touch ? .45 : .33);
     await hold('Set down',896,'landing');
     await phase('look');
     await shot('landed');
@@ -417,17 +417,25 @@ try {
       await row('Trace the second');
       await phase('bell');
     } else {
-      await use('Match the folded',3);
-      await row('Match the folded');
+      const counter = async word => {
+        for(let n=0; n<2; n++) {
+          await use(word,3);
+          await nap(460);
+          if(await centre('button.menu-row',word)) return row(word);
+          if(await centre('button.menu-row')) break;
+        }
+        throw Error('No visible counter for ' + word);
+      };
+      await counter('Match the folded');
       await shot('plates');
       await row('Two short, one');
       await phase('match');
-      await use('Match the folded',3);
-      await row('Match the folded');
+      await nap(810);
+      await counter('Match the folded');
       await row('One long, two');
       await phase('press');
-      await use('Press a new tag',3);
-      await row('Press a new tag');
+      await nap(580);
+      await counter('Press a new tag');
       await hint('Right',3);
       if (touch) { await finger('touchStart',stick); await finger('touchMove',{x:stick.x+62,y:stick.y}); }
       else await key('keyDown','D');
@@ -447,14 +455,21 @@ try {
     } else {
       await ring(-26,-9);
       await go(...ascent(-9,-.6,-1.34));
-      await walk(...ascent(-9,0,-3.09));
-      await shot('siding');
-      await walk(...ascent(-9,0,-4.72));
+      await walk(...ascent(-9,0,-3.09),.53);
+      await look('siding',...ascent(-9,-1.49,-3.3),-.31);
+      await use('Read the tracks',3);
+      await phase('bell');
+      await look('parcel',...ascent(-9,0,-5.2),-.64);
+      await walk(...ascent(-9,0,-4.72),.49);
       await use('Open',3);
-      await walk(...ascent(-9,0,-3.09));
+      await until(()=>read("one.visit.won.finds.includes('white-wards.behind-pumps')"),5,'Original parcel stayed closed');
+      await shot('collected');
+      await walk(...ascent(-9,0,-3.09),.52);
       await use('Lift the spare',3);
       const rx=await phase('done');
       if (rx.paid.length || rx.choice!=='bell') throw Error('Unexpected award for the bell');
+      await look('bell',...ascent(-9,-1.49,-3.3),-.22);
+      if(report.shots.bell.coins!==report.shots.collected.coins) throw Error('Bell paid for an existing parcel');
     }
   }
   await shot('finish');
