@@ -22,6 +22,9 @@ import type { Room } from '../../page/rock';
 import type { Ground } from '../grounds';
 
 export interface Box { min: Vec; max: Vec }
+/** One rotated shop floor, centred on the inside of its own walls. The
+ * surrounding block can cross several other streets at different heights. */
+export interface Interior { centre: readonly [number, number, number]; half: number; deep: number; high: number; cos: number; sin: number }
 /** why a way is shut, for the board on its shutter (gates.ts) */ export type Why = 'collapse';
 /** a way out of a district on foot: a street's end, a stair, a bridge. While `to` is not open it is closed there (edge.ts) */
 export interface Way { /** the middle of its foot */ at: Vec; /** which way it leads out: (sin, cos), radians */ facing: number; /** m */ wide: number; high: number; /** m of unseen wall on top of the closed shutter, where he could climb over it: not under an open storey */ over?: number; /** the district behind it, by its folder */ to: string; /** what its board says while it is shut; left out: no way through */ why?: Why;
@@ -38,6 +41,9 @@ export interface Card {
    *  doesn't name it. Else it is a card as any other: closed until it has `open`, with its own look, floors and edges */ story?: true;
   /** and if it has a travel stop: the district (its folder) whose outline it lies in, on whose card of the big map that stop is chosen */ onMap?: string;
   /** all that it dresses. It is fetched when he is within `NEAR` of this */ box: Box;
+  /** Only these interiors belong to it. Outside the sill, keep the street
+   * underneath even while the rooms load or one was in them a moment ago. */
+  interiors?: readonly Interior[];
   /** Its own floor seen from above, corner by corner ([x, z]), where a neighbour's box lies over it: two streets side by side that part along a slanting
    *  railing have boxes that overlap. Whoever stands on it is here, however small the other box is, and where his own box ends too early (`whose`) */ floor?: readonly (readonly [x: number, z: number])[]; /** its floor lies high over other streets, and is its own only where he may `walk` */ aloft?: true;
   /** The city's plain pieces that lie wholly inside one of these are not drawn while the district is; they stay solid. Boxes and not
@@ -135,12 +141,36 @@ const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * 
 const onFloor = ({ x, z }: Vec, { floor }: Card): boolean => !!floor && floor.reduce((odd, [ax, az], i) => { const [bx, bz] = floor[(i + 1) % floor.length]!; return (az > z) !== (bz > z) && x < ax + (z - az) / (bz - az) * (bx - ax) ? !odd : odd; }, false);
 /** how much of a say its box has there: on its own floor before all others, and beside the floor it names after those that name none (a bank's box lay over the yard behind it) */
 const claims = (p: Vec, c: Card): number => (!c.floor ? 1 : onFloor(p, c) && /* (at his height, too: the great wheel's planks lie 60 m over the village's first row, and whoever stood there was taken for somebody in its basket) */ (!c.aloft || c.walk?.some((b) => away(p, b) < 1)) ? 2 : 0);
-export const whose = (p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null =>
-  all.filter((c) => { const { min, max } = c.box, level = p.y >= min.y && p.y <= max.y; return away(p, c.box) <= (c.id === was && level ? KEEPS : 0) || (level && onFloor(p, c)); }).sort((a, b) => Number(!!b.open) - Number(!!a.open) || claims(p, b) - claims(p, a) || size(a.box) - size(b.box))[0] ?? null;
+const withinRoom = (p: Vec, rooms: readonly Interior[]): boolean => {
+  for (const r of rooms) {
+    const [x, y, z] = r.centre;
+    if (p.y < y || p.y >= y + r.high) continue;
+    const dx = p.x - x, dz = p.z - z;
+    if (Math.abs(dx * r.cos - dz * r.sin) <= r.half && Math.abs(dx * r.sin + dz * r.cos) <= r.deep) return true;
+  }
+  return false;
+};
+export function whose(p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null {
+  // A single pass preserves the card order on a tie. Only try the individual
+  // rooms when inside the block. This also runs for each point of a route.
+  let found: Card | null = null, rank = -1, volume = Infinity;
+  for (const c of all) {
+    const { min, max } = c.box;
+    if (p.y < min.y || p.y > max.y) continue;
+    const here = p.x >= min.x && p.x <= max.x && p.z >= min.z && p.z <= max.z;
+    if (c.interiors) {
+      if (!here || !withinRoom(p, c.interiors)) continue;
+    } else if (!here && !(c.id === was && away(p, c.box) <= KEEPS) && !onFloor(p, c)) continue;
+    const n = (c.open ? 4 : 0) + (c.interiors ? 3 : claims(p, c));
+    if (n < rank || (n === rank && size(c.box) >= volume)) continue;
+    found = c; rank = n; volume = size(c.box);
+  }
+  return found;
+}
 /** The district to name for a place, also between two of them: the nearest at his height (the market's hall lies 1 m under the way to the square) */
 export const nearest = (p: Vec, all: readonly Card[] = CARDS): Card | null => {
   const off = (c: Card): number => away(p, c.box) + (p.y < c.box.min.y || p.y > c.box.max.y ? 1000 : 0);
-  return whose(p, null, all) ?? all.filter((c) => c.open).sort((a, b) => off(a) - off(b))[0] ?? null;
+  return whose(p, null, all) ?? all.filter((c) => c.open && !c.interiors).sort((a, b) => off(a) - off(b))[0] ?? null;
 };
 const kept = new Map<string, Looks>();
 /** looks begun before their city stood; each is handed on once */
