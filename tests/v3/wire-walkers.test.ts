@@ -123,6 +123,9 @@ for (const cause of causes) it(cause+' needs an actual partner before a hold and
   expect(atEnd(again,cause)).toBe(false);
   line.answer(d,'bye',at,0,a!);
   expect(line.request).toBeUndefined();
+  for (let i=0; i<160; i++) a!.tick(.05,30+i*.05,at);
+  expect(gap(a!.live.pos,stand)).toBeLessThan(.6);
+  expect(a!.ready).toBe(false);
   expect(atEnd(v,cause)).toBe(false);
   expect(life.read(key)?.result).toBeUndefined();
 });

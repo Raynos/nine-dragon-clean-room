@@ -24,10 +24,13 @@ export interface Turn {
 export interface Directions { text: string; turn?: Turn }
 const reach = 1.65;
 export const arrived = (hero: Vec, corner: Vec): boolean => gap(hero,corner) <= reach && Math.abs(hero.y-corner.y) < 1.1;
+/** The public address book includes an article or a proper name. Local tools use a common noun. */
+export const landmark = (name: string): string => /^[A-Z]/.test(name) ? name.replace(/^The /,'the ') : 'the ' + name;
 
 export function destination(v: Visit, d: Duty, ask: Ask): { aim: Stop; key: string; level: number } {
   const end = v.file.mine.get(wire).end;
-  const repair = ask === 'help' && !d.event ? leadFor(v, d.id) : undefined;
+  const previous = ask === 'help' && !d.event ? leadFor(v, d.id) : undefined;
+  const repair = previous?.state === 'recovery' ? previous : undefined;
   const further = end?.kind === 'round' && end.id === d.id && end.step === 1;
   const meeting = further ? d.strip.stops[2] : d.meeting;
   const aim = repair?.next ? { name: repair.next.landmark, at: repair.next.at }
@@ -47,7 +50,7 @@ export function directions(v: Visit, floors: Floors, hero: Vec, yaw: number, d: 
   if (!here || !there || closed(v,here.id) || closed(v,there.id)) return { text: 'I can’t get a clear way from here.' };
   const route = road(hero,aim.at,CARDS,doors(CARDS,id => v.quests.done(id)));
   if (!route || route.some(gate => closed(v,gate.to))) return { text: 'That way is shut. Stay on this side of the gate.' };
-  if (arrived(hero,aim.at)) return { text: 'Right here at the ' + aim.name + '.' };
+  if (arrived(hero,aim.at)) return { text: 'Right here at ' + landmark(aim.name) + '.' };
   const gate = route.find(r => !arrived(hero,r.at));
   const target = gate?.at ?? aim.at;
   // A bare bearing to a remote landmark can send him into a wall. A local turn requires walking
@@ -58,7 +61,7 @@ export function directions(v: Visit, floors: Floors, hero: Vec, yaw: number, d: 
   const via = gate ? districtName(gate.to) + ' gate' : aim.name;
   const rise = aim.at.y - hero.y;
   const floor = Math.abs(rise) < 1.5 ? 'this level' : Math.round(Math.abs(rise)) + (rise > 0 ? ' m up' : ' m down');
-  const text = 'Level ' + level + '. First turn ' + bearing(hero,turn,yaw) + ' towards the ' + via + ' · ' + floor + '.';
+  const text = 'Level ' + level + '. First turn ' + bearing(hero,turn,yaw) + ' towards ' + (gate ? 'the ' + via : landmark(via)) + ' · ' + floor + '.';
   return { text, turn: { id: d.id, ask, key, corner: turn, aim, via, level } };
 }
 

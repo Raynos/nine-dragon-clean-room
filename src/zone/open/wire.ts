@@ -9,7 +9,7 @@ import type { Offer, Part, Zone } from '../open';
 import { HANDLES, type Handle } from '../parts/wire';
 import { street } from '../people';
 import { atCounter, counters, type Counter, Receiver } from '../wire/counter';
-import { markOf, type Turn } from '../wire/guide';
+import { landmark, markOf, type Turn } from '../wire/guide';
 import { Kit } from '../wire/kit';
 import { atWork, Line } from '../wire/line';
 import { type Desk, personPage, wirePage } from '../wire/panel';
@@ -170,7 +170,7 @@ export default {
           const at = line.next(d) ?? d.meeting;
           if (phase !== signal) {
             const action = line.hand(d,a)?.word ?? 'In place';
-            tell(regulars[d.id].name + ' · ' + action + ' at the ' + at.name);
+            tell(regulars[d.id].name + ' · ' + action + ' at ' + landmark(at.name));
           }
           signal = phase;
         }

@@ -45,6 +45,7 @@ export class Walker {
   private offset = 0;
   private next = 1;
   private readonly floor: Floors;
+  private readonly home: Vec;
   private readonly run: RoundTrip | null;
   private unregister?: () => void;
   private refresh = 0;
@@ -65,6 +66,7 @@ export class Walker {
 
   private constructor(readonly work: Duty, floors: Floors, run: RoundTrip | null, origin: Vec, now: number, joining: boolean) {
     this.floor = floors; this.run = run; this.joining = joining && !!run;
+    this.home = { ...(run?.out.way[0] ?? origin) };
     const { id } = work, who = regulars[id];
     this.live = {
       who: { id: 'wire/' + id, role: id === 'paper-bird' ? 'runner' : 'porter', seed: seed(id)+21915, pace: 0,
@@ -132,8 +134,9 @@ export class Walker {
     const step = wants && end.kind === 'round' ? end.step : 0;
     const stay = step === 1 && (this.id === 'hook-eye' || this.id === 'spare-coil');
     const key = wants ? this.work.key+'/'+step : '';
-    const target = wants ? step && !stay ? this.work.strip.stops[2].at : this.work.meeting.at
-      : this.run?.out.way[0] ?? this.work.meeting.at;
+    // The centre of a public handle belongs to Tao. When released, go back to the spot
+    // beside the work that this person actually came from.
+    const target = wants ? step && !stay ? this.work.strip.stops[2].at : this.work.meeting.at : this.home;
     if (this.asked !== key || (!this.to && (this.refresh -= dt) <= 0)) {
       this.asked = key;
       this.time = 0; this.metres = 0; this.resting = false;

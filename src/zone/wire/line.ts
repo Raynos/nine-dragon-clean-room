@@ -4,7 +4,7 @@ import type { Vec } from '../../core/hook';
 import wire, { type Handle, type Request } from '../parts/wire';
 import { leaveEnd, takeEnd, verifyArrival } from '../public/wire';
 import type { Visit } from '../visit';
-import { type Ask, directions, type Turn, validTurn } from './guide';
+import { type Ask, directions, landmark, type Turn, validTurn } from './guide';
 import type { Floors } from './path';
 import { regulars } from './regulars';
 import { gap, type Stop } from './routes';
@@ -75,7 +75,7 @@ export class Line {
       this.file.end = { kind:'public', id, cause:event.id, occurrence:event.occurrence };
       this.joined = d.key;
       this.keep();
-      return this.braced ? 'I’m in place. ' + event.help!.task + '.' : 'I’ll walk to ' + meeting.name + '. Wait for my signal.';
+      return this.braced ? 'I’m in place. ' + event.help!.task + '.' : 'I’ll walk to ' + landmark(meeting.name) + '. Wait for my signal.';
     }
     if (before && matches(d,before) && before.kind === 'round') {
       if (!!before.alone !== alone) { if (alone) before.alone = true; else delete before.alone; this.keep(); }
@@ -91,13 +91,16 @@ export class Line {
     const { id, event, side, district } = d, who = regulars[id];
     if (closed(this.v,district)) return { text: waiting };
     if (question === 'bye') {
+      const working = id === this.caller && !this.alone;
       if (id === this.caller || this.pin?.id === id) {
         if (id === this.caller) this.dismiss();
         else this.clearTurn();
       }
       const met = this.file.met[id];
       if (met && !met.result) { met.apart = true; this.keep(); }
-      return { text: 'I’ll leave it safe. Next stop, ' + (actor?.heading ?? d.strip.stops[2].name) + '.' };
+      if (event) return { text:'I’ll stand clear of ' + landmark(d.meeting.name) + '.' };
+      const next = working ? d.strip.stops[0].name : actor?.heading ?? d.meeting.name;
+      return { text: 'I’ll leave it safe. Next stop, ' + next + '.' };
     }
     const now = duty(this.v,id,side === 1 && id === 'reed');
     if (!now || ((event || now.event) && now.key !== d.key)) return { text: 'That shift has moved on. Ask at the next stop.' };
@@ -116,7 +119,7 @@ export class Line {
       text = districtName(district) + ' · ' + work + '. Next, ' + next + '. ' + text;
     } else if (question === 'help') {
       if (event) text = event.next!.action + timeLeft(this.v,event) + '. ' + stake(event) + ' ' + text;
-      else if (previous?.state === 'recovery' && previous.next) text = previous.next.action + ' at ' + previous.next.landmark + '. ' + text;
+      else if (previous?.state === 'recovery' && previous.next) text = previous.next.action + ' at ' + landmark(previous.next.landmark) + '. ' + text;
       else text = who.offer + ' I’m here now. ' + text;
     }
     return { text, turn:path.turn };
