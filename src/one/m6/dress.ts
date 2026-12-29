@@ -14,6 +14,7 @@ import { type Finish, FINISHES } from '../../look/things/room';
 import { type Goes, type Group, painted, type Put } from '../../look/terrace/furnish';
 import { type Pattern, type Sheet } from './paper';
 import { outside, shaft, shell } from './shell';
+import { finishSlab, underpass } from './underpass';
 
 interface Mover { shape: Shape; at(seconds: number, into: THREE.Matrix4): void }
 /** a storey of it (m), as the kit's house has them */
@@ -53,6 +54,8 @@ function wall(s: Shape, section: string, b: BoxCol, sheets: Sheet[], skip = ''):
   if (b.hy < 0.5 || Math.min(b.hx, b.hz) > 0.4) { s.box(a, c, section === 'upper' && b.hx < 0.2 ? JOIST : UNDER); return; }
   for (let k = Math.floor(a[1] / H); k * H < c[1]; k++) {
     const f = wears(section, k), y0 = Math.max(a[1], k * H), y1 = Math.min(c[1], (k + 1) * H); if (y1 - y0 < 0.02) continue; if (!f) { s.box([a[0], y0, a[2]], [c[0], y1, c[2]], k % 2 ? RAW : BROKEN, { skip }); continue; }
+    // On the stair the skirting follows its pitch (underpass.ts).
+    if (section === 'stair' && thin === 2 && k >= -1) { s.box([a[0], y0, a[2]], [c[0], y1, c[2]], f.wall); continue; }
     const mid = Math.min(y1, Math.max(y0, k * H + f.rise)); if (mid > y0) s.box([a[0], y0, a[2]], [c[0], mid, c[2]], f.low, { skip }); if (y1 > mid) s.box([a[0], mid, a[2]], [c[0], y1, c[2]], f.wall, { skip });
     if (mid > y0 && mid < y1) { const p: [number, number, number] = [a[0], mid - 0.03, a[2]], q: [number, number, number] = [c[0], mid + 0.03, c[2]]; p[thin] -= 0.018; q[thin] += 0.018; s.box(p, q, f.band, { skip }); }
     const pattern = storeyOf(section, k)?.[1]; if (pattern && y1 - mid > 0.1) for (const side of [-1, 1] as const) { if (skip.includes((side > 0 ? 'XYZ' : 'xyz')[thin])) continue; const l: [number, number, number] = [a[0], mid, a[2]], h: [number, number, number] = [c[0], y1, c[2]]; l[thin] = h[thin] = side < 0 ? a[thin] - 0.008 : c[thin] + 0.008; sheets.push({ section, pattern, lo: l, hi: h, flat: thin, side }); }
@@ -100,6 +103,7 @@ function floor(section: string, p: PieceSpec, real = false): Shape {
   if (hx * hz > 1.4 && hy < 0.2) for (let i = 0; i < 5; i++) { const x = -hx + 2 * hx * r(), z = r() < 0.5 ? -hz : hz; s.tube([[x, -0.04, z * 0.98], [x + 0.06 * (r() - 0.5), -0.06, z * 1.03]], 0.009, { scan: 'plain', tint: [0.22, 0.1, 0.05] }, 5, true); }
   const own = ROOM[p.id]; if (section === 'flat' && own && !(real && REAL[p.id])) { const back = p.box.z < 0 ? -1 : 1, [kind, name, dx, size] = own; stand(s, kind, name, [dx, hy, back * (hz - size[1] / 2 - 0.04)], back < 0 ? 0 : 180, size, seed); }
   if (section === 'hall') for (const side of [-1, 1] as const) { if (r() < 0.35) continue; const [kind, name, size] = SMALL[Math.floor(r() * SMALL.length)]; stand(s, kind, name, [-0.7 + 0.5 * r(), hy, side * (hz - size[1] / 2 - 0.04)], side < 0 ? 0 : 180, size, seed + side); }
+  finishSlab(s, section, p, seed);
   return s;
 }
 /** what slides about in the top room */
@@ -161,6 +165,7 @@ export function dress(real = painted()): { movers: Mover[]; sheets: Sheet[]; gro
     if (spec.id === 'hall') for (let f = 0; f < 5; f++) for (const side of [-1, 1] as const) for (let i = 0; i < 4; i++) { const x = -5 + i * 3.2 + (side > 0 ? 0.8 : 0); if (side > 0 && f === 0 && jams.some((j) => j.section === 'hall' && Math.abs(j.x - x) < 1.3)) continue; if (Math.abs(x) >= 6.2) continue; if (real) halls[(side > 0 ? 0 : 2) + (f < 2 ? 0 : 1)].puts.push(['front-door', [x, -f * H, side * 1.92], side > 0 ? 180 : 0]); else leaf(s, x, -f * H, side * 1.9, side > 0 ? -1 : 1, f * 5 + i * 3 + (side > 0 ? 1 : 0)); }
     // (what stands round the stair and over the corridors: shell.ts)
     if (spec.id === 'upper') shell(s, sheets, [GREEN, ROSE, SAGE, GLOSS], leaf); if (spec.id === 'hall') shaft(s); if (spec.id === 'old') outside(s, [SAGE, ROSE, SAGE, GREEN]);
+    underpass(s, spec.id, GREEN);
     // the rooms of the twelve new floors, cut open: a strip of somebody's wallpaper on each
     if (spec.id === 'upper') for (let f = 0; f < 4; f++) for (let i = 0; i < 6; i++) { const w = [SAGE, ROSE, GREEN][(f + i) % 3]; s.box([-8.8 + i * 4.1, 3.2 + 3 * f, 23.72], [-4.8 + i * 4.1, 5.9 + 3 * f, 23.8], w.wall); if ((f * 7 + i) % 4) sheets.push({ section: 'upper', pattern: (['roses', 'stripes', 'gold', 'blue'] as const)[(f * 7 + i) % 4], lo: [-8.8 + i * 4.1, 3.2 + 3 * f, 23.71], hi: [-4.8 + i * 4.1, 5.9 + 3 * f, 23.71], flat: 2, side: -1 }); }
     const goes: Goes = (h) => { const q = h.apart.section(spec.id); return q.lost ? null : { at: q.world(ZERO), rot: q.rot }; }; add(s, goes); if (spec.id === 'flat' && room.length) groups.push({ puts: room, goes }); if (spec.id === 'hall') for (const { side, puts } of halls) if (puts.length) groups.push({ puts, goes: (h) => (cutaway.z === side ? null : goes(h)) });

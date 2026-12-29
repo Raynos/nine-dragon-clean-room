@@ -22,6 +22,7 @@ import { BROUGHT, ROOM, SAVED } from './after';
 import { furnish, laid, painted, roofThings, supperTable, theatreThings } from '../../look/terrace/furnish';
 import { papers } from './paper';
 import { POCKET, yard } from './fall';
+import { court } from './underpass';
 import { FLOORS, type Sign, signs } from './signs';
 import { STEEL, steel } from './shutter';
 
@@ -137,6 +138,7 @@ export async function fallen(): Promise<Awaited<ReturnType<BuildPlace>> & { roun
     block(at.x, at.x + wall, at.y, at.y + tall, z0, at.z - door / 2), block(at.x, at.x + wall, at.y, at.y + tall, at.z + door / 2, z1)];
   for (const b of p) s.box(lo(b), hi(b), BRICK); s.box([FREE.x0, -4, FREE.z0], [FREE.x1, 0, FREE.z1], { scan: 'concrete-dark', grime: 1 });
   for (const b of solids.slice(2)) s.box(lo(b), hi(b), WOOD); nextDoor(s, solids[1]);
+  court(s, POCKET, painted() ? EAST : []);
   s.lamp({ at: [at.x + 0.7, at.y + 1.9, at.z], colour: WARM, power: 6, reach: 6, kind: 'lamp' });
   // (the roof of the block in the drawing is where this house has its top floor)
   const drawn = painted(); neighbours(city, 50, FREE, drawn ? sloping(FALLEN) : FALLEN); const round = drawn ? [dressed([[14, 52, 0], [15, 38, 0], [17, 24, 2], [19, 15, 8], [21, 11, 17], [19, 5, 28]], airAt(18.1, 0.45, 0.8, 119), 50, [...FALLEN, ...EAST])] : []; const { movers, sheets, groups } = dress(), paper = papers(sheets), stuff = await furnish(groups); worn.papers = (h) => { paper.follow(h); stuff.follow(h); }; const every = [...solids, ...p];
