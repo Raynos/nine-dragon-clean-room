@@ -1,0 +1,57 @@
+import { Scene } from 'three/webgpu';
+import { expect, test } from 'vitest';
+import { Instrument } from '../../src/zone/neighbourhood/hands';
+import { Scenery } from '../../src/zone/neighbourhood/scenery';
+import { BASKET, basket } from '../../src/zone/neighbourhood/west-market/basket';
+import { balance, scale } from '../../src/zone/neighbourhood/west-market/scale';
+import { stops } from '../../src/zone/neighbourhood/west-market/stops';
+import type { Zone } from '../../src/zone/open';
+import { streetLife } from '../../src/zone/street-life';
+import { SaveShelf } from './saves/shelf';
+
+test('the traveller balances the two handles at two different marks, and centres when repaired', () => {
+  expect(balance('short',0,2/6).tilt).toBe(0);
+  expect(balance('long',0,5/6).tilt).toBe(0);
+  expect(balance('long',0,2/6).tilt).toBeGreaterThan(.15);
+  expect(balance('quiet',0,3/6).tilt).toBe(0);
+  expect(balance(undefined,4).stone).toBe(true);
+  expect(balance(undefined,1).stone).toBe(false);
+});
+
+test('the real input moves the needle, turns one basket, and clears the hook at the public decision', async () => {
+  const visit = new SaveShelf().visit(), life = streetLife(visit), scene = new Scene();
+  const input = { move: {x:0,y:0}, consume: () => false, isHeld: () => false, letGo() {} };
+  const o = { game: {scene, sound(){}}, near: () => true, visit, input } as unknown as Zone;
+  const street = new Scenery(o, life);
+  scale(street);
+  await street.ready();
+  const prop = (id: string) => scene.getObjectByName('market/' + id)!;
+  visit.city.clock.tick(4); street.draw();
+  expect(prop('pebble').visible).toBe(true);
+  const bowl = prop('two-handles'), first = bowl.rotation.y;
+  life.start(BASKET, {occurrence:1,step:'short'});
+  const use = new Instrument(BASKET, basket.turns.short.tool!).use(o, stops.beam);
+  use.tick(.2); street.draw();
+  const start = prop('brass-runner').position.clone();
+  input.move.x = -1;
+  use.tick(.03); use.tick(.65);
+  street.draw();
+  expect(prop('brass-runner').position.distanceTo(start)).toBeGreaterThan(.14);
+  expect(prop('needle').rotation.z).toBeCloseTo(0);
+  use.stop();
+  life.advance(BASKET,1,{step:'long'});
+  visit.city.clock.tick(.63); street.draw();
+  expect(prop('two-handles')).toBe(bowl);
+  expect(bowl.rotation.y - first).toBeCloseTo(Math.PI);
+  expect(prop('pebble').visible).toBe(false);
+  expect(prop('tare').visible).toBe(false);
+  life.advance(BASKET,1,{step:'threat',load:'brass'}); street.draw();
+  expect(prop('tare').visible).toBe(true);
+  expect(prop('toll-hook').visible).toBe(true);
+  life.finish(BASKET,1,{result:'won',choice:'public'}); street.draw();
+  expect(prop('tare').visible).toBe(true);
+  expect(prop('toll-hook').visible).toBe(false);
+  expect(prop('needle').rotation.z).toBe(0);
+  street.end();
+  expect(scene.children).toHaveLength(0);
+});
