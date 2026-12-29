@@ -1,0 +1,68 @@
+import { Scene, type Mesh } from 'three/webgpu';
+import { afterEach, expect, test } from 'vitest';
+import hours from '../../story/city-hours.json';
+import { settle } from '../../src/zone/city/district';
+import type { Zone } from '../../src/zone/open';
+import { streetLife } from '../../src/zone/street-life';
+import { Scenery } from '../../src/zone/neighbourhood/scenery';
+import { AUDIENCE } from '../../src/zone/neighbourhood/red-door/audience';
+import { receiving } from '../../src/zone/neighbourhood/red-door/screen';
+import { SaveShelf } from './saves/shelf';
+
+afterEach(() => settle(() => false));
+function visitStreet(box = new SaveShelf()) {
+  const scene = new Scene(), visit = box.visit(), life = streetLife(visit);
+  const sounds:string[] = [];
+  let near = true;
+  const o = { visit, calm:true, game:{scene}, near:()=>near, audio:{work:(key:string)=>sounds.push(key)} } as unknown as Zone;
+  const street = new Scenery(o, life);
+  const prop = (name:string)=>scene.getObjectByName('Audience / '+name)!;
+  const tick = (time=1) => { visit.city.tick(time); street.draw(); };
+  const away = () => { near = false; street.draw(); };
+  return { scene,visit,life,street,prop,tick,away,sounds };
+}
+test.each(['screen','lids'])('three leaves hang only after the change and come back as %s',async choice=>{
+  settle(id=>id===hours.rent);
+  const shelf = new SaveShelf(), a = visitStreet(shelf);
+  receiving(a.street);
+  await a.street.ready();
+  expect(a.prop('two knots').visible).toBe(false);
+  expect(a.prop('leaf 0').visible).toBe(false);
+  settle(id=>id===hours.rent||id===hours.stair);
+  a.tick();
+  expect(a.prop('silence').visible).toBe(true);
+  expect(a.prop('two knots').visible).toBe(true);
+  const loose = a.prop('leaf 0').rotation.y;
+  expect(a.life.start(AUDIENCE,{step:'rib',occurrence:1})).toBe(true);
+  a.tick();
+  const flat = a.prop('leaf 0').rotation.y;
+  expect(flat-loose).toBeGreaterThan(.22);
+  expect(a.prop('leaf 1').rotation.y).toBeLessThan(flat);
+  expect(a.life.advance(AUDIENCE,1,{step:'shade'})).toBe(true);
+  a.tick();
+  expect(a.prop('leaf 1').rotation.y).toBe(flat);
+  expect(a.prop('leaf 2').rotation.y).toBeLessThan(flat);
+  a.life.finish(AUDIENCE,1,{result:'won',choice});
+  a.tick();
+  expect(a.prop('leaf 2').rotation.y === flat || !a.prop('leaf 2').visible).toBe(true);
+  a.visit.keep();
+  a.street.end();
+  expect(a.scene.children).toHaveLength(0);
+  const b=visitStreet(shelf.copy());
+  receiving(b.street);
+  await b.street.ready();
+  expect(b.prop('bright row').visible).toBe(choice==='lids');
+  for(let i=0;i<3;i++)expect(b.prop('leaf '+i).visible).toBe(choice==='screen');
+  const extra:string[]=[];
+  b.scene.traverse(obj=>{
+    const m=obj as Mesh;
+    if(!m.isMesh)return;
+    const pos=m.geometry.getAttribute('position').array;
+    if(!pos.every(Number.isFinite))extra.push(m.parent!.name);
+  });
+  expect(extra).toEqual([]);
+  b.away();
+  expect(b.prop('two knots').visible).toBe(false);
+  b.street.end();
+  expect(b.scene.children).toHaveLength(0);
+});
