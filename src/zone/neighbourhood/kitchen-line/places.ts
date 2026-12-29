@@ -10,7 +10,7 @@ export const foot = (x: number, z: number, y = FOOT) => ({ x, y: y + .04, z });
 export const stops = {
   pot: foot(-179, .88), strip: foot(-184.95, 6.75),
   gate: foot(-171.19, -12.1), yard: foot(-168.62, -22.15),
-  leaf: foot(-182.51, -3.27), clock: foot(-191.2, .51),
+  leaf: foot(-182.51, -3.27), clock: foot(-194.77, -5.31),
   lids: foot(-168.22, -28.60), joint: foot(-171.85, -5.15),
   air: foot(-171.37, -6.89, TOPS.low), other: foot(-171.4, 6.76, TOPS.low),
   // The plain hoist has a 1.8 m button at (-165.6, -6.9).
