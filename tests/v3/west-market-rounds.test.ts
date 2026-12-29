@@ -52,7 +52,13 @@ test('a live net cue and a meal change the hands, and a second worker does not t
     life.start(TOWEL,{step:'lift',occurrence:1});
     expect(worker('runner-chai')?.pose).toBe('points');
     life.finish(TOWEL,1,{result:'won'});
+    expect(worker('runner-chai')).toBeUndefined();
+    visit.city.clock.tick(89.9);
+    expect(worker('runner-chai')).toBeUndefined();
+    visit.city.clock.tick(.2);
+    expect(worker('runner-chai')).toBeDefined();
     life.start(POLE,{step:'go1',occurrence:1});
+    visit.city.clock.tick(180);
     expect(worker('runner-chai')).toBeUndefined();
     life.finish(POLE,1,{result:'won'});
     expect(worker('runner-chai')).toBeDefined();

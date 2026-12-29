@@ -1,7 +1,16 @@
-import type { Turn, Work } from '../work';
+import type { Life, Turn, Work } from '../work';
 
 export const TOWEL = 'job/west-market/towel';
 export const POLE = 'job/west-market/pole';
+
+/** Give the player time to follow Chai to the stairs. If they leave him
+ * waiting, he goes back to work until they take an end of the next load. */
+export function onStair(life: Life, time: number) {
+  const job=life.read(POLE);
+  if(job)return !job.result;
+  const row=life.read(TOWEL);
+  return row?.result==='won' && time-row.updated<90;
+}
 
 export const towel: Work = {
   id: TOWEL, kind: 'job', name: 'Who Was Here First?', first: 'lost',

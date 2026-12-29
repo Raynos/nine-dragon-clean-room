@@ -10,7 +10,7 @@ import type { Role } from '../../stories/story';
 import type { Scenery } from '../scenery';
 import { handsOf } from './carry';
 import { board } from './forks';
-import { goods, objects, POLE, TOWEL } from './jobs';
+import { goods, objects, onStair, POLE } from './jobs';
 import { red } from './reed';
 import { stops, turns } from './stops';
 import { partner, pointAt, startOf } from './turns';
@@ -75,7 +75,7 @@ export function fellow(street: Scenery) {
   function draw(dt:number){
     if(over)return;
     const pack=handsOf(o.visit), job=life.read(POLE), here=pack?.work.id===POLE;
-    if(!stands('rope-street') || o.film || !o.calm || (job?.result || !job && life.read(TOWEL)?.result!=='won')) return hidden();
+    if(!stands('rope-street') || o.film || !o.calm || !onStair(life,o.visit.city.clock.now)) return hidden();
     const leg=here?pack.leg:job?Number(job.step.slice(4)):0;
     if(!Number.isInteger(leg) || leg<0 || leg>5)return hidden();
     const origin=pointAt(startOf(leg));

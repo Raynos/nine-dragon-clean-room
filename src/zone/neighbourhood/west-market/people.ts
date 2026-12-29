@@ -7,7 +7,7 @@ import { signalsHoist } from '../../public/circuit';
 import { visitRoute } from '../residents';
 import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
-import { POLE, TOWEL } from './jobs';
+import { onStair, TOWEL } from './jobs';
 import { chaiRound, pakRound, rad } from './rounds';
 import { road, stops } from './stops';
 
@@ -49,10 +49,10 @@ export function people(street: Scenery) {
           const actor=pak(hour,signalsHoist(),cut);
           if(district(actor.pos)===id)show(actor);
         }
-        const row=street.life.read(TOWEL), load=street.life.read(POLE);
+        const row=street.life.read(TOWEL);
         // When Chai has the other end the two grips belong to one live
         // Standing. His crowd body stays out of the whole market.
-        if(row?.result==='won' && !load?.result) return nearby;
+        if(onStair(street.life,time)) return nearby;
         if(row && !row.result){
           if(id==='porters-row'){
             const who=chai(0,6);
