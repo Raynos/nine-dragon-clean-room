@@ -16,6 +16,16 @@ class Part {
   put(x: number, y: number, z: number, yaw = 0): Matrix4 { return this.m.makeRotationY(yaw).setPosition(x, y, z); }
   readonly at = (_: number, to: Matrix4) => { to.copy(this.m); };
 }
+// A bound mover defaults to hidden when the crowd had no carrier to pose.
+const hidden = new Matrix4().makeScale(.00001, .00001, .00001).setPosition(1, 248, 124);
+class Held extends Part {
+  send?: (matrix: Matrix4) => void;
+  follow(send: (matrix: Matrix4) => void): () => void {
+    this.send = send;
+    return () => { if (this.send === send) delete this.send; };
+  }
+  override readonly at = (_: number, to: Matrix4) => { to.copy(this.send ? hidden : this.m); };
+}
 const pi = Math.PI;
 
 export class SquareDay {
@@ -39,8 +49,8 @@ export class SquareDay {
   readonly sleeve = new Part(form.sleeve());
   readonly bill = new Part(form.programme());
   readonly cord = new Part(form.suspension());
-  readonly kettle = new Part(form.kettle());
-  readonly broom = new Part(form.broom());
+  readonly kettle = new Held(form.kettle());
+  readonly broom = new Held(form.broom());
   readonly stool = new Part(form.stool());
   readonly cart = new Part(form.cart());
   readonly wheel = new Part(form.wheels());
@@ -51,6 +61,20 @@ export class SquareDay {
   private readonly scratch = new Matrix4();
   private readonly group: Part[];
   constructor(dragon: Moves) {
+    // The wrist has already followed the body through its turn, gait and idle pose.
+    // The upper grip is .04 m to the left on the horizontal part of the handle.
+    this.crew.seven.inHands = ({ doll, group }) => {
+      const hand = doll.wp[doll.rig.id.handL]!, yaw = group.rotation.y;
+      const c = Math.cos(yaw), s = Math.sin(yaw), p = group.position;
+      const x = hand.x * group.scale.x - .04, z = hand.z * group.scale.z;
+      this.kettle.send?.(this.kettle.put(p.x + c*x + s*z, p.y + hand.y * group.scale.y - .28, p.z + c*z - s*x, yaw));
+    };
+    this.crew.sweep.inHands = ({ doll, group }) => {
+      const { x, y, z } = group.position, { H, sole } = doll.rig.m;
+      // Same stature as the two grips in dragon.ts. Leave the broom tips on the stone.
+      this.broom.send?.(this.broom.put(x, y, z, group.rotation.y + this.crew.stroke)
+        .scale(this.scale.setScalar((H + sole) / 1.7).multiply(group.scale)));
+    };
     this.head = new Part(dragon.movers[PIECE.head]!.shape);
     this.jaw = new Part(dragon.movers[PIECE.jaw]!.shape);
     this.group = [this.head, this.jaw, this.crest, this.pole, this.post, this.frame];

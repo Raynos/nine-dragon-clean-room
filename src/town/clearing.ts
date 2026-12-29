@@ -75,6 +75,11 @@ export function stays(p: Vec, a: Vec, b: Vec, rest = 0): number {
   const t = Math.min(end, Math.max(0, (x * dx + y * dy + z * dz) / long)) / long, off = Math.hypot(x - dx * t, (y - dy * t) * FLAT, z - dz * t), k = Math.min(1, Math.max(0, (off - WIDE) / SOFT));
   return rest + (1 - rest) * k * k * (3 - 2 * k);
 }
+/** A hand prop in an opaque scenery batch has no grain mask. Show it while the
+ * majority of its holder remains, using the two tests of the body shader. */
+export function handsShown(feet: Vec): boolean {
+  return staysOf(feet) >= .5 && stays(_v.set(feet.x, feet.y + 1, feet.z), eye.value, to.value, least.value) >= .5;
+}
 /** Furniture clears at each surface. People clear about their waist, right out to a ladle or the edge of a hat. */
 export function givesWay<T extends THREE.Material>(m: T, cover: Cover = 'surface'): T {
   if (!masks[cover]) {

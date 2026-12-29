@@ -17,6 +17,7 @@ import { LOOP, SEAT } from '../town/jobs';
 import { like, lookOf, type LookId } from '../town/looks';
 import { ornaments } from '../town/portrait';
 import { FOLK } from '../render/behind';
+import { handsShown } from '../town/clearing';
 import { Body, Bones, skinOf, THIN } from './body';
 import { ROSTER, wanted, type Wanted } from './cut';
 import { cast } from './making';
@@ -63,7 +64,10 @@ const PLAIN = 8, NEARER = 70, FEWER = 25, /** m: nearer than this somebody is th
 const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle']);
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
-export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string; /** so many times as tall as they would be: 1 if it is left out */ tall?: number; /** one of many: farther off than MANY they are a figure, even if a body is free */ many?: boolean }
+export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string; /** so many times as tall as they would be: 1 if it is left out */ tall?: number; /** one of many: farther off than MANY they are a figure, even if a body is free */ many?: boolean;
+  /** A prop drawn by the district itself, only while its holder has visible hands. */
+  inHands?(body: Body): void;
+}
 /** Bodies past six metres have the light shader (lite.ts): five judges saw no loss (22 December). Off only to measure what it saves; set it before anybody is made */
 export const LITE = { on: true };
 export interface ViewOptions {
@@ -218,6 +222,7 @@ export class CrowdView {
         const close = x.seen && x.near < (PHONE ? PLAIN : FINE) && fine < FINEST;
         b.group.visible = x.inSight;
         this.move(b, s, a, dt, x.near, x.inSight, ground);
+        if (a.inHands && x.inSight && handsShown(b.group.position)) a.inHands(b);
         b.close(close, x.near); b.shaded(a.holds?.includes('umbrella') ?? false);
         if (x.inSight) { bodies++; if (close) fine++; }
         if (shade && x.inSight && x.far < 22 && a.job !== 'sit') {

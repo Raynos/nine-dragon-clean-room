@@ -14,6 +14,7 @@ import type { Source } from '../../look/light/light';
 import { shines } from '../../look/light/wet-shine';
 import { lights } from 'three/tsl';
 import type { Wear } from '../../../pages/one/stage';
+import type { Mover } from '../../../pages/parts/stage';
 import type { Vec } from '../../core/hook';
 import type { BoxCol, Veil } from '../../core/physics';
 import { roomOf } from './cut';
@@ -98,6 +99,20 @@ const lotsOf = (things: readonly THREE.Object3D[]): Lot[] => { const all: Lot[] 
 /** Is it somebody or something that has come in, and is lit as such (light.ts, FOLK)? What has its light already belongs to a district. Its floors and walls pass here too as they come in: until 25 December 2026 they
  *  were taken for people, and with the light that people got then The Well's wet paving turned pale, or not, by whether its shader was made before or after */
 export const comesIn = (o: THREE.Object3D, m: THREE.Material): boolean => !!(o as THREE.SkinnedMesh).isSkinnedMesh || !(m as THREE.Material & { lightsNode?: unknown }).lightsNode;
+
+/** Drawing.draw submits the city before town.draw poses the next crowd. Hold a
+ * posed matrix until submission. No pose since the last submit means no hand. */
+export function followMover(v: Mover, set: (matrix: THREE.Matrix4) => void, own: { dispose(): void }[]): (t: number) => void {
+  const to = new THREE.Matrix4();
+  if (!v.follow) return (t) => { v.at(t, to); set(to); };
+  let posed = false;
+  const stop = v.follow(m => { to.copy(m); posed = true; });
+  own.push({ dispose: stop });
+  return (t) => {
+    if (!posed) v.at(t, to);
+    set(to); posed = false;
+  };
+}
 
 export class Dress {
   readonly air: CityAir; private readonly now: Weather; private readonly holds = new THREE.Scene(); private readonly own: THREE.Node; readonly all = new Map<string, In | 'comes' | 'broken'>(); private readonly skin: THREE.Material; private busy = false; private seconds = 0; /** ms on this thread that each took to come in */ readonly took: Record<string, number> = {};
@@ -386,7 +401,12 @@ export class Dress {
     for (const { pieces } of walls) this.sent.add(...pieces.full()); /* (on a slow phone the last tile is in order long after: until then the page held a district's walls twice, 66 and 81 MB for the Night Market, 24 December 2026) */
     if (movers.length) {
       const all = movers.map((v) => ({ v, part: whole(v.shape.build()) })), moving = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => count(all) }); g.add(moving.group); own.push(moving);
-      for (const [i, { v, part }] of all.entries()) { const m = new THREE.Matrix4(); v.at(0, m); moving.add(`mover ${i}`, part, m); shapes.push(v.shape); moves.push((s) => { v.at(s, m); moving.move(`mover ${i}`, m); }); }
+      const m = new THREE.Matrix4();
+      for (const [i, { v, part }] of all.entries()) {
+        const id = `mover ${i}`;
+        v.at(0, m.identity()); moving.add(id, part, m); shapes.push(v.shape);
+        moves.push(followMover(v, matrix => moving.move(id, matrix), own));
+      }
       this.sent.add(...moving.full());
     }
     if (look.green?.triangles) { mesh(cutIn(look, 'green', TILE.rest), await this.thins('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 1 }))), MANY.leaves, false, 'green'); await breath(); }

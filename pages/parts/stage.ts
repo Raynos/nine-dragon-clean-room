@@ -23,7 +23,12 @@ import { SCANS, Scans } from '../../src/look/scans/scans';
 
 export interface Spot { eye: V3; at: V3; fov?: number }
 /** a piece that swings or slides: where it stands at `seconds` */
-export interface Mover { shape: Shape; at(seconds: number, into: THREE.Matrix4): void }
+export interface Mover {
+  shape: Shape;
+  at(seconds: number, into: THREE.Matrix4): void;
+  /** The crowd poses the carrier after the previous picture. Keep the exact grip for the next draw. */
+  follow?(send: (m: THREE.Matrix4) => void): () => void;
+}
 export interface Place {
   shapes: Record<string, Shape>; /** all that grows here (row L12), one mesh */ green?: Green; /** all washing, one mesh more */ cloth?: Green; /** all awnings, one mesh more */ awnings?: Green; /** all bare rock, one mesh more */ rock?: Rock; /** all fruit, leaves and fish for sale, one mesh more */ goods?: Green; movers?: Mover[]; /** the level wet floor, which mirrors */ wet?: Shape; /** what stands in the way of light: low corner, high corner */ solids: readonly (readonly [V3, V3])[];
   spots: Record<string, Spot>; /** 0 to 24 */ hour?: number; haze?: boolean; /** what of the air is left out here: 'rain,mirror' for a dry morning */ without?: string; /** the sunny street's film */ sunny?: boolean; /** how far the eye may open here */ exposure?: number; sky?: number; tick?(seconds: number): void; /** more of its own, once the light stands */ begin?(stage: Stage): Promise<void>;
