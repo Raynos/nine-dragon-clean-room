@@ -27,7 +27,7 @@ import { airBox, crates, drum, flag, line, washing } from '../../../things/small
 import { booth, stall, tentDye } from '../../../things/stall';
 import type { Field } from '../../../things/wall';
 import { Walls } from '../../../things/walls';
-import { Prints, printSheet, printSkin } from '../../../things/prints';
+import { Prints, printSheet, printSkin, posted } from '../../../things/prints';
 import FIELDS from '../../../things/walls.json';
 import { HIGH, laid, LEFT, left, SORTS, tableTops } from '../../../things/tabletop';
 import { paints, type Painter, type Part, type Site } from '../painted';
@@ -106,7 +106,7 @@ export class Things implements Painter {
       solid: new Near(skins.nearSolid, { ...room(more(near.solid, walls.solid)), warm: site.phone }, s, onSolid),
     };
     const flat = new Prints(); flat.puts('white', [0, 0, 0], 1, 1, 0);
-    this.papers = new Near(skins.papers, { ...room(walls.prints), warm: site.phone }, flat.build(), () => undefined);
+    this.papers = new Near(skins.papers, { ...room(walls.prints), warm: site.phone }, flat.build(), () => posted(skins.papers));
     this.papers.name = 'papers on the walls'; this.papers.receiveShadow = true; site.scene.add(this.papers); this.walls = new Walls(this.nears.cloth, this.nears.solid, this.papers, FIELDS as unknown as Field[]); this.nears.cloth.name = 'stalls right beside him'; this.nears.solid.name = 'tin and poles right beside him';
     for (const m of [this.cloth, this.solid, this.nears.cloth, this.nears.solid]) { m.castShadow = m.receiveShadow = true; site.scene.add(m); }
   }
@@ -190,5 +190,5 @@ export class Things implements Painter {
 }
 export default paints({
   kinds: [...Object.keys(CUTS) as Kind[], 'planter'],
-  opens: async (site) => { const [sheets, papers] = await Promise.all([awningSheets(), printSheet()]), burns = uniform(BURNS), trades = NAMES.map((t) => TRADES[t]), tin = scanMaterial(site.wear.scans, site.wear.dirt, weather()), close = scanMaterial(site.wear.scans, site.wear.dirt, weather(), { mirror: undefined }), things = new Things(site, { cloth: clothSkin(sheets, burns, trades), solid: tin, nearCloth: clothSkin(sheets, burns, trades, true), nearSolid: close, papers: printSkin(papers, site.wear.dirt.noise) }); givesWay(close); things.stands(RINGS, [...ringThings().filter((p) => p.kind !== 'sign'), ...tableTops()]); return things; },
+  opens: async (site) => { const [sheets, papers] = await Promise.all([awningSheets(), printSheet()]), burns = uniform(BURNS), trades = NAMES.map((t) => TRADES[t]), tin = scanMaterial(site.wear.scans, site.wear.dirt, weather()), close = scanMaterial(site.wear.scans, site.wear.dirt, weather(), { mirror: undefined }), things = new Things(site, { cloth: clothSkin(sheets, burns, trades), solid: tin, nearCloth: clothSkin(sheets, burns, trades, true), nearSolid: close, papers: printSkin(papers, site.wear.dirt.noise, site.phone) }); givesWay(close); things.stands(RINGS, [...ringThings().filter((p) => p.kind !== 'sign'), ...tableTops()]); return things; },
 });

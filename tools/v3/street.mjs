@@ -11,6 +11,7 @@ const [base,dir,route='tailor',layout='portrait'] = process.argv.slice(2);
 const testSet={ at:[74.32,215.05,-157.61], yaw:-Math.PI/2, word:'A radio answers late', act:'Try the spare set', id:'tale/hum-street/fan', next:'plug' };
 const visits = {
   fan: testSet, 'fan-quiet': testSet,
+  soap: { at: [-127.26,226.4,-37.94], yaw: Math.atan2(.7057,-.7085), closer: [-129.28,-39.95] },
   rib: { at: [73.94,215.05,-155.62], yaw: -Math.PI/2 },
   bell: { at: [25.63,214.49,-3.43], yaw: 1.963495, word: 'A bag comes round again', act: 'Count it past the window', id:'tale/the-well/window', next:'third' },
   terrace: { at: [-24.52,211.05,30.52], yaw: -2.11 },
@@ -28,7 +29,7 @@ if (!sizes[layout] || !visit || !dir || !['localhost','127.0.0.1'].includes(new 
   throw new Error('Give a local game address, fresh output folder, route and layout.');
 const [width,height] = sizes[layout], touch = layout!=='desktop';
 const url = new URL(base); url.search = '?city=city&mute=1&stories=all&from=m7.lift&stand=' + visit.at.join(',');
-const session='nine-dragon-v3-street';
+const session=process.env.STREET_SESSION || 'nine-dragon-v3-street';
 const busy = async()=>JSON.parse(await ab(session,'session','info','--json')).data?.active;
 if (await busy()) throw new Error('Street walk is still in use.');
 mkdirSync(dir);
@@ -196,6 +197,27 @@ try {
       [73.76,-143.42,-Math.PI/2,'counter'], [74.15,-135.4,-2.85,'grating'],
     ]) {
       await step(x,z); await pause(); await face(yaw); await nap(700); await shot(name);
+    }
+  }
+  if(visit.closer) {
+    const sheet=()=>read(`(() => {
+      const m=one.game.scene.getObjectByName('papers on the walls'), r=one.screen.renderer;
+      if (!m?.triangles) return null;
+      let found;
+      m.material.colorNode.traverse(n=>{
+        if (!n.isTextureNode || n.value?.image?.width!==2048 || n.value.image.height!==1536) return;
+        const image=r.backend.get(n.value)?.texture;
+        if (image?.width===2048 && image.height===1536) found={sheet:n.value.id, triangles:m.triangles};
+      });
+      return found;
+    })()`);
+    report.posters={};
+    for (const [label,point] of [['opening',null],['closer',visit.closer],['back',[x,z]]]) {
+      if(point) { await step(...point); await pause(); await face(visit.yaw); await nap(700); }
+      const ink=await until(sheet,8,'The published print never reached the card');
+      if(point && ink.sheet!==report.posters.opening.sheet) throw new Error('Replaced the print atlas on the walk');
+      report.posters[label]=ink;
+      await shot(label);
     }
   }
   if(report.errors.length) throw new Error('Reported errors');

@@ -33,9 +33,29 @@ export class Prints {
 }
 
 export const printSheet = (): Promise<THREE.Texture> => sheet(papersUrl, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; });
+// An empty Near is drawn during loading to warm its shader. Do not make that
+// degenerate triangle upload the 2048 × 1536 sheet. It is already decoded and
+// shared, so a successful reservation can bind it synchronously before drawing.
+const waiting = new WeakMap<THREE.Material, () => void>();
+export function posted(m: THREE.Material): void { waiting.get(m)?.(); }
+function whenPosted(m: THREE.Material, ink: THREE.TextureNode, sheet: THREE.Texture): void {
+  const pixel = new THREE.DataTexture(new Uint8Array(4), 1, 1);
+  pixel.colorSpace = sheet.colorSpace; pixel.anisotropy = sheet.anisotropy;
+  pixel.magFilter = sheet.magFilter; pixel.minFilter = sheet.minFilter;
+  pixel.generateMipmaps = sheet.generateMipmaps; pixel.needsUpdate = true;
+  ink.value = pixel;
+  function release(): void {
+    m.removeEventListener('dispose', release);
+    waiting.delete(m);
+    pixel.dispose();
+  }
+  m.addEventListener('dispose', release);
+  waiting.set(m, () => { ink.value = sheet; release(); });
+}
 /** `noise`: the city's own (scans/material.ts), so its dirt is the wall's */
-export function printSkin(papers: THREE.Texture, noise: THREE.Texture): THREE.MeshStandardNodeMaterial {
+export function printSkin(papers: THREE.Texture, noise: THREE.Texture, warm = false): THREE.MeshStandardNodeMaterial {
   const m = new THREE.MeshStandardNodeMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, metalness: 0, roughness: 0.86 }), ink: N = attribute('aInk', 'vec4'), how: N = attribute('aHow', 'vec4'), wall: N = attribute('aWall', 'vec2'), is: N = texture(papers, uv()); m.name = 'papers on the walls';
+  if (warm) whenPosted(m, is, papers);
   const big: N = texture(noise, wall.mul(0.62)), fine: N = texture(noise, wall.mul(3.1)), run: N = texture(noise, wall.mul(vec3(2.3, 0.17, 0).xy)).b, paint: N = how.y, lamp: N = smoothstep(0, 0.02, how.x);
   // paper goes in shreds with a pale rim of its own torn middle; paint wears off in grains, and more of it where the wall is rough
   const left: N = mix(big.g.mul(0.75).add(fine.r.mul(0.25)), big.r.mul(0.35).add(fine.g.mul(0.65)), paint), gone: N = ink.w.mul(0.62), there: N = smoothstep(gone, gone.add(mix(float(0.012), float(0.16), paint)), left.add(0.001)), rim: N = smoothstep(gone.add(0.012), gone.add(0.05), left).oneMinus().mul(smoothstep(0.02, 0.06, ink.w)).mul(paint.oneMinus());
