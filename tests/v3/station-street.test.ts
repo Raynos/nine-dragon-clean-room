@@ -64,6 +64,8 @@ for (const phone of [false,true]) test.each(['hatch','punch'])(
     const ids = () => guests().map(v=>v.who.id);
     tick(visit.city.clock.until(11));
     for(const id of ['visitor/checker-kai','visitor/paster-lap','visitor/ka-yan'])expect(ids()).toContain(id);
+    expect(get('punched stair').visible).toBe(false);
+    expect(get('late shift radio').visible).toBe(false);
     const lid=get('tin compass'), shutters=get('waiting shutters');
     const compass=lid.rotation.y;
     expect(shutters.scale.y).toBe(1);
@@ -79,6 +81,9 @@ for (const phone of [false,true]) test.each(['hatch','punch'])(
     const joined = guests().filter(w=>w.pos.z<134 && w.pos.z>132).map(w=>w.who.id);
     expect(joined.sort()).toEqual(choice==='hatch'?['visitor/ka-yan','visitor/paster-lap']:['visitor/clinic-worker']);
     expect(shutters.scale.y).toBe(choice==='hatch' ? .154 : 1);
+    expect(get('punched stair').visible).toBe(choice==='punch');
+    expect(get('programme delivery').visible).toBe(choice==='punch');
+    expect(get('late shift radio').visible).toBe(choice==='hatch');
     expect(get('two cups').visible).toBe(choice==='hatch');
     expect(get('two seats').visible).toBe(choice==='punch');
     tick(visit.city.clock.until(2));
@@ -89,3 +94,21 @@ for (const phone of [false,true]) test.each(['hatch','punch'])(
     street.end();
     expect([...guestsIn(scene)]).toHaveLength(0);
   });
+
+test.each(['table','shelf'])('New Tower sends back the %s decision only when the work is done',async choice=>{
+  const {life,get,tick,street}=await load(true);
+  const clue=lane.clues.find(c=>c.at==='seats')!;
+  const id='tale/new-tower/hinge';
+  expect(life.start(id,{occurrence:1,step:'fitting'})).toBe(true);
+  tick(.03);
+  expect(clue.read(life,11)).toBeUndefined();
+  expect(get('original seat chart').visible).toBe(false);
+  expect(get('returned tags').visible).toBe(false);
+  expect(life.finish(id,1,{result:'won',choice})).toBe(true);
+  tick(.03);
+  expect(clue.read(life,11)).toContain(choice==='table'?'Yuen':'Saan');
+  expect(get('original seat chart').visible).toBe(choice==='table');
+  expect(get('returned tags').visible).toBe(choice==='shelf');
+  expect(life.read(STUB)).toBeUndefined();
+  street.end();
+});

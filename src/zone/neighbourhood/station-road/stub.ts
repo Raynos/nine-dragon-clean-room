@@ -1,6 +1,14 @@
-import type { Work } from '../work';
+import type { Life, Work } from '../work';
 
 export const STUB = 'tale/station-road/stub';
+
+export function answer(life: Life) {
+  const read = (id:string) => {
+    const q=life.read(id);
+    return q?.result==='won' ? q.choice : undefined;
+  };
+  return { tower: read('tale/new-tower/hinge'), family: read(STUB) };
+}
 
 export const stub: Work = {
   id: STUB, name: 'The Last Stub', kind: 'side', first: 'halves',
