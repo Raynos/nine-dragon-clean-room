@@ -140,3 +140,29 @@ The roof filter found thirteen obsolete reservations on the previous list. The 3
 Run `SAYS=1 ONLY=crane-pans,ladle-steps,peg-houses,tile-post node tools/test.mjs --minutes 4 tests/zone/bounds.test.ts` for the four initial problem areas. Read `.vite/bounds/<area>.json` next to the existing text report. It preserves the exact starting floor, ray height, impact, body or nearest drawn box and source card. City pieces carry their original group, piece and index when present. Objects without an id or seed keep that field absent. The nearest drawing is a lead to inspect against the live scene, since the capture also contains streamed hardware and city fronts.
 
 The first search across the nine lower cards found 3,464 foot positions, six apparent invisible bodies, fifteen apparent unsupported surfaces, zero points behind the walls and zero in air. Twelve of those fifteen surface reports on different levels trace to one 7 m buttress on west pier 25 opposite Peg Houses. Three more identify east piers 11 and 12. Keep these addresses for comparison after repairing the projection and examine all six bodies at both foot and eye height. The ordinary tests and thresholds are unchanged.
+
+## Station Road and Hanging Village
+
+Through `dcb247ad` the V08 list has **487** distinct room IDs. A through route has two mouths. A room and its back hatch still count once. The 283 work points below use the actual action coordinates. Ring invitations, the legacy dungeon stock and the painted apartments are separate.
+
+| Addition | Rooms | Openings | Through | Rings | Homes | Trades | Secrets | Work points |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Station Road | 40 | 50 | 10 | 7 | 9 | 8 | 6 | 23 |
+| Hanging Village | 80 | 100 | 20 | 14 | 18 | 16 | 12 | 46 |
+| V08 including the earlier 367 | 487 | 607 | 120 | 84 | 115 | 96 | 72 | 283 |
+
+### Where to walk
+
+* On Station Road try the repair shop and the grocer on different storeys of Loop Steps. The [matched views](../../v3.1/evidence/buildings.md) include a case where the paving, player capsule and door all passed but part of the tower still painted across the opening. Fifteen of the first nineteen addresses in these six blocks required a full cut. The active cut count went from 229 to 244. The local filter removed three obsolete fixture records by Night Porters. The six street blocks returned 722 floor samples, with two apparent hidden bodies and six apparently unsupported surfaces at first, none left on the recheck.
+* For the other 21 rooms, leave Station Road End at (216.33, 250.21, 161.91). Take the Railway room in Moon Yard from (203.7, 253.61, 159.845) to (195.3, 253.61, 159.845). Cross west and come up the south return to (189.9, 257.01, 143.04). Walk over to the bench at (186.8, 257.01, 143.08). The permanent tray against the north rail has a 1.85 × .88 × .54 m solid. Reverse the trip with the tray in place. Moon Yard returned 2,149 floor samples with no warning. This does not clear older warnings on the neighbouring road.
+* In Hanging Village the first eleven blocks contain 73 rooms. The final neighbours check tested 1,207,737 triangles per tier. It cleared all 73, but it cannot certify the separate city film. Thirty-five full cuts took the active count from 244 to 279. The roof check discarded ten obsolete reservations. Gold Street’s packed tower also had two panels across Fine Wire’s flux door. Keep the controls in `survey-baked.test.ts`. A separate first-frame and settled-street check caught eight projections from the old shop fronts. The service point by the bowls in Tea Knots moved from between stools to the actual seat.
+* The last seven are in Rope Lofts beneath the food terrace. From (−173.43, 331.31, −137.35) take the four steps to the covered walk. Try the outward hooks, go right through four rooms and come back under the houses. The three other doors are two homes and a fitting shop. The two dry stops are at (−170.12, 330.60, −119.62) and (−170.15, 330.60, −113.25). The turn keeps the old wall on each side of a 2.12 m opening. Both hanging walks keep their hooks and supports. The player test takes five lines in both directions, walks the resident routes and makes 78 single and double jump attempts at 39 points including both edges of the opening.
+
+### Check again
+
+```sh
+node tools/test.mjs --minutes 4 tests/v3/survey-{luggage,moon,rafters,doors-nav}.test.ts
+node tools/test.mjs --minutes 4 tests/v3/survey-{doors-city,passages,baked}.test.ts
+```
+
+Use the current city film for the joined walking and packed tower checks. A skipped film case gives no physical evidence. The graph check looks up both directions separately and matches activity ownership against the actual room. The frontage check includes the first visible frame and both settled levels on both tiers. These checks leave the visual review, mission replays and measured minutes open.
