@@ -160,10 +160,12 @@ export function front(street: Scenery): void {
       s.at([-.306, 1.31, .01], 0, () => flag(s, 0, RED, 2));
     });
   });
-  put(street, road, 'Brass passage', { x: 130, y: 330.119, z: -170 }, s => {
+  // The wet slabs sit eighteen millimetres above the walking plane.
+  // Sink the underside into the paving and leave a low raised brass lip.
+  put(street, road, 'Brass passage', { x: 130, y: Y + .019, z: -170 }, s => {
     for (const x of [STRIP.west - 130, STRIP.east - 130]) {
-      s.box([x - .037, -.029, -2.922], [x + .036, .002, 7.62], bronze, { top: GOLD });
-      for (let i = 0; i < 12; i++) s.box([x - .056, .002, i * .866 - 2.67], [x + .056, .012, i * .866 - 2.553], china);
+      s.box([x - .037, -.029, -2.922], [x + .036, .011, 7.62], bronze, { top: GOLD });
+      for (let i = 0; i < 12; i++) s.box([x - .056, .002, i * .866 - 2.67], [x + .056, .017, i * .866 - 2.553], china);
     }
     for (let i = 0; i < 5; i++) {
       const z = 6.85 - 2.22 * i, x = .659;

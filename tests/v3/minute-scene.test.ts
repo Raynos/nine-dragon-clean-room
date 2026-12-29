@@ -2,6 +2,7 @@ import { Scene, type Mesh } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import { people as lane } from '../../src/districts/linen-walk/people';
 import { people as road } from '../../src/districts/four-towers/people';
+import { Y } from '../../src/districts/four-towers/plan';
 import { guestsIn, planOf } from '../../src/zone/people';
 import type { Zone } from '../../src/zone/open';
 import jobs from '../../src/zone/parts/jobs';
@@ -39,6 +40,29 @@ test('the kitchen clock gives the crew one minute on a moving lift', () => {
   expect(drum(109).travel).toBeCloseTo(0);
   expect(drum(139).travel).toBeCloseTo(1);
   expect(drum(169).moving).toBe(false);
+});
+
+test('the earned strip sits in the wet paving, with a visible lip along both tracks', async () => {
+  const a = set();
+  show(a.street); await a.street.ready();
+  const strip = a.prop('Brass passage');
+  expect(strip.visible).toBe(false);
+  a.life.start(MINUTE, { step: 'ticket', occurrence: 1 });
+  a.tick(1);
+  expect(strip.visible).toBe(true);
+  for (const left of [false, true]) {
+    const heights: number[] = [];
+    for (const q of strip.children) {
+      const attr = (q as Mesh).geometry.getAttribute('position');
+      for (let i = 0; i < attr.count; i++)
+        if (attr.getZ(i) > 7.61 && (attr.getX(i) < 0) === left) heights.push(strip.position.y + attr.getY(i));
+    }
+    const tile = Y + .018;
+    expect(Math.min(...heights)).toBeLessThan(tile);
+    expect(Math.max(...heights) - tile).toBeGreaterThan(.008);
+    expect(Math.max(...heights) - tile).toBeLessThan(.016);
+  }
+  a.street.end();
 });
 
 test('the kitchen shutter starts a visible minute even between shifts', async () => {
