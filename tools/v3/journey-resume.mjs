@@ -6,6 +6,14 @@ import { record } from './journey-save.mjs';
 const hero = 'test-one.both-hands.hero.1', mine = 'test-one.both-hands.mine.1';
 
 export function continuation(snapshot) {
+  const checked = inspectRecord(snapshot);
+  if (checked.active) throw Error('A mission is still in progress');
+  return checked;
+}
+
+// Only for auditing consecutive saves on a single page. An active mission
+// can explain an early recording, but cannot be used as a Continue.
+export function inspectRecord(snapshot) {
   const n = Number(snapshot?.after?.slice(1));
   if (!Number.isInteger(n) || n < 1 || n > 20 || !snapshot.kept ||
       !isDeepStrictEqual(record(snapshot.kept, n), snapshot))
@@ -17,12 +25,17 @@ export function continuation(snapshot) {
   if (!Object.values(kept).every(v => typeof v === 'string')) throw Error('Expected stored strings');
   const { gear } = JSON.parse(kept[hero]).parts;
   const { story, beat } = JSON.parse(kept[mine]).parts;
-  if (Object.entries(beat?.at ?? {}).some(([k, v]) => /^m\d+ amid$/.test(k) && v === 'yes'))
-    throw Error('A mission is still in progress');
   const { place, at } = JSON.parse(kept['test-one.stood']);
   if (!gear || !place || ![at?.x, at?.y, at?.z].every(Number.isFinite))
     throw Error('Missing inventory or position');
   const { level, xp, coins } = snapshot.player;
+  const active = Object.entries(beat?.at ?? {}).filter(([k, v]) => /^m\d+ amid$/.test(k) && v === 'yes');
+  if (active.length) {
+    const current = 'm' + n, scene = beat.at[current];
+    if (active.length !== 1 || active[0][0] !== current + ' amid' || typeof scene !== 'string' || !scene ||
+        !story.on?.['m' + (n + 1)]) throw Error('A mission is still in progress');
+    return { n, active: scene };
+  }
   return { n, kept, expected: {
     gear, place, at, level, xp, coins, over: story.over, chose: story.chose, flags: story.flags, ease: 'normal',
   } };

@@ -7,12 +7,13 @@ function inspect(n) {
   const o = window.one, q = o.visit.quests, id = 'm' + n;
   const pos = a => ({ x: a.x, y: a.y, z: a.z });
   const h = o.game.hero, p = o.playing, f = o.game.fight;
+  const beats = o.visit.file.mine.live.get('beat')?.at;
   const main = o.mmo.quests.filter(x => x.kind === 'main');
   const goal = main.find(x => x.at), road = goal && o.mmo.road(goal.at);
   const after = f.foes.filter(x => x.alive && x.awake && !x.yielded && !x.gone &&
     Math.hypot(x.pos.x - h.pos.x, x.pos.z - h.pos.z) < 25 && Math.abs(x.pos.y - h.pos.y) < 4).length;
   return {
-    ...pos(h.pos), grounded: h.grounded, st: h.st, beat: o.visit.file.mine.live.get('beat')?.at[id],
+    ...pos(h.pos), grounded: h.grounded, st: h.st, beat: beats?.[id], amid: beats?.[id + ' amid'] === 'yes',
     on: !!q.on(id), step: q.step(id)?.id, done: q.done(id), after,
     roams: !!p?.roams, talks: !!o.words?.talking, asks: !!document.querySelector('.asks .talk-reply'),
     black: !!p?.black, veiled: !!o.veiled, down: !!h.dead || !f.fighter.alive || !!f.fighter.down,
@@ -106,7 +107,7 @@ async function follow(w, n, module, ends, controller) {
   while (performance.now() < ends) {
     await w.wait(100);
     const s = await state(), now = Date.now(), g = s.goal;
-    if (s.done) return w.check('M' + n + ' done', true, point(s));
+    if (s.done && !s.amid) return w.check('M' + n + ' done', true, point(s));
     const line = [s.step, s.beat, g?.id, g?.says, g?.by, s.area].join('/');
     if (recent !== line || now - seen > 10000) {
       w.say('M' + n, line, 'at', point(s), 'hp', s.hp, 'next', point(g?.to), g?.long, s.use ?? '');
@@ -120,6 +121,13 @@ async function follow(w, n, module, ends, controller) {
       return w.check('M' + n + ' street makes progress', false, JSON.stringify(s));
     }
     if (s.down || s.veiled || s.black) { await w.wait(500); continue; }
+    // A counter can close a journal entry before the last conversation
+    // ends. Stay with the conversation and wait for the room to let go.
+    if (s.done && s.amid) {
+      if (s.talks && !s.asks) await w.key('KeyE');
+      await w.wait(500);
+      continue;
+    }
     if (!s.roams && (s.beat || s.on)) {
       if (!await controller(w, n, module, ends, q => q.done || (q.roams && !q.black))) return false;
       moved = changed = Date.now(); corner = null; prior = '';

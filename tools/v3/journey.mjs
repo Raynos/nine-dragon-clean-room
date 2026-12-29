@@ -10,7 +10,7 @@ import { watches } from '../chain/stands.mjs';
 import { cross } from './journey-street.mjs';
 import { census } from './journey-render.mjs';
 import { record } from './journey-save.mjs';
-import { resume } from './journey-resume.mjs';
+import { inspectRecord, resume } from './journey-resume.mjs';
 const budget = Number(process.env.NINE_WALL_SECONDS ?? 5250);
 
 function watch() {
@@ -129,7 +129,7 @@ async function keep(w, n, beat) {
   for (let i = 0; i < (beat ? 1 : 12); i++) {
     const raw = await w.p.evaluate(() => ({ ...window.localStorage }));
     const snapshot = record(raw, n, beat);
-    if (snapshot) {
+    if (snapshot && (beat || !inspectRecord(snapshot).active)) {
       if (path) writeFileSync(join(path, name + '.json'), JSON.stringify(snapshot), { flag: 'wx' });
       saved.add(name);
       w.say('Save', name, Object.keys(snapshot.kept).length, 'entries', JSON.stringify(snapshot.player));
