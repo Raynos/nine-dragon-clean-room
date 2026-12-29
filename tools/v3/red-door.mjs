@@ -70,6 +70,7 @@ try {
     const g=one.game, story=one.visit.file.mine.live.get('street-life')?.entries??{};
     const props=g.scene.children.flatMap(c=>c.children.filter(p=>p.visible&&p.name.startsWith('Audience / ')).map(p=>({
       name:p.name.slice(11),angle:[p.rotation.x,p.rotation.y,p.rotation.z],height:p.scale.y,
+      origin:p.matrixWorld.elements.slice(12,15),
       triangles:p.children.reduce((n,q)=>n+(q.isMesh&&q.visible?(q.geometry.index?.count??q.geometry.getAttribute('position').count)/3:0),0),
     })));
     return {hands:one.playing.hands,prompt:one.playing.prompt?.text,word:one.playing.use?.()?.word,
@@ -77,6 +78,9 @@ try {
       mask:story['job/red-door/mask'],job:story['job/red-door/understudy'],
       hour:one.visit.hour,coins:one.visit.earner.person.coins,time:one.visit.city.clock.now,fighting:g.fight.fighting,
       hp:g.hero.vital.hp,pitch:g.cam.pitch,arm:g.cam.arm,phone:g.told?.phone,gpu:!!one.screen.renderer.backend?.isWebGPUBackend,
+      camera:{eye:g.camera.position.toArray(),quaternion:g.camera.quaternion.toArray(),
+        fov:g.camera.fov,aspect:g.camera.aspect,hub:{...g.cam.hub},shoulder:{...g.cam.shoulder},
+        project:g.camera.projectionMatrix.clone().multiply(g.camera.matrixWorldInverse).elements},
       draws:one.draws?.calls,triangles:one.draws?.triangles,inputs:window.redInputs};
   })()`);
   const shot=async name=>{
