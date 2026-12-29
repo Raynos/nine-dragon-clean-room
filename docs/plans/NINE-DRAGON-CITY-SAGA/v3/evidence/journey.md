@@ -138,3 +138,25 @@ node tools/v3/journey-line.mjs fresh-walk after-six
 ```
 
 The [join audit](../../../../../tools/v3/journey-line.mjs) compares the complete incoming file with the previous outgoing one, including the old good copies. It requires successively earned completions and an advancing character clock. It reports a partial campaign as incomplete. It also returns a failing status for deaths, enemy losses or unexpected falls, even on a complete campaign. Running it on the first page alone found 148,333 frames through M6, the two known defeats and zero falls outside scenes. This is a controller record. It cannot establish how a human finds the route or score the game.
+
+## Three independent starts and the next earned mission
+
+The first three fresh profiles ran the same production snapshot `8bd27fa07`, a Normal campaign and the ordinary-key controller. Each reached M6 in one page. Scripted drops were classified separately. The extra undefeated check stayed red after the game’s normal combat retries.
+
+| Profile | Observed frames | Wall seconds | Unexpected route falls | Combat defeats |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 148,333 | 2,747 | 0 | M2 King, M3 Kang |
+| 2 | 145,447 | 2,649 | 0 | M2 King, M3 Kang, M6 Free |
+| 3 | 148,168 | 2,718 | 0 | M3 Wardrobe, M3 Kang |
+
+The [five-run audit](../../../../../tools/v3/journey-five.mjs) needs five distinct input logs. It checks the aggregate fall allowance and reports the combat losses. Two walks still remain. These are controller observations without rendering. They do not certify visibility or human play.
+
+A new profile on `e1f35fe5b` took the exact first profile’s incoming M6 strings and selected Continue. It entered Red Door at level 7 with 4,282 XP and 2,082 coins. M7 took 15,889 observed frames, 266.6 s of game time and 314 s wall time. No page errors, combat defeats or unexpected drops occurred. [Its retained M7 handoff](../../../../../tests/v3/journey/kept/m7.json) opens at level 8 with 4,788 XP and 2,570 coins.
+
+### Temple Street
+
+On the first M8 attempt, 225.8 to 229.6 seconds after the M7 handoff, four districts lost their look. Temple Yard, Coffin Stair, Hatless Street and the Well all failed in the same allocation of power circuits. The 35th district could get no group of seven. The 29th was already able to claim reserved market switches. A district still removing its meshes could also surrender its addresses before switching off its lamps.
+
+`8d74f19d` consults actual wired streets until disconnection, keeps circuits 200–255 free for the market and hand lamps, and grows the CPU list in seven-float steps only if necessary. No lighting texture grows. The [circuit checks](../../../../../tests/v3/journey-circuits.test.ts) connect all published cards simultaneously, release them, reconnect in reverse and exercise a room reusing a switch through eight visits. The replay from the same M7 save, with only the four runtime files changed, passed all four former failures and reached Carry Kang at 240.4 s without a district warning.
+
+Later in the original attempt the progress guard stopped the bot at 665.2 s during Hats. It stood at (174.346, 193.483, 58.715) while the arrow pointed at (174.5, 192, 59). The point lay within its 35 cm stopping circle horizontally and 1.48 m below its feet. The [pilot correction](../../../../../tests/v3/journey-step-off.test.ts) lets it take one pace along that same bearing when grounded over a lower waypoint after a stop. It leaves normal play, mission state and pathfinding unchanged.

@@ -3,15 +3,16 @@ import { expect, test } from 'vitest';
 // @ts-expect-error Plain JavaScript from the walk harness.
 import { record } from '../../tools/v3/journey-save.mjs';
 
-// These are the strings earned in sequence in one blank-profile run, retries included. Do not
+// These are the strings earned in sequence from a blank profile, ordinary Continues and retries included. Do not
 // normalize or merge a partial save with data from a previous run.
-const order = ['m1', 'm2-king', 'm2', 'm3', 'm4', 'm5', 'm6-one-stair', 'm6'];
-test('the retained normal campaign can be read from boarding to the end of M6', () => {
+const order = ['m1', 'm2-king', 'm2', 'm3', 'm4', 'm5', 'm6-one-stair', 'm6', 'm7'];
+test('the retained normal campaign can be read from boarding to ' + order.at(-1), () => {
   let before = 0, lastXp = 0;
   for (const name of order) {
     const file = new URL('./journey/kept/' + name + '.json', import.meta.url);
     const raw = JSON.parse(readFileSync(file, 'utf8'));
-    const n = Number(name[1]), beat = name.includes('-') ? name.slice(3) : undefined;
+    const [mission, ...stop] = name.split('-');
+    const n = Number(mission!.slice(1)), beat = stop.length ? stop.join('-') : undefined;
     const current = record(raw.kept, n, beat);
     expect(current, name).toEqual(raw);
     expect(current.player.played, name).toBeGreaterThan(before);
