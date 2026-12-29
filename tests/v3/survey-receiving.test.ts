@@ -1,3 +1,4 @@
+import { partner } from '../../src/zone/sparring/partners';
 import { houses } from '../../src/districts/receiving-floors/homes';
 import { expect, test } from 'vitest';
 import { rooms, work, levels, floor, opens, OUTER, INNER } from '../../src/districts/receiving-floors/plan';
@@ -45,4 +46,10 @@ test('the eighteen flats each have a different fit-out without inhabitants or wo
       expect(h.inside?.at, h.site.id).toEqual(work[i]!.at);
   }
   expect(keys.size).toBe(18);
+});
+test('each empty mat has its own invited teacher and response', () => {
+  const guests = work.filter(q => q.purpose === 'fight').map(q => partner(q.id));
+  expect(new Set(guests.map(q => q.hello)).size).toBe(14);
+  expect(new Set(guests.map(q => q.reply)).size).toBe(14);
+  expect(new Set(guests.map(q => q.name)).size).toBe(14);
 });

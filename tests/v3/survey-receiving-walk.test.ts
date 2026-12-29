@@ -1,3 +1,4 @@
+import { shapes } from '../../src/districts/receiving-floors/building';
 import { floors } from '../../src/districts/receiving-floors/floors';
 import type { Vec } from '../../src/core/hook';
 import { Physics } from '../../src/core/physics';
@@ -27,6 +28,12 @@ test('both tiers carry the same floors, 200 individual steps, service desks, han
   const desktop = build(false), mobile = build(true);
   expect(mobile.bodies).toEqual(desktop.bodies);
   expect(floors()).toEqual(desktop.bodies.filter(q => !q.edge));
+  for (const phone of [true, false]) {
+    const complete = shapes({ phone });
+    expect(complete.ground.solids).toEqual(desktop.bodies);
+    expect(complete.lamps).toEqual(desktop.s.lamps);
+    expect(complete.floors).toEqual(levels);
+  }
   expect(mobile.shade).toEqual(desktop.shade);
   expect(mobile.s.lamps).toEqual(desktop.s.lamps);
   expect(mobile.s.triangles).toBeLessThanOrEqual(desktop.s.triangles);
