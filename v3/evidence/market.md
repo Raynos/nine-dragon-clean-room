@@ -37,3 +37,17 @@ I repeated the full trade, reload and two returns in landscape touch emulation a
 The smith, trader and mender share receipts. The same hero save holds gear, purse and receipts. The deadline is the second city midnight after sale. Buyback does not refresh sold-out stock. Protected rewards cannot be sold. The existing dealer prices remain in force.
 
 Run `node tools/test.mjs tests/v3/market-shop.test.ts tests/zone/shops.test.ts tests/zone/saves.test.ts`. The checks include interrupted writes on each leg, immediate saves, a different counter the next day, separate heroes, same-name gear, an upgraded piece, exact stack payment, a short purse, a full bag, stale inputs, duplicate sales and expired or malformed receipts.
+
+`tests/v3/market-cap.test.ts` checks that upgrades on the highest shelf survive the gear reader at level 20. A step above the cap previously produced an unsavable piece. The smith fix landed in `e63f9ca36`.
+
+## B10 · Contract choice
+
+From the same square save on desktop Chrome at 1280 × 720, I walked to the board and selected “Nobody pays to climb”. I could read the destination, level range, 60 coins and 156 XP before accepting. “Not now” left the jobs and selection alone. I reopened the offer, accepted and chose “Keep current goal”. The Red Door job was saved at 0/4 and The Door was still on the tracker. I used J and Track. After reloading, the tracker led to “Nobody pays to climb”. Choosing Follow on The Door cleared the selection and left the accepted job intact.
+
+This check also exposed a district label taken from an intermediate stair. The log now uses the contract's district. Both the Dragon Gate referral to Red Door and the Engine Row referral to the Governor store their progress at the destination.
+
+Run `node tools/test.mjs tests/v3/market-contracts.test.ts tests/mmo/board.test.ts tests/v3/hud-task.test.ts`. They check the board, streets without a board, changing districts, a saved tea delivery, late and repeated presses, the Governor's single payment, unselected errands, cooldowns, story priority and tracking. The original camp, work, warden and errand tests now explicitly take work before checking its consequences. Dungeon credit for gangs defeated out of order is still paid. Neither completing a contract nor waiting for a new one accepts another.
+
+## Repeating the visits
+
+Use the local game server on port 54108 and an unused named session `nine-dragon-v3-market`. Each run of `node tools/v3/market.mjs board desktop <new-output-directory>` closes its own session and records frames and a trace. The routes are `board`, `beads`, `ceiling` and `sale`. Choose `desktop`, `portrait` or `landscape` for the controls and viewport. These are scripted interaction checks. A physical phone and unaided players still need independent review.
