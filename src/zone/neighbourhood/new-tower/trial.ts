@@ -5,6 +5,7 @@ import type { Live } from '../../../crowd/view';
 import { INK, IRON, JADE, MILK, PLANK, SILK, WOOD } from '../../../districts/meal-rail/kit';
 import type { Shape } from '../../../look/parts/shape';
 import { bowl, BRASS } from '../../../look/things/make';
+import { DAY } from '../../clock';
 import { visitRoute } from '../residents';
 import type { Scenery } from '../scenery';
 import { held, reach, shiftAt } from './crew';
@@ -16,6 +17,14 @@ import { district, foot, stops } from './stops';
 const floor = (x: number, z: number) => foot(x, z, stops.pin.y - .075);
 const busy = () => true;
 const bridge = district('bench');
+const supper: Bend = d => {
+  reach(d, 'L', .301, 1.028, .365);
+  reach(d, 'R', -.301, 1.028, .365);
+};
+const serve: Bend = d => {
+  reach(d, 'L', .301, .898, .398);
+  reach(d, 'R', -.301, .898, .398);
+};
 
 function bowls(s: Shape) {
   s.box([-.266, -.023, -.167], [.266, -.002, .167], WOOD, { bevel: .007, top: PLANK });
@@ -46,10 +55,7 @@ export function porter() {
     path: [{ at: floor(60.32, 146.38), facing: Math.PI, pose: 'crate', wait: 1 }], arrives: busy,
   })(0, 0)!;
   p.who.role = 'porter';
-  p.pose = d => {
-    reach(d, 'L', .301, 1.028, .365);
-    reach(d, 'R', -.301, 1.028, .365);
-  };
+  p.pose = supper;
   return (since: number) => {
     const t = since >= 0 ? since % period : 0;
     let i = 1;
@@ -98,6 +104,12 @@ export function apprentice() {
 
 export function brothers(street: Scenery) {
   const runner = porter(), yuen = apprentice();
+  const evenings = visitRoute({ id: 'supper-turn', coat: [.15, .347, .331], pace: 1.08, voice: 'porter',
+    path: [
+      { at: floor(60.32, 146.38), facing: Math.PI, pose: 'crate', wait: 1.2 },
+      { at: floor(stops.table.x, 146.202), facing: 0, pose: 'crate', wait: 6.3 },
+    ], arrives: busy,
+  });
   const tray = held(street, bridge, stops.load, 'Six bowls', bowls, .602);
   const mallet = held(street, bridge, gauge, 'Gauge mallet', hammer);
   const blade = held(street, bridge, cut, 'Wood plane', plane, .175);
@@ -116,10 +128,20 @@ export function brothers(street: Scenery) {
     reach(d, 'R', x - .0875, .94, .397);
   };
   const empty: Bend = d => reach(d, 'R', -.257, .945, .321);
-  shiftAt(street, bridge, floor(60, 144), floor(66, 147), time => {
+  shiftAt(street, bridge, floor(55, 144), floor(66, 147), (time, hour) => {
     const state = street.life.read(HINGE);
     if (state?.step === 'pin') trial = state.updated;
     const since = time - trial;
+    // Finish the last test turn before starting the evening run. The
+    // route goes right to the near edge of the new table at supper.
+    if (state?.choice === 'table' && hour >= 16 && time >= state.updated + period) {
+      const age = Math.min(time - state.updated - period, (hour - 16) * DAY / 24);
+      const p = evenings(age, hour)!;
+      p.who.role = 'porter';
+      p.pose = p.idle && p.pos.x === stops.table.x ? serve : supper;
+      p.inHands = tray;
+      return p;
+    }
     const p = runner(state?.step === 'pin' || since < period ? since : -1);
     p.inHands = tray;
     return p;

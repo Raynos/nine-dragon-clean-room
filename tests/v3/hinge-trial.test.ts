@@ -11,6 +11,7 @@ import { pivot } from '../../src/zone/neighbourhood/new-tower/bench';
 import { HINGE, period, swing } from '../../src/zone/neighbourhood/new-tower/fitter';
 import { width } from '../../src/zone/neighbourhood/new-tower/joinery';
 import { mallet, strikes } from '../../src/zone/neighbourhood/new-tower/sound';
+import { stops } from '../../src/zone/neighbourhood/new-tower/stops';
 import { apprentice, brothers, cut, gauge, porter } from '../../src/zone/neighbourhood/new-tower/trial';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import type { Zone } from '../../src/zone/open';
@@ -102,5 +103,22 @@ test('Yuen steps out of the reverse swing and the porter finishes his turn after
   expect(q.all()[0].pos.x).toBeCloseTo(x);
   q.clock.tick(1.6);
   expect(q.all()[1].pos.x).toBeCloseTo(cut.x);
+  q.street.end();
+});
+
+test.each(['table', 'shelf'])('only the folding table changes the porter’s evening run after %s', choice => {
+  const q = room();
+  q.life.start(HINGE, { occurrence: 1, step: 'fit' });
+  q.life.finish(HINGE, 1, { choice, result: 'won' });
+  q.clock.tick(period + 7);
+  expect(q.all()[0].pos.x).toBeCloseTo(stops.load.x);
+  q.clock.tick(q.clock.until(16)); q.clock.tick(7);
+  const at = q.all()[0];
+  expect(at.pos.x).toBeCloseTo(choice === 'table' ? stops.table.x : stops.load.x);
+  hands()(at);
+  if (choice === 'table') {
+    expect(q.tray.position.z).toBeGreaterThan(146.5);
+    expect(q.tray.position.y).toBeGreaterThan(250.83);
+  }
   q.street.end();
 });
