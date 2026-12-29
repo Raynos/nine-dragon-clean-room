@@ -73,6 +73,10 @@ Raw local captures, including failures, are under `/tmp/nine-dragon-v3-live.1xQC
 
 ### The loaded turn and the last shift
 
+| Before the tap | Seated |
+| --- | --- |
+| [![The two halves at different heights, with the tray coming round the chalk arc](hinge/register.jpg)](hinge/register.jpg) | [![The two lines joined as the porter heads west](hinge/cut.jpg)](hinge/cut.jpg) |
+
 The second desktop player used WASD, mouse look, E and a held mouse choice in a 1440 × 900 WebGPU session. The short brass lines stood apart above the hat as the six bowls came round. At the cut the lines made a single bar. The player held all 208 health, went from 25 coins to 115, then read the Station Road checker’s seat plan at (55.31, 250.03, 146.14). The script recorded no overrun, console warning or exception. Of the 117 samples, 23 exceeded at least one desktop target. The peak was walking west to the chart at (56.49, 250.03, 143.13), yaw −4.49, 22.43 city seconds.
 
 For landscape, `nine` loads the existing `all-over` save with the starting point by the bench and the clock at 287 before play. It uses Chromium touch emulation at 874 × 402, scale 2. The tray and plane were present at hour 20.914. At 21.010 both were gone, with the leaf at −0.781 radians. The player walked up and tapped the hours. At 21.171 the upright panel rested at (63.994, 250.912, 147.195) with zero turn. No new order or payment appeared. The account held 2,710 coins and health stayed at 1,102.
