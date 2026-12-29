@@ -5,8 +5,10 @@ import { counter, introduce } from '../../src/zone/neighbourhood/new-tower/count
 import { CHUTE, HINGE, MAP, RUN } from '../../src/zone/neighbourhood/new-tower/fitter';
 import { hands, tryFor } from '../../src/zone/neighbourhood/new-tower/hands';
 import { stops, type Site } from '../../src/zone/neighbourhood/new-tower/stops';
+import { sill, tub, washing } from '../../src/zone/neighbourhood/new-tower/washer';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import type { Offer, Zone } from '../../src/zone/open';
+import { guestsIn } from '../../src/zone/people';
 import { streetLife } from '../../src/zone/street-life';
 import hours from '../../story/city-hours.json';
 import { SaveShelf } from './saves/shelf';
@@ -114,6 +116,33 @@ test('feet must be on the stack and the cloth open before the rubbing is taken',
   expect(p.life.read(MAP)?.choice).toBe('fold');
   expect(p.pay()).toBe(0);
   p.close();
+});
+
+test('Yan-yi cleans, trades a white bar for blue and gathers both ends before the shift stops', () => {
+  const p = place();
+  washing(p.street);
+  const [q] = guestsIn(p.game.scene);
+  p.clock.tick(p.clock.until(8));
+  expect(p.step('wash')?.word).toContain('tub');
+  expect(q.now(0)[0].pos).toEqual(tub);
+  expect(q.now(0)[0].holds).toEqual(['tub']);
+  p.clock.tick(p.clock.until(11.01));
+  expect(p.step('wash')?.word).toContain('bars');
+  const before = q.now(0)[0].inHands;
+  expect(typeof before).toBe('function');
+  p.clock.tick(18.4);
+  expect(q.now(0)[0].inHands).not.toBe(before);
+  p.clock.tick(p.clock.until(20.7));
+  expect(p.step('wash')?.word).toContain('line');
+  expect(q.now(0)[0].pos).toEqual(sill);
+  p.life.start(MAP, { occurrence: 1, step: 'wash' });
+  expect(p.step('wash')?.word).toContain('Rub');
+  expect(p.offers()).toHaveLength(1);
+  p.clock.tick(p.clock.until(21.1));
+  expect(p.step('wash')).toBeUndefined();
+  expect(q.now(0)).toHaveLength(0);
+  p.close();
+  expect([...guestsIn(p.game.scene)]).toHaveLength(0);
 });
 
 test('darkness, fighting, the mission and retirement silence stale buttons without progress', () => {

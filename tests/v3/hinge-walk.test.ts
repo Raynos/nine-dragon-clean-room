@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { circuit } from '../../src/zone/neighbourhood/new-tower/post';
+import { errand } from '../../src/zone/neighbourhood/new-tower/washer';
 import now from '../../pages/city/now.json';
 import places from '../../pages/city/places.json';
 import type { Vec } from '../../src/core/hook';
@@ -122,6 +123,14 @@ describe.skipIf(!existsSync(city))('the public bridge and ring in the packed cit
       w.go({ x: 66, y: 244.08, z: 120 });
       w.go({ x: 66, y: 250.09, z: 134.5 });
       w.go(at(16, 0, 3, .05));
+    } finally { w.stop(); }
+  });
+
+  test('the blue bar goes past the pots without crossing the outward rail', () => {
+    const w = walker(stops.wash);
+    try {
+      for (const p of [...errand, ...errand.slice(0, -1).reverse()]) w.go(p);
+      expect(w.hero.jumps).toBe(0);
     } finally { w.stop(); }
   });
 

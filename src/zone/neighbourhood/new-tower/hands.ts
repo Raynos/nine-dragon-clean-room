@@ -3,7 +3,7 @@ import type { Offer } from '../../open';
 import type { Scenery } from '../scenery';
 import { settle, take, turn, type Ticket, type Work } from '../work';
 import { counter } from './counter';
-import { canRub, closed, HINGE, linesUp, MAP, opened, pinFits, taken } from './fitter';
+import { canRub, closed, HINGE, linesUp, MAP, opened, pinFits, shift, taken } from './fitter';
 import { addresses, district, stops, type Site } from './stops';
 import { door, letter, parcel, rubbing, work } from './workshop';
 
@@ -93,7 +93,7 @@ export function hands(street: Scenery) {
       }
       function mark(site: Site, word: string, line: string) {
         if (!used.has(site) && here(site)) options.push({
-          id: 'hinge/' + site, at: stops[site], word, reach: reach(site), waits: 6, shut: false,
+          id: 'hinge/' + site + '/' + word, at: stops[site], word, reach: reach(site), waits: 6, shut: false,
           press() { if (clear() && here(site) && (site !== 'brass' || opened(visit.quests))) say(line); },
         });
       }
@@ -101,6 +101,12 @@ export function hands(street: Scenery) {
       if (fitted === 'table') mark('table', 'Read the spare chart', 'A ring of tea round the last train. On the back, a seat plan in the Station Road checker’s neat hand.');
       if (fitted === 'shelf') mark('shelf', 'Count Saan’s parcels', 'Three cords where Saan used to walk three trips. A bun wrapper tucked neatly behind the pin.');
       if (life.read(MAP)?.result) mark('wash', 'Unfold the rubbing', 'Take the east stair up one gallery. Come back two bays. Look low against the wall behind the stall.');
+      else if (!closed(visit.hour)) {
+        const when = shift(visit.hour);
+        if (when === 'early') mark('wash', 'Look into Yan-yi’s tub', 'A new bar of soap in an old stocking. A blue hem letting out the last of the night’s dust.');
+        if (when === 'day') mark('wash', 'Count the bars', 'One white bar out. One blue bar in. Yan-yi trades with the window washer one bay east.');
+        if (when === 'late') mark('wash', 'Follow the line', 'Yan-yi works hand over hand. Behind the blue, three bright pins show on the back of the mail arch.');
+      }
       if (opened(visit.quests) && (fitted || life.read(MAP)?.result))
         mark('brass', 'Read the fitter’s hand', 'Two shallow cuts and one deep. The same little step in the brass. The pin comes out from below.');
       if (closed(visit.hour)) mark('bench', 'Read the working hours', 'Six in the morning until nine at night. A curl of wood caught in the hinge.');
