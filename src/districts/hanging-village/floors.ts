@@ -21,6 +21,9 @@ export const lanes = [
   ...laneAlong([-176.11, ROW, -95], [-176.11, ROW, -94]),
   // And the second row where it narrows between two houses.
   ...[-174.68, -174.86].flatMap((x) => laneAt(x, -114, -111, floorOf(1), floorOf(1))),
+  // On the third row the bale ends at x −175.08 and the rail begins at −174.25.
+  // Both half-metre lines clip the sides. Follow the daylight between them.
+  ...laneAt(-174.67, -123, -119.5, floorOf(2), floorOf(2)),
   ...STAIR.flights.flatMap(({ x, y }) => laneAt(x, STAIR.turns.north, STAIR.turns.south, y, y + STAIR.turns.rise)),
   ...ROWS.flatMap((x, i) => laneAt(x, -129.3, -124.45, LANDINGS[0]!.y - RISE + i * RISE, LANDINGS[0]!.y + i * RISE)),
 ];
