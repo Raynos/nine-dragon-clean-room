@@ -7,8 +7,10 @@ import type { EaseId } from '../../src/combat/ease';
 import { easePage, NAMES } from '../../src/menu/pages/ease';
 import { settingsPage } from '../../src/menu/pages/settings';
 import { PARTS } from '../../src/zone/all-parts';
-import { CityFile, HeroFile, type Shelf } from '../../src/zone/saves';
-import { SEEN } from './missions';
+import { CARDS } from '../../src/zone/city/district';
+import spotPart from '../../src/zone/parts/spot';
+import { bag, CityFile, HeroFile, strings, type Kept, type Shelf } from '../../src/zone/saves';
+import { ARRIVES, SEEN } from './missions';
 
 const nth = (id: string): number => Number(id.slice(1));
 /** he is in it now: from here on he may choose it */
@@ -16,7 +18,7 @@ export function arrived(shelf: Shelf | null, id: string): void { if (!SEEN.inclu
 /** everything the missions keep: his hero, his city, what he heard and was shown, how far he came. The settings stay */
 /** the mission in whose middle he is. Its first picture is of its beginning, and would show him a room he has long left (index.html, title.ts) */
 export const AMID = 'amid', /** the place of the city he was in last, and where he stood in it */ STOOD = 'stood';
-export function wipe(shelf: Shelf | null): void { new HeroFile(shelf, '1', PARTS).forget(); for (const k of [new CityFile(shelf, '1', []).key, 'mission', 'far', WORLD, AMID, STOOD, 'stay', 'from', 'spot', 'heard', 'shown']) shelf?.removeItem(k); }
+export function wipe(shelf: Shelf | null): void { new HeroFile(shelf, '1', PARTS).forget(); for (const k of [...WORLD_KEYS, BEFORE_WORLD]) shelf?.removeItem(k); }
 /** what the menu has asked for is done when the page opens again: the page that goes away writes its save once more */
 export const ANEW = 'anew';
 /** the place of the city he is in; nothing: he is in a mission */
@@ -24,12 +26,115 @@ export const STAY = 'stay';
 /** the mission he came into the city from: he stands at its door */
 export const FROM = 'from';
 
-/** which world his save is of. An older one, or none: it is wiped once (page.ts) */
+/** Which world this save is of. Older rooms now have named exits in the city. */
 export const WORLD = 'world', NOW = '2';
 /** whether his save is from before there was one city (23 December 2026, 10:55 in New York). Whoever came by an address with something behind it saw no title, and his save got no `world`: at his second visit,
  *  by the plain address, everything he had was wiped. So the save's own time counts, and not whether the word stands there */
 export const older = (shelf: Shelf): boolean => { if (shelf.getItem(WORLD) === NOW) return false; try { return !((JSON.parse(shelf.getItem('both-hands.hero.1') ?? '{}') as { at?: number }).at! >= ONE_CITY); } catch { return true; } };
 const ONE_CITY = Date.UTC(2026, 11, 23, 15, 55);
+
+/** One pre-city archive. Only an explicit new game discards it. */
+export const BEFORE_WORLD = 'before-city';
+const HERO = 'both-hands.hero.1', MINE = 'both-hands.mine.1', CITY = 'both-hands.city.1';
+const WORLD_KEYS = [HERO, MINE, HERO + '.was', MINE + '.was', CITY, 'mission', 'far', AMID, STOOD, STAY, FROM, 'spot', 'heard', 'shown', WORLD];
+type Archive = Record<string, string>;
+type WorldState = Kept | 'damaged';
+const parsed = (value?: string | null) => { try { return bag(JSON.parse(value ?? '{}')); } catch { return {}; } };
+const snapshot = (shelf: Shelf): Archive => {
+  const out: Archive = {};
+  for (const key of WORLD_KEYS) {
+    const value = shelf.getItem(key);
+    if (value !== null) out[key] = value;
+  }
+  return out;
+};
+const view = (raw: Archive): Shelf => ({ getItem: key => raw[key] ?? null, setItem() {}, removeItem() {} });
+const inspect = (raw: Archive) => {
+  // Inspect without setting aside any data before the archive has been verified.
+  const old = view(raw), file = new HeroFile(old, '1', [spotPart]);
+  const future = Number(raw[WORLD]) > Number(NOW) || file.shut || new CityFile(old, '1', []).shut;
+  return { file, future };
+};
+function original(value: string): Archive | null {
+  const raw = parsed(value);
+  if (!Object.entries(raw).every(([k, v]) => WORLD_KEYS.includes(k) && typeof v === 'string')) return null;
+  const saved = raw as Archive, { file, future } = inspect(saved);
+  return future || file.isNew ? null : saved;
+}
+
+/** The old room's coordinates are local. A named mark is resolved against the hero's actual version of the street. */
+const oldRooms = import.meta.glob<readonly string[]>('../../src/districts/*/chart.json', { eager: true, import: 'places' });
+function exitFrom(room: string): string {
+  if (room === 'stair-street') return 'red-door/stair';
+  const district = Object.entries(oldRooms).find(([, places]) => places?.includes(room))?.[0].split('/').at(-2) ?? room;
+  const card = CARDS.find(c => c.id === district);
+  const mark = ['rise', 'start', 'stop'].find(name => card?.spots[name]);
+  return mark ? district + '/' + mark : 'dragon-gate/first';
+}
+
+/** On plain and shared links alike, protect the pair before touching any location metadata. The world marker is always last. */
+export function prepareWorld(shelf: Shelf | null): WorldState {
+  if (!shelf) return 'kept';
+  try {
+    const current = snapshot(shelf), { file, future } = inspect(current);
+    if (future) return 'newer';
+    const backup = shelf.getItem(BEFORE_WORLD);
+    if (file.isNew && (backup !== null || current[HERO] || current[HERO + '.was'])) return 'damaged';
+    if (current[WORLD] === NOW) return 'kept';
+    if (!file.isNew && older(shelf)) {
+      if (backup === null) {
+        const copy = JSON.stringify(current);
+        shelf.setItem(BEFORE_WORLD, copy);
+        if (shelf.getItem(BEFORE_WORLD) !== copy) return 'full';
+      }
+      const source = backup === null ? current : original(backup);
+      if (!source) return 'damaged';
+      const spot = file.hero.get(spotPart);
+      if (spot.on === ARRIVES && spot.shape) {
+        shelf.setItem(STOOD, JSON.stringify({ place: ARRIVES, at: spot.at, facing: spot.facing ?? 0 }));
+        shelf.removeItem('spot');
+      } else {
+        const room = readStood(view(source))?.place ?? source[STAY] ?? '';
+        shelf.setItem('spot', exitFrom(room)); shelf.removeItem(STOOD);
+      }
+      shelf.setItem(STAY, ARRIVES);
+    }
+    shelf.setItem(WORLD, NOW);
+    return 'kept';
+  } catch { return 'full'; }
+}
+
+/** Offered explicitly on a damaged save. Never restore over a playable or newer pair. */
+export function canRestore(shelf: Shelf | null): boolean {
+  if (!shelf) return false;
+  try {
+    const { file, future } = inspect(snapshot(shelf));
+    return !future && file.isNew && !!original(shelf.getItem(BEFORE_WORLD) ?? '');
+  } catch { return false; }
+}
+export function restoreWorld(shelf: Shelf | null): boolean {
+  if (!shelf || !canRestore(shelf)) return false;
+  try {
+    const copy = original(shelf.getItem(BEFORE_WORLD) ?? '');
+    if (!copy) return false;
+    // Write the hero last. If interrupted earlier the original still exists and this can be retried.
+    for (const key of [...WORLD_KEYS.filter(k => k !== HERO), HERO]) {
+      if (copy[key] === undefined) shelf.removeItem(key); else shelf.setItem(key, copy[key]);
+    }
+    return true;
+  } catch { return false; }
+}
+
+/** The title and opening frame both read this. Never ask for a floor under malformed coordinates. */
+export function readStood(shelf: Shelf | null) {
+  const saved = parsed(shelf?.getItem(STOOD)), p = bag(saved.at);
+  const coord = (n: unknown): n is number => typeof n === 'number' && Math.abs(n) < 1e5;
+  if (typeof saved.place !== 'string' || !coord(p.x) || !coord(p.y) || !coord(p.z)) return null;
+  return { place: saved.place, at: { x: p.x, y: p.y, z: p.z }, facing: coord(saved.facing) ? saved.facing : 0, name: typeof saved.name === 'string' ? saved.name : undefined };
+}
+export function readHeard(shelf: Shelf | null): Record<string, string[]> {
+  return Object.fromEntries(Object.entries(parsed(shelf?.getItem('heard'))).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, strings(v)]));
+}
 
 export interface Does { shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** out of the mission he is in, back to where he stood in the city */ leaves?: () => void; /** he can't get on where he is: on his feet at the nearest safe place. Only in the city */ unstuck?: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void }
 /** No list of missions or places, and no new game: it is one world. He travels by its map, and takes a mission up where its mark stands */

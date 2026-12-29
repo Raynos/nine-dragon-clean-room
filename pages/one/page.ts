@@ -62,7 +62,7 @@ import { stained } from '../../src/kit/bled';
 import { beforeLens, fadeBodies } from '../../src/town/clearing';
 import { More } from './more';
 import { newerHere } from './newer';
-import { AMID, ANEW, arrived, FROM, NOW, older, Pause, paused, wipe, STAY, STOOD, WORLD } from './pause';
+import { AMID, ANEW, arrived, canRestore, FROM, Pause, paused, prepareWorld, readHeard, readStood, restoreWorld, wipe, STAY, STOOD } from './pause';
 import { Quiet } from './quiet';
 import { verdict } from './rules';
 import { Spent } from './spent';
@@ -95,12 +95,12 @@ const why = (e: unknown): string => (e instanceof Event ? `This file did not com
 const openAgain = (e: unknown): boolean => !!(window as { openAgain?: (why: string) => boolean }).openAgain?.(why(e));
 const anew = (e: unknown): boolean => (/dynamically imported|importing a module|failed to fetch|load failed|network|cannot be decoded|did not come/i.test(why(e)) || !navigator.onLine || !!(window as { fileGone?: string }).fileGone) && openAgain(e);
 /** Give a stale or missing file one automatic retry. Keep diagnostics in the console. */
-function retry(e: unknown, mission?: string): void {
-  if (anew(e)) return;
+function retry(e: unknown, mission?: string, storage?: string): void {
+  if (!storage && anew(e)) return;
   console.error(mission ?? 'Opening Nine Dragon City', e);
   step('waits');
   document.getElementById('first')?.remove();
-  wait.textContent = mission ? 'This part of the mission could not load.' : 'The game could not start.';
+  wait.textContent = storage ?? (mission ? 'This part of the mission could not load.' : 'The game could not start.');
   wait.append(Object.assign(document.createElement('button'), { type: 'button', textContent: 'Retry from last save', onclick: () => location.reload() }));
 }
 /** where he stood in the city when the page was closed */
@@ -123,8 +123,20 @@ async function boot(): Promise<void> {
   step('begins');
   document.body.classList.add('loading');
   const shelf = await apart('one'), ask = shelf?.getItem(ANEW); if (ask) { shelf!.removeItem(ANEW); if (ask === 'all') wipe(shelf); }
-  // (once, 23 December 2026: every save from before there was one city goes, for they led into levels that are no part of it. All begin on the square)
-  if (shelf && shelf.getItem(WORLD) !== NOW) { const old = older(shelf); if (old && titled()) wipe(shelf); if (!old || titled()) shelf.setItem(WORLD, NOW); }
+  const world = prepareWorld(shelf);
+  if (world !== 'kept') {
+    document.body.classList.remove('titled');
+    retry(world, undefined, {
+      full: 'Free some device storage and try again. Your old save is still here.',
+      newer: 'Open the latest version to continue this save.',
+      damaged: 'The saved hero and city could not be read together.',
+    }[world]);
+    if (canRestore(shelf)) wait.append(Object.assign(document.createElement('button'), {
+      type: 'button', textContent: 'Restore the original pre-city save',
+      onclick: () => { if (restoreWorld(shelf)) location.reload(); else wait.prepend('The backup could not be restored. '); },
+    }));
+    return;
+  }
   // (the title stands over the first picture while the place of the city he was in last loads behind it: Play sets him down there, whatever mission he was in)
   const city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), done = (id: string): boolean => visit.quests.done(id);
   // (a side story waits for no mission that isn't played in the city yet: it opens at that mission's level)
@@ -132,7 +144,7 @@ async function boot(): Promise<void> {
   // (any beat from a save of its own, for whoever builds it: src/zone/stories/from.ts. It is written down and goes out of the address: opened again, the page goes on as a player's does)
   if (from) { sets(visit, from); if (from.at) shelf?.setItem(STOOD, JSON.stringify({ place: ARRIVES, at: from.at, facing: 0 } satisfies Stood)); keeper.now(); const to = new URL(location.href); for (const k of ['from', 'stand']) to.searchParams.delete(k); history.replaceState(history.state, '', to); }
   // (what is done is not opened again behind the title: he stands in the city, where that mission left him)
-  settle(done); let stood = ((): Stood | null => { try { return JSON.parse(shelf?.getItem(STOOD) ?? 'null') as Stood | null; } catch { return null; } })(); /* (by the place itself: between two districts his save says no name) */ const by = stood?.place === ARRIVES ? nearest(stood.at) : null, home = by && (by.partOf ?? by.id); const was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: home ? placeName(home) : stood?.name }); let moves: ((to: Goes) => boolean) | null = null;
+  settle(done); let stood = readStood(shelf); /* (by the place itself: between two districts his save says no name) */ const by = stood?.place === ARRIVES ? nearest(stood.at) : null, home = by && (by.partOf ?? by.id); const was = wasAt({ mission: shelf?.getItem('mission') ?? null, stay: shelf?.getItem(STAY) ?? null, stood: stood?.place ?? null, called: home ? placeName(home) : stood?.name }); let moves: ((to: Goes) => boolean) | null = null;
   let heardAt: ((what: 'move' | 'pick' | 'back') => void) | null = null; const chosen = titled() ? choose({ ...was, level: visit.earner.person.level, far: coarse ? undefined : farNow, tell: (what) => { heardAt?.(what); } }) : null;
   // (the city: `?city`, or he was in it last. Its place comes with the mission that is played there: missions.ts, PLACES)
   const bare = !ask && !q.has('at') && !q.has('new') && !q.has('m'), asked = q.has('city') ? q.get('city') || (shelf?.getItem(STAY) ?? ARRIVES) : bare ? (titled() ? was.place : shelf?.getItem(STAY) ?? null) : null;
@@ -186,7 +198,7 @@ async function boot(): Promise<void> {
   const comesIn = async (goes: Goes, chosen: Promise<unknown> | null): Promise<void> => {
   const where = goes.place !== undefined ? PLACES[goes.place] : null, mission = await missionAt(goes); one.near(mission.id); let gone = false;
   if (where) shelf?.setItem(STAY, goes.place!); else { shelf?.removeItem(STAY); arrived(shelf, mission.id); }
-  const heard: Record<string, string[]> = JSON.parse(shelf?.getItem('heard') ?? '{}'), goal = new GoalLine({ says: () => (free ? { standing: [], now: null } : run.goals) }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
+  const heard = readHeard(shelf), goal = new GoalLine({ says: () => (free ? { standing: [], now: null } : run.goals) }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
   /** its place when all is over: no beat is played then, and the street is his (src/zone/grounds.ts) */
   const free = where ? (await where.get()).free : null;
   /** he was here a moment ago, and it still stands (kept.ts) */ const stay = free && `${goes.place}/${free.place}`, had = stay ? kept.takes(stay) : null, drift: Drift = had?.drift ?? { gone: 0, speed: 2.5, to: 2.5 };
@@ -349,7 +361,7 @@ async function boot(): Promise<void> {
   // (a film that is no scene of the player's, as the first one: the same button and the same hold, and no thumb controls over it)
   let down = 0; const plain: Scenes = { ...NO_SCENES, main: {} as Scenes['main'], framed: true, skips: true, hold: (on, dt) => { down = on ? down + dt : 0; if (down < SKIP_HOLD) return down / SKIP_HOLD; down = 0; if (town) town.skip(); else run.skip(); return 0; } };
   const playingFilm = (): Scenes => { const p = live() ? playing as (Playing & { scenes?: Scenes; film?: boolean }) | null : null; return p?.scenes ?? (p?.film && p.skip && !p.black && !veiled ? plain : NO_SCENES); };
-  const keep = (): void => { shelf?.setItem('heard', JSON.stringify(words.heard)); }; visit.before.push(keep);
+  const keep = (): void => { try { shelf?.setItem('heard', JSON.stringify(words.heard)); } catch { /* still try the paired save */ } }; visit.before.push(keep);
   const clock = new TickClock(), spent = new Spent(input);
 
   const tick = (): void => {
@@ -394,7 +406,7 @@ async function boot(): Promise<void> {
   /** what he has, and in the city where he stands: the title brings him back there */
   /** where he stands in the city, for the next time. Also every few seconds while he plays: a page that falls over, or is killed, tells nobody that it goes */
   /** (closed in the middle of a jump: where he jumped off) */ const feet = { x: 0, y: 0, z: 0, facing: 0, on: false }, treads = (): void => { if (where && game && !game.hero.dead && game.hero.grounded) { const { pos: { x, y, z }, facing } = game.hero; feet.x = x; feet.y = y; feet.z = z; feet.facing = facing; feet.on = true; } };
-  const marksIt = (): void => { treads(); if (where && game && !game.hero.dead && feet.on) { const { x, y, z, facing } = feet, at = { x, y, z }; shelf?.setItem(STOOD, JSON.stringify({ place: goes.place!, at, facing, name: free?.where?.(at)?.name ?? free?.ground.name } satisfies Stood)); } };
+  const marksIt = (): void => { treads(); if (where && game && !game.hero.dead && feet.on) { const { x, y, z, facing } = feet, at = { x, y, z }; try { shelf?.setItem(STOOD, JSON.stringify({ place: goes.place!, at, facing, name: free?.where?.(at)?.name ?? free?.ground.name } satisfies Stood)); } catch { /* the hero file also keeps a safe spot */ } } };
   let wrote = 0; const saves = (): void => { haul.leaves(); keeper.now(); marksIt(); }, keeps = (): void => { keeper.now(); if (!veiled) marksIt(); };
   now = {
     get game() { return game; }, get talking() { return words.talking; }, get speaks() { return words.talking || !!words.saying || words.passing; }, get film() { return playingFilm(); }, get there() { return !veiled && !!game; }, frame, skip: () => (town ? town.skip() : run.skip()),
