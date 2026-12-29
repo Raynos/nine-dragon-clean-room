@@ -18,6 +18,17 @@ export const stove = (along: number, out: number): Vec => xyz(...at(STANDS[0], a
 export const crossing = { north:154, south:171, half:.92, slope:-.119 };
 export const middle = (z:number) => -220.15 + (z-162.8)*crossing.slope;
 export const tea = [153.5,159.6,164.8,171.4].map(z=>xyz(middle(z),250.15,z));
+export const instruments = {
+  beam:road(.24,-7.99,-.05),
+  bell:road(-6.89,2.71,-.05),
+  low:stair(-2.124,-1.12,232.45),
+};
+const face=(p:Vec,up:number)=>({...p,y:p.y+up});
+export const dials = {
+  beam:face(instruments.beam,1.34),
+  bell:face(instruments.bell,1.09),
+  low:face(instruments.low,.821),
+};
 
 /** The load turns in the depth of each landing before coming back on the other side. */
 export const turns = [

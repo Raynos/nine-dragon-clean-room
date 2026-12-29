@@ -6,7 +6,8 @@ import { BRASS, WOOD, can, plain, turned } from '../../../look/things/make';
 import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
 import { basket, blue, coal, dark, ink, lead, pale, red, rice, table } from './reed';
-import { stair, stove } from './stops';
+import { pull } from './pull';
+import { instruments, stove } from './stops';
 
 const rope = 'rope-street', kitchen = 'kitchen-line';
 const hot = plain([1.451,.35,.065], {wet:.42});
@@ -14,7 +15,7 @@ export function porch(street: Scenery): void {
   const read = () => street.life.read(BASKET);
   const privatePan = () => read()?.choice === 'low';
   const weighing = () => privatePan() || ['quiet','match'].includes(read()?.step ?? '');
-  const face = TO.east, foot = stair(-2.124,-1.12,232.45);
+  const face = TO.east, foot = instruments.low;
   street.add(rope, foot, s => {
     // A dark strip under the awning, the ash pan, and the roots where the
     // light of the cooker catches eight courses of the wall behind it.
@@ -65,7 +66,7 @@ export function porch(street: Scenery): void {
     s.box([-.343,.327,.192],[.34,.517,.224],blue);
     for(const x of [-.16,.16]) s.box([x-.047,.35,.221],[x+.047,.511,.236],rice);
   }, {face, change: weighing}).name='market/second-weighing';
-  street.add(rope, foot, s => {
+  const pin=street.add(rope, foot, s => {
     s.box([-.044,.771,.185],[.044,.864,.257],lead,{bevel:.008});
     s.box([-.007,.769,.253],[.007,.884,.267],rice);
   }, {face, change(g) {
@@ -74,7 +75,9 @@ export function porch(street: Scenery): void {
     const offset = .6*(f-.5), a=face*Math.PI/180;
     g.position.x=foot.x+Math.cos(a)*offset;
     g.position.z=foot.z-Math.sin(a)*offset;
-  }}).name='market/second-pin';
+  }});
+  pin.name='market/second-pin';
+  pull(street,'low',pin);
 
   const shelf = stove(1.83,.35), turn = STANDS[0].turn;
   for (const low of [true,false]) street.add(kitchen,shelf,s=>{

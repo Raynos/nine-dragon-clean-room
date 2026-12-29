@@ -1,4 +1,5 @@
 import type { Work } from '../work';
+import { dials } from './stops';
 
 export const BASKET = 'tale/west-market/basket';
 
@@ -18,14 +19,14 @@ export const basket: Work = {
       acts: [{ label: 'Lift', next: 'short', load: 'pale', reply: 'The needle drifts left. Slide the brass weight to the short zero.' }] },
     short: { at: 'beam', word: 'Slide the brass weight', direct: true,
       hint: 'Slide the weight left to the short zero. Let go and use the scale again.',
-      tool: { kind: 'dial', stops: marks, start: 4, aim: 2, do: 'Read the mark' },
+      tool: { kind: 'dial', stops: marks, start: 4, aim: 2, do: 'Read the mark', face:dials.beam },
       acts: [{ label: 'Read', next: 'right', reply: 'Two cuts. Chai holds the stone still. “Now the dark handle.”' }] },
     right: { at: 'beam', word: 'Turn the basket round', direct: true, hold: .63,
       hint: 'Turn the same basket round. Hang it by the handle bound in dark reed.',
       acts: [{ label: 'Change hands', next: 'long', load: 'dark', reply: 'It pulls hard the other way. Find the second zero with the same weight.' }] },
     long: { at: 'beam', word: 'Balance the dark handle', direct: true,
       hint: 'The dark handle pulls right. Slide the weight to the long zero, then read it.',
-      tool: { kind: 'dial', stops: marks, start: 2, aim: 5, do: 'Read the mark' },
+      tool: { kind: 'dial', stops: marks, start: 2, aim: 5, do: 'Read the mark', face:dials.beam },
       acts: [{ label: 'Read', next: 'wrap', reply: 'Five cuts. A grey shaving shines in the dark binding. Take it to Pak’s steaming bench just past the hoist.' }] },
     wrap: { at: 'bench', word: 'Steam the binding open', direct: true, hold: .93,
       hint: 'Work the dark binding loose in the steam on Pak’s bench beside the bamboo tower.',
@@ -57,7 +58,7 @@ export const basket: Work = {
       ] },
     bell: { at: 'gong', direct: true, word: 'Swing the witness bell',
       hint: 'Hold the bell rope at the bridge crates until the clapper reaches the lip.',
-      tool: { kind: 'bell', stops: ['slack', 'taut', 'swing', 'rim'], aim: 3, pace: .42, do: 'Ring' },
+      tool: { kind: 'bell', stops: ['slack', 'taut', 'swing', 'rim'], aim: 3, pace: .42, do: 'Ring', face:dials.bell },
       acts: [{ label: 'Ring', choice: 'public', reply: 'Heads at every window. The hook falls empty. “Ten bowls sold. Ten paid.” Chai runs a finger over his new brass figures.' }] },
     gate: { at: 'gate', direct: true, hold: .53, word: 'Show the two handles',
       hint: 'South by the tea stalls. Walk between the reed lines with both handles. No fighting. Turn left at the freight hall to the wide stair gate.',
@@ -65,7 +66,7 @@ export const basket: Work = {
         reply: '“Down six short flights. Come out by the kettle. The low house is on the left, opposite the gorge.”' }] },
     quiet: { at: 'porch', word: 'Weigh at the low house', direct: true,
       hint: 'Six flights below the road. At the counter outside Uncle Fook’s, centre the needle with the lead removed.',
-      tool: { kind: 'dial', stops: marks, start: 5, aim: 3, do: 'Test both handles' },
+      tool: { kind: 'dial', stops: marks, start: 5, aim: 3, do: 'Test both handles', face:dials.low },
       acts: [{ label: 'Weigh', next: 'match', reply: 'Both stop on the centre cut. Fook slips a test token under each handle. “Let anybody try it.”' }] },
     match: { at: 'porch', word: 'Set out the second scale', direct: true, hold: .86,
       hint: 'Unfold the second counter on the landing outside Fook’s noodle house.',

@@ -5,7 +5,8 @@ import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
 import { weighing } from './grips';
 import { basket, blue, dark, ink, lead, pale, red, rice, table } from './reed';
-import { road } from './stops';
+import { pull } from './pull';
+import { instruments } from './stops';
 
 const market = 'west-market';
 const iron = plain([.038,.029,.034], { wet: .76 });
@@ -26,7 +27,7 @@ export function balance(step: string | undefined, now: number, fraction?: number
 }
 
 export function scale(street: Scenery): void {
-  const at = road(.24,-7.99,-.05), face = east(.24), yaw = face * Math.PI / 180;
+  const at = instruments.beam, face = east(.24), yaw = face * Math.PI / 180;
   const pivot = { ...at, y: at.y + 1.34 };
   const read = () => street.life.read(BASKET);
   const posted = () => {
@@ -85,10 +86,12 @@ export function scale(street: Scenery): void {
     const turn = r?.step === 'long' ? Math.min(1, (time-r.updated)/.46) : 1;
     g.rotation.y = yaw + (state.right ? Math.PI*turn : 0);
   } }).name = 'market/two-handles';
-  street.add(market,pivot,s => {
+  const runner=street.add(market,pivot,s => {
     s.box([-.046,-.063,0],[.046,.064,.09],lead, { bevel:.011 });
     s.box([-.012,-.089,.087],[.012,.091,.102],rice);
-  }, { face, change(g) { hang(g,state.x,0,.028); g.rotation.z=state.tilt; } }).name = 'market/brass-runner';
+  }, { face, change(g) { hang(g,state.x,0,.028); g.rotation.z=state.tilt; } });
+  runner.name='market/brass-runner';
+  pull(street,'beam',runner);
   street.add(market,pivot,s => can(s,[0,0,0],.072,.081,lead,6), { face, change(g) {
     if (!state.stone) return false;
     hang(g,.49,-.417+Math.max(0,1-(phase-3.1)*8)*.018,.062);
@@ -113,21 +116,23 @@ export function scale(street: Scenery): void {
     }
   }, {face,change:posted}).name = 'market/tare';
 
-  const bell = road(-6.89,2.71,-.05), turn = east(-6.89)+180;
+  const bell = instruments.bell, turn = east(-6.89)+180;
   street.add(market,bell,s => {
     for(const x of [-.39,.39]) s.box([x-.035,0,-.043],[x+.035,1.887,.044],WOOD);
     s.box([-.486,1.78,-.088],[.486,1.895,.073],red);
     turned(s,[0,1.295,0],[[.209,0],[.201,.069],[.154,.112],[.113,.39],[0,.482]],BRASS,12);
     s.tube([[.36,1.75,0],[.361,1.64,.02],[.36,1.59,.01]],.034,pale,5);
   }, {face:turn}).name='market/witness';
-  street.add(market,{...bell,y:bell.y+1.557},s=>{
+  const clapper=street.add(market,{...bell,y:bell.y+1.557},s=>{
     s.tube([[0,0,0],[0,-.347,.011],[0,-.81,.018]],.021,dark,6);
     can(s,[0,-.374,.011],.07,.127,ink,7);
     s.box([-.048,-.851,-.034],[.048,-.566,.059],red,{bevel:.014});
   }, {face:turn,change(g){
     const hand=read()?.step==='bell'?street.hand(BASKET):null;
     g.rotation.z=.57*(hand?.fraction??0);
-  }}).name='market/rope';
+  }});
+  clapper.name='market/rope';
+  pull(street,'bell',clapper);
   street.add(market,bell,s=>{
     basket(s,[0,.02,.12],'rice');
     s.tube([[.753,.459,.603],[.396,.414,.29],[.264,.301,.144],[.104,.208,.192],[.109,.291,.192]],.034,iron,7);
