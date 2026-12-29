@@ -60,12 +60,14 @@ export function lamp(s:Shape) {
   for (const x of [.346,.477])s.tube([[x,.536,.153],[x,.73,.153]],.007,old,5);
 }
 export function bench(street:Scenery) {
-  const read=()=>street.life.read(FIT);
-  const role=()=>{
-    const record=read();
-    return cast((record?.occurrence??1)+(record?.result?1:0));
+  // Once a mask moves onto the drying string the next blank and its
+  // source of light should agree, even before someone accepts the job.
+  const rehearsal=()=>{
+    const record=street.life.read(FIT);
+    return (record?.occurrence??1)+(record?.result?1:0);
   };
-  const cut=()=>handLamp(read()?.occurrence??1,publicStreet.event==='power'||unlit(street.o.visit,yard.id));
+  const role=()=>cast(rehearsal());
+  const cut=()=>handLamp(rehearsal(),publicStreet.event==='power'||unlit(street.o.visit,yard.id));
   const add=(draw:(s:Shape)=>void,tag:string,when:()=>boolean=()=>true)=>{
     street.add(yard.id,easel,draw,{face:facing,range:20,change:when}).name='Audience / '+tag;
   };
@@ -97,7 +99,7 @@ export function bench(street:Scenery) {
     s.box([-.19,.032,.039],[.193,.041,.044],braid);
   },{face:facing,range:15,change(g,time) {
     const hand=street.hand(FIT);
-    if(!hand||read()?.step!=='fit')return false;
+    if(!hand||street.life.read(FIT)?.step!=='fit')return false;
     g.position.z=axis.z+fan(time);
     g.position.y=axis.y+(hand.tick-hand.tool.aim)*.041;
   }}).name='Audience / eye band';

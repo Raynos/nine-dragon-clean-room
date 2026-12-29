@@ -193,6 +193,10 @@ test('the cut swaps lamps, the brush follows both eyes, the same mask dries belo
   a.life.start(FIT,{step:'dry',occurrence:1});
   a.life.finish(FIT,1,{result:'won',choice:'boat',pending:'job'});
   a.tick();
+  expect(a.prop('fitting 1').visible).toBe(true);
+  expect(a.prop('shadow 1').visible).toBe(true);
+  expect(a.prop('hand lamp').visible).toBe(true);
+  expect(a.prop('wall lamp').visible).toBe(false);
   expect(a.prop('dry boat high').visible).toBe(true);
   expect(a.prop('dry boat low').visible).toBe(false);
   settle(id=>id===hours.rent||id===hours.stair);
