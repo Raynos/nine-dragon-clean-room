@@ -17,7 +17,7 @@ import { hash2 } from '../../core/rng';
 import type { Live } from '../../crowd/view';
 import { plain } from '../../look/things/make';
 import type { Shape } from '../../look/parts/shape';
-import { away, CARDS, NEAR } from '../city/district';
+import { away, CARDS, FAR, NEAR } from '../city/district';
 import { indoors, lends, stands } from '../city/now';
 import { comes as again } from '../comes';
 import type { Offer, Part, Running, Zone } from '../open';
@@ -50,7 +50,7 @@ function sign(s: Shape): void {
   s.box([-0.17, 0, 0], [0.17, 0.44, 0.03], BRASS, { bevel: 0.008, skip: 'z' }); s.quad([-0.09, 0.06, 0.032], [0.09, 0.06, 0.032], [0.09, 0.37, 0.032], [-0.09, 0.37, 0.032], LIT);
   s.box([-0.12, 0.06, 0.03], [-0.09, 0.4, 0.06], BRASS); s.box([0.09, 0.06, 0.03], [0.12, 0.4, 0.06], BRASS); s.box([-0.12, 0.37, 0.03], [0.12, 0.4, 0.06], BRASS); s.at([-0.09, 0.06, 0.035], -58, () => { s.box([0, 0, 0], [0.12, 0.31, 0.008], BRASS); });
 }
-interface Door { of: string; card: RoomCard; sign: THREE.Object3D; /** its open door, if it has one (rooms/front.ts) */ front: THREE.Object3D | null }
+interface Door { of: string; card: RoomCard; at: Vec; sign: THREE.Object3D; /** its open door, if it has one (rooms/front.ts) */ front: THREE.Object3D | null }
 /** m from a door at which its room is made, unseen, so that nobody waits at it; and at which it is let go again. m from which its lamp burns */
 const COMES = 9, GOES = 16, BURNS = 30;
 
@@ -123,20 +123,56 @@ const seen = (g: THREE.Group): THREE.Group => { g.visible = true; g.traverse((x)
 export default {
   id: 'rooms', places: ['city'],
   begin(o) {
-    if (o.inside) return; const { game, fight, mmo, visit } = o, { hero, cam } = game, took = visit.file.hero.get(roomsPart), doors: Door[] = [], signs = new Props(game), /* (for walks: where the doors are) */ _ = (signs.group.name = 'doors of rooms', signs.group.userData.doors = doors), lens = new RoomLens(cam), coming = CARDS.filter((c) => files[`../../districts/${c.id}/indoors.ts`]), said = new Map<string, number>(); let room: Within | null = null, ahead: { d: Door; made: Made; ready: Promise<void> } | null = null, lit = false, busy = false, over = false, wait = 0, rest = 0;
-    const under = (work: () => Promise<void> | void): void => { if (busy) return; busy = true; void (o.covered?.(work) ?? Promise.resolve(work())).catch((e: unknown) => { console.warn('the door of a room:', e); }).finally(() => { busy = false; o.input.consume('interact', 9); rest = REST; o.offers([]); }); };
+    if (o.inside) return;
+    const { game, fight, mmo, visit } = o, { hero, cam } = game, took = visit.file.hero.get(roomsPart);
+    const doors: Door[] = [], signs = new THREE.Group(), lens = new RoomLens(cam), said = new Map<string, number>();
+    signs.name = 'doors of rooms';
+    signs.userData.doors = doors;
+    game.scene.add(signs);
+    const coming = CARDS.filter(c => files[`../../districts/${c.id}/indoors.ts`]);
+    // Keep a token while an import or an atlas is in flight. A second
+    // approach is a new visit, even when the module promise is shared.
+    const blocks = new Map<string, { props?: Props }>();
+    let room: Within | null = null, ahead: { d: Door; made: Made; ready: Promise<void> } | null = null, lit = false, busy = false, over = false, wait = 0, rest = 0;
+    const under = (work: () => Promise<void> | void): void => {
+      if (over || busy) return;
+      busy = true;
+      const todo = async () => { if (!over) await work(); };
+      void (o.covered?.(todo) ?? todo()).catch((e: unknown) => {
+        if (!over) console.warn('the door of a room:', e);
+      }).finally(() => {
+        busy = false;
+        if (over) return;
+        o.input.consume('interact', 9); rest = REST; o.offers([]);
+      });
+    };
     const leaves = (): void => { room?.end(); room = null; lens.update(0, null); if (typeof document !== 'undefined') document.body.classList.remove('in-room'); };
     /** a room is made while he walks up to its door, and let go when he walks on */
     const makes = (): void => {
       const far = (d: Door): number => { const [x, y, z] = d.card.door.at; return Math.hypot(hero.pos.x - x, (hero.pos.y - y) * 2, hero.pos.z - z); };
       if (ahead && far(ahead.d) > GOES) { ahead.made.props.stop(); ahead = null; } const d = doors.reduce<Door | null>((a, b) => (!a || far(b) < far(a) ? b : a), null); if (!d || room || busy || far(d) > COMES || ahead?.d === d || !stands(d.of)) return;
-      ahead?.made.props.stop(); ahead = null; const props = new Props(game); try { const made = new Made(o, d.card, props); ahead = { d, made, ready: props.readies().then(() => { if (ahead?.made === made) props.group.visible = false; }) }; } catch (e) { props.stop(); console.warn(`the room ${d.of}/${d.card.id}:`, e); }
+      ahead?.made.props.stop(); ahead = null;
+      const props = new Props(game);
+      try {
+        const made = new Made(o, d.card, props);
+        const ready = props.readies().then(() => { if (ahead?.made === made) props.group.visible = false; })
+          .catch((error: unknown) => {
+            // A journey may have already released this room while its
+            // shaders were warming. Do not revive it or lose the next one.
+            if (over || ahead?.made !== made) return;
+            ahead = null;
+            props.stop();
+            console.warn(`the room ${d.of}/${d.card.id}:`, error);
+          });
+        ahead = { d, made, ready };
+      } catch (e) { props.stop(); console.warn(`the room ${d.of}/${d.card.id}:`, e); }
     };
     /** the lamps before the open doors: the four of the rooms, which nobody needs outside */
     const burns = (): void => { const near = room ? [] : doors.filter((d) => d.front && Math.hypot(hero.pos.x - d.front.position.x, hero.pos.y - d.front.position.y, hero.pos.z - d.front.position.z) < BURNS); if (!near.length && !lit) return; if (!room) lends(near.length ? near.map(({ card: { door: { at: [x, y, z], out: a }, front: f } }) => ({ at: [x + Math.sin(a) * LAMP[2], y + LAMP[1], z + Math.cos(a) * LAMP[2]] as const, colour: f!.lamp, power: f!.hidden ? POWER * 0.3 : POWER })) : null); lit = near.length > 0; };
     const goes = (d: Door): void => { under(async () => {
+      if (!doors.includes(d)) return;
       const was = ahead?.d === d ? ahead : null; if (!was) ahead?.made.props.stop(); ahead = null; const props = was?.made.props ?? new Props(game); game.sound('door', { x: d.card.door.at[0], y: d.card.door.at[1] + 1, z: d.card.door.at[2] }); try { room = new Within(o, d.of, d.card, props, was?.made); } catch (e) { props.stop(); throw e; }
-      game.put(comesIn(d.card)); visit.goesIn(goesOut(d.card)); /* (a graphics card that hangs keeps him in the dark no longer than this: what isn't ready then comes when it is) */ document.body.classList.add('in-room'); await Promise.race([was?.ready ?? props.readies(), new Promise((r) => { setTimeout(r, LATEST); })]); mmo.note({ type: 'zone', name: d.card.name });
+      game.put(comesIn(d.card)); visit.goesIn(goesOut(d.card)); /* (a graphics card that hangs keeps him in the dark no longer than this: what isn't ready then comes when it is) */ document.body.classList.add('in-room'); await Promise.race([was?.ready ?? props.readies(), new Promise((r) => { setTimeout(r, LATEST); })]); if (!over && room?.card === d.card) mmo.note({ type: 'zone', name: d.card.name });
     }); };
     const out = (c: RoomCard, to = goesOut(c)): void => { under(() => { leaves(); game.put(to); game.sound('door', to.at); }); };
     const sits = (c: RoomCard, d: Does): void => {
@@ -163,15 +199,74 @@ export default {
       o.offers([{ id: 'out of the room', at: placeIn(c, 0, c.size[1] / 2 - 0.3), reach: 1.2, word: 'Go out', always: true, press: () => { out(c); } }, /* (whoever stands at the door wants out: the scales beside it took his E) */ ...left.map((d): Offer => ({ id: `room ${d.id}`, at: placeIn(c, ...d.at), reach: Math.max(0.6, Math.min(1.2, Math.hypot(d.at[0], c.size[1] / 2 - 0.3 - d.at[1]) - 0.75)), word: d.word, press: () => { does(w, d); } }))]);
     };
     /** the rooms of a district he comes near to */
-    const comes = (): void => { for (let i = coming.length - 1; i >= 0; i--) { const c = coming[i]!; if (away(hero.pos, c.box) > NEAR) continue; coming.splice(i, 1); void again(files[`../../districts/${c.id}/indoors.ts`]!).then((all) => { if (over) return; for (const card of all) { if (card.street || (card.shut && !BUILDERS)) continue; const { at: [x, y, z], out: turn } = card.door; doors.push({ of: c.id, card, sign: signs.add(sign, { x: x + Math.sin(turn) * 0.05 + Math.cos(turn) * BESIDE, y: y + 1.35, z: z + Math.cos(turn) * 0.05 - Math.sin(turn) * BESIDE }, turn), front: card.front ? signs.add((s) => { front(s, card.front!); }, { x, y, z }, turn) : null }); } if (!room) offers(); }).catch((e: unknown) => { console.warn(`no rooms in ${c.id}:`, e); }); } };
+    const release = (id: string): void => {
+      const block = blocks.get(id);
+      if (!block) return;
+      blocks.delete(id);
+      block.props?.stop();
+      if (ahead?.d.of === id) { ahead.made.props.stop(); ahead = null; }
+      for (let i = doors.length - 1; i >= 0; i--) if (doors[i]!.of === id) doors.splice(i, 1);
+      if (open.some(d => d.of === id)) { open = open.filter(d => d.of !== id); offers(); }
+    };
+    const comes = (): void => {
+      for (const c of coming) {
+        const far = away(hero.pos, c.box);
+        if (blocks.has(c.id)) {
+          if (!busy && room?.of !== c.id && far > FAR) release(c.id);
+          continue;
+        }
+        if (far > NEAR) continue;
+        const block: { props?: Props } = {};
+        blocks.set(c.id, block);
+        void again(files[`../../districts/${c.id}/indoors.ts`]!).then(all => {
+          if (over || blocks.get(c.id) !== block) return;
+          for (const card of all) {
+            if (card.street || (card.shut && !BUILDERS)) continue;
+            if (!block.props) {
+              block.props = new Props(game);
+              signs.add(block.props.group);
+            }
+            const { at: [x, y, z], out: turn } = card.door;
+            const at = { x: x + Math.sin(turn) * .05 + Math.cos(turn) * BESIDE,
+              y: y + 1.35, z: z + Math.cos(turn) * .05 - Math.sin(turn) * BESIDE };
+            // The open front carries its own hanging lamp. Previously a
+            // second, invisible brass sign lived beside it for the whole run.
+            const face = card.front ? block.props.add(s => front(s, card.front!), { x, y, z }, turn) : null;
+            doors.push({ of: c.id, card, at, sign: face ?? block.props.add(sign, at, turn), front: face });
+          }
+          if (!room) offers();
+        }).catch((e: unknown) => {
+          if (over || blocks.get(c.id) !== block) return;
+          release(c.id);
+          // comes() already retried the import. A fresh attempt is due
+          // when this district leaves and returns, never twice a second.
+          blocks.set(c.id, {});
+          console.warn(`no rooms in ${c.id}:`, e);
+        });
+      }
+    };
     const run: Running = {
       tick(dt) {
         /* (he fell, stood up elsewhere, or a journey has taken him) */ if (room && !busy && !holds(room.card, hero.pos, 0.6)) { leaves(); offers(); }
         if (!room && !busy) { const now = doors.filter((d) => faces(d.card.door, hero.pos)); if (now.length !== open.length || now.some((d, i) => d !== open[i])) { open = now; offers(); } }
-        if (rest > 0 && !busy && (rest -= dt) <= 0) offers(); room?.tick(dt); lens.update(dt, room && holds(room.card, hero.pos, 0.6) ? { card: room.card, him: hero.pos } : null); if ((wait -= dt) > 0) return; wait = 0.5; comes(); makes(); burns(); for (const d of doors) { const { x, y, z } = d.sign.position; d.sign.visible = !room && stands(d.of) && Math.hypot(hero.pos.x - x, hero.pos.y - y, hero.pos.z - z) < SEEN && !d.front; if (d.front) d.front.visible = !room && stands(d.of) && Math.hypot(hero.pos.x - x, hero.pos.y - y, hero.pos.z - z) < SEEN; }
+        if (rest > 0 && !busy && (rest -= dt) <= 0) offers();
+        room?.tick(dt);
+        lens.update(dt, room && holds(room.card, hero.pos, .6) ? { card: room.card, him: hero.pos } : null);
+        if ((wait -= dt) > 0) return;
+        wait = .5;
+        comes(); makes(); burns();
+        for (const d of doors) {
+          const { x, y, z } = d.at;
+          d.sign.visible = !room && stands(d.of) && Math.hypot(hero.pos.x - x, hero.pos.y - y, hero.pos.z - z) < SEEN;
+        }
       },
       draw(dt) { room?.draw(dt); }, get shot() { return room ? lens.shot(game.camera.aspect) : undefined; },
-      end() { over = true; leaves(); ahead?.made.props.stop(); if (lit) lends(null); signs.stop(); },
+      end() {
+        over = true; leaves();
+        for (const id of blocks.keys()) release(id);
+        if (lit) lends(null);
+        signs.removeFromParent();
+      },
     };
     return run;
   },
