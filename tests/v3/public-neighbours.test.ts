@@ -7,11 +7,12 @@ import { Clock } from '../../src/zone/clock';
 import { EVERY } from '../../src/zone/city/district';
 import news, { type Deed } from '../../src/zone/parts/news';
 import { mendedReport, report } from '../../src/zone/public/away';
-import { localAnswer } from '../../src/zone/public/neighbours';
+import { localReply } from '../../src/zone/public/neighbours';
 import { causes, freightReport, incidents, type PublicCause } from '../../src/zone/public/sites';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
 
+const localAnswer = (place: string, report: Deed) => localReply(place,report)?.text;
 function deed(id: PublicCause, what: string): Deed {
   return { id:'street-'+id, from:incidents[id].district, what, at:0 };
 }
@@ -78,7 +79,7 @@ function stair() {
   words.tell('street-on-the-cart',room,incidents['on-the-cart'].result.won);
   history.said['street-on-the-cart.0']=0;
   const blocked = new Set([hidden]);
-  const talk = new StreetTalk(words,s=>heard.push(s),p=>!blocked.has(p),localAnswer);
+  const talk = new StreetTalk(words,s=>heard.push(s),p=>!blocked.has(p),localReply);
   talk.tick(N.every/3+.1,hero,room,list);
   expect(heard).toHaveLength(1); expect(heard[0]?.who).toBe(main);
   return {room,main,above,mate,list,history,talk,heard,blocked};
@@ -91,16 +92,60 @@ test('a visible person up the same sloping flight replies to the speaker in view
   expect(a.heard[1]!.text).toContain('shoulder');
   a.talk.tick(.2,hero,a.room,a.list,false);
   expect(a.history.said['street-on-the-cart.1']).toBe(0);
+  expect(a.history.said['witness/west-market/won']).toBe(0);
+  const reloaded = new News(news.read(a.history),{},{now:1});
+  const visitor = new StreetTalk(reloaded,()=>{},undefined,localReply);
+  visitor.tick(9,hero,a.room,[a.main]);
+  expect(visitor.now).toBeNull();
 });
-for (const change of ['moved','departed','wall','first left','redirection','fighter']) test('silence when the reply no longer fits after '+change, () => {
+
+test('news outlives its two common lines and each destination speaks only for its own load', () => {
+  const time = {now:0}, next = {'west-market':['kitchen-line','rope-street']};
+  let history = news.fresh();
+  const words = new News(history,next,time), id = 'street-on-the-cart', home = 'west-market';
+  words.tell(id,home,incidents['on-the-cart'].result.won);
+  expect(words.pick(home)?.key).toBeTruthy();
+  expect(words.pick(home)?.key).toBeTruthy();
+  const stop = (district: string, person = resident('cook',1)) => {
+    history = news.read(history);
+    const talk = new StreetTalk(new News(history,next,time),()=>{},undefined,localReply);
+    talk.tick(9,hero,district,[person]);
+    return talk.now?.text;
+  };
+  time.now = N.next-1;
+  expect(stop('kitchen-line')).toBeUndefined();
+  time.now++;
+  const visitor = Object.assign(resident('guest',1),{greets:true,holds:['bowl'],pose:'wait'});
+  const pose = JSON.stringify(visitor);
+  expect(stop('kitchen-line',visitor)).toBeUndefined();
+  expect(JSON.stringify(visitor)).toBe(pose);
+  expect(stop('kitchen-line',resident('upstairs',.3,2.1))).toBeUndefined();
+  expect(stop('kitchen-line',resident('past seven metres',6.93,2.1))).toBeUndefined();
+  const cook = Object.assign(resident('cook',1),{holds:['bowl','sticks'],job:'serve'});
+  const before = JSON.stringify(cook);
+  expect(stop('kitchen-line',cook)).toContain('two bowls');
+  expect(JSON.stringify(cook)).toBe(before);
+  expect(stop('rope-street')).toContain('second turn');
+  expect(stop('kitchen-line')).toBeUndefined();
+  expect(stop('rope-street')).toBeUndefined();
+  expect(history.said[id+'.1']).toBe(0);
+  const more = new News(history,next,time);
+  time.now += N.again-1;
+  expect(more.answer('witness/rope-street/won')).toBe(false);
+  time.now++;
+  expect(more.answer('witness/rope-street/won')).toBe(true);
+});
+for (const change of ['moved','departed','wall','first left','redirection','fighter','greeting']) test('silence when the reply no longer fits after '+change, () => {
   const a = stair();
   if (change==='moved') a.mate.pos.x = 9;
   if (change==='departed') a.list.pop();
   if (change==='wall') a.blocked.add(a.mate);
   if (change==='first left') a.list.shift();
   if (change==='fighter') Object.assign(a.mate,{act:{}});
+  if (change==='greeting') Object.assign(a.mate,{greets:true});
   a.talk.tick(14,hero,change==='redirection'?'kitchen-line':a.room,a.list);
   expect(a.heard).toHaveLength(1);
   expect(a.talk.now).toBeNull();
   expect(a.history.said['street-on-the-cart.1']).toBe(0);
+  expect(a.history.said['witness/west-market/won']).toBeUndefined();
 });

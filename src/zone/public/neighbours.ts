@@ -150,16 +150,20 @@ const rows: Readonly<Record<string, Answer>> = {
     'I kept the end of the coil for a smaller repair.'],
 };
 
-export function localAnswer(place: string, report: Readonly<Deed>): string | undefined {
+type Reply = {key:string;text:string};
+export function localReply(place: string, report: Readonly<Deed>): Reply | undefined {
   if (!report.what || !report.id.startsWith('street-')) return;
-  const area = rows[place] ?? rows[EVERY.find(c => c.id===place)?.partOf ?? ''];
+  const district = rows[place] ? place : EVERY.find(c => c.id===place)?.partOf;
+  if (!district) return;
+  const area = rows[district];
   if (!area || report.id !== 'street-'+area[0]) return;
   const [id,helped,failed,passed,repaired] = area;
   const source = incidents[id], freight = id==='blackout' && report.from==='porters-row';
   if (!freight && report.from !== source.district) return;
   const result = freight ? freightReport : source.result;
-  if (report.what===result.won) return helped;
-  if (report.what===result.lost) return failed;
-  if (report.what===result.left) return passed;
-  if (report.what===mendedReport(result.lost) || report.what===mendedReport(result.left)) return repaired;
+  const answer = (variant:string,text:string): Reply => ({key:'witness/'+district+'/'+variant,text});
+  if (report.what===result.won) return answer('won',helped);
+  if (report.what===result.lost) return answer('lost',failed);
+  if (report.what===result.left) return answer('left',passed);
+  if (report.what===mendedReport(result.lost) || report.what===mendedReport(result.left)) return answer('mended',repaired);
 }

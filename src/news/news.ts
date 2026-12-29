@@ -70,9 +70,18 @@ export class News {
     const last = Math.max(0, ...all.map((h) => h.fact.mission ?? 0)), seen = new Set<string>();
     return all.filter((h) => { if (seen.has(h.fact.id) || (h.fact.mission && h.fact.mission <= last - N.passes)) return false; seen.add(h.fact.id); return true; });
   }
+  private due(key: string): boolean {
+    const said = this.save.said[key], now = this.clock.now;
+    return said === undefined || now - said >= N.again || said > now;
+  }
   private free(h: Heard, t: Talk, place: string): boolean {
-    const said = this.save.said[t.key], now = this.clock.now;
-    return (said === undefined || now - said >= N.again || said > now) && (!t.here || h.deed.from === place) && (!!h.deed.what || !t.lines.some((l) => l.text.includes('{what}'))) && (!t.if || this.holds(t.if));
+    return this.due(t.key) && (!t.here || h.deed.from === place) && (!!h.deed.what || !t.lines.some((l) => l.text.includes('{what}'))) && (!t.if || this.holds(t.if));
+  }
+  /** A local answer has its own hour, starting when the neighbour actually speaks. */
+  answer(key: string): boolean {
+    if (!this.due(key)) return false;
+    this.save.said[key] = this.clock.now;
+    return true;
   }
   /** it was broken off: somebody may begin it again */
   unsaid(key: string): void { delete this.save.said[key]; }
