@@ -1,17 +1,14 @@
-# The public pages in Firefox and in WebKit, the engine of Safari, on a Mac of GitHub's: tools/engines.mjs.
-# Started by hand, because it takes a while and holds nothing back:
-#   gh workflow run engines.yml -f pages="climb yard foes race walk drains"
-#   gh workflow run engines.yml -f pages="home" -f engines='["webkit","chromium"]'     Chrome beside it, on the same kind of Mac
-#   gh workflow run engines.yml -f pages=none                                           no pages, only whether a script that failed comes again (tools/again.mjs)
-# Its last step fails when a page is not good. The pictures lie with the run for a week.
+# Check the single published game. Choose none to run only the local retry checks.
 name: Other browsers
 
 on:
   workflow_dispatch:
     inputs:
       pages:
-        description: Pages under next/, with a space between them
-        default: climb yard foes race walk drains
+        description: Check the public game as well as script retries
+        type: choice
+        options: [game, none]
+        default: game
       engines:
         description: Which engines, as a list in JSON
         default: '["webkit","firefox"]'
@@ -58,9 +55,8 @@ jobs:
       - run: |
           npm install --silent --prefix "$RUNNER_TEMP/pw" playwright-core@1.66.1
           node "$RUNNER_TEMP/pw/node_modules/playwright-core/cli.js" install ${{ matrix.engine }}
-      - run: node tools/engines.mjs --only ${{ matrix.engine }} --out pictures $PAGES
+      - run: node tools/engines.mjs --only ${{ matrix.engine }} --out pictures
         env:
-          PAGES: ${{ inputs.pages }}
           PLAYWRIGHT_PATH: ${{ runner.temp }}/pw/node_modules/playwright-core
           PATIENCE: 120000
       - uses: actions/upload-artifact@v4

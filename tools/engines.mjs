@@ -1,12 +1,10 @@
-// Open pages in Firefox and in WebKit, the engine of Safari, and say what a player would see there (row B0b).
+// Check the public game in Firefox and WebKit, the engine of Safari.
 //
-//   node tools/engines.mjs climb yard foes race walk drains      pages online, in both
-//   node tools/engines.mjs --only firefox climb
-//   node tools/engines.mjs --only chromium home                  the same measure in Chrome, to hold the other two against
-//   node tools/engines.mjs --at http://127.0.0.1:47329/ climb    pages of a server here
-//   node tools/engines.mjs --only firefox --bare climb           as on a machine that cannot draw at all: is he told so?
-//                                                                (Firefox only: WebKit has no such switch)
-//   ... --out <folder>                                           keeps a picture of each, before and after he walks
+//   node tools/engines.mjs
+//   node tools/engines.mjs --only chromium
+//   node tools/engines.mjs --at http://127.0.0.1:47329/
+//   node tools/engines.mjs --only firefox --bare
+//   ... --out <folder>    saves a picture before and after walking
 //
 // A page is good when it draws within a minute, says no error, and the picture changes while W is held. (A page where
 // nobody walks is then named for that alone: look at its picture.) Browsers that a
@@ -24,11 +22,11 @@ import { homedir, tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const words = process.argv.slice(2), take = (name, or) => { const at = words.indexOf(name); return at < 0 ? or : words.splice(at, 2)[1]; };
-const base = take('--at', 'https://raynos.github.io/nine-dragon-clean-room/next/').replace(/\/?$/, '/'), out = take('--out', ''), only = take('--only', ''), at = words.indexOf('--bare'), bare = at >= 0 && Boolean(words.splice(at, 1));
+const base = take('--at', 'https://raynos.github.io/nine-dragon-clean-room/').replace(/\/?$/, '/'), out = take('--out', ''), only = take('--only', ''), at = words.indexOf('--bare'), bare = at >= 0 && Boolean(words.splice(at, 1));
 const PATIENCE = Number(process.env.PATIENCE ?? 60_000);
 const rest = (ms) => new Promise((done) => setTimeout(done, ms));
 const home = [process.env.PLAYWRIGHT_PATH, join(homedir(), '.cache/nine-dragon-tools/browsers/npm/node_modules/playwright-core')].find((path) => path && existsSync(path));
-if (!home || !words.length) { console.error(home ? 'usage: node tools/engines.mjs [--only firefox|webkit|chromium] [--at address] [--out folder] <page ...>' : 'No playwright-core here. Say where it is with PLAYWRIGHT_PATH=...'); process.exit(2); }
+if (!home || words.length > 1 || (words.length === 1 && words[0] !== '.')) { console.error(home ? 'usage: node tools/engines.mjs [--only firefox|webkit|chromium] [--at address] [--out folder]' : 'No playwright-core here. Say where it is with PLAYWRIGHT_PATH=...'); process.exit(2); }
 const kinds = createRequire(import.meta.url)(resolve(home));
 if (out) mkdirSync(out, { recursive: true });
 
@@ -55,7 +53,7 @@ async function told(browser, name, page) {
   for (const [screen, width, height] of [['desktop', 1280, 720], ['phone', 390, 844]]) {
     const context = await browser.newContext({ viewport: { width, height } }), tab = await context.newPage(); let wrong = '', words = '';
     try {
-      await tab.goto(base + page + (page.includes('?') || page.endsWith('/') ? '' : '/'), { waitUntil: 'load', timeout: PATIENCE });
+      await tab.goto(base, { waitUntil: 'load', timeout: PATIENCE });
       await tab.waitForSelector('#cannot-draw', { timeout: PATIENCE }); await rest(3000);
       const seen = await tab.evaluate(() => {
         const over = document.getElementById('cannot-draw'), p = over.querySelector('p'), at = p.getBoundingClientRect(), top = document.elementFromPoint(at.x + at.width / 2, at.y + at.height / 2);
@@ -82,7 +80,7 @@ async function look(browser, name, page) {
   const shoot = async (when) => { const png = await tab.screenshot({ timeout: PATIENCE }); if (out) writeFileSync(join(out, `${name}-${page.replaceAll('/', '-')}-${when}.png`), png); return png.toString('base64'); };
   let first = { colours: 0, other: 0 }, drawn = 0, came = '', walked = 1, scene = true, has = '', text = '';
   try {
-    await tab.goto(base + page + (page.includes('?') || page.endsWith('/') ? '' : '/'), { waitUntil: 'load', timeout: PATIENCE });
+    await tab.goto(base, { waitUntil: 'load', timeout: PATIENCE });
     has = await tab.evaluate(async () => `${navigator.gpu && await navigator.gpu.requestAdapter().catch(() => null) ? 'WebGPU' : 'no WebGPU'}, ${document.createElement('canvas').getContext('webgl2') ? 'WebGL2' : 'no WebGL2'}`);
     let before = '';
     while (Date.now() - started < PATIENCE) {
@@ -126,7 +124,7 @@ for (const name of ['firefox', 'webkit', 'chromium']) {
   // (sound off for whoever sleeps beside it, should a page not know that it is driven)
   try { browser = await kinds[name].launch({ timeout: 60_000, ...(name === 'firefox' ? { env: { ...process.env, HOME: own, CFFIXED_USER_HOME: own }, firefoxUserPrefs: { 'media.volume_scale': '0.0', ...(bare ? { 'webgl.disabled': true } : {}) } } : name === 'chromium' ? { channel: 'chromium', args: ['--mute-audio', '--use-angle=metal', '--ignore-gpu-blocklist'] } : {}) }); } catch (error) { bad++; console.log(`${name} does not start: ${String(error.message).slice(0, 600)}`); continue; }
   console.log(`${name} ${browser.version()}`);
-  for (const page of words) if (await (bare ? told : look)(browser, name, page)) bad++;
+  if (await (bare ? told : look)(browser, name, 'game')) bad++;
   await browser.close();
 }
 process.exitCode = bad ? 1 : 0;

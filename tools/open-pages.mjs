@@ -1,11 +1,9 @@
 // Open every built page in a real browser. The publish job runs this last, on the very folder that is
 // uploaded, so a page that throws, misses a file or stays blank is never published.
 //
-//   node tools/open-pages.mjs dist-site/next              every page in the folder
-//   node tools/open-pages.mjs dist-next walk climb        only these
-//   node tools/open-pages.mjs dist-site . 'next/*'        the front page of the whole site, which is the game, and every page below next/
-//   node tools/open-pages.mjs https://raynos.github.io/nine-dragon-clean-room/next/ . looks zone    pages online
-//   node tools/open-pages.mjs dist-site/next --unless-online https://raynos.github.io/nine-dragon-clean-room/next/
+//   node tools/open-pages.mjs dist-site .
+//   node tools/open-pages.mjs https://raynos.github.io/nine-dragon-clean-room/ .
+//   node tools/open-pages.mjs dist-site . --unless-online https://raynos.github.io/nine-dragon-clean-room/
 //                          skips a page that is online already, byte for byte. Its html names its scripts
 //                          and pictures by what is in them, so the same html is the same page
 //   ... --fingers          opens each as a phone, on its side and upright, and asks of every button whether a

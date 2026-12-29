@@ -1,6 +1,6 @@
 // A browser that can draw neither with WebGPU nor with WebGL2 gets one plain sentence instead of a black page or code. It is
 // put into every page that draws when the pages are built (vite.pages.config.ts), so no page has to know of it.
-//   node tools/engines.mjs --only firefox --bare climb    opens a page in such a browser and looks for the sentence
+//   node tools/engines.mjs --only firefox --bare    opens a page in such a browser and looks for the sentence
 
 export const SENTENCE = "This browser can't draw 3D here. Try another browser, or switch on graphics acceleration in its settings.";
 
