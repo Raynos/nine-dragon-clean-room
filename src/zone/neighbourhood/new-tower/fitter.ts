@@ -66,3 +66,7 @@ export function opening(now: number, wet: boolean): number {
   const t = now % 9.6;
   return smooth((t - .72) / .94) * smooth(((wet ? 6.65 : 5.45) - t) / 1.1);
 }
+/** Just before nine the lifted hems pass the top of the rubbing plate. */
+export const gathered = (hour: number) => closed(hour) ? 1 : smooth((hour - 20.6) / .4);
+export const canRub = (now: number, hour: number, wet: boolean) => !closed(hour) &&
+  (opening(now, wet) >= .74 || gathered(hour) > .55);

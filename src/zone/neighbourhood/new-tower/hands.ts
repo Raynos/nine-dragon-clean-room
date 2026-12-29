@@ -3,7 +3,7 @@ import type { Offer } from '../../open';
 import type { Scenery } from '../scenery';
 import { settle, take, turn, type Ticket, type Work } from '../work';
 import { counter } from './counter';
-import { closed, HINGE, linesUp, MAP, opened, opening, pinFits, taken } from './fitter';
+import { canRub, closed, HINGE, linesUp, MAP, opened, pinFits, taken } from './fitter';
 import { addresses, district, stops, type Site } from './stops';
 import { door, letter, parcel, rubbing, work } from './workshop';
 
@@ -21,7 +21,7 @@ export function hands(street: Scenery) {
   let live = true, due = 0, key = '';
   const clear = () => live && counter(visit) === o && o.calm && !taken(visit.quests);
   const here = (site: Site) => game.hero.grounded && Math.abs(game.hero.pos.y - stops[site].y) < .35
-    && o.near(stops[site], reach(site)) && stands(district(site));
+    && o.near(stops[site], reach(site)) && stands(district(site)) && (site !== 'wash' || stands(district('chute')));
   const now = () => visit.city.clock.now;
   const working = () => clear() && !closed(visit.hour);
 
@@ -34,7 +34,7 @@ export function hands(street: Scenery) {
     }
     if (w === letter && t.step === 'slide' && !linesUp(age, 0, rain()))
       return 'The button caught on one side. Let the tongue swing to the middle.';
-    if (w === rubbing && t.step === 'wash' && opening(now(), rain()) < .74)
+    if (w === rubbing && t.step === 'wash' && !canRub(now(), visit.hour, rain()))
       return 'A wet corner. Try again as the sheets part.';
   }
 
