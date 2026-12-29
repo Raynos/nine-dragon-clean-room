@@ -152,7 +152,9 @@ export class Over {
     }
     for (const n of [...this.numbers]) {
       if ((n.t += dt) >= FLIES || !at(n.at.x, n.at.y, n.at.z)) { if (n.t >= FLIES) { this.gone(n); this.numbers.splice(this.numbers.indexOf(n), 1); } else n.el.style.opacity = '0'; continue; }
-      const k = n.t / FLIES, out = 1 - (1 - k) ** 3, pop = k < 0.12 ? 0.6 + 5 * k : Math.max(1, 1.2 - (k - 0.12) * 1.4); n.el.style.opacity = String(k < 0.6 ? 1 : (1 - k) / 0.4); n.el.style.transform = `translate(-50%, -50%) translate(${(v.x + n.dx * out).toFixed(1)}px, ${(v.y - n.up * out).toFixed(1)}px) scale(${pop.toFixed(2)})`;
+      const k = n.t / FLIES, out = 1 - (1 - k) ** 3, pop = k < 0.12 ? 0.6 + 5 * k : Math.max(1, 1.2 - (k - 0.12) * 1.4);
+      const x = v.x + n.dx * out, y = underSaid(x, v.y - n.up * out, this.said);
+      n.el.style.opacity = String(k < 0.6 ? 1 : (1 - k) / 0.4); n.el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${pop.toFixed(2)})`;
     }
   }
 }
