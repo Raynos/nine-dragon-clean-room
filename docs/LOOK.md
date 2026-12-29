@@ -41,6 +41,7 @@ Keep the crooked silhouette, violet light in the shafts, the dry edges under cov
 | §8.1 | Street gaze and guest gestures | Look towards a nearby volunteer at a handoff, release as the actor walks on. Let a reserved story keep the foreground. |
 | §8.2 | Legal feet and distance-based walking phases | Start with workers at about 1.2 m/s on the district floor. Probe the actual strip and handle pauses and reversals. Avoid cutting corners through stairs, teleporting or leaving a hand braced after dismissal. |
 | §10.14 | Physical notices and the existing menu for the optional written panel | Quiet by default, a single chosen next turn, one immediate truthful reply per question, no idle overlay. Use the current touch and keyboard menu, 44 px hit targets, protect text entry, keys and story silence. |
+| §10.14 | M1 Zhen, the moving pair, SHEET, contact word and hint | Four resting elements on phones, five on desktop, keep x30–70% and y22–75% clear. Fold a second consecutive denial by one guard into the existing cue lane. Respect story priority and cooldown, keep the old threshold of three elsewhere. At 390 × 844 check both blades, a tell and the authored lock after 122 blocked cuts used to show no warning. |
 
 These are starting values. Verify with the live candidate and independent eyes before signing any view. The V3 build uses Codex 6.3 teammates at the owner's request, one shared browser slot and one shared build and test slot. Keep the reviewer independent of the builder.
 
