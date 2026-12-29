@@ -30,11 +30,21 @@ export function doors(cards: readonly Card[], done: (mission: string) => boolean
 }
 
 /** each gate is looked at once: more than all of them; and more than any road goes through */ const TURNS = 20_000, DOORS = 1000;
+/** Walking metres saved before changing a pointed gate, about the effect of one tread on two climb estimates. */
+const TURN_MARGIN = 2.5;
 /** The gates from `a` to `b`, in order; none if both are in one district. Null: no way on foot, or one of the two is nowhere */
-export function road(a: Vec, b: Vec, cards: readonly Card[], gates: ReadonlyMap<string, readonly Door[]>, /** he is in that one already, though `a` still lies in the one before it */ into?: string): readonly Door[] | null {
+export function road(a: Vec, b: Vec, cards: readonly Card[], gates: ReadonlyMap<string, readonly Door[]>, /** he is in that one already, though `a` still lies in the one before it */ into?: string, /** The tracker just pointed at this gate on the same approach */ via?: Door): readonly Door[] | null {
   const from = into === undefined ? whose(a, null, cards) : cards.find((c) => c.id === into), to = whose(b, null, cards); if (!from?.open || !to?.open) return null; if (from === to) return [];
   interface Step { door: Door; long: number; last: Step | null; done?: true }
-  const best = new Map<Door, Step>(), leaves = (id: string, at: Vec, long: number, last: Step | null): void => { for (const door of gates.get(id) ?? []) { const l = long + leg(at, last?.door ?? null, door.at, door), was = best.get(door); if (!was || l < was.long) best.set(door, { door, long: l, last }); } };
+  const best = new Map<Door, Step>();
+  const leaves = (id: string, at: Vec, long: number, last: Step | null): void => {
+    for (const door of gates.get(id) ?? []) {
+      // Only a tie at the first turn. Crossings, barred gates and reported distances stay exact.
+      const extra = !last && via && door !== via ? TURN_MARGIN : 0;
+      const l = long + leg(at, last?.door ?? null, door.at, door) + extra, was = best.get(door);
+      if (!was || l < was.long) best.set(door, { door, long: l, last });
+    }
+  };
   leaves(from.id, a, 0, null); let end: Step | null = null, least = Infinity, turns = 0;
   for (;;) {
     if (++turns > TURNS) { endless('the road through the districts', TURNS); return null; }
