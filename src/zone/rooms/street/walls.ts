@@ -14,6 +14,7 @@ export interface Skin {
   rear: Paint;
   roof: Paint;
   lamp: readonly [number, number, number];
+  lampSide?: -1 | 1;
 }
 
 export function clad(f: Frame, room: BuiltRoom, q: StreetSite, skin: Skin): void {
@@ -76,7 +77,7 @@ export function clad(f: Frame, room: BuiltRoom, q: StreetSite, skin: Skin): void
   }
 
   // Downward shade over the latch. One in three throws a pool on the walk.
-  const x = seed % 2 ? right - .29 : left + .29, a = high - .21;
+  const x = (skin.lampSide ?? (seed % 2 ? 1 : -1)) > 0 ? right - .29 : left + .29, a = high - .21;
   s.box([x - .12, a, .017], [x + .12, a + .155, .21], plain(skin.lamp, { glow: .54 }));
   s.box([x - .15, a + .155, 0], [x + .15, a + .236, .233], skin.trim);
   if (seed % 3 === 0)

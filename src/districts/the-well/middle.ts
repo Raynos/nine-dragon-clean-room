@@ -106,7 +106,10 @@ function trusses(s: Set4): void {
 }
 /** by the angles of the edge it hangs on, how far in it reaches, its height there and at its inner side. Below the street none hangs over the stairs (-36 to -77, 103 to 144) */
 const SAILS: readonly (readonly [from: number, to: number, r: number, inner: number, y: number, dy: number, tint: readonly [number, number, number]])[] = [
-  [-70, -100, 40, 25, 8.4, -1.6, [0.44, 0.17, 0.1]], [-7, -23, 37, 27, 11.6, -1.2, [0.4, 0.33, 0.2]], [24, 50, 36, 25, 12.4, -1.4, [0.12, 0.25, 0.26]], [100, 138, 33, 15, 9, -1.8, [0.42, 0.27, 0.09]], [-130, -166, 33, 14, 7.2, 1.6, [0.3, 0.28, 0.22]], [165, 194, 33, 13, 4.6, 0.8, [0.36, 0.12, 0.09]],
+  [-70, -100, 40, 25, 8.4, -1.6, [0.44, 0.17, 0.1]], [-7, -23, 37, 27, 11.6, -1.2, [0.4, 0.33, 0.2]], [24, 50, 36, 25, 12.4, -1.4, [0.12, 0.25, 0.26]],
+  // The ochre sheet is now tied above the high truss. Its old belly
+  // hung 57 cm through the roof of the school at the lip of the ring.
+  [100, 138, 33, 15, 15.64, .05, [0.42, 0.27, 0.09]], [-130, -166, 33, 14, 7.2, 1.6, [0.3, 0.28, 0.22]], [165, 194, 33, 13, 4.6, 0.8, [0.36, 0.12, 0.09]],
   [14, 38, 32, 15, -5.4, -1, [0.24, 0.26, 0.24]], [-120, -160, 32, 15, -4.2, -1.4, [0.33, 0.22, 0.12]], [58, 98, 32, 14, -6, 0.9, [0.14, 0.2, 0.24]], [148, 184, 32, 17, -9.5, 0.5, [0.36, 0.2, 0.1]],
 ];
 /** Each hangs on four ropes: its outer corners close to the wall, its inner ones up to the wall over it */
@@ -114,7 +117,7 @@ function sails(s: Set4): void {
   for (const [i, [from, to, r, inner, y, dy, tint]] of SAILS.entries()) {
     const mid = (from + to) / 2, wide = [mid + (from - mid) * 1.25, mid + (to - mid) * 1.25] as const, [a, b, c, d] = [pair(from, r, y), pair(to, r, y + 0.7), pair(wide[1], inner, y + dy), pair(wide[0], inner, y + dy - 0.5)], wall = y > 0 ? RING.front : RING.edge;
     canvas(s.sails, s.shape, [a, b, c, d], { seed: 40 + i, sag: 1.9, tint, fine: y > 0 ? 0.8 : 1.2 });
-    for (const [p, deg, up] of [[a, from, 0.8], [b, to, 0.8], [c, wide[1], 4.2], [d, wide[0], 4.2]] as const) guy(s.shape, p, pair(deg, wall, y > 0 ? p[1] + up : Math.min(-1.4, p[1] + up)));
+    for (const [p, deg, up] of [[a, from, 0.8], [b, to, 0.8], [c, wide[1], 4.2], [d, wide[0], 4.2]] as const) guy(s.shape, p, pair(deg, wall, y > 0 ? Math.min(16.86, p[1] + up) : Math.min(-1.4, p[1] + up)));
   }
 }
 /** the lift's four guides from top to bottom, and the head they hang in: two trusses side by side and the great sheaves */

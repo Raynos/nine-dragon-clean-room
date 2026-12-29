@@ -42,6 +42,45 @@ test('the phone retains the classrooms, both approaches and the full silhouette 
   expect(touch.solids).toEqual(desktop.solids);
   expect(touch.lamps).toEqual(desktop.lamps);
 });
+test('the moving canvas clears the upper windows, stair, roof and rail at full gust', () => {
+  // Use the animated triangles separately from the static hems and ropes.
+  // leaf-material.ts bounds motion by aWind.x times these two offsets.
+  // At any time storm.ts can supply at most a 1 + .35 + .2 gust.
+  const swing = 6 * 1.55 * (.6 + .28 + .35) * .045, lift = 4 * .004;
+  const c = Math.cos(plan.turn * Math.PI / 180), s = Math.sin(plan.turn * Math.PI / 180);
+  const limit = gallery(plan).limit;
+  for (const phone of [false, true]) {
+    const { at, look } = parent({ phone });
+    const mesh = look.sails!.build(), position = mesh.getAttribute('position'), wind = mesh.getAttribute('aWind');
+    const index = mesh.index!;
+    let checked = 0, moving = 0, room = Infinity, roof = Infinity;
+    for (let i = 0; i < index.count; i += 3) {
+      let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, bottom = Infinity, top = -Infinity, bend = 0;
+      for (let j = 0; j < 3; j++) {
+        const k = index.getX(i + j), x = at!.x + position.getX(k) - plan.at[0], y = at!.y + position.getY(k) - plan.at[1];
+        const z = at!.z + position.getZ(k) - plan.at[2], u = c * x - s * z, v = s * x + c * z;
+        bend = Math.max(bend, wind.getX(k));
+        x0 = Math.min(x0, u); x1 = Math.max(x1, u);
+        z0 = Math.min(z0, v); z1 = Math.max(z1, v);
+        bottom = Math.min(bottom, y); top = Math.max(top, y);
+      }
+      const meets = (l: number, r: number, a: number, b: number) =>
+        x0 - swing * bend < r && x1 + swing * bend > l && z0 - swing * bend < b && z1 + swing * bend > a;
+      if (top + lift * bend < -1.5) continue;
+      if (meets(-limit, limit, -plan.depth - plan.walk, plan.walk) || meets(-8.13, -4.8, 2.7, 9.92)) {
+        checked++;
+        if (bend > .06) moving++;
+        room = Math.min(room, bottom - lift * bend);
+      }
+      if (meets(-9.26, 9.26, -plan.depth - .22, .22)) roof = Math.min(roof, bottom - lift * bend);
+    }
+    mesh.dispose();
+    expect(checked).toBeGreaterThan(50);
+    expect(moving).toBeGreaterThan(10);
+    expect(room).toBeGreaterThan(STOREY + 2.4);
+    expect(roof).toBeGreaterThan(2 * STOREY + 2.3);
+  }
+});
 test.runIf(existsSync(film))('cross both ring rails, both school stairs, ten passages and reach the bell on foot both ways', async () => {
   const file = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
   const physics = await standing(file, columns([card.box])), place = new Place(physics);

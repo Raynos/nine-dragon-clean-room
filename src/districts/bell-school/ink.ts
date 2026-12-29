@@ -14,5 +14,5 @@ export const teak = p('wood-planks', [.99, .76, .51], { wet: .38, grime: .41 });
 export const metal = p('metal-sheet', [.39, .51, .515], { wet: .69, grime: .48 });
 export const ochre = p('plaster-teal', [1.08, .67, .29], { grime: .35 });
 export const style: Skin & Finishes = {
-  paving: teak, body: metal, rim: ink, trim: brass, rear: ochre, roof: ink, front: tile, lamp: [1, .69, .29],
+  paving: teak, body: metal, rim: ink, trim: brass, rear: ochre, roof: ink, front: tile, lamp: [1, .69, .29], lampSide: -1,
 };
