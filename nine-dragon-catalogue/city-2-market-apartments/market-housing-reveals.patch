@@ -1,0 +1,30 @@
+--- a/pages/city/look.ts
++++ b/pages/city/look.ts
+@@ -60,7 +60,26 @@
+     // the fronts of homes (storeys of 3 m, a window to every 2.9 m or so of wall, whose number along the wall comes with the corner) and of bare back walls (3.2 m): facade.ts
+     const up = p.y.div(3).sub(as.sub(64).div(12)) as unknown as F, tall = select(back, float(3.2), float(3)) as unknown as F, floors = select(back, p.y.div(3.2), up) as unknown as F, un = floor(t.z), across = fract(t.z) as unknown as F, own = floor(t.w.add(0.5)), side = (fwidth(t.z) as unknown as F).max(0.004), soft = max(fwidth(p.y), 0.02) as unknown as F, storey = floor(floors);
+     const inside0 = p.xz.sub(normalWorldGeometry.xz.mul(.7)).div(26) as unknown as THREE.Node<'vec2'>;
+-    const front0 = facade({ no: un, across, storey, high: fract(floors).mul(tall), tall, own, side, soft, base: paint, patch, stain, y: p.y, along, near: by, plot: inside0 }), /* (from afar the broad stains, 10 to 30 m each, are blots over a whole street of houses) */ wall = mix(worn(front0.colour as V), (front0.colour as V).mul(.84), (front0.far as F).mul(.75)) as unknown as V;
++    const front0 = facade({ no: un, across, storey, high: fract(floors).mul(tall), tall, own, side, soft, base: paint, patch, stain, y: p.y, along, near: by, plot: inside0 }), /* (from afar the broad stains, 10 to 30 m each, are blots over a whole street of houses) */ wall0 = mix(worn(front0.colour as V), (front0.colour as V).mul(.84), (front0.far as F).mul(.75)) as unknown as V;
++    let wall = wall0;
++    // Opt-in: the two stock visible faces of raised housing row 256499. No change to its near finish or window lights.
++    if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('marketHousing') === 'reveals') {
++      const east = normalWorldGeometry.x.greaterThan(.99).and(abs(p.x.add(152.2)).lessThan(.015)).and(abs(p.z.sub(10.6)).lessThan(6.315));
++      const south = normalWorldGeometry.z.greaterThan(.99).and(abs(p.z.sub(16.9)).lessThan(.015)).and(abs(p.x.add(162.6)).lessThan(10.415));
++      const face = east.or(south).and(as.equal(68)).and(floor(t.y.add(.5)).equal(224)).and(own.equal(82)).and(p.y.greaterThan(192.02)).and(p.y.lessThan(249.28));
++      const depth = p.sub(cameraPosition as unknown as V).length(), fade = smoothstep(135, 170, depth);
++      const x = select(east, p.z.sub(10.6), p.x.add(162.6)) as unknown as F;
++      const band = (delta: F, half: number, aa: F) => smoothstep(0, aa, float(half).sub(abs(delta))).mul(float(half).div(max(half, aa)));
++      const aaX = max(fwidth(along), .035) as unknown as F, aaY = max(fwidth(p.y), .035) as unknown as F;
++      const course = max(band(p.y.sub(232) as unknown as F, .55, aaY), band(p.y.sub(244) as unknown as F, .55, aaY));
++      const spring = select(east, abs(x), abs(abs(x).sub(4.15))) as unknown as F;
++      const reveal = band(spring, .575, aaX).mul(smoothstep(193, 196, p.y)).mul(smoothstep(246.6, 248.8, p.y).oneMinus());
++      const cap = band(p.y.sub(248.45) as unknown as F, .55, aaY);
++      const weight = select(face, fade, float(0));
++      // Work in value: broad shadow breaks and a pale parapet, not extra grids or window emitters.
++      const shaped = mix(wall0.mul(reveal.mul(.32).oneMinus()).mul(course.mul(.22).oneMinus()), mix(wall0, paint.mul(1.08), .58), cap.mul(.72));
++      wall = mix(wall0, shaped, weight) as unknown as V;
++    }
+     let q = select(is(0), concrete({ at: on, flat, own, base: paint, stain, patch, y: p.y, near: by, /* (`high` runs from 0 to 1 up a face; where nobody told its corners it stands still, and that is no step) */ tall: fwidth(p.y).div(max(fwidth(high), 1e-6)) }), paint) as unknown as V;
+     q = select(is(2).and(normalWorldGeometry.y.greaterThan(0.6)), streetSlabs({ set, base: paint, slow: mid.g.mul(0.6).add(grit.g.mul(0.4)), grit: grit.r, close }), q) as unknown as V;
+     q = select(is(3).or(is(22)), paint.mul(line((select(flat, p.x, along) as unknown as F).div(0.5) as unknown as F, 0.3).mul(0.2).oneMinus()), q) as unknown as V;
