@@ -18,7 +18,7 @@ export const near = (p: Vec): boolean => Math.abs(p.y - DOOR.at.y) < 3 && p.z > 
 
 export const floor: Beat = ({ game }) => {
   const { fight, hero } = game, men = MEN.map((at) => send(fight, 'torch', fight.fighter.level, { ...at }, { facing: Math.atan2(BEGINS.at.x - at.x, BEGINS.at.z - at.z), committed: true })), left = () => men.filter((f) => f.alive && !f.gone && !f.yielded); let done = false, on = true;
-  fight.on((e) => { if (!on || e.type !== 'parry') return; const { tell } = e as unknown as { tell: { attack: { heavy?: boolean } } }, { fighter } = fight; if (tell.attack.heavy) { fighter.hp = Math.max(1, fighter.hp - Math.ceil(fighter.maxHp * CRACKED)); game.sound('steel_snap', hero.pos); } });
+  const deaf = fight.on((e) => { if (!on || e.type !== 'parry') return; const { tell } = e as unknown as { tell: { attack: { heavy?: boolean } } }, { fighter } = fight; if (tell.attack.heavy) { fighter.hp = Math.max(1, fighter.hp - Math.ceil(fighter.maxHp * CRACKED)); game.sound('steel_snap', hero.pos); } });
   /* (over the river's bank he comes in by the hall's gate and never meets the one in the street: the door stayed shut, and nothing said why) */
   const at = { ...DOOR.at, y: DOOR.at.y + 1 }, next = nearestOf(left, () => hero.pos);
   return {
@@ -26,6 +26,6 @@ export const floor: Beat = ({ game }) => {
     // (they belong to no camp that would wake them: each of them sees him when he comes near)
     // (and whoever is left has heard the fight, and comes running)
     tick() { const all = left(); for (const f of all) if (f.open && !f.awake && (all.length < men.length || flat(f.pos, hero.pos) < 9)) f.wake(); if (fight.fighter.down || !fight.fighter.alive) return 'lost'; return done ? 'done' : 'on'; },
-    stop() { on = false; for (const f of men) if (!f.gone) fight.remove(f); },
+    stop() { on = false; deaf(); for (const f of men) if (!f.gone) fight.remove(f); },
   } as Waits;
 };

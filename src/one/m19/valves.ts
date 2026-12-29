@@ -77,6 +77,7 @@ export class Works {
   rises(to: number, speed: number): void { this.flood.rise('hall', this.door.at.y + to, speed); }
 }
 export class Valves {
+  private readonly deaf: () => void;
   state: 'on' | 'won' | 'lost' = 'on';
   /** how many wheels are open, from the first on */ open: number;
   /** what she has turned on just now: this pair's, and whatever he has left her of those before */ readonly tricks = new Set<Trick>();
@@ -89,7 +90,7 @@ export class Valves {
     this.open = o.open ?? PAIRS[o.pair].wheels[0]!; const works = (this.works = o.works ?? new Works()), door = (this.door = works.door);
     this.flood = works.flood; this.steam = works.steam; this.hazards = works.hazards; for (const p of this.steam) p.kill(); works.rises(o.pair > 0 && this.open < 4 ? VALVES.shin : 0, o.pair > 1 ? 9 : VALVES.rises);
     this.before = fight.moves; this.layer = new Pulls(this, fight.moves); fight.moves = this.layer;
-    fight.on((e) => { if (!this.gone && e.type === 'hurt') this.breaks(); });
+    this.deaf = fight.on((e) => { if (!this.gone && e.type === 'hurt') this.breaks(); });
     for (const at of HALL.comes) { const f = fight.spawn('cleaver_boy', o.level, door.to(at.x, at.y, at.z), { facing: Math.PI + door.out, committed: true, ...(o.nav ? { nav: o.nav } : {}), own: best(PAIRS[o.pair].kind) }); f.wake(); this.men.push(f); }
     for (const p of PAIRS.slice(0, o.pair)) if (this.open <= p.wheels.at(-1)!) this.tricks.add(p.trick); if (this.pair.trick !== 'dark') this.turns(this.pair, true);
   }
@@ -141,5 +142,5 @@ export class Valves {
     pos.x = Math.max(-end, Math.min(end, pos.x + this.fong.way * VALVES.strolls * (d < VALVES.apart ? 1.6 : 1) * DT));
   }
   /** nothing of it stays but the wheels that are open */
-  stop(): void { this.gone = true; if (this.fight.moves === this.layer) this.fight.moves = this.before; for (const f of this.men) if (!f.gone && f.alive) this.fight.remove(f); (this.fight.hero as { wade?: number }).wade = 1; }
+  stop(): void { this.gone = true; this.deaf(); if (this.fight.moves === this.layer) this.fight.moves = this.before; for (const f of this.men) if (!f.gone && f.alive) this.fight.remove(f); (this.fight.hero as { wade?: number }).wade = 1; }
 }

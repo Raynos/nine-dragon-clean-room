@@ -121,6 +121,7 @@ export class LinMind implements Mind {
 /** what the box at the bottom says after three such cuts in a row (src/play/weak-cuts.ts) */
 const SHUT = { word: 'Blocked', line: 'She guards herself between two breaths. Turn her cut aside, then strike while she stands open.' };
 export class LinFight {
+  private readonly deaf: () => void;
   state: 'on' | 'won' | 'lost' = 'on'; stage: 1 | 2 | 3 = 1; readonly foe: Foe; readonly less: Less; readonly breath: Sleeper; mind!: LinMind;
   /** cuts he has pulled; blows warded with the good side; blows that came in on the dead one */ pulls = 0; wards = 0; opens = 0;
   /** s that she lets him be */ rests = 0; /** he has caught it; he has let it drop */ caught = false; dropped = false;
@@ -137,7 +138,7 @@ export class LinFight {
       if (e.type === 'has') { this.rests = 0; this.tell({ type: 'has' }); }
     });
     // (the fight has no way to forget an ear: this one is deaf once it is over)
-    fight.on((e) => { if (this.on && e.type === 'swing' && this.state === 'on') this.swung(e.heavy); });
+    this.deaf = fight.on((e) => { if (this.on && e.type === 'swing' && this.state === 'on') this.swung(e.heavy); });
   }
   tell(e: LinEvent): void { this.o.on?.(e); }
   /** what she keeps of her health in this part, whatever is done to her */
@@ -173,5 +174,5 @@ export class LinFight {
   }
   private wins(): void { this.state = 'won'; this.foe.hp = Math.max(1, this.foe.hp); this.tell({ type: 'won' }); }
   /** nothing of hers stays; she herself does, if she `stays`. His arms are his own again: whatever goes on after the fight says so itself */
-  stop(stays = false): void { this.on = false; this.less.end(); if (!stays && !this.foe.gone) this.fight.remove(this.foe); }
+  stop(stays = false): void { this.on = false; this.deaf(); this.less.end(); if (!stays && !this.foe.gone) this.fight.remove(this.foe); }
 }

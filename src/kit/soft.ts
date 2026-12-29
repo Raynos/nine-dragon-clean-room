@@ -34,8 +34,9 @@ export class Soft {
   private readonly ears: ((e: SoftEvent) => void)[] = [];
   /** `rail`: x of a rail that runs along z; null: none here */
   constructor(readonly fight: Fight, readonly hero: Carrier, readonly rail: number | null = null) {
+    if (rail === null) return;
     fight.on((e) => {
-      if (e.type !== 'swing' || !e.heavy || this.rail === null || this.listen > 0 || Math.abs(fight.hero.pos.x - this.rail) > SOFT.near) return;
+      if (e.type !== 'swing' || !e.heavy || this.listen > 0 || Math.abs(fight.hero.pos.x - rail) > SOFT.near) return;
       this.booms++; this.listen = SOFT.listens; this.emit({ type: 'boom' });
       for (const f of fight.foes) if (f.open && f.alive && !this.sway.has(f)) f.reel(SOFT.listens, false);
     });

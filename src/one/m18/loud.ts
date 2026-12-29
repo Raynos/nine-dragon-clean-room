@@ -35,7 +35,7 @@ export const loud: Beat = ({ game }) => {
   const her = new Hers(game, along(262), facing(262, 'back')); her.pos.y = over(-60); let hers: { foe: Foe; t: number } | null = null, took = 0, rest: number = LOUD.comes, word = -1, next: number = LOUD.every, spear: { t: number; from: Vec; to: Vec } | null = null, wokeAt = 0, quiet = 0; const waiting: Foe[] = [];
   const sends = (waits = false): Foe => { const deg = LOUD.men[sent]!, f = fight.spawn('cleaver_boy', LOUD.level, along(deg, RING.rail + 0.9 + (sent % 2) * 0.8), { facing: facing(deg, 'back'), committed: true, own: hired(soft, sent), ...(game.ways ? { nav: game.ways } : {}) }); if (waits) waiting.push(f); else f.wake(); sent++; men.push(f); return f; };
   const boom = (): void => { soft.booms++; soft.listen = SOFT.listens; game.sound('boss_slam', at(degOf(hero.pos), RING.rail, 1)); for (const f of fight.foes) if (f.open && f.alive && !soft.sway.has(f)) f.reel(SOFT.listens, false); };
-  fight.on((e) => { if (gone || e.type !== 'swing' || !e.heavy || soft.listen > 0 || rOf(hero.pos) - RING.rail > LOUD.rail) return; boom(); });
+  const deaf = fight.on((e) => { if (gone || e.type !== 'swing' || !e.heavy || soft.listen > 0 || rOf(hero.pos) - RING.rail > LOUD.rail) return; boom(); });
   soft.onEvent((e) => { if (e.type === 'falls') { game.sound('land_heavy', e.foe.pos); wokeAt = t; } else if (e.type === 'caught') game.sound('rustle', e.foe.pos); });
   const shaft = spearThing(); shaft.visible = false; game.scene.add(shaft); sends(); sends();
   const up = (): Foe[] => men.filter((f) => f.alive && f.open), his = (): Foe[] => up().filter((f) => f !== hers?.foe && !soft.sway.has(f) && !waiting.includes(f)), down = (): number => soft.laid + soft.falls + freed;
@@ -61,7 +61,7 @@ export const loud: Beat = ({ game }) => {
       if (sent < LOUD.first) { if (his().length < LOUD.his) sends(); } else if (sent === LOUD.first) { if (!up().length && !soft.sway.size && !soft.held && (quiet += dt) > LOUD.still) { sends(true); sends(true); } } else if (waiting.length) { if (waiting.some((f) => !f.alive || Math.hypot(f.pos.x - hero.pos.x, f.pos.z - hero.pos.z) < LOUD.sees)) { for (const f of waiting.splice(0)) f.wake(); rest = LOUD.comes; } } else if (sent < LOUD.all && his().length < LOUD.his) sends();
       if (sent === LOUD.all && !up().length && !soft.sway.size && !soft.held) { ring = 0; spear = null; word = -1; if (her.pos.y < over(-1)) her.put(along(degOf(hero.pos) + 7), facing(degOf(hero.pos), 'back')); game.sound('hit_metal', at(degOf(hero.pos) + 4, RING.rail, 1)); } return 'on';
     },
-    stop() { gone = true; hero.rooted = false; her.stop(); for (const f of men) if (!f.gone && f.alive) fight.remove(f); shaft.removeFromParent(); },
+    stop() { gone = true; deaf(); hero.rooted = false; her.stop(); for (const f of men) if (!f.gone && f.alive) fight.remove(f); shaft.removeFromParent(); },
   };
   return playing;
 };
