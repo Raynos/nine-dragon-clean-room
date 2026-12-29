@@ -81,3 +81,38 @@ node tools/test.mjs --minutes 4 tests/v3/survey-{linen-city,doors-city}.test.ts 
 For the second command supply the current joined city film as `CITY`, or put it under `.vite/films` with its original filename. A skipped film walk leaves the movement result unknown. Run the graph test after baking the matching columns. It checks the public mark in every room, every rear exit and all 136 actual use points. A floor must be on the same level and a use must be within 84 cm. Paths in and out must work without drops, with at most 3.5 m of extra walking. Test the service point because some rooms put a table in the middle.
 
 At `f06a377a` the player body entered all 138 additions to the original streets, reached the activity or standing spot and came back. It also crossed all 19 rear openings both ways. Three narrow barbers had previously blocked the approach with a chair. The fix turned those stations to leave the aisle clear. The separate Linen Walk run covers both approaches, all 16 double flights and both directions of all 20 passages. On the rebuilt graph with 1,932,201 floor samples all 218 marks and 136 use points pass the path check. These walks still require visual review, play on the target phones and an independent check of interest at another hour.
+
+## All six streets at f4b3cd8d4
+
+The Well gained ten through rooms in Bell School. Winding Rooms at Hum Street added 16. Dragon Gate's Letter Quay added 28 in two linked wings. Eight new Wind Shed thresholds and ten relocated Fire Roofs doors clear the moving rams at Engine Row. The old ten keep their keys. Together with Linen Walk and the ordinary streets, these are **280 distinct new room ids**, with 63 homes, 56 trades, 42 secrets, 49 practice spaces and 70 passages. Four Towers has twice the other districts' allocation. A use point exists at 161 of the 280. The room purpose alone says nothing about how interesting its activity is.
+
+```sh
+node tools/test.mjs --minutes 4 tests/v3/survey-{school,courts,courts-city,doors-nav,passages}.test.ts tests/zone/rooms-floors.test.ts
+```
+
+Keep the film requirement above for the player walks. The walking graph in the pinned game has 1,951,400 samples. The separate cuts test covers all 155 registered cuts including the 53 original rooms. The 280 rooms comprise 102 cut rooms and 178 attached or freestanding rooms. Adding the 155 to the 280 would count those 102 twice. Check the actual work spot when a table occupies the centre. At the school inspect the low and high rail apertures, two old jump positions and the animated canopy against the occupied roof. At the three other additions inspect both states of the moving platforms as well as the old rail launches.
+
+At the Cotton practice room on Tongue Court, a second painter put a repair counter and a blue screen across a real opening. On the old worker, 75 of the 350 measured mouths intersected a generated front in the desktop diagnostic. After clipping the original bays before the worker makes its three meshes, none of those 350 mouth volumes intersect their generated fronts on desktop or touch. This test includes the 70 rear exits. It covers an inset volume at each threshold and does not inspect unrelated district props, a camera behind the player, moving people or a room's design.
+
+## The packed buildings and their painted openings
+
+Reproduce the source and graph inventory outside the repository. The second command reads the reports from the first and exports the same revision into a temporary directory. It runs the release cutter there with `--dry`. Each target directory must be new. No cut or graph is published by either command.
+
+```sh
+tmp=$(mktemp -d)
+python3 tools/ship/room.py run --gb 7 --kind strength -- nice -n 15 node --max-old-space-size=6000 tools/survey/v3/buildings.mjs "$tmp/buildings" f4b3cd8d4
+python3 tools/ship/room.py run --gb 6 --kind strength -- nice -n 15 node --max-old-space-size=5000 tools/survey/v3/building-table.mjs "$tmp/buildings" "$tmp/tables"
+node tools/test.mjs --minutes 4 tests/v3/survey-buildings.test.ts
+```
+
+The game commit is `f4b3cd8d4767024e7ef0c9b28fda351ec0b80fa4`, city `878defec`, film `7f242b7d…`, ways `2520e9b8…` and fronts `a72768e4…`. In the measured run the survey signature began `0c09bc85`. It includes the current measuring tools. Changes to another survey can change that signature. Use the hashes and the stable flag in each `build.json` before comparing runs.
+
+| Report | What it measures |
+| --- | --- |
+| `groups.jsonl` and `shells.jsonl` | 59,506 original pieces in 6,860 source groups, 8,857 housing blocks in 2,346 groups. The rooms cut into housing intersect 97 blocks in 37 groups. Of 155 registered cuts, 58 are outside those housing blocks. |
+| `storeys.jsonl` | 26,213 clipped paint bands, including 19,075 at least 2.16 m high, 6,874 short ends and 264 with unknown pitch. For each band keep the nearest measured frontage and inner example with directed paths to and from the set of card marks. Their endpoints may be different marks. Of 2,466 bands with an approach, 2,395 have an identified storey and 71 have unknown pitch. |
+| `facades.jsonl` and `report.json` | 44,493 faces in 259 worker cells before live visibility. Read the column names in `faces.columns`. Clipping adjacent faces at real openings turns 289,200 raw bays into 289,497 fragments. The 187,096 window and balcony views include four kinds of interiors. Several views can belong to one home. |
+| `painted-doors.json` and `painted-wanted.json` | 306 counters and 525 fills with entry flags. All 525 have valid local room layouts. Their fitted shapes include 469 open and 56 with leaves. None has a registered cut under the same id. A standing test prism hits static geometry at 519 openings. Seven have a short graph walk both ways. Five satisfy both clearance and the short walk. |
+| `tables/candidates.json` | Join each of the 525 to its dry proposal. 465 fit at full size, 51 request smaller dimensions, six lack a route and three overlap current uses. Keep the exact position, yaw, height, depth and width reductions and reasons. The two CSV tables roll up bands by survey ground and openings by the parent card at the approach, respectively. |
+
+The shell scan considers the original housing blocks before district masks. The worker can draw a different set locally. The conservative body test includes both tiers' built geometry and omits edge guards and camera lenses. Hidden blocks can survive in that test, and a clean result can still be blocked by a live body. The dry test considers the 525 together, separately from the rest of the proposed and registered room catalogue. Neither script identifies a unique apartment, awards a walk-in, establishes a visible defect on every candidate, or changes the release. A player still has to enter, use the room, leave and return after a fresh stream.
