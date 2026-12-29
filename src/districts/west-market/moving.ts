@@ -1,6 +1,7 @@
 // The hoist at work: two nets on one rope, one up while the other comes down, with a rest at each end for loading.
 import * as THREE from 'three/webgpu';
 import { LUGGAGE, layLuggage } from '../../look/catalogue/luggage';
+import { legTime } from '../../zone/public/circuit';
 import { TOWER } from './made';
 import { HOIST, east, spot } from './where';
 
@@ -19,6 +20,6 @@ export async function hoist(): Promise<Hoist> {
     for (const [x, z] of [[-.42, -.36], [.42, -.36], [.42, .36], [-.42, .36]] as const) { const q = new THREE.Mesh(line, rope); q.scale.y = Math.hypot(x, 1.5, z); q.position.set(x, -.03, z); q.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-x, 1.5, -z).normalize()); net.add(q); }
     const up = new THREE.Mesh(line, rope); up.position.y = 1.47; net.add(up); net.position.set(k * .75, 0, TOWER.half + TOWER.arm); net.traverse((o) => { o.castShadow = true; }); group.add(net); return { net, up, k };
   }));
-  let t = 9; const draw = (dt: number): void => { t += dt; const h = heightAt(t); for (const { net, up, k } of nets) { const y = k < 0 ? h : LOW + HIGH - h; net.position.y = y; net.rotation.y = Math.sin(t * .4 + k) * .5; net.position.x = k * .75 + Math.sin(t * .9 + k * 2) * .04; up.scale.y = TOWER.top - .45 - y - 1.47; } }; draw(0);
+  let t = 9; const draw = (dt: number): void => { t = legTime(t, dt); const h = heightAt(t); for (const { net, up, k } of nets) { const y = k < 0 ? h : LOW + HIGH - h; net.position.y = y; net.rotation.y = Math.sin(t * .4 + k) * .5; net.position.x = k * .75 + Math.sin(t * .9 + k * 2) * .04; up.scale.y = TOWER.top - .45 - y - 1.47; } }; draw(0);
   return { group, draw, end() { rope.dispose(); line.dispose(); } };
 }

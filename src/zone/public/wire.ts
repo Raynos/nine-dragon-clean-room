@@ -53,7 +53,20 @@ export function publicLead(visit: Visit, district: string): Readonly<PublicLead>
     if (!candidate.outcome) return candidate;
     if (!last || candidate.outcome.at > (last.outcome?.at ?? -1)) last = candidate;
   }
-  return last;
+  if (last) return last;
+  const life = streetLife(visit);
+  for (const id of causes) {
+    const info = incidents[id];
+    if (info.receives !== district || !life.read('heard/' + id) || !eligible(visit, id)) continue;
+    if (life.read(eventKey(id))) {
+      const current = lead(visit, id);
+      if (current && !current.outcome) return current;
+      continue;
+    }
+    const next = where(id, { step: 'signal', occurrence: 1, at: 0, updated: 0, paid: [] });
+    return { id, name: info.name, district: info.district, level: info.level, occurrence: 1, state: 'warning', next };
+  }
+  return;
 }
 
 interface Help { id: PublicCause; occurrence: number; handle: string; at?: Vec }

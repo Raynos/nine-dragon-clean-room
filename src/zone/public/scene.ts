@@ -7,6 +7,7 @@ import type { Zone } from '../open';
 import { Props } from '../stories/props';
 import { Warm } from '../warm';
 import { Crew } from './cast';
+import { brake } from './circuit';
 import { cable, knot, market, point, quay, road, sites, type NewCause } from './sites';
 import { FEEDS, type Work } from './work';
 import * as art from './props';
@@ -110,7 +111,7 @@ export class PublicScene {
   private hide(): void { for (const g of Object.values(this.groups)) g.visible = false; }
   private light(dark: boolean): void {
     if (this.id !== 'blackout' || dark === this.dark) return;
-    this.dark = dark; power('west-market', !dark, dark ? 2.8 : 1.5);
+    this.dark = dark; brake(dark); power('west-market', !dark, dark ? 2.8 : 1.5);
   }
   private cover(): void {
     if (this.id !== 'payday' || this.release) return;
@@ -203,6 +204,7 @@ export class PublicScene {
     const key = [how, repaired, cut, paused].join('|');
     if (this.state !== key) { this.hide(); this.crew.hide(); this.state = key; }
     if (!how) return;
+    this.warm.stop();
     this.look(undefined, how, repaired, cut && !paused);
     if (cut && !paused) {
       const p = this.crew.move(dt, Math.floor(this.t / 7) % 2 ? 3 : 0);
