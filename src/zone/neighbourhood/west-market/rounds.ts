@@ -53,7 +53,7 @@ export function pakRound() {
     const actor=sample(on?t:0,hour)!;
     if(!on){
       actor.pose=signal?'points':emergency?'shades':(hour*120)%18<9?'over':'winds';
-      actor.facing=rad(east(8)+(signal?80:156));
+      actor.facing=rad(east(8)+(signal?-104:156));
     }
     return actor;
   };

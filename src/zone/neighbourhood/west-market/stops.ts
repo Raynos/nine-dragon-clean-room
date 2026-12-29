@@ -33,6 +33,6 @@ export const stops = {
   sling: turns[0], lip: turns[1], first: turns[3], second: turns[5],
   third: turns[7], fourth: turns[9], foot: turns[11],
   bind: road(5.98, -9.84), lodge: road(75.4, -5.62), radio: road(75.4, -9.78, 9.6),
-  shoe: road(84.6, -10.15, 16.6), rack: road(88.79, -11.98, 16.6),
+  shoe: road(83.33, -11.46, 16.6), rack: road(88.79, -11.98, 16.6),
   seat: road(87.49, -13.65, 16.6),
 };
