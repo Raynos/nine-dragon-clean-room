@@ -6,6 +6,7 @@ import { streetLife } from '../../src/zone/street-life';
 import { point, sites, type Site } from '../../src/zone/supply/sites';
 import { orders } from '../../src/zone/supply/orders';
 import { counters } from '../../src/zone/supply/counters';
+import { handle, ticket, work } from '../../src/zone/supply/ledger';
 import { lines } from '../../src/zone/supply/timetable';
 import { SaveShelf } from './saves/shelf';
 
@@ -78,4 +79,31 @@ test('the receiver sees the next bed arrive even if both shifts chose to hold th
     d.v.city.clock.tick(651);
     d.go('shelf');
   }
+});
+
+test.each(lines.map(r=>[r.id,r] as const))('%s retires its request and tells the result at every counter until the next shift', (id,r) => {
+  const d = stage(r.hands[1].site), clock = d.v.city.clock, order = orders[id];
+  const stops = Object.keys(order.stops) as Site[];
+  for (let i = 0; i < 10; i++) {
+    const t = work(d.life,r,clock.now);
+    if (!t) break;
+    expect(handle(d.life,r,t,0,clock.now)?.changed).toBe(true);
+  }
+  const due = d.life.read(ticket(r))!.due!;
+  for (const where of stops) {
+    d.go(where); d.closest().press();
+    expect(d.rows().some(row => row.text?.includes('out for delivery'))).toBe(true);
+    expect(d.rows().map(row => row.text)).not.toContain(order.stops[where]);
+  }
+  clock.tick(due - clock.now + 1);
+  for (const where of stops) {
+    d.go(where); d.closest().press();
+    const lines = d.rows().map(row => row.text).filter(Boolean);
+    expect(lines).not.toContain(order.stops[where]);
+    expect(lines).toContain('Another order comes with the next shift.');
+    expect(lines.length).toBeGreaterThan(1);
+  }
+  clock.tick(1200);
+  d.go(stops[0]); d.closest().press();
+  expect(d.rows()[0].text).toBe(order.stops[stops[0]]);
 });

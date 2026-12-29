@@ -65,7 +65,7 @@ export function counters(o: Zone, life: Life) {
         o.menu(shut => ({
           id, title: job.name, back: shut,
           rows: () => [
-            ...(stop && !here ? [{ text: stop }] : []),
+            ...(stop && t && !t.started ? [{ text: stop }] : []),
             ...(note && !here ? [{ text: note }] : []),
             ...(statusLine ? [{ text: statusLine }] : []),
             ...(extra ? [{ text: extra.hint }, { act: extra.word, do: () => { shut(); rest(r, extra); } }] : []),
