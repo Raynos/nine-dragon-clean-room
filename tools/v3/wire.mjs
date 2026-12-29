@@ -4,8 +4,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 
-const [base, out] = process.argv.slice(2);
-const session = 'nine-dragon-v3-readability';
+const [base, out, mode] = process.argv.slice(2);
+const portrait = mode === '--portrait', [width,height] = portrait ? [393,852] : [1280,720];
+const session = portrait ? 'nine-dragon-v3-save' : 'nine-dragon-v3-readability';
 if (!['localhost','127.0.0.1'].includes(new URL(base).hostname)) throw Error('Local city only');
 if (JSON.parse(await ab(session,'session','info','--json')).data?.active) throw Error('Readability session busy');
 mkdirSync(out,{ recursive:true });
@@ -46,7 +47,7 @@ try {
     const s = await state();
     log.frames.push({ name,...s });
     console.log(name,s.hint,s.on,s.wire?.end);
-    writeFileSync(join(out,name+'.jpg'),await page.shot(1280,720,1,88));
+    writeFileSync(join(out,name+'.jpg'),await page.shot(width,height,1,88));
     return s;
   };
   const key = (type,k) => send('Input.dispatchKeyEvent',{ type, key:k.length > 1 ? k : k.toLowerCase(),
@@ -80,7 +81,7 @@ try {
     }
     throw Error('No row '+label);
   };
-  await send('Emulation.setDeviceMetricsOverride',{ width:1280,height:720,deviceScaleFactor:1,mobile:false });
+  await send('Emulation.setDeviceMetricsOverride',{ width,height,deviceScaleFactor:1,mobile:portrait });
   await page.open(address);
   let last = 0;
   await wait(async () => {
@@ -122,7 +123,29 @@ try {
       await press(['W','WD','D','SD','S','SA','A','WA'][(n%8+8)%8],Math.min(270,Math.max(80,Math.hypot(x,dz)*104)));
     }
     await wait(async () => (await state()).hint?.includes(text),'No '+text);
-    await shot(name); await press('E'); await sleep(480);
+    await shot(name);
+    if (portrait && name==='lamp') {
+      // Measure the distance and its unit as drawn text, then the gap left for live partner instructions.
+      for (const [w,h] of [[320,694],[393,852]]) {
+        await send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:true});
+        await sleep(320);
+        const measured = await read(`(() => {
+          const goal = document.querySelector('.mmo-by')?.firstChild, notice = document.querySelector('.mmo-log');
+          const track = document.querySelector('.mmo-track');
+          if (!goal || !notice || !track) return { missing:true };
+          const text = goal.textContent, unit = /\\d+\\s*m$/.exec(text);
+          if (!unit) return { missing:true,text };
+          const r = document.createRange();
+          r.setStart(goal,unit.index); r.setEnd(goal,text.length);
+          const hint = [...document.querySelectorAll('.hint-box:not([hidden])')].find(b=>b.getClientRects().length);
+          return { width:window.innerWidth,text, gap:track.getBoundingClientRect().left-notice.getBoundingClientRect().right,
+            notice:notice.innerText,wire:hint?.innerText,unbroken:r.getClientRects().length===1 };
+        })()`);
+        (log.measure ??= []).push(measured);
+        writeFileSync(join(out,'tracker-'+w+'.jpg'),await page.shot(w,h,1,88));
+      }
+    }
+    await press('E'); await sleep(480);
   };
   await work(back ? -147.1 : -151.7,'Turn the spare contact','contact');
   await work(back ? -151.7 : -147.1,'Test the second lamp','lamp');
@@ -134,12 +157,13 @@ try {
   const quit = await shot('left');
   if (quit.wire.on || !quit.wire.quiet || quit.pieces.length) throw Error('Line still open');
   if (!first.phone || !log.usedCounter) throw Error('Handset or its own prompt was missing');
+  if (portrait && (log.measure?.length!==2 || log.measure.some(q=>!q.unbroken || q.gap<6 || !q.wire?.includes('second lamp')))) throw Error('Route text overlap');
   if (log.errors.length) throw Error('Runtime error on route');
 } catch (e) {
   log.failure = String(e);
   log.visible = await page?.eval('document.body.innerText',4000).catch(()=>'');
   if (page) {
-    const frame = await page.shot(1280,720,1,88).catch(()=>null);
+    const frame = await page.shot(width,height,1,88).catch(()=>null);
     if (frame) writeFileSync(join(out,'stopped.jpg'),frame);
   }
   console.error(log.failure,log.visible?.slice(-500),log.errors.slice(0,2));

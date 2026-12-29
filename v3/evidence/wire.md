@@ -49,3 +49,18 @@ At 1280 × 720 the red receiver sat on the radio. The first prompt read “E Str
 The probe stopped there. It had selected an empty hidden hint ahead of the visible action. The saved screen and visible text both show the prompt, with no runtime exception. The probe now reads only visible hint boxes. The near pin also crossed the tracked distance at the counter, so the pin now stays on the maps. A focused check covers the map mark. A repeat of these two adjustments, both presses, touch mute and leave in Chrome remains outstanding. The zone and walker tests exercise those handoffs, quiet mode and return after a save.
 
 The two-stop rounds share the existing crowd poses and street interaction controls. Each alternate route is an independent local strip. There is no continuous cross-city escort between shifts. The roof run uses a timed hesitation and a moving tail. A gust rescue after a fall remains unfinished. The gardener can read verified street news, with no dedicated sail inspection. Individual finger contact, sight lines along the alternate routes, public handoffs beyond the opening positions, narrow-screen layout and an unaided playthrough remain open for in-game review.
+
+## Second builder walk · 29 December 2026
+
+I repeated the Hum Street visit after the visible hint and map pin fixes. The 1280 × 720 and 393 × 852 browser runs both reached the red receiver, joined the local line, asked Spare Coil for directions, pinned the turn and took the work. The first contact stayed held through the walk to the second lamp. E turned the contact and E tested the lamp. The saved meeting became `together`. The tracked job stayed the same. An emulated touch on “Keep the line quiet” muted it. Leaving cleared the partner and tools, with the line off and the quiet setting retained. Both runs ended without a runtime exception.
+
+At first the number 20 was above a line containing just “m”. The [distance change](../../src/mmo/hud/compass.ts) keeps that unit together. The [portrait route](../../tools/v3/wire.mjs) now measures the number and unit with a browser text range at the second lamp. With the local page already running and the save test profile free, use `node tools/v3/wire.mjs http://localhost:54101/one/ <new-output-directory> --portrait`. The run starts from the staged M2 entry. The probe checks only visible action boxes.
+
+| Viewport | Gap between the job and Spare Coil’s notice | Last distance | Visible action |
+| --- | ---: | --- | --- |
+| [320 × 694](../../docs/plans/NINE-DRAGON-CITY-SAGA/v3/evidence/public/wire-320.jpg) | 8 px | 20 m on one line | E · Test the second lamp |
+| 393 × 852 | 16 px | 20 m on one line | E · Test the second lamp |
+
+The [roof and garden checks](../../tests/v3/wire-wind.test.ts) now cover the rescue pennant, the real safety net, the umbrella updraft and a rematch. Last Leaf can inspect the repaired sail. The result follows actual Engine Row repairs, the wind delivery and the jobs already in the save. The gardener’s interpretation leaves the city’s power and weather alone. The public routes use the hand the partner can reach. For example, Spare Coil holds the drum below the dry goods gallery, while Tao throws the contact above.
+
+The phone views used a desktop browser with emulated touch. The physical roof and public assistance cases were exercised under tests. The browser visit here covered the Hum Street route. Independent first-time play, other approaches and a physical phone still need review.
