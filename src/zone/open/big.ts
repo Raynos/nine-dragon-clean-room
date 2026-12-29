@@ -2,7 +2,7 @@
 import { Big, storyHolds, type BigEvent } from '../big';
 import type { Part, Running, Zone } from '../open';
 import { street } from '../people';
-import { advanceAway, report } from '../public/away';
+import { advanceAway, recoverOutcomes, report } from '../public/away';
 import { callers } from '../public/callers';
 import { daysWork, preparatory, prepareShift, receiver } from '../public/relay';
 import { oldRepair } from '../public/repair';
@@ -14,6 +14,7 @@ import { streetLife } from '../street-life';
 const files = import.meta.glob<BigEvent>('../../districts/*/event.ts', { import: 'event' });
 const all = (): boolean => typeof location !== 'undefined' && new URLSearchParams(location.search).get('events') === 'all';
 function town(o: Zone): Running {
+  if (recoverOutcomes(o.visit)) o.soon();
   const tower = gantry(o), quiet = callers(o);
   let interval = 0, played = o.visit.earner.person.played, here = '', time = 0, paused = false;
   return {

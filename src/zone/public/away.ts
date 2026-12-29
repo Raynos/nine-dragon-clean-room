@@ -10,6 +10,33 @@ import { causes, deadline, eligible, eventKey, incidents, onFreight, over, resul
 
 const memory = (id: PublicCause): string => 'street-record/' + id;
 export const aftermath = (v: Visit, id: PublicCause): Readonly<StreetEntry> | undefined => streetLife(v).read(memory(id));
+/** The two original districts wrote Been before the town had a street ledger.
+ * Their clocks and win counts stay put. Copy only the observed result. No report
+ * is broadcast on arrival and an old visit can never generate a second wage.
+ * A newer save may also contain a finished shift without its far-side receipt. */
+export function recoverOutcomes(v: Visit): boolean {
+  const life = streetLife(v), kept = v.file.mine.get(events).been;
+  let changed = false;
+  for (const id of causes) {
+    const event = eventKey(id), key = memory(id), old = kept[id];
+    const last = life.read(key);
+    let s = life.read(event);
+    if (!s && !last && old && (id==='on-the-cart' || id==='one-tap')) {
+      // Been.at uses playing time, not the city hour. The wire reads it in place.
+      if (!life.start(event,{step:'legacy',occurrence:1})) continue;
+      changed = life.finish(event,1,{result:old.how}) || changed;
+      s = life.read(event);
+    }
+    if (!s?.result) continue;
+    const {occurrence,step,where,who,progress,result,repaired} = s;
+    if ((!last || last.occurrence<occurrence) &&
+        life.start(key,{occurrence,step,where,who,progress,at:s.updated})) {
+      changed = life.finish(key,occurrence,{result}) || changed;
+    }
+    if (repaired && life.read(key)?.result===result) changed = life.mend(key,occurrence,repaired) || changed;
+  }
+  return changed;
+}
 export const daylight = (v: Visit): boolean => v.city.clock.between(6, 19, v.hour);
 export function newSignal(v: Visit, id: PublicCause): boolean {
   if (!eligible(v, id)) return false;
