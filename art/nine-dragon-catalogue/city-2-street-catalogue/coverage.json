@@ -1,0 +1,2055 @@
+{
+  "stats": {
+    "commit": "049726043ac62e634b1e81867733ae8253763554",
+    "threeRevision": "187",
+    "scope": "desktop non-break authored district shape exports, only Block.draw; do not sum with packed or interior inventories",
+    "modules": 133,
+    "ran": 133,
+    "coveredWithParts": 87,
+    "rows": 11418,
+    "positiveRootDraws": 11408,
+    "uniquePartKinds": 39,
+    "parts": {
+      "cooler": 1612,
+      "cage": 1489,
+      "roof": 1220,
+      "balcony": 1090,
+      "washing": 1087,
+      "pot": 739,
+      "stall": 642,
+      "pipes": 525,
+      "shop": 488,
+      "crates": 340,
+      "door": 287,
+      "board": 282,
+      "basket": 251,
+      "cistern": 190,
+      "aerial": 180,
+      "awning": 175,
+      "gas": 159,
+      "lanterns": 116,
+      "line": 110,
+      "carton": 94,
+      "climber": 76,
+      "cart": 70,
+      "shutter": 52,
+      "window": 28,
+      "rail": 25,
+      "lampPost": 21,
+      "sign": 18,
+      "crate": 15,
+      "stallDown": 9,
+      "stallIce": 5,
+      "pillar": 3,
+      "awningDown": 2,
+      "rock": 2,
+      "grille": 1,
+      "grilleFrame": 1,
+      "iceLoose": 1,
+      "marketSignDown": 1,
+      "tank": 1,
+      "tankDown": 1
+    },
+    "facadeRequests": 332,
+    "facadePanes": 4566,
+    "facadeDigest": "095659dd2ad70e63707c4bab62ed23449a7814ea82890c07bb37ff156e6ef0cd",
+    "digest": "6b7d44a8ba489bc12995413967f4a299907285002a34fd3977aa0d58f6a17225"
+  },
+  "coverage": [
+    {
+      "district": "arch-foot",
+      "path": "src/districts/arch-foot/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "bell-round",
+      "path": "src/districts/bell-round/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 9,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 9,
+      "positiveRootDrawCalls": 9,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "bird-market",
+      "path": "src/districts/bird-market/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 62,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 62,
+      "positiveRootDrawCalls": 62,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "black-streets-west",
+      "path": "src/districts/black-streets-west/shapes.ts",
+      "facadeRequests": 2,
+      "status": "ran",
+      "drawCalls": 104,
+      "rejectedHangCalls": 1,
+      "rootDrawCalls": 104,
+      "positiveRootDrawCalls": 104,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "black-streets",
+      "path": "src/districts/black-streets/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "boat-yards",
+      "path": "src/districts/boat-yards/shapes.ts",
+      "facadeRequests": 7,
+      "status": "ran",
+      "drawCalls": 195,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 195,
+      "positiveRootDrawCalls": 195,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "carousel-yard",
+      "path": "src/districts/carousel-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 154,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 154,
+      "positiveRootDrawCalls": 154,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "casting-floor",
+      "path": "src/districts/casting-floor/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "chess-yard",
+      "path": "src/districts/chess-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 13,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 13,
+      "positiveRootDrawCalls": 13,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "cliff-stair",
+      "path": "src/districts/cliff-stair/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "cloud-gardens",
+      "path": "src/districts/cloud-gardens/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "coffin-river",
+      "path": "src/districts/coffin-river/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 115,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 115,
+      "positiveRootDrawCalls": 115,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "coffin-row",
+      "path": "src/districts/coffin-row/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "coffin-stair",
+      "path": "src/districts/coffin-stair/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 13,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 13,
+      "positiveRootDrawCalls": 13,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "coffin-wall",
+      "path": "src/districts/coffin-wall/shapes.ts",
+      "facadeRequests": 1,
+      "status": "ran",
+      "drawCalls": 125,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 125,
+      "positiveRootDrawCalls": 125,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "dam-gardens",
+      "path": "src/districts/dam-gardens/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 8,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 8,
+      "positiveRootDrawCalls": 8,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "dam-meadow",
+      "path": "src/districts/dam-meadow/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 3,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 3,
+      "positiveRootDrawCalls": 3,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "door-room",
+      "path": "src/districts/door-room/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "dragon-gate",
+      "path": "src/districts/dragon-gate/shapes.ts",
+      "facadeRequests": 26,
+      "status": "ran",
+      "drawCalls": 778,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 778,
+      "positiveRootDrawCalls": 778,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "drowned-market",
+      "path": "src/districts/drowned-market/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        120,
+        64.2,
+        140
+      ]
+    },
+    {
+      "district": "dyers-hall",
+      "path": "src/districts/dyers-hall/shapes.ts",
+      "facadeRequests": 1,
+      "status": "ran",
+      "drawCalls": 109,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 109,
+      "positiveRootDrawCalls": 109,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "east-bridge",
+      "path": "src/districts/east-bridge/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "east-stairs",
+      "path": "src/districts/east-stairs/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 50,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 50,
+      "positiveRootDrawCalls": 50,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "edge-gate-yard",
+      "path": "src/districts/edge-gate-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "engine-row-last",
+      "path": "src/districts/engine-row-last/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 59,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 59,
+      "positiveRootDrawCalls": 59,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "engine-row",
+      "path": "src/districts/engine-row/shapes.ts",
+      "facadeRequests": 6,
+      "status": "ran",
+      "drawCalls": 116,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 116,
+      "positiveRootDrawCalls": 116,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "first-station-wheels",
+      "path": "src/districts/first-station-wheels/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "first-station",
+      "path": "src/districts/first-station/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "floating-market",
+      "path": "src/districts/floating-market/shapes.ts",
+      "facadeRequests": 14,
+      "status": "ran",
+      "drawCalls": 191,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 191,
+      "positiveRootDrawCalls": 191,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "foundry-homes",
+      "path": "src/districts/foundry-homes/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 49,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 49,
+      "positiveRootDrawCalls": 49,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "foundry-rolls",
+      "path": "src/districts/foundry-rolls/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "foundry-stair",
+      "path": "src/districts/foundry-stair/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 13,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 13,
+      "positiveRootDrawCalls": 13,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "foundry",
+      "path": "src/districts/foundry/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "four-towers",
+      "path": "src/districts/four-towers/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 28,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 28,
+      "positiveRootDrawCalls": 28,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "gold-street",
+      "path": "src/districts/gold-street/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 24,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 24,
+      "positiveRootDrawCalls": 24,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "golden-carp",
+      "path": "src/districts/golden-carp/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "goodnight-bridge-east",
+      "path": "src/districts/goodnight-bridge-east/shapes.ts",
+      "facadeRequests": 33,
+      "status": "ran",
+      "drawCalls": 459,
+      "rejectedHangCalls": 9,
+      "rootDrawCalls": 459,
+      "positiveRootDrawCalls": 459,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "goodnight-bridge-end",
+      "path": "src/districts/goodnight-bridge-end/shapes.ts",
+      "facadeRequests": 22,
+      "status": "ran",
+      "drawCalls": 263,
+      "rejectedHangCalls": 6,
+      "rootDrawCalls": 263,
+      "positiveRootDrawCalls": 263,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "goodnight-bridge-west",
+      "path": "src/districts/goodnight-bridge-west/shapes.ts",
+      "facadeRequests": 29,
+      "status": "ran",
+      "drawCalls": 375,
+      "rejectedHangCalls": 9,
+      "rootDrawCalls": 375,
+      "positiveRootDrawCalls": 375,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "goodnight-bridge",
+      "path": "src/districts/goodnight-bridge/shapes.ts",
+      "facadeRequests": 21,
+      "status": "ran",
+      "drawCalls": 396,
+      "rejectedHangCalls": 9,
+      "rootDrawCalls": 396,
+      "positiveRootDrawCalls": 396,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "gorge-lift",
+      "path": "src/districts/gorge-lift/shapes.ts",
+      "facadeRequests": 1,
+      "status": "ran",
+      "drawCalls": 113,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 113,
+      "positiveRootDrawCalls": 113,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "gorge-stairs",
+      "path": "src/districts/gorge-stairs/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 5,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 5,
+      "positiveRootDrawCalls": 5,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "hanging-galleries",
+      "path": "src/districts/hanging-galleries/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 42,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 42,
+      "positiveRootDrawCalls": 42,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "hanging-village",
+      "path": "src/districts/hanging-village/shapes.ts",
+      "facadeRequests": 12,
+      "status": "ran",
+      "drawCalls": 304,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 304,
+      "positiveRootDrawCalls": 294,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "hatless-street",
+      "path": "src/districts/hatless-street/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 62,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 62,
+      "positiveRootDrawCalls": 62,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "hum-stair",
+      "path": "src/districts/hum-stair/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "hum-street",
+      "path": "src/districts/hum-street/shapes.ts",
+      "facadeRequests": 3,
+      "status": "ran",
+      "drawCalls": 37,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 37,
+      "positiveRootDrawCalls": 37,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "ice-yard",
+      "path": "src/districts/ice-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 13,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 13,
+      "positiveRootDrawCalls": 13,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "kitchen-line-arm",
+      "path": "src/districts/kitchen-line-arm/shapes.ts",
+      "facadeRequests": 5,
+      "status": "ran",
+      "drawCalls": 120,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 120,
+      "positiveRootDrawCalls": 120,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "kitchen-line",
+      "path": "src/districts/kitchen-line/shapes.ts",
+      "facadeRequests": 26,
+      "status": "ran",
+      "drawCalls": 696,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 696,
+      "positiveRootDrawCalls": 696,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "kite-fall",
+      "path": "src/districts/kite-fall/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 9,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 9,
+      "positiveRootDrawCalls": 9,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "kite-lift",
+      "path": "src/districts/kite-lift/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 16,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 16,
+      "positiveRootDrawCalls": 16,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "kite-makers",
+      "path": "src/districts/kite-makers/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 175,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 175,
+      "positiveRootDrawCalls": 175,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "kite-roofs",
+      "path": "src/districts/kite-roofs/shapes.ts",
+      "facadeRequests": 50,
+      "status": "ran",
+      "drawCalls": 436,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 436,
+      "positiveRootDrawCalls": 436,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "kite-stair",
+      "path": "src/districts/kite-stair/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "lampless-lane",
+      "path": "src/districts/lampless-lane/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "lantern-hoist",
+      "path": "src/districts/lantern-hoist/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 10,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 10,
+      "positiveRootDrawCalls": 10,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "lantern-terrace",
+      "path": "src/districts/lantern-terrace/shapes.ts",
+      "facadeRequests": 12,
+      "status": "ran",
+      "drawCalls": 485,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 485,
+      "positiveRootDrawCalls": 485,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "lantern-yard",
+      "path": "src/districts/lantern-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 264,
+      "rejectedHangCalls": 3,
+      "rootDrawCalls": 264,
+      "positiveRootDrawCalls": 264,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "last-roof",
+      "path": "src/districts/last-roof/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "last-stair",
+      "path": "src/districts/last-stair/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "letter-walk",
+      "path": "src/districts/letter-walk/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 18,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 18,
+      "positiveRootDrawCalls": 18,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "low-bridge",
+      "path": "src/districts/low-bridge/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 58,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 58,
+      "positiveRootDrawCalls": 58,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "low-road-east",
+      "path": "src/districts/low-road-east/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 22,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 22,
+      "positiveRootDrawCalls": 22,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "low-road",
+      "path": "src/districts/low-road/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 17,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 17,
+      "positiveRootDrawCalls": 17,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "lunch-line",
+      "path": "src/districts/lunch-line/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 14,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 14,
+      "positiveRootDrawCalls": 14,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "market-bank",
+      "path": "src/districts/market-bank/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "mask-yard",
+      "path": "src/districts/mask-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 24,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 24,
+      "positiveRootDrawCalls": 24,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "mill-roofs",
+      "path": "src/districts/mill-roofs/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 44,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 44,
+      "positiveRootDrawCalls": 44,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "new-tower",
+      "path": "src/districts/new-tower/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "night-market",
+      "path": "src/districts/night-market/shapes.ts",
+      "facadeRequests": 8,
+      "status": "ran",
+      "drawCalls": 527,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 527,
+      "positiveRootDrawCalls": 527,
+      "drawnAt": [
+        -3.5,
+        226,
+        89
+      ]
+    },
+    {
+      "district": "noodle-yard",
+      "path": "src/districts/noodle-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 279,
+      "rejectedHangCalls": 1,
+      "rootDrawCalls": 279,
+      "positiveRootDrawCalls": 279,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "north-dam",
+      "path": "src/districts/north-dam/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 18,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 18,
+      "positiveRootDrawCalls": 18,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "north-road-east",
+      "path": "src/districts/north-road-east/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 9,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 9,
+      "positiveRootDrawCalls": 9,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "north-road",
+      "path": "src/districts/north-road/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 17,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 17,
+      "positiveRootDrawCalls": 17,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "painters-yard",
+      "path": "src/districts/painters-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 10,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 10,
+      "positiveRootDrawCalls": 10,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "porters-row",
+      "path": "src/districts/porters-row/shapes.ts",
+      "facadeRequests": 2,
+      "status": "ran",
+      "drawCalls": 207,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 207,
+      "positiveRootDrawCalls": 207,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "pot-line",
+      "path": "src/districts/pot-line/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "radio-lane",
+      "path": "src/districts/radio-lane/shapes.ts",
+      "facadeRequests": 8,
+      "status": "ran",
+      "drawCalls": 477,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 477,
+      "positiveRootDrawCalls": 477,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "rain-garden",
+      "path": "src/districts/rain-garden/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "red-door",
+      "path": "src/districts/red-door/shapes.ts",
+      "facadeRequests": 10,
+      "status": "ran",
+      "drawCalls": 710,
+      "rejectedHangCalls": 1,
+      "rootDrawCalls": 710,
+      "positiveRootDrawCalls": 710,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "ring-above",
+      "path": "src/districts/ring-above/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 20,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 20,
+      "positiveRootDrawCalls": 20,
+      "drawnAt": [
+        0,
+        331,
+        -140
+      ]
+    },
+    {
+      "district": "ring-below",
+      "path": "src/districts/ring-below/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        331,
+        -140
+      ]
+    },
+    {
+      "district": "ring-foot",
+      "path": "src/districts/ring-foot/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        331,
+        -140
+      ]
+    },
+    {
+      "district": "river-bank",
+      "path": "src/districts/river-bank/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "riverside-street",
+      "path": "src/districts/riverside-street/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 19,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 19,
+      "positiveRootDrawCalls": 19,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "riverside",
+      "path": "src/districts/riverside/shapes.ts",
+      "facadeRequests": 7,
+      "status": "ran",
+      "drawCalls": 80,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 80,
+      "positiveRootDrawCalls": 80,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "rope-street",
+      "path": "src/districts/rope-street/shapes.ts",
+      "facadeRequests": 1,
+      "status": "ran",
+      "drawCalls": 91,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 91,
+      "positiveRootDrawCalls": 91,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "round-hall",
+      "path": "src/districts/round-hall/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 295,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 295,
+      "positiveRootDrawCalls": 295,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "round-tower",
+      "path": "src/districts/round-tower/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 15,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 15,
+      "positiveRootDrawCalls": 15,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "sail-yard",
+      "path": "src/districts/sail-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 159,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 159,
+      "positiveRootDrawCalls": 159,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "scrap-yard",
+      "path": "src/districts/scrap-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "shadow-yard",
+      "path": "src/districts/shadow-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 246,
+      "rejectedHangCalls": 5,
+      "rootDrawCalls": 246,
+      "positiveRootDrawCalls": 246,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "shutter-street",
+      "path": "src/districts/shutter-street/shapes.ts",
+      "facadeRequests": 1,
+      "status": "ran",
+      "drawCalls": 15,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 15,
+      "positiveRootDrawCalls": 15,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "sign-yard",
+      "path": "src/districts/sign-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 10,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 10,
+      "positiveRootDrawCalls": 10,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "sky-cable",
+      "path": "src/districts/sky-cable/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "skyline",
+      "path": "src/districts/skyline/shapes.ts",
+      "facadeRequests": 12,
+      "status": "ran",
+      "drawCalls": 163,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 163,
+      "positiveRootDrawCalls": 163,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "slag-heap",
+      "path": "src/districts/slag-heap/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "slag-road",
+      "path": "src/districts/slag-road/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 10,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 10,
+      "positiveRootDrawCalls": 10,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "sparrow-town-below",
+      "path": "src/districts/sparrow-town-below/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "sparrow-town-steps",
+      "path": "src/districts/sparrow-town-steps/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "sparrow-town",
+      "path": "src/districts/sparrow-town/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 62,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 62,
+      "positiveRootDrawCalls": 62,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "stair-below-red-door",
+      "path": "src/districts/stair-below-red-door/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 32,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 32,
+      "positiveRootDrawCalls": 32,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "stair-to-red-door",
+      "path": "src/districts/stair-to-red-door/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 65,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 65,
+      "positiveRootDrawCalls": 65,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "station-road-bridge",
+      "path": "src/districts/station-road-bridge/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "station-road-end",
+      "path": "src/districts/station-road-end/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 72,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 72,
+      "positiveRootDrawCalls": 72,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "station-road-north",
+      "path": "src/districts/station-road-north/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 84,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 84,
+      "positiveRootDrawCalls": 84,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "station-road-south",
+      "path": "src/districts/station-road-south/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 69,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 69,
+      "positiveRootDrawCalls": 69,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "station-road",
+      "path": "src/districts/station-road/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 97,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 97,
+      "positiveRootDrawCalls": 97,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "steel-door",
+      "path": "src/districts/steel-door/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "sunken-court",
+      "path": "src/districts/sunken-court/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "swallow-walk",
+      "path": "src/districts/swallow-walk/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 93,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 93,
+      "positiveRootDrawCalls": 93,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "tea-terraces",
+      "path": "src/districts/tea-terraces/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 27,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 27,
+      "positiveRootDrawCalls": 27,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "temple-stair-low",
+      "path": "src/districts/temple-stair-low/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "temple-stair",
+      "path": "src/districts/temple-stair/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "temple-street",
+      "path": "src/districts/temple-street/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        -119,
+        110,
+        0
+      ]
+    },
+    {
+      "district": "temple-yard",
+      "path": "src/districts/temple-yard/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 17,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 17,
+      "positiveRootDrawCalls": 17,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "the-arches",
+      "path": "src/districts/the-arches/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 29,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 29,
+      "positiveRootDrawCalls": 29,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "the-drains",
+      "path": "src/districts/the-drains/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "the-well-west",
+      "path": "src/districts/the-well-west/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        2,
+        211,
+        4
+      ]
+    },
+    {
+      "district": "the-well",
+      "path": "src/districts/the-well/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        2,
+        211,
+        4
+      ]
+    },
+    {
+      "district": "tower-bridge",
+      "path": "src/districts/tower-bridge/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        331,
+        -140
+      ]
+    },
+    {
+      "district": "tower-lift",
+      "path": "src/districts/tower-lift/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 9,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 9,
+      "positiveRootDrawCalls": 9,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "tower-stair",
+      "path": "src/districts/tower-stair/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 27,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 27,
+      "positiveRootDrawCalls": 27,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "tower-walk",
+      "path": "src/districts/tower-walk/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "under-market",
+      "path": "src/districts/under-market/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 10,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 10,
+      "positiveRootDrawCalls": 10,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "village-wheel",
+      "path": "src/districts/village-wheel/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 4,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 4,
+      "positiveRootDrawCalls": 4,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "wash-steps",
+      "path": "src/districts/wash-steps/shapes.ts",
+      "facadeRequests": 4,
+      "status": "ran",
+      "drawCalls": 106,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 106,
+      "positiveRootDrawCalls": 106,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "west-market",
+      "path": "src/districts/west-market/shapes.ts",
+      "facadeRequests": 8,
+      "status": "ran",
+      "drawCalls": 439,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 439,
+      "positiveRootDrawCalls": 439,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "wheel-makers",
+      "path": "src/districts/wheel-makers/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 104,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 104,
+      "positiveRootDrawCalls": 104,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "white-wards",
+      "path": "src/districts/white-wards/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        331,
+        -140
+      ]
+    },
+    {
+      "district": "wire-bridge",
+      "path": "src/districts/wire-bridge/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "district": "yard-stair",
+      "path": "src/districts/yard-stair/shapes.ts",
+      "facadeRequests": 0,
+      "status": "ran",
+      "drawCalls": 0,
+      "rejectedHangCalls": 0,
+      "rootDrawCalls": 0,
+      "positiveRootDrawCalls": 0,
+      "drawnAt": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}
