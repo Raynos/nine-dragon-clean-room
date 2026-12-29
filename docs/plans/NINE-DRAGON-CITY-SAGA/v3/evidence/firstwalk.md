@@ -28,4 +28,37 @@ do
 done
 ```
 
-This is a reproducible controller check. Human starts, intentional misses, real phone play and the full release checks remain separate.
+Append `miss` after a layout to leave the straight line, jump the west railing, land on the market catch and take the iron stairs back to the gate. This path uses scripted input and known corners. It can test recovery and timing. It cannot tell us whether an unprompted person would find the route.
+
+## V03 · What held the player up
+
+City piece 2338, the third slab, is centred at (−8.8, 248.85, 78). That exact point appears in the [Night Market list of hidden solids](../../../../../src/zone/city/unseen/878defec/night-market.json). The city [marks it hollow](../../../../../src/zone/city/bodies.ts) and [does not build its collider](../../../../../src/core/physics.ts). The square painted the step and supplied only its rails. A test that built the square with a second solid under every painted tread hid the fault.
+
+In `5e5326c6` all five treads have their own floor. The boarding mouth opens to 5.9 m and tapers to 4.9 m at the car. The handrails turn in along each tread, the marker lands on the penultimate step and the actual boarding offer is still at the car. A separate net at 231.55 m catches anyone jumping into the open middle of the square. It flexes on landing, with a canvas path to the opening in the iron stair. From the floor, each landing and the two galleries the tracker names the climb before the car.
+
+### Physics
+
+The [Gate regression](../../../../../tests/v3/firstwalk.test.ts) failed first without the city's old floor. It now checks six lines through the gate and back, then both sides and the nose on foot, dodging and jumping twice. In the [market regression](../../../../../tests/v3/firstwalk-market.test.ts) the first 25.45 m drop killed the player at (6.5, 226, 116.1). After the repair all eight sampled drops registered net contact and ended with 100 HP. Each body could walk up to the first gallery. The [return test](../../../../../tests/v3/firstwalk-way.test.ts) follows the moving target back to the square from the net and the floor, and checks the red stair's eight flights.
+
+The wider Gate edge sweep on `72610018f` found 16 deaths. The same sweep after the change checked 1,162 edges, attempted 341 leaps and counted 197 net interceptions. All 11 longer drops outside the net let the player walk away. No deaths, resets, endless falls or trapped landings. This sweep counts a net by intersection. The separate eight drops above exercise the live collision response.
+
+```sh
+node tools/test.mjs tests/v3/firstwalk.test.ts tests/v3/firstwalk-market.test.ts tests/v3/firstwalk-way.test.ts
+DROPS=1 ONLY=dragon-gate TRACE=1 node tools/test.mjs --minutes 5 tests/zone/rails-hold.test.ts -- -t 'leaps at every edge of a floor' --disableConsoleIntercept
+```
+
+### V03 · Through the car door
+
+The original coach reaches z = 73.90. The new last step started at z = 73.35, inside its body. A test caught the overlap. In `7e13d2cd` the step starts at z = 74.02 and its lamp, handrail and cane case stay on the lookout. The edge sweep including this change and the open temple (`46124daa`) covers 1,167 edges, with 341 leaps, 197 net interceptions and 11 long drops that let the player walk away. Four attempts did not move the character. The sweep recorded no death, trap, reset or endless fall.
+
+On 29 December the V03 route changes through `7e13d2cd` were built in isolation over the same `8a68d5ad6` page. **All six fresh starts boarded with 100 HP.** The run continued until the inspection conversation began in M1. The same older HUD is visible on both sides of the comparison. The coach interior and subsequent HUD changes have their own checks.
+
+| Chrome layout | Before | Straight after | Settled with Get in | Feet at rest | Missed on purpose, net to gate | Elapsed to Get in after a miss |
+| --- | --- | --- | ---: | --- | ---: | ---: |
+| Desktop | [Under the tread](firstwalk-before-desktop.jpg) | [On the landing](firstwalk-after-desktop.jpg) | 7.57 s | −10.25, 249.23, 76.21 | 18.13 s | 23.12 s |
+| Portrait | [Under the tread](firstwalk-before-portrait.jpg) | [On the landing](firstwalk-after-portrait.jpg) | 7.79 s | −10.25, 249.23, 75.89 | 20.33 s | 25.50 s |
+| Landscape | [Under the tread](firstwalk-before-landscape.jpg) | [On the landing](firstwalk-after-landscape.jpg) | 7.79 s | −10.25, 249.23, 76.00 | 20.74 s | 25.91 s |
+
+On a [deliberate miss](../../../../../tools/v3/firstwalk-miss.mjs), jump the west rail near z = 116.8. Feet first touch at y = 231.58. The tracker names the crossing and the stair. Cross to the amber stitching on the east side, follow it south to the gap in the rail and turn right. Climb beside the southern, western and northern walls. Turn left round the stalls and cross to the gate. The return clock stops at z = 86.5. No map, flight, rescue or reset was used.
+
+These are repeatable input runs with scripted landmarks, including Chrome touch emulation. The independent unassisted starts and the physical phone check still need their own evidence.
