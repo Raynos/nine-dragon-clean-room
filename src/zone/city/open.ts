@@ -28,6 +28,7 @@ import { lightAt, stairLamps } from './stair-lamps';
 import { StairBodies } from './stair-bodies';
 import { Pools } from './pools';
 import { Shower } from './shower';
+import { StreetHour } from './street-hour';
 import { Dress } from './dress';
 import { Soles } from '../../look/light/soles';
 import { Contact } from '../../yard/contact';
@@ -69,9 +70,10 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   /* (first the cards: the marks are made anew by it) */ settle(done); const { marks, mark } = marksFor(at, firstAt(at, host.told)), from = marks[mark]!.at; /* (on a phone once the city is unpacked) */ if (!host.told.phone) begins(from, { phone: false, done }); void heroParts(); sheetsAhead(); if (!host.told.phone) void begunAll().then(districtsHere);
   /* (1.2 MB that only whoever walks or fights needs: after the files the street is built of, and in before he himself is) */ const floors = districtsIn.then(() => waysOf(now.city)); floors.catch(() => undefined); /* (and then whoever comes in first after the cover) */ /* (not on a phone: there one is finished before the next begins) */ if (!host.told.phone) void Promise.all([floors, host.screen.wear.scans.all]).then(() => { beginsNext(from, { phone: host.told.phone, done }); }, () => undefined);
   const land = landOf(now.city), rails = edgesOf(now.city), goesOn = host.told.phone ? Promise.resolve(null) : rowsOf(now.city), { file, built, roofs } = await takes(); took('file'); if (host.told.phone) { begins(from, { phone: true, done }); void begunAll().then(districtsHere); } hollows(built.geo.solids); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
-  const day = new Day(file.light), clock = Number(new URLSearchParams(location.search).get('clock') ?? 18.64), seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
+  const sky = new StreetHour(host.told.hour, new URLSearchParams(location.search).get('clock'));
+  const day = new Day(file.light), clock = sky.now, seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
-  if (clock > 8 && clock < 16) day.now = 'noon';
+  day.now = sky.plain;
   const climbs = stairLamps(file.city.pieces, CARDS.flatMap((c) => c.covers ?? [])), hung = climbs.map((l) => lightAt(l)); if (hung.length) day.pools = new Pools([{ lamps: hung }]);
   const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.shines, Object.values(CLOSE)[0]?.(screen.wear))), { renderer, camera, tier, seen, land: await land }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
   ground.phys.addStatic(await rails); /* (railings on the city's own ground, where no district is: side-rails.ts) */ ground.phys.addStatic(await bodiesOf(NOBODYS)); /* (`air`: the page keeps its cover until the lamps are in. It asked for this and got nothing in the city: a place he came to for the first time stood there unlit for four seconds) */ /* (the dark under everybody's feet: without it he hung over the floor in every street. There was none in the city until 25 December 2026) */ const soles = new Soles({ far: 12, ray: (x, y, z, _x, _y, _z, far) => ground.phys.below(x, y, z, far)?.t ?? far, inside: () => false }); day.dark?.clear(soles.shade.material); scene.add(soles.mesh);
@@ -96,7 +98,12 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   let drawn = 0; const ahead = aheadOf(screen, scene, camera, () => day.dark?.scenePass, () => drawn), behind = new Behind(renderer, camera, () => day.dark?.scenePass);
   const view: Scenery = {
     flash, scene, light, dark: day.dark, ready: true, makes: ahead.makes, anew: () => { day.set(day.now); /* (and the shade of the districts' own sun: without it the evening sun shone through the houses, orange, for the first second) */ atOnce(dress.air.hours.sun); },
-    draw(dt) { dress.film = !!light.film; dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); ground.painted?.draw(camera.position, dt); bodies.draw(camera.position); soles.frame(scene, camera.position); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; moving?.draw(camera, feet, dt, { wind: dress.air.storm.now.wind, blows: blowing(dress.air.storm.now), station: [away(camera.position, STATION.box), there(STATION.id), there('kitchen-line')], power: dress.air.power.here(camera.position) }); day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
+    draw(dt) {
+      if (sky.tick(dt)) {
+        dress.air.hours.set(sky.now, dress.air.storm.now);
+        if (day.now !== sky.plain) day.set(sky.plain);
+      }
+      dress.film = !!light.film; dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); ground.painted?.draw(camera.position, dt); bodies.draw(camera.position); soles.frame(scene, camera.position); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; moving?.draw(camera, feet, dt, { wind: dress.air.storm.now.wind, blows: blowing(dress.air.storm.now), station: [away(camera.position, STATION.box), there(STATION.id), there('kitchen-line')], power: dress.air.power.here(camera.position) }); day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
     stop() { stopped = true; moving?.dispose(); looksThrough(null); behind.dispose(); forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); bodies.end(); scene.remove(soles.mesh); soles.dispose(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };
   looksThrough(camera); const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
