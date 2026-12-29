@@ -162,6 +162,27 @@ export default {
       /* (from a roof he may have got up on there is often no way on foot: then one with a leap down) */ if (a && b) nav.ask!(a, b, (path) => { one.foot = !!path?.length; if (path?.length) comes(path); else nav.ask!(a, b, comes, false, MOST); }, true, MOST);
     };
     /** the next corner on the way to `at`; that itself where there is no way; null while nobody knows yet */
+    /** On a mound over paving, the first node can sit directly under his feet.
+     *  Keep that bearing down a continuous slope to the same paving. A ledge,
+     *  another storey, or a wall gives no such way down. */
+    const downSlope = (p: Vec, first: Vec): Vec | null => {
+      const { phys } = fight as Partial<typeof fight>, drop = p.y - first.y;
+      if (!phys || drop < FEET || drop > UNDER[1]) return null;
+      const x = first.x - p.x, z = first.z - p.z, d = Math.hypot(x, z);
+      if (d < 0.05 || d > 0.4 || nav.nearest(p, FEET)) return null;
+      let y = p.y;
+      for (let m = 0.5; m <= 3; m += 0.5) {
+        const a = p.x + x * m / d, b = p.z + z * m / d;
+        const hit = phys.cast(a, y + 0.25, b, 0, -1, 0, 0.75);
+        if (!hit || hit.t < 0.2) return null;
+        y += 0.25 - hit.t;
+        if (m < FEET || Math.abs(y - first.y) > 0.15) continue;
+        const end = { x: a, y, z: b };
+        if (nav.nearest(end, 0.4) && nav.lineClear(first, end) && !barred(p, end)) return end;
+        break;
+      }
+      return null;
+    };
     const led = (at: Vec): Vec | null => {
       const p = hero.pos, treads = !!onFold(p, TREADS), key = keyed(at), has = ways.get(key), w = has?.way; if (has) has.used = clock; /* (from here on he waits for it himself) */ if (has?.soon) { has.soon = false; has.at = { ...p }; has.since = clock; if (has.waits) has.asked = clock; } if (has && gap(p, has.at) > 1) { has.at = { ...p }; has.since = clock; }
       /* (whoever hangs at a corner gets his way anew from there, once for each spot; and again if he still hangs much later) */ const hangs = !!has && clock - has.since > HANGS && (gap(p, has.from) > 1 || clock - has.asked > STUCK) && /* (on a folded stair the way anew is the same way) */ !(treads && (w?.corners[has.to] as Leg | undefined)?.fold && clock - has.asked < STUCK), off = hangs || (w ? astray(w, p) > OFF : !has || (clock - has.asked > 3 && gap(p, has.from) > 4));
@@ -170,7 +191,13 @@ export default {
       }
       const now = ways.get(key); if (!w || !has) return now && !now.waits ? (sees(at) ? at : out(at, now.close)) : null; /* (he is far from the old way, and the new one isn't there yet) */ if (now?.waits && astray(w, p) > OFF) return null; const all = w.corners as readonly Leg[], s = w.along(p); if (sees(at) && w.long - s > gap(p, at) * ROUND + SEES[0] && !(treads && rises(at))) return at; const real = (i: number): number => { while (all[i]?.mid) i++; return i; }, clear = (i: number): boolean => { if (treads && all[i]!.fold) return true; const a = nav.nearest(p, 1); return !a || (nav.lineClear(a, all[i]!) && !barred(p, all[i]!)); };
       /* (where a stair folds back on itself the flight behind the corner lies as near as his own: a corner is passed when he was at it, or is well past it) */ if (w.at[has.was]! - s > AGAIN) has.was = Math.max(0, w.at.filter((l) => l <= s).length - 1);
-      /* (beside the stair up the cliff to the Kite Roofs his way began at the foot of the flight, 3 m off, and the arrow lay on the landing over his head: four minutes in mission 16. Till he is on it, and not for ever) */ if (has.first && (gap(p, has.first) < FEET || astray(w, p) < FIRST[1] || clock - has.since > FIRST[2])) has.first = null; if (has.first) return has.first;
+      /* (beside the stair up the cliff to the Kite Roofs his way began at the foot of the flight, 3 m off, and the arrow lay on the landing over his head: four minutes in mission 16. Till he is on it, and not for ever) */ if (has.first && (gap(p, has.first) < FEET || astray(w, p) < FIRST[1] || clock - has.since > FIRST[2])) has.first = null;
+      if (has.first) {
+        if (hero.grounded && !treads && !all[0]?.fold && !all[1]?.fold && clock - has.since > STANDS &&
+            gap(p, at) > STEP && all[0] && gap(has.first, all[0]) < 0.05)
+          has.first = downSlope(p, has.first) ?? has.first;
+        return has.first;
+      }
       let i = real(has.was + 1); while (i < all.length && s - w.at[i]! > PAST) { has.was = i; i = real(i + 1); } 
       /* (off an edge the way goes down by a leap, and its next corner lies straight below him: that is no direction. Then to the one after it: where he comes down he is on the way again) */
       const below = (c: Vec): boolean => p.y - c.y > UNDER[1] && Math.hypot(c.x - p.x, c.z - p.z) < UNDER[0];
