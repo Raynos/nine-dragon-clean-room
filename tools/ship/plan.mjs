@@ -1,5 +1,6 @@
 // Reads the build plans' tables: which rows exist, what they need, and what state they are in.
-/** The plan we build: the open zone (rows O, D, M and A). */
+export const REMAKE = 'docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md';
+/** The open zone and earlier work have separate histories for matching names. */
 export const PLAN = 'docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-open-zone-PLAN.md';
 /** The one before it, kept for the names the new one doesn't have. Its D1 to D24 were other work: the new plan's count. */
 export const BEFORE = 'docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md';
@@ -24,7 +25,7 @@ const parts = (id) => { const [, letter, number, step] = id.match(/^([A-Z])(\d+)
 /** The rows a Needs cell names. "B7" means all of B7a to B7d, "G3–G5" all three. `unclear` holds what it cannot read. */
 export function needed(cell, all) {
   const ids = new Set(), unclear = [];
-  for (const part of cell.split(',').map((text) => text.trim()).filter((text) => text && !/^[–-]$/.test(text))) {
+  for (const part of cell.split(',').map((text) => text.trim()).filter((text) => text && !/^[—–-]$/.test(text))) {
     const match = part.match(/^([A-Z]\d+[a-z]?)(?:\s*[–-]\s*([A-Z]\d+[a-z]?))?$/);
     if (!match) { unclear.push(part); continue; }
     const from = parts(match[1]), to = parts(match[2] ?? match[1]);

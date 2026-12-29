@@ -61,3 +61,16 @@ test('the real plans can be read: every Needs cell of an open row names real row
   const unclear = [...real.values()].filter(({ state }: any) => state === 'Open').flatMap(({ id, needs }: any) => needed(needs, real).unclear.map((text: string) => `${id}: ${text}`));
   expect(unclear).toEqual([]);
 });
+
+test('the remake uses its own names, timeline and em dashes', () => {
+  const path = 'docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md';
+  const book = readFileSync(resolve(import.meta.dirname, '../..', path), 'utf8');
+  const table = rows(book);
+  expect([...table.keys()]).toEqual(Array.from({length: 17}, (_,i) => 'V' + String(i + 1).padStart(2,'0')));
+  expect([...table.values()].flatMap(({ needs }: any) => needed(needs, table).unclear)).toEqual([]);
+  const stub = '| Row | Work | Needs | State |\n|---|---|---|---|\n| V01 | Baseline | — | Open |\n| V06 | Save | V01 | Open |';
+  const older = { plan, since: 'aaaaaaa' };
+  expect(mayStart('V01', stub, log, false, older).yes).toBe(true);
+  expect(mayStart('V06', stub, log + '\nccccccc Start an earlier project (V01)', true, older).yes).toBe(false);
+  expect(mayStart('V06', stub, 'fffffff Complete the audit (V01)\n' + log, true, older).yes).toBe(true);
+});

@@ -35,7 +35,7 @@ function message(parts) {
   if (!/ \((?:[A-Z]\d+[a-z]?(?:, ?[A-Z]\d+[a-z]?)*|plan)\)$/.test(subject)) wrong.push('The subject ends with the row, such as (B4a). For the lead\'s own papers, (plan).');
   if (/co-authored-by/i.test(parts.join('\n'))) wrong.push('No co-author line.');
   if (wrong.length) throw new Refused(wrong.join('\n'));
-  const ends = ['Assisted-by: Claude:claude-opus-5-6'];
+  const ends = [process.env.CODEX_THREAD_ID ? 'Assisted-by: OpenAI Codex' : 'Assisted-by: Claude:claude-opus-5-6'];
   const body = parts.slice(1).join('\n\n').split('\n').filter((line) => !/^(Assisted-by|Claude-Session):/.test(line)).join('\n').trim();
   return [subject, body, ends.join('\n')].filter(Boolean).join('\n\n') + '\n';
 }

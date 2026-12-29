@@ -57,6 +57,24 @@ beforeEach(() => {
 afterEach(() => rmSync(home, { recursive: true, force: true }));
 
 describe('ship', () => {
+  it('identifies Codex and keeps session ids out of the public message', () => {
+    put('mine.txt', 'from Codex');
+    const done = spawnSync(process.execPath, [join(TOOLS, 'ship.mjs'), '-m', 'Save the opening (V01)', '--', 'mine.txt'],
+      { cwd: here, env: { ...process.env, CODEX_THREAD_ID: 'sensitive-value' } });
+    expect(done.status).toBe(0);
+    expect(git(here, 'log', '-1', '--format=%b')).toBe('Assisted-by: OpenAI Codex');
+  });
+
+  it('checks the V3 plan against its own history and respects the owner', () => {
+    const book = '| Row | Work | Needs | State |\n|---|---|---|---|\n| V01 | Saves | — | Open |\n| V06 | Visit | V01 | Open |';
+    fromBrowser('docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md', book);
+    const check = (row: string) => spawnSync(process.execPath, [join(TOOLS, 'may-start.mjs'), row], { cwd: here, encoding: 'utf8' });
+    expect(check('V01').status).toBe(0);
+    expect(check('V06')).toMatchObject({status:1,stdout:expect.stringContaining('V01: marked Open')});
+    fromBrowser('project/OWNER.md','pause');
+    expect(check('V01')).toMatchObject({status:1,stdout:expect.stringContaining('PAUSE')});
+  });
+
   it('commits the named file only, and leaves every other change as it was', () => {
     put('other.txt', 'half done\n');
     put('staged.txt', 'staged by somebody\n');
@@ -65,7 +83,7 @@ describe('ship', () => {
     put('mine.txt', 'mine\n');
     expect(ship('Add mine (B2)', 'mine.txt')).toMatchObject({ ok: true });
     expect(git(here, 'show', '--name-only', '--format=%s', 'origin/main')).toBe('Add mine (B2)\n\nmine.txt');
-    expect(git(here, 'log', '-1', '--format=%b')).toContain('Assisted-by: Claude:claude-opus-5-6');
+    expect(git(here, 'log', '-1', '--format=%b')).toContain(process.env.CODEX_THREAD_ID ? 'Assisted-by: OpenAI Codex' : 'Assisted-by: Claude:claude-opus-5-6');
     expect(git(here, 'status', '--short').split('\n')).toEqual(['M other.txt', 'A  staged.txt', '?? loose.txt']);
   });
 
