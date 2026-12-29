@@ -10,5 +10,6 @@ export const street = block('brass-bed', 'hanging-village', 16, 'Hanging Village
   ['bedroll', 'home', 'cut', 'gold-street', [-146.894, 325.13, -132.5, -90], 4.4, 4],
   ['whistle', 'home', 'cut', 'gold-street', [-147.20488, 325.13, -126.49983, -90.012], 4.4, 4],
   ['high-cot', 'route', 'court', 'gold-street', [-140.515, 325, -138.5, 90], 2.68, 2.55],
+  ['dye-pot', 'tailor', 'cut', 'gold-street', [-153.875, 325.13, -134, 90], 3.2, 3.1],
 ]);
 export const { card, rooms, work } = street;

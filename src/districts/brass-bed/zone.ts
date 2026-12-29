@@ -21,4 +21,7 @@ export const zone = neighbours(street, houses(), {
   'whistle': ['home', 'A little wind', 'Check the hollow post',
     'At three in the morning the wind plays a high E through that hole.',
     'My grandson puts a plum stone in it when he has an exam.'],
+  'dye-pot': ['trade', 'Sleeve before sunset', 'Unroll the wet edge',
+    'Pull the thread at this end and it falls into two sleeves.',
+    'The one in the sun will be a shade paler. I turn them at noon.'],
 });

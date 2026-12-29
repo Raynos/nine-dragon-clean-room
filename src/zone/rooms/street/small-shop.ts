@@ -22,7 +22,10 @@ export function smallShop(q: StreetSite, life: Life, seed: number): (() => Made)
   const { wide, deep, high, id, hole } = q, { trade: kind, warm, cloth } = life;
   const supply = benches[kind];
   const serving = kind === 'cakes' || kind === 'roast';
-  if (serving && q.construction !== 'cut' && q.construction !== 'court') return null;
+  // A cliff counter opens straight off the ledge. As with the narrow
+  // cut shops, set the hot board deep enough to enter with a tray.
+  const ledge = q.owner === 'hanging-village' && q.construction === 'rim';
+  if (serving && q.construction !== 'cut' && q.construction !== 'court' && !ledge) return null;
   if (q.purpose !== 'trade' || wide !== 3.2 || deep !== 3.1) return null;
   if (kind === 'barber') return () => {
     // The long footrest of the first chair used to snag a straight run
