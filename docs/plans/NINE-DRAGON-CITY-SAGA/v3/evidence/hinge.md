@@ -30,3 +30,16 @@ The [controller test](../../../../../tests/v3/hinge-walk.test.ts) uses the packe
 At 21 the work stops and the unused sample holds halfway open for nine city minutes. The panel stands on two rest blocks until six. During M18 the new street clears entirely. From the studio handoff on the last day through the crowd and The Other Uncle, the court stays free for the story. Mak, every lock and the original route remain under their existing authority. After the gate has opened and the street is clear, the east door has the same three witness cuts if the panel has been fitted or the rubbing taken.
 
 The [saved order checks](../../../../../tests/v3/hinge-orders.test.ts) resume the choices and every delivery, exercise each paid occurrence once and leave the rubbing unpaid. The [street test](../../../../../tests/v3/hinge-street.test.ts) opens and retires all five guests and the geometry three times. A button retained through retirement cannot advance an order. The [hands test](../../../../../tests/v3/hinge-hands.test.ts) also covers combat, a missing landing, the closed shift and a mistimed rubbing.
+
+The final walk test (`f008fcfd`) builds both forms of the gate with Station Road’s bridge and the packed floor. Approaches from x 74.04 and x 166.9 stopped short at the two locks. In the open version the player walked from the waiting rail out through the north gap, round slices 17–30, across the bridge end and back through door seven to the cuts at (162.75, 250.05, 139.21). The player kept the same health and used no jumps. Thirteen controller checks passed.
+
+## Cost of the street work
+
+At `11aaa345` the 14 suites below passed 56 tests. Run in the CPU queue from the project root with the current film under `.vite/films/`. To include the geometry figures, pass `env HINGE_COSTS=1` to the queue before `node`.
+
+```sh
+node tools/test.mjs tests/v3/hinge-*.test.ts tests/v3/neighbourhood.test.ts tests/zone/nameless.test.ts tests/zone/way-out.test.ts -- --silent=false
+node tools/types.mjs src/zone/neighbourhood/new-tower/ src/zone/open/hinge.ts tests/v3/hinge-*.test.ts
+```
+
+The [street measurement](../../../../../tests/v3/hinge-street.test.ts) counted 12,406 triangles resident across all options. For the resting, pin and fitted states at each stop it counted every visible part before frustum culling and added the largest object for each of four carriers, 1,252 triangles together. The guest bodies share the existing crowd budget and are excluded. The table peaked at 16 meshes and 8,100 triangles, the shelf at 16 and 7,836. Charging a second pass for each one gives a maximum 32 calls and 16,200 triangles in the sample. These are local estimates against the [historical part allowance](../CITY.md#the-cost-of-a-street). The whole frame still needs its own measurement.
