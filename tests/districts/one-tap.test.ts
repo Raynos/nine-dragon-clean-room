@@ -4,7 +4,9 @@ import { afterEach, expect, it } from 'vitest';
 import type { Game, Playing } from '../../pages/one/types';
 import { event, OneTap, TAP_RULES, WHO } from '../../src/districts/the-well/event';
 import { at, placeOf, Queues, ringOf } from '../../src/districts/the-well/queue';
-import { CANS, row, SLICE, upBy } from '../../src/districts/the-well/tap-things';
+import { bench, CANS, rack, RACK, row, SEAT, SLICE, upBy } from '../../src/districts/the-well/tap-things';
+import { indoors } from '../../src/districts/the-well/indoors';
+import { AT, on } from '../../src/districts/the-well/where';
 import { RUN } from '../../src/districts/the-well/tins';
 import { GridNav, type Nav } from '../../src/foes/nav';
 import { Shape } from '../../src/look/parts/shape';
@@ -25,6 +27,22 @@ afterEach(() => { street.event = null; street.posts.clear(); });
 it('a hundred cans a row are one drawing, that grows shorter from its front', () => {
   for (const side of [0, 1] as const) { const s = new Shape(); row(side)(s); expect(s.build().index!.count % CANS).toBe(0); expect(upBy(side, SLICE - 1)).toBeCloseTo(0); expect(Math.sign(upBy(side, 60))).toBe(side ? 1 : -1); }
 });
+it('all the hanging tins and slats leave a 2.3 m clinic door and a straight walk into it', () => {
+  const {door} = indoors.find(c => c.id === 'rope-burn')!;
+  const s = new Shape(); row(0)(s); rack(s);
+  s.at(on(SEAT.deg,SEAT.r,0),SEAT.deg+180,() => bench(s));
+  let lowest = Infinity;
+  s.each((a,b,c) => {
+    for (const [x,y,z] of [a,b,c]) {
+      const dx = x + AT.x - door.at[0], dz = z + AT.z - door.at[2];
+      const side = dx * Math.cos(door.out) - dz * Math.sin(door.out);
+      const out = dx * Math.sin(door.out) + dz * Math.cos(door.out);
+      if (out > -.1 && out < 3 && Math.abs(side) <= 1.5) lowest = Math.min(lowest,y);
+    }
+  });
+  expect(lowest).toBeGreaterThan(2.3);
+  expect(lowest).toBeLessThanOrEqual(RACK.deck);
+});
 it('nobody stands in anybody else, in the queues or round the tap', () => {
   const apart = (all: { x: number; z: number }[], least: number): void => { for (const [i, a] of all.entries()) for (const b of all.slice(i + 1)) expect(flat(a, b)).toBeGreaterThan(least); };
   apart([0, 1].flatMap((side) => Array.from({ length: 8 }, (_, n) => placeOf(side as 0 | 1, n, n).at)), 0.42); apart(Array.from({ length: 16 }, (_, n) => ringOf(n).at), 0.38);
@@ -41,7 +59,7 @@ async function place(o: { deg?: number; film?: boolean; shelf?: SaveShelf; cross
   const zone = await Open.begin(base, [{ id: 'one', async begin(z: Zone) { if (o.crossing) z = Object.create(z, { beside: { value: true } }); const plays = z.plays.bind(z); z.plays = (p, then) => { played = p; return o.film === false ? false : plays(p, then); }; tap = await OneTap.of(z, () => { big.mends(); }); big = new Big(z, { ...event, level: 1, first: 1 }, tap); return { tick: (dt) => { big.tick(dt); }, draw: () => { big.draw(0); }, end: () => { big.end(); } }; } }]);
   const tick = (): void => { zone.tick(1 / 60); r.tick(); for (const e of game.extras) e.tick?.(1 / 60); zone.draw?.(1 / 60); }, go = (secs: number, until?: () => boolean): boolean => { for (let i = 0; i < secs * 60; i++) { tick(); if (until?.()) return true; } return false; };
   const save = visit.file.mine.get(eventsPart), foes = () => r.fight.foes.filter((f) => f.alive && f.den.startsWith('the-well.one-tap')), kills = (): void => { for (const f of foes()) f.overboard(); };
-  return { r, holds, zone, hero, tap, big, go, save, sounds, visit, foes, kills, played: () => played, use: () => zone.playing.use?.() as { word: string; press(): void } | undefined };
+  return { r, holds, zone, hero, tap, big, go, save, sounds, visit, foes, kills, scene:game.scene, played: () => played, use: () => zone.playing.use?.() as { word: string; press(): void } | undefined };
 }
 it('comes, waits for him, and he turns the water on', async () => {
   const s = await place(); expect(s.go(6, () => s.big.on)).toBe(true); expect(street.event).toBe('one-tap'); expect(s.tap.phase).toBe('sign'); s.hero.teleport(at(-65.4, 36.2, 0.05), 0); s.go(0.4); expect(s.use()?.word).toBe('Turn on the tap'); s.use()!.press(); s.go(3); expect(s.tap.phase).toBe('runs'); expect(s.tap.filled).toBeGreaterThan(1);
@@ -104,14 +122,22 @@ it('one can brings the existing toll yard back on return without a second wave o
   };
   const first = await yard();
   expect(first.go(6,()=>first.big.on)).toBe(true);
+  const bucket = first.scene.getObjectByName('one-tap/sling')!;
+  expect(bucket.visible).toBe(true);
+  expect(bucket.position.y-AT.y).toBeCloseTo(RACK.deck);
   first.hero.teleport(at(-65.4,35.6,.05),0); first.go(.3);
   expect(first.r.fight.dens.of(id)[0]?.awake).toBe(false);
   first.use()!.press();
   expect(first.go(3,()=>first.tap.filled>=1)).toBe(true);
   expect(first.tap.save()).toMatchObject({ progress:1,load:'yard',threats:[] });
+  expect(bucket.position.y-AT.y).toBeCloseTo(.472,1);
+  const cord = first.scene.getObjectByName('one-tap/cord')!;
+  expect(cord.position.y-cord.scale.y).toBeCloseTo(bucket.position.y+.42);
   first.zone.end();
+  expect(first.scene.getObjectByName('one-tap/rack')).toBeUndefined();
   const back = await yard(); back.hero.teleport(at(-65.4,35.6,.05),0);
   expect(back.go(1,()=>back.r.fight.dens.of(id)[0]?.awake===true)).toBe(true);
+  expect(back.scene.getObjectByName('one-tap/sling')!.position.y).toBeCloseTo(bucket.position.y,1);
   expect(back.foes()).toHaveLength(0);
   back.r.fight.dens.of(id)[0]!.overboard();
   expect(back.go(3,()=>back.tap.save().load==='can')).toBe(true);

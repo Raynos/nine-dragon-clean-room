@@ -14,12 +14,38 @@ export function can(s: Shape, tint: RGB, grip = true): void {
   const w = 0.112; s.box([-w, 0, -w], [w, 0.355, w], { scan: 'metal-flaking', tint: [...tint], grime: 0.55, wet: 0.35 }, { bevel: 0.014 }); if (grip) s.tube([[-w * 0.7, 0.35, 0], [-w * 0.7, 0.42, 0], [w * 0.7, 0.42, 0], [w * 0.7, 0.35, 0]], 0.011, P.wood, 5);
 }
 export const canTint = (side: Side, k: number): RGB => TINTS[side]![Math.floor(hash2(k + side * 300, 8) * 4)]!;
+/** The clinic door is under the first row. The stand below the pulley is beside the tiled trough, clear of the return path. */
+export const RACK = { deck: 2.55, pulley: 3.48, deg: -63.91, r: 37.82 };
+export const SEAT = { deg: -67.94, r: 37.33 };
+export function rack(s: Shape): void {
+  const { deck, pulley, deg, r } = RACK;
+  for (let i = 0; i < 17; i++) {
+    const q = -63.3+i*STEP;
+    s.at(on(q,37.5,deck),q,() => {
+      s.box([-.112,-.053,-.335],[.112,0,.335],P.planks,{bevel:.005});
+    });
+    if (i % 4 === 0) {
+      s.tube([on(q,38.66,deck+.65),on(q,37.165,deck-.055),on(q,38.66,deck-.055)],.026,P.iron,6);
+      s.tube([on(q,37.165,deck),on(q,37.165,deck+.88)],.023,P.iron,6);
+    }
+  }
+  for (const h of [deck+.085,deck+.53,deck+.895]) {
+    s.tube(Array.from({length:10},(_,i)=>on(-63.49+i*.68,37.165,h)),.023,h>deck+.8 ? P.red : P.iron,6,true);
+  }
+  s.tube([on(deg,38.67,pulley),on(deg,r-.15,pulley)],.038,P.iron,7,true);
+  s.tube([on(deg,r+.061,pulley),on(deg,r-.061,pulley)],.096,P.brass,10,true);
+  // A fixed lower landing for the tin, no part on the walk.
+  s.at(on(deg,r,.472),deg,() => {
+    s.box([-.145,-.055,-.148],[.145,0,.72],P.wood);
+    s.tube([[0,-.05,-.09],[0,-.426,.64]],.024,P.iron,6);
+  });
+}
 /** One street's hundred, two wide and three high, the front of the row first and the topmost before what it stands on: so a row grows shorter from its
  *  front by leaving out the first ones, and it is one draw. Drawn round the tower's middle, so that turning it moves it up along the street */
-/* BEFORE THE EVENT OPENS (event.ts, `shut`): the first row runs from -63.3 to -57.5 degrees, right across the open door of the doctor's room (-65.2 to -58.6 with a metre on either side) */
 const ROWS = [{ first: -63.3, way: 1, r: [37.38, 37.63] }, { first: -67.1, way: -1, r: [33.72, 33.47] }] as const;
 export function row(side: Side): (s: Shape) => void {
-  const { first, way, r } = ROWS[side]; return (s) => { for (let k = 0; k < CANS; k++) { const n = Math.floor(k / SLICE), up = 2 - Math.floor((k % SLICE) / 2), deg = first + way * STEP * n, j = (q: number): number => hash2(k + side * 211, q) - 0.5; s.at(on(deg, r[k % 2]! + j(1) * 0.02, 0.05 + up * 0.357), deg + j(2) * 9 + (up ? 0 : j(3) * 6), () => { can(s, canTint(side, k)); }); } };
+  const { first, way, r } = ROWS[side], base = side ? .05 : RACK.deck;
+  return (s) => { for (let k = 0; k < CANS; k++) { const n = Math.floor(k / SLICE), up = 2 - Math.floor((k % SLICE) / 2), deg = first + way * STEP * n, j = (q: number): number => hash2(k + side * 211, q) - 0.5; s.at(on(deg, r[k % 2]! + j(1) * 0.02, base + up * 0.357), deg + j(2) * 9 + (up ? 0 : j(3) * 6), () => { can(s, canTint(side, k)); }); } };
 }
 /** how far a row has moved up when so many of it are gone (degrees) */
 export const upBy = (side: Side, gone: number): number => -ROWS[side].way * STEP * Math.floor(Math.min(gone, CANS - 1) / SLICE);

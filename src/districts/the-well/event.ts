@@ -14,6 +14,7 @@ import { OWN } from '../../foes/kinds';
 import type { Den } from '../../foes/dens';
 import type { Foe } from '../../foes/foe';
 import { hairOf } from '../../hero/cuts';
+import { P } from '../../look/hall/paints';
 import type { Outfit } from '../../hero/garments';
 import type { RGB } from '../../look/things/make';
 import { PAGE } from '../../sound/page';
@@ -29,7 +30,7 @@ import { Cast } from '../../zone/stories/cast';
 import { Props } from '../../zone/stories/props';
 import type { Role } from '../../zone/stories/story';
 import { at, CHALK, Queues, TAPS, Waiter } from './queue';
-import { bench, can, CANS, canTint, chain, chalk, FRONT, padlock, red, roof, row, stream, upBy } from './tap-things';
+import { bench, can, CANS, canTint, chain, chalk, FRONT, padlock, RACK, rack, red, roof, row, SEAT, stream, upBy } from './tap-things';
 import { cans } from './tap';
 import { type Tins, tins } from './tins';
 import { AT, RAD } from './where';
@@ -70,12 +71,19 @@ export class OneTap implements Staged {
     const props = new Props(o.game), cast = new Cast(o.game), one = new OneTap(o, mends, props, cast), T = one.things, floor = cast.floor(TAP.x, TAP.z, TAP.y), up = floor - AT.y;
     T.rowA = props.add(row(0), AT); T.rowB = props.add(row(1), AT); T.ten = props.add(cans, AT); T.chalk = props.add(chalk(false), { ...AT, y: floor + 0.008 }); T.bold = props.add(chalk(true), { ...AT, y: floor + 0.009 }); for (const [name, draw] of [['stream', stream], ['chain', chain], ['red', red]] as const) T[name] = props.add(draw, SPOUT, OUT);
     T.fills = props.add((s) => { can(s, canTint(0, 3)); }, at(TAPS.deg, 38.2, 0.07), OUT); T.lies = props.add((s) => { s.at([0, 0.022, 0], 0, () => { padlock(s); }); }, { ...at(-66.3, 35.2), y: floor }, 0.7); T.lies.rotation.x = -Math.PI / 2;
-    T.bench = props.add(bench, at(-61.9, 38.2, up), (-61.9 + 180) * RAD); T.roof = props.add(roof, at(-64, 38.62, 2.95), (-64 + 180) * RAD); for (let i = 0; i < 6; i++) T[`can${i}`] = props.add((s) => { can(s, canTint((i % 2) as 0 | 1, i * 7 + 2)); });
+    T.rack = props.add(rack,AT);
+    T.sling = props.add(s => can(s, canTint(0,5)),at(RACK.deg,RACK.r,RACK.deck),OUT);
+    T.cord = props.add(s => s.tube([[0,0,0],[0,-1,0]], .012, P.red, 5), at(RACK.deg,RACK.r,RACK.pulley));
+    for (const id of ['rack','sling','cord']) T[id]!.name = 'one-tap/' + id;
+    T.bench = props.add(bench, at(SEAT.deg, SEAT.r, up), (SEAT.deg + 180) * RAD);
+    T.roof = props.add(roof, at(-64, 38.62, 2.95), (-64 + 180) * RAD);
+    for (let i = 0; i < 6; i++) T[`can${i}`] = props.add((s) => { can(s, canTint((i % 2) as 0 | 1, i * 7 + 2)); });
     for (const [who, { face, ...role }] of Object.entries(WHO)) {
       await cast.makes(who, role as Role, () => Promise.resolve()); const s = cast.get(who); s.looks = null; if (face && typeof document !== 'undefined') await headed(s.body, face); one.warm.adds(s.body.group, () => { s.draw(0); });
     }
     // (all of it is drawn beforehand, a mesh in a picture, and not when it begins; so are the bodies of the gang)
-    for (const g of Object.values(T)) one.warm.adds(g); void o.game.readies?.({ cleaver: 2, runner: 1, docker: 2 })?.catch(() => undefined); for (const w of one.sits) { const n = one.sits.indexOf(w), deg = -61.9 + (n ? -0.62 : 0.62); w.put({ at: at(deg, 38.05), facing: (deg + 180 + (n ? 24 : -24)) * RAD }); w.doing = 'sit'; w.seat = 0.45; w.job = 'sit'; w.pose = n ? 'chats' : 'fan'; w.holds = n ? [] : ['fan']; }
+    for (const g of Object.values(T)) one.warm.adds(g); void o.game.readies?.({ cleaver: 2, runner: 1, docker: 2 })?.catch(() => undefined);
+    for (const w of one.sits) { const n = one.sits.indexOf(w), deg = SEAT.deg + (n ? -0.62 : 0.62); w.put({ at: at(deg, SEAT.r-.15), facing: (deg + 180 + (n ? 24 : -24)) * RAD }); w.doing = 'sit'; w.seat = 0.45; w.job = 'sit'; w.pose = n ? 'chats' : 'fan'; w.holds = n ? [] : ['fan']; }
     one.cleanup.push(brings(o.game.scene, { on: 'the-well', box: { min: { x: TAP.x - 14, y: TAP.y - 1, z: TAP.z - 14 }, max: { x: TAP.x + 14, y: TAP.y + 3, z: TAP.z + 14 } }, wakes: 30, now: () => { if (one.guests) one.come += 0.34; return one.who(); } })); return one;
   }
   /** who is there now, for the street's crowd */
@@ -226,7 +234,7 @@ export class OneTap implements Staged {
     if (this.stage === to) return; this.stage = to; for (const n of ['red', 'bench', 'roof']) this.show(n, to === 'won'); this.show('ten', to !== 'won'); this.show('bold', to === 'left'); this.show('chain', to === 'lost' && this.mending === 'no'); if (to !== 'lost') { this.o.offers([]); this.mending = 'no'; }
     if (to === 'won') this.show('lies', false); if (to === 'lost') { this.carries.forEach((w, i) => { w.put({ at: at(-76 + i * 9, 36.1), facing: 0 }); }); this.asksLock(); }
   }
-  private get unseen(): boolean { const { fight } = this.o; return this.ears > 45 || (!fight.seesAt({ ...TAP, y: TAP.y + 1 }) && !fight.seesAt({ ...at(-61.9, 38), y: TAP.y + 1 })); }
+  private get unseen(): boolean { const { fight } = this.o; return this.ears > 45 || (!fight.seesAt({ ...TAP, y: TAP.y + 1 }) && !fight.seesAt(at(SEAT.deg, SEAT.r, 1)) && !fight.seesAt(at(-61.9,37.5,RACK.deck))); }
   private asksLock(): void { if (this.mending !== 'no') return; const { o } = this; o.marks([{ id: 'one-tap', kind: 'goal', at: TAP, name: 'The padlock' }]); o.offers([{ id: 'one-tap-lock', at: at(TAPS.deg, 37.5, 0.9), reach: TAP_RULES.reach, word: 'Break the padlock', hold: 2.5, press: () => { this.breaks(); } }]); }
   private breaks(): void { if (this.mending !== 'no') return; this.mending = 'broken'; const { o } = this; o.offers([]); o.game.sound('steel_snap', { ...SPOUT, y: SPOUT.y + 1 }); this.show('chain', false); this.show('lies', true); this.last = this.sends(['cleaver', 'docker'], false); }
 
@@ -244,7 +252,7 @@ export class OneTap implements Staged {
     if (this.stage === 'lost') this.lost(dt); this.water(0);
   }
   /** they are all gone, and with them what they brought */
-  private empties(): void { this.phase = 'rest'; this.guests = false; this.cast.hide(S, B); for (const n of ['rowA', 'rowB', 'fills', 'stream', 'chalk', 'lies', ...Array.from({ length: 6 }, (_, i) => `can${i}`)]) this.show(n, false); this.filled = 0; }
+  private empties(): void { this.phase = 'rest'; this.guests = false; this.cast.hide(S, B); for (const n of ['rowA', 'rowB', 'rack', 'sling', 'cord', 'fills', 'stream', 'chalk', 'lies', ...Array.from({ length: 6 }, (_, i) => `can${i}`)]) this.show(n, false); this.filled = 0; }
   /** three go up and down with cans from two rings below, and past a tap that has water */
   private lost(dt: number): void {
     this.carries.forEach((w, i) => { if (w.stands) { const back = w.laden; w.laden = !back; w.goes(back ? [at(-74, 35.4), at(-66, 35), at(-56, 36), at(-49.6 + i, 36.6)] : [at(-56, 36.6), at(-66, 36), at(-74, 36.4), at(-83 - i, 37)], (back ? -140 : 20) * RAD, 0.95 + i * 0.1); } w.tick(dt, this.hero, []); w.pose = w.laden ? 'bag' : null; });
@@ -253,6 +261,14 @@ export class OneTap implements Staged {
     const { dens } = this.o.fight; if (this.mending === 'broken' && (dens.cleared(this.last) || (dens.of(this.last).length > 0 && !this.men(this.last).some((f) => !f.yielded)))) { this.clears = 6; this.o.marks([]); this.mends(); this.mending = 'no'; }
   }
   private rows(dt: number): void {
+    // A tin comes down as the other queue draws. The same measure that stops at the
+    // padlock stops this line. On a return the tin is already level with its saved turn.
+    const { rack, sling, cord } = this.things;
+    rack!.visible = true;
+    const height = .472 + (RACK.deck-.472) * (.5+.5*Math.cos(Math.min(this.filled,TAP_RULES.peace)*Math.PI));
+    sling!.position.y = AT.y + height;
+    cord!.scale.y = RACK.pulley - height - .42;
+    sling!.visible = cord!.visible = this.filled < TAP_RULES.peace;
     for (const side of [0, 1] as const) {
       const g = this.things[side ? 'rowB' : 'rowA']!, gone = Math.min(CANS, Math.floor((this.filled + side) / 2)), mesh = g.children[0] as THREE.Mesh, each = (mesh.geometry.index?.count ?? 0) / CANS; mesh.geometry.setDrawRange(gone * each, Infinity); if (gone >= CANS) g.visible = false;
       const want = upBy(side, gone), now = this.rowAt[side]!; this.rowAt[side] = dt ? now + clamp(want - now, -0.6 * dt, 0.6 * dt) : want; g.rotation.y = this.rowAt[side]! * RAD;
