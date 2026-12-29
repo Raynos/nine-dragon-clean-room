@@ -45,6 +45,7 @@ export interface Shop {
   /** what he would get for a thing out of his bag, and the sale. Left out: this shop buys nothing */ worth?(id: number): number; sell?(id: number): boolean;
   /** it takes scrap too, at so many coins each. Left out: it does not */ scrap?: { each: number; sell(n: number): boolean };
   /** a smith: what the next step of a thing costs and gives (worn or in the bag), null: it can't go further; and doing it */ improve?: { cost(id: number): { coins: number; parts: number; does: string } | null; do(id: number): boolean };
+  /** Leave the counter to practise with the smith, even if the shelf is empty. */ practice?: { word: string; start(): void };
   /** the window has been shut, and `mmo.shop` is null again */ left?(): void;
 }
 /** Something he has on him for a while */
@@ -57,6 +58,7 @@ export interface Item { id: string; name: string; picture: PictureId; count: num
 /** One thing he found, as the bag shows it */
 export interface Thing {
   id: number; name: string; quality: Quality; picture: PictureId; slot: 'blade' | 'bow' | 'coat' | 'boots' | 'module'; level: number;
+  /** A story reward he must keep. */ protected?: boolean;
   /** what it is worth: '+4 health' */ does: string; /** where it was got, or what it is made of */ about: string;
   /** in the bag: against what he wears there, 1 better, 0 the same, -1 worse, and in words: '3% more damage' */ better?: -1 | 0 | 1; than?: string;
 }
