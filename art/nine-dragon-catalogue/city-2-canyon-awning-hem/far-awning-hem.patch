@@ -1,0 +1,88 @@
+diff --git a/src/page/cells.ts b/src/page/cells.ts
+index 4ecfe6d..9c01d72 100644
+--- a/src/page/cells.ts
++++ b/src/page/cells.ts
+@@ -151,11 +151,12 @@ export class Cells {
+   holding(kind: 'of' | 'room', name: string): Iterable<CellId> { return this.by.get(`${kind} ${name}`) ?? []; }
+   solid(id: CellId): CellData { return this.data.get(id)!; }
+   /** the most that `make` can come to with those left out */
+-  most(id: CellId, absent: (b: BoxCol) => boolean): { vertices: number; indices: number } { const c = this.data.get(id)!, n = c.boxes.reduce((k, b) => k + (absent(b) ? 0 : 1), 0), land = c.tris?.idx.length ?? 0; return { vertices: n * 24 + land, indices: n * 36 + land }; }
++  most(id: CellId, absent: (b: BoxCol) => boolean, replace?: ReadonlyMap<BoxCol, readonly BoxCol[]>): { vertices: number; indices: number } { const c = this.data.get(id)!, n = c.boxes.reduce((k, b) => k + (absent(b) ? 0 : replace?.get(b)?.length ?? 1), 0), land = c.tris?.idx.length ?? 0; return { vertices: n * 24 + land, indices: n * 36 + land }; }
+   /** `absent`: blocks to leave out of the picture (Physics.absent) */
+-  make(id: CellId, absent?: (b: BoxCol) => boolean): PageCell {
++  make(id: CellId, absent?: (b: BoxCol) => boolean, replace?: ReadonlyMap<BoxCol, readonly BoxCol[]>): PageCell {
+     const c = this.data.get(id)!, [i, j, k] = id.split(',').map(Number), s = M.cellSize, half = (Math.ceil(M.cubeSize / s) * s) / 2;
+-    const mesh = joinMesh(absent ? c.boxes.filter((b) => !absent(b)) : c.boxes, c.tris, [(i + 0.5) * s - half, (j + 0.5) * s, (k + 0.5) * s - half]);
++    const boxes = absent ? c.boxes.filter((b) => !absent(b)) : c.boxes;
++    const mesh = joinMesh(replace ? boxes.flatMap((b) => replace.get(b) ?? [b]) : boxes, c.tris, [(i + 0.5) * s - half, (j + 0.5) * s, (k + 0.5) * s - half]);
+     /* (only the outer ones reach a side, and their own is up to 6 m past it) */ if ([i, k].some((n) => n <= 0 || (n + 1) * s >= half * 2)) squeeze(mesh.pos, mesh.at); return { ...c, mesh };
+   }
+ }
+diff --git a/src/zone/city/stream.ts b/src/zone/city/stream.ts
+index 193b3f6..841e6e4 100644
+--- a/src/zone/city/stream.ts
++++ b/src/zone/city/stream.ts
+@@ -23,6 +23,7 @@ import type { Ways } from '../../ways/bundle';
+ import { TileNav } from '../../ways/nav';
+ import { Wide } from '../../ways/wide';
+ import { Cleared } from './cleared';
++import { farAwnings } from './far-awnings';
+ import { inside, spread, type Box, type Card } from './district';
+ import type { Land } from './land';
+ import { roomOf } from './cut';
+@@ -100,8 +101,9 @@ export class CityGround {
+       add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); this.painted?.near(id, true); const t = this.ways?.tile(id); if (t) this.nav.put(id, t); },
+       remove: (id) => { this.far.isNear(id, false); drawing.remove(id); this.painted?.near(id, false); this.nav.drop(id); },
+     });
+-    const thin = phone ? THIN_PHONE : undefined, ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b, thin))]));
+-    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b, thin) || bare(b) || !!this.painted?.takes(b as Solid, true)).mesh; } }, drawing.whole(rooms), seen);
++    const awnings = farAwnings(cells, phone, globalThis.location?.search ?? '');
++    const thin = phone ? THIN_PHONE : undefined, ids = inOrder(cells.ids), rooms = new Map(ids.map((id) => [id, cells.most(id, (b) => !showsFar(b, thin), awnings?.get(id))]));
++    this.far = new FarView({ ids, all: true, make: (id) => { did('streets'); const bare = this.bareIn(id); return cells.make(id, (b) => phys.isGone(b.of ?? '') || !showsFar(b, thin) || bare(b) || !!this.painted?.takes(b as Solid, true), awnings?.get(id)).mesh; } }, drawing.whole(rooms), seen);
+   }
+   private ways: Ways | null = null;
+   /** The floors of whoever walks: they come after the ground, and must be in before anybody is put on it. The ground that is in gets its own at once, the rest with its cell. What was shut meanwhile is shut in them too (ways/nav.ts) */
+diff --git a/src/zone/city/far-awnings.ts b/src/zone/city/far-awnings.ts
+new file mode 100644
+index 0000000..82c2b23
+--- /dev/null
++++ b/src/zone/city/far-awnings.ts
+@@ -0,0 +1,38 @@
++// Canyon art trial: keep the stock canopy and add its existing near design's
++// shallow canvas valance only to the far render copy; never to a wall or collider.
++import type { BoxCol } from '../../core/physics';
++import type { CellId } from '../../core/space';
++import type { Cells } from '../../page/cells';
++import { thing, type RoofRow } from './roofs';
++
++const TARGETS: readonly [CellId, RoofRow][] = [
++  ['5,3,2', [5, 64.2, 192, -99.7, 93, 242]],
++  ['1,5,2', [5, -145.9, 332.1, -90.9, 178, 428]],
++];
++const same = (a: BoxCol, b: BoxCol): boolean => a.of === 'roofs' && !('near' in a) && !a.since && !a.was && !a.hull &&
++  a.x === b.x && a.y === b.y && a.z === b.z && a.hx === b.hx && a.hy === b.hy && a.hz === b.hz &&
++  a.rot?.x === b.rot?.x && a.rot?.y === b.rot?.y && a.rot?.z === b.rot?.z && a.rot?.w === b.rot?.w;
++
++export function farAwnings(cells: Cells, phone: boolean, query: string): ReadonlyMap<CellId, ReadonlyMap<BoxCol, readonly BoxCol[]>> | null {
++  if (phone || new URLSearchParams(query).get('farAwnings') !== 'hem') return null;
++  const results = new Map<CellId, ReadonlyMap<BoxCol, readonly BoxCol[]>>();
++  for (const [id, row] of TARGETS) {
++    if (!cells.has(id)) return null;
++    const dressed = new Map<BoxCol, readonly BoxCol[]>(), yaw = row[4] * Math.PI / 180;
++    for (const part of thing(row, () => 0).slice(4, 8)) {
++      const matches = cells.solid(id).boxes.filter((b) => same(b, part));
++      if (matches.length !== 1 || dressed.has(matches[0]!)) return null;
++      const panel = matches[0]!;
++      // Two continuous strips, segmented only along the original cloth colors.
++      // The stock canopy roof and all the existing supports stay as they are.
++      const edges = [-1, 1].map((side) => {
++        const z = side * (panel.hz - .02);
++        return { ...panel, x: panel.x + z * Math.sin(yaw), z: panel.z + z * Math.cos(yaw), y: panel.y - .105, hy: .10, hz: .028 };
++      });
++      dressed.set(panel, [panel, ...edges]);
++    }
++    if (dressed.size !== 4) return null;
++    results.set(id, dressed);
++  }
++  return results;
++}

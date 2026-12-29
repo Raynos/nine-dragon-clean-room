@@ -1,0 +1,27 @@
+{
+  "cells": 330,
+  "rows": 3277,
+  "perCell": [
+    {
+      "id": "5,3,2",
+      "stockTriangles": 10024,
+      "trialTriangles": 10120,
+      "delta": 96,
+      "extraBytes": 4992,
+      "inBakedFarList": null
+    },
+    {
+      "id": "1,5,2",
+      "stockTriangles": 11207,
+      "trialTriangles": 11303,
+      "delta": 96,
+      "extraBytes": 4992,
+      "inBakedFarList": null
+    }
+  ],
+  "otherCellsUnchanged": true,
+  "phoneByteIdentical": true,
+  "targetSolidRecordsUnchanged": true,
+  "nearHandoffHidesFar": true,
+  "wholeAddAccepted": true
+}
