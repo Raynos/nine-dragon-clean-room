@@ -12,6 +12,7 @@ type Method = Exclude<StreetSite['construction'], 'gallery'>;
 export type Lot = readonly [
   door: string, use: Use, wall: Method, approachedFrom: string,
   sill: readonly [x: number, y: number, z: number, degrees: number], clearWidth: number, clearDepth: number,
+  service?: readonly [side: number, inward: number],
 ];
 export interface StreetBlock {
   card: Card;
@@ -50,7 +51,14 @@ export function block(area: string, owner: string, number: number, name: string,
     const [high, width, height] = wide >= 5.6 ? [2.92, 2.4, 2.42] : wide >= 4.1 ? [2.72, 1.86, 2.32] : [2.58, 1.62, 2.24];
     return { id, area, owner, foot, turn, wide, deep, high, purpose, construction, rear, hole: { wide: width, high: height } };
   }));
-  const work = rooms.map(workAt), floors = rooms.map(walk);
+  const work = rooms.map((room, i) => {
+    const point = workAt(room), service = lots[i][7];
+    if (service) {
+      const [x, y, z] = atSite(room, service[0], .03, -service[1]);
+      point.at = { x, y, z };
+    }
+    return point;
+  }), floors = rooms.map(walk);
   const points = floors.flatMap(({ min, max }) => [[min.x, min.y, min.z], [max.x, max.y, max.z]] as V3[]);
   const card: Card = {
     id: area, partOf: owner, number, name, open: true, stops: {},
