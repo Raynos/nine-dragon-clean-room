@@ -19,6 +19,7 @@ import { again } from '../kitchen-line/again';
 import bodies from './bodies.json';
 import { card } from './card';
 import { crackSolids, drawCrack } from './crack';
+import { threshold, through } from './pass';
 import { strewn } from './strewn';
 import { fallen } from './fallen';
 import lit from './lit.json';
@@ -26,7 +27,7 @@ import { LANE_PLAN, ROOF_BRIDGE, SOUTH_STEPS } from './plans';
 import { beams, lowRoof, roofSolids } from './roofs';
 import { ROOF_PLAN, roofHomes, roofHomeSolids, roofThings } from './roof-homes';
 import { headSigns, headSolid, stairhead } from './stairhead';
-import { CARTS, cartThings, TAILOR, tailorThings, trade } from './trade';
+import { CARTS, cartThings, rack, TAILOR, tailorThings, trade } from './trade';
 
 /** mission 6 has it late in the afternoon; here it is evening, and every lamp is lit */
 /** (the rock has a ledge at just this height: paving laid level with it let its moss show through, in patches that moved with the lens) */
@@ -93,6 +94,7 @@ const own = (b: Block, down: boolean): void => {
     for (const [s0, s1] of PIERS) w.box([s0, .6, 4.3], [s1, 56, 4.57], PIER);
     // the hoarding: posts, and between them whatever was at hand
     for (const [k, [s0, q0, s1, q1]] of HOARDING.entries()) { const long = Math.hypot(s1 - s0, q1 - q0), n = Math.max(1, Math.round(long / 1.08)), wide = long / n; w.at([s0, 0, q0], Math.atan2(-(q1 - q0), s1 - s0) * 180 / Math.PI, () => {
+      if (k === 0) { through(w, long, IRON, SHEETS); return; }
       for (let i = 0; i < n; i++) { const r = ((i * 37 + k * 53 + 11) % 97) / 97, high = 3.25 + r * .5; w.box([i * wide + .01, .03, -.025], [(i + 1) * wide - .01, high, .025], SHEETS[(i * 3 + k) % SHEETS.length]!, { shift: i + k * 7 }); }
       for (let i = 0; i <= n; i += 2) for (const z of [-.08, .08]) w.tube([[i * wide, 0, z], [i * wide, 3.55, z]], .035, IRON, 6);
       for (const y1 of [.5, 1.75, 3]) for (const z of [-.08, .08]) w.tube([[0, y1, z], [long, y1, z]], .025, IRON, 6);
@@ -125,10 +127,10 @@ const rail = (): Solid => { const [x0, y, z0] = spot(23.1, .1), [x1, , z1] = spo
 /** The stair tower's well, 2.8 m deep and bare, and behind it the plain city: a hoarding of tin and boards along it, and across the yard behind the tower. From s, q to s, q */
 const HOARDING = [[-21.48, 8.7, -19.2, -4.2], [-21.45, 8.66, -24.93, 7.62], [-19.25, -4.2, -18.85, -5.3], /* before the pale parapet at the north end, and round to the small house */ [-29.3, 12.05, -16.95, 13.95], [-16.95, 13.95, -16.2, 8.15]] as const;
 /** (as high as its sheets are: nothing unseen goes on above them) */ const TALL = 3.5;
-const well = (): Solid[] => HOARDING.map(([s0, q0, s1, q1]): Solid => { const [x0, y, z0] = spot(s0, q0), [x1, , z1] = spot(s1, q1), t = Math.atan2(-(z1 - z0), x1 - x0); return { x: (x0 + x1) / 2, y: y + TALL / 2 - 1, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2, hy: TALL / 2 + 1, hz: .1, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; });
+const well = (): Solid[] => HOARDING.flatMap(([s0, q0, s1, q1], i): Solid[] => { const [x0, y, z0] = spot(s0, q0), [x1, , z1] = spot(s1, q1), t = Math.atan2(-(z1 - z0), x1 - x0); const panel: Solid = { x: (x0 + x1) / 2, y: y + TALL / 2 - 1, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2, hy: TALL / 2 + 1, hz: .1, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; return i === 0 ? threshold(panel) : [panel]; });
 /** The rails that the kit draws and the city has not: the kerbs by hand, and what leads one rail on to the next. As high as the city's own: he can climb over
  *  one, and back, but nobody walks through it on to the ledge outside. (`the gap beside it` is `rail` above) */
-export const kerbs = (): Solid[] => [TERRACE_PLAN, ...MORE].flatMap((p) => [...p.fronts.filter((f) => f.kind === 'rail' && (f.id!.startsWith('kerb') || /* (nor has it those of the south steps) */ p.id === SOUTH_STEPS.id)), ...joinRails(p)]).concat(END.slice(1).map((q, i): Front => ({ id: `end ${i}`, kind: 'rail', left: [END[i]![0], END[i]![2]], right: [q[0], q[2]], foot: [END[i]![1], q[1]], top: q[1], deep: 0, doors: [] }))).map(({ left: [x0, z0], right: [x1, z1], foot }): Solid => { const t = Math.atan2(-(z1 - z0), x1 - x0); return { x: (x0 + x1) / 2, y: (foot[0] + foot[1]) / 2 + .56, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2 + .03, hy: .56, hz: .07, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; });
+export const kerbs = (): Solid[] => [TERRACE_PLAN, ...MORE].flatMap((p) => [...p.fronts.filter((f) => f.kind === 'rail' && (f.id!.startsWith('kerb') || f.id === '15.340' || /* (nor has it those of the south steps) */ p.id === SOUTH_STEPS.id)), ...joinRails(p)]).concat(END.slice(1).map((q, i): Front => ({ id: `end ${i}`, kind: 'rail', left: [END[i]![0], END[i]![2]], right: [q[0], q[2]], foot: [END[i]![1], q[1]], top: q[1], deep: 0, doors: [] }))).map(({ left: [x0, z0], right: [x1, z1], foot }): Solid => { const t = Math.atan2(-(z1 - z0), x1 - x0); return { x: (x0 + x1) / 2, y: (foot[0] + foot[1]) / 2 + .56, z: (z0 + z1) / 2, hx: Math.hypot(x1 - x0, z1 - z0) / 2 + .03, hy: .56, hz: .07, rot: { x: 0, y: Math.sin(t / 2), z: 0, w: Math.cos(t / 2) }, tone: 'wall' }; });
 /** Over each rail with the gorge behind it an unseen edge that holds him on foot, and him alone (src/core/physics.ts, `edge`): one jump took him over. Rope and
  *  umbrella pass. (`the gap beside it` drops nowhere, and something is hidden behind it) */
 export const guards = (plan: StreetPlan): Solid[] => [plan, LANE_PLAN, SOUTH_STEPS].flatMap((p) => [...p.fronts.filter((f) => f.kind === 'rail' && f.id !== 'the gap beside it'), ...joinRails(p)]).map(({ left: [x0, z0], right: [x1, z1], foot }): Solid => {
@@ -180,5 +182,5 @@ export const shapes: Shapes = () => {
   }
   // (the houses, floors and rails are the city's: only what stands on the ground is added)
   const stands = [...[plan, ...MORE].map((p) => p.id), ...setsNow(!!down)].flatMap(handSolids).map((q): Solid => ({ x: q.x, y: q.y, z: q.z, hx: q.hx, hy: q.hy, hz: q.hz, rot: { x: 0, y: Math.sin(q.yaw / 2), z: 0, w: Math.cos(q.yaw / 2) }, tone: 'wall' }));
-  return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...roofSolids(), ...roofHomeSolids(), ...link(), ...held(), ...crackSolids(), ...well(), ...kerbs(), ...guards(plan), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
+  return { look, lamps: down ? lamps : pools(lamps), prints, solids, ground: { solids: [...stands, ...rack(), ...roofSolids(), ...roofHomeSolids(), ...link(), ...held(), ...crackSolids(), ...well(), ...kerbs(), ...guards(plan), ...(down ? down.solids : [headSolid(), rail(), ...stoop()])] } };
 };
