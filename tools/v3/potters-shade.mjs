@@ -298,6 +298,9 @@ try {
         await go(-6.14,-146.35,.27);
         await pause();
         await view('step',.28);
+        // From here Tao's shoulder covers the first stair on a straight
+        // approach. Turn across it on both shifts before coming back.
+        await view('keeper',.78);
         await go(-5.83,-144,.24);
         await go(-5.53,-141.05,.25);
         await pause();
