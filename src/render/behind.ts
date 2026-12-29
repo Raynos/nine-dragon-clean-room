@@ -182,8 +182,22 @@ export class Behind {
   }
   private piece(b: Batch, geometry: number, i: number, p: Asked & { of: unknown }): number {
     const info = b._geometryInfo[geometry]!; b.getMatrixAt(i, M).premultiply(b.matrixWorld); if (p.ready && p.of === info.boundingBox && info.boundingBox && same(p.at, M.elements)) return 0;
-    const known = !!info.boundingBox, { start, count } = info; /* (all of it, and not only what is drawn of it from this far) */ if (!known) { info.start = info.indexStart; info.count = info.indexCount; }
-    const is = b.getBoundingBoxAt(geometry, BOX); info.start = start; info.count = count; p.of = info.boundingBox; p.by.fill(0); p.row = 0; p.hidden = false; keep(p.at, M.elements); p.ready = !!is && put(p.box, BOX.applyMatrix4(M)); return known ? 0 : 1;
+    p.ready = p.hidden = false; p.of = null; p.by.fill(0); p.row = 0;
+    const known = info.boundingBox;
+    if (known) BOX.copy(known);
+    else {
+      // A batch may have released either list already. If this one
+      // piece has no box, leave it visible and keep testing the rest.
+      const { index, attributes } = b.geometry;
+      if (!attributes.position?.array.length || (index && !index.array.length)) return 0;
+      const { start, count } = info;
+      try {
+        // All of it, including the part not drawn from this far away.
+        if (index) { info.start = info.indexStart; info.count = info.indexCount; }
+        if (!b.getBoundingBoxAt(geometry, BOX)) return 0;
+      } finally { info.start = start; info.count = count; }
+    }
+    p.of = info.boundingBox; keep(p.at, M.elements); p.ready = put(p.box, BOX.applyMatrix4(M)); return known ? 0 : 1;
   }
 
   dispose(): void { if (FOLK.hides === this.folk) FOLK.hides = null; if (this.ended && !this.gpu) return; this.ended = true; this.undo(); for (const b of [...this.batches]) this.unwraps(b); this.things.clear(); const { gpu } = this; if (gpu) { gpu.out.destroy(); for (const f of gpu.free) f.buffer.destroy(); } this.gpu = null; }
@@ -198,7 +212,7 @@ const BROKEN = new WeakSet<THREE.BufferGeometry>();
 /** Its box, worked out here: three's own writes an error to the console if a corner is no number, and the check before a new version goes out stops at any error. And here every corner is none
  *  once a shape is on the graphics card, for its lists are given back then (src/draw/uploaded.ts). The ball round it is still known: the box round that is a little large, and right. False: it has none */
 export function bounds(g: THREE.BufferGeometry): boolean {
-  if (BROKEN.has(g)) return false; const at = g.attributes.position, box = new THREE.Box3(), ball = g.boundingSphere; let fine = !!at && at.count > 0;
+  if (BROKEN.has(g)) return false; const at = g.attributes.position, box = new THREE.Box3(), ball = g.boundingSphere; let fine = !!at?.array.length && at.count > 0;
   if (at) for (let i = 0; i < at.count && fine; i++) { V.set(at.getX(i), at.getY(i), at.getZ(i)); fine = Number.isFinite(V.x + V.y + V.z); box.expandByPoint(V); }
   if (!fine && ball && ball.radius > 0 && Number.isFinite(ball.radius + ball.center.x + ball.center.y + ball.center.z)) { ball.getBoundingBox(box); fine = true; }
   if (fine) g.boundingBox = box; else BROKEN.add(g); return fine;

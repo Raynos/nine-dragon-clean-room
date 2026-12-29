@@ -23,7 +23,10 @@ export function inOrder<T extends string>(ids: readonly T[]): T[] {
 }
 
 interface Slot { on: boolean; /** nothing is left of it at the moment */ bare: boolean; start: number; room: number; ball: THREE.Sphere }
-interface Info { vertexStart: number; reservedVertexCount: number; indexStart: number; reservedIndexCount: number }
+interface Info {
+  vertexStart: number; reservedVertexCount: number; indexStart: number; reservedIndexCount: number;
+  vertexCount: number; indexCount: number; count: number; boundingBox: THREE.Box3 | null; boundingSphere: THREE.Sphere | null;
+}
 interface Inside {
   _geometryInfo: Info[]; _mergedDrawStarts: Int32Array; _mergedDrawCounts: Int32Array; _mergedDrawInstanceCounts: Int32Array; _mergedDrawCount: number;
   _multiDrawStarts: Int32Array; _multiDrawCounts: Int32Array; _multiDrawCount: number; _multiDrawBytesPerElement: number;
@@ -35,8 +38,11 @@ export class Joined extends THREE.BatchedMesh {
   _updateDrawParameters(camera: THREE.Camera): void {
     const me = this as unknown as Inside, starts = me._mergedDrawStarts, counts = me._mergedDrawCounts; let n = 0, end = -1, skipped = 0;
     view.setFromProjectionMatrix(lens.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem, camera.reversedDepth);
-    for (const s of this.slots) {
-      if (!s.on || s.bare) { end = -1; continue; }
+    // One instance per slot, in the same order. Behind may have hidden
+    // one for this camera only. Never merge the draws across such a gap.
+    for (let i = 0; i < this.slots.length; i++) {
+      const s = this.slots[i]!;
+      if (!s.on || s.bare || !this.getVisibleAt(i)) { end = -1; continue; }
       if (!view.intersectsSphere(s.ball)) { skipped += s.room; if (skipped > ALONG) end = -1; continue; }
       if (end >= 0) counts[n - 1] = s.start + s.room - starts[n - 1]! / 4; else { starts[n] = s.start * 4; counts[n] = s.room; me._mergedDrawInstanceCounts[n++] = 1; }
       end = s.start + s.room; skipped = 0;
@@ -69,7 +75,11 @@ export class Whole {
   add(id: string, g: THREE.BufferGeometry, at: readonly [number, number, number]): void {
     const room = this.rooms.get(id), { mesh } = this, had = this.at.get(id), bare = !g.index!.count; if (!room) { if (bare) return; throw new Error(`no room for ${id}`); }
     if (g.attributes.position!.count > room.vertices || g.index!.count > room.indices) throw new Error(`${id} has outgrown its room`);
-    if (!bare) { moves(g, at); g.computeBoundingSphere(); } const ball = bare ? new THREE.Sphere() : g.boundingSphere!.clone();
+    // Behind can ask for the first box long after tick has let the lists
+    // go. Give three the bounds with the piece, in its final position.
+    if (bare) { g.boundingBox = new THREE.Box3(); g.boundingSphere = new THREE.Sphere(); }
+    else { moves(g, at); g.computeBoundingBox(); g.computeBoundingSphere(); }
+    const ball = g.boundingSphere!.clone();
     if (had === undefined) {
       if (this.chip) throw new Error(`${id} comes too late: nothing new goes in once the page's copy is gone`);
       const slot = mesh.addGeometry(g, room.vertices, room.indices); mesh.setMatrixAt(mesh.addInstance(slot), NONE); this.at.set(id, slot);
@@ -96,5 +106,9 @@ export class Whole {
       const from = g.attributes[name]!.array as THREE.TypedArray, room = new (from.constructor as new (n: number) => THREE.TypedArray)(i.reservedVertexCount * a.itemSize); room.set(from); to(a, i.vertexStart * a.itemSize, room);
     }
     const index = new Uint32Array(i.reservedIndexCount).fill(i.vertexStart), from = g.index!; for (let k = 0; k < from.count; k++) index[k] = from.getX(k) + i.vertexStart; to(geometry.index!, i.indexStart, index);
+    // As in setGeometryAt. A fresh box tells Behind that any verdict
+    // on the former occupant of this room has expired.
+    i.vertexCount = g.attributes.position!.count; i.count = i.indexCount = from.count;
+    i.boundingBox = g.boundingBox!.clone(); i.boundingSphere = g.boundingSphere!.clone();
   }
 }
