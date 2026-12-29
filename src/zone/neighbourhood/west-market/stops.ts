@@ -13,6 +13,12 @@ export function stair(a: number, b: number, floor: number): Vec {
 }
 export const stove = (along: number, out: number): Vec => xyz(...at(STANDS[0], along, out, .02));
 
+// The tea counters and the porters' ledge lie at a slight angle to north.
+// A straight 1.84 m crossing keeps both shoulders off the last table.
+export const crossing = { north:154, south:171, half:.92, slope:-.119 };
+export const middle = (z:number) => -220.15 + (z-162.8)*crossing.slope;
+export const tea = [153.5,159.6,164.8,171.4].map(z=>xyz(middle(z),250.15,z));
+
 /** The load turns in the depth of each landing before coming back on the other side. */
 export const turns = [
   stair(-1.43, 4.82, 250),

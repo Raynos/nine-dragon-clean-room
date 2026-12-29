@@ -16,7 +16,7 @@ import { builtCity, type Packed } from '../../src/page/city-file';
 import { bodiesOf, hollows } from '../../src/zone/city/bodies';
 import { edgesOf } from '../../src/zone/city/edges';
 import { undress } from '../../src/zone/city/undress';
-import { stops, turns } from '../../src/zone/neighbourhood/west-market/stops';
+import { crossing, middle, stops, tea, turns } from '../../src/zone/neighbourhood/west-market/stops';
 import { toBell, toBowl, toHouse } from '../../src/zone/neighbourhood/west-market/rounds';
 import { helper } from '../../src/zone/neighbourhood/west-market/splice';
 import { along, endOf, partner, pointAt, startOf } from '../../src/zone/neighbourhood/west-market/turns';
@@ -48,6 +48,7 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   });
   if (idx.length) phys.addStatic([], { verts, idx });
   phys.step(); phys.refreshQueries();
+
   const trouble: string[] = [];
   function check(id: string, { x, y, z }: Vec): void {
     const p = settle(phys, x, y, z, .66);
@@ -58,6 +59,11 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   }
   for (const [id, p] of Object.entries(stops)) check(id, p);
   check('rope worker',helper);
+  for(let i=0;i<=170;i++){
+    const z=crossing.north+i*.1;
+    for(const d of [-crossing.half,0,crossing.half])
+      check('tea '+d,{x:middle(z)+d,y:250.15,z});
+  }
   turns.forEach((p, i) => check('rest' + i, p));
   for(const [who,path] of [['pak',toHouse],['chai',toBowl],['bell',toBell]] as const){
     for(let i=1;i<path.length;i++){
@@ -78,7 +84,8 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   }
   // Also play an uninterrupted descent and climb back out, using the same
   // controls, loaded body and collision as an ordinary player.
-  const h = new Carrier(place, turns[0], 0), pad = new Pad();
+  let h = new Carrier(place, turns[0], 0);
+  const pad = new Pad();
   function tick(): void {
     h.tick(pad, { yaw: 0, pitch: 0 }); phys.step(); pad.now += M.tick;
   }
@@ -99,6 +106,15 @@ test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer
   turns.slice(1).forEach(walk);
   h.empty();
   turns.slice(0, -1).reverse().forEach(walk);
+  // Test the same ground in both directions between Pak and the gate.
+  h=new Carrier(place,toHouse[0],0);
+  pad.push(0,0);
+  for(let i=0;i<30;i++)tick();
+  const walkTo=toHouse.slice(1,toHouse.indexOf(stops.gate)+1);
+  expect(walkTo).toContain(tea[1]);
+  walkTo.forEach(walk);
+  [...walkTo].reverse().forEach(walk);
+  walk(toHouse[0]);
   expect(trouble).toEqual([]);
 }, 120000);
 

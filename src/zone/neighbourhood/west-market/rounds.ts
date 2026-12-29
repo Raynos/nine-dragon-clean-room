@@ -5,7 +5,7 @@ import { TO } from '../../../districts/rope-street/where';
 import { east } from '../../../districts/west-market/where';
 import { DAY } from '../../clock';
 import { visitRoute, type Stop } from '../residents';
-import { road, stair, stops, turns } from './stops';
+import { road, stair, stops, tea, turns } from './stops';
 import { endOf, pointAt, startOf } from './turns';
 
 export const rad = (deg: number) => deg * Math.PI / 180;
@@ -20,8 +20,7 @@ for(let i=0;i<6;i++){
 }
 export const toHouse: readonly Vec[] = [
   help, road(7.016,-6.086), road(6.681,-3.375), road(.529,-3.381),
-  road(-6.029,-3.301), road(-16,-3.146), road(-25.28,-2.4),
-  road(-31.6,-2.41), road(-37.9,-1.36), stops.gate,
+  road(-6.029,-3.301), ...tea, road(-37.9,-1.36), stops.gate,
   stair(-10.6,-3.34,250),stair(-4.04,-3.313,250), stair(-.133,-3.01,250),
   stair(-.069,4.81,250), ...stairway, stair(-.57,.226,232.5),low,
 ];
