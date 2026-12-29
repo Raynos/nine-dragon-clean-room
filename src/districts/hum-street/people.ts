@@ -20,16 +20,19 @@ const bridge = (t: number, o: number) => { const [x, y, z] = over(t, o, UP); ret
 type Known = Pick<Somebody, 'is' | 'voice' | 'dye' | 'name' | 'hours' | 'lamp' | 'dry'>;
 /** Three whom one meets again and again, each with a day: an entry for each part of it, whose hours join up. They change places where he does not see it.
  *  The fan mender works, eats late, works on, and leans at the rail all night, for on this street nobody sleeps */
+const SUI: Known = { name: 'Sui, radio mender', is: 'sui', voice: 'shop', dry: true, dye: { coat: [.069,.183,.179], trim: [.68,.376,.115], legs: [.104,.084,.079] } };
 const FANS: Known = { name: 'Fan mender', is: 'fan-mender', voice: 'tiles', dry: true, dye: { coat: [.1, .09, .07], trim: [.2, .05, .03], legs: [.04, .045, .06] } };
 /** the lamp seller hangs his lamps up, sells, has his bowl, and carries one of them along the street until it gets light */
-const LAMPS: Known = { name: 'Lamp seller', is: 'lamp-seller', voice: 'porter', dry: true, dye: { coat: [.2, .12, .04], trim: [.05, .04, .03], legs: [.05, .045, .04] } };
+const LAMPS: Known = { name: 'Chun-kit, lamp seller', is: 'lamp-seller', voice: 'porter', dry: true, dye: { coat: [.2, .12, .04], trim: [.05, .04, .03], legs: [.05, .045, .04] } };
 /** and she reads the meters, on both sides of the grating: what the landing takes is read at night, when it is most */
 const METERS: Known = { name: 'Meter reader', is: 'meter-reader', voice: 'bun', dry: true, dye: { coat: [.06, .09, .14], trim: [.3, .24, .1], legs: [.03, .03, .035] } };
 
 export const people: { stands: readonly (Stands & Known)[]; rounds: readonly (Round & Known)[]; crowd: Gathering } = {
   stands: [
     // the repair counter: she has a radio open, he waits for it
-    stand('radio-mender', 3.6, -.95, DROP, 'sell', 'vendor', MENDER), stand('radio-waits', 3.1, .5, SHOP, 'haggles', 'customer'),
+    { ...stand('radio-mender', 3.6, -.95, DROP, 'sell', 'vendor', MENDER), ...SUI, hours: [11, 9] },
+    { ...stand('radio-relief', 3.6, -.95, DROP, 'sell', 'vendor', MENDER), hours: [9, 11] },
+    stand('radio-waits', 3.1, .5, SHOP, 'haggles', 'customer'),
     // where one waits for the way over: he sits on the bench under the tin roof, she has had enough of sitting
     waits('bench-sits', -4.44, 6.95, BRIDGE, 'chats', 'sitter', .48), { ...waits('bench-waits', -5.95, 7.35, SHOP, 'pockets', 'watcher'), /* (a straw hat drew the eye to her) */ is: 'waits-for-the-carts', voice: 'shop', dye: { coat: [.054, .125, .089], trim: [.2, .16, .09], legs: [.03, .032, .04] } },
     // before the first counters, which one sees from the landing: one argues about the price, one waits his turn, one points at what she wants
@@ -48,6 +51,9 @@ export const people: { stands: readonly (Stands & Known)[]; rounds: readonly (Ro
   ],
   rounds: [
     { id: 'fetches', along: way(2, 43.5, 1.9), carries: 'crate', pace: 1.1, stops: [{ at: 0, secs: 6 }, { at: 8, secs: 9 }], wears: MENDER },
+    // Sui takes the first ready set through to the lamps and brings the next one back.
+    { id: 'test-round', ...SUI, hours: [9, 11], along: way(3.59, 12.28, 1.61), carries: 'parcel', pace: .93,
+      stops: [{ at: 0, secs: 8 }, { at: 1, secs: 5 }, { at: 2, secs: 14 }] },
     { id: 'brings-a-set', along: way(42, 5, 1.45), carries: 'parcel', pace: .95, stops: [{ at: 0, secs: 9 }, { at: 1, secs: 8 }, { at: 7, secs: 12 }] },
     { id: 'shopper', along: way(1.5, 22.8, 2.2), carries: 'bag', pace: .9, stops: [{ at: 0, secs: 7 }, { at: 2, secs: 9 }, { at: 4, secs: 10 }] },
     { id: 'lamp-night', along: way(22.6, 1.6, 2.35), carries: '', pace: .8, stops: [{ at: 0, secs: 11 }, { at: 2, secs: 8 }, { at: 4, secs: 11 }], ...LAMPS, lamp: true, hours: [20, 5] },

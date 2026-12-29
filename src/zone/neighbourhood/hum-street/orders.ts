@@ -5,7 +5,7 @@ import { stops } from './stops';
 import { FAN, voice } from './voice';
 
 export default {
-  name: 'Hum Street', stops, work: [voice],
+  name: 'Hum Street', stops, work: [voice], scene: () => import('./scene'),
   open: () => settledBy().includes(cityHours.rent),
   clues: [
     { at: 'speaker', word: 'Rest a hand on the grille', read: life => {

@@ -8,7 +8,10 @@ import { hands, walking } from './firstwalk-miss.mjs';
 
 
 const [base,dir,route='tailor',layout='portrait'] = process.argv.slice(2);
+const testSet={ at:[74.32,215.05,-157.61], yaw:-Math.PI/2, word:'A radio answers late', act:'Try the spare set', id:'tale/hum-street/fan', next:'plug' };
 const visits = {
+  fan: testSet, 'fan-quiet': testSet,
+  rib: { at: [73.94,215.05,-155.62], yaw: -Math.PI/2 },
   bell: { at: [25.63,214.49,-3.43], yaw: 1.963495, word: 'A bag comes round again', act: 'Count it past the window', id:'tale/the-well/window', next:'third' },
   terrace: { at: [-24.52,211.05,30.52], yaw: -2.11 },
   school: { at: [24.89,214.49,-3.07], yaw: 1.963495 },
@@ -120,6 +123,40 @@ try {
     await shot('accepted');
     if(report.accepted.job?.step!==visit.next || report.accepted.coins!==report.arrival.coins)
       throw new Error('Order or payment mismatch');
+    if(route==='fan'||route==='fan-quiet') {
+      const check=async step=>until(async()=>(await state()).job?.step===step,8,'Missed '+step);
+      const go=async(x,z,yaw)=>{ await step(x,z); await pause(); if(yaw!=null) await face(yaw); await nap(330); };
+      await hold('Unplug the spare set',1050); await check('vane'); await shot('plug');
+      await go(74.37,-152.07,-Math.PI/2); await shot('paper');
+      await use('Test the paper vane');
+      await nap(370);
+      const q=await hint('Hold for',5);
+      if(touch) await finger('touchStart',q); else await key('keyDown','E');
+      try { await check('pulse'); }
+      finally { if(touch) await finger('touchEnd'); else await key('keyUp','E'); }
+      await nap(550); await use('Read the three dents'); await row('The swinging copper curl'); await check('clip');
+      await go(73.28,-148.25,Math.PI/2); await shot('pickup');
+      await use('Centre the pickup'); await hint('Right');
+      if(touch){ await finger('touchStart',stick); await finger('touchMove',{x:stick.x+58,y:stick.y}); }
+      else await key('keyDown','D');
+      try { await hint('Clamp'); }
+      finally { if(touch) await finger('touchEnd'); else await key('keyUp','D'); }
+      await shot('dial'); await use('Clamp'); await check('rib');
+      for(const z of [-151,-156,-160.3]) await go(74,z,0);
+      await go(73.35,-162.15,1.92); await shot('pads');
+      await hold('Answer under the rib',1200); await check('pair');
+      await go(73.92,-164.5); await go(72.37,-165.29,Math.PI-.5); await shot('pair');
+      await use('Share the circuit'); await shot('choice');
+      const bench=route==='fan';
+      await row(bench?'Fit the public bench':'Loop it under the bridge');
+      await nap(880); await shot('finished');
+      const {job,coins}=report.finished;
+      if(job?.choice!==(bench?'bench':'private') || job?.pending || coins<=report.arrival.coins)
+        throw new Error('Missing result or pay at the talkback');
+      await go(73.92,-164.5); await go(74.29,-160.02,-1.62);
+      await use('Rest a hand on the grille'); await nap(350); await shot('answer');
+      if(report.answer.coins!==coins || report.answer.hp!==report.arrival.hp) throw new Error('Repeat pay or injury');
+    }
     if(route==='bell') {
       await use('Watch for the ink stain');
       await nap(420); await shot('turn');
@@ -151,6 +188,14 @@ try {
       for(const [x,z] of [[22.5,99.35],[27,99.35],[29,98.5]]) {await step(x,z);await pause();}
       await use('Follow the wet crescents'); await nap(410); await shot('trail');
       if(report.trail.job?.step!=='tag' || report.trail.coins!==report.arrival.coins) throw new Error('Missing mark or early payment');
+    }
+  }
+  if(route==='rib') {
+    for(const [x,z,yaw,name] of [
+      [73.96,-151.7,-Math.PI/2,'vane'], [74.42,-147.52,Math.PI/2,'reverse'],
+      [73.76,-143.42,-Math.PI/2,'counter'], [74.15,-135.4,-2.85,'grating'],
+    ]) {
+      await step(x,z); await pause(); await face(yaw); await nap(700); await shot(name);
     }
   }
   if(report.errors.length) throw new Error('Reported errors');
