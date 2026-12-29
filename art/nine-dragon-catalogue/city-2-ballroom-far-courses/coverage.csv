@@ -1,0 +1,11 @@
+view,source,hero_distance_to_district_box_m,outside_retention,sections,grid_points,out_of_frame,occluded,target_band,behind_target,no_base_hit,exact_courses_y348,exact_courses_y360,exact_course_projected_width_px
+v3/stair,game-authored v3 camera,273.49,True,11,99,99,0,0,0,0,0,0,
+v3/street,game-authored v3 camera,179.48,True,11,99,99,0,0,0,0,0,0,
+v3/title,game-authored v3 camera,264.25,True,11,99,99,0,0,0,0,0,0,
+v3/canyon,game-authored v3 camera,262.25,True,11,99,41,39,19,0,0,2,0,3.95;4.09
+v3/terrace,game-authored v3 camera,103.84,False,11,99,99,0,0,0,0,0,0,
+v3/market,game-authored v3 camera,244.42,True,11,99,99,0,0,0,0,0,0,
+v3/cube,game-authored v3 camera,976.54,True,11,99,0,28,63,8,0,0,2,1.19;1.2
+v3/flight,game-authored v3 camera,215.54,True,11,99,99,0,0,0,0,0,0,
+v3/dark,game-authored v3 camera,269.56,True,11,99,99,0,0,0,0,0,0,
+diagnostic-west,synthetic alignment; not a playable camera,182,True,11,99,0,31,68,0,0,3,3,6.36;6.41;6.46;6.31;6.35;6.4

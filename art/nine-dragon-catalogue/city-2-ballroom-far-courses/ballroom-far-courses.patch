@@ -1,0 +1,34 @@
+--- a/pages/city/look.ts
++++ b/pages/city/look.ts
+@@ -53,6 +53,7 @@
+   const worn = (v: V): V => v.mul(mix(vec3(1.06, 1.05, 1.03), vec3(0.6, 0.6, 0.56), stain)).mul(runs.mul(0.42).oneMinus()).mul(mid.a.mul(0.16).add(0.92)).mul(pores) as unknown as V;
+   /* (the joints narrow in step with his way to them: in the picture they stay as wide from 20 m to 5 m, and grow from there on, 1.5 to 3 cm wide. So nobody sees them shrink) */
+   const set = slabs({ at: p.xz, grit: grit.r, close, ...(near && { fine: clamp(p.sub(cameraPosition as unknown as V).length().div(20), 0.26, 1) }) });
++  const ballroomCourses = typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('ballroomFar') === 'courses';
+   let c = color(HEX[0]) as unknown as V; for (let i = 1; i < HEX.length; i++) c = select(as.greaterThan(i - 0.5), color(HEX[i]), c) as unknown as V;
+   if (palette) {
+     const paints = commonList(palette.map((v) => new THREE.Vector3(...[v >> 16, (v >> 8) & 255, v & 255].map((x) => Math.min(0.85, (x / 255) ** 2 * LIFT)))), 'vec3');
+@@ -68,6 +69,23 @@
+     // glass in bands, 3.8 m a storey; and paper walls between posts. From far off the frames go dark and sink into the glass: a bright grid stood before all that was near. One office of eight still works
+     const afar = smoothstep(40, 220, p.sub(cameraPosition as unknown as V).length()) as unknown as F, frames = step(0.1, fract(p.y.div(3.8))).mul(line(along.div(1.6) as unknown as F, 0.08).oneMinus()) as unknown as F;
+     q = select(is(9).and(flat.not()), mix(paint.mul(afar.mul(0.55).oneMinus()), officePane(along, p.y, own), mix(frames, float(0.95), afar.mul(0.6)).mul(0.88)), q) as unknown as V;
++    // Opt-in test on the west face of row 259702 only. Use building-scale groupings, not more window mullions.
++    // The near district owns the photographed architecture at close range; leave its cast, collision and room lights alone.
++    if (ballroomCourses) {
++      const d = p.sub(cameraPosition as unknown as V).length(), faceX = p.z.add(123.769).mul(0.00317).add(136.2);
++      const face = is(9).and(normalWorldGeometry.x.lessThan(-.99)).and(floor(t.y.add(.5)).equal(140)).and(own.equal(221))
++        .and(abs(p.x.sub(faceX)).lessThan(.12)).and(abs(p.z.add(123.769)).lessThan(13.03));
++      const scope = select(face, smoothstep(130, 185, d).mul(step(340.02, p.y)).mul(step(p.y, 367.98)), float(0));
++      const across = p.z.add(123.769), h = p.y.sub(340);
++      // Two masonry courses, 1.1 m wide; restrained three-bay grouping behind glass.
++      const antialias = fwidth(h).max(.025);
++      const on = (y: number) => smoothstep(.55, antialias.add(.55), abs(h.sub(y))).oneMinus();
++      const course = max(on(8), on(20)), groups = smoothstep(.48, fwidth(across).add(.48), abs(abs(across).sub(4.35))).oneMinus();
++      const recess = smoothstep(1.3, 3.2, h).mul(smoothstep(1.3, 3.2, float(28).sub(h)));
++      // Stone and bronze read by value, rather than emitting light or widening the building.
++      const clad = mix(q, mix(paint.mul(1.12), vec3(.21, .16, .115), .29), course.mul(.77));
++      q = mix(q, mix(clad, clad.mul(.6), groups.mul(recess).mul(.65).mul(course.oneMinus())), scope) as unknown as V;
++    }
+     const desk = hash(floor(along.div(3.2)).add(9000).add(floor(p.y.div(3.8)).mul(37)).add(own.mul(13))) as unknown as F, office = step(0.88, desk).mul(frames).mul(select(is(9).and(flat.not()), float(1), float(0)));
+     // (a strip of light has a tin lid, not a bright one)
+     q = select(is(13).and(flat), paint.mul(0.16), q) as unknown as V;
