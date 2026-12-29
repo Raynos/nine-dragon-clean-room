@@ -1,0 +1,74 @@
+{
+  "scope": "Pinhole projection and rays against other practice-bag parts only, not live pixels/HUD or room obstructions",
+  "rows": [
+    {
+      "w": 1440,
+      "h": 900,
+      "eye": [
+        0.35,
+        -0.3,
+        1.6
+      ],
+      "target": [
+        0,
+        -0.44,
+        0
+      ],
+      "fov": 50.50075609872716,
+      "ticks": 549,
+      "rays": 2896,
+      "occluded": {
+        "mark": 0
+      },
+      "margins": {
+        "mark": 331.7
+      }
+    },
+    {
+      "w": 874,
+      "h": 402,
+      "eye": [
+        0.35,
+        -0.3,
+        1.6
+      ],
+      "target": [
+        0,
+        -0.44,
+        0
+      ],
+      "fov": 46,
+      "ticks": 549,
+      "rays": 2896,
+      "occluded": {
+        "mark": 0
+      },
+      "margins": {
+        "mark": 142.3
+      }
+    },
+    {
+      "w": 402,
+      "h": 874,
+      "eye": [
+        0.35,
+        -0.3,
+        1.6
+      ],
+      "target": [
+        0,
+        -0.44,
+        0
+      ],
+      "fov": 77.77250183420887,
+      "ticks": 549,
+      "rays": 2896,
+      "occluded": {
+        "mark": 0
+      },
+      "margins": {
+        "mark": 163.5
+      }
+    }
+  ]
+}
