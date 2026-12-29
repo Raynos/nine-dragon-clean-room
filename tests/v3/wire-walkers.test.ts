@@ -10,7 +10,7 @@ import type { Offer, Zone } from '../../src/zone/open';
 import cityLine from '../../src/zone/open/wire';
 import wire, { HANDLES, partner } from '../../src/zone/parts/wire';
 import { guestsIn } from '../../src/zone/people';
-import { causes, eventKey } from '../../src/zone/public/sites';
+import { causes, eventKey, freight, sites } from '../../src/zone/public/sites';
 import { atEnd } from '../../src/zone/public/wire';
 import { streetLife } from '../../src/zone/street-life';
 import { atCounter, counters } from '../../src/zone/wire/counter';
@@ -234,4 +234,50 @@ it('solo latches work on a quiet day without inventing a conversation or joint r
   }
   expect(line.request).toBeUndefined();
   expect(line.file.met).toEqual({});
+});
+
+// The first stop of a public shift can be on a very different floor from its last. These
+// requests persist through the move. A body has to walk to the new end before it helps again.
+for (const route of [...causes,'freight'] as const) it(route+' reaches every working handle from a real neighbouring floor', () => {
+  const v = visit(), line = new Line(v,nav,()=>{});
+  const cause = route === 'freight' ? 'blackout' : route;
+  if (cause === 'runaway') v.quests.save.over.push({ id:'m19',how:'done' });
+  const life = streetLife(v), key = eventKey(cause), id = partner[cause];
+  life.start(key,{ step:'warning', occurrence:1, due:600, who:route === 'freight' ? 'freight' : '' });
+  const count = cause === 'on-the-cart' ? 13 : cause === 'one-tap' ? 2
+    : route === 'freight' ? freight.length : sites[cause].length;
+  const faults: string[] = [];
+  let last: Walker | undefined;
+  for (let progress = 0; progress < count; progress++) {
+    if (progress) life.advance(key,1,{ step:'working', progress });
+    const d = duty(v,id)!;
+    const at = d.meeting.at;
+    if (route === 'freight' && progress === 4) {
+      expect(at).toEqual(freight[3].at);
+      expect(d.event?.next).toEqual(freight[4]);
+      expect(line.answer(d,'up',at,0).text).toMatch(/gallery iron/);
+      expect(line.answer(d,'where',at,0).text).toMatch(/hall drum/);
+    }
+    const old = last?.live.pos;
+    const from = old && last?.on === d.district && gap(old,at)<34 && Math.abs(old.y-at.y)<6 ? old : undefined;
+    if (old && gap(old,at)>2.25) expect(atEnd(v,cause)).toBe(false);
+    if (!progress) line.answer(d,'take',at,0);
+    else line.lift();
+    const actor = Walker.make(nav,d,0,from);
+    if (!actor) { faults.push('no approach '+d.meeting.name+' '+JSON.stringify(at)); last = undefined; continue; }
+    expect(atEnd(v,cause)).toBe(false);
+    for (let i=0; i<600 && !line.helping; i++) {
+      const previous = { ...actor.live.pos };
+      actor.tick(.05,i*.05,at,line.request);
+      line.advance(.05,d,actor,at,true,0);
+      if (gap(previous,actor.live.pos)>.21) { faults.push('skipped a step at '+d.meeting.name); break; }
+      if (!nav.nearest(actor.live.pos,.75)) { faults.push('no floor at '+d.meeting.name); break; }
+    }
+    if (!line.helping || !atEnd(v,cause)) faults.push('no hand at '+d.meeting.name+' '+progress+' '+JSON.stringify(at));
+    last = actor;
+  }
+  expect(faults).toEqual([]);
+  expect(life.read(key)?.result).toBeUndefined();
+  line.dismiss();
+  expect(atEnd(v,cause)).toBe(false);
 });

@@ -1,10 +1,12 @@
 // Ask the same district doors and walking floors as the quest arrow. The Wire borrows neither the
 // tracker nor its selection. Only a specifically chosen first turn goes on the map.
 import type { Vec } from '../../core/hook';
+import { HALL } from '../../districts/porters-row/plan';
 import type { Mark } from '../../mmo/state';
 import { CARDS, whose } from '../city/district';
 import { doors, road } from '../city/road';
 import wire, { type Handle } from '../parts/wire';
+import { freight, point } from '../public/sites';
 import type { Visit } from '../visit';
 import { walk, type Floors } from './path';
 import { regulars } from './regulars';
@@ -33,7 +35,9 @@ export function destination(v: Visit, d: Duty, ask: Ask): { aim: Stop; key: stri
   const repair = previous?.state === 'recovery' ? previous : undefined;
   const further = end?.kind === 'round' && end.id === d.id && end.step === 1;
   const meeting = further ? d.strip.stops[2] : d.meeting;
-  const aim = repair?.next ? { name: repair.next.landmark, at: repair.next.at }
+  const gallery = d.event?.next === freight[4] && ask !== 'where';
+  const aim = gallery ? { name:'gallery iron between the bales', at:point(HALL.back+4.9,250.05,HALL.z+.5) }
+    : repair?.next ? { name: repair.next.landmark, at: repair.next.at }
     : ask === 'up' && !d.event ? d.strip.up : meeting;
   const key = [d.key,ask,further,repair ? phase(repair) : '',aim.name].join('/');
   return { aim, key, level: d.event?.level ?? repair?.level ?? regulars[d.id].level };

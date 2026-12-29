@@ -99,3 +99,24 @@ it('only a participant knows first. Neighbours and far streets hear the saved re
   expect(hears()).toMatch(/boarded.*repair/);
   expect(v.file.mine.get(news).said).toEqual({});
 });
+
+it('freight news travels from Porters’ Row and the two West Market callers keep distinct records', () => {
+  const v = new SaveShelf().visit(), life = streetLife(v);
+  v.earner.person.level = 10;
+  v.quests.save.over.push({ id:'m2',how:'done' },{ id:'m6',how:'done' });
+  life.start('event/blackout',{ step:'guard', who:'freight', occurrence:1 });
+  life.finish('event/blackout',1,{ result:'lost' });
+  report(v,'blackout','lost');
+  expect(changed(v,duty(v,'spare-coil')!)).toMatch(/freight hall/);
+  const far = () => changed(v,duty(v,'reed')!);
+  expect(far()).not.toMatch(/freight hall/);
+  v.city.clock.tick(1800);
+  expect(far()).toMatch(/freight hall/);
+  life.start('event/on-the-cart',{ step:'push', occurrence:1 });
+  expect(duty(v,'long-step')?.event?.id).toBe('on-the-cart');
+  expect(changed(v,duty(v,'spare-coil')!)).toMatch(/freight hall/);
+  life.finish('event/on-the-cart',1,{ result:'won' });
+  report(v,'on-the-cart','won');
+  expect(changed(v,duty(v,'long-step')!)).toMatch(/bed/);
+  expect(changed(v,duty(v,'spare-coil')!)).toMatch(/freight hall/);
+});

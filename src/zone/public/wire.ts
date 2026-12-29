@@ -3,7 +3,7 @@ import type { Vec } from '../../core/hook';
 import type { Visit } from '../visit';
 import { streetLife, type StreetEntry, type StreetResult } from '../street-life';
 import events from '../parts/events';
-import { causes, deadline, eligible, eventKey, incidents, oldStop, onFreight, resultAt, where, type Address, type PublicCause } from './sites';
+import { causes, deadline, eligible, eventKey, freight, incidents, oldStop, onFreight, resultAt, where, type Address, type PublicCause } from './sites';
 
 export type { PublicCause } from './sites';
 export interface PublicLead {
@@ -16,7 +16,7 @@ export interface PublicLead {
   next?: Address;
   /** An absolute deadline in this hero's playing seconds. */
   due?: number;
-  help?: { handle: string; task: string; at: Vec };
+  help?: { handle: string; task: string; at: Vec; landmark: string };
   outcome?: { result: StreetResult; repaired: boolean; report: string; at: number };
 }
 const local = (id: PublicCause, s: Readonly<StreetEntry>, result: StreetResult, job?: Readonly<StreetEntry>): Address => {
@@ -25,7 +25,7 @@ const local = (id: PublicCause, s: Readonly<StreetEntry>, result: StreetResult, 
   if (job?.occurrence === s.occurrence && !job.result) return { ...where(id, { ...job, who: s.who }), action: id === 'blackout' ? 'Check the upper contact' : 'Fasten the new line' };
   return { ...site, action: result === 'won' ? 'See the next shift' : incidents[id].repair[result] };
 };
-function lead(v: Visit, id: PublicCause): PublicLead | undefined {
+export function publicShift(v: Visit, id: PublicCause): PublicLead | undefined {
   const { name, level, task, handle } = incidents[id], life = streetLife(v);
   const s = life.read(eventKey(id)), old = v.file.mine.get(events).been[id];
   if (!s && !old) return;
@@ -43,8 +43,10 @@ function lead(v: Visit, id: PublicCause): PublicLead | undefined {
   const due = deadline(s);
   if (due <= v.earner.person.played) return;
   const next = where(id, s);
+  // Only the climber uses the gallery iron. The person on the drum holds the brake below.
+  const hand = next === freight[4] ? freight[3] : next;
   return { ...base, state: ['warning', 'signal'].includes(s.step) ? 'warning' : 'active', next,
-    ...(Number.isFinite(due) ? { due } : {}), help: { handle, task, at: { ...next.at } } };
+    ...(Number.isFinite(due) ? { due } : {}), help: { handle, task, landmark: hand.landmark, at: { ...hand.at } } };
 }
 /** When two incidents share a district, the active one takes priority over a repair. */
 export function publicLead(visit: Visit, district: string): Readonly<PublicLead> | undefined {
@@ -52,7 +54,7 @@ export function publicLead(visit: Visit, district: string): Readonly<PublicLead>
   for (const id of causes) {
     if (incidents[id].district !== district && !(id === 'blackout' && (district === 'porters-row' || district === 'rope-street')
       && onFreight(streetLife(visit).read(eventKey(id))))) continue;
-    const candidate = lead(visit, id);
+    const candidate = publicShift(visit, id);
     if (!candidate) continue;
     if (!candidate.outcome) return candidate;
     if (!last || candidate.outcome.at > (last.outcome?.at ?? -1)) last = candidate;
@@ -63,7 +65,7 @@ export function publicLead(visit: Visit, district: string): Readonly<PublicLead>
     const info = incidents[id];
     if (info.receives !== district || !life.read('heard/' + id) || !eligible(visit, id)) continue;
     if (life.read(eventKey(id))) {
-      const current = lead(visit, id);
+      const current = publicShift(visit, id);
       if (current && !current.outcome) return current;
       continue;
     }
@@ -80,7 +82,7 @@ const near = (a: Vec, b: Vec): boolean => Math.hypot(a.x - b.x, a.y - b.y, a.z -
 /** A promise. The actual hand has to get there before it can change the work. */
 export function takeEnd(visit: Visit, id: PublicCause, occurrence: number, handle: string): boolean {
   if (!causes.includes(id)) return false;
-  const entry = lead(visit, id), key = toId(handle);
+  const entry = publicShift(visit, id), key = toId(handle);
   if (!entry?.help || entry.occurrence !== occurrence || key !== entry.help.handle) return false;
   const last = calls.get(visit);
   if (last?.id !== id || last.occurrence !== occurrence || last.handle !== key) calls.set(visit, { id, occurrence, handle: key });
@@ -89,14 +91,14 @@ export function takeEnd(visit: Visit, id: PublicCause, occurrence: number, handl
 export function verifyArrival(visit: Visit, handle: string, at: Vec): boolean {
   const call = calls.get(visit);
   if (!call || call.handle !== toId(handle)) return false;
-  const target = lead(visit, call.id);
+  const target = publicShift(visit, call.id);
   if (!target?.help || target.occurrence !== call.occurrence || !near(target.help.at, at)) { delete call.at; return false; }
   call.at = { ...at }; return true;
 }
 export function atEnd(visit: Visit, id: PublicCause): boolean {
   const call = calls.get(visit);
   if (call?.id !== id || !call.at) return false;
-  const target = lead(visit, id);
+  const target = publicShift(visit, id);
   return !!(target?.help && call.occurrence === target.occurrence && near(target.help.at, call.at));
 }
 export function leaveEnd(visit: Visit, handle: string): void {

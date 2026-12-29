@@ -6,7 +6,7 @@ import { CARDS, EVERY } from '../city/district';
 import news from '../parts/news';
 import wire, { type Handle, type Memory, type Request } from '../parts/wire';
 import { causes, incidents } from '../public/sites';
-import { publicLead, type PublicLead } from '../public/wire';
+import { publicShift, type PublicLead } from '../public/wire';
 import type { Visit } from '../visit';
 import { regulars } from './regulars';
 import { walks, type Stop, type Strip } from './routes';
@@ -30,10 +30,8 @@ const causeOf = (id: Handle) => causes.find(c => incidents[c].handle === id);
 
 export function leadFor(v: Visit, id: Handle): PublicLead | undefined {
   const cause = causeOf(id);
-  if (!cause) return;
-  const entry = publicLead(v, incidents[cause].district);
-  // Two callers share West Market. Neither claims to have worked the other's shift.
-  return entry?.id === cause ? entry : undefined;
+  // Two callers share West Market. A newer cart shift cannot erase the freight report.
+  return cause ? publicShift(v,cause) : undefined;
 }
 export const phase = (e: PublicLead): string => {
   const a = e.next?.at;
@@ -66,7 +64,7 @@ export function duty(v: Visit, id: Handle, raining = false): Duty | null {
   const event = lead?.help?.handle === id && lead.next ? lead : undefined;
   const district = event?.district ?? strip.district;
   if (!CARDS.some(c => c.id === district && c.open)) return null;
-  const meeting = event?.next ? { name: event.next.landmark, at: event.next.at } : strip.stops[1];
+  const meeting = event?.help ? { name: event.help.landmark, at: event.help.at } : strip.stops[1];
   return { id, strip, side, place, district, meeting, event, key: id + '/' + (event ? phase(event) : place) };
 }
 export const matches = (d: Duty | null, end: Request): d is Duty =>
@@ -102,10 +100,10 @@ export function changed(v: Visit, d: Duty): string {
     const key = causes.find(c => 'street-' + c === deed.id);
     if (!key || !deed.what) continue;
     const local = incidents[key];
-    if (deed.from !== local.district || (local.after && !v.quests.done(local.after))) continue;
+    if (local.after && !v.quests.done(local.after)) continue;
     // A bulletin cannot be inferred from a countdown, nor can a forecast masquerade as a deed.
-    const record = publicLead(v,local.district);
-    if (record?.id !== key || !record.outcome || !record.outcome.report.startsWith(deed.what)) continue;
+    const record = publicShift(v,key);
+    if (record?.district !== deed.from || !record.outcome || !record.outcome.report.startsWith(deed.what)) continue;
     return deed.what;
   }
   const m = v.file.mine.get(wire).met[id], who = regulars[id];
