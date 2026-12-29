@@ -7,6 +7,7 @@ import { finished, lightsOf, type Box, type Made } from '../open/room';
 import { assembleRooms, type BuiltRoom, type RoomRecord } from '../open/sites';
 import { REVEAL, STEP, WALL, atSite, type StreetSite } from './plan';
 import { bench, shelf } from './actions';
+import { smallShop } from './small-shop';
 
 export interface Life {
   trade: KindId;
@@ -111,8 +112,9 @@ export function roomRecord(q: StreetSite, life: Life): RoomRecord {
     make: () => clearRoom(q, life, seed),
     draw: (s, made, phone) => drawClear(s, made, q, life, phone),
   };
+  const make = smallShop(q, life, seed);
   return {
-    ...q, seed, kind: q.purpose === 'trade' ? life.trade : 'home',
+    ...q, ...(make ? { make } : { seed, kind: q.purpose === 'trade' ? life.trade : 'home' as const }),
     play(made) {
       if (!made.uses.length) return;
       const inside = insideOf(made, q.foot, q.turn);

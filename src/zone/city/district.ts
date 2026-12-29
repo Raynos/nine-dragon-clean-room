@@ -24,7 +24,12 @@ import type { Ground } from '../grounds';
 export interface Box { min: Vec; max: Vec }
 /** One rotated shop floor, centred on the inside of its own walls. The
  * surrounding block can cross several other streets at different heights. */
-export interface Interior { centre: readonly [number, number, number]; half: number; deep: number; high: number; cos: number; sin: number }
+export interface Interior {
+  centre: readonly [number, number, number]; half: number; deep: number; high: number; cos: number; sin: number;
+  /** Half the measured approach width. The street outside is the parent's
+   * only on an unclaimed landing on this floor, never in place of a neighbour. */
+  apron?: number; through?: boolean;
+}
 /** why a way is shut, for the board on its shutter (gates.ts) */ export type Why = 'collapse';
 /** a way out of a district on foot: a street's end, a stair, a bridge. While `to` is not open it is closed there (edge.ts) */
 export interface Way { /** the middle of its foot */ at: Vec; /** which way it leads out: (sin, cos), radians */ facing: number; /** m */ wide: number; high: number; /** m of unseen wall on top of the closed shutter, where he could climb over it: not under an open storey */ over?: number; /** the district behind it, by its folder */ to: string; /** what its board says while it is shut; left out: no way through */ why?: Why;
@@ -141,30 +146,38 @@ const size = ({ min, max }: Box): number => (max.x - min.x) * (max.y - min.y) * 
 const onFloor = ({ x, z }: Vec, { floor }: Card): boolean => !!floor && floor.reduce((odd, [ax, az], i) => { const [bx, bz] = floor[(i + 1) % floor.length]!; return (az > z) !== (bz > z) && x < ax + (z - az) / (bz - az) * (bx - ax) ? !odd : odd; }, false);
 /** how much of a say its box has there: on its own floor before all others, and beside the floor it names after those that name none (a bank's box lay over the yard behind it) */
 const claims = (p: Vec, c: Card): number => (!c.floor ? 1 : onFloor(p, c) && /* (at his height, too: the great wheel's planks lie 60 m over the village's first row, and whoever stood there was taken for somebody in its basket) */ (!c.aloft || c.walk?.some((b) => away(p, b) < 1)) ? 2 : 0);
-const withinRoom = (p: Vec, rooms: readonly Interior[]): boolean => {
+const atRoom = (p: Vec, rooms: readonly Interior[]): 'street' | 'room' | null => {
+  let apron = false;
   for (const r of rooms) {
     const [x, y, z] = r.centre;
     if (p.y < y || p.y >= y + r.high) continue;
     const dx = p.x - x, dz = p.z - z;
-    if (Math.abs(dx * r.cos - dz * r.sin) <= r.half && Math.abs(dx * r.sin + dz * r.cos) <= r.deep) return true;
+    const side = Math.abs(dx * r.cos - dz * r.sin), out = dx * r.sin + dz * r.cos;
+    if (side <= r.half && Math.abs(out) <= r.deep) return 'room';
+    if (r.apron && side <= r.apron && p.y < y + .42 && (out > 0 || r.through) && Math.abs(out) > r.deep && Math.abs(out) <= r.deep + 1.5)
+      apron = true;
   }
-  return false;
+  return apron ? 'street' : null;
 };
 export function whose(p: Vec, was: string | null, all: readonly Card[] = CARDS): Card | null {
   // A single pass preserves the card order on a tie. Only try the individual
   // rooms when inside the block. This also runs for each point of a route.
-  let found: Card | null = null, rank = -1, volume = Infinity;
+  let found: Card | null = null, rank = -1, volume = Infinity, unclaimed: Card | undefined;
   for (const c of all) {
     const { min, max } = c.box;
     if (p.y < min.y || p.y > max.y) continue;
     const here = p.x >= min.x && p.x <= max.x && p.z >= min.z && p.z <= max.z;
     if (c.interiors) {
-      if (!here || !withinRoom(p, c.interiors)) continue;
+      if (!here) continue;
+      const on = atRoom(p, c.interiors);
+      if (on === 'street' && (!unclaimed || c.open)) unclaimed = c;
+      if (on !== 'room') continue;
     } else if (!here && !(c.id === was && away(p, c.box) <= KEEPS) && !onFloor(p, c)) continue;
     const n = (c.open ? 4 : 0) + (c.interiors ? 3 : claims(p, c));
     if (n < rank || (n === rank && size(c.box) >= volume)) continue;
     found = c; rank = n; volume = size(c.box);
   }
+  if (!found && unclaimed?.partOf) return all.find(q => q.id === unclaimed!.partOf && (!unclaimed!.open || q.open)) ?? null;
   return found;
 }
 /** The district to name for a place, also between two of them: the nearest at his height (the market's hall lies 1 m under the way to the square) */

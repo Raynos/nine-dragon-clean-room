@@ -20,7 +20,29 @@ it('a step over the edge keeps the name, a road between two has none', () => {
 it('every card of the city names its own middle', () => {
   expect(CARDS.length).toBeGreaterThan(1); /* (an open one goes before one that is shut still) */ const all = CARDS.map((c): Card => ({ ...c, open: true }));
   /* (the middle of a box may lie beside the floor that its card names: the north road bends round gold street) */ const beside = (floor: Card['floor'], x: number, z: number): boolean => !!floor && !floor.reduce((odd, [ax, az], i) => { const [bx, bz] = floor[(i + 1) % floor.length]!; return (az > z) !== (bz > z) && x < ax + (z - az) / (bz - az) * (bx - ax) ? !odd : odd; }, false);
-  for (const { id, floor, box: { min, max } } of CARDS) if (!beside(floor, (min.x + max.x) / 2, (min.z + max.z) / 2)) expect(districtAt({ x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }, null, all)?.id).toBe(id);
+  for (const c of CARDS) {
+    const { id, floor, interiors, box: { min, max } } = c;
+    if (interiors) {
+      // A block of rooms may be split between levels. Try every real
+      // centre and both sides of its measured sill, including the gap on
+      // leaving. The street keeps its name in the space between houses.
+      expect(interiors.length).toBeGreaterThan(0);
+      for (const { centre: [x, y, z], sin, cos, deep } of interiors) {
+        const at = (t: number) => ({ x: x + sin * t, y: y + .11, z: z + cos * t });
+        expect(districtAt(at(0), null, all)?.id).toBe(id);
+        expect(districtAt(at(deep - .075), null, all)?.id).toBe(id);
+        expect(districtAt(at(deep + .075), c, all)?.id).not.toBe(id);
+      }
+      const levels = [...interiors].sort((a, b) => a.centre[1] - b.centre[1]);
+      for (let i = 1; i < levels.length; i++) {
+        const below = levels[i - 1]!, above = levels[i]!;
+        const top = below.centre[1] + below.high;
+        if (above.centre[1] <= top + .1) continue;
+        const [x, , z] = below.centre, y = (top + above.centre[1]) / 2;
+        expect(districtAt({ x, y, z }, null, all)?.id, id + ' between levels').not.toBe(id);
+      }
+    } else if (!beside(floor, (min.x + max.x) / 2, (min.z + max.z) / 2)) expect(districtAt({ x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }, null, all)?.id).toBe(id);
+  }
 });
 it('leaves the open market its northern road, though the smaller box of a closed district lies across it', () => {
   const cards = CARDS.map(({ open: _, ...c }): Card => (c.id === 'west-market' ? { ...c, open: true } : c)), market = cards.find((c) => c.open)!;
