@@ -14,6 +14,7 @@ import { river } from './gorge';
 import { DOORS, Lights, MOST } from './lamps';
 import { DOWN, HIGH, THEIRS, left } from './left';
 import { CARRY, WATCHMAN } from './people';
+import { sumpLamps } from './sump';
 import { city } from './where';
 import { LOOKOUTS, zone } from './zone';
 
@@ -24,6 +25,8 @@ const OTHERS = DOWN.map((_, i) => i + 1).filter((k) => !(THEIRS as readonly numb
 export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
   const { prints: _, ...drawn } = await shapesOf(card.id, { phone }); if (typeof document === 'undefined') return { ...drawn, zone };
   const lights = new Lights(), things: THREE.Object3D[] = [lights.group, river(), ...await left(lights)], steam = steamMesh([{ at: city(9, 5.35, 2.78, HIGH + 0.4), high: 1.3, wide: 0.3, thick: 0.55 }], lights.lamps.slice(1, WALKERS), bakeNoise()); things.push(steam.mesh); let him: Game | null = null, theirs: Lamp[] = [], where: 'hand' | 'down' | 'out' = 'hand', shade = 1; const [his] = lights.lanterns; lights.lanterns[WALKERS + CARRY.indexOf(WATCHMAN)]!.bare = true;
+  // Keep the watchman's carried and window slots at their original indices.
+  lights.lamps.push(...sumpLamps());
   const carried = (game: Game): void => { const at = lampsOf(game.scene); CARRY.forEach((id, i) => { const l = lights.lanterns[WALKERS + i], p = at.get(`${card.id}/${id}`); if (!l) return; if (p) l.hold(p.x, p.y, p.z); else if (l.way !== 'out') l.out(); }); };
   /** the lookouts' lantern: at the leader's belt while he lives, and on the ground where he fell */
   const rounds = ({ fight }: Game): void => { const l = lights.lanterns[MOST - 1]!, f = fight.foes.find((x) => x.den === LOOKOUTS && x.rank === 'elite'); if (!f) { if (l.way !== 'out') l.out(); return; } const s = Math.sin(f.facing), c = Math.cos(f.facing); if (f.alive) l.hold(f.pos.x + c * HIP.aside + s * HIP.ahead, f.pos.y + HIP.up, f.pos.z - s * HIP.aside + c * HIP.ahead); else l.stands(f.pos.x, f.pos.y, f.pos.z, 0.6); };

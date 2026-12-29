@@ -8,6 +8,8 @@ import { arch } from '../../look/parts/parts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { CLIMB } from './climb';
 import gorge from './gorge.json';
+import { SINKER } from './sump';
+import { returnWall, sinkerRow } from './sinkers';
 import { ABOVE, BAYS, FLOOR, GORGE, WATER } from './where';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -34,12 +36,22 @@ const face = (s: Shape, a: V3, c: V3, y0: number, y1: number, paint: Paint): voi
 
 /** The stair down to the drains goes through the back wall under the bay after arch 12 (../the-drains): x from, to in that arch's frame, and from which height. One of the city's own walls stood there too */
 const STAIR = { n: 12, x0: 3.4, x1: 5.4, y: 14.9 } as const, crosses = (x: number, z: number): boolean => Math.hypot(x + 55.5, z - 149.3) < 0.5;
-export function banks(s: Shape): void {
+export function banks(s: Shape, phone = false): void {
   for (const b of BANKS) for (let i = 0; i < b.frames.length; i++) {
     const f = b.frames[i]!, seed = b.first + i + (b.east ? 0 : 100), r = (k: number): number => hash2(seed + 700, k);
     s.at([f[0], 0, f[1]], f[2], () => s.box([-2, WATER - 2, BACK], [2, SPRING, -1], PIER, { bevel: 0.06, skip: 'yY' }));
     // (the city's rock comes forward beside its piers, in the plain city's light: a buttress before it, but not in the first street, whose fronts hide it)
-    const own = b.east && (BAYS as readonly number[]).some((n) => n === b.first + i || n + 1 === b.first + i); s.at([f[0], 0, f[1]], f[2], () => { for (const [y0, y1] of own ? [[WATER - 2, FLOOR - SLAB], [tops[ABOVE ? 3 : 2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) s.box([-3.5, y0, BACK], [3.5, y1, -2.2], WALL, { skip: 'yYz' }); });
+    const n = b.first + i, own = b.east && (BAYS as readonly number[]).some(k => k === n || k + 1 === n);
+    // These five returns overlap measured steps or the two real landings.
+    // Retain the wide cheek on the other side of the same pier.
+    const left = (b.east ? n === 11 || n === 12 || n === SINKER + 1 : n === 25) ? -2 : -3.5;
+    const right = b.east && (n === 11 || n === SINKER) ? 2 : 3.5;
+    const house = b.east && n === SINKER, neighbour = b.east && n === SINKER + 1;
+    s.at([f[0], 0, f[1]], f[2], () => {
+      for (const [y0, y1] of own ? [[WATER - 2, FLOOR - SLAB], [tops[ABOVE ? 3 : 2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const)
+        s.box([left, y0, BACK], [right, y1, -2.2], WALL, { skip: 'yYz' + (left === -2 ? 'x' : '') + (right === 2 ? 'X' : '') });
+      if (house || neighbour) returnWall(s, house ? -1 : 1, phone);
+    });
     if (i + 1 >= b.frames.length) continue;
     // (behind the first street's homes there is none: where the street bends it stood before their walls and hid their windows)
     { const { b0, b1 } = corners(b, i, 0); for (const [y0, y1] of b.east && (BAYS as readonly number[]).includes(b.first + i) ? [[WATER - 2, FLOOR - SLAB], [tops[ABOVE ? 3 : 2]!, SPRING + 1]] as const : [[WATER - 2, SPRING + 1]] as const) {
@@ -53,12 +65,13 @@ export function banks(s: Shape): void {
       // two homes at the back, a door in the pier: what one sees of a street from the other bank
       const top = ceiling(j), dir = b.on, at: V3 = put(f, dir * 2, BACK + 0.06, y), g = b.frames[i + 1]!, to: V3 = put(g, -dir * 2, BACK + 0.06, y), l = dir > 0 ? at : to, q = dir > 0 ? to : at, turn = Math.atan2(-(q[2] - l[2]), q[0] - l[0]) / RAD, wide = Math.hypot(q[0] - l[0], q[2] - l[2]);
       s.at([(l[0] + q[0]) / 2, y, (l[2] + q[2]) / 2], turn, () => {
+        if (house) { sinkerRow(s, j, wide, top - y, phone); return; }
         const w = wide / 2, lime = LIME[Math.floor(r(j * 9) * LIME.length)]!, high = Math.min(5.4, top - y - 0.4); const stair = b.east && b.first + i === STAIR.n && y < STAIR.y && top > STAIR.y, half = (STAIR.x1 - STAIR.x0) / 2, sill = STAIR.y - y;
         if (stair) { s.quad([-w, 0, 0], [w, 0, 0], [w, sill, 0], [-w, sill, 0], lime); for (const [x0, x1] of [[-w, -half], [half, w]] as const) s.quad([x0, sill, 0], [x1, sill, 0], [x1, high, 0], [x0, high, 0], lime); } else s.quad([-w, 0, 0], [w, 0, 0], [w, high, 0], [-w, high, 0], lime);
         for (const e of [-1, 1]) { const x = e * w * 0.5, door = DOORS[Math.floor(r(j * 9 + e + 2) * DOORS.length)]!; s.box([x - 0.5, 0, 0], [x + 0.5, 2.1, 0.05], door, { skip: 'zy' }); s.quad([x - e * 1.15 - 0.4, 1, 0.03], [x - e * 1.15 + 0.4, 1, 0.03], [x - e * 1.15 + 0.4, 2, 0.03], [x - e * 1.15 - 0.4, 2, 0.03], HOLE); if (high > 4.6) s.quad([x - 0.6, 3.3, 0.03], [x + 0.6, 3.3, 0.03], [x + 0.6, 4.4, 0.03], [x - 0.6, 4.4, 0.03], HOLE); }
         if (!stair) s.box([-w, Math.min(2.55, high), 0], [w, Math.min(2.62, high), 0.7], IRON, { skip: 'z' });
       });
-      if (r(j * 9 + 5) < 0.75) s.at(put(f, 0, -1, y), f[2], () => { const x = r(j * 9 + 6) < 0.5 ? -0.7 : 0.7; s.box([x - 0.5, 0, 0], [x + 0.5, 2.1, 0.06], DOORS[Math.floor(r(j * 9 + 7) * DOORS.length)]!, { skip: 'zy' }); s.quad([-x - 0.45, 1, 0.02], [-x + 0.45, 1, 0.02], [-x + 0.45, 2, 0.02], [-x - 0.45, 2, 0.02], HOLE); });
+      if (!house && !neighbour && r(j * 9 + 5) < 0.75) s.at(put(f, 0, -1, y), f[2], () => { const x = r(j * 9 + 6) < 0.5 ? -0.7 : 0.7; s.box([x - 0.5, 0, 0], [x + 0.5, 2.1, 0.06], DOORS[Math.floor(r(j * 9 + 7) * DOORS.length)]!, { skip: 'zy' }); s.quad([-x - 0.45, 1, 0.02], [-x + 0.45, 1, 0.02], [-x + 0.45, 2, 0.02], [-x - 0.45, 2, 0.02], HOLE); });
     }
   }
   // above the first bay of the west bank there is no street, only the rock that the stair from the gate climbs

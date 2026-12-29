@@ -9,7 +9,7 @@ import { CLIMB, climb } from './climb';
 import { nest } from './nest';
 import { ABOVE, UPPER, city, turnOf } from './where';
 
-export const shapes: Shapes = () => {
-  const walls = new Shape(), floor = new Shape(), wet = new Shape(), cloth = new Green(); homes(walls); ground(floor, wet); if (ABOVE) { upstairs(walls); ground(floor, wet, UPPER); boarded(floor); } if (CLIMB) climb(floor); decks(floor); nest(floor); railings(floor); gates(floor); crate(floor); notices(floor); kitchen(floor); hungry(floor); sills(floor); mural(walls); washing(cloth, floor); const far = new Shape(); banks(far); wells(far); mouth(far); bars(far); const { ground: solids, light } = solidsOf();
+export const shapes: Shapes = ({ phone }) => {
+  const walls = new Shape(), floor = new Shape(), wet = new Shape(), cloth = new Green(); homes(walls); ground(floor, wet); if (ABOVE) { upstairs(walls); ground(floor, wet, UPPER); boarded(floor); } if (CLIMB) climb(floor); decks(floor); nest(floor); railings(floor); gates(floor); crate(floor); notices(floor); kitchen(floor); hungry(floor); sills(floor); mural(walls); washing(cloth, floor); const far = new Shape(); banks(far, phone); wells(far); mouth(far); bars(far); const { ground: solids, light } = solidsOf();
   return { look: { shapes: { homes: walls, street: floor, gorge: far }, wet, cloth }, lamps: [], prints: [], solids: [...light, ...gorgeSolids()], ground: { solids } };
 };
