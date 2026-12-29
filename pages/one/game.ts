@@ -45,6 +45,8 @@ import type { Drift, Extra, Game, Lens, Mark, PlaceParts, Playing, PlayedGame, T
 
 /** a fall off the car is over so far under its roof (m): after not quite two seconds. Not in the duel, which puts him back by itself, alive: src/duel/beat.ts */
 const UNDER = 16;
+/** Only inspection runs opt into the flight control. Capture once, before travel clears the query. */
+const DEV_FLIGHT = new URLSearchParams(globalThis.location?.search).get('dev') === '1';
 
 const NONE: FightControls = { move: { x: 0, y: 0 }, isHeld: () => false, heldFor: () => 0, consume: () => false };
 /** he walks and looks, and hurts nobody */
@@ -140,7 +142,7 @@ export class OneGame implements PlayedGame {
   }
   private low = 0; /** the height of the lowest spot of the place */ private readonly lowest: number;
   /** the last picture was a film's, and not his own lens's. (A beat may have a lens and use it only at its end) */ filmed = false;
-  /** may he go up now? Not in a mission's beat, with somebody on his back, on a ride or indoors */ mayFly(p: Playing | null, still: boolean): boolean { return !!this.comes && (!p || !!p.roams) && !still && !this.hero.dead && !this.hero.people.length && !this.deck && !this.aboard?.() && !document.body.classList.contains('in-room'); }
+  /** may he go up now? Not in a mission's beat, with somebody on his back, on a ride or indoors */ mayFly(p: Playing | null, still: boolean): boolean { return DEV_FLIGHT && !!this.comes && (!p || !!p.roams) && !still && !this.hero.dead && !this.hero.people.length && !this.deck && !this.aboard?.() && !document.body.classList.contains('in-room'); }
   /** one tick; `p`: what is played now */
   tick(p: Playing | null, still: boolean): void {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);

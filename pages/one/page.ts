@@ -53,7 +53,7 @@ import { SKIP_HOLD } from '../../src/scene/player';
 import type { Action } from '../../src/core/input';
 import { alone } from './alone';
 import { nearest, settle } from '../../src/zone/city/district';
-import { after, ARRIVES, FINISHED, INSIDE, missionOf, partOf, placeName, PLACES, SEEN, ZONES } from './missions';
+import { after, ARRIVES, INSIDE, missionOf, partOf, placeName, PLACES, SEEN, ZONES } from './missions';
 import beatPart from '../../src/zone/parts/beat';
 import { OneGame } from './game';
 import { byFinger } from './finger';
@@ -83,13 +83,6 @@ import { amidst, awake, Breaks, inIt, DARK, lacking, LONGEST, UntilThere, type C
 
 const q = new URLSearchParams(location.search), $ = (id: string): HTMLElement => document.getElementById(id)!, canvas = $('gl') as HTMLCanvasElement, wait = $('wait'), black = $('black');
 const coarse = HANDS.phone = FREES.phone = matchMedia('(pointer: coarse)').matches, dark = (on: boolean): void => { black.classList.toggle('on', on); };
-/** Mission 1 can be played through by finger on an upright screen (tools/walks/one-hand-touch.mjs), but nobody has timed it on a real phone: it says so before anything is loaded, and the button goes on at once. Take it out when a real phone has held 30 pictures a second */
-const ANYWAY = 'nine-dragon anyway', warned = (): Promise<void> => new Promise((go) => {
-  // (asked once a visit, and not again at every mission)
-  try { if (sessionStorage.getItem(ANYWAY)) { go(); return; } } catch { /* then he is asked */ }
-  const at = document.createElement('div'), on = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Play anyway' }); at.id = 'phone';
-  at.append(Object.assign(document.createElement('p'), { textContent: 'Still rough on a phone. It plays best on a computer.' }), on); on.addEventListener('click', () => { try { sessionStorage.setItem(ANYWAY, 'yes'); } catch { /* then he is asked again */ } at.remove(); go(); }); document.body.append(at);
-});
 /** how far it has come: index.html watches it, and opens the page once more when nothing moves for 20 s */
 /** `work`, or after `ms` whatever `late` gives. The clock ends with the work: left running, it held on to the whole place he had left, for 40 s (23 December 2026) */
 const atMost = (work: Promise<unknown>, ms: number, late: () => unknown = () => undefined): Promise<unknown> => { let over = false; return Promise.race([work, awake(ms, () => over).then(() => (over ? undefined : late()))]).finally(() => { over = true; }); };
@@ -101,6 +94,15 @@ const step = (name: string): void => { document.documentElement.dataset.step = n
 const why = (e: unknown): string => (e instanceof Event ? `This file did not come: ${(e.target as Partial<HTMLImageElement> | null)?.src ?? 'a picture'}` : String(e));
 const openAgain = (e: unknown): boolean => !!(window as { openAgain?: (why: string) => boolean }).openAgain?.(why(e));
 const anew = (e: unknown): boolean => (/dynamically imported|importing a module|failed to fetch|load failed|network|cannot be decoded|did not come/i.test(why(e)) || !navigator.onLine || !!(window as { fileGone?: string }).fileGone) && openAgain(e);
+/** Give a stale or missing file one automatic retry. Keep diagnostics in the console. */
+function retry(e: unknown, mission?: string): void {
+  if (anew(e)) return;
+  console.error(mission ?? 'Opening Nine Dragon City', e);
+  step('waits');
+  document.getElementById('first')?.remove();
+  wait.textContent = mission ? 'This part of the mission could not load.' : 'The game could not start.';
+  wait.append(Object.assign(document.createElement('button'), { type: 'button', textContent: 'Retry from last save', onclick: () => location.reload() }));
+}
 /** where he stood in the city when the page was closed */
 interface Stood { place: string; at: { x: number; y: number; z: number }; facing: number; /** what it is called there: the district, in the big city */ name?: string }
 /** the same place to stand on, if there is still a floor there and no wall */
@@ -118,7 +120,7 @@ interface Goes { place?: string; mission?: string; fresh?: boolean; at?: string 
  *  share is made once in `boot`: the graphics card, the save, his hands, the sound, the pause */
 interface Stay { readonly game: PlayedGame | null; readonly talking: boolean; /** a line is up, in a talk or beside it */ readonly speaks: boolean; readonly film: Scenes; /** he sees it, and plays */ readonly there: boolean; frame(dt: number): void; paused(): ReturnType<typeof paused>; refits(): void; ease(id: EaseId): void; skip(): void; /** the page goes away */ saves(): void; /** it is out of sight, and may never come back */ keeps(): void; /** he goes, and nothing of it stays behind */ leave(): void; readonly one: object }
 async function boot(): Promise<void> {
-  if (coarse) { step('waits'); await warned(); } step('begins');
+  step('begins');
   document.body.classList.add('loading');
   const shelf = await apart('one'), ask = shelf?.getItem(ANEW); if (ask) { shelf!.removeItem(ANEW); if (ask === 'all') wipe(shelf); }
   // (once, 23 December 2026: every save from before there was one city goes, for they led into levels that are no part of it. All begin on the square)
@@ -166,7 +168,7 @@ async function boot(): Promise<void> {
   /** the same way, but by a page load: where to is on the shelf by now, and only `fresh` is not */
   const opens = (goes: Goes): void => { if (goes.fresh && goes.mission) shelf?.setItem(ANEW, goes.mission); again(); };
   /** a new version went out, and a file of his is no longer there (newer.ts): the page opens again where he stands */
-  const newer = newerHere(), renews = (): void => { console.info('a newer version is out, and a file of this one is gone: the page opens again where he stands'); input.letGo(); input.blocked = true; now?.saves(); dark(true); wait.textContent = 'There is a new version of the game. One moment.'; document.body.classList.add('loading'); setTimeout(again, 1200); };
+  const newer = newerHere(), renews = (): void => { console.info('a newer version is out, and a file of this one is gone: the page opens again where he stands'); input.letGo(); input.blocked = true; now?.saves(); dark(true); wait.textContent = 'Reopening your saved place…'; document.body.classList.add('loading'); setTimeout(again, 1200); };
   /** From one stay to the next in the same page: his last picture stays, the next place's first one comes over it, and the game goes on in that. False: this has to
    *  be done by opening the page again. That is so on a phone, which has no memory to spare. When the graphics card has filled up, the page opens again too, but that is known only after he has left: what a place leaves behind is not all given back yet */
   const changes = (goes: Goes): boolean => {
@@ -184,7 +186,6 @@ async function boot(): Promise<void> {
   const comesIn = async (goes: Goes, chosen: Promise<unknown> | null): Promise<void> => {
   const where = goes.place !== undefined ? PLACES[goes.place] : null, mission = await missionAt(goes); one.near(mission.id); let gone = false;
   if (where) shelf?.setItem(STAY, goes.place!); else { shelf?.removeItem(STAY); arrived(shelf, mission.id); }
-  if (!FINISHED.includes(mission.id)) document.body.append(Object.assign(document.createElement('p'), { id: 'rough', textContent: 'Rough version. Not finished.' }));
   const heard: Record<string, string[]> = JSON.parse(shelf?.getItem('heard') ?? '{}'), goal = new GoalLine({ says: () => (free ? { standing: [], now: null } : run.goals) }), words = new Words(mission.id, { log: new Log(), voices, known: visit.quests, after: (t) => goal.flash(t), heard });
   /** its place when all is over: no beat is played then, and the street is his (src/zone/grounds.ts) */
   const free = where ? (await where.get()).free : null;
@@ -338,8 +339,7 @@ async function boot(): Promise<void> {
     if (e.type === 'again') { const scene = mission.retry?.[e.id]; if (scene) words.again(scene); }
     if (e.type === 'after') goal.flash(e.text);
     if (e.type === 'over') { playing = null; haul.settles(); tells(); const ends = ZONES[mission.id]?.ends; if (ends) { enters(ends.place, ends.spot); return; } if (!game) void open(mission.beats.at(-1)!.place).then((g) => { if (mission.ends) g.put(mission.ends); mission.ended?.(g as Game); game = g; dark(false); /* (nobody else takes the first picture away: no beat begins here) */ lifts(); }).catch((x: unknown) => { if (!gone) throw x; }); wait.textContent = ''; document.body.classList.remove('loading'); words.street(mission.after ?? null); document.body.classList.add('over'); pause.ends(); $('stay').focus({ preventScroll: true }); }
-    if (e.type === 'broken' && anew(e.error)) return;
-    if (e.type === 'broken') { /* (its file did not come: the page tries that once more) */ if (anew(e.error)) return; step('waits'); document.getElementById('first')?.remove(); console.error(e.id, e.error); wait.textContent = `This part of the mission does not start (${e.id}): ${e.error.message}`; }
+    if (e.type === 'broken') retry(e.error, e.id);
   });
   /** to that mission, from its first beat when `anew` says so */
   const to = (id: string, anew: string | null): void => { keeper.now(); shelf?.setItem('mission', id); shelf?.removeItem(STAY); if (anew !== 'all' && changes({ mission: id, fresh: !!anew })) return; if (anew) shelf?.setItem(ANEW, anew); again(); };
@@ -416,4 +416,4 @@ async function boot(): Promise<void> {
   /* (the last of the walls' pictures: if one does not come, whoever called this hears of it) */ await screen.wear.scans.all;
 }
 picturesCome();
-boot().catch((e: unknown) => { console.error(e); if (anew(e)) return; step('waits'); document.getElementById('first')?.remove(); wait.textContent = `This page could not start: ${e instanceof Error ? e.message : why(e)}`; wait.append(Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: () => location.reload() })); });
+boot().catch((e: unknown) => retry(e));
