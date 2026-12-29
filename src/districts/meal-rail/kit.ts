@@ -41,10 +41,10 @@ export class Frame {
   }
 
   /** Light iron guard with a toe board to keep the crockery in. The top lands at 1.12 m. */
-  rail(start: V3, end: V3, skin = JADE): void {
+  rail(start: V3, end: V3, skin = JADE, height = 1.12): void {
     const [x, y, z] = start, dx = end[0] - x, dz = end[2] - z, run = Math.hypot(dx, dz);
     const turn = -Math.atan2(dz, dx) * 180 / Math.PI, count = Math.ceil(run / 1.41), s = this.s;
-    this.body([x + dx / 2, y + .56, z + dz / 2], [run, 1.12, .112], turn);
+    this.body([x + dx / 2, y + height / 2, z + dz / 2], [run, height, .112], turn);
     s.at(start, turn, () => {
       s.box([0, 0, -.056], [run, .145, .056], IRON);
       s.box([0, .485, -.025], [run, .53, .025], skin);

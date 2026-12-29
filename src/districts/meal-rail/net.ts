@@ -27,7 +27,8 @@ function flight(f: Frame, upper: boolean): void {
     const toe = upper ? x : x + depth - .052;
     s.box([toe, y + .001, near + .06], [toe + .052, y + .01, far - .06], i % 5 ? WOOD : BRASS);
     for (const z of [near, far]) {
-      f.body([x + depth / 2, y + .55, z], [depth, 1.1, .097]);
+      const height = !upper && z === far ? 3.11 : 1.1;
+      f.body([x + depth / 2, y + height / 2, z], [depth, height, .097]);
       if (!(i % 3)) s.box([x + .16, y - .3, z - .035], [x + .23, y + 1.11, z + .035], JADE);
     }
   }
@@ -53,8 +54,10 @@ export function catchWalk(f: Frame): void {
   const { s } = f, { near, far } = STAIR, corner = 59.04;
   flight(f, true); flight(f, false);
   f.block([corner, HINGE - .26, near], [TURN, HINGE, far + 2.1], JADE, true, true, PLANK);
-  f.rail([corner, HINGE, near], [corner, HINGE, far + 2.1]);
-  for (const z of [near, far + 2.1]) f.rail([corner, HINGE, z], [TURN, HINGE, z]);
+  // The drying grille and its low rail are a single piece all the way down the outer flight.
+  f.rail([corner, HINGE, near], [corner, HINGE, far + 2.1], JADE, 3.12);
+  f.rail([corner, HINGE, far + 2.1], [TURN, HINGE, far + 2.1], JADE, 3.12);
+  f.rail([corner, HINGE, near], [TURN, HINGE, near]);
   for (const x of [59.23, 61.17]) {
     s.tube([[x, HINGE - .18, far + 2.1], [x, HINGE - 2.59, near - .58], [x, HIGH - .35, near - .58]], .05, IRON, 6);
     s.box([x - .083, HINGE - .35, 3.14], [x + .083, HINGE - .207, far + 2.22], JADE);

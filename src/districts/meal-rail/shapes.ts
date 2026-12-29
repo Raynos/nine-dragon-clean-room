@@ -5,7 +5,8 @@ import type { Shapes } from '../../zone/city/shapes';
 import { Frame, FLAME, IRON, JADE, TILE } from './kit';
 import { bend, HIGH } from './site';
 import { gangway } from './stair';
-import { catchWalk } from './net';
+import { catchWalk, WEB } from './net';
+import { drying } from './screens';
 import { scullery } from './kitchen';
 import { pavilion } from './pavilion';
 import { east } from './east';
@@ -39,6 +40,7 @@ export const shapes: Shapes = ({ phone }) => {
   deck(f);
   gangway(f);
   catchWalk(f);
+  drying(f, WEB);
   scullery(f);
   pavilion(f);
   east(f);
