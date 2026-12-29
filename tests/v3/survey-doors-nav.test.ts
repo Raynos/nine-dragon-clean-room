@@ -6,6 +6,9 @@ import type { Vec } from '../../src/core/hook';
 import { Ways } from '../../src/ways/bundle';
 import { TileNav } from '../../src/ways/nav';
 import { whose } from '../../src/zone/city/district';
+import { work as bell } from '../../src/districts/bell-school/site';
+import { zone as school } from '../../src/districts/bell-school/zone';
+import { courts } from './survey-courts';
 import { streets } from './survey-doors';
 import { work as linen } from '../../src/districts/linen-walk/site';
 import { zone as linenGround } from '../../src/districts/linen-walk/zone';
@@ -17,7 +20,7 @@ test('every active room has a two-way walking path from its own sill to the publ
     const tile = graph.tile(id);
     if (tile) nav.put(id, tile);
   }
-  const missed: string[] = [], groups = [...await streets(), { work: linen, zone: linenGround }];
+  const missed: string[] = [], groups = [...await streets(), ...courts, { work: linen, zone: linenGround }, { work: bell, zone: school }];
   let count = 0, offers = 0;
   const length = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z);
   const where = (p: Vec) => [p.x, p.y, p.z].map(v => v.toFixed(2)).join(', ');
@@ -47,7 +50,7 @@ test('every active room has a two-way walking path from its own sill to the publ
       path(front, near(use.at, use.kind, .84, true), 'use ' + use.kind);
     }
   }
-  expect(count).toBe(218);
-  expect(offers).toBe(136);
+  expect(count).toBe(280);
+  expect(offers).toBe(161);
   expect(missed).toEqual([]);
 }, 60000);

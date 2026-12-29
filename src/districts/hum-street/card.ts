@@ -26,6 +26,9 @@ const [fx, fy, fz] = over(27, 0), FAR = { x: fx, y: fy, z: fz };
 export const card: Card = {
   id: 'hum-street', number: 6, name: 'Hum Street',
   box: { min: { x: 20.5, y: FLOOR - 4, z: -171.5 }, max: { x: 87, y: FLOOR + 9, z: -110 } },
+  // The old bridge occupies the north end. Below its inner corner the
+  // next public floor west of the rib belongs to the winding shop.
+  floor: [[20.5, -171.5], [87, -171.5], [87, -110], [66.2, -110], [66.2, -146.6], [20.5, -146.6]],
   // the city's plain decks, needles, struts and homes of this one rib. (The struts reach 6.92 m up, the needles of the rib above begin to count at 7.4)
   covers: [{ min: { x: 70.5, y: FLOOR - 2, z: -160.4 }, max: { x: 86, y: FLOOR + 7.1, z: -114 } }, /* the landing's plain slab; its pillar stays */ { min: { x: 65.9, y: FLOOR - .9, z: -170.9 }, max: { x: 81, y: FLOOR + .15, z: -163.6 } }],
   // The city has its own two short bridges since 878defec, to the landing and over the gap, right where the gratings lie: a porch and rails stood in the

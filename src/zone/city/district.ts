@@ -48,6 +48,9 @@ export interface Card {
   /** all that it dresses. It is fetched when he is within `NEAR` of this */ box: Box;
   /** Only these interiors belong to it. Outside the sill, keep the street
    * underneath even while the rooms load or one was in them a moment ago. */
+  /** Galleries separated by open air may share a loader. Only their
+   * deck and landing volumes may name the street under his feet. */
+  pavementOnly?: true;
   interiors?: readonly Interior[]; // same order as joins, one street entrance per interior
   /** Its own floor seen from above, corner by corner ([x, z]), where a neighbour's box lies over it: two streets side by side that part along a slanting
    *  railing have boxes that overlap. Whoever stands on it is here, however small the other box is, and where his own box ends too early (`whose`) */ floor?: readonly (readonly [x: number, z: number])[]; /** its floor lies high over other streets, and is its own only where he may `walk` */ aloft?: true;
@@ -174,6 +177,9 @@ export function whose(p: Vec, was: string | null, all: readonly Card[] = CARDS):
       const on = atRoom(p, c.interiors);
       if (on === 'street' && (!unclaimed || c.open)) unclaimed = c;
       if (!on || on === 'street') continue;
+    } else if (c.pavementOnly) {
+      if (!here || !c.walk?.some(({ min: a, max: b }) => p.x >= a.x && p.x <= b.x && p.y >= a.y &&
+        p.y <= b.y && p.z >= a.z && p.z <= b.z)) continue;
     } else if (!here && !(c.id === was && away(p, c.box) <= KEEPS) && !onFloor(p, c)) continue;
     const n = (c.open ? 4 : 0) + (c.interiors ? 3 : claims(p, c));
     if (n < rank || (n === rank && size(c.box) >= volume)) continue;

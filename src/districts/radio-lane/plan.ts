@@ -1,5 +1,6 @@
 // East of the street of shut stalls: the lane of the radio repairers, a yard for drying where a house is missing, and a terrace that looks at the New Tower and the sea. The houses' walls are the
 // city's own; what is ours is made out of this list (../quarter.ts). City metres.
+import { gateRail } from './mail';
 import type { Trade } from '../../look/doors/fronts';
 import type { V3 } from '../../look/parts/shape';
 import type { Front } from '../../look/street/plan';
@@ -42,7 +43,7 @@ export const BENCHES: Quarter['benches'] = [[41.7, 188, 90], [41.4, 198, 90], [4
 export const QUARTER: Quarter = {
   plan: { id: 'radio-lane', seed: 7219, bare: true, way, yard: 3, fronts: FRONTS }, y: Y, ground: GROUND, ends: ENDS, benches: BENCHES,
   // from the bridge down the terrace to the corner, and along the sea to the shut stalls
-  rails: [...[...RIM].reverse().slice(1).map(([x, z], i) => { const [a, b] = [...RIM].reverse()[i]!; return [a, b, x, z] as const; }), [RIM[0]![0], SEA, STALLS + .8, SEA]],
+  rails: [...[...RIM].reverse().slice(1).flatMap(([x, z], i) => { const [a, b] = [...RIM].reverse()[i]!; return gateRail(a, b, x, z); }), [RIM[0]![0], SEA, STALLS + .8, SEA]],
   lamps: [...[174, 191, 210, 229, 244].map((z) => [rim(z) - .5, z, -90] as const), [18.1, 196, 90], [25.8, 221, -90], [13, 247, 0]],
   lines: [[LANE[0] + .3, 178, LANE[1] - .1, 176.8, 5.2], [LANE[0] + .3, 193.6, LANE[1] - .1, 194.8, 5.4], [LANE[0] + .3, 216, LANE[1] - .1, 215, 5.2], [LANE[0] + .3, 235, LANE[1] - .1, 236, 5.4], [8.2, 160.9, 17, 169.9, 5], [17, 160.9, 8.2, 169.9, 5], [27, YARD[0], 35, YARD[1], 4.6]],
   goods: [

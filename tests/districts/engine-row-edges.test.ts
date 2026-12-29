@@ -8,6 +8,11 @@ import { GANGWAY, bolted } from '../../src/districts/engine-row/edge';
 import { HOUSES } from '../../src/districts/engine-row/plan';
 import { shapes } from '../../src/districts/engine-row/shapes';
 import { BACK, ENGINES, LIP, ROAD, SHEDS, STAIR, by, type V2 } from '../../src/districts/engine-row/where';
+import { LIP_NORTH, WIND } from '../../src/districts/engine-row/wind-gap';
+import { shapes as annex } from '../../src/districts/fire-roofs/shapes';
+import { shapes as shed } from '../../src/districts/wind-shed/shapes';
+import { bridges } from '../../src/districts/wind-shed/site';
+import { on } from '../../src/zone/rooms/street/courts';
 import { M } from '../../src/metrics';
 import { CARDS } from '../../src/zone/city/district';
 import { Edge, closed, gateSolid } from '../../src/zone/city/edge';
@@ -22,7 +27,7 @@ const turned = (b: Solid, x: number, z = 0): Solid => ({ ...b, rot: z ? { x: 0, 
 /** where the drawn edge is at this z, and nothing beyond it: here every step past the line is a fall */
 function rim(z: number): [number, number] {
   const cross = (lines: readonly (readonly V2[])[], most: boolean): number => { const all = lines.flatMap((l) => l.slice(1).flatMap((b, i) => { const a = l[i]!; if ((a[1] - z) * (b[1] - z) > 0 || a[1] === b[1]) return []; return [a[0] + (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1])]; })); return all.length ? (most ? Math.max(...all) : Math.min(...all)) : NaN; };
-  /* (between two lists stand the hut and the stair's gate) */ const east = cross([...LIP, [LIP[2]!.at(-1)!, LIP[3]![0]!], [[STAIR.x, STAIR.north], [STAIR.x, STAIR.south]], [BACK[1]![2]!, BACK[1]![3]!]], true), west = cross(BACK, false); return [Number.isNaN(west) ? -241.6 : west - .1, Number.isNaN(east) ? -222.95 : east + .1];
+  /* (between two lists stand the hut and the stair's gate) */ const east = cross([...LIP, LIP_NORTH, [LIP[2]!.at(-1)!, LIP[3]![0]!], [[STAIR.x, STAIR.north], [STAIR.x, STAIR.south]], [BACK[1]![2]!, BACK[1]![3]!]], true), west = cross(BACK, false); return [Number.isNaN(west) ? -241.6 : west - .1, Number.isNaN(east) ? -222.95 : east + .1];
 }
 /** the city's own ground, houses, engine feet and gangway, as they stand there */
 function city(): Solid[] {
@@ -35,7 +40,12 @@ function city(): Solid[] {
   return out;
 }
 let place: Place; const from = { x: -225.6, y: ROAD + .1, z: -146 };
-beforeAll(async () => { const s = shapes({ phone: false }); place = new Place(await Physics.create(), { solids: [...city(), /* (the stair's gate, as if it were shut: behind it is ../last-stair, which isn't here) */ ...card.ways!.filter((w) => w.to === 'last-stair').map(gateSolid), ...(process.env.NO_EDGES ? s.ground!.solids.filter((q) => !(q as Solid).edge) : s.ground!.solids), ...bolted(), /* (the sky cable's landing, its gate shut) */ ...(SKY ? [...landing(), ...barred(0)] : [])], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries(); }, 60_000);
+const rimRuns = [...LIP, LIP_NORTH]; // Keep the old unbroken launch lines as well as the new cut ends.
+beforeAll(async () => {
+  const s = shapes({ phone: false });
+  const court = [annex, shed].flatMap(make => make({ phone: false }).ground.solids)
+    .filter(b => !process.env.NO_EDGES || !b.edge);
+  place = new Place(await Physics.create(), { solids: [...city(), ...court, /* (the stair's gate, as if it were shut: behind it is ../last-stair, which isn't here) */ ...card.ways!.filter((w) => w.to === 'last-stair').map(gateSolid), ...(process.env.NO_EDGES ? s.ground!.solids.filter((q) => !(q as Solid).edge) : s.ground!.solids), ...bolted(), /* (the sky cable's landing, its gate shut) */ ...(SKY ? [...landing(), ...barred(0)] : [])], anchors: [], updrafts: [], labels: [], spawn: from }); place.phys.step(); place.phys.refreshQueries(); }, 60_000);
 
 type How = 'runs' | 'dashes' | 'jumps' | 'twice' | 'sprints';
 /** from a place, `secs` long the same way (rad): how deep does he fall, and where is he then */
@@ -53,13 +63,30 @@ const HOWS: readonly How[] = ['jumps', 'twice', 'sprints'], fell: string[] = [],
 
 describe('the edge of Engine Row', () => {
   it('holds him along the rail, straight on, aslant and nearly along it, past every bend', () => {
-    fell.length = 0; for (const l of LIP) l.slice(1).forEach((b, i) => { const a = l[i]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]), out = Math.atan2(b[1] - a[1], -(b[0] - a[0])); for (let s = .3; s < long; s += 3.1) for (const by of [0, 45, -45, 78, -78]) for (const how of HOWS) { const x = a[0] + (b[0] - a[0]) * s / long - Math.sin(out) * 1.3, z = a[1] + (b[1] - a[1]) * s / long - Math.cos(out) * 1.3; tell(`${a} + ${s.toFixed(1)} m, ${by} deg, ${how}`, tries({ x, y: ROAD + .1, z }, out + by * Math.PI / 180, how)); } });
+    fell.length = 0; for (const l of rimRuns) l.slice(1).forEach((b, i) => { const a = l[i]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]), out = Math.atan2(b[1] - a[1], -(b[0] - a[0])); for (let s = .3; s < long; s += 3.1) for (const by of [0, 45, -45, 78, -78]) for (const how of HOWS) { const x = a[0] + (b[0] - a[0]) * s / long - Math.sin(out) * 1.3, z = a[1] + (b[1] - a[1]) * s / long - Math.cos(out) * 1.3; tell(`${a} + ${s.toFixed(1)} m, ${by} deg, ${how}`, tries({ x, y: ROAD + .1, z }, out + by * Math.PI / 180, how)); } });
     expect(fell).toEqual([]);
   }, 240_000);
   it('holds whoever roams along the rail, unless he leaps', () => {
-    fell.length = 0; for (const l of LIP) l.slice(1).forEach((b, i) => { const a = l[i]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]), out = Math.atan2(b[1] - a[1], -(b[0] - a[0])); for (let s = .3; s < long; s += 3.1) for (const by of [0, 45, -45, 78, -78]) for (const how of ['runs', 'dashes'] as const) { const x = a[0] + (b[0] - a[0]) * s / long - Math.sin(out) * 1.3, z = a[1] + (b[1] - a[1]) * s / long - Math.cos(out) * 1.3; tell(`${a} + ${s.toFixed(1)} m, ${by} deg, ${how}`, tries({ x, y: ROAD + .1, z }, out + by * Math.PI / 180, how, 2.4, false, true)); } });
+    fell.length = 0; for (const l of rimRuns) l.slice(1).forEach((b, i) => { const a = l[i]!, long = Math.hypot(b[0] - a[0], b[1] - a[1]), out = Math.atan2(b[1] - a[1], -(b[0] - a[0])); for (let s = .3; s < long; s += 3.1) for (const by of [0, 45, -45, 78, -78]) for (const how of ['runs', 'dashes'] as const) { const x = a[0] + (b[0] - a[0]) * s / long - Math.sin(out) * 1.3, z = a[1] + (b[1] - a[1]) * s / long - Math.cos(out) * 1.3; tell(`${a} + ${s.toFixed(1)} m, ${by} deg, ${how}`, tries({ x, y: ROAD + .1, z }, out + by * Math.PI / 180, how, 2.4, false, true)); } });
     expect(fell).toEqual([]);
   }, 240_000);
+  it('keeps every side of the new landings, from either the shelf or a stair', () => {
+    fell.length = 0;
+    expect(bridges.length).toEqual(WIND.length);
+    for (const { from, span, road, arrival } of bridges) {
+      const [a, b] = span.ends, x = (a!.x + b!.x) / 2;
+      const line = (from.turn + 90) * Math.PI / 180;
+      const stops = [road, arrival];
+      for (let z = span.start + .55; z < Math.min(a!.z, b!.z); z += 2.1) {
+        const y = span.run ? span.rise * Math.max(0, 1 - (z - span.start) / span.run) : 0;
+        stops.push(on(from, x, y + .19, z));
+      }
+      for (const p of stops) for (const side of [0, Math.PI]) for (const by of [-45, 0, 45])
+        for (const how of HOWS) tell(`at ${p.x.toFixed(1)}, ${p.z.toFixed(1)} by ${by} deg, ${how}`,
+          tries(p, line + side + by * Math.PI / 180, how));
+    }
+    expect(fell).toEqual([]);
+  }, 120_000);
   it('holds him at the parapets and the gate', () => {
     fell.length = 0; for (const [x, z, a] of [[-240, -112, -90], [-240, -114, -60], [-239.6, -118.6, -130], [-240, -106.4, -90], [-240, -100, -90], [-240, -90, -135], [-235, -89.6, 0], [-229.8, -89.8, 40], [-228.4, -91, 45], [-240, -162, -90], [-240, -200, -90], [-240.2, -224.4, -135], [-237.2, -225, 180], [-233.6, -222.6, 60], [-231.4, -214.6, 90], [-231.2, -216.6, 60], [-226.6, -185.4, 90], [-226.4, -187.2, 70]] as const) for (const how of HOWS) tell(`${x}, ${z}, ${a} deg, ${how}`, tries({ x, y: ROAD + .1, z }, a * Math.PI / 180, how));
     expect(fell).toEqual([]);

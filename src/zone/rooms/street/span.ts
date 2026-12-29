@@ -13,13 +13,14 @@ export interface Crossway {
   rise: number;
   run: number;
   steps: number;
+  lap?: number;
 }
 export function crossway(f: Frame, span: Crossway, style: Finishes): Flight | undefined {
   const { start, ends: [a, b], bottom, rise, run, steps } = span;
   if (!a || !b || b.x - a.x < 1.8 || Math.min(a.z, b.z) < start + run ||
     !Number.isInteger(steps) || steps < 0 || (steps ? run / steps < .26 || rise / steps > .19 : run || rise))
     throw new Error('Unwalkable bridge at ' + f.at);
-  const stop = start + run, lip = Math.max(a.z, b.z) + .11;
+  const stop = start + run, lip = Math.max(a.z, b.z) + (span.lap ?? .11);
   f.block([a.x, bottom - .2, stop], [b.x, bottom, lip], style.body, true, true, style.paving);
   for (const [side, x, z] of [[-1, a.x, a.z], [1, b.x, b.z]] as const) {
     // Leave the last post on solid ground. The existing kerb takes over.

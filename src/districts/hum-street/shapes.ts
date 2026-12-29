@@ -19,7 +19,7 @@ export const solidsOf = (): Solid[] => [...[...STOPS, ...TAKES].map(([x0, x1, hi
  *  over the plant boxes, the posts and the transformers a leap took him down (23 December 2026) */
 const holds = (): Solid[] => {
   const out = (s0: number, s1: number, q: number): Solid => edge([FRONT - q + .05, FLOOR + 1.12, FROM + (s0 + s1) / 2, (s1 - s0) / 2, 8, -90]), { from, to, near, far } = LANDING;
-  return [...(STEPS.open ? RAILS : HALVES).map((h) => out(h.from, h.to, EDGE)), ...[IN, LINK].flatMap((g) => [out(g.from, g.to, g.far + .04), edge([FRONT - g.near + .04, FLOOR + 1.12, FROM + (g.from + g.to) / 2, (g.to - g.from) / 2, 8, 90])]), out(from, -9.9, far), out(-4.85, to, far), edge([FRONT - (near + far) / 2, FLOOR + 1.2, FROM + from + .06, (far - near) / 2, 8, 180])];
+  return [...RAILS.map(h => out(h.from, h.to, EDGE)), ...(STEPS.open ? [] : [out(STEPS.from, STEPS.to, EDGE)]), ...[IN, LINK].flatMap((g) => [out(g.from, g.to, g.far + .04), edge([FRONT - g.near + .04, FLOOR + 1.12, FROM + (g.from + g.to) / 2, (g.to - g.from) / 2, 8, 90])]), out(from, -9.9, far), out(-4.85, to, far), edge([FRONT - (near + far) / 2, FLOOR + 1.2, FROM + from + .06, (far - near) / 2, 8, 180])];
 };
 
 export const shapes: Shapes = () => {

@@ -38,4 +38,16 @@ export const ORIGIN: readonly [number, number, number] = [FRONT, FLOOR, FROM];
 /** The small gate in the rail at the street's end, over the Hum stair down to the public way. `open`: as soon as that way is, which its own card says */
 export const STEPS = { from: 43.45, to: 44.85, open: !!steps.open } as const;
 /** the rail on the drop side, in lengths: `from`, `to` */
-export const RAILS = HALVES.flatMap((h): { from: number; to: number }[] => (h.to > STEPS.to ? [{ from: h.from, to: STEPS.from }, { from: STEPS.to, to: h.to }] : [{ from: h.from, to: h.to }]));
+export const SPOOLS = [{ centre: 9.1, width: 2.1, level: 0 }, { centre: 19.9, width: 2.1, level: 1 }] as const;
+const continuous = HALVES.flatMap((h): { from: number; to: number }[] => (h.to > STEPS.to ? [{ from: h.from, to: STEPS.from }, { from: STEPS.to, to: h.to }] : [{ from: h.from, to: h.to }]));
+export const RAILS = continuous.flatMap((h, i) => {
+  const out: { from: number; to: number; seed: number }[] = [];
+  const seed = [1, 4, 6][i]!;
+  let from = h.from;
+  for (const { centre, width } of SPOOLS) if (centre > h.from && centre < h.to) {
+    out.push({ from, to: centre - width / 2, seed });
+    from = centre + width / 2;
+  }
+  out.push({ from, to: h.to, seed });
+  return out;
+});

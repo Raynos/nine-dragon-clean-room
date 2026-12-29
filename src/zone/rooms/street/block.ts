@@ -45,7 +45,7 @@ export function block(area: string, owner: string, number: number, name: string,
     const rear = construction === 'court' || construction === 'through';
     if (rear !== (purpose === 'route')) throw new Error('An unmeasured second exit in ' + id);
     if (use !== 'route' && use !== 'fight' && use !== 'home' && use !== 'secret') trades[id] = use;
-    const [high, width, height] = wide === 6.4 ? [2.92, 2.4, 2.42] : wide === 4.4 ? [2.72, 1.86, 2.32] : [2.58, 1.62, 2.24];
+    const [high, width, height] = wide >= 5.6 ? [2.92, 2.4, 2.42] : wide >= 4.1 ? [2.72, 1.86, 2.32] : [2.58, 1.62, 2.24];
     return { id, area, owner, foot, turn, wide, deep, high, purpose, construction, rear, hole: { wide: width, high: height } };
   }));
   const work = rooms.map(workAt), floors = rooms.map(walk);
