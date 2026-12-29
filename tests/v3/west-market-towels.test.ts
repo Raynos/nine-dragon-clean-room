@@ -15,7 +15,8 @@ test('the stolen towel hangs on the same rope as its owner’s place, at either 
   await s.ready();
   const item = (id:string)=>scene.getObjectByName('market/'+id)!;
   const line=new Box3().setFromObject(item('towel-line'));
-  const checks=item('checks'),rice=item('waiting');
+  const checks=item('checks'),rice=item('waiting'),fold=item('checks-in-hand');
+  expect(fold.visible).toBe(false);
   expect(line.containsPoint(checks.position)).toBe(true);
   expect(checks.position.x).toBe(stops.towel.x);
   expect(rice.position.x).toBe(stops.hook.x);
@@ -24,9 +25,18 @@ test('the stolen towel hangs on the same rope as its owner’s place, at either 
   expect(checks.visible).toBe(false);
   expect(rice.visible).toBe(true);
   expect(rice.position.x).toBe(stops.towel.x);
+  expect(fold.visible).toBe(true);
+  const drape=new Box3().setFromObject(fold);
+  const full=new Box3().setFromObject(rice);
+  // Continue while resting. The short fold hugs the rim, above the fork.
+  expect(drape.intersectsBox(full)).toBe(true);
+  expect(drape.max.z).toBeGreaterThan(full.max.z);
+  expect(drape.min.y).toBeGreaterThan(stops.towel.y+.45);
+  expect(drape.max.y-drape.min.y).toBeLessThan(.422);
   life.finish(TOWEL,1,{result:'won',choice:'checks'});
   s.draw();
   expect(rice.visible).toBe(false);
+  expect(fold.visible).toBe(false);
   expect(checks.visible).toBe(true);
   expect(checks.position.x).toBe(stops.hook.x);
   expect(line.containsPoint(checks.position)).toBe(true);
