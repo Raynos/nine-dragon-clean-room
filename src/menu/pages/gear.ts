@@ -1,6 +1,8 @@
 // What he wears, and what is in the bag that would go in its place.
-import { better, claim, perkOf, slotOf, titleOf, wear, worth, type Gear, type Item, type Slot } from '../../game/items';
-import { inventory } from '../../bow/inventory';
+import { better, claim, slotOf, titleOf, wear, worth, type Gear, type Item, type Slot } from '../../game/items';
+import { cityPerk, inventory } from '../../bow/inventory';
+import { FITTINGS, fittingsPage } from '../../bow/fittings';
+import type { Harness } from '../../zone/parts/bow';
 import type { Page, Row } from '../data';
 
 const NAMES: Record<Slot, string> = { blade: 'Sword', bow: 'Bow', coat: 'Coat', boots: 'Boots', module: 'Charm' };
@@ -14,13 +16,14 @@ export const does = (i: Item, level: number, than?: number): string => {
     case 'boots': return say(n.toFixed(1), 'breath a hit');
   }
 };
-const about = (i: Item): string => (perkOf(i) ? ` ${perkOf(i)}` : '');
+const about = (i: Item): string => (cityPerk(i) ? ` ${cityPerk(i)}` : '');
 
-export const gearPage = (gear: Gear, level: number): Page => ({
+export const gearPage = (gear: Gear, level: number, h?: Harness | null): Page => ({
   id: 'gear', title: 'Gear', han: '行裝',
   rows: () => {
-    const { slots, bag, room, waiting } = inventory(gear);
+    const { slots, bag, room, waiting } = inventory(gear, h?.owned.includes('arc'));
     return [
+      ...(h?.owned.length ? [{ go: 'Smith fittings', note: h.active ? FITTINGS[h.active].name : 'Standard harness', open: () => fittingsPage(h) }] : []),
       ...slots.map((s): Row => {
         const i = gear.worn[s], up = bag.some((x) => slotOf(x) === s && better(x, gear, level) > 0);
         return { go: NAMES[s], note: `${i ? titleOf(i) : 'Nothing'}${up ? ' · better in the bag' : ''}`, open: () => slotPage(gear, level, s) };
@@ -42,7 +45,7 @@ const slotPage = (gear: Gear, level: number, slot: Slot): Page => ({
       { text: now ? `${titleOf(now)}, level ${now.level}. ${does(now, level)}.${about(now)}` : 'Nothing.' },
       { head: 'In the bag' },
       ...(bag.length ? [] : [{ text: 'Nothing that goes here. Bosses and camps leave the best.', quiet: true }]),
-      ...bag.map((i, n): Row => { const d = better(i, gear, level); return { act: name(n), note: `${d === 0 ? 'The same' : does(i, level, d)}${perkOf(i) ? ` · ${perkOf(i)}` : ''}`, do: () => { wear(gear, i.id); } }; }),
+      ...bag.map((i, n): Row => { const d = better(i, gear, level); return { act: name(n), note: `${d === 0 ? 'The same' : does(i, level, d)}${cityPerk(i) ? ` · ${cityPerk(i)}` : ''}`, do: () => { wear(gear, i.id); } }; }),
     ];
   },
 });

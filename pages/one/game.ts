@@ -1,5 +1,7 @@
 // The one game of a place: its ground, him, the fight, the lens, the bodies. There is one for the car and one for the market, both on the page's
 // one renderer, keys and sound. What is played in it are the beats (beats.ts).
+import { bowHands, bowLens, bowMode } from '../../src/bow/play';
+import type { Drill } from '../../src/bow/rail';
 import { SpringCamera } from '../../src/actors/camera';
 import { feel } from '../../src/combat/feel';
 import { Fight } from '../../src/combat/fight';
@@ -99,6 +101,32 @@ export class OneGame implements PlayedGame {
   private static async dressed(game: OneGame): Promise<OneGame> {
     await Worn.on(game.him, 'ren-tao', { close: true, later: true, plays: true }).then((w) => { game.head = w; }).catch((e: unknown) => { console.warn('his finished head does not come:', e); }); return game;
   }
+  /** The smith lends the 6:10 on the real city line, without attaching
+   * any of this hero's mission, achievement or pay listeners to its fight.
+   * Keep the original hero at the counter even if the page closes on the roof. */
+  drill: Drill | null = null;
+  async rehearsal(): Promise<{ game: OneGame; stop(): void }> {
+    if (!this.comes || this.drill) throw Error('The line is unavailable');
+    const mark = { at: { ...this.hero.pos }, facing: this.hero.facing };
+    const game = await OneGame.dressed(new OneGame(this.id, this.screen, this.view, this.parts, this.phys, { ...this.drift }, this.input, this.told, mark, await heroParts(), this.comes));
+    const visible = this.him.group.visible;
+    this.him.group.visible = false;
+    let over = false;
+    return { game, stop: () => {
+      if (over) return;
+      over = true;
+      for (const e of game.extras) e.stop();
+      game.extras.clear();
+      for (const foe of [...game.fight.foes]) game.fight.remove(foe);
+      game.phys.removeBody(game.hero.cap.body);
+      const people = [...game.foes.values(), ...game.spare].map(b => b.body.group);
+      for (const part of [game.him.group, game.sight.group, game.blur.mesh, game.contact.group, ...people, ...[...game.shown].map(b => b.group)]) {
+        part.removeFromParent(); ends(part);
+      }
+      this.him.group.visible = visible;
+      this.light.film = false; this.cam.cut();
+    } };
+  }
   get scene(): Scenery['scene'] { return this.view.scene; }
   get camera(): Screen['camera'] { return this.screen.camera; }
   get light(): Scenery['light'] { return this.view.light; }
@@ -148,8 +176,8 @@ export class OneGame implements PlayedGame {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
     if (this.comes && !this.comes.tick(hero)) { fight.phys.step(); return; }
     /* (in the free city he flies whenever he likes, and nothing unseen holds him; a mission's beat has him on his feet) */ hero.roams = !!this.comes && (!p || !!p.roams); if (input.consume('fly') && this.mayFly(p, still)) hero.fly(); else if (hero.flies && !hero.roams) hero.fly(false);
-    input.rangedMode = false; fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all' || hero.dead; // (a blow on a man who has fallen to his death would count as his defeat)
-    fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); fight.fighter.drawn = 'melee'; if (this.comes && !hero.dead) hero.within(N.worldSide);
+    bowHands(this, input, hands, fight.fighter.arc?.signal?.()); fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all' || hero.dead; // (a blow on a man who has fallen to his death would count as his defeat)
+    fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); bowMode(this, input); if (this.comes && !hero.dead) hero.within(N.worldSide);
     if (mayFall(still ? null : p, this.filmed)) this.falls();
     this.back.tick(M.tick / hero.pace);
     if (Math.hypot(hero.pos.x - was.x, hero.pos.y - was.y, hero.pos.z - was.z) > 3) Object.assign(was, hero.pos);
@@ -168,7 +196,7 @@ export class OneGame implements PlayedGame {
     const wish = p?.shot, set = wish && { ...cam.shot }; if (wish) { cam.shot.boom *= wish.boom ?? 1; cam.shot.tilt += wish.tilt ?? 0; cam.shot.rise += wish.rise ?? 0; if (wish.most) for (const [a, v] of Object.entries(wish.most) as ['boom' | 'tilt' | 'rise', number][]) cam.shot[a] = Math.min(cam.shot[a], v); }
     cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, fight.fighting || this.deck ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(this.input.move)); fall.over(); if (set) Object.assign(cam.shot, set);
     p?.draw?.(dt, k);
-    const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null; const lens: Lens = given ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
+    const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null; const lens: Lens = bowLens(fight.fighter.arc, feet, cam, given) ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
     // (no post between the lens and him, or those he fights)
     { const { foe, also } = framing, by = fight.fighting ? foe?.pos : undefined; looksPast(dt, given === null, feet, by, by && also?.pos); }
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
@@ -177,7 +205,7 @@ export class OneGame implements PlayedGame {
     this.body.st.armed = this.armed && this.hero.swordFree; this.him.lifted = this.rides.carrying !== null; const own = p?.body?.(gone); this.taught.quiet = !!own; if (own) this.him.update(gone, own); else this.body.draw(gone, feet); this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
-    const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
+    const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
     this.sounds.update(dt, { eye: c.position, look: lens.look }); this.parts.draw?.(dt, k, this); this.view.draw(dt);
   }
   /** While the place is still covered: the men who stand there already get their heads and faces from the workers, as those get who come later. Made in the middle of a picture, twelve of them kept the page still for 1.5 s */

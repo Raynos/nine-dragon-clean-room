@@ -3,6 +3,8 @@
 //
 // In a mission he fights at its own level or one over it, whatever he has reached: the bosses are measured there. What is shown is his real one.
 import { expectedTier } from '../combat/balance';
+import { Arc } from '../bow/arc';
+import { harness } from '../bow/fittings';
 import type { Fight } from '../combat/fight';
 import { SKILLS, TECHNIQUES } from '../combat/skills';
 import type { Vec } from '../core/hook';
@@ -13,6 +15,7 @@ import { better, canDiscard, drop, type Gear, type Item, reward, salvage, type S
 import { Habits } from './habits';
 import { foePay, MAX_LEVEL, toNext } from './pay';
 import beatPart from './parts/beat';
+import bowPart, { type Harness } from './parts/bow';
 import habitsPart from './parts/habits';
 import type { Quest } from './quest';
 import { his } from './street-camps';
@@ -28,6 +31,7 @@ export type HaulEvent =
   /** `how`: put on at once, for that place was bare; into the bag; or the bag was full and it is parts now. `better`: than what he wears there */
   | { type: 'took'; item: Item; how: 'worn' | 'bag' | 'parts'; better: boolean }
   | { type: 'wore'; item: Item }
+  | { type: 'bow'; text: string }
   /** something else about his things or his coins has changed: in a shop, in the menu */
   | { type: 'fits' }
   | { type: 'level'; level: number; /** what he can do from now on, as the skill list calls it */ learns: string[] }
@@ -41,8 +45,7 @@ const RULES = {
   /** the first thing of all falls from the third man, so that nobody plays a mission without having seen one */ first: 3,
   /** a level waits until the fight has been over for so long (s) */ calm: 0.35,
 } as const;
-/** no mission lets him draw a bow yet: none falls */
-const NOT_YET: readonly Slot[] = ['bow'];
+const BLADE_ONLY: readonly Slot[] = ['bow'];
 
 /** Where what he leaves comes to lie: where he fell. Who only gave up stands there on his own feet, so it lies between the two of them */
 const lands = (f: Foe, to: Vec): Vec => { const { x, y, z } = f.pos; if (!f.yielded) return { x, y, z }; const d = Math.hypot(to.x - x, to.z - z) || 1, k = Math.min(1, d / 2) / d; return { x: x + (to.x - x) * k, y, z: z + (to.z - z) * k }; };
@@ -86,28 +89,42 @@ export class Haul {
   /** taken apart for scrap */
   salvage(id: number): boolean { const is = salvage(this.visit.gear, id); if (is) this.soon(); return !!is; }
   get gear(): Gear { return this.visit.gear; }
+  get harness(): Harness | null { return harness(this.visit); }
+  get ownsBow(): boolean { return this.harness?.owned.includes('arc') ?? false; }
+  private get excluded(): readonly Slot[] { return this.ownsBow ? [] : BLADE_ONLY; }
   /** something was put on elsewhere: in the menu */
   refits(): void { this.dress(); this.soon(); this.tell({ type: 'fits' }); }
 
   /** what he does in it, counted (habits.ts) */ readonly habits = new WeakMap<Fight, Habits>();
   /** the game he is in now: asked for in every tick, and it does something only when it is another one */
   joins(fight: Fight): void {
-    if (fight === this.fight) return; this.sweeps(); this.fight = fight; this.dress(); if (this.known.has(fight)) return; this.known.add(fight); this.habits.set(fight, new Habits(this.visit.file.hero.get(habitsPart), fight));
+    if (fight === this.fight) return;
+    this.sweeps();
+    this.fight?.fighter.arc?.cancel();
+    this.fight = fight;
+    const arc = fight.fighter.arc = new Arc(fight, this.visit.file.hero.get(bowPart), this.soon);
+    arc.notice = text => this.tell({ type: 'bow', text });
+    this.dress(); if (this.known.has(fight)) return; this.known.add(fight); this.habits.set(fight, new Habits(this.visit.file.hero.get(habitsPart), fight));
     fight.on((e) => { if (e.type === 'kill' && fight === this.fight && (this.free ? his(e) : e.credited || e.cause === 'fall')) this.pays(e.foe); if (e.type === 'boss_yield') this.pays(e.foe); });
   }
   /** what else changes him while it lasts: a meal. Whoever adds one calls refits() when it begins and when it is over */
   readonly adds: ((worn: ReturnType<typeof wornOf>) => ReturnType<typeof wornOf>)[] = [];
   private dress(): void {
-    const { fight, fights } = this; if (!fight) return; const { fighter } = fight, worn = this.adds.reduce((w, add) => add(w), wornOf(this.visit.gear, fights)); fighter.worn = worn; fighter.learnt = this.shown;
+    const { fight, fights } = this; if (!fight) return;
+    const { fighter } = fight, fit = this.harness?.active;
+    if (fighter.worn.fit !== fit) fighter.arc?.cancel();
+    fighter.worn = this.adds.reduce((w, add) => add(w), wornOf(this.visit.gear, fights, fit));
+    const worn = fighter.worn;
+    fighter.learnt = this.shown;
     if (fighter.level !== fights || fighter.extra !== worn.health) fighter.grow(fights, expectedTier(fights), worn.health);
   }
   /** Each man pays once. One who is out for good without having died, on the end of his line, is beaten as well */
   private pays(f: Foe): void {
     if (this.paid.has(f) || !this.fight || f.unpaid || (f.kind.family as string) === 'zhen') return; this.paid.add(f); this.beaten++; const { earner, gear } = this.visit, at = lands(f, this.fight.hero.pos), purse = this.free ? earner.foe(f.rank, f.level) : earner.missionFoe(this.quest, f.rank), p = purse.xp ? purse : earner.take(this.little(f)); this.counts();
     if (p.xp || p.coins) this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: f.kind.name, at });
-    const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: this.again.has(f) ? 'common' : f.rank }, this.shown, false, NOT_YET, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
+    const got = drop(this.rng, gear, { level: Math.max(this.quest.level, f.level), rank: this.again.has(f) ? 'common' : f.rank }, this.shown, false, this.excluded, gear.next === 1 && this.beaten >= RULES.first); gear.parts += got.parts;
     // (a rare in the street leaves what he is known for, the first time; after that he leaves what the dice say)
-    const leaves = f.variant?.replaceAll('_', '-') ?? (f.kind as Pick<OwnKind, 'leaves'>).leaves, named = this.free && f.rare && leaves ? reward(gear, leaves, NOT_YET) : null, item = named ?? got.item; if (item) this.finds(item, at);
+    const leaves = f.variant?.replaceAll('_', '-') ?? (f.kind as Pick<OwnKind, 'leaves'>).leaves, named = this.free && f.rare && leaves ? reward(gear, leaves, this.excluded) : null, item = named ?? got.item; if (item) this.finds(item, at);
     this.soon();
   }
   /** a thing falls there for him to take: out of a man's hand, or out of a chest. Its `id` is new: `visit.gear.next++` */
@@ -115,7 +132,7 @@ export class Haul {
   /** the named thing that a story pays (`pays` in its file): before his feet, once and never again. False: there is no such thing yet, or he has had it */
   reward(name: string): boolean { const { fight, visit: { gear } } = this, item = fight && reward(gear, name); if (!item) return false; this.finds(item, fight.hero.pos); this.soon(); return true; }
   /** a thing for good work, before his feet */
-  prize(): void { const { visit: { gear }, fight, rng } = this; if (!fight) return; const { item, parts } = drop(rng, gear, { level: this.shown, rank: 'elite' }, this.shown, false, NOT_YET, true); gear.parts += parts; if (item) this.finds(item, fight.hero.pos); }
+  prize(): void { const { visit: { gear }, fight, rng } = this; if (!fight) return; const { item, parts } = drop(rng, gear, { level: this.shown, rank: 'elite' }, this.shown, false, this.excluded, true); gear.parts += parts; if (item) this.finds(item, fight.hero.pos); }
   /** who wants to know of deeds that are no fights */ readonly deeds = new Set<(what: string) => void>();
   /** for something else than a foe: a contract */
   gives(p: { xp: number; coins: number }, from: string, /** what he has done, for a contract that waits for it */ deed?: string): void { if (deed) for (const f of [...this.deeds]) f(deed); this.counts(); this.tell({ type: 'paid', xp: p.xp, coins: p.coins, foe: from, at: null }); this.soon(); }

@@ -1,6 +1,7 @@
 // Somebody behind a counter of the open zone: a proper body with a finished head, there while he can be seen from where the hero is.
 import * as THREE from 'three/webgpu';
 import type { GangRole } from '../../hero/gang';
+import type { Contact } from '../../hero/state';
 import type { Outfit, RGB } from '../../hero/garments';
 import { headed, Standing } from '../../one/standing';
 import { partsOf } from '../../yard/parts';
@@ -27,7 +28,32 @@ export class Stand {
     const s = make(), lit = (): void => o.game.light.edge?.on(s.body.group); s.looks = () => (o.near(at, 6) ? o.game.hero.pos : null); this.body = s; if (k.tray) { s.st.load = { how: 'front', heavy: 0, tired: 0 }; this.tray = k.tray(); s.body.group.add(this.tray); } lit(); await headed(s.body, k.head, false, false); if (!this.over) lit();
   }
   tick(dt: number): void { if (!this.asked && this.o.near(this.mark.at, NEAR)) { this.asked = true; void this.comes().catch((e: unknown) => { console.warn(`the ${this.k.id} does not come:`, e); }); } this.body?.tick(dt); }
-  draw(dt: number): void { const { body } = this; if (!body) return; const is = this.o.near(this.mark.at, GONE); body.body.group.visible = is; if (!is) return; body.idle = this.o.game.camera; body.draw(dt); const { tray } = this, { gripL, gripR } = body.body.sockets; if (tray) { gripL.getWorldPosition(L); gripR.getWorldPosition(R); body.body.group.worldToLocal(tray.position.lerpVectors(L, R, 0.5)); } }
+  private fingers?: (left: THREE.Vector3, right: THREE.Vector3) => void;
+  /** Borrow both hands for one demonstration. The callback sees the actual
+   * grip sockets after the pose. Release restores the keeper at his post. */
+  holds(facing: number, toward: Vec, grip: Contact, draw: (left: THREE.Vector3, right: THREE.Vector3) => void): (() => void) | null {
+    const s = this.body;
+    if (!s || this.fingers || this.tray) return null;
+    const { looks, idle, pos } = s, { contact } = s.st;
+    this.fingers = draw;
+    s.goes(pos.x, pos.z, facing); s.looks = () => toward; s.st.contact = grip;
+    return () => {
+      if (this.fingers !== draw) return;
+      this.fingers = undefined;
+      s.looks = looks; s.idle = idle; s.st.contact = contact;
+      s.goes(pos.x, pos.z, this.mark.facing);
+    };
+  }
+  draw(dt: number): void {
+    const { body, tray, fingers } = this; if (!body) return;
+    const is = this.o.near(this.mark.at, GONE); body.body.group.visible = is; if (!is) return;
+    body.idle = fingers ? null : this.o.game.camera; body.draw(dt);
+    if (!tray && !fingers) return;
+    const { gripL, gripR } = body.body.sockets;
+    gripL.getWorldPosition(L); gripR.getWorldPosition(R);
+    if (tray) body.body.group.worldToLocal(tray.position.lerpVectors(L, R, .5));
+    fingers?.(L, R);
+  }
   end(): void { this.over = true; this.body?.stop(); }
 }
 

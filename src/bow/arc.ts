@@ -8,15 +8,21 @@ import type { ShotSpec } from '../combat/shots';
 import type { Vec } from '../core/hook';
 import type { Foe } from '../foes/foe';
 import { M } from '../metrics';
+import { MAGAZINE } from '../zone/parts/bow';
 import { hostile, links, type Water } from './current';
 
 const w = WEAPONS.crossbow;
-export const MAGAZINE = 4, FULL_DRAW = w.charge, STRING_DRAW = .84;
+export { MAGAZINE };
+export const FULL_DRAW = w.charge, STRING_DRAW = .84;
 export interface Rack { rounds: number }
 export interface Range {
   sweep(charged: boolean): NonNullable<ShotSpec['target']>;
 }
 export class Arc {
+  /** The private fight in the smith's 6:10 drill keeps no records. */
+  rehearsal = false;
+  /** In the city only the 6:10 has moving signal arms. */
+  signal?: () => string | undefined;
   /** Null outside the smith's yard. Practice bolts never leave the lesson. */
   range: Range | null = null;
   wet: Water;

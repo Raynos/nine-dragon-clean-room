@@ -1,0 +1,25 @@
+/* Sight centre stays on the physical ray. Four wings meet in a diamond
+   at full tension. The same shape works against a lamp and dark stone. */
+.arc-strip { position: absolute; left: 50%; top: 50%; pointer-events: none; line-height: 1.2; }
+.arc-strip:not(.up) :is(.arc-reticle,.arc-rack), .arc-strip.thumb .arc-change, .arc-note:empty,
+.mmo.resting .arc-strip:not(.up,.aside) .arc-change { display: none; }
+.arc-change, .arc-note { display: flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--ink); background: var(--lacquer); border: 1px solid var(--brass-dark); border-radius: 4px; font-size: 13px; font-weight: 650; }
+.arc-change { position: fixed; bottom: calc(var(--b) + 96px); left: 50%; transform: translateX(-50%); padding: 4px 8px 4px 4px; }
+.arc-change kbd { background: var(--brass-lit); color: #211917; border-radius: 3px; padding: 2px 5px; font: inherit; min-width: 12px; text-align: center; }
+.arc-reticle i { position: absolute; left: -1px; width: 2px; height: 7px; top: -3.5px; transform: rotate(var(--angle,0deg)) translateY(calc(-1 * var(--spread))); background: var(--ink); box-shadow: 0 0 0 1px #100907e0; }
+.arc-reticle i:nth-child(2) { --angle: 90deg; }
+.arc-reticle i:nth-child(3) { --angle: 180deg; }
+.arc-reticle i:nth-child(4) { --angle: 270deg; }
+.arc-reticle b { position: absolute; width: 4px; height: 4px; top: -2px; left: -2px; background: #fff; border-radius: 50%; box-shadow: 0 0 0 1px #100907e0; }
+.arc-strip.wound .arc-reticle i { width: 3px; left: -1.5px; height: 14px; top: -7px; background: var(--brass-lit); transform: rotate(calc(var(--angle,0deg) + 45deg)) translateY(-7px) rotate(90deg); }
+.arc-rack { position: absolute; transform: translateX(-50%) skewX(-16deg); top: 24px; display: flex; gap: 3px; }
+.arc-rack i { width: 9px; height: 4px; background: #221917d9; box-shadow: 0 0 0 1px #130f0c, inset 0 0 0 1px #bda88088; }
+.arc-rack i::after { content: ''; display: block; width: 100%; height: 100%; background: var(--brass-lit); transform: scaleX(var(--bolt)); transform-origin: left; }
+.arc-note { position: absolute; transform: translateX(-50%); top: 36px; padding: 3px 7px; }
+.arc-strip.wound .arc-note { color: var(--brass-lit); }
+.mmo.rehearsal :is(.mmo-side,.mmo-log,.mmo-keys,.mmo-pocket,.mmo-buffs,.mmo-xp,.mmo-toast) { display: none; }
+.mmo.rehearsal .mmo-medal { pointer-events: none; }
+@media (max-height: 540px) {
+  .arc-change { left: calc(var(--l) + 40px); bottom: var(--b); }
+  .arc-note { top: -50px; }
+}

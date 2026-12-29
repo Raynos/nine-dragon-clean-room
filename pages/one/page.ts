@@ -43,6 +43,7 @@ import { HaulView } from '../../src/zone/haul-view';
 import { Keeper } from '../../src/zone/keeper';
 import { City, Visit } from '../../src/zone/visit';
 import { discOf, press, type WayId } from '../../src/core/sheet';
+import { ArcView } from '../../src/bow/view';
 import { gearPage } from '../../src/menu/pages/gear';
 import { Below } from '../../src/move/cars';
 import { NO_SCENES, scenePage, type Scenes } from '../../src/scene/page';
@@ -207,7 +208,7 @@ async function boot(): Promise<void> {
   /** the frames over the picture: health, round map, slots, numbers (src/mmo). One board for all: what he is paid and finds is told on it too */
   const round = mmoPage({ input, visit, mission: free ? '' : mission.id, goal: goal.root, menu: () => pause.stop(), still: (on) => pause.aside(on) }), { mmo } = round, tells = board(haul, mmo);
   /** he is in this place now: its fights pay, and what falls lies there */
-  const pays = (g: PlayedGame): void => { haul.joins(g.fight); if (lit.has(g)) return; lit.add(g); const lies = new HaulView(haul, () => (g as Partial<{ feet: PlayedGame['hero']['pos'] }>).feet ?? g.hero.pos, () => game === g, (s) => audio.play(s)); g.scene.add(lies.group); g.extras.add(lies); };
+  const pays = (g: PlayedGame): void => { haul.joins(g.fight); if (lit.has(g)) return; lit.add(g); g.extras.add(new ArcView(g, haul, input)); const lies = new HaulView(haul, () => (g as Partial<{ feet: PlayedGame['hero']['pos'] }>).feet ?? g.hero.pos, () => game === g, (s) => audio.play(s)); g.scene.add(lies.group); g.extras.add(lies); };
   const said: { cue?: string; sound?: string; beat: string }[] = []; let game: PlayedGame | null = null, playing: Playing | null = null, passer: number | null = null, /** what a free place has its own people say */ says: string | null = null;
   const told = {
     hour: () => visit.hour,
@@ -363,9 +364,13 @@ async function boot(): Promise<void> {
   const playingFilm = (): Scenes => { const p = live() ? playing as (Playing & { scenes?: Scenes; film?: boolean }) | null : null; return p?.scenes ?? (p?.film && p.skip && !p.black && !veiled ? plain : NO_SCENES); };
   const keep = (): void => { try { shelf?.setItem('heard', JSON.stringify(words.heard)); } catch { /* still try the paired save */ } }; visit.before.push(keep);
   const clock = new TickClock(), spent = new Spent(input);
+  const drill = () => game instanceof OneGame ? game.drill : null;
 
   const tick = (): void => {
-    time += M.tick; input.update(time); const ends = drift.end === undefined ? Infinity : Math.max(0.15, (drift.end - drift.gone) / 20); drift.speed += Math.max(-2.2 * M.tick, Math.min(1.2 * M.tick, Math.min(drift.to, ends) - drift.speed)); drift.gone += drift.speed * M.tick;
+    time += M.tick; input.update(time);
+    const trial = drill();
+    if (trial) { if (live()) trial.tick(M.tick); return; }
+    const ends = drift.end === undefined ? Infinity : Math.max(0.15, (drift.end - drift.gone) / 20); drift.speed += Math.max(-2.2 * M.tick, Math.min(1.2 * M.tick, Math.min(drift.to, ends) - drift.speed)); drift.gone += drift.speed * M.tick;
     spent.tick(words.talking, playing); game?.tick(live() ? playing : null, words.talking || !live() || veiled && !!(amid || living)); if (town && breaks.tick(time, town.broke, inIt(town.playing)) && amidst(visit)) gives();
     /* (not behind the big map: he sees no door there) */ const u = live() && !round.hud.map.on ? playing?.use?.() : null; if (u && input.consume('interact')) u.press();
     const was = run.beat.id; run.tick(M.tick); if (run.beat.id !== was && !live()) playing = null; if (free && game) walks(game); spent.tick(words.talking, playing);
@@ -375,10 +380,10 @@ async function boot(): Promise<void> {
   const frame = (dt: number): void => {
     if (away || raises) return;
     pause.talking(words.talking);
-    const g = game; if (!g) { for (let n = clock.advance(dt); n > 0; n--) tick(); return; }
+    const g = drill()?.game ?? game; if (!g) { for (let n = clock.advance(dt); n > 0; n--) tick(); return; }
     if (veiled) town?.early();
     for (let n = clock.advance(veiled && !rehearses || until.rests ? 0 : g.fight.pace(dt * g.hero.pace)); n > 0; n--) { if (veiled && !rehearses || until.rests) break; tick(); if (veiled) rehearses--; }
-    const now = game!, p = playing, f = now.fight.fighter;
+    const trial = drill(), now = trial?.game ?? game!, p = trial ?? playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = !live() && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
     // (from one film to the next its last picture stands until the next one is there: no flash of the game's own lens in between)
     renderInfo(); play.fights = now.fight.fighting; if (run.phase !== 'opens' || !now.filmed) { if (living && !veiled && (input.move.x || input.move.y)) living.hurries(); steady.draws(() => now.draw(dt, clock.between, living ? living.through(p) : p)); if (living) { now.him.anim.onLeg = living.waits ? 1 : null; if (living.over && !living.mist) living = null; } beforeLens(now.camera, now.filmed ? null : now.hero.pos); fadeBodies(now.scene, now.him.group, now.fight.foes.filter((x) => x.alive && !x.yielded && !x.gone).map((x) => x.pos)); } one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && (free.sounds || (town && goes.place === 'city')) ? { apart: goes.place !== 'city', at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null); const heard = spoken?.gain.value ? voices?.sounds : null; audio.yields(!heard ? 0 : !words.talking && !words.saying && (words.passing || ASIDES.includes(heard.split('/')[0]!)) ? 1 : 2);
@@ -389,15 +394,16 @@ async function boot(): Promise<void> {
     /* (a cover inside a black beat: the black stays, or he sees the place between the two) */ const line = live() ? p?.black : (run.phase === 'opens' || covers > 0) && behind; if (typeof line === 'string' && line !== onBlack) { onBlack = line; words.told(line); } if (!!line !== behind) { behind = !!line; dark(behind || veiled); document.body.classList.toggle('behind', behind && !!p?.stays); if (behind && p?.stays) pause.ends(); }
     /* (from one beat to the next, in another place) */ if (line === true && !veiled && !covers && !until.on && (p as Coming | null)?.coming) void lightens();
     layer.draw(dt); let near = Infinity; for (const e of now.extras) near = Math.min(near, e.nearest?.() ?? Infinity); passer = near < Infinity ? near : null;
-    /* (nobody speaks before there is a picture) */ if (!veiled) words.tick(dt, { fight: now.fight.fighting, /* (in a story's small game people go on speaking, or it never ends: tests/zone/stories-side.test.ts) */ busy: film && !p?.speaks, /* (one voice at a time in a street) */ passer: mmo.spoken ? null : passer }); goal.draw(dt, film || words.talking);
+    /* (nobody speaks before there is a picture) */ if (!veiled && !trial) words.tick(dt, { fight: now.fight.fighting, /* (in a story's small game people go on speaking, or it never ends: tests/zone/stories-side.test.ts) */ busy: film && !p?.speaks, /* (one voice at a time in a street) */ passer: mmo.spoken ? null : passer }); goal.draw(dt, film || words.talking);
     offer = p?.offer ? offer + dt : 0; const o = p?.offer && offer > 6 && shown.shows(`offer ${p.offer.text}`) ? p.offer : null, u = (input.device === 'touch' || mission.id !== 'm1') && live() && !round.hud.map.on ? p?.use?.() ?? null : null, pr = overAdvice(live() && !words.talking ? (film || run.beat.id === 'hatch' ? null : belowOf(now)?.prompt as NonNullable<Playing['prompt']> | null | undefined) ?? p?.prompt ?? null : null, film ? null : u), mute = !pr && !!u?.mute, says = pr ?? (u ? { press: 'interact' as const, text: u.word } : o); more.draw(live() ? p : null, film || words.talking);
     use.hidden = !says || (film && !pr); use.style.setProperty('--far', String(pr?.hold ? pr.far ?? 0 : 0)); /* (where he only watches there are no discs: "Step off" the wheel wants a jump, and on glass there was nothing to jump with. There the box presses what it asks for) */ const bare = words.talking || film && (p?.hands ?? 'none') === 'none'; boxed = bare && pr ? pr.press as Action : 'interact'; use.classList.toggle('pressed-here', input.device === 'touch' && (says?.press === 'interact' || bare && !!pr) && !mute); use.classList.toggle('mute', mute); use.classList.toggle('by-finger', input.device === 'touch'); if (says) { const caps = mute ? [] : press(says.press as Parameters<typeof press>[0], input.device, settings.keys).caps, glass = input.device === 'touch', is = `${caps.join()} ${says.text} ${!!pr?.hold} ${glass}`; if (use.dataset.is !== is) { use.dataset.is = is; use.replaceChildren(...(pr?.hold ? ['Hold '] : []), /* (a finger presses the box itself: no letter) */ ...(glass ? [] : caps).map((c) => Object.assign(document.createElement('kbd'), { textContent: c })), Object.assign(document.createElement('span'), { textContent: says.text })); } if (o && offer > 12) shown.shown(`offer ${o.text}`); }
     const lit = box.draw(film || says || words.talking ? null : /* (how he gets off an edge goes first: hanging there he can do nothing else) */ stuckOf(now).now?.id === 'hangs' ? stuckOf(now).now : weakOf(now).now ?? stuckOf(now).now ?? hintsOf(now).now, input.device, settings.keys), kit = now.kit.now(); /* (a prompt that names a button lights it on glass: from the word alone nobody finds it) */ const asked = input.device === 'touch' && pr && !pr.hold && pr.press !== 'interact' ? discOf(pr.press as WayId) : null; touch(now.hero.hook !== null, lit.length || asked ? { ...kit, lit: [...kit.lit ?? [], ...lit, ...asked ? [asked] : []] } : kit);
     document.body.classList.toggle('watches', bare); if (words.talking || words.saying) document.getElementById('first')?.classList.add('speaks'); document.body.classList.toggle('hurt', f.hp < f.maxHp * 0.99 && !film); ($('hp').firstElementChild as HTMLElement).style.width = `${100 * f.hp / f.maxHp}%`;
     flySign.shows(!!town && !veiled && (now.hero.flies || !film && !words.talking && !!now.mayFly?.(p, !live())), now.hero.flies, input.device, now.hero.grounded, now.hero.pos.y);
-    treads(); if (town && !veiled && (wrote += dt) > 3) { wrote = 0; marksIt(); }
-    if (town && newer.tick(dt, live() && !veiled && !film && !words.talking && town.calm && now.hero.grounded && !now.hero.dead)) { covers++; renews(); }
-    town?.draw(dt); /* (no light over finds and views while the title is up: the zone lights them anew at every picture) */ if (living && veiled) for (const x of now.scene.children) if (x.name === 'finds') x.visible = false;
+    if (!trial && town && !veiled && (wrote += dt) > 3) { wrote = 0; marksIt(); }
+    if (!trial) treads();
+    if (!trial && town && newer.tick(dt, live() && !veiled && !film && !words.talking && town.calm && now.hero.grounded && !now.hero.dead)) { covers++; renews(); }
+    if (!trial) town?.draw(dt); /* (no light over finds and views while the title is up: the zone lights them anew at every picture) */ if (living && veiled) for (const x of now.scene.children) if (x.name === 'finds') x.visible = false;
     round.draw(dt, now, p, live() && !film && !words.talking && !behind && !veiled);
   };
   let draws = { calls: 0, triangles: 0 }; const renderInfo = (): void => { const { render } = screen.renderer.info; draws = { calls: render.drawCalls, triangles: render.triangles }; screen.renderer.info.reset(); };
@@ -410,13 +416,13 @@ async function boot(): Promise<void> {
   let wrote = 0; const saves = (): void => { haul.leaves(); keeper.now(); marksIt(); }, keeps = (): void => { keeper.now(); if (!veiled) marksIt(); };
   now = {
     get game() { return game; }, get talking() { return words.talking; }, get speaks() { return words.talking || !!words.saying || words.passing; }, get film() { return playingFilm(); }, get there() { return !veiled && !!game; }, frame, skip: () => (town ? town.skip() : run.skip()),
-    paused: () => paused({ shelf, here: where ? '' : mission.id, gear: () => gearPage(visit.gear, haul.level), unstuck: where && goes.place === 'city' ? unstuck : undefined, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, leaves: where ? undefined : () => enters(ARRIVES) }), refits: () => haul.refits(), ease(id) { for (const f of fights) { const is = f.deref(); if (is) is.ease = EASE[id]; } }, saves, keeps,
+    paused: () => paused({ endPractice: drill() ? () => drill()?.end() : undefined, shelf, here: where ? '' : mission.id, arc: !!game?.fight.fighter.arc?.ready, gear: () => gearPage(visit.gear, haul.level, haul.harness), unstuck: where && goes.place === 'city' ? unstuck : undefined, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, leaves: where ? undefined : () => enters(ARRIVES) }), refits: () => haul.refits(), ease(id) { for (const f of fights) { const is = f.deref(); if (is) is.ease = EASE[id]; } }, saves, keeps,
     leave() {
       if (gone) return; gone = true; saves(); haul.ends(); keep(); visit.before.splice(visit.before.indexOf(keep), 1);
       town?.end(); if (words.talking) words.close(); words.enter(null); words.street(null); words.remove(); voices?.stop(); run.stop(); if (free) { if (stay && stand && game) kept.puts(stay, stand); else game?.stop(); } round.stop();
       for (const e of [...document.body.children]) if (!lasts.has(e) && e.id !== 'first') e.remove(); document.body.classList.remove('over', 'behind', 'watches', 'hurt', 'loading');
     },
-    one: { goes: changes, run, visit, haul, mmo, get town() { return town; }, get living() { return living; }, words, drift, screen, get veiled() { return veiled; }, said, events, mission, plain: mission.plain ?? [], hud: round.hud, input, THREE, get game() { return game; }, get playing() { return playing; }, get draws() { return draws; }, frame,
+    one: { goes: changes, run, visit, haul, mmo, get town() { return town; }, get living() { return living; }, words, drift, screen, get veiled() { return veiled; }, said, events, mission, plain: mission.plain ?? [], hud: round.hud, input, THREE, get game() { return drill()?.game ?? game; }, get playing() { return drill() ?? playing; }, get draws() { return draws; }, frame,
       async go(secs: number, fps = 60) { for (let i = 0; i < secs * fps; i++) { frame(1 / fps); if (i % 4 === 3) await new Promise((r) => setTimeout(r)); } } },
   };
   Object.assign(window, { one: now.one });
