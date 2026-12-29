@@ -10,7 +10,7 @@ import { Props } from '../stories/props';
 import { streetLife } from '../street-life';
 import { answer, type Word } from './afterwords';
 import { keepsake } from './keepsakes';
-import { aftermath } from './away';
+import { carried, visitWords } from './carried';
 import { worker } from './cast';
 import { hatch } from './hatch';
 import { causes, freightReport, incidents, onFreight, type PublicCause } from './sites';
@@ -114,10 +114,10 @@ export function receiving(o: Zone, id: PublicCause, district = o.ground.id, send
       if(props) clear();
       return;
     }
-    const event=aftermath(o.visit,id), how=event?.result;
+    const {entry:event,tool}=carried(o.visit,id), how=event?.result;
     if(!event||!how) { if(props) clear(); return; }
-    const fixed=!!event.repaired, stamp=event.occurrence+'/'+how+'/'+fixed;
-    const market=!!boat && how==='won';
+    const fixed=!!event.repaired, stamp=event.occurrence+'/'+how+'/'+fixed+'/'+tool;
+    const market=!!boat && how==='won' && !tool;
     if (boat && !market && !o.near(anchor.at,range)) { if(props) clear(); return; }
     if(stamp===last) return;
     if(props) clear();
@@ -127,9 +127,11 @@ export function receiving(o: Zone, id: PublicCause, district = o.ground.id, send
     last=stamp;
     const current=():boolean=>{
       if(ended || props!==p || !stands(district)) return false;
-      const fresh=aftermath(o.visit,id);
-      return fresh?.occurrence===event.occurrence && fresh.result===how && !!fresh.repaired===fixed;
+      const fresh=carried(o.visit,id);
+      return fresh.tool===tool && fresh.entry?.occurrence===event.occurrence &&
+        fresh.entry.result===how && !!fresh.entry.repaired===fixed;
     };
+    const source=(tool?'witness/visit/':'witness/')+id, n=event.occurrence;
     if(market) {
       flotilla(p);
       // Cast owns a scene node as soon as it is constructed. A crossing
@@ -140,27 +142,29 @@ export function receiving(o: Zone, id: PublicCause, district = o.ground.id, send
         next.put('soup',{...cook,facing:-Math.PI/2,hangs:true});
       }).catch((e:unknown)=>{next.stop();if(current()) console.warn('The third boat',e);});
     } else {
-      p.group.name='witness/'+id+'/'+how;
+      p.group.name=source+'/'+(tool??how);
       p.group.position.set(at.x,at.y,at.z); p.group.rotation.y=anchor.facing;
-      moving=keepsake(p,id,how,fixed,fromHall,road);
+      moving=keepsake(p,id,how,fixed,fromHall,road,tool);
     }
     void p.readies().catch((e:unknown)=>{ if(current()) console.warn('Receiving street',e); });
     const accountWord=account[how];
-    const [word,words,again]=answer(id,how,fixed,fromHall,road,fromHall?[accountWord[0],freightReport[how]]:accountWord);
-    const source='witness/'+id, n=event.occurrence;
+    const [word,words,again]=tool ? visitWords[tool] : answer(id,how,fixed,fromHall,road,fromHall?[accountWord[0],freightReport[how]]:accountWord);
     mount({id:source+'/'+district, word, at, waits:3, reach:1.65, press(){
       if(!o.calm || storyHolds(o) || o.mmo.shop || distance(at,o.game.hero.pos)>1.8 || !current()) return;
       const first=life.read(source);
       const key=first?.occurrence===n && first.where && first.where!==district ? source+'/'+district : source;
       const old=life.read(key), seen=old?.occurrence===n && (!fixed || old.repaired);
       let changed=false;
-      if(life.start(key,{occurrence:n,step:'seen',where:district})) changed=life.finish(key,n,{result:how});
+      if(life.start(key,{occurrence:n,step:'seen',where:district})) changed=life.finish(key,n,{result:how,choice:tool});
       if(event.repaired && life.mend(key,n,event.repaired)) changed=true;
       if(changed) o.soon();
       const thanks=id==='blackout' && how!=='won' && (event.progress??0)>0 ? ' They counted your help on the lower shift.' : '';
       o.mmo.note({type:'say',text:seen?again:words+thanks});
       moving?.turn();
-      o.game.sound(market?'cup':'block',at);
+      const sound=market || id==='one-tap' || (id==='blackout' && !fromHall) ? 'cup'
+        : id==='payday' || tool==='register' ? 'table_tap'
+        : fromHall || id==='runaway' || id==='lamp-line' ? 'lever' : 'block';
+      o.game.sound(sound,at);
       if(market) boat?.open(current);
     }});
   };

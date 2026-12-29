@@ -5,22 +5,10 @@ import type { Props } from '../stories/props';
 import type { StreetResult } from '../street-life';
 import type { Make } from './return-work';
 import type { PublicCause } from './sites';
+import { bronze, blue, chalk, cream, jade, ochre, red, steel, bench, type Move } from './bench';
+import type { VisitTool } from './carried';
+import { lining, register, spool } from './service-work';
 
-type Move = (time: number, hand: number) => void;
-const dye = (...tint: [number,number,number]): Paint => ({scan:'plain', tint, grime:.18});
-const cream = dye(.88,.72,.47), jade = dye(.041,.367,.229), blue = dye(.05,.137,.305);
-const chalk = dye(.98,.973,.81), red = dye(.76,.054,.029), ochre = dye(.88,.38,.058);
-const bronze: Paint = {...P.brass,metal:.54}, steel = P.iron;
-
-function bench(s: Shape, h: number, width: number, edge: Paint): void {
-  for (const x of [-width+.05,width-.05]) {
-    for (const z of [-.151,.151]) s.box([x-.027,-.016,z-.03],[x+.027,h,z+.03],P.wood);
-    s.box([x-.03,.157,-.183],[x+.03,.208,.183],edge);
-  }
-  s.box([-width+.021,.183,-.05],[width-.021,.238,.05],P.wood);
-  s.box([-width,h-.052,-.202],[width,h,.202],P.planks,{bevel:.008});
-  s.box([-width+.01,h-.044,.201],[width-.01,h-.015,.21],edge);
-}
 // A cord crosses each side of the splice before the keeper winds the next turn.
 function binding(s: Shape, x: number, y: number, z: number, ink: Paint) {
   for (let i=-1;i<=1;i++) s.tube([[x-.029,y+i*.031,z],[x+.029,y+.018+i*.031,z]],.009,ink,5,true);
@@ -52,6 +40,7 @@ function bedding(make: Make, result: StreetResult, fixed: boolean, rope: boolean
     } else {
       for (let i=0;i<2;i++) s.box([-.29,.49+i*.118,-.169],[.298,.607+i*.118,.172],i?cream:blue,{bevel:.029});
       s.box([-.207,.727,-.133],[.216,.827,.115],chalk,{bevel:.031});
+      s.tube([[0,.791,.103],[0,.791,.184]],.011,bronze,6);
       for (const x of [-.159,.159]) s.tube([[x,.493,-.173],[x,.836,-.141],[x,.836,.125],[x,.50,.183]],.017,red,6);
     }
     if (rope) s.tube([[-.228,.509,.178],[-.209,.336,.22],[-.151,.29,.201],[-.09,.478,.184]],.018,cream,6);
@@ -120,6 +109,7 @@ function luggage(make: Make, result: StreetResult, fixed: boolean): Move {
         for(const x of [-.139,.139]) s.box([x-.019,.003,-.137],[x+.019,.198,.135],bronze);
         s.tube([[-.059,.089,.133],[-.057,.104,.17],[.059,.104,.17],[.059,.089,.133]],.013,P.wood,6);
       });
+      if(fixed) s.tube([[-.254,.437,.077],[-.254,.437,.181],[.254,.437,.181],[.254,.437,.077]],.01,bronze,5,true);
       if(fixed) for(let i=0;i<6;i++) s.box([-.242+i*.08,.397,.186],[-.183+i*.08,.483,.194],i%2?cream:jade);
     } else {
       for(const x of [-.147,.147]) {
@@ -180,6 +170,7 @@ function beam(make: Make, result: StreetResult, fixed: boolean): Move {
     }
     s.box([-.351,.212,-.044],[.351,.279,.023],P.planks);
     s.box([-.344,.984,-.056],[.344,1.059,.034],P.red);
+    s.tube([[.231,1.021,.014],[.231,1.021,.123]],.011,bronze,6,true);
     if(coils) for(let i=0;i<7;i++) {
       const x=-.235+.078*i;
       s.tube([[x-.014,1.055,0],[x-.014,.587,.071],[x,.534,.065],[x+.024,.572,.063],
@@ -249,7 +240,7 @@ function linings(make: Make, result: StreetResult, fixed: boolean): Move {
   return(t,h)=>{flap.rotation.x=-.06-.035*Math.sin(3*t)-(price ? .83 : .61)*h;};
 }
 
-function mast(make: Make, result: StreetResult, fixed: boolean): Move {
+function mast(make: Make, result: StreetResult, fixed: boolean, checked: boolean): Move {
   const loose=result==='left', bare=result==='lost';
   make(s=>{
     s.box([-.278,-.012,-.179],[.276,.124,.181],steel,{bevel:.018});
@@ -267,6 +258,11 @@ function mast(make: Make, result: StreetResult, fixed: boolean): Move {
       for(let i=0;i<3;i++) binding(s,0,.479+i*.174,.082,blue);
     }
     if(fixed) knot(s,0,.755,.037,red);
+    if(checked) {
+      s.tube([[0,.186,.028],[0,.186,.122]],.089,bronze,10,true);
+      for (const k of [-1,1]) s.box([k*.037-.016,.134,.114],[k*.037+.016,.243,.141],jade);
+      s.tube([[-.18,.121,.074],[-.144,.223,.11],[0,.22,.138]],.013,steel,6);
+    }
   });
   const flag=make(s=>{
     if(loose||bare&&!fixed) {
@@ -284,7 +280,7 @@ function mast(make: Make, result: StreetResult, fixed: boolean): Move {
   return(t,h)=>{flag.rotation.y=.39*Math.sin(3.67*t)+1.15*h;};
 }
 
-function nightWatch(make: Make, result: StreetResult, fixed: boolean, freight: boolean): Move {
+function nightWatch(make: Make, result: StreetResult, fixed: boolean, freight: boolean, spare: boolean): Move {
   const supper=result==='won', pairs=result==='lost';
   make(s=>{
     bench(s,.581,.351,freight?jade:ochre);
@@ -318,6 +314,13 @@ function nightWatch(make: Make, result: StreetResult, fixed: boolean, freight: b
       }
     }
     s.tube([[0,.578,-.161],[0,1.066,-.161]],.018,steel,6);
+    if(spare) {
+      s.tube([[0,.822,-.167],[.139,.822,-.151]],.015,bronze,6);
+      s.tube([[.136,.749,-.147],[.136,.943,-.147]],.031,chalk,8,true);
+      s.tube([[.136,.903,-.147],[.136,.941,-.147]],.036,red,8,true);
+      s.tube([[.136,.745,-.147],[.136,.788,-.147]],.036,bronze,8,true);
+      s.tube([[.139,.786,-.111],[.139,.904,-.111]],.007,ochre,5,true);
+    }
   });
   const reel=make(s=>{
     if(freight) {
@@ -333,11 +336,14 @@ function nightWatch(make: Make, result: StreetResult, fixed: boolean, freight: b
   return (t,h)=>{reel.rotation.z=freight ? .061*Math.sin(t*2.7)+2.63*h : .032*Math.sin(t*2.43)+.323*h;};
 }
 
-export function keepsake(p: Props, id: PublicCause, result: StreetResult, fixed: boolean, freight: boolean, rope: boolean) {
+export function keepsake(p: Props, id: PublicCause, result: StreetResult, fixed: boolean, freight: boolean, rope: boolean, tool?:VisitTool) {
   const make: Make = (draw,[x,y,z]=[0,0,0])=>{
     const g=p.add(draw,{x,y,z}); g.visible=true; return g;
   };
   const draw = (): Move => {
+    if (tool==='register') return register(make);
+    if (tool==='lining') return lining(make);
+    if (tool==='spool') return spool(make);
     switch(id) {
       case 'on-the-cart': return bedding(make,result,fixed,rope);
       case 'one-tap': return water(make,result,fixed);
@@ -345,8 +351,8 @@ export function keepsake(p: Props, id: PublicCause, result: StreetResult, fixed:
       case 'lamp-line': return lamps(make,result,fixed);
       case 'the-knot': return beam(make,result,fixed);
       case 'payday': return linings(make,result,fixed);
-      case 'runaway': return mast(make,result,fixed);
-      case 'blackout': return nightWatch(make,result,fixed,freight);
+      case 'runaway': return mast(make,result,fixed,tool==='brake');
+      case 'blackout': return nightWatch(make,result,fixed,freight,tool==='fuse');
     }
   };
   const move=draw();

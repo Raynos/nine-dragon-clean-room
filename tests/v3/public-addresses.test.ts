@@ -217,3 +217,50 @@ test('the cook can arrive after the floor and a departed crew never adds a late 
   a.part.end?.();
 });
 
+
+// A late visit can be the only thing in this player's book. It leaves its
+// own equipment, never the rescue, crowd or event result of another branch.
+for(const [id,place,tool,hint] of [
+  ['last-boat-up','coffin-row','register','register'],
+  ['payday','cloud-gardens','lining','lining'],
+  ['runaway','kite-roofs','spool','pennant'],
+  ['runaway','kite-roofs','brake','brake'],
+  ['blackout','dragon-gate','fuse','fuse'],
+] as const) test('a completed '+tool+' visit changes '+place+' with no invented history',async()=>{
+  const service=tool==='brake'||tool==='fuse', choice=service?'service':'late';
+  const shelf=service?book(id,'won',false):new SaveShelf('after-mission-6'), at=mark(place), key='visit/'+id;
+  const a=await arrive(shelf,at), life=a.life, before=a.by(at);
+  expect(!!before).toBe(service);
+  life.start(key,{step:'carry',occurrence:1});
+  a.move(at); expect(a.by(at)).toBe(before);
+  life.finish(key,1,{result:'won',choice,pending:'job'});
+  a.move(at); expect(a.by(at)).toBe(before);
+  life.pay(key,1,'job',()=>{});
+  before?.press(); expect(a.spent()).toBe(0);
+  a.move(at);
+  const now=a.by(at)!;
+  expect(now?.word).toContain(hint);
+  expect(a.scene.children).toHaveLength(1);
+  const g=a.scene.children[0]!, q=g.children[1]!.quaternion.clone();
+  expect(g.name).toBe('witness/visit/'+id+'/'+tool);
+  expect(g.children).toHaveLength(2);
+  let faces=0;
+  g.traverse(part=>{if(part instanceof THREE.Mesh) faces+=(part.geometry.index?.count??part.geometry.attributes.position.count)/3;});
+  expect(faces).toBeLessThan(900);
+  now.press(); a.move(at,.55);
+  expect(g.children[1]!.quaternion.angleTo(q)).toBeGreaterThan(.09);
+  expect(a.mmo.shop).toBeNull();
+  expect(a.spent()).toBe(1);
+  expect(life.read('witness/'+key)).toMatchObject({paid:[],choice:tool,result:'won'});
+  expect(life.read('witness/'+id)).toBeUndefined();
+  expect(life.read(eventKey(id))?.result).toBe(service?'won':undefined);
+  expect(life.read('street-record/'+id)?.result).toBe(service?'won':undefined);
+  a.part.end?.();
+  const b=await arrive(shelf.copy(),at);
+  b.by(at)!.press(); expect(b.lines).toHaveLength(1);
+  expect(b.lines[0]).not.toBe(a.lines[0]);expect(b.spent()).toBe(0);
+  expect(b.game.extras.size).toBe(0);
+  expect(b.life.read(key)?.paid).toEqual(['job']);
+  b.part.end?.();
+});
+

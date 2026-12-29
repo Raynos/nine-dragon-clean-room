@@ -9,13 +9,13 @@ type Handoff = readonly [finish: string, thanks: string];
 type Work = readonly [take: string, ...Handoff];
 
 const late: Partial<Record<NewCause, Work>> = {
-  'last-boat-up': ['Collect the boat register', 'Winch the register past the flood doors', 'The boatmen can check the names without opening the doors.'],
-  payday: ['Unpick the seam of a discarded coat', 'Match the lining to the empty cage', 'Those stitches follow every turn of the old pay route.'],
-  runaway: ['Take the retired keeper’s pennant', 'Wind the pennant into the idle winch', 'The line is furled. The keepers can come down now.'],
+  'last-boat-up': ['Collect the boat register', 'Winch the register past the flood doors', 'The register is by the noodles on Coffin Row. The flood doors can stay shut.'],
+  payday: ['Unpick the seam of a discarded coat', 'Match the lining to the empty cage', 'Those stitches trace the old pay route. Look by the gate in Cloud Gardens.'],
+  runaway: ['Take the retired keeper’s pennant', 'Wind the pennant into the idle winch', 'The keepers can come down. They sent the last pennant over to Kite Roofs.'],
 };
 const service: Partial<Record<NewCause, Work>> = {
-  runaway: ['Inspect the keepers’ rope', 'Test the stopped winch', 'The flag’s steady. The brake is holding.'],
-  blackout: ['Collect a spare fuse', 'Check the upper contact', 'The porter has a spare fuse for the next shift.'],
+  runaway: ['Inspect the keepers’ rope', 'Test the stopped winch', 'The brake holds. The keepers sent a brass catch to Kite Roofs.'],
+  blackout: ['Collect a spare fuse', 'Check the upper contact', 'The porter left the spare fuse beside the bowls at Dragon Gate.'],
 };
 const mends: Record<NewCause, Record<'lost'|'left', Handoff>> = {
   'last-boat-up': {

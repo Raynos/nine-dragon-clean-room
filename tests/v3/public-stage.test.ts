@@ -18,6 +18,7 @@ import { Stage, buildEvent } from '../../src/zone/public/stage';
 import { publicShift } from '../../src/zone/public/wire';
 import { sites, incidents, eventKey, freight, brokenHub, garden, type NewCause } from '../../src/zone/public/sites';
 import { advanceAway, aftermath } from '../../src/zone/public/away';
+import { carried } from '../../src/zone/public/carried';
 import { emergency, hoistStopped } from '../../src/zone/public/circuit';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
@@ -260,6 +261,9 @@ for (const [id, past, tool, final] of [
   expect(again.v.file.mine.get(events).been[id]).toBeUndefined();
   expect(again.v.file.mine.get(news).deeds).toHaveLength(0);
   expect(streetLife(again.v).read('visit/'+id)).toMatchObject({ choice:'late', paid:['job'] });
+  const kept = carried(box.copy().visit(),id);
+  expect(kept.tool).toBe(id==='last-boat-up'?'register':id==='payday'?'lining':'spool');
+  expect(kept.entry).toMatchObject({choice:'late',paid:['job']});
   expect(publicShift(again.v,id)).toBeUndefined();
   expect(again.hands()).toHaveLength(0);
   again.open.end();
