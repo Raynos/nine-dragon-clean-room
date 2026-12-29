@@ -13,6 +13,7 @@ import { SHOPS, SKY } from '../crowd/sky';
 import { Things, type Thing } from '../crowd/things';
 import { CrowdView, type Live } from '../crowd/view';
 import { HER, nightDye, nightRoster } from '../crowd/wardrobe';
+import { CABLE_CAR } from '../move/cars';
 import type { Dye, RGB } from '../town/clothes';
 import { mirrored } from '../town/figures';
 import type { StreetVoiceId } from '../town/lines';
@@ -62,6 +63,7 @@ export async function passengers(game: Stage): Promise<Passengers> {
   const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 20, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(24), heldOnPhone: true });
   const people = CAR.map((s, i) => new One(`car/${i}`, 610 + i * 13, { ...s, face: s.seat ? (s.from[0] > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.atan2(SEAT.x - s.from[0], SEAT.z - s.from[1]) + (hash2(i, 5) - 0.5) }));
   await view.make();
+  const byDoors = { x: 0, y: SEAT.y, z: 0 };
   let gone = -1, clock = 0, seen: Vec | null = null;
   // (in the talk the lens has places of its own, where nobody is in its way)
   const out = new Set<One>(), shown = (): One[] => (gone < 0 ? people : people.filter((p) => { const hit = inWay(game.camera.position, game.hero.pos, p.pos, out.has(p)); if (hit) out.add(p); else out.delete(p); return !hit; }));
@@ -81,7 +83,15 @@ export async function passengers(game: Stage): Promise<Passengers> {
   step(0);
   return {
     people, tick: step, watch(at) { seen = at; }, back(now = false) { if (gone < 0) gone = now ? 9 : 0; if (now) step(1); }, nearest: () => nearestOf(people, game.hero.pos),
-    draw(dt) { mirrored.value = -1e6; ownLight(0.25); view.draw(dt, clock, game.camera.position, shown(), null); }, stop() { view.stop(); },
+    draw(dt) {
+      mirrored.value = -1e6; ownLight(0.25);
+      // On the final approach, give the close meshes to those by the doors.
+      // Otherwise the cut to Ho brings them in a frame behind their bags and soles.
+      const { x, y, z } = game.hero.pos;
+      const boarding = gone < 0 && z > CABLE_CAR.hz && Math.hypot(x, y, z) < 18;
+      view.draw(dt, clock, boarding ? byDoors : game.camera.position, shown(), null);
+    },
+    stop() { view.stop(); },
   };
 }
 
