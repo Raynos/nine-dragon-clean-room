@@ -137,8 +137,13 @@ test('the split shadow rocks at one head only, disappears after a crimp and retu
   const before=tip.position.z, angle=tip.rotation.z;
   stage.tick(.41);
   expect(tip.rotation.z).not.toBeCloseTo(angle,4);
+  const shafts = [0,1,2].map(i => stage.get('test spindle '+i));
+  expect(shafts.map(q => q.rotation.z)).toEqual([0,tip.rotation.z,0]);
   game.use('crate');game.use('rack',fault(1));game.use('true');game.pay();
-  stage.tick(3);expect(tip.visible).toBe(false);
+  stage.tick(.43);expect(tip.visible).toBe(false);
+  expect(shafts[1]!.rotation.z).toBeGreaterThan(0);
+  stage.tick(2.57);expect(tip.visible).toBe(false);
+  expect(shafts.map(q => q.rotation.z)).toEqual([0,0,0]);
   game.visit.city.tick(blades.again!);stage.tick(.1);
   expect(tip.visible).toBe(true);
   expect(tip.position.z-before).toBeCloseTo(.516,3);

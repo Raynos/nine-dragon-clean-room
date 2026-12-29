@@ -6,7 +6,7 @@ import { copper, district, face, ink, lacquer, paper, pin, red } from './gauge';
 import { NET, net } from './jobs';
 import { at } from './stops';
 
-function frame(s: Shape): void {
+export function dryStrip(s: Shape): void {
   // Boot soles lead the eye along the dead side of the board. Cleats and
   // sockets on the outside keep their electrical yellow and sealed red.
   for(let n=0;n<=count;n++){
@@ -55,7 +55,6 @@ function trawl(s: Shape): void {
 
 export function winch(street: Scenery): void {
   lead(street);
-  street.add(district,at(0,0),frame,{face,range:45}).name='dry strip';
   street.add(district,at(24.25,4.106,4.181),trawl,{face,range:36,change(g,t){
     const q = street.life.read(NET), hand = street.hand(NET);
     const waiting = !q || q.result && t-q.updated>=net.again!;

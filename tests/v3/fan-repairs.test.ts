@@ -1,4 +1,4 @@
-import { Scene, type Mesh } from 'three/webgpu';
+import { Scene, Vector3, type Mesh } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import { people } from '../../src/districts/hum-street/people';
 import type { Zone } from '../../src/zone/open';
@@ -58,12 +58,26 @@ test.each(['bench','private'])('the two apprentices leave different working equi
   expect([...guestsIn(scene)].flatMap(g => g.now(.02)).map(q => q.who.id)).toContain('visitor/hei');
   expect(get('open lesson').visible).toBe(false);
   expect(get('practice loop').visible).toBe(false);
-  const box = get('practice box');
+  // The fixed practice box now shares the street mesh. Check the actual
+  // brass pin under each needle, including the frame change into world space.
+  const stand = get('apprentice circuit');
+  scene.updateMatrixWorld(true);
   for (const id of ['reply 0','reply 1']) {
     const dial = get(id);
-    expect(dial.position.y - box.position.y).toBeGreaterThan(.5);
+    expect(dial.position.y - (215 + 1.523)).toBeGreaterThan(.5);
     expect(dial.position.y - 215).toBeGreaterThan(2);
-    expect(Math.abs(dial.position.x - box.position.x)).toBeLessThan(.3);
+    expect(Math.abs(dial.position.x - (75.72 - 3.924))).toBeLessThan(.3);
+    let gap = Infinity;
+    stand.traverse(item => {
+      const mesh = item as Mesh;
+      if (!mesh.isMesh) return;
+      const p = mesh.geometry.getAttribute('position'), q = new Vector3();
+      for (let i=0;i<p.count;i++) {
+        q.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
+        gap = Math.min(gap,q.distanceTo(dial.position));
+      }
+    });
+    expect(gap).toBeLessThan(.03);
   }
   life.finish(FAN,1,{result:'won',choice}); tick(.12);
   expect(get('open lesson').visible).toBe(choice==='bench');

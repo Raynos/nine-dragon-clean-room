@@ -29,19 +29,20 @@ export function rack(s: Shape): void {
   for (let i=0;i<3;i++) {
     const x=start+i*spacing;
     s.at([x,up,depth],0,()=>{
-      s.box([-.227,-.59,.159],[.227,.315,.193],lacquer);
+      s.box([-.227,-.59,.159],[.227,.412,.193],lacquer);
       s.box([-.205,-.271,.129],[.203,.28,.163],paper);
-      // A separate dark print on each sheet. On the faulty fan its
-      // projecting tip splits from the rest as the breeze catches it.
-      for (let j=0;j<4;j++){
-        vane(s,j*Math.PI/2,.124,ink,.032,-.042);
-        vane(s,j*Math.PI/2,-.033,j===0?copper:lacquer);
+      s.box([-.205,.287,.134],[.203,.398,.167],ink);
+      s.box([-.238,.401,.079],[.236,.42,.21],BRASS);
+      for (const edge of [-.186,.186]) {
+        s.box([edge-.014,.231,.114],[edge+.014,.313,.15],copper);
+        s.box([edge-.013,-.267,.11],[edge+.013,-.224,.136],BRASS);
       }
       s.tube([[0,0,-.081],[0,0,.176]],.046,BRASS,9,true);
       s.tube(round(0,0,-.045,.19,16),.01,ENAMEL,5);
       for(const side of [-1,1])s.tube([[0,-.548,.086],[side*.198,-.151,.05],[side*.185,0,-.045]],.013,copper,5);
-      // Both eyes and fingers can count the raised brass rings.
-      for(let j=0;j<=i;j++)s.tube(round((j-i*.5)*.102,-.36,.124,.035,8),.009,pin,4);
+      // The notch and the raised rings clear the hat on the portrait approach.
+      s.box([-.021,-.389,.11],[.021,-.31,.164],pin);
+      for(let j=0;j<=i;j++)s.tube(round((j-i*.5)*.102,.345,.123,.035,8),.009,pin,4);
       s.box([-.068,-.547,-.113],[.068,-.449,-.082],lacquer);
       s.box([-.05,-.493,-.124],[.05,-.478,-.111],red);
     });
@@ -50,23 +51,33 @@ export function rack(s: Shape): void {
 
 export function shadow(street: Scenery): void {
   const base = at(start,depth,up);
+  let which = 0, angle = 0, straight = false;
+  // One spindle drives both the metal vanes and their silhouette. When the
+  // press lets go the split closes immediately, then the good wheel coasts.
+  street.each(t => {
+    if (!street.o.near(base,40)) return;
+    const job = street.life.read(BLADES);
+    straight = !!job?.result && !!(job.pending || job.news || t-job.updated < blades.again!);
+    which = fault((job?.occurrence ?? 1) + (job?.result && !straight ? 1 : 0));
+    const press = street.hand(BLADES);
+    if (straight) {
+      const age = Math.max(0, t-job!.updated);
+      angle = Math.PI*4*Math.max(0,1-age/2.25)**2;
+    } else angle = press ? (press.value-which)*.37 : Math.sin(t*3.83)*.39;
+  });
+  for (let i=0;i<3;i++) street.add(district, at(start+i*spacing,depth,up), s => {
+    for (let j=0;j<4;j++) {
+      vane(s,j*Math.PI/2,.124,ink,.032,-.042);
+      vane(s,j*Math.PI/2,-.033,j===0?copper:lacquer);
+    }
+  },{face,range:38,change(g){ g.rotation.z=i===which ? angle : 0; }}).name='test spindle '+i;
   street.add(district,base,s=>{
-    // Folded edge on the head itself, with its projected hook on the
-    // paper behind. The two move together as the shaft rocks.
     s.tube([[0,.069,-.044],[-.024,.126,-.071],[.013,.151,-.089]],.012,pin,5);
     s.tube([[.033,.01,.116],[.085,.081,.116],[.053,.135,.116]],.016,ink,5);
     s.tube([[.048,.079,.116],[.022,.128,.116]],.013,ink,5);
-  },{face,range:21,change(g,t){
-    const job=street.life.read(BLADES);
-    const settled = !!job?.result && (job.pending || job.news || t-job.updated<blades.again!);
-    const turn = (job?.occurrence ?? 1) + (job?.result && !settled ? 1 : 0);
-    g.position.z=base.z+spacing*fault(turn);
-    const press = street.hand(BLADES);
-    g.rotation.z=press ? (press.value-fault(turn))*.37 : Math.sin(t*3.83)*.39;
-    if (settled) {
-      // The mender gives the trued edge a spin, then the double tip is gone.
-      g.rotation.z=-Math.min(1,(t-job!.updated)/2.25)*Math.PI*4;
-      return t-job!.updated<2.25;
-    }
+  },{face,range:21,change(g){
+    g.position.z=base.z+spacing*which;
+    g.rotation.z=angle;
+    return !straight;
   }}).name='split shadow';
 }

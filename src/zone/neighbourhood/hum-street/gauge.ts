@@ -86,7 +86,7 @@ export function testSet(street: Scenery, fixed: (s: Shape) => void): void {
       s.box([x-.036,.38,3.531],[x+.036,1.847,3.583],lacquer);
       for (const y of [.56,1.05,1.776]) s.box([x-.06,y,3.52],[x+.058,y+.034,3.608],BRASS);
     }
-  },{face,range:38}).name='apprentice circuit';
+  },{face,range:45}).name='apprentice circuit';
 
   street.add(district,at(2.822,.197,.684),s=>{
     s.tube([[0,0,0],[-.142,0,0]],.017,ink,6);
