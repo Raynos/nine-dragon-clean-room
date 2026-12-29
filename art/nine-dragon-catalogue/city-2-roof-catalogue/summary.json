@@ -1,0 +1,680 @@
+{
+  "commit": "049726043ac62e634b1e81867733ae8253763554",
+  "city": "878defec",
+  "source": "src/zone/city/roofs/878defec.json",
+  "cards": 132,
+  "farPreCullHalfThreshold": {
+    "desktop": 0.12,
+    "phone": 0.3
+  },
+  "counts": {
+    "baked": 4334,
+    "live": 3277,
+    "removed": 1057,
+    "coarseParts": 14314,
+    "eligibleFarParts": 9727,
+    "eligiblePhoneFarParts": 7714,
+    "nearTriangles": 5009569,
+    "clothTriangles": 12093,
+    "cells": 1767,
+    "millPlacements": 15
+  },
+  "bykind": {
+    "hut": {
+      "baked": 244,
+      "retained": 179,
+      "filteredByFixedClearance": 2,
+      "filteredByDistrictCards": 63,
+      "coarseParts": 716,
+      "eligibleFarParts": 716,
+      "eligiblePhoneFarParts": 537,
+      "nearTriangles": 452396,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    },
+    "two huts": {
+      "baked": 56,
+      "retained": 42,
+      "filteredByFixedClearance": 3,
+      "filteredByDistrictCards": 11,
+      "coarseParts": 252,
+      "eligibleFarParts": 252,
+      "eligiblePhoneFarParts": 252,
+      "nearTriangles": 204952,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    },
+    "tank": {
+      "baked": 419,
+      "retained": 327,
+      "filteredByFixedClearance": 5,
+      "filteredByDistrictCards": 87,
+      "coarseParts": 1962,
+      "eligibleFarParts": 1962,
+      "eligiblePhoneFarParts": 1962,
+      "nearTriangles": 546090,
+      "clothTriangles": 0,
+      "millPlacements": 3
+    },
+    "tanks": {
+      "baked": 78,
+      "retained": 58,
+      "filteredByFixedClearance": 0,
+      "filteredByDistrictCards": 20,
+      "coarseParts": 464,
+      "eligibleFarParts": 406,
+      "eligiblePhoneFarParts": 406,
+      "nearTriangles": 72036,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    },
+    "stair head": {
+      "baked": 69,
+      "retained": 55,
+      "filteredByFixedClearance": 0,
+      "filteredByDistrictCards": 14,
+      "coarseParts": 165,
+      "eligibleFarParts": 165,
+      "eligiblePhoneFarParts": 165,
+      "nearTriangles": 47463,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    },
+    "awning": {
+      "baked": 262,
+      "retained": 191,
+      "filteredByFixedClearance": 2,
+      "filteredByDistrictCards": 69,
+      "coarseParts": 1910,
+      "eligibleFarParts": 1146,
+      "eligiblePhoneFarParts": 955,
+      "nearTriangles": 754450,
+      "clothTriangles": 0,
+      "millPlacements": 2
+    },
+    "garden": {
+      "baked": 217,
+      "retained": 150,
+      "filteredByFixedClearance": 2,
+      "filteredByDistrictCards": 65,
+      "coarseParts": 1350,
+      "eligibleFarParts": 1350,
+      "eligiblePhoneFarParts": 450,
+      "nearTriangles": 558204,
+      "clothTriangles": 0,
+      "millPlacements": 1
+    },
+    "arbour": {
+      "baked": 90,
+      "retained": 61,
+      "filteredByFixedClearance": 1,
+      "filteredByDistrictCards": 28,
+      "coarseParts": 488,
+      "eligibleFarParts": 244,
+      "eligiblePhoneFarParts": 183,
+      "nearTriangles": 180194,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    },
+    "pavilion": {
+      "baked": 6,
+      "retained": 6,
+      "filteredByFixedClearance": 0,
+      "filteredByDistrictCards": 0,
+      "coarseParts": 60,
+      "eligibleFarParts": 36,
+      "eligiblePhoneFarParts": 24,
+      "nearTriangles": 52584,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    },
+    "shrine": {
+      "baked": 110,
+      "retained": 86,
+      "filteredByFixedClearance": 0,
+      "filteredByDistrictCards": 24,
+      "coarseParts": 344,
+      "eligibleFarParts": 344,
+      "eligiblePhoneFarParts": 258,
+      "nearTriangles": 513864,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    },
+    "loft": {
+      "baked": 117,
+      "retained": 82,
+      "filteredByFixedClearance": 0,
+      "filteredByDistrictCards": 35,
+      "coarseParts": 246,
+      "eligibleFarParts": 246,
+      "eligiblePhoneFarParts": 246,
+      "nearTriangles": 173140,
+      "clothTriangles": 0,
+      "millPlacements": 3
+    },
+    "coolers": {
+      "baked": 282,
+      "retained": 212,
+      "filteredByFixedClearance": 4,
+      "filteredByDistrictCards": 66,
+      "coarseParts": 736,
+      "eligibleFarParts": 736,
+      "eligiblePhoneFarParts": 736,
+      "nearTriangles": 434804,
+      "clothTriangles": 0,
+      "millPlacements": 1
+    },
+    "roof light": {
+      "baked": 88,
+      "retained": 63,
+      "filteredByFixedClearance": 0,
+      "filteredByDistrictCards": 25,
+      "coarseParts": 126,
+      "eligibleFarParts": 126,
+      "eligiblePhoneFarParts": 126,
+      "nearTriangles": 19152,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    },
+    "washing": {
+      "baked": 201,
+      "retained": 155,
+      "filteredByFixedClearance": 1,
+      "filteredByDistrictCards": 45,
+      "coarseParts": 465,
+      "eligibleFarParts": 0,
+      "eligiblePhoneFarParts": 0,
+      "nearTriangles": 77500,
+      "clothTriangles": 12093,
+      "millPlacements": 2
+    },
+    "aerial": {
+      "baked": 659,
+      "retained": 564,
+      "filteredByFixedClearance": 3,
+      "filteredByDistrictCards": 92,
+      "coarseParts": 2820,
+      "eligibleFarParts": 564,
+      "eligiblePhoneFarParts": 564,
+      "nearTriangles": 243104,
+      "clothTriangles": 0,
+      "millPlacements": 2
+    },
+    "pipes": {
+      "baked": 260,
+      "retained": 196,
+      "filteredByFixedClearance": 6,
+      "filteredByDistrictCards": 58,
+      "coarseParts": 784,
+      "eligibleFarParts": 392,
+      "eligiblePhoneFarParts": 0,
+      "nearTriangles": 175792,
+      "clothTriangles": 0,
+      "millPlacements": 1
+    },
+    "sign": {
+      "baked": 239,
+      "retained": 192,
+      "filteredByFixedClearance": 1,
+      "filteredByDistrictCards": 46,
+      "coarseParts": 768,
+      "eligibleFarParts": 384,
+      "eligiblePhoneFarParts": 192,
+      "nearTriangles": 184704,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    },
+    "parapet": {
+      "baked": 937,
+      "retained": 658,
+      "filteredByFixedClearance": 6,
+      "filteredByDistrictCards": 273,
+      "coarseParts": 658,
+      "eligibleFarParts": 658,
+      "eligiblePhoneFarParts": 658,
+      "nearTriangles": 319140,
+      "clothTriangles": 0,
+      "millPlacements": 0
+    }
+  },
+  "mill": [
+    {
+      "i": 0,
+      "kind": "awning",
+      "row": [
+        5,
+        144.89999999999998,
+        453.68,
+        -154.7,
+        90,
+        3
+      ],
+      "collisionParts": 10,
+      "detailTriangles": 3950
+    },
+    {
+      "i": 1,
+      "kind": "awning",
+      "row": [
+        5,
+        161.54999999999998,
+        453.68,
+        -153.9,
+        90,
+        8
+      ],
+      "collisionParts": 10,
+      "detailTriangles": 3950
+    },
+    {
+      "i": 2,
+      "kind": "aerial",
+      "row": [
+        14,
+        162.6,
+        453.68,
+        -161.1,
+        0,
+        6
+      ],
+      "collisionParts": 5,
+      "detailTriangles": 544
+    },
+    {
+      "i": 3,
+      "kind": "coolers",
+      "row": [
+        11,
+        152.5934251549026,
+        457.68,
+        -185.9672479873463,
+        88.5,
+        14
+      ],
+      "collisionParts": 3,
+      "detailTriangles": 1692
+    },
+    {
+      "i": 4,
+      "kind": "loft",
+      "row": [
+        10,
+        137.02389504803432,
+        440.7,
+        -174.20834014849058,
+        88.5,
+        8
+      ],
+      "collisionParts": 3,
+      "detailTriangles": 2092
+    },
+    {
+      "i": 5,
+      "kind": "loft",
+      "row": [
+        10,
+        137.10766128261952,
+        440.7,
+        -177.40724358841234,
+        88.5,
+        19
+      ],
+      "collisionParts": 3,
+      "detailTriangles": 2092
+    },
+    {
+      "i": 6,
+      "kind": "loft",
+      "row": [
+        10,
+        137.19142751720472,
+        440.7,
+        -180.60614702833414,
+        88.5,
+        33
+      ],
+      "collisionParts": 3,
+      "detailTriangles": 2092
+    },
+    {
+      "i": 7,
+      "kind": "tank",
+      "row": [
+        2,
+        137.54792734311943,
+        440.7,
+        -190.4001711182638,
+        -1.5,
+        4
+      ],
+      "collisionParts": 6,
+      "detailTriangles": 1670
+    },
+    {
+      "i": 8,
+      "kind": "tank",
+      "row": [
+        2,
+        137.62122279838147,
+        440.7,
+        -193.19921162819537,
+        -1.5,
+        9
+      ],
+      "collisionParts": 6,
+      "detailTriangles": 1670
+    },
+    {
+      "i": 9,
+      "kind": "tank",
+      "row": [
+        2,
+        140.40406381040066,
+        440.7,
+        -196.3274373076859,
+        -1.5,
+        2
+      ],
+      "collisionParts": 6,
+      "detailTriangles": 1670
+    },
+    {
+      "i": 10,
+      "kind": "washing",
+      "row": [
+        13,
+        143.99235940098953,
+        440.7,
+        -195.83333736378734,
+        -1.5,
+        17
+      ],
+      "collisionParts": 3,
+      "detailTriangles": 500
+    },
+    {
+      "i": 11,
+      "kind": "garden",
+      "row": [
+        6,
+        144.45751365155684,
+        440.7,
+        -179.215466515716,
+        88.5,
+        41
+      ],
+      "collisionParts": 9,
+      "detailTriangles": 3586
+    },
+    {
+      "i": 12,
+      "kind": "pipes",
+      "row": [
+        15,
+        146.08215566197032,
+        440.7,
+        -187.7758717828748,
+        88.5,
+        12,
+        4.4
+      ],
+      "collisionParts": 4,
+      "detailTriangles": 952
+    },
+    {
+      "i": 13,
+      "kind": "aerial",
+      "row": [
+        14,
+        143.56691918146305,
+        453.68,
+        -231.50944542923625,
+        -8.277,
+        21
+      ],
+      "collisionParts": 5,
+      "detailTriangles": 544
+    },
+    {
+      "i": 14,
+      "kind": "washing",
+      "row": [
+        13,
+        143.07180515450332,
+        453.68,
+        -214.90779303857622,
+        -8.277,
+        45
+      ],
+      "collisionParts": 3,
+      "detailTriangles": 500
+    }
+  ],
+  "largestNearCells": [
+    {
+      "id": "-5 5 -7",
+      "n": 7,
+      "nearTriangles": 17582,
+      "low": [
+        -70.9,
+        53,
+        -98.7
+      ],
+      "high": [
+        -53.8,
+        56,
+        -81.7
+      ]
+    },
+    {
+      "id": "6 46 9",
+      "n": 10,
+      "nearTriangles": 17194,
+      "low": [
+        83.1,
+        465,
+        125.80000000000001
+      ],
+      "high": [
+        100.3,
+        468,
+        138.11
+      ]
+    },
+    {
+      "id": "10 45 8",
+      "n": 5,
+      "nearTriangles": 17061,
+      "low": [
+        139.1,
+        453.58,
+        111.5
+      ],
+      "high": [
+        152.8,
+        456.58,
+        127.8
+      ]
+    },
+    {
+      "id": "-1 10 2",
+      "n": 6,
+      "nearTriangles": 16763,
+      "low": [
+        -14.8,
+        100,
+        25.6
+      ],
+      "high": [
+        -0.5,
+        105.97,
+        42.3
+      ]
+    },
+    {
+      "id": "-5 5 -11",
+      "n": 5,
+      "nearTriangles": 15998,
+      "low": [
+        -71,
+        53,
+        -154.6
+      ],
+      "high": [
+        -53.6,
+        56,
+        -141.2
+      ]
+    },
+    {
+      "id": "-7 6 4",
+      "n": 8,
+      "nearTriangles": 15595,
+      "low": [
+        -96.4,
+        65,
+        54.9
+      ],
+      "high": [
+        -84.3,
+        71,
+        71.31
+      ]
+    },
+    {
+      "id": "7 46 8",
+      "n": 7,
+      "nearTriangles": 15382,
+      "low": [
+        97.4,
+        465,
+        111.5
+      ],
+      "high": [
+        113.7,
+        468,
+        128.38
+      ]
+    },
+    {
+      "id": "-11 33 -7",
+      "n": 4,
+      "nearTriangles": 14832,
+      "low": [
+        -153.6,
+        332.1,
+        -100.3
+      ],
+      "high": [
+        -141.2,
+        335.1,
+        -84.1
+      ]
+    },
+    {
+      "id": "-2 17 9",
+      "n": 3,
+      "nearTriangles": 14731,
+      "low": [
+        -28.9,
+        178,
+        125.3
+      ],
+      "high": [
+        -13.1,
+        181,
+        135
+      ]
+    },
+    {
+      "id": "-5 13 16",
+      "n": 5,
+      "nearTriangles": 14490,
+      "low": [
+        -71.5,
+        130,
+        222.8
+      ],
+      "high": [
+        -58.4,
+        133,
+        238.8
+      ]
+    },
+    {
+      "id": "-5 5 -12",
+      "n": 5,
+      "nearTriangles": 14394,
+      "low": [
+        -71,
+        53,
+        -167.3
+      ],
+      "high": [
+        -54.8,
+        56,
+        -152.3
+      ]
+    },
+    {
+      "id": "-5 5 -10",
+      "n": 4,
+      "nearTriangles": 14082,
+      "low": [
+        -69.6,
+        53,
+        -140.1
+      ],
+      "high": [
+        -59.2,
+        56,
+        -126.1
+      ]
+    },
+    {
+      "id": "-4 5 -8",
+      "n": 5,
+      "nearTriangles": 13804,
+      "low": [
+        -56.7,
+        53,
+        -114.1
+      ],
+      "high": [
+        -40.5,
+        56,
+        -98.7
+      ]
+    },
+    {
+      "id": "10 13 8",
+      "n": 5,
+      "nearTriangles": 13516,
+      "low": [
+        145.2,
+        130.5,
+        111.8
+      ],
+      "high": [
+        151.9,
+        142.81,
+        128
+      ]
+    },
+    {
+      "id": "-10 16 1",
+      "n": 3,
+      "nearTriangles": 13460,
+      "low": [
+        -140.7,
+        160,
+        14.600000000000001
+      ],
+      "high": [
+        -129.7,
+        163,
+        27.1
+      ]
+    }
+  ]
+}

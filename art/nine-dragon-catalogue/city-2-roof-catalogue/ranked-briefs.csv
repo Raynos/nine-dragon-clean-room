@@ -1,0 +1,19 @@
+rank,source_row,family,x,y,z,coarse_parts,desktop_far_eligible,phone_far_eligible,experiment
+1,3669,aerial,-213.8,490,-128.3,5,1,1,Compare a low-poly upright and 2 bars against the surviving base alone; stop if it flickers.
+2,641,tank,93,465,134.6,6,6,6,Replace the intersecting-box render silhouette with a faceted body and lid; preserve coarse collision.
+3,3403,awning,-204,490,-125.6,10,6,5,Give the four canopy panels a coherent pitch and one support silhouette at actual viewport size.
+4,637,sign,89.3,465,140.8,4,2,1,Test a legible board and a single paired support silhouette on phone; no new signs.
+5,698,washing,126.1,465,110.9,3,0,0,Compare the real wind cloth against a consolidated silhouette; identify whether the cloth is already visible.
+6,2715,hut,-195.5,490,-127.8,4,4,3,Hold walls and rooftop footprint; test the metal cap as a simple stepped edge.
+7,649,tanks,85.9,465,129.2,8,7,7,Keep the two tanks visibly distinct at distance with two neutral highlights and a shared frame.
+8,648,pavilion,90.8,465,130.1,10,6,4,Keep the pavilion crown and supporting rhythm; avoid copying the entire tiled near geometry.
+9,668,two huts,97.6,465,122.7,6,6,6,Separate the two roof decks visually to preserve the stepped existing silhouette.
+10,645,arbour,89.1,453.58,144.3,8,4,3,Carry a unified vegetation canopy and discrete uprights without reproducing individual leaves.
+11,688,garden,108.3,465,106.7,9,9,3,Compare separated planter green bands on phone where only the coarse planter boxes qualify.
+12,642,pipes,89.2,465,135.2,4,2,0,Only where a screen-sized pipe group matters on phone; use a consolidated utility silhouette.
+13,3661,coolers,-213.4,472,-127,4,4,4,Bring out the existing cooler bank as a repeated rhythm without visible grille detail.
+14,638,parapet,93.77,465,141.72,1,1,1,Try a single contrasting coping band; avoid thousands of tiny brick details.
+15,697,loft,122.6,465,113.5,3,3,3,Hold existing loft outline and differentiate the overhang from its siding.
+16,4040,shrine,242.1,455.25,-103.1,4,4,3,Preserve the roof cap and test warm interior contrast without introducing a real light.
+17,2708,stair head,-196.9,472,-126.9,3,3,3,Differentiate the sloped cap and face; keep stair access clearance.
+18,640,roof light,85.6,465,135.1,2,2,2,Test one readable glass-versus-curb material split; do not add transparent geometry at distance.
