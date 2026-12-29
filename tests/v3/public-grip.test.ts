@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu';
 import { expect, test } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import type { Zone } from '../../src/zone/open';
+import { ropeRail } from '../../src/districts/west-market/made';
 import { lampsOf } from '../../src/zone/people';
 import { HandLamp, worker } from '../../src/zone/public/cast';
 import { lamp } from '../../src/zone/public/props';
@@ -25,7 +26,7 @@ async function carrier(id: 'blackout'|'lamp-line') {
     expect(scene.children).toHaveLength(0);
     expect(lampsOf(scene).size).toBe(0);
   };
-  return {scene,who,light,held,tick,lower};
+  return {scene,who,light,props,held,tick,lower};
 }
 
 for (const id of ['blackout','lamp-line'] as const) test(id+' holds the bail through the turn and never leaves light on an empty landing', async () => {
@@ -83,4 +84,26 @@ test('the solid rail hides the lamp at eye level, and a sidestep clears it from 
     expect(first()===light).toBe(true);
   }
   rail.geometry.dispose(); rail.material.dispose(); a.lower();
+});
+
+test('the bridge post blocks the carrier but the gap over its sagging rope admits the lamp from both sides', async () => {
+  const a = await carrier('blackout');
+  a.held.hold(); a.tick();
+  const bridge = a.props.add(s => ropeRail(s,4.8,6));
+  bridge.visible = true;
+  const timber = bridge.children[0]!, lamp = a.light.children[0]!;
+  const glass = a.light.position.clone(); glass.y += .23;
+  const eye = new THREE.Vector3();
+  const front = () => new THREE.Raycaster(eye,glass.clone().sub(eye).normalize()).intersectObjects([timber,lamp])[0]?.object;
+  for (const side of [-1,1]) {
+    // Centre the line of sight on the first upright, below the iron cap.
+    eye.set(glass.x,1.6,glass.z+side*4);
+    const along = (1.05-glass.y)/(eye.y-glass.y);
+    bridge.position.set(glass.x,0,glass.z+(eye.z-glass.z)*along);
+    bridge.updateMatrixWorld();
+    expect(front()===timber).toBe(true);
+    eye.x += 2;
+    expect(front()===lamp).toBe(true);
+  }
+  a.lower();
 });
