@@ -13,13 +13,16 @@ function distance(p, b) {
 }
 const parts = ['red-door', 'painters-yard', 'mask-yard', 'stair-below-red-door', 'station-road-north'];
 await withCity(dir, async ({ load, cards, nav, city }) => {
-  const [{ settle }, { stops, station, terrace, p }, { ROAD }, { EDGES }, { RED_DOOR }, { HALL }] = await Promise.all([
+  const [{ settle }, { stops, station, terrace, p }, { ROAD }, { EDGES }, { RED_DOOR }, { HALL }, {shifts}] = await Promise.all([
     'zone/city/district', 'zone/neighbourhood/red-door/stops', 'districts/stair-to-red-door/where',
-    'districts/station-road-north/plan', 'districts/red-door/doorway', 'look/terrace/hall',
+    'districts/station-road-north/plan', 'districts/red-door/doorway', 'look/terrace/hall', 'zone/neighbourhood/red-door/crew',
   ].map(q => load('src/' + q + '.ts')));
   const fail = new Set();
   const post = EDGES.PIECES.find(q => Math.hypot(q.at[0] - station.at.x, q.at[2] - station.at.z) < .01);
-  if (!post || gap(RED_DOOR.to(HALL.box.x, 0, HALL.box.z), stops.hall) > .01) throw Error('Lost the receiving rail or ledger');
+  if (!post || Math.abs(post.turn-station.face)>.001 || Math.abs(post.wide-2.307)>.001 ||
+    Math.abs(post.at[1]+.1-station.at.y)>.001 || gap(RED_DOOR.to(HALL.box.x, 0, HALL.box.z), stops.hall) > .01)
+    throw Error('Lost the receiving rail or ledger');
+  const cast = shifts({o:{visit:{quests:{}}}});
   const road = p(ROAD.x, 250.22, ROAD.z - .53);
   const links = [
     [stops.flats, stops.flap, stops.wicket],
@@ -48,7 +51,7 @@ await withCity(dir, async ({ load, cards, nav, city }) => {
     const done = id => after || id === 'm2';
     settle(done);
     for (const phone of [false, true]) {
-      let nearest = Infinity, walker = Infinity, tested = 0;
+      let nearest = Infinity, walker = Infinity, passing = Infinity, reach=Infinity, tested = 0;
       for (const id of parts) {
         if ((id === 'red-door' && after) || (id === 'station-road-north' && !after)) continue;
         const { shapes } = await load('src/districts/' + id + '/shapes.ts');
@@ -62,17 +65,29 @@ await withCity(dir, async ({ load, cards, nav, city }) => {
           nearest = Math.min(nearest, d);
           tested++;
         }
-        for (const path of id === 'red-door' ? [[terrace(7.62,1.21), terrace(9.2,1.25)], [terrace(10.5,1.94), terrace(11.9,1.95)]] : []) {
-          const [a,b] = path;
+        const locals=people.stands.map(q=>q.at);
+        if(id==='red-door')locals.push(terrace(7.75,1.35));
+        for(const trip of people.rounds??[])for(const [i,a] of trip.along.entries()) {
+          const b=trip.along[i+1];
+          if(!b)continue;
+          const n=Math.ceil(gap(a,b)/.07);
+          for(let j=0;j<=n;j++)locals.push(p(a.x+(b.x-a.x)*j/n,a.y+(b.y-a.y)*j/n,a.z+(b.z-a.z)*j/n));
+        }
+        for (const actor of cast.find(q=>q.district===id)?.specs??[])for (const [j,stop] of actor.path.entries()) {
+          const a=stop.at,b=actor.path[(j+1)%actor.path.length].at;
           for(let i=0;i<=24;i++) {
             const q = p(a.x + (b.x - a.x)*i/24, a.y, a.z + (b.z - a.z)*i/24);
-            const d = space(q), near = Math.min(...people.stands.map(item => gap(item.at, q)));
-            if (d < .38 || !nav.nearest(q,.59) || near < .85) fail.add('Crossed a worker at ' + show(q));
+            const d = space(q), near = Math.min(...locals.map(at => gap(at, q)));
+            const use = Math.min(...positions[id].filter(k=>k!=='board').map(key=>gap(stops[key],q)));
+            if (d < .38 || !nav.nearest(q,.59) || near < .75 || use < .75)
+              fail.add(id+' '+actor.id+' at '+show(q)+' solid/person/player '+[d,near,use].map(v=>v.toFixed(3)).join('/'));
             walker = Math.min(walker, d);
+            passing = Math.min(passing, near);
+            reach=Math.min(reach,use);
           }
         }
       }
-      console.log({city, after, phone, tested, nearest, walker: Number.isFinite(walker) ? walker : undefined});
+      console.log({city, after, phone, tested, nearest, walker, passing, reach});
     }
   }
   console.log({routes, rail:post});

@@ -18,6 +18,10 @@ import { painters } from '../../src/zone/neighbourhood/red-door/paint';
 import { LINES, FIT } from '../../src/zone/neighbourhood/red-door/jobs';
 import { PROGRAMME } from '../../src/zone/neighbourhood/red-door/programme';
 import { street as publicStreet } from '../../src/zone/people';
+import { guestsIn } from '../../src/zone/people';
+import { shifts } from '../../src/zone/neighbourhood/red-door/crew';
+import { show } from '../../src/zone/neighbourhood/red-door/scene';
+import order from '../../src/zone/neighbourhood/red-door/orders';
 import { SaveShelf } from './saves/shelf';
 
 afterEach(() => settle(() => false));
@@ -219,4 +223,61 @@ test('the lower cue cords, branch and prow retain the three sight lines', async(
   a.life.finish(LINES,1,{result:'won',choice:'open'}); a.tick();
   expect(a.prop('branches').rotation.z).toBeLessThan(-.6);
   a.street.end();
+});
+
+test('one surviving cast per hour, from the meal before the fall to a quiet return',()=>{
+  let missed = false;
+  const cue = (q: unknown) => JSON.stringify(q)===JSON.stringify({past:[hours.stair,'eat']})&&missed;
+  const street = {o:{visit:{quests:{holds:cue,done:()=>false}}},life:{read:()=>undefined}} as unknown as Scenery;
+  const cast=shifts(street);
+  const roster=(h:number)=>cast.flatMap(r=>r.specs.filter(q=>q.arrives(h*120,h)).map(q=>[r.district,q.id]));
+  settle(id=>id===hours.rent);
+  expect(roster(10).filter(([d])=>d==='red-door')).toHaveLength(2);
+  missed=true;
+  expect(roster(10).every(([d])=>d==='painters-yard')).toBe(true);
+  expect(roster(15)).toContainEqual(['stair-below-red-door','ah-tim']);
+  expect(roster(16.5)).toContainEqual(['stair-below-red-door','po']);
+  expect(roster(19)).toContainEqual(['mask-yard','po']);
+  expect(roster(2)).toHaveLength(0);
+  for (const after of [false,true]) {
+    missed=false;
+    settle(id=>id===hours.rent||after&&id===hours.stair);
+    for(let k=0;k<24*12;k++){
+      const who=roster(k/12);
+      expect(new Set(who.map(([,id])=>id)).size).toBe(who.length);
+      if(after)expect(who.some(([d])=>d==='red-door')).toBe(false);
+    }
+  }
+});
+
+test('the live order book includes every stop and releases all meshes, voices and visitors on return',async()=>{
+  for (const after of [false,true]) {
+    settle(id=>id===hours.rent||after&&id===hours.stair);
+    expect(order.open()).toBe(true);
+    expect(order.work.map(w=>w.kind)).toEqual(['side','job','job','secret']);
+    for (const w of order.work) for(const step of Object.values(w.turns)) {
+      expect(stops).toHaveProperty(step.at);
+      if(after)expect(['wicket','flats','flap','case','ledge']).not.toContain(step.at);
+    }
+    const a=visitStreet();
+    const people=()=>[...guestsIn(a.scene)].flatMap(g=>g.now(1/60));
+    expect(people()).toHaveLength(0);
+    show(a.street);
+    await a.street.ready();
+    expect(people().map(q=>q.who.id).sort()).toEqual(['visitor/ah-tim','visitor/fen','visitor/po']);
+    let objects=0,all=0;
+    a.scene.traverse(obj=>{
+      const m=obj as Mesh;
+      if(!m.isMesh)return;
+      const points=m.geometry.getAttribute('position').array;
+      expect(points.every(Number.isFinite),m.parent?.name).toBe(true);
+      objects++;
+      all+=m.geometry.index!.count/3;
+    });
+    expect(objects).toBeLessThan(84);
+    expect(all).toBeLessThan(75000);
+    a.street.end();
+    expect(people()).toHaveLength(0);
+    expect(a.scene.children).toHaveLength(0);
+  }
 });
