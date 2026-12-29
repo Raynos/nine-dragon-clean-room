@@ -157,9 +157,9 @@ try {
     await until(async()=>{const q=(await state())[id];return step==='won'?q?.result===step:q?.step===step;},
        4,'Missing '+id+' step '+step);
   };
-  const work=async(id,word,next,delay)=>{
+  const work=async(id,word,next,delay,action=use)=>{
     for(let lap=0;lap<14;lap++) {
-      await use(word);
+      await action(word);
       const q=(await state())[id];
       if(next==='won'?q?.result===next:q?.step===next) return;
       await nap(delay);
@@ -239,7 +239,7 @@ try {
     await walk(124.63,93.01);
     await walk(115.37,92.95);
     await walk(108.17,92.94,.297,'wash');
-    await work('rubbing','Rub the exposed','won',640);await shot('folded');
+    await work('rubbing','Rub the exposed','won',640,hold);await shot('folded');
     if(!report.folded.paint.pieces['Folded rubbing']) throw Error('No map');
   } else {
     await walk(63.75,145.68,Math.PI,'bench');
