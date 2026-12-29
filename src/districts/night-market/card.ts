@@ -51,7 +51,12 @@ export const card: Card = {
   // (from the square's eastern edge up to the walk round the New Tower)
   joins: [{ at: { x: 60, y: 226, z: 78.6 }, to: 'tower-stair' }, /* and from the great floor's eastern edge down to the storey under it */ { at: { x: 32.2, y: 226, z: 98.7 }, to: 'dyers-hall' }],
   // (`rise`: where he gets up when he was beaten)
-  spots: { ...moved, rise: moved.in, /* (the fire watch, before the lane where nothing stands: src/zone/open/pui.ts) */ pui: { at: { x: -22, y: 226, z: 137.5 }, facing: Math.PI }, 'pui-in': { at: { x: -23.2, y: 226, z: 131.6 }, facing: 0.2 } }, stops: { stop: 'Night Market' },
+  spots: {
+    ...moved, rise: moved.in,
+    // On the city's open deck between the two glasses, clear of the stall awnings behind the old mark in the hall.
+    'view rail': { at: { x: 1.3, y: 226.05, z: 57.2 }, facing: Math.PI },
+    /* (the fire watch, before the lane where nothing stands: src/zone/open/pui.ts) */ pui: { at: { x: -22, y: 226, z: 137.5 }, facing: Math.PI }, 'pui-in': { at: { x: -23.2, y: 226, z: 131.6 }, facing: 0.2 },
+  }, stops: { stop: 'Night Market' },
   // (its gangs come, and when all is over the great sign has gone up out of it)
   after: { mission: states.gangs, card: {}, then: [{ mission: states.hung, card: {} }] },
 };

@@ -90,7 +90,7 @@ export default {
       const open = posts.filter((p) => has('view', p.v.id));
       const pins: Mark[] = [
         ...posts.map(({ v, at }) => ({ id: `${place} view ${v.id}`, kind: 'view' as const, at, name: v.name, done: has('view', v.id) })),
-        ...all.filter((x) => !has('find', x.h.id) && open.some((p) => near(p.at, x.at, p.v.shows))).map((x) => ({ id: `${place} find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
+        ...all.filter((x) => !has('find', x.h.id) && open.some((p) => near(p.v.showsFrom ?? p.at, x.at, p.v.shows))).map((x) => ({ id: `${place} find ${x.h.id}`, kind: 'loot' as const, at: x.at, name: 'Hidden thing', over: null })),
       ];
       mmo.pin(`explore ${place}`, pins);
       const area = { id: place, name: o.ground.name, ...(written || (district !== place && !o.ground.fixed && o.ground.camps.length) ? { in: district } : {}), ...(o.ground.fixed && !written && !SHEETS[place] ? { fixed: true as const } : {}), levels: /* (a place for itself says what he meets in it. But in a district that keeps its levels it says its own, in red, as the street before its door does: 'level 4' over a tower for level 20 called a beginner in) */ o.ground.closed && o.ground.fixed && !written ? o.ground.levels.map((l) => metAt(l, o.haul.level)) as [number, number] : o.ground.levels, found: [{ word: 'Viewpoints', ...count('view') }, { word: 'Hidden things', ...count('find') }] }; /* (in a district its name stands, not the city's) */ if (o.inside ? !o.beside : !mmo.area || mmo.area.id === place) mmo.area = area; mmo.areas = [...mmo.areas.filter((a) => a.id !== place), area];

@@ -11,8 +11,8 @@ import { FLOOR, REEL, STORES, TRUNK } from './where';
 
 const { spots } = card, PI = Math.PI;
 export const finds: Finds = {
-  // from the front door's threshold down the whole hall, from its east wall round to the bunks
-  views: [{ id: 'front-door', name: 'The long table', on: spots.view!, from: PI * 0.86, to: PI * 1.1, shows: 40 }],
+  // Down the tables from the soup end. Keep the front door's key and the three pins it shows.
+  views: [{ id: 'front-door', name: 'The long table', on: spots.view!, from: PI * 0.86, to: PI * 1.1, shows: 40, showsFrom: { x: -75, y: 12.95, z: 11 } }],
   hidden: [
     // between the cable and its pier; behind the rice; and in the corner of the threshold, where nobody goes
     { id: 'cable', look: 'satchel', on: spots['find 1']!, holds: { pockets: 6 } },

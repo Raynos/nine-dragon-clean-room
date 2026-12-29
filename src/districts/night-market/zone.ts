@@ -14,6 +14,8 @@ const errands = each<Job>('night-market', 'contract', {
 });
 const peace: Ground = {
   ...GROUND, spots: card.spots, jobs: errands, board: by('bills'),
+  // The rail on the deck still reveals the six things in the hall.
+  finds: { ...GROUND.finds!, views: GROUND.finds!.views.map(v => v.id === 'rail' ? { ...v, showsFrom: { x: 8.7, y: 226.05, z: 83.7 } } : v) },
   tables: GROUND.tables!.map((t) => ({ ...t, spot: { ...t.spot, at: { x: t.spot.at.x + LIES.x, y: t.spot.at.y + LIES.y, z: t.spot.at.z + LIES.z } } })),
 };
 /** as it is for whoever comes now */
