@@ -22,3 +22,9 @@ node tools/test.mjs tests/v3/bow-reward.test.ts
 ```
 
 The builder recorded these results. Independent observation and real phone play remain open.
+
+## V04 · Inactive equipment
+
+Shipped in `17fee1ccf`. A local production build of `bb25a783e` plus the seven named repair files used the same city as the baseline. All three fresh runs of the same controller reached Dragon Gate Square and opened the real Bag and Gear. The key list now showed Strike and Heavy strike. It omitted F, 5, R and developer flight. F then 5 on the desktop still left the blade out, as intended before fitting. All three visits showed only Blade, Coat, Boots and Hat in Bag, and Sword, Coat, Boots and Charm in Gear. Worn cells measured 58 CSS px on desktop, 63 in portrait and 53 in landscape. Landscape wrapped to a second row. No page exceptions appeared.
+
+The five [surface checks](../../../../../tests/v3/bow-surfaces.test.ts) failed before the change. They passed after it in a five-file run of 50 tests, including the real menus, shops and payouts. All three old positions of the string survived two returns, including its enhanced level, identity and space in a full bag. A hidden item in a bag holds its place until the smith fits the bow. No pre-existing gear was deleted or exchanged. Emulated touch is the limit of this check.
