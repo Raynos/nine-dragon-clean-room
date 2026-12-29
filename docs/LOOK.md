@@ -18,6 +18,9 @@ Keep the crooked silhouette, violet light in the shafts, the dry edges under cov
 | §9.5, §9.5b | First view, travel and lookout seats | Wide/tall 52°/74°, boom 4.3/5.1 m, shoulders 0.62/0 m, pivot 1.5/1.72 m, sphere 0.22 m, near 0.10 m, release 4.5/s. Sight along the lookout for all five seconds. Record occlusion every 0.25 s. Preserve look control, subject, story and reward. |
 | §10.8 | Street preview and loading | Keep the destination and one truthful bar over the existing gradient, opacity 0.52–0.86. Reject a stale street, invented progress, technical warnings in play and loss of a real retry. |
 | §10.14 | HUD, held decisions and action lists | Three passive elements, middle 30–70% by 22–75% clear, 2.5 s single notices. Start at 48/60 px keys, 66 px centres, 44 px touch minimum. Preserve 1.5 s decisions and 1.3 s then 2.5 s lever. Test release, focus loss and pause. Show four live worn slots before fitting a bow. No inactive shortcuts or lost claims. |
+| §4.6, §5.9 | Arc materials, smith plates and contact | Merged wood, steel and copper. Separate the moving coil. Match roughness 0.10–0.34 at water, gloss up only. Test silhouette, footing and shelter. |
+| §9.1, §9.1b, §9.3 | Arc charge and discharge | Amber edge 2.6, gain 0.9, centre 0.015. One flash and two secondary paths at most. Check impact, contact and a cue without colour. |
+| §9.5b, §9.5c, §10.14 | Arc sight and skill | Clear the centre. Preserve the world light, lens, grip and 0.22 m clearance. Separate combat disc at least 44 CSS px, mirrored too. Check hot and cold in all three layouts. |
 
 These are starting values. Verify with the live candidate and independent eyes before signing any view. The V3 build uses Codex 6.3 teammates at the owner's request, one shared browser slot and one shared build and test slot. Keep the reviewer independent of the builder.
 
