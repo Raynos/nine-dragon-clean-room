@@ -29,18 +29,34 @@ export const settingsPage = (): Page => ({
   ],
 });
 
+/** A retired binding still has a place in a saved key map. It may also be
+ * swapped with a live one, without putting the retired name back on screen. */
+function keyLabel(d: Deed): string | null {
+  switch (d) {
+    case 'fly': return new URLSearchParams(globalThis.location?.search).get('dev') === '1' ? DEEDS[d][0] : null;
+    case 'holster': case 'nextRanged': case 'reload': return null;
+    case 'attack': return 'Strike';
+    case 'aim': return 'Heavy strike';
+    default: return DEEDS[d][0];
+  }
+}
+
 export const keysPage = (): Page => ({
   id: 'keys', title: 'Keys',
   rows: () => [
-    { text: 'The mouse looks, strikes and aims. Arrows walk too. Escape pauses.', quiet: true },
-    ...(Object.keys(DEEDS) as Deed[]).map((d): Row => ({
-      key: DEEDS[d][0], get: () => keyName(settings.keys[d]),
-      set: (code: string) => {
-        if (taken(code)) return `${DEEDS[d][0]} stays on ${keyName(settings.keys[d])}. That key has work of its own.`;
-        const keys = { ...settings.keys }, was = rebind(keys, d, code);
-        change({ keys });
-        return was ? `${DEEDS[was][0]} is on ${keyName(keys[was])} now.` : '';
-      },
-    })),
+    { text: 'Move the mouse to look. Left click strikes, right click strikes hard. Arrows walk too. Escape pauses.', quiet: true },
+    ...(Object.keys(DEEDS) as Deed[]).flatMap((d): Row[] => {
+      const key = keyLabel(d);
+      if (!key) return [];
+      return [{
+        key, get: () => keyName(settings.keys[d]),
+        set: (code: string) => {
+          if (taken(code)) return `${key} stays on ${keyName(settings.keys[d])}. That key has work of its own.`;
+          const keys = { ...settings.keys }, was = rebind(keys, d, code), previous = was && keyLabel(was);
+          change({ keys });
+          return previous && was ? `${previous} is on ${keyName(keys[was])} now.` : '';
+        },
+      }];
+    }),
   ],
 });

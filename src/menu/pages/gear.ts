@@ -1,5 +1,6 @@
 // What he wears, and what is in the bag that would go in its place.
-import { better, claim, perkOf, ROOM, slotOf, SLOTS, titleOf, wear, worth, type Gear, type Item, type Slot } from '../../game/items';
+import { better, claim, perkOf, slotOf, titleOf, wear, worth, type Gear, type Item, type Slot } from '../../game/items';
+import { inventory } from '../../bow/inventory';
 import type { Page, Row } from '../data';
 
 const NAMES: Record<Slot, string> = { blade: 'Sword', bow: 'Bow', coat: 'Coat', boots: 'Boots', module: 'Charm' };
@@ -17,14 +18,17 @@ const about = (i: Item): string => (perkOf(i) ? ` ${perkOf(i)}` : '');
 
 export const gearPage = (gear: Gear, level: number): Page => ({
   id: 'gear', title: 'Gear', han: '行裝',
-  rows: () => [
-    ...SLOTS.map((s): Row => {
-      const i = gear.worn[s], up = gear.bag.some((x) => slotOf(x) === s && better(x, gear, level) > 0);
-      return { go: NAMES[s], note: `${i ? titleOf(i) : 'Nothing'}${up ? ' · better in the bag' : ''}`, open: () => slotPage(gear, level, s) };
-    }),
-    { text: `${gear.bag.length} of ${ROOM} places in the bag are full. ${gear.parts} parts for the smith.`, quiet: true },
-    ...(gear.claimBox.length ? [{ head: 'Kept for you' }, ...gear.claimBox.map((i): Row => ({ act: titleOf(i), note: gear.bag.length < ROOM ? 'Take it' : 'The bag is full', off: gear.bag.length >= ROOM, do: () => { claim(gear, i.id); } }))] : []),
-  ],
+  rows: () => {
+    const { slots, bag, room, waiting } = inventory(gear);
+    return [
+      ...slots.map((s): Row => {
+        const i = gear.worn[s], up = bag.some((x) => slotOf(x) === s && better(x, gear, level) > 0);
+        return { go: NAMES[s], note: `${i ? titleOf(i) : 'Nothing'}${up ? ' · better in the bag' : ''}`, open: () => slotPage(gear, level, s) };
+      }),
+      { text: `${bag.length} of ${room} places in the bag are full. ${gear.parts} parts for the smith.`, quiet: true },
+      ...(waiting.length ? [{ head: 'Kept for you' }, ...waiting.map((i): Row => ({ act: titleOf(i), note: bag.length < room ? 'Take it' : 'The bag is full', off: bag.length >= room, do: () => { claim(gear, i.id); } }))] : []),
+    ];
+  },
 });
 
 const slotPage = (gear: Gear, level: number, slot: Slot): Page => ({

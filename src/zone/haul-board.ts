@@ -1,5 +1,6 @@
 // What his haul tells the screen (src/mmo/state.ts): true numbers once a tick, and a note for each thing that happens.
-import { BASES, better, pictureOf, ROOM, slotOf, SLOTS, titleOf, type Item } from '../game/items';
+import { inventory, usable } from '../bow/inventory';
+import { BASES, better, pictureOf, slotOf, SLOTS, titleOf, type Item } from '../game/items';
 import { does } from '../menu/pages/gear';
 import type { Mmo, Thing } from '../mmo/state';
 import type { PictureId } from '../ui/icons';
@@ -10,8 +11,9 @@ const WORN = { blade: 'Your blade', bow: 'Your bow', coat: 'Your coat', boots: '
 /** his bag, as the screen wants it */
 function bagOf(haul: Haul, mmo: Mmo): void {
   const { gear, level } = haul, as = (i: Item): Thing => ({ id: i.id, ...thing(i), slot: slotOf(i), level: i.level, does: does(i, level), about: BASES[i.base].what });
-  mmo.worn = Object.fromEntries(SLOTS.flatMap((s) => { const i = gear.worn[s]; return i ? [[s, as(i)]] : []; })); mmo.room = ROOM; mmo.parts = gear.parts;
-  mmo.bag = gear.bag.map((i) => { const d = better(i, gear, level); return { ...as(i), better: Math.sign(d) as -1 | 0 | 1, than: d ? does(i, level, d) : 'The same' }; });
+  const { slots, bag, room } = inventory(gear);
+  mmo.worn = Object.fromEntries(slots.flatMap((s) => { const i = gear.worn[s]; return i ? [[s, as(i)]] : []; })); mmo.room = room; mmo.parts = gear.parts;
+  mmo.bag = bag.map((i) => { const d = better(i, gear, level); return { ...as(i), better: Math.sign(d) as -1 | 0 | 1, than: d ? does(i, level, d) : 'The same' }; });
 }
 /** The first time in each place it says what helps. (After 26 minutes a new player had 1,900 coins and a full bag, and nobody had told him of the smith) */ export const FULL = 'Bag full, so it was taken apart. A smith buys and improves gear';
 /** gives back what is to be called after every tick */
@@ -21,7 +23,12 @@ export function board(haul: Haul, mmo: Mmo): () => void {
     switch (e.type) {
       case 'paid': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: e.foe, ...(e.at ? { at: e.at } : {}) }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: e.foe }); break;
       case 'end': if (e.xp) mmo.note({ type: 'xp', amount: e.xp, from: 'Mission' }); if (e.coins) mmo.note({ type: 'coins', amount: e.coins, from: 'Mission' }); break;
-      case 'took': mmo.note({ type: 'loot', ...thing(e.item) }); if (e.how === 'worn') mmo.note({ type: 'say', text: `${pictureOf(e.item).endsWith('-hat') ? 'Your hat' : WORN[slotOf(e.item)]} now: ${titleOf(e.item)}` }); else if (e.how === 'parts') { mmo.note({ type: 'say', text: full ? 'Bag full. Taken apart' : FULL }); full = true; } break;
+      case 'took':
+        if (!usable(e.item)) { mmo.note({ type: 'say', text: 'Reward kept for you.' }); break; }
+        mmo.note({ type: 'loot', ...thing(e.item) });
+        if (e.how === 'worn') mmo.note({ type: 'say', text: `${pictureOf(e.item).endsWith('-hat') ? 'Your hat' : WORN[slotOf(e.item)]} now: ${titleOf(e.item)}` });
+        else if (e.how === 'parts') { mmo.note({ type: 'say', text: full ? 'Bag full. Taken apart' : FULL }); full = true; }
+        break;
       // (a lent level may be gone again: nobody congratulates him on it)
       case 'level': if (haul.lent) mmo.note({ type: 'say', text: `Level ${e.level} for this mission` }); else mmo.note({ type: 'level', level: e.level, gives: e.learns }); break;
       case 'keeps': mmo.note({ type: 'say', text: `Level ${e.level} is yours now` }); break;
@@ -32,8 +39,9 @@ export function board(haul: Haul, mmo: Mmo): () => void {
     if (!told) { told = true; if (haul.lent) mmo.note({ type: 'say', text: `Level ${haul.level} for this mission. Finish it to keep it` }); }
     const { gear } = haul, is = `${haul.level} ${gear.parts} ${[...SLOTS.map((s) => gear.worn[s]), null, ...gear.bag].map((i) => i && `${i.id}.${i.level}.${i.grade}`).join()}`; if (is !== was) { was = is; bagOf(haul, mmo); }
     const { now, next } = haul.xp; mmo.level = haul.level; mmo.fights = haul.fights < haul.level ? haul.fights : null; mmo.xp = now; mmo.next = next; mmo.coins = haul.coins;
-    const lies = haul.fallen; if (lies.length || mmo.marks.some((m) => m.kind === 'loot')) mmo.marks = [...mmo.marks.filter((m) => m.kind !== 'loot'), ...lies.map((x) => ({ id: `loot ${x.id}`, kind: 'loot' as const, at: x.at, name: titleOf(x.item) }))];
+    const lies = haul.fallen; if (lies.length || mmo.marks.some((m) => m.kind === 'loot')) mmo.marks = [...mmo.marks.filter((m) => m.kind !== 'loot'), ...lies.filter(x => usable(x.item)).map((x) => ({ id: `loot ${x.id}`, kind: 'loot' as const, at: x.at, name: titleOf(x.item) }))];
   };
   // (under a window the game stands still, and nobody ticks: whoever changes something there asks for the new state)
-  mmo.fresh = tell; mmo.wear = (id) => { const is = haul.wear(id); tell(); return is; }; mmo.salvage = (id) => { const is = haul.salvage(id); tell(); return is; }; haul.on((e) => { if (e.type === 'fits') tell(); }); return tell;
+  const shown = (id: number) => haul.gear.bag.some(i => i.id === id && usable(i));
+  mmo.fresh = tell; mmo.wear = (id) => { const is = shown(id) && haul.wear(id); tell(); return is; }; mmo.salvage = (id) => { const is = shown(id) && haul.salvage(id); tell(); return is; }; haul.on((e) => { if (e.type === 'fits') tell(); }); return tell;
 }

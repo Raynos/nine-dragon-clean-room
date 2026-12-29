@@ -4,6 +4,7 @@
 // He shows only what would help this hero: up to three single pieces, each the next step up from what is worn in that place and dear enough to save for,
 // and a plain one wherever a plain one is better than nothing. What everything costs is in game/items.ts, against what a camp pays in pay.ts.
 import { Rng } from '../../core/rng';
+import { usable } from '../../bow/inventory';
 import { asks, BASE_IDS, BASES, better, canDiscard, PART, pictureOf, price, rework, ROOM, slotOf, stow, titleOf, UNIQUE_REWARDS, type BaseId, type Gear, type Grade, type Item, type Slot } from '../../game/items';
 import { does } from '../../menu/pages/gear';
 import type { Mmo, Offer, Shop } from '../../mmo/state';
@@ -36,7 +37,7 @@ export function goods(id: string, seed: number, day: number, level: number, gear
 }
 
 /** false: it is not in the bag, or it is a prize that nobody buys */
-function away(gear: Gear, id: number): Item | null { const n = gear.bag.findIndex((i) => i.id === id && canDiscard(i)); return n < 0 ? null : gear.bag.splice(n, 1)[0]; }
+function away(gear: Gear, id: number): Item | null { const n = gear.bag.findIndex((i) => i.id === id && usable(i) && canDiscard(i)); return n < 0 ? null : gear.bag.splice(n, 1)[0]; }
 
 /** scrap costs twice what anybody pays for it */
 const SCRAP = 'scrap', SCRAP_COSTS = 2 * PART;
@@ -47,7 +48,11 @@ export function smith(who: Pick<Shop, 'id' | 'name' | 'keeper' | 'word'>, { visi
   const { gear, earner, city: { clock } } = visit, sold = visit.file.hero.get(shopsPart), had = new Set(sold.sold), bought = new Map<string, number>();
   // (what lies there stays while he stands there, whatever he puts on; what he had of it before is gone)
   const shelf = !sells ? [] : goods(who.id, clock.seed, turn(clock, turns).day, haul.level, gear).filter((p) => !had.has(p.key));
-  const done = (): true => { haul.refits(); soon(); return true; }, mine = (id: number): Item | undefined => gear.bag.find((i) => i.id === id) ?? Object.values(gear.worn).find((i) => i?.id === id);
+  const done = (): true => { haul.refits(); soon(); return true; };
+  const mine = (id: number): Item | undefined => {
+    const i = gear.bag.find((i) => i.id === id) ?? Object.values(gear.worn).find((i) => i?.id === id);
+    return i && usable(i) ? i : undefined;
+  };
   return {
     ...who,
     get stock(): Offer[] {
@@ -63,7 +68,7 @@ export function smith(who: Pick<Shop, 'id' | 'name' | 'keeper' | 'word'>, { visi
       const item: Item = { ...p.item, id: gear.next++ }, bare = !gear.worn[slotOf(item)]; stow(gear, item); bought.set(key, item.id); if (p.single) sold.sold = [...sold.sold.filter((k) => Number(k.split('/')[0]) >= clock.day() - 1), key];
       mmo.note({ type: 'loot', name: titleOf(item), quality: item.grade, picture: pictureOf(item) as PictureId }); if (bare) haul.wear(item.id); return done();
     },
-    worth: (id) => { const i = gear.bag.find((x) => x.id === id); return i && canDiscard(i) ? price(i) : 0; },
+    worth: (id) => { const i = gear.bag.find((x) => x.id === id); return i && usable(i) && canDiscard(i) ? price(i) : 0; },
     sell(id) { const i = away(gear, id); if (!i) return false; const coins = price(i); earner.take({ xp: 0, coins }); mmo.note({ type: 'coins', amount: coins, from: `Sold: ${titleOf(i)}` }); return done(); },
     // (so that there is always something to be had for a day's work, also when nobody wants what is in his bag)
     scrap: { each: PART, sell(n) { const k = Math.min(Math.floor(n), gear.parts); if (!(k > 0)) return false; gear.parts -= k; earner.take({ xp: 0, coins: k * PART }); mmo.note({ type: 'coins', amount: k * PART, from: `Sold: ${k} scrap` }); return done(); } },
