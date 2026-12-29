@@ -2,6 +2,7 @@
 // the street, and the hidden things round it are on his map from then on. Coins are his at once; a thing to wear falls before his feet.
 import * as THREE from 'three/webgpu';
 import { cameraPosition, float, positionWorld, smoothstep, time, uv, vec3 } from 'three/tsl';
+import cityHours from '../../../story/city-hours.json';
 import { lookout } from '../../actors/camera-lookout';
 import type { Vec } from '../../core/hook';
 import type { Physics } from '../../core/physics';
@@ -74,6 +75,9 @@ export async function makes(place: string, { views, hidden }: Finds, marks: Read
 export default {
   id: 'explore', beside: true,
   async begin(o) {
+    // Kang hands it over at the end of M3. On a cold return to a roof or
+    // a crossing there may be no nearby street with luggage to make.
+    if (o.place === 'city' && !o.inside && o.visit.quests.done(cityHours.door)) o.game.hero.umbrella = true;
     if (!o.ground.finds) return;
     const { place, game, visit, mmo, haul } = o, marks = game.marks as Readonly<Record<string, { at: Vec; facing: number } | undefined>>;
     const { finds } = visit.won, has = (what: 'view' | 'find', id: string): boolean => finds.includes(nameOf(place, what, id)), rng = new Rng(`${place}/${finds.length}/${visit.gear.next}`);
