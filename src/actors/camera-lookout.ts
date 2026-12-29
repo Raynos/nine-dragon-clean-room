@@ -6,10 +6,9 @@ import type { View } from '../zone/finds';
 
 const LOOK = { secs: 5, back: 3, up: 2.5, side: 0.7, fov: 55 } as const;
 
-export function lookout(v: View, at: Vec): Playing {
+export function lookout(v: View, at: Vec): Pick<Playing, 'tick' | 'stop' | 'skip' | 'lens'> {
   let t = 0, over = 0, out = false;
   return {
-    hands: 'none',
     tick(dt) {
       over += dt;
       return out || over >= LOOK.secs ? 'done' : 'on';

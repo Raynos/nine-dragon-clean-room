@@ -107,7 +107,7 @@ export default {
       if ('base' in holds) haul.finds({ id: visit.gear.next++, base: holds.base, grade: holds.grade, level }, at); tells();
     };
     const out = (v: View, at: Vec): void => {
-      o.plays(lookout(v, at), () => {
+      o.plays({ hands: 'none', ...lookout(v, at) }, () => {
         if (!keeps('view', v.id)) return; const level = haul.level, pay = { xp: errand('job', level).xp, coins: 0 }; visit.earner.take(pay); mmo.note({ type: 'found', name: v.name, word: 'Viewpoint', ...count('view') }); haul.gives(pay, v.name); tells();
       });
     };
