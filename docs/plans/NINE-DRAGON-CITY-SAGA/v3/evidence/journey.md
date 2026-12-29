@@ -185,3 +185,12 @@ The retry on the unchanged M10 save matched every field at 3.5 s. A later contro
 | 287.2 | forks, guard stops | −149.5, 72.0, −93.4 | 100 | 0 | 563 |
 
 The [physical reproduction](../../../../../tests/v3/journey-forks.test.ts) uses the actual drains. The old bearing cannot reach the shaft in eight seconds. The [hand](../../../../../tests/one/m11-keys.ts) can by first returning to the mouth of the right tunnel. It uses the same movement controls. No street or mission changed. A launch which still contained the earlier input bundle was stopped at the hatch.
+
+The retry rebuilt the same campaign with only the [M11 hand](../../../../../tests/one/m11-keys.ts) from `194f9b8e`. All 6,162 output asset names were unchanged. Only `walk-10.js` changed in length. The hand left the fork at 115.2 s and cleared the iron door after a 102.8 s fight. M11 was complete at 275.0 s, without falls or waits. The fight ended at a different spot this time. The isolated body check above is the reproduction of the original shove.
+
+| Earned handoff | Play seconds since Continue | Level | XP | Coins |
+| --- | --- | --- | --- | --- |
+| [M11](../../../../../tests/v3/journey/kept/m11.json) | 277.4 | 12 | 11,298 | 6,072 |
+| [M12](../../../../../tests/v3/journey/kept/m12.json) | 508.4 | 13 | 11,298 | 6,822 |
+
+M12 followed on the same page. The controller pressed Knock at (−64, 7.2, −93). The Captain Yip fight took 64.3 seconds and all 17 reported beats ran on their first try. The page recorded no falls or waits through M12.
