@@ -74,14 +74,14 @@ export class OnTheCart implements Staged {
       where: this.crossing ? 'crossing' : 'landing/' + cart.stage, progress: cart.stage, load: String(cart.left),
       who: held ? grab.on ? 'grabbing' : 'approaching' : '', windup: held ? Math.max(0, grab.next) : 0,
       threats: remaining(o, this.gangs, held ? grab.den : undefined),
-      due: this.crossing ? until(o, warning ? Math.min(CART_RULES.sign - this.t, CART_RULES.gone.s - this.gone) : CART_RULES.far.s - this.far)
-        : warning ? until(o, CART_RULES.sign - this.t) : null,
+      due: warning ? until(o, CART_RULES.sign - this.t) : null,
+      grace: this.crossing ? until(o, warning ? CART_RULES.gone.s - this.gone : CART_RULES.far.s - this.far) : null,
     };
   }
   resume(saved: Readonly<StreetEntry>): How | void {
     if (saved.step === 'home') return 'won';
     const warning = saved.step === 'warning', { o, cart } = this;
-    if (saved.due != null && saved.due <= o.visit.earner.person.played) return warning ? 'left' : 'lost';
+    if (Math.min(saved.due ?? Infinity, saved.grace ?? Infinity) <= o.visit.earner.person.played) return warning ? 'left' : 'lost';
     const count = Number(saved.load);
     if (!warning && Number.isInteger(count) && count < CART_RULES.least) return 'lost';
     this.open(false);

@@ -111,6 +111,17 @@ it('a missed warning spends only played time away, with no reroll on returning t
   expect(back.foes()).toHaveLength(0); back.zone.end();
 }, 60000);
 
+it('stepping straight back across a boundary never replaces the full warning with the short grace period', async () => {
+  const shelf = new SaveShelf(), s = await scene({ shelf, crossing: true });
+  expect(s.go(6, () => s.big.on)).toBe(true);
+  const deadline = s.cart.save().due!;
+  s.zone.end();
+  const back = await scene({ shelf }); back.go(0.3);
+  expect(back.cart.phase).toBe('sign');
+  expect(back.cart.save().due).toBeCloseTo(deadline, 1);
+  back.zone.end();
+}, 60000);
+
 it('the bed is home at the first frame of its film, even if the page closes before the award', async () => {
   const shelf = new SaveShelf(), s = await home(true, shelf);
   expect(s.visit.keep()).toBe('kept');

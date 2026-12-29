@@ -122,7 +122,7 @@ export class Big {
       if (settled) { this.ends(settled, true); return; }
     } else staged.begins();
     if (this.resumable) { this.checkpoint(); o.soon(); }
-    o.mmo.note({ type: 'task', name: e.name, what: 'new' });
+    if (!resume) o.mmo.note({ type: 'task', name: e.name, what: 'new' });
   }
   private start(step: string): boolean {
     if (this.life && !this.life.start(this.id, { occurrence: this.occurrence + 1, step })) return false;

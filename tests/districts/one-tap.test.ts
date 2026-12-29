@@ -93,6 +93,16 @@ it('closing on the padlock keeps the filled cans, the unanswered lock and its el
   back.zone.end();
 }, 90000);
 
+it('the original offer deadline survives a quick round trip between the two streets', async () => {
+  const shelf = new SaveShelf(), s = await place({ shelf, crossing: true });
+  expect(s.go(6, () => s.big.on)).toBe(true);
+  const deadline = s.tap.save().due!;
+  s.zone.end();
+  const back = await place({ shelf }); back.go(0.3);
+  expect(back.tap.phase).toBe('sign'); expect(back.tap.save().due).toBeCloseTo(deadline, 1);
+  back.zone.end();
+}, 60000);
+
 it('a quick step across the district line keeps the same two queues and a single first payment', async () => {
   const shelf = new SaveShelf(), s = await place({ shelf, crossing: true });
   s.go(6, () => s.big.on); s.hero.teleport(at(-65.4, 35.6, 0.05), 0); s.go(0.3); s.use()!.press();

@@ -11,7 +11,7 @@ function step(entry: StreetStep, change: StreetStep): boolean {
     const next = change[key];
     if (next !== undefined && entry[key] !== next) { entry[key] = next; changed = true; }
   }
-  set('step'); set('where'); set('who'); set('load'); set('progress'); set('due'); set('windup');
+  set('step'); set('where'); set('who'); set('load'); set('progress'); set('due'); set('grace'); set('windup');
   const list = change.threats;
   if (list && (list.length !== entry.threats?.length || list.some((name, i) => name !== entry.threats![i]))) {
     entry.threats = [...list]; changed = true;

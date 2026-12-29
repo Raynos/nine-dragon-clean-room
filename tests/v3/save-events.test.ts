@@ -15,14 +15,14 @@ const alarm: BigEvent = { id, name: 'At the pier', level: 1, first: 10, again: {
 function pier(box: SaveShelf) {
   const visit = box.visit(), keeper = new Keeper(visit, null), life = streetLife(visit);
   const state = { can: true, begun: 0, saved: null as Readonly<StreetEntry> | null, outcome: null as How | null, busy: false,
-    away: null as How | null, next: { step: 'bell' } as StreetStep, paid: 0, threw: false, seen: [] as (How | undefined)[] };
+    away: null as How | null, next: { step: 'bell' } as StreetStep, paid: 0, threw: false, seen: [] as (How | undefined)[], notes: [] as string[] };
   const staged: Staged = {
     can: () => state.can, begins() { state.begun++; }, tick: () => state.outcome, rests(_, been) { state.seen.push(been?.how); },
     leaves: () => 'left', end() {}, save: () => state.next,
     resume(saved) { state.saved = saved; state.next = { step: saved.step, who: saved.who, load: saved.load, where: saved.where }; },
     away: () => state.away,
   };
-  const zone = { visit, calm: true, get busy() { return state.busy; }, soon: () => keeper.soon(), mmo: { note() {} },
+  const zone = { visit, calm: true, get busy() { return state.busy; }, soon: () => keeper.soon(), mmo: { note(n: { what: string }) { state.notes.push(n.what); } },
     haul: { level: 3, gives() { if (state.threw) throw Error('failed'); state.paid++; } } } as unknown as Zone;
   const big = new Big(zone, alarm, staged);
   const tick = (dt = 0.1) => { big.tick(dt); keeper.tick(dt); };
@@ -42,6 +42,7 @@ test('an unload suspends a delivery and only a free street resumes it at the las
   back.state.busy = false; back.tick(2);
   expect(back.state.saved).toMatchObject({ occurrence: 1, ...first.state.next });
   expect(back.state.begun).toBe(0);
+  expect(back.state.notes).toEqual([]);
   expect(street.event).toBe(id);
   back.state.outcome = 'won'; back.tick(); back.big.end(); back.big.end();
   expect(back.state.paid).toBe(1); expect(back.big.been?.won).toBe(1);

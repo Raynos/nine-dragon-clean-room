@@ -95,14 +95,14 @@ export class OneTap implements Staged {
       where: this.crossing ? 'crossing' : 'tap', progress: Math.floor(this.filled), load: 'can',
       who: blocked ? 'lock' : '', windup: blocked ? Math.max(0, TAP_RULES.lock - (locks.k || this.resumedLock)) : 0,
       threats: remaining(o, this.gangs, blocked ? locks.den : undefined),
-      due: this.crossing ? until(o, warning ? Math.min(TAP_RULES.sign - this.t, TAP_RULES.gone.s - this.gone) : TAP_RULES.far.s - this.far)
-        : warning ? until(o, TAP_RULES.sign - this.t) : null,
+      due: warning ? until(o, TAP_RULES.sign - this.t) : null,
+      grace: this.crossing ? until(o, warning ? TAP_RULES.gone.s - this.gone : TAP_RULES.far.s - this.far) : null,
     };
   }
   resume(saved: Readonly<StreetEntry>): How | void {
     if (saved.step === 'peace') return 'won';
     const warning = saved.step === 'warning';
-    if (saved.due != null && saved.due <= this.o.visit.earner.person.played) return warning ? 'left' : 'lost';
+    if (Math.min(saved.due ?? Infinity, saved.grace ?? Infinity) <= this.o.visit.earner.person.played) return warning ? 'left' : 'lost';
     this.begins();
     if (warning) {
       const seconds = (saved.due ?? Infinity) - this.o.visit.earner.person.played;
@@ -244,7 +244,7 @@ export class OneTap implements Staged {
   }
   private water(k: number): void { this.show('stream', k > 0); if (this.sound || k) this.tins?.water(k, this.ears); }
   private moves(dt: number): void {
-    const { o, phase } = this, foes = this.peace ? [] : o.fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos), runs = (phase === 'runs' && !this.locks?.k) || phase === 'after' || phase === 'film'; if (phase === 'film') this.scene();
+    const { o, phase } = this, foes = this.peace ? [] : o.fight.foes.filter((f) => f.alive && f.awake).map((f) => f.pos), runs = (phase === 'runs' && !this.locks?.k && !this.resumedLock) || phase === 'after' || phase === 'film'; if (phase === 'film') this.scene();
     this.q.tick(dt, runs && phase !== 'film' && !this.q.closed, phase === 'after' ? 1.6 : 1, this.hero, foes, SPOUT); this.rows(dt); this.water(runs ? (phase === 'film' ? 0.45 : 1) : 0);
   }
   draw(): void {

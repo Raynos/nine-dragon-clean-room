@@ -17,6 +17,8 @@ export interface StreetStep {
   windup?: number;
   /** Absolute playing seconds for this hero. Null clears the deadline. */
   due?: number | null;
+  /** While away, the playing second at which leaving becomes final. */
+  grace?: number | null;
 }
 export interface StreetStart extends StreetStep {
   occurrence: number;
@@ -50,6 +52,7 @@ export const result = (r: unknown): r is StreetResult => validResult.has(r);
 export const validStep = (s: StreetStep): boolean => text(s.step)
   && [s.where, s.who, s.load].every(v => v === undefined || typeof v === 'string')
   && (s.progress === undefined || number(s.progress)) && (s.due == null || number(s.due))
+  && (s.grace == null || number(s.grace))
   && (s.windup === undefined || number(s.windup))
   && (s.threats === undefined || (Array.isArray(s.threats) && s.threats.length <= 32 && s.threats.every(text)));
 
@@ -63,6 +66,7 @@ function entry(raw: unknown): StreetEntry | null {
   if (number(r.windup)) out.windup = r.windup;
   if (Array.isArray(r.threats)) out.threats = r.threats.slice(0, 32).filter(text);
   if (r.due === null || number(r.due)) out.due = r.due;
+  if (r.grace === null || number(r.grace)) out.grace = r.grace;
   if (result(r.result)) {
     out.result = r.result;
     for (const k of ['choice', 'news', 'repaired'] as const) if (text(r[k])) out[k] = r[k];
