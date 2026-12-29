@@ -5,8 +5,9 @@ import { decks, flights, GO, HALF, HIGH, MID, NORTH, scissor, SOUTH, STEPS, work
 // the buildings on both sides out of the card, even on the long shaft.
 const lower: Box[] = [];
 for (const [i, { before, low, high, floor, top }] of scissor.entries()) {
-  const prev = scissor[i - 1]?.after ?? yard;
-  lower.push({
+  // The first approach is still on the noodle makers' floor.
+  const prev = scissor[i - 1]?.after;
+  if (prev) lower.push({
     min: { x: Math.min(before.x, prev.x) - .77, y: floor - .18, z: Math.min(before.z, prev.z) - 1.19 },
     max: { x: Math.max(before.x, prev.x) + .77, y: floor + 2.55, z: Math.max(before.z, prev.z) + 1.19 },
   });
@@ -27,6 +28,10 @@ export const card: Card = {
   id: 'coil-steps', partOf: 'hum-street', number: 6, name: 'Hum Street',
   open: true, stops: {}, pavementOnly: true, aloft: true,
   box: { min: { x: 60, y: 63.6, z: -135.685 }, max: { x: 73.7, y: HIGH + 3, z: -96.1 } },
+  // Noodle Yard projects its outline up to 90 m. On the old flights
+  // the street underfoot wins, even on a west turn above the yard.
+  // pavementOnly limits this priority to the measured walk below.
+  floor: [[61.76, -103.05], [72.34, -103.05], [72.34, -97.21], [61.76, -97.21]],
   walk: [
     // The last metre is only the door width, ending outside the sill.
     { min: { x: 61.8, y: 147.83, z: -135.685 }, max: { x: 64.2, y: 150.65, z: -134.68 } },
