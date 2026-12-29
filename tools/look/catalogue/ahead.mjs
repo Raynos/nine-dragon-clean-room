@@ -18,7 +18,7 @@ async function asked(id) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true }), page = await context.newPage(), urls = new Set(); page.on('request', (r) => { if (/\.(bin|ktx2)([?#]|$)/.test(r.url())) urls.add(r.url()); });
   await page.addInitScript(() => { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); });
   try {
-    await page.goto(address, { waitUntil: 'commit' }); await page.locator('#phone button').tap({ timeout: 90_000 }); await page.locator('button', { hasText: /^Play/ }).first().tap({ timeout: 60_000 });
+    await page.goto(address, { waitUntil: 'commit' }); await page.locator('.menu.title[data-page=title] button.menu-row', { hasText: /^Play/ }).first().tap({ timeout: 90_000 });
     await page.waitForFunction(() => document.documentElement.dataset.shown === 'yes' && window.__city, null, { timeout: 150_000 }); if (!id) await page.waitForTimeout(12_000);
     const start = new Set(urls), all = await page.evaluate(async (id) => { const { dress } = window.__city; if (id) { const card = dress.cards.find((c) => c.id === id); if (!dress.all.has(id)) await dress.comes(card, false); } return dress.cards.map((c) => c.id); }, id ?? null);
     const files = (await Promise.all([...urls].filter((u) => !id || !start.has(u)).map(nameOf))).filter(Boolean).sort(); return { files, all };

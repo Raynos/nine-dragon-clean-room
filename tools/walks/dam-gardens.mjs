@@ -1,5 +1,6 @@
 // The gardens behind the dam, by keys: from the north road through the opening in its wall, along the beds to the terrace over the water and round the pine, and all the way back; a leap over the
 // railing at the drop; the lane before the houses; and the three small jobs.
+export const url = '?city=city&dev=1'; // This walk exercises G flight.
 export const opens = ['dam-gardens', 'north-road-east'];
 import { run } from '../zone/by-the-floors.mjs';
 const Y = 250.12;

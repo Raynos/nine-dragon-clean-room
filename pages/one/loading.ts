@@ -4,7 +4,7 @@
 // beforehand: it goes by what this very place took last time, and at a first visit by what it took here (FIRST).
 import type { Kind } from '../../src/core/works';
 import { browser, type Shelf } from '../../src/zone/saves';
-import { LEVELS, SAYS, TIPS } from './loading-words';
+import { LANDMARK, LEVELS, SAYS, TIPS } from './loading-words';
 
 type Part = 'files' | Kind;
 export type Counts = Record<Part, number>;
@@ -29,53 +29,72 @@ export function curveOf(seen: readonly (readonly [number, number])[], ms: number
   let i = 0; return Array.from({ length: STEPS + 1 }, (_, k) => { while (i < seen.length - 1 && seen[i + 1]![0] <= (ms * k) / STEPS) i++; return k ? seen[i]?.[1] ?? 0 : 0; });
 }
 
-interface Came { files: number; bytes: number; sent: number }
+interface Came { bytes: number }
 interface Page { came?: Came; /** bytes of the city's file, on their way (src/zone/city/early.ts) */ coming?: number; made?: Partial<Record<Kind, number>>; loadFirst?: number }
 const page = window as unknown as Page, body = document.body, root = document.documentElement, KEPT = 'nine-dragon loads';
-const mb = (n: number): string => `${(n / 1e6).toFixed(1)} MB`, many = (n: number): string => Math.round(n).toLocaleString('en');
 /** what earlier loads took is kept beside the saves: it is there a moment after this file (null until then, or where nothing may be kept) */ let shelf: Shelf | null = null;
-const all = (): Record<string, Took> => { try { return JSON.parse(shelf?.getItem(KEPT) ?? '{}') as Record<string, Took>; } catch { return {}; } };
+/** A partial measurement must never stall the next opening or make the
+ * meter jump to 98% before any work arrives. Keep the other good records. */
+export function measurements(raw: string | null): Record<string, Took> {
+  const kept: Record<string, Took> = {};
+  try {
+    for (const [key, t] of Object.entries(JSON.parse(raw ?? '{}') as Record<string, Took>)) {
+      if (key !== 'page' && !key.startsWith('to ')) continue;
+      if (!t?.of || !PARTS.every(p => Number.isFinite(t.of[p]) && t.of[p] >= 0)) continue;
+      const c = t.curve;
+      if (Array.isArray(c) && c.length === STEPS + 1 && c[0] === 0 && c[STEPS]! > 0 &&
+        c.every((v, i) => Number.isFinite(v) && v <= 1 && (!i || v >= c[i - 1]!))) kept[key] = t;
+    }
+  } catch { /* the first estimate still works */ }
+  return kept;
+}
+const all = (): Record<string, Took> => { try { return measurements(shelf?.getItem(KEPT) ?? null); } catch { return {}; } };
 const counts = (): Counts => ({ files: (page.came?.bytes ?? 0) + (page.coming ?? 0), streets: page.made?.streets ?? 0, people: page.made?.people ?? 0, shaders: page.made?.shaders ?? 0, lamps: page.made?.lamps ?? 0 });
-/** what each is called in the line under the bar while it is the one that he waits for, and its unit */
-const NOW: Record<Part, string> = { files: 'Fetching the game', streets: 'Building streets and houses', people: 'Dressing the people', shaders: 'Making the shaders', lamps: 'Lighting the lamps' };
-const UNIT: Record<Kind, string> = { streets: 'pieces', people: 'people', shaders: 'shaders', lamps: 'lamps' };
-/** by the step the page is at (page.ts): what he waits for, and what is there for good */
-const AT: readonly (readonly [RegExp, Part, readonly Part[]])[] = [[/^(begins|waits|)$/, 'files', []], [/^(free|warm)$/, 'people', ['files', 'streets']], /* (the mission he was in the middle of goes on: until-there.ts) */ [/^beat/, 'people', ['files', 'streets']], [/^heads$/, 'shaders', ['files', 'streets']], [/^(shaders)$/, 'lamps', ['files', 'streets']], [/^light$/, 'people', ['files', 'streets', 'lamps']]];
+// Keep using real work to measure progress, without putting the engine's
+// component list in front of the player.
+export function loadStage(step: string): string {
+  if (/^(begins|waits|)$/.test(step)) return 'Opening the city';
+  if (step === 'heads') return 'Preparing the view';
+  if (step === 'shaders') return 'Lighting the street';
+  if (/^(free|warm|light|beat)/.test(step)) return 'Getting ready';
+  return 'Loading the street';
+}
 
 const panel = document.getElementById('load')!, blank = panel.cloneNode(true) as HTMLElement;
 /** one load, from its first moment to the lifting of its cover */
 class Load {
-  private readonly was: Counts; private readonly files0: number; private readonly sent0: number; private readonly key: string; private last: Took; private readonly seen: [number, number][] = [[0, 0]];
-  private readonly at: HTMLElement; private readonly most: Counts = { files: 0, streets: 0, people: 0, shaders: 0, lamps: 0 }; private ms = 0; private then = performance.now(); private word = 0; private turned = 0; private timer = 0;
+  private readonly was: Counts; private readonly key: string; private last: Took; private readonly seen: [number, number][] = [[0, 0]];
+  private readonly at: HTMLElement; private readonly most: Counts = { files: 0, streets: 0, people: 0, shaders: 0, lamps: 0 }; private ms = 0; private then = performance.now(); private timer = 0;
   /** how far, 0 to 1. It only grows */ far = 0;
   constructor(private readonly road: boolean) {
-    const zero: Counts = { files: 0, streets: 0, people: 0, shaders: 0, lamps: 0 }, first = document.getElementById('first'), place = first?.dataset.place ?? 'city'; this.was = road ? counts() : zero; this.files0 = road ? page.came?.files ?? 0 : 0; this.sent0 = road ? page.came?.sent ?? 0 : 0;
+    const zero: Counts = { files: 0, streets: 0, people: 0, shaders: 0, lamps: 0 }, first = document.getElementById('first'), place = first?.dataset.place ?? ''; this.was = road ? counts() : zero;
     this.key = road ? `to ${place}` : 'page'; this.last = this.knows(); clearInterval(page.loadFirst); if (!road) { this.ms = performance.now(); this.far = Number(panel.dataset.far) || 0; }
     let at = first?.querySelector<HTMLElement>('.load') ?? null; if (first && !at) first.append((at = blank.cloneNode(true) as HTMLElement)); this.at = at ?? panel;
-    this.word = Math.floor(Math.random() * 1000); this.names(place); this.says(); this.timer = window.setInterval(() => this.draw(), 80); this.draw();
+    this.names(place); this.timer = window.setInterval(() => this.draw(), 80); this.draw();
   }
   private el(q: string): HTMLElement { return this.at.querySelector<HTMLElement>(q)!; }
   /** what this place took last time, or else what it took here */ private knows(): Took { return all()[this.key] ?? (this.road ? ROAD : FIRST); }
   /** the shelf is there */ learns(): void { this.last = this.knows(); }
-  /** the title learns only now which district it is */
-  names(place: string): void { /* (a room of a mission has no levels of its own) */ const l = document.getElementById('first')?.dataset.inside === undefined ? LEVELS[place] : undefined; this.el('.l-levels').textContent = l ? `Levels ${l[0]} to ${l[1]}` : ''; }
-  /** a line from the street, then a tip, and so on */
-  private says(): void {
-    const on = Number(shelf?.getItem('test-one.mission')?.slice(1)) || 1, lines = SAYS.filter((s) => s.from <= on), k = this.word++, tip = k % 2 ? TIPS[(k >> 1) % TIPS.length]! : null, line = lines[(k >> 1) % lines.length]!;
-    this.el('.l-lore b').textContent = tip ? 'Tip' : 'Heard in the street'; this.el('.l-lore span').textContent = tip ? tip.say : `“${line.say}”`; const box = this.el('.l-lore'); box.classList.remove('new'); void box.offsetWidth; box.classList.add('new'); this.turned = performance.now();
+  /** The exact district is known only when the save has been read. A
+   * mission room has no district levels or street of its own. */
+  names(place: string): void {
+    const data = document.getElementById('first')?.dataset;
+    const local = data?.inside === undefined && LANDMARK[place], levels = local && LEVELS[place];
+    this.el('.l-levels').textContent = levels ? `Levels ${levels[0]} to ${levels[1]}` : '';
+    const line = !place && SAYS.find((s) => s.of.startsWith(`m${data?.m}/street-before/`));
+    this.el('.l-lore b').textContent = local ? 'Landmark' : line ? 'Heard in the street' : 'Tip';
+    this.el('.l-lore span').textContent = local || (line ? `“${line.say}”` : TIPS[0]!.say);
   }
   private draw(done = false): void {
     const t = performance.now(), titled = body.classList.contains('titled'), ready = root.dataset.shown === 'yes', step = root.dataset.step ?? ''; /* (while the title waits for him nothing loads: all is there, or on a phone nothing has begun) */ if (!(titled && (ready || step === 'waits'))) this.ms += t - this.then; this.then = t;
     const now = counts(), n = this.most; for (const p of PARTS) n[p] = Math.max(n[p], now[p] - this.was[p]); const { of, curve } = this.last, sum = share(n, of); this.seen.push([this.ms, sum]);
-    this.far = done ? 1 : Math.max(this.far, Math.min(.98, timeOf(sum, curve))); const [, on, there] = this.road ? [, n.shaders < of.shaders * .5 && n.streets < of.streets ? 'streets' : 'shaders', []] as const : AT.find(([by]) => by.test(step)) ?? [, 'streets', []] as const;
-    this.at.dataset.far = String(this.far); this.at.style.setProperty('--far', String(this.far)); this.el('.l-num').firstChild!.textContent = String(Math.floor(this.far * 100)); this.el('.l-bar').setAttribute('aria-valuenow', String(Math.floor(this.far * 100))); this.el('.l-now').textContent = done ? 'Ready' : NOW[on as Part];
-    const came = page.came ?? { files: 0, bytes: 0, sent: 0 }, files = came.files - this.files0, sent = came.sent - this.sent0, kept = Math.max(0, n.files - sent);
-    for (const p of PARTS) {
-      const row = this.el(`[data-part=${p}]`), is = done || (there as readonly Part[]).includes(p); row.classList.toggle('done', is); row.classList.toggle('now', !is && p === on); row.style.setProperty('--n', String(is ? 1 : near(n[p], of[p])));
-      if (row.dataset.shut) continue; const known = this.last !== FIRST && this.last !== ROAD && !is && of[p] >= n[p]; row.children[2]!.textContent = is && !n[p] ? 'here already' : !n[p] ? '' : p === 'files' ? `${known ? `${(n.files / 1e6).toFixed(1)} of ${mb(of.files)}` : mb(n.files)} · ${many(files)} files` : `${many(n[p])}${known ? ` of ${many(of[p])}` : ''} ${UNIT[p]}`; /* (its line stays as it was ticked: what still comes in is in the last line) */ if (is) row.dataset.shut = 'yes';
-    }
-    this.el('.l-foot').textContent = `${sent > 5e4 || !kept ? `${mb(sent)} downloaded` : ''}${sent > 5e4 && kept > 5e4 ? ', ' : ''}${kept > 5e4 ? `${mb(kept)} kept` : ''} · ${many(files)} files`;
-    if (t - this.turned > 6000) this.says();
+    this.far = done ? 1 : Math.max(this.far, Math.min(.98, timeOf(sum, curve)));
+    const percent = String(Math.floor(this.far * 100));
+    this.at.dataset.far = String(this.far);
+    this.at.style.setProperty('--far', String(this.far));
+    this.el('.l-num').firstChild!.textContent = percent;
+    this.el('.l-bar').setAttribute('aria-valuenow', percent);
+    this.el('.l-now').textContent = done ? 'Ready' : this.road ? 'Travelling' : loadStage(step);
   }
   /** the cover goes */
   ends(): void {
@@ -92,5 +111,5 @@ const looks = (): void => {
   const on = body.classList.contains('loading'); if (on && !load) { load = new Load(been); been = true; } else if (!on && load) { load.ends(); load = null; }
 };
 new MutationObserver(looks).observe(body, { attributes: true, attributeFilter: ['class'] }); looks();
-new MutationObserver(() => { const place = document.getElementById('first')?.dataset.place; if (load && place) load.names(place); }).observe(body, { attributes: true, attributeFilter: ['data-place'], subtree: true });
+new MutationObserver(() => { const place = document.getElementById('first')?.dataset.place; if (load) load.names(place ?? ''); }).observe(body, { attributes: true, attributeFilter: ['data-place', 'data-inside'], subtree: true });
 void browser().then((s) => { shelf = s; load?.learns(); });

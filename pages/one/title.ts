@@ -22,7 +22,7 @@ export function stands(to: { place?: string; /** where in the big city */ spot?:
 /** Where in the city he comes in, by his save: what loads behind the title */
 export interface Was { /** he has a save */ been: boolean; /** where he stood last. Shut in the middle of a mission: where he stood before it, and at its door he goes on with it */ place: string; /** what it is called there: in the big city that is the district */ called: string; /** his level */ level?: number }
 export function wasAt(o: { /** the shelf's: his last mission, the place he is in, the place he stood in last */ mission: string | null; stay: string | null; stood: string | null; /** and what that was called */ called?: string }): Was {
-  return { been: !!o.mission || o.stay !== null, place: ARRIVES, called: (o.stood === ARRIVES && o.called) || placeName(ARRIVES) };
+  return { been: !!o.mission || o.stay !== null || o.stood === ARRIVES, place: ARRIVES, called: (o.stood === ARRIVES && o.called) || placeName(ARRIVES) };
 }
 /** index.html has decided it: the address asks for nothing, and he does not come from another place */
 export const titled = (): boolean => document.body.classList.contains('titled');
@@ -30,7 +30,7 @@ export const titled = (): boolean => document.body.classList.contains('titled');
 export interface TitleDoes extends Was { play: () => void; /** how far the city behind it is, 0 to 1 (loading.ts) */ far?: () => number }
 export const title = (o: TitleDoes): Page => ({
   id: 'title', title: 'Nine Dragon', han: '九龍', first: true,
-  rows: () => [{ act: 'Play', note: o.been ? `${o.called}${o.level ? `, level ${o.level}` : ''}` : undefined, main: true, do: o.play },
+  rows: () => [{ act: 'Play', note: o.been ? (o.level ? `Continue · ${o.called}, level ${o.level}` : o.called) : undefined, main: true, do: o.play },
     { go: 'Settings', open: settingsPage },
     { go: 'Credits', open: credits },
   ] satisfies Row[],
@@ -39,7 +39,7 @@ export const title = (o: TitleDoes): Page => ({
 /** Shows it. Done when he has pressed Play; the menu is gone then */
 export const choose = (o: Omit<TitleDoes, 'play'> & { /** what the menu does, for the ear */ tell?: (what: 'move' | 'pick' | 'back') => void }): Promise<true> => new Promise((done) => {
   /* (nothing is getting ready behind it: a phone) */ if (!o.far) document.querySelector('.t-far')?.remove();
-  const at = document.querySelector<HTMLElement>('.t-far'), says = (): void => { const k = o.far?.() ?? 0; if (!at) return; at.style.setProperty('--far', String(k)); at.lastElementChild!.textContent = k < 1 ? `The city is getting ready: ${Math.floor(k * 100)}%` : 'The city is ready'; }, clock = setInterval(says, 200); says();
+  const at = document.querySelector<HTMLElement>('.t-far'), says = (): void => { const k = o.far?.() ?? 0; if (!at) return; at.style.setProperty('--far', String(k)); at.lastElementChild!.textContent = k < 1 ? `Loading · ${Math.floor(k * 100)}%` : 'The city is ready'; }, clock = setInterval(says, 200); says();
   const menu = new Menu(title({ ...o, play: () => { clearInterval(clock); menu.shut(); document.body.classList.remove('titled'); done(true); } }), { look: 'title', tell: o.tell });
 });
 /** A phone loads nothing behind the title: the still picture stands there alone, and with Play the loading begins, under its own screen. Whoever only reads it costs his phone next to nothing then, and the memory is still

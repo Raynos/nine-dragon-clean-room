@@ -1,5 +1,6 @@
 // In the free city nothing unseen holds him, and no fall kills him: his umbrella opens by itself (src/move/climber.ts, `roams`). Here he sprints and leaps off high edges all over
 // the city, lets go of every key, and has to come down alive, on his feet, able to walk, wherever that is. Then he flies by G and is set down by it again.
+export const url = '?city=city&dev=1'; // This walk exercises G flight.
 export const opens = ['coffin-stair', 'cliff-stair', 'last-stair', 'goodnight-bridge-east', 'goodnight-bridge-end'];
 /** what, from where, and towards what he runs */
 const LOW = [['the lookout\'s end, to the gorge', -8.9, 249.1, 76.4, -20, 60], ['the Long Line at 211', -118, 211, -11.3, -118, 6], ['the steel stair, to the north', -134.7, 213, -28.3, -138, -35], ['the landing at 203', -125.4, 203.33, -37.5, -118, -30], ['the street at 250, to the gorge', -125, 250, -34.5, -118, -28], ['Red Door\'s stair', 136.3, 186.4, 23, 150, 30]];

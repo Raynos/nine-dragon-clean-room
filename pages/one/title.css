@@ -38,16 +38,38 @@ body:has(.menu.title:not([data-page=title])) :is(.t-logo, .t-far), body:not(.tit
 .titled .menu.title[data-page=title] .menu-row:first-child small { font-size: 18px; line-height: 1.25; color: #ffe2b4; text-shadow: 0 1px 3px #5a0c04; }
 .titled .menu.title[data-page=title] .menu-row:first-child.on { background: linear-gradient(180deg, #ff5a3e, #c92813 62%, #9c190c); border-color: #fff0c8; box-shadow: inset 0 1px 0 #ffd9a899, 0 0 0 4px #0b0705b3, 0 0 0 5px #f4cd7e99, 0 0 54px #ff4a2a80; }
 @media (hover: none) { .titled .menu.title[data-page=title]:not(.led) .menu-row:first-child.on { background: linear-gradient(180deg, #e8432c, #b3200f 62%, #8d150a); border-color: #f4cd7e; } }
+/* On return the district picture already on #first belongs to that save.
+   Keep the square and its rain for a player starting in the square. */
+#first[data-place]:not([data-place="dragon-gate"], [data-place="city"]) :is(.t-still, .t-alive i) { display: none; }
+body:not(.titled) :is(.t-logo, .t-far) { display: none; }
+.titled .menu.title[data-page=title] .menu-row:focus-visible { outline: 2px solid #fff4c2; outline-offset: 3px; }
+.titled .menu.title[data-page=title] .menu-row:first-child small { text-wrap: balance; }
 @media (orientation: portrait) {
-  .t-still { background-image: url(./first/title-tall.avif); } .t-logo { left: 8vw; right: 8vw; top: calc(7vh + var(--safe-top)); width: 84vw; max-width: 560px; margin: 0 auto; } .t-far { left: 18px; right: 18px; bottom: calc(16px + var(--safe-bottom)); justify-content: center; }
-  .t-alive::after { background: linear-gradient(0deg, #05070af2, #05070a99 26%, #05070a00 50%), linear-gradient(180deg, #05070aa6, #05070a00 36%); }
-  .titled .menu.title[data-page=title] .menu-box { width: 100%; max-width: 620px; margin: 0 auto; padding: 0 18px calc(48px + var(--b)); }
+  .t-still { background-image: url(./first/title-tall.avif); }
+  .t-logo { left: 8vw; right: 8vw; top: calc(7vh + var(--safe-top)); width: min(84vw, 560px, 70vh); margin: 0 auto; }
+  .t-far { left: 18px; right: 18px; bottom: calc(16px + var(--safe-bottom)); justify-content: center; }
+  .t-alive::after { background: linear-gradient(0deg, #05070ae3, #05070a7a 18%, #05070a00 38%), linear-gradient(180deg, #05070aa6, #05070a00 36%); }
+  .titled .menu.title[data-page=title] .menu-box { width: 100%; max-width: 580px; margin: 0 auto; padding: 0 calc(18px + var(--r)) calc(48px + var(--b)) calc(18px + var(--l)); }
+}
+@media (orientation: portrait) and (pointer: coarse) {
+  .titled .menu.title[data-page=title] .menu-box { padding-bottom: calc(18px + var(--b)); }
+}
+@media (orientation: portrait), (max-height: 520px) {
+  .titled .menu.title[data-page=title] .menu-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; overflow: visible; }
+  .titled .menu.title[data-page=title] .menu-row { margin: 0; justify-content: center; font-size: 17px; padding: 6px 10px; background: #0b0f14d9; border-color: #ffe2ab4d; }
+  .titled .menu.title[data-page=title] .menu-row:first-child { grid-column: 1 / -1; min-height: 68px; margin: 0; padding: 8px 16px; gap: 10px; }
+  .titled .menu.title[data-page=title] .menu-row:first-child:has(small) { justify-content: space-between; }
+  .titled .menu.title[data-page=title] .menu-row:first-child > span { font-size: 32px; }
+  .titled .menu.title[data-page=title] .menu-row:first-child small { font-size: 16px; }
+  .titled .menu.title[data-page=title] .menu-row:not(:first-child) > span:first-child { max-width: none; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  .t-logo { left: calc(24px + var(--safe-left)); top: calc(12px + var(--safe-top)); height: calc(100vh - 212px); width: 40vw; object-fit: contain; object-position: 0 50%; } .t-far { left: calc(26px + var(--safe-left)); bottom: calc(10px + var(--safe-bottom)); }
-  /* (he stands at the right: name and buttons at the left) */ .titled .menu.title[data-page=title] .menu-box { grid-template-rows: auto auto auto; align-content: end; width: 44vw; margin: 0; padding: 0 0 calc(38px + var(--b)) calc(24px + var(--safe-left)); }
-  .titled .menu.title[data-page=title] .menu-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; } .titled .menu.title[data-page=title] .menu-row:first-child { grid-column: 1 / -1; min-height: 74px; margin-bottom: 10px; } .titled .menu.title[data-page=title] .menu-row:first-child > span { font-size: 32px; } .titled .menu.title[data-page=title] .menu-row:first-child small { font-size: 16px; }
-  .titled .menu.title[data-page=title] .menu-rows { overflow: visible; }
+  .t-logo { left: calc(24px + var(--safe-left)); top: calc(12px + var(--safe-top)); height: calc(100dvh - 198px - var(--safe-bottom) - var(--safe-top)); width: 40vw; object-fit: contain; object-position: 0 50%; }
+  .t-far { left: calc(26px + var(--safe-left)); bottom: calc(10px + var(--safe-bottom)); }
+  .titled .menu.title[data-page=title] .menu-box { grid-template-rows: auto auto auto; align-content: end; width: calc(max(44vw, 290px) + var(--l)); margin: 0; padding: 0 0 calc(38px + var(--b)) calc(24px + var(--l)); }
+}
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  .titled .menu.title[data-page=title] .menu-box { padding-bottom: calc(12px + var(--b)); }
 }
 @media (prefers-reduced-motion: reduce) { .t-rain, .t-mist, .t-glow, .t-logo, .menu.title .menu-row:first-child::after { animation: none; } .t-mist { opacity: .5; } }
 /* out of the title into the game: the place's name first, and half a second later his bars, the map and the keys */ .arrives .mmo.on { transition: opacity .25s; } .arrives .mmo.on > :not(.mmo-toast) { animation: t-hud .3s .5s backwards; } @keyframes t-hud { from { opacity: 0; } }

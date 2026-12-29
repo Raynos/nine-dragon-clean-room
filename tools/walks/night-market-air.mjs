@@ -1,5 +1,6 @@
 // The Night Market from the air and from its galleries, by keys: one flight under the lanterns and the silk dragon, over the kitchens' street, in which nothing but a wall or a column may stop him;
 // down on two of the galleries, to and fro on them and over their rails; and the kitchens' street on foot from north to south.
+export const url = '?city=city&dev=1'; // This walk exercises G flight.
 export const save = 'after-mission-6', as = { level: 9 };
 const DOWN = 226, FLOWN = [[1, 240, 139], [-24, 238, 128], [-24, 237, 86], [-24, 238, 128], [1, 240, 139], [26, 238, 118], [26, 237, 90]];
 const now = (w) => w.p.evaluate(() => { const { hero: h, cam } = window.one.game, v = h.vel ?? { x: 0, y: 0, z: 0 }; return { x: h.pos.x, y: h.pos.y, z: h.pos.z, st: h.st, flies: !!h.flies, fast: Math.hypot(v.x, v.y, v.z), yaw: cam.yaw, pitch: cam.pitch }; });

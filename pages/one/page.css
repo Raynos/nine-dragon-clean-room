@@ -9,15 +9,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 #first[data-m='5'] { background-image: url(./first/m5.webp); } #first[data-m='6'] { background-image: url(./first/m6.webp); }
 #first h1 { margin: 0; padding: 0 24px; font-weight: 600; font-size: clamp(34px, 6vw, 76px); letter-spacing: .02em; text-wrap: balance; text-shadow: 0 2px 18px #000c, 0 0 3px #000; }
 /* (the title goes before the first word is said) */ #first h1 { transition: opacity .25s; } #first.speaks h1, #first.gone h1 { opacity: 0; }
-#first.gone { opacity: 0; } .loading #wait, .loading #credits { text-shadow: 0 1px 4px #000, 0 0 10px #000; color: #f3eee3; }
+#first.gone { opacity: 0; } .loading #wait { text-shadow: 0 1px 4px #000, 0 0 10px #000; color: #f3eee3; }
 #wait { position: fixed; z-index: 31; left: 0; right: 0; bottom: calc(12vh + var(--safe-bottom)); margin: 0; text-align: center; color: #cfc8b8; white-space: pre-line; padding: 0 24px; }
 #wait:empty { display: none; } #wait button { display: block; margin: 16px auto 0; min-height: 44px; padding: 8px 24px; font: inherit; color: #14110c; background: #e9c46a; border: 0; border-radius: 4px; cursor: pointer; }
 /* (load-again.ts: first in the middle, then the button alone under his own bars, where nothing else stands) */ #again { position: fixed; z-index: 34; top: calc(9vh + var(--safe-top)); left: 50%; transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: min(560px, 80vw); padding: 12px 20px; text-align: center; color: #f3eee3; background: #0b0e12f2; border: 1px solid #f0c87880; border-radius: 3px; } #again[hidden], #again.small p, .loading #again, .watches #again, body:has(:is(.mmo-map, .mmo-bag, .mmo-pane).on) #again { display: none; } #again p { margin: 0 0 10px; }
 #again button { min-height: 44px; padding: 8px 20px; font: inherit; color: #14110c; background: #e9c46a; border: 0; border-radius: 4px; cursor: pointer; touch-action: manipulation; } #again kbd { margin-left: 10px; padding: 1px 8px; font: 700 15px/1.4 system-ui, sans-serif; color: #f6f2e8; background: #14110c; border-radius: 4px; }
 /* (upright under the goal, across beside it: there it lay under the map and the goal, and the finger opened the log) */ @media (max-aspect-ratio: 1/1) and (max-width: 700px) { #again { top: 36vh; } } @media (min-aspect-ratio: 1/1) and (max-height: 500px) { #again { top: calc(74px + var(--safe-top)); left: 36%; max-width: 270px; } }
 /* (under "Fly") */ #again.small { top: calc(158px + var(--safe-top)); left: calc(12px + env(safe-area-inset-left, 0px)); transform: none; padding: 0; background: none; border: 0; } @media (max-aspect-ratio: 1/1) and (max-width: 700px), (min-aspect-ratio: 1/1) and (max-height: 500px) { body:has(#again.small:not([hidden])) .mmo-log { margin-top: 104px; } }
-#credits { position: fixed; z-index: 31; left: 0; right: 0; bottom: calc(14px + var(--safe-bottom)); margin: 0; text-align: center; font-size: 13px; color: #a8a293; padding: 0 24px; opacity: 0; transition: opacity .6s; pointer-events: none; }
-.loading #credits, .over #credits { opacity: 1; }
 #hp { position: fixed; z-index: 12; left: 50%; bottom: calc(18px + var(--safe-bottom)); translate: -50% 0; width: min(15rem, 40vw); height: 6px; background: #0009; opacity: 0; transition: opacity .5s; }
 #hp i { display: block; height: 100%; width: 100%; background: #d8483a; }
 .hurt #hp { opacity: 1; }
@@ -42,10 +40,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #07090d; col
 #cut { position: fixed; inset: 0; z-index: 31; display: grid; place-items: center; /* (the black itself is #black) */ padding: 0 10vw; text-align: center; text-wrap: balance; font-size: clamp(18px, 2.4vw, 28px); pointer-events: none; }
 #count[hidden], #cut[hidden] { display: none; }
 .behind #end { display: flex; }
-#phone { position: fixed; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; text-align: center; text-wrap: balance; font-size: 19px; background: #07090d; }
-#phone p { margin: 0; } #phone button { min-height: 48px; padding: 8px 22px; font: inherit; color: inherit; background: #12171ce0; border: 1px solid #f0c878; border-radius: 4px; }
-/* (at the end the buttons stand at the right: the line keeps to the left of them, or above them) */
-.over #credits { text-align: left; right: 450px; } @media (max-width: 700px) { .over #credits { right: 0; bottom: calc(130px + var(--safe-bottom)); } }
 /* (title.ts: the title has the game's name and says what loads; and the last picture of the place he left) */
 body.titled #first, #first[data-place] { background-image: url(./first/city.webp); }
 /* (a district without a picture of its own shows its name on the dark, never another street. The title keeps the city's) */ :where(body:not(.titled)) #first[data-place] { background: #0a0c0f center / cover no-repeat; }
@@ -77,14 +71,12 @@ body #first[data-place="arch-foot"]#first { background-image: url(./first/arch-f
 body #first[data-place="edge-gate-yard"]#first { background-image: url(./first/edge-gate-yard.webp); }
 body #first[data-place="hatless-street"]#first { background-image: url(./first/hatless-street.webp); }
 body #first:is([data-place="city"], [data-place="dragon-gate"])#first { background-image: url(./first/square.webp); }
-.titled #first h1, .titled #rough, .titled #credits, .titled #wait { display: none; }
+/* A mission room has a name but no district picture of its own. */
+body #first[data-inside]#first { background-image: none; }
+.titled #first h1 { display: none; }
 /* (in a film or a talk the frames are away, and their menu button with them. A finger has no Escape) */
 #menu { display: none; position: fixed; z-index: 33; left: calc(10px + var(--safe-left, 0px)); top: calc(10px + var(--safe-top)); min-width: 48px; min-height: 48px; padding: 0 12px; font: 600 14px system-ui, sans-serif; color: #f3eee3; background: #0a0c0f9e; border: 0; border-radius: 24px; } @media (pointer: coarse) { .watches:not(.loading):not(.over) #menu { display: block; } }
 #first.comes { animation: comes .3s ease-out backwards; } @keyframes comes { from { opacity: 0; } }
 #last { position: fixed; inset: 0; z-index: 30; background: #07090d center / cover no-repeat; pointer-events: none; animation: leaves 1.4s .35s ease-in-out both; } @keyframes leaves { to { opacity: 0; } }
-/* (over a mission that has not been played through yet: missions.ts) */
-#rough { position: fixed; z-index: 33; top: calc(6px + var(--safe-top)); left: 50%; translate: -50% 0; margin: 0; padding: 2px 12px 3px; font-size: 13px; white-space: nowrap; color: #f3eee3; background: #000a; border-radius: 3px; pointer-events: none; }
-/* (a small screen has no room for it beside the goal and the talk's buttons: there it stands while the mission loads) */
-@media (max-width: 700px), (max-height: 500px) { body:not(.loading) #rough, .watches #rough { display: none; } }
 /* (nothing to steer: no stick and no buttons. The layer stays, so that a finger that is still down is let go as usual) */
 .over #touch, .watches #touch { opacity: 0; pointer-events: none; } #touch { transition: opacity .2s; }

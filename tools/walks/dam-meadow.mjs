@@ -1,6 +1,7 @@
 // The meadow behind the dam, by keys: from the north road through the opening in the wall over the corner, along the stones to the bench, the boat and the houses, and back; the railing; both seats;
 // the paint for the boat's name and the second oar.
 import { run } from '../zone/by-the-floors.mjs';
+export const url = '?city=city&dev=1'; // This walk exercises G flight.
 export const opens = ['dam-meadow'];
 const Y = 250.12;
 const go = async (w, what, way) => {

@@ -39,7 +39,20 @@
       const say = (text) => { const w = document.getElementById('wait'); if (w) w.textContent = text; };
       /* (without a network the page would not come either: it waits for that, however long) */ const line = async () => { while (!navigator.onLine) { say('No connection. The game goes on when it is back.'); await rest(1000); } say(''); };
       if (had < 2) { say(''); void rest(300).then(line).then(() => Promise.all([...missing].map(comes))).then(line).then(() => { try { sessionStorage.setItem(KEY, String(had + 1)); /* (he has not pressed Play yet: then the title stands there again, and he isn't dropped into the city) */ if (document.body?.classList.contains('titled')) sessionStorage.setItem(`${KEY}.title`, '1'); else sessionStorage.removeItem(`${KEY}.title`); } catch { /* then without */ } location.reload(); }); return true; }
-      document.getElementById('first')?.remove(); document.getElementById('black')?.classList.add('on'); say(`The game does not load. Check your connection and try again. Your save is safe.${why ? `\n${why}` : ''}`); document.getElementById('wait')?.append(Object.assign(document.createElement('button'), { textContent: 'Try again', onclick: () => location.reload() })); try { sessionStorage.removeItem(KEY); } catch { /* none */ } return true;
+      // Show one safe way back even if the title script itself never ran.
+      const retry = () => {
+        if (why) console.error('Loading Nine Dragon City', why);
+        document.getElementById('first')?.remove();
+        document.getElementById('black')?.classList.add('on');
+        say('The game could not load. Check your connection and try again.');
+        document.getElementById('wait')?.append(Object.assign(document.createElement('button'), {
+          type: 'button', textContent: 'Retry from last save', onclick: () => location.reload(),
+        }));
+      };
+      if (document.readyState === 'loading') addEventListener('DOMContentLoaded', retry, { once: true });
+      else retry();
+      try { sessionStorage.removeItem(KEY); } catch { /* none */ }
+      return true;
     };
     addEventListener('error', (e) => { const t = e.target, at = t?.src || t?.href; if (root.dataset.shown !== 'yes' && at && (t.tagName === 'SCRIPT' || (t.tagName === 'LINK' && t.rel !== 'modulepreload'))) window.openAgain(`This file did not come: ${at}`); }, true);
     /* Does it go on? A new file, a step page.ts names, a piece of work it counts (src/core/works.ts: shaders, bodies, shapes. Not pictures: they go on while a shader hangs), or, for three minutes at most, a thread so busy that this clock came late. The browser's own
@@ -68,13 +81,28 @@
 <div id="first" data-m="1"><h1>One Hand</h1>
 <!-- (what he reads while it loads. It stands here before any script does, and loading.ts takes it over) -->
 <div class="t-still"></div><div class="t-alive"><i class="t-glow"></i><i class="t-mist" style="--x:48%;--y:52%;--s:15s;--d:-3s"></i><i class="t-mist" style="--x:12%;--y:66%;--s:19s;--d:-11s"></i><i class="t-rain far"></i><i class="t-rain"></i></div><img class="t-logo" src="./first/logo.svg" alt="Nine Dragon" /><p class="t-far"><i></i><span></span></p>
-<div class="load" id="load"><p class="l-levels"></p><p class="l-lore"><b>Heard in the street</b><span>“Nine engines turning. There used to be ten.”</span></p>
-<div class="l-box"><p class="l-head"><strong class="l-num">0<small>%</small></strong><span class="l-now">Fetching the game</span></p><div class="l-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-<ul><li data-part="files" class="now"><i></i><b>Game files</b><span></span><u></u></li><li data-part="streets"><i></i><b>Streets and houses</b><span></span><u></u></li><li data-part="people"><i></i><b>People</b><span></span><u></u></li><li data-part="shaders"><i></i><b>Paint and shaders</b><span></span><u></u></li><li data-part="lamps"><i></i><b>Lamps and light</b><span></span><u></u></li></ul>
-<p class="l-foot"></p></div></div></div>
+<div class="load" id="load">
+  <p class="l-levels"></p>
+  <p class="l-lore"><b></b><span></span></p>
+  <div class="l-box">
+    <p class="l-head"><strong class="l-num">0<small>%</small></strong><span class="l-now">Opening the city</span></p>
+    <div class="l-bar" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+  </div>
+</div></div>
 <script>
   // Until loading.ts is here (on a slow line that is after a megabyte and more) only the files are counted: they are all that comes in till then. 63 MB and a tenth of the way: a first visit as it was measured
-  (() => { const at = document.getElementById('load'), q = (s) => at.querySelector(s); let far = 0; window.loadFirst = setInterval(() => { const { files, bytes } = window.came; far = Math.max(far, Math.min(.1, bytes / 63e6)); at.dataset.far = far; at.style.setProperty('--far', far); q('.l-num').firstChild.textContent = Math.floor(far * 100); q('[data-part=files] span').textContent = `${(bytes / 1e6).toFixed(1)} MB · ${files} files`; }, 100); })();
+  (() => {
+    const at = document.getElementById('load');
+    let far = 0;
+    window.loadFirst = setInterval(() => {
+      far = Math.max(far, Math.min(.1, window.came.bytes / 63e6));
+      const percent = Math.floor(far * 100);
+      at.dataset.far = far;
+      at.style.setProperty('--far', far);
+      at.querySelector('.l-num').firstChild.textContent = percent;
+      at.querySelector('.l-bar').setAttribute('aria-valuenow', percent);
+    }, 100);
+  })();
 </script>
 <script>
   // The title, or on the way from one place to the next: then the last picture of the place he left goes over into the first of this one (title.ts)
@@ -95,7 +123,18 @@
 <p id="wait" role="status"></p>
 <div id="end"><button type="button" id="stay">Go on</button></div>
 <button type="button" id="menu">Menu</button>
-<p id="credits">Voices: built with Fish Audio, machine-made.</p>
+<script>
+  // A retry can be offered before the game script arrives or while the
+  // title still owns Enter. Leave all recovery buttons usable by keyboard.
+  (() => {
+    const wait = document.getElementById('wait');
+    new MutationObserver(() => wait.querySelector('button')?.focus({ preventScroll: true }))
+      .observe(wait, { childList: true });
+    addEventListener('keydown', e => {
+      if (wait.contains(e.target)) e.stopImmediatePropagation();
+    }, true);
+  })();
+</script>
 <script type="module" src="./page.ts"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-// The words on the loading screen: lines the streets of the game already say, and tips the game already gives. Nothing is written for it: tests/page/loading.test.ts
-// finds every line in story/, and every pair of levels in its district. Kept here in short, because the story's own files are too large to fetch while he waits.
+// A district landmark or a line already heard in the game. Keep the text
+// here so the page need not fetch a story or a district to show it.
 
 /** `from`: the mission he has to have reached: nobody gives away what is still before him */
 export const SAYS: readonly { say: string; of: string; from: number }[] = [
@@ -54,4 +54,37 @@ export const LEVELS: Readonly<Record<string, readonly [number, number]>> = {
   'kitchen-line': [1, 3], 'kite-roofs': [16, 18], 'lampless-lane': [12, 13], 'new-tower': [16, 18], 'night-market': [1, 3],
   'red-door': [1, 3], 'riverside': [7, 9], 'sparrow-town': [13, 15], 'station-road': [1, 3], 'temple-street': [7, 9],
   'the-well': [4, 6], 'west-market': [1, 3], 'white-wards': [13, 15],
+};
+
+// Landmarks on the district cards (src/districts/*/card.ts). These are
+// directions a newcomer can use without learning the outcome of a story.
+export const LANDMARK: Readonly<Record<string, string>> = {
+  'arch-foot': 'The medicine store has a yard between the feet of the arch.',
+  'black-streets': 'A white line marks the edge of the street.',
+  'cloud-gardens': 'Look for a round red gate in the white wall.',
+  'coffin-row': 'Three homes open over the gorge, one above the other.',
+  'dragon-gate': 'The gate is at the north end of the square. The temple with two roofs is at the south.',
+  'drowned-market': 'The broken noodle sign still shines turquoise and pink.',
+  'edge-gate-yard': 'The signal box stands on stilts beside the freight tracks.',
+  'engine-row': 'You can see the wheels turning from Dragon Gate Square.',
+  'first-station': 'One long table seats a whole town.',
+  'foundry': 'The furnace at the head of the channel glows white.',
+  'four-towers': 'The first tower has a round ballroom high above the road.',
+  'goodnight-bridge': 'The studio has a round office above the hall.',
+  'hanging-village': 'Walk the planks along the front of the houses.',
+  'hatless-street': 'The stair street runs behind the temple.',
+  'hum-street': 'The overhead cables lead to the switch hall.',
+  'kitchen-line': 'The red trestle runs over the gate.',
+  'kite-roofs': 'The kites mark the rising winds.',
+  'lampless-lane': 'A stair from Sparrow Town leads down to the unlit lane.',
+  'new-tower': 'Look for the tower above the roofs of Dragon Gate Square.',
+  'night-market': 'Look behind the grille of the fallen sign for a stair.',
+  'red-door': 'You can read the name of the theatre across the gorge.',
+  'riverside': 'Two old bridges cross the water. Only one has a roof.',
+  'sparrow-town': 'The supper beam spans the drop.',
+  'station-road': 'The railway runs above the ledge.',
+  'temple-street': 'Look up for coils of incense glowing red at the tips.',
+  'the-well': 'A dial in the winch house tells you where the lift is.',
+  'west-market': 'Look for 市 on top of the bamboo hoist.',
+  'white-wards': 'Three signs hang over the road. A tooth, an eye and a foot.',
 };
