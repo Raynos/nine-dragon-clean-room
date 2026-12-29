@@ -34,6 +34,8 @@ export interface FightControls {
 }
 
 const DT = M.tick;
+/** Runner can carry a clean landing into the next light cut, for up to this long (s) and this much farther (m). */
+const PURSUIT = { window: .85, far: 1.4 };
 const rad = (deg: number) => (deg / 360) * TAU;
 /** after the hit he still goes on for this long (s), from this share of the pace he came in with down to none */
 const GLIDE = 0.1, KEEPS = 0.3;
@@ -132,6 +134,7 @@ export class Fighter {
 
   constructor(private readonly fight: Fight, readonly hero: Mover, public level: number, public tier: number, readonly stackKit = false) {
     this.hp = this.maxHp = heroHp(level);
+    hero.dodgeScale = 1;
     hero.moreHooks = (eye) => this.foeHooks(eye);
   }
 
@@ -183,11 +186,15 @@ export class Fighter {
 
   private parryRest = 0;
   private guardedAt = -Infinity;
+  private planted = false;
+  private vaulting = false;
+  private pursuitUntil = 0;
   private free(): boolean { return this.flinch <= 0 && !this.floored && !this.plunge && this.landT <= 0 && this.alive; }
 
   // ---------------------------------------------------------------- before the Mover
   before(c: FightControls, look: Look): Controls {
     const h = this.hero;
+    this.vaulting = h.st === 'vault' && !h.grounded && this.worn.fit === 'runner';
     this.arts.tick(DT);
     this.flinch -= DT; this.mercy -= DT; this.cool -= DT; this.hookCool -= DT; this.edge -= DT; this.landT -= DT; this.parrying -= DT; this.parryRest -= DT; this.counter -= DT; this.chainT += DT; this.quiet += DT;
     this.keeps();
@@ -200,7 +207,10 @@ export class Fighter {
     if (h.st === 'dodge' || h.st === 'zip') { this.act = null; this.airTarget = null; }
     const t = this.airTarget;
     if (t && (t.st !== 'air' || t.gone || Math.hypot(t.pos.x - h.pos.x, t.pos.z - h.pos.z) > FLIGHT.chaseRange || !this.fight.clear(this.eye, t.chest))) this.airTarget = null;
-    if (!this.act) this.queued = null;
+    // The reflected shot can stop the picture a second time when it hits.
+    // Keep a cut pressed under that guard, as for a blade already in motion.
+    const replying = this.counter > 0 && !this.met && h.grounded && h.st === 'move' && this.drawn === 'melee' && this.free();
+    if (!this.act && !replying) this.queued = null;
     this.arc?.before();
     if (!this.alive) return STILL;
     if (this.fed.breath && h.st !== 'dodge' && h.st !== 'glide') h.stamina = Math.min(M.staminaMax, h.stamina + M.staminaRegen * this.fed.breath * DT);
@@ -262,6 +272,10 @@ export class Fighter {
   after(look: Look): void {
     const h = this.hero;
     this.arc?.after();
+    // An early release never vaulted. A fall, a dodge or a rough landing
+    // spends the opportunity. Standing still after a hook never moves Tao.
+    if (!h.grounded || h.st !== 'move' || !this.free() || this.drawn !== 'melee' || this.instead || this.fight.boss.holds) this.pursuitUntil = 0;
+    else if (this.vaulting) this.pursuitUntil = this.fight.time + PURSUIT.window;
     if (this.act) h.facing += angDiff(h.facing, this.act.yaw) * RULES.turnIn; // (his body comes round in four or five ticks; the cut itself goes where it was aimed)
     else if (this.drawn === 'ranged' && this.fp > 0.5 && h.st === 'move') h.facing = look.yaw + Math.PI;
     const id = h.hook?.id;
@@ -347,7 +361,7 @@ export class Fighter {
   }
   private tickMelee(c: FightControls, stick: number | null): void {
     const w: Melee = this.instead ?? WEAPONS[this.melee], h = this.hero;
-    if (h.st === 'move' && h.grounded && this.parryRest <= 0 && !this.paired && c.consume('parry', RULES.buffer / 2)) return this.guard();
+    if (h.st === 'move' && h.grounded && this.parryRest <= 0 && !this.paired && c.consume('parry', RULES.buffer / 2)) return this.guard(stick === null);
     const a = this.act;
     const grab = this.grab;
     if (grab && (!a || a.t >= a.move.wind) && c.consume('grapple', RULES.buffer)) return this.cast(grab, stick);
@@ -355,9 +369,9 @@ export class Fighter {
     if (!c.isHeld('attack')) this.held = false;
     const holding = !this.held && c.heldFor('attack') >= RULES.holdHeavy && !this.airTarget;
     if (holding && h.grounded && !this.paired) { this.held = true; this.queued = 'launch'; }
-    if (a && a.t < a.move.next) {
+    if ((a && a.t < a.move.next) || (this.parrying > 0 && this.counter > 0 && !this.met)) {
       // once the blade is live, the next press is kept until its turn, hit-stop and all
-      if (a.t >= a.move.wind) for (const b of ['attack', 'heavy'] as const) if (c.consume(b, RULES.buffer)) this.queued = b;
+      if (!a || a.t >= a.move.wind) for (const b of ['attack', 'heavy'] as const) if (c.consume(b, RULES.buffer)) this.queued = b;
       return;
     }
     if (this.parrying > 0 || (this.parryRest > 0 && this.counter <= 0)) return;
@@ -425,7 +439,10 @@ export class Fighter {
   private swing(w: Melee, move: Move, stick: number | null, chosen: Foe | null = null): void {
     this.queued = null;
     const h = this.hero, p = h.pos;
-    const f = chosen ?? this.target(Math.max(move.reach + move.lunge, move.reach * 0.55 + RULES.stepMost) + (move.lunge > RULES.stepMost - 1 ? RULES.reachOut : 0.6), stick);
+    const pursuit = this.fight.time < this.pursuitUntil && this.worn.fit === 'runner' && !this.instead && h.grounded && w.lights.includes(move) ? PURSUIT.far : 0;
+    this.pursuitUntil = 0;
+    const reach = Math.max(move.reach + move.lunge, move.reach * .55 + RULES.stepMost) + (move.lunge > RULES.stepMost - 1 ? RULES.reachOut : .6);
+    const f = chosen ?? this.target(reach + pursuit, stick);
     if (f) this.at = { foe: f, t: this.fight.time };
     const yaw = f ? Math.atan2(f.pos.x - p.x, f.pos.z - p.z) : stick ?? h.facing;
     let lunge = stick === null ? 0.2 * move.lunge : 0.5 * move.lunge;
@@ -433,7 +450,8 @@ export class Fighter {
       const d = Math.hypot(f.pos.x - p.x, f.pos.z - p.z);
       const planted = w.id === 'guandao' && (w.lights.includes(move) || move === w.heavy);
       const step = planted ? move.lunge : Math.max(move.lunge, RULES.stepMost);
-      lunge = clamp(d - f.kind.radius - move.reach * 0.55, 0, step);
+      lunge = clamp(d - f.kind.radius - move.reach * 0.55, 0, step + pursuit);
+      if (lunge > step && !this.room(yaw, lunge + M.bodyRadius)) lunge = 0;
       if (move.through && this.room(yaw, d + move.through)) lunge = Math.min(d + move.through, move.lunge + move.through);
     }
     if (!this.room(yaw, lunge)) lunge = 0;
@@ -442,8 +460,9 @@ export class Fighter {
     this.fight.emit({ type: 'swing', weapon: w.id, move: move.id, heavy: !!move.heavy });
   }
   /** the blade up, to whoever strikes next */
-  private guard(): void {
+  private guard(still: boolean): void {
     const h = this.hero, next = this.fight.director.tells.filter((t) => !t.struck && t.foe.open && Math.hypot(t.foe.pos.x - h.pos.x, t.foe.pos.z - h.pos.z) < 8).sort((a, b) => a.strikeAt - b.strikeAt)[0]?.foe ?? this.target(5, null);
+    this.planted = still && this.worn.fit === 'guard' && !this.instead && Math.hypot(h.vel.x, h.vel.z) < .75;
     if (next) h.facing = Math.atan2(next.pos.x - h.pos.x, next.pos.z - h.pos.z);
     this.act = null; this.chain = 0; this.queued = null;
     this.airTarget = null;
@@ -495,7 +514,7 @@ export class Fighter {
     this.fight.emit({ type: 'parry', tell, at, near, precise: this.fight.time - this.guardedAt <= 0.1 });
     this.arts.credit('parry', this.skilled, 0.2);
     if (tell.attack.strike === 'shot') this.fight.shots.fire({ by: 'hero', p: at, d, speed: 60, far: 40, r: 0.12, charged: false, onFoe: (f, to) => this.land(f, { weapon: 'crossbow', move: 'sent back', base: WEAPONS.jian.base, mul: 1.2, poise: 2, knock: 3, heavy: false, stop: 3, dx: x / l, dz: z / l, at: to }) });
-    foe.turnedAside(near);
+    foe.turnedAside(near, this.planted && this.worn.fit === 'guard' && h.grounded && h.st === 'move' && !this.instead);
   }
   /** floor to step on, and nothing in the way, that far off: no lunge or shove takes the hero over an edge */
   private room(yaw: number, d: number): boolean {
@@ -926,7 +945,9 @@ export class Fighter {
   private bonuses: Readonly<Worn> = BARE;
   get worn(): Readonly<Worn> { return this.bonuses; }
   set worn(w: Readonly<Worn>) {
+    if (this.bonuses.fit !== w.fit) { this.pursuitUntil = 0; this.planted = false; }
     this.bonuses = w;
+    this.hero.dodgeScale = w.fit === 'guard' ? .75 : 1;
     this.hero.dodgeCost = M.dodgeCost - (this.hasPerk('bell-runner') ? PERKS['bell-runner'].dodge : 0);
     this.hero.climbs = this.hasPerk('riggers-gloves') ? PERKS['riggers-gloves'].climb : 1; this.hero.falls = this.hasPerk('signalmans-coat') ? PERKS['signalmans-coat'].falls : 1;
   }
@@ -937,6 +958,7 @@ export class Fighter {
     this.hp = this.alive ? this.maxHp * (up ? 1 : share) : 0;
   }
   revive(share = 1): void {
+    this.pursuitUntil = 0; this.planted = this.vaulting = false;
     this.hp = Math.ceil(this.maxHp * share); this.alive = true; this.act = null; this.plunge = null; this.shove = null;
     this.airTarget = null; this.airSwings = 0; this.queued = null; this.held = false;
     this.arts.clear();

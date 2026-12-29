@@ -77,3 +77,24 @@ Serve the matching built game on 54111. Run each layout separately in an unused 
 node tools/v3/fight.mjs "$out/portrait" portrait
 node tools/v3/fight.mjs --report "$out/portrait"
 ```
+
+## V10 · The same cut in three fittings
+
+The [mechanical comparison](../../../../../tests/v3/fight-fittings.test.ts) uses a level-six fighter, a level-six opponent, the same blade and the same plate coat. It reads real contact events and the travel of the collision body. The fittings come through `wornOf`. The smith, entitlement gate, Arc, item cards and save handling belong to the bow work.
+
+| Fitting | Planted parry | Dodge on flat ground | Maximum HP | Light cut at a man 6.25 m beyond a clean landing |
+| --- | --- | ---: | ---: | --- |
+| Standard | Frontal counter | 5.05 m | 208 | Miss |
+| Guard | Turns the man 135° for a counter to his back | 3.79 m | 208 | Miss |
+| Runner | Frontal counter | 5.05 m | 196 | 4.40 m step and one hit |
+| Arc | Frontal counter | 5.05 m | 208 | Miss |
+
+Before the changes the Guard never turned him, the dodge went the full distance and the Runner stepped 0.32 m and missed. The turn now works on an immediate reply as well as one after 0.35 s. Moving into the parry or parrying a man fixed to a post gives no turn. Both dodge lengths took 25 ticks with the same 17 protected samples and 18 stamina cost. The short dodge also stayed on a narrow 17-tread flight at three angles and two start times.
+
+Runner gives the next light cut up to 1.4 m more travel during the first 0.85 s after landing. It needs a target. An early release, changing fittings or waiting 1.2 s lost the opportunity. A gap or a wall stopped the step entirely. Landing without cutting never adds motion.
+
+A cut pressed as a bullet turned used to disappear while the guard stayed up and the reflected shot landed. It now fires once after the two hit stops, 0.45 s after the parry in this case. A dodge cancels it. The ordinary blade buffer and the time allowed for a parry are unchanged.
+
+```sh
+TRACE=1 node tools/test.mjs tests/v3/fight-fittings.test.ts tests/v3/bow-combat.test.ts tests/v3/bow-fittings.test.ts tests/combat/moves.test.ts tests/combat/parry.test.ts tests/combat/step-in.test.ts tests/combat/dodge-way.test.ts tests/combat/counter-beside.test.ts tests/combat/skills.test.ts tests/move/stair-hands.test.ts tests/move/dodge-down-a-stair.test.ts tests/move/off-the-roof.test.ts tests/foes/hired-and-zhen.test.ts tests/zone/strong.test.ts -- --silent=false
+```

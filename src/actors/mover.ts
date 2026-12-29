@@ -46,6 +46,8 @@ export class Mover {
   get pose(): LoadPose | null { return null; }
   stamina: number = M.staminaMax;
   dodgeCost: number = M.dodgeCost;
+  /** A heavier fitting shortens the step but keeps its timing. */
+  dodgeScale = 1;
   /** what he wears: so much faster up a wall, and so much of what a fall takes. 1 without it */ climbs = 1; falls = 1;
   /** has he an umbrella at all? */
   umbrella = true;
@@ -309,7 +311,7 @@ export class Mover {
   toss(speed: number): boolean { if (this.st !== 'move') return false; this.vel.y = speed; this.grounded = false; this.coyote = 0; this.jumpCut = false; return true; }
 
   protected tickDodge(c: Controls, wl: number): void {
-    const t = this.stT / M.dodgeTime, sp = M.dodgeSpeed * (1 - t * t * 0.7);
+    const t = this.stT / M.dodgeTime, sp = this.dodgeScale * M.dodgeSpeed * (1 - t * t * 0.7);
     this.vel.x = this.dodgeX * sp; this.vel.z = this.dodgeZ * sp;
     if (this.grounded) this.vel.y = STICK; else this.vel.y -= M.gravityDown * 0.5 * DT;
     if (this.stT < M.dodgeTime) return;

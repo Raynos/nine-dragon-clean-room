@@ -148,10 +148,14 @@ export class Foe {
   }
   /** held where it is for the blow that ends it */
   pin(secs: number): void { if (this.st === 'broken') this.stunFor = Math.max(this.stunFor, this.stT + secs); }
+  /** angle still to turn while reeling from a planted guard */
+  private turned = 0;
   /** its own blow met a blade */
-  turnedAside(near: boolean): void {
+  turnedAside(near: boolean, planted = false): void {
     const [share, secs] = FOES.parried[this.rank];
     if (!this.strained(this.most * share * (near ? 1 : 0.4)) && near && this.st !== 'broken') this.reel(secs, true);
+    if (near && planted && this.rank === 'common' && this.grounded && (!this.mind || this.whole) &&
+        !this.post && !this.line && !this.raid && !this.perched) this.turned = .75 * Math.PI;
     this.mind?.parried?.(near);
     if (near && this.level >= ANSWERS) this.fight.director.opens();
   }
@@ -495,6 +499,14 @@ export class Foe {
       return this.move();
     }
     if ((this.heldT -= DT) > 0 && this.st !== 'dead') { this.want.speed = 0; if (this.st === 'fight') this.turn(this.fight.hero.pos, FOES.turn); return this.move(); }
+    if (this.turned > 0) {
+      if (this.st !== 'stagger' && this.st !== 'broken') this.turned = 0;
+      else {
+        const turn = Math.min(this.turned, 13 * DT);
+        this.facing += turn;
+        this.turned -= turn;
+      }
+    }
     for (const [k, v] of this.cds) this.cds.set(k, v - DT);
     this.poise = Math.max(0, this.poise - DT * FOES.poiseBack);
     if (this.softT > 0 && (this.softT -= DT) <= 0) this.soft = 1;
