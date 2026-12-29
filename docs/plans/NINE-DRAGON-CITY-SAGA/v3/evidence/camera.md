@@ -40,7 +40,7 @@ Each discovery radius still starts from the original mark. Moving the radius wit
 
 Run `node tools/test.mjs tests/v3/camera-lookout.test.ts tests/v3/camera-saves.test.ts`. The [drawing check](../../../../../tests/v3/camera-lookout.test.ts) takes 151 samples per tier per new seat. It also checks the drop through 24 m of air at two angles and projects the actual soup pots through each aspect ratio. The [save check](../../../../../tests/v3/camera-saves.test.ts) discovers each original mark on a retained profile and reloads the change through the real save and map code. It substitutes textures and finishes the five seconds in the test harness. The browser walk exercises normal timing.
 
-The revised walks used the production build of `cc2aef5ec` with the six game files from `8eadd6923`. Both the 1440 × 900 keyboard run and the 402 × 874 DPR 2 touch run used the same approach and real input events. The touch run captured 53 market frames and 49 hall frames. Both pans had zero centre obstructions, head or chest ray hits, and lens contacts. In the market the player's head centre crossed the left edge in 27 of 53 portrait samples. The furthest point was at −1.025 in a frame spanning −1 to 1. The hat and scarf were still visible. This is a framing limit on that phone. The player's feet were visible on the walks in and out in 32/32 and 30/30 portrait samples, 28/28 and 29/29 desktop. The alternate approach from the market start via x = 3.5 stopped at a stall. A full trip from Play to the revised mark and the landscape phone walk remain open.
+The revised walks used the production build of `cc2aef5ec` with the six game files from `8eadd6923`. Both the 1440 × 900 keyboard run and the emulated 402 × 874 DPR 2 touch run used the same approach and real input events. The touch run captured 53 market frames and 49 hall frames. Both pans had zero centre obstructions, head or chest ray hits, and lens contacts. In the market the player's head centre crossed the left edge in 27 of 53 portrait samples. The furthest point was at −1.025 in a frame spanning −1 to 1. The hat and scarf were still visible. This is a framing limit on that phone. The player's feet were visible on the walks in and out in 32/32 and 30/30 portrait samples, 28/28 and 29/29 desktop. The alternate approach from the market start via x = 3.5 stopped at a stall. A full trip from Play to the revised mark and the landscape phone walk remain open.
 
 ### Following the player
 
@@ -105,3 +105,48 @@ A [separate staged check](../../../../../tools/v3/camera/stair.ts) on `8eadd6923
 2. Run `node tools/v3/camera/routes.mjs <directory>/views.json <new-batch-directory>` for short walks. Supply specific save keys separated by commas for a subset. It reports keys with no separate approach and exits unsuccessfully if any are missing.
 3. Use [walk](../../../../../tools/v3/camera/walk.mjs) for each route and layout. Keep the frames and trace. The [readback](../../../../../tools/v3/camera/readback.mjs) reconstructs the mark from the lens, checks both ends of the arc and reports gaps over 250 ms.
 4. Run `node tools/v3/camera/ledger.mjs <directory>/views.json <new-file.json> <run-directories...>`. It preserves earlier attempts and reports missing and flagged walks separately. A complete set also needs review of the actual frames.
+
+## V02 · The grey object on the last roof (B05)
+
+The last-lamp walk on `c9063d11e` reached the stairhead at (98.26, 465.14, 116.93) in the staged M20 story. Holding W for 970 ms put the player on the deck near (103.64, 465.14, 114.05). A quarter turn to the right showed the plain grey box, about 146 × 103 pixels at 1280 × 720. The camera was at (101.02, 467.08, 110.46) with the normal 52° field of view. The reverse showed it in front of the stair. There was no separate inspection camera.
+
+Rays from the actual picture intersected the top at (−3.51, 0.70, 5.83) and the face at (−3.49, 0.13, 5.60) in deck coordinates. That is the 1.2 × 0.7 × 1.2 m iron vent in [the shared deck](../../../../../src/one/roof/roof.ts). Its only shaping was a 4 cm bevel. This identifies a piece of authored geometry independently of the simultaneous renderer error.
+
+The [profile check](../../../../../tests/v3/camera-vent.test.ts) uses both dry and 2 cm wet versions of the deck. Before the repair neither had a single opening. In each revised drawing all four sides step out at the four louvres and again at the cap. A separate cross section through the top counts seven bars between the two end bars. The original box still supplies a negative control. The solid and light blocker compare equal to the originals, with no new light. [The intake](../../../../../src/one/roof/vent.ts) adds 702 triangles to the existing merged shape (1,080 to 1,782 on either deck), with the same three lamps and no new draw object.
+
+### The renderer failure in the same story
+
+On the desktop choice, walk, gap and clash the old batch had already released its CPU index buffer. All 327 far-city pieces lacked boxes. Asking for one via `Behind.piece` and `Joined.getBoundingBoxAt` stopped occlusion testing for the whole page. The missing index depended on the first piece checked. The reported 33 is reproduced deliberately by the [upload test](../../../../../tests/v3/camera-joined.test.ts). In this browser run the first missing reads were 633 or 93.
+
+The renderer now keeps translated bounds with the uploaded geometry. Refills replace the bounds and invalidate an earlier hiding decision, including across an empty piece. An unrelated batch with no surviving bounds remains visible where its extent is unknown. The active lens can skip an occluded range without also hiding it in the shadow pass. All six regressions failed on the old code and passed after the repair.
+
+### Wet roof on the desktop
+
+The staged WebGPU check used `/one/?city=city&stories=all&from=m20.zhen.choice&stand=-188,400.11,-196.4` at 1280 × 720. It also used the `m20.lamp.last-lamp` walk and `m20.duel.gap` fight. The game chose the lens and drove the story. No choice was made. The walk is the only one of the three with player input. It repeats the forward movement and four quarter turns. The fight observes normal attacks without defending.
+
+| Shot after the repair | Depth queries | Objects hidden | Pieces skipped | Calls | Triangles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Choice, 8 s | 18 | 11 | 337 | 112 | 345,184 |
+| First turn held | 17 | 10 | 335 | 152 | 462,383 |
+| Second turn held | 18 | 11 | 336 | 106 | 319,172 |
+| Duel, 6 s | 20 | 10 | 339 | 117 | 341,217 |
+
+These are individual readings from the page, including ongoing streaming. Frame times require a separate comparison. Previously the disabled choice pass reported 0 queries, 125 calls and 437,994 triangles. The three revised shots kept testing and emitted no console error. The old loader warning about multiple KTX2 loaders remains. The room limit stopped the combined session during the wait for the fourth scene. The three completed traces and the per-shot log survived. The [replay](../../../../../tools/v3/camera/roof.mjs) now writes checkpoints and stops short of the three-minute page limit.
+
+The new louvres, dark frame and bronze grille are visible both against the wall and in the turn back to the stairs. In the choice, the player still masks the other character. There were no head or chest obstructions, shoulder contacts or projected head or chest misses in 127 choice samples or 222 walk samples. The arm ranged from 2.91 to 4.42 m in the walk. Feet were in frame in 86 of the 222 samples, with a tight shot in the stairhead.
+
+**The duel still exposes a follow-camera problem.** Of 132 samples, 39 of 39 attack tells and 131 of 132 target chests were visible by projection and ray test. The arm closed to 0.52 m and the shoulder moved between 0 and 0.48 m to the left. The player failed the body check four times. The first obstructed rays came 9.30 s into the trace. Twice the player was no longer drawn, once the lens was inside a solid, and one later chest fell outside the frame. These checks overlap. The short arm needs a separate fix without disturbing the combat director.
+
+### Clear night on the same roof
+
+A fresh WebGPU session on `87079d8ad` opened `/one/?city=city&stories=all&from=m18.forty.knock&stand=55.4,250.1,143.4` and waited through the knock without skipping. The actual C4 film returned to the stairhead and used all seven pictures. All 327 far-city pieces had bounds after the index buffer was released. Occlusion stayed on. The original choice error did not recur.
+
+**The film is still obstructed.** The opening sees ordinary corrugated roofs. A wall crosses the second picture and a planter occupies the fighting floor. At 9.20 s the centre ray hit at 0.89 m. In the fourth picture the 48° lens at (108.87, 467.02, 112.39) started inside a solid. At 24.79 s the sixth picture looked into sheds and awnings. Of 300 film samples, 40 put the centre of the lens inside geometry. The merged dry deck passed its geometry test, but these pictures cannot establish that the intake reads in this film.
+
+[Both Hands](../../../../../src/one/m20/city.ts) clears the ordinary city in the roof volume and temporarily hides the near roof group while this deck is in use. [Quiet](../../../../../src/one/stories/city/quiet.ts) shows the story deck without those two steps. The film needs a check of that transition and its reversal on leaving the roof. No change was made to either story or to its authored cameras.
+
+### Touch on the wet roof
+
+On an emulated 402 × 874 viewport with DPR 2, coarse pointer, phone geometry and WebGPU, a touch drag on the movement stick carried the player from the stairhead to (103.64, 465.14, 114.05). Touch turns through four quarter circles showed the intake to the player's right, then partly at the left edge with the stairhead behind. In 136 samples the head, chest and feet stayed in frame with no obstruction or lens or shoulder contacts. The swept arm ranged from 2.90 to 5.24 m. All 327 boxes survived upload. At the second held angle the page recorded 67 calls and 194,165 triangles. The phone also reported its existing warnings about plain fallback geometry.
+
+The separate emulated 874 × 402 DPR 2 walk on `2e03f3d6b` showed the louvres from front and side and the bronze grille in both turns. In all 208 samples the head and chest were clear, neither shoulder nor lens touched and the depth pass stayed active on the roof. The arm went from 2.91 to 4.42 m, with shoulder offsets from −0.40 to +0.62 m. As on desktop the tight stairhead framing cropped the feet. They were visible in 70 samples. The second held angle took 73 calls and 220,604 triangles. The phone checks cover the walk. Combat, choice and C4 above were checked on desktop.
