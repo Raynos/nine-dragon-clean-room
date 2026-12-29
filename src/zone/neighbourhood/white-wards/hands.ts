@@ -67,7 +67,7 @@ export function hands(o: Zone, line?: { start(): void; stop(done: boolean): void
       target = destination;
       action = carry(o, t.at as Leg, destination, done);
     } else if (t.step === 'wind') action = wind(o, done);
-    else action = work === eye ? look(o, stops.eye, stops.patient, 'Towards the queue', done)
+    else action = work === eye ? look(o, stops.eye, stops.steams, 'Down the spiral', done)
       : look(o, stops.arch, stops.patient, 'Down to the woman', done);
     const onLine = work === chair || work === round;
     const started = o.plays(action, how => {

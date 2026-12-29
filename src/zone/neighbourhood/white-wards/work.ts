@@ -115,9 +115,9 @@ export const eye: Work = {
     paper: { at: 'frame', word: 'Read a wall of old slips',
       hint: 'A thumbprint on each slip. The sign changers used the boxes as a ladder. Old numbers run up all three faces.',
       acts: [{ label: 'Follow the thumbprints', next: 'high', load: 'old-slip',
-        reply: '“I jump once for the first two. For the last, jump again in the air. Look through the back of the eye.”' }] },
+        reply: '“A quick hop, another, then hold the last jump a little longer. Mind the roof. Look through the back of the eye.”' }] },
     high: { at: 'eye', word: 'Look through the back of the eye', manual: true,
-      hint: 'At the last box on the crown, jump again in the air. From the top, turn towards the open centre of the spiral.',
-      acts: [{ label: 'Look', choice: 'looked', reply: 'The old slips flutter. Through a circle no bigger than a fist you can see the line of waiting hands.' }] },
+      hint: 'Hold the last jump a little longer. From the highest box look down the open centre of the spiral.',
+      acts: [{ label: 'Look', choice: 'looked', reply: 'The slips flutter. Down in the hollow, a little line of light goes round and round. Five steps to a door.' }] },
   },
 };

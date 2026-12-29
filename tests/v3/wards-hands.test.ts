@@ -6,7 +6,7 @@ import { switches } from '../../src/zone/neighbourhood/white-wards/breath';
 import { carried, carry, direction, grip, seat, turning, wind } from '../../src/zone/neighbourhood/white-wards/chair';
 import { hands } from '../../src/zone/neighbourhood/white-wards/hands';
 import { stops } from '../../src/zone/neighbourhood/white-wards/places';
-import { CHAIR, chair } from '../../src/zone/neighbourhood/white-wards/work';
+import { CHAIR, chair, eye } from '../../src/zone/neighbourhood/white-wards/work';
 import { take, turn } from '../../src/zone/neighbourhood/work';
 import type { Offer, Zone } from '../../src/zone/open';
 import { streetLife } from '../../src/zone/street-life';
@@ -29,6 +29,25 @@ function room() {
   take(life, chair, turn(life, chair, visit.city.clock.now)!, 0, visit.city.clock.now);
   return { visit, life, h, game, state, o, step };
 }
+
+it('looks past the eave into the hollow from the last box, away from the adjacent roof', () => {
+  const { o, h, life, game, visit, state, step } = room();
+  const now = visit.city.clock.now;
+  take(life, eye, turn(life, eye, now)!, 0, now);
+  h.pos = { ...stops.eye, y: 372.4 };
+  const run = hands(o);
+  expect(state.offers).toEqual([]);
+  h.pos = { ...stops.eye };
+  run.tick!(.2);
+  game.cam.yaw = Math.atan2(h.pos.x - stops.patient.x, h.pos.z - stops.patient.z);
+  state.offers[0].press();
+  for (let i = 0; i < 20; ++i) step();
+  expect(life.read(eye.id)?.result).toBeUndefined();
+  game.cam.yaw = Math.atan2(h.pos.x, h.pos.z + 140);
+  for (let i = 0; i < 20 && state.action; ++i) step();
+  expect(life.read(eye.id)?.choice).toBe('looked');
+  run.end!();
+});
 
 it('places both hands on the 508 mm span on either heading and draws a closed, unlit chair', () => {
   for (let yaw = -Math.PI; yaw <= Math.PI; yaw += .39) {

@@ -105,10 +105,22 @@ export function crown(s: Shape): void {
     });
   }
   const [x, , top, , z] = CRATES[2]!;
-  s.at([x, H + top + 1.46, z + .164], 0, () => {
+  // The previous bay's roof overhangs the low corner of the box.
+  // Rivet two triangular outriggers to the front and hang the sign
+  // beyond that eave, looking into the hollow.
+  const lintel = H + top, middle = x + .78, front = z + 1.85;
+  for (const k of [-1, 1]) {
+    const u = x + .329 + k * .168, v = middle + k * .429;
+    s.box([u - .08, lintel - .83, z], [u + .08, lintel - .108, z + .04], W.iron);
+    for (const h of [-.721, -.192]) {
+      s.tube([[u, lintel + h, z + .02], [v, lintel - .097, front]], .041, W.iron, 7);
+      s.tube([[u, lintel + h, z + .037], [u, lintel + h, z + .079]], .052, BRASS, 6, true);
+    }
+  }
+  s.at([middle, lintel + 1.46, front], 0, () => {
     for (const k of [-1, 1]) {
       const u = k * .429;
-      s.tube([[u, -1.57, -.181], [u, -1.47, 0], [u, .274, 0]], .039, W.iron, 7, true);
+      s.tube([[u, -1.57, 0], [u, .274, 0]], .039, W.iron, 7, true);
       const lid: V3[] = Array.from({ length: 13 }, (_, i) => [(i - 6) * .144, k * .395 * Math.sin(i * Math.PI / 12), 0]);
       s.tube(lid, .068, blue, 7, true);
       s.tube(lid.map(([a,b]) => [a, b, -.08]), .032, BRASS, 6);

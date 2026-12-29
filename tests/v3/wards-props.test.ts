@@ -49,12 +49,21 @@ it('reverses the long stitch on the second tag and leaves the climbable tops exp
   }
   const s = new Shape();
   crown(s);
-  let inside = 0;
+  let inside = 0, lip = 0, nearest = Infinity;
   s.each((...tri) => {
     for (const [x,y,z] of tri) for (const [u,w,h,a,b] of CRATES)
       if (Math.abs(x-u) < w-.08 && Math.abs(y-H-h) < .075 && z > a+.08 && z < b-.08) inside++;
+    for (const [x,y,z] of tri) if (y > H + 4.8) {
+      // The roof in bay 33 ends 5.7 m out from its own frontage.
+      const a = Math.PI / 12;
+      const local = 20.9 - (20.9-z) * Math.cos(a) + x * Math.sin(a);
+      nearest = Math.min(nearest, local + 5.7);
+      lip++;
+    }
   });
   expect(inside).toBe(0);
+  expect(lip).toBeGreaterThan(100);
+  expect(nearest).toBeGreaterThan(.65);
   cloth(s);
   expect(s.lamps).toEqual([]);
   expect(s.triangles).toBeLessThan(8000);
