@@ -7,11 +7,14 @@ import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
 import { basket, blue, coal, dark, ink, lead, pale, red, rice, table } from './reed';
 import { pull } from './pull';
+import { repairs } from './repairs';
+import { shade } from './shade';
 import { instruments, stove } from './stops';
 
 const rope = 'rope-street', kitchen = 'kitchen-line';
 const hot = plain([1.451,.35,.065], {wet:.42});
 export function porch(street: Scenery): void {
+  repairs(street);
   const read = () => street.life.read(BASKET);
   const privatePan = () => read()?.choice === 'low';
   const weighing = () => privatePan() || ['quiet','match'].includes(read()?.step ?? '');
@@ -25,14 +28,10 @@ export function porch(street: Scenery): void {
         i%3 === 0 ? WOOD : dark);
     }
     for (const x of [-.974,.962]) {
-      s.box([x-.049,0,-.347],[x+.049,2.238,-.289],WOOD);
-      s.tube([[x,1.7,-.324],[x,2.21,.314]],.039,ink,5);
+      s.box([x-.049,0,-.369],[x+.049,2.35,-.289],WOOD);
+      s.tube([[x,1.7,-.324],[x,2.16,.332]],.039,ink,5);
     }
-    s.box([-1.131,2.186,-.39],[1.137,2.24,.341],blue);
-    for (let i=0;i<6;i++) {
-      const x=-1.127+i*.377;
-      s.box([x,2.014+i%3*.011,.282],[x+.368,2.217,.318],i%2?blue:rice);
-    }
+    shade(s,true);
     turned(s,[.741,0,.039],[[.235,0],[.241,.127],[.217,.361],[.232,.4]],ink,10);
     turned(s,[.741,.391,.039],[[.131,0],[.236,.147],[.24,.205],[.196,.205],[.19,.184],[0,.185]],lead,10);
     can(s,[.741,.592,.039],.244,.038,ink,10);
