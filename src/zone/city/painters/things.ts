@@ -182,6 +182,5 @@ export class Things implements Painter {
 }
 export default paints({
   kinds: Object.keys(CUTS) as Kind[],
-  // (no phone gets any of it yet: its tab has no memory to spare. There the plain boxes stay)
-  opens: async (site) => { if (site.phone) throw new Error('not for a phone yet'); const [sheets, papers] = await Promise.all([awningSheets(), printSheet()]), burns = uniform(BURNS), trades = NAMES.map((t) => TRADES[t]), tin = scanMaterial(site.wear.scans, site.wear.dirt, weather()), close = scanMaterial(site.wear.scans, site.wear.dirt, weather(), { mirror: undefined }), things = new Things(site, { cloth: clothSkin(sheets, burns, trades), solid: tin, nearCloth: clothSkin(sheets, burns, trades, true), nearSolid: close, papers: printSkin(papers, site.wear.dirt.noise) }); givesWay(close); things.stands(RINGS, [...ringThings().filter((p) => p.kind !== 'sign'), ...tableTops()]); return things; },
+  opens: async (site) => { const [sheets, papers] = await Promise.all([awningSheets(), printSheet()]), burns = uniform(BURNS), trades = NAMES.map((t) => TRADES[t]), tin = scanMaterial(site.wear.scans, site.wear.dirt, weather()), close = scanMaterial(site.wear.scans, site.wear.dirt, weather(), { mirror: undefined }), things = new Things(site, { cloth: clothSkin(sheets, burns, trades), solid: tin, nearCloth: clothSkin(sheets, burns, trades, true), nearSolid: close, papers: printSkin(papers, site.wear.dirt.noise) }); givesWay(close); things.stands(RINGS, [...ringThings().filter((p) => p.kind !== 'sign'), ...tableTops()]); return things; },
 });

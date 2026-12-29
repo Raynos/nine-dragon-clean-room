@@ -188,5 +188,6 @@ function restOf(all: readonly Part[], at: [number, number, number]): Rest {
 }
 
 export default paints({ kinds: ['house', 'back wall', 'shop', 'bay', 'wall block'], 
-  // (no phone gets them yet, unless one asks for a look with ?fronts=phone: its tab has no memory to spare. There the plain houses stay)
-  opens: (site) => { if (site.phone && new URLSearchParams(globalThis.location?.search ?? '').get('fronts') !== 'phone') throw new Error('not for a phone yet'); return Fronts.open(site); } });
+  // The worker and each near pool already use the phone tier. Keep the street visible
+  // immediately through its flat walls while the closest bays are being fitted.
+  opens: (site) => Fronts.open(site) });

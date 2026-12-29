@@ -36,6 +36,5 @@ export class Signs implements Painter {
 }
 export default paints({
   kinds: ['sign'],
-  // (no phone gets them yet: painters/things.ts)
-  opens: (site) => { if (site.phone) throw new Error('not for a phone yet'); const letters = letterSheet(), signs = new Signs(site, (data) => signSkin(data, letters, site.wear.dirt.noise, uniform(BURNS))); signs.stands(RINGS, ringThings().filter((p) => p.kind === 'sign')); return signs; },
+  opens: (site) => { const letters = letterSheet(), signs = new Signs(site, (data) => signSkin(data, letters, site.wear.dirt.noise, uniform(BURNS))); signs.stands(RINGS, ringThings().filter((p) => p.kind === 'sign')); return signs; },
 });

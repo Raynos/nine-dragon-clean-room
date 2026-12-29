@@ -113,4 +113,4 @@ function material(): THREE.MeshStandardNodeMaterial {
   const head: N = smoothstep(soft.add(.115), float(.115).sub(soft), length(vec2(pane.x, y.sub(.2).mul(.82)))), slope: N = a.add(clamp(y.add(.12), 0, 1).mul(.9)), body: N = smoothstep(soft.add(.235), float(.235).sub(soft), slope).mul(smoothstep(soft.add(.05), float(.05).sub(soft), y)), shade: N = clamp(head.add(body), 0, 1).mul(smoothstep(1.7, .3, pane.z).mul(.35).add(.6));
   const lamp: N = mix(.22, .62, smoothstep(-1.2, 1.3, y)).mul(shade.oneMinus()).mul(dirt.r.mul(.5).add(.72)); m.colorNode = vec4(mix(paint.xyz.mul(dirt.r.mul(.9).add(.5)), vec3(.2, .18, .15), glass), 1); m.roughnessNode = mix(dirt.r.mul(.3).add(.45), .35, glass); m.emissiveNode = mix(paint.xyz.mul(paint.w), vec3(.86, .42, .135).mul(lamp), glass); return m;
 }
-export default paints({ kinds: ['lift car'], opens: (site) => { if (site.phone) throw new Error('not on phones yet'); return new Cars(site); } });
+export default paints({ kinds: ['lift car'], opens: (site) => new Cars(site) });
