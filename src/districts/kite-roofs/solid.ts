@@ -4,6 +4,7 @@ import type { Soft } from '../../move/catches';
 import { card as lift } from '../kite-lift/card';
 import { GATE, STANDS as ROUND } from '../bell-round/where';
 import { STREET_END } from '../kite-lift/where';
+import { crossbars } from './stair';
 import { BRIDGE, CLOCK, ENGINE, NET, STACK, STACKS, STAIR, STREET, houseOf } from './where';
 
 /** The net along the cliff, from the engine house to where the street turns away, from the towers' feet to under the street. A step off the lip ends here */
@@ -55,6 +56,7 @@ export const rimsOf = (): Solid[] => [
   ...upper(13),
 ];
 export const solidsOf = (): Solid[] => [
+  ...crossbars.map(({ x0, x1, y0, y1, z0, z1 }) => box(x0, x1, y0, y1, z0, z1)),
   box(CLOCK.x - CLOCK.half, CLOCK.x + CLOCK.half, CLOCK.y, CLOCK.y + CLOCK.high + 1.2, CLOCK.z - CLOCK.half, CLOCK.z + CLOCK.half), ...STACKS.map((c) => box(c.x - c.hx, c.x + c.hx, STACK.y, STACK.y + STACK.high, c.z - c.hz, c.z + c.hz)),
   ...PLANKS.map((p) => box(p.x0, p.x1, p.y - .08, p.y, p.z - .52, p.z + .52)),
   // (a loft that is turned looks to the east: its body lies behind its front)

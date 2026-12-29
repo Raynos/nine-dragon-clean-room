@@ -10,8 +10,24 @@ export function stepOf(flight: number, n: number): V3 { const even = flight % 2 
 /** the middle of the landing after a flight, on top */
 export const landingOf = (flight: number): V3 => [MIDDLE, FIRST + flight * STOREY + STEPS * RISE, flight % 2 ? -127.92 : -133.47];
 
+/** He can ride down the sloping side rail in a dodge, high enough to clear
+ * the low rail ahead. Tie the backs of the turns together one bar higher.
+ * There isn't one on the final landing, where he goes out to the bridge. */
+export const crossbars = Array.from({ length: FLIGHTS - 1 }, (_, i) => {
+  const [x, y, z] = landingOf(i), back = z + (i % 2 ? .69 : -.69);
+  return { x0: x - 1.34, x1: x + 1.34, y0: y + 1.78, y1: y + 1.94, z0: back - .06, z1: back + .06 };
+});
+
 export function stair(s: Shape, o: { wood: Paint; red: Paint; iron: Paint }): void {
   const { wood, red, iron } = o, half = WIDE / 2, top = landingOf(FLIGHTS - 1)[1];
+  for (const { x0, x1, y0, y1, z0, z1 } of crossbars) {
+    s.box([x0, y0, z0], [x1, y1, z1], red, { bevel: .012 });
+    for (const x of [x0 + .04, x1 - .04]) {
+      const z = (z0 + z1) / 2;
+      s.tube([[x, y0 - .69, z], [x, y0 + .02, z]], .04, iron, 6);
+      s.box([x - .044, y0 - .014, z0 - .006], [x + .044, y0 + .055, z1 + .006], iron);
+    }
+  }
   for (const [z, up] of [[-133.47, top - 1.7], [-127.92, top + 1.1]] as const) for (const x of [169.83, 172.97]) { s.box([x - .13, 395, z - .13], [x + .13, up, z + .13], red, { bevel: .02 }); s.box([x - .2, 395, z - .2], [x + .2, 395.35, z + .2], { scan: 'concrete-cast', tint: [1.2, 1.15, 1.05], wet: .3, grime: .6 }, { bevel: .03, skip: 'y' }); }
   for (let f = 0; f < FLIGHTS; f++) {
     const a = stepOf(f, 0), b = stepOf(f, STEPS - 1), way = Math.sign(b[2] - a[2]), x = a[0], [, y, z] = landingOf(f);
