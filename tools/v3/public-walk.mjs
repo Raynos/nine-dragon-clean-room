@@ -1,10 +1,14 @@
-// A local save goes in before boot. After Play, only real key or mouse input, reads and a reload.
+// A local save goes in before boot. After Play, only real key, mouse or touch input, reads and a reload.
 // Market and freight wait for their real 36 s signals. Cart and tap start from warning saves.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
+import { turning } from './camera/turn.mjs';
 
-const [address, out, route = 'freight'] = process.argv.slice(2);
+const [address, out, route = 'freight', ...flags] = process.argv.slice(2);
+const phone = flags.includes('--phone'), lantern = flags.includes('--lantern');
+const [width,height] = phone ? [874,402] : [1280,720];
+if ((phone || lantern) && route!=='market') throw Error('Use the market route for the emergency lamp');
 const session = 'nine-dragon-v3-save';
 const site = {
   market: { id:'blackout', area:'west-market', name:'West Market', at:{x:-215.92,y:250.15,z:138.09}, action:'Read the raised isolators' },
@@ -33,7 +37,7 @@ if (site.seconds) {
   kept[mine].parts['street-life'] = { v:1, entries:{ [key]:warning } };
 }
 mkdirSync(out,{ recursive:true });
-const log = { address,route,frames:[],errors:[] };
+const log = { address,route,width,height,phone,frames:[],errors:[] };
 const sleep = ms => new Promise(done => setTimeout(done,ms));
 const limit = Date.now()+215000;
 async function wait(test,why,ms=6000) {
@@ -52,6 +56,26 @@ try {
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') log.errors.push(m.params.args.map(a => a.description ?? a.value).join(' '));
   });
   const { send,eval:read } = page;
+  const grip = () => read(`(() => {
+    const g=one.game, all=[...g.extras].filter(e=>e.lamp?.visible && e.lamp.name==='street/blackout/held-lamp');
+    const held=all[0];
+    if (!held) return null;
+    const {who,lamp} = held, {body,pos} = who;
+    const hand=body.sockets.gripR.getWorldPosition(lamp.position.clone());
+    const bail=lamp.localToWorld(lamp.position.clone().set(0,.52,0));
+    const centre=lamp.localToWorld(lamp.position.clone().set(0,.23,0));
+    const p=g.hero.pos;
+    return {count:all.length,phone:g.told.phone,near:body.group.visible,centre,
+      point:centre.clone().project(g.camera),yaw:Math.atan2(p.x-centre.x,p.z-centre.z),
+      height:lamp.position.y-pos.y,miss:bail.distanceTo(hand),
+      tilt:Math.hypot(lamp.rotation.x,lamp.rotation.z)};
+  })()`);
+  const measure = async () => {
+    const sample = await grip();
+    if (!sample || sample.phone!==phone || sample.count!==1 || !sample.near || sample.height<.08 ||
+        !(sample.miss<.001) || sample.tilt!==0) throw Error('Emergency grip '+JSON.stringify(sample));
+    return sample;
+  };
   const state = () => read(`({
     ready: !!window.one?.game?.hero && !one.veiled && !document.body.classList.contains('loading'),
     hint:[...document.querySelectorAll('.hint-box:not([hidden])')].filter(b=>b.getClientRects().length).map(b=>b.innerText).join(' '),
@@ -67,16 +91,41 @@ try {
     const s = await state();
     log.frames.push({ name,...s });
     console.log(name,s.hint,s.district,s.story,s.event?.step,s.event?.progress,s.event?.due);
-    writeFileSync(join(out,name+'.jpg'),await page.shot(1280,720,1,88));
+    writeFileSync(join(out,name+'.jpg'),await page.shot(width,height,1,88));
     return s;
   };
+  const finger = (type,p) => send('Input.dispatchTouchEvent',{type,touchPoints:p?[{id:1,...p}]:[]});
   const press = async (keys,ms) => {
+    if (phone) {
+      // A keystroke changes the active input scheme and moves the hand prompt.
+      // Use the thumb stick for approach as well as touch to start and hold.
+      const dir = ['W','WD','D','SD','S','SA','A','WA'].indexOf(keys);
+      const where = dir>=0 ? '#touch .ring' : keys==='C' ? '#touch .button.attack' : '.hint-box:not([hidden])';
+      const p = await read(`(() => {
+        const h=[...document.querySelectorAll('${where}')].find(b=>b.getClientRects().length);
+        const r=h?.getBoundingClientRect();
+        return r && {id:1,x:r.x+r.width/2,y:r.y+r.height/2};
+      })()`);
+      if (!p) throw Error('No touch action');
+      const start = (await state()).played;
+      await finger('touchStart',p);
+      try {
+        if (dir>=0) await finger('touchMove',{x:p.x+54*Math.sin(dir*Math.PI/4),y:p.y-54*Math.cos(dir*Math.PI/4)});
+        if (keys==='E') await wait(async () => (await state()).played-start>=ms/1000,'A held touch did not advance the clock');
+        else await sleep(ms);
+      } finally {
+        await finger('touchEnd');
+      }
+      await sleep(155);
+      return;
+    }
     for (const type of ['keyDown','keyUp']) {
       for (const k of keys) await send('Input.dispatchKeyEvent',{ type,key:k.toLowerCase(),code:'Key'+k,windowsVirtualKeyCode:k.charCodeAt(0) });
       await sleep(type==='keyDown'?ms:155);
     }
   };
-  await send('Emulation.setDeviceMetricsOverride',{ width:1280,height:720,deviceScaleFactor:1,mobile:false });
+  await send('Emulation.setDeviceMetricsOverride',{ width,height,deviceScaleFactor:1,mobile:phone });
+  if (phone) await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
   await send('Page.addScriptToEvaluateOnNewDocument',{source:`
     if (window===top && location.origin===${JSON.stringify(origin)} && !sessionStorage.getItem('shift-start')) {
       if (localStorage.getItem('${mine}')!==null) throw Error('Use a fresh profile');
@@ -93,7 +142,8 @@ try {
       })[0]`);
       if (at) {
         last = Date.now();
-        for (const type of ['mousePressed','mouseReleased']) await send('Input.dispatchMouseEvent',{ type,...at,button:'left',clickCount:1 });
+        if (phone) { await finger('touchStart',at); await sleep(105); await finger('touchEnd'); }
+        else for (const type of ['mousePressed','mouseReleased']) await send('Input.dispatchMouseEvent',{ type,...at,button:'left',clickCount:1 });
       }
     },'Could not open '+site.name,105000);
     await sleep(2100);
@@ -117,6 +167,7 @@ try {
   if (!site.seconds) await sleep(3300);
   const offered = await shot('offer');
   if (offered.district!==site.area || offered.event?.step!=='warning') throw Error('Wrong district or warning');
+  if (lantern) log.offerGrip = await measure();
   await press('E',290);
   if (route==='market') {
     // Read the visible instruction. A different save seed can change the correct branch.
@@ -164,13 +215,25 @@ try {
     await shot('rejoined');
   }
   if (second.story!==first.story || second.story!=='lift') throw Error('Story changed');
+  if (lantern) {
+    const before = await measure();
+    // Looking directly down the line can place the carrier behind the player.
+    // The optional side view separates them without moving either body.
+    await turning(page,width,height,phone)(before.yaw + (flags.includes('--profile') ? 1.12 : 0));
+    await sleep(370);
+    const points = log.grips = [];
+    for (let i=0;i<12;i++) { points.push(await measure()); await sleep(60); }
+    await shot('carrier');
+    const {x,y,z} = points.at(-1).point;
+    if (Math.abs(x)>1 || Math.abs(y)>1 || z<0 || z>1) throw Error('The lantern was outside the camera');
+  }
   if (log.errors.length) throw Error('Runtime error on route');
 } catch(e) {
   log.failure = e.message;
   log.stopped = await page?.eval(`({ pos:window.one?.game?.hero.pos,district:window.one?.mmo.area?.id,
     event:window.one?.visit?.file.mine.live.get('street-life')?.entries['${key}'] })`,4000).catch(()=>null);
   log.visible = await page?.eval('document.body.innerText',4000).catch(()=>'');
-  const frame = await page?.shot(1280,720,1,88).catch(()=>null);
+  const frame = await page?.shot(width,height,1,88).catch(()=>null);
   if (frame) writeFileSync(join(out,'stopped.jpg'),frame);
   console.error(log.failure,log.visible?.slice(-500),log.errors.slice(0,2));
   process.exitCode=1;
