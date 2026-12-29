@@ -70,6 +70,34 @@ Both emulated touch trips used the left stick and camera drags. The portrait sta
 | [Portrait on the turn](sail-court/turn.jpg), 402 × 874 | 46.89 m | 301 / 2,013,102 | 85 | 188 / 1,117,997 | 33.3 / 50 / 50.1 / 50.1 |
 | [Landscape on approach](sail-court/launch.jpg), 874 × 402 | 70.40 m | 320 / 2,150,763 | 90 | 256 / 1,450,804 | 33.3 / 50 / 50.1 / 50.1 |
 
+## Turning away from the hall
+
+The bench, flying ground and hall used to share a single draw. Looking west over the cliff kept submitting the red columns’ contents behind the camera. [Two catalogue lots](../../../../../src/districts/kite-makers/look.ts) now turn separately at z −222. Both retain the same material, full and light forms, and cast and receive shadows. The [retained check](../../../../../tests/v3/sail-court-lots.test.ts) compares each attribute and both triangle index lists against the single lot, then repeats six frustum tests with the live camera. Across the rail, looking back inland or diagonally across the court, both lots remain. Looking west, east, towards the chalk on arrival or up from under the lip keeps the reels and 8,735 close triangles on the flying ground. The hall’s 75,290 can drop out. The two distant forms cost 1,404 and 5,458 respectively.
+
+The following pairs compare the **same court before and after splitting**, on the working tree leading to `7ecf90ad`. Each entry is mean / p95, rounded to whole triangles. The counts are all renderer calls including desktop shadows. The [summary script](../../../../../tools/v3/sail-court-stats.mjs) distinguishes trace samples collected on the route from consecutive browser callbacks with the player standing still. Sampling during play includes loading and turns, with controls advancing at different rates. It does not give identical frames or exact GPU times.
+
+| Live route, samples before → split | Draws before | Draws split | Triangles before | Triangles split |
+| --- | ---: | ---: | ---: | ---: |
+| Desktop from the benches, 393 → 382 | 204.57 / 384 | 212.56 / 379 | 1,460,813 / 2,888,485 | 1,456,375 / 2,888,688 |
+| Desktop underflight, 110 → 135 | 201.25 / 222 | 200.61 / 224 | 1,502,354 / 1,766,237 | 1,356,845 / 1,578,337 |
+| Touch portrait from the rock, 208 → 205 | 167.96 / 269 | 168.73 / 270 | 991,682 / 1,800,518 | 957,577 / 1,797,794 |
+| Touch landscape from the benches, 290 → 293 | 175.33 / 311 | 177.08 / 312 | 1,052,295 / 1,989,746 | 1,007,222 / 1,991,564 |
+| Desktop still, 91 → 92 | 298.44 / 387 | 299.21 / 386 | 2,120,566 / 2,782,151 | 2,064,217 / 2,727,213 |
+| Portrait still, 85 → 89 | 199.88 / 233 | 193.22 / 224 | 1,256,278 / 1,604,024 | 1,219,704 / 1,612,527 |
+| Landscape still, 90 → 91 | 261.99 / 290 | 262.60 / 295 | 1,553,912 / 1,994,582 | 1,560,938 / 1,997,038 |
+
+A separate replay of the same captured eyes, yaw, pitch, FOV and aspect against the old and new bounding spheres isolates the main pass at full detail. It omits shadow passes, streaming and distance changes. The split took fewer triangles in 293 of 382 desktop samples (mean reduction 55,255), 135 of 135 underflight (75,290), 143 of 205 portrait (34,895) and 215 of 293 landscape (52,953). Those are modelled savings. The observed reduction in the first table is smaller on the desktop walk, which also travelled 72.53 m against 83.02 m. The two touch routes travelled 47.16 m and 70.27 m. The 39.98 m umbrella return landed under the launch again. All four finished with 208 health, no browser warnings or errors. The sealed bundle paid on the desktop and landscape walks only.
+
+| Matched fixed camera, both lots visible | Split draws / triangles | Page ms before → split, median / p95 | Through GPU completion ms before → split, median / p95 |
+| --- | ---: | ---: | ---: |
+| Desktop | 298 / 1,970,406 | 10.2 / 14.5 → 10 / 12 | 16.9 / 21.9 → 15.8 / 19.9 |
+| Portrait | 200 / 1,182,128 | 5.8 / 10.5 → 4.4 / 5.3 | 10.6 / 15.7 → 6.6 / 8.7 |
+| Landscape | 264 / 1,457,235 | 5.4 / 11 → 5.8 / 11.5 | 11.8 / 23.5 → 9.6 / 20.1 |
+
+At that angle the price was one draw per pass, two on desktop with the shadow. The [kit](../../../../../tools/media/adapter.js) warms ten frames before measuring. These numbers cannot describe a cold shader compile. The motion samples include fresh entries, with peaks of 487 draws on desktop, 302 portrait and 320 landscape against 489, 301 and 320. The first posed live arrivals cost 190 → 177 draws at the desktop benches, 190 → 197 before the jump, 220 → 226 on portrait rock, and 83 → 83 at the landscape benches. All four arrivals submitted fewer triangles. Other streets streamed in at different times, so the totals vary by more than the one additional local submission. The still landscape tail and both fixed phone triangle counts need more work. I saw the same roof and reel detail in the sampled returns and did not catch a missing lot. This does not establish a frame rate or certify every intermediate view.
+
+One suspended line without an outer support is still visible in the desktop turn. `washing[403]` in the existing city motion data runs from (219.3, 401.7, −239.5) to (220.1, 401.7, −251). That end extends beyond the cliff. The line is outside the local makers’ lot. The phone tier skips it. The source and both return views are retained for the city pass.
+
 ## A second, lower edge on the washers’ lift
 
 The walking map above the railing at (174.43, 267.98, −57.48) allows 6.33 m of clearance. The [old data](../../../../../src/zone/city/edges/878defec/kite-lift.json) extended the unseen barrier 8.77 m above that point. Generating it from the current floor map at `33c8c4a0` changed this single height. The new top sits at 274.31 m. The city’s physical stairs and the rest of the rails are unchanged.
