@@ -3,6 +3,7 @@ import { Big, storyHolds, type BigEvent } from '../big';
 import type { Part, Running, Zone } from '../open';
 import { street } from '../people';
 import { advanceAway, report } from '../public/away';
+import { callers } from '../public/callers';
 import { daysWork, preparatory, prepareShift, receiver } from '../public/relay';
 import { oldRepair } from '../public/repair';
 import { landing, receiving } from '../public/receiving';
@@ -14,7 +15,7 @@ import { streetLife } from '../street-life';
 const files = import.meta.glob<BigEvent>('../../districts/*/event.ts', { import: 'event' });
 const all = (): boolean => typeof location !== 'undefined' && new URLSearchParams(location.search).get('events') === 'all';
 function town(o: Zone): Running {
-  const tower = gantry(o);
+  const tower = gantry(o), quiet = callers(o);
   let interval = 0, played = o.visit.earner.person.played, here = '', time = 0, paused = false;
   return {
     tick(dt) {
@@ -24,6 +25,7 @@ function town(o: Zone): Running {
       interval = 0.25;
       const now = o.visit.earner.person.played, passed = Math.max(0, now - played);
       const changed = advanceAway(o.visit, street.event, hold, passed);
+      quiet.update(hold || !o.calm || !!street.event);
       played = now; paused = hold;
       if (changed && !hold) o.soon();
       const id = o.mmo.area?.id;
@@ -33,7 +35,7 @@ function town(o: Zone): Running {
       const signal = receiver(o.visit, id);
       if (signal && prepareShift(o.visit, signal)) { o.mmo.note({ type: 'say', text: preparatory[signal] }); o.soon(); }
     },
-    draw: tower.draw, end: tower.end,
+    draw: tower.draw, end() { quiet.end(); tower.end?.(); },
   };
 }
 /** An idle cart must not remove a live switch offer, and a dark street must not drop a cart handle. */

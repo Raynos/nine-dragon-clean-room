@@ -70,6 +70,11 @@ for (const [site,piece] of branches) test(piece + ' arrives, moves, leaves a sin
     const saved = streetLife(box.copy().visit());
     expect(saved.read(d.key)).toMatchObject({result:'won', choice:piece, paid:[], occurrence:1, where:stops[site].district});
     expect(saved.read(sources[site])).toMatchObject({result:'won',choice:piece,paid:[]});
+    if (site === 'dyer') {
+      const route = saved.read('guide/hum-street/quiet');
+      if (piece === 'private') expect(route).toMatchObject({step:'show',occurrence:1,paid:[]});
+      else expect(route).toBeUndefined();
+    }
     const b = await enter(box.copy(),site);
     expect(delivery(b.visit,site)).toMatchObject({piece,seen:true});
     b.hand().press(); expect(b.saves()).toBe(0); b.part.end?.();

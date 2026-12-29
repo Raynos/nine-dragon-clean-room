@@ -8,6 +8,7 @@ import { streetLife } from '../street-life';
 import { distance } from './work';
 import { delivery, stops, type byStreet, type Delivery, type Piece } from './shifts';
 import { arrange } from './delivery';
+import { askPair } from './callers';
 
 type Use = [string, string, string];
 function use(d: Delivery): Use | undefined {
@@ -19,7 +20,7 @@ function use(d: Delivery): Use | undefined {
     case 'shared': return ['Ring the supper bell', 'One pull. The striker bounces twice. Six households in the Well come down together.', '“We wrap that hammer in wool once the last load’s in. Hear how long it rings?”'];
     case 'loop': return ['Call the middle window', 'Pull one cord and only its own flag tips up. Even a sleeping house can take a bag.', '“Follow the loop past the chandler. Catch the brass iron when the pennant stands out.”'];
     case 'bench': return ['Tap the teaching strip', 'Two short knocks. A long one folds back on itself. That hook is how you spot the patch that turns blue.', '“The hook goes to the rinse gate. The other two stitches stay white.”'];
-    case 'private': return ['Ask for the quiet way', 'One tap and an answer. “Follow the wall east to the lift. Go down to the wash baskets and back west below the stalls.”', '“Feel for the dry paddle before you put a foot on it. Lock the wheel first.”'];
+    case 'private': return ['Ask for the quiet way', 'Two taps. “We’ll mark the turns. East to the stair, down to the baskets and west to the lift.”', '“We’ve marked it again. Keep the vats on your left. Wait for the cage at the west sill.”'];
     case 'table': return d.late
       ? ['Buy the late soup', '“Last pot from the Four Towers kitchen. We waited till the whole table had eaten.”', '“Spring onion on yours? The late bowls go back on the first empty trolley.”']
       : ['Lift the supper ticket', 'The lid is tied down. Soup from the service hatch arrives at six in the evening.', 'Six at night to two in the morning. Even the night nurse can stop for a bowl.'];
@@ -78,10 +79,11 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
       const now = delivery(o.visit,name);
       if (!same(d,now)) return;
       const seen = !!now?.seen;
+      const showing = d.piece === 'private' && askPair(o.visit);
       if (!seen && life.start(d.key, { step: 'used', occurrence: d.occurrence, where: o.ground.id })) {
         life.finish(d.key, d.occurrence, { result: 'won', choice: d.piece });
         o.soon();
-      }
+      } else if (showing) o.soon();
       item.turn();
       o.game.sound(sound(d.piece), at);
       o.mmo.note({ type: 'say', text: seen ? again : first });
