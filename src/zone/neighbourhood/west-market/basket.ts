@@ -35,7 +35,7 @@ export const basket: Work = {
       hint: '“The bridge gang collects on every bowl. Show the street and they’ll come for the next load. Uncle Fook downstairs could weigh twice, quietly.”',
       acts: [
         { label: 'Hand it back in public', note: 'Post the tare in brass. Guard Chai’s next load.', next: 'brass',
-          reply: 'Pak stamps both figures on brass. “Nail them up beside the public beam.”' },
+          reply: 'Pak’s stamp leaves both figures on brass. “Nail them up beside the public beam.”' },
         { label: 'Ask for a second weighing', note: 'Take two handles to the low house. Anyone can check a price there.', next: 'gate',
           reply: '“Through the south gate to the freight hall. Take the stair on your left, six flights, then look for the noodle stove.”' },
       ] },

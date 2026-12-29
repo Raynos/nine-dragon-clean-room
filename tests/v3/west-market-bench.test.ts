@@ -2,8 +2,9 @@ import { Scene, Texture } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import type { Zone } from '../../src/zone/open';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
-import { BASKET } from '../../src/zone/neighbourhood/west-market/basket';
+import { BASKET, basket } from '../../src/zone/neighbourhood/west-market/basket';
 import { bench } from '../../src/zone/neighbourhood/west-market/bench';
+import { take, turn } from '../../src/zone/neighbourhood/work';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
 
@@ -44,4 +45,24 @@ test('the pot lifts under the binding and leaves its lead on the cloth, even aft
   street.end();
   expect(scene.children).toEqual([]);
   noise.dispose();
+});
+
+for(const hour of [10,12])test('the '+hour+' o’clock stamping works with or without Pak on the terrace',async()=>{
+  const visit=new SaveShelf('after-mission-6').visit(),life=streetLife(visit),scene=new Scene();
+  const clock=visit.city.clock;
+  clock.tick(clock.until(hour));
+  life.start(BASKET,{occurrence:1,step:'wrap',load:'dark'});
+  const street=new Scenery({game:{scene},visit,near:()=>true} as unknown as Zone,life);
+  bench(street);
+  await street.ready();
+  expect(scene.getObjectByName('market/loan-stamp')?.visible).toBe(hour===10);
+  const act=()=>take(life,basket,turn(life,basket,clock.now)!,0,clock.now);
+  expect(act()?.changed).toBe(true);
+  street.draw();
+  expect(scene.getObjectByName('market/spoon')?.visible).toBe(true);
+  expect(act()?.reply).toContain('stamp');
+  expect(life.read(BASKET)?.step).toBe('brass');
+  clock.tick(clock.until(hour===10?12:10));street.draw();
+  expect(scene.getObjectByName('market/loan-stamp')?.visible).toBe(hour!==10);
+  street.end();
 });

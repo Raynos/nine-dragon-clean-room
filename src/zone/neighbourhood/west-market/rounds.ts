@@ -37,20 +37,29 @@ export function route(path: readonly Vec[], pace: number, from: Stop, to: Stop) 
   return {points, travel, total:travel*2+from.wait+to.wait};
 }
 
+const steam=126.5;
 const mend = route(toHouse,1.12,
-  {at:help,wait:126.5,pose:'over',facing:rad(east(8)+156)},
+  {at:help,wait:steam,pose:'over',facing:rad(east(8)+156)},
   {at:low,wait:128,pose:'winds',facing:west});
 const meals = route(toBowl,1.32,
   {at:toBowl[0],wait:12,pose:'crate',facing:rad(east(0)+156)},
   {at:toBowl.at(-1)!,wait:8,pose:'bowl',hands:['bowl','sticks'],facing:rad(east(18)+180)});
 const arrived = () => true;
 export const roundTime={ mend:mend.total, tea:meals.total };
+// Keep the ten o’clock repair at Fook’s, then return on foot before
+// the noon weigh-in. Count the real walking time on both journeys.
+export const pakBegins=12-(mend.total+30)*24/DAY;
+const duty=(hour:number)=>(hour-pakBegins)*DAY/24;
+export function pakAway(hour:number){
+  const t=duty(hour);
+  return t>=steam && t<mend.total;
+}
 export function pakRound() {
   const sample=visitRoute({id:'mender-pak',pace:1.12,voice:'shop',coat:[.131,.224,.123],path:mend.points,arrives:arrived,
     carrying:{pose:'bag',hands:['bag']}});
   return (hour:number, signal:boolean, emergency:boolean)=>{
-    const t=(hour-10)*DAY/24, on=t>=0 && t<mend.total;
-    const actor=sample(on?t:0,hour)!;
+    const on=pakAway(hour);
+    const actor=sample(on?duty(hour):0,hour)!;
     if(!on){
       actor.pose=signal?'points':emergency?'shades':(hour*120)%18<9?'over':'winds';
       actor.facing=rad(east(8)+(signal?-104:156));

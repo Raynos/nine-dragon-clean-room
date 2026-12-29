@@ -8,6 +8,7 @@ import { stands } from '../../city/now';
 import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
 import { band, blue, coal, dark, ink, lead, pale, red, rice, table } from './reed';
+import { pakAway } from './rounds';
 import { road } from './stops';
 
 const market='west-market';
@@ -84,6 +85,18 @@ export function bench(street:Scenery){
       s.box([x,.635,.109],[x+.059,.67+(i%3)*.013,.16],i%3?red:coal);
     }
   },{face,change:hot}).name='market/hot-coals';
+  // Loaned out while Pak visits the lower house. He carries the seal
+  // inside when he gets back, leaving the clean pad on the bench.
+  street.add(market,foot,s=>{
+    s.box([.261,.609,.089],[.421,.679,.218],BRASS,{bevel:.011});
+    turned(s,[.34,.672,.148],[[.055,0],[.028,.057],[.049,.106],[.046,.141],[0,.147]],dark,8);
+    s.box([.263,.706,.051],[.415,.824,.082],rice);
+    for(let i=0;i<3;i++){
+      const x=.297+i*.03;
+      s.box([x,.719,.081],[x+.018,.773+i*.018,.091],i===2?red:ink);
+    }
+    s.tube([[.344,.819,.076],[.328,.828,.114],[.324,.798,.153]],.009,red,5);
+  },{face,change:(_g,_time,hour)=>pakAway(hour)}).name='market/loan-stamp';
   street.add(market,foot,s=>{
     s.tube([[-.317,1.029,-.116],[-.263,1.112,.099],[-.16,1.156,.231],[.16,1.174,.214]],.022,dark,6);
     for(let i=0;i<5;i++){

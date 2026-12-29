@@ -6,13 +6,13 @@ import { hoistSignal } from '../../src/zone/public/circuit';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import { TOWEL, POLE } from '../../src/zone/neighbourhood/west-market/jobs';
 import { people } from '../../src/zone/neighbourhood/west-market/people';
-import { chaiRound, pakRound, roundTime } from '../../src/zone/neighbourhood/west-market/rounds';
+import { chaiRound, pakAway, pakBegins, pakRound, roundTime } from '../../src/zone/neighbourhood/west-market/rounds';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
 
 test('Pak takes all six flights each way, works on the porch and returns to the same bench', () => {
   const sample=pakRound();
-  const at=(n:number)=>sample(10+n*24/DAY,false,false);
+  const at=(n:number)=>sample(pakBegins+n*24/DAY,false,false);
   const start={...at(0).pos};
   let prior=start, minimum=Infinity, waited=0;
   for(let n=0;n<=roundTime.mend+3;n+=.25){
@@ -26,6 +26,10 @@ test('Pak takes all six flights each way, works on the porch and returns to the 
   expect(minimum).toBeCloseTo(232.55,1);
   expect(waited).toBeGreaterThan(120);
   expect(prior).toEqual(start);
+  expect(sample(10,false,false).pos.y).toBeCloseTo(232.55,1);
+  expect(pakAway(10)).toBe(true);
+  expect(sample(12,true,false).pos).toEqual(start);
+  expect(pakAway(12)).toBe(false);
 });
 
 test('a live net cue and a meal change the hands, and a second worker does not turn up beside Chai', () => {
