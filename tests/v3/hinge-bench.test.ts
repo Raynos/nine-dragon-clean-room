@@ -20,6 +20,9 @@ test('the work belongs outside until the door folds back and leaves the whole ap
   expect(taken(q)).toBe(true);
   on.clear(); done.add('the-other-uncle');
   expect(taken(q)).toBe(true);
+  studio = false;
+  done.add(hours.lastDay);
+  expect(taken(q)).toBe(true);
   done.add(hours.bothHands);
   expect(opened(q)).toBe(true);
 });

@@ -14,8 +14,9 @@ type Story = Pick<Visit['quests'], 'on' | 'done' | 'past'>;
  * The cart and the missing people belong to that night, even after a loss. */
 export function taken(q: Story): boolean {
   if (q.on(hours.quiet)) return true;
-  return !q.done(hours.bothHands) &&
-    (q.past(hours.lastDay, 'studio') || q.on('the-other-uncle') || q.done('the-other-uncle'));
+  // This is when the rope first goes up, whether the player talks to
+  // the crowd or walks on. Also cover completed days in older saves.
+  return !q.done(hours.bothHands) && (q.past(hours.lastDay, 'studio') || q.done(hours.lastDay));
 }
 export function opened(q: Story): boolean { return q.done(hours.quiet) && !taken(q); }
 export function shift(hour: number): 'early' | 'day' | 'late' | 'nine' | 'away' {
