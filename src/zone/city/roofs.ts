@@ -69,8 +69,10 @@ const meets = ({ min, max }: Box, x: number, y: number, z: number, r: number, hi
 /** Where a mission uses a bare roof of the plain city: the landings under the umbrella and the edges he leaps from again (13, 7), the hoist (6), the pit with the nine (13). What stands in a mission's or a
  *  side story's way without being here, tests/zone/roofs-clear.test.ts finds. On the bridge over Station Road a hut stood between his landing and the edge, and a parapet on it */
 const LANDED: readonly Box[] = [[113, 211, -17, 124, -6], [58, 288, -50, 68, -42], [122, 250, -61, 132, -51], [160, 192, 48, 170, 60], [220.5, 351.55, 17.5, 228.5, 25.5], [189.5, 292.1, -3, 197.5, 5], [161.5, 242, 33.5, 164.5, 36.5], [-37, 64.1, -107, -23, -93]].map(([x0, y, z0, x1, z1]) => ({ min: { x: x0!, y: y! - 1, z: z0! }, max: { x: x1!, y: y! + 4, z: z1! } }));
+/** The wash socket on the lower Well. One hut here stood across the cage walkers' path and pressed the camera into the player's hat. */
+const WASH: Box = { min: { x: 20.85, y: 100, z: 19.8 }, max: { x: 21.56, y: 100.1, z: 20.56 } };
 /** where a district keeps the plain city's things out: its streets, what it covers and what it clears; of the shut ones too, for whoever builds them sees them */
-export const kept = (cards: readonly Card[]): Box[] => [...LANDED, ...cards.flatMap((c) => [...c.walk ?? [c.box], ...c.covers ?? [], ...c.gone ?? []])];
+export const kept = (cards: readonly Card[]): Box[] => [...LANDED, WASH, ...cards.flatMap((c) => [...c.walk ?? [c.box], ...c.covers ?? [], ...c.gone ?? []])];
 /** The 6:10's line through the plain city (rides/city-train.ts): its middle, how far to each side and how high it needs the air, his own height on its roofs too. Two huts stood on it, and whoever rode on the
  *  roof was held by the upper one while the train went on under him (24 December 2026, missions 2 and 19) */
 export const LINE = { z: -.7, half: 2.5, from: -205, to: 204, y: 278.4, top: 284.5 } as const;
