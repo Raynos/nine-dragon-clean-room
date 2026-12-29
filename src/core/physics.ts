@@ -319,6 +319,10 @@ export class Physics {
         k = n ? Math.max(0, hit!.time_of_impact - gap / Math.max(0.1, -(out.x * n.x + out.z * n.z) / l)) / l : 1;
       out.x *= k; out.z *= k;
     }
+    // At 252.8 m the controller can snap down 0.003 mm on every tick while
+    // its float32 capsule stays at exactly the same height. Do not add that
+    // same step to the passenger's double precision feet over and over.
+    if (on && dy === 0 && out.y !== 0 && Math.fround(t.y + out.y) === t.y) out.y = 0;
     this.aim(c, out);
     return on && this.held(c.radius, t.x + out.x, t.y + out.y - c.halfH, t.z + out.z, mask);
   }
