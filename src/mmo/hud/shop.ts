@@ -15,11 +15,12 @@ const art = (t: { picture: Thing['picture']; quality?: number }): HTMLElement =>
 const than = (t: { better?: -1 | 0 | 1; than?: string }): HTMLElement[] => (t.than ? [h('p', t.better === 1 ? 'up' : t.better === -1 ? 'down' : 'dim', t.than)] : []);
 
 export class ShopPane extends Pane {
+  private undo: string | null = null;
   private said = ''; private of: Shop | null = null; private readonly face = h('span', 'mmo-keeper');
   constructor(private readonly mmo: Mmo, still: Hold) { super('Shop', still, () => []); this.root.classList.add('shop'); this.root.querySelector('header')!.prepend(this.face); }
-  protected override opens(): void { const face = faceNamed(this.mmo.shop?.keeper ?? ''); this.face.hidden = !face; this.face.style.backgroundImage = face ? `url("${face}")` : ''; this.said = ''; this.of = this.mmo.shop; }
+  protected override opens(): void { const face = faceNamed(this.mmo.shop?.keeper ?? ''); this.face.hidden = !face; this.face.style.backgroundImage = face ? `url("${face}")` : ''; this.said = ''; this.undo = null; this.of = this.mmo.shop; }
   protected override shuts(): void { const { of } = this; this.of = this.mmo.shop = null; of?.left?.(); }
-  private get kinds(): ('Buy' | 'Sell' | 'Improve')[] { const s = this.mmo.shop; return ['Buy', ...(s?.sell || s?.scrap ? ['Sell' as const] : []), ...(s?.improve ? ['Improve' as const] : [])]; }
+  private get kinds(): ('Buy' | 'Sell' | 'Improve' | 'Buy back')[] { const s = this.mmo.shop; return ['Buy', ...(s?.sell || s?.scrap ? ['Sell' as const] : []), ...(s?.improve ? ['Improve' as const] : []), ...(s?.buyback ? ['Buy back' as const] : [])]; }
   protected names(): readonly string[] { return this.kinds; }
   private get mine(): readonly Thing[] { const { worn, bag } = this.mmo; return [...Object.values(worn).filter((t): t is Thing => !!t), ...bag]; }
   protected rows(): readonly Row[] {
@@ -28,13 +29,29 @@ export class ShopPane extends Pane {
       const practice = shop.practice ? [{ id: 'practice', el: [art({ picture: 'crossbow' }), line({ name: shop.practice.word, does: 'Practice with the smith' })] }] : [];
       return [...practice, ...shop.stock.map((o) => ({ id: o.id, cls: `q${o.quality ?? 0}${o.wear ? '' : o.not || o.left === 0 ? ' off' : o.price > mmo.coins ? ' dear' : ''}`, el: [art(o), line(o), ...(o.better ? [h('b', o.better > 0 ? 'up' : 'down')] : []), coins(o.price)] }))];
     }
-    if (kind === 'Sell') return [...(shop.scrap && mmo.parts > 0 ? [{ id: 'scrap', el: [art({ picture: 'parts' }), line({ name: 'Scrap', does: `${mmo.parts.toLocaleString('en')} in your bag` }), coins(shop.scrap.each)] }] : []), ...(shop.sell ? mmo.bag : []).map((t) => ({ id: String(t.id), cls: `q${t.quality}`, el: [art(t), line(t), coins(shop.worth?.(t.id) ?? 0)] }))];
+    if (kind === 'Buy back') return shop.buyback!.stock.map((o) => ({
+      id: o.id, cls: `q${o.quality ?? 0}${o.not ? ' off' : o.price > mmo.coins ? ' dear' : ''}`,
+      el: [art(o), line({ name: o.name, does: [o.level ? `Level ${o.level}` : '', o.about].filter(Boolean).join(' · ') }), coins(o.price)],
+    }));
+    if (kind === 'Sell') {
+      const parts = shop.scrap && mmo.parts > 0 ? [{ id: 'scrap', el: [art({ picture: 'parts' }), line({ name: 'Scrap', does: `${mmo.parts.toLocaleString('en')} in your bag` }), coins(shop.scrap.each)] }] : [];
+      return [...parts, ...(shop.sell ? mmo.bag : []).map((t) => {
+        const pays = shop.worth?.(t.id) ?? 0, keep = t.protected || !pays;
+        return { id: String(t.id), cls: `q${t.quality}${keep ? ' off' : ''}`, el: [art(t), line(t), keep ? h('small', '', 'Keep') : coins(pays)] };
+      })];
+    }
     const worn = new Set(Object.values(mmo.worn).map((t) => t?.id)); let head = '';
     return this.mine.map((t) => { const now = worn.has(t.id) ? 'You wear' : 'In your bag', first = now !== head; head = now; const cost = shop.improve!.cost(t.id); return { id: String(t.id), cls: `q${t.quality}${cost ? '' : ' off'}`, ...(first ? { head: now } : {}), el: [art(t), line(t), ...(cost ? [coins(cost.coins)] : [])] }; });
   }
-  protected empty(): string { const { said } = this; this.said = ''; return (said ? `${said}. ` : '') + (this.kinds[this.tab] === 'Sell' ? 'You have nothing to sell.' : 'Nothing here today.'); }
+  protected empty(): string { const { said } = this, kind = this.kinds[this.tab]; this.said = ''; return (said ? `${said}. ` : '') + (kind === 'Sell' ? 'You have nothing to sell.' : kind === 'Buy back' ? 'No sales held. Dealers keep what you sell through the next city day.' : 'Nothing here today.'); }
   /** done or not, and the board is written anew before it is read */
-  private tries(does: () => boolean, done: string): void { const did = does(); this.mmo.fresh?.(); this.said = did ? done : 'That did not work.'; /* (a shop may shut its own window: he eats what he has bought) */ if (!this.mmo.shop) this.turn(false); }
+  private tries(does: () => boolean, done: string): boolean { const did = does(); this.mmo.fresh?.(); this.said = did ? done : 'That did not work.'; /* (a shop may shut its own window: he eats what he has bought) */ if (!this.mmo.shop) this.turn(false); return did; }
+  /** Leave the very thing he sold selected, with a way back instead of another sale under his finger. */
+  private sells(does: () => boolean, name: string): void {
+    if (!this.tries(does, `Sold: ${name}`)) return;
+    const first = this.mmo.shop?.buyback?.stock[0];
+    if (first) { this.tab = this.kinds.indexOf('Buy back'); this.at = this.undo = first.id; }
+  }
 
   protected about(id: string): { el: readonly (Node | string)[]; acts: readonly Act[] } {
     const { mmo } = this, shop = mmo.shop!, kind = this.kinds[this.tab], title = (t: { name: string; quality?: number; slot?: Thing['slot']; level?: number; picture: Thing['picture'] }): Node => h('div', 'mmo-title', art(t), h('div', '', h('strong', `q${t.quality ?? 0}`, t.name), ...(t.slot ? [h('small', '', `${GRADES[t.quality ?? 0].name} ${kindOf({ slot: t.slot, picture: t.picture })}, level ${t.level ?? 1}`)] : [])));
@@ -48,12 +65,24 @@ export class ShopPane extends Pane {
       const o = shop.stock.find((x) => x.id === id) as Offer, now = o.slot ? mmo.worn[o.slot] : undefined, not = o.not ?? (o.left === 0 ? 'Sold out' : o.price > mmo.coins ? `${(o.price - mmo.coins).toLocaleString('en')} coins short` : null);
       return { el: [title(o), h('p', 'does', o.does), ...(o.about ? [h('p', 'dim', o.about)] : []), ...than(o), ...(o.slot ? [h('p', 'dim', now ? `You wear: ${now.name}, ${now.does}` : `You wear nothing there.`)] : []), ...(o.left ? [h('p', 'dim', `${o.left} left`)] : []), ...word], acts: [...(o.wear ? [{ word: 'Wear it', does: () => this.tries(() => o.wear!(), `Wearing: ${o.name}`) }] : []), ...(o.wear && not ? [] : [{ word: `${o.wear ? 'Buy another' : 'Buy'} for ${o.price.toLocaleString('en')}`, not, does: () => this.tries(() => shop.buy(id), `Bought: ${o.name}`) }])] };
     }
+    if (kind === 'Buy back') {
+      const o = shop.buyback!.stock.find((x) => x.id === id);
+      if (!o) return { el: ['This sale has expired.'], acts: [] };
+      const not = o.not ?? (o.price > mmo.coins ? `${(o.price - mmo.coins).toLocaleString('en')} coins short` : null);
+      return { el: [title(o), h('p', 'does', o.does), h('p', 'dim', o.about ?? ''), ...than(o), ...word],
+        acts: [{ word: `${this.undo === id ? 'Undo sale' : 'Buy back'} for ${o.price.toLocaleString('en')}`, not, does: () => this.tries(() => shop.buyback!.buy(id), `Returned: ${o.name}`) }] };
+    }
     if (id === 'scrap' && shop.scrap) {
-      const { each } = shop.scrap, all = mmo.parts, sells = (n: number): void => this.tries(() => shop.scrap!.sell(n), `Sold: ${n.toLocaleString('en')} scrap`);
-      return { el: [title({ name: 'Scrap', picture: 'parts' }), h('p', 'does', `${each} coins each`), h('p', 'dim', 'A smith makes things better with it.'), ...word], acts: [{ word: `Sell one for ${each}`, does: () => sells(1) }, ...(all > 1 ? [{ word: `Sell all ${all.toLocaleString('en')} for ${(all * each).toLocaleString('en')}`, does: () => sells(all) }] : [])] };
+      const { each } = shop.scrap, all = mmo.parts, sells = (n: number): void => this.sells(() => shop.scrap!.sell(n), `${n.toLocaleString('en')} scrap`);
+      return { el: [title({ name: 'Scrap', picture: 'parts' }), h('p', 'does', `${each} coins each`), h('p', 'dim', 'A smith makes things better with it.'), ...(shop.buyback ? [h('p', '', 'Buy back the whole stack at the same price through tomorrow.')] : []), ...word], acts: [{ word: `Sell one for ${each}`, does: () => sells(1) }, ...(all > 1 ? [{ word: `Sell all ${all.toLocaleString('en')} for ${(all * each).toLocaleString('en')}`, does: () => sells(all) }] : [])] };
     }
     const t = this.mine.find((x) => String(x.id) === id)!;
-    if (kind === 'Sell') { const pays = shop.worth?.(t.id) ?? 0; return { el: [title(t), h('p', 'does', t.does), h('p', 'dim', t.about), ...than(t), ...word], acts: [{ word: `Sell for ${pays.toLocaleString('en')}`, does: () => this.tries(() => shop.sell!(t.id), `Sold: ${t.name}`) }] }; }
+    if (kind === 'Sell') {
+      const pays = shop.worth?.(t.id) ?? 0, keep = t.protected || !pays, amount = pays.toLocaleString('en');
+      const held = keep ? 'You keep this reward. It cannot be sold.' : shop.buyback ? `Buy back for ${amount} coins through tomorrow.` : '';
+      return { el: [title(t), h('p', 'does', t.does), h('p', 'dim', t.about), ...than(t), ...(held ? [h('p', '', held)] : []), ...word],
+        acts: keep ? [] : [{ word: `Sell for ${amount}`, does: () => this.sells(() => shop.sell!(t.id), t.name) }] };
+    }
     const cost = shop.improve!.cost(t.id), not = !cost ? 'As good as it gets' : cost.coins > mmo.coins ? `${(cost.coins - mmo.coins).toLocaleString('en')} coins short` : cost.parts > mmo.parts ? `${cost.parts - mmo.parts} scrap short` : null;
     return { el: [title(t), h('p', 'does', t.does), ...(cost ? [h('p', 'up', `After it: ${cost.does}`), h('p', 'dim', `${cost.coins.toLocaleString('en')} coins and ${cost.parts} scrap`)] : []), ...word], acts: [{ word: 'Improve', not, does: () => this.tries(() => shop.improve!.do(t.id), `Better now: ${t.name}`) }] };
   }

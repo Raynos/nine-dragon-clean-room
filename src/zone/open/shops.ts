@@ -3,6 +3,7 @@
 import type { Shop } from '../../mmo/state';
 import type { Part } from '../open';
 import { smith, turn, type Trader } from '../shops/smith';
+import { withBuyback } from '../shops/buyback';
 import { serves } from '../aside/aside';
 import { counter, faces, HIDE, ours, plain, SOOT, type Keeper } from '../shops/stand';
 
@@ -21,8 +22,18 @@ export default {
   begin(o) {
     const { visit, haul, mmo } = o, here = TRADES.flatMap((k) => { const c = counter(o, k.id, ours(o, k.id, k.ours) ?? k.keeper); return c ? [{ k, c }] : []; }); if (!here.length) return;
     o.marks(here.map(({ k, c }) => ({ id: k.id, kind: 'shop', at: c.at, name: k.name })));
-    o.offers(here.map(({ k, c }) => ({ id: k.id, at: c.at, reach: c.reach, word: k.word, press: () => { faces(o, c.by); const who = c.stand?.k.speaks ?? c.by, trader: Trader = { visit, haul, mmo, open: o, counter: c, soon: () => o.soon() }, shop = k.opens({ id: k.id, name: k.name }, trader), { buy, improve } = shop, glad = (did: boolean): boolean => { if (did) serves(o, k.id, 'thanks', who); return did; };
-      shop.buy = (id) => glad(buy.call(shop, id)); if (improve) { const { do: does } = improve; improve.do = (id) => glad(does.call(improve, id)); } mmo.shop = shop; serves(o, k.id, 'hello', who); } })));
+    o.offers(here.map(({ k, c }) => ({
+      id: k.id, at: c.at, reach: c.reach, word: k.word,
+      press() {
+        faces(o, c.by);
+        const who = c.stand?.k.speaks ?? c.by, trader: Trader = { visit, haul, mmo, open: o, counter: c, soon: () => o.soon() };
+        const shop = withBuyback(k.opens({ id: k.id, name: k.name }, trader), trader), { buy, improve } = shop;
+        const glad = (did: boolean): boolean => { if (did) serves(o, k.id, 'thanks', who); return did; };
+        shop.buy = (id) => glad(buy.call(shop, id));
+        if (improve) { const { do: does } = improve; improve.do = (id) => glad(does.call(improve, id)); }
+        mmo.shop = shop; serves(o, k.id, 'hello', who);
+      },
+    })));
     return { tick(dt) { for (const { c } of here) c.stand?.tick(dt); }, draw(dt) { for (const { c } of here) c.stand?.draw(dt); }, end() { for (const { c } of here) c.stand?.end(); } };
   },
 } satisfies Part;
