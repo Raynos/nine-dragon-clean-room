@@ -1,0 +1,47 @@
+import { Scene, Texture } from 'three/webgpu';
+import { expect, test } from 'vitest';
+import type { Zone } from '../../src/zone/open';
+import { Scenery } from '../../src/zone/neighbourhood/scenery';
+import { BASKET } from '../../src/zone/neighbourhood/west-market/basket';
+import { bench } from '../../src/zone/neighbourhood/west-market/bench';
+import { streetLife } from '../../src/zone/street-life';
+import { SaveShelf } from './saves/shelf';
+
+test('the pot lifts under the binding and leaves its lead on the cloth, even after closing time', async()=>{
+  const visit=new SaveShelf().visit(),life=streetLife(visit),scene=new Scene();
+  const noise=new Texture(),screen={wear:{dirt:{noise}}};
+  const o={visit,game:{scene},near:()=>true,film:false};
+  visit.city.clock.tick(visit.city.clock.until(23));
+  const street=new Scenery(o as unknown as Zone,life);
+  // Let Props use its unlit test material. Only the plume needs noise.
+  Object.assign(o.game,{screen});
+  bench(street);
+  await street.ready();
+  const obj=(id:string)=>scene.getObjectByName('market/'+id)!;
+  const plume=scene.getObjectByName('Steam')!,lid=obj('steamer');
+  const y=lid.position.y;
+  expect(obj('hot-coals').visible).toBe(false);
+  expect(plume.visible).toBe(false);
+  expect(obj('spoon').visible).toBe(false);
+  life.start(BASKET,{step:'wrap',occurrence:1,load:'dark'});
+  street.draw();
+  expect(lid.position.y-y).toBeGreaterThan(.1);
+  expect(obj('soft-reed').visible).toBe(true);
+  expect(plume.visible).toBe(true);
+  expect(obj('spoon').visible).toBe(false);
+  o.film=true;street.draw();
+  expect(plume.visible).toBe(false);
+  o.film=false;
+  life.advance(BASKET,1,{step:'spoon',load:'lead'});
+  street.draw();
+  expect(lid.position.y).toBe(y);
+  expect(obj('soft-reed').visible).toBe(false);
+  expect(obj('spoon').visible).toBe(true);
+  visit.city.clock.tick(visit.city.clock.until(6));
+  street.draw();
+  expect(plume.visible).toBe(true);
+  expect(obj('hot-coals').visible).toBe(true);
+  street.end();
+  expect(scene.children).toEqual([]);
+  noise.dispose();
+});
