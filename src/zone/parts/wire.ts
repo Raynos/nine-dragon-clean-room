@@ -23,7 +23,8 @@ export interface Memory {
 }
 export type Request =
   | { kind: 'public'; id: Handle; cause: PublicCause; occurrence: number }
-  | { kind: 'round'; id: Handle; /** which shift */ place: string; /** last physical handoff */ step: 0 | 1; elapsed: number };
+  | { kind: 'round'; id: Handle; /** which shift */ place: string; /** last physical handoff */ step: 0 | 1;
+      elapsed: number; alone?: true; loud?: true };
 export interface WireSave {
   v: 1;
   on: boolean;
@@ -34,7 +35,7 @@ export interface WireSave {
 const fresh = (): WireSave => ({ v: 1, on: false, quiet: false, met: {} });
 const time = (x: unknown): x is number => typeof x === 'number' && x >= 0 && x <= 1e12;
 const request = (raw: unknown): Request | undefined => {
-  const { id, kind, cause, occurrence, place, step, elapsed } = bag(raw);
+  const { id, kind, cause, occurrence, place, step, elapsed, alone, loud } = bag(raw);
   if (!isHandle(id)) return;
   // No actor, target coordinates, event state or claim of arrival in this file. The city checks
   // the named work against its current shifts and the live public occurrence before resuming.
@@ -43,7 +44,8 @@ const request = (raw: unknown): Request | undefined => {
     return { kind, id, cause: cause as PublicCause, occurrence };
   }
   if (kind === 'round' && typeof place === 'string' && /^[a-z-]{1,40}$/.test(place)
-    && (step === 0 || step === 1) && time(elapsed)) return { kind, id, place, step, elapsed };
+    && (step === 0 || step === 1) && time(elapsed)) return { kind, id, place, step, elapsed, ...(alone === true && { alone }),
+      ...(id === 'small-hours' && step === 1 && loud === true && { loud }) };
 };
 
 const part: Part<WireSave> = {

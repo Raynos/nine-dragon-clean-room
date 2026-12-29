@@ -1,0 +1,233 @@
+import { readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { Group, Scene } from 'three/webgpu';
+import { expect, it } from 'vitest';
+import type { Act, Go, Page } from '../../src/menu/data';
+import { Ways } from '../../src/ways/bundle';
+import { TileNav } from '../../src/ways/nav';
+import { settle } from '../../src/zone/city/district';
+import type { Offer, Zone } from '../../src/zone/open';
+import cityLine from '../../src/zone/open/wire';
+import wire, { HANDLES, partner } from '../../src/zone/parts/wire';
+import { guestsIn } from '../../src/zone/people';
+import { causes, eventKey } from '../../src/zone/public/sites';
+import { atEnd } from '../../src/zone/public/wire';
+import { streetLife } from '../../src/zone/street-life';
+import { atCounter, counters } from '../../src/zone/wire/counter';
+import { handset, Kit, retire } from '../../src/zone/wire/kit';
+import { Line, replies } from '../../src/zone/wire/line';
+import { directions } from '../../src/zone/wire/guide';
+import { wireRows } from '../../src/zone/wire/pause';
+import { gap } from '../../src/zone/wire/routes';
+import { duty } from '../../src/zone/wire/shift';
+import { Walker } from '../../src/zone/wire/walker';
+import { SaveShelf } from './saves/shelf';
+
+const { city } = JSON.parse(readFileSync('pages/city/now.json','utf8'));
+const ways = new Ways(new Uint8Array(gunzipSync(readFileSync('src/zone/city/ways/'+city+'.ways'))).buffer);
+const nav = new TileNav();
+for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id,t); }
+settle(() => false);
+const visit = (s = new SaveShelf()) => {
+  const v = s.visit();
+  // Only the prior mission facts needed by these workers. No event progress is assumed.
+  v.earner.person.level = 20;
+  for (const i of [1,2,6,8,12,15]) if (!v.quests.done('m'+i)) v.quests.save.over.push({ id:'m'+i,how:'done' });
+  v.holdHour(11);
+  return v;
+};
+it('the two handsets are supported by their radio case and have their own reachable use circle', () => {
+  const sets = counters();
+  expect(sets.map(p => p.district).sort()).toEqual(['hum-street','west-market']);
+  for (const site of sets) {
+    const step = nav.nearest(site.at,.65);
+    expect(step,site.district).not.toBeNull();
+    expect(atCounter(step!,site),site.district).toBe(true);
+    expect(atCounter(site.radio,site)).toBe(false);
+    expect(nav.path(site.radio,step!,6000,true)).toBeTruthy();
+  }
+  const phone = handset();
+  phone.geometry.computeBoundingBox();
+  expect(phone.geometry.boundingBox!.max.x).toBeLessThan(.28);
+  expect(phone.position.y).toBeCloseTo(.362);
+  retire(phone);
+});
+
+for (const id of HANDLES) it(id+' meets the player, walks on the floor and needs both actual handoffs', () => {
+  const v = visit(), line = new Line(v,nav,() => {});
+  if (id === 'offcut') v.quests.save.over.push({ id:'m9',how:'done' });
+  const d = duty(v,id)!, { stops } = d.strip, actor = Walker.make(nav,d,16)!;
+  const scene = new Scene(), kit = new Kit(scene,nav,id,d.strip);
+  actor.show(scene);
+  expect([...guestsIn(scene)][0]!.now(0)).toEqual([actor.live]);
+  const story = JSON.stringify(v.quests.save), gear = JSON.stringify(v.gear);
+  const hero = stops[0].at;
+  for (const q of ['where','up','help','news'] as const) expect(line.answer(d,q,hero,0,actor).text.length).toBeGreaterThan(5);
+  expect(line.request).toBeUndefined();
+  line.answer(d,'take',hero,0,actor);
+  expect(line.request).toMatchObject({ kind:'round',id,step:0 });
+  expect(line.hand(d,actor)).toBeNull();
+  const tick = (step: number) => {
+    const feet = stops[step+1]!.at;
+    for (let i=0; i<600; i++) {
+      const was = { ...actor.live.pos };
+      actor.tick(.05,i*.05,feet,line.request);
+      line.advance(.05,d,actor,feet,true,0);
+      const to = actor.live.pos;
+      if (gap(to,was) > .21) throw Error('Skipped a step '+gap(to,was));
+      if (actor.ready) break;
+    }
+    const h = line.hand(d,actor);
+    expect(h).toMatchObject({ step, id });
+    expect(line.act(d,actor,{ ...feet,y:feet.y+4 },h!)).toBeNull();
+    expect(line.act(d,actor,feet,h!)).toBeTruthy();
+    expect(line.act(d,actor,feet,h!)).toBeNull();
+    kit.move(.6,true,actor.live.pos);
+  };
+  tick(0); expect(line.request).toMatchObject({ id,step:1 });
+  tick(1); expect(line.request).toBeUndefined();
+  expect(line.file.met[id]?.result).toBeTruthy();
+  expect(JSON.stringify(v.quests.save)).toEqual(story);
+  expect(JSON.stringify(v.gear)).toEqual(gear);
+  actor.tick(.05,42,hero);
+  expect(actor.ready).toBe(false);
+  actor.end(); kit.end();
+  expect([...guestsIn(scene)]).toHaveLength(0);
+  expect(scene.children).toHaveLength(0);
+});
+
+for (const cause of causes) it(cause+' needs an actual partner before a hold and releases the worker on departure', () => {
+  const box = new SaveShelf(), v = visit(box);
+  if (cause === 'runaway') v.quests.save.over.push({ id:'m19',how:'done' });
+  const life = streetLife(v), key = eventKey(cause);
+  expect(life.start(key,{ step:'warning', occurrence:1, due:600 })).toBe(true);
+  const id = partner[cause], d = duty(v,id)!;
+  expect(d.event?.id).toBe(cause);
+  const { at } = d.meeting, line = new Line(v,nav,()=>{}), a = Walker.make(nav,d,0);
+  expect(a).not.toBeNull();
+  const stand = { ...a!.live.pos };
+  line.answer(d,'take',at,0,a!);
+  expect(atEnd(v,cause)).toBe(false);
+  for (let i=0; i<400 && !line.helping; i++) {
+    a!.tick(.05,i*.05,at,line.request);
+    line.advance(.05,d,a!,at,true,0);
+  }
+  expect(gap(stand,a!.live.pos)).toBeGreaterThan(.55);
+  expect(line.helping).toBe(true);
+  expect(atEnd(v,cause)).toBe(true);
+  expect(life.read(key)).toMatchObject({ step:'warning', paid:[] });
+  line.advance(.05,d,a!,at,false,0);
+  expect(atEnd(v,cause)).toBe(false);
+  v.keep();
+  const again = box.visit();
+  expect(atEnd(again,cause)).toBe(false);
+  line.answer(d,'bye',at,0,a!);
+  expect(line.request).toBeUndefined();
+  expect(atEnd(v,cause)).toBe(false);
+  expect(life.read(key)?.result).toBeUndefined();
+});
+
+it('one voluntary first turn expires on arrival, phase change and goodbye without changing the tracked job', () => {
+  const v = visit(), life = streetLife(v), line = new Line(v,nav,()=>{});
+  const q = duty(v,'spare-coil')!, hero = q.strip.stops[0].at, tracked = v.quests.save.tracked;
+  expect(replies).toHaveLength(6);
+  const via = directions(v,nav,hero,0,q,'where').turn!;
+  expect(line.turn).toBeUndefined();
+  expect(line.choose(via,hero,q)).toBe(true);
+  expect(v.quests.save.tracked).toBe(tracked);
+  line.checkTurn(via.corner,q);
+  expect(line.turn).toBeUndefined();
+  expect(line.choose(via,hero,q)).toBe(true);
+  line.answer(q,'bye',hero,0);
+  expect(line.turn).toBeUndefined();
+  expect(line.choose(via,hero,q)).toBe(true);
+  life.start('event/blackout',{ step:'warning', occurrence:1, due:360 });
+  line.checkTurn(hero,duty(v,'spare-coil'));
+  expect(line.turn).toBeUndefined();
+  expect(line.request).toBeUndefined();
+});
+
+it('the city part keeps listening optional, preserves the dial and rejoins at the last physical handoff', () => {
+  const box = new SaveShelf(), v = visit(box), file = v.file.mine.get(wire);
+  const site = counters().find(c => c.district === 'hum-street')!, scene = new Scene();
+  const hero = { pos:{ ...site.at }, vel:{ x:0, y:0, z:0 } }, notes: string[] = [];
+  const set = new Group();
+  set.name = 'radio'; set.position.copy(site.foot); set.userData.tuning = () => {};
+  scene.add(set);
+  let offers: readonly Offer[] = [], page: Page | undefined;
+  const o = {
+    place:'city', calm:true, input:{ blocked:false }, game:{ scene, hero, cam:{ yaw:0 } },
+    visit:v, clock:v.city.clock, fight:{ nav, fighter:{ down:false }, fighting:false },
+    mmo:{ pin() {}, note(n: { text:string }) { notes.push(n.text); } },
+    offers(list: readonly Offer[]) { offers = list; },
+    menu(open: (shut: () => void) => Page) { page = open(() => { page = undefined; }); },
+    soon() {},
+  };
+  const run = cityLine.begin(o as unknown as Zone)!;
+  const act = (p:Page, label:string) => p.rows().find((r):r is Act => 'act' in r && r.act === label)!.do();
+  const go = (p:Page, label:string) => p.rows().find((r):r is Go => 'go' in r && r.go === label)!.open();
+  const tick = (n=1) => { for (let i=0; i<n; i++) { o.clock.tick(.05); run.tick(.05); } };
+  try {
+    run.early(); tick();
+    expect(set.getObjectByName('Street Wire · handset')).toBeTruthy();
+    expect(offers[0]?.id).toBe('wire-handset');
+    offers[0]!.press();
+    expect(page!.rows()[0]).toMatchObject({ text:expect.stringContaining('city characters') });
+    expect(file).toEqual(wire.fresh());
+    act(page!,'Join the local line');
+    const book = wireRows()[0]!.open(), coil = go(book,'Spare Coil');
+    for (const [q,word] of replies) {
+      if (q === 'take' || q === 'bye') continue;
+      expect(go(coil,word).rows()[0]).toMatchObject({ text:expect.any(String) });
+    }
+    expect(file.met).toEqual({});
+    expect(file.end).toBeUndefined();
+    go(coil,"I'll take this end.");
+    expect(file.end).toMatchObject({ id:'spare-coil', step:0 });
+    hero.pos = { ...site.radio }; tick();
+    expect(offers).toHaveLength(0);
+    const d = duty(v,'spare-coil')!;
+    hero.pos = { ...d.meeting.at }; tick(200);
+    expect(notes).toHaveLength(1);
+    expect(offers[0]?.word).toBe('Turn the spare contact');
+    act(book,'Keep the line quiet');
+    offers[0]!.press();
+    expect(file.end).toMatchObject({ step:1 });
+    expect(notes).toHaveLength(1);
+    expect(v.keep()).toBe('kept');
+    act(book,'Leave the line'); tick();
+    expect(file.end).toBeUndefined();
+    expect(scene.children).toEqual([set]);
+    o.calm = false; tick();
+    expect(wireRows()).toHaveLength(0);
+    expect(offers).toHaveLength(0);
+  } finally { run.end(); }
+  expect(wireRows()).toHaveLength(0);
+  expect([...guestsIn(scene)]).toHaveLength(0);
+  expect(set.children).toHaveLength(0);
+  const restored = box.copy().visit(), line = new Line(restored,nav,()=>{});
+  expect(line.file).toMatchObject({ quiet:true, on:true, end:{ id:'spare-coil', step:1 } });
+  const d = duty(restored,'spare-coil')!, a = Walker.make(nav,d,0)!;
+  expect(line.hand(d,a)).toBeNull();
+  const last = d.strip.stops[2].at;
+  for (let i=0; i<240; i++) {
+    a.tick(.05,i*.05,last,line.request);
+    line.advance(.05,d,a,last,true,0);
+  }
+  const hand = line.hand(d,a)!;
+  expect(hand.word).toBe('Test the second lamp');
+  expect(line.act(d,a,last,hand)).toContain('Both steady');
+  expect(line.request).toBeUndefined();
+});
+
+it('solo latches work on a quiet day without inventing a conversation or joint result', () => {
+  const v = visit(), line = new Line(v,nav,()=>{}), d = duty(v,'hook-eye')!;
+  line.set(false,true);
+  line.solo(d);
+  for (const stop of d.strip.stops.slice(1)) {
+    const hand = line.hand(d,undefined)!;
+    expect(line.act(d,undefined,stop.at,hand)).toBeTruthy();
+  }
+  expect(line.request).toBeUndefined();
+  expect(line.file.met).toEqual({});
+});
