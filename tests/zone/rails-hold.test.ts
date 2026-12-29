@@ -38,7 +38,7 @@ import { drawnFloors, floorsIn, spotsOf, type Hole } from '../../tools/zone/find
 import { stoppedIn } from '../../tools/zone/find-steps';
 import { NOBODYS } from '../../src/zone/city/side-rails';
 import { touched } from '../../tools/zone/touched.ts';
-import { areasOf, bareIn, gapsIn, railsIn, type Bare, type Gap, type Rail } from '../../tools/zone/find-rails';
+import { areasOf, bareIn, gapsIn, guardRows, railsIn, type Bare, type Gap, type Rail } from '../../tools/zone/find-rails';
 
 vi.mock('../../src/look/pictures', () => ({ compressed: async () => new THREE.Texture(), pictureAt: async () => new THREE.Texture() }));
 /** so many pieces of one district are leapt at in the everyday run, spread over all of it: with 24 the run took 189 s */
@@ -193,7 +193,7 @@ function floorsOf(card: Card, place: Place): string[] {
 }
 for (const card of tried) test.skipIf(!existsSync(path) || !!env.LIST || !!env.DROPS || !!env.RUNS || !!env.GAPS || !!env.DRAWN || !!env.STEPS || !!env.WALKIN || !due(card))(`${card.id}: a leap at a railing does not take him over it, and there is a floor where one is drawn`, async () => {
   // (the railings are found before the file's edges stand: which of them need one is then its own question)
-  const { place, all } = await placeOf(card), floors = env.BAKE || env.BARE ? null : floorsOf(card, place); if (env.FLOORS) { thickOf(card, place, all); return; } const rails = railsIn(card, all, place, nav); if (env.BAKE) rows[card.id] = rails.filter((r) => !r.held).map((r) => r.edge);
+  const { place, all } = await placeOf(card), floors = env.BAKE || env.BARE ? null : floorsOf(card, place); if (env.FLOORS) { thickOf(card, place, all); return; } const rails = railsIn(card, all, place, nav); if (env.BAKE) rows[card.id] = rails.flatMap((r) => guardRows(r, place, nav));
   const laid = Object.values(rows).flat().map(edge).filter((b) => near(b, areasOf(card)));
   // (all of them, not only those that he leaps at)
   /* (the bodies laid along a drawn railing need none, by a tool or by a district's own `bar`, level and 1.1 m high: the neighbours' as well: one sees them and cannot walk through, and whoever leaps over one, leaps) */ const seenOnes = [...(await Promise.all(round(card).map((c) => bodiesOf(c.id)))).flat(), ...all.filter((b) => b.hull && !b.edge && Math.abs(b.hy - .55) < .01)], along = (r: Rail): boolean => seenOnes.some((b) => { const q = spread(b); return Math.abs(r.x - q.x) < q.hx + .3 && Math.abs(r.z - q.z) < q.hz + .3 && Math.abs(r.foot - (q.y - q.hy)) < 2 * q.hy; });

@@ -5,6 +5,7 @@ import type { Place, Solid } from '../../src/core/place';
 import { DIRS } from '../../src/ground/flat-nav';
 import type { TileNav } from '../../src/ways/nav';
 import type { Vec } from '../../src/core/hook';
+import { M } from '../../src/metrics';
 import type { Box, Card } from '../../src/zone/city/district';
 import type { Row } from '../../src/zone/city/edges';
 
@@ -55,6 +56,31 @@ export function under(nav: TileNav, [x, y, z, half, high, deg]: Row): number {
   const a = deg * Math.PI / 180, o = [Math.sin(a), Math.cos(a)] as const, floorAt = (px: number, py: number, pz: number): number | null => { const f = nav.nearest({ x: px, y: py, z: pz }, .7); return f && Math.hypot(f.x - px, f.z - pz) < .45 ? f.y : null; };
   for (let up = 1.6; up < high + .3; up += .4) for (const t of [-.8, 0, .8]) { const px = x + o[1] * half * t, pz = z - o[0] * half * t, [p, q] = [.7, -.7].map((d) => floorAt(px + o[0] * d, y + up, pz + o[1] * d)); if (p != null && q != null && Math.abs(p - q) < .5 && Math.min(p, q) > y + 1.2) return Math.min(p, q) - y - .3; }
   return Infinity;
+}
+
+/** A landing above one end of a sloping rail lowers its whole edge. When
+ * the centre is still open, a second jump can clear it and miss the landing
+ * entirely. Keep the short edge under both ends. Only extend its middle
+ * where the actual ceiling AND the walking map leave room. */
+export function guardRows(r: Rail, { phys }: Place, nav: TileNav): Row[] {
+  if (r.held) return [];
+  const rows = [r.edge];
+  const [x, y, z, half, high, deg] = r.edge;
+  const top = round(r.foot + M.doubleJumpApex + M.stepHeight - y);
+  const middle = round(M.bodyRadius + .12);
+  if (high >= top || half < middle + 2 * M.bodyRadius) return rows;
+  // This case concerns a floor at the end. Never undo the cap imposed
+  // by a low physical ceiling over the centre of the rail.
+  if (under(nav, [x, y, z, half, top, deg]) > high + .02 ||
+      under(nav, [x, y, z, middle, top, deg]) < top) return rows;
+  const a = deg * Math.PI / 180, dx = Math.sin(a), dz = Math.cos(a);
+  for (const side of [-middle, 0, middle]) for (const depth of [-.18, 0, .18]) {
+    const u = x + dz * side + dx * depth, v = z - dx * side + dz * depth;
+    if (phys.cast(u, y + high, v, 0, 1, 0, top - high + .30, G_WORLD | G_PLATFORM)) return rows;
+  }
+  // A small overlap keeps a rounded foot from catching the joint.
+  rows.push([x, round(y + high - .05), z, middle, round(top - high + .05), deg]);
+  return rows;
 }
 
 /** An open piece of edge between the end of one railing and the next railing or wall */
