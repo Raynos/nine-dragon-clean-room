@@ -49,6 +49,38 @@ function heads(make: Make): Move {
   }, [0,.88,0]);
   return t => { jaws.rotation.x = -.045 * (1+Math.sin(t*2)); };
 }
+// The rail is the hinge. Both ties loop over its 28 mm radius. Pleats widen
+// below a narrow waist, so the bottom can catch light when a cook lifts a corner.
+function apron(s: Shape, i: number): void {
+  const p = [cloth(.027,.07,.153), cloth(.034,.14,.101), cloth(.24,.028,.025)][i]!;
+  const tape = cloth(.51,.362,.217), denim = cloth(.038,.086,.125);
+  const cut = (x: number, y: number, pleat = 0): V3 => [x,y, .03+pleat];
+  const face = (a: V3,b: V3,c: V3,d: V3,fabric: Paint) => {
+    s.quad(a,b,c,d,fabric); s.quad(a,d,c,b,fabric);
+  };
+  for (const k of [-1,1]) {
+    s.tube([[k*.066,-.187,.041],[k*.043,-.043,.037],[k*.031,.023,.029],
+      [k*.031,.039,-.016],[k*.035,-.021,-.044],[k*.064,-.175,.017]],.009,tape,6);
+    s.tube([[k*.066,-.184,.026],[k*.066,-.184,.048]],.011,brass,8,true);
+  }
+  face(cut(-.132,-.45),cut(.132,-.45),cut(.081,-.16),cut(-.081,-.16),p);
+  s.tube([cut(-.08,-.16),cut(.08,-.16)],.006,tape,5);
+  for (let n = 0; n < 6; n++) {
+    const hem = (j: number) => cut(.049*(j-3), -.89-.01*i-.009*Math.sin(i+j), j%2 ? .021 : -.011);
+    const seam = (j: number) => cut(.044*(j-3), -.45);
+    face(hem(n),hem(n+1),seam(n+1),seam(n),p);
+    s.tube([hem(n),hem(n+1)],.004,tape,5);
+  }
+  s.box([-.144,-.473,.013],[.144,-.443,.04],tape);
+  s.box([-.076,-.724,.041],[.079,-.59,.053],i===2 ? denim : tape,{bevel:.005});
+  const thread = i===2 ? rice : ink;
+  s.tube([[-.033,-.655,.058],[-.02,-.696,.058],[.031,-.679,.058],[.031,-.616,.058]],.008,thread,5);
+  for (let j=0;j<5;j++) {
+    const x = -.065+.027*j;
+    s.tube([[x,-.604,.057],[x+.016,-.604,.057]],.0025,thread,5);
+  }
+}
+
 function till(make: Make, aprons: boolean): Move {
   make(s => {
     for (const x of [-.47,.47]) {
@@ -70,21 +102,13 @@ function till(make: Make, aprons: boolean): Move {
     }
   });
   const item = make(s => {
-    if (aprons) for (let i = 0; i < 3; i++) s.at([(i-1)*.302,0,.027*i],i*4-4,() => {
-      const p = [ink, jade, red][i]!;
-      s.tube([[-.088,-.189,0],[0,.036,0],[.088,-.189,0]],.012,rice,6);
-      s.box([-.092,-.483,-.012],[.092,-.154,.015],p,{bevel:.008});
-      s.box([-.148,-.91,-.014],[.148,-.438,.018],p,{bevel:.008});
-      s.box([-.164,-.48,.018],[.164,-.442,.024],rice);
-      s.box([-.087,-.732,.017],[.089,-.59,.023],rice);
-      s.tube([[-.033,-.655,.027],[-.02,-.696,.027],[.031,-.679,.027],[.031,-.616,.027]],.008,ink,5);
-    });
+    if (aprons) for (let i = 0; i < 3; i++) s.at([(i-1)*.302,0,0],i*4-4,() => apron(s,i));
     else {
       s.tube([[-.341,0,.01],[.341,0,.01]],.058,rice,9,true);
       s.box([-.286,-.253,.037],[.286,.015,.051],rice);
       for (const x of [-.18,0,.18]) s.box([x-.047,-.145,.052],[x+.047,-.081,.058],red);
     }
-  },[0,aprons ? 1.32 : .62,.076]);
+  },[0,aprons ? 1.32 : .62,aprons ? 0 : .076]);
   return (t,h,latch) => { item.rotation.x = -.04-.1*latch - h*.43 - .027*Math.sin(t*1.67); };
 }
 
