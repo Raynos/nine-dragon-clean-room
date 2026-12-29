@@ -7,7 +7,7 @@ import { record } from '../../tools/v3/journey-save.mjs';
 // normalize or merge a partial save with data from a previous run.
 const order = [
   'm1', 'm2-king', 'm2', 'm3', 'm4', 'm5', 'm6-one-stair', 'm6',
-  'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16',
+  'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17',
 ];
 test('the retained normal campaign can be read from boarding to ' + order.at(-1), () => {
   let before = 0, lastXp = 0;
