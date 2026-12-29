@@ -67,7 +67,7 @@ fills('door', (b, f, bay, { level }) => {
   if (f.lit > 0 && !open) b.walls.box([-.07, high + .13, .06], [.07, high + .29, .2], { scan: 'plain', tint: doorPlan(bay.seed, false).light, glow: .3 + .4 * f.lit }, { skip: 'z' });
   if (level === 0) {
     const from = b.walls.panes.length;
-    doorway(b.walls, { seed: bay.seed, open, wide, high, hall: !bay.shortHall, clear: open });
+    doorway(b.walls, { seed: bay.seed, open, wide, high, hall: !bay.shortHall, clear: open, plan: bay.sheltered ? { hood: 'none', lamp: 'tube' } : undefined });
     if (open && bay.shortHall) b.walls.pane({ at: [-wide / 2, 0, -.44], wide, tall: high, room: ROOMS.corridor, lit: .8 });
     shows(b.walls, from, bay.seed, { lit: .8, hue: 1 });
     return;
@@ -75,7 +75,7 @@ fills('door', (b, f, bay, { level }) => {
   if (open) b.walls.pane({ at: [-wide / 2, 0, -.25], wide, tall: high, room: ROOMS.corridor, lit: .8, colour: [1, 0, seedOf(bay.seed)] }); else b.walls.quad([-wide / 2, 0, -.12], [wide / 2, 0, -.12], [wide / 2, high, -.12], [-wide / 2, high, -.12], p('metal-green', [1.4, 1.5, 1.3], { wet: .2, grime: .7 }));
 });
 fills('shop', (b, f, bay, { level, deep }) => {
-  const { wide, high } = bay.hole!, s = b.walls, from = s.panes.length, look = { room: SELLS[f.trade].room, lit: 1, hue: SELLS[f.trade].light[2] > .9 ? 2 : hash(bay.seed + 4) < .5 ? 0 : 1, somebody: hash(bay.seed + 5) < .6 }; if (level === 0) { shopfront(s, { seed: bay.seed, canopy: !bay.insetCounter, open: true, wide, high, trade: f.trade, deep: Math.min(1.35, deep) }); shows(s, from, bay.seed, look); return; }
+  const { wide, high } = bay.hole!, s = b.walls, from = s.panes.length, look = { room: SELLS[f.trade].room, lit: 1, hue: SELLS[f.trade].light[2] > .9 ? 2 : hash(bay.seed + 4) < .5 ? 0 : 1, somebody: hash(bay.seed + 5) < .6 }; if (level === 0) { shopfront(s, { seed: bay.seed, canopy: !bay.insetCounter && !bay.sheltered, open: true, wide, high, trade: f.trade, deep: Math.min(1.35, deep) }); shows(s, from, bay.seed, look); return; }
   s.pane({ at: [-wide / 2, 0, -.28], wide, tall: high, room: look.room, lit: 1 }); shows(s, from, bay.seed, look); s.box([-wide / 2, 0, -.26], [wide * .22, .92, -.02], SELLS[f.trade].counter, { skip: 'zxy' });
 });
 
@@ -88,7 +88,7 @@ hangs('washing', (b, it, _, { level }) => {
   b.at([0, it.high * .6, 0], 0, () => { poles(b.washing, b.walls, { seed: it.seed, wide: it.wide, out: it.out, near: level === 0 ? 1 : 0, rows: 1 }); });
 });
 hangs('board', (b, it, _, { level }) => {
-  if (it.high < .24) return; const id = it.word ?? SELLS[it.trade ?? 'tea'].word, s = b.walls, from = s.boards.length; if (level === 0) shopBoard(s, id, { wide: it.wide, seed: it.seed, tall: it.high, lit: !!it.lit });
+  if (it.high < .24) return; const id = it.word ?? SELLS[it.trade ?? 'tea'].word, s = b.walls, from = s.boards.length; if (level === 0) shopBoard(s, id, { wide: it.wide, seed: it.seed, tall: it.high, lit: !!it.lit && !it.selfLit });
   else { const W = Math.min(it.wide - .3, (it.high - .14) * signShape(id)), H = W / signShape(id); s.box([-it.wide / 2, 0, 0], [it.wide / 2, it.high, .1], p('wood-dark', [1.2, .5, .35], { grime: .5 }), { skip: 'zxXy' }); s.board({ id, at: [-W / 2, (it.high - H) / 2, .105], wide: W, tall: H, glow: 0 }); }
   if (it.lit) for (let i = from; i < s.boards.length; i++) s.boards[i] = { ...s.boards[i]!, glow: .6 };
 });

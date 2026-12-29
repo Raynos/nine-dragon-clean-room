@@ -16,7 +16,7 @@ import { rooms as school } from '../../src/districts/bell-school/site';
 import { rooms as linen } from '../../src/districts/linen-walk/site';
 import { rooms as moon } from '../../src/districts/moon-yard/site';
 import { courts } from './survey-courts';
-import { lower, railway, streets } from './survey-doors';
+import { lower, railway, streets, village } from './survey-doors';
 // @ts-expect-error Offline triangle inspection is shared with the volume tool.
 import { indexSites } from '../../tools/survey/v3/rooms/surfaces.mjs';
 
@@ -143,11 +143,21 @@ test('the old electric repair screen intersects the cotton gate and all three re
   }
   expect(points).toHaveLength(507);
   expect(all).toHaveLength(407);
+  for (const group of await streets(village)) for (const q of group.rooms) {
+    all.push(q);
+    points.push(mouth(q));
+    if (q.rear) points.push(mouth(q, true));
+  }
+  expect(points).toHaveLength(596);
+  expect(all).toHaveLength(480);
   points.push(...all.map(roomVolume));
   const bays = nearby(points);
   const original = inspect(bays, points, false, true);
   for (const id of ['tongue-court-cotton', 'sampan-steps-kickboard', 'tile-post-pearl'])
     expect(original.hit.some(hit => hit.startsWith(id + ' ')), id).toBe(true);
+  for (const id of ['brace-ends-split', 'coin-steps-penny-turn', 'knot-houses-knuckle', 'fine-wire-peel',
+    'fine-wire-bowl', 'knot-houses-cross', 'fine-wire-winder'])
+    expect(original.hit.some(hit => hit.startsWith(id + ' room ')), id).toBe(true);
   const desktop = inspect(bays, points, false), phone = inspect(bays, points, true);
   expect(desktop.n).toBeGreaterThan(10000);
   expect(phone.n).toBeGreaterThan(10000);

@@ -37,6 +37,8 @@ export type FillName = Fill['is'];
 
 /** What hangs on a bay: x and y from the bay's lower middle, m. A bay may have several */
 export interface Hung {
+  /** The lettering lights itself under the slab. No lamp arm over the edge. */
+  selfLit?: true;
   /** (things) awning, sign, board, washing, plant, lamp; (fronts) cage, hood, airbox, pipe */
   is: 'awning' | 'sign' | 'board' | 'washing' | 'plant' | 'lamp' | 'cage' | 'hood' | 'airbox' | 'pipe';
   x: number; y: number; /** m: along the wall, up, and out of it */ wide: number; high: number; out: number; seed: number;
@@ -52,6 +54,8 @@ export interface Bay {
   shadeFrom?: number;
   /** Clearance for the distant model’s shop counter beside a walk-in. */
   insetCounter?: true;
+  /** Another house shelters the entrance where a projecting hood would go. */
+  sheltered?: true;
   /** A shared partition leaves less depth for the painted recess behind this pane. */
   reveal?: number;
   /** The opposite apartment precludes the kit's 3.6 m hallway. */

@@ -69,7 +69,7 @@ export class Passages {
   constructor(rooms: readonly Room[], sills: readonly Interior[]) {
     for (const s of sills) {
       if (!s.apron) continue;
-      const [x, , z] = s.centre, r = s.deep + s.apron + 3;
+      const [x, , z] = s.centre, r = Math.max(Math.hypot(s.deep, s.half), s.deep + s.apron) + 3;
       for (let i = index(x - r); i <= index(x + r); i++) for (let j = index(z - r); j <= index(z + r); j++) {
         const k = key(i, j), l = this.approaches.get(k);
         if (l) l.push(s); else this.approaches.set(k, [s]);
@@ -109,25 +109,28 @@ export class Passages {
   // At an oblique junction a bay can be clear of the room itself but
   // still overhang its short approach. Test the actual projecting slab
   // against the oriented front (and any return) on all four ground axes.
-  private projects(f: Front, b: Bay, left: number, bottom: number, width: number, high: number, out: number): boolean {
+  private projects(f: Front, b: Bay, left: number, bottom: number, width: number, high: number, out: number, mount = f.before ?? 0): boolean {
     const half = width / 2, depth = out / 2;
-    const [x, y, z] = inCity(f, [b.x + left + half, b.y + bottom, (f.before ?? 0) + depth]);
+    const [x, y, z] = inCity(f, [b.x + left + half, b.y + bottom, mount + depth]);
     const near = this.approaches.get(key(index(x), index(z)));
     if (!near) return false;
     const a = f.turn * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
     return near.some(t => {
       const [cx, cy, cz] = t.centre;
-      if (y > cy + 2.53 || y + high < cy + .06) return false;
+      if (y > cy + t.high || y + high < cy + .06) return false;
       const side = (x - cx) * t.cos - (z - cz) * t.sin;
       const out = (x - cx) * t.sin + (z - cz) * t.cos;
-      const across = t.apron!, reach = 1;
       const u = c * t.cos + s * t.sin, v = s * t.cos - c * t.sin;
       const ux = Math.abs(u), vx = Math.abs(v);
-      if (Math.abs(side) > across + ux * half + vx * depth) return false;
-      const meets = (d: number) => Math.abs(d) < reach + vx * half + ux * depth &&
+      const meets = (d: number, across: number, reach: number) => Math.abs(side) < across + ux * half + vx * depth &&
+        Math.abs(d) < reach + vx * half + ux * depth &&
         Math.abs(u * side - v * d) < half + ux * across + vx * reach &&
         Math.abs(v * side + u * d) < depth + vx * across + ux * reach;
-      return meets(out - t.deep - .475) || !!t.through && meets(out + t.deep + .475);
+      // A counter or gallery can face the side wall of a built-out
+      // workshop without sharing either its opening or its wall cut.
+      if (meets(out, t.half - .025, t.deep - .075)) return true;
+      return y <= cy + 2.53 && (meets(out - t.deep - .475, t.apron!, 1) ||
+        !!t.through && meets(out + t.deep + .475, t.apron!, 1));
     });
   }
   // A room on a perpendicular or opposite wall may be behind a bay,
@@ -185,9 +188,14 @@ export class Passages {
     // approximation needs a narrower ledge at the opposite sill too.
     if (b.fill.is === 'shop' && this.projects(f, b, h.x + .03 * h.wide, h.y, h.wide * .69, .92, .3))
       return { ...b, insetCounter: true };
+    // The page kit adds braces beyond the shop or the door. Its near
+    // replacement in the worker can arrive a frame later.
+    if (b.fill.is === 'shop' && this.projects(f, b, h.x - .25, h.y + h.high - .49, h.wide + .5, .8, 1.34) ||
+        b.fill.is === 'door' && this.projects(f, b, h.x - .32, h.y + h.high + .12, h.wide + .64, .65, .78))
+      return { ...b, sheltered: true };
     // Keep the occupied workshop and its lamp behind a full-height pane.
     // Neither a hanging rail nor the washing on it fits at this junction.
-    if (b.fill.is === 'balcony' && this.projects(f, b, b.wide * .06, h.y - .18, b.wide * .88, 1.21, .96))
+    if (b.fill.is === 'balcony' && this.projects(f, b, b.wide * .06, h.y - .34, b.wide * .88, 1.42, .96))
       return { ...b, fill: { is: 'window', kind: 'wide', behind: b.fill.behind },
         hung: b.hung.filter(q => q.is !== 'washing') };
     return b;
@@ -197,6 +205,8 @@ export class Passages {
     // It can come from the storey above or across a narrow lane.
     // A window cage on the opposite wall can reach the same threshold.
     const hung = b.hung.filter(item => {
+      if (item.is === 'hood' || item.is === 'awning')
+        return !this.projects(f, b, (b.wide - item.wide) / 2 + item.x, item.y - .1, item.wide, item.high + .2, item.out, 0);
       if (item.is !== 'airbox' && item.is !== 'cage') return true;
       const [x, y, z] = inCity(f, [b.x + b.wide / 2 + item.x, b.y + item.y, .28]);
       const list = this.approaches.get(key(index(x), index(z)));
@@ -209,7 +219,14 @@ export class Passages {
         return low < cy + 2.53 && Math.abs(u) < s.apron! + item.wide / 2 + .13 && (v > 0 || s.through) && Math.abs(Math.abs(v) - s.deep - .5) < 1.56;
       });
     });
-    return hung.length === b.hung.length ? b : { ...b, hung };
+    // The bent tube above a lit sign extends 28 cm into the next storey.
+    // Keep the sign and its lit lettering even at a low ceiling.
+    for (let i = 0; i < hung.length; i++) {
+      const q = hung[i]!;
+      if (q.is === 'board' && q.lit && this.projects(f, b, (b.wide - q.wide) / 2 + q.x, q.y + q.high, q.wide, .29, .62, 0))
+        hung[i] = { ...q, selfLit: true };
+    }
+    return hung.length === b.hung.length && hung.every((q, i) => b.hung[i] === q) ? b : { ...b, hung };
   }
   bays(f: Front): readonly Bay[] {
     const cuts = this.bands(f);
@@ -223,9 +240,9 @@ export class Passages {
     let bays = f.bays;
     for (const q of cuts) bays = bays.flatMap(b => trim(b, q));
     return close ? bays.map(b => {
-      const q = b.fill.is === 'shop' || b.fill.is === 'balcony' ? this.setback(f, b) : b;
+      const q = b.fill.is === 'shop' || b.fill.is === 'balcony' || b.fill.is === 'door' ? this.setback(f, b) : b;
       const r = q.hole ? this.fit(f, q) : q;
-      return r.hung.some(h => h.is === 'airbox' || h.is === 'cage') ? this.clears(f, r) : r;
+      return r.hung.length ? this.clears(f, r) : r;
     }) : bays;
   }
 }
