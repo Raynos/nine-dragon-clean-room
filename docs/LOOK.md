@@ -31,6 +31,7 @@ Keep the crooked silhouette, violet light in the shafts, the dry edges under cov
 | §9.3, §9.4, §9.5b | M6 stair and the two half-storey drops | One amber route cue per action. Clear Stop on first shield contact, reserve Slide for the charge. Keep the 0.30 m checkpoint drop, 0.15 rad shallower tilt and 0.05 easing until landing. Check incoming coverage through the corridor in all layouts. |
 | §5.5, §5.9 | Kite Roofs landings | Follow the physical red rail at the back of each switchback. Match a narrow solid crosspiece to the visible frame and keep the upper bridge open. Test dodges above and below the turn. |
 | §7.1, §7.2, §7.10, §8.1 | Night Market close residents | Preserve rigged heads, hair, eyes, jaw and work poses. Start with 16 bodies, six fine, 512 px faces and 256 on phone. Check 12 m hold and eye distance, cold and warm, first sight and after 2 s. Keep distant instancing and never leave an untextured silhouette at arm’s length. |
+| §1.2, §1.4, §1.4b–c, §9.5 | Behind, Whole and Joined bounds | 64 m cells, 3,000-index gap, 160 × 90 depth, six answers, four draws and 0.2 m margin. Keep translated bounds through uploads and refills. Check empty slots, paired lens and shadow passes with original M20 framing. |
 
 These are starting values. Verify with the live candidate and independent eyes before signing any view. The V3 build uses Codex 6.3 teammates at the owner's request, one shared browser slot and one shared build and test slot. Keep the reviewer independent of the builder.
 
