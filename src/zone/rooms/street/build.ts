@@ -122,8 +122,14 @@ export function buildWalk(f: Frame, { sections, flights, plan, limit }: BuiltGal
     if (kind !== 'rail') { f.section(section, style); continue; }
     const [x, y, z] = lo, [X, , Z] = hi;
     const side = (x + X) / 2, back = (z + Z) / 2;
-    const drop = Math.abs(side - limit) < .01 ? 'X' : Math.abs(side + limit) < .01 ? 'x' :
+    let drop: Drop | undefined = Math.abs(side - limit) < .01 ? 'X' : Math.abs(side + limit) < .01 ? 'x' :
       Math.abs(back - plan.walk) < .01 ? 'Z' : Math.abs(back + plan.depth + plan.walk) < .01 ? 'z' : undefined;
+    if (!drop && y < .01) {
+      // The first pair of stairs has no lower landing to catch a jump
+      // into the empty half of the stairwell. Keep the ascent itself open.
+      if (X - x > .6) drop = back < -plan.depth / 2 ? 'Z' : 'z';
+      else if (Z - z > plan.depth - .2) drop = side > 0 ? 'x' : 'X';
+    }
     f.rail(lo, hi, style.rim, drop, y + STOREY + .01 < plan.rows.length * STOREY ? STOREY - 1.23 : 8);
   }
   for (const flight of flights) {

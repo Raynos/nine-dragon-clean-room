@@ -6,7 +6,7 @@ import { FIRST, starts } from './site';
 
 const crossings = [
   ...starts.map(z => ({ z, half: 1.275, floor: FIRST, top: FIRST + 3.18 })),
-  { z: -119.35, half: .94, floor: 331.5, top: Infinity },
+  { z: -119.35, half: .94, floor: 331.5, top: 333.52 },
 ];
 
 export function openCrossings(b: Solid): Solid[] {
