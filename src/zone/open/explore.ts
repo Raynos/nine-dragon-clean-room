@@ -2,7 +2,7 @@
 // the street, and the hidden things round it are on his map from then on. Coins are his at once; a thing to wear falls before his feet.
 import * as THREE from 'three/webgpu';
 import { cameraPosition, float, positionWorld, smoothstep, time, uv, vec3 } from 'three/tsl';
-import type { Lens, Playing } from '../../../pages/one/types';
+import { lookout } from '../../actors/camera-lookout';
 import type { Vec } from '../../core/hook';
 import type { Physics } from '../../core/physics';
 import { Rng } from '../../core/rng';
@@ -18,9 +18,7 @@ import type { Offer, Part } from '../open';
 import { errand, foePay, pocket } from '../pay';
 import { metAt } from '../reach';
 
-/** the look out over the street: how long it takes (s), how far behind him and over his feet the lens is (m) */
-const LOOK = { secs: 5, back: 3, up: 2.5, side: 0.7, fov: 55 } as const, BOX = 0.35;
-const ease = (k: number): number => k * k * (3 - 2 * k);
+const BOX = 0.35;
 const free = (): THREE.MeshBasicNodeMaterial => new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false });
 
 /** seen from the street: how high the light over a viewpoint stands (m), how wide a glint is at hand, and at least of its distance */
@@ -53,15 +51,6 @@ class Lights {
 
 /** He has that mission before him and has not begun it: he is at its first step still */
 export const unbegun = (q: { done(id: string): boolean; step(id: string): { id: string } | null; book: { get(id: string): { steps: readonly { id: string }[] } | undefined } }, id: string): boolean => { const now = q.step(id); return !!now && !q.done(id) && now.id === q.book.get(id)?.steps[0]?.id; };
-
-/** the lens swings round behind him while he looks out */
-function looks(v: View, at: Vec): Playing {
-  let t = 0; const lens = (dt: number): Lens => {
-    t = Math.min(LOOK.secs, t + dt); const k = ease(t / LOOK.secs), a = v.from + (v.to - v.from) * k, down = v.down ?? 0.1, x = Math.sin(a), z = Math.cos(a);
-    const eye = { x: at.x - x * LOOK.back - z * LOOK.side, y: at.y + LOOK.up, z: at.z - z * LOOK.back + x * LOOK.side }; return { eye, look: { yaw: a + Math.PI, pitch: -down }, fov: LOOK.fov, hero: true };
-  };
-  let over = 0, out = false; return { hands: 'none', tick: (dt) => { over += dt; return out || over >= LOOK.secs ? 'done' : 'on'; }, stop() {}, skip() { out = true; }, lens };
-}
 
 type Spot = { at: Vec; facing: number };
 /** where a find or a viewpoint is: said by itself, or a mark of the place */
@@ -118,7 +107,7 @@ export default {
       if ('base' in holds) haul.finds({ id: visit.gear.next++, base: holds.base, grade: holds.grade, level }, at); tells();
     };
     const out = (v: View, at: Vec): void => {
-      o.plays(looks(v, at), () => {
+      o.plays(lookout(v, at), () => {
         if (!keeps('view', v.id)) return; const level = haul.level, pay = { xp: errand('job', level).xp, coins: 0 }; visit.earner.take(pay); mmo.note({ type: 'found', name: v.name, word: 'Viewpoint', ...count('view') }); haul.gives(pay, v.name); tells();
       });
     };
