@@ -1,6 +1,7 @@
 import { Scene, type Mesh } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import type { Zone } from '../../src/zone/open';
+import { guestsIn } from '../../src/zone/people';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import lane from '../../src/zone/neighbourhood/station-road/orders';
 import { stub, STUB } from '../../src/zone/neighbourhood/station-road/stub';
@@ -58,7 +59,11 @@ test.each([false,true])('the two tickets, cursor, teeth and sheets stream with S
 for (const phone of [false,true]) test.each(['hatch','punch'])(
   'the same bridge carries the family or their clinic tickets, %s, phone '+phone,
   async choice=>{
-    const {visit,get,tick,press,street}=await load(phone);
+    const {visit,get,tick,press,street,scene}=await load(phone);
+    const guests = () => [...guestsIn(scene)].flatMap(q=>q.now(.03));
+    const ids = () => guests().map(v=>v.who.id);
+    tick(visit.city.clock.until(11));
+    for(const id of ['visitor/checker-kai','visitor/paster-lap','visitor/ka-yan'])expect(ids()).toContain(id);
     const lid=get('tin compass'), shutters=get('waiting shutters');
     const compass=lid.rotation.y;
     expect(shutters.scale.y).toBe(1);
@@ -69,6 +74,10 @@ for (const phone of [false,true]) test.each(['hatch','punch'])(
     expect(get('supper register').position.y).toBeCloseTo(257.84);
     press(1); press(choice==='hatch'?0:1);
     tick(visit.city.clock.until(20.18));
+    const atSupper = ids();
+    expect(new Set(atSupper).size).toBe(atSupper.length);
+    const joined = guests().filter(w=>w.pos.z<134 && w.pos.z>132).map(w=>w.who.id);
+    expect(joined.sort()).toEqual(choice==='hatch'?['visitor/ka-yan','visitor/paster-lap']:['visitor/clinic-worker']);
     expect(shutters.scale.y).toBe(choice==='hatch' ? .154 : 1);
     expect(get('two cups').visible).toBe(choice==='hatch');
     expect(get('two seats').visible).toBe(choice==='punch');
@@ -76,5 +85,7 @@ for (const phone of [false,true]) test.each(['hatch','punch'])(
     expect(get('two cups').visible).toBe(false);
     expect(get('two seats').visible).toBe(choice==='punch');
     expect(get('waiting hatch').visible).toBe(true);
+    expect(guests().filter(w=>w.pos.z<134 && w.pos.z>132)).toHaveLength(0);
     street.end();
+    expect([...guestsIn(scene)]).toHaveLength(0);
   });
