@@ -49,11 +49,18 @@ function opened() {
   };
 }
 
+// readGear restores the earned reward IDs in catalogue order. Compare their
+// multiplicity, leaving the order of equipped, bag and claim slots untouched.
+const gear = value => Array.isArray(value?.rewards)
+  ? { ...value, rewards: [...value.rewards].sort() }
+  : value;
+
 export function changed(expected, got) {
   const changes = [];
   if (!got.restored) changes.push('restoration in an empty profile');
   for (const key of ['level', 'xp', 'coins', 'gear', 'place', 'over', 'chose', 'flags', 'ease'])
-    if (!isDeepStrictEqual(expected[key], got[key])) changes.push(key);
+    if (!(key === 'gear' ? isDeepStrictEqual(gear(expected.gear), gear(got.gear))
+      : isDeepStrictEqual(expected[key], got[key]))) changes.push(key);
   const a = expected.at, b = got.at;
   if (!(Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z) < 3)) changes.push('position');
   return changes;

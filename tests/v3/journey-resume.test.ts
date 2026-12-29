@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { expect, test } from 'vitest';
+import { readGear } from '../../src/game/items';
 // @ts-expect-error Plain JavaScript from the walk harness.
 import { record } from '../../tools/v3/journey-save.mjs';
 // @ts-expect-error Plain JavaScript from the walk harness.
@@ -51,6 +52,20 @@ test('a fallback position or earlier inventory fails the Continue check', () => 
   expect(changed(expected, { ...got, at: { ...got.at, y: got.at.y + 3 } })).toEqual(['position']);
   for (const field of ['coins', 'level', 'xp', 'gear', 'ease', 'place', 'over', 'chose', 'flags'])
     expect(changed(expected, { ...got, [field]: null })).toEqual([field]);
+});
+
+test('Foundry rewards reopen in catalogue order while every item and slot stays intact', () => {
+  const file = JSON.parse(readFileSync(new URL('./journey/kept/m10.json', import.meta.url), 'utf8'));
+  const { expected } = continuation(file), gear = readGear(expected.gear);
+  const got = { ...expected, restored: true, gear };
+  expect(expected.gear.rewards).toEqual(['bell-runner', 'night-porter']);
+  expect(gear.rewards).toEqual(['night-porter', 'bell-runner']);
+  expect(changed(expected, got)).toEqual([]);
+  for (const rewards of [[], [gear.rewards[0]], [...gear.rewards, gear.rewards[0]]])
+    expect(changed(expected, { ...got, gear: { ...gear, rewards } })).toEqual(['gear']);
+  for (const field of ['claimBox', 'bag'] as const)
+    expect(changed(expected, { ...got, gear: { ...gear, [field]: [...gear[field]].reverse() } })).toEqual(['gear']);
+  expect(expected.gear.rewards).toEqual(['bell-runner', 'night-porter']);
 });
 
 test('normal Continue checks every earlier choice and flag even when the completion list survives', () => {
