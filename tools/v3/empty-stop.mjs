@@ -9,8 +9,11 @@ const size={desktop:[1440,900],portrait:[402,874],landscape:[874,402]}[layout];
 const work='tale/kitchen-line/empty-stop', secret='secret/kitchen-line/timetable';
 const start={
   order:[-176.6,250.17,1.12], blank:[-176.6,250.17,1.12], climb:[-181,250.17,-11.9],
-  call:[-163.4,269.47,-7.17], covered:[-171.19,250.17,-12.1], return:[-182.51,250.17,-3.27],
-  hand:[-168.22,250.17,-28.6],
+  call:[-163.4,269.47,-7.17], covered:[-171.19,250.17,-12.1],
+  relay:[-182.51,250.17,-3.27], table:[-182.51,250.17,-3.27],
+  hand:[-168.22,250.17,-28.6], ticket:[-168.22,250.17,-28.6],
+  resume:[-163.4,269.47,-7.17], miss:[-163.4,269.47,-7.17],
+  platform:[-194.77,250.17,-5.31],
   pier:[-176.6,250.17,1.12],roof:[-163.35,269.47,-7.07],yard:[-168.0,250.17,-22.4],
   well:[65.85,211.06,-1.7],gate:[-181,250.17,-11.9],clock:[-191.4,250.17,.3],
 }[route];
@@ -18,7 +21,7 @@ const url = new URL(base), session='nine-dragon-v3-spar';
 if(!size || !start || !dir || !['localhost','127.0.0.1'].includes(url.hostname))
   throw Error('Give a local game address, a new output folder, layout and walk.');
 const input=process.argv[6];
-const late=['order','blank','call','return','covered','hand'].includes(route)||!!input;
+const late=['order','blank','call','relay','table','covered','hand','ticket','resume','miss','platform'].includes(route)||!!input;
 const active=late||route==='climb';
 url.search='?city=city&mute=1&stories=all'+(late?'':'&from=m7.lift&stand='+start.join(','));
 const [width,height]=size, touch=layout!=='desktop';
@@ -260,10 +263,104 @@ try {
     await walk(-163.24,-10.08);
     await walk(-163.24,-7.11);
     await view('cord',Math.PI);
-  }else if(route==='call'){
-    await phase('call');
+  }else if(route==='covered'){
+    await phase('cover');
+    await view('passage',half);
+    await hold('Tuck the cloth','window');
+    await walk(-169.17,-15.81);
+    await walk(-169.14,-19.36);
+    await walk(-167.52,-19.52);
+    await walk(-167.43,-22.36);
+    await walk(-168.62,-22.15);
+    await view('window',1.25);
+    await use('Hand it through');
+    await hint('Hold for open hand');
+    await nap(245);
+    await shot('steam');
+    await hold('open hand','supper');
+    await shot('out');
+    await save('supper');
+  }else if(['relay','table'].includes(route)){
+    await phase('supper');
+    await view('leaf',1.55);
+    await choose('A place for the runner',route==='relay'?'Send a stack':'Set out the folding');
+    const item=await phase('won');
+    if(item.choice!==route)throw Error('Wrong kitchen response');
+    await nap(1200);
+    await shot('choice');
+    await save('served');
+    await use('See who is sitting');
+    await shot('after');
+    await walk(-183.42,-1.34);
+    await walk(-185.47,-1.46);
+    await view('reverse',-1.03);
+  }else if(['hand','ticket'].includes(route)){
+    const lids='job/kitchen-line/lids', train='job/kitchen-line/window';
+    const fit=async(i,word,part)=>{
+      await choose('Fit a lid',word);
+      await phase('steam-'+i,lids);
+      await shot('rim-'+i);
+      await use('Lower the '+part);
+      await hint('steam draws in');
+      await nap(260);
+      await hold('steam draws in',i===2?'won':'match-'+(i+1),lids);
+      await shot('seated-'+i);
+    };
+    const move=async (...path)=>{for(const [x,z] of path)await walk(x,z);};
+    await view('rack',2.28);
+    if(route==='hand'){
+      await choose('Three dented lids','Take the three');
+      await phase('match-0',lids);
+    } else {
+      await choose('Next train','Take the slip');
+      await phase('pack',train);
+    }
+    await move([-169.24,-27.49],[-170.18,-24.12],[-168.31,-24.03],[-168.62,-22.15]);
+    await view('ladle',1.25);
+    if(route==='hand'){
+      await choose('Fit a lid','Try two little');
+      await phase('match-0',lids);
+      await shot('slips');
+      await fit(0,'Try a long','broad');
+      await move([-167.34,-22.36],[-167.43,-19.45],[-169.16,-19.34],[-169.17,-15.81],
+        [-171.19,-12.1],[-171.85,-5.15],[-171.8,-.78],[-179.11,-.77],[-178.9,.93]);
+      await view('wok',Math.PI);
+      await fit(1,'Try a thumbprint','deep');
+      await move([-179.08,-.75],[-184.94,-.78],[-184.93,6.74]);
+      await view('slip',-half);
+      await fit(2,'Try two little','narrow');
+      await save('quiet');
+    }else{
+      await choose('Choose a hot bowl','Steamed rice');
+      await phase('pack',train);
+      await shot('wrong');
+      await choose('Choose a hot bowl','Congee');
+      await hold('Wrap the congee','call',train);
+      await shot('covered');
+      await save('hot');
+    }
+  }else if(route==='platform'){
+    const train='job/kitchen-line/window';
+    await phase('late',train);
+    await view('porter',1.74);
+    await hold('Hand over','won',train);
+    const item=await phase('won',train);
+    if(item.choice!=='platform')throw Error('Wrong delivery');
+    await save('paid');
+  }else if(route==='miss'){
+    const train='job/kitchen-line/window';
+    await phase('call',train);
+    await choose('Call the window','Flag down the train');
+    await phase('pass',train);
+    await hint('Window open',51);
+    await shot('open');
+    await until(async()=> (await sample()).jobs[train]?.step==='late',36,'Missed order lost');
+    await shot('late');
+    await save('late');
+  }else if(['call','resume'].includes(route)){
+    await phase(route==='resume'?'pass':'call');
     await view('cord',Math.PI);
-    await choose('Signal the blank','Pull the order cord');
+    if(route==='call')await choose('Signal the blank','Pull the order cord');
     await phase('pass');
     await save('waiting');
     const first=await hint('raise the bowl');
@@ -299,6 +396,12 @@ try {
     await tilt(-.24);await go(-163.69,-9.07);await pause();await view('wide',2.46);
   }else if(route==='well'){
     await view('rack',.12);
+    if(input){
+      const item=await phase('won');
+      if(item.choice!=='relay' || !report.shots.rack.relay)throw Error('Missing dishes');
+      await use('Read the mark');
+      await shot('mark');
+    }
   }else if(route==='gate'){
     await view('trestle',-1.37);
   }else if(route==='clock')await view('clock',1.55);
