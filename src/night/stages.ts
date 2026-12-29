@@ -24,7 +24,9 @@ function rug(s: Shape, [x, z, hx, hz, tint]: (typeof RUGS)[number]): void {
 }
 /** The round stage: lacquered boards with a wheel of gold on them, the great drum, and the pole with its lanterns, from which strings go out to all sides */
 function middle(b: Block, feet: Solid[]): void {
-  const s = b.walls, mx = X(MIDDLE.x), mz = Z(MIDDLE.z), HIGH = 7.6, { r, high } = ROUND, top = high + 0.006;
+  // The Gate catch is 5.55 m over these boards. Its frame and the loaded cords both
+  // move above the eight spokes. The middle tier retains the brighter warm lamp.
+  const s = b.walls, mx = X(MIDDLE.x), mz = Z(MIDDLE.z), HIGH = 5.27, EYE = 4.92, { r, high } = ROUND, top = high + 0.006;
   turned(s, [mx, 0, mz], [[r, 0], [r, 0.1], [r - 0.04, 0.1], [r - 0.04, 0.36], [r, 0.36], [r, high], [r - 0.14, high], [r - 0.42, high], [r - 0.5, high], [0.62, high], [0.5, high], [0, high]], RAW, 40, { paints: [GOLD, GOLD, RED, GOLD, GOLD, GOLD, LACQUER, BRASS, LACQUER, BRASS, BLOOD] });
   for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, c = Math.cos(a), d = Math.sin(a), at = (far: number, side: number): V3 => [mx + d * far + c * side, top, mz + c * far - d * side], long = i % 2 ? 1.55 : 1.92; s.quad(at(0.72, 0), at(1.2, -0.17), at(long, 0), at(1.2, 0.17), i % 2 ? CREAM : BRASS); }
   s.tube([[mx, 0.4, mz], [mx, HIGH, mz]], 0.09, RED, 10);
@@ -32,13 +34,13 @@ function middle(b: Block, feet: Solid[]): void {
   // the drum on its trestle, and what the two others sit on and play
   const dz = mz + 0.78; for (const e of [-0.3, 0.3]) s.box([mx + e - 0.035, high, dz - 0.3], [mx + e + 0.035, high + 0.42, dz + 0.3], WOOD); turned(s, [mx, high + 0.36, dz], [[0.36, 0], [0.45, 0.22], [0.45, 0.36], [0.37, 0.56], [0.35, 0.57], [0, 0.57]], LACQUER, 18, { paints: [LACQUER, LACQUER, LACQUER, BRASS, CREAM] }); feet.push(solid(MIDDLE.x - 0.42, MIDDLE.x + 0.42, high, high + 0.95, MIDDLE.z + 0.36, MIDDLE.z + 1.2));
   for (const { x, z, face } of PLAYERS.slice(1)) { const px = X(x), pz = Z(z), fx = Math.sin(face), fz = Math.cos(face); turned(s, [px, high, pz], [[0.17, 0], [0.13, 0.42], [0.19, 0.43], [0.19, 0.46], [0, 0.46]], RED, 10); const lap: V3 = [px + fx * 0.36, high + 0.62, pz + fz * 0.36]; turned(s, lap, [[0.075, 0], [0.085, 0.07], [0.07, 0.15], [0, 0.15]], WOOD, 8); s.tube([[lap[0], lap[1] + 0.1, lap[2]], [lap[0] - fx * 0.05, lap[1] + 0.86, lap[2] - fz * 0.05]], 0.014, WOOD, 5); }
-  for (const [y, n, out, wide] of [[2.9, 6, 1.25, 0.7], [4.5, 5, 1, 0.62], [5.9, 4, 0.7, 0.54]] as const) {
+  for (const [y, n, out, wide, power] of [[2.9, 6, 1.25, 0.7, 120], [3.72, 5, 1, 0.62, 170], [4.52, 4, 0.7, 0.54, 170]] as const) {
     const up = y + wide + 0.14; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + y, c = i + 1 === n ? y : (i + 1) / n * Math.PI * 2 + y, x = mx + Math.cos(a) * out, z = mz + Math.sin(a) * out; s.tube([[mx, up, mz], [x, up, z]], 0.02, WOOD, 5); s.tube([[x, up, z], [mx + Math.cos(c) * out, up, mz + Math.sin(c) * out]], 0.02, RED, 5); s.tube([[x, up, z], [x, y + wide * 0.88, z]], 0.008, CORD, 3); paper(s, [x, y, z], wide, i % 3 ? ROSE : SUN); }
-    s.lamp({ at: [mx, y + 0.3, mz], colour: y > 4 ? rgb(WARM) : [1, 0.42, 0.2], power: y > 4 ? 170 : 120, reach: 13, kind: 'lamp' });
+    s.lamp({ at: [mx, y + 0.3, mz], colour: power === 170 ? rgb(WARM) : [1, 0.42, 0.2], power, reach: 13, kind: 'lamp' });
   }
   for (let i = 0; i < 8; i++) {
-    const a = i / 8 * Math.PI * 2, far = i % 2 ? 12.4 : 9, cx = Math.cos(a) * far, cz = Math.sin(a) * far; b.draw('lanterns', [mx, HIGH - 0.1, mz], 0, { seed: 61 + i, open: true, to: [cx, -1.6, cz] });
-    if (i % 2) { s.tube([[mx + cx, 0, mz + cz], [mx + cx, 6.1, mz + cz]], 0.06, RED, 8); feet.push(solid(MIDDLE.x + cx - 0.1, MIDDLE.x + cx + 0.1, 0, 3, MIDDLE.z + cz - 0.1, MIDDLE.z + cz + 0.1)); }
+    const a = i / 8 * Math.PI * 2, far = i % 2 ? 12.4 : 9, cx = Math.cos(a) * far, cz = Math.sin(a) * far; b.draw('lanterns', [mx, HIGH - 0.04, mz], 0, { seed: 61 + i, open: true, to: [cx, EYE - HIGH + 0.04, cz] });
+    if (i % 2) { s.tube([[mx + cx, 0, mz + cz], [mx + cx, EYE + .08, mz + cz]], 0.06, RED, 8); feet.push(solid(MIDDLE.x + cx - 0.1, MIDDLE.x + cx + 0.1, 0, 3, MIDDLE.z + cz - 0.1, MIDDLE.z + cz + 0.1)); }
   }
 }
 /** The opera under the great sign, where a dark tunnel's mouth was: boards at breast height, red cloth to both sides, and behind them a moon over painted mountains */
