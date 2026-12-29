@@ -1,13 +1,16 @@
-// Local /one/ work. Only a starting place and a real cold save may be supplied.
+// Local /one/ work. Cold saves for the work. Only the separate bank
+// sight checks can also start at a stated hour.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 import { hands, walking } from './firstwalk-miss.mjs';
+import { see, sights } from './empty-stop-banks.mjs';
 
 const [base, dir, layout='desktop', route='pier'] = process.argv.slice(2);
 const size={desktop:[1440,900],portrait:[402,874],landscape:[874,402]}[layout];
 const work='tale/kitchen-line/empty-stop', secret='secret/kitchen-line/timetable';
-const start={
+const bank=sights[route];
+const start=bank?.[0]??{
   order:[-176.6,250.17,1.12], blank:[-176.6,250.17,1.12], climb:[-181,250.17,-11.9],
   call:[-163.4,269.47,-7.17], covered:[-171.19,250.17,-12.1],
   relay:[-182.51,250.17,-3.27], table:[-182.51,250.17,-3.27],
@@ -22,8 +25,8 @@ const url = new URL(base), session='nine-dragon-v3-spar';
 if(!size || !start || !dir || !['localhost','127.0.0.1'].includes(url.hostname))
   throw Error('Give a local game address, a new output folder, layout and walk.');
 const input=process.argv[6];
-const late=['order','blank','call','relay','table','covered','hand','ticket','resume','miss','platform','joint','unfold'].includes(route)||!!input;
-const active=late||route==='climb';
+const late=!!bank||['order','blank','call','relay','table','covered','hand','ticket','resume','miss','platform','joint','unfold'].includes(route)||!!input;
+const active=!bank&&(late||route==='climb');
 url.search='?city=city&mute=1&stories=all'+(late?'':'&from=m7.lift&stand='+start.join(','));
 const [width,height]=size, touch=layout!=='desktop';
 const busy=async()=>JSON.parse(await ab(session,'session','info','--json')).data?.active;
@@ -44,7 +47,7 @@ try {
     if(m.method==='Runtime.exceptionThrown') report.errors.push(m.params.exceptionDetails.text);
     if(m.method==='Runtime.consoleAPICalled' && ['warning','error'].includes(m.params.type)){
       const text=m.params.args.map(a=>a.value??a.description).join(' ');
-      if(m.params.type==='error'||/not painted|painter broke|kitchen-line|empty-stop|failed to load/i.test(text)) report.errors.push(text);
+      if(m.params.type==='error'||/not painted|painter broke|kitchen-line|empty-stop|failed to load|Preparing |cannot be dressed/i.test(text)) report.errors.push(text);
       else report.warnings.push({text,time:m.params.timestamp,at:report.trace.at(-1)});
     }
   });
@@ -96,6 +99,10 @@ try {
     kept[k]=hero;
     kept['test-one.stood']={place:'city',at,facing:0,name:'Kitchen Line'};
     report.fixture=input??'all-over';
+    if(bank) {
+      if(input)throw Error('Use a separate sight fixture');
+      kept['test-one.both-hands.city.1'].parts.time.t=report.timeSeed=bank[3];
+    }
     await page.initScript(`if(location.origin===${JSON.stringify(url.origin)}&&!localStorage.length)
       for(const [key,v] of Object.entries(${JSON.stringify(kept)})) localStorage.setItem(key,typeof v==='string'?v:JSON.stringify(v));`);
   }
@@ -237,7 +244,9 @@ try {
     await shot('on-'+id);
     (report.hooks??=[]).push({id,actual:path});
   };
-  if(['order','blank'].includes(route)){
+  if(bank){
+    await see({route,read,until,view,shot,sample,report,nap});
+  }else if(['order','blank'].includes(route)){
     await view('wok',-2.65);
     await walk(-178.81,.92);
     await view('counter',Math.PI,-.09);
@@ -386,13 +395,26 @@ try {
   }else if(route==='miss'){
     const train='job/kitchen-line/window';
     await phase('call',train);
+    await view('cord',Math.PI,-.08);
     await choose('Call the window','Flag down the train');
     await phase('pass',train);
-    await hint('Window open',51);
+    await until(async()=> (await sample()).serving,51,'No sash');
+    await hint('Window open',5);
     await shot('open');
     await until(async()=> (await sample()).jobs[train]?.step==='late',36,'Missed order lost');
     await shot('late');
     await save('late');
+    const stopped=report.shots.open.cars[0];
+    await until(async()=>Math.abs((await sample()).cars[0]-stopped)>37,9,'Train remained at the stop');
+    await shot('gone');
+    const run=report.trace.filter(p=>p.time>=report.shots.cord.time && p.cars?.length);
+    const direction=Math.sign(run.at(-1).cars[0]-stopped);
+    for(const [i,q] of run.entries()){
+      if(q.cars.length!==9 || q.cars.some((x,j)=>Math.abs(x-q.cars[0]+direction*j*18.9)>.002))
+        throw Error('Extra or misplaced car');
+      if(i && (q.cars[0]-run[i-1].cars[0])*direction<-.002)throw Error('Train reversed');
+    }
+    if(report.shots.gone.serving || report.shots.late.coins!==a.coins) throw Error('Stale hatch or paid before delivery');
   }else if(['call','resume'].includes(route)){
     await phase(route==='resume'?'pass':'call');
     await view('cord',Math.PI);
@@ -434,12 +456,14 @@ try {
     await tilt(.82);await shot('above');
     await tilt(-.24);await go(-163.69,-9.07);await pause();await view('wide',2.46);
   }else if(route==='well'){
-    await view('rack',.12);
+    await view('rack',-.74,-.32);
     if(input){
       const item=await phase('won');
       if(item.choice!=='relay' || !report.shots.rack.relay)throw Error('Missing dishes');
       await use('Read the mark');
+      await nap(360);
       await shot('mark');
+      await view('behind',.87,-.21);
     }
   }else if(route==='gate'){
     await view('trestle',-1.37);
