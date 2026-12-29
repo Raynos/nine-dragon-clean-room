@@ -14,6 +14,7 @@ const start={
   hand:[-168.22,250.17,-28.6], ticket:[-168.22,250.17,-28.6],
   resume:[-163.4,269.47,-7.17], miss:[-163.4,269.47,-7.17],
   platform:[-194.77,250.17,-5.31],
+  joint:[-171.85,250.16,-5.15],unfold:[-175.14,250.17,-34.48],
   pier:[-176.6,250.17,1.12],roof:[-163.35,269.47,-7.07],yard:[-168.0,250.17,-22.4],
   well:[65.85,211.06,-1.7],gate:[-181,250.17,-11.9],clock:[-191.4,250.17,.3],
 }[route];
@@ -21,7 +22,7 @@ const url = new URL(base), session='nine-dragon-v3-spar';
 if(!size || !start || !dir || !['localhost','127.0.0.1'].includes(url.hostname))
   throw Error('Give a local game address, a new output folder, layout and walk.');
 const input=process.argv[6];
-const late=['order','blank','call','relay','table','covered','hand','ticket','resume','miss','platform'].includes(route)||!!input;
+const late=['order','blank','call','relay','table','covered','hand','ticket','resume','miss','platform','joint','unfold'].includes(route)||!!input;
 const active=late||route==='climb';
 url.search='?city=city&mute=1&stories=all'+(late?'':'&from=m7.lift&stand='+start.join(','));
 const [width,height]=size, touch=layout!=='desktop';
@@ -230,7 +231,7 @@ try {
     const path=[];
     await until(async()=>{
       const q=await sample();if(q.grapple)path.push(q.grapple);
-      return q.grounded&&q.y>minY;
+      return q.grounded&&q.y>minY&&(id!=='south'||q.z>4.8);
     },5,'Missed the hook '+id);
     await nap(360);
     await shot('on-'+id);
@@ -256,14 +257,47 @@ try {
     await phase(route==='order'?'call':'cover');
     await shot('ticket');
     await save('ticket');
-  }else if(route==='climb'){
+  }else if(route==='joint'||route==='climb'){
+    if(route==='joint'){
+      await view('hiss',.7,.28);
+      await choose('A hiss','Follow the paper');
+      await phase('high',secret);
+      await save('corner');
+      await walk(-181.8,-4.42);
+      await walk(-184.16,-4.5);
+      await walk(-184,-11.9);
+      await walk(-181,-11.9);
+    }
     await hook(-175.8,258.35,-13.5,256.9,'gate');
     await hook(-174.6,270.75,-11.5,269.3,'roof');
     await tilt(-.2);
     await walk(-171.5,-10.08);
-    await walk(-163.24,-10.08);
-    await walk(-163.24,-7.11);
-    await view('cord',Math.PI);
+    if(route==='climb'){
+      await walk(-163.24,-10.08);
+      await walk(-163.24,-7.11);
+      await view('cord',Math.PI);
+    }else{
+      await walk(-171.37,-6.89);
+      await view('corner',Math.PI,-.19);
+      await hold('Turn the stained','cross',secret);
+      await hook(-171.5,271.6,2.6,269.3,'south');
+      await walk(-171.4,6.76);
+      await view('bars',Math.PI,-.2);
+      await choose('Match the rivets','One long');
+      await phase('cross',secret);
+      await shot('old');
+      await choose('Match the rivets','Two short');
+      await phase('unfold',secret);
+      await save('address');
+    }
+  }else if(route==='unfold'){
+    await phase('unfold',secret);
+    await view('fold',0,-.34);
+    await hold('Unfold the stained','won',secret);
+    await shot('seat');
+    await walk(-175.12,-35.68);
+    await hint('Open');
+    await shot('box');
   }else if(route==='covered'){
     await phase('cover');
     await view('passage',half);
@@ -323,7 +357,8 @@ try {
       await phase('match-0',lids);
       await shot('slips');
       await fit(0,'Try a long','broad');
-      await move([-167.34,-22.36],[-167.43,-19.45],[-169.16,-19.34],[-169.17,-15.81],
+      await move([-168.31,-24.03],[-171.01,-24.08],[-171.22,-22.41],[-172.04,-21.22],
+        [-172.23,-20.08],[-169.84,-19.59],[-169.17,-15.81],
         [-171.19,-12.1],[-171.85,-5.15],[-171.8,-.78],[-179.11,-.77],[-178.9,.93]);
       await view('wok',Math.PI);
       await fit(1,'Try a thumbprint','deep');
@@ -412,7 +447,7 @@ try {
   await shot('finish');
   const b=report.shots.finish;
   if(!b.grounded || report.trace.some(p=>p.hp!==a.hp || p.dead)) throw Error('Injury or missed landing');
-  if(!active && (b.xp!==a.xp || b.coins!==a.coins)) throw Error('Economy changed');
+  if((!active || route==='unfold' || route==='joint') && (b.xp!==a.xp || b.coins!==a.coins)) throw Error('Economy changed');
   if(late) await save('finish');
   if(report.errors.length) throw Error('Unexpected loading or paint errors');
   console.log(layout,route,Object.keys(report.shots).length,'frames',b.x,b.y,b.z,b.hp);
