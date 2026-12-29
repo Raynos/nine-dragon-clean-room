@@ -17,7 +17,7 @@ export function thread(street:Scenery) {
   const {o}=street, reach=15;
   const tether=(colour:typeof pale,name:string)=>{
     const g=street.add('rope-street',helper,s=>s.tube([[0,0,0],[0,1,0]],.009,colour,5),
-      {range:reach});
+      {range:reach,change:()=>!o.film});
     g.name='market/thread-'+name;
     const axis=new Vector3();
     const hide=()=>{g.children[0].visible=false;};

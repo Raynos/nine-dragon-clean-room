@@ -7,8 +7,9 @@ import { signalsHoist } from '../../public/circuit';
 import { visitRoute } from '../residents';
 import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
+import { grips, weighing } from './grips';
 import { onStair, TOWEL } from './jobs';
-import { chaiRound, pakRound, rad } from './rounds';
+import { backAtScale, chaiRound, pakAway, pakRound, rad, witnessRound } from './rounds';
 import { road, stops } from './stops';
 
 const shelf='west-market';
@@ -16,7 +17,7 @@ const district=(p:Vec)=>p.z<174.4?shelf:p.x<-217.4?'porters-row':'rope-street';
 const arrive=()=>true;
 export const roofing=road(86.68,-13.63,16.6);
 export function people(street: Scenery) {
-  const pak=pakRound(), chai=chaiRound(), {visit,game}=street.o;
+  const pak=pakRound(), chai=chaiRound(), race=witnessRound(), kit=grips(street), {visit,game}=street.o;
   const port=visitRoute({id:'one-shoe',voice:'porter',pace:1,coat:[.198,.117,.061],arrives:arrive,
     path:[{at:roofing,pose:'hears',wait:5,facing:rad(east(87.5))}]});
   const porter: Live = { ...port(0,0)!, job:'sit', seat:.44 };
@@ -43,10 +44,15 @@ export function people(street: Scenery) {
           show(porter);
         }
         const cut=unlit(visit,shelf);
+        if(id===shelf)kit.clear();
         const task=street.life.read(BASKET);
         const atWork=!!task && !task.result;
         if(hour>=5 && hour<22 || cut || atWork){
           const actor=pak(hour,signalsHoist(),cut);
+          // Each district samples the same moving resident before the
+          // crowd draws. The final sample must preserve his chosen grip.
+          actor.inHands=undefined;
+          if(cut && !pakAway(hour))kit.lit(actor,'pak');
           if(district(actor.pos)===id)show(actor);
         }
         const row=street.life.read(TOWEL);
@@ -56,14 +62,22 @@ export function people(street: Scenery) {
         if(row && !row.result){
           if(id==='porters-row'){
             const who=chai(0,6);
+            who.inHands=undefined;
             Object.assign(who.pos,stops.towel);
             who.pos.z-=1.124;who.pos.x+=.32;
             who.facing=-.126; who.pose='points';who.holds=[];
             show(who);
           }
         }else if(id===shelf && (atWork || hour>=4.5 && hour<21 || cut)){
-          const who=chai(atWork?0:time,hour);
-          if(atWork){who.pose='tells'; who.holds=[];}
+          const posted=task?.load==='brass' && !task.result;
+          const after=task?.choice==='public'?time-task.updated:undefined;
+          const who=posted ? race(task.step==='threat'?time-task.updated:15,hour)
+            : after!==undefined && after<backAtScale ? race(0,hour,after)
+            : chai(atWork?0:after===undefined?time:after-backAtScale,hour);
+          who.inHands=undefined;
+          if(atWork && !posted){who.pose='tells'; who.holds=[];}
+          if(cut)kit.lit(who,'chai');
+          else kit.stone(who,weighing(street,time));
           show(who);
         }
         return nearby;

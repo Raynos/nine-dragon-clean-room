@@ -3,6 +3,7 @@ import { east } from '../../../districts/west-market/where';
 import { BRASS, WOOD, can, plain, turned } from '../../../look/things/make';
 import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
+import { weighing } from './grips';
 import { basket, blue, dark, ink, lead, pale, red, rice, table } from './reed';
 import { road } from './stops';
 
@@ -33,10 +34,12 @@ export function scale(street: Scenery): void {
     return r?.choice === 'public' || (!r?.result && r?.load === 'brass');
   };
   let state = balance(undefined, 0);
+  let phase=0;
   street.each(time => {
     const r = read();
+    phase=weighing(street,time);
     const held = r && (r.step === 'short' || r.step === 'long') ? street.hand(BASKET) : null;
-    state = balance(r?.result ? 'done' : r?.step, time, held?.fraction);
+    state = balance(r?.result ? 'done' : r?.step, phase, held?.fraction);
   });
 
   street.add(market, at, s => {
@@ -86,9 +89,9 @@ export function scale(street: Scenery): void {
     s.box([-.046,-.063,0],[.046,.064,.09],lead, { bevel:.011 });
     s.box([-.012,-.089,.087],[.012,.091,.102],rice);
   }, { face, change(g) { hang(g,state.x,0,.028); g.rotation.z=state.tilt; } }).name = 'market/brass-runner';
-  street.add(market,pivot,s => can(s,[0,0,0],.072,.081,lead,6), { face, change(g,time) {
+  street.add(market,pivot,s => can(s,[0,0,0],.072,.081,lead,6), { face, change(g) {
     if (!state.stone) return false;
-    hang(g,.49,-.417+Math.max(0,1-(time%8-3.1)*3)*.28,.062);
+    hang(g,.49,-.417+Math.max(0,1-(phase-3.1)*8)*.018,.062);
   } }).name = 'market/pebble';
   street.add(market,pivot,s => {
     for(const sign of [-1,1]){
