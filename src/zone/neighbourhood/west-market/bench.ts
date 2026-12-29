@@ -9,6 +9,7 @@ import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
 import { band, blue, coal, dark, ink, lead, pale, red, rice, table } from './reed';
 import { pakAway } from './rounds';
+import { shade } from './shade';
 import { road } from './stops';
 
 const market='west-market';
@@ -25,8 +26,8 @@ export function bench(street:Scenery){
     // circles are where two heavy frames sheltered the wall from rain.
     for(const x of [-.756,.753]){
       s.box([x-.139,-.014,-.449],[x+.129,.191,-.168],ink);
-      s.box([x-.053,.175,-.393],[x+.055,2.248,-.294],WOOD);
-      s.tube([[x,1.726,-.351],[x,2.166,.581]],.039,dark,6);
+      s.box([x-.053,.175,-.393],[x+.055,2.433,-.294],WOOD);
+      s.tube([[x,1.726,-.351],[x,2.166,.696]],.039,dark,6);
       band(s,[x,1.449,-.348],.067,pale);
     }
     for(let i=0;i<10;i++){
@@ -38,11 +39,7 @@ export function bench(street:Scenery){
         [x+.193,1.112,-.419],[x+.187,1.602,-.419]],.032,WOOD,5);
       s.box([x-.039,1.692,-.436],[x+.036,1.747,-.241],ink);
     }
-    for(let i=0;i<6;i++){
-      const x=-.925+i*.307;
-      s.box([x,2.182,-.486],[x+.319,2.225,.714],i%2?blue:ink);
-      s.box([x,2.103-i%3*.027,.683],[x+.299,2.203,.716],i===1?red:blue);
-    }
+    shade(s);
     wire(s,[-.747,2.112,.484],[.746,2.105,.484],.157,.012,pale);
     for(let i=0;i<6;i++){
       const x=-.642+i*.111;

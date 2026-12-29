@@ -1,12 +1,38 @@
 import { Scene, Texture } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import type { Zone } from '../../src/zone/open';
+import { Shape } from '../../src/look/parts/shape';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import { BASKET, basket } from '../../src/zone/neighbourhood/west-market/basket';
 import { bench } from '../../src/zone/neighbourhood/west-market/bench';
+import { shade } from '../../src/zone/neighbourhood/west-market/shade';
 import { take, turn } from '../../src/zone/neighbourhood/work';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
+
+test('the steamer cloth sits on six bowed ribs with a dry reverse and open front',()=>{
+  const s=new Shape();
+  shade(s);
+  const g=s.build(),p=g.getAttribute('position'),n=g.getAttribute('normal');
+  const seams=new Set<number>();
+  let over=0,under=0;
+  for(let i=0;i<p.count;i++){
+    expect(p.getY(i)).toBeGreaterThan(2);
+    if(Math.abs(p.getZ(i)-.114)<.001 && Math.abs(n.getY(i))>.91){
+      const u=p.getX(i);
+      if(Math.abs(u/.37-Math.round(u/.37-.5)-.5)>.001)continue;
+      if(n.getY(i)>.91){
+        expect((2.478+2.199)/2-p.getY(i)).toBeGreaterThan(.029);
+        seams.add(Math.round(u*1000));
+        over++;
+      }else if(n.getY(i)<-.91)under++;
+    }
+  }
+  expect(seams.size).toBe(6);
+  expect(over).toBe(under);
+  expect(g.index!.count).toBeLessThan(2300);
+  g.dispose();
+});
 
 test('the pot lifts under the binding and leaves its lead on the cloth, even after closing time', async()=>{
   const visit=new SaveShelf().visit(),life=streetLife(visit),scene=new Scene();
