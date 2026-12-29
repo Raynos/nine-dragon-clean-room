@@ -15,6 +15,6 @@ export const card: Card = {
   ways: [{ at: { x: START.x, y: Y, z: START.z }, facing: START.facing, wide: 5.2, high: 3.4, over: 3, to: 'east-stairs' }, { at: { x: GATE.x, y: Y, z: GATE.z }, facing: GATE.facing, wide: 6, high: 3.4, over: 8.6, to: 'red-door' }],
   spots: {
     /** where he gets up after he was beaten */ rise: spot(196.6, 165, 180), stop: spot(196.8, 162.4, 180), tea: spot(TEA[0] - 1.44, TEA[1] - .45, 108), 'tea-keeper': spot(TEA[0] + .72, TEA[1] + .22, -72), camp: spot(181.6, 85, 0),
-    gorge: spot(rim(156.4) + .9, 156.4, -90), bridge: spot(OVER.x0 + .9, 133.6, -90, OVER.y), 'find 1': spot(199.6, 149.2, -82), 'find 2': spot(OVER.x1 - .6, 136.4, -120, OVER.y), 'find 3': spot(185.6, 75.4, -60),
+    gorge: spot(rim(155.05) + .72, 155.05, -90), bridge: spot(OVER.x0 + .9, 133.6, -90, OVER.y), 'find 1': spot(199.6, 149.2, -82), 'find 2': spot(OVER.x1 - .6, 136.4, -120, OVER.y), 'find 3': spot(185.6, 75.4, -60),
   },
 };

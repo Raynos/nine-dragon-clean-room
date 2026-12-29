@@ -4,7 +4,7 @@ import { OWN } from '../../foes/kinds';
 import { workOf, type Ground } from '../../zone/grounds';
 import { card } from './card';
 import { people } from './people';
-import { middle, OVER, Y } from './where';
+import { middle, OVER, rim, Y } from './where';
 
 const CUTS = 'swallow-walk.threads', S = card.spots, M = S.camp!.at, by = (id: string) => people.stands.find((p) => p.id === id)!.at, at = (z: number, y: number = Y) => ({ x: middle(z), y: y + .05, z });
 const man = (id: string, x: number, z: number): DenFoe => ({ kind: 'cleaver_boy', own: OWN[id], at: { x: M.x + x, y: M.y, z: M.z + z }, facing: 0 });
@@ -12,7 +12,7 @@ const HEAD = { ...OWN.lampbreaker!, elite: true, name: 'Scissors Ko', hp: OWN.la
 export const zone: Ground = {
   id: card.id, name: card.name, levels: [9, 12], rares: [], spots: S, people, keepers: ['tea'], quiet: [S.tea!.at], board: { x: 199.2, y: Y + .05, z: 151.9 },
   finds: {
-    views: [{ id: 'gorge', name: 'The gorge from the swallow walk', on: S.gorge!, from: -2.4, to: -.8, shows: 110, down: .1 }, { id: 'bridge', name: 'From the steps over the truss bridge', on: S.bridge!, from: -2.3, to: -.9, shows: 110, down: .1 }],
+    views: [{ id: 'gorge', name: 'The gorge from the swallow walk', on: S.gorge!, showsFrom: { x: rim(156.4) + .9, y: Y + .05, z: 156.4 }, from: -2.4, to: -.8, shows: 110, down: .1 }, { id: 'bridge', name: 'From the steps over the truss bridge', on: S.bridge!, from: -2.3, to: -.9, shows: 110, down: .1 }],
     hidden: [{ id: 'cartons', look: 'satchel', on: S['find 1']!, holds: { pockets: 10 } }, { id: 'steps', look: 'bundle', on: S['find 2']!, holds: { pockets: 10 } }, { id: 'gate', look: 'suitcase', on: S['find 3']!, holds: { pockets: 14 } }],
   },
   camps: [{ id: CUTS, name: 'Thread cutters', level: 10, respawn: 70, mark: M, box: { min: { x: 178.2, y: Y - 1.5, z: 80.6 }, max: { x: 186.2, y: Y + 3, z: 90 } }, bands: [
