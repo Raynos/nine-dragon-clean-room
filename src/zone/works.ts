@@ -1,6 +1,6 @@
 // Contracts that are no fight, or not only one: something is brought from here to there, somebody is asked for, a way is run against the clock, a place is
 // held. What there is, and where, stands in the grounds of the districts (Job.work): this knows no place by name. The contract itself, its pay and its rest
-// are the grounds' (src/zone/grounds.ts); here is only how each is done. Of it the save keeps how many steps are behind him, and no clock.
+// are the grounds' (src/zone/grounds.ts). The save keeps steps and the delivery deadline. Runs and holds start at their marks.
 import type { Vec } from '../core/hook';
 import type { DenFoe } from '../foes/dens';
 import type { Mark } from '../mmo/state';
@@ -36,7 +36,10 @@ export class Doing {
   lines: { text: string }[] = []; at: Vec | null = null; marks: readonly Mark[] = []; offers: readonly Offer[] = []; /** he has it on his back */ carries = false;
   private left = Infinity; private next = 0; private on = false; private readonly asked = new Set<number>(); private wave = 0; private since = 0; /** s since he knocked at the right one, whose answer comes first */ private heard: number | null = null; private readonly dens: string[] = []; private may = true;
   constructor(readonly id: string, private readonly name: string, private readonly text: string, readonly work: Work, /** steps behind him */ private have: number, /** another one each time: who knows it */ private readonly turn: number,
-    private readonly o: Pick<Zone, 'fight' | 'game' | 'mmo' | 'haul'> & Partial<Pick<Zone, 'voice' | 'film'>>, private readonly steps: (have: number) => void) { if (work.kind === 'bring' && have) this.left = work.secs ?? Infinity; this.shows(); }
+    private readonly o: Pick<Zone, 'fight' | 'game' | 'mmo' | 'haul'> & Partial<Pick<Zone, 'voice' | 'film'>>, private readonly steps: (have: number) => void, remaining?: number) {
+    if (work.kind === 'bring' && have) this.left = remaining ?? work.secs ?? Infinity;
+    this.shows();
+  }
 
   private far(p: Vec): number { const h = this.o.game.hero.pos; return Math.hypot(p.x - h.x, p.z - h.z) + (Math.abs(p.y - h.y) > 2.2 ? 99 : 0); }
   private says(text: string): void { this.o.mmo.note({ type: 'say', text }); }
@@ -50,7 +53,19 @@ export class Doing {
     this.carries = w.kind === 'bring' && have === 1; this.offers = [];
     if (w.kind === 'bring') {
       w.tells?.(have); const to = have ? w.give : w.take; this.lines = [{ text: `${time}${have ? w.to : this.text}` }]; this.at = to.at; this.marks = [goal(to.at)];
-      this.may = to.lets?.() ?? true; if (this.may) this.offers = [offer(have ? 'give' : 'take', to, () => { this.o.game.sound('cloth', this.o.game.hero.pos); hands(this.o, id, have ? 1 : 0, to.at); if (!have) this.left = w.secs ?? Infinity; this.step(); if (this.have < 2) this.shows(); })]; return;
+      this.may = to.lets?.() ?? true;
+      if (this.may) {
+        const action: Offer = offer(have ? 'give' : 'take', to, () => {
+          if (this.offers[0] !== action || this.have !== have || this.left <= 0 || !(to.lets?.() ?? true)) return;
+          this.o.game.sound('cloth', this.o.game.hero.pos); hands(this.o, id, have ? 1 : 0, to.at);
+          if (!have) this.left = w.secs ?? Infinity;
+          this.step();
+          if (this.have < 2) this.shows();
+          else this.offers = [];
+        });
+        this.offers = [action];
+      }
+      return;
     }
     if (w.kind === 'find') {
       if (this.heard !== null) { this.lines = [{ text: this.text }]; this.at = null; this.marks = []; return; }
@@ -71,9 +86,15 @@ export class Doing {
     fight.dens.add({ id: den, name: this.name, level: Math.min(w.level, haul.level), once: true, /* (else they may stand at their corner for good, and he loses the door when he fetches them) */ coming: true, box: { min: { x: w.at.x - half, y: w.at.y - 2, z: w.at.z - half }, max: { x: w.at.x + half, y: w.at.y + 3, z: w.at.z + half } },
       foes: [-0.7, 0.7].map((d, i) => ({ kind: 'cleaver_boy' as const, own: w.men[(this.wave * 2 + i) % w.men.length]!, at: { x: from.x + side.x * d, y: from.y, z: from.z + side.z * d }, facing: to })) }); return true;
   }
-  tick(dt: number): void {
+  tick(dt: number, remaining?: number): void {
     const { work: w } = this, was = Math.ceil(this.left);
-    if (w.kind === 'bring') { if (this.have < 2 && ((this.have ? w.give : w.take).lets?.() ?? true) !== this.may) this.shows(); if (this.have === 1 && (this.left -= dt) <= 0) { this.again('Too late. Fetch it again'); this.shows(); return; } }
+    if (w.kind === 'bring') {
+      if (this.have < 2 && ((this.have ? w.give : w.take).lets?.() ?? true) !== this.may) this.shows();
+      if (this.have === 1) {
+        this.left = remaining ?? this.left - dt;
+        if (this.left <= 0) { this.again('Too late. Fetch it again'); this.shows(); return; }
+      }
+    }
     if (w.kind === 'find' && w.knocks && this.heard !== null) { const n = Math.floor((this.heard - ANSWERS) / BETWEEN); this.heard += dt; const now = Math.floor((this.heard - ANSWERS) / BETWEEN); if (now > n && now >= 0 && now < 3) this.o.game.sound(w.knocks.back ?? w.knocks.sound, w.knocks.answers ?? w.at[this.turn % w.at.length]!); if (now >= 4) { this.heard = null; if (w.yes) this.says(w.yes); this.step(); return; } }
     if (w.kind === 'run' && this.on) {
       this.left -= dt; if (this.left <= 0) { this.again('Out of time. Try it again'); this.shows(); return; }
@@ -87,5 +108,5 @@ export class Doing {
     }
     if (Math.ceil(this.left) !== was) this.shows();
   }
-  end(): void { this.clears(); }
+  end(): void { this.offers = []; this.clears(); }
 }

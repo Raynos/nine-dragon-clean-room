@@ -26,12 +26,18 @@ describe('the board', () => {
     mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }, { ...quest('run', 'running'), rests: true }]); expect(ids()).toEqual(['m1', 'run']);
     const by = (x: number, was: boolean, y = 0): boolean => leads(at, { x, y, z: 0 }, was); expect([by(9, false), by(12, false), by(12, true), by(17, true), by(2, false, 4), leads(null, at, true)]).toEqual([true, false, true, false, false, false]);
   });
-  it('leads him to the contract he has just taken, and to the main quest again when he chooses that', () => {
+  it('leads him to the contract he chose to track, and to the main quest again when he chooses that', () => {
     const mmo = new Mmo(), ids = (): string[] => tracked(mmo).map((q) => q.id), job = { id: 'doors', kind: 'contract' as const, name: 'Forty broken doors', lines: [{ text: 'Beat them' }], at };
     mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }, quest('run', 'running')]); mmo.tasks = [job]; expect(ids()).toEqual(['m1', 'run']); mmo.job = 'doors'; expect(ids()).toEqual(['doors', 'm1']); expect(followed(mmo)?.id).toBe('doors');
     mmo.job = null; expect(followed(mmo)?.id).toBe('m1'); mmo.job = 'doors'; mmo.tasks = []; expect(ids()).toEqual(['m1', 'run']);
-    // (with nothing else to do the way to it is shown all the same, and the board itself is no goal)
-    mmo.job = null; mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }]); mmo.tasks = [job]; expect(ids()).toEqual(['m1', 'doors']); expect(followed(mmo)?.id).toBe('m1'); mmo.tasks = [{ ...job, id: 'board' }]; expect(ids()).toEqual(['m1']);
+    // Neither a vacant second line nor an empty street selects a job.
+    mmo.chooseJob(null); mmo.log('city', [{ ...quest('m1', 'running'), kind: 'main' }]); mmo.tasks = [job]; expect(ids()).toEqual(['m1']); expect(followed(mmo)?.id).toBe('m1');
+    mmo.chooseJob('doors'); expect(ids()).toEqual(['doors', 'm1']);
+    mmo.tasks = [{ ...job, id: 'board' }]; expect(ids()).toEqual(['m1']);
+    mmo.chooseJob('board'); expect(ids()).toEqual(['m1']);
+    mmo.chooseJob(null); mmo.log('city', []); mmo.tasks = [job]; expect(ids()).toEqual([]);
+    mmo.log('street', [{ ...job, state: 'new' }]); mmo.followed = job.id; expect(followed(mmo)).toBeNull();
+    mmo.chooseJob('doors'); expect(ids()).toEqual(['doors']);
   });
   it('shows him the way to a story he can begin, if he asks for it and its place is known; nobody else does', () => {
     const mmo = new Mmo(), ids = (): string[] => tracked(mmo).map((q) => q.id), main: Quest = { ...quest('m1', 'running'), kind: 'main' }; mmo.log('city', [main]); mmo.log('later', [quest('hour', 'new')]); expect(ids()).toEqual(['m1']); mmo.followed = 'hour'; expect(ids()).toEqual(['m1']);

@@ -4,6 +4,8 @@ import type * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import type { Shape } from '../../look/parts/shape';
 import { dyed, plain } from '../../look/things/make';
+import type { Task } from '../../mmo/state';
+import { contractPage, rememberJob } from '../contracts';
 import type { Part, Running, Zone } from '../open';
 import errandPart, { type Errand } from '../parts/errand';
 import { errand as payOf } from '../pay';
@@ -17,6 +19,19 @@ const WAYS = Object.values(import.meta.glob<readonly Way[]>('../../../districts/
 export const AGAIN = 600;
 const clock = (s: number): string => `${Math.floor(Math.ceil(s) / 60)}:${String(Math.ceil(s) % 60).padStart(2, '0')}`;
 
+function delivery(o: Zone, s: Errand, w: Way, at: Vec | null): Task {
+  const go = s.step === 'go', left = Math.max(0, s.until - o.clock.now);
+  const pays = payOf('side', o.visit.earner.person.level), half = s.late || (go && !left) ? 0.5 : 1;
+  return { id: w.id, kind: 'contract', name: w.name, at,
+    lines: [{ text: go ? (left ? `${w.text}: ${clock(left)}` : w.late) : w.back }],
+    pays: { xp: Math.round(pays.xp * half), coins: Math.round(pays.coins * half) } };
+}
+/** Between districts the person carrying the pot and the clock are still the same. */
+export function activeDelivery(o: Zone) {
+  const s = o.visit.file.hero.get(errandPart), way = s.id && WAYS.find(w => w.id === s.id);
+  return way ? { id: way.id, to: s.step === 'go' ? way.give : way.take, task: (at: Vec | null) => delivery(o, s, way, at) } : null;
+}
+
 /** a pot in a quilted warmer, tied up in a red cloth, its lower middle at the origin */
 export function parcel(s: Shape): void {
   const red = dyed([0.34, 0.035, 0.026], { grime: 0.2 }), dark = dyed([0.2, 0.02, 0.018], { grime: 0.2 }), brass = plain([0.5, 0.33, 0.12]);
@@ -26,9 +41,9 @@ export function parcel(s: Shape): void {
 }
 
 export class Runs implements Running {
-  private readonly s: Errand; private readonly props: Props; private readonly thing: THREE.Group; private shown = ''; /** what he followed before he took it */ private before: string | null = null;
+  private readonly s: Errand; private readonly props: Props; private readonly thing: THREE.Group; private shown = ''; private readonly stop: () => void;
   constructor(private readonly o: Zone, private readonly ways: readonly Way[]) {
-    this.s = o.visit.file.hero.get(errandPart); this.props = new Props(o.game); this.thing = this.props.add(parcel); if (this.s.id) o.mmo.job ??= this.s.id;
+    this.s = o.visit.file.hero.get(errandPart); this.props = new Props(o.game); this.thing = this.props.add(parcel); this.stop = rememberJob(o);
   }
   ready(): Promise<void> { return this.props.readies(); }
   private get now(): Way | null { return this.ways.find((w) => w.id === this.s.id) ?? null; }
@@ -36,24 +51,46 @@ export class Runs implements Running {
   /** the way out that leads to where the other end is, for the arrow on the map */
   private toward(e: End): Vec | null { const at = this.at(e); if (at) return at; const { ways = [], spots } = this.o.ground, out = ways.find((w) => w.to === e.place)?.from; return typeof out === 'string' ? spots?.[out]?.at ?? null : out ?? null; }
   private free(w: Way): boolean { const { o, s } = this, { level } = o.visit.earner.person; return !s.id && level >= w.levels[0] && level <= w.levels[1] && (s.next[w.id] ?? 0) <= o.clock.now; }
-  private takes(w: Way): void { const { o, s } = this; Object.assign(s, { id: w.id, step: 'go', until: o.clock.now + w.secs, late: false }); /* (the arrow leads there at once: with 30 s to go it went on pointing at the main quest, 890 m away) */ this.before = o.mmo.job; o.mmo.job = w.id; o.game.sound('cloth', o.game.hero.pos); o.mmo.note({ type: 'task', name: w.name, what: 'new' }); o.soon(); }
-  private gives(w: Way): void { const { o, s } = this; s.late ||= o.clock.now > s.until; s.step = 'back'; o.game.sound('cloth', o.game.hero.pos); o.soon(); }
+  private offers(w: Way): void {
+    const { o, s } = this, pay = payOf('side', o.visit.earner.person.level);
+    const terms = [w.text, w.back, `Levels ${w.levels[0]}–${w.levels[1]}. Deliver within ${clock(w.secs)} of pickup.`,
+      `Pays ${pay.coins} coins, ${pay.xp} XP. Half pay if late.`];
+    o.menu(shut => contractPage(o, w, terms, () => {
+      if (!this.free(w) || !this.at(w.take)) return false;
+      Object.assign(s, { id: w.id, step: 'go', until: o.clock.now + w.secs, late: false });
+      o.game.sound('cloth', o.game.hero.pos); o.mmo.note({ type: 'task', name: w.name, what: 'new' }); o.soon();
+      return true;
+    }, shut));
+  }
+  private gives(w: Way): void {
+    const { o, s } = this;
+    if (s.id !== w.id || s.step !== 'go') return;
+    s.late ||= o.clock.now >= s.until; s.step = 'back'; o.game.sound('cloth', o.game.hero.pos); o.soon();
+  }
   private ends(w: Way): void {
-    const { o, s } = this, all = payOf('side', o.visit.earner.person.level), half = s.late ? 0.5 : 1; s.next[w.id] = o.clock.now + AGAIN; s.id = null; if (o.mmo.job === w.id) o.mmo.job = this.before;
-    o.haul.gives(o.visit.earner.take({ xp: Math.round(all.xp * half), coins: Math.round(all.coins * half) }), w.name); o.mmo.note({ type: 'task', name: w.name, what: 'done' }); o.soon();
+    const { o, s } = this, all = payOf('side', o.visit.earner.person.level), half = s.late ? 0.5 : 1;
+    if (s.id !== w.id || s.step !== 'back') return;
+    s.next[w.id] = o.clock.now + AGAIN; s.id = null;
+    o.haul.gives(o.visit.earner.take({ xp: Math.round(all.xp * half), coins: Math.round(all.coins * half) }), w.name);
+    if (o.mmo.job === w.id) o.mmo.chooseJob(null);
+    o.mmo.note({ type: 'task', name: w.name, what: 'done' }); o.soon();
   }
   tick(): void {
     const { o, s } = this, w = this.now, left = w && s.step === 'go' ? Math.max(0, s.until - o.clock.now) : 0;
     // (he sees each second go, and nothing is told anew in between)
-    const key = `${o.place}|${s.id}|${s.step}|${Math.ceil(left)}|${o.visit.earner.person.level}|${this.ways.map((x) => this.free(x)).join()}`; if (key === this.shown) return; this.shown = key;
+    const waiting = (x: Way): number => Math.max(0, Math.ceil(((s.next[x.id] ?? 0) - o.clock.now) / 60));
+    const key = `${o.place}|${s.id}|${s.step}|${Math.ceil(left)}|${o.visit.earner.person.level}|${this.ways.map(waiting).join()}|${o.mmo.job}`; if (key === this.shown) return; this.shown = key;
+    o.mmo.log('errands ' + o.place, this.ways.filter(x => !s.id && !this.free(x) && this.at(x.take)).map(x => ({
+      id: x.id, name: x.name, kind: 'contract', state: 'new', area: o.ground.name,
+      lines: [{ text: waiting(x) ? `New work in ${waiting(x)} min` : `For levels ${x.levels[0]}–${x.levels[1]}` }],
+    })));
     if (!w) {
       const here = this.ways.filter((x) => this.free(x)).flatMap((x) => { const at = this.at(x.take); return at ? [{ x, at }] : []; });
-      o.marks(here.map(({ x, at }) => ({ id: x.id, kind: 'giver' as const, quest: 'new' as const, at, name: x.name }))); o.offers(here.map(({ x, at }) => ({ id: x.id, at, reach: 1.3, word: x.take.word, press: () => this.takes(x) }))); o.tasks([]); return;
+      o.marks(here.map(({ x, at }) => ({ id: x.id, kind: 'giver' as const, quest: 'new' as const, at, name: x.name }))); o.offers(here.map(({ x, at }) => ({ id: x.id, at, reach: 1.3, word: x.take.word, press: () => this.offers(x) }))); o.tasks([]); return;
     }
     const go = s.step === 'go', to = go ? w.give : w.take, at = this.at(to), mark = at ?? this.toward(to);
-    o.marks(mark ? [{ id: w.id, kind: 'goal', at: mark, name: w.name, rim: true }] : []); o.offers(at ? [{ id: w.id, at, reach: 1.8, word: go ? w.give.word : w.ends, press: () => (go ? this.gives(w) : this.ends(w)) }] : []);
-    const pays = payOf('side', o.visit.earner.person.level), half = s.late || (go && !left) ? 0.5 : 1;
-    o.tasks([{ id: w.id, kind: 'contract', name: w.name, lines: [{ text: go ? (left ? `${w.text}: ${clock(left)}` : w.late) : w.back }], at: mark, pays: { xp: Math.round(pays.xp * half), coins: Math.round(pays.coins * half) } }]);
+    o.marks(mark && o.mmo.job === w.id ? [{ id: w.id, kind: 'goal', at: mark, name: w.name, rim: true }] : []); o.offers(at ? [{ id: w.id, at, reach: 1.8, word: go ? w.give.word : w.ends, press: () => (go ? this.gives(w) : this.ends(w)) }] : []);
+    o.tasks([delivery(o, s, w, mark)]);
   }
   draw(): void {
     const { o, thing, props } = this, w = this.now, here = this.ways.find((x) => this.free(x) && this.at(x.take)), rests = (e: End): void => { const at = this.at(e)!; if (thing.parent !== props.group) props.group.add(thing); thing.position.set(at.x + e.stands[0], at.y + e.stands[1], at.z + e.stands[2]); thing.rotation.set(0, 0.3, 0); };
@@ -61,7 +98,7 @@ export class Runs implements Running {
     // (the full one on the way there, the empty one on the way back: he has it on his back both times)
     const back = o.game.him?.sockets?.back; thing.visible = !!back && !o.game.hero.how; if (back && thing.parent !== back) { back.add(thing); thing.position.set(0, -0.2, -0.1); thing.rotation.set(0, Math.PI, 0); }
   }
-  end(): void { if (this.thing.parent !== this.props.group) this.props.group.add(this.thing); this.props.stop(); }
+  end(): void { this.stop(); this.o.mmo.log('errands ' + this.o.place, []); if (this.thing.parent !== this.props.group) this.props.group.add(this.thing); this.props.stop(); }
 }
 export default {
   id: 'errand',

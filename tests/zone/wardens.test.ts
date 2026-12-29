@@ -44,13 +44,21 @@ describe('the last contract at the board', () => {
     const { w, g, visit, haul, mmo, notes, r, names } = await open(6); g.take(`${w.district}.warden`); g.tick(1); const [task] = mmo.tasks; expect(task).toMatchObject({ kind: 'contract', lines: [{ text: `Beat ${w.name}` }] }); expect(task!.at).toEqual(towards(w, r.hero.pos));
     const had = visit.earner.total; visit.beatHead(w.id); haul.gives({ xp: 0, coins: 0 }, w.name, deedOf(w.id)); expect(visit.earner.total - had).toBe(errand('contract', 6).xp * 3); expect(notes.some((n) => n.type === 'task' && n.what === 'done')).toBe(true); expect(names()).not.toContain(`The warden: ${w.name}, level 6`);
   });
-  it('comes by itself where there is no board, but only to whoever has done two and is strong enough', async () => {
-    const name = async (level: number, paid: string[]) => (await open(level, { board: false, paid })).g.job!.id; const { w } = await open(5), last = `${w.district}.warden`;
-    expect(await name(5, ['a', 'b'])).toBe(last); expect(await name(5, ['a'])).not.toBe(last); expect(await name(2, ['a', 'b'])).not.toBe(last);
+  it('without a board still needs two jobs and enough strength, then explicit acceptance', async () => {
+    const { w } = await open(5), last = `${w.district}.warden`;
+    for (const [level, paid, ready] of [[5, ['a', 'b'], true], [5, ['a'], false], [2, ['a', 'b'], false]] as const) {
+      const { g } = await open(level, { board: false, paid: [...paid] });
+      g.tick(1); expect(g.job).toBeNull();
+      expect(g.choices().some(c => c.job.id === last)).toBe(ready);
+      expect(g.take(last)).toBe(ready);
+      expect(g.job?.id ?? null).toBe(ready ? last : null);
+    }
   });
 });
 it('cries out no other contract within 30 m of one who stands there, and does once he has left', async () => {
-  const { w, g, notes, r } = await open(6), cried = () => notes.filter((n) => n.type === 'task' && n.what === 'new').length, at = standsAt(w); Object.assign(r.hero.pos, { x: at.x + 6, y: at.y, z: at.z }); g.take(`${w.district}.a`); g.tick(1); expect(cried()).toBe(0); Object.assign(r.hero.pos, { x: at.x + 40 }); g.tick(1); expect(cried()).toBe(1);
+  const { w, g, notes, r } = await open(6), cried = () => notes.filter((n) => n.type === 'task' && n.what === 'new').length, at = standsAt(w); Object.assign(r.hero.pos, { x: at.x + 6, y: at.y, z: at.z });
+  expect(g.take(g.choices().find(c => !c.job.warden)!.job.id)).toBe(true);
+  g.tick(1); expect(cried()).toBe(0); Object.assign(r.hero.pos, { x: at.x + 40 }); g.tick(1); expect(cried()).toBe(1);
 });
 it('stands on the maps pale while he is too strong, with a tick once he is beaten, at the level he would have today', () => {
   const w = WARDENS.find((x) => x.levels[0] === 5)!, [low, high] = w.levels; expect(pinOf(w, 1, false)).toMatchObject({ kind: 'boss', name: w.name, level: low, pale: true, district: w.district }); expect(pinOf(w, low - 2, false).pale).toBeUndefined(); expect(pinOf(w, 1, true)).toMatchObject({ done: true });

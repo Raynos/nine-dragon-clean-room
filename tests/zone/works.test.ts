@@ -54,6 +54,8 @@ it('holds a place against two pairs, loses it by leaving, and leaves nobody behi
 it('is paid once like any contract, and rests then', async () => {
   const visit = new Visit(new City(null), null), haul = new Haul(visit, visit.quests.book.get('m3')!), mmo = new Mmo(), notes: Note[] = [], r = await ring({ level: 3 }); mmo.on((n) => notes.push(n));
   const work: Work = { kind: 'find', at: [p(0, 5)], word: 'Ask', no: 'No' }, g = new Grounds({ id: 'g', name: 'G', levels: [1, 3], camps: [{ id: 'g.camp', name: 'Camp', level: 3, respawn: 20, mark: p(0, 60), box: { min: p(-3, 57, -9), max: p(3, 63, 9) }, bands: [[{ kind: 'cleaver_boy', own: OWN.cleaver!, at: p(0, 60) }]] }], rares: [], jobs: [workOf('g.ask', 'Ask', 'Ask them', work)] }, r.fight, visit, haul, mmo), step = (): void => { for (let i = 0; i < 40; i++) g.tick(1 / 60); }; step();
-  const { on } = (g as unknown as { save: { on: Record<string, unknown> } }).save; expect(Object.keys(on)).toEqual(['g']); const had = visit.earner.total, now = g.begun!; expect(now.have).toBe(0); g.steps(now.job, 1); step();
+  const { on } = (g as unknown as { save: { on: Record<string, unknown> } }).save;
+  expect(on).toEqual({}); expect(g.begun).toBeNull(); expect(g.take('g.ask')).toBe(true);
+  expect(Object.keys(on)).toEqual(['g']); const had = visit.earner.total, now = g.begun!; expect(now.have).toBe(0); g.steps(now.job, 1); step();
   expect(visit.earner.total).toBeGreaterThan(had); expect(notes.filter((n) => n.type === 'task').map((n) => (n as { what: string }).what)).toEqual(['new', 'done']); expect(g.begun).toBeNull(); expect(on).toEqual({}); expect(g.none).toMatch(/^New work in/);
 });

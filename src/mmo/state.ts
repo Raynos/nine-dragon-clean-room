@@ -28,6 +28,7 @@ export interface Quest {
   id: string; name: string; kind: 'main' | 'side' | 'contract' | 'activity' | 'event'; state: QuestState; /** a mission is played on its ground: it is not to be followed until that is over */ rests?: boolean; /** begun, and it goes on in another district: in the log, and in the tracker only if he follows it */ away?: true; /** who gave it, and where */ from?: string; area?: string;
   /** what it is about, in the story's own words */ about?: string; lines: Task['lines']; /** where he has to go now */ at?: Vec | null; level?: number;
   pays?: { xp?: number; coins?: number; thing?: { name: string; quality: Quality; picture: PictureId } };
+  /** A local contract in a street without a board. Acceptance never changes the chosen goal. */ accept?(): boolean;
   /** he gives it up. Left out: he can't */ drop?(): void;
 }
 /** One place with a name. `found`: what there is to be found in it, counted: { word: 'Viewpoints', have: 1, of: 4 } */
@@ -53,7 +54,7 @@ export interface Shop {
 /** Something he has on him for a while */
 export interface Buff { id: string; name: string; deed: DeedId; /** s that are left, of how many; null: until something ends it */ left: number | null; of: number | null; /** it harms him */ bad?: boolean }
 /** One thing in the quest tracker beside the main goal */
-export interface Task { id: string; kind: 'main' | 'side' | 'contract' | 'camp' | 'event'; name: string; lines: { text: string; have?: number; of?: number; done?: boolean; /** too strong for him still: it stands in red */ above?: boolean; /** not what to do, but why: small under it */ why?: boolean }[]; /** where it is: the tracker says how far */ at?: Vec | null; /** what it pays */ pays?: { xp?: number; coins?: number } }
+export interface Task { id: string; kind: 'main' | 'side' | 'contract' | 'camp' | 'event'; name: string; lines: { text: string; have?: number; of?: number; done?: boolean; /** too strong for him still: it stands in red */ above?: boolean; /** not what to do, but why: small under it */ why?: boolean }[]; /** where it is: the tracker says how far */ at?: Vec | null; /** where the job is done, when at is only a way there */ area?: string; /** what it pays */ pays?: { xp?: number; coins?: number } }
 /** One slot of the action bar beside what his hands can do: a thing to eat or to throw */
 export interface Item { id: string; name: string; picture: PictureId; count: number; /** 0 ready, 1 just used */ wait?: number; key?: string }
 
@@ -124,7 +125,10 @@ export class Mmo {
   /** he asks a travel stop where it goes: the screen opens the map of the whole city and takes this back */ trip = false;
   /** the shop whose window is open. Whoever has a shop writes it here when he speaks to the keeper; the screen holds the game still and shuts it */ shop: Shop | null = null;
   /** the quest he follows: it stands in the tracker with its distance, and its mark on the rim. Whoever keeps the save keeps this too (`follows`) */ followed: string | null = null; follows: ((id: string | null) => void) | null = null;
-  /** The contract he took last, or chose in the log: it goes before `followed` for as long as it stands in `tasks`. Nobody saves it */ job: string | null = null;
+  /** His explicit contract selection. The story he was following stays available underneath it. */
+  job: string | null = null; tracks: ((id: string | null) => void) | null = null;
+  chooseJob(id: string | null): void { this.job = id; this.tracks?.(id); }
+  /** Fetch other accepted jobs only when opening the log. */ otherJobs: (() => Promise<readonly Task[]>) | null = null;
   /** a mission is played, or he stands where the main quest goes on: then that is first, whatever he has chosen (hud/quests.ts) */ leads = false;
   private readonly pinned = new Map<string, readonly Mark[]>(); private readonly logged = new Map<string, readonly Quest[]>(); private readonly felt = new Map<string, readonly Buff[]>();
   /** Many write marks, quests and buffs: each under a name of its own, the whole list each time, and nobody touches another's. An empty list takes them away */
