@@ -61,3 +61,47 @@ The [walk](../../../../../tools/v3/camera/walk.mjs) runs against the built game 
 ```
 
 The [trace](../../../../../tools/v3/camera/trace.mjs) records the requested arm, swept arm, actual camera, shoulder and projected body. A movie can own the lens while the spring continues to move behind it. Only the final camera establishes the picture. The script rejects staging during an encounter, death or flight. In the portrait run it stopped an attempted change to a fight because the player was still gliding. The 25 glide samples had the head and chest in frame without obstruction, the swept arm at 5.20–5.39 m and the actual distance from the shoulder at 5.05–5.21 m. This was a staged jump from (−42, 229.4, 76.45), before the change to the first picture. It does not establish a landing, a hook flight or the following fight.
+
+## V05 · Where a player can reach the rail
+
+**Initial survey only, on city 878defec.** This was the same revision of the two marks as the staged V03 walks. The [survey](../../../../../tools/v3/camera/survey.mjs) reads the actual registry. For each of 146 distinct keys, the first pass put the telescope post on the solid ground, tried a local approach and return with a Climber and traced the five-second sweep at 4 Hz through both tiers of the district drawing and the city's solid world. The first pass placed posts without the separate nearby chest list. The current script includes that list. Recheck against the current city before using the results to move a mark.
+
+| Question | Desktop geometry | Phone geometry | Solid city |
+| --- | ---: | ---: | ---: |
+| At least one near foreground hit | 41 | 41 | 49 |
+| Head ray blocked | 31 | 31 | 39 |
+| Chest ray blocked | 31 | 31 | 39 |
+| Lens contact | 27 | 27 | 33 |
+| Any of these | 49 | 49 | 53 |
+
+The union is **70 marks for inspection**. A single frame with a rail across the centre counts here. Some views frame a nearby object on purpose. No clear ray can establish that a landmark is legible.
+
+The capsule returned along the approach at 143 marks. At 139 the navigation graph also supplied both directions. The four exceptions were `black-streets.view-nest`, `coffin-row.view-row`, `hanging-galleries.view-city` and `scrap-yard.view-hill`. Three marks had no local walking return in this probe. They need a separate check from below, including a safe way back.
+
+- `coffin-river.view-ledge` has the cutter's anchor.
+- `coffin-row.view-top-roof` is reachable on a nearby city anchor in a staged simulation. The return caught a lower ledge.
+- `coffin-wall.view-lookout` has a post near the maker's landing. In this simulation the landing failed the hook's clearance check.
+
+### What still obstructs the shot
+
+Six marks have desktop and portrait walks in the revised build. The two named in B06 are above. Three more have reproducible obstructions. These counts use the final camera and the streamed collision world.
+
+| Mark | Desktop centre hits | Portrait centre hits | Desktop body hits | Portrait body hits |
+| --- | ---: | ---: | ---: | ---: |
+| Station roof | 37/51 | 36/51 | 37/51 | 36/51 |
+| Under the wheel | 28/52 | 27/50 | 14/52 | 5/50 |
+| The whole hall | 51/51 | 50/50 | 24/51 | 23/50 |
+| Where the wind comes from | 0/51 | 0/51 | 0/51 | 0/51 |
+
+The last of these also had 26 portrait samples with the player outside the frame. The first walks predate the two turns on release and the desktop backend check. The [ledger](../../../../../tools/v3/camera/ledger.mjs) flags those missing checks. No landscape run or full set of 146 rendered walks is claimed here. V15 remains open.
+
+### First Station stairs
+
+A [separate staged check](../../../../../tools/v3/camera/stair.ts) on `8eadd6923` ran both flights, turned at the top and came back, in three lanes at 30 and 60 Hz for each layout. All 18 returned alive. Across 7,899 pictures there were no abrupt cuts, shoulder contacts or blocked head or chest rays past the near cut. The camera cut away intervening geometry in 61 pictures. In the lane 45 cm to the east the player disappeared inside the short arm for 73 pictures in total. Head or chest projection missed the frame in 80 pictures. The middle landing also passed below the bottom of the frame on the descent. The first-picture change alone cannot resolve these turns.
+
+### Repeating the staged checks
+
+1. Run `node tools/v3/camera/survey.mjs <new-directory>` with the city file and its corresponding land data. The optional second argument restricts the geometry to comma-separated cards. A third argument in metres asks for nearby seats to inspect, preserving the original bearings. It never edits a card.
+2. Run `node tools/v3/camera/routes.mjs <directory>/views.json <new-batch-directory>` for short walks. Supply specific save keys separated by commas for a subset. It reports keys with no separate approach and exits unsuccessfully if any are missing.
+3. Use [walk](../../../../../tools/v3/camera/walk.mjs) for each route and layout. Keep the frames and trace. The [readback](../../../../../tools/v3/camera/readback.mjs) reconstructs the mark from the lens, checks both ends of the arc and reports gaps over 250 ms.
+4. Run `node tools/v3/camera/ledger.mjs <directory>/views.json <new-file.json> <run-directories...>`. It preserves earlier attempts and reports missing and flagged walks separately. A complete set also needs review of the actual frames.
