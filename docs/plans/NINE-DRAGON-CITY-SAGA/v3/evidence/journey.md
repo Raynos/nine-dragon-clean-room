@@ -84,3 +84,30 @@ node tools/v3/journey-flight.mjs http://127.0.0.1:54102/one/ run-1/m3.json run-1
 ```
 
 The replay uses another profile. It copies only game save strings, presses the two title buttons and walks from the Red Door to the table. The report includes the trigger prompts, health, stamina, position, velocity, jump key state and floor contact. The images and report stay in the new folder.
+
+## Retained normal playthrough
+
+The first full run of `8bd27fa07` started in a blank profile at Dragon Gate and finished M6 in the same page. Its 148,333 observed frames took 2,475.1 seconds in game and 2,747 seconds by the wall clock. The player reached the lookout without turning, at 100 HP. The roof fight went from ten enemies to Ho in 62.6 game seconds. Both M4 flights ended on the intended landings. The only two fall-detector entries were the authored cable-car wreck.
+
+**No accidental route falls. Two combat defeats.** The recorder's extra undefeated check failed at frame 28,726 on the Rail King and frame 62,354 on Kang's stair. The game brought Tao back to both fights. The bot did not resume a saved mission, change difficulty or leave the page. The [Kang pilot](../../../../../tests/one/kang-stair.ts) tries the first two warnings with a dodge and misreads every sixth blow before it learns. A victory on the first try would hide the retry case in these saves.
+
+| Snapshot | Game seconds | Level | XP | Coins | Peak renderer entries in mission |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [M1](../../../../../tests/v3/journey/kept/m1.json) | 294.0 | 2 | 485 | 190 | 2,316 |
+| [M2 at the Rail King](../../../../../tests/v3/journey/kept/m2-king.json) | 440.7 | 2 | 589 | 217 | |
+| [M2](../../../../../tests/v3/journey/kept/m2.json) | 711.8 | 3 | 1,089 | 487 | 1,823 |
+| [M3](../../../../../tests/v3/journey/kept/m3.json) | 1,211.0 | 4 | 2,160 | 875 | 2,055 |
+| [M4](../../../../../tests/v3/journey/kept/m4.json) | 1,753.0 | 5 | 2,868 | 1,238 | 1,947 |
+| [M5](../../../../../tests/v3/journey/kept/m5.json) | 1,977.4 | 6 | 2,970 | 1,544 | 1,959 |
+| [M6 on the single stair](../../../../../tests/v3/journey/kept/m6-one-stair.json) | 2,351.5 | 6 | 3,962 | 1,706 | |
+| [M6](../../../../../tests/v3/journey/kept/m6.json) | 2,475.1 | 7 | 4,282 | 2,082 | 1,859 |
+
+The final handoff held 51 fight listeners. The peak during M6 in the periodic samples was 53. The fixed-clock run skipped rasterisation and used no graphics device. Neither its reported page memory nor the peak object counts establish a live phone budget. Two stationary intervals of 65 and 21 seconds occurred around the return to Kang, and two of 58 and 79 seconds around One More Cut.
+
+The [save filter](../../../../../tools/v3/journey-save.mjs) keeps the original storage strings for play, world and position, including the previous good copies. It omits machine preferences, counters outside the game and analytics. The `player` summary is read from those strings. Its `played` clock differs from the seconds above, which also include waiting on the page. The [reader check](../../../../../tests/v3/journey-kept.test.ts) reconstructs each snapshot, checks continuous progression and verifies the city, story and inventory records.
+
+```sh
+node tools/test.mjs tests/v3/journey-kept.test.ts tests/v3/journey-saves.test.ts
+```
+
+To repeat the roof test in a fresh profile, use the [cold train probe](coach.md#repeat-a-cold-read) with `COACH_SAVE=tests/v3/journey/kept/m2-king.json`. For the stair pilot, give [the stair probe](../../../../../tools/v3/stair-play.mjs) the M6 stair JSON as its second argument. The M6 completion save is the onward handoff.
