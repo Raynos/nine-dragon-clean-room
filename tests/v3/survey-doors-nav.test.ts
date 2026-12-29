@@ -28,7 +28,7 @@ test('every active room has a two-way walking path from its own sill to the publ
     if (tile) nav.put(id, tile);
   }
   const missed: string[] = [], groups = [...await streets(), ...courts, { work: linen, zone: linenGround },
-    { work: bell, zone: school }, { work: yard, zone: moon }, ...await streets([...lower, ...railway, ...village])];
+    { work: bell, zone: school }, { work: yard, zone: moon }, ...await streets([...lower, ...railway, ...village, ...fitters])];
   let count = 0, offers = 0;
   const length = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z);
   const where = (p: Vec) => [p.x, p.y, p.z].map(v => v.toFixed(2)).join(', ');
@@ -53,7 +53,7 @@ test('every active room has a two-way walking path from its own sill to the publ
     path(front, inside, 'work');
     if (w.back) path(front, near(w.back, 'rear', .72, false), 'through');
     const use = zone.inside?.find(o => o.id === w.id);
-    if (w.id === 'tea-knots-broth') {
+    if (w.id === 'tea-knots-broth' || fitters.includes(zone.id)) {
       expect(use).toBeDefined();
       expect(length(w.at, use!.at)).toBeLessThan(.001);
     }
@@ -62,8 +62,8 @@ test('every active room has a two-way walking path from its own sill to the publ
       path(front, near(use.at, use.kind, .84, true), 'use ' + use.kind);
     }
   }
-  expect(count).toBe(280 + 87 + 40 + 80);
-  expect(offers).toBe(161 + 53 + 23 + 46);
+  expect(count).toBe(280 + 87 + 40 + 80 + 10);
+  expect(offers).toBe(161 + 53 + 23 + 46 + 10);
   expect(missed).toEqual([]);
 }, 60000);
 
