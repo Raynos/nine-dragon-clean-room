@@ -46,7 +46,8 @@ export class CityAir {
   constructor(renderer: THREE.WebGPURenderer, scene: THREE.Scene, o: AirOpts) {
     const has = (p: AirPart): boolean => !o.without?.has(p), { phone = false } = o, light = (this.light = new CityLight(renderer, o.solids, [...o.lamps, ...handLamps(o.hands ?? [])], { phone, middle: o.middle, parts: { grid: has('grid'), near: has('near') } }));
     scene.add(light); this.floor = o.floor ?? (() => 0);
-    this.power = new Power(renderer, o.districts ?? []); light.power = this.power.now;
+    this.power = new Power(renderer, o.districts ?? [], levels => { light.power = levels; });
+    light.power = this.power.now;
     this.hands = o.hands?.length ? new Hands(scene, o.hands) : null;
     this.haze = has('haze') ? new Haze(light.grids, { power: (p) => this.power.at(p) }) : null;
     this.hours = new HourLight(scene, light, this.haze, has('sun') && !phone ? 2048 : 0);

@@ -41,7 +41,7 @@ import { CityAir } from '../../look/light/air';
 import type { Turned } from '../../look/light/boxes';
 import { scanMaterial, weather, type Weather } from '../../look/scans/material';
 import type { District } from '../../look/light/power';
-import { circuitAt, slot, streetsOf } from './streets';
+import { circuitAt, connect } from './streets';
 import { candleLamps, candles, type Candles } from '../../look/things/candles';
 import { Beside } from './beside';
 import { SKYLINE, skylineCard, skylineOf } from './skyline';
@@ -362,7 +362,8 @@ export class Dress {
   /** lamps that hang in the plain city itself (stair-lamps.ts), for whoever goes by: its walls have them in their own light. Set before the first district comes */ beside: readonly Source[] = [];
   /** Lamps and what stands in their way, listed anew: a district has come or gone. While he plays that takes some pictures (core/breath.ts): the old list stays until the new one is whole, and then all of it changes in one */
   private relit(): void {
-    const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string'), r = this.relisting; for (const q of all) if (!q.streets) this.air.power.joins(q.streets = streetsOf(q.card, slot(all.flatMap((x) => x.streets?.streets[0]?.circuit ?? []))));
+    const r = this.relisting;
+    for (const q of this.all.values()) if (typeof q !== 'string' && !q.streets) q.streets = connect(this.air.power, q.card);
     if (r) r.again = true; if (plays()) { if (!r) void this.lists(); return; } if (r) r.old = true; atOnce(this.relists())();
   }
   /** while it is being listed */ private relisting: Relisting | null = null;

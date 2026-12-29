@@ -31,7 +31,8 @@ export function held(was: number, busy: boolean, here: number, dt: number): numb
 
 export class Power {
   /** by circuit */
-  readonly now: Float32Array;
+  private levels: Float32Array;
+  get now(): Float32Array { return this.levels; }
   readonly picture: THREE.Data3DTexture;
   private readonly data: Uint8Array;
   private readonly cells = new Map<number, Uint32Array>();
@@ -39,9 +40,11 @@ export class Power {
   private time = 0;
   /** streets that changed since somebody last looked */
   changed = false;
-  constructor(private readonly renderer: THREE.WebGPURenderer | null, readonly districts: readonly District[]) {
-    const all = districts.flatMap((d) => d.streets); this.now = new Float32Array(Math.max(256, ...all.map((s) => s.circuit + 1))).fill(1);
-    this.now.fill(0, 240); // (hand lamps: hands.ts)
+  constructor(private readonly renderer: THREE.WebGPURenderer | null, readonly districts: readonly District[], private readonly grew?: (levels: Float32Array) => void) {
+    const all = districts.flatMap((d) => d.streets);
+    this.levels = new Float32Array(Math.max(256, ...all.map(s => s.circuit + 1), ...districts.map(d => (d.candles ?? 0) + 1))).fill(1);
+    this.now.fill(0, 240, 256); // (hand lamps: hands.ts)
+    for (const d of districts) if (d.candles) this.now[d.candles] = 0;
     this.data = new Uint8Array(SIDE ** 3).fill(255);
     for (const s of all) this.lays(s);
     const t = this.picture = new THREE.Data3DTexture(this.data as Uint8Array<ArrayBuffer>, SIDE, SIDE, SIDE); t.format = THREE.RedFormat; t.type = THREE.UnsignedByteType; t.minFilter = t.magFilter = THREE.LinearFilter; t.unpackAlignment = 1; t.name = 'Light • power'; t.needsUpdate = true;
@@ -49,8 +52,23 @@ export class Power {
   }
   private lays(s: Street): void { const at = (v: number): number => Math.min(SIDE - 1, Math.max(0, Math.floor((v + HALF) / CELL))); const list: number[] = []; for (let k = at(s.lo[2]); k <= at(s.hi[2]); k++) for (let j = at(s.lo[1]); j <= at(s.hi[1]); j++) for (let i = at(s.lo[0]); i <= at(s.hi[0]); i++) list.push((k * SIDE + j) * SIDE + i); this.cells.set(s.circuit, Uint32Array.from(list)); }
   private readonly come: District[] = [];
+  serves(circuit: number): boolean { return this.cells.has(circuit); }
   /** a district whose look has come into the city, with full power; and gone again */
-  joins(d: District): void { this.leaves(d.id); this.come.push(d); for (const s of d.streets) { this.now[s.circuit] = 1; this.lays(s); } if (d.candles) this.now[d.candles] = 0; }
+  joins(d: District): void {
+    this.leaves(d.id);
+    // Only near lights and the bake worker read circuit numbers. The 3D
+    // texture still has one byte per cell, independent of district count.
+    const last = Math.max(d.candles ?? 0, ...d.streets.map(s => s.circuit));
+    if (last >= this.levels.length) {
+      const levels = new Float32Array(last + 1).fill(1);
+      levels.set(this.levels);
+      this.levels = levels;
+      this.grew?.(levels);
+    }
+    this.come.push(d);
+    for (const s of d.streets) { this.now[s.circuit] = 1; this.lays(s); }
+    if (d.candles) this.now[d.candles] = 0;
+  }
   leaves(id: string): void { const i = this.come.findIndex((d) => d.id === id); if (i < 0) return; const { candles, streets } = this.come.splice(i, 1)[0]!; if (candles) { this.off(candles); this.now[candles] = 0; } for (const { circuit } of streets) { this.off(circuit); if (this.now[circuit] < 1) { this.now[circuit] = 1; this.write(circuit, 1); this.changed = true; } this.cells.delete(circuit); } }
   private named(id: string): District | undefined { return this.districts.find((q) => q.id === id) ?? this.come.find((q) => q.id === id); }
   /** Throw a district's switch. Its streets go in a steady order, each district its own. */
