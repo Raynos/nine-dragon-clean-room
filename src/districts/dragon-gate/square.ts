@@ -6,6 +6,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import type { Solid } from '../../core/place';
 import { boardingStops } from './boarding';
+import { hallStops } from './hall';
 import { openingStops } from './opening';
 import { ALLEYS, CORNER } from './rim';
 import { TERRACE, southStops } from './south';
@@ -97,7 +98,7 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
 export function stops(): Solid[] {
   const box = (x: number, z: number, hx: number, hz: number, high: number, yaw = 0): Solid => ({ tone: 'wall', x, y: FLOOR + high / 2, z, hx, hy: high / 2, hz, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
   return [
-    ...openingStops(), ...southStops(), ...stairwayStops(), box(10.2, 103.9, .9, .07, 1.1), ...ALLEYS.map(({ x, z0, z1 }) => box(x, (z0 + z1) / 2, .07, (z1 - z0) / 2, 1.1)), box(CORNER.x, CORNER.z, CORNER.half, .07, 1.1, CORNER.turn * Math.PI / 180), ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
+    ...openingStops(), ...hallStops(), ...southStops(), ...stairwayStops(), box(10.2, 103.9, .9, .07, 1.1), ...ALLEYS.map(({ x, z0, z1 }) => box(x, (z0 + z1) / 2, .07, (z1 - z0) / 2, 1.1)), box(CORNER.x, CORNER.z, CORNER.half, .07, 1.1, CORNER.turn * Math.PI / 180), ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
     ...boardingStops(),
     ...POSTS.map(([x, z]) => box(x, z, .16, .16, 5.8)), ...[-1, 1].map((e) => box(-9.05 + e * 3.75, 83.6, .55, .75, 5.3)), box(1, 129, .6, .6, 1.1),
     box(KIOSKS[8][0], KIOSKS[8][1], 1, 1.5, 2.6), ...CARTS.map(([x, z, turn]) => box(x, z, .45, .9, 1.1, turn * Math.PI / 180)),

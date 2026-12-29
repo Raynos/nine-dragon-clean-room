@@ -3,6 +3,7 @@
 import type { Block } from '../../look/kit/block';
 import { lanterns } from '../../look/doors/fronts';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
+import { hall, JAMBS } from './hall';
 import { FLOOR, TEMPLE } from './plan';
 
 const RED: Paint = { scan: 'plaster-pink', tint: [1.25, .25, .15], wet: .75, grime: .55 }, WOOD: Paint = { scan: 'wood-dark', tint: [1.5, .46, .3], wet: .5, grime: .5 }, TILE: Paint = { scan: 'roof-tiles', tint: [1.15, .74, .3], wet: 1, grime: .45 };
@@ -56,27 +57,32 @@ function leafOf(s: Shape, e: number, half: number, plank: number, low: number, h
   // the iron the bar lies in
   const at = e * .82; s.box([at - .035, 1.02, face], [at + .035, 1.26, face + .025], IRONWORK, { skip: 'z' }); s.box([at - .035, 1.02, face + .025], [at + .035, 1.05, face + .16], IRONWORK, { skip: 'z' }); s.box([at - .035, 1.05, face + .135], [at + .035, 1.23, face + .16], IRONWORK);
 }
-/** The temple's back door, `half` metres to either side of its middle, facing +z at z: two leaves of old planks behind three battens with gold studs, ring handles, a bar across with a padlock, and black behind the crack. `open`: degrees each leaf is turned out on its hinge (then no bar lies across): for the day the hall behind it is a real room */
-function shutDoor(s: Shape, half: number, z: number, open = 0): void {
-  const low = .17, high = 3.46, plank = (half - .02) / 5; if (!open) darkBehind(s, half, z);
-  for (const e of [-1, 1]) s.at([e * half, 0, z - .07], e * open, () => s.at([-e * half, 0, 0], 0, () => leafOf(s, e, half, plank, low, high)));
-  if (open) return; const face = z - .07;
+/** The temple's barred back door, facing +z. The front opens into the hall. */
+function shutDoor(s: Shape, half: number, z: number): void {
+  const low = .17, high = 3.46, plank = (half - .02) / 5, face = z - .07;
+  darkBehind(s, half, z);
+  for (const e of [-1, 1]) s.at([0, 0, face], 0, () => leafOf(s, e, half, plank, low, high));
   s.box([-1.08, 1.05, face + .03], [1.1, 1.18, face + .13], { ...WOOD, tint: [1.05, .5, .3], grime: .75 }, { bevel: .014 });
   // the lock on the bar, in the middle, over the crack
   s.box([-.055, .9, face + .1], [.055, 1.02, face + .145], GOLD, { bevel: .01 }); s.tube([[-.034, 1.01, face + .122], [-.034, 1.13, face + .15], [0, 1.16, face + .15], [.034, 1.13, face + .15], [.034, 1.01, face + .122]], .01, IRONWORK, 5);
 }
-export function temple(b: Block): void {
+export function temple(b: Block, near: Shape): void {
   const s = b.walls, { x, z, hall: [hx, hz], upper: [ux, uz], pillars, low, floor, high } = TEMPLE, y = FLOOR;
   // the stone it stands on, a hand high, and the hall
   s.box([x - 9.6, y, z - 6.2], [x + 9.6, y + .06, z + 6.2], STONE, { skip: 'y' }); s.box([x - hx, y, z - hz], [x + hx, low, z + hz], RED, { skip: 'yYZz' });
   for (const k of [0, 180]) s.at([x, y, z], k, () => { // its two long sides are alike: five bays, the middle one a door
     const w = hx * 2 / 5; for (let i = 0; i < 5; i++) if (i !== 2) lattice(s, -hx + w * (i + .5), 0, hz, w - .3, 3.5, .7);
     s.box([-hx, 3.6, hz - .1], [hx, low - y, hz + .02], RED, { skip: 'z' }); s.box([-hx, 3.55, hz - .05], [hx, 3.8, hz + .12], GOLD, { skip: 'z' }); for (let i = 0; i <= 5; i++) { const a = -hx + w * i; s.box([a - .15, 0, hz - .1], [a + .15, 3.6, hz + .06], RED, { skip: 'z' }); }
-    // the door: to the square open, with the altar's red light in it; the back one is shut (it stood open before a painted room, and he ran against the pillar there)
-    if (k === 0) shutDoor(s, w / 2 - .15, hz); else { s.pane({ at: [-w / 2 + .15, 0, hz - .3], wide: w - .3, tall: 3.5, room: 6, lit: 1.5, colour: [1, .42, .18] }); for (const e of [-1, 1]) s.at([e * (w / 2 - .15), 0, hz], e * 72, () => s.box([e > 0 ? -1.25 : 0, 0, -.03], [e > 0 ? 0 : 1.25, 3.45, .03], WOOD)); } s.box([-w / 2 + .1, 0, hz - .1], [w / 2 - .1, .16, hz + .2], STONE, { skip: 'y' });
-    s.lamp({ at: [0, 2.2, hz + .9], colour: WARM, power: 120, reach: 12, kind: 'room' }); for (const e of [-1, 1]) s.lamp({ at: [e * 5, 2.2, hz + .8], colour: WARM, power: 70, reach: 9, kind: 'room' });
+    if (k === 0) shutDoor(s, w / 2 - .15, hz);
+    s.box([-w / 2 + .1, 0, hz - .1], [w / 2 - .1, .16, hz + .2], STONE, { skip: 'y' });
+    s.lamp({ at: [0, 3.3, hz - 1.5], colour: WARM, power: 120, reach: 12, kind: 'room' }); for (const e of [-1, 1]) s.lamp({ at: [e * 5, 2.2, hz + .8], colour: WARM, power: 70, reach: 9, kind: 'room' });
   });
-  for (const [px, pz] of pillars) pillar(s, px, pz, y, low); for (const e of [-1, 1]) { const at = z + e * 5.2; s.box([x - 9.1, low - .62, at - .16], [x + 9.1, low - .16, at + .16], WOOD); s.box([x - 9.1, low - .7, at - .19], [x + 9.1, low - .62, at + .19], JADE); } for (const e of [-1, 1]) s.box([x + e * 8.7 - .16, low - .6, z - 5.2], [x + e * 8.7 + .16, low - .18, z + 5.2], WOOD);
+  hall(s, near);
+  for (const [px, pz] of pillars) {
+    if (px === x && pz < z) for (const jamb of JAMBS) pillar(s, jamb, pz, y, low, .24);
+    else pillar(s, px, pz, y, low);
+  }
+  for (const e of [-1, 1]) { const at = z + e * 5.2; s.box([x - 9.1, low - .62, at - .16], [x + 9.1, low - .16, at + .16], WOOD); s.box([x - 9.1, low - .7, at - .19], [x + 9.1, low - .62, at + .19], JADE); } for (const e of [-1, 1]) s.box([x + e * 8.7 - .16, low - .6, z - 5.2], [x + e * 8.7 + .16, low - .18, z + 5.2], WOOD);
   s.quad([x - 9, low - .02, z + 5.6], [x - 9, low - .02, z - 5.6], [x + 9, low - .02, z - 5.6], [x + 9, low - .02, z + 5.6], UNDER, { normal: [0, -1, 0], top: 9, base: 9 });
   hip(s, [x, low + .1, z], [10.5, 7], [ux + .1, uz + .1], floor + 1.1 - low - .1, .95, { cuts: 14 });
   // (the walls go on up into the roofs, or the sky shows through between the rafters)

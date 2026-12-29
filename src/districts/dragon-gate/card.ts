@@ -10,6 +10,7 @@
 //   danger     none: no camps, no head
 //   next to    West Market below and south-west, Station Road, Kitchen Line
 import type { Card } from '../../zone/city/district';
+import { DOOR, OLD_POST, ROOM } from './hall';
 import { DECK, FLOOR, RING, STAIR, WELL } from './plan';
 
 const RAD = Math.PI / 180;
@@ -22,8 +23,10 @@ export const card: Card = {
   // he may go down to the net and up to every roof
   // (the second: over the gorge, where the cable cars hang before the lookout, src/one/m1/line.ts)
   walk: [{ min: { x: -34.6, y: 236, z: 73 }, max: { x: 35, y: FLOOR + 30, z: 157 } }, { min: { x: -22, y: 212, z: 12 }, max: { x: 15, y: FLOOR + 14, z: 76 } }],
-  // the kiosk before the head of the iron stair
-  gone: [{ min: { x: 7, y: FLOOR - .05, z: 99.8 }, max: { x: 11, y: FLOOR + 3.2, z: 103.8 } }],
+  // The closed hall becomes a room, and two uprights stand either side of the old post.
+  carved: [ROOM, DOOR],
+  // the post and the kiosk before the head of the iron stair
+  gone: [OLD_POST, { min: { x: 7, y: FLOOR - .05, z: 99.8 }, max: { x: 11, y: FLOOR + 3.2, z: 103.8 } }],
   // sheds, tanks, balconies and parapets above 3 m, which are not drawn here and would still stand in his way: the roofs are flat and free
   unpainted: [{ min: { x: DECK[0] - 3, y: FLOOR + 3.2, z: DECK[2] - .4 }, max: { x: DECK[1] + 3, y: FLOOR + 34, z: DECK[3] + .6 } }, { min: { x: -32.5, y: FLOOR + 3.2, z: DECK[3] + .1 }, max: { x: 34.8, y: FLOOR + 20, z: 163 } },
     // and what comes up through the floor, which `covers` therefore misses: two bare columns beside the opening, three struts and a pipe before the slanted house
