@@ -10,6 +10,7 @@ export const here = (x: number, y: number, z: number): Vec => ({
 });
 export const plate = { x: 0, z: 2.02, half: .67, deep: .432 };
 export const pivot = here(0, 1.562, 1.027);
+export const afterHours = (hour: number) => hour < 7 || hour >= 19;
 
 // The tile-post shops are over 30 m away. Their "beside" offers would
 // never run here. Keep only the visit's clock, with no city tick or
@@ -38,16 +39,17 @@ export class Balance {
   private pressed = false;
   private ready = false;
 
-  reset(): void {
+  reset(closed = false): void {
     this.drop = this.hold = this.speed = 0;
-    this.angle = -.27;
+    this.shut = +closed;
+    this.angle = closed ? 0 : -.27;
     this.pressed = this.ready = false;
   }
 
   // A quick crossing gives a full stroke. A foot hovering at the
   // border can't keep sounding it. Shut the slot behind the night bolt.
   step(dt: number, p: Vec, standing: boolean, hour: number): boolean {
-    const closed = hour < 7 || hour >= 19;
+    const closed = afterHours(hour);
     const on = !closed && standing && onPlate(p, this.pressed ? .06 : 0);
     const strike = this.ready && on && !this.pressed && this.hold === 0;
     if (!this.ready) {

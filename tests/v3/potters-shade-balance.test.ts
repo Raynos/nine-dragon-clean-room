@@ -165,7 +165,15 @@ for (const phone of [true, false]) test('the loaded picture alone weighs a real 
     expect(at(3)[13]).toBeCloseTo(door - .889, 4);
     expect(at(1)[13]).toBeCloseTo(top, 5);
     expect(sound).toHaveBeenCalledTimes(1);
-    stand(here(64, .02, 8));
+    const high = { x: 14.5, y: 99.15, z: -155 };
+    expect(stand(high)).toBe(0);
+    expect(at(3)[13]).toBeCloseTo(door - .889, 4);
+    visit.hour = 8;
+    expect(stand(high)).toBeLessThan(-.24);
+    expect(at(3)[13]).toBeCloseTo(door, 4);
+    visit.hour = 1;
+    expect(stand(high)).toBe(0);
+    expect(at(3)[13]).toBeCloseTo(door - .889, 4);
     visit.hour = 8;
     expect(waitingChild()?.who.kind).toBe('child');
     expect(stand(past)).toBeLessThan(-.24);

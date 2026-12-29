@@ -5,7 +5,7 @@ import type { Live } from '../../crowd/view';
 import { DAY } from '../../zone/clock';
 import { visitRoute } from '../../zone/neighbourhood/residents';
 import { brings } from '../../zone/people';
-import { hourAt, pivot } from './potters-shade-hours';
+import { afterHours, hourAt, pivot } from './potters-shade-hours';
 
 export const foot = { x: -7.51, y: 64.2, z: -151.6 };
 export const waiting = { ...foot, z: -150.58 };
@@ -28,7 +28,7 @@ export function watch(game: Game) {
       here.length = 0;
       const hour = hourAt(game.hero);
       if (hour === undefined) return here;
-      const open = hour >= 7 && hour < 19;
+      const open = !afterHours(hour);
       const child = at(hour * DAY / 24, hour)!;
       // Wait for a turn of the camera before leaving or appearing.
       if (shown === undefined || (shown !== open && !game.fight.seesAt(child.pos))) shown = open;
