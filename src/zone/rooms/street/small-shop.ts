@@ -3,13 +3,15 @@
 // the baskets and machinery are placed in front of the door.
 import { dice } from '../../../look/stand/street';
 import type { Look } from '../../../look/things/thing';
-import { bins, coils, cutting, glass, gowns, ice, remedies, rolls, sets, stocked, tanks, workbench } from '../open/goods';
+import { bins, bunches, chopping, coils, cutting, glass, gowns, ice, pastry, remedies, roasts, rolls, sets, stocked, tanks, workbench } from '../open/goods';
 import { finished, Floor, type Made } from '../open/room';
 import type { StreetSite } from './plan';
 import type { Life } from './rooms';
 
 type Bench = () => [counter: Look, back: Look, hooks: Look, word: string];
 const benches: Partial<Record<Life['trade'], Bench>> = {
+  cakes: () => [pastry(1.89), stocked(2.92, 'cakes', 1.88), bunches(.98, 'ladles'), 'Eat a cake'],
+  roast: () => [chopping(1.89), stocked(2.92, 'jars', 2.06), roasts(1.04), 'Eat a plate'],
   tailor: () => [cutting(1.89), rolls(2.92, 2.13), gowns(1.08, .61), 'Choose a lining'],
   repair: () => [workbench(1.89), sets(2.92, 2.14), coils(.96), 'Ask about a repair'],
   fish: () => [ice(1.89), tanks(2.92), coils(.86), 'Ask about the catch'],
@@ -19,6 +21,8 @@ const benches: Partial<Record<Life['trade'], Bench>> = {
 export function smallShop(q: StreetSite, life: Life, seed: number): (() => Made) | null {
   const { wide, deep, high, id, hole } = q, { trade: kind, warm, cloth } = life;
   const supply = benches[kind];
+  const serving = kind === 'cakes' || kind === 'roast';
+  if (serving && q.construction !== 'cut') return null;
   if (q.purpose !== 'trade' || wide !== 3.2 || deep !== 3.1) return null;
   if (kind === 'barber') return () => {
     // The long footrest of the first chair used to snag a straight run
@@ -54,7 +58,8 @@ export function smallShop(q: StreetSite, life: Life, seed: number): (() => Made)
     f.stand('keeps', k * .61, -2.53, -k * 9);
     f.stand('buys', k * 1.128, -.84, k * 202);
     f.stand('leans', -k * 1.292, -1.74, k * 88);
-    f.use('work', 'listen', 0, -.888, 0, word);
+    if (serving) f.use('eat', 'eat', 0, -.888, 0, word);
+    else f.use('work', 'listen', 0, -.888, 0, word);
     f.lamp(seed % 2 ? 'tube' : 'shade', k * .36, high - .29, -1.4, warm, 33, { reach: 4.4 });
     f.lamp('none', 0, 1.64, -.44, warm, 6, { reach: 2.8 });
     return finished({ id, wide, deep, high, hole, seed, kind }, {

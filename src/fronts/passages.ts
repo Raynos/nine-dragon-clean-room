@@ -106,6 +106,44 @@ export class Passages {
       }
     return out;
   }
+  // At an oblique junction a bay can be clear of the room itself but
+  // still overhang its short approach. Test the actual projecting slab
+  // against the oriented front (and any return) on all four ground axes.
+  private projects(f: Front, b: Bay, left: number, bottom: number, width: number, high: number, out: number): boolean {
+    const half = width / 2, depth = out / 2;
+    const [x, y, z] = inCity(f, [b.x + left + half, b.y + bottom, (f.before ?? 0) + depth]);
+    const near = this.approaches.get(key(index(x), index(z)));
+    if (!near) return false;
+    const a = f.turn * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return near.some(t => {
+      const [cx, cy, cz] = t.centre;
+      if (y > cy + 2.53 || y + high < cy + .06) return false;
+      const side = (x - cx) * t.cos - (z - cz) * t.sin;
+      const out = (x - cx) * t.sin + (z - cz) * t.cos;
+      const across = t.apron!, reach = 1;
+      const u = c * t.cos + s * t.sin, v = s * t.cos - c * t.sin;
+      const ux = Math.abs(u), vx = Math.abs(v);
+      if (Math.abs(side) > across + ux * half + vx * depth) return false;
+      const meets = (d: number) => Math.abs(d) < reach + vx * half + ux * depth &&
+        Math.abs(u * side - v * d) < half + ux * across + vx * reach &&
+        Math.abs(v * side + u * d) < depth + vx * across + ux * reach;
+      return meets(out - t.deep - .475) || !!t.through && meets(out + t.deep + .475);
+    });
+  }
+  private setback(f: Front, b: Bay): Bay {
+    const h = b.hole;
+    if (!h) return b;
+    // The close hardware shop has its real furniture inside. Its flat
+    // approximation needs a narrower ledge at the opposite sill too.
+    if (b.fill.is === 'shop' && this.projects(f, b, h.x + .03 * h.wide, h.y, h.wide * .69, .92, .3))
+      return { ...b, insetCounter: true };
+    // Keep the occupied workshop and its lamp behind a full-height pane.
+    // Neither a hanging rail nor the washing on it fits at this junction.
+    if (b.fill.is === 'balcony' && this.projects(f, b, b.wide * .06, h.y - .18, b.wide * .88, 1.21, .96))
+      return { ...b, fill: { is: 'window', kind: 'wide', behind: b.fill.behind },
+        hung: b.hung.filter(q => q.is !== 'washing') };
+    return b;
+  }
   private clears(f: Front, b: Bay): Bay {
     // The old condenser drain hangs 1.4 m lower than its mounting point.
     // It can come from the storey above or across a narrow lane.
@@ -134,6 +172,9 @@ export class Passages {
     if (!cuts.length && !close) return f.bays;
     let bays = f.bays;
     for (const q of cuts) bays = bays.flatMap(b => trim(b, q));
-    return close ? bays.map(b => b.hung.some(q => q.is === 'airbox' || q.is === 'cage') ? this.clears(f, b) : b) : bays;
+    return close ? bays.map(b => {
+      const q = b.fill.is === 'shop' || b.fill.is === 'balcony' ? this.setback(f, b) : b;
+      return q.hung.some(h => h.is === 'airbox' || h.is === 'cage') ? this.clears(f, q) : q;
+    }) : bays;
   }
 }

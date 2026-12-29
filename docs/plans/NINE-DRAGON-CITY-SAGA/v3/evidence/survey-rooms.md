@@ -116,3 +116,21 @@ The game commit is `f4b3cd8d4767024e7ef0c9b28fda351ec0b80fa4`, city `878defec`, 
 | `tables/candidates.json` | Join each of the 525 to its dry proposal. 465 fit at full size, 51 request smaller dimensions, six lack a route and three overlap current uses. Keep the exact position, yaw, height, depth and width reductions and reasons. The two CSV tables roll up bands by survey ground and openings by the parent card at the approach, respectively. |
 
 The shell scan considers the original housing blocks before district masks. The worker can draw a different set locally. The conservative body test includes both tiers' built geometry and omits edge guards and camera lenses. Hidden blocks can survive in that test, and a clean result can still be blocked by a live body. The dry test considers the 525 together, separately from the rest of the proposed and registered room catalogue. Neither script identifies a unique apartment, awards a walk-in, establishes a visible defect on every candidate, or changes the release. A player still has to enter, use the room, leave and return after a fresh stream.
+
+## The river, the furnaces and Peg Houses
+
+This build adds 87 actual addresses. The 40 at Riverside and the 40 at the Foundry each split into ten through ways, seven practice rooms, nine households, eight trades and six tasks with receipts. The remaining seven are homes at Black Streets, including the six levels at (−123.56, 232.90). Their altar tapers stay unlit. Each has one carried lamp on a low stone by the white line. The forty quest windows retain their addresses and access.
+
+Of 87 sites, 74 cut through a wall and 13 stand on established floor. This brings the live cuts from 155 to 229. At the 22-column rebuild there are 1,957,511 floor samples. The new room tests trace short two-way paths from every approach to all 367 work points and 214 interactions built to date. At each new room the separate joined-city test walks a player through the real doorway with street guards, reaches the work or use point and comes back. Each through route also has its return tested from the far side. Repeat with the city film present. The ward and gate checks cover the hot channel, M10's gate and M11's river, each of the forty windows and the highest tide in a day.
+
+```sh
+children="tile-post ferry-lockers river-clay sampan-steps ladle-steps mould-court return-flue crane-pans peg-houses"
+node tools/survey/v3/rooms/doors.mjs "$tmp/river-openings.json" $children
+node tools/survey/v3/rooms/roof-gaps.mjs 0 $children
+node tools/test.mjs --minutes 4 tests/v3/survey-{lower,doors,doors-nav,doors-city,passages}.test.ts
+node tools/test.mjs --minutes 4 tests/v3/sparring{,-open,-pace}.test.ts
+node tools/test.mjs --minutes 4 tests/zone/{wardens,titles,story-put-out-that-light}.test.ts tests/districts/{riverside,foundry,black-streets,black-climb}.test.ts tests/one/{m10-gate,m11-river}.test.ts
+ONLY=$(echo "$children" | tr ' ' ',') node tools/test.mjs --minutes 4 tests/zone/bounds.test.ts
+```
+
+The roof filter found thirteen obsolete reservations on the previous list. The 3,161 visible placements remained identical in order as the raw list went from 4,309 to 4,296. At Pearl (46.03, 64, −115.13) the projecting rail from the neighbouring workshop impinged on the jamb. It is now a tall pane with the same interior and light. Opposite Kickboard (−27.93, 64, 60.33) the distant hardware counter reached across the lane. It now has a shallow ledge. Keep both legacy failures and Cotton in the comparison test. Check all 457 mouths including second exits at every worker detail level and on both rendering tiers.

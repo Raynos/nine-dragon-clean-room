@@ -5,22 +5,30 @@ import now from '../../pages/city/now.json';
 import { Place } from '../../src/core/place';
 import { step } from './survey-walk';
 import type { Packed } from '../../src/page/city-file';
-import { columns, standing } from '../../src/zone/city/bake';
+import { columns, SHAPES, standing } from '../../src/zone/city/bake';
 import { whose } from '../../src/zone/city/district';
 import { edgesOf } from '../../src/zone/city/edges';
 import { atSite } from '../../src/zone/rooms/street/plan';
 import { Bot } from '../bot';
-import { streets } from './survey-doors';
+import { lower, streets, walkA } from './survey-doors';
 
 const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
 
-test.runIf(existsSync(film))('enter from real city pavement and return on foot through each opening, including back gates', async () => {
-  const groups = await streets();
+for (const [name, names] of [['Walk A', walkA], ['low streets', lower]] as const)
+test.runIf(existsSync(film))(name + ' enter from real city pavement and return on foot through each opening, including back gates', async () => {
+  const groups = await streets(names);
   const cols = columns(groups.flatMap(b => b.card.walk!));
   const file = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
   const physics = await standing(file, cols), place = new Place(physics), failed: string[] = [];
   try {
     physics.addStatic(await edgesOf(now.city));
+    const areas = new Set(groups.flatMap(({ card }) => [card.id, card.partOf, ...(card.joins ?? []).map(j => j.to)]));
+    for (const [file, make] of Object.entries(SHAPES)) {
+      if (!make || !areas.has(file.split('/').at(-2))) continue;
+      const { ground, at } = make({ phone: true });
+      physics.addStatic(ground.solids.filter(b => b.edge).map(b => at ?
+        { ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z } : b));
+    }
     physics.refreshQueries();
     for (const b of groups) for (const [i, q] of b.rooms.entries()) {
       const w = b.work[i], use = b.zone.inside?.find(a => a.id === q.id);

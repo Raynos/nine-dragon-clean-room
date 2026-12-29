@@ -50,6 +50,8 @@ export interface Bay {
   fill: Fill; hung: readonly Hung[]; seed: number;
   /** Lowest opaque backing available for the balcony shadow over a doorway. */
   shadeFrom?: number;
+  /** Clearance for the distant model’s shop counter beside a walk-in. */
+  insetCounter?: true;
   /** a floor runs before it, at its foot, that one can walk on: only there are shops and doors */ walk?: true;
   /** m: so far back may its room go (a neighbour's room begins there). Left out: as deep as the house */ deep?: number;
   /** for the plain city's own picture of it (pages/city/facade.ts): which window along the wall it is there, whether they are counted from the left, the wall's kind, and the number of the house in the row, 0 to 1, that gives it its colour */ dice?: { no: number; forward: boolean; as: number; house: number };

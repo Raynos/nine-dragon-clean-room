@@ -6,6 +6,7 @@ import { bath, crickets, drawers, knocks, pours, shadows, throws, weighs } from 
 import { activities, type Delivery, type StreetTask } from './actions';
 import type { StreetBlock } from './block';
 
+const charts = import.meta.glob<{ fixed?: true }>('../../../districts/*/chart.json', { eager: true, import: 'default' });
 const hands: Record<Delivery, Hands> = {
   tea: pours, cake: knocks, scales: weighs, drawers, paper: shadows, song: crickets, dice: throws, plate: bath,
 };
@@ -23,6 +24,7 @@ export function neighbours(b: StreetBlock, rooms: BuiltRoom[], lives: Neighbours
       : { ...words, purpose: 'secret', item: purpose, what: hands[purpose] };
   }
   const people: People = { stands: rooms.flatMap(q => q.people), rounds: [] };
-  return { id, name, spots, fixed: true, levels: b.levels, people, inside: activities(rooms, book),
+  const fixed = charts['../../../districts/' + b.card.partOf + '/chart.json']?.fixed;
+  return { id, name, spots, fixed, levels: b.levels, people, inside: activities(rooms, book),
     camps: [], jobs: [], rares: [] };
 }

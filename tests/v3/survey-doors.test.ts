@@ -6,10 +6,14 @@ import { thingsOf } from '../../src/zone/city/beside';
 import { faults } from '../../src/zone/rooms/open/room';
 import type { Address } from '../../src/zone/rooms/street/actions';
 import { boresWall, opening, atSite } from '../../src/zone/rooms/street/plan';
-import { streets, walkA } from './survey-doors';
+import { SHEETS } from '../../src/mmo/hud/city-map';
+import { lower, streets, walkA } from './survey-doors';
 
-test('Walk A builds the exact surveyed walls and both mouths of the nineteen shortcuts', async () => {
-  const all = await streets(), seen = new Set<string>(), expected = ROOMS.filter(r => walkA.includes(r.group));
+test.each([
+  { names: walkA, walls: 102, number: 138, counts: { fight: 29, route: 19, secret: 18, home: 41, trade: 31 } },
+  { names: lower, walls: 74, number: 87, counts: { fight: 14, route: 20, secret: 12, home: 25, trade: 16 } },
+])('builds $walls exact surveyed wall openings in $number houses, including both mouths of every shortcut', async sample => {
+  const all = await streets(sample.names), seen = new Set<string>(), expected = ROOMS.filter(r => sample.names.includes(r.group));
   const counts: Record<string, number> = {};
   for (const { rooms, work, houses, card } of all) for (const [i, site] of rooms.entries()) {
     const cut = opening(site), match = expected.find(row => row.id === site.id);
@@ -24,15 +28,15 @@ test('Walk A builds the exact surveyed walls and both mouths of the nineteen sho
     expect(houses[i].made.front).not.toBe('counter');
     if (houses[i].inside) expect(faults(houses[i].made), site.id).toEqual([]);
   }
-  expect(expected).toHaveLength(102);
-  expect(seen.size).toBe(138);
-  expect(counts).toEqual({ fight: 29, route: 19, secret: 18, home: 41, trade: 31 });
+  expect(expected).toHaveLength(sample.walls);
+  expect(seen.size).toBe(sample.number);
+  expect(counts).toEqual(sample.counts);
 });
 
 test('the landed sill opens the room on the measured heading and changes no existing street above or below', async () => {
   const streetsOnly = CARDS.filter(c => !c.interiors);
   let newApproaches = 0;
-  for (const { rooms, work, card, zone } of await streets()) for (const [i, s] of rooms.entries()) {
+  for (const { rooms, work, card, zone } of await streets([...walkA, ...lower])) for (const [i, s] of rooms.entries()) {
     const w = work[i], previous = whose(w.door, null, streetsOnly);
     expect(whose(w.door, card.id)?.id, s.id).toBe(previous?.id ?? card.partOf);
     expect(whose(w.at, null)?.id, s.id).toBe(card.id);
@@ -51,7 +55,8 @@ test('the landed sill opens the room on the measured heading and changes no exis
 test('all trades, speakers and puzzles have reachable counters and return receipts only on paid tasks', async () => {
   const keys = new Set<string>(), words = new Set<string>();
   let hands = 0, conversations = 0, menus = 0;
-  for (const { zone, card, rooms, houses } of await streets()) {
+  for (const { zone, card, rooms, houses } of await streets([...walkA, ...lower])) {
+    expect(zone.fixed, card.id).toBe(SHEETS[card.partOf!].fixed);
     const offers: readonly Address[] = zone.inside ?? [];
     expect(offers.length).toBe(rooms.filter(s => s.purpose !== 'route' && s.purpose !== 'fight').length);
     for (const q of offers) {
@@ -74,18 +79,24 @@ test('all trades, speakers and puzzles have reachable counters and return receip
       }
     }
   }
-  expect(hands).toBe(18);
-  expect(menus + conversations).toBe(72);
+  expect(hands).toBe(18 + 12);
+  expect(menus + conversations).toBe(72 + 41);
 });
 
 test('phone and desktop share every wall, the contact shadows and a real light in each house', async () => {
-  for (const { card, shapes, houses } of await streets()) {
+  for (const { card, shapes, houses } of await streets([...walkA, ...lower])) {
     const a = shapes({ phone: false }), b = shapes({ phone: true });
     expect(b.ground.solids).toEqual(a.ground.solids);
     expect(b.solids).toEqual(a.solids);
     for (const tier of [a, b]) {
       expect(tier.look.shapes[card.id]?.triangles).toBeGreaterThan(0);
-      expect(tier.lamps.filter(l => l.kind === 'room').length).toBeGreaterThanOrEqual(houses.length);
+      if (card.partOf === 'black-streets') {
+        expect(tier.lamps.length).toBe(houses.length);
+        for (const l of tier.lamps) {
+          expect(l.kind).toBe('lamp');
+          expect(houses.some(({ site }) => Math.abs(l.at[1] - site.foot[1] - .281) < .002)).toBe(true);
+        }
+      } else expect(tier.lamps.filter(l => l.kind === 'room').length).toBeGreaterThanOrEqual(houses.length);
     }
   }
 }, 60000);

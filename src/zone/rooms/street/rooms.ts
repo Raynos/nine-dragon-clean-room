@@ -3,7 +3,7 @@ import { seedOf } from '../../../look/things/all';
 import { BRASS, DARK, STEEL, WOOD, painted, plain, type RGB } from '../../../look/things/make';
 import { insideOf, peopleIn } from '../open/inside';
 import type { KindId } from '../open/kinds';
-import { finished, lightsOf, type Box, type Made } from '../open/room';
+import { drawRoom, finished, lightsOf, makeRoom, type Box, type Made } from '../open/room';
 import { assembleRooms, type BuiltRoom, type RoomRecord } from '../open/sites';
 import { REVEAL, STEP, WALL, atSite, type StreetSite } from './plan';
 import { bench, shelf } from './actions';
@@ -17,6 +17,8 @@ export interface Life {
   warm: RGB;
   /** Public foot crossings without delivery carts have their own flooring. */
   footway?: boolean;
+  /** Black Streets has no overhead lighting. The household brings a low lamp. */
+  setDown?: true;
 }
 
 function rearWall(boxes: readonly Box[], q: StreetSite): Box[] {
@@ -117,9 +119,23 @@ export function roomRecord(q: StreetSite, life: Life): RoomRecord {
     make: () => clearRoom(q, life, seed),
     draw: (s, made, phone) => drawClear(s, made, q, life, phone),
   };
-  const make = smallShop(q, life, seed);
+  const make = life.setDown && q.purpose === 'home' ? () => {
+    const { id, wide, deep, high, hole, aside } = q;
+    return { ...makeRoom({ id, wide, deep, high, hole, aside, kind: 'home', seed }), lamps: [] };
+  } : smallShop(q, life, seed);
   return {
     ...q, ...(make ? { make } : { seed, kind: q.purpose === 'trade' ? life.trade : 'home' as const }),
+    ...(life.setDown && {
+      draw(s: Shape, made: Made, phone: boolean, near?: Shape) {
+        // The little altar in each house would light the room by itself.
+        // Keep its two tapers unlit even when the furniture streams in.
+        const was = s.dead, other = near?.dead;
+        s.dead = true;
+        if (near) near.dead = true;
+        try { drawRoom(s, made, phone, near); }
+        finally { s.dead = was; if (near) near.dead = other!; }
+      },
+    }),
     play(made) {
       if (!made.uses.length) return;
       const inside = insideOf(made, q.foot, q.turn);

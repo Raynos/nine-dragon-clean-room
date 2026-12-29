@@ -58,7 +58,7 @@ fills('door', (b, f, bay, { level }) => {
   if (open) b.walls.pane({ at: [-wide / 2, 0, -.25], wide, tall: high, room: ROOMS.corridor, lit: .8, colour: [1, 0, seedOf(bay.seed)] }); else b.walls.quad([-wide / 2, 0, -.12], [wide / 2, 0, -.12], [wide / 2, high, -.12], [-wide / 2, high, -.12], p('metal-green', [1.4, 1.5, 1.3], { wet: .2, grime: .7 }));
 });
 fills('shop', (b, f, bay, { level, deep }) => {
-  const { wide, high } = bay.hole!, s = b.walls, from = s.panes.length, look = { room: SELLS[f.trade].room, lit: 1, hue: SELLS[f.trade].light[2] > .9 ? 2 : hash(bay.seed + 4) < .5 ? 0 : 1, somebody: hash(bay.seed + 5) < .6 }; if (level === 0) { shopfront(s, { seed: bay.seed, open: true, wide, high, trade: f.trade, deep: Math.min(1.35, deep) }); shows(s, from, bay.seed, look); return; }
+  const { wide, high } = bay.hole!, s = b.walls, from = s.panes.length, look = { room: SELLS[f.trade].room, lit: 1, hue: SELLS[f.trade].light[2] > .9 ? 2 : hash(bay.seed + 4) < .5 ? 0 : 1, somebody: hash(bay.seed + 5) < .6 }; if (level === 0) { shopfront(s, { seed: bay.seed, canopy: !bay.insetCounter, open: true, wide, high, trade: f.trade, deep: Math.min(1.35, deep) }); shows(s, from, bay.seed, look); return; }
   s.pane({ at: [-wide / 2, 0, -.28], wide, tall: high, room: look.room, lit: 1 }); shows(s, from, bay.seed, look); s.box([-wide / 2, 0, -.26], [wide * .22, .92, -.02], SELLS[f.trade].counter, { skip: 'zxy' });
 });
 
