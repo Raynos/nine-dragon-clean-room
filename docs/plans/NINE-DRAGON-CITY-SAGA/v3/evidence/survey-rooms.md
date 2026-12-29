@@ -166,3 +166,11 @@ node tools/test.mjs --minutes 4 tests/v3/survey-{doors-city,passages,baked}.test
 ```
 
 Use the current city film for the joined walking and packed tower checks. A skipped film case gives no physical evidence. The graph check looks up both directions separately and matches activity ownership against the actual room. The frontage check includes the first visible frame and both settled levels on both tiers. These checks leave the visual review, mission replays and measured minutes open.
+
+## Ten public doors around New Tower
+
+At `42d595a3` the V08 ledger covers 497 distinct rooms, 617 real openings and 293 available work positions. This includes 120 passages with two ends, 84 invitation floors, 115 homes, 104 trades and 74 return tasks. Do not add the openings to the room count. The new ten are eight fitter benches and two cabinet searches at Ready Curtains and Door Stock. The city has 289 full cuts. The joint map after columns (5,5), (6,5) and (6,6) has 1,995,906 floor samples and 28,406 gates.
+
+* Walk out over Letter Walk to (123.89, 259.50, 95.16). Carry a broad fitting through the slot beside the bench and turn at the back. An early version passed its door cut check but blocked all eight shops with a cross-counter. Use the actual activity point 1.364 m behind the shutter and check the fitter’s own standing place. Both cabinet searches are 3.17 m in.
+* Test both states of the existing gate. The ten routes from the bridge to the public doors measured 151 to 348 m outward. All returned. The approach through the west gate and the room with the brass at the east gate stay unavailable with the lock on. A static map alone had suggested another 48 candidates. None was accepted on that evidence. The tower’s glass, leaves and east gate furnishings must be present for this test.
+* Run `node tools/test.mjs --minutes 5 tests/v3/survey-{doors,doors-nav,doors-city,passages}.test.ts`. Include the current film and both gate states in the joined check. The path check compares both directions against the point where the player actually works. It also rejects an interior that claims a neighbouring street.
