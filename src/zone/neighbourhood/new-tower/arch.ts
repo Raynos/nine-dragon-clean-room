@@ -18,6 +18,7 @@ export const foot = at(ROOM, hoist, 5.641, 0);
 export const head = { ...foot, y: arch.y };
 const high = head.y - foot.y;
 const run = .357, pale = plain([.39, .69, .684], { wet: .51 });
+const sight = 1.94, margin = run * .28;
 const pulley = (s: Shape, x: number, y: number, z: number, size: number) => {
   s.tube([[x, y, z], [x, y, z + .063]], size, patina, 12, true);
   s.tube([[x, y, z - .006], [x, y, z + .073]], size * .73, BRASS, 10, true);
@@ -58,6 +59,11 @@ function posts(s: Shape) {
   s.box([-.197, 1.244, -.041], [.197, 1.423, -.017], BRASS);
   s.box([-.17, 1.261, -.046], [.17, 1.348, -.04], INK);
   for (const x of [-.101, .101]) s.box([x - .01, 1.21, -.054], [x + .01, 1.391, -.047], chalk);
+  // A second register on the open bow, visible over a hat or a parcel.
+  // The tips of the two stops mark the full travel that clears the lip.
+  s.box([-.647, sight - .022, -.113], [.647, sight + .022, -.026], IRON);
+  s.box([-.46, sight - .087, -.131], [.46, sight + .089, -.111], JADE);
+  for (const x of [-margin, margin]) s.box([x - .012, sight - .087, -.142], [x + .012, sight + .089, -.13], chalk);
   s.tube([[-.663, .947, -.153], [.663, .947, -.153]], .026, BRASS, 7);
   // A small stand for the second joint to fall into.
   for (const x of [-.562, .563]) s.box([x - .045, .855, -.221], [x + .045, .993, -.123], JADE);
@@ -70,6 +76,9 @@ function slide(s: Shape) {
   for (const x of [-.082, .082]) s.tube([[x, .92, -.267], [x, .92, -.223]], .03, IRON, 7, true);
   s.box([-.016, 1.081, -.301], [.016, 1.247, -.284], INK);
   s.tube([[-.085, 1.226, -.307], [.085, 1.226, -.307]], .021, MILK, 6, true);
+  s.box([-.016, 1.18, -.189], [.016, sight, -.166], patina);
+  s.box([-.051, sight - .061, -.209], [.051, sight + .057, -.154], BRASS);
+  s.box([-.009, sight - .061, -.213], [.009, sight + .057, -.208], INK);
 }
 function envelope(s: Shape) {
   s.box([-.154, 1.063, -.321], [.164, 1.205, -.309], MILK);

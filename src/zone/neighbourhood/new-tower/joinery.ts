@@ -59,7 +59,7 @@ export function shaving(s: Shape, start: V3, angle: number) {
   });
 }
 
-export const offset = .845;
+export const offset = .845, seated = .993, highLine = 2.04;
 export function bench(s: Shape) {
   // The copper collar and dovetailed foot keep the hinge over the
   // public side of the rail. A single cheek carries both knuckles.
@@ -83,6 +83,12 @@ export function bench(s: Shape) {
       s.box([i === 2 ? .074 : .112, y, z - .002], [.196, y + .008, z + .01], i === 2 ? MILK : patina);
     }
   }
+  // The porter's load and Tao's hat can hide the low mark. Extend the
+  // same sliding bar to a broad pair of lines above the door.
+  s.box([.036, 1.809, -.061], [.151, highLine, .052], JADE);
+  s.box([-.177, highLine - .089, -.096], [.357, highLine + .217, -.02], BLUE);
+  s.box([.093, highLine - .029, -.157], [.341, highLine + .029, -.095], BRASS);
+  s.box([.093, highLine - .007, -.165], [.341, highLine + .007, -.157], chalk);
   s.at([offset, 0, 0], 0, () => rack(s));
 }
 
@@ -125,4 +131,9 @@ export function slider(s: Shape) {
   s.box([-.062, -.031, -.044], [.046, .026, .043], BRASS);
   s.box([-.059, -.005, -.046], [.046, .005, -.044], chalk);
   s.box([-.059, .048, -.044], [.044, .085, -.032], FLAME);
+  const y = highLine - seated;
+  s.box([.027, -.018, -.026], [.084, .019, .006], patina);
+  s.box([.057, 0, -.026], [.084, y, -.002], patina);
+  s.box([-.159, y - .029, -.045], [.085, y + .029, -.001], BRASS);
+  s.box([-.159, y - .007, -.053], [.085, y + .007, -.045], chalk);
 }

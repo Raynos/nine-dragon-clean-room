@@ -8,7 +8,7 @@ import { BRASS } from '../../../look/things/make';
 import type { Scenery } from '../scenery';
 import { HINGE, MAP, notch, opened, shift, swing, taken } from './fitter';
 import { rain, tryFor } from './hands';
-import { bench, blue, chalk, fitting, leaf, length, offset, patina, slider } from './joinery';
+import { bench, blue, chalk, fitting, leaf, length, offset, patina, seated, slider } from './joinery';
 import { taps } from './sound';
 import { district, stops } from './stops';
 
@@ -16,7 +16,7 @@ import { district, stops } from './stops';
 export const pivot = { x: 62.87, y: Y + .025, z: 147.2 };
 export const table = { x: stops.table.x, y: pivot.y + .76, z: 147.289 };
 export const shelf = { x: stops.shelf.x, y: pivot.y + .925, z: 139.901 };
-const pin = { ...pivot, y: Y + .993, z: pivot.z - .112 };
+const pin = { ...pivot, y: pivot.y + seated, z: pivot.z - .112 };
 
 function arc(s: Shape, colour = chalk) {
   const at = (i: number, r: number): V3 => [-r * Math.cos(i * Math.PI / 64), .011, -r * Math.sin(i * Math.PI / 64)];
@@ -93,9 +93,9 @@ export function sample(street: Scenery) {
     const q = state();
     if (!clear()) return false;
     const watching = q?.step === 'pin';
-    const value = watching ? notch(Math.max(0, now - q.updated - tryFor), rain()) : q?.step === 'fit' ? 1 : 0;
+    const value = watching ? notch(Math.max(0, now - q.updated - tryFor), rain()) : 1;
     g.position.y = pin.y + (1 - value) * .146;
-  } });
+  } }).name = 'Rising hinge pin';
 
   street.add(districtId, pivot, leaf, { change(g, now, hour) {
     if (!clear()) return false;

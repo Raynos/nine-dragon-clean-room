@@ -263,7 +263,7 @@ try {
     await walk(60.32,145.34,-2.22,'porter');
     await use('loaded turn'); await phase('hinge','pin');
     await nap(2100); await shot('tray');
-    await walk(63.14,145.99,Math.PI);
+    await walk(63.14,145.99,Math.PI,'register');
     await work('hinge','Seat the hinge','fit',395);
     await shot('cut');
     await walk(63.75,145.65);

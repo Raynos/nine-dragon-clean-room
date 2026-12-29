@@ -3,8 +3,10 @@ import { expect, test } from 'vitest';
 import { LAMPS } from '../../src/districts/new-tower/foot';
 import { BRIDGE, Y } from '../../src/districts/new-tower/plan';
 import { pivot, sample, shelf, table } from '../../src/zone/neighbourhood/new-tower/bench';
-import { HINGE } from '../../src/zone/neighbourhood/new-tower/fitter';
-import { length, width } from '../../src/zone/neighbourhood/new-tower/joinery';
+import { HINGE, pinFits } from '../../src/zone/neighbourhood/new-tower/fitter';
+import { tryFor } from '../../src/zone/neighbourhood/new-tower/hands';
+import { highLine, length, seated, width } from '../../src/zone/neighbourhood/new-tower/joinery';
+import { mallet } from '../../src/zone/neighbourhood/new-tower/sound';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import type { Zone } from '../../src/zone/open';
 import { streetLife } from '../../src/zone/street-life';
@@ -25,6 +27,32 @@ function arrange() {
   const [bench, arc, pin, leaf, legs, braces, sling, brass] = parts;
   return { street, scene, parts, visit, life, clock, bench, arc, pin, leaf, legs, braces, sling, brass };
 }
+
+test('both pin marks sit level on the raised foot and the mallet reaches its head at rest', () => {
+  const { life, street, clock, bench, pin } = arrange();
+  expect(pin.position.y + .148).toBeCloseTo(mallet.y, 5);
+  expect(pin.position.y - bench.position.y).toBeCloseTo(seated, 5);
+  const line = (g: typeof bench, left: number, front: number) => {
+    const a = (g.children[0] as Mesh).geometry.getAttribute('position');
+    const ys = Array.from({ length: a.count }, (_, i) => i)
+      .filter(i => Math.abs(a.getX(i) - left) < .0001 && Math.abs(a.getZ(i) - front) < .0001)
+      .map(i => a.getY(i));
+    return (Math.min(...ys) + Math.max(...ys)) / 2;
+  };
+  const fixed = bench.position.y + line(bench, .093, -.165);
+  const traveller = line(pin, -.159, -.053);
+  expect(fixed - pivot.y).toBeCloseTo(highLine, 5);
+  expect(pin.position.y + traveller).toBeCloseTo(fixed, 5);
+  life.start(HINGE, { occurrence: 1, step: 'pin' });
+  clock.tick(tryFor);
+  const at = clock.now;
+  for (let i = 0; i < 216; i++) {
+    clock.tick(.05); street.draw();
+    const gap = pin.position.y + traveller - fixed;
+    expect(Math.abs(gap) <= .146 * .03).toBe(pinFits(clock.now - at, false));
+  }
+  street.end();
+});
 
 test('a single sample stops halfway at nine and stands in the two slots after work', () => {
   const p = arrange();

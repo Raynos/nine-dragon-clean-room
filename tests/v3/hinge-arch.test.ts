@@ -1,4 +1,4 @@
-import { Box3, Group, Vector3 } from 'three/webgpu';
+import { Box3, Group, Mesh, Vector3 } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import { OUT } from '../../src/districts/hanging-galleries/plan';
 import { POSTS } from '../../src/districts/letter-walk/plan';
@@ -40,13 +40,21 @@ test('one set of feet, in front of the planks, outside the lamp and below the wi
 });
 
 test('the visible moving tongue, wet hems and release windows agree', () => {
-  const { clock, life, street, slide, letter, left, right, map } = setup();
+  const { clock, life, street, posts, slide, letter, left, right, map } = setup();
+  const points = (posts.children[0] as Mesh).geometry.getAttribute('position');
+  const stops = Array.from({ length: points.count }, (_, i) => i)
+    .filter(i => Math.abs(points.getZ(i) + .142) < .0001 && Math.abs(points.getY(i) - 1.94) < .09)
+    .map(i => points.getX(i));
+  const rightStop = Math.max(...stops) - .012;
+  expect(rightStop).toBeCloseTo(.1, 4);
+  expect(Math.min(...stops) + .012).toBeCloseTo(-rightStop, 5);
+  expect(new Box3().setFromObject(slide, true).max.y - foot.y).toBeCloseTo(1.997, 4);
   life.start(CHUTE, { occurrence: 1, step: 'slide' });
   const start = clock.now, centre = new Vector3(foot.x, foot.y, foot.z);
   for (let i = 0; i < 220; i++) {
     clock.tick(.095); street.draw();
     const d = slide.position.distanceTo(centre);
-    expect(d <= .10001).toBe(linesUp(clock.now, start, false));
+    expect(d <= rightStop).toBe(linesUp(clock.now, start, false));
     expect(letter.position.equals(slide.position)).toBe(true);
     expect(left.position.distanceTo(right.position)).toBeCloseTo(.014 + 1.558 * opening(clock.now, false));
   }
