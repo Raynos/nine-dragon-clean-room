@@ -67,3 +67,18 @@ it('explains an empty purse, an open hand and each nightly limit without spendin
   expect(stakesAt(house, dice).stake).toBe(2);
   expect(house.night.dealt).toBe(1);
 });
+
+it('settles every possible guess on the same saved deal, with one winning payout and three losses', () => {
+  const { shelf, visit } = sit(32);
+  expect(visit.keep()).toBe('kept');
+  const results = beads.picks.map(pick => {
+    const v = shelf.visit(), house = new House(v.file.hero.get(nightPart), v.earner, v.city.clock);
+    const r = house.bet(beads, pick, stakesAt(house, beads).stake);
+    if (typeof r === 'string') throw new Error(r);
+    expect(v.earner.person.coins).toBe(32 + r.net);
+    expect(house.night.dealt).toBe(1);
+    expect(stakesAt(house, beads).most).toBe(r.net > 0 ? 0 : 2);
+    return r.net;
+  });
+  expect(results.sort((a, b) => a - b)).toEqual([-4, -4, -4, 11]);
+});

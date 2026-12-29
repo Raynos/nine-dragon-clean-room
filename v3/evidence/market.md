@@ -26,11 +26,13 @@ On a fresh 25-coin visit with Chrome touch emulation at 390 × 844, the stick an
 
 The counter now uses the payout the house must cover. Beads start at the lesser of four and the legal maximum on each visit. An exhausted loss allowance, an uncovered payout, an unfinished hand or insufficient coins each explain why play is closed. The exit stays available. House odds, winnings, dice stakes and card stakes are unchanged.
 
-Run `node tools/test.mjs tests/v3/market-beads.test.ts tests/v3/market-baseline.test.ts tests/life/dice-table.test.ts`. These cover the opening guess, small purses, the upper step, the next city day, both payout ceilings and persistence.
+Run `node tools/test.mjs tests/v3/market-beads.test.ts tests/v3/market-baseline.test.ts tests/life/dice-table.test.ts`. These cover the opening guess, small purses, the upper step, the next city day, both payout ceilings and persistence. Playing each possible guess separately from one 32-coin save yielded one win of 11 and three losses of 4. Each branch recorded one deal.
 
 ## B10 · Sale recovery
 
 From `square` at `dragon-gate/smith` on Chrome touch emulation at 390 × 844, I bought and wore the level-three rail jian at 24. The Sell card showed 5 coins for the old level-two carp jian and the end of the next city day as the buyback deadline. Selling it selected “Undo sale for 5”. I also sold seven scrap for 21. The purse stayed at 223 after reloading. Under Buy back, I selected the original blade, bought it for 5 and returned the full stack for 21. The purse was 197, with the identical gear, instance IDs and scrap held just after the purchase. Both receipts were gone.
+
+I repeated the full trade, reload and two returns in landscape touch emulation at 844 × 390 with the same results.
 
 The smith, trader and mender share receipts. The same hero save holds gear, purse and receipts. The deadline is the second city midnight after sale. Buyback does not refresh sold-out stock. Protected rewards cannot be sold. The existing dealer prices remain in force.
 
