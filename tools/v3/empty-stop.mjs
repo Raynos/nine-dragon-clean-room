@@ -130,7 +130,7 @@ try {
   const face=async yaw=>{
     if(touch) return swipe(yaw);
     if(!await read('!!document.pointerLockElement')){
-      mouse=width-60;
+      mouse=width-60;mouseY=height*.5;
       for(const type of ['mouseMoved','mousePressed','mouseReleased'])
         await send('Input.dispatchMouseEvent',{type,x:mouse,y:height*.5,button:type==='mouseMoved'?'none':'left',clickCount:1});
       await until(()=>read('!!document.pointerLockElement'),3,'Mouse look did not start');
@@ -162,8 +162,9 @@ try {
     }
     await nap(390);
   };
-  const view=async(name,yaw)=>{
+  const view=async(name,yaw,pitch)=>{
     await face(yaw);
+    if(pitch!==undefined)await tilt(pitch);
     await nap(380);
     await shot(name);
   };
@@ -238,14 +239,14 @@ try {
   if(['order','blank'].includes(route)){
     await view('wok',-2.65);
     await walk(-178.81,.92);
-    await view('counter',Math.PI);
+    await view('counter',Math.PI,-.09);
     await choose('A bowl for','Save him a bowl');
     await phase('flame');
     await fold();
     await walk(-179.08,-.75);
     await walk(-184.94,-.78);
-    await walk(-184.93,6.74);
-    await view('strip',-half);
+    await walk(-184.97,3.69);
+    await view('strip',-2.51,-.042);
     await choose('Lay the slip','The clock');
     await phase('punch');
     await shot('wrong');
@@ -272,7 +273,7 @@ try {
     await walk(-167.52,-19.52);
     await walk(-167.43,-22.36);
     await walk(-168.62,-22.15);
-    await view('window',1.25);
+    await view('window',1.25,-.16);
     await use('Hand it through');
     await hint('Hold for open hand');
     await nap(245);
@@ -326,8 +327,8 @@ try {
         [-171.19,-12.1],[-171.85,-5.15],[-171.8,-.78],[-179.11,-.77],[-178.9,.93]);
       await view('wok',Math.PI);
       await fit(1,'Try a thumbprint','deep');
-      await move([-179.08,-.75],[-184.94,-.78],[-184.93,6.74]);
-      await view('slip',-half);
+      await move([-179.08,-.75],[-184.94,-.78],[-184.74,5.53]);
+      await view('slip',-2.12,-.1);
       await fit(2,'Try two little','narrow');
       await save('quiet');
     }else{
@@ -377,6 +378,9 @@ try {
         if(q.eye[1]>276 && !report.shots.rise) await shot('rise');
         if(q.prompt?.includes('Wait for the white')&&!report.shots.wait) await shot('wait');
         if(q.prompt?.includes('far hand')&&!report.shots.take) await shot('take');
+        const elapsed=q.time-(report.shots.take?.time??Infinity);
+        if(elapsed>1.05&&!report.shots.sill)await shot('sill');
+        if(elapsed>1.74&&!report.shots.recv)await shot('recv');
         if(q.jobs[work]?.step==='late')throw Error('Missed service');
         return q.jobs[work]?.step==='supper';
       },51,'No open window');
