@@ -218,7 +218,9 @@ export default {
       me.between = best ? { to: { ...at }, at: { ...best } } : null; return best ?? at;
     };
     /** What lies at the other end of a lift: first to the end on his side. (On the washers' terrace the arrow pointed over the gorge at the landing 145 m below, and the cage hung 8 m beside him) */
-    const cage = (at: Vec, of: string | undefined, p: Vec = hero.pos): Vec => { for (const ends of CARDS.find((c) => c.id === of)?.rides ?? []) { const side = (y: number): Vec => (Math.abs(ends[0].y - y) < Math.abs(ends[1].y - y) ? ends[0] : ends[1]), his = side(p.y); if (his !== side(at.y)) return his; } return at; };
+    const cage = (at: Vec, of: string | undefined, p: Vec = hero.pos): Vec => { const card = CARDS.find(c => c.id === of);
+      if (card?.board) return card.board(p, at);
+      for (const ends of card?.rides ?? []) { const side = (y: number): Vec => (Math.abs(ends[0].y - y) < Math.abs(ends[1].y - y) ? ends[0] : ends[1]), his = side(p.y); if (his !== side(at.y)) return his; } return at; };
     /** and what lies on a roof with a stair inside the house: first to its door. (Under the homes beside the theatre he ran to and fro with the arrow 31 m over his head) */
     const climb = (at: Vec, of: string | undefined, p: Vec = hero.pos): Vec => {
       for (const [id, door, out, back] of HOUSE_STAIRS) { const s = id === of ? CARDS.find((c) => c.id === id)?.spots : null, up = s?.[out]?.at, down = s?.[door]?.at, there = (q: Vec): boolean => !!up && onRoof(q, up); if (down && there(at) && !there(p) && p.y < at.y) return down; if (id === of && !o.played && there(p) && !there(at)) return back; } return at;

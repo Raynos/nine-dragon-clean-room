@@ -36,3 +36,21 @@ it('the Last Roof exterior joins both public approaches without taking a dungeon
   expect(nav.path(tower.spots.roof!.at, stops.join)).not.toBeNull();
   expect(nav.path(stops.join, tower.spots.roof!.at)).not.toBeNull();
 });
+
+it('calls the near board first inside Last Roof and never through the tower wall', () => {
+  const deck = (key: string) => tower.spots[key]!.at;
+  const [first, last] = tower.rides!;
+  expect(tower.board!(deck('stove'), deck('door'))).toEqual(last![1]);
+  expect(tower.board!(deck('rams'), deck('stove'))).toEqual(last![0]);
+  expect(tower.board!(deck('door'), deck('rams'))).toEqual(first![0]);
+  expect(tower.board!(deck('bunks'), deck('belts'))).toEqual(first![1]);
+  expect(tower.board!(deck('lockers'), deck('rams'))).toEqual(deck('rams'));
+  for (const [from, to] of [[tower.joins![0]!.at, stops.join], [stops.join, tower.joins![0]!.at]]) {
+    expect(tower.board!(from!, to!)).toEqual(to);
+  }
+  for (const pair of tower.rides!) for (const landing of pair) {
+    const p = nav.nearest(landing, .55);
+    expect(p, JSON.stringify(landing)).toBeTruthy();
+    expect(Math.abs(p!.y - landing.y)).toBeLessThan(.11);
+  }
+});
