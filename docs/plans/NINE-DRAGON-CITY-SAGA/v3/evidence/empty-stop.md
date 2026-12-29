@@ -31,3 +31,15 @@ The [first strip view](empty-stop/first-strip.jpg) failed to show the clue. At z
 [Sixteen checks](../../../../../tests/v3/empty-stop-floor.test.ts) at `0f540842` use the actual body and collision world. The ticket, clock, covered passage, lids, timetable and cord are walkable in both directions. The return iron is out of reach beside the south stove. Walk east along the front of it and head diagonally towards the iron. Turning the camera alone picked a higher city hook in the first attempt. The successful run caught both gate irons and both crossings and walked back to the first scrap. The tall and wide tray paths each have 401 checks for the 0.22 m eye, the bowl, the sightline and both sills.
 
 The [supper tests](../../../../../tests/v3/empty-stop-supper.test.ts) reopen after every handoff. The [service tests](../../../../../tests/v3/empty-stop-service.test.ts) cover leaving, losing the line and collecting once. [Lunch Line](../../../../../tests/v3/empty-stop-lunch.test.ts) uses the original three moving groups for all 24 carriers. The loaded sway fades at the ends of the shift. A stopped train, retired visit and empty night run leave the tins level.
+
+## The two suppers and the saved window
+
+On `9623d9b2` desktop `relay` reopened the cord supper and sent a stack upstairs. Portrait `table` reopened the covered supper and [set the extra place](empty-stop/table.jpg). Across 46 and 32 samples respectively, both wallets went from 2,710 to 2,930 coins and stayed there after asking who was sitting in. Each walk finished on the other side of the diners with 1,102 HP. Landscape touch `well` at 65.85, 211.03, −1.70 on `fb408b05` reopened the desktop relay save. The dishes loaded, the mark was readable and the wallet held at 2,930. The player hid most of the stack from this angle.
+
+Landscape touch `resume` started from the desktop `waiting.json`. The 102 samples include taking up the cord again, a handover and return to the free eye at −164.07, 271.39, −11.56. The [first sill view](empty-stop/before-sill.jpg) exposed the unsupported paddle. `cbe37792` seated it on the crossbar. The added packed check follows 37 places along the handle at 257 moments in the rise.
+
+## The new corner and the patrol
+
+The [new corner](empty-stop/strip.jpg) shows how to line up the red dot. On `fb408b05` with the paddle change in the tree, desktop `order` and portrait `blank` repeated the wrong stop and both ways out. The 120 and 72 samples held 1,102 HP. On portrait a passing conversation temporarily covered the strip. The prompt remained available.
+
+Desktop `hand` borrowed the lids, tried the wrong two teeth, then seated the broad lid. The [Company patrol](empty-stop/patrol.jpg) saw the player coming round the east side of the yard. At the second pot the fight took priority, HP fell from 1,102 to 1,050 and the run failed with the second fitting still pending. `ae297356` checked both directions round the back of the sideboard through −171.22, 250.16, −22.41 and −172.23, 250.16, −20.08. The checks exercise the actual walking body and fixed geometry. The patrol keeps its original beat and notice distance.
