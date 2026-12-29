@@ -117,6 +117,20 @@ The desktop run lost over a second between two browser callbacks. The trace pres
 
 At the south opening the desktop player crossed from z −101 towards −90.4 and back at x 175.8, 177.3, 178.8 and 180.3. The eight crossings covered 91.94 m with 208 health throughout, no warnings or errors and the HUD visible. The 401 samples had 220.24 / 391 mean / p95 calls and 1,227,578 / 2,163,150 triangles. The fixed-tick suite keeps checking jump timings there.
 
+## Working from the reverse
+
+The [extra cameras](../../../../../tools/v3/sail-court-views.mjs) are staged desktop views at 1440 × 900. In `after3-more/gaps/` the east approach puts the outside edge against the sky. Looking back from the west, the dark slats and their painted ends stand apart from the stone. Across the rail a person can see the swallow, spool and flyer. The high view shows the runner’s line across the chalk, with the wing’s shadow falling on the same roof. From below the red and white lashings turn under the lap and down across the diagonal braces. The three-minute reservation ended after these five JPEGs and their camera records, before the kit wrote measurements. Treat these as sight checks only.
+
+The remaining views ran separately in `after3-underside/gaps/`. From the stairs at 384 m the strip and braces show above the rock face. In rain the sail is furled on the rail and the wet far edge catches enough sun to obscure part of the outer chalk. At 12.5 h the line is out and the wing stands against the makers’ hall. These two views use the same eye, (200.16, 397.25, −250.04). The one-minute system load average was 12.3 when the kit wrote the records.
+
+| Staged view | Draws | Triangles | Page ms median / p95 | Through GPU completion ms median / p95 | Continuous ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stairs | 191 | 1,329,289 | 4.4 / 5.1 | 6.9 / 7.5 | 4.28 |
+| Rain | 297 | 1,969,627 | 10.1 / 12.9 | 16.3 / 20.2 | 8.68 |
+| Midday | 298 | 1,922,041 | 10.1 / 12.0 | 16.4 / 20.3 | 10.19 |
+
+For the live overnight stall, see `after3-midnight/trace.json`, interval 59, between the arrival and measure photographs. No input or capture ran during the 3.1-second callback sample. At 00:43 on the city clock the player was stationary at (197, 395.03, −246). The previous callback recorded 257 draws and 1,869,447 triangles in 33.4 ms. The next recorded 260 draws and 1,869,754 triangles after 1,049.9 ms. This trace cannot establish the cause.
+
 ## A second, lower edge on the washers’ lift
 
 The walking map above the railing at (174.43, 267.98, −57.48) allows 6.33 m of clearance. The [old data](../../../../../src/zone/city/edges/878defec/kite-lift.json) extended the unseen barrier 8.77 m above that point. Generating it from the current floor map at `33c8c4a0` changed this single height. The new top sits at 274.31 m. The city’s physical stairs and the rest of the rails are unchanged.
