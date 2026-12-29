@@ -53,6 +53,19 @@ export const ladder: Draw = s => {
   for (const x of [-0.35, 0.35]) s.tube([[x, 0, 0], [x, 5.4, -0.64]], 0.051, P.wood, 6);
   for (let i = 1; i < 16; i++) s.tube([[-0.35, i * 0.33, i * -0.039], [0.35, i * 0.33, i * -0.039]], 0.03, rope, 5);
 };
+export const dockCrane: Draw = s => {
+  // A timber mast and a pair of tied stays. The line from the outer eye to the painter moves with each pull.
+  s.tube([[-4.1, -.25, 0], [-4.1, 16.68, 0]], .148, P.wood, 8, true);
+  s.tube([[-4.62, 16.28, 0], [.24, 16.28, 0]], .128, iron, 7);
+  s.tube([[-4.1, 11.22, 0], [-.43, 16.29, 0]], .08, P.wood, 7);
+  for (const sign of [-1, 1]) {
+    s.tube([[-3.67, 0, sign * 1.36], [-4.1, 6.82, 0]], .059, iron, 6);
+    s.tube([[-3.67, -.05, sign * 1.36], [-3.67, .15, sign * 1.36]], .135, gold, 8, true);
+  }
+  for (const h of [.13, 1.1, 6.8, 11.24, 16.21]) s.tube([[-4.1, h - .06, 0], [-4.1, h + .06, 0]], .156, gold, 8);
+  s.tube([[0, 16.21, -.19], [0, 16.21, .19]], .18, gold, 9, true);
+};
+export const painter: Draw = s => s.tube([[0, 0, 0], [0, 1, 0]], .036, rope, 6);
 export const wheel: Draw = s => {
   hoop(s, 0.48, 0, 0.05, P.wood);
   for (let i = 0; i < 8; ++i) {
@@ -142,4 +155,29 @@ export const meal: Draw = s => {
     s.tube([[x, 0.61, 0], [x, 0.72, 0]], 0.126, chalk, 10, true);
     s.tube([[x, 0.716, 0], [x, 0.727, 0]], 0.099, edge, 10, true);
   }
+};
+
+/** An iron davit over the gorge. Two triangular stays take the weight out to the eye of a suspended hull. */
+export const davit = (drop: number): Draw => s => {
+  const high = Math.max(3.02, drop + 1.82);
+  s.tube([[-2.12, drop - .33, 0], [-2.12, high, 0], [.27, high, 0]], .078, iron, 7);
+  for (const sign of [-1, 1]) {
+    s.tube([[-2.08, drop, sign * .53], [-2.12, high - 1, 0], [-.38, high, 0]], .042, gold, 6);
+    s.box([-2.26, drop - .27, sign * .53 - .11], [-1.95, drop + .032, sign * .53 + .11], iron);
+  }
+  s.tube([[0, 2.48, 0], [0, high + .03, 0]], .037, rope, 6);
+  s.tube([[0, high - .075, -.13], [0, high - .075, .13]], .134, gold, 10, true);
+};
+export const pails = (redTin: boolean, pair: boolean): Draw => s => {
+  for (const x of pair ? [-.35, .35] : [0]) {
+    s.tube([[x, 0, 0], [x, .38, 0]], .19, redTin ? red : iron, 10, true);
+    s.tube([[x, .374, 0], [x, .39, 0]], .199, gold, 10, true);
+    s.tube([[x, .388, 0], [x, .399, 0]], .172, black, 10, true);
+    s.tube([[x - .19, .31, 0], [x - .15, .58, 0], [x + .15, .58, 0], [x + .19, .31, 0]], .019, rope, 6);
+  }
+  if (pair) s.tube([[-.71, .53, .03], [0, .59, .03], [.71, .53, .03]], .054, P.wood, 6, true);
+};
+export const flagPost: Draw = s => {
+  post(true)(s);
+  s.at([0, 1.08, 0], 0, () => flag(s));
 };

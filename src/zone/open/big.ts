@@ -5,15 +5,19 @@ import { street } from '../people';
 import { advanceAway, report } from '../public/away';
 import { daysWork, preparatory, prepareShift, receiver } from '../public/relay';
 import { oldRepair } from '../public/repair';
+import { landing, receiving } from '../public/receiving';
+import { gantry } from '../public/tower';
 import { incidents, type PublicCause } from '../public/sites';
 import { streetLife } from '../street-life';
 
 const files = import.meta.glob<BigEvent>('../../districts/*/event.ts', { import: 'event' });
 const all = (): boolean => typeof location !== 'undefined' && new URLSearchParams(location.search).get('events') === 'all';
 function town(o: Zone): Running {
+  const tower = gantry(o);
   let interval = 0, played = o.visit.earner.person.played, here = '', time = 0, paused = false;
   return {
     tick(dt) {
+      tower.tick?.(dt);
       const hold = !!o.played || o.busy;
       if ((interval -= dt) > 0 && hold === paused) return;
       interval = 0.25;
@@ -28,6 +32,7 @@ function town(o: Zone): Running {
       const signal = receiver(o.visit, id);
       if (signal && prepareShift(o.visit, signal)) { o.mmo.note({ type: 'say', text: preparatory[signal] }); o.soon(); }
     },
+    draw: tower.draw, end: tower.end,
   };
 }
 /** An idle cart must not remove a live switch offer, and a dark street must not drop a cart handle. */
@@ -59,18 +64,21 @@ export default {
   id: 'big',
   async begin(o: Zone): Promise<Running | undefined> {
     if (!o.inside) return o.place === 'city' && o.visit?.file?.mine ? town(o) : undefined;
-    const ids = daysWork(o.visit, o.ground.id);
-    if (!ids.length) return;
-    const parts = lanes(o, ids.length), staged: Big[] = [];
+    const ids = daysWork(o.visit, o.ground.id), next = landing(o.ground.id);
+    if (!ids.length && !next) return;
+    const parts = lanes(o, ids.length + Number(!!next)), staged: Big[] = [];
+    let there: Running | undefined;
     try {
       for (const [i, id] of ids.entries()) {
         const big = await start(parts[i]!, id);
         if (big) staged.push(big);
       }
+      if (next) there = await receiving(parts[ids.length]!, next);
     } catch (error) { for (const big of staged) big.end(); throw error; }
     const life = streetLife(o.visit);
     return {
       tick(dt) {
+        there?.tick?.(dt);
         for (const big of staged) {
           if (staged.length > 1 && !big.on && staged.some(other => {
             if (other === big) return false;
@@ -80,7 +88,7 @@ export default {
         }
       },
       draw(dt) { for (const big of staged) big.draw(dt); },
-      end() { for (const big of staged) big.end(); },
+      end() { for (const big of staged) big.end(); there?.end?.(); },
     };
   },
 } satisfies Part;

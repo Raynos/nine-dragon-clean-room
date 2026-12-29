@@ -1,6 +1,7 @@
 // A stage is built once on entry. Its scan meshes, warm queue, bodies, light and cover all leave with it.
 import type { Group } from 'three/webgpu';
 import type { Vec } from '../../core/hook';
+import { river } from '../../districts/riverside/where';
 import type { How } from '../big';
 import { power } from '../city/now';
 import type { Zone } from '../open';
@@ -15,7 +16,7 @@ import * as art from './props';
 const move = (p: Vec, x = 0, y = 0, z = 0): Vec => point(p.x + x, p.y + y, p.z + z);
 const hand = 'held-lamp';
 const barricades = [cable(179.5, -125.1), cable(183.8, -122.6), cable(191.5, -125.1)];
-const shaft = point(148, 422.95, -125.3);
+const shaft = point(140, 422.95, -111.8);
 export class PublicScene {
   private readonly crew: Crew;
   private readonly props: Props;
@@ -40,9 +41,14 @@ export class PublicScene {
     if (id === 'blackout' || id === 'lamp-line') add(hand, art.lamp(true), first);
     switch (id) {
       case 'last-boat-up':
-        for (let i = 0; i < 6; i++) add('boat' + i, art.boat(i), quay(-80 - 5 * i, 5.4), -0.13);
-        add('ladder', art.ladder, quay(-80, 8.1), Math.PI / 2);
+        for (let i = 0; i < 6; i++) {
+          const z = -80 - 5 * i, place = quay(z, 5.4), r = river(z), turn = Math.atan2(r.wz, -r.wx);
+          add('boat' + i, art.boat(i), place, turn);
+          add('mast' + i, art.dockCrane, place, turn); add('line' + i, art.painter, place);
+        }
+        add('ladder', art.ladder, quay(-80, 8.1), -Math.PI / 2).scale.z = 3.3;
         add('wheel', art.wheel, quay(-93, 10.25), Math.PI / 2).position.y += 1;
+        add('windlass', art.post(false), quay(-93, 10.45));
         add('cleat', art.post(false), quay(-82, 10.1));
         add('block', art.post(false), quay(-105, 10.1));
         add('register', art.meal, quay(-82, 12.25)); break;
@@ -82,8 +88,9 @@ export class PublicScene {
         add('flag', art.flag, move(shaft, 0, 14.75, 1.2));
         add('pennant', art.flag, move(shaft, 0.25, 2.1, 0.3)).scale.setScalar(0.46);
         add('hub', art.blades(1), point(133, 330.65, -116)).rotation.x = Math.PI / 2;
-        add('winch', art.wheel, point(140.4, 423.93, -124.65));
-        add('coil', art.post(false), point(132.62, 330.15, -116));
+        add('winch', art.wheel, point(136.45, 423.93, -115.6));
+        add('winch-foot', art.post(false), point(136.45, 422.95, -115.81));
+        add('coil', art.post(false), point(131.5, 330.12, -120.45));
         break;
       case 'blackout':
         FEEDS.forEach((p, i) => {
@@ -134,15 +141,20 @@ export class PublicScene {
     const on = (k: string, value = true) => this.show(k, value);
     switch (id) {
       case 'last-boat-up':
-        on('cleat'); on('block'); on('wheel').rotation.z = -(work?.wind ?? 0) * 1.55;
+        on('cleat'); on('block'); on('windlass'); on('wheel').rotation.z = -(work?.wind ?? 0) * 1.55;
         for (let i = 0; i < 6; i++) {
           const risen = i < (work?.boats ?? 0), lifting = work?.mode === 'pull' && (n === 1 ? i === 0 : n === 3 ? i > 0 && i < 5 : i === 5);
           const height = lifting ? work!.wind / work!.haul : 0;
-          const hull = on('boat' + i, live || win || (missed && !i));
-          hull.position.y = win || risen ? 76.4 : missed ? 69.2 : 62.95 + (live && !i && !n ? 3.1 + Math.sin(t * 0.35) * 1.3 : height * 13.45);
+          // When a boat clears the quay its empty painter is all that remains here. Its next berth is at Coffin Row.
+          const hull = on('boat' + i, (live && !risen) || (missed && !i));
+          hull.position.y = missed ? 69.2 : 62.95 + (live && !i && !n ? 3.1 + Math.sin(t * 0.35) * 1.3 : height * 13.45);
           hull.rotation.z = Math.sin(t * 0.85 + i * 1.4) * (risen || win ? 0.025 : 0.04);
+          on('mast' + i);
+          const line = on('line' + i);
+          line.position.y = hull.visible ? hull.position.y + 2.47 : 78.91;
+          line.scale.y = 80.26 - line.position.y;
         }
-        on('ladder', missed); on('register', fixed || how === 'lost'); break;
+        on('ladder', missed); on('register', fixed || win || how === 'lost'); break;
       case 'lamp-line':
         for (let i = 0; i < 7; i++) {
           const lit = win || (live && i < (n ? n - (work?.dark ?? 0) : 2));
@@ -169,7 +181,7 @@ export class PublicScene {
         break;
       }
       case 'runaway': {
-        on('mast'); on('coil', live || fixed); on('winch');
+        on('mast'); on('coil', live || fixed); on('winch'); on('winch-foot');
         const rotor = on('blades', live || win);
         rotor.rotation.z = live && n < 3 ? (n === 2 ? (work!.swing - 0.5) * Math.PI * 8 : t * 3) : 0;
         on('pennant', live).rotation.z = work?.catchable && n === 2 ? -1.35 : 0.1 + Math.sin(t * 8) * 0.17;

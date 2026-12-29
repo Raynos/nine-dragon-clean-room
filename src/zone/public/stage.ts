@@ -48,6 +48,8 @@ export class Stage implements Staged {
   can(): boolean {
     const { id, o } = this;
     if (o.beside || !this.set.ready || !newSignal(o.visit, id) || o.step < 45 || this.clears > 0) return false;
+    const job = this.life.read('mend/' + id) ?? this.life.read('visit/' + id);
+    if (job && !job.result) return false;
     if (id === 'blackout' && this.life.read('event/on-the-cart')?.result === undefined && this.life.read('event/on-the-cart')) return false;
     return distance(this.hero, sites[id][0]!.at) < (id === 'runaway' ? 150 : 110);
   }
@@ -86,6 +88,7 @@ export class Stage implements Staged {
   private act(h: Hand): void {
     const { work, o } = this;
     if (street.event !== this.id || this.paused || work.result || o.fight.fighter.down || this.played >= work.due) return;
+    if (work.mode === 'guard' && this.waves.unresolved().length) return;
     const index = work.index, mode = work.mode;
     const ok = work.act(h.id, this.hero);
     if (ok && (work.index !== index || work.mode !== mode)) this.waves.send(work.waves(), work.stop.at);
@@ -96,11 +99,12 @@ export class Stage implements Staged {
   private refresh(): void {
     const { work, o, id } = this;
     if (work.result) { this.clear(); return; }
-    const seconds = Math.ceil(Math.max(0, work.due - this.played)), key = [work.mode, work.index, work.line, seconds].join('|');
+    const seconds = Math.ceil(Math.max(0, work.due - this.played)), key = [work.mode, work.index, work.dark, work.line, seconds].join('|');
     if (key === this.shown) return;
     const name = incidents[id].name, hands = work.actions(), at = hands.length === 1 ? hands[0]!.at : work.stop.at;
     // The actual offer object must survive the whole hold, including changes to a clock or a live cue.
-    const route = [work.mode, work.index, work.dark, work.catchable, work.faults].join('|');
+    const timed = id === 'payday' || id === 'runaway';
+    const route = [work.mode, work.index, work.dark, timed && work.catchable, work.faults].join('|');
     if (route !== this.route) {
       this.route = route;
       o.offers(hands.map((h): Offer => ({ ...h, id: id + '-' + h.id, first: true, reach: handReach(h.id), press: () => this.act(h) })));

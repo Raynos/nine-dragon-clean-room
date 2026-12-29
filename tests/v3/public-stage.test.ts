@@ -8,7 +8,7 @@ import { Carrier } from '../../src/kit/carry';
 import { Mmo } from '../../src/mmo/state';
 import { Big } from '../../src/zone/big';
 import { Haul } from '../../src/zone/haul';
-import { type Base, Open, type Zone } from '../../src/zone/open';
+import { type Base, type Offer, Open, type Zone } from '../../src/zone/open';
 import events from '../../src/zone/parts/events';
 import news from '../../src/zone/parts/news';
 import { street } from '../../src/zone/people';
@@ -27,13 +27,16 @@ async function scene(id: NewCause, shelf = new SaveShelf()) {
   v.earner.person.level = level;
   if (after && !v.quests.done(after)) v.quests.save.over.push({ id: after, how: 'done' });
   if (id === 'blackout' || id === 'the-knot') v.city.tick(v.city.clock.until(20));
-  const a = sites[id][0]!.at, floor = await rig([{ x: a.x, y: a.y - 0.55, z: a.z, hx: 90, hy: 0.5, hz: 90 }]);
+  const a = sites[id][0]!.at, extra = sites[id].filter(s => s.at.y > a.y + 2);
+  const floor = await rig([{ x: a.x, y: a.y - 0.55, z: a.z, hx: 90, hy: 0.5, hz: 90 },
+    ...extra.map(({ at: p }) => ({ x: p.x, y: p.y - .15, z: p.z, hx: 1.6, hy: .1, hz: 1.6 }))]);
   const nav = new GridNav(floor.phys, { min: { x: a.x - 55, y: a.y - 1.5, z: a.z - 55 }, max: { x: a.x + 55, y: a.y + 3, z: a.z + 55 } });
   const hero = new Carrier(floor, { ...a, z: a.z + 24 }), r = new Ring(new Fight({ level, seed: 101, place: floor, hero, nav }));
   r.run(0.1);
   const haul = new Haul(v, v.quests.book.get('m3')!), heard: string[] = [];
+  let held = false;
   const game = { id: 'city', scene: new THREE.Scene(), hero, fight: r.fight, camera: new THREE.PerspectiveCamera(46, 16 / 9),
-    extras: new Set(), light: {}, armed: true, line: null, cam: { yaw: 0, kick() {} }, marks: {}, hand: { isHeld: () => false },
+    extras: new Set(), light: {}, armed: true, line: null, cam: { yaw: 0, kick() {} }, marks: {}, hand: { isHeld: (button: string) => button === 'interact' && held },
     wears() {}, sound(id: string) { heard.push(id); }, put() {} } as unknown as Game;
   const base = { place: district, inside: true, game, visit: v, fight: r.fight, input: { held: () => false }, clock: v.city.clock, mmo: new Mmo(), haul,
     ground: { id: district, name: district }, soon: () => v.keep() } as unknown as Base;
@@ -50,13 +53,27 @@ async function scene(id: NewCause, shelf = new SaveShelf()) {
     }
     return false;
   }
-  const hands = () => (open as unknown as { all: { offers: { id: string; press(): void; at: typeof a }[] }[] }).all.flatMap(x => x.offers);
+  const hands = () => (open as unknown as { all: { offers: Offer[] }[] }).all.flatMap(x => x.offers);
   function use(key = 'work') {
     const action = hands().find(h => h.id === id + '-' + key);
     expect(action?.id, hands().map(h => h.id).join(' ')).toBe(id + '-' + key);
     hero.teleport(action!.at, 0); action!.press();
   }
-  return { v, shelf, zone, open, stage, big, go, hero, game, fight: r.fight, hands, use, heard };
+  function handle(key = 'work') {
+    const action = hands().find(h => h.id === id + '-' + key);
+    expect(action, 'expected ' + key).toBeDefined();
+    hero.teleport(action!.at, 0);
+    if (action!.hold) {
+      expect(open.playing.prompt?.text).toBe(action!.word);
+      held = true; go(action!.hold + .06); held = false;
+    } else {
+      const hand = open.playing.use?.();
+      expect(hand?.word).toBe(action!.word);
+      hand!.press();
+    }
+    go(.04);
+  }
+  return { v, shelf, zone, open, stage, big, go, hero, game, fight: r.fight, hands, use, handle, heard };
 }
 
 for (const id of Object.keys(sites) as NewCause[]) test(id + ' becomes a physical incident. On the next street a pass leaves exactly one local report', async () => {
@@ -93,12 +110,12 @@ test('Riverside calls hook men onto the floor and retains the line and surviving
 test('the blackout switch pattern, crew option, staged recovery and first award survive two returns', async () => {
   const s = await scene('blackout'); s.go(3, () => s.big.on);
   const before = s.v.earner.person.coins;
-  s.use(); s.use('feed-' + s.stage.work.shape); s.use();
+  s.handle(); s.handle('feed-' + s.stage.work.shape); s.handle();
   expect(s.stage.work.index).toBe(2);
   s.v.keep(); const box = s.shelf.copy(); s.open.end();
   const back = await scene('blackout', box);
   expect(back.go(3, () => back.big.on)).toBe(true);
-  back.use('rally'); back.use(); back.use();
+  back.handle('rally'); back.handle(); back.handle();
   back.go(0.25);
   const paid = back.v.earner.person.coins;
   expect(paid).toBeGreaterThan(before);
@@ -109,3 +126,42 @@ test('the blackout switch pattern, crew option, staged recovery and first award 
   expect(last.v.file.mine.get(news).deeds).toHaveLength(1);
   last.open.end();
 }, 90000);
+
+test('both sides of a real blackout fight are enforced even before the arriving toll man has a body', async () => {
+  const s = await scene('blackout'); s.go(3, () => s.big.on);
+  s.use(); s.use('feed-' + s.stage.work.shape); s.use(); s.use();
+  expect(s.stage.work.mode).toBe('guard');
+  s.use();
+  expect(s.stage.work.index).toBe(2);
+  expect(s.go(3, () => s.fight.foes.some(f => String(f.kind.id) === 'docker'))).toBe(true);
+  s.open.end();
+}, 60000);
+
+test('a broken fuse leaves one lost shift, a paid check after reloading, and the loss remains known', async () => {
+  const s = await scene('blackout'); s.go(3, () => s.big.on);
+  s.handle();
+  const wrong = 'feed-' + ((s.stage.work.shape + 1) % 3);
+  for (let i = 0; i < 3; i++) s.handle(wrong);
+  s.go(.4);
+  expect(aftermath(s.v, 'blackout')).toMatchObject({ result: 'lost' });
+  const before = s.v.earner.person.coins;
+  s.handle('return');
+  s.open.end();
+  const back = await scene('blackout', s.shelf); back.go(.3);
+  expect(back.hands()[0]?.at).toEqual(sites.blackout.at(-1)?.at);
+  back.handle('return'); back.go(.2);
+  expect(back.v.earner.person.coins).toBeGreaterThan(before);
+  expect(aftermath(back.v, 'blackout')).toMatchObject({ result: 'lost', repaired: 'mend' });
+  expect(back.hands()).toHaveLength(0); back.open.end();
+}, 60000);
+
+test('the keepers can catch a real slack interval and finish on the hand winch', async () => {
+  const s = await scene('runaway'); s.go(3, () => s.big.on);
+  s.handle(); s.handle(); s.handle();
+  expect(s.stage.work.index).toBe(2);
+  expect(s.go(8, () => s.stage.work.catchable)).toBe(true);
+  s.handle(); s.handle();
+  expect(aftermath(s.v, 'runaway')).toMatchObject({ result: 'won' });
+  expect(s.fight.foes).toHaveLength(0);
+  s.open.end();
+}, 60000);

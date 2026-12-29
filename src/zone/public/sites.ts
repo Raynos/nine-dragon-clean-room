@@ -131,10 +131,10 @@ export const sites: Record<NewCause, readonly Address[]> = {
     stop(cable(194), 'The far windbreak', 'Secure the box'),
   ],
   runaway: [
-    stop(point(131.8, 330.15, -116), 'The tower forecourt', 'Take the keepers’ rope'),
-    stop(roof(140.4, -123.8), 'The west roof cleat', 'Brace the winch'),
-    stop(roof(148, -123.8), 'The sheared shaft', 'Catch the blade'),
-    stop(roof(140.4, -123.8), 'The west roof cleat', 'Haul with the keepers'),
+    stop(point(132, 330.13, -119.35), 'The tower forecourt', 'Take the keepers’ rope'),
+    stop(roof(136, -115), 'The west roof cleat', 'Brace the winch'),
+    stop(roof(140, -111), 'The sheared shaft', 'Catch the blade'),
+    stop(roof(136, -115), 'The west roof cleat', 'Haul with the keepers'),
   ],
   blackout: [
     stop(market(0, 1), 'The receiving gate', 'Read the raised isolators'),

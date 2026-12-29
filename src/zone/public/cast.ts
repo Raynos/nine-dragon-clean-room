@@ -14,7 +14,7 @@ const coat: Record<NewCause, RGB> = {
   'last-boat-up': [0.035, 0.17, 0.18], 'lamp-line': [0.18, 0.12, 0.06], 'the-knot': [0.31, 0.045, 0.025],
   payday: [0.055, 0.075, 0.13], runaway: [0.08, 0.12, 0.17], blackout: [0.32, 0.16, 0.05],
 };
-function worker(id: NewCause, other: boolean): Role {
+export function worker(id: NewCause, other: boolean): Role {
   const col = other ? [0.065, 0.1, 0.087] as RGB : coat[id], newCoat = id === 'payday';
   return { seed: 5310 + Object.keys(coat).indexOf(id) * 61 + (other ? 39 : 0),
     params: { height: other ? 1.69 : 1.6, build: other ? 0.13 : -0.08, sex: other || newCoat ? 0 : 1, age: other ? 47 : 31, skin: 0.48 },
@@ -30,7 +30,7 @@ const follow = (id: NewCause, i: number, second: boolean): Vec => {
     case 'lamp-line': return sites[id][Math.max(0, Math.min(6, i - n))]!.at;
     case 'the-knot': return [knot(-174.45, -114), knot(-174.35, -110), knot(-174.85, -104), knot(-175.8, -98)][Math.max(0, Math.min(3, i - n))]!;
     case 'payday': return second ? road(-135 + i * 1.1, -1.35) : cable(174.4 + i * 1.5, -125);
-    case 'runaway': return second ? point(141.7 + i * 0.7, 422.95, -125) : point(140.5, 422.95, -122.6 + i * 0.25);
+    case 'runaway': return second ? point(139 + Math.min(2, i * .55), 422.95, -112) : point(135 + Math.min(1, i * .35), 422.95, -116);
     case 'blackout': return second ? market(-4.5, -5.35 + Math.min(i, 2) * 0.35) : market(-1.4 + Math.min(i, 3), -1.55);
   }
 };
