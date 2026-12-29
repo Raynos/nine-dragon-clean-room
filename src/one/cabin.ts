@@ -46,7 +46,7 @@ export class Cabin implements Extra {
   }
   /** the talk is over: everybody makes room. `now`: they have already */
   room(now = false): void {
-    if (this.open && !now) return; this.open = true; this.people.back(now); const { ho, sergeant } = PLACES;
+    if (this.open && !now) return; this.open = true; this.ho.bears = null; this.people.back(now); const { ho, sergeant } = PLACES;
     for (const [s, to] of [[this.ho, ho[1]], [this.all[1], sergeant[1]]] as const) if (now) s.put(to.x, to.z, to.facing); else s.goes(to.x, to.z, to.facing);
   }
   /** (he stands on the roof: nobody sees them any more, and they are gone) */
@@ -66,6 +66,8 @@ export class Cabin implements Extra {
     // (the car hangs at the lookout all the time, and he may be anywhere in the square: from further off than this they move in every third picture)
     if (Math.hypot(hero.pos.x, hero.pos.y, hero.pos.z) > PLACES.off && ++this.turn % 3) return; dt = Math.min(0.1, this.due); this.due = 0;
     this.people.draw(dt);
+    // Hold it ready before the first word. Lower it when Tao answers.
+    if (!this.open) this.ho.bears = !this.game.line || this.ho.speaks?.() ? 'bucket' : null;
     // (nobody fills the picture when he turns round among them)
     if (this.open) for (const s of this.all) { const was = this.out.has(s), is = inWay(camera.position, hero.pos, s.pos, was); if (is !== was) { s.hide(is); if (is) this.out.add(s); else this.out.delete(s); } }
     for (const s of this.all) s.draw(dt);

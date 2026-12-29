@@ -1,0 +1,53 @@
+// Project the moving pail from Ho's real off hand through the dialogue lens.
+// Canvas, people behind Ho and downloaded heads do not take part in his pose.
+import { PerspectiveCamera, Scene, Vector3, type Mesh } from 'three/webgpu';
+import { expect, it, vi } from 'vitest';
+import type { Game } from '../../pages/one/types';
+import { Cabin, FIRST } from '../../src/one/cabin';
+import { shot } from '../../src/one/standing';
+
+vi.mock('../../src/one/crowds', () => ({ passengers: async () => ({ tick() {}, draw() {}, stop() {}, back() {} }) }));
+vi.mock('../../src/one/standing', async (load) => ({ ...(await load<object>()), headed: async () => {} }));
+vi.mock('../../src/yard/parts', () => ({ partsOf: async () => undefined }));
+
+it('offers the open bucket over the caption throughout the first line', async () => {
+  const scene = new Scene(), pos = { x: 0, y: .03, z: 3.4 };
+  const room = await Cabin.of({ scene, extras: new Set(), hero: { pos }, line: 'evening' } as unknown as Game);
+  const { body } = room.ho, grip = body.sockets.gripL;
+  const bucket = grip.children.find(c => c.userData.level)!;
+  const rim = bucket.children.find(c => (c as Mesh).geometry.type === 'TorusGeometry') as Mesh;
+  const lenses = [1440 / 900, 402 / 874, 874 / 402].map(aspect => {
+    const fov = shot(FIRST.eye, FIRST.at, FIRST.fov, aspect).fov;
+    const c = new PerspectiveCamera(fov, aspect);
+    c.position.copy(FIRST.eye);
+    c.lookAt(FIRST.at.x, FIRST.at.y, FIRST.at.z);
+    c.updateMatrixWorld();
+    return c;
+  });
+  const p = new Vector3();
+  let bottom = Infinity, side = 0, tilt = 0, slip = 0;
+  try {
+    for (let i = 0; i < 180; i++) {
+      room.tick(1 / 30); room.draw(1 / 30); scene.updateMatrixWorld();
+      if (i < 15) continue;
+      slip = Math.max(slip, bucket.getWorldPosition(p).distanceTo(grip.getWorldPosition(new Vector3())));
+      tilt = Math.max(tilt, p.set(0, 1, 0).transformDirection(bucket.matrixWorld).angleTo(new Vector3(0, 1, 0)));
+      for (const c of lenses) {
+        const { position } = rim.geometry.attributes;
+        for (let j = 0; j < position.count; j++) {
+          p.fromBufferAttribute(position, j).applyMatrix4(rim.matrixWorld).project(c);
+          bottom = Math.min(bottom, p.y);
+          side = Math.max(side, Math.abs(p.x));
+        }
+      }
+    }
+    console.log({ bottom, side, tilt, slip });
+    expect(bottom).toBeGreaterThan(-.5);
+    expect(side).toBeLessThan(.98);
+    expect(tilt).toBeLessThan(.001);
+    expect(slip).toBeLessThan(.001);
+    expect(body.anim.S.shuts.L).toBe(true);
+    room.room();
+    expect(room.ho.bears).toBeNull();
+  } finally { room.stop(); }
+});

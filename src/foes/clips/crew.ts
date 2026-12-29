@@ -112,7 +112,7 @@ export function bucketIn(body: Hero): THREE.Object3D {
   // what he has taken in: three handles over the rim
   for (const [x, z, a] of [[0.05, 0.03, 0.35], [-0.04, 0.05, -0.3], [0.01, -0.06, 0.12]]) { const h = add(new THREE.CylinderGeometry(0.011 * s, 0.013 * s, 0.2 * s, 8), -0.17, WOOD); h.position.x = x * s; h.position.z = z * s; h.rotation.z = a; }
   // (it hangs straight down, whatever the hand does: whoever draws him calls `level` after his body)
-  body.sockets.gripL.add(g); g.userData.level = () => { body.sockets.gripL.getWorldQuaternion(g.quaternion).invert(); };
+  g.name = 'held'; body.sockets.gripL.add(g); g.userData.level = () => { body.sockets.gripL.getWorldQuaternion(g.quaternion).invert(); };
   return g;
 }
 /** what hangs on one of these besides his clothes. Once, after `create` */
