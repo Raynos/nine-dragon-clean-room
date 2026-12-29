@@ -14,6 +14,7 @@
 // clock (`lifts`), so both are seen before the first blow lands. She never kills: what is left of her at the end is the owner's scene and not here.
 import { angDiff, clamp, TAU } from '../core/rng';
 import { foeHit } from '../combat/balance';
+import type { Weak } from '../combat/events';
 import type { Attack } from '../foes/data';
 import { strideIn, type Blow, type Foe } from '../foes/foe';
 import type { Act, Grip, Mind, OwnKind, Shown } from '../foes/mind';
@@ -65,6 +66,8 @@ export class BothHands implements Mind {
   readonly look: Shown = { stance: 'rest' }; readonly dogged = true; readonly looms = 6; /** no blade of his moves her feet (src/moves/moves.ts) */ readonly rooted = true; readonly swivel = BOTH.turns;
   phase: 'rests' | 'strikes' | 'open' | 'back' | 'waits' | 'over' = 'rests';
   /** cuts so far; runs so far; how often the other hand was stopped, and how often it found him */ cuts = 0; runs = 0; stops = 0; landed = 0;
+  /** Unanswered cuts in this stage, for the tip beside the fight. */
+  denied = 0;
   /** what is on its way; the pair before it */ going: Going | null = null; readonly past: { shape: Shape | null; lead: Side; gap: number }[] = [];
   private t = 0; private rest = 1.6; private openTo = -9; private got = 0; private gotAt = -9; private lie = 0; private quiet = 0; private left = 0; private before: 'across' | 'back' | 'rising' = 'back'; private stride = 0; private held = false; /** he was cut in the pair that has just been: in a run it is the last one that counts */ private cutHim = false;
   constructor(readonly f: Foe, private readonly b: Grip, readonly id: StageId, private readonly tells: (e: BothEvent) => void) { }
@@ -72,6 +75,19 @@ export class BothHands implements Mind {
   private get now(): number { return this.f.fight.time; }
   /** both blades are before her, and it is his turn */
   get open(): boolean { return this.openTo > this.now; }
+  /** The blades can still be crossed when he has used up his cuts. */
+  get canCut(): boolean { return this.open && this.got < (this.id === 'gap' ? 1 : BOTH.cuts) && this.now - this.gotAt >= BOTH.apart && this.cuts < this.stage.needs; }
+  /** Keep the longer line true even if the box shows it several blows later. */
+  private guard(): Weak {
+    if (this.phase === 'over') return { word: 'Guard closed', line: 'She has drawn back her guard.' };
+    const g = this.going;
+    if (this.id === 'gap') {
+      const word = this.phase === 'back' ? 'Too soon' : this.phase === 'waits' ? 'Guard closed' : g ? 'Point rising' : 'Guard up';
+      return { word, line: 'Watch the water. Stand still and parry the rising point.' };
+    }
+    const word = g?.shape === 'cross' ? 'Both rising' : g?.stops || g?.lifted ? 'Second blade' : g ? 'Blade rising' : 'Guard up';
+    return { word, line: 'Parry the pair. Dash back if both points lift together.' };
+  }
   get winded(): boolean { return this.open; }
   /** which hand is up, and since when (s); for whoever draws her */
   up(side: Side): number { const g = this.going; if (!g) return -1; const t = this.now - g.t0; if (g.shape === 'cross') return t; if (side === g.lead) return t; return g.second && t >= g.gap ? t - g.gap : -1; }
@@ -140,9 +156,13 @@ export class BothHands implements Mind {
   broken(): void { /* she has a second blow: only on the cross, where she is open anyway */ }
   drawn(): void { /* let go as they cross: that is an opening like any other */ }
   blow(b: Blow) {
-    const { f, stage, now } = this; if (this.phase === 'over') return { amount: 0, poise: 0, knock: 0, blocked: true };
-    if (!this.open) { f.fight.emit({ type: 'clang' }); return { amount: 0, poise: 0, knock: 0, blocked: true }; }
-    if (this.got >= (this.id === 'gap' ? 1 : BOTH.cuts) || now - this.gotAt < BOTH.apart || this.cuts >= stage.needs) return { amount: 0, poise: 0, knock: 0 }; void b;
+    const { f, stage, now } = this;
+    if (this.phase === 'over' || !this.open) {
+      if (this.phase !== 'over') { this.denied++; f.fight.emit({ type: 'clang' }); }
+      return { amount: 0, poise: 0, knock: 0, blocked: true, weak: this.guard() };
+    }
+    if (!this.canCut) return { amount: 0, poise: 0, knock: 0 }; void b;
+    this.denied = 0;
     this.got++; this.gotAt = now; this.cuts++; const to = f.maxHp * (stage.from + ((stage.to - stage.from) * this.cuts) / stage.needs); this.tells({ type: 'cut', cuts: this.cuts }); return { amount: Math.max(1, f.hp - to), poise: 0, knock: 0 };
   }
   private over(): void { this.to('over'); this.going = null; this.b.drop(); this.b.enter('fight'); this.downs(); this.tells({ type: 'over' }); }

@@ -17,6 +17,22 @@ const HERE: Readonly<Record<StageId, { she: Vec; he: Vec }>> = { gap: { she: { x
 const stood = new WeakMap<Game, { at: Vec; facing: number }>();
 /** they look at each other after the last cut of a stage (s): after the first she asks him something */
 const ENDS: Readonly<Record<StageId, number>> = { gap: 5, pairs: 1.4, runs: 3.2, hers: 1.2 };
+/** Advice on the second denial follows the moving blades. The first surprise is hers to show. */
+export function duelPrompt(her: BothHands): Playing['prompt'] {
+  if (her.denied < 2 || her.phase === 'over' || her.phase === 'waits' || her.phase === 'back') return null;
+  if (her.phase === 'open') return her.canCut ? { press: 'attack', text: 'Guard open. Step in and strike.' } : null;
+  const g = her.going;
+  if (her.id === 'gap') {
+    if (!g && (her.stops || her.landed)) return { press: 'walk', text: 'Step past her left shoulder.' };
+    return { press: 'parry', text: g ? 'Stand still. Parry the rising point.' : 'Watch the water. Parry as she strikes.' };
+  }
+  if (g?.shape === 'cross') return { press: 'dodge', text: 'Both points up. Dash back.' };
+  if (g && (!g.second || g.stops)) return { press: 'parry', text: g.shape === 'breath' ? 'Stay still through the sweep.' : 'Hold for the second blade.' };
+  if (g?.shape === 'breath') return { press: 'parry', text: 'Stand still. Parry the thrust.' };
+  if (g?.lead === 'left') return { press: 'parry', text: 'Left point first. Parry and hold.' };
+  if (!g && her.id === 'runs') return { press: 'parry', text: 'Parry each pair. Wait for the cross.' };
+  return { press: 'parry', text: 'Parry the first blade. Hold for two.' };
+}
 /** `door`: where the roof is (its own metres); the fight is in the city's */
 export const stageAt = (id: StageId, door: Doorway): Beat => ({ game, fresh, tries }) => {
   const { fight, hero } = game, from = id === 'gap' || fresh || tries ? null : stood.get(game) ?? null, { she, he } = HERE[id]; game.light.reset(); roofOf(game).lever(0); if (!from) game.put({ at: { ...he, y: 0.02 }, facing: -Math.PI / 2 });
@@ -25,6 +41,7 @@ export const stageAt = (id: StageId, door: Doorway): Beat => ({ game, fresh, tri
   const foe: Foe = fight.spawn('cleaver_boy', fight.fighter.level, { ...start.at }, { own: zhenBoth(id, hears), facing: start.facing, nav: game.ways as never, committed: true }), her = foe.mind as unknown as BothHands; foe.hp = foe.maxHp * STAGES[id].from; foe.wake(); twin = new Twin(game, foe, door); const t = twin; game.wears(foe, { group: new THREE.Group(), draw: (dt, him) => { t.draw(dt, inner(him)); } });
   const playing: Playing & { her: BothHands; foe: Foe } = {
     her, foe, duel: true, get hands() { return over > 0 ? 'walk' as const : 'all' as const; }, skip() { /* there is nothing to skip in it */ },
+    get prompt() { return duelPrompt(her); },
     tick(dt) {
       if (fight.fighter.down || !fight.fighter.alive) return 'lost'; if (her.phase !== 'over') return 'on'; over += dt; if (id === 'gap' && over > 0.6 && !asked) { asked = true; game.cue('after-stage-one'); } return over > ENDS[id] ? 'done' : 'on';
     },

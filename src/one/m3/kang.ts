@@ -73,6 +73,8 @@ export class Kang implements Mind {
   stood = 0; tried = 0;
   /** every time he went down, whatever for */
   thrown = 0;
+  /** A cut can meet the bar even while Kang is swinging, with no throw. */
+  private denied = 0;
   /** he strikes now, and no longer only stands there */
   strikes = false;
   t = 0; private rest = 1.2; private z: number = RULES.stands; private openT = 0; private missed = 0; private empty = 0; private was: Foe['act'] = null; private eased = -1;
@@ -85,7 +87,7 @@ export class Kang implements Mind {
   get heel(): number { return Math.max(0, this.stood - 1); }
   get over(): boolean { return this.heel >= RULES.inches; }
   /** it is time to say it in so many words */
-  get hints(): boolean { return !this.over && (this.stood ? this.missed >= RULES.anew : this.thrown >= RULES.shows); }
+  get hints(): boolean { return !this.over && (this.denied >= RULES.shows || (this.stood ? this.missed >= RULES.anew : this.thrown >= RULES.shows)); }
   /** He strikes nobody from here (`over`: 3 m), and each throw sends one down to 5: who blocks there blocks nothing */
   get far(): boolean { const h = this.f.fight.hero.pos, p = this.f.pos; return !this.f.act && Math.hypot(h.x - p.x, h.z - p.z) > RULES.near; }
   /** he breathes in, and there is no blow in it */
@@ -143,7 +145,7 @@ export class Kang implements Mind {
   /** (moves/arts/stop.ts) he stood still, and it stopped there */
   stopped(): void {
     if (this.over) return;
-    this.stood++; this.missed = this.empty = 0; this.openT = RULES.open; this.rest = this.pause + 0.6;
+    this.stood++; this.denied = this.missed = this.empty = 0; this.openT = RULES.open; this.rest = this.pause + 0.6;
     this.tells('click'); if (this.heel) this.tells(this.over ? 'over' : 'inch');
   }
   /** (nobody breaks him: he gives an inch, and stands) */
@@ -151,8 +153,10 @@ export class Kang implements Mind {
   /** he takes everything on the bar, and pushes. Not in the middle of his own blow: that one is coming anyway; but an empty breath is there for just that */
   blow(_b: Blow) {
     this.f.fight.emit({ type: 'clang' });
+    this.denied++;
     if (this.openT <= 0 && (!this.f.act || this.breathes) && !this.over) this.throws(RULES.thrown.cut);
-    return { amount: 0, poise: 0, knock: 0, blocked: true };
+    const weak = this.over ? { word: 'Heel over', line: 'His heel is over the sill.' } : { word: 'Iron bar', line: 'Stand still. Block the bar to move his heel.' };
+    return { amount: 0, poise: 0, knock: 0, blocked: true, weak };
   }
   slips(): boolean { return false; }
   last(): boolean { return true; }
@@ -200,7 +204,12 @@ export function kangOn({ game, fresh, tries }: Pick<Cue, 'game' | 'fresh' | 'tri
     hands: 'all', duel: true, only: true, get todo() { return { text: TASK, share: 1 - mind.heel / RULES.inches }; },
     tick(dt: number) { if (fight.fighter.down || game.hero.dead) return 'lost' as const; if (!mind.over) return 'on' as const; return (left -= dt) <= 0 ? 'done' as const : 'on' as const; },
     lens(dt: number) { return (look -= dt) > 0 ? shoes(mind.spot, side, door) : null; },
-    /* (one hold stops one blow. Who did as it says and held on stopped the first, and the second threw him down the stair) */ get prompt() { const stop = (fight.moves as Moves | null)?.arts?.find((a) => a.id === 'stop') as Stop | undefined; return !mind.over && stop?.used ? { press: 'parry' as const, text: 'Let go. Block again.' } : !mind.hints ? null : mind.far ? { press: 'walk' as const, text: 'Go up to him' } : { press: 'parry' as const, text: 'Stand still. Block.' }; },
+    /* (one hold stops one blow. Who did as it says and held on stopped the first, and the second threw him down the stair) */ get prompt() {
+      const stop = (fight.moves as Moves | null)?.arts?.find((a) => a.id === 'stop') as Stop | undefined;
+      if (!mind.over && stop?.used) return { press: 'parry' as const, text: 'Let go. Block again.' };
+      if (!mind.hints) return null;
+      return mind.far ? { press: 'walk' as const, text: 'Step up to Kang' } : { press: 'parry' as const, text: 'Stand still. Block to shift his heel.' };
+    },
     stop() { on = false; back(); if (!f.gone) fight.remove(f); },
   } as Playing & { only: true; todo: { text: string; share: number } } };
 }
