@@ -18,7 +18,6 @@ import { shapes as street } from '../../src/districts/engine-row-last/shapes';
 import { moving } from '../../src/districts/last-roof/moving';
 import { ground as roof } from '../../src/districts/last-roof/shapes';
 import { LIFTS, SHAFT, X0, Z0 } from '../../src/districts/last-roof/where';
-import { lanes } from '../../src/districts/last-stair/floors';
 import { shapes as stair } from '../../src/districts/last-stair/shapes';
 import { ground as village } from '../../src/districts/village-wheel/shapes';
 import { ground as wheel } from '../../src/districts/wheel-makers/shapes';
@@ -26,15 +25,15 @@ import { KitPad } from '../../src/kit/pad';
 import { M } from '../../src/metrics';
 import { Climber } from '../../src/move/climber';
 import { builtCity, type Packed } from '../../src/page/city-file';
-import { bakeColumn } from '../../src/ways/bake';
 import { bodiesOf } from '../../src/zone/city/bodies';
 import { EVERY, spread } from '../../src/zone/city/district';
 import { shuts } from '../../src/zone/city/edge';
 import { unpackLand } from '../../src/zone/city/land';
+import { roofSolids, type RoofRow } from '../../src/zone/city/roofs';
 import { undress } from '../../src/zone/city/undress';
 import { allHooks, ownHooks, type OwnHooks, type Row } from '../../src/zone/hooks';
 import { camp } from '../../src/zone/street-camps';
-import { all as nav, spot } from '../zone/follows';
+import { all as nav, follows, spot } from '../zone/follows';
 
 const city = process.env.CITY ?? `.vite/films/${now.file.split('/').pop()}`;
 const point = (x: number, y: number, z: number): Vec => ({ x, y, z });
@@ -58,6 +57,8 @@ describe.skipIf(!existsSync(city))('Engine Row in free play', () => {
     undress(file, EVERY);
     const geo = builtCity(file, places).geo;
     const solids = (geo.solids as Solid[]).filter(s => close(spread(s)));
+    const rows = JSON.parse(readFileSync(`src/zone/city/roofs/${now.city}.json`, 'utf8')) as RoofRow[];
+    solids.push(...roofSolids(rows.filter(([, x, y, z]) => x < -158 && y > 370 && z < -65), file.palette, EVERY));
     const bare = solids.length;
     for (const make of [row, street, stair]) solids.push(...make({ phone: false }).ground.solids);
     solids.push(...wheel(), ...village(), ...roof(), ...bolted());
@@ -75,8 +76,6 @@ describe.skipIf(!existsSync(city))('Engine Row in free play', () => {
     place.anchors.add(allHooks(hooks, await ownHooks(import.meta.glob<OwnHooks>('../../src/districts/*/hooks.ts'))));
     place.phys.step();
     place.phys.refreshQueries();
-    // Use the crossing as built, including the landing and the tower, without changing the shared ways.
-    for (const [id, tile] of bakeColumn(place.phys, 1, 1, 6, 6, lanes)) nav.put(id, tile);
   }, 120_000);
   afterAll(() => place?.phys.world.free());
 
@@ -150,9 +149,11 @@ describe.skipIf(!existsSync(city))('Engine Row in free play', () => {
     } finally { dispose(); }
   });
 
-  it('takes the two street corners in both directions between Last Stair and Wheel Makers', () => {
+  it('takes the two street corners in both directions between Last Stair and Wheel Makers', async () => {
     const shelf = spot('last-stair', 'shelf'), makers = spot('wheel-makers', 'rise');
     for (const [from, to] of [[shelf, makers], [makers, shelf]] as const) {
+      const trail = await follows(from, to);
+      expect(trail.left, here(trail.at)).toBeLessThanOrEqual(3);
       const path = nav.path(from, to, 500_000);
       expect(path).not.toBeNull();
       const { hero, pad, look, step, dispose } = play({ ...from, y: from.y + .08 }, 0);
@@ -240,6 +241,34 @@ describe.skipIf(!existsSync(city))('Engine Row in free play', () => {
         expect(past, name + ' ' + how).toBeLessThan(-.18);
         expect(low, name + ' ' + how).toBeGreaterThan(y - .35);
         expect(hero.grounded, name + ' ' + how).toBe(true);
+      } finally { dispose(); }
+    }
+  });
+
+  it('holds a turn from the approach to the public stair, the wheel shop steps and the high roof', () => {
+    // Approach from the treads themselves. Two of the automatic dash samples start on a rail.
+    for (const [x, y, z, turnAt, dx, dz, minY, railZ] of [
+      [-224.09, 450.14, -184, -178.77, .753, .657, 448.6, -176.67],
+      [-177.36, 397.08, -126.87, -127.61, 0, -1, 396.8, -130.6],
+      [-178.99, 399.21, -126.87, -127.61, 0, -1, 397.8, -130.6],
+      [-184.22, 490.12, -154.6, -155.12, .697, .717, 489.9, -156.2],
+    ] as const) for (const dash of [false, true]) {
+      const { hero, pad, look, step, dispose } = play(point(x, y, z), 0);
+      try {
+        const direction = Math.sign(turnAt - z);
+        pad.world(0, direction, look);
+        for (let i = 0; i < 90 && (hero.pos.z - turnAt) * direction < 0; i++) step();
+        expect(Math.abs(hero.pos.z - turnAt)).toBeLessThan(.2);
+        pad.world(dx, dz, look);
+        let low = hero.pos.y;
+        for (let n = 0; n < 145; n++) {
+          if (n === 4 && dash) pad.press('dodge');
+          step();
+          low = Math.min(low, hero.pos.y);
+          expect((hero.pos.z - railZ) * direction, here(hero.pos)).toBeLessThan(0);
+        }
+        expect(low, here(hero.pos)).toBeGreaterThan(minY);
+        expect(hero.grounded, here(hero.pos)).toBe(true);
       } finally { dispose(); }
     }
   });

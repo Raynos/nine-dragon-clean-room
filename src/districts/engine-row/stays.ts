@@ -45,9 +45,10 @@ export function stays(s?: Shape): Flat[] {
   return out;
 }
 
-// Connect the landing's parapet to the descending stair and pick it up again at the foot.
-// A diagonal walk down the flight reaches the lower balcony in two seconds.
+// The public stair has a metre of wall here, flush with the road on the far side of a shallow dip.
+// Further south, pick up the landing rail again below engine five and at the foot of its flight.
 const LANDINGS: readonly (readonly [number, readonly V2[]])[] = [
+  [ROAD, [[-224.86, -176.34], [-218.85, -176.67]]],
   [441.62, [[-218.99, -107.84], [-219.35, -106.4]]],
   [438.88, [[-219.42, -102.1], [-219.85, -96.25], [-219.96, -93], [-221.8, -93.07]]],
 ];
