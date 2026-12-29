@@ -2,7 +2,7 @@ import { Scene } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { people } from '../../src/districts/white-wards/people';
 import { STEP, turnOf } from '../../src/districts/white-wards/where';
-import { EVERY } from '../../src/kit/breath';
+import { EVERY, STREET } from '../../src/kit/breath';
 import { Clock, DAY } from '../../src/zone/clock';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import { Shift, climb, crew, slipAt } from '../../src/zone/neighbourhood/white-wards/crew';
@@ -25,6 +25,32 @@ it('uses the actual rise and waits for a breath at each numbered clip', () => {
     const p = climb(n, 3.785), a = anchor(n);
     expect(Math.hypot(a.x - p.x, a.z - p.z)).toBeCloseTo(.365);
   }
+});
+
+it('takes an unnumbered chair up and back at the height of each step, resting beside the rail', () => {
+  const shift = new Shift(), t = STREET.t, landings = new Set<number>();
+  let last: typeof shift.spare = null, max = 0, rise = 0, clearance = Infinity;
+  try {
+    for (let i = 0; i <= 40 * 60; i++) {
+      const now = i * EVERY / 60;
+      STREET.t = i % 60 * EVERY / 60;
+      shift.update(now, 12, false, false);
+      const p = shift.spare!, b = slipAt(now);
+      if (last) max = Math.max(max, Math.hypot(p.x - last.x, p.y - last.y, p.z - last.z));
+      rise = Math.max(rise, shift.oi.pos.y - climb(5, 2.863).y);
+      clearance = Math.min(clearance, Math.hypot(p.x, p.z + 140) - 16.57);
+      if (p.y - shift.oi.pos.y < 0) landings.add(b);
+      last = p;
+    }
+    expect(landings).toEqual(new Set([6, 7, 8, 9]));
+    expect(max).toBeLessThan(.28);
+    expect(rise).toBeCloseTo(5 * STEP);
+    expect(clearance).toBeGreaterThan(.34);
+    shift.update(2, 16, true, false);
+    expect(shift.spare).toBeNull();
+    shift.update(2, 23, false, false);
+    expect(shift.spare).toBeNull();
+  } finally { STREET.t = t; }
 });
 
 it('keeps three distinct hands in the same city clock on return, without replacing the washer', () => {

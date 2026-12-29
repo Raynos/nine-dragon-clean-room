@@ -13,7 +13,7 @@ import type { RGB } from '../../../town/clothes';
 import { brings } from '../../people';
 import type { Scenery } from '../scenery';
 import { darkWard, stalled } from './breath';
-import { BRASS, CORD } from './chair';
+import { BRASS, CORD, grip, seat } from './chair';
 import { spool } from './linen';
 import { post } from './places';
 import { WARDS } from './signs';
@@ -64,9 +64,12 @@ const push = (lift: () => number): Bend => d => {
 /** A stopped clock for the off half of the breath. On a continuous
  * street t and now advance together, so the moving half catches up. */
 export const count = (now: number, t = STREET.t) => now - t + Math.min(2 * t, EVERY);
+// Three breaths in motion and a fourth at each clip, including the
+// lowest one. Advance the paper and its volunteer by the same amount.
+const leg = (now: number, t: number) => count(now, t) / (4 * EVERY) % 10;
 export function slipAt(now: number, t = STREET.t): number {
-  const phase = count(now, t) % 96, b = phase <= 48 ? phase : 96 - phase;
-  return 5 + Math.min(5, Math.floor(b / 9.6) + Math.min(1, b % 9.6 / 7.2));
+  const k = leg(now, t), d = Math.floor(k) + clamp((k % 1) * 4 / 3);
+  return k < 5 ? 5 + d : 15 - d;
 }
 
 export class Shift {
@@ -76,10 +79,19 @@ export class Shift {
   readonly clinic: Actor[] = [];
   readonly wash: Actor[] = [];
   cart: Location | null = null;
+  spare: Location | null = null;
   side = WARDS;
   loaded = false;
   riding = false;
   private readonly bar = push(() => ((this.cart?.y ?? this.tip.pos.y) - this.tip.pos.y) * .37);
+  private readonly lift: Bend = d => {
+    const q = this.spare;
+    if (!q) return;
+    const p = this.oi.pos, z = Math.hypot(p.x - q.x, p.z - q.z), h = q.y - p.y + .741;
+    d.solve();
+    d.reach('armL', 'foreL', 'handL', reach.set(.254, h, z), pole.set(.53, -.91, -.12));
+    d.reach('armR', 'foreR', 'handR', reach.set(-.254, h, z), pole.set(-.53, -.91, -.12));
+  };
 
   private put(a: Actor, b: number): void { (b <= HEAD ? this.wash : this.clinic).push(a); }
   private manual(): void {
@@ -92,13 +104,21 @@ export class Shift {
   }
 
   private countSlips(now: number): void {
-    const b = slipAt(now), k = count(now) % 96, dir = k < 48 ? 1 : -1;
-    const waiting = (dir > 0 ? k : 96 - k) % 9.6 >= 7.2;
+    const b = slipAt(now), k = leg(now, STREET.t), down = k >= 5;
+    const rest = clamp((k % 1) * 4 - 3);
     const atRail = Math.min(Math.abs(b - 6), Math.abs(b - 7));
     const p = climb(b, 2.863 + .922 * (1 - clamp(atRail * 4)));
-    if (waiting) p.facing = (turnOf(b) + (atRail < .01 ? 0 : 180)) * RAD;
-    else if (dir < 0) p.facing += Math.PI;
-    step(this.oi, p, waiting || STREET.t > EVERY / 2 ? 0 : 1.34, waiting ? (atRail < .01 ? takeSlip : 'fold') : null);
+    // A spare, with no patient's number. Turn with it at the ends, or
+    // set it flat on the landing before turning to the rail for the paper.
+    const end = b === 5 || b === 10;
+    p.facing += Math.PI * ((down ? 1 : 0) + (end ? down ? -rest : rest : 0));
+    const lower = end ? 0 : clamp(Math.min(rest, 1 - rest) * 4);
+    const q = grip(p, p.facing, 1 - lower);
+    q.y += .013 + .096 * (1 - lower);
+    this.spare = q;
+    const collect = atRail < .01 && lower === 1;
+    if (collect) p.facing += Math.PI * (down ? .5 : -.5) * clamp(Math.min(rest - .25, .75 - rest) * 7);
+    step(this.oi, p, rest || STREET.t > EVERY / 2 ? 0 : 1.34, collect ? takeSlip : this.lift);
     this.put(this.oi, b);
   }
 
@@ -155,7 +175,7 @@ export class Shift {
 
   update(now: number, hour: number, cut: boolean, quiet: boolean): void {
     this.clinic.length = this.wash.length = 0;
-    this.cart = null; this.loaded = this.riding = false;
+    this.cart = this.spare = null; this.loaded = this.riding = false;
     if (quiet) return;
     if (cut) return this.manual();
     const t = (now + 131) % 360;
@@ -189,6 +209,14 @@ function folded(s: Shape): void {
 export function crew(street: Scenery): void {
   const { o, life } = street, shift = new Shift();
   const centre = { x: 0, y: 326, z: -140 };
+  street.add(WARDS, post(7, -1.36, 2.863), s => seat(s, false), {
+    range: 51, change(g) {
+      const p = shift.spare;
+      if (!p) return false;
+      g.position.set(p.x, p.y, p.z);
+      g.rotation.y = p.facing;
+    },
+  }).name = 'Oi-yan’s spare chair';
   for (const on of [WARDS, lower]) {
     street.onEnd(brings(o.game.scene, {
       on, box: TOWER, wakes: 24, mute: true,
