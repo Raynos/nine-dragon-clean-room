@@ -8,6 +8,8 @@ import { streetLife } from '../street-life';
 export default {
   id:'saw-cuts', places:[card.id], beside:true,
   begin(o) {
-    if(!o.inside) return sight(o,streetLife(o.visit));
+    // Open adds this part for the mask yard itself and keeps it running
+    // when a step across the boundary puts the yard beside the player.
+    if(o.inside) return sight(o,streetLife(o.visit));
   },
 } satisfies Part;

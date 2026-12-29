@@ -10,6 +10,8 @@ export const leaf = dyed([.034,.32,.245], { grime:.32 });
 export const blue = dyed([.038,.119,.271], { grime:.35 });
 export const paper = plain([.88,.73,.49], { grime:.18 });
 export const light = plain([1,.65,.29], { glow:.56 });
+// The cloth brought out to Station Road still carries the old lamp wash.
+export const silk = plain([.69,.44,.24], { glow:.135, grime:.18 });
 export const pearl = plain([.86,.9,.93], { wet:.94 });
 export const tin = p('metal-flaking', [1.65,1.71,1.67], { wet:.72, grime:.3 });
 export const metal = p('metal-flaking', [.37,.26,.17], { wet:.3, grime:.59 });

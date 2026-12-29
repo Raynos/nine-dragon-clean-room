@@ -4,18 +4,17 @@
 import { card } from '../../../districts/red-door/card';
 import { ALONG } from '../../../look/street/where';
 import type { Shape } from '../../../look/parts/shape';
-import { BRASS, plain } from '../../../look/things/make';
+import { BRASS } from '../../../look/things/make';
 import type { Scenery } from '../scenery';
 import { AUDIENCE } from './audience';
 import { fallen, leaving } from './conditions';
 import { stops, terrace } from './stops';
-import { blue, board, braid, hinge, ink, lacquer, leaf, lid, metal, old, oval, paper, puppet, red, soot, tin, umbrella } from './woodwork';
+import { blue, board, braid, hinge, ink, lacquer, leaf, lid, metal, old, oval, paper, puppet, red, silk, soot, tin, umbrella } from './woodwork';
 
 const face = ALONG.turn, yaw = face*Math.PI/180;
 // The first cloth used to hang behind the mirror's solid valance.
 // Bring the hand out beyond the post. Both lamps already reach this paper.
 const wings = [[9.49,1.485,2.515],[10.83,1.366,2.55]] as const;
-const silk = plain([.69,.44,.24],{glow:.135,grime:.18});
 export function shutter(s:Shape) {
   for (let i=0;i<7;i++) {
     const x=-.31+i*.09;

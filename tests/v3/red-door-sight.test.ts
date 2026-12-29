@@ -2,9 +2,11 @@ import { afterEach, expect, test } from 'vitest';
 import hours from '../../story/city-hours.json';
 import { settle } from '../../src/zone/city/district';
 import { streetLife } from '../../src/zone/street-life';
-import type { Offer, Zone } from '../../src/zone/open';
+import { Open, type Base, type Offer, type Zone } from '../../src/zone/open';
+import { zone } from '../../src/districts/mask-yard/zone';
+import part from '../../src/zone/open/red-door';
 import { SaveShelf } from './saves/shelf';
-import { aim, sight } from '../../src/zone/neighbourhood/red-door/sight';
+import { aim } from '../../src/zone/neighbourhood/red-door/sight';
 import { bearing, incline, stops } from '../../src/zone/neighbourhood/red-door/stops';
 import { programme } from '../../src/zone/neighbourhood/red-door/programme';
 import { turn } from '../../src/zone/neighbourhood/work';
@@ -31,12 +33,14 @@ test('no sight reading through a film, a held old offer or an unloaded street', 
   const offers: Offer[] = [];
   let calm = true, paid = 0, film = false;
   const o = {
-    visit, game: { cam, hero, sound() {} }, get film() { return film; },
+    inside: true, place: 'mask-yard', visit, game: { cam, hero, sound() {} }, get film() { return film; },
     mmo: { note(q: {text: string}) { lines.push(q.text); } }, get calm() { return calm; },
     offers(q: Offer[]) { offers.splice(0, offers.length, ...q); },
     near() { return true; }, soon() { paid++; },
   } as unknown as Zone;
-  const handle = sight(o,life);
+  expect(part.places).toEqual([o.place]);
+  expect(part.begin({...o, inside:undefined})).toBeUndefined();
+  const handle = part.begin(o)!;
   handle.tick!(1);
   offers[0].press();
   expect(lines[0]).toContain('gold rim');
@@ -63,7 +67,7 @@ test('no sight reading through a film, a held old offer or an unloaded street', 
   stale.press();
   expect(life.read(programme.id)).toBeUndefined();
   expect(offers).toHaveLength(0);
-  const again = sight(o,life);
+  const again = part.begin({...o, beside:true})!;
   again.tick!(.2);
   const fresh = offers[0];
   fresh.press(); fresh.press();
@@ -72,4 +76,36 @@ test('no sight reading through a film, a held old offer or an unloaded street', 
   expect(lines.at(-1)).toContain('trunk');
   again.end!();
   expect(offers).toHaveLength(0);
+});
+
+test('at the rings the loaded district offers a direction, at the old bundle it still offers Open', async () => {
+  const visit = new SaveShelf().visit();
+  const hero = { grounded: true, pos: { x:134.215, y:192.079, z:14.931 } };
+  const cam = { yaw:5.289, pitch:.019 };
+  const base = {
+    place:'city', visit, game:{ hero, cam, marks:{} },
+    fight:{ fighting:false, fighter:{down:false}, foes:[] }, mmo:{marks:[], tasks:[]},
+  } as unknown as Base;
+  const at = zone.finds!.hidden!.find(x=>x.id==='bridge')!.on!.at;
+  const world = await Open.begin(base, [part,{
+    id:'bundle', places:[zone.id],
+    begin(o) { o.offers([{id:'find bridge',at,word:'Open',reach:1.5,press(){}}]); },
+  }]);
+  settle(id=>id===hours.rent);
+  const wait = async () => { world.tick(.2); await Promise.resolve(); world.tick(.2); };
+  const prompt = () => world.playing.use!()?.word;
+  try {
+    world.enters(zone);
+    await wait();
+    expect(prompt()).toContain('Turn');
+    Object.assign(cam,{yaw:bearing+Math.PI,pitch:incline});
+    await wait();
+    expect(prompt()).toBe('Sight through the flats');
+    Object.assign(hero.pos,at);
+    await wait();
+    expect(prompt()).toBe('Open');
+    world.enters(null);
+    await wait();
+    expect(prompt()).toBeUndefined();
+  } finally { world.end(); }
 });

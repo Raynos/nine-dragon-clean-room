@@ -213,6 +213,12 @@ test('the cut swaps lamps, the brush follows both eyes, the same mask dries belo
     expect(a.prop('wall lamp').visible).toBe(false);
     expect(a.prop('hand lamp').visible).toBe(true);
   } finally { publicStreet.event=keep; }
+  // Even the ferryman's long chin clears a 1.8 m hat. Keep the
+  // brush in its hand grip, still usable from the ordinary paving.
+  const display=a.prop('fitting 0').position.y-a.prop('workbench').position.y;
+  expect(display-.235).toBeGreaterThan(1.8);
+  expect(display-.331).toBeLessThan(1.8);
+  expect(a.prop('eye brush').position.y).toBe(a.prop('fitting 0').position.y);
   const tip=a.prop('eye brush').position.z;
   a.tick();
   expect(a.prop('eye brush').position.z).not.toBe(tip);

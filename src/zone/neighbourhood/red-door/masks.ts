@@ -32,20 +32,26 @@ export function mask(s:Shape,i:number,shade=false) {
   oval(s,0,-.102,.018,.053,.022,red);
   oval(s,0,-.095,.02,.031,.006,ink);
 }
+// The two eyes need to clear the conical hat even from a hand's
+// length off the bench. The brush still reaches its low brass grip.
+const lift=.91;
 function stand(s:Shape) {
   // Two shallow baskets are already on either side of the centre pin.
   // Legs go down the gap and a tie wraps the pair.
   for(const z of [-.164,.128])s.box([-.038,0,z-.028],[.038,.536,z+.028],old);
   for(const k of [-1,1]) {
     s.tube([[k*.568,.449,-.165],[k*.552,.305,.15],[k*.322,.164,.208],[0,.23,.13]],.014,braid,5);
-    s.box([.547*k-.022,.483,-.16],[.547*k+.022,1.652,-.114],soot);
+    s.box([.547*k-.022,.483,-.16],[.547*k+.022,1.652+lift,-.114],soot);
+    s.tube([[k*.551,.515,.123],[k*.551,1.024,-.144]],.019,metal,6);
+    s.tube([[k*.551,1.466,-.143],[k*.551,1.466,-.061]],.039,BRASS,6,true);
   }
   lacquer(s,[-.582,.436,-.201],[.582,.501,.189]);
-  s.at([0,1.17,-.125],0,()=>board(s,1.064,.93,paper));
-  s.tube([[-.229,.505,.088],[-.229,1.214,.088]],.025,metal,7);
-  s.tube([[-.286,1.193,.087],[-.17,1.193,.087]],.026,old,6);
-  s.tube([[.105,.496,.151],[.105,.851,.151]],.019,metal,6);
-  s.tube([[.04,.855,.153],[.175,.855,.153]],.021,BRASS,6);
+  s.at([0,1.17+lift,-.125],0,()=>board(s,1.064,.93,paper));
+  s.tube([[-.229,.505,.088],[-.229,1.214+lift,.088]],.025,metal,7);
+  s.tube([[-.286,1.193+lift,.087],[-.17,1.193+lift,.087]],.026,old,6);
+  s.tube([[.105,.496,.151],[.105,.851+lift,.151]],.019,metal,6);
+  s.tube([[.04,.855+lift,.153],[.175,.855+lift,.153]],.021,BRASS,6);
+  s.tube([[.105,.921,.151],[.105,1.17,.151]],.034,BRASS,7,true);
   for(let k=0;k<3;k++) {
     const x=.052+k*.128;
     s.tube([[x,.51,.073],[x,.61,.073]],.053,tin,9,true);
@@ -73,14 +79,14 @@ export function bench(street:Scenery) {
   };
   add(stand,'workbench');
   add(lamp,'hand lamp',cut);
-  add(s=>{
+  add(s=>s.at([0,lift,0],0,()=>{
     s.tube([[-.56,1.572,-.139],[-.531,1.725,.088],[-.424,1.735,.088]],.011,metal,5);
     s.tube([[-.424,1.741,.088],[-.424,1.667,.088]],.059,light,9,true);
-  },'wall lamp',()=>!cut());
+  }),'wall lamp',()=>!cut());
   const fan=(time:number)=>.038*Math.sin(time*1.43);
-  const axis=p(easel.x-.111,easel.y+1.19,easel.z-.229);
+  const axis=p(easel.x-.111,easel.y+1.19+lift,easel.z-.229);
   for(let i=0;i<3;i++) {
-    street.add(yard.id,easel,s=>s.at([.232,1.179,-.074],0,()=>mask(s,i,true)),{
+    street.add(yard.id,easel,s=>s.at([.232,1.179+lift,-.074],0,()=>mask(s,i,true)),{
       face:facing,range:20,change(g,time){
         if(role()!==i)return false;
         g.position.y=easel.y+(cut()?.042:-.027);
