@@ -59,7 +59,7 @@ const CAR: readonly Spot[] = [
 const SEAT = { x: 0, y: 1.45, z: 3.4 }, HATCH = { x: 0, y: 2.9, z: -4.6 }, STEP = 1.1;
 export async function passengers(game: Stage): Promise<Passengers> {
   ownLight(0.25);
-  const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 20, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(24) });
+  const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 20, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(24), heldOnPhone: true });
   const people = CAR.map((s, i) => new One(`car/${i}`, 610 + i * 13, { ...s, face: s.seat ? (s.from[0] > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.atan2(SEAT.x - s.from[0], SEAT.z - s.from[1]) + (hash2(i, 5) - 0.5) }));
   await view.make();
   let gone = -1, clock = 0, seen: Vec | null = null;

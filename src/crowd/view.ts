@@ -69,6 +69,7 @@ export interface ViewOptions {
   roster?: readonly Wanted[]; dye?: (seed: number, kind: string) => Dye;
   /** dark cloth, and no shadows in the lamps' own pictures: the floor's shade does that */ night?: boolean;
   shade?: FloorShade; things?: Things; /** hard shadows, where a sun shines */ sun?: SunShade;
+  /** Keep a full body's luggage on a phone even when it needs no figure for a mirror. */ heldOnPhone?: boolean;
   /** a mirror shows the figures and not the bodies: those are on this layer, and the lens has to see it */ layer?: number;
   /** whoever is farther off than FAR is drawn too, and whoever is small is a speck (specks.ts) */ far?: boolean;
 }
@@ -208,8 +209,10 @@ export class CrowdView {
           for (const f of SOLES) { const p = wp[rig.id[f]], z = p.z + 0.045; shade.sole(s.x + p.x * c + z * n, s.y, s.z + z * c - p.x * n, s.facing, p.y - rig.restPos[rig.id[f]].y); }
         }
       }
-      if (!x.inSight || !kit || (PHONE && (b ? !!this.o.night : figures >= FEWER))) continue; /* (by night a body's own figure throws no shadow, and is only there for mirrors: a phone has none) */
-      kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + x.beat, x.dye, !!b);
+      if (!x.inSight || !kit || (PHONE && !b && figures >= FEWER)) continue;
+      // At night a body's own figure is only there for mirrors. A phone has none.
+      if (PHONE && b && this.o.night) { if (!this.o.heldOnPhone) continue; }
+      else kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + x.beat, x.dye, !!b);
       if (!b) figures++;
       if (things) for (const t of a.holds ?? []) if (onHead(t)) { if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + x.beat, tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || !hung(t) ? undefined : kit.hand(clip, s.round + x.beat, tall, this.palm));
     }
