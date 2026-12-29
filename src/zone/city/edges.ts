@@ -6,7 +6,11 @@ import type { Solid } from '../../core/place';
 /** the railing's top (at its lowest) in the city's metres, half its length, how high the edge stands over that, and the way to the drop: degrees from +z towards +x */
 export type Row = readonly [x: number, y: number, z: number, half: number, high: number, deg: number];
 export const edge = ([x, y, z, half, high, deg]: Row): Solid => { const a = deg * Math.PI / 360; return { tone: 'wall', x, y: y + high / 2, z, hx: half, hy: high / 2, hz: .06, rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) }, edge: 1 }; };
-export async function edgesOf(city: string): Promise<Solid[]> {
-  const all = await import('./edges-files').then((m) => Object.entries(m.FILES).filter(([path]) => path.startsWith(`./edges/${city}/`)), () => []); if (!all.length) { console.warn(`no edges over the railings of the city ${city}: node tools/zone/rails.mjs`); return []; }
+// The city brings its published table with it. Tools can request it by itself.
+// A failed request is never a city with no railings.
+export async function edgesOf(city: string, published?: typeof import('./edges-files').FILES): Promise<Solid[]> {
+  const files = published ?? (await import('./edges-files')).FILES;
+  const all = Object.entries(files).filter(([path]) => path.startsWith(`./edges/${city}/`));
+  if (!all.length) { console.warn(`no edges over the railings of the city ${city}: node tools/zone/rails.mjs`); return []; }
   return all.flatMap(([, rows]) => rows.map(edge));
 }

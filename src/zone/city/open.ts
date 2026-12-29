@@ -38,6 +38,7 @@ import { atOnce } from '../../draw/shade-turns';
 import { walksSeen } from '../../draw/walks';
 import { coversOf } from './covers';
 import { edgesOf } from './edges';
+import { FILES as railings } from './edges-files';
 import { bodiesOf } from './bodies';
 import { NOBODYS } from './side-rails';
 import { firstAt, marksFor } from './marks';
@@ -69,7 +70,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   /** over in the city, though not in the save (`anew`) */ const over = new Set<string>(), done = (id: string): boolean => over.has(id) || (host.told.done?.(id) ?? false);
   /* (first the cards: the marks are made anew by it) */ settle(done); const { marks, mark } = marksFor(at, firstAt(at, host.told)), from = marks[mark]!.at; /* (on a phone once the city is unpacked) */ if (!host.told.phone) begins(from, { phone: false, done }); void heroParts(); sheetsAhead(); if (!host.told.phone) void begunAll().then(districtsHere);
   /* (1.2 MB that only whoever walks or fights needs: after the files the street is built of, and in before he himself is) */ const floors = districtsIn.then(() => waysOf(now.city)); floors.catch(() => undefined); /* (and then whoever comes in first after the cover) */ /* (not on a phone: there one is finished before the next begins) */ if (!host.told.phone) void Promise.all([floors, host.screen.wear.scans.all]).then(() => { beginsNext(from, { phone: host.told.phone, done }); }, () => undefined);
-  const land = landOf(now.city), rails = edgesOf(now.city), goesOn = host.told.phone ? Promise.resolve(null) : rowsOf(now.city), { file, built, roofs } = await takes(); took('file'); if (host.told.phone) { begins(from, { phone: true, done }); void begunAll().then(districtsHere); } hollows(built.geo.solids); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
+  const land = landOf(now.city), rails = edgesOf(now.city, railings), goesOn = host.told.phone ? Promise.resolve(null) : rowsOf(now.city), { file, built, roofs } = await takes(); took('file'); if (host.told.phone) { begins(from, { phone: true, done }); void begunAll().then(districtsHere); } hollows(built.geo.solids); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
   const sky = new StreetHour(host.told.hour, new URLSearchParams(location.search).get('clock'));
   const day = new Day(file.light), clock = sky.now, seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
   // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
