@@ -28,21 +28,33 @@ export const followed = (mmo: Mmo): Quest | null => tracked(mmo)[0] ?? null;
 export const leads = (at: Vec | null, him: Vec, was: boolean): boolean => !!at && Math.abs(at.y - him.y) < GROUND.floor && Math.hypot(at.x - him.x, at.z - him.z) < (was ? GROUND.far : GROUND.near);
 export const asTask = (q: Quest): Task => ({ id: q.id, kind: q.kind === 'main' || q.kind === 'contract' ? q.kind : 'side', name: q.name, at: q.at ?? null, lines: q.state === 'ready' ? [{ text: q.from ? `Go back to ${q.from}` : 'Go back for your pay' }] : q.lines });
 
+interface Entry { text: string; place: string }
+
 export class QuestPane extends Pane {
-  constructor(private readonly mmo: Mmo, still: Hold, closes: () => readonly string[]) { super('Quest log', still, closes); this.root.classList.add('quests'); this.head.textContent = 'Quest log'; }
+  private recent: readonly Entry[] = [];
+  protected override opens(): void { this.recent = this.history(); }
+  protected override shuts(): void { this.recent = []; }
+  constructor(private readonly mmo: Mmo, still: Hold, closes: () => readonly string[], private readonly history: () => readonly Entry[] = () => []) { super('Quest log', still, closes); this.root.classList.add('quests'); this.head.textContent = 'Quest log'; }
   /** a contract that stands in the tracker by itself */ private told(id: string): boolean { return !this.mmo.quests.some((q) => q.id === id) && this.mmo.tasks.some((t) => t.id === id); }
   /** the quests, and what the camps and contracts have put into the tracker */
   private get all(): readonly Quest[] { const { quests, tasks } = this.mmo; return [...quests, ...tasks.filter((t) => !quests.some((q) => q.id === t.id)).map(asQuest)]; }
   /** where it goes on now: the district its goal lies in. (The mission that waits for him said 'Nine Dragon', and that is everywhere) */
   private where(q: Quest): string | undefined { const id = q.at && this.mmo.city?.find?.(q.at); return (id && SHEETS[id]?.name) || q.area; }
-  protected names(): readonly string[] { return this.mmo.areas.length ? ['Quests', 'Places'] : ['Quests']; }
-  protected empty(): string { return 'Nothing taken on yet. Whoever has work for you has a gold mark over his head and on the map.'; }
+  protected names(): readonly string[] { return this.mmo.areas.length ? ['Quests', 'Places', 'History'] : ['Quests', 'History']; }
+  protected empty(): string { if (this.names()[this.tab] === 'History') return 'Your rewards and discoveries this visit will appear here.'; return 'Nothing taken on yet. Whoever has work for you has a gold mark over his head and on the map.'; }
   protected rows(): readonly Row[] {
+    if (this.names()[this.tab] === 'History') return this.recent.map(({ text, place }, i) => ({
+      id: String(i), el: [h('div', '', h('b', '', text), ...(place ? [h('small', '', place)] : []))],
+    }));
     const { mmo } = this; if (this.tab === 1) return mmo.areas.map((a) => { const have = a.found.reduce((n, f) => n + f.have, 0), of = a.found.reduce((n, f) => n + f.of, 0); return { id: a.id, cls: a.id === mmo.area?.id ? 'in' : '', el: [h('div', '', h('b', '', a.name), ...(a.under ? [h('small', '', a.under)] : [])), ...(of ? [h('span', '', `${have}/${of}`)] : [])] }; });
     const now = followed(mmo)?.id, all = this.all; const parts: readonly (readonly [string, readonly Quest[]])[] = [[KIND.main, all.filter((q) => q.kind === 'main')], ...ORDER.map((s) => [HEADS[s], all.filter((q) => q.state === s && q.kind !== 'main')] as const)];
     return parts.flatMap(([head, quests]) => quests.map((q, i) => ({ id: q.id, cls: `${q.state}${q.id === now ? ' here' : ''}`, ...(i ? {} : { head }), el: [h('div', '', h('b', '', q.name), h('small', '', this.where(q) ?? KIND[q.kind])), ...(q.level ? [h('span', '', `Level ${q.level}`)] : [])] })));
   }
   protected about(id: string): { el: readonly (Node | string)[]; acts: readonly Act[] } {
+    if (this.names()[this.tab] === 'History') {
+      const { text, place } = this.recent[Number(id)]!;
+      return { el: [h('strong', '', place || 'This visit'), h('p', '', text)], acts: [] };
+    }
     const { mmo } = this; if (this.tab === 1) {
       const a = mmo.areas.find((x) => x.id === id)!; return { el: [h('strong', '', a.name), ...(a.levels ? [h('small', '', a.levels[0] === a.levels[1] ? `Level ${a.levels[0]}` : `Levels ${a.levels[0]} to ${a.levels[1]}`)] : []), ...(a.under ? [h('p', 'dim', a.under)] : []), ...a.found.map((f) => { const bar = h('i'); bar.style.transform = `scaleX(${f.of ? f.have / f.of : 0})`; return h('div', `mmo-found-of${f.have >= f.of ? ' all' : ''}`, h('span', '', f.word), h('b', '', `${f.have} of ${f.of}`), h('u', '', bar)); })], acts: [] };
     }
