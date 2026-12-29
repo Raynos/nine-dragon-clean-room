@@ -1,8 +1,9 @@
 // The party line reads a street's last observed handoff. Reading never starts an incident.
 import type { Vec } from '../../core/hook';
 import type { Visit } from '../visit';
-import { streetLife, type StreetEntry, type StreetResult } from '../street-life';
+import { streetLife, type StreetResult } from '../street-life';
 import events from '../parts/events';
+import { follow, followKey, later } from './returns';
 import { causes, deadline, eligible, eventKey, freight, incidents, oldStop, onFreight, resultAt, where, type Address, type PublicCause } from './sites';
 
 export type { PublicCause } from './sites';
@@ -19,25 +20,23 @@ export interface PublicLead {
   help?: { handle: string; task: string; at: Vec; landmark: string };
   outcome?: { result: StreetResult; repaired: boolean; report: string; at: number };
 }
-const local = (id: PublicCause, s: Readonly<StreetEntry>, result: StreetResult, job?: Readonly<StreetEntry>): Address => {
-  if ((id === 'one-tap' || id === 'on-the-cart') && result !== 'won') return oldStop(id, result, job?.occurrence === s.occurrence && !job.result);
-  const site = where(id, { ...s, where: '', progress: 0 });
-  if (job?.occurrence === s.occurrence && !job.result) return { ...where(id, { ...job, who: s.who }), action: id === 'blackout' ? 'Check the upper contact' : 'Fasten the new line' };
-  return { ...site, action: result === 'won' ? 'See the next shift' : incidents[id].repair[result] };
-};
 export function publicShift(v: Visit, id: PublicCause): PublicLead | undefined {
   const { name, level, task, handle } = incidents[id], life = streetLife(v);
   const s = life.read(eventKey(id)), old = v.file.mine.get(events).been[id];
-  if (!s && !old) return;
   const district = id === 'blackout' && onFreight(s) ? 'porters-row' : incidents[id].district;
   const result = resultAt(id, s);
   const base = { id, name, district, level, occurrence: s?.occurrence ?? 1 };
   const how = s ? s.result : old?.how;
+  const modern = id !== 'on-the-cart' && id !== 'one-tap';
+  const job = modern ? follow(id,s,how,later(v,id,!!s || !!old),life.read(followKey(id,how))) : undefined;
+  if (!s && !old) return job ? { ...base, state:'aftermath', next:job.next } : undefined;
   if (how) {
     const repaired = !!s?.repaired, repair = how !== 'won' && !repaired;
     const outcome = { result: how, repaired, at: old?.at ?? s!.updated, report: result[how] + (repaired ? ' The neighbours finished the repair.' : '') };
-    return { ...base, state: repair ? 'recovery' : 'aftermath', outcome,
-      ...(repair ? { next: local(id, s ?? { step: 'legacy', occurrence: 1, at: 0, updated: 0, paid: [] }, how, life.read('mend/' + id)) } : {}) };
+    const carry = life.read('mend/'+id);
+    const next = !modern && repair
+      ? oldStop(id,how,carry?.occurrence === base.occurrence && !carry.result) : job?.next;
+    return { ...base, state:repair ? 'recovery' : 'aftermath', outcome, ...(next ? { next } : {}) };
   }
   if (!s || !eligible(v, id)) return;
   const due = deadline(s);

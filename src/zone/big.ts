@@ -13,6 +13,11 @@ import streetPart from './parts/street-life';
 import { streetLife, type StreetEntry, type StreetPay, type StreetStep } from './street-life';
 
 export type { Been, How };
+
+/** The running story can be across the city. Leave its approach clear before sounding an
+ * alarm and its hand free during work. A film or dialogue always owns the controls. */
+export const storyHolds = (o: Zone, range = 3): boolean =>
+  !!o.played || (!!o.busy && !(o.step >= range));
 export interface BigEvent {
   /** once for all; the save knows it by this */ id: string; name: string; /** nobody below it sees it */ level: number; /** only once that mission is done */ after?: string;
   /** s that he has been in the district before the first one */ first: number; /** s of play until it comes again, by how it ended last; Infinity: not by itself */ again: Readonly<Record<How, number>>;
@@ -84,7 +89,13 @@ export class Big {
     if (this.resumable) o.visit.before.push(this.before);
   }
   get been(): Been | null { return this.kept[this.event.id] ?? null; }
-  private get may(): boolean { const { o, event: e } = this; return o.calm && !o.busy && street.event === null && o.haul.level >= e.level && (!e.after || o.visit.quests.done(e.after)) && dueIn(e, this.been, o.visit.earner.person.played) <= 0; }
+  private may(resume: boolean): boolean {
+    const { o, event:e } = this;
+    // A warning must leave the whole approach clear. A handoff already in play uses the
+    // same three metres as its clock and action so a reload cannot silently lose it.
+    return o.calm && !storyHolds(o, resume ? 3 : 45) && street.event === null && o.haul.level >= e.level &&
+      (!e.after || o.visit.quests.done(e.after)) && dueIn(e, this.been, o.visit.earner.person.played) <= 0;
+  }
   /** A pending claim can survive a failed award. The old Been already counts the win. */
   private pays(): void {
     const { o, event: e, life, claim } = this;
@@ -113,9 +124,9 @@ export class Big {
     staged.rests(dt, this.been); this.tells(dt);
     if ((this.wait -= dt) > 0) return;
     this.wait = LOOKS;
-    if (!this.may) return;
     const last = this.resumable ? this.life!.read(this.id) : undefined;
     const resume = last && !last.result ? last : undefined;
+    if (!this.may(!!resume)) return;
     if (!resume && !staged.can()) return;
     if (!resume && this.resumable && !this.start('signal')) return;
     this.on = true; street.event = e.id; this.hushes();

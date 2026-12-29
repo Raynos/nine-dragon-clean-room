@@ -10,7 +10,7 @@ import { Warm } from '../warm';
 import { Crew } from './cast';
 import { brake, freightBrake } from './circuit';
 import { Freight } from './freight';
-import { cable, knot, market, point, quay, road, sites, type NewCause } from './sites';
+import { cable, knot, market, over, point, quay, road, sites, type NewCause } from './sites';
 import { FEEDS, type Work } from './work';
 import * as art from './props';
 
@@ -54,7 +54,7 @@ export class PublicScene {
         add('windlass', art.post(false), quay(-93, 10.45));
         add('cleat', art.post(false), quay(-82, 10.1));
         add('block', art.post(false), quay(-105, 10.1));
-        add('register', art.meal, quay(-82, 12.25)); break;
+        add('register', art.register, quay(-82, 12.25)); break;
       case 'lamp-line':
         for (const [i, site] of sites[id].entries()) {
           const p = move(site.at, -0.48, -0.04);
@@ -79,7 +79,7 @@ export class PublicScene {
         add('coats', art.coats(false), road(-132, 1.9), Math.PI / 2);
         add('sale', art.coats(true), road(-132, 1.9), Math.PI / 2);
         add('poster', art.tick, road(-132, -1.3));
-        add('cage', art.cage, cable(173, -125.46));
+        add('cage', over(this.o.visit,id) ? art.emptyCage : art.cage, cable(173, -125.46));
         add('line', s => {
           s.tube([[-14, 0, 0], [0, -0.31, 0], [14, 0, 0]], 0.035, { scan: 'plain', tint: [0.19, 0.12, 0.09] }, 6);
           for (const x of [-14, 14]) s.tube([[x, -3.55, 0], [x, 0.35, 0]], 0.081, { scan: 'plain', tint: [0.27, 0.15, 0.08] }, 8);
@@ -190,8 +190,8 @@ export class PublicScene {
         on('mast'); on('coil', live || fixed); on('winch'); on('winch-foot');
         const rotor = on('blades', live || win);
         rotor.rotation.z = live && n < 3 ? (n === 2 ? (work!.swing - 0.5) * Math.PI * 8 : t * 3) : 0;
-        on('pennant', live).rotation.z = work?.catchable && n === 2 ? -1.35 : 0.1 + Math.sin(t * 8) * 0.17;
-        on('flag', win); on('hub', missed); break;
+        on('pennant', live || (fixed && how === 'lost')).rotation.z = work?.catchable && n === 2 ? -1.35 : 0.1 + Math.sin(t * 8) * 0.17;
+        on('flag', win); on('hub', missed && !fixed); break;
       }
       case 'blackout':
         this.light(cut);
@@ -217,12 +217,31 @@ export class PublicScene {
     this.look(undefined, how, false, this.id === 'blackout' && how !== 'won');
     if (this.id === 'blackout' && how === 'won') this.o.game.sound('blackout_up', w.stop.at);
   }
-  rest(dt: number, how: How | undefined, repaired: boolean, cut: boolean, paused: boolean): void {
+  private afterHours(): void {
+    this.warm.stop();
+    switch (this.id) {
+      case 'last-boat-up':
+        this.show('register'); this.show('cleat'); this.show('windlass');
+        this.show('wheel').rotation.z = -.16*Math.sin(this.t*.8);
+        break;
+      case 'payday': {
+        this.show('coats'); this.show('line');
+        const cage = this.show('cage');
+        cage.position.x = 194; cage.position.y = 412.08;
+        cage.rotation.z = 0;
+        break;
+      }
+      case 'runaway':
+        this.show('coil'); this.show('winch'); this.show('winch-foot'); this.show('mast');
+        break;
+    }
+  }
+  rest(dt: number, how: How | undefined, repaired: boolean, cut: boolean, paused: boolean, late = false): void {
     if (this.active) return;
     this.t += dt;
-    const key = [how, repaired, cut, paused].join('|');
+    const key = [how, repaired, cut, paused, late].join('|');
     if (this.state !== key) { this.hide(); this.crew.hide(); this.state = key; }
-    if (!how) { this.light(false); return; }
+    if (!how) { this.light(false); if (late && !paused) this.afterHours(); return; }
     this.warm.stop();
     this.look(undefined, how, repaired, cut && !paused);
     if (cut && !paused) {

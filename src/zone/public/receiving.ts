@@ -1,6 +1,7 @@
 // A second neighbourhood keeps a physical trace of the crossing. No reading or visiting pays the event again.
 import type { Vec } from '../../core/hook';
 import { on } from '../../districts/coffin-row/where';
+import { storyHolds } from '../big';
 import type { Running, Zone } from '../open';
 import { eats } from '../open/food';
 import { stall } from '../shops/food';
@@ -138,8 +139,8 @@ export async function receiving(o: Zone, id: PublicCause): Promise<Running> {
     void p.readies().catch((e: unknown) => { if (last === stamp) console.warn('Receiving street', e); });
     const fromHall = id === 'blackout' && onFreight(event);
     const [word, words] = account[how], key = 'witness/' + id;
-    o.offers([{ id: key, word, at, reach: 1.65, press() {
-      if (last !== stamp || o.played || o.busy || o.mmo.shop || distance(at, o.game.hero.pos) > 1.8) return;
+    o.offers([{ id: key, word, at, waits:3, reach: 1.65, press() {
+      if (last !== stamp || storyHolds(o) || o.mmo.shop || distance(at, o.game.hero.pos) > 1.8) return;
       if (life.start(key, { occurrence: event.occurrence, step: 'seen', where: o.ground.id })) {
         life.finish(key, event.occurrence, { result: how });
         o.soon();

@@ -123,7 +123,7 @@ export class Line {
       text = districtName(district) + ' · ' + work + '. Next, ' + next + '. ' + text;
     } else if (question === 'help') {
       if (event) text = event.next!.action + timeLeft(this.v,event) + '. ' + stake(event) + ' ' + text;
-      else if (previous?.state === 'recovery' && previous.next) text = previous.next.action + ' at ' + landmark(previous.next.landmark) + '. ' + text;
+      else if (previous?.next && (previous.state === 'recovery' || previous.state === 'aftermath')) text = previous.next.action + ' at ' + landmark(previous.next.landmark) + '. ' + text;
       else text = who.offer + ' I’m here now. ' + text;
     }
     return { text, turn:path.turn };

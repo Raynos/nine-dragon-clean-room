@@ -1,9 +1,10 @@
 import type { Vec } from '../../core/hook';
-import type { Been, BigEvent, How, Staged } from '../big';
+import { storyHolds, type Been, type BigEvent, type How, type Staged } from '../big';
 import { street } from '../people';
 import type { Offer, Zone } from '../open';
 import { streetLife, type StreetEntry, type StreetStep } from '../street-life';
-import { aftermath, missed, newSignal, report, unlit } from './away';
+import { missed, newSignal, report, unlit } from './away';
+import { follow, followKey, later } from './returns';
 import { deadline, eventKey, freightReport, incidents, onFreight, over, type NewCause } from './sites';
 import { Work, distance, handReach, type Hand } from './work';
 import { atEnd } from './wire';
@@ -45,7 +46,7 @@ export class Stage implements Staged {
   }
   private get played(): number { return this.o.visit.earner.person.played; }
   private get hero(): Vec { return this.o.game.hero.pos; }
-  private get paused(): boolean { return !!(this.o.played || this.o.busy); }
+  private get paused(): boolean { return storyHolds(this.o); }
   can(): boolean {
     const { id, o } = this;
     if (o.beside || !this.set.ready || !newSignal(o.visit, id) || o.step < 45 || this.clears > 0) return false;
@@ -110,7 +111,7 @@ export class Stage implements Staged {
     const route = [work.mode, work.index, work.dark, timed && work.catchable, work.faults].join('|');
     if (route !== this.route) {
       this.route = route;
-      o.offers(hands.map((h): Offer => ({ ...h, id: id + '-' + h.id, first: true, reach: handReach(h.id), press: () => this.act(h) })));
+      o.offers(hands.map((h): Offer => ({ ...h, id: id + '-' + h.id, first: true, waits: 3, reach: handReach(h.id), press: () => this.act(h) })));
       o.marks([{ id, name: work.stop.landmark, at, kind: 'goal', rim: true }]);
     }
     const lines = [{ text: work.line }, { text: Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + ' · ' + work.stop.landmark, have: work.index, of: work.route.length }];
@@ -134,55 +135,42 @@ export class Stage implements Staged {
     return null;
   }
   /** After the historical window a new player can still help without inventing an old loss. */
-  private returns(been: Been | null): void {
-    const { id, life, o } = this, s = life.read(eventKey(id)), record = aftermath(o.visit, id);
-    const late = !s && !been && over(o.visit, id) && id !== 'blackout', how = s?.result ?? been?.how;
-    const canHelp = !!(how && how !== 'won' && !s?.repaired), check = how === 'won' && !s?.repaired && ['blackout', 'runaway'].includes(id);
-    const key = (late || check ? 'visit/' : 'mend/') + id, repair = life.read(key), occurrence = record?.occurrence ?? 1;
-    const second = repair?.occurrence === occurrence && !repair.result;
-    const show = (late || canHelp || check) && !(repair?.occurrence === occurrence && repair.result) && !o.busy && !o.played && !street.event;
-    const code = [show, how, second, !!s?.repaired, late].join(':');
+  private returns(s: Readonly<StreetEntry> | undefined, how: How | undefined, late: boolean): void {
+    const { id, life, o } = this, key = followKey(id,how), job = life.read(key);
+    const free = !this.paused && !street.event && !o.fight.fighter.down;
+    const code = [free, how, s?.occurrence, s?.repaired, job?.occurrence, job?.result, late].join(':');
     if (this.route === code) return;
     this.clear(); this.route = code;
-    if (!show) return;
-    const first = this.work.route[0]!, last = this.work.route.at(-1)!;
-    const at = second ? last.at : first.at;
-    const word = second ? (id === 'blackout' ? 'Check the upper contact' : 'Fasten the new line')
-      : late ? lateJobs[id] : check ? 'Inspect the saved mechanism' : incidents[id].repair[how === 'lost' ? 'lost' : 'left'];
-    o.offers([{ id: id + '-return', at, word, hold: 1.4, press: () => {
-      if (street.event || this.paused || distance(this.hero, at) > 2.3) return;
+    const action = free && follow(id,s,how,late,job);
+    if (!action) return;
+    const { second, next, last, occurrence, hold, thanks } = action, { at, action:word } = next;
+    o.offers([{ id: id + '-return', at, word, hold, waits:3, press: () => {
+      if (this.route !== code || street.event || this.paused || o.fight.fighter.down || distance(this.hero, at) > 2.3) return;
       if (!second) {
         if (!life.start(key, { occurrence, step: 'carry', where: last.landmark })) return;
-        o.mmo.note({ type: 'say', text: 'Take the replacement to ' + last.landmark.toLowerCase() + '.' });
+        const target = follow(id,s,how,late,life.read(key))!.next;
+        o.mmo.note({ type: 'say', text: target.action + ' · ' + target.landmark });
       } else {
-        if (!life.finish(key, occurrence, { result: 'won', choice: late ? 'late' : 'service' })) return;
-        if (canHelp) this.mend();
+        if (!life.finish(key, occurrence, { result:'won', choice:late ? 'late' : 'service' })) return;
+        if (how && how !== 'won') this.mend();
         else life.pay(key, occurrence, 'job', () => o.haul.gives(o.visit.earner.errand('job'), word, key));
-        o.mmo.note({ type: 'say', text: returned[id] });
+        o.mmo.note({ type:'say', text:thanks });
       }
       o.game.sound('lever', at); this.route = ''; o.soon();
     } }]);
-    if (second) o.marks([{ id: key, at, name: last.landmark, kind: 'goal', rim: true }]);
+    if (second) o.marks([{ id:key, at, name:next.landmark, kind:'goal', rim:true }]);
   }
   rests(dt: number, been: Been | null): void {
     if (this.clears > 0 && (this.clears -= dt) <= 0) this.waves.end();
     const s = this.life.read(eventKey(this.id));
     if (this.id === 'blackout' && onFreight(s) !== this.work.porters) {
+      if (this.route) { this.route = ''; this.clear(); }
       this.set.rest(dt, undefined, false, false, true); return;
     }
-    this.set.rest(dt, s?.result ?? been?.how, !!s?.repaired, this.id === 'blackout' && unlit(this.o.visit), this.paused);
-    this.returns(been);
+    const how = s?.result ?? been?.how, late = later(this.o.visit,this.id,!!s || !!been);
+    this.set.rest(dt, how, !!s?.repaired, this.id === 'blackout' && unlit(this.o.visit), this.paused, late);
+    this.returns(s,how,late);
   }
   draw(): void { this.set.draw(); }
   end(): void { this.clear(); this.set.stop(); this.waves.end(); }
 }
-const lateJobs: Record<NewCause, string> = {
-  'last-boat-up': 'Carry the boat register past the flood doors', 'lamp-line': 'Recall the last search',
-  'the-knot': 'Collect the spare rope', payday: 'Recover a coat lining from the empty cage',
-  runaway: 'Carry the retired keeper’s pennant', blackout: 'Inspect the spare feed',
-};
-const returned: Record<NewCause, string> = {
-  'last-boat-up': 'Their names are in the register now.', 'lamp-line': 'They took the lamps back to the station.',
-  'the-knot': 'Gold Street has the new rope order.', payday: 'The lining shows the route over the bridge.',
-  runaway: 'The shaft still turns nothing. The keepers have their marker.', blackout: 'The porter left a spare fuse at the scale.',
-};

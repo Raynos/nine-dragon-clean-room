@@ -13,6 +13,7 @@ import events from '../../src/zone/parts/events';
 import news from '../../src/zone/parts/news';
 import { street } from '../../src/zone/people';
 import { Stage, buildEvent } from '../../src/zone/public/stage';
+import { publicShift } from '../../src/zone/public/wire';
 import { sites, incidents, eventKey, freight, type NewCause } from '../../src/zone/public/sites';
 import { advanceAway, aftermath } from '../../src/zone/public/away';
 import { emergency, hoistStopped } from '../../src/zone/public/circuit';
@@ -171,7 +172,11 @@ test('the keepers can catch a real slack interval and finish on the hand winch',
 test('one freight shift survives two real district handoffs, reload, a timed catch and the hall contact', async () => {
   const source = await scene('blackout', new SaveShelf(), 'porters-row');
   expect(source.go(3, () => source.big.on)).toBe(true);
+  const pennant = source.game.scene.getObjectByName('street/blackout/pennant')!;
+  expect(pennant.visible).toBe(true);
+  expect(pennant.position.y).toBeCloseTo(freight[0].at.y+1.14);
   source.handle();
+  expect(pennant.position.y).toBeCloseTo(freight[1].at.y+1.14);
   const due = source.stage.work.due;
   expect(emergency()).toBe(true); expect(hoistStopped()).toBe(false);
   source.open.end();
@@ -191,3 +196,68 @@ test('one freight shift survives two real district handoffs, reload, a timed cat
   expect(emergency()).toBe(false);
   hall.open.end();
 }, 90000);
+
+for (const [id, past, tool, final] of [
+  ['last-boat-up','m9','register',/register/],
+  ['payday','m19','coats',/lining/],
+  ['runaway','m20','coil',/winch/],
+] as const) test(id+' has a working visit after its story window without inventing an old result', async () => {
+  const box = new SaveShelf(), v = box.visit();
+  v.quests.save.over.push({id:past,how:'done'});
+  v.keep();
+  const s = await scene(id,box);
+  s.go(.5);
+  const first = publicShift(s.v,id);
+  expect(first?.state).toBe('aftermath');
+  expect(first?.outcome).toBeUndefined();
+  expect(s.game.scene.getObjectByName('street/'+id+'/'+tool)?.visible).toBe(true);
+  expect(s.hands().find(h=>h.id===id+'-return')).toMatchObject({ word:first?.next?.action, at:first?.next?.at });
+  const purse = s.v.earner.person.coins;
+  s.handle('return');
+  expect(s.v.earner.person.coins).toBe(purse);
+  s.open.end();
+  const again = await scene(id,box);
+  again.go(.45);
+  const next = publicShift(again.v,id);
+  expect(next?.next?.action).toMatch(final);
+  expect(again.hands().find(h=>h.id===id+'-return')).toMatchObject({ word:next?.next?.action, at:next?.next?.at });
+  expect(next?.next?.at).not.toEqual(first?.next?.at);
+  again.handle('return');
+  expect(again.v.earner.person.coins).toBeGreaterThan(purse);
+  expect(again.big.on).toBe(false);
+  expect(again.v.file.mine.get(events).been[id]).toBeUndefined();
+  expect(again.v.file.mine.get(news).deeds).toHaveLength(0);
+  expect(streetLife(again.v).read('visit/'+id)).toMatchObject({ choice:'late', paid:['job'] });
+  expect(publicShift(again.v,id)).toBeUndefined();
+  expect(again.hands()).toHaveLength(0);
+  again.open.end();
+},60000);
+
+test('a distant main-story destination keeps a neighbouring incident playable but a shared hand blocks it', async () => {
+  const s = await scene('blackout',new SaveShelf(),'porters-row'), at = freight[0].at;
+  s.hero.teleport(at,0);
+  s.zone.middle({ ...at, x:at.x+18 });
+  s.go(2);
+  expect(s.big.on).toBe(false);
+  const objective = { x:169.44, y:192.05, z:60.25 };
+  s.zone.middle(objective);
+  expect(s.zone.busy).toBe(true);
+  expect(s.zone.step).toBeGreaterThan(400);
+  expect(s.go(3,()=>s.big.on)).toBe(true);
+  s.zone.middle(at);
+  expect(s.open.playing.use?.()).toBeFalsy();
+  s.use();
+  expect(s.stage.work.index).toBe(0);
+  s.zone.middle(objective);
+  s.handle();
+  expect(s.stage.work.index).toBe(1);
+  s.open.end();
+  const again = await scene('blackout',s.shelf,'porters-row');
+  again.hero.teleport(at,0);
+  again.zone.middle(at); again.go(2);
+  expect(again.big.on).toBe(false);
+  again.zone.middle({ ...at, x:at.x+18 });
+  expect(again.go(3,()=>again.big.on)).toBe(true);
+  expect(again.stage.work.index).toBe(1);
+  again.open.end();
+},60000);

@@ -32,7 +32,7 @@ export const landmark = (name: string): string => /^[A-Z]/.test(name) ? name.rep
 export function destination(v: Visit, d: Duty, ask: Ask): { aim: Stop; key: string; level: number } {
   const end = v.file.mine.get(wire).end;
   const previous = ask === 'help' && !d.event ? leadFor(v, d.id) : undefined;
-  const repair = previous?.state === 'recovery' ? previous : undefined;
+  const repair = previous?.state === 'recovery' || previous?.state === 'aftermath' ? previous : undefined;
   const further = end?.kind === 'round' && end.id === d.id && end.step === 1;
   const meeting = further ? d.strip.stops[2] : d.meeting;
   const gallery = d.event?.next === freight[4] && ask !== 'where';

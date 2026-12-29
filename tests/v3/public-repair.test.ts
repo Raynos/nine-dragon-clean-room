@@ -11,7 +11,7 @@ import { SaveShelf } from './saves/shelf';
 function visit(box: SaveShelf, id: 'on-the-cart' | 'one-tap') {
   const v = box.visit(), at = { x: 0, y: 0, z: 0 };
   const state = { offered: [] as readonly Offer[], paid: 0 };
-  const o = { game: { hero: { pos: at }, sound() {} }, mmo: { note() {} }, offers(set: Offer[]) { state.offered = set; },
+  const o = { busy:true, step:415, game: { hero: { pos: at }, sound() {} }, mmo: { note() {} }, offers(set: Offer[]) { state.offered = set; },
     marks() {}, visit: v, soon() { v.keep(); }, haul: { gives() { ++state.paid; } } } as unknown as Zone;
   const stage: Staged = { can: () => true, begins() {}, rests() {}, tick: () => null, leaves: () => 'left', end() {} };
   const event = { id, name: incidents[id].name, level: 1, first: 30, again: { won: 2400, left: 1500, lost: Infinity },

@@ -17,6 +17,7 @@ const landing = (i: number) => {
 export class Freight {
   private caught = -1;
   make(add: Add): void {
+    add('pennant', art.pennant, landing(0), .64);
     add('double-line', art.freightLines, level, turn);
     add('basket', art.freightBasket, level, turn);
     add('brass-loop', art.loop(false), freightAt(1, 3.57, 3.54), front);
@@ -38,6 +39,12 @@ export class Freight {
     const index = work?.index ?? 0, passed = how === 'left', won = how === 'won';
     if (index < 3) this.caught = -1;
     else if (this.caught < 0) this.caught = t;
+    const pennant = show('pennant',!!work);
+    if (work) {
+      const tag = landing(Math.min(index,freight.length-1));
+      pennant.position.set(tag.x, tag.y+1.14, tag.z);
+      pennant.rotation.y = .65+.19*Math.sin(3.4*t);
+    }
     show('double-line');
     const span = (work?.wind ?? 0) / (work?.haul ?? 8);
     const y = won ? 250.41 : index >= 3 ? 232.91 + 17.5 * Math.min(1, (t - this.caught) / 7)

@@ -73,3 +73,17 @@ test('the blackout is local, honours story lighting, and never cuts the next fre
   v.city.tick(v.city.clock.until(7)); advanceAway(v, null, false, 0);
   v.city.tick(v.city.clock.until(20)); expect(unlit(v)).toBe(false);
 });
+
+test('the clock keeps moving with an ordinary tracked objective across town', async () => {
+  const visit = new SaveShelf().visit(), life = streetLife(visit);
+  life.start('event/one-tap',{occurrence:1, step:'warning', due:8});
+  const o = { place:'city', visit, mmo:{}, played:false, busy:true, step:1, soon() {} };
+  const run = await big.begin(o as unknown as Zone);
+  const go = (dt:number) => { visit.city.tick(dt); visit.earner.person.played+=dt; run?.tick?.(dt); };
+  go(20);
+  expect(life.read('event/one-tap')?.due).toBe(28);
+  o.step=415;
+  go(9);
+  expect(life.read('event/one-tap')?.result).toBe('left');
+  run?.end?.();
+});

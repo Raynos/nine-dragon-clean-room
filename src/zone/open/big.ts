@@ -1,5 +1,5 @@
 // Local stages own bodies, impacts and handoffs. The town keeps the clocks when the ground streams out.
-import { Big, type BigEvent } from '../big';
+import { Big, storyHolds, type BigEvent } from '../big';
 import type { Part, Running, Zone } from '../open';
 import { street } from '../people';
 import { advanceAway, report } from '../public/away';
@@ -18,7 +18,7 @@ function town(o: Zone): Running {
   return {
     tick(dt) {
       tower.tick?.(dt);
-      const hold = !!o.played || o.busy;
+      const hold = storyHolds(o);
       if ((interval -= dt) > 0 && hold === paused) return;
       interval = 0.25;
       const now = o.visit.earner.person.played, passed = Math.max(0, now - played);

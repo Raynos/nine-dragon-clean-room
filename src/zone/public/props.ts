@@ -90,15 +90,33 @@ export const hooks: Draw = s => {
     s.tube([[0, y, z], [0.26, y, z], [0.27, y + 0.15, z]], 0.048, gold, 8, true);
   }
 };
-export const cage: Draw = s => {
+export const register: Draw = s => {
+  // Two volumes on a dock crate. Six rows and the red binding face the clerk.
+  s.box([-.36,0,-.24],[.36,.69,.24],P.planks,{bevel:.025});
+  for (const y of [.07,.59]) s.box([-.375,y,-.25],[.375,y+.045,.25],iron);
+  s.box([-.335,.693,-.214],[.335,.721,.214],red,{bevel:.01});
+  for (const x of [-.16,.16]) {
+    s.box([x-.147,.715,-.195],[x+.147,.758,.195],chalk);
+    for (let i=0; i<6; i++) {
+      const z=-.15+i*.054;
+      s.box([x-.12,.759,z],[x-.09,.762,z+.022],red);
+      s.box([x-.07,.759,z],[x+.065+.045*hash2(i,3),.762,z+.008],black);
+    }
+  }
+  s.tube([[-.002,.746,-.195],[-.002,.746,.195]],.013,rope,6);
+};
+const payBox = (loaded: boolean): Draw => s => {
   s.box([-0.68, 0, -0.45], [0.68, 0.1, 0.45], iron);
-  s.box([-0.52, 0.11, -0.34], [0.52, 0.7, 0.34], red, { bevel: 0.04 });
-  for (const x of [-0.38, 0.38]) s.box([x - 0.044, 0.095, -0.36], [x + 0.044, 0.72, 0.36], gold);
+  if (loaded) {
+    s.box([-0.52, 0.11, -0.34], [0.52, 0.7, 0.34], red, { bevel: 0.04 });
+    for (const x of [-0.38, 0.38]) s.box([x - 0.044, 0.095, -0.36], [x + 0.044, 0.72, 0.36], gold);
+  }
   for (let i = 0; i < 8; i++) for (const d of [-1, 1]) s.tube([[-0.63 + i * 0.18, 0, d * 0.43], [-0.63 + i * 0.18, 0.96, d * 0.43]], 0.023, iron, 5);
   s.box([-0.69, 0.95, -0.47], [0.69, 1.02, 0.47], iron);
   s.tube([[-0.64, 1, 0], [0, 1.65, 0], [0.64, 1, 0]], 0.03, rope, 6);
   hoop(s, 0.115, 1.74, 0.035, gold);
 };
+export const cage = payBox(true), emptyCage = payBox(false);
 export const cover: Draw = s => {
   s.box([-0.32, 0, -0.54], [0.32, 1.52, 0.54], P.planks, { bevel: 0.025 });
   for (const y of [0.06, 1.45]) s.box([-0.34, y, -0.57], [0.34, y + 0.054, 0.57], iron);
@@ -182,6 +200,21 @@ export const flagPost: Draw = s => {
   s.at([0, 1.08, 0], 0, () => flag(s));
 };
 
+export const pennant: Draw = s => {
+  // The lamp below hides the first 40 cm of the pole. Cloth must read in the unlit street.
+  s.tube([[0,-.11,0],[0,.87,0]],.018,gold,6,true);
+  const vermilion: Paint = { scan:'plain', tint:[.97,.046,.018], wet:.14, grime:.12 };
+  const flap = (a: V3,b: V3,c: V3,d: V3,paint: Paint) => { s.quad(a,b,c,d,paint); s.quad(d,c,b,a,paint); };
+  for (const [x,u,z,w,p] of [[0,.135,0,.055,vermilion],[.135,.205,.055,.048,chalk],[.205,.38,.048,-.03,vermilion]] as const) {
+    const low = .45 - .12*x, end = .45 - .12*u;
+    flap([x,low,z],[u,end,w],[u,end+.36,w],[x,low+.36,z],p);
+  }
+  for (const y of [.46,.79]) s.tube([[-.02,y,0],[.08,y+.02,.036]],.012,chalk,5);
+  flap([.38,.595,-.03],[.55,.68,.024],[.56,.79,.03],[.38,.764,-.03],vermilion);
+  flap([.38,.404,-.03],[.56,.38,.03],[.55,.46,.024],[.38,.595,-.03],vermilion);
+  s.tube([[0,.81,0],[.135,.794,.055],[.205,.786,.048],[.38,.764,-.03],[.56,.79,.03]],.009,chalk,5);
+  s.tube([[.56,.38,.03],[.38,.404,-.03],[.205,.426,.048],[.135,.434,.055],[0,.45,0]],.009,chalk,5);
+};
 export const freightLines: Draw = s => {
   for (const z of [-.21, .21]) s.tube([[0, -.38, z], [0, 38.49, z]], .027, rope, 6);
   for (const high of [0, 17.5, 35]) {
