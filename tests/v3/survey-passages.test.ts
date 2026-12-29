@@ -15,7 +15,7 @@ import { atSite, depthOf, type StreetSite } from '../../src/zone/rooms/street/pl
 import { rooms as school } from '../../src/districts/bell-school/site';
 import { rooms as linen } from '../../src/districts/linen-walk/site';
 import { courts } from './survey-courts';
-import { lower, streets } from './survey-doors';
+import { lower, railway, streets } from './survey-doors';
 // @ts-expect-error Offline triangle inspection is shared with the volume tool.
 import { indexSites } from '../../tools/survey/v3/rooms/surfaces.mjs';
 
@@ -128,6 +128,13 @@ test('the old electric repair screen intersects the cotton gate and all three re
   }
   expect(points).toHaveLength(457);
   expect(all).toHaveLength(367);
+  for (const group of await streets(railway)) for (const q of group.rooms) {
+    all.push(q);
+    points.push(mouth(q));
+    if (q.rear) points.push(mouth(q, true));
+  }
+  expect(points).toHaveLength(478);
+  expect(all).toHaveLength(386);
   points.push(...all.map(roomVolume));
   const bays = nearby(points);
   const original = inspect(bays, points, false, true);

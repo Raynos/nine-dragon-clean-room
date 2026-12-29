@@ -36,7 +36,7 @@ function towers(root, id, draw, tag) {
   if (at !== data.length) throw new Error('Unrecognised tower packing in ' + id);
 }
 
-function surfaces(draw, index, id, look, at) {
+export function surfaces(draw, index, id, look, at) {
   const layers = ['green', 'cloth', 'awnings', 'goods', 'rock', 'wet'];
   const known = new Set();
   const tri = (s, name) => {

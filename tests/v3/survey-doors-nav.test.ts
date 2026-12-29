@@ -9,7 +9,7 @@ import { whose } from '../../src/zone/city/district';
 import { work as bell } from '../../src/districts/bell-school/site';
 import { zone as school } from '../../src/districts/bell-school/zone';
 import { courts } from './survey-courts';
-import { lower, streets } from './survey-doors';
+import { lower, railway, streets } from './survey-doors';
 import { work as linen } from '../../src/districts/linen-walk/site';
 import { zone as linenGround } from '../../src/districts/linen-walk/zone';
 
@@ -21,7 +21,7 @@ test('every active room has a two-way walking path from its own sill to the publ
     if (tile) nav.put(id, tile);
   }
   const missed: string[] = [], groups = [...await streets(), ...courts, { work: linen, zone: linenGround },
-    { work: bell, zone: school }, ...await streets(lower)];
+    { work: bell, zone: school }, ...await streets([...lower, ...railway])];
   let count = 0, offers = 0;
   const length = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.z - b.z);
   const where = (p: Vec) => [p.x, p.y, p.z].map(v => v.toFixed(2)).join(', ');
@@ -51,7 +51,7 @@ test('every active room has a two-way walking path from its own sill to the publ
       path(front, near(use.at, use.kind, .84, true), 'use ' + use.kind);
     }
   }
-  expect(count).toBe(280 + 87);
-  expect(offers).toBe(161 + 53);
+  expect(count).toBe(280 + 87 + 19);
+  expect(offers).toBe(161 + 53 + 14);
   expect(missed).toEqual([]);
 }, 60000);

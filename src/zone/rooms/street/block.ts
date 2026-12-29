@@ -42,7 +42,9 @@ export function block(area: string, owner: string, number: number, name: string,
     const foot: V3 = [x, y, z];
     const id = area + '-' + door;
     const purpose = use === 'route' || use === 'fight' || use === 'home' || use === 'secret' ? use : 'trade';
-    const rear = construction === 'court' || construction === 'through';
+    // The two ends of a court passage have their own surveyed approaches.
+    // A bed or shop on the same open paving has a solid rear wall.
+    const rear = construction === 'through' || (construction === 'court' && purpose === 'route');
     if (rear !== (purpose === 'route')) throw new Error('An unmeasured second exit in ' + id);
     if (use !== 'route' && use !== 'fight' && use !== 'home' && use !== 'secret') trades[id] = use;
     const [high, width, height] = wide >= 5.6 ? [2.92, 2.4, 2.42] : wide >= 4.1 ? [2.72, 1.86, 2.32] : [2.58, 1.62, 2.24];

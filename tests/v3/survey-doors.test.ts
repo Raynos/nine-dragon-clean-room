@@ -7,10 +7,11 @@ import { faults } from '../../src/zone/rooms/open/room';
 import type { Address } from '../../src/zone/rooms/street/actions';
 import { boresWall, opening, atSite } from '../../src/zone/rooms/street/plan';
 import { SHEETS } from '../../src/mmo/hud/city-map';
-import { lower, streets, walkA } from './survey-doors';
+import { lower, railway, streets, walkA } from './survey-doors';
 
 test.each([
   { names: walkA, walls: 102, number: 138, counts: { fight: 29, route: 19, secret: 18, home: 41, trade: 31 } },
+  { names: railway, walls: 15, number: 19, counts: { fight: 3, route: 2, secret: 1, home: 6, trade: 7 } },
   { names: lower, walls: 74, number: 87, counts: { fight: 14, route: 20, secret: 12, home: 25, trade: 16 } },
 ])('builds $walls exact surveyed wall openings in $number houses, including both mouths of every shortcut', async sample => {
   const all = await streets(sample.names), seen = new Set<string>(), expected = ROOMS.filter(r => sample.names.includes(r.group));
@@ -36,7 +37,7 @@ test.each([
 test('the landed sill opens the room on the measured heading and changes no existing street above or below', async () => {
   const streetsOnly = CARDS.filter(c => !c.interiors);
   let newApproaches = 0;
-  for (const { rooms, work, card, zone } of await streets([...walkA, ...lower])) for (const [i, s] of rooms.entries()) {
+  for (const { rooms, work, card, zone } of await streets([...walkA, ...lower, ...railway])) for (const [i, s] of rooms.entries()) {
     const w = work[i], previous = whose(w.door, null, streetsOnly);
     expect(whose(w.door, card.id)?.id, s.id).toBe(previous?.id ?? card.partOf);
     expect(whose(w.at, null)?.id, s.id).toBe(card.id);
@@ -55,7 +56,7 @@ test('the landed sill opens the room on the measured heading and changes no exis
 test('all trades, speakers and puzzles have reachable counters and return receipts only on paid tasks', async () => {
   const keys = new Set<string>(), words = new Set<string>();
   let hands = 0, conversations = 0, menus = 0;
-  for (const { zone, card, rooms, houses } of await streets([...walkA, ...lower])) {
+  for (const { zone, card, rooms, houses } of await streets([...walkA, ...lower, ...railway])) {
     expect(zone.fixed, card.id).toBe(SHEETS[card.partOf!].fixed);
     const offers: readonly Address[] = zone.inside ?? [];
     expect(offers.length).toBe(rooms.filter(s => s.purpose !== 'route' && s.purpose !== 'fight').length);
@@ -79,12 +80,12 @@ test('all trades, speakers and puzzles have reachable counters and return receip
       }
     }
   }
-  expect(hands).toBe(18 + 12);
-  expect(menus + conversations).toBe(72 + 41);
+  expect(hands).toBe(18 + 12 + 1);
+  expect(menus + conversations).toBe(72 + 41 + 13);
 });
 
 test('phone and desktop share every wall, the contact shadows and a real light in each house', async () => {
-  for (const { card, shapes, houses } of await streets([...walkA, ...lower])) {
+  for (const { card, shapes, houses } of await streets([...walkA, ...lower, ...railway])) {
     const a = shapes({ phone: false }), b = shapes({ phone: true });
     expect(b.ground.solids).toEqual(a.ground.solids);
     expect(b.solids).toEqual(a.solids);

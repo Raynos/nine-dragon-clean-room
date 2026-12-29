@@ -5,6 +5,7 @@ import type { Ground } from '../../src/zone/grounds';
 import { CARDS } from '../../src/zone/city/district';
 
 export const walkA = ['fire-roofs', 'ash-rooms', 'dish-run', 'lamp-cellars', 'coil-houses', 'tongue-court', 'spout-court', 'pressure-hall', 'wheel-sheds', 'switch-houses'];
+export const railway = ['lost-luggage', 'whistle-court', 'turnout-houses', 'night-porters', 'signal-stair', 'loop-steps'];
 export const lower = ['tile-post', 'ferry-lockers', 'river-clay', 'sampan-steps', 'ladle-steps',
   'mould-court', 'return-flue', 'crane-pans', 'peg-houses'];
 const sites = import.meta.glob<{ street: StreetBlock }>('../../src/districts/*/site.ts');
