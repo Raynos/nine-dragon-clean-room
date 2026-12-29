@@ -1,0 +1,103 @@
+{
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "geometry": "native CityGround/FarView; no renderer or authored dressing",
+  "bakedSeen": false,
+  "cell": "6,5,2",
+  "originalRow": 259702,
+  "eye": {
+    "x": 3.8,
+    "y": 281,
+    "z": 132
+  },
+  "target": {
+    "tone": "wall",
+    "of": "2571",
+    "piece": 20938,
+    "floor": "metal",
+    "paint": {
+      "as": 25,
+      "tint": 140
+    },
+    "x": 149.2,
+    "y": 354,
+    "z": -123.769,
+    "hx": 13,
+    "hy": 14,
+    "hz": 13,
+    "rot": {
+      "x": 0,
+      "y": 0.7082289509391513,
+      "z": 0,
+      "w": 0.705982827731404
+    },
+    "nth": 259702
+  },
+  "results": [
+    {
+      "phone": false,
+      "off": {
+        "triangles": 11951,
+        "sha256": "2de0f79bcf87d554d4be466611495e92f14712f0ec81a44af34a72bb2a553be4",
+        "targetWestFace": true,
+        "visible": true,
+        "hit": [
+          136.1999,
+          348,
+          -123.7689
+        ]
+      },
+      "covered": {
+        "triangles": 11627,
+        "sha256": "df69cb38d8bbe6228029be306a28e81594fd7da2d486b16b5a9b07ae5e947491",
+        "targetWestFace": false,
+        "visible": true,
+        "hit": null
+      },
+      "restored": {
+        "triangles": 11951,
+        "sha256": "2de0f79bcf87d554d4be466611495e92f14712f0ec81a44af34a72bb2a553be4",
+        "targetWestFace": true,
+        "visible": true,
+        "hit": [
+          136.1999,
+          348,
+          -123.7689
+        ]
+      },
+      "nearSuppressesCoarse": true
+    },
+    {
+      "phone": true,
+      "off": {
+        "triangles": 6611,
+        "sha256": "b9252f3f072d017db629b9be73a5cdb259ed5ec27db9201eb6e6350fbd7d14d6",
+        "targetWestFace": true,
+        "visible": true,
+        "hit": [
+          136.1999,
+          348,
+          -123.7689
+        ]
+      },
+      "covered": {
+        "triangles": 6299,
+        "sha256": "4e0542584f94c58bb9f96c522068d9e241da3a8230296007e2073058e0c0d446",
+        "targetWestFace": false,
+        "visible": true,
+        "hit": null
+      },
+      "restored": {
+        "triangles": 6611,
+        "sha256": "b9252f3f072d017db629b9be73a5cdb259ed5ec27db9201eb6e6350fbd7d14d6",
+        "targetWestFace": true,
+        "visible": true,
+        "hit": [
+          136.1999,
+          348,
+          -123.7689
+        ]
+      },
+      "nearSuppressesCoarse": true
+    }
+  ]
+}

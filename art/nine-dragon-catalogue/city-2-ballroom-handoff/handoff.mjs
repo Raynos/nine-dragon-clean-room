@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {root} from './hooks.mjs';
+const mod=p=>import(pathToFileURL(join(root,p)));
+const {Cells}=await mod('src/page/cells.ts');
+const {showsFar}=await mod('src/far/far.ts');
+const {CellStream}=await mod('src/core/stream.ts');
+const {cellOf}=await mod('src/core/space.ts');
+const {toGeometry}=await mod('src/page/draw.ts');
+const {isPacked,unpackCity}=await mod('src/page/city-pack.ts');
+const {builtCity}=await mod('src/page/city-file.ts');
+const {undress}=await mod('src/zone/city/undress.ts');
+const {hollows}=await mod('src/zone/city/bodies.ts');
+const {unpackLand}=await mod('src/zone/city/land.ts');
+const {cutRooms}=await mod('src/zone/city/cut.ts');
+const {roomOfRow}=await mod('src/zone/city/cuts.ts');
+const {EVERY}=await mod('src/zone/city/district.ts');
+const {standing,thingsOf,KINDS,thing}=await mod('src/zone/city/roofs.ts');
+const THREE=await import(pathToFileURL(join(process.env.CITY2_THREE_DIR,'build/three.webgpu.js')));
+const read=p=>JSON.parse(readFileSync(join(root,p),'utf8'));
+const compressed=readFileSync(process.argv[3]);
+const releaseSHA256=createHash('sha256').update(compressed).digest('hex');
+assert.equal(releaseSHA256,'7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c');
+const fileBytes=gunzipSync(compressed);
+const city=isPacked(fileBytes)?unpackCity(new Uint8Array(fileBytes)):JSON.parse(fileBytes.toString());
+undress(city);
+city.raised=read('src/zone/city/land/878defec.raised.json');
+const built=builtCity(city,read('pages/city/places.json')); hollows(built.geo.solids);
+cutRooms(built.geo.solids,read('src/zone/city/cuts/878defec.json').map(roomOfRow));
+const raw=read('src/zone/city/roofs/878defec.json'), roofs=standing(raw,EVERY), index=new Map(raw.map((row,i)=>[row,i]));
+assert.equal(roofs.length,3277);
+built.geo.solids.push(...thingsOf(roofs,city.palette));
+const lb=readFileSync(join(root,'src/zone/city/land/878defec.land'));
+const blob=lb[0]===31&&lb[1]===139?gunzipSync(lb):lb;
+const cells=new Cells(built,unpackLand(blob.buffer.slice(blob.byteOffset,blob.byteOffset+blob.byteLength)));
+const {CityGround}=await mod('src/zone/city/stream.ts');
+const {Seen}=await mod('src/far/seen.ts');
+const {bytesOf}=await mod('src/core/base64.ts');
+const {card}=await mod('src/districts/four-towers/card.ts');
+const {createHash: hash}=await import('node:crypto');
+const id='6,5,2', row=259702;
+const target=cells.solid(id).boxes.find(b=>b.nth===row);
+assert(target);
+const before=JSON.stringify(target);
+const seen=city.seen ? new Seen(bytesOf(city.seen)) : null;
+const eye={x:3.8,y:281,z:132};
+const finger=(m)=>hash('sha256').update(Buffer.from(m.pos.buffer)).update(Buffer.from(m.nrm.buffer)).update(Buffer.from(m.idx.buffer)).update(Buffer.from(m.paint?.buffer??new ArrayBuffer(0))).digest('hex');
+function cycle(phone){
+ const stored=new Map(), visible=new Map();
+ const ground=new CityGround({isGone:()=>false},cells,{has:()=>false,unreadies(){},whole(){return {
+   add(k,m){stored.set(k,m);visible.set(k,true)},remove(k){stored.delete(k);visible.delete(k)},show(k,on){visible.set(k,on)}
+ }}},seen,phone);
+ const stream=ground.far;
+ const fill=()=>{for(let i=0;i<cells.ids.length&&stream.counts.missing;i++)stream.look(eye);assert.equal(stored.size,cells.ids.length)};
+ const get=()=>{const m=stored.get(id);assert(m);const p=toGeometry(m),mat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});p.computeBoundingSphere();const o=new THREE.Mesh(p,mat);o.position.fromArray(m.at);o.updateMatrixWorld(true);
+  const v=new THREE.Vector3(136.2,348,-123.769), at=new THREE.Vector3(eye.x,eye.y,eye.z), d=v.sub(at), ray=new THREE.Raycaster(at,d.clone().normalize(),0,d.length()+.18);const h=ray.intersectObject(o)[0], i=h?.face?.a;
+  const found=i!==undefined&&i!==null&&!!m.paint&&m.paint[i*3]===140&&m.paint[i*3+2]===221&&(m.nrm[i*4+3]&127)===25;
+  mat.dispose();p.dispose();return {triangles:m.idx.length/3,sha256:finger(m),targetWestFace:found,visible:visible.get(id),hit:h?.point.toArray().map(n=>+n.toFixed(4))??null}
+ };
+ fill();const off=get();assert(off.targetWestFace&&off.visible);
+ stream.isNear(id,true);assert.equal(visible.get(id),false);stream.isNear(id,false);assert.equal(visible.get(id),true);
+ // Native cover and rebuild, with no separate GPU dress scene. Only the coarse fallback is being tested.
+ ground.hides(card,true);fill();const on=get();assert(!on.targetWestFace);
+ ground.hides(card,false);fill();const back=get();assert.deepEqual(off,back);
+ return {phone,off,covered:on,restored:back,nearSuppressesCoarse:true};
+}
+const results=[cycle(false),cycle(true)];
+assert.equal(JSON.stringify(target),before);
+const result={releaseSHA256,geometry:'native CityGround/FarView; no renderer or authored dressing',bakedSeen:!!seen,cell:id,originalRow:row,eye,target,results};
+writeFileSync(process.argv[4],JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result,null,2));
