@@ -88,3 +88,14 @@ On the first portrait postal run the brass tongue released the letter, then the 
 At the crate on desktop, the player landed at (60.60, 245.23, 123.20). The level 4 [stair crew](../../../../../src/districts/tower-stair/zone.ts) had already taken 28 health. The prompt stayed shut during the fight. Waiting seven seconds for it cost the level 7 player the rest of his health. This take ends in `post-desktop-kite/failure.jpg`. The kite now warns about the toll before the job and again on returning (`44af5432`). The [keyboard walk](../../../../../tools/v3/hinge-toll.mjs) now answers the crew using the ordinary screen signs, keys and mouse. To reproduce the two original takes, use the walk at `d7ae868b`.
 
 The [whole-frame targets](../CITY.md#the-cost-of-a-street) are exceeded here. One portrait postal sample on the way to tea reached 1,190,992 triangles at (79.22, 250.07, 113.88), yaw 2.338, 14.82 city seconds. The next highest was 899,899. Eleven of 56 samples on the interrupted desktop table run and 70 of 153 on the interrupted climb exceeded 395 calls or 2.65 M triangles. The highest triangle count on the climb was 5,909,181 in 784 calls by the toll men at (58.52, 244.06, 121.19), 14.82 city seconds. These are the renderer's full counters in the current city. They include the rest of the street and cannot isolate the cost of any one part.
+
+### Repeat with the high mark and the toll warning
+
+In `wash-portrait-chute/sliding.jpg` both stops and the travelling tongue clear the hat at (107.86, 250.07, 92.13). Compare `post-portrait-chute/sliding.jpg` in the same scratch directory. The touch run paid 25 → 52 → 79 and kept all 208 health.
+
+In `wash-desktop-kite` the level 7 player fought twice, took 45 damage, copied the lid, followed the drawing and reached the washing at (108.11, 259.52, 92.78). The folded rubbing appeared and the account stayed at 79 for the rubbing. Neither repeat logged a browser error or warning. The east door remains a controller check only.
+
+| Run | Distance | Samples over target / total | Calls mean / p95 / peak | Triangles mean / p95 / peak |
+| --- | ---: | ---: | ---: | ---: |
+| Portrait letter and fan | 45.85 m | 2 / 155 | 129 / 162 / 299 | 660,981 / 843,768 / 1,407,003 |
+| Desktop rubbing | 232.12 m | 476 / 1,234 | 337 / 664 / 1,008 | 2,093,248 / 3,527,270 / 5,789,954 |
