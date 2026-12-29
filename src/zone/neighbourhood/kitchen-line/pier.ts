@@ -124,7 +124,7 @@ export function kitchens(street: Scenery): void {
     const rise=()=> Math.min(1,Math.abs((street.hand(LIDS)?.value ?? 0)-2));
     street.add(site,p,s=>lid(s,fit),{face:p.angle,range:17,change(g,t) {
       const done=matched();
-      const show = done || sealing() || (i===1 && !step());
+      const show = done || sealing() || (i===1 && !step() && street.life.read(EMPTY)?.result!=='won');
       if(!show) return false;
       const held=sealing(), height=held ? .036+.19*rise() : done ? .016 : .11+.038*Math.sin(t*2.3);
       g.position.y=p.y+height;
