@@ -21,6 +21,8 @@ Keep the crooked silhouette, violet light in the shafts, the dry edges under cov
 | §4.6, §5.9 | Arc materials, smith plates and contact | Merged wood, steel and copper. Separate the moving coil. Match roughness 0.10–0.34 at water, gloss up only. Test silhouette, footing and shelter. |
 | §9.1, §9.1b, §9.3 | Arc charge and discharge | Amber edge 2.6, gain 0.9, centre 0.015. One flash and two secondary paths at most. Check impact, contact and a cue without colour. |
 | §9.5b, §9.5c, §10.14 | Arc sight and skill | Clear the centre. Preserve the world light, lens, grip and 0.22 m clearance. Separate combat disc at least 44 CSS px, mirrored too. Check hot and cold in all three layouts. |
+| §8.2, §8.3 | Ho offers his tool bucket | Solve the left hand 0.36 m left, 0.25 m up, 0.2 m forward of chest. Keep 0.135 m rim and 0.25 m upright pail in closed grip. Check 0.5 s of speech after cut on both phone layouts. |
+| §2.4, §7.10 | Passenger, bag and sole shadow at (−0.55, 0, −2) | Keep presence and pose together across crowd limits, camera culling and phone seat substitutions. Check mesh-local contact without per-frame vertex reads. |
 
 These are starting values. Verify with the live candidate and independent eyes before signing any view. The V3 build uses Codex 6.3 teammates at the owner's request, one shared browser slot and one shared build and test slot. Keep the reviewer independent of the builder.
 
