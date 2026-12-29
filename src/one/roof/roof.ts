@@ -14,6 +14,7 @@ import { Set4 } from '../../look/hall/build';
 import { HOMES, PLAIN, type Piece } from '../../look/towers/clothe';
 import { max, mix, step, vec3 } from '../../look/tsl';
 import { Lit } from './lit';
+import { vent } from './vent';
 import { block, crown, dice, HERE, hueOf, sign, STOREY, town } from './town';
 
 const V = (x: number, y: number, z: number): Vec => ({ x, y, z });
@@ -73,7 +74,9 @@ export function deck(s: Set4, look: RoofLook = {}, skirt = true): void {
   s.floor(-hx, hx, 0, -hz, hz, FLOOR, 0.6, { wet: water > 0 }); const edge = (x0: number, x1: number, z0: number, z1: number): void => { s.box(x0, x1, 0, wall.high, z0, z1, WALL, { bevel: 0.03 }); shape.box([x0 - 0.05, wall.high, z0 - 0.05], [x1 + 0.05, wall.high + 0.06, z1 + 0.05], BRONZE, { bevel: 0.02 }); };
   edge(-hx, hx, -hz, -hz + wall.thick); edge(-hx, hx, hz - wall.thick, hz); edge(-hx, -hx + wall.thick, -hz + wall.thick, hz - wall.thick); edge(hx - wall.thick, hx, -hz + wall.thick, hz - wall.thick); if (skirt) shape.box([-hx, -30, -hz], [hx, -0.6, hz], WALL, { skip: 'yY' });
   // seams in the roof, a drain, and a vent, so that one sees how far it is
-  for (let x = -9; x <= 6; x += 3) shape.box([x - 0.015, 0.001, -hz + wall.thick], [x + 0.015, 0.006, hz - wall.thick], IRON, { skip: 'y' }); s.box(-4.2, -3, 0, 0.7, 5.6, 6.8, IRON, { bevel: 0.04 }); shape.tube([[-6.4, 0, -7.6], [-6.4, 1.5, -7.6], [-6.4, 1.7, -7.2]], 0.11, IRON, 12);
+  for (let x = -9; x <= 6; x += 3) shape.box([x - 0.015, 0.001, -hz + wall.thick], [x + 0.015, 0.006, hz - wall.thick], IRON, { skip: 'y' });
+  vent(s);
+  shape.tube([[-6.4, 0, -7.6], [-6.4, 1.5, -7.6], [-6.4, 1.7, -7.2]], 0.11, IRON, 12);
   // the switch house: open door, dark inside but for its one lamp
   const { x0, x1, door } = house, d0 = door.z - door.hz, d1 = door.z + door.hz, T = 0.18; s.box(x0, x0 + T, 0, house.high, -house.hz, d0, WALL); s.box(x0, x0 + T, 0, house.high, d1, house.hz, WALL); s.box(x0, x0 + T, door.high, house.high, d0, d1, WALL); s.box(x1 - T, x1, 0, house.high, -house.hz, house.hz, WALL); for (const e of [-1, 1]) s.box(x0 + T, x1 - T, 0, house.high, e < 0 ? -house.hz : house.hz - T, e < 0 ? -house.hz + T : house.hz, WALL); s.box(x0 - 0.25, x1 + 0.15, house.high, house.high + 0.16, -house.hz - 0.2, house.hz + 0.2, BRONZE, { bevel: 0.03 });
   shape.at([x0 - 0.02, 0, d0], -76, () => shape.box([-2 * door.hz, 0.02, -0.03], [0, door.high - 0.02, 0.03], RED, { bevel: 0.01 })); if (lamps > 0) { s.lamp([x0 + 1.1, 2.5, door.z], [1, 0.72, 0.42], 26 * lamps, 9); s.lamp([x0 - 0.35, 2.62, lever.z + 0.5], [1, 0.74, 0.46], 20 * lamps, 9); }
