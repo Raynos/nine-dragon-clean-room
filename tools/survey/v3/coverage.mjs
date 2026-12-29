@@ -9,6 +9,7 @@ import { mapFloors, reach } from './paths.mjs';
 import { field, bit, classify } from './volume.mjs';
 import { raster } from './geometry.mjs';
 import { scene } from './scene.mjs';
+import { inventory, layers, volumes } from './layers.mjs';
 import { bodySpace, channels } from './body-space.mjs';
 
 const inBounds = ([x, y, z]) => x >= -250 && x < 250 && y >= 0 && y < 500 && z >= -250 && z < 250;
@@ -83,7 +84,7 @@ export function routes(graph, marks, { hooks, climbs }, bounds, world) {
     }
     over(p, 'nav', linked[i] && 'union', byFoot[i] && 'foot', byFoot[i] && back[i] && 'return', step && 'step');
   }
-  return { feet, gaps, floors: { totals, byDistrict, missed: {
+  return { feet, gaps, linked, byFoot, back, floors: { totals, byDistrict, missed: {
     pins: pins.filter(i => i < 0).length, hooks: more.slice(0, land.length).filter(i => i < 0).length,
     climbs: more.slice(land.length).filter(i => i < 0).length,
   } } };
@@ -149,13 +150,16 @@ export async function measure(city, out) {
   if (report.failures.length || report.dropped.length) throw new Error(JSON.stringify([report.failures, report.dropped]));
   classify(world);
   const { marks } = await landmarks(city);
-  const { feet, gaps, floors } = routes(mapFloors(city.nav), marks, records, bounds, world);
+  const graph = mapFloors(city.nav);
+  const { feet, gaps, floors, linked, byFoot, back } = routes(graph, marks, records, bounds, world);
+  const levels = layers(graph, bounds, linked, byFoot, back);
   writeFileSync(join(out, 'gaps.json'), JSON.stringify(gaps));
   const { walk, glide, seeds, missed } = channels(world.width, body.blocked, feet, M);
   const volume = share(world, bounds, body.blocked, walk, glide);
   const sha = file => createHash('sha256').update(readFileSync(join(city.root, file))).digest('hex');
   const summary = { city: city.city, ways: sha('src/zone/city/ways/' + city.city + '.ways'),
     ground: sha('src/districts/ground.ts'), cards: city.cards.length, bodies: report.bodies, seeds, missed, floors, volume };
+  inventory(out, summary, volumes(world, bounds, walk, glide), bounds, levels);
   writeFileSync(join(out, 'coverage.json'), JSON.stringify(summary, null, 2) + '\n');
   console.log(JSON.stringify([floors.totals.union, volume.totals.all, volume.totals.district]));
 }
