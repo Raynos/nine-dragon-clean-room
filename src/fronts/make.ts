@@ -97,14 +97,14 @@ export class Maker {
   /** one bay with its wall, its hole, what fills it and what hangs on it */
   private bay(block: Block, { f, b, rgb }: Placed, level: 0 | 1): Stand[] {
     const wall = f.wall ?? (b.dice ? coat(WALLS[Math.floor(hash(Math.round(b.dice.house * 1e6)) * WALLS.length)]!, washOf(b.dice.house, f.at[1] + b.y, rgb, ofTower(f.at[0], f.at[1] + b.y, f.at[2]))) : BOARDS), h = b.hole, hole = h && ([b.x + h.x, b.y + h.y, b.x + h.x + h.wide, b.y + h.y + h.high] as const), stands: Stand[] = [];
-    const o = f.before ?? 0; if (!o) wallWith(block.walls, [b.x, b.y, b.x + b.wide, b.y + b.high], hole ? [hole] : [], wall, level ? .14 : THICK);
+    const o = f.before ?? 0; if (!o) wallWith(block.walls, [b.x, b.y, b.x + b.wide, b.y + b.high], hole ? [hole] : [], wall, Math.min(b.reveal ?? THICK, level ? .14 : THICK));
     // (floors are laid by eye: a wall that ends exactly at one lets the sky through under it)
     if (!o && (b.walk || b.y < .01)) block.walls.quad([b.x, b.y - .12, 0], [b.x + b.wide, b.y - .12, 0], [b.x + b.wide, b.y, 0], [b.x, b.y, 0], wall);
     if (f.rock && hole) { seatOf(hole, b.seed, block.walls, SEAT, f.rock); if (f.rock.door) doorOf(block.walls, hole, f.rock, SEAT); } else if (o && hole) { const [l, y, r, t] = hole; for (const e of [l - .1, r]) block.walls.box([e, y, -.02], [e + .1, t + .08, o], FRAME, { skip: 'z' }); block.walls.box([l, t, -.02], [r, t + .08, o], FRAME, { skip: 'zxX' }); }
     const here: Here = { level, deep: b.deep ?? f.deep, out: f.reach, up: b.y, street: !!b.walk, phone: this.phone, wall, ...(f.rock && { seat: true as const }) }, takes = (g: Gives | void): void => { if (g?.stands) stands.push(...g.stands); };
     // (a part that breaks leaves its bay empty, and says so once: the others still stand)
     const tries = (what: string, draw: () => void): void => { try { draw(); } catch (e) { if (!TOLD.has(what)) { TOLD.add(what); console.error(`a front's ${what} could not be drawn (${f.id}):`, e); } } };
-    if (b.fill.is !== 'wall') tries(b.fill.is, () => { const [x, y] = jointOf(b); block.at([x, y, o], 0, () => { takes(fillerOf(b.fill.is)?.(block, b.fill, b, here)); }); });
+    if (b.fill.is !== 'wall') tries(b.fill.is, () => { const [x, y] = jointOf(b); block.at([x, y, o + (b.reveal === undefined ? 0 : Math.max(0, .173 - b.reveal))], 0, () => { takes(fillerOf(b.fill.is)?.(block, b.fill, b, here)); }); });
     for (const it of b.hung) tries(it.is, () => { block.at([b.x + b.wide / 2 + it.x, b.y + it.y, 0], 0, () => { takes(hangerOf(it.is)?.(block, it, b, here)); }); });
     return stands;
   }

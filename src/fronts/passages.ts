@@ -130,6 +130,54 @@ export class Passages {
       return meets(out - t.deep - .475) || !!t.through && meets(out + t.deep + .475);
     });
   }
+  // A room on a perpendicular or opposite wall may be behind a bay,
+  // where a facade-only cut cannot reach it. Advance this bay's width
+  // along its inward normal and stop at the first shared wall.
+  private fit(f: Front, b: Bay): Bay {
+    const door = b.fill.is === 'door';
+    const available = Math.min(b.deep ?? f.deep, 7);
+    // The page-only corridor reaches behind the door's normal floor plan.
+    // Include the inset wall and the last stair at its painted far end.
+    const d = door ? Math.max(available, 4) : b.fill.is === 'shop' ? available : .3;
+    const a = f.turn * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), half = b.wide / 2;
+    const [x, y, z] = inCity(f, [b.x + half, b.y, f.before ?? 0]);
+    const reach = Math.hypot(d, half);
+    let depth = d;
+    for (let i = index(x - reach); i <= index(x + reach); i++)
+      for (let j = index(z - reach); j <= index(z + reach); j++) {
+        const cuts = this.bins.get(key(i, j));
+        if (!cuts) continue;
+        for (const cut of cuts) {
+          const p = cut.room.box, dx = x - p.x, dz = z - p.z;
+          if (p.y + p.hy <= y || p.y - p.hy >= y + b.high || Math.hypot(dx, dz) > reach + cut.r) continue;
+          const u = c * cut.c + s * cut.s, v = s * cut.c - c * cut.s;
+          const ux = Math.abs(u), vx = Math.abs(v);
+          if (Math.abs(dx * c - dz * s) >= half + ux * p.hx + vx * p.hz - .001) continue;
+          const z0 = dx * s + dz * c, zHalf = vx * p.hx + ux * p.hz;
+          let from = z0 - zHalf, to = z0 + zHalf;
+          if (from >= depth || to <= .001) continue;
+          const meet = (at: number, axis: number, limit: number) => {
+            if (Math.abs(axis) < 1e-6) return Math.abs(at) < limit - .001;
+            const p = (at - limit) / axis, q = (at + limit) / axis;
+            from = Math.max(from, Math.min(p, q)); to = Math.min(to, Math.max(p, q));
+            return to > from + .001;
+          };
+          if (meet(dx * cut.c - dz * cut.s, v, p.hx + ux * half) &&
+              meet(dx * cut.s + dz * cut.c, u, p.hz + vx * half) && to > .001)
+            depth = Math.min(depth, from);
+        }
+      }
+    if (depth >= d - .001) return b;
+    const reveal = depth < .3 ? Math.max(.028, depth - spare) : undefined;
+    if (!door && b.fill.is !== 'shop') return { ...b, reveal };
+    // The shop can work over a shallow counter. A family with no floor
+    // behind its private door keeps it shut.
+    if (depth < 1.02 || b.fill.is === 'door' && depth < 2.5) {
+      const fill = b.fill;
+      return { ...b, reveal, fill: fill.is === 'door' ? { is: 'door', lit: fill.lit } : { is: 'shutter' } };
+    }
+    return { ...b, deep: Math.min(available, depth - spare), ...(door && depth < 4 && { shortHall: true as const }) };
+  }
   private setback(f: Front, b: Bay): Bay {
     const h = b.hole;
     if (!h) return b;
@@ -154,9 +202,11 @@ export class Passages {
       const list = this.approaches.get(key(index(x), index(z)));
       return !list?.some(s => {
         const [cx, cy, cz] = s.centre;
-        if (y + item.high + .15 < cy || y - (item.is === 'airbox' ? 1.4 : .15) > cy + 2.53) return false;
+        const low = y - (item.is === 'airbox' ? 1.4 : .15);
+        if (y + item.high + .15 < cy || low > cy + s.high) return false;
         const u = (x - cx) * s.cos - (z - cz) * s.sin, v = (x - cx) * s.sin + (z - cz) * s.cos;
-        return Math.abs(u) < s.apron! + item.wide / 2 + .13 && (v > 0 || s.through) && Math.abs(Math.abs(v) - s.deep - .5) < 1.56;
+        if (Math.abs(u) < s.half + item.wide / 2 && Math.abs(v) < s.deep + .25 + item.out) return true;
+        return low < cy + 2.53 && Math.abs(u) < s.apron! + item.wide / 2 + .13 && (v > 0 || s.through) && Math.abs(Math.abs(v) - s.deep - .5) < 1.56;
       });
     });
     return hung.length === b.hung.length ? b : { ...b, hung };
@@ -174,7 +224,8 @@ export class Passages {
     for (const q of cuts) bays = bays.flatMap(b => trim(b, q));
     return close ? bays.map(b => {
       const q = b.fill.is === 'shop' || b.fill.is === 'balcony' ? this.setback(f, b) : b;
-      return q.hung.some(h => h.is === 'airbox' || h.is === 'cage') ? this.clears(f, q) : q;
+      const r = q.hole ? this.fit(f, q) : q;
+      return r.hung.some(h => h.is === 'airbox' || h.is === 'cage') ? this.clears(f, r) : r;
     }) : bays;
   }
 }

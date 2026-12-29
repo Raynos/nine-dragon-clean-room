@@ -54,7 +54,13 @@ fills('door', (b, f, bay, { level }) => {
   const { wide, high } = bay.hole!, open = !!f.home || !!f.to;
   // (the kit's lamp over a shut door is dark. Where this one is said to burn, src/fronts/lamps.ts, its glass glows)
   if (f.lit > 0 && !open) b.walls.box([-.07, high + .13, .06], [.07, high + .29, .2], { scan: 'plain', tint: doorPlan(bay.seed, false).light, glow: .3 + .4 * f.lit }, { skip: 'z' });
-  if (level === 0) { const from = b.walls.panes.length; doorway(b.walls, { seed: bay.seed, open, wide, high, hall: true, clear: open }); shows(b.walls, from, bay.seed, { lit: .8, hue: 1 }); return; }
+  if (level === 0) {
+    const from = b.walls.panes.length;
+    doorway(b.walls, { seed: bay.seed, open, wide, high, hall: !bay.shortHall, clear: open });
+    if (open && bay.shortHall) b.walls.pane({ at: [-wide / 2, 0, -.44], wide, tall: high, room: ROOMS.corridor, lit: .8 });
+    shows(b.walls, from, bay.seed, { lit: .8, hue: 1 });
+    return;
+  }
   if (open) b.walls.pane({ at: [-wide / 2, 0, -.25], wide, tall: high, room: ROOMS.corridor, lit: .8, colour: [1, 0, seedOf(bay.seed)] }); else b.walls.quad([-wide / 2, 0, -.12], [wide / 2, 0, -.12], [wide / 2, high, -.12], [-wide / 2, high, -.12], p('metal-green', [1.4, 1.5, 1.3], { wet: .2, grime: .7 }));
 });
 fills('shop', (b, f, bay, { level, deep }) => {

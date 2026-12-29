@@ -15,11 +15,11 @@ import { atSite, depthOf, type StreetSite } from '../../src/zone/rooms/street/pl
 import { rooms as school } from '../../src/districts/bell-school/site';
 import { rooms as linen } from '../../src/districts/linen-walk/site';
 import { courts } from './survey-courts';
-import { streets } from './survey-doors';
+import { lower, streets } from './survey-doors';
 // @ts-expect-error Offline triangle inspection is shared with the volume tool.
 import { indexSites } from '../../tools/survey/v3/rooms/surfaces.mjs';
 
-import.meta.glob('../../src/fronts/parts/*.ts', { eager: true });
+const parts = import.meta.glob('../../src/fronts/parts/*.ts');
 const doors = new Passages(ROOMS, EVERY.flatMap(c => c.interiors ?? []));
 const city = new CityFronts(gunzipSync(readFileSync('src/zone/city/fronts/' + now.city + '.fronts')));
 
@@ -29,6 +29,13 @@ function mouth(q: StreetSite, back = false) {
   return { id: q.id + (back ? ' rear' : ''), affected: [],
     room: { x, y, z, hx: q.hole.wide / 2 - .123, hy: q.hole.high / 2 - .06, hz: .969,
       rot: { x: 0, y: Math.sin(a), z: 0, w: Math.cos(a) } } };
+}
+
+function roomVolume(q: StreetSite) {
+  const depth = depthOf(q), p = mouth(q);
+  const [x, y, z] = atSite(q, q.aside ?? 0, q.high / 2, -depth / 2);
+  return { ...p, id: q.id + ' room', room: { ...p.room, x, y, z,
+    hx: q.wide / 2 - .047, hy: q.high / 2 - .05, hz: depth / 2 - .168 } };
 }
 
 // Ask the real worker builder for only the bays within sight of a door.
@@ -114,13 +121,31 @@ test('the old electric repair screen intersects the cotton gate and all three re
   const all = [...school, ...linen, ...[...await streets(), ...courts].flatMap(b => b.rooms)];
   const points = all.flatMap(q => [mouth(q), ...q.rear ? [mouth(q, true)] : []]);
   expect(points).toHaveLength(350);
+  for (const group of await streets(lower)) for (const q of group.rooms) {
+    all.push(q);
+    points.push(mouth(q));
+    if (q.rear) points.push(mouth(q, true));
+  }
+  expect(points).toHaveLength(457);
+  expect(all).toHaveLength(367);
+  points.push(...all.map(roomVolume));
   const bays = nearby(points);
   const original = inspect(bays, points, false, true);
-  expect(original.hit.some(id => id.startsWith('tongue-court-cotton '))).toBe(true);
+  for (const id of ['tongue-court-cotton', 'sampan-steps-kickboard', 'tile-post-pearl'])
+    expect(original.hit.some(hit => hit.startsWith(id + ' ')), id).toBe(true);
   const desktop = inspect(bays, points, false), phone = inspect(bays, points, true);
   expect(desktop.n).toBeGreaterThan(10000);
   expect(phone.n).toBeGreaterThan(10000);
-  if (process.env.SAYS) console.log('Front tests', original.hit.length, desktop.n, phone.n);
+  // Default page-only bays carry painted counters and an extra canopy.
+  // The worker then registers the real shop and domestic floor plans.
+  // Test both orders explicitly, even when a bundler hoists an eager glob.
+  await Promise.all(Object.values(parts).map(read => read()));
+  const occupied = inspect(bays, points, false), small = inspect(bays, points, true);
+  if (process.env.SAYS) console.log('Front tests', original.hit.length, desktop.n, phone.n, occupied.n, small.n);
+  expect(occupied.n).not.toBe(desktop.n);
+  expect(small.n).not.toBe(phone.n);
+  expect(occupied.hit).toEqual([]);
+  expect(small.hit).toEqual([]);
   expect(desktop.hit).toEqual([]);
   expect(phone.hit).toEqual([]);
 }, 120000);
