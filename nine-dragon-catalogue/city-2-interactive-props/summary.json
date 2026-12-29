@@ -1,0 +1,912 @@
+{
+  "pin": "049726043ac62e634b1e81867733ae8253763554",
+  "count": {
+    "files": 39,
+    "rooms": 134,
+    "actions": 115,
+    "parts": 1115,
+    "definitions": 21,
+    "referencedDefinitions": 21,
+    "perState": {
+      "public-door": {
+        "rooms": 132,
+        "actions": 113,
+        "parts": 1092,
+        "definitions": 21
+      },
+      "street-card": {
+        "rooms": 2,
+        "actions": 2,
+        "parts": 23,
+        "definitions": 2
+      }
+    }
+  },
+  "definitions": [
+    {
+      "id": "bath",
+      "file": "src/zone/rooms/things-to-do.ts",
+      "lineno": 104,
+      "pieces": [
+        "tray",
+        "print 0",
+        "print 1",
+        "print 2",
+        "print 3",
+        "print 4",
+        "print 5",
+        "print 6",
+        "print 7",
+        "print 8",
+        "tongs"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.42,
+          0.3
+        ],
+        "to": [
+          0,
+          0,
+          0
+        ],
+        "fov": 36,
+        "half": 0.17
+      },
+      "motion": {
+        "sampledSeconds": 11.833333333333334,
+        "completed": true,
+        "movingOrToggled": [
+          "tray",
+          "print 0",
+          "print 1",
+          "print 2",
+          "print 3",
+          "print 4",
+          "print 5",
+          "print 6",
+          "print 7",
+          "print 8",
+          "tongs"
+        ]
+      }
+    },
+    {
+      "id": "boxes",
+      "file": "src/zone/rooms/more-to-do.ts",
+      "lineno": 97,
+      "pieces": [
+        "bag",
+        "hook",
+        "mark"
+      ],
+      "lens": {
+        "from": [
+          0.35,
+          -0.3,
+          1.6
+        ],
+        "to": [
+          0,
+          -0.44,
+          0
+        ],
+        "fov": 46,
+        "half": 0.55
+      },
+      "motion": {
+        "sampledSeconds": 9.15,
+        "completed": true,
+        "movingOrToggled": [
+          "bag",
+          "mark"
+        ]
+      }
+    },
+    {
+      "id": "crickets",
+      "file": "src/zone/rooms/things-to-do.ts",
+      "lineno": 125,
+      "pieces": [
+        "cage 0",
+        "cage 1",
+        "cage 2",
+        "cage 3",
+        "cage 4"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.4,
+          0.95
+        ],
+        "to": [
+          0,
+          0.1,
+          0
+        ],
+        "fov": 38,
+        "half": 0.43
+      },
+      "motion": {
+        "sampledSeconds": 2.9,
+        "completed": true,
+        "movingOrToggled": [
+          "cage 1",
+          "cage 2",
+          "cage 3"
+        ]
+      }
+    },
+    {
+      "id": "drawers",
+      "file": "src/zone/rooms/things-to-do.ts",
+      "lineno": 73,
+      "pieces": [
+        "chest",
+        "drawer"
+      ],
+      "lens": {
+        "from": [
+          0.1,
+          0.62,
+          1.3
+        ],
+        "to": [
+          0,
+          0.37,
+          0
+        ],
+        "fov": 38,
+        "half": 0.55
+      },
+      "motion": {
+        "sampledSeconds": 4.4,
+        "completed": true,
+        "movingOrToggled": [
+          "drawer"
+        ]
+      }
+    },
+    {
+      "id": "falses",
+      "file": "src/zone/rooms/games.ts",
+      "lineno": 150,
+      "pieces": [
+        "stand",
+        "beam",
+        "pan 0",
+        "pan 1",
+        "weight true",
+        "weight 0",
+        "weight 1",
+        "weight 2",
+        "weight 3",
+        "weight 4",
+        "weight 5"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.34,
+          0.86
+        ],
+        "to": [
+          0,
+          0.13,
+          0
+        ],
+        "fov": 38,
+        "half": 0.36
+      },
+      "motion": {
+        "sampledSeconds": 3.9,
+        "completed": true,
+        "movingOrToggled": [
+          "beam",
+          "pan 0",
+          "pan 1",
+          "weight true",
+          "weight 0",
+          "weight 1",
+          "weight 2",
+          "weight 3",
+          "weight 4"
+        ]
+      }
+    },
+    {
+      "id": "feeds",
+      "file": "src/zone/rooms/more-to-do.ts",
+      "lineno": 153,
+      "pieces": [
+        "shelf",
+        "bird",
+        "head",
+        "scoop"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.3,
+          0.72
+        ],
+        "to": [
+          0,
+          0.11,
+          0
+        ],
+        "fov": 40,
+        "half": 0.36
+      },
+      "motion": {
+        "sampledSeconds": 7.05,
+        "completed": true,
+        "movingOrToggled": [
+          "bird",
+          "head",
+          "scoop"
+        ]
+      }
+    },
+    {
+      "id": "grinds",
+      "file": "src/zone/rooms/games.ts",
+      "lineno": 122,
+      "pieces": [
+        "bowl",
+        "rough",
+        "fine",
+        "pestle",
+        "paper"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.42,
+          0.5
+        ],
+        "to": [
+          0,
+          0.06,
+          0
+        ],
+        "fov": 38,
+        "half": 0.26
+      },
+      "motion": {
+        "sampledSeconds": 11.85,
+        "completed": true,
+        "movingOrToggled": [
+          "rough",
+          "fine",
+          "pestle"
+        ]
+      }
+    },
+    {
+      "id": "knocks",
+      "file": "src/zone/rooms/things-to-do.ts",
+      "lineno": 169,
+      "pieces": [
+        "board",
+        "mould",
+        "cake 0",
+        "cake 1",
+        "cake 2",
+        "dish"
+      ],
+      "lens": {
+        "from": [
+          0.02,
+          0.5,
+          0.62
+        ],
+        "to": [
+          0,
+          0.05,
+          0
+        ],
+        "fov": 38,
+        "half": 0.32
+      },
+      "motion": {
+        "sampledSeconds": 16.466666666666665,
+        "completed": true,
+        "movingOrToggled": [
+          "mould",
+          "cake 0",
+          "cake 1",
+          "cake 2"
+        ]
+      }
+    },
+    {
+      "id": "lamp",
+      "file": "src/zone/rooms/games.ts",
+      "lineno": 77,
+      "pieces": [
+        "cloth",
+        "stitch 0",
+        "stitch 1",
+        "stitch 2",
+        "stitch 3",
+        "stitch 4",
+        "stitch 5",
+        "stitch 6",
+        "stitch 7",
+        "stitch 8",
+        "stitch 9",
+        "stitch 10",
+        "stitch 11",
+        "stitch 12",
+        "stitch 13",
+        "needle",
+        "ring",
+        "lamp"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.44,
+          0.52
+        ],
+        "to": [
+          0,
+          0.03,
+          0
+        ],
+        "fov": 38,
+        "half": 0.3
+      },
+      "motion": {
+        "sampledSeconds": 11.716666666666667,
+        "completed": true,
+        "movingOrToggled": [
+          "stitch 0",
+          "stitch 1",
+          "stitch 2",
+          "stitch 3",
+          "stitch 4",
+          "stitch 5",
+          "stitch 6",
+          "stitch 7",
+          "stitch 8",
+          "stitch 9",
+          "stitch 10",
+          "stitch 11",
+          "stitch 12",
+          "stitch 13",
+          "needle",
+          "ring",
+          "lamp"
+        ]
+      }
+    },
+    {
+      "id": "lids",
+      "file": "src/zone/rooms/games.ts",
+      "lineno": 45,
+      "pieces": [
+        "cloth",
+        "coin",
+        "cup 0",
+        "cup 1",
+        "cup 2",
+        "mark"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.42,
+          0.74
+        ],
+        "to": [
+          0,
+          0.05,
+          0
+        ],
+        "fov": 38,
+        "half": 0.34
+      },
+      "motion": {
+        "sampledSeconds": 15.95,
+        "completed": true,
+        "movingOrToggled": [
+          "coin",
+          "cup 0",
+          "cup 1",
+          "cup 2",
+          "mark"
+        ]
+      }
+    },
+    {
+      "id": "marked",
+      "file": "src/zone/rooms/games.ts",
+      "lineno": 207,
+      "pieces": [
+        "felt",
+        "tile 0",
+        "tile 1",
+        "tile 2",
+        "tile 3",
+        "tile 4",
+        "tile 5",
+        "tile 6",
+        "tile 7",
+        "tile 8",
+        "tile 9",
+        "tile 10",
+        "tile 11",
+        "mark 0",
+        "mark 1",
+        "mark 2",
+        "frame"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.42,
+          0.42
+        ],
+        "to": [
+          0,
+          0.02,
+          0
+        ],
+        "fov": 38,
+        "half": 0.26
+      },
+      "motion": {
+        "sampledSeconds": 8.366666666666667,
+        "completed": true,
+        "movingOrToggled": [
+          "mark 0",
+          "mark 1",
+          "mark 2",
+          "frame"
+        ]
+      }
+    },
+    {
+      "id": "pours",
+      "file": "src/zone/rooms/things-to-do.ts",
+      "lineno": 44,
+      "pieces": [
+        "tray",
+        "pot",
+        "stream",
+        "tea 0",
+        "tea 1",
+        "tea 2",
+        "spilt"
+      ],
+      "lens": {
+        "from": [
+          0.02,
+          0.38,
+          0.6
+        ],
+        "to": [
+          0,
+          0.12,
+          0
+        ],
+        "fov": 40,
+        "half": 0.27
+      },
+      "motion": {
+        "sampledSeconds": 8.133333333333333,
+        "completed": true,
+        "movingOrToggled": [
+          "pot",
+          "stream",
+          "tea 0",
+          "tea 1",
+          "tea 2",
+          "spilt"
+        ]
+      }
+    },
+    {
+      "id": "pulls",
+      "file": "src/zone/rooms/more-to-do.ts",
+      "lineno": 14,
+      "pieces": [
+        "board",
+        "dough 0",
+        "dough 1",
+        "dough 2",
+        "dough 3",
+        "dough 4",
+        "dough 5",
+        "dough 6"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.4,
+          0.62
+        ],
+        "to": [
+          0,
+          0.1,
+          0
+        ],
+        "fov": 38,
+        "half": 0.42
+      },
+      "motion": {
+        "sampledSeconds": 4.183333333333334,
+        "completed": true,
+        "movingOrToggled": [
+          "dough 0",
+          "dough 1",
+          "dough 2",
+          "dough 3",
+          "dough 4",
+          "dough 5",
+          "dough 6"
+        ]
+      }
+    },
+    {
+      "id": "shadows",
+      "file": "src/zone/rooms/things-to-do.ts",
+      "lineno": 151,
+      "pieces": [
+        "screen",
+        "hers",
+        "her wing",
+        "his",
+        "his wing"
+      ],
+      "lens": {
+        "from": [
+          0.02,
+          0.36,
+          1.05
+        ],
+        "to": [
+          0,
+          0.3,
+          0
+        ],
+        "fov": 40,
+        "half": 0.64
+      },
+      "motion": {
+        "sampledSeconds": 9,
+        "completed": true,
+        "movingOrToggled": [
+          "hers",
+          "her wing",
+          "his",
+          "his wing"
+        ]
+      }
+    },
+    {
+      "id": "stacks",
+      "file": "src/zone/rooms/games.ts",
+      "lineno": 177,
+      "pieces": [
+        "ground",
+        "hook",
+        "crate 0",
+        "crate 1",
+        "crate 2",
+        "crate 3",
+        "crate 4"
+      ],
+      "lens": {
+        "from": [
+          0.08,
+          0.43,
+          1.16
+        ],
+        "to": [
+          0,
+          0.325,
+          0
+        ],
+        "fov": 38,
+        "half": 0.33
+      },
+      "motion": {
+        "sampledSeconds": 5.166666666666667,
+        "completed": true,
+        "movingOrToggled": [
+          "hook",
+          "crate 1",
+          "crate 2",
+          "crate 3",
+          "crate 4"
+        ]
+      }
+    },
+    {
+      "id": "sticks",
+      "file": "src/zone/rooms/more-to-do.ts",
+      "lineno": 125,
+      "pieces": [
+        "bowl",
+        "candle",
+        "flame",
+        "stick 0",
+        "tip 0",
+        "stick 1",
+        "tip 1",
+        "stick 2",
+        "tip 2"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.32,
+          0.62
+        ],
+        "to": [
+          0.01,
+          0.15,
+          0
+        ],
+        "fov": 38,
+        "half": 0.27
+      },
+      "motion": {
+        "sampledSeconds": 7.666666666666667,
+        "completed": true,
+        "movingOrToggled": [
+          "flame",
+          "stick 0",
+          "tip 0",
+          "stick 1",
+          "tip 1",
+          "stick 2",
+          "tip 2"
+        ]
+      }
+    },
+    {
+      "id": "stitches",
+      "file": "src/zone/rooms/more-to-do.ts",
+      "lineno": 44,
+      "pieces": [
+        "machine",
+        "needle",
+        "cloth 0",
+        "cloth 1",
+        "cloth 2",
+        "cloth 3",
+        "cloth 4",
+        "cloth 5",
+        "cloth 6",
+        "cloth 7",
+        "cloth 8",
+        "cloth 9",
+        "cloth 10",
+        "cloth 11",
+        "cloth 12",
+        "cloth 13",
+        "cloth 14",
+        "cloth 15",
+        "cloth 16",
+        "cloth 17",
+        "cloth 18",
+        "cloth 19",
+        "cloth 20",
+        "cloth 21",
+        "cloth 22",
+        "cloth 23",
+        "cloth 24",
+        "cloth 25",
+        "cloth 26",
+        "cloth 27",
+        "cloth 28",
+        "cloth 29"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.3,
+          0.36
+        ],
+        "to": [
+          0,
+          0.03,
+          0.01
+        ],
+        "fov": 38,
+        "half": 0.21
+      },
+      "motion": {
+        "sampledSeconds": 14.3,
+        "completed": true,
+        "movingOrToggled": [
+          "needle",
+          "cloth 0",
+          "cloth 1",
+          "cloth 2",
+          "cloth 3",
+          "cloth 4",
+          "cloth 5",
+          "cloth 6",
+          "cloth 7",
+          "cloth 8",
+          "cloth 9",
+          "cloth 10",
+          "cloth 11",
+          "cloth 12",
+          "cloth 13",
+          "cloth 14",
+          "cloth 15",
+          "cloth 16",
+          "cloth 17",
+          "cloth 18",
+          "cloth 19",
+          "cloth 20",
+          "cloth 21",
+          "cloth 22",
+          "cloth 23",
+          "cloth 24",
+          "cloth 25",
+          "cloth 26",
+          "cloth 27",
+          "cloth 28",
+          "cloth 29"
+        ]
+      }
+    },
+    {
+      "id": "throws",
+      "file": "src/zone/rooms/things-to-do.ts",
+      "lineno": 200,
+      "pieces": [
+        "mat",
+        "cup",
+        "chip",
+        "die 0",
+        "die 1",
+        "die 2"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.4,
+          0.4
+        ],
+        "to": [
+          0,
+          0.03,
+          0.01
+        ],
+        "fov": 38,
+        "half": 0.24
+      },
+      "motion": {
+        "sampledSeconds": 8.05,
+        "completed": true,
+        "movingOrToggled": [
+          "cup",
+          "die 0",
+          "die 1",
+          "die 2"
+        ]
+      }
+    },
+    {
+      "id": "tray",
+      "file": "src/zone/rooms/games.ts",
+      "lineno": 16,
+      "pieces": [
+        "tray",
+        "tea 0",
+        "tea 1",
+        "tea 2",
+        "hands"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.34,
+          0.72
+        ],
+        "to": [
+          0,
+          0.1,
+          0
+        ],
+        "fov": 38,
+        "half": 0.36
+      },
+      "motion": {
+        "sampledSeconds": 14.383333333333333,
+        "completed": true,
+        "movingOrToggled": [
+          "tray",
+          "tea 0",
+          "tea 1",
+          "tea 2",
+          "hands"
+        ]
+      }
+    },
+    {
+      "id": "tunes",
+      "file": "src/zone/rooms/more-to-do.ts",
+      "lineno": 73,
+      "pieces": [
+        "set",
+        "needle",
+        "knob",
+        "eye"
+      ],
+      "lens": {
+        "from": [
+          0,
+          0.3,
+          0.6
+        ],
+        "to": [
+          0,
+          0.14,
+          0
+        ],
+        "fov": 38,
+        "half": 0.28
+      },
+      "motion": {
+        "sampledSeconds": 7.166666666666667,
+        "completed": true,
+        "movingOrToggled": [
+          "needle",
+          "knob",
+          "eye"
+        ]
+      }
+    },
+    {
+      "id": "weighs",
+      "file": "src/zone/rooms/things-to-do.ts",
+      "lineno": 16,
+      "pieces": [
+        "stand",
+        "beam",
+        "pan",
+        "weight",
+        "parcel 0",
+        "parcel 1",
+        "parcel 2"
+      ],
+      "lens": {
+        "from": [
+          0.14,
+          0.42,
+          1.22
+        ],
+        "to": [
+          0.09,
+          0.28,
+          0
+        ],
+        "fov": 36,
+        "half": 0.4
+      },
+      "motion": {
+        "sampledSeconds": 6.766666666666667,
+        "completed": true,
+        "movingOrToggled": [
+          "beam",
+          "pan",
+          "weight",
+          "parcel 0",
+          "parcel 1",
+          "parcel 2"
+        ]
+      }
+    }
+  ]
+}
