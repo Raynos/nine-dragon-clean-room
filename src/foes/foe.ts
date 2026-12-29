@@ -310,16 +310,43 @@ export class Foe {
   gaping: { at: Vec; left: number } | null = null;
   // what reach.ts asks of a man who finds no way to the hero, and does with him
   /** he was sent to fight by hand and foot, and nobody needs him in particular: no boss, nobody with a name */
-  get comesAfter(): boolean { return this.committed && this.awake && this.open && !this.gone && !this.raid && !this.perched && !this.post && !this.line && this.rank === 'common' && !this.waitsForGround; }
+  get comesAfter(): boolean {
+    return this.committed && this.awake && this.open && !this.gone && !this.raid && !this.perched && !this.post &&
+      !this.line && this.rank === 'common' && (!this.waitsForGround || this.early >= FOES.early.secs && this.speed > 0);
+  }
   /** what he is about: he knows no way to the hero; he has one and is on it; he is at him, or strikes; or he can do nothing just now */
   get seeks(): 'none' | 'goes' | 'there' | 'busy' {
+    if (this.waitsForGround) return 'none';
+    if (this.beside) return 'busy';
     const { st } = this, h = this.fight.heroGround; if (st !== 'attack' && st !== 'fight') return 'busy'; if (st === 'fight' && this.noWay > 0) return 'none'; if (st === 'fight' && this.way) return 'goes';
     /* (a man on the floor above struck down at him for a minute, three metres over his head: that is not being there) */ return (Math.abs(h.y - this.pos.y) < 1.5 && (st === 'fight' ? /* (he stands off because he means to: another's turn, his own plan) */ true : flat(this.pos, h) < 3 || this.walkable)) || (this.throws(h) && this.sees()) ? 'there' : 'none';
   }
   /** how much of his way there is still before him (m); without one: no end */
   get wayLeft(): number { return this.way ? pathLength(this.pos, this.way) : Infinity; }
+  /** A short join to a known path, starting on physical ground outside the ways.
+   * Reach has checked the floor all along this step. Walls and gravity still apply. */
+  private beside: { to: Vec; until: number; start: number; seam: boolean } | null = null;
+  stepBeside(to: Vec, seam = true): void {
+    this.cancelRoute();
+    this.restless.over();
+    this.way = this.wayTo = null;
+    this.wayT = this.noWay = this.stuck = this.side = 0;
+    const start = this.fight.time;
+    this.beside = { to, start, seam, until: start + (seam ? 1.25 : 4.5) };
+  }
+  private rejoin(): boolean {
+    const step = this.beside!;
+    const { to } = step, d = flat(this.pos, to);
+    if (this.fight.time >= step.until || this.hurtAt > step.start || !this.comesAfter || d < .08) {
+      this.beside = null;
+      return false;
+    }
+    this.turn(to, FOES.turn);
+    this.want = { x: (to.x - this.pos.x) / d, z: (to.z - this.pos.z) / d, speed: Math.min(this.speed, 2.8, d * 10) };
+    return true;
+  }
   /** he stands there now, with the health he has */
-  stands(at: Vec): void { this.cancelRoute(); this.cancel('fight'); this.stays(at); this.home = { ...at }; this.wayTo = null; this.wayT = this.noWay = 0; }
+  stands(at: Vec): void { this.early = -1; this.cancelRoute(); this.cancel('fight'); this.stays(at); this.home = { ...at }; this.wayTo = null; this.wayT = this.noWay = 0; }
   /** he has run off: nobody beat him, and the fight goes on without him */
   runsOff(): void { this.ran = true; this.die('lost', false); this.fight.remove(this); }
   private ran = false;
@@ -533,7 +560,16 @@ export class Foe {
     const f = this.fight, hero = f.hero, g = f.heroGround;
     if (f.fighter.down) { this.again = this.committed; this.awake = false; return this.goHome(); }
     if (this.giveUp()) return;
+    if (this.beside && this.rejoin()) return;
     if (this.cutOff()) return this.die('lost', true);
+    // A baton directly above Tao looks close in plan. Get down the steps
+    // before asking for a swing. Leave scripted positioning and ranged foes alone.
+    if (this.whole && this.comesAfter && !this.mind?.stays && this.speed > 0 &&
+        (!this.onLevel() || flat(this.pos, g) < 3 && !this.sees()) && this.attacks.every(a => a.strike === 'arc')) {
+      this.turn(g, FOES.turn);
+      if (this.grounded) this.follow(g, this.speed);
+      return;
+    }
     if (this.goesOn()) return;
     if (this.mind?.fight?.()) return;
     if (this.st !== 'fight' || this.yielded) return;
@@ -686,7 +722,11 @@ export class Foe {
    *  (Only the hero is out of reach, on a roof: then he waits for him, however long that is) */
   private cutOff(): boolean {
     if (!this.committed || this.boss || this.raid || !this.grounded || this.noWay < FOES.cutOff || this.fight.time - this.hurtAt < FOES.cutOff) return false;
-    this.noWay = 0; return !this.nav.path(this.pos, this.home);
+    this.noWay = 0;
+    // A missing home floor is not a defeat. He may have dropped straight
+    // through an unloaded room. Reach still has time to get him back.
+    if (this.comesAfter && this.hurtAt === -Infinity && !this.nav.nearest(this.home, 1.5)) return false;
+    return !this.nav.path(this.pos, this.home);
   }
 
   // ---------------------------------------------------------------- choosing an attack
@@ -1103,6 +1143,8 @@ export class Foe {
     // (a floor and no way on it: somebody asked for the ways of a room before it was there, and he knows only the city's. He gets the floor round him)
     if (there && !this.laid && this.early > FOES.early.lays) { this.laid = true; const { x, y, z } = home, r = FOES.early.round, own = new GridNav(f.phys, { min: { x: x - r, y: y - 1.5, z: z - r }, max: { x: x + r, y: y + 2.4, z: z + r } }); if (own.nearest(home, FOES.early.ways)) { this.nav = own; this.early = -1; return this.stays(home); } }
     if (this.early < FOES.early.secs) return this.stays(home);
+    // Reach finds a real path from a loaded floor outside the picture.
+    if (this.comesAfter) return;
     // (a fight without an end is worse than a man who only fights where he stands: he comes to the hero)
     const h = f.hero.pos, d = this.kind.radius + 1.2, yaw = f.hero.facing, by = [0, 1.6, -1.6, 3.1].map((a): Vec => ({ x: h.x + Math.sin(yaw + a) * d, y: h.y + M.bodySkin, z: h.z + Math.cos(yaw + a) * d })).find((p) => f.phys.below(p.x, p.y + 0.5, p.z, 1.5) && f.clear(this.up(h), this.up(p)));
     if (!by || !f.hero.grounded) return this.stays(home);
@@ -1168,7 +1210,22 @@ export class Foe {
     if (!this.way) { this.noWay += DT; return false; }
     this.noWay = 0;
     while (this.way.length > 1 && flat(this.pos, this.way[0]) < 0.35 && Math.abs(this.way[0].y - this.pos.y) < 1) this.way.shift();
-    const w = this.way[0], dx = w.x - this.pos.x, dz = w.z - this.pos.z, d = Math.hypot(dx, dz);
+    const w = this.way[0], next = this.way[1];
+    // The centre of the first lower tread can still leave a shoulder
+    // resting on the lip above it. Finish that drop along the surveyed path.
+    if (w.drop && next && !next.drop && this.comesAfter && this.pos.y > w.y + M.stepHeight &&
+        flat(this.pos, w) < M.bodyRadius && Math.abs(next.y - w.y) < M.stepHeight) {
+      const l = flat(w, next), ahead = Math.min(M.bodyRadius, l);
+      if (l > .05) {
+        const x = (next.x - w.x) / l, z = (next.z - w.z) / l;
+        const ground = this.fight.phys.below(w.x + x * ahead, w.y + .5, w.z + z * ahead, 1);
+        if (ground && ground.ny > .5 && Math.abs(ground.t - .5) < M.stepHeight) {
+          this.want = { x, z, speed: Math.min(speed, 2) };
+          return true;
+        }
+      }
+    }
+    const dx = w.x - this.pos.x, dz = w.z - this.pos.z, d = Math.hypot(dx, dz);
     if (d < 0.05) return true;
     let x = dx / d, z = dz / d;
     if (this.side) { const s = this.side; [x, z] = [x * 0.4 - z * s, z * 0.4 + x * s]; } // round whatever it was
@@ -1190,7 +1247,7 @@ export class Foe {
       }
       if (f.fighter.paired !== this) this.crowd();
       // the edge guard: along the edge if that has floor, else not at all
-      const drops = !!(this.way?.[0]?.drop || this.way?.[1]?.drop) && w.speed > 0;
+      const drops = !!(this.way?.[0]?.drop || this.way?.[1]?.drop || this.beside?.seam && this.st === 'fight') && w.speed > 0;
       const l = Math.hypot(v.x, v.z);
       if (l > 0.05 && !drops && this.grounded) {
         const s = Math.max(0.25, l * 0.06) / l;
@@ -1312,7 +1369,9 @@ export class Foe {
     else { this.stuck += m.t; this.side = this.side ? -this.side : this.fight.rng.sign(); this.wayT = 0; }
     Object.assign(m, this.pos);
     m.t = 0;
-    if (this.stuck < 4) return;
+    // Committed pursuers try a physical step through Reach. Snapping one to the
+    // nearest grid point can put him through the very wall that stopped him.
+    if (this.stuck < 4 || this.comesAfter) return;
     const n = this.nav.nearest(this.pos, 4);
     if (n) { Object.assign(this.pos, n); this.fight.phys.teleport(this.cap, n.x, n.y + BODY_C, n.z); this.rescued++; this.stuck = 0; }
   }

@@ -21,6 +21,28 @@ Repeated the [city regression](../../../../../tests/foes/out-of-reach-city.test.
 
 Eight of the 14 deliberate two-flight separations in the city used the minute exit. They were M3 above, M7 both, M9 above, M20 both and M10 both. M10 below took 65 s. Each is a route defect. A separate isolated floor eight metres above a guard produced one logged exit, zero credit and zero XP.
 
+## V04 · When the last guard cannot reach Tao
+
+The [focused cases](../../../../../tests/v3/fight-reach.test.ts) keep ordinary movement, collisions, hit reactions and gravity on. A man standing just outside the surveyed floor now takes a step over real ground. The search samples the floor every 25 cm, checks the line at chest height and asks for a path from the other side. A pursuer in sight can run to a clear flank. To use the old hidden entrance he must first leave sight himself. If no entrance exists the original minute exit logs the position and removes him once, without XP.
+
+| Reproduction | Before | After |
+| --- | --- | --- |
+| Waist-high wall, grid stopping 1.25 m short of the guard | 0.89 m jump in sight | Walked 3.02 m to the side, first attack at 7.70 s. Largest step 0.086 m. |
+| Same wall, whole grid | Largest step 0.087 m | First attack at 1.23 s. Largest step 0.087 m. |
+| Same floor with a four-metre hole in the routes | Guard disappeared from view | Walked to the flank and reached the player at 25.22 s. Largest step 0.087 m. |
+| Baton standing over the player | Wound up a swing 2.07 m above him | Took the drop and came within striking height before swinging. |
+| Missing home floor | Could reappear in front of the player or grant credit after 12 s | Used a loaded route from behind the camera. An isolated floor at the destination gave one logged departure after a minute, no credit and no XP. |
+
+The ordinary guard on a landing used to stop with his body still resting on the lip, turn back and repeat. His next step now follows the path along the lower tread, with a floor check. A guard behind a closed door uses the opening beside it. In the hidden-route test he first walks behind a wall and returns from behind the camera. The test checks both ends of that move.
+
+With the city under the existing test the Red Door docker again stayed apart for 100 s without recovery. With it he reached the player in 9 s. The M10 torch man below reached him in 5 s and M13 above in 23 s. **Nine route defects remain** in the 14 deliberate separations. M3 above, M7 both, M9 above, M20 both and M10 above took the 60 s exit. M5 below and M14 below took 61 s including the fall. Those last two previously ended with early credit for an absent floor and a man placed beside the player respectively. The upper room in the M14 test is unloaded. These artificial separations measure recovery and cannot establish the rate in normal play.
+
+The control used the unmodified cases from `442d352ae`. The two lost-opponent files and the production recovery code were unchanged from that commit when measured. The six focused files ran 43 tests, including the existing rule for a man knocked away from a real home.
+
+```sh
+TRACE=1 node tools/test.mjs tests/v3/fight-reach.test.ts tests/foes/out-of-reach.test.ts tests/foes/out-of-reach-city.test.ts tests/foes/comes-again.test.ts tests/foes/too-early.test.ts tests/foes/turns.test.ts -- --silent=false
+```
+
 ### Repeat
 
 Serve the matching built game on 54111. Run each layout separately in an unused profile and give it a fresh output directory. The probe writes screenshots, first samples at changes of beat, one-second samples and the event log. It closes its own named browser. Summaries measure from the first sample of the ten to the next beat, including travel and the last quiet second.
