@@ -6,6 +6,7 @@ import { TO } from '../../../districts/rope-street/where';
 import type { Scenery } from '../scenery';
 import { handsOf } from './carry';
 import { goods, objects, pole, POLE, TOWEL } from './jobs';
+import { latch, origin, steps } from './landings';
 import { blue, coal, dark, ink, pale, red, rice } from './reed';
 import { turns } from './stops';
 
@@ -43,18 +44,23 @@ export function board(s: Shape, what: Load): void {
 const iron = plain([.142,.103,.096],{wet:.69});
 
 export function forks(street: Scenery) {
-  for(const i of landings.keys()) {
-    street.add('rope-street',slot(i),s=>{
-      for(const u of [-.33,.33]){
-        s.box([u-.139,.001,-.504],[u+.139,.022,.521],old);
-        s.box([u-.08,.019,-.265],[u+.08,.027,.254],dark);
-      }
-      for(let k=0;k<=i;k++){
-        const z=-.314+k*.106;
-        s.box([-.084,.008,z],[.08,.028,z+.045],k===i?rice:BRASS);
-      }
-    },{face:TO.north,range:21}).name='market/rest-'+i;
-  }
+  street.add('rope-street',origin,s=>{
+    steps(s);
+    for(const i of landings.keys()) {
+      const p=slot(i);
+      s.at([p.x-origin.x,p.y-origin.y,p.z-origin.z],TO.north,()=>{
+        for(const u of [-.33,.33]){
+          s.box([u-.139,.001,-.504],[u+.139,.022,.521],old);
+          s.box([u-.08,.019,-.265],[u+.08,.027,.254],dark);
+        }
+        for(let k=0;k<=i;k++){
+          const z=-.314+k*.106;
+          s.box([-.084,.008,z],[.08,.028,z+.045],k===i?rice:BRASS);
+        }
+      });
+    }
+  },{range:32}).name='market/six-turns';
+  latch(street);
   const current=()=>{
     const task=street.life.read(POLE);
     if (handsOf(street.o.visit)?.work.id===POLE || !task && street.life.read(TOWEL)?.result!=='won') return;
