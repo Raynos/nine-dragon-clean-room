@@ -34,6 +34,7 @@ import { bottles, edge, softly, tassel } from '../../m18/quiet';
 import { cast, thatNight } from '../../m18/that-night';
 import { TOP } from '../../m20/where';
 import { Lit } from '../../roof/lit';
+import { holdRoof } from '../../roof/clear';
 import { deck, moves, ROOF, roofOf } from '../../roof/roof';
 
 const ID = 'm18', GATE = 'm18 gate', ROOF_ID = 'm18 top', /** kept while it is played: whoever opens the page again in the middle of it is in the middle of it again */ AMID = 'm18 amid', /** m: so near he comes before anything is made for it, and so far he walks away from it */ MAKES = 60, AWAY = 75;
@@ -50,7 +51,7 @@ const ROOF_MARKS: Readonly<Record<string, Mark>> = { start: { at: V(-7.6, 0.02, 
 
 /** What a beat goes by, for whoever plays it in a walk by keys (tests/one/m18-keys.ts): `fight` is asked of what is played (beats.ts) */
 export interface Rules { readonly door: Doorway; /** the landing's middle, or null before the gate and on the roof */ readonly at: Vec | null; readonly hush?: Hush; readonly weight?: { y: number; up: boolean }; readonly soft?: Soft; readonly word?: boolean; readonly spear?: boolean; readonly one?: OneOnOne }
-interface Here { land: Landing18; gate: AtDoor; top: AtDoor; roof: THREE.Object3D[]; burns: Lends[]; beats: Beats | null; made: Promise<void> | null; /** as soon as he is on his feet again it goes on where he was */ again: boolean; /** how often he was beaten at that beat */ tries: number; lost: string | null; night: boolean; undo(): void }
+interface Here { releaseRoof?: () => void; land: Landing18; gate: AtDoor; top: AtDoor; roof: THREE.Object3D[]; burns: Lends[]; beats: Beats | null; made: Promise<void> | null; /** as soon as he is on his feet again it goes on where he was */ again: boolean; /** how often he was beaten at that beat */ tries: number; lost: string | null; night: boolean; undo(): void }
 const all = new WeakMap<Tools, Here>();
 const far = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z), mark = (at: AtDoor, name: string): Mark => { const m = at.marks[name]!; return { ...m, at: at.door.to(m.at.x, m.at.y, m.at.z), facing: m.facing + at.door.out }; };
 const landingOf = (place: Row['place']): Landings | null => (place in AT ? place as Landings : null);
@@ -73,7 +74,12 @@ async function furnishes(t: Tools, it: Here): Promise<void> {
 const making = new WeakMap<Here, Tools>(), makes = (it: Here): Promise<void> => (it.made ??= furnishes(making.get(it)!, it).catch((e: unknown) => { it.made = null; throw e; }));
 /** what of it is there in that beat. null: nothing, and the bridge has its own people and the tower its lights again */
 function shows(it: Here, id: M18Beat | null): void {
-  const place = id && rowOf(id).place, bridge = place === 'gate' || place === 'gate-night'; it.gate.group.visible = bridge; for (const o of it.roof) o.visible = place === 'roof'; lends(place === 'roof' ? it.burns : null); if (place !== 'roof') midnight(it, false); if (place !== 'gate-night') lit();
+  const place = id && rowOf(id).place, bridge = place === 'gate' || place === 'gate-night'; it.gate.group.visible = bridge;
+  // The landing owns a separate scene for the enclosed floors. Only the world scene
+  // contains the close rooftop dressing that the player can see from the stairhead.
+  if (place === 'roof') it.releaseRoof ??= holdRoof(making.get(it)!.o.game.scene, 'Quiet');
+  else { it.releaseRoof?.(); it.releaseRoof = undefined; }
+  for (const o of it.roof) o.visible = place === 'roof'; lends(place === 'roof' ? it.burns : null); if (place !== 'roof') midnight(it, false); if (place !== 'gate-night') lit();
   for (const who of GONE) if (bridge) people.gone.add(who); else people.gone.delete(who);
 }
 /** the top half of the city, by itself */

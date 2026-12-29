@@ -11,10 +11,11 @@ import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import { Set4 } from '../../look/hall/build';
 import { CARDS } from '../../zone/city/district';
 import type { Lends } from '../../zone/city/lent';
-import { cityNow, power } from '../../zone/city/now';
+import { power } from '../../zone/city/now';
 import type { Tools } from '../../zone/stories/story';
 import { Doorway } from '../m3/where';
 import { Lit } from '../roof/lit';
+import { holdRoof } from '../roof/clear';
 import { deck, moves } from '../roof/roof';
 import { noon, noonSolids } from '../m8/bury';
 import { DOOR, parts as shows8, STAGE } from '../m8/show';
@@ -24,7 +25,7 @@ import type { Hill } from './hill';
 import { flights, setsHill, STAIR, STAIR_MARKS, WIDE } from './stairs';
 import { setsStreet, STREET } from './street';
 import { paper, setsTop, sunColour, TOP_MARKS, UP, type Answers, type Top } from './up';
-import { CLEARED, LANE, LAST, STAIRS, SUN, TOP, TOWERS } from './where';
+import { LANE, LAST, STAIRS, SUN, TOP, TOWERS } from './where';
 
 const IRON: Paint = { scan: 'plain', tint: [0.14, 0.13, 0.12], metal: 0.6, wet: 0.5, grime: 0.3 }, HOT: Paint = { scan: 'plain', tint: [1, 0.7, 0.4], glow: 1 };
 const hill = (): Hill => ({ lit: new Lit(), towers: [0, 1, 2, 3].map(() => new Lit()), things: [] });
@@ -55,6 +56,7 @@ const burn = (p: Vec, power: number): Lends => { const q = EVE.to(p.x, p.y, p.z)
 const solidsAt = (d: Doorway, all: readonly Solid[]): BoxCol[] => all.map(({ x, y, z, hx, hy, hz }) => ({ ...d.to(x, y, z), hx, hy, hz, rot: turn('y', d.out) }));
 export type Where20 = 'street' | 'stairs' | 'top' | 'door' | 'ridge';
 export class Places {
+  private releaseRoof?: () => void;
   readonly street = { doors: new Lit(), screen: new Lit(), hill: hill() }; readonly slope = hill(); readonly up: Top = { hill: hill(), sun: { power: 1, warm: 0 }, paper: null, dawn: 0 }; readonly dark = new Dark();
   private readonly shown: Record<Where20, THREE.Object3D[]> = { street: [], stairs: [], top: [], door: [], ridge: [] }; private readonly boxes: Record<Where20, BoxCol[]> = { street: [], stairs: [], top: [], door: [], ridge: [] }; private river: THREE.Object3D | null = null; /** the stair by the river is there to be seen */ private flows = false; private readonly three = {} as Record<Answers, THREE.Object3D>; private body: ReturnType<Game['fight']['phys']['addStatic']> | null = null; at: Where20 | null = null; /** where feet find their way on the stair and on the roof */ readonly ways: Partial<Record<Where20, Nav>> = {}; private readonly lamps: Partial<Record<Where20, Lends[]>> = {}; /** the last lamp over the switch house still burns */ lamp = true; private last: Vec | null = null; private readonly glow = new THREE.Color(); private readonly hot = new THREE.MeshBasicNodeMaterial({ color: 0xffffff, fog: false }); private readonly glare = new THREE.MeshBasicNodeMaterial({ color: 0xffffff, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   /* (the street's doors are known before anybody is made to stand at them: the twelve once stood where the old level's were, in the air) */
@@ -84,7 +86,12 @@ export class Places {
   /** white light out of the hole in the cliff, towards the tower */
   private sun(): THREE.Object3D { const g = new THREE.Group(), far = new THREE.Vector3(TOP.at.x - SUN.x, TOP.at.y - SUN.y, TOP.at.z - SUN.z).length(), beam = new THREE.Mesh(new THREE.ConeGeometry(46, far * 0.6, 40, 1, true).translate(0, -far * 0.3, 0).rotateX(-Math.PI / 2), this.glare); g.add(new THREE.Mesh(new THREE.CircleGeometry(7, 40), this.hot), beam); g.position.set(SUN.x, SUN.y, SUN.z); g.lookAt(TOP.at.x, TOP.at.y, TOP.at.z); beam.frustumCulled = false; this.t.o.game.scene.add(g); return g; }
   /** that place is there, drawn and solid, and no other */
-  goes(at: Where20 | null): void { if (at === this.at) return; if (at === 'top' || this.at === 'top') cityNow()?.clears('Both Hands', at === 'top' ? [CLEARED] : null); this.at = at; /* (and their finer shapes, zone/city/roof-near.ts, which are drawn over the plain ones and know nothing of `clears`: from up here only this roof's own are near enough) */ const near = this.t.o.game.scene.getObjectByName('roofs, near'); if (near) near.visible = at !== 'top'; const { phys } = this.t.o.fight; if (this.body) phys.removeBody(this.body); this.body = null; for (const [k, all] of Object.entries(this.shown)) for (const o of all) o.visible = k === at; if (at && this.boxes[at].length) this.body = phys.addStatic(this.boxes[at]); if (at === 'street') setsStreet(LANE, this.street); }
+  goes(at: Where20 | null): void {
+    if (at === this.at) return;
+    if (this.at === 'top') { this.releaseRoof?.(); this.releaseRoof = undefined; }
+    if (at === 'top') this.releaseRoof = holdRoof(this.t.o.game.scene, 'Both Hands');
+    this.at = at;
+    const { phys } = this.t.o.fight; if (this.body) phys.removeBody(this.body); this.body = null; for (const [k, all] of Object.entries(this.shown)) for (const o of all) o.visible = k === at; if (at && this.boxes[at].length) this.body = phys.addStatic(this.boxes[at]); if (at === 'street') setsStreet(LANE, this.street); }
   /** What burns there of its own: the four nearest. On the roof only the glow of the next valley, once the last lamp is out */
   get burns(): Lends[] | null { const { at } = this; if (!at || at === 'street') return null; if (at === 'door' || at === 'ridge') return this.flows ? RIVER : at === 'door' ? EVENING : null; if (at === 'top' && this.up.lends) return this.up.lends.map(({ at: p, colour, power: w }) => { const q = TOP.to(p.x, p.y, p.z); return { at: [q.x, q.y, q.z], colour, power: w }; }); const glow = [-7, 0, 7].map((z): Lends => { const q = TOP.to(-10.5, 4.5, z); return { at: [q.x, q.y, q.z], colour: [1, 0.66, 0.36], power: this.lamp ? 26 : 46 }; }); return at === 'stairs' ? this.lamps.stairs! : [...(this.lamp ? this.lamps.top! : []), ...glow]; }
   /** Asked every tick: he has leapt over the low wall of the stair or of the roof, or off the boards of the evening. Then he is back where he last stood well inside it */
