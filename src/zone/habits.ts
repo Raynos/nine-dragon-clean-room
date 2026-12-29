@@ -17,7 +17,7 @@ for (const w of Object.values(WEAPONS)) if (w.kind === 'melee') { for (const m o
 export class Habits {
   /** what the blow that is on its way, or landed last, is called: whoever is hit by it may ask */ blow = 'cut';
   /** the last things he did in a fight, in their order */ readonly row: string[] = []; private ears: ((what: string) => void)[] = [];
-  private jumps: number; private dodged = -1; private held = 0; private hung = false; private layer: unknown = null;
+  private jumps: number; private dodged = -1; private held = 0; private hung = false; private readonly layers = new WeakSet<object>();
   constructor(private readonly save: HabitsSave, private readonly fight: Fight) {
     this.jumps = fight.hero.jumps;
     fight.on((e) => {
@@ -31,8 +31,9 @@ export class Habits {
   /** after the fight's own tick. `parry`: s that button has been down */
   tick(parry = 0): void {
     const { hero, moves } = this.fight;
-    // (the lessons are put into a fight after it has begun, and somebody may stand between: only the layer that says what he did is listened to)
-    if (moves && moves !== this.layer && 'on' in moves) { this.layer = moves; (moves as unknown as { on(f: (e: MoveEvent) => void): void }).on((e) => { if (e.type === 'did') this.does(`lesson-${e.id}`); }); }
+    // A borrowed lesson gives way to the same school each time. Listen once
+    // per layer, and let a temporary one go when its encounter ends.
+    if (moves && !this.layers.has(moves) && 'on' in moves) { this.layers.add(moves); (moves as unknown as { on(f: (e: MoveEvent) => void): void }).on((e) => { if (e.type === 'did') this.does(`lesson-${e.id}`); }); }
     if (hero.jumps > this.jumps) this.does('jump'); this.jumps = hero.jumps;
     const d = hero.dodging; if (d >= 0 && (this.dodged < 0 || d < this.dodged)) this.does(`dodge-${this.way()}`); this.dodged = d;
     if (hero.zip && !this.hung) this.does('hook'); this.hung = !!hero.zip;
