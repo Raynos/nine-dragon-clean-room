@@ -167,3 +167,27 @@ On the older desktop run, Yard Stair had already hidden the ordinary wall. Three
 The [handover](../../../../../src/look/towers/facades.ts) now asks for a colour draw on the actual camera. If a pipeline takes too long, the control wait has a three-second limit. A late room can open while its solid walls keep their cheaper drawing. [Regression cases](../../../../../tests/v3/pocket-facades.test.ts) include rejected and late draws, returning to the same district and preserving the doorway.
 
 Every walk kept 17 views. The improved desktop run saw the windows again from (−131.51, 64.03, 209.15) at 14.571 s. The same house draws persisted during the return at 31.683 s and the finish at 42.919 s, 0.13 m from the start. Two portrait runs at 402 × 874 used 46 touches each and no keys or mouse. The cheaper house was still visible in **both** portrait opening shots. Each switched to the detailed walls by the close turn, at 15.605 s before and 17.005 s after. The new run retained them at 36.053 s and 47.181 s. All four runs had zero reported errors or warnings. This demonstrates a local repair of the desktop gap and continued phone coverage.
+
+## Cold arrival and warm return on the two coaches
+
+These are single local WebGPU pairs from the held fourth build above. [M2](../../../../../tests/v3/journey/kept/m2-king.json) came from the earned campaign. [M19](../../../../../tests/v3/coach/m19.json) used the existing downhill comparison save. Each pair began in a separate clean browser. The second visit reopened the previous page’s own exit save in that browser. Both used touch input at DPR 2. These visits measure arrival and contact, leaving both fights unfinished.
+
+| Continue | Play to control | Play to first checked view | Renderer MB median / peak | Draws median / peak | Roof travel and hit |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| M2 portrait, cold | 12.359 s | 13.243 s | 335.11 / 335.13 | 157 / 278 | 26.79 m, 88 HP |
+| M2 portrait, warm | 10.215 s | 11.129 s | 335.64 / 335.64 | 158 / 277 | 25.79 m, 84 HP |
+| M19 landscape, cold | 14.452 s | 15.614 s | 477.49 / 501.78 | 272 / 300 | 23.31 m, 157 HP |
+| M19 landscape, warm | 13.487 s | 14.877 s | 450.32 / 477.09 | 273 / 300 | 23.56 m, 321 HP |
+
+The rider stayed on the moving deck in 169, 170, 151 and 157 samples. No warnings or page errors were recorded. The warm visits reused **363 and 469 distinct hashed responses** from their respective cold visits. M2 reached control 2.144 seconds sooner and M19 0.965 seconds sooner on these tries. Both still ran over the phone memory budget.
+
+The first two attempts to measure cold and warm failed the cold test. A disk hit could be another request for bytes the page had just transferred. A worker could also have fetched the same resource outside the page’s network log. Each successful cold run included four such worker reuses. The [observer](../../../../../tools/v3/pocket-meter.mjs) matched an exact response key, URL, successful status, nonzero byte length and request interval from the [local server](../../../../../tools/media/serve.mjs). Neither pair had an unexplained hit. Keep the receipt file local and use a new one and a fresh session per pair.
+
+The [city opener](../../../../../src/zone/city/open.ts) now brings the railings with the city. The separate request had once disappeared on a local server with a short connection queue. A larger queue also prevented that failure in three independent tries. In this build the old 530,240-byte city plus 105,451-byte railings file became one 636,302-byte city, with 611 bytes added overall. Gzip at level six changed from 196,825 + 25,404 to 223,423 bytes. Title code grew by 63 bytes uncompressed. The cold visits requested the city 106 and 100 ms after Play. Both warm visits transferred zero bytes for it. The earlier build’s cold M2 and M19 reached control at 11.832 and 18.342 seconds. That mixed result does not establish a speed gain from linking files.
+
+For M2, start a local server and keep it open while running the second command in another shell. Use the built site root in place of `dist-next`. For M19 use a fresh receipt and output directory, omit `COACH_SAVE` and change the two final arguments to `m19 landscape`.
+
+```sh
+node tools/media/serve.mjs --dir dist-next --port 54102 --receipts /tmp/coach-m2-receipts.jsonl
+POCKET_METER=1 COACH_WARM=1 COACH_RECEIPTS=/tmp/coach-m2-receipts.jsonl COACH_SAVE=tests/v3/journey/kept/m2-king.json node tools/v3/coach.mjs http://127.0.0.1:54102/one/ /tmp/coach-m2-pair m2 portrait
+```
