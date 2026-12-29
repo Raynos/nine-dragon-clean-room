@@ -40,6 +40,10 @@ The local browser used the prebuilt city, an isolated level-seven story start an
 
 Each walk entered from outside, declined, re-opened the offer, lost 0–3, won the slower retry 3–0, started a clean round, used End spar and walked outside. Health stayed at 208, level at seven, and coins and XP matched arrival. The listener count inside went from 27 to 28 and back to 27. No partner remained. The map and main objective returned after leaving.
 
+The second portrait walk used `regulator portrait reload`. After leaving, it reopened the saved address with the original start and position parameters gone. The player stood on the public landing with 208 health, 25 coins, zero XP, 27 fight listeners and no opponent. Walking in again showed one win in two, 10.9 seconds and the unlocked Clean round. Both touch layouts used browser emulation. Physical phone performance is unmeasured.
+
+The captured frames show [Chor’s first attack on desktop](sparring/chor.jpg), [Kai Po in landscape touch](sparring/bamboo.jpg) and [Ah Yu’s record after returning in portrait](sparring/regulator.jpg).
+
 The first Bell retry missed the parry and the dodge and lost again. Shortening the driver's sampling interval from 60 to 20 ms and dropping the full page text read from each sample kept it inside the response window on the next run. In this run I also started a fourth bout and left through the door in play. The record stayed at one win, one loss and 9.4 s. The outside listener count returned to its original 25.
 
 The first desktop walk showed an old repair counter and a lit shop panel in front of Cotton’s open door. The player could pass through them. The obstruction was visible before accepting the spar. I sent the location and frames to the geometry team. No room or facade was changed by the sparring work. The browser also logged a shared texture loader warning and one body fallback warning on that desktop run.
