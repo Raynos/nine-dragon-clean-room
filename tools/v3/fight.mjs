@@ -2,12 +2,17 @@
 // Serve a built game on 54111, then run node tools/v3/fight.mjs <new output folder> portrait.
 // A dedicated AGENT_BROWSER_PROFILE can preserve an ordinary save across short runs.
 // Append --duel to continue that save through Zhen to the wreck.
+// --minute records the first 60 s after Play. Use --hands separately to watch
+// the approach to the kettle at closer intervals without timing that walk.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
+import { inventoryBytes, measureMinute, repeatedArrays } from './pocket-meter.mjs';
 
 const [dir, layout = 'desktop'] = process.argv.slice(2);
 const duel = process.argv.includes('--duel');
+const hands = process.argv.includes('--hands');
+const minute = hands || process.argv.includes('--minute');
 const round = x => +x.toFixed(2);
 
 // A wide cut may touch four men. Keep the number of contacts separate from the
@@ -59,8 +64,10 @@ if (dir === '--report') {
   }
   process.exit();
 }
-const session = 'nine-dragon-v3-fight', address = 'http://127.0.0.1:54111/one/';
-const [width, height] = { desktop: [1280, 720], portrait: [390, 844], landscape: [844, 390] }[layout];
+const session = process.env.FIGHT_SESSION || 'nine-dragon-v3-fight', address = process.env.FIGHT_ADDRESS || 'http://127.0.0.1:54111/one/';
+if (!/^http:\/\/(?:127\.0\.0\.1|localhost):\d+\/one\/$/.test(address)) throw Error('Expected a local production page');
+const [width, height] = (minute ? { desktop: [1440, 900], portrait: [402, 874], landscape: [874, 402] }
+  : { desktop: [1280, 720], portrait: [390, 844], landscape: [844, 390] })[layout];
 const touch = layout !== 'desktop', start = Date.now(), now = () => (Date.now() - start) / 1000;
 const delay = ms => new Promise(done => setTimeout(done, ms));
 const report = { layout, width, height, shots: [], samples: [], errors: [], events: [] };
@@ -110,10 +117,12 @@ async function run() {
   page.on(({ method, params }) => {
     if (method === 'Runtime.exceptionThrown') report.errors.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
     if (method === 'Runtime.consoleAPICalled' && params.args[0]?.value?.startsWith?.('OUT OF REACH')) report.errors.push(params.args[0].value);
+    if (minute && method === 'Runtime.consoleAPICalled' && params.type === 'warning') (report.warnings ??= []).push(params.args[0]?.value);
   });
-  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: touch });
+  await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: minute && touch ? 2 : 1, mobile: touch });
   if (touch) await send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   const shot = async name => {
+    if (minute) await read(`window.pocketMark?.(${JSON.stringify(name)})`);
     const file = report.shots.length + '-' + name + '.jpg';
     writeFileSync(join(dir, file), await page.shot(width, height, 1, 86));
     report.shots.push({ file, at: round(now()) });
@@ -189,10 +198,34 @@ async function run() {
     if (opened) report.start = p.label;
   }
   let was, since = 0, last = -10, sample = -1, jump = null, again = false, nextShot = 0, baton = false, parry = false;
+  let startOfPlay, ramp = false, bell = false, approach = 101;
   while (now() < 158) {
     const s = await read('(' + observe + ')()', 10000);
     if (!s) { await delay(120); continue; }
     const { at: h, beat, yaw, t, to } = s;
+    if (minute) {
+      if (startOfPlay === undefined) {
+        if (!await read('one.game.hero.grounded && !one.veiled && !one.playing?.black')) { await delay(80); continue; }
+        // The ready card fades over several frames after the controls return.
+        await delay(600);
+        await read('(' + measureMinute + ')(' + (process.env.POCKET_METER ? inventoryBytes : '') + ')');
+        startOfPlay = now();
+      }
+      if (hands && !beat && h.z < approach && h.z > 87) {
+        await shot('carry-' + round(h.z));
+        approach = h.z - .75;
+      }
+      if (!hands && !beat && h.z < 97 && !ramp) { await shot('ramp'); ramp = true; }
+      if (!beat && h.z < 81 && !bell) { await shot('bell'); bell = true; }
+      if (hands ? beat === 'hatch' : now() - startOfPlay >= 60) {
+        if (!hands) await shot('minute');
+        report.reached = beat || 'street';
+        report.pocket = await read('window.pocketReport');
+        if (hands) report.buffers = await read('(' + repeatedArrays + ')(one.screen.renderer._objects._renderObjects)');
+        if (!report.pocket.webgpu || report.pocket.phone !== touch) throw Error('Wrong renderer or tier');
+        break;
+      }
+    }
     if (beat !== was || now() - sample > 1) {
       sample = now();
       report.samples.push({ wall: round(sample), ...s });
@@ -292,7 +325,7 @@ try {
   if (d && (d.down || !d.lock || !d.tells || !d.strikes || !d.swings || !d.blocks ||
     d.explained !== d.blocks || d.step !== 'stand' || d.end !== 'wreck')) process.exitCode = 1;
   const m = report.ten;
-  if (!duel && (!m || m.difficulty !== 'normal' || m.roster !== 10 || m.clips !== 10 || m.after !== 'ho' ||
+  if (!minute && !duel && (!m || m.difficulty !== 'normal' || m.roster !== 10 || m.clips !== 10 || m.after !== 'ho' ||
     m.withdrawals || !m.swings || !m.damage || m.blocked !== m.explained || m.readySampled > 2 ||
     m.attackersSampled > 1 || m.seconds > 120 || m.wall > 120)) process.exitCode = 1;
   write();
