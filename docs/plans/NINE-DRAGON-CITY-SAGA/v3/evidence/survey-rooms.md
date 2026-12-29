@@ -174,3 +174,17 @@ At `42d595a3` the V08 ledger covers 497 distinct rooms, 617 real openings and 29
 * Walk out over Letter Walk to (123.89, 259.50, 95.16). Carry a broad fitting through the slot beside the bench and turn at the back. An early version passed its door cut check but blocked all eight shops with a cross-counter. Use the actual activity point 1.364 m behind the shutter and check the fitter’s own standing place. Both cabinet searches are 3.17 m in.
 * Test both states of the existing gate. The ten routes from the bridge to the public doors measured 151 to 348 m outward. All returned. The approach through the west gate and the room with the brass at the east gate stay unavailable with the lock on. A static map alone had suggested another 48 candidates. None was accepted on that evidence. The tower’s glass, leaves and east gate furnishings must be present for this test.
 * Run `node tools/test.mjs --minutes 5 tests/v3/survey-{doors,doors-nav,doors-city,passages}.test.ts`. Include the current film and both gate states in the joined check. The path check compares both directions against the point where the player actually works. It also rejects an interior that claims a neighbouring street.
+
+## Receiving Floors inside New Tower
+
+The six storeys in `08a367bb` and corrected west sill in `20afc14b` add 70 rooms to the 497 above. Only the new 70 wait on completion of M18. Together these V08 streets have 567 rooms with 707 measured openings. The 140 through rooms each have two. There are 98 invitation floors and 329 places to work or inspect, comprising 133 homes, 112 trades and 84 return tasks. These counts exclude window dressings and empty exterior marks. They cover 567 of the 1,120 requested V08 rooms.
+
+* At 250 m pass the old post on its south side. Take the original wedge at (97.5, 250, 142.26), turn to (97.67, 250, 143.55) and cross to (109.08, 250, 143.55). The first version of the new rail lost the existing route node at (96.5, 250, 142.5). The short plate now extends 47 cm west and the return stops against wall 261243. The old rail stays. The corrective bake of (5,6) left 2,012,679 floors and 28,600 gates on the joined map.
+* Both 100-tread stairs climb from 250 to 267 m. Walk each floor at radii 10.942 and 17.858 m from the centre to each flat face. The shaft stays open. The top of the cover at 270.4 m is over 5.5 m below the protected climb.
+* Each of the 18 model flats has a distinct pair of installed objects. There are eight trade checks and ten hands-on stations with one paid return apiece. The three-ward lock is at Copies, Shuttle, Seal and Register. Also try the scales and darkroom. No resident, invitation or upstairs ownership is available before the gate opens. The 14 visiting teachers appear only on request.
+* The current film passed both gate states with the actual player, the trip from the original gate onto the west staircase and back, all 70 front trips and 20 dual ends. On the corrected map both nav suites passed, including the climb to the old 259.5 m landing, all 36 work points, real stage changes and return to an earlier save. M16 and New Tower focused checks passed. Full campaign replays and desktop and phone visual review of these six storeys remain open.
+
+```sh
+node tools/test.mjs --minutes 5 tests/v3/survey-receiving*.test.ts tests/v3/survey-doors-nav.test.ts
+node tools/test.mjs --minutes 5 tests/districts/new-tower.test.ts tests/one/m16-beats.test.ts tests/one/m16-siu.test.ts tests/one/their-windows.test.ts
+```
