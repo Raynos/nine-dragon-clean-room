@@ -57,6 +57,7 @@ Keep the crooked silhouette, violet light in the shafts, the dry edges under cov
 | §5.9, §4.8–4.9, §1.2, §1.4, §9.5 | M18 C4 and M20 deck intake, merged Set4/Shape | Keep original solid, warm contact, lamp and lens. Rolled dark iron, bronze wear, 30 mm lip, 100 mm louvres and 20 mm relief. Recess the intake below a raised rain cap and hinged grate. Check wet deck, reverse, combat and story from all layouts. Count triangles and keep draws and cover unchanged. |
 | §10.14 | Parry and damage, over.ts | Keep 30 px clear of the prompt using underSaid bounds. Inspect the −122 case in portrait as well as normal parries. |
 | §5.2, §5.5, §5.9 | Meal rail turn and hanging screens | Close the two proved dead-end flights at the stair turn and eastern parapet. Use real frames with laundry ties cut for the wind, 2.9–3.2 m clear height. Check passage and sight from both sides. |
+| §5.5, §5.9 | Lower Well shelter returns and shaft stair | Check a 20° leap and a 35° sprint. Join the tin over the three mouths with an iron brace, 2.56 m clearance and 1.10 m end rails. First 18° only, radius 30.3 m, trial 0.15 m bars between three newels. Preserve the full two-way stair below and existing draws. |
 
 These are starting values. Verify with the live candidate and independent eyes before signing any view. The V3 build uses Codex 6.3 teammates at the owner's request, one shared browser slot and one shared build and test slot. Keep the reviewer independent of the builder.
 
