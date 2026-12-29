@@ -216,16 +216,18 @@ try {
   }
   if (second.story!==first.story || second.story!=='lift') throw Error('Story changed');
   if (lantern) {
-    const before = await measure();
-    // Looking directly down the line can place the carrier behind the player.
-    // The optional side view separates them without moving either body.
-    await turning(page,width,height,phone)(before.yaw + (flags.includes('--profile') ? 1.12 : 0));
+    await measure();
+    // Frame both travel directions. The old single-position view lost the
+    // lantern at the next hatch, although it was still in the worker’s hand.
+    const {pos} = await state();
+    const middle = Math.atan2(pos.x + 218.6, pos.z - 137.22);
+    await turning(page,width,height,phone)(middle + (flags.includes('--profile') ? .51 : 0));
     await sleep(370);
     const points = log.grips = [];
     for (let i=0;i<12;i++) { points.push(await measure()); await sleep(60); }
     await shot('carrier');
-    const {x,y,z} = points.at(-1).point;
-    if (Math.abs(x)>1 || Math.abs(y)>1 || z<0 || z>1) throw Error('The lantern was outside the camera');
+    for (const {point:{x,y,z}} of points)
+      if (Math.abs(x)>1 || Math.abs(y)>1 || z<0 || z>1) throw Error('The lantern was outside the camera');
   }
   if (log.errors.length) throw Error('Runtime error on route');
 } catch(e) {

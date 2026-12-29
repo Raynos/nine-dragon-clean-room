@@ -54,3 +54,9 @@ node tools/v3/aftermath.mjs "$LOCAL_ONE" "$OUT/repaired" --phone --repair --near
 Two porters used to walk off several metres apart without their freight. At the street scale and at the freight hall they now stay 1.1 m apart. One holds the light while the other finishes the parcel. If the current fails, at the next pickup they work one load on the same beam. It goes down the timber hatch. They turn back empty and pick up another. Leaving the shift or cutting to a film releases the grips.
 
 The [floor check](../../../../../tests/v3/public-load-floors.test.ts) samples both paths at five offsets and 49 distances, with market and hall collision loaded together. The [moving check](../../../../../tests/v3/public-loads.test.ts) follows a full change of routine and checks the beam against both carriers’ hands, including the transition to distant bodies. The paired routes use the crew already at the incident. They add no new people or point lights.
+
+After Continue, a [side view at the public scale](public/moving-lantern.jpg) kept the moving light in view for all twelve samples. The grip and the handle coincided throughout, and the lamp hung upright. This view covers the carrier on the lit side of the incident before the local cut. The sampler now looks along both hatches and checks the whole sequence. A camera aimed at the former standing point had lost the light to the right.
+
+```sh
+node tools/v3/public-walk.mjs "$LOCAL_ONE" "$OUT/load" market --lantern --profile
+```
