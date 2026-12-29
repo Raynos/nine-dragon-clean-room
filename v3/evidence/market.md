@@ -65,3 +65,19 @@ Use `assembleRooms(area, records, origin)` from `src/zone/rooms/open/sites.ts`. 
 - The old test suite passed 13 checks, including blocking all 51 phone entrances on the rings. The replacement walk first caught all 51 and a repair bench on the centre line on desktop. Loading the complete city also found two 20 cm pavement blocks outside doors.
 - A custom shell initially drew the ordinary room and skipped its own drawing callback. Five tests in market-rooms and market-sites now cover the callback on both tiers, retained rear and lintel, the player's actual return walk, one cut between floors, transformed lights and furniture, invalid dimensions, duplicate sites and overlaps.
 - Graphics Bible §§1.2, 1.4, 1.8d, 2.8, 5.2, 5.5, 5.9 and 5.11. Keep the 12 cm walls, 2 cm sill, 35 cm clearance, separate near goods, lamp field and the actual visual opening in agreement. Test the result on the street, including a look back towards the exit.
+
+## The Well on both tiers
+
+The 51 ring houses now use the same openings, geometry for movement and light blocking, room guests and available actions on both tiers. A phone keeps the plainer mesh and near goods. The second awning light no longer hangs through the grocer's cloth. The two street cards keep their original action and reward keys. The temple's two serving counters remain separate. No existing room reached by a change of scene has been counted as a new entrance.
+
+The original phone test proved all 51 closures. Its replacement walks in and out with the real Climber and no synthetic floor under a room. The unit approach slab stops at the street face. At the repair shop the way past the workbench is on the left. The broad card entrances, including Rope burn and Black eyes, still admit more than 1.5 m of travel. The separate shape test compares all the interior solids and shade boxes across tiers and checks for a lighter phone mesh.
+
+Controlled visits in the actual game started from the existing square save and the contract board in The Well. On all three visits the player reached the counter, saw the tea action during the walk and walked back into the street. No change of scene or covered screen was observed. WebGPU, target resolution scale 1, DPR 1 on desktop and DPR 2 with touch emulation.
+
+| View | Metres inside | Inside draws / triangles | Largest sampled draws / triangles |
+| --- | ---: | ---: | ---: |
+| 1280 × 720 | 1.94 | 114 / 1,329,361 | 565 / 4,950,517 |
+| 402 × 874 | 1.91 | 72 / 636,980 | 113 / 842,904 |
+| 874 × 402 | 1.94 | 84 / 703,289 | 114 / 985,302 |
+
+The maxima are independent raw renderer counters sampled during the route. Desktop exceeded both CITY targets. The inside shot alone understates the cost of a turn into the street. These are controlled emulated visits under shared load. Physical handset, matched sustained timing, peak memory, cold and warm streaming and independent inspection remain open.

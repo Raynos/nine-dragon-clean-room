@@ -160,10 +160,6 @@ function frame(s: Shape, m: Made, r: Dice): void {
   if (m.front === 'leaves') for (const k of [-1, 1]) for (let i = 0; i < 3; i++) s.at([k * (w - 0.13 - i * 0.055), STEP, -0.16], k * 90, () => { s.box([-0.02, 0, 0], [0.02, h - 0.2, 0.44], wood, { bevel: 0.006 }); });
   const n = Math.max(2, Math.round(m.line.hole.wide / 0.85)); if (m.line.hole.wide > 1.6 && r() < 0.65) for (let i = 0; i < n; i++) if (r() < 0.86) hemmed(s, [-w + 0.12 + (i * (w * 2 - 0.24)) / n + 0.015, -w + 0.12 + ((i + 1) * (w * 2 - 0.24)) / n - 0.015], h - 0.15, 0.25, -0.1, dyed(m.cloth), { folds: 2, deep: 0.012, seed: i, fine: 0.55 }, /* (its worn hem: the light behind comes through) */ dyed([m.cloth[0] * 1.25 + 0.012, m.cloth[1] * 1.25 + 0.01, m.cloth[2] * 1.25 + 0.006], { grime: 0.3 }));
 }
-/** Do a phone's streets have rooms? Not yet: until its memory is under the goal it keeps the painted fronts, and where the house was made hollow it is filled again (`plugIn`) */
-export const ROOMS_ON_PHONE = false;
-/** what stands in a room's place for whoever has none: the house, solid as it was. It lies in the room and has to stay there (`inside`), or it goes with all that the room cuts out (district.ts, `withRooms`) */
-export const plugIn = (m: Made, foot: V3, turn: number): (BoxCol & { inside: true; tone: 'wall' })[] => inCity([m.cut], foot, turn).map((b) => ({ ...b, tone: 'wall', inside: true }));
 /** m: on a phone what is thinner than this is left out, pipes and pots have fewer sides, edges are sharp and cloth lies flat (Rough in look/things/make.ts) */
 const PLAINER = 0.03;
 /** the same shape under a plainer hand: it writes into the same lists, so a phone has no mesh, picture or draw more */

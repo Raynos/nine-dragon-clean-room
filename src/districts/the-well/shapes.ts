@@ -42,7 +42,7 @@ function overhead(): Veil[] {
   return [...lane, ...awnings, ...shelves, slab(-71.3, 36.9, 6, 2.6, 2.7, 3.4), { x: 4.9, y: 3.6, z: 64.4, hx: 4.4, hy: 0.3, hz: 14.5 }];
 }
 /** the street's and the rings' new house fronts (src/fronts/street-house.ts) on a computer: ready, but they wait until the ring is cheaper */ const NEW_FRONTS = false;
-/** the rooms of its rings, by the names they are cut with (a phone has them painted, and nothing hangs there either) */ const RINGS = ringRooms();
+/** the rooms of its rings, which provide their own awning or tin for the lens */ const RINGS = ringRooms();
 export const shapes: Shapes = ({ phone }) => {
   fronts.old = phone || !NEW_FRONTS; const s = new Set4(); s.phone = phone; small.into = phone ? null : s.near; s.shape.at([0, 0, 0], 0, () => { middle(s); street(s); deck(s); lift(s); hall(s); stairwell(s); booms(s.shape); }); fronts.old = true; small.into = null; const lens = [...POCKETS, ...hard(s), ...overhead(), ...s.veils];
   return { look: { shapes: { 'the-well': s.shape }, wet: s.wet, green: s.leaves, cloth: s.wash, sails: s.sails, near: s.near, lens }, lamps: s.shape.lamps, prints: [], solids: s.light as Drawn['solids'], at: AT, ground: { solids: s.solids }, veiled: RINGS, floors: FLOORS };

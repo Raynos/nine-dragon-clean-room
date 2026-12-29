@@ -20,7 +20,7 @@ import { STAND, house, jib, openOf, type House } from './house';
 import { AT, CROOKED, ENDS, RAD, RING, TERRACE, on, round } from './where';
 import { SHRINE, nook, piers } from './piers';
 import { tap } from './tap';
-import { opens, standsOpen, wayOf } from './open-house';
+import { standsOpen, wayOf } from './open-house';
 import { ROPE_BURN, roomAt } from './rooms-open';
 import { drawRoom, shadeIn, solidIn } from '../../zone/rooms/open/room';
 
@@ -49,7 +49,7 @@ export function shade(s: Set4, colour: typeof WARM, power = 10): void { const { 
 
 function houses(s: Set4): void {
   for (const q of HOUSES) {
-    const open = opens(s, roomAt(q.deg, 0)), h = open ? { ...q, below: 'room' as const, way: wayOf(open) } : q;
+    const open = roomAt(q.deg, 0), h = open ? { ...q, below: 'room' as const, way: wayOf(open) } : q;
     const [x, z] = round(h.deg, RING.front); s.shape.at([x, 0, z], h.deg + 180, () => { house(s.shape, h); if (open) standsOpen(s, open); if (h.high > 9) jib(s.shape, h.wide / 2 - 1.1, h.high + 0.75, 1.5); });
     if (q.below === 'room') { const { made, foot, turn } = ROPE_BURN; s.shape.at([...foot], turn, () => { drawRoom(s.shape, made, s.phone, s.near); }); s.solids.push(...solidIn(made, foot, turn)); s.light.push(...shadeIn(made, foot, turn)); }
     const back = h.below === 'serves' || h.below === 'rope' ? STAND + 0.55 : 0.02, jamb = (h.wide - openOf(h.wide)) / 2; block(s, h.deg, RING.front + (back + h.deep) / 2, 0, 0, [h.wide, h.high, h.deep - back], true);

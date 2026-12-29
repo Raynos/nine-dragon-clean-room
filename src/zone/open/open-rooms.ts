@@ -1,7 +1,6 @@
 // What one does in the open rooms of a district (src/zone/rooms/open): each is asked at the thing itself, the counter, the stool, the chest of drawers, and never at the way in. A place has them
 // where its Ground lists `inside`. Two sorts: rooms of a kind (one buys, eats, sits), and rooms of an indoors.ts, which keep all their card says: a talk, a thing for his hands, what lies hidden.
 import { hash2 } from '../../core/rng';
-import { onPhone } from '../city/now';
 import roomsPart from '../parts/rooms';
 import type { InsideAt } from '../rooms/open/inside';
 import type { KindId } from '../rooms/open/kinds';
@@ -55,7 +54,7 @@ class Carded {
 export default {
   id: 'open-rooms',
   begin(o) {
-    const phone = onPhone(), inside = o.ground.inside?.filter((q) => !phone || !q.painted); if (!inside?.length) return; const { mmo, visit } = o; let ate: { id: string; c: Counter } | null = null;
+    const inside = o.ground.inside; if (!inside?.length) return; const { mmo, visit } = o; let ate: { id: string; c: Counter } | null = null;
     const cards = inside.flatMap((q) => (q.card && q.of ? [new Carded(o, q.of, q.card)] : [])), kinds = inside.filter((q: InsideAt) => !q.card);
     /** he is at its counter and the lens looks to whoever serves there: then it is offered, and not across the room */
     const at = new Set<string>(), looks = (q: InsideAt): boolean => { const { hero: { pos: p }, cam } = o.game, dx = q.by.x - p.x, dz = q.by.z - p.z, d = Math.hypot(dx, dz) || 1; return Math.hypot(p.x - q.at.x, p.z - q.at.z) < 1.2 && Math.abs(p.y - q.at.y) < 1 && (-Math.sin(cam.yaw) * dx - Math.cos(cam.yaw) * dz) / d > 0.45; };

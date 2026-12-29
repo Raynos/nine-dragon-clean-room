@@ -7,7 +7,7 @@ import { COLD, TEAL, WARM, lantern, shutFront, wallWith, window, type Hole } fro
 import type { Set4 } from './own';
 import { P, type Paint, type V3 } from '../../look/hall/paints';
 import { fronts, house, outlook } from './house';
-import { opens, standsOpen, wayOf } from './open-house';
+import { standsOpen, wayOf } from './open-house';
 import { roomAt } from './rooms-open';
 import { ringFront } from '../../fronts/street-house';
 import { block, shade } from './street';
@@ -60,13 +60,13 @@ export function across(s: Set4): void {
   const built = new Map((well.homes as unknown as number[][]).filter(([x, y, z, , h]) => Math.hypot(x!, z!) < 43 && y! - h! / 2 > -0.5).map(([x, , z, , h]) => [Math.round(degOf(x!, z!) / RING.bay - 0.5), h!]));
   for (let k = -16; k < 16; k++) {
     const deg = (k + 0.5) * RING.bay, high = built.get(k) ?? (k === TALL.bay ? TALL.high : undefined) ?? [6.6, 9.8, 7.4, 12.9, 6.2, 9.4][Math.floor(hash2(k + 40, 5) * 6)]!; if (deg < ENDS[0] && deg > ENDS[1] || Math.abs(deg - 90) < 9) continue;
-    const [x, z] = round(deg, RING.front), deep = built.has(k) ? 7.9 : 5.2, r = (n: number): number => hash2(k + 90, n), open = opens(s, roomAt(deg, 0)); s.shape.at([x, 0, z], deg + 180, () => { house(s.shape, { wide: 6.8, high, deep, seed: 40 + k, ...(open ? { below: 'room' as const, way: wayOf(open) } : { below: r(1) < 0.55 ? 'shop' as const : 'shut' as const }), room: [ROOMS.goods, ROOMS.herbs, ROOMS.noodleShop, ROOMS.roast][Math.floor(r(2) * 4)]!, word: r(3) < 0.3 ? ['藥', '押', '茶', '酒'][Math.floor(r(4) * 4)]! : undefined, far: true }); if (open) standsOpen(s, open); }); block(s, deg, RING.front + deep / 2 + 0.05, 0, 0, [6.8, high, deep], true);
+    const [x, z] = round(deg, RING.front), deep = built.has(k) ? 7.9 : 5.2, r = (n: number): number => hash2(k + 90, n), open = roomAt(deg, 0); s.shape.at([x, 0, z], deg + 180, () => { house(s.shape, { wide: 6.8, high, deep, seed: 40 + k, ...(open ? { below: 'room' as const, way: wayOf(open) } : { below: r(1) < 0.55 ? 'shop' as const : 'shut' as const }), room: [ROOMS.goods, ROOMS.herbs, ROOMS.noodleShop, ROOMS.roast][Math.floor(r(2) * 4)]!, word: r(3) < 0.3 ? ['藥', '押', '茶', '酒'][Math.floor(r(4) * 4)]! : undefined, far: true }); if (open) standsOpen(s, open); }); block(s, deg, RING.front + deep / 2 + 0.05, 0, 0, [6.8, high, deep], true);
     if (r(5) < 0.7) { const p = on(deg, RING.front - 1.2, 2.9, r(6) * 4 - 2); s.shape.at(p, deg + 180, () => shade(s, r(7) < 0.75 ? WARM : r(7) < 0.9 ? COLD : TEAL, 12)); }
   }
   // the homes of the two rings below, seen from the rail
   for (const [x, y, z, l, h, w, deg] of well.homes as unknown as [number, number, number, number, number, number, number][]) {
     const r = Math.hypot(x, z), foot = y - h / 2; if (foot > -0.5) continue; const a = degOf(x, z), seed = Math.round(a * 7 + foot); if (r > 43) continue;
-    s.shape.at([...pair(a, r - w / 2, foot)], a + 180, () => { const open = opens(s, roomAt(a, foot)); if (fronts.old) front(s, l, h, w, seed, open && open.made.high + 0.12); else ringFront(s.shape, l, h, w, seed, open && { over: open.made.high + 0.12 }); if (open) standsOpen(s, open); }); /* (not before an awning: it hung in front of the shop's own board) */ if (hash2(seed, 3) < 0.5 && !(!s.phone && roomAt(a, foot)?.made.line.outside?.cloth)) s.shape.at([...pair(a, r - w / 2 - 1.3, foot + 2.7)], a + 180, () => shade(s, hash2(seed, 4) < 0.7 ? WARM : TEAL, 14)); void deg;
+    s.shape.at([...pair(a, r - w / 2, foot)], a + 180, () => { const open = roomAt(a, foot); if (fronts.old) front(s, l, h, w, seed, open && open.made.high + 0.12); else ringFront(s.shape, l, h, w, seed, open && { over: open.made.high + 0.12 }); if (open) standsOpen(s, open); }); /* (not before an awning: it hung in front of the shop's own board) */ if (hash2(seed, 3) < 0.5 && !roomAt(a, foot)?.made.line.outside?.cloth) s.shape.at([...pair(a, r - w / 2 - 1.3, foot + 2.7)], a + 180, () => shade(s, hash2(seed, 4) < 0.7 ? WARM : TEAL, 14)); void deg;
   }
 }
 const pair = (deg: number, r: number, y: number): V3 => { const [x, z] = round(deg, r); return [x, y, z]; };

@@ -1,5 +1,6 @@
 // An open room can be walked into, and all in it can be reached: every kind, from the smallest room the city has to the largest, several of each.
 import { shapes } from '../src/districts/the-well/shapes';
+import { AT } from '../src/districts/the-well/where';
 import { streetRooms, tenants } from '../src/districts/the-well/rooms-open';
 import { guestsIn } from '../src/zone/people';
 import rows from '../src/zone/city/cuts/878defec.json';
@@ -34,13 +35,34 @@ it('is hardly there from afar: its walls and its large furniture, and none of it
   /* m: the plain form is asked for from here on; the small goods are gone before that */ const AFAR = 24; expect(FAR).toBeLessThan(AFAR); await ready(); const left = KIND_IDS.map((kind) => { const s = new Shape(), q = new Shape(); drawRoom(s, makeRoom({ id: '', kind, seed: 7, hole: { wide: 2.6, high: 2.5 }, wide: 3.2, deep: 4.2 }), false, q); return range(inOrder(s.build()), AFAR)[1] / 3 + range(inOrder(q.build(), NEAR), AFAR)[1] / 3; });
   expect(Math.max(...left)).toBeLessThan(1500); expect(left.reduce((a, b) => a + b) / left.length).toBeLessThan(700);
 }, 60_000);
-it('leaves the painted rooms out on a phone, and fills the house there again', () => {
-  const [desk, phone] = [false, true].map((phone) => shapes({ phone, breaks: false })) as [ReturnType<typeof shapes>, ReturnType<typeof shapes>], tris = (q: typeof desk): number => (q.look.shapes as Record<string, Shape>)['the-well']!.triangles + (q.look as { near: Shape }).near.triangles;
-  expect(tris(desk) - tris(phone)).toBeGreaterThan(30_000);
-  /* (as the game opens them: by the list of the cuts, which also goes through the houses the district itself puts there) */ const list = (rows as unknown as Row[]).map(roomOfRow).filter((r) => r.group === 'the-well'), cut = { ...desk, ground: (withRooms({ solids: desk.solids, ground: desk.ground, at: desk.at } as never, list as never) as unknown as typeof desk).ground } as typeof desk;
-  for (const { made, foot: [x, y, z], turn } of streetRooms().filter((q) => q.made.line.kind !== 'card')) { const a = turn * Math.PI / 180, d = made.cut.at[2], px = x + Math.sin(a) * d - phone.at!.x, py = y + 1.2 - phone.at!.y, pz = z + Math.cos(a) * d - phone.at!.z;
-    const within = (q: typeof desk): boolean => (q.ground.solids as readonly { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { y: number; w: number } }[]).some((b) => { const t = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, dx = px - b.x, dz = pz - b.z, u = Math.cos(t) * dx - Math.sin(t) * dz, v = Math.sin(t) * dx + Math.cos(t) * dz; return Math.abs(u) < b.hx && Math.abs(v) < b.hz && Math.abs(py - b.y) < b.hy; });
-    expect(within(phone), `${made.line.id} is filled`).toBe(true); expect(within(cut), `${made.line.id} is open`).toBe(false); }
+it('thins the pictures on a phone, keeping the same open volume and walls on every deck', () => {
+  const list = (rows as unknown as Row[]).map(roomOfRow).filter(r => r.group === 'the-well');
+  const build = (phone: boolean) => {
+    const q = shapes({ phone, breaks: false });
+    const { ground, solids } = withRooms({ at: q.at, ground: q.ground, solids: q.solids }, list);
+    const fixed = (q.look.shapes as Record<string, Shape>)['the-well']!.triangles;
+    const goods = q.look.near!.triangles;
+    return { fixed, goods, inside: ground.solids.filter(b => b.inside), shade: solids.filter(b => 'inside' in b && b.inside), ground };
+  };
+  const desk = build(false), phone = build(true);
+  console.log('The Well fixed/near triangles', desk.fixed, desk.goods, phone.fixed, phone.goods);
+  expect(desk.fixed + desk.goods - phone.fixed - phone.goods).toBeGreaterThan(30_000);
+  expect(phone.goods).toBeGreaterThan(0);
+  expect(phone.goods).toBeLessThan(desk.goods);
+  expect(phone.inside).toEqual(desk.inside);
+  expect(phone.shade).toEqual(desk.shade);
+  for (const { made, foot: [x, y, z], turn } of streetRooms().filter(q => q.made.line.kind !== 'card')) {
+    const a = turn * Math.PI / 180, d = made.cut.at[2];
+    for (const room of [desk, phone]) {
+      const px = x + Math.sin(a) * d - AT.x, py = y + 1.2 - AT.y, pz = z + Math.cos(a) * d - AT.z;
+      const within = room.ground.solids.some(b => {
+        const t = b.rot ? 2 * Math.atan2(b.rot.y, b.rot.w) : 0, dx = px - b.x, dz = pz - b.z;
+        const u = Math.cos(t) * dx - Math.sin(t) * dz, v = Math.sin(t) * dx + Math.cos(t) * dz;
+        return Math.abs(u) < b.hx && Math.abs(v) < b.hz && Math.abs(py - b.y) < b.hy;
+      });
+      expect(within, made.line.id + ' is open').toBe(false);
+    }
+  }
 }, 60_000);
 it('puts its goods and its lamps into the room wherever it stands, on a phone too', () => {
   for (const phone of [false, true]) for (const { made } of streetRooms()) {

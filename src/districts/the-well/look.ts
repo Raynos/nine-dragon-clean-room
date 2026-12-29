@@ -21,7 +21,6 @@ import { henLook } from './hen';
 import { hoist } from './hoist';
 import { PEEL, SIGN, onSide } from './marks';
 import { folkIn } from '../../zone/rooms/open/folk';
-import { ROOMS_ON_PHONE } from '../../zone/rooms/open/room';
 import { STEAM, tenants } from './rooms-open';
 import { moving, type Load } from './ropes';
 import { BAGS, KITCHEN, LOADS, NIGHT, WEST, type Put } from './stands';
@@ -48,8 +47,16 @@ export async function load({ phone }: Pick<Asked, 'phone'>): Promise<Looks> {
         dinner: hung(west, [['hamper', [0, -0.62, 0], 10]]), chicken: hung(night, [['bird-cages', [0, -1.72, 0], 0]]), school: school.mesh,
         sacks: hung(west, [['crate-sling', [0, -1.82, 0], 0]]), goods: hung(west, [['loading-basket', [0, -0.95, 0], 0], ['greens-basket', [0, -0.42, 0], 30]]), crate: hung(west, [['crate-sling', [0, -1.82, 0], 45]]), basket: hung(own, [['well-basket', [0, 0, 0], 0]]), tin: hung(own, [['well-tin', [0, 0, 0], 0]]), satchel: hung(own, [['well-satchel', [0, 0, 0], 0]]),
       };
-      yield; const m = moving(loads), g = new Green(); g.at([0, 0, 0], 0, () => own.put(g, 'hoist-cradle', { dirt: 0.3 })); const cradle = own.mesh(g), up = (ride = hoist(cradle)); const her = (bird = henLook(hung(own, [['well-basket', [0, 0, 0], 0]]))); const pots = phone && !ROOMS_ON_PHONE ? null : steamMesh(STEAM.map((q) => ({ ...q, at: [...q.at], thick: q.thick * 0.7 })), (s.lamps ?? []).map((l) => ({ ...l, power: l.power * 0.55 })), bakeNoise()); if (pots) things.push(pots.mesh); draw = (dt) => { m.draw(dt); up.draw(dt); her.draw(dt); if (pots) pots.time.value += dt; }; end = () => { m.end(); her.end(); }; things.push(m.group, cradle, her.group); for (const made of [() => west.mesh(a), () => kitchen.mesh(b), () => night.mesh(c), () => own.mesh(w), () => bags.mesh]) { yield; const q = made(); q.castShadow = false; things.push(q); }
+      yield; const m = moving(loads), g = new Green(); g.at([0, 0, 0], 0, () => own.put(g, 'hoist-cradle', { dirt: 0.3 })); const cradle = own.mesh(g), up = (ride = hoist(cradle)); const her = (bird = henLook(hung(own, [['well-basket', [0, 0, 0], 0]]))); const pots = steamMesh(STEAM.map((q) => ({ ...q, at: [...q.at], thick: q.thick * 0.7 })), (s.lamps ?? []).map((l) => ({ ...l, power: l.power * 0.55 })), bakeNoise()); things.push(pots.mesh); draw = (dt) => { m.draw(dt); up.draw(dt); her.draw(dt); pots.time.value += dt; }; end = () => { m.end(); her.end(); }; things.push(m.group, cradle, her.group); for (const made of [() => west.mesh(a), () => kitchen.mesh(b), () => night.mesh(c), () => own.mesh(w), () => bags.mesh]) { yield; const q = made(); q.castShadow = false; things.push(q); }
     })());
   } catch (e) { console.warn('the ropes of The Well hang empty:', e); }
-  return { ...s, look: { ...s.look, damp: lines(shining(s.lamps ?? [], phone ? 7 : 14)), movers: ride?.movers ?? [] }, at: AT, things, zone, draw, end, ...(ride && { begin: (game: Game) => { /* (a phone has the rooms' painted fronts, and nobody behind them) */ const all = [ride!.begin(game), bird!.begin(game), ...(phone && !ROOMS_ON_PHONE ? [] : [{ stop: folkIn(game.scene, card.id, tenants()) }])] as Extra[]; return { tick: (dt: number) => { for (const x of all) x.tick?.(dt); }, draw: (dt: number) => { for (const x of all) x.draw?.(dt); }, stop: () => { for (const x of all) x.stop(); } }; } }) };
+  return { ...s, look: { ...s.look, damp: lines(shining(s.lamps ?? [], phone ? 7 : 14)), movers: ride?.movers ?? [] }, at: AT, things, zone, draw, end, begin(game: Game) {
+    const all: Extra[] = [{ stop: folkIn(game.scene, card.id, tenants()) }];
+    if (ride && bird) all.push(ride.begin(game), bird.begin(game));
+    return {
+      tick(dt: number) { for (const x of all) x.tick?.(dt); },
+      draw(dt: number) { for (const x of all) x.draw?.(dt); },
+      stop() { for (const x of all) x.stop(); },
+    };
+  } };
 }
