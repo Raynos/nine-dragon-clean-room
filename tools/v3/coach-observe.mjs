@@ -61,6 +61,7 @@ export function followCoach(mission) {
   const shown = obj => obj && !!obj.visible && (!obj.parent || shown(obj.parent));
   const record = () => {
     const { pipelines } = window.coachGPU;
+    const { memory, render } = o.screen.renderer.info;
     const { x, y, z } = h.pos;
     const [body, roof] = poses;
     const player = { x, y, z, hp: f.fighter.hp, grounded: h.grounded, dead: h.dead || f.fighter.down };
@@ -70,6 +71,7 @@ export function followCoach(mission) {
     }));
     const frame = { ms: Math.round(performance.now() - start), t: f.time, player, foes, beat: o.visit.file.mine.live.get('beat')?.at[mission],
       hands: o.playing?.hands, device: o.input.device, visible: !!shown(train) && steel.every(shown) && !o.veiled && !o.playing?.black,
+      bytes: memory.total, draws: render.drawCalls, triangles: render.triangles,
       ready: pipelines.length > 0 && pipelines.every(p => p.ready),
       view: [g.cam.yaw, g.cam.pitch], eye: g.camera.position.toArray() };
     if (body && roof) {

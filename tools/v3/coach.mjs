@@ -2,10 +2,13 @@
 // without caching. Never use "from", dev controls, a clock override or a bot.
 // node tools/v3/coach.mjs http://127.0.0.1:54106/one/ <new directory> m2 desktop
 // Also m19, portrait and landscape. The touch layouts are Chrome emulations.
+// COACH_SAVE may name a normal active checkpoint from first-six. COACH_SESSION
+// selects the isolated browser profile. Both default to this probe's usual run.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { release, type } from 'node:os';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
+import { record } from './journey-save.mjs';
 import { checkRide, checkSteel } from './coach-check.ts';
 import { followCoach, watchCoaches } from './coach-observe.mjs';
 
@@ -16,12 +19,19 @@ if (!dir || !Object.hasOwn(sizes, layout) || !Object.hasOwn(beats, mission) ||
     !/^http:\/\/(?:127\.0\.0\.1|localhost):\d+\/one\/$/.test(address))
   throw new Error('Expected the local /one/ URL, new output directory, m2 or m19, and desktop, portrait or landscape.');
 const [width, height] = sizes[layout], touch = layout !== 'desktop', deviceScaleFactor = touch ? 2 : 1;
-const saved = JSON.parse(readFileSync(new URL(`../../tests/v3/coach/${mission}.json`, import.meta.url), 'utf8'));
+const file = process.env.COACH_SAVE;
+const saved = JSON.parse(readFileSync(file || new URL(`../../tests/v3/coach/${mission}.json`, import.meta.url), 'utf8'));
 const beat = beats[mission], parts = JSON.parse(saved.kept['test-one.both-hands.mine.1']).parts;
 if (saved.made || saved.row !== 'Continue' || saved.mission !== mission || parts.beat.at[mission] !== beat || parts.beat.at[mission + ' amid'] !== 'yes')
   throw new Error('Expected an in-progress coach save');
 
-const session = 'nine-dragon-v3-coach';
+if (file) {
+  const earned = record(saved.kept, Number(mission.slice(1)), beat);
+  if (!earned) throw Error('Expected a normal save through the preceding mission');
+  saved.kept = earned.kept;
+}
+
+const session = process.env.COACH_SESSION || 'nine-dragon-v3-coach';
 if (JSON.parse(await ab(session, 'session', 'info', '--json')).data?.active) throw new Error(`Close the occupied ${session} session first`);
 mkdirSync(dir);
 const begin = Date.now();
@@ -154,7 +164,10 @@ async function play() {
     await shot('side');
     await drag(-102);
   } else {
-    const move = (x, y) => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    const move = (x, y) => {
+      report.actions.push({ ms: ms(), label: 'look', x, y });
+      return send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+    };
     await move(720, 450);
     await tap({ x: 720, y: 450, label: 'focus' });
     await until(() => read('!!document.pointerLockElement'), 'No look control', 3);
@@ -180,6 +193,12 @@ async function play() {
   save('ride.json', JSON.stringify(ride));
   const checked = checkRide(ride, mission, touch);
   report.measure = checked.measure;
+  // The game's renderer reports the last frame. Keep absolute samples, too.
+  report.resources = {};
+  for (const key of ['bytes', 'draws', 'triangles']) {
+    const values = ride.frames.map(f => f[key]).sort((a, b) => a - b);
+    report.resources[key] = { median: values[Math.floor(values.length / 2)], max: values.at(-1) };
+  }
   errors.push(...checked.errors);
   if (!report.actions.some(a => touch ? a.label.startsWith('Cut') : a.label === 'LMB')) errors.push('No strike input');
   network.unmatched = [...memory];

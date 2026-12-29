@@ -25,7 +25,48 @@ In an initial M2 trial at `0aba56575`, the Rail King closed from 6.38 to 1.65 m 
 
 Tao stayed grounded in both runs. The King stood on the numbered roof above the lit side panels. On the downhill run the fighter advanced between the low rails, across the planks and vents. Two visible hits of 157 and 164 matched the health loss. Both runs warned of multiple KTX2 loaders. M19 also warned of a draw with zero indices. Neither run had a validation error.
 
-Two more cold desktop starts per mission and the portrait and landscape browser checks remain open. The open door was seen on the M2 approach. The downhill combat pictures do not establish an exterior door view.
+The open door was seen on the M2 approach. The first downhill combat pictures did not establish an exterior door view.
+
+### V11 · Three new cold runs per train
+
+The production build at `bf44bb6ba` ran from the local media server with HTTP caching disabled. Each row started in a clean browser profile in Chrome 159.0.8154.112, using WebGPU. M2 used a normal Rail King save earned in the third continuous walk. M19 used the earlier [downhill save](../../../../../tests/v3/coach/m19.json). These short replays measured the active train fight after Continue. They used ordinary mouse or emulated touch input.
+
+Each start transferred 15,787 bytes for the document and 3,248,534 for the city. The five memory reuse events on each page were inline images. Two earlier attempts on a different local server reported HTTP connection resets, so neither counts. Each of the ten starts below showed nine matching bodies and roofs. The steel fragment shader used locations 0–14 on desktop and 0–12 on the emulated phones. The device limit was 16. The pipeline stayed ready throughout the samples. The rider stayed grounded in every frame. No shader, validation or cold-load error occurred.
+
+| Fight and layout | Frames | Time (s) | Travel (m) | Foot gap (mm) | Foe range (m) | Damage |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| M2 desktop 1 | 161 | 6.30 | 26.87 | 29.78–31.27 | 1.70–6.33 | 103 |
+| M2 desktop 2 | 162 | 6.18 | 25.88 | 29.70–39.99 | 1.67–6.39 | 104 |
+| M2 desktop 3 | 155 | 6.08 | 25.38 | 29.78–39.99 | 1.70–6.38 | 99 |
+| M2 portrait | 170 | 6.28 | 26.38 | 29.71–39.99 | 1.70–6.38 | 99 |
+| M2 landscape | 172 | 6.30 | 26.46 | 29.66–39.99 | 1.61–6.38 | 32 |
+| M19 desktop 1 | 155 | 6.25 | 24.90 | 29.84–39.99 | 1.75–21.91 | 572 |
+| M19 desktop 2 | 155 | 6.17 | 24.70 | 29.84–39.99 | 1.82–21.91 | 321 |
+| M19 desktop 3 | 158 | 6.23 | 24.61 | 29.78–39.99 | 1.82–21.91 | 321 |
+| M19 portrait | 171 | 6.27 | 24.71 | 29.78–39.99 | 1.83–21.91 | 321 |
+| M19 landscape | 164 | 5.92 | 23.66 | 29.82–39.99 | 1.84–21.91 | 157 |
+
+All ten runs warned about multiple KTX2 loaders. The desktop M19 runs warned about a draw with zero indices. The first desktop M19 run included two extra vertical pans. Tilting up from the middle of the roof showed the rail beside the rider. The end doors remained out of sight.
+
+### V11 · Same fights with all four street painters
+
+A second pair of production builds ran the same two saved fights on the emulated phone. `bf44bb6ba` left out the fronts, signs, lift cars and street stalls. `16df2095b` kept them. The four missing-painter warnings disappeared. Each run used its own fresh profile and a fresh HTTP load. The KTX2 loader warning remained.
+
+| Car and layout | Before MB | After MB | After draws | After triangles | Travel (m) | Damage |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| M2 portrait | 291.2 / 291.2 | 365.9 / 365.9 | 159 / 283 | 1,085,091 / 1,803,804 | 27.28 | 108 |
+| M2 landscape | 289.5 / 289.5 | 366.4 / 366.4 | 172 / 283 | 1,304,525 / 2,067,928 | 26.71 | 103 |
+| M19 portrait | 391.1 / 401.8 | 496.9 / 504.3 | 241 / 268 | 1,303,435 / 1,600,152 | 23.61 | 157 |
+| M19 landscape | 461.1 / 485.0 | 479.6 / 503.9 | 273 / 301 | 1,848,831 / 2,053,537 | 23.71 | 321 |
+
+Pairs show the median and peak sampled frame. MB here is the renderer's tracked total in millions of bytes. Draws, triangles, travel and damage are from the build with all four painters. The phones used the same desktop GPU with a coarse pointer and the production phone tier. These are short samples during a moving fight. The M19 variation alone is enough to rule out treating the deltas as a per-painter price. No sample lost ground contact.
+
+| Rail King · portrait | Twin Knives · landscape |
+| --- | --- |
+| ![Roof of car nine from the lit window side](coach/car-nine.jpg) | ![Standing together on the wet plated roof during two contact hits](coach/twin-knives.jpg) |
+| The nearer rail and the top seams hold their depth over the lamps in the windows. | Both hits register over the steel. The near edge leaves space to see where Tao's next step can land. |
+
+These side and roof views leave the M19 exterior end door unverified. Earlier attempts to tilt back at the rail showed the glass side and roof. The controls covered the low part of the end face. They supplied no combat measurement.
 
 ### Repeat a cold read
 
@@ -35,6 +76,8 @@ Serve the production page with the corresponding city and caching disabled. Give
 out="$(mktemp -d)"
 node tools/v3/coach.mjs http://127.0.0.1:54106/one/ "$out/m2-desktop" m2 desktop
 ```
+
+To use a later normal Rail King or downhill save, point `COACH_SAVE` at the unmodified Continue JSON. The probe checks that the preceding story is complete and the named duel is active. Set `COACH_SESSION` to give this job a private browser.
 
 Use `m19` in place of `m2` for the downhill train. The two touch layouts use Chrome emulation at 402 × 874 and 874 × 402, each at device scale 2. Use `portrait` or `landscape` in place of `desktop` with a new directory each time.
 

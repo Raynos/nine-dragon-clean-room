@@ -15,7 +15,8 @@ const { kept } = JSON.parse(readFileSync(file, 'utf8'));
 const mine = kept['test-one.both-hands.mine.1'];
 const at = (typeof mine === 'string' ? JSON.parse(mine) : mine)?.parts.beat.at;
 if (at?.m6 !== 'one-stair' || at['m6 amid'] !== 'yes') throw Error('Need an active M6 one-stair save.');
-const session = 'nine-dragon-v3-stair';
+// STAIR_SESSION selects another isolated browser profile on a shared machine.
+const session = process.env.STAIR_SESSION || 'nine-dragon-v3-stair';
 if (JSON.parse(await ab(session, 'session', 'info', '--json')).data?.active) throw Error('Stair browser in use.');
 mkdirSync(out);
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
