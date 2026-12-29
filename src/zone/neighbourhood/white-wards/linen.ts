@@ -92,8 +92,17 @@ export function linen(street: Scenery): void {
 
   const pumpHouse = post(-9, 0, 0), angle = turnOf(-9);
   street.add(WARDS, pumpHouse, s => {
-    for (const u of [-.29, .29]) s.box([u - .041, .002, -5.77], [u + .041, .015, -2.77], W.chrome);
-    for (let k = 0; k < 7; k++) s.box([-.413, .003, -5.61 + k * .44], [.413, .012, -5.511 + k * .44], W.iron);
+    // The glazed tile in bare() is 25 mm above the bay. Old sleepers
+    // sit in the glaze, the two running faces just proud of the iron.
+    for (let k = 0; k < 7; k++) {
+      const z = -5.61 + k * .44;
+      s.box([-.413, .025, z], [.413, .034, z + .099], W.iron);
+      for (const u of [-.378, .378]) s.tube([[u,.033,z+.05], [u,.041,z+.05]], .019, BRASS, 6, true);
+    }
+    for (const u of [-.29, .29]) {
+      s.box([u - .041, .025, -5.77], [u + .041, .041, -2.77], W.iron);
+      s.box([u - .027, .041, -5.77], [u + .027, .046, -2.77], W.chrome);
+    }
     s.box([-1.762, 1.069, -3.55], [-1.23, 1.609, -3.438], W.jade);
     s.box([-1.58, 1.55, -3.51], [-1.39, 1.63, -3.264], BRASS);
     s.at([-1.49, 1.138, -3.432], 0, () => stitches(s, true));

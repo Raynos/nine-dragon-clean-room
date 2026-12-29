@@ -1,4 +1,4 @@
-import { Scene } from 'three/webgpu';
+import { Scene, type Mesh } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { CRATES, H } from '../../src/districts/ring-above/where';
 import { STEP } from '../../src/districts/white-wards/where';
@@ -67,6 +67,11 @@ it('releases only its own linen and the spare hand bell, including after a secon
     linen(display);
     await display.ready();
     expect(scene.getObjectByName('Spare hand bell')).toBeDefined();
+    const mesh = scene.getObjectByName('Old siding')!.children[0] as Mesh;
+    const p = mesh.geometry.getAttribute('position');
+    const rails = Array.from({length: p.count}, (_, i) => i).filter(i => p.getY(i) < .1);
+    expect(Math.min(...rails.map(i => p.getY(i)))).toBeCloseTo(.025);
+    expect(Math.max(...rails.map(i => p.getY(i)))).toBeCloseTo(.046);
     display.end();
     expect(scene.children).toHaveLength(0);
   }
