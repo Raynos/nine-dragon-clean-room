@@ -43,7 +43,7 @@ export function hinge(s:Shape,x:number,y:number,z:number) {
   s.tube([[x,y+.062,z+.014],[x,y+.076,z+.014]],.017,tin,6);
 }
 export function lid(s:Shape,x:number,y:number,z:number) {
-  s.tube([[x,y,z-.029],[x,y,z+.009]],.19,tin,20);
+  s.tube([[x,y,z-.029],[x,y,z+.009]],.19,tin,20,true);
   oval(s,x,y,z+.011,.178,.178,pearl,20);
   hoop(s,x,y,z+.012,.177,.012,tin,20);
   hoop(s,x,y,z+.017,.136,.006,BRASS);

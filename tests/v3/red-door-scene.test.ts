@@ -7,6 +7,8 @@ import { streetLife } from '../../src/zone/street-life';
 import { Scenery } from '../../src/zone/neighbourhood/scenery';
 import { AUDIENCE } from '../../src/zone/neighbourhood/red-door/audience';
 import { receiving } from '../../src/zone/neighbourhood/red-door/screen';
+import { theatre } from '../../src/zone/neighbourhood/red-door/stage';
+import { answer, beats, windows } from '../../src/zone/neighbourhood/red-door/windows';
 import { SaveShelf } from './saves/shelf';
 
 afterEach(() => settle(() => false));
@@ -65,4 +67,57 @@ test.each(['screen','lids'])('three leaves hang only after the change and come b
   expect(b.prop('two knots').visible).toBe(false);
   b.street.end();
   expect(b.scene.children).toHaveLength(0);
+});
+
+test('the counter, wardrobe and mirror leave together and stay gone',async()=>{
+  settle(id=>id===hours.rent);
+  const a=visitStreet();
+  theatre(a.street);
+  await a.street.ready();
+  expect(a.prop('sold chits').visible).toBe(true);
+  expect(a.prop('half 0').scale.x).toBeGreaterThan(.7);
+  a.life.start(AUDIENCE,{step:'shade',occurrence:1});
+  a.tick();
+  expect(a.prop('half 0').scale.x).toBeLessThan(.2);
+  expect(a.prop('half 1').scale.x).toBeGreaterThan(.7);
+  a.life.advance(AUDIENCE,1,{step:'house'});
+  a.life.finish(AUDIENCE,1,{result:'won',choice:'lids'});
+  a.tick();
+  expect(a.prop('upstairs').visible).toBe(true);
+  settle(id=>id===hours.rent||id===hours.stair);
+  a.tick();
+  for(const name of ['wings','sold chits','half 0','half 1','upstairs']) expect(a.prop(name).visible).toBe(false);
+  a.street.end();
+  expect(a.scene.children).toHaveLength(0);
+});
+
+test('only an open kitchen shutter answers and nothing queues on a return',async()=>{
+  settle(id=>id===hours.rent);
+  const a=visitStreet();
+  windows(a.street);
+  await a.street.ready();
+  for(const [i,key] of ['bowCheck','bowls','tinRain'].entries()) {
+    a.tick(i?11.9:1.5);
+    a.tick(.1);
+    expect(a.prop('moving '+key).visible).toBe(true);
+    expect(a.sounds).toHaveLength(i+1);
+    expect(a.sounds.at(-1)).toBe(key);
+  }
+  a.tick(beats*7);
+  expect(a.sounds).toHaveLength(4);
+  settle(id=>id===hours.rent||id===hours.stair);
+  a.tick(beats);
+  expect(a.prop('moving tinRain').visible).toBe(false);
+  expect(a.sounds).toHaveLength(4);
+  a.away();
+  a.tick(beats);
+  expect(a.sounds).toHaveLength(4);
+  a.street.end();
+  expect(a.scene.children).toHaveLength(0);
+  expect(answer(1.5,5,0,false).open).toBe(0);
+  expect(answer(25.5,5,2,true).action).toBe(true);
+  for(let i=0;i<beats*10;i++) {
+    const active=[0,1,2].filter(k=>answer(i/10,16,k,true).open>0);
+    expect(active.length).toBeLessThan(2);
+  }
 });
