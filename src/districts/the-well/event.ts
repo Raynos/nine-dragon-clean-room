@@ -24,6 +24,7 @@ import { onPhone } from '../../zone/city/now';
 import type { Zone } from '../../zone/open';
 import { Ahead, Warm } from '../../zone/warm';
 import { brings, street } from '../../zone/people';
+import { atEnd } from '../../zone/public/wire';
 import { Cast } from '../../zone/stories/cast';
 import { Props } from '../../zone/stories/props';
 import type { Role } from '../../zone/stories/story';
@@ -152,7 +153,11 @@ export class OneTap implements Staged {
       this.near = m < TAP_RULES.nears.m ? this.near + dt : 0; this.gone = this.ears > TAP_RULES.gone.m ? this.gone + dt : 0; this.moves(dt); if (this.near > TAP_RULES.nears.s && o.calm) this.opens(); if (this.t > TAP_RULES.sign || this.gone > TAP_RULES.gone.s) return this.closes('left'); return null;
     }
     this.far = m > TAP_RULES.far.m ? this.far + dt : 0; if (o.fight.fighter.down || this.far > TAP_RULES.far.s) return this.closes('lost'); const was = Math.floor(this.filled); if (this.locking(dt)) return this.closes('lost');
-    if (!this.locks?.k && !this.resumedLock) this.filled = Math.min(TAP_RULES.peace, this.filled + dt / TAP_RULES.water); if (Math.floor(this.filled) !== was) { this.tells(); this.o.game.sound('cup', { ...SPOUT, y: SPOUT.y + 0.5 }); }
+    if (!this.locks?.k && !this.resumedLock) {
+      const hands = atEnd(this.o.visit, 'one-tap') ? 1.25 : 1;
+      this.filled = Math.min(TAP_RULES.peace, this.filled + dt * hands / TAP_RULES.water);
+    }
+    if (Math.floor(this.filled) !== was) { this.tells(); this.o.game.sound('cup', { ...SPOUT, y: SPOUT.y + 0.5 }); }
     const w = WAVES[this.wave]; if (w && this.filled >= w.at) { this.wave++; this.comes(w); } this.moves(dt); if (this.filled >= TAP_RULES.peace && !this.locks?.k) this.makesPeace(); return null;
   }
   /** a way he doesn't see, or the one farthest from him */

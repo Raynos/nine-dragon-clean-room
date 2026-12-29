@@ -88,6 +88,16 @@ export const hoist = (high: boolean): Vec => {
   return point(x, SHELF + (high ? 16.5 : 9.9), z);
 };
 const stop = (at: Vec, landmark: string, action: string): Address => ({ at, landmark, action });
+export function oldStop(id: 'on-the-cart' | 'one-tap', how: 'left' | 'lost', second: boolean): Address {
+  const action = incidents[id].repair[how];
+  if (id === 'one-tap') return second
+    ? stop(toCity(...on(-58, 37.2, 0.05)), 'The other queue', 'Set down the second bucket')
+    : stop(tap, 'The public tap', action);
+  if (how === 'lost') return second
+    ? stop(market(68.6, -7.65), 'The shift board', 'Hang the door key')
+    : stop(market(71.6, -7.65), 'The boarded doorway', action);
+  return second ? stop(market(6.6, -7.2), 'The dry bay', 'Slide the bed under cover') : stop(cart(), 'The bed cart', action);
+}
 /** Lamps follow the lane on the river side of the piers. No step is inside the unlit gas passage. */
 const lower = [5, 6, 7, 8, 9, 10, 11, 12, 13].map(i => arch(i, 0, 0.18).at);
 function lamp(m: number): Vec {

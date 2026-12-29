@@ -22,6 +22,7 @@ import type { StreetEntry, StreetStep } from '../../zone/street-life';
 import { onPhone } from '../../zone/city/now';
 import type { Zone } from '../../zone/open';
 import { brings, street } from '../../zone/people';
+import { atEnd } from '../../zone/public/wire';
 import { Cast } from '../../zone/stories/cast';
 import { Props } from '../../zone/stories/props';
 import type { Role } from '../../zone/stories/story';
@@ -142,7 +143,10 @@ export class OnTheCart implements Staged {
     const { o, cart } = this, { hero } = o.game; if (this.held || this.grab?.on) return; const at = cart.handles; hero.teleport({ ...at, y: Math.max(at.y, hero.pos.y) }, cart.yaw); this.air = 0; const load: Person = { id: 'cart', kilos: this.kilos, how: 'front' }; if (!hero.take(load, true)) return;
     this.load = load; this.held = true; this.hurt = o.fight.fighter.hp; if (this.phase === 'sign') { this.phase = 'goes'; this.t = 0; } o.game.sound('lever', { ...cart.pos, y: cart.pos.y + 0.8 }); this.tells(); this.asks();
   }
-  private get kilos(): number { return Math.max(18, CART.kilos - CART.hand * this.helps.filter((h) => h.hand).length); }
+  private get kilos(): number {
+    const hands = this.helps.filter(h => h.hand).length + Number(atEnd(this.o.visit, 'on-the-cart'));
+    return Math.max(18, CART.kilos - CART.hand * hands);
+  }
   private drops(): void { if (!this.held) return; this.held = false; this.load = null; this.o.game.hero.empty(); this.cart.rests(); street.runs = null; this.o.game.sound('block', { ...this.cart.pos, y: this.cart.pos.y + 0.4 }); if (this.phase === 'goes') { this.tells(); this.asks(); } }
 
   tick(dt: number): How | null {
@@ -214,13 +218,21 @@ export class OnTheCart implements Staged {
   leaves(): How { const how: How = this.phase === 'film' ? 'won' : this.phase === 'sign' ? 'left' : 'lost'; this.closes(how); return how; }
 
   /** what stands there since */
-  private dressed(to: How | 'none'): void { this.stage = to; this.show('lit', to === 'won'); this.show('bay', to === 'won'); this.show('dark', to === 'lost'); this.show('boards', to === 'lost'); this.show('number', to === 'lost'); }
+  private familyHome = false;
+  private dressed(to: How | 'none'): void {
+    this.stage = to;
+    if (to === 'won') this.familyHome = true;
+    const boarded = !this.familyHome && to === 'lost';
+    this.show('lit', this.familyHome); this.show('bay', this.familyHome);
+    this.show('dark', boarded); this.show('boards', boarded); this.show('number', boarded);
+  }
   private dress(to: How | 'none'): void {
     if (this.stage === to) return; this.dressed(to); if (to === 'none') return; if (to === 'left') { this.cart.begins(); this.cart.on.fill(false); this.cart.on[0] = this.cart.on[1] = this.cart.on[2] = true; this.flies.clear(); } this.carries(to === 'left');
     if (to === 'won') { this.cast.put(K, this.window); this.cast.get(K).looks = () => (flat(this.hero, this.window) < 16 ? this.hero : null); } else this.cast.hide(K);
   }
   private get unseen(): boolean { const { fight } = this.o, seen = (p: Vec): boolean => fight.seesAt({ ...p, y: p.y + 1.2 }); return !seen(this.cart.pos) && !seen(place(DOOR.s, -8)) && !this.helps.some((h) => h.out && seen(h.pos)) && ![M, K].some((w) => this.cast.has(w) && seen(this.cast.get(w).pos)); }
   rests(dt: number, been: Been | null): void {
+    if (been?.won || been?.how === 'won') this.familyHome = true;
     this.t += dt; if (this.clears > 0 && (this.clears -= dt) <= 0) { const { dens } = this.o.fight, left = this.dens.filter((id) => this.men(id).some((f) => this.o.fight.seesAt(f.pos))); for (const id of this.dens) if (!left.includes(id)) dens.remove(id); if (left.length) this.clears = 1; this.dens.splice(0, Infinity, ...left); }
     if (this.phase === 'home') { this.moves(dt); if (this.t > 6 && (this.unseen || (this.t > 90 && this.m > 40))) this.empties(); return; }
     const to = been?.how ?? 'none'; if (this.stage === null || (this.stage !== to && this.unseen)) this.dress(to);

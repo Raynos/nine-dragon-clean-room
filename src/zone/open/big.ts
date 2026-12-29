@@ -4,6 +4,7 @@ import type { Part, Running, Zone } from '../open';
 import { street } from '../people';
 import { advanceAway, report } from '../public/away';
 import { daysWork, preparatory, prepareShift, receiver } from '../public/relay';
+import { oldRepair } from '../public/repair';
 import { incidents, type PublicCause } from '../public/sites';
 import { streetLife } from '../street-life';
 
@@ -50,6 +51,7 @@ async function start(o: Zone, id: PublicCause): Promise<Big | null> {
   const event: BigEvent = { ...source, witnessed: (z, how) => report(z.visit, id, how) };
   let big: Big | null = null;
   const staged = await event.makes(o, () => { big?.mends(); });
+  if (id === 'on-the-cart' || id === 'one-tap') oldRepair(o, id, staged, () => big?.mends());
   if (owner !== o.ground.id) staged.can = () => false;
   return big = new Big(o, event, staged);
 }

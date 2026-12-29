@@ -3,7 +3,7 @@ import type { Vec } from '../../core/hook';
 import type { Visit } from '../visit';
 import { streetLife, type StreetEntry, type StreetResult } from '../street-life';
 import events from '../parts/events';
-import { causes, deadline, eligible, eventKey, incidents, market, where, type Address, type PublicCause } from './sites';
+import { causes, deadline, eligible, eventKey, incidents, oldStop, where, type Address, type PublicCause } from './sites';
 
 export type { PublicCause } from './sites';
 export interface PublicLead {
@@ -19,9 +19,10 @@ export interface PublicLead {
   help?: { handle: string; task: string; at: Vec };
   outcome?: { result: StreetResult; repaired: boolean; report: string; at: number };
 }
-const local = (id: PublicCause, s: Readonly<StreetEntry>, result: StreetResult): Address => {
+const local = (id: PublicCause, s: Readonly<StreetEntry>, result: StreetResult, job?: Readonly<StreetEntry>): Address => {
+  if ((id === 'one-tap' || id === 'on-the-cart') && result !== 'won') return oldStop(id, result, job?.occurrence === s.occurrence && !job.result);
   const site = where(id, { ...s, where: '', progress: 0 });
-  if (id === 'on-the-cart' && result === 'lost') return { at: market(71.6, -7.65), landmark: 'The boarded doorway', action: incidents[id].repair.lost };
+  if (job?.occurrence === s.occurrence && !job.result) return { ...where(id, job), action: id === 'blackout' ? 'Check the upper contact' : 'Fasten the new line' };
   return { ...site, action: result === 'won' ? 'See the next shift' : incidents[id].repair[result] };
 };
 function lead(v: Visit, id: PublicCause): PublicLead | undefined {
@@ -34,7 +35,7 @@ function lead(v: Visit, id: PublicCause): PublicLead | undefined {
     const repaired = !!s?.repaired, repair = how !== 'won' && !repaired;
     const outcome = { result: how, repaired, at: old?.at ?? s!.updated, report: result[how] + (repaired ? ' The neighbours finished the repair.' : '') };
     return { ...base, state: repair ? 'recovery' : 'aftermath', outcome,
-      ...(repair ? { next: local(id, s ?? { step: 'legacy', occurrence: 1, at: 0, updated: 0, paid: [] }, how) } : {}) };
+      ...(repair ? { next: local(id, s ?? { step: 'legacy', occurrence: 1, at: 0, updated: 0, paid: [] }, how, life.read('mend/' + id)) } : {}) };
   }
   if (!s || !eligible(v, id)) return;
   const due = deadline(s);
