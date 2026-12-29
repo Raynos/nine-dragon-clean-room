@@ -62,9 +62,9 @@ export const letter: Work = {
     }),
     slide: outside({
       at: 'chute', word: 'Catch the brass tongue',
-      hint: 'Opposite the paper shop on Letter Walk. Press when the moving tongue centres under the arch. The joint settles if you wait.',
+      hint: 'Opposite the sorting room on Letter Walk. Press when the moving tongue centres under the arch. The joint settles if you wait.',
       acts: [{ label: 'Catch', choice: 'posted',
-        reply: 'The button drops with a tick. “A spare for his good coat. I know that stitching. Bring me any tag you find with the name worn off.”' }],
+        reply: 'The button drops with a tick. “A spare for his good coat. I know that stitching. See the child west of here by the rail? We’ve got three more tags to sort.”' }],
     }),
   },
 };

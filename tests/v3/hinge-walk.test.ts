@@ -90,8 +90,8 @@ describe.skipIf(!existsSync(city))('the public bridge and ring in the packed cit
       for (const p of [stops.load, stops.bench, stops.stair, stops.arc, stops.load, stops.pin, stops.shelf,
         { x: 75.02, y: 250.06, z: 141.3 }, { x: 74.98, y: 250.06, z: 136.3 },
         { x: 71.94, y: 250.06, z: 134.71 },
-        at(17, 0, 3, .05), stops.tea, at(19, 0, 3, .05), stops.chute,
-        at(21, .4, 3, .05), stops.trace]) w.go(p);
+        at(17, 0, 3, .05), stops.tea, at(19, 0, 3, .05), at(20, .4, 3, .05),
+        at(21, .4, 3, .05), stops.trace, stops.chute, stops.trace]) w.go(p);
       expect(w.hero.jumps).toBe(0);
     } finally { w.stop(); }
   });
@@ -124,7 +124,8 @@ describe.skipIf(!existsSync(city))('the public bridge and ring in the packed cit
     const w = walker(stops.trace);
     const path = [at(22, 0, 3, .05), at(23, 0, 3, .05), at(24, 0, 3, .05), at(25, 0, 3, .05),
       point(4.18, 4.63, 250.09), point(-3.78, 4.63, 254.82), point(-3.78, 3.35, 254.82),
-      point(4.15, 3.35), point(0, 2.22, 259.55, 25), point(0, 2.22, 259.55, 24), stops.wash];
+      point(4.15, 3.35), point(0, 2.22, 259.55, 25), point(0, 2.22, 259.55, 24),
+      point(0, 2.28, 259.55, 23), stops.wash];
     try {
       for (const p of path) w.go(p);
       for (const p of path.slice(0, -1).reverse()) w.go(p);

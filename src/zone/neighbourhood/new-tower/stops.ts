@@ -1,14 +1,16 @@
 // Marks underfoot on the public side. The rail and the sample itself
 // sit a little further out to leave the line of the footway open.
 import { deck, on } from '../../../districts/hanging-galleries/plan';
-import { at, PAPER, TEA } from '../../../districts/letter-walk/plan';
+import { at, PAPER, ROOM, TEA } from '../../../districts/letter-walk/plan';
 import { Y } from '../../../districts/new-tower/plan';
 import { levelOf, STACKS } from '../../../districts/tower-stair/plan';
 import hours from '../../../../story/city-hours.json';
 
 export const foot = (x: number, z: number, y = Y) => ({ x, y: y + .05, z });
-export const arch = deck(0, 23);
-const [x, y, z] = on(arch, 0, 3.55, .05);
+// The arch stands beyond the planks of the first gallery. A single
+// pair of feet carries its working chute below and its head above.
+export const arch = deck(0, ROOM), hoist = -2.34;
+const [x, y, z] = on(arch, hoist, 3.47, .05);
 const [bx, bz, , h] = STACKS[2];
 export const stops = {
   bench: foot(63.75, 145.74),
@@ -18,7 +20,7 @@ export const stops = {
   pin: foot(63.17, 146.18),
   table: foot(55.3, 146.1),
   shelf: foot(67.5, 141.05),
-  chute: at(PAPER, .1, 4.43, .05),
+  chute: at(ROOM, hoist, 4.43, .05),
   trace: at(PAPER + 1, -3.03, 4.28, .05),
   tea: at(TEA, 1.6, 4.5, .05),
   kite: foot(68.83, 104.42, levelOf('kites')),

@@ -100,7 +100,7 @@ export function hands(street: Scenery) {
       const fitted = life.read(HINGE)?.choice;
       if (fitted === 'table') mark('table', 'Read the spare chart', 'A ring of tea round the last train. On the back, a seat plan in the Station Road checker’s neat hand.');
       if (fitted === 'shelf') mark('shelf', 'Count Saan’s parcels', 'Three cords where Saan used to walk three trips. A bun wrapper tucked neatly behind the pin.');
-      if (life.read(MAP)?.result) mark('wash', 'Unfold the rubbing', 'One gallery up. Count four faces east. On the fourth, look low against the wall behind the stalls.');
+      if (life.read(MAP)?.result) mark('wash', 'Unfold the rubbing', 'Take the east stair up one gallery. Come back two bays. Look low against the wall behind the stall.');
       if (opened(visit.quests) && (fitted || life.read(MAP)?.result))
         mark('brass', 'Read the fitter’s hand', 'Two shallow cuts and one deep. The same little step in the brass. The pin comes out from below.');
       if (closed(visit.hour)) mark('bench', 'Read the working hours', 'Six in the morning until nine at night. A curl of wood caught in the hinge.');
