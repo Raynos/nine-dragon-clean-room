@@ -9,7 +9,7 @@ import { carAt } from '../../src/rides/train';
 import type { Shelf } from '../../src/zone/saves';
 import { Desk, pageFor } from './desk';
 
-vi.mock('../../src/crowd/view', () => ({ CrowdView: class { group = new THREE.Group(); async make(): Promise<void> {} drew: unknown[] = []; draw(): void {} } }));
+vi.mock('../../src/crowd/view', () => ({ CrowdView: class { group = new THREE.Group(); async make(): Promise<void> {} drew: unknown[] = []; draw(): void {} stop(): void { this.drew.length = 0; this.group.clear(); } } }));
 vi.mock('../../src/one/fong', () => ({ marketOf: async () => null }));
 vi.mock('../../src/one/m2/prints', () => ({ signs: async () => [] }));
 vi.mock('../../src/one/m2/heads', () => ({ head: async () => {} }));
