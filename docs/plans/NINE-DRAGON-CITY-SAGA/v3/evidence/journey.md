@@ -170,3 +170,18 @@ The [reproduction with the actual mound triangles](../../../../../tests/v3/journ
 That page kept running through [M9](../../../../../tests/v3/journey/kept/m9.json) and [M10](../../../../../tests/v3/journey/kept/m10.json). It finished at level 11 with 7,896 XP, 4,889 coins and 348 HP. Across M8–10 the controller logged 98,988 frames in 1,652 seconds of play and 1,881 seconds on the clock. It recorded no falls, waits, combat defeats or page errors. The seven extra steps in Hats still count. The largest page reading was 2,132 MB in M8. On leaving the Foundry the page held 1,638 MB.
 
 The first ordinary Continue after M10 stopped the audit at 2.9 seconds before any movement. The two reward IDs from the walking save came back in catalogue order. [The loader](../../../../../src/game/items.ts) does this intentionally. [The audit](../../../../../tools/v3/journey-resume.mjs) compares the same IDs including multiplicity while preserving all bag and claim positions. [These checks](../../../../../tests/v3/journey-resume.test.ts) use the real save and loader and reject missing or duplicated rewards and reordered gear. The game and the save stayed unchanged.
+
+### M11 and the lamp
+
+The retry on the unchanged M10 save matched every field at 3.5 s. A later controller failure in the second fork had a different cause. A fight took the hand back behind a bend it had already passed. The script kept aiming at the shaft through the east wall. A selection from the stopped input trace follows.
+
+| Play seconds | Beat | World x, y, z | HP % | Enemies | Key events |
+| --- | --- | --- | --- | --- | --- |
+| 87.4 | forks | −155.8, 72.0, −95.8 | 100 | 0 | 322 |
+| 102.7 | forks | −153.0, 72.0, −94.3 | 78 | 3 | 449 |
+| 118.0 | forks | −149.5, 72.0, −93.4 | 79 | 0 | 561 |
+| 133.3 | forks | −149.5, 72.0, −93.4 | 100 | 0 | 563 |
+| 271.0 | forks | −149.5, 72.0, −93.4 | 100 | 0 | 563 |
+| 287.2 | forks, guard stops | −149.5, 72.0, −93.4 | 100 | 0 | 563 |
+
+The [physical reproduction](../../../../../tests/v3/journey-forks.test.ts) uses the actual drains. The old bearing cannot reach the shaft in eight seconds. The [hand](../../../../../tests/one/m11-keys.ts) can by first returning to the mouth of the right tunnel. It uses the same movement controls. No street or mission changed. A launch which still contained the earlier input bundle was stopped at the hatch.

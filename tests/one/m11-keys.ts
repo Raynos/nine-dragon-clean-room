@@ -5,7 +5,7 @@ import { Bot, ORDINARY } from '../../src/combat/bot';
 import type { Vec } from '../../src/core/hook';
 import { DrainBot } from '../../src/drains/bot';
 import type { DrainGame } from '../../src/drains/game';
-import { BOTTOM } from '../../src/drains/ground';
+import { BOTTOM, ROOMS } from '../../src/drains/ground';
 import type { DoorFight } from '../../src/one/m11/door';
 import type { PitFight } from '../../src/one/m11/pit';
 import { RIVER } from '../../src/one/m11/river';
@@ -44,6 +44,13 @@ function doorman(n: Now, f: DoorFight): () => void {
     else if (f.blocks) goes(at(f.blocks.pos)); else if (flat(h, post) > 0.6) goes(post);
   };
 }
+/** A lamp breaker may have driven him back round the bend since he passed
+ *  the fork. Recover the line of the tunnel before aiming at the shaft. */
+export function towardsShaft(h: Pick<Vec, 'x' | 'z'>, to: Pick<Vec, 'x' | 'z'>) {
+  const { right2 } = ROOMS;
+  return to.x >= right2.x1 && h.x < right2.x0 && (h.z < right2.z0 + .6 || h.z > right2.z1 - .6)
+    ? { x: 10, z: 50.6 } : to;
+}
 /** by these corners, or where a mark leads him; what is asked he does, and whoever is awake and near he fights */
 function onward(n: Now, d: Doorway, way: readonly (readonly [number, number])[]): () => void {
   const { g, look } = n, bot = new Bot(g.fight, ORDINARY, `m11 ${n.id} ${n.tries}`, { ranged: false, hook: false }); n.hand = bot.hand as Now['hand']; const { hand } = n; let i = 0;
@@ -52,7 +59,10 @@ function onward(n: Now, d: Doorway, way: readonly (readonly [number, number])[])
     if (foe && !(led && flat(led, c) > 2 && n.id === 'forks' && flat(led, c) > 8)) { bot.think(); look.yaw = bot.look.yaw; look.pitch = bot.look.pitch; return; }
     hand.now += DT; hand.move.x = hand.move.y = 0; look.pitch = -0.1; const use = n.p.use?.(); if (use && !/Leave/.test(use.word)) { if (n.t - n.pressed > 0.7) { n.pressed = n.t; hand.tap('interact'); } return; }
     if (prompt?.press === 'interact' && !/climb down/i.test(prompt.text)) { if (!hand.isHeld('interact')) hand.press('interact'); return; } hand.release('interact');
-    if (i < way.length && flat(h, { x: way[i]![0], z: way[i]![1] }) < 0.6) i++; const p = i < way.length ? { x: way[i]![0], z: way[i]![1] } : led ? d.from(led) : null; if (!p || flat(h, p) < 0.15) return; look.yaw = Math.atan2(h.x - p.x, h.z - p.z) + d.out; hand.move.y = 1;
+    if (i < way.length && flat(h, { x: way[i]![0], z: way[i]![1] }) < 0.6) i++;
+    const to = i < way.length ? { x: way[i]![0], z: way[i]![1] } : led ? d.from(led) : null;
+    const p = to && n.id === 'forks' ? towardsShaft(h, to) : to;
+    if (!p || flat(h, p) < 0.15) return; look.yaw = Math.atan2(h.x - p.x, h.z - p.z) + d.out; hand.move.y = 1;
   };
 }
 /** down the rungs and from ring to ring, as whoever knows the drains does */
