@@ -194,3 +194,14 @@ The retry rebuilt the same campaign with only the [M11 hand](../../../../../test
 | [M12](../../../../../tests/v3/journey/kept/m12.json) | 508.4 | 13 | 11,298 | 6,822 |
 
 M12 followed on the same page. The controller pressed Knock at (−64, 7.2, −93). The Captain Yip fight took 64.3 seconds and all 17 reported beats ran on their first try. The page recorded no falls or waits through M12.
+
+### The relay, then the wards
+
+The same M10 Continue reached the clinic and finished the next two missions on that page. No save edit, reload or controller recovery was needed. M13 used 866 key events and M14 used 910. The four long descents through the broken window were part of the scripted glide. The first went from y 357.02 to 288.03 over 7.85 seconds. The last ended on y 191.98.
+
+| Earned handoff | Play seconds since Continue | Level | XP | Coins |
+| --- | ---: | ---: | ---: | ---: |
+| [M13](../../../../../tests/v3/journey/kept/m13.json) | 867.8 | 14 | 13,323 | 8,056 |
+| [M14](../../../../../tests/v3/journey/kept/m14.json) | 1,089.4 | 15 | 13,839 | 9,064 |
+
+The movement detector flagged two waits. The 40 seconds at (45.4, 328, −75.4) matched [the broadcast](../../../../../src/one/m13/bridge.ts). The 22 seconds at (0.3, 367.2, −39.4) fell inside [the desk and telephone exchange](../../../../../src/one/m13/studio.ts), which took 29.6 seconds. All 16 M13 and 11 M14 beats reported one try each. Across the four missions the page returned no errors, deaths, defeats or accidental falls. The 1,089 seconds of play used 1,159 seconds on the wall clock with drawing disabled. A separate browser then offered Continue at White Wards and read back the M14 position, level and currency.
