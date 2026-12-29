@@ -1,7 +1,7 @@
 // The railway’s lost luggage rooms. Most of the painted work is fixed
 // to the door jamb or the inner wall, clear of the real hand stations.
 import type { Paint } from '../../../look/parts/shape';
-import { BRASS, CHINA, DARK, INOX, WOOD, can, p, painted, plain, type RGB } from '../../../look/things/make';
+import { BRASS, CHINA, DARK, INOX, STEEL, WOOD, can, p, painted, plain, type RGB } from '../../../look/things/make';
 import type { BuiltRoom } from '../open/sites';
 import type { StreetBlock } from './block';
 import type { Frame } from './build';
@@ -55,6 +55,40 @@ function cupboard(f: Frame, q: StreetSite, x: number, n: number, skin: Style) {
   for (let i = 0; i < n % 4 + 1; i++) {
     const u = x + e + .05 + .103 * i;
     s.tube([[u, h, .092], [u, h - .064, .107]], .018, BRASS, 5);
+  }
+}
+
+// The old stair has a 1 m solid return beside the larder which is
+// hidden with the rest of its sleeve. Trace its real forward face.
+// The gauge flanges stop before the first stair tread and handrail.
+function returnPlate(f: Frame) {
+  const { s } = f;
+  s.box([1.959, .044, -6.627], [2.962, 2.519, .121], iron);
+  for (const z of [-.36, -1.832, -3.31, -4.787, -6.241]) {
+    s.box([2.961, .061, z - .038], [2.985, 2.517, z + .038], steel);
+    for (const y of [.382, 1.925]) s.box([2.985, y, z - .021], [3, y + .041, z + .021], BRASS);
+  }
+  for (const y of [.061, 1.017, 2.487])
+    s.box([1.965, y, .118], [2.946, y + .049, .151], STEEL);
+  s.tube([[2.641, .16, .152], [2.641, 2.386, .152]], .037, BRASS, 7);
+  for (let i = 0; i < 6; i++) {
+    const h = 1.197 + .143 * i;
+    s.box([2.571 - (i % 2 ? .107 : 0), h, .125], [2.638, h + .029, .147], CHINA);
+  }
+  ticket(f.near, 2.161, 1.242, .123, 1);
+}
+
+// The front of the range is solid right up to the hood. A brass bar
+// and its ladles put the hot clearance at the lip above the woks.
+function hood(f: Frame) {
+  const { s } = f;
+  for (const x of [-.489, 1.446])
+    s.tube([[x, 1.599, -3.191], [x, 1.599, -2.717]], .026, STEEL, 6);
+  s.box([-.53, 1.513, -2.736], [1.48, 1.623, -2.69], BRASS);
+  for (const x of [-.274, -.161, 1.138]) {
+    const h = x < 0 ? 1.301 : 1.222;
+    s.tube([[x, 1.556, -2.694], [x, h, -2.682]], .013, INOX, 5);
+    s.tube([[x, h, -2.715], [x, h, -2.671]], .048, INOX, 7, true);
   }
 }
 
@@ -167,6 +201,8 @@ function inside(f: Frame, room: BuiltRoom, q: StreetSite, skin: Style) {
 export function railStreet(block: StreetBlock, row: Row) {
   return fitted(block, rows[row], (frame, room, site, style) => {
     clad(frame, room, site, style);
+    if (site.id === 'loop-steps-larder') returnPlate(frame);
+    if (site.id === 'whistle-court-steam') hood(frame);
     counter(frame, site, room.made.line.seed, style);
     inside(frame, room, site, style);
   });
