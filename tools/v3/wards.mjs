@@ -383,21 +383,30 @@ try {
     await use('Read a wall',3);
     await row('Follow the thumbprints');
     await phase('high');
-    const jump = async () => {
-      if (touch) await press(await button('#touch .button.jump'));
-      else { await key('keyDown',' '); await nap(64); await key('keyUp',' '); }
+    const jump = async (ms=touch ? 115 : 64) => {
+      if (touch) await finger('touchStart',await button('#touch .button.jump'));
+      else await key('keyDown',' ');
+      await nap(ms);
+      if (touch) await finger('touchEnd');
+      else await key('keyUp',' ');
     };
     await look('approach',-26.4,-128.45,.22);
     for (const [i,[x,h]] of targets.entries()) {
       const [u,v]=ascent(34,x,-7.4);
       const start=await sample();
       await face(Math.atan2(start.x-u,start.z-v),-.28);
-      await jump();
-      // The highest step rises another 1.60 m. Spring again in mid-air.
-      if(i===2) { await nap(135); await jump(); }
-      await nap(i===2 ? 290 : 113);
+      // The last rise is 1.60 m. Hold the first spring a little longer
+      // to avoid clearing the lip of the higher roof beyond the box.
+      await jump(i===2 ? 257 : undefined);
+      await nap(i===2 ? 35 : 113);
       await go(u,v,.35); await pause();
       await until(async ()=>(await sample()).grounded,2,'Could not land');
+      if (i===2 && Math.abs((await sample()).y-369.06)<.3) {
+        await shot('short');
+        await jump(); await nap(135); await jump(); await nap(290);
+        await walk(u,v,.35);
+        await until(async ()=>(await sample()).grounded,2,'Could not land on the second spring');
+      }
       if (i===2 && (await sample()).y>371.6) {
         await shot('roof');
         const [x,z] = ascent(34,-2.35,-7.48);
