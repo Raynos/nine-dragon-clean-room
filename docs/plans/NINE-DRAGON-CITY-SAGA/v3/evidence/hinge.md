@@ -42,4 +42,22 @@ node tools/test.mjs tests/v3/hinge-*.test.ts tests/v3/neighbourhood.test.ts test
 node tools/types.mjs src/zone/neighbourhood/new-tower/ src/zone/open/hinge.ts tests/v3/hinge-*.test.ts
 ```
 
-The [street measurement](../../../../../tests/v3/hinge-street.test.ts) counted 12,406 triangles resident across all options. For the resting, pin and fitted states at each stop it counted every visible part before frustum culling and added the largest object for each of four carriers, 1,252 triangles together. The guest bodies share the existing crowd budget and are excluded. The table peaked at 16 meshes and 8,100 triangles, the shelf at 16 and 7,836. Charging a second pass for each one gives a maximum 32 calls and 16,200 triangles in the sample. These are local estimates against the [historical part allowance](../CITY.md#the-cost-of-a-street). The whole frame still needs its own measurement.
+The [street measurement](../../../../../tests/v3/hinge-street.test.ts) counted 12,406 triangles resident across all options. For the resting, pin and fitted states at each stop it counted every visible part before frustum culling and added the largest object for each of four carriers, 1,252 triangles together. The guest bodies share the existing crowd budget and are excluded. The table peaked at 16 meshes and 8,100 triangles, the shelf at 16 and 7,836. Charging a second pass for each one gives a maximum 32 calls and 16,200 triangles in the sample. These are local estimates against the [historical part allowance](../CITY.md#the-cost-of-a-street). Whole-frame samples follow below.
+
+## Hands on the bridge
+
+The [browser walk](../../../../../tools/v3/hinge.mjs) starts by the steps at `m7.lift` on the ordinary story route. Each run gets a fresh local `/one/` session. To repeat, hold the GPU slot with a pages reservation through server start, the walk and shutdown. Leave the output directory for the script to create.
+
+```sh
+node tools/v3/hinge.mjs http://localhost:54103/one/ "$out/first-portrait-shelf" portrait shelf
+```
+
+The first portrait run used Chromium WebGPU, 402 × 874 at scale 2, with a touch stick, swipes, taps and holds. After the loaded turn, the player seated the pin and held the shelf choice. The account stayed at 25 through the cut, rose to 115 at fitting and stayed there through the second look at the parcels. The player kept all 208 health. Both choices fit on screen. The gauge mallet, plane, pan of shavings and tray all appeared in the trace. From the near side the player can hide part of the porter as he turns. This is touch emulation on the host GPU. A physical phone still needs a look.
+
+The first desktop take ended at the loaded turn. The player came within 3 cm of the mark. The next sample, 1.43 city seconds later, put him 4.9 m away on the bridge, out of reach of the offer. The desktop shot of the stair lip also shows a passer crossing the player. The [walk at `926c679d`](../../../../../tools/v3/hinge.mjs) allows up to three approaches with ordinary movement and keeps any overrun in the trace. The street and the prompt radius stayed the same.
+
+Raw local captures, including failures, are under `/tmp/nine-dragon-v3-live.1xQCrZ/lanes/breath/hinge/`. Each folder holds unedited JPEGs and `trace.json`. The figures below count the whole frame at input and capture samples, including repeated frames. They measure workload along the walk. They do not measure frame rate.
+
+| Folder | Ground distance | Samples | Calls mean / p95 / peak | Triangles mean / p95 / peak |
+| --- | ---: | ---: | ---: | ---: |
+| `first-portrait-shelf` | 18.97 m | 91 | 96 / 135 / 157 | 391,871 / 579,283 / 858,448 |
