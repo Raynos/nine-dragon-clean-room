@@ -77,7 +77,7 @@ export class News {
   /** it was broken off: somebody may begin it again */
   unsaid(key: string): void { delete this.save.said[key]; }
   /** Something to say there: about the newest things most of the time. `dice`: 0 to 1 */
-  pick(place: string, dice = hash2(Math.floor(this.clock.now * 10), 4409)): { fact: Fact; key: string; lines: Said[] } | null {
+  pick(place: string, dice = hash2(Math.floor(this.clock.now * 10), 4409)): { fact: Fact; key: string; lines: Said[]; report?: Readonly<Deed> } | null {
     const { said } = this.save, now = this.clock.now, open = this.known(place).map((h) => ({ h, talks: h.fact.talks.filter((t) => this.free(h, t, place)) })).filter((x) => x.talks.length).slice(0, 3);
     const about = this.story(), of = about?.talks.find((t) => this.free({ deed: { id: about.id, at: now, from: place }, fact: about, since: now }, t, place)); if (of) { said[of.key] = now; return { fact: about!, key: of.key, lines: [...of.lines] }; }
     // (what is about to happen comes in between, in the order it is written, and by itself where nobody has heard of him)
@@ -91,7 +91,10 @@ export class News {
     for (const [k, at] of Object.entries(said)) if (now - at >= N.again) delete said[k];
     said[t.key] = now;
     const what = h.deed.what ?? '', put = (text: string): string => { const s = text.replaceAll('{what}', what); return s[0].toUpperCase() + s.slice(1); };
-    return { fact: h.fact, key: t.key, lines: t.lines.map((l) => ({ ...l, text: put(l.text) })) };
+    // Only what this speaker has heard and actually says. A repair known in
+    // another district may take half an hour to catch up with this report.
+    const report = what && t.lines.some(l => l.text.includes('{what}')) ? h.deed : undefined;
+    return { fact: h.fact, key: t.key, lines: t.lines.map((l) => ({ ...l, text: put(l.text) })), ...(report && {report}) };
   }
 }
 

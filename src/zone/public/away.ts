@@ -19,6 +19,7 @@ export function newSignal(v: Visit, id: PublicCause): boolean {
   }
   return id !== 'the-knot' || !daylight(v);
 }
+export const mendedReport = (message: string): string => message + ' The neighbours finished the repair.';
 /** The first local witness stores the changed street and sends the news in the same save as the outcome. */
 export function report(v: Visit, id: PublicCause, how: StreetResult, at = v.city.clock.now): void {
   const life = streetLife(v), key = memory(id), original = life.read(eventKey(id));
@@ -33,7 +34,7 @@ export function report(v: Visit, id: PublicCause, how: StreetResult, at = v.city
   const reports = resultAt(id, original);
   const tell = (word: string) => new News(v.file.mine.get(news), {}, v.city.clock).tell('street-' + id, district, word, at);
   if (last.news) { tell(reports[result]); life.reported(key, occurrence, last.news); }
-  if (how === 'won' && repaired && life.mend(key, occurrence, repaired)) tell(reports[result] + ' The neighbours finished the repair.');
+  if (how === 'won' && repaired && life.mend(key, occurrence, repaired)) tell(mendedReport(reports[result]));
 }
 /** Count city days from 06:00 so a rest through an entire daylight period still crosses dawn.
  * The held hour of a film cannot settle the night. A daylight closure can be visited at once. */
