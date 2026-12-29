@@ -6,7 +6,6 @@ import { advanceAway, recoverOutcomes, report } from '../public/away';
 import { callers } from '../public/callers';
 import { daysWork, preparatory, prepareShift, receiver } from '../public/relay';
 import { oldRepair } from '../public/repair';
-import { landing, receiving } from '../public/receiving';
 import { gantry } from '../public/tower';
 import { incidents, type PublicCause } from '../public/sites';
 import { streetLife } from '../street-life';
@@ -74,21 +73,18 @@ export default {
   id: 'big',
   async begin(o: Zone): Promise<Running | undefined> {
     if (!o.inside) return o.place === 'city' && o.visit?.file?.mine ? town(o) : undefined;
-    const ids = daysWork(o.visit, o.ground.id), next = landing(o.ground.id);
-    if (!ids.length && !next) return;
-    const parts = lanes(o, ids.length + Number(!!next)), staged: Big[] = [];
-    let there: Running | undefined;
+    const ids = daysWork(o.visit, o.ground.id);
+    if (!ids.length) return;
+    const parts = lanes(o, ids.length), staged: Big[] = [];
     try {
       for (const [i, id] of ids.entries()) {
         const big = await start(parts[i]!, id);
         if (big) staged.push(big);
       }
-      if (next) there = await receiving(parts[ids.length]!, next);
-    } catch (error) { for (const big of staged) big.end(); there?.end?.(); throw error; }
+    } catch (error) { for (const big of staged) big.end(); throw error; }
     const life = streetLife(o.visit);
     return {
       tick(dt) {
-        there?.tick?.(dt);
         for (const big of staged) {
           if (staged.length > 1 && !big.on && staged.some(other => {
             if (other === big) return false;
@@ -98,7 +94,7 @@ export default {
         }
       },
       draw(dt) { for (const big of staged) big.draw(dt); },
-      end() { for (const big of staged) big.end(); there?.end?.(); },
+      end() { for (const big of staged) big.end(); },
     };
   },
 } satisfies Part;

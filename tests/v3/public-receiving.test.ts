@@ -20,7 +20,7 @@ async function where(box: SaveShelf, district: string) {
   const mark = { at: { x: 1, y: 50, z: 3 }, facing: 0 };
   const game = { scene, extras: new Set(), light: {}, camera: new THREE.PerspectiveCamera(50, 1), hero: { pos }, marks: new Proxy({}, { get: () => mark }), sound() {} };
   let offered: Offer[] = [], saves = 0;
-  const o = { busy:true, calm:true, step:415, game, mmo, visit, ground: { id: district }, soon() { visit.keep(); saves++; }, offers(list: Offer[]) { offered = list; } };
+  const o = {inside:true, near:()=>true,  busy:true, calm:true, step:415, game, mmo, visit, ground: { id: district }, soon() { visit.keep(); saves++; }, offers(list: Offer[]) { offered = list; } };
   const place = await receiving(o as unknown as Zone, landing(district)!);
   place.tick?.(.5);
   const first = offered[0]!;
