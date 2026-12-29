@@ -52,7 +52,10 @@ function westBridge(f: Frame): void {
   f.solid([-4.55, -.213, -23.6], [-2.53, .012, -OUTER], true, true);
   f.s.box([-4.55, -.213, -23.6], [-2.53, .012, -OUTER], body, { top: pale });
   f.rail([-4.55, .012, -23.6], [-4.437, 1.123, -OUTER], verge, 'x', 6);
-  f.rail([-4.55, .012, -23.6], [-2.53, 1.123, -23.487], verge, 'z', 6);
+  // Wall 261243 closes this corner. Stop the rail against it, away
+  // from the original 96.5 / 142.5 stair step at the foot of the post.
+  f.block([-3.28, -.213, -24.07], [-2.53, .012, -23.6], body, true, true, pale);
+  f.rail([-4.55, .012, -23.6], [-3.18, 1.123, -23.487], verge, 'z', 6);
   f.rail([-2.64, .012, -20.485], [-2.53, 1.123, -OUTER], verge, 'X', 6);
   for (const z of [-22.91, -21.24, -19.57])
     f.s.box([-4.243, .012, z - .05], [-2.822, .017, z + .05], STEEL, { skip: 'y' });
