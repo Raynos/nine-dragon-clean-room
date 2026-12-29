@@ -10,7 +10,7 @@ import type { Scenery } from '../scenery';
 import { closed, period, taken } from './fitter';
 import { district } from './stops';
 
-export const mallet = { x: 62.87, y: Y + 1.141, z: 147.088 };
+export const mallet = { x: 62.87, y: Y + .025 + 1.141, z: 147.088 };
 export const strikes = [8.04, 8.401, 8.915];
 
 export function reflection(ear: Vec) {
