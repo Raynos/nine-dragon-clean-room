@@ -11,6 +11,8 @@ import type { Mmo, Offer, Shop } from '../../mmo/state';
 import type { PictureId } from '../../ui/icons';
 import type { Clock } from '../clock';
 import type { Haul } from '../haul';
+import type { Zone } from '../open';
+import type { Counter } from './stand';
 import shopsPart from '../parts/shops';
 import type { Visit } from '../visit';
 
@@ -41,7 +43,7 @@ function away(gear: Gear, id: number): Item | null { const n = gear.bag.findInde
 
 /** scrap costs twice what anybody pays for it */
 const SCRAP = 'scrap', SCRAP_COSTS = 2 * PART;
-export interface Trader { visit: Visit; haul: Haul; mmo: Mmo; soon(): void }
+export interface Trader { visit: Visit; haul: Haul; mmo: Mmo; soon(): void; open?: Zone; counter?: Counter }
 /** he lays out new goods so many times a day: which part of the day it is, and the hour of the next */
 export const turn = (clock: Pick<Clock, 'day' | 'hour'>, turns: number): { day: number; next: number } => { const n = Math.floor((clock.hour() / 24) * turns); return { day: clock.day() + n / turns, next: (((n + 1) * 24) / turns) % 24 }; };
 export function smith(who: Pick<Shop, 'id' | 'name' | 'keeper' | 'word'>, { visit, haul, mmo, soon }: Trader, { mends = true, turns = 1, gear: sells = true }: { /** false: he only trades */ mends?: boolean; /** new goods, times a day */ turns?: number; /** false: a mender, who has nothing to wear on his counter, only scrap */ gear?: boolean } = {}): Shop {

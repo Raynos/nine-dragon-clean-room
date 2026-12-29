@@ -149,7 +149,9 @@ export function lookOf(i: Item): Look {
 export const titleOf = (i: Item): string => `${GRADES[i.grade].name} ${BASES[i.base].name.charAt(0).toLowerCase()}${BASES[i.base].name.slice(1)}`;
 
 /** What the fight hears of it. `blade` and `bow`: weapon tiers over what the level gives (balance.ts, tierMul) */
-export interface Worn { blade: number; bow: number; /** more hard hits, 0 to 1 */ luck: number; health: number; /** breath back for each blow that lands */ breath: number; perks?: readonly RewardId[] }
+/** Just one set of fittings can be fastened to his harness. */
+export type Fit = 'guard' | 'runner' | 'arc';
+export interface Worn { blade: number; bow: number; /** more hard hits, 0 to 1 */ luck: number; health: number; /** breath back for each blow that lands */ breath: number; perks?: readonly RewardId[]; fit?: Fit }
 export const BARE: Readonly<Worn> = { blade: 0, bow: 0, luck: 0, health: 0, breath: 0 };
 /** a blade is worth this many tiers by its grade, and loses some for each level the hero has over it */
 const TIER = [0.12, 0.32, 0.55, 0.85] as const, BEHIND = 0.12;
@@ -164,10 +166,11 @@ export function worth(i: Item, hero: number): number {
     case 'boots': return BREATH[i.grade] + 0.3 * (i.level - 1);
   }
 }
-export function wornOf(gear: Gear, hero: number): Worn {
+export function wornOf(gear: Gear, hero: number, fit?: Fit): Worn {
   const of = (s: Slot): number => { const i = gear.worn[s]; return i ? worth(i, hero) : 0; };
   const perks = SLOTS.flatMap((s) => { const i = gear.worn[s]; return i ? rewardOf(i) ?? [] : []; });
-  return { blade: of('blade'), bow: of('bow'), luck: of('module'), health: of('coat'), breath: of('boots'), ...(perks.length ? { perks } : {}) };
+  const health = of('coat');
+  return { blade: of('blade'), bow: of('bow'), luck: of('module'), health: fit === 'runner' ? Math.floor(health * .5) : health, breath: of('boots'), ...(perks.length ? { perks } : {}), ...(fit && { fit }) };
 }
 /** above 0: better than what is worn there */
 export function better(i: Item, gear: Gear, hero: number): number { const now = gear.worn[slotOf(i)], d = worth(i, hero) - (now ? worth(now, hero) : 0); return Math.abs(d) < 1e-6 ? 0 : d; }
