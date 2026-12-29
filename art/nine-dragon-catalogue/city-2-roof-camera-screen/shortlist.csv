@@ -1,0 +1,9 @@
+shot,source_row,prop,x,y,z,world_cells,screen_x,screen_y,range_m,nominal_width_px,coarse_result,experiment
+v3/canyon,3317,awning,64.2,192,-99.7,"5,3,2",1046.5,673.6,254.63,12.77,clear,first awning shape test
+v3/canyon,2788,awning,-145.9,332.1,-90.9,"1,5,2",314.5,178.6,273.78,12.45,clear,second awning treatment
+v3/flight,3210,awning,-134.6,86.03,55.1,"1,1,4",688.2,749.6,292.84,10.27,clear,same-view awning repeat
+v3/flight,3225,awning,-115.9,86.03,63.1,"2,1,4;2,1,5",671.5,778.2,275.42,11.07,clear,"same-view awning repeat, verify both cells"
+v3/canyon,3348,aerial,-46,250,1.2,"3,3,4",537.8,529.1,142.72,1.52,clear,mast positive control candidate
+v3/canyon,3863,aerial,-90.2,229.55,-120.3,"2,3,2",543.4,512.8,273.55,0.79,clear,"mast scale contrast, expect less than one pixel"
+v3/street,2489,aerial,6.5,189.21,-159,"4,2,1;4,3,1",704.1,285.7,153.42,1.98,blocked,foreground rejection
+v3/street,2490,aerial,5.8,189.21,-157.3,"4,2,1;4,3,1",696.5,286.2,151.88,2,blocked,foreground rejection

@@ -1,0 +1,10 @@
+shot,in_frame,target_cell_in_near_set,all_rays_clear,partial,target_or_nearby,blocked
+v3/stair,158,7,0,0,0,151
+v3/street,94,23,0,0,0,71
+v3/title,225,0,11,3,3,208
+v3/canyon,301,0,44,5,10,242
+v3/terrace,256,0,82,4,38,132
+v3/market,81,0,18,0,4,59
+v3/cube,1140,0,112,9,68,951
+v3/flight,378,21,28,3,10,316
+v3/dark,102,12,0,0,0,90
