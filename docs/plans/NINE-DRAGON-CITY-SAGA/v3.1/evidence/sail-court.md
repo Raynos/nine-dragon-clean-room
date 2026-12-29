@@ -1,0 +1,92 @@
+# Kite Roofs · A swallow with one wing short
+
+[Graphics plan](../../2026-12-29-codex-v3.1-graphics-PLAN.md) · [The commission](../DISTRICTS.md#kite-roofs) · [Floor map](../map.html#x22-y19-z00/22/0/3/0) · [How to repeat the views](../PROOF.md)
+
+**Stand outside the railing at (197, 395, −246).** Look left for the cut paper, then follow the long broken arc to the edge. Turn there. The way back runs past the crossed-out setting and curves round the open end of the fence. On the benches’ side of the rail, try the old red bundle. Look up at the short wing again. A seam of five stitches holds a new red tip.
+
+| Same start in the survey kit | First working court |
+| --- | --- |
+| ![The player faces the spectators across the rail. The near half is empty paving.](sail-court/before.jpg) | ![A cut paper wing, paired peg holes and chalk arcs lie beneath the kite’s shadow. A flyer in blue stands beside the reel.](sail-court/first.jpg) |
+
+Both stills are original captures on a shared development tree, 29 December 2026. The [older desktop photograph](../field/gap-kite-roofs-d.jpg) and its 278 draws / 1,947,899 triangles belong to a different build. This is a pilot for **one** floor and its approaches. Independent review, a release build and real phone checks remain open.
+
+## What carries the weight
+
+The [pinned floor](../map.html#x22-y19-z00/22/0/3/0) has 480 linked samples beyond the streets among 1,107 in the section. That is 120 m² within 276.75 m² in the frozen graph. The western [take-off](../map.html#x21-y19-z00/22/0/3/0) lies across a cell boundary. The earlier V11 desktop and touch work lists at `0bd5514bc` put the court and approach in `x22-y19-z00/1` (1,497 samples), `x21-y19-z00/1` (136) and `x21-y19-z00/2` (466). Looking down reaches `x21-y18-z00`, Four Towers. Those lists and [the territory totals](../../v3/evidence/territory.md) use different cuts of the city. None of those sample counts certifies a view.
+
+In film `878defec-7f242b7d.city.gz` the standing point belongs to Kite Roofs. No street claims it. It sits 3.8 m past the [makers’ box](../../../../../src/districts/kite-makers/card.ts). Packed group 2775 includes slab 23794, posts 23795, 23797, 23799, 23801, 23803 and 23805, and beam 23807. The makers mask them. The hard surface here is the rock at 395.00 m. The spectator deck is 13 cm higher. The [iron rail](../../../../../src/districts/kite-makers/plan.ts) runs at z −241.52. Its east end has space to walk through near x 204.85. No new walkable box, launch, hook or climb rule was added.
+
+The [launch boards](../../../../../src/districts/kite-makers/sail-court.ts) follow the **west** break of the rock from z −242.66 to −249.43. At −246 the break is x 185.586. The spar returns under the joint against a face that recedes about 65 mm per metre of drop. The lighter lap is bound in two colours. A turned bolt head and dark underside remain visible from below. No launch board points towards the world boundary at z −250.
+
+| Looking back from the launch | Looking out from the lee |
+| --- | --- |
+| ![The bound launch lip under the player’s feet and the worn way back to the rail.](sail-court/reverse.jpg) | ![The player has returned without jumping the rail. A bright red triangular patch closes the short wing.](sail-court/lee.jpg) |
+
+## The work
+
+The flyer checks a split cane, signals to the original spectator at (192.6, −239.7), leans over the reel and watches the swallow lift. The [visitor](../../../../../src/districts/kite-makers/sail-court-flight.ts) uses one crowd place near the court, from 07:00 to 20:00 except in a heavy shower. The hand prop follows the wrists only while the crowd supplies that body. At closing the paper is rolled on the rail. The street owns the moving pieces and releases the visitor. A [city part](../../../../../src/zone/open/sail-court.ts) lends the current visit to this scene without an update loop.
+
+The [wing and its shade](../../../../../src/districts/kite-makers/sail-court-silk.ts) share a cut. Daylight on desktop uses the sun map. Phones project in the sun direction. At dusk both use the existing yard lamp. The projection fades where the flat stone ends and as the rain rises. The old find `kite-makers.ground` alone restores the tip and adds the last triangle to the silhouette. The [book](../../../../../src/districts/kite-makers/sail-court-book.ts) only reads it. Nobody is obliged to open the parcel. A hero who walks past keeps the original wing.
+
+## Feet, flight and a separate failed test
+
+The [controller tests](../../../../../tests/v3/sail-court-walk.test.ts) cast under every chalk, socket, paper and path vertex, then across the descending face every 89 mm at four depths. One walk reaches the bundle from the launch with no jump or damage. In the same city the five flights 29627, 29629, 29631, 29633 and 29635 climb from the 370.625 m landing to 384.167 m. The first glide lands at about 380.35 m and continues up the last turns. A jump 0.86 seconds into the sprint reaches the lower stair at 374.20 m. At 0.81 seconds the hands take a ledge near 384.06 m and the hard landing costs 10 health. The [moving-work tests](../../../../../tests/v3/sail-court.test.ts) cover the tether, both sides of the repair, a second hero, reloading, closure and retirement.
+
+Farther south at z −101, the first packed suite lost 12 of 2,019 launches. The [test](../../../../../tests/districts/kite-roofs-edges.test.ts) included the open end but omitted the [washers’ landing](../../../../../src/districts/kite-lift/plan.ts) beyond it. Replaying x 175.8, 177.3, 178.8 and 180.3 with zero, one and two jumps reproduced all twelve drops. Adding just the real landing recovered all twelve. The [all-card harness](../../../../../tests/zone/city-body.ts) with 165 cards and 367,933 solids, plus local roof and edge pieces, also let all twelve cross and walk back at 100 health. Lowest y was 395.105 m. At `b94f8ef3` the fixture loads that neighbour and asserts each arrival. It keeps all original launches. The packed run then passed all 210 tests in 12 files. The game needed no new rail or collision bake.
+
+## Comparing what was drawn
+
+The [fixed camera](../approaches.csv) asks for (197, 395.05, −246), facing −45°, pitch −8°, zoom 1.15, 1.6 seconds to settle, HUD hidden, dry. The kit reports 18.64. In the first working capture the body stood at y 395.03. The desktop and landscape eyes reached (200.160, 397.245, −250.036), vertical field 52°. Portrait reached (201.267, 397.598, −250.267), field 74°. These camera positions extend past the map even with the player safely inside.
+
+| WebGPU still | Before in this tree, draws / triangles | Court with the original catalogue lot |
+| --- | ---: | ---: |
+| Desktop 1440 × 900 | 278 / 1,950,379 | 296 / 1,970,406 |
+| Emulated portrait, renderer 603 × 1311 | 181 / 1,171,748 | 199 / 1,182,141 |
+| Emulated landscape, renderer 1311 × 603 | 245 / 1,446,072 | 263 / 1,456,978 |
+
+Both phone views already exceeded the [1.075 M ceiling](../../v3/CITY.md#the-cost-of-a-street) in the control. The first court adds 4,574 static triangles to the makers’ worker mesh, from 167,992 to 172,566 with 304 solids on each tier. The moving batch adds 622 triangles plus up to 14 for the projected silhouette. The table measures the entire frame, including people, other streets, shadows and any work in progress.
+
+## Walks in the game
+
+The [live route](../../../../../tools/v3/sail-court.mjs) uses the play camera, controls and HUD. A local `/one/` page starts from the public `m7.lift` bookmark at the benches (197, 395.19, −235.5). A fresh browser closes after each attempt. The first desktop trip before the court travelled 78.06 m. The first one through it travelled 83.02 m. Health stayed 208. On both trips the ordinary **Open** action raised coins from 25 to 143. The new silhouette went from 13 to 14 triangles. Neither run logged errors or warnings.
+
+| First desktop pass | Peak draws / triangles sampled while travelling | 3.1 s at the court, median draws / triangles | Callback ms, p50 / p95 / p99 / max |
+| --- | ---: | ---: | ---: |
+| Control | 463 / 3,754,094 | 263 / 1,927,285 | 33.3 / 33.4 / 50.1 / 50.1 |
+| Original lot with sail court | 489 / 3,642,874 | 282 / 1,950,217 | 33.3 / 33.5 / 50 / 50 |
+
+The stationary samples contain 91 browser frame intervals apiece with no input or image capture. All exceeded 33 ms. The samples include scheduling stalls on a shared machine. Neither can establish presented frames per second. During movement the independent peak counters exceed the desktop targets in both passes.
+
+The first umbrella attempt held back until x 176.91, then released steering while looking east. It drifted against z −249. Holding forward carried it along that boundary to (249, 351.84, −249) with sky visible and no landing by the 19-second cutoff. This failed take and its trace are retained. It needs a boundary review.
+
+The second attempt held a line away from the cliff, then steered back at y 390. It passed under the spar at (177.44, 389.93, −245.62) and touched down on the stairs at (182.76, 387.65, −242.02) with 208 health. The 35.51 m trace peaked at 310 draws and 2,342,177 triangles.
+
+![Tao looks up past the open umbrella at two fresh ties, a split spar, bolts and the return under the launch.](sail-court/under.jpg)
+
+Both emulated touch trips used the left stick and camera drags. The portrait start dropped directly onto the rock outside the street. The court was already drawn with the visitor, flying wing and shadow. I turned at the edge and walked back round the east end without touching the parcel. In landscape I started at the benches and tapped **Open** on the return. The shadow gained the last triangle and the coins again went from 25 to 143. Neither trip lost health or logged warnings or errors.
+
+| Touch pass | Distance | Peak draws / triangles | Still samples | Median draws / triangles | Callback ms, p50 / p95 / p99 / max |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Portrait on the turn](sail-court/turn.jpg), 402 × 874 | 46.89 m | 301 / 2,013,102 | 85 | 188 / 1,117,997 | 33.3 / 50 / 50.1 / 50.1 |
+| [Landscape on approach](sail-court/launch.jpg), 874 × 402 | 70.40 m | 320 / 2,150,763 | 90 | 256 / 1,450,804 | 33.3 / 50 / 50.1 / 50.1 |
+
+## A second, lower edge on the washers’ lift
+
+The walking map above the railing at (174.43, 267.98, −57.48) allows 6.33 m of clearance. The [old data](../../../../../src/zone/city/edges/878defec/kite-lift.json) extended the unseen barrier 8.77 m above that point. Generating it from the current floor map at `33c8c4a0` changed this single height. The new top sits at 274.31 m. The city’s physical stairs and the rest of the rails are unchanged.
+
+In the shared CPU queue, `node tools/zone/rails.mjs kite-lift` wrote that row and tested 103 rails. The exhaustive run failed on **two double jumps**, at (173.8, 261.5, −57.2) and (168.4, 300.3, −64.6), both towards (+0.9, −0.4). With the previous JSON, `env ALL=1 SAYS=1 ONLY=kite-lift node tools/test.mjs tests/zone/rails-hold.test.ts` reproduced both of them. Each exhaustive run also let the free-roaming hero clear 74 of 83 file edges. Those two escapes remain open for the lead. With the regenerated row, `node tools/test.mjs tests/zone/edges-under.test.ts` passed. The ordinary scoped run `env SAYS=1 ONLY=kite-lift node tools/test.mjs tests/zone/rails-hold.test.ts tests/zone/edges-under.test.ts` passed five tests with nine mode skips.
+
+## Repeating the comparison
+
+Use the same local film. Start a fresh `/one/` in the shared GPU queue. Hold the page reservation through the server and browser close. In this lane we used the name `nine-dragon-v3-breath`, port 54103 and WebGPU over Metal. A new output folder is required on each trip.
+
+```sh
+node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/benches" desktop court
+node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/rock" portrait outer
+node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/return" landscape court
+node tools/v3/sail-court.mjs http://localhost:54103/one/ "$out/below" desktop flight
+```
+
+Each invocation closes its browser. After the GPU job, run [the summary](../../../../../tools/v3/sail-court-stats.mjs) in the CPU queue with one directory per attempt. For the fixed views use [the private gaps kit](../PROOF.md) and `gaps/gap-kite-roofs` on all three layouts. [The extra eyes](../../../../../tools/v3/sail-court-views.mjs) append only to the private kit. They leave the first frame intact. To exercise the packed launch test set `KITE_CITY=.vite/films/878defec-7f242b7d.city.gz` in the test environment.
+
+The evidence folder keeps seven unedited frames. The full live traces, fixed measures, camera records, unsuccessful takes and numerical checks for this session are in `/tmp/nine-dragon-v3-live.1xQCrZ/lanes/breath/kite/`. The first control is `before1`, the original catalogue with the new court is `after1`. The failed umbrella take is `after1-flight` and the second is `after1-flight2`. The lower rail controls are `oldrail.log`, `rails.log` and `rails-check.log`.
