@@ -56,6 +56,7 @@ function extras(grid, scene, campaigns) {
     }
   };
   for (const d of records.doors) both('door/' + d.id, 'threshold', d.street, d.inner, { frame: d.frame });
+  for (const t of records.transitions) both('boundary/' + t.id, 'boundary', t.a, t.b, { forward: t.forward, backward: t.backward });
   for (const { id, box } of records.cuts) {
     const axes = basis(box.rot), p = [box.x, box.y, box.z];
     for (const k of [0, 2]) for (const s of [-1, 1]) {

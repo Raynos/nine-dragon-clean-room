@@ -7,7 +7,7 @@ import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { baseline } from './v3/baseline.mjs';
-import { root } from './v3/input.mjs';
+import { json, root } from './v3/input.mjs';
 
 const hash = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
 const git = (...args) => {
@@ -68,13 +68,32 @@ function census(out, city, root) {
   if (run.status !== 0) throw new Error('The base survey failed. Inspect its output before continuing.');
 }
 
-async function main([verb, folder, revision = 'HEAD', ...args]) {
-  if (verb !== 'baseline' || !folder || args.length) throw new Error('Use node tools/survey/v3.mjs baseline <empty output folder> [game revision]');
+async function main([verb, folder, sourcePath, tier, ...args]) {
+  if (verb === 'kit') {
+    const { kit } = await import('./v3/contact.mjs');
+    console.log(JSON.stringify(kit(folder, sourcePath, tier, ...args)));
+    return;
+  }
+  if (['cell', 'view', 'floor', 'face', 'sample', 'mission', 'check'].includes(verb)) {
+    const { query } = await import('./v3/query.mjs');
+    if (tier || args.length) throw new Error('Unexpected extra arguments');
+    console.log(JSON.stringify(query(verb, folder, sourcePath), null, 2));
+    return;
+  }
+  const volume = verb === 'volume';
+  if (!folder || args.length || (volume ? (!sourcePath || !['desktop', 'touch'].includes(tier ?? 'desktop')) : verb !== 'baseline' || tier))
+    throw new Error('Use node tools/survey/v3.mjs baseline <empty output folder> [game revision] or volume <empty output folder> <baseline folder> [desktop|touch]');
   const out = resolve(folder);
   if (out === root || out.startsWith(root + '/')) throw new Error('Keep generated data outside the checkout');
   mkdirSync(out, { recursive: true });
   if (readdirSync(out).length) throw new Error('Use an empty scratch folder to keep earlier evidence');
+  const revision = volume ? json(join(sourcePath, 'build.json')).start.commit : sourcePath ?? 'HEAD';
   await pinned(out, revision, async (source, start) => {
+    if (volume) {
+      const { scan } = await import(pathToFileURL(join(source.root, 'tools/survey/v3/scan.mjs')).href);
+      await source.withCity(out, (city) => scan(out, resolve(sourcePath), city, start, tier === 'touch'));
+      return;
+    }
     census(out, start.city, source.root);
     await source.withCity(out, async (city) => {
       const { report } = await baseline(out, city);
