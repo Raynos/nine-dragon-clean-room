@@ -49,7 +49,7 @@ export function leaf(s: Shape) {
   }
 }
 
-function shaving(s: Shape, start: V3, angle: number) {
+export function shaving(s: Shape, start: V3, angle: number) {
   s.at(start, angle, () => {
     const point = (a: number, x: number): V3 => [x, .026 - .026 * Math.cos(a), Math.sin(a) * .026 - x * .37];
     for (let i = 0; i < 9; i++) {

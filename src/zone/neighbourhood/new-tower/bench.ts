@@ -140,5 +140,5 @@ export function sample(street: Scenery) {
     }
     s.box([-.033, .063, .032], [-.014, .219, .036], blue);
   }, { face: hinge.turn, range: 18, change: () => opened(visit.quests) && !!(state()?.result || life.read(MAP)?.result) });
-  taps(street, () => !state()?.result);
+  taps(street, () => !state()?.result && state()?.step !== 'fit');
 }
