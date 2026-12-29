@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import { Mmo } from '../../src/mmo/state';
 import { DAY } from '../../src/zone/clock';
 import type { Offer, Zone } from '../../src/zone/open';
-import big from '../../src/zone/open/big';
+import handovers from '../../src/zone/open/handovers';
 import { byStreet, delivery, stops, type Piece } from '../../src/zone/public/shifts';
 import { mealOf } from '../../src/zone/shops/food';
 import { streetLife } from '../../src/zone/street-life';
@@ -26,12 +26,13 @@ function from(site: Stop, choice: string, hour = 12) {
   return box;
 }
 async function enter(box: SaveShelf, site: Stop) {
-  const {at,district} = stops[site], visit = box.visit(), scene = new THREE.Scene(), mmo = new Mmo();
+  const {at} = stops[site], visit = box.visit(), scene = new THREE.Scene(), mmo = new Mmo();
   const pos = {...at}, sounds: string[] = [], game = { scene, hero: { pos }, sound(id: string) { sounds.push(id); } };
   let offered: readonly Offer[] = [], saves = 0;
-  const o = { inside:true, place:'city', calm:true, busy:true, step:51, played:false, game, mmo, visit,
-    ground:{id:district}, soon() { visit.keep(); saves++; }, offers(list: readonly Offer[]) { offered = list; } };
-  const part = await big.begin(o as unknown as Zone);
+  const o = { place:'city', calm:true, busy:true, step:51, played:false, game, mmo, visit,
+    near(p: typeof pos,r: number) { return Math.hypot(p.x-pos.x,p.y-pos.y,p.z-pos.z)<=r; },
+    ground:{id:'city'}, soon() { visit.keep(); saves++; }, offers(list: readonly Offer[]) { offered = list; } };
+  const part = await handovers.begin(o as unknown as Zone);
   if (!part) throw new Error('A receiving district needs the public part');
   const tick = (dt = .53) => { part.tick?.(dt); scene.updateMatrixWorld(); };
   tick();

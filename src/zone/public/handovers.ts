@@ -1,9 +1,10 @@
 // No new errand when a delivery arrives. Its old decision is enough to change a working counter.
 import { storyHolds } from '../big';
+import { onPhone, stands } from '../city/now';
 import type { Offer, Running, Zone } from '../open';
 import { streetLife } from '../street-life';
 import { distance } from './work';
-import { delivery, stops, type byStreet, type Delivery, type Piece } from './shifts';
+import { delivery, stops, type Delivery, type Piece } from './shifts';
 import { arrange } from './delivery';
 import { askPair } from './callers';
 import { hatch } from './hatch';
@@ -44,8 +45,12 @@ type Mount = ReturnType<typeof arrange> & { fitted: Delivery; offer?: Offer };
 function same(a: Delivery, b: Delivery | undefined): boolean {
   return !!b && a.piece === b.piece && a.occurrence === b.occurrence && a.beside === b.beside && a.late === b.late;
 }
-export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Running {
-  type Name = (typeof counters)[number];
+type Name = keyof typeof stops;
+const counters = Object.keys(stops) as Name[];
+export function handovers(o: Zone): Running {
+  // Use the physical distance to the stop. A district name can change at the
+  // rail 2.5 m from the meter. Keep already visible work across a short detour.
+  const [comes, goes] = onPhone() ? [18,24] as const : [28,36] as const;
   const active = new Map<Name, Mount>(), life = streetLife(o.visit);
   const ward = stops.ward;
   const soup = hatch(o, { id: 'late-soup', at: ward.at, by: ward.stand.at, reach: 1.66, stand: null },
@@ -56,12 +61,13 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
     if (!words) return;
     const [word, first, again] = words, { at } = stops[name];
     return { id: d.key, at, word, reach: 1.6, waits: 3, hold: d.piece === 'winder' ? 1.1 : .48, press() {
-      if (!o.calm || o.mmo.shop || storyHolds(o) || active.get(name) !== item || distance(at, o.game.hero.pos) > 1.66) return;
+      if (!o.calm || o.mmo.shop || storyHolds(o) || active.get(name) !== item || !stands(stops[name].district) ||
+          distance(at, o.game.hero.pos) > 1.66) return;
       const now = delivery(o.visit,name);
       if (!same(d,now)) return;
       const seen = !!now?.seen;
       const showing = d.piece === 'private' && askPair(o.visit);
-      if (!seen && life.start(d.key, { step: 'used', occurrence: d.occurrence, where: o.ground.id })) {
+      if (!seen && life.start(d.key, { step: 'used', occurrence: d.occurrence, where: stops[name].district })) {
         life.finish(d.key, d.occurrence, { result: 'won', choice: d.piece });
         o.soon();
       } else if (showing) o.soon();
@@ -70,14 +76,15 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
       o.mmo.note({ type: 'say', text: seen ? again : first });
       if (d.late) {
         const {clock} = o.visit.city, closes = clock.now + clock.until(2);
-        soup.open(() => active.get(name) === item && clock.now < closes && same(d,delivery(o.visit,name)));
+        soup.open(() => active.get(name) === item && stands(ward.district) && clock.now < closes && same(d,delivery(o.visit,name)));
       }
     } };
   }
   function update(): void {
     let changed = false;
     for (const name of counters) {
-      const d = delivery(o.visit,name), current = active.get(name);
+      const current = active.get(name), {at,district} = stops[name];
+      const d = o.near(at, current ? goes : comes) && stands(district) ? delivery(o.visit,name) : undefined;
       if (current ? same(current.fitted,d) : !d) continue;
       changed = true;
       current?.stop(); active.delete(name);
@@ -86,6 +93,10 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
       active.set(name,item); item.offer = hand(name,item);
     }
     if (changed) o.offers(Array.from(active.values()).flatMap(i => i.offer ? [i.offer] : []));
+  }
+  function lostFloor(): boolean {
+    for (const name of active.keys()) if (!stands(stops[name].district)) return true;
+    return false;
   }
   function end(): void {
     ended = true; soup.end(); for (const i of active.values()) i.stop();
@@ -96,7 +107,7 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
     tick(dt) {
       if (ended) return;
       soup.tick();
-      if ((refresh -= dt) <= 0) { refresh = .4; update(); }
+      if ((refresh -= dt) <= 0 || lostFloor()) { refresh = .125; update(); }
       for (const i of active.values()) i.tick(dt);
     }, end,
   };
