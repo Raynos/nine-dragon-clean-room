@@ -1,5 +1,6 @@
 // The power of a district in the open city: which street a lamp hangs on (src/zone/city/streets.ts), and the cut (src/zone/open/happens.ts).
 import { afterEach, expect, test } from 'vitest';
+import { stops as meal } from '../../src/districts/meal-rail/site';
 import { Power } from '../../src/look/light/power';
 import { CARDS, whose } from '../../src/zone/city/district';
 import { cityIs } from '../../src/zone/city/now';
@@ -21,7 +22,11 @@ test('one district goes dark and comes back, the other keeps its light; and whoe
 });
 test('the cut: back after a minute, at once when a fight begins or a story goes on, by day it is no event, and twenty minutes lie between two', () => {
   const log: boolean[] = [], city = (night: boolean): void => { cityIs({} as never, { where: () => null, round: async () => {}, stands: () => true, phone: false, indoors() {}, weather: { now: 0, dry: () => false, begins() {} }, power: (_, on) => { if (!night) return false; log.push(on); return true; } }); };
-  const at = mid(open.find((c) => c.fails)!), clock = { now: 5000 }, state = { calm: true, step: Infinity, clock, game: { hero: { pos: at }, sound() {} } }, zone = state as unknown as Zone, cut = HAPPENINGS.find((h) => h.id === 'power')!; expect(CARDS.filter((c) => c.fails)).toHaveLength(2);
+  const at = mid(open.find((c) => c.id === 'porters-row')!), clock = { now: 5000 }, state = { calm: true, step: Infinity, clock, game: { hero: { pos: at }, sound() {} } }, zone = state as unknown as Zone, cut = HAPPENINGS.find((h) => h.id === 'power')!; expect(CARDS.filter((c) => c.fails).map((c) => c.id).sort()).toEqual(['meal-rail', 'porters-row', 'west-market']);
+  for (const place of [meal.cook, meal.brake, meal.bearing]) {
+    expect(whose(place, null)?.id).toBe('meal-rail');
+    expect(cut.can(zone, place)).toBe(true);
+  }
   city(true); expect(cut.can(zone, at)).toBe(true); const other = open.find((c) => !c.fails && CARDS.every((q) => !q.fails || whose(mid(c), null) !== q))!; expect(cut.can(zone, mid(other)), 'not its district').toBe(false); state.step = 20; expect(cut.can(zone, at), 'in a story').toBe(false); state.step = 300; expect(cut.can(zone, at), 'one waits far away').toBe(true); state.step = Infinity;
   let tick = cut.begin(zone), t = 0; while (tick(0.5) === true) t += 0.5; expect(t).toBeGreaterThan(HAPPENS.dark[0] - 2); expect(t).toBeLessThan(HAPPENS.dark[1] + 2); expect(log).toEqual([false, true]);
   clock.now += 1100; expect(cut.can(zone, at)).toBe(false); clock.now += 200; expect(cut.can(zone, at)).toBe(true);
