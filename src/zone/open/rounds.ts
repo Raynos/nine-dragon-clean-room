@@ -1,7 +1,8 @@
 // The rounds of a place (Ground.rounds): a row of rivets to be tapped, and the bad one found by its sound (src/life/rivets.ts). Best time and medals lie in
 // the save beside the races'. A blow ends it. Which beam and what it is called is the place's own data.
 import type { Playing } from '../../../pages/one/types';
-import { HOLDS, MEDALS, Rivets, headAt, WRONG, medalOf, type RoundAt } from '../../life/rivets';
+import type { Vec } from '../../core/hook';
+import { HOLDS, MEDALS, Rivets, headAt, WRONG, medalOf, type Heard, type RoundAt } from '../../life/rivets';
 import { RivetsLook } from '../../life/rivets-look';
 import type { Row } from '../../menu/data';
 import type { Mark } from '../../mmo/state';
@@ -12,25 +13,53 @@ const NAMES = { gold: 'Gold', silver: 'Silver', bronze: 'Bronze' } as const;
 /** m from the row: further off he has left it; s that the last one stays in the picture */
 const AWAY = 9, REST = 1.2;
 const secs = (t: number): string => t.toFixed(1);
+type Tap = { i: number; sound: Heard };
+/** Only a tap tells him how it sounds. Before it he sees which piece is under his hand. */
+export function metalPrompt(q: Rivets, p: Vec, tap: Tap | null): Playing['prompt'] {
+  if (q.over) return null;
+  const i = q.before(p), r = q.at, noun = r.bells ? 'bell' : 'rivet';
+  if (i === null) {
+    let closest = 0, distance = Infinity;
+    for (let n = 0; n < r.heads; n++) {
+      const h = headAt(r, n), d = Math.hypot(h.x - p.x, h.z - p.z);
+      if (d < distance) { closest = n; distance = d; }
+    }
+    return { press: 'walk', text: `Step up to ${noun} ${closest + 1}.` };
+  }
+  const piece = `${noun} ${i + 1}/${r.heads}`;
+  if (tap?.i !== i) return { press: 'interact', text: `Tap ${piece} · Hold if dull` };
+  if (tap.sound === 'rings') return { press: 'interact', text: `${r.bells ? 'Bell' : 'Rivet'} ${i + 1} rings. ${q.far ? 'Release.' : 'Move along.'}` };
+  return { press: 'interact', text: `Mark dull ${piece}`, hold: HOLDS, far: q.far };
+}
 function runs(o: Zone, r: RoundAt, shows: () => void): { readonly on: boolean; offer(): Offer | null; pin(): Mark; draw(dt: number): void; end(): void } {
   const { game, visit, mmo, haul } = o, ID = `round ${r.id}`, saved = visit.file.hero.get(racesPart), look = new RivetsLook(r); game.scene.add(look.group); let now: Rivets | null = null, blows = 0, had = false;
   /** he carries somebody: his hands are full */ const laden = (): boolean => !!game.hero.people?.length;
   const deaf = o.fight.on((e) => { if (e.type === 'hit' || e.type === 'hurt') blows++; });
   const off = (why: string): 'lost' => { mmo.note({ type: 'say', text: why }); return 'lost'; };
   const begins = (): void => {
-    const q = new Rivets(r, Math.random); let rest = 0;
+    const q = new Rivets(r, Math.random); let rest = 0, tap: Tap | null = null;
     const button = (i: number, does: 'tap' | 'mark'): void => {
-      const at = headAt(r, i); if (does === 'tap') { const heard = q.tap(i); game.sound(heard === 'rings' ? 'hit_metal' : 'table_tap', at); if (heard === 'dull') look.shakes(i); return; }
+      const at = headAt(r, i);
+      if (does === 'tap') {
+        const sound = q.tap(i); tap = { i, sound };
+        game.sound(sound === 'rings' ? 'hit_metal' : 'table_tap', at);
+        if (sound === 'dull') look.shakes(i);
+        return;
+      }
+      tap = null;
       if (q.mark(i)) { game.sound('quest_step', at); look.changed(i); if (q.over) { game.sound('gong'); o.soon(); } } else { game.sound('ui_deny'); mmo.note({ type: 'say', text: r.bells ? 'That one was whole. Five seconds.' : 'That one was sound. Five seconds.' }); }
     };
     const playing: Playing = {
       hands: 'all', stop() { now = null; look.reset(); shows(); },
       tick(dt) {
         if (q.over) return (rest += dt) > REST ? 'done' : 'on'; if (blows) return off('You are in a fight. The round is off.');
-        q.tick(dt); const p = game.hero.pos, near = q.before(p), does = q.hand(dt, game.hand.isHeld('interact'), near); if (does) button(near!, does); if (near === null && Math.min(...[0, r.heads - 1, r.heads >> 1].map((i) => { const h = headAt(r, i); return Math.hypot(h.x - p.x, h.z - p.z); })) > AWAY) return off(`You have left the ${r.bells ? 'row' : 'beam'}. The round is off.`); return 'on';
+        q.tick(dt); const p = game.hero.pos, near = q.before(p), does = q.hand(dt, game.hand.isHeld('interact'), near);
+        if (tap && tap.i !== near) tap = null;
+        if (does) button(near!, does);
+        if (near === null && Math.min(...[0, r.heads - 1, r.heads >> 1].map((i) => { const h = headAt(r, i); return Math.hypot(h.x - p.x, h.z - p.z); })) > AWAY) return off(`You have left the ${r.bells ? 'row' : 'beam'}. The round is off.`); return 'on';
       },
       get count() { return `Found ${q.found} of ${r.finds}, ${Math.floor(q.t)} s`; },
-      get prompt() { return q.over || q.before(game.hero.pos) === null ? null : { press: 'interact' as const, text: `Mark it as ${r.bells ? 'cracked' : 'bad'}. A press only taps it`, hold: HOLDS, far: q.far }; },
+      get prompt() { return metalPrompt(q, game.hero.pos, tap); },
       draw() { look.before(q.over ? null : q.before(game.hero.pos)); },
     };
     if (!o.plays(playing, (how) => { if (how === 'done') result(q); })) return; now = q; blows = 0; game.put({ at: r.start, facing: r.facing }); shows();
