@@ -17,6 +17,7 @@ import { ground as galleries } from '../../src/districts/hanging-galleries/shape
 import { at, solids as letters } from '../../src/districts/letter-walk/plan';
 import { solids as gate, walks } from '../../src/districts/new-tower/foot';
 import { lidSolid, makSolids } from '../../src/districts/new-tower/mak';
+import { shapes as stationSide } from '../../src/districts/station-road-bridge/shapes';
 import { solids as court } from '../../src/districts/sunken-court/plan';
 import { solids as stair } from '../../src/districts/tower-stair/plan';
 import { KitPad } from '../../src/kit/pad';
@@ -35,8 +36,8 @@ const near = ({ x, y, z, hx, hy, hz }: { x: number; y: number; z: number; hx: nu
   x + hx > 38 && x - hx < 172 && y + hy > 215 && y - hy < 275 && z + hz > 70 && z - hz < 163;
 const label = (p: Vec) => [p.x, p.y, p.z].map(n => n.toFixed(2)).join(', ');
 
-describe.skipIf(!existsSync(city))('the public bridge and ring in the packed city with the gate shut', () => {
-  let place: Place;
+describe.skipIf(!existsSync(city))('the public bridge and ring in the packed city', () => {
+  let shut: Place, open: Place;
   beforeAll(async () => {
     const file = JSON.parse(gunzipSync(readFileSync(city)).toString()) as Packed;
     undress(file, EVERY);
@@ -44,24 +45,29 @@ describe.skipIf(!existsSync(city))('the public bridge and ring in the packed cit
     const rows = JSON.parse(readFileSync(`src/zone/city/roofs/${now.city}.json`, 'utf8')) as RoofRow[];
     const solids = (geo.solids as Solid[]).filter(s => near(spread(s)));
     solids.push(...roofSolids(rows.filter(([, x, y, z]) => x > 36 && x < 174 && y > 210 && y < 280 && z > 65 && z < 168), file.palette, EVERY));
-    solids.push(...gate(true, walks()), ...makSolids(), lidSolid(), ...stair(), ...galleries(), ...letters(), ...court(), ...doors());
-    for (const id of ['new-tower', 'sunken-court', 'tower-stair', 'letter-walk', 'hanging-galleries', 'door-room'])
+    solids.push(...makSolids(), lidSolid(), ...stair(), ...galleries(), ...letters(), ...court(), ...doors(),
+      ...stationSide({ phone: false }).ground.solids);
+    for (const id of ['new-tower', 'sunken-court', 'tower-stair', 'letter-walk', 'hanging-galleries', 'door-room', 'station-road-bridge'])
       solids.push(...await bodiesOf(id));
-    place = new Place(await Physics.create(), { ...geo, solids, spawn: stops.bench });
+    const world = async (locked: boolean) => new Place(await Physics.create(), {
+      ...geo, solids: [...solids, ...gate(locked, walks())], spawn: stops.bench,
+    });
+    shut = await world(true); open = await world(false);
     const half = M.cellSize / 2;
     for (const [id, tris] of unpackLand(new Uint8Array(gunzipSync(readFileSync(`src/zone/city/land/${now.city}.land`))).buffer))
-      if (near({ ...cellMid(id), hx: half, hy: half, hz: half })) place.phys.addStatic([], tris);
-    place.phys.step(); place.phys.refreshQueries();
+      if (near({ ...cellMid(id), hx: half, hy: half, hz: half }))
+        for (const place of [shut, open]) place.phys.addStatic([], tris);
+    for (const place of [shut, open]) { place.phys.step(); place.phys.refreshQueries(); }
   }, 60_000);
-  afterAll(() => place?.phys.world.free());
+  afterAll(() => { shut?.phys.world.free(); open?.phys.world.free(); });
 
-  function walker(start: Vec) {
+  function walker(start: Vec, place = shut) {
     const pad = new KitPad(), look = { yaw: 0, pitch: 0 }, hero = new Climber(place, { ...start }, 0);
     const tick = () => { pad.now += M.tick; hero.tick(pad, look); place.phys.step(); };
     const rest = (n: number) => { pad.world(0, 0, look); for (let i = 0; i < n; i++) tick(); };
     rest(36);
     const hp = hero.vital.hp;
-    const go = (p: Vec, jump = false, hard = .72, hold = false) => {
+    const go = (p: Vec, jump = false, hard = .72, hold = false, locked = false) => {
       if (jump) {
         if (hold) pad.press('jump'); else pad.tap('jump');
       }
@@ -72,6 +78,10 @@ describe.skipIf(!existsSync(city))('the public bridge and ring in the packed cit
       const where = label(hero.pos) + ' at ' + label(p);
       expect(hero.grounded, where).toBe(true);
       expect(hero.vital.hp, where).toBe(hp);
+      if (locked) {
+        expect(d, where).toBeGreaterThan(1.2);
+        return;
+      }
       if (jump && hold) {
         // A held umbrella can carry him over the lid. The painted
         // direction leads onto the stair with an open path back.
@@ -85,6 +95,30 @@ describe.skipIf(!existsSync(city))('the public bridge and ring in the packed cit
     };
     return { go, hero, stop: () => place.phys.removeBody(hero.cap.body) };
   }
+
+  test('both locks stop the route before the story opens them', () => {
+    const west = walker({ x: 74.04, y: 250.1, z: 140 });
+    const east = walker({ x: 166.9, y: 250.1, z: 139.68 });
+    try {
+      west.go({ x: 82, y: 250.05, z: 140 }, false, .72, false, true);
+      east.go(stops.brass, false, .72, false, true);
+      expect(west.hero.pos.x).toBeLessThan(76.45);
+      expect(east.hero.pos.x).toBeGreaterThan(164.17);
+    } finally { west.stop(); east.stop(); }
+  });
+
+  test('after the opening, go the long way round to the matching cuts on door seven', () => {
+    const w = walker(stops.table, open);
+    try {
+      for (const [x, z] of [[75.02, 141.3], [74.98, 136.3], [71.94, 134.71]]) w.go({ x, y: 250.09, z });
+      for (let n = 17; n <= 30; n++) w.go(at(n, 0, 3, .05));
+      w.go({ x: 166.27, y: 250.08, z: 135.39 });
+      w.go({ x: 166.9, y: 250.08, z: 139.68 });
+      w.go({ x: 162.86, y: 250.08, z: 139.41 });
+      expect(Math.hypot(w.hero.pos.x - stops.brass.x, w.hero.pos.z - stops.brass.z)).toBeLessThan(1.24);
+      expect(w.hero.jumps).toBe(0);
+    } finally { w.stop(); }
+  });
 
   test.each([[true, false], [true, true], [false, true]])('Saan’s delivery and return with shelf %s and letter %s', (shelf, letter) => {
     const path = circuit(shelf, letter).path.map(p => p.at);
