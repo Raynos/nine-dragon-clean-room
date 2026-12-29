@@ -52,7 +52,7 @@ export function lanes(o: Zone, streets: readonly Lane[]): Running {
       } else game.sound('table_tap', at);
     };
     return {
-      id: work.id + '/' + t.occurrence + '/' + t.step, at, word: t.word, waits: 6, reach: 2.25,
+      id: work.id + '/' + t.occurrence + '/' + t.step, at, word: t.word, waits: t.waits ?? 6, reach: 2.25,
       hold: direct ? t.hold : undefined,
       press() {
         if (!active || !o.calm || (open && !open())) return;
@@ -118,7 +118,7 @@ export function lanes(o: Zone, streets: readonly Lane[]): Running {
       if (list.length === 1) return list[0];
       const { id, at } = list[0];
       return {
-        id, at, word: list[0].word + '…', waits: 6, reach: 2.25,
+        id, at, word: list[0].word + '…', waits: Math.min(...list.map(q => q.waits ?? 6)), reach: 2.25,
         press() {
           if (!active || !o.calm) return;
           o.menu((shut) => ({

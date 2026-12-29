@@ -5,9 +5,11 @@ import type { Turn, Work } from '../work';
 
 const at = (x: number, z: number, y = 250.03) => ({ x, y, z });
 export const stops = {
-  bundle: at(-9.7, 144.8), pole: at(-5.6, 129.25), turn: at(1, 131.62), hall: at(1, 135.75, 250.11),
+  // Stand beside the poles, clear of the bearers. From the near side of the
+  // west pillar the crown and the measuring screen fit in the same view.
+  bundle: at(-10.8, 143.77), pole: at(-4.31, 130.46), turn: at(-.3, 130.06), hall: at(1, 135.18, 250.11),
   eaves: at(-4, 131.75), bench: at(-4.68, 137.2, 250.11),
-  net: at(4.65, 119.8, 231.58), market: at(8.8, 108.65, 226.05),
+  net: at(4.38, 118.68, 231.58), market: at(8.8, 108.65, 226.05),
   tea: at(-12.77, 90.33), fruit: at(-6, 100.15), fryer: at(-12.8, 106.5), torn: at(-12.8, 119.6),
   // Under the first lamp by the gorge, then one pace out from Kwan in the tailors' lane.
   gate: at(-9, 86), terrace: at(-39, 173, 250.15), tailor: at(-22.66, 197.4, 250.15),
@@ -23,7 +25,7 @@ export const SILK = 'secret/dragon-gate/programme';
 
 const timing: Turn = {
   at: 'turn', word: 'Turn together', manual: true,
-  hint: 'Stand between the front pillars. Sing lowers the jaw. Turn when the shadow of the crown drops below the gold band.',
+  hint: 'Stand by the pillar with the screen. Sing lowers the jaw. Turn when the shadow of the crown drops below the gold band.',
   acts: [
     { label: 'Steady', tryAgain: '“He’d take the door with him! Wait for the whole crown to clear the gold.”' },
     { label: 'Turn', next: 'keep', load: 'through', who: 'Sing' },
@@ -64,12 +66,12 @@ const oranges: Work = {
   id: FRUIT, name: 'Fruit by the net', kind: 'job', again: 420, first: 'take',
   turns: {
     take: {
-      at: 'net', word: 'Catch the loose fruit',
+      at: 'net', word: 'Catch the loose fruit', waits: -1,
       hint: '“A whole tray with one soft side. Go down one flight and ask what they’ll give me for it.”',
       acts: [{ label: 'Carry the bruised oranges', next: 'supper', load: 'oranges', who: 'Lai' }],
     },
     supper: {
-      at: 'market', word: 'Trade the tray',
+      at: 'market', word: 'Trade the tray', waits: -1,
       hint: 'Cross the striped canvas to the iron stair. Go down to the Night Market counter at its foot.',
       acts: [{ label: 'A hot supper for Lai', choice: 'supper', reply: '“Warm peel for the broth. The good halves go in the buns.”' }],
     },

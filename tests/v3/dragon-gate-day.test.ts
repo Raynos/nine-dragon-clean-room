@@ -1,5 +1,7 @@
 import { expect, test } from 'vitest';
-import type { Lane } from '../../src/zone/neighbourhood/lanes';
+import { lanes as orders, type Lane } from '../../src/zone/neighbourhood/lanes';
+import type { Offer, Zone } from '../../src/zone/open';
+import { wayUp } from '../../src/one/m1/return-way';
 import { settle, take, turn } from '../../src/zone/neighbourhood/work';
 import { streetLife } from '../../src/zone/street-life';
 import { SaveShelf } from './saves/shelf';
@@ -8,6 +10,32 @@ import { CART, FRUIT, HANDLE, PARADE, SILK, TORN } from '../../src/zone/neighbou
 const key = 'tale/dragon-gate/head';
 const lanes = Object.values(import.meta.glob<Lane>('../../src/zone/neighbourhood/*/orders.ts', { eager: true, import: 'default' }));
 const gate = lanes.find(s => s.work.some(w => w.id === key))!;
+
+test('the rescue direction can stand right by the work on the net and the counter under it', () => {
+  const visit = new SaveShelf().visit(), life = streetLife(visit);
+  const fruit = gate.work.find(w => w.id === FRUIT)!;
+  // The tiny copies also have a prompt at the market counter after this ending.
+  life.start(key, { occurrence: 1, step: 'keep' });
+  life.finish(key, 1, { result: 'won', choice: 'eaves' });
+  let list: readonly Offer[] = [];
+  const job = orders({
+    visit, near: () => true, mmo: { log() {} },
+    offers: (all: Offer[]) => { list = all; },
+  } as unknown as Zone, [gate]);
+  for (const stop of ['net', 'market']) {
+    const q = list.find(o => o.id.startsWith(FRUIT + '/'))!;
+    expect(q.at).toBe(gate.stops[stop]);
+    // Half a pace off the foot of the stair, the direction points back under it.
+    const foot = stop === 'net' ? q.at : { ...q.at, x: q.at.x - .55 };
+    const p = wayUp(foot)!.at, d = Math.hypot(p.x - foot.x, p.y - foot.y, p.z - foot.z);
+    expect(d).toBeLessThan(6);
+    expect(d).toBeGreaterThan(q.waits ?? -1);
+    if (stop === 'net') {
+      take(life, fruit, turn(life, fruit, 0)!, 0, 0);
+      job.tick?.(3);
+    }
+  }
+});
 
 test('the Gate offers a repaired head, recurring hand deliveries and a clue reaching the original roof find', () => {
   expect(gate?.name).toBe('Dragon Gate Square');
