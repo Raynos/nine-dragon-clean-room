@@ -388,6 +388,7 @@ describe.skipIf(!existsSync(city))('Engine Row in free play', () => {
     fight.dens.add(camp({ ...den, foes: den.bands[0]! }));
     pad.now += M.tick; fight.tick(pad, look);
     const pair = fight.dens.of(PINS), turns = [0, 0], last = pair.map(m => ({ ...m.pos }));
+    const samples = pair.map(m => [m.pos.z]);
     expect(pair).toHaveLength(2);
     try {
       for (let n = 0; n < 45 * 60; n++) {
@@ -398,11 +399,22 @@ describe.skipIf(!existsSync(city))('Engine Row in free play', () => {
             throw new Error(`Patrol broke on tick ${n} at ${here(foe.pos)}, ${foe.st}`);
           }
           Object.assign(was, foe.pos);
+          if ((n + 1) % 30 === 0) samples[i].push(foe.pos.z);
           if (turns[i] === 0 && foe.pos.z > from.z + den.walks!.by.z - .8) turns[i] = 1;
           if (turns[i] === 1 && foe.pos.z < from.z + .8) turns[i] = 2;
         }
       }
       expect(turns).toEqual([2, 2]);
+      // As in the page walk, use distance travelled even on the six-second windows
+      // straddling the turnaround. Keep both signed differences for the straight runs.
+      for (const path of samples) {
+        const steps = path.slice(1).map((v, i) => Math.abs(v - path[i]));
+        const six = path.slice(12).map((v, i) => v - path[i]);
+        expect(Math.max(...six)).toBeGreaterThan(2);
+        expect(Math.min(...six)).toBeLessThan(-2);
+        for (let i = 0; i < six.length; i++)
+          expect(steps.slice(i, i + 12).reduce((a, b) => a + b, 0), 'at ' + i / 2 + ' s').toBeGreaterThan(2);
+      }
     } finally { dispose(); }
   }, 30_000);
 });

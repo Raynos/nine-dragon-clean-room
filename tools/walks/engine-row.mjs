@@ -1,6 +1,8 @@
 // Engine Row, for somebody of level 19: he comes by the travel stop, has tea, trades with the smith in the yard, carries a pin up to engine five's deck by the
 // lift that the wheel pulls, and beats the men at the gate, the students past the last wheel and the company's fitter, who walks up and down. He opens what lies
 // hidden, the page is closed and opened again, and he leaps at the rails.
+import { round } from '../v3/engine-round.mjs';
+
 export const save = 'after-mission-6', as = { level: 19, coins: 900 }, brings = ['src/zone/parts/jobs.ts'];
 /** the boards; engine five's deck */ const Y = 450.12, D = 'engine-row', DECK = 463.6;
 
@@ -32,9 +34,9 @@ export default [
     v = await w.until((q) => q.use, 5); w.check('he can hand it over', v.use === 'Hand over the pin', `${w.text(v)}; ${await tasks(w)}`); await w.key('KeyE'); v = await w.until((q) => q.coins > was, 6); w.check('the pin is paid', v.coins > was, `${was} to ${v.coins}`);
   }],
   ['gate', 110, async (w) => { await well(w); await takes(w, 'gate-list'); await watch(w, `${D}.gate`); await w.gang(`${D}.gate`, [-236.4, Y, -110.6], w.SOUTH, { men: 3 }); await seen(w); }],
-  ['patrol', 150, async (w) => {
-    await well(w); await takes(w, 'pins-stay'); await w.put([-226.4, Y, -165.6], w.NORTH, 1500); const where = () => w.p.evaluate((den) => window.one.game.fight.dens.of(den).filter((m) => m.alive).map((m) => m.pos.z), `${D}.pins`); const a = await where(); await w.wait(6000); const b = await where();
-    w.check('the fitter walks his round', a.length === 2 && b.length === 2 && Math.abs(a[0] - b[0]) > 2, `${JSON.stringify(a)} ${JSON.stringify(b)}`); await w.gang(`${D}.pins`, [-226.7, Y, -169.6], w.NORTH, { men: 2, most: 100 });
+  ['patrol', 210, async (w) => {
+    await well(w); await takes(w, 'pins-stay'); await round(w);
+    await w.gang(`${D}.pins`, [-226.7, Y, -169.6], w.NORTH, { men: 2, most: 100 });
   }],
   ['students', 130, async (w) => { await well(w); await takes(w, 'no-wind'); await w.gang(`${D}.yard`, [-233.6, Y, -212.4], w.NORTH, { men: 3 }); }],
   ['finds', 60, async (w) => { await well(w); await w.find([-238.1, Y, -161.9], -2.4, 'case behind the meter house'); await w.find([-240, Y, -225], -2.4, 'bundle where the rock ends'); await w.find([-240.1, Y, -114.4], w.WEST, 'bundle by the sails'); }],
