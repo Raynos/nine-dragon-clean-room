@@ -20,6 +20,10 @@ node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/posted" brass desktop
 node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/checks" linen portrait
 ```
 
+## Space for two hands
+
+On the next trip to the steamer the old [pile in front of Pak](public/market-bench-before.jpg) had moved [behind his working arm](public/market-bench-after.jpg). Both stacks still contain the same stock. The [view back towards the hoist](public/market-bench-side.jpg) catches Pak pointing to its next stop, with the grey spoon still on the blue cloth. His terrace duty now includes ten in the morning and leaves him time to walk back up the six flights before noon. The measured trip checks each step against the [joined ground](../../../../../tests/v3/west-market-walk.test.ts).
+
 ## A different kind of witness
 
 The [duel check](../../../../../tests/v3/west-market-luk.test.ts) keeps one Luk on the floor through checking, calling, sitting and a challenge begun between updates. His map mark was three centimetres lower than his standing body on the test floor. His stool and pole supports now use the same measured height as his feet. When challenged he takes the pole back, with both cans on their ropes. The price he calls depends on which counter opened.
