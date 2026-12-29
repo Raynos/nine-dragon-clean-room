@@ -16,6 +16,21 @@ In [the original plan of a flat](../../../../../src/fronts/plain.ts), windows 0 
 
 Along a paired sill, look for the same painted frame under two different signs of use. A quilt on one side can sit beside a lowered blind. A louvred vent and the short shelf beside it belong to one kitchen. The [near view](../../../../../src/fronts/joinery.ts) gives each one a real opaque backing and a return to the frame. The [distant view](../../../../../src/fronts/middle.ts) uses its silhouette. The existing lamp, light level, curtain, room, figure and blackout still come from the pane. A view through the net never offers an action.
 
+### Comparing the private fronts on foot
+
+These are dry 18:30 views at 62° through the same lens in `bridge8b` and `bridge9`. Both builds have the same 229 physical cuts. The second includes [the household work at `4769a529`](../../../../../src/fronts/households.ts) alongside other changes to the streets. The counters below cover the whole frame. Use the isolated 259-cell comparison below to attribute a cost to the windows.
+
+| From the street | Before | After |
+| --- | --- | --- |
+| Unclaimed lane at (228, 405.53, −48.5) toward (231.612, 405.5, −48.918), 1440 × 900 | ![A flat band of closed windows under the shop sign](../field/architecture-home-b8-menders-d.jpg) | ![Shelf on the left, grille below the sign and a blind on the dark side](../field/architecture-home-b9-menders-d.jpg) |
+| Draws / triangles | 184 / 715,736 | 184 / 714,968 |
+| Riverside at (−76.5, 78.53, −125.5) toward (−76.384, 78.085, −129.314), 603 × 1311 | ![The mint curtain runs to the balcony floor](../field/architecture-home-b8-veranda-p.jpg) | ![An opaque wooden panel and stock behind the handrail](../field/architecture-home-b9-veranda-p.jpg) |
+| Draws / triangles | 66 / 362,912 | 66 / 367,933 |
+| Same balcony, 1311 × 603 | ![Three similar frames above the lane](../field/architecture-home-b8-veranda-l.jpg) | ![The blue end screen behind the washing and a second shelf behind the cage](../field/architecture-home-b9-veranda-l.jpg) |
+| Draws / triangles | 71 / 378,174 | 68 / 383,895 |
+
+At phone width the difference reads most clearly across the bottom of the mint curtain. The planter, clothes and balcony rails stay outside the partition. In landscape the bright gap on the far right still loses detail. The third façade remains dark at this hour. Test exposure against that edge before changing the light in the flats. Both orientations on the high lane had 98 draws and went from 392,693 to 398,143 triangles. The Riverside desktop frame rose from 557,096 to 559,458 at 109 draws.
+
 ## What a complete elevation can do
 
 At Black Streets, find the two low oil lamps between arches 14 and 15. There are seven landings at 12.7, 18, 26, 32, 39, 45 and 51 metres. Twelve households occupy the lower six. The crown is a vent. Look for nets, a balance, hanging canvas, a mail slot and the damp course at the low row. The [building](../../../../../src/districts/black-streets/sinkers.ts) keeps the private leaves closed.
