@@ -15,6 +15,8 @@ type Draw = (s: Shape) => void;
 type Change = (g: Group, time: number, hour: number) => boolean | void;
 export class Scenery {
   private readonly props: Props;
+  private readonly cleanups: (() => void)[] = [];
+  private readonly updates: ((now: number, hour: number) => void)[] = [];
   private readonly items: { group: Group; at: Vec; district: string; update?: Change; range: number }[] = [];
   constructor(readonly o: Zone, readonly life: Life) { this.props = new Props(o.game); }
 
@@ -24,13 +26,21 @@ export class Scenery {
     return group;
   }
 
+  /** Street-owned extras retire with these meshes, even after a failed warmup. */
+  onEnd(fn: () => void): void { this.cleanups.push(fn); }
+  each(fn: (now: number, hour: number) => void): void { this.updates.push(fn); }
   hand(id: string) { return atHand(this.o.visit, id); }
   ready(): Promise<void> { this.draw(); return this.props.readies(); }
   draw(): void {
     const { o } = this, time = o.visit.city.clock.now, hour = o.visit.hour;
+    for (const update of this.updates) update(time, hour);
     for (const { group, at, district, update, range } of this.items) {
       group.visible = o.near(at, range) && stands(district) && update?.(group, time, hour) !== false;
     }
   }
-  end(): void { this.props.stop(); }
+  end(): void {
+    this.updates.length = 0;
+    for (const leave of this.cleanups.splice(0)) leave();
+    this.props.stop();
+  }
 }

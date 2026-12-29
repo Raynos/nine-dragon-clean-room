@@ -24,6 +24,9 @@ export interface Turn {
   waits?: number;
   /** A local game (turning a pole, balancing a load) supplies the interaction and calls take. */
   manual?: true;
+  /** At this age of a delivery a neighbour offers a slower hand route.
+   * The original clock, including unloaded time, decides which turn applies. */
+  after?: { seconds: number; change: Partial<Omit<Turn, 'later' | 'after'>> };
   /** A direct action that first needs a piece of street machinery. */
   tool?: Tool;
   /** Subsequent turns of a recurring order. The saved occurrence fixes the goods, route
@@ -40,7 +43,7 @@ export interface Work {
   first: string;
   turns: Readonly<Record<string, Turn>>;
 }
-export interface Ticket extends Turn { id: string; occurrence: number; step: string; started: boolean }
+export interface Ticket extends Turn { id: string; occurrence: number; step: string; started: boolean; late?: boolean }
 
 function variation(t: Turn, occurrence: number): Turn {
   const index = (occurrence - 1) % (1 + (t.later?.length ?? 0));
@@ -58,7 +61,9 @@ export function turn(life: Life, work: Work, now: number): Ticket | null {
   const occurrence = (old?.occurrence ?? 0) + (started ? 0 : 1);
   const step = started ? old.step : work.first, t = work.turns[step];
   if (!t) return null;
-  return { ...variation(t, occurrence), id: work.id, occurrence, step, started };
+  const current = variation(t, occurrence);
+  const late = started && current.after && now - old.at >= current.after.seconds;
+  return { ...current, ...(late ? { ...current.after!.change, late: true } : {}), id: work.id, occurrence, step, started };
 }
 
 interface Feedback { changed: boolean; reply: string }
@@ -66,7 +71,7 @@ interface Feedback { changed: boolean; reply: string }
 /** The caller may still have a button from an old menu. Resolve against today's order, never its copy. */
 export function take(life: Life, work: Work, ticket: Ticket, index: number, now: number): Feedback | null {
   const t = turn(life, work, now);
-  if (!t || t.id !== ticket.id || t.occurrence !== ticket.occurrence || t.step !== ticket.step || t.started !== ticket.started) return null;
+  if (!t || t.id !== ticket.id || t.occurrence !== ticket.occurrence || t.step !== ticket.step || t.started !== ticket.started || t.late !== ticket.late || t.at !== ticket.at) return null;
   const action = t.acts[index];
   if (!action) return null;
   if ('tryAgain' in action) return { changed: false, reply: action.tryAgain };
