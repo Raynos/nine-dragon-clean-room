@@ -128,8 +128,19 @@ export class SpringCamera {
 
   constructor(private phys: Physics) {}
 
+  private fresh = true;
   /** The next picture is a cut: the lens is simply there. For whoever puts him somewhere else, or takes the camera from somebody. */
-  cut(): void { this.steady.cut(); }
+  cut(): void {
+    this.steady.cut(); this.fresh = true;
+    // Don't bring the old room's ceiling, shoulder or unfinished search to a
+    // new doorway. Keep the player's turn and the shot asked for by the scene.
+    this.looking = null; this.seenAt = ''; this.outT = 0; this.out = NONE;
+    this.hid = this.lost = this.unseen = 0; this.vain.length = 0;
+    this.arm = this.over = this.relief = this.peek = this.side = this.slope = 0;
+    this.held.yaw = this.held.pitch = 0; this.cap = Infinity; this.tuck = null;
+    this.armCrowded = this.beside = this.clear = false;
+    Object.assign(this.going, { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, wasPitch: 0 });
+  }
 
   turn(dx: number, dy: number): void {
     if (dx || dy) { this.idle = 0; this.orbitWait = FOLLOW_IDLE; this.out = { ...this.out, round: 0 }; }
@@ -475,6 +486,12 @@ export class SpringCamera {
    * @param move movement input, including when a wall or train stops the hero
    */
   update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number }, move?: { x: number; y: number }): void {
+    const fresh = this.fresh;
+    if (fresh) {
+      this.fresh = false;
+      Object.assign(this.feet, feet);
+      this.going.was = this.yaw;
+    }
     this.t += dt;
     this.idle += dt;
     // (a fight's own turn waits until the stick rests, and one in progress ends on the first moving frame: he walks where the picture looks)
@@ -533,7 +550,10 @@ export class SpringCamera {
     const e = this.to;
     this.liftPoint(e, feet, pivot, pitch, this.over);
     const beside = this.side;
-    this.side = this.slide(e, feet.y, rx, rz, tall, dt);
+    // Start at the requested shot if it's available. The fight director
+    // and the search in a tight corner both need the spring right away.
+    const ready = fresh && !fights && !this.looking && !this.cramped;
+    this.side = this.slide(e, feet.y, rx, rz, tall, ready ? undefined : dt);
     if (this.tuck !== null && Math.abs(this.side) > this.tuck) { const step = .5 * M.runSpeed * dt; this.side = clamp(Math.sign(this.side) * this.tuck, beside - step, beside + step); }
     Object.assign(this.hub, e);
     const out = (side: number): void => { e.x = this.hub.x + rx * side; e.z = this.hub.z + rz * side; };
@@ -558,14 +578,14 @@ export class SpringCamera {
     // boom follow a receding surface at running speed. Return to the
     // spring as soon as there is room to draw the Courier again.
     const opening = recover && this.armCrowded ? Math.max(eased, this.arm + M.runSpeed * dt) : eased;
-    this.arm = Math.min(free, opening);
+    this.arm = ready ? free : Math.min(free, opening);
     e.x += (bx / len) * this.arm; e.y += (by / len) * this.arm; e.z += (bz / len) * this.arm;
     const lens = this.steady;
     // (where it should be he is seen: on its way there it does not slip into his coat, which would take him out of the picture)
     const least = CLEAR + 0.01, keeps = !this.aims && !this.placed && (this.keeps || (fights && this.stands(dt, feet, aspect))); this.keeps = this.fights = false;
     this.beside = keeps && this.off(e, feet) < least + 0.02 && this.aside(e, feet, least + 0.15); if (!this.beside) this.step = 0;
     const shown = this.clear && this.off(e, feet) > least;
-    this.holds(dt, lens.eye, feet, aspect, pitch, keeps); const { held } = this;
+    this.holds(dt, fresh ? e : lens.eye, feet, aspect, pitch, keeps); const { held } = this;
     lens.step(dt, e, this.yaw + held.yaw, clamp(pitch + held.pitch + this.peek, -1.4, 1.4), feet, this.shoulder, this.hub, this.thumb, (p) => this.open(this.shoulder, p), this.behind || free < len - 0.05, (at) => {
       const d = this.off(at, feet);
       if (!shown || d >= least || d < 1e-3) return null;
