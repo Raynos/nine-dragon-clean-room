@@ -34,3 +34,23 @@ The walk at 205.9 on the old crossbeam (x = 93.5–96.5) gives only half a metre
 ## What must be compared
 
 The [three original frames](../CITY.md#the-two-cells-at-211-m) are at (80.5, 211.05, −2) and (100, 211.05, −5). The pavilion came from seed 855 of the roof kit, the arbour from 564 and the tin cooler from 538. All three are part of the old scatter. Replace those physical rows with authored structures before adding the meal apparatus. Check east, west, bend, overhead, below, both stops at night, cut, restored power and the Kitchen Line return. A graph sample cannot sign any of those views.
+
+## Built crossing
+
+A cook now sends a bowl back up the line. Follow the chipped glaze to the hatch, find the bent pin below the walk and work the brake. The choice changes who can ride. The sling has real stops in both directions and the web at 202.9 m has a way back up. The brake, lower line, steam, hatch, shoes and shutters follow the delivery or the time of day.
+
+| Approach | View at street height | Draws | Triangles | Page / whole frame |
+| --- | --- | ---: | ---: | ---: |
+| 80.5, 211.05, −2 facing east | [Across the line](meal-rail/east-d.jpg) | 161 | 0.99 M | 4.8 / 9.4 ms |
+| 100, 211.05, −5 facing west | [Around the bend](meal-rail/bend-d.jpg) | 259 | 1.65 M | 5.9 / 10.9 ms |
+| 60, 211.05, −0.25 facing 178° | [Kitchen end](meal-rail/kitchen-d.jpg) | 142 | 0.70 M | 4.7 / 9.5 ms |
+
+![Walking east past the delivery line](meal-rail/east-d.jpg)
+
+The views were staged on the desktop WebGPU build after `4a06ef2b` at 1440 × 900 with the HUD off. The camera is 8° down at 1.15 zoom, settled for 1.5 s. These are individual measurements. The later hatch, fan and last meal changes in `f7cb81dc` need a fresh comparison.
+
+### Falls and returns
+
+The drop probe identified 205 edges. It launched at 138, omitted 11 house walls and 56 drops under 2 m. It recorded 19 net catches, 12 short drops of 2–6 m, two walk-ons, three non-moves and 23 resets. No deaths, continuing falls or traps were observed. Seven samples lacked a mapped floor on the earlier navigation file, including the end of the new web at (69.5, 202.9, 7). Retain those for a repeat against the joined file. The separate rail probe held at all 31 protected pieces. In free roam 27 could be jumped. Do not count resets as recoveries.
+
+For mechanical coverage run `node tools/test.mjs tests/v3/meal-{rail,sling,orders,hatch}.test.ts`. Keep the public crossing, both sling states, release, lunch, night and the crossing below the road distinct in a repeat.
