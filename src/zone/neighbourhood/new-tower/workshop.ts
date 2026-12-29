@@ -100,11 +100,11 @@ export const rubbing: Work = {
       at: 'kite', word: 'Read the caught kite',
       hint: 'Its tail is stuck under the chip in the rail. The paper is folded like the top of a crate.',
       acts: [{ label: 'Turn up the tail', next: 'up',
-        reply: 'A charcoal arrow. One landing higher, turn into the yard on the west. Climb the crates in the near corner by the next flight.' }],
+        reply: 'One landing up, turn west into the yard. Follow the tail on the ground. A short hop east, towards the stair, lands on the marked lid.' }],
     }),
     up: outside({
       at: 'crate', word: 'Copy the mark on the lid',
-      hint: 'Up the third flight, turn west into the yard. Climb the cartons nearest the stair.',
+      hint: 'On the third landing turn west. Follow the torn tail, then tap jump towards the stair to reach the high carton.',
       acts: [{ label: 'Press the paper down', next: 'finger', load: 'lid',
         reply: 'Two charcoal strokes like a child’s fingers walking. Follow Letter Walk east past the paper shop. A child is drawing by the rail.' }],
     }),
