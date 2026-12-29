@@ -30,7 +30,13 @@ export function holder(): { /** the choices that did not go */ unmade: string[];
 /** From now on he plays, picture by picture. Gives back how to ask him, and how to make him stop */
 export function byKeys(who: Plays, where: Where = () => { const { run } = (window as unknown as { one: Page }).one; return { id: run.beat?.id ?? '', on: run.phase === 'on', over: run.over || run.phase === 'over' }; }): { told(): Told; stop(): void } {
   /** (on a phone every press is a finger where a thumb finds it, and the lens is turned by one: by-fingers.ts) */ const glass = matchMedia('(pointer: coarse)').matches ? fingers() : null;
-  const sends = glass?.sends ?? ((c: string, on: boolean): void => { window.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true })); }), turns = glass?.turns ?? ((cam: { yaw: number; pitch: number }, yaw: number, pitch: number): void => { cam.yaw += yaw; cam.pitch += pitch; });
+  const sends = glass?.sends ?? ((c: string, on: boolean): void => {
+    // Browser keys originate at the current focus. The title's recovery
+    // handler checks whether the target belongs to its own button group.
+    const target = document.activeElement ?? document.body;
+    target.dispatchEvent(new KeyboardEvent(on ? 'keydown' : 'keyup', { code: c, key: c, bubbles: true, cancelable: true }));
+  });
+  const turns = glass?.turns ?? ((cam: { yaw: number; pitch: number }, yaw: number, pitch: number): void => { cam.yaw += yaw; cam.pitch += pitch; });
   const one = (): Page => (window as unknown as { one: Page }).one, down = new Set<string>(), had = new Map<string, number>(), since = new Map<string, number>(), tries: Record<string, number> = {}, took: Record<string, number> = {}; let n: Now | null = null, was: unknown = null, wasIn = '', talk = 0, keys = 0, t = 0, broke: string | null = null, going = true; const choice = holder();
   const key = (c: string, on: boolean): void => { if (on === down.has(c)) return; if (on) down.add(c); else down.delete(c); sends(c, on); keys++; };
   const free = (): void => { for (const c of [...down]) key(c, false); had.clear(); since.clear(); };
@@ -44,7 +50,7 @@ export function byKeys(who: Plays, where: Where = () => { const { run } = (windo
     }
   };
   function step(): void {
-    t += DT; const o = one(), g = o?.game, p = o?.playing; if (!g || !p || o.veiled || !where().on) { free(); return; }
+    t += DT; const o = one(), g = o?.game, p = o?.playing; if (!g || !p || o.veiled || document.hidden || !where().on) { free(); return; }
     // (the beat has its name before it is there: while its files come, `now` is null. Whoever began then found no fight, and stood beside Brother Shek for 200 s, going only where he was led. 24 December 2026)
     if ('now' in p && (p as { now?: unknown }).now === null) { free(); return; }
     const { id } = where(); if (p !== was || id !== wasIn) { was = p; wasIn = id; free(); tries[id] = (tries[id] ?? 0) + 1; n = now(id, g, p, tries[id]! - 1, { yaw: g.cam.yaw, pitch: g.cam.pitch }); who.begins(n); }
