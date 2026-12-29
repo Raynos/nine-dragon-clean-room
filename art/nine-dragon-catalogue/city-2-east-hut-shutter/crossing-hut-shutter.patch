@@ -1,0 +1,72 @@
+diff --git a/src/zone/city/roof-shapes.ts b/src/zone/city/roof-shapes.ts
+index 7deaa2c..894a90b 100644
+--- a/src/zone/city/roof-shapes.ts
++++ b/src/zone/city/roof-shapes.ts
+@@ -279,7 +279,29 @@ export function drawn(s: Shape, [kind, x, y, z, deg, no, long = 0]: RoofRow): bo
+   const look = LOOK[KINDS[kind]!.name]; if (!look) return false; s.at([x, y, z], deg, () => look(s, dice(no * 7 + 13), no, long)); return true;
+ }
+ /** all of these in one piece */
+-export function things(rows: readonly RoofRow[]): THREE.BufferGeometry { const s = new Shape(); for (const r of rows) drawn(s, r); return whole(s.build()); }
++export function things(rows: readonly RoofRow[], crossingHut = false): THREE.BufferGeometry {
++  const s = new Shape();
++  for (const r of rows) {
++    drawn(s, r);
++    if (crossingHut && r.length === 6 && r[0] === 0 && r[1] === 90.3 && r[2] === 211 && r[3] === .7 && r[4] === 0 && r[5] === 319) {
++      s.at([r[1], r[2], r[3]], r[4], () => {
++        // The west face is a solid wall. This is shallow cladding over it, not an open window.
++        const deep = dyed([.048, .051, .049], { grime: .65, wet: .16 });
++        const slate = p('metal-flaking', [1.15, 1.13, 1.05], { grime: .72, wet: .25 });
++        const trim = p('wood-dark', [1.48, 1.3, 1.02], { grime: .52, wet: .18 });
++        s.box([-2.035, .92, -.82], [-2.001, 2.06, .81], deep, { skip: 'X' });
++        for (const z of [-.83, -.028, .78]) s.box([-2.074, .9, z], [-2.031, 2.10, z + .05], trim, { skip: 'X' });
++        for (const y of [1.00, 1.18, 1.36, 1.54, 1.72, 1.90]) for (const z of [-.76, .04]) {
++          s.box([-2.051, y, z], [-2.033, y + .095, z + .68], slate, { skip: 'X' });
++          s.box([-2.064, y + .075, z], [-2.050, y + .094, z + .68], IRON, { skip: 'X' });
++        }
++        s.box([-2.12, .895, -.87], [-2.001, .955, .87], trim, { skip: 'X' });
++        s.box([-2.097, 2.067, -.86], [-2.001, 2.132, .86], slate, { skip: 'X' });
++      });
++    }
++  }
++  return whole(s.build());
++}
+ /** what hangs on their lines: real shirts, trousers and sheets that move in the wind (washing.ts) */
+ export function clothes(rows: readonly RoofRow[]): THREE.BufferGeometry {
+   const c = new Green(); for (const [kind, x, y, z, deg, no] of rows) { if (KINDS[kind]!.name !== 'washing') continue; const a = deg * Math.PI / 180, at = (l: number): V3 => [x + l * Math.cos(a), y + 2.035, z - l * Math.sin(a)]; line(c, null, at(-2.3), at(2.3), { seed: no * 7 + 3, near: 0, sag: 0 }); } return whole(c.build());
+diff --git a/src/zone/city/shapes-worker.ts b/src/zone/city/shapes-worker.ts
+index 77ab09f..b60ca6f 100644
+--- a/src/zone/city/shapes-worker.ts
++++ b/src/zone/city/shapes-worker.ts
+@@ -8,8 +8,8 @@ import { roomsOf } from './cuts';
+ 
+ const all = import.meta.glob<Shapes>('../../districts/*/shapes.ts', { import: 'shapes' });
+ const post = (a: Answer, own: Transferable[] = []): void => { (self as unknown as { postMessage(a: Answer, own: Transferable[]): void }).postMessage(a, own); };
+-const roofs = async ({ n, roofs: rows, what }: RoofWish): Promise<void> => {
+-  try { const { clothes, things } = await import('./roof-shapes'), made = plain(what === 'things' ? things(rows) : clothes(rows)); post({ n, roofs: made }, [made.index.buffer, ...made.attrs.map((a) => a.array.buffer)] as ArrayBuffer[]); } catch (e) { post({ n, wrong: String(e) }); }
++const roofs = async ({ n, roofs: rows, what, crossingHut }: RoofWish): Promise<void> => {
++  try { const { clothes, things } = await import('./roof-shapes'), made = plain(what === 'things' ? things(rows, crossingHut === true) : clothes(rows)); post({ n, roofs: made }, [made.index.buffer, ...made.attrs.map((a) => a.array.buffer)] as ArrayBuffer[]); } catch (e) { post({ n, wrong: String(e) }); }
+ };
+ self.onmessage = async ({ data }: MessageEvent<Wish | RoofWish>) => {
+   if ('roofs' in data) return roofs(data);
+diff --git a/src/zone/city/shapes.ts b/src/zone/city/shapes.ts
+index 46e4e36..34affd9 100644
+--- a/src/zone/city/shapes.ts
++++ b/src/zone/city/shapes.ts
+@@ -86,7 +86,7 @@ export interface Wish extends For { id: string; n: number; done: readonly string
+ /** in the worker, before it draws: the same cards as on the page. A district may ask whether its neighbour is open */
+ export function asThere({ done, fence }: Pick<Wish, 'done' | 'fence'>): void { settle((m) => done.includes(m)); if (!fence) for (const c of CARDS) Object.assign(c, { open: undefined }); }
+ /** things on roofs as they look from near by, or the clothes on their lines (roof-shapes.ts) */
+-export interface RoofWish { n: number; roofs: readonly RoofRow[]; what: 'things' | 'clothes' }
++export interface RoofWish { n: number; roofs: readonly RoofRow[]; what: 'things' | 'clothes'; crossingHut?: true }
+ export interface Answer { n: number; made?: Packed; roofs?: Plain; wrong?: string }
+ 
+ interface Waits { yes(a: Answer): void; no(e: Error): void }
+@@ -110,7 +110,7 @@ function sendsOnce(wish: (n: number) => Wish | RoofWish, phone: boolean): Promis
+ }
+ const asks = async (id: string, { phone, breaks }: For): Promise<Packed> => (await sends((n) => ({ id, phone, ...(breaks && { breaks }), n, done: settledBy(), fence: FENCE }), phone)).made!;
+ /** see RoofWish. Without a worker there is none of it, and the plain boxes stay */
+-export const roofsDrawn = async (roofs: readonly RoofRow[], what: RoofWish['what'], phone: boolean): Promise<THREE.BufferGeometry> => drawn((await sends((n) => ({ n, roofs, what }), phone)).roofs!);
++export const roofsDrawn = async (roofs: readonly RoofRow[], what: RoofWish['what'], phone: boolean): Promise<THREE.BufferGeometry> => drawn((await sends((n) => ({ n, roofs, what, ...(!phone && what === 'things' && new URLSearchParams(globalThis.location?.search ?? '').get('crossingHut') === 'shutter' ? { crossingHut: true as const } : {}) }), phone)).roofs!);
+ /** the districts whose shapes are here */
+ export const drawnNow = (): string[] => [...new Set([...made.keys()].map((k) => k.split(' ')[0]!))];
+ /** he is far from it: up to 60 MB each, and the worker draws them again if he comes back */

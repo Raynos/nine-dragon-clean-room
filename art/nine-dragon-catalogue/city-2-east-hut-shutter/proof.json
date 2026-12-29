@@ -1,0 +1,259 @@
+{
+  "row": 263,
+  "sourceRow": [
+    0,
+    90.3,
+    211,
+    0.7,
+    0,
+    319
+  ],
+  "cell": "6 21 0",
+  "cellRows": 3,
+  "stockTriangles": 2434,
+  "trialTriangles": 2734,
+  "cellTriangles": [
+    3122,
+    3422
+  ],
+  "added": 300,
+  "stockHash": "ec6d5aa0172851c5f38ce25d61ac078ffae8c065b3e63b10f1db802c2cd40334",
+  "trialHash": "61dc7cbcc81eed9495c55764ec611d26cb041380332b0e66cdb0332729bed026",
+  "baselineByteIdentical": true,
+  "stockArrayPrefixPreserved": true,
+  "neighborPhoneClothesUnchanged": true,
+  "collisionGrade": "No collider writes; tested additions strictly render-only and within the 0.122 m wall band.",
+  "requests": [
+    {
+      "n": 1,
+      "roofs": [
+        [
+          0,
+          90.3,
+          211,
+          0.7,
+          0,
+          319
+        ]
+      ],
+      "what": "things"
+    },
+    {
+      "n": 2,
+      "roofs": [
+        [
+          0,
+          90.3,
+          211,
+          0.7,
+          0,
+          319
+        ]
+      ],
+      "what": "things",
+      "crossingHut": true
+    },
+    {
+      "n": 3,
+      "roofs": [
+        [
+          0,
+          90.3,
+          211,
+          0.7,
+          0,
+          319
+        ]
+      ],
+      "what": "things"
+    },
+    {
+      "n": 4,
+      "roofs": [
+        [
+          0,
+          90.3,
+          211,
+          0.7,
+          0,
+          319
+        ]
+      ],
+      "what": "things"
+    },
+    {
+      "n": 5,
+      "roofs": [
+        [
+          0,
+          69.4,
+          211,
+          0.1,
+          180,
+          929
+        ]
+      ],
+      "what": "things"
+    },
+    {
+      "n": 6,
+      "roofs": [
+        [
+          0,
+          69.4,
+          211,
+          0.1,
+          180,
+          929
+        ]
+      ],
+      "what": "things",
+      "crossingHut": true
+    },
+    {
+      "n": 7,
+      "roofs": [
+        [
+          13,
+          -212.6,
+          362.1,
+          -206.4,
+          183,
+          532
+        ]
+      ],
+      "what": "clothes"
+    },
+    {
+      "n": 8,
+      "roofs": [
+        [
+          13,
+          -212.6,
+          362.1,
+          -206.4,
+          183,
+          532
+        ]
+      ],
+      "what": "clothes"
+    },
+    {
+      "n": 9,
+      "roofs": [
+        [
+          17,
+          85.54,
+          211,
+          3.14,
+          0,
+          58,
+          6
+        ],
+        [
+          17,
+          91.11,
+          211,
+          3.14,
+          0,
+          115,
+          5.1
+        ],
+        [
+          0,
+          90.3,
+          211,
+          0.7,
+          0,
+          319
+        ]
+      ],
+      "what": "things"
+    },
+    {
+      "n": 10,
+      "roofs": [
+        [
+          17,
+          85.54,
+          211,
+          3.14,
+          0,
+          58,
+          6
+        ],
+        [
+          17,
+          91.11,
+          211,
+          3.14,
+          0,
+          115,
+          5.1
+        ],
+        [
+          0,
+          90.3,
+          211,
+          0.7,
+          0,
+          319
+        ]
+      ],
+      "what": "things",
+      "crossingHut": true
+    }
+  ],
+  "replies": [
+    {
+      "n": 1,
+      "error": null,
+      "triangles": 2434
+    },
+    {
+      "n": 2,
+      "error": null,
+      "triangles": 2734
+    },
+    {
+      "n": 3,
+      "error": null,
+      "triangles": 2434
+    },
+    {
+      "n": 4,
+      "error": null,
+      "triangles": 2434
+    },
+    {
+      "n": 5,
+      "error": null,
+      "triangles": 2582
+    },
+    {
+      "n": 6,
+      "error": null,
+      "triangles": 2582
+    },
+    {
+      "n": 7,
+      "error": null,
+      "triangles": 69
+    },
+    {
+      "n": 8,
+      "error": null,
+      "triangles": 69
+    },
+    {
+      "n": 9,
+      "error": null,
+      "triangles": 3122
+    },
+    {
+      "n": 10,
+      "error": null,
+      "triangles": 3422
+    }
+  ]
+}
