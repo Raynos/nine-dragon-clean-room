@@ -1,6 +1,24 @@
 # The look kit
 
-The [V3 remake plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) and [street graphics brief](plans/NINE-DRAGON-CITY-SAGA/v3/CITY.md#paint-a-working-city) set the next visual targets. The 29 December planning pass added no renderer changes. Keep the existing receipts below as the baseline.
+The [V3 remake plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) and [street graphics brief](plans/NINE-DRAGON-CITY-SAGA/v3/CITY.md#paint-a-working-city) set the visual targets. Use the actual game at `8a68d5ad6` for the first [paired frames](plans/NINE-DRAGON-CITY-SAGA/v3/CITY.md#the-two-cells-at-211-m) and [playback](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/firstwalk.md).
+
+## V3 · Blue hour, 29 December 2026
+
+Keep the crooked silhouette, violet light in the shafts, the dry edges under cover, wet stone in the open, brushed brass, iron, cinnabar, steam and warm faces. At the Gate the hottest small lights belong to the dance. At 211 m keep the existing lantern and move the eye with a copper rim across the shadow behind it. Preserve the islands of quiet and the air between tiers. Use the existing time and weather for comparisons. No exposure change for a dark object until the light on that object has been inspected. No grading against mockups.
+
+| Bible | Work in the game | Starting values and rejection checks |
+| --- | --- | --- |
+| §1.2, §1.4 | Tier at boot and visible blocks | Inspect desktop and both touch layouts at DPR 2, including 402 × 874. Measure against 184 draws and 671k triangles on the handset and the [city budgets](plans/NINE-DRAGON-CITY-SAGA/v3/CITY.md#the-cost-of-a-street). Check world transforms and locked borders before using the 100/200 m block and 0.15/0.3 m error references. Count the whole block cost. |
+| §4.8 | Dragon Gate, static boarding band | 0.16 m wide, 0.02 m thick worn brass and cream. Check at playing distance and in motion. Never add collision to paint. |
+| §5.2, §5.5 | Gate, Engine Row, Wheel Makers and exposed street returns | Test real landings from both sides. Compare the 1.10 m rail with jump and lateral momentum, 1.08 m handrail plus top radius, 1.3 m post interval and 0.10 m width. Keep actual lift, hook and glide mouths. Rebuild affected walking columns after shape edits. |
+| §5.9 | Gate lookout, catch canopy and ironwork, high street repairs | Steel and canvas tied to the real landings. 1.05 m handrails at the lookout, 0.21 m courses, 2.2–4.8 m boards and 0.03 m lap, seeded by piece. Inspect the reverse, joints, ground under the canopy and far roof pattern. No new light pool. |
+| §4.9, §4.10, §5.11 | 211 m moving meal line and service walls | Give bowl and iron separate seeds, use two or three joined lengths, check both sides of the hatch, light at the window with a dim edge. Inspect parallax, backs, overbright panes and hardware passing through walls. |
+| §9.4 | SpringCamera and foreground sight lines | Inspect 2–15 m and 0.45 m setback. Keep the mask and pass-through sets aligned. Test visible obstructions separately from collisions. Keep walls solid. |
+| §9.5, §9.5b | First view, travel and lookout seats | Wide/tall 52°/74°, boom 4.3/5.1 m, shoulders 0.62/0 m, pivot 1.5/1.72 m, sphere 0.22 m, near 0.10 m, release 4.5/s. Sight along the lookout for all five seconds. Record occlusion every 0.25 s. Preserve look control, subject, story and reward. |
+| §10.8 | Street preview and loading | Keep the destination and one truthful bar over the existing gradient, opacity 0.52–0.86. Reject a stale street, invented progress, technical warnings in play and loss of a real retry. |
+| §10.14 | HUD, held decisions and action lists | Three passive elements, middle 30–70% by 22–75% clear, 2.5 s single notices. Start at 48/60 px keys, 66 px centres, 44 px touch minimum. Preserve 1.5 s decisions and 1.3 s then 2.5 s lever. Test release, focus loss and pause. Show four live worn slots before fitting a bow. No inactive shortcuts or lost claims. |
+
+These are starting values. Verify with the live candidate and independent eyes before signing any view. The V3 build uses Codex 6.3 teammates at the owner's request, one shared browser slot and one shared build and test slot. Keep the reviewer independent of the builder.
 
 **The proof page of this kit (`tools/look/`) now exists only on the tag `dead-drop`**: `git show dead-drop:tools/look/square.ts`.
 

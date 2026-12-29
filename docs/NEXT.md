@@ -4,7 +4,7 @@
 
 Start with the [remake plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) and [its first working session](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md#first-working-session). The first rows cover saves, the city baseline and the thirteen repairs. The [field atlas](plans/NINE-DRAGON-CITY-SAGA/v3/atlas.html) is a planning snapshot. Open it locally to inspect a floor or export a list.
 
-The previous implementation stopped on 26 December. This new brief is design work. The [review book](plans/NINE-DRAGON-CITY-SAGA/v3/REVIEW.md) distinguishes the reviewed game, later coach fix and unverified work. Keep the older known faults below until retested on a named build.
+Implementation resumed on 29 December. Start from the [save replay](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/saves.md), the [first walk](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/firstwalk.md) and the [look receipts](LOOK.md). The old title wiped a level-seven save and an ordinary forward walk dropped through the first car lookout on all three layouts. Keep both as regressions. The [review book](plans/NINE-DRAGON-CITY-SAGA/v3/REVIEW.md) distinguishes observed results from open questions. The handoff below is historical.
 
 ## December handoff
 

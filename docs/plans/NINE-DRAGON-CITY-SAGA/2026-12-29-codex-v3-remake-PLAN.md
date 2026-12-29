@@ -1,6 +1,6 @@
 # Nine Dragon City 九龍城 · V3 remake
 
-> **State:** Open, 29 December 2026 UTC. The [26 December handoff](../../NEXT.md#december-handoff) and [later coach fix](v3/REVIEW.md) describe the current game. No V3 remake row has passed. This plan succeeds [The city alive](2026-12-25-opus-v3-remaster-PLAN.md) and keeps its unfinished work visible.
+> **State:** In production, 29 December 2026 UTC. The [26 December handoff](../../NEXT.md#december-handoff) and [later coach fix](v3/REVIEW.md) describe the starting game. The [save replay](v3/evidence/saves.md) and [first walk](v3/evidence/firstwalk.md) record defects to close. A landed fix still needs independent verification. This plan succeeds [The city alive](2026-12-25-opus-v3-remaster-PLAN.md) and keeps its unfinished work visible.
 
 **Give a player who takes the wrong stair five minutes as good as the player who stays for the dragon dance.** They should remember the place, the people who needed them and the way back. They should be able to show a friend what changed.
 
