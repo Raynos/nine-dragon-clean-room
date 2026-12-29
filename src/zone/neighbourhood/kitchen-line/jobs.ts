@@ -73,7 +73,7 @@ export const windows: Work = {
       hint: 'Cover the bowl at ' + seats[i]!.stop + '.',
       acts: [{ label: 'Wrap', next: 'call', reply: 'Follow the steam up the two irons by the gate. Take the short brass cord east of the lift.' }] })),
     call: repeat(m => ({ at: 'cord', word: 'Call the window with ' + m.mark,
-      hint: 'Use the short cord to the right of the roof lift. Your window carries ' + m.mark + '.',
+      hint: 'On the roof, face the tracks. Find the short cord left of the round lift. Your window carries ' + m.mark + '.',
       acts: [{ label: 'Flag down the train', next: 'pass', reply: 'Hold the cord when your window opens. Late bowls go under the station clock.' },
         { label: 'Arrange a platform delivery', next: 'late' }] })),
     pass: repeat(m => ({ at: 'cord', manual: true, word: 'Pass the ' + m.name,
