@@ -14,6 +14,7 @@ import { HERE } from '../../sound/city';
 import { PAGE } from '../../sound/page';
 import type { RGB } from '../../town/clothes';
 import type { Doll } from '../../town/jobs';
+import { gateAt } from '../../zone/neighbourhood/dragon-gate/day';
 import { brings, street } from '../../zone/people';
 import { Drums } from './dragon-drums';
 import { atOnce, between } from '../../core/breath';
@@ -45,7 +46,7 @@ export const rises = (z: number): number => { const k = clamp((z - 131) / 12, 0,
 /** m from a pole's top to its foot, as it is drawn */ const POLE = 1.9;
 
 const p = new THREE.Vector3(), out = new THREE.Vector3();
-const both = (d: Doll, l: V, r: V): void => { const k = (d.rig.m.H + d.rig.m.sole) / 1.7; d.reach('armL', 'foreL', 'handL', p.set(l[0] * k, l[1] * k, l[2] * k), out.set(.6, -1, -.2)); d.reach('armR', 'foreR', 'handR', p.set(r[0] * k, r[1] * k, r[2] * k), out.set(-.6, -1, -.2)); };
+export const both = (d: Doll, l: V, r: V): void => { const k = (d.rig.m.H + d.rig.m.sole) / 1.7; d.reach('armL', 'foreL', 'handL', p.set(l[0] * k, l[1] * k, l[2] * k), out.set(.6, -1, -.2)); d.reach('armR', 'foreR', 'handR', p.set(r[0] * k, r[1] * k, r[2] * k), out.set(-.6, -1, -.2)); };
 type V = readonly [number, number, number];
 const CRIMSON: RGB = [.5, .045, .03], GOLD: RGB = [.62, .36, .07], DARK: RGB = [.05, .035, .035];
 interface One { a: Live; /** m behind the head; less than 0: before it */ back: number; aside: number; /** m he steps aside now */ step: number; /** m its pole is higher than usual */ lift: number }
@@ -76,12 +77,20 @@ export class Dragon implements Extra {
     const { pos } = this.game.hero; if (Math.hypot(pos.x - 1, (pos.y - FLOOR) * 1.5, pos.z - 122) > 85) { this.frees(); return; }
     const { goes, round, s, up } = stage(this.t), story = this.story; if (up > 0 && !this.game.hero.roams && this.game.light.film) { this.t = (round + 1) * ALL; this.at.puts(this.t, 0, 0); this.frees(); return; } this.past = Math.max(0, this.past - dt); const before = goes && !story && this.past <= 0 && this.stands; this.stood = before ? this.stood + dt : 0; if (this.stood > PACE.waits) { this.past = 9; this.stood = 0; }
     /* (at rest its time goes on, but not over the edge at which it sets off) */ const sets = up === 0 && this.t % ALL + dt >= PACE.rests && this.t % ALL < PACE.rests, halts = (goes && this.stood > 0) || (story && (up > 0 || sets)), trots = !round && goes && s < PACE.first;
-    if (!halts) this.t += dt * (trots ? PACE.trots / PACE.goes : 1); this.at.puts(this.t, dt, this.stood > 0 ? 1 : 0, halts, Math.abs(pos.y - FLOOR) < 1.6 ? pos : null, (this.game.camera as THREE.Camera | undefined)?.position ?? null); Object.assign(this.head.pos, this.at.all[0]!.a.pos); Object.assign(this.head.vel, this.at.all[0]!.a.vel);
+    const day = gateAt(this.game.scene);
+    const cart = day?.canCarry ? day.cartAt : null;
+    if (!halts) this.t += dt * (trots ? PACE.trots / PACE.goes : 1);
+    this.at.puts(this.t, dt, this.stood > 0 ? 1 : 0, halts, Math.abs(pos.y - FLOOR) < 1.6 ? pos : null, (this.game.camera as THREE.Camera | undefined)?.position ?? null, cart); Object.assign(this.head.pos, this.at.all[0]!.a.pos); Object.assign(this.head.vel, this.at.all[0]!.a.vel);
+    if (day) {
+      // A film can send a dancer home early. Only the unbroken final step unlocks the spare head.
+      if (goes && !stage(this.t).goes) day.afterDance();
+      day.crowded = goes && this.at.all.some(({ a }) => a.pos.z < 101 && Math.abs(a.pos.x + 6) < 2.6);
+    }
     if (goes && !halts) { if (!street.runs) { street.runs = this.head; this.ran = true; } if (this.seen !== round) { this.seen = round; street.turns?.(this.head.pos, 9); } } else this.frees();
   }
   private frees(): void { if (this.ran && street.runs === this.head) street.runs = null; this.ran = false; }
   draw(): void { const h = this.game.hero.pos, b = this.at.drummer, d = Math.hypot(h.x - b.x, (h.y - b.y) * 1.6, h.z - b.z), to = PAGE.audio?.into('ambience'); if (to) this.drums.plays(to.ctx, to.to, stage(this.t).up > .3 && !this.story, HERE.low ? d + 16 : d); }
-  stop(): void { this.frees(); this.gone(); this.drums.stop(); }
+  stop(): void { const day = gateAt(this.game.scene); if (day) day.crowded = false; this.frees(); this.gone(); this.drums.stop(); }
 }
 
 /** m between the lens and the body of one of its pieces: nearer than that it isn't drawn, and over the next hand's breadths it comes back. (He stood by the card tables, and it went through the picture for seconds as bands of orange) */ export const CLEAR = 1.2; const BACK = .4;
@@ -101,10 +110,25 @@ export class Moves {
   /** the same, its pieces drawn a few in each picture */ static async drawn(few = false): Promise<Moves> { return new Moves(few, await between(drawing(bearers(few) + 1))); }
   get drummer(): Vec { return this.all[1 + this.poles.length]!.a.pos; }
   private put(i: number, x: number, y: number, z: number, yaw: number, pitch = 0, roll = 0, tall = 1): void { this.m[i]!.compose(this.v.set(x, y, z), this.q.setFromEuler(this.e.set(pitch, yaw, roll)), this.n.set(1, tall, 1)); this.n.set(1, 1, 1); }
-  puts(t: number, dt: number, bows: number, halts = false, hero: Vec | null = null, eye: Vec | null = null): void {
-    const { s, up } = stage(t), rise = (back: number): number => rises(onRing(s - back).z); this.danced += dt * (.25 + .75 * up); this.bow += (bows - this.bow) * Math.min(1, dt * 3); const d = this.danced, bow = this.bow, y = (back: number): number => FLOOR + high(back, d, up) + rise(back) - bow * .55 * Math.max(0, 1 - back / 3) * (1 - rise(back) / RISE);
+  puts(t: number, dt: number, bows: number, halts = false, hero: Vec | null = null, eye: Vec | null = null, cart: Vec | null = null): void {
+    const { s, up } = stage(t);
+    // Bunch a little at the waiting feet and take up the slack beyond them. Every pole,
+    // the hands under it and both ends of the paper use the same place along the circuit.
+    const past = (back: number): number => {
+      if (!cart || back <= 0) return s - back;
+      const p = onRing(s - back);
+      const gap = Math.hypot(p.x - cart.x, p.z - cart.z);
+      return s - back + .24 * Math.max(0, 1 - gap / 4) * Math.min(1, back / 3) * up;
+    };
+    const rise = (back: number): number => {
+      const p = onRing(past(back));
+      if (!cart || back < 1) return rises(p.z);
+      const near = Math.max(0, 1 - ((p.x - cart.x) ** 2 + (p.z - cart.z) ** 2) / 14);
+      return rises(p.z) + .63 * near * near * up * Math.min(1, (back - 1) / 3);
+    };
+    this.danced += dt * (.25 + .75 * up); this.bow += (bows - this.bow) * Math.min(1, dt * 3); const d = this.danced, bow = this.bow, y = (back: number): number => FLOOR + high(back, d, up) + rise(back) - bow * .55 * Math.max(0, 1 - back / 3) * (1 - rise(back) / RISE);
     for (const o of this.all) {
-      const { a } = o, m = onRing(s - o.back), yaw = heads(s - o.back), hx = hero ? hero.x - m.x : 9, hz = hero ? hero.z - m.z : 9, to = steps(hx * Math.sin(yaw) + hz * Math.cos(yaw), hx * Math.cos(yaw) - hz * Math.sin(yaw), o.step); o.step += (to - o.step) * Math.min(1, dt * 7); const side = o.aside + o.step, x = m.x + Math.cos(yaw) * side, z = m.z - Math.sin(yaw) * side, vx = dt && !halts ? (x - a.pos.x) / dt : 0, vz = dt && !halts ? (z - a.pos.z) / dt : 0, v = Math.hypot(vx, vz);
+      const { a } = o, m = onRing(past(o.back)), yaw = heads(past(o.back)), hx = hero ? hero.x - m.x : 9, hz = hero ? hero.z - m.z : 9, to = steps(hx * Math.sin(yaw) + hz * Math.cos(yaw), hx * Math.cos(yaw) - hz * Math.sin(yaw), o.step); o.step += (to - o.step) * Math.min(1, dt * 7); const side = o.aside + o.step, x = m.x + Math.cos(yaw) * side, z = m.z - Math.sin(yaw) * side, vx = dt && !halts ? (x - a.pos.x) / dt : 0, vz = dt && !halts ? (z - a.pos.z) / dt : 0, v = Math.hypot(vx, vz);
       a.pos.x = x; a.pos.z = z; a.facing = yaw; const walks = v > .15 && v < 4; a.vel.x = walks ? vx : 0; a.vel.z = walks ? vz : 0; a.doing = walks ? 'walk' : 'stand';
     }
     // the pearl, on its pole before the one who runs ahead: it swings from side to side and up and down
@@ -113,11 +137,11 @@ export class Moves {
     // the head looks after it, and its jaw snaps
     const h = onRing(s), hy = y(0) + .04, dx = px - h.x, dz = pz - h.z, yaw = Math.atan2(dx, dz), pitch = -Math.atan2(py - hy - .1, Math.hypot(dx, dz)) * .8 + bow * .45, roll = Math.sin(d * 1.7 + 1) * .16 * up; this.put(PIECE.head, h.x, hy, h.z, yaw, pitch, roll);
     const snap = .16 + (.16 + .3 * Math.max(0, Math.sin(d * 4.1)) ** 2) * up; this.m[PIECE.jaw]!.compose(this.v.set(0, -.13, .34), this.q.setFromEuler(this.e.set(snap, 0, 0)), this.n).premultiply(this.m[PIECE.head]!);
-    for (let i = 0; i <= RIBS; i++) { const back = .3 + i * RIB, c = onRing(s - back), f = onRing(s - back + .3), l = onRing(s - back - .3); this.put(i < RIBS ? PIECE.ribs + i : PIECE.tail, c.x, y(back), c.z, Math.atan2(f.x - l.x, f.z - l.z), -Math.atan2(y(Math.max(0, back - .3)) - y(back + .3), .6), Math.sin(back * .7 - d * 1.9) * .1 * up); }
+    for (let i = 0; i <= RIBS; i++) { const back = .3 + i * RIB, c = onRing(past(back)), f = onRing(past(back - .3)), l = onRing(past(back + .3)); this.put(i < RIBS ? PIECE.ribs + i : PIECE.tail, c.x, y(back), c.z, Math.atan2(f.x - l.x, f.z - l.z), -Math.atan2(y(Math.max(0, back - .3)) - y(back + .3), .6), Math.sin(back * .7 - d * 1.9) * .1 * up); }
     for (const [i, o] of this.poles.entries()) { const { pos, facing } = o.a, top = y(o.back) - .3, more = rise(o.back); o.lift = top - more - FLOOR - 2.06; this.put(PIECE.ribs + RIBS + i, pos.x + Math.sin(facing) * HOLDS - Math.cos(facing) * o.step, top, pos.z + Math.cos(facing) * HOLDS + Math.sin(facing) * o.step, facing, 0, Math.asin(o.step / (POLE + more)), (POLE + more) / POLE); }
     const near = (i: number, a: Live, ahead: number, up2: number, left: number, turn = 0): void => { this.put(i, a.pos.x + Math.sin(a.facing) * ahead + Math.cos(a.facing) * left, FLOOR + up2, a.pos.z + Math.cos(a.facing) * ahead - Math.sin(a.facing) * left, a.facing + turn); }, beats = this.all[1 + this.poles.length]!.a, claps = this.all[2 + this.poles.length]?.a, w = .06 + .15 * (.5 + .5 * Math.sin(d * 8.2));
     near(PIECE.drum, beats, .36, .98, 0); for (const [i, k] of [[PIECE.left, 1], [PIECE.right, -1]] as const) if (claps) near(i, claps, .4, 1.22, w * k, Math.PI / 2); else this.put(i, 0, FLOOR - 40, 0, 0);
-    const mid = onRing(s - 10), [a, b] = this.lights; a.x = px; a.z = pz; a.y = py - .4; b.x = mid.x; b.z = mid.z; b.y = y(10) - 1.2;
+    const mid = onRing(past(10)), [a, b] = this.lights; a.x = px; a.z = pz; a.y = py - .4; b.x = mid.x; b.z = mid.z; b.y = y(10) - 1.2;
     if (eye) for (const [i, q] of this.m.entries()) { const e = q.elements, isPole = i >= PIECE.ribs + RIBS; /* (a pole hangs down from its top: the nearest point of it counts) */ const dy = eye.y - e[13]!, long = POLE * e[5]!, off = Math.hypot(e[12]! - eye.x, isPole ? Math.max(0, dy, -dy - long) : dy, e[14]! - eye.z) - (isPole ? .03 : i < PIECE.ribs ? FAR[i]! : FAR_RIB); if (off < CLEAR + BACK) q.scale(this.v.setScalar(clamp((off - CLEAR) / BACK, 1e-4, 1))); }
   }
 }

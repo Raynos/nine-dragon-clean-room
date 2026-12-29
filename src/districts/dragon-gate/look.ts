@@ -1,4 +1,5 @@
 // The square's look for the city (src/zone/city/district.ts): fetched when he is within 90 m of it. What is drawn and what is solid is in shapes.ts. The furniture of the home on the roof is in rooms.ts.
+import { gateAt } from '../../zone/neighbourhood/dragon-gate/day';
 import { Group } from 'three/webgpu';
 import { turn } from '../../core/breath';
 import type { Vec } from '../../core/hook';
@@ -8,6 +9,7 @@ import type { Ground } from '../../zone/grounds';
 import { insides } from './rooms-open';
 import { artThings } from './art';
 import { card } from './card';
+import { SquareDay } from './day-look';
 import { Dragon, Moves } from './dragon';
 import { MarketNet, marketNets } from './market-net';
 import { streetThings } from '../../look/street/look';
@@ -42,17 +44,21 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   const [{ prints, ...drawn }, { things: pieces, draw }, art, dragon] = await Promise.all([shapesOf(card.id, { phone }), props(), artThings(), Moves.drawn(phone), comes]);
   // the dragon that goes round the square (dragon.ts), with a light in its pearl and one in its middle
   const first = drawn.lamps?.length ?? 0, lamps: NonNullable<Looks['lamps']> = [...drawn.lamps ?? [], ...dragon.lights.map(({ x, y, z }, i) => ({ at: [x, y, z] as const, colour: [1, .5, .2] as const, power: i ? 22 : 18, reach: i ? 9 : 7, kind: 'lamp' as const }))];
-  const net = new MarketNet();
+  const net = new MarketNet(), square = new SquareDay(dragon);
   return { ...drawn, lamps, ground: { ...drawn.ground, softs: marketNets() },
     carries(hands) { dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); }); },
     begin(game) {
       comes ??= aloft(up);
-      const dance = new Dragon(game, dragon);
+      const dance = new Dragon(game, dragon), stop = square.begin(game);
       return {
-        tick(dt) { dance.tick(dt); net.tick(game.hero.pos, game.hero.grounded, dt); },
-        draw() { dance.draw(); }, stop() { dance.stop(); },
+        tick(dt) {
+          dance.tick(dt);
+          if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
+          square.tick(game, dt);
+        },
+        draw() { dance.draw(); }, stop() { dance.stop(); stop(); },
       };
     },
-    look: { ...drawn.look, movers: [...dragon.movers, net], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
+    look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
     things: [...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
 };

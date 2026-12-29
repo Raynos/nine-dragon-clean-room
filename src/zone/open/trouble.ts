@@ -14,7 +14,10 @@ import { street } from '../people';
 
 /** Where a street has room for it (Ground.trouble). The street runs along z, and x 0 is its middle; `from`: or it begins there and runs that way, and `z` is
  *  how many metres along it */
-export interface TroubleAt { from?: { x: number; z: number; yaw: number }; /** z of the places where two can fall upon one */ spots: readonly number[]; /** between these a thief runs up and down */ ends: readonly [number, number]; floor(z: number): number; /** how far from the middle the walls are */ half: number; man: GangRole; thief: GangRole }
+export interface TroubleAt { from?: { x: number; z: number; yaw: number }; /** z of the places where two can fall upon one */ spots: readonly number[]; /** between these a thief runs up and down */ ends: readonly [number, number]; floor(z: number): number; /** how far from the middle the walls are */ half: number; man: GangRole; thief: GangRole;
+  /** The same live feet the chase offer follows, released on either outcome and on unload. */
+  chase?(scene: object, thief: Vec | null): void;
+}
 /** m: the city lies in storeys, and whoever is so far over or under a street is in another one */
 export const STOREY = 12;
 /** is that place in the street, or nearly? */
@@ -78,10 +81,12 @@ export class Trouble {
     const z = [h.z - 12, h.z + 12].find((s) => s > a && s < b && this.unseen(this.at(0, s))) ?? (this.unseen(this.at(0, end)) || this.due >= DUE ? end : undefined); if (z === undefined) return false;
     // (past him, not away from him: he is to be seen)
     this.shows(this.thief, this.at(0.4, z), z < h.z ? 0 : Math.PI); const to = z < h.z ? this.t.ends[1] : this.t.ends[0]; this.sends(this.thief, 0.4, to, TROUBLE.pace); this.now = { what: 'thief', left: TROUBLE.thief, to };
+    this.t.chase?.(o.game.scene, this.thief.pos);
     o.offers([{ id: 'stop-him', at: this.thief.pos, reach: 2.4, word: 'Stop him', always: true, press: () => this.ends(true) }]); this.tells('Stop, thief', 'Catch him', this.thief.pos); return true;
   }
   private ends(won: boolean): void {
     const { o, now } = this; if (!now || now.what === 'over') return; const who = now.what === 'two' ? this.man : this.thief, name = now.what === 'two' ? 'Two against one' : 'Stop, thief';
+    if (now.what === 'thief') this.t.chase?.(o.game.scene, null);
     who.put(who.pos.x, who.pos.z, who.facing); o.marks([]); o.tasks([]); o.offers([]); this.now = { what: 'over', left: 3, who }; this.wait = TROUBLE.pause; this.n++; if (street.event === 'trouble') street.event = null;
     if (won) { o.haul.gives(o.visit.earner.errand('event'), name, now.what); o.soon(); } else if (now.what === 'thief') o.mmo.note({ type: 'say', text: 'The thief got away' });
   }
@@ -96,6 +101,6 @@ export class Trouble {
     if (now.left > 0) { if ((now.left -= dt) <= 0) { const is = this.on(now.who.pos); this.sends(now.who, is.x, is.z < (this.t.ends[0] + this.t.ends[1]) / 2 ? this.t.ends[0] : this.t.ends[1]); } }
     else if (this.unseen(now.who.pos)) { now.who.hide(true); this.now = null; o.fight.dens.remove(`${o.place}.trouble.${this.n - 1}`); }
   }
-  end(): void { this.over = true; if (this.now && this.now.what !== 'over' && street.event === 'trouble') street.event = null; for (const s of Object.values(this.made)) { this.o.game.extras.delete(s); s.stop(); } }
+  end(): void { this.over = true; if (this.now?.what === 'thief') this.t.chase?.(this.o.game.scene, null); if (this.now && this.now.what !== 'over' && street.event === 'trouble') street.event = null; for (const s of Object.values(this.made)) { this.o.game.extras.delete(s); s.stop(); } }
 }
 export default { id: 'trouble', begin(o) { const t = o.ground.trouble; if (t) return new Trouble(o, t); } } satisfies Part;

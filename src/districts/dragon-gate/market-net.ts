@@ -63,12 +63,14 @@ export class MarketNet {
     }
     for (const x of [6.64, 8]) s.tube([[x, TURN + .012, 105.56], [x, TURN + .012, 120.65]], .021, THREAD, 5);
   }
-  tick(p: Vec, grounded: boolean, dt: number): void {
-    if (grounded && this.was > TURN + .35 && Math.abs(p.y - TURN) < .1 &&
-        RUNS.some(([x0, x1, z0, z1]) => p.x >= x0 && p.x <= x1 && p.z >= z0 && p.z <= z1)) this.rings = 1.35;
+  tick(p: Vec, grounded: boolean, dt: number): boolean {
+    const hit = grounded && this.was > TURN + .35 && Math.abs(p.y - TURN) < .1 &&
+        RUNS.some(([x0, x1, z0, z1]) => p.x >= x0 && p.x <= x1 && p.z >= z0 && p.z <= z1);
+    if (hit) this.rings = 1.35;
     this.was = grounded ? p.y : Math.max(this.was, p.y);
     this.rings = Math.max(0, this.rings - dt);
     this.out = -.065 * (this.rings / 1.35) ** 2 * Math.sin((1.35 - this.rings) * 17);
+    return hit;
   }
   readonly at = (_: number, m: Matrix4): void => { m.makeTranslation(0, this.out, 0); };
 }
