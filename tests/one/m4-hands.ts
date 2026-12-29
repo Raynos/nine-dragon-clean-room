@@ -14,11 +14,13 @@ const DT = 1 / 60;
 const flat = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
 const looks = (n: Now, at: Vec): void => { const h = n.g.hero.pos; n.look.yaw = Math.atan2(h.x - at.x, h.z - at.z); n.look.pitch = -0.1; };
 /** up the boards, over the rim with the umbrella held, and down to where he is led; off the street's end again, and on to the bridge */
-function glides(n: Now): () => void {
+function glides(n: Now, byStreet = false): () => void {
   let next = 0; return () => {
     const { hero } = n.g, { hand } = n, h = hero.pos, to = (n.p as { to?: Vec | null }).to; hand.now += DT; hand.move.x = hand.move.y = 0; if (!to) return; /* (round the huts to the foot of the boards) */ if (hero.grounded && Math.abs(to.y - h.y) < 0.6 && flat(h, to) > 0.5) { hand.now -= DT; plain(n, true); return; } looks(n, to); if (flat(h, to) > 0.4) hand.move.y = 1;
     if (!hero.grounded) { if (hero.st === 'glide') return; if (n.t > next) { if (hand.isHeld('jump')) hand.release('jump'); else hand.press('jump'); next = n.t + 0.35; } return; }
-    if (hand.isHeld('jump')) hand.release('jump'); if (h.y > to.y + 1.5 && n.t > next && (n.p.prompt || h.y < 200)) { next = n.t + 0.5; hand.press('jump'); }
+    if (hand.isHeld('jump')) hand.release('jump');
+    if (byStreet && n.p.count && !n.p.prompt) { hand.move.y = 0; return; }
+    if (h.y > to.y + 1.5 && n.t > next && (n.p.prompt || h.y < 200)) { next = n.t + 0.5; hand.press('jump'); }
   };
 }
 /** fights whoever stands near him, and goes on where he is led */
@@ -27,7 +29,7 @@ function brawls(n: Now): () => void { const blow = fights(n, `m4 ${n.id}`); retu
 function rains(n: Now): () => void {
   const mind = ordinary(), rng = new Rng(`rain ${n.tries}`); return () => { const r = (n.p as Playing & { fight?: Rain | null }).fight; n.hand.now += DT; if (!r || r.beaten) { n.hand.move.x = n.hand.move.y = 0; if (n.hand.isHeld('parry')) n.hand.release('parry'); return; } mind({ fight: n.g.fight, hero: n.g.hero, hand: n.hand, cam: n.look, marks: {} } as unknown as Seen, r, {}, rng); };
 }
-const OWN: Readonly<Record<string, (n: Now) => () => void>> = { glide: glides, queue: brawls, rain: rains, squad: brawls, backstage: brawls };
+const OWN: Readonly<Record<string, (n: Now) => () => void>> = { glide: n => glides(n, true), queue: brawls, rain: rains, squad: brawls, backstage: brawls };
 export const hands4: Plays = { begins(n) { const own = OWN[n.id]; if (own) n.think = own(n); }, acts(n) { if (n.think && n.p.hands !== 'none') n.think(); else plain(n); } };
 interface City { visit: { quests: { done(id: string): boolean }; file: { mine: { live: Map<string, { at: Record<string, string> }> } } }; playing?: unknown }
 const way = new WeakMap<Now, number>(), bots = new WeakMap<Now, () => void>();

@@ -3,7 +3,7 @@ import { Euler, Quaternion } from 'three/webgpu';
 import type { Beat, Game, Playing } from '../../../pages/one/types';
 import addresses from '../../../story/talks/m4/addresses.json';
 import type { Vec } from '../../core/hook';
-import { hash2 } from '../../core/rng';
+import { clamp, hash2 } from '../../core/rng';
 import type { BoxCol } from '../../core/physics';
 import cut from '../../look/hall/drum.json';
 import type { Paint, Shape } from '../../look/hall/paints';
@@ -40,10 +40,19 @@ const VIEWS: Views = { all: [-1.25, 2.35, -4.4, 0.5, 0.95, 0.1, 34], fong: [-0.6
 export const talkAtTable: Beat = ({ game }) => { game.hero.umbrella = true; game.put('table'); table(game); return pictured(game, 'addresses', linesOf(addresses), VIEWS); };
 
 /** The air between the walls is cold and falls. It draws him down faster than the umbrella alone would let him, or he would hang over the market for a minute: from the roof to it
- *  it is 120 m down and as far across. `long`: so far (m) he still has to fly */
+ *  it is 120 m down and as far across. `range` includes the bend around the theatre. */
 const FALLS = 9;
-function wind(hero: Game['hero'], y: number, long: number, dt: number): void {
-  const { pos, vel } = hero, v = Math.max(4, Math.hypot(vel.x, vel.z)), drop = pos.y - y; if (hero.st !== 'glide' || drop < 0.3) return; const sink = Math.min(FALLS, Math.max(1.2, drop * v / Math.max(2, long))), most = 26 * dt; vel.y += Math.max(-most, Math.min(most, -sink - vel.y));
+export function wind(hero: Pick<Game['hero'], 'pos' | 'vel' | 'st'>, to: typeof DOWN[number], range: number, dt: number): void {
+  const { pos, vel } = hero, drop = pos.y - to.at.y;
+  if (hero.st !== 'glide' || drop < 0.3) return;
+  const v = Math.max(4, Math.hypot(vel.x, vel.z)), long = Math.max(2, range - to.r * 0.5);
+  const sink = clamp(drop * v / long, 1.2, FALLS), most = 26 * dt;
+  vel.y += clamp(-sink - vel.y, -most, most);
+  // Under the lee of the eaves the wind slackens. Give the umbrella room to turn
+  // above a narrow street. Drag takes speed off both axes, without aiming for him.
+  const lee = clamp((8 - range) / 5, 0, 1) * clamp((27 - drop) / 10, 0, 1);
+  const drag = Math.exp(-9 * lee * dt);
+  vel.x *= drag; vel.z *= drag;
 }
 const level = (a: { x: number; z: number }, b: { x: number; z: number }): number => Math.hypot(a.x - b.x, a.z - b.z);
 /** From the boards at the roof's rim, under the umbrella: down on the bare end of a street over the gorge, and from there on to the market's bridge. `city`: he is in the
@@ -53,14 +62,24 @@ export const glide = (city: Game): Beat => ({ game, fresh }) => {
   // (she is at the window with the lamp before him)
   fei.speaks = null; fei.st.mode = 'move'; const L = game.marks.lamp!.at; if (fresh) fei.put(L.x, L.z, -PI / 2); else fei.goes(L.x, L.z, -PI / 2, 4.6);
   const rides = city.aboard; /* (over the gorge no district's edge sends him back) */ city.aboard = () => true; let air = 0, off = false, past = false, out = false; const roof = (p: Vec): boolean => p.y > TABLE.at.y - 3, over = (p: Vec): boolean => level(p, first.at) < first.r + 5 && Math.abs(p.y - first.at.y) < 1.5, high = (p: Vec): boolean => TABLE.from(p).y > BOARDS.high - 0.35, next = (): Vec => (past ? last.at : out ? first.at : OUT);
+  // A full bar carries the umbrella for twenty seconds. The two descents together
+  // take longer. A breath on the street leaves time to turn on the way to the bridge.
+  const onStreet = () => hero.grounded && over(hero.pos), ready = () => hero.stamina >= 65;
   const playing: Goes = {
+    get count() { return onStreet() && !ready() ? 'Catch your breath here' : null; },
     /** (in the city's own metres: this beat is not told in the roof's) */
     get to() { const p = hero.pos; if (roof(p) && hero.grounded && !high(p)) { const q = TABLE.from(p); return Math.abs(q.x - BOARDS.x) < BOARDS.half && q.z < BOARDS.from + 1 ? TABLE.to(BOARDS.x, BOARDS.high, BOARDS.to + 0.3) : TABLE.to(BOARDS.x, 0, BOARDS.from + 0.7); } return /* (he flies there: the arrow showed the way on foot) */ { ...next(), sees: true } as Vec; },
     hands: 'walk', tick(dt) {
       const p = hero.pos; if (!out && p.z > OUT.z - 9 && p.y < TABLE.at.y + 4) out = true; if (!past && ((hero.grounded && over(p)) || p.y < first.at.y - 1.5)) past = out = true; const to = past ? last : first;
-      wind(hero, to.at.y, Math.max(0, (out ? level(p, to.at) : level(p, OUT) + level(OUT, to.at)) - to.r * 0.5), dt); air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; if (hero.st === 'glide') off = true; return hero.grounded && onBridge(p) ? 'done' : 'on';
+      wind(hero, to, out ? level(p, to.at) : level(p, OUT) + level(OUT, to.at), dt); air = hero.grounded || hero.st === 'glide' ? 0 : air + dt; if (hero.st === 'glide') off = true; return hero.grounded && onBridge(p) ? 'done' : 'on';
     },
-    get prompt() { const p = hero.pos; return air > 0.25 ? { press: 'jump' as const, text: 'Hold: the umbrella' } : !off && hero.grounded && roof(p) && high(p) ? { press: 'jump' as const, text: 'Jump, and hold: the umbrella' } : null; }, stop() { city.aboard = rides; },
+    get prompt() {
+      if (air > 0.25) return { press: 'jump' as const, text: 'Hold: the umbrella' };
+      if (onStreet()) return ready() ? { press: 'jump' as const, text: 'Jump and hold to the bridge' } : null;
+      const p = hero.pos;
+      return !off && hero.grounded && roof(p) && high(p) ? { press: 'jump' as const, text: 'Jump, and hold: the umbrella' } : null;
+    },
+    stop() { city.aboard = rides; },
   };
   return playing;
 };
