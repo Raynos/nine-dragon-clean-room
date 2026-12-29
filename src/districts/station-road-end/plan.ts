@@ -6,7 +6,7 @@ import type { Paint, V3 } from '../../look/parts/shape';
 import type { Front } from '../../look/street/plan';
 import { turned } from '../../look/things/make';
 import { at, beside, RED, type Quarter } from '../quarter';
-import { BENCHES, HEAD, MOONS, RIM, rim, shops, STALL, Y } from './where';
+import { BENCHES, HEAD, MOONS, MOON_GATES, RIM, rim, shops, STALL, Y } from './where';
 
 const TRADES: readonly (readonly Trade[] | null)[] = [['roast'], ['cakes', 'tea'], ['electric'], null, ['noodles', 'fruit']], CUTS = [139.6, 147, 154.6, 162.2, 169.8, 177.6];
 const FRONTS: readonly Front[] = TRADES.map((sells, i): Front => { const a = CUTS[i]!, b = CUTS[i + 1]!, wide = Math.hypot(shops(b) - shops(a), b - a); return { id: `end ${i}`, left: [shops(a), a], right: [shops(b), b], foot: [Y, Y], top: Y + [9.4, 12.6, 9.4, 12.6, 9.4][i]!, deep: 2.2, corner: true, ground: sells ? 'shops' : 'homes', ...(sells ? { sells } : {}), doors: [{ id: `end door ${i}`, at: i % 2 ? 1.3 : wide - 1.3, y: Y, wide: 1.2, high: 2.4, open: false }] }; });
@@ -20,11 +20,24 @@ function moons(b: Block): void {
     s.lamp({ at: [x, y - 2 * r - .5, z], colour: [1, .93, .8], power: 120, reach: 10, kind: 'lamp' });
   }
 }
+// The two bridge ends straddle vertices of the curved lip. Split at
+// both jambs without replacing the straight stretches between them.
+function rails(): Quarter['rails'] {
+  const lengths = RIM.slice(1).map(q => q[1]);
+  const points = new Set<number>([...lengths, ...MOON_GATES.flatMap(({ z, width }) => [z - width / 2, z + width / 2])]);
+  const all = [...points].sort((a, b) => b - a);
+  return all.slice(1).flatMap((z, i) => {
+    const from = all[i]!;
+    if (MOON_GATES.some(g => Math.abs(g.z - (z + from) / 2) < g.width / 2)) return [];
+    return [[rim(from), from, rim(z), z] as const];
+  });
+}
+
 export const QUARTER: Quarter = {
   plan: { id: 'station-road-end', seed: 24140, bare: true, way: ([142, 150, 158, 166, 174] as const).map((z) => ({ at: [(rim(z) + shops(z)) / 2, Y, z], free: 3 })), yard: 4, fronts: FRONTS }, y: Y, benches: BENCHES, lines: [], ends: [],
   ground: [...beside(RIM, (z) => shops(z) + .1, 138.7, 178), [at(HEAD.x), (z) => rim(z) + .02, HEAD.z0, HEAD.z1]],
   // along the gorge as far as the stair's head, behind it to the end, and across the end, with a view over the sea
-  rails: [[223.7, 178, 216.1, 178], [216.1, 178, 215.94, 175.5], [215.8, 173.6, 215.6, 170], ...RIM.slice(1, -1).map(([x, z], i) => [x, z, ...RIM[i + 2]!] as const)],
+  rails: [[223.7, 178, 216.1, 178], [216.1, 178, 215.94, 175.5], [215.8, 173.6, 215.6, 170], ...rails()],
   lamps: [[216.5, 177.2, 60]],
   goods: [['stall', 219.4, 143.4, -98, 21], ['cart', 214.7, 156, 86, 24], ['cart', 214.1, 146.8, 84, 29], ['crates', 221.7, 163.2, -95, 33], ['crates', 222.3, 169, -94, 36], ['basket', 220.2, 156.2, 0, 7], ['basket', 220.3, 157, 0, 12], ['gas', 220.6, 151.2, 0, 4], ['pot', 215.9, 171.8, 0, 41], ['pot', 215.2, 163.6, 0, 44], ['pot', 212.9, 139.8, 0, 47], ['pot', 223, 177.2, 0, 52], ['carton', 222.1, 166.4, 25, 9]],
   things: [['tea-counter', ...STALL], ['grain-bins', 221.6, 160.6, -95], ['jute-sack', 222.2, 171.4, 10], ['hamper', 220.1, 147.2, -98], ['loading-basket', 215.6, 158, 40]],

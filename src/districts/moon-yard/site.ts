@@ -23,6 +23,10 @@ export const rooms = [
 ];
 export const street = court(wings, bridges, rooms, 24, 'Station Road', [1, 3], { cakes: 'cakes' });
 export const { card, work } = street;
+// The two bearings reach a little beyond the deck. The floor polygon
+// remains on the walkways, including the two gaps along the light well.
+card.box.min.z = 137.44;
+card.box.max.z = 170.81;
 
 // A removable bench is used by the station story. The deck and the view
 // toward the tower bridge remain when its painted board has gone.
