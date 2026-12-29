@@ -1,0 +1,60 @@
+# White Wards · The Number on the Chair
+
+[Trade brief](../TRADES.md#15--white-wards) · [Original queue](../../../../../src/districts/white-wards/zone.ts) · [Orders](../../../../../src/zone/neighbourhood/white-wards/work.ts) · [Walk](../../../../../tools/v3/wards.mjs)
+
+From the travel stop, walk up past the tea and the rack until you reach the two women sitting on the bench. Sixty-two is still there. Look across at the hollow. There is another sixty-two on a chair and another on the line, already a door uphill.
+
+## What to try
+
+* At the seated woman ask about the two chairs, then leave. Check the log. Ask again and take the duplicate from the rail. Hold the button away from the arch and Oi-yan takes the chair back. Lift it again, follow the red line up five steps and stop on the inside of the big arch. Hold still to set the chair down. Look back at the woman. One of her slips has already made the next turn.
+* Opposite the eye, work the return crank on the out-breath. The catch keeps each short pull while you let the line slacken. A single hold across a full breath works from any phase. Move to leave. Down by the first door a switch on the rail lets the lights stay steady. The setting lasts for the page and also follows reduced motion on entry. The valves, cloth, hands, steam, click and captions keep the clinic’s [shared 2.4-second beat](../../../../../src/kit/breath.ts).
+* Take the service ticket to Hum Street, the shop after the food stall. The little rack at the far end of the counter contains either a long spool or three pairs of folding feet. Fit the spool by the eye and watch a marked slip come back down to the lower clinic. Or climb one turn each to the bone setter, tooth and foot. A player returning to the same street can see the three seats by the rail. Ask the woman what her boy does now.
+* **Five Steps at a Time** starts after the fitting. A second chair goes two turns. Rest on the middle landing and come back to carry the last leg. The next shift, at least 720 city seconds later, starts along the same curve with a different destination.
+* **The Unclaimed Sheet** starts at Tip’s board. Read two short stitches and a long one. Below the pump hall at the red wheel, try a plate the wrong way around, then reverse the seam. Move right to flatten the new tag. Bring the folded linen back to the warm seat below the travel stop.
+* On the wet towel there is a second, backwards tag. Follow it back up to the old siding. The existing parcel behind the pumps must be opened before the hand bell will lift. It keeps its original find ID and reward. The bell and the climb pay nothing.
+* At the crown follow the paper clips around the back of the three existing boxes. Jump again while in the air to clear the third box. The highest one puts the back of a sign at eye level. Look down towards the waiting woman.
+
+## People and hours
+
+[Oi-yan](../../../../../src/zone/neighbourhood/white-wards/crew.ts) works from 06 to 22, following the moving clip between the patient and the foot sign. She carries an unnumbered spare up and down the five rises, resting at the four landings between them. At the two nearest the arch one hand takes the paper and the other rests against the rail. At night her sleeve is tucked away. Tip is an apprentice to the existing sheet washer. From 05 until the last trip she presses at door −26, pushes the loaded trolley 32 turns up to door 6 and returns empty. Chun starts at 07, visits the three valves, takes lunch at the warm room and rides the empty trolley down on the last run with a spool in his lap. The three guests share the existing crowd budget. A local [repair cut](../../../../../src/zone/supply/orders.ts) puts them at the manual bags in bay 4. The campaign’s actual light switches take priority and clear the extra hands.
+
+The position of the idle duplicate reflects progress in Number sixty-one. The sitter, the washer’s four original shifts, care order, the contract, the bag exercise, the campaign and the supply records keep their owners. The service cabinet spans only 22.03–22.60 m along the meter counter, entirely behind its front. No new solid, light, personal inventory field or private save. Ward meshes and guests retire with [the nearby street](../../../../../src/zone/neighbourhood/nearby.ts), and the manual actions belong only to the occupied district.
+
+## Builder checks
+
+Production starts at `7e8bfa968c05ac73e71bc373c00b6194492e98ae` including the scoped White Wards changes up to that point. The [LOOK receipt](../../../../LOOK.md) preceded art. An initial pass found that the first version of winding took the movement stick. Free walking restored an immediate way to leave. Sampling a full day also caught Chun briefly pointing at the intermediate door. He now walks past it. The first stop on the crown sat 3 cm from the contract board. It moved to the other side of the first box, 1.69 m from the board and 6.8 cm from a walk sample. The 20 stops all landed within 55 cm of a floor sample at the required height, including 30 cm to the one on top of the last box.
+
+Run the following through the city CPU slot. The 50 checks passed across eleven files on the second build, `9906380a`. With the four new patrol checks, all 54 passed across twelve files on `b42550e0b4b25809fe87626e9958f62f48889b01`. The scoped types were clean.
+
+```sh
+node tools/test.mjs tests/v3/wards*.test.ts tests/v3/neighbourhood.test.ts tests/zone/way-out.test.ts tests/districts/white-wards*.test.ts tests/districts/ring-above*.test.ts
+node tools/types.mjs src/zone/neighbourhood/white-wards/*.ts src/zone/open/wards.ts src/districts/white-wards/look.ts src/districts/ring-above/look.ts tests/v3/wards*.test.ts
+```
+
+The checks cover the real save reader and reloads for both choices, reward recovery and stale clicks, rest and repeat legs, the original queue, reversed plates, climb clearance, steady and moving light, the cut, dropping a load, retirement and a full day without duplicating a body. The [two fixture checks](../../../../../tests/v3/wards-resume.test.ts) open the original after-M14 and finished-game saves. On the finished save the old copper repair docket survives a reload, three people take the manual bags, then the paper moves again without losing the chair job. On the after-M14 save the test supplies the existing parcel ID, confirming the bell cannot run before it or pay again afterwards. These simulation checks do not establish a new M14 playthrough.
+
+## First attempts
+
+* On the first build, both players declined without starting the order, accepted on the second visit, [picked the chair up](wards-first-lift.jpg), held to pause and picked it up again. On the walk under the arch both triggered the existing patrol. The desktop player stopped at (0.77, 337.78, −121.60), [the portrait player](wards-first-watch.jpg) at (0.11, 337.78, −121.64). Both fell from 208 to 118 health. The ticket stayed at the first lift and neither earned money. The five-metre notice area spans the whole flight at the inner end of the patrol. On an ordinary walk, wait for both to go back to the porch.
+* [The service crossing](../../../../../src/zone/open/wards.ts) at `7805367b` moves the handoff inwards to (−1.91, 337.80, −121.44), 1.78 m from the telescope and 12 cm from a walk sample. The red line is the inside of the two flights. Oi-yan explains it at the handoff. The existing watch can let a working chair or service order cross there for up to 30 seconds. No one gets passage for a refusal or for accepting a chair without lifting it. It cannot calm an angry guard. Stop work, drop the chair, strike, take a hit, leave the steps, begin a mission or finish the job and the ordinary rule applies. The bridge, the approach and the outer 1.6 m of the street have no crossing. [Tests](../../../../../tests/v3/wards-watch.test.ts) cover the two ends of the real patrol, the limits of the strip and removing its listener.
+* On the crown the first portrait player cleared the two 1.50 m jumps. A single press near the last box left him on [the second](wards-second-box.jpg), at 369.09 m. The repair is a hint about the second jump in the air. The single jump peaked at 370.54 m. The [new instruction](../../../../../src/zone/neighbourhood/white-wards/work.ts) landed at `b42550e0`. The boxes, jump height and wall contacts are unchanged.
+
+## How to replay
+
+Use a private local production build, the matching city film and the [input runner](../../../../../tools/v3/wards.mjs). Keep the browser, server and cleanup inside a single city GPU slot. The runner requires its own empty output folder, a private session named `nine-dragon-v3-underpass`, and emulated touch for either phone layout. It uses input events through the actual controls. It never sets the camera, position, hero, clock or reward during play. The regular starts use the public story runner at `m7.lift` with a stated initial landing. Appending `after-mission-14` on a chair route instead loads the [unchanged project fixture](../../../../../tools/saves/after-mission-14.json) on a fresh shelf and presses Continue.
+
+```sh
+node tools/v3/wards.mjs http://127.0.0.1:54104/one/ output-dir desktop return after-mission-14
+```
+
+## Costs and limits
+
+Each row below covers the entire visible game in one playthrough. The tab observer reads the production renderer counters once per animation callback from real street entry onwards. Callback intervals include captures, crossing between districts and game pauses. The browser reports sampled JavaScript heap usage. It cannot measure the GPU’s physical memory or prove performance on a phone. A mesh listed in the extra group has passed the district and distance checks. It may still be behind a wall or outside the camera.
+
+| Run | Frames | Calls, median / peak | Triangles, median / peak | Peak heap, GB | Callback, median / p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First desktop, interrupted | 347 | 189 / 407 | 1,230,236 / 2,735,949 | 1.52 | 33.4 / 50.0 |
+| First portrait, interrupted | 358 | 117 / 235 | 509,087 / 1,259,220 | 0.75 | 33.3 / 50.1 |
+| First portrait, two boxes | 268 | 104 / 211 | 656,129 / 1,106,614 | 1.00 | 33.4 / 50.1 |
+
+The first two attempts had up to seven nearby ward groups with 8,472 triangles, including the crown in the same tower. No page exceptions. The optional versioned city film returned two 404 responses at each initial load. The matching `878defec-7f242b7d.city.gz` loaded with HTTP 200 in each case. These measurements leave costs above the city targets visible. A successful input route is separate from a performance sign-off.
