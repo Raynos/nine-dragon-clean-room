@@ -92,6 +92,10 @@ function whole(m: Mind): Mind {
     if (k !== 'constructor' && typeof d.value === 'function' && !Object.hasOwn(m, k)) of[k] = d.value.bind(m);
   return m;
 }
+// Keep all ten in the objective. The reserve still moves and clips on in
+// full view. His overhead name and direction arrow wait for his turn.
+function reserve(f: Foe): void { f.hidden = true; f.hold(Infinity); }
+
 /** His kind, who first has to get here. Until he is on the roof and clipped nobody can hurt him, and he hurts nobody */
 function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: Grip) => void, post?: Post): OwnKind {
   return { ...kind, mind: (f, b) => {
@@ -102,7 +106,10 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
       if (on) {
         // While held he can still take a step along the rail. The blade, hook and
         // camera have no reason to pick him until he steps out of line.
-        if (post && f.waits && !f.line?.held && f.fight.time >= ready && !post.waits(f, b)) f.hold(0);
+        if (post && f.waits && !f.line?.held && f.fight.time >= ready && !post.waits(f, b)) {
+          f.hidden = false;
+          f.hold(0);
+        }
         return move?.() ?? false;
       }
       const at = way(t); t += DT;
@@ -126,7 +133,7 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
       if (!on) return { amount: 0, poise: 0, knock: 0, blocked: true };
       if (!post?.blocks(f, blow)) return hurt?.(blow) ?? null;
       f.fight.emit({ type: 'clang' });
-      return { amount: 0, poise: 0, knock: 0, blocked: true, weak: { word: 'Baton', line: 'Step round his baton or break his guard with a heavy cut.' } };
+      return { amount: 0, poise: 0, knock: 0, blocked: true, weak: { word: 'Baton', way: 'heavy', line: 'Heavy cut or step round his baton.' } };
     };
     // The pylon crew take turns coming forward. Nobody still in line can keep
     // the baton guard at the front from asking the director for his own swing.
@@ -175,7 +182,7 @@ export class Crew {
       this.again.set(f, o.climbs ?? 0); this.rail.clip(f, !!o.climbs); game.sound('clack', f.pos);
     }, o.first, o.post);
     const f = guard(game, deck, o.way(0)!.p, this.rail.wants(kind));
-    if (o.post) { this.pylon.add(f); f.hold(1e9); }
+    if (o.post) { this.pylon.add(f); reserve(f); }
     this.men.push(f); if (o.flies) this.flies.add(f); dressed(game, f, o.role);
     return f;
   }
@@ -208,7 +215,7 @@ export class Crew {
       // back up the line. Neither his wounds nor his turn are spent by this.
       if (!m.line.held) {
         this.hauling.set(m, m.line.climbs);
-        m.hold(1e9);
+        reserve(m);
         m.line.climbs = m.line.held = true;
       }
     }

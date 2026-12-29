@@ -38,8 +38,9 @@ export interface Tell {
 export const tellLive = (t: Tell): boolean => !t.done || t.flying > 0 || t.lingering === true;
 
 export type Cause = 'hero' | 'fall' | 'talisman' | 'lost' | 'gave_up';
-/** Why a cut hardly did anything: a short word for the number, and what to do instead */
-export interface Weak { word: string; line: string }
+/** Why a cut hardly did anything. An optional action lights the player's
+ * binding on the second denial, while ordinary advice waits for three. */
+export interface Weak { word: string; line: string; way?: WayId }
 /** what the box on the screen says while a beat of the story wants it, and the button that goes with it (src/play/weak-cuts.ts) */
 export interface Tip { id: string; say: string; way: WayId }
 export interface Hit {

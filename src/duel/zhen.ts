@@ -13,6 +13,7 @@ import type { Attack } from '../foes/data';
 import { strideIn, type Blow, type Foe } from '../foes/foe';
 import { quits, type Act, type Grip, type Mind, type OwnKind, type Shown } from '../foes/mind';
 import { foeHit } from '../combat/balance';
+import type { Weak } from '../combat/events';
 import { Guard, ONE_HAND } from './guard';
 
 const DT = 1 / 60;
@@ -146,6 +147,16 @@ export class OneHand implements Mind {
   }
   /** she means it */
   get earnest(): boolean { return this.meant > 0; }
+  // On the car the lens faces the pair from one side. On a phone she is
+  // visible beside him but outside the narrow cone measured from his feet.
+  // Each blocked cut then restarts the director's blind-side wait. Count a
+  // sword in front of him at arm's reach, keeping the normal warning.
+  get looms(): number | undefined {
+    if (!this.way.arrives) return;
+    const { pos, fight } = this.f, h = fight.hero.pos;
+    const yaw = Math.atan2(h.x - pos.x, h.z - pos.z);
+    if (Math.abs(angDiff(fight.look.yaw, yaw)) < Math.PI / 3) return STROKES.across.from[1];
+  }
   /** the sword goes from flat to edge, or she means it */
   private get turning(): boolean { return this.phase === 'rolls' || this.meant > 0; }
   /** how long this has gone on, from his first swing (s) */
@@ -328,10 +339,19 @@ export class OneHand implements Mind {
     this.tells({ type: 'clean', n: ++this.clean });
     this.missed = 0; if (this.clean >= this.way.asks && !this.decided) this.decides();
   }
+  private stopped() {
+    const stop = { amount: 0, poise: 0, knock: 0, blocked: true };
+    if (!this.way.arrives) return stop;
+    const act = this.f.act;
+    const weak: Weak = this.phase === 'over' ? { word: 'Blades locked', line: 'The blades lock.' }
+      : act?.a.heavy && !act.tell.struck ? { word: 'Long thrust', way: 'dodge', line: 'Dodge across her thrust.' }
+      : { word: 'Sword guard', way: 'parry', line: 'Watch the point. Parry her short cuts.' };
+    return { ...stop, weak };
+  }
   blow(b: Blow) {
     const { f, guard, way, met } = this, from = Math.atan2(-b.dx, -b.dz), at = angDiff(f.facing, from), round = f.act?.a.id === 'round' && !f.act.tell.struck && f.act.tell.strikeAt - f.fight.time < 0.2, over = this.taught ? (way.third === 'last' ? !guard.held : way.fourth ? f.fight.time - this.gotAt < (way.once ?? 0) || (!guard.held && /* (her sword is before her, not over her head) */ !b.drop && (guard.covers(f.facing, from) || (this.minds && this.shuts(this.path)))) : guard.covers(f.facing, from)) : round || guard.covers(f.facing, from) || this.path === this.knows;
     if (this.began < 0) this.began = f.fight.time;
-    if (this.phase === 'over') return { amount: 0, poise: 0, knock: 0, blocked: true };
+    if (this.phase === 'over') return this.stopped();
     if (!over && !way.arrives) return { knock: 0, poise: 0 };
     met.side = clamp(at / (TAU / 4), -1, 1); met.at = f.fight.time;
     if (!over && way.arrives) { f.facing = from; if (!this.went) this.goes(true); }
@@ -341,7 +361,7 @@ export class OneHand implements Mind {
       this.to('touch'); f.fight.fighter.step(f.facing, 0.02, TOUCH - 0.1);
       this.tells({ type: 'touch', n: ++this.shown });
     }
-    return { amount: 0, poise: 0, knock: 0, blocked: true };
+    return this.stopped();
   }
   struck(_b: Blow, blocked: boolean): void {
     if (blocked) return;

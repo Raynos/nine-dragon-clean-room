@@ -69,6 +69,30 @@ The slow portrait input that originally took 125.78 s finished in **86.57 s**, w
 TRACE=1 node tools/test.mjs tests/foes/m1.test.ts tests/v3/fight.test.ts tests/duel/zhen.test.ts tests/one/one-hand-street.test.ts tests/one/one-hand-lessons.test.ts -- --silent=false
 ```
 
+### The guard at the rail
+
+The first landscape run still showed three nameplates and an arrow for a reserve. Reserves continue to move, clip on and count towards the ten. Their names, arrows and map dots now wait until they step forward. The moving-car test checks the HUD's own roster and visibility rules.
+
+The first frontal stop says **Baton**. A second gives the current heavy input in the existing hint box. In the two [answer runs](../../../../../tests/v3/fight.test.ts) the player reacted after 0.25 s. Right click on desktop and holding Cut on portrait both drove a heavy blow through that same guard. The fights finished in 56.28 and 58.22 seconds. The box clears on a successful answer, gives other story instructions priority and keeps the ordinary three-contact rule for foes without a bound action.
+
+### Zhen's first reply
+
+Continuing the portrait save after Ho caught a second problem. Zhen met **122 consecutive cuts** and never lifted her point to strike. Tao had 100 HP when the scene ended. In the [car reproduction](../../../../../tests/v3/fight-duel.test.ts) he swung 123 times with the real portrait camera. Both swords were in view from the side. The director measured from Tao's feet and classified her as behind him. She spent 51.57 s waiting to attack. Each contact paused her for a moment, restarting the 2.2 s wait. The longest uninterrupted request lasted 0.53 s. A bot that aims its own camera straight at her misses the problem.
+
+In this first duel a sword within three metres and in front of the camera's direction now counts as close. She still needs a clear line, a free attack slot and a full warning. Her blade now names the guard at contact. Repeated cuts give the parry input for a short cut or the dodge input for a thrust. No cue gives away how the duel ends.
+
+| Actual car and camera | Before | After |
+| --- | --- | --- |
+| Repeated light cuts, portrait | No warnings, no hits taken | 19 warnings and 19 hits, minimum 10 HP |
+| Repeated light cuts, landscape and desktop | 19 warnings and 19 hits | 19 warnings and 19 hits, minimum 10 HP |
+| Timed parries, portrait and desktop | Unmeasured | 29 warnings and 14 clean parries, no hits taken |
+
+All five runs had three opening touches. The first warning came at 3.72 s. Three clean parries earned the change of guard. In all five the blades locked after a minute and the scripted end fired once. The combat log calls that event `gave_up`. There were 130 passing tests in the following twelve files, including the other duels and the market after the fall.
+
+```sh
+TRACE=1 node tools/test.mjs tests/v3/fight.test.ts tests/v3/fight-duel.test.ts tests/foes/m1.test.ts tests/duel/zhen.test.ts tests/duel/one.test.ts tests/duel/both.test.ts tests/duel/fourth.test.ts tests/play/weak-cuts.test.ts tests/one/one-hand-street.test.ts tests/one/one-hand-lessons.test.ts tests/kit/wreck.test.ts tests/v3/readability-fights.test.ts -- --silent=false --reporter=verbose
+```
+
 ### Repeat the browser probe
 
 Serve the matching built game on 54111. Run each layout separately in an unused profile and give it a fresh output directory. The probe writes screenshots, first samples at changes of beat, one-second samples and the event log. It closes its own named browser. Summaries measure from the first sample of the ten to the next beat, including travel and the last quiet second.
