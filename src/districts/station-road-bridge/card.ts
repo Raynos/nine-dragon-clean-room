@@ -10,6 +10,9 @@ export const card: Card = {
   box: { min: { x: 166, y: 247, z: 126 }, max: { x: 230, y: 262, z: 142 } }, walk: [{ min: { x: 166, y: 246, z: 130 }, max: { x: 212, y: 262, z: 142 } }, { min: { x: 209, y: 246, z: 124 }, max: { x: 230, y: 262, z: 139 } }],
   // the city's plain paving, on the bridge and in the street
   covers: [{ min: { x: 165.8, y: 249, z: 125 }, max: { x: 212.5, y: 250.06, z: 143 } }, { min: { x: 208, y: 249.1, z: 124 }, max: { x: 222, y: 250.15, z: 145 } }],
+  // The turn onto the southern grating. Its exit puts him back on
+  // the bridge at z 141, beside the other way round the closed tower.
+  joins: [{ at: { x: 165.9, y: 250.04, z: 145.8 }, to: 'tower-walk' }],
   ways: [
     { at: { x: 213.3, y: Y, z: 124.3 }, facing: 0.2 - Math.PI, wide: 9, high: 4, over: 4, to: 'station-road-south' },
     // the tower's east gate, whose four leaves and lock are the tower's own (../new-tower/foot.ts); the road tunnel; the street further south
