@@ -33,6 +33,8 @@ import { CARDS, EVERY, forgetsLook, inside, laters, looksOf, settle, spread, typ
 import { unpackLand, type Land } from '../../src/zone/city/land';
 import { undress } from '../../src/zone/city/undress';
 import { bodyOf, hollows, type Row } from '../../src/zone/city/bodies';
+import { cutRooms, roomOf } from '../../src/zone/city/cut';
+import { ROOMS } from '../../src/zone/city/cuts-now';
 import { shuts } from '../../src/zone/city/edge';
 import { roofSolids, type RoofRow } from '../../src/zone/city/roofs';
 import { beside, bodiesFor, piecesOf, type Piece } from '../../tools/zone/find-bodies';
@@ -56,12 +58,44 @@ beforeAll(() => {
   vi.stubGlobal('fetch', async (what: string | URL | Request, how?: RequestInit) => { const at = String(what instanceof Request ? what.url : what); return at.startsWith('/') ? new Response(readFileSync(`.${at.split('?')[0]!}`)) : web(what, how); });
   vi.spyOn(THREE.ImageLoader.prototype, 'load').mockImplementation((_, done) => { const c = canvas() as HTMLImageElement; done?.(c); return c; });
   if (!existsSync(path) || !tried.length) return;
-  const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed; undress(file); /* (what a bake finds it finds anew) */ solids = (env.BAKE && env.WHOLE ? (l: Solid[]): Solid[] => l : hollows)([...builtCity(file, places as never).geo.solids as Solid[], ...roofSolids(JSON.parse(readFileSync(`src/zone/city/roofs/${now.city}.json`, 'utf8')) as RoofRow[], file.palette, EVERY)]);
+  const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed;
+  undress(file);
+  solids = builtCity(file, places as never).geo.solids as Solid[];
+  // The unseen ledger keys original blocks. Preserve the uncut inputs
+  // when generating it or fitting new bodies. During inspection match
+  // early.ts in order, including the intact wall and its cut pieces.
+  if (!(env.BAKE && env.WHOLE)) hollows(solids);
+  if (!env.BAKE) expect(cutRooms(solids, ROOMS).left).toEqual([]);
+  solids.push(...roofSolids(JSON.parse(readFileSync(`src/zone/city/roofs/${now.city}.json`, 'utf8')) as RoofRow[], file.palette, EVERY));
   land = unpackLand(zipped(`src/zone/city/land/${now.city}.land`)); const ways = new Ways(zipped(`src/zone/city/ways/${now.city}.ways`)); nav = new TileNav(); for (const id of ways.ids) { const t = ways.tile(id); if (t) nav.put(id, t); }
 }, 240_000);
 /** what becomes solid only when the page begins (`begin` of its look), because the lens has to pass through it */
 const LATER: Readonly<Record<string, () => Promise<readonly Solid[]>>> = { 'coffin-row': async () => (await import('../../src/districts/coffin-row/life')).bodies() };
 const near = (b: Solid, areas: readonly Box[]): boolean => { const e = Math.hypot(b.hx, b.hy, b.hz) + ROUND; return areas.some(({ min, max }) => b.x + e > min.x && b.x - e < max.x && b.y + e > min.y && b.y - e < max.y && b.z + e > min.z && b.z - e < max.z); };
+// The same stream may contain an open classroom and a shop whose
+// building is still closed. Preserve both sets of walls for a return.
+function active(W: Physics, cards: readonly Pick<Card, 'id'>[]): (b: Solid) => boolean {
+  for (const c of cards) W.openRoom(roomOf(c.id), true);
+  return b => !W.absent(b);
+}
+test.runIf(tried.length > 0 && !env.BAKE && existsSync(path))('only a loaded group exchanges its whole walls for the cut ones', async () => {
+  const world = await Physics.create();
+  try {
+    const marked = solids.filter(b => b.room?.startsWith('cut '));
+    if (!ROOMS.length) { expect(marked).toHaveLength(0); return; }
+    const first = marked.find(b => !b.since)!.room!, group = ROOMS.find(r => roomOf(r.group) === first)!.group;
+    const intact = marked.filter(b => !b.since);
+    expect(intact.length).toBeGreaterThan(0);
+    expect(marked.filter(active(world, []))).toEqual(intact);
+    const chosen = marked.filter(active(world, [{ id: group }]));
+    expect(chosen.filter(b => b.room !== first)).toEqual(intact.filter(b => b.room !== first));
+    expect(chosen.filter(b => b.room === first)).toEqual(marked.filter(b => b.room === first && b.since));
+    const control = solids.find(b => !b.room && !b.hollow)!;
+    expect(world.absent(control)).toBe(false);
+    world.openRoom(first, false);
+    expect(marked.filter(active(world, []))).toEqual(intact);
+  } finally { world.world.free(); }
+});
 interface Drawn { triangles: number; build(): THREE.BufferGeometry }
 /** m: how far a ray goes; how far drawn and solid may lie apart; how near something of the other kind excuses it (the bars of a railing, a stall's legs); how high over the floor; how many ways */
 const FAR = 3.5, APART = .45, BY = .4, HIGH = [.5, 1.05, 1.55] as const, WAYS = 16, f1 = (v: number): string => v.toFixed(1), at3 = (p: Vec): string => `${f1(p.x)}, ${f1(p.y)}, ${f1(p.z)}`;
@@ -103,7 +137,14 @@ test.each(tried.map((c) => [c.id, c] as const))('%s', async (_, card) => {
   const areas = areasOf(card), s = M.cellSize / 2, cards = round(card), hidden = cards.flatMap((c) => c.covers ?? []), W = await Physics.create(), D = await Physics.create();
   const whose = new Map<RAPIER.Collider, { from: string; b: Solid }>(), shown = new Map<RAPIER.Collider, string>(), pieces: Piece[] = [], sizes = new Map<RAPIER.Collider, number>(), many = new Map<RAPIER.Collider, number>();
   const solid = (b: Solid, from: string): void => { if (b.edge || b.hollow) return; const body = W.addStatic([b]); whose.set(body.collider(0), { from, b }); }, draws = (body: RAPIER.RigidBody, name: string): void => { if (body.numColliders()) shown.set(body.collider(0), name); };
-  for (const b of solids) if (near(b, areas)) { const at = spread(b), bare = hidden.some((h) => inside(at, h)) && (!env.BAKE || later.some((h) => inside(at, h))); solid(b, bare ? 'city, hidden' : 'city'); if (!bare) draws(D.addStatic([{ ...b, hollow: undefined }]), 'city'); }
+  // Each loaded look opens just its own room group. Pieces of a house
+  // still disappear with its original wall under the district cover.
+  const present = active(W, cards);
+  for (const b of solids) if (near(b, areas) && present(b)) {
+    const at = spread(b.was ?? b), bare = hidden.some((h) => inside(at, h)) && (!env.BAKE || later.some((h) => inside(at, h)));
+    solid(b, bare ? 'city, hidden' : 'city');
+    if (!bare) draws(D.addStatic([{ ...b, hollow: undefined }]), 'city');
+  }
   for (const [id, tris] of land) { const { x, y, z } = cellMid(id); if (areas.some((a) => meet(a, { min: { x: x - s, y: y - s, z: z - s }, max: { x: x + s, y: y + s, z: z + s } }))) { W.addStatic([], tris); draws(D.addStatic([], tris), 'land'); } }
   const clip = { min: { x: Math.min(...areas.map((a) => a.min.x)) - ROUND, y: Math.min(...areas.map((a) => a.min.y)) - ROUND, z: Math.min(...areas.map((a) => a.min.z)) - ROUND }, max: { x: Math.max(...areas.map((a) => a.max.x)) + ROUND, y: Math.max(...areas.map((a) => a.max.y)) + ROUND, z: Math.max(...areas.map((a) => a.max.z)) + ROUND } };
   // (as whoever has just begun sees it; for the bake a thing is drawn if it is drawn before or after the missions, and solid likewise)
