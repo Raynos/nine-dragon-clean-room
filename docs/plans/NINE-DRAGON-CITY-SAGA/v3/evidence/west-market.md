@@ -24,6 +24,18 @@ node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/checks" linen portrait
 
 On the next trip to the steamer the old [pile in front of Pak](public/market-bench-before.jpg) had moved [behind his working arm](public/market-bench-after.jpg). Both stacks still contain the same stock. The [view back towards the hoist](public/market-bench-side.jpg) catches Pak pointing to its next stop, with the grey spoon still on the blue cloth. His terrace duty now includes ten in the morning and leaves him time to walk back up the six flights before noon. The measured trip checks each step against the [joined ground](../../../../../tests/v3/west-market-walk.test.ts).
 
+## A private weighing
+
+The first player to take the private option drew the load thieves into the handover. At the last tea stall the gap behind the counter, beside its seller, narrowed to about 0.20 m. A second trip began at the beam, passed [Pak’s repaired shelter](public/market-canopy.jpg), showed both handles [between the two inlaid reeds](public/market-crossing.jpg) at the tea stalls and carried on to the freight gate. The matching grip appeared at the decision, stayed in the hand through both ends of the crossing and went away at the gate.
+
+The courier came down all six flights, balanced the second scale and [opened the low counter](public/market-low-before.jpg). On Continue it was open at 232.53 m. The old save kept `low`, a single payment and the same story step. Coins went from 995 to 1,085 and stayed there. There were no page errors. This view caught a stiff canopy and a hand that could turn away from the instrument. The next pass gave the low house a cloth shelter and a working socket on each instrument.
+
+The [gang exercise](../../../../../tests/v3/west-market-pass.test.ts) includes approaching the reed crossing from both ends, a hit, each attack, a new burden, another ground taking over and the same area on an old save. A private weighing leaves the bridge toll, city patrol and every ongoing fight alone.
+
+```sh
+node tools/v3/west-market.mjs "$LOCAL_ONE" "$OUT/two" quiet desktop
+```
+
 ## Both shoulders
 
 Starting with the same save on the desktop, return the checked towel and ask for **Upper end** at the top of the stair. Take the 18 kg shutter down six flights. Lower it at each of the five corners. Turn and lift again. The [first turn](public/market-bend-1.jpg) showed a blank rock wall where Chai mentioned the cut in a bench. At [halfway](public/market-bend-3.jpg) both hands are in view, the load suspended below the grips. The outside rope he mentioned was hard to see. These are the views before work on the landings.
