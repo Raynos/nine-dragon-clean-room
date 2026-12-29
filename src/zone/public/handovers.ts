@@ -51,6 +51,24 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
   const ward = stops.ward;
   const soup: Counter = { id: 'late-soup', at: ward.at, by: ward.stand.at, reach: 1.65, stand: null };
   let eaten: string | undefined, refresh = 0, ended = false;
+  let hatch: ReturnType<typeof stall> | undefined;
+  // A shop button can outlive the landing or the supper shift. It must still belong
+  // to this cook when it takes the money, even between refreshes.
+  function serving(): boolean {
+    return !!hatch && o.mmo.shop === hatch && o.calm && !storyHolds(o)
+      && distance(ward.at,o.game.hero.pos) <= 1.66 && !!delivery(o.visit,'ward')?.late;
+  }
+  function shut(): void {
+    if (hatch && o.mmo.shop === hatch) o.mmo.shop = null;
+    hatch = undefined;
+  }
+  function open(): void {
+    const shop = stall({ id: soup.id, name: 'The night hatch', word: 'Until two in the morning' },
+      ['wonton-soup','rice-porridge'], o.visit, dish => { eaten = dish; shut(); o.soon(); });
+    const buy = shop.buy;
+    shop.buy = id => hatch === shop && serving() && buy(id);
+    hatch = o.mmo.shop = shop;
+  }
   function hand(name: Name, item: Mount): Offer | undefined {
     const d = item.fitted, words = use(d);
     if (!words) return;
@@ -67,8 +85,7 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
       item.turn();
       o.game.sound(sound(d.piece), at);
       o.mmo.note({ type: 'say', text: seen ? again : first });
-      if (d.late) o.mmo.shop = stall({ id: soup.id, name: 'The night hatch', word: 'Until two in the morning' },
-        ['wonton-soup','rice-porridge'], o.visit, dish => { eaten = dish; o.mmo.shop = null; o.soon(); });
+      if (d.late) open();
     } };
   }
   function update(): void {
@@ -85,13 +102,14 @@ export function handovers(o: Zone, counters: ReturnType<typeof byStreet>): Runni
     if (changed) o.offers(Array.from(active.values()).flatMap(i => i.offer ? [i.offer] : []));
   }
   function end(): void {
-    ended = true; for (const i of active.values()) i.stop();
+    ended = true; shut(); for (const i of active.values()) i.stop();
     active.clear(); o.offers([]);
   }
   try { update(); } catch (e) { end(); throw e; }
   return {
     tick(dt) {
       if (ended) return;
+      if (hatch && !serving()) shut();
       if ((refresh -= dt) <= 0) { refresh = .4; update(); }
       if (eaten && !o.played && o.calm && o.plays(eats(o,eaten,soup))) eaten = undefined;
       for (const i of active.values()) i.tick(dt);

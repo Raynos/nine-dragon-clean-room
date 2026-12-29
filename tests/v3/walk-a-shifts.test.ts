@@ -104,6 +104,29 @@ test('an old unplayed district and unfinished, unrelated or lost choices leave t
   a.tick(); expect(a.offers()).toHaveLength(0); expect(a.scene.children).toHaveLength(0);
   a.part.end?.();
 });
+for (const stale of ['close','shift','leave','stairs','story','fight','other']) test('a stale night hatch cannot take coins after '+stale, async () => {
+  const box = from('ward','table',23), a = await enter(box,'ward');
+  const purse = a.visit.earner.person, meal = {...mealOf(a.visit)};
+  purse.coins = 200;
+  a.hand().press();
+  const shop = a.mmo.shop!, saves = a.saves();
+  if (stale === 'leave') a.part.end?.();
+  if (stale === 'shift') a.visit.city.tick(a.visit.city.clock.until(2.01));
+  if (stale === 'stairs') a.pos.x += 3;
+  if (stale === 'story') a.o.step = .3;
+  if (stale === 'fight') a.o.calm = false;
+  if (stale === 'close') a.mmo.shop = null;
+  const other = {...shop, id:'tea'};
+  if (stale === 'other') a.mmo.shop = other;
+  expect(shop.buy('wonton-soup')).toBe(false);
+  expect(purse.coins).toBe(200);
+  expect(mealOf(a.visit)).toEqual(meal);
+  expect(a.saves()).toBe(saves);
+  a.tick();
+  expect(a.mmo.shop).toBe(stale === 'other' ? other : null);
+  if (stale !== 'leave') a.part.end?.();
+});
+
 test('White Wards waits for the late hatch, takes coins once, saves the real meal and stops at two', async () => {
   const box = from('ward','table'), a = await enter(box,'ward');
   a.visit.earner.person.coins = 200;
