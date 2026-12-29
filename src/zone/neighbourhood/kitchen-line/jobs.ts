@@ -13,7 +13,8 @@ export const seats = [
 function match(i: number): Turn {
   const { at, stop, line, fit } = seats[i]!;
   return {
-    at, word: 'Fit a lid over the steam', hint: 'At ' + stop + '. ' + line,
+    at, word: 'Fit a lid over the steam', hint: 'At ' + stop + '. ' + line +
+      (i===1 ? ' Slip behind the yard counter to stay clear of the patrol.' : ''),
     acts: dents.map((dent, k): Act => ({
       label: 'Try ' + dent,
       ...(k === fit ? { next: 'steam-' + i, load: sizes[k], reply: 'The skirt fits. Hold it until the steam draws in.' }
@@ -27,7 +28,8 @@ function catchSteam(i: number): Turn {
   return { at, word: 'Lower the ' + sizes[fit] + ' lid', direct: true,
     hint: 'At ' + stop + '. Hold over the escaping steam. Set it down as the plume draws back.',
     tool: { kind: 'bell', stops: ['steam rising', 'hiss', 'steam draws in', 'hiss'], aim: 2, pace: .66 + .17 * i, do: 'Seat it' },
-    acts: [next ? { label: 'Fit', next: 'match-' + (i + 1), load: 'rack', reply: 'Quiet. Next, ' + next.stop + '.' } :
+    acts: [next ? { label: 'Fit', next: 'match-' + (i + 1), load: 'rack',
+      reply: 'Quiet. Next, ' + next.stop + '.' + (i===0 ? ' Go behind the counter. The patrol watches the stools.' : '') } :
       { label: 'Fit', choice: 'three', reply: 'Shun turns the water down. “Now I can hear the train again.” Find the next meal slip in the yard.' }],
   };
 }
@@ -36,7 +38,7 @@ export const lids: Work = {
   id: LIDS, name: 'Where the Steam Gets Out', kind: 'job', first: 'borrow', requires: EMPTY,
   turns: {
     borrow: { at: 'lids', word: 'Three dented lids',
-      hint: 'A stack of lids tied with a damp rag. Shun’s note reads “The porter sat on them. So did I. They’ll only fit their own pots now.”',
+      hint: 'Three lids hang beside a damp rag. Shun’s note reads “The porter sat on them. So did I. They’ll only fit their own pots now.”',
       acts: [{ label: 'Take the three lids', next: 'match-0', load: 'rack', who: 'shun',
         reply: 'One long crease, two teeth, one thumbprint. Follow the shape of the steam at the last counter before the gate.' }] },
     ...Object.fromEntries(seats.flatMap((_, i) => [['match-' + i, match(i)], ['steam-' + i, catchSteam(i)]])),
