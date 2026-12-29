@@ -1,11 +1,13 @@
 // Local, fully rendered Play → M1. Input events only, with a read-only event listener.
 // Serve a built game on 54111, then run node tools/v3/fight.mjs <new output folder> portrait.
 // A dedicated AGENT_BROWSER_PROFILE can preserve an ordinary save across short runs.
+// Append --duel to continue that save through Zhen to the wreck.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 
 const [dir, layout = 'desktop'] = process.argv.slice(2);
+const duel = process.argv.includes('--duel');
 const round = x => +x.toFixed(2);
 
 // A wide cut may touch four men. Keep the number of contacts separate from the
@@ -17,20 +19,44 @@ function ten(report) {
   const events = (report.events ?? []).filter(e => e.beat === 'ten');
   const hits = events.filter(e => e.type === 'hit'), damage = hits.filter(e => e.amount > 0);
   const times = [start.t, ...damage.map(e => e.t), end.t];
+  const foes = samples.flatMap(s => s.foes);
   return {
     layout: report.layout, difficulty: start.difficulty, after: end.beat,
     seconds: round(end.t - start.t), wall: round(end.wall - start.wall),
-    roster: new Set(samples.flatMap(s => s.foes.map(f => f.id))).size,
+    roster: new Set(foes.map(f => f.id)).size,
+    clips: new Set(foes.filter(f => f.clipped).map(f => f.id)).size,
+    readySampled: foes.some(f => f.ready !== undefined) ? Math.max(...samples.map(s => s.foes.filter(f => f.ready && !f.held).length)) : null,
+    platesSampled: start.plates === undefined ? null : Math.max(...samples.map(s => s.plates)),
+    withdrawals: events.filter(e => e.type === 'give_up' || e.type === 'kill' && ['lost','gave_up'].includes(e.cause)).length,
     swings: events.filter(e => e.type === 'swing').length, damage: damage.length,
     blocked: hits.filter(e => e.blocked).length,
+    explained: hits.filter(e => e.blocked && e.why).length,
     gap: round(Math.max(...times.slice(1).map((t, i) => t - times[i]))),
     attackersSampled: Math.max(...samples.map(s => s.held)),
     hurt: events.filter(e => e.type === 'hurt').reduce((n, e) => n + e.amount, 0),
     hp: end.hp, errors: report.errors,
   };
 }
+function zhen(report) {
+  const samples = report.samples.filter(s => s.beat === 'fight');
+  if (!samples.length) return null;
+  const acts = (report.events ?? []).filter(e => e.beat === 'fight');
+  const blocks = acts.filter(e => e.type === 'hit' && e.blocked);
+  // OneHand.over calls quits. Only the scripted lock can count as the end here.
+  const end = acts.filter(e => e.type === 'kill');
+  return { from: report.samples[0]?.beat, end: report.reached, step: report.samples.at(-1)?.step,
+    swings: acts.filter(e => e.type === 'swing').length, blocks: blocks.length,
+    explained: blocks.filter(e => e.why && (e.way || e.phase === 'over')).length, tells: acts.filter(e => e.type === 'tell').length,
+    strikes: acts.filter(e => e.type === 'strike').length, wounds: acts.filter(e => e.type === 'hurt').length,
+    parries: acts.filter(e => e.type === 'parry').length, down: acts.some(e => e.type === 'hero_down'),
+    lock: end.length === 1 && end[0].cause === 'gave_up' && end[0].phase === 'over',
+    low: Math.min(...samples.map(s => s.hp)) };
+}
 if (dir === '--report') {
-  for (const path of process.argv.slice(3)) console.log(path, JSON.stringify(ten(JSON.parse(readFileSync(join(path, 'fight.json'), 'utf8')))));
+  for (const path of process.argv.slice(3)) {
+    const data = JSON.parse(readFileSync(join(path, 'fight.json'), 'utf8'));
+    console.log(path, JSON.stringify(ten(data) ?? zhen(data)));
+  }
   process.exit();
 }
 const session = 'nine-dragon-v3-fight', address = 'http://127.0.0.1:54111/one/';
@@ -54,20 +80,27 @@ function observe() {
   if (!window.fightTrace) {
     const events = window.fightTrace = [];
     f.on(e => {
-      if (!['swing','hit','kill','tell','parry','hurt','finish','hero_down','thrown','give_up'].includes(e.type)) return;
+      if (!['swing','hit','kill','tell','strike','parry','hurt','finish','hero_down','thrown','give_up'].includes(e.type)) return;
       const target = e.hit?.foe ?? e.foe ?? e.tell?.foe;
       events.push({ t: f.time, ms: performance.now(), beat: beat(), type: e.type, id: target?.id,
         move: e.move ?? e.hit?.move ?? e.tell?.attack.id, amount: e.hit?.amount ?? e.amount, blocked: e.hit?.blocked,
-        cause: e.cause, credited: e.credited, hp: f.fighter.hp });
+        why: e.hit?.weak?.word, way: e.hit?.weak?.way, behind: e.hit?.behind, cause: e.cause, credited: e.credited,
+        phase: target?.mind?.phase, clean: target?.mind?.clean, hp: f.fighter.hp });
     });
   }
+  const quests = o.visit?.quests;
   return { beat: beat(), t: f.time, at: pos(h.pos), v: pos(h.vel), st: h.st, grounded: h.grounded, dead: h.dead,
+    baton: window.fightTrace.findLast(e => e.why === 'Baton')?.t,
     hp: f.fighter.hp, to: pos(o.playing?.to), talking: o.words.talking, yaw: g.cam.yaw, pitch: g.cam.pitch,
     locked: !!document.pointerLockElement, hook: h.hook?.id, pull: !!o.playing?.use?.(), difficulty: f.ease.id,
-    action: g.input.device, held: f.director.attackers,
+    action: g.input.device, held: f.director.attackers, waiting: f.director.waiting?.id,
+    step: quests?.step('m1')?.id,
+    hint: document.querySelector('.hint-box:not([hidden])')?.innerText,
+    plates: document.querySelectorAll('.mmo-plate:not([hidden]):not(.hid)').length,
     foes: f.foes.filter(m => m.alive && m.awake && !m.gone && !m.yielded).map(m => ({
-      id: m.id, at: pos(m.pos), st: m.st, held: m.line?.held, clipped: !!m.line, hp: m.hp,
-      stance: m.mind?.look?.stance, left: m.act && !m.act.tell.struck ? m.act.tell.strikeAt - f.time : null,
+      id: m.id, kind: m.kind.id, at: pos(m.pos), st: m.st, held: m.line?.held, clipped: !!m.line, hp: m.hp,
+      ready: m.open, stance: m.mind?.look?.stance, phase: m.mind?.phase, clean: m.mind?.clean,
+      left: m.act && !m.act.tell.struck ? m.act.tell.strikeAt - f.time : null,
     })) };
 }
 
@@ -155,7 +188,7 @@ async function run() {
     opened = !/anyway/i.test(p.label);
     if (opened) report.start = p.label;
   }
-  let was, since = 0, last = -10, sample = -1, jump = null, again = false, nextShot = 0;
+  let was, since = 0, last = -10, sample = -1, jump = null, again = false, nextShot = 0, baton = false, parry = false;
   while (now() < 158) {
     const s = await read('(' + observe + ')()', 10000);
     if (!s) { await delay(120); continue; }
@@ -172,16 +205,28 @@ async function run() {
       await walk(yaw);
       was = beat; since = t; last = -10; nextShot = t + 2;
       await shot(beat || 'street');
-      if (['c2','both-hands','fight','c3','wreck'].includes(beat)) { report.reached = beat; break; }
+      if (beat === 'wreck' || (!duel && ['c2','both-hands','fight','c3'].includes(beat))) { report.reached = beat; break; }
     }
     if (beat === 'ten' && t >= nextShot) { await shot('ten'); nextShot = t + 12; }
+    if (beat === 'ten' && !baton && t - s.baton >= .12 && t - s.baton < .6) { await shot('baton'); baton = true; }
+    if (beat === 'fight' && t >= nextShot) { await shot('fight'); nextShot = t + 15; }
+    if (beat === 'fight' && !parry && s.foes[0]?.left > .24) { await shot('warning'); parry = true; }
     const press = async (code, rest, talking = false) => { if (t - last > rest) { await tap(code, talking); last = t; } };
     if (!beat) {
       if (h.y < 248 || s.dead) throw new Error('Missed the ramp');
       if (h.z > 76.7) await walk(yaw, h.z < 97 && Math.abs(h.x + 8.8 + s.v.x * .08) > .27 ? Math.sign(-8.8 - h.x) : 0, -1);
       else { await walk(yaw); await press('KeyE', .8); }
-    } else if (s.talking || beat === 'bucket') {
+    } else if (s.talking || beat === 'bucket' || beat === 'both-hands') {
       await walk(yaw); await press('KeyE', .8, true);
+    } else if (beat === 'fight') {
+      const her = s.foes[0];
+      if (!her) { await walk(yaw); await delay(80); continue; }
+      const dx = her.at.x - h.x, dz = her.at.z - h.z, d = Math.hypot(dx, dz);
+      if (d > 2.6) await walk(yaw, dx, dz);
+      else await walk(yaw);
+      if (her.left !== null) {
+        if (her.left < .18) await press('KeyX', .4);
+      } else if (d < 2.6) await press('KeyC', .45);
     } else if (beat === 'hatch' && to) {
       const dx = to.x - h.x, dz = to.z + .1 - h.z;
       if (s.st === 'hang') { await walk(yaw, 0, 1); await press('Space', .5); }
@@ -221,7 +266,8 @@ async function run() {
     if (!beat && t - since > 25) throw new Error('Stalled on the way in');
     await delay(55);
   }
-  if (!report.reached) throw new Error('Time limit before Ho and Zhen');
+  if (!report.reached) throw new Error(duel ? 'Time limit before the wreck' : 'Time limit before Ho and Zhen');
+  if (duel && !report.samples.some(s => s.beat === 'fight')) throw new Error('Duel was not observed');
 }
 
 try {
@@ -237,5 +283,17 @@ try {
   await closeSession(session);
   report.ten = ten(report);
   console.log('M1', JSON.stringify(report.ten));
+  if (duel) {
+    report.duel = zhen(report);
+    console.log('Duel', JSON.stringify(report.duel));
+  }
+  if (report.errors.length) process.exitCode = 1;
+  const d = report.duel;
+  if (d && (d.down || !d.lock || !d.tells || !d.strikes || !d.swings || !d.blocks ||
+    d.explained !== d.blocks || d.step !== 'stand' || d.end !== 'wreck')) process.exitCode = 1;
+  const m = report.ten;
+  if (!duel && (!m || m.difficulty !== 'normal' || m.roster !== 10 || m.clips !== 10 || m.after !== 'ho' ||
+    m.withdrawals || !m.swings || !m.damage || m.blocked !== m.explained || m.readySampled > 2 ||
+    m.attackersSampled > 1 || m.seconds > 120 || m.wall > 120)) process.exitCode = 1;
   write();
 }

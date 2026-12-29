@@ -93,13 +93,26 @@ All five runs had three opening touches. The first warning came at 3.72 s. Three
 TRACE=1 node tools/test.mjs tests/v3/fight.test.ts tests/v3/fight-duel.test.ts tests/foes/m1.test.ts tests/duel/zhen.test.ts tests/duel/one.test.ts tests/duel/both.test.ts tests/duel/fourth.test.ts tests/play/weak-cuts.test.ts tests/one/one-hand-street.test.ts tests/one/one-hand-lessons.test.ts tests/kit/wreck.test.ts tests/v3/readability-fights.test.ts -- --silent=false --reporter=verbose
 ```
 
+### Rendered runs after staging the ten
+
+The same fresh-start probe played from the street to the film after Ho. Each run saw ten guards clip on, at most two available targets and one committed attack at a time. There were no withdrawals or runtime exceptions. These are separate Chrome runs on the shared machine. The two touch sizes use emulation.
+
+| Layout | Ten to Ho | Wall time | Swings | Damaging contacts | Stops with a reason | Longest gap between damage | HP lost to blows |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Desktop 1280 × 720 | 64.92 s | 69.09 s | 93 | 74 | 7 of 7 | 4.97 s | 7 |
+| Portrait 390 × 844 | 57.87 s | 62.68 s | 66 | 68 | 6 of 6 | 3.12 s | 0 |
+| Landscape 844 × 390 | 58.78 s | 61.58 s | 87 | 75 | 7 of 7 | 2.82 s | 7 |
+
+The desktop build included the moving-roof changes in progress. Both touch runs included `c8a5f676b`. All three preceded the nameplate and first-duel fixes in `7827e2ee3`. The portrait trace sampled as many as seven plates. The moving-car tests above cover the subsequent fix. The earlier portrait continuation reached the wreck after the silent duel. A browser repeat of the corrected duel through the wreck remains outstanding.
+
 ### Repeat the browser probe
 
-Serve the matching built game on 54111. Run each layout separately in an unused profile and give it a fresh output directory. The probe writes screenshots, first samples at changes of beat, one-second samples and the event log. It closes its own named browser. Summaries measure from the first sample of the ten to the next beat, including travel and the last quiet second.
+Serve the matching built game on 54111. Run each layout separately in an unused profile and give it a fresh output directory. Preserve the same browser profile between the first two commands for Continue. The probe writes screenshots, first samples at changes of beat, one-second samples and the event log. It closes its own named browser. Summaries measure from the first sample of the ten to the next beat, including travel and the last quiet second.
 
 ```sh
 node tools/v3/fight.mjs "$out/portrait" portrait
-node tools/v3/fight.mjs --report "$out/portrait"
+node tools/v3/fight.mjs "$out/duel" portrait --duel
+node tools/v3/fight.mjs --report "$out/portrait" "$out/duel"
 ```
 
 ## V10 · The same cut in three fittings
