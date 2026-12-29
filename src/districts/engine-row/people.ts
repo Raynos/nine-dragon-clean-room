@@ -1,6 +1,7 @@
 // Who lives on Engine Row: keepers and their families, tied, dry and unhurried. Nobody lingers where the gust runs; they stand at both ends of it and
 // wait for the shadow to pass. The most important first (src/zone/people.ts says how it is read).
 import type { Dye } from '../../town/clothes';
+import { MAN, OI } from '../../zone/neighbourhood/engine-row/workers';
 import type { People, Stands } from '../../zone/people';
 import { CRATES, DECK, FIVE, ROAD, TEA, by } from './where';
 
@@ -44,10 +45,16 @@ export const people: People = {
     one('sun-early', -226.45, -203.2, E - 10, 'rail', 'watcher', { voice: 'granny', hours: [5, 10], ...LINEN }), one('sun-noon', -231.4, -162.6, 60, 'old', 'watcher', { voice: 'granny', hours: [10, 16], ...LINEN }), one('looks-out', -223.6, -127.6, E, 'rail', 'watcher', { voice: 'granny', hours: [16, 23], ...LINEN }), one('sun-night', -225.9, -157.4, E, 'cup', 'customer', { voice: 'granny', hours: [23, 5], ...LINEN }),
     // two more at the rail past the gangway (by name: the crowd below picks its own colours, and a pale coat glows there)
     one('rail-1', -223.9, -121.1, E, 'rail', 'watcher', { voice: 'porter', ...TEAL }), one('rail-2', -223.9, -119.2, E - 14, 'rail', 'watcher', { voice: 'shop', ...OCHRE }),
+    // Oi leaves the chalk on the gear when she goes for tea. Man brings up the cutting from the loft.
+    one('oi-seam', -231.62, -120.04, N, 'grips', 'watcher', { ...OI, hours: [11, 17] }),
+    one('oi-tea', -227.48, -126.94, -34, 'bowl', 'customer', { ...OI, hours: [17, 21] }),
+    one('oi-watch', -232.92, -119.83, N + 12, 'over', 'watcher', { ...OI, hours: [21, 5] }),
+    one('man-stitch', -230.53, -120.04, N, 'pastes', 'watcher', { ...MAN, hours: [11, 17] }),
   ],
   rounds: [
     { id: 'carries', along: way([-226.2, -161], [-226.4, -150], [-226.4, -138], [-226.2, -126], [-225.6, -121]), carries: 'crate', pace: 1, voice: 'porter', dry: true, stops: [{ at: 0, secs: 8 }, { at: 4, secs: 10, facing: S }] },
-    { id: 'keeper', along: way([-226.8, -119.4], [-231.4, -119.2], [-233.2, -118.6]), pace: .7, voice: 'tiles', dry: true, stops: [{ at: 0, secs: 9, does: 'behind', facing: E * RAD }, { at: 2, secs: 14, does: 'up', facing: 30 * RAD }] },
+    { id: 'keeper', ...OI, hours: [5, 11], along: way([-226.8, -119.4], [-229.25, -119.53], [-231.4, -119.62], [-233.2, -119.75]), pace: .7, dry: true,
+      stops: [{ at: 0, secs: 9, does: 'up', facing: E * RAD }, { at: 2, secs: 7, does: 'grips', facing: N * RAD }, { at: 3, secs: 14, does: 'pastes', facing: N * RAD }] },
   ],
   // the others: before the corner shop's fruit, at the tea stand, and up and down the boards. None of them in the gust, at the brake or where the gang stands
   crowd: { places: [
