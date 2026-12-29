@@ -1,4 +1,4 @@
-// Re-run the two stair façades with actual cuts. The road's generator
+// Re-run each affected stair façade with actual cuts. The road’s generator
 // owns the edit, this check refuses changes to stairs, covers, unrelated
 // window records and tables used by the other districts.
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -43,7 +43,7 @@ function records(list, bytes) {
 }
 
 const edits = [];
-for (const id of ['station-road-north', 'stair-to-red-door']) {
+for (const id of ['station-road-north', 'stair-to-red-door', 'gold-street']) {
   const path = 'src/districts/' + id;
   const { bake } = await load(path + '/bake');
   const now = bake(city), read = f => readFileSync(join(root, path, f)), json = f => JSON.parse(read(f));

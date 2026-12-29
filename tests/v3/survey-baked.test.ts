@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { rooms as wire } from '../../src/districts/fine-wire/site';
 import { rooms as loop } from '../../src/districts/loop-steps/site';
 import { rooms as signal } from '../../src/districts/signal-stair/site';
 import { clippedHouses } from '../../src/districts/station-road/bake';
@@ -22,7 +23,8 @@ test('no packed tower drawn by the page closes a room made by the city', () => {
   expect(clashes).toEqual([]);
 });
 
-test.each([['stair-to-red-door', loop], ['station-road-north', signal.slice(2)]] as const)(
+test.each([['stair-to-red-door', loop], ['station-road-north', signal.slice(2)],
+  ['gold-street', [wire.find(q => q.id === 'fine-wire-flux')!]]] as const)(
   '%s clears both faces of each opening without losing the storey above', (name, rooms) => {
     const houses = housesOf(name);
     for (const q of rooms) {
