@@ -43,6 +43,12 @@ The control used the unmodified cases from `442d352ae`. The two lost-opponent fi
 TRACE=1 node tools/test.mjs tests/v3/fight-reach.test.ts tests/foes/out-of-reach.test.ts tests/foes/out-of-reach-city.test.ts tests/foes/comes-again.test.ts tests/foes/too-early.test.ts tests/foes/turns.test.ts -- --silent=false
 ```
 
+An [additional Red Door run](../../../../../tests/v3/fight-city.test.ts) used the whole loaded city with the player standing still. No refills or position resets. The docker walked 11.59 m, including 6.29 m with an unobstructed sightline inside the player's field of view. The largest single frame of travel was 0.099 m. He reached the stair below and landed a real hit at 11.20 s. The player had 206 HP left.
+
+```sh
+TRACE=1 node tools/test.mjs --minutes 5 tests/v3/fight-city.test.ts -- --silent=false
+```
+
 ## V04 · Return to the car
 
 All ten still drop from the pylon and clip on. Their landing points travel with the roof. The two at the hatch go first, then three take the open roof. In the next pair the first man braces his baton as he crosses. He can cover the other guard only by standing between Tao and that guard. A side step or a heavy cut beats the baton. A stopped cut names the baton using the existing contact word and hint. The last three give ground when their lead breaks. A man already swinging finishes his blow first.
