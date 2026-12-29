@@ -124,7 +124,19 @@ export function roomRecord(q: StreetSite, life: Life): RoomRecord {
     },
     people(made) {
       const all = peopleIn(made, q.foot, q.turn, q.id, 1);
-      return all.slice(0, q.purpose === 'trade' ? 2 : 1).map(({ desk: _, ...p }) => p);
+      return all.flatMap(({ desk: _, ...p }) => {
+        if (p.does !== 'haggles') return [p];
+        // Some counter plans put the customer just 50 mm outside the
+        // shutter. A walk-in has a jamb there. Move to the free side of
+        // a broad gallery, never out into an unsurveyed public street.
+        const angle = q.turn * Math.PI / 180, sin = Math.sin(angle), cos = Math.cos(angle);
+        const dx = p.at.x - q.foot[0], dz = p.at.z - q.foot[2];
+        if (dx * sin + dz * cos < -.55) return [p];
+        if (q.construction !== 'gallery') return [];
+        const side = dx * cos - dz * sin < 0 ? -1 : 1;
+        const [x, y, z] = atSite(q, side * (q.hole.wide / 2 + .36), .03, .59);
+        return [{ ...p, at: { x, y, z }, facing: angle + Math.PI + side * .57 }];
+      }).slice(0, q.purpose === 'trade' ? 2 : 1);
     },
   };
 }

@@ -4,6 +4,7 @@ import { gallery, STOREY } from '../../zone/rooms/street/gallery';
 import { clad } from '../../zone/rooms/street/walls';
 import { hood, laundry, roof } from './eaves';
 import { bridges, entry } from './landings';
+import { orders } from './orders';
 import { houses } from './rooms';
 import { area, FIRST, kitchens, wings } from './site';
 import { supper, whites } from './silk';
@@ -29,7 +30,10 @@ export const shapes: Shapes = ({ phone }) => {
     for (const q of g.sites) {
       const house = sites.get(q.id)!;
       street.house(house);
-      street.local(q.foot, q.turn, f => clad(f, house, q, style));
+      street.local(q.foot, q.turn, f => {
+        clad(f, house, q, style);
+        orders(f, q, house.made.line.seed);
+      });
     }
   }
   return street.finish(area, kitchens.rows.map((_r, level) => FIRST + level * STOREY));

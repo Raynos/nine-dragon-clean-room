@@ -34,6 +34,19 @@ describe('Four Towers staff galleries', () => {
     const bad = houses().filter(q => q.inside).flatMap(q => faults(q.made).map(msg => q.site.id + ' ' + msg));
     expect(bad).toEqual([]);
   });
+  it('keeps every standing guest clear of the tile front and both sides of the jamb', () => {
+    let atDoor = 0;
+    for (const q of houses()) for (const person of q.people) {
+      if (person.seat !== undefined) continue;
+      const angle = q.turn * Math.PI / 180, dx = person.at.x - q.foot[0], dz = person.at.z - q.foot[2];
+      const out = dx * Math.sin(angle) + dz * Math.cos(angle);
+      if (out < -.55) continue;
+      expect(out, person.id).toBeGreaterThan(.46);
+      expect(Math.abs(dx * Math.cos(angle) - dz * Math.sin(angle)), person.id).toBeGreaterThan(q.site.hole.wide / 2 + .3);
+      atDoor++;
+    }
+    expect(atDoor).toBeGreaterThan(0);
+  });
   it('uses the same real steps and openings on a phone, with lighting on both sides', () => {
     const desk = shapes({ phone: false }), small = shapes({ phone: true });
     expect(small.ground.solids).toEqual(desk.ground.solids);
