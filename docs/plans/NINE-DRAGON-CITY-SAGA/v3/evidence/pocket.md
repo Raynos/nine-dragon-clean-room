@@ -140,3 +140,14 @@ STREET_SESSION=nine-dragon-v3-firstwalk node tools/v3/street.mjs http://127.0.0.
 POCKET_METER=1 COACH_SAVE=tests/v3/journey/kept/m2-king.json node tools/v3/coach.mjs http://127.0.0.1:54102/one/ /tmp/first-train m2 portrait
 POCKET_METER=1 node tools/v3/coach.mjs http://127.0.0.1:54102/one/ /tmp/last-train m19 landscape
 ```
+
+### A fresh minute at Dragon Gate
+
+The same base as the two coaches above ran against a fourth build adding the packed skin, delayed print upload and [linked railings](../../../../../src/zone/city/open.ts). Each used an empty browser profile, the [M1 hand](../../../../../tools/v3/fight.mjs) at 402 × 874, DPR 2, and one minute of WebGPU play. Both reached the ten opponents. Neither reported a warning or an error.
+
+| Build | Samples | Median / peak renderer MB | Median / peak draws | Median / peak M triangles |
+| --- | ---: | ---: | ---: | ---: |
+| Held base | 1,598 | 585.09 / 628.37 | 315 / 512 | 1.91 / 4.38 |
+| All three changes | 1,648 | 556.36 / 601.09 | 311 / 511 | 1.91 / 4.24 |
+
+At the hatch, 9.9 and 10.0 seconds into play, the two samples used 627.1 and 597.6 MB. Textures accounted for 206.5 and 189.7 MB. The later build still devoted 139.99 MB to the first batches of scanned surfaces alone. Combat divergence grew after the gap. The baton arrived at 51.4 and 56.6 seconds. One pair supports a local storage improvement and still leaves the 300 MB renderer target open.
