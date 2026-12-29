@@ -90,6 +90,17 @@ export function scale(street: Scenery): void {
     if (!state.stone) return false;
     hang(g,.49,-.417+Math.max(0,1-(time%8-3.1)*3)*.28,.062);
   } }).name = 'market/pebble';
+  street.add(market,pivot,s => {
+    for(const sign of [-1,1]){
+      const x=.089*sign;
+      s.tube([[0,.424,-.076],[x,.194,.046],[x,.058,.061]],.009,sign>0?blue:rice,5);
+      can(s,[x,.022,.061],.052,.047,BRASS,9);
+      can(s,[x,.059,.061],.016,.017,ink,7);
+    }
+  }, {face,change(g){
+    if(read()?.choice!=='low')return false;
+    hang(g,.49,-.416,.04);
+  }}).name='market/test-pair';
   street.add(market, at, s => {
     s.box([-.48,.154,.3],[.48,.403,.327],BRASS,{bevel:.012});
     for (let i=0;i<3;i++) {

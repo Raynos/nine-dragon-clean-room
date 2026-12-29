@@ -1,8 +1,9 @@
 import { TOLL, TOLL_BACK } from '../../../districts/west-market/toll';
 import { east } from '../../../districts/west-market/where';
 import type { Offer, Zone } from '../../open';
+import { Instrument } from '../hands';
 import { settle, take, turn, type Life, type Ticket, type Work } from '../work';
-import { basket } from './basket';
+import { BASKET, basket } from './basket';
 import { Carry, lift } from './carry';
 import { pole, towel } from './jobs';
 import { shoe } from './shoe';
@@ -41,6 +42,20 @@ export function hands(o: Zone, life: Life) {
     if (offered === key) return;
     offered = key;
     o.offers(offer ? [offer] : []);
+  }
+  function local() {
+    return live && !carry.pack && o.calm && !o.film && hero.grounded &&
+      o.near(stops.porch,1.56) && life.read(BASKET)?.choice==='low';
+  }
+  // Fook leaves the counter open to anyone. Testing it moves the same pin
+  // after a return, without reopening the work order or collecting a wage.
+  function reweigh() {
+    if(!local() || offered!=='counter')return;
+    const hand=new Instrument(BASKET,basket.turns.quiet.tool!);
+    if(o.plays(hand.use(o,stops.porch),how=>{
+      if(how==='done' && hand.done && local())
+        tell('Two tokens, one weight. “If either handle pulls again, bring it straight back here.”');
+    }))show('');
   }
   function act(work: Work, t: Ticket, index: number): void {
     if (!live || !o.calm || o.film || !beside(t)) return;
@@ -92,6 +107,9 @@ export function hands(o: Zone, life: Life) {
           press() { if (key === offered) act(work, t, i); },
         });
       }
+      if(local())return show('counter',{
+        id:BASKET+'/counter', at:stops.porch, reach:1.56, word:'Test Fook’s scale', press:reweigh,
+      });
       show('');
     },
     end() {

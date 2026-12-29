@@ -53,8 +53,36 @@ function fixture(id: string, step: string, at: Vec, who = 'upper') {
     }
   };
   tick();
-  return { o, game, visit, life, awards, press, tick, walk, handler, get offer() { return current; } };
+  return { o, game, visit, life, awards, notes, press, tick, walk, handler, get offer() { return current; } };
 }
+
+test('the low house still offers a free weighing after the last receipt',()=>{
+  const q=fixture(BASKET,'match',stops.porch);
+  q.life.finish(BASKET,1,{result:'won',choice:'low'});
+  const record=JSON.stringify(q.life.read(BASKET));
+  let turns=0,press=false;
+  const input={move:{x:0,y:0},isHeld:()=>false,consume:()=>press,letGo(){}};
+  const plays=(p:import('../../pages/one/types').Playing,done:(how:'done')=>void)=>{
+    turns++;input.move.x=0;press=false;
+    expect(p.tick(.26)).toBe('on');
+    input.move.x=-1;p.tick(.04);p.tick(.42);
+    expect(p.prompt?.text).toContain('centre');
+    press=true;
+    expect(p.tick(.04)).toBe('done');
+    p.stop();done('done');return true;
+  };
+  Object.assign(q.o,{input,plays});
+  q.tick();
+  const old=q.offer!;
+  expect(old.word).toBe('Test Fook’s scale');
+  q.tick(stops.beam);old.press();
+  expect(turns).toBe(0);
+  q.tick(stops.porch);q.press();q.press();
+  expect(turns).toBe(2);
+  expect(q.notes).toHaveLength(2);
+  expect(q.awards).toEqual([]);
+  expect(JSON.stringify(q.life.read(BASKET))).toBe(record);
+});
 
 for (const who of ['upper', 'lower']) test(who + ' end, pause at every ledge and give the load back once', () => {
   const q = fixture(POLE, 'lift0', stops.sling, who);
