@@ -5,6 +5,7 @@ import { Instrument } from '../hands';
 import { settle, take, turn, type Life, type Ticket, type Work } from '../work';
 import { BASKET, basket } from './basket';
 import { Carry, lift } from './carry';
+import { nameRing, nextRing, strike } from './chime';
 import { pole, towel } from './jobs';
 import { shoe } from './shoe';
 import { stops } from './stops';
@@ -56,6 +57,9 @@ export function hands(o: Zone, life: Life) {
       if(how==='done' && hand.done && local())
         tell('Two tokens, one weight. “If either handle pulls again, bring it straight back here.”');
     }))show('');
+  }
+  function copper() {
+    return live && !carry.pack && o.calm && !o.film && hero.grounded && o.near(stops.copper,1.27);
   }
   function act(work: Work, t: Ticket, index: number): void {
     if (!live || !o.calm || o.film || !beside(t)) return;
@@ -110,6 +114,13 @@ export function hands(o: Zone, life: Life) {
       if(local())return show('counter',{
         id:BASKET+'/counter', at:stops.porch, reach:1.56, word:'Test Fook’s scale', press:reweigh,
       });
+      if(copper()){
+        const k=nextRing(o.visit), key='market/copper/'+k;
+        return show(key,{
+          id:key,at:stops.copper,word:nameRing(k),reach:1.27,
+          press(){if(offered===key && copper() && strike(o,k))show('');},
+        });
+      }
       show('');
     },
     end() {

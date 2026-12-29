@@ -7,6 +7,7 @@ import { signalsHoist } from '../../public/circuit';
 import { visitRoute } from '../residents';
 import type { Scenery } from '../scenery';
 import { BASKET } from './basket';
+import { copper } from './copper';
 import { grips, weighing } from './grips';
 import { onStair, TOWEL } from './jobs';
 import { backAtScale, chaiRound, pakAway, pakRound, rad, witnessRound } from './rounds';
@@ -17,6 +18,7 @@ const district=(p:Vec)=>p.z<174.4?shelf:p.x<-217.4?'porters-row':'rope-street';
 const arrive=()=>true;
 export const roofing=road(86.68,-13.63,16.6);
 export function people(street: Scenery) {
+  const sort=copper(street);
   const pak=pakRound(), chai=chaiRound(), race=witnessRound(), kit=grips(street), {visit,game}=street.o;
   const port=visitRoute({id:'one-shoe',voice:'porter',pace:1,coat:[.198,.117,.061],arrives:arrive,
     path:[{at:roofing,pose:'hears',wait:5,facing:rad(east(87.5))}]});
@@ -36,7 +38,7 @@ export function people(street: Scenery) {
           if(who && street.o.near(who.pos,27))nearby.push(who);
         };
         if(id==='the-arches'){
-          if(hour>=5 && hour<22)show(buyer(time,hour));
+          show(sort(hour>=5 && hour<22?buyer(time,hour):null));
           return nearby;
         }
         if(id===shelf && street.o.near(roofing,27)){
