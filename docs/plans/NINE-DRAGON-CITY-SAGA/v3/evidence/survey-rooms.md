@@ -56,3 +56,28 @@ This is the capacity of **new** wall and deck placements. Existing and converted
 3. Recheck the same cut on the active host and the adjacent open and closed groups. Preserve independent volumes, every named place, all 255 quest stops, both paths of the 77 measured walks, boarding and landing spaces, iron and water. Test moving geometry, late mission changes, flying, sight lines and script actions in person. The static checks cannot rule these out.
 4. A new house above an existing slab needs a local two-way path around it. The test removes every floor point in the proposed footprint plus a body margin, then checks the entire surviving border in both directions with earlier accepted houses also absent. Four later combinations fail this test on the measured build. After construction bake the actual graph and verify every route again, including any new stairs.
 5. Test every door on desktop and both handheld orientations. Try the least obvious of ten first. Enter, turn, run or fight as appropriate, talk or trade, save, leave, reload and return at a different hour. A missing phone interior stops the batch. These measurements never vote on a picture.
+
+## V11 · From pavement to the counter and back
+
+The first eleven children contain 218 new rooms. Linen Walk adds 80 at Four Towers. The other ten add 12 at Dragon Gate, 40 at the Night Market, 30 at The Well, 24 on Hum Street and 32 on Engine Row. The eleven together have 59 homes, 47 shops, 30 return tasks, 39 through passages and 43 spaces with room to fight. The fight spaces need a separate encounter test before they count as playable fights.
+
+The ten smaller children use exact oriented room volumes for ownership. Streets and the spaces between floors keep their previous owner. Where an approach fell outside the parent, the parent gains the measured landing only. In the city's original walls there are 102 new holes, 155 in all. The remaining 36 stand on existing floors. The two wings of Linen Walk have their own pavement, four bridges, 16 double flights and two approaches from Tower Road.
+
+To repeat the cut and roof measurements on the assembled game, set `tmp` to an empty scratch directory.
+
+```sh
+children="fire-roofs ash-rooms dish-run lamp-cellars coil-houses tongue-court spout-court pressure-hall wheel-sheds switch-houses"
+node tools/survey/v3/rooms/doors.mjs "$tmp/openings.json" $children
+node tools/survey/v3/rooms/roof-gaps.mjs 0 $children
+```
+
+The cut tool takes the untrimmed boxes and verifies them against the room builds. Compare its output with the corresponding rows in the city cuts. Regeneration needs the graph from before construction. Later graphs already include floors inside the completed houses. On the pre-edit roof list from the parent of `f1e24be8`, the expected count is 22. The filter reports their positions and proves that all 3,187 visible placements survive in the same order. This changed the raw list from 4,331 to 4,309.
+
+```sh
+node tools/test.mjs --minutes 4 tests/v3/survey-{linen,linen-actions,doors,doors-nav,door-lifecycle}.test.ts
+node tools/test.mjs --minutes 4 tests/v3/survey-{linen-city,doors-city}.test.ts tests/districts/four-towers-leaps.test.ts
+```
+
+For the second command supply the current joined city film as `CITY`, or put it under `.vite/films` with its original filename. A skipped film walk leaves the movement result unknown. Run the graph test after baking the matching columns. It checks the public mark in every room, every rear exit and all 136 actual use points. A floor must be on the same level and a use must be within 84 cm. Paths in and out must work without drops, with at most 3.5 m of extra walking. Test the service point because some rooms put a table in the middle.
+
+At `f06a377a` the player body entered all 138 additions to the original streets, reached the activity or standing spot and came back. It also crossed all 19 rear openings both ways. Three narrow barbers had previously blocked the approach with a chair. The fix turned those stations to leave the aisle clear. The separate Linen Walk run covers both approaches, all 16 double flights and both directions of all 20 passages. On the rebuilt graph with 1,932,201 floor samples all 218 marks and 136 use points pass the path check. These walks still require visual review, play on the target phones and an independent check of interest at another hour.
