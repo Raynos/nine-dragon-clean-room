@@ -1,5 +1,9 @@
 # Nine Dragon City · Project status
 
+**29 December 2026 UTC.** The [V3 remake plan](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) covers all 24 districts and the streets between them. Start with [the next session](../docs/NEXT.md) for the stopped build and [the new work list](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md#progress) for the proposed remake. The earlier status below records a prior stage of the project.
+
+## 21 December snapshot
+
 **[V2 master plan](../docs/plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md)** · [Plans and progress](../docs/plans/README.md) · [Next session](../docs/NEXT.md) · [Documentation](../docs/README.md) · [Archive](https://github.com/Raynos/nine-dragon-clean-room/blob/dead-drop/project/archive/README.md)
 
 Updated 21 December 2026 UTC after the first player review. **Keep working on the six playable districts.** The chapter can be played through. The city, fights, camera and rendering still need work before expanding to levels 7–20.

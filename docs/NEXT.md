@@ -1,5 +1,13 @@
 # Next session · Nine Dragon City
 
+## V3 remake plan · 29 December 2026 UTC
+
+Start with the [remake plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) and [its first working session](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md#first-working-session). The first rows cover saves, the city baseline and the thirteen repairs. The [field atlas](plans/NINE-DRAGON-CITY-SAGA/v3/atlas.html) is a planning snapshot. Open it locally to inspect a floor or export a list.
+
+The previous implementation stopped on 26 December. This new brief is design work. The [review book](plans/NINE-DRAGON-CITY-SAGA/v3/REVIEW.md) distinguishes the reviewed game, later coach fix and unverified work. Keep the older known faults below until retested on a named build.
+
+## December handoff
+
 26 December 2026 · **V3, the remaster, has stopped and is not finished.**
 Nothing is running and nothing is half pushed. Start here if work goes on.
 

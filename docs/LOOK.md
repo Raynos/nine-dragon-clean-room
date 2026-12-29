@@ -1,5 +1,7 @@
 # The look kit
 
+The [V3 remake plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) and [street graphics brief](plans/NINE-DRAGON-CITY-SAGA/v3/CITY.md#paint-a-working-city) set the next visual targets. The 29 December planning pass added no renderer changes. Keep the existing receipts below as the baseline.
+
 **The proof page of this kit (`tools/look/`) now exists only on the tag `dead-drop`**: `git show dead-drop:tools/look/square.ts`.
 
 The city's look, made in code: `src/look/`. It is proven on one corner of

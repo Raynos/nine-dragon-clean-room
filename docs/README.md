@@ -1,5 +1,7 @@
 # Nine Dragon City
 
+**[V3 remake plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md)** · [Living city](plans/NINE-DRAGON-CITY-SAGA/v3/LIFE.md) · [City atlas](plans/NINE-DRAGON-CITY-SAGA/v3/atlas.html) · [9/10 release tests](plans/NINE-DRAGON-CITY-SAGA/v3/REVIEW.md)
+
 **[Plans and progress](plans/README.md)** · [V2 master plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-19-astra-city-megabuild-master-PLAN.md) · [Next session](NEXT.md)
 
 | Looking for | Open |

@@ -1,6 +1,10 @@
 # Nine Dragon City plans
 
-**[V3, the city alive](NINE-DRAGON-CITY-SAGA/2026-12-25-opus-v3-remaster-PLAN.md) is the plan being built now.** The remaster: light, house fronts, rooms to walk into, people everywhere. Start there.
+**[Nine Dragon City · V3 remake](NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md)** is the 29 December plan. Start at Dragon Gate and the ordinary crossing at 211 m. Hold every street to the best five minutes, through a graphics remaster and a living single-player MMO zone. All build rows are open.
+
+[City atlas](NINE-DRAGON-CITY-SAGA/v3/atlas.html) · [District walks](NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md#the-city-in-four-walks) · [Progress](NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md#progress) · [Review and 9/10 release tests](NINE-DRAGON-CITY-SAGA/v3/REVIEW.md)
+
+[V3, the city alive](NINE-DRAGON-CITY-SAGA/2026-12-25-opus-v3-remaster-PLAN.md) stopped on 26 December. Its opening handoff records what actually reached the game.
 
 **[The open zone](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-open-zone-PLAN.md) is V2, and it is proven.** One city of 24 districts to walk, with the main quest in it. [Both Hands](NINE-DRAGON-CITY-SAGA/2026-12-22-opus-both-hands-mega-build-PLAN.md) came before it and stays as the reference for its rows, budgets and numbers. The rest of this page is kept for the old game, Dead Drop.
 
