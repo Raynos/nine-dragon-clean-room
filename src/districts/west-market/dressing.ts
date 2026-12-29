@@ -27,6 +27,9 @@ export const UNDER: readonly (readonly [s: number, q: number, along: number, out
 /** so much of the tones' own light: at more the road was white in the noon sun */ const PALE = .86;
 export function paving(wet: Shape, FROM = START, TO = END, deep = DEEP, feet: readonly (readonly [number, number])[] = FEET): void {
   const r = dice(41), step = 2.4, n = Math.round((TO - FROM) / step), at = (s: number, q: number, up: number): V3 => { const v = spot(s, q); return [v[0], up, v[2]]; };
+  // Let the last stones dip under the 2 cm tiled sills. Adjacent slabs share
+  // the same height at each corner, including at the two ends of the yard.
+  const stone = (s: number, q: number): V3 => at(s, q, SHELF + (deep === DEEP && s > YARD.from - 2 && s < YARD.to + 2 && q < -13 ? .012 : .03));
   for (let i = 0; i < n; i++) {
     const a = FROM + (TO - FROM) * i / n, b = FROM + (TO - FROM) * (i + 1) / n, u = (a - FROM), back = deep(a);
     for (let q = -HALF; q < HALF - .01; q += 2) {
@@ -35,7 +38,7 @@ export function paving(wet: Shape, FROM = START, TO = END, deep = DEEP, feet: re
       for (let e = q; e < q + 1.99; e += .5) { const t = Math.max(0, ...feet.map(([m, w]) => 1 - Math.max(0, Math.abs(e + .25 - m) - w * .4) / w)), k = 1 + .17 * t; wet.quad(at(a, e + .5, ROAD + .012), at(b, e + .5, ROAD + .012), at(b, e, ROAD + .012), at(a, e, ROAD + .012), { ...STONE, tint: [tone[0] * k * PALE, tone[1] * k * PALE, tone[2] * k * PALE], wet: damp * (1 - .65 * t), grime: .38 - .2 * t }, { uv: [[u, e + .5], [u + step, e + .5], [u + step, e], [u, e]].map(([x, y]) => [x! * FINE, y! * FINE] as const) }); }
     }
     wet.quad(at(a, -HALF - .26, ROAD + .03), at(a, -HALF, ROAD + .03), at(b, -HALF, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: 0, v0: u }); wet.quad(at(b, -HALF - .26, SHELF), at(a, -HALF - .26, SHELF), at(a, -HALF - .26, ROAD + .03), at(b, -HALF - .26, ROAD + .03), KERB, { u0: u });
-    for (let q = -HALF - .26; q > -back; q -= 2.4) wet.quad(at(a, q, SHELF + .03), at(b, q, SHELF + .03), at(b, q - 2.4, SHELF + .03), at(a, q - 2.4, SHELF + .03), YARDS, { u0: u + 7, v0: q });
+    for (let q = -HALF - .26; q > -back; q -= 2.4) wet.quad(stone(a, q), stone(b, q), stone(b, q - 2.4), stone(a, q - 2.4), YARDS, { u0: u + 7, v0: q });
   }
 }
 /** dark shades with a cool light under some of the shops' awnings (shapes.ts hangs the shop's own lamp under them) */
@@ -67,7 +70,9 @@ export function byHand(b: Block): void {
   b.at(spot(-3.4, -8.6, .03), east(-3.4) + 8, () => beamScale(b));
   for (const [a, q, wide, high, turn] of [[-1.2, -11.2, 3, 5, 4], [-5.6, -11.3, 2, 4, -8], [.6, -8.2, 2, 3, 85], [6.9, -11.6, 3, 6, 0], [7.6, -8.6, 2, 3, -20], [28.6, -6.6, 2, 4, 6], [-16.3, -10.4, 2, 5, 90]] as const) b.at(spot(a, q, .03), east(a) + turn, () => sacks(b, { wide, high, seed: Math.round(a * 10 + 200) }));
   for (const [a, q, turn, cans] of [[-6.3, -8.7, 20, 0], [10.6, -8.8, 70, 1], [6.1, -6.7, 70, 0], [-15.6, -5.6, 4, 1], [10.2, -6, 8, 0], [38.2, -6.6, 80, 0]] as const) b.at(spot(a, q, .03), east(a) + turn, () => yoke(b, { seed: Math.round(a * 3 + 90), cans: !!cans }));
-  for (const [a, q, turn] of [[-1, -13.6, 0], [10.6, -11, 70], [-26.6, -8.1, 0]] as const) b.at(spot(a, q, .03), east(a) + turn, () => poleRack(s, Math.round(a * 7 + 300)));
+  // The porters leave their poles between the steamers and the rice door.
+  b.at(spot(-5.75, -14.1, .012), east(-5.75), () => poleRack(s, 293));
+  for (const [a, q, turn] of [[10.6, -11, 70], [-26.6, -8.1, 0]] as const) b.at(spot(a, q, .03), east(a) + turn, () => poleRack(s, Math.round(a * 7 + 300)));
   for (const [a, q] of [[-14.6, -12.6], [9.2, -12.6], [30.2, -7.4], [-24.9, 3.2]] as const) b.at(spot(a, q, .03), a * 20, () => coils(s, Math.round(a + 50), 4));
   // the northern end: loads for the morning, and a lamp to each side that shows the wall
   for (const [q, wide, high] of [[2.4, 2, 2]] as const) b.at(spot(99.7, q, q < -HALF ? .03 : .015), east(99.7) - 90, () => sacks(b, { wide, high, seed: Math.round(q * 10 + 3100) }));
@@ -77,8 +82,8 @@ export function byHand(b: Block): void {
   for (const [a, q] of [[-26, 3.4], [-15.4, 3.3], [15.4, 3.3], [27, 3.3], [28, 3.35]] as const) b.draw('crates', spot(a, q, .015), east(a) + 180 + a, { seed: Math.round(a * 3 + 120) });
   // green where nobody sells, along the rail and on the kerb
   for (const [a, n] of [[-6.6, 4], [6, 4], [16.8, 3], [38.4, 5]] as const) for (let i = 0; i < n; i++) b.draw('pot', spot(a + i * .55, 3.5 - (i % 2) * .08, .015), i * 77, { seed: Math.round(a) * 3 + i * 5 + 40, high: .45 + (i * 5 % 4) * .12 });
-  // the shops' cloth over the yard and before the towers
-  for (const [a, q, wide, seed] of [[-12, -14.45, 3.9, 3], [-8, -14.35, 3.6, 8], [-3.9, -14.9, 4, 14], [.4, -14.85, 3.6, 21], [4.6, -14.2, 3.6, 30], [8.3, -13.8, 3.6, 37], [16.1, -7.1, 3.6, 41], [22.8, -6.8, 3.7, 44], [-25, -8.65, 3.9, 52], [30, -8.75, 3.9, 57], [34.4, -9.2, 3.6, 62], [38.6, -9.8, 3.4, 66], [-33, -9.5, 3.8, 71]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
+  // The kitchens hang their own cloth. Keep the awnings before the towers.
+  for (const [a, q, wide, seed] of [[16.1, -7.1, 3.6, 41], [22.8, -6.8, 3.7, 44], [-25, -8.65, 3.9, 52], [30, -8.75, 3.9, 57], [34.4, -9.2, 3.6, 62], [38.6, -9.8, 3.4, 66], [-33, -9.5, 3.8, 71]] as const) b.at([0, -kerb, 0], 0, () => { const v = spot(a, q, 3.05); b.draw('awning', [v[0], v[1] + kerb, v[2]], east(a), { seed, wide, reach: 1.7 + seed % 3 * .25 }); });
   strings(b);
 }
 /** hangs a cord from a to z with n lanterns on it; every `lit`th gives light */
@@ -99,4 +104,4 @@ export const STOPS: readonly Stop[] = [
   ...[[-1.7, 1.8], [-11.7, 1.3], [4.4, 1]].map(([a, l]): Stop => [a!, -12.5, 0, l!, .25, .3]),
   [-1.2, -11.7, 0, 1.2, .55, .5, 4], [-5.6, -11.8, 0, .8, .45, .5, -8], [6.9, -12.1, 0, 1.2, .65, .5], [28.6, -7.1, 0, .8, .45, .5], [-3.4, -8.6, 0, .85, .65, .55, 8],
 ];
-export const SHOPS = [[-10.1, -16.4, 4.1, 2.25], [-1.75, -16.8, 4.4, 2.45], [6.4, -15.9, 3.8, 2.2], [-31.4, -11.3, 3.7, 2.5], [34, -11.3, 6.6, 2.3]] as const;
+export const SHOPS = [[-31.4, -11.3, 3.7, 2.5], [34, -11.3, 6.6, 2.3]] as const;

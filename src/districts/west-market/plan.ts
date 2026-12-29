@@ -4,7 +4,7 @@ import type { Front, FrontDoor, StreetPlan, WayPoint } from '../../look/street/p
 import { card as terrace } from '../kitchen-line-arm/card';
 import { HOUSES, NORTH_STALLS, RAIL_STALLS } from './stalls';
 import type { Card } from '../../zone/city/district';
-import { HALF, ROAD, SHELF, outOf, road, spot } from './where';
+import { HALF, ROAD, SHELF, east, outOf, road, spot } from './where';
 
 /** where this street begins and ends, m from the bridge */
 export const FROM = -35.5, TO = 103;
@@ -38,6 +38,22 @@ export function wallOf(t: Tower, out = .1): { left: V2; right: V2 } {
 /** a low row of shops with its back to the cliff */
 const low = (id: string, from: V2, to: V2, top: number, sells: Front['sells'], deep = 3): Front => ({ id, left: from, right: to, foot: [SHELF, SHELF], top: SHELF + top, deep, doors: [], sells });
 
+/** The three low houses sit on the shelf. Their ground floor opens straight onto the yard. */
+function kitchen(id: string, to: string, s: number, q: number, half: number, high: number, wide: number): Front {
+  const [x, y, z] = spot(s, q), a = east(s) * Math.PI / 180;
+  const side = (n: number): V2 => [x + n * Math.cos(a), z - n * Math.sin(a)];
+  return {
+    id, left: side(-half), right: side(half), foot: [y, y], top: y + high, deep: 3,
+    tidy: true, walked: true, ground: 'blank', clear: [0, half * 2],
+    doors: [{ id: to + ' sill', at: half, wide, high: 2.6, y, open: true, through: true, to }],
+  };
+}
+export const YARD_HOUSES = [
+  kitchen('yard 1', 'west-market-steamers', -10.1, -14.9, 4.1, 4.5, 4.2),
+  kitchen('yard 2', 'west-market-rice', -1.75, -15.3, 4.4, 4.9, 5.2),
+  kitchen('yard 3', 'west-market-tea', 6.4, -14.4, 3.8, 4.4, 3.8),
+] as const;
+
 /** Real doors, for the rooms one can enter: metres from the left end of a front, and the room a door leads into, once that is open. Then it shows light; without a room it hangs in padlocks */
 export type Doors = Readonly<Record<string, readonly { at: number; to?: string }[]>>;
 export const doorsOf = (all: Doors, id: string): FrontDoor[] => (all[id] ?? []).map(({ at, to }, k) => ({ id: `${id} door ${k}`, at, y: SHELF + .03, wide: 1.2, high: 2.3, open: !!to, to }));
@@ -67,7 +83,7 @@ export const PLAN: StreetPlan = {
     { id: 'south tower', ...south, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: doorsOf(DOORS, 'south tower'), sells: ['tea', 'herbs'] },
     { id: 'north tower', ...north, foot: [SHELF, SHELF], top: KIT_TOP, deep: 11.4, doors: doorsOf(DOORS, 'north tower'), sells: ['hardware', 'noodles', 'roast', 'tailor'] },
     // the yard's back: three low houses, none quite as high as the next, under the homes that hang on the cliff
-    low('yard 1', at(YARD.from + .4, YARD.back - .3), at(-6.2, YARD.back), 4.5, ['fruit', 'cakes']), low('yard 2', at(-6.1, YARD.back - .7), at(2.6, YARD.back - .5), 4.9, ['hardware', 'fish', 'herbs']), low('yard 3', at(2.7, YARD.back), at(YARD.to - .2, YARD.back + .7), 4.4, ['tea', 'fruit']),
+    ...YARD_HOUSES,
     // before the road's gate, and under the bare cliff in the north
     low('gate row', at(FROM + .4, -9.4), at(outOf(...south.left).s - .5, -9.2), 5, ['cakes', 'electric']),
     low('north row', at(outOf(...north.right).s + .6, -8.6), at(FIRST - .4, -10), 4.6, ['fruit', 'herbs', 'tea', 'hardware']),

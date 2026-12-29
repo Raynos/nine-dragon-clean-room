@@ -81,3 +81,21 @@ Controlled visits in the actual game started from the existing square save and t
 | 874 × 402 | 1.94 | 84 / 703,289 | 114 / 985,302 |
 
 The maxima are independent raw renderer counters sampled during the route. Desktop exceeded both CITY targets. The inside shot alone understates the cost of a turn into the street. These are controlled emulated visits under shared load. Physical handset, matched sustained timing, peak memory, cold and warm streaming and independent inspection remain open.
+
+## West Market kitchens
+
+The three old closed houses behind the hoist failed the first entrance check. Their through doors now open onto the same shelf as the rice sellers. The south kitchen has steamers, the middle one a rice stove, and the north one an urn and tea jars. The interiors, apertures, roofs and light blockers share one plan. The existing cloth, cricket, darkroom and weights transfers still work separately. The market event and the prices are unchanged.
+
+For each house, tests/v3/market-kitchens.test.ts walks in and out on both tiers, checks the layout including a free stool, faces away from and then towards the keeper, orders the advertised dish through the shop and reloads. One purchase deducts the existing price once. The three dishes are steamed buns, rice porridge and herbal tea. In the loaded city, the approach includes the rock below the wet paving. An early test missing the rock lost a metre outside all three entrances. The game visit showed level footing, which led to adding the actual land triangles to the test.
+
+Controlled visits to the rice stove in pages/one used WASD and camera movement on desktop, then emulated touch and camera movement in both phone orientations. Every approach began by walking to a point in the street. The portrait session resumed by the counter and walked outside first. All three crossed the opening, showed **Order porridge** while facing the cook and walked back out. No covered screen or runtime exception was observed. The visit checked the prompt. The purchase and reload checks were in the automated shop tests.
+
+| WebGPU view | Street / inside / return depth in m | Counter draws / triangles | Largest sampled draws / triangles |
+| --- | ---: | ---: | ---: |
+| 1280 × 720 | −1.51 / 1.30 / −1.78 | 201 / 1,334,290 | 348 / 2,133,032 |
+| 402 × 874 | −1.11 / 2.02 / −1.73 | 89 / 577,100 | 124 / 1,284,874 |
+| 874 × 402 | −1.37 / 1.90 / −1.95 | 137 / 942,688 | 174 / 1,156,297 |
+
+The screenshots revealed a rack of carrying poles across the cook sightline and paving showing through the tiles. The rack now stands between the first two entrances and the last stones drop under the sills. These two visual adjustments still need another look in game. The recordings above precede them. The revised district, kitchen and loaded-city tests passed all 20 checks, including walks at all 53 original and three new thresholds on both tiers. The city test needs the film in .vite/films. This run used 878defec-7f242b7d and the matching land.
+
+To repeat a visit with the dedicated market session idle, serve pages/one on port 54108, then run `node tools/v3/market-rooms.mjs yard desktop,portrait,landscape <new directory>` or substitute `well`. The script uses the local square save and writes trace.json and the approach, interior and exit shots in the supplied directory.

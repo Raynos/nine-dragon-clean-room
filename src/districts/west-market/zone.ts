@@ -6,6 +6,7 @@ import { OWN } from '../../foes/kinds';
 import { sergeant } from '../../kit/sergeant';
 import type { Camp, Ground } from '../../zone/grounds';
 import { finds } from './finds';
+import { KITCHENS } from './kitchens';
 import { PORTERS } from './porters';
 import { ROAD } from './where';
 
@@ -24,6 +25,7 @@ const from = (den: string) => (f: Foe): boolean => f.den === den;
 
 export const zone: Ground = {
   id: 'west-market', name: 'West Market', levels: [1, 4],
+  inside: KITCHENS.map(q => q.inside!),
   // (a camp's level is the highest it gets: it grows with him up to that, and is never above him)
   camps: [
     camp(TOLL, 'Bridge toll', toll, 5.5, { level: 3, respawn: 60, bands: [
