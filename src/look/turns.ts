@@ -16,6 +16,9 @@ export type Mode = 'over' | 'first' | 'slow' | 'all';
 /** pictures from one new thing to the next while he walks */ export const EVERY = 3;
 /** bytes of new shapes the graphics card gets in one picture while he walks: a street once came with 12 MB in one. One thing goes through however large it is */ export const ROOM = 2e6;
 /** pictures a new shader steps back for a body or a kit that is put together (core/breath.ts) */ const POLITE = 8;
+/** ms since the last picture that asked for a part. Fewer than 120 more
+ * admission turns may ever run once the camera has turned away. */
+const UNSEEN = 1000;
 /** Lit and solid, and yet nobody misses them in the first second. (Not the street's people: they were in it, and the square stood empty in his first picture. One shader is enough for all of them, 24 December 2026) */
 const LATER = /^(Bills|Prints|StreetPrints|washing|leaves|travel stop|old bronze|eye shade)/;
 
@@ -55,8 +58,22 @@ export class Gate {
   private readonly through = new WeakSet<THREE.Object3D>(); private readonly known = new WeakMap<THREE.Material, Set<string>>();
   /** what waits, and in which picture and when (ms) it was last wanted */ private readonly waiting = new Map<THREE.Object3D, { m: THREE.Material; last: number; t: number }>();
   private picture = 0; private due = 0; private open = false; private room = 0; private polite = 0;
-  /** so many wait. What no picture has wanted for a second doesn't: he looks elsewhere, or it is gone */ get held(): number { const t = performance.now(); let n = 0; for (const w of this.waiting.values()) if (t - w.t < 1000) n++; return n; }
-  /** does a part of whoever this is wait? */ lacks(person: THREE.Object3D): boolean { for (const o of this.waiting.keys()) if (within(o, person)) return true; return false; }
+  // Drop the references too. The absent piece may be a retired costume or
+  // a child of a pooled body. A new request for it still goes through lets().
+  private forget(now: number): void {
+    for (const [o, w] of this.waiting) if (now - w.t >= UNSEEN) this.waiting.delete(o);
+  }
+  get held(): number { if (this.waiting.size) this.forget(performance.now()); return this.waiting.size; }
+  /** A figure and the street wait for exactly the same outstanding pieces. */
+  lacks(person: THREE.Object3D): boolean {
+    if (!this.waiting.size) return false;
+    const now = performance.now();
+    for (const [o, w] of this.waiting) {
+      if (now - w.t >= UNSEEN) this.waiting.delete(o);
+      else if (within(o, person)) return true;
+    }
+    return false;
+  }
 
   /** One picture drawn in another mode */
   as(mode: Mode, draws: () => void): void { const was = this.mode; this.mode = mode; try { draws(); } finally { this.mode = was; } }
@@ -65,7 +82,7 @@ export class Gate {
     if (this.through.has(o)) return true;
     if (this.mode !== 'all' && (!this.knows(o, m) || !this.fits(o)) && !(this.mode === 'over' && !top(o)) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
       this.opens();
-      const w = this.waiting.get(o), t = performance.now(); if (w) { w.last = this.picture; w.t = t; } else this.waiting.set(o, { m, last: this.picture, t }); return false;
+      const w = this.waiting.get(o), t = performance.now(); if (w) { w.m = m; w.last = this.picture; w.t = t; } else this.waiting.set(o, { m, last: this.picture, t }); return false;
     }
     this.goes(o, m); return true;
   }
