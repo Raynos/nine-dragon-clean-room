@@ -6,6 +6,7 @@ import type { Vec } from '../../core/hook';
 import type { Foe } from '../../foes/foe';
 import { h, put, say } from './dom';
 import type { Seen } from './hud';
+import type { Box } from './city-map';
 import { teaches, type Learned } from './answers';
 import { aside, besideHim, clearOfTitle, type Beside, type Frame } from './aside';
 import { deed } from '../../ui/icons';
@@ -26,6 +27,13 @@ const SMALL = [26, 26, 118, 92] as const, LARGE = [54, 54, 140, 150] as const;
 export const offThumbs = (x: number, y: number, w: number, h: number, /** the buttons are at his left */ left = false): number => { const off = left ? x : w - x; return Math.min(w, h) >= 500 ? y : h > w ? Math.min(y, h - 256) : off < 205 ? Math.min(y, 128) : w - off < 170 ? Math.min(y, h - 194) : y; };
 /** px that its metres go to the side of where they start (the arrow is 40 wide): under the middle of it, and whole in the picture. Those of four digits stood off it, and were cut at the right edge ("1120 n") */
 export const farAt = (x: number, text: string, w: number): number => { const half = text.length * 4.3; return Math.max(half + 4, Math.min(w - half - 4, x)) - x + (half > 20 ? 20 - half : 0); };
+/** The 40 px pointer and its metre label may have different centres near an edge.
+ * Reserve their whole outline, including the rotated arrow head and the text shadow. */
+export function pointerBox(x: number, y: number, text: string, w: number): Box {
+  const half = text.length*4.3, centre = x + farAt(x,text,w) + Math.max(0,half-20);
+  const left = Math.min(x-20,centre-half), right = Math.max(x+20,centre+half);
+  return { x:(left+right)/2, foot:y+28, half:(right-left)/2, high:62 };
+}
 /** When a hand spans the centre, the outward slide can put the arrow beyond
  * the edge even though farAt has brought its metres back into the picture. */
 export const onGlass = (x: number, w: number, h: number): number =>
@@ -35,8 +43,7 @@ export const onGlass = (x: number, w: number, h: number): number =>
  * free height. The tracker still has the destination if the hand needs the whole edge. */
 export function clearHand(x: number, y: number, text: string, w: number, h: number, said: readonly Frame[], tasks: Frame | null, title: Frame | null): number | null {
   if (w >= 500 || h <= w || !said.length) return y;
-  const half = text.length*4.3, centre = x + farAt(x,text,w) + Math.max(0,half-20);
-  const left = Math.min(x-20,centre-half)-6, right = Math.max(x+20,centre+half)+6;
+  const a = pointerBox(x,y,text,w), left = a.x-a.half-6, right = a.x+a.half+6;
   const crosses = (b: Frame): boolean => left < b.right && right > b.left;
   const free = (at: number, b: Frame): boolean => at <= b.top-32 || at >= b.bottom+32;
   if (said.every(b => !crosses(b) || free(y,b))) return y;
@@ -63,6 +70,12 @@ const SIGNS = 5;
 interface Number { el: HTMLElement; at: Vec; t: number; dx: number; up: number }
 
 export class Over {
+  /** Visible destinations in the current picture. Labels use these same coordinates. */
+  readonly goals: Box[] = [];
+  obstructsName(b: Box): boolean {
+    return this.covered(b.x,b.foot,b.half,b.high) || this.said.some(r =>
+      b.foot-b.high < r.bottom && b.foot > r.top && b.x+b.half > r.left && b.x-b.half < r.right);
+  }
   /** the signs that say what to press: nothing of the screen lies over them */ readonly front = h('div', 'mmo-front');
   /** `holds`: is the key for the blade down? */
   constructor(private readonly holds: () => boolean = () => false) {}
@@ -98,6 +111,7 @@ export class Over {
   /** `to`: where he has to go; `comes`: where the next ones come from, before they are there; `learned`: what he knows of the bosses' blows; `key`: what he presses for it, '' on glass */
   points(g: Seen, to: Vec | null, comes: Vec | null, side: Vec | null = null, learned: Learned | null = null, key: (does: 'parry' | 'dodge' | 'jump') => string = () => '', /** m the tracker tells for the one and for the other; null: straight there */ metres: readonly [number | null, number | null] = [null, null], /** he is new: the key stands on every sign, not only on a boss's */ fresh = false): void {
     const { hero, fight } = g, far = (p: Vec): number => Math.hypot(p.x - hero.pos.x, p.y - hero.pos.y, p.z - hero.pos.z), men = fight.foes.filter((f) => f.awake && fights(f) && known(f)).sort((a, b) => Number(!!b.act) - Number(!!a.act) || far(a.pos) - far(b.pos)), all: { x: number; y: number; turn: number; out: boolean; cls: string; text: string }[] = [];
+    this.goals.length = 0;
     const add = (at: Vec, cls: string, always: boolean, m: number | null = null): void => {
       const s = this.find(g, at), text = `${m ?? Math.round(far(at))} m`;
       if (cls.startsWith('goal')) {
@@ -110,6 +124,7 @@ export class Over {
         }
       } else if (s.out) s.y = underSaid(s.x, s.y, this.said);
       if ((!s.out && !always) || all.length >= POINTERS || all.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < 46)) return;
+      if (cls.startsWith('goal')) this.goals.push(pointerBox(s.x,s.y,text,innerWidth));
       all.push({ ...s, cls: `${cls}${s.out ? '' : ' in'}`, text });
     };
     // (whoever strikes comes before everything else, the soonest first. One who only spars with another is `over` from the start)

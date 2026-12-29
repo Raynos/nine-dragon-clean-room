@@ -58,20 +58,83 @@ export function mayName(all: readonly Hung[]): boolean[] {
 
 /** What a passer-by says never lies over the box with his goals (upper right): it hangs lower then, right under it. `x`, `y`: its middle and its lower edge; `half`, `tall`: half its width, its height (px) */
 export const lower = (x: number, y: number, half: number, tall: number, box: { left: number; bottom: number } | null): number => (box && x + half > box.left - 4 && y - tall < box.bottom + 6 ? box.bottom + tall + 6 : y);
+/** A projected turn may coincide with the route to another destination. Preserve
+ * the chosen names and their icons. Move only a colliding name, and leave it
+ * in its old position if there is no legible alternative close to its owner. */
+export function besideGoals(all: readonly Hung[], shown: readonly boolean[], goals: readonly Box[], blocked: (b: Box) => boolean): number[] {
+  const delta: number[] = [];
+  if (!goals.length || !all.length) return delta;
+  // Most frames have no conflict. Avoid building a second list of occupied
+  // rectangles until a displayed name actually reaches an arrow.
+  const probe = {x:0,foot:0,half:0,high:0};
+  const measure = ({x,y,art,scale,name,slid=0}: Hung) => {
+    probe.x = x+slid; probe.foot = y-(art ? art+3 : 0)*scale;
+    probe.half = (name.length*4+6)*scale; probe.high = 20*scale;
+    return probe;
+  };
+  let meets = false;
+  for (let i=0; i<all.length && !meets; i++) {
+    if (!shown[i]) continue;
+    const box = measure(all[i]!);
+    for (const g of goals) if (touch(g,box,6)) { meets=true; break; }
+  }
+  if (!meets) return delta;
+  const taken: Box[] = [], names: Box[] = [];
+  for (let i=0; i<all.length; i++) {
+    const {x,y,art,scale} = all[i]!;
+    if (art) taken.push({ x, foot:y, half:art/2*scale, high:art*scale });
+    if (!shown[i]) continue;
+    const b = names[i] = {...measure(all[i]!)};
+    taken.push(b);
+  }
+  names.forEach((b,i) => {
+    if (!goals.some(g => touch(g,b,6))) return;
+    const shifted = {...b};
+    let best = Infinity;
+    const tryAt = (foot: number) => {
+      const shift = foot-b.foot;
+      if (Math.abs(shift)>=Math.abs(best) || Math.abs(shift)>84) return;
+      shifted.foot = foot;
+      if (goals.some(g=>touch(g,shifted,6)) || taken.some(t=>t!==b && touch(t,shifted,3)) || blocked(shifted)) return;
+      best = shift;
+    };
+    for (const g of goals) {
+      tryAt(g.foot-g.high-7);
+      tryAt(g.foot+7+b.high);
+    }
+    if (Number.isFinite(best)) { delta[i]=best; b.foot+=best; }
+  });
+  return delta;
+}
+
+/** A displaced name must fit inside the glass and miss even the retracted buttons. */
+export function underThumb(b: Box, w: number, h: number, left: boolean): boolean {
+  // slid already reserves six horizontal pixels around each name.
+  if (b.x-b.half < 0 || b.x+b.half > w || b.foot-b.high < 2 || b.foot > h-2) return true;
+  if (Math.min(w,h)>=500) return false;
+  const {rest,buttons} = thumbLayout(w,h,NO_INSETS,left);
+  return [rest,...Object.values(buttons)].some(d => Math.abs(b.x-d.x)<d.r+b.half+4 &&
+    b.foot>d.y-d.r-4 && b.foot-b.high<d.y+d.r+4);
+}
+
 export class Signs {
+  private speech: Box | null = null;
   readonly root = h('div', 'mmo-signs'); private readonly all = new Map<string, Sign>(); private readonly v = new Vector3();
   /** what a passer-by says, over their head */ private readonly line = h('div', 'mmo-spoken'); private words = ''; private wide = 0; private asks = 0; private box: { left: number; bottom: number } | null = null;
   constructor() { this.line.setAttribute('role', 'status'); this.root.append(this.line); }
   clear(): void { this.line.classList.remove('on'); for (const s of this.all.values()) s.el.remove(); this.all.clear(); }
   private speaks(dt: number, { camera, fight }: Seen, { spoken: s }: Mmo): void {
+    this.speech = null;
     const { line, v } = this, is = s ? `${s.id} ${s.text}` : ''; if (s && !fight.fighting) v.set(s.at.x, s.at.y + s.over, s.at.z).project(camera);
     const on = !!s && !fight.fighting && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1.1; line.classList.toggle('on', on); if (!s || !on) return;
     if (is !== this.words) { this.words = is; const p = h('p'), han = h('b'); p.textContent = s.text; han.textContent = s.han ?? ''; han.lang = 'zh-Hant'; line.replaceChildren(...(s.han ? [han, p] : [p])); this.wide = line.offsetWidth / 2 + 10; this.asks = 0; }
     /* (the goals change while somebody speaks: with the first mission the box grew down into the words) */ if ((this.asks -= dt) <= 0) { this.asks = 0.15; const b = document.querySelector('.mmo-tasks')?.getBoundingClientRect(); this.box = b?.height ? b : null; }
     // (whole in the picture, whoever says it at its edge)
     const head = (v.x * 0.5 + 0.5) * innerWidth, x = Math.max(this.wide, Math.min(innerWidth - this.wide, head)), tall = line.offsetHeight, y = lower(x, Math.max(tall + 8, (0.5 - v.y * 0.5) * innerHeight - 8), this.wide - 10, tall, this.box), most = this.wide - 28; line.style.setProperty('--tail', `${Math.max(-most, Math.min(most, head - x)).toFixed(0)}px`); line.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    this.speech = {x,foot:y,half:this.wide,high:tall};
   }
-  draw(dt: number, g: Seen, mmo: Mmo, covered: (x: number, low: number, half: number, tall: number) => boolean): void {
+  draw(dt: number, g: Seen, mmo: Mmo, covered: (x: number, low: number, half: number, tall: number) => boolean,
+    goals: readonly Box[] = [], blocked: (b: Box) => boolean = () => false): void {
     this.speaks(dt, g, mmo); const { hero, camera, fight } = g, far = (m: Mark): number => Math.hypot(m.at.x - hero.pos.x, m.at.y - hero.pos.y, m.at.z - hero.pos.z);
     // (while he fights only who has something to do with it: the rest is in the way of the blows)
     const now = fight.fighting ? [] : [...mmo.named, ...mmo.pins].filter((m) => (m.kind === 'stop' ? /* (only the one the tracker speaks of) */ mmo.meant(m) : m.over !== null) && !m.done && m.id !== `name ${mmo.spoken?.id ?? ''}` && (ART[m.kind] || WORD[m.kind] || m.kind === 'friend') && (m.kind !== 'giver' || m.quest !== 'done') && far(m) < (deep(m) ? (Math.abs(m.at.y - hero.pos.y) < FLOOR ? DEEP : 0) : m.kind === 'door' ? NAMED : FAR)).sort((a, b) => far(a) - far(b)).slice(0, MOST), keep = new Set(now.map((m) => m.id));
@@ -86,6 +149,13 @@ export class Signs {
       s.el.classList.toggle('hid', !s.seen); s.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${low.toFixed(1)}px) scale(${scale.toFixed(2)})`;
       if (s.seen) hung.push({ s, x, y: low, scale, name, art: m.kind === 'friend' ? 0 : m.kind === 'giver' ? 48 : m.kind === 'mission' ? 42 : 34, had: !!s.name.textContent, slid: slid(x, name, scale, innerWidth) });
     }
-    mayName(hung).forEach((may, i) => { const { s, name, scale, slid: off = 0 } = hung[i]!; say(s.name, may ? name : ''); const to = off ? `${(off / scale).toFixed(1)}px` : ''; if (s.name.style.translate !== to) s.name.style.translate = to; });
+    const shown = mayName(hung), delta = besideGoals(hung,shown,goals,b =>
+      blocked(b) || !!(this.speech && touch(b,this.speech,5)) || underThumb(b,innerWidth,innerHeight,settings.left));
+    shown.forEach((may,i) => {
+      const {s,name,scale,slid:off=0} = hung[i]!, dy = delta[i] ?? 0;
+      say(s.name,may ? name : '');
+      const to = dy || off ? `${(off/scale).toFixed(1)}px`+(dy ? ` ${(dy/scale).toFixed(1)}px` : '') : '';
+      if (s.name.style.translate!==to) s.name.style.translate=to;
+    });
   }
 }
