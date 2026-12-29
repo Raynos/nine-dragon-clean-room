@@ -26,3 +26,13 @@ node tools/v3/hud.mjs http://127.0.0.1:54107/one/ "$out" desktop
 node tools/v3/hud.mjs http://127.0.0.1:54107/one/ "$out" portrait
 node tools/v3/hud.mjs http://127.0.0.1:54107/one/ "$out" landscape
 ```
+
+## V02 · Who is behind the market counter
+
+For [B05](../REVIEW.md#the-thirteen-repairs), the [market walk](../../../../../tools/v3/hud-faces.mjs) made four circuits of the iron stair down from the square to the Night Market floor at 226 m. The player walked through the aisle, round the fruit tables and up to the noodle cart. The second visit started from the save made at the counter. The route uses normal movement and look controls.
+
+On the same V02 staging build at 1440 × 900, the cook had a textured body at the first counter sample and 867 ms into the return, including time to turn the camera. This met the two-second timing check in this run. **The people changed.** At the 1.5-second sample the cook used row 5 of the market cast on arrival and row 14 on return. The two fruit sellers changed from rows 14 and 0 to 13 and 8. The sellers' cap, scarf and work clothes changed in the pictures. At 2.07 m from the player the cook used the reduced mesh and distant material on both visits. The player's hat obscures the cook in the straight view.
+
+The nearest projected figure without a full body on that approach was 1.92 m from the player. Among 685 approach samples, 111 included a head within 1.5 m of the player or lens. None of those 111 had a projected figure at that distance. This run reproduced loss of identity and detail. It cannot establish the original duration of a completely blank face.
+
+Use `--market` after the layout for the observation run. In addition to the images, `faces.json` records the visible rig meshes, texture versions and instances around the player. It excludes the mirror-only copies. Head projection uses 1.52 m above the feet and can include occluded people. Read the pictures alongside those counts.

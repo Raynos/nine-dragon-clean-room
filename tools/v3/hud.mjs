@@ -1,11 +1,12 @@
 // The ordinary title twice, with the save made by the first visit. Use a fresh
 // output directory and a local production build. No scene, time or save writes.
-// node tools/v3/hud.mjs http://127.0.0.1:54107/one/ <output> desktop|portrait|landscape
+// node tools/v3/hud.mjs http://127.0.0.1:54107/one/ <output> desktop|portrait|landscape [--market]
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 
-const [address, output, layout] = process.argv.slice(2);
+const [address, output, layout, mode] = process.argv.slice(2);
+if (mode && mode !== '--market') throw new Error('Optional mode: --market');
 const views = new Map([['desktop', [1440, 900]], ['portrait', [402, 874]], ['landscape', [874, 402]]]);
 const url = new URL(address);
 if (!views.has(layout) || !output || !['127.0.0.1', 'localhost'].includes(url.hostname) || url.search || url.hash)
@@ -16,7 +17,7 @@ const dir = join(output, layout);
 mkdirSync(output, { recursive: true });
 mkdirSync(dir);
 const nap = ms => new Promise(done => setTimeout(done, ms));
-const frames = {}, errors = [];
+const frames = {}, errors = [], faces = {};
 let page;
 async function until(what, read, seconds = 15) {
   for (const end = Date.now() + seconds * 1000; Date.now() < end;) {
@@ -89,6 +90,11 @@ try {
     await until('Play', async () => !(await title()));
     if (await read('!!document.querySelector("body.loading #load")')) await frame(visit + '-load');
     await until('playable street', () => read('!!window.one?.game?.hero && !one.veiled && !!document.querySelector(".mmo.on") && !document.body.classList.contains("loading")'), 90);
+    if (mode === '--market') {
+      const { market } = await import('./hud-faces.mjs');
+      await market({ send, read, frame, finger, nap, touch, width, height }, visit, faces);
+      continue;
+    }
     await nap(1500);
     await frame(visit + '-arrival');
     await nap(5000);
@@ -116,5 +122,6 @@ try {
 } finally {
   page?.close();
   await closeSession(session);
+  if (Object.keys(faces).length) writeFileSync(join(dir, 'faces.json'), JSON.stringify(faces) + '\n');
   writeFileSync(join(dir, 'hud.json'), JSON.stringify({ layout, width, height, frames, errors }, null, 2) + '\n');
 }
