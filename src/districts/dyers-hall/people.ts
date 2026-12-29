@@ -11,6 +11,8 @@ const stirs = (id: string, k: number, from: number, more: Partial<Stands> = {}):
 const round = (id: string, from: number, does: Stands['does'], more: Partial<Stands> = {}): Stands => { const a = from * RAD; return one(id, GREAT.x + Math.sin(a) * (GREAT.r + 0.75), GREAT.z + Math.cos(a) * (GREAT.r + 0.75), from + 180, does, more); };
 export const people: People = {
   stands: [
+    // Blue before noon still has a hand at the vat when Wai-ling starts her round.
+    stirs('late-vat', 0, 90, { voice: 'granny', name: 'Auntie Ching', hours: [8, 5] }),
     one('foreman', 21.6, 116.4, W, 'hip', { voice: 'granny', name: 'Forewoman Hung' }), one('washer', TABLES[1]![0] + 1.6, TABLES[1]![1], W, 'over', { voice: 'tiles', name: 'Washer Ping' }), one('red-hands', 12.6, 126.4, E, 'fold', { voice: 'porter', name: 'Red-handed Fook' }),
     round('great-1', 60, 'over', { voice: 'porter' }), round('great-2', 150, 'over', { ...DYER, hours: [10, 15] }), round('great-3', 250, 'over', { voice: 'tiles' }), round('great-looks', 95, 'up', { voice: 'bun', child: true }),
     stirs('stirs-1', 0, 90, { ...DYER, hours: [5, 8] }), stirs('stirs-2', 1, 90, { voice: 'porter' }), stirs('stirs-3', 2, 90, { voice: 'tiles' }), stirs('stirs-4', 6, -90, { voice: 'skewer' }), stirs('stirs-5', 7, -90, { voice: 'shop' }), stirs('stirs-6', 5, 0, { voice: 'porter' }), stirs('stirs-7', 8, 0, { voice: 'granny' }),
