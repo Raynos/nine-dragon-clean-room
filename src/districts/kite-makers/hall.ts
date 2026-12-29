@@ -7,6 +7,7 @@ import type { Block } from '../../look/kit/block';
 import type { Paint } from '../../look/parts/shape';
 import { GOLD, KERB, RED, STONE, WARM } from '../quarter';
 import { COVER, GROUND, HALL, Y, rim } from './plan';
+import { sailCourt } from './sail-court';
 
 const CANE: Paint = { scan: 'wood-planks', tint: [1.05, .82, .5], wet: .4, grime: .5 }, BOARDS: Paint = { scan: 'wood-planks', tint: [.8, .66, .5], wet: .4, grime: .7 }, UNDER: Paint = { scan: 'concrete-stained', tint: [.6, .58, .55], wet: .6, grime: 1 };
 /** Four floors of cane where paper dries, each a step higher, before the south side of the yard's roof: from the last one he is on it. Their middle, half their size and their top */
@@ -47,7 +48,10 @@ function climb({ walls: s }: Block): void {
 function deck({ walls: s }: Block): void {
   const { x1, z0, z1 } = GROUND; s.box([180, Y - .9, z0 + .1], [x1, Y - .06, z1 - 2], UNDER, { skip: 'Y' }); for (let x = 182; x < x1; x += 5) s.box([x - .3, Y - 1.7, z0 + .2], [x + .3, Y - .9, z1 - 2], UNDER, { skip: 'Y' });
 }
-export const more = (b: Block): void => { pillars(b); climb(b); deck(b); for (const [i, [ax, ay, az, bx, by, bz]] of LAUNDRY.entries()) b.draw('line', [ax, Y + ay, az], 0, { seed: 340 + i * 7, to: [bx - ax, by - ay, bz - az] }); };
+export const more = (b: Block): void => {
+  pillars(b); climb(b); deck(b); sailCourt(b.walls);
+  for (const [i, [ax, ay, az, bx, by, bz]] of LAUNDRY.entries()) b.draw('line', [ax, Y + ay, az], 0, { seed: 340 + i * 7, to: [bx - ax, by - ay, bz - az] });
+};
 const turned = (x: number, y: number, z: number, hx: number, hy: number, hz: number, turn: number): Solid => { const t = turn * Math.PI / 360; return { tone: 'wall', x, y, z, hx, hy, hz, rot: { x: 0, y: Math.sin(t), z: 0, w: Math.cos(t) } }; };
 export const also = (): Solid[] => [
   ...HALL.pillars.map(([x, z, yaw]) => turned(x, Y + 2, z, 1.2, 2, .8, yaw)), ...STEPS.map(({ x, z, hx, hz, top }): Solid => ({ tone: 'floor', x, y: (Y + top) / 2, z, hx, hy: (top - Y) / 2, hz })),
