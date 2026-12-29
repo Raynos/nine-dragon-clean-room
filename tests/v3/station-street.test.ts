@@ -54,3 +54,27 @@ test.each([false,true])('the two tickets, cursor, teeth and sheets stream with S
   street.end();
   expect(scene.children.length).toBe(0);
 });
+
+for (const phone of [false,true]) test.each(['hatch','punch'])(
+  'the same bridge carries the family or their clinic tickets, %s, phone '+phone,
+  async choice=>{
+    const {visit,get,tick,press,street}=await load(phone);
+    const lid=get('tin compass'), shutters=get('waiting shutters');
+    const compass=lid.rotation.y;
+    expect(shutters.scale.y).toBe(1);
+    expect(get('two cups').visible).toBe(false);
+    expect(get('two seats').visible).toBe(false);
+    press(); press(); press(); press(1); press();
+    expect(lid.rotation.y).not.toBe(compass);
+    expect(get('supper register').position.y).toBeCloseTo(257.84);
+    press(1); press(choice==='hatch'?0:1);
+    tick(visit.city.clock.until(20.18));
+    expect(shutters.scale.y).toBe(choice==='hatch' ? .154 : 1);
+    expect(get('two cups').visible).toBe(choice==='hatch');
+    expect(get('two seats').visible).toBe(choice==='punch');
+    tick(visit.city.clock.until(2));
+    expect(get('two cups').visible).toBe(false);
+    expect(get('two seats').visible).toBe(choice==='punch');
+    expect(get('waiting hatch').visible).toBe(true);
+    street.end();
+  });
