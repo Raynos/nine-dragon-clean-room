@@ -1,0 +1,105 @@
+// The rope flight is the city's own. The rebuilt street alone has no stairs.
+import { existsSync, readFileSync } from 'node:fs';
+import { gunzipSync } from 'node:zlib';
+import { expect, test } from 'vitest';
+import now from '../../pages/city/now.json';
+import places from '../../pages/city/places.json';
+import type { Vec } from '../../src/core/hook';
+import type { BoxCol } from '../../src/core/physics';
+import { bodyBlocked, settle } from '../../src/core/safe-ground';
+import { shapes as kitchen } from '../../src/districts/kitchen-line/shapes';
+import { solidsOf as hall } from '../../src/districts/porters-row/shapes';
+import { ground as stairs } from '../../src/districts/rope-street/shapes';
+import { ground as roof } from '../../src/districts/the-arches/shapes';
+import { solidsOf as market } from '../../src/districts/west-market/shapes';
+import { builtCity, type Packed } from '../../src/page/city-file';
+import { bodiesOf, hollows } from '../../src/zone/city/bodies';
+import { edgesOf } from '../../src/zone/city/edges';
+import { undress } from '../../src/zone/city/undress';
+import { stops, turns } from '../../src/zone/neighbourhood/west-market/stops';
+import { along, endOf, partner, pointAt, startOf } from '../../src/zone/neighbourhood/west-market/turns';
+import { Carrier } from '../../src/kit/carry';
+import { M } from '../../src/metrics';
+import { Pad, rig } from '../bot';
+
+const film = '.vite/films/' + now.file.split('/').pop()!;
+test.runIf(existsSync(film))('from the top of the scale house to the scrap buyer, each hand has room on the joined floor', async () => {
+  const file = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
+  undress(file);
+  const { geo, land } = builtCity(file, places as never);
+  const plates = [...market(), ...hall()].map(({ yaw, ...q }) =>
+    ({ ...q, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }));
+  const fixed = [
+    ...hollows(geo.solids), ...await edgesOf(now.city), ...await bodiesOf('city'),
+    ...plates, ...stairs(), ...roof(), ...kitchen({phone: true}).ground!.solids,
+    ...await bodiesOf('west-market'), ...await bodiesOf('porters-row'),
+    ...await bodiesOf('rope-street'), ...await bodiesOf('the-arches'), ...await bodiesOf('kitchen-line'),
+  ];
+  const points = [...Object.values(stops), ...turns];
+  const near = (q: BoxCol) => !q.hollow && points.some(p =>
+    Math.abs(q.y - p.y) < q.hy + 5 && Math.hypot(q.x - p.x, q.z - p.z) < Math.hypot(q.hx, q.hz) + 8);
+  const place = await rig(fixed.filter(near)), { phys } = place;
+  const verts: number[] = [], idx: number[] = [];
+  land.mesh(t => {
+    if (t.some(([x,,z]) => points.some(p => Math.abs(x! - p.x) < 8 && Math.abs(z! - p.z) < 8)))
+      for (const corner of t) { idx.push(idx.length); verts.push(...corner); }
+  });
+  if (idx.length) phys.addStatic([], { verts, idx });
+  phys.step(); phys.refreshQueries();
+  const trouble: string[] = [];
+  function check(id: string, { x, y, z }: Vec): void {
+    const p = settle(phys, x, y, z, .66);
+    // At a nosing the centre ray sees a lower tread than the foot on
+    // the higher step. Test the carrier at the actual height he uses.
+    if (!p || Math.abs(y - p.y) > .25 || bodyBlocked(phys, x, y, z))
+      trouble.push(id + ' ' + [x, y, z, p?.y].map(f => f?.toFixed(2)).join(' '));
+  }
+  for (const [id, p] of Object.entries(stops)) check(id, p);
+  turns.forEach((p, i) => check('rest' + i, p));
+  for (let leg = 0; leg < 6; leg++) {
+    const begin = startOf(leg), end = endOf(leg);
+    for (let s = begin; s <= end; s += .17) {
+      const p = pointAt(s);
+      check('walk' + leg, p);
+      for (const upper of [true, false]) check('fellow' + leg, partner(leg, p, upper));
+    }
+  }
+  // Also play an uninterrupted descent and climb back out, using the same
+  // controls, loaded body and collision as an ordinary player.
+  const h = new Carrier(place, turns[0], 0), pad = new Pad();
+  function tick(): void {
+    h.tick(pad, { yaw: 0, pitch: 0 }); phys.step(); pad.now += M.tick;
+  }
+  function walk(target: Vec): void {
+    for (let i = 0; i < 480; i++) {
+      const dx = target.x - h.pos.x, dz = target.z - h.pos.z;
+      const d = Math.hypot(dx, dz);
+      if (d < .25 && Math.abs(target.y - h.pos.y) < .24) return;
+      const speed = Math.min(.6, d * .68) / Math.max(.1, d);
+      pad.push(dx * speed, -dz * speed);
+      tick();
+    }
+    throw Error('Blocked ' + JSON.stringify({ at:h.pos, target }));
+  }
+  for (let i = 0; i < 30; i++) tick();
+  expect(h.room({ id:'shutter', kilos:18, how:'front' })).toBe(true);
+  h.take({ id:'shutter', kilos:18, how:'front' }, true);
+  turns.slice(1).forEach(walk);
+  h.empty();
+  turns.slice(0, -1).reverse().forEach(walk);
+  expect(trouble).toEqual([]);
+}, 120000);
+
+test('the porter leads or follows around each corner without shortening the load', () => {
+  for (let leg = 0; leg < 6; leg++) {
+    for (let s = startOf(leg); s <= endOf(leg); s += .081) {
+      const p = pointAt(s);
+      expect(along(leg, p).s).toBeCloseTo(s, 4);
+      for (const upper of [true, false]) {
+        const q = partner(leg, p, upper);
+        expect(Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z)).toBeCloseTo(1.48, 0);
+        expect(upper ? q.y <= p.y : q.y >= p.y).toBeTruthy();
+      }
+    }
+  }
+});
