@@ -15,6 +15,20 @@ function seam(s:S, byHand:boolean) {
 export const WORK_SOUNDS = {
   stitch:(s:S)=>seam(s,false),
   crank:(s:S)=>seam(s,true),
+  // Horsehair catching and slipping against the open string.
+  bowCheck(s:S){
+    s.noise({dur:.11,f:3210,f2:1670,q:2.2,peak:.083});
+    s.noise({t:.04,dur:.77,a:.096,hold:.39,color:'p',f:1620,f2:810,f3:1420,q:4,peak:.102});
+    s.tone({t:.051,dur:.72,a:.08,hold:.36,f:277,f2:298,f3:287,gl:.23,w:'triangle',peak:.049});
+    s.noise({t:.635,dur:.21,a:.019,f:720,f2:2630,q:1.6,peak:.066});
+  },
+  tinRain(s:S){
+    // An isolated drop at the lip and a short run across the lid.
+    for(const [t,f,peak] of [[0,771,.052],[.29,1585,.027],[.37,1324,.04],[.59,892,.032],[.67,1559,.024],[.98,758,.044]]) {
+      s.ring({t,f,r:[1,2.37,4.18],dur:.21,peak});
+      s.noise({t,dur:.026,peak:peak*2,f:2780,type:'highpass'});
+    }
+  },
   bowls(s:S){
     for (const t of [0,.18,.54]) {
       s.ring({t,f:t===.54?1150:1710,r:[1,1.49,2.66],dur:.33,peak:.105});
