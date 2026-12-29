@@ -172,7 +172,22 @@ test('both cuts centre on the real high sign, five decks have distinct fronts an
     const g=a.prop('soffit '+i);
     expect(g.visible).toBe(true);
     expect(g.position.y).toBeCloseTo(190.57,4);
-    counts.add((g.children[0] as Mesh).geometry.index!.count);
+    const geometry=(g.children[0] as Mesh).geometry, vertices=geometry.getAttribute('position');
+    counts.add(geometry.index!.count);
+    // The packed arches (53480..53484) run 1.20 m into the face,
+    // from z=-.095 to -1.305. Check the triangles as well as their
+    // endpoints so a pan cannot bridge the arch through solid stone.
+    let clipped=0,back=0,front=0;
+    const index=geometry.index!;
+    for(let j=0;j<index.count;j+=3){
+      const ids=[index.getX(j),index.getX(j+1),index.getX(j+2)];
+      if(!ids.some(k=>vertices.getY(k)<-.07))continue;
+      if(ids.every(k=>vertices.getZ(k)>-.09))front++;
+      else if(ids.every(k=>vertices.getZ(k)<-1.32))back++;
+      else clipped++;
+    }
+    expect(clipped).toBe(0);
+    expect(Math.min(back,front)).toBeGreaterThan(20);
   }
   expect(counts.size).toBe(5);
   expect(a.prop('old paper').visible).toBe(true);
