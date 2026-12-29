@@ -34,7 +34,7 @@ function reply(desk: Desk, old: Duty, q: Reply | 'solo'): Page {
         const point = answer.turn;
         rows.push({ act:'Pin this turn', note:point.via, do() {
           const live = desk.contacts().find(c => c.id === d.id);
-          said = line.choose(point,hero,live ?? null) ? 'One turn pinned. Your tracked job stays selected.' : 'That turn has closed.';
+          said = line.choose(point,hero,live ?? null) ? 'Pinned on your map. Your tracked job stays selected.' : 'That turn has closed.';
         } });
       }
       if (said) rows.push({ text:said, quiet:true });

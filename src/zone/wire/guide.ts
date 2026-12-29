@@ -71,5 +71,7 @@ export function validTurn(v: Visit, hero: Vec, d: Duty | null, pin: Turn): boole
 }
 export const markOf = (t: Turn): Mark => ({
   id: 'wire-turn', kind: 'friend', at: t.corner, name: regulars[t.id].name + ' · ' + t.via,
-  level: t.level, rim: true, over: 1.55,
+  // The middle of the street can be the very same sightline as the tracked quest.
+  // Keep this voluntary turn on both maps, clear of that quest's distance.
+  level: t.level, rim: true, over: null,
 });

@@ -16,7 +16,7 @@ import { streetLife } from '../../src/zone/street-life';
 import { atCounter, counters } from '../../src/zone/wire/counter';
 import { handset, Kit, retire } from '../../src/zone/wire/kit';
 import { Line, replies } from '../../src/zone/wire/line';
-import { directions } from '../../src/zone/wire/guide';
+import { directions, markOf } from '../../src/zone/wire/guide';
 import { wireRows } from '../../src/zone/wire/pause';
 import { gap } from '../../src/zone/wire/routes';
 import { duty } from '../../src/zone/wire/shift';
@@ -137,6 +137,7 @@ it('one voluntary first turn expires on arrival, phase change and goodbye withou
   const via = directions(v,nav,hero,0,q,'where').turn!;
   expect(line.turn).toBeUndefined();
   expect(line.choose(via,hero,q)).toBe(true);
+  expect(markOf(line.turn!)).toMatchObject({ at:via.corner, rim:true, over:null });
   expect(v.quests.save.tracked).toBe(tracked);
   line.checkTurn(via.corner,q);
   expect(line.turn).toBeUndefined();
