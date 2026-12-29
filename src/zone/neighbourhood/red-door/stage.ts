@@ -4,7 +4,7 @@
 import { card } from '../../../districts/red-door/card';
 import { ALONG } from '../../../look/street/where';
 import type { Shape } from '../../../look/parts/shape';
-import { BRASS } from '../../../look/things/make';
+import { BRASS, plain } from '../../../look/things/make';
 import type { Scenery } from '../scenery';
 import { AUDIENCE } from './audience';
 import { fallen, leaving } from './conditions';
@@ -12,7 +12,10 @@ import { stops, terrace } from './stops';
 import { blue, board, braid, hinge, ink, lacquer, leaf, lid, metal, old, oval, paper, puppet, red, soot, tin, umbrella } from './woodwork';
 
 const face = ALONG.turn, yaw = face*Math.PI/180;
-const wings = [[8.38,.585,2.035],[10.83,1.366,2.55]] as const;
+// The first cloth used to hang behind the mirror's solid valance.
+// Bring the hand out beyond the post. Both lamps already reach this paper.
+const wings = [[9.49,1.485,2.515],[10.83,1.366,2.55]] as const;
+const silk = plain([.69,.44,.24],{glow:.135,grime:.18});
 export function shutter(s:Shape) {
   for (let i=0;i<7;i++) {
     const x=-.31+i*.09;
@@ -47,21 +50,24 @@ function greens(s: Shape) {
 function frames(s:Shape) {
   for (const [i,[u,q,h]] of wings.entries()) {
     s.at([u,h,q],0,()=>{
-      board(s,.715,.785,true);
+      board(s,.715,.785,silk);
       for (const k of [-1,1]) {
         hinge(s,.321*k,-.16,.058);
         if(i===0) {
-          s.tube([[.288*k,.389,0],[.288*k,.65,-.02],[.288*k,.81,-.525]],.014,metal,6);
+          s.tube([[.288*k,.384,0],[.288*k,.454,-.06],[.288*k,.454,-q-.005]],.016,metal,6);
         } else {
           s.tube([[.303*k,-.379,-.015],[.303*k,-.418,-.62],[.303*k,.305,-.62],[.303*k,.321,-1.368]],.021,metal,6);
         }
-        s.tube([[.285*k,.379,.083],[.282*k,-.396,.08],[.283*k,-.592,.081]],.005,braid,4);
+        s.tube([[.285*k,.379,.083],[.282*k,-.396,.08],[.283*k,-.438,.081]],.005,braid,4);
       }
       if(i) umbrella(s,.002,.049); else puppet(s,-.053,.01,.059,0);
     });
   }
-  // Twin lengths of old control cord run to the pump on the right.
-  for(const y of [2.29,2.34])s.tube([[8.705,y,.631],[9.415,y-.12,.848],[10.48,y,1.396]],.006,braid,5);
+  // The glass clears the last horizontal awning bar at 8.90. The lower
+  // cheek is lashed back to the post through a short wood spacer.
+  s.tube([[8.867,2.161,1.465],[9.154,2.161,1.48]],.021,old,6);
+  for(const x of [8.91,9.096])s.tube([[x,2.19,1.49],[x,2.13,1.49],[x,2.13,1.44],[x,2.19,1.44],[x,2.19,1.49]],.007,braid,5);
+  for(const y of [2.29,2.34])s.tube([[9.84,y,1.504],[10.175,y-.12,1.437],[10.48,y,1.387]],.006,braid,5);
   s.at([11.83,0,1.326],0,()=>greens(s));
 }
 

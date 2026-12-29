@@ -25,7 +25,7 @@ export function answer(time:number,hour:number,i:number,wet:boolean) {
   return { open, action, order:Math.floor(time/beats), step:t-1.24 };
 }
 function box(s: Shape, i:number) {
-  board(s,.76,.727,true);
+  board(s,.76,.727,light);
   for(const y of [-.24,.247])hinge(s,-.344,y,.086);
   for(const side of [-1,1]) {
     s.box([side*.373-.024,-.368,-.092],[side*.373+.026,.367,.044],old);

@@ -50,10 +50,10 @@ export function lid(s:Shape,x:number,y:number,z:number) {
   s.tube([[x-.062,y,z+.013],[x-.048,y,z+.057],[x+.049,y,z+.057],[x+.064,y,z+.013]],.016,metal,6);
   for(const k of [-1,1]) oval(s,x+k*.064,y,z+.014,.021,.021,tin);
 }
-export function board(s: Shape,w:number,h:number,glow:boolean) {
+export function board(s: Shape,w:number,h:number,cloth:Paint) {
   const a=w/2,b=h/2;
   lacquer(s,[-a,-b,-.032],[a,b,.025]);
-  s.box([-.89*a,-.91*b,.025],[.89*a,.91*b,.034],glow?light:paper);
+  s.box([-.89*a,-.91*b,.025],[.89*a,.91*b,.034],cloth);
   for (const k of [-1,1]) {
     s.box([k*.89*a-.005,-.896*b,.035],[k*.89*a+.005,.896*b,.041],braid);
     for(const j of [-1,1]) oval(s,k*.935*a,j*.94*b,.026,.012,.012,BRASS,8);

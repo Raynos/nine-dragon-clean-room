@@ -5,7 +5,7 @@ import type { Scenery } from '../scenery';
 import { AUDIENCE } from './audience';
 import { fallen, family, quiet } from './conditions';
 import { station } from './stops';
-import { board, braid, hinge, ink, lacquer, leaf, lid, old, oval, paper, puppet, red, soot, umbrella } from './woodwork';
+import { board, braid, hinge, ink, lacquer, leaf, lid, light, old, oval, paper, puppet, red, soot, umbrella } from './woodwork';
 
 export function rack(s:Shape) {
   for(const x of [-.79,.79]) {
@@ -43,7 +43,7 @@ export function polished(s:Shape) {
   }
 }
 export function cutout(s:Shape,n:number) {
-  board(s,.568,.765,true);
+  board(s,.568,.765,light);
   if(n===2) umbrella(s,0,.059);
   else puppet(s,n===0?-.039:.045,.012,.055,n);
   for(const y of [-.26,.27])hinge(s,-.279,y,.043);

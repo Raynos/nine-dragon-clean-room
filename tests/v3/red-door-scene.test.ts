@@ -13,6 +13,7 @@ import { backs, decks } from '../../src/zone/neighbourhood/red-door/backs';
 import { passages, pulse, slits } from '../../src/zone/neighbourhood/red-door/wire';
 import { stops, name } from '../../src/zone/neighbourhood/red-door/stops';
 import { SIGN } from '../../src/districts/red-door/afar';
+import { ALONG } from '../../src/look/street/where';
 import { bench } from '../../src/zone/neighbourhood/red-door/masks';
 import { painters } from '../../src/zone/neighbourhood/red-door/paint';
 import { LINES, FIT } from '../../src/zone/neighbourhood/red-door/jobs';
@@ -89,9 +90,20 @@ test('the counter, wardrobe and mirror leave together and stay gone',async()=>{
   await a.street.ready();
   expect(a.prop('sold chits').visible).toBe(true);
   expect(a.prop('half 0').scale.x).toBeGreaterThan(.7);
+  const clearOfAwning = () => {
+    const leaf=a.prop('half 0'), p=leaf.position;
+    const left=(p.x-ALONG.at[0])*ALONG.u[0]+(p.z-ALONG.at[1])*ALONG.u[1]-.334*leaf.scale.x;
+    // PAINTER in the existing district has its valance from 5.3 to 8.9.
+    // Leave space for its bar as well as the cloth, with the shutter in
+    // either position and a full head of room for the crew below.
+    expect(left).toBeGreaterThan(7.1+3.6/2+.2);
+    expect(p.y-.438-ALONG.foot).toBeGreaterThan(2);
+  };
+  clearOfAwning();
   a.life.start(AUDIENCE,{step:'shade',occurrence:1});
   a.tick();
   expect(a.prop('half 0').scale.x).toBeLessThan(.2);
+  clearOfAwning();
   expect(a.prop('half 1').scale.x).toBeGreaterThan(.7);
   a.life.advance(AUDIENCE,1,{step:'house'});
   a.life.finish(AUDIENCE,1,{result:'won',choice:'lids'});
