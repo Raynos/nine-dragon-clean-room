@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 import { turning } from './camera/turn.mjs';
 import { hands, walking } from './firstwalk-miss.mjs';
+import { streetFights } from './hinge-toll.mjs';
 
 const [site, out, layout='desktop', route='table'] = process.argv.slice(2);
 const sizes = { desktop:[1440,900], portrait:[402,874], landscape:[874,402] };
@@ -85,7 +86,7 @@ try {
     const p=await read(`(() => {
       const {hero:h,cam,camera:c}=one.game, r=one.screen.renderer, t=one.visit.city.clock.now;
       return {...h.pos,hp:h.vital.hp,dead:h.dead,grounded:h.grounded,st:h.st,umbrella:h.umbrella,
-        yaw:cam.yaw,pitch:cam.pitch,eye:c.position.toArray(),
+        fighting:!!one.game.fight?.fighting,yaw:cam.yaw,pitch:cam.pitch,eye:c.position.toArray(),
         time:t,viewYaw:c.rotation.y,viewPitch:c.rotation.x,fov:c.fov,calls:r.info?.render?.drawCalls,triangles:r.info?.render?.triangles};
     })()`);
     report.trace.push(p);return p;
@@ -96,6 +97,7 @@ try {
 
   const {step,pause}=walking(controls,235), {use,hint,row,face:swipe}=hands(controls);
   const face=touch?swipe:turning(page,width,height,false);
+  const crew=!touch&&(route==='kite'||route==='brass')&&streetFights({read,send,face,nap});
   const state=()=>read(`(() => {
     const entries=one.visit.file.mine.live.get('street-life')?.entries??{};
     return {word:one.playing?.use?.()?.word??one.playing?.prompt?.text, body:document.body.innerText,
@@ -137,12 +139,21 @@ try {
     if(touch) await finger('touchEnd'); else await mouse('mouseReleased');
     await nap(580);
   };
+  let afterFight;
   const walk=async(x,z,yaw,name)=>{
     // A frame or a key release can be delayed after reaching the mark.
     // Keep the overrun and the real walk back in the same trace.
     for(let i=0;i<3;i++) {
-      const reached=await step(x,z,undefined,10500), p=await pause();
-      if(p.dead||!p.grounded||p.hp<report.arrival.at.hp) throw Error('Unsafe approach to '+x+', '+z);
+      const reached=await step(x,z,p=>Math.hypot(x-p.x,z-p.z)<.36||(crew&&p.fighting),10500), p=await pause();
+      if(crew&&p.fighting) {
+        const bout=await crew.fight(25);
+        const end=await pause();
+        (report.fights??=[]).push({x,z,bout,end});
+        if(!bout.won||end.dead||!end.grounded) throw Error('Street fight at '+x+', '+z);
+        afterFight=end.hp;
+        continue;
+      }
+      if(p.dead||!p.grounded||p.hp<(afterFight??report.arrival.at.hp)) throw Error('Unsafe approach to '+x+', '+z);
       if(Math.hypot(x-p.x,z-p.z)>.52) {
         (report.overruns??=[]).push({x,z,reached,stopped:p});
         continue;
@@ -280,7 +291,7 @@ try {
   const points=report.trace;
   report.stats={distance:points.slice(1).reduce((d,p,i)=>d+Math.hypot(p.x-points[i].x,p.z-points[i].z),0),
     calls:Math.max(...points.map(p=>p.calls)),triangles:Math.max(...points.map(p=>p.triangles)),
-    minHp:Math.min(...points.map(p=>p.hp)), touched:touch};
+    minHp:Math.min(...points.map(p=>p.hp),...(report.fights??[]).map(f=>f.bout.low)), touched:touch};
   console.log(route,layout,report.stats);
 } catch(error) {
   process.exitCode=1;report.failure=error.message;
