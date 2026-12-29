@@ -13,6 +13,8 @@ import { scopeAt } from '../../src/zone/laid';
 import { film, loadCity, type Scene } from '../../tools/v3/edges-city';
 import { Walk, at, show, type Point } from '../../tools/v3/edges-walk';
 import { nearTheEye } from './potters-shade-optics';
+// @ts-expect-error The browser walk runs in plain JavaScript.
+import { landedOn } from '../../tools/v3/potters-shade-landing.mjs';
 
 const stage: Point = [-1.5, 64.25, -141];
 const high: Point = [14.5, 99.18, -155];
@@ -43,6 +45,26 @@ describe.runIf(existsSync(film))('the two shades under the spiral', () => {
   let scene: Scene;
   beforeAll(async () => { scene = await (await loadCity())(at(stage), 54); }, 90000);
   afterAll(() => { scene?.place.phys.world.free(); });
+  test('the street, both caps and the raised foot of aerial 856 require real contact', () => {
+    const { phys } = scene.place;
+    for (const [x, y, z, support] of [
+      [-1.5, 64.23, -141, 64.2], [-.81, 67.01, -140.97, 66.97],
+      [-4.705, 67, -142.117, 66.97], [-2.77720765, 67.199705, -143.218763, 67.17],
+      [-2.98, 67.2, -142.9, 67.17],
+    ] as const) {
+      const walk = new Walk(scene, { x, y, z }, false);
+      try {
+        walk.stand();
+        expect(walk.safe).toBe(true);
+        expect(landedOn(phys, walk.h), [x, y, z].join()).toBe(support);
+        const pos = { ...walk.pos, y: walk.pos.y + .1 };
+        expect(landedOn(phys, { ...walk.h, pos, grounded: true })).toBeUndefined();
+        expect(landedOn(phys, { ...walk.h, grounded: false })).toBeUndefined();
+      } finally { walk.end(); }
+    }
+    const miss = { pos: { x: -4.705, y: 67.2, z: -142.117 }, grounded: true, cap: { radius: M.bodyRadius } };
+    expect(landedOn(phys, miss)).toBeUndefined();
+  });
   test('both feet beside the first flight, visible from the end of the tile line', () => {
     const { phys } = scene.place;
     for (let i = 0; i <= 20; i++) {

@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ab, browserUrlAsync, closeSession, connect } from '../media/cdp.mjs';
 import { hands, walking } from './firstwalk-miss.mjs';
+import { landedOn } from './potters-shade-landing.mjs';
 
 const [base, dir, layout='desktop', route='lane'] = process.argv.slice(2);
 const size={desktop:[1440,900],portrait:[402,874],landscape:[874,402]}[layout];
@@ -239,9 +240,8 @@ try {
       if(observing) await observing;
     }
     await shot('landed');
-    if(Math.hypot(report.shots.landed.x-x,report.shots.landed.z-z)>5 ||
-        Math.min(...[64.2,66.97].map(y=>Math.abs(report.shots.landed.y-y)))>.15)
-      throw Error('Landed outside the two stalls');
+    report.support=await read(`(${landedOn})(one.game.fight.phys,one.game.hero)`);
+    if(!report.support) throw Error('Landed outside the two stalls');
     if(observing && !report.flight?.some(p=>p.stance==='glide')) throw Error('Missing flight trace');
     await tilt(-.1);
     await view('back',Math.PI-.1);
