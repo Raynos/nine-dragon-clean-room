@@ -81,6 +81,8 @@ it('from the limits of the prompt the eye never cuts through a jamb, the barrier
     }
     expect(crossed).toBe(true);
     const end = entry.at(entry.duration);
+    // Let the recorded impact decay before the officer's opening word.
+    expect(entry.at(entry.duration - .3).door).toBe(0);
     expect(end.door).toBe(0);
     expect(end.gate).toBe(0);
     expect(end.eye.z).toBeCloseTo(3.05);

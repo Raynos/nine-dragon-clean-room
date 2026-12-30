@@ -54,7 +54,7 @@ export class Crossing {
       feet, eye, roll: Math.sin(stride - .24) * weight * .009 + .004 * sill,
       pitchTo: 1.32 - .71 * (1 - ease(-.16, .59, u)), fov: 57 - 13 * ease(.36, 1.18, u),
       gate: ease(0, .34, t) * (1 - ease(.28, .68, u)),
-      door: ease(.01, .51, t) * (1 - ease(.34, 1.09, u)),
+      door: ease(.01, .51, t) * (1 - ease(.32, .86, u)),
     };
   }
 }
