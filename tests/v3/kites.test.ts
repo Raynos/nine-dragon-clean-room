@@ -1,0 +1,116 @@
+import { expect, test } from 'vitest';
+import { keeperIn, type Silk } from '../../src/zone/neighbourhood/dragon-gate/silk';
+import { peg } from '../../src/zone/neighbourhood/dragon-gate/kite-stall';
+import type { Offer, Zone } from '../../src/zone/open';
+import kites from '../../src/zone/open/kites';
+import type { Mark } from '../../src/mmo/state';
+import { SaveShelf } from './saves/shelf';
+
+function square(book = new SaveShelf()) {
+  const visit = book.visit(), scene = {};
+  const hero = { pos: { x: -11.6, y: 250.03, z: 112.5 }, grounded: true };
+  const notes: string[] = [], sounds: string[] = [], pays: string[] = [];
+  let offers: readonly Offer[] = [], marks: readonly Mark[] = [], calm = true, saves = 0;
+  const zone = {
+    game: { scene, hero, sound: (s: string) => sounds.push(s) }, visit,
+    haul: { gives: (_: unknown, from: string) => pays.push(from) },
+    mmo: { note: (a: { text: string }) => notes.push(a.text) },
+    get calm() { return calm; },
+    offers: (a: Offer[]) => { offers = a; }, marks: (m: Mark[]) => { marks = m; },
+    near: (p: typeof hero.pos, r: number) => Math.hypot(p.x - hero.pos.x, p.y - hero.pos.y, p.z - hero.pos.z) <= r,
+    soon() { saves++; expect(visit.keep()).toBe('kept'); },
+  } as unknown as Zone;
+  const run = kites.begin(zone)!;
+  return {
+    scene, visit, hero, notes, sounds, pays, seller: keeperIn(scene)!,
+    get serves() { return offers[0]; }, get signs() { return marks; }, get writes() { return saves; },
+    fly() { hero.grounded = calm = false; run.tick(.1); },
+    land() { hero.grounded = calm = true; run.tick(.1); },
+    end() { run.end(); },
+    resume() { run.end(); return square(book.copy()); },
+  };
+}
+
+test.each(['red', 'jade'] as Silk[])('catch %s, leave, return, deliver, and find it still hanging the next day', silk => {
+  const a = square(new SaveShelf('old-stair'));
+  const other = silk === 'red' ? 'jade' : 'red';
+  expect(a.seller.available(silk)).toBe(true);
+  expect(a.seller.hook(silk)).toBeNull();
+  a.fly();
+  a.seller.take(silk);
+  a.seller.take(silk);
+  expect(a.writes).toBe(1);
+  expect(a.seller.available(silk)).toBe(false);
+  expect(a.seller.available(other)).toBe(true);
+  expect(a.serves).toBeUndefined();
+  expect(a.notes).toEqual([]);
+  const b = a.resume();
+  expect(keeperIn(a.scene)).toBeUndefined();
+  b.land();
+  expect(b.serves?.word).toBe('Return ' + silk + ' kite');
+  expect(b.signs).toHaveLength(1);
+  const use = b.serves!;
+  b.hero.pos.z -= 8;
+  use.press();
+  expect(b.seller.hook(silk)).toBeNull();
+  b.hero.pos.z += 8;
+  use.press(); use.press();
+  expect(b.writes).toBe(1);
+  expect(b.serves).toBeUndefined();
+  expect(b.signs).toEqual([]);
+  expect(b.seller.hook(silk)).toEqual(peg[silk]);
+  expect(b.seller.hook(other)).toBeNull();
+  const c = b.resume();
+  c.land();
+  expect(c.seller.hook(silk)).toEqual(peg[silk]);
+  expect(c.seller.available(silk)).toBe(false);
+  expect(c.seller.available(other)).toBe(true);
+  expect(c.serves).toBeUndefined();
+  expect(c.notes).toEqual([]);
+  c.end();
+});
+
+test('two trips pay once, change the invitation and leave both hooks occupied', () => {
+  const a = square();
+  a.seller.take('red');
+  a.land();
+  const first = a.serves!;
+  first.press();
+  expect(a.pays).toEqual([]);
+  a.seller.take('jade');
+  a.land();
+  first.press();
+  expect(a.seller.hook('jade')).toBeNull();
+  const last = a.serves!;
+  last.press(); last.press();
+  expect(a.pays).toHaveLength(1);
+  expect(a.sounds.length).toBeGreaterThanOrEqual(2);
+  const b = a.resume();
+  a.seller.take('red'); last.press();
+  expect(a.writes).toBe(4);
+  b.land();
+  for (const silk of ['red', 'jade'] as const) {
+    expect(b.seller.available(silk)).toBe(false);
+    expect(b.seller.hook(silk)).toEqual(peg[silk]);
+  }
+  expect(b.pays).toHaveLength(0);
+  b.end();
+});
+
+test('the stall can take both together on a later walk and never while the wind still has him', () => {
+  const a = square();
+  a.fly();
+  a.seller.take('jade');
+  a.seller.take('red');
+  a.land();
+  const give = a.serves!;
+  expect(give.word).toBe('Return both kites');
+  a.fly(); give.press();
+  expect(a.pays).toEqual([]);
+  a.land(); a.serves!.press(); give.press();
+  expect(a.pays).toHaveLength(1);
+  expect(a.writes).toBe(3);
+  expect(a.seller.hook('jade')).toEqual(peg.jade);
+  expect(a.seller.hook('red')).toEqual(peg.red);
+  a.end();
+});
