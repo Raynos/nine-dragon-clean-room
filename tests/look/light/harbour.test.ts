@@ -38,6 +38,7 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   expect(horizon).toBeGreaterThan(angle);
   expect(sea).toBeGreaterThan(horizon);
   expect(ship).toBeGreaterThan(sea);
+  expect(shader.indexOf('moonPath =')).toBeGreaterThan(sea);
   expect(shader.slice(horizon)).not.toContain('fwidth(');
   // The tiny rooms on top are pumps and lift gear. They used to carry
   // the same wall of lit windows as the flats they serve.

@@ -16,7 +16,7 @@ const BENDS = [[3, .8, 90], [5, -.6, 58], [11, 1, 24]] as const;
 export function coast(a: number): number { let r = 660; for (const [n, p, h] of BENDS) r += Math.sin(a * n + p) * h; return r; }
 function coastAt(a: N): N { let r = float(660); for (const [n, p, h] of BENDS) r = r.add(sin(a.mul(n).add(p)).mul(h)); return r; }
 
-interface View { eye: N; d: N; across: N; sun: N; under: N; sky: N; lamps: N; time: N }
+interface View { eye: N; d: N; across: N; sun: N; under: N; sky: N; lamps: N; time: N; moon: N }
 
 // The roads between the warehouses, picked out at night by groups of
 // moving lamps. As a pixel covers more than a lane take their mean.
@@ -70,9 +70,6 @@ function water(v: View, p: N, px: N): N {
   const a = mx_noise_float(p.mul(vec2(.21, .13)).add(vec2(v.time.mul(.47), 0))) as N;
   const b = mx_noise_float(p.mul(vec2(.55, .33)).add(vec2(3, v.time.mul(.68)))) as N;
   const rough = a.mul(smoothstep(20, 2, px)).add(b.mul(.72).mul(smoothstep(9, .7, px)));
-  const gleam = pow(max(dot(v.across, v.sun.xz), 0), 82);
-  const glow = gleam.mul(pow(max(.02, rough.mul(.86).add(.47)), 3));
-  const sky = v.sky.mul(mix(.066, .16, smoothstep(.86, .05, v.d.y.negate()))).mul(rough.mul(.35).add(1));
   // Intersect the reflected ray with the opposite bank. Start on a circle,
   // then correct the distance with the actual shore at that bearing.
   const along = dot(v.eye.xz, v.across), side = v.eye.x.mul(v.across.y).sub(v.eye.z.mul(v.across.x));
@@ -80,17 +77,33 @@ function water(v: View, p: N, px: N): N {
   const angle = (depth: N): N => { const at = v.eye.xz.add(v.across.mul(depth)); return atan(at.y, at.x); };
   const depth = reach(coastAt(angle(reach(float(660)))).add(34));
   const h = depth.mul(v.d.y.negate()).div(max(.001, length(v.d.xz))).sub(v.eye.y).max(0);
+  // Which wave slope would carry a ray from the disc to the eye? The
+  // normal bisects the two directions. Crossing waves break up the image
+  // and glancing rays see more of the sky between reflected buildings.
+  const slope = vec2(rough, b.sub(a.mul(.4))).mul(.28).mul(smoothstep(15, 1.5, px));
+  const path = (source: N): N => {
+    const half = source.sub(v.d), need = half.xz.div(max(.06, half.y));
+    const wave = slope.sub(need);
+    return exp(dot(wave, wave).mul(-113)).mul(exp(dot(need, need).mul(-15)));
+  };
+  const open = smoothstep(3, 95, h), glancing = pow(v.d.y.add(1).max(0), 5);
+  const reflect = glancing.mul(.38).add(.058).mul(open.mul(.51).add(.49));
+  const sky = v.sky.mul(reflect).mul(rough.mul(.35).add(1));
+  const sun = path(v.sun).mul(smoothstep(.87, .996, dot(v.sun, v.sun)));
+  const moon = path(v.moon.xyz).mul(v.moon.w).toVar('moonPath');
+  const pathLight = vec3(3, 1.93, .93).mul(sun).add(vec3(.62, .8, 1).mul(moon));
+  const surface = sky.add(pathLight.mul(open.mul(.84).add(.16)).mul(glancing.add(.33)));
   const id = angle(depth).div(TAU).add(.5).mul(PIERS);
   const projected = id.add(rough.mul(h.mul(.002).add(.26)));
   const narrow = smoothstep(.56, .07, abs(fract(projected).sub(.5)));
   const source = signal(floor(projected).mod(PIERS));
   const light = source.mul(smoothstep(170, 6, h)).mul(narrow).mul(rough.mul(1.43).add(.245).max(0)).mul(v.lamps);
-  return wake(sky.add(vec3(1, .53, .25).mul(glow).mul(.72)).add(light), p, rough, v.time, v.sky, v.d, v.lamps);
+  return wake(surface.add(light), p, rough, v.time, v.sky, v.d, v.lamps);
 }
 
 /** The gorge has a river of its own which runs past the carriage even
  * when the camera is standing still (hills.ts). */
-export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N, time: N): N {
+export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N, time: N, moon: N): N {
   return Fn(() => {
     // Take the derivative before the rays part. Only the narrow strip
     // straddling the shore has to shade both water and streets.
@@ -98,7 +111,7 @@ export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N
     const colour = air.toVar(), down = d.y.negate();
     If(down.greaterThan(.003), () => {
       const across = d.xz.div(max(length(d.xz), .0001)).toVar();
-      const v: View = { eye, d, across, sun, under, sky, lamps, time };
+      const v: View = { eye, d, across, sun, under, sky, lamps, time, moon };
       const t = min(9000, max(1, eye.y).div(down)).toVar('waterline');
       const p = eye.xz.add(d.xz.mul(t)).toVar('shorePosition'), px = pixel.mul(t).div(max(.12, down));
       const bank = length(p).sub(coastAt(atan(p.y, p.x)));

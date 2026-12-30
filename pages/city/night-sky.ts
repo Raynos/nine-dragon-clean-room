@@ -33,13 +33,14 @@ export class NightSky {
   readonly moon = common(new THREE.Vector3());
   readonly source = common(new THREE.Vector3());
   readonly visible = common(0);
+  readonly glint = common(new THREE.Vector4(0, 0, 0, 0));
   private readonly night = common(0);
   private readonly stars = Array.from({ length: 8 }, () => new THREE.Vector4());
   private readonly table: N = commonList(this.stars, 'vec4');
   private readonly point = new THREE.Vector3();
   private clock = NaN;
 
-  fixed(): void { this.visible.value = 0; this.night.value = 0; this.clock = NaN; }
+  fixed(): void { this.glint.value.w = 0; this.visible.value = 0; this.night.value = 0; this.clock = NaN; }
 
   follow(hour: number, days: number, rain: number, dt: number): void {
     // The street sun updates as often as its shadow. Ease the small disc
@@ -51,6 +52,8 @@ export class NightSky {
     sight(this.moon.value, angle - phase, 5.14 * RAD * Math.sin(days * TAU / 27.212));
     const night = (1 - smooth(hour, 4.8, 6.6) + smooth(hour, 17.9, 19.8)) * (1 - smooth(rain, .03, .93));
     this.visible.value = night * smooth(this.moon.value.y, 0, .22);
+    const { x, y, z } = this.moon.value, fraction = (1 - this.moon.value.dot(this.source.value)) / 2;
+    this.glint.value.set(x, y, z, fraction * this.visible.value);
     this.night.value = night;
     if (!night) return;
     const sidereal = angle + Math.PI + TAU * days / 365.2422;
@@ -67,10 +70,14 @@ export class NightSky {
 
   /** Resolve the edges before the cloud and ridge. Project the near
    * hemisphere toward the observer, with sunlight from the proper side. */
-  lights(d: N, cloud: N): N {
+  lights(d: N, cloud: N, sun: N): N {
     return Fn(() => {
       const pixel = max(length(fwidth(d)).mul(.52), .0001).toVar('skyPixel');
-      const out = vec3(0).toVar('nightLights');
+      const power = length(sun), direction = sun.div(max(power, .0001));
+      const distance = length(d.sub(direction));
+      const disc = smoothstep(pixel.add(.00465), float(.00465).sub(pixel), distance);
+      const solar = disc.mul(9).add(float(.85).div(distance.mul(distance).mul(1870).add(1)));
+      const out = vec3(1, .85, .64).mul(solar).mul(smoothstep(.955, 1, power)).mul(smoothstep(1.48, .91, cloud)).toVar('skyLights');
       If(this.night.greaterThan(.001).and(d.y.greaterThan(0)), () => {
         const offset = d.sub(this.moon), r = length(offset);
         const edge = smoothstep(pixel.add(RADIUS), float(RADIUS).sub(pixel), r);
@@ -88,7 +95,7 @@ export class NightSky {
           stars = stars.add(point.mul(point).mul(star.w));
         }
         const clear = smoothstep(1.43, .83, cloud);
-        out.assign(vec3(.9, .95, 1).mul(moon.add(stars.mul(this.night))).mul(clear));
+        out.addAssign(vec3(.9, .95, 1).mul(moon.add(stars.mul(this.night))).mul(clear));
       });
       return out;
     })();

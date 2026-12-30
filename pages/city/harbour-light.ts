@@ -97,8 +97,8 @@ export class HarbourLight {
     const bank = (mx_noise_float(at.mul(vec2(.55, 1.3))) as N).add((mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)) as N).mul(.5)).mul(this.cloud).mul(.75).mul(smoothstep(0, .07, up)).add(1).max(.2);
     const strip = this.strip.mul(exp(up.mul(-19))).mul(to.mul(.75).add(.25)).mul(smoothstep(-.14, 0, d.y));
     const base = mix(this.zenith, this.skyline, low).add(strip).add(vec3(.54, .69, 1.12).mul(this.flash)).mul(bank);
-    const hills = headlands(base.add(this.sky.lights(d, bank)), this.under, this.skyline, d, eye, this.lamps, this.way);
+    const hills = headlands(base.add(this.sky.lights(d, bank, this.way)), this.under, this.skyline, d, eye, this.lamps, this.way);
     const sunset = this.glow.mul(pow(to, 6).mul(.55).add(pow(to, 90).mul(1.6))).mul(low.mul(.8).add(.2));
-    return harbour(hills.add(sunset), eye, d, this.way, this.under, this.skyline, this.lamps, time);
+    return harbour(hills.add(sunset), eye, d, this.way, this.under, this.skyline, this.lamps, time, this.sky.glint);
   }
 }

@@ -55,10 +55,13 @@ it('lights the moon from the other side of the harbour and advances its phase wi
   expect(sky.visible.value).toBe(1);
   const first = sky.moon.value.dot(sky.source.value);
   expect(first).toBeLessThan(-.8);
+  expect(sky.glint.value.toArray().slice(0, 3)).toEqual(sky.moon.value.toArray());
+  expect(sky.glint.value.w).toBeCloseTo((1 - first) / 2);
   sky.follow(20, 29.53059 / 2, 0, 0);
   expect(sky.moon.value.dot(sky.source.value)).toBeGreaterThan(.8);
   sky.follow(20, 0, 1.2, 0);
   expect(sky.visible.value).toBe(0);
+  expect(sky.glint.value.w).toBe(0);
 });
 
 it('keeps the moon moving past midnight and reads the same date after loading a city', () => {
