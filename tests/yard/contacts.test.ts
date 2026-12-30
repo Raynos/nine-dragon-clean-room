@@ -217,14 +217,19 @@ it.each(['wood','stone','tile','metal','dirt','wet'] as const)('a checked swing 
   } finally { r.fight.phys.world.free(); }
 });
 
-it('never leaves the end of a cut hanging in space off the edge of a board', async () => {
-  const r = await ring({ boxes:[{ ...box(-.95,52,0,.1,2,.025), floor:'wood' }] });
+it.each([['wood',.025,0],['metal',.2,0],['metal',.5,2]] as const)('keeps the groove on a broad surface (%s, half width %d)', async (floor, width, lines) => {
+  const r = await ring();
   try {
+    // Like Laid, put the entire pedestal on one body after the floor.
+    r.fight.phys.addStatic([{ ...box(-.95,52,0,.1,2,width), floor }]);
+    r.fight.phys.refreshQueries();
     const marks = new Contact(r.fight);
-    r.fight.emit({ type:'clang', wall:{ at:{ x:-.85,y:51,z:0 }, normal:{ x:1,y:0,z:0 }, floor:'wood', heavy:true } });
+    const hit = r.fight.phys.cast(0,51,0,-1,0,0,1)!;
+    expect(hit.floor).toBe(floor);
+    r.fight.emit({ type:'clang', wall:{ at:{ x:-hit.t,y:51,z:0 }, normal:{ x:1,y:0,z:0 }, floor, heavy:true } });
     marks.update(.02);
     expect(marks.bits.mesh.count).toBeGreaterThan(0);
     marks.update(1);
-    expect(marks.bits.mesh.count).toBe(0);
+    expect(marks.bits.mesh.count).toBe(lines);
   } finally { r.fight.phys.world.free(); }
 });

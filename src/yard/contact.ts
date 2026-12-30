@@ -26,8 +26,11 @@ function roomForCut(phys: Fight['phys'], { at, normal, floor }: WallStrike): boo
     const hit = phys.cast(at.x + .03*x + s*z, at.y + s*.19, at.z + .03*z - s*x, -x, 0, -z, .04);
     return hit && Math.abs(hit.t-.03) < .002 && hit.canvas == null ? hit.collider : null;
   };
-  const start = end(-.098);
-  return !!start?.parent()?.isFixed() && start === end(.098);
+  // Brass posts and rails have a generous clearance box around the
+  // metalwork. Only leave a visible gouge on broad sheet metal.
+  const span = floor === 'metal' ? .22 : .098;
+  const start = end(-span);
+  return !!start?.parent()?.isFixed() && start === end(span);
 }
 
 export class Contact {

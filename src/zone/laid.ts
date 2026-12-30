@@ -41,7 +41,7 @@ export class Laid {
     let more = false; this.things.forEach(({ at }, i) => { if (this.floors[i] === null && (this.floors[i] = floor(this.phys, at.x, at.y, at.z)) !== null) more = true; });
     this.posts.forEach((p, i) => {
       if (this.scopes[i] !== undefined) return; const s = this.scopes[i] = scopeAt(this.phys, p, this.things.map((t) => t.at)); if (!s) return; more = true;
-      this.bodies.push(this.phys.addStatic([{ x: s.x, y: s.y + SCOPE.hy, z: s.z, hx: SCOPE.hx, hy: SCOPE.hy, hz: SCOPE.hx }]));
+      this.bodies.push(this.phys.addStatic([{ x: s.x, y: s.y + SCOPE.hy, z: s.z, hx: SCOPE.hx, hy: SCOPE.hy, hz: SCOPE.hx, floor:'metal' }]));
     }); return more;
   }
   /** makes the mesh from what is known now */
