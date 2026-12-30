@@ -74,7 +74,7 @@ export class Powder {
     if (t > 0) {
       const fade = (1 - smooth(.54, 4.8, t)) * smooth(0, .085, t);
       const radius = b.room * (1 - Math.exp(-4.7 * t));
-      this.wisp(eye, b.x + .81*t, b.y + .94*t, b.z, .51 * radius + t, fade * .38, b.x, t);
+      this.wisp(eye, b.x + .81*t, b.y + .94*t, b.z, .51 * radius + t, fade * .46, b.x, t);
       for (let j = 0; j < n; j++) {
         // Follow individual products of the burst with much more drag
         // and a slow thermal rise. Heavier fragments fall through them.
@@ -84,7 +84,7 @@ export class Powder {
         const d = fall(age, 2.27 + .47 * Math.sin(star.phase));
         const x = b.x + star.vx*d + .81*(age-d), y = b.y + star.vy*d + .63*(age-d), z = b.z + star.vz*d;
         const w = (.27 + .074 * Math.sin(star.phase * 2)) * radius + age * .79;
-        this.wisp(eye, x, y, z, w, fade * (this.phone ? .29 : .21) * star.power, star.phase, age);
+        this.wisp(eye, x, y, z, w, fade * (this.phone ? .39 : .31) * star.power, star.phase, age);
       }
     }
     // The lifting charge leaves a narrow, broken thread below the burst.

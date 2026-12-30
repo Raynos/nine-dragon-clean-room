@@ -1,6 +1,28 @@
 import { expect, it } from 'vitest';
 import { SkyLights } from '../../src/districts/dragon-gate/sky-lights';
 
+it('resolves the jade grains as separate hot points inside small fading halos', () => {
+  const sky = new SkyLights(false);
+  sky.flow.salute('return');
+  sky.advance(.81, { x: 2, y: 255, z: 111 });
+  const g = sky.mesh.geometry, p = g.getAttribute('position'), heat = g.getAttribute('aHeat');
+  let halos = 0, points = 0;
+  for (let i = 0; i < g.drawRange.count / 6 * 4; i += 4) {
+    const green = heat.getY(i);
+    if (green < 3 * heat.getX(i)) continue;
+    const r = Math.hypot(p.getX(i) - p.getX(i+1), p.getZ(i) - p.getZ(i+1)) / 2;
+    if (r > 4) continue; // the flash of the shell
+    if (green > 3) {
+      points++; expect(r).toBeLessThan(.26);
+    } else {
+      halos++; expect(r).toBeLessThan(1);
+    }
+  }
+  expect(points).toBeGreaterThan(25);
+  expect(halos).toBe(points);
+  sky.dispose();
+});
+
 it.each([false, true])('the next burst lights the last bank of smoke as it moves downwind, phone %s', phone => {
   const s = new SkyLights(phone), eye = { x: 2, y: 255, z: 111 };
   const { mesh } = s.smoke, g = mesh.geometry;

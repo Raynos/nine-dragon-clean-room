@@ -39,8 +39,8 @@ export class SkyLights {
   constructor(phone: boolean) {
     this.flow = new FireSky(phone);
     this.smoke = new Powder(this.flow, phone);
-    // One white core, a coloured tip and at most two shed grains.
-    const count = this.flow.shells.reduce((a, b) => a + 32 + b.stars.length * (KNOTS.length + 3), 0);
+    // Five trail spans, three concentric lights and at most two shed grains.
+    const count = this.flow.shells.reduce((a, b) => a + 32 + b.stars.length * (KNOTS.length + 4), 0);
     const g = this.g;
     this.data = new THREE.InterleavedBuffer(new Float32Array(count * STRIDE * 4), STRIDE);
     this.data.setUsage(THREE.DynamicDrawUsage);
@@ -134,8 +134,12 @@ export class SkyLights {
       const f = glow * (1 - u) * (1 - u) * (u === 0 ? 8.2 : 3.36 * cinder);
       if (u > 0) this.streak(x, y, z, px, py, pz, a.width * (1.12 - u * .42), a.flare ? HOT : a.colour, e, f);
       else if (a.flare) {
-        this.spot(px, py, pz, a.width * 3.12, a.colour, glow * 15);
-        this.spot(px, py, pz, a.width * 17, a.colour, glow * 1.65);
+        // A tiny white tip followed by a much dimmer veil of coloured light.
+        // Green has far more luminance than red at equal radiometric power.
+        const jade = a.colour[1] > .5;
+        this.spot(px, py, pz, a.width * 1.34, HOT, glow * 14);
+        this.spot(px, py, pz, a.width * 2.58, a.colour, glow * (jade ? 9 : 14));
+        this.spot(px, py, pz, a.width * (jade ? 9.7 : 12.8), a.colour, glow * (jade ? .63 : 1.08));
       } else this.spot(px, py, pz, a.width * 2.36, a.colour, glow * 9.1);
       x = px; y = py; z = pz; e = f;
     }
@@ -162,7 +166,7 @@ export class SkyLights {
     if (t < 0) return;
     if (b.power > .001) {
       this.spot(b.x, b.y, b.z, 1.3 + 7 * t, HOT, b.power * 12 * Math.exp(-7.2 * t));
-      this.spot(b.x, b.y, b.z, 6 + 8 * t, b.tint, b.power * 1.5);
+      this.spot(b.x, b.y, b.z, 6 + 8 * t, b.tint, b.power * (b.tint[0] < .3 ? .78 : 1.5));
     }
     for (const a of b.stars) this.ember(b, a);
   }
