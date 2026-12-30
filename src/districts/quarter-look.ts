@@ -10,7 +10,13 @@ import { each } from '../core/breath';
 import type { Drop } from './station-road/drop';
 
 export const lookOf = (id: string, { plan, y, benches, things }: Quarter, edge: Drop, zone: Ground) => async ({ phone }: Pick<Asked, 'phone'> = { phone: false }): Promise<Looks> => {
-  const [{ prints, ...drawn }, rail, market] = await Promise.all([shapesOf(id, { phone }), edge.railing(), openWestMarket()]), g = new Green(), put = (name: WestMarketName, x: number, z: number, turn: number): void => g.at([x, y + .012, z], turn, () => market.put(g, name));
-  for (const [x, z, turn] of benches) put('market-bench', x, z, turn + 180); await each(things, (t) => { put(...t); });
-  return { ...drawn, things: [...streetThings(plan, prints), ...rail.things, market.mesh(g)], zone, draw: (_, eye) => { rail.draw(eye); } };
+  // The hoist and several other bare platforms had a market mesh with no indices, drawn each time the camera turned through it.
+  const [{ prints, ...drawn }, rail, market] = await Promise.all([shapesOf(id, { phone }), edge.railing(), benches.length || things.length ? openWestMarket() : null]);
+  const here = [...streetThings(plan, prints), ...rail.things];
+  if (market) {
+    const g = new Green(), put = (name: WestMarketName, x: number, z: number, turn: number): void => g.at([x, y + .012, z], turn, () => market.put(g, name));
+    for (const [x, z, turn] of benches) put('market-bench', x, z, turn + 180); await each(things, (t) => { put(...t); });
+    here.push(market.mesh(g));
+  }
+  return { ...drawn, things: here, zone, draw: (_, eye) => { rail.draw(eye); } };
 };
