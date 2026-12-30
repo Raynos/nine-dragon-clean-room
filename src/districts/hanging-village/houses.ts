@@ -11,7 +11,7 @@ const wood = (tint: RGB, more: Partial<Paint> = {}): Paint => ({ scan: 'wood-pla
 /** the boards of a house: tarred, plain, silver from the sun, and three that were painted once */
 const SKINS: readonly RGB[] = [[.95, .74, .56], [1.45, 1.12, .82], [1.3, 1.26, 1.18], [.62, .98, .94], [1.35, .62, .46], [1.5, 1.28, .72]];
 const TINS: readonly RGB[] = [[.92, .5, .38], [.7, .82, .82], [1.05, .98, .9], [.6, .74, .66]];
-export const HEMP: Paint = { scan: 'plain', tint: [.47, .34, .17], wet: .05, grime: .5 }, IRON: Paint = { scan: 'metal-flaking', tint: [.55, .5, .48], wet: .5, grime: .5 };
+export const HEMP: Paint = { scan: 'rope-hemp', tint: [.97, .97, .96], wet: .48, grime: .52 }, IRON: Paint = { scan: 'metal-flaking', tint: [.55, .5, .48], wet: .5, grime: .5 };
 const WARM = [1, .66, .34] as const;
 /** the same number for the same words, 0 to 1 */
 export const luck = (id: string, n: number): number => { let h = 2166136261 ^ n * 7919; for (const c of id) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 13; h = Math.imul(h, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };

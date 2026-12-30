@@ -2,10 +2,10 @@
 // Every surface is a layer, so one material draws them all and a mesh may mix them freely. A place asks for the
 // surfaces it uses; a later place can add more, and only the new layers are sent to the graphics chip.
 //
-// Memory on the graphics chip: 1.4 MB a layer and picture at 1,024 pixels, so 67 MB for all 24. The phone leaves out
+// Memory on the graphics chip: 1.4 MB a layer and picture at 1,024 pixels, so 70 MB for all 25. The phone leaves out
 // the sharpest step and holds a quarter of that.
 //
-// On the site the sharpest step is a file of its own (tools/cut-pictures.ts), 12.3 of the 17.6 MB. The game begins without
+// On the site the sharpest step is a file of its own (tools/cut-pictures.ts), roughly two thirds of the bytes. The game begins without
 // it, and a laptop fetches it once he can move: `sharpen`.
 import * as THREE from 'three/webgpu';
 import { decoder, type Decode } from '../decoder';
@@ -25,8 +25,13 @@ export interface ScanSet { id: string; kind: string; metres: number; note: strin
   lift?: number;
   /** painted or tinned iron: rust breaks out in patches larger than the scan */
   rusts?: boolean }
-export const SCANS = list.sets as ScanSet[];
-// The same 24 names are looked up once per corner while drawing a district.
+// Keep the public-domain scans and their attribution in sets.json. The last
+// layer is an original periodic height field made by tools/look/scans/hemp.py.
+export const SCANS: ScanSet[] = [...list.sets, {
+  id: 'rope-hemp', kind: 'cordage', metres: .45, note: 'Three strands with counter-twisted yarn and loose fibres',
+  grid: true, mean: [.471, .3249, .1851], rough: .795,
+}];
+// The same names are looked up once per corner while drawing a district.
 const layers = new Map(SCANS.map((s, i) => [s.id, i]));
 export const layerOf = (id: string): number => {
   const at = layers.get(id);

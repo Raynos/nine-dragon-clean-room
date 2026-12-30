@@ -14,7 +14,7 @@ export const GATE = [-138.15, -136.65] as const;
 /** how far the booms reach out, and where they leave the rock */
 const BOOMS = [DECK.z - DECK.half + .3, DECK.z + DECK.half - .3] as const, TIP = DECK.x + DECK.half - .15, ROOT = { x: -178.4, y: 367.6 }, RISE = 3;
 const wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.3 * k, 1.06 * k, .82 * k], wet: .3, grime: .4 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, PALE: Paint = { scan: 'wood-dark', tint: [2.5, 2, 1.45], wet: .15, grime: .3 };
-const HEMP: Paint = { scan: 'plain', tint: [.4, .285, .15], wet: 0, grime: .55 }, STRAW: Paint = { scan: 'plain', tint: [.52, .4, .17], wet: 0, grime: .45 };
+const HEMP: Paint = { scan: 'rope-hemp', tint: [.87, .88, .84], wet: .44, grime: .55 }, STRAW: Paint = { scan: 'plain', tint: [.52, .4, .17], wet: 0, grime: .45 };
 const { x: X, z: Z, half: H, y: Y } = DECK, W = X - H, E = X + H, S = Z - H, N = Z + H;
 /** how high a boom is over that x */
 const boomAt = (x: number): number => ROOT.y + RISE * (x - ROOT.x) / (TIP - ROOT.x);

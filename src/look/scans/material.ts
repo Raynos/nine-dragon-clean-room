@@ -85,6 +85,8 @@ export const RIBBED: Record<string, number> = { 'metal-sheet': 1, 'roof-tin': 1 
 export const ZINC: Record<string, number> = { 'roof-tin': .8 };
 
 /** Paint without a scan ('plain') borrows its grain from this one: it is read for such a dot anyway. In the page `paintMuch.value` 0 or 1 */
+// Unpainted cloth uses the mottled rock sample for transmitted light.
+const WEAVE = SCANS.findIndex(s => s.id === 'rock-dark');
 const PLASTER = SCANS.findIndex((s) => s.id === 'concrete-plain'), coats = common(1); if (typeof window !== 'undefined') Object.assign(window, { paintMuch: coats });
 /** The darkest of the cast concretes was nearly black beside a lamp: so many times lighter */ const DARKEST = SCANS.findIndex((s) => s.id === 'concrete-dark'), LIFTED = 1.8;
 
@@ -98,7 +100,7 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   // Keep negative corners through interpolation. Clamping the vertices
   // before they reach the pixel would move the dry line up the wall.
   const run: N = (extra.rainInMillimetres ? pair.mul(RAIN_METRES).sub(RAIN_OFFSET) : pair).max(0);
-  const layer: N = surf.x.mul(255).add(.5).floor(), plain: N = step(254.5, layer), at: N = mix(min(layer, SCANS.length - 1), float(extra.through ? SCANS.length - 1 : PLASTER), plain).toInt();
+  const layer: N = surf.x.mul(255).add(.5).floor(), plain: N = step(254.5, layer), at: N = mix(min(layer, SCANS.length - 1), float(extra.through ? WEAVE : PLASTER), plain).toInt();
   // What is known of each scan. Every table is a uniform buffer of its own, and a chip may allow no more than 12 in one shader,
   // the lights' among them: so all of it goes into four tables of four numbers, and new numbers find room in these.
   const table = (row: (s: (typeof SCANS)[number]) => readonly [number, number, number, number]): N => commonList(SCANS.map((s) => new THREE.Vector4(...row(s)))).element(at);

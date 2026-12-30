@@ -110,7 +110,7 @@ export const landingRails = ({ flights, turns, landings, open, gap }: Pick<Stair
 });
 /** A great rope: three strands as thick as a thigh laid round each other, each of them ridged with yarns, bound in red every few metres, tied off below the first row round a log with stones on it */
 export function greatRope(s: Shape, i: number, top: number): void {
-  const step = .15, n = Math.round((top - LOW) / step), LAY = 2.7, STRAND = .165, OFF = .16, SIDES = 14, laid = (k: number): Paint => ({ scan: 'plain', tint: [.42 * k, .3 * k, .155 * k], wet: 0, grime: .6 }), red: Paint = { scan: 'plain', tint: [.33, .05, .034], wet: .05, grime: .3 };
+  const step = .15, n = Math.round((top - LOW) / step), LAY = 2.7, STRAND = .165, OFF = .16, SIDES = 14, laid = (k: number): Paint => ({ scan: 'rope-hemp', tint: [.99 * k, 1.02 * k, 1.02 * k], wet: .48, grime: .52 }), red: Paint = { scan: 'rope-hemp', tint: [.83, .18, .16], wet: .4, grime: .3 };
   // (a strand's cut is no circle: seven yarns stand out of it, and the grooves between them are what makes it hemp)
   const cut = Array.from({ length: SIDES }, (_, k) => { const a = k / SIDES * Math.PI * 2, r = STRAND * (k % 2 ? .89 : 1); return [Math.cos(a) * r, Math.sin(a) * r] as const; });
   for (let q = 0; q < 3; q++) {

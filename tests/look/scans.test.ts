@@ -2,7 +2,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import list from '../../src/look/scans/sets.json';
-import { layerOf, place } from '../../src/look/scans/scans';
+import { layerOf, place, SCANS } from '../../src/look/scans/scans';
 import * as THREE from 'three/webgpu';
 import { uniformArray, uv } from 'three/tsl';
 import { CLEARER, PIECES, RIBBED, scanMaterial, weather, ZINC } from '../../src/look/scans/material';
@@ -11,7 +11,7 @@ import { choices } from '../../tools/look/judge/prefer.mjs';
 
 const FILES = join(import.meta.dirname, '../../src/look/scans/files');
 
-describe('the 24 scanned surfaces', () => {
+describe('the 24 scanned surfaces and their shared atlas', () => {
   it('finds every surface at its published layer and reports unknown scans', () => {
     for (const [layer, scan] of list.sets.entries()) expect(layerOf(scan.id)).toBe(layer);
     expect(() => layerOf('missing')).toThrow('no scanned surface called missing');
@@ -30,7 +30,7 @@ describe('the 24 scanned surfaces', () => {
   });
   it('are packed, both pictures of each, and none is over 2 MB', () => {
     const here = readdirSync(FILES).sort();
-    expect(here).toEqual(list.sets.flatMap((s) => [`${s.id}.colour.ktx2`, `${s.id}.relief.ktx2`]).sort());
+    expect(here).toEqual(SCANS.flatMap((s) => [`${s.id}.colour.ktx2`, `${s.id}.relief.ktx2`]).sort());
     for (const f of here) expect(statSync(join(FILES, f)).size).toBeLessThan(2e6);
   });
 });

@@ -186,10 +186,22 @@ export class Shape {
     }
     const edge = (j: number): [number, number] => { const a = section[(j + m) % m], b = section[(j + 1 + m) % m], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l]; };
     const area = section.reduce((s, a, i) => { const b = section[(i + 1) % m]; return s + a[0] * b[1] - b[0] * a[1]; }, 0), side = closed && area < 0 ? -1 : 1;
+    // The lay of a rope scales with its girth. Count whole repeats around
+    // the actual polygon so the last yarn meets the first on a five-sided line.
+    let lay = 1;
+    if (closed && paint.scan === 'rope-hemp') {
+      let girth = 0;
+      for (let j = 0; j < m; j++) {
+        const a = section[j], b = section[(j+1)%m];
+        girth += Math.hypot(a[0]-b[0], a[1]-b[1]);
+      }
+      const tile = SCANS[layerOf(paint.scan)].metres;
+      if (girth > 0) lay = tile * Math.max(1, Math.round(girth/tile)) / girth;
+    }
     const put = (i: number, j: number, e: [number, number], u: number, v: number, h: number): number => {
       const { out, up, k } = frames[i], q = section[(j + m) % m], c = line[i];
       const at: V3 = [c[0] + out[0] * q[0] * k + up[0] * q[1], c[1] + out[1] * q[0] * k + up[1] * q[1], c[2] + out[2] * q[0] * k + up[2] * q[1]];
-      return this.point(at, [(out[0] * e[0] + up[0] * e[1]) * side, (out[1] * e[0] + up[1] * e[1]) * side, (out[2] * e[0] + up[2] * e[1]) * side], u, v, paint, Math.abs(e[1]) < .5 ? h : FAR, FAR);
+      return this.point(at, [(out[0] * e[0] + up[0] * e[1]) * side, (out[1] * e[0] + up[1] * e[1]) * side, (out[2] * e[0] + up[2] * e[1]) * side], u*lay, v*lay, paint, Math.abs(e[1]) < .5 ? h : FAR, FAR);
     };
     const high = Math.max(...section.map((q) => q[1]));
     let run = 0;
