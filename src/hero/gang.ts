@@ -217,10 +217,25 @@ export function headband(W: Wardrobe) {
   if (!c) return;
   const q = new Quaternion(), tint = (_r: Ring, _i: number, _a: number, o: number[]) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; }, one = (_r: Ring, _i: number, _a: number, _p: Vector3, o: Skin) => { o.one(head); };
   const m0 = g.mark();
-  g.tube([[0.066, 0.084, 0.103], [0.073, 0.0925, 0.1115], [0.108, 0.0945, 0.1135], [0.115, 0.086, 0.105]].map(([y, rx, rz]) => ({ c: new Vector3(0, M.headY + y * hk, -0.006 * hk), q, rx: rx * hk, rz: rz * hk, v: y * hk })), Math.max(12, Math.round(24 * B.q)), { mat: MAT.cloth, skin: one, col: tint });
+  // The cooks' cuts lie flat under linen. Follow the brow back over the temples,
+  // leaving the wider wrap over the runners' loose locks.
+  const pressed = !!W.out.hair.cut;
+  const rows = pressed
+    ? [[.068, .085, .1055], [.074, .089, .108], [.103, .085, .101], [.112, .078, .093]]
+    : [[.066, .084, .103], [.073, .0925, .1115], [.108, .0945, .1135], [.115, .086, .105]];
+  const rings = rows.map(([y, rx, rz]) => ({ c: new Vector3(0, M.headY + y * hk, -.006 * hk), q, rx: rx * hk, rz: rz * hk, v: y * hk }));
+  g.tube(rings, Math.max(12, Math.round(24 * B.q)), {
+    mat: MAT.cloth, col: tint, turns: .59 * hk,
+    skin: (r, _i, angle, p, sk) => {
+      // Slightly off level where the two ends gather at the back.
+      const gather = (.5 - .5 * Math.cos(angle)) ** 3;
+      p.y += .002 * hk * Math.sin(angle) + (.092 * hk - r.v) * .36 * gather;
+      sk.one(head);
+    },
+  });
   g.smooth(m0);
   // the knot, and the ends: flat, a little apart, the wind's to keep still
-  const back = -0.006 * hk - 0.114 * hk, y0 = M.headY + 0.092 * hk;
+  const back = (-.006 - (pressed ? .101 : .11)) * hk, y0 = M.headY + .092 * hk;
   const m1 = g.mark();
   g.tube([[0, 0.006], [0.008, 0.016], [0.02, 0.016], [0.028, 0.006]].map(([z, r]) => ({ c: new Vector3(0, y0, back - z * hk), q: new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), new Vector3(0, 0, -1)), rx: r * hk * 1.3, rz: r * hk, v: z })), 6, { mat: MAT.cloth, skin: one, col: tint, cap1: true });
   g.smooth(m1);
