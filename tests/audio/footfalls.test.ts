@@ -31,6 +31,40 @@ function walk(rains?: (x: number, y: number, z: number) => boolean, canvas?: num
 }
 
 describe('footfalls in the single game', () => {
+  it.each([20,30,60])('lets the last step take his weight when he stops at %i Hz', rate => {
+    const w = walk(() => true), feet = shoes(), dt = 1/rate;
+    const turn = () => w.frame(feet,dt);
+    turn();
+    feet.L.planted = false;
+    for (let i=0;i<rate/10;i++) turn();
+    // The controller has stopped against the shop door. The lifted
+    // boot still has a tenth of a second to go before taking weight.
+    w.hero.vel.z = 0;
+    for (let i=1;i<rate/10;i++) turn();
+    expect(w.events).toEqual([]);
+    feet.L.planted = true; turn();
+    expect(w.events).toMatchObject([{side:'L',surface:'metal',wet:true,landing:false}]);
+    const hit = w.events[0];
+    expect(hit.speed).toBeGreaterThan(1.4);
+    expect(hit.speed).toBeLessThan(2.7);
+    expect(hit.strength).toBeLessThan(.45);
+    expect(w.cues.filter(c=>c.id.startsWith('step_')).map(c=>c.id)).toEqual(['step_metal','step_wet']);
+    // Repositioning an idle foot cannot replay it, even the same foot.
+    feet.R.planted = false; turn(); feet.R.planted = true; turn();
+    feet.L.planted = false; turn(); feet.L.planted = true; turn();
+    // An interrupted stride loses all its momentum.
+    for (const cut of [false,true]) {
+      w.hero.vel.z = 6;
+      feet.R.planted = false; turn();
+      w.hero.vel.z = 0;
+      if (cut) w.frame(null,dt);
+      else for (let i=0;i<rate/2;i++) turn();
+      turn();
+      feet.R.planted = true; turn();
+    }
+    expect(w.events).toHaveLength(1);
+  });
+
   it('loads the canvas between the rails and deadens it when soaked', () => {
     const press = (canvas: number, wet: boolean, load: number) => {
       const w = walk(() => wet, canvas), feet = shoes();

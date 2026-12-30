@@ -57,6 +57,7 @@ export class BodySounds {
   private left = 0; private was: MoveState = 'move'; private down = true; private top: number; private wind = 0;
   private taut = false;
   private planted = 3; private settle = 0;
+  private readonly swing = { L:0, R:0 };
   private readonly last: Vec3;
   private readonly effort: Effort;
   private readonly climb: ClimbSounds;
@@ -236,12 +237,20 @@ export class BodySounds {
     this.down = h.grounded;
     if (feet && !cut) this.effort.update(dt, h, pace, push, landing);
     const plant = this.climb.plant(h, dt, !!cut, climb?.lead);
+    // A boot already in flight still takes his weight when he brakes.
+    // Let the carried speed fade during swing, then spend it once on
+    // contact. A jump, cut or interrupted step clears both feet.
+    const walking = feet && !cut && !plant && h.grounded && h.st === 'move' && this.settle <= 0;
+    const side = changed === 1 ? 'L' : changed === 2 ? 'R' : feet && feet.L.y < feet.R.y ? 'L' : 'R';
+    const fade = walking && (mask !== 3 || changed) ? Math.exp(-9*dt) : 0;
+    const speed = Math.max(pace,this.swing[side]*fade);
+    this.swing.L = walking && !feet.L.planted ? Math.max(.72*pace,this.swing.L*fade) : 0;
+    this.swing.R = walking && !feet.R.planted ? Math.max(.72*pace,this.swing.R*fade) : 0;
     if (plant && climb?.lead) {
       this.contact({ ...climb.lead, planted: true }, 'R', plant, load, 0, onStep);
       this.settle = .11;
-    } else if (feet && !cut && (landing || (changed && h.grounded && h.st === 'move' && pace > .4 && this.settle <= 0))) {
-      const side = changed === 1 ? 'L' : changed === 2 ? 'R' : feet.L.y < feet.R.y ? 'L' : 'R';
-      this.contact(feet[side], side, pace, load, landing, onStep);
+    } else if (feet && !cut && (landing || (changed && walking && speed > .4))) {
+      this.contact(feet[side], side, speed, load, landing, onStep);
     }
     this.climb.update(h, dt, !!cut, climb);
     if ((feet === undefined && h.grounded && h.st === 'move' && pace > 1) || (h.st === 'wallrun' && !cut && !climb)) {
