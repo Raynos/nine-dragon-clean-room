@@ -3,6 +3,7 @@
 import type { MoveState } from '../actors/mover';
 import { clamp, lerp } from '../core/rng';
 import type { LoopId, PlayOpts, SfxId, Vec3 } from './types';
+import { Effort } from './effort';
 
 export interface Moves {
   readonly st: MoveState; readonly grounded: boolean;
@@ -35,9 +36,12 @@ export class BodySounds {
   private left = 0; private was: MoveState = 'move'; private down = true; private top: number; private wind = 0;
   private planted = 3; private settle = 0;
   private readonly last: Vec3;
+  private readonly effort: Effort;
   constructor(private readonly hero: Moves, private readonly out: Out, private readonly rains?: Rain) {
     this.top = hero.pos.y;
     this.last = { ...hero.pos };
+    this.effort = new Effort(out);
+    this.effort.reset(hero);
   }
 
   /** On the first grounded picture the airborne legs may still be tucked up
@@ -61,6 +65,7 @@ export class BodySounds {
     out.play(`step_${surface}`, { pos, volume, pitch, spread: .66 });
     // On a wet plank the wood still sounds under the expelled water.
     if (wet && surface !== 'wet') out.play('step_wet', { pos, volume: volume * .56, delay: .013, pitch, spread: 1.25 });
+    if (!landing) this.effort.stride(h, speed);
   }
 
   /** Omit feet on a simulation with no rig. Pass null while a film owns the pose. */
@@ -71,7 +76,9 @@ export class BodySounds {
     this.planted = mask;
     const cut = feet === null || (feet && Math.hypot(h.pos.x - this.last.x, h.pos.y - this.last.y, h.pos.z - this.last.z) > 3);
     this.last.x = h.pos.x; this.last.y = h.pos.y; this.last.z = h.pos.z;
-    if (cut) { this.top = h.pos.y; this.down = h.grounded; this.settle = 0; }
+    if (cut) { this.top = h.pos.y; this.down = h.grounded; this.settle = 0; this.effort.reset(h); }
+    const push = (!h.grounded && this.down && h.st === 'move' && h.vel.y > 3) ||
+      (this.was !== h.st && (h.st === 'dodge' || h.st === 'airdash' || h.st === 'vault' || h.st === 'mantle'));
     if (h.st !== this.was) {
       if (h.st === 'zip') { out.play('grapple_fire'); out.play('grapple_hit', { delay: 0.12 }); out.play('grapple_zip', { delay: 0.18, volume: 0.8 }); }
       if (h.st === 'glide') out.play('umbrella_open');
@@ -93,6 +100,7 @@ export class BodySounds {
       this.top = h.pos.y;
     }
     this.down = h.grounded;
+    if (feet && !cut) this.effort.update(dt, h, pace, push, landing);
     if (feet && !cut && (landing || (changed && h.grounded && h.st === 'move' && pace > .4 && this.settle <= 0))) {
       this.contact(feet, changed, pace, load, landing, onStep);
     }

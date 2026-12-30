@@ -69,6 +69,22 @@ type StairBell = `stair_bell_${1 | 2 | 3 | 4 | 5 | 6 | 7}`;
 const stairBells = Object.fromEntries([587, 494, 440, 370, 330, 294, 220].map((f, i) => [`stair_bell_${i + 1}`, { g: 0.7, sp: 0, ref: 25, fn: (s: S) => bell(s, 0, f, 0.6, 4.5) }])) as Record<StairBell, Recipe>;
 export const RECIPES: Record<SfxId, Recipe> = {
   // ---- movement
+  // The heavy hem catches up after the upper sleeve. Short creases on
+  // top of a broad pull, with a fresh spacing and length each time.
+  coat: { g: .31, sp: 1.8, fn: s => {
+    const t = rand(.047, .081), f = rand(820, 1150);
+    s.noise({ dur: t + .05, a: t * .47, peak: .22, f, f2: 2260, f3: 1030, q: 1.2, lin: true });
+    s.noise({ t: t * .69, dur: .043, a: .006, peak: .15, f: rand(2750, 3550), f2: 1780, q: 1.7 });
+    s.noise({ t, dur: rand(.089, .16), a: .025, peak: .25, color: 'p', f: f * 1.25, f2: 460, q: .87, lin: true });
+  } },
+  // Air drawn through the nose gives way to a wider mouth at the top.
+  // The release is one of the three existing recorded breaths.
+  inhale: { g: .38, sp: .64, fn: s => {
+    const dur = rand(.39, .52);
+    s.noise({ dur, a: dur * .48, peak: .28, f: 920, f2: 1380, f3: 910, q: 2.8, lin: true });
+    s.noise({ t: .041, dur: dur - .04, a: dur * .53, peak: .14, f: 2620, f2: rand(3050, 3360), f3: 2430, q: 3.6, lin: true });
+    s.noise({ t: .094, dur: dur - .095, a: dur * .41, peak: .24, color: 'p', f: 580, f2: 710, q: 2, lin: true });
+  } },
   step_stone: { g: 0.22, sp: 1.5, fn: (s) => {
     s.noise({ dur: 0.06, peak: 0.35, type: 'bandpass', f: rand(1700, 2600), q: 1.2 });
     thump(s, 0, 95, 55, 0.06, 0.25);
