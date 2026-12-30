@@ -1,17 +1,18 @@
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
+import { coat } from './down';
 import { Cut } from './feathers';
 import type { Pigeon } from './flight';
 
 const {sin,cos} = Math;
 const cache = new Map<number,Cut>();
 function pattern(b: Pigeon): Cut {
-  const key=b.ring?-1:b.coat;
+  const key=b.ring?-1:b.coat===4||b.coat===8?4:b.coat===2||b.coat===7?1:b.coat;
   let cut=cache.get(key);
   if (!cut) cache.set(key,(cut=new Cut(b.coat,b.ring)));
   return cut;
 }
-const body = new THREE.Matrix4(), segment = new THREE.Matrix4();
+const body = new THREE.Matrix4(), segment = new THREE.Matrix4(), skull = new THREE.Matrix4();
 const hinge = new THREE.Vector3(), offset = new THREE.Vector3(), angles = new THREE.Euler();
 function rotate(point: THREE.Vector3,yaw: number,pitch: number,roll: number): THREE.Matrix4 {
   segment.makeRotationFromEuler(angles.set(-pitch,yaw,roll,'YXZ'));
@@ -37,17 +38,20 @@ export class LoftView {
     this.n=new Float32Array(floats);
     const ink=new Uint8Array(floats);
     const idx=new Uint16Array(indices);
+    const vane=new Float32Array(floats/3*4);
     let next=0, f=0;
     for(const c of this.cuts) {
+      vane.set(c.surface,f/3*4);
       for(const i of c.index) idx[next++]=f/3+i;
       for(const x of c.ink) ink[f++]=Math.min(255,Math.round(x*255));
     }
+    g.setAttribute('aQuill',new THREE.BufferAttribute(vane,4));
     g.setIndex(new THREE.BufferAttribute(idx,1));
     g.setAttribute('color',new THREE.BufferAttribute(ink,3,true));
     g.setAttribute('position',new THREE.BufferAttribute(this.pos,3).setUsage(THREE.DynamicDrawUsage));
     g.setAttribute('normal',new THREE.BufferAttribute(this.n,3).setUsage(THREE.DynamicDrawUsage));
     this.sphere=g.boundingSphere=new THREE.Sphere();
-    this.mesh=new THREE.Mesh(g,new THREE.MeshStandardNodeMaterial({side:THREE.DoubleSide,roughness:.73,vertexColors:true}));
+    this.mesh=new THREE.Mesh(g,coat());
     this.mesh.name=this.mesh.material.name='Racing pigeons';
     this.mesh.receiveShadow=true;
     this.mesh.position.copy(at);
@@ -68,6 +72,7 @@ export class LoftView {
       body.makeRotationFromEuler(angles.set(-pitch,yaw,roll,'YXZ'));
       offset.set(0,.112,0).applyMatrix4(body);
       body.setPosition(-offset.x,height-offset.y,-offset.z);
+      skull.copy(rotate(hinge.set(0,.149,.065),gaze,-.83*peck-.80*pitch,-roll*.82)).premultiply(body);
       const beat=.19+1.15*stroke*cos(phase);
       const bend=.09+.89*stroke*cos(phase-.87);
       const bc=cos(beat), bs=sin(beat), wc=cos(bend), ws=sin(bend);
@@ -78,18 +83,15 @@ export class LoftView {
         const open=wing ? spread : tail ? b.fan : 0;
         const side=part.joint==='left'?-1:1;
         let frame=body;
-        if (part.joint==='head'||part.joint==='neck') {
-          const head=part.joint==='head';
-          const a = head ? 1 : .53;
-          const nod=(peck*.89+.76*pitch+.055*b.squat)*a;
-          frame=rotate(hinge.set(0,.146,.049),gaze*a,-nod,-roll*.76*a).premultiply(body);
-        } else if(part.joint==='feet') {
+        if (part.joint==='head') frame=skull;
+        else if(part.joint==='feet') {
           // Draw up the toes under the body on takeoff, extend them
           // before contact. Standing legs keep their grip through a peck.
           frame=rotate(hinge.set(0,.074,0),yaw,-1.13*tuck,roll*tuck);
           frame.elements[13]+=.028*tuck;
         }
-        const m=frame.elements;
+        const m=frame.elements, h=skull.elements;
+        const neck=part.joint==='body';
         for(let i=part.start;i<part.end;i+=3) {
           let x=cut.pos[i]!, y=cut.pos[i+1]!, z=cut.pos[i+2]!;
           let nx=cut.norm[i]!, ny=cut.norm[i+1]!, nz=cut.norm[i+2]!;
@@ -117,6 +119,14 @@ export class LoftView {
           n[j]=m[0]*nx+m[4]*ny+m[8]*nz;
           n[j+1]=m[1]*nx+m[5]*ny+m[9]*nz;
           n[j+2]=m[2]*nx+m[6]*ny+m[10]*nz;
+          if(neck && y>.124) {
+            const v=Math.min(1,(y-.124)/.06), w=v*v*(3-2*v);
+            for(let d=0;d<3;d++){
+              const a=h[d]-m[d], b=h[d+4]-m[d+4], c=h[d+8]-m[d+8];
+              pos[j+d]+=(a*x+b*y+c*z+h[d+12]-m[d+12])*size*w;
+              n[j+d]+=(a*nx+b*ny+c*nz)*w;
+            }
+          }
         }
       }
       f+=cut.pos.length;

@@ -37,6 +37,28 @@ it('lays the flight feathers to the sides at rest and turns both wrists on the d
   flock.end();
 });
 
+it('turns the collar with the skull without tugging the planted feet', () => {
+  const b = new Homing(rail,0), flock = new LoftView([b],rail.at);
+  const g = flock.mesh.geometry, p = g.getAttribute('position'), down = g.getAttribute('aQuill');
+  const before = p.array.slice();
+  b.gaze = .8;
+  flock.draw();
+  let turned = 0, still = 0;
+  for (let i=0;i<p.count;i++) {
+    const dx = Math.abs(p.getX(i)-before[3*i]!);
+    if (before[3*i+1]! < .045) {
+      expect(dx).toBe(0);
+      still++;
+    } else if (down.getW(i)>.6 && dx>.002) turned++;
+  }
+  expect(turned).toBeGreaterThan(10);
+  expect(still).toBeGreaterThan(20);
+  let released=0;
+  flock.mesh.material.addEventListener('dispose',()=>{ released++; });
+  flock.end();
+  expect(released).toBe(1);
+});
+
 it('keeps the whole flock in a single indexed draw with correct culling through a turn', () => {
   const birds = Array.from({length:12},(_,i)=>new Homing({...rail,feet:[0,1],name:'loft '+i},i%2));
   const flock=new LoftView(birds,rail.at);
