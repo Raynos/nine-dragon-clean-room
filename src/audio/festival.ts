@@ -1,10 +1,25 @@
 import type { Recipe } from './sfx';
 import { rand } from './voice';
-import { thump } from './synth';
+import { thump, type S } from './synth';
+
+function snag(s: S): void {
+  s.noise({ dur: .14, a: .018, peak: .2, color: 'p', f: 626, f2: 2472, q: 1.3, type: 'bandpass' });
+  s.noise({ t: .057, dur: .19, a: .03, peak: .109, f: 2113, f2: 833, q: 1.7, type: 'highpass' });
+}
 
 // Short-lived, spatial sound sources. The little metal escapement is
 // at the viewer. Each rattle and rustle belongs to its own moving bank.
 export const festival = {
+  'kite-red': { g: .78, sp: .25, ref: 7, fn: s => {
+    snag(s);
+    s.ring({ t: .116, f: 1562, r: [1, 1.49, 2.42, 3.93], peak: .154, dur: .84 });
+  } },
+  'kite-jade': { g: .78, sp: .26, ref: 7, fn: s => {
+    snag(s);
+    for (const t of [.091, .238]) {
+      s.ring({ t, f: 1203, r: [1, 2.29, 3.17, 4.21], peak: t < .19 ? .135 : .081, dur: .197 });
+    }
+  } },
   'wet-snap': { g: .69, sp: 2.1, ref: 6.7, fn: s => {
     s.noise({ dur: .24, a: .062, f: 1132, f2: 433, peak: .18, q: .76, type: 'bandpass' });
     thump(s, .067, 175, 72, .122, .42);

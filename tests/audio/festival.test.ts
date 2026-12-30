@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { SFX_IDS } from '../../src/audio/types';
 import { RECIPES } from '../../src/audio/sfx';
+import type { S } from '../../src/audio/synth';
 import type { Vec } from '../../src/core/hook';
 import { Festival } from '../../src/districts/dragon-gate/wish-sounds';
 import { Wishes } from '../../src/districts/dragon-gate/wish-flight';
@@ -9,6 +10,23 @@ import { takes } from '../../src/sound/book';
 
 const ground = { x: -9.1, y: 251.8, z: 117.5 };
 const past = { x: -5, y: 254, z: 115 };
+
+it('recognises both kites by ear, even on the first flight with a cold cache', () => {
+  const used = new Set<string>();
+  for (const id of ['kite-red', 'kite-jade'] as const) {
+    expect(SFX_IDS).toContain(id);
+    const [take] = RECORDED[id]!;
+    const clips = takes('effects', take);
+    expect(clips.length).toBeGreaterThan(0);
+    expect(used.has(take)).toBe(false);
+    used.add(take);
+    const taps: number[] = [];
+    const voice = { ring: ({ f }: { f: number }) => taps.push(f), noise() {} };
+    RECIPES[id].fn(voice as unknown as S);
+    expect(taps.length).toBe(id === 'kite-red' ? 1 : 2);
+    expect(RECIPES[id].ref).toBeGreaterThanOrEqual(4);
+  }
+});
 
 it('keeps the distant salute distinct from combat, and places the tail below the burst', () => {
   const heard: [string, Vec][] = [];
