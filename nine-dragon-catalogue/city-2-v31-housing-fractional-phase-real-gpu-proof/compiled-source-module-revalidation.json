@@ -1,0 +1,222 @@
+{
+  "currentPin": "e6e76aec36c285e6da5d4933d765d9896be32165",
+  "sourceModuleRows": [
+    {
+      "file": "pages/city/facade.ts",
+      "packedLocalBlob": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "currentGitBlob": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "exact": true
+    },
+    {
+      "file": "pages/city/fronts.ts",
+      "packedLocalBlob": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "currentGitBlob": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "exact": true
+    },
+    {
+      "file": "pages/city/letters.ts",
+      "packedLocalBlob": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "currentGitBlob": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "exact": true
+    },
+    {
+      "file": "pages/city/look.ts",
+      "packedLocalBlob": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "currentGitBlob": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "exact": true
+    },
+    {
+      "file": "pages/city/tenement.ts",
+      "packedLocalBlob": "dcb90911edbf422e97573268b0981baff6698209",
+      "currentGitBlob": "dcb90911edbf422e97573268b0981baff6698209",
+      "exact": true
+    },
+    {
+      "file": "src/actors/camera.ts",
+      "packedLocalBlob": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "currentGitBlob": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "exact": true
+    },
+    {
+      "file": "src/actors/steady.ts",
+      "packedLocalBlob": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "currentGitBlob": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "exact": true
+    },
+    {
+      "file": "src/core/canvas-roof.ts",
+      "packedLocalBlob": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "currentGitBlob": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "exact": true
+    },
+    {
+      "file": "src/core/ends.ts",
+      "packedLocalBlob": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "currentGitBlob": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "exact": true
+    },
+    {
+      "file": "src/core/frees.ts",
+      "packedLocalBlob": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "currentGitBlob": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "exact": true
+    },
+    {
+      "file": "src/core/hook.ts",
+      "packedLocalBlob": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "currentGitBlob": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "exact": true
+    },
+    {
+      "file": "src/core/physics.ts",
+      "packedLocalBlob": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "currentGitBlob": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "exact": true
+    },
+    {
+      "file": "src/core/place.ts",
+      "packedLocalBlob": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "currentGitBlob": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "exact": true
+    },
+    {
+      "file": "src/core/rng.ts",
+      "packedLocalBlob": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "currentGitBlob": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "exact": true
+    },
+    {
+      "file": "src/core/space.ts",
+      "packedLocalBlob": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "currentGitBlob": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "exact": true
+    },
+    {
+      "file": "src/core/world-stamp.ts",
+      "packedLocalBlob": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "currentGitBlob": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "exact": true
+    },
+    {
+      "file": "src/draw/bounds.ts",
+      "packedLocalBlob": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "currentGitBlob": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "exact": true
+    },
+    {
+      "file": "src/draw/in-cube.ts",
+      "packedLocalBlob": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "currentGitBlob": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "exact": true
+    },
+    {
+      "file": "src/draw/indexed.ts",
+      "packedLocalBlob": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "currentGitBlob": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "exact": true
+    },
+    {
+      "file": "src/draw/one-build.ts",
+      "packedLocalBlob": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "currentGitBlob": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "exact": true
+    },
+    {
+      "file": "src/draw/shared.ts",
+      "packedLocalBlob": "46b6c6ef7ac849a52f47e2d05b173724cc60cf93",
+      "currentGitBlob": "46b6c6ef7ac849a52f47e2d05b173724cc60cf93",
+      "exact": true
+    },
+    {
+      "file": "src/draw/uploaded.ts",
+      "packedLocalBlob": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "currentGitBlob": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "exact": true
+    },
+    {
+      "file": "src/draw/whole.ts",
+      "packedLocalBlob": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "currentGitBlob": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "exact": true
+    },
+    {
+      "file": "src/look/common.ts",
+      "packedLocalBlob": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "currentGitBlob": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "exact": true
+    },
+    {
+      "file": "src/look/letters/signs.css",
+      "packedLocalBlob": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "currentGitBlob": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "exact": true
+    },
+    {
+      "file": "src/look/light/reflections.ts",
+      "packedLocalBlob": "37bf470b1366c038ba81c775366e505383b928e5",
+      "currentGitBlob": "37bf470b1366c038ba81c775366e505383b928e5",
+      "exact": true
+    },
+    {
+      "file": "src/look/noise.ts",
+      "packedLocalBlob": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "currentGitBlob": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "exact": true
+    },
+    {
+      "file": "src/look/price.ts",
+      "packedLocalBlob": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "currentGitBlob": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "exact": true
+    },
+    {
+      "file": "src/look/signs.ts",
+      "packedLocalBlob": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "currentGitBlob": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "exact": true
+    },
+    {
+      "file": "src/look/tsl.ts",
+      "packedLocalBlob": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "currentGitBlob": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "exact": true
+    },
+    {
+      "file": "src/metrics.ts",
+      "packedLocalBlob": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "currentGitBlob": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "exact": true
+    },
+    {
+      "file": "src/page/cells.ts",
+      "packedLocalBlob": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "currentGitBlob": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "exact": true
+    },
+    {
+      "file": "src/page/draw.ts",
+      "packedLocalBlob": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "currentGitBlob": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "exact": true
+    },
+    {
+      "file": "src/page/land.ts",
+      "packedLocalBlob": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "currentGitBlob": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "exact": true
+    },
+    {
+      "file": "src/page/pieces.ts",
+      "packedLocalBlob": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "currentGitBlob": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "exact": true
+    },
+    {
+      "file": "src/page/rock.ts",
+      "packedLocalBlob": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "currentGitBlob": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "exact": true
+    }
+  ],
+  "sourcePatch": "only cityWalls opt-in facadePhase transform in vite.config.mjs"
+}

@@ -1,0 +1,64 @@
+{
+  "previous": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+  "current": "e6e76aec36c285e6da5d4933d765d9896be32165",
+  "checkedFiles": [
+    {
+      "path": "tools/media/shots/golden.js",
+      "H13": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "H14": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "unchanged": true
+    },
+    {
+      "path": "pages/city/places.json",
+      "H13": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "H14": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "unchanged": true
+    },
+    {
+      "path": "src/zone/city/district.ts",
+      "H13": "9bf61a296da2eeac42f49424bbd922886ff376f0",
+      "H14": "9bf61a296da2eeac42f49424bbd922886ff376f0",
+      "unchanged": true
+    },
+    {
+      "path": "src/page/cells.ts",
+      "H13": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "H14": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "unchanged": true
+    },
+    {
+      "path": "src/zone/city/fronts/878defec.fronts",
+      "H13": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "H14": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "unchanged": true
+    },
+    {
+      "path": "src/zone/city/cuts/878defec.json",
+      "H13": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "H14": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/night/harbour/controls.csv",
+      "H13": "49563272845f64e6a1f2399ef9e0f13621ea6ca8",
+      "H14": "49563272845f64e6a1f2399ef9e0f13621ea6ca8",
+      "unchanged": true
+    },
+    {
+      "path": "docs/night/galleries/controls.csv",
+      "H13": "4264ba6853b265817e21cdd5bb041953b17bc357",
+      "H14": "4264ba6853b265817e21cdd5bb041953b17bc357",
+      "unchanged": true
+    }
+  ],
+  "sourceLensIDs": [
+    "golden/tea-hill",
+    "archive/wide-4000ms",
+    "zone/low-bridge",
+    "golden/bridges",
+    "archive/wide-2000ms",
+    "golden/train-bridge",
+    "golden/whole-city"
+  ],
+  "scope": "Current authored camera declarations, source cells, source packed worker data and recorded control files compared; prior exact source eyes used for current-pinned CPU geometry replay, not live gameplay."
+}

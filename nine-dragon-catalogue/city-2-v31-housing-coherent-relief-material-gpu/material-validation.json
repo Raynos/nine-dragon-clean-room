@@ -1,0 +1,22 @@
+{
+  "scope": "Native source shader isolated matching camera, no dynamic game or gameplay",
+  "stockShaderPixelExact": false,
+  "originalVsPhaseStockChangedPixels": 2,
+  "originalVsPhaseStockMaxChannelDelta": 1,
+  "stockRepeatPixelExact": true,
+  "candidateRepeatPixelExact": true,
+  "restoredStockPixelExact": true,
+  "candidateVsStockChangedPixels": 12283,
+  "priorConcreteVsStockChangedPixels": 12289,
+  "housingColoredVsConcreteChangedPixels": 5665,
+  "housingColorPixelsAtLeast8": 5348,
+  "meanRGBInMaterialChangedPixelsPriorConcrete": 123.51726978523095,
+  "meanRGBInMaterialChangedPixelsHousingWall": 84.17134451309208,
+  "actualBytesRetired": 2055980,
+  "actualGPUChangedBytes": 323059,
+  "tagActualGPUChangedBytes": 6576,
+  "gpuOutsideTargetBytes": 0,
+  "gpuBytesDisagreeWithExpected": 0,
+  "concreteAndHousingCandidateGPUExactSameGeometry": true,
+  "restoredActualGPUExact": true
+}

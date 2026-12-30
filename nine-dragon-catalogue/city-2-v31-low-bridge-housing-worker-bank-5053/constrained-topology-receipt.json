@@ -1,0 +1,75 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 528,
+  "sourceFaces": 132,
+  "oldFullStripCandidateTriangles": 17084,
+  "newConstrainedCandidateTriangles": 7432,
+  "actualNonPlanarGuardRectangleChecks": 423776,
+  "designs": {
+    "02-low-vista-middle-coupled-web": {
+      "sourceFaces": 56,
+      "geometryCandidates": 26,
+      "pockets": 111,
+      "candidateTriangles": 3640,
+      "candidateVertices": 2000,
+      "pocketM2": 326.76188604813166
+    },
+    "06-low-vista-phase68-deep-diamond-spandrel": {
+      "sourceFaces": 12,
+      "geometryCandidates": 6,
+      "pockets": 26,
+      "candidateTriangles": 700,
+      "candidateVertices": 386,
+      "pocketM2": 80.80946877934858
+    },
+    "04-low-vista-phase64-folded-buttress": {
+      "sourceFaces": 16,
+      "geometryCandidates": 7,
+      "pockets": 23,
+      "candidateTriangles": 630,
+      "candidateVertices": 363,
+      "pocketM2": 64.89200917127434
+    },
+    "05-low-vista-phase68-short-span-trough": {
+      "sourceFaces": 4,
+      "geometryCandidates": 0,
+      "pockets": 0,
+      "candidateTriangles": 8,
+      "candidateVertices": 16,
+      "pocketM2": 0
+    },
+    "07-low-vista-phase72-octagonal-pier": {
+      "sourceFaces": 8,
+      "geometryCandidates": 4,
+      "pockets": 10,
+      "candidateTriangles": 356,
+      "candidateVertices": 202,
+      "pocketM2": 25.70116568780223
+    },
+    "03-low-vista-crown-pentagonal-coffer": {
+      "sourceFaces": 8,
+      "geometryCandidates": 2,
+      "pockets": 10,
+      "candidateTriangles": 296,
+      "candidateVertices": 172,
+      "pocketM2": 32.66609042938619
+    },
+    "08-low-vista-phase69-drain-chamber": {
+      "sourceFaces": 4,
+      "geometryCandidates": 2,
+      "pockets": 10,
+      "candidateTriangles": 246,
+      "candidateVertices": 136,
+      "pocketM2": 15.629990685150249
+    },
+    "01-low-vista-base-pilaster": {
+      "sourceFaces": 24,
+      "geometryCandidates": 12,
+      "pockets": 69,
+      "candidateTriangles": 1556,
+      "candidateVertices": 855,
+      "pocketM2": 223.19987881318093
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Retained profile surfaces share pocket edges; no gameplay integration."
+}

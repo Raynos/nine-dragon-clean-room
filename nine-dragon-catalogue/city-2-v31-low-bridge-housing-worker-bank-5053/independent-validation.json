@@ -1,0 +1,102 @@
+{
+  "independentPocketRectangleChecks": 19208,
+  "inwardTriangles": 5550,
+  "exactProtectedTexels": 719710,
+  "sourceFaces": 132,
+  "sourceCornerByteComparisons": 1056,
+  "verifiedCandidateTriangles": 7338,
+  "candidateRecessPockets": 254,
+  "nativeFractionalCoordCount": 3504,
+  "retainedGeometryFaces": 58,
+  "retainedGeometryPockets": 254,
+  "retainedGeometryAddedTriangles": 7074,
+  "screenHeldFaces": 1,
+  "models": {
+    "02-low-vista-middle-coupled-web": {
+      "hash": "546d87f6ca7c1c2929559ad5b2fa4b099b16db9fa1d8f14669b3abf1939d2463",
+      "triangles": 290,
+      "vertices": 870,
+      "texture": [
+        79,
+        174
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 117,
+      "screenHeld": false
+    },
+    "06-low-vista-phase68-deep-diamond-spandrel": {
+      "hash": "67bd010dcf83657ad391c1478a6ae78b7772f2327cc0e5228e5cc3e5ded41e76",
+      "triangles": 132,
+      "vertices": 396,
+      "texture": [
+        52,
+        141
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 67,
+      "screenHeld": false
+    },
+    "04-low-vista-phase64-folded-buttress": {
+      "hash": "5ff63f31a933c23a4afe9387c5294f0f6b07a3c17d8365278c14af938b3d05bf",
+      "triangles": 54,
+      "vertices": 162,
+      "texture": [
+        52,
+        161
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 79,
+      "screenHeld": false
+    },
+    "07-low-vista-phase72-octagonal-pier": {
+      "hash": "2d52d8aa73076fa4a9cb3dc203d9fb60c115a684459b6d46d06a7ff58c1d9cff",
+      "triangles": 70,
+      "vertices": 210,
+      "texture": [
+        52,
+        167
+      ],
+      "minimumNormalAlignment": 0.9999998211860657,
+      "faceId": 130,
+      "screenHeld": false
+    },
+    "03-low-vista-crown-pentagonal-coffer": {
+      "hash": "fca4971435409af0216056e8d4d52d11682767cd8c0f2e6ff7ca9ef80d199f14",
+      "triangles": 142,
+      "vertices": 426,
+      "texture": [
+        61,
+        169
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 68,
+      "screenHeld": false
+    },
+    "08-low-vista-phase69-drain-chamber": {
+      "hash": "005695ebb459956c88f54f963962ef3073779c7b755ba35f9efb681d8b7f9f28",
+      "triangles": 146,
+      "vertices": 438,
+      "texture": [
+        52,
+        161
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 83,
+      "screenHeld": false
+    },
+    "01-low-vista-base-pilaster": {
+      "hash": "0eac714dde1b91e97c00b7e3ad497ed993de84604d0a3ac26fcfcbe538938c6e",
+      "triangles": 178,
+      "vertices": 534,
+      "texture": [
+        77,
+        179
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 96,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 33,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

@@ -1,0 +1,11 @@
+{
+  "offTargetAnyRGBChange": 0,
+  "source": "inspection/residual-5055",
+  "sourceOwnerVisiblePixels": 22424,
+  "candidateOwnerVisiblePixels": 22411,
+  "protectedPixelCount": 12296,
+  "guardChanged": 0,
+  "changedPixels": 4241,
+  "geometryPixels": 5157,
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored source eye re-aimed (see author in camera receipt), unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

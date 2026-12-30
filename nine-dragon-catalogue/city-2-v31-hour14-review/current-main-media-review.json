@@ -1,0 +1,35 @@
+{
+  "sourcePin": "e6e76aec36c285e6da5d4933d765d9896be32165",
+  "reviewedOriginalGameMedia": [
+    {
+      "name": "desktop-wide",
+      "gitBlob": "56f2e17bd6859bf68a1b64274472608e2b9e3c34",
+      "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e6e76aec36c285e6da5d4933d765d9896be32165/docs/night/viewfinder/desktop-wide.jpg"
+    },
+    {
+      "name": "plunge",
+      "gitBlob": "0c072a1fb6eae087912818111f1f77220615ddcf",
+      "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e6e76aec36c285e6da5d4933d765d9896be32165/docs/night/viewfinder/plunge.jpg"
+    },
+    {
+      "name": "over",
+      "gitBlob": "4a06d079bbe74f3baae9e02ae7a3f50209df3451",
+      "url": "https://github.com/Raynos/nine-dragon-clean-room/blob/e6e76aec36c285e6da5d4933d765d9896be32165/docs/night/viewfinder/over.jpg"
+    }
+  ],
+  "findings": [
+    {
+      "view": "desktop-wide",
+      "observed": "Nearby stalls, wet paving, lanterns and signage already have distinct material, color and volumetric lighting. Beyond them, the large existing concrete arch and long transfer beams read as very flat broad silhouettes. Aim at existing major supports rather than new props."
+    },
+    {
+      "view": "plunge",
+      "observed": "Looking down over the railing demonstrates stacked existing floor/retaining walls and steel stairs as usable geometry; broad concrete edge has sparse shape articulation even while shops are rich. Candidate relief should keep walking tops and underside perimeter exact."
+    },
+    {
+      "view": "over",
+      "observed": "Actual old gameplay photograph of the city from an overhead viewpoint. Warm/cool household windows give scale, but retaining/transfer bands and broad apartment fields behind the kite lights read as uninterrupted gray-brown planes. Preserve individual window identity, use whole existing source facade relief and weathered palette coherence, not imaginary skyline."
+    }
+  ],
+  "scope": "Original repository gameplay photos from documented earlier review builds, not H14 candidate screenshots. The source repo provides exact eye/at/FOV for local market shots in conditions.csv, not this overhead photo; do not claim exact matched camera there."
+}

@@ -1,0 +1,1106 @@
+{
+  "rows": [
+    {
+      "piece": "2778",
+      "row": 237571,
+      "cell": "3,5,2",
+      "nativeMeshHash": "61bdd5f55713834f20b41bb7b8fdb8e3e19015578715247af924c36a66ba1e48",
+      "candidateVertexRange": [
+        0,
+        7056
+      ],
+      "candidateTriangleRange": [
+        0,
+        2352
+      ],
+      "originalPaint": {
+        "as": 38,
+        "tint": 0
+      },
+      "geometrySHA256": "432d1228835a8df3542d7e5142d3e70d818462a41dabcdc21c3d96b89e2d478b",
+      "topPreserved": true,
+      "sourceTopAreaM2": 220.3936,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "2948",
+      "row": 237741,
+      "cell": "2,3,6",
+      "nativeMeshHash": "93cfe8f82fa543224b8356a0450312b8454bfc9f787dc66f709b3dca9fd75032",
+      "candidateVertexRange": [
+        7056,
+        12096
+      ],
+      "candidateTriangleRange": [
+        2352,
+        4032
+      ],
+      "originalPaint": {
+        "as": 38,
+        "tint": 0
+      },
+      "geometrySHA256": "05567ae11623732f1ae6e97ee2c12e02f8b62d1a4c1a771c26e8caef5a862d77",
+      "topPreserved": true,
+      "sourceTopAreaM2": 427.048,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "485",
+      "row": 235338,
+      "cell": "3,1,1",
+      "nativeMeshHash": "fef723340b5de26dfdc389ddfd0b4da03c4fd76d2d0db5665068101800f2f50f",
+      "candidateVertexRange": [
+        12096,
+        17820
+      ],
+      "candidateTriangleRange": [
+        4032,
+        5940
+      ],
+      "originalPaint": {
+        "as": 38,
+        "tint": 0
+      },
+      "geometrySHA256": "fdc224be84cf9d82ead58abfa41aca3c677ae2f6e1374ae76a4fa9235787af70",
+      "topPreserved": true,
+      "sourceTopAreaM2": 206.215,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "205",
+      "row": 235049,
+      "cell": "1,4,3",
+      "nativeMeshHash": "971d63bd7a4ad92ef30fbb8d19a758c50f427053e1b9c75ee982163a5ca57445",
+      "candidateVertexRange": [
+        17820,
+        20808
+      ],
+      "candidateTriangleRange": [
+        5940,
+        6936
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 109
+      },
+      "geometrySHA256": "056e18da895de307a7d1e23159173cfd2f6b50a44c4a4458a576527886c99eea",
+      "topPreserved": true,
+      "sourceTopAreaM2": 78.12,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "252",
+      "row": 235096,
+      "cell": "6,4,3",
+      "nativeMeshHash": "8fca96178a652a524c1dd2d17f6d39b5bf498b1d3e0d2e8369e2bc7a0cbc4d53",
+      "candidateVertexRange": [
+        20808,
+        23796
+      ],
+      "candidateTriangleRange": [
+        6936,
+        7932
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 109
+      },
+      "geometrySHA256": "ededf3449e330942ed61edefd48dede7a54ff5031a2340633d46039b0c525a2a",
+      "topPreserved": true,
+      "sourceTopAreaM2": 78.12,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "202",
+      "row": 235046,
+      "cell": "1,4,4",
+      "nativeMeshHash": "3d0b174d4a410de9eeb8719e1be291c2192ce5050355b2fce27ed93164145bf9",
+      "candidateVertexRange": [
+        23796,
+        25416
+      ],
+      "candidateTriangleRange": [
+        7932,
+        8472
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "dabff87fd1dc60ed717373a2c3c1f0ef497ab60f796638d660b013764d05d15f",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.082241000000002,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "204",
+      "row": 235048,
+      "cell": "1,4,3",
+      "nativeMeshHash": "80fa46f48ade0fbe1e47850eb99a1138767ecb0c3bafb4be864e49efb178ba76",
+      "candidateVertexRange": [
+        25416,
+        27036
+      ],
+      "candidateTriangleRange": [
+        8472,
+        9012
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "6a0bb670151b2a6f5e6c0df1ffc4831f4d88fff9cb8107926057670ad60b04f5",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.082241000000002,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "249",
+      "row": 235093,
+      "cell": "6,4,4",
+      "nativeMeshHash": "29862d50556e7ec14432634cc3c267f51befb88aba50105bd73714ec61a329d7",
+      "candidateVertexRange": [
+        27036,
+        28656
+      ],
+      "candidateTriangleRange": [
+        9012,
+        9552
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "145891d826b9059761a785e24c4ba3ddfc10176eb3ec3d6b60e977ecf53a3702",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.082241000000002,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "251",
+      "row": 235095,
+      "cell": "6,4,3",
+      "nativeMeshHash": "a085845e0adf5e515b1ee6fb900efb3f7b961c8a0f4e1a1e55f72330543077f0",
+      "candidateVertexRange": [
+        28656,
+        30276
+      ],
+      "candidateTriangleRange": [
+        9552,
+        10092
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "2e3dfdcb35702bff2060b691e87c86cb08f74f382403cc4bb2d7831e7f32e6d6",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.082241000000002,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "201",
+      "row": 235045,
+      "cell": "1,3,4",
+      "nativeMeshHash": "2567704052673986e0bcc656f64e2876183038376f098fe5b7b5f2cebeb8e37b",
+      "candidateVertexRange": [
+        30276,
+        31608
+      ],
+      "candidateTriangleRange": [
+        10092,
+        10536
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "93e31d75a2d007d10a46038e236bc37b92f468875aaada2c6eeb2e695678cf58",
+      "topPreserved": true,
+      "sourceTopAreaM2": 41.718681,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "203",
+      "row": 235047,
+      "cell": "1,3,3",
+      "nativeMeshHash": "76d71d2b6e804297b546f8bd3dc8a4b10deaa4acffe27057337d832192d2c168",
+      "candidateVertexRange": [
+        31608,
+        32940
+      ],
+      "candidateTriangleRange": [
+        10536,
+        10980
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "48abeadc23ddb8b5df4e1715b35680a3a4b9dc874de31279f7348a8300606866",
+      "topPreserved": true,
+      "sourceTopAreaM2": 41.718681,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "248",
+      "row": 235092,
+      "cell": "6,3,4",
+      "nativeMeshHash": "928d866379d2bfb89fef976d5ca11e05fbb69350e02037f3cfc5bec1edb75cc6",
+      "candidateVertexRange": [
+        32940,
+        34272
+      ],
+      "candidateTriangleRange": [
+        10980,
+        11424
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "3070a1328cf025c94a9fb937af75ea3576fb267c64caa81e059a168ac8109d0c",
+      "topPreserved": true,
+      "sourceTopAreaM2": 41.718681,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19594",
+      "row": 257273,
+      "cell": "4,5,3",
+      "nativeMeshHash": "a05657f0a80305010b00e6b83f13002db992377a73f3d1deba61aab3b5b6c86f",
+      "candidateVertexRange": [
+        34272,
+        36900
+      ],
+      "candidateTriangleRange": [
+        11424,
+        12300
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "b29307cadd4b0c003c0bbef3e7c12e9f5b49367172408a212998030a42e4524d",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19588",
+      "row": 257267,
+      "cell": "4,5,3",
+      "nativeMeshHash": "24c74efc3cdda11e27834d97c5d4b789fbfc090448908855eabe9453a58534ce",
+      "candidateVertexRange": [
+        36900,
+        39528
+      ],
+      "candidateTriangleRange": [
+        12300,
+        13176
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "44967e5f46479fb4a79866b8dda7313b2d4509b8c35c0962272600199156157e",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19548",
+      "row": 257227,
+      "cell": "3,5,3",
+      "nativeMeshHash": "0f6e3b415de42e82ce767caf28671b914252a4e3fb87194064b1d06bbefa869c",
+      "candidateVertexRange": [
+        39528,
+        42156
+      ],
+      "candidateTriangleRange": [
+        13176,
+        14052
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "5e17334f63d049c6d8688460001177896816a4b4c01874c1ce6e74bf1b690cc9",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19582",
+      "row": 257261,
+      "cell": "4,5,3",
+      "nativeMeshHash": "ce1b6d033a45da60157db0147607e2fa5eb43c93558b3ea27db7796140a6e9f5",
+      "candidateVertexRange": [
+        42156,
+        44784
+      ],
+      "candidateTriangleRange": [
+        14052,
+        14928
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "3b8058bcd1f629561bb2f3c0e99d419f96e5bd75363b0b76733ce8ae70929e15",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19524",
+      "row": 257203,
+      "cell": "3,5,3",
+      "nativeMeshHash": "beb450881ee3d9178a3bb882ded5bbfed38d049d367cb0d9aeca79bd78f33314",
+      "candidateVertexRange": [
+        44784,
+        47412
+      ],
+      "candidateTriangleRange": [
+        14928,
+        15804
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "070f8ea5f4e8fe5907771c8aa7997fd05d1d0e9b64d1a82a54c0d8b977db95a6",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19530",
+      "row": 257209,
+      "cell": "3,5,3",
+      "nativeMeshHash": "c7bfedeea1a1bbc11d4d170367c57b386e12f4f2fdbc4d38bfcb58cb2f6bf30f",
+      "candidateVertexRange": [
+        47412,
+        50040
+      ],
+      "candidateTriangleRange": [
+        15804,
+        16680
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "b152d26cb2be7a9f074de1ad48642a2a0f99e5e641c15b400761e879d47a8717",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19553",
+      "row": 257232,
+      "cell": "3,5,3",
+      "nativeMeshHash": "4a15b6f76fa379d49c98ab74f75759d92de03a61d79cd961bdfbd1df0bdc30c7",
+      "candidateVertexRange": [
+        50040,
+        52668
+      ],
+      "candidateTriangleRange": [
+        16680,
+        17556
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "afef611a9d765ea8ef7625c97b41788109c1dca1c09b5fd1262c2605e5fb3414",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19536",
+      "row": 257215,
+      "cell": "3,5,3",
+      "nativeMeshHash": "30a3d19f264e0e6b5db0acead874235fea81c89b84cca36acaf1da6f37a64425",
+      "candidateVertexRange": [
+        52668,
+        55296
+      ],
+      "candidateTriangleRange": [
+        17556,
+        18432
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "45cab35759be421452383b6cf241a5ff4c241d1e86ca4360376f02db00b83ccc",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19542",
+      "row": 257221,
+      "cell": "3,5,3",
+      "nativeMeshHash": "7d0d3890c39e9daed35952c8c90ab93a3b97a700a97ef3b04ffe468f0082b118",
+      "candidateVertexRange": [
+        55296,
+        57924
+      ],
+      "candidateTriangleRange": [
+        18432,
+        19308
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "8278e68b36c7b79332d239f0822e6dcadc9a44141caf545e193032774a192836",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19570",
+      "row": 257249,
+      "cell": "4,5,3",
+      "nativeMeshHash": "6db5b9b8433c857ba1bc452ad64221ed00970114152012e12e6e9f293f7f8d86",
+      "candidateVertexRange": [
+        57924,
+        60552
+      ],
+      "candidateTriangleRange": [
+        19308,
+        20184
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "10e7dd793626697642f9ac8cc42e5b5532c3816fff62161a0bcbbe68a159ed1a",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19576",
+      "row": 257255,
+      "cell": "4,5,3",
+      "nativeMeshHash": "ff043532305570569d608a70844b078b535d5cb2490e7bb2f545f01ff0794a8b",
+      "candidateVertexRange": [
+        60552,
+        63180
+      ],
+      "candidateTriangleRange": [
+        20184,
+        21060
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "1e56edca7656a557377d585411e12851c5f3c60be79c916300e31a87dadd38bd",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19558",
+      "row": 257237,
+      "cell": "4,5,3",
+      "nativeMeshHash": "58535462cebd0ac1aaaf1aaa5c8a1de3980eeaf9e4626c4903cab3056760ece2",
+      "candidateVertexRange": [
+        63180,
+        65808
+      ],
+      "candidateTriangleRange": [
+        21060,
+        21936
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "4f8ea28e98c6a9b04d7e7d001d0adbd54a106b08a58d49c37b298bc8bb83b71e",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "19564",
+      "row": 257243,
+      "cell": "4,5,3",
+      "nativeMeshHash": "1d855f583e88b98284967b66af2c19677f6fa28d486097bbb7d3e33926c1eb0d",
+      "candidateVertexRange": [
+        65808,
+        68436
+      ],
+      "candidateTriangleRange": [
+        21936,
+        22812
+      ],
+      "originalPaint": {
+        "as": 19,
+        "tint": 35
+      },
+      "geometrySHA256": "5c285541bb4d8ec46cbff9e09954f72e388ca886f12881b161f693aa7870e83f",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.16,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "17427",
+      "row": 254021,
+      "cell": "4,1,2",
+      "nativeMeshHash": "11b3d1aeacb8ce2ae8d63058bb4929cf4d3c4926c25df7e55b6944a70f7243e4",
+      "candidateVertexRange": [
+        68436,
+        71496
+      ],
+      "candidateTriangleRange": [
+        22812,
+        23832
+      ],
+      "originalPaint": {
+        "as": 18,
+        "tint": 3
+      },
+      "geometrySHA256": "30268f3a5f09af43843a6e1973284431dca274dc7e6eeea4629240a2babbaebd",
+      "topPreserved": true,
+      "sourceTopAreaM2": 180.22400000000002,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "17431",
+      "row": 254025,
+      "cell": "4,1,2",
+      "nativeMeshHash": "b6ba9cceb9928165b650b2ff9c5fbe6696df033cb23d0e467063978b4aafbdda",
+      "candidateVertexRange": [
+        71496,
+        74556
+      ],
+      "candidateTriangleRange": [
+        23832,
+        24852
+      ],
+      "originalPaint": {
+        "as": 18,
+        "tint": 3
+      },
+      "geometrySHA256": "01b594cfe5404ea535dbc91d4fd9997a287be418d9768728587799a7451bb795",
+      "topPreserved": true,
+      "sourceTopAreaM2": 188.23040000000003,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "17439",
+      "row": 254033,
+      "cell": "5,1,3",
+      "nativeMeshHash": "436651168f21bf1aba231005d2bddd17e7569a76b064889260f13d1031a8db51",
+      "candidateVertexRange": [
+        74556,
+        77616
+      ],
+      "candidateTriangleRange": [
+        24852,
+        25872
+      ],
+      "originalPaint": {
+        "as": 18,
+        "tint": 3
+      },
+      "geometrySHA256": "914acf42c112acfcf37ab9091f18694f02d80701e98d2205eaf15d3f7b0d2db2",
+      "topPreserved": true,
+      "sourceTopAreaM2": 200.45440000000002,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "17443",
+      "row": 254037,
+      "cell": "5,1,4",
+      "nativeMeshHash": "ee112057f364df0ce992b860aaec52013b2f009e86de5ebf9418ac713aad9a7b",
+      "candidateVertexRange": [
+        77616,
+        80676
+      ],
+      "candidateTriangleRange": [
+        25872,
+        26892
+      ],
+      "originalPaint": {
+        "as": 18,
+        "tint": 3
+      },
+      "geometrySHA256": "65254f9ee1ed18b3a3a11908511d66511da1139cd10ce23e1f70b8700a67b5f3",
+      "topPreserved": true,
+      "sourceTopAreaM2": 197.5744,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "21206",
+      "row": 259800,
+      "cell": "6,4,1",
+      "nativeMeshHash": "1d7701d58d8f705d76a6c7bee72c3b7f2d8bbb58da63a94871a44cb669ce819d",
+      "candidateVertexRange": [
+        80676,
+        84456
+      ],
+      "candidateTriangleRange": [
+        26892,
+        28152
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "24bd78ad7abed28631b95a86c17eb2e9ddbbee32f237132ee875647cb4c45eed",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.559999999999999,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "21203",
+      "row": 259797,
+      "cell": "6,4,1",
+      "nativeMeshHash": "95e4fff300ada80434f02575b476bcb7f2e8301295187317830f9a30510b049b",
+      "candidateVertexRange": [
+        84456,
+        88236
+      ],
+      "candidateTriangleRange": [
+        28152,
+        29412
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "d6603e6bfc2d3085be4837b6914fcc32857cba57cb2bc904b5c5eddcce272c68",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.559999999999999,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "21209",
+      "row": 259803,
+      "cell": "6,4,1",
+      "nativeMeshHash": "15e23ff417c5c7b7fa2fd66a0685fda634c48170ce0d70e5df26582dbf866b79",
+      "candidateVertexRange": [
+        88236,
+        92016
+      ],
+      "candidateTriangleRange": [
+        29412,
+        30672
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "c1d2877be35e18a1d7fbad42dc3ad3242ce7d20ac1fd78e96785ec622f9c2ddf",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.559999999999999,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "21202",
+      "row": 259796,
+      "cell": "6,4,1",
+      "nativeMeshHash": "7b0706c5c13b2cc505afb72f3c686874313c3d43a61ff9c226ba00a5f9303df5",
+      "candidateVertexRange": [
+        92016,
+        95796
+      ],
+      "candidateTriangleRange": [
+        30672,
+        31932
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "2d3634e35f0faaafce9da131d4acc2d5b6ef8ef8a5229e278d9d6eed230ba4c9",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.559999999999999,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "21210",
+      "row": 259804,
+      "cell": "6,4,1",
+      "nativeMeshHash": "1b7724be33bc92c9ff38661e0a4d3317ca0572f269229294f0e82894d02a5432",
+      "candidateVertexRange": [
+        95796,
+        97560
+      ],
+      "candidateTriangleRange": [
+        31932,
+        32520
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "faa3905eea1722aa205358ff2ddde5e79ad8fd841672da4d922a24dc1e8f230e",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.559999999999999,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "21207",
+      "row": 259801,
+      "cell": "6,4,1",
+      "nativeMeshHash": "5c35da2d1fc32c1a8c68795fa024858c4243923b030a16b63526b26eb2121dd2",
+      "candidateVertexRange": [
+        97560,
+        99324
+      ],
+      "candidateTriangleRange": [
+        32520,
+        33108
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "7ca1db4d08e23fe5ae47e1d9cd309ff26dfa26ad1f618702e9c3630973dc16e7",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.559999999999999,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "21204",
+      "row": 259798,
+      "cell": "6,4,1",
+      "nativeMeshHash": "6e63881aa52483d12a173228d736804515d3969d01b1fd717e242f51141dbe2e",
+      "candidateVertexRange": [
+        99324,
+        101088
+      ],
+      "candidateTriangleRange": [
+        33108,
+        33696
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "288ea90f797fd48792f8e834bf5ca30f5d4cbf046ada8166e4f31e905a5f0b5e",
+      "topPreserved": true,
+      "sourceTopAreaM2": 11.559999999999999,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "21240",
+      "row": 259838,
+      "cell": "6,7,1",
+      "nativeMeshHash": "ae2afac2b31b3966cb5833bf7e221254c7acbd5f236941c2e080e6239e3f1d2a",
+      "candidateVertexRange": [
+        101088,
+        102780
+      ],
+      "candidateTriangleRange": [
+        33696,
+        34260
+      ],
+      "originalPaint": {
+        "as": 18,
+        "tint": 3
+      },
+      "geometrySHA256": "30fe2b8575e6da9726c1054754ad0093f09c26a3e633f63a8730b2851145832e",
+      "topPreserved": true,
+      "sourceTopAreaM2": 378.0,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    },
+    {
+      "piece": "21211",
+      "row": 259805,
+      "cell": "6,5,1",
+      "nativeMeshHash": "855853e336120ac8dfcdec53500ef97029dc9524a32fd181aa9de6200d0203af",
+      "candidateVertexRange": [
+        102780,
+        105336
+      ],
+      "candidateTriangleRange": [
+        34260,
+        35112
+      ],
+      "originalPaint": {
+        "as": 16,
+        "tint": 0
+      },
+      "geometrySHA256": "b0a2ea2bd765fbdd319a66fe890afacf5bcbf60603e49ea11bba69b729521ef1",
+      "topPreserved": true,
+      "sourceTopAreaM2": 675.0,
+      "sourceGate": "Apply only to whole current native owner, existing admitted FAR desktop row; hold if any changed source id/hash/physical/near/card/skyline condition. Opt-in only after GPU buffer/timing smoke. Preserve existing source material and stock top/roof/physics."
+    }
+  ],
+  "sortedModelFamilies": [
+    {
+      "id": "01-shallow-kingpost-transfer-lattice",
+      "file": "01-shallow-kingpost-transfer-lattice.glb",
+      "description": "Actual 39.356m shallow lattice bridge: paired alternating kingpost fields, exact continuous deck",
+      "group": "286",
+      "piece": "2778",
+      "sourceOwners": [
+        "2778"
+      ],
+      "sha256": "b1b96208969bfd4d986755eea52630b6b9bc4eea760c9f4ddbd44d4f91d27b76",
+      "normalizedGeometrySHA256": "b970046c1e88484b0798686fc7870f47cab4712820893df7f96c0a8c278626c7",
+      "candidateTriangles": 2352,
+      "half": [
+        19.678,
+        1.4,
+        2.8
+      ],
+      "memberPrisms": 196
+    },
+    {
+      "id": "02-deep-k-braced-transfer-truss",
+      "file": "02-deep-k-braced-transfer-truss.glb",
+      "description": "Actual 53.381m deep native open truss: full K compression lattice panels, cross ties and original deck",
+      "group": "299",
+      "piece": "2948",
+      "sourceOwners": [
+        "2948"
+      ],
+      "sha256": "b7273850589a5d32eeb71cad8b9b49e82c60bc7c8853cc4800f6d477a8bbb0a1",
+      "normalizedGeometrySHA256": "04a8d6036561592fa17a54137e806dbba08525497689b30504fe7ff6784e9ec2",
+      "candidateTriangles": 1680,
+      "half": [
+        26.6905,
+        2.5,
+        4.0
+      ],
+      "memberPrisms": 148
+    },
+    {
+      "id": "03-x-chevron-rail-lattice",
+      "file": "03-x-chevron-rail-lattice.glb",
+      "description": "Actual 41.243m native truss: alternate full X wind braces and opposing lower chevron lattice, exact deck",
+      "group": "123",
+      "piece": "485",
+      "sourceOwners": [
+        "485"
+      ],
+      "sha256": "6c9d21ff744dca4b2d9c82a4bbd50aa67da226a2e0d9149f3031bacb69ef16aa",
+      "normalizedGeometrySHA256": "130dfbe2fd84d338d96681bf4e0b957d83d9275997c179ba6c44fa82fd93fbff",
+      "candidateTriangles": 1908,
+      "half": [
+        20.6215,
+        2.1,
+        2.5
+      ],
+      "memberPrisms": 159
+    },
+    {
+      "id": "04-folded-closed-steel-transfer-web",
+      "file": "04-folded-closed-steel-transfer-web.glb",
+      "description": "Actual two 18.6m steel girder spans, large folded web panel, opaque backing and stock intact top/base",
+      "group": "4+7",
+      "piece": "205",
+      "sourceOwners": [
+        "205",
+        "252"
+      ],
+      "sha256": "d5631d88f691427f1c832fbb674a453032a7373730625c015f331bdae358b8bb",
+      "normalizedGeometrySHA256": "61b3a10ec2f72db298300ca7d70f4a8b48621e4b7cee45e34c1249f242c7a94a",
+      "candidateTriangles": 996,
+      "half": [
+        9.3,
+        1.05,
+        2.1
+      ],
+      "memberPrisms": 83
+    },
+    {
+      "id": "05-shouldered-masonry-portal-pier",
+      "file": "05-shouldered-masonry-portal-pier.glb",
+      "description": "Actual tall closed 17.4m square portal piers, full load-bearing core and stepped shoulder collars",
+      "group": "4+7",
+      "piece": "202",
+      "sourceOwners": [
+        "202",
+        "204",
+        "249",
+        "251"
+      ],
+      "sha256": "00429d9d4ab78582e7faabbd695dcf59b5d9f98df4a3bebfcbf48fca49313cf7",
+      "normalizedGeometrySHA256": "14b4fb1f574a9684cbf8f1a57993fa127fd0705852e374efbf1f8c0e07736b5e",
+      "candidateTriangles": 540,
+      "half": [
+        1.6645,
+        8.7,
+        1.6645
+      ],
+      "memberPrisms": 45
+    },
+    {
+      "id": "06-tiered-square-bearing-footing",
+      "file": "06-tiered-square-bearing-footing.glb",
+      "description": "Actual square 6.459m bearing pedestal bases, full stock top/base and stepped cast shoulder courses",
+      "group": "4+7",
+      "piece": "201",
+      "sourceOwners": [
+        "201",
+        "203",
+        "248"
+      ],
+      "sha256": "fad3bf8eb7d4433b6fa4e0c8d084f37f2f1293e0ef363547757860152142ec53",
+      "normalizedGeometrySHA256": "948e894941cfa4bbf08f31a18a04215cc4f7c2e9d9991fa8081e5f73beee0464",
+      "candidateTriangles": 444,
+      "half": [
+        3.2295,
+        2.0,
+        3.2295
+      ],
+      "memberPrisms": 37
+    },
+    {
+      "id": "07-folded-steel-lap-wall-bank",
+      "file": "07-folded-steel-lap-wall-bank.glb",
+      "description": "Actual thirteen 18.6m narrow closed steel lap skins, real repeated source positions, coarse geometric seams and folded plates",
+      "group": "2125",
+      "piece": "19594",
+      "sourceOwners": [
+        "19594",
+        "19588",
+        "19548",
+        "19582",
+        "19524",
+        "19530",
+        "19553",
+        "19536",
+        "19542",
+        "19570",
+        "19576",
+        "19558",
+        "19564"
+      ],
+      "sha256": "2acd02649e260727e3cfd64e60c748e9b4f569cefbf7c5dde1262c3d1834f0a6",
+      "normalizedGeometrySHA256": "08d02499b51768c7563741388c003543e2400634856ebaaa954cdee375f06ad0",
+      "candidateTriangles": 876,
+      "half": [
+        9.3,
+        0.99,
+        0.3
+      ],
+      "memberPrisms": 73
+    },
+    {
+      "id": "08-haunched-transfer-deck-fascia",
+      "file": "08-haunched-transfer-deck-fascia.glb",
+      "description": "Actual four 28\u201331m original closed bridge spans, deep edge lip, tapered haunches and full original deck/underside",
+      "group": "1799",
+      "piece": "17427",
+      "sourceOwners": [
+        "17427",
+        "17431",
+        "17439",
+        "17443"
+      ],
+      "sha256": "c0f59071a9f947b8023458866d9b7ee8405454c07b3fb776737ebc7471312721",
+      "normalizedGeometrySHA256": "9a1ad437008d76d2392964239e7144cc715e6bbdb5a2613af3de98961df6e4d6",
+      "candidateTriangles": 1020,
+      "half": [
+        14.08,
+        0.9,
+        3.2
+      ],
+      "memberPrisms": 85
+    },
+    {
+      "id": "09-tall-collared-compression-pier",
+      "file": "09-tall-collared-compression-pier.glb",
+      "description": "Actual tall 42.5m opaque compression piers with three flutes, stepped collar fields and closed bearing core",
+      "group": "2576",
+      "piece": "21206",
+      "sourceOwners": [
+        "21206",
+        "21203",
+        "21209",
+        "21202"
+      ],
+      "sha256": "47b4079ca867301b5c29449a951afa9f2b863d14745237df52b019ce7a2fd01d",
+      "normalizedGeometrySHA256": "14ebb64846d5131f92da820c3978b08670aba726e7e862f1dea3e5a9fdfe69cc",
+      "candidateTriangles": 1260,
+      "half": [
+        1.7,
+        21.25,
+        1.7
+      ],
+      "memberPrisms": 105
+    },
+    {
+      "id": "10-short-crossfold-pier",
+      "file": "10-short-crossfold-pier.glb",
+      "description": "Actual 18.5m shorter opaque poles: twin load rails, diagonal buttress panels, retaining original caps",
+      "group": "2576",
+      "piece": "21210",
+      "sourceOwners": [
+        "21210",
+        "21207",
+        "21204"
+      ],
+      "sha256": "3aa3aa8738b9f0fc809496cf80856ae500619baa17bb375dd1a0609a20f24122",
+      "normalizedGeometrySHA256": "935ba7f69813eb97df1e0d3a15a67e396c05e65a86c00adc887069174e658b9d",
+      "candidateTriangles": 588,
+      "half": [
+        1.7,
+        9.25,
+        1.7
+      ],
+      "memberPrisms": 49
+    },
+    {
+      "id": "11-deep-platform-drip-fascia",
+      "file": "11-deep-platform-drip-fascia.glb",
+      "description": "Actual broad 21\u00d718m low platform with entire original top/underside, coarse drip returns on all edges",
+      "group": "2576",
+      "piece": "21240",
+      "sourceOwners": [
+        "21240"
+      ],
+      "sha256": "401911860c88c05fb3a7848a52eec502e0167f0f729b0c927a5c07a272ce9662",
+      "normalizedGeometrySHA256": "461db22f0a8eca4657984b8bd5d950b203e16a3806278e3def9de4025f59b7da",
+      "candidateTriangles": 564,
+      "half": [
+        10.5,
+        0.3,
+        9.0
+      ],
+      "memberPrisms": 47
+    },
+    {
+      "id": "12-broad-tiered-bearing-base",
+      "file": "12-broad-tiered-bearing-base.glb",
+      "description": "Actual 25\u00d727m heavy load-transfer base, three recessed bearing courses and complete original upper/lower planes",
+      "group": "2576",
+      "piece": "21211",
+      "sourceOwners": [
+        "21211"
+      ],
+      "sha256": "c99084e5eded6ecb24ba2e85c620ae3045a524bf7172d425aebda42bcb4381fa",
+      "normalizedGeometrySHA256": "9e5550452c2ef51b6844d77f69f1720f817fb28b537ddca22634c4d34f65c26d",
+      "candidateTriangles": 852,
+      "half": [
+        12.5,
+        1.55,
+        13.5
+      ],
+      "memberPrisms": 71
+    }
+  ],
+  "sourceCommit": "e6e76aec36c285e6da5d4933d765d9896be32165",
+  "candidateSceneGzipSHA256": "1358eff5cf04ff6e05f8e14b07ed3771fa2f3fd8db6f2b3c0ab6b71e99fd2d68",
+  "allOriginalTopPlaneRetained": true,
+  "notes": [
+    "Candidate arrays are world-space Float32 and Uint32 triangle indices; convert to exact current native cell origin, keep original source material code/as/tint/paint and source owner identity. Normal is geometric cross product normalized, packed as stock native ABI; no surrogate paint alias.",
+    "Closed stock opaque surfaces include separated overlapping physical prisms. These are visual members, not collision meshes; retain original stock collision.",
+    "Three actual native lattice trusses have projected openings. Stock near geometry and continuous original top remain. Never apply open truss model to arbitrary opaque wall.",
+    "6\u201318mm secondary structural depth priority eliminates tested unlike-material coplanar overlap on outer x/z envelope planes. Internal member contacts and overall GPU depth precision are not certified.",
+    "No runtime shader/mesh capacity/update or GPU frame rate tested in this package."
+  ]
+}

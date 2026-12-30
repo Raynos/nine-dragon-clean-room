@@ -1,0 +1,21 @@
+{
+  "nativeInfo": {
+    "source": "e6e76aec36c285e6da5d4933d765d9896be32165",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "baselineActualBufferBytes": 78636792,
+  "splitPlainActualBufferBytes": 77711280,
+  "splitCandidateActualBufferBytes": 1793820,
+  "splitTotalActualBufferBytes": 79505100,
+  "splitIncreaseActualBytes": 868308,
+  "splitIncreasePercent": 1.104200690180749,
+  "phaseAttributeAllocatedBytes": 262160,
+  "plainCellRooms": 327,
+  "phaseCellRooms": 3,
+  "phaseAdditionalPotentialDrawsUpperBound": 3,
+  "scope": "Actual allocation after first actual Whole.add and full three candidate cells. Source near/physics unchanged. Separate FAR bank would need routing and material shader integration. Actual live draw counts and GPU timing unverified; upper bound on potential dedicated candidate-bank draws excludes possible fragmentation of plain-bank draw grouping."
+}

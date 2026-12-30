@@ -1,0 +1,59 @@
+{
+  "source": "golden/square-from-above",
+  "exactSourceCamera": [
+    -26,
+    282,
+    60
+  ],
+  "target": [
+    6,
+    250,
+    112
+  ],
+  "fov": 54,
+  "sourceTriangles": 389717,
+  "contextCells": 70,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 8451,
+  "trialTargetVisiblePixels": 8433,
+  "stockVisibleOwnerFaces": 6,
+  "trialVisibleOwnerFaces": 6,
+  "exactGuardScreenPixels": 6288,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 6288,
+  "fullFrameSignificantChangePixels": 1572,
+  "fullFrameSignificantChangePercent": 0.27291666666666664,
+  "recessGeomPixels": 782,
+  "visibleGeomPixelsByDesign": {
+    "01-164-tall-partywall-web": 242,
+    "05-6486-tall-hanging-shell-shoulder": 0,
+    "06-6486-short-hanging-shell-lozenge": 0,
+    "04-2079-vertical-home-chevron": 0,
+    "03-2092-2093-bridge-house-spandrel": 0,
+    "09-482-473-high-bank-trapezoids": 540,
+    "02-2316-horizon-backwall-fold": 0,
+    "07-2539-compact-house-gable-field": 0,
+    "08-2652-2656-tall-tower-flutes": 0,
+    "10-2693-upper-tower-raked-spine": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "2": 931,
+    "6": 1949,
+    "40": 1472,
+    "43": 1050,
+    "45": 2656,
+    "46": 393
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "2": 928,
+    "6": 1937,
+    "40": 1472,
+    "43": 1050,
+    "45": 2656,
+    "46": 390
+  },
+  "occlusionTransitionPixels": 18,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

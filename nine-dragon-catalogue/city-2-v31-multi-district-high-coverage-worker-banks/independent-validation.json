@@ -1,0 +1,114 @@
+{
+  "independentPocketRectangleChecks": 50236,
+  "inwardTriangles": 5272,
+  "exactProtectedTexels": 1513635,
+  "sourceFaces": 76,
+  "sourceCornerByteComparisons": 608,
+  "verifiedCandidateTriangles": 6894,
+  "candidateRecessPockets": 245,
+  "nativeFractionalCoordCount": 3331,
+  "retainedGeometryFaces": 55,
+  "retainedGeometryPockets": 245,
+  "retainedGeometryAddedTriangles": 6742,
+  "screenHeldFaces": 3,
+  "models": {
+    "01-164-tall-partywall-web": {
+      "hash": "38af7e15a8680d24d8b8c0ce53052c2f9ce861cbb004f313e7224ace308206f3",
+      "triangles": 354,
+      "vertices": 1062,
+      "texture": [
+        201,
+        571
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 6,
+      "screenHeld": false
+    },
+    "06-6486-short-hanging-shell-lozenge": {
+      "hash": "4d4e5e23b851b1d1e452075263502feaeeafc1c1ce274971c9a64b34a60eea6d",
+      "triangles": 28,
+      "vertices": 84,
+      "texture": [
+        100,
+        54
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 23,
+      "screenHeld": false
+    },
+    "04-2079-vertical-home-chevron": {
+      "hash": "c01129b3f4513ee6fe3d9b8d028251b9bc9fae68bd4cef13b224520333f61c52",
+      "triangles": 70,
+      "vertices": 210,
+      "texture": [
+        112,
+        207
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 30,
+      "screenHeld": false
+    },
+    "03-2092-2093-bridge-house-spandrel": {
+      "hash": "20651ce137ea074698b91488a83b7516dcba249f78295957a6daddba0cc290a5",
+      "triangles": 58,
+      "vertices": 174,
+      "texture": [
+        130,
+        167
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 34,
+      "screenHeld": false
+    },
+    "09-482-473-high-bank-trapezoids": {
+      "hash": "b4850302c95a21b98668cbae1f05627ef3a07f879d2ef7b0d0655b105cef609f",
+      "triangles": 152,
+      "vertices": 456,
+      "texture": [
+        120,
+        449
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 44,
+      "screenHeld": false
+    },
+    "02-2316-horizon-backwall-fold": {
+      "hash": "4235116c0c63ffa81ae2b2b1b316f66d1b56488312777c1898417d293ab2a2fd",
+      "triangles": 418,
+      "vertices": 1254,
+      "texture": [
+        334,
+        120
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 50,
+      "screenHeld": false
+    },
+    "08-2652-2656-tall-tower-flutes": {
+      "hash": "19cfeb77659b6d62f21932c6d58eb378d5ace720a68addd6b86cda9fdf0cdc7d",
+      "triangles": 290,
+      "vertices": 870,
+      "texture": [
+        154,
+        391
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 64,
+      "screenHeld": false
+    },
+    "10-2693-upper-tower-raked-spine": {
+      "hash": "16b831f4d95a9ffcce069224a96a78eb77e7c7fbc76a1173c0cab52c32ca82c4",
+      "triangles": 308,
+      "vertices": 924,
+      "texture": [
+        144,
+        447
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 71,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 19,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

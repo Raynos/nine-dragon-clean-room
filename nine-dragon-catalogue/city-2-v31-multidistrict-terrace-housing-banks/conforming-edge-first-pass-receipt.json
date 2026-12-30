@@ -1,0 +1,72 @@
+{
+  "sourceFaces": 460,
+  "facesWithStitchedAlignedEdges": 129,
+  "trianglesAddedByConforming": 600,
+  "finalOutwardTriangles": 21854,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "08-hanging-bank-landing-edge": {
+      "faces": 64,
+      "finalTriangles": 6752,
+      "trianglesAddedByConforming": 424
+    },
+    "09-hanging-bank-housing": {
+      "faces": 72,
+      "finalTriangles": 2302,
+      "trianglesAddedByConforming": 24
+    },
+    "06-station-backwall-deep-web": {
+      "faces": 60,
+      "finalTriangles": 2688,
+      "trianglesAddedByConforming": 24
+    },
+    "07-station-occupied-sidewall": {
+      "faces": 24,
+      "finalTriangles": 720,
+      "trianglesAddedByConforming": 6
+    },
+    "01-harbour-north-stack-ribs": {
+      "faces": 40,
+      "finalTriangles": 2840,
+      "trianglesAddedByConforming": 28
+    },
+    "02-harbour-terrace-edge": {
+      "faces": 24,
+      "finalTriangles": 1200,
+      "trianglesAddedByConforming": 48
+    },
+    "03-inner-terrace-occupied": {
+      "faces": 28,
+      "finalTriangles": 296,
+      "trianglesAddedByConforming": 0
+    },
+    "04-upper-harbour-stack-flare": {
+      "faces": 36,
+      "finalTriangles": 1216,
+      "trianglesAddedByConforming": 4
+    },
+    "05-upper-harbour-bearing": {
+      "faces": 12,
+      "finalTriangles": 440,
+      "trianglesAddedByConforming": 0
+    },
+    "12-south-housing-heavy-plinth": {
+      "faces": 40,
+      "finalTriangles": 80,
+      "trianglesAddedByConforming": 0
+    },
+    "10-south-housing-backwall": {
+      "faces": 40,
+      "finalTriangles": 2880,
+      "trianglesAddedByConforming": 42
+    },
+    "11-south-housing-transfer-slab": {
+      "faces": 20,
+      "finalTriangles": 440,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

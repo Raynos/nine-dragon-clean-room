@@ -1,0 +1,403 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide actual native scene geometry CPU depth raster, recorded source camera, current native desktop cell and conservative cover masking; no live shader or gameplay; actual GLBs isolated separately.",
+  "results": {
+    "archive-wide-2000ms": {
+      "sourceVisibleStockPixels": 568,
+      "candidatePixels": 555,
+      "stockPixelsRevealingExistingDepth": 13,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 324,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 252,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 72
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-masks": {
+      "sourceVisibleStockPixels": 3538,
+      "candidatePixels": 3473,
+      "stockPixelsRevealingExistingDepth": 65,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 2069,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 591,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 781,
+        "10": 521,
+        "11": 176
+      },
+      "nearOrCoveredTargetsHeld": 3
+    },
+    "inspection-masks-long-girder300": {
+      "sourceVisibleStockPixels": 11973,
+      "candidatePixels": 11913,
+      "stockPixelsRevealingExistingDepth": 60,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 7544,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 2991,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 3343,
+        "11": 1210
+      },
+      "nearOrCoveredTargetsHeld": 7
+    },
+    "golden-own-window": {
+      "sourceVisibleStockPixels": 2556,
+      "candidatePixels": 2491,
+      "stockPixelsRevealingExistingDepth": 65,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 1625,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 351,
+        "4": 279,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 724,
+        "11": 271
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-tea-hill": {
+      "sourceVisibleStockPixels": 2553,
+      "candidatePixels": 2534,
+      "stockPixelsRevealingExistingDepth": 19,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 1088,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 588,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 356,
+        "11": 144
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-tea-hill-columns297": {
+      "sourceVisibleStockPixels": 18852,
+      "candidatePixels": 18627,
+      "stockPixelsRevealingExistingDepth": 227,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 8097,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 4592,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 2490,
+        "11": 1015
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-whole-city": {
+      "sourceVisibleStockPixels": 63,
+      "candidatePixels": 58,
+      "stockPixelsRevealingExistingDepth": 5,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 19,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 13,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 3,
+        "11": 3
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "zone-hanging-village": {
+      "sourceVisibleStockPixels": 1396,
+      "candidatePixels": 1356,
+      "stockPixelsRevealingExistingDepth": 40,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 647,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 428,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 219
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-hanging-village-columns6": {
+      "sourceVisibleStockPixels": 8427,
+      "candidatePixels": 8116,
+      "stockPixelsRevealingExistingDepth": 311,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 3712,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 2866,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0,
+        "11": 846
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "zone-low-bridge": {
+      "sourceVisibleStockPixels": 10322,
+      "candidatePixels": 10110,
+      "stockPixelsRevealingExistingDepth": 212,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 6358,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 4088,
+        "2": 1000,
+        "3": 0,
+        "4": 0,
+        "5": 79,
+        "6": 274,
+        "7": 46,
+        "8": 234,
+        "9": 637,
+        "10": 0,
+        "11": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-low-bridge-columns212": {
+      "sourceVisibleStockPixels": 19996,
+      "candidatePixels": 19598,
+      "stockPixelsRevealingExistingDepth": 398,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 11543,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 9718,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 739,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 1086,
+        "10": 0,
+        "11": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-lower-bay1668": {
+      "sourceVisibleStockPixels": 8534,
+      "candidatePixels": 8525,
+      "stockPixelsRevealingExistingDepth": 9,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 4576,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 3222,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 537,
+        "7": 148,
+        "8": 669,
+        "9": 0,
+        "10": 0,
+        "11": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    }
+  },
+  "photos": [
+    {
+      "file": "matched-archive-wide-2000ms.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "f968a6fe1264f4fe3b59e52ed2351ee769d00510250ea3bbc999330a10ba6be1"
+    },
+    {
+      "file": "matched-golden-masks.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "dec1e6c58515b529f5c05b1e75daaac44e47d905b0999c1497b5569fcbe4a0f0"
+    },
+    {
+      "file": "matched-golden-own-window.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "c23405bb0ffaeff8e27ef174abb5815ff5acaf4d07037a4564a0665ae1bae578"
+    },
+    {
+      "file": "matched-golden-tea-hill.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "671770e69aac238f9ecbb70a627ee0e37b0bc98315298560574abeeb3b94e5ff"
+    },
+    {
+      "file": "matched-golden-whole-city.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "a37c4259f424649a85636d0a9943299735b42352ed6a1bf7624333ccca3aa23d"
+    },
+    {
+      "file": "matched-inspection-hanging-village-columns6.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "0d9d9e43ad8d219f4a4e7b098d5385d6d5c0b215f644fb9352d8ac9c8d0210b7"
+    },
+    {
+      "file": "matched-inspection-low-bridge-columns212.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "014f6c5b795c7621c0de21579f0b98eb2225c387e1bdc16540a211a51740da9f"
+    },
+    {
+      "file": "matched-inspection-lower-bay1668.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "96073688969a5898079695d3fcf772580aeefe64eeaaf1c8f8b3c7ee27dac791"
+    },
+    {
+      "file": "matched-inspection-masks-long-girder300.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "23f8dff1401449a3a83ff9aed5db1c8750590bdb9515872cf6c6c1641fcc1fd8"
+    },
+    {
+      "file": "matched-inspection-tea-hill-columns297.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "dea146880cf39c8bff2ee9ebad72ccae6ae15449d85608d2e2a292c8167f7540"
+    },
+    {
+      "file": "matched-zone-hanging-village.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "b3ae6f264b1fd9f6f0e4d54d24d611a1f41941e16db7a6bfdc1b5b4860f1c145"
+    },
+    {
+      "file": "matched-zone-low-bridge.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "bf87ac39cf085fe798f38d9e82cbe118e812064900bad595ead7c8a3eef01089"
+    },
+    {
+      "file": "model-board-01.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "ea91a7b4828e957d1e43fa0f7fbf450a5c6d989d1980608d615365cb07bf41bd"
+    },
+    {
+      "file": "model-board-02.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "0a3755964e8c1d0e681c37756a86d9531b437292447590f2679d93a83d290dc6"
+    },
+    {
+      "file": "model-board-03.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "12557eea424a8884abd987bd6de581e4b1a704c65162e3f6f5b8d6ccd727336e"
+    },
+    {
+      "file": "model-board-04.jpg",
+      "dimensions": [
+        2040,
+        1062
+      ],
+      "sha256": "b06fab5bdeca712637b372cbadbaa26cb664bf78b215d6a4fd921b4d96d5ba7c"
+    }
+  ]
+}

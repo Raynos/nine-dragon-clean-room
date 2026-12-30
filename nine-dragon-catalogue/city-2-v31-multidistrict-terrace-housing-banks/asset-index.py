@@ -1,0 +1,9 @@
+"""Catalogue only actual unique representative models and separately exact candidate placement rows."""
+from pathlib import Path
+import json,gzip,sys
+P=Path(sys.argv[1]);f=json.load(gzip.open(P/'placements.json.gz'));r=json.load(open(P/'representatives.json'));fit=json.load(open(P/'fit-receipt.json'));q=json.load(open(P/'coverage-receipt.json'));rows=[]
+for x in r:
+ z=[a for a in f if a['design']==x['design']];s=x['source'];owners={(a['source']['piece'],a['source']['cell'],a['source']['row']) for a in z if a['pockets']}
+ rows.append({'file':x['file'],'sha256':x['sha256'],'source':{k:s[k] for k in ['piece','group','cell','row','meshHash','center','half','rot','paint']},'dimensionsM':[2*y for y in s['half']],'exampleTriangles':x['triangles'],'closedWatertight':x['closedManifold'],'actualGeometryRows':len(owners),'distinctStableOwners':len({k[0] for k in owners}),'actualMappedGeometryFaces':sum(bool(a['pockets']) for a in z),'inwardPocketCount':sum(len(a['pockets']) for a in z),'profile':z[0]['profile'],'scope':'Complete exact existing owner source-fit representative, geometry candidate only; not production integrated.'})
+out={'pin':'e6e76aec36c285e6da5d4933d765d9896be32165','uniqueGLBs':len(r),'priorQueueRows':q['priorRows'],'geometryMappedNativeRows':q['geometryOwners'],'geometryMappedStablePieces':q['geometryUniqueSourceOwners'],'materialOnlyNativeRows':q['actualMappedOwners']-q['geometryOwners'],'materialOnlyStablePieces':q['materialOnlyUniqueSourceOwners'],'geometryFaces':fit['retainedGeometryFaces'],'totalPockets':fit['retainedPockets'],'models':rows,'materialOnlyFamily':'12-south-housing-heavy-plinth (no safe physical relief; not counted as model)','integration':'placements.json.gz: exact per-face candidate, reapply current source stock cell and no/along/phase identity, never add new owner or change stock tops/near/collision.'}
+(P/'asset-index.json').write_text(json.dumps(out,indent=2)+'\n')

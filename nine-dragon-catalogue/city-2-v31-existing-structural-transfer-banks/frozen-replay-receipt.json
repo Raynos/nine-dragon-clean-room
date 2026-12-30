@@ -1,0 +1,13 @@
+{
+  "candidateSceneSHA256": "1358eff5cf04ff6e05f8e14b07ed3771fa2f3fd8db6f2b3c0ab6b71e99fd2d68",
+  "placementsCompressedSHA256": "e9b0e95a0b2253141dd29579b6fecf86566d1567ec814a834705ab4cffde4a26",
+  "placementsUncompressedSHA256": "a6dddd28febcc4d1069f44288b5fa59fc1a457b37f6bd7b3bdebddc3b30542f1",
+  "finalGeometryTriCount": 35112,
+  "nativeComparisonCount": 18,
+  "nativeComparisonsWithVisibleChanges": 15,
+  "exactOffTargetRGBAllZero": true,
+  "totalChangedRGBSamplesAcrossViews": 57683,
+  "totalOldProxySamplesRevealingDepthAcrossViews": 16225,
+  "modelPhotosAndContextPhotos": 19,
+  "scope": "All final native CPU comparisons use frozen current exact candidate geometry and whole-owner mask. Sum is camera samples across separate views, not a unique world area or actual gameplay."
+}
