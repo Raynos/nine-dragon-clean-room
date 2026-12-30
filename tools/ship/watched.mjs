@@ -4,7 +4,7 @@ import { spawn } from 'node:child_process';
 import { fstatSync } from 'node:fs';
 
 /** Ends with its starter, so that a slot that comes free is really free. */
-const LEASH = 'data:text/javascript,const up=process.ppid;setInterval(()=>{if(process.ppid!==up)process.exit(1)},2000).unref()';
+const LEASH = 'data:text/javascript,const up=process.ppid;setInterval(()=>{if(process.ppid!==up)process.exit(1)},200).unref()';
 const toFile = () => { try { return fstatSync(1).isFile(); } catch { return false; } };
 /** Many are begun in the background on purpose and have no parent from the start; so it is asked a little later who that is. */
 let parent = null;
