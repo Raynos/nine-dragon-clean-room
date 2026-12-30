@@ -64,10 +64,8 @@ export class BodySounds {
 
   /** On the first grounded picture the airborne legs may still be tucked up
    * or left at the take-off. The capsule already knows where it landed. */
-  private contact(feet: FootPlants, changed: number, speed: number, load: number, drop: number, onStep?: (event: Footfall) => void): void {
+  private contact(foot: FootPlants[Side], side: Side, speed: number, load: number, drop: number, onStep?: (event: Footfall) => void): void {
     const { hero: h, out } = this, landing = drop > 0;
-    const side = changed === 1 ? 'L' : changed === 2 ? 'R' : feet.L.y < feet.R.y ? 'L' : 'R';
-    const foot = feet[side];
     const at = landing && !foot.planted ? h.pos : foot;
     const { x, z } = at, from = at.y + .15;
     const hit = h.place?.phys.below(x, from, z, .65);
@@ -198,8 +196,13 @@ export class BodySounds {
     }
     this.down = h.grounded;
     if (feet && !cut) this.effort.update(dt, h, pace, push, landing);
-    if (feet && !cut && (landing || (changed && h.grounded && h.st === 'move' && pace > .4 && this.settle <= 0))) {
-      this.contact(feet, changed, pace, load, landing, onStep);
+    const plant = this.climb.plant(h, dt, !!cut, climb?.lead);
+    if (plant && climb?.lead) {
+      this.contact({ ...climb.lead, planted: true }, 'R', plant, load, 0, onStep);
+      this.settle = .11;
+    } else if (feet && !cut && (landing || (changed && h.grounded && h.st === 'move' && pace > .4 && this.settle <= 0))) {
+      const side = changed === 1 ? 'L' : changed === 2 ? 'R' : feet.L.y < feet.R.y ? 'L' : 'R';
+      this.contact(feet[side], side, pace, load, landing, onStep);
     }
     this.climb.update(h, dt, !!cut, climb);
     if ((feet === undefined && h.grounded && h.st === 'move' && pace > 1) || (h.st === 'wallrun' && !cut && !climb)) {

@@ -67,7 +67,7 @@ export class OneGame implements PlayedGame {
   private readonly speech = new Speaking();
   talkPose?: Game['talkPose'];
   private readonly launcher = new THREE.Vector3();
-  private readonly holds = { L: new THREE.Vector3(), R: new THREE.Vector3() };
+  private readonly holds = { L: new THREE.Vector3(), R: new THREE.Vector3(), lead: new THREE.Vector3() };
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
   /** where he is drawn */ readonly feet: Vec;
@@ -246,6 +246,7 @@ export class OneGame implements PlayedGame {
       const { bones, rig, sockets } = this.him;
       this.holds.L.setFromMatrixPosition((hero.st === 'wallrun' ? bones[rig.id.toeL] : sockets.gripL).matrixWorld);
       this.holds.R.setFromMatrixPosition((hero.st === 'wallrun' ? bones[rig.id.toeR] : sockets.gripR).matrixWorld);
+      if (hero.st === 'mantle') this.holds.lead.setFromMatrixPosition(bones[rig.id.toeR].matrixWorld);
     }
     this.sounds.update(dt, { eye: c.position, look: lens.look }, own || given ? null : this.him.anim.feet,
       hero.zip || hero.st === 'vault' ? this.launcher : undefined, climb ? this.holds : undefined);

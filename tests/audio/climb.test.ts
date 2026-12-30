@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BodySounds, type Moves } from '../../src/audio/body-sounds';
+import { BodySounds, type Footfall, type Moves } from '../../src/audio/body-sounds';
 import type { PlayOpts } from '../../src/audio/types';
 
 function climb(hz = 60) {
@@ -11,13 +11,34 @@ function climb(hz = 60) {
   const cues: { id: string; how?: PlayOpts }[] = [];
   const sound = new BodySounds(h, { play: (id, how) => cues.push({ id, how }), loop: () => {} }, () => true);
   const feet = { L: { ...h.pos, planted: false }, R: { ...h.pos, planted: false } };
-  const hands = { L: { ...h.pos, z: 116.77 }, R: { ...h.pos, z: 117.23 } };
+  const hands = { L: { ...h.pos, z: 116.77 }, R: { ...h.pos, z: 117.23 }, lead: { ...h.pos } };
+  const steps: Footfall[] = [];
   function frame(change: Partial<Moves> = {}, cut = false) {
     Object.assign(h, change);
-    sound.update(1 / hz, cut ? null : feet, undefined, undefined, 0, h.st === 'wallrun' ? feet : hands);
+    sound.update(1 / hz, cut ? null : feet, e => steps.push(e), undefined, 0, h.st === 'wallrun' ? feet : hands);
   }
-  return { lip, hands, feet, frame, hear: (what: string) => cues.filter(c => c.id === what) };
+  return { lip, hands, feet, steps, frame, hear: (what: string) => cues.filter(c => c.id === what) };
 }
+
+it.each([30, 60, 120])('the lead boot takes weight on the wet roof before he stands (%i Hz)', hz => {
+  const { lip, hands: { lead }, frame, hear, steps } = climb(hz);
+  frame({ st: 'hang', lip });
+  frame({ st: 'mantle' });
+  // The knee passes the lip on the outside. The toe only takes weight
+  // once over the tile, even if two renders catch the same plant.
+  Object.assign(lead, { x: lip.x + .04, y: lip.y + .052, z: 117.17 }); frame();
+  Object.assign(lead, { x: lip.x - .16, y: lip.y + .13 }); frame();
+  expect(steps).toHaveLength(0);
+  lead.y = lip.y + .061; frame();
+  const pos = { x: lead.x, y: lip.y, z: lead.z };
+  Object.assign(lead, { y: lip.y + .05, z: 117.2 });
+  for (let i = 0; i < hz / 4; i++) frame();
+  expect(steps).toHaveLength(1);
+  expect(steps[0]).toMatchObject({ pos, side: 'R', wet: true, surface: 'tile', landing: false });
+  expect(hear('step_tile')).toHaveLength(1);
+  expect(hear('step_tile')[0].how?.pos).toEqual(pos);
+  expect(hear('step_wet')).toHaveLength(1);
+});
 
 it.each([30, 60, 120])('the first hand catches the wet roof, then releases it only once (%i Hz)', hz => {
   const { lip, hands, frame, hear } = climb(hz);
@@ -37,6 +58,27 @@ it.each([30, 60, 120])('the first hand catches the wet roof, then releases it on
   frame(); frame({ st: 'move', lip: null });
   expect(hear('ledge_release')).toHaveLength(1);
   expect(hear('ledge_release')[0].how?.pos?.x).toBeCloseTo(lip.x);
+});
+
+it('the plant survives missing the high point of the arc on a slow frame', () => {
+  const { lip, hands: { lead }, frame, steps } = climb(22);
+  frame({ st: 'hang', lip });
+  // Measured on either side of the kiosk lip at Dragon Gate, 57 ms apart.
+  Object.assign(lead, { x: lip.x + .159, y: lip.y - .07 });
+  frame({ st: 'mantle' });
+  Object.assign(lead, { x: lip.x - .154, y: lip.y + .049 });
+  frame();
+  expect(steps).toHaveLength(1);
+  expect(steps[0].pos.x).toBeCloseTo(lead.x);
+});
+
+it('no extra step climbing down from above or after a cut', () => {
+  const { lip, hands: { lead }, frame, steps } = climb();
+  Object.assign(lead, { x: lip.x - .1, y: lip.y + .14 });
+  frame({ st: 'mantle', pos: { ...lip }, lip });
+  lead.y = lip.y + .05; frame();
+  frame({}, true); frame();
+  expect(steps).toHaveLength(0);
 });
 
 it('a cut while hanging forgets the hold without adding a slide', () => {

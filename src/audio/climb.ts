@@ -3,8 +3,9 @@ import type { Ground, Moves, Out } from './body-sounds';
 import type { Vec3 } from './types';
 
 export interface Face { x: number; z: number; nx: number; nz: number }
-/** The solved palms while hanging, the balls of the feet on a wall. */
-export interface Points { L: Vec3; R: Vec3 }
+/** The solved palms while hanging, the balls of the feet on a wall.
+ *  During a pull over a lip the lead boot takes the weight from his hands. */
+export interface Points { L: Vec3; R: Vec3; lead?: Vec3 }
 
 const distance = (a: Face, b: Vec3): number => (b.x - a.x) * a.nx + (b.z - a.z) * a.nz;
 const gap = (a: Face & Vec3, b: Vec3): number => Math.hypot(distance(a, b), a.y - b.y);
@@ -21,6 +22,9 @@ export class ClimbSounds {
   private palms = 0;
   private boots = 0;
   private quiet = 0;
+  private height: number | undefined;
+  private outside = 0;
+  private planted = false;
   constructor(private readonly out: Out, private readonly rains?: (x: number, y: number, z: number) => boolean) {}
 
   /** The contact belongs to the moving limb. Keep the point where it
@@ -45,6 +49,25 @@ export class ClimbSounds {
     const sound = hit.floor === 'metal' ? 'rail_pipe' : hit.floor === 'wood' ? 'table_tap' : 'ledge_grip';
     this.out.play(sound, { pos, volume: .28 + .34 * force, pitch: 1.19 - .13 * force });
     this.out.play('coat', { pos, volume: .45 + .38 * force, pitch: .97, delay: .022 });
+  }
+
+  /** Speed of the toe as it comes down inside the rim, relative to the
+   * support. Climbing down reverses the arc and never loads this boot. */
+  plant(h: Moves, dt: number, cut: boolean, toe?: Vec3): number {
+    const lip = h.st === 'mantle' && h.lip;
+    if (!lip || !toe || cut) {
+      this.height = undefined;
+      return 0;
+    }
+    const last = this.height, before = this.outside;
+    const y = this.height = toe.y - lip.y, d = this.outside = distance(lip, toe);
+    if (last === undefined) { this.planted = h.pos.y > lip.y - .12; return 0; }
+    if (this.planted || y > .086 || y < -.02 || d > -.04) return 0;
+    // The swing can pass its apex between two pictures. Count crossing
+    // the edge into support even if the toe didn't appear above it.
+    if (last <= .086 && before <= -.04) return 0;
+    this.planted = true;
+    return Math.min(6, Math.hypot(Math.max(0, last - y), .45 * (before - d)) / Math.max(.008, dt));
   }
 
   update(h: Moves, dt: number, cut: boolean, points?: Points): void {
