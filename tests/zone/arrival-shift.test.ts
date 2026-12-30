@@ -1,4 +1,7 @@
+import { PerspectiveCamera } from 'three/webgpu';
 import { expect, it } from 'vitest';
+import type { Fight } from '../../src/combat/fight';
+import { inFrame, notice } from '../../src/photos/notice';
 import { DAY } from '../../src/zone/clock';
 import type { Day } from '../../src/zone/neighbourhood/dragon-gate/day';
 import { Shift, shiftAt } from '../../src/districts/dragon-gate/shift';
@@ -17,6 +20,40 @@ it('the daily shift looks up at gliders and keeps the gaze available on the foll
   expect(w.look).toBeNull();
   expect(w.pose).toBe('fold');
   stop();
+});
+
+it('the west customers can sit for a picture until they see trouble', () => {
+  const scene = {}, crew = new Shift(), stop = crew.begin(scene);
+  const [group] = guestsIn(scene);
+  const customers = group!.sitters!;
+  expect(customers).toEqual(crew.west);
+  expect(customers).not.toContain(crew.seven);
+  const woman = customers[1]!, day = dayAt(36);
+  const camera = new PerspectiveCamera(40, 1, .08, 100);
+  camera.position.set(-10.6, 251.6, 118.1);
+  camera.lookAt(-13, 251.6, 118.1);
+  camera.updateMatrixWorld();
+  const fight = { time: 0, phys: { cast: () => null } } as unknown as Fight;
+  function frame(id?: string) {
+    crew.tick(day, camera.position, 1 / 60);
+    notice(fight, camera, true, false);
+    inFrame(fight)!.guests(customers, id);
+    fight.time += 1 / 60;
+  }
+  for (let i = 0; i < 70; i++) frame();
+  expect(woman.expression?.smile).toBeGreaterThan(.4);
+  expect(woman.gaze?.x).toBeCloseTo(camera.position.x);
+  expect(typeof woman.pose).toBe('function');
+  frame(woman.who.id);
+  expect(woman.gaze).toBeNull();
+  expect(woman.pose).toBe('listen');
+  day.thief = { x: -10.5, y: 250, z: 119 };
+  frame();
+  expect(woman.look).toBe(day.thief);
+  expect(woman.expression).toBeNull();
+  expect(woman.pose).toBe('points');
+  stop();
+  expect([...guestsIn(scene)]).toEqual([]);
 });
 
 it('Seven steps aside before the feet reach shoulder height and returns to her round without a jump', () => {

@@ -110,6 +110,8 @@ export interface Guests {
   carrying?: true;
   /** These walkers clear their looks on each turn and may follow a descending umbrella. */
   arrivals?: true;
+  /** Free hands in a staged group. The host resets gaze, expression and pose each tick. */
+  sitters?: readonly Live[];
   on: string; box: Box; wakes?: number; now(dt: number): readonly Live[]; /** they carry or play something together: nobody of them says a line of the street */ mute?: true }
 const guests = new WeakMap<object, Set<Guests>>();
 export const guestsIn = (scene: object): Iterable<Guests> => guests.get(scene) ?? [];

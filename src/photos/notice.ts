@@ -28,6 +28,11 @@ class Frame {
     this.until = Math.max(this.raised + .22, this.pressed + 1.66);
   }
 
+  guests(people: readonly Live[], speaker?: string): void {
+    // A thief, an arriving glider and anyone already speaking take priority.
+    for (const a of people) if (!a.look && !a.expression && speaker !== a.who.id) this.react(a);
+  }
+
   react(a: Live): void {
     if (a.far > 9 || a.stare || a.act || a.gaze || a.doing === 'run' || a.doing === 'hide') return;
     const t = this.fight.time, raised = t - this.raised < .22, click = t - this.pressed;

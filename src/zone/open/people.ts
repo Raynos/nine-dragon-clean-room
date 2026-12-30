@@ -115,6 +115,7 @@ export default {
           const now = g.now(dt);
           if (g.carrying) carriers.push(...now);
           if (g.arrivals && arrival.visible) for (const a of now) if (street.speaks?.id !== a.who.id) arrival.notice(a);
+          if (frame && g.sitters && now.length) frame.guests(g.sitters, street.speaks?.id);
           next.push(...now); if (g.mute) for (const a of now) mute.add(a);
         }
         /* (a story's people far off, on a phone: they say nothing of the street's) */ for (const a of afar.now()) { next.push(a); mute.add(a); }

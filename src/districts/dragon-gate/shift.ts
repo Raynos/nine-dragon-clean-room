@@ -142,7 +142,7 @@ export class Shift {
   };
   begin(scene: object): () => void {
     const box = { min: { x: -15, y: 226, z: 85 }, max: { x: 10, y: 254, z: 147 } };
-    return brings(scene, { on: 'dragon-gate', box, wakes: 40, mute: true, arrivals: true, now: () => this.live });
+    return brings(scene, { on: 'dragon-gate', box, wakes: 40, mute: true, arrivals: true, sitters: this.west, now: () => this.live });
   }
   tick(day: Day, hero: Vec, dt: number, glide?: Vec): void {
     const { carry: q, life, time, bounced, thief } = day;
@@ -157,6 +157,7 @@ export class Shift {
     puts(this.vendor, place(4.4, 119.78, Math.PI, 231.58), dt, bounced ? 'flings' : 'calls', undefined, bounced ? hero : null);
     puts(this.keeper, place(7.35, 108.25, .5, 226.03), dt, day.life.read(FRUIT)?.result ? 'bowl' : 'over');
     for (const [i, w] of this.west.entries()) {
+      w.gaze = w.expression = null;
       const z = 111.1 + i * 7;
       const sees = thief && Math.abs(thief.z - z) < 7;
       puts(w, place(-13.02, z, Math.PI / 2), dt, sees ? 'points' : i ? 'listen' : 'fold', undefined, sees ? thief : null);
