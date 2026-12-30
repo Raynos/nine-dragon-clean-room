@@ -28,7 +28,15 @@ import type { Land } from './land';
 import { roomOf } from './cut';
 import { Painted, signed, type Site } from './painted';
 
-const meets = (id: CellId, { min, max }: Box, more = 0): boolean => { const c = cellMid(id), h = M.cellSize / 2 + more; return (['x', 'y', 'z'] as const).every((a) => c[a] - h < max[a] && c[a] + h > min[a]); };
+// Red Door has 748 covers. Decode each cell once, then test all of its boxes
+// against those same bounds. Shared faces alone never change the next cell.
+const meets = (id: CellId, more = 0) => {
+  const { x, y, z } = cellMid(id), h = M.cellSize / 2 + more;
+  return ({ min, max }: Box): boolean =>
+    x - h < max.x && x + h > min.x &&
+    y - h < max.y && y + h > min.y &&
+    z - h < max.z && z + h > min.z;
+};
 /** ticks */ const AWAITED = 90 * 60;
 interface Him { pos: Vec; vel: Vec; grounded: boolean; dead: boolean }
 
@@ -42,7 +50,7 @@ export class CityGround {
   private readonly hidden = new Map<string, readonly Box[]>();
   /** Is a piece of this cell hidden? The boxes that touch the cell are picked out once: most cells touch none, and one has up to 5,000 pieces */
   private bareIn(id: CellId, hidden: ReadonlyMap<string, readonly Box[]> = this.hidden): (b: BoxCol) => boolean {
-    const l: Box[] = []; for (const all of hidden.values()) for (const box of all) if (meets(id, box, 0.01)) l.push(box); if (!l.length) return () => false;
+    const l: Box[] = [], touches = meets(id, 0.01); for (const all of hidden.values()) for (const box of all) if (touches(box)) l.push(box); if (!l.length) return () => false;
     return (is) => { const b = is.was ?? is; let s: ReturnType<typeof spread> | null = null; for (const box of l) { const { min, max } = box; if (b.x >= min.x && b.x <= max.x && b.y >= min.y && b.y <= max.y && b.z >= min.z && b.z <= max.z && inside(s ??= spread(b), box)) return true; } return false; };
   }
   /** How often that has changed, and what it was when a cell was made. A cell waits some ticks between being made and being put in: if a
@@ -73,7 +81,7 @@ export class CityGround {
     // that cut to the full cover leaves the open room and its physics alone.
     const settled = () => yes === this.hidden.has(by) && !(yes && covers.length && !this.hidden.get(by)?.length);
     const room = roomOf(by), cut = new Set(this.cells.holding('room', room)); if ((!covers.length && !cut.size) || settled()) return () => { /* it is so already */ };
-    const at = this.turns, then = new Map(this.hidden), its = this.cells.ids.filter((id) => cut.has(id) || covers.some((b) => meets(id, b))); if (yes) then.set(by, covers); else then.delete(by); yield;
+    const at = this.turns, then = new Map(this.hidden), its = this.cells.ids.filter((id) => cut.has(id) || (covers.length > 0 && covers.some(meets(id)))); if (yes) then.set(by, covers); else then.delete(by); yield;
     for (const id of its) if (this.drawing.has(id)) { did('streets'); this.drawing.readies(id, by, this.made(id, this.bareIn(id, then), { room, open: yes })); yield; }
     return () => {
       if (settled()) { this.drawing.unreadies(by); return; } this.turns++; if (cut.size && this.hidden.has(by) !== yes) this.phys.openRoom(room, yes); if (yes) this.hidden.set(by, covers); else this.hidden.delete(by);
@@ -90,14 +98,14 @@ export class CityGround {
   clears(id: string, boxes: readonly Box[] | null): void {
     const was = this.clear.get(id), by = `cleared ${id}`; if (!was && !boxes) return; const all = [...was ?? [], ...boxes ?? []]; this.turns++; if (was) this.nav.open(by);
     if (boxes) { this.clear.set(id, boxes); this.hidden.set(by, boxes); for (const { min, max } of boxes) this.nav.close(min, max, by); } else { this.clear.delete(id); this.hidden.delete(by); }
-    for (const c of this.cells.ids) if (all.some((b) => meets(c, b))) { this.changed.set(c, this.turns); this.far.again(c); if (this.drawing.has(c)) this.drawing.again(c, this.fresh(c)); this.painted?.again(c); }
+    for (const c of this.cells.ids) if (all.some(meets(c))) { this.changed.set(c, this.turns); this.far.again(c); if (this.drawing.has(c)) this.drawing.again(c, this.fresh(c)); this.painted?.again(c); }
     this.cleared.set(id, boxes); this.phys.refreshQueries();
   }
   /** is what stood there out of the city just now (`clears`)? For a district that has drawn something of its own on it */
   isOut(p: Vec): boolean { for (const all of this.clear.values()) for (const { min, max } of all) if (p.x >= min.x && p.x <= max.x && p.y >= min.y && p.y <= max.y && p.z >= min.z && p.z <= max.z) return true; return false; }
   /** s the game has stood still for ground that was late */ get late(): number { return this.stream.heldFor; }
   private constructor(readonly phys: Physics, readonly cells: Cells, readonly drawing: Drawing, seen: Seen | null, phone: boolean) {
-    this.cleared = new Cleared(phys, (boxes) => cells.ids.filter((id) => boxes.some((b) => meets(id, b))));
+    this.cleared = new Cleared(phys, (boxes) => cells.ids.filter((id) => boxes.some(meets(id))));
     this.place = new Place(phys);
     this.stream = new CellStream(this.place, { has: (id) => cells.has(id), load: async (id) => this.fresh(id) }, {
       add: (id, data) => { drawing.add(id, this.madeAt.get(id) === this.turns ? data as PageCell : this.fresh(id)); this.far.isNear(id, true); this.painted?.near(id, true); const t = this.ways?.tile(id); if (t) this.nav.put(id, t); },

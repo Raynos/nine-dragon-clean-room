@@ -1,5 +1,6 @@
 // What a district stands over goes out of the city in one picture, however many it took to make it ready (src/zone/city/stream.ts `hiding`)
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
+import * as space from '../../src/core/space';
 import { CityGround } from '../../src/zone/city/stream';
 import type { Card } from '../../src/zone/city/district';
 
@@ -11,6 +12,21 @@ const ground = (): { g: CityGround; log: string[] } => {
   return { g, log };
 };
 const card = (id: string, x: number): Card => ({ id, covers: [box(x)] } as unknown as Card);
+
+it('checks a cell once against many houses, leaving both neighbours that only touch the boundary alone', () => {
+  const { g, log } = ground();
+  Object.assign(g.cells, { ids: ['3,0,4', '4,0,4', '5,0,4'] });
+  const covers = Array.from({ length: 128 }, (_, i) => ({
+    min: { x: i / 2, y: 1, z: 1 }, max: { x: (i + 1) / 2, y: 2, z: 2 },
+  }));
+  const centres = vi.spyOn(space, 'cellMid');
+  try {
+    g.hides({ ...card('houses', 0), covers }, true);
+    expect(log).toEqual(['ready', 'shown']);
+    // Three cells for the change, then the one cell whose pieces are remade.
+    expect(centres.mock.calls.length).toBeLessThanOrEqual(4);
+  } finally { centres.mockRestore(); }
+});
 
 it('makes all ready, shows nothing of it until it is asked to, and then all of it', () => {
   const { g, log } = ground(), work = g.hiding(card('a', 1), true); let is = work.next(); while (!is.done) is = work.next(); const many = log.length; expect(many).toBeGreaterThan(1); expect(new Set(log)).toEqual(new Set(['ready']));
