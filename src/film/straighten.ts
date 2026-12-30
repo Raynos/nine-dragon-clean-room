@@ -55,6 +55,9 @@ export function straighten(ho: Hero, zhen: Hero) {
     if (t < AT_HATCH || when >= 1.01) return;
     const k = smooth(-.56, -.06, when);
     hold.low = lift.low = smooth(-.6, -.035, when) * smooth(.9, .33, when);
+    // While her fingers travel between contacts, let her palm trail
+    // the forearm. Both fitted grips retain their full orientation.
+    lift.loose = smooth(-.56, -.37, when) * smooth(-.06, -.2, when);
     hold.loose = smooth(.4, .54, when) * smooth(.99, .79, when);
     if (k) {
       hold.reach = smooth(1.01, .4, when);

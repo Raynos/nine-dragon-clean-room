@@ -72,6 +72,28 @@ it('puts two pads under the brim and the thumb against the fold through the whol
   expect(fit(STRAIGHT + 1.1)).toBeUndefined();
 });
 
+it('lets the wrist trail the reach at normal speed and on a late cut', () => {
+  const ho = make('ho'), zhen = make('zhen'), fit = straighten(ho.body, zhen.body);
+  const score = new Score(C02, { take: () => 1, length: () => 1 });
+  const zero = { x: 0, y: 0, z: 0 }, live = { aspect: 1.6, base: { ...zero, yaw: 0 }, hero: { pos: zero, facing: 0, vel: zero } };
+  const { rig, bones } = zhen.body;
+  const wrist = bones[rig.id.handR], fore = bones[rig.id.foreR];
+  for (const [fps, start] of [[24, AT_HATCH], [60, AT_HATCH], [30, STRAIGHT - 1]]) {
+    let bend = 0;
+    for (let i = 0; start + i / fps < STRAIGHT + .8; ++i) {
+      const t = start + i / fps;
+      ho.askew = 1 - smooth(STRAIGHT, STRAIGHT + .3, t);
+      ho.show(score.actor('ho', t, live), 1 / fps, zero, i === 0);
+      zhen.show(score.actor('zhen', t, live), 1 / fps, zero, i === 0, fit(t));
+      if (t < STRAIGHT - .53 || t > STRAIGHT - .22 && t < STRAIGHT + .51) continue;
+      const along = wrist.getWorldPosition(new Vector3()).sub(fore.getWorldPosition(new Vector3()));
+      const fingers = new Vector3(0, 1, 0).transformDirection(wrist.matrixWorld);
+      bend = Math.max(bend, along.angleTo(fingers));
+    }
+    expect(bend).toBeLessThan(1.02);
+  }
+});
+
 it('braces all five pads on the front of the carrier while his knees go', () => {
   const ho = make('ho'), zhen = make('zhen'), fit = straighten(ho.body, zhen.body);
   const score = new Score(C02, { take: () => 1, length: () => 1 });
