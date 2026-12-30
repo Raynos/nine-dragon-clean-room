@@ -134,11 +134,42 @@ function setback(bearing: number, r: number, angle: number, wide: number, deep: 
   return r + extra;
 }
 
+// Group the tall buildings in streets that turn together, interrupted by
+// saddles of lower roofs. One four-stage spire keeps its old bearing. All
+// are in front of the hills and project in metres from the moving camera.
+function skyline(): Offshore[] {
+  let seed = 756;
+  const next = (): number => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  const high: Offshore[] = [], axis = Math.atan2(.97, -.24);
+  const centre = { x: Math.cos(axis) * 2140, z: Math.sin(axis) * 2140, turn: axis - .32, seed: .939, pier: -1, part: -1 };
+  let base = 0;
+  for (const [height, width] of [[363, 83], [112, 60], [55, 34], [59, 5]]) {
+    high.push({ ...centre, base, high: height, wide: width, deep: width });
+    base += height;
+  }
+  for (let i = 1; i < 82; i++) {
+    const a = axis + i * TAU / 82, r = 2160 + next() * 250;
+    const ridge = .5 + .27 * Math.sin(a * 6) + .19 * Math.sin(a * 13 + .36);
+    const count = 2 + Math.floor(next() * 3), span = r * TAU / 82 / count;
+    const turn = a + (next() - .5) * .97;
+    for (let j = 0; j < count; j++) {
+      const way = a + (j + .5 - count * .5) * span / r, metres = r + (next() - .5) * 96;
+      const lot = { x: Math.cos(way) * metres, z: Math.sin(way) * metres, turn, seed: next(), pier: -1, part: -1 };
+      const wide = Math.min(72, span * (.61 + .22 * next())), deep = 33 + next() * 35;
+      const floors = 17 + next() * 28 + (28 + next() ** 2 * 77) * ridge;
+      const h = 3.4 * Math.floor(floors);
+      high.push({ ...lot, base: 0, high: h, wide, deep });
+      if (h > 226 && next() > .39) high.push({ ...lot, base: h, high: 9 + next() * 22, wide: wide * .68, deep: deep * .73 });
+    }
+  }
+  return high;
+}
+
 /** Factories and warehouses on the shore, then clusters of housing on
  * longer streets up the hillside. Owners of neighbouring lots build to
  * the same line. The nearer rows are the same on a phone. */
 function blocks(phone: boolean): Offshore[] {
-  const all = seawall();
+  const all = seawall().concat(skyline());
   let seed = 2142;
   const next = (): number => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   for (let row = 0; row < (phone ? 9 : 15); row++) {
@@ -192,7 +223,7 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const p = positionGeometry.mul(plot.xyz), place = sailing(at, p, turn, tide);
   const clip = (cameraProjectionMatrix as N).mul(cameraViewMatrix.mul(vec4(place, 1)));
   m.vertexNode = vec4(clip.xy, reversed ? 0 : clip.w, clip.w);
-  const normal = rotate(normalGeometry), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).toVar('plantRoom');
+  const normal = rotate(normalGeometry), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).mul(step(-.5, turn.w)).toVar('plantRoom');
   const to = place.toVarying().sub(cameraPosition), dist = length(to), east = dot(normal, sun);
   const lit = max(0, east), side = abs(normalGeometry.z), kind = fract(at.w.mul(57.77));
   const x = p.x.mul(normalGeometry.z).sub(p.z.mul(normalGeometry.x)), y = p.y.add(plot.y.mul(.5));

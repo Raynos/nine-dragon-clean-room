@@ -24,6 +24,7 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   const shader = b.fragmentShader as string;
   expect(shader.includes('waterline')).toBe(true);
   expect(shader.includes('shorePosition')).toBe(true);
+  expect(shader.includes('headlandHeight')).toBe(true);
   expect(shader.includes('ferryImage')).toBe(true);
   expect(shader.includes('textureSample')).toBe(false);
   // The tiny rooms on top are pumps and lift gear. They used to carry
@@ -38,6 +39,35 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   expect(wall.includes('plantRoom')).toBe(true);
   expect(wall.includes('textureSample')).toBe(false);
   bank.geometry.dispose(); bank.material.dispose(); day.dispose();
+});
+
+it('puts the skyline and stepped spire at the same world positions at both levels of detail', () => {
+  const day = new Day();
+  const horizon = (phone: boolean): number[][] => {
+    const bank = oppositeBank(day['way'], day['under'], day['far'], phone), g = bank.geometry;
+    const p = g.getAttribute('iHarbour'), s = g.getAttribute('iPlot');
+    const towers: number[][] = [];
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), z = p.getZ(i), y = p.getY(i), h = s.getY(i);
+      if (Math.hypot(x, z) > 2030) towers.push([x, z, y - h / 2, y + h / 2, s.getZ(i)]);
+    }
+    g.dispose(); bank.material.dispose();
+    return towers;
+  };
+  const all = horizon(false);
+  expect(all.length).toBeGreaterThan(170);
+  expect(horizon(true)).toEqual(all);
+  const peak = all.reduce((a, b) => a[3] > b[3] ? a : b);
+  expect(peak[3]).toBeGreaterThan(530);
+  expect(peak[0] / peak[1]).toBeCloseTo(-.24 / .97, 4);
+  const spire = all.filter(t => t[0] === peak[0] && t[1] === peak[1]).sort((a, b) => a[2] - b[2]);
+  expect(spire.length).toBeGreaterThanOrEqual(4);
+  expect(spire[0][2]).toBeCloseTo(0);
+  for (let i = 1; i < spire.length; i++) {
+    expect(spire[i][2]).toBeCloseTo(spire[i - 1][3]);
+    expect(spire[i][4]).toBeLessThan(spire[i - 1][4]);
+  }
+  day.dispose();
 });
 
 it('admits the whole bank behind the opening in one batch and leaves depth to the street', () => {
