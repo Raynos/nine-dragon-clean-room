@@ -52,6 +52,9 @@ export class SkyLights {
     g.setDrawRange(0, 0);
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(-18, 269, 92), 67);
     this.mesh.visible = false;
+    // The first streamed positions are a dummy quad. A static occlusion
+    // box fitted to them would erase the next volley during a turn.
+    this.mesh.frustumCulled = false;
     this.mesh.name = 'Dragon Gate, festival sky';
     this.mesh.renderOrder = 2;
   }

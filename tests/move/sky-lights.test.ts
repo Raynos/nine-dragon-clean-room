@@ -5,6 +5,8 @@ it.each([false, true])('draws both volleys within the same buffer, sleeping betw
   const lights = new SkyLights(phone), { mesh } = lights;
   const eye = { x: 3, y: 263, z: 114 };
   expect(mesh.visible).toBe(false);
+  // A degenerate warm-up quad is not the bounds of the live stream.
+  expect(mesh.frustumCulled).toBe(false);
   lights.warm();
   lights.advance(.03, eye);
   expect(mesh.visible).toBe(true);

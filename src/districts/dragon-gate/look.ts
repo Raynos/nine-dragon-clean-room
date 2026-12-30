@@ -12,6 +12,8 @@ import { artThings } from './art';
 import { card } from './card';
 import { Carp } from './carp';
 import { ClothLight } from '../../hero/cloth-light';
+import { seeThrough } from '../../look/transparent';
+import { SkyLights } from './sky-lights';
 import { WishLights } from './wish-lights';
 import { Festival } from './wish-sounds';
 import { SquareDay } from './day-look';
@@ -53,7 +55,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   // Let the leader come up from the gallery through the title's glide
   // into the player's lens. The lower walk sees the rest of the school.
   const school = new Carp(phone, -2.34), pilot = lamps.length;
-  const wishes = new WishLights(phone);
+  const wishes = new WishLights(phone), sky = new SkyLights(phone);
   lamps.push({ at: [-3, 252, 110], colour: [1, .245, .065], power: 164, reach: 10, kind: 'lamp' });
   const banks = lamps.length;
   for (const _ of wishes.points) lamps.push({ at: [1, 237, 114], colour: [1, .303, .083], power: 51, reach: 12, kind: 'lamp' });
@@ -73,6 +75,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     begin(game) {
       comes ??= aloft(up);
       hero = () => game.hero.pos;
+      seeThrough(game.scene, sky.mesh.material);
       const source = spill = new ClothLight(game.scene, game.fight.phys);
       const festival = sounds = new Festival((id, at) => game.sound(id, at));
       const lower = onShow(game.scene, {
@@ -83,8 +86,10 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
         get ready() { return !wishes.flow.running; },
         get rising() { return wishes.flow.age < 14.4; },
         scatter: () => school.scatter(),
+        salute: bank => sky.flow.salute(bank),
         release: at => {
           if (!wishes.release()) return;
+          sky.warm();
           festival.trigger(at);
           game.sound('gong', { x: -4, y: 244, z: 116 });
         },
@@ -96,20 +101,21 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
         },
-        draw() { dance.draw(); }, stop() { hero = sounds = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { hero = sounds = undefined; sky.clear(); source.end(); spill = undefined; lower(); dance.stop(); stop(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
-    things: [school.mesh, wishes.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
+    things: [school.mesh, wishes.mesh, sky.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
     draw(dt, eye, covered) {
       draw(eye);
       const at = hero?.();
       school.advance(dt, at, covered);
       wishes.advance(dt, at, school.leader, covered);
-      if (at && !covered) spill?.draw(dt, at, school.lights, wishes.flow.running ? wishes.flow.all : []);
+      if (!covered) sky.advance(dt, eye, sounds?.sky);
+      if (at && !covered) spill?.draw(dt, at, school.lights, wishes.flow.running ? wishes.flow.all : [], sky.flow.shells);
       else spill?.cover();
       if (!covered) sounds?.draw(dt, eye, school.lamp, wishes.flow);
     },
-    end() { spill?.end(); school.dispose(); wishes.dispose(); },
+    end() { sky.dispose(); spill?.end(); school.dispose(); wishes.dispose(); },
   };
 };
