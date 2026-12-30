@@ -8,6 +8,9 @@ import { Effort } from './effort';
 import { ClimbSounds, type Face, type Points } from './climb';
 import { Canopy } from '../move/canopy';
 
+/** Position of the wooden handle and seconds to contact with the belt. */
+export interface Fold { readonly at: Vec3; readonly left: number }
+
 export interface Moves {
   readonly st: MoveState; readonly grounded: boolean;
   readonly vel: Vec3; readonly pos: Vec3; readonly facing?: number;
@@ -54,6 +57,7 @@ export class BodySounds {
   private readonly climb: ClimbSounds;
   private readonly canopy = new Canopy();
   private rainLeft = .084;
+  private crook = -1;
   constructor(private readonly hero: Moves, private readonly out: Out, private readonly rains?: Rain) {
     this.top = hero.pos.y;
     this.last = { ...hero.pos };
@@ -161,7 +165,7 @@ export class BodySounds {
   }
 
   /** Omit feet on a simulation with no rig. Pass null while a film owns the pose. */
-  update(dt: number, feet?: FootPlants | null, onStep?: (event: Footfall) => void, wrist?: Vec3, yaw = 0, climb?: Points): void {
+  update(dt: number, feet?: FootPlants | null, onStep?: (event: Footfall) => void, wrist?: Vec3, yaw = 0, climb?: Points, fold?: Fold): void {
     const { hero: h, out } = this, load = h.heavy ?? 0, pace = Math.hypot(h.vel.x, h.vel.z), falls = !h.grounded && (h.st === 'move' || h.st === 'dive' || h.st === 'stun' || h.st === 'airdash' || h.st === 'vault');
     const mask = feet ? (feet.L.planted ? 1 : 0) | (feet.R.planted ? 2 : 0) : 3;
     const changed = mask & ~this.planted;
@@ -177,9 +181,18 @@ export class BodySounds {
       // Both recorded openings crest 100–120 ms in. The ribs spring
       // out between 154 and 318 ms, after the handle clears his head.
       if (h.st === 'glide') out.play('umbrella_open', { delay: .13 });
-      if (this.was === 'glide') out.play('umbrella_close', { volume: 0.7 });
+      if (this.was === 'glide' && !cut) {
+        if (fold) out.play('umbrella-fold', { pos: fold.at });
+        else out.play('umbrella_close', { volume: .7 });
+      }
       this.was = h.st;
     }
+    // The brush of the jacket precedes the wooden click by 120 ms.
+    // Follow the actual closing pose so another move cancels the cue.
+    const left = cut || !fold ? -1 : fold.left;
+    if (this.crook > .12 && left <= .12 && left >= 0 && fold)
+      out.play('umbrella-belt', { pos: fold.at });
+    this.crook = left;
     this.settle -= dt;
     // He falls from the highest point since he last had hold of something.
     let landing = 0;

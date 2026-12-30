@@ -23,6 +23,38 @@ function rig(hz: number, wet = false) {
   return { body, h, hold, count: (id: SfxId) => events.filter(e => e.id === id) };
 }
 
+it('hears the silk at landing and the crook at the left hip only when it reaches the sash', () => {
+  for (const cancel of [false, true]) {
+    const r = rig(30);
+    r.hold(1,-2.6,.8);
+    r.h.grounded = true;
+    r.h.st = 'move';
+    for (let j = 1; j <= 38; j++) {
+      const at = { x: -4+j*.01, y: 257-j*.03, z: 12 };
+      const fold = cancel && j >= 15 ? undefined : { at, left: .984-j/30 };
+      r.body.update(1/30, undefined, undefined, undefined, 0, undefined, fold);
+    }
+    expect(r.count('umbrella_close')).toHaveLength(0);
+    expect(r.count('umbrella-fold').map(e => e.o?.pos?.x)).toEqual([-3.99]);
+    const hooks = r.count('umbrella-belt');
+    expect(hooks).toHaveLength(cancel ? 0 : 1);
+    if (!cancel) expect(hooks[0]!.o?.pos?.x).toBeCloseTo(-3.74, 1);
+  }
+});
+
+it('keeps the quick in-flight release and loads distinct landing takes with fallback voices', () => {
+  const r = rig(30);
+  r.hold(1,-2.6,.8);
+  r.h.st = 'dive';
+  r.hold(1,-12,.7);
+  expect(r.count('umbrella_close')).toHaveLength(1);
+  for (const id of ['umbrella-fold','umbrella-belt'] as const) {
+    expect(r.count(id)).toHaveLength(0);
+    expect(new Set(takes('effects', RECORDED[id]?.[0] ?? '')).size).toBe(3);
+    expect(RECIPES[id].ref).toBeGreaterThan(3);
+  }
+});
+
 it('the windward panel follows the motion across the listener and settles without a speed change', () => {
   const r = rig(60);
   const right = r.hold(9.6, -2.6, 1.7);

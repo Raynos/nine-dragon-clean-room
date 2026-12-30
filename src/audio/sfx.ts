@@ -306,6 +306,17 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ dur: 0.2, a: 0.01, peak: 0.35, color: 'p', type: 'lowpass', f: 2200, f2: 400, q: 1 });
     click(s, 0.15, 2400, 0.25, 0.02);
   } },
+  'umbrella-fold': { g: .61, sp: .49, ref: 5.2, fn: s => {
+    click(s, .061, 3420, .149, .017);
+    s.noise({ t: .086, dur: .31, a: .08, peak: .278, color: 'p', type: 'lowpass', f: 3850, f2: 510, q: .86 });
+    for (const t of [.241,.331,.37]) click(s,t,rand(1350,3270),.09,.022);
+    thump(s,.375,185,83,.115,.204);
+  } },
+  'umbrella-belt': { g: .46, sp: .77, ref: 4.8, fn: s => {
+    s.noise({ t: .02, dur: .25, a: .08, peak: .107, color: 'b', type: 'bandpass', f: 2490, f2: 870, q: .93 });
+    click(s,.119,1740,.102,.02);
+    thump(s,.124,369,152,.074,.159);
+  } },
   'umbrella-strain': { g: .58, sp: 1.16, ref: 4.5, fn: s => {
     s.noise({ dur: .49, a: .068, color: 'b', type: 'bandpass', f: 310, f2: 177, f3: 278, sw: .32, peak: .173, q: 1.1 });
     thump(s, .114, 147, 83, .11, .137);

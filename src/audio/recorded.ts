@@ -17,6 +17,8 @@ export const RECORDED: Partial<Record<SfxId, readonly [take: string, lift: numbe
   'wet-snap': ['wet-snap', 1],
   'sky-burst': ['sky-burst', 1.5], 'sky-spark': ['sky-spark', 2.6],
   'umbrella-strain': ['umbrella-strain', 3.5],
+  'umbrella-fold': ['umbrella-fold', 3.5],
+  'umbrella-belt': ['umbrella-belt', 5],
   duel_breath: ['one-duel_breath', 3], duel_touch: ['one-duel_touch', 4], duel_roll: ['one-duel_roll', 3], duel_point: ['one-duel_point', 4],
   door: ['door-steel', 0.3], lift: ['lift-run', 8.1], wall_crack: ['wall-crack', 1.4], wall_fall: ['wall-fall', -1.0], tower_fall: ['tower-fall', -1.4],
   ui_tap: ['menu-move', 6.3], ui_confirm: ['menu-pick', 5.8], ui_close: ['menu-back', 1.5],
@@ -43,7 +45,11 @@ export class Recorded {
       this.fetch('sky-burst');
       this.fetch('sky-spark');
     }
-    if (id === 'umbrella_open') this.fetch('umbrella-strain');
+    if (id === 'umbrella_open') {
+      this.fetch('umbrella-strain');
+      this.fetch('umbrella-fold');
+      this.fetch('umbrella-belt');
+    }
     const r = RECORDED[id];
     if (!r) return false;
     const all = this.got.get(id);

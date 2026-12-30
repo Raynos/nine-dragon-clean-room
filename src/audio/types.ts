@@ -7,6 +7,7 @@ export const SFX_IDS = [
   // player movement
   'step_stone', 'step_wet', 'step_wood', 'table_tap', 'pane_tap', 'step_metal', 'step_tile', 'step_dirt', 'jump', 'land', 'land_heavy', 'dodge', 'slide',
   'coat', 'inhale', 'ledge_grip', 'ledge_release', 'umbrella-strain', 'umbrella-rain',
+  'umbrella-fold', 'umbrella-belt',
   'cabin-slide', 'cabin-buffer', 'cabin-seal', 'cabin-truck', 'cabin-rain',
   'lantern-catch', 'lantern-bamboo', 'lantern-paper', 'lantern-fan', 'wet-snap',
   'sky-climb', 'sky-burst', 'sky-spark',

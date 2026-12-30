@@ -41,6 +41,7 @@ import { heroParts, partsOf, type Parts } from '../../src/yard/parts';
 import { Contact } from '../../src/yard/contact';
 import { SteelBlur } from '../../src/yard/effects';
 import type { Hero } from '../../src/hero/hero';
+import { SASH } from '../../src/hero/anim/stow';
 import { onTreads } from '../../src/hero/treads';
 import { works } from '../../src/core/works';
 import { offTheEdge } from './edge';
@@ -67,6 +68,7 @@ export class OneGame implements PlayedGame {
   private readonly speech = new Speaking();
   talkPose?: Game['talkPose'];
   private readonly launcher = new THREE.Vector3();
+  private readonly fold = { at: new THREE.Vector3(), left: 0 };
   private readonly holds = { L: new THREE.Vector3(), R: new THREE.Vector3(), lead: new THREE.Vector3() };
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
@@ -248,8 +250,14 @@ export class OneGame implements PlayedGame {
       this.holds.R.setFromMatrixPosition((hero.st === 'wallrun' ? bones[rig.id.toeR] : sockets.gripR).matrixWorld);
       if (hero.st === 'mantle') this.holds.lead.setFromMatrixPosition(bones[rig.id.toeR].matrixWorld);
     }
+    const { umbrella, anim } = this.him;
+    const folding = umbrella && anim.closing >= 0;
+    if (folding) {
+      this.fold.at.setFromMatrixPosition(umbrella.matrixWorld);
+      this.fold.left = SASH.hooked - anim.closing;
+    }
     this.sounds.update(dt, { eye: c.position, look: lens.look }, own || given ? null : this.him.anim.feet,
-      hero.zip || hero.st === 'vault' ? this.launcher : undefined, climb ? this.holds : undefined);
+      hero.zip || hero.st === 'vault' ? this.launcher : undefined, climb ? this.holds : undefined, folding ? this.fold : undefined);
     this.parts.draw?.(dt, k, this); this.view.draw(dt);
   }
   /** While the place is still covered: the men who stand there already get their heads and faces from the workers, as those get who come later. Made in the middle of a picture, twelve of them kept the page still for 1.5 s */
