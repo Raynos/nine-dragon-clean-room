@@ -30,7 +30,7 @@ export const LOOKS: Record<string, Look> = {
   fishmonger: { grain: .8, dirt: .45, wet: .35, sun: .55, round: 'scarf', light: 'lamp', hair: { root: [.016, .014, .014], tip: [.036, .034, .034], bound: [[0, 18, -88], [0, -40, -186]] } },
   cook: { grain: .8, dirt: .20, wet: .45, sun: .15, round: 'scarf', light: 'lamp', hair: { root: [.07, .067, .065], tip: [.15, .145, .14] } },
   // mission 1: the young guard, who wears a helmet, and the owner of the night market
-  ho: { grain: .8, dirt: .12, wet: .20, sun: .12, eyes: { brim: .46 }, round: 'scarf', light: 'lamp', rest: { browDownLeft: .14, browDownRight: .14 } },
+  ho: { hair: { root: [.011, .008, .006], tip: [.036, .021, .016] }, grain: .8, dirt: .12, wet: .20, sun: .12, eyes: { brim: .46 }, round: 'scarf', light: 'lamp', rest: { browDownLeft: .14, browDownRight: .14 } },
   'mrs-fong': { grain: .8, dirt: .06, wet: .10, sun: .20, round: 'collar', light: 'lamp', hair: { root: [.36, .345, .325], tip: [.70, .685, .655], bound: [[0, 18, -88], [0, -52, -140]] } },
   // the bosses and friends of missions 2 to 6
   kang: { cap: true, grain: .8, dirt: .05, wet: .10, sun: .15, round: 'collar', light: 'lamp', hair: { root: [.18, .176, .17], tip: [.68, .67, .65] } },

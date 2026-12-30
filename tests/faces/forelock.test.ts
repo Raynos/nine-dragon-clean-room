@@ -15,14 +15,22 @@ it('keeps the same locks on the brow when the close head arrives', () => {
   const tips = (close: boolean) => {
     const g = forelock(close), a = g.attributes;
     const out: string[] = [], locks = new Set<number>();
+    let lowest = Infinity, widest = 0;
     expect(g.index!.count / 3).toBeLessThan(close ? 1800 : 430);
     for (let i = 0; i < a.position.count; i++) {
       expect(a.skinIndex.getX(i)).toBe(1);
       expect(a.skinWeight.getX(i)).toBe(1);
       const lock = Math.round(a.strip.getZ(i) * 7);
       locks.add(lock);
-      if (a.strip.getY(i) === 1) out.push([a.position.getX(i), a.position.getY(i), a.position.getZ(i), lock].join('/'));
+      if (a.strip.getY(i) === 1) {
+        lowest = Math.min(lowest, a.position.getY(i));
+        if (i % 2) widest = Math.max(widest, a.position.getX(i) - a.position.getX(i - 1));
+        out.push([a.position.getX(i), a.position.getY(i), a.position.getZ(i), lock].join('/'));
+      }
     }
+    // A tapered tip leaves room for the rising brow on "please".
+    expect(lowest).toBeGreaterThan(.017);
+    expect(widest).toBeLessThan(.0006);
     // Readers see the same locks in both sizes, plus thread-thin
     // individual strands. A solid strand must not stand in for a lock.
     expect(locks).toEqual(new Set([0, 1, 2, 3, 7]));
