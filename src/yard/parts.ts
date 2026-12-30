@@ -38,8 +38,14 @@ let hands: Tailoring[] | null = null, turn = 0;
 interface Kept { /** its head's lists are `few` bytes here: see `small` */ m: Made; face: THREE.Texture; morphs: Few[]; normals: Few[] | null }
 /** A head as it waits for the next man of its role: four bytes a number, which is what it has on the chip. As a list out of a worker each took 16, some 15 MB at the square (25 December 2026) */
 export const small = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, (v as number[]).every((n) => Number.isInteger(n) && Math.abs(n) < 2 ** 31) ? Int32Array.from(v as number[]) : Float32Array.from(v as number[])])) as T;
-/** and as lists again, his own: create() goes on writing into them */
-export const large = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, Array.from(v as ArrayLike<number>)])) as T;
+/** Each wearer has his own lists. We know their full sizes already.
+ * Expanding these through the typed array iterator cost a whole picture
+ * over a handful of guards. */
+export const large = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => {
+  const part = v as ArrayLike<number>, values = new Array<number>(part.length);
+  for (let i = 0; i < part.length; i++) values[i] = part[i]!;
+  return [k, values];
+})) as T;
 const made = new Map<string, Promise<Kept | undefined>>();
 /** Undefined: there is no worker here, or it could not. create() then makes them itself, as it always has */
 export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): Promise<Parts | undefined> {

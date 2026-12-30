@@ -34,4 +34,14 @@ describe('a head made beforehand', () => {
     expect(back.idx).toEqual(g.idx); expect(back.si).toEqual([]); expect(back.pos).toEqual(g.pos.map(Math.fround)); back.pos.push(1); expect(kept.pos.length).toBe(3);
   });
   it('without a worker there are none, and the body makes its own', async () => { expect(await partsOf(CREW[0])).toBeUndefined(); });
+  it('restores independent writable geometry for two wearers of a cached head', () => {
+    const { head } = tailor(orderOf(CREW[0], 'npc')), cut = small(head.geo);
+    const a = large(cut), b = large(cut);
+    for (const k of Object.keys(b) as (keyof typeof b)[]) {
+      a[k][0] = -1e6;
+      a[k].push(0);
+      expect(Array.isArray(b[k])).toBe(true);
+      expect(b[k]).toEqual(head.geo[k].map(Math.fround));
+    }
+  });
 });
