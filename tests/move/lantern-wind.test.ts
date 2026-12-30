@@ -6,6 +6,7 @@ import { FallCam } from '../../src/move/fall-cam';
 import { box, floor, Hands, yard } from './hands';
 import { holdsWind, rideWind } from '../../src/zone/neighbourhood/dragon-gate/wind-ride';
 import { onShow } from '../../src/zone/neighbourhood/dragon-gate/show';
+import { FireSky } from '../../src/districts/dragon-gate/festival-sky';
 import type { Game, Playing } from '../../pages/one/types';
 
 async function opening(x = -10.3, z = 117.59) {
@@ -320,4 +321,52 @@ it.each([1.6, 390 / 844])('keeps the chest in frame through the bottom turn at a
     ride.stop();
     d.remove();
   }
+});
+
+it.each(['rise', 'return'])('the portrait lens picks up each %s shell before the sparks spread', async bank => {
+  const { d, h } = await opening();
+  const hero = Object.assign(h, { people: [] });
+  const cam = new SpringCamera(h.place.phys), lens = new FallCam(h, cam), aspect = 390 / 844;
+  const scene = {}, dt = 2 * M.tick;
+  const game = { hero, cam, hand: d.pad, scene, camera: { aspect } } as unknown as Game;
+  const first = bank === 'rise' ? 0 : 3;
+  const bankOf = new FireSky(true).shells.slice(first, first + 3);
+  const inView = [0, 0, 0];
+  let start = Infinity, now = 0;
+  const off = onShow(scene, { lamp: h.pos, scatter() {}, salute(which) { if (bank === which) start = now; } });
+  for (let j = 0; j < 60; j++) cam.update(dt, h.pos, aspect);
+  let ride!: Playing;
+  rideWind({ game, plays: p => { ride = p; return true; } });
+  for (let j = 0; j < 730; j++) {
+    if (bank === 'return' && j === 187) d.pad.tap('dodge');
+    if (bank === 'return' && j === 223) d.pad.tap('jump');
+    d.look.yaw = cam.yaw;
+    d.tick();
+    now = j * M.tick;
+    if (ride.tick(M.tick) === 'done') break;
+    if (j % 2) continue;
+    cam.gliding = h.st === 'glide';
+    lens.update(dt, aspect);
+    const old = { ...cam.shot };
+    cam.shot.boom *= ride.shot!.boom!;
+    cam.shot.rise += ride.shot!.rise!;
+    cam.shot.tilt += ride.shot!.tilt!;
+    cam.update(dt, h.pos, aspect);
+    Object.assign(cam.shot, old);
+    ride.draw?.(dt, 0);
+    const { yaw, pitch } = cam.look;
+    for (const [i, { delay, x, y, z }] of bankOf.entries()) {
+      if (now - start < delay || now - start >= delay + .5) continue;
+      const dx = x - cam.eye.x, dy = y - cam.eye.y, dz = z - cam.eye.z;
+      const along = -dx * Math.sin(yaw) - dz * Math.cos(yaw);
+      const over = dy * Math.cos(pitch) - along * Math.sin(pitch);
+      const across = dx * Math.cos(yaw) - dz * Math.sin(yaw);
+      const half = (along * Math.cos(pitch) + dy * Math.sin(pitch)) * Math.tan(cam.fov * Math.PI / 360);
+      if (Math.abs(across) < half * aspect * .89 && Math.abs(over) < half) inView[i]!++;
+    }
+  }
+  expect(Math.min(...inView), String(inView)).toBeGreaterThanOrEqual(12);
+  ride.stop();
+  off();
+  d.remove();
 });

@@ -49,7 +49,16 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
         // Let the shoulder clear the viewer's post before swinging
         // around it. A fast immediate turn can lose him on a phone.
         const start = -1.09 + out * (1 - smooth(0, .91, t));
-        const yaw = start + 1.37 * smooth(1.1, 3.72, t) + 1.21 * smooth(3.28, 5.9, t) - 1.49 * smooth(7.6, 10.26, t);
+        let yaw = start + 1.37 * smooth(1.1, 3.72, t) + 1.21 * smooth(3.28, 5.9, t) - 1.49 * smooth(7.6, 10.26, t);
+        // The narrow lens can only cover one burst at a time. Find
+        // the jade star on the way up, lead the gold over the arch.
+        const narrow = smooth(1.28, .47, game.camera?.aspect ?? 1.6);
+        if (narrow > 0) {
+          const again = wind.lifting ? smooth(249, 260, hero.pos.y) * smooth(0, 5, hero.vel.y) : Number(wind.caught);
+          const first = .21 * smooth(3.64, 4.24, t) * (1 - smooth(4.57, 5.65, t));
+          const second = -.32 * (1 - smooth(3.8, 4.81, t)) + .19 * smooth(4.1, 4.9, t) * (1 - smooth(5.08, 5.94, t));
+          yaw += narrow * (first + again * (second - first));
+        }
         const by = angDiff(cam.yaw, yaw) * (1 - Math.exp(-dt * 4.4));
         cam.leads(clamp(by, -1.93 * dt, 1.93 * dt));
       }
