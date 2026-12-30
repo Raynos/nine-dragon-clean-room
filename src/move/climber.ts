@@ -875,6 +875,14 @@ export class Climber extends Mover {
 
   // ---------------------------------------------------------------- the umbrella
   private get canOpen(): boolean { return this.umbrella && this.may('glide') && (this.stamina > 5 || this.last !== null); }
+  /** He has already asked to ride the wind. Open on reaching the
+   * updraft, subject to the same restrictions as a falling jump hold. */
+  takeWind(c: Controls): boolean {
+    if (this.st !== 'move' || this.grounded || !this.canOpen || this.airT < M.glideAir || this.vel.y >= 1.5) return false;
+    if (this.place.updraft(this.pos) <= 0) return false;
+    this.startGlide(c);
+    return true;
+  }
   protected override startGlide(c: Controls): void {
     c.consume('jump', 1); // the press that opened it must not fold it
     this.late = this.stamina <= 5;
