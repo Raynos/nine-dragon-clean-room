@@ -4,10 +4,12 @@ import { PerspectiveCamera, Scene, Vector3, type Mesh } from 'three/webgpu';
 import { expect, it, vi } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import { Cabin, FIRST } from '../../src/one/cabin';
+import { Aisle } from '../../src/one/aisle';
 import { shot } from '../../src/one/standing';
 import { speaksHere } from '../../src/one/speaking';
 
-vi.mock('../../src/one/crowds', () => ({ passengers: async () => ({ tick() {}, draw() {}, stop() {}, back() {} }) }));
+let aisle: Aisle;
+vi.mock('../../src/one/crowds', () => ({ passengers: async () => ({ aisle: aisle = new Aisle([]), tick() {}, draw() {}, stop() {}, back() {} }) }));
 vi.mock('../../src/one/standing', async (load) => ({ ...(await load<object>()), headed: async () => {} }));
 vi.mock('../../src/yard/parts', () => ({ partsOf: async () => undefined }));
 
@@ -66,6 +68,8 @@ it('offers the open bucket over the caption throughout the first line', async ()
     for (let i = 0; i < 180; i++) {
       room.tick(1 / 30); room.draw(1 / 30); scene.updateMatrixWorld();
       if (i < 15) continue;
+      // The audience follows the same moving rim as the lens.
+      expect(aisle.pail.distanceTo(rim.getWorldPosition(p))).toBeLessThan(.008);
       slip = Math.max(slip, bucket.getWorldPosition(p).distanceTo(grip.getWorldPosition(new Vector3())));
       tilt = Math.max(tilt, p.set(0, 1, 0).transformDirection(bucket.matrixWorld).angleTo(new Vector3(0, 1, 0)));
       for (const c of lenses) {

@@ -5,10 +5,11 @@ import { expect, it, vi } from 'vitest';
 import type { Extra, Game } from '../../pages/one/types';
 import { talkShown } from '../../src/game/talk-view';
 import { bucket, FIRST, PLACES } from '../../src/one/cabin';
+import { Aisle } from '../../src/one/aisle';
 import { keyAt } from '../../src/zone/city/key-light';
 import { Frame } from '../../src/zone/stories/as';
 
-vi.mock('../../src/one/crowds', () => ({ passengers: async () => ({ tick() {}, draw() {}, stop() {}, back() {} }) }));
+vi.mock('../../src/one/crowds', () => ({ passengers: async () => ({ aisle: new Aisle([]), tick() {}, draw() {}, stop() {}, back() {} }) }));
 vi.mock('../../src/one/standing', async (load) => ({ ...(await load<object>()), headed: async () => {} }));
 vi.mock('../../src/yard/parts', () => ({ partsOf: async () => undefined }));
 
