@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
-import { followLight, onShow, showIn } from '../../src/zone/neighbourhood/dragon-gate/show';
+import { followLight, onShow, showIn, followWishes } from '../../src/zone/neighbourhood/dragon-gate/show';
 import type { Live } from '../../src/crowd/view';
+import { lookout } from '../../src/actors/camera-lookout';
+import { finds } from '../../src/districts/dragon-gate/finds';
 
 const lamp = { x: -4.6, y: 253.8, z: 113 };
 const passer = (): Live => ({
@@ -38,4 +40,26 @@ it('uses only the show in this scene and survives disposal of a replaced distric
   expect(showIn(scene)?.lamp).toBe(lamp);
   now();
   expect(showIn(scene)).toBeUndefined();
+});
+
+it('keeps the five-second reward and skip for the view from the end of the telescope', () => {
+  const v = finds.views.find(v => v.id === 'opening')!;
+  const at = v.on!.at;
+  const film = lookout(v, at, followWishes);
+  const start = film.lens!(0)!;
+  expect(start.eye.x).toBeGreaterThan(-9.3);
+  expect(start.eye.y).toBeGreaterThan(251.2);
+  expect(start.look.pitch).toBeLessThan(-.55);
+  let previous = start.look;
+  for (let i = 1; i <= 200; i++) {
+    const shot = film.lens!(.025)!;
+    expect(Math.abs(shot.look.yaw - previous.yaw)).toBeLessThan(.012);
+    expect(Math.abs(shot.look.pitch - previous.pitch)).toBeLessThan(.018);
+    expect(film.tick(.025)).toBe(i === 200 ? 'done' : 'on');
+    previous = shot.look;
+  }
+  expect(previous.pitch).toBeGreaterThan(.21);
+  const skip = lookout(v, at, followWishes);
+  skip.skip!();
+  expect(skip.tick(.01)).toBe('done');
 });

@@ -11,6 +11,7 @@ import { insides } from './rooms-open';
 import { artThings } from './art';
 import { card } from './card';
 import { Carp } from './carp';
+import { WishLights } from './wish-lights';
 import { SquareDay } from './day-look';
 import { Dragon, Moves } from './dragon';
 import { MarketNet, marketNets } from './market-net';
@@ -50,18 +51,33 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   // Let the leader come up from the gallery through the title's glide
   // into the player's lens. The lower walk sees the rest of the school.
   const school = new Carp(phone, -2.34), pilot = lamps.length;
+  const wishes = new WishLights(phone);
+  lamps.push({ at: [-3, 252, 110], colour: [1, .245, .065], power: 41, reach: 10, kind: 'lamp' });
+  const banks = lamps.length;
+  for (const _ of wishes.points) lamps.push({ at: [1, 237, 114], colour: [1, .303, .083], power: 51, reach: 12, kind: 'lamp' });
   let hero: (() => Vec) | undefined;
-  return { ...drawn, lamps: [...lamps, { at: [-3, 252, 110], colour: [1, .245, .065], power: 41, reach: 10, kind: 'lamp' }],
+  return { ...drawn, lamps,
     ground: { ...drawn.ground, softs: marketNets() },
     carries(hands) {
       dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); });
       const a = school.lamp;
       hands.carry(pilot, a.x, a.y, a.z);
+      wishes.points.forEach((p, i) => {
+        hands.level(banks + i, p.power);
+        if (p.power > 0) hands.carry(banks + i, p.x, p.y, p.z);
+        else hands.carry(banks + i, 1, 215, 114);
+      });
     },
     begin(game) {
       comes ??= aloft(up);
       hero = () => game.hero.pos;
-      const lower = onShow(game.scene, school);
+      const lower = onShow(game.scene, {
+        get lamp() {
+          const p = wishes.points[0]!;
+          return p.power > .33 && p.y >= 251.8 && p.y < 259 ? p : school.lamp;
+        },
+        release: () => wishes.release(),
+      });
       const dance = new Dragon(game, dragon), stop = square.begin(game);
       return {
         tick(dt) {
@@ -73,8 +89,13 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
-    things: [school.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
-    draw(dt, eye, covered) { draw(eye); school.advance(dt, hero?.(), covered); },
-    end() { school.dispose(); },
+    things: [school.mesh, wishes.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
+    draw(dt, eye, covered) {
+      draw(eye);
+      const at = hero?.();
+      school.advance(dt, at, covered);
+      wishes.advance(dt, at, school.leader, covered);
+    },
+    end() { school.dispose(); wishes.dispose(); },
   };
 };

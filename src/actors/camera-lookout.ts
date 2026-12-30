@@ -6,7 +6,7 @@ import type { View } from '../zone/finds';
 
 const LOOK = { secs: 5, back: 3, up: 2.5, side: 0.7, fov: 55 } as const;
 
-export function lookout(v: View, at: Vec): Pick<Playing, 'tick' | 'stop' | 'skip' | 'lens'> {
+export function lookout(v: View, at: Vec, follow?: (at: Vec, t: number) => Lens): Pick<Playing, 'tick' | 'stop' | 'skip' | 'lens'> {
   let t = 0, over = 0, out = false;
   return {
     tick(dt) {
@@ -17,6 +17,7 @@ export function lookout(v: View, at: Vec): Pick<Playing, 'tick' | 'stop' | 'skip
     skip() { out = true; },
     lens(dt): Lens {
       t = Math.min(LOOK.secs, t + dt);
+      if (follow) return follow(at, t);
       const k = t / LOOK.secs, a = v.from + (v.to - v.from) * (k * k * (3 - 2 * k));
       const x = Math.sin(a), z = Math.cos(a);
       const eye = {

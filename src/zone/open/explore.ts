@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { cameraPosition, float, positionWorld, smoothstep, time, uv, vec3 } from 'three/tsl';
 import cityHours from '../../../story/city-hours.json';
 import { lookout } from '../../actors/camera-lookout';
+import { followWishes, showIn } from '../neighbourhood/dragon-gate/show';
 import type { Vec } from '../../core/hook';
 import type { Physics } from '../../core/physics';
 import { Rng } from '../../core/rng';
@@ -115,7 +116,9 @@ export default {
       if ('base' in holds) haul.finds({ id: visit.gear.next++, base: holds.base, grade: holds.grade, level }, at); tells();
     };
     const out = (v: View, at: Vec): void => {
-      o.plays({ hands: 'none', ...lookout(v, at) }, () => {
+      const launching = place === 'dragon-gate' && v.id === 'opening' && showIn(game.scene)?.release?.();
+      if (launching) game.sound('gong', { x: -4, y: 244, z: 116 });
+      o.plays({ hands: 'none', ...lookout(v, at, launching ? followWishes : undefined) }, () => {
         if (!keeps('view', v.id)) return; const level = haul.level, pay = { xp: errand('job', level).xp, coins: 0 }; visit.earner.take(pay); mmo.note({ type: 'found', name: v.name, word: 'Viewpoint', ...count('view') }); haul.gives(pay, v.name); tells();
       });
     };
