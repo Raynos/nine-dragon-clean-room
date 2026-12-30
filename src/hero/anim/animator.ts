@@ -7,6 +7,7 @@ import { Pose, Solver } from './pose';
 import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { Flow } from './flow';
+import { Suspension } from './suspension';
 import { BLOWS, MORE, hipsOf, poseBlow, type BlowName, type Blow, type Life, type Step } from './blows';
 import { oppose, release } from './opponent';
 import { CityMoves } from './city-moves';
@@ -201,6 +202,7 @@ export class Animator {
   /** True while the sword belongs in the hand; 0..1 how far the umbrella is open. */
   swordInHand = false; umbrella = 0;
   private reaching = 0;
+  private readonly hung = new Suspension();
   /** The face: morph weights and the jaw, eye and lid angles. */
   readonly face: Face;
   private readonly travellingFace: FacePose = {};
@@ -337,8 +339,9 @@ export class Animator {
     this.sinceLand = st.grounded ? this.sinceLand + dt : 0;
     const air = !stiff && !st.grounded && (m === 'move' || m === 'vault' || m === 'stun');
     this.wAir = damp(this.wAir, air ? 1 : 0, air ? 14 : 22, dt);
-    this.wGlide = damp(this.wGlide, m === 'glide' ? 1 : 0, m === 'glide' ? 17 : 9, dt);
-    this.wDive = damp(this.wDive, m === 'dive' ? 1 : 0, m === 'glide' ? 20 : 7, dt);
+    const folding = m === 'dive' && this.umbrella > .36;
+    this.wGlide = damp(this.wGlide, m === 'glide' || folding ? 1 : 0, m === 'glide' ? 17 : 9, dt);
+    this.wDive = damp(this.wDive, m === 'dive' && !folding ? 1 : 0, m === 'glide' ? 20 : 7, dt);
     this.wZip = damp(this.wZip, m === 'zip' ? 1 : 0, 16, dt);
     this.wDodge = damp(this.wDodge, m === 'dodge' ? 1 : 0, 22, dt);
     this.wClimb = damp(this.wClimb, m === 'climb' ? 1 : 0, 10, dt);
@@ -353,6 +356,10 @@ export class Animator {
     // Clear the brim with the folded shaft before releasing the runner.
     // On landing keep the folding ribs with his palm until it drops.
     this.reaching = m === 'glide' ? this.reaching + dt : 0;
+    if (m === 'glide') {
+      if (warped) this.hung.reset();
+      this.hung.step(dt, st.vel, sinF, cosF);
+    } else if (this.wGlide > .002) this.hung.reset();
     const drawn = this.reaching >= .094 ? .025 + .975 * ss(.154, .318, this.reaching) : 0;
     this.umbrella = m === 'glide' ? Math.max(this.umbrella, drawn) : damp(this.umbrella, 0, 15, dt);
     if (!st.grounded) { this.airT += dt; if (st.vel.y > this.lastVy + 3 && this.airT > 0.12) this.flip = 1; } else this.airT = 0;
@@ -1834,26 +1841,37 @@ export class Animator {
     }
   }
   private poseGlide(p: Pose, vf: number, vs: number, st: HeroState) {
-    const S = this.S, t = this.t, sway = Math.sin(t * 1.3) * 0.05, roll = clamp(-this.yawRate * 0.12 - vs * 0.02, -0.35, 0.35);
-    p.hips.set(0, 0, -0.03);
-    p.hipsRot.set(-0.1 + clamp(vf * 0.012, 0, 0.16), 0, roll + sway); p.spine.set(-0.04, 0, -roll * 0.3); p.chest.set(-0.08, 0, -roll * 0.3);
-    p.neck.set(0.05, 0, 0); p.head.set(0.12, 0, -roll * 0.3); p.shrugL = p.shrugR = 0.3;
+    const S = this.S, t = this.t, s = this.s;
+    const { fore, side, tension: pull } = this.hung;
+    const bank = clamp(-this.yawRate * .087 - vs * .018, -.32, .32);
+    const roll = bank + .56 * side + Math.sin(t * 1.3) * .032;
+    const curl = clamp(-st.vel.y / 26, 0, 1);
+    p.hips.set(.111 * s * side, .025 * s * pull, s * (-.03 + .125 * fore));
+    p.hipsRot.set(-.11 + clamp(vf * .012, 0, .16) - .55 * fore - .063 * pull, -.22 * bank, roll);
+    p.spine.set(-.04 + .076 * pull, .11 * bank, -roll * .24);
+    p.chest.set(-.08 + .129 * fore, .22 * bank, -roll * .24);
+    p.neck.set(.05, 0, 0);
+    p.head.set(.12 + .11 * curl, -.34 * bank, -roll * .39);
+    p.shrugL = p.shrugR = .3 + .195 * pull;
     S.trunk(p);
     // both hands on the umbrella's shaft over the head; legs trail and swing
-    const s = this.s;
-    S.dirFromChest(_blade.set(.03, 1, .058).normalize());
+    S.dirFromChest(_blade.set(.03 - .23 * side, 1, .058 + .16 * fore).normalize());
     S.dirFromChest(_edge.set(.3, 0, 1));
     // Fix the centres of both fists on the shaft. A wrist target leaves
     // the lower palm a hand's breadth clear of the handle in the turns.
-    S.hold(p, 'R', S.fromChest(-.025 * s, .692 * s, .243 * s, _hp), _blade, _edge);
+    S.hold(p, 'R', S.fromChest((-.025 - .016 * side) * s, (.692 + .013 * pull) * s, (.243 + .009 * pull) * s, _hp), _blade, _edge);
     p.handR.pole.set(-0.8, -0.2, 0.3); p.handR.curl = 1; p.handR.thumb = 0.9;
     S.dirFromChest(_edge.set(-.37, 0, 1));
     S.hold(p, 'L', _hp.addScaledVector(_blade, -.093 * s), _blade, _edge);
     p.handL.pole.set(.8, -.2, .3); p.handL.curl = 1; p.handL.thumb = .9;
-    S.leg(p, 'L', -0.08 + 0.1 * Math.sin(t * 1.3 + 1) - clamp(vf * 0.02, 0, 0.25), 0.05, 0.45 + 0.1 * Math.sin(t * 1.1));
-    S.leg(p, 'R', 0.2 + 0.1 * Math.sin(t * 1.3) - clamp(vf * 0.02, 0, 0.25), 0.04, 0.7 + 0.1 * Math.sin(t * 1.1 + 2));
-    p.footL.pitch = 0.6; p.footR.pitch = 0.5; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
-    void st;
+    const swing = .58 * fore - clamp(vf * .021, -.07, .25);
+    S.leg(p, 'L', -.08 + .087 * Math.sin(t * 1.3 + 1) + swing + .19 * pull,
+      .067 + .18 * side, .45 + .1 * Math.sin(t * 1.1) + .29 * pull);
+    S.leg(p, 'R', .21 + .09 * Math.sin(t * 1.3) + swing + .43 * pull,
+      .063 - .19 * side, .7 + .1 * Math.sin(t * 1.1 + 2) + .42 * pull);
+    p.footL.pitch = .62 - .24 * fore; p.footR.pitch = .49 - .26 * fore;
+    p.footL.yaw = p.footR.yaw = .16 * bank;
+    p.footL.spread = p.footR.spread = 0;
   }
 
   private poseDive(p: Pose, vs: number) {
