@@ -46,6 +46,8 @@ export class Rig {
 
 export class Flight {
   private wake = Infinity;
+  private out = Infinity;
+  private until = 0;
   private readonly fish = Array.from({ length: SCHOOL }, (_, i) => new Rig(i));
   private readonly fore = new Vector3();
   private readonly aft = new Vector3();
@@ -55,6 +57,25 @@ export class Flight {
   /** As the updraft opens for a rider the pilots clear the west side.
    * The lower circuit continues and the whole school stays in time. */
   scatter(): void { this.wake = 0; }
+  /** The deep current runs up the east of the well. The school folds
+   * its circuit along the sheltered gallery during the burst. A late
+   * opening stirs it again while the rider comes back through. */
+  part(): void {
+    if (this.out >= this.until + 3.4) { this.out = 0; this.until = 5.53; }
+    else this.until = Math.max(this.until, this.out + 3.97);
+  }
+
+  private alongGallery(r: Rig, k: number): void {
+    const a = r.at;
+    a.x -= (3.59 + .31 * smooth(246, 254, a.y) + .58 * a.x) * k;
+    // The tangent of the narrower loop. Keep the tail in the turn
+    // before adding the bank and independent movement of the fins.
+    const b = r.along;
+    b.x *= 1 - .58 * k;
+    b.normalize();
+    r.side.set(b.z, 0, -b.x).normalize();
+    r.up.crossVectors(b, r.side);
+  }
   private yieldToRider(r: Rig): void {
     const a = r.at;
     const t = this.wake - .024 * (a.x + 6);
@@ -74,6 +95,7 @@ export class Flight {
   pose(t: number): void {
     const p = TAU * t / LAP;
     const distance = LONG * (t / LAP + .012 * Math.sin(2 * p));
+    const lee = smooth(0, 2.42, this.out) * (1 - smooth(this.until, this.until + 3.4, this.out));
     for (const r of this.fish) {
       const n = r.index, k = n * 8.411;
       const s = distance - r.lag, d = .83 + r.size * 1.42;
@@ -94,6 +116,7 @@ export class Flight {
       }
       r.at.y += .089 * Math.sin(5 * p + k) + r.rise;
       if (this.wake < 4.2) this.yieldToRider(r);
+      if (lee > 0) this.alongGallery(r, lee);
       const bank = -curveX * 1.98 + .07 * Math.sin(3 * p + k);
       r.side.multiplyScalar(Math.cos(bank)).addScaledVector(r.up, Math.sin(bank));
       r.up.crossVectors(r.along, r.side);
@@ -107,6 +130,7 @@ export class Flight {
   move(dt: number, hero?: Vec): void {
     if (!(dt > 0)) return;
     this.wake += dt;
+    this.out += dt;
     for (const r of this.fish) {
       const d = hero ? Math.hypot(hero.x - r.at.x, hero.y + 1 - r.at.y, hero.z - r.at.z) : Infinity;
       const target = clamp((2.65 + .7 * r.size - d) * .89, 0, 1.42);

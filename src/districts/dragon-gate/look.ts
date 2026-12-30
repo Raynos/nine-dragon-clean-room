@@ -86,7 +86,11 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
         get ready() { return !wishes.flow.running; },
         get rising() { return wishes.flow.age < 14.4; },
         scatter: () => school.scatter(),
-        salute: bank => sky.flow.salute(bank),
+        salute: bank => {
+          if (bank === 'rise') school.part();
+          sky.flow.salute(bank);
+        },
+        pull: () => school.part(),
         release: at => {
           if (!wishes.release()) return;
           sky.warm();

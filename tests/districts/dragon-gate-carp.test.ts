@@ -86,3 +86,33 @@ it('allows time to stop, lifts and scatters away from a crossing and settles bac
   }
   expect(r.at.distanceTo(still.rig(0).at)).toBeLessThan(.02);
 });
+
+it('leaves room for a dive and a late pullout, then closes the gap without losing the beat', () => {
+  for (let phase = 0; phase < LAP; phase += .79) {
+    const f = new Flight(phase), still = new Flight(phase);
+    f.scatter();
+    let speed = 0, right = -20, west = 0, skew = 0, lag = 0;
+    const before = Array.from({ length: SCHOOL }, (_, i) => f.rig(i).at.clone());
+    const dt = 1 / 30;
+    for (let j = 1; j <= 15 / dt; j++) {
+      // A second pulse late in the crossing as the player reopens.
+      if (j === 59 || j === 186) f.part();
+      f.move(dt);
+      for (let i = 0; i < SCHOOL; i++) {
+        const r = f.rig(i), last = before[i]!;
+        speed = Math.max(speed, last.distanceTo(r.at) / dt);
+        last.copy(r.at);
+        if (j >= 135 && j <= 282) right = Math.max(right, r.at.x);
+        west = Math.min(west, r.at.x);
+        skew = Math.max(skew, Math.abs(r.along.dot(r.side)), Math.abs(r.up.length() - 1));
+      }
+    }
+    still.pose(phase + 15);
+    for (let i = 0; i < SCHOOL; i++) lag = Math.max(lag, still.rig(i).at.distanceTo(f.rig(i).at));
+    expect(speed).toBeLessThan(10.4);
+    expect(west).toBeGreaterThan(-7.59);
+    expect(right).toBeLessThan(-.46);
+    expect(skew).toBeLessThan(.00001);
+    expect(lag).toBeLessThan(.01);
+  }
+});

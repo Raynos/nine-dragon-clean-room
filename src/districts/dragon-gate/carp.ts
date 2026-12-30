@@ -72,6 +72,7 @@ export class Carp {
   readonly lights: readonly Rig[];
   get leader() { return this.rig.rig(0); }
   scatter(): void { this.rig.scatter(); }
+  part(): void { this.rig.part(); }
   constructor(phone: boolean, from = 0) {
     this.rig = new Flight(from);
     this.lights = Array.from({ length: SCHOOL }, (_, i) => this.rig.rig(i));
