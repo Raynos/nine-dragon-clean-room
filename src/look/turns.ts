@@ -67,8 +67,12 @@ export class Gate {
   /** A shader has won the next turn. */ preparing?: () => void;
   /** he himself */ him: () => THREE.Object3D | null | undefined = () => null;
   /** whom a thing belongs to (ready.ts) */ constructor(private readonly personOf: (o: THREE.Object3D) => THREE.Object3D | null, private readonly every = EVERY) {}
+  // A depth pass uses the original material to select a shape but only
+  // builds a shadow program. Drawing an unseen market into a shadow must
+  // not claim its whole set of colour programs is already linked.
+  private readonly depth = new WeakSet<THREE.Object3D>();
   private readonly through = new WeakSet<THREE.Object3D>(); private readonly known = new WeakMap<THREE.Material, Set<string>>();
-  /** what waits, and in which picture and when (ms) it was last wanted */ private readonly waiting = new Map<THREE.Object3D, { m: THREE.Material; last: number; t: number }>();
+  /** what waits, and in which picture and when (ms) it was last wanted */ private readonly waiting = new Map<THREE.Object3D, { m: THREE.Material; depth: boolean; last: number; t: number }>();
   private picture = 0; private due = 0; private open = false; private room = 0; private polite = 0;
   // Drop the references too. The absent piece may be a retired costume or
   // a child of a pooled body. A new request for it still goes through lets().
@@ -93,13 +97,18 @@ export class Gate {
   /** One picture drawn in another mode */
   as(mode: Mode, draws: () => void): void { const was = this.mode; this.mode = mode; try { draws(); } finally { this.mode = was; } }
   /** Is it drawn now? Asked for everything in every picture, before three.js looks at it */
-  lets(o: THREE.Object3D, m: THREE.Material): boolean {
-    if (this.through.has(o)) return true;
-    if (this.mode !== 'all' && (!this.knows(o, m) || !this.fits(o)) && !(this.mode === 'over' && (m.name === 'harbour, sky' || !top(o))) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
+  lets(o: THREE.Object3D, m: THREE.Material, depth = false): boolean {
+    if (this.through.has(o) || (depth && this.depth.has(o))) return true;
+    if (this.mode !== 'all' && (!this.knows(o, m, depth) || !this.fits(o)) && !(this.mode === 'over' && (m.name === 'harbour, sky' || !top(o))) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
       this.opens();
-      const w = this.waiting.get(o), t = performance.now(); if (w) { w.m = m; w.last = this.picture; w.t = t; } else this.waiting.set(o, { m, last: this.picture, t }); return false;
+      const w = this.waiting.get(o), t = performance.now();
+      if (w) {
+        // Within one picture the colour request wins in either order.
+        if (!depth || w.depth || w.last !== this.picture) { w.m = m; w.depth = depth; w.last = this.picture; w.t = t; }
+      } else this.waiting.set(o, { m, depth, last: this.picture, t });
+      return false;
     }
-    this.goes(o, m); return true;
+    this.goes(o, m, depth); return true;
   }
   private opens(): void { if (!this.open) { this.open = true; void Promise.resolve().then(() => this.ends()); } }
   // Small shapes can arrive before the same large wall every frame. Reserve its upload on the next frame.
@@ -117,18 +126,35 @@ export class Gate {
     if (!this.blocked) return;
     this.blocked = false;
     for (const [o, w] of this.waiting) {
-      if (w.last !== now || !this.knows(o, w.m)) continue;
+      if (w.last !== now || !this.knows(o, w.m, w.depth)) continue;
       const n = weighs(o);
       if (n) { this.next = o.id; this.reserved = n; return; }
     }
   }
-  private knows(o: THREE.Object3D, m: THREE.Material): boolean { return !!this.known.get(m)?.has(make(o)); }
-  private goes(o: THREE.Object3D, m: THREE.Material): void { this.through.add(o); this.waiting.delete(o); uploadSize(o, sent, true); let k = this.known.get(m); if (!k) this.known.set(m, (k = new Set())); k.add(make(o)); }
+  private knows(o: THREE.Object3D, m: THREE.Material, depth: boolean): boolean {
+    const known = this.known.get(m);
+    if (!known) return false;
+    const shape = make(o);
+    return known.has(shape) || (depth && known.has('depth:' + shape));
+  }
+  private goes(o: THREE.Object3D, m: THREE.Material, depth: boolean): void {
+    if (depth) this.depth.add(o); else this.through.add(o);
+    if (!depth || this.waiting.get(o)?.depth) this.waiting.delete(o);
+    uploadSize(o, sent, true);
+    let known = this.known.get(m);
+    if (!known) this.known.set(m, (known = new Set()));
+    known.add((depth ? 'depth:' : '') + make(o));
+  }
   /** a picture is drawn in one go, so this comes right after it: who is next? */
   private ends(): void {
     this.open = false; this.room = 0; const now = this.picture++; this.reserve(now); for (const [o, w] of this.waiting) if (now - w.last > 120) this.waiting.delete(o);
     if (this.mode !== 'slow' || now < this.due) return; if (full() && this.polite++ < POLITE) return; this.polite = 0; this.due = now + this.every; const at = new THREE.Vector3().setFromMatrixPosition(this.him()?.matrixWorld ?? new THREE.Matrix4());
-    let best: THREE.Object3D | null = null, least = Infinity; for (const [o, w] of this.waiting) if (w.last === now && !this.knows(o, w.m)) { const r = rank(o, at); if (r < least) { least = r; best = o; } }
-    if (best) { this.goes(best, this.waiting.get(best)!.m); takes(); this.preparing?.(); }
+    let best: THREE.Object3D | null = null, least = Infinity; for (const [o, w] of this.waiting) if (w.last === now && !this.knows(o, w.m, w.depth)) { const r = rank(o, at); if (r < least) { least = r; best = o; } }
+    if (best) {
+      const { m, depth } = this.waiting.get(best)!;
+      this.goes(best, m, depth);
+      takes();
+      if (!depth) this.preparing?.();
+    }
   }
 }

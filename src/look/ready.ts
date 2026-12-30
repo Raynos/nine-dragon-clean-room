@@ -86,7 +86,16 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
     if (!whole.has(person)) { /* (his other parts are asked for in the same picture, after this one: a picture is drawn in one go, so what is put off comes after the last of them) */ if (!met.has(person)) { const t = performance.now(); void Promise.resolve().then(() => met.set(person, t)); return true; } if (misses(person)) { if (performance.now() - Math.max(met.get(person)!, moved) < STUCK) return true; console.warn(`drawn as he is, for part of him never came: ${person.name || 'somebody'} (${[...coming.keys()].filter((x) => { for (let at: THREE.Object3D | null = x; at; at = at.parent) if (at === person) return true; return false; }).map((x) => x.name || x.type).join(', ')})`); } whole.add(person); }
     whose.set(o, null); return false;
   };
-  if (parallel) { const r = renderer as unknown as { renderObject?: (o: THREE.Object3D, scene: unknown, camera: unknown, geometry: unknown, m: THREE.Material, ...rest: unknown[]) => void }, draws = r.renderObject; if (draws) r.renderObject = function (o, scene, camera, geometry, m, ...rest) { if (gate.lets(o, m)) draws.call(this, o, scene, camera, geometry, m, ...rest); }; }
+  if (parallel) {
+    type Pass = { overrideMaterial?: { isShadowPassMaterial?: boolean } | null } | undefined;
+    const r = renderer as unknown as { renderObject?: (o: THREE.Object3D, scene: Pass, camera: unknown, geometry: unknown, m: THREE.Material, ...rest: unknown[]) => void };
+    const draws = r.renderObject;
+    // At this hook Three still passes a wall's original material, even
+    // when the scene replaces it with a depth program a moment later.
+    if (draws) r.renderObject = function (o, scene, camera, geometry, m, ...rest) {
+      if (gate.lets(o, m, scene?.overrideMaterial?.isShadowPassMaterial)) draws.call(this, o, scene, camera, geometry, m, ...rest);
+    };
+  }
   const more = new OnceMore((p) => backend.get(p), (item) => backend.createRenderPipeline(item, null));
   const { _pipelines: lines } = renderer as unknown as { _pipelines?: Pipelines };
   const linking = new WeakMap<object, Promise<unknown>>();

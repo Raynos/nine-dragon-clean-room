@@ -120,3 +120,55 @@ it('announces the shader turn when the new material wins and only then', async (
   await rest();
   expect(notices).toBe(1);
 });
+
+it('drawing an unseen market into a shadow does not link its surface programs', async () => {
+  const gate = new Gate(personOf), scene = new THREE.Scene(), cloth = lit('awnings'), tiles = lit('Damp ground');
+  const row = at(40, cloth, scene), stall = at(30, cloth, scene), ground = at(5, tiles, scene);
+  expect(gate.lets(row, cloth, true)).toBe(true);
+  expect(gate.lets(ground, tiles, true)).toBe(true);
+  gate.mode = 'slow';
+  expect(gate.lets(stall, cloth, true)).toBe(true);
+  expect(gate.lets(row, cloth)).toBe(false);
+  expect(gate.lets(stall, cloth)).toBe(false);
+  expect(gate.lets(ground, tiles)).toBe(false);
+  expect(gate.lets(stall, cloth, true)).toBe(true);
+  expect(gate.held).toBe(3);
+  await rest();
+  expect(gate.lets(ground, tiles)).toBe(true);
+  expect(gate.lets(stall, cloth)).toBe(false);
+  expect(gate.lets(row, cloth)).toBe(false);
+  for (let i = 0; i < 4; i++) { gate.lets(stall, cloth); await rest(); }
+  expect(gate.lets(row, cloth)).toBe(true);
+  expect(gate.lets(stall, cloth)).toBe(true);
+  expect(gate.held).toBe(0);
+});
+
+it('promotes a pending shadow when the surface enters the lens', async () => {
+  const gate = new Gate(personOf), scene = new THREE.Scene(), material = lit('Damp ground');
+  const road = at(4, material, scene);
+  let notices = 0;
+  gate.preparing = () => notices++;
+  gate.mode = 'slow';
+  expect(gate.lets(road, material, true)).toBe(false);
+  expect(gate.lets(road, material)).toBe(false);
+  expect(gate.lets(road, material, true)).toBe(false);
+  expect(gate.held).toBe(1);
+  await rest();
+  expect(notices).toBe(1);
+  expect(gate.lets(road, material)).toBe(true);
+  expect(gate.lets(road, material, true)).toBe(true);
+  expect(gate.held).toBe(0);
+});
+
+it('a shadow turn alone does not defer the next sun refresh', async () => {
+  const gate = new Gate(personOf), scene = new THREE.Scene(), material = lit();
+  let notices = 0;
+  gate.preparing = () => notices++;
+  gate.mode = 'slow';
+  const wall = at(5, material, scene);
+  expect(gate.lets(wall, material, true)).toBe(false);
+  await rest();
+  expect(notices).toBe(0);
+  expect(gate.lets(wall, material, true)).toBe(true);
+  expect(gate.lets(wall, material)).toBe(false);
+});
