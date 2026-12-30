@@ -42,10 +42,6 @@
   "west-market.bin",
   "west-market.ktx2"
  ],
- "casting-floor": [
-  "west-market.bin",
-  "west-market.ktx2"
- ],
  "chess-yard": [
   "west-market.bin",
   "west-market.ktx2"
@@ -321,10 +317,6 @@
   "posters.ktx2",
   "roofs.bin"
  ],
- "lantern-hoist": [
-  "west-market.bin",
-  "west-market.ktx2"
- ],
  "lantern-terrace": [
   "station-road.bin",
   "station-road.ktx2",
@@ -334,10 +326,6 @@
  "lantern-yard": [
   "kite-roofs.bin",
   "kite-roofs.ktx2",
-  "west-market.bin",
-  "west-market.ktx2"
- ],
- "last-roof": [
   "west-market.bin",
   "west-market.ktx2"
  ],

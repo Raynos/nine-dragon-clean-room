@@ -7,6 +7,12 @@ import { EARLY, FilesAhead, filesOf } from '../../src/zone/city/files-ahead';
 import { BESIDE } from '../../src/zone/city/held-back';
 
 const FILES = list as Readonly<Record<string, readonly string[]>>, turn = (): Promise<void> => new Promise((r) => { setTimeout(r); });
+test('bare platforms keep the West Market atlas and geometry off the prefetch queue', () => {
+  for (const id of ['lantern-hoist', 'casting-floor', 'last-roof']) {
+    expect((FILES[id] ?? []).filter((f) => f.startsWith('west-market.')), id).toEqual([]);
+  }
+  expect(FILES['bird-market']).toContain('west-market.ktx2');
+});
 test('every file it names is there, for a district that is', () => {
   const ids = EVERY.map((c) => c.id); expect(Object.keys(FILES).length).toBeGreaterThan(20); expect(FILES['night-market']?.length).toBeGreaterThan(0);
   for (const [id, files] of Object.entries(FILES)) { expect(ids).toContain(id); for (const f of files) expect(existsSync(`src/look/catalogue/${f}`), `${id}: ${f}`).toBe(true); expect(files.reduce((n, f) => n + statSync(`src/look/catalogue/${f}`).size, 0), id).toBeLessThan(16e6); /* (as they lie here: a phone takes the smaller half of a picture's file) */ expect(filesOf(id)).toHaveLength(files.length); }
