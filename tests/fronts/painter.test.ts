@@ -6,6 +6,7 @@ import { Maker } from '../../src/fronts/make';
 import { CityFronts, packFronts } from '../../src/fronts/plain';
 import type { Answer, Wish } from '../../src/fronts/worker';
 import { Fronts } from '../../src/zone/city/painters/fronts';
+import type { Part } from '../../src/zone/city/painted';
 
 const house = (x: number): Box => ({ x, y: 26, z: 16, hx: 6, hy: 6.5, hz: 6, paint: { as: 64, tint: 1, pitch: 2.9 } }), houses = [house(10), house(40)], cell = '4,0,4', street: Box = { x: 26, y: 19.75, z: 26, hx: 30, hy: .25, hz: 4, paint: { as: 18, tint: 1 } };
 const parts = (of: Box[]): never => of.map((b, no) => ({ no, kind: 'house', cell, x: b.x, y: b.y, z: b.z, tint: 0x9a8f7c, boxes: [b] })) as never;
@@ -49,6 +50,20 @@ test('one empty draw keeps the temporary wall shader alive until the city leaves
   expect(releases).toBe(0);
   is.end();
   expect(releases).toBe(1);
+});
+
+test.each([false, true])('another room opening in the same cell leaves an unchanged street in place, phone %s', (phone) => {
+  const { is, scene, answers } = rig(phone), batch: Part[] = parts(houses);
+  is.stands(cell, batch); is.near(cell, true);
+  answers(); is.draw(new THREE.Vector3(40, 22, 90));
+  const street = scene.getObjectByName('fronts ' + cell);
+  expect(street).toBeDefined();
+  is.stands(cell, batch.slice());
+  expect(scene.getObjectByName('fronts ' + cell) === street).toBe(true);
+  is.stands(cell, batch.slice(1));
+  expect(street!.parent).toBeNull();
+  expect(walls(scene, 40)).toBeGreaterThan(0);
+  is.end();
 });
 
 test.each(['ready', 'away'])('a temporary wall releases its geometry and renderer entries once the cell is %s', (where) => {

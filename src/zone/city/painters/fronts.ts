@@ -106,8 +106,12 @@ export class Fronts implements Painter {
   private asks(w: (n: number) => Wish, then: (a: Answer) => void): void { const n = ++this.n; this.waits.set(n, then); this.tells(w(n)); }
 
   stands(id: CellId, all: readonly Part[]): void {
-    const parts = all.filter((p) => !TWICE.has(p.no)); this.changes++;
-    const was = this.cells.get(id), near = !!was?.near; if (was) this.lifts(id, was); const c: Cell = { parts, near: false, group: null, flat: null, tiles: [], turn: (was?.turn ?? 0) + 1 }; this.cells.set(id, c);
+    const parts = all.filter((p) => !TWICE.has(p.no)), was = this.cells.get(id);
+    // Painted filters its fixed list when anything in this cell changes.
+    // Keep the detailed walls and pending work if the houses are the same.
+    if (was && parts.length === was.parts.length && parts.every((p, i) => p === was.parts[i])) return;
+    this.changes++;
+    const near = !!was?.near; if (was) this.lifts(id, was); const c: Cell = { parts, near: false, group: null, flat: null, tiles: [], turn: (was?.turn ?? 0) + 1 }; this.cells.set(id, c);
     this.tells({ stands: id, houses: parts.flatMap((p) => p.boxes.flatMap((b) => (isHouse(b) || isBoard(b) ? [[nameOf(b), b.paint!.tint, p.tint] as const] : []))) }); if (near) this.near(id, true);
   }
   near(id: CellId, yes: boolean): void {
