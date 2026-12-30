@@ -12,7 +12,7 @@ export interface Photograph {
   readonly blob: Blob;
   readonly subject?: Subject;
   /** A single physical print. The JPEG stays with the negative. */
-  readonly paper?: { readonly exposure: number; readonly given?: number };
+  readonly paper?: { readonly exposure: number; readonly lifted?: number; readonly given?: number };
 }
 export type Receipt = 'kept' | 'session' | 'full';
 
@@ -90,7 +90,7 @@ export class Album {
   }
 
   wash(id: string, exposure: number): Promise<Photograph | null> {
-    return this.paper(id, p => exposure >= 0 && exposure <= 1 ? { ...p, paper:{ exposure } } : null);
+    return this.paper(id, p => exposure >= 0 && exposure <= 1 ? { ...p, paper:{ exposure, lifted:Date.now() } } : null);
   }
 
   present(id: string): Promise<Photograph | null> {

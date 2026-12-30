@@ -22,7 +22,7 @@ describe('City photographs', () => {
     expect(await album.wash('gate-2', .72)).toBeNull();
     expect(await album.wash(photo.id, NaN)).toBeNull();
     expect(album.revision).toBe(version);
-    expect((await album.wash(photo.id,.28))?.paper).toEqual({ exposure:.28 });
+    expect((await album.wash(photo.id,.28))?.paper).toEqual({ exposure:.28, lifted:expect.any(Number) });
     // The photographer tries a second time, then hands over this print exactly once.
     const [better,hung,again] = await Promise.all([
       album.wash(photo.id,.68), album.present(photo.id), album.present(photo.id),

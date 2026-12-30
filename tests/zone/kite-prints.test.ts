@@ -1,0 +1,80 @@
+import { expect, it, vi } from 'vitest';
+import { Group } from 'three/webgpu';
+import { Album, type Photograph } from '../../src/photos/album';
+import { KitePrints } from '../../src/zone/neighbourhood/dragon-gate/kite-prints';
+
+const frame = (id: string, taken = 11): Photograph => ({
+  id, taken, width:1440, height:900, place:'Dragon Gate', subject:'swallows',
+  blob: new Blob(['*'],{type:'image/jpeg'}),
+});
+function clip(p: Photograph) {
+  const root = new Group();
+  root.name = p.id;
+  return {root, step:vi.fn(), stop:vi.fn(() => root.removeFromParent())};
+}
+it('only reads an active stall once per roll change and only offers a lifted pair', async () => {
+  const shelf = new Album(null), scene = new Group(), read = vi.spyOn(shelf,'read');
+  const prints = new KitePrints(scene,shelf,vi.fn(),async p => clip(p));
+  await shelf.keep(frame('a'));
+  await prints.step(.01,false);
+  expect(read).not.toHaveBeenCalled();
+  await prints.step(.01,true);
+  await prints.step(.01,true);
+  expect(read).toHaveBeenCalledTimes(1);
+  expect(prints.waiting).toBeNull();
+  await shelf.wash('a',.72);
+  await prints.step(.01,true);
+  expect(prints.waiting).toBe('a');
+  const take = prints.give('a');
+  expect(await prints.give('a')).toBe(false);
+  expect(await take).toBe(true);
+  expect(prints.waiting).toBeNull();
+  expect(prints.shown?.id).toBe('a');
+  expect(scene.children.map(c => c.name)).toEqual(['a']);
+  prints.clear();
+  expect(scene.children).toHaveLength(0);
+  await prints.step(.01,true);
+  expect(scene.children[0].name).toBe('a');
+  await shelf.remove('a');
+  await prints.step(.01,true);
+  expect(scene.children).toHaveLength(0);
+  expect(prints.shown).toBeNull();
+});
+
+it('chooses the last lift from the line, then swaps the keeper when another is given', async () => {
+  const shelf = new Album(null), scene = new Group();
+  const prints = new KitePrints(scene,shelf,vi.fn(),async p => clip(p));
+  await shelf.keep({...frame('b',30),paper:{exposure:.59,lifted:71}});
+  await shelf.keep({...frame('a',22),paper:{exposure:.63,lifted:120}});
+  await prints.step(.01,true);
+  expect(prints.waiting).toBe('a');
+  expect(await prints.give('b')).toBe(false);
+  await prints.give('a');
+  expect(prints.waiting).toBe('b');
+  await prints.give('b');
+  expect(scene.children.map(c => c.name)).toEqual(['b']);
+  await shelf.remove('b');
+  await prints.step(.01,true);
+  expect(scene.children.map(c => c.name)).toEqual(['a']);
+  prints.clear();
+});
+
+it('disposes a slow image if the player leaves between read and decode', async () => {
+  const shelf = new Album(null), scene = new Group();
+  const frameA = frame('a'), result = clip(frameA);
+  await shelf.keep(frameA);
+  await shelf.wash('a',.71); await shelf.present('a');
+  let started!: () => void, finish!: () => void;
+  const queue = new Promise<void>(r => { started = r; });
+  const pending = new Promise<void>(r => { finish = r; });
+  const prints = new KitePrints(scene,shelf,vi.fn(),async () => {
+    started(); await pending; return result;
+  });
+  const action = prints.step(.01,true);
+  await queue;
+  prints.clear();
+  finish(); await action;
+  expect(result.stop).toHaveBeenCalledOnce();
+  expect(scene.children).toHaveLength(0);
+  expect(prints.shown).toBeNull();
+});
