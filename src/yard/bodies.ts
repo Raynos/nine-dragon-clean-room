@@ -6,7 +6,7 @@ import type { Fight } from '../combat/fight';
 import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
 import { fromCar, type Pose } from '../core/rides';
-import { angDiff } from '../core/rng';
+import { angDiff, damp, smooth } from '../core/rng';
 import { holds } from '../move/body';
 import { Deck } from '../move/deck';
 import { draftAt } from '../move/draft';
@@ -71,6 +71,24 @@ export class HeroBody {
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private hurt = Infinity; private from = 0; private power = 0; private wards = 0; private lain = 0;
   private readonly near = new Vector3(); private readonly far = new Vector3();
+  /** Bring the blade inside before it reaches a wall or a counter.
+   * Probe at knuckle height on the right and allow part of the stride
+   * ahead of him for lifting. A short release keeps pillars from making
+   * the arm pump. The guard only affects the carried weapon. */
+  private guardRoom(dt: number): number {
+    const { st, fight } = this;
+    if (!st.travelling || !st.armed || !st.grounded || st.action || st.clip || st.blow ||
+      st.load || st.pole || fight.fighting) return 0;
+    const c = Math.cos(st.facing), s = Math.sin(st.facing);
+    const ahead = Math.max(0,s*st.vel.x+c*st.vel.z);
+    const reach = 1.15 + .36*ahead;
+    const d = fight.phys.sweepBall(.172,st.pos.x-.23*c,st.pos.y+.625,st.pos.z+.23*s,
+      .96*s-.28*c,0,.96*c+.28*s,reach);
+    const want = 1-smooth(.85+.1*ahead,reach,d);
+    const from = st.guardRoom ?? want;
+    const close = want>from ? Math.min(want,from+dt*5.2) : damp(from,want,5,dt);
+    return close<.002 ? 0 : close;
+  }
   /** the outer half of the blade in the world, while it cuts; else null */
   edge(): [Vector3, Vector3] | null {
     const a = this.fight.fighter.act;
@@ -121,6 +139,7 @@ export class HeroBody {
     // entire climb. Keep his choice of weapon for the return to his feet.
     const armed = st.armed;
     if (st.wall || st.lip) st.armed = false;
+    st.guardRoom = this.guardRoom(dt);
     this.body.update(dt, st);
     st.armed = armed;
   }

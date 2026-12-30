@@ -483,6 +483,10 @@ export class Animator {
       leanS = lerp(leanS,clamp(leanS*.31,-.071,.071),down);
       p.hips.z *= 1-.78*down;
     }
+    if (st.guardRoom) {
+      leanF *= 1-.71*st.guardRoom;
+      p.hips.z *= 1-.82*st.guardRoom;
+    }
     const pelYaw = -amp * lerp(0.11, 0.2, run) * Math.cos(th - 0.2);
     p.hipsRot.set(leanF * 0.45 - this.land * 0.5, pelYaw + sh * 0.07, leanS * 0.5 + amp * lerp(0.05, 0.035, run) * Math.sin(th - 0.2) + sh * 0.085);
     p.spine.set(leanF * 0.3 + breath * 0.008, -pelYaw * 0.8, leanS * 0.25 - sh * 0.05 - amp * 0.025 * Math.sin(th - 0.2));
@@ -707,6 +711,16 @@ export class Animator {
       }
       S.dirFromChest(_edge.set(-.34,-1,-.21).normalize());
       S.grip(this.tmp, 'R', _hp.copy(h.pos), _blade, _edge);
+      if (st.guardRoom) {
+        // Turn the knuckles out, bringing the blade diagonally across
+        // his coat, outside the sash and just below his line of sight.
+        const w = st.guardRoom;
+        const arm = S.hold(this.tmp2,'R',_hp.set(-.235,.922,.21).multiplyScalar(s),
+          _blade.set(.594,.804,-.01).normalize(),_edge.set(.15,-.53,1).normalize());
+        h.pos.lerp(arm.pos,w);
+        h.rot.slerp(arm.rot,w);
+        h.pole.lerp(_v.set(-.43,-.71,-.73),w);
+      }
       this.tmp.handR.curl = 1; this.tmp.handR.thumb = 0.9;
       p.handR.lerp(this.tmp.handR, this.wArmed);
     }

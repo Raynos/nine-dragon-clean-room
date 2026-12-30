@@ -1,8 +1,10 @@
+import { Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { BodySounds } from '../../src/audio/body-sounds';
 import { Fight } from '../../src/combat/fight';
 import { panelStop } from '../../src/districts/dragon-gate/eaves';
 import { GridNav } from '../../src/foes/nav';
+import { SWORD } from '../../src/hero/jian';
 import { M } from '../../src/metrics';
 import { findLip } from '../../src/move/feel-walls';
 import { HeroBody } from '../../src/yard/bodies';
@@ -31,6 +33,39 @@ async function course(height: number, x: number, z: number, support: 'wall' | 'e
   draw();
   return { h, hero, drawn, tick(ticks = 1) { for (let i = 0; i < ticks; i++) h.tick(); draw(ticks); } };
 }
+
+it.each([1,2,3])('keeps the drawn jian this side of a wall through the stop and both turns (%i ticks)', async ticks => {
+  for (const side of [-1,1]) {
+    const { h, hero, drawn, tick } = await course(2.4,0,0);
+    try {
+      const grip = drawn.body.sockets.gripR, s = drawn.body.body.s;
+      const point = new Vector3(), hand = new Vector3();
+      let tip = Infinity, palm = Infinity;
+      const go = (x: number, z: number, frames: number) => {
+        h.stick(x,z);
+        for (let i=0;i<frames;i+=ticks) {
+          tick(ticks);
+          point.set(0,(SWORD.blade+SWORD.guard)*s,0).applyMatrix4(grip.matrixWorld);
+          hand.setFromMatrixPosition(grip.matrixWorld);
+          tip = Math.min(tip,point.z);
+          palm = Math.min(palm,hand.z);
+        }
+      };
+      go(0,0,42);
+      expect(point.y).toBeLessThan(hand.y);
+      go(0,-1,82); go(0,0,36);
+      // The player can still get their whole body up to the wall.
+      // The fingers and the point used to pass through while turning.
+      expect(hero.pos.z).toBeLessThan(-3.6);
+      expect(point.y).toBeGreaterThan(hand.y+.48);
+      go(side,0,60);
+      expect(tip).toBeGreaterThan(-3.99);
+      expect(palm).toBeGreaterThan(-3.99);
+      go(0,1,65);
+      expect(point.y).toBeLessThan(hand.y);
+    } finally { h.place.phys.world.free(); }
+  }
+});
 
 it.each([1,2,3])('holds his boots against a blocked rail until the first unblocked step (%i ticks)', async ticks => {
   const { h, hero, drawn, tick } = await course(1.05,0,-2);
