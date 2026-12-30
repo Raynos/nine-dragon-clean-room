@@ -1,0 +1,68 @@
+import { expect, it } from 'vitest';
+import { Vector3 } from 'three/webgpu';
+import { SWORD } from '../../src/hero/jian';
+import { M } from '../../src/metrics';
+import { HeroBody } from '../../src/yard/bodies';
+import { box } from '../bot';
+import { ring } from '../combat/ring';
+
+/** Read the actual props after IK, animation blending and inertia. Damage
+ * and stamina still use the independent 60 Hz combat clock. */
+async function passage(width: number, stride: number, heavy = false, floor: 'wood' | 'metal' = 'metal') {
+  const walls = [-1,1].map(sign => ({ ...box((width+.1)*sign,52,0,.1,2,6), floor }));
+  const r = await ring({ level:5, boxes:walls });
+  try {
+    const b = new HeroBody(r.fight, stride===1 ? 'hero' : 'heroPhone');
+    const length = (SWORD.guard+SWORD.blade)*b.body.body.s;
+    const point = new Vector3(), palm = new Vector3(), prior = new Vector3();
+    const result = { knuckles:0, left:0, right:0, reach:0, speed:0, after:0, strikes:0 };
+    for (let i=-36; i<99; i++) {
+      if (i===0 || (!heavy && (i===19 || i===39))) r.hand.tap(heavy ? 'heavy' : 'attack');
+      r.tick();
+      if ((i+1)%stride) continue;
+      b.draw(M.tick*stride,r.hero.pos);
+      const grip = b.body.sockets.gripR;
+      grip.updateWorldMatrix(true,false);
+      palm.setFromMatrixPosition(grip.matrixWorld).sub(b.body.group.position);
+      point.set(0,length,0).applyMatrix4(grip.matrixWorld).sub(b.body.group.position);
+      if (i>=0) {
+        result.knuckles = Math.max(result.knuckles, Math.abs(palm.x));
+        result.left = Math.max(result.left,-point.x);
+        result.right = Math.max(result.right,point.x);
+        result.reach = Math.max(result.reach,-point.z);
+        result.speed = Math.max(result.speed,point.distanceTo(prior)/(M.tick*stride));
+        if (i===15) result.after = -point.x;
+      }
+      prior.copy(point);
+    }
+    result.strikes = r.of('clang').length;
+    return result;
+  } finally { r.fight.phys.world.free(); }
+}
+
+it.each([1,2,3])('keeps both cuts and the thrust inside a narrow alley at %i ticks per picture', async stride => {
+  const width = stride===2 ? M.bodyRadius+M.bodySkin : .85;
+  const a = await passage(width,stride);
+  expect(a.strikes).toBe(2);
+  expect(a.knuckles).toBeLessThan(width-.035);
+  expect(a.left).toBeLessThan(width);
+  expect(a.right).toBeLessThan(width);
+  expect(Math.min(a.left,a.right)).toBeGreaterThan(width-.12);
+  expect(a.reach).toBeGreaterThan(1.6);
+  expect(a.speed).toBeLessThan(72);
+});
+
+it('lifts the point on the draw and holds it clear until the return to guard', async () => {
+  const a = await passage(.47,3,true);
+  expect(a.strikes).toBe(1);
+  expect(a.knuckles).toBeLessThan(.43);
+  expect(a.left).toBeLessThan(.47);
+  expect(a.right).toBeLessThan(.47);
+  expect(a.reach).toBeGreaterThan(1.72);
+});
+
+it('the same cut springs farther off sheet steel than off a wooden board', async () => {
+  const steel = await passage(.85,1), plank = await passage(.85,1,false,'wood');
+  expect(steel.left).toBeCloseTo(plank.left,3);
+  expect(steel.after).toBeLessThan(plank.after-.07);
+});

@@ -356,6 +356,53 @@ export class Solver {
     const off = _u.addScaledVector(_d, -_u.dot(_d)).length(), x = clamp((off - 0.03) / 0.05, 0, 1);
     return 1 - x * x * (3 - 2 * x);
   }
+  /** Let his whole arm turn when the point meets the side of the street.
+   * The fingers, wrist and elbow keep their grip and bend. At the top of
+   * the wind-up the blade lifts. In the follow-through it runs forward
+   * along the wall. */
+  checkedCut(left: number, right: number, blade: number): void {
+    this.regrasp(0);
+    const { id, wq, wp, localQ } = this;
+    const at = wp[id.armR], h = id.handR;
+    const tip = _a.set(0, blade, 0).applyQuaternion(this.gripLocal.R)
+      .add(this.gripAt.R).applyQuaternion(wq[h]).add(wp[h]);
+    const grip = _c.copy(this.gripAt.R).applyQuaternion(wq[h]).add(wp[h]);
+    const start = tip.x;
+    let x = clamp(start,-right,left);
+    let slack = clamp(grip.x,-right+.043,left-.043) - grip.x;
+    if (x === start && !slack) return;
+    const from = tip.sub(at);
+    grip.sub(at);
+    const span = from.lengthSq();
+    // If his knuckles meet the face before the point, carry the point
+    // farther inside. Adjust the same rotation, keeping his arm rigid.
+    for (let i=0; i<4; i++) {
+      const dx = x-at.x;
+      const remain = Math.sqrt(Math.max(0,span - dx*dx));
+      const y = clamp(from.y+.13*Math.abs(start-x),-.962*remain,.985*remain);
+      const to = _b.set(dx,y,Math.sqrt(Math.max(0,remain*remain-y*y)));
+      _q.setFromUnitVectors(_d.copy(from).normalize(),to.normalize());
+      const palm = _u.copy(grip).applyQuaternion(_q).x + at.x;
+      slack = clamp(palm,-right+.043,left-.043) - palm;
+      if (Math.abs(slack) < .002) break;
+      x = clamp(x+2.5*slack,-right,left);
+    }
+    if (Math.abs(slack) > .002) {
+      // The two walls can be scarcely wider apart than his shoulders.
+      // Roll the elbow around the shoulder-to-point axis. This buys room
+      // for the fingers without moving the tip that is already clear.
+      const pole = _b, rel = _u.copy(grip).applyQuaternion(_q);
+      const arm = rel.x-pole.x*pole.dot(rel), turn = pole.y*rel.z - pole.z*rel.y;
+      const r = Math.hypot(arm,turn);
+      if (r > .001) {
+        const target = Math.acos(clamp((arm+slack)/r,-1,1));
+        const a = Math.atan2(turn,arm) - (turn<0 ? -target : target);
+        _q.premultiply(_q2.setFromAxisAngle(pole,clamp(a,-.83,.83)));
+      }
+    }
+    const parent = wq[id.clavR];
+    localQ[id.armR].premultiply(_q2.copy(parent).invert().multiply(_q).multiply(parent));
+  }
   /** The bones above the hips have been turned since the solve: where they are now, and the left hand laid back on the shaft in the right, by `w` */
   regrasp(w: number): void {
     const { id, rig, wq, wp, localQ } = this, a = id.armL, f = id.foreL, l = id.handL, r = id.handR;

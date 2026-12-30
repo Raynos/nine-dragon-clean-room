@@ -179,6 +179,8 @@ export interface HeroState {
   peering?: number;
   /** How far he brings a drawn point across his coat in a narrow space. */
   guardRoom?: number;
+  /** Metres of clear space for the blade on either side of his body. */
+  elbowRoom?: { left: number; right: number };
   /**
    * What the right hand has in it for good, and so how it is carried: 'chopper' low at the side, up and ready when `armed`;
    * 'long' a long gun across the body in both hands, lower and forward when `armed`; 'kettle' hanging at the side and

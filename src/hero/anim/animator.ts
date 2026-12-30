@@ -919,6 +919,7 @@ export class Animator {
     // The draw runs along the scabbard. The folded umbrella rides the
     // wrist arc above. Smoothing either wrist again loses the clearance.
     this.flow.upper(S.localQ, dt, keeps || this.divingGrip || (!!blade && this.closing > .3), inBlow && !!st.clip);
+    if (st.elbowRoom) S.checkedCut(st.elbowRoom.left, st.elbowRoom.right, (SWORD.guard+SWORD.blade)*s);
     this.held = on > 0 ? Math.min(1, this.held + dt / BLEND.over) : 0;
     if (both) { S.regrasp(on * this.held); this.flow.keep(S.localQ, this.arms, dt); }
     // the eyes: aimed on their own at `gaze`, else they lead the head a little
