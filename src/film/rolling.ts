@@ -18,6 +18,9 @@ export class RollingPail {
     this.mesh.add(this.pivot);
   }
 
+  /** The loose end of the bail strikes at alternate half turns. */
+  get impact(): string { return Math.sin(this.tin.rotation.y) > 0 ? 'c2-bail' : 'c2-lug'; }
+
   /** True once each time a screw passes under the pail, including
    * fast crossings between drawn frames. Redrawing in place is silent. */
   roll(deck: Pose, pos: Vec): boolean {

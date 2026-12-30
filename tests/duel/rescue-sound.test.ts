@@ -11,7 +11,7 @@ import { Score } from '../../src/scene/score';
 it('hears each hand and foot in the rescue, with no unbound scene cues', () => {
   const events = C02.sounds!.map(s => s.sound);
   for (const name of events) expect(Object.hasOwn(CATCH, name) || SFX_IDS.some(s => s === name), name).toBe(true);
-  expect([...new Set(events.filter(k => k.startsWith('c2-'))), 'c2-lug'].sort()).toEqual(Object.keys(CATCH).sort());
+  expect([...new Set(events.filter(k => k.startsWith('c2-'))), 'c2-lug', 'c2-bail'].sort()).toEqual(Object.keys(CATCH).sort());
   expect(events.filter(s => s === 'step_metal')).toHaveLength(2);
 });
 
@@ -22,12 +22,13 @@ it.each([24, 30, 60])('knocks four times under the actual pail, staying quiet th
   const pail = new RollingPail(.96);
   const deck = { ...base, rot: new Quaternion() };
   for (let run = 0; run < 2; ++run) {
-    const raps: number[] = [];
+    const raps: number[] = [], impacts: string[] = [];
     for (let i = 0; i <= 5 * fps; ++i) {
       const { pos } = score.actor('bucket', i / fps, live);
-      if (pail.roll(deck, pos)) raps.push(pos.x);
+      if (pail.roll(deck, pos)) { raps.push(pos.x); impacts.push(pail.impact); }
       expect(pail.roll(deck, pos)).toBe(false);
     }
+    expect(impacts).toEqual(['c2-lug', 'c2-bail', 'c2-lug', 'c2-bail']);
     expect(raps).toHaveLength(4);
     for (const [i, x] of raps.entries()) {
       const target = .7 + (i + .5) * Math.PI * .1215 * .96;
