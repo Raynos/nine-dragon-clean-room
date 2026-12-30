@@ -2,6 +2,29 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import { Over } from '../../src/mmo/hud/over';
 
+test('the first frame after turning the phone protects the tracker at its new location', () => {
+  const portrait = {left:202,top:127.5,bottom:195.5,right:392,width:190,height:68};
+  const landscape = {left:300,top:60,bottom:125,right:510,width:210,height:65};
+  vi.stubGlobal('innerWidth',402);
+  vi.stubGlobal('innerHeight',874);
+  vi.stubGlobal('document',{
+    createElement:()=>({style:{},append:()=>undefined}),
+    getElementsByClassName:()=>[],
+    getElementById:()=>null,
+    querySelector:(s:string)=>s==='.mmo-track' ? {getBoundingClientRect:()=>innerWidth===402 ? portrait : landscape} : null,
+    querySelectorAll:()=>[],
+  });
+  const over = new Over();
+  const game = { camera:{updateMatrixWorld:()=>undefined}, fight:{foes:[]} } as unknown as Parameters<Over['draw']>[1];
+  over.draw(0,game);
+  expect(over.covered(215,165,20,25)).toBe(true);
+  vi.stubGlobal('innerWidth',620);
+  vi.stubGlobal('innerHeight',320);
+  over.draw(0,game);
+  expect(over.covered(215,165,20,25)).toBe(false);
+  expect(over.covered(410,104,20,25)).toBe(true);
+});
+
 interface El { classes: string[]; hidden: boolean; id?: string }
 const real = (e: El): Element => ({ is: e, hasAttribute: (n: string) => n === 'hidden' && e.hidden, classList: { contains: (c: string) => e.classes.includes(c) } }) as unknown as Element;
 /** a page whose lists are the browser's own: always as the page is now */
