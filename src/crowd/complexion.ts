@@ -2,17 +2,21 @@
 // resident's eyes and mouth. Burn it into the existing texture once, on the
 // worker. The street still has one draw and one face texture per person.
 import { MAT } from '../hero/geo';
-import { uvAtSkin, type HeadMarks } from '../hero/head';
+import { uvAtSkin, uvU, type HeadMarks } from '../hero/head';
 import type { Cut } from './cut';
 
 export const complexion = (age: number, sex: number, variation: number): number =>
   age < 18 ? -1 : (sex >= .5 ? 6 : 0) + (age < 32 ? 0 : age < 60 ? 2 : 4) + (variation & 1);
 
+// The authoring pass retains just the middle 62% of the cylindrical map.
+// Account for that crop when locating the two eyes, 63 mm apart, on it.
+const halfEyes = (uvU(Math.asin(31.5 / 82.31)) - .5) / .62;
+
 /** The eyes and lip seam are rows 60 and 128 of 176 mm in tools/faces/market.mjs. */
 export function registration({ ex, ey, ez, R, yM }: Partial<HeadMarks>): [number, number, number, number] | null {
   if (ex == null || ey == null || ez == null || R == null || yM == null) return null;
   const [u, v] = uvAtSkin(ex, ey, ez + R);
-  const width = (u - .5) / .15, line = (v - uvAtSkin(0, yM, 0)[1]) / 68;
+  const width = (u - .5) / halfEyes, line = (v - uvAtSkin(0, yM, 0)[1]) / 68;
   return [.5 - width / 2, 1 - v - line * 60, width, line * 176];
 }
 

@@ -98,7 +98,8 @@ function transfer(skin, z, tile) {
     const acc = [0,0,0];
     for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) {
       // Invert hero/head.ts's cylindrical U. Eye centres are 63 mm apart,
-      // at U=.35 and .65. V varies linearly with height above the mouth.
+      // at U=.35 and .65 before the 62% crop (see crowd/complexion.ts).
+      // V varies linearly with height above the mouth.
       const u = ((x + (a + .5) / 3) / tw - .5) * 1.24;
       const X = Math.sin(Math.PI * u / (3 - 2 * Math.abs(u))) * 82.31;
       const Y = (y + (b + .5) / 3) / th * 176 - 60;

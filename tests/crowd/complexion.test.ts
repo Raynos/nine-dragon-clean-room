@@ -27,7 +27,11 @@ it('aligns detail with the eyes and lip seam on the street’s different skulls'
     const marks = head.marks, { ex, ey, ez, R, yM } = marks;
     const [x, y, w, h] = registration(marks)!;
     const [eye, line] = uvAtSkin(ex!, ey!, ez! + R!);
-    expect(x + w * .65).toBeCloseTo(eye, 6);
+    // Independently project the resident's eyes back through the atlas
+    // crop and require the 63 mm spacing used to rasterize the source.
+    const crop = ((eye - x) / w - .5) * 1.24;
+    const mm = Math.sin(Math.PI * crop / (3 - 2 * Math.abs(crop))) * 82.31;
+    expect(mm * 2).toBeCloseTo(63, 2);
     expect(y + h * 60 / 176).toBeCloseTo(1 - line, 6);
     expect(y + h * 128 / 176).toBeCloseTo(1 - uvAtSkin(0, yM!, 0)[1], 6);
     expect(x).toBeGreaterThan(0);
