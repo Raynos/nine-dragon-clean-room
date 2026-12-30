@@ -4,6 +4,29 @@ import { M } from '../../src/metrics';
 import { box, rig } from '../bot';
 
 const screens = [['desktop', 1440 / 900], ['portrait', 402 / 874], ['landscape', 874 / 402]] as const;
+
+test('held sideways and diagonal travel keep their heading on foot and in flight', async () => {
+  const { phys } = await rig();
+  try {
+    for (const [, aspect] of screens) for (const [x, y] of [[1, 0], [-1, 0], [.7, .7], [-.7, -.7]] as const) {
+      const cam = new SpringCamera(phys), feet = { x: 0, y: 50.03, z: 0 }, move = { x, y };
+      for (let frame = 0; frame < 120; frame++) {
+        const speed = frame < 60 ? 4 : 9;
+        feet.x += speed * x / 30; feet.z -= speed * y / 30;
+        if (frame >= 60) feet.y += .05;
+        cam.update(1 / 30, feet, aspect, { facing: cam.yaw + Math.atan2(x, -y), speed }, move);
+      }
+      expect(cam.yaw).toBeCloseTo(0, 6);
+      // He takes a moment to turn back after the stick points forward again.
+      const looks = { facing: Math.PI + .35, speed: 4 };
+      for (let i = 0; i < 6; i++) cam.update(1 / 30, feet, aspect, looks, { x: 0, y: 1 });
+      expect(cam.yaw).toBeCloseTo(0, 6);
+      for (let i = 0; i < 30; i++) cam.update(1 / 30, feet, aspect, looks, { x: 0, y: 1 });
+      expect(cam.yaw).toBeGreaterThan(.1);
+    }
+  } finally { phys.world.free(); }
+});
+
 for (const [name, aspect] of screens) {
   test(name + ' starts in the requested shot, including a zero-time draw and a cut out of a cramped room', async () => {
     const { phys } = await rig([box(0, 53, 12, 10, 3, .2)]);

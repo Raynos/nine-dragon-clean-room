@@ -39,6 +39,8 @@ const UNDER = 0.35;
 const WAIST = 0.45;
 /** Give the player time to start walking after a deliberate camera turn. */
 const FOLLOW_IDLE = 1.6;
+/** Seconds for the runner to face forward again after a lateral step. */
+const SIDE_WAIT = .3;
 /** so far ahead (s) it feels for walls that will be at its back, and begins to come in before they are */
 const AHEAD = [0.15, 0.3, 0.5, 0.75] as const;
 
@@ -114,6 +116,7 @@ export class SpringCamera {
   private slope = 0;
   private trauma = 0;
   private idle = 0;
+  private sideWait = 0;
   private orbitWait: number = CRAMPED.idle;
   private t = 0;
 
@@ -131,7 +134,7 @@ export class SpringCamera {
   private fresh = true;
   /** The next picture is a cut: the lens is simply there. For whoever puts him somewhere else, or takes the camera from somebody. */
   cut(): void {
-    this.steady.cut(); this.fresh = true;
+    this.steady.cut(); this.fresh = true; this.sideWait = 0;
     // Don't bring the old room's ceiling, shoulder or unfinished search to a
     // new doorway. Keep the player's turn and the shot asked for by the scene.
     this.looking = null; this.seenAt = ''; this.outT = 0; this.out = NONE;
@@ -507,6 +510,9 @@ export class SpringCamera {
     // (a fight's own turn waits until the stick rests, and one in progress ends on the first moving frame: he walks where the picture looks)
     this.orbitWait = Math.max(0, this.orbitWait - dt);
     const moving = !!(move?.x || move?.y);
+    // Travel is relative to this yaw. Chasing his facing while he holds
+    // right turns a straight crossing into a circle. Allow small stick drift.
+    this.sideWait = move && (Math.abs(move.x) > .04 || move.y < 0) ? SIDE_WAIT : Math.max(0, this.sideWait - dt);
     if (moving) { this.orbitWait = Math.max(CRAMPED.idle, this.orbitWait); if (this.out.round) this.out = { ...this.out, round: 0 }; }
     if (dt > 0) {
       const g = this.going, k = 1 - Math.exp(-20 * dt), far = Math.hypot(feet.x - this.feet.x, feet.y - this.feet.y, feet.z - this.feet.z) > Math.max(1.5, STEADY.jump * dt);
@@ -519,7 +525,7 @@ export class SpringCamera {
     Object.assign(this.feet, feet);
     if (follow && this.idle > FOLLOW_IDLE && follow.speed > 3) {
       const d = angDiff(this.yaw, follow.facing + Math.PI);
-      if (Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
+      if (!this.sideWait && Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
       this.pitch = damp(this.pitch, -0.1 + clamp(this.slope, -0.7, 0.4) * 0.55, Math.abs(this.slope) > 0.15 ? 1.6 : 0.5, dt);
     }
     const o = this.outlook;
