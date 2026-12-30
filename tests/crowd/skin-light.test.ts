@@ -35,3 +35,26 @@ it('uses the same water on both coats but bends the light around individual drop
   expect(wet(far.normalNode)).toBe(false);
   expect(wet(near.normalNode)).toBe(true);
 });
+
+it('filters the nail highlights against their size in the frame on the near body alone', () => {
+  const bones = new Bones(64, 1), face = new THREE.Texture();
+  interface Part {
+    method?: string;
+    aNode?: { components?: string; node?: { getAttributeName?(): string } };
+    getChildren(): Iterable<Part>;
+  }
+  const highlight = (lite: boolean) => {
+    const m = skinOf(bones, face, 'night', lite) as THREE.MeshStandardNodeMaterial;
+    const seen = new Set<Part>();
+    const filters = (n: Part): boolean => {
+      if (seen.has(n)) return false;
+      seen.add(n);
+      // buildHand stores the remaining length from the nail tip in uv1.y.
+      if (n.method === 'fwidth' && n.aNode?.components === 'y' && n.aNode.node?.getAttributeName?.() === 'uv1') return true;
+      return Array.from(n.getChildren()).some(filters);
+    };
+    return filters(m.roughnessNode as unknown as Part);
+  };
+  expect(highlight(false)).toBe(true);
+  expect(highlight(true)).toBe(false);
+});

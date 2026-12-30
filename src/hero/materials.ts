@@ -245,7 +245,9 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   }
   base = mix(base, base.mul(skinTint), isSkin);
   let nail: any = float(0);
-  if (!o.face && !o.cloth) {
+  // A close resident has the face map and the hands and luggage in the
+  // same draw. Their second UV still carries nail beds and stitches.
+  if ((!o.face || o.resident) && !o.cloth) {
     // The second UV set on the collar, placket and bag strap measures a run
     // of actual stitches. Fade the thread before it becomes subpixel noise.
     const seam: any = attribute('uv1', 'vec2');
