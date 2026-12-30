@@ -6,6 +6,26 @@ import { Cut, JOINT, SHADE, umbrellaGeo } from './props';
 const STAY2 = (JOINT.r - .016) ** 2 + (JOINT.y - SHADE.runner) ** 2;
 const TOP = SHADE.hub;
 
+// The canopy has packed xyz streams and a fixed triangle list. Accumulate
+// the same area weights as BufferGeometry directly into the upload buffer.
+function canopyNormals(p: BufferAttribute['array'], faces: ArrayLike<number>, n: BufferAttribute['array']): void {
+  n.fill(0);
+  for (let i = 0; i < faces.length; i += 3) {
+    const a = faces[i] * 3, b = faces[i + 1] * 3, c = faces[i + 2] * 3;
+    const ux = p[c] - p[b], uy = p[c + 1] - p[b + 1], uz = p[c + 2] - p[b + 2];
+    const vx = p[a] - p[b], vy = p[a + 1] - p[b + 1], vz = p[a + 2] - p[b + 2];
+    const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+    n[a] += x; n[a + 1] += y; n[a + 2] += z;
+    n[b] += x; n[b + 1] += y; n[b + 2] += z;
+    n[c] += x; n[c + 1] += y; n[c + 2] += z;
+  }
+  for (let i = 0; i < n.length; i += 3) {
+    const x = n[i], y = n[i + 1], z = n[i + 2];
+    const k = 1 / (Math.sqrt(x * x + y * y + z * z) || 1);
+    n[i] = x * k; n[i + 1] = y * k; n[i + 2] = z * k;
+  }
+}
+
 /** Fold each radial section about the ferrule. Keep the stretcher the
  * same length to recover the runner height. Nothing scales the handle.
  * One moving vertex stream. No solver or uploads when stowed. */
@@ -13,6 +33,7 @@ export class UmbrellaFrame {
   readonly layout = new Cut();
   readonly geometry: BufferGeometry;
   private readonly p: BufferAttribute;
+  private readonly normal: BufferAttribute;
   private readonly rest: Float32Array;
   private readonly radial: Float32Array;
   private readonly air = new Canopy();
@@ -23,7 +44,7 @@ export class UmbrellaFrame {
     const mesh = this.geometry = geo.toGeometry();
     this.p = mesh.getAttribute('position') as BufferAttribute;
     this.p.setUsage(DynamicDrawUsage);
-    (mesh.getAttribute('normal') as BufferAttribute).setUsage(DynamicDrawUsage);
+    this.normal = (mesh.getAttribute('normal') as BufferAttribute).setUsage(DynamicDrawUsage);
     this.rest = new Float32Array(geo.pos);
     const b = this.radial = new Float32Array(this.layout.runner * 5);
     for (let i = 0; i < this.layout.runner; i++) {
@@ -68,6 +89,7 @@ export class UmbrellaFrame {
     }
     for (let i = layout.runner; i < layout.fixed; i++) points[i * 3 + 1] = rest[i * 3 + 1] + slide;
     this.p.needsUpdate = true;
-    this.geometry.computeVertexNormals();
+    canopyNormals(points, this.geometry.index!.array, this.normal.array);
+    this.normal.needsUpdate = true;
   }
 }

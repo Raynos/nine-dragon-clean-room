@@ -1,9 +1,23 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { MAT } from '../../src/hero/geo';
 import { umbrellaGeo } from '../../src/hero/props';
 import { UmbrellaFrame } from '../../src/hero/umbrella';
 
 for (const phone of [true, false]) {
+  it('updates the moving canopy normals in place and agrees with the full indexed mesh pass', () => {
+    const frame = new UmbrellaFrame(.967, phone), g = frame.geometry;
+    const reference = g.clone(), normals = g.getAttribute('normal');
+    const rebuild = vi.spyOn(g, 'computeVertexNormals');
+    reference.setAttribute('position', g.getAttribute('position'));
+    for (const open of [.06, .5, .98, 1, 1, .18]) {
+      frame.update(.017, open, { x: 5, y: -3.6, z: 7 }, 1.3 * open);
+      reference.computeVertexNormals();
+      expect(g.getAttribute('normal')).toBe(normals);
+      expect(normals.array.every((n, i) => n === reference.getAttribute('normal').array[i])).toBe(true);
+    }
+    expect(rebuild).not.toHaveBeenCalled();
+  });
+
   it('puts the water-repellent fabric outside and the lining inside', () => {
     const g = umbrellaGeo(1, phone);
     expect(g.nrm[1]).toBeGreaterThan(.5);
