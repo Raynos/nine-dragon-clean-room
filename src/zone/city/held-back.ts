@@ -31,6 +31,10 @@ function boxOnFoot(c: Card, eye: Vec): { d: number; to: Vec } {
 /** m a second: standing he is taken to go so fast, for he may set off at any moment; and on his way so fast to what he doesn't head for (in Shutter Street two lanes beside him came before the square he ran to) */ const PACE = 4, ASIDE = 1;
 /** s until he can be in it: by how fast he heads there (`going`, m a second), and what is behind him counts double. Standing, his back is where the lens doesn't look (`looks`) */
 export function reach({ d, to }: { d: number; to: Vec }, eye: Vec, going: { x: number; z: number }, looks: { x: number; z: number }): number {
+  // A visible floor directly below is as close as it was at rest. Running
+  // across it mustn't postpone it like a side street. At takeoff that left
+  // the whole Night Market absent until he landed on the deck above it.
+  if (to.x === eye.x && to.z === eye.z && to.y < eye.y) return d / PACE;
   const x = to.x - eye.x, z = to.z - eye.z, l = Math.hypot(x, z) || 1, there = (v: { x: number; z: number }): number => (v.x * x + v.z * z) / l, runs = Math.hypot(going.x, going.z) > 1;
   return d / (runs ? Math.max(ASIDE, there(going)) : PACE) * (there(runs ? going : looks) < 0 ? 2 : 1);
 }

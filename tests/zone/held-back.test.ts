@@ -30,6 +30,15 @@ test('s until he is there: by how fast he heads there, and what is behind him co
   expect(reach(on, eye, still, looks)).toBe(4); expect(reach(on, eye, still, { x: 0, z: 1 })).toBe(8); expect(reach(on, eye, { x: 0, z: -6.4 }, { x: 0, z: 1 })).toBeCloseTo(2.5); expect(reach(on, eye, { x: 0, z: 6.4 }, looks)).toBe(32);
   const lane = { d: 5, to: { x: 5, y: 0, z: 0 } }; expect(reach(lane, eye, { x: 0, z: -6.4 }, looks), 'a lane beside him, and he runs past it').toBeGreaterThan(reach({ d: 22, to: { x: 0, y: 0, z: -22 } }, eye, { x: 0, z: -6.4 }, looks)); expect(reach(lane, eye, still, looks)).toBeLessThan(2);
 });
+test('the first look over Dragon Gate brings the stalls below even if the lens has already risen five metres above their roof', () => {
+  const market = CARDS.find(c => c.id === 'night-market')!, moving = { x: 6, z: -3 }, looks = { x: 0, z: -1 };
+  for (const [x, y, z] of [[-10.45, 253.74, 123.16], [-8.49, 253.9, 122.55], [-7.6, 254.15, 119.58]] as const) {
+    const eye = { x, y, z }, way = onFoot(market, eye);
+    expect(reach(way, eye, moving, looks), JSON.stringify(way)).toBeLessThan(SOON);
+  }
+  const start = { x: -10.3, y: 252.27, z: 123.21 };
+  expect(reach(onFoot(market, start), start, moving, looks), 'closed by the deck until takeoff').toBeGreaterThan(SOON);
+});
 test('what a district weighs is the same after the page has given its corners up', () => {
   const g = new THREE.BoxGeometry(), top = new THREE.Group().add(new THREE.Mesh(g), new THREE.Mesh(g)), was = weighs(top); expect(was).toBeGreaterThan(0); empties(g); expect(weighs(top)).toBe(was);
 });
