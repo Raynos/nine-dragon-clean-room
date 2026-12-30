@@ -1,0 +1,2010 @@
+{
+  "assets": [
+    {
+      "id": "wind-rotor",
+      "description": "Ten curved wind vanes, outer and inner hoops, ten spokes",
+      "role": "rotating",
+      "triangles": 776,
+      "bounds": [
+        [
+          -10.600000381469727,
+          -10.600000381469727,
+          -0.3197631537914276
+        ],
+        [
+          10.599239349365234,
+          10.600000381469727,
+          0.35976314544677734
+        ]
+      ],
+      "geometryHash": "7bbd2803ea02da27a6719fe86bb972e1778f0553e7d17e2268dcff4afaa544d7",
+      "file": "wind-rotor.glb",
+      "placementCount": 5
+    },
+    {
+      "id": "wind-coupling",
+      "description": "Metal shaft collar and ochre centre cap",
+      "role": "rotating",
+      "triangles": 64,
+      "bounds": [
+        [
+          -0.800000011920929,
+          -0.7608451843261719,
+          -0.8500000238418579
+        ],
+        [
+          0.800000011920929,
+          0.7608451843261719,
+          0.699999988079071
+        ]
+      ],
+      "geometryHash": "cf1f5a81068731cac4a42b6db737338cebf9af8be74d679ef573602ba5f6a47b",
+      "file": "wind-coupling.glb",
+      "placementCount": 5
+    },
+    {
+      "id": "mast-lattice",
+      "description": "Tapered horizontal ties and X braces between retained four stock legs",
+      "role": "fixed",
+      "triangles": 512,
+      "bounds": [
+        [
+          -2.8698081970214844,
+          4.46999979019165,
+          -2.8698081970214844
+        ],
+        [
+          2.8698081970214844,
+          23.530000686645508,
+          2.8698081970214844
+        ]
+      ],
+      "geometryHash": "35cf65914b64ddaf238aa9dc6272ec4e386080ca821bc95965ada48ad8356e37",
+      "file": "mast-lattice.glb",
+      "placementCount": 5
+    },
+    {
+      "id": "head-tail",
+      "description": "Red cap/head, tail vane and black engine numerals, red top beacon",
+      "role": "fixed",
+      "triangles": 196,
+      "bounds": [
+        [
+          -1.149999976158142,
+          23.18000030517578,
+          -1.4500000476837158
+        ],
+        [
+          1.149999976158142,
+          27.84000015258789,
+          10.300000190734863
+        ]
+      ],
+      "geometryHash": "23c762f9663311bebf1ff506661918cf83dcaf41c03a7227be3cd96f5bc054dc",
+      "file": "head-tail.glb",
+      "placementCount": 5
+    },
+    {
+      "id": "drive-cabinet",
+      "description": "Central vertical drive shaft with green base transmission and safety strip",
+      "role": "fixed",
+      "triangles": 200,
+      "bounds": [
+        [
+          -0.7850000262260437,
+          0,
+          -0.6399999856948853
+        ],
+        [
+          0.7400000095367432,
+          23.989999771118164,
+          0.6399999856948853
+        ]
+      ],
+      "geometryHash": "36d8e4a145149df2e478700d8e8bcd0eaceb250c7876071295675f69a5c54e8b",
+      "file": "drive-cabinet.glb",
+      "placementCount": 5
+    }
+  ],
+  "cellChecks": [
+    {
+      "cell": "0,7,0",
+      "solidCount": 18,
+      "solidHash": "5ed89c1dbadc96d505e288fbebba6221764ecd5adaeca0053d0390d117c7a704",
+      "oldTriangles": 216,
+      "maskedTriangles": 192,
+      "heads": 2
+    },
+    {
+      "cell": "0,7,1",
+      "solidCount": 9,
+      "solidHash": "acf59b746e06ad520670839fb88e4fdc43ace9154335241eeeaf3fbf821ee6d3",
+      "oldTriangles": 108,
+      "maskedTriangles": 96,
+      "heads": 1
+    },
+    {
+      "cell": "0,7,2",
+      "solidCount": 18,
+      "solidHash": "01cba04eada3f6df642422e2cb89e27ac4f62b5e1c9e436848919dc9a6a80f22",
+      "oldTriangles": 216,
+      "maskedTriangles": 192,
+      "heads": 2
+    }
+  ],
+  "placements": 25,
+  "sourceMeshes": 5,
+  "numberVariants": 4,
+  "stockRows": 45,
+  "stockRowsKept": 40,
+  "headRowsVisualMask": [
+    259611,
+    259620,
+    259629,
+    259638,
+    259647
+  ],
+  "previewAddedTriangles": 9124,
+  "stockHeadTrianglesRemoved": 60,
+  "motion": [
+    {
+      "id": "one",
+      "owner": "2556",
+      "anchor": [
+        -234.7,
+        450.01,
+        -209.2
+      ],
+      "hub": [
+        -235.73283743812894,
+        475,
+        -211.14248470428961
+      ],
+      "turn": 28,
+      "initialPhase": 0,
+      "pace": 0,
+      "latePace": 0,
+      "stockRows": [
+        259603,
+        259604,
+        259605,
+        259606,
+        259607,
+        259608,
+        259609,
+        259610,
+        259611
+      ],
+      "stockFar": 9,
+      "stockPhone": 9,
+      "retained": [
+        259603,
+        259604,
+        259605,
+        259606,
+        259607,
+        259608,
+        259609,
+        259610
+      ],
+      "visualHead": 259611,
+      "nearTriangles": {
+        "mast": 3652,
+        "rotor": 1384
+      },
+      "nearBounds": {
+        "mast": [
+          [
+            -4.7699875831604,
+            0,
+            -4.7699875831604
+          ],
+          [
+            4.7699875831604,
+            27.84000015258789,
+            10.300000190734863
+          ]
+        ],
+        "rotor": [
+          [
+            -10.57320499420166,
+            -10.57320499420166,
+            -0.8500000238418579
+          ],
+          [
+            10.572670936584473,
+            10.57320499420166,
+            0.699999988079071
+          ]
+        ]
+      },
+      "phaseAfter": 0,
+      "latePhaseAfter": 0,
+      "phaseDelta": 0,
+      "rotationMatrixMatchesSource": true
+    },
+    {
+      "id": "ten",
+      "owner": "2557",
+      "anchor": [
+        -233.8,
+        450.01,
+        -198.3
+      ],
+      "hub": [
+        -234.83283743812896,
+        475,
+        -200.24248470428964
+      ],
+      "turn": 28,
+      "initialPhase": 1.7,
+      "pace": 0,
+      "latePace": 0,
+      "stockRows": [
+        259612,
+        259613,
+        259614,
+        259615,
+        259616,
+        259617,
+        259618,
+        259619,
+        259620
+      ],
+      "stockFar": 9,
+      "stockPhone": 9,
+      "retained": [
+        259612,
+        259613,
+        259614,
+        259615,
+        259616,
+        259617,
+        259618,
+        259619
+      ],
+      "visualHead": 259620,
+      "nearTriangles": {
+        "mast": 3780,
+        "rotor": 1384
+      },
+      "nearBounds": {
+        "mast": [
+          [
+            -4.7699875831604,
+            0,
+            -4.7699875831604
+          ],
+          [
+            4.7699875831604,
+            27.84000015258789,
+            10.300000190734863
+          ]
+        ],
+        "rotor": [
+          [
+            -10.57320499420166,
+            -10.57320499420166,
+            -0.8500000238418579
+          ],
+          [
+            10.572670936584473,
+            10.57320499420166,
+            0.699999988079071
+          ]
+        ]
+      },
+      "phaseAfter": 1.7,
+      "latePhaseAfter": 1.7,
+      "phaseDelta": 0,
+      "rotationMatrixMatchesSource": true
+    },
+    {
+      "id": "three",
+      "owner": "2558",
+      "anchor": [
+        -234.7,
+        450.01,
+        -178
+      ],
+      "hub": [
+        -235.73283743812894,
+        475,
+        -179.94248470428963
+      ],
+      "turn": 28,
+      "initialPhase": 3.4,
+      "pace": 1,
+      "latePace": 0,
+      "stockRows": [
+        259621,
+        259622,
+        259623,
+        259624,
+        259625,
+        259626,
+        259627,
+        259628,
+        259629
+      ],
+      "stockFar": 9,
+      "stockPhone": 9,
+      "retained": [
+        259621,
+        259622,
+        259623,
+        259624,
+        259625,
+        259626,
+        259627,
+        259628
+      ],
+      "visualHead": 259629,
+      "nearTriangles": {
+        "mast": 3716,
+        "rotor": 1384
+      },
+      "nearBounds": {
+        "mast": [
+          [
+            -4.7699875831604,
+            0,
+            -4.7699875831604
+          ],
+          [
+            4.7699875831604,
+            27.84000015258789,
+            10.300000190734863
+          ]
+        ],
+        "rotor": [
+          [
+            -10.57320499420166,
+            -10.57320499420166,
+            -0.8500000238418579
+          ],
+          [
+            10.572670936584473,
+            10.57320499420166,
+            0.699999988079071
+          ]
+        ]
+      },
+      "phaseAfter": 3.6617993877991495,
+      "latePhaseAfter": 3.4,
+      "phaseDelta": 0.2617993877991496,
+      "rotationMatrixMatchesSource": true
+    },
+    {
+      "id": "five",
+      "owner": "2559",
+      "anchor": [
+        -231.3,
+        450.01,
+        -113.4
+      ],
+      "hub": [
+        -232.05244431531648,
+        475,
+        -115.467323765729
+      ],
+      "turn": 20,
+      "initialPhase": 5.1,
+      "pace": 1,
+      "latePace": 1,
+      "stockRows": [
+        259630,
+        259631,
+        259632,
+        259633,
+        259634,
+        259635,
+        259636,
+        259637,
+        259638
+      ],
+      "stockFar": 9,
+      "stockPhone": 9,
+      "retained": [
+        259630,
+        259631,
+        259632,
+        259633,
+        259634,
+        259635,
+        259636,
+        259637
+      ],
+      "visualHead": 259638,
+      "nearTriangles": {
+        "mast": 4148,
+        "rotor": 1384
+      },
+      "nearBounds": {
+        "mast": [
+          [
+            -4.800000190734863,
+            0,
+            -4.7699875831604
+          ],
+          [
+            4.7699875831604,
+            27.84000015258789,
+            10.300000190734863
+          ]
+        ],
+        "rotor": [
+          [
+            -10.57320499420166,
+            -10.57320499420166,
+            -0.8500000238418579
+          ],
+          [
+            10.572670936584473,
+            10.57320499420166,
+            0.699999988079071
+          ]
+        ]
+      },
+      "phaseAfter": 5.361799387799149,
+      "latePhaseAfter": 5.361799387799149,
+      "phaseDelta": 0.26179938779914913,
+      "rotationMatrixMatchesSource": true
+    },
+    {
+      "id": "six",
+      "owner": "2560",
+      "anchor": [
+        -235.7,
+        450.01,
+        -94
+      ],
+      "hub": [
+        -236.45244431531646,
+        475,
+        -96.067323765729
+      ],
+      "turn": 20,
+      "initialPhase": 6.8,
+      "pace": 1,
+      "latePace": 1,
+      "stockRows": [
+        259639,
+        259640,
+        259641,
+        259642,
+        259643,
+        259644,
+        259645,
+        259646,
+        259647
+      ],
+      "stockFar": 9,
+      "stockPhone": 9,
+      "retained": [
+        259639,
+        259640,
+        259641,
+        259642,
+        259643,
+        259644,
+        259645,
+        259646
+      ],
+      "visualHead": 259647,
+      "nearTriangles": {
+        "mast": 3748,
+        "rotor": 1384
+      },
+      "nearBounds": {
+        "mast": [
+          [
+            -4.7699875831604,
+            0,
+            -4.7699875831604
+          ],
+          [
+            4.7699875831604,
+            27.84000015258789,
+            10.300000190734863
+          ]
+        ],
+        "rotor": [
+          [
+            -10.57320499420166,
+            -10.57320499420166,
+            -0.8500000238418579
+          ],
+          [
+            10.572670936584473,
+            10.57320499420166,
+            0.699999988079071
+          ]
+        ]
+      },
+      "phaseAfter": 7.061799387799149,
+      "latePhaseAfter": 7.061799387799149,
+      "phaseDelta": 0.26179938779914913,
+      "rotationMatrixMatchesSource": true
+    }
+  ],
+  "warning": "Visual asset candidate. Exact stock far row geometry and native near mover matrix mocked headlessly; no actual game frame, integration timing, GPU benchmark or collision edits.",
+  "sourceCommit": "1ff66fe307719e5b73676a0d892389c37bbbfe28",
+  "cityPayloadSha256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "cityPayloadURL": "https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/878defec-7f242b7d.city.gz",
+  "sourceGitBlobIds": {
+    "pages/city/now.json": "7eb2bf049fe66bbf8c8bfa693791cd72e2197fed",
+    "pages/city/places.json": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+    "src/districts/engine-row/where.ts": "575669523ef8928a3c38400ea189849f9bb89920",
+    "src/districts/engine-row/engine.ts": "6f4fca6f06dd7391970d293bbcc7a393b9b66f02",
+    "src/districts/engine-row/beat.ts": "782cb6d2454fd77f30e778f2598c825f9a0a3c5b",
+    "src/districts/engine-row/moving.ts": "fad0935ba52da2de9df95d8406078aaf9fd75bf1",
+    "src/districts/engine-row/card.ts": "e15464668f9b88adee572deb83924683a55635d3",
+    "src/districts/engine-row/dressing.ts": "8c9b380eb16cf50a10bec3516524b52113b9c64e",
+    "src/districts/engine-row/look.ts": "7527b25dc5a5ad1d87621e3ecc15b6a4351f7f11",
+    "src/districts/engine-row/stays.ts": "66e6fc80ca4e1fe22e45b1ad04d9c9958ec2a8f4",
+    "src/zone/city/skyline.ts": "c2c160d5b99be6ceca65db52bee6657bf69c433d",
+    "src/zone/city/district.ts": "a77477009460a0562ab4ee11e081ac91ceac3392",
+    "src/zone/city/stream.ts": "233f55bf30e2293c3eeae32a7a7e181a9893bf46",
+    "src/zone/city/dress.ts": "393061de37f6b60e1bb13d4aa267076893f07397",
+    "src/zone/city/undress.ts": "7880093cc0b8ccf6ca7a0852bb796c51c647f296",
+    "src/page/cells.ts": "4ecfe6d804b3c3c944c2d81d7e3314e538f367f8",
+    "src/page/city-file.ts": "5af9bfb01664a67c8d5653f9c1aad79d632672cf",
+    "src/page/city-pack.ts": "50f87bfa2d7b6b35204357bfbfb828248009ff4a",
+    "src/page/pieces.ts": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+    "src/page/drawn.ts": "68aae162c2ad7c33b19aa63c98b03bc171a6986e",
+    "src/page/rock.ts": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+    "src/core/space.ts": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+    "src/core/place.ts": "fbfcdd3fd28134fb38420a8eb2ec63b88d0f40d8",
+    "src/look/parts/shape.ts": "96cfbbf999ea0d0b88b26bca938be96cbab08241",
+    "src/look/parts/rows.ts": "a51e3f32682d9b459993a6e02d32714b187f3ce9",
+    "src/far/far.ts": "f8fcd59dcdc1c8f1c0542219e6cf599fec82bef7"
+  },
+  "preview": {
+    "cameraEye": [
+      -44,
+      503,
+      -102
+    ],
+    "cameraTarget": [
+      -234,
+      466,
+      -153
+    ],
+    "lensMM": 46,
+    "resolution": [
+      1320,
+      820
+    ],
+    "samples": 64,
+    "geometry": "3955 far-eligible exact packed source boxes in local extract + sampled RockLand 2m; same source geometry in both previews except five masked head boxes and 25 new modules",
+    "material": "Approximate stock palette and native scan mean, not actual game lighting or shader.",
+    "comparison": {
+      "file": "comparison.jpg",
+      "dimensions": [
+        1368,
+        1904
+      ],
+      "bytes": 544119,
+      "sha256": "7750ad730e1779ec958ecfed6521c0c32c1b4f01fecbd6abd7e06af690ea405e",
+      "inspected": true,
+      "note": "Five engine rotors visible (third partly occluded by unchanged original foreground tower). No live gameplay."
+    }
+  },
+  "previousPin": "049726043ac62e634b1e81867733ae8253763554",
+  "sourceOwnersUnchanged": true,
+  "sourceAnchorUnchanged": true,
+  "sourceCoverUnchanged": true,
+  "previousNths": [
+    259619,
+    259628,
+    259637,
+    259646,
+    259655
+  ],
+  "physicalRows": [
+    {
+      "id": "20991",
+      "kind": "",
+      "g": "2556",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -239.052,
+        448.2,
+        -210.567
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "20992",
+      "kind": "",
+      "g": "2556",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -237.429,
+        462.1,
+        -210.071
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -239.052,
+          450.2,
+          -210.567
+        ],
+        [
+          -235.806,
+          474,
+          -209.575
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "20993",
+      "kind": "",
+      "g": "2556",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -233.401,
+        448.2,
+        -213.572
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "20994",
+      "kind": "",
+      "g": "2556",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -233.897,
+        462.1,
+        -211.949
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -233.401,
+          450.2,
+          -213.572
+        ],
+        [
+          -234.393,
+          474,
+          -210.326
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "20995",
+      "kind": "",
+      "g": "2556",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -230.396,
+        448.2,
+        -207.921
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "20996",
+      "kind": "",
+      "g": "2556",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -232.019,
+        462.1,
+        -208.417
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -230.396,
+          450.2,
+          -207.921
+        ],
+        [
+          -233.642,
+          474,
+          -208.913
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "20997",
+      "kind": "",
+      "g": "2556",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -236.047,
+        448.2,
+        -204.916
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "20998",
+      "kind": "",
+      "g": "2556",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -235.551,
+        462.1,
+        -206.539
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -236.047,
+          450.2,
+          -204.916
+        ],
+        [
+          -235.055,
+          474,
+          -208.162
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "20999",
+      "kind": "",
+      "g": "2556",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -234.583,
+        475,
+        -208.979
+      ],
+      "size": [
+        2.2,
+        2,
+        3.4
+      ],
+      "yaw": 28,
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21000",
+      "kind": "",
+      "g": "2557",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -238.13,
+        448.2,
+        -199.588
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21001",
+      "kind": "",
+      "g": "2557",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -236.507,
+        462.1,
+        -199.092
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -238.13,
+          450.2,
+          -199.588
+        ],
+        [
+          -234.884,
+          474,
+          -198.595
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21002",
+      "kind": "",
+      "g": "2557",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -232.479,
+        448.2,
+        -202.592
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21003",
+      "kind": "",
+      "g": "2557",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -232.975,
+        462.1,
+        -200.97
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -232.479,
+          450.2,
+          -202.592
+        ],
+        [
+          -233.471,
+          474,
+          -199.347
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21004",
+      "kind": "",
+      "g": "2557",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -229.474,
+        448.2,
+        -196.942
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21005",
+      "kind": "",
+      "g": "2557",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -231.097,
+        462.1,
+        -197.438
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -229.474,
+          450.2,
+          -196.942
+        ],
+        [
+          -232.72,
+          474,
+          -197.934
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21006",
+      "kind": "",
+      "g": "2557",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -235.125,
+        448.2,
+        -193.937
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21007",
+      "kind": "",
+      "g": "2557",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -234.629,
+        462.1,
+        -195.56
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -235.125,
+          450.2,
+          -193.937
+        ],
+        [
+          -234.133,
+          474,
+          -197.183
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21008",
+      "kind": "",
+      "g": "2557",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -233.661,
+        475,
+        -198
+      ],
+      "size": [
+        2.2,
+        2,
+        3.4
+      ],
+      "yaw": 28,
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21009",
+      "kind": "",
+      "g": "2558",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -239.045,
+        448.2,
+        -179.359
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21010",
+      "kind": "",
+      "g": "2558",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -237.422,
+        462.1,
+        -178.863
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -239.045,
+          450.2,
+          -179.359
+        ],
+        [
+          -235.799,
+          474,
+          -178.366
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21011",
+      "kind": "",
+      "g": "2558",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -233.394,
+        448.2,
+        -182.363
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21012",
+      "kind": "",
+      "g": "2558",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -233.891,
+        462.1,
+        -180.741
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -233.394,
+          450.2,
+          -182.363
+        ],
+        [
+          -234.387,
+          474,
+          -179.118
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21013",
+      "kind": "",
+      "g": "2558",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -230.39,
+        448.2,
+        -176.713
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21014",
+      "kind": "",
+      "g": "2558",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -232.013,
+        462.1,
+        -177.209
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -230.39,
+          450.2,
+          -176.713
+        ],
+        [
+          -233.636,
+          474,
+          -177.705
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21015",
+      "kind": "",
+      "g": "2558",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -236.041,
+        448.2,
+        -173.708
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 28,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21016",
+      "kind": "",
+      "g": "2558",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -235.544,
+        462.1,
+        -175.331
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -236.041,
+          450.2,
+          -173.708
+        ],
+        [
+          -235.048,
+          474,
+          -176.954
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21017",
+      "kind": "",
+      "g": "2558",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -234.577,
+        475,
+        -177.771
+      ],
+      "size": [
+        2.2,
+        2,
+        3.4
+      ],
+      "yaw": 28,
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21018",
+      "kind": "",
+      "g": "2559",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -235.43,
+        448.2,
+        -115.27
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 20,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21019",
+      "kind": "",
+      "g": "2559",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -233.892,
+        462.1,
+        -114.553
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -235.43,
+          450.2,
+          -115.27
+        ],
+        [
+          -232.354,
+          474,
+          -113.836
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21020",
+      "kind": "",
+      "g": "2559",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -229.416,
+        448.2,
+        -117.459
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 20,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21021",
+      "kind": "",
+      "g": "2559",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -230.133,
+        462.1,
+        -115.921
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -229.416,
+          450.2,
+          -117.459
+        ],
+        [
+          -230.851,
+          474,
+          -114.383
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21022",
+      "kind": "",
+      "g": "2559",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -227.227,
+        448.2,
+        -111.445
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 20,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21023",
+      "kind": "",
+      "g": "2559",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -228.765,
+        462.1,
+        -112.162
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -227.227,
+          450.2,
+          -111.445
+        ],
+        [
+          -230.303,
+          474,
+          -112.88
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21024",
+      "kind": "",
+      "g": "2559",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -233.241,
+        448.2,
+        -109.256
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 20,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21025",
+      "kind": "",
+      "g": "2559",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -232.524,
+        462.1,
+        -110.794
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -233.241,
+          450.2,
+          -109.256
+        ],
+        [
+          -231.807,
+          474,
+          -112.332
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21026",
+      "kind": "",
+      "g": "2559",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -231.226,
+        475,
+        -113.076
+      ],
+      "size": [
+        2.2,
+        2,
+        3.4
+      ],
+      "yaw": 20,
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21027",
+      "kind": "",
+      "g": "2560",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -239.824,
+        448.2,
+        -95.881
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 20,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21028",
+      "kind": "",
+      "g": "2560",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -238.286,
+        462.1,
+        -95.164
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -239.824,
+          450.2,
+          -95.881
+        ],
+        [
+          -236.748,
+          474,
+          -94.446
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21029",
+      "kind": "",
+      "g": "2560",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -233.81,
+        448.2,
+        -98.07
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 20,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21030",
+      "kind": "",
+      "g": "2560",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -234.527,
+        462.1,
+        -96.532
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -233.81,
+          450.2,
+          -98.07
+        ],
+        [
+          -235.244,
+          474,
+          -94.994
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21031",
+      "kind": "",
+      "g": "2560",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -231.621,
+        448.2,
+        -92.056
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 20,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21032",
+      "kind": "",
+      "g": "2560",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -233.159,
+        462.1,
+        -92.773
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -231.621,
+          450.2,
+          -92.056
+        ],
+        [
+          -234.697,
+          474,
+          -93.49
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21033",
+      "kind": "",
+      "g": "2560",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -237.635,
+        448.2,
+        -89.867
+      ],
+      "size": [
+        3.1,
+        4.4,
+        3.1
+      ],
+      "yaw": 20,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    {
+      "id": "21034",
+      "kind": "",
+      "g": "2560",
+      "dist": 0,
+      "shape": "bar",
+      "c": [
+        -236.918,
+        462.1,
+        -91.405
+      ],
+      "size": [
+        25,
+        0.8,
+        0.8
+      ],
+      "yaw": 0,
+      "ends": [
+        [
+          -237.635,
+          450.2,
+          -89.867
+        ],
+        [
+          -236.201,
+          474,
+          -92.943
+        ]
+      ],
+      "thick": [
+        0.8,
+        0.8
+      ],
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    },
+    {
+      "id": "21035",
+      "kind": "",
+      "g": "2560",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -235.62,
+        475,
+        -93.686
+      ],
+      "size": [
+        2.2,
+        2,
+        3.4
+      ],
+      "yaw": 20,
+      "mat": "steel",
+      "look": {
+        "surface": 3,
+        "tint": 158
+      }
+    }
+  ],
+  "ownerGroups": {
+    "2556": {
+      "count": 5,
+      "far": 5,
+      "phone": 5,
+      "covered": 1,
+      "rows": [
+        259604,
+        259606,
+        259608,
+        259610,
+        259611
+      ]
+    },
+    "2557": {
+      "count": 5,
+      "far": 5,
+      "phone": 5,
+      "covered": 1,
+      "rows": [
+        259613,
+        259615,
+        259617,
+        259619,
+        259620
+      ]
+    },
+    "2558": {
+      "count": 5,
+      "far": 5,
+      "phone": 5,
+      "covered": 1,
+      "rows": [
+        259622,
+        259624,
+        259626,
+        259628,
+        259629
+      ]
+    },
+    "2559": {
+      "count": 5,
+      "far": 5,
+      "phone": 5,
+      "covered": 5,
+      "rows": [
+        259631,
+        259633,
+        259635,
+        259637,
+        259638
+      ]
+    },
+    "2560": {
+      "count": 5,
+      "far": 5,
+      "phone": 5,
+      "covered": 5,
+      "rows": [
+        259640,
+        259642,
+        259644,
+        259646,
+        259647
+      ]
+    }
+  },
+  "cellCoverage": "Desktop 90m loads/130m release applies to *district*; candidate requires live far-cell draw state, not heuristic distances."
+}

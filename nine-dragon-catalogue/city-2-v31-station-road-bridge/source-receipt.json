@@ -1,0 +1,264 @@
+{
+  "old": "049726043ac62e634b1e81867733ae8253763554",
+  "current": "1ff66fe307719e5b73676a0d892389c37bbbfe28",
+  "records": [
+    {
+      "path": "pages/city/now.json",
+      "oldSHA256": "2eccc27e64e4066b67b1b5e65e0a5ae631ece52fd43c3fd60025427bf2bda23d",
+      "currentSHA256": "2eccc27e64e4066b67b1b5e65e0a5ae631ece52fd43c3fd60025427bf2bda23d",
+      "same": true
+    },
+    {
+      "path": "src/districts/station-road-bridge/plan.ts",
+      "oldSHA256": "ed454f0340cc107386f6f522d60fea29ff201c42cea6a3fa2123ab1d5aefa13f",
+      "currentSHA256": "ed454f0340cc107386f6f522d60fea29ff201c42cea6a3fa2123ab1d5aefa13f",
+      "same": true
+    },
+    {
+      "path": "src/districts/station-road-bridge/shapes.ts",
+      "oldSHA256": "e3e0ee4a2c88e9c74f71eaba1e64ebdf4d0eec100eafe6e06ac7dee5a9bfa6a3",
+      "currentSHA256": "e3e0ee4a2c88e9c74f71eaba1e64ebdf4d0eec100eafe6e06ac7dee5a9bfa6a3",
+      "same": true
+    },
+    {
+      "path": "src/districts/station-road-bridge/card.ts",
+      "oldSHA256": "987ef598f54a73a470118d6b7ba8bb6a3df4ac4d934c06e0f7339887aeb5594a",
+      "currentSHA256": "dde38a928c76e05fd976882066597d4bc574a13ed3b86ec39a1c544354440a95",
+      "same": false
+    },
+    {
+      "path": "src/districts/station-road-bridge/look.ts",
+      "oldSHA256": "17e01a6525ca29bfa69b1d669a58c7c5cf310ac8ef2028e72166d8ba793c1428",
+      "currentSHA256": "17e01a6525ca29bfa69b1d669a58c7c5cf310ac8ef2028e72166d8ba793c1428",
+      "same": true
+    },
+    {
+      "path": "src/page/cells.ts",
+      "oldSHA256": "228f5352d2beaf4022172c1c4d1027c8987346eee0005770236f014eda1457a4",
+      "currentSHA256": "228f5352d2beaf4022172c1c4d1027c8987346eee0005770236f014eda1457a4",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/stream.ts",
+      "oldSHA256": "773267948259859f0594ba3917b9d8db40fd5ae40a077a1d8320217911e5619f",
+      "currentSHA256": "e8bc89bde9c529f1caacc7dd45505d3a380b897653347d9deb407286e921c989",
+      "same": false
+    },
+    {
+      "path": "src/core/space.ts",
+      "oldSHA256": "b13ae5a02b3b562175c51bc2da255542c67fde4db6410ab262554c90788d2ad5",
+      "currentSHA256": "b13ae5a02b3b562175c51bc2da255542c67fde4db6410ab262554c90788d2ad5",
+      "same": true
+    },
+    {
+      "path": "src/core/physics.ts",
+      "oldSHA256": "9a81ad57255e7cccd39d10c4b70cca6954b772c419bb813f379c68e95610a0cc",
+      "currentSHA256": "ecbe144f6223a81754d8ab716bce53bd445807c7b810e9bde4786a748b4f8182",
+      "same": false
+    },
+    {
+      "path": "src/far/far.ts",
+      "oldSHA256": "c47e1ceeacc2eebb5fe8ad32f297726e95aa0cf947228e9890cd8de518fa9da8",
+      "currentSHA256": "c47e1ceeacc2eebb5fe8ad32f297726e95aa0cf947228e9890cd8de518fa9da8",
+      "same": true
+    },
+    {
+      "path": "src/draw/whole.ts",
+      "oldSHA256": "3234b53a26dda8812e7db299b485a980b896f3ef2c2e00d6f92e985734774add",
+      "currentSHA256": "e052286443b2330e401426e9d2c6550defecf0717f6b9ff0ba09d0af181bbbe7",
+      "same": false
+    },
+    {
+      "path": "src/zone/city/bodies.ts",
+      "oldSHA256": "8885c64f77eead13eb7adeff9b767799f1ab49abd9ea77f5a482ec6d10022d29",
+      "currentSHA256": "8885c64f77eead13eb7adeff9b767799f1ab49abd9ea77f5a482ec6d10022d29",
+      "same": true
+    },
+    {
+      "path": "src/zone/city/cuts/878defec.json",
+      "oldSHA256": "f231f69c5f48dc7482871ef037693069361f0912fe210f7994d2262b6d3a4ab7",
+      "currentSHA256": "ca7fcf94ef48ab7668cbd879046e61da13e7503c4675bffbf0bfe68d850f3752",
+      "same": false
+    },
+    {
+      "path": "src/zone/city/roofs/878defec.json",
+      "oldSHA256": "42ef1b65e7936f15561083e1bf2c091c6597a8f07caded797848d257d8226df4",
+      "currentSHA256": "03092ae8376ad578b23a2a31f1060664ca4e8db30dedf40c183e7a3ac5ab8a12",
+      "same": false
+    },
+    {
+      "path": "src/zone/city/land/878defec.raised.json",
+      "oldSHA256": "6b0e782241e5b6b22c8ef0e34f992989532dc535c86a09c2f7ef40656ac2a529",
+      "currentSHA256": "6b0e782241e5b6b22c8ef0e34f992989532dc535c86a09c2f7ef40656ac2a529",
+      "same": true
+    }
+  ],
+  "unseenOriginal": {
+    "files": 20,
+    "points": 1854,
+    "matches": []
+  },
+  "unseenCurrent": {
+    "files": 20,
+    "points": 1854,
+    "matches": []
+  },
+  "collisionConclusion": "Original stock row 237789 not in source unseen list. The solid-backed candidate is kept; open-truss reconstruction is rejected diagnostic only.",
+  "changes": {
+    "cuts": {
+      "oldCount": 53,
+      "currentCount": 289,
+      "added": 236,
+      "removed": 0,
+      "wideContextCentersAdded": [
+        [
+          "door-stock-blank",
+          "door-stock",
+          147.61,
+          268.54,
+          107.303,
+          2.32,
+          1.41,
+          2.21,
+          140.625
+        ],
+        [
+          "door-stock-cloth",
+          "door-stock",
+          160.724,
+          268.54,
+          126.842,
+          2.32,
+          1.41,
+          2.21,
+          106.875
+        ],
+        [
+          "door-stock-glaze",
+          "door-stock",
+          152.898,
+          260.93,
+          112.635,
+          2.32,
+          1.41,
+          2.21,
+          129.375
+        ],
+        [
+          "ready-curtains-burn",
+          "ready-curtains",
+          131.506,
+          268.54,
+          98.775,
+          2.32,
+          1.41,
+          2.21,
+          163.125
+        ],
+        [
+          "whistle-court-end-stop",
+          "whistle-court",
+          228.579,
+          251.53,
+          155.129,
+          3.32,
+          1.51,
+          3.01,
+          7.126
+        ],
+        [
+          "whistle-court-index",
+          "whistle-court",
+          234.211,
+          251.36,
+          155.684,
+          1.72,
+          1.34,
+          1.76,
+          7.126
+        ],
+        [
+          "whistle-court-lining",
+          "whistle-court",
+          236.118,
+          251.36,
+          188.558,
+          1.72,
+          1.34,
+          1.76,
+          -177.35
+        ],
+        [
+          "whistle-court-porters-ring",
+          "whistle-court",
+          230.688,
+          251.53,
+          190.061,
+          3.32,
+          1.51,
+          3.01,
+          -177.35
+        ],
+        [
+          "whistle-court-skate",
+          "whistle-court",
+          235.226,
+          251.53,
+          178.395,
+          3.32,
+          1.51,
+          3.01,
+          3.816
+        ],
+        [
+          "whistle-court-steam",
+          "whistle-court",
+          232.323,
+          251.36,
+          148.584,
+          1.72,
+          1.34,
+          1.76,
+          -172.874
+        ]
+      ],
+      "wideContextCentersRemoved": [],
+      "targetBridgeAABBOverlappingChangedRows": []
+    },
+    "roofs": {
+      "oldCount": 4334,
+      "currentCount": 4283,
+      "added": 0,
+      "removed": 51,
+      "wideContextCentersAdded": [],
+      "wideContextCentersRemoved": []
+    }
+  },
+  "compatibilityNotes": [
+    "Station Road bridge plan and shapes identical, card adds only southern grating join to tower-walk (outside art target).",
+    "Current cuts add neighboring room rows but no newly added cut overlaps the target bridge AABB; no removed cuts. No changed roof centers in wide context.",
+    "Far filter and cell join unchanged; current stream promotes room cut to district cover, current Whole occlusion/camera bounds changes must be retained. Current physics adds moving deck float snap fix; never modify the existing bridge collider."
+  ],
+  "currentNativeExtraction": {
+    "oldPackedBridgeRow": 237789,
+    "currentPackedBridgeRow": 237776,
+    "oldDeckRow": 2569,
+    "currentDeckRow": 2568,
+    "oldTurnedSlabRow": 237786,
+    "currentTurnedSlabRow": 237773,
+    "oldTrussRange": [
+      156220,
+      156247
+    ],
+    "currentTrussRange": [
+      156207,
+      156234
+    ],
+    "rawBridgeGeometryAll31IdenticalIgnoringRowNumber": true,
+    "all201FarContextFragmentsIdenticalIgnoringRowNumber": true,
+    "allNativeCandidateAndCellMeshesIdentical": true,
+    "oldNearFarContextFragments": 1203,
+    "currentNearFarContextFragments": 1220,
+    "note": "Matched image is original pin render, and current extracted FAR context arrays / candidate native mesh arrays are exactly identical ignoring source row identity. Current source row ID 237776 must be used."
+  }
+}

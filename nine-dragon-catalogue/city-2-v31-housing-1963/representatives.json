@@ -1,0 +1,152 @@
+[
+  {
+    "design": "01-wide-overhang",
+    "sourceBay": "-162.60 215.15 10.60 z+ / 3:16:48.0000",
+    "front": "-162.60 215.15 10.60 z+",
+    "joint": [
+      10.444233493272355,
+      49.30000762939454,
+      0
+    ],
+    "dimensions": {
+      "bay": [
+        2.971428462437221,
+        3
+      ],
+      "hole": [
+        0.9812464969932341,
+        1.2144706821441673
+      ],
+      "holeOffset": [
+        1.0393248574640763,
+        1.3000000000000114
+      ]
+    },
+    "nearStockReason": "exact template for this one existing native aperture; re-parameterize with fitBay for other bays"
+  },
+  {
+    "design": "02-wide-spandrel",
+    "sourceBay": "-162.60 215.15 10.60 x+ / 1:18:54.0000",
+    "front": "-162.60 215.15 10.60 x+",
+    "joint": [
+      4.753159853834113,
+      54.92000762939452,
+      0
+    ],
+    "dimensions": {
+      "bay": [
+        3.1500000953674316,
+        3
+      ],
+      "hole": [
+        2.1983194864157847,
+        1.5894834899902341
+      ],
+      "holeOffset": [
+        0.5040000152587891,
+        0.9199999999999875
+      ]
+    },
+    "nearStockReason": "exact template for this one existing native aperture; re-parameterize with fitBay for other bays"
+  },
+  {
+    "design": "03-barred-jamb",
+    "sourceBay": "-162.60 215.15 10.60 x+ / 0:16:48.0000",
+    "front": "-162.60 215.15 10.60 x+",
+    "joint": [
+      1.5281078840602493,
+      49.30000762939454,
+      0
+    ],
+    "dimensions": {
+      "bay": [
+        3.1500000953674316,
+        3
+      ],
+      "hole": [
+        1.0402157070853424,
+        1.2144706821441649
+      ],
+      "holeOffset": [
+        1.008000030517578,
+        1.3000000000000114
+      ]
+    },
+    "nearStockReason": "exact template for this one existing native aperture; re-parameterize with fitBay for other bays"
+  },
+  {
+    "design": "04-shutter-crown",
+    "sourceBay": "-162.60 215.15 10.60 z+ / 6:17:51.0000",
+    "front": "-162.60 215.15 10.60 z+",
+    "joint": [
+      19.358518880584022,
+      51.80000762939454,
+      0
+    ],
+    "dimensions": {
+      "bay": [
+        2.971428462437221,
+        3
+      ],
+      "hole": [
+        0.8623893584957452,
+        1.7144706821441649
+      ],
+      "holeOffset": [
+        1.0987534267128207,
+        0.8000000000000114
+      ]
+    },
+    "nearStockReason": "exact template for this one existing native aperture; re-parameterize with fitBay for other bays"
+  },
+  {
+    "design": "05-balcony-fascia",
+    "sourceBay": "-162.60 215.15 10.60 z+ / 5:4:12.0000",
+    "front": "-162.60 215.15 10.60 z+",
+    "joint": [
+      16.379416548341602,
+      12.120007629394536,
+      0
+    ],
+    "dimensions": {
+      "bay": [
+        2.971428462437221,
+        3
+      ],
+      "hole": [
+        1.8285942060860438,
+        2.3441259765624998
+      ],
+      "holeOffset": [
+        0.6079771331124773,
+        0.12000000000000455
+      ]
+    },
+    "nearStockReason": "exact template for this one existing native aperture; re-parameterize with fitBay for other bays"
+  },
+  {
+    "design": "06-parapet-panel",
+    "sourceBay": "-162.60 215.15 10.60 x+ / 0:15:45.0000",
+    "front": "-162.60 215.15 10.60 x+",
+    "joint": [
+      1.5281078840602493,
+      45.120007629394536,
+      0
+    ],
+    "dimensions": {
+      "bay": [
+        3.1500000953674316,
+        3
+      ],
+      "hole": [
+        1.922215733788223,
+        2.394470682144165
+      ],
+      "holeOffset": [
+        0.5670000171661379,
+        0.12000000000000455
+      ]
+    },
+    "nearStockReason": "exact template for this one existing native aperture; re-parameterize with fitBay for other bays"
+  }
+]

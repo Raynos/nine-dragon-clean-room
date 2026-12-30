@@ -1,0 +1,427 @@
+{
+  "housing": {
+    "files": [
+      {
+        "file": "models/01-wide-overhang-coarse.glb",
+        "bytes": 3408,
+        "sha256": "922a5893c3c0ede8a31ecabbd1942e7e697d45e4eaf5f70e913f90810e22793b",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.006926398497675734
+      },
+      {
+        "file": "models/01-wide-overhang-near.glb",
+        "bytes": 3408,
+        "sha256": "ad13d398af18e4e157267b43d85943b6cae6eea9eed7d5b42be995c77fc54ce6",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.006926398497675734
+      },
+      {
+        "file": "models/02-wide-spandrel-coarse.glb",
+        "bytes": 4676,
+        "sha256": "258a9076da6400f5480a5b840163fc4520eaee18efe647bdbbeaceee8ffb297e",
+        "triangles": 30,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0044099982643128754
+      },
+      {
+        "file": "models/02-wide-spandrel-near.glb",
+        "bytes": 6080,
+        "sha256": "217490583cef4c1feccbc2b88a1670f62ae8337710a944cb20eff6600e350218",
+        "triangles": 50,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0009519997458458107
+      },
+      {
+        "file": "models/03-barred-jamb-coarse.glb",
+        "bytes": 4816,
+        "sha256": "9c7f5e96b568831936190543b5b91122020f25cd10e29ac53f97cbb1926cbcba",
+        "triangles": 40,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.009240000846087781
+      },
+      {
+        "file": "models/03-barred-jamb-near.glb",
+        "bytes": 8192,
+        "sha256": "4a2725cc8581e99a462723579d325b56fbb6b38c07b6c60812f65a2b2befe5f2",
+        "triangles": 80,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.005099994854629308
+      },
+      {
+        "file": "models/04-shutter-crown-coarse.glb",
+        "bytes": 3404,
+        "sha256": "5aae7bb6501d3717512a842236519c5cf70713909d9a77f8ace47495d87ce8aa",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.020400016641616503
+      },
+      {
+        "file": "models/04-shutter-crown-near.glb",
+        "bytes": 4672,
+        "sha256": "04dbfa3f9dbc97bd2ae4d2204993086ac1c0b8cdb7e05b5cf2b8a8a27312da6c",
+        "triangles": 30,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0035704956440341107
+      },
+      {
+        "file": "models/05-balcony-fascia-coarse.glb",
+        "bytes": 3404,
+        "sha256": "bb518fbbb365625cdb1b6c72899704103b2fd4ed092ae53eb281dc00bd56762f",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.000885002678036706
+      },
+      {
+        "file": "models/05-balcony-fascia-near.glb",
+        "bytes": 4672,
+        "sha256": "f6c20678281c2da5e7393d663ee462bc7b7d3cc200e6486db68cc3ee26fedbe9",
+        "triangles": 30,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 8.400010204212549e-05
+      },
+      {
+        "file": "models/06-parapet-panel-coarse.glb",
+        "bytes": 4684,
+        "sha256": "0066cfe7bd9d4c356ef80374c29f034f8a03bd626b06bb083e2baedb8be3c2b9",
+        "triangles": 30,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0007700031954049891
+      },
+      {
+        "file": "models/06-parapet-panel-near.glb",
+        "bytes": 6088,
+        "sha256": "399eff3626e7df1d9629cb37de9e5b31f0bafd777737d8dbd422216b41cfd1ea",
+        "triangles": 50,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00019200030136090618
+      }
+    ],
+    "glb_count": 12,
+    "triangles_sum_across_exports": 420,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 12
+  },
+  "blackstreets": {
+    "files": [],
+    "glb_count": 0,
+    "triangles_sum_across_exports": 0,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 0
+  },
+  "engine": {
+    "files": [
+      {
+        "file": "models/drive-cabinet.glb",
+        "bytes": 20412,
+        "sha256": "0faad69ab40dcb44c8ec7108354fba511a939e3d35f8b4988d5afe66f1138780",
+        "triangles": 200,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0006122998458658323
+      },
+      {
+        "file": "models/head-tail.glb",
+        "bytes": 19900,
+        "sha256": "486eed731da2e6eea3c9da9316e08d918c1430341e8823b59c4b1064d9f66b15",
+        "triangles": 196,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0043300774646928735
+      },
+      {
+        "file": "models/mast-lattice.glb",
+        "bytes": 48324,
+        "sha256": "f2d063edac56d7cec1c2f103b3c737593c89555dea7b070a2ce227ea947d0d6e",
+        "triangles": 512,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.31585847122604965
+      },
+      {
+        "file": "models/wind-coupling.glb",
+        "bytes": 6300,
+        "sha256": "0821be6d1a6ac360934a5c9817ffb32011ccd63a5d608345d46e683d2347b94b",
+        "triangles": 64,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.07306727836887017
+      },
+      {
+        "file": "models/wind-rotor.glb",
+        "bytes": 72992,
+        "sha256": "25508e4cf3add86e9557de5f08d896e9d822a82d79a15811c98379efe8bb74af",
+        "triangles": 776,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.1382772623272167
+      }
+    ],
+    "glb_count": 5,
+    "triangles_sum_across_exports": 1748,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 5
+  },
+  "crossing": {
+    "files": [
+      {
+        "file": "station-road-bridge-models.zip!sr-01-deck-fascia-far-backed.glb",
+        "bytes": 17168,
+        "sha256": "e881311540ecc7c0b20a10eef34ec7b589c431f9981be552bfdfed8df7ebd2fa",
+        "triangles": 240,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.005099987173082354
+      },
+      {
+        "file": "station-road-bridge-models.zip!sr-02-chord-profile-far-backed.glb",
+        "bytes": 3208,
+        "sha256": "d7c64910f7013bd2648de384631bacdb094e4d760f1df68225be9ab01f608cb0",
+        "triangles": 24,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.04606000114470721
+      },
+      {
+        "file": "station-road-bridge-models.zip!sr-03-warren-brace-far-backed.glb",
+        "bytes": 1972,
+        "sha256": "4b912b3d469ab30f15a58f08a0ba1f1af6679665da64b63d5dfd82708318bc7f",
+        "triangles": 12,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.07967999518632896
+      },
+      {
+        "file": "station-road-bridge-models.zip!sr-04-upright-joint-far-backed.glb",
+        "bytes": 1952,
+        "sha256": "06515ea50ed2b166764562ce3d17a96f52375a946f1d96429d5e55734fdc7f22",
+        "triangles": 12,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.05600000107288361
+      },
+      {
+        "file": "station-road-bridge-models.zip!sr-05-cast-stiffener-far-backed.glb",
+        "bytes": 1960,
+        "sha256": "c4239ec13148395ed21905e84e82c30bad4523a2f6ab007e3e48450c26b6dcc4",
+        "triangles": 12,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.10879999871253965
+      }
+    ],
+    "glb_count": 5,
+    "triangles_sum_across_exports": 300,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 5
+  },
+  "riverside": {
+    "files": [
+      {
+        "file": "riverside-shells-models.zip!riv-01-arcade-pier-close.glb",
+        "bytes": 35568,
+        "sha256": "d79fba32075fcecbc4d56d1fcad2bb407735aeb9617d79557f6349ee9d1b18bc",
+        "triangles": 424,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.000693918692927271
+      },
+      {
+        "file": "riverside-shells-models.zip!riv-01-arcade-pier-far.glb",
+        "bytes": 10540,
+        "sha256": "1756bfbff2a2c60ccab7974cec9225908d652d265b6971c41e4329ca3bf549ed",
+        "triangles": 96,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.5154453488644322
+      },
+      {
+        "file": "riverside-shells-models.zip!riv-02-vault-springer-close.glb",
+        "bytes": 49796,
+        "sha256": "fe033420efe890ee32b6a5c209e1156a2aa2651c8e69546233ba03a7f8fe03ad",
+        "triangles": 616,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00108252796933051
+      },
+      {
+        "file": "riverside-shells-models.zip!riv-02-vault-springer-far.glb",
+        "bytes": 13916,
+        "sha256": "fae5718c443b738fc24647cf5fbe2982ccd0cb9b945b80c030706ac0d828891c",
+        "triangles": 144,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.038795430587841295
+      },
+      {
+        "file": "riverside-shells-models.zip!riv-03-roof-eave-close.glb",
+        "bytes": 16596,
+        "sha256": "24b2cf9c72beb8a2353e995db25ab11f6718a08abf7017a4586902676270e84e",
+        "triangles": 176,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0007725922913186827
+      },
+      {
+        "file": "riverside-shells-models.zip!riv-03-roof-eave-far.glb",
+        "bytes": 6592,
+        "sha256": "82189c966407087d8d48e0cc8338df3efdc73b39fd2ab4194152e430c8712fa8",
+        "triangles": 48,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 1.477547263722272
+      },
+      {
+        "file": "riverside-shells-models.zip!riv-04-quay-partywall-close.glb",
+        "bytes": 51132,
+        "sha256": "6993a128436da99c492f0304f6f66fc873f1e3f8c5258fd12ff0196bb0227f99",
+        "triangles": 684,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0005317366766146763
+      },
+      {
+        "file": "riverside-shells-models.zip!riv-04-quay-partywall-far.glb",
+        "bytes": 19196,
+        "sha256": "709e9ef815768e106594050761b1c9415900b1ace1f0c4fdf1adc91b64f43a79",
+        "triangles": 228,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.005796019081117265
+      },
+      {
+        "file": "riverside-shells-models.zip!riv-05-terrace-abutment-close.glb",
+        "bytes": 53672,
+        "sha256": "2c81d43007176fd4b81e1432bf6f3ae1c40949e4209d8263675ce96f1e44b94e",
+        "triangles": 720,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0005317208296589398
+      },
+      {
+        "file": "riverside-shells-models.zip!riv-05-terrace-abutment-far.glb",
+        "bytes": 20060,
+        "sha256": "fb2d5c40c1b552f01e0a45426fe9551d2bc0734714951cce76441910024ae7ce",
+        "triangles": 240,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.010835929359473084
+      }
+    ],
+    "glb_count": 10,
+    "triangles_sum_across_exports": 3376,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 10
+  },
+  "hanging": {
+    "files": [
+      {
+        "file": "gallery-edge-joists-far.glb",
+        "bytes": 16656,
+        "sha256": "4ecc90409e3f6d569802ab6c5ddcfa2ae5cdb49b84292eb9eca3666b9505fe82",
+        "triangles": 168,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00248001093089556
+      },
+      {
+        "file": "gallery-edge-joists.glb",
+        "bytes": 38732,
+        "sha256": "1e0c367cd9427dd349816447abd5fb620df7e8c356d6f4e3eac8bafdf2e71593",
+        "triangles": 408,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0017999979078773265
+      },
+      {
+        "file": "long-suspension-cradle-far.glb",
+        "bytes": 10052,
+        "sha256": "b33c2ef5f8b28407d61d6973f54cc7a4136b652aa4c4313b60047653b0eae2d0",
+        "triangles": 96,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.007199994666470177
+      },
+      {
+        "file": "long-suspension-cradle.glb",
+        "bytes": 18160,
+        "sha256": "a91a4b194dabd51c3c66e66096ec071d41ff57b93a246668b9313749ea56179f",
+        "triangles": 192,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.004731568005413941
+      },
+      {
+        "file": "short-suspension-bracket-far.glb",
+        "bytes": 5640,
+        "sha256": "08b21e38a942f0ef6fd7dba547c9fe497ced2237bbadb4eeaad066a3c7405e6b",
+        "triangles": 48,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.04440197975874038
+      },
+      {
+        "file": "short-suspension-bracket.glb",
+        "bytes": 8992,
+        "sha256": "e55b5a7815700856ff2003f23cc749fe57bccc2b2efe02c3a488409fa0b4b7fa",
+        "triangles": 88,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.01922660668634453
+      },
+      {
+        "file": "split-tin-roof-crown-far.glb",
+        "bytes": 5896,
+        "sha256": "c3041667e28d928b61714bb2f53a70ac050c4fc1c52cf956490cc692b0726396",
+        "triangles": 46,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.018000069379809247
+      },
+      {
+        "file": "split-tin-roof-crown.glb",
+        "bytes": 10676,
+        "sha256": "f58ad5c70640ae1999ea2e917eaaffe190e273291551367bf8400f2e9bf7686d",
+        "triangles": 98,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.009500028967863727
+      },
+      {
+        "file": "timber-aperture-shell-far.glb",
+        "bytes": 11124,
+        "sha256": "4dfa377d5ec2969ce8a48c7220d19e4a7e135d90da938953b8392db2ca513b72",
+        "triangles": 108,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.03799997520445686
+      },
+      {
+        "file": "timber-aperture-shell.glb",
+        "bytes": 157960,
+        "sha256": "2c366be65e447dcb08b2c9cc8bf6e4cf3c7a49e4c14286612d8de7b1776a01ec",
+        "triangles": 1704,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0012499976158153459
+      }
+    ],
+    "glb_count": 10,
+    "triangles_sum_across_exports": 2956,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 10
+  }
+}

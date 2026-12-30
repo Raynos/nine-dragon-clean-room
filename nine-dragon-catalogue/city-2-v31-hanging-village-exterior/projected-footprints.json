@@ -1,0 +1,125 @@
+{
+  "note": "Analytic projection only, no renderer. Dimensions source-derived/illustrative. FOV60 horizontal and screen widths assumed, not claimed real game configuration. Actual visible projected height/depth depends on angle, occlusion, native device scale, fog, temporal AA and material. Tiny details do not prove distant improvement.",
+  "rows": [
+    {
+      "widthPx": 1080,
+      "deviceInterpretation": "1080px-wide illustrative viewport",
+      "distanceM": 90,
+      "illustrativeHorizontalFOVdeg": 60,
+      "metersInPixels": {
+        "gable_rise_m": 10.91,
+        "front_eave_projection_m": 18.29,
+        "deep_floor_beam_height_m": 2.49,
+        "long_support_diameter_m": 3.1,
+        "light_recess_depth_m": 1.04,
+        "opaque_window_width_m": 9.35,
+        "short_support_run_m": 23.07
+      }
+    },
+    {
+      "widthPx": 1080,
+      "deviceInterpretation": "1080px-wide illustrative viewport",
+      "distanceM": 112,
+      "illustrativeHorizontalFOVdeg": 60,
+      "metersInPixels": {
+        "gable_rise_m": 8.77,
+        "front_eave_projection_m": 14.7,
+        "deep_floor_beam_height_m": 2.0,
+        "long_support_diameter_m": 2.49,
+        "light_recess_depth_m": 0.84,
+        "opaque_window_width_m": 7.52,
+        "short_support_run_m": 18.54
+      }
+    },
+    {
+      "widthPx": 1080,
+      "deviceInterpretation": "1080px-wide illustrative viewport",
+      "distanceM": 130,
+      "illustrativeHorizontalFOVdeg": 60,
+      "metersInPixels": {
+        "gable_rise_m": 7.55,
+        "front_eave_projection_m": 12.66,
+        "deep_floor_beam_height_m": 1.73,
+        "long_support_diameter_m": 2.14,
+        "light_recess_depth_m": 0.72,
+        "opaque_window_width_m": 6.48,
+        "short_support_run_m": 15.97
+      }
+    },
+    {
+      "widthPx": 1080,
+      "deviceInterpretation": "1080px-wide illustrative viewport",
+      "distanceM": 200,
+      "illustrativeHorizontalFOVdeg": 60,
+      "metersInPixels": {
+        "gable_rise_m": 4.91,
+        "front_eave_projection_m": 8.23,
+        "deep_floor_beam_height_m": 1.12,
+        "long_support_diameter_m": 1.39,
+        "light_recess_depth_m": 0.47,
+        "opaque_window_width_m": 4.21,
+        "short_support_run_m": 10.38
+      }
+    },
+    {
+      "widthPx": 720,
+      "deviceInterpretation": "720px-wide illustrative phone viewport",
+      "distanceM": 90,
+      "illustrativeHorizontalFOVdeg": 60,
+      "metersInPixels": {
+        "gable_rise_m": 7.27,
+        "front_eave_projection_m": 12.19,
+        "deep_floor_beam_height_m": 1.66,
+        "long_support_diameter_m": 2.06,
+        "light_recess_depth_m": 0.69,
+        "opaque_window_width_m": 6.24,
+        "short_support_run_m": 15.38
+      }
+    },
+    {
+      "widthPx": 720,
+      "deviceInterpretation": "720px-wide illustrative phone viewport",
+      "distanceM": 112,
+      "illustrativeHorizontalFOVdeg": 60,
+      "metersInPixels": {
+        "gable_rise_m": 5.85,
+        "front_eave_projection_m": 9.8,
+        "deep_floor_beam_height_m": 1.34,
+        "long_support_diameter_m": 1.66,
+        "light_recess_depth_m": 0.56,
+        "opaque_window_width_m": 5.01,
+        "short_support_run_m": 12.36
+      }
+    },
+    {
+      "widthPx": 720,
+      "deviceInterpretation": "720px-wide illustrative phone viewport",
+      "distanceM": 130,
+      "illustrativeHorizontalFOVdeg": 60,
+      "metersInPixels": {
+        "gable_rise_m": 5.04,
+        "front_eave_projection_m": 8.44,
+        "deep_floor_beam_height_m": 1.15,
+        "long_support_diameter_m": 1.43,
+        "light_recess_depth_m": 0.48,
+        "opaque_window_width_m": 4.32,
+        "short_support_run_m": 10.65
+      }
+    },
+    {
+      "widthPx": 720,
+      "deviceInterpretation": "720px-wide illustrative phone viewport",
+      "distanceM": 200,
+      "illustrativeHorizontalFOVdeg": 60,
+      "metersInPixels": {
+        "gable_rise_m": 3.27,
+        "front_eave_projection_m": 5.49,
+        "deep_floor_beam_height_m": 0.75,
+        "long_support_diameter_m": 0.93,
+        "light_recess_depth_m": 0.31,
+        "opaque_window_width_m": 2.81,
+        "short_support_run_m": 6.92
+      }
+    }
+  ]
+}

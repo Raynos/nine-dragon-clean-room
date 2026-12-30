@@ -1,0 +1,95 @@
+{
+  "legFit": [
+    {
+      "owner": "2556",
+      "engine": "one",
+      "joints": 24,
+      "jointCentreMaxDeltaMetres": 0.0676344333589267,
+      "stockLegWidth": 0.8
+    },
+    {
+      "owner": "2557",
+      "engine": "ten",
+      "joints": 24,
+      "jointCentreMaxDeltaMetres": 0.0567824180527495,
+      "stockLegWidth": 0.8
+    },
+    {
+      "owner": "2558",
+      "engine": "three",
+      "joints": 24,
+      "jointCentreMaxDeltaMetres": 0.05738496346470831,
+      "stockLegWidth": 0.8
+    },
+    {
+      "owner": "2559",
+      "engine": "five",
+      "joints": 24,
+      "jointCentreMaxDeltaMetres": 0.07293572701291774,
+      "stockLegWidth": 0.8
+    },
+    {
+      "owner": "2560",
+      "engine": "six",
+      "joints": 24,
+      "jointCentreMaxDeltaMetres": 0.06042118363861334,
+      "stockLegWidth": 0.8
+    }
+  ],
+  "meshAreasIncludingNumberVariants": [
+    {
+      "mesh": "wind-rotor",
+      "triangles": 776,
+      "degenerate": 0,
+      "minArea": 0.06913863116360836
+    },
+    {
+      "mesh": "wind-coupling",
+      "triangles": 64,
+      "degenerate": 0,
+      "minArea": 0.036533639184435085
+    },
+    {
+      "mesh": "mast-lattice",
+      "triangles": 512,
+      "degenerate": 0,
+      "minArea": 0.15792923561302483
+    },
+    {
+      "mesh": "head-tail-1",
+      "triangles": 196,
+      "degenerate": 0,
+      "minArea": 0.0021650387323464367
+    },
+    {
+      "mesh": "drive-cabinet",
+      "triangles": 200,
+      "degenerate": 0,
+      "minArea": 0.00030614992293291615
+    },
+    {
+      "mesh": "head-tail-10",
+      "triangles": 324,
+      "degenerate": 0,
+      "minArea": 0.0021650387323464367
+    },
+    {
+      "mesh": "head-tail-3",
+      "triangles": 260,
+      "degenerate": 0,
+      "minArea": 0.0021650387323464367
+    },
+    {
+      "mesh": "head-tail-5",
+      "triangles": 292,
+      "degenerate": 0,
+      "minArea": 0.0021650387323464367
+    },
+    {
+      "mesh": "head-tail-6",
+      "triangles": 292,
+      "degenerate": 0,
+      "minArea": 0.0021650387323464367
+    }
+  ]
+}
