@@ -35,6 +35,8 @@ export interface Keeper {
   available(silk: Silk): boolean;
   take(silk: Silk): void;
   hook(silk: Silk): KiteHook | null;
+  /** Zero on the sash, then seconds into the handover. Null once hanging or if never caught. */
+  parcel?(silk: Silk): number | null;
 }
 
 const keepers = new WeakMap<object, Keeper>();

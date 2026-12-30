@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import type { Playing } from '../../pages/one/types';
 import { keeperIn, type Silk } from '../../src/zone/neighbourhood/dragon-gate/silk';
 import { peg } from '../../src/zone/neighbourhood/dragon-gate/kite-stall';
 import type { Offer, Zone } from '../../src/zone/open';
@@ -7,14 +8,15 @@ import { street } from '../../src/zone/people';
 import type { Mark } from '../../src/mmo/state';
 import { SaveShelf } from './saves/shelf';
 
-function square(book = new SaveShelf()) {
+function square(book = new SaveShelf(), sceneStarts?: (shot: Playing) => boolean) {
   const visit = book.visit(), scene = {};
   const hero = { pos: { x: -11.6, y: 250.03, z: 112.5 }, grounded: true };
   const notes: string[] = [], sounds: string[] = [], pays: string[] = [];
   let offers: readonly Offer[] = [], marks: readonly Mark[] = [], calm = true, saves = 0;
   const zone = {
     game: { scene, hero, cam: { eye: { x: -11, y: 253, z: 116 } }, camera: { aspect: 1.6 }, sound: (s: string) => sounds.push(s) }, visit,
-    fight: { phys: { sweepBall: () => 0 } },
+    fight: { phys: { sweepBall: () => sceneStarts ? Infinity : 0 } },
+    plays: sceneStarts,
     haul: { gives: (_: unknown, from: string) => pays.push(from) },
     mmo: { note: (a: { text: string }) => notes.push(a.text) },
     get calm() { return calm; },
@@ -38,6 +40,7 @@ test.each(['red', 'jade'] as Silk[])('catch %s, leave, return, deliver, and find
   const other = silk === 'red' ? 'jade' : 'red';
   expect(a.seller.available(silk)).toBe(true);
   expect(a.seller.hook(silk)).toBeNull();
+  expect(a.seller.parcel?.(silk)).toBeNull();
   a.fly();
   a.seller.take(silk);
   a.seller.take(silk);
@@ -50,6 +53,7 @@ test.each(['red', 'jade'] as Silk[])('catch %s, leave, return, deliver, and find
   expect(keeperIn(a.scene)).toBeUndefined();
   b.land();
   expect(b.serves?.word).toBe('Return ' + silk + ' kite');
+  expect(b.seller.parcel?.(silk)).toBe(0);
   expect(b.signs).toHaveLength(1);
   const use = b.serves!;
   b.hero.pos.z -= 8;
@@ -61,14 +65,41 @@ test.each(['red', 'jade'] as Silk[])('catch %s, leave, return, deliver, and find
   expect(b.serves).toBeUndefined();
   expect(b.signs).toEqual([]);
   expect(b.seller.hook(silk)).toEqual(peg[silk]);
+  expect(b.seller.parcel?.(silk)).toBeNull();
   expect(b.seller.hook(other)).toBeNull();
   const c = b.resume();
   c.land();
   expect(c.seller.hook(silk)).toEqual(peg[silk]);
+  expect(c.seller.parcel?.(silk)).toBeNull();
   expect(c.seller.available(silk)).toBe(false);
   expect(c.seller.available(other)).toBe(true);
   expect(c.serves).toBeUndefined();
   expect(c.notes).toEqual([]);
+  c.end();
+});
+
+test('the silk travels to its hook only during the return shot, with ownership safe across a skip or interruption', () => {
+  let playing: Playing;
+  const a = square(new SaveShelf(), shot => { playing = shot; return true; });
+  a.seller.take('red'); a.land(); a.serves!.press();
+  expect(a.seller.hook('red')).toEqual(peg.red);
+  expect(a.seller.parcel?.('red')).toBe(0);
+  playing!.tick(.37);
+  expect(a.seller.parcel?.('red')).toBeCloseTo(.37);
+  expect(a.seller.parcel?.('jade')).toBeNull();
+  playing!.skip?.();
+  expect(a.seller.parcel?.('red')).toBeNull();
+  playing!.stop();
+  a.seller.take('jade'); a.land(); a.serves!.press();
+  playing!.tick(.15);
+  expect(a.seller.parcel?.('jade')).toBeCloseTo(.15);
+  expect(a.seller.parcel?.('red')).toBeNull();
+  playing!.stop();
+  expect(a.seller.parcel?.('jade')).toBeNull();
+  const c = a.resume();
+  expect(c.seller.hook('red')).toEqual(peg.red);
+  expect(c.seller.hook('jade')).toEqual(peg.jade);
+  expect(c.seller.parcel?.('jade')).toBeNull();
   c.end();
 });
 

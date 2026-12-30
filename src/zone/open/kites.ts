@@ -20,6 +20,7 @@ export default {
     const entry = (silk: Silk) => life.read(ticket[silk]);
     const pending = () => colours.filter(c => entry(c)?.step === 'caught' && !entry(c)?.result);
     let bag = pending(), offer: Offer | null = null, live = true, called = false;
+    let giving: { silk: Silk[]; time: number } | null = null;
     const keeper: Keeper = {
       available(silk) { return live && !entry(silk); },
       take(silk) {
@@ -30,6 +31,13 @@ export default {
         o.soon();
       },
       hook(silk) { return entry(silk)?.result === 'won' ? peg[silk] : null; },
+      parcel(silk) {
+        if (!live) return null;
+        if (bag.includes(silk)) return 0;
+        if (!giving) return null;
+        const n = giving.silk.indexOf(silk);
+        return n < 0 ? null : Math.max(0, giving.time - n * .14);
+      },
     };
     const leave = keepSilk(game.scene, keeper);
 
@@ -55,14 +63,19 @@ export default {
         : '“My youngest made that one. Seen a ' + other + ' kite up there too?”';
       const reply = () => { if (live) o.mmo.note({ type: 'say', text: line }); };
       const shot = kiteView(game.cam, o.fight.phys, game.camera.aspect, both ? 'pair' : handed[0]!);
-      let t = 0;
-      if (!shot || !o.plays({
+      if (!shot) return reply();
+      // Only the visible handover uses this clock. Loading a save or
+      // skipping the shot always finds the silk already on its peg.
+      const pass = { silk: handed, time: 0 };
+      giving = pass;
+      const finish = () => { if (giving === pass) giving = null; };
+      if (!o.plays({
         hands: 'none',
-        lens: () => shot.at(t),
-        tick(dt) { t += dt; return t < shot.secs ? 'on' : 'done'; },
-        skip() { t = shot.secs; },
-        stop() {},
-      }, reply)) reply();
+        lens: () => shot.at(pass.time),
+        tick(dt) { pass.time += dt; return pass.time < shot.secs ? 'on' : 'done'; },
+        skip() { pass.time = shot.secs; finish(); },
+        stop: finish,
+      }, reply)) { finish(); reply(); }
     }
     return {
       tick(dt: number) {
