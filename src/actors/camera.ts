@@ -93,6 +93,7 @@ export class SpringCamera {
   gliding = false;
   private canopy = 0;
   private drifting = 0;
+  private catchTilt = 0;
   private readonly held = { yaw: 0, pitch: 0 };
   /** somebody else has found the place for it: it looks for no other (game/talk-cam.ts) */
   placed = false;
@@ -147,7 +148,7 @@ export class SpringCamera {
     this.hid = this.lost = this.unseen = 0; this.vain.length = 0;
     this.arm = this.over = this.relief = this.peek = this.side = this.slope = 0;
     this.level = null;
-    this.drifting = 0;
+    this.drifting = this.catchTilt = 0;
     this.held.yaw = this.held.pitch = 0; this.cap = Infinity; this.tuck = null;
     this.armCrowded = this.beside = this.clear = false;
     Object.assign(this.going, { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, wasPitch: 0 });
@@ -672,6 +673,26 @@ export class SpringCamera {
     }
     this.roll = n(31) * s * 0.05;
     this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov + this.punched;
+    // Pulling out of a dive, his body still drops several metres while the
+    // arm comes round. Follow the chest with the lens alone near the lower
+    // edge. Leave the arm, the controls and a deliberate look untouched.
+    if (this.placed || this.aims) this.catchTilt = 0;
+    else if (this.catchTilt) {
+      // Keep the current framing for the swipe itself. Unwind as the
+      // cloth checks his fall, even if the player is still turning.
+      const hold = this.gliding ? smooth(8, 16, -this.going.y) * smooth(.3, .06, this.handsOff) : 0;
+      this.catchTilt = Math.max(0, this.catchTilt - dt * .85 * (1 - hold));
+    }
+    if (this.drifting && this.gliding && this.going.y < -7 && this.handsOff > .17 && !this.placed && !this.aims) {
+      const ahead = (this.eye.x - feet.x) * Math.sin(this.look.yaw) + (this.eye.z - feet.z) * Math.cos(this.look.yaw);
+      if (ahead > 1.6) {
+        const angle = Math.atan2(feet.y + 1.28 - this.eye.y, ahead);
+        const low = this.look.pitch - angle - Math.atan(.32 * Math.tan(this.fov * Math.PI / 360));
+        if (low > 0) this.catchTilt = Math.max(this.catchTilt, Math.min(.22, low * low / (low + .09)) * this.drifting *
+          smooth(7, 14, -this.going.y) * smooth(1.6, 4, ahead) * smooth(.17, .37, this.handsOff));
+      }
+    }
+    this.look.pitch -= this.catchTilt;
     // The near plane is perpendicular to this frame's look. Using the
     // previous turn here leaves a strip of roof across his face mid-swipe.
     this.cutAway(feet);

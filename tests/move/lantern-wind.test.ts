@@ -101,7 +101,7 @@ it('winds into the leap, still rises when he lets go and only brakes hard once t
   const { d, h, wind } = await opening();
   h.facing = Math.PI;
   expect(wind.begin()).toBe(true);
-  const turns = [], fall = [], pull = [];
+  const turns = [], fall: number[] = [], pull = [];
   let before = Math.PI;
   for (let j = 0; j < 300; j++) {
     if (j === 189) d.pad.tap('dodge');
@@ -121,9 +121,16 @@ it('winds into the leap, still rises when he lets go and only brakes hard once t
   expect.soft(fall[0]).toBeGreaterThan(2);
   expect.soft(fall[5]).toBeLessThan(0);
   expect.soft(Math.min(...fall)).toBeGreaterThan(-28);
+  const acceleration = fall.slice(1).map((v, i) => (fall[i]! - v) / M.tick);
+  expect.soft(Math.max(...acceleration)).toBeLessThanOrEqual(M.gravityDown + .01);
+  expect.soft(acceleration.at(-1)).toBeLessThan(acceleration[0]! - 5);
+  // He still accelerates through the reach. The load begins to ease as
+  // soon as his speed drops, instead of a long stretch of fixed braking.
+  expect.soft(Math.max(...pull.slice(0, 6))).toBeLessThan(-10);
   expect.soft(Math.max(...pull.slice(0, 10))).toBeLessThan(2);
   expect.soft(pull[18]).toBeGreaterThan(38);
-  expect.soft(Math.max(...pull)).toBeLessThan(50);
+  expect.soft(Math.max(...pull)).toBeLessThan(M.gravityDown);
+  expect.soft(pull[29]).toBeLessThan(pull[20]! - .3);
   expect.soft(pull[45]).toBeLessThan(pull[18]!);
   wind.stop();
   d.remove();
@@ -235,10 +242,10 @@ it.each(['coast', 'dive', 'stop'])('signals the player and the square once along
   const hero = Object.assign(h, { people: [] });
   const cam = { yaw: 0, handsOff: 4, leads(by: number) { this.yaw += by; } };
   const scene = {}, heard: string[] = [], seen = new Set<string>();
-  let speed = 0;
+  let speed = 0, tug = -1, tick = 0;
   const off = onShow(scene, {
     lamp: h.pos, scatter() { heard.push('scatter'); },
-    pull(_at, v) { speed = v; heard.push('pull'); },
+    pull(_at, v) { tug = tick; speed = v; heard.push('pull'); },
     salute(who) { heard.push(who); },
   });
   const game = { hero, cam, hand: d.pad, scene } as unknown as Game;
@@ -246,6 +253,7 @@ it.each(['coast', 'dive', 'stop'])('signals the player and the square once along
   expect(rideWind({ game, plays: p => { ride = p; return true; } })).toBe(true);
   let delta = 0, summit = 0, landing = 1;
   for (let j = 0; j < 1150; j++) {
+    tick = j;
     if (ride.prompt) seen.add(ride.prompt.press);
     if (way === 'dive' && j === 189) d.pad.tap('dodge');
     if (way === 'dive' && j === 226) d.pad.tap('jump');
@@ -262,7 +270,11 @@ it.each(['coast', 'dive', 'stop'])('signals the player and the square once along
   off();
   expect([...seen]).toEqual(way === 'stop' ? ['walk'] : way === 'dive' ? ['walk', 'dodge', 'jump'] : ['walk', 'dodge']);
   expect(heard).toEqual(way === 'stop' ? ['scatter'] : way === 'dive' ? ['scatter', 'rise', 'pull', 'return'] : ['scatter', 'rise']);
-  if (way === 'dive') expect(speed).toBeGreaterThan(25);
+  if (way === 'dive') {
+    expect(speed).toBeGreaterThan(25);
+    expect((tug - 226) * M.tick).toBeGreaterThan(.19);
+    expect((tug - 226) * M.tick).toBeLessThan(.32);
+  }
   if (way === 'coast') {
     expect(summit).toBeGreaterThan(.08);
     expect(landing).toBeLessThan(-.16);
@@ -306,8 +318,19 @@ it('keeps him over the rail in portrait when the arm trails the turn, without st
   d.remove();
 });
 
+function frame(h: Hands['hero'], cam: SpringCamera, lens: FallCam, ride: Playing, dt: number, aspect: number) {
+  cam.gliding = h.st === 'glide';
+  lens.update(dt, aspect);
+  const old = { ...cam.shot };
+  cam.shot.boom *= ride.shot!.boom!;
+  cam.shot.tilt += ride.shot!.tilt!;
+  cam.shot.rise += ride.shot!.rise!;
+  cam.update(dt, h.pos, aspect);
+  Object.assign(cam.shot, old);
+}
+
 it.each([1.6, 390 / 844])('keeps the chest in frame through the bottom turn at aspect %f', async aspect => {
-  for (const stride of [2, 1, 3]) for (const delay of [23, 36, 42]) {
+  for (const stride of [2, 1, 3]) for (const delay of [16, 20, 23, 26, 29, 32, 36, 42, 46]) {
     const { d, h } = await opening();
     const hero = Object.assign(h, { people: [] });
     const cam = new SpringCamera(h.place.phys), lens = new FallCam(h, cam);
@@ -325,14 +348,7 @@ it.each([1.6, 390 / 844])('keeps the chest in frame through the bottom turn at a
       d.tick();
       ride.tick(M.tick);
       if (j % stride !== 0) continue;
-      cam.gliding = h.st === 'glide';
-      lens.update(dt, aspect);
-      const old = { ...cam.shot };
-      cam.shot.boom *= ride.shot!.boom!;
-      cam.shot.tilt += ride.shot!.tilt!;
-      cam.shot.rise += ride.shot!.rise!;
-      cam.update(dt, h.pos, aspect);
-      Object.assign(cam.shot, old);
+      frame(h, cam, lens, ride, dt, aspect);
       if (j < 180) continue;
       const { yaw, pitch } = cam.look;
       const ahead = (cam.eye.x - h.pos.x) * Math.sin(yaw) + (cam.eye.z - h.pos.z) * Math.cos(yaw);
@@ -343,12 +359,36 @@ it.each([1.6, 390 / 844])('keeps the chest in frame through the bottom turn at a
       if (!cam.heroShown || !cam.sees(h.pos, aspect)) lost++;
     }
     const label = JSON.stringify({ stride, delay, edge, worst, high, lost });
-    expect.soft(edge, label).toBeLessThan(.75);
+    expect.soft(edge, label).toBeLessThan(.56);
     expect.soft(lost, label).toBe(0);
     if (delay >= 36) expect.soft(high, label).toBeGreaterThan(.12);
     ride.stop();
-    d.remove();
+    d.remove(); d.place.phys.world.free();
   }
+});
+
+it('hands him the lens without a vertical jolt when he turns in the middle of a catch', async () => {
+  const { d, h } = await opening();
+  const hero = Object.assign(h, { people: [] });
+  const cam = new SpringCamera(h.place.phys), lens = new FallCam(h, cam);
+  const game = { hero, cam, hand: d.pad } as unknown as Game;
+  const dt = 3 * M.tick;
+  for (let i = 0; i < 60; i++) cam.update(dt, h.pos, 1.6);
+  let ride!: Playing;
+  rideWind({ game, plays: p => { ride = p; return true; } });
+  try {
+    for (let j = 0; j <= 228; j++) {
+      if (j === 187) d.pad.tap('dodge');
+      if (j === 210) d.pad.tap('jump');
+      d.look.yaw = cam.yaw;
+      d.tick(); ride.tick(M.tick);
+      if (j % 3) continue;
+      const before = cam.look.pitch;
+      if (j === 228) cam.turn(.07, 0);
+      frame(h, cam, lens, ride, dt, 1.6);
+      if (j === 228) expect(Math.abs(cam.look.pitch - before)).toBeLessThan(.06);
+    }
+  } finally { ride.stop(); d.remove(); d.place.phys.world.free(); }
 });
 
 it.each(['rise', 'return'])('the portrait lens picks up each %s shell before the sparks spread', async bank => {
@@ -373,14 +413,7 @@ it.each(['rise', 'return'])('the portrait lens picks up each %s shell before the
     now = j * M.tick;
     if (ride.tick(M.tick) === 'done') break;
     if (j % 2) continue;
-    cam.gliding = h.st === 'glide';
-    lens.update(dt, aspect);
-    const old = { ...cam.shot };
-    cam.shot.boom *= ride.shot!.boom!;
-    cam.shot.rise += ride.shot!.rise!;
-    cam.shot.tilt += ride.shot!.tilt!;
-    cam.update(dt, h.pos, aspect);
-    Object.assign(cam.shot, old);
+    frame(h, cam, lens, ride, dt, aspect);
     ride.draw?.(dt, 0);
     const { yaw, pitch } = cam.look;
     for (const [i, { delay, x, y, z }] of bankOf.entries()) {

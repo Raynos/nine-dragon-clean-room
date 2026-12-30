@@ -15,7 +15,7 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
   if (!holdsWind(hero, true)) return false;
   const wind = new LanternWind(hero, game.hand);
   let skip = false, aimed = false, pan = 0;
-  let rise = false, pull = false, back = false;
+  let rise = false, pull = false, back = false, fastest = 0;
   const shot = { boom: 1, rise: 0, tilt: 0, vista: false };
   const out = angDiff(-1.09, cam.yaw);
   const ride: Playing = {
@@ -27,8 +27,12 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
         showIn(game.scene)?.salute?.('rise');
       }
       if (!pull && wind.lifting) {
-        pull = true;
-        showIn(game.scene)?.pull?.(hero.pos, -hero.vel.y);
+        // The carp feel the wake where his fall actually starts to slow.
+        if (-hero.vel.y >= fastest) fastest = -hero.vel.y;
+        else {
+          pull = true;
+          showIn(game.scene)?.pull?.(hero.pos, fastest);
+        }
       }
       if (!back && wind.caught) {
         back = true;

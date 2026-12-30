@@ -1,5 +1,5 @@
 import type { Vec } from '../core/hook';
-import { clamp, smooth } from '../core/rng';
+import { clamp, damp, lerp, smooth } from '../core/rng';
 import { M } from '../metrics';
 
 /** From the crown to the outside edge of the cloth in metres. */
@@ -18,6 +18,24 @@ export function openingArea(seconds: number): number {
   const angle = (1 - open) * RIB.fold;
   const radius = Math.cos(angle) - Math.sin(angle) * RIB.drop / RIB.radius;
   return radius * radius;
+}
+
+/** In the well, only part of the rising column reaches the folded
+ * silhouette. Use a third of the broadside drag area while tucked, then
+ * ease into the city's speed limit. The same step runs through the reach. */
+export function tucked(speed: number, lift: number): number {
+  const wind = lift * .5, flow = (wind - speed) / M.topSpeed;
+  const fall = M.gravityDown * (1 - flow * Math.abs(flow) / 3);
+  return Math.max(speed - fall * M.tick, damp(speed, wind - M.topSpeed, 14, M.tick));
+}
+
+/** The ribs give under load. The last fifth of the available braking
+ * takes progressively more pressure, down to the ordinary glide response
+ * as soon as the two speeds are close. */
+export function unfurl(speed: number, glide: number, lift: number, seconds: number): number {
+  const ceiling = M.gravityDown * M.tick, give = ceiling * .2, excess = glide - speed - (ceiling - give);
+  const held = excess <= 0 ? glide : speed + ceiling - give * Math.exp(-excess / give);
+  return lerp(tucked(speed, lift), held, openingArea(seconds));
 }
 
 /** Kang's umbrella. The ribs lag the handle in a turn. Take the

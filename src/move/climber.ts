@@ -12,7 +12,7 @@ import { BALL, Catches, outOfWater, intoWater, type CatchGeo, type Ending, type 
 import { Fall, healthAfter, hurtBy, landing } from './falls';
 import { findLip, findWall, fits, freeWay, OFF_WALL, type Lip, type Wall } from './feel-walls';
 import { N } from './numbers';
-import { openingArea } from './canopy';
+import { tucked, unfurl } from './canopy';
 
 const DT = M.tick;
 const COS = (deg: number) => Math.cos((deg * Math.PI) / 180);
@@ -897,7 +897,9 @@ export class Climber extends Mover {
   }
   protected override startGlide(c: Controls): void {
     c.consume('jump', 1); // the press that opened it must not fold it
-    this.openingDive = this.st === 'dive' && !!this.place.rising(this.pos)?.plunge;
+    const air = this.st === 'dive' ? this.place.rising(this.pos) : null;
+    this.openingDive = !!air?.plunge;
+    if (air?.plunge) this.vel.y = tucked(this.vel.y, air.lift);
     this.late = this.stamina <= 5;
     this.sprinting = false;
     this.enter('glide');
@@ -913,12 +915,7 @@ export class Climber extends Mover {
     if (this.st === 'glide' && this.openingDive) {
       const air = this.place.rising(this.pos);
       if (air?.plunge) {
-        // While he is reaching, only his body meets the oncoming air.
-        // Blend into the ordinary updraft response as the disc spreads.
-        const speed = clamp((air.lift - was) / M.topSpeed, 0, 1);
-        const body = was - M.gravityDown * (1 - speed * speed) * DT;
-        const held = Math.min(this.vel.y, was + M.diveAccel * DT);
-        this.vel.y = lerp(body, held, openingArea(this.stT));
+        this.vel.y = unfurl(was, this.vel.y, air.lift, this.stT);
         if (this.stT > .32 && this.vel.y >= -M.glideOpen) this.openingDive = false;
         return;
       }
@@ -930,9 +927,9 @@ export class Climber extends Mover {
   protected override startDive(): void {
     const speed = this.vel.y;
     super.startDive();
-    // Keep the column's momentum when he folds. The push off the
-    // handle is small enough for the first few steps still to rise.
-    if (this.place.rising(this.pos)?.plunge) this.vel.y = speed - M.diveStart * (1 - Math.exp(-12 * DT));
+    // Keep his upward momentum for the first few steps as he folds.
+    const air = this.place.rising(this.pos);
+    if (air?.plunge) this.vel.y = tucked(speed, air.lift);
   }
   protected override tickDive(c: Controls, wx: number, wz: number, wl: number): void {
     if (c.consume('jump')) this.asked = N.ledgePress;
@@ -940,11 +937,7 @@ export class Climber extends Mover {
     const was = this.vel.y;
     super.tickDive(c, wx, wz, wl);
     const air = this.place.rising(this.pos);
-    if (air?.plunge && this.st === 'dive') {
-      // Half the column speed reaches his folded silhouette. Ease
-      // toward terminal velocity before hitting the city speed limit.
-      this.vel.y = Math.max(this.vel.y, damp(was, air.lift * .5 - M.topSpeed, 20, DT));
-    }
+    if (air?.plunge && this.st === 'dive') this.vel.y = tucked(was, air.lift);
   }
 
   // ---------------------------------------------------------------- the hook
