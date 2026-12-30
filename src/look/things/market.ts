@@ -115,6 +115,37 @@ function price(s: Shape, goods: Goods, seed: number, i: number, w: number, depth
   }, q);
 }
 
+/** A wet table skirt, nailed into the board at three or four places. Folds run
+ * diagonally out of the nails and the corner by the crate is hitched up. */
+function apron(s: Shape, seed: number, w: number, d: number, h: number, colour: RGB, close: boolean): void {
+  const r = dice(seed * 19 + 41), bays = w > 1.2 && r() > .35 ? 3 : 2;
+  const phase = r() * 6.28, lean = between(r, -.08, .08), tug = between(r, .13, .25);
+  const dyeLot = dyed(colour), wear = r() * 5, left = r() < .5;
+  const drape = (u: number, v: number): V3 => {
+    const down = 1 - (.13 * v + .87 * v * v);
+    const pin = u * bays, edge = left ? u : 1 - u;
+    const loose = Math.sin(pin * Math.PI) ** 2;
+    const raised = tug * Math.max(0, 1 - edge * (5 - down)) ** 1.5;
+    const drop = .57 + lean * (u - .5) + Math.sin(13 * u + phase) * .017 - raised;
+    const fold = pin * Math.PI * 3 + down * Math.cos(pin * 5 + phase);
+    const x = (u - .5) * (2 * w - .056) + down * (.018 * Math.sin(fold) + raised * (left ? 1 : -1) * .37);
+    const y = h - .008 - down * drop - loose * (.043 + .031 * down);
+    const z = d + .002 + loose * .014 + down * (.024 * Math.sin(fold) + .015 * Math.cos(39 * u + phase) + .017);
+    return [x, y, z];
+  };
+  sheetOf(s, drape, close ? 24 : (bays === 3 ? 18 : 16), close ? 4 : 3, (u, v) => {
+    const fade = .5 + .5 * Math.sin(8 * u + wear + v * 2) * Math.cos(21 * u - v * 4);
+    const hem = v === 0, soil = hem ? .52 + .24 * fade : 1;
+    const sun = (v === 1 ? .7 : 1) * (.84 + .42 * fade) * soil;
+    return dye({ ...dyeLot, grime: .9 - .55 * v, wet: hem ? .7 : .24 },
+      [sun * 1.1, sun, sun * (hem ? .72 : .94)]);
+  }, { metres: [w * 2, h] });
+  for (let i = 0; i <= bays; i++) {
+    const [x, y] = drape(i / bays, 1);
+    s.box([x - .012, y - .019, d], [x + .012, y + .002, d + .009], BRASS, { skip: 'z' });
+  }
+}
+
 /** what lies in a painted heap (src/look/green/goods.ts) */
 const HEAPS: Partial<Record<Goods, Heaped>> = { oranges: 'oranges', tomatoes: 'tomatoes', mangoes: 'mangoes', greens: 'greens', garlic: 'garlic', limes: 'limes', fish: 'fish' };
 /** With `c`, its fruit, leaves and fish go there as painted heaps, at the same place as the table in `s`: c.at(where, turn, () => s.at(where, turn, () => stall(s, o, c))).
@@ -122,7 +153,11 @@ const HEAPS: Partial<Record<Goods, Heaped>> = { oranges: 'oranges', tomatoes: 't
 export function stall(s: Shape, o: Set & { wide?: number; deep?: number; goods?: readonly Goods[]; priced?: boolean; /** the table alone, for goods that somebody else lays on it: its top is .74 m high */ bare?: boolean; /** a bar over it with fish or bananas, from this height */ bar?: number; /** for painted heaps: 2 at a hand's reach, 1 if left out, 0 from 15 m */ near?: Near; /** true for the middle tray only. 'front' for every round fruit within reach of a buyer */ pieces?: boolean | 'front' }, c?: Green): void {
   const r = dice(o.seed * 23 + 4), w = (o.wide ?? 2.2) / 2, d = (o.deep ?? 1) / 2, h = .74, n = Math.max(2, Math.round(w * 2 / .62)), all: Goods[] = ['oranges', 'melons', 'greens', 'tomatoes', 'mangoes', 'garlic', 'bowls'];
   for (let i = 0; i < 4; i++) s.box([-w, h - .035, -d + i * d / 2 + .004], [w, h, -d + (i + 1) * d / 2 - .004], flat(PLANK, between(r, .9, 1.4)), { skip: o.far ? 'yxX' : '' }); for (const x of [-w + .05, w - .11]) for (const z of [-d + .04, d - .1]) s.box([x, 0, z], [x + .06, h - .035, z + .06], PLANK, { skip: 'yY' });
-  if (r() < .6) { const c = pick(r, [[.08, .24, .22], [.36, .08, .06], [.4, .34, .22], [.1, .16, .3]] as RGB[]); sheetOf(s, (u, v) => [(u - .5) * w * 2, h - .01 - (1 - v) * (h - .12), d + .012 + Math.sin(u * w * 17) * .018 * (1 - v)], o.far ? 2 : Math.round(w * 16), 2, (_, v) => dyed([c[0] * (.7 + v * .35), c[1] * (.7 + v * .35), c[2] * (.7 + v * .35)], { grime: 1 - v * .5 }), {}); } else for (let i = 0; i < 3; i++) s.box([-w + .02, .14 + i * .19, d - .035], [w - .02, .31 + i * .19, d - .012], flat(PLANK, between(r, .8, 1.3)));
+  if (r() < .6) {
+    const c = pick(r, [[.08, .24, .22], [.36, .08, .06], [.4, .34, .22], [.1, .16, .3]] as RGB[]);
+    if (o.priced && !o.far) apron(s, o.seed, w, d, h, c, !!o.pieces);
+    else sheetOf(s, (u, v) => [(u - .5) * w * 2, h - .01 - (1 - v) * (h - .12), d + .012 + Math.sin(u * w * 17) * .018 * (1 - v)], o.far ? 2 : Math.round(w * 16), 2, (_, v) => dyed([c[0] * (.7 + v * .35), c[1] * (.7 + v * .35), c[2] * (.7 + v * .35)], { grime: 1 - v * .5 }), {});
+  } else for (let i = 0; i < 3; i++) s.box([-w + .02, .14 + i * .19, d - .035], [w - .02, .31 + i * .19, d - .012], flat(PLANK, between(r, .8, 1.3)));
   if (o.bare) return;
   const what = (i: number): Goods => o.goods?.[i % o.goods.length] ?? all[(o.seed * 3 + i * 2) % all.length]!, loose = o.pieces !== true ? -1 : Array.from({ length: n }, (_, i) => i).filter((i) => { const kind = HEAPS[what(i)]; return !!kind && single(kind); }).sort((a, b) => Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2))[0];
   for (let i = 0; i < n; i++) { const W = w * 2 / n, x = -w + W * (i + .5), g = what(i), tray = d * 2 - .08, sloped = g !== 'melons' && g !== 'bowls', near: Near = o.near ?? (o.far ? 0 : 1); if (c && g !== 'bowls') c.at([x, h, 0], 0, () => heaped(c, g, { seed: o.seed * 7 + i, near, wide: W - .07, deep: tray, sloped, pieces: o.pieces === 'front' || i === loose })); s.at([x, h, 0], 0, () => { const lift = sloped ? .13 : .015, b = flat(PALE, between(r, .75, 1.15)); if (sloped) { s.quad([-W / 2 + .02, .03, tray / 2], [W / 2 - .02, .03, tray / 2], [W / 2 - .02, lift + .03, -tray / 2], [-W / 2 + .02, lift + .03, -tray / 2], b); for (const e of [-1, 1]) s.box([e * (W / 2 - .02) - .01, 0, -tray / 2], [e * (W / 2 - .02) + .01, .13, tray / 2], b); s.box([-W / 2 + .02, 0, tray / 2 - .01], [W / 2 - .02, .1, tray / 2 + .012], b); }

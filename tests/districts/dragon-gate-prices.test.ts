@@ -62,3 +62,20 @@ it('lays out separate garlic, oranges and mangoes along the near edge of the kit
   }
   expect(trays.map(n => n > 150)).toEqual([true, true, false, true, false]);
 });
+
+it('pins the kite seller’s apron to the counter with folds and a lifted hem inside the stand', () => {
+  const b = new Block();
+  b.draw('stall', [0, 0, 0], 0, { seed: 25, wide: 2.8, out: 1.05, priced: true });
+  const at = b.walls.build().getAttribute('position');
+  const hem: number[] = [], clips = new Set<number>();
+  for (let i = 0; i < at.count; i++) {
+    const x = at.getX(i), y = at.getY(i), z = at.getZ(i);
+    if (z <= .951) continue;
+    if (z > 1.05 || Math.abs(x) > 1.401) throw new Error('Cloth reaches into the lane');
+    if (y < .34) hem.push(y);
+    if (y > .726 && z > .956) clips.add(Math.round(x * 10));
+  }
+  expect(clips.size).toBeGreaterThanOrEqual(3);
+  expect(Math.min(...hem)).toBeGreaterThan(.025);
+  expect(Math.max(...hem) - Math.min(...hem)).toBeGreaterThan(.076);
+});
