@@ -5,6 +5,44 @@ import type { Vec } from '../../src/core/hook';
 const gap = (a: Vec, b: Vec) => Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
 const rest = { x: 0, y: 0, z: 0 };
 
+it('swings close without hiding his shoulders through the low point of the dive', () => {
+  // Low desktop reopening. Time in ms, feet, eye. The south strand
+  // used to run almost straight down the lens for a quarter second.
+  const pass = [
+    [4168, 3.93, 243.69, 112.09, 6.23, 246.38, 117.65],
+    [4375, 3.31, 240.23, 112.46, 5.47, 242.68, 118.14],
+    [4584, 2.71, 238.59, 112.84, 4.85, 240.47, 118.4],
+    [4758, 2.25, 238.11, 113.14, 4.39, 239.78, 118.61],
+    [4938, 1.77, 238.29, 113.46, 3.92, 239.57, 118.76],
+    [5140, 1.39, 239.03, 113.71, 3.52, 239.99, 118.85],
+    [5385, 1.09, 240.24, 113.91, 3.21, 240.98, 118.92],
+  ] as const;
+  let margin = Infinity, near = Infinity;
+  for (const wait of [2, 5, 9]) {
+    const lines = new Garlands();
+    for (let j = 0; j < 30 * wait; j++) lines.step(1 / 30);
+    for (let i = 1; i < pass.length; i++) {
+      const a = pass[i - 1]!, b = pass[i]!, dt = (b[0] - a[0]) / 1000;
+      const vel = { x: (b[1] - a[1]) / dt, y: (b[2] - a[2]) / dt, z: (b[3] - a[3]) / dt };
+      for (let j = 1; j <= 8; j++) {
+        const at = (k: number) => a[k]! + (b[k]! - a[k]!) * j / 8;
+        const pos = { x: at(1), y: at(2), z: at(3) };
+        lines.step(dt / 8, { pos, vel, open: 1 });
+        const x = pos.x - at(4), y = pos.y + 1.28 - at(5), z = pos.z - at(6);
+        for (const { body: p, size } of lines.all) {
+          const dx = p.x - at(4), dy = p.y - at(5), dz = p.z - at(6);
+          const t = Math.max(0, Math.min(1, (dx*x + dy*y + dz*z) / (x*x + y*y + z*z)));
+          const d = Math.hypot(dx - x*t, dy - y*t, dz - z*t) - size * .223;
+          margin = Math.min(margin, d - t * .19);
+          near = Math.min(near, Math.hypot(p.x-pos.x, p.y-pos.y-1.28, p.z-pos.z) - size * .223);
+        }
+      }
+    }
+  }
+  expect(margin).toBeGreaterThan(.08);
+  expect(near).toBeLessThan(1.4);
+});
+
 it('leaves both the descent and the climb clear between the upper swags', () => {
   // Eye to chest on the portrait pullout, then the desktop return.
   const glances = [
