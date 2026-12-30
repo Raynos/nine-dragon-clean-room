@@ -10,6 +10,7 @@ import { bytesOf } from '../../src/core/base64';
 import { If, normalWorld as faces } from 'three/tsl';
 import { Fn, cameraPosition, dot, exp, float, length, max, min, mix, normalize, output, positionWorld, pow, smoothstep, sqrt, texture3D, vec3, vec4 } from '../../src/look/tsl';
 import { dome } from './dome';
+import { Clouds } from './clouds';
 import { darkPicture, type Dark } from '../../src/look/dark';
 import { inTurns, ShadeInTurns } from '../../src/draw/shade-turns';
 import { softShade } from '../../src/look/light/soft-shade';
@@ -76,8 +77,9 @@ export class Day {
   readonly tide = common(0);
   private bank: ReturnType<typeof oppositeBank> | null = null;
   private dome: ReturnType<typeof dome> | null = null;
+  private clouds?: Clouds;
 
-  private behind(d: N): N { return this.horizon.behind(d, cameraPosition, this.tide); }
+  private behind(d: N): N { return this.horizon.behind(d, cameraPosition, this.tide, this.clouds); }
   /** TSL: 1 where no sky gets in, 0 in the open */ private shut(open: N): N { return smoothstep(0.02, 0.3, open).oneMinus(); }
   /** TSL: 1 in the city, 0 from 8 m outside it on */
   private within(p: N): N { const { low, n, cell } = this.file, half = n.map((v) => (v * cell) / 2), off: N = p.sub(vec3(...low).add(vec3(...half))).abs().sub(vec3(...half)); return smoothstep(0, 8, max(off.x, max(off.y, off.z))).oneMinus(); }
@@ -124,6 +126,7 @@ export class Day {
     (s as N).colorNode = Fn(() => { const two: N = (texture3D(this.suns, this.where(off)) as N).level(0); return this.sunColour.mul(smoothstep(0.08, 0.7, mix(two.r, two.g, this.which))).mul(mix(1, this.dusk, this.afar)); })();
     scene.add(all, s, s.target); (scene as N).backgroundNode = null; (scene as N).fogNode = Fn(() => this.veil())();
     this.dark = darkPicture(renderer, scene, camera, { phone, shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
+    this.clouds = new Clouds(phone);
     this.dome = dome(direction => this.behind(direction), renderer.reversedDepthBuffer);
     this.dark.clear(this.dome.material); scene.add(this.dome);
     this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide); this.dark.clear(this.bank.material); scene.add(this.bank);
@@ -133,6 +136,7 @@ export class Day {
 
   /** the city is left: its pictures and passes go */
   dispose(): void {
+    this.clouds?.dispose(); this.clouds = undefined;
     this.dome?.removeFromParent(); this.dome?.geometry.dispose(); this.dome?.material.dispose(); this.dome = null;
     this.bank?.removeFromParent(); this.bank?.geometry.dispose(); this.bank?.material.dispose(); this.bank = null; this.pools?.dispose(); this.firelight.dispose(); this.light.dispose(); this.suns.dispose(); this.streets.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
 

@@ -1,9 +1,9 @@
 // The two baked suns only light the near streets. Over the water the
 // horizon, haze and windows can follow the same clock as the districts.
 import * as THREE from 'three/webgpu';
-import { mx_noise_float } from 'three/tsl';
 import { common } from '../../src/look/common';
-import { clamp, dot, exp, max, mix, normalize, pow, smoothstep, vec2, vec3 } from '../../src/look/tsl';
+import { clamp, dot, exp, float, max, mix, normalize, pow, smoothstep, vec3, vec4 } from '../../src/look/tsl';
+import type { Clouds } from './clouds';
 import { headlands } from '../../src/look/light/hills';
 import { harbour } from '../../src/look/light/harbour';
 import type { HourLight } from '../../src/look/light/hour-light';
@@ -41,6 +41,7 @@ export class HarbourLight {
   readonly lamps = common(0);
   private readonly zenith = colour(); private readonly strip = colour();
   private readonly cloud = common(0); private readonly flash = common(0);
+  private readonly wet = common(0);
   private readonly drift = common(new THREE.Vector2());
   private last = NaN; private rain = NaN;
 
@@ -52,6 +53,7 @@ export class HarbourLight {
   }
 
   private paint(a: Air, b: Air, k: number, rain: number): void {
+    this.wet.value = rain;
     // In wet weather the low cloud hides direct light. Above a city its
     // underside also catches the light of the streets, especially at night.
     const wet = Math.min(1, rain * .57), storm = Math.max(0, rain - 1);
@@ -91,14 +93,19 @@ export class HarbourLight {
     this.way.value.set(...toSun(hour)).multiplyScalar(direct * (1 - Math.min(1, rain) * .05));
   }
 
-  behind(d: N, eye: N, time: N): N {
+  behind(d: N, eye: N, time: N, clouds?: Clouds): N {
     const up = clamp(d.y, 0, 1), to = max(dot(normalize(d), this.way), 0), low = exp(up.mul(-3.8));
-    const at = d.xz.div(up.add(.16)).sub(this.drift);
-    const bank = (mx_noise_float(at.mul(vec2(.55, 1.3))) as N).add((mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)) as N).mul(.5)).mul(this.cloud).mul(.75).mul(smoothstep(0, .07, up)).add(1).max(.2);
     const strip = this.strip.mul(exp(up.mul(-19))).mul(to.mul(.75).add(.25)).mul(smoothstep(-.14, 0, d.y));
-    const base = mix(this.zenith, this.skyline, low).add(strip).add(vec3(.54, .69, 1.12).mul(this.flash)).mul(bank);
-    const hills = headlands(base.add(this.sky.lights(d, bank, this.way)), this.under, this.skyline, d, eye, this.lamps, this.way);
-    const sunset = this.glow.mul(pow(to, 6).mul(.55).add(pow(to, 90).mul(1.6))).mul(low.mul(.8).add(.2));
-    return harbour(hills.add(sunset), eye, d, this.way, this.under, this.skyline, this.lamps, time, this.sky.glint);
+    const base = mix(this.zenith, this.skyline, low).add(strip).add(vec3(.54, .69, 1.12).mul(this.flash));
+    const bank = clouds ? clouds.light(d, eye, base, {
+      sun: this.way, zenith: this.zenith, skyline: this.skyline, glow: this.glow, lamps: this.lamps,
+      cover: this.cloud, wet: this.wet, drift: this.drift, flash: this.flash, moon: this.sky.moon, moonlight: this.sky.visible,
+    }).toVar() : vec4(base, 1);
+    const distant = this.sky.lights(d, float(.72), this.way).mul(bank.w);
+    // The long path of low sunlight ends behind the peaks. Only the
+    // shorter stretch of haze in the harbour lies in front of them.
+    const sunset = this.glow.mul(pow(to, 6).mul(.55).add(pow(to, 90).mul(1.6))).mul(low.mul(.8).add(.2)).mul(bank.w.mul(.61).add(.39));
+    const hills = headlands(bank.rgb.add(distant).add(sunset.mul(.75)), this.under, this.skyline, d, eye, this.lamps, this.way);
+    return harbour(hills.add(sunset.mul(.25)), eye, d, this.way, this.under, this.skyline, this.lamps, time, this.sky.glint);
   }
 }
