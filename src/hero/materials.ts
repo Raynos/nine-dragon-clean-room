@@ -5,7 +5,7 @@
 import { common, commonList } from '../look/common';
 import * as THREE from 'three/webgpu';
 import {
-  atan, attribute, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
+  atan, attribute, cameraViewMatrix, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
   positionGeometry, positionView, positionViewDirection, positionWorld, smoothstep, texture, transformNormalToView, uniform, uv, vec2, vec3, vec4, vertexColor, positionLocal, modelWorldMatrix, screenCoordinate,
 } from 'three/tsl';
 import { LAYER, detailTextures } from './textures';
@@ -55,6 +55,8 @@ const LIT = uniform(new THREE.Color(0, 0, 0)).onObjectUpdate(({ object }) => (ob
 // lantern crosses between them. Both surfaces share the courier material.
 const PAPER = uniform(new THREE.Vector3()).onObjectUpdate(({ scene, object }) => fabricAt(scene, object?.name === 'umbrella').light);
 const INCIDENT = uniform(new THREE.Vector4()).onObjectUpdate(({ scene, object }) => fabricAt(scene, object?.name === 'umbrella').axis);
+const BURST = uniform(new THREE.Vector3()).onObjectUpdate(({ scene, object }) => fabricAt(scene, object?.name === 'umbrella').burst);
+const SOURCE = uniform(new THREE.Vector3()).onObjectUpdate(({ scene, object }) => fabricAt(scene, object?.name === 'umbrella').source);
 /**
  * What somebody wears that shines by itself (material `glow`: a visor, a band of light) shines in its own colour, steadily;
  * and this much harder when it flares, 0 to 1 (`mesh.userData.neon`, { value }; Hero.neon). Asked for per mesh, as LIT is.
@@ -378,8 +380,20 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
     const facing = dot(Nw, INCIDENT.xyz), front = facing.max(0);
     const weave = base.mul(.74).add(.022).mul(front.mul(.81).add(facing.negate().max(0).mul(.17)).add(.23));
     const film = front.mul(turn.mul(turn).mul(.079).add(.018)).mul(wet.mul(.65).add(.55));
-    const spill = PAPER.mul(weave.add(film)).mul(isCloth.max(INCIDENT.w));
-    m.emissiveNode = (m.emissiveNode as any).add(trim.add(strip).add(spill).mul(exposed).mul(cavity).mul(here));
+    const thin = isCloth.max(INCIDENT.w);
+    const spill = PAPER.mul(weave.add(film)).mul(thin);
+    // Shells hang much higher than the moving lanterns. Preserve their
+    // direction through the folds, a wet reflection on the lacquer and a
+    // wider forward-scattering rim where the light slips through fabric.
+    const ray = cameraViewMatrix.mul(vec4(SOURCE, 0)).xyz;
+    const side = dot(Nf, ray), direct = side.max(0);
+    const returnRay = Nf.mul(dot(Nf, positionViewDirection).mul(2)).sub(positionViewDirection);
+    const glint = dot(returnRay, ray).clamp(0, 1).pow(16).mul(direct).mul(shine.add(rain.mul(.36)).add(.057));
+    const rim = turn.pow(2).mul(smoothstep(-.51, .36, side)).mul(thin.mul(.091).add(.061));
+    const back = thin.mul(side.negate().max(0)).mul(.24);
+    const light = base.mul(direct.mul(.72).add(back).add(.053)).add(rim).add(glint);
+    const flash = BURST.mul(light);
+    m.emissiveNode = (m.emissiveNode as any).add(trim.add(strip).add(spill).add(flash).mul(exposed).mul(cavity).mul(here));
   }
   if (o.face) {
     // Reflection of a high window and small warm counter-light on the cornea.

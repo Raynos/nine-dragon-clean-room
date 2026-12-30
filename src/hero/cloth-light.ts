@@ -9,8 +9,10 @@ interface Solid {
 }
 interface Paper extends Vec { readonly size: number; readonly heat: number }
 interface Lantern { readonly at: Vec; readonly along: Vec; readonly size: number }
+interface Flash extends Vec { readonly power: number; readonly tint: readonly [number, number, number] }
+const dark: readonly Flash[] = [];
 const scenes = new WeakMap<object, ClothLight>();
-const empty = { axis: new Vector4(0, 0, 0, 0), light: new Vector3() };
+const empty = { axis: new Vector4(0, 0, 0, 0), light: new Vector3(), source: new Vector3(), burst: new Vector3() };
 export function fabricAt(scene: object | null, canopy: boolean): typeof empty {
   const glow = scene && scenes.get(scene);
   return glow ? canopy ? glow.canopy : glow.coat : empty;
@@ -19,6 +21,9 @@ export function fabricAt(scene: object | null, canopy: boolean): typeof empty {
 class Shade {
   readonly axis: Vector4;
   readonly light = new Vector3();
+  readonly source = new Vector3();
+  readonly burst = new Vector3();
+  private energy = 0;
   private readonly incident = new Vector3();
   private readonly colour = new Vector3();
   constructor(private readonly height: number, canopy: boolean) {
@@ -30,13 +35,30 @@ class Shade {
     this.incident.x += k * x; this.incident.y += k * dy; this.incident.z += k * z;
     this.colour.x += e; this.colour.y += e * green; this.colour.z += e * (.071 + .08 * green);
   }
+  // A shell has its own time envelope. Averaging it into the paper would
+  // miss the ignition and turn the highlights orange on a blue flash.
+  flash(x: number, y: number, z: number, f: Flash): void {
+    const dy = y - this.height, r2 = x * x + dy * dy + z * z;
+    const e = 17800 * f.power / (200 + r2), k = e / Math.sqrt(1 + r2);
+    this.energy += e;
+    this.source.x += k * x; this.source.y += k * dy; this.source.z += k * z;
+    this.burst.x += e * f.tint[0]; this.burst.y += e * f.tint[1]; this.burst.z += e * f.tint[2];
+  }
+  resetFlash(): void {
+    if (!this.energy) return;
+    this.source.set(0, 0, 0); this.burst.set(0, 0, 0); this.energy = 0;
+  }
   finish(k: number): void {
     const v = this.incident.multiplyScalar(1 / Math.max(.0001, this.colour.x));
     this.axis.x += (v.x - this.axis.x) * k;
     this.axis.y += (v.y - this.axis.y) * k;
     this.axis.z += (v.z - this.axis.z) * k;
-    this.light.lerp(this.colour.multiplyScalar(1 / (1 + this.colour.x * .45)), k);
+    this.light.lerp(this.colour.multiplyScalar(7.4 / (1 + this.colour.x * 1.15)), k);
     this.incident.set(0, 0, 0); this.colour.set(0, 0, 0);
+    if (this.energy) {
+      this.source.multiplyScalar(1 / this.energy);
+      this.burst.multiplyScalar(1 / (1 + .058 * this.energy));
+    }
   }
 }
 
@@ -63,10 +85,17 @@ export class ClothLight {
     a[j] = slot;
   }
 
-  draw(dt: number, at: Vec, lanterns: readonly Lantern[], paper: readonly Paper[]): void {
+  draw(dt: number, at: Vec, lanterns: readonly Lantern[], paper: readonly Paper[], flashes: readonly Flash[] = dark): void {
     const reset = (this.last.x - at.x) ** 2 + (this.last.y - at.y) ** 2 + (this.last.z - at.z) ** 2 > 4;
     this.last.set(at.x, at.y, at.z);
     if (!reset && dt <= 0) return;
+    this.coat.resetFlash(); this.canopy.resetFlash();
+    for (const f of flashes) {
+      if (f.power <= .002) continue;
+      const x = f.x - at.x, y = f.y - at.y, z = f.z - at.z, dy = y - 1.61, d = Math.hypot(x, dy, z);
+      if (d > .22 && this.solid.cast(at.x, at.y + 1.61, at.z, x / d, dy / d, z / d, d - .18)) continue;
+      this.coat.flash(x, y, z, f); this.canopy.flash(x, y, z, f);
+    }
     for (const s of this.best) s.rank = 0;
     for (const { at: p, along, size } of lanterns) {
       // Ribs over the nose and back filter the light towards jade.
@@ -90,6 +119,7 @@ export class ClothLight {
   cover(): void {
     if (!Number.isFinite(this.last.x)) return;
     this.last.set(Infinity, Infinity, Infinity);
+    this.coat.resetFlash(); this.canopy.resetFlash();
     this.coat.finish(1); this.canopy.finish(1);
   }
 
