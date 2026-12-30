@@ -1,0 +1,52 @@
+{
+  "pin": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "eligibleWholeOpaqueSourceTopOwners": 256,
+  "tiers": [
+    {
+      "tier": "group2700-y259.5-paint16",
+      "owners": 32,
+      "nominalAreaM2": 5968.703999999999
+    },
+    {
+      "tier": "group627-y103-paint18",
+      "owners": 32,
+      "nominalAreaM2": 4643.2208
+    },
+    {
+      "tier": "group627-y126-paint18",
+      "owners": 32,
+      "nominalAreaM2": 4643.2208
+    },
+    {
+      "tier": "group627-y150-paint18",
+      "owners": 32,
+      "nominalAreaM2": 4643.2208
+    },
+    {
+      "tier": "group627-y170-paint18",
+      "owners": 32,
+      "nominalAreaM2": 4643.2208
+    },
+    {
+      "tier": "group627-y196-paint18",
+      "owners": 32,
+      "nominalAreaM2": 4643.2208
+    },
+    {
+      "tier": "group627-y222-paint18",
+      "owners": 32,
+      "nominalAreaM2": 4643.2208
+    },
+    {
+      "tier": "group627-y250-paint18",
+      "owners": 32,
+      "nominalAreaM2": 6478.137599999996
+    }
+  ],
+  "sourceRankingHorizontalPixelsIncludesUndersides": {
+    "golden/square-from-above": 2306,
+    "golden/masks": 405,
+    "golden/whole-city": 90
+  },
+  "selection": "group627 y=250 existing top only; actual positive source lens highest nearby visible horizontal rank; separate current upward-face first-hit render confirms all underside pixels remain untouched. Group2700 top at y259.5 had zero top samples from square source."
+}
