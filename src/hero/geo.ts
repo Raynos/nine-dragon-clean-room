@@ -139,16 +139,36 @@ export class Geo {
       const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
       for (const k of [a, b, c]) { const o = k - from.v * 3; if (o >= 0 && o < acc.length) { acc[o] += nx; acc[o + 1] += ny; acc[o + 2] += nz; } }
     }
-    const weld = new Map<string, number[]>();
-    for (let v = from.v; v < to.v; v++) {
-      const key = Math.round(P[v * 3] * 2e4) + ',' + Math.round(P[v * 3 + 1] * 2e4) + ',' + Math.round(P[v * 3 + 2] * 2e4);
-      const l = weld.get(key); if (l) l.push(v); else weld.set(key, [v]);
+    // Weld on a 50 micrometre grid. The first corner holds the sum for
+    // its seam. Verify all three coordinates after hashing so unrelated
+    // folds never share a normal, even at a collision.
+    const count = to.v - from.v, first = from.v * 3;
+    let size = 8; while (size < count * 2) size *= 2;
+    // A zero slot is free. Its occupant is one plus the offset in acc.
+    const table = new Int32Array(size), owner = new Int32Array(count);
+    for (let i = 0; i < count; i++) {
+      const o = i * 3, v = first + o;
+      const x = Math.round(P[v] * 2e4), y = Math.round(P[v + 1] * 2e4), z = Math.round(P[v + 2] * 2e4);
+      let k = (Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)) & (size - 1);
+      for (;;) {
+        if (!table[k]) { table[k] = o + 1; owner[i] = o; break; }
+        const seen = table[k] - 1, p = first + seen;
+        if (Math.round(P[p] * 2e4) === x && Math.round(P[p + 1] * 2e4) === y && Math.round(P[p + 2] * 2e4) === z) {
+          owner[i] = seen;
+          acc[seen] += acc[o]; acc[seen + 1] += acc[o + 1]; acc[seen + 2] += acc[o + 2];
+          break;
+        }
+        k = (k + 1) & (size - 1);
+      }
     }
-    for (const l of weld.values()) {
-      let x = 0, y = 0, z = 0;
-      for (const v of l) { const o = (v - from.v) * 3; x += acc[o]; y += acc[o + 1]; z += acc[o + 2]; }
-      const d = Math.hypot(x, y, z) || 1;
-      for (const v of l) { this.nrm[v * 3] = x / d; this.nrm[v * 3 + 1] = y / d; this.nrm[v * 3 + 2] = z / d; }
+    for (let i = 0; i < count; i++) {
+      const o = owner[i], v = first + i * 3;
+      if (o === i * 3) {
+        const x = acc[o], y = acc[o + 1], z = acc[o + 2], length = Math.hypot(x, y, z) || 1;
+        this.nrm[v] = x / length; this.nrm[v + 1] = y / length; this.nrm[v + 2] = z / length;
+      } else {
+        this.nrm[v] = this.nrm[first + o]; this.nrm[v + 1] = this.nrm[first + o + 1]; this.nrm[v + 2] = this.nrm[first + o + 2];
+      }
     }
   }
 

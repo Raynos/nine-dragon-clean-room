@@ -4,6 +4,26 @@ import { ZHEN } from '../../src/duel/body';
 import { Geo } from '../../src/hero/geo';
 import { create } from '../../src/hero/hero';
 
+it('smooths a seam within its own range and keeps nearby points distinct even when their table slots collide', () => {
+  const g = new Geo();
+  g.pos.push(0, 0, 0);
+  const from = g.mark();
+  // The first two folds are within half a 50 micrometre step. The
+  // last starts 32 whole steps away and lies in the same table slot.
+  const seam = .000024, apart = .0016;
+  g.pos.push(0, 0, 0, 1, 0, 0, 0, 1, 0);
+  g.pos.push(seam, 0, 0, seam, 1, 0, seam, 0, 1);
+  g.pos.push(apart, 0, 0, apart, 0, 1, apart + 1, 0, 0);
+  g.idx.push(1, 2, 3, 4, 5, 6, 7, 8, 9);
+  g.nrm = Array(g.pos.length).fill(-2);
+  g.smooth(from);
+  expect(g.nrm.slice(0, 3)).toEqual([-2, -2, -2]);
+  expect(g.nrm.slice(3, 6)).toEqual(g.nrm.slice(12, 15));
+  expect(g.nrm[3]).toBeCloseTo(Math.SQRT1_2, 12);
+  expect(g.nrm[5]).toBeCloseTo(Math.SQRT1_2, 12);
+  expect(g.nrm.slice(21, 24)).toEqual([0, 1, 0]);
+});
+
 describe('a sleeve', () => {
   it('is closed all along its seam, however its folds wander', () => {
     const g = new Geo(), rings = Array.from({ length: 5 }, (_, i) => ({ c: new THREE.Vector3(0, i * 0.1, 0), rx: 0.1, rz: 0.1, q: new THREE.Quaternion(), s: i, v: i * 0.1, n: 2 }));
