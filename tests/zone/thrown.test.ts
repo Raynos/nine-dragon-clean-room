@@ -1,7 +1,8 @@
 // What somebody throws into a head's fight until his gang is beaten (src/zone/thrown.ts), and that every camp the story names for it (story/crews.json) is in the city.
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import crews from '../../story/crews.json';
+import { CAMPS } from '../../src/districts/night-market/camps';
+import type { Ground } from '../../src/zone/grounds';
 import { THROWN, Thrown, ThrownView, type Throws } from '../../src/zone/thrown';
 import { yard } from '../foes/yard';
 
@@ -26,8 +27,18 @@ describe('what is thrown into a fight', () => {
     const a = await under(), view = new ThrownView(a.it); view.draw(1 / 60); expect(view.group.visible).toBe(true); for (let i = 0; i < 200; i++) view.draw(1 / 60); expect(view.group.visible).toBe(false);
     a.goes(THROWN.first + 0.1); expect(a.said).toHaveLength(1); view.draw(1 / 60); expect(view.group.visible).toBe(true); view.end();
   });
-  it('every camp that helps against a head is one of the city', () => {
-    const all = readdirSync('src/districts').flatMap((d) => [`src/districts/${d}/zone.ts`, `src/districts/${d}/camps.ts`]).filter((f) => existsSync(f)).map((f) => readFileSync(f, 'utf8')).join('\n');
-    for (const [head, has] of Object.entries(crews)) for (const [what, camp] of Object.entries(has)) if (what !== 'after') { const [, name] = camp.split('.'), of = existsSync(`src/districts/${camp.split('.')[0]}/zone.ts`) ? readFileSync(`src/districts/${camp.split('.')[0]}/zone.ts`, 'utf8') : ''; expect(all.includes(`'${camp}'`) || of.includes(`camp('${name}'`), `${head}: ${what}, ${camp}`).toBe(true); }
+  it('every camp that helps against a head is one of the city', async () => {
+    // Read the camps themselves. West Market names the load thieves in a
+    // shared module and its water carriers stand in Porters Row.
+    const zones = import.meta.glob<{ zone: Ground }>('../../src/districts/*/zone.ts');
+    const needed = Object.entries(crews).flatMap(([head, has]) => Object.entries(has)
+      .filter(([what]) => what !== 'after').map(([what, camp]) => ({ head, what, camp })));
+    const all = new Set(CAMPS.map(c => c.id));
+    for (const name of new Set(['porters-row', ...needed.map(q => q.camp.split('.')[0]!)])) {
+      if (name === 'night-market') continue;
+      const { zone } = await zones[`../../src/districts/${name}/zone.ts`]!();
+      for (const c of zone.camps) all.add(c.id);
+    }
+    for (const { head, what, camp } of needed) expect(all.has(camp), `${head}: ${what}, ${camp}`).toBe(true);
   });
 });
