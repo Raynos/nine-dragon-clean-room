@@ -38,4 +38,20 @@ Each cell summarizes the camera medians for whole-frame GPU work. The desktop me
 
 The comparison starts from [e871cb45](https://github.com/Raynos/nine-dragon-clean-room/commit/e871cb459adb5e73aec07ed67fa07531f2c50a02). The right side applies just the four changed drawing files from the [street layout](https://github.com/Raynos/nine-dragon-clean-room/commit/deeb975c680333613f30cfe6c0f2aa09d0b401b5) and [lighting pass](https://github.com/Raynos/nine-dragon-clean-room/commit/79a457ed379ef033b38ea7bb5ca6a942db817b36) on top of that snapshot.
 
+## Which walls reach the screen
+
+A later [visibility pass](https://github.com/Raynos/nine-dragon-clean-room/commit/b8b28d7c9b93cd177360188334d4b12f7c9eb010) selects the facing wall along each axis before drawing. A pitched roof and the bows of the ferries still carry both flanks, since it is possible to see both from one point. The desktop bank went from 56,832 to 42,972 submitted triangles in the same single draw.
+
+The first whole-frame GPU median actually went up, from 1.549 to 1.710 ms in the desktop survey. I checked the draw separately by alternating frames with a single copy and thirteen copies, measuring GPU time over eighteen consecutive sets of four frames per camera. The figures below give the median additional cost per copy. Repeated opaque draws to the same pixels can share GPU work. This measures the effect of extra geometry and gives no baseline for the cost of shading the first copy.
+
+| Camera | Previous | Facing walls |
+|---|---:|---:|
+| Waterfront | 0.0517 ms | 0.0361 ms |
+| North | 0.0542 ms | 0.0524 ms |
+| Street | 0.0420 ms | 0.0372 ms |
+| Slope | 0.0787 ms | 0.0479 ms |
+| Descent | 0.0527 ms | 0.0498 ms |
+
+The lower triangle count leaves room for more detail. These runs do not establish an increase in game frame rate.
+
 [Back to the playable build and films](../README.md)

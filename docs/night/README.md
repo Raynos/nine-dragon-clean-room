@@ -55,6 +55,7 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [The far side of the post](bindings/README.md) | Hanging Village rail repairs seen from above the drop and from the plank walk |
 | [Rain on the market paving](rain/README.md) | Ankle-height and standing camera pairs, a shower 240 ms apart and the cost of four material variants |
 | [The streets across the water](avenues/README.md) | Before and after the roads, moving traffic, shop lights and tower shadows, with 95 measurements |
+| [When Ho slips](rescue/README.md) | The catch, the rolling bucket and the hand on the helmet, seen from the moving roof |
 | [Cable car roof](roof/README.md) | Live route, boarding, contact, combat and landing |
 
 Each round records the build that actually ran. Later changes can affect the pictures, motion and timing. The phone measurements here use Chrome touch emulation on a Mac.
