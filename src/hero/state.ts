@@ -125,6 +125,8 @@ export interface SwordSpace {
   nx: number; nz: number; gap: number;
   /** Point of first contact in the same space as his hands. */
   touch?: Vec3Like;
+  /** A measured top edge where the point can travel above the contact. */
+  rim?: boolean;
   /** Catch a bollard or upright missed by the shoulder feelers. */
   edge?(palm: Vec3Like, dir: Vec3Like, length: number): void;
 }

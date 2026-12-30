@@ -94,7 +94,7 @@ export class HeroBody {
    * A 30 Hz picture can otherwise show the point a metre past that mark.
    * Lose speed on impact and recover the time in the follow-through.
    * Only this armature yields. The input and damage clocks run freely. */
-  private checkedCut(t: number, wind: number, at: Vec): number {
+  private checkedCut(t: number, wind: number, { at, rim }: { at:Vec; rim:boolean }): number {
     if (this.contact !== at) {
       this.contact = at;
       this.lag = Math.min(.045,t-wind);
@@ -104,6 +104,7 @@ export class HeroBody {
       const { facing, pos:p } = this.st, c = Math.cos(facing), s = Math.sin(facing);
       const x = at.x-p.x, z = at.z-p.z;
       this.room.touch = this.mark.set(x*c-z*s,at.y-p.y,x*s+z*c);
+      this.room.rim = rim;
     }
     return t - (this.lag + .53*age)*(1-smooth(0,.109,age));
   }

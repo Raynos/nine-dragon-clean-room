@@ -89,7 +89,13 @@ export class Fighter {
   reloading = 0;
   charge = 0;
   /** the swing it is in */
-  act: { move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number; /** s the step in takes before the swing's own clock starts */ late: number; hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number; /** this stroke already hit a surface */ checked?: boolean; /** where the point met the face ahead */ wall?: Vec } | null = null;
+  act: {
+    move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number;
+    /** s the step in takes before the swing's own clock starts */ late: number;
+    hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number;
+    /** this stroke already hit a surface */ checked?: boolean;
+    /** where the blade met the face ahead */ wall?: { at:Vec; rim:boolean };
+  } | null = null;
   get paired(): Foe | undefined {
     const a = this.act;
     return a?.kill ?? (a && !a.hit.size ? a.grab : undefined);
@@ -625,17 +631,26 @@ export class Fighter {
     // object through a gap in the first one.
     const high = (move.heavy || thrust ? 1.78 : 1.96)-.69*clamp((hit.t-1)/.65,0,1);
     const across = move.heavy ? -.025 : thrust ? -.11 : -.22;
-    const edge = (y: number, shift: number) => {
+    const edge = (y: number, shift: number, rim = false) => {
       const ox = p.x+z*shift, oz = p.z-x*shift;
       const h = phys.cast(ox,p.y+y,oz,x,0,z,reach);
       if (!h || h.collider !== hit.collider || Math.abs(h.t-hit.t)>.18) return;
-      return { at:{ x:ox+x*h.t, y:p.y+y, z:oz+z*h.t }, normal:{ x:h.nx,y:h.ny,z:h.nz } };
+      return { at:{ x:ox+x*h.t, y:p.y+y, z:oz+z*h.t }, normal:{ x:h.nx,y:h.ny,z:h.nz }, rim };
     };
-    const face = edge(high,across) ?? edge(1.38,across*.5) ?? edge(1.1,0) ?? edge(1.05,0) ?? edge(.96,0);
+    // A rail or a short post catches the steel partway along its edge.
+    // Confirm the top belongs to this same face before letting the point
+    // go over it. The front check still supplies the contact normal.
+    const rim = () => {
+      const d = hit.t + .014;
+      const top = phys.cast(p.x+x*d,p.y+high,p.z+z*d,0,-1,0,high-.89);
+      if (top && top.collider === hit.collider && top.ny>.96) return edge(high-top.t-.006,0,true);
+    };
+    const face = edge(high,across) ?? (move.wide ? edge(high,0) ?? rim() : undefined) ??
+      edge(1.38,across*.5) ?? edge(1.1,0) ?? edge(1.05,0) ?? edge(.96,0);
     if (!face) return;
     a.checked = true;
-    if (move.wide) a.wall = face.at;
-    this.fight.emit({ type:'clang', wall:{ ...face, floor:hit.floor ?? 'stone', heavy:!!move.heavy } });
+    if (move.wide) a.wall = face;
+    this.fight.emit({ type:'clang', wall:{ at:face.at, normal:face.normal, floor:hit.floor ?? 'stone', heavy:!!move.heavy } });
   }
 
   private cut(a: NonNullable<Fighter['act']>): void {

@@ -448,7 +448,7 @@ export class Solver {
     const from = _c.set(0,1,0).applyQuaternion(this.gripLocal.R).applyQuaternion(wq[h]);
     room.edge?.(grip,from,blade);
     const { nx, nz, gap } = room;
-    const over = (x: number,z: number) => ((grip.x+blade*x)*nx+(grip.z+blade*z)*nz-gap)/blade;
+    const over = (x: number,z: number,d = blade) => ((grip.x+d*x)*nx+(grip.z+d*z)*nz-gap)/d;
     if (!room.touch && over(from.x,from.z)<0 && wp[h].x < left-.042 && wp[h].x > .042-right && grip.z < front-.076 && grip.z+blade*from.z < front
       && wp[f].z < front-.075 && wp[f].x < left-.067 && wp[f].x > .067-right) return;
     // He draws the hilt towards his right hip when the wall reaches
@@ -462,20 +462,29 @@ export class Solver {
     grip.z -= give;
     // Bring the palm onto the sphere of possible grips around the chip.
     // Preserve blade length, knuckle space and elbow reach at a corner.
+    let reach = blade;
     if (room.touch) {
       const at = _d.copy(room.touch);
-      at.z = Math.min(at.z,front);
+      at.z = Math.min(at.z-(room.rim ? .011 : 0),front);
       at.x = clamp(at.x,-right,left);
-      const aim = _b.subVectors(at,grip).normalize();
-      grip.copy(at).addScaledVector(aim,-blade);
+      const aim = _b.subVectors(at,grip);
+      if (room.rim) {
+        // At the rim the blade can slide beyond his hand. Meet the bar
+        // with the forte and keep the point rising clear above it.
+        reach = clamp(at.y-.83,.2,blade);
+        aim.x *= .33;
+        aim.y = reach;
+        aim.z = Math.max(aim.z,.14);
+      }
+      grip.copy(at).addScaledVector(aim.normalize(),-reach);
       grip.z = Math.min(grip.z,front-.093);
       grip.x = clamp(grip.x,.113-right,left-.113);
     }
-    let z = room.touch ? (_d.z-grip.z)/blade : Math.min((front-grip.z)/blade,from.z);
+    let z = room.touch ? (_d.z-grip.z)/reach : Math.min((front-grip.z)/blade,from.z);
     const radius = Math.sqrt(Math.max(0,1-z*z));
     const lift = radius-Math.hypot(from.x,from.y);
-    let x = room.touch ? (_d.x-grip.x)/blade : clamp((1-.1*lift)*from.x, (-right-grip.x)/blade,(left-grip.x)/blade);
-    const past = over(x,z);
+    let x = room.touch ? (_d.x-grip.x)/reach : clamp((1-.1*lift)*from.x, (-right-grip.x)/blade,(left-grip.x)/blade);
+    const past = over(x,z,reach);
     if (past>0) { x -= nx*past; z -= nz*past; }
     // A descending edge keeps descending along an angled side wall.
     // Only a head-on stop should roll the point back above the wrist.
