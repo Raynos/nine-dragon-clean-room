@@ -19,7 +19,8 @@ type Edge = readonly [THREE.Vector3, THREE.Vector3];
 
 /** Only cut a groove if both ends would land on the same fixed face.
  * Moving cars, cloth, thin edges and gaps still throw fragments. */
-function roomForCut(phys: Fight['phys'], { at, normal, floor, fixture }: WallStrike, stroke:Scrape): boolean {
+function roomForCut(phys: Fight['phys'], { at, normal, floor, fixture, score }: WallStrike, stroke:Scrape): boolean {
+  if (score !== undefined) return !!score;
   if (fixture || floor === 'wet' || floor === 'dirt' || Math.abs(normal.y) > .001) return false;
   const { x, z } = normal;
   if (x*x+z*z < .999) return false;

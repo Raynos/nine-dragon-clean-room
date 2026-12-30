@@ -2,6 +2,7 @@
 import type { BossCue } from './boss';
 import type { Vec } from '../core/hook';
 import type { Floor } from '../core/physics';
+import type { Pose } from '../core/rides';
 import type { WayId } from '../core/sheet';
 import type { Foe } from '../foes/foe';
 import type { Attack } from '../foes/data';
@@ -45,6 +46,9 @@ export interface WallStrike {
   at: Vec; normal: Vec; floor: Floor; heavy: boolean;
   /** What rings when the blade catches an exposed metal edge. */
   fixture?: 'post' | 'rail';
+  /** An articulated face knows which areas can keep a cut. The point
+   * and normal for the cut are local. The chips fly away in world space. */
+  score?: false | { pose:Pose; at:Vec; normal:Vec };
 }
 /** Why a cut hardly did anything. An optional action lights the player's
  * binding on the second denial, while ordinary advice waits for three. */

@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { attribute, float, smoothstep, uv } from 'three/tsl';
 import type { WallStrike } from '../combat/events';
 import type { Vec } from '../core/hook';
+import type { Pose } from '../core/rides';
 import type { Deck } from '../move/deck';
 import { sends } from './sends';
 
@@ -49,7 +50,7 @@ export class SteelBlur {
 
 type Kind = 'spark' | 'blood' | 'dust' | 'spray' | 'chip' | 'score';
 type Roof = Pick<Deck, 'pose' | 'hx' | 'hz' | 'y'>;
-interface Bit { kind: Kind; p: THREE.Vector3; v: THREE.Vector3; t: number; span: number; size: number; floor: number; down: boolean; roof?: Roof; hue: THREE.Color }
+interface Bit { kind: Kind; p: THREE.Vector3; v: THREE.Vector3; t: number; span: number; size: number; floor: number; down: boolean; roof?: Roof; panel?: Pose; hue: THREE.Color }
 const HUES: Record<Kind, THREE.Color[]> = {
   spark: [new THREE.Color(1.5, 1.25, 0.85), new THREE.Color(1.4, 0.95, 0.45)],
   blood: [new THREE.Color(0x5c0508), new THREE.Color(0x3d0306), new THREE.Color(0x74090c)],
@@ -84,7 +85,7 @@ export class Bits {
     this.mesh = new THREE.InstancedMesh(g, mat, MAX); this.mesh.frustumCulled = false; this.mesh.count = 0;
   }
   private dice(a: number, b: number): number { this.seed = (this.seed * 16807) % 2147483647; return a + (b - a) * (this.seed / 2147483647); }
-  private add(kind: Kind, at: Vec, vx: number, vy: number, vz: number, span: number, size: number, floor: number, roof?: Roof, hue?: THREE.Color): void {
+  private add(kind: Kind, at: Vec, vx: number, vy: number, vz: number, span: number, size: number, floor: number, roof?: Roof, hue?: THREE.Color, panel?:Pose): void {
     if (this.all.length >= MAX) this.all.shift();
     const p = new THREE.Vector3(at.x, at.y, at.z), v = new THREE.Vector3(vx, vy, vz), hues = HUES[kind];
     // The spray inherits the car's motion. Integrate it relative to the
@@ -95,11 +96,11 @@ export class Bits {
       p.set(at.x - x, at.y - y, at.z - z).applyQuaternion(this.mount);
       v.applyQuaternion(this.mount);
     }
-    this.all.push({ kind, p, v, t: 0, span, size, floor: roof?.y ?? floor, down: false, roof, hue: hue ?? hues[this.seed % hues.length] });
+    this.all.push({ kind, p, v, t: 0, span, size, floor: roof?.y ?? floor, down: false, roof, panel, hue: hue ?? hues[this.seed % hues.length] });
   }
   /** What breaks away from a wall. The cut is a dark groove with a
    * shorter rim of freshly exposed material. Return the flash strength. */
-  scrape({ at, normal, floor, heavy, fixture }: WallStrike, ground: number, score: boolean, stroke: Scrape, roof?: Roof): number {
+  scrape({ at, normal, floor, heavy, fixture, score:seat }: WallStrike, ground: number, score: boolean, stroke: Scrape, roof?: Roof): number {
     const { x, z } = normal, metal = floor === 'metal', wet = floor === 'wet';
     const hot = fixture==='post' ? 4 : metal ? 9 : floor === 'stone' ? 2 : 0;
     const n = (metal ? 11 : 7) + (heavy ? 4 : 0);
@@ -116,11 +117,12 @@ export class Bits {
     }
     if (score) {
       const length = this.dice(.125,.163) * (heavy ? 1.14 : 1);
-      const p = { x:at.x + x*.002, y:at.y, z:at.z + z*.002 };
+      const origin = seat ? seat.at : at, face = seat ? seat.normal : normal;
+      const p = { x:origin.x + face.x*.002, y:origin.y, z:origin.z + face.z*.002 };
       const line = (len: number, width: number, hue?: THREE.Color) =>
-        this.add('score', p, z*len*stroke.along, len*stroke.up, -x*len*stroke.along, 35, width, ground, undefined, hue);
+        this.add('score', p, face.z*len*stroke.along, len*stroke.up, -face.x*len*stroke.along, 35, width, ground, undefined, hue, seat ? seat.pose : undefined);
       line(length,.009);
-      p.x -= .005*z*stroke.up; p.y += .005*stroke.along; p.z += .005*x*stroke.up;
+      p.x -= .005*face.z*stroke.up; p.y += .005*stroke.along; p.z += .005*face.x*stroke.up;
       line(length*.8,.004,FRESH[floor]);
     }
     return (fixture==='post' ? .27 : metal ? .52 : hot ? .14 : 0) * (heavy ? 1.33 : 1);
@@ -215,8 +217,9 @@ export class Bits {
       if (b.kind === 'score') sc.set(b.size, b.size, speed);
       else if (b.down) sc.set(b.size * 1.5, .003, b.size * (1.9 + .32 * Math.hypot(b.v.x, b.v.z))); else if (b.kind === 'dust') sc.setScalar(b.size * (1 + 2.2 * u)); else sc.set(b.size, b.size, b.size + speed * (b.kind === 'spark' ? 0.022 : 0.012));
       world.copy(b.p);
-      if (b.roof) {
-        const { x, y, z, rot } = b.roof.pose;
+      const pose = b.panel ?? b.roof?.pose;
+      if (pose) {
+        const { x, y, z, rot } = pose;
         mount.set(rot.x, rot.y, rot.z, rot.w);
         world.applyQuaternion(mount);
         world.x += x; world.y += y; world.z += z;

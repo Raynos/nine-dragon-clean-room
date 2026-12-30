@@ -16,7 +16,7 @@ import { M } from '../metrics';
 import { expectedTier, foeXp } from './balance';
 import { Boss, PRESSES } from './boss';
 import { EASE, eased, type Ease } from './ease';
-import { tellLive, type Cause, type FightEvent, type Tell, type Tip } from './events';
+import { tellLive, type Cause, type FightEvent, type Tell, type Tip, type WallStrike } from './events';
 import { Fighter, type FightControls } from './fighter';
 import { Hold } from './hurt';
 import { Pace } from './pace';
@@ -123,8 +123,18 @@ export class Fight {
   /** Hears all that happens, until what it gives back is called. The city's fight lives as long as the city: whoever comes and goes there has to stop listening, or he stays in memory
    *  with all that is his (23 December 2026: every boss who had ever stood there, head and all). A fighter names himself in `of`: with him it ends by itself */
   on(f: (e: FightEvent) => void, of?: Foe): () => void { const ear = { f, of }; this.ears = [...this.ears, ear]; return () => { this.ears = this.ears.filter((x) => x !== ear); }; }
-  emit(e: FightEvent): void { for (const { f } of this.ears) f(e); }
-  /** how many listen */ get heard(): number { return this.ears.length; }
+  private readonly fittings = new Set<(wall:WallStrike)=>void>();
+  /** Thin fittings like a brass bolt sit proud of the collision slab.
+   * Resolve them before sound, haptics and particles see the contact. */
+  onWall(f:(wall:WallStrike)=>void):()=>void {
+    this.fittings.add(f);
+    return () => { this.fittings.delete(f); };
+  }
+  emit(e: FightEvent): void {
+    if (e.type==='clang' && e.wall) for (const fit of this.fittings) fit(e.wall);
+    for (const { f } of this.ears) f(e);
+  }
+  /** how many listen */ get heard(): number { return this.ears.length + this.fittings.size; }
   nextId(): number { return ++this.ids; }
 
   /** One tick of M.tick seconds: the hero, the foes, the shots, the physics. */

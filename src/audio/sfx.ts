@@ -509,6 +509,24 @@ export const RECIPES: Record<SfxId, Recipe> = {
     transient(s,0,.42,1260);
     for (let i=0;i<3;i++) click(s,.011+i*.017+rand(0,.009),rand(1620,3140),.32-.067*i,.021);
   } },
+  // The whole panel, then metal against the keeper, then the loose
+  // handle falling back onto the timber. Each has its own source time.
+  'gate-stop': { g:.7, sp:.17, fixed:true, fn: s => {
+    thump(s,0,176,74,.175,.68);
+    s.noise({ dur:.094, peak:.52, type:'bandpass', f:1420, f2:462, q:1.3 });
+    s.ring({ t:.009, f:172, r:[1,2.49,4.87], dur:.146, peak:.22 });
+  } },
+  'gate-bolt': { g:.65, sp:.16, fixed:true, fn: s => {
+    click(s,0,2640,.73,.022);
+    s.noise({ dur:.041, peak:.68, type:'bandpass', f:560, f2:1860, q:2 });
+    click(s,rand(.013,.027),1420,.46,.027);
+    s.ring({ t:.004, f:557, r:[1,2.84,5.32], dur:.197, peak:.168, tilt:.86 });
+  } },
+  'gate-knocker': { g:.5, sp:.08, fixed:true, fn: s => {
+    thump(s,0,282,174,.058,.38);
+    click(s,0,3180,.44,.018);
+    s.ring({ f:816, r:[1,1.81,3.79], dur:.38, peak:.114, tilt:.81 });
+  } },
   blade_post: { g:.74, sp:.08, fixed:true, fn: s => {
     // A short bright shell and the double knock of its swivel.
     transient(s,0,.57,4020);

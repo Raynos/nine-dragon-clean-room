@@ -25,6 +25,7 @@ import type { Passing, Rattle } from './garlands';
 import { spread } from '../../move/canopy';
 import { Festival } from './wish-sounds';
 import { SquareDay } from './day-look';
+import { ServiceGate } from './service-gate';
 import { Dragon, Moves } from './dragon';
 import { MarketNet, marketNets } from './market-net';
 import { streetThings } from '../../look/street/look';
@@ -69,7 +70,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   let lastPass = 0;
   // the dragon that goes round the square (dragon.ts), with a light in its pearl and one in its middle
   const first = drawn.lamps?.length ?? 0, lamps: NonNullable<Looks['lamps']> = [...drawn.lamps ?? [], ...dragon.lights.map(({ x, y, z }, i) => ({ at: [x, y, z] as const, colour: [1, .5, .2] as const, power: i ? 22 : 18, reach: i ? 9 : 7, kind: 'lamp' as const }))];
-  const net = new MarketNet(), square = new SquareDay(dragon);
+  const net = new MarketNet(), square = new SquareDay(dragon), gate = new ServiceGate(phone);
   // Let the leader come up from the gallery through the title's glide
   // into the player's lens. The lower walk sees the rest of the school.
   const school = new Carp(phone, -2.34), pilot = lamps.length;
@@ -138,7 +139,8 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           game.sound('gong', { x: -4, y: 244, z: 116 });
         },
       });
-      const dance = new Dragon(game, dragon), stop = square.begin(game);
+      const dance = new Dragon(game, dragon), stop = square.begin(game), leave = gate.begin(game);
+      const ring = (id:string, at:Vec) => game.sound(id,at);
       return {
         tick(dt) {
           visitor.pos = game.hero.pos;
@@ -149,11 +151,12 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           dance.tick(dt);
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
+          gate.tick(dt,game.hero.pos,ring);
         },
-        draw() { dance.draw(); }, stop() { silk.end(); flight = undefined; hero = sounds = passing = rattle = shake = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { silk.end(); flight = undefined; hero = sounds = passing = rattle = shake = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); leave(); },
       };
     },
-    look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE, cover: shade?.cover }) },
+    look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers, ...gate.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE, cover: shade?.cover }) },
     things: [school.mesh, wishes.mesh, kites.mesh, sky.mesh, sky.smoke.mesh, ropes.mesh, shirts, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
     draw(dt, eye, covered) {
       draw(eye);
