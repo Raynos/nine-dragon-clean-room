@@ -29,6 +29,16 @@ These are **follow-up experiments after the scored build**. The first two rows c
 
 [Hong Kong window photographs](https://hongkong141.seesaa.net/article/262072142.html) informed the layers of glass, bars and light. [Fan Ho’s photographs](https://www.sothebys.com/en/slideshows/hong-kong-through-the-lens-of-fan-ho) helped judge how much of a person has to survive in silhouette. The tiny performances come from the game's own posed characters. Six figures have 24 poses each, baked into a single texture. This keeps a distant figure moving without drawing another full skeleton. Close to the glass, the lack of a convincing reflection and the flat frame still give it away.
 
+## The street in the glass
+
+| Before the frame | With the frame and reflection |
+| --- | --- |
+| ![Light on a flat pane with two bars](glass-flat.jpg) | ![The same view with a folded metal frame and the skyline in the glass](glass-reflected.jpg) |
+
+[Look out from the other side of this wall](opposite.jpg). The game now has [twenty outward views](https://github.com/Raynos/nine-dragon-clean-room/commit/dab2c3b619cd7b09de15d7a1c18bdfc5ab627e51) captured at noon and after dusk. The renderer uses the viewer's position, the angle of the glass and an estimate of the distance across the street to find the reflected light. The material changes with the hour and with district power. The views are baked. A passing player, dragon or cable car won't be reflected in them. The first pair above isolates the new frames and reflection on top of the resident experiment.
+
+[Watch the darkroom comparison with sound](../darkroom/README.md#the-grip-and-the-sound-of-water).
+
 ## Thirteenth review
 
 Each reviewer scored the frozen build independently out of ten. The final column combines the observations into a test for the next pass. The upstairs changes above do not affect these scores.
