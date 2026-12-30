@@ -81,7 +81,7 @@ export class Pylon {
 
   post(group: number, index: number, order: number): Post {
     const men = this.groups[group], side = order % 2 ? 1 : -1;
-    let guarded = -Infinity, retreat: number | null = null;
+    let guarded = -Infinity, retreat: number | null = null, passing = 0;
     return {
       waits: (f, b) => {
         if (group === this.group && this.time >= this.start + index * TEN.stream &&
@@ -95,7 +95,21 @@ export class Pylon {
         f.mind!.look!.stance = up ? 'guard' : 'wait';
         const z = up ? h.z + this.end * (TEN.clear + (index === 2 ? 1.2 : 0))
           : this.end * (this.deck.hz - .85 - Math.floor((9 - order) / 2) * 1.12);
-        this.step(f, b, side * (up ? 1.15 : 1.85), z, up ? 3.8 : 3.1);
+        const x = side * (up ? 1.15 : 1.85), pace = up ? 3.8 : 3.1;
+        // When the line changes ends, step out before reaching him. Keep
+        // that side until past his shoulder, including during a sword cut
+        // when the usual push between the two bodies is switched off.
+        const at = toCar(this.deck.pose, f.pos), way = Math.sign(z - at.z), ahead = (h.z - at.z) * way;
+        if (ahead > -.8 && ahead < 3.3 && (z - h.z) * way > 0 &&
+            (passing || Math.abs(x - h.x) < 1 || Math.abs(at.x - h.x) < .9)) {
+          if (!passing) passing = side * h.x + 1 < this.deck.hx - .65 ? side : -side;
+          const lane = clamp(h.x + 1.08 * passing, .65 - this.deck.hx, this.deck.hx - .65);
+          const through = ahead < .75 || Math.abs(at.x - lane) < .34;
+          this.step(f, b, lane, h.z + way * (through ? 1.25 : -.85), pace);
+          return true;
+        }
+        passing = 0;
+        this.step(f, b, x, z, pace);
         return true;
       },
       moves: (f, b) => {

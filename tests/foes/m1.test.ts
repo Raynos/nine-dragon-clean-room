@@ -184,3 +184,28 @@ it('the bodies are made beforehand, one a picture, and nobody is made in a fight
   // thirteen made, and never another one
   expect(new Set(wears.filter((w) => w.group.children.length).map((w) => w.group.children[0])).size).toBeLessThanOrEqual(13);
 }, 60_000);
+
+it.each([-1, 1])('the clipped reserve steps round Tao when he changes ends along rail %i', async side => {
+  const r = await roof();
+  let placed = false, passed = false, least = Infinity, pace = 0;
+  await r.play(ten, 8, t => {
+    r.whole();
+    if (t < 5) return;
+    const man = r.fight.foes[side > 0 ? 9 : 8];
+    const p = r.local(man);
+    if (!placed) {
+      expect(man.waits && !!man.line).toBe(true);
+      expect(p.z).toBeGreaterThan(5);
+      const at = r.deck.point(side * 1.85, 3.05);
+      r.hero.teleport({ ...at, y: at.y + .04 }, Math.PI);
+      placed = true;
+    }
+    const h = r.local(r.hero);
+    least = Math.min(least, Math.hypot(p.x - h.x, p.z - h.z));
+    pace = Math.max(pace, Math.hypot(man.vel.x, man.vel.z));
+    if (p.z < h.z - 1 && man.waits) passed = true;
+  });
+  expect(passed).toBe(true);
+  expect(pace).toBeLessThan(5);
+  expect(least).toBeGreaterThan(.69);
+}, 30_000);
