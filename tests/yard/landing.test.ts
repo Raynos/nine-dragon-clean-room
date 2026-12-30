@@ -1,5 +1,6 @@
 import { Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
+import { BodySounds } from '../../src/audio/body-sounds';
 import { onTreads } from '../../src/hero/treads';
 import { M } from '../../src/metrics';
 import { HeroBody } from '../../src/yard/bodies';
@@ -39,3 +40,43 @@ it('absorbs the same jump through the hips when the landing frame is late', asyn
   }
   expect(Math.max(...depths)-Math.min(...depths)).toBeLessThan(.03);
 });
+
+it.each([[20,0],[20,1],[30,0],[30,1],[60,1],[60,2]])(
+  'places the leading toe on the wet hit at %i Hz and pace %i',
+  async (hz, pace) => {
+    const r = await ring();
+    try {
+      const draw = new HeroBody(r.fight,hz===20?'heroPhone':'hero'), b = draw.body;
+      onTreads(b,r.fight.phys,()=>true);
+      const sound = new BodySounds(r.hero,{play(){},loop(){}},()=>true);
+      const step = Math.round(1 / (hz*M.tick)), toe = new Vector3();
+      let contacts = 0, before = 0, low = Infinity, arrival = 0;
+      r.hand.move.y = Math.min(1,pace);
+      if (pace===2) r.hand.press('sprint');
+      for (let i=0;i<1.25*hz;i++) {
+        if (i===Math.round(hz*.4)) r.hand.press('jump');
+        if (i===Math.round(hz*.4)+Math.ceil(hz*.075)) r.hand.release('jump');
+        for (let j=0;j<step;j++) r.tick();
+        draw.draw(step*M.tick,r.hero.pos);
+        b.group.updateMatrixWorld(true);
+        const hip = b.bones[b.rig.id.hips].matrixWorld.elements[13];
+        sound.update(step*M.tick,b.anim.feet,hit=>{
+          if (!hit.landing) return;
+          contacts++;
+          expect(hit.wet).toBe(true);
+          expect(b.anim.feet[hit.side].planted).toBe(true);
+          const joint = b.rig.id[hit.side==='L'?'toeL':'toeR'];
+          toe.setFromMatrixPosition(b.bones[joint].matrixWorld);
+          expect(Math.hypot(toe.x-hit.pos.x,toe.z-hit.pos.z)).toBeLessThan(.012);
+          expect(Math.abs(toe.y-b.rig.restPos[joint].y-hit.pos.y)).toBeLessThan(.009);
+          expect(before-hip).toBeGreaterThan(.035);
+          arrival = hip;
+        });
+        if (contacts) low = Math.min(low,hip);
+        before = hip;
+      }
+      expect(contacts).toBe(1);
+      expect(arrival-low).toBeGreaterThan(.048);
+    } finally { r.fight.phys.world.free(); }
+  }
+);

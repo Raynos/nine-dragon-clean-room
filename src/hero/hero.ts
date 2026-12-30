@@ -174,7 +174,7 @@ export class Hero {
     if (this.lifted) this.visY += src.pos.y - this.wasY; this.wasY = src.pos.y;
     // A planned drop has a measured instant of contact. Running the
     // stair ramp over it leaves the boots hovering through the impact.
-    const alighting = st.mode === 'glide' && src.grounded;
+    const alighting = (st.mode === 'glide' && src.grounded) || this.anim.landsFromJump(src);
     this.visY = Number.isNaN(this.visY) || !src.grounded || src.carried || alighting || src.landsIn !== undefined || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
     // (down a stair that ramp trails a hand's length over him, and his round body rides on the edges, another hand over the treads: his legs did not reach them)
     // (only while he goes: once he stands, the hips see to it)

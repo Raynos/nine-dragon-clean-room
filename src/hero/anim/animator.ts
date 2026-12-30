@@ -231,6 +231,13 @@ export class Animator {
   private stunT = 0; private downT = 9; private downUp = Infinity; private downGets = 0; private downKnee = false; private downWay: FallWay = 'back'; private downTurn = 0; private airT = 0; private wasGrounded = true; private lastVy = 0;
   private tailOn = false; private readonly tail: NonNullable<HeroState['action']> = { name: 'slash1', t: 0 };
   private land = 0; private landV = 0; private drop = 0; private wasMoving = false;
+  private fromJump = false;
+  /** The last unsupported frame distinguishes a fall from a stair tread.
+   * The controller already reports its sticky downward speed on contact. */
+  landsFromJump(st: HeroState): boolean {
+    return !!st.travelling && st.grounded && this.airT > .11 && this.lastVy < -3 && this.wAir > .52
+      && !st.action && !st.clip && !st.load;
+  }
   /** the clip whose beginning is how he stands (state.ts, `stance`), and how much of it he does */
   private restsAs: Blow | null = null; private wRests = 0; private heat = 0;
   private readonly living: Life = { hand: [0, 0, 0], blade: [0, 0], trunk: [0, 0], lean: 0, off: [0, 0, 0], shrug: 0 };
@@ -348,6 +355,8 @@ export class Animator {
     const stiff = (st.carry ?? this.carry) === 'claws' && m === 'move';
     if (this.first && stiff) this.wStiff = 1;
     this.wStiff = damp(this.wStiff, stiff ? 1 : 0, 9, dt);
+    const landing = this.landsFromJump(st);
+    this.fromJump = st.grounded && this.wAir>.002 && (this.fromJump || landing);
     this.sinceLand = st.grounded ? this.sinceLand + dt : 0;
     const air = !stiff && !st.grounded && (m === 'move' || m === 'vault' || m === 'stun');
     this.wAir = damp(this.wAir, air ? 1 : 0, air ? 14 : 22, dt);
@@ -413,7 +422,11 @@ export class Animator {
     if (st.grounded && !this.wasGrounded) {
       this.landV -= LAND.most * Math.tanh((clamp(-this.lastVy, 0, 30) * LAND.take) / LAND.most);
       this.plantBoth(st, gnd);
-      if (speed > 0.6) this.phase = gait(speed, !!st.sprinting).duty * 0.5;
+      if (speed > 0.6) {
+        const duty = gait(speed, !!st.sprinting).duty;
+        // The trailing leg swings through while the lead foot bears him.
+        this.phase = landing ? (.5+duty-.001)%1 : duty*.5;
+      }
     }
     this.wasGrounded = st.grounded; this.lastVy = st.vel.y;
     // Advance the damped spring through the whole frame. A single
@@ -588,15 +601,25 @@ export class Animator {
     const opening = sprint * .3 - .2 * (1 - sprint);
     p.handL.spread = opening + (carried ? p.handL.spread : 0);
     p.handR.spread = opening + (carried ? p.handR.spread : 0);
-    if (this.reachFloor > 0 && m==='glide') {
-      this.plantBoth(st,gnd,true);
-      this.feet.L.y += .052*s;
+    // In a running jump his left knee is already ahead. Reach with
+    // that foot while the upper body continues to follow the flight.
+    const reaching = st.travelling && this.airT>.1 && st.floorIn!==undefined && !st.action && !st.clip && !st.load
+      ? ss(.16,.026,st.floorIn) : 0;
+    if (reaching || (this.reachFloor > 0 && m==='glide')) {
+      this.plantBoth(st,reaching ? () => st.pos.y : gnd,true);
+      if (reaching && speed>.6) {
+        const lead = clamp(vf*.036,-.1,.22)*s;
+        this.feet.L.x += sinF*lead;
+        this.feet.L.z += cosF*lead;
+        this.feet.R.y += .134*s;
+      } else this.feet.L.y += .052*s;
       this.feet.L.planted = this.feet.R.planted = false;
     }
     for (const sd of SIDES) this.footToPose(sd, st, sinF, cosF, p);
 
     // ---- off the ground and the special modes
-    if (this.wAir > 0.002) { this.poseAir(this.tmp, st, m === 'vault'); p.lerp(this.tmp, this.wAir); }
+    const legAir = this.fromJump ? 0 : this.wAir*(1-reaching);
+    if (this.wAir > 0.002) { this.poseAir(this.tmp, st, m === 'vault'); p.lerp(this.tmp, this.wAir, legAir); }
     if (st.landsIn !== undefined && st.grounded) {
       // On the service walk there are .62 s of flight ahead. Load
       // both feet, send the free arm back, then through on take-off.
@@ -925,7 +948,7 @@ export class Animator {
     const holds = onGround && m === 'move';
     // (while he still comes out of a dodge, the air or a wall his feet are on their way down, wherever they are to stand)
     const glide = this.closing<0 ? this.wGlide : this.wGlide*(1-this.reachFloor);
-    const there = holds && Math.max(this.wAir, this.wDodge, glide, this.wDive, this.wZip, this.wClimb, this.wLadder, this.wThrown) < 0.1;
+    const there = holds && Math.max(legAir, this.wDodge, glide, this.wDive, this.wZip, this.wClimb, this.wLadder, this.wThrown) < 0.1;
     this.stands.L = there && this.feet.L.planted; this.stands.R = there && this.feet.R.planted;
     _hips.copy(p.hips).add(this.rig.restPos[this.rig.id.hips]); _unturn.setFromEuler(_eul.set(p.hipsRot.x, p.hipsRot.y, p.hipsRot.z, 'YXZ')).invert();
     // (hands at work on a bench or on a ledge, or hands and feet on rungs: they keep to what they hold, and a spring would drag them off it)
@@ -936,7 +959,7 @@ export class Animator {
     // follow the shove out of hit-stop instead of snapping the whole torso.
     this.flow.lower(p, dt, st.pos.x, st.pos.y, st.pos.z, st.facing, this.stands, keeps, strides || (inBlow && !!st.clip), inBlow ? this.drops : null,
       /* (on a stair a foot stays where it was seen to come down only if that is the tread it was meant for) */ this.stair && !inBlow ? (sd, x, z) => { const f = this.feet[sd], l = Math.hypot(x, z), k = l > 1e-3 ? 1 + KERB / l : 1, h = this.under?.(f.x + x * k, f.z + z * k, st.pos.y, 0.004) ?? null; return h !== null && Math.abs(h + this.ballH - f.y) < 0.05; } : null,
-      touchdown && this.reachFloor===1);
+      landing || (touchdown && this.reachFloor===1));
     for (const sd of SIDES) if (this.stands[sd]) { const f = this.feet[sd], at = this.flow.set[sd]; f.x += at.x; f.z += at.z; }
     this.settle(p, dt, keeps || stiff || !holds, inBlow);
     this.within(p, dt, stiff || keeps, inBlow, holds);
