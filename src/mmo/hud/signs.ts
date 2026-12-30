@@ -58,6 +58,27 @@ export function mayName(all: readonly Hung[]): boolean[] {
 
 /** What a passer-by says never lies over the box with his goals (upper right): it hangs lower then, right under it. `x`, `y`: its middle and its lower edge; `half`, `tall`: half its width, its height (px) */
 export const lower = (x: number, y: number, half: number, tall: number, box: { left: number; bottom: number } | null): number => (box && x + half > box.left - 4 && y - tall < box.bottom + 6 ? box.bottom + tall + 6 : y);
+/** Keep each arrow on its destination. Move the bubble the shortest clear
+ * distance, reserving a little extra space underneath for its tail. */
+export function clearSpeech(line: Box, goals: readonly Box[], blocked: (b: Box) => boolean): Box {
+  if (!goals.some(g=>touch(line,g,6))) return line;
+  let best = line, distance = Infinity;
+  const tryAt = (x: number, foot: number) => {
+    const dx = Math.abs(x-line.x), d = dx+Math.abs(foot-line.foot);
+    if (d>=distance || d>line.high+70 || (dx>0 && dx>line.half-18)) return;
+    const b = { ...line, x, foot };
+    if (goals.some(g=>touch(b,g,6)) || blocked(b)) return;
+    best = b;
+    distance = d;
+  };
+  for (const g of goals) {
+    tryAt(line.x,g.foot-g.high-11);
+    tryAt(line.x,g.foot+line.high+7);
+    tryAt(g.x-g.half-line.half-7,line.foot);
+    tryAt(g.x+g.half+line.half+7,line.foot);
+  }
+  return best;
+}
 /** A projected turn may coincide with the route to another destination. Preserve
  * the chosen names and their icons. Move only a colliding name, and leave it
  * in its old position if there is no legible alternative close to its owner. */
@@ -121,21 +142,47 @@ export class Signs {
   private speech: Box | null = null;
   readonly root = h('div', 'mmo-signs'); private readonly all = new Map<string, Sign>(); private readonly v = new Vector3();
   /** what a passer-by says, over their head */ private readonly line = h('div', 'mmo-spoken'); private words = ''; private wide = 0; private asks = 0; private box: { left: number; bottom: number } | null = null;
+  private tall = 0; private width = 0; private height = 0;
+  private readonly controls: Box[] = [];
   constructor() { this.line.setAttribute('role', 'status'); this.root.append(this.line); }
   clear(): void { this.line.classList.remove('on'); for (const s of this.all.values()) s.el.remove(); this.all.clear(); }
-  private speaks(dt: number, { camera, fight }: Seen, { spoken: s }: Mmo): void {
+  private speaks(dt: number, { camera, fight }: Seen, { spoken: s }: Mmo, goals: readonly Box[], blocked: (b: Box) => boolean): void {
     this.speech = null;
     const { line, v } = this, is = s ? `${s.id} ${s.text}` : ''; if (s && !fight.fighting) v.set(s.at.x, s.at.y + s.over, s.at.z).project(camera);
     const on = !!s && !fight.fighting && v.z < 1 && v.z > -1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1.1; line.classList.toggle('on', on); if (!s || !on) return;
-    if (is !== this.words) { this.words = is; const p = h('p'), han = h('b'); p.textContent = s.text; han.textContent = s.han ?? ''; han.lang = 'zh-Hant'; line.replaceChildren(...(s.han ? [han, p] : [p])); this.wide = line.offsetWidth / 2 + 10; this.asks = 0; }
-    /* (the goals change while somebody speaks: with the first mission the box grew down into the words) */ if ((this.asks -= dt) <= 0) { this.asks = 0.15; const b = document.querySelector('.mmo-tasks')?.getBoundingClientRect(); this.box = b?.height ? b : null; }
-    // (whole in the picture, whoever says it at its edge)
-    const head = (v.x * 0.5 + 0.5) * innerWidth, x = Math.max(this.wide, Math.min(innerWidth - this.wide, head)), tall = line.offsetHeight, y = lower(x, Math.max(tall + 8, (0.5 - v.y * 0.5) * innerHeight - 8), this.wide - 10, tall, this.box), most = this.wide - 28; line.style.setProperty('--tail', `${Math.max(-most, Math.min(most, head - x)).toFixed(0)}px`); line.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-    this.speech = {x,foot:y,half:this.wide,high:tall};
+    if (is !== this.words) { this.words = is; const p = h('p'), han = h('b'); p.textContent = s.text; han.textContent = s.han ?? ''; han.lang = 'zh-Hant'; line.replaceChildren(...(s.han ? [han, p] : [p])); this.asks = 0; }
+    // A quest can change while someone speaks. Its heading is visible even
+    // when the list of additional tasks is empty. Remeasure on rotation too.
+    if ((this.asks -= dt) <= 0 || this.width!==innerWidth || this.height!==innerHeight) {
+      this.asks = 0.15; this.width = innerWidth; this.height = innerHeight;
+      this.wide = line.offsetWidth / 2 + 10; this.tall = line.offsetHeight;
+      const b = document.querySelector('.mmo-track')?.getBoundingClientRect();
+      this.box = b?.height ? b : null;
+      // On a short phone the spare weapon disc would occupy the only
+      // free line, even on the walk to the cable car before he has a bow.
+      this.controls.length = 0;
+      if (document.body.classList.contains('touch')) {
+        for (const e of document.querySelectorAll<HTMLElement>('#touch .button, #touch .ring:not(.far)')) {
+          if (e.style.display==='none') continue;
+          const r = e.getBoundingClientRect();
+          if (r.width) this.controls.push({x:r.left+r.width/2,half:r.width/2,foot:r.bottom,high:r.height});
+        }
+      }
+    }
+    const head = (v.x*0.5+0.5)*this.width, centre = Math.max(this.wide,Math.min(this.width-this.wide,head));
+    const half = this.wide-10, high = this.tall;
+    const foot = lower(centre,Math.max(high+8,(0.5-v.y*0.5)*this.height-8),half,high,this.box);
+    const placed = clearSpeech({x:centre,foot,half,high},goals,b =>
+      b.x-b.half<10 || b.x+b.half>this.width-10 || b.foot>this.height-10 || b.foot-b.high<8 ||
+      blocked(b) || this.controls.some(d=>touch(b,d,6)));
+    const most = half-18;
+    line.style.setProperty('--tail', `${Math.max(-most, Math.min(most, head - placed.x)).toFixed(0)}px`);
+    line.style.transform = `translate(-50%, -100%) translate(${placed.x.toFixed(1)}px, ${placed.foot.toFixed(1)}px)`;
+    this.speech = { ...placed, half:this.wide };
   }
   draw(dt: number, g: Seen, mmo: Mmo, covered: (x: number, low: number, half: number, tall: number) => boolean,
     goals: readonly Box[] = [], blocked: (b: Box) => boolean = () => false): void {
-    this.speaks(dt, g, mmo); const { hero, camera, fight } = g, far = (m: Mark): number => Math.hypot(m.at.x - hero.pos.x, m.at.y - hero.pos.y, m.at.z - hero.pos.z);
+    this.speaks(dt,g,mmo,goals,blocked); const { hero, camera, fight } = g, far = (m: Mark): number => Math.hypot(m.at.x - hero.pos.x, m.at.y - hero.pos.y, m.at.z - hero.pos.z);
     // (while he fights only who has something to do with it: the rest is in the way of the blows)
     const now = fight.fighting ? [] : [...mmo.named, ...mmo.pins].filter((m) => (m.kind === 'stop' ? /* (only the one the tracker speaks of) */ mmo.meant(m) : m.over !== null) && !m.done && m.id !== `name ${mmo.spoken?.id ?? ''}` && (ART[m.kind] || WORD[m.kind] || m.kind === 'friend') && (m.kind !== 'giver' || m.quest !== 'done') && far(m) < (deep(m) ? (Math.abs(m.at.y - hero.pos.y) < FLOOR ? DEEP : 0) : m.kind === 'door' ? NAMED : FAR)).sort((a, b) => far(a) - far(b)).slice(0, MOST), keep = new Set(now.map((m) => m.id));
     for (const [id, s] of this.all) if (!keep.has(id)) { s.el.remove(); this.all.delete(id); }

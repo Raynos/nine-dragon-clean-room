@@ -1,6 +1,36 @@
 // The names of the signs over things in the picture: where two would touch, the nearer keeps its name and the other shows only its drawing.
 import { expect, it } from 'vitest';
-import { lower, mayName, slid, type Hung } from '../../src/mmo/hud/signs';
+import { touch, type Box } from '../../src/mmo/hud/city-map';
+import { pointerBox } from '../../src/mmo/hud/over';
+import { clearSpeech, lower, mayName, slid, type Hung } from '../../src/mmo/hud/signs';
+import { thumbLayout } from '../../src/ui/thumbs';
+
+it('keeps the words at Dragon Gate clear of both the 40 m readout and the active quest', () => {
+  for (const [w,h,x,y,foot] of [[402,874,234,234,308], [393,852,229,231.5,300], [320,568,182,231.5,261], [430,932,250,249,329]] as const) {
+    const goal = pointerBox(x,y,'40 m',w), line = { x:140, foot, high:59, half:130 };
+    const { rest, buttons } = thumbLayout(w,h,{left:0,right:0,top:0,bottom:0});
+    const visible = [rest,buttons.grapple,buttons.jump,buttons.attack,buttons.dodge,buttons.parry];
+    const blocked = (b: Box) => b.foot-b.high<201 || b.x-b.half<10 || visible.some(d =>
+      touch(b,{x:d.x,half:d.r,foot:d.y+d.r,high:2*d.r},6));
+    const placed = clearSpeech(line,[goal],blocked);
+    expect(touch(line,goal)).toBe(true);
+    expect(touch(placed,goal,6)).toBe(false);
+    expect(blocked(placed)).toBe(false);
+    expect(placed.x).toBe(140);
+  }
+});
+
+it('keeps a nearby speaker attached to their words when another goal or hint blocks a move', () => {
+  const goal = pointerBox(530,300,'95 m',1100), side = pointerBox(530,381,'10 m',1100);
+  const line = { x:400, foot:340, high:55, half:130 };
+  const placed = clearSpeech(line,[goal,side],b=>b.foot<300);
+  expect(placed.foot).toBe(340);
+  expect(placed.x).toBeGreaterThan(365);
+  expect(touch(placed,goal,6)).toBe(false);
+  expect(touch(placed,side,6)).toBe(false);
+  expect(clearSpeech(placed,[goal,side],()=>false)).toBe(placed);
+  expect(clearSpeech(line,[goal,side],()=>true)).toBe(line);
+});
 
 const sign = (name: string, x: number, more: Partial<Hung> = {}): Hung => ({ x, y: 300, scale: 1, name, art: 34, had: true, ...more });
 it('leaves the name to the nearer of two that would touch, and both to those that do not', () => {
