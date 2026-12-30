@@ -1,0 +1,53 @@
+import { expect, it } from 'vitest';
+import { Flight, LAP, SCHOOL } from '../../src/districts/dragon-gate/carp-flight';
+import { WELL } from '../../src/districts/dragon-gate/plan';
+import { IN } from '../../src/districts/dragon-gate/opening';
+
+it('sends a common school up from below the galleries on a continuous route', () => {
+  const f = new Flight();
+  expect(SCHOOL).toBe(9);
+  const rows = Array.from({ length: SCHOOL }, (_, i) => f.rig(i));
+  let worst = 0, low = Infinity, high = -Infinity, lower = 0;
+  f.pose(0);
+  const first = rows.map(r => r.at.clone());
+  for (let n = 1; n <= 1080; n++) {
+    const before = rows.map(r => r.at.clone());
+    f.pose(n * LAP / 1080);
+    for (const [i, r] of rows.entries()) {
+      worst = Math.max(worst, before[i]!.distanceTo(r.at) * 1080 / LAP);
+      if (i === 0) { low = Math.min(low, r.at.y); high = Math.max(high, r.at.y); }
+      if (r.at.y < 250) lower++;
+      expect(Math.abs(r.along.dot(r.side)) + Math.abs(r.up.dot(r.side))).toBeLessThan(.00001);
+      expect(r.side.lengthSq()).toBeCloseTo(1, 5);
+      expect(r.along.lengthSq()).toBeCloseTo(1, 5);
+      const inset = r.at.y > 251.8 ? .55 : IN + .46;
+      expect(r.at.x).toBeGreaterThan(WELL[0] + inset);
+      expect(r.at.x).toBeLessThan(WELL[1] - inset);
+      expect(r.at.z).toBeGreaterThan(WELL[2] + inset);
+      expect(r.at.z).toBeLessThan(WELL[3] - inset);
+    }
+  }
+  expect(worst).toBeLessThan(6);
+  expect(low).toBeLessThan(245);
+  expect(high).toBeGreaterThan(255);
+  expect(lower).toBeGreaterThan(1000);
+  rows.forEach((r, i) => expect(r.at.distanceTo(first[i]!)).toBeLessThan(.001));
+});
+
+it('allows time to stop, lifts and scatters away from a crossing and settles back to the same route', () => {
+  const f = new Flight(), still = new Flight();
+  f.pose(0); still.pose(0);
+  const r = f.rig(0);
+  const at = r.at.clone();
+  f.move(0, at);
+  expect(r.at.distanceTo(at)).toBe(0);
+  for (let i = 0; i < 30; i++) {
+    f.move(1 / 60, at);
+    still.move(1 / 60);
+  }
+  expect(r.at.distanceTo(still.rig(0).at)).toBeGreaterThan(.35);
+  for (let i = 0; i < 300; i++) {
+    f.move(1 / 60); still.move(1 / 60);
+  }
+  expect(r.at.distanceTo(still.rig(0).at)).toBeLessThan(.02);
+});
