@@ -17,6 +17,11 @@ export class Deck implements Nav {
   get pose() { return this.ride.cars[this.car].pose; }
   /** a place on it, in its own frame */
   point(x: number, z: number): Vec { return fromCar(this.pose, { x, y: this.y, z }); }
+  /** Where a boot touches the sheet, allowing for sole probes up to 10 cm high. */
+  surface(p: Vec): Vec | null {
+    const l = toCar(this.pose, p);
+    return Math.abs(l.x) <= this.hx && Math.abs(l.z) <= this.hz && Math.abs(l.y - this.y) <= .12 ? this.point(l.x, l.z) : null;
+  }
   nearest(p: Vec, r = Infinity): Vec | null {
     const l = toCar(this.pose, p), q = this.point(clamp(l.x, MARGIN - this.hx, this.hx - MARGIN), clamp(l.z, MARGIN - this.hz, this.hz - MARGIN));
     return Math.hypot(q.x - p.x, q.y - p.y, q.z - p.z) <= r ? q : null;

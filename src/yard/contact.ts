@@ -4,7 +4,6 @@
 import * as THREE from 'three/webgpu';
 import type { Footfall } from '../audio/body-sounds';
 import type { Vec } from '../core/hook';
-import { toCar } from '../core/rides';
 import type { Fight } from '../combat/fight';
 import { cuts } from '../combat/hurt';
 import { struckSurface } from '../combat/impact';
@@ -96,11 +95,11 @@ export class Contact {
    *  Only a sole supported by the roof should leave a mark moving with it. */
   step(e: Footfall): void {
     const { deck } = this;
-    if (!e.wet || !deck || !deck.on(e.pos)) return;
-    const p = toCar(deck.pose, e.pos);
-    if (Math.abs(p.y - deck.y) > .12) return;
+    if (!e.wet || !deck) return;
+    const at = deck.surface(e.pos);
+    if (!at) return;
     const k = e.strength * (e.landing ? .9 : .48);
-    this.bits.splash(deck.point(p.x, p.z), e.facing, k, deck, e.landing ? undefined : e.side);
+    this.bits.splash(at, e.facing, k, deck, e.landing ? undefined : e.side);
   }
   /** once, when it stands in the scene: `dark` is the page's picture (look/dark.ts), `more` whatever else of a fight one sees through */
   clears(dark: { clear(m: THREE.Material): void } | null | undefined, ...more: THREE.Mesh[]): void { if (dark) for (const o of [this.group, ...more]) o.traverse((x) => { const m = (x as THREE.Mesh).material as THREE.Material | undefined; if (m?.transparent) dark.clear(m); }); }

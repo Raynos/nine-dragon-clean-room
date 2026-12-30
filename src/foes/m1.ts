@@ -15,7 +15,7 @@ import { Deck } from '../move/deck';
 import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
 import { partsOf } from '../yard/parts';
-import { weather } from '../zone/city/now';
+import { surfaceWater } from '../zone/city/now';
 import { BAND, BRAKE, bucketIn, CREW, cutOn, HO, ringOf } from './clips/crew';
 import type { Foe } from './foe';
 import { OWN } from './kinds';
@@ -101,12 +101,9 @@ function reserve(f: Foe): void { f.hidden = true; f.hold(Infinity); }
  * supplies the one from the rail. Catch both before his feet stop. */
 function touchdown(f: Foe, speed: number): void {
   const deck = f.nav;
-  if (speed < 4 || !(deck instanceof Deck) || !deck.on(f.pos)) return;
-  const p = toCar(deck.pose, f.pos);
-  if (Math.abs(p.y - deck.y) > .12) return;
-  const at = deck.point(p.x, p.z), rain = weather();
-  const wet = rain && rain.now > .15 && !rain.dry(at) ? rain.now : 0;
-  f.fight.emit({ type: 'deck_impact', at, foe: f, speed, wet });
+  if (speed < 4 || !(deck instanceof Deck)) return;
+  const at = deck.surface(f.pos);
+  if (at) f.fight.emit({ type: 'deck_impact', at, foe: f, speed, wet: surfaceWater(at, deck) });
 }
 
 /** His kind, who first has to get here. Until he is on the roof and clipped nobody can hurt him, and he hurts nobody */

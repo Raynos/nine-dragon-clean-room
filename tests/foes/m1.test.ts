@@ -13,6 +13,7 @@ import { Climber } from '../../src/move/climber';
 import { Deck, DeckFight } from '../../src/move/deck';
 import { farCar, twoCars } from '../../src/move/gap';
 import { RAIL } from '../../src/one/m1/rails';
+import { cityIs, surfaceWater } from '../../src/zone/city/now';
 import { as } from '../../src/zone/stories/as';
 import { Ring } from '../combat/ring';
 import { floor, yard } from '../move/hands';
@@ -150,6 +151,32 @@ it.each([[1, ROOF.edge], [-1, 1.1], [1, 2.6], [-1, 3.05]])('a throw on side %i s
   expect(held).toBeGreaterThan(.4);
   expect(held).toBeLessThan(1);
   expect(r.sounds).toContain('line-tight');
+});
+
+it('the car carries its water under cover and after the opening shower', async () => {
+  const r = await roof(), { deck } = r, at = deck.point(0, .5);
+  const air = { now: 0, wet: .61, dry: () => true, begins() {} };
+  cityIs({} as never, { where: () => null, round: async () => {}, stands: () => true, phone: false, indoors() {}, power: () => false, weather: air });
+  try {
+    // His sole probes ten centimetres up. Neither the cabin nor the
+    // umbrella should sound soaked now that the rain has stopped.
+    expect(surfaceWater({ ...at, y: at.y + .1 }, deck)).toBe(.61);
+    expect(surfaceWater({ ...at, y: at.y - 2 }, deck)).toBe(0);
+    expect(surfaceWater({ ...at, y: at.y + 1.9 }, deck)).toBe(0);
+    expect(surfaceWater(deck.point(deck.hx + .01, .5), deck)).toBe(0);
+    expect(surfaceWater(at, null)).toBe(0);
+    await r.play(ten, 4);
+    const impacts = r.ring.of('deck_impact');
+    expect(impacts).toHaveLength(10);
+    expect(impacts.every(e => e.wet === .61)).toBe(true);
+    air.wet = .04;
+    expect(surfaceWater(at, deck)).toBe(0);
+    air.now = 1.35;
+    expect(surfaceWater(at, null)).toBe(0);
+    air.dry = () => false;
+    expect(surfaceWater(at, null)).toBe(1.35);
+    expect(surfaceWater(at, deck)).toBe(1.35);
+  } finally { cityIs(null); }
 });
 
 it('all ten carry their actual descent velocity into the last step and clip only at the deck', async () => {

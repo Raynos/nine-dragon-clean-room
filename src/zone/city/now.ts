@@ -1,5 +1,6 @@
 // The city he is in, for the parts of the open zone that need its ground (src/zone/open/whereabouts.ts). Types only: nothing is loaded by it.
 import type { Vec } from '../../core/hook';
+import type { Deck } from '../../move/deck';
 import type { Ground } from '../grounds';
 import type { Air, Burns } from './indoors';
 import type { Lends } from './lent';
@@ -14,7 +15,7 @@ interface Dressed { /** the ground of the district at a place */ where: Where; /
  *  left there. The save is not asked and does not hear of it. Under the dark, in pieces; done when all of it stands */
 export const anew = (mission: string): Promise<void> => by?.anew?.(mission) ?? Promise.resolve();
 /** the rain over the city (shower.ts): how hard it falls, 0 for none; where it is dry; and a shower of so many seconds */
-export interface Weather { readonly now: number; dry(p: Vec): boolean; /** `hard`: how hard, 1 for a wet evening; left out: a shower */ begins(secs: number, hard?: number): void }
+export interface Weather { readonly now: number; /** water still on exposed surfaces, 0–1 */ readonly wet?: number; dry(p: Vec): boolean; /** `hard`: how hard, 1 for a wet evening; left out: a shower */ begins(secs: number, hard?: number): void }
 let city: CityGround | null = null, by: Dressed | null = null;
 export const cityNow = (): CityGround | null => city;
 export const cityIs = (...[c, dressed]: [c: CityGround, dressed: Dressed] | [c: null]): void => { city = c; by = dressed ?? null; };
@@ -26,6 +27,15 @@ export const indoors = (lamps: readonly Burns[] | null, /** no window lets the s
 /** the lamps of a house front or a yard that a story has put up in the city: the nearest four burn (lent.ts). null: it is gone again */
 export const lends = (lamps: readonly Lends[] | null): void => { by?.lends?.(lamps); };
 export const weather = (): Weather | null => by?.weather ?? null;
+/** Rain stops before the pylon. The car brings its soaked roof under
+ *  the beam with it. Use the same drying time as the visible metal. */
+export function surfaceWater(p: Vec, deck: Deck | null): number {
+  const rain = weather();
+  if (!rain) return 0;
+  const falling = rain.now > .15 && !rain.dry(p) ? rain.now : 0;
+  const film = rain.wet ?? 0;
+  return film > .15 && film > falling && deck?.surface(p) ? film : falling;
+}
 /** Its floors and halls are in the picture: before that, whoever lives there would sit in the air. Where there is no city, nothing is waited for */
 export const stands: Stands = (id) => by?.stands(id) ?? true;
 /** Before he is put there under the cover: its floors and what stands on them. Else he sees bare ground for a second */
