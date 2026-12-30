@@ -33,17 +33,24 @@ export function resident(sheet: THREE.Texture, room: N, home: N, from: N, dir: N
         const first = floor(pose);
         const sample = (n: N): N => {
           const tile = vec2(n.mod(12), actor.mul(2).add(floor(n.div(12))));
-          return texture(sheet, tile.add(local).div(12)).grad(dx,dy).rgb;
+          return texture(sheet, tile.add(local).div(12)).grad(dx,dy);
         };
         const pixel = mix(sample(first), sample(min(first.add(1), 23)), fract(pose));
-        // ETC1S shares one palette across a block. A dark sleeve must
-        // stay opaque when a bright wrist falls in the same block.
-        const cover = smoothstep(.065,.64,pixel.r).mul(smoothstep(0, .04, inside));
-        const light = pixel.g.mul(pixel.g), skin = smoothstep(.14,.82,pixel.b);
+        // The signed field spans six texels, centred on the contour.
+        // Keep its transition about one screen pixel wide. At a distance
+        // the filtered field itself begins to soften fine details.
+        const band = clamp(dx.length().add(dy.length()).mul(91), .048, .23);
+        const cover = smoothstep(band.negate().add(.5),band.add(.5),pixel.a).mul(smoothstep(0, .04, inside));
+        const light = pixel.g.mul(pixel.g), skin = smoothstep(.105,.463,pixel.b.sub(pixel.g.mul(.43)));
         const fabric = mix(vec3(.076,.116,.122), vec3(.148,.065,.032), home.x);
-        const hue = mix(fabric, vec3(.37,.172,.074), skin);
-        const rim = vec3(.44,.204,.062).mul(smoothstep(.49,.95,pixel.g));
-        result.assign(mix(result, hue.mul(light.add(.025)).add(rim), cover));
+        const hue = mix(fabric, vec3(.245,.105,.067), skin);
+        // A glancing light wraps the first centimetre of wool. The
+        // silhouette has a separate plane so the light tapers finely
+        // even where a compressed block contains both sleeve and wall.
+        const edge = smoothstep(.49,.77,pixel.a).oneMinus();
+        const lit = smoothstep(.4,.94,pixel.g);
+        const rim = vec3(.51,.245,.096).mul(lit.mul(edge.mul(.9).add(.1)));
+        result.assign(mix(result, hue.mul(light.mul(.67).add(.018)).add(rim), cover));
       });
     });
     return result;

@@ -6,6 +6,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Vector3 } from 'three';
+import { lamp } from './lamp.mjs';
+import { outline } from './outline.mjs';
 import { createServer } from 'vite';
 
 const actors = [
@@ -19,12 +21,12 @@ const actors = [
 ];
 const W = 144, H = 168, N = 12, samples = 3;
 const w = W * samples, h = H * samples, pixel = w / 1.2;
-const file = Buffer.alloc(18 + W * N * H * N * 3);
+const file = Buffer.alloc(18 + W * N * H * N * 4);
 file[2] = 2;
 file.writeUInt16LE(W * N, 12);
 file.writeUInt16LE(H * N, 14);
-file[16] = 24;
-file[17] = 32;
+file[16] = 32;
+file[17] = 40;
 
 // Orthographic, 1.2 by 1.4 m. Keep the brightest side towards a
 // lamp behind the resident. The face picks up softer light from below.
@@ -69,7 +71,7 @@ function draw(body, matrix, yaw, frame) {
     const fill = Math.max(0, (nz*.65 - nx*.56 - ny*.45) * inv);
     const kind = mat[idx[j]], skin = kind === 5 || kind === 10;
     const dark = kind === 7 ? .44 : skin ? 1.22 : .86;
-    const light = Math.min(1, .11 * dark + shine * .76 + .22 * fill * dark);
+    const light = Math.min(1, .083 * dark + shine * .42 + .27 * fill * dark);
     for (let r = j0; r < j1; r++) for (let i = i0; i < i1; i++) {
       const rx = i+.5-x, ry = r+.5-y;
       const u = (rx*ey - ry*ex)/nz, v = (dx*ry - dy*rx)/nz;
@@ -78,11 +80,14 @@ function draw(body, matrix, yaw, frame) {
       if (value <= depth[at]) continue;
       depth[at] = value;
       tone[at] = Math.round(255 * light);
-      flesh[at] = skin ? 255 : 0;
+      flesh[at] = skin ? 144 : 0;
     }
   }
-  // Store coverage and premultiplied light. Smaller mip levels average
-  // the actual amount of light admitted through the silhouette.
+  // BGRA. Red and green hold lamplight, blue carries the flesh
+  // signal plus some of the same light to keep the ETC1S palette
+  // correlated. Alpha holds the signed edge in a separate plane.
+  lamp(depth,tone,w,pixel);
+  const edge = outline(tone,w,3*samples);
   const start = frame % N * W + Math.floor(frame/N) * H * W * N;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     let lit = 0, skin = 0, alpha = 0;
@@ -90,12 +95,13 @@ function draw(body, matrix, yaw, frame) {
       const k = (y*samples + i)*w + x*samples + j;
       lit += tone[k];
       skin += flesh[k];
-      alpha += tone[k] ? 255 : 0;
+      alpha += edge[k];
     }
-    const offset = 18 + 3 * (start + y * W * N + x);
-    file[offset] = skin / (samples*samples);
+    const offset = 18 + 4 * (start + y * W * N + x);
+    file[offset] = (skin + .43*lit) / (samples*samples);
     file[offset+1] = lit / (samples*samples);
-    file[offset+2] = alpha / (samples*samples);
+    file[offset+2] = lit / (samples*samples);
+    file[offset+3] = alpha / (samples*samples);
   }
 }
 
@@ -147,7 +153,7 @@ const dir = mkdtempSync(join(tmpdir(), 'neighbours-'));
 try {
   const original = preview ?? join(dir, 'neighbours.tga');
   writeFileSync(original, file);
-  execFileSync(encoder, ['-ktx2','-mipmap','-linear','-etc1s','-quality','192','-effort','4',
+  execFileSync(encoder, ['-ktx2','-mipmap','-linear','-etc1s','-quality','52','-effort','4',
     '-max_threads','3',original,'-output_file','src/look/painted/neighbours.ktx2'], { stdio: 'inherit' });
 } finally {
   rmSync(dir, { recursive: true, force: true });

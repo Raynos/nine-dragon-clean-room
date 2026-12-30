@@ -9,6 +9,10 @@ it('fits six backlit neighbours in two rows of twelve poses each, with filtered 
   expect(field(20)).toBe(12 * 144);
   expect(field(24)).toBe(6 * 2 * 168);
   expect(field(40)).toBe(11);
+  // Two ETC1S sample descriptors, RGB and an independent distance
+  // plane. Losing alpha here would draw a rectangle around each pose.
+  expect(field(52)).toBe(60);
+  expect(pic[field(48)+47]! & 15).toBe(15);
   expect(cut(pic)!.low.length).toBeLessThan(150_000);
   expect(pic.byteLength).toBeLessThan(350_000);
 });
