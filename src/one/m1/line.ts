@@ -20,6 +20,7 @@ import { farCar as farView } from '../../rides/cable-far';
 import { CableLook, GATE, LINE_UP } from '../../rides/cable-look';
 import { Crossing, entrance } from '../../rides/entrance';
 import { paneWeather } from '../../rides/wet-window';
+import { cabinDoor, CabinSounds } from '../../rides/car-sounds';
 import { hatchLight } from '../../rides/hatch-light';
 import { as, Frame } from '../../zone/stories/as';
 import { Rails } from './rails';
@@ -58,6 +59,7 @@ export class Line {
   private speed = 0; private was: { hooks: Game['hero']['moreHooks']; aboard: Back['aboard'] } | null = null;
   private aperture = 1;
   private readonly doors = entrance(this.look);
+  private readonly sounds = new CabinSounds((id, at) => this.city.sound(id, at));
   private openDoor = 0;
   private crossing = false;
 
@@ -99,10 +101,10 @@ export class Line {
     const close = this.city.fight.phys.opens(at(0, .5, 7.72), .48, true);
     const h = this.city.hero;
     h.teleport({ ...h.pos }, Math.PI);
-    let t = 0, skipped = false;
+    let t = 0, skipped = false, travel = initial;
     this.crossing = true;
     this.city.sound('lever', at(.84, .8, 7.72));
-    if (initial < .2) this.city.sound('door', at(0, 1, 7.23));
+    const strike = (id: string) => this.city.sound(id, at(0, 1.4, 7.38));
     return {
       hands: 'none', skip: () => { skipped = true; },
       tick: (dt) => {
@@ -111,12 +113,13 @@ export class Line {
         const s = path.at(t);
         const open = t < path.threshold ? initial + (1 - initial) * s.door : s.door;
         this.doors.set(open, t < path.threshold ? .62 * initial + (1 - .62 * initial) * s.gate : s.gate);
+        if (!skipped) cabinDoor(travel, open, strike);
+        travel = open;
         if (!!dock.doors?.length !== (open > .54)) dock.doors = open > .54 ? [0] : [];
         const crosses = (offset: number) => !skipped && old < path.threshold + offset && t >= path.threshold + offset;
         if (crosses(-.45)) this.city.sound((weather()?.now ?? 0) > .05 ? 'step_wet' : 'step_stone', at(s.eye.x, .03, s.eye.z));
         if (crosses(-.023)) this.city.sound('step_metal', at(-.13, .02, 7.47));
         if (crosses(.26)) this.city.sound('step_wood', at(.1, .02, 6.38));
-        if (crosses(.34)) this.city.sound('door', at(0, 1, 7.23));
         if (crosses(.55)) this.city.sound('step_wood', at(-.13, .02, 5.16));
         if (crosses(.84)) this.city.sound('step_wood', at(.27, .02, 3.8));
         if (t < path.duration) h.carry(fromCar(this.pose, s.feet), 0);
@@ -150,7 +153,7 @@ export class Line {
     const from = this.openDoor;
     this.openDoor = Math.max(0, Math.min(1, from + dt * (opens ? 1 : -1) / .92));
     if (from === this.openDoor) return;
-    if (from === 0 || from === 1) this.city.sound('door', { x: X, y: FLOOR + 1.3, z: STOPS.home + 7.22 });
+    cabinDoor(from, this.openDoor, (id) => this.city.sound(id, { x: X, y: FLOOR + 1.4, z: STOPS.home + 7.38 }));
     const k = this.openDoor;
     const open = k * k * (3 - 2 * k);
     this.doors.set(open, .62 * open);
@@ -194,6 +197,7 @@ export class Line {
     rain.set(1, drawn(far.cars[0]!, k), CABLE_CAR);
     const lit = this.away < 12 && this.city.hero.pos.y < FLOOR + roof - 0.3;
     const intensity = weather()?.now ?? 0;
+    this.sounds.draw(dt, this.own.position, camera.position, intensity, open);
     paneWeather(this.look.air, dt, intensity);
     this.falls.draw(dt, lit ? 1 - Math.max(0, Math.cos(angle)) : 0, intensity);
   }

@@ -87,18 +87,36 @@ it('from the limits of the prompt the eye never cuts through a jamb, the barrier
   }
 });
 
-it('boards exactly once on skip, closes the doors and leaves no queued footsteps', () => {
+function enter() {
   const calls: string[] = [], sounds: string[] = [], state: number[][] = [];
+  const events: { id: string; open: number }[] = [];
   const line = {
     stands: (to: string) => calls.push(to),
     game: { put: (to: string) => calls.push(to) },
     city: { hero: { pos: { x: -10, y: 249, z: 75 }, teleport() {}, carry() {} },
-      fight: { phys: { opens: () => () => calls.push('shut') } }, sound: (s: string) => sounds.push(s) },
+      fight: { phys: { opens: () => () => calls.push('shut') } }, sound: (id: string) => {
+        sounds.push(id); events.push({ id, open: state.at(-1)?.[0] ?? 1 });
+      } },
     rides: { get: () => ({ spec: { stops: [{ doors: [] }] } }) },
     pose: { x: -8.9, y: 249, z: 66.4, yaw: 0, rot: { x: 0, y: 0, z: 0, w: 1 } },
     openDoor: 1, doors: { set: (a: number, b: number) => state.push([a, b]) },
   };
   const trip = Line.prototype.board.call(line as unknown as Line);
+  return { calls, sounds, state, events, trip };
+}
+
+it('sounds the steel catch with the two panels touching, once, after the last step', () => {
+  const { events, trip } = enter();
+  for (let i = 0; i < 500; i++) if (trip.tick(1 / 90) === 'done') break;
+  trip.stop();
+  expect(events.filter(e => e.id === 'cabin-seal')).toEqual([{ id: 'cabin-seal', open: 0 }]);
+  expect(events.at(-1)?.id).toBe('cabin-seal');
+  expect(events.filter(e => e.id === 'cabin-slide')).toHaveLength(1);
+  expect(events.find(e => e.id === 'cabin-slide')!.open).toBeGreaterThan(.95);
+});
+
+it('boards exactly once on skip, closes the doors and leaves no queued footsteps', () => {
+  const { calls, sounds, state, trip } = enter();
   expect(trip.tick(.12)).toBe('on');
   trip.skip!();
   expect(trip.tick(.016)).toBe('done');
@@ -106,4 +124,5 @@ it('boards exactly once on skip, closes the doors and leaves no queued footsteps
   expect(calls).toEqual(['home', 'seat', 'shut']);
   expect(state.at(-1)).toEqual([0, 0]);
   expect(sounds.filter((s) => s.startsWith('step_'))).toEqual([]);
+  expect(sounds.filter((s) => s.startsWith('cabin-'))).toEqual([]);
 });
