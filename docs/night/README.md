@@ -50,6 +50,7 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [At eye level](viewfinder/README.md) | The first-person flight, market lights, street camera, photographs and twelfth review |
 | [Above the market](silver/README.md) | Paired skylines, silver fireworks, upstairs residents, frame timings and thirteenth review |
 | [On the other side of the glass](windows/README.md) | The bedroom, kitchen and dining table from the pavement, with matched shots and measurements |
+| [The far side of the post](bindings/README.md) | Hanging Village rail repairs seen from above the drop and from the plank walk |
 | [Cable car roof](roof/README.md) | Live route, boarding, contact, combat and landing |
 
 Each round records the build that actually ran. Later changes can affect the pictures, motion and timing. The phone measurements here use Chrome touch emulation on a Mac.
