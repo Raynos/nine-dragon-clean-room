@@ -18,6 +18,8 @@ export interface Disturbance {
   speed: number;
   /** radius of a sharp sound, mark or open wing */
   alarm: number;
+  /** The banded bird remembers a hand that fed her. */
+  trust?: boolean;
   /** Walls can mask movement. A sharp noise can still be heard. */
   visible?(foot: Vec): boolean;
 }
@@ -213,9 +215,11 @@ export class Loft {
     this.quiet -= dt;
     const range = Math.max(disturbance.alarm,disturbance.speed > 2 ? 2.7 : disturbance.speed > .2 ? .75 : 0);
     let nearest = range, first: Vec | undefined;
+    const knows = disturbance.trust && disturbance.alarm===0;
     for (const b of this.birds) {
       b.tick(dt,disturbance,b.ring ? hand : undefined);
-      if (hand || this.quiet > 0 || b.state !== 'rest') continue;
+      if (hand || b.state !== 'rest' || (knows && b.ring)) continue;
+      if (this.quiet>0 && !(b.ring && disturbance.trust && disturbance.alarm>0)) continue;
       const d = length(b.foot,disturbance.at);
       if (d < nearest && (d < disturbance.alarm || !disturbance.visible || disturbance.visible(b.foot))) {
         nearest = d; first = b.foot;
@@ -224,7 +228,7 @@ export class Loft {
     if (first) {
       for (const b of this.birds) {
         const d = length(first,b.foot);
-        if (d < 11) b.start(d/12);
+        if (d < 11 && !(knows && b.ring)) b.start(d/12);
       }
       this.quiet = 5.2;
     }

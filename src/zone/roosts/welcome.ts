@@ -4,10 +4,7 @@ import { streetLife } from '../street-life';
 import { ease, Loft, type Disturbance, type Roost } from './flight';
 import { Ring } from './call';
 import { Palm } from './hand';
-
-// An address stamped on a brass ring. He can meet the same racing
-// pigeon at any of the four stops. The save never owns a pose or a timer.
-const ring = 'secret/engine-row/nineteen';
+import { fed, knows, ring } from './ring';
 
 export class Welcome {
   readonly flock: Loft;
@@ -28,7 +25,7 @@ export class Welcome {
     this.flock = new Loft(site);
     this.palm = new Palm(o.game.him);
     this.ring = new Ring(o.audio);
-    this.known = streetLife(o.visit).read(ring)?.result === 'won';
+    this.known = knows(o.visit);
     this.air = { at:{...site.at}, speed:0, alarm:0, visible:to=>this.clear(to) };
   }
 
@@ -91,6 +88,9 @@ export class Welcome {
     this.air.at.z=p.z;
     // The walk controller keeps a negative vertical speed into the floor.
     this.air.speed=Math.hypot(v.x,hero.grounded ? 0 : v.y,v.z);
+    // A bird that took seed from him at home will stand her ground
+    // through the rush. A blade or a canopy can still startle her.
+    if (this.known && !this.air.trust && this.air.speed>.2) this.air.trust=fed(this.o.visit);
     this.air.alarm=fight.fighter.act ? 6 : hero.st==='glide' ? 4.1 : 0;
 
     if (this.release>0 && (this.release-=dt)<=0) this.palm.release();

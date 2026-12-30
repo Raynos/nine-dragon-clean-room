@@ -5,6 +5,8 @@ import { rails } from '../../src/zone/open/roosts';
 import { roosts } from '../../src/zone/roosts/sites';
 import { LoftView } from '../../src/zone/roosts/view';
 import { Welcome } from '../../src/zone/roosts/welcome';
+import rooms from '../../src/zone/parts/rooms';
+import { fed, knows } from '../../src/zone/roosts/ring';
 import { SaveShelf } from '../v3/saves/shelf';
 
 function stop(book=new SaveShelf(), index=0) {
@@ -165,4 +167,30 @@ it('discards late arrivals and retires an old loft on the move',async()=>{
   live.tick(.32);
   expect(mesh?.parent).toBeNull();
   live.end();
+});
+
+it('remembers the seed at Engine Row but still flinches at an unsheathed blade',()=>{
+  const a=stop();
+  expect(knows(a.o.visit)).toBe(false);
+  a.tick(45); a.offer!.press(); a.tick(132);
+  expect(knows(a.o.visit)).toBe(true);
+  expect(fed(a.o.visit)).toBe(false);
+  const met=stop(a.book.copy(),2);
+  met.hero.vel.x=4.3;
+  met.tick(29);
+  expect(met.day.flock.birds[0]!.state).toBe('out');
+
+  a.o.visit.file.hero.get(rooms).took.push('engine-row/against-the-wind.do');
+  expect(a.o.visit.keep()).toBe('kept');
+  const friend=stop(a.book.copy(),2);
+  expect(fed(friend.o.visit)).toBe(true);
+  friend.hero.vel.x=4.3;
+  friend.tick(29);
+  const birds=friend.day.flock.birds;
+  expect(birds[0]!.state).toBe('rest');
+  expect(birds.slice(1).some(b=>b.state==='out')).toBe(true);
+  friend.hero.vel.x=0;
+  Object.assign(friend.calls.fight.fighter,{act:{weapon:'jian'}});
+  friend.tick(18);
+  expect(birds[0]!.state).toBe('out');
 });
