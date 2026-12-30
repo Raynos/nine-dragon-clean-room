@@ -114,7 +114,10 @@ export function makeBody(rig: Rig, p: BodyParams, q: number, falls = 1): Body {
   const limbSkin = (kind: 'arm' | 'leg', side: Side, t: number, o: Skin) => {
     if (kind === 'arm') {
       const e = ss(0.84, 1.16, t), h = ss(1.92, 2.05, t), tw = ss(1.2, 1.85, t) * (1 - h);
-      o.add(id['arm' + side], 1 - e).add(id['fore' + side], e * (1 - tw) * (1 - h)).add(id['twist' + side], e * tw).add(id['hand' + side], h);
+      // Both the wrist and the twist have already taken their share.
+      // Blending (1 - tw) * (1 - h) put the untwisted forearm back
+      // into the last ring, pulling its radius in as the palm turns.
+      o.add(id['arm' + side], 1 - e).add(id['fore' + side], e * (1 - h - tw)).add(id['twist' + side], e * tw).add(id['hand' + side], h);
       // (what stays behind with the collarbone stands out as a corner as soon as the arm hangs)
       o.mix(id['clav' + side], (0.6 - 0.45 * falls) * (1 - ss(-0.02, 0.3, t)));
     } else {

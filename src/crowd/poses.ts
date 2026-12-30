@@ -30,7 +30,16 @@ const OPEN = [[0, 0, .07], [0, 1, .15], [2, 0, .14], [2, 1, .29]] as const;
 /** Rotation of the palm in body space, with the resting grip opened to a slight cup. */
 function openHand(d: Doll, side: 'L' | 'R', facing: Quaternion, cup: number, curl?: number): void {
   const rig = d.rig, id = rig.id;
-  d.q[id['hand' + side]].copy(d.wq[id['fore' + side]]).invert().multiply(facing);
+  const hand = id['hand' + side], fore = id['fore' + side], twist = id['twist' + side];
+  const palm = d.q[hand].copy(d.wq[fore]).invert().multiply(facing);
+  // Pronation happens along the forearm. Turning only the hand pulled
+  // opposite sides of the wrist through each other where the rings blend.
+  // Share the shortest axial turn without moving the fingertips or load.
+  _r.copy(palm).multiply(_w.copy(rig.localQ[hand]).invert());
+  const spin = 2 * Math.atan2(_r.w < 0 ? -_r.y : _r.y, Math.abs(_r.w));
+  d.q[fore].multiply(_r.setFromAxisAngle(Y, .22 * spin));
+  palm.premultiply(_r.invert());
+  d.q[twist].setFromAxisAngle(Y, .44 * spin);
   for (const [f, k, angle] of OPEN) {
     const i = rig.finger(side, f, k);
     const bend = curl && f ? k ? curl : .29 : angle * cup;
