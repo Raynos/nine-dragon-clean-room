@@ -9,6 +9,7 @@ export const SFX_IDS = [
   'coat', 'inhale', 'ledge_grip', 'ledge_release', 'umbrella-strain', 'umbrella-rain',
   'umbrella-fold', 'umbrella-belt', 'canvas-give', 'shutter',
   'bath-wave', 'bath-paper', 'bath-drip',
+  'dish-lift', 'dish-down', 'sip', 'bite',
   'cabin-slide', 'cabin-buffer', 'cabin-seal', 'cabin-truck', 'cabin-rain',
   'cabin-shift', 'cabin-strap', 'cabin-lapel',
   'lantern-catch', 'lantern-bamboo', 'lantern-paper', 'lantern-fan', 'wet-snap',

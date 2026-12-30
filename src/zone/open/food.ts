@@ -80,8 +80,9 @@ export function eats(o: Zone, id: string, from: Counter): Playing {
   const side = { x: Math.cos(facing), z: -Math.sin(facing) }, mid = (k: number): Vec => ({ x: p.x + (cook.x - p.x) * k, y: p.y + 1.32, z: p.z + (cook.z - p.z) * k });
   const eye = ([to, back]: readonly [number, number], m: Vec): Vec => ({ x: m.x + to * side.x - Math.sin(facing) * back, y: p.y + 1.6, z: m.z + to * side.z - Math.cos(facing) * back });
   const sees = eyeOf((f, d, max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max, G_WORLD | G_PLATFORM | G_VEIL)?.t ?? null, EYES.map((e) => eye(e, mid(0.12))), mid(0)), stands = EYES[sees.n];
+  const sound = (id: string, at: Vec): void => game.sound(id,at);
   const carries = {
-    draw(): void { meal.carry(); if (given) given.visible = !thing.visible; },
+    draw(): void { meal.carry(sound); if (given) given.visible = !thing.visible; },
     stop(): void { thing.removeFromParent(); },
   };
   thing.name = 'held dish'; thing.scale.setScalar(him.body.s); thing.visible = false; game.scene.add(thing); game.light.edge?.on(thing); game.extras.add(carries);

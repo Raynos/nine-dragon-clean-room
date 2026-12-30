@@ -28,6 +28,8 @@ export class Serving {
   private rest = { x:-.049, y:1.05, z:.401 };
   private supported = false;
   private held = false;
+  private drawn = 0;
+  private elapsed = 0;
 
   constructor(private readonly him: Hero, feet: Vec, private readonly cook: Vec,
     private readonly food: Object3D, private readonly bowl: boolean, private readonly broth?: Broth, shelf?: Mark) {
@@ -65,6 +67,7 @@ export class Serving {
       sip += smooth(at-.435,at-.083,t) * (1-smooth(at+.125,at+.492,t));
       swallow += smooth(at+.07,at+.185,t) * (1-smooth(at+.185,at+.33,t));
     }
+    this.elapsed = t;
     this.held = t>=TAKES && t<RETURNS;
     this.pitch = this.broth?.tip(sip,fill) ?? (bowl ? .17 : .14)*sip;
     this.him.mouth(this.mouth);
@@ -109,11 +112,23 @@ export class Serving {
     };
   }
 
-  carry(): void {
+  carry(sound: (id:string, at:Vec)=>void): void {
     const { food } = this;
     food.visible=this.held || this.supported;
     if (!food.visible) return;
     food.rotation.set(-this.pitch,this.facing,0,'YXZ');
     food.position.copy(this.centre);
+    // Sample once after the visible pose. A skip or a suspended tab must
+    // not play a backlog of three mouthfuls at once.
+    const t = this.elapsed, last = this.drawn;
+    this.drawn = t;
+    if (t<=last || t-last>.28) return;
+    if (this.supported) {
+      if (last<TAKES && t>=TAKES) sound('dish-lift',this.centre.clone());
+      if (last<RETURNS && t>=RETURNS) sound('dish-down',this.centre.clone());
+    }
+    if (this.held) for (const at of DIPS) {
+      if (last<at-.062 && t>=at-.062) sound(this.broth?'sip':'bite',this.him.mouth());
+    }
   }
 }

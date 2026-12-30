@@ -6,6 +6,7 @@ import type { SfxId } from './types';
 import { carriage } from './cabin';
 import { festival } from './festival';
 import { loft } from './loft';
+import { table } from './table';
 import { S, bell, chime, cymbal, gong, taiko, thump, woodblock } from './synth';
 import { chance, pick, rand } from './voice';
 
@@ -76,6 +77,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
   ...carriage,
   ...festival,
   ...loft,
+  ...table,
   // Offline fallback for the darkroom. The edge of the paper breaks
   // surface tension before the two separate drops leave its corner.
   'bath-wave': { g: .28, sp: 1.7, fn: s => {

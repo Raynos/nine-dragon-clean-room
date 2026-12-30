@@ -67,7 +67,17 @@ it.each([20,60])('takes three drinks from the actual rim after leaving a close s
   try {
     const body = new HeroBody(r.fight,hz===20?'heroPhone':'hero').body;
     const { hero, fight } = r, scene = new Scene(), extras = new Set<Extra>();
-    const game = { scene, extras, hero, him:body, fight, camera:new PerspectiveCamera(), light:{} };
+    const heard: string[] = [];
+    const sound = (id: string,at:Vector3) => {
+      heard.push(id);
+      if (id==='sip' || id==='bite') expect(body.mouth().distanceTo(at)).toBeLessThan(.001);
+      else {
+        const dish = scene.getObjectByName('held dish')!;
+        expect(at.distanceTo(dish.position)).toBeLessThan(.001);
+        expect(Math.abs(at.y-shelf.at.y)).toBeLessThan(.016);
+      }
+    };
+    const game = { scene, extras, hero, him:body, fight, camera:new PerspectiveCamera(), light:{}, sound };
     const zone = { game, fight } as unknown as Zone;
     const dt = 1/hz, facing = -.155, { pos } = hero;
     // The service front measured on the way in pushes the left palm
@@ -117,8 +127,22 @@ it.each([20,60])('takes three drinks from the actual rim after leaving a close s
     expect(contacts).toBe(3);
     expect(high).toBeGreaterThan(.42);
     expect(peak).toBeLessThan(2.78);
+    expect(heard).toEqual(['dish-lift','sip','sip','sip','dish-down']);
     drink.stop();
+    const bite = eats(zone,'egg-tart',from);
+    for(let i=0;i<1.6*hz;i++) {
+      bite.tick(dt);
+      body.update(dt,bite.body!(dt));
+      body.group.updateMatrixWorld(true);
+      // Drawing twice between ticks must not double a transient.
+      for (const e of extras) { e.draw?.(dt); e.draw?.(dt); }
+    }
+    bite.skip!();
+    expect(bite.tick(dt)).toBe('done');
+    bite.stop();
+    expect(heard.slice(5)).toEqual(['bite']);
     expect(extras.size).toBe(0);
     expect(dish.parent).toBeNull();
   } finally { r.fight.phys.world.free(); }
 });
+
