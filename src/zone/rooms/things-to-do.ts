@@ -106,7 +106,20 @@ export const bath: Hands = {
   parts: {
     tray: (s) => { const w = 0.15, d = 0.115, e = plain([0.5, 0.48, 0.42], { wet: 0.7 }); s.box([-w, 0, -d], [w, 0.006, d], e); for (const [x0, z0, x1, z1] of [[-w, -d, w, -d + 0.008], [-w, d - 0.008, w, d], [-w, -d, -w + 0.008, d], [w - 0.008, -d, w, d]] as const) s.box([x0, 0, z0], [x1, 0.036, z1], e, { bevel: 0.003 }); },
     ...Object.fromEntries(Array.from({ length: STEPS }, (_, i) => [`print ${i}`, (s: Shape): void => { picture(s, i / (STEPS - 1)); }])),
-    tongs: (s) => { for (const x of [-0.008, 0.008]) s.box([x - 0.004, 0, -0.09], [x + 0.004, 0.004, 0.05], BARE, { bevel: 0.0015 }); s.box([-0.012, 0, 0.045], [0.012, 0.012, 0.06], BRASS); },
+    tongs: (s) => {
+      // The rubber jaws bear on opposite faces of the paper. The bent
+      // handles have to rise clear of the near lip even at full tilt.
+      const pad = plain([.026,.025,.021], { wet: .75 });
+      s.box([-.007,.0022,.062], [.007,.0054,.079], pad, { bevel: .001 });
+      s.box([-.007,-.0032,.062], [.007,0,.079], pad, { bevel: .001 });
+      const strip = [[-.004,-.0017],[.004,-.0017],[.004,.0017],[-.004,.0017]] as const;
+      for (const a of [-1,1]) s.sweep(strip, [
+        [0,.0011 + a*.0036,.067], [0,.0011 + a*.0036,.076],
+        [0,.033 + a*.005,.097], [0,.079 + a*.006,.136], [0,.114 + a*.002,.17],
+      ], BARE, { ends: true });
+      s.box([-.006,.108,.165], [.006,.119,.176], BRASS, { bevel: .002 });
+      s.tube([[-.007,.114,.171],[.007,.114,.171]], .0019, STEEL, 8, true);
+    },
   },
   begins(r) {
     let k = 0, lean = 0, was = 0, rock = 0, up = 0, t = 0; const slow = between(r, 0.85, 1.15);
@@ -116,7 +129,23 @@ export const bath: Hands = {
       get says() { return k < 0.5 ? '“Too soon. They look like steam.” She hangs it up all the same.' : k > 0.82 ? '“Too long. That is a photograph of the night.”' : '“There they are. Three of them, and the door was still blue.”'; },
       tick(dt, n) { t += dt; if (up > 0) { up = Math.min(1, up + dt / 0.8); return null; } lean = near(lean, n.x, dt, 8); rock = near(rock, Math.min(1, Math.abs(lean - was) / Math.max(dt, 1e-3) / 2.2), dt, 3); was = lean; k = Math.min(1, k + dt * (0.012 + 0.085 * rock) * slow); if (n.press) { up = 0.01; return 'splash'; } return null; },
       wise: (): Now => (k > 0.68 ? { ...STILL, press: true, held: true } : { ...STILL, x: Math.sign(Math.sin(t * 5)) }),
-      shows(part, now) { put(part('tray'), 0, 0, 0).rotation.z = -lean * 0.09; const on = Math.min(STEPS - 1, Math.round(k * (STEPS - 1))); for (let i = 0; i < STEPS; i++) { const o = put(part(`print ${i}`), -lean * 0.012, 0.012 + up * 0.17, up * 0.05); o.visible = i === on; if (o.visible) print.paper = o; o.rotation.set(up * 0.75, Math.sin(now * 0.9) * 0.01, -lean * 0.09); } put(part('tongs'), 0.02, 0.016 + up * 0.17, 0.12 + up * 0.06).rotation.x = up * 0.4; },
+      get pullBack() { return .18 * up * up * (3 - 2 * up); },
+      shows(part, now) {
+        const lift = up * up * (3 - 2 * up), roll = lean * (1 - lift);
+        put(part('tray'), 0, 0, 0).rotation.z = -roll * .09;
+        const on = Math.min(STEPS - 1, Math.round(k * (STEPS - 1)));
+        for (let i = 0; i < STEPS; i++) {
+          const o = part(`print ${i}`);
+          o.visible = i === on;
+          if (!o.visible) continue;
+          print.paper = o;
+          put(o, -roll * .012, .012 + lift * .17, .125 * lift ** 1.3);
+          o.rotation.set(lift * .75, Math.sin(now * .9) * .01, -roll * .09);
+          const tongs = part('tongs');
+          tongs.position.set(.061,0,0).applyQuaternion(o.quaternion).add(o.position);
+          tongs.quaternion.copy(o.quaternion);
+        }
+      },
     };
   },
 };

@@ -17,6 +17,8 @@ export interface Round {
   readonly done: boolean;
   /** When a sheet is in the developer, this is the visible surface to print on. */
   readonly print?: { readonly paper: THREE.Object3D | null; readonly exposure: number };
+  /** Extra working distance as his hands lift a piece toward his face. */
+  readonly pullBack?: number;
   /** in the corner: 'Parcels 1 of 3' */ readonly count: string | null;
   /** what the button does now; null: nothing, so it lets go */ readonly word: string | null; /** ... and it is to be held; 0 to 1: how far that is */ readonly far?: number;
   /** gives the sound of what just happened */ tick(dt: number, n: Now): string | null;
@@ -75,7 +77,13 @@ export function plays(h: Hands, q: Round, place: Place, o: { input: Pick<Input, 
       if (back > BACK || idle > IDLE || (press && !q.word)) { over = true; return 'done'; }
       const s = q.tick(dt, n); if (s) o.sound(s); if (q.done) o.ends(q); return 'on';
     },
-    lens(dt): Lens { zoom = Math.min(1, zoom + dt / 0.7); const k = (1 - zoom) ** 3, { back, fov } = fits(h, o.aspect()), way = (i: number): number => h.to[i]! + (h.from[i]! - h.to[i]!) * back, from = there(place, [way(0), way(1) + k * 0.25, way(2) + k * 0.5]); return { ...shot(from, there(place, h.to), fov), near: 0.05, hero: false }; },
+    lens(dt): Lens {
+      zoom = Math.min(1, zoom + dt / .7);
+      const k = (1 - zoom) ** 3, { back, fov } = fits(h, o.aspect());
+      const way = (i: number): number => h.to[i]! + (h.from[i]! - h.to[i]!) * (back + (q.pullBack ?? 0));
+      const from = there(place, [way(0), way(1) + k * .25, way(2) + k * .5]);
+      return { ...shot(from, there(place, h.to), fov), near: .05, hero: false };
+    },
     skip() { over = true; }, stop() { slid.stop(); how.stop(); o.input.consume('interact', 9); o.stops(); },
   };
 }
