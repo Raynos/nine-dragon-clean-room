@@ -16,7 +16,7 @@ export interface Moves {
   readonly place?: { readonly phys: Under };
 }
 export interface Under { below(x: number, y: number, z: number, max: number): { t: number; floor?: Ground } | null }
-export interface Out { play(id: SfxId, o?: PlayOpts): void; loop(id: LoopId, gain: number, pitch?: number): void }
+export interface Out { play(id: SfxId, o?: PlayOpts): void; loop(id: LoopId, gain: number, pitch?: number, pan?: number): void }
 export type Ground = 'stone' | 'wood' | 'metal' | 'tile' | 'wet' | 'dirt';
 type Side = 'L' | 'R';
 type Rain = (x: number, y: number, z: number) => boolean;
@@ -114,7 +114,7 @@ export class BodySounds {
     });
   }
 
-  private umbrella(dt: number, cut: boolean): void {
+  private umbrella(dt: number, cut: boolean, yaw: number): void {
     const { hero, out, canopy } = this;
     if (cut || hero.st !== 'glide') {
       canopy.fold();
@@ -125,7 +125,11 @@ export class BodySounds {
     const flex = canopy.open(dt, hero.vel);
     const { x, z } = hero.pos, y = hero.pos.y + 2.58;
     const { flow, load } = canopy;
-    out.loop('glide', .052 + .312 * flow + .073 * load, .73 + .412 * flow + .096 * load);
+    // A turn loads the leading edge before the shaft has swung back.
+    // Project it on the listener's right, even when looking back at him.
+    const sx = hero.vel.x * .076 + canopy.lagX * .32, sz = hero.vel.z * .076 + canopy.lagZ * .32;
+    const pan = clamp(sx * Math.cos(yaw) - sz * Math.sin(yaw), -1, 1);
+    out.loop('glide', .052 + .312 * flow + .073 * load, .73 + .412 * flow + .096 * load, pan);
     if (flex) {
       out.play('umbrella-strain', {
         pos: { x: x - canopy.lagX * .55, y, z: z - canopy.lagZ * .55 },
@@ -140,7 +144,7 @@ export class BodySounds {
   }
 
   /** Omit feet on a simulation with no rig. Pass null while a film owns the pose. */
-  update(dt: number, feet?: FootPlants | null, onStep?: (event: Footfall) => void, wrist?: Vec3): void {
+  update(dt: number, feet?: FootPlants | null, onStep?: (event: Footfall) => void, wrist?: Vec3, yaw = 0): void {
     const { hero: h, out } = this, load = h.heavy ?? 0, pace = Math.hypot(h.vel.x, h.vel.z), falls = !h.grounded && (h.st === 'move' || h.st === 'dive' || h.st === 'stun' || h.st === 'airdash' || h.st === 'vault');
     const mask = feet ? (feet.L.planted ? 1 : 0) | (feet.R.planted ? 2 : 0) : 3;
     const changed = mask & ~this.planted;
@@ -185,6 +189,6 @@ export class BodySounds {
     const rush = this.taut ? .48 * clamp(Math.hypot(pace, h.vel.y) / M.topSpeed, 0, 1) : falls ? clamp(-h.vel.y / 45, 0, .6) : 0;
     this.wind += (rush - this.wind) * (1 - Math.exp(-(this.taut ? 8 : 4) * dt));
     out.loop('wind', this.wind, 1 + 0.5 * this.wind);
-    this.umbrella(dt, !!cut);
+    this.umbrella(dt, !!cut, yaw);
   }
 }

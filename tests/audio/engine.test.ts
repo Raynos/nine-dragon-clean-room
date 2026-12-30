@@ -162,6 +162,28 @@ describe('audio engine', () => {
     expect(e.stats().sfxVoices).toBe(16);
   });
 
+  it('crosses the overhead wind without changing total power or scheduling repeated targets', async () => {
+    const { e, run } = await freshEngine('phone');
+    type Panel = { side: number; param: { target: number; events: number } };
+    const { loops } = e as unknown as { loops: Map<string, { rig: { panels: Panel[] } }> };
+    e.loop('glide', .4, 1, -1);
+    run(.2);
+    const panels = loops.get('glide')!.rig.panels;
+    expect(panels).toHaveLength(2);
+    const left = panels.find(p => p.side < 0)!.param, right = panels.find(p => p.side > 0)!.param;
+    expect(left.target).toBeGreaterThan(right.target);
+    run(.4, 1 / 60, () => e.loop('glide', .4, 1, -.998));
+    expect(left.events).toBe(1);
+    e.loop('glide', .4, 1, 7);
+    run(.1);
+    expect(right.target).toBeGreaterThan(left.target);
+    expect(left.target ** 2 + right.target ** 2).toBeCloseTo(2);
+    e.loop('glide', .4, 1, NaN);
+    run(.1);
+    expect(left.target).toBe(1);
+    expect(right.target).toBe(1);
+  });
+
   it('runs every loop, then tears them down', async () => {
     const { LOOP_IDS } = await import('../../src/audio/engine');
     const { e, run } = await freshEngine();

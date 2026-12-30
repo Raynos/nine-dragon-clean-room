@@ -51,8 +51,10 @@ interface LoopState {
   rig: Rig | null;
   gain: number;
   pitch: number;
+  pan: number;
   appliedGain: number;
   appliedPitch: number;
+  appliedPan: number;
   silentSince: number;
 }
 
@@ -428,15 +430,16 @@ export class AudioEngine {
 
   // ---------------------------------------------------------------- loops
 
-  loop(id: LoopId, gain: number, pitch?: number): void {
+  loop(id: LoopId, gain: number, pitch?: number, pan = 0): void {
     try {
       if (!LOOP_BUS[id]) return;
       let st = this.loops.get(id);
       if (!st) {
-        st = { rig: null, gain: 0, pitch: 1, appliedGain: -1, appliedPitch: -1, silentSince: 0 };
+        st = { rig: null, gain: 0, pitch: 1, pan: 0, appliedGain: -1, appliedPitch: -1, appliedPan: 0, silentSince: 0 };
         this.loops.set(id, st);
       }
       st.gain = clamp(fin(gain, 0), 0, 2);
+      st.pan = clamp(fin(pan, 0), -1, 1);
       if (pitch !== undefined) st.pitch = clamp(fin(pitch, 1), 0.25, 4);
     } catch (e) {
       report(e);
@@ -456,6 +459,7 @@ export class AudioEngine {
         buildLoop(id, st.rig);
         st.appliedGain = -1;
         st.appliedPitch = -1;
+        st.appliedPan = 0;
       }
       const r = st.rig;
       if (!r) continue;
@@ -467,6 +471,10 @@ export class AudioEngine {
       if (Math.abs(st.pitch - st.appliedPitch) > 0.005) {
         r.setPitch(st.pitch, now, tc);
         st.appliedPitch = st.pitch;
+      }
+      if (Math.abs(st.pan - st.appliedPan) > .01) {
+        r.setPan(st.pan, now, tc);
+        st.appliedPan = st.pan;
       }
       if (st.gain <= 0.001) {
         if (!st.silentSince) st.silentSince = now;

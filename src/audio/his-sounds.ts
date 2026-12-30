@@ -32,7 +32,7 @@ export class HisSounds<A extends Heard = AudioEngine> {
   /** once a frame, after the lens has moved */
   update(dt: number, { eye, look }: Ear, feet?: FootPlants | null, wrist?: Vec3): void {
     this.audio.setListener(eye, { x: -Math.sin(look.yaw), y: 0, z: -Math.cos(look.yaw) });
-    this.body.update(dt, feet, this.contact, wrist);
+    this.body.update(dt, feet, this.contact, wrist, look.yaw);
     this.audio.update(dt);
   }
 }

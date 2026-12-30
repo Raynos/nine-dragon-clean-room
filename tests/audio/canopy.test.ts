@@ -10,18 +10,32 @@ function rig(hz: number, wet = false) {
     st: 'glide', pos: { x: -4, y: 255, z: 12 }, vel: { x: 0, y: 0, z: 0 }, grounded: false,
   };
   const events: { id: SfxId; o?: PlayOpts }[] = [];
-  let level = 0, tone = 0;
+  let level = 0, tone = 0, bias = 0;
   const body = new BodySounds(h, {
     play(id, o) { events.push({ id, o }); },
-    loop(id, gain, pitch) { if (id === 'glide') { level = gain; tone = pitch ?? 1; } },
+    loop(id, gain, pitch, pan) { if (id === 'glide') { level = gain; tone = pitch ?? 1; bias = pan ?? 0; } },
   }, (x, y, z) => wet && x === -4 && y > 257 && z === 12);
-  const hold = (x: number, y: number, t: number, cut = false) => {
+  const hold = (x: number, y: number, t: number, cut = false, yaw = 0) => {
     h.vel.x = x; h.vel.y = y;
-    for (let i = 0; i < Math.round(hz * t); ++i) body.update(1 / hz, cut ? null : undefined);
-    return { level, tone };
+    for (let i = 0; i < Math.round(hz * t); ++i) body.update(1 / hz, cut ? null : undefined, undefined, undefined, yaw);
+    return { level, tone, bias };
   };
   return { body, h, hold, count: (id: SfxId) => events.filter(e => e.id === id) };
 }
+
+it('the windward panel follows the motion across the listener and settles without a speed change', () => {
+  const r = rig(60);
+  const right = r.hold(9.6, -2.6, 1.7);
+  const front = r.hold(9.6, -2.6, .3, false, Math.PI / 2);
+  const left = r.hold(9.6, -2.6, .3, false, Math.PI);
+  expect(right.bias).toBeGreaterThan(.5);
+  expect(front.bias).toBeCloseTo(0, 2);
+  expect(left.bias).toBeCloseTo(-right.bias, 2);
+  expect(left.tone).toBeCloseTo(right.tone, 2);
+  expect(left.level).toBeCloseTo(right.level, 2);
+  expect(r.hold(-13, -16, .2).bias).toBeGreaterThanOrEqual(-1);
+  expect(r.hold(-13, -16, .2, true).bias).toBe(0);
+});
 
 it('lets the shaft clear the brim before the main fabric snap, then plays each actual strike just once', () => {
   const r = rig(60, true), hit = r.body.catchRain();

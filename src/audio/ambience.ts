@@ -15,6 +15,7 @@ export class Rig {
   private nodes: AudioNode[] = [];
   private srcs: AudioScheduledSourceNode[] = [];
   private pitched: { param: AudioParam; base: number }[] = [];
+  private panels: { param: AudioParam; side: number }[] = [];
 
   constructor(
     readonly ctx: BaseAudioContext,
@@ -45,6 +46,22 @@ export class Rig {
     n.gain.value = g;
     n.connect(to);
     return n;
+  }
+
+  panel(side: -1 | 1): GainNode {
+    if (typeof this.ctx.createStereoPanner !== 'function') return this.gain(Math.SQRT1_2);
+    const pan = this.track(this.ctx.createStereoPanner());
+    pan.pan.value = .84 * side;
+    pan.connect(this.out);
+    const g = this.gain(1, pan);
+    this.panels.push({ param: g.gain, side });
+    return g;
+  }
+
+  setPan(p: number, now: number, tc = .08): void {
+    // Redistribute power between edges. Leave the low flutter overhead.
+    for (const { param, side } of this.panels)
+      quiet(() => param.setTargetAtTime(Math.sqrt(1 + side * .55 * p), now, tc));
   }
 
   filter(type: BiquadFilterType, f: number, q: number, to: AudioNode, pitched = false): BiquadFilterNode {
@@ -107,6 +124,7 @@ export class Rig {
     this.nodes = [];
     this.srcs = [];
     this.pitched = [];
+    this.panels = [];
   }
 }
 
@@ -490,9 +508,15 @@ export function buildLoop(id: LoopId, r: Rig): void {
       break;
     }
     case 'glide': {
-      r.noise('p', 'bandpass', 900, 0.8, 0.45, true);
-      const fl = r.noise('p', 'bandpass', 320, 1, 0.25, true);
-      r.lfo(fl.g.gain, 11, 0.22, 'triangle', true); // oil-paper canopy flutter
+      for (const side of [-1, 1] as const) {
+        const panel = r.panel(side);
+        const edge = r.noise('p', 'bandpass', 885 + side * 145, .79, .364, true, panel);
+        r.lfo(edge.g.gain, side < 0 ? .68 : 1.13, .049);
+        r.noise('c', 'bandpass', 2350 + side * 210, .67, .057, true, panel);
+      }
+      const fl = r.noise('p', 'bandpass', 290, .89, .244, true);
+      const flutter = r.lfo(fl.g.gain, 11.4, .132, 'triangle', true);
+      r.lfo(flutter.frequency, .74, 3.1);
       break;
     }
     case 'rain': {
