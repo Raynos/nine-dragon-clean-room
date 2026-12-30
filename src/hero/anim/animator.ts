@@ -426,13 +426,19 @@ export class Animator {
     const bobA = lerp(0.022, -0.045, run) * s * amp;
     p.hips.y = bobA * Math.cos(2 * (th - Math.PI * g.duty)) - amp * lerp(0.012, 0.035, run) * s - idle * (0.012 + 0.012 * Math.abs(sh)) * s + this.land;
     p.hips.x += swayS * SWAY.shift * s; p.hips.z += swayF * SWAY.shift * s; p.hips.y -= (sat * SWAY.sit + Math.max(0, -swayF) * SWAY.brake) * s;
-    const leanF = clamp(af * 0.011, -0.16, 0.2) + amp * lerp(0.035, 0.2, run) + sprint * 0.1 + swayF;
-    const leanS = clamp(-as * 0.008 - this.yawRate * speed * 0.006, -0.3, 0.3) - swayS;
+    // Drive the trunk over the next tread uphill. Downhill he checks
+    // the run with his chest, looks under the brim and opens his arms
+    // for balance. Project along travel so a turn doesn't reverse it.
+    const slope = ground?.rise && onGround ? amp * ss(.065, .58, Math.abs(this.slope)) : 0;
+    const up = this.slope > 0 ? slope : 0, down = slope - up;
+    const grade = (up * .255 - down * (.045 + .11 * run)) / Math.max(1, speed);
+    const leanF = clamp(af * 0.011, -0.16, 0.2) + amp * lerp(0.035, 0.2, run) + sprint * 0.1 + swayF + grade * vf;
+    const leanS = clamp(-as * 0.008 - this.yawRate * speed * 0.006, -0.3, 0.3) - swayS - grade * vs;
     const pelYaw = -amp * lerp(0.11, 0.2, run) * Math.cos(th - 0.2);
     p.hipsRot.set(leanF * 0.45 - this.land * 0.5, pelYaw + sh * 0.07, leanS * 0.5 + amp * lerp(0.05, 0.035, run) * Math.sin(th - 0.2) + sh * 0.085);
     p.spine.set(leanF * 0.3 + breath * 0.008, -pelYaw * 0.8, leanS * 0.25 - sh * 0.05 - amp * 0.025 * Math.sin(th - 0.2));
     p.chest.set(leanF * 0.25 - breath * 0.02 - this.land * 0.6, -pelYaw * 0.95 - sh * 0.05, leanS * 0.25 - sh * 0.065 - amp * 0.02 * Math.sin(th - 0.2));
-    p.neck.set(-leanF * 0.25, pelYaw * 0.35, -leanS * 0.3);
+    p.neck.set(-leanF * 0.25 + .22 * down - .07 * up, pelYaw * 0.35, -leanS * 0.3);
     p.head.set(-leanF * 0.35 + this.land * 0.4 + idle * 0.03 * Math.sin(this.t * 0.31 + 1), pelYaw * 0.4 + idle * 0.07 * Math.sin(this.t * 0.23) * Math.sin(this.t * 0.071 + 2), -leanS * 0.2 + sh * 0.035);
     p.shrugL = p.shrugR = breath * 0.016 + 0.02 * run;
     if (this.stoop > 0) { const k = this.stoop; p.hips.y -= 0.03 * s * k; p.hipsRot.x += 0.05 * k; p.spine.x += 0.14 * k; p.chest.x += 0.26 * k; p.neck.x -= 0.1 * k; p.head.x -= 0.2 * k; p.hips.z -= 0.02 * s * k; p.shrugL -= 0.035 * k; p.shrugR -= 0.035 * k; }
@@ -471,7 +477,7 @@ export class Animator {
     const bend = lerp(0.26, 1.42, run * amp) + sprint * 0.1 + .123 * carried * idle, tw = lerp(0.35, 0.55, run);
     // standing, the elbows hang in by the ribs and the two arms are not a pair
     const hang = this.stoop * 0.3; // a bent back: the arms still hang by their weight
-    const out = lerp(0.045, 0.11, amp) + .085 * carried * idle + 0.07 * run + idle * 0.012 * breath + this.armOut * (1 - 0.6 * amp);
+    const out = lerp(0.045, 0.11, amp) + .085 * carried * idle + 0.07 * run + idle * 0.012 * breath + this.armOut * (1 - 0.6 * amp) + down * (.165 + .13 * run);
     S.arm(p, 'L', hang + bias - aA * ph + idle * (0.07 - 0.03 * sh), out + idle * 0.02 * sh, bend + idle * 0.12 + 0.22 * amp * Math.max(0, -ph), tw + idle * 0.25);
     S.arm(p, 'R', hang + bias + aA * ph + idle * (0.01 + 0.03 * sh), out - idle * 0.02 * sh, bend + 0.22 * amp * Math.max(0, ph), tw + idle * 0.15);
     if (manner && easeIn > 0) {
@@ -1079,6 +1085,12 @@ export class Animator {
         // didn't reach, the sole hung a hand over the tread, and the hips sank until the other shin lay level)
         if (moving && this.stair && !this.descends) f.pitch = Math.max(f.pitch, PEELS * ss(0.1, 0.4, -((f.x - st.pos.x) * vx + (f.z - st.pos.z) * vz) / speed / s) * this.stair);
       }
+      // On descent, lead with the ball and lower the heel as weight
+      // transfers. A heel strike here catches on the tread above.
+      if (moving && this.descends) {
+        const load = f.planted ? 1 - ss(0, .063, f.stance) : ss(.52, .94, f.u);
+        f.pitch = Math.max(f.pitch, .31 * load * this.stair);
+      }
       // (a foot let go early has not come up onto its ball yet: it does so in a few pictures, or the ankle is thrown up)
       f.pitch = clamp(f.pitch, tipped - 14 * dt, tipped + 14 * dt);
       f.slid = wasPlanted && f.planted ? Math.hypot(f.x - ox, f.z - oz) : 0;
@@ -1112,7 +1124,12 @@ export class Animator {
     if (holds && this.stair && !this.gliding) { this.gliding = true; this.glideV = 0; }
     if (!holds || !this.gliding || (!this.stair && Math.abs(this.glide - y) < 0.002) || Number.isNaN(this.glide) || Math.abs(this.glide - y) > 0.6) { this.glide = holds ? y : NaN; this.glideV = 0; this.gliding = false; return; }
     const way = this.climbs * speed; for (let left = dt; left > 1e-6; left -= 1 / 120) {
-      const h = Math.min(left, 1 / 120); this.glideV = clamp(this.glideV + (GLIDE.k * GLIDE.k * (y - this.glide) - 2 * GLIDE.k * this.glideV) * h, -GLIDE.most * this.s, GLIDE.most * this.s); this.glide += (way + this.glideV) * h;
+      // The hips follow the grade at a known velocity. Ask the spring
+      // only for the error at this instant, excluding the distance the
+      // grade itself will carry them before the end of the picture.
+      const h = Math.min(left, 1 / 120), error = y - way * left - this.glide;
+      this.glideV = clamp(this.glideV + (GLIDE.k * GLIDE.k * error - 2 * GLIDE.k * this.glideV) * h, -GLIDE.most * this.s, GLIDE.most * this.s);
+      this.glide += (way + this.glideV) * h;
     }
     const by = this.glide - y; p.hips.y += by; p.handL.pos.y += by; p.handR.pos.y += by;
   }

@@ -163,7 +163,12 @@ export class Hero {
     this.visY = Number.isNaN(this.visY) || !src.grounded || src.carried || src.landsIn !== undefined || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
     // (down a stair that ramp trails a hand's length over him, and his round body rides on the edges, another hand over the treads: his legs did not reach them)
     // (only while he goes: once he stands, the hips see to it)
-    const down = src.grounded ? Math.max(0, -(this.ground?.rise?.() ?? 0)) : 0, goes = Math.hypot(src.vel.x, src.vel.z), low = down * (Math.min(6, goes) / 16 + RIDES * Math.min(1, goes));
+    // The ramp above trails a body in steady descent by dt/(exp(k·dt)−1)
+    // seconds. Using the continuous 1/k here put his hips 7 cm lower
+    // than intended when the picture rate dropped to thirty.
+    const down = src.grounded ? Math.max(0, -(this.ground?.rise?.() ?? 0)) : 0, goes = Math.hypot(src.vel.x, src.vel.z);
+    const lag = down && dt > 0 ? dt / Math.expm1(16 * dt) : 1 / 16;
+    const low = down * (Math.min(6, goes) * lag + RIDES * Math.min(1, goes));
     this.lower += (low - this.lower) * (1 - Math.exp(-12 * dt));
     Object.assign(st, src); st.pos = { x: src.pos.x, y: this.visY - this.lower, z: src.pos.z };
     // (what is left out of a state stays as it last was; these are for now only)

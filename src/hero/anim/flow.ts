@@ -53,9 +53,11 @@ class Carry {
   /** a new move: all of the difference is carried, and the speed he had */
   take(to: Vector3): void { this.off.subVectors(this.shown, to); this.speed.copy(this.went); this.step.set(0, 0, 0); this.raw.copy(to); }
   /** the same move: what it does too fast is carried (`trust`: nothing is; `quick`: a step in a blow, which may be nearly as fast as one can be without being a jump) */
-  watch(to: Vector3, room: number, trust: boolean, quick = false): void {
+  watch(to: Vector3, room: number, trust: boolean, quick = false, stair = false): void {
     if (trust) { this.step.subVectors(to, this.raw).multiplyScalar(1 / room); this.raw.copy(to); return; }
-    push(this.step, _v.subVectors(to, this.raw), quick ? PUSH.step : this.from, room, this.off, quick ? 1.3 : PUSH.more);
+    // push works on velocity per sixtieth. Over a pair of pictures a
+    // swinging boot has twice as long to decelerate onto its tread.
+    push(this.step, _v.subVectors(to, this.raw), quick ? PUSH.step * (stair ? room : 1) : this.from, room, this.off, quick ? 1.3 : PUSH.more);
     this.raw.copy(to);
   }
   ease(k: number, dt: number): void {
@@ -168,10 +170,15 @@ export class Flow {
       if (fresh) foot.rest(v);
       else if (!dt && !anew) v.copy(foot.shown);
       else {
-        if (anew) { foot.take(v); if (rolls) foot.speed.set(0, 0, 0); } else foot.watch(v, room, trust || rolls, quick);
+        if (anew) { foot.take(v); if (rolls) foot.speed.set(0, 0, 0); } else foot.watch(v, room, trust || rolls, quick, !!same);
         // (a foot that comes down stands where it was seen to come down, it does not go on over the floor to where it was meant)
-        if (holds && !this.stood[sd] && (!same || same(sd, foot.off.x, foot.off.z))) { set.set(foot.off.x, 0, foot.off.z); v.add(set); foot.raw.add(set); foot.off.sub(set); foot.speed.set(0, 0, 0); }
-        foot.ease(k * STEPS, dt);
+        const landing = holds && !this.stood[sd];
+        const missed = landing && same && !same(sd, foot.off.x, foot.off.z);
+        if (landing && !missed) { set.set(foot.off.x, 0, foot.off.z); v.add(set); foot.raw.add(set); foot.off.sub(set); foot.speed.set(0, 0, 0); }
+        // If the old arc would carry him onto a different step, finish
+        // that arc on impact instead of sliding across the riser.
+        foot.ease(missed ? Math.max(k * STEPS, 96) : k * STEPS, dt);
+        if (missed) foot.speed.set(0, 0, 0);
         if (!holds && drops?.[sd]) { const fall = Math.exp(-DROPS * dt); foot.off.y *= fall; foot.speed.y *= fall; }
         if (holds) { const down = Math.exp(-LANDS * dt); foot.off.y *= down; foot.speed.y *= down; toe.off.multiplyScalar(down); toe.speed.multiplyScalar(down); }
         v.add(foot.off); foot.show(v, dt);
