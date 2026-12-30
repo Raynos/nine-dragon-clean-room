@@ -116,8 +116,13 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
 /** The railings, lamp posts, pillars, carts, kiosks and bowl before the temple. */
 export function stops(): Solid[] {
   const box = (x: number, z: number, hx: number, hz: number, high: number, yaw = 0): Solid => ({ tone: 'wall', x, y: FLOOR + high / 2, z, hx, hy: high / 2, hz, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
+  const rail = (x: number, z: number, hx: number, hz: number, yaw = 0): Solid => ({ ...box(x,z,hx,hz,1.1,yaw), floor:'metal' });
   return [
-    ...openingStops(), ...hallStops(), ...southStops(), ...stairwayStops(), box(10.2, 103.9, .9, .07, 1.1), ...ALLEYS.map(({ x, z0, z1 }) => box(x, (z0 + z1) / 2, .07, (z1 - z0) / 2, 1.1)), box(CORNER.x, CORNER.z, CORNER.half, .07, 1.1, CORNER.turn * Math.PI / 180), ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
+    ...openingStops(), ...hallStops(), ...southStops(), ...stairwayStops(), rail(10.2,103.9,.9,.07),
+    ...ALLEYS.map(({ x, z0, z1 }) => rail(x,(z0+z1)/2,.07,(z1-z0)/2)),
+    rail(CORNER.x,CORNER.z,CORNER.half,.07,CORNER.turn*Math.PI/180),
+    ...PLAN.fronts.filter(f => f.kind === 'rail').map(f => rail((f.left[0]+f.right[0])/2,(f.left[1]+f.right[1])/2,
+      Math.max(.07,Math.abs(f.left[0]-f.right[0])/2),Math.max(.07,Math.abs(f.left[1]-f.right[1])/2))),
     ...boardingStops(),
     ...POSTS.map(([x, z]) => box(x, z, .16, .16, 5.8)), ...[-1, 1].map((e) => box(-9.05 + e * 3.75, 83.6, .55, .75, 5.3)), box(1, 129, .6, .6, 1.1),
     // The table is .74 m high with a shallow tray and a heap of fruit.
