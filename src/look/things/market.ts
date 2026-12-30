@@ -96,11 +96,30 @@ export function heapOf(s: Shape, of: Goods, o: Set & { wide: number; deep: numbe
   else if (of === 'greens') { const n = Math.round(o.wide * o.deep * (o.far ? 14 : 44)); for (let i = 0; i < n; i++) bunch(s, [between(r, -W + .1, W - .1), .01 + (i / n) * .13, between(r, -D + .08, D - .08)], between(r, 40, 130), between(r, .15, .22), r, o.far); }
   else { const n = Math.floor(o.wide / .19), m = Math.max(1, Math.floor(o.deep / .19)); for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const up = 1 + Math.floor(r() * 5), x = (i - (n - 1) / 2) * .19, z = (j - (m - 1) / 2) * .19, q = between(r, .072, .088), c = pick(r, [ENAMEL, ENAMEL, CHINA, plain([.05, .2, .24], { wet: .9 })]); if (o.far) { can(s, [x, 0, z], q, .05 + up * .022, c, 6); continue; } for (let k = 0; k < up; k++) { if (k === up - 1) bowl(s, [x, k * .024, z], q, .062, c, ENAMEL, 13); else turned(s, [x, k * .024, z], k ? [[q * .9, .036], [q, .062]] : [[q * .45, 0], [q * .85, .034], [q, .062]], c, 13); turned(s, [x, k * .024 + .057, z], k === up - 1 ? [[q * 1.005, 0], [q * 1.02, .005], [q * .95, .007]] : [[q * 1.005, 0], [q * 1.02, .005]], BLUE_RIM, 13); } /* (of a stack one sees the top bowl and the edges of the others) */ } }
 }
+/** A clipped card on a bamboo stick, pushed into one side of the tray.
+ * Widening the array of trays leaves these names on their own goods. */
+function price(s: Shape, goods: Goods, seed: number, i: number, w: number, depth: number): void {
+  const r = dice(seed * 123 + i * 47 + 81);
+  if ((i + seed) % 4 === 0 || goods === 'fish' || goods === 'limes') return;
+  const wide = between(r, .169, .216), tall = wide * 84 / 118;
+  const x = (r() > .4 ? 1 : -1) * w * between(r, .09, .24);
+  const y = between(r, .28, .39), z = depth * .5 - between(r, .038, .119);
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(
+    between(r, -.32, -.08), between(r, -.21, .18), between(r, -.13, .12)));
+  s.tube([[x + between(r, -.038, .038), .04, z], [x, y, z]], .005, PALE, 4);
+  s.at([x, y, z], 0, () => {
+    s.box([-.006, -.035, -.005], [.006, tall * .48, .005], PALE);
+    s.box([-wide * .5, -tall * .5, .005], [wide * .5, tall * .5, .008], CARD, { skip: 'Z' });
+    s.board({ id: 'tray-' + goods, at: [-wide * .5, -tall * .5, .008], wide, tall, glow: 0 });
+    s.box([-.006, tall * .36, .008], [.006, tall * .46, .011], BRASS, { skip: 'z' });
+  }, q);
+}
+
 /** what lies in a painted heap (src/look/green/goods.ts) */
 const HEAPS: Partial<Record<Goods, Heaped>> = { oranges: 'oranges', tomatoes: 'tomatoes', mangoes: 'mangoes', greens: 'greens', garlic: 'garlic', limes: 'limes', fish: 'fish' };
 /** With `c`, its fruit, leaves and fish go there as painted heaps, at the same place as the table in `s`: c.at(where, turn, () => s.at(where, turn, () => stall(s, o, c))).
  *  A stall: a plank table with a cloth or boards before it, trays that slope to the buyer, and heaps of goods in them. */
-export function stall(s: Shape, o: Set & { wide?: number; deep?: number; goods?: readonly Goods[]; /** the table alone, for goods that somebody else lays on it: its top is .74 m high */ bare?: boolean; /** a bar over it with fish or bananas, from this height */ bar?: number; /** for painted heaps: 2 at a hand's reach, 1 if left out, 0 from 15 m */ near?: Near; /** round fruit in one tray lies there one by one: up to 900 triangles more, so only for a stall he stands at */ pieces?: boolean }, c?: Green): void {
+export function stall(s: Shape, o: Set & { wide?: number; deep?: number; goods?: readonly Goods[]; priced?: boolean; /** the table alone, for goods that somebody else lays on it: its top is .74 m high */ bare?: boolean; /** a bar over it with fish or bananas, from this height */ bar?: number; /** for painted heaps: 2 at a hand's reach, 1 if left out, 0 from 15 m */ near?: Near; /** round fruit in one tray lies there one by one: up to 900 triangles more, so only for a stall he stands at */ pieces?: boolean }, c?: Green): void {
   const r = dice(o.seed * 23 + 4), w = (o.wide ?? 2.2) / 2, d = (o.deep ?? 1) / 2, h = .74, n = Math.max(2, Math.round(w * 2 / .62)), all: Goods[] = ['oranges', 'melons', 'greens', 'tomatoes', 'mangoes', 'garlic', 'bowls'];
   for (let i = 0; i < 4; i++) s.box([-w, h - .035, -d + i * d / 2 + .004], [w, h, -d + (i + 1) * d / 2 - .004], flat(PLANK, between(r, .9, 1.4)), { skip: o.far ? 'yxX' : '' }); for (const x of [-w + .05, w - .11]) for (const z of [-d + .04, d - .1]) s.box([x, 0, z], [x + .06, h - .035, z + .06], PLANK, { skip: 'yY' });
   if (r() < .6) { const c = pick(r, [[.08, .24, .22], [.36, .08, .06], [.4, .34, .22], [.1, .16, .3]] as RGB[]); sheetOf(s, (u, v) => [(u - .5) * w * 2, h - .01 - (1 - v) * (h - .12), d + .012 + Math.sin(u * w * 17) * .018 * (1 - v)], o.far ? 2 : Math.round(w * 16), 2, (_, v) => dyed([c[0] * (.7 + v * .35), c[1] * (.7 + v * .35), c[2] * (.7 + v * .35)], { grime: 1 - v * .5 }), {}); } else for (let i = 0; i < 3; i++) s.box([-w + .02, .14 + i * .19, d - .035], [w - .02, .31 + i * .19, d - .012], flat(PLANK, between(r, .8, 1.3)));
@@ -108,7 +127,9 @@ export function stall(s: Shape, o: Set & { wide?: number; deep?: number; goods?:
   // (at every stall, even in one tray, it took the square and the kit over their share)
   const what = (i: number): Goods => o.goods?.[i % o.goods.length] ?? all[(o.seed * 3 + i * 2) % all.length]!, loose = !o.pieces ? -1 : Array.from({ length: n }, (_, i) => i).filter((i) => { const kind = HEAPS[what(i)]; return !!kind && single(kind); }).sort((a, b) => Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2))[0];
   for (let i = 0; i < n; i++) { const W = w * 2 / n, x = -w + W * (i + .5), g = what(i), tray = d * 2 - .08, sloped = g !== 'melons' && g !== 'bowls', near: Near = o.near ?? (o.far ? 0 : 1); if (c && g !== 'bowls') c.at([x, h, 0], 0, () => heaped(c, g, { seed: o.seed * 7 + i, near, wide: W - .07, deep: tray, sloped, pieces: i === loose })); s.at([x, h, 0], 0, () => { const lift = sloped ? .13 : .015, b = flat(PALE, between(r, .75, 1.15)); if (sloped) { s.quad([-W / 2 + .02, .03, tray / 2], [W / 2 - .02, .03, tray / 2], [W / 2 - .02, lift + .03, -tray / 2], [-W / 2 + .02, lift + .03, -tray / 2], b); for (const e of [-1, 1]) s.box([e * (W / 2 - .02) - .01, 0, -tray / 2], [e * (W / 2 - .02) + .01, .13, tray / 2], b); s.box([-W / 2 + .02, 0, tray / 2 - .01], [W / 2 - .02, .1, tray / 2 + .012], b); }
-      if (!c || g === 'bowls') for (const k of sloped ? [0, 1] : [0]) s.at([0, sloped ? .035 + lift * (k ? .24 : .74) : .005, sloped ? (k ? 1 : -1) * tray / 4 : 0], 0, () => heapOf(s, g, { seed: o.seed * 7 + i * 2 + k, far: o.far, wide: W - .07, deep: sloped ? tray / 2 - .02 : tray })); if (!o.far) { s.tube([[W * .3, .1, tray / 2 - .06], [W * .3, .42, tray / 2 - .07]], .005, PALE, 3); s.box([W * .3 - .09, .3, tray / 2 - .06], [W * .3 + .09, .43, tray / 2 - .055], CARD); s.box([W * .3 - .05, .335, tray / 2 - .055], [W * .3 + .04, .35, tray / 2 - .054], DARK, { skip: 'z' }); s.box([W * .3 - .03, .37, tray / 2 - .055], [W * .3 + .06, .385, tray / 2 - .054], DARK, { skip: 'z' }); } }); }
+      if (!c || g === 'bowls') for (const k of sloped ? [0, 1] : [0]) s.at([0, sloped ? .035 + lift * (k ? .24 : .74) : .005, sloped ? (k ? 1 : -1) * tray / 4 : 0], 0, () => heapOf(s, g, { seed: o.seed * 7 + i * 2 + k, far: o.far, wide: W - .07, deep: sloped ? tray / 2 - .02 : tray }));
+      if (!o.far && o.priced) price(s, g, o.seed, i, W, tray);
+      else if (!o.far) { s.tube([[W * .3, .1, tray / 2 - .06], [W * .3, .42, tray / 2 - .07]], .005, PALE, 3); s.box([W * .3 - .09, .3, tray / 2 - .06], [W * .3 + .09, .43, tray / 2 - .055], CARD); s.box([W * .3 - .05, .335, tray / 2 - .055], [W * .3 + .04, .35, tray / 2 - .054], DARK, { skip: 'z' }); s.box([W * .3 - .03, .37, tray / 2 - .055], [W * .3 + .06, .385, tray / 2 - .054], DARK, { skip: 'z' }); } }); }
   if (o.bar) { s.at([w * .1, o.bar, d * .35], 0, () => fishStrings(s, { seed: o.seed, far: o.far, wide: w * 1.15 })); if (c) c.at([-w * .72, o.bar, d * .4], 0, () => fingers(c, { seed: o.seed, near: o.near ?? (o.far ? 0 : 1) })); else s.at([-w * .72, o.bar, d * .4], 0, () => bananas(s, o)); }
   if (!o.far) { s.tube([[w - .25, h, -d + .15], [w - .25, h + .32, -d + .15]], .012, INOX, 6); turned(s, [w - .25, h + .3, -d + .15], [[.02, 0], [.12, .03], [.125, .045], [.02, .03]], BRASS, 14); s.box([w - .32, h, -d + .08], [w - .18, h + .06, -d + .22], painted([.3, .06, .04]), { bevel: .01 }); }
 }

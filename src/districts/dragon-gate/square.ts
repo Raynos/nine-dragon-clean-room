@@ -88,7 +88,7 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
   const [nw, ne, sw, se] = POSTS.map(([x, z]): V3 => [x, up, z]) as [V3, V3, V3, V3]; for (const [a, c, count] of [[nw, ne, 11], [sw, se, 11], [nw, sw, 11], [ne, se, 10], [[-18.6, up + .9, 108], nw, 5], [[-18.6, up + 1.1, 120], sw, 5], [[20.6, up + .9, 109], ne, 5], [[20.6, up + 1.1, 120], se, 5], [[-10.4, up - .4, 95], [12.6, up + .2, 97], 11]] as const) lanterns(s, a as V3, c as V3, { seed: Math.round(a[0] * 7 + c[2]), count, /* (upright, the title's lens saw it exactly behind the game's name) */ ...(a === nw && c === sw && { low: [7, .5] as const }) });
   // the market: at each of the city's kiosks two tables back to back under two cloths, with a lamp between them
   KIOSKS.forEach(([x, z, turn], i) => { for (const k of [0, 180]) {
-    b.draw('stall', [x, FLOOR, z], turn + k, { seed: /* (the two farthest from the way sell the plain goods: half the triangles) */ i === 5 || i === 8 ? 22 + k / 60 : 5 + i * 11 + k / 20, wide: 2.8, out: 1.05 });
+    b.draw('stall', [x, FLOOR, z], turn + k, { seed: /* (the two farthest from the way sell the plain goods: half the triangles) */ i === 5 || i === 8 ? 22 + k / 60 : 5 + i * 11 + k / 20, wide: 2.8, out: 1.05, priced: true });
     cover(b, i, k);
   }
   b.at([x, FLOOR, z], turn, () => {

@@ -6,6 +6,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, uv, texture, vec2, vec3, float, step, abs, mix, sin, normalGeometry, positionWorld, normalWorldGeometry, hash, uniform } from './tsl';
 import type { LookCtx } from './surface';
+import { priceCard } from './price';
 
 export type SignStyle = 'neon' | 'box' | 'paint';
 
@@ -23,6 +24,8 @@ export interface SignSpec {
   /** board colour (box and paint) */
   bg?: string;
   font?: 'song' | 'kai';
+  /** Brush numeral on a fruit seller's card, in dollars. */
+  cost?: 1 | 2 | 3 | 4;
 }
 
 /** The city's sign vocabulary. Traditional characters, as Hong Kong writes them. */
@@ -153,6 +156,13 @@ export const SIGNS: SignSpec[] = [
   { id: 'electric', text: '電器', gloss: 'electrical goods', style: 'neon', vertical: true, fg: '#7aa8ff' },
   { id: 'watch', text: '鐘錶', gloss: 'clocks and watches', style: 'box', vertical: true, fg: '#101418', bg: '#f0d64a' },
   { id: 'fortune', text: '福', gloss: 'good fortune', style: 'paint', fg: '#f3c84c', bg: '#b01610', font: 'kai' },
+  { id: 'tray-oranges', text: '鮮橙', gloss: 'fresh oranges', style: 'paint', fg: '#c3211a', bg: '#f8df9b', font: 'kai', cost: 2 },
+  { id: 'tray-melons', text: '西瓜', gloss: 'watermelon', style: 'paint', fg: '#161925', bg: '#ff9c63', font: 'kai', cost: 3 },
+  { id: 'tray-greens', text: '菜心', gloss: 'choy sum', style: 'paint', fg: '#c22924', bg: '#fbf4cb', font: 'kai', cost: 1 },
+  { id: 'tray-tomatoes', text: '番茄', gloss: 'tomatoes', style: 'paint', fg: '#271b20', bg: '#fccc59', font: 'kai', cost: 2 },
+  { id: 'tray-mangoes', text: '芒果', gloss: 'mangoes', style: 'paint', fg: '#c62920', bg: '#fffbd9', font: 'kai', cost: 4 },
+  { id: 'tray-garlic', text: '蒜頭', gloss: 'garlic', style: 'paint', fg: '#2c2226', bg: '#fbca92', font: 'kai', cost: 3 },
+  { id: 'tray-bowls', text: '瓷碗', gloss: 'china bowls', style: 'paint', fg: '#d62624', bg: '#ffe98f', font: 'kai', cost: 3 },
 ];
 
 export interface SignRect { u: number; v: number; du: number; dv: number; aspect: number; spec: SignSpec; r: number; g: number; b: number }
@@ -241,6 +251,7 @@ export class SignAtlas {
     // (by height, tallest first, and of those the widest: shelves of boards of one height waste least)
     ctx.font = EN_FONT;
     const boxes = specs.map(s => {
+      if (s.cost) return { s, m: 0, w: 118, h: 84, x: 0, y: 0 };
       const n = [...s.text].length;
       const m = s.style === 'neon' ? 34 : 22; // margin for the glow or the border
       const w = (s.vertical ? CELL : Math.max(advance(s) * n, s.en ? Math.ceil(ctx.measureText(s.en).width) : 0)) + m * 2;
@@ -301,6 +312,11 @@ export class SignAtlas {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.lineJoin = 'round';
+    if (s.cost) {
+      priceCard(ctx, x, y, s.text, s.cost, s.fg, s.bg!, CJK_FALLBACK);
+      ctx.restore();
+      return;
+    }
     const each = (fn: (ch: string, cx: number, cy: number) => void) => chars.forEach((ch, i) => {
       const cx = s.vertical ? x + w / 2 : x + w / 2 + advance(s) * (i + 0.5 - chars.length / 2);
       const cy = s.vertical ? y + m + CELL * (i + 0.5) : y + (h - (s.en ? EN_ROOM : 0)) / 2;
