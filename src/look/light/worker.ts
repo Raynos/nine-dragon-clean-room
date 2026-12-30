@@ -37,8 +37,12 @@ let line: Promise<void> | null = null;
 const side: { age: number; askew?: Askews; boxes: Boxes | null; covers: Boxes | null; lamps: Float32Array; readonly round: Map<number, Float32Array> } = { age: 0, boxes: null, covers: null, lamps: new Float32Array(0), round: new Map() };
 /** The walls, with their index: 18 MB for the city. Both ask about the same ones, and share them */
 const walled = (at: Float32Array | undefined, had: Boxes | null | undefined): Boxes => (!at ? had! : had && had.at.length === at.length && had.at.every((n, i) => n === at[i]) ? had : new Boxes(at));
+function opened(q: Ask & { do: 'open' }, own: Boxes | null | undefined, other: Boxes | null | undefined): Boxes {
+  const at = q.boxes && readWalls(q.boxes, q.reuse, own?.at);
+  return own && at === own.at ? own : walled(at, other);
+}
 function aside(q: Ask): void {
-  if (q.do === 'open') { side.age = q.age; side.boxes = walled(q.boxes && readWalls(q.boxes, q.reuse, side.boxes?.at), boxes); side.lamps = q.lamps; side.round.clear(); }
+  if (q.do === 'open') { side.age = q.age; side.boxes = opened(q, side.boxes, boxes); side.lamps = q.lamps; side.round.clear(); }
   else if (q.do === 'boxes') { side.boxes = walled(q.boxes, boxes); touched(side.round, side.lamps, q.where); }
   else if (q.do === 'askew') { side.askew = new Askews(q.walls); side.round.clear(); }
   else if (q.do === 'covers') side.covers = new Boxes(q.boxes);
@@ -51,7 +55,7 @@ onmessage = ({ data: q }: MessageEvent<Ask>): void => { if (q.aside) { aside(q);
 const breaks = (e: unknown): void => { setTimeout(() => { throw e; }); };
 
 async function does(q: Ask): Promise<void> {
-  if (q.do === 'open') { age = q.age; boxes = walled(q.boxes && readWalls(q.boxes, q.reuse, boxes?.at), side.boxes); walls = boxes.at; lamps = q.lamps; round.clear(); if (q.quick) return; /* (the wide grid of the list before stays: the near one is made first and takes its sky from it) */ if (coarse && fine) { coarse.stand(boxes); fine.stand(boxes); } else { coarse = new Baker(q.coarse, boxes, round); fine = new Baker(q.fine, boxes, round, coarse); } }
+  if (q.do === 'open') { age = q.age; boxes = opened(q, boxes, side.boxes); walls = boxes.at; lamps = q.lamps; round.clear(); if (q.quick) return; /* (the wide grid of the list before stays: the near one is made first and takes its sky from it) */ if (coarse && fine) { coarse.stand(boxes); fine.stand(boxes); } else { coarse = new Baker(q.coarse, boxes, round); fine = new Baker(q.fine, boxes, round, coarse); } }
   else if (q.do === 'boxes') {
     boxes = walled(q.boxes, side.boxes); walls = boxes.at; fine?.stand(boxes); coarse?.stand(boxes); touched(round, lamps, q.where);
   } else if (q.do === 'bake') { const b = await first.of(q, age, walls, lamps, coarse!, fine!); send({ did: 'bake', age, which: q.which, ...b }, [b.lamps.buffer, b.bounce.buffer, b.way.buffer]); }

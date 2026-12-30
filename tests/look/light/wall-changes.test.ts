@@ -32,3 +32,15 @@ it('never uses a neighbouring gap or a different buffer as an old wall', () => {
   expect(r.message.boxes).toEqual(Float32Array.of(2, 3, 4, 5, 6, 3, 4, 5));
   expect(readWalls(r.message.boxes, r.message.reuse, first.message.boxes)).toEqual(Float32Array.of(6, 7, 1, 2, 3, 4, 5, 6, 3, 4, 5));
 });
+
+it('keeps the worker index through lamp changes and rebuilds it for a permutation', () => {
+  const a = Float32Array.of(0, 1, 2), b = Float32Array.of(3, 4, 5);
+  const first = sendWalls([a, b]), old = first.message.boxes;
+  const same = sendWalls([a.subarray(0, 1), a.subarray(1), b], first.sent).message;
+  expect(readWalls(same.boxes, same.reuse, old)).toBe(old);
+  const moved = sendWalls([b, a], first.sent).message;
+  expect(moved.boxes).toHaveLength(0);
+  expect(readWalls(moved.boxes, moved.reuse, old)).toEqual(Float32Array.of(3, 4, 5, 0, 1, 2));
+  const gone = sendWalls([a], first.sent).message;
+  expect(readWalls(gone.boxes, gone.reuse, old)).toEqual(a);
+});

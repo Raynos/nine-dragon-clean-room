@@ -32,7 +32,10 @@ export function sendWalls(rows: readonly Float32Array[], previous?: SentWalls): 
 /** Pairs of [old offset or -1 for fresh data, end in the new list]. */
 export function readWalls(boxes: Float32Array, reuse?: Int32Array, previous?: Float32Array): Float32Array {
   if (!reuse) return boxes;
-  const out = new Float32Array(reuse[reuse.length - 1]!);
+  const size = reuse[reuse.length - 1]!;
+  // Changing only the lamps leaves every old row at its own offset.
+  if (!boxes.length && previous?.length === size && reuse.every((v, i) => i % 2 === 1 || v === (reuse[i - 1] ?? 0))) return previous;
+  const out = new Float32Array(size);
   for (let i = 0, at = 0, fresh = 0; i < reuse.length; i += 2) {
     const from = reuse[i]!, end = reuse[i + 1]!, n = end - at;
     if (from === -1) {
