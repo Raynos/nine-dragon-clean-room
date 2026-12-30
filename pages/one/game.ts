@@ -235,7 +235,7 @@ export class OneGame implements PlayedGame {
     cam.aims = aiming;
     p?.draw?.(dt, k);
     const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null;
-    const lens: Lens = this.viewpoint.lens(bowLens(fight.fighter.arc, feet, cam, given),cam,feet,dt,hero.grounded,c.aspect);
+    const lens: Lens = this.viewpoint.lens(bowLens(fight.fighter.arc, feet, cam, given),cam,feet,dt,hero.grounded,c.aspect,wish?.gaze);
     // (no post between the lens and him, or those he fights)
     { const { foe, also } = framing, by = fight.fighting ? foe?.pos : undefined; looksPast(dt, given === null && !this.viewpoint.inside, feet, by, by && also?.pos); }
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
@@ -251,7 +251,7 @@ export class OneGame implements PlayedGame {
       st.lookAt = lead?.lookAt ?? null;
       st.gaze = lead?.gaze ?? null;
       if (lead?.face) st.face = { ...lead.face, ...st.face };
-      this.body.draw(gone, feet, this.contact.deck ?? this.deck, k);
+      this.body.draw(gone, feet, this.contact.deck ?? this.deck, k, this.viewpoint.bearing(hero.facing));
       st.face = feel;
     }
     if (this.viewpoint.inside) this.inside.show(this.him);

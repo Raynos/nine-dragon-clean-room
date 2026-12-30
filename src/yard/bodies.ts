@@ -89,7 +89,7 @@ export class HeroBody {
       this.hurt = 0; this.power = TAKES[e.how]; this.from = far > 0.05 ? Math.atan2(p.x - me.x, p.z - me.z) : fight.hero.facing;
     });
   }
-  draw(dt: number, feet: Vec, deck: Deck | null = null, k = 1): void {
+  draw(dt: number, feet: Vec, deck: Deck | null = null, k = 1, bearing?: number): void {
     const { st, fight } = this, { hero: h, fighter } = fight, a = fighter.act;
     this.hurt += dt; this.wards = fighter.parrying > 0 ? this.wards + dt : 0; this.lain = fighter.down ? this.lain + dt : 0;
     // The controller keeps some speed into a wall to permit a sliding
@@ -100,7 +100,7 @@ export class HeroBody {
     st.pos.x = feet.x; st.pos.y = feet.y - M.bodySkin; st.pos.z = feet.z; // (a body rides its skin's width over the floor; its soles do not)
     this.footing.step(this.body, h.grounded ? deck : null, st.pos, k);
     const wet = h.grounded ? (h as { wade?: number }).wade ?? 1 : 1; // (in water he strides as far as he gets; only move/climber.ts knows water)
-    st.facing = h.facing; st.vel.x = h.vel.x * wet; st.vel.y = h.vel.y; st.vel.z = h.vel.z * wet; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
+    st.facing = bearing ?? h.facing; st.vel.x = h.vel.x * wet; st.vel.y = h.vel.y; st.vel.z = h.vel.z * wet; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
     if (this.blocked >= .07) st.vel.x = st.vel.z = 0;
     st.wind = h.st === 'glide' || h.st === 'dive' ? draftAt(feet, h.place.rising(feet), this.air) : null;
     // beaten he sinks to a knee and stays down; floored by a blow he lies the way it threw him, and is up again when his time on the ground ends

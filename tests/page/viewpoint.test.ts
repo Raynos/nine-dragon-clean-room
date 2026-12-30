@@ -48,3 +48,41 @@ it('explains the switch in the normal settings without adding a disc', () => {
   expect(rows).toMatch(/double.tap/i);
   expect(rows).toMatch(/right stick/i);
 });
+
+it('turns the suspended shoulders toward the gaze without changing the route or planted feet', () => {
+  const view = new Viewpoint();
+  expect(view.bearing(.8)).toBe(.8);
+  view.toggle();
+  for (const mode of ['move','glide','dive','glide','move'] as const) {
+    view.begin(mode,true,false);
+    const lens = view.lens(null,cam,feet,1/30,false,.46);
+    for (const heading of [-5,-1,0,1,4,8]) {
+      const turn = view.bearing(heading);
+      if (mode === 'move') expect(turn).toBe(heading);
+      else expect(Math.cos(turn-lens.look.yaw)).toBeLessThan(-.96);
+    }
+  }
+});
+
+it('takes a manual swipe at the exact current pitch on rising or diving', () => {
+  for (const hz of [20,30,60,120]) {
+    const view = new Viewpoint(), orbit = { ...cam,pitch:-.1 };
+    view.toggle();
+    view.begin('glide',true,false);
+    const lens = (guide?: number | null) => view.lens(null,orbit,feet,1/hz,false,1.6,guide).look.pitch;
+    let last = lens();
+    for (const guide of [.56,-.58]) {
+      for (let i=0;i<hz;i++) {
+        const p = lens(guide);
+        expect(Math.abs(p-last)*hz).toBeLessThan(2);
+        last = p;
+      }
+      expect(last).toBeCloseTo(orbit.pitch+guide,2);
+      orbit.pitch += .07;
+      expect(lens(null)).toBeCloseTo(last+.07,5);
+      expect(lens()).toBeCloseTo(last+.07,5);
+      last += .07;
+    }
+    expect(orbit.yaw).toBe(cam.yaw);
+  }
+});

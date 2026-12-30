@@ -448,6 +448,28 @@ it.each([1.6, 390 / 844])('keeps the chest in frame through the bottom turn at a
   }
 });
 
+it('looks up for the kites, down the well in a plunge and frees the eyes on a turn', async () => {
+  const { d, h } = await opening();
+  const hero = Object.assign(h, { people: [] });
+  const cam = { yaw:0,handsOff:3,leads(dyaw:number){ this.yaw+=dyaw; } };
+  const game = { hero,cam,hand:d.pad } as unknown as Game;
+  let ride!: Playing;
+  expect(rideWind({ game,plays:p=>{ride=p;return true;} })).toBe(true);
+  try {
+    for(let j=0;j<318;j++) {
+      if (j===189) d.pad.tap('dodge');
+      if (j===226) d.pad.tap('jump');
+      if (j===253) cam.handsOff = 0;
+      if (j===254) cam.handsOff = 3;
+      d.tick();
+      ride.tick(M.tick);
+      if (j===90) expect(ride.shot!.gaze).toBeGreaterThan(.43);
+      if (j===235) expect(ride.shot!.gaze).toBeLessThan(-.39);
+      if (j>=253) expect(ride.shot!.gaze).toBeNull();
+    }
+  } finally { ride.stop(); d.remove(); d.place.phys.world.free(); }
+});
+
 it('hands him the lens without a vertical jolt when he turns in the middle of a catch', async () => {
   const { d, h } = await opening();
   const hero = Object.assign(h, { people: [] });

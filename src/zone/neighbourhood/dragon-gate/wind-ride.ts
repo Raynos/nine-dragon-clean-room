@@ -24,7 +24,7 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
   const square = showIn(game.scene);
   let cue: string | undefined;
   let rise = false, pull = false, back = false, fastest = 0;
-  const shot = { boom: 1, rise: 0, tilt: 0, vista: false };
+  const shot = { boom: 1, rise: 0, tilt: 0, vista: false, gaze: 0 as number | null };
   const out = angDiff(-1.09, cam.yaw);
   const ride: Playing = {
     hands: 'all', shot,
@@ -57,6 +57,11 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
       const sky = .116 * smooth(1.39, 3.41, t) * (1 - smooth(5.07, 6.81, t));
       const tilt = plunge ? .22 - .34 * smooth(-6, 12, -hero.vel.y) : (sky - .21 * smooth(5.43, 7.27, t)) * flying;
       shot.tilt = damp(shot.tilt, aimed ? 0 : tilt, wind.lifting ? 2.45 : 6, dt);
+      // From under the canopy he has to lift his gaze earlier to see
+      // the two ribbons, then find the catch net and the market below.
+      const ribbons = .56 * smooth(.08,1.14,t) * (1-smooth(1.73,3.07,t));
+      const market = .47 * smooth(5.3,7.36,t) * (1-smooth(8.32,10.25,t));
+      shot.gaze = aimed ? null : plunge ? .42 - 1.1 * smooth(-4,14,-hero.vel.y) : ribbons + 1.86*sky - market;
       if (!aimed) {
         // Let the shoulder clear the viewer's post before swinging
         // around it. A fast immediate turn can lose him on a phone.
