@@ -429,15 +429,15 @@ export class Dress {
     /* (only now, when no picture has it any more: it gives shapes back whose corners the page has given up (uploaded.ts). While they were still drawn, three sent them again, empty, and the chip threw the whole picture away) */ looks.end?.(); yield; this.undresses(looks); /* (its shapes were given up when they came in: whoever comes back has them drawn again) */ this.lets(card.id); const shapes: THREE.BufferGeometry[] = []; group.traverse((o) => { const g = (o as THREE.Mesh).geometry; if (g) shapes.push(g); }); yield; for (const g of shapes) { g.dispose(); yield; } for (const o of own) { o.dispose(); yield; } if (body) { yield* body.removing(); yield; } this.all.delete(card.id); if (this.ended) return true; this.air.power.leaves(card.id); this.relit(); return true;
   }
   /** What of the city this district hides: it stands in the light's way no longer, or walls that nobody sees would shade its shops */
-  private bareOf(card: Card): readonly Turned[] {
+  private bareOf(card: Card): readonly number[] {
     let is = this.bare.get(card.id);
     if (is) return is;
     const covers = [...card.covers ?? [], ...card.gone ?? []];
-    is = covers.length ? (this.blocks ??= new Blocks(this.city.stands)).near(card.box, 60, covers) : [];
+    is = covers.length ? (this.blocks ??= new Blocks(this.city.stands)).indices(card.box, 60, covers) : [];
     this.bare.set(card.id, is);
     return is;
   }
-  private readonly bare = new Map<string, readonly Turned[]>(); private blocks: Blocks | null = null;
+  private readonly bare = new Map<string, readonly number[]>(); private blocks: Blocks | null = null;
   /** The power of one district goes, street after street, or comes back. False while the day is so bright in it that a third of its lamps are out anyway (in the deep streets they burn at noon) */
   power(id: string, on: boolean, secs?: number): boolean {
     const q = this.all.get(id), { light, power } = this.air; if (!q || typeof q === 'string' || !q.streets) return false; const { min, max } = q.card.box; const n = q.looks.lamps.length; if (!on && secs === undefined && (q.first < 0 || !n || light.burns.subarray(q.first, q.first + n).reduce((a, b) => a + b, 0) < n * 0.67)) return false;
@@ -458,13 +458,25 @@ export class Dress {
     try { while (r.again && !this.ended) { r.again = r.old = false; const changes = await between(this.relists()); if (!this.ended && !r.old) changes(); } } catch (e) { console.warn('the lamps stay as they were listed before:', e); /* (whoever waits for them comes in without) */ for (const q of this.all.values()) if (typeof q !== 'string') q.dark = false; } finally { this.relisting = null; }
   }
   private *relists(): Generator<undefined, () => void> {
-    /* (whoever has just come and has no streets yet asks for a list of its own in a picture or two: `relit`. Until then it stays dark) */ const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.streets), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 }, firsts: number[] = [], lamps: Source[] = [], solids: Turned[] = [], bare = new Set<Turned>();
+    /* (whoever has just come and has no streets yet asks for a list of its own in a picture or two: `relit`. Until then it stays dark) */ const all = [...this.all.values()].filter((q): q is In => typeof q !== 'string' && !!q.streets), of = (l: Looks): Vec => l.at ?? { x: 0, y: 0, z: 0 }, firsts: number[] = [], lamps: Source[] = [], solids: Turned[] = [];
+    const { stands } = this.city, bare = new Uint8Array(stands.length);
     for (const q of all) {
       const { looks, streets } = q, a = of(looks); firsts.push(lamps.length);
-      /* (a district's candles come after its own lamps, whose places it knows) */ lamps.push(...(q.lights ??= [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length && !l.spare ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside, few: 'few' in l ? l.few : undefined }; }))); yield; for (const s of looks.solids) solids.push(placed(s, a)); yield; for (const b of this.bareOf(q.card)) bare.add(b); yield;
+      /* (a district's candles come after its own lamps, whose places it knows) */ lamps.push(...(q.lights ??= [...looks.lamps, ...candleLamps(looks.candles ?? [])].map((l, i) => { const at = [l.at[0] + a.x, l.at[1] + a.y, l.at[2] + a.z] as const; return { at, circuit: i < looks.lamps.length && !l.spare ? circuitAt(streets!, at) : streets!.candles, colour: l.colour, power: l.power, reach: l.reach, inside: l.inside, few: 'few' in l ? l.few : undefined }; }))); yield; for (const s of looks.solids) solids.push(placed(s, a)); yield; for (const i of this.bareOf(q.card)) bare[i] = 1; yield;
     }
     /* (its rooms are open as soon as it is on this list, as its walls are gone: the light is reckoned a moment before both change in the picture) */ const rooms = new Set(all.map(({ card }) => roomOf(card.id))), there = (b: BoxCol): boolean => (b.room && rooms.has(b.room) ? !!b.since : this.city.there(b));
-    const { stands } = this.city, list: Turned[] = []; for (let i = 0; i < stands.length; i++) { if (i % 8000 === 7999) yield; if (!bare.has(stands[i]!) && there(stands[i]!)) list.push(stands[i]!); } for (const s of solids) list.push(s); yield;
+    // A district hides the same entries of the city's file each time.
+    // Mark these by index once per list instead of asking a set of houses
+    // about every one of the hundred thousand boxes.
+    const list = new Array<Turned>(stands.length + solids.length);
+    let n = 0;
+    for (let i = 0; i < stands.length; i++) {
+      if (i % 8000 === 7999) yield;
+      if (!bare[i] && there(stands[i]!)) list[n++] = stands[i]!;
+    }
+    for (const s of solids) list[n++] = s;
+    list.length = n;
+    yield;
     const changes = yield* this.air.light.relisted(list, [...lamps, ...SPARE, KEY, ...this.beside]); return () => { for (const [i, q] of all.entries()) { q.first = firsts[i]!; q.dark = false; } changes(); this.spare = lamps.length; };
   }
 

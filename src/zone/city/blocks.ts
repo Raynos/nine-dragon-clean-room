@@ -38,6 +38,12 @@ export class Blocks {
   /** Those whose middle is nearer than `m` to the district, in file order.
    * Cull by the district's covers before sorting the light occluders. */
   near(district: Box, m: number, covers?: readonly Box[]): Turned[] {
+    return this.entries(district, m, covers).map(q => q.b);
+  }
+  indices(district: Box, m: number, covers: readonly Box[]): number[] {
+    return this.entries(district, m, covers).map(q => q.no);
+  }
+  private entries(district: Box, m: number, covers?: readonly Box[]): { b: Turned; no: number }[] {
     if (covers && !covers.length) return [];
     const out: { b: Turned; no: number }[] = [];
     for (const { box, its } of this.all.values()) if (touches(box, district, m)) {
@@ -49,6 +55,6 @@ export class Blocks {
         if (away(q.b, district) < m) out.push(q);
       }
     }
-    return out.sort((a, b) => a.no - b.no).map((q) => q.b);
+    return out.sort((a, b) => a.no - b.no);
   }
 }

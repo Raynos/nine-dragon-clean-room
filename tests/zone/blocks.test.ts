@@ -21,6 +21,8 @@ it('filters the lamp occluders by the original turned house, including a cut pie
     { min: { x: 81, y: 8, z: 3 }, max: { x: 83, y: 12, z: 7 } },
   ];
   expect(blocks.near(box, 60, covers)).toEqual([first, turned, split]);
+  expect(blocks.indices(box, 60, covers)).toEqual([0, 2, 3]);
+  expect(new Blocks([split, standing, first, turned, split]).indices(box, 60, covers)).toEqual([0, 2, 3, 4]);
   expect(blocks.near(box, 52, covers)).toEqual([turned, split]);
   expect(blocks.near(box, 60, [])).toEqual([]);
 });
