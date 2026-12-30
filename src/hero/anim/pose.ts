@@ -5,7 +5,7 @@
 // origin, facing +Z, left is +X).
 import { Quaternion, Vector3, Euler } from 'three/webgpu';
 import type { Rig, Side } from '../skeleton';
-import type { Contact } from '../state';
+import type { Contact, SwordSpace } from '../state';
 import { clamp } from '../rng';
 
 const SIDES: Side[] = ['L', 'R'];
@@ -360,7 +360,7 @@ export class Solver {
    * The fingers, wrist and elbow keep their grip and bend. At the top of
    * the wind-up the blade lifts. In the follow-through it runs forward
    * along the wall. */
-  checkedCut(left: number, right: number, blade: number): void {
+  private checkedCut(left: number, right: number, blade: number): void {
     this.regrasp(0);
     const { id, wq, wp, localQ } = this;
     const at = wp[id.armR], h = id.handR;
@@ -402,6 +402,91 @@ export class Solver {
     }
     const parent = wq[id.clavR];
     localQ[id.armR].premultiply(_q2.copy(parent).invert().multiply(_q).multiply(parent));
+  }
+  /** Set the hands after the upper-body blend. A point pressed against
+   * the wall runs up it, retaining the lateral stroke and full length.
+   * In a corner the free hand tucks in, too. */
+  shortCut(room: SwordSpace, blade: number): void {
+    const { left, right, front } = room;
+    if (left !== Infinity || right !== Infinity) this.checkedCut(left,right,blade);
+    this.regrasp(0);
+    const { id, wq, wp, localQ, want, pole, to } = this;
+    const l = id.handL, e = id.foreL;
+    if (wp[l].z > front-.096 || wp[e].z > front-.065 || wp[l].x > left-.1 || wp[l].x < .1-right || wp[e].x > left-.064 || wp[e].x < .064-right) {
+      to.copy(wp[l]);
+      to.z = Math.min(to.z,front-.11);
+      to.x = clamp(to.x,.1-right,left-.1);
+      pole.subVectors(wp[e],wp[id.armL]);
+      this.tuck(wp[id.armL],room);
+      want.copy(wq[l]);
+      this.ik(id.armL,e,wp[id.armL],to,pole,this.upper,this.fore,wq[id.clavL]);
+      localQ[l].copy(wq[e]).invert().multiply(want);
+    }
+    const a = id.armR, f = id.foreR, h = id.handR;
+    const grip = _a.copy(this.gripAt.R).applyQuaternion(wq[h]).add(wp[h]);
+    const from = _c.set(0,1,0).applyQuaternion(this.gripLocal.R).applyQuaternion(wq[h]);
+    if (wp[h].x < left-.042 && wp[h].x > .042-right && grip.z < front-.076 && grip.z+blade*from.z < front
+      && wp[f].z < front-.075 && wp[f].x < left-.067 && wp[f].x > .067-right) return;
+    // He draws the hilt towards his right hip when the wall reaches
+    // his forearm. Reserve room for the wrist behind the knuckles.
+    const pull = Math.max(0,grip.z-front+.093);
+    grip.z -= pull;
+    grip.x = clamp(grip.x-.35*pull,.113-right,left-.113);
+    // Near the limit of reach, his elbow can give without changing
+    // the direction of the stroke. Closer in, roll the point upwards.
+    const give = smooth((front-.84)/.54)*Math.max(0,grip.z+blade*from.z-front);
+    grip.z -= give;
+    const z = Math.min((front-grip.z)/blade,from.z);
+    const radius = Math.sqrt(Math.max(0,1-z*z));
+    const lift = radius-Math.hypot(from.x,from.y);
+    const x = clamp((1-.1*lift)*from.x, (-right-grip.x)/blade,(left-grip.x)/blade);
+    const y = Math.sqrt(Math.max(0,radius*radius-x*x)) * (z>from.z-1e-5 && from.y<0 ? -1 : 1);
+    want.setFromUnitVectors(from,_b.set(x,y,z).normalize()).multiply(wq[h]);
+    to.copy(this.gripAt.R).applyQuaternion(want).negate().add(grip);
+    to.z = Math.min(to.z,front-.057);
+    // When his wrist approaches his shoulder, bring it below the
+    // shoulder before his elbow can fold back on itself.
+    const space = Math.hypot(to.x-wp[a].x,to.z-wp[a].z);
+    const bend = .224-2.2*Math.max(0,space-.152);
+    to.y -= smooth((pull+give)/.123)*Math.max(0,to.y-wp[a].y+bend)*smooth((wp[a].y+.49-to.y)/.32);
+    pole.subVectors(wp[f],wp[a]);
+    const press = smooth((pull+give)/.19);
+    pole.x -= .36*press; pole.y -= .4*press; pole.z -= .58*press;
+    this.tuck(wp[a],room);
+    this.ik(a,f,wp[a],to,pole,this.upper,this.fore,wq[id.clavR]);
+    localQ[h].copy(wq[f]).invert().multiply(want);
+  }
+  /** The elbow can turn on a circle between the shoulder and wrist.
+   * Where that circle crosses a wall, try both intersections. Keep the
+   * least turn which clears all three faces, without stretching a bone. */
+  private tuck(at: Vector3, { left, right, front }: SwordSpace): void {
+    const { to, pole, upper, fore } = this;
+    const n = _n.subVectors(to,at);
+    const d = clamp(n.length(),Math.abs(upper-fore)+1e-4,(upper+fore)*.9995);
+    n.normalize();
+    const a = (d*d+upper*upper-fore*fore)/(2*d), radius = Math.sqrt(Math.max(0,upper*upper-a*a));
+    const along = _u.copy(pole).addScaledVector(n,-n.dot(pole)).normalize();
+    const across = _m.crossVectors(n,along);
+    const cx = at.x+a*n.x, cz = at.z+a*n.z;
+    let best = Infinity, x = 1, y = 0;
+    const test = (c: number, s: number) => {
+      const aim = cx+radius*(c*along.x+s*across.x), z = cz+radius*(c*along.z+s*across.z);
+      const error = Math.max(0,aim-left+.064,.064-right-aim,z-front+.07)+.0001*(1-c);
+      if (error < best) { best = error; x = c; y = s; }
+    };
+    test(1,0);
+    if (best === 0 || radius < .001) return;
+    const edge = (p: number, q: number, target: number) => {
+      const mag = Math.hypot(p,q);
+      if (mag<.001 || !Number.isFinite(target)) return;
+      const c = clamp(target/(radius*mag),-1,1), s = Math.sqrt(Math.max(0,1-c*c));
+      test((p*c-q*s)/mag,(q*c+p*s)/mag);
+      test((p*c+q*s)/mag,(q*c-p*s)/mag);
+    };
+    edge(along.x,across.x,left-.064-cx);
+    edge(along.x,across.x,.064-right-cx);
+    edge(along.z,across.z,front-.07-cz);
+    pole.copy(along).multiplyScalar(x).addScaledVector(across,y);
   }
   /** The bones above the hips have been turned since the solve: where they are now, and the left hand laid back on the shaft in the right, by `w` */
   regrasp(w: number): void {

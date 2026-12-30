@@ -914,12 +914,22 @@ export class Animator {
         h.pinch = (.603 + .19 * forward) * drive;
       }
     }
+    // Shorten the lunge as the front boot meets the wall. His weight
+    // stays back far enough for the shoulder to come through above it.
+    const limit = st.elbowRoom?.front ?? Infinity;
+    if (limit < .93) {
+      const set = ease(clamp((p.hips.z-.01)/.26,0,1));
+      p.hips.z = Math.min(p.hips.z,limit-.329-.197*set);
+      p.footL.pos.z = Math.min(p.footL.pos.z,limit-.19);
+      p.footR.pos.z = Math.min(p.footR.pos.z,limit-.19);
+      p.handL.pos.z = Math.min(p.handL.pos.z,limit-.18);
+    }
     S.solve(p, st.contact?.leftSleeve, dt, st.facing);
     const on = both ? S.grasp() : 0;
     // The draw runs along the scabbard. The folded umbrella rides the
     // wrist arc above. Smoothing either wrist again loses the clearance.
     this.flow.upper(S.localQ, dt, keeps || this.divingGrip || (!!blade && this.closing > .3), inBlow && !!st.clip);
-    if (st.elbowRoom) S.checkedCut(st.elbowRoom.left, st.elbowRoom.right, (SWORD.guard+SWORD.blade)*s);
+    if (st.elbowRoom) S.shortCut(st.elbowRoom,(SWORD.guard+SWORD.blade)*s);
     this.held = on > 0 ? Math.min(1, this.held + dt / BLEND.over) : 0;
     if (both) { S.regrasp(on * this.held); this.flow.keep(S.localQ, this.arms, dt); }
     // the eyes: aimed on their own at `gaze`, else they lead the head a little

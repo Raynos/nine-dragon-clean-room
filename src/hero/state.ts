@@ -116,6 +116,9 @@ export interface Contact {
   curl?: number;
 }
 
+/** Metres available to the jian in person space, Infinity on open sides. */
+export interface SwordSpace { left: number; right: number; front: number }
+
 export interface HeroState {
   /** The two hands on a long shaft, timed by the live portion of the blow. */
   pole?: { move: 'ready' | 'guard' | 'cut' | 'thrust' | 'sweep'; load: number; strike: number; weight: number; arc?: number };
@@ -179,8 +182,8 @@ export interface HeroState {
   peering?: number;
   /** How far he brings a drawn point across his coat in a narrow space. */
   guardRoom?: number;
-  /** Metres of clear space for the blade on either side of his body. */
-  elbowRoom?: { left: number; right: number };
+  /** Room for the blade through the swing and its recovery. */
+  elbowRoom?: SwordSpace;
   /**
    * What the right hand has in it for good, and so how it is carried: 'chopper' low at the side, up and ready when `armed`;
    * 'long' a long gun across the body in both hands, lower and forward when `armed`; 'kettle' hanging at the side and

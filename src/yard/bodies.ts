@@ -72,19 +72,20 @@ export class HeroBody {
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private hurt = Infinity; private from = 0; private power = 0; private wards = 0; private lain = 0;
   private readonly near = new Vector3(); private readonly far = new Vector3();
-  private readonly room = { left: 0, right: 0 };
+  private readonly room = { left: 0, right: 0, front: 0 };
   private recover = 0;
   /** Room on either side while the sword is out, including the return
    * to rest after a draw cut. Spare the probes when nobody is swinging. */
   private elbowRoom(dt: number): HeroState['elbowRoom'] {
     const { st, fight } = this, a = fight.fighter.act;
     if (a) {
-      this.recover = a.weapon === 'jian' && !a.kill && !a.grab && (a.move.wide || a.move.id === 'thrust') ? .4 : 0;
+      // Return to guard takes longer than the move's input lockout.
+      this.recover = a.weapon === 'jian' && !a.kill && !a.grab && (a.move.wide || a.move.id === 'thrust') ? .72 : 0;
     } else if (this.recover > 0) this.recover -= dt;
     if (this.recover <= 0 || !st.armed || !st.travelling || (!a && (st.action || st.clip))) return;
-    const c = Math.cos(st.facing), s = Math.sin(st.facing), p = st.pos;
+    const c = Math.cos(st.facing), s = Math.sin(st.facing), p = st.pos, y = p.y+1.1+M.bodySkin;
     const side = (k: number) => {
-      const h = fight.phys.cast(p.x,p.y+1.1,p.z,c*k,0,-s*k,1.74);
+      const h = fight.phys.cast(p.x,y,p.z,c*k,0,-s*k,1.74);
       if (!h || h.t < .1) return Infinity;
       const follow = a?.move.wide && (a.move.id === 'back cut' ? -1 : 1) === k;
       const t = a && follow ? a.t - a.move.wind : -1;
@@ -96,7 +97,9 @@ export class HeroBody {
     };
     this.room.left = side(1);
     this.room.right = side(-1);
-    return this.room.left !== Infinity || this.room.right !== Infinity ? this.room : undefined;
+    const h = fight.phys.cast(p.x,y,p.z,s,0,c,2.14);
+    this.room.front = h && h.t>.1 ? Math.max(.26,h.t-.011) : Infinity;
+    return this.room.front !== Infinity || this.room.left !== Infinity || this.room.right !== Infinity ? this.room : undefined;
   }
   /** Bring the blade inside before it reaches a wall or a counter.
    * Probe at knuckle height on the right and allow part of the stride

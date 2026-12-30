@@ -80,3 +80,48 @@ it('each mark on a long wall lands within a hand of the actual swept point', asy
   expect(impacts).toHaveLength(3);
   expect(Math.max(...impacts), impacts.join(' ')).toBeLessThan(.135);
 });
+
+// The long thrust used to put even the shoulder and planted boot through
+// the kiosk, despite the physics correctly stopping his body a step short.
+it.each([
+  [1,.35,.35,false], [2,.95,Infinity,true], [3,1.5,.85,false],
+] as const)('steps into a dead end without putting either arm, boot or the blade through it (%i ticks)', async (stride,distance,width,heavy) => {
+  const walls = [box(0,52,-distance-.1,5,2,.1)];
+  if (Number.isFinite(width)) for (const s of [-1,1]) walls.push(box(s*(width+.1),52,0,.1,2,6));
+  const r = await ring({ level:5, boxes:walls });
+  try {
+    const b = new HeroBody(r.fight, stride===1 ? 'hero' : 'heroPhone');
+    const { body } = b, length = (SWORD.guard+SWORD.blade)*body.body.s;
+    const v = new Vector3(), prior = new Vector3(), seen = new Set<string>();
+    let point=Infinity, flesh=Infinity, side=Infinity, fastest=0;
+    for (let i=-36; i<99; i++) {
+      if (i===0 || (!heavy && (i===19 || i===39))) r.hand.tap(heavy ? 'heavy' : 'attack');
+      r.tick();
+      if ((i+1)%stride) continue;
+      b.draw(M.tick*stride,r.hero.pos);
+      body.group.updateMatrixWorld(true);
+      if (r.fighter.act) seen.add(r.fighter.act.move.id);
+      const grip = body.sockets.gripR.matrixWorld;
+      v.set(0,length,0).applyMatrix4(grip);
+      if (i>=0) {
+        point = Math.min(point,distance+v.z,width-Math.abs(v.x));
+        fastest = Math.max(fastest,v.distanceTo(prior)/(M.tick*stride));
+      }
+      prior.copy(v);
+      if (i<0) continue;
+      for (const name of ['head','armL','armR','foreL','foreR','handL','handR','footL','footR'] as const) {
+        v.setFromMatrixPosition(body.bones[body.rig.id[name]].matrixWorld);
+        flesh = Math.min(flesh,distance+v.z);
+        side = Math.min(side,width-Math.abs(v.x));
+      }
+      v.setFromMatrixPosition(grip);
+      flesh = Math.min(flesh,distance+v.z);
+      side = Math.min(side,width-Math.abs(v.x));
+    }
+    expect([...seen]).toEqual(heavy ? ['draw cut'] : ['cut','back cut','thrust']);
+    expect(point).toBeGreaterThan(0);
+    expect(point).toBeLessThan(.05);
+    expect(Math.min(flesh,side)).toBeGreaterThan(.03);
+    expect(fastest).toBeLessThan(72);
+  } finally { r.fight.phys.world.free(); }
+});
