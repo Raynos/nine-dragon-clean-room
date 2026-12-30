@@ -242,9 +242,15 @@ export class Cane {
   }
 }
 
+// The beads on a worn hat change their count and matrices with the rain,
+// never their material. Share the glass through a change of head detail.
+// A standalone portrait keeps its own material without Worn's fade mask.
+const glass = () => new THREE.MeshPhysicalNodeMaterial({ name: 'head: drops', color: 0x0c0f14, roughness: .04, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .5, envMapIntensity: 3 });
+let wornGlass: THREE.MeshPhysicalNodeMaterial | undefined;
+
 /** water hanging from the rim, not yet fallen */
-export function drops(h: HatShape, count = 150): THREE.InstancedMesh {
-  const g = new THREE.SphereGeometry(1, 10, 8), m = new THREE.MeshPhysicalNodeMaterial({ name: 'head: drops', color: 0x0c0f14, roughness: .04, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .5, envMapIntensity: 3 });
+export function drops(h: HatShape, count = 150, worn = false): THREE.InstancedMesh {
+  const g = new THREE.SphereGeometry(1, 10, 8), m = worn ? wornGlass ??= glass() : glass();
   const mesh = new THREE.InstancedMesh(g, m, count), to = new THREE.Matrix4();
   for (let i = 0; i < count; i++) {
     const a = (i + .5 * rough(i, 2)) / count * 2 * Math.PI - Math.PI, big = Math.abs(rough(i * 1.7, 5)) ** 2, r = .0006 + .0019 * big, long = 1.15 + big * 1.1;

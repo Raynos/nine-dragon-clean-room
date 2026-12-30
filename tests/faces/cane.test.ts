@@ -107,3 +107,13 @@ it('keeps film lighting until play starts, warms every mesh once and never draws
   }
   expect(sectors.size).toBe(16);
 });
+
+it('keeps one glass shader through a worn hat change, with independent droplets', () => {
+  const cut = drops(HAT, 150, true), full = drops(WHOLE, 150, true);
+  expect(cut.material).toBe(full.material);
+  expect(cut.material).not.toBe(drops(HAT).material);
+  expect(cut.instanceMatrix).not.toBe(full.instanceMatrix);
+  expect(cut.instanceMatrix.array).not.toEqual(full.instanceMatrix.array);
+  cut.count = 13;
+  expect(full.count).toBe(150);
+});

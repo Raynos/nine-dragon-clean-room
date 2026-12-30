@@ -134,7 +134,7 @@ export class Person {
       const m = hatMaterial(HAT, cane.wet, head.cane!), hats = [HAT, WHOLE].map((shape) => {
         const one = new THREE.Group(), hat = new THREE.Mesh(hatGeometry(shape, cut), m); hat.castShadow = hat.receiveShadow = true;
         one.add(hat);
-        if (cut !== 'far') { const mesh = drops(shape); cane.beads.push(mesh); one.add(mesh); }
+        if (cut !== 'far') { const mesh = drops(shape, 150, o.worn); cane.beads.push(mesh); one.add(mesh); }
         this.hat.add(one); return one;
       }), hat = hats[0].children[0] as THREE.Mesh;
       hats[1].visible = false; this.hat.position.set(0, look.hat.up, look.hat.back); this.hat.rotation.x = look.hat.tilt; this.skull.add(this.hat);
