@@ -48,6 +48,23 @@ function bridge(home: Camera, view: Lens, k: number, rise: number): Lens {
   };
 }
 
+const roof = { x: -10.06, y: 273.66, z: 114 };
+
+/** From the roof the moving tips span bearings .67 to 1.75 radians.
+ * Follow the second bird only as the first begins to go out. Without
+ * a time the photographer stays still and needs both full wings. */
+export function swallowView(aspect: number, t?: number): Lens {
+  const tall = smooth(1.20, .46, aspect), narrow = smooth(1.60, 1.07, aspect);
+  const aim = t === undefined ? 1.21 : 1.042 + .163 * smooth(3.02,4.4,t) + .19 * smooth(4.84,5.65,t);
+  const follow = t === undefined ? .5 : smooth(3.72, 4.86, t);
+  const span = t === undefined ? .692 : .646;
+  const fov = Math.max(48, Math.min(116, Math.atan(span / Math.max(.33, aspect)) * 360 / Math.PI));
+  return {
+    eye: { ...roof }, look: { yaw: lerp(1.258, aim, narrow), pitch: .069 + tall * (.024 - .052 * follow) },
+    fov, hero: false,
+  };
+}
+
 /** The striped stall, then both swallows over the western ridge.
  * Stay inside the line of lanterns at x -9.5 on the way up and back.
  * If the player has walked round the back of the stall a cloth or a
@@ -59,33 +76,26 @@ export function kiteView(home: Camera, phys: Sweep, aspect: number, silk: Silk |
   // Step inside the foot traffic to follow the occupied hook instead.
   const hook = silk === 'pair' ? null : peg[silk].at;
   const close = hook ? smooth(1.075, .56, aspect) : 0;
-  const x = -10.06 - .93 * close, y = 251.46 - .19 * close, z = hook ? lerp(116.15, hook.z + 2.05, close) : 116.15;
+  const x = roof.x - .93 * close, y = 251.46 - .19 * close, z = hook ? lerp(116.15, hook.z + 2.05, close) : 116.15;
   const stall = hook ? lerp(.988, Math.atan2(x - hook.x, z - hook.z), close) : .988;
   const bend = clear(home.eye, { x, y, z }, phys);
   if (!bend) return null;
   // From street level the upper storeys on the west block both tails.
   // Travel diagonally so the clear roof view also centres the two birds.
-  const height = 273.66 - y, across = 114 - z, length = Math.hypot(height, across);
+  const height = roof.y - y, across = roof.z - z, length = Math.hypot(height, across);
   const high = !hook && phys.sweepBall(M.lensRadius + .04, x, y, z, 0, height / length, across / length, length, G_WORLD | G_SHELL | G_PLATFORM) >= length;
   const tall = smooth(1.20, .46, aspect);
   const field = lerp(39 + 50 * tall, 64, close);
-  // From the roof the moving tips span bearings .67 to 1.75 radians.
-  // Give them the same horizontal space on a tall phone as in a wide
-  // window. Follow the second bird only as the first begins to go out.
-  const narrow = smooth(1.60, 1.07, aspect);
-  const wings = Math.max(48, Math.min(116, Math.atan(.646 / Math.max(.33, aspect)) * 360 / Math.PI));
   const secs = high ? 9.34 : 3.18;
   function at(t: number): Lens {
     const bank = smooth(0, 1.09, t) * (1 - smooth(secs - 1.09, secs, t));
     const up = high ? smooth(1.34, 3.91, t) * (1 - smooth(5.67, 8.24, t)) : 0;
     const head = high ? smooth(1.31, 2.98, t) * (1 - smooth(5.93, 8.1, t)) : 0;
-    const follow = smooth(3.72, 4.86, t);
-    const aim = 1.042 + .163 * smooth(3.02,4.4,t) + .19 * smooth(4.84,5.65,t);
-    const yaw = lerp(stall, lerp(1.258, aim, narrow), head);
+    const sky = swallowView(aspect, t);
     return bridge(home, {
       eye: { x, y: y + up * height, z: z + up * across },
-      look: { yaw, pitch: lerp(-.039, .069 + tall * (.024 - .052 * follow), head) },
-      fov: lerp(field, wings, head), hero: false,
+      look: { yaw: lerp(stall, sky.look.yaw, head), pitch: lerp(-.039, sky.look.pitch, head) },
+      fov: lerp(field, sky.fov, head), hero: false,
     }, bank, bend);
   }
   return { at, secs };

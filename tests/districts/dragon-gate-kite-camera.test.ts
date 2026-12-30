@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { angDiff } from '../../src/core/rng';
 import type { Physics } from '../../src/core/physics';
-import { kiteView } from '../../src/zone/neighbourhood/dragon-gate/approach';
+import { kiteView, swallowView } from '../../src/zone/neighbourhood/dragon-gate/approach';
 import { peg } from '../../src/zone/neighbourhood/dragon-gate/kite-stall';
 import { fall, FireSky, G } from '../../src/districts/dragon-gate/festival-sky';
 
@@ -49,14 +49,14 @@ it.each([false, true])('shows the two silks, clears the roof, tracks the two bur
   if (!phone) expect(sky.fov).toBe(48);
 });
 
-it.each([9/21, 402/874, 3/4, 1, 4/3, 1.6])('holds both wing tips inside an aspect ratio of %s', aspect => {
+it.each([9/21, 402/874, 3/4, 1, 4/3, 1.6].flatMap(aspect => [{ aspect, still: true }, { aspect, still: false }]))('holds both wing tips inside an aspect ratio of $aspect, still $still', ({ aspect, still }) => {
   const sky = new FireSky(aspect < 1);
   sky.both();
   const shot = kiteView(home(aspect < 1), clear, aspect, 'pair')!;
   let left = 0, right = 0;
   for (let i = 0; i < 70; i++) {
     const at = 3.85 + i/60;
-    const { eye, look, fov } = shot.at(at);
+    const { eye, look, fov } = still ? swallowView(aspect) : shot.at(at);
     const plane = aspect * Math.tan(fov * Math.PI / 360);
     for (const bird of [sky.shells[2]!, sky.shells[5]!]) {
       for (const star of bird.stars) {
