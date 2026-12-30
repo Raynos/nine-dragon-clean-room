@@ -38,7 +38,8 @@ export class Climb implements Game {
 export const WAY: readonly { x: number; z: number; y: number; jump?: true }[] = [
   { x: 0.5, z: 4, y: 0 }, { x: 0.45, z: 2.2, y: 0 }, { x: -0.1, z: 2.1, y: 0 }, { x: -0.9, z: 2.1, y: 0.7, jump: true }, { x: -0.9, z: 2.1, y: 0.7 }, { x: -0.9, z: 1.0, y: 2.65, jump: true },
   { x: 0.65, z: 1.7, y: 2.65 }, { x: 0.65, z: 3.5, y: 2.65 }, { x: -0.1, z: 3.7, y: 2.65 }, { x: -0.1, z: 4.9, y: 2.65 }, { x: 0.9, z: 4.9, y: 2.65 }, { x: 0.9, z: 3.6, y: 5.25, jump: true },
-  { x: -0.1, z: 3.6, y: 5.25 }, { x: -0.1, z: 5.3, y: 5.25 }, { x: -0.95, z: 5.2, y: 6.35, jump: true }, { x: -0.95, z: 5.0, y: 6.35 }, { x: -0.95, z: 3.9, y: RISE - 0.1, jump: true },
+  // Start the turn as he clears the hatch. A held key carries him a little further towards the cupboard.
+  { x: 0.2, z: 3.6, y: 5.25 }, { x: -0.1, z: 5.3, y: 5.25 }, { x: -0.95, z: 5.2, y: 6.35, jump: true }, { x: -0.95, z: 5.0, y: 6.35 }, { x: -0.95, z: 3.9, y: RISE - 0.1, jump: true },
 ];
 export const rooms: Room[] = [{
   id: 'homes', row: 'D8', name: 'Up through three homes', keys: 'Climb with {jump}.', built,
