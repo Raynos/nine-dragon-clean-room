@@ -2,6 +2,7 @@
 // Crowd posts keep the seller at the counter. Fear and shelter take priority.
 import type { Game } from '../../../../pages/one/types';
 import { street, type Called } from '../../people';
+import { KiteHands } from './kite-hands';
 import { hawker, peg } from './kite-stall';
 import type { Silk } from './silk';
 
@@ -12,6 +13,7 @@ export class KiteSeller {
   private readonly face = { x: 0, y: 0, z: 0 };
   private post: Called | null = null;
   private age = 0;
+  private hands: KiteHands | null = null;
   private silk: Silk | null = null;
   private together = false;
   constructor(private readonly game: Game) {}
@@ -38,8 +40,9 @@ export class KiteSeller {
   hang(which: Silk, both: boolean): void {
     this.silk = which;
     this.together = both;
-    const look = peg[which].at;
-    this.show({ ...hawker, pose: 'proud', look });
+    const look = peg[which].at, acting = new KiteHands(which, both);
+    this.show({ ...hawker, pose: 'proud', look, acting });
+    this.hands = acting;
     this.game.sound('lantern-bamboo', look);
     street.turns?.(look, both ? 2.4 : 1.28);
   }
@@ -56,6 +59,7 @@ export class KiteSeller {
     }
     if (before < .64 && t >= .64) this.game.sound('lantern-paper', p.look);
     if (t > (this.together ? 5.85 : 2.85)) return this.clear();
+    this.hands?.at(t);
     if (this.together && t > 1.98) {
       p.look = salute;
       p.job = 'cheer';
@@ -68,6 +72,7 @@ export class KiteSeller {
 
   clear(): void {
     if (this.post && street.posts.get(id) === this.post) street.posts.delete(id);
+    this.hands = null;
     this.post = null;
   }
 }

@@ -97,6 +97,11 @@ export default {
           /* (not their turn: as they were a moment ago. Whoever a story sends away goes at once) */ if (!a.turn && a.there !== null && !street.gone.size) { if (a.there) { if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a); } continue; }
           if (!(a.there = about(a, h))) continue; dress(a, h); const flees = a.scared !== 0 || a.doing === 'hide' || a.doing === 'run', post = flees ? undefined : street.posts.get(a.who.id), waits = a.haven && !post && !flees, hands = flees ? null : opens(a.walk ? h.way : h.at[a.i] ?? h.way, () => wets(a.pos));
           a.pose = (post && Math.hypot(a.vel.x, a.vel.z) < 0.4 ? poseAt(post, hands) : post && !hands?.holds.length ? null : hands?.pose) ?? (waits ? (Math.hypot(a.vel.x, a.vel.z) > 0.4 ? 'rain' : WAITING[a.who.seed % WAITING.length]!) : null); a.holds = hands?.holds ?? [];
+          if (post?.acting || a.expression) {
+            const acts = post?.acting && a.pose === post.acting.pose ? post.acting : null;
+            a.expression = acts?.face ?? null;
+            a.gaze = acts && post ? post.look : null;
+          }
           if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit && 0.8 - hit.t <= RISE) a.pos.y += 0.8 - hit.t; }
           /* (whoever says something to him looks at him, and their hands speak too if there is nothing in them) */ if (street.speaks?.id === a.who.id && !flees) { a.look = street.speaks.to; if (!a.pose && !a.holds.length && !a.job && !a.seat && Math.hypot(a.vel.x, a.vel.z) < 0.4) a.pose = 'talk'; }
           if (arrival.visible && !flees && !post && street.speaks?.id !== a.who.id) arrival.notice(a);
