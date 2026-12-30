@@ -189,7 +189,7 @@ export class Shape {
     // The lay of a rope scales with its girth. Count whole repeats around
     // the actual polygon so the last yarn meets the first on a five-sided line.
     let lay = 1;
-    if (closed && paint.scan === 'rope-hemp') {
+    if ((closed || o.loop) && paint.scan === 'rope-hemp') {
       let girth = 0;
       for (let j = 0; j < m; j++) {
         const a = section[j], b = section[(j+1)%m];
@@ -197,6 +197,12 @@ export class Shape {
       }
       const tile = SCANS[layerOf(paint.scan)].metres;
       if (girth > 0) lay = tile * Math.max(1, Math.round(girth/tile)) / girth;
+      // On a post the rope ends meet, while the back of its section is
+      // buried. Match the yarn at that visible seam instead.
+      if (o.loop && !closed) {
+        const length = line.reduce((s,p,i) => s + Math.hypot(...sub(p,line[(i+1)%n])), 0);
+        if (length > 0) lay = tile * Math.max(1, Math.round(length*lay/tile)) / length;
+      }
     }
     const put = (i: number, j: number, e: [number, number], u: number, v: number, h: number): number => {
       const { out, up, k } = frames[i], q = section[(j + m) % m], c = line[i];

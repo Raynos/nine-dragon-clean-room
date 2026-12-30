@@ -2,7 +2,7 @@
 import type { Veil } from '../../core/physics';
 import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { HEMP, IRON, lantern, lashing, luck, slack } from './houses';
+import { HEMP, IRON, lantern, luck, postLashing, slack } from './houses';
 import { floorOf } from './where';
 
 const wood = (k: number): Paint => ({ scan: 'wood-planks', tint: [1.35 * k, 1.08 * k, .82 * k], wet: .3, grime: .45 }), OLD: Paint = { scan: 'wood-dark', tint: [1.15, .9, .7], wet: .3, grime: .45 }, TIN: Paint = { scan: 'metal-flaking', tint: [.8, .84, .82], wet: .5, grime: .5 };
@@ -20,7 +20,7 @@ function stall(s: Shape, at: Stall): void {
   s.box([back - .06, y + top - .05, a - .08], [front + .09, y + top, b + .08], wood(1.15), { bevel: .012 }); s.box([back, y + .42, a + .04], [front - .06, y + .45, b - .04], OLD);
   // a roof of tin on four poles, higher over the drop, so that the light comes in on the pots
   const high = (x: number): number => y + 2.5 + (x - back) * .16, x0 = back - 1.05, x1 = front + .5;
-  for (const x of [x0 + .1, front + .02]) for (const z of [a - .02, b + .02]) { s.tube([[x, y, z], [x, high(x), z]], .042, wood(1.1), 7); lashing(s, [x, high(x) - .1, z], .06, 2); }
+  for (const x of [x0 + .1, front + .02]) for (const z of [a - .02, b + .02]) { s.tube([[x, y, z], [x, high(x), z]], .042, wood(1.1), 7); postLashing(s, [x, high(x) - .1, z], .042, 2); }
   for (const x of [x0 + .1, front + .02]) s.tube([[x, high(x), a - .35], [x, high(x), b + .35]], .04, wood(1), 6, true);
   for (let i = 0; i < 9; i++) { const z0 = a - .4 + (b - a + .8) * i / 9, z1 = z0 + (b - a + .8) / 9 + .03, up = .05 + (i % 2) * .018; s.quad([x0, high(x0) + up, z1], [x1, high(x1) + up, z1], [x1, high(x1) + up, z0], [x0, high(x0) + up, z0], TIN); s.quad([x0, high(x0) + up - .012, z0], [x1, high(x1) + up - .012, z0], [x1, high(x1) + up - .012, z1], [x0, high(x0) + up - .012, z1], TIN); }
   // a bulb on its wire over the pots, and a lamp of oiled paper on each front pole, which lights whoever stands there

@@ -21,6 +21,20 @@ const pick = <T>(of: readonly T[], v: number): T => of[Math.min(of.length - 1, M
 export function lashing(s: Shape, [x, y, z]: V3, r: number, turns = 3, by: Paint = HEMP): void {
   for (let k = 0; k < turns; k++) { const line: V3[] = []; for (let i = 0; i <= 8; i++) { const a = i / 8 * Math.PI * 2; line.push([x + Math.cos(a) * r, y + k * .062 + Math.sin(a) * .012, z + Math.sin(a) * r]); } s.tube(line, .03, by, 5); }
 }
+/** Pole bindings. The section ends inside the wood on both sides so
+ * we can omit the buried strip. Close the loop with the same tangent
+ * on both sides of the seam, even where the rope dips. */
+export function postLashing(s: Shape, [x,y,z]: V3, pole: number, turns: number): void {
+  const r = pole + .016;
+  const cut = [[.027,.015], [-.008,.029], [-.028,0], [-.008,-.029], [.027,-.015]] as const;
+  for (let k = 0; k < turns; k++) {
+    const line = Array.from({ length: 8 }, (_, i): V3 => {
+      const a = Math.PI * 2 * i / 8;
+      return [x + Math.cos(a)*r, y + k*.062 + Math.sin(a)*.012, z + Math.sin(a)*r];
+    });
+    s.sweep(cut, line, HEMP, { soft: true, closed: false, loop: true });
+  }
+}
 const INDIGO: Paint = { scan: 'plain', tint: [.03, .078, .13], wet: 0, grime: .5 }, IVORY: Paint = { scan: 'plain', tint: [.62, .5, .33], wet: 0, grime: .3 }, TORN: Paint = { scan: 'plain', tint: [.46, .06, .034], wet: 0, grime: .4 };
 /** A woven blind before a door that stands ajar: faded indigo with the village's knot on it, and a red hem the wind has torn. It hangs from a cane at its own origin, `wide` across, and looks to +z */
 export function blind(s: Shape, wide: number, long: number, id: string): void {
@@ -101,7 +115,7 @@ export function house(s: Shape, h: House, near: boolean): void {
     s.box([-R + .05, fy - .19, fz - .3], [R - .05, fy - .08, fz - .2], frame, { bevel: .01 });
     if (near) for (let i = 0; i < 4; i++) { const t = .3 + L(140 + i) * .45, x = -R + .5 + (R * 2 - 1) * (i + L(144 + i) * .6) / 4, y = fy + (ridge - fy) * t, z = fz + (rz - fz) * t; s.at([x, y + .04, z], L(148 + i) * 180, () => s.box([-.13, -.05, -.1], [.13, .08, .1], { scan: 'rock-dark', tint: [1.4, 1.35, 1.3], wet: .4 }, { bevel: .045 })); }
     // ---- the front edge: posts up to the roof, a rail of whatever was there, lashed and not nailed
-    if (!h.tall) for (const x of [-w + .12, w - .12]) { s.tube([[x, -.25, E - .12], [x, fy - .1, E - .12]], .062, dark([1.25, .95, .7]), 8); if (near) lashing(s, [x, .92, E - .12], .085); }
+    if (!h.tall) for (const x of [-w + .12, w - .12]) { s.tube([[x, -.25, E - .12], [x, fy - .1, E - .12]], .062, dark([1.25, .95, .7]), 8); if (near) postLashing(s, [x, .92, E - .12], .062, 3); }
     s.tube([[-w + .02, 1, E - .12], [w - .02, .97, E - .12]], .042, wood([1.5, 1.15, .8]), 7, true); s.tube([[-w + .02, .13, E - .12], [w - .02, .13, E - .12]], .03, dark(), 6);
     const m = Math.round(h.wide / .3); for (let i = 1; i < m; i++) { const x = -w + h.wide * i / m, k = L(160 + i); if (k < .62) s.tube([[x, .13, E - .12], [x + (k - .3) * .1, .99, E - .12]], .017, dark([1.3, 1, .75]), 5); else s.box([x - .05, .13, E - .135], [x + .05, .98, E - .105], wood([1.4, 1.2, 1]), { skip: 'yY' }); }
     const lampAt: V3 = [doorAt * .55, fy - .12, E - .5]; if (near) light(s, lampAt, 26); else lamp(s, lampAt, 9);

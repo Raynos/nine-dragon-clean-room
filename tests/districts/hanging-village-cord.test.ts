@@ -1,8 +1,38 @@
 import { expect, it } from 'vitest';
 import { BELOW, BOARDS, hangingWalk } from '../../src/districts/hanging-village/below';
 import { ROPES, ROW, ropeAt } from '../../src/districts/hanging-village/where';
+import { postLashing } from '../../src/districts/hanging-village/houses';
 import { ties } from '../../src/districts/hanging-village/way';
 import { Shape } from '../../src/look/parts/shape';
+
+it('rail bindings have no crack above the pole and no back face inside it', () => {
+  for (const radius of [.035,.042,.048,.062]) {
+    const s = new Shape(), edges = new Map<string,number>();
+    postLashing(s,[0,0,0],radius,2);
+    let outer = 0;
+    const edge = (a: readonly number[],b: readonly number[]) => {
+      const key = [a.join(','), b.join(',')].sort().join('/');
+      edges.set(key,(edges.get(key) ?? 0) + 1);
+    };
+    s.each((a,b,c) => {
+      edge(a,b); edge(b,c); edge(c,a);
+      outer = Math.max(outer, Math.hypot(a[0],a[2]), Math.hypot(b[0],b[2]), Math.hypot(c[0],c[2]));
+    });
+    const open = [...edges].filter(([,n]) => n === 1);
+    expect(open.length).toBeGreaterThan(0);
+    for (const [key] of open) for (const xyz of key.split('/')) {
+      const [x,,z] = xyz.split(',').map(Number);
+      expect(Math.hypot(x,z)).toBeLessThan(radius*Math.cos(Math.PI/6));
+    }
+    expect(outer-radius).toBeGreaterThan(.038);
+    expect(outer-radius).toBeLessThan(.051);
+    const g = s.build(), uv = g.getAttribute('uv');
+    const run = Math.max(...Array.from({ length: uv.count }, (_,i) => uv.getX(i)));
+    expect(run).toBeGreaterThan(1.5);
+    expect(run).toBeCloseTo(Math.round(run), 4);
+    g.dispose();
+  }
+});
 
 it('houses sharing a rope make one binding in each row', () => {
   const s = new Shape(), seen = new Set<string>();

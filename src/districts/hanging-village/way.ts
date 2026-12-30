@@ -2,7 +2,7 @@
 import type { Solid } from '../../core/place';
 import { edge } from '../../zone/city/edges';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
-import { HEMP, IRON, lashing, luck, slack } from './houses';
+import { HEMP, IRON, lashing, luck, postLashing, slack } from './houses';
 import { rockAt } from './rock';
 import { STANDS as WHEEL } from '../village-wheel/where';
 import { FLIGHTS, HOUSES, LANDINGS, LOW, PATH, PLATES, ROPES, ROW, TURNS, floorOf, ropeAt } from './where';
@@ -13,7 +13,7 @@ const RAD = Math.PI / 180, wood = (k: number): Paint => ({ scan: 'wood-planks', 
 export function poles(s: Shape, line: readonly V3[], id: string): void {
   for (let i = 0; i + 1 < line.length; i++) {
     const a = line[i]!, b = line[i + 1]!, long = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), n = Math.max(1, Math.round(long / 1.7)), at = (k: number, up: number): V3 => { const t = k / n; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t + up, a[2] + (b[2] - a[2]) * t]; };
-    for (let k = i ? 1 : 0; k <= n; k++) { s.tube([at(k, -.35), at(k, 1.12)], .048, wood(1.1), 7, true); lashing(s, at(k, .9), .064, 2); }
+    for (let k = i ? 1 : 0; k <= n; k++) { s.tube([at(k, -.35), at(k, 1.12)], .048, wood(1.1), 7, true); postLashing(s, at(k, .9), .048, 2); }
     for (let k = 0; k < n; k++) {
       const c = luck(id, i * 40 + k); if (c < .62) s.tube([at(k, .99), at(k + 1, .97)], .036, wood(.9 + c * .5), 6); else slack(s, at(k, 1), at(k + 1, 1), .07, .024);
       if (c < .8) s.tube([at(k, .5), at(k + 1, .52)], .024, OLD, 5); else slack(s, at(k, .55), at(k + 1, .55), .09, .018);
@@ -85,7 +85,7 @@ export function stair(s: Shape, { flights, landings, turns, id, open, gap }: Sta
     const up = k % 2 === 0, at = (i: number, off: number, lift: number): V3 => [x + off, y + rise * i / steps + lift, up ? south - run * i : north + run * i];
     for (let i = 1; i <= steps; i++) { const [, py, pz] = at(i, 0, 0), back = pz + (up ? run : -run), c = luck(`${id}tread`, k * 20 + i); s.box([x - h, py - .05, Math.min(pz, back) - .02], [x + h, py + .01, Math.max(pz, back) + .02], wood(.8 + c * .5), { bevel: .008 }); }
     for (const e of [-1, 1]) s.tube([at(0, e * (h - .08), -.12), at(steps, e * (h - .08), -.12)], .07, OLD, 6, true);
-    for (const i of [1, steps / 2, steps - 1]) { const [px, py, pz] = at(i, h - .04, 0); s.tube([[px, py - .1, pz], [px, py + 1.05, pz]], .035, wood(1), 6); lashing(s, [px, py + .95, pz], .05, 1); }
+    for (const i of [1, steps / 2, steps - 1]) { const [px, py, pz] = at(i, h - .04, 0); s.tube([[px, py - .1, pz], [px, py + 1.05, pz]], .035, wood(1), 6); postLashing(s, [px, py + .95, pz], .035, 1); }
     slack(s, at(1, h - .04, .98), at(steps / 2, h - .04, .98), .06, .026); slack(s, at(steps / 2, h - .04, .98), at(steps - 1, h - .04, .98), .06, .026);
     // (and on the rock's side, where the city's own handrail stands, solid, and was not drawn: he stopped at the landing's edge against nothing. Plainer, for the village is at its limit of triangles)
     for (const i of [1, steps / 2, steps - 1]) s.tube([at(i, .04 - h, -.1), at(i, .04 - h, 1.05)], .035, wood(1), 5);

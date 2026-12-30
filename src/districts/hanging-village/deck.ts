@@ -3,7 +3,7 @@
 import type { Solid } from '../../core/place';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { edge } from '../../zone/city/edges';
-import { lantern, lashing, luck, slack } from './houses';
+import { lantern, lashing, luck, postLashing, slack } from './houses';
 import { rockAt } from './rock';
 import { poles } from './way';
 import { DECK } from './where';
@@ -39,7 +39,7 @@ export function deck(s: Shape): void {
   }
   // its rail: round three sides, and beside the terrace up to the terrace's own
   poles(s, [[W + .1, Y, BESIDE[0]], [W + .1, Y, S + .1], [E - .1, Y, S + .1], [E - .1, Y, N - .1], [W + .1, Y, N - .1], [W + .1, Y, BESIDE[1] + .1]], 'deck');
-  for (const z of GATE) { s.tube([[W - .05, Y - .3, z], [W - .05, Y + 1.12, z]], .048, wood(1.1), 7, true); lashing(s, [W - .05, Y + .9, z], .064, 2); }
+  for (const z of GATE) { s.tube([[W - .05, Y - .3, z], [W - .05, Y + 1.12, z]], .048, wood(1.1), 7, true); postLashing(s, [W - .05, Y + .9, z], .048, 2); }
   rack(s); post(s);
   // two lanterns on the outer corner posts, and one light for both: the sky does the rest
   for (const z of [S + .1, N - .1]) { const x = E - .1; s.tube([[x, Y + 1, z], [x, Y + 2.05, z], [x - .3, Y + 2.12, z]], .02, OLD, 5); lantern(s, [x - .4, Y + 1.74, z - .1], [x - .2, Y + 2.04, z + .1]); }
