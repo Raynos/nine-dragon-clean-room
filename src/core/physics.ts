@@ -103,14 +103,25 @@ export class Physics {
       .setCollisionGroups(b.edge ? groups(G_EDGE, 0xffff) : g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
     if (b.rot) d.setRotation(b.rot);
     const c = this.world.createCollider(d, body); this.like(c, b.floor);
-    if (b.edge) { const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }; this.edges.push({ c, body, x: b.x, z: b.z, nx: 2 * (q.x * q.z + q.w * q.y) * b.edge, nz: (1 - 2 * (q.x * q.x + q.y * q.y)) * b.edge, r: Math.hypot(b.hx, b.hz), half: b.hx, low: b.y - b.hy, top: b.y + b.hy, on: true }); }
+    if (b.edge) { this.edgeX = Infinity; const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }; this.edges.push({ c, body, x: b.x, z: b.z, nx: 2 * (q.x * q.z + q.w * q.y) * b.edge, nz: (1 - 2 * (q.x * q.x + q.y * q.y)) * b.edge, r: Math.hypot(b.hx, b.hz), half: b.hx, low: b.y - b.hy, top: b.y + b.hy, on: true }); }
   }
   private edges: { c: RAPIER.Collider; body: RAPIER.RigidBody; x: number; z: number; nx: number; nz: number; r: number; half: number; low: number; top: number; on: boolean; /** it was opened with `eases`, and has not closed since */ eases?: boolean }[] = [];
+  private readonly nearEdges: (typeof this.edges)[number][] = [];
+  private edgeX = Infinity;
+  private edgeZ = 0;
   /** so many railings ride along with something, and hold him alone too. Who made them says when (src/one/m1/rails.ts) */ riding = 0;
   /** what holds a hero on foot at `p`: walls, floors and the unseen edges over rails. An edge that has him on the side of its drop lets him in */
   edgesFor(p: { x: number; z: number }): number {
     if (!this.edges.length && !this.riding) return G_WORLD | G_PLATFORM;
-    for (const e of this.edges) {
+    // The exact test below reaches 3 m beyond each rail. Allow another 4 m each way for him to move before we look through the whole city again.
+    if (Math.abs(p.x - this.edgeX) > 4 || Math.abs(p.z - this.edgeZ) > 4) {
+      this.edgeX = p.x; this.edgeZ = p.z; this.nearEdges.length = 0;
+      for (const e of this.edges) {
+        if (Math.abs(p.x - e.x) <= e.r + 7 && Math.abs(p.z - e.z) <= e.r + 7) this.nearEdges.push(e);
+        else e.eases = false;
+      }
+    }
+    for (const e of this.nearEdges) {
       const x = p.x - e.x, z = p.z - e.z; if (Math.hypot(x, z) > e.r + 3) { e.eases = false; continue; }
       // (one that the roof of mission 1 had opened closes only once he is clear of it: closing on him, it held him fast in the middle of it. All others close at once: on a narrow ledge he is never clear of them, and went over)
       const in_ = -(x * e.nx + z * e.nz), clear = in_ > 0.4 || Math.abs(x * e.nz - z * e.nx) > e.half + 0.35;
@@ -134,7 +145,12 @@ export class Physics {
     });
   }
   /** takes a body out of the world, and its edges out of the list */
-  removeBody(body: RAPIER.RigidBody): void { this.edges = this.edges.filter((e) => e.body !== body); this.world.removeRigidBody(body); }
+  removeBody(body: RAPIER.RigidBody): void {
+    const count = this.edges.length;
+    this.edges = this.edges.filter((e) => e.body !== body);
+    if (this.edges.length !== count) { this.edgeX = Infinity; this.nearEdges.length = 0; }
+    this.world.removeRigidBody(body);
+  }
 
   private like(c: RAPIER.Collider, floor?: Floor) { if (floor && floor !== 'stone') this.floors.set(c, floor); }
 
