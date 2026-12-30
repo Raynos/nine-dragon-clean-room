@@ -59,7 +59,7 @@ export function fits(h: Pick<Hands, 'from' | 'to' | 'fov' | 'half'>, aspect: num
 }
 
 /** What there is to do and how far he is, small, over the button's own line for as long as it goes on: that one says it only at first, with the keys beside it */
-function reminds(): { says(line: string | null, far?: string | null): void; stop(): void } {
+export function reminds(): { says(line: string | null, far?: string | null): void; stop(): void } {
   if (typeof document === 'undefined') return { says() {}, stop() {} }; /* (upright on a phone: two short rows, between the number of pictures at the left and the edge) */ const thin = innerWidth < 500, e = document.createElement('p'); let was: string | null = null; e.className = 'hands-how'; e.hidden = true;
   e.style.cssText = 'position:fixed;z-index:4;left:50%;transform:translate(-50%,-100%);margin:0;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);padding:3px 10px;border-radius:5px;white-space:pre-line;font:600 ' + (thin ? '12.5px' : '14px') + '/1.35 system-ui,sans-serif;text-align:center;color:#f1e6cf;background:#0c0a08b8;pointer-events:none;top:calc(env(safe-area-inset-top, 0px) + ' + 'min(max(74px, 15vh), max(58px, 15vh)) - 7px)';
   document.body.append(e); return { says(what, far) { const line = what && far ? `${what}${thin ? '\n' : '  ·  '}${far}` : what ?? far ?? null; if (line === was) return; was = line; e.hidden = !line; e.textContent = line ?? ''; }, stop() { e.remove(); } };

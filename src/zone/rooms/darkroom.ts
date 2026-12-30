@@ -1,7 +1,9 @@
 import * as THREE from 'three/webgpu';
 import { attribute, dot, float, mix, texture, uniform, uv, vec3 } from 'three/tsl';
 import { contactSheet, type Negative, type Reader, type Sheet } from './contact-sheet';
+import type { RoomCard } from './card';
 import type { Round } from './hands';
+import { onLine, type ReaderInput } from './line';
 import type { Peg } from './pegs';
 
 /** With pegs, the faces of the hanging prints in the room's metres.
@@ -43,8 +45,10 @@ class Paper {
   private readonly material = new THREE.MeshStandardNodeMaterial();
   readonly line: THREE.Mesh;
   private readonly wet: THREE.Mesh;
+  readonly pins: readonly Peg[];
 
   constructor(private readonly sheet: Sheet, pegs: readonly Peg[]) {
+    this.pins = pegs.slice(0, sheet.contact.length);
     this.map = new THREE.CanvasTexture(sheet.canvas);
     this.map.colorSpace = THREE.SRGBColorSpace;
     const wet = attribute('bath', 'float');
@@ -114,6 +118,10 @@ export class Darkroom {
   }
 
   draw(print: Round['print']): void { this.prints?.draw(print); }
+
+  look(card: RoomCard, input: ReaderInput, aspect: () => number) {
+    return this.prints ? onLine(card, this.prints.pins, input, aspect) : null;
+  }
 
   stop(): void {
     this.closed = true;

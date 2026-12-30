@@ -103,7 +103,14 @@ export class Within {
     }
   }
   get tables(): readonly Table[] { return this.made.tables; }
-  review(): void { void this.prints?.refresh(); }
+  review(look = false): void {
+    if (!this.prints) return;
+    void this.prints.refresh();
+    if (look) {
+      const p = this.prints.look(this.card, this.o.input, () => this.o.game.camera.aspect);
+      if (p && !this.o.plays(p)) p.stop();
+    }
+  }
   private man(l: Lives, i: number): Live {
     return { who: { id: `${this.of}/${this.card.id}/${i}`, role: 'sitter', voice: l.voice ?? 'tiles', kind: l.child ? 'child' : undefined, seed: l.seed, pace: 0, stops: [], walks: [] }, pos: placeIn(this.card, l.at[0], l.at[1]), vel: { x: 0, y: 0, z: 0 }, facing: this.card.door.out + l.turn * Math.PI / 180, doing: l.does, seat: l.seat ?? 0.45, look: null, far: 0, idle: true, act: null, /* (without this he would stand on his stool's place, whatever `doing` says) */ job: l.does === 'sit' ? 'sit' : null, pose: l.pose ?? null, holds: [], own: [0.02, 0.022, 0.026].map((v) => v * (0.7 + hash2(l.seed, 3))) as unknown as Live['own'] };
   }
@@ -199,7 +206,7 @@ export default {
       t.again(); if (o.plays(plays(t.does.hands!.what, t.round, t.place, { input: o.input, sound: (id) => { if (id === 'cricket') chirps(o.audio); else game.sound(id, t.place.at); }, aspect: () => game.camera.aspect, ends: (q) => { if (q.says) says(w, q.says); done(w, t.does, !!q.says); }, stops: () => { w.busy = false; } }))) w.busy = true;
     };
     const does = (w: Within, d: Does): void => {
-      if (d.id === 'look' || d.id === 'bath') w.review();
+      if (d.id === 'look' || d.id === 'bath') w.review(d.id === 'look');
       const t = w.tables.find((x) => x.does === d);
       if (t) bends(w, t); else done(w, d);
     };

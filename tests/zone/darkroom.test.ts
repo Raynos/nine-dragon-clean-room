@@ -1,10 +1,13 @@
 import { expect, it, vi } from 'vitest';
 import { Group, type Mesh } from 'three/webgpu';
 import { indoors } from '../../src/districts/west-market/indoors';
+import { into } from '../../src/zone/rooms/card';
+import { onLine } from '../../src/zone/rooms/line';
 import { dryingLine } from '../../src/zone/rooms/shell';
 import { Darkroom } from '../../src/zone/rooms/darkroom';
 
-const { pegs } = dryingLine(indoors.find(c => c.id === 'darkroom')!)!;
+const card = indoors.find(c => c.id === 'darkroom')!;
+const { pegs } = dryingLine(card)!;
 const pictures = Array.from({length:12},(_,i) => ({ id: 'p' + i, blob: new Blob([String(i)]) }));
 function stage() {
   const wall = new Group(), close = vi.fn(), drawImage = vi.fn(), paper = new Group();
@@ -20,6 +23,43 @@ function stage() {
   const room = new Darkroom(wall, pegs, () => Promise.resolve(roll), { canvas, decode });
   return { wall, close, drawImage, canvas, decode, paper, room, replace: (p: typeof pictures) => { roll = p; } };
 }
+
+it('reads the actual clips from the newest out, without framing damaged negatives', async () => {
+  const { room, replace } = stage(), move = { x: 0, y: 0 };
+  let press = false;
+  const input = { device: 'desktop' as const, move, consume() { const was = press; press = false; return was; } };
+  const look = () => room.look(card, input, () => 390/844);
+  expect(look()).toBeNull();
+  replace(pictures.slice(0,4)); // one unreadable
+  await room.refresh();
+  const p = look()!;
+  const here = () => into(card,p.lens!(1/60)!.eye);
+  expect(here().x).toBeCloseTo(pegs[0]!.x);
+  expect(p.lens!(0)!.hero).toBe(false);
+  expect(p.lens!(0)!.fov).toBeLessThan(80);
+  press = true;
+  expect(p.tick(.01)).toBe('on');
+  move.x = -1;
+  p.tick(.1);
+  expect(here().x).toBeLessThan(pegs[0]!.x);
+  expect(here().x).toBeGreaterThan(pegs[2]!.x);
+  for (let n = 0; n < 75; n++) p.tick(1/60);
+  expect(here().x).toBeCloseTo(pegs[2]!.x);
+  move.x = 1;
+  for (let n = 0; n < 75; n++) p.tick(1/60);
+  expect(here().x).toBeCloseTo(pegs[1]!.x);
+  press = true;
+  expect(p.tick(.01)).toBe('done');
+  p.stop();
+  const still = onLine(card,pegs,input,() => 16/9,true);
+  still.tick(.01);
+  expect(into(card,still.lens!(0)!.eye).x).toBeCloseTo(pegs[1]!.x);
+  still.skip!();
+  expect(still.tick(.01)).toBe('done');
+  still.stop();
+  room.stop();
+  expect(look()).toBeNull();
+});
 
 it('keeps the keeper’s original door pictures until a readable local photograph exists', async () => {
   const {wall, paper, room, replace, canvas} = stage();
