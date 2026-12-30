@@ -2,11 +2,12 @@
 // close head, and as much again kept in the page. They are small ways from the face at rest, so 16 bits hold them to less than a hundredth of a millimetre.
 // Three says that such a picture is new before it has filled it. Then it is told apart here; its numbers are made small when they go up, and leave the page after.
 import * as THREE from 'three/webgpu';
+import { halfFloats } from './half-floats';
 
 type Half = Uint16Array | ArrayBufferView;
 const small = (from: Float32Array): Half => {
   const Native = (globalThis as { Float16Array?: new (a: Float32Array) => ArrayBufferView }).Float16Array; if (Native) return new Native(from);
-  const to = new Uint16Array(from.length); for (let i = 0; i < from.length; i++) if (from[i]) to[i] = THREE.DataUtils.toHalfFloat(from[i]!); return to;
+  return halfFloats(from);
 };
 let done = false;
 /** for every face made from now on */

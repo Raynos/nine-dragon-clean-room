@@ -1,6 +1,13 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { halfShapes } from '../../src/render/half-shapes';
+import { halfFloats } from '../../src/render/half-floats';
+
+it('packs a slice of signed light and cloth values exactly like Three', () => {
+  const values = new Float32Array([4, 0, -0, 0, .000017, -.00074, 0, .25, -7.231, -9, 3]).subarray(1, 10);
+  expect(halfFloats(values)).toEqual(Uint16Array.from(values, THREE.DataUtils.toHalfFloat));
+  expect(halfFloats(values.subarray(2, 2))).toHaveLength(0);
+});
 
 it('packs a face\'s shapes with half the bits, filled after three has called them new, and lets the page\'s copy go', async () => {
   halfShapes(); const full = new Float32Array(4 * 2 * 2 * 3), t = new THREE.DataArrayTexture(full, 2, 2, 3); t.type = THREE.FloatType; t.needsUpdate = true;

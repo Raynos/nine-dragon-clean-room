@@ -13,6 +13,7 @@ import { Fn, If } from 'three/tsl';
 import { common } from '../../look/common';
 import { clamp, dot, max, min, texture3D, vec3 } from '../../look/tsl';
 import type { Lamp } from '../../look/parts/shape';
+import { halfFloats } from '../../render/half-floats';
 import type { Box } from './district';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -64,7 +65,7 @@ export class Pools {
     }
   }
   private loads(s: Slot, place: number): void {
-    const { low, n, colour, arrows } = fieldOf(this.places[place]!), t = new THREE.Data3DTexture(Uint16Array.from(arrows, THREE.DataUtils.toHalfFloat), ...n); t.name = 'City • pools under the lamps'; t.userData.colour = colour;
+    const { low, n, colour, arrows } = fieldOf(this.places[place]!), t = new THREE.Data3DTexture(halfFloats(arrows), ...n); t.name = 'City • pools under the lamps'; t.userData.colour = colour;
     t.format = THREE.RGBAFormat; t.type = THREE.HalfFloatType; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
     // (once it is on the chip the page needs no copy: on a phone memory is what ends the page)
     t.onUpdate = () => { queueMicrotask(() => { (t.image as { data: unknown }).data = null; }); };

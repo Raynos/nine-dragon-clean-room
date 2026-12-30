@@ -1,6 +1,7 @@
 // Long hair hangs from the head on a few chains of bones. Each chain falls, lags behind a turn, keeps its length, and
 // slides over the shoulders instead of through them. What it slides over is read off the clothes themselves.
 import * as THREE from 'three/webgpu';
+import { halfFloats } from '../render/half-floats';
 
 /** the height of the clothes under the hair, on a grid seen from above (m, in the body's own space) */
 export class Ground {
@@ -55,7 +56,7 @@ export class Ground {
   over(p: THREE.Vector3): void { p.y = Math.max(p.y, this.at(p.x, p.z) + Ground.CLEAR); }
   /** the same heights as a picture */
   picture(): THREE.DataTexture {
-    const t = new THREE.DataTexture(Uint16Array.from(this.high, (h) => THREE.DataUtils.toHalfFloat(h)), this.wide, this.deep, THREE.RedFormat, THREE.HalfFloatType);
+    const t = new THREE.DataTexture(halfFloats(this.high), this.wide, this.deep, THREE.RedFormat, THREE.HalfFloatType);
     t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
   }
   /** move a ball out of the cloth, along the slope; true when it touched */
