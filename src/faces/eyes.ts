@@ -5,6 +5,7 @@ import { t, type N } from './tsl';
 import type { HeadFile } from './file';
 import { once, own } from './own';
 import { ceiling } from './ceiling';
+import { festival, squeeze } from './festival';
 
 const { abs, acos, atan, cameraPosition, clamp, dot, float, length, max, mix, modelWorldMatrixInverse, mx_noise_float, normalize, positionLocal, positionView, positionViewDirection, reflect, sin, smoothstep, sqrt, transformNormalToView, uniform, vec3, vec4 } = t;
 
@@ -88,7 +89,11 @@ function material(): THREE.Material {
   m.normalNode = m.clearcoatNormalNode = seen;
   const plane = own(.01, (f) => Math.sqrt((f.head.file.radius / 1000) ** 2 - IRIS * IRIS) - .0006);
   const facing = clamp(dot(v, n), 0, 1), inward = normalize(v.mul(.727).add(n.mul(sqrt(facing.mul(facing).oneMinus().mul(-.5285).add(1)).sub(facing.mul(.727))))).negate(), far = max(p.z.sub(plane), 0).div(max(inward.z.negate(), .2)), hit = p.xy.add(inward.xy.mul(far));
-  const r = length(hit).div(IRIS), a = atan(hit.y, hit.x), round = vec3(sin(a), sin(a.add(1.5708)), 0);
+  // The fibres stretch into the space left by the contracting pupil.
+  // Keep both the outer ring and the reflection on the cornea fixed.
+  const pupil = squeeze.mul(-.109).add(.40);
+  const r = length(hit).div(IRIS).sub(pupil).mul(.6).div(pupil.oneMinus()).add(.40);
+  const a = atan(hit.y, hit.x), round = vec3(sin(a), sin(a.add(1.5708)), 0);
   const fibre = mx_noise_float(round.mul(9).add(vec3(0, 0, r.mul(1.4)))).mul(.6).add(mx_noise_float(round.mul(24).add(vec3(0, 0, r.mul(2.6)))).mul(.55)).mul(.5).add(.5);
   const collar = smoothstep(.62, .46, r).mul(smoothstep(.34, .44, r));
   let iris: N = mix(ring, tone, clamp(fibre.mul(1.25).mul(smoothstep(1.02, .5, r)).add(collar.mul(.35)), 0, 1));
@@ -118,7 +123,7 @@ function material(): THREE.Material {
   const { tubes, windows } = ceiling.glint(room, ray, brow, brim);
   const clear = smoothstep(1.25, 1.05, out).mul(smoothstep(0, .0012, top.sub(q.y)));
   m.panes = windows.mul(clear);
-  m.emissiveNode = front.mul(room.w.mul(.92).oneMinus()).add(tubes).mul(clear);
+  m.emissiveNode = front.mul(room.w.mul(.92).oneMinus()).add(tubes).add(festival('eyes')).mul(clear);
   // under the lids there is nothing to see, and a cheek that rises would let the ball through
   m.maskNode = q.y.greaterThan(bottom.sub(.0009)).and(q.y.lessThan(line(up).add(.0016)));
   return (ofAll = m);

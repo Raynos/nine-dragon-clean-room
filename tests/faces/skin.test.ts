@@ -33,6 +33,7 @@ it('uses the existing indirect light for all 24 coach panes without a reflection
   const ball = eyes.group.children[0] as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
   const { fragment } = compile(ball.material, true);
   expect(fragment).toMatch(/indirectSpecular = .*fixedPanes/);
+  expect(fragment.includes('festival')).toBe(true);
   expect(fragment.split('\n').filter(line => line.includes('textureSample') && !line.includes('Roughness'))).toHaveLength(0);
 });
 
@@ -49,6 +50,7 @@ it('fits the dark swept roots under Tao’s hat to the skinned surface at every 
   expect(vertex.includes('underBrim')).toBe(false);
   expect(fragment.includes('underBrim')).toBe(true);
   expect(fragment.includes('wetRoots')).toBe(true);
+  expect(fragment.includes('festival')).toBe(true);
   expect(fragment.match(/textureSample\w*\(/g)?.length).toBeLessThanOrEqual(6);
 });
 
@@ -62,6 +64,7 @@ it.each([true, false])('filters individual lashes in the fragment without a seco
   const { vertex, fragment } = compile(hairMaterial(new THREE.Texture(), cards));
   expect(vertex.includes('lashCoverage')).toBe(false);
   expect(fragment.includes('lashCoverage')).toBe(true);
+  expect(fragment.includes('festival')).toBe(true);
   // Three also samples the split-sum BRDF with roughness and N dot V.
   const samples = fragment.split('\n').filter(line => line.includes('textureSample'));
   expect(samples.filter(line => !line.includes('Roughness'))).toHaveLength(1);

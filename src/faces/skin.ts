@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { t, type N } from './tsl';
 import type { Head } from './file';
 import { FaceMaterial, once, own, Pictures, shadowMoves } from './own';
+import { festival } from './festival';
 
 const { abs, attribute, clamp, diffuseColor, dot, float, floor, fract, length, max, mix, mx_noise_float, normalMap, normalView, normalViewGeometry, normalize, positionGeometry, positionViewDirection, pow, sin, sign, smoothstep, step, vec2, vec3, uniform, PI } = t;
 
@@ -115,6 +116,7 @@ function makeSkin(clay: boolean): THREE.Material {
   // (and a trace through the wings of the nose, which are as thin, for a light from the side: with more of it, a lamp at somebody's back burned like two coals in a dark face)
   const wing = length(p.sub(at3((h) => [0, (h.eyes[0][1] + h.eyes[1][1] + 2 * h.lips.seam[1]) / 4 - 4, Math.max(...h.eyes.map((e) => e[2])) + 21])).sub(vec3(sign(p.x).mul(16), 0, 0)).div(vec3(9, 9, 13)));
   m.thin = mask.g.mul(smoothstep(-28, -46, p.z)).mul(smoothstep(40, 52, x)).add(smoothstep(1, .35, wing).mul(.02));
+  if (!clay) m.emissiveNode = festival('skin');
   return m;
 }
 

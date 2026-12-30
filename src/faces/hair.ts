@@ -7,6 +7,7 @@ import { t, type N } from './tsl';
 import type { Face } from './own';
 import { FaceMaterial, once, own, shadowMoves } from './own';
 import { Ground } from './sway';
+import { festival } from './festival';
 
 const { attribute, clamp, diffuseColor, dot, float, floor, Fn, fract, max, mix, mx_noise_float, normalView, positionLocal, positionPrevious, positionViewDirection, pow, smoothstep, sqrt, step, tangentLocal, texture, textureLevel, transformNormalToView, varying, vec2, vec3, PI } = t;
 
@@ -89,6 +90,7 @@ function makeHair(sheet: THREE.Texture, cards: boolean, over: Ground | null): TH
   const wet = n1((f) => f.today.wet.value);
   const m = new HairMaterial({ side: THREE.DoubleSide, metalness: 0 }), strip = attribute('strip', 'vec4'); m.name = cards ? 'head: hair' : 'head: older hair';
   const along = transformNormalToView(varying(tangentLocal)).normalize();
+  m.emissiveNode = festival('hair', along);
   if (over) { // no point of it goes under the clothes it lies on
     const lifted = (p: N): N => vec3(p.x, max(p.y, textureLevel(over.picture(), p.xz.sub(vec2(over.x0, over.z0)).div(over.cell).add(.5).div(vec2(over.wide, over.deep)), 0).r.add(Ground.CLEAR)), p.z);
     m.positionNode = Fn((builder: N) => {
