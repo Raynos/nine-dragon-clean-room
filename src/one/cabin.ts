@@ -5,7 +5,7 @@
 // In the car's own frame, as pages/one/README.md has it: floor y 0, his seat z 3.4, the hatch over z -4.6, side doors at x +-2.5, z 0.
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game } from '../../pages/one/types';
-import { clamp } from '../core/rng';
+import { clamp, smooth } from '../core/rng';
 import { CREW, HO, SERGEANT } from '../foes/clips/crew';
 import { films } from '../game/talk-view';
 import { inWay, passengers } from './crowds';
@@ -35,6 +35,20 @@ export class Cabin implements Extra {
     const { scene } = game, him = () => game.hero.pos, [ho] = PLACES.ho, [boss] = PLACES.sergeant;
     this.ho = new Standing(scene, HO, ho, { bucket: true, parts: parts[0] }); this.all = [this.ho, new Standing(scene, SERGEANT, boss, { parts: parts[1] }), ...PLACES.doors.map((d, i) => new Standing(scene, DOORS[i], d, { holds: true, parts: parts[2 + i] }))]; for (const s of this.all) s.looks = him;
     for (const [s, who] of [[this.ho, 'ho'], [this.all[1], 'sergeant']] as const) s.speaks = () => says('m1/bucket', game.line) === who;
+    const young = this.ho, chief = this.all[1];
+    young.looks = () => !this.open && game.line === 'other' && chief.spoken > .06 && chief.spoken < .54 ? chief.pos : him();
+    young.feels = () => {
+      if (this.open) return null;
+      if (game.line === 'evening') {
+        const v = 1 - smooth(.05, .25, young.spoken), please = smooth(.8, .92, young.spoken);
+        return { smileL: .15 * v, smileR: .08 * v, browUpL: .22 * v + .17 * please, browUpR: .08 * please };
+      }
+      if (game.line === 'fit') return { browUpR: .23, squint: .12 };
+      return game.line === 'other' ? { wideEyes: .36, browUpL: .32, press: .28 } : null;
+    };
+    chief.looks = () => !this.open && ((game.line === 'evening' && young.spoken > .32) || (game.line === 'other' && chief.spoken < .24)) ? young.pos : him();
+    chief.feels = () => !this.open && game.line === 'other' ? { browDown: .36, squint: .14 } : null;
+    this.all[2].looks = () => !this.open && game.line === 'other' && chief.spoken > .13 ? chief.pos : him();
     this.faced = headed(this.ho.body, 'ho'); game.extras.add(this);
   }
   static async of(game: Game): Promise<Cabin> {
@@ -48,6 +62,7 @@ export class Cabin implements Extra {
   /** the talk is over: everybody makes room. `now`: they have already */
   room(now = false): void {
     if (this.open && !now) return; this.open = true; this.ho.bears = null; this.people.back(now); const { ho, sergeant } = PLACES;
+    this.ho.gesture = null; this.ho.st.gaze = null;
     for (const [s, to] of [[this.ho, ho[1]], [this.all[1], sergeant[1]]] as const) if (now) s.put(to.x, to.z, to.facing); else s.goes(to.x, to.z, to.facing);
   }
   /** (he stands on the roof: nobody sees them any more, and they are gone) */
@@ -68,7 +83,14 @@ export class Cabin implements Extra {
     if (Math.hypot(hero.pos.x, hero.pos.y, hero.pos.z) > PLACES.off && ++this.turn % 3) return; dt = Math.min(0.1, this.due); this.due = 0;
     this.people.draw(dt);
     // Hold it ready before the first word. Lower it when Tao answers.
-    if (!this.open) this.ho.bears = !this.game.line || this.ho.speaks?.() ? 'bucket' : null;
+    if (!this.open) {
+      const { ho, game } = this, t = ho.spoken, asks = game.line === 'evening';
+      ho.bears = !game.line || asks ? 'bucket' : null;
+      // The eyes lead the hand on "in the bucket", returning to Ren on
+      // "please". Advance the arms by the take, preserving the body sway.
+      ho.gesture = asks ? .15 * t + .78 * smooth(.65, .78, t) + .79 * smooth(.85, .99, t) : null;
+      ho.st.gaze = asks && t > .64 && t < .84 ? { x: ho.pos.x + .25, y: ho.pos.y + 1.26, z: ho.pos.z + .74 } : null;
+    }
     // (nobody fills the picture when he turns round among them)
     if (this.open) for (const s of this.all) { const was = this.out.has(s), is = inWay(camera.position, hero.pos, s.pos, was); if (is !== was) { s.hide(is); if (is) this.out.add(s); else this.out.delete(s); } }
     for (const s of this.all) s.draw(dt);

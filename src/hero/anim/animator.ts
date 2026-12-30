@@ -630,7 +630,12 @@ export class Animator {
     const rests = st.stance && m === 'move' && (!act || (act.name === 'stagger' && act.t > REEL_ENDS)) ? BLOWS[st.stance as BlowName] ?? MORE[st.stance] ?? null : null;
     if (rests) this.restsAs = rests;
     this.wRests = damp(this.wRests, rests ? 1 : 0, 12, dt);
-    if (this.restsAs && this.wRests > 0.01 && m === 'move') { const q = this.tmp.copy(p); const { loop } = this.restsAs; poseBlow(this.restsAs, loop ? (((this.t + (st.life?.phase ?? 0)) / loop) % 1) * 3 : 0, q, S, true, st.life ? this.lives(q, dt, st.life, th, amp, run, leanF, leanS, pelYaw) : null); p.lerp(q, this.wRests, 0); p.hips.lerp(q.hips, this.wRests); p.hipsRot.lerp(q.hipsRot, this.wRests); }
+    if (this.restsAs && this.wRests > 0.01 && m === 'move') {
+      const q = this.tmp.copy(p), { loop } = this.restsAs;
+      const u = st.life?.gesture ?? (loop ? (((this.t + (st.life?.phase ?? 0)) / loop) % 1) * 3 : 0);
+      poseBlow(this.restsAs, u, q, S, true, st.life ? this.lives(q, dt, st.life, th, amp, run, leanF, leanS, pelYaw) : null);
+      p.lerp(q, this.wRests, 0); p.hips.lerp(q.hips, this.wRests); p.hipsRot.lerp(q.hipsRot, this.wRests);
+    }
     if (this.blow) {
       const b = this.blow, w = b.out ? 1 - ss(0, speed > 0.3 ? BLEND.run : BLEND.out, b.out) : 1, q = this.tmp.copy(p);
       poseBlow(b.clip, b.u, q, S);

@@ -5,10 +5,38 @@ import { expect, it, vi } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import { Cabin, FIRST } from '../../src/one/cabin';
 import { shot } from '../../src/one/standing';
+import { speaksHere } from '../../src/one/speaking';
 
 vi.mock('../../src/one/crowds', () => ({ passengers: async () => ({ tick() {}, draw() {}, stop() {}, back() {} }) }));
 vi.mock('../../src/one/standing', async (load) => ({ ...(await load<object>()), headed: async () => {} }));
 vi.mock('../../src/yard/parts', () => ({ partsOf: async () => undefined }));
+
+it('indicates the bucket with his gaze and hands, looks back to the courier and reacts to the warning', async () => {
+  const scene = new Scene(), pos = { x: 0, y: .03, z: 3.4 }, game = { scene, extras: new Set(), hero: { pos }, line: 'evening' };
+  const room = await Cabin.of(game as unknown as Game);
+  const line = { who: 'ho', voice: 'm1/bucket.evening', talk: 'm1/bucket', text: 'Evening.' };
+  let progress = 0;
+  speaksHere(scene, () => line, { mouth: () => progress });
+  const glance: number[] = [], reach: number[] = [];
+  try {
+    for (let i = 0; i <= 135; i++) {
+      progress = i / 135;
+      room.tick(1 / 30); room.draw(1 / 30); scene.updateMatrixWorld();
+      glance.push(room.ho.body.anim.face.eyePitch);
+      reach.push(room.ho.body.sockets.gripL.getWorldPosition(new Vector3()).z);
+    }
+    expect(glance[105]).toBeGreaterThan(glance[70] + .13);
+    expect(glance[105]).toBeGreaterThan(glance[129] + .13);
+    expect(reach[108]).toBeGreaterThan(reach[70] + .024);
+    game.line = 'fit'; line.who = 'tao';
+    room.draw(1 / 30);
+    expect(room.ho.bears).toBeNull();
+    game.line = 'other'; line.who = 'sergeant'; progress = .22;
+    for (let i = 0; i < 12; i++) room.draw(1 / 30);
+    expect(room.ho.st.lookAt!.x).toBeLessThan(-.8);
+    expect(room.ho.body.anim.face.cur.wideEyes).toBeGreaterThan(.12);
+  } finally { room.stop(); }
+});
 
 it('offers the open bucket over the caption throughout the first line', async () => {
   const scene = new Scene(), pos = { x: 0, y: .03, z: 3.4 };

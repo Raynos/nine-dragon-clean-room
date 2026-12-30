@@ -50,6 +50,8 @@ export class Standing implements Extra {
   looks: (() => Vec | null) | null = null;
   /** how he stands and walks while he has not the word (bearing.ts); null: as the kit has it */
   bears: Bearing | null = null;
+  /** When a gesture is timed to words, where in this bearing (0 to 3). */
+  gesture: number | null = null;
   /** has the word just now: his hands go with it */
   speaks: (() => boolean) | null = null;
   private speech?: Speaking;
@@ -84,6 +86,7 @@ export class Standing implements Extra {
     this.due += dt; const calm = !!this.idle && !this.under && !this.to && !this.speaks?.(); if (calm && (++this.turn + this.seed) % seldom(this.idle!, this.pos)) return; dt = calm ? Math.min(0.1, this.due) : dt; this.due = 0; this.body.calm = calm;
     const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0; if (this.feels) st.face = this.feels(); if (this.bears || st.stance?.startsWith('bears')) bears(st, this.bears, this.seed);
     const feel = st.face;
+    if (st.life) st.life.gesture = this.gesture;
     if (st.speak) st.face = (this.speech ??= new Speaking()).face(this.scene, dt, feel ?? null);
     emptyHands(this.body); this.body.update(dt, st);
     st.face = feel;

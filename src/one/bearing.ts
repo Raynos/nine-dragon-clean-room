@@ -32,7 +32,7 @@ const BEARINGS = {
   reaches: of(3, [at(0, [-0.07, 0.07, 0.47], [0.24, -0.42, 0.1], [14, 6, 9, 0], [0.05, 0.02, 0.01]), at(1.2, [-0.06, 0.05, 0.45], [0.24, -0.43, 0.11], [11, 4, 7, 0], [0.04, 0.02, 0.015])]),
   /** Ho holds out the bucket by its wire in his left hand. His right indicates the open rim. */
   bucket: of(5, [at(0, [-.17, -.12, .25], [.3, .36, .22], [0, 2, 1, 0]),
-    at(.9, [-.055, -.055, .3], [.3, .37, .24], [1, 4, 3, 0]),
+    at(.9, [-.055, -.055, .3], [.305, .37, .286], [1, 4, 3, 0]),
     at(1.9, [-.14, -.11, .26], [.3, .355, .22], [0, 2, 2, 0])]),
   /** something small in either hand, close together before his chest, for somebody to look at: a picture, and a match to see it by. He keeps hold of it while he speaks (KEEPS) */
   shows: of(6, [at(0, [-0.17, -0.02, 0.26], [0.05, -0.02, 0.3], [0, 0, 3, 0], [0, 0.008, 0.012]), at(1.4, [-0.17, -0.012, 0.265], [0.05, -0.012, 0.305], [1, 2, 4, 0], [0, 0.01, 0.02])], 'fist'),

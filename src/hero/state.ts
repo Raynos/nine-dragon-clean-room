@@ -155,7 +155,7 @@ export interface HeroState {
   /** a line at his belt has him and he hangs on it: where it is fast, in the world, and whether he is hauling himself up it */
   rope?: (Vec3Like & { up: boolean }) | null;
   /** he is alive in that stance: it breathes, gives with his steps and shifts its weight. `phase`: his own (s), so that no two of a crew move together; `heat`: 0 watching, 1 about to go for somebody */
-  life?: { phase: number; heat: number } | null;
+  life?: { phase: number; heat: number; /** Place in the stance clip (0 to 3) when a gesture follows a spoken line. */ gesture?: number | null } | null;
   /** Live opponent's weapon constraints. Wind is the duration of this tell, in seconds. */
   opponent?: { style: 'shield' | 'pitch' | 'gun' | 'general' | 'porter' | 'hawk' | 'han' | 'other'; phase: number; wind: number; attack: string; burstTime?: number };
   /** True to carry the sword in the right hand; false to leave it in the scabbard. */
