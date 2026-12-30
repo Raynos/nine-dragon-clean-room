@@ -68,7 +68,8 @@ const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId
   // (mission 6: the Red Door's second fall, 13 s in one piece)
   'house-falls': { gain: 0.8, till: 'block_fall', film: true },
 };
-export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS), 'cage-wings', 'cage-chirp'];
+const IN_CAR = { 'cage-wings': .046, 'cage-chirp': .035, 'pail-wire': .059, 'pail-blades': .032 } as const;
+export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS), ...Object.keys(IN_CAR)];
 
 /** On a drop the soles and the spring of the panel sound first.
  *  The hook snaps shut as the weight settles, before the next pair lands. */
@@ -99,13 +100,14 @@ export class OneSound {
     this.cut(); this.bed.out(); const bed = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place]; if (!bed) console.warn(`no bed of sound for ${mission}.${beat} (${place}): src/one/beds.ts`); const [mix, secs] = bed ?? [{}, 1]; this.place = mix; this.low = false; this.next = TRAINS.first; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
-    if (id === 'cage-chirp' || id === 'cage-wings') {
-      const bus = this.engine.into('ambience');
+    if (Object.hasOwn(IN_CAR, id)) {
+      const key = id as keyof typeof IN_CAR, near = key === 'pail-wire' || key === 'pail-blades';
+      const bus = this.engine.into(near ? 'sfx' : 'ambience');
       if (!bus) return;
-      const { gain, pan } = this.heard(at), { ctx, to } = bus;
+      const { gain, pan } = this.heard(at, near ? .95 : 4), { ctx, to } = bus;
       const side = ctx.createStereoPanner();
       side.pan.value = pan; side.connect(to);
-      const end = call(ctx, side, id, ctx.currentTime, gain * (id === 'cage-chirp' ? .035 : .046));
+      const end = call(ctx, side, key, ctx.currentTime, gain * IN_CAR[key]);
       setTimeout(() => side.disconnect(), (end - ctx.currentTime + .1) * 1000);
       return;
     }
@@ -157,9 +159,9 @@ export class OneSound {
     if (!(l in MADE)) return;
     const x = await this.ahead.take(l as MadeId), source = ctx.createBufferSource(); source.buffer = ctx.createBuffer(1, x.length, RATE); source.buffer.copyToChannel(x, 0); source.loop = true; source.connect(out); source.start();
   }
-  private heard(at?: V): { gain: number; pan: number } {
+  private heard(at?: V, width = 4): { gain: number; pan: number } {
     if (!at || !this.eye) return { gain: 1, pan: 0 };
     const { eye, look } = this.eye, x = at.x - eye.x, z = at.z - eye.z, far = Math.hypot(x, at.y - eye.y, z), side = x * Math.cos(look.yaw) - z * Math.sin(look.yaw);
-    return { gain: 1 / (1 + Math.max(0, far - 5) / 12), pan: Math.max(-0.8, Math.min(0.8, side / Math.max(4, far))) };
+    return { gain: 1 / (1 + Math.max(0, far - 5) / 12), pan: Math.max(-0.8, Math.min(0.8, side / Math.max(width, far))) };
   }
 }

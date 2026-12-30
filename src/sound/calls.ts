@@ -43,6 +43,10 @@ const calls = {
   // One bird hopping the length of the perch and answering the sergeant.
   'cage-wings': { noise: [1740, 1, .078], swell: .018, times: [3, 3], gap: .094 },
   'cage-chirp': { level: 1.5, tones: [[2630, 1, .129], [5260, .13, .071]], to: 1.34, swell: .015, times: [2, 2], gap: CANARY_GAP },
+  // A worn leather glove twists on a wire handle. Thin loose steel
+  // strikes the rolled rim a little later, twice in quick succession.
+  'pail-wire': { noise: [760, .8, .102], tones: [[474, .33, .12], [962, .12, .084]], to: .71, swell: .018 },
+  'pail-blades': { tones: [[528, .47, .24], [1384, .91, .32], [3662, .64, .155], [4904, .2, .07]], noise: [3100, 1.1, .031], times: [2, 2], gap: .048 },
 } as const satisfies Record<string, Call>;
 export type CallId = keyof typeof calls;
 export const CALLS: Readonly<Record<CallId, Call>> = calls;

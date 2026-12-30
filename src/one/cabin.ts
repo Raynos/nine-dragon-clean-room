@@ -15,6 +15,7 @@ import { TALKS } from '../talk/book';
 import { isLine } from '../talk/data';
 import { partsOf } from '../yard/parts';
 import { Standing, headed, shot } from './standing';
+import { Wire } from './wire';
 
 export const PLACES = {
   /** during the talk, and after it */
@@ -34,6 +35,8 @@ const ROOF = { x: HATCH.x, y: CABLE_CAR.roof, z: HATCH.z };
 export class Cabin implements Extra {
   private readonly local = new THREE.Matrix4();
   private readonly pail?: THREE.Object3D;
+  private readonly wire = new Wire();
+  private readonly hand = new THREE.Vector3();
   readonly ho: Standing; readonly all: Standing[]; /** Both speakers are ready before the lens enters */ private readonly faced: Promise<void[]>; private open = false;
   private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>, actors: readonly (() => Standing)[]) {
     const him = () => game.hero.pos;
@@ -144,7 +147,15 @@ export class Cabin implements Extra {
       aisle.young.setFromMatrixPosition(ho.body.sockets.head.matrixWorld).applyMatrix4(local);
       aisle.chief.setFromMatrixPosition(this.all[1]!.body.sockets.head.matrixWorld).applyMatrix4(local);
       aisle.young.y -= .115; aisle.chief.y -= .115;
-      if (this.pail) aisle.pail.set(0, -.175 * ho.body.body.s, 0).applyMatrix4(this.pail.matrixWorld).applyMatrix4(local);
+      if (this.pail) {
+        this.hand.setFromMatrixPosition(this.pail.matrixWorld).applyMatrix4(local);
+        aisle.pail.set(0, -.175 * ho.body.body.s, 0).applyMatrix4(this.pail.matrixWorld).applyMatrix4(local);
+        const id = this.wire.step(dt, this.hand, aisle.pail);
+        if (id) {
+          const point = id === 'pail-wire' ? this.hand : aisle.pail;
+          this.game.sound?.(id, this.game.cityOf?.(point) ?? point);
+        }
+      }
       aisle.hear(this.game.line, dt, ho.spoken, hero.pos);
     }
   }
