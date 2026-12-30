@@ -32,18 +32,24 @@ export function openLabel(b: Box, width: number, height: number, occupied: reado
   const column = (cx: number): void => {
     const dx = (cx-ox)**2;
     if (cx<left || cx>right || dx>=best) return;
-    const test = (cy: number): void => {
-      const cost = dx+(cy-oy)**2;
-      if (cy<top || cy>bottom || cost>=best) return;
-      for (const r of occupied) if (r.left<cx+left && r.right>cx-left && r.top<cy+GAP && r.bottom>cy-top) return;
-      x = cx; foot = cy; best = cost;
-    };
-    test(oy);
-    if (along==='row' || dx>=best) return;
-    for (const r of occupied) if (r.left<cx+left && r.right>cx-left) {
-      test(r.top-GAP);
-      test(r.bottom+top);
+    // Walk out from the anchor to both ends of the blocked interval.
+    // A new row may overlap one already visited, in either order.
+    let up = oy, down = oy;
+    for (let i=0;i<occupied.length;i++) {
+      const wasUp = up, wasDown = down;
+      // Use the same expanded edges as the candidate columns below.
+      // Subtracting the width again can lose a gap to rounding.
+      for (const r of occupied) if (cx>r.left-left && cx<r.right+left) {
+        const from = r.top-GAP, to = r.bottom+top;
+        if (up>from && up<to) up = from;
+        if (down>from && down<to) down = to;
+      }
+      if (wasUp===up && wasDown===down) break;
+      if (along==='row' || (up<top && down>bottom)) return;
     }
+    const cy = up<top || (down<=bottom && down-oy<oy-up) ? down : up;
+    const cost = dx+(cy-oy)**2;
+    if (cost<best && cy>=top && cy<=bottom) { x = cx; foot = cy; best = cost; }
   };
   column(ox);
   if (along!=='column' && best>0) for (const r of occupied) {

@@ -89,3 +89,28 @@ it('slides the 5 m guard arrow along the top edge beside Parry on a phone held a
   expect(shifted.x).toBe(side.x);
   expect(shifted.foot).toBeLessThan(158);
 });
+
+it('keeps the nearer opening at a fractional text width and follows a chain of blocked heights', () => {
+  const b = { x:88.5, foot:151, half:21.4, high:26 };
+  const at = openLabel(b,390,844,[{left:85,right:91.7,top:109,bottom:281}]);
+  expect(at.x).toBeCloseTo(117.1);
+  expect(at.foot).toBe(151);
+  const taken = [
+    {left:46,right:146,top:248,bottom:348},
+    {left:55,right:134,top:221,bottom:245},
+    {left:38,right:181,top:322,bottom:384},
+  ];
+  for (const order of [taken,taken.slice().reverse()]) {
+    const next = openLabel({...b,foot:268},390,844,order,'column');
+    expect(next.foot).toBe(217);
+  }
+});
+
+it('raises a passing plate above both Jump and Hook on a sideways phone', () => {
+  const plate = { x:739, foot:198, half:47, high:33 };
+  const at = stackPlate(plate,844,[
+    {left:691,right:751,top:190,bottom:250}, {left:751,right:811,top:171,bottom:231},
+  ]);
+  expect(at.x).toBe(739);
+  expect(at.foot).toBeLessThan(171);
+});
