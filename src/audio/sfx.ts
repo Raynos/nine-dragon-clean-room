@@ -89,6 +89,19 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ t: .041, dur: dur - .04, a: dur * .53, peak: .14, f: 2620, f2: rand(3050, 3360), f3: 2430, q: 3.6, lin: true });
     s.noise({ t: .094, dur: dur - .095, a: dur * .41, peak: .24, color: 'p', f: 580, f2: 710, q: 2, lin: true });
   } },
+  // Fingers slap first. As the load comes on, the leather drags,
+  // stretches and creaks. Letting go misses the initial slap.
+  ledge_grip: { g: .58, sp: 1, ref: 5, fn: s => {
+    const late = rand(.021, .048);
+    s.noise({ dur: .031, a: .001, peak: .51, f: 2200, f2: 1030, q: 1.2 });
+    thump(s, .004, 217, 93, .081, .31);
+    s.noise({ t: late, dur: .094, a: .012, peak: .46, color: 'p', f: 1840, f2: 710, q: .89 });
+    s.noise({ t: late + .017, dur: .112, a: .034, peak: .16, f: 670, f2: 1010, f3: 826, q: 7 });
+  } },
+  ledge_release: { g: .41, sp: 1.8, ref: 5, fn: s => {
+    s.noise({ dur: rand(.091, .128), a: .028, peak: .34, color: 'p', f: 860, f2: 2070, q: .97 });
+    s.noise({ t: .037, dur: .064, a: .01, peak: .23, f: 3130, f2: 2480, q: 1.2 });
+  } },
   step_stone: { g: 0.22, sp: 1.5, fn: (s) => {
     s.noise({ dur: 0.06, peak: 0.35, type: 'bandpass', f: rand(1700, 2600), q: 1.2 });
     thump(s, 0, 95, 55, 0.06, 0.25);

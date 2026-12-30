@@ -66,6 +66,7 @@ export interface Solid { readonly from: Physics; readonly which: readonly Return
 export class OneGame implements PlayedGame {
   private readonly speech = new Speaking();
   private readonly launcher = new THREE.Vector3();
+  private readonly holds = { L: new THREE.Vector3(), R: new THREE.Vector3() };
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
   /** where he is drawn */ readonly feet: Vec;
@@ -231,7 +232,15 @@ export class OneGame implements PlayedGame {
     // Read the left forearm after the pose is solved, in the same interpolated world as the car.
     if (hero.zip || hero.st === 'vault') this.launcher.setFromMatrixPosition(this.him.sockets.hook.matrixWorld);
     this.sight.update(dt, hero, cam, c.aspect, this.launcher, near);
-    this.sounds.update(dt, { eye: c.position, look: lens.look }, own || given ? null : this.him.anim.feet, hero.zip || hero.st === 'vault' ? this.launcher : undefined); this.parts.draw?.(dt, k, this); this.view.draw(dt);
+    const climb = hero.st === 'wallrun' || hero.st === 'hang' || hero.st === 'mantle';
+    if (climb) {
+      const { bones, rig, sockets } = this.him;
+      this.holds.L.setFromMatrixPosition((hero.st === 'wallrun' ? bones[rig.id.toeL] : sockets.gripL).matrixWorld);
+      this.holds.R.setFromMatrixPosition((hero.st === 'wallrun' ? bones[rig.id.toeR] : sockets.gripR).matrixWorld);
+    }
+    this.sounds.update(dt, { eye: c.position, look: lens.look }, own || given ? null : this.him.anim.feet,
+      hero.zip || hero.st === 'vault' ? this.launcher : undefined, climb ? this.holds : undefined);
+    this.parts.draw?.(dt, k, this); this.view.draw(dt);
   }
   /** While the place is still covered: the men who stand there already get their heads and faces from the workers, as those get who come later. Made in the middle of a picture, twelve of them kept the page still for 1.5 s */
   private early = true; private drawnEarly = 0; private readonly heads = new WeakMap<Foe, Parts | undefined>();

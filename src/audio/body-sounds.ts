@@ -1,10 +1,11 @@
 // Read the same feet the player sees after the animator solves its last pose.
-// A movement test without a rig and a run up a wall still use distance.
+// A movement test without a rig still uses distance.
 import type { MoveState } from '../actors/mover';
 import { M } from '../metrics';
 import { clamp, lerp } from '../core/rng';
 import type { LoopId, PlayOpts, SfxId, Vec3 } from './types';
 import { Effort } from './effort';
+import { ClimbSounds, type Face, type Points } from './climb';
 import { Canopy } from '../move/canopy';
 
 export interface Moves {
@@ -13,9 +14,14 @@ export interface Moves {
   /** Carried mass as a fraction of capacity. */
   readonly heavy?: number;
   readonly zip?: { readonly a: Vec3; readonly t: number } | null;
+  readonly wall?: Face | null;
+  readonly lip?: (Face & Vec3) | null;
   readonly place?: { readonly phys: Under };
 }
-export interface Under { below(x: number, y: number, z: number, max: number): { t: number; floor?: Ground } | null }
+export interface Under {
+  below(x: number, y: number, z: number, max: number): { t: number; floor?: Ground } | null;
+  cast?(x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number): { floor?: Ground } | null;
+}
 export interface Out { play(id: SfxId, o?: PlayOpts): void; loop(id: LoopId, gain: number, pitch?: number, pan?: number): void }
 export type Ground = 'stone' | 'wood' | 'metal' | 'tile' | 'wet' | 'dirt';
 type Side = 'L' | 'R';
@@ -41,12 +47,14 @@ export class BodySounds {
   private planted = 3; private settle = 0;
   private readonly last: Vec3;
   private readonly effort: Effort;
+  private readonly climb: ClimbSounds;
   private readonly canopy = new Canopy();
   private rainLeft = .084;
   constructor(private readonly hero: Moves, private readonly out: Out, private readonly rains?: Rain) {
     this.top = hero.pos.y;
     this.last = { ...hero.pos };
     this.effort = new Effort(out);
+    this.climb = new ClimbSounds(out, rains);
     this.effort.reset(hero);
   }
 
@@ -144,7 +152,7 @@ export class BodySounds {
   }
 
   /** Omit feet on a simulation with no rig. Pass null while a film owns the pose. */
-  update(dt: number, feet?: FootPlants | null, onStep?: (event: Footfall) => void, wrist?: Vec3, yaw = 0): void {
+  update(dt: number, feet?: FootPlants | null, onStep?: (event: Footfall) => void, wrist?: Vec3, yaw = 0, climb?: Points): void {
     const { hero: h, out } = this, load = h.heavy ?? 0, pace = Math.hypot(h.vel.x, h.vel.z), falls = !h.grounded && (h.st === 'move' || h.st === 'dive' || h.st === 'stun' || h.st === 'airdash' || h.st === 'vault');
     const mask = feet ? (feet.L.planted ? 1 : 0) | (feet.R.planted ? 2 : 0) : 3;
     const changed = mask & ~this.planted;
@@ -182,7 +190,8 @@ export class BodySounds {
     if (feet && !cut && (landing || (changed && h.grounded && h.st === 'move' && pace > .4 && this.settle <= 0))) {
       this.contact(feet, changed, pace, load, landing, onStep);
     }
-    if ((feet === undefined && h.grounded && h.st === 'move' && pace > 1) || h.st === 'wallrun') {
+    this.climb.update(h, dt, !!cut, climb);
+    if ((feet === undefined && h.grounded && h.st === 'move' && pace > 1) || (h.st === 'wallrun' && !cut && !climb)) {
       this.left -= pace * dt;
       if (this.left <= 0) { this.left = h.st === 'wallrun' ? 1.3 : lerp(1.1, 2.1, clamp(pace / 9, 0, 1)); out.play(`step_${h.st === 'wallrun' ? 'stone' : underfoot(h, this.rains)}`, { volume: h.st === 'wallrun' ? 0.9 : 0.5 + 0.5 * load, pitch: 1 - 0.22 * load }); }
     }
