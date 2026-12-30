@@ -45,3 +45,8 @@ body.touch.left .street-camera .lens { left: calc(var(--l) + 7px); }
   .on-film img { max-height: 44px; }
   .on-film { top: calc(var(--safe-top) + 12px); }
 }
+/* A repeatable shot has a second shutter where the receipt normally
+   lands. Keep both visible, including the 52 px button on portrait. */
+body.watches:has(.hint-box.pressed-here:not([hidden])) .on-film {
+  top: auto; bottom: calc(var(--safe-bottom) + clamp(16px, 5vh, 48px));
+}
