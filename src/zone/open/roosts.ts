@@ -39,6 +39,7 @@ export function rails(o:Zone, load=meet) {
   }
   nearby();
   return {
+    get shot() { return stop?.day.shot; },
     tick(dt:number) {
       if ((check-=dt)<=0) { check=.22; nearby(); }
       stop?.day.tick(dt);

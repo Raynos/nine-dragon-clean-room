@@ -12,14 +12,33 @@ export class Palm {
   private readonly pose: NonNullable<Hero['idleHand']> = { weight:0, steady:.65, tilt:.19, turn:.17 };
   private time = 0;
   private delay = 0;
+  private right=false;
+  private facing=NaN;
+  private close=false;
   private open = false;
   constructor(readonly him: Hero) {}
-  offer(at: Vec, facing: number, armed=false): void {
+  offer(at: Vec, facing: number, armed=false,right=false): void {
     this.open = true;
     this.delay = armed ? ACTIONS.sheathe.dur : 0;
+    this.right=right;
+    this.pose.right=this.pose.left=undefined;
+    this.facing=NaN;
+    this.aim(at,facing,1.5);
+  }
+  aim(at:Vec,facing:number,distance:number,close=false):void {
+    if(this.facing===facing && this.close===close && this.time>0) return;
+    this.facing=facing;
+    this.close=close;
     const c = Math.cos(facing), s = Math.sin(facing);
-    this.pose.left = { x:at.x + c*.095 + s*.49, y:at.y+1.25, z:at.z - s*.095 + c*.49,
-      palm:{fingers:[-.58*c+.815*s,.075,.815*c+.58*s],back:[0,-1,0]}, elbow:[.84*c-.15*s,-.34,-.84*s-.15*c], curl:.2 };
+    const q=this.right?-1:1;
+    const side=q*(close ? .05 : .14+.104*ease((.99-distance)/.46));
+    const front=close ? .51 : .46;
+    this.pose.turn=q*(close ? .09 : .23);
+    this.pose[this.right?'right':'left'] = {
+      x:at.x+c*side+s*front, y:at.y+1.304, z:at.z-s*side+c*front,
+      palm:{fingers:[-q*.58*c+.815*s,.075,.815*c+q*.58*s],back:[0,-1,0]},
+      elbow:[q*.8*c-.16*s,-.48,-q*.8*s-.16*c], curl:.22,
+    };
   }
   get raised(): boolean { return this.open && this.time >= this.delay+.42; }
   release(): void { this.open = false; }
@@ -33,7 +52,7 @@ export class Palm {
     this.him.idleHand = this.pose;
   }
   where(): Vec {
-    this.him.sockets.gripL.getWorldPosition(this.grip);
+    this.him.sockets[this.right?'gripR':'gripL'].getWorldPosition(this.grip);
     this.grip.y += .034;
     return this.grip;
   }

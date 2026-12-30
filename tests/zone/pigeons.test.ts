@@ -1,5 +1,5 @@
 import { Group } from 'three/webgpu';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import type { Offer, Zone } from '../../src/zone/open';
 import { rails } from '../../src/zone/open/roosts';
 import { roosts } from '../../src/zone/roosts/sites';
@@ -93,6 +93,39 @@ it.each(roosts.map((s,i)=>[s.name,i] as const))('leaves the hands free for other
   expect(a.him.idleHand).toBeUndefined();
   expect(a.writes).toBe(0);
   expect(a.sounds).toContain('wings');
+});
+
+it('eases the shoulder camera towards the palm, keeps free look and honours reduced motion',()=>{
+  const a=stop();
+  const cam={handsOff:8}, camera={aspect:.5,position:{...a.hero.pos,z:a.hero.pos.z+3}};
+  Object.assign(a.o.game,{cam,camera});
+  Object.assign(a.him.sockets,{gripR:a.him.sockets.gripL});
+  a.tick(40);
+  expect(a.day.shot).toBeUndefined();
+  a.offer?.press();
+  a.tick(21);
+  const moving=a.day.shot!.boom;
+  a.tick(95);
+  expect(a.day.shot!.boom).toBeLessThan(moving);
+  expect(a.day.shot!.gaze).toBeLessThan(-.3);
+  cam.handsOff=0;
+  a.tick(2);
+  cam.handsOff=1;
+  a.tick(60);
+  expect(a.day.shot!.gaze).toBeNull();
+  a.offer?.press();a.tick(59);
+  expect(a.day.shot).toBeUndefined();
+
+  vi.stubGlobal('matchMedia',()=>({matches:true}));
+  try {
+    const reduced=stop();
+    reduced.tick(40);
+    reduced.offer?.press();
+    reduced.tick(120);
+    expect(reduced.day.shot!.boom).toBe(1);
+    expect(reduced.day.shot!.gaze).toBeNull();
+    expect(reduced.day.flock.birds[0]?.aboard).toBe(true);
+  } finally { vi.unstubAllGlobals(); }
 });
 
 it('keeps the offer open while the grounded walk controller presses into the deck',()=>{

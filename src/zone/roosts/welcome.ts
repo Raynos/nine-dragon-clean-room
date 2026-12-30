@@ -1,7 +1,7 @@
 import type { Vec } from '../../core/hook';
 import type { Zone } from '../open';
 import { streetLife } from '../street-life';
-import { Loft, type Disturbance, type Roost } from './flight';
+import { ease, Loft, type Disturbance, type Roost } from './flight';
 import { Ring } from './call';
 import { Palm } from './hand';
 
@@ -18,6 +18,10 @@ export class Welcome {
   private waiting = 0;
   private offered = false;
   private holding = 0;
+  private attention = 0;
+  private free = false;
+  private readonly quiet = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  private readonly lens = { vista:true, boom:1, rise:0, gaze:null as number|null };
   private release = 0;
   private prompt = '';
   constructor(private readonly o: Zone, readonly site: Roost) {
@@ -52,10 +56,13 @@ export class Welcome {
         if (this.offered) return this.stop();
         if (!this.still() || this.flock.birds[0]!.state!=='rest') return;
         this.offered=true;
+        this.free=false;
         this.holding=0;
         this.ask('');
         const {pos,facing}=this.o.game.hero;
-        this.palm.offer(pos,facing,this.o.game.armed);
+        const eye=this.o.game.camera?.position;
+        const right=!!eye && (eye.x-pos.x)*Math.cos(facing)-(eye.z-pos.z)*Math.sin(facing)<0;
+        this.palm.offer(pos,facing,this.o.game.armed,right);
       },
     }]);
   }
@@ -88,6 +95,12 @@ export class Welcome {
 
     if (this.release>0 && (this.release-=dt)<=0) this.palm.release();
     if (this.offered && ((this.holding+=dt)>14 || !this.still())) this.stop();
+    if (this.offered && game.cam?.handsOff < .06) this.free=true;
+    this.attention=Math.min(1,Math.max(0,this.attention + (this.offered ? dt/1.13 : -dt/.72)));
+    if (this.offered) {
+      const d=Math.hypot(p.x-this.site.at.x,p.z-this.site.at.z);
+      this.palm.aim(p,game.eyeLevel ? game.cam.yaw+Math.PI : hero.facing,d,game.eyeLevel);
+    }
     this.palm.tick(dt);
     if (this.palm.raised && this.offered && lead.state==='rest' && lead.invite()) {
       if (!this.o.audio) game.sound('cage-wings',{...lead.at});
@@ -111,6 +124,16 @@ export class Welcome {
     }
   }
 
+  // Ease down to the level of the animal. The player still owns yaw
+  // throughout. A glance takes over the nod until the next encounter.
+  get shot() {
+    if (!this.attention) return;
+    const q = this.quiet ? 0 : ease(this.attention), tall=this.o.game.camera?.aspect<1;
+    this.lens.boom=1-(tall ? .57 : .62)*q;
+    this.lens.rise=-(tall ? .38 : .16)*q;
+    this.lens.gaze=this.free || this.quiet ? null : -.38*q;
+    return this.lens;
+  }
   /** The last pose during the draw can come after the fixed ticks. */
   follow(): boolean {
     const lead=this.flock.birds[0]!;

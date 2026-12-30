@@ -26,6 +26,28 @@ it('finishes sheathing the jian before a pigeon lands, then draws once after rel
   expect(him.idleHand).toBeUndefined();
 },12000);
 
+it('presents an open right palm on the camera side and follows a first-person turn',()=>{
+  const him=create(HIM.params,HIM.seed,'hero'), offer=new Palm(him), state=idleState();
+  state.armed = true; state.facing=Math.PI/2;
+  offer.offer(state.pos,state.facing,true,true);
+  const tick=()=>{
+    for(let i=0;i<80;i++){ offer.tick(1/60); him.update(1/60,state); }
+    return offer.grip.copy(offer.where()).clone();
+  };
+  const right=tick();
+  expect(right.x).toBeGreaterThan(.41);
+  expect(right.z).toBeGreaterThan(.11);
+  expect(him.anim.swordInHand).toBe(false);
+  state.facing=Math.PI;
+  offer.aim(state.pos,state.facing,.62,true);
+  const under=tick();
+  expect(under.z).toBeLessThan(-.42);
+  expect(Math.abs(under.x)).toBeLessThan(.09);
+  expect(under.y).toBeCloseTo(1.338,2);
+  expect(him.anim.swordInHand).toBe(false);
+  offer.end();
+},12000);
+
 it.each(['hero','heroPhone'] as const)('raises a free palm, yields to work, then releases on %s', tier => {
   const him=create(HIM.params,HIM.seed,tier), offer=new Palm(him), state=idleState();
   state.facing=.70;
@@ -42,7 +64,7 @@ it.each(['hero','heroPhone'] as const)('raises a free palm, yields to work, then
   expect(offer.raised).toBe(false);
   const raised=tick(39);
   expect(offer.raised).toBe(true);
-  expect(raised.y).toBeCloseTo(251.284,1);
+  expect(raised.y).toBeCloseTo(251.338,2);
   expect(raised.z).toBeGreaterThan(112.25);
   expect(raised.x).toBeGreaterThan(-9.96);
   expect(state.contact).toBeUndefined();
