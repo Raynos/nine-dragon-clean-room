@@ -90,9 +90,14 @@ export class Clouds {
             // The density field travels in the wind. The discharge stays
             // where it was, even while we move through the rain.
             const at = origin.add(drift).add(d.mul(stride.mul(j)));
-            const v = at.sub(a.source.xyz).div(349);
-            const glow = a.source.w.mul(7.6).div(dot(v, v).add(1)).toVar('electricCloud');
-            colour.addAssign(vec3(.57, .82, 1.28).mul(glow).mul(thin.mul(.56).add(.74)));
+            const v = at.sub(a.source.xyz).div(245);
+            const glow = a.source.w.mul(10.7).div(dot(v, v).add(1)).toVar('electricCloud');
+            // Dense lobes also block the path from the strike to the
+            // lit sample. Probe the advected field towards the channel.
+            const nearer = read(centre.sub(v.mul(scale).mul(164).div(max(1, length(v)))));
+            const wall = smoothstep(-.04, .18, moisture(nearer).sub(cut));
+            const light = thin.mul(.66).add(.31).add(wall.oneMinus().mul(1.1));
+            colour.addAssign(vec3(.44, .74, 1.38).mul(glow).mul(light));
           });
           sum.addAssign(colour.mul(left).mul(opacity));
           left.mulAssign(opacity.oneMinus());

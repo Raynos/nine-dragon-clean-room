@@ -269,7 +269,7 @@ function blocks(phone: boolean): Offshore[] {
  * projection. The 900 m camera still sees the far bank with true parallax.
  * Draw it last so a street or a ceiling rejects the hidden pixels before
  * lighting a single window. The depth buffer stays the playable city's. */
-export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
+export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
   const list = blocks(phone).concat(fleet()), n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
   g.setIndex(Array.from(box.index!.array).filter((i) => box.attributes.normal.getY(i) > -.5));
   for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]);
@@ -364,7 +364,13 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const sunset = pow(max(0, dot(ray, sun)), 8);
   const through = exp(dist.div(-3420));
   const air = under.mul(.64).add(amber().mul(sunset).mul(lamps).mul(.87));
-  m.colorNode = mix(air, ferryColour(surface, turn.w, at.w, p, under, lamps), through);
+  // On the far side of the harbour the strike can be almost overhead.
+  // Evaluate its direction and inverse square falloff per corner.
+  const arc = bolt.xyz.sub(place), radius = length(arc).max(50);
+  const face = max(0, dot(arc, normal).div(radius));
+  const pulse = bolt.w.mul(face.mul(1.37).add(.13)).div(dot(arc, arc).mul(1 / (848 * 848)).add(.5)).toVarying();
+  const litBank = ferryColour(surface, turn.w, at.w, p, under, lamps).add(vec3(.21, .35, .62).mul(pulse).mul(open.mul(.69).add(.31)));
+  m.colorNode = mix(air, litBank, through);
   const mesh = new THREE.Mesh(g, m);
   mesh.name = m.name; mesh.frustumCulled = false; mesh.renderOrder = 1000;
   return mesh;

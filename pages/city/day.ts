@@ -98,7 +98,9 @@ export class Day {
     const far: N = mix(this.under.mul(mix(1.25, 0.5, smoothstep(-0.05, -0.42, d.y))), this.skyline, smoothstep(-0.09, 0.14, d.y)).add(sun).mul(mix(1, this.walls.y, own)), near: N = mix(this.under, this.skyline, smoothstep(-0.25, 0.2, d.y)).add(sun).mul(this.rows.x);
     // (nothing up to CLEAR, then every row of houses clearly more; what burns loses half as much of its light as a wall does. From outside the whole city lay in one brown: there a share of each house stays, mixed in, so that the rows still part)
     const pass: N = mix(this.kept.mul(this.outside).mul(own), 1, exp(max(long.sub(CLEAR), 0).mul(thick).negate())).toVar(), burns: N = smoothstep(1, 3, max(output.r, max(output.g, output.b))).mul(this.rows.z), cool: N = mix(vec3(1), vec3(0.72, 0.92, 1.3), pass.oneMinus().mul(this.rows.w).mul(open.mul(0.7).oneMinus()));
-    const air: N = mix(near, far, open).mul(cool).add(lamps.mul(this.rows.y).mul(this.thrown));
+    const from: N = this.horizon.lightning.city;
+    const scatter = from.w.mul(open).mul(max(0, dot(d, from.xyz)).mul(.62).add(.16));
+    const air: N = mix(near, far, open).mul(cool).add(lamps.mul(this.rows.y).mul(this.thrown)).add(vec3(.39, .58, .98).mul(scatter));
     return vec4(mix(air, output.rgb, mix(pass, sqrt(pass), burns)), output.a);
   }
 
@@ -107,7 +109,9 @@ export class Day {
     const to: N = positionWorld.sub(this.he), d: N = length(to);
     // (and a weak warm light that goes with him: it falls from the eye's side, a little from above, and is gone after 9 m)
     const mine: N = vec3(1, 0.8, 0.6).mul(this.own).mul(smoothstep(9, 0, d)).mul(max(dot(n, normalize(cameraPosition.sub(positionWorld).add(vec3(0, 1.5, 0)))), 0).mul(0.75).add(0.25));
-    const all: N = mix(this.ground, this.sky, n.y.mul(0.5).add(0.5)).mul(mix(this.least, 1, open));
+    const from: N = this.horizon.lightning.city;
+    const pulse = max(0, dot(n, from.xyz)).mul(1.24).add(.19).mul(from.w).mul(open);
+    const all: N = mix(this.ground, this.sky, n.y.mul(0.5).add(0.5)).mul(mix(this.least, 1, open)).add(vec3(.53, .79, 1.25).mul(pulse));
     return (somebody ? all.mul(mix(1, this.folk, this.shut(open))) : all).add(lamps.mul(this.thrown)).add(mine);
   }
 
@@ -129,7 +133,7 @@ export class Day {
     this.clouds = new Clouds(phone);
     this.dome = dome(direction => this.behind(direction), renderer.reversedDepthBuffer);
     this.dark.clear(this.dome.material); scene.add(this.dome);
-    this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide); this.dark.clear(this.bank.material); scene.add(this.bank);
+    this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide, this.horizon.lightning.source); this.dark.clear(this.bank.material); scene.add(this.bank);
     this.set(this.now);
     return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.pools?.follow(feet); this.follow(feet); }, draw: () => { const e = camera.matrixWorld.elements; this.outside.value = outsideOf([e[12]!, e[13]!, e[14]!], this.file); this.dark!.render(); } };
   };

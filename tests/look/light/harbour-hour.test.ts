@@ -9,6 +9,24 @@ function at(clock: number, rain = 0, light = new HarbourLight()): HarbourLight {
   return light;
 }
 
+it('casts light on city walls from the same side as the channel, even at a fixed hour', () => {
+  const h = at(20, 1), now = { ...WEATHER.rain };
+  const bolt = { x: -1300, z: 420, pattern: 4 };
+  for (const flash of [.36, .62, .24, 0]) {
+    h.follow({ clock: 20, hour: hourAt(20) }, { now, flash, bolt }, 0);
+    const { city, source } = h.lightning;
+    expect(source.value.toArray()).toEqual([bolt.x, 1060, bolt.z, flash]);
+    const { x, y, z, w } = city.value;
+    expect(w).toBe(flash);
+    expect(Math.hypot(x, y, z)).toBeCloseTo(1);
+    expect(x / z).toBeCloseTo(bolt.x / bolt.z);
+    expect(y).toBeGreaterThan(0);
+  }
+  h.follow({ clock: 20, hour: hourAt(20) }, { now, flash: .52, bolt }, 0);
+  h.fixed('evening');
+  expect(h.lightning.city.value.w).toBe(0);
+});
+
 it('keeps the two anchor palettes and tracks the street sun between them', () => {
   const light = new HarbourLight();
   for (const [t, name] of [[12.5, 'noon'], [18.5, 'evening']] as const) {
