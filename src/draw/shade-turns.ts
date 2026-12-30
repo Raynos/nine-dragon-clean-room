@@ -58,7 +58,7 @@ export function castAfter(camera: THREE.Camera, done: Promise<unknown>): void {
 export class ShadeInTurns extends Base {
   /** what the lens can't see and the sun can: shown while the map is drawn, and only then */ around: ((on: boolean) => void) | null = null;
   /** maps drawn so far, for whoever measures */ maps = 0;
-  constructor(private readonly sun: Sun) {
+  constructor(readonly sun: Sun) {
     super(sun);
     linking.set(sun.shadow.camera, { sun, pending: new Set() });
   }

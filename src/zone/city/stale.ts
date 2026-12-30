@@ -20,12 +20,18 @@ export function reachesMap(shadow: THREE.LightShadow | undefined, card: Pick<Car
 const EVERY = 1.2;
 export class Stale {
   private is = false; private since = EVERY; private was: number | null = null;
+  // On a phone the plain city has one background map. Let a stream
+  // of new cells settle before redrawing it. Movement still renews
+  // this map independently, at every 12 m on the district deck.
+  private settled = 0;
   /** a district came or went: at the next picture */
-  now(): void { this.is = true; this.since = EVERY; }
+  now(): void { this.is = true; this.since = EVERY; this.settled = 0; }
   /** once a picture. `cells`: a number that changes with what is in; `drawn`: it is drawn anew in this picture anyway. True: draw it anew */
-  tick(dt: number, cells: number, drawn: boolean): boolean {
-    this.since += dt; if (this.was !== null && cells !== this.was) this.is = true; this.was = cells;
+  tick(dt: number, cells: number, drawn: boolean, background = false): boolean {
+    this.since += dt; this.settled += dt;
+    if (this.was !== null && cells !== this.was) { this.is = true; this.settled = 0; }
+    this.was = cells;
     if (drawn) { this.is = false; this.since = 0; return false; }
-    if (!this.is || this.since < EVERY) return false; this.is = false; this.since = 0; return true;
+    if (!this.is || this.since < EVERY || (background && this.settled < .65)) return false; this.is = false; this.since = 0; return true;
   }
 }

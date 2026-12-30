@@ -223,7 +223,7 @@ export class Dress {
     this.key.draw(dt, this.air.light, this.spare < 0 ? -1 : this.spare + SPARE.length, talkShown());
     this.press(dt);
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); shines.phone = this.city.phone; shines.follow(eye, this.air.light.near.lamps, this.city.camera, (this.city.game() as { feet?: Vec } | null)?.feet?.y, dt); this.holds.updateMatrixWorld();
-    const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) inTurns(sun);
+    const { sun } = this.air.hours; this.refreshShadow(dt);
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye);
     groundWater.outside.value = this.indoors.room ? 0 : 1; groundWater.rain.value = this.air.storm.wet; this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.lent.draw(eye, this.air.light, this.spare, !!this.indoors.room);
@@ -303,6 +303,9 @@ export class Dress {
    *  full detail into its map and miss walls hidden from the camera. */
   casts(plain: ShadeInTurns): void {
     const { shade } = this.air.hours;
+    // On a phone the district uses a light grid. The city's sole depth
+    // map still needs to know about new walls and roofs while he stands.
+    this.caster = (shade ?? plain).sun;
     plain.around = this.shades.bind(this);
     if (shade && shade !== plain) {
       shade.around = plain.around;
@@ -331,6 +334,11 @@ export class Dress {
     q.awake = on; lives.sleeps(!on); const all = this.city.game()?.extras; if (on) all?.add(lives); else all?.delete(lives);
   }
   private readonly stale = new Stale();
+  private caster?: THREE.DirectionalLight;
+  private refreshShadow(dt: number): void {
+    const { sun, hour } = this.air.hours, caster = this.caster ?? sun;
+    if (this.stale.tick(dt, this.city.cells(), caster.shadow.needsUpdate, caster !== sun) && caster.castShadow && hour.sun[0] > .02) inTurns(caster);
+  }
   /** Whichever district near by has something of that name lets it look so (`game.show`) */
   show(name: string, how: string): boolean { let any = false; for (const q of this.all.values()) if (typeof q !== 'string' && q.looks.shows?.(name, how)) any = true; return any; }
   /** All of that district is in: solid, and every piece of it in the picture (one whose look failed never is) */
@@ -349,7 +357,7 @@ export class Dress {
   private covers(q: In): void {
     // Lamps are listed before any of these walls are shown. Redraw the sun
     // here, including the later moment when the new fronts replace the old.
-    if (reachesMap(this.air?.hours?.sun?.shadow, q.card)) this.stale.now();
+    if (reachesMap(this.caster?.shadow ?? this.air?.hours?.sun?.shadow, q.card)) this.stale.now();
     const put = q.cover?.now();
     q.cover = undefined;
     if (q.facades && !q.facades.ready()) {
@@ -459,7 +467,7 @@ export class Dress {
     this.all.set(card.id, 'comes'); if (entering) this.city.unready(card); if (nets) yield* this.city.game()?.hero.catches.dropping(card.id) ?? [];
     if (lives && lives !== 'comes') { this.city.game()?.extras.delete(lives); lives.stop(); yield; }
     if (!this.ended) (yield* this.city.hiding(card, false))(); /* (in the same picture) */ forgets(this.city.renderer, group); this.city.scene.remove(group);
-    if (reachesMap(this.air?.hours?.sun?.shadow, card)) this.stale.now(); yield;
+    if (reachesMap(this.caster?.shadow ?? this.air?.hours?.sun?.shadow, card)) this.stale.now(); yield;
     /* (only now, when no picture has it any more: it gives shapes back whose corners the page has given up (uploaded.ts). While they were still drawn, three sent them again, empty, and the chip threw the whole picture away) */ looks.end?.(); yield; this.undresses(looks); /* (its shapes were given up when they came in: whoever comes back has them drawn again) */ this.lets(card.id); const shapes: THREE.BufferGeometry[] = []; group.traverse((o) => { const g = (o as THREE.Mesh).geometry; if (g) shapes.push(g); }); yield; for (const g of shapes) { g.dispose(); yield; } for (const o of own) { o.dispose(); yield; } if (body) { yield* body.removing(); yield; } this.all.delete(card.id); if (this.ended) return true; this.air.power.leaves(card.id); this.relit(); return true;
   }
   /** What of the city this district hides: it stands in the light's way no longer, or walls that nobody sees would shade its shops */
