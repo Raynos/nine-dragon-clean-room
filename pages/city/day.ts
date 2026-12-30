@@ -53,6 +53,7 @@ export class Day {
   private readonly sunColour = colour(); private readonly sky = colour(); private readonly ground = colour(); private readonly zenith = colour(); private readonly skyline = colour(); private readonly glow = colour(); private readonly strip = colour(); private readonly under = colour();
   private readonly way = common(new THREE.Vector3(0, 1, 0)); private readonly which = common(0); private readonly cloud = common(0); private readonly thrown = common(1); private readonly far = common(0); private readonly least = common(0.2); private readonly own = common(0); private readonly he = common(new THREE.Vector3()); private readonly haze = common(new THREE.Vector2());
   private readonly sun = new THREE.DirectionalLight(0xffffff, 1); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly gets: Uint8Array<ArrayBuffer>;
+  readonly shade = new ShadeInTurns(this.sun);
   private readonly light: THREE.Data3DTexture; /** the same in blocks of 16 m: what the streets round a place shine with, for the haze */ private readonly streets: THREE.Data3DTexture; private readonly suns: THREE.Data3DTexture;
   private readonly lens: Record<string, number> = {};
 
@@ -114,7 +115,7 @@ export class Day {
   readonly look = (material: THREE.Material) => (renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier): Look => {
     renderer.toneMapping = THREE.NoToneMapping; scene.background = null; scene.fog = null;
     const phone = tier.name === 'phone', all = new THREE.AmbientLight(0xffffff, 1), s = this.sun, c = s.shadow.camera;
-    s.castShadow = !this.without.has('sun'); s.shadow.mapSize.setScalar(tier.shadowMap); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 320 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; (s.shadow as N).filterNode = softShade(!phone); s.shadow.autoUpdate = false; (s.shadow as N).shadowNode = new ShadeInTurns(s);
+    s.castShadow = !this.without.has('sun'); s.shadow.mapSize.setScalar(tier.shadowMap); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 320 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; (s.shadow as N).filterNode = softShade(!phone); s.shadow.autoUpdate = false; (s.shadow as N).shadowNode = this.shade;
     // (a place is read half a cell off the wall, so that no wall reads its own inside)
     const off: N = positionWorld.add(normalWorld.mul(this.file.cell * 0.6));
     (all as N).colorNode = Fn(() => { const all: N = this.falls(this.air(off), normalWorld); return this.pools ? all.add(this.pools.falls(positionWorld, normalWorld)) : all; })();

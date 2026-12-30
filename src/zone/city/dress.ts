@@ -57,7 +57,7 @@ import { FilesAhead } from './files-ahead';
 import { Again, didNotCome } from './again';
 import { Entering, bodiesFor } from './entering';
 import { Facades } from '../../look/towers/facades';
-import { inTurns } from '../../draw/shade-turns';
+import { inTurns, type ShadeInTurns } from '../../draw/shade-turns';
 import { reachesMap, Stale } from './stale';
 import { lidsFor, type Lid } from './lid';
 import { talkShown } from '../../game/talk-view';
@@ -198,7 +198,6 @@ export class Dress {
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) inTurns(sun);
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye);
-    const { shade } = this.air.hours; if (shade) shade.around = this.shades;
     groundWater.outside.value = this.indoors.room ? 0 : 1; groundWater.rain.value = this.air.storm.wet; this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.lent.draw(eye, this.air.light, this.spare, !!this.indoors.room);
     const film = this.film || talkShown() ? 1 : 0; if (film !== this.filmed) { this.filmed += Math.sign(film - this.filmed) * Math.min(Math.abs(film - this.filmed), dt / FADES); this.air.light.filmed(this.filmed); }
   }
@@ -259,7 +258,24 @@ export class Dress {
   private lone(l: Lone, how: 'all' | 'hint' | 'not'): void {
     const { geometry, layers } = l.mesh; if (how === 'hint') { if (!l.all) { const { start, count } = geometry.drawRange; l.all = { start, count }; geometry.setDrawRange(start, 3); } } else if (l.all) { geometry.setDrawRange(l.all.start, l.all.count); l.all = null; } layers.mask = how === 'not' ? 0 : 1;
   }
-  private readonly shades = (on: boolean): void => { for (const q of this.all.values()) if (typeof q !== 'string') { if (q.card.unseen && !this.indoors.room) q.group.visible = on || q.seen || q.fresh > 0; for (const t of q.thin) if (t.d !== undefined) if (t.out && !on) t.part(0, 0); else t.part(...(on ? range(t.order, inShade(t.d)) : t.stretch!)); for (const w of q.whole) if (w.out) w.tile.hides!(!on); for (const l of q.lones) if (l.out) this.lone(l, on ? 'all' : 'not'); } };
+  /** Both suns see the same streets. The plain city used to draw the camera's
+   *  full detail into its map and miss walls hidden from the camera. */
+  casts(plain: ShadeInTurns): void {
+    const { shade } = this.air.hours;
+    plain.around = this.shades.bind(this);
+    if (shade) shade.around = plain.around;
+  }
+  private shades(on: boolean): void {
+    for (const q of this.all.values()) if (typeof q !== 'string') {
+      if (q.card.unseen && !this.indoors.room) q.group.visible = on || q.seen || q.fresh > 0;
+      for (const t of q.thin) if (t.d !== undefined) {
+        if (t.out && !on) t.part(0, 0);
+        else t.part(...(on ? range(t.order, inShade(t.d)) : t.stretch!));
+      }
+      for (const w of q.whole) if (w.out) w.tile.hides!(!on);
+      for (const l of q.lones) if (l.out) this.lone(l, on ? 'all' : 'not');
+    }
+  }
   private shows(q: In, eye: Vec): void {
     q.seen = seen(q.card, eye, q.seen); const whole = q.fresh > 0, on = q.seen || whole; q.group.visible = on;
     if (whole) { q.fresh--; q.group.traverse((o) => { if (o.frustumCulled) { o.frustumCulled = false; q.culled.push(o); } }); } else for (const o of q.culled.splice(0)) o.frustumCulled = true;
