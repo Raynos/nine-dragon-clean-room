@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
+import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
 import { PLAN } from '../../src/districts/dragon-gate/plan';
 import { shapes } from '../../src/districts/dragon-gate/shapes';
 import { create } from '../../src/hero/hero';
@@ -10,6 +10,37 @@ import { M } from '../../src/metrics';
 import { bodyState } from '../../src/move/body';
 import { findLip, fits, OFF_WALL } from '../../src/move/feel-walls';
 import { floor, Hands, yard } from '../move/hands';
+
+it('the slatted awning over the fruit stand catches the west wall run without sealing the way past it', async () => {
+  const shops = dress(PLAN).pieces.flatMap(p => p.hung).filter(q => q.part === 'shop'
+    && Math.abs(q.at[0] + 18.77) < .2 && Math.abs(q.at[2] - 110) < 6);
+  const b = new Block({ ground: 250 });
+  b.walls.panels = [];
+  for (const shop of shops) b.draw('shop', shop.at, shop.turn, shop.ask);
+  const mesh = new Mesh(b.walls.build(), new MeshBasicMaterial({ side: DoubleSide }));
+  const ray = new Raycaster(new Vector3(), new Vector3(0, -1, 0), 0, 1.1);
+  const { ground } = shapes({ phone: true });
+  const place = await yard([floor(250, 10, -18, 110), ...ground.solids]);
+  try {
+    const x = -18.43, z = 110.42;
+    for (const at of [-18.61, x, -18.19, -18.03]) {
+      ray.ray.origin.set(at, 253.1, z);
+      const top = ray.intersectObject(mesh, false)[0]!.point.y;
+      const hit = place.phys.cast(at, 253.1, z, 0, -1, 0, 1.1);
+      expect(hit?.floor).toBe('wood');
+      expect(Math.abs(253.1 - hit!.t - top)).toBeLessThan(.02);
+    }
+    // The exact body position from the run used to go through the cloth.
+    expect(fits(place.phys, x, 251.4, z)).toBe(false);
+    const lip = findLip(place.phys, { x, y: 251.4, z: 111.5 }, 0, -1, .45, 2.2, .55);
+    expect(lip?.stand).toBeTruthy();
+    expect(lip!.z).toBeCloseTo(111.1, 1);
+    for (let d = 106; d < 115; d += .25) expect(fits(place.phys, x, 250.05, d)).toBe(true);
+  } finally {
+    mesh.geometry.dispose(); mesh.material.dispose();
+    place.phys.world.free();
+  }
+});
 
 // On the west tailor's door the lip used to be the floor above. The roof
 // went straight through his chest while he hung from that one.

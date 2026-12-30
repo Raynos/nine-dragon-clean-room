@@ -62,8 +62,27 @@ export function front(s: Shape, o: FrontSet): Swing[] {
   if (o.canopy !== false) canopy(s, r, w, h, !small); return out;
 }
 function canopy(s: Shape, r: Dice, w: number, h: number, near: boolean): void {
-  const y = h + .28, W = w + .2, d = between(r, .8, 1.25), k = r(); if (k < .5) { const c = dyed(pick(r, CLOTHS), { wet: .8 }), b = r() < .6 ? dye(c, .45) : dyed([.35, .32, .25], { wet: .8 }), m = Math.round(w * 5); cloth(s, (u, v) => [(u - .5) * W * 2, y - (1 - v) * .42 - Math.sin(u * w * 7) ** 2 * .03 * (1 - v), (1 - v) * d], near ? m * 2 : m, near ? 4 : 1, c, { stripes: b }); cloth(s, (u, v) => [(u - .5) * W * 2, y - .42 - (1 - v) * (.16 + Math.abs(Math.sin(u * w * 8)) * .05), d + .008], near ? m * 2 : m, 1, c, { stripes: b }); }
-  else {
+  const y = h + .28, W = w + .2, d = between(r, .8, 1.25), k = r();
+  if (k < .5) {
+    const c = dyed(pick(r, CLOTHS), { wet: .8 }), b = r() < .6 ? dye(c, .45) : dyed([.35, .32, .25], { wet: .8 }), m = Math.round(w * 5);
+    cloth(s, (u, v) => [(u - .5) * W * 2, y - (1 - v) * .42 - Math.sin(u * w * 7) ** 2 * .03 * (1 - v), (1 - v) * d], near ? m * 2 : m, near ? 4 : 1, c, { stripes: b });
+    cloth(s, (u, v) => [(u - .5) * W * 2, y - .42 - (1 - v) * (.16 + Math.abs(Math.sin(u * w * 8)) * .05), d + .008], near ? m * 2 : m, 1, c, { stripes: b });
+    if (s.panels) {
+      // He can land on these. Lay the canvas over a light timber frame,
+      // with the slats following the mean of the scallops in the cloth.
+      const drop = .435, run = d - .04, front = y - drop * run / d - .058;
+      s.panel([0, y - drop * .5, d / 2], 2 * W, d, drop, .09, 'wood');
+      for (let j = 0; j < 4; j++) {
+        const z = .05 + (run - .05) * j / 3, top = y - drop * z / d - .025;
+        s.box([-W, top - .033, z - .021], [W, top, z + .021], WOOD);
+      }
+      for (const x of [-W + .05, W - .05]) {
+        s.tube([[x, y - .084, 0], [x, front - .023, run]], .028, WOOD, 5, true);
+        s.tube([[x, y - .76, .02], [x, front - .023, run]], .014, STEEL, 5);
+      }
+      return;
+    }
+  } else {
     const c = p('roof-tin', [1.05, 1, .95], { wet: .8, grime: 1 }), n = Math.max(1, Math.round(w));
     for (let i = 0; i < n; i++) {
       const a = -W + 2 * W * i / n - .05, e = -W + 2 * W * (i + 1) / n + .05, q = i % 2 * .014, x = dye(c, between(r, .6, 1.15)), D = d + between(r, -.08, .08);

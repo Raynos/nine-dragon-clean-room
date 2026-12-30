@@ -8,7 +8,7 @@ import { Corners, Triangles } from './rows';
 
 export type V3 = readonly [number, number, number];
 /** Top surface and vertical depth of a framed sheet over a shop. */
-export interface TinPanel { at: V3; yaw: number; wide: number; run: number; drop: number; depth: number }
+export interface CanopyPanel { at: V3; yaw: number; wide: number; run: number; drop: number; depth: number; floor: 'metal' | 'wood' }
 
 export interface Paint {
   /** a scanned surface, or 'plain' for a flat colour (tubes, lamp glass) */
@@ -47,7 +47,7 @@ export class Shape {
   private done: Done | null = null;
   readonly lamps: Lamp[] = [];
   /** Filled only for districts that support a body on these sheets. */
-  panels?: TinPanel[];
+  panels?: CanopyPanel[];
   /** Thin uprights that can stand between the lens and a face. */
   stems?: { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }[];
   readonly panes: Pane[] = [];
@@ -73,10 +73,10 @@ export class Shape {
   private turn(a: V3): V3 { this.v.set(...a).transformDirection(this.m); return [this.v.x, this.v.y, this.v.z]; }
 
   lamp(l: Lamp): void { if (this.dead) return; this.lamps.push({ ...l, at: this.move(l.at) }); }
-  panel(at: V3, wide: number, run: number, drop: number, depth: number): void {
+  panel(at: V3, wide: number, run: number, drop: number, depth: number, floor: CanopyPanel['floor'] = 'metal'): void {
     if (!this.panels) return;
     const [x, , z] = this.turn([0, 0, 1]);
-    this.panels.push({ at: this.move(at), yaw: Math.atan2(x, z), wide, run, drop, depth });
+    this.panels.push({ at: this.move(at), yaw: Math.atan2(x, z), wide, run, drop, depth, floor });
   }
   stem(at: V3, radius: number, high: number): void {
     const [x, y, z] = this.move([at[0], at[1] + high / 2, at[2]]);
