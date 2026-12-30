@@ -135,7 +135,7 @@ export interface HeroState {
   carried?: boolean;
   mode: HeroMode;
   /** With mode 'wallrun': straight up it, or along it with the wall on the left (1) or the right (-1). */
-  wall?: { up: boolean; side: number } | null;
+  wall?: { up: boolean; side: number; /** Distance of the body axis from the running surface, m. */ gap?: number } | null;
   /** With modes 'hang' and 'mantle': the middle of the lip in his hands, in the world, and how far over it he is, 0 to 1. */
   lip?: (Vec3Like & {
     over: number;

@@ -12,6 +12,8 @@ const _v = new Vector3(), _w = new Vector3();
 const OVER_EDGE = new Vector3(0, -.35, .94).normalize();
 /** Full arm cycles per metre along a ledge. */
 const CYCLES = 1.3;
+/** Travel from one plant to the next by the same foot, in body-scale metres. */
+const VERTICAL = 1.52, LATERAL = 3;
 /** how fast each has him, and lets him go (1/s) */
 const IN = { wallrun: 22, hang: 20, mantle: 26, airdash: 30, swim: 7 } as const, OUT = { wallrun: 14, hang: 16, mantle: 14, airdash: 12, swim: 6 } as const;
 type Mode = keyof typeof IN;
@@ -26,6 +28,10 @@ export class CityMoves {
   /** the stride on a wall, the hands along a lip (turns) */
   private stride = 0; private along = 0; private travel = 0;
   private side = 0; private up = false;
+  private running = false;
+  private gap = .37;
+  private grade = 0;
+  private readonly from = new Vector3();
   private readonly tmp = new Pose();
   private readonly lip = { x: 0, y: 1.9, z: 0.37 };
   private rail = 0;
@@ -46,7 +52,17 @@ export class CityMoves {
     this.t += dt;
     const m = st.mode, sin = Math.sin(st.facing), cos = Math.cos(st.facing);
     for (const k of MODES) this.w[k] = damp(this.w[k], m === k ? 1 : 0, m === k ? IN[k] : OUT[k], dt);
-    if (m === 'wallrun' && st.wall) { this.side = st.wall.side; this.up = st.wall.up; this.stride += dt * (this.up ? 2.5 : 1.55 + 0.12 * Math.hypot(st.vel.x, st.vel.z)); }
+    if (m === 'wallrun' && st.wall) {
+      const { x, y, z } = st.pos, a = this.from;
+      this.side = st.wall.side; this.up = st.wall.up;
+      this.gap = clamp(st.wall.gap ?? .37, .27, .7);
+      this.grade = clamp(st.vel.y / Math.max(4, Math.hypot(st.vel.x, st.vel.z)), -.42, .42);
+      const d = this.up ? y - a.y : (x - a.x) * sin + (z - a.z) * cos;
+      if (!this.running) this.stride = this.side < 0 ? .875 : .375;
+      else this.stride += Math.max(0, d) / (this.s * (this.up ? VERTICAL : LATERAL));
+      this.running = true;
+      a.set(x, y, z);
+    } else this.running = false;
     if ((m === 'hang' || m === 'mantle') && st.lip) {
       const dx = st.lip.x - st.pos.x, dz = st.lip.z - st.pos.z;
       this.lip.y = st.lip.y - st.pos.y; this.lip.z = dx * sin + dz * cos;
@@ -95,8 +111,12 @@ export class CityMoves {
 
   /** a foot's sole flat against something: where the ball of it goes, how far the toes point down */
   private sole(p: Pose, sd: Side, x: number, y: number, z: number, pitch: number, yaw: number, roll = 0): void {
-    const ft = p.foot(sd), r = this.rest[sd], c = Math.cos(pitch), n = Math.sin(pitch), y1 = r.y * c - r.z * n, z1 = r.y * n + r.z * c;
-    ft.pos.set(x - z1 * Math.sin(yaw), y - y1, z - z1 * Math.cos(yaw));
+    // Invert the same YXZ rotation the solver applies to the ankle.
+    // On a wall the roll moves the ball several centimetres sideways.
+    const ft = p.foot(sd), r = this.rest[sd], c = Math.cos(roll), n = Math.sin(roll);
+    const x0 = r.x * c - r.y * n, y0 = r.x * n + r.y * c, cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const y1 = y0 * cp - r.z * sp, z1 = y0 * sp + r.z * cp, cy = Math.cos(yaw), sy = Math.sin(yaw);
+    ft.pos.set(x - x0 * cy - z1 * sy, y - y1, z - z1 * cy + x0 * sy);
     ft.pitch = pitch; ft.yaw = yaw; ft.roll = roll; ft.spread = 0;
   }
 
@@ -108,10 +128,12 @@ export class CityMoves {
     p.neck.set(-0.12, 0, -lean * 0.25); p.head.set(-0.16, -side * 0.12, -lean * 0.3); p.shrugL = p.shrugR = 0.06;
     S.trunk(p);
     for (const sd of SIDES) {
-      const sx = sd === 'L' ? 1 : -1, a = th + (sd === 'L' ? 0 : Math.PI), fwd = Math.cos(a), lift = Math.max(0, Math.sin(a));
-      // on the wall while it goes back, off it while it comes forward
-      const near = sx === side ? 0 : 0.05;
-      this.sole(p, sd, side * (0.33 - 0.2 * lift - near) * s, (0.2 + 0.34 * lift + near) * s, (0.02 + 0.44 * fwd) * s, 0.2 + 0.7 * lift - 0.25 * Math.max(0, fwd), 0, side * 0.75 * (1 - lift));
+      // The sole travels back by the displacement of the body during
+      // support, then folds away before swinging past the other boot.
+      const u = (this.stride + (sd === 'L' ? 0 : .5)) % 1;
+      const swing = ss(.24, 1, u), lift = 4 * swing * (1 - swing);
+      const z = .4 + LATERAL * (swing - u), y = .3 + .28 * lift + this.grade * z;
+      this.sole(p, sd, side * (this.gap - (.065 + .255 * lift) * s), y * s, z * s, .08 + .69 * lift, 0, side * 1.02 * (1 - lift));
       p.foot(sd).pole.set(-side * 0.25, 0.35, 1);
     }
     const swing = Math.cos(th), far: Side = side > 0 ? 'R' : 'L', by: Side = side > 0 ? 'L' : 'R', fs = side > 0 ? -1 : 1;
@@ -123,13 +145,14 @@ export class CityMoves {
   /** Straight up it: three or four hard steps, chest off the wall, then the hands go up for the lip. */
   private runUp(p: Pose): void {
     const S = this.S, s = this.s, th = this.stride * Math.PI * 2;
-    p.hips.set(0, 0.04 * s, -0.1 * s);
+    p.hips.set(0, (-.015 + .024 * Math.cos(th * 2)) * s, -.09 * s);
     p.hipsRot.set(-0.1, 0.14 * Math.sin(th), 0); p.spine.set(0.1, -0.1 * Math.sin(th), 0); p.chest.set(0.12, -0.14 * Math.sin(th), 0);
     p.neck.set(-0.3, 0, 0); p.head.set(-0.36, 0, 0); p.shrugL = 0.2 + 0.12 * Math.sin(th); p.shrugR = 0.2 - 0.12 * Math.sin(th);
     S.trunk(p);
     for (const sd of SIDES) {
-      const sx = sd === 'L' ? 1 : -1, a = th + (sd === 'L' ? 0 : Math.PI), y = Math.cos(a), off = Math.max(0, Math.sin(a));
-      this.sole(p, sd, sx * 0.1 * s, (0.34 + 0.36 * y) * s, (0.33 - 0.17 * off) * s, -0.75 + 0.9 * off, sx * 0.08);
+      const sx = sd === 'L' ? 1 : -1, u = (this.stride + (sd === 'L' ? 0 : .5)) % 1;
+      const swing = ss(.32, 1, u), off = 4 * swing * (1 - swing), y = Math.cos(u * Math.PI * 2);
+      this.sole(p, sd, sx * .1 * s, (.71 + VERTICAL * (swing - u)) * s, this.gap - (.067 + .19 * off) * s, -1.05 + 1.15 * off, sx * .08);
       p.foot(sd).pole.set(sx * 0.25, 0.5, 1);
       S.arm(p, sd, 2.0 - 0.6 * y, 0.16, 0.75 + 0.35 * y, 0.2); p.hand(sd).curl = 0.18; p.hand(sd).spread = 0.35;
     }

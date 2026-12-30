@@ -686,8 +686,8 @@ export class Climber extends Mover {
   private startWall(w: Wall, up: boolean, ax: number, az: number): void {
     const first = this.ran.length === 0;
     this.ran.push({ nx: w.nx, nz: w.nz, x: w.x, z: w.z });
-    // (the way out of the wall is on his right when the wall is on his left)
-    const side = up ? 0 : Math.sign(az * w.nx - ax * w.nz);
+    // The rig's left axis is (az, -ax). The surface is opposite its outward normal.
+    const side = up ? 0 : Math.sign(ax * w.nz - az * w.nx);
     this.wall = { nx: w.nx, nz: w.nz, x: w.x, z: w.z, up, side, t: 0, far: 0, vy: up ? (2 * N.wallUp) / N.wallUpTime : first ? N.wallLift : Math.min(0, this.vel.y * 0.4), ax, az };
     this.facing = up ? Math.atan2(-w.nx, -w.nz) : Math.atan2(ax, az);
     this.jumpCut = false; this.spent = true;

@@ -780,7 +780,7 @@ export class Animator {
     this.stands.L = there && this.feet.L.planted; this.stands.R = there && this.feet.R.planted;
     _hips.copy(p.hips).add(this.rig.restPos[this.rig.id.hips]); _unturn.setFromEuler(_eul.set(p.hipsRot.x, p.hipsRot.y, p.hipsRot.z, 'YXZ')).invert();
     // (hands at work on a bench or on a ledge, or hands and feet on rungs: they keep to what they hold, and a spring would drag them off it)
-    const keeps = !!st.contact || st.rope?.wall !== undefined || m === 'ladder' || m === 'climb' || m === 'hang' || m === 'mantle';
+    const keeps = !!st.contact || st.rope?.wall !== undefined || m === 'ladder' || m === 'climb' || m === 'hang' || m === 'mantle' || m === 'wallrun';
     // (and in his stride a foot leaves the floor as fast as in a blow: held back there, the knee goes ahead without it and up through the coat)
     const strides = there && !inBlow && speed > 1 && !st.action;
     // A hopper has rigid legs but no external handhold. Let the pelvis

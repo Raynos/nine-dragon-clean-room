@@ -19,13 +19,13 @@ async function course(height: number, x: number, z: number, support: 'wall' | 'e
   const h = new Hands(place, { x, y: .03, z }), { hero } = h;
   const nav = new GridNav(place.phys, { min: { x: -12, y: -1, z: -10 }, max: { x: 12, y: 7, z: 6 } });
   const drawn = new HeroBody(new Fight({ place, hero, nav, level: 1, seed: 'on foot' }), 'npcPhone');
-  const draw = () => {
+  const draw = (ticks = 1) => {
     drawn.st.armed = true;
-    drawn.draw(M.tick, hero.pos);
+    drawn.draw(M.tick * ticks, hero.pos);
     drawn.body.group.updateMatrixWorld(true);
   };
   draw();
-  return { h, hero, drawn, tick() { h.tick(); draw(); } };
+  return { h, hero, drawn, tick(ticks = 1) { for (let i = 0; i < ticks; i++) h.tick(); draw(ticks); } };
 }
 
 it.each(['wall', 'eave', 'half'] as const)('hangs from the actual support beneath a %s, one boot at a time', async support => {
@@ -129,11 +129,30 @@ it.each([-1, 1])('runs along a wall with the correct shoulder toward it (%i)', a
   for (let i = 0; i < 55; i++) {
     tick();
     if (hero.st !== 'wallrun') continue;
-    expect(drawn.st.wall).toMatchObject({ side: hero.wall!.side, up: false });
+    // Along +x the north wall is on his left, along -x it is on his right.
+    expect(drawn.st.wall).toMatchObject({ side, up: false });
     expect(drawn.body.anim.swordInHand).toBe(false);
     seen++;
   }
   expect(seen).toBeGreaterThan(25);
+});
+
+it.each([-1, 1])('springing off the wall keeps the chosen direction, side %i', async side => {
+  const { h, hero, tick } = await course(15, -8 * side, -3.4);
+  try {
+    h.stick(side, -.4); h.pad.press('sprint'); h.run(1);
+    h.pad.press('jump');
+    expect(h.run(.8, () => hero.st === 'wallrun')).toBe(true);
+    h.pad.release('jump'); h.run(.2);
+    expect(hero.wall?.side).toBe(side);
+    h.pad.press('jump');
+    tick();
+    expect(hero.st).toBe('move');
+    expect(h.saw('leap')).toBe(true);
+    expect(side * hero.vel.x).toBeGreaterThan(5);
+    expect(hero.vel.z).toBeGreaterThan(2);
+    expect(hero.vel.y).toBeGreaterThan(3);
+  } finally { h.place.phys.world.free(); }
 });
 
 it('uses both sides to run straight up a wall', async () => {
@@ -150,4 +169,44 @@ it('uses both sides to run straight up a wall', async () => {
     seen++;
   }
   expect(seen).toBeGreaterThan(12);
+});
+
+it.each([[0, 1], [0, 2], [-1, 1], [1, 1], [-1, 2], [1, 2]])('plants both boots on wall %i even when drawing every %i ticks', async (side, ticks) => {
+  const { h, hero, drawn, tick } = await course(15, -8 * side, side ? -3.4 : 2);
+  try {
+    if (side) {
+      h.stick(side, -.4); h.pad.press('sprint');
+      for (let i = 0; i < 60; i += ticks) tick(ticks);
+    } else {
+      h.stick(0, -1);
+      for (let i = 0; i < 75 && hero.pos.z > -1.5; i += ticks) tick(ticks);
+    }
+    h.pad.press('jump');
+    const { body } = drawn;
+    const boots = (['toeL', 'toeR'] as const).map(id => ({
+      bone: body.bones[body.rig.id[id]], last: [0, 0, 0], still: 0, best: 0, gap: Infinity,
+    }));
+    let seen = 0;
+    for (let i = 0; i < 80; i += ticks) {
+      tick(ticks);
+      if (hero.st !== 'wallrun') continue;
+      seen += ticks;
+      for (const a of boots) {
+        const [x, y, z] = a.bone.matrixWorld.elements.slice(12);
+        const d = Math.hypot(x - a.last[0]!, y - a.last[1]!, z - a.last[2]!);
+        a.last = [x, y, z];
+        if (seen < 8) continue; // blending in from the jump
+        // The ball joint lies inside the boot. There is about 6 cm of
+        // leather and sole between this joint and the contact patch.
+        a.gap = Math.min(a.gap, z + 4);
+        a.still = z + 4 < .095 && d < .018 * ticks ? a.still + ticks : 0;
+        a.best = Math.max(a.best, a.still);
+      }
+    }
+    const got = JSON.stringify(boots.map(b => [b.best, b.gap]));
+    for (const a of boots) {
+      expect(a.best, got).toBeGreaterThanOrEqual(4);
+      expect(a.gap, got).toBeGreaterThan(.025);
+    }
+  } finally { h.place.phys.world.free(); }
 });
