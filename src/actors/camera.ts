@@ -4,7 +4,7 @@
 // and there is no least distance to break that. Plain numbers, no three.js: the tests run it headless.
 import type { Vec } from '../core/hook';
 import { G_PLATFORM, G_SHELL, G_VEIL, G_WORLD, groups, type Physics } from '../core/physics';
-import { angDiff, clamp, damp, lerp, vnoise } from '../core/rng';
+import { angDiff, clamp, damp, lerp, smooth, vnoise } from '../core/rng';
 import { M } from '../metrics';
 import { STEADY, SteadyLens } from './steady';
 
@@ -90,6 +90,8 @@ export class SpringCamera {
   keeps = false;
   /** there is a fight, or he falls or hangs (combat/framing.ts and move/fall-cam.ts say so before each picture): only then may it turn round him by itself */
   fights = false;
+  gliding = false;
+  private canopy = 0;
   private readonly held = { yaw: 0, pitch: 0 };
   /** somebody else has found the place for it: it looks for no other (game/talk-cam.ts) */
   placed = false;
@@ -199,7 +201,9 @@ export class SpringCamera {
    * a fitting. Both legs stay swept, including the spring on the way back.
    * The portrait lens is centred, so it needs clearance on either side. */
   private slide(p: Vec, floor: number, rx: number, rz: number, tall: boolean, dt?: number, over = this.over): number {
-    const side = (tall ? M.shoulderTall : M.shoulderWide) + this.shot.side;
+    // Keep the landing visible past the rim of a full-sized umbrella.
+    // This target still has to clear the same fittings on both shoulders.
+    const side = lerp(tall ? M.shoulderTall : M.shoulderWide, 1.17, this.canopy) + this.shot.side;
     // (over his head it keeps a little to one side of him, whichever it is on)
     if (over > 0 && !this.riding && !this.aims && !this.placed) {
       const k = clamp(over / CRAMPED.over[1], 0, 1), s = this.tries || this.out.side || (this.side < -0.05 ? -1 : 1), own = k < 1 ? this.slide(p, floor, rx, rz, tall, undefined, 0) : 0, want = lerp(own, (tall ? CRAMPED.sideTall : CRAMPED.side) * s, k), step = dt === undefined ? 0 : .5 * M.runSpeed * dt, next = dt === undefined ? want : clamp(comes(this.side, want, CRAMPED.go, dt), this.side - step, this.side + step);
@@ -500,6 +504,9 @@ export class SpringCamera {
    */
   update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number }, move?: { x: number; y: number }): void {
     const fresh = this.fresh;
+    const canopy = this.gliding && !this.aims && !this.placed ? smooth(.48, 1.04, -this.pitch - this.shot.tilt) : 0;
+    this.canopy = fresh ? canopy : damp(this.canopy, canopy, 10, dt);
+    if (this.canopy < .001) this.canopy = 0;
     if (fresh) {
       this.fresh = false;
       Object.assign(this.feet, feet);

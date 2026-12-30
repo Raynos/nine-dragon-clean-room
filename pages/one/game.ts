@@ -199,6 +199,7 @@ export class OneGame implements PlayedGame {
     this.input.consumeLook(this.looked); if ((p?.hands ?? 'all') !== 'none') cam.turn(this.looked.x, this.looked.y);
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     const duel = !!p?.duel, falling = !hero.grounded && hero.drop > 3; framing.duel = duel;
+    cam.gliding = hero.st === 'glide';
     if (fight.fighting && !falling && !fall.k) framing.update(dt, feet, c.aspect); else fall.update(dt, c.aspect);
     // (over an open roof it would look down on them from high up, and there the city behind them is what they stand out against)
     if (this.deck && fight.fighting && !duel) cam.shot.tilt = Math.max(cam.shot.tilt, Math.min(0, -0.2 - cam.pitch));
