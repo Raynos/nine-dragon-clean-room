@@ -1,6 +1,7 @@
 // What stands in the way of light and rain: plain upright boxes in one flat array, and a coarse index to find those near a
 // place. A turned box is cut into short upright ones, so that everything after this may forget about turning.
 import { atOnce } from '../../core/breath';
+import { writeAskew } from './round';
 
 export interface Turned { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: { x: number; y: number; z: number; w: number }; /** or only turned in the plan, as three.js turns about y; `rot` goes before it */ yaw?: number }
 
@@ -74,7 +75,7 @@ export class Boxes {
 }
 
 /** what became of some solids that came together: their boxes one after the other, and where each solid's begin */
-interface Kept { at: Float32Array; from: Uint32Array }
+interface Kept { at: Float32Array; from: Uint32Array; turns?: { at: Float32Array; from: Uint16Array } }
 /** so many solids share one of them: a list for each would be mostly the lists themselves */
 const TOGETHER = 512;
 /** What became of a solid: whose list, and which in it. A city has 95,000, and when a part of it comes in all of them are asked for again. It goes when the solids go */
@@ -89,14 +90,17 @@ export const upright = (solids: readonly Turned[]): Float32Array => atOnce(uprig
 /** so many solids are looked up in one step */ const LOOKED = 8000;
 /** the same in steps, while he plays (core/breath.ts) */
 export function* uprights(solids: readonly Turned[]): Generator<undefined, Float32Array> {
-  const rows = yield* wallRows(solids);
+  return joined(yield* wallRows(solids));
+}
+/** A fresh buffer, safe to hand over to a worker. */
+export function joined(rows: readonly Float32Array[]): Float32Array {
   const out = new Float32Array(rows.reduce((n, a) => n + a.length, 0));
   let at = 0;
   for (const row of rows) { out.set(row, at); at += row.length; }
   return out;
 }
 /** Keep the block identities so a worker can reuse the walls that stayed. */
-export function* wallRows(solids: readonly Turned[]): Generator<undefined, Float32Array[]> {
+export function* wallRows(solids: readonly Turned[], turns?: Float32Array[]): Generator<undefined, Float32Array[]> {
   const where: Known[] = new Array<Known>(solids.length), fresh: number[] = [], { solids: was, where: had } = before; let looks = LOOKS;
   for (let i = 0, j = 0; i < solids.length; i++) {
     if (i % LOOKED === LOOKED - 1) yield;
@@ -107,7 +111,17 @@ export function* wallRows(solids: readonly Turned[]): Generator<undefined, Float
   }
   for (let i = 0; i < fresh.length; i += TOGETHER) {
     const some = fresh.slice(i, i + TOGETHER), from = new Uint32Array(some.length + 1), all: number[] = [], of: Kept = { at: new Float32Array(0), from };
-    some.forEach((at, no) => { const s = solids[at]!, is = { of, no }; cut(s, all); from[no + 1] = all.length; known.set(s, is); where[at] = is; });
+    // Store each long wall's true angle beside the blocks it was cut
+    // into. A district arriving used to turn 110,000 walls all over again.
+    // Each block of 512 solids uses at most 4,096 numbers here.
+    const angles: number[] = [], offsets = new Uint16Array(some.length + 1);
+    some.forEach((at, no) => {
+      const s = solids[at]!, is = { of, no };
+      cut(s, all); from[no + 1] = all.length;
+      offsets[no + 1] = writeAskew(s, angles, angles.length);
+      known.set(s, is); where[at] = is;
+    });
+    if (angles.length) of.turns = { at: new Float32Array(angles), from: offsets };
     of.at = new Float32Array(all); yield;
   }
   yield; const out: Float32Array[] = [];
@@ -115,6 +129,10 @@ export function* wallRows(solids: readonly Turned[]): Generator<undefined, Float
   for (let i = 0; i < where.length;) {
     const { of, no } = where[i]!; let last = no; while (++i < where.length && where[i]!.of === of && where[i]!.no === last + 1) last++;
     out.push(of.at.subarray(of.from[no], of.from[last + 1]));
+    if (turns && of.turns) {
+      const { at, from } = of.turns;
+      if (from[no] !== from[last + 1]) turns.push(at.subarray(from[no], from[last + 1]));
+    }
     if (out.length % 2000 === 0) yield;
   }
   before = { solids, where }; return out;

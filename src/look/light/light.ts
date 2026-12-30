@@ -14,9 +14,8 @@ import type { Ask } from './worker';
 import type { Roofs } from './roofs';
 import type { Firelight } from './firelight';
 import { atOnce } from '../../core/breath';
-import { upright, wallRows, type Turned } from './boxes';
+import { joined, wallRows, type Turned } from './boxes';
 import { sendWalls, type SentWalls } from './wall-changes';
-import { askews } from './round';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -27,6 +26,11 @@ export interface Source { at: readonly [number, number, number]; colour: readonl
 export const burnsAt = (lamps: readonly Source[], open: ArrayLike<number>, day: number): Float32Array => Float32Array.from(open, (o, i) => (lamps[i]?.inside ? 1 : burning(o, day)));
 export function pack(all: readonly Source[]): Float32Array { const out = new Float32Array(all.length * 8); for (const [i, { at, reach, colour, power, circuit = 0 }] of all.entries()) out.set([at[0], at[1], at[2], reach, colour[0] * power, colour[1] * power, colour[2] * power, circuit], i * 8); return out; }
 interface Ready { rows: Float32Array[]; /** the walls that stand askew (round.ts) */ walls: Float32Array }
+function* listedWalls(solids: readonly Turned[]): Generator<undefined, Ready> {
+  const turns: Float32Array[] = [], rows = yield* wallRows(solids, turns);
+  yield;
+  return { rows, walls: joined(turns) };
+}
 /** a lamp's name is its place. Written once for each: there are thousands, and nearly all of them are in the next list too */ const spots = new WeakMap<Source, string>(), spot = (l: Source): string => { let s = spots.get(l); if (s === undefined) spots.set(l, (s = l.at.join())); return s; };
 
 /** what a thing gives back (what falls on it times its colour) from which on it needs no help */ const DARKEST = .2;
@@ -178,10 +182,10 @@ export class CityLight extends THREE.Light {
     };
     const { worker } = this; worker.onmessage = hears; if (o.phone) this.quick = { postMessage: (m, gives) => { worker.postMessage({ ...m as Ask, aside: true } satisfies Ask, gives); }, terminate: () => undefined };
     else { const quick = new SureWorker(() => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })); quick.onmessage = hears; this.quick = quick; }
-    const { sent, message: { boxes } } = sendWalls(atOnce(wallRows(solids)));
+    const { rows, walls } = atOnce(listedWalls(solids)), { sent, message: { boxes } } = sendWalls(rows);
     this.shadeWalls = this.gridWalls = sent;
     const open = { do: 'open', age: this.age, ...size, lamps: list } as const; this.phone = !!o.phone; if (o.phone) { this.quick.postMessage({ ...open, boxes, quick: true } satisfies Ask, [boxes.buffer]); worker.postMessage(open satisfies Ask); } else { worker.postMessage({ ...open, boxes } satisfies Ask); this.quick.postMessage({ ...open, boxes, quick: true } satisfies Ask); }
-    this.stand(atOnce(askews(solids)));
+    this.stand(walls);
   }
   /** one thread for everything: its walls are sent aside only (worker.ts) */ private readonly phone: boolean;
   /** the rain's map: ask for it, and who takes it (rain.ts) */
@@ -199,9 +203,8 @@ export class CityLight extends THREE.Light {
   /** The same in steps (core/breath.ts). Nothing changes until what this gives back is called: then all of it does, at once. With 60,000 walls and the lamps of ten districts it took 12 to 17 ms of one picture, each time a district came or went */
   *relisted(solids: readonly Turned[], lamps: readonly Source[]): Generator<undefined, () => void> {
     const list = pack(lamps), before = this.lamps; yield; const places = (): Int32Array => { const was = new Map(this.lamps.map((l, i) => [spot(l), i])); return Int32Array.from(lamps, (l) => was.get(spot(l)) ?? -1); }, from = places(); yield;
-    const rows = yield* wallRows(solids); yield;
-    const walls = yield* askews(solids); yield;
-    return () => { this.lists(solids, lamps, list, this.lamps === before ? from : places(), { rows, walls }); };
+    const ready = yield* listedWalls(solids); yield;
+    return () => { this.lists(solids, lamps, list, this.lamps === before ? from : places(), ready); };
   }
   private lists(solids: readonly Turned[], lamps: readonly Source[], list: Float32Array, from: Int32Array, ready: Ready): void {
     const { burns, levels } = this, day = this.day.value as number;
@@ -228,7 +231,7 @@ export class CityLight extends THREE.Light {
     const { next, age, grids: { fine: { block: fine }, coarse: { block: coarse } } } = this; if (!next) return;
     const open = { do: 'open', age, fine, coarse, lamps: next.list } as const;
     if (!next.boxes) {
-      const { rows, walls } = next.ready ?? { rows: atOnce(wallRows(next.solids)), walls: atOnce(askews(next.solids)) };
+      const { rows, walls } = next.ready ?? atOnce(listedWalls(next.solids));
       next.ready = undefined;
       next.boxes = this.phone ? [] : rows;
       const { sent, message } = sendWalls(rows, this.shadeWalls);
@@ -254,7 +257,7 @@ export class CityLight extends THREE.Light {
   private stand(walls: Float32Array): void { this.quick.postMessage({ do: 'askew', walls } satisfies Ask, [walls.buffer as ArrayBuffer]); }
   /** boxes went or came inside `where` (low x, y, z, high x, y, z) */
   rebuilt(solids: readonly Turned[], where: readonly number[]): void {
-    const { next } = this, boxes = upright(solids);
+    const { next } = this, turns: Float32Array[] = [], boxes = joined(atOnce(wallRows(solids, turns)));
     this.send({ do: 'boxes', boxes, where });
     this.shadeWalls = this.gridWalls = undefined;
     if (next) {
@@ -262,7 +265,7 @@ export class CityLight extends THREE.Light {
       next.ready = undefined;
       if (next.boxes && !this.phone) next.boxes = [boxes];
     }
-    if (!next || next.boxes) this.stand(atOnce(askews(solids)));
+    if (!next || next.boxes) this.stand(joined(turns));
     this.near.forget(where);
     this.again();
   }

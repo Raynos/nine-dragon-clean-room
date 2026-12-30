@@ -20,15 +20,22 @@ for (let v = 0; v < SIDE; v++) for (let u = 0; u < SIDE; u++) {
 export const ASKEW = 8;
 /** m: nearer than this to a wall, a lamp is told of the wall itself. `ENDS`: so much longer it is taken at both ends, or light came through where two of them meet */
 const CLOSE = 1.6, ENDS = 0.06, COLUMN = 16;
+/** The exact face for a lamp nearby. A short block or a square turn
+ * already casts its own accurate shadow through the upright boxes. */
+export function writeAskew(b: Turned, out: Float32Array | number[], n: number): number {
+  const { rot, yaw = 0 } = b; if (!yaw && !rot || Math.max(b.hx, b.hz) < 1 || rot && (Math.abs(rot.x) > 1e-4 || Math.abs(rot.z) > 1e-4)) return n;
+  const c = rot ? 1 - 2 * rot.y * rot.y : Math.cos(yaw), s = rot ? 2 * rot.y * rot.w : Math.sin(yaw); if (Math.min(Math.abs(c), Math.abs(s)) < 0.005) return n;
+  out[n] = b.x; out[n + 1] = b.y; out[n + 2] = b.z; out[n + 3] = b.hx + (b.hx >= b.hz ? ENDS : 0); out[n + 4] = b.hy; out[n + 5] = b.hz + (b.hz > b.hx ? ENDS : 0); out[n + 6] = c; out[n + 7] = s; return n + ASKEW;
+}
+
 /** The walls that stand askew in the plan and are long enough to be cut into pieces (boxes.ts), in steps for whoever draws meanwhile. To a lamp close before one the pieces are a flight of blocks, each up to
  *  a metre deep, and their shades lay on the wall itself like teeth and claws; of 9300 lamps 680 lost a quarter of their light on the wall beside them and more (26 December 2026) */
 export function* askews(solids: readonly Turned[]): Generator<undefined, Float32Array> {
   let out = new Float32Array(4096 * ASKEW), n = 0;
   for (let i = 0; i < solids.length; i++) {
-    if (i % 16000 === 15999) yield; const b = solids[i]!, { rot, yaw = 0 } = b; if (!yaw && !rot || Math.max(b.hx, b.hz) < 1 || rot && (Math.abs(rot.x) > 1e-4 || Math.abs(rot.z) > 1e-4)) continue;
-    const c = rot ? 1 - 2 * rot.y * rot.y : Math.cos(yaw), s = rot ? 2 * rot.y * rot.w : Math.sin(yaw); if (Math.min(Math.abs(c), Math.abs(s)) < 0.005) continue;
+    if (i % 16000 === 15999) yield;
     if (n === out.length) { const more = new Float32Array(n * 2); more.set(out); out = more; }
-    out[n] = b.x; out[n + 1] = b.y; out[n + 2] = b.z; out[n + 3] = b.hx + (b.hx >= b.hz ? ENDS : 0); out[n + 4] = b.hy; out[n + 5] = b.hz + (b.hz > b.hx ? ENDS : 0); out[n + 6] = c; out[n + 7] = s; n += ASKEW;
+    n = writeAskew(solids[i]!, out, n);
   } return out.slice(0, n);
 }
 /** The askew walls by columns of 16 m in the plan, for whoever asks lamp by lamp: 57,000 walls looked through for each lamp cost a fifth of its map */
