@@ -10,7 +10,8 @@ it('keeps the bail across the knuckles while Ho offers, lowers and carries the b
   const at = (i: number) => bones[i].getWorldPosition(new Vector3());
   const orient = (i: number) => bones[i].getWorldQuaternion(new Quaternion());
   const s = body.body.s, { id } = rig;
-  let skew = 0, bend = 0, thumb = 0;
+  let skew = 0, bend = 0, thumb = 0, turn = 0;
+  const previous = new Quaternion();
   try {
     for (let i = 0; i < 198; i++) {
       ho.bears = i < 135 ? 'bucket' : null;
@@ -23,10 +24,13 @@ it('keeps the bail across the knuckles while Ho offers, lowers and carries the b
         .applyQuaternion(orient(finger)).add(at(finger));
       pad.sub(grip.getWorldPosition(new Vector3())).divideScalar(s);
       thumb = Math.max(thumb, pad.addScaledVector(wire, -wire.dot(pad)).length());
-      const hand = new Vector3(0, 1, 0).applyQuaternion(orient(id.handL));
+      const q = orient(id.handL), hand = new Vector3(0, 1, 0).applyQuaternion(q);
       bend = Math.max(bend, hand.angleTo(at(id.handL).sub(at(id.foreL))));
+      if (i) turn = Math.max(turn, previous.angleTo(q));
+      previous.copy(q);
     }
-    expect(skew).toBeLessThan(.14);
+    expect(skew).toBeLessThan(.001);
+    expect(turn).toBeLessThan(.43);
     expect(bend).toBeLessThan(.75);
     expect(thumb).toBeLessThan(.049);
     expect(rig.fullFingers).toBe(true);

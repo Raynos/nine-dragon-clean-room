@@ -1,5 +1,5 @@
 import { Euler, Quaternion, Vector3, type Object3D } from 'three/webgpu';
-import { smooth } from '../../core/rng';
+import { clamp, smooth } from '../../core/rng';
 import type { Hero } from '../../hero/hero';
 import { basis } from '../../hero/skeleton';
 
@@ -31,20 +31,27 @@ export function carryPail(body: Hero, bucket: Object3D): (dt: number) => void {
   const parent = new Quaternion(), actor = new Quaternion(), turn = new Quaternion();
   const tangent = new Vector3(), along = new Vector3(), up = new Vector3(0, 1, 0);
   const level = bucket.userData.level as (dt: number) => void;
+  let angle: number | undefined;
   return dt => {
     fore.getWorldQuaternion(parent);
     group.getWorldQuaternion(actor);
     along.copy(hand.position).normalize().applyQuaternion(parent);
-    const angle = -.46 + 1.46 * smooth(.21, .9, -along.y);
+    const want = -.46 + 1.46 * smooth(.21, .9, -along.y);
+    if (angle === undefined || dt > .18) angle = want;
+    else angle += clamp((want - angle) * (1 - Math.exp(-12 * dt)), -4 * dt, 4 * dt);
     tangent.set(-Math.cos(angle), 0, Math.sin(angle)).applyQuaternion(actor);
     tangent.y = 0; tangent.normalize();
     basis(tangent, along, turn).multiply(palm);
     hand.quaternion.copy(parent.invert()).multiply(turn);
     for (const { bone, pose } of held) bone.quaternion.copy(pose);
-    group.updateMatrixWorld(true);
     level(dt);
-    // The existing pendulum supplies pitch and roll. Its upright axis
-    // is free to turn with the hand, without twisting the cable car.
+    // Turn around the pendulum axis. In the hand's frame the wire is
+    // now slightly tilted. Let the wrist take the tilt, exactly undoing
+    // that rotation on the load so it keeps its angle in the world.
     bucket.quaternion.multiply(turn.setFromAxisAngle(up, Math.atan2(tangent.z, -tangent.x)));
+    turn.setFromUnitVectors(up, tangent.set(-1, 0, 0).applyQuaternion(bucket.quaternion));
+    hand.quaternion.multiply(grip.quaternion).multiply(turn).multiply(palm);
+    bucket.quaternion.premultiply(turn.invert());
+    group.updateMatrixWorld(true);
   };
 }
