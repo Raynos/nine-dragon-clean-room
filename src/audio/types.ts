@@ -15,7 +15,7 @@ export const SFX_IDS = [
   'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush', 'wings', 'bike_bell', 'rats', 'squeal', 'cart', 'crackers',
   // melee
   'blade_air', 'blade_cut', 'blade_clash', 'line_catch', 'body_fall', 'deck_strike', 'rail_pipe', 'rail_chain',
-  'jian_swing', 'jian_hit', 'jian_heavy', 'guandao_swing', 'guandao_hit', 'guandao_hook', 'ropedart_swing', 'ropedart_hit',
+  'jian_swing', 'jian_hit', 'jian_heavy', 'jian_slide', 'jian_free', 'guandao_swing', 'guandao_hit', 'guandao_hook', 'ropedart_swing', 'ropedart_hit',
   'parry', 'block', 'hit_armor', 'hit_metal', 'crit',
   // ranged
   'crossbow_shot', 'crossbow_charge', 'crossbow_chain', 'crossbow_reload', 'firework_launch', 'firework_whistle', 'firework_burst',

@@ -42,6 +42,38 @@ it('hears the silk at landing and the crook at the left hip only when it reaches
   }
 });
 
+it('hears steel at the scabbard as it starts sliding and again only if the point clears', () => {
+  for (const hz of [20,30,60,120]) for (const stop of ['none','before','during','cut']) {
+    const r = rig(hz);
+    r.hold(1,-2.6,.8);
+    r.h.grounded = true;
+    r.h.st = 'move';
+    const at = { x: -3.73, y: 256.03, z: 12 };
+    const mouth = { x: -4.22, y: 255.98, z: 12 };
+    for (let j = 1; j <= hz; ++j) {
+      const t = j / hz;
+      // Pause in the middle of the draw, then sweep the sword back
+      // towards his leg and away once more as he turns into guard.
+      const exposed = t <= .2 ? 0 : t <= .38 ? (t-.2)*2 : t < .5 ? .36
+        : t <= .75 ? .36+(t-.5)*3 : t < .88 ? .67 : 1.1;
+      mouth.z = 12+t;
+      const fold = stop === 'before' && t >= .2 || stop === 'during' && t >= .38
+        ? undefined : { at, mouth, exposed, left: .984-t };
+      const cut = stop === 'cut' && t > .38 && t < .78;
+      r.body.update(1/hz, cut ? null : undefined, undefined, undefined, 0, undefined, fold);
+    }
+    const rasp = r.count('jian_slide'), tail = r.count('jian_free');
+    expect(rasp).toHaveLength(stop === 'before' ? 0 : 1);
+    expect(tail).toHaveLength(stop === 'none' ? 1 : 0);
+    if (rasp.length) {
+      expect(rasp[0].o?.pos?.x).toBe(-4.22);
+      expect(rasp[0].o?.pos?.z).toBeGreaterThan(12.2);
+      expect(rasp[0].o?.pos?.z).toBeLessThan(12.32);
+    }
+    if (tail.length) expect(tail[0].o?.pos?.z).toBeCloseTo(12.73,1);
+  }
+});
+
 it('keeps the quick in-flight release and loads distinct landing takes with fallback voices', () => {
   const r = rig(30);
   r.hold(1,-2.6,.8);

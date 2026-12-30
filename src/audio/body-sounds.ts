@@ -9,8 +9,12 @@ import { Effort } from './effort';
 import { ClimbSounds, type Face, type Points } from './climb';
 import { Canopy } from '../move/canopy';
 
-/** Position of the wooden handle and seconds to contact with the belt. */
-export interface Fold { readonly at: Vec3; readonly left: number }
+/** Position of the wooden handle and seconds to contact with the belt.
+ * On the opposite hip, how far the blade has come out (1 = point clear). */
+export interface Fold {
+  readonly at: Vec3; readonly left: number;
+  readonly mouth?: Vec3; readonly exposed?: number;
+}
 
 export interface Moves {
   readonly st: MoveState; readonly grounded: boolean;
@@ -59,6 +63,7 @@ export class BodySounds {
   private readonly canopy = new Canopy();
   private rainLeft = .084;
   private crook = -1;
+  private steel = -1;
   constructor(private readonly hero: Moves, private readonly out: Out, private readonly rains?: Rain) {
     this.top = hero.pos.y;
     this.last = { ...hero.pos };
@@ -202,6 +207,18 @@ export class BodySounds {
     if (this.crook > .12 && left <= .12 && left >= 0 && fold)
       out.play('umbrella-belt', { pos: fold.at });
     this.crook = left;
+    // Follow the hilt, not the landing clock. A cut or an interrupted
+    // draw cancels the rest. Returning to guard cannot draw it twice.
+    const exposed = fold?.exposed;
+    if (cut || !fold?.mouth || exposed === undefined) this.steel = -1;
+    else if (this.steel >= 0 || exposed <= 0) {
+      const { x, y, z } = fold.mouth;
+      if (this.steel < .045 && exposed >= .045)
+        out.play('jian_slide', { pos: { x, y, z } });
+      if (this.steel < 1 && exposed >= 1)
+        out.play('jian_free', { pos: { x, y, z } });
+      this.steel = Math.max(this.steel, exposed);
+    }
     this.settle -= dt;
     // He falls from the highest point since he last had hold of something.
     let landing = 0;

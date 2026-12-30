@@ -326,6 +326,18 @@ export const RECIPES: Record<SfxId, Recipe> = {
     click(s,.119,1740,.102,.02);
     thump(s,.124,369,152,.074,.159);
   } },
+  // Rubbing along the wooden channel. The brass at the mouth and the
+  // exposed steel answer only when the tip has cleared the scabbard.
+  jian_slide: { g: .54, sp: .61, ref: 5.6, fn: s => {
+    click(s,0,1340,.15,.033);
+    s.noise({ dur: .23, a: .077, peak: .27, color: 'p', type: 'bandpass', f: 840, f2: 2770, f3: 1780, sw: .58, q: 1.35 });
+    s.noise({ t: .012, dur: .21, a: .093, peak: .088, type: 'bandpass', f: 1860, f2: 4130, q: 3.8 });
+  } },
+  jian_free: { g: .48, sp: .53, ref: 5.6, fn: s => {
+    click(s,0,3020,.11,.017);
+    s.ring({ f: rand(1075,1120), r: [1,2.36,4.18], dur: .163, peak: .079, tilt: .98 });
+    s.noise({ t: .013, dur: .094, a: .021, peak: .104, color: 'p', f: 2630, f2: 560, q: .89 });
+  } },
   'umbrella-strain': { g: .58, sp: 1.16, ref: 4.5, fn: s => {
     s.noise({ dur: .49, a: .068, color: 'b', type: 'bandpass', f: 310, f2: 177, f3: 278, sw: .32, peak: .173, q: 1.1 });
     thump(s, .114, 147, 83, .11, .137);
