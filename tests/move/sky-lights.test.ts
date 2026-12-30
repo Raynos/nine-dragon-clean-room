@@ -1,5 +1,40 @@
 import { expect, it } from 'vitest';
 import { SkyLights } from '../../src/districts/dragon-gate/sky-lights';
+import { rank } from '../../src/look/turns';
+
+it('ranks the powder at the volley, before the first light leaves the rail', () => {
+  const s = new SkyLights(false), hero = { x: -10.3, y: 250, z: 117.6 };
+  try {
+    expect(rank(s.smoke.mesh, hero)).toBe(rank(s.mesh, hero));
+    expect(rank(s.smoke.mesh, hero)).toBeLessThan(0);
+    s.warm();
+    // A busy street may accept only one new shader every third frame.
+    for (let i = 0; i < 6; i++) {
+      s.advance(1 / 30, hero);
+      expect(s.smoke.mesh.visible && s.mesh.visible).toBe(true);
+      for (const id of ['iRight', 'iUp']) {
+        const axis = s.smoke.mesh.geometry.getAttribute(id);
+        expect(Math.hypot(axis.getX(0), axis.getY(0), axis.getZ(0))).toBe(0);
+      }
+    }
+  } finally { s.dispose(); }
+});
+
+it.each([false, true])('lights the moving powder inside a red shell after the core flash has died, phone %s', phone => {
+  const s = new SkyLights(phone), eye = { x: 5.2, y: 262.1, z: 114.4 };
+  const g = s.smoke.mesh.geometry, p = g.getAttribute('iCloud'), light = g.getAttribute('iGlow');
+  const b = s.flow.shells[1]!;
+  try {
+    s.flow.salute('rise');
+    s.advance(b.delay + .54, eye);
+    let hot = 0;
+    for (let j = 0; j < g.instanceCount; j++) {
+      const d = Math.hypot(p.getX(j) - b.x, p.getY(j) - b.y, p.getZ(j) - b.z);
+      if (d > 3 && d < 13 && light.getX(j) > .8 && light.getX(j) > 2 * light.getY(j) && p.getW(j) > .12) hot++;
+    }
+    expect(hot).toBeGreaterThan(8);
+  } finally { s.dispose(); }
+});
 
 it('resolves the jade grains as separate hot points inside small fading halos', () => {
   const sky = new SkyLights(false);

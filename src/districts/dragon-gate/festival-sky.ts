@@ -43,7 +43,15 @@ function star(rand: Rng, n: number, count: number, room: number, tint: Tint) {
   }
   const colour = halo ? tint : rand.chance(.58) ? SILVER : GOLD;
   const flare = colour === CINNABAR || colour === JADE;
-  return { vx, vy, vz, start, power, phase, drag, width, trail, life, colour, flare };
+  const fade = .49 + .17 * Math.sin(phase);
+  return { vx, vy, vz, start, power, phase, drag, width, trail, life, colour, flare, fade };
+}
+
+/** Seconds since this star lit. The slower burners keep their light
+ * through the turn while the smaller flecks already begin to die. */
+export function heatAt(a: ReturnType<typeof star>, seconds: number): number {
+  if (seconds <= 0 || seconds >= a.life) return 0;
+  return a.power * smooth(0, .032, seconds) * (1 - smooth(a.fade, 1, seconds / a.life));
 }
 
 /** Position relative to the burst. A grain breaks loose at "at" with
@@ -67,6 +75,7 @@ export class Flower {
   readonly foot: Vec;
   age = Infinity;
   power = 0;
+  radius = 0;
   constructor(
     readonly x: number, readonly y: number, readonly z: number,
     readonly room: number, readonly tint: Tint, readonly delay: number,
@@ -82,7 +91,7 @@ export class Flower {
   start(): void {
     this.age = -this.delay;
     this.plume = this.heard = this.crackle = false;
-    this.power = 0;
+    this.power = this.radius = 0;
   }
   update(dt: number, eye: Vec, hear?: Hear): void {
     if (!this.live) return;
@@ -94,7 +103,13 @@ export class Flower {
       hear?.('charge', this.foot);
     }
     if (t < 0) return;
-    this.power = (.78 * Math.exp(-18 * t) + .22 * Math.exp(-1.53 * t)) * (1 - smooth(1.6, 2.33, t));
+    // The burst is brief. Its stars go on lighting smoke, rain and masonry.
+    // Mean over the bank so the phone has the same light with fewer points.
+    let burning = 0;
+    for (const a of this.stars) burning += heatAt(a, t - a.start);
+    const flash = t < .7 ? .91 * Math.exp(-18 * t) + .09 * Math.exp(-7.2 * t) : 0;
+    this.power = Math.min(1, flash + .35 * burning / this.stars.length);
+    this.radius = this.room * fall(t, 1.48);
     if (!this.heard && t >= time(this)) {
       this.heard = true;
       hear?.('break', this);
@@ -128,6 +143,6 @@ export class FireSky {
     if (dt > 0) for (const b of this.shells) b.update(dt, eye, hear);
   }
   clear(): void {
-    for (const b of this.shells) { b.age = Infinity; b.power = 0; }
+    for (const b of this.shells) { b.age = Infinity; b.power = b.radius = 0; }
   }
 }

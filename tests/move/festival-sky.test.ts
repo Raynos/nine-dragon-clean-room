@@ -1,5 +1,23 @@
 import { expect, it } from 'vitest';
-import { FireSky, fall, G, split, type SkyCall } from '../../src/districts/dragon-gate/festival-sky';
+import { FireSky, fall, G, heatAt, split, type SkyCall } from '../../src/districts/dragon-gate/festival-sky';
+
+it.each([false, true])('a shell keeps lighting the gorge as long as its stars are burning, phone %s', phone => {
+  const sky = new FireSky(phone), b = sky.shells[1]!, eye = { x: 3, y: 266, z: 108 };
+  sky.salute('rise');
+  sky.advance(b.delay + .55, eye);
+  expect(b.power).toBeGreaterThan(.2);
+  const first = b.power;
+  sky.advance(.83, eye);
+  expect(b.power).toBeGreaterThan(.015);
+  expect(b.power).toBeLessThan(first * .76);
+  for (const a of b.stars) {
+    expect(heatAt(a, 0)).toBe(0);
+    expect(heatAt(a, a.life * .35)).toBeGreaterThan(0);
+    expect(heatAt(a, a.life + .001)).toBe(0);
+  }
+  sky.advance(1.6, eye);
+  expect(b.power).toBe(0);
+});
 
 it('dross starts on the star and falls behind while the same wind carries both', () => {
   const point = { x: 0, y: 0, z: 0 };

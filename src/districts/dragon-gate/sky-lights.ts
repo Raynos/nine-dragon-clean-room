@@ -5,7 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import { smooth } from '../../core/rng';
 import { attribute, exp, uv } from '../../look/tsl';
-import { fall, FireSky, type Flower, G, type SkyCall, split } from './festival-sky';
+import { fall, FireSky, type Flower, G, heatAt, type SkyCall, split } from './festival-sky';
 import { Powder } from './powder';
 
 const STRIDE = 8;
@@ -56,6 +56,9 @@ export class SkyLights {
     g.setIndex(new THREE.BufferAttribute(index, 1));
     g.setDrawRange(0, 0);
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(-18, 269, 92), 67);
+    // The upload queue sees only a unit quad at zero for the instanced
+    // smoke. Give it the same world bounds and priority as the sparks.
+    this.smoke.mesh.geometry.boundingSphere = g.boundingSphere.clone();
     this.mesh.visible = false;
     // The first streamed positions are a dummy quad. A static occlusion
     // box fitted to them would erase the next volley during a turn.
@@ -66,7 +69,7 @@ export class SkyLights {
 
   /** Compile under the first paper release. A single degenerate quad. */
   warm(): void {
-    if (!this.flow.live) this.priming = 3;
+    if (!this.flow.live) this.priming = 10;
   }
 
   private vertex(x: number, y: number, z: number, u: number, v: number, tint: RGB, e: number): void {
@@ -104,7 +107,7 @@ export class SkyLights {
   private ember(b: Flower, a: Star): void {
     const t = b.age - a.start;
     if (t <= 0 || t >= a.life) return;
-    const heat = a.power * (1 - smooth(.66 * a.life, a.life, t));
+    const heat = heatAt(a, t);
     if (heat < .007) return;
     const glow = heat * (1 + .24 * Math.sin(a.phase + t * 36.5));
     // The camera can resolve a few orange flecks behind a hot trail.
