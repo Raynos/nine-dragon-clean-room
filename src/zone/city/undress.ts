@@ -116,6 +116,53 @@ export const moved = (bars: readonly Row[]): void => {
   for (const [n, x, z, many, from, to, turn] of PARKED) if (isAt(bars, n, x, z)) for (let i = n, a = turn * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); i < n + many; i++) { const b = [...bars[i]!]; for (const k of [0, 3]) { const u = b[k]! - from[0], w = b[k + 2]! - from[1]; b[k] = to[0] + u * c + w * s; b[k + 2] = to[1] - u * s + w * c; } (bars as Row[])[i] = b; }
 };
 
+/** All the openings of all the districts in one walk through the file.
+ *  A cut can leave several pieces. Apply later cuts to those in file order. */
+function openings(pieces: CityPiece[], cards: readonly Card[]): CityPiece[] {
+  const raised = cards.flatMap((k) => k.raised ?? []), cuts = cards.flatMap((k) => k.carved ?? []);
+  if (!raised.length && !cuts.length) return pieces;
+  const out: CityPiece[] = [];
+  const add = (p: CityPiece, start: number): void => {
+    if ((p.shape === 'box' || p.shape === 'homes') && !p.steps && !p.ends) {
+      // Either horizontal half-extent fits inside the larger full side,
+      // even when turned. The extra metre includes the cut tolerance.
+      const x = p.c[0], z = p.c[2], reach = Math.max(p.size[0], p.size[2]) + 1;
+      if (!start) for (const { at, to } of raised) {
+        if (Math.abs(at.x - x) <= reach && Math.abs(at.z - z) <= reach) p = raise(p, at, to);
+      }
+      for (let i = start; i < cuts.length; i++) {
+        const b = cuts[i]!;
+        if (b.min.x < x - reach || b.max.x > x + reach || b.min.z < z - reach || b.max.z > z + reach) continue;
+        const parts = carve(p, b);
+        if (!parts) continue;
+        for (const part of parts) add(part, i + 1);
+        return;
+      }
+    }
+    out.push(p);
+  };
+  for (const p of pieces) add(p, 0);
+  return out;
+}
+
+/** The eleven Foundry cuts fit in a single strip a few metres wide. A
+ *  slab that moves after one cut must be tested again at its new centre. */
+function shorten(rows: number[][], cards: readonly Card[]): void {
+  const cuts = cards.flatMap((k) => k.shortened ?? []);
+  if (!cuts.length) return;
+  const low = Math.min(...cuts.map((k) => k.in.min.x)), high = Math.max(...cuts.map((k) => k.in.max.x));
+  for (let i = 0; i < rows.length; i++) {
+    let r = rows[i]!;
+    if (r[0]! < low || r[0]! > high) continue;
+    for (const { in: box, by } of cuts) {
+      if (!inside(point(r[0]!, r[1]!, r[2]!), box)) continue;
+      const a = r[6]! * Math.PI / 180;
+      r = rows[i] = [...r];
+      r[0]! -= Math.sin(a) * by / 2; r[2]! -= Math.cos(a) * by / 2; r[5]! -= Math.abs(by);
+    }
+  }
+}
+
 export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS): void {
   moved(drawn.bars); const lost = taken(drawn.bars);
   const land = city.land as { water?: CityWater[]; rooms?: Room[] }, cut = cards.flatMap((k) => k.rooms ?? []), gone = cards.flatMap((k) => k.gone ?? []), goes = finder(gone), plain = finder([...gone, ...cards.flatMap((k) => k.unpainted ?? [])]), bare = bodiless(drawn, cards);
@@ -123,12 +170,11 @@ export function undress({ city, drawn }: Packed, cards: readonly Card[] = CARDS)
   if (cut.length) land.rooms = [...(land.rooms ?? []), ...cut];
   // (a piece takes the room it really has as it is turned: measured by its half diagonal, a long bridge or wall never fitted into the box drawn round it, and stood there unseen)
   if (gone.length) city.pieces = city.pieces.filter(({ c, size, yaw }) => { const q = goes.within(c[0], c[1], c[2]); if (!q) return true; const a = yaw * Math.PI / 180, u = Math.abs(Math.cos(a)), v = Math.abs(Math.sin(a)); return !q.boxes.some((b) => inside({ x: c[0], y: c[1], z: c[2], hx: (size[0] * u + size[2] * v) / 2, hy: size[1] / 2, hz: (size[0] * v + size[2] * u) / 2 }, b)); });
-  for (const b of cards.flatMap((k) => k.raised ?? [])) city.pieces = city.pieces.map((p) => raise(p, b.at, b.to));
-  for (const b of cards.flatMap((k) => k.carved ?? [])) city.pieces = city.pieces.flatMap((p) => carve(p, b) ?? [p]);
+  city.pieces = openings(city.pieces, cards);
   const off = (x: number, y: number, z: number): boolean => !!plain.within(x, y, z);
   const many = drawn.rows.length, before = drawn.was, all = before?.all ?? many + drawn.bars.length, no: number[] = [], stays = (i: number): true => { no.push(before ? before.no[i]! : i); return true; };
   drawn.rows = drawn.rows.filter((r, i) => !bare.rows.has(i) && !off(r[0]!, r[1]!, r[2]!) && stays(i)); drawn.bars = drawn.bars.filter((r, i) => !bare.bars.has(i) && !lost.has(i) && !off((r[0]! + r[3]!) / 2, (r[1]! + r[4]!) / 2, (r[2]! + r[5]!) / 2) && stays(many + i)); /* (nothing hidden: every number is its own still) */ if (before || no.length < all) drawn.was = { no: Int32Array.from(no), all };
-  for (const { in: b, by } of cards.flatMap((k) => k.shortened ?? [])) drawn.rows = drawn.rows.map((r) => { if (!inside(point(r[0]!, r[1]!, r[2]!), b)) return r; const a = r[6]! * Math.PI / 180, q = [...r]; q[0]! -= Math.sin(a) * by / 2; q[2]! -= Math.cos(a) * by / 2; q[5]! -= Math.abs(by); return q; });
+  shorten(drawn.rows, cards);
   // (both files say how many they hold, and the city does not open if that is wrong)
   city.counts.pieces = city.pieces.length; drawn.counts = { rows: drawn.rows.length, bars: drawn.bars.length };
 }

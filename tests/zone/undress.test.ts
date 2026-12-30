@@ -61,6 +61,21 @@ test('a house that a district opens below keeps its roof and its walls above tha
   const house = { id: 'house', shape: 'box', c: [10, 6, 0], size: [8, 12, 4], yaw: 90 } as unknown as Parameters<typeof raise>[0];
   expect(raise(house, { x: 10, y: 1, z: 3 }, 3)).toMatchObject({ c: [10, 7.5, 0], size: [8, 9, 4] }); expect(raise(house, { x: 13, y: 1, z: 0 }, 3), 'as it is turned, that lies beside it').toBe(house); expect(raise(house, { x: 10, y: 14, z: 0 }, 3), 'over it').toBe(house); expect(raise(house, { x: 10, y: 1, z: 0 }, 11.8), 'nothing would be left').toBe(house);
 });
+test('a second district sees the changed house, each cut piece and the shifted slab centre in order', () => {
+  const house = { id: 'house', shape: 'homes', c: [300, 5, 0], size: [10, 10, 4], yaw: 0 };
+  const slab = row(300, 2, 12, 2, .2, 4); slab[6] = 90;
+  const files = { city: { pieces: [house], land: {}, counts: { pieces: 1 } }, drawn: { rows: [slab], bars: [] } } as unknown as Packed;
+  const cuts = (x: number, end: number): Box => ({ min: { x, y: 3, z: -2 }, max: { x: end, y: 10, z: 2 } });
+  const trim = (x: number, by: number) => ({ in: { min: { x, y: 1, z: 11 }, max: { x, y: 3, z: 13 } }, by });
+  undress(files, [
+    without({ gone: [], raised: [{ at: { x: 304.5, y: 1, z: 0 }, to: 3 }], carved: [cuts(299, 301)], shortened: [trim(300, 2)] }),
+    without({ gone: [], raised: [{ at: { x: 300, y: 1, z: 0 }, to: 5 }], carved: [cuts(302, 303)], shortened: [trim(299, -1)] }),
+  ]);
+  expect(files.city.pieces.map((p) => [p.id, ...p.size])).toEqual([['house.0', 4, 7, 4], ['house.1.0', 1, 7, 4], ['house.1.1', 2, 7, 4]]);
+  expect(files.drawn.rows[0]!.slice(0, 6)).toEqual([299.5, 2, 12, 2, .2, 1]);
+  expect(slab[0]).toBe(300);
+});
+
 const RAISED = `.vite/films/${now.file.split('/').pop()!}`;
 test.skipIf(!existsSync(RAISED))('each point where a card opens a house lies in a block of the city, which then begins at that height', () => {
   const { city } = JSON.parse(gunzipSync(readFileSync(RAISED)).toString()) as Packed; let n = 0; for (const c of EVERY) for (const b of c.raised ?? []) { n++; const got = city.pieces.map((p) => [p, raise(p, b.at, b.to)] as const).filter(([p, q]) => p !== q); expect(got.length, `${c.id} at ${b.at.x} ${b.at.y} ${b.at.z}`).toBeGreaterThan(0); for (const [, q] of got) expect(q.c[1] - q.size[1] / 2).toBeCloseTo(b.to, 2); }
