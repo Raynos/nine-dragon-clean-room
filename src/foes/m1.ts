@@ -47,7 +47,7 @@ export const ROOF = {
 
 // ---------------------------------------------------------------- how somebody gets on to the roof
 /** where he is `t` seconds after he set out, and whether his feet are on something; null: he is there */
-type Way = (t: number) => { p: Vec; walks: boolean; /** something carries him: he stands */ rides?: boolean } | null;
+type Way = (t: number) => { p: Vec; walks: boolean; /** something carries him: he stands */ rides?: boolean; landsIn?: number } | null;
 const mix = (a: Vec, b: Vec, k: number): Vec => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k });
 const ease = (k: number): number => k * k * (3 - 2 * k);
 /** hand over hand up the end of the car, and a step in */
@@ -78,10 +78,9 @@ const ROUND = 0.95;
 const drops = (deck: Deck, at: Vec, high: number): Way => {
   const all = Math.sqrt(2 * high / M.gravityDown);
   return (t) => {
-    if (t >= all) return null;
     const p = deck.point(at.x, at.z);
-    p.y += high * (1 - (t / all) ** 2);
-    return { p, walks: false, rides: true };
+    p.y += Math.max(0, high - M.gravityDown * t * t / 2) + M.bodySkin;
+    return { p, walks: t >= all, rides: true, landsIn: Math.max(0, all - t) };
   };
 };
 const after = (secs: number, way: Way): Way => (t) => way(Math.max(0, t - secs));
@@ -104,6 +103,10 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
     own.fight = () => post?.moves(f, b) || fight?.() || false;
     own.move = () => {
       if (on) {
+        if (own.look?.landsIn !== undefined) {
+          const left = ready - ROOF.clips - f.fight.time;
+          own.look.landsIn = left > -.36 ? left : undefined;
+        }
         // While held he can still take a step along the rail. The blade, hook and
         // camera have no reason to pick him until he steps out of line.
         if (post && f.waits && !f.line?.held && f.fight.time >= ready && !post.waits(f, b)) {
@@ -113,7 +116,11 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
         return move?.() ?? false;
       }
       const at = way(t); t += DT;
-      if (!at) {
+      if (at?.landsIn !== undefined && own.look) own.look.landsIn = at.landsIn;
+      if (!at || at.landsIn === 0) {
+        // On the last tick the previous sample can still be a third of a
+        // metre above the deck. Finish the step before the hook clicks.
+        if (at) { b.put(at.p); f.grounded = true; }
         on = true;
         if (f.st === 'air') b.enter('fight');
         ready = f.fight.time + ROOF.clips;
@@ -122,6 +129,7 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
         first?.(b); there(f); return false;
       }
       const from = was ?? at.p; b.put(at.p); was = at.p;
+      if (at.landsIn !== undefined) f.vel.y = (at.p.y - from.y) / DT;
       // (he strides as fast as he goes, and has his face to where he goes)
       f.vel.x = at.rides ? 0 : (at.p.x - from.x) / DT; f.vel.z = at.rides ? 0 : (at.p.z - from.z) / DT;
       f.grounded = at.walks;

@@ -37,6 +37,33 @@ export async function roof(seed = 1) {
   return { ring, fight, deck, hero, game, cues, worn, sounds, play, local: (f: { pos: { x: number; y: number; z: number } }) => toCar(deck.pose, f.pos), whole: () => { fight.fighter.hp = fight.fighter.maxHp; } };
 }
 
+it('all ten carry their actual descent velocity into the last step and clip only at the deck', async () => {
+  const r = await roof(), land = new Map<number, number>(), fastest = new Map<number, number>();
+  let settling = 0;
+  await r.play(ten, 4, t => {
+    for (const f of r.fight.foes) {
+      const left = f.mind?.look?.landsIn;
+      if (!f.line) {
+        fastest.set(f.id, Math.min(fastest.get(f.id) ?? 0, f.vel.y));
+        if (f.vel.y < -1) {
+          expect(left).toBeGreaterThan(0);
+          expect(f.grounded).toBe(false);
+        }
+      } else if (!land.has(f.id)) {
+        expect(fastest.get(f.id)).toBeLessThan(-18);
+        expect(r.local(f).y - r.deck.y).toBeCloseTo(M.bodySkin, 2);
+        expect(left).toBe(0);
+        land.set(f.id, t);
+      } else if (left !== undefined && left < 0) settling++;
+    }
+  });
+  expect(land.size).toBe(10);
+  expect(settling).toBeGreaterThan(100);
+  const times = [...land.values()];
+  for (const [i, t] of times.entries()) expect(Math.abs(t - times[0] - i * ROOF.apart.ten)).toBeLessThan(M.tick + .001);
+  expect(r.sounds.filter(id => id === 'clack')).toHaveLength(10);
+});
+
 it('three come up at the far end, clip on, fight one at a time, and hang on their lines when they are thrown', async () => {
   const r = await roof(), first = new Map<unknown, { z: number; clipped: boolean }>(); r.ring.play(); let most = 0;
   let calls = false;

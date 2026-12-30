@@ -109,6 +109,8 @@ export interface Mind {
 export interface Shown {
   /** how it stands */
   stance?: string;
+  /** Seconds to a planned landing, then negative while his knees take it. */
+  landsIn?: number;
   /** drawn as this blow while it is in another: the same one, meant differently */
   as?: string;
   /** 0..1, how far into that */
