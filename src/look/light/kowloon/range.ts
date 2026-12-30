@@ -4,8 +4,9 @@ import * as THREE from 'three/webgpu';
 import { bytesOf } from '../../../core/base64';
 import survey from './profiles.json';
 import { gaps } from './gap';
+import type { relays } from './relay';
 
-export function rangeGeometry(phone: boolean): THREE.BufferGeometry {
+export function rangeGeometry(phone: boolean, works?: typeof relays): THREE.BufferGeometry {
   const hop = phone ? 2 : 1, around = survey.width/hop;
   const rings = (survey.metres.length-1)/hop + 1;
   const field = bytesOf(survey.relief);
@@ -34,7 +35,8 @@ export function rangeGeometry(phone: boolean): THREE.BufferGeometry {
       xyz[k+2] = radius*z[i];
     }
   }
-  const index = new (n>65535 ? Uint32Array : Uint16Array)((rings-1)*around*6);
+  const marks = works?.(xyz,around,phone), added = marks ? marks.points.length/3 : 0;
+  const index = new (n+added>65535 ? Uint32Array : Uint16Array)((rings-1)*around*6 + (marks?.indices ?? 0));
   let count = 0;
   // Inner slopes cover the valley behind. Keep the far plane clean for
   // the roofs, distant traffic and water painted on the same horizon.
@@ -67,11 +69,24 @@ export function rangeGeometry(phone: boolean): THREE.BufferGeometry {
         index[count++] = c; index[count++] = b; index[count++] = d;
       }
     }
+    // Draw this crest's masts before the nearer terrain covers them.
+    const faces = marks?.strips.get(j);
+    if (faces) { index.set(faces,count); count += faces.length; }
   }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(xyz, 3));
-  g.setAttribute('normal', new THREE.BufferAttribute(normal, 3, true));
-  g.setAttribute('aHorizon', new THREE.BufferAttribute(gaps(xyz, around), 4, true));
+  const sky = gaps(xyz,around);
+  let points = xyz, slopes = normal, colour = sky;
+  if (marks) {
+    points = new Float32Array(3*(n+added)); points.set(xyz); points.set(marks.points,xyz.length);
+    slopes = new Int8Array(points.length); slopes.set(normal);
+    // The height field always faces up. A downward normal identifies
+    // a mast, whose four bytes carry surface colour and lamp intensity.
+    for (let i=n; i<n+added; i++) slopes[3*i+1] = -127;
+    colour = new Uint8Array(4*(n+added)); colour.set(sky); colour.set(marks.paint,sky.length);
+  }
+  g.setAttribute('position', new THREE.BufferAttribute(points, 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(slopes, 3, true));
+  g.setAttribute('aHorizon', new THREE.BufferAttribute(colour, 4, true));
   g.setIndex(new THREE.BufferAttribute(index.subarray(0,count), 1));
   return g;
 }

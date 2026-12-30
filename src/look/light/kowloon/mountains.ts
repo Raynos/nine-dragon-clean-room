@@ -3,6 +3,7 @@ import { cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
 import { abs, attribute, cameraPosition, cameraViewMatrix, clamp, dot, fwidth, length, max, mix, normalGeometry, normalize, positionGeometry, smoothstep, vec2, vec3, vec4 } from '../../tsl';
 import { channel, type Weather } from './channel';
 import { rangeGeometry } from './range';
+import { relays } from './relay';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -63,8 +64,11 @@ export function mountains(w: Weather, phone: boolean, reversed: boolean) {
   const shadow = smoothstep(-.06,.12,skyline.sub(w.sun.y)).mul(backlit).mul(.20);
   const room = land.mul(clarity).mul(smoothstep(11500,3600,distance));
   const through = clarity.add(room.mul(clarity.oneMinus()).mul(shadow.add(.36)));
-  m.colorNode = mix(haze.mul(shadeAir.oneMinus()), mix(shore,terrain,land),through);
-  const mesh = new THREE.Mesh(rangeGeometry(phone), m);
+  const hills = mix(haze.mul(shadeAir.oneMinus()), mix(shore,terrain,land),through);
+  const radio = horizon.rgb.mul(w.air.mul(.61).add(horizon.w.mul(horizon.w).mul(w.lamps).mul(3.6)));
+  const towers = mix(haze.mul(.81),radio,clarity);
+  m.colorNode = mix(hills,towers,n.y.negate().max(0));
+  const mesh = new THREE.Mesh(rangeGeometry(phone,relays), m);
   mesh.name = m.name; mesh.frustumCulled = false; mesh.renderOrder = 999.5;
   return mesh;
 }
