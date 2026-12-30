@@ -42,7 +42,9 @@ export class Rain {
   private last: Roofs | null = null;
   /** Does something stand over this place, by the map that the drops themselves ask? Off its edge, and before there is one, it is wet */
   dry(p: { x: number; y: number; z: number }): boolean {
-    if (this.shelter.covers(p, this.lean.value.x, this.lean.value.y)) return true;
+    // Test the weather outside the canopy. Carrying an umbrella
+    // doesn't make the ground dry or stop the rain striking its cloth.
+    if (this.shelter.covers(p, this.lean.value.x, this.lean.value.y, false)) return true;
     const r = this.last; if (!r) return false; const i = Math.round((p.x + r.lean[0] * (p.y - r.y) - r.x) / STEP), k = Math.round((p.z + r.lean[1] * (p.y - r.y) - r.z) / STEP);
     return i >= 0 && k >= 0 && i < SIDE && k < SIDE && r.land[k * SIDE + i]! + r.y > p.y + 1.6;
   }

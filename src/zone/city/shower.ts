@@ -5,13 +5,16 @@ import type { Vec } from '../../core/hook';
 import type { Dark } from '../../look/dark';
 import type { CityAir } from '../../look/light/air';
 import { Rain } from '../../look/light/rain';
+import { CanopyRim } from '../../look/light/canopy-rim';
 import { leanOf, WEATHER } from '../../look/light/storm';
 
 /** drawn so many pictures at the start, without a drop in them */
 const FIRST = 4, /** how hard it comes down: between a wet evening (1) and a storm (2), below the lightning */ HARD = 1.35, /** 0 to 1: less than this is none */ NONE = 0.02;
 export class Shower {
+  readonly rim: CanopyRim;
   private readonly rain: Rain; private left = 0; private first = FIRST;
   constructor(scene: THREE.Scene, private readonly air: CityAir, dark: Pick<Dark, 'clear'> | null, phone: boolean) {
+    this.rim = new CanopyRim(scene);
     const { light } = air; this.rain = new Rain(scene, light.grids, (x, y, z, lean) => { light.roofs(x, y, z, lean); }, phone ? { near: 1500, far: 900, splashes: 260 } : {}); light.roofed = (m) => { this.rain.take(m); };
     for (const m of this.rain.meshes) dark?.clear(m.material as THREE.Material); this.rain.dress();
   }

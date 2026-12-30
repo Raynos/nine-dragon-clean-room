@@ -3,6 +3,32 @@ import { expect, it } from 'vitest';
 import { movingShelter } from '../../../src/look/light/moving-shelter';
 import { CABLE_CAR, HATCH } from '../../../src/move/cars';
 
+it('the canopy catches drops along their path relative to a moving rider', () => {
+  const rain = movingShelter(new Scene());
+  const rim = { x: 1, y: 256.7, z: 112 }, still = { x: 0, y: 0, z: 0 };
+  const below = { ...rim, y: rim.y - 2 };
+  rain.canopy(rim, .86, still);
+  expect(rain.covers(below)).toBe(true);
+  expect(rain.covers({ ...below, x: 1.88 })).toBe(false);
+  expect(rain.covers({ ...below, x: 1.88 }, .09)).toBe(true);
+  expect(rain.covers({ ...rim, y: rim.y + .02 })).toBe(false);
+  expect(rain.covers({ ...below, y: 211 })).toBe(false);
+  // His wake trails behind as he crosses. Closing the cable car's doors
+  // cannot remove it. The roof probe itself ignores its own umbrella.
+  rain.canopy(rim, .86, { x: 11, y: 0, z: 0 });
+  rain.clear();
+  expect(rain.covers(below)).toBe(false);
+  const wake = { ...below, x: -1 };
+  expect(rain.covers(wake)).toBe(true);
+  expect(rain.covers(wake, 0, 0, false)).toBe(false);
+  rain.canopy(rim, .86, { x: 11, y: 15, z: 0 });
+  expect(rain.covers(wake)).toBe(false);
+  rain.canopy(rim, .86, { x: 0, y: -20, z: 0 });
+  expect(rain.covers(below)).toBe(false);
+  rain.canopy(rim, 0, still);
+  expect(rain.covers(below)).toBe(false);
+});
+
 it('carries the roof with the car without waiting for another static rain map', () => {
   const scene = new Scene(), rain = movingShelter(scene), at = { x: -8.9, y: 249, z: 66.4 };
   const passenger = { ...at, y: at.y + 1.7 };

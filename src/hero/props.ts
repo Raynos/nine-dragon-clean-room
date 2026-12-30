@@ -9,6 +9,7 @@ export const JOINT = { r: SHADE.peg * SHADE.radius, y: SHADE.hub - drop(SHADE.pe
 
 export class Cut {
   tip = 0;
+  readonly tips: number[] = [];
   cloth = 0;
   runner = 0;
   fixed = 0;
@@ -47,6 +48,7 @@ export function umbrellaGeo(s = 1, phone = false, layout = new Cut()): Geo {
       const c = piping ? [.19, .104, .042, .91] : [.014 * v, .017 * v, .023 * v, t === 1 ? .69 : .97];
       const n = g.vert(p, sk, Math.sin(a) * r, Math.cos(a) * r, outer ? MAT.shell : MAT.sole, c);
       if (outer && t === 1 && !j) layout.tip = n;
+      if (outer && t === 1 && selvedge && j < nu) layout.tips.push(n);
       return n;
     }, outer);
     g.smooth(mark);
