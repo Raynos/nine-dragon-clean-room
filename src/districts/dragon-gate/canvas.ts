@@ -2,6 +2,8 @@ import type { Solid } from '../../core/place';
 import { awning, awningFrame, lieOf, rafters, type Awning } from '../../look/green/awning';
 import type { Block } from '../../look/kit/block';
 import { awningOf } from '../../look/kit/wreck';
+import type { Paint, Shape } from '../../look/parts/shape';
+import { peg } from '../../zone/neighbourhood/dragon-gate/kite-stall';
 import { panelStop } from './eaves';
 import { FLOOR, KIOSKS } from './plan';
 
@@ -17,7 +19,27 @@ export function cover(b: Block, i: number, side: number): void {
   b.at([x, FLOOR + HIGH, z], turn + side, () => {
     awning(b.awnings, cloth);
     awningFrame(b.walls, { ...cloth, high: HIGH });
+    if (i === 1 && side === 180) kiteHooks(b.walls);
   });
+}
+
+/** Two bent brass hooks, bound to the wooden front rail with matching
+ * silk. The empty loop of colour tells whose kite is missing. */
+export function kiteHooks(s: Pick<Shape, 'tube'>): void {
+  const [x, z] = KIOSKS[1], cloth = sheet(1, 180), bar = lieOf(cloth).bar;
+  const brass: Paint = { scan: 'plain', metal: .72, tint: [.64, .39, .11], wet: .62, grime: .14 };
+  for (const c of ['red', 'jade'] as const) {
+    const { at } = peg[c], u = z - at.z, h = at.y - FLOOR - HIGH, d = at.x - x;
+    const root = bar(u / cloth.wide + .5);
+    s.tube([root, [u, root[1] + .025, d - .036], [u, h + .026, d - .025],
+      [u, h, d], [u, h + .008, d + .036], [u, h + .052, d + .04]], .009, brass, 6, true);
+    const thread: Paint = { scan: 'plain', tint: c === 'red' ? [.8, .04, .015] : [.025, .49, .28], wet: .44 };
+    for (const offset of [0, .018]) {
+      const y = h + .06 + offset;
+      s.tube([[u, y, d - .047], [u, y, d - .014], [u, y - .02, d + .029],
+        [u, y - .094 - offset, d + .068]], .008, thread, 5, true);
+    }
+  }
 }
 
 /** The crossbar, the sag midway and the ridge. Follow the tension

@@ -1,4 +1,4 @@
-// The second skewer stand faces east across the opening. Both catches
+// The second stall faces east across the opening. Both catches
 // come back to the same family, under the two ends of one striped cloth.
 import type { KiteHook, Silk } from './silk';
 
