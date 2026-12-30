@@ -1,0 +1,2 @@
+capture_exit=1
+validate_exit=0

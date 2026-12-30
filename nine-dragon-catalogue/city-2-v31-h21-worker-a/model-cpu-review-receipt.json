@@ -1,0 +1,365 @@
+{
+  "models": [
+    {
+      "file": "17-village-forty-one-metre-broad-stack.glb",
+      "orthographicSourceNormalDirection": [
+        -0.25991137396671415,
+        0.18935332971898755,
+        0.946885100847546
+      ],
+      "extentM": [
+        16.999444388409348,
+        43.50312523061044
+      ],
+      "stock": {
+        "binarySHA256": "f8e5a6674125a1766d5fe2b5b2d7b6f9662098d89bce9b1290ee1226e7ee0ef4",
+        "modelVisiblePixels": 46912
+      },
+      "candidate": {
+        "binarySHA256": "673e614abfaed21089c4e3d900fc744e2d21108710d85c24b20d7f853196599d",
+        "modelVisiblePixels": 46912
+      }
+    },
+    {
+      "file": "20-bridge-thin-phase65-service-spine.glb",
+      "orthographicSourceNormalDirection": [
+        0.41044533833803376,
+        0.18935332971898755,
+        0.8920089353593434
+      ],
+      "extentM": [
+        9.720329011078972,
+        8.051822799893673
+      ],
+      "stock": {
+        "binarySHA256": "6e46752e4845c81729fdfa5fc4975b797b2c7de0c0199dc05cbd862b6490e511",
+        "modelVisiblePixels": 132470
+      },
+      "candidate": {
+        "binarySHA256": "7d6b8e4d58934bb095cde65d6db341fadb1b7a868de16f2457dea4f365425828",
+        "modelVisiblePixels": 132470
+      }
+    },
+    {
+      "file": "02-radio-mid-coffered-court.glb",
+      "orthographicSourceNormalDirection": [
+        0.8232753466042937,
+        0.18935332971898755,
+        -0.5351289752927909
+      ],
+      "extentM": [
+        12.450887702064461,
+        11.783943601962587
+      ],
+      "stock": {
+        "binarySHA256": "e7801642d639a6e9178a8cb209861ab2987e37b227ba1a9ddccc5a64be07daa9",
+        "modelVisiblePixels": 118492
+      },
+      "candidate": {
+        "binarySHA256": "07ead2413a757528df8103dbc133af1b0eaf8aa0d8d42f188a029e0794ea8dd5",
+        "modelVisiblePixels": 118492
+      }
+    },
+    {
+      "file": "01-radio-low-recessed-facade.glb",
+      "orthographicSourceNormalDirection": [
+        0.5351289752927909,
+        0.18935332971898755,
+        0.8232753466042937
+      ],
+      "extentM": [
+        12.450887702064461,
+        8.838216552706497
+      ],
+      "stock": {
+        "binarySHA256": "edaa2e0e084bcd839e3da9d3491eb4cc809d3381d29baf87a462bd1b761df88a",
+        "modelVisiblePixels": 152432
+      },
+      "candidate": {
+        "binarySHA256": "953dbf8f7f98307b690c91aa95145fdae4699f813cfa99a2048b58a1f1b10a33",
+        "modelVisiblePixels": 152432
+      }
+    },
+    {
+      "file": "13-forty-four-metre-pool-service-rhythm.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8274620630227558,
+        0.18935332971898755,
+        0.5286320561434553
+      ],
+      "extentM": [
+        14.211619063230897,
+        45.96169420963779
+      ],
+      "stock": {
+        "binarySHA256": "53c7441a03db478a2584b3666a1cdee61a155223943114ad0f18ffca5239cc69",
+        "modelVisiblePixels": 36950
+      },
+      "candidate": {
+        "binarySHA256": "cb9aa59d66885f73599ea734fd73c924f521906edce6afd77d580a66447d53c9",
+        "modelVisiblePixels": 36950
+      }
+    },
+    {
+      "file": "11-slim-phase68-occupied-cottages.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8425252701996022,
+        0.18935332971898755,
+        0.5042781827517621
+      ],
+      "extentM": [
+        4.733014147385503,
+        9.329516179216311
+      ],
+      "stock": {
+        "binarySHA256": "c6b8e29c2f2f2527e873f93e38a37ea3b0598270f2bdb0e3bcac6f6e5951b0fc",
+        "modelVisiblePixels": 59858
+      },
+      "candidate": {
+        "binarySHA256": "5319d23e95e99bf0f46ca83b4cb81144877b317f18b25c017ab53cffa10a56da",
+        "modelVisiblePixels": 59858
+      }
+    },
+    {
+      "file": "05-dragon-slim-phase66-shaft.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5120941104841539,
+        0.18935332971898755,
+        -0.8377976715960574
+      ],
+      "extentM": [
+        5.34507815057699,
+        9.423185869310386
+      ],
+      "stock": {
+        "binarySHA256": "f9a77512b241e90bee03be5813244409b31c5ebb513edaa0ca63c583bfea81ea",
+        "modelVisiblePixels": 66912
+      },
+      "candidate": {
+        "binarySHA256": "c2d5faeb6ddeaee0b0d89384a43141bba764db8c60dd4aeb1d5c665735054911",
+        "modelVisiblePixels": 66912
+      }
+    },
+    {
+      "file": "10-tall-radio-housing-courts.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8232753466042937,
+        0.18935332971898755,
+        0.5351289752927909
+      ],
+      "extentM": [
+        12.618576425324589,
+        20.641763821499524
+      ],
+      "stock": {
+        "binarySHA256": "74ac2bf5d6fcf8f6970ee2cb0b3486e456c86e263e3efd69883cde541ade5844",
+        "modelVisiblePixels": 71866
+      },
+      "candidate": {
+        "binarySHA256": "3d5feb9ca7ad6da0e4e6bd29e67215ad9f44457397f498957fa5a18296ffe413",
+        "modelVisiblePixels": 71866
+      }
+    },
+    {
+      "file": "15-bridge-phase69-shallow-rim.glb",
+      "orthographicSourceNormalDirection": [
+        0.690756487396359,
+        0.18935332971898755,
+        -0.6978544200936009
+      ],
+      "extentM": [
+        8.396928980202308,
+        4.3556772893450795
+      ],
+      "stock": {
+        "binarySHA256": "75000cb169e89d394670e2ca1c7f3dc783b9a0ecf286c4ac150dac190f7321cf",
+        "modelVisiblePixels": 169250
+      },
+      "candidate": {
+        "binarySHA256": "32e47f47dbfcd46be174d2e18639e6ec760f7a0c143f430f2f95e8ff2fe8b85f",
+        "modelVisiblePixels": 169250
+      }
+    },
+    {
+      "file": "04-fifty-three-metre-crown-bearing-ribs.glb",
+      "orthographicSourceNormalDirection": [
+        -0.6014921111669017,
+        0.18935332971898755,
+        -0.7761137524411713
+      ],
+      "extentM": [
+        12.63765097412668,
+        54.434159161968225
+      ],
+      "stock": {
+        "binarySHA256": "f3f271284537ade564d7f6393adab97e818665ace468faa758777e2692119d45",
+        "modelVisiblePixels": 28270
+      },
+      "candidate": {
+        "binarySHA256": "2426c91c77678b014850ee78a5c6f7c68a5adf699934868a77d0e2e8eba3735b",
+        "modelVisiblePixels": 28270
+      }
+    },
+    {
+      "file": "09-square-nine-metre-stepped-spandrel.glb",
+      "orthographicSourceNormalDirection": [
+        -0.4461417344590051,
+        0.18935332971898755,
+        -0.8747015887136841
+      ],
+      "extentM": [
+        11.105814413937345,
+        10.948105697440283
+      ],
+      "stock": {
+        "binarySHA256": "4e3213391aeacba18bb0040c5eec55482e51b4397d6e809250387a8753add5f1",
+        "modelVisiblePixels": 114440
+      },
+      "candidate": {
+        "binarySHA256": "429e7afcf387b23738b194fecd5d4a7a8d823285b8e0c05e6695cd2162c3dd91",
+        "modelVisiblePixels": 114440
+      }
+    },
+    {
+      "file": "18-forty-seven-metre-ribbed-shaft.glb",
+      "orthographicSourceNormalDirection": [
+        0.5096645389359425,
+        0.18935332971898755,
+        0.8392778885896767
+      ],
+      "extentM": [
+        12.406617868524904,
+        48.498958175635025
+      ],
+      "stock": {
+        "binarySHA256": "49b34a8c993293bd5d6e16ac45a84c25954f3bc9d205ef964ce466821efc4dcc",
+        "modelVisiblePixels": 30962
+      },
+      "candidate": {
+        "binarySHA256": "fbbccdc6b66393f55044f746774ed34c38dbde1a2fe80f67166b6c329a873a51",
+        "modelVisiblePixels": 30962
+      }
+    },
+    {
+      "file": "19-eighteen-metre-courtyard-cassette.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5774824631954739,
+        0.18935332971898755,
+        -0.7941406180431904
+      ],
+      "extentM": [
+        12.747361270206156,
+        20.028494480296796
+      ],
+      "stock": {
+        "binarySHA256": "e750d2a349e31279ed3677c123ed93f303d086c301bc87e818b3fed354e8e01f",
+        "modelVisiblePixels": 74444
+      },
+      "candidate": {
+        "binarySHA256": "1cc7eeeed829da609424eea7754b3008f3ede4236bf77aa4aed3fb053b7a337c",
+        "modelVisiblePixels": 74444
+      }
+    },
+    {
+      "file": "23-twelve-metre-residential-courtyard.glb",
+      "orthographicSourceNormalDirection": [
+        -0.7839411920686696,
+        0.18935332971898755,
+        0.5912541956741496
+      ],
+      "extentM": [
+        11.452762447452201,
+        13.943136323566137
+      ],
+      "stock": {
+        "binarySHA256": "a48c66ad458a0c939fdc3064442071a01e769501dd2643d9e0443a98c1a5d935",
+        "modelVisiblePixels": 94552
+      },
+      "candidate": {
+        "binarySHA256": "9e552f46ebc60a0d4372d15f6b97ef03787060f1f046066cd5bd65bc8be0d46f",
+        "modelVisiblePixels": 94552
+      }
+    },
+    {
+      "file": "06-cross-district-21m-jamb-grid.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5912542021363154,
+        0.18935332971898755,
+        -0.7839411871948566
+      ],
+      "extentM": [
+        11.093195942636296,
+        22.603210421961908
+      ],
+      "stock": {
+        "binarySHA256": "8128aa6c0e648b92b9d32e2c47763e4c0dc3cb2707b8924f14114e06ca4ad8a8",
+        "modelVisiblePixels": 58003
+      },
+      "candidate": {
+        "binarySHA256": "defb58185969c9e4318b5cea6ce388043c46e3c9e2b7a8dca339608a06fded16",
+        "modelVisiblePixels": 58002
+      }
+    },
+    {
+      "file": "14-still-pool-compact-deep-terraces.glb",
+      "orthographicSourceNormalDirection": [
+        0.833523590982477,
+        0.18935332971898755,
+        -0.5190219068594396
+      ],
+      "extentM": [
+        7.755603432116296,
+        7.795391203586599
+      ],
+      "stock": {
+        "binarySHA256": "6f68d91234a6b1df72c6cda6aee52f8f3124a1205657f79b673dfcc796b5bc7a",
+        "modelVisiblePixels": 112510
+      },
+      "candidate": {
+        "binarySHA256": "bf3fbbe5953ac1099a305316dccb5eb55283fbad57869da2992dd3566710f353",
+        "modelVisiblePixels": 112510
+      }
+    },
+    {
+      "file": "07-still-pool-low-gallery-belt.glb",
+      "orthographicSourceNormalDirection": [
+        0.8233127233294361,
+        0.18935332971898755,
+        -0.5350714682434486
+      ],
+      "extentM": [
+        14.743024777953352,
+        9.105757913473873
+      ],
+      "stock": {
+        "binarySHA256": "9745360f4c3b2a01a4ead9ec9ff50a370e2823929a2471fca060ca93aa5e7241",
+        "modelVisiblePixels": 171984
+      },
+      "candidate": {
+        "binarySHA256": "c47213df3b712b44882faa1f808e1e6b3ce346ed39ad02d869b98b03bfede8bc",
+        "modelVisiblePixels": 171984
+      }
+    },
+    {
+      "file": "03-bridge-mid-terrace-cassette.glb",
+      "orthographicSourceNormalDirection": [
+        0.697854381689934,
+        0.18935332971898755,
+        0.6907565261946442
+      ],
+      "extentM": [
+        7.456488420416702,
+        7.288075242802346
+      ],
+      "stock": {
+        "binarySHA256": "03a8280863f3816eb2449b129e0d8cb03e3fa4be61f341c3ff4418dab5814483",
+        "modelVisiblePixels": 112444
+      },
+      "candidate": {
+        "binarySHA256": "3f8040cb781a494aefb13f325a14df25425636a764dc3ed89fad9f46068ad208",
+        "modelVisiblePixels": 112444
+      }
+    }
+  ],
+  "scope": "Deterministic CPU raster of real complete GLB model bytes with stock embedded proxy material, original exact geometry and UV, fixed matched stock OBB camera and flat-normal directional shading. Isolated model QA, not gameplay."
+}

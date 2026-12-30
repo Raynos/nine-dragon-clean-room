@@ -1,0 +1,500 @@
+{
+  "holds": [
+    {
+      "faceId": 11,
+      "source": {
+        "piece": "3410",
+        "row": 238206,
+        "activePieceIndex": 3335,
+        "group": "474",
+        "cell": "4,3,6",
+        "center": [
+          31,
+          254.8,
+          175
+        ],
+        "half": [
+          4.5,
+          4.8,
+          4.5
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7071067811865475,
+          "z": 0,
+          "w": 0.7071067811865476
+        },
+        "face": 5,
+        "paint": {
+          "as": 68,
+          "tint": 111,
+          "pitch": 2.9
+        },
+        "meshHash": "7a6cd1eb3c53a1edb999acd07f1b748a026fd87b5cf19f4e3592c17761fc99da",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 134
+      },
+      "design": "02-radio-mid-coffered-court",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 2,
+      "rejectedPocketM2": 7.9978429227261945,
+      "rejectedTriangles": 82,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 15,
+      "source": {
+        "piece": "3413",
+        "row": 238209,
+        "activePieceIndex": 3338,
+        "group": "477",
+        "cell": "4,3,6",
+        "center": [
+          31,
+          253.3,
+          184.6
+        ],
+        "half": [
+          4.5,
+          3.3,
+          4.5
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7071067811865475,
+          "z": 0,
+          "w": 0.7071067811865476
+        },
+        "face": 5,
+        "paint": {
+          "as": 68,
+          "tint": 28,
+          "pitch": 2.9
+        },
+        "meshHash": "f6199929da71ca6ff9add5d40d60e8306d58e892f6dd893af08d3b5ca95244e2",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 186
+      },
+      "design": "01-radio-low-recessed-facade",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 4,
+      "rejectedPocketM2": 16.5718291390145,
+      "rejectedTriangles": 162,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 81,
+      "source": {
+        "piece": "3403",
+        "row": 238202,
+        "activePieceIndex": 3331,
+        "group": "467",
+        "cell": "4,4,6",
+        "center": [
+          12.6,
+          259.3,
+          155.8
+        ],
+        "half": [
+          4.6,
+          9.3,
+          4.5
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.7071067811865475,
+          "z": 0,
+          "w": 0.7071067811865476
+        },
+        "face": 1,
+        "paint": {
+          "as": 68,
+          "tint": 119,
+          "pitch": 2.9
+        },
+        "meshHash": "e63ba219c78077a165bbb466ec56091423947a4e7b933c08e70185b079d14e65",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 164
+      },
+      "design": "10-tall-radio-housing-courts",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 6,
+      "rejectedPocketM2": 16.534256390899305,
+      "rejectedTriangles": 242,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 106,
+      "source": {
+        "piece": "17663",
+        "row": 254259,
+        "activePieceIndex": 17483,
+        "group": "1910",
+        "cell": "6,1,7",
+        "center": [
+          172.347,
+          90.5,
+          221.476
+        ],
+        "half": [
+          4.768,
+          26.5,
+          4.768
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.008552009086826821,
+          "z": 0,
+          "w": 0.99996343090164
+        },
+        "face": 4,
+        "paint": {
+          "as": 68,
+          "tint": 125,
+          "pitch": 2.9
+        },
+        "meshHash": "b0c4f3b52556fdef742988ba758cdef5eff6bfb5c354ed0e766b60f00596e6ca",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 241
+      },
+      "design": "04-fifty-three-metre-crown-bearing-ribs",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 18,
+      "rejectedPocketM2": 47.41024344808666,
+      "rejectedTriangles": 722,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 108,
+      "source": {
+        "piece": "19457",
+        "row": 257145,
+        "activePieceIndex": 19275,
+        "group": "2074",
+        "cell": "6,1,7",
+        "center": [
+          172.99,
+          68.5,
+          239.892
+        ],
+        "half": [
+          3.9855,
+          4.5,
+          4.0575
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.052335956242943835,
+          "z": 0,
+          "w": 0.9986295347545738
+        },
+        "face": 0,
+        "paint": {
+          "as": 68,
+          "tint": 108,
+          "pitch": 2.9
+        },
+        "meshHash": "5262f08e6dc39c736c33262425d694680f6fbe5cbfb2b96faa3db0f12a4ca211",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 197
+      },
+      "design": "09-square-nine-metre-stepped-spandrel",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 3,
+      "rejectedPocketM2": 7.058252502327058,
+      "rejectedTriangles": 122,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 112,
+      "source": {
+        "piece": "17621",
+        "row": 254217,
+        "activePieceIndex": 17441,
+        "group": "1889",
+        "cell": "5,1,7",
+        "center": [
+          90.068,
+          90.5,
+          192.901
+        ],
+        "half": [
+          4.8495,
+          26.5,
+          4.8495
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.027223772466175425,
+          "z": 0,
+          "w": 0.9996293644209887
+        },
+        "face": 0,
+        "paint": {
+          "as": 68,
+          "tint": 121,
+          "pitch": 2.9
+        },
+        "meshHash": "38afdbef9d85d97a020bbdb8bbd8b31666801533dde6f7b5458f6a5a1beca5f2",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 167
+      },
+      "design": "04-fifty-three-metre-crown-bearing-ribs",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 16,
+      "rejectedPocketM2": 33.44012947268323,
+      "rejectedTriangles": 642,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 114,
+      "source": {
+        "piece": "17621",
+        "row": 254217,
+        "activePieceIndex": 17441,
+        "group": "1889",
+        "cell": "5,1,7",
+        "center": [
+          90.068,
+          90.5,
+          192.901
+        ],
+        "half": [
+          4.8495,
+          26.5,
+          4.8495
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.027223772466175425,
+          "z": 0,
+          "w": 0.9996293644209887
+        },
+        "face": 4,
+        "paint": {
+          "as": 68,
+          "tint": 121,
+          "pitch": 2.9
+        },
+        "meshHash": "38afdbef9d85d97a020bbdb8bbd8b31666801533dde6f7b5458f6a5a1beca5f2",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 167
+      },
+      "design": "04-fifty-three-metre-crown-bearing-ribs",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 18,
+      "rejectedPocketM2": 37.061799169288015,
+      "rejectedTriangles": 722,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 120,
+      "source": {
+        "piece": "17633",
+        "row": 254229,
+        "activePieceIndex": 17453,
+        "group": "1895",
+        "cell": "5,1,7",
+        "center": [
+          117.357,
+          90.5,
+          223.192
+        ],
+        "half": [
+          4.5675,
+          26.5,
+          4.5675
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.04145713847528524,
+          "z": 0,
+          "w": 0.9991402832782997
+        },
+        "face": 0,
+        "paint": {
+          "as": 68,
+          "tint": 108,
+          "pitch": 2.9
+        },
+        "meshHash": "3a03175fb8ca06b8ca6ac3e432a4a22c6502888e49e816a3d74ebc26158413ff",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 73
+      },
+      "design": "04-fifty-three-metre-crown-bearing-ribs",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 20,
+      "rejectedPocketM2": 49.07408105574467,
+      "rejectedTriangles": 802,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 122,
+      "source": {
+        "piece": "17633",
+        "row": 254229,
+        "activePieceIndex": 17453,
+        "group": "1895",
+        "cell": "5,1,7",
+        "center": [
+          117.357,
+          90.5,
+          223.192
+        ],
+        "half": [
+          4.5675,
+          26.5,
+          4.5675
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.04145713847528524,
+          "z": 0,
+          "w": 0.9991402832782997
+        },
+        "face": 4,
+        "paint": {
+          "as": 68,
+          "tint": 108,
+          "pitch": 2.9
+        },
+        "meshHash": "3a03175fb8ca06b8ca6ac3e432a4a22c6502888e49e816a3d74ebc26158413ff",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 73
+      },
+      "design": "04-fifty-three-metre-crown-bearing-ribs",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 20,
+      "rejectedPocketM2": 52.05782550228586,
+      "rejectedTriangles": 802,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 126,
+      "source": {
+        "piece": "19431",
+        "row": 257119,
+        "activePieceIndex": 19249,
+        "group": "2061",
+        "cell": "1,1,7",
+        "center": [
+          -159.68,
+          73,
+          215.062
+        ],
+        "half": [
+          4.8185,
+          9,
+          4.282
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.026176948307873153,
+          "z": 0,
+          "w": 0.9996573249755573
+        },
+        "face": 4,
+        "paint": {
+          "as": 68,
+          "tint": 157,
+          "pitch": 2.9
+        },
+        "meshHash": "17b0a90eab48bea929c8595554872db7cfe9afcd356e9afdc224b5cb018be3c6",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 107
+      },
+      "design": "19-eighteen-metre-courtyard-cassette",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 6,
+      "rejectedPocketM2": 12.431732389914266,
+      "rejectedTriangles": 242,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    },
+    {
+      "faceId": 136,
+      "source": {
+        "piece": "19443",
+        "row": 257131,
+        "activePieceIndex": 19261,
+        "group": "2067",
+        "cell": "1,1,7",
+        "center": [
+          -149.479,
+          70,
+          226.707
+        ],
+        "half": [
+          4.0935,
+          6,
+          4.169
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.03489949670250097,
+          "z": 0,
+          "w": 0.9993908270190958
+        },
+        "face": 0,
+        "paint": {
+          "as": 68,
+          "tint": 74,
+          "pitch": 2.9
+        },
+        "meshHash": "fa9378b77872e904b76f35e0788a9e7d5fbf8a7379d2afdc3a84df3c3b12b86f",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 41
+      },
+      "design": "23-twelve-metre-residential-courtyard",
+      "hadGeometryCandidate": true,
+      "rejectedPockets": 2,
+      "rejectedPocketM2": 5.578389349375444,
+      "rejectedTriangles": 82,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; protected material still opaque masked."
+    }
+  ],
+  "scope": "Source-camera exact aperture guard failures held, stock geometry retained. No shader mask or game state changed."
+}

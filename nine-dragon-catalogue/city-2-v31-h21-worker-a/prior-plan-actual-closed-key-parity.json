@@ -1,0 +1,277 @@
+{
+  "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "exactOwnerKeySetParity": 45,
+  "actualCurrentClosedKeySum": 1749,
+  "ownerChecks": [
+    {
+      "piece": "3413",
+      "closedKeys": 9,
+      "actualCurrentExactKeysSHA256": "c031aac79df0592f26078550156476d0824d04cafae800e3f8738a4c0f9dfc3a",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "20657",
+      "closedKeys": 4,
+      "actualCurrentExactKeysSHA256": "6a16e8f5873d9a3498ab6b854684a63a3cb1928f075f5fe9867b76ce307069ae",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "3429",
+      "closedKeys": 29,
+      "actualCurrentExactKeysSHA256": "1c5dc29bc11e3232de080c3581c88cffb0a532c17f4e09526c1a9b358f929808",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "27679",
+      "closedKeys": 6,
+      "actualCurrentExactKeysSHA256": "57a5e82238fc9f8db141b6695879762c5a224e02a2322947ef4d1b72a8b70921",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "17621",
+      "closedKeys": 173,
+      "actualCurrentExactKeysSHA256": "d445b56745410f590a002d6dc07cf5f9fc0172a70864906089f6c311fe93cb8a",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "27665",
+      "closedKeys": 10,
+      "actualCurrentExactKeysSHA256": "7bffa76fc340b07999485a4b5a03c58993c56f8f5a0b73b4638538f6d488ae56",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "11722",
+      "closedKeys": 11,
+      "actualCurrentExactKeysSHA256": "f379edc6b4fb58504dac635a38fc7d6d4e36720ef56b41412b012ed7d92bda04",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "17633",
+      "closedKeys": 166,
+      "actualCurrentExactKeysSHA256": "dd7a5218c2952cf1dc4129bb9cbd1e24b3a687ab07a18775516f70ffc84805b5",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "19445",
+      "closedKeys": 64,
+      "actualCurrentExactKeysSHA256": "8b32fa906c7af38ad831aad6b33cb8db3b8fab4a85ad341a85437ba7288527b8",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "27672",
+      "closedKeys": 12,
+      "actualCurrentExactKeysSHA256": "98769c61c6ed00aa9db810e5fb401f652005c6ed605068b24e1fcdddbec0c8c3",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "22524",
+      "closedKeys": 17,
+      "actualCurrentExactKeysSHA256": "d3d8b4053d18d4aaab93bff0299cdd1922436f265db1e17f3d7e4791dc3e98ea",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "3434",
+      "closedKeys": 21,
+      "actualCurrentExactKeysSHA256": "556adec8aea18a2cf019efc5eaf620d3678985ab52d8a237fd7dabc3c90a4583",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "23815",
+      "closedKeys": 48,
+      "actualCurrentExactKeysSHA256": "899c7c7fce805d6efa8b9f81d7a4d904fcc33ab02b7905cc2e410a2930169620",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "19457",
+      "closedKeys": 23,
+      "actualCurrentExactKeysSHA256": "b184546bfdff7ef6bed84098d50d65b25a799d0f07be37837ca8848cdfff78af",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "3431",
+      "closedKeys": 66,
+      "actualCurrentExactKeysSHA256": "385c3224786b621e74e0a692f98348f966e0593dcde4c3cf65f5cc29ca7f301d",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "17663",
+      "closedKeys": 170,
+      "actualCurrentExactKeysSHA256": "45484633188ab37a3de28dc3987b0e373d35ed47074e83c26789c796c3bf920a",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "3426",
+      "closedKeys": 51,
+      "actualCurrentExactKeysSHA256": "112da23a08eaf175e5b7ef67c0aefb0f3b85b82ff4626b1946eae87a20ddfca6",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "11690",
+      "closedKeys": 12,
+      "actualCurrentExactKeysSHA256": "dff2fd0e1594561d771c26330ba64054bd6433866367936cfa45e016219f9d6d",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "2016",
+      "closedKeys": 8,
+      "actualCurrentExactKeysSHA256": "15eed330fab491fb314db672797a006f5e80947c74d4c435c6664e7d07da782e",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "21344",
+      "closedKeys": 99,
+      "actualCurrentExactKeysSHA256": "339ee7fa089def535d9fb7f953f438f9871e1d46a8c4e342a67db66962cb517c",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "3410",
+      "closedKeys": 23,
+      "actualCurrentExactKeysSHA256": "5013d800a5c6bbe8921ee8ce80cdfcfbb307fd9f83aa3da50fc3fc378121c46d",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "26707",
+      "closedKeys": 12,
+      "actualCurrentExactKeysSHA256": "58f04121252be7795d17412a71bd28e255ee543c043dba9545db68685cd2065c",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "2015",
+      "closedKeys": 8,
+      "actualCurrentExactKeysSHA256": "a28308ba5e83fa64ec3e20a3833088a4391bc0a82fabc89da7ac609c4f568986",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "21037",
+      "closedKeys": 16,
+      "actualCurrentExactKeysSHA256": "d46cbce92dd62bc52aa4f4da0f0377f8df653428076a069c4096a93b6298cbd6",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "27643",
+      "closedKeys": 6,
+      "actualCurrentExactKeysSHA256": "3ba74e3b71682a5e216dc7c064e34518e6312035ca94c056a83be228e8003e2b",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "27607",
+      "closedKeys": 8,
+      "actualCurrentExactKeysSHA256": "a8f56650d49ba42adb158150ce52636cffe755ca4afbf3eea918874b3ae5b242",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "21043",
+      "closedKeys": 8,
+      "actualCurrentExactKeysSHA256": "65e87ce8ca3bbca02e880d5241f9eeb80a729940c6d2548b9790e515229e857f",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "22284",
+      "closedKeys": 147,
+      "actualCurrentExactKeysSHA256": "3faeb785043dc7a58cb1ebaea6ed816365a639836f075a40babe9cb3b979d25d",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "11682",
+      "closedKeys": 12,
+      "actualCurrentExactKeysSHA256": "afa4a8d6c846a0d34b62e5c7891626b2031fbe46e2c9d3796307b4dbbea8ea6f",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "17627",
+      "closedKeys": 157,
+      "actualCurrentExactKeysSHA256": "f7e3a7af2e77d4c79a12818d0dcb9569684c6bd1e36d5f202b2281dadd8cd80f",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "3403",
+      "closedKeys": 51,
+      "actualCurrentExactKeysSHA256": "cd448274a2b2995755bcd6a3d3ddb5ece12a5cad88d8a66e99ab3054b12d7705",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "19431",
+      "closedKeys": 54,
+      "actualCurrentExactKeysSHA256": "0c1525dce99dc1cf795ba0c7c976446d92d5e588a29ff85243456a95a6c39fb1",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "15492",
+      "closedKeys": 6,
+      "actualCurrentExactKeysSHA256": "958cccf8030fc48ffb2bc3ed7def69c55a42650ea508dc82c51c245562b1fbbb",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "11714",
+      "closedKeys": 11,
+      "actualCurrentExactKeysSHA256": "29b05f076a80db0bcf8134b86d47c2e6db6e58dcf1942d4db1180e1731395a64",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "19433",
+      "closedKeys": 52,
+      "actualCurrentExactKeysSHA256": "73501c542040c59217c3879b318ee1622b6a412f4a3ba8e03c13f86216ac46f0",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "19441",
+      "closedKeys": 50,
+      "actualCurrentExactKeysSHA256": "825f55f9d38b0fb1cb180a6e4b23bb5659fe269e3afd663d7adc4b2b2f1a0a29",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "10423",
+      "closedKeys": 12,
+      "actualCurrentExactKeysSHA256": "c0ad1493e18f4bc79b59443103456d98fd8263450519b4bbe3980fd6a90f6b1d",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "10359",
+      "closedKeys": 12,
+      "actualCurrentExactKeysSHA256": "debdfb7954f02ec6457686d2a95b773de6194fa2c1240d754e98b5fa91ff33b2",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "9919",
+      "closedKeys": 12,
+      "actualCurrentExactKeysSHA256": "03039f0461f13b2e41001370b166109807cc30113f3d5a1147621cc10069c70a",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "10399",
+      "closedKeys": 11,
+      "actualCurrentExactKeysSHA256": "d240b1e228d2b179bd0b387fe02c8cf1ecf5e838db4cb5b3512e80920e410a3b",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "10431",
+      "closedKeys": 11,
+      "actualCurrentExactKeysSHA256": "e398cf314afbc0ce5d375d3ccc8e89b263e50034f7786617a9bdd2f126bcaae8",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "19443",
+      "closedKeys": 39,
+      "actualCurrentExactKeysSHA256": "709207f085fdceec6d778cd83c6619f6bde22206403ea717cd22b21697a8ce67",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "1854",
+      "closedKeys": 9,
+      "actualCurrentExactKeysSHA256": "3bf6f0bb5771f469e2b2e7120f256a0d6e5951b451e211229af4a4611cfcc739",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "10223",
+      "closedKeys": 12,
+      "actualCurrentExactKeysSHA256": "e28122e7197634ed5dbe604d3b0a58b7351769a0f8cc86edcd01c3e2e33602be",
+      "queuedAssociationHashExact": true
+    },
+    {
+      "piece": "10375",
+      "closedKeys": 11,
+      "actualCurrentExactKeysSHA256": "38c7be9c3a410c8a2a76d96ac03ea8d578ca7e2c5805d1bcf04510421836d120",
+      "queuedAssociationHashExact": true
+    }
+  ]
+}

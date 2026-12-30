@@ -1,0 +1,88 @@
+{
+  "source": "inspection/worker-a-3764+3763+3762+3758+3752",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "inspection/worker-a-3764+3763+3762+3758+3752",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": [
+      -44,
+      337.85,
+      -63.6,
+      90
+    ],
+    "feet": {
+      "x": -44,
+      "y": 337.85,
+      "z": -63.6
+    },
+    "headingDegrees": 90,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 4.71238898038469,
+    "eyes": [
+      -49.97324614364708,
+      340.18948499891104,
+      -62.980000000000004
+    ],
+    "target": [
+      238.3168,
+      318.34,
+      130.1736
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "3,4,2",
+      "3,4,3",
+      "3,5,2",
+      "3,5,3"
+    ],
+    "stockSolids": 1268,
+    "fov": 52,
+    "eye": [
+      -49.97324614364708,
+      340.18948499891104,
+      -62.980000000000004
+    ],
+    "hero": {
+      "x": -44,
+      "y": 337.85,
+      "z": -63.6
+    },
+    "originalLens": "zone/goodnight-bridge"
+  },
+  "eye": [
+    -49.97324614364708,
+    340.18948499891104,
+    -62.980000000000004
+  ],
+  "at": [
+    238.3168,
+    318.34,
+    130.1736
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1440,
+  "H": 900,
+  "triangles": 420,
+  "vertices": 840,
+  "cells": 4,
+  "nearTarget": 0,
+  "farTarget": 20,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored zone/goodnight-bridge source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

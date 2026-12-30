@@ -1,0 +1,280 @@
+{
+  "status": "failed",
+  "images": [
+    {
+      "name": "cold-stock.png",
+      "sha256": "2c9cf504c3ebecb9a643d7bd3f4553020acbea1b1682a3a7e3b88eaa0bf48030",
+      "bytes": 175952
+    },
+    {
+      "name": "stock-a.png",
+      "sha256": "d3eedb15b9350bcf64ca64ad5c760262fbc0ebd34c3e701b5a25014287465ddf",
+      "bytes": 175952
+    }
+  ],
+  "events": [],
+  "scope": "Actual current Whole/Joined/BatchedMesh, optional FAR macro-only attribute. Camera and original source cell geometry; simplified lighting, software WebGPU, not full gameplay.",
+  "state": {
+    "stage": "ready",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "linear": {
+          "format": "rgba16float",
+          "bytes": 1568000,
+          "sha256": "4525ef2b254d980c1441d65c30d80a3f73093998e733f3aac8019095d0e13dbf"
+        },
+        "actual": {
+          "target/index": {
+            "bytes": 49824,
+            "sha256": "aef877a4e6995676c14a4e390bdf31f62548fde38b083323968e7e44068099aa"
+          },
+          "target/position": {
+            "bytes": 786480,
+            "sha256": "09c1a506db78d964bf60053f2d3ee7c85e7fdf1eecbf0fe145fdd97591d6aa69"
+          },
+          "target/normal": {
+            "bytes": 262160,
+            "sha256": "1dcffdd18a7ca01c8fe9ed68129b27195f946b80985dcb87495fe37330a85fda"
+          },
+          "target/tone": {
+            "bytes": 262160,
+            "sha256": "d14bc74b709597c0337b60311df8c7d73b94923b3e5e3eec7b1c1eca2b1bbadb"
+          },
+          "target/macroFamily": {
+            "bytes": 262160,
+            "sha256": "e22a32d2f3093db66f69c5217a74324e322ce252301c2d542c032de3bb7cb005"
+          },
+          "context/index": {
+            "bytes": 2044764,
+            "sha256": "03dbe6027a5d16de0389768f5a62311aad7db96843dbaac75a1377235effbd96"
+          },
+          "context/position": {
+            "bytes": 4335300,
+            "sha256": "896b3c4276154be74fa07a9e0e987bbe2db9a98af946b2ee38f3c91a2b04f8b2"
+          },
+          "context/normal": {
+            "bytes": 1445100,
+            "sha256": "385fd00f5a3760917599eccd40dc67cf9c49e82689af4df6ad82adbe78863814"
+          },
+          "context/tone": {
+            "bytes": 1445100,
+            "sha256": "4a954208d29cccc5dbbcf604a7504a1847f875617863dbf2a87fdf4570adb766"
+          }
+        },
+        "targetDraws": 1,
+        "contextDraws": 1,
+        "retired": true
+      }
+    ],
+    "pipelineSamples": [
+      1,
+      4,
+      4,
+      1,
+      4
+    ],
+    "gpuInitial": {
+      "target/index": {
+        "bytes": 49824,
+        "sha256": "aef877a4e6995676c14a4e390bdf31f62548fde38b083323968e7e44068099aa"
+      },
+      "target/position": {
+        "bytes": 786480,
+        "sha256": "09c1a506db78d964bf60053f2d3ee7c85e7fdf1eecbf0fe145fdd97591d6aa69"
+      },
+      "target/normal": {
+        "bytes": 262160,
+        "sha256": "1dcffdd18a7ca01c8fe9ed68129b27195f946b80985dcb87495fe37330a85fda"
+      },
+      "target/tone": {
+        "bytes": 262160,
+        "sha256": "d14bc74b709597c0337b60311df8c7d73b94923b3e5e3eec7b1c1eca2b1bbadb"
+      },
+      "target/macroFamily": {
+        "bytes": 262160,
+        "sha256": "e22a32d2f3093db66f69c5217a74324e322ce252301c2d542c032de3bb7cb005"
+      },
+      "context/index": {
+        "bytes": 2044764,
+        "sha256": "03dbe6027a5d16de0389768f5a62311aad7db96843dbaac75a1377235effbd96"
+      },
+      "context/position": {
+        "bytes": 4335300,
+        "sha256": "896b3c4276154be74fa07a9e0e987bbe2db9a98af946b2ee38f3c91a2b04f8b2"
+      },
+      "context/normal": {
+        "bytes": 1445100,
+        "sha256": "385fd00f5a3760917599eccd40dc67cf9c49e82689af4df6ad82adbe78863814"
+      },
+      "context/tone": {
+        "bytes": 1445100,
+        "sha256": "4a954208d29cccc5dbbcf604a7504a1847f875617863dbf2a87fdf4570adb766"
+      }
+    },
+    "cpuInitial": {
+      "target/index": {
+        "bytes": 49824,
+        "sha256": "aef877a4e6995676c14a4e390bdf31f62548fde38b083323968e7e44068099aa"
+      },
+      "target/position": {
+        "bytes": 786480,
+        "sha256": "09c1a506db78d964bf60053f2d3ee7c85e7fdf1eecbf0fe145fdd97591d6aa69"
+      },
+      "target/normal": {
+        "bytes": 262160,
+        "sha256": "1dcffdd18a7ca01c8fe9ed68129b27195f946b80985dcb87495fe37330a85fda"
+      },
+      "target/tone": {
+        "bytes": 262160,
+        "sha256": "d14bc74b709597c0337b60311df8c7d73b94923b3e5e3eec7b1c1eca2b1bbadb"
+      },
+      "target/macroFamily": {
+        "bytes": 262160,
+        "sha256": "e22a32d2f3093db66f69c5217a74324e322ce252301c2d542c032de3bb7cb005"
+      },
+      "context/index": {
+        "bytes": 2044764,
+        "sha256": "03dbe6027a5d16de0389768f5a62311aad7db96843dbaac75a1377235effbd96"
+      },
+      "context/position": {
+        "bytes": 4335300,
+        "sha256": "896b3c4276154be74fa07a9e0e987bbe2db9a98af946b2ee38f3c91a2b04f8b2"
+      },
+      "context/normal": {
+        "bytes": 1445100,
+        "sha256": "385fd00f5a3760917599eccd40dc67cf9c49e82689af4df6ad82adbe78863814"
+      },
+      "context/tone": {
+        "bytes": 1445100,
+        "sha256": "4a954208d29cccc5dbbcf604a7504a1847f875617863dbf2a87fdf4570adb766"
+      }
+    },
+    "retired": true,
+    "lens": "replay-first-174k-tri",
+    "pin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "admitted": 90,
+    "targetCells": 4,
+    "contextCells": 38,
+    "camera": {
+      "eye": [
+        520,
+        330,
+        560
+      ],
+      "target": [
+        0,
+        235,
+        0
+      ],
+      "fov": 46,
+      "near": 0.1,
+      "scope": "golden/whole-city exact authored source eye, viewport crop; all conservative native supported FAR crop context, no gameplay"
+    },
+    "backend": "WebGPU"
+  },
+  "cold-stock": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 1568000,
+      "sha256": "7d49635eaecbd8ec5807effadf91984a3e8d23cb4de5fbdde59f2dd938306c2b",
+      "sameModeFirstChangedPixels": 2,
+      "sameModeFirstChangedComponents": 6
+    },
+    "actual": {
+      "target/index": {
+        "bytes": 49824,
+        "sha256": "aef877a4e6995676c14a4e390bdf31f62548fde38b083323968e7e44068099aa"
+      },
+      "target/position": {
+        "bytes": 786480,
+        "sha256": "09c1a506db78d964bf60053f2d3ee7c85e7fdf1eecbf0fe145fdd97591d6aa69"
+      },
+      "target/normal": {
+        "bytes": 262160,
+        "sha256": "1dcffdd18a7ca01c8fe9ed68129b27195f946b80985dcb87495fe37330a85fda"
+      },
+      "target/tone": {
+        "bytes": 262160,
+        "sha256": "d14bc74b709597c0337b60311df8c7d73b94923b3e5e3eec7b1c1eca2b1bbadb"
+      },
+      "target/macroFamily": {
+        "bytes": 262160,
+        "sha256": "e22a32d2f3093db66f69c5217a74324e322ce252301c2d542c032de3bb7cb005"
+      },
+      "context/index": {
+        "bytes": 2044764,
+        "sha256": "03dbe6027a5d16de0389768f5a62311aad7db96843dbaac75a1377235effbd96"
+      },
+      "context/position": {
+        "bytes": 4335300,
+        "sha256": "896b3c4276154be74fa07a9e0e987bbe2db9a98af946b2ee38f3c91a2b04f8b2"
+      },
+      "context/normal": {
+        "bytes": 1445100,
+        "sha256": "385fd00f5a3760917599eccd40dc67cf9c49e82689af4df6ad82adbe78863814"
+      },
+      "context/tone": {
+        "bytes": 1445100,
+        "sha256": "4a954208d29cccc5dbbcf604a7504a1847f875617863dbf2a87fdf4570adb766"
+      }
+    },
+    "targetDraws": 1,
+    "contextDraws": 1,
+    "retired": true
+  },
+  "stock-a": {
+    "mode": "stock",
+    "linear": {
+      "format": "rgba16float",
+      "bytes": 1568000,
+      "sha256": "bc86e403b4e47c9386eadd820aa72802c94eb5c71bb18ee47ae8d2189bd6c81c",
+      "sameModeFirstChangedPixels": 2,
+      "sameModeFirstChangedComponents": 6
+    },
+    "actual": {
+      "target/index": {
+        "bytes": 49824,
+        "sha256": "aef877a4e6995676c14a4e390bdf31f62548fde38b083323968e7e44068099aa"
+      },
+      "target/position": {
+        "bytes": 786480,
+        "sha256": "09c1a506db78d964bf60053f2d3ee7c85e7fdf1eecbf0fe145fdd97591d6aa69"
+      },
+      "target/normal": {
+        "bytes": 262160,
+        "sha256": "1dcffdd18a7ca01c8fe9ed68129b27195f946b80985dcb87495fe37330a85fda"
+      },
+      "target/tone": {
+        "bytes": 262160,
+        "sha256": "d14bc74b709597c0337b60311df8c7d73b94923b3e5e3eec7b1c1eca2b1bbadb"
+      },
+      "target/macroFamily": {
+        "bytes": 262160,
+        "sha256": "e22a32d2f3093db66f69c5217a74324e322ce252301c2d542c032de3bb7cb005"
+      },
+      "context/index": {
+        "bytes": 2044764,
+        "sha256": "03dbe6027a5d16de0389768f5a62311aad7db96843dbaac75a1377235effbd96"
+      },
+      "context/position": {
+        "bytes": 4335300,
+        "sha256": "896b3c4276154be74fa07a9e0e987bbe2db9a98af946b2ee38f3c91a2b04f8b2"
+      },
+      "context/normal": {
+        "bytes": 1445100,
+        "sha256": "385fd00f5a3760917599eccd40dc67cf9c49e82689af4df6ad82adbe78863814"
+      },
+      "context/tone": {
+        "bytes": 1445100,
+        "sha256": "4a954208d29cccc5dbbcf604a7504a1847f875617863dbf2a87fdf4570adb766"
+      }
+    },
+    "targetDraws": 1,
+    "contextDraws": 1,
+    "retired": true
+  },
+  "error": "Error: coordinated lane stop/deadline\n    at Timeout.<anonymous> (file:///workspace/scratch/9d7164ac4279/nd2-v31-hour21-playable-macro/publish/capture-webgpu.mjs:10:181)\n    at listOnTimeout (node:internal/timers:685:17)\n    at process.processTimers (node:internal/timers:618:7)"
+}

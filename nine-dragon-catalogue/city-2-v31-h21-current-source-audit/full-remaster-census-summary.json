@@ -1,0 +1,46 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "originalHousingRows": 8857,
+  "originalViewAddressRows": 186708,
+  "windowKinds": {
+    "window.wide": 103052,
+    "window.shutters": 26997,
+    "window.barred": 30895,
+    "balcony.wall": 14467,
+    "balcony.bars": 11297
+  },
+  "housingCandidateStatus": {
+    "no-current-candidate": 7055,
+    "exact-candidate-fragment": 1213,
+    "physical-only": 109,
+    "held-only": 480
+  },
+  "viewOwnerStatus": {
+    "unmatched": 8547,
+    "unique-nonhousing-source": 97127,
+    "exact-original-housing": 81034
+  },
+  "uniqueExistingGeometryGuardAddresses": 48563,
+  "associatedMacroAddresses": 24524,
+  "associatedGlazeAddresses": 4133,
+  "roughEnvelopePhaseQueueFamilies": 134,
+  "macroScopeSources": [
+    {
+      "path": "nd2-v31-hour18-playable-macro/publish/current-window-scope-addresses.json.gz",
+      "sha256": "8739984566d964a59d3f561cca88b3706ec2cec7154dfc62961c0fdec7990b9c"
+    },
+    {
+      "path": "nd2-v31-hour19-playable-macro/publish/current-window-scope-addresses.json.gz",
+      "sha256": "5690650971bab42e72c77baefdae6172c5c3d63afc77ffd2a0cf1b692b186116"
+    },
+    {
+      "path": "nd2-v31-hour20-playable-macro/publish/current-window-scope-addresses.json.gz",
+      "sha256": "0a2748c92b66d561a667ac743b548190c30342fb2a0eeeb06b73f0ce692e190d"
+    },
+    {
+      "path": "nd2-v31-hour21-playable-macro/publish/current-window-scope-addresses.json.gz",
+      "sha256": "966503be688f2540165a29ffc2f580514da1d00bf76f59f194da9006b41efcbb"
+    }
+  ],
+  "guardScope": "Evidence of protected existing source apertures, not a substituted window model or runtime installation. Macro/glaze associations include CPU-only queued owners and are not visual pixel proofs. Original source address count includes balconies and nonhousing/unmatched views; never silently assign unknown ownership. Stock raw dimensions and rough queue bins do not imply distinct models. No changes to world layout or gameplay."
+}

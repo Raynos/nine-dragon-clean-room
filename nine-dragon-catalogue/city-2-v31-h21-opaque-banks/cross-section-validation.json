@@ -1,0 +1,817 @@
+{
+  "models": 17,
+  "totalCrossSections": 118,
+  "scope": "Independent actual binary GLB simple one-loop cross-section topology, every side band of flat-bottom models and above entire inward lower grid on soffit models. Not a full arbitrary mesh self-intersection or collision certificate.",
+  "passes": [
+    {
+      "model": "01-compression-pier-tapered-collar-and-breaks.glb",
+      "testedSections": 14,
+      "sections": [
+        {
+          "sliceHeightM": -27.355896,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -22.257769500000002,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -17.412049,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -12.931064,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -8.854905500000001,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -5.1434835,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -1.684467,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 1.684467,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 5.1434835,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 8.854905500000001,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 12.931064,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 17.412049,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 22.257769500000002,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 27.355896,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "02-tower-service-shaft-alternating-blade-bays.glb",
+      "testedSections": 12,
+      "sections": [
+        {
+          "sliceHeightM": -26.9626285,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -20.841341,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -16.7829625,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -13.756038,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -9.697659,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -3.576371,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 3.576371,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 9.697659,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 13.756038,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 16.7829625,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 20.841341,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 26.9626285,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "03-service-tower-split-capital-and-vertical-web.glb",
+      "testedSections": 9,
+      "sections": [
+        {
+          "sliceHeightM": -11.0052095,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -8.6500005,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -6.294791,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -2.3552095,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 2.3552095,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 6.294791,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 8.6500005,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 11.0052095,
+          "perimeterVertices": 80,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "04-compact-pier-deep-staggered-bearing-panels.glb",
+      "testedSections": 8,
+      "sections": [
+        {
+          "sliceHeightM": -1.8705530000000001,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -1.243553,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.693553,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.220553,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.220553,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.693553,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 1.243553,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 1.8705530000000001,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "05-broad-platform-heavy-lapped-bottom.glb",
+      "testedSections": 8,
+      "sections": [
+        {
+          "sliceHeightM": -1.4738,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -1.2012999999999998,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.8487,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.3362,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.3362,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.8487,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 1.2012999999999998,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 1.7138,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "06-transfer-bay-offset-closed-coffer.glb",
+      "testedSections": 7,
+      "sections": [
+        {
+          "sliceHeightM": -0.9595795,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.5833295000000001,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.1423645,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.1423645,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.5833295000000001,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.9595795,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 1.2711145,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "07-raised-transfer-podium-segmented-edge.glb",
+      "testedSections": 8,
+      "sections": [
+        {
+          "sliceHeightM": -0.6482985,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.394988,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.1828155,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.1828155,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.394988,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.6521375,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.948839,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "08-stacked-tin-terrace-radial-closed-bearing.glb",
+      "testedSections": 5,
+      "sections": [
+        {
+          "sliceHeightM": -0.0497885,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.057446,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.096686,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.1440285,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "09-narrow-housing-lap-rim-stepped-transverse.glb",
+      "testedSections": 5,
+      "sections": [
+        {
+          "sliceHeightM": -0.043345999999999996,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.048681999999999996,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.10237450000000001,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.1470385,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "10-mid-housing-terrace-chevron-diaphragms.glb",
+      "testedSections": 5,
+      "sections": [
+        {
+          "sliceHeightM": -0.0393985,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0393985,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.08678,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.14411649999999998,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "11-red-door-platform-interlocking-underside.glb",
+      "testedSections": 5,
+      "sections": [
+        {
+          "sliceHeightM": -0.1371415,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.1371415,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.21839999999999998,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.3245285,
+          "perimeterVertices": 112,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "12-temple-platform-sealed-staggered-joists.glb",
+      "testedSections": 5,
+      "sections": [
+        {
+          "sliceHeightM": -0.08368700000000001,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.08368700000000001,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.17508200000000002,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.252587,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "13-exterior-platform-rim-arched-pockets.glb",
+      "testedSections": 6,
+      "sections": [
+        {
+          "sliceHeightM": -0.089227,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.029227,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.029227,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.092527,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.16752699999999998,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.254227,
+          "perimeterVertices": 144,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "14-carp-high-terrace-closed-diamond-coffers.glb",
+      "testedSections": 5,
+      "sections": [
+        {
+          "sliceHeightM": -0.0844975,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0844975,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.1370405,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.20380500000000001,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "15-housing-flanking-slabs-folded-base-seam.glb",
+      "testedSections": 5,
+      "sections": [
+        {
+          "sliceHeightM": -0.031981,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.048411499999999996,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.102862,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.1464315,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "16-double-depth-platform-stepped-load-bands.glb",
+      "testedSections": 6,
+      "sections": [
+        {
+          "sliceHeightM": -0.14186300000000002,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": -0.045113,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.045113,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.14186300000000002,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.254363,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.382613,
+          "perimeterVertices": 176,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    },
+    {
+      "model": "17-thick-ceramic-platform-closed-fascia-returns.glb",
+      "testedSections": 5,
+      "sections": [
+        {
+          "sliceHeightM": -0.08048,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.0,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.083282,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.137582,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        },
+        {
+          "sliceHeightM": 0.20478000000000002,
+          "perimeterVertices": 208,
+          "crossingEdges": 0,
+          "closedLoop": true
+        }
+      ]
+    }
+  ]
+}

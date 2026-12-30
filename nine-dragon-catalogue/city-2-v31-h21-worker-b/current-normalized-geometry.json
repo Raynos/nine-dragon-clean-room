@@ -1,0 +1,259 @@
+{
+  "worker-b": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "c072fc3040a5d81adbc2f6a9237615feb8cbe7a0563a6c2be797e75e572b1a44",
+        "file": "01-long-low-sided-court-return.glb",
+        "bytes": 12972,
+        "sha256": "1fb6858e45b9a99418bae35c050e7e5a89594c2e0f6748aed3ada9ddc0e868ad",
+        "triangles": 44,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.012816536322724227
+      },
+      {
+        "normalized_geometry_sha256": "9c4aeb09333025724d2382721400e0bb968e2570f5a2a35114b6f2c8f7f0c8d8",
+        "file": "02-upper-broad-court-tall-dado.glb",
+        "bytes": 16116,
+        "sha256": "5a963e12022df0941a10c49fe71dcc55ae0fe1e8b3eab1feb88423e2a6161cd7",
+        "triangles": 52,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0056866896448268195
+      },
+      {
+        "normalized_geometry_sha256": "4bcfe3f756511df1975ddf62509682ef33b30b5a3b688be566eafc74341f1750",
+        "file": "03-narrow-early-window-phase-lancet-casing.glb",
+        "bytes": 79832,
+        "sha256": "1061855f7c989153d9df7936e402b5ed0dad2eae9898d0ae58cacb8ebbaf130b",
+        "triangles": 652,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.023546711307833455
+      },
+      {
+        "normalized_geometry_sha256": "4ffdc0e0adc5fa5a9fdb3f099fb7afc01da894a6adab211998a37393a0d19386",
+        "file": "04-slender-mid-window-phase-court-bay.glb",
+        "bytes": 30336,
+        "sha256": "431c9f70eb165ccf5e9e93a0873db3f003712a0c1b6611a6d8fd4a60a331de1d",
+        "triangles": 204,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0037562247717806787
+      },
+      {
+        "normalized_geometry_sha256": "546484b69c26deef8eb6cf72a227057af7b7aaeae145f6c078ad9e54ffa6f014",
+        "file": "05-broad-square-gabled-court-apron.glb",
+        "bytes": 39548,
+        "sha256": "d59e912d72bf353c92d6d4ecb5818370e023dbecea7523a26c7936260ac9a9d9",
+        "triangles": 268,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.039998779306188226
+      },
+      {
+        "normalized_geometry_sha256": "f50c117991a7a9260db3c55eaec50c9db96f9da8243b182c7fd74f4e6cce91c5",
+        "file": "06-upper-wide-single-floor-rebated-plinth.glb",
+        "bytes": 15712,
+        "sha256": "f583186bb901b43ded4dfad61a617f9d4ed224e747cbe82a2f409129bf81f8a8",
+        "triangles": 76,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.006729633745022969
+      },
+      {
+        "normalized_geometry_sha256": "9a07c02de576fad4e26de4e0f1ad392b387447c311bbfbfea3526e5d21569e66",
+        "file": "07-midrise-broad-residential-court-band.glb",
+        "bytes": 35792,
+        "sha256": "38b7edd13af22a62012d1f76cc433a4bc99875dd4092ec05efb73b542a05fab3",
+        "triangles": 252,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02354644042138867
+      },
+      {
+        "normalized_geometry_sha256": "4d89fa26a6831540c5e21a86103ef2f68b4346508baed8b25e7bb8e49b9aca10",
+        "file": "08-compact-block-shouldered-casement.glb",
+        "bytes": 61952,
+        "sha256": "84b0eb07b004b7c85c353ef0a4fb8a24428b11fe146400426af34875a7b54cef",
+        "triangles": 492,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.009441848745092594
+      },
+      {
+        "normalized_geometry_sha256": "4f676a3456038dd1e785f0ed689483405e229619dc341f623362b43840217bc3",
+        "file": "09-deep-long-court-retaining-wall.glb",
+        "bytes": 36272,
+        "sha256": "c06b0c4391c672bc8041542290970750ebadf66c5ceefcda17311d6c54fe3306",
+        "triangles": 252,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.011544641900256464
+      },
+      {
+        "normalized_geometry_sha256": "5de028a9c7d166698c2d6a85f5e8ed17a112c6742520d596610f4bd292d13461",
+        "file": "10-slender-late-window-phase-vertical-mullion.glb",
+        "bytes": 34772,
+        "sha256": "6b2b282eb92fec79d4d7007537d0c604f34abffbbfb9952a1cb1a4dc8cea1598",
+        "triangles": 236,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.013879361216026887
+      },
+      {
+        "normalized_geometry_sha256": "28e17b7b29287a1b47235caee413759a35389a946b77bcc5378647054d4cac97",
+        "file": "11-upper-wide-single-floor-weather-spine.glb",
+        "bytes": 16088,
+        "sha256": "60e0dec272a396e722a0b9c9e128c8672995753ea47b1c481621b66f499cdea5",
+        "triangles": 76,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.008089510241085248
+      },
+      {
+        "normalized_geometry_sha256": "907b27ebb3ed7b57ec604aba7c8a4bf5a9cef86db2807720ccbdb6a4ec9e0db3",
+        "file": "12-narrow-mid-window-phase-staggered-pier.glb",
+        "bytes": 55700,
+        "sha256": "19b73858c2ec2b27573bde9d11d07d0e012dd0a9325a1bb4d7401d374478c52d",
+        "triangles": 428,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0065528557308046735
+      },
+      {
+        "normalized_geometry_sha256": "2b7d9437def25702ad7239064bd1837152c6bd390a85e37560f12960ba3aac57",
+        "file": "13-broad-low-court-sill-apron.glb",
+        "bytes": 60768,
+        "sha256": "67bf5cb1750c282bb7ca395264726df16739b1a6ba66ea28088223dea706ae4a",
+        "triangles": 460,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.024889322443251614
+      },
+      {
+        "normalized_geometry_sha256": "ce32e6c6fb167b82e07e0796b298e6f3237c76e37035b5ffdde6139b7deb0423",
+        "file": "14-narrow-late-window-phase-housing-reveal.glb",
+        "bytes": 31308,
+        "sha256": "95523cbc2f5cb00eb6437bf6ceacebcbee3fe04e483c5d4b86f3bc46e2e05e0e",
+        "triangles": 204,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.004598022132918828
+      },
+      {
+        "normalized_geometry_sha256": "023dc9c3091e2bf87faa6e5d186a7d46fb00fe44f8de87a833db475fa08652c9",
+        "file": "15-short-deep-single-storey-corner-fascia.glb",
+        "bytes": 21652,
+        "sha256": "516cf6297dc24fbea27d61e055870cba5cb33d96e3632c7a073847005a0d6283",
+        "triangles": 132,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.005038643833780877
+      },
+      {
+        "normalized_geometry_sha256": "7cd28fe2e32a12aa755a789cb9e1270c84329b4a81b319dd723bf251a4ab516f",
+        "file": "16-upper-single-floor-paired-casement.glb",
+        "bytes": 37164,
+        "sha256": "9d919e0f9d377b4a45a4fc938ade60640b3875a870e180e9836cdf6334c756b3",
+        "triangles": 268,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.006496916109337322
+      },
+      {
+        "normalized_geometry_sha256": "d5b02f95585edf98aed37043af1b1440d82f7ccbb1d68c53ee7b7f07676b1c1c",
+        "file": "17-tall-residential-return-piers.glb",
+        "bytes": 41544,
+        "sha256": "8a0f3b74d2414fc8840fc4b0c6671b8d9dde4a54739ad9655eb2401d32b5e596",
+        "triangles": 292,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.03110809913027868
+      },
+      {
+        "normalized_geometry_sha256": "1c38bb08bea9285e93b1b6f980d9e84dab11c66697ba8b01e740548bfcd1b92b",
+        "file": "19-short-shallow-single-floor-rainscreen.glb",
+        "bytes": 43824,
+        "sha256": "7ab532efed7584ce51437f70d2aa2409629af573af20967dd8f77184d885ed6d",
+        "triangles": 332,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.019561598120089882
+      },
+      {
+        "normalized_geometry_sha256": "d7d58c34122c62b4ef73340ad492b13fe23403a3a7a874242cf6716358aea34f",
+        "file": "20-slender-early-window-phase-gallery-piers.glb",
+        "bytes": 24224,
+        "sha256": "3893bbcfdf9547e47ba8b33758a1ad7c9ce40fa1a75e7267feef9ffa0742546d",
+        "triangles": 140,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.13471109175450222
+      },
+      {
+        "normalized_geometry_sha256": "747d16dd020662b8945696cbdef4145fd15f247b9361a7ef9b927e18ea69142a",
+        "file": "21-broad-lower-gallery-court-reveal.glb",
+        "bytes": 27820,
+        "sha256": "b8bd96a3caf026073fd66508998e2f2d8800347d71a00cd0dbd00b9d7d7a19f8",
+        "triangles": 172,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.11697333168747158
+      },
+      {
+        "normalized_geometry_sha256": "fc60b285e94decdfeefd4c1c4ce67e92207e991bbefd1deeea7770896a9d4b1c",
+        "file": "22-upper-shallow-single-floor-cornice.glb",
+        "bytes": 22932,
+        "sha256": "21db097bdb693a4ffd05510eaf8dc7dbde547541c9b89f0f790ae9465af8f4ee",
+        "triangles": 140,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0036783116811649726
+      },
+      {
+        "normalized_geometry_sha256": "83fed8d1f129e5ce2401b8a54317e9c6c5f33e34ece612653ef286e23e1684ff",
+        "file": "23-compact-narrow-court-recess.glb",
+        "bytes": 19628,
+        "sha256": "b218e8cff91044b33e838cc7bce906c8fe66b2b6f0f4a0ae5d59f13693bd2063",
+        "triangles": 108,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.010397860992324407
+      },
+      {
+        "normalized_geometry_sha256": "c1a44427935cd4c74705d82ce5a9a2dbd592a3f5fcb36aae8c1fddc99003893a",
+        "file": "24-high-residential-tower-vertical-rainshaft.glb",
+        "bytes": 203132,
+        "sha256": "b336d95c7bf83fb734d3a69a16a722a6d76748ad48b02004146c2fa204fb77a6",
+        "triangles": 1612,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.005596313768707084
+      },
+      {
+        "normalized_geometry_sha256": "9863b25221c633701da866528d02a89d6ee16cdbcb69218e8d31f99eb49e5a60",
+        "file": "25-upper-residential-tower-belt-course.glb",
+        "bytes": 81564,
+        "sha256": "f84cc94bf5e894516353c428291a031b06276c1c0922ce72913e9af905728339",
+        "triangles": 612,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.005958383261078233
+      }
+    ],
+    "glb_count": 24,
+    "triangles_sum_across_exports": 7504,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 24
+  },
+  "_audit": {
+    "glb_count": 24,
+    "distinct_binary_sha256": 24,
+    "repeated_binary": {},
+    "repeated_normalized_geometry": {},
+    "triangles_across_exports": 7504,
+    "zero_area_triangles": 0,
+    "repeated_index_triangles": 0
+  }
+}

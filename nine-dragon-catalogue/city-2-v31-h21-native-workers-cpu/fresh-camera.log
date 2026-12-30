@@ -1,0 +1,5 @@
+native roofs= 3123
+eligible fragments 5746 source rows 5689 { 'blind-back': 3720, homes: 1993, glass: 33 }
+(node:10) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"id":"zone/mask-yard","kind":"authored route mark and hold; current native SpringCamera settled in local stock source collision only","mark":"mask-yard/stop","feet":{"x":133,"y":192.10000000000002,"z":-2.2},"headingDegrees":318,"requestedPitch":-8,"zoom":1.35,"actualPitch":-0.13962634015954636,"actualYaw":8.69173967493176,"eyes":[136.5361320222333,194.439484998911,-7.053847938896615],"target":[123.28375855633602,191.65602297970972,7.664403883519183],"arm":6.031948653295326,"heroShown":true,"near":0.1,"localCells":["5,2,3","5,2,4","5,3,3","5,3,4","6,2,3","6,2,4","6,3,3","6,3,4"],"stockSolids":10662,"fov":52}

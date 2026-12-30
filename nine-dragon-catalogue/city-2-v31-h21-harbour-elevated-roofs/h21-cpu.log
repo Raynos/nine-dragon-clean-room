@@ -1,0 +1,68 @@
+[
+  {
+    "tier": "desktop",
+    "currentSourceInstanceCount": 7721,
+    "sourceIndexCount": 18,
+    "sourceTriangles": 46326,
+    "sourceH20SelectedCount": 4702,
+    "elevatedSelectedCount": 1597,
+    "elevatedClassCounts": {
+      "1": 1507,
+      "2": 36,
+      "3": 54
+    },
+    "physicalHipCrowns": 27,
+    "selectedOriginalHipReturnFaces": 27,
+    "parentContactProofExact": true,
+    "maximumParentContactError": 0.00001621246337890625,
+    "raisedAndHipRowsRootBandProofCount": 90,
+    "minRootHeight": 149.60000610351562,
+    "parentFamilyOfficeMatchesOriginalH20TallRoot": true,
+    "sourceNativePartToleranceExact": true,
+    "partialAndWrongOrdinalRejected": true,
+    "originalDrawContract": {
+      "material": "MeshBasicNodeMaterial",
+      "depthWrite": false,
+      "depthTest": true,
+      "renderOrder": 1000,
+      "frustumCulled": false
+    },
+    "currentOriginalPavementSHA256": "9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760",
+    "currentOriginalPavementBytes": 4194304,
+    "currentOriginalSharedLotsHash": "30e41e65b7255ca9ef6538a4d6a7746af44a18b3f8bb6369d9590aba63eb85cd",
+    "currentOriginalSourceRegisterMatchesH20": true
+  },
+  {
+    "tier": "phone",
+    "currentSourceInstanceCount": 4554,
+    "sourceIndexCount": 18,
+    "sourceTriangles": 27324,
+    "sourceH20SelectedCount": 2654,
+    "elevatedSelectedCount": 478,
+    "elevatedClassCounts": {
+      "1": 388,
+      "2": 36,
+      "3": 54
+    },
+    "physicalHipCrowns": 27,
+    "selectedOriginalHipReturnFaces": 27,
+    "parentContactProofExact": true,
+    "maximumParentContactError": 0.00001621246337890625,
+    "raisedAndHipRowsRootBandProofCount": 90,
+    "minRootHeight": 149.60000610351562,
+    "parentFamilyOfficeMatchesOriginalH20TallRoot": true,
+    "sourceNativePartToleranceExact": true,
+    "partialAndWrongOrdinalRejected": true,
+    "originalDrawContract": {
+      "material": "MeshBasicNodeMaterial",
+      "depthWrite": false,
+      "depthTest": true,
+      "renderOrder": 1000,
+      "frustumCulled": false
+    },
+    "currentOriginalPavementSHA256": "3159825abaeecc49afc6f64b908ea783de0d3f9173a5bdff4b0bfa60f3dcbc1b",
+    "currentOriginalPavementBytes": 1982464,
+    "currentOriginalSharedLotsHash": "be896d9041e0cae55aff642620037b6c01d07b27eba4bd5bbf4f44798bd6b22b",
+    "currentOriginalSourceRegisterMatchesH20": true
+  }
+]

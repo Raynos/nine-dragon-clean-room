@@ -1,0 +1,11 @@
+H20 current register owner faces and exact closed address keys 90 / 90
+replay-first-174k-tri admitted 90 target cells 4 context cells 38 tagged faces 360 rank 11718 area 61409 held 0 exclusions {
+  nearCells: 0,
+  coverRows: 0,
+  skylineRows: 66,
+  notFarRows: 239884,
+  emptyCells: 3,
+  offFrustumCells: 285
+}
+(node:15) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

@@ -1,0 +1,137 @@
+{
+  "sourceFaces": 264,
+  "facesWithStitchedAlignedEdges": 50,
+  "trianglesAddedByConforming": 146,
+  "finalOutwardTriangles": 16168,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "24-high-residential-tower-vertical-rainshaft": {
+      "faces": 4,
+      "finalTriangles": 1608,
+      "trianglesAddedByConforming": 10
+    },
+    "20-slender-early-window-phase-gallery-piers": {
+      "faces": 16,
+      "finalTriangles": 608,
+      "trianglesAddedByConforming": 4
+    },
+    "03-narrow-early-window-phase-lancet-casing": {
+      "faces": 52,
+      "finalTriangles": 3464,
+      "trianglesAddedByConforming": 72
+    },
+    "07-midrise-broad-residential-court-band": {
+      "faces": 16,
+      "finalTriangles": 832,
+      "trianglesAddedByConforming": 8
+    },
+    "04-slender-mid-window-phase-court-bay": {
+      "faces": 16,
+      "finalTriangles": 896,
+      "trianglesAddedByConforming": 4
+    },
+    "12-narrow-mid-window-phase-staggered-pier": {
+      "faces": 48,
+      "finalTriangles": 2752,
+      "trianglesAddedByConforming": 22
+    },
+    "08-compact-block-shouldered-casement": {
+      "faces": 16,
+      "finalTriangles": 960,
+      "trianglesAddedByConforming": 8
+    },
+    "18-midrise-short-wide-court-casing": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "02-upper-broad-court-tall-dado": {
+      "faces": 4,
+      "finalTriangles": 48,
+      "trianglesAddedByConforming": 0
+    },
+    "14-narrow-late-window-phase-housing-reveal": {
+      "faces": 12,
+      "finalTriangles": 344,
+      "trianglesAddedByConforming": 0
+    },
+    "10-slender-late-window-phase-vertical-mullion": {
+      "faces": 8,
+      "finalTriangles": 304,
+      "trianglesAddedByConforming": 0
+    },
+    "05-broad-square-gabled-court-apron": {
+      "faces": 8,
+      "finalTriangles": 528,
+      "trianglesAddedByConforming": 0
+    },
+    "15-short-deep-single-storey-corner-fascia": {
+      "faces": 4,
+      "finalTriangles": 288,
+      "trianglesAddedByConforming": 0
+    },
+    "06-upper-wide-single-floor-rebated-plinth": {
+      "faces": 4,
+      "finalTriangles": 104,
+      "trianglesAddedByConforming": 0
+    },
+    "11-upper-wide-single-floor-weather-spine": {
+      "faces": 4,
+      "finalTriangles": 72,
+      "trianglesAddedByConforming": 0
+    },
+    "16-upper-single-floor-paired-casement": {
+      "faces": 8,
+      "finalTriangles": 400,
+      "trianglesAddedByConforming": 0
+    },
+    "25-upper-residential-tower-belt-course": {
+      "faces": 4,
+      "finalTriangles": 888,
+      "trianglesAddedByConforming": 4
+    },
+    "21-broad-lower-gallery-court-reveal": {
+      "faces": 4,
+      "finalTriangles": 232,
+      "trianglesAddedByConforming": 0
+    },
+    "01-long-low-sided-court-return": {
+      "faces": 4,
+      "finalTriangles": 40,
+      "trianglesAddedByConforming": 0
+    },
+    "09-deep-long-court-retaining-wall": {
+      "faces": 4,
+      "finalTriangles": 248,
+      "trianglesAddedByConforming": 4
+    },
+    "23-compact-narrow-court-recess": {
+      "faces": 4,
+      "finalTriangles": 104,
+      "trianglesAddedByConforming": 0
+    },
+    "13-broad-low-court-sill-apron": {
+      "faces": 4,
+      "finalTriangles": 456,
+      "trianglesAddedByConforming": 0
+    },
+    "17-tall-residential-return-piers": {
+      "faces": 4,
+      "finalTriangles": 288,
+      "trianglesAddedByConforming": 6
+    },
+    "19-short-shallow-single-floor-rainscreen": {
+      "faces": 8,
+      "finalTriangles": 496,
+      "trianglesAddedByConforming": 4
+    },
+    "22-upper-shallow-single-floor-cornice": {
+      "faces": 4,
+      "finalTriangles": 200,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

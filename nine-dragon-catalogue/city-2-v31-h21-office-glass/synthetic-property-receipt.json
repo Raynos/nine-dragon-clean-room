@@ -1,0 +1,9 @@
+{
+  "samples": 157464,
+  "maxNonnegativeComponentLift": 0.16235999999999998,
+  "maxNightLift": 0.024354,
+  "nearExactZero": true,
+  "noOwnerExactZero": true,
+  "zeroAmountExactZero": true,
+  "scope": "Bounded arithmetic on chosen source shader proposal. Not actual GPU or source TSL visual proof."
+}

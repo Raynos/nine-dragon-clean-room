@@ -1,0 +1,66 @@
+{
+  "currentCount": 59,
+  "currentDistinctNormalized": 59,
+  "priorFiles": 487,
+  "priorDistinctNormalized": 487,
+  "normalizedOverlap": [],
+  "binaryOverlap": [],
+  "sourceReceipts": [
+    {
+      "hour": 10,
+      "count": 33,
+      "sha256": "670f8cafb72df5ae2a6b4400ebaf8a18d0fb20240d31713bd7c90502710fbc19"
+    },
+    {
+      "hour": 11,
+      "count": 38,
+      "sha256": "5006645c666f6f66a6781262f699f95cd4b455ff82bc224af544fb7ed5c76900"
+    },
+    {
+      "hour": 12,
+      "count": 48,
+      "sha256": "37850d72753c8c9ad437b1dd7bf8139c74c8248b172f2a910c619195d9f6ab4c"
+    },
+    {
+      "hour": 13,
+      "count": 40,
+      "sha256": "b068d27c32f3d4cc2498d344b8321586fcbd6f501e415aa558ebde26b5eb8626"
+    },
+    {
+      "hour": 14,
+      "count": 49,
+      "sha256": "790913e18911ce7360857ac131b987cc53484b5aec4f4ce4ad6fc78fb20bdeca"
+    },
+    {
+      "hour": 15,
+      "count": 47,
+      "sha256": "a598e2dbfbb58bd561062ad6937bfb17854446a8e73cb4baaf18e16075f44dff"
+    },
+    {
+      "hour": 16,
+      "count": 40,
+      "sha256": "af5051475ee21d2f69418335068ab1676e993654c28b562232c863455a6ec428"
+    },
+    {
+      "hour": 17,
+      "count": 44,
+      "sha256": "bb0ac200d4396eda2c2b803bbc11b2e6d0095adf436d10bf1f5b39d5c6b1fe54"
+    },
+    {
+      "hour": 18,
+      "count": 40,
+      "sha256": "2428e2b161e1720f0cfbee72bb2ecb473c73a88115befbda38b26118a470ee5d"
+    },
+    {
+      "hour": 19,
+      "count": 55,
+      "sha256": "67e1c32e565da2f64f3320d92dabce10e03cfd8bb6576e7c89f5c5cb58a0f198"
+    },
+    {
+      "hour": 20,
+      "count": 53,
+      "sha256": "2fe24e885c78e688d4404cf7f1206567352b4214524dc113b618c878f18ceafd"
+    }
+  ],
+  "scope": "Independent normalized complete representative GLB geometry SHA256 and binary SHA256 across parsable H10\u2013H20 prior root independent ledgers. No LOD/recolor/instance inflation."
+}

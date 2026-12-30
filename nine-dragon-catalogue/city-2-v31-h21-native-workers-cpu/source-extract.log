@@ -1,0 +1,28 @@
+82 [
+  {
+    key: '20680:1,5,1:258691',
+    reason: 'not whole unsplit exact owner',
+    matches: 1,
+    ownerFragments: 6
+  },
+  {
+    key: '1858:4,2,5:236716',
+    reason: 'not whole unsplit exact owner',
+    matches: 1,
+    ownerFragments: 5
+  },
+  {
+    key: '20683:1,5,2:258694',
+    reason: 'not whole unsplit exact owner',
+    matches: 1,
+    ownerFragments: 6
+  },
+  {
+    key: '3420:4,3,7:238216',
+    reason: 'not whole unsplit exact owner',
+    matches: 1,
+    ownerFragments: 6
+  }
+]
+(node:9) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

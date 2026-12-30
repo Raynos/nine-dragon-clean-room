@@ -1,0 +1,1730 @@
+[
+  {
+    "file": "17-village-forty-one-metre-broad-stack.glb",
+    "faceId": 3,
+    "source": {
+      "piece": "22284",
+      "row": 260968,
+      "activePieceIndex": 22137,
+      "group": "2666",
+      "cell": "7,4,4",
+      "center": [
+        202.485,
+        270.55,
+        29.883
+      ],
+      "half": [
+        6.4,
+        20.55,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.912216676691884,
+        "z": 0,
+        "w": 0.40970810922559836
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 100,
+        "pitch": 2.9
+      },
+      "meshHash": "be477382234dedf6cb5c9609043c596b15e352ffc719c19fb214e97dc46e05ce",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 213
+    },
+    "design": "17-village-forty-one-metre-broad-stack",
+    "triangles": 3092,
+    "vertices": 9276,
+    "sha256": "673e614abfaed21089c4e3d900fc744e2d21108710d85c24b20d7f853196599d",
+    "oldSingleFaceHash": "9f7f5b7a1931479e64e3791284585c40b601b48227dc70f93223c97f777a923e",
+    "wholeOwner": true,
+    "weldedVertices": 1548,
+    "weldedEdges": 4638,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 682,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 0,
+        "recessPockets": 17
+      },
+      {
+        "face": 1,
+        "triangles": 802,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 1,
+        "recessPockets": 20
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 802,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 2,
+        "recessPockets": 20
+      },
+      {
+        "face": 5,
+        "triangles": 802,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 3,
+        "recessPockets": 20
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "f8e5a6674125a1766d5fe2b5b2d7b6f9662098d89bce9b1290ee1226e7ee0ef4"
+  },
+  {
+    "file": "20-bridge-thin-phase65-service-spine.glb",
+    "faceId": 4,
+    "source": {
+      "piece": "15492",
+      "row": 251674,
+      "activePieceIndex": 15336,
+      "group": "1665",
+      "cell": "2,1,2",
+      "center": [
+        -77.516,
+        72.575,
+        -74.463
+      ],
+      "half": [
+        1.241,
+        3.375,
+        4.99
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7565101629511645,
+        "z": 0,
+        "w": 0.6539819365636964
+      },
+      "face": 0,
+      "paint": {
+        "as": 65,
+        "tint": 74,
+        "pitch": 2.9
+      },
+      "meshHash": "ea613a5c3dec1c67332bcd598134df54467c7187a098b6e7b8cacb138c488958",
+      "phase": 0.08333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 151
+    },
+    "design": "20-bridge-thin-phase65-service-spine",
+    "triangles": 52,
+    "vertices": 156,
+    "sha256": "7d6b8e4d58934bb095cde65d6db341fadb1b7a868de16f2457dea4f365425828",
+    "oldSingleFaceHash": "9daddaacc5b555ae8ebcac72bedcc00d1158d59cc9a335435d54605f3cadb9cf",
+    "wholeOwner": true,
+    "weldedVertices": 28,
+    "weldedEdges": 78,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 42,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 4,
+        "recessPockets": 1
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 5,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 6,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 7,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "6e46752e4845c81729fdfa5fc4975b797b2c7de0c0199dc05cbd862b6490e511"
+  },
+  {
+    "file": "02-radio-mid-coffered-court.glb",
+    "faceId": 79,
+    "source": {
+      "piece": "3429",
+      "row": 238224,
+      "activePieceIndex": 3353,
+      "group": "493",
+      "cell": "4,3,7",
+      "center": [
+        31,
+        254.8,
+        223
+      ],
+      "half": [
+        4.5,
+        4.8,
+        4.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "4aa26d1ccd7fcf2df9fa25c3818a610ed53b56a1e53773fc806555ca53f7827c",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 109
+    },
+    "design": "02-radio-mid-coffered-court",
+    "triangles": 812,
+    "vertices": 2436,
+    "sha256": "07ead2413a757528df8103dbc133af1b0eaf8aa0d8d42f188a029e0794ea8dd5",
+    "oldSingleFaceHash": "fed5a6a5fd9d9a15221d01040e39a57d76e4c57e0722b63d3794e0b57bbe2dac",
+    "wholeOwner": true,
+    "weldedVertices": 408,
+    "weldedEdges": 1218,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 202,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 76,
+        "recessPockets": 5
+      },
+      {
+        "face": 1,
+        "triangles": 202,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 77,
+        "recessPockets": 5
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 122,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 78,
+        "recessPockets": 3
+      },
+      {
+        "face": 5,
+        "triangles": 282,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 79,
+        "recessPockets": 7
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "e7801642d639a6e9178a8cb209861ab2987e37b227ba1a9ddccc5a64be07daa9"
+  },
+  {
+    "file": "01-radio-low-recessed-facade.glb",
+    "faceId": 12,
+    "source": {
+      "piece": "3413",
+      "row": 238209,
+      "activePieceIndex": 3338,
+      "group": "477",
+      "cell": "4,3,6",
+      "center": [
+        31,
+        253.3,
+        184.6
+      ],
+      "half": [
+        4.5,
+        3.3,
+        4.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 28,
+        "pitch": 2.9
+      },
+      "meshHash": "f6199929da71ca6ff9add5d40d60e8306d58e892f6dd893af08d3b5ca95244e2",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 186
+    },
+    "design": "01-radio-low-recessed-facade",
+    "triangles": 452,
+    "vertices": 1356,
+    "sha256": "953dbf8f7f98307b690c91aa95145fdae4699f813cfa99a2048b58a1f1b10a33",
+    "oldSingleFaceHash": "417ba8a0b8d478569845899c0ccf3c1dbe3d3ca627e722629c608fbdc0b78ffb",
+    "wholeOwner": true,
+    "weldedVertices": 228,
+    "weldedEdges": 678,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 162,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 12,
+        "recessPockets": 4
+      },
+      {
+        "face": 1,
+        "triangles": 162,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 13,
+        "recessPockets": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 122,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 14,
+        "recessPockets": 3
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 15,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "edaa2e0e084bcd839e3da9d3491eb4cc809d3381d29baf87a462bd1b761df88a"
+  },
+  {
+    "file": "13-forty-four-metre-pool-service-rhythm.glb",
+    "faceId": 19,
+    "source": {
+      "piece": "21344",
+      "row": 259932,
+      "activePieceIndex": 21199,
+      "group": "2592",
+      "cell": "6,5,1",
+      "center": [
+        154.597,
+        352,
+        -171.863
+      ],
+      "half": [
+        4.9,
+        22,
+        5.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7043183393744148,
+        "z": 0,
+        "w": 0.7098842700193227
+      },
+      "face": 5,
+      "paint": {
+        "as": 64,
+        "tint": 135,
+        "pitch": 2.9
+      },
+      "meshHash": "09f87cd6a263027a9f34e54833946eab01f1a37806aebab7d69e31527f84e0d7",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 141
+    },
+    "design": "13-forty-four-metre-pool-service-rhythm",
+    "triangles": 2124,
+    "vertices": 6372,
+    "sha256": "cb9aa59d66885f73599ea734fd73c924f521906edce6afd77d580a66447d53c9",
+    "oldSingleFaceHash": "23d88b307b40c450ad8b03b30c8e0f11594b195b935aac6993c49dca32b794ed",
+    "wholeOwner": true,
+    "weldedVertices": 1064,
+    "weldedEdges": 3186,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 642,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 16,
+        "recessPockets": 20
+      },
+      {
+        "face": 1,
+        "triangles": 642,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 17,
+        "recessPockets": 20
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 386,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 18,
+        "recessPockets": 12
+      },
+      {
+        "face": 5,
+        "triangles": 450,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 19,
+        "recessPockets": 14
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "53c7441a03db478a2584b3666a1cdee61a155223943114ad0f18ffca5239cc69"
+  },
+  {
+    "file": "11-slim-phase68-occupied-cottages.glb",
+    "faceId": 54,
+    "source": {
+      "piece": "10431",
+      "row": 245749,
+      "activePieceIndex": 10347,
+      "group": "1269",
+      "cell": "0,3,7",
+      "center": [
+        -215.24,
+        206.3,
+        216.301
+      ],
+      "half": [
+        1.75,
+        4.3,
+        1.65
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7200789611400302,
+        "z": 0,
+        "w": 0.693892131187186
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 3,
+        "pitch": 2.9
+      },
+      "meshHash": "496a3a477313bdd9c16f7e131cdc7696cbd86e9500045b6ce117f4a60b2b38b4",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 207
+    },
+    "design": "11-slim-phase68-occupied-cottages",
+    "triangles": 396,
+    "vertices": 1188,
+    "sha256": "5319d23e95e99bf0f46ca83b4cb81144877b317f18b25c017ab53cffa10a56da",
+    "oldSingleFaceHash": "1f5cef71c4388783be8b3be62269865e7077cdb1f1b9e3faaf65fac6755a5a77",
+    "wholeOwner": true,
+    "weldedVertices": 200,
+    "weldedEdges": 594,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 52,
+        "recessPockets": 3
+      },
+      {
+        "face": 1,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 53,
+        "recessPockets": 3
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 54,
+        "recessPockets": 3
+      },
+      {
+        "face": 5,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 55,
+        "recessPockets": 3
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "c6b8e29c2f2f2527e873f93e38a37ea3b0598270f2bdb0e3bcac6f6e5951b0fc"
+  },
+  {
+    "file": "05-dragon-slim-phase66-shaft.glb",
+    "faceId": 68,
+    "source": {
+      "piece": "11714",
+      "row": 247356,
+      "activePieceIndex": 11630,
+      "group": "1369",
+      "cell": "3,3,7",
+      "center": [
+        -47.19,
+        241.85,
+        209.95
+      ],
+      "half": [
+        1.75,
+        4.3,
+        2.05
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6972339181203862,
+        "z": 0,
+        "w": 0.7168436813019242
+      },
+      "face": 0,
+      "paint": {
+        "as": 66,
+        "tint": 32,
+        "pitch": 2.9
+      },
+      "meshHash": "39cc8481c80639f2926c7b522b20247791fc4e0ee81e6acd6b4785f47f4ec568",
+      "phase": 0.16666666666666666,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 48
+    },
+    "design": "05-dragon-slim-phase66-shaft",
+    "triangles": 300,
+    "vertices": 900,
+    "sha256": "c2d5faeb6ddeaee0b0d89384a43141bba764db8c60dd4aeb1d5c665735054911",
+    "oldSingleFaceHash": "28ba8fe7331e50fca5a3df7ce053e855df42bf03091732067e881025dbf3272b",
+    "wholeOwner": true,
+    "weldedVertices": 152,
+    "weldedEdges": 450,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 130,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 68,
+        "recessPockets": 4
+      },
+      {
+        "face": 1,
+        "triangles": 130,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 69,
+        "recessPockets": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 34,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 70,
+        "recessPockets": 1
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 71,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "f9a77512b241e90bee03be5813244409b31c5ebb513edaa0ca63c583bfea81ea"
+  },
+  {
+    "file": "10-tall-radio-housing-courts.glb",
+    "faceId": 83,
+    "source": {
+      "piece": "3403",
+      "row": 238202,
+      "activePieceIndex": 3331,
+      "group": "467",
+      "cell": "4,4,6",
+      "center": [
+        12.6,
+        259.3,
+        155.8
+      ],
+      "half": [
+        4.6,
+        9.3,
+        4.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 119,
+        "pitch": 2.9
+      },
+      "meshHash": "e63ba219c78077a165bbb466ec56091423947a4e7b933c08e70185b079d14e65",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 164
+    },
+    "design": "10-tall-radio-housing-courts",
+    "triangles": 852,
+    "vertices": 2556,
+    "sha256": "3d5feb9ca7ad6da0e4e6bd29e67215ad9f44457397f498957fa5a18296ffe413",
+    "oldSingleFaceHash": "8430249865af65a9c07a22fd728c8d4ff20ad36312fb60c31bc9961af5417fc3",
+    "wholeOwner": true,
+    "weldedVertices": 428,
+    "weldedEdges": 1278,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 242,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 80,
+        "recessPockets": 6
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 81,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 282,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 82,
+        "recessPockets": 7
+      },
+      {
+        "face": 5,
+        "triangles": 322,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 83,
+        "recessPockets": 8
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "74ac2bf5d6fcf8f6970ee2cb0b3486e456c86e263e3efd69883cde541ade5844"
+  },
+  {
+    "file": "15-bridge-phase69-shallow-rim.glb",
+    "faceId": 102,
+    "source": {
+      "piece": "27643",
+      "row": 273584,
+      "activePieceIndex": 27478,
+      "group": "3758",
+      "cell": "7,4,5",
+      "center": [
+        237.477,
+        314.833,
+        125.855
+      ],
+      "half": [
+        3.673,
+        1.5,
+        2.053
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7786211282103449,
+        "z": 0,
+        "w": 0.6274943336034594
+      },
+      "face": 4,
+      "paint": {
+        "as": 69,
+        "tint": 135,
+        "pitch": 2.9
+      },
+      "meshHash": "cf5990e2c4d489fbdb76eb94a6ae65112c68035f9e86883df850f3e1411095aa",
+      "phase": 0.4166666666666667,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 57
+    },
+    "design": "15-bridge-phase69-shallow-rim",
+    "triangles": 44,
+    "vertices": 132,
+    "sha256": "32e47f47dbfcd46be174d2e18639e6ec760f7a0c143f430f2f95e8ff2fe8b85f",
+    "oldSingleFaceHash": "2d545d5e9c0c997c80b2e2e359af2e210dad26a9f53318afa02325b5c6be6e71",
+    "wholeOwner": true,
+    "weldedVertices": 24,
+    "weldedEdges": 66,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 100,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 101,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 34,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 102,
+        "recessPockets": 1
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 103,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "75000cb169e89d394670e2ca1c7f3dc783b9a0ecf286c4ac150dac190f7321cf"
+  },
+  {
+    "file": "04-fifty-three-metre-crown-bearing-ribs.glb",
+    "faceId": 123,
+    "source": {
+      "piece": "17633",
+      "row": 254229,
+      "activePieceIndex": 17453,
+      "group": "1895",
+      "cell": "5,1,7",
+      "center": [
+        117.357,
+        90.5,
+        223.192
+      ],
+      "half": [
+        4.5675,
+        26.5,
+        4.5675
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.04145713847528524,
+        "z": 0,
+        "w": 0.9991402832782997
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 108,
+        "pitch": 2.9
+      },
+      "meshHash": "3a03175fb8ca06b8ca6ac3e432a4a22c6502888e49e816a3d74ebc26158413ff",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 73
+    },
+    "design": "04-fifty-three-metre-crown-bearing-ribs",
+    "triangles": 1612,
+    "vertices": 4836,
+    "sha256": "2426c91c77678b014850ee78a5c6f7c68a5adf699934868a77d0e2e8eba3735b",
+    "oldSingleFaceHash": "2e238388d4b1e9d5ca72f8a100f5b6174f05633b8251b9b86e2fbee541e79ea2",
+    "wholeOwner": true,
+    "weldedVertices": 808,
+    "weldedEdges": 2418,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 120,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 802,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 121,
+        "recessPockets": 20
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 122,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 802,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 123,
+        "recessPockets": 20
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "f3f271284537ade564d7f6393adab97e818665ace468faa758777e2692119d45"
+  },
+  {
+    "file": "09-square-nine-metre-stepped-spandrel.glb",
+    "faceId": 111,
+    "source": {
+      "piece": "19457",
+      "row": 257145,
+      "activePieceIndex": 19275,
+      "group": "2074",
+      "cell": "6,1,7",
+      "center": [
+        172.99,
+        68.5,
+        239.892
+      ],
+      "half": [
+        3.9855,
+        4.5,
+        4.0575
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.052335956242943835,
+        "z": 0,
+        "w": 0.9986295347545738
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 108,
+        "pitch": 2.9
+      },
+      "meshHash": "5262f08e6dc39c736c33262425d694680f6fbe5cbfb2b96faa3db0f12a4ca211",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 197
+    },
+    "design": "09-square-nine-metre-stepped-spandrel",
+    "triangles": 612,
+    "vertices": 1836,
+    "sha256": "429e7afcf387b23738b194fecd5d4a7a8d823285b8e0c05e6695cd2162c3dd91",
+    "oldSingleFaceHash": "72238fac320a7403e36d6e983c6383710d1bf7c03cccf67570d799e1c69f4861",
+    "wholeOwner": true,
+    "weldedVertices": 308,
+    "weldedEdges": 918,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 108,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 122,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 109,
+        "recessPockets": 3
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 242,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 110,
+        "recessPockets": 6
+      },
+      {
+        "face": 5,
+        "triangles": 242,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 111,
+        "recessPockets": 6
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "4e3213391aeacba18bb0040c5eec55482e51b4397d6e809250387a8753add5f1"
+  },
+  {
+    "file": "18-forty-seven-metre-ribbed-shaft.glb",
+    "faceId": 118,
+    "source": {
+      "piece": "17627",
+      "row": 254223,
+      "activePieceIndex": 17447,
+      "group": "1892",
+      "cell": "5,1,7",
+      "center": [
+        104.496,
+        87.5,
+        221.163
+      ],
+      "half": [
+        4.484,
+        23.5,
+        4.484
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.015314665475392198,
+        "z": 0,
+        "w": 0.9998827236338154
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 41,
+        "pitch": 2.9
+      },
+      "meshHash": "73cee5a7647d972cf4bc89cc467f5080e9977c2c7c09f80f0ac510e7bc56b5bd",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 10
+    },
+    "design": "18-forty-seven-metre-ribbed-shaft",
+    "triangles": 1532,
+    "vertices": 4596,
+    "sha256": "fbbccdc6b66393f55044f746774ed34c38dbde1a2fe80f67166b6c329a873a51",
+    "oldSingleFaceHash": "60e4aa07785e97f556ae5547043f9a15ffa9ded33443255c7a2d2313de610f30",
+    "wholeOwner": true,
+    "weldedVertices": 768,
+    "weldedEdges": 2298,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 362,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 116,
+        "recessPockets": 9
+      },
+      {
+        "face": 1,
+        "triangles": 362,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 117,
+        "recessPockets": 9
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 442,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 118,
+        "recessPockets": 11
+      },
+      {
+        "face": 5,
+        "triangles": 362,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 119,
+        "recessPockets": 9
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "49b34a8c993293bd5d6e16ac45a84c25954f3bc9d205ef964ce466821efc4dcc"
+  },
+  {
+    "file": "19-eighteen-metre-courtyard-cassette.glb",
+    "faceId": 127,
+    "source": {
+      "piece": "19431",
+      "row": 257119,
+      "activePieceIndex": 19249,
+      "group": "2061",
+      "cell": "1,1,7",
+      "center": [
+        -159.68,
+        73,
+        215.062
+      ],
+      "half": [
+        4.8185,
+        9,
+        4.282
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.026176948307873153,
+        "z": 0,
+        "w": 0.9996573249755573
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 157,
+        "pitch": 2.9
+      },
+      "meshHash": "17b0a90eab48bea929c8595554872db7cfe9afcd356e9afdc224b5cb018be3c6",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 107
+    },
+    "design": "19-eighteen-metre-courtyard-cassette",
+    "triangles": 412,
+    "vertices": 1236,
+    "sha256": "1cc7eeeed829da609424eea7754b3008f3ede4236bf77aa4aed3fb053b7a337c",
+    "oldSingleFaceHash": "831d06362bf64440240f1a293a2b17afdfa430efcfd7ee6fb94acbd9d814d6b4",
+    "wholeOwner": true,
+    "weldedVertices": 208,
+    "weldedEdges": 618,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 82,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 124,
+        "recessPockets": 2
+      },
+      {
+        "face": 1,
+        "triangles": 82,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 125,
+        "recessPockets": 2
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 126,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 242,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 127,
+        "recessPockets": 6
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "e750d2a349e31279ed3677c123ed93f303d086c301bc87e818b3fed354e8e01f"
+  },
+  {
+    "file": "23-twelve-metre-residential-courtyard.glb",
+    "faceId": 137,
+    "source": {
+      "piece": "19443",
+      "row": 257131,
+      "activePieceIndex": 19261,
+      "group": "2067",
+      "cell": "1,1,7",
+      "center": [
+        -149.479,
+        70,
+        226.707
+      ],
+      "half": [
+        4.0935,
+        6,
+        4.169
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.03489949670250097,
+        "z": 0,
+        "w": 0.9993908270190958
+      },
+      "face": 1,
+      "paint": {
+        "as": 68,
+        "tint": 74,
+        "pitch": 2.9
+      },
+      "meshHash": "fa9378b77872e904b76f35e0788a9e7d5fbf8a7379d2afdc3a84df3c3b12b86f",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 41
+    },
+    "design": "23-twelve-metre-residential-courtyard",
+    "triangles": 252,
+    "vertices": 756,
+    "sha256": "9e552f46ebc60a0d4372d15f6b97ef03787060f1f046066cd5bd65bc8be0d46f",
+    "oldSingleFaceHash": "7eefce9cdc03cb4695e7cbe874e098dd62e4f6168d7fa6ec48f92e358f5c808c",
+    "wholeOwner": true,
+    "weldedVertices": 128,
+    "weldedEdges": 378,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 136,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 82,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 137,
+        "recessPockets": 2
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 82,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 138,
+        "recessPockets": 2
+      },
+      {
+        "face": 5,
+        "triangles": 82,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 139,
+        "recessPockets": 2
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "a48c66ad458a0c939fdc3064442071a01e769501dd2643d9e0443a98c1a5d935"
+  },
+  {
+    "file": "06-cross-district-21m-jamb-grid.glb",
+    "faceId": 143,
+    "source": {
+      "piece": "19445",
+      "row": 257133,
+      "activePieceIndex": 19263,
+      "group": "2068",
+      "cell": "1,1,7",
+      "center": [
+        -146.039,
+        74.5,
+        239.307
+      ],
+      "half": [
+        4.4255,
+        10.5,
+        3.369
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.03489949670250097,
+        "z": 0,
+        "w": 0.9993908270190958
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 108,
+        "pitch": 2.9
+      },
+      "meshHash": "f2bfa4dd12bbca9127b807129ce4fe015920591847579a9419e4848c8618a458",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 110
+    },
+    "design": "06-cross-district-21m-jamb-grid",
+    "triangles": 92,
+    "vertices": 276,
+    "sha256": "defb58185969c9e4318b5cea6ce388043c46e3c9e2b7a8dca339608a06fded16",
+    "oldSingleFaceHash": "54fd7d03f862019be9c8460253efe9ebdfb7265e89a432938f85e00dc8167417",
+    "wholeOwner": true,
+    "weldedVertices": 48,
+    "weldedEdges": 138,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 140,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 141,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 142,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 82,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 143,
+        "recessPockets": 2
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "8128aa6c0e648b92b9d32e2c47763e4c0dc3cb2707b8924f14114e06ca4ad8a8"
+  },
+  {
+    "file": "14-still-pool-compact-deep-terraces.glb",
+    "faceId": 163,
+    "source": {
+      "piece": "21043",
+      "row": 259640,
+      "activePieceIndex": 20907,
+      "group": "2564",
+      "cell": "0,7,2",
+      "center": [
+        -232.6,
+        453.35,
+        -103.786
+      ],
+      "half": [
+        3,
+        3.25,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.713947387028422,
+        "z": 0,
+        "w": 0.7001993491537168
+      },
+      "face": 5,
+      "paint": {
+        "as": 64,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "25f0fd3e4e6f95e46285f79d1607056b6d7084cb9927b21903f586007225bdab",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 209
+    },
+    "design": "14-still-pool-compact-deep-terraces",
+    "triangles": 108,
+    "vertices": 324,
+    "sha256": "bf3fbbe5953ac1099a305316dccb5eb55283fbad57869da2992dd3566710f353",
+    "oldSingleFaceHash": "cd87add368ba6a9bda3975b2eca58026d80516e397dd729c6071f074da83784e",
+    "wholeOwner": true,
+    "weldedVertices": 56,
+    "weldedEdges": 162,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 160,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 34,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 161,
+        "recessPockets": 1
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 34,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 162,
+        "recessPockets": 1
+      },
+      {
+        "face": 5,
+        "triangles": 34,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 163,
+        "recessPockets": 1
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "6f68d91234a6b1df72c6cda6aee52f8f3124a1205657f79b673dfcc796b5bc7a"
+  },
+  {
+    "file": "07-still-pool-low-gallery-belt.glb",
+    "faceId": 167,
+    "source": {
+      "piece": "22524",
+      "row": 261206,
+      "activePieceIndex": 22375,
+      "group": "2696",
+      "cell": "0,7,2",
+      "center": [
+        -233.956,
+        453.25,
+        -126.66
+      ],
+      "half": [
+        5.5705,
+        3.25,
+        4.956
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7071314634387382,
+        "z": 0,
+        "w": 0.7070820980727687
+      },
+      "face": 5,
+      "paint": {
+        "as": 64,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "6d183c00dce2e749d8e72f8b4ff355357b6aabb4ca207f0a87ae7223eb5e73f3",
+      "phase": 0,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 146
+    },
+    "design": "07-still-pool-low-gallery-belt",
+    "triangles": 612,
+    "vertices": 1836,
+    "sha256": "c47213df3b712b44882faa1f808e1e6b3ce346ed39ad02d869b98b03bfede8bc",
+    "oldSingleFaceHash": "610816f028499dd0d7b31ae48f06b42f379817645b4f595918251cf332d7ae54",
+    "wholeOwner": true,
+    "weldedVertices": 308,
+    "weldedEdges": 918,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 82,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 164,
+        "recessPockets": 2
+      },
+      {
+        "face": 1,
+        "triangles": 162,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 165,
+        "recessPockets": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 202,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 166,
+        "recessPockets": 5
+      },
+      {
+        "face": 5,
+        "triangles": 162,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 167,
+        "recessPockets": 4
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "9745360f4c3b2a01a4ead9ec9ff50a370e2823929a2471fca060ca93aa5e7241"
+  },
+  {
+    "file": "03-bridge-mid-terrace-cassette.glb",
+    "faceId": 169,
+    "source": {
+      "piece": "27679",
+      "row": 273620,
+      "activePieceIndex": 27514,
+      "group": "3764",
+      "cell": "7,5,5",
+      "center": [
+        237.867,
+        322.9,
+        125.767
+      ],
+      "half": [
+        3.6825,
+        2.9,
+        2.053
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7786211282103449,
+        "z": 0,
+        "w": 0.6274943336034594
+      },
+      "face": 1,
+      "paint": {
+        "as": 72,
+        "tint": 28,
+        "pitch": 2.9
+      },
+      "meshHash": "b4ad7fa03826910f7ac7d8866747532db966488ee2a6fe75d827295824f61b22",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 142
+    },
+    "design": "03-bridge-mid-terrace-cassette",
+    "triangles": 572,
+    "vertices": 1716,
+    "sha256": "3f8040cb781a494aefb13f325a14df25425636a764dc3ed89fad9f46068ad208",
+    "oldSingleFaceHash": "edef94e9963b9aac750d53d4b087be3e10b05874434a0a5db27c7e4ff2c67057",
+    "wholeOwner": true,
+    "weldedVertices": 288,
+    "weldedEdges": 858,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 162,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 168,
+        "recessPockets": 4
+      },
+      {
+        "face": 1,
+        "triangles": 162,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 169,
+        "recessPockets": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 122,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 170,
+        "recessPockets": 3
+      },
+      {
+        "face": 5,
+        "triangles": 122,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 171,
+        "recessPockets": 3
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "03a8280863f3816eb2449b129e0d8cb03e3fa4be61f341c3ff4418dab5814483"
+  }
+]

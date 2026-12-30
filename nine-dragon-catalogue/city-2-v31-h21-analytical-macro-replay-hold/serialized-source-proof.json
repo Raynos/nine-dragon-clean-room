@@ -1,0 +1,28 @@
+{
+  "scope": "All stock original serialized source arrays rehashed, owner-face tag reconstructed independently from exact current source native normal/tone and owner offsets; target/context cells disjoint, all context stock has no macro attribute; all viewport-intersecting admitted native source context arrays serialized and rehashed; exact bounds/hash/capacity independently checked against current source crop-preflight. Not GPU or rendered-pixel claim.",
+  "lenses": [
+    {
+      "lens": "replay-first-174k-tri",
+      "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+      "sourceDataSHA256": "7920dd853e1b02efa6c346169ff43e9f5acde7e44a068ad386ead21ee66f9004",
+      "ownerCount": 90,
+      "exactFaceTags": 360,
+      "banks": {
+        "context": {
+          "cells": 38,
+          "vertices": 361275,
+          "triangles": 170397,
+          "originalSourceBytes": 8908989,
+          "maskBytes": 0
+        },
+        "target": {
+          "cells": 4,
+          "vertices": 8304,
+          "triangles": 4152,
+          "originalSourceBytes": 207600,
+          "maskBytes": 33216
+        }
+      }
+    }
+  ]
+}

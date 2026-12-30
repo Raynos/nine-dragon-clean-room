@@ -1,0 +1,761 @@
+[
+  {
+    "id": "golden/carp-on-cables",
+    "eye": [
+      -100,
+      392,
+      -80
+    ],
+    "target": [
+      -150,
+      378,
+      -122
+    ],
+    "hero": {
+      "x": -166,
+      "y": 372.05,
+      "z": -90.4
+    },
+    "fov": 50,
+    "source": {
+      "id": "golden/carp-on-cables",
+      "kind": "authored fixed source lens",
+      "hero": {
+        "x": -166,
+        "y": 372.05,
+        "z": -90.4
+      },
+      "eye": [
+        -100,
+        392,
+        -80
+      ],
+      "target": [
+        -150,
+        378,
+        -122
+      ],
+      "fov": 50
+    },
+    "rankSourcePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+    "scope": "Exact previously verified authored/recorded source camera; re-evaluated on current native city, not a full gameplay capture."
+  },
+  {
+    "id": "archive/dive-9000ms",
+    "eye": [
+      7.99467,
+      268.94534,
+      109.7749
+    ],
+    "target": [
+      -20.088576213978136,
+      271.18284207555234,
+      99.46350501450064
+    ],
+    "hero": {
+      "x": 2.45794,
+      "y": 267.63067,
+      "z": 108.39786
+    },
+    "fov": 52,
+    "source": {
+      "id": "archive/dive-9000ms",
+      "eye": [
+        7.99467,
+        268.94534,
+        109.7749
+      ],
+      "target": [
+        -20.088576213978136,
+        271.18284207555234,
+        99.46350501450064
+      ],
+      "hero": {
+        "x": 2.45794,
+        "y": 267.63067,
+        "z": 108.39786
+      },
+      "fov": 52,
+      "trace": {
+        "view": "dive",
+        "elapsed_ms": "8982.61558",
+        "simulation_s": "19.01667",
+        "x": "2.45794",
+        "y": "267.63067",
+        "z": "108.39786",
+        "state": "glide",
+        "grounded": "False",
+        "facing": "4.1085",
+        "yaw": "7.49274",
+        "hands_off": "21.2992",
+        "eye_x": "7.99467",
+        "eye_y": "268.94534",
+        "eye_z": "109.7749",
+        "qx": "-0.0306",
+        "qy": "-0.57202",
+        "qz": "0.02136",
+        "qw": "-0.81939",
+        "fov": "52.0",
+        "hp": "100",
+        "pitch": "-0.03865",
+        "vy": "-2.14373",
+        "opened": "1",
+        "spray_quads": "11",
+        "scarf_dx": "0.21437",
+        "scarf_dy": "-0.00638",
+        "scarf_dz": "0.06755"
+      },
+      "scope": "Prior actual game recording camera sample, native current-pinned geometry diagnostic. Not matched to any exact archived frame/time.",
+      "quat": [
+        -0.03060000822987332,
+        -0.5720201538448411,
+        0.02136000574477432,
+        -0.8193902203750294
+      ],
+      "up": [
+        0.07001200245945613,
+        0.9972147793018298,
+        0.025709987429402233
+      ]
+    },
+    "rankSourcePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+    "scope": "Exact previously verified authored/recorded source camera; re-evaluated on current native city, not a full gameplay capture.",
+    "quat": [
+      -0.03060000822987332,
+      -0.5720201538448411,
+      0.02136000574477432,
+      -0.8193902203750294
+    ],
+    "up": [
+      0.07001200245945613,
+      0.9972147793018298,
+      0.025709987429402233
+    ]
+  },
+  {
+    "id": "harbour/wide-6000ms",
+    "eye": [
+      5.72952,
+      264.76604,
+      108.59476
+    ],
+    "target": [
+      -23.236309228698264,
+      257.91468955522845,
+      104.84779667260824
+    ],
+    "hero": {
+      "x": -0.10735,
+      "y": 261.66345,
+      "z": 108.45469
+    },
+    "fov": 52,
+    "source": {
+      "id": "harbour/wide-6000ms",
+      "eye": [
+        5.72952,
+        264.76604,
+        108.59476
+      ],
+      "target": [
+        -23.236309228698264,
+        257.91468955522845,
+        104.84779667260824
+      ],
+      "hero": {
+        "x": -0.10735,
+        "y": 261.66345,
+        "z": 108.45469
+      },
+      "fov": 52,
+      "trace": {
+        "view": "wide",
+        "elapsed_ms": "5978.854",
+        "simulation_s": "15.83333",
+        "x": "-0.10735",
+        "y": "261.66345",
+        "z": "108.45469",
+        "state": "glide",
+        "grounded": "False",
+        "facing": "4.46969",
+        "yaw": "7.72328",
+        "hands_off": "17.9826",
+        "eye_x": "5.72952",
+        "eye_y": "264.76604",
+        "eye_z": "108.59476",
+        "qx": "0.08634",
+        "qy": "-0.65582",
+        "qz": "-0.07589",
+        "qw": "-0.74612",
+        "fov": "52",
+        "hp": "100",
+        "pitch": "",
+        "vy": "",
+        "opened": "",
+        "spray_quads": "",
+        "scarf_dx": "",
+        "scarf_dy": "",
+        "scarf_dz": ""
+      },
+      "quat": [
+        0.08633961948055056,
+        -0.6558171096564127,
+        -0.07588966553600861,
+        -0.7461167116843687
+      ],
+      "up": [
+        -0.22649109479424495,
+        0.973572457545573,
+        -0.029299383740581997
+      ],
+      "scope": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live."
+    },
+    "rankSourcePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+    "scope": "Exact previously verified authored/recorded source camera; re-evaluated on current native city, not a full gameplay capture.",
+    "quat": [
+      0.08633961948055056,
+      -0.6558171096564127,
+      -0.07588966553600861,
+      -0.7461167116843687
+    ],
+    "up": [
+      -0.22649109479424495,
+      0.973572457545573,
+      -0.029299383740581997
+    ]
+  },
+  {
+    "id": "harbour/wide-1500ms",
+    "eye": [
+      -5.26224,
+      255.17439,
+      118.58041
+    ],
+    "target": [
+      20.025391362294002,
+      255.50761895278998,
+      102.44273177326157
+    ],
+    "hero": {
+      "x": -1.10273,
+      "y": 253.46042,
+      "z": 115.18183
+    },
+    "fov": 52,
+    "source": {
+      "id": "harbour/wide-1500ms",
+      "eye": [
+        -5.26224,
+        255.17439,
+        118.58041
+      ],
+      "target": [
+        20.025391362294002,
+        255.50761895278998,
+        102.44273177326157
+      ],
+      "hero": {
+        "x": -1.10273,
+        "y": 253.46042,
+        "z": 115.18183
+      },
+      "fov": 52,
+      "trace": {
+        "view": "wide",
+        "elapsed_ms": "1502.40496",
+        "simulation_s": "11.36667",
+        "x": "-1.10273",
+        "y": "253.46042",
+        "z": "115.18183",
+        "state": "glide",
+        "grounded": "False",
+        "facing": "2.13525",
+        "yaw": "5.27709",
+        "hands_off": "13.5161",
+        "eye_x": "-5.26224",
+        "eye_y": "255.17439",
+        "eye_z": "118.58041",
+        "qx": "-0.00487",
+        "qy": "0.48064",
+        "qz": "-0.00267",
+        "qw": "-0.8769",
+        "fov": "52",
+        "hp": "100",
+        "pitch": "",
+        "vy": "",
+        "opened": "",
+        "spray_quads": "",
+        "scarf_dx": "",
+        "scarf_dy": "",
+        "scarf_dz": ""
+      },
+      "quat": [
+        -0.004870001788751986,
+        0.4806401765391693,
+        -0.0026700009806915406,
+        -0.8769003220855475
+      ],
+      "up": [
+        -0.00936408647885793,
+        0.9999383083546813,
+        0.005974392788788944
+      ],
+      "scope": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live."
+    },
+    "rankSourcePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+    "scope": "Exact previously verified authored/recorded source camera; re-evaluated on current native city, not a full gameplay capture.",
+    "quat": [
+      -0.004870001788751986,
+      0.4806401765391693,
+      -0.0026700009806915406,
+      -0.8769003220855475
+    ],
+    "up": [
+      -0.00936408647885793,
+      0.9999383083546813,
+      0.005974392788788944
+    ]
+  },
+  {
+    "id": "silver/crossNear",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -48,
+      281,
+      106
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 27,
+    "source": {
+      "id": "silver/crossNear",
+      "eye": [
+        -10.06,
+        273.66,
+        114
+      ],
+      "target": [
+        -48,
+        281,
+        106
+      ],
+      "fov": 27,
+      "hero": {
+        "x": -10.06,
+        "y": 270.66,
+        "z": 114
+      },
+      "hour": 18.5,
+      "rain": 0.85,
+      "sourceBuild": "e6b0c84f73ce1573f31fa52c1766f53cde601d28",
+      "sourcePath": "docs/night/silver/views.csv",
+      "kind": "RECORDED camera from upstream game capture; actual player position absent, proxy at eye minus 3m; advisory geometry visibility only, NOT clear runtime admission"
+    },
+    "rankSourcePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+    "scope": "Recorded advisory eye, historical proxy hero, current base geometry."
+  },
+  {
+    "id": "silver/cross",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -44,
+      276.12,
+      103
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 48,
+    "source": {
+      "id": "silver/cross",
+      "eye": [
+        -10.06,
+        273.66,
+        114
+      ],
+      "target": [
+        -44,
+        276.12,
+        103
+      ],
+      "fov": 48,
+      "hero": {
+        "x": -10.06,
+        "y": 270.66,
+        "z": 114
+      },
+      "hour": 18.5,
+      "rain": 0.85,
+      "sourceBuild": "e6b0c84f73ce1573f31fa52c1766f53cde601d28",
+      "sourcePath": "docs/night/silver/views.csv",
+      "kind": "RECORDED camera from upstream game capture; actual player position absent, proxy at eye minus 3m; advisory geometry visibility only, NOT clear runtime admission"
+    },
+    "rankSourcePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+    "scope": "Recorded advisory eye, historical proxy hero, current base geometry."
+  },
+  {
+    "id": "inspection-zone-coffin-row-1674",
+    "eye": [
+      -80.41742746659294,
+      161.379484998911,
+      -110.85566279582595
+    ],
+    "target": [
+      -102.5,
+      94.05,
+      84.5
+    ],
+    "hero": {
+      "x": -85.00023196481773,
+      "y": 159.04000000000002,
+      "z": -106.99102158631226
+    },
+    "fov": 28.900550450072906,
+    "sourceEyeLens": "zone/coffin-row",
+    "sourceGroup": "1674",
+    "scope": "Exact prior authored source eye and current stock first-hit reaim proof, not gameplay."
+  },
+  {
+    "id": "inspection-golden-whole-city-6576",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      67.413,
+      75.4,
+      -60.987
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 3.6,
+    "sourceEyeLens": "golden/whole-city",
+    "sourceGroup": "6576",
+    "scope": "Exact prior authored source eye and current stock first-hit reaim proof, not gameplay."
+  },
+  {
+    "id": "inspection-silver-cross-301",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -194.383,
+      242.8,
+      142.372
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 5.055939961700763,
+    "sourceEyeLens": "silver/cross",
+    "sourceGroup": "301",
+    "scope": "Recorded advisory source eye and historical proxy hero, reaimed at actual original owner."
+  },
+  {
+    "id": "inspection-zone-still-pool-2659",
+    "eye": [
+      241.7621290582049,
+      424.38948499891103,
+      -41.56468335046641
+    ],
+    "target": [
+      -215.605,
+      398.05,
+      -199.492
+    ],
+    "hero": {
+      "x": 237.1,
+      "y": 422.05,
+      "z": -45.35
+    },
+    "fov": 4,
+    "sourceEyeLens": "zone/still-pool",
+    "sourceGroup": "2659",
+    "scope": "Exact prior source eye/hero, reaimed/narrowed original owner group; not original gameplay composition."
+  },
+  {
+    "id": "inspection-golden-whole-city-2068",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      -146.039,
+      62.505,
+      239.307
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 4,
+    "sourceEyeLens": "golden/whole-city",
+    "sourceGroup": "2068",
+    "scope": "Exact prior source eye/hero, reaimed/narrowed original owner group; not original gameplay composition."
+  },
+  {
+    "id": "inspection-golden-tea-hill-2696",
+    "eye": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      -233.956,
+      448.905,
+      -126.66
+    ],
+    "hero": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "fov": 4,
+    "sourceEyeLens": "golden/tea-hill",
+    "sourceGroup": "2696",
+    "scope": "Exact prior source eye/hero, reaimed/narrowed original owner group; not original gameplay composition."
+  },
+  {
+    "id": "inspection-silver-crossNear-3151",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -224.367,
+      306.075,
+      84.411
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 4.7686141662620285,
+    "sourceEyeLens": "silver/crossNear",
+    "sourceGroup": "3151",
+    "scope": "Recorded advisory source eye and historical proxy hero, reaimed at actual original owner."
+  },
+  {
+    "id": "inspection-silver-crossNear-3199",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -241.533,
+      312.325,
+      138.934
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 4,
+    "sourceEyeLens": "silver/crossNear",
+    "sourceGroup": "3199",
+    "scope": "Recorded advisory source eye and historical proxy hero, reaimed at actual original owner."
+  },
+  {
+    "id": "inspection-silver-crossNear-3171",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -239.692,
+      281.075,
+      139.288
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 4,
+    "sourceEyeLens": "silver/crossNear",
+    "sourceGroup": "3171",
+    "scope": "Recorded advisory source eye and historical proxy hero, reaimed at actual original owner."
+  },
+  {
+    "id": "inspection-harbour-wide-1500ms-807",
+    "eye": [
+      -5.26224,
+      255.17439,
+      118.58041
+    ],
+    "target": [
+      127.308,
+      182.6,
+      11.734
+    ],
+    "hero": {
+      "x": -1.10273,
+      "y": 253.46042,
+      "z": 115.18183
+    },
+    "fov": 5.005361281415052,
+    "sourceEyeLens": "harbour/wide-1500ms",
+    "sourceGroup": "807",
+    "scope": "Exact prior source eye/hero, reaimed/narrowed original owner group; not original gameplay composition."
+  },
+  {
+    "id": "inspection-silver-cross-1232",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -200.786,
+      226.15,
+      115.694
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 5.677134068022344,
+    "sourceEyeLens": "silver/cross",
+    "sourceGroup": "1232",
+    "scope": "Recorded advisory source eye and historical proxy hero, reaimed at actual original owner."
+  },
+  {
+    "id": "inspection-zone-low-bridge-824",
+    "eye": [
+      -97.57324614364707,
+      162.439484998911,
+      -1.980000000000001
+    ],
+    "target": [
+      71.801,
+      184.7,
+      -118.683
+    ],
+    "hero": {
+      "x": -91.6,
+      "y": 160.10000000000002,
+      "z": -2.6
+    },
+    "fov": 5.277093615079675,
+    "sourceEyeLens": "zone/low-bridge",
+    "sourceGroup": "824",
+    "scope": "Exact prior source eye/hero, reaimed/narrowed original owner group; not original gameplay composition."
+  },
+  {
+    "id": "inspection-golden-carp-on-cables-2535",
+    "eye": [
+      -100,
+      392,
+      -80
+    ],
+    "target": [
+      -145.127,
+      331.85,
+      -220.751
+    ],
+    "hero": {
+      "x": -166,
+      "y": 372.05,
+      "z": -90.4
+    },
+    "fov": 6.8773478877416645,
+    "sourceEyeLens": "golden/carp-on-cables",
+    "sourceGroup": "2535",
+    "scope": "Exact prior source eye/hero, reaimed/narrowed original owner group; not original gameplay composition."
+  },
+  {
+    "id": "inspection-silver-crossNear-3406",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -238.83,
+      343.575,
+      63.947
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 4,
+    "sourceEyeLens": "silver/crossNear",
+    "sourceGroup": "3406",
+    "scope": "Recorded advisory source eye and historical proxy hero, reaimed at actual original owner."
+  },
+  {
+    "id": "inspection-silver-cross-348",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -190.133,
+      249.65,
+      34.418
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 6.565734246396626,
+    "sourceEyeLens": "silver/cross",
+    "sourceGroup": "348",
+    "scope": "Recorded advisory source eye and historical proxy hero, reaimed at actual original owner."
+  },
+  {
+    "id": "inspection-silver-cross-1243",
+    "eye": [
+      -10.06,
+      273.66,
+      114
+    ],
+    "target": [
+      -204.434,
+      237.7,
+      127.112
+    ],
+    "hero": {
+      "x": -10.06,
+      "y": 270.66,
+      "z": 114
+    },
+    "fov": 5.632879623440103,
+    "sourceEyeLens": "silver/cross",
+    "sourceGroup": "1243",
+    "scope": "Recorded advisory source eye and historical proxy hero, reaimed at actual original owner."
+  }
+]

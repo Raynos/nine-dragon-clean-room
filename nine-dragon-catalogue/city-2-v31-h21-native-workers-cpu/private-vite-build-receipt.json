@@ -1,0 +1,42 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "sourceModuleMatches": 41,
+  "compiledAssets": [
+    {
+      "path": "assets/index-DdN9B6IZ.js",
+      "sha256": "8291717f4adebceabf6d6f3c04ceec4b9fbafc15ad7710f213ec1204e7cd260d",
+      "bytes": 1000313
+    },
+    {
+      "path": "assets/kai-C4L5ZMfm.woff2",
+      "sha256": "76c91029a856e3a1b2c190291e3449c8ba63360082fe7ad290ca765b1b1c0ce7",
+      "bytes": 56656
+    },
+    {
+      "path": "assets/signs-B8YP6-VA.css",
+      "sha256": "f9ed497b7ad9737d6a5680ff976307395e0856f1c77e9ba7d75e73c61a252fbf",
+      "bytes": 287
+    },
+    {
+      "path": "assets/song-B6EVntuw.woff2",
+      "sha256": "f21a71915a754fd3c9a840a4d7ab541a85516abe973952a46a8c46391ad425c8",
+      "bytes": 160624
+    },
+    {
+      "path": "index.html",
+      "sha256": "4b5f13de449563f949411a03243886530b08e5010e5502fcda6f8956586cd271",
+      "bytes": 406
+    },
+    {
+      "path": "source-modules.json",
+      "sha256": "a5e2e20ff4651885c8b30efff18fb727fed6c6ed0d13199eeea6c055456b75c3",
+      "bytes": 918
+    },
+    {
+      "path": "whole-preview-data.json.gz",
+      "sha256": "e8d3438e3152ea8ef0460d3ee489dc6b7399fcb529515d677c7f3741cab26246",
+      "bytes": 3118242
+    }
+  ],
+  "scope": "Exact final runtime-held current source data, seven potentially ready cover owners retained stock in GPU; private opt-in actual source shader, no full game."
+}

@@ -1,0 +1,8 @@
+{
+  "faces": 264,
+  "triangles": 13592,
+  "minimumProjectedDoubleAreaWorldM2": 0.001995904312640952,
+  "nonPositiveWorldWinding": 0,
+  "explicitWorldFloatHolds": [],
+  "scope": "Final actual uploaded world float32 triangle array, all triangles non-degenerate and positive oriented in stock source plane projection."
+}
