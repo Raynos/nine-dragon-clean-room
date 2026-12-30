@@ -165,6 +165,12 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   const soak = smoothstep(1.0, 1.45, P0.y).mul(smoothstep(-0.1, 0.5, mx_noise_float(P0.mul(vec3(34, 2.6, 34))))).mul(0.55).mul(tab('fold').min(1));
   const rain = wet.mul(smoothstep(-0.35, 0.75, Nw.y).mul(blotch.mul(0.5).add(0.5)).max(soak)).mul(reach);
   const drops = water && o.face ? faceRain(water, isFace, skinWet, Nw.y) : null;
+  const uvEye: any = attribute('uv1', 'vec2');
+  const painted: any = o.face ? texture(o.face, uvEye) : null;
+  if (o.face && o.shares) { painted.mergeable = false; painted.onObjectUpdate(({ object }: { object: THREE.Object3D | null }) => own(object)?.face ?? o.face); }
+  // The street painter leaves the depth of the fine cuts in alpha, in
+  // millimetres. They ride the eyelids and lips as the performer moves.
+  const recess = o.resident && painted ? painted.a.oneMinus().mul(isFace).toVar('residentCrease') : null;
   // Folds: long ridges that run down hanging cloth and wander. They bend the light (below) and shade their own valleys.
   const fq: any = P0.mul(vec3(19, 3, 19));
   // (smooth swells, not creases: a crease's sudden turn shows the screen's own grain)
@@ -175,7 +181,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   {
     // (shallow: under a sun every swell has a lit side and a dark one, and deep ones make a plain coat look patched)
     const height = foldH.mul(foldK).mul(.008);
-    const h: any = boot ? height.add(boot.height) : drops ? height.add(drops.height) : height, sx = dFdx(positionView), sy = dFdy(positionView);
+    const surface: any = boot ? height.add(boot.height) : drops ? height.add(drops.height) : height;
+    const h: any = recess ? surface.sub(recess.mul(.001)) : surface, sx = dFdx(positionView), sy = dFdy(positionView);
     const r1 = cross(sy, N), r2 = cross(N, sx), det: any = dot(sx, r1);
     const grad = r1.mul(dFdx(h)).add(r2.mul(dFdy(h))).mul(det.sign());
     N = normalize(N.mul(det.abs()).sub(grad));
@@ -217,9 +224,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   }
   let lip: any = float(0);
   if (o.face) {
-    const uvEye: any = attribute('uv1', 'vec2');
-    const painted: any = texture(o.face, uvEye); if (o.shares) { painted.mergeable = false; painted.onObjectUpdate(({ object }: { object: THREE.Object3D | null }) => own(object)?.face ?? o.face); }
     base = mix(base, base.mul(painted.rgb).mul(vec3(0.89, 0.84, 0.79)), isFace);
+    if (recess) base = base.mul(vec3(.41, .61, .59).mul(recess).oneMinus());
     const chin = uvEye.x.sub(0.5).abs();
     lip = smoothstep(0.096, 0.045, chin).mul(smoothstep(0.022, 0.005, uvEye.y.sub(0.312).abs())).mul(isFace);
     base = base.mul(mix(vec3(1), vec3(1.09, 0.98, 0.99), lip));
@@ -373,7 +379,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
   const skinR = mottle.mul(0.043).add(fine.mul(0.037)).add(age.mul(0.082)).add(vc.a.oneMinus().mul(0.25)).sub(lip.mul(0.125));
   const dryRough = boot ? tab('rough').sub(boot.wax.mul(.19)) : tab('rough');
-  const r0 = dryRough.add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
+  const skinOil = recess ? skinR.add(recess.mul(.22)) : skinR;
+  const r0 = dryRough.add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinOil.mul(isSkin));
   const roughness = mix(mix(r0.sub(sweat.mul(0.2)), float(0.31), nail), tab('wetRough'), rain);
   m.roughnessNode = mix(float(1), (drops ? mix(roughness, .083, drops.film) : roughness).clamp(0.03, 1), inside);
   m.metalnessNode = o.courier ? mix(tab('metal').mul(0.68), 0.22, silk) : tab('metal');

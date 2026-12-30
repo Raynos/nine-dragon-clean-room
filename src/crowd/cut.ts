@@ -226,7 +226,7 @@ export async function make(o: Wanted): Promise<Cast> {
     Object.assign(figure, farFigure(rig, o));
   }
   const map = await atlas;
-  if (map && m.face) m.face = stain(map, tile, m.face, m.head.marks, body);
+  if (map && m.face) m.face = stain(map, tile, m.face, m.head.marks, body, true);
   keepFeeling(body, m.head.morphs);
   return { key: o.key, body, face: m.face, figure, lidClose: m.head.marks.lidClose ?? 0.8, ms: performance.now() - from };
 }

@@ -67,6 +67,27 @@ it('uses the same water on both coats but bends the light around individual drop
   expect(wet(near.normalNode)).toBe(true);
 });
 
+it('reads relief and colour from one resident texture and keeps the cheaper material free of it', () => {
+  const face = new THREE.Texture(), bones = new Bones(64, 1);
+  interface Node { value?: unknown; getChildren(): Iterable<Node> }
+  function sources(lite: boolean) {
+    const body = skinOf(bones, face, 'night', lite) as THREE.MeshStandardNodeMaterial;
+    const seen = new Set<Node>(), reading = new Set<Node>();
+    function visit(node: Node): void {
+      if (!node || seen.has(node)) return;
+      seen.add(node);
+      if (node.value === face) reading.add(node);
+      for (const child of node.getChildren()) visit(child);
+    }
+    visit(body.normalNode as unknown as Node);
+    const relief = reading.size;
+    visit(body.colorNode as unknown as Node);
+    return [relief, reading.size];
+  }
+  expect(sources(false)).toEqual([1, 1]);
+  expect(sources(true)).toEqual([0, 1]);
+});
+
 it('filters the nail highlights against their size in the frame on the near body alone', () => {
   const bones = new Bones(64, 1), face = new THREE.Texture();
   interface Part {
