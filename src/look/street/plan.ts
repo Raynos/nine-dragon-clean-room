@@ -50,6 +50,8 @@ export interface Front {
   tidy?: boolean;
   /** metres from its left end, from and to: over the shops there are only windows, no rooms, balconies, washing or great signs. Something large is hung there */
   plain?: readonly [number, number];
+  /** Windows above the shop walk have flush bars, leaving the awning clear. */
+  grilles?: true;
   /** somebody walks on its roof: it is exactly as high as `top` says, and neither shed, tank nor aerial stands on it */
   walked?: true;
   /** false: its roof is not drawn, for whoever gives the plan draws one with a hatch in it */

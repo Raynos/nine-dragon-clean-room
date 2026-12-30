@@ -127,7 +127,18 @@ const lampOver = (s: Shape, x: number, y: number, out: number, on: boolean, powe
 /** The long painted board over a front, on its own planks, with lamps bent over it. The origin is its lower middle at the wall. */
 export function shopBoard(s: Shape, id: string, o: { wide: number; tall?: number; lit?: boolean; seed: number }): void {
   const r = dice(o.seed + 17), w = o.wide / 2, h = o.tall ?? .72, c = dyed(pick(r, [[.2, .03, .02], [.04, .12, .08], [.05, .06, .13], [.09, .05, .03]] as RGB[]), { wet: .5, grime: .8 }), W = Math.min(o.wide - .3, (h - .14) * signShape(id)), H = W / signShape(id), n = 3; for (let i = 0; i < n; i++) s.box([-w, i * h / n + .004, .05], [w, (i + 1) * h / n - .004, .1 + (i % 2) * .005], dye(c, between(r, .75, 1.2)), { bevel: .006, skip: 'z' });
-  for (const y of [-.05, h]) worn(s, [-w - .05, y, .02], [w + .05, y + .05, .15], RED_WOOD, BARE, .008); for (const a of [-1, 1]) worn(s, [a > 0 ? w : -w - .05, -.05, .02], [a > 0 ? w + .05 : -w, h + .05, .15], RED_WOOD, BARE, .008); s.board({ id, at: [-W / 2, (h - H) / 2, .112], wide: W, tall: H, glow: 0 }); if (o.lit !== false) for (let i = 0, m = Math.max(1, Math.round(o.wide / 1.6)); i < m; i++) lampOver(s, -w + o.wide * (i + .5) / m, h + .05, .5, i !== 1 || m < 3 || r() < .6);
+  for (const y of [-.05, h]) worn(s, [-w - .05, y, .02], [w + .05, y + .05, .15], RED_WOOD, BARE, .008); for (const a of [-1, 1]) worn(s, [a > 0 ? w : -w - .05, -.05, .02], [a > 0 ? w + .05 : -w, h + .05, .15], RED_WOOD, BARE, .008); s.board({ id, at: [-W / 2, (h - H) / 2, .112], wide: W, tall: H, glow: 0 });
+  if (o.lit === false) return;
+  // On a roof people cross, set the lamp into a metal channel just
+  // above the lettering. A gooseneck here would meet a runner's chest.
+  if (s.panels) s.box([-w, h + .05, .07], [w, h + .101, .182], STEEL, { skip: 'z' });
+  for (let i = 0, m = Math.max(1, Math.round(o.wide / 1.6)); i < m; i++) {
+    const x = -w + o.wide * (i + .5) / m, on = i !== 1 || m < 3 || r() < .6;
+    if (!s.panels) { lampOver(s, x, h + .05, .5, on); continue; }
+    const d = o.wide / (2 * m) - .045;
+    s.tube([[x - d, h + .044, .164], [x + d, h + .044, .164]], .011, on ? plain(WARM, { glow: .47 }) : DARK, 6, true);
+    if (on) s.lamp({ at: [x, h - .035, .178], colour: WARM, power: 8, reach: 3.1, kind: 'sign' });
+  }
 }
 /** Lit boxes one above another on one steel frame that stands out from the wall: grown there over the years, no two of a width. z runs away from the wall. */
 export function signStack(s: Shape, ids: readonly { id: string; tall: number; wide: number; glow?: number; light?: RGB }[], o: { off?: number; seed: number }): number {

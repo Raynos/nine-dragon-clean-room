@@ -63,7 +63,7 @@ function houses(plan: StreetPlan, f: Front): House[] {
   });
 }
 
-interface Opening { /** somebody stands at it: how far to the side, 0 to 1 */ who?: number; x: number; y: number; w: number; h: number; z: number; lit: number; room: number; colour: RGB; frame: RGB }
+interface Opening { /** somebody stands at it: how far to the side, 0 to 1 */ who?: number; grille?: boolean; x: number; y: number; w: number; h: number; z: number; lit: number; room: number; colour: RGB; frame: RGB }
 interface Upper { storeys: { y: number; tall: number; holes: Opening[]; rooms: { x0: number; x1: number; y0: number; y1: number; out: number; paint: Paint; holes: Opening[] }[] }[]; paint: Paint; lower: Paint }
 /** The floors over the shops: which windows, which rooms hung on the front, and what people have put outside. */
 function upper(h: House, hung: Hung[]): Upper {
@@ -72,6 +72,7 @@ function upper(h: House, hung: Hung[]): Upper {
   const most = Math.max(0, Math.min(1.25, h.over / 2 - 1)); let one = h.seed * 13;
   const put = (part: PartName, x: number, y: number, z: number, o: Partial<Ask> = {}): void => { hung.push({ part, at: from(h, x, y, z), turn: h.turn, ask: { seed: ++one, ...o } }); };
   for (let f = 0; f < h.floors; f++) {
+    const first = hung.length;
     const y = h.ground + f * h.storey, tall = h.storey, row: Upper['storeys'][number] = { y, tall, holes: [], rooms: [] };
     for (let c = 0; c < n; c++) {
       const x = step * (c + .5), k = r(), open = (w: number, t: number, sill: number, z = 0): Opening => ({ x: x - w / 2, y: y + sill, w, h: Math.min(t, tall - sill - .3), z, lit: r() < .42 ? homeLit(r()) : 0, room: Math.floor(r() * 8), colour: pick(r, HOME_LIGHT), frame });
@@ -84,6 +85,12 @@ function upper(h: House, hung: Hung[]): Upper {
       const w = step * (.42 + r() * .2), sill = .72 + r() * .2, hole = open(w, 1.2 + r() * .3, sill); if (hole.lit && r() < .3) hole.who = .2 + r() * .6; row.holes.push(hole); const q = r();
       const up = f > 3; /* (from the fourth floor on nobody counts what hangs there: fewer things, and no leaves) */ if (q < (up ? .1 : .24)) put('cage', x, y + sill, 0, { wide: w, high: hole.h }); else if (q < .42) put('roof', x, y + sill + hole.h + .1, 0, { wide: w + .4 }); else if (q < .5 && f < 2) put('pot', x, y + sill, .12);
       if (r() < (up ? .16 : .28)) put('cooler', x + (r() < .5 ? -1 : 1) * step * .3, y + .08, 0); if (r() < (up ? .12 : .2) && most > .3) put('washing', x, y + sill + hole.h + .02, 0, { wide: Math.min(1.9, step * .85) });
+    }
+    if (!f && h.front.grilles) {
+      // Keep the same windows and the same households above them.
+      // This row has no projecting balconies, cages or coolers.
+      hung.length = first;
+      for (const hole of row.holes) hole.grille = true;
     }
     out.storeys.push(row);
   }
@@ -139,6 +146,18 @@ function paintedSign(s: Shape, q: Hung, prints: StreetPrint[]): void {
 
 const windowIn = (s: Shape, o: Opening): void => {
   const trim: Paint = { scan: 'metal-flaking', tint: o.frame, wet: .8, grime: .7 }, z = o.z - (o.z ? 0 : .13); s.pane({ at: [o.x, o.y, z + .01], wide: o.w, tall: o.h, room: o.room, lit: o.lit, colour: o.colour });
+  if (o.grille) {
+    const bars = Math.ceil(o.w / .145), y = o.y + Math.min(o.h * .72, .96);
+    for (let i = 1; i < bars; i++) {
+      const x = o.x + o.w * i / bars;
+      s.tube([[x, o.y, -.022], [x, o.y + o.h, -.022]], .009, IRON, 5);
+    }
+    for (const rail of [o.y + .12, y]) {
+      s.box([o.x - .065, rail - .019, -.035], [o.x + o.w + .065, rail + .019, .035], trim);
+      for (const x of [o.x - .036, o.x + o.w + .036])
+        s.tube([[x, rail, .035], [x, rail, .043]], .011, IRON, 6, true);
+    }
+  }
   // head and shoulders, dark against the room
   if (o.who !== undefined) { const dark: Paint = { scan: 'plain', tint: [.03, .025, .022] }, x = o.x + .25 + (o.w - .5) * o.who, h = Math.min(.95, o.h * .8), Z = z + .02; s.quad([x - .24, o.y, Z], [x + .24, o.y, Z], [x + .17, o.y + h * .62, Z], [x - .17, o.y + h * .62, Z], dark); s.tube([[x, o.y + h * .6, Z], [x, o.y + h, Z]], .085, dark, 7, true); }
   const m = o.x + o.w * .5; s.box([m - .03, o.y, z + .01], [m + .03, o.y + o.h, z + .06], trim, { skip: 'yYz' }); s.box([o.x, o.y + o.h * .66, z + .01], [o.x + o.w, o.y + o.h * .66 + .05, z + .055], trim, { skip: 'xXz' });

@@ -5,11 +5,30 @@ import { shapes } from '../../src/districts/dragon-gate/shapes';
 import { create } from '../../src/hero/hero';
 import { HIM } from '../../src/hero/him';
 import { Block } from '../../src/look/kit/block';
-import { dress } from '../../src/look/street/dress';
+import { build, dress } from '../../src/look/street/dress';
 import { M } from '../../src/metrics';
 import { bodyState } from '../../src/move/body';
 import { findLip, fits, OFF_WALL } from '../../src/move/feel-walls';
 import { floor, Hands, yard } from '../move/hands';
+
+it('he can stand and run along the canvas without passing through a balcony', () => {
+  const b = new Block({ ground: 250 });
+  b.walls.panels = [];
+  const street = dress(PLAN).pieces.find(p => p.hung.some(q => q.part === 'shop'
+    && Math.abs(q.at[0] + 18.77) < .2 && Math.abs(q.at[2] - 109.5) < .1));
+  build(street!, b);
+  const mesh = new Mesh(b.walls.build(), new MeshBasicMaterial({ side: DoubleSide }));
+  // At z=109.36 the camera caught the traveller up to his knees through
+  // the balcony. His centre is 35 cm outside the house wall.
+  const ray = new Raycaster(new Vector3(), new Vector3(0, 1, 0), 0, 1.86);
+  try {
+    for (let z = 111.1; z > 107.8; z -= .08) {
+      ray.ray.origin.set(-18.45, 253.03, z);
+      const hit = ray.intersectObject(mesh, false)[0];
+      expect(hit?.point.y, `obstruction at z = ${z}`).toBeUndefined();
+    }
+  } finally { mesh.geometry.dispose(); mesh.material.dispose(); }
+});
 
 it('the slatted awning over the fruit stand catches the west wall run without sealing the way past it', async () => {
   const shops = dress(PLAN).pieces.flatMap(p => p.hung).filter(q => q.part === 'shop'
