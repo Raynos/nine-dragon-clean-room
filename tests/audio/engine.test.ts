@@ -37,6 +37,28 @@ afterEach(() => {
 });
 
 describe('audio engine', () => {
+  it('surveys only the active city, keeps warnings clear, and retires all ray queries on exit', async () => {
+    const { e, run } = await freshEngine();
+    let calls = 0, stale = 0;
+    const old = e.acoustics(() => { stale++; return null; });
+    const leave = e.acoustics(() => { calls++; return { t: 1.5, nx: -1, ny: 0, nz: 0 }; });
+    old();
+    run(.32);
+    expect(calls).toBeGreaterThanOrEqual(22);
+    expect(calls).toBeLessThan(44);
+    const sample = calls;
+    const pos = { x: 5, y: 0, z: 0 };
+    e.play('tell_arc', { pos });
+    expect(calls).toBe(sample);
+    e.play('jian_hit', { pos });
+    expect(calls).toBe(sample + 2);
+    leave();
+    run(.4);
+    e.play('step_wood', { pos });
+    expect(calls).toBe(sample + 2);
+    expect(stale).toBe(0);
+  });
+
   it('is a silent no-op before unlock and without Web Audio', async () => {
     delete g.AudioContext;
     const { AudioEngine, SFX_IDS, MUSIC_MOODS, LOOP_IDS, setErrorHook } = await import('../../src/audio/engine');

@@ -16,6 +16,7 @@ import type { WorkSound } from './work-sounds';
 import { Bank } from './bank';
 import { Music } from './music';
 import { Recorded } from './recorded';
+import { AcrossAir, RoomTone, type SoundRay } from './space';
 import { RECIPES } from './sfx';
 import { SpeechDesk, type Placed, type Speaking } from './speech';
 import { S } from './synth';
@@ -108,12 +109,19 @@ export class AudioEngine {
   private bed: BedId | null = null;
   workshops = false;
   private reverb = 0.35;
+  private walls: SoundRay | null = null;
+  private readonly field: AcrossAir;
+  private returns: RoomTone | null = null;
+  private nextSurvey = 0;
+  private surveyLevel = 1;
+  private soundRays = 0;
   private lpos: Vec3 = { x: 0, y: 0, z: 0 };
   private lright: Vec3 = { x: 1, y: 0, z: 0 };
   private lfwd: Vec3 = { x: 0, y: 0, z: -1 };
 
   constructor(tier: keyof typeof LIMITS = 'desktop') {
     this.limits = LIMITS[tier];
+    this.field = new AcrossAir(tier === 'phone');
     // A pile of footsteps or impacts should not cut off a warning in flight.
     this.sfx = new VoicePool(this.limits.sfx, 'oldest', tag => tag.startsWith('tell_'));
   }
@@ -297,7 +305,7 @@ export class AudioEngine {
       let lp = 0;
       const pos = opts?.pos;
       if (pos && !rec.ui && Number.isFinite(pos.x) && Number.isFinite(pos.y) && Number.isFinite(pos.z)) {
-        const p = this.hear(pos, rec.ref ?? 4, 1);
+        const p = this.hear(pos, rec.ref ?? 4, 1, !id.startsWith('tell_'));
         gain *= p.gain; pan = p.pan; lp = p.lp;
         if (gain < 0.006) return; // inaudible: don't spend a voice
       }
@@ -332,7 +340,7 @@ export class AudioEngine {
   into(bus: 'sfx' | 'ambience' | 'music'): { ctx: AudioContext; to: AudioNode } | null { return this.ctx && this.everRan ? { ctx: this.ctx, to: bus === 'sfx' ? this.sfxWorld : bus === 'music' ? this.musicVol : this.ambVol } : null; }
 
   /** `ref`: full loudness up to here (m); `fall`: how fast it goes after that */
-  private hear(pos: Vec3, ref: number, fall: number): Placed {
+  private hear(pos: Vec3, ref: number, fall: number, obstruct = true): Placed {
     const dx = pos.x - this.lpos.x, dy = pos.y - this.lpos.y, dz = pos.z - this.lpos.z;
     const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
     const gain = d > ref ? ref / (ref + (d - ref) * fall) : 1;
@@ -342,13 +350,18 @@ export class AudioEngine {
     const behind = (dx * f.x + dz * f.z) / d < -0.3;
     const far = d > ref * 3 ? 18000 / (1 + (d - ref * 3) / 12) : 20000;
     const lp = Math.max(500, behind ? far * 0.45 : far);
+    if (obstruct && this.walls && this.soundRays < 16 && d >= .85 && d < 55) {
+      this.soundRays++;
+      const closed = this.field.blocked(this.walls, this.lpos, pos);
+      if (closed) return { gain: gain * (1 - .58 * closed), pan, lp: Math.min(lp, 8700 - closed * 6880) };
+    }
     return { gain, pan, lp: lp > 16000 ? 0 : lp };
   }
   private placeVoice(at: Vec3 | null, main: boolean): Placed {
     if (!at) return { gain: 1, pan: 0, lp: 0 };
     if (!main) return this.hear(at, 2.5, 1.2);
     // the story's lines come from where they are said, but are never lost to distance or a turned back
-    const p = this.hear(at, 6, 0.5);
+    const p = this.hear(at, 6, 0.5, false);
     return { gain: Math.max(0.6, p.gain), pan: p.pan * 0.6, lp: 0 };
   }
 
@@ -469,6 +482,29 @@ export class AudioEngine {
 
   // ---------------------------------------------------------------- world state
 
+  /** Geometry lives with the place. A late release from a previous scene
+   *  must never unplug the current one or cast against its freed world. */
+  acoustics(ray: SoundRay): () => void {
+    this.walls = ray;
+    this.nextSurvey = 0;
+    return () => {
+      if (this.walls !== ray) return;
+      this.walls = null;
+      this.surveyLevel = 1;
+      if (this.ctx && this.returns) {
+        this.returns.silence(this.ctx.currentTime);
+        this.tail(this.ctx.currentTime);
+      }
+    };
+  }
+
+  private tail(now: number): void {
+    const amount = this.reverb * this.surveyLevel;
+    this.sfxSend.gain.setTargetAtTime(amount, now, .33);
+    this.ambSend.gain.setTargetAtTime(amount * .7, now, .33);
+    this.speechSend.gain.setTargetAtTime(amount * .35, now, .33);
+  }
+
   setListener(pos: Vec3, forward: Vec3): void {
     try {
       if (!pos || !forward) return;
@@ -515,10 +551,7 @@ export class AudioEngine {
       this.reverb = r;
       const ctx = this.ready();
       if (!ctx) return;
-      const now = ctx.currentTime;
-      this.sfxSend.gain.setTargetAtTime(this.reverb, now, 0.4);
-      this.ambSend.gain.setTargetAtTime(this.reverb * 0.7, now, 0.4);
-      this.speechSend.gain.setTargetAtTime(this.reverb * 0.35, now, 0.4);
+      this.tail(ctx.currentTime);
     } catch (e) {
       report(e);
     }
@@ -613,6 +646,17 @@ export class AudioEngine {
       this.everRan = true;
       const now = ctx.currentTime;
       const d = clamp(fin(dt, 1 / 60), 0, 0.5);
+      this.soundRays = 0;
+      if (this.walls && !this.muted && now >= this.nextSurvey) {
+        this.nextSurvey = now + (this.limits === LIMITS.phone ? .16 : .106);
+        this.returns ??= new RoomTone(ctx, this.sfxUnder, this.speechVol, this.master, this.field);
+        this.field.measure(this.walls, this.lpos, this.lright);
+        this.returns.set(now);
+        if (Math.abs(this.surveyLevel - this.field.diffuse) > .015) {
+          this.surveyLevel = this.field.diffuse;
+          this.tail(now);
+        }
+      }
       // survive frame hitches: look further ahead when frames are long
       const ahead = clamp(d * 1.5 + 0.05, LOOKAHEAD, 0.4);
       this.sfx.prune(now);
