@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 3864,
+  "sourceFaces": 966,
+  "oldFullStripCandidateTriangles": 45170,
+  "newConstrainedCandidateTriangles": 18938,
+  "actualNonPlanarGuardRectangleChecks": 371296,
+  "designs": {
+    "02-cast-core-pilaster": {
+      "sourceFaces": 448,
+      "geometryCandidates": 264,
+      "pockets": 296,
+      "candidateTriangles": 6752,
+      "candidateVertices": 4752,
+      "pocketM2": 1254.689459489998
+    },
+    "03-transfer-slab-cornice": {
+      "sourceFaces": 84,
+      "geometryCandidates": 76,
+      "pockets": 76,
+      "candidateTriangles": 1688,
+      "candidateVertices": 1096,
+      "pocketM2": 215.4995879002953
+    },
+    "04-apartment-shell-ashlar-coffer": {
+      "sourceFaces": 232,
+      "geometryCandidates": 60,
+      "pockets": 94,
+      "candidateTriangles": 2906,
+      "candidateVertices": 2150,
+      "pocketM2": 286.43317475499236
+    },
+    "05-service-return-spandrel": {
+      "sourceFaces": 64,
+      "geometryCandidates": 42,
+      "pockets": 209,
+      "candidateTriangles": 5108,
+      "candidateVertices": 2764,
+      "pocketM2": 565.3216949117186
+    },
+    "01-balcony-guard-cassette": {
+      "sourceFaces": 138,
+      "geometryCandidates": 138,
+      "pockets": 138,
+      "candidateTriangles": 2484,
+      "candidateVertices": 1656,
+      "pocketM2": 155.85170229484845
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

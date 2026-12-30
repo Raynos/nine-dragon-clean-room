@@ -1,0 +1,274 @@
+{
+  "stockDefaultAndUnknownExact": true,
+  "geometryAttributeAndMaterialFlagsExact": true,
+  "gpuTested": false,
+  "compiledUniqueGLBs": 0,
+  "shaderVariants": [
+    {
+      "phone": false,
+      "reversed": false,
+      "mode": "",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": true,
+      "fragmentBytesDelta": 0,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": false,
+      "reversed": false,
+      "mode": "unknown",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": true,
+      "fragmentBytesDelta": 0,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": false,
+      "reversed": false,
+      "mode": "quiet",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": false,
+      "fragmentBytesDelta": 1120,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": false,
+      "reversed": false,
+      "mode": "strong",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": false,
+      "fragmentBytesDelta": 1522,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": false,
+      "reversed": true,
+      "mode": "",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": true,
+      "fragmentBytesDelta": 0,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": false,
+      "reversed": true,
+      "mode": "unknown",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": true,
+      "fragmentBytesDelta": 0,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": false,
+      "reversed": true,
+      "mode": "quiet",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": false,
+      "fragmentBytesDelta": 1120,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": false,
+      "reversed": true,
+      "mode": "strong",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": false,
+      "fragmentBytesDelta": 1522,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": true,
+      "reversed": false,
+      "mode": "",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": true,
+      "fragmentBytesDelta": 0,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": true,
+      "reversed": false,
+      "mode": "unknown",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": true,
+      "fragmentBytesDelta": 0,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": true,
+      "reversed": false,
+      "mode": "quiet",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": false,
+      "fragmentBytesDelta": 1120,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": true,
+      "reversed": false,
+      "mode": "strong",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": false,
+      "fragmentBytesDelta": 1522,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": true,
+      "reversed": true,
+      "mode": "",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": true,
+      "fragmentBytesDelta": 0,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": true,
+      "reversed": true,
+      "mode": "unknown",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": true,
+      "fragmentBytesDelta": 0,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": true,
+      "reversed": true,
+      "mode": "quiet",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": false,
+      "fragmentBytesDelta": 1120,
+      "vertexBytesDelta": 0
+    },
+    {
+      "phone": true,
+      "reversed": true,
+      "mode": "strong",
+      "sameGeometry": true,
+      "sameTextureAndDerivatives": true,
+      "defaultExact": false,
+      "fragmentBytesDelta": 1522,
+      "vertexBytesDelta": 0
+    }
+  ],
+  "allSourceInstanceGuards": [
+    {
+      "device": "desktop",
+      "actualSourceRows": 6242,
+      "eligibleRows": 3573,
+      "excludedRows": 2669,
+      "attrArraySHA256": "7f279b2a5529c39857f8a12ff196b16036f55e1461daaeee2c32122133d90e1e",
+      "guardIntersections": {
+        "quay_or_promenade": 0,
+        "terminal": 0,
+        "ferry": 0,
+        "tank": 0,
+        "short": 0
+      },
+      "artGeometryChanges": 0,
+      "fullyGlazedAlgebraControl": true,
+      "positiveConvexWeights": true,
+      "throughAt2200m": 0.5255684428777395,
+      "strongOpaqueThroughAt2200m": 0.6198604731563713
+    },
+    {
+      "device": "phone",
+      "actualSourceRows": 3164,
+      "eligibleRows": 1796,
+      "excludedRows": 1368,
+      "attrArraySHA256": "61b6d958f690619c02f3e75c3052d300078407f96a08e027216196d1b2836caa",
+      "guardIntersections": {
+        "quay_or_promenade": 0,
+        "terminal": 0,
+        "ferry": 0,
+        "tank": 0,
+        "short": 0
+      },
+      "artGeometryChanges": 0,
+      "fullyGlazedAlgebraControl": true,
+      "positiveConvexWeights": true,
+      "throughAt2200m": 0.5255684428777395,
+      "strongOpaqueThroughAt2200m": 0.6198604731563713
+    }
+  ],
+  "viewGuards": [
+    {
+      "lens": "zone/hanging-village",
+      "device": "desktop",
+      "hour": "evening",
+      "eligible": 4263,
+      "changed": 3929,
+      "protected": 571737
+    },
+    {
+      "lens": "zone/hanging-village",
+      "device": "desktop",
+      "hour": "noon",
+      "eligible": 4263,
+      "changed": 3997,
+      "protected": 571737
+    },
+    {
+      "lens": "zone/mill-roofs",
+      "device": "desktop",
+      "hour": "evening",
+      "eligible": 37560,
+      "changed": 35693,
+      "protected": 538440
+    },
+    {
+      "lens": "zone/mill-roofs",
+      "device": "desktop",
+      "hour": "noon",
+      "eligible": 37560,
+      "changed": 36338,
+      "protected": 538440
+    },
+    {
+      "lens": "zone/hanging-village",
+      "device": "phone",
+      "hour": "evening",
+      "eligible": 4259,
+      "changed": 3935,
+      "protected": 571741
+    },
+    {
+      "lens": "zone/hanging-village",
+      "device": "phone",
+      "hour": "noon",
+      "eligible": 4259,
+      "changed": 4002,
+      "protected": 571741
+    },
+    {
+      "lens": "zone/mill-roofs",
+      "device": "phone",
+      "hour": "evening",
+      "eligible": 32783,
+      "changed": 31380,
+      "protected": 543217
+    },
+    {
+      "lens": "zone/mill-roofs",
+      "device": "phone",
+      "hour": "noon",
+      "eligible": 32783,
+      "changed": 31791,
+      "protected": 543217
+    }
+  ]
+}

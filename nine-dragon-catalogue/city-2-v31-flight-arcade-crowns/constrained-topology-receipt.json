@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 2072,
+  "sourceFaces": 518,
+  "oldFullStripCandidateTriangles": 44918,
+  "newConstrainedCandidateTriangles": 21002,
+  "actualNonPlanarGuardRectangleChecks": 100940,
+  "designs": {
+    "03-double-rabbet-terrace-band": {
+      "sourceFaces": 272,
+      "geometryCandidates": 272,
+      "pockets": 272,
+      "candidateTriangles": 7616,
+      "candidateVertices": 4624,
+      "pocketM2": 883.6266651840998
+    },
+    "01-triple-reed-structural-pier": {
+      "sourceFaces": 90,
+      "geometryCandidates": 75,
+      "pockets": 240,
+      "candidateTriangles": 6900,
+      "candidateVertices": 3720,
+      "pocketM2": 1976.7373867885942
+    },
+    "02-stepped-arcade-infill": {
+      "sourceFaces": 80,
+      "geometryCandidates": 32,
+      "pockets": 89,
+      "candidateTriangles": 1934,
+      "candidateVertices": 1210,
+      "pocketM2": 347.80627845012003
+    },
+    "04-louvered-service-gallery": {
+      "sourceFaces": 36,
+      "geometryCandidates": 36,
+      "pockets": 76,
+      "candidateTriangles": 1592,
+      "candidateVertices": 904,
+      "pocketM2": 3744.8146649858286
+    },
+    "05-faceted-tin-crown-casing": {
+      "sourceFaces": 40,
+      "geometryCandidates": 40,
+      "pockets": 120,
+      "candidateTriangles": 2960,
+      "candidateVertices": 1600,
+      "pocketM2": 4757.719802611902
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

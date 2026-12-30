@@ -1,0 +1,101 @@
+rank,source_key,clearFarSamples,clearAllSamples,allSamples,nearSamples,coverRiskSamples,skylineSamples,wallFarSamples,distinctExactRows,distinctClearFarRows,candidate_progress_not_installation,next_move
+1,group:283,228393,251865,251865,23472,0,0,169330,217,216,hour6 427 exact prior source rows; owner-level cover 228392/228393 clear far samples; not installed,Do not repeat same owners; validate existing candidate live. New opposite-side lens before remaining 133 rows.
+2,group:4931,126875,126875,126875,0,0,0,126067,290,290,hour6/7 + historical 596 targeted/held exact/physical prior rows; 124663/126875 clear far samples on targeted rows; not installed,Fresh opposite-side real lens before 4083 unobserved eligible rows; no duplicate geometry.
+3,group:2700,80426,80573,80573,147,0,0,80352,218,215,hour7 all576 exact far carrier + three architecture sectors; 215 visible owner IDs; not installed,validate existing candidate on real GPU first
+4,group:2,18530,18530,18530,0,0,0,18477,7,7,hour8 32 group2+3 tall pier candidates; one native design; not installed,GPU validate whole owner far/near transition and source top preservation
+5,group:1963,16898,16898,16898,0,0,0,16883,8,8,"hour8 West flight tower batch, 22 source fragments shared across four groups; not installed",Validate candidate on recorded flight route and exact native worker window reveal
+6,group:9,16498,25990,25990,9492,0,0,8596,4,3,"hour7 structural envelope candidate, not installed",validate existing candidate on real GPU first
+7,group:2287,14800,14800,14800,0,0,0,14600,64,64,"hour8 arcade/crown batch, 259 fragments shared with 2554; not installed",Validate exact 2287 owners and stock anchors live
+8,group:1966,13810,16694,25160,11350,8466,0,13677,12,12,uncommissioned in this batch; verify older art before new work,verify actual card cover and near state first
+9,group:2640,12840,12840,12840,0,0,0,12666,49,49,hour8 67 source fragments; shared five bank relief designs; not installed,GPU validation of fitted source bank
+10,group:2300,11848,11848,11848,0,0,0,10440,6,6,"hour8 tiered hall paper-wall relief, shared five West tower designs; not installed",Validate opaque post rhythm and roof untouched
+11,group:2649,10685,10685,10685,0,0,0,10685,1,1,"hour8 tall shell bank candidate, shared five West tower designs; not installed",Validate actual far shell apertures and close transition
+12,group:2634,10447,10447,16549,0,6102,0,10293,98,97,uncommissioned in this batch; verify older art before new work,verify actual card cover and near state first
+13,group:3,10102,10102,10102,0,0,0,9976,10,10,hour8 32 group2+3 tall pier candidates; one native design; not installed,GPU validate whole owner far/near transition and source top preservation
+14,group:2554,9840,9840,9840,0,0,0,8237,74,74,"hour8 arcade/crown batch, 259 fragments shared with 2287; not installed",Validate roof/crown distinction and phone threshold live
+15,group:2664,9741,9741,9741,0,0,0,9243,72,72,hour8 109 existing source pieces; five distinct bank profiles; not installed,GPU validation of fitted source bank
+16,group:2650,9171,9171,9171,0,0,0,9170,2,2,"hour8 tall shell bank candidate, shared five West tower designs; not installed",Validate actual far shell apertures and close transition
+17,group:8,8968,12478,12478,3510,0,0,8794,7,5,"hour7 structural envelope candidate, not installed",validate existing candidate on real GPU first
+18,group:16,8190,11720,11720,3530,0,0,7620,4,3,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+19,group:15,7216,7216,7216,0,0,0,6808,4,4,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+20,group:2571,7135,7135,7135,0,0,0,5564,54,54,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+21,group:5053,6766,6766,6766,0,0,0,5425,25,25,hour5 source architecture candidate; not installed,validate existing candidate on real GPU first
+22,group:2655,6662,6662,6662,0,0,0,6619,2,2,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+23,group:2642,5914,5914,5914,0,0,0,5900,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+24,group:201,5591,5591,5591,0,0,0,4614,1,1,hour8 source open-web truss candidate; not installed,validate opacity/actual cover/near before integration
+25,group:2654,5575,5575,5575,0,0,0,5538,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+26,group:2653,5559,5559,5559,0,0,0,5507,2,2,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+27,group:2663,4973,4973,4973,0,0,0,4303,32,32,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+28,group:2651,4800,4800,4800,0,0,0,4748,2,2,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+29,group:2643,4697,4697,4697,0,0,0,4697,2,2,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+30,group:184,4635,4635,4635,0,0,0,4622,9,9,"hour7 structural envelope candidate, not installed",validate existing candidate on real GPU first
+31,group:187,4474,4474,4474,0,0,0,3944,1,1,hour8 source open-web truss candidate; not installed,validate opacity/actual cover/near before integration
+32,group:1443,4325,4325,4325,0,0,0,3717,26,26,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+33,group:2674,4110,4110,4110,0,0,0,4110,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+34,group:17,4066,8003,8003,3937,0,0,2857,2,2,"hour8 fitted lattice profile, near-state guard; not installed",validate actual FAR admission and cutout/near transition
+35,group:18,3902,13170,13170,9268,0,0,2427,4,3,"hour8 fitted lattice profile, held camera when partial near; not installed",validate complete piece FAR admission and cutout/near transition
+36,group:2692,3766,3766,3766,0,0,0,3766,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+37,group:5050,3754,3754,3754,0,0,0,3481,27,27,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+38,group:2581,3547,3547,3547,0,0,0,3489,8,8,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+39,group:2641,3528,3528,3528,0,0,0,3503,18,18,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+40,piece:109,3451,3451,3451,0,0,0,3430,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+41,group:10,3262,5972,5972,2710,0,0,3154,6,4,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+42,group:185,3216,3216,3216,0,0,0,3202,11,11,hour8 held: actual 272 closed addresses on 16 source registered faces,preserve aperture; window-safe opaque material only
+43,group:2665,3124,3124,3124,0,0,0,3030,64,64,hour8 103 source fragments; shared five bank relief designs; not installed,GPU validation of fitted source bank
+44,piece:108,3085,3085,3085,0,0,0,3085,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+45,group:2083,3084,3084,5358,0,2274,0,3084,1,1,uncommissioned by this batch; check cumulative art,verify actual card cover and near state first
+46,group:2682,3017,3017,3017,0,0,0,2662,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+47,group:2089,2969,2969,2969,0,0,0,2969,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+48,group:6833,2903,2903,2903,0,0,0,2320,1,1,hour8 source open-web truss candidate; not installed,validate opacity/actual cover/near before integration
+49,group:14,2803,2803,2803,0,0,0,2681,2,2,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+50,group:143,2781,2781,2781,0,0,0,1918,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+51,group:2090,2639,2639,2639,0,0,0,2639,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+52,group:5043,2636,2636,2636,0,0,0,2254,38,38,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+53,group:5051,2624,2624,2624,0,0,0,1763,26,26,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+54,piece:110,2567,2567,2567,0,0,0,2545,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+55,group:2652,2559,2559,2559,0,0,0,2511,2,2,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+56,group:2637,2488,2488,2488,0,0,0,2488,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+57,group:2617,2391,2391,5904,0,3513,0,1507,19,19,uncommissioned in this batch; verify older art before new work,verify actual card cover and near state first
+58,group:198,2370,2370,2370,0,0,0,2359,10,10,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+59,group:2693,2338,2338,2338,0,0,0,2338,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+60,group:128,2294,2294,2294,0,0,0,2126,3,3,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+61,group:2079,2273,2273,2273,0,0,0,2273,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+62,group:2576,2224,2224,2224,0,0,0,2197,6,6,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+63,group:2656,2187,2187,2187,0,0,0,2172,2,2,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+64,group:5059,2186,2186,2186,0,0,0,2064,26,26,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+65,group:2660,2147,2147,2147,0,0,0,1913,29,29,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+66,group:2639,2136,2136,2136,0,0,0,2136,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+67,group:2081,2090,2090,3122,0,1032,0,2090,1,1,uncommissioned in this batch; verify older art before new work,verify actual card cover and near state first
+68,piece:107,2072,2072,2072,0,0,0,2043,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+69,group:131,2054,2054,2054,0,0,0,1494,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+70,group:2586,2001,2001,2001,0,0,0,1975,4,4,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+71,piece:87,1995,1995,1995,0,0,0,1975,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+72,piece:86,1978,1978,1978,0,0,0,1955,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+73,group:2681,1790,1790,1790,0,0,0,1523,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+74,group:5060,1766,1766,1766,0,0,0,1587,26,26,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+75,group:2683,1734,1734,1734,0,0,0,1734,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+76,group:2082,1729,1729,1729,0,0,0,1729,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+77,group:1965,1650,1650,1650,0,0,0,1648,3,3,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+78,group:2076,1495,1495,1495,0,0,0,1495,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+79,group:2638,1495,1495,1495,0,0,0,1495,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+80,group:20,1487,3321,3321,1834,0,0,1120,4,3,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+81,group:2160,1454,1454,1454,0,0,0,1454,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+82,group:2104,1452,1452,1452,0,0,0,1452,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+83,group:2675,1447,1447,1447,0,0,0,1445,2,2,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+84,piece:106,1344,1344,1344,0,0,0,1331,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+85,group:2092,1333,1333,1333,0,0,0,1333,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+86,group:2077,1326,1326,1326,0,0,0,1326,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+87,piece:102,1299,1299,1299,0,0,0,1299,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+88,group:5044,1257,1257,1257,0,0,0,1246,20,20,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+89,group:2159,1253,1253,1253,0,0,0,1253,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+90,group:5049,1247,1247,1247,0,0,0,1199,12,12,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+91,group:503,1225,1225,1225,0,0,0,1161,9,9,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+92,piece:88,1198,1198,1198,0,0,0,1183,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+93,piece:64,1180,1180,1180,0,0,0,1155,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment
+94,group:22,1169,1169,1169,0,0,0,1041,2,2,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+95,group:2684,1162,1162,1162,0,0,0,1162,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+96,piece:85,1160,1160,1160,0,0,0,1148,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+97,group:2679,1159,1159,1159,0,0,0,1159,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+98,group:2698,1150,1150,1150,0,0,0,1150,1,1,uncommissioned by this batch; check cumulative art,inspect exact source and choose repeated architecture family
+99,group:2084,1127,1127,2301,0,1174,0,1127,1,1,uncommissioned by this batch; check cumulative art,verify actual card cover and near state first
+100,piece:65,1115,1115,1115,0,0,0,1095,1,1,uncommissioned in this batch; verify older art before new work,inspect large exact faces and select material/depth treatment

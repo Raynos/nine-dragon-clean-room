@@ -1,0 +1,82 @@
+[
+  {
+    "id": "01-warren-deck-truss",
+    "file": "01-warren-deck-truss.glb",
+    "description": "Warren alternating triangulated web and deep deck chord; broad repeated triangles on stock 61.8m span.",
+    "group": "201",
+    "piece": "734",
+    "sha256": "69fd25d9d06a7e4343c75a1fc41206f16fe0dfddb639f01a99177936c45a3632",
+    "normalizedGeometrySHA256": "cb2bfed749d98ff1deb772f809aa3ade651aa28bd767523790538030d3a31255",
+    "candidateTriangles": 1008,
+    "half": [
+      30.8925,
+      3.0,
+      3.0
+    ],
+    "memberPrisms": 84
+  },
+  {
+    "id": "02-pratt-through-girder",
+    "file": "02-pratt-through-girder.glb",
+    "description": "Pratt inward diagonals, intermediate upright compression posts and deep top/bottom chords along the existing 73.4m span.",
+    "group": "187",
+    "piece": "706",
+    "sha256": "2ea24b391eb3071c72e3cfabbedd6537a003f382e74286a52803575a31e9ce89",
+    "normalizedGeometrySHA256": "e6aa997c30a4435db566f51030b6338e3bb4c0561f9d6a471b4b423233424f2a",
+    "candidateTriangles": 1440,
+    "half": [
+      36.692,
+      3.5,
+      3.0
+    ],
+    "memberPrisms": 120
+  },
+  {
+    "id": "03-vierendeel-service-frame",
+    "file": "03-vierendeel-service-frame.glb",
+    "description": "Vierendeel portal system with rectangular open apertures and tapered haunch knees, compact 3.8m high existing service frame.",
+    "group": "6833",
+    "piece": "59475",
+    "sha256": "f709253b8a6b07fb9d89d3fdb3f9af9f192bc21cf668e61183d1877d7e40a3bb",
+    "normalizedGeometrySHA256": "743647a62ded8fe30d3e97f954ebca3c0e5d3b66784fe75579f6bb18caed04f8",
+    "candidateTriangles": 2068,
+    "half": [
+      32.281,
+      1.9,
+      1.6
+    ],
+    "memberPrisms": 207
+  },
+  {
+    "id": "04-double-cross-lattice",
+    "file": "04-double-cross-lattice.glb",
+    "description": "Double cross-braced lattice bays and continuous deep edge chords along existing 31.1m broad crossing.",
+    "group": "17",
+    "piece": "285",
+    "sha256": "73c8aaaa017db5910478fa99ce56063ea2b68d3fa8bcedaf933358ddef4c9e60",
+    "normalizedGeometrySHA256": "9dfcbe505218377b8295f6ee27bf1bfa613a3ec1e8fdba2d00545d4d9a6fa026",
+    "candidateTriangles": 936,
+    "half": [
+      15.55,
+      3.0,
+      4.0
+    ],
+    "memberPrisms": 78
+  },
+  {
+    "id": "05-k-braced-transfer-span",
+    "file": "05-k-braced-transfer-span.glb",
+    "description": "K-braced transfer span with two-storey triangular web knees landing midway on vertical posts; existing 34m crossing.",
+    "group": "18",
+    "piece": "286",
+    "sha256": "05de5e0f992dd58b0f114f8fdb1989eabbe59ab2b5d6f93deae05dd5feefbb4c",
+    "normalizedGeometrySHA256": "87587387c0e53e71679d86fea5f446d877ae5506408b6d7ff46df950f57e9974",
+    "candidateTriangles": 1200,
+    "half": [
+      17.0,
+      3.0,
+      4.0
+    ],
+    "memberPrisms": 100
+  }
+]

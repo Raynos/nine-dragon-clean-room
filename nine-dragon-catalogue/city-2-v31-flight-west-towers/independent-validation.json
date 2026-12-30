@@ -1,0 +1,78 @@
+{
+  "inwardTriangles": 5314,
+  "exactProtectedTexels": 522520,
+  "sourceFaces": 88,
+  "sourceCornerByteComparisons": 704,
+  "verifiedCandidateTriangles": 6782,
+  "candidateRecessPockets": 245,
+  "nativeFractionalCoordCount": 3386,
+  "retainedGeometryFaces": 77,
+  "retainedGeometryPockets": 245,
+  "retainedGeometryAddedTriangles": 6606,
+  "independentPocketRectangleChecks": 44818,
+  "screenHeldFaces": 2,
+  "models": {
+    "03-terrace-slab-coping": {
+      "hash": "6ae98ae8e9ce0c15d57cf181c5b2b0e3e7611ea31dea0157efe558c8afeffa1c",
+      "triangles": 34,
+      "vertices": 102,
+      "texture": [
+        135,
+        25
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 2,
+      "screenHeld": false
+    },
+    "01-lower-terrace-buttress": {
+      "hash": "df6a69d0836588cdd966580510b2f68d8162ac2f33890d144eb0bd03c9fe42c2",
+      "triangles": 142,
+      "vertices": 426,
+      "texture": [
+        131,
+        359
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 10,
+      "screenHeld": false
+    },
+    "02-paper-wall-fan-fold": {
+      "hash": "11362a9dab80acbd6761e93bc444f5c484c370ba397d2bb1fa9e32f7f3a1025b",
+      "triangles": 222,
+      "vertices": 666,
+      "texture": [
+        210,
+        47
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 58,
+      "screenHeld": false
+    },
+    "04-high-ward-banded-coffer": {
+      "hash": "ac8f09966ac6037eb248f0ccfe9db8015d0c524415a719b0980c60436bb8ba72",
+      "triangles": 158,
+      "vertices": 474,
+      "texture": [
+        80,
+        360
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 78,
+      "screenHeld": false
+    },
+    "05-radial-ward-shoulder": {
+      "hash": "dac5985ebe715df5abf141e74e7cdc51aebb07eaa12bcc45a8dcf3dd39c72f0b",
+      "triangles": 272,
+      "vertices": 816,
+      "texture": [
+        72,
+        304
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 84,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 18,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

@@ -1,0 +1,219 @@
+[
+  {
+    "file": "02-cast-core-pilaster.glb",
+    "faceId": 126,
+    "source": {
+      "piece": "51292",
+      "row": 310696,
+      "activePieceIndex": 51115,
+      "group": "5062",
+      "cell": "7,4,6",
+      "center": [
+        240.901,
+        300,
+        173.429
+      ],
+      "half": [
+        0.5,
+        10,
+        2.38
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7302576725193437,
+        "z": 0,
+        "w": 0.6831718171343363
+      },
+      "face": 0,
+      "paint": {
+        "as": 16,
+        "tint": 11
+      },
+      "meshHash": "f65e3da3690b9ff51df9961b50a45915c92917505b20a4e0322ad546cec7b327",
+      "phase": -4,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 28
+    },
+    "design": "02-cast-core-pilaster",
+    "triangles": 40,
+    "vertices": 120,
+    "sha256": "c394e31e94e82201c0d4930085f70e85d0a8a2b383dde03f43e5cecd3b01ef96"
+  },
+  {
+    "file": "03-transfer-slab-cornice.glb",
+    "faceId": 948,
+    "source": {
+      "piece": "51372",
+      "row": 310776,
+      "activePieceIndex": 51195,
+      "group": "5062",
+      "cell": "7,5,6",
+      "center": [
+        245.143,
+        328.791,
+        176.698
+      ],
+      "half": [
+        2.994,
+        1.2189999999999999,
+        1.115
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7302576725193437,
+        "z": 0,
+        "w": 0.6831718171343363
+      },
+      "face": 4,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "42be1194419bb0a2e64d73fe2a1807c04a5de86d1b3c3140e965fc5eba939969",
+      "phase": -3.8333333333333335,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 72
+    },
+    "design": "03-transfer-slab-cornice",
+    "triangles": 22,
+    "vertices": 66,
+    "sha256": "de673817735464ae879520d3af7bdd191e6a1374e89d2cd90984b352001de37c"
+  },
+  {
+    "file": "04-apartment-shell-ashlar-coffer.glb",
+    "faceId": 728,
+    "source": {
+      "piece": "51564",
+      "row": 311400,
+      "activePieceIndex": 51387,
+      "group": "5062",
+      "cell": "7,4,6",
+      "center": [
+        235.305,
+        259.575,
+        177.354
+      ],
+      "half": [
+        3.054,
+        9.575,
+        3.425
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7302576725193437,
+        "z": 0,
+        "w": 0.6831718171343363
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 200,
+        "pitch": 2.9
+      },
+      "meshHash": "d2de163fcf12702f6153850ec89ed2c399a5317a71abaf6e6c1d2477706641ba",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 112
+    },
+    "design": "04-apartment-shell-ashlar-coffer",
+    "triangles": 236,
+    "vertices": 708,
+    "sha256": "3f4e61d8ff12137e387f8542d715165c50291a21e35283069583507eb09b5afe"
+  },
+  {
+    "file": "05-service-return-spandrel.glb",
+    "faceId": 910,
+    "source": {
+      "piece": "51283",
+      "row": 310687,
+      "activePieceIndex": 51106,
+      "group": "5062",
+      "cell": "7,5,6",
+      "center": [
+        242.371,
+        320.005,
+        180.434
+      ],
+      "half": [
+        0.5,
+        10.005,
+        3.63
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7302576725193437,
+        "z": 0,
+        "w": 0.6831718171343363
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 11,
+        "pitch": 2.9
+      },
+      "meshHash": "0403f30467734e24e2f2c97cce00ebc3ccfc2f5e3e9bdfc76bad2a6f722ae0fc",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 58
+    },
+    "design": "05-service-return-spandrel",
+    "triangles": 218,
+    "vertices": 654,
+    "sha256": "5b4270b8d93115b150ba8ba6e748fa68c99657c448603bdba48ee0342a3c1513"
+  },
+  {
+    "file": "01-balcony-guard-cassette.glb",
+    "faceId": 958,
+    "source": {
+      "piece": "51375",
+      "row": 310779,
+      "activePieceIndex": 51198,
+      "group": "5062",
+      "cell": "7,5,6",
+      "center": [
+        231.7095,
+        330.55,
+        172.203
+      ],
+      "half": [
+        1.2848479482024426,
+        0.55,
+        0.050000000000000266
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7302550373378843,
+        "z": 0,
+        "w": 0.6831746339279915
+      },
+      "face": 4,
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "meshHash": "707df3cfdeead5ee637b3980d6efe5bc14cdae8ac227bc21f3a830c5737d501c",
+      "phase": -4,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 212
+    },
+    "design": "01-balcony-guard-cassette",
+    "triangles": 18,
+    "vertices": 54,
+    "sha256": "06bd07e8f2ce453161292906e21dd82ba6a871c93231cafc32b31837079e331f"
+  }
+]

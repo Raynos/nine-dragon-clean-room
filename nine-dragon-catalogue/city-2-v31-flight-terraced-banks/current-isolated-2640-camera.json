@@ -1,0 +1,51 @@
+{
+  "source": "isolated/train-bridge-2640",
+  "author": {
+    "id": "isolated/train-bridge-2640",
+    "kind": "Original native bank only, exact source eye re-aimed; actual coords, no foreground context",
+    "hero": {
+      "x": 70,
+      "y": 287,
+      "z": 60
+    },
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      -134.29088458307274,
+      279.5,
+      -88.674233124219
+    ],
+    "fov": 17.66952307497837
+  },
+  "eye": [
+    70,
+    290,
+    60
+  ],
+  "at": [
+    -134.29088458307274,
+    279.5,
+    -88.674233124219
+  ],
+  "fov": 17.66952307497837,
+  "aspect": 0.8,
+  "W": 800,
+  "H": 1000,
+  "triangles": 804,
+  "vertices": 1608,
+  "cells": 4,
+  "nearTarget": 0,
+  "farTarget": 134,
+  "nativeInfo": {
+    "source": "5d502e81f370f7e6b195d766661a28ebf1cf45f9",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Only exact current source-group geometry, all original positions and owner coordinates, native Train Bridge eye re-aimed; no foreground occluders intentionally; isolated model QA, not full scene or gameplay."
+}

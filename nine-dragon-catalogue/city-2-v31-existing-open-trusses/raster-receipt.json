@@ -1,0 +1,86 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide native geometry CPU depth raster, exact current source camera, stock desktop cell admission and conservative cover masks. No live game shader; GLB model profiles separate.",
+  "results": {
+    "zone-hanging-village": {
+      "sourceVisibleStockPixels": 1309,
+      "candidatePixels": 733,
+      "stockPixelsRevealingExistingDepth": 576,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 753,
+      "framePercentChanged": 0.07353515625,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 753,
+        "4": 0,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-mills": {
+      "sourceVisibleStockPixels": 3671,
+      "candidatePixels": 2260,
+      "stockPixelsRevealingExistingDepth": 1411,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 1902,
+      "framePercentChanged": 0.1857421875,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 1902,
+        "4": 0,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-train-bridge": {
+      "sourceVisibleStockPixels": 17412,
+      "candidatePixels": 13068,
+      "stockPixelsRevealingExistingDepth": 4344,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 10610,
+      "framePercentChanged": 1.0361328125,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 4350,
+        "2": 2783,
+        "3": 0,
+        "4": 3477,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 4
+    }
+  },
+  "photos": [
+    {
+      "file": "01-source-train-bridge-open-trusses.jpg",
+      "dimensions": [
+        1336,
+        1965
+      ],
+      "sha256": "54639231129edbf8c87f25de103b35bdfc98a4490317a4cf10fecd100be03b0e"
+    },
+    {
+      "file": "02-source-mill-roofs-service-frame.jpg",
+      "dimensions": [
+        1336,
+        1965
+      ],
+      "sha256": "076951d4e33c7d87418b6907234ab18bc0368cf976286e86ea503cb9ab16f2fa"
+    },
+    {
+      "file": "03-five-native-truss-models.jpg",
+      "dimensions": [
+        1720,
+        1600
+      ],
+      "sha256": "7a972bf7f167dc715574f14803d1ecec4c01f30fedbd607459d0e5a4e6380511"
+    }
+  ]
+}

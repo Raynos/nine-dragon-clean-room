@@ -1,0 +1,34 @@
+[
+  {
+    "id": "golden/train-bridge",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      0,
+      270,
+      -120
+    ],
+    "fov": 54
+  },
+  {
+    "id": "golden/train-bridge-inspection",
+    "kind": "Inspection re-aim from exact authored Train Bridge eye; same world and no fabricated geometry",
+    "hero": null,
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      117,
+      288,
+      -133
+    ],
+    "fov": 38
+  }
+]

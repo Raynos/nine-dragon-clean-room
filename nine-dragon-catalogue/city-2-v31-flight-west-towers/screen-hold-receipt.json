@@ -1,0 +1,93 @@
+{
+  "holds": [
+    {
+      "faceId": 42,
+      "source": {
+        "piece": "18811",
+        "row": 256516,
+        "activePieceIndex": 18628,
+        "group": "1963",
+        "cell": "1,3,3",
+        "center": [
+          -157,
+          253.64999999999998,
+          -12
+        ],
+        "half": [
+          4.5,
+          2.3500000000000085,
+          6
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        },
+        "face": 4,
+        "paint": {
+          "as": 73,
+          "tint": 103,
+          "pitch": 2.9
+        },
+        "meshHash": "a2286169b6fbb1b8fb6db637bae6999ba3d13eeafb66005fe1c7305a99484e4b",
+        "phase": 0.75,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 90
+      },
+      "design": "01-lower-terrace-buttress",
+      "rejectedPockets": 1,
+      "rejectedPocketM2": 1.1078564235142307,
+      "rejectedTriangles": 30,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 85,
+      "source": {
+        "piece": "21895",
+        "row": 260598,
+        "activePieceIndex": 21749,
+        "group": "2650",
+        "cell": "0,5,4",
+        "center": [
+          -224.622,
+          349.25,
+          2.991
+        ],
+        "half": [
+          5.4,
+          24.25,
+          5.75
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9114391845674177,
+          "z": 0,
+          "w": 0.4114348220983255
+        },
+        "face": 1,
+        "paint": {
+          "as": 68,
+          "tint": 135,
+          "pitch": 2.9
+        },
+        "meshHash": "d8da8b69195cd94a61782b238be66b5c5558d2fc387d0ded85a6d256612c34ca",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          4
+        ],
+        "own": 39
+      },
+      "design": "05-radial-ward-shoulder",
+      "rejectedPockets": 9,
+      "rejectedPocketM2": 43.0988813882469,
+      "rejectedTriangles": 272,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    }
+  ],
+  "scope": "Source-camera exact aperture guard failures held, stock geometry retained. No shader mask or game state changed."
+}
