@@ -55,6 +55,23 @@ describe('the cloth of an awning', () => {
   it('would be caught with one strip hung a centimetre lower, as it once was', () => { const torn = at.slice(); for (let i = 0; i < 24; i++) torn[i * 3 + 1]! -= .01; expect(slit(torn, n)).toBeGreaterThan(.009); });
 });
 
+describe('wall corners', () => {
+  it('keeps the normal, local picture and rain distances when turning a wall', () => {
+    const s = new Shape();
+    s.at([4, 6, 8], 90, () => s.quad([0, 0, 0], [2, 0, 0], [2, 3, 0], [0, 3, 0], { scan: 'plain' }, { u0: 7, v0: 11 }));
+    const g = s.build();
+    expect([...g.attributes.position!.array]).toEqual([4, 6, 8, 4, 6, 6, 4, 9, 6, 4, 9, 8]);
+    expect([...g.attributes.normal!.array]).toEqual([127, 0, 0, 0, 127, 0, 0, 0, 127, 0, 0, 0, 127, 0, 0, 0]);
+    expect([...g.attributes.uv!.array]).toEqual([7, 11, 9, 11, 9, 14, 7, 14]);
+    expect([...g.attributes.aRun!.array]).toEqual([3, 0, 3, 0, 0, 3, 0, 3]);
+  });
+  it('uses the four hand-placed corners when the picture is tilted', () => {
+    const s = new Shape();
+    s.quad([0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], { scan: 'plain', turn: true }, { uv: [[0, 2], [4, 3], [5, 7], [1, 6]] });
+    expect([...s.build().attributes.uv!.array]).toEqual([2, 0, 3, 4, 7, 5, 6, 1]);
+  });
+});
+
 describe('painting over', () => {
   it('keeps the size of the scan in metres, and leaves alone what was there before', () => {
     const s = new Shape(), wall = (scan: string): void => s.quad([0, 0, 0], [3, 0, 0], [3, 3, 0], [0, 3, 0], { scan, tint: [1, 1, 1] }); wall('roof-tin'); const from = s.points; wall('roof-tin');

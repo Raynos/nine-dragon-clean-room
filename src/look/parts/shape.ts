@@ -85,7 +85,9 @@ export class Shape {
   point(at: V3, normal: V3, u: number, v: number, paint: Paint, top = FAR, base = FAR): number {
     if (this.done) this.opens();
     const plain = paint.scan === 'plain', layer = plain ? 255 : layerOf(paint.scan), size = plain ? 1 : SCANS[layer].metres;
-    const [x, y, z] = this.move(at), [a, b, c] = this.turn(normal), [r, g, bl] = paint.tint ?? [1, 1, 1];
+    const { x, y, z } = this.v.set(at[0], at[1], at[2]).applyMatrix4(this.m);
+    const { x: a, y: b, z: c } = this.v.set(normal[0], normal[1], normal[2]).transformDirection(this.m);
+    const tint = paint.tint, r = tint ? tint[0] : 1, g = tint ? tint[1] : 1, bl = tint ? tint[2] : 1;
     const { all } = this, q = all.room(), k = all.takes(), i = k * 3, j = k * 4, l = k * 2;
     if (Number.isFinite(x + y + z)) { q.p[i] = x; q.p[i + 1] = y; q.p[i + 2] = z; } else this.broken(at, paint);
     q.n[j] = Math.round(a * 127); q.n[j + 1] = Math.round(b * 127); q.n[j + 2] = Math.round(c * 127);
@@ -108,11 +110,14 @@ export class Shape {
 
   /** Four corners, anticlockwise from outside, from the lower left. `u0, v0` in metres say where the picture starts. */
   quad(a: V3, b: V3, c: V3, d: V3, paint: Paint, o: { u0?: number; v0?: number; top?: number; base?: number; normal?: V3; /** where each corner lies on the picture (metres), instead of u0 and v0 */ uv?: readonly (readonly [number, number])[] } = {}): void {
-    const n = o.normal ?? unit(cross(sub(b, a), sub(d, a))), w = Math.hypot(...sub(b, a)), h = Math.hypot(...sub(d, a)), u = o.u0 ?? 0, v = o.v0 ?? 0;
+    const ab = sub(b, a), ad = sub(d, a), n = o.normal ?? unit(cross(ab, ad));
+    const w = Math.hypot(ab[0], ab[1], ab[2]), h = Math.hypot(ad[0], ad[1], ad[2]), u = o.u0 ?? 0, v = o.v0 ?? 0;
     const upright = Math.abs(n[1]) < .5, top = o.top ?? (upright ? 0 : FAR), base = o.base ?? (upright ? 0 : FAR);
-    const [A, B, C, D] = o.uv ?? [[u, v], [u + w, v], [u + w, v + h], [u, v + h]];
-    const i = this.point(a, n, A![0], A![1], paint, top + h, base), j = this.point(b, n, B![0], B![1], paint, top + h, base);
-    const k = this.point(c, n, C![0], C![1], paint, top, base + h), l = this.point(d, n, D![0], D![1], paint, top, base + h);
+    const uv = o.uv;
+    const i = this.point(a, n, uv ? uv[0]![0] : u, uv ? uv[0]![1] : v, paint, top + h, base);
+    const j = this.point(b, n, uv ? uv[1]![0] : u + w, uv ? uv[1]![1] : v, paint, top + h, base);
+    const k = this.point(c, n, uv ? uv[2]![0] : u + w, uv ? uv[2]![1] : v + h, paint, top, base + h);
+    const l = this.point(d, n, uv ? uv[3]![0] : u, uv ? uv[3]![1] : v + h, paint, top, base + h);
     this.corners(i, j, k, i, k, l);
   }
 
