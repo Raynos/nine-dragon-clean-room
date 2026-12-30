@@ -9,6 +9,7 @@ import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { Flow } from './flow';
 import { Suspension } from './suspension';
 import { SASH, stow, type Scabbard } from './stow';
+import { SWORD } from '../jian';
 import { spread } from '../../move/canopy';
 import { BLOWS, MORE, hipsOf, poseBlow, type BlowName, type Blow, type Life, type Step } from './blows';
 import { oppose, release } from './opponent';
@@ -686,9 +687,25 @@ export class Animator {
     } else if (this.wArmed > 0.01) {
       S.trunk(p);
       const back = Math.max(run * amp, this.wAir, this.wDive);
-      const h = S.arm(this.tmp.copy(p), 'R', lerp(0.12, -0.45, back) + 0.25 * aA * ph, 0.2 + 0.1 * back, lerp(0.5, 0.75, back), 0.2);
-      S.dirFromChest(_blade.set(lerp(0.1, -0.25, back), lerp(-0.35, 0.1, back), lerp(0.93, -0.96, back)).normalize());
-      S.dirFromChest(_edge.set(0, -1, lerp(-0.3, 0.2, back)).normalize());
+      // Carry the point outside his right knee, rolling the edge out
+      // with his forearm. Keep it forward through a stop so a change of
+      // pace cannot turn into an unintended cut across a bystander.
+      const h = S.arm(this.tmp.copy(p), 'R', -.53 - .23*back + .13*aA*ph,
+        .263 + .066*back, .54 + .36*back, .118);
+      S.dirFromChest(_blade.set(-.149 + .06*back, -.497 + .472*back, .916).normalize());
+      // Let his wrist turn up as the trunk bows over the braking leg.
+      // Reserve room for a stair, his palm and the weight still settling
+      // onto the planted boot after the grip has been placed.
+      if (onGround) {
+        const low = clamp((.5*s+this.drop-h.pos.y)/((SWORD.guard+SWORD.blade)*s),-.96,0);
+        if (_blade.y < low) {
+          _blade.y = 0;
+          if (_blade.lengthSq() < 1e-6) _blade.z = 1;
+          _blade.setLength(Math.sqrt(1-low*low));
+          _blade.y = low;
+        }
+      }
+      S.dirFromChest(_edge.set(-.34,-1,-.21).normalize());
       S.grip(this.tmp, 'R', _hp.copy(h.pos), _blade, _edge);
       this.tmp.handR.curl = 1; this.tmp.handR.thumb = 0.9;
       p.handR.lerp(this.tmp.handR, this.wArmed);
