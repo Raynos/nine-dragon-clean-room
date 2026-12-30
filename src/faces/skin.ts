@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { t, type N } from './tsl';
 import type { Head } from './file';
 import { FaceMaterial, once, own, Pictures, shadowMoves } from './own';
+import { workwear } from '../look/light/workwear';
 import { festival } from './festival';
 import { folds, raised } from './strain';
 
@@ -40,7 +41,7 @@ export interface Wear { dirt: N; wet: N; sun: N; drops: N; /** the lips are this
 export const wear = (): Wear => ({ dirt: uniform(.5), wet: uniform(.35), sun: uniform(0), drops: uniform(0), lips: uniform(new THREE.Color(1, 1, 1)), tired: uniform(0) });
 
 const at3 = (get: (h: Head['file']) => readonly number[]): N => own(new THREE.Vector3(), once((f) => new THREE.Vector3(...get(f.head.file))));
-const day = { dirt: own(0, (f) => f.today.dirt.value), wet: own(0, (f) => f.today.wet.value), sun: own(0, (f) => f.today.sun.value), drops: own(0, (f) => f.today.drops.value), tired: own(0, (f) => f.today.tired.value), lips: own(new THREE.Color(), (f) => f.today.lips.value) };
+const day = { dirt: own(0, (f) => f.today.dirt.value), wet: own(0, (f) => f.today.wet.value + (workwear(f.group?.parent)?.brow ?? 0)), sun: own(0, (f) => f.today.sun.value), drops: own(0, (f) => f.today.drops.value + (workwear(f.group?.parent)?.brow ?? 0)), tired: own(0, (f) => f.today.tired.value), lips: own(new THREE.Color(), (f) => f.today.lips.value) };
 let skin: THREE.Material | null = null, plain: THREE.Material | null = null;
 /** the skin of every head (own.ts). `clay` shows the shape alone */
 export const skinMaterial = (clay = false): THREE.Material => clay ? (plain ??= makeSkin(true)) : (skin ??= makeSkin(false));
@@ -88,8 +89,11 @@ function makeSkin(clay: boolean): THREE.Material {
   // Under the straw hat only loose locks are separate geometry. The
   // swept roots meet the same hairline on the 2k and 20k heads. Anchor
   // the comb in millimetres so it also crosses the scalp's UV seam.
-  const brim = own(0, f => (f.look.hat?.up ?? 0) * 1000);
-  const under = step(.01, brim).mul(smoothstep(brim.sub(85), brim.add(18), p.y)).toVar('underBrim');
+  // A negative height marks a tilted hard hat. It shades the forehead
+  // but leaves the wearer's own fringe in place.
+  const brim = own(0, f => f.look.hat ? f.look.hat.up * 1000 : -(workwear(f.group?.parent)?.peak ?? 0));
+  const hard = step(brim, -.01), rim = abs(brim).add(p.x.mul(.13).mul(hard));
+  const under = step(.01, abs(brim)).mul(smoothstep(rim.sub(85), rim.add(18), p.y)).toVar('underBrim');
   const side = smoothstep(31, 64, abs(p.x)), sweep = p.x.add(p.z.mul(.16)).sub(p.y.mul(.09));
   const lock = sin(sweep.mul(.54).add(blotch.mul(1.7))).mul(.6).add(sin(sweep.mul(.97)).mul(.4));
   const thread = sin(sweep.mul(8.3).add(lock.mul(3.1)).add(next)).mul(smoothstep(.56, .15, mm));
@@ -101,6 +105,10 @@ function makeSkin(clay: boolean): THREE.Material {
   const hairy = max(mask.b, roots);
   const black = vec3(.011, .0085, .0076).mul(lock.mul(.34).add(thread.mul(.19)).add(1));
   colour = mix(colour, black, roots);
+  // The solid visor intercepts the ceiling tubes. The exposed cheek
+  // still sees them, and the cut is soft across the socket.
+  const shadow = smoothstep(rim.sub(42), rim.add(5), p.y).mul(hard).mul(smoothstep(-27, 0, p.z));
+  colour = colour.mul(mix(vec3(1), vec3(.52, .48, .45), shadow));
   m.colorNode = pictures.use(clay ? vec3(.42, .39, .37) : colour.mul(own(new THREE.Color(), (f) => f.tint))); m.castShadowPositionNode = shadowMoves();
   // rain and sweat lie on the brow and the ridge of the nose
   const x = abs(p.x), brow = smoothstep(14, 30, p.y).mul(smoothstep(52, 30, x)), ridge = smoothstep(15, 6, x).mul(smoothstep(-52, -44, p.y)).mul(smoothstep(12, 0, p.y)), damp = max(brow, ridge).mul(max(today.wet.sub(.35), 0)).mul(1.6);

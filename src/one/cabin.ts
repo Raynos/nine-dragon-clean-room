@@ -7,7 +7,8 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
 import { clamp, smooth } from '../core/rng';
-import { CREW, HO, SERGEANT } from '../foes/clips/crew';
+import { Workwear } from '../look/light/workwear';
+import { CREW, HO, lidOf, SERGEANT } from '../foes/clips/crew';
 import { films } from '../game/talk-view';
 import { inWay, passengers } from './crowds';
 import { CABLE_CAR, HATCH } from '../move/cars';
@@ -42,6 +43,7 @@ export class Cabin implements Extra {
   private readonly local = new THREE.Matrix4();
   private readonly pail?: THREE.Object3D;
   private readonly wire = new Wire();
+  private readonly kit: Workwear;
   private readonly tubes = new Tubes();
   private readonly origin = new THREE.Vector3();
   private readonly hand = new THREE.Vector3();
@@ -55,6 +57,7 @@ export class Cabin implements Extra {
     for (const person of this.all) game.light?.edge?.on(person.body.group);
     for (const [s, who] of [[this.ho, 'ho'], [this.all[1], 'sergeant']] as const) s.speaks = () => says('m1/bucket', game.line) === who;
     const young = this.ho, chief = this.all[1];
+    this.kit = new Workwear(young.body, lidOf(young.body)!.children[0], 32);
     this.pail = young.body.sockets.gripL.children.find(o => o.userData.level);
     young.looks = () => this.glancing ?? (!this.open && game.line === 'other' && chief.spoken > .06 && chief.spoken < .54 ? chief.pos : him());
     young.feels = () => {
@@ -145,6 +148,7 @@ export class Cabin implements Extra {
     // (the car hangs at the lookout all the time, and he may be anywhere in the square: from further off than this they move in every third picture)
     if (Math.hypot(hero.pos.x, hero.pos.y, hero.pos.z) > PLACES.off && ++this.turn % 3) return; dt = Math.min(0.1, this.due); this.due = 0;
     if (this.game.cityOf) this.tubes.follow(hero.pos, this.game.cityOf(this.origin));
+    this.kit.draw(dt, this.game.scene);
     this.people.draw(dt);
     // Hold it ready before the first word. Lower it when Tao answers.
     if (!this.open) {

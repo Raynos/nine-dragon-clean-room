@@ -38,6 +38,9 @@ export class WetClothes {
     scenes.set(scene, this);
   }
 
+  /** Rain out in the open, independent of the player's shelter. */
+  get falling(): number { return this.shower.now; }
+
   // The roof map takes a person's feet and already allows for their
   // height. The moving canopy takes the point the drop would have hit.
   private covered(at: Vec, height: number): boolean {

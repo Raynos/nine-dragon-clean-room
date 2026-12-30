@@ -80,6 +80,9 @@ const GONE = uniform(0).onObjectUpdate(({ object }) => (object?.userData.gone as
 /** how old somebody's skin is, and how hot his blade glows: asked for per mesh too (`mesh.userData.own`, the `uniforms` heroMaterial gave with the material) */
 const own = (object: THREE.Object3D | null | undefined): HeroUniforms | undefined => object?.userData.own as HeroUniforms | undefined;
 /** how much rain reaches his face, and his painted face itself: per mesh as well, for heads that share a material */
+// Borrowed gear can still be wet after coming in under a roof. Most
+// bodies simply carry the page's default (WET).
+const CARRIED = uniform(0).onObjectUpdate(({ object }) => own(object)?.wet.value ?? WET.value);
 const SKIN_WET = uniform(1).onObjectUpdate(({ object }) => own(object)?.skinWet.value ?? 1);
 const AGE = uniform(0).onObjectUpdate(({ object }) => own(object)?.age.value ?? 0), GLOW = uniform(0).onObjectUpdate(({ object }) => own(object)?.glow.value ?? 0);
 /** how bright such a thing is beside a sunlit wall (1), steady and at full flare */
@@ -148,7 +151,7 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   const layer = hand ? mix(tab('layer'),float(LAYER.hand),hand) : tab('layer');
   const d = texture(detailTextures(o.detailSize ?? 256), st).depth(int(layer));
   const water = o.resident ? STREET_WATER : o.courier || o.brim !== undefined ? COAT : null;
-  const wet: any = water ? mix(water.x, water.y, isSkin) : WET;
+  const wet: any = water ? mix(water.x, water.y, isSkin) : CARRIED;
 
   let N: any = normalView, Nw: any = normalWorld; // the world normal says what the rain reaches
   if (o.cloth) {
