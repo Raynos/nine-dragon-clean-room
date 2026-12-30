@@ -4,9 +4,17 @@ import { RECIPES } from '../../src/audio/sfx';
 import type { Vec } from '../../src/core/hook';
 import { Festival } from '../../src/districts/dragon-gate/wish-sounds';
 import { Wishes } from '../../src/districts/dragon-gate/wish-flight';
+import { RECORDED } from '../../src/audio/recorded';
+import { takes } from '../../src/sound/book';
 
 const ground = { x: -9.1, y: 251.8, z: 117.5 };
 const past = { x: -5, y: 254, z: 115 };
+
+it('has three separate paper takes for the two levels and a fallback in the effect bank', () => {
+  const id = 'lantern-paper';
+  expect(new Set(takes('effects', RECORDED[id]?.[0] ?? '')).size).toBe(3);
+  expect(RECIPES[id].ref).toBeGreaterThan(4);
+});
 
 it('the catch sounds once and the fastenings release along the actual balconies, independent of frame cadence', () => {
   for (const fps of [24, 60, 90]) {
