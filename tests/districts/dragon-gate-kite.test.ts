@@ -25,6 +25,13 @@ it('shows the silk while there is still time to choose the bank', () => {
   // Real eye transforms during the steering prompt. Both targets fit
   // the wide lens. The narrow one follows the chosen direction.
   for (const [t,aspect,fov,which,x,y,z,a,b,c,d] of [
+    [1.35,1.6,52,2,-5.9592,254.9943,117.7501,.0016,.4932,.0009,-.8699],
+    [1.73,1.6,52,2,-5.5239,255.4171,117.4990,-.0150,.4655,-.0079,-.8849],
+    [1.92,1.6,52,2,-4.5896,256.0355,117.3220,-.0357,.4043,-.0158,-.9138],
+    [83/60,.46,74,2,-7.2544,255.0942,117.9256,.0078,.4885,.0044,-.8725],
+    [88/60,.46,74,2,-7.3675,255.1194,117.7286,.0070,.4898,.0039,-.8718],
+    [89/60,.46,74,2,-6.4500,255.1661,119.1268,.0088,.4957,.0050,-.8684],
+    [1.92,.46,74,0,-5.7911,256.2760,117.5807,-.0398,.3912,-.0169,-.9193],
     [1,1.6,52,2,-6.6847,254.13182,118.92785,.03585,.486,.01996,-.87299],
     [1.5,1.6,52,2,-4.92929,255.09682,119.30119,-.00232,.48782,-.0013,-.87294],
     [1,1.6,52,2,-6.72445,254.19812,118.63409,.03826,.49078,.02158,-.87018],
@@ -42,7 +49,7 @@ it('shows the silk while there is still time to choose the bank', () => {
       for (const [dir,len] of [[p.up,.57],[p.up,-.6],[p.right,.76],[p.right,-.76]] as const) {
         const v = p.at.clone().addScaledVector(dir,len).sub(eye).applyQuaternion(lens);
         const high = -v.z*Math.tan(fov*Math.PI/360);
-        expect(Math.abs(v.y)).toBeLessThan(high);
+        expect(Math.abs(v.y), `time ${t}, target ${i}`).toBeLessThan(.94*high);
         expect(Math.abs(v.x)).toBeLessThan(aspect*high);
       }
     }

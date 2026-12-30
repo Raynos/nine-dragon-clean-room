@@ -129,15 +129,17 @@ class Sail implements KitePose {
     const gust = pass < .84 ? pass*pass : 1.68*(pass-.42);
     // The swallows rise from opposite sides of the well. Show the
     // painted faces to the approaching rider while there is time to
-    // choose, then pitch up into the current before the crossing.
-    const rise = 1-smooth(.79,2.35,t), west = this.side < 0 ? rise : 0;
+    // choose. The jade sail drifts out of the lee of the red one and
+    // they part as the wind lifts them to the top of the well.
+    const rise = 1-smooth(1.09,2.57,t), west = this.side < 0 ? rise : 0;
+    const fork = this.side > 0 ? 1-smooth(1.33,2.38,t) : 0;
     this.size = smooth(0,.52,t)*(1-smooth(4.25,5.62,t));
     this.phase = 6.32*t + this.side;
     this.flutter = .12*sin(this.phase);
     this.knot.set(
-      this.x + .36*sin(2*d) + this.side*gust*1.2 - .42*west,
-      260.06 - .18*sin(2.91*d) + gust*4.6 - 4.57*rise + .29*west,
-      this.z - .26*sin(2.27*d) - 4.75*gust - .29*west,
+      this.x + .36*sin(2*d) + this.side*gust*1.2 - .42*west - .55*fork,
+      260.06 - .18*sin(2.91*d) + gust*4.6 - 5.21*rise + .29*west,
+      this.z - .26*sin(2.27*d) - 4.75*gust - .29*west - .92*fork,
     );
     const bank = smooth(.03,.72,pass);
     this.face(lerp(-.25 + .28*sin(this.phase*.34),-1-.17*this.side,rise),
