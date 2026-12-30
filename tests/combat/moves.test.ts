@@ -135,6 +135,42 @@ describe('melee', () => {
     } finally { r.fight.phys.world.free(); }
   });
 
+  it('checks each forward stroke once against the brass post and never marks thin air over it', async () => {
+    const r = await ring({ boxes:[{ ...box(0,50.75,-.55,.2,.75,.2), floor:'metal' }] });
+    try {
+      r.hand.tap('attack'); r.run(.32);
+      r.hand.tap('attack'); r.run(.34);
+      r.hand.tap('attack'); r.run(1);
+      r.hand.tap('heavy'); r.run(1);
+      expect(r.of('swing').map(s=>s.move)).toEqual(['cut','back cut','thrust','draw cut']);
+      const hits = r.of('clang').map(e=>e.wall!);
+      expect(hits.map(h=>h.heavy)).toEqual([false,false,false,true]);
+      for (const { at, normal, floor } of hits) {
+        expect(at.z).toBeCloseTo(-.35,4);
+        expect(Math.abs(at.x)).toBeLessThan(.2);
+        expect(at.y).toBeGreaterThan(51);
+        expect(at.y).toBeLessThan(51.5);
+        expect(normal.z).toBeCloseTo(1);
+        expect(floor).toBe('metal');
+      }
+    } finally { r.fight.phys.world.free(); }
+  });
+
+  it('a foe takes the stroke before the wall behind him, a blade out of reach rings nowhere', async () => {
+    const r = await ring({ boxes:[box(0,52,-1.75,6,2,.1)] });
+    try {
+      dummy(r,1.09);
+      r.hand.tap('attack'); r.run(.42);
+      expect(r.of('hit')).toHaveLength(1);
+      expect(r.of('clang')).toHaveLength(0);
+    } finally { r.fight.phys.world.free(); }
+    const far = await ring({ boxes:[box(0,52,-2.8,6,2,.1)] });
+    try {
+      far.hand.tap('heavy'); far.run(1);
+      expect(far.of('clang')).toHaveLength(0);
+    } finally { far.fight.phys.world.free(); }
+  });
+
   it('the butterfly heavy comes out behind the foe, where cuts are worth half as much again', async () => {
     const r = await ring({ level: 5 }), f = dummy(r, 2, 'red_pole', 5);
     r.hand.tap('nextMelee'); r.run(0.05);

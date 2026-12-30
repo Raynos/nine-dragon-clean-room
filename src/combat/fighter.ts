@@ -89,7 +89,7 @@ export class Fighter {
   reloading = 0;
   charge = 0;
   /** the swing it is in */
-  act: { move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number; /** s the step in takes before the swing's own clock starts */ late: number; hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number } | null = null;
+  act: { move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number; /** s the step in takes before the swing's own clock starts */ late: number; hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number; /** the point met a face ahead */ checked?: boolean } | null = null;
   get paired(): Foe | undefined {
     const a = this.act;
     return a?.kill ?? (a && !a.hit.size ? a.grab : undefined);
@@ -547,11 +547,16 @@ export class Fighter {
       else if (a.t < step + GLIDE + DT) this.hero.drive(0, 0);
     }
     if (!this.hero.grounded && a.t < live && !(move === SPIKE && a.hit.size)) this.hero.vel.y = Math.max(this.hero.vel.y, 0); // it hangs for the cut
-    if (reversing && a.t < move.wind && a.t + DT >= move.wind) a.yaw += Math.PI;
+    const first = a.t < move.wind && a.t + DT >= move.wind;
+    if (reversing && first) a.yaw += Math.PI;
     a.t += DT;
     if (a.t >= move.wind && a.t < live + DT) {
       if (move.wide && a.hit.size === 0 && a.arc === move.arc) this.elbow(a);
       this.cut(a);
+      // An enemy or a side check takes the stroke first. A miss against
+      // a wall still has a sound and a reaction even on a straight thrust.
+      if (first && !a.hit.size && a.arc === move.arc && a.weapon === 'jian' && !a.kill && !a.grab &&
+        (move.wide || move.id === 'thrust')) this.ahead(a);
     }
     // the stick takes over as soon as the next swing could
     if (a.t >= (moving && !this.queued ? move.next : move.end) - 1e-6) { this.act = null; this.chainT = 0; }
@@ -573,6 +578,7 @@ export class Fighter {
     }
     if (!hit) return;
     a.arc = RULES.elbowArc;
+    if (a.checked) return;
     const at = { x:p.x+x*side*hit.t, y, z:p.z+z*side*hit.t };
     if (a.weapon === 'jian' && out === side) {
       // Elbow room sets the arc, but the point touches the wall ahead
@@ -592,6 +598,32 @@ export class Fighter {
     }
     const normal = { x:hit.nx, y:hit.ny, z:hit.nz };
     this.fight.emit({ type:'clang', wall:{ at, normal, floor:hit.floor ?? 'stone', heavy:!!a.move.heavy } });
+  }
+
+  /** First contact ahead of the player. The measured reach of a held
+   * blade is shorter than the range of a move with a step in it. */
+  private ahead(a: NonNullable<Fighter['act']>): void {
+    const { move, yaw } = a, p = this.hero.pos, phys = this.fight.phys;
+    const x = Math.sin(yaw), z = Math.cos(yaw), thrust = move.id === 'thrust';
+    const reach = thrust ? 2.04 : move.heavy ? 1.86 : 1.71;
+    const hit = phys.cast(p.x,p.y+1.1,p.z,x,0,z,reach);
+    if (!hit || hit.t < .1 || Math.abs(hit.ny) > .5) return;
+    // The blade rolls up a close wall. Aim along the raised point, then
+    // try the lower edge for a parapet or a post. Do not mark a second
+    // object through a gap in the first one.
+    const high = (move.heavy || thrust ? 1.78 : 1.96)-.69*clamp((hit.t-1)/.65,0,1);
+    const across = move.heavy ? -.025 : thrust ? -.11 : -.22;
+    const edge = (y: number, shift: number) => {
+      const ox = p.x+z*shift, oz = p.z-x*shift;
+      const h = phys.cast(ox,p.y+y,oz,x,0,z,reach);
+      if (!h || h.collider !== hit.collider || Math.abs(h.t-hit.t)>.18) return;
+      return { at:{ x:ox+x*h.t, y:p.y+y, z:oz+z*h.t }, normal:{ x:h.nx,y:h.ny,z:h.nz } };
+    };
+    const face = edge(high,across) ?? edge(1.38,across*.5) ?? {
+      at:{ x:p.x+x*hit.t,y:p.y+1.1,z:p.z+z*hit.t }, normal:{ x:hit.nx,y:hit.ny,z:hit.nz },
+    };
+    a.checked = true;
+    this.fight.emit({ type:'clang', wall:{ ...face, floor:hit.floor ?? 'stone', heavy:!!move.heavy } });
   }
 
   private cut(a: NonNullable<Fighter['act']>): void {
