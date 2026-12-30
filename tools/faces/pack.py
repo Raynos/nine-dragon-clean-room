@@ -481,6 +481,11 @@ print(f'teeth: {len(order) - len(pairs)} above, {len(pairs)} below, open by {np.
 tn = normals(tp, tt, w)
 seen = ~gum[tt[:, 0]] & (tp[tt].mean(1)[:, 2] > -18)
 got = simplify(tp, tn, {'front': tt[seen], 'back': tt[~seen]}, ['teeth=front:1100,back:500', 'play=front:430,back:120', 'far=front:110,back:30'])
+# The two speakers in the car use the play cut even at arm's length on a
+# phone. At 430 triangles the incisors lost their neighbours on each side.
+# Another 15 kB on this mesh keeps the arch intact, including the jaw move.
+if name in ('ho', 'officer'):
+    got['play'] = got['teeth']
 for k, q in (('teeth', got['teeth']), ('teeth play', got['play']), ('teeth far', got['far'])):
     into = 'close' if k == 'teeth' else k.split()[-1]
     head['parts'][k], _ = part(tp, tn, np.stack([tuv[:, 0], 1 - tuv[:, 1]], 1), q, {'jawOpen': fall}, {'low': low.astype(float)})

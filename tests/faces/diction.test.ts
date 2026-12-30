@@ -30,6 +30,13 @@ it.each(['ho', 'officer'])('moves the brows with their skin on %s without moving
   const data = new Uint8Array(read('play.bin')).buffer;
   const head = { file, data: { play: data }, diction: true } as unknown as Head;
   const face = geometry(head, 'play', true), hair = geometry(head, 'hair play', false), teeth = geometry(head, 'teeth play', false);
+  // At the phone's dialogue size every incisor is still visible in profile.
+  // No holes or changes to the bite on switching to the play cut.
+  const full = geometry({ ...head, data: { close: new Uint8Array(read('close.bin')).buffer } }, 'teeth', false);
+  expect(teeth.index!.array).toEqual(full.index!.array);
+  expect(teeth.attributes.position!.array).toEqual(full.attributes.position!.array);
+  const jaw = file.moves.indexOf('jawOpen');
+  expect(teeth.morphAttributes.position![jaw]!.array).toEqual(full.morphAttributes.position![jaw]!.array);
   const from = file.moves.length, root = new Uint16Array(data, ...file.parts['hair play']!.root!);
   expect(teeth.morphAttributes.position).toHaveLength(from);
   expect(face.morphAttributes.position).toHaveLength(from + 6);
