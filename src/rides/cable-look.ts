@@ -10,7 +10,7 @@
 import * as THREE from 'three/webgpu';
 import {
   Fn, abs, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, length, max, min, mix, normalize,
-  positionWorld, pow, smoothstep, step, texture, transformNormalToView, uniform, vec2, vec3, vec4,
+  positionWorld, pow, screenUV, smoothstep, step, texture, transformNormalToView, uniform, vec2, vec3, vec4,
 } from '../look/tsl';
 import { bool, faceDirection, modelWorldMatrixInverse, normalLocal, normalWorld, positionLocal, sign } from 'three/tsl';
 import { Rng } from '../core/rng';
@@ -26,6 +26,7 @@ import { CABLE_CAR, HATCH, PLATFORM } from '../move/cars';
 import { LAMPS } from '../move/gap';
 import { leans } from './ripples';
 import { seenPast } from './sight';
+import { PaneView, rainOnGlass, REFRACT_RANGE, wetPane } from './wet-window';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -43,6 +44,7 @@ export const PAINTS = {
 
 /** What the hour and the weather do to it. The page that owns the light sets these; the first values are 07-cable-car-fight-approved. */
 export const cableAir = () => ({
+  /** Integrated downward travel and the current runoff rate. */ flow: uniform(0), running: uniform(0),
   /** 0 dry, 1 after rain */ wet: uniform(1), /** the city's signs in the wet, and the light in the cabin */ power: uniform(1), cabin: uniform(1),
   /** the sky that lies in the wet: over his head, low down, and the last of the sun */ high: uniform(new THREE.Color(0x26365c)), low: uniform(new THREE.Color(0x5a6184)), glow: uniform(new THREE.Color(0xb0502a)),
   /** which way the sun went down */ way: uniform(new THREE.Vector3(-0.75, 0, -0.66)), bright: uniform(1),
@@ -105,15 +107,44 @@ export function cableSteel(air: CableAir, noise: THREE.Texture, /** it goes away
   return m;
 }
 /** Old window glass with rain on it: warm from outside, and from inside one looks through it. */
-function cableGlass(air: CableAir, noise: THREE.Texture): THREE.MeshStandardNodeMaterial {
+function cableGlass(air: CableAir, noise: THREE.Texture, beads: THREE.DataTexture): THREE.MeshStandardNodeMaterial {
   const m = new THREE.MeshStandardNodeMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, roughness: 0.12 }), P: N = positionLocal, light = shine(air), q: N = vec2(P.x.add(P.z), P.y), spots: N = texture(noise, q.mul(1.4)), runs: N = texture(noise, vec2(q.x.mul(1.1), q.y.mul(0.16)));
-  const out: N = smoothstep(-0.5, 0.5, faceDirection as N), eye: N = normalize(cameraPosition.sub(positionWorld)), n: N = normalize((normalWorld as N).add(vec3(spots.r.sub(0.5), spots.a.sub(0.5), spots.g.sub(0.5)).mul(0.1))), way: N = eye.negate().sub(n.mul(dot(eye.negate(), n).mul(2))), slant: N = pow(float(1).sub(clamp(abs(dot(n, eye)), 0, 1)), 4).mul(0.75).add(0.05);
+  const { slope, cover, sparkle, clear } = rainOnGlass(air, beads, q, spots);
+  const out: N = smoothstep(-.5, .5, faceDirection as N), eye: N = normalize(cameraPosition.sub(positionWorld));
+  const normal: N = normalWorld;
+  const tilt = vec3(normal.z.mul(slope.x), slope.y, normal.x.negate().mul(slope.x));
+  const n: N = normalize(normal.add(tilt.mul(.69)).add(vec3(spots.r.sub(.5), spots.a.sub(.5), spots.g.sub(.5)).mul(.062)));
+  const way: N = eye.negate().add(n.mul(dot(eye, n).mul(2)));
+  const slant: N = pow(float(1).sub(clamp(abs(dot(n, eye)), 0, 1)), 5).mul(.93).add(.045);
   const room: N = mix(vec3(1, 0.5, 0.2), vec3(1, 0.68, 0.38), smoothstep(1, 2.2, P.y)).mul(smoothstep(0.7, 2.3, P.y).mul(0.75).add(0.3)).mul(runs.b.mul(0.4).add(0.75));
   // the people in there: heads and shoulders against the lamps, half a metre behind the glass, some of them on their feet
   const from: N = (modelWorldMatrixInverse as N).mul(vec4(cameraPosition, 1)).xyz, ray: N = P.sub(from), side: N = step(abs((normalLocal as N).z), abs((normalLocal as N).x)), deep: N = float(0.45).div(max(mix(abs(ray.z), abs(ray.x), side), 0.05)), at: N = P.add(ray.mul(min(deep, 0.5))), z: N = mix(at.x, at.z, side).add(side.mul(sign(P.x)).mul(20)).div(0.66), luck: N = hash(floor(z).add(300)), up: N = step(0.62, fract(luck.mul(17.3))).mul(0.36).add(fract(luck.mul(43.7)).mul(0.09)).add(1.24), px: N = fract(z).sub(0.5).mul(0.66).sub(fract(luck.mul(91.1)).sub(0.5).mul(0.16)), py: N = at.y.sub(up);
   const body: N = min(length(vec2(px.div(0.1), py.div(0.135))), length(vec2(px.div(0.235), py.add(0.52).div(0.36)))), some: N = smoothstep(1.12, 0.9, body).mul(step(0.4, luck)).mul(out);
-  m.colorNode = vec3(0.02); m.metalnessNode = float(0); m.emissiveNode = room.mul(air.cabin).mul(mix(float(0.03), float(0.62), out)).mul(float(1).sub(some.mul(0.88))).add(light(positionWorld, normalize(way), float(0.12)).mul(slant).mul(mix(float(0.3), float(1), out)));
-  m.opacityNode = mix(float(0.1).add(runs.b.mul(0.1)), float(0.5).add(slant.mul(0.4)), out);
+  // At the platform we see the actual occupants. Keep the parallax
+  // silhouettes only in distant cars that cannot afford a full cast.
+  const dist = positionWorld.distance(cameraPosition);
+  const distant = smoothstep(12, 23, dist);
+  const dull = runs.b.mul(.12).add(.061).mul(float(1).sub(clear.mul(.55)));
+  const transmitted = room.mul(air.cabin).mul(mix(float(.024), float(.48), out))
+    .mul(float(1).sub(some.mul(distant).mul(.88)));
+  const city = light(positionWorld, normalize(way), float(.099)).mul(slant.add(cover.mul(.19)));
+  // A bead sees an inverted sliver of the scene. Its lower lip sees the sky,
+  // and its upper lip looks into the dark footwell. The view itself stays
+  // sharp between the drops. Both cars use the same screen capture.
+  const lens = cover.mul(smoothstep(1.5, REFRACT_RANGE, dist).oneMinus());
+  const lip = smoothstep(.09, .58, slope.y);
+  const displacement = slope.mul(vec2(-.031, .047)).mul(lens);
+  const bent: N = new PaneView(screenUV.add(displacement).clamp(.001, .999));
+  m.addEventListener('dispose', () => bent.dispose());
+  m.colorNode = vec3(.014, .016, .018);
+  m.metalnessNode = float(0);
+  m.roughnessNode = dull;
+  m.emissiveNode = transmitted.mul(float(1).sub(lens.mul(.78)))
+    .add(city.mul(mix(float(.56), float(1), out)))
+    .add(bent.rgb.mul(lens.mul(.77))).mul(float(1).sub(lip.mul(.74)))
+    .add(vec3(.92, .87, .85).mul(sparkle).mul(air.cabin));
+  m.opacityNode = clamp(mix(dull, dull.add(.16).add(distant.mul(.16)), out)
+    .add(slant.mul(.56)).add(max(cover.mul(.38), lens.mul(.86))).add(sparkle.mul(.29)), .052, .98);
   return m;
 }
 
@@ -291,7 +322,12 @@ export function pylonShape(other = 17.2, down = 90): Shape {
 /** All of it that a page needs: one material for the steel, one for the glass, and the cars, ropes and pylon made of them. */
 export class CableLook {
   readonly air = cableAir(); readonly noise: THREE.Texture; readonly steel: THREE.MeshStandardNodeMaterial; /** the same, for posts, hangers and ropes */ readonly thin: THREE.MeshStandardNodeMaterial; readonly glass: THREE.MeshStandardNodeMaterial;
-  constructor(noise?: THREE.Texture) { this.noise = noise ?? bakeNoise(); this.steel = cableSteel(this.air, this.noise); this.thin = cableSteel(this.air, this.noise, true); this.glass = cableGlass(this.air, this.noise); }
+  private readonly beads = wetPane();
+  constructor(noise?: THREE.Texture) { this.noise = noise ?? bakeNoise(); this.steel = cableSteel(this.air, this.noise); this.thin = cableSteel(this.air, this.noise, true); this.glass = cableGlass(this.air, this.noise, this.beads); }
+  dispose(): void {
+    this.beads.dispose();
+    this.steel.dispose(); this.thin.dispose(); this.glass.dispose();
+  }
   /** any Shape in plain colours, in this steel */
   mesh(s: Shape, shadows = true): THREE.Mesh { const m = new THREE.Mesh(s.build(), this.steel); m.castShadow = m.receiveShadow = shadows; return m; }
   /** One car. `lid` turns on its hinge, `lever` on its pivot (both about x), and `lights` are the lamps in the cabin: on only while somebody is in it. */

@@ -19,6 +19,7 @@ import { APART, farCar, twoCars } from '../../move/gap';
 import { farCar as farView } from '../../rides/cable-far';
 import { CableLook, GATE, LINE_UP } from '../../rides/cable-look';
 import { Crossing, entrance } from '../../rides/entrance';
+import { paneWeather } from '../../rides/wet-window';
 import { hatchLight } from '../../rides/hatch-light';
 import { as, Frame } from '../../zone/stories/as';
 import { Rails } from './rails';
@@ -192,7 +193,9 @@ export class Line {
     rain.set(0, this.own.position, CABLE_CAR, angle > .5 * Math.PI ? HATCH : undefined);
     rain.set(1, drawn(far.cars[0]!, k), CABLE_CAR);
     const lit = this.away < 12 && this.city.hero.pos.y < FLOOR + roof - 0.3;
-    this.falls.draw(dt, lit ? 1 - Math.max(0, Math.cos(angle)) : 0, weather()?.now ?? 0);
+    const intensity = weather()?.now ?? 0;
+    paneWeather(this.look.air, dt, intensity);
+    this.falls.draw(dt, lit ? 1 - Math.max(0, Math.cos(angle)) : 0, intensity);
   }
-  stop(): void { movingShelter(this.city.scene).clear(); this.on(false); this.rails.stop(); this.group.removeFromParent(); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const r of this.rides.rides) for (const c of r.cars) this.city.fight.phys.world.removeRigidBody(c.body); }
+  stop(): void { movingShelter(this.city.scene).clear(); this.on(false); this.rails.stop(); this.look.dispose(); this.look.noise.dispose(); this.group.removeFromParent(); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const r of this.rides.rides) for (const c of r.cars) this.city.fight.phys.world.removeRigidBody(c.body); }
 }
