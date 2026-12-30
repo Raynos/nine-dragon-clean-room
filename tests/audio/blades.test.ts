@@ -1,0 +1,56 @@
+import { expect, it } from 'vitest';
+import { fightCues } from '../../src/audio/fight-cues';
+import { RECORDED } from '../../src/audio/recorded';
+import type { PlayOpts, SfxId } from '../../src/audio/types';
+import type { Hit } from '../../src/combat/events';
+import { OWN } from '../../src/foes/kinds';
+import { ring } from '../combat/ring';
+
+async function stage() {
+  const r = await ring({ level: 4 }), heard: { id: SfxId; opts: PlayOpts }[] = [];
+  const man = r.fight.spawn('cleaver_boy', 2, { x: 0, y: 50, z: 2 });
+  const guard = r.fight.spawn('cleaver_boy', 2, { x: 2, y: 50, z: 0 }, { own: OWN.baton });
+  const drone = r.fight.spawn('cleaver_boy', 2, { x: -2, y: 50, z: 0 }, { own: OWN.gundrone });
+  fightCues(r.fight, { play: (id, opts = {}) => heard.push({ id, opts }) });
+  const blow = (foe = man, alter?: Partial<Hit>) => {
+    heard.length = 0;
+    r.fight.emit({ type: 'hit', hit: { foe, at: foe.chest, amount: 10, dx: 0, dz: 1, weapon: 'jian', move: 'cut', crit: false, blocked: false, behind: false, killed: false, heavy: false, stop: 4, ...alter } });
+    return heard.map(h => h.id);
+  };
+  return { r, heard, blow, guard, drone };
+}
+
+it('uses different contacts on cloth, plate, a raised baton and a machine', async () => {
+  const { heard, blow, guard, drone } = await stage();
+  expect(blow()).toEqual(['jian_hit', 'blade_cut']);
+  expect(blow(guard)).toEqual(['hit_armor', 'blade_cut']);
+  expect(blow(guard, { blocked: true })).toEqual(['block', 'blade_clash']);
+  expect(blow(drone)).toEqual(['hit_metal', 'blade_clash']);
+  expect(blow(guard, { weapon: 'guandao' })).toEqual(['guandao_hit', 'blade_cut']);
+  expect(heard[0].opts.pos).toEqual(guard.chest);
+  expect(blow(guard, { weapon: 'firework' })).toEqual([]);
+  expect(blow(guard, { weapon: 'rail-rifle' })).toEqual(['thunder_crack']);
+  expect(RECORDED.blade_cut?.[0]).toBe('sword-hit');
+  expect(RECORDED.blade_clash?.[0]).toBe('sword-clash');
+  expect(RECORDED.blade_air?.[0]).toBe('sword-swing');
+});
+
+it('starts the sleeve on the leading side and carries the edge to the opposite side, reversed on the back cut', async () => {
+  const { r, heard } = await stage();
+  r.hero.facing = 0;
+  for (const move of ['cut', 'back cut'] as const) {
+    heard.length = 0;
+    r.fight.emit({ type: 'swing', move, heavy: false, weapon: 'jian' });
+    expect(heard.map(h => h.id)).toEqual(['jian_swing', 'blade_air']);
+    const [arm, edge] = heard.map(h => h.opts);
+    const sign = move === 'cut' ? 1 : -1;
+    expect((arm.pos!.x - r.hero.pos.x) * sign).toBeLessThan(-.3);
+    expect((edge.pos!.x - r.hero.pos.x) * sign).toBeGreaterThan(.3);
+    expect((arm.delay ?? 0)).toBeLessThan(.04);
+    expect(edge.delay).toBeGreaterThan(.05);
+    expect(edge.delay).toBeLessThan(.15);
+  }
+  heard.length = 0;
+  r.fight.emit({ type: 'swing', move: 'guandao-cut', weapon: 'guandao', heavy: false });
+  expect(heard[0].id).toBe('guandao_swing');
+});

@@ -11,6 +11,7 @@ import type { SfxId } from './types';
 export const RECORDED: Partial<Record<SfxId, readonly [take: string, lift: number]>> = {
   step_stone: ['step-stone', 6.2], step_wet: ['step-water', 4.8], step_wood: ['step-wood', 3.7], step_metal: ['step-metal', 7.2], step_tile: ['step-tile', 6.8], step_dirt: ['step-dirt', 7.6],
   land_heavy: ['land-stone', 4.1], grapple_fire: ['hook-throw', -4.9], grapple_hit: ['hook-bite', -0.8], grapple_zip: ['hook-reel', -9.9], umbrella_open: ['umbrella-open', -3.7],
+  blade_air: ['sword-swing', 1], blade_cut: ['sword-hit', -1.5], blade_clash: ['sword-clash', -1],
   duel_breath: ['one-duel_breath', 3], duel_touch: ['one-duel_touch', 4], duel_roll: ['one-duel_roll', 3], duel_point: ['one-duel_point', 4],
   door: ['door-steel', 0.3], lift: ['lift-run', 8.1], wall_crack: ['wall-crack', 1.4], wall_fall: ['wall-fall', -1.0], tower_fall: ['tower-fall', -1.4],
   ui_tap: ['menu-move', 6.3], ui_confirm: ['menu-pick', 5.8], ui_close: ['menu-back', 1.5],
@@ -33,7 +34,12 @@ export class Recorded {
     const r = RECORDED[id];
     if (!r) return false;
     const all = this.got.get(id);
-    if (!all) { this.fetch(id); return false; }
+    if (!all) {
+      this.fetch(id);
+      // Start preparing the contact layers when the first guard or cut starts.
+      if (id === 'blade_air') { this.fetch('blade_cut'); this.fetch('blade_clash'); }
+      return false;
+    }
     const n = another(all.length, this.last.get(id) ?? -1, Math.random()), source = this.ctx.createBufferSource(), level = v.track(this.ctx.createGain());
     this.last.set(id, n);
     source.buffer = all[n]; source.playbackRate.value = pitch; level.gain.value = 10 ** (r[1] / 20);

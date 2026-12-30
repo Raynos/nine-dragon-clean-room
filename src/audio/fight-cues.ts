@@ -1,4 +1,4 @@
-// What a fight sounds like: combat/events.ts in, engine.play out. Placeholder sounds, synthesised. The rule it keeps: every
+// What a fight sounds like: combat/events.ts in, engine.play out. Recorded contact and procedural movement. The rule it keeps: every
 // telegraph is heard the moment it is shown, from where it will come, and no two at once are heard as one.
 import type { BossCue } from '../combat/boss';
 import { isRanged } from '../combat/data';
@@ -84,24 +84,57 @@ export function fightCues(fight: Fight, out: Speaker): void {
       case 'wake': { const f = fight.foes.find((x) => x.den === e.den && x.awake); at('enemy_alert', f?.chest); break; }
       case 'rise': at('jiangshi_groan', e.foe.pos); break;
       case 'kill': at('enemy_die', e.foe.pos); break;
-      case 'stagger': at('hit_armor', e.foe.chest); break;
+      case 'stagger': {
+        // The contact is heard on the hit. The buckling suit follows it.
+        const family: string = e.foe.kind.family;
+        if (family !== 'machine') at('coat', e.foe.chest, { delay: .04, volume: .45, pitch: .82 });
+        break;
+      }
       case 'thrown': at('hit_armor', e.foe.chest, { pitch: 0.75 }); break;
       case 'broken': at('crit', e.foe.chest, { pitch: 0.6, volume: 1.2 }); break;
       case 'guard': at('jian_swing', undefined, { pitch: 1.6, volume: 0.5 }); break;
-      case 'parry': at('parry', e.at, { volume: e.near ? 1.3 : 0.8, pitch: e.near ? 1 : 1.3 }); break;
+      case 'parry':
+        at('parry', e.at, { volume: e.near ? 1.3 : .8, pitch: e.near ? 1 : 1.3 });
+        at('blade_clash', e.at, { pitch: e.near ? .91 : .74, volume: e.near ? 1.25 : .83 });
+        break;
       case 'finish': at('boss_slam', e.foe.chest, { pitch: 1.25 }); break;
       case 'hurt': at('hurt'); break;
       case 'boss': { const [id, o] = BOSS[e.what]; at(id, e.at, o); break; }
       case 'hero_down': at('death'); break;
       case 'evade': if (e.slip) at('wind_rush', undefined, { volume: 0.5 }); break;
       // ---- the hero
-      case 'swing': at('jian_swing', undefined, { pitch: e.weapon === 'butterfly' ? 1.35 : e.weapon === 'guandao' ? (e.heavy ? .63 : .83) : e.heavy ? .8 : 1 }); break;
+      case 'swing': {
+        const { pos, facing } = fight.hero, act = fight.fighter.act;
+        const yaw = act?.yaw ?? facing, x = Math.sin(yaw), z = Math.cos(yaw);
+        const back = e.move === 'back cut' || e.move.startsWith('left');
+        const side = (back ? -1 : 1) * (e.move.includes('thrust') ? .16 : .56);
+        const long = e.weapon === 'guandao';
+        const pitch = e.weapon === 'butterfly' ? 1.21 : e.heavy ? .84 : back ? 1.06 : 1;
+        const wind = act ? act.move.wind - act.t : .15;
+        // First the sleeve at the shoulder, then the tip over the other
+        // side just before contact. A thrust stays close to the centreline.
+        at(long ? 'guandao_swing' : 'jian_swing', { x: pos.x - z * side, y: pos.y + 1.21, z: pos.z + x * side }, { pitch });
+        const ahead = long ? 1.5 : 1;
+        at('blade_air', { x: pos.x + z * side + x * ahead, y: pos.y + 1.22, z: pos.z - x * side + z * ahead }, {
+          pitch: long ? .77 : pitch, delay: Math.max(0, Math.min(.29, wind - .065)), volume: long || e.heavy ? .9 : .66,
+        });
+        break;
+      }
       case 'hit': {
         const h = e.hit;
         if (h.weapon === 'firework' && !h.blocked) break;
-        at(h.blocked ? 'block' : h.crit ? 'crit' : h.weapon === 'rail-rifle' ? 'thunder_crack' : h.heavy ? 'jian_heavy' : 'jian_hit', h.at, CHAIN[h.move] ?? {});
-        // (the one that ends a man has weight under it)
-        if (h.killed && !h.blocked && !h.heavy && !isRanged(h.weapon)) at('jian_heavy', h.at, { pitch: 1.12, volume: 0.7 });
+        const family: string = h.foe.kind.family;
+        const steel = family === 'machine', armor = family === 'company' || family === 'visors';
+        const blade = !isRanged(h.weapon) && h.weapon !== 'hook' && h.weapon !== 'drop';
+        const main = h.blocked ? 'block' : h.crit ? 'crit' : h.weapon === 'rail-rifle' ? 'thunder_crack' :
+          !blade ? 'jian_hit' : steel ? 'hit_metal' : h.weapon === 'guandao' ? 'guandao_hit' :
+          h.heavy ? 'jian_heavy' : armor ? 'hit_armor' : 'jian_hit';
+        at(main, h.at, CHAIN[h.move] ?? {});
+        if (blade) {
+          if (steel || h.blocked) at('blade_clash', h.at, { pitch: h.blocked ? .64 : .8, volume: h.heavy ? .9 : .56 });
+          else at('blade_cut', h.at, { pitch: h.heavy ? .76 : armor ? .88 : 1, volume: h.heavy || h.killed ? 1.03 : armor ? .57 : .85 });
+        }
+        if (h.killed && !h.blocked && !h.heavy && !isRanged(h.weapon)) at('jian_heavy', h.at, { pitch: 1.12, volume: .7 });
         break;
       }
       case 'clang': at('hit_metal'); break;

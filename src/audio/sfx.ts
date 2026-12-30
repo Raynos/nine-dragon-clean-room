@@ -287,23 +287,39 @@ export const RECIPES: Record<SfxId, Recipe> = {
   } },
 
   // ---- melee
-  jian_swing: { g: 0.9, sp: 2, fn: (s) => {
-    whoosh(s, 0, 600, rand(3200, 4000), 1200, 0.22, 0.5, 2.5);
-    s.tone({ f: 1800, f2: 2700, dur: 0.2, a: 0.05, peak: 0.035 }); // neon edge singing
+  // The three recorded layers have short procedural stand-ins while
+  // loading. The sleeve, body and blade resonance sound on every swing.
+  blade_air: { g: .54, sp: 1.3, fn: s => {
+    s.noise({ dur: .12, a: .028, peak: .28, f: 1400, f2: 3300, f3: 950, q: .8, lin: true });
   } },
-  jian_hit: { g: 0.45, sp: 1.5, duck: 0.15, fn: (s) => {
-    transient(s, 0, 0.6, 2000);
-    s.ring({ f: rand(1180, 1320), r: [1, 2.76, 4.07], dur: 0.42, peak: 0.16 });
-    s.noise({ dur: 0.09, peak: 0.35, type: 'bandpass', f: 650, q: 1 }); // flesh
-    thump(s, 0, 150, 58, 0.13, 0.6);
+  blade_cut: { g: .49, sp: 1.8, fn: s => {
+    transient(s, 0, .4, 1400);
+    s.noise({ dur: .085, a: .007, peak: .46, type: 'bandpass', f: rand(1100, 1800), f2: 390, q: .8 });
+    crackle(s, .004, .06, .25, 1800);
   } },
-  jian_heavy: { g: 0.85, sp: 1, duck: 0.35, fn: (s) => {
-    whoosh(s, 0, 400, 3500, 900, 0.18, 0.4, 2);
-    transient(s, 0.06, 0.7, 1500);
-    s.ring({ t: 0.06, f: rand(880, 960), r: [1, 2.76, 4.07, 5.4], dur: 0.9, peak: 0.2 });
-    thump(s, 0.06, 95, 32, 0.38, 0.95);
-    s.tone({ t: 0.06, f: 2400, f2: 500, dur: 0.22, peak: 0.05, w: 'square' }); // neon discharge
-    crackle(s, 0.06, 0.3, 0.25);
+  blade_clash: { g: .65, sp: 1, fn: s => {
+    transient(s, 0, .44, 2900);
+    s.ring({ f: rand(920, 1180), r: [1, 2.76, 4.07], dur: .34, peak: .1 });
+  } },
+  jian_swing: { g: .82, sp: 1.2, fn: s => {
+    // Loose cloth first, then the short rush of air near the tip.
+    const length = rand(.16, .21);
+    s.noise({ dur: length, a: .042, peak: .38, color: 'p', type: 'bandpass', f: 280, f2: 975, f3: 320, q: .62, lin: true });
+    s.noise({ t: .035, dur: length * .68, a: .038, peak: .22, type: 'bandpass', f: 740, f2: rand(1700, 2500), f3: 830, q: .82, lin: true });
+    s.noise({ t: .058, dur: .085, a: .026, peak: .046, type: 'highpass', f: 3700 });
+  } },
+  jian_hit: { g: .55, sp: 1.5, duck: .15, fn: s => {
+    // Cloth and body choke the steel almost at once.
+    thump(s, 0, rand(155, 195), 59, .13, .64);
+    s.noise({ dur: .1, peak: .47, type: 'bandpass', f: 760, f2: 440, q: .8 });
+    s.noise({ t: .012, dur: .12, a: .012, peak: .15, color: 'p', type: 'bandpass', f: 2400, f2: 920, q: .82 });
+  } },
+  jian_heavy: { g: .76, sp: 1, duck: .31, fn: s => {
+    transient(s, 0, .54, 1500);
+    thump(s, .004, 132, 42, .28, .89);
+    s.noise({ dur: .15, a: .008, peak: .56, type: 'lowpass', f: 1200, f2: 360, q: .9 });
+    crackle(s, .015, .17, .17, 1400);
+    s.ring({ t: .01, f: rand(710, 825), r: [1, 2.76, 4.07], dur: .19, peak: .064 });
   } },
   guandao_swing: { g: 0.7, sp: 1.5, fn: (s) => {
     whoosh(s, 0, 250, 1500, 450, 0.42, 0.55, 1.5);
@@ -333,7 +349,7 @@ export const RECIPES: Record<SfxId, Recipe> = {
   } },
   parry: { g: 0.65, sp: 0.8, duck: 0.3, fn: (s) => {
     transient(s, 0, 0.7, 2500);
-    s.ring({ f: rand(1550, 1650), r: [1, 2.53, 3.9, 5.2], dur: 1.1, peak: 0.25, tilt: 0.4 });
+    s.ring({ f: rand(1080, 1180), r: [1, 2.53, 3.9, 5.2], dur: .31, peak: .116, tilt: .5 });
     crackle(s, 0, 0.18, 0.4, 5000);
     thump(s, 0, 160, 80, 0.1, 0.45);
     whoosh(s, 0.04, 2500, 900, 400, 0.5, 0.08, 1); // slowed-time tail
@@ -346,7 +362,8 @@ export const RECIPES: Record<SfxId, Recipe> = {
   hit_armor: { g: 0.5, sp: 1.2, fn: (s) => {
     thump(s, 0, 125, 55, 0.14, 0.6);
     s.noise({ dur: 0.07, peak: 0.35, type: 'bandpass', f: 1500, q: 1 });
-    s.ring({ f: rand(620, 700), r: [1, 2.4], dur: 0.28, peak: 0.12 });
+    s.ring({ f: rand(540, 690), r: [1, 2.4, 3.91], dur: .145, peak: .094 });
+    s.noise({ t: .023, dur: .11, a: .007, peak: .32, type: 'bandpass', f: 1900, f2: 630, q: .73 });
   } },
   hit_metal: { g: 0.7, sp: 1.2, fn: (s) => {
     transient(s, 0, 0.5, 3000);
