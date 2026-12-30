@@ -38,7 +38,7 @@ function slats(phone:boolean): Shape {
   }
   for (let i=0;i<=15;i++) {
     const x = .085+i*(width-.21)/15, z = -.003-.002*Math.sin(i*4);
-    s.box([x,.955,-.037],[x+.037,1.965,z],{ ...wood, turn:true, grime:i%3 ? .25 : .51 },{ shift:i*.19 });
+    s.box([x,.955,-.037],[x+.037,1.965,z],{ ...wood, turn:true, grime:i%3 ? .25 : .51 },{ shift:i*.19, skip:'yY' });
     if (!phone) s.box([x+.002,1.006,z],[x+.0035,1.371,z+.0004],edge,{ skip:'yYxXz' });
   }
   // Hinge pins, straps and knock-through nuts.
@@ -62,10 +62,25 @@ function slats(phone:boolean): Shape {
   for (const x of [.728,1.006]) for (const y of [1.432,1.553]) screw(x,y,.011);
   for (const x of [pull-.028,pull+.028]) s.tube([[x,height,.012],[x,height,.048]],.01,iron,7,true);
   s.tube([[pull-.035,height,.048],[pull+.035,height,.048]],.006,rim,7,true);
+  // Raised boss on the slat. Its face is at 0.04 m, exactly one wire
+  // radius behind the ring at rest, so the lower bead strikes it.
+  s.box([.814,1.289,-.006],[.865,1.335,.034],iron);
+  s.box([.811,1.295,.034],[.864,1.33,.04],brass);
   if (!phone) for (let i=0;i<15;i++) {
     const a = .143 + (i*.1013)%.48, b = 1.438+.11*Math.sin(3.7*i)*Math.sin(1.6*i);
     s.tube([[a,b,.004],[a+.014+.023*Math.abs(Math.sin(i)),b+.012,.004]],.0012,edge,3);
   }
+  return s;
+}
+
+function keeper():Shape {
+  const s = new Shape(), x = width+.006;
+  // Anchored to the door frame. The slot leaves 26 mm of play to the
+  // back, just enough for the bolt at the free edge to rattle.
+  s.box([x,.05,-.092],[x+.072,2.09,-.004],{ ...wood, turn:true });
+  s.box([x,1.477,-.004],[x+.056,1.553,-.002],iron);
+  for (const y of [1.476,1.536]) s.box([x,y,-.003],[x+.05,y+.015,.071],iron);
+  s.box([x,1.491,.057],[x+.05,1.536,.071],brass);
   return s;
 }
 
@@ -95,12 +110,14 @@ export class ServiceGate {
   private wait = 0;
   private before = Infinity;
   private nearing = 0;
-  private readonly lock = { x:left+pull, y:FLOOR+height, z:front+.043 };
+  private readonly lock = { x:left+width+.023, y:FLOOR+1.52, z:front+.013 };
+  private readonly bead = { x:left+pull, y:FLOOR+height-.144, z:front+.04 };
 
   constructor(phone:boolean) {
     this.movers = [
       { shape:slats(phone), at:(_:number,m:Matrix4) => { m.copy(this.leaf); } },
       { shape:handle(phone), at:(_:number,m:Matrix4) => { m.copy(this.hoop); } },
+      { shape:keeper(), at:(_:number,m:Matrix4) => { m.makeTranslation(left,FLOOR,front); } },
     ];
     this.pose();
   }
@@ -177,7 +194,7 @@ export class ServiceGate {
       this.lift += this.spin*h;
       if (this.lift<0) {
         if (this.spin < -1.75 && !this.wait) {
-          sound('gate-knocker',this.lock);
+          sound(this.spin < -3.3 ? 'gate-knocker' : 'gate-settle',this.bead);
           this.wait = .18;
         }
         this.lift = 0;

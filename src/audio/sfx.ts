@@ -527,6 +527,10 @@ export const RECIPES: Record<SfxId, Recipe> = {
     click(s,0,3180,.44,.018);
     s.ring({ f:816, r:[1,1.81,3.79], dur:.38, peak:.114, tilt:.81 });
   } },
+  'gate-settle': { g:.17, sp:.08, fixed:true, fn: s => {
+    click(s,0,2770,.38,.015);
+    s.ring({ f:799, r:[1,1.81,3.79], dur:.19, peak:.091, tilt:.91 });
+  } },
   blade_post: { g:.74, sp:.08, fixed:true, fn: s => {
     // A short bright shell and the double knock of its swivel.
     transient(s,0,.57,4020);

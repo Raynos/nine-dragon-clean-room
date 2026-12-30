@@ -34,6 +34,10 @@ it.each([false,true])('has timber at the two real cuts and leaves both the keepe
   try {
     expect(door).toBeDefined();
     for (const x of [-16.89,-17.01]) expect(hit(x,251.55,98.05,-1)?.distance).toBeCloseTo(.35,2);
+    const slot = hit(-16.452,251.52,98.05,-1);
+    expect(slot?.object).toBe(leaves[2]);
+    expect(hit(-16.703,251.311,98.05,-1)?.object).toBe(leaves[1]);
+    expect(hit(-16.703,251.311,97.741,-1)?.object).toBe(leaves[0]);
     const where = card.spots.tea!.at, who = card.spots['tea-keeper']!.at;
     expect(hit(where.x,251.3,where.z,1)).toBeUndefined();
     expect(who.z-where.z).toBeLessThan(1.6);
@@ -75,7 +79,11 @@ it.each([1/30,M.tick,1/120])('carries a blow to the brass catch and swings the k
   expect(centre.heard[0]![1]).toBeLessThan(.067);
   expect(centre.heard[1]![1]).toBeGreaterThan(.21);
   expect(centre.heard[1]![1]).toBeLessThan(.42);
-  expect(centre.heard[0]![2].z).toBeCloseTo(97.74,2);
+  const [, , bolt] = centre.heard[0]!, [, , bead] = centre.heard[1]!;
+  expect(bolt.x).toBeCloseTo(-16.452,2);
+  expect(bead.z).toBeCloseTo(97.74,2);
+  expect(bead.y).toBeCloseTo(251.312,2);
+  expect(far.heard.at(-1)?.[0]).toBe('gate-settle');
 });
 
 it('sends the brass and timber hits to the right surface before listeners hear them, and carries the cut with the hinge', async () => {
