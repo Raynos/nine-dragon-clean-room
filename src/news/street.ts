@@ -29,7 +29,9 @@ export class StreetTalk {
     private readonly local?: (place: string, report: Readonly<Deed>) => { key: string; text: string } | undefined,
   ) { this.wait = N.every / 3; }
   lasts(secs: number): void { if (this.now) this.left = Math.max(this.left, secs + 0.25); }
-  tick(dt: number, him: Vec, place: string, street: readonly Live[], quiet = true): void {
+  /** 'finish' lets the current voice reach the end of its line. It
+   * cannot begin a new story or call a neighbour in to reply. */
+  tick(dt: number, him: Vec, place: string, street: readonly Live[], quiet: boolean | 'finish' = true): void {
     if (this.now && !quiet) {
       // A local answer is extra. Its interruption must not replay a report already heard.
       if (!this.now.replyTo) this.news.unsaid(this.key);
@@ -38,7 +40,7 @@ export class StreetTalk {
     if (this.now && (this.left -= dt) <= 0) {
       this.now = null;
       const next = this.rest.shift();
-      if (next && quiet) {
+      if (next && quiet===true) {
         const here = (p: Live) => street.includes(p) && close(p,him) && this.sees(p);
         if (here(next.who) && (!next.replyTo || (this.place===place && here(next.replyTo) && beside(next.who,next.replyTo)))) {
           if (!next.answer || this.news.answer(next.answer)) this.speak(next);
@@ -50,7 +52,7 @@ export class StreetTalk {
       } else this.rest = [];
     }
     if (this.now || (this.wait -= dt) > 0) return;
-    this.wait = 1; if (!quiet) return;
+    this.wait = 1; if (quiet!==true) return;
     const near = street.filter(p => close(p,him));
     const one = near.filter(p => p.who.id!==this.last)
       .sort((a,b) => Number(b.idle)-Number(a.idle) || d2(a.pos,him)-d2(b.pos,him)).find(p => this.sees(p));

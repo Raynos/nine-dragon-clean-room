@@ -48,6 +48,33 @@ it('lets him read a local reply after a flight before a stranger starts a story'
   expect(c.hushed).toEqual([]);
   c.run.end!();
 });
+it('finishes the radio line when handed tea without starting the next line or resisting a fight', async () => {
+  const c = await city();
+  street.story = 'the-goddess-wants-duck/street-before';
+  const waitForRadio = () => {
+    for (let i=0;i<80 && !c.o.mmo.spoken;i++) c.plays(.25);
+    expect(c.o.mmo.spoken?.text).toContain('my radio');
+  };
+  waitForRadio();
+  const radio = c.o.mmo.spoken;
+  Object.assign(c.o,{ calm:false, playedBy:'food' });
+  c.plays(.25);
+  expect(c.o.mmo.spoken).toBe(radio);
+  expect(c.plays(25)).toEqual([]);
+  expect(c.o.mmo.spoken).toBeNull();
+  expect(c.hushed).toEqual([]);
+  expect(c.said).toHaveLength(1);
+  Object.assign(c.o,{ calm:true, playedBy:undefined });
+  for (let i=0;i<80 && !c.o.mmo.spoken;i++) c.plays(.25);
+  expect(c.o.mmo.spoken?.text).not.toBe(radio?.text);
+  expect(c.o.mmo.spoken).toBeTruthy();
+  Object.assign(c.o,{ calm:false, playedBy:'food' });
+  Object.assign(c.o.fight,{ fighting:true });
+  c.plays(.1);
+  expect(c.o.mmo.spoken).toBeNull();
+  expect(c.hushed).toHaveLength(1);
+  c.run.end!();
+});
 it('breaks off when a fight begins, and leaves nothing behind when he goes', async () => {
   const c = await city(); c.visit.beatCamp('x'); for (let i = 0; i < 60 && !c.o.mmo.spoken; i++) c.plays(1); expect(c.o.mmo.spoken).not.toBeNull(); expect(street.speaks?.id).toMatch(/^near/); c.o.calm = false; c.plays(0.1); expect(c.o.mmo.spoken).toBeNull(); expect(street.speaks).toBeNull(); expect(c.visit.file.mine.get(newsPart).said, 'cut off: it may be said again').toEqual({}); c.run.end!();
 });

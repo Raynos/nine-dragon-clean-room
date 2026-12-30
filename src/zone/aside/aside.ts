@@ -21,7 +21,9 @@ function bodiesAt(at: Vec): string[] {
   return [...new Set(all.map(({ a }) => (a.who.kind === 'child' ? 'child' : a.who.voice ?? '')).filter(Boolean))];
 }
 /** nobody of the story says anything now, and nobody fights him. (In a room his hands' work has the lens until its last word is said, and nobody else is there) */
-const free = ({ fight, game, voice, film }: Here, list: Said): boolean => !!voice && (!film || list === 'rooms') && !fight.fighting && !game.saying && !game.line && !voice.busy;
+const free = ({ fight, game, voice, film, mmo }: Here, list: Said): boolean =>
+  !!voice && (!film || list === 'rooms') && !fight.fighting &&
+  !game.saying && !game.line && !voice.busy && !mmo.spoken;
 
 /** Whoever it is says it, if there is a voice for them: by their body, or by where they stand. False: nobody does. Never throws: the words are there anyway */
 export async function speaks(o: Here, list: Said, text: string, who: string | Vec): Promise<boolean> {

@@ -37,7 +37,14 @@ export default {
     // voice already speaking alone, unless play itself has interrupted it.
     let last = mmo.lastReply, reading = 0;
     /** nobody fights, talks or plays, no caption is up and no big word over the picture, and nothing goes on in the street but rain */
-    const quiet = (): boolean => o.calm && !game.saying && !game.line && !mmo.banner && !o.voice?.busy && (street.event === null || street.event === 'shower');
+    const quiet = (): boolean | 'finish' => {
+      if (game.saying || game.line || mmo.banner || o.voice?.busy || fight.fighting ||
+          (street.event!==null && street.event!=='shower')) return false;
+      // Buying a bowl is quiet. The people at the next stall can finish
+      // their sentence while he eats, even though the lens has moved.
+      if (o.playedBy==='food') return 'finish';
+      return o.calm;
+    };
     return {
       tick(dt) {
         const { pos } = game.hero; place = whose(pos, place)?.id ?? place; if (watch.tick(dt, place)) o.soon();
@@ -46,7 +53,7 @@ export default {
           last = mmo.lastReply;
           if (last) reading = readFor(last.text) + PAUSE;
         }
-        const was = talk.now, still = quiet() && (!!was || !reading);
+        const was = talk.now, still = (!!was || !reading) && quiet();
         talk.tick(dt, pos, place, street.mouths?.() ?? [], still);
         const s = talk.now;
         if (was && !s && !still && was.voice) o.voice?.hush();

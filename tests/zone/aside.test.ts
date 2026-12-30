@@ -26,6 +26,15 @@ it('never speaks over a line of the story, a passer-by, a film or a fight', asyn
   takes.has.add(asideOf('asks', 'tiles', HE));
   for (const no of [{ game: { saying: 'm2/a.b', line: null } }, { game: { saying: null, line: 'b' } }, { fight: { fighting: true } }, { film: true }, { voice: { busy: true, say: () => { throw new Error('spoke'); } } }, { voice: undefined }]) { const h = here(no); expect(await speaks(h.o, 'asks', HE, 'tiles')).toBe(false); expect(h.said).toEqual([]); }
 });
+it('prints the counter greeting without replacing a speaking resident on the voice channel', async () => {
+  const note=vi.fn();
+  const h=here({place:'dragon-gate',mmo:{spoken:{id:'porter'},note}});
+  const hello=COUNTERS.tea!.hello;
+  for (const text of hello) takes.has.add(asideOf('counters','tea',text));
+  serves(h.o,'tea','hello','tea');
+  await vi.waitFor(()=>expect(note).toHaveBeenCalledOnce());
+  expect(h.said).toEqual([]);
+});
 it('greets at a counter the first time, and not each time he presses', async () => {
   const h = here(); for (let i = 0; i < 5; i++) serves(h.o, 'tea', 'hello', 'tea'); await vi.waitFor(() => { expect(h.read.length).toBe(1); }); expect(COUNTERS.tea!.hello.map((t) => `“${t}”`)).toContain(h.read[0]);
   for (let i = 0; i < 4; i++) serves(h.o, 'tea', 'thanks', 'tea'); await vi.waitFor(() => { expect(h.read.length).toBe(3); });
