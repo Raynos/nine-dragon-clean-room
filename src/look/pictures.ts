@@ -10,8 +10,14 @@ import { isOff, letsGo } from './let-go';
 import { asked, plain } from './plain';
 
 /** three's names for what a card can read, as KTX2Loader asks for them, and what they are called in WebGL */
-const IN_GL: Readonly<Record<string, string>> = { 'texture-compression-astc': 'WEBGL_compressed_texture_astc', 'texture-compression-etc2': 'WEBGL_compressed_texture_etc',
-  'texture-compression-s3tc': 'WEBGL_compressed_texture_s3tc', 'texture-compression-bc': 'EXT_texture_compression_bptc' };
+const IN_GL: Readonly<Record<string, string>> = {
+  'texture-compression-astc': 'WEBGL_compressed_texture_astc',
+  'texture-compression-etc2': 'WEBGL_compressed_texture_etc',
+  'texture-compression-etc1': 'WEBGL_compressed_texture_etc1',
+  'texture-compression-pvrtc': 'WEBGL_compressed_texture_pvrtc',
+  'texture-compression-s3tc': 'WEBGL_compressed_texture_s3tc',
+  'texture-compression-bc': 'EXT_texture_compression_bptc',
+};
 
 async function readable(): Promise<(name: string) => boolean> {
   if (ask('pictures') === 'plain') return () => false; // as on a card that reads none of them: the decoder then gives plain colours

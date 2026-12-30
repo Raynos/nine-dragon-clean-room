@@ -5,14 +5,14 @@ type Operation = { ok(): void; fail(): void };
 type Device = { hasFeature(name: string): boolean; isWebGPURenderer: true };
 class Loader {
   static active: Loader[] = [];
-  workerConfig = { bc: false, s3tc: false, etc2: false, etc1: false };
+  workerConfig = { bc: false, s3tc: false, etc2: false, etc1: false, pvrtc: false };
   limit = 0;
   released = 0;
   transcoderPending: Promise<void> | null = null;
   workerPool = { workerStatus: 0, queue: [], dispose: () => { this.released++; } };
   pending: Operation[] = [];
   detectSupport(r: Device) {
-    for (const flag of ['bc', 's3tc', 'etc2', 'etc1'] as const)
+    for (const flag of ['bc', 's3tc', 'etc2', 'etc1', 'pvrtc'] as const)
       this.workerConfig[flag] = r.hasFeature('texture-compression-' + flag);
     return this;
   }
@@ -45,9 +45,22 @@ async function family() {
   const create = Scans as unknown as new (device: Device, skip: number) => { decoded(bytes: Uint8Array): Promise<unknown> };
   // WebGPUBackend exposes S3TC with BC and ETC1 with ETC2. A raw adapter
   // gives us only the two WebGPU feature names above.
-  const scans = (bc: boolean) => new create({ isWebGPURenderer: true, hasFeature: k => bc && /^texture-compression-(bc|s3tc|etc2|etc1)$/.test(k) }, 1);
+  const scans = (bc: boolean, pvrtc = false) => new create({ isWebGPURenderer: true, hasFeature: k => k === 'texture-compression-pvrtc' ? pvrtc : bc && /^texture-compression-(bc|s3tc|etc2|etc1)$/.test(k) }, 1);
   return { picture: () => compressed('http://local.test/awning.ktx2', undefined, []), scans };
 }
+
+test('WebGL reports ETC1 and PVRTC separately and reuses a matching renderer decoder', async () => {
+  const { picture, scans } = await family();
+  const extensions = new Set(['WEBGL_compressed_texture_etc', 'WEBGL_compressed_texture_etc1',
+    'WEBGL_compressed_texture_s3tc', 'EXT_texture_compression_bptc', 'WEBGL_compressed_texture_pvrtc']);
+  vi.stubGlobal('navigator', {});
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => ({ getExtension: (k: string) => extensions.has(k) ? {} : null }) }) });
+  const matching = scans(true, true);
+  await Promise.all([picture(), matching.decoded(new Uint8Array(8))]);
+  expect(Loader.active).toHaveLength(1);
+  await scans(true, false).decoded(new Uint8Array(8));
+  expect(Loader.active.map(x => x.workerConfig.pvrtc)).toEqual([true, false]);
+});
 
 test('the hardware probe and the renderer share one phone decoder and one release timer', async () => {
   const { picture, scans } = await family();
