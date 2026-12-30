@@ -1,6 +1,6 @@
 // A street cut into tiles: no triangle is lost or moved, each tile keeps to its place, and what is small stays whole.
 import * as THREE from 'three/webgpu';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 import { finely, tilesOf } from '../../src/draw/tiles';
 
 /** a strip of `n` squares of 1 m along x, with a normal in bytes as the leaves have it */
@@ -26,4 +26,13 @@ test('is not cut in two because it lies across the zero of the world, or is a li
 test('only what is full of triangles is cut finer, and nothing is lost', () => {
   const whole = strip(95), as = tilesOf(whole, 48), fine = finely(whole, 48, { most: 90, fine: 12 }); expect(finely(whole, 48, { most: 100, fine: 12 }).length).toBe(as.length);
   expect(as.length).toBe(2); expect(fine.length).toBe(8); expect(fine.flatMap(triangles).sort()).toEqual(triangles(whole).sort());
+});
+test('a dense street copies attributes only into the final tiles, preserving both rounds of cuts', () => {
+  const whole = strip(95), byHand = tilesOf(whole, 48).flatMap((g) => tilesOf(g, 12));
+  const indices = vi.spyOn(THREE.BufferGeometry.prototype, 'setIndex');
+  try {
+    const tiles = finely(whole, 48, { most: 90, fine: 12 });
+    expect(tiles.map(triangles)).toEqual(byHand.map(triangles));
+    expect(indices).toHaveBeenCalledTimes(tiles.length);
+  } finally { indices.mockRestore(); }
 });
