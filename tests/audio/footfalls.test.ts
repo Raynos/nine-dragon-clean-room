@@ -1,0 +1,110 @@
+import { describe, expect, it } from 'vitest';
+import { HisSounds, type Heard } from '../../src/audio/his-sounds';
+import type { Footfall, FootPlants, Ground } from '../../src/audio/body-sounds';
+import type { PlayOpts, SfxId } from '../../src/audio/types';
+import { Animator } from '../../src/hero/anim/animator';
+import { resolveParams } from '../../src/hero/params';
+import { buildRig, sockets } from '../../src/hero/skeleton';
+import { idleState } from '../../src/hero/state';
+
+const ear = { eye: { x: 1, y: 1.7, z: -3 }, look: { yaw: 0 } };
+const shoes = () => ({
+  L: { x: .12, y: .08, z: .1, planted: true },
+  R: { x: -.12, y: .08, z: -.1, planted: true },
+});
+function walk(rains?: (x: number, y: number, z: number) => boolean) {
+  const events: Footfall[] = [], cues: { id: SfxId; opts?: PlayOpts }[] = [];
+  let reads = 0;
+  const floor = (x: number): Ground => x < 0 ? 'wood' : 'metal';
+  const hero = {
+    st: 'move' as const, pos: { x: 0, y: .03, z: 0 }, vel: { x: 0, y: 0, z: 6.3 },
+    grounded: true, heavy: 0, facing: .6,
+    place: { phys: { below(x: number, y: number) {
+      reads++;
+      return x > .8 ? null : { floor: floor(x), t: y };
+    } } },
+  };
+  const mock: Heard = { play: (id, opts) => cues.push({ id, opts }), loop() {}, setListener() {}, update() {} };
+  const sound = new HisSounds(hero, mock, rains);
+  sound.onStep = event => events.push(event);
+  return { hero, events, cues, sound, reads: () => reads, frame: (feet: FootPlants | null, dt = 1 / 60) => sound.update(dt, ear, feet) };
+}
+
+describe('footfalls in the single game', () => {
+  it('waits for the sole, resolves the floor at that foot and crosses the seam without jitter or repeated hits', () => {
+    const w = walk(x => x < 0), feet = shoes();
+    for (let i = 0; i < 30; i++) w.frame(feet);
+    expect(w.cues).toEqual([]);
+    feet.L.planted = false; w.frame(feet);
+    feet.L.planted = true; w.frame(feet);
+    for (let i = 0; i < 12; i++) w.frame(feet);
+    feet.R.planted = false; w.frame(feet);
+    feet.R.planted = true; w.frame(feet);
+    expect(w.reads()).toBe(2);
+    expect(w.events).toMatchObject([
+      { side: 'L', surface: 'metal', wet: false, landing: false, pos: { x: .12, y: 0, z: .1 } },
+      { side: 'R', surface: 'wood', wet: true, landing: false, pos: { x: -.12, y: 0, z: -.1 } },
+    ]);
+    expect(w.cues.filter(c => c.id.startsWith('step_')).map(c => c.id)).toEqual(['step_metal', 'step_wood', 'step_wet']);
+    expect(w.cues[0].opts?.pos?.x).toBe(.12);
+    expect(w.cues.find(c => c.id === 'step_wood')?.opts?.pos?.x).toBe(-.12);
+  });
+
+  it('reports one landing in a muted game and never reports a phantom plant after a cut or beside a drop', () => {
+    const w = walk(), feet = shoes();
+    w.frame(feet);
+    w.hero.grounded = false; w.hero.pos.y = 2;
+    feet.L.planted = feet.R.planted = false;
+    for (let i = 0; i < 6; i++) w.frame(feet);
+    w.hero.pos.y = .03; w.hero.grounded = true;
+    w.frame(feet);
+    feet.L.planted = feet.R.planted = true;
+    w.frame(feet);
+    expect(w.events).toHaveLength(1);
+    expect(w.events[0]).toMatchObject({ landing: true, facing: .6, speed: 6.3 });
+    expect(w.cues.filter(c => c.id === 'land')).toHaveLength(1);
+    for (let i = 0; i < 20; i++) w.frame(feet);
+    feet.L.planted = false; w.frame(feet);
+    w.frame(null);
+    feet.L.planted = true; w.frame(feet);
+    feet.R.planted = false; w.frame(feet);
+    feet.R.x = .9; feet.R.planted = true; w.frame(feet);
+    feet.L.planted = false; w.frame(feet);
+    w.hero.pos.z += 16; feet.L.planted = true; w.frame(feet);
+    expect(w.events).toHaveLength(1);
+  });
+
+  it('gives a faster or loaded step more weight and a different pitch without spending a voice on idle foot shifts', () => {
+    const strike = (speed: number, load: number) => {
+      const w = walk(), feet = shoes();
+      w.hero.vel.z = speed; w.hero.heavy = load;
+      feet.L.planted = false; w.frame(feet);
+      feet.L.planted = true; w.frame(feet);
+      return w;
+    };
+    expect(strike(0, 0).events).toHaveLength(0);
+    const walk1 = strike(1.5, 0), run = strike(6, 0), heavy = strike(6, .8);
+    expect(walk1.events[0].strength).toBeLessThan(run.events[0].strength);
+    expect(run.events[0].strength).toBeLessThan(heavy.events[0].strength);
+    expect(heavy.events[0].strength).toBeLessThanOrEqual(1);
+    expect(heavy.cues[0].opts!.pitch!).toBeLessThan(run.cues[0].opts!.pitch!);
+    expect(heavy.cues[0].opts!.volume!).toBeGreaterThan(run.cues[0].opts!.volume!);
+  });
+
+  it.each([[1 / 60], [1 / 30], [1 / 60, 1 / 20, 1 / 30, 1 / 24]])('follows Ren’s real gait across fixed and uneven frame times starting at %f', (...times: number[]) => {
+    const rig = buildRig(resolveParams({}, 5), .02, false), anim = new Animator(rig, sockets(rig), 5, 1);
+    const w = walk(), st = idleState();
+    st.travelling = true; st.vel.z = 6.3;
+    let plants = 0, t = 0;
+    for (let i = 0; t < 6; i++) {
+      const dt = times[i % times.length], l = anim.feet.L.planted, r = anim.feet.R.planted;
+      st.pos.z += dt * st.vel.z; w.hero.pos.z = st.pos.z; t += dt;
+      anim.update(dt, st, null);
+      if ((!l && anim.feet.L.planted) || (!r && anim.feet.R.planted)) plants++;
+      w.frame(anim.feet, dt);
+      expect(w.events.length, 'contact at ' + t).toBe(plants);
+    }
+    expect(plants).toBeGreaterThan(16);
+    expect(w.reads()).toBe(plants);
+  });
+});

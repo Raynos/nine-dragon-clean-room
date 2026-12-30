@@ -26,6 +26,7 @@ import { FallCam } from '../../src/move/fall-cam';
 import { hookPicture, Sight } from '../../src/move/sight';
 import { looksPast } from '../../src/rides/sight';
 import { HisSounds } from '../../src/audio/his-sounds';
+import { weather } from '../../src/zone/city/now';
 import { fightCues } from '../../src/audio/fight-cues';
 import { Worn } from '../../src/faces/worn';
 import * as THREE from 'three/webgpu';
@@ -86,7 +87,11 @@ export class OneGame implements PlayedGame {
     const { fight } = this; this.hero.vital = { get hp() { return fight.fighter.hp; }, set hp(v: number) { fight.fighter.hp = v; }, get max() { return fight.fighter.maxHp; } } as Carrier['vital']; fight.fighter.drawn = 'melee';
     this.kit = new Kit(fight, true); this.framing = new Framing(this.cam, fight); this.fall = new FallCam(this.hero, this.cam); this.sight = new Sight(hookPicture()); this.back = new Back(this.hero, () => start); this.back.aboard = () => this.way.find(); this.back.fight = this.fight; feel(fight, this.cam);
     this.body = new HeroBody(fight, 'hero', made); this.him = this.body.body; /* (his feet on the treads of a stair: not in a fight, not on what moves, and not where a scene says how he stands) */ onTreads(this.him, phys, () => !this.deck && !this.him.lifted && !this.taught.quiet && !fight.fighting); register(); this.taught = new MovesBody(this.body, () => movesOf(this.fight.moves)); this.contact = new Contact(fight, view.flash); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); /* (what one sees through writes no slopes over the floor behind it, or that is shaded in specks) */ this.contact.clears(view.dark, this.blur.mesh); this.light.edge?.on(this.him.group);
-    this.sounds = new HisSounds(this.hero, told.audio); fightCues(fight, told.audio); this.walk = walks(input);
+    this.sounds = new HisSounds(this.hero, told.audio, id === 'city' ? (x, y, z) => {
+      const rain = weather();
+      return !!rain && rain.now > .15 && !rain.dry({ x, y, z });
+    } : undefined);
+    fightCues(fight, told.audio); this.walk = walks(input);
     this.born = new Set(phys.platforms.keys()); this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
   }
   private readonly born: ReadonlySet<ReturnType<Physics['platform']>>;
@@ -206,7 +211,7 @@ export class OneGame implements PlayedGame {
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
-    this.sounds.update(dt, { eye: c.position, look: lens.look }); this.parts.draw?.(dt, k, this); this.view.draw(dt);
+    this.sounds.update(dt, { eye: c.position, look: lens.look }, own || given ? null : this.him.anim.feet); this.parts.draw?.(dt, k, this); this.view.draw(dt);
   }
   /** While the place is still covered: the men who stand there already get their heads and faces from the workers, as those get who come later. Made in the middle of a picture, twelve of them kept the page still for 1.5 s */
   private early = true; private drawnEarly = 0; private readonly heads = new WeakMap<Foe, Parts | undefined>();
