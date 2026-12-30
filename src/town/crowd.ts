@@ -26,6 +26,12 @@ const RACE = 5.6, QUEUE = 2.6;
 /** how near the hero's way may come to somebody before they give way (m) */
 /** m/s: slower than this he stands, and people go round him */ const STANDS = 0.8;
 const ASIDE = 1.2;
+/** One short sidestep. The customer turns a shoulder before the courier
+ * reaches the awning, then lets his coat and load clear before returning. */
+interface Passage {
+  x: number; z: number; face: number;
+  began: number; until: number; underCover: boolean;
+}
 /** more rain than this and people stop nowhere wet, and hurry */
 export const SHELTER = 0.35;
 /** a roof further off than this is not run to (m) */
@@ -113,6 +119,8 @@ class Person implements Live {
   /** the shift off their round, and where it is going */
   off = { x: 0, z: 0 };
   want = { x: 0, z: 0 };
+  passage: Passage | null = null;
+  tryAfter = 0;
   /** how far in front of their seat they are, and which way that is */
   fore = { m: 0, x: 0, z: 0 };
   /** it is their turn in this tick; if not, they only go on as they went */ turn = true; /** whoever draws them has found them there, or not, at their last turn (zone/open/people.ts) */ there: boolean | null = null;
@@ -284,6 +292,7 @@ export class Crowd {
       this.place(a, p);
       if (Math.hypot(p.x - w.hero.x, p.y - w.hero.y, p.z - w.hero.z) > (a.who.wakes ?? WAKE) || !w.ready(p)) continue;
       Object.assign(a, { awake: true, turn: true, there: null, far: Math.hypot(p.x - w.hero.x, p.y - w.hero.y, p.z - w.hero.z), due: 0, scared: 0, calm: 0, startled: null, look: null, off: { x: 0, z: 0 }, want: { x: 0, z: 0 }, fore: { m: 0, x: 0, z: 0 }, vel: { x: 0, y: 0, z: 0 }, pos: { ...p }, last: { ...p }, climb: 0, facing: a.walk ? a.facing : a.spot.face });
+      a.passage = null; a.tryAfter = 0;
       this.up.add(a); this.stays = 0;
     }
   }
@@ -422,10 +431,22 @@ export class Crowd {
     const { on, way } = this;
     this.place(a, on, way);
     if (a.back) { way.x = -way.x; way.z = -way.z; }
-    if (a.haven && !a.scared) { a.want.x = a.haven.x - on.x; a.want.z = a.haven.z - on.z; if (post) this.parts(a, post, w); } else this.aside(a, on, way, pace, w);
+    // The dry spot can be several metres away from the person's usual stop.
+    // Check the pass there, even while the rest of their round is on hold.
+    if (!post && !a.scared && !wonder && !a.spot.snug && (a.haven || (!a.walk && a.spot.kind === 'customer')) &&
+        !w.keep.length && !w.runs && a.far < 10) this.passing(a, on, w);
+    else a.passage = null;
+    const pass = a.passage, returning = pass && this.clock > pass.until;
+    if (pass && !returning) {
+      a.want.x = pass.x - on.x; a.want.z = pass.z - on.z;
+      a.look ??= { x: w.hero.x, y: w.hero.y + 1.45, z: w.hero.z };
+    } else if (a.haven && !a.scared) { a.want.x = a.haven.x - on.x; a.want.z = a.haven.z - on.z; if (post) this.parts(a, post, w); } else this.aside(a, on, way, pace, w);
     if (wonder && a.bold && !a.greets && !a.spot.job && a.doing !== 'sit') this.nearer(a, on, wonder);
     // (who walks by goes round whoever stands there at a walk: twice as fast sideways, and their feet come a metre apart)
-    const his = Math.hypot(w.vel.x, w.vel.z), quick = his > 5 || a.scared || (a.haven && !post) ? 4.2 : pace && his < STANDS ? 1 : 2, gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz), k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
+    const his = Math.hypot(w.vel.x, w.vel.z), gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz);
+    const quick = pass ? Math.min(g * 9, returning ? 1.1 : .55 + 14 * (this.clock - pass.began), 2.15)
+      : his > 5 || a.scared || (a.haven && !post) ? 4.2 : pace && his < STANDS ? 1 : 2;
+    const k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
     a.off.x += gx * k; a.off.z += gz * k;
 
     const fx = a.fore.x * a.fore.m, fz = a.fore.z * a.fore.m;
@@ -449,7 +470,8 @@ export class Crowd {
     const gapes = wonder && still && a.doing === 'stand' && !rides && !a.spot.job ? wonder : null;
     if (gapes) a.stare = 1;
     const face = rides && still ? a.facing : post && still ? Math.atan2(post.look.x - x, post.look.z - z) : gapes ? Math.atan2(gapes.x - x, gapes.z - z) : !still && speed > 0.25 ? (pace > 0 && !a.scared ? Math.atan2(way.x, way.z) : Math.atan2(a.vel.x, a.vel.z)) : near && !over && (a.scared || (watches && a.doing !== 'sit')) ? Math.atan2(near.x - x, near.z - z) : a.walk || moved ? a.facing : a.spot.face;
-    a.facing += angDiff(a.facing, face) * (1 - Math.exp(-(rides ? 5 : a.scared ? 12 : 7) * dt));
+    const turns = pass ? returning ? a.spot.face : pass.face : face;
+    a.facing += angDiff(a.facing, turns) * (1 - Math.exp(-(rides ? 5 : a.scared ? 12 : 7) * dt));
     // (who carries something has it with them all day: it goes nowhere when they stop)
     a.job = a.doing === 'sit' ? 'sit' : (!a.walk && still && !moved && !a.scared && a.spot.job) || (rides && still ? 'astride' : who.carries ?? null);
     if (!who.carries && a.job !== 'kite' && a.doing !== 'sit') {
@@ -498,7 +520,47 @@ export class Crowd {
   private parts(a: Person, p: Post, w: World): void {
     if (Math.abs(w.hero.y - a.pos.y) > 2) return; const x = p.x - w.hero.x, z = p.z - w.hero.z, d = Math.hypot(x, z), go = 0.95 - d; if (go > 0 && d > 0.01) { a.want.x += (x / d) * go; a.want.z += (z / d) * go; }
   }
-  private crowded(a: Person, x: number, z: number): boolean { for (const b of this.up) if (b !== a && Math.hypot((b.haven?.x ?? b.pos.x) - x, (b.haven?.z ?? b.pos.z) - z) < 0.6 && Math.abs(b.pos.y - a.pos.y) < 2) return true; return false; }
+  private crowded(a: Person, x: number, z: number): boolean {
+    for (const b of this.up) {
+      if (b === a || Math.abs(b.pos.y - a.pos.y) >= 2) continue;
+      const p = b.passage && b.passage.until > this.clock ? b.passage : b.haven ?? b.pos;
+      if ((p.x - x) ** 2 + (p.z - z) ** 2 < .36) return true;
+    }
+    return false;
+  }
+  private passing(a: Person, on: Vec, w: World): void {
+    const { hero, vel } = w, home = a.haven ?? on;
+    if (a.passage && (a.passage.underCover !== !!a.haven || this.clock > a.passage.until + 1.5)) a.passage = null;
+    if ((a.passage && this.clock <= a.passage.until) || this.clock < a.tryAfter || Math.abs(hero.y - a.pos.y) > 1.5) return;
+    const speed = Math.hypot(vel.x, vel.z);
+    if (speed < 3 || Math.hypot(home.x - a.pos.x, home.z - a.pos.z) > 1.5) return;
+    const ux = vel.x / speed, uz = vel.z / speed;
+    const dx = home.x - hero.x, dz = home.z - hero.z;
+    const seconds = (dx * ux + dz * uz) / speed, side = dz * ux - dx * uz;
+    const berth = w.berth ?? ASIDE;
+    // Begin when the runner's one-second forecast reaches our personal
+    // space, before the ordinary avoidance would cause an abrupt dodge.
+    if (seconds < 0 || Math.abs(side) >= berth || (Math.max(0, seconds - 1) * speed) ** 2 + side ** 2 >= berth ** 2) return;
+    // Stay on the side already chosen. When the way is dead ahead, try both.
+    // A narrow awning may only have room for a half step. Never step into
+    // the wet, off the ledge, over a rail or into another customer's spot.
+    const first = Math.abs(side) > .08 ? Math.sign(side) : a.who.seed % 2 ? 1 : -1;
+    a.tryAfter = this.clock + .22;
+    for (const s of Math.abs(side) < .2 ? [first, -first] : [first]) {
+      for (const width of [berth + .08, berth * .89, berth * .82]) {
+        const shift = s * width - side;
+        if (shift * s < .06) continue;
+        const x = home.x - uz * shift, z = home.z + ux * shift;
+        if (a.haven && !w.dry?.({ x, y: a.pos.y, z })) continue;
+        const y = w.feel(a.pos, x, z);
+        if (y === null || Math.abs(y - a.pos.y) > .23 || this.crowded(a, x, z)) continue;
+        const face = Math.atan2(-ux + s * uz * .65, -uz - s * ux * .65);
+        a.passage = { x, z, face, began: this.clock, until: this.clock + seconds + clamp(4.7 / speed, .5, .86), underCover: !!a.haven };
+        a.asked.x = NaN;
+        return;
+      }
+    }
+  }
   private rise(a: Person, dt: number): void {
     const { stops } = a.who, { walk, fore } = a, to = stops[(a.i + 1) % stops.length].spot;
     let seat: Spot | null = null, want = 0;
