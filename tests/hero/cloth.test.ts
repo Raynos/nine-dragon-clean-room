@@ -27,6 +27,18 @@ interface Worst { pin: number; row: number; side: number; long: number; inside: 
 const worst = (): Worst => ({ pin: 0, row: 0, side: 0, long: 0, inside: 0 });
 const KEYS = Object.keys(worst()) as (keyof Worst)[];
 
+it('returns just the departing actor’s cloth sheet with the shape', () => {
+  const { params, seed, outfit } = CAST.girl;
+  const [a, b] = [0, 1].map(() => create(params, seed, 'npc', { outfit, face: new THREE.Texture() }));
+  const sheet = a.clothGPU!.tex, shared = ClothGPU.anybody().tex, freed: THREE.Texture[] = [];
+  const returned = ({ target }: { target: THREE.Texture }) => freed.push(target);
+  for (const tex of [sheet, b.clothGPU!.tex, shared]) tex.addEventListener('dispose', returned);
+  const cloth = a.meshes.find((m) => m.name === 'cloth') as THREE.Mesh;
+  cloth.geometry.dispose();
+  for (const tex of [sheet, b.clothGPU!.tex, shared]) tex.removeEventListener('dispose', returned);
+  expect(freed.length).toBe(1); expect(freed[0]).toBe(sheet);
+});
+
 it('uses one cloth material for everybody’s sheets and reads each sheet’s normal rows', () => {
   const { params, seed, outfit } = CAST.girl, face = new THREE.Texture(), other = new THREE.Texture();
   const scarf = create(params, seed, 'npc', { outfit, face });

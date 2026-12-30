@@ -370,6 +370,7 @@ export function* creating(...[params = {}, seed = 1, tier = 'hero', opts = {}]: 
     const cm = heroMaterial({ cloth: true, courier: W.courier });
     hero.uniforms.push(cm.uniforms);
     const mesh = new THREE.Mesh(cloth.toGeometry(), cm.material); mesh.userData.own = cm.uniforms; mesh.userData.mine = hero.clothGPU.mine;
+    leavesWith(mesh.geometry, hero.clothGPU.tex);
     mesh.name = 'cloth'; mesh.castShadow = mesh.receiveShadow = true; onceDrawn(mesh, hero.ball); mesh.userData.lit = hero.lit; mesh.userData.neon = hero.neon; mesh.userData.gone = hero.gone;
     hero.group.add(mesh); hero.meshes.push(mesh); hero.triangles += cloth.tris;
   }
@@ -391,7 +392,7 @@ export function* creating(...[params = {}, seed = 1, tier = 'hero', opts = {}]: 
 }
 
 /** (by itself out here: a listener made in create() would keep all that create() had in its hands, clothes and head as they were built, 3 MB a body for as long as he stands) */
-function leavesWith(g: THREE.BufferGeometry, face: THREE.Texture): void { g.addEventListener('dispose', () => { face.dispose(); }); }
+function leavesWith(g: THREE.BufferGeometry, map: THREE.Texture): void { g.addEventListener('dispose', () => { map.dispose(); }); }
 
 /** all of `b` into `a` */
 function join(a: Geo, b: Geo) {
