@@ -304,7 +304,14 @@ export class Dress {
   casts(plain: ShadeInTurns): void {
     const { shade } = this.air.hours;
     plain.around = this.shades.bind(this);
-    if (shade) shade.around = plain.around;
+    if (shade && shade !== plain) {
+      shade.around = plain.around;
+      // Both are directional. Three uses the same depth shader, but a new
+      // override material meant building a second set of render objects for
+      // the whole street in one frame. The city owns the shared material.
+      // Each sun still has its own camera, texture, matrix and draw turn.
+      shade.getShadowMaterial = () => plain.getShadowMaterial();
+    }
   }
   private shades(on: boolean): void {
     for (const q of this.all.values()) if (typeof q !== 'string') {

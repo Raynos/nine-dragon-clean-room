@@ -1,4 +1,6 @@
 import { expect, test } from 'vitest';
+import * as THREE from 'three/webgpu';
+import { ShadeInTurns } from '../../src/draw/shade-turns';
 import { Day } from '../../pages/city/day';
 import { Dress } from '../../src/zone/city/dress';
 
@@ -20,4 +22,23 @@ test.each([false, true])('the plain city sun uses the district shadow ranges, al
   tile.out = true;
   day.shade.around!(true); day.shade.around!(false);
   expect(ranges).toEqual([[108, 72], [0, 108], [108, 72], [0, 0]]);
+});
+
+test("the two directional maps share the city's depth material and keep separate cameras", () => {
+  const day = new THREE.DirectionalLight(), district = new THREE.DirectionalLight();
+  const city = new ShadeInTurns(day), street = new ShadeInTurns(district);
+  const dress = Object.assign(Object.create(Dress.prototype) as object, {
+    air: { hours: { shade: street } },
+  }) as unknown as Dress;
+  dress.casts(city);
+  expect(day.shadow).not.toBe(district.shadow);
+  expect(day.shadow.camera).not.toBe(district.shadow.camera);
+  const material = city.getShadowMaterial();
+  expect(street.getShadowMaterial()).toBe(material);
+  let releases = 0;
+  material.addEventListener('dispose', () => { releases++; });
+  street.dispose();
+  expect(releases).toBe(0);
+  city.dispose();
+  expect(releases).toBe(1);
 });

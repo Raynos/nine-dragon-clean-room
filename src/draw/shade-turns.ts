@@ -26,7 +26,7 @@ export function tooSmall(o: THREE.Object3D, at: THREE.Vector3): boolean {
 
 type Sun = THREE.DirectionalLight; type Draw = (object: THREE.Object3D, ...rest: unknown[]) => void; type SetDraw = Parameters<THREE.WebGPURenderer['setRenderObjectFunction']>[0];
 interface Frame { renderer: THREE.WebGPURenderer; frameId: number }
-const Base = THREE.ShadowNode as unknown as new (light: THREE.Light, shadow?: THREE.LightShadow | null) => THREE.Node & { renderShadow(frame: Frame): void };
+const Base = THREE.ShadowNode as unknown as new (light: THREE.Light, shadow?: THREE.LightShadow | null) => THREE.Node & { renderShadow(frame: Frame): void; getShadowMaterial(): THREE.NodeMaterial };
 
 const waits = new WeakSet<THREE.LightShadow>(); let busy = -1;
 export function inTurns(sun: Sun): void { if (!sun.shadow.needsUpdate) waits.add(sun.shadow); sun.shadow.needsUpdate = true; }
