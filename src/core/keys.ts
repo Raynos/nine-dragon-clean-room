@@ -31,8 +31,9 @@ export function rebind(keys: Keys, deed: Deed, code: string): Deed | null {
 
 /** these came later than the others: keys kept before them say nothing of them */
 const NEWER: readonly Deed[] = ['fly', 'map', 'character', 'bag', 'log', 'parry', 'nextRanged', 'rise', 'reversal', 'sweep', 'ultimate', 'view', 'photo'];
-/** Spare keys for migrating bindings made before these actions were added. */
-const SPARE = [...[...'GHLNTUXYZBO'].map((k) => `Key${k}`), ...[...'234567890'].map((k) => `Digit${k}`)];
+/** Prefer the old spares. If every one has already been bound, a
+ * collision leaves at least one of the distinct default keys free. */
+const SPARE = [...[...'GHLNTUXYZBO'].map((k) => `Key${k}`), ...[...'234567890'].map((k) => `Digit${k}`), ...Object.values(USUAL)];
 /** What was kept, as far as it can be believed: one key each, and no key twice. A newer deed has its usual key, or a free one when the player has given that away */
 export function readKeys(raw: unknown): Keys {
   const kept = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {}, out = { ...USUAL }, has = (d: Deed): boolean => typeof kept[d] === 'string' && !taken(kept[d] as string);

@@ -18,6 +18,17 @@ it('adds the shutter to old controls without giving away a favourite key', () =>
   expect(padAction(7,true,false)).toBe('fire');
 });
 
+it('finds a free key when an old layout has used every spare', () => {
+  const actions = Object.keys(USUAL).filter(name => name !== 'photo');
+  const letters = [...'GHLNTUXYZBOCADEFS'].map(k => 'Key' + k);
+  const layout = [...letters, ...[...'234567890'].map(k => 'Digit' + k)];
+  const old = Object.fromEntries(actions.map((name,i) => [name,layout[i]]));
+  const { photo, ...rest } = readKeys(old);
+  expect(rest).toEqual(old);
+  expect(photo).toBeTruthy();
+  expect(layout).not.toContain(photo);
+});
+
 it('has a local shutter and winding lever even on a cold cache', () => {
   const [bank] = RECORDED.shutter!;
   expect(takes('effects',bank)).toHaveLength(2);

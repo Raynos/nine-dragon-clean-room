@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Input } from '../src/core/input';
-import { USUAL } from '../src/core/keys';
+import { rebind, USUAL } from '../src/core/keys';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -67,12 +67,16 @@ describe('ownership of physical controls', () => {
   });
   it('uses the chosen keys and look settings on mouse, touch and gamepad without scaling twice', () => {
     const { input, key, event, win, lock, pad } = harness();
-    const controls = { keys: { ...USUAL, forward: 'KeyB' }, turn: .5, invert: true };
+    const controls = { keys: { ...USUAL }, turn: .5, invert: true };
+    expect(rebind(controls.keys, 'forward', 'KeyB')).toBe('photo');
     const turn = { x: 0, y: 0 };
     input.controls(controls);
-    key('KeyW', true); input.update(1);
+    key('KeyW', true); input.update(1/60);
     expect(input.move.y).toBe(0);
-    key('KeyB', true); input.controls(controls); input.update(2);
+    expect(input.consume('photo')).toBe(true);
+    key('KeyW', false);
+    key('KeyB', true); input.controls(controls); input.update(2/60);
+    expect(input.consume('photo')).toBe(false);
     expect(input.move.y).toBe(1);
     lock(true); event(win, 'mousemove', { movementX: 10, movementY: 20 }); input.consumeLook(turn);
     expect(turn.x).toBeCloseTo(.0115);
