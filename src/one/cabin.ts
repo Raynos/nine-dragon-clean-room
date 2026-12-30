@@ -17,6 +17,7 @@ import { partsOf } from '../yard/parts';
 import { Standing, headed, shot } from './standing';
 import { Wire } from './wire';
 import { Tubes } from './tubes';
+import { pailGlance } from './pail-glance';
 
 export const PLACES = {
   /** during the talk, and after it */
@@ -40,6 +41,7 @@ export class Cabin implements Extra {
   private readonly tubes = new Tubes();
   private readonly origin = new THREE.Vector3();
   private readonly hand = new THREE.Vector3();
+  private glancing: Vec | null = null;
   readonly ho: Standing; readonly all: Standing[]; /** Both speakers are ready before the lens enters */ private readonly faced: Promise<void[]>; private open = false;
   private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>, actors: readonly (() => Standing)[]) {
     const him = () => game.hero.pos;
@@ -50,7 +52,7 @@ export class Cabin implements Extra {
     for (const [s, who] of [[this.ho, 'ho'], [this.all[1], 'sergeant']] as const) s.speaks = () => says('m1/bucket', game.line) === who;
     const young = this.ho, chief = this.all[1];
     this.pail = young.body.sockets.gripL.children.find(o => o.userData.level);
-    young.looks = () => !this.open && game.line === 'other' && chief.spoken > .06 && chief.spoken < .54 ? chief.pos : him();
+    young.looks = () => this.glancing ?? (!this.open && game.line === 'other' && chief.spoken > .06 && chief.spoken < .54 ? chief.pos : him());
     young.feels = () => {
       if (this.open) return null;
       if (game.line === 'evening') {
@@ -92,7 +94,7 @@ export class Cabin implements Extra {
   /** the talk is over: everybody makes room. `now`: they have already */
   room(now = false): void {
     if (this.open && !now) return; this.open = true; this.ho.bears = null; this.people.back(now); const { ho, sergeant } = PLACES;
-    this.ho.gesture = null; this.ho.st.gaze = null;
+    this.ho.gesture = null; this.ho.st.gaze = null; this.glancing = null;
     for (const [s, to] of [[this.ho, ho[1]], [this.all[1], sergeant[1]]] as const) if (now) s.put(to.x, to.z, to.facing); else s.goes(to.x, to.z, to.facing);
   }
   /** (he stands on the roof: nobody sees them any more, and they are gone) */
@@ -138,7 +140,9 @@ export class Cabin implements Extra {
       // The eyes lead the hand on "in the bucket", returning to Ren on
       // "please". Advance the arms by the take, preserving the body sway.
       ho.gesture = asks ? .15 * t + .78 * smooth(.65, .78, t) + .79 * smooth(.85, .99, t) : null;
-      ho.st.gaze = asks && t > .64 && t < .84 ? { x: ho.pos.x + .25, y: ho.pos.y + 1.26, z: ho.pos.z + .74 } : null;
+      const { aisle } = this.people;
+      const glance = asks ? pailGlance(t, hero.pos, aisle.young, aisle.pail) : null;
+      this.glancing = glance?.head ?? null; ho.st.gaze = glance?.eyes ?? null;
     }
     // (nobody fills the picture when he turns round among them)
     if (this.open) for (const s of this.all) { const was = this.out.has(s), is = inWay(camera.position, hero.pos, s.pos, was); if (is !== was) { s.hide(is); if (is) this.out.add(s); else this.out.delete(s); } }
