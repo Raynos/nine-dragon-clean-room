@@ -58,6 +58,7 @@ export class BodySounds {
   private taut = false;
   private planted = 3; private settle = 0;
   private readonly swing = { L:0, R:0 };
+  private sink = 0;
   private readonly last: Vec3;
   private readonly effort: Effort;
   private readonly climb: ClimbSounds;
@@ -75,7 +76,7 @@ export class BodySounds {
 
   /** On the first grounded picture the airborne legs may still be tucked up
    * or left at the take-off. The capsule already knows where it landed. */
-  private contact(foot: FootPlants[Side], side: Side, speed: number, load: number, drop: number, onStep?: (event: Footfall) => void): void {
+  private contact(foot: FootPlants[Side], side: Side, speed: number, load: number, drop: number, onStep?: (event: Footfall) => void, sink = 0): void {
     const { hero: h, out } = this, landing = drop > 0;
     const at = landing && !foot.planted ? h.pos : foot;
     const { x, z } = at, from = at.y + .15;
@@ -91,7 +92,8 @@ export class BodySounds {
     const change = landing ? 0 : (foot.fy ?? foot.y) - foot.y;
     const brake = foot.down ? Math.sqrt(clamp((change - .04) / 1.1, 0, 1)) : 0;
     const climb = foot.up ? Math.sqrt(clamp((-change - .04) / 1.1, 0, 1)) : 0;
-    const strength = clamp(landing ? .59 + .085 * drop + .3 * load : .24 + .064 * speed + .35 * load + .23 * brake + .045 * climb, 0, 1);
+    const strike = sink ? .29 + .103*sink : .59 + .085*drop;
+    const strength = clamp(landing ? strike + .3 * load : .24 + .064 * speed + .35 * load + .23 * brake + .045 * climb, 0, 1);
     // The same contact drives the street even with the sound switched off.
     onStep?.({ pos, side, surface, wet, strength, landing, speed, facing: h.facing ?? Math.atan2(h.vel.x, h.vel.z) });
     const pitch = (side === 'L' ? 1.015 : .985) - .18 * load - (landing ? .1 : 0) - .085 * brake + .035 * climb;
@@ -221,15 +223,21 @@ export class BodySounds {
       this.steel = Math.max(this.steel, exposed);
     }
     this.settle -= dt;
+    // The umbrella takes the long drop. On the first grounded tick,
+    // downward velocity has already been replaced by the ground stick.
+    // Keep just the last unsupported speed for his knees and soles.
+    const sink = !cut && h.grounded && this.sink>.65 ? this.sink : 0;
+    this.sink = !cut && !h.grounded && h.st==='glide' ? Math.max(0,-h.vel.y) : 0;
     // He falls from the highest point since he last had hold of something.
     let landing = 0;
     if (falls) this.top = Math.max(this.top, h.pos.y);
     else {
-      const drop = this.top - h.pos.y;
-      if (h.grounded && !this.down && drop > (hauled ? .16 : .4)) {
+      const drop = sink ? sink*sink/(2*M.gravityDown) : this.top - h.pos.y;
+      if (h.grounded && !this.down && (sink || drop > (hauled ? .16 : .4))) {
         landing = drop;
         const hard = drop > HARD || load > .2;
-        out.play(hard ? 'land_heavy' : 'land', { volume: drop > HARD ? 1 : Math.min(1, .5 + .12 * drop + .4 * load) });
+        const level = sink ? .16 + .117*sink : .5 + .12*drop;
+        out.play(hard ? 'land_heavy' : 'land', { volume: drop > HARD ? 1 : Math.min(1, level + .4 * load) });
         this.left = .6; this.settle = .11;
       }
       this.top = h.pos.y;
@@ -250,7 +258,7 @@ export class BodySounds {
       this.contact({ ...climb.lead, planted: true }, 'R', plant, load, 0, onStep);
       this.settle = .11;
     } else if (feet && !cut && (landing || (changed && walking && speed > .4))) {
-      this.contact(feet[side], side, speed, load, landing, onStep);
+      this.contact(feet[side], side, speed, load, landing, onStep, sink);
     }
     this.climb.update(h, dt, !!cut, climb);
     if ((feet === undefined && h.grounded && h.st === 'move' && pace > 1) || (h.st === 'wallrun' && !cut && !climb)) {

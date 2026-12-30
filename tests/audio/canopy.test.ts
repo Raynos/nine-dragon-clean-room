@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { BodySounds, type Moves } from '../../src/audio/body-sounds';
+import { BodySounds, type Footfall, type Moves } from '../../src/audio/body-sounds';
 import type { PlayOpts, SfxId } from '../../src/audio/types';
 import { RECORDED } from '../../src/audio/recorded';
 import { RECIPES } from '../../src/audio/sfx';
@@ -22,6 +22,38 @@ function rig(hz: number, wet = false) {
   };
   return { body, h, hold, count: (id: SfxId) => events.filter(e => e.id === id) };
 }
+
+it.each([20,30,60])('lands from a glide on one wet tile even without forward motion at %i Hz', hz => {
+  const land = (sink: number, cut = false) => {
+    const r = rig(hz), feet = {
+      L: { x:-4.17, y:255.09, z:11.95, planted:false },
+      R: { x:-3.84, y:255.04, z:12.19, planted:false },
+    };
+    r.h.place = { phys: { below: (_x,y) => ({ floor:'wet', t:y-255 }) } };
+    const hits: Footfall[] = [];
+    const frame = () => r.body.update(1/hz,feet,e => hits.push(e));
+    r.h.vel.y = -sink;
+    for (let i=0;i<hz;i++) frame();
+    if (cut) r.body.update(1/hz,null);
+    r.h.st = 'move'; r.h.grounded = true; r.h.vel.y = -2;
+    feet.R.planted = true;
+    frame();
+    feet.L.planted = true;
+    for (let i=0;i<hz;i++) frame();
+    return { hits, taps:r.count('step_wet'), land:r.count('land') };
+  };
+  const light = land(1.2), normal = land(2.6), fast = land(4.2);
+  expect(normal.hits).toMatchObject([{side:'R',landing:true,surface:'wet',pos:{x:-3.84,y:255,z:12.19}}]);
+  expect(normal.taps).toHaveLength(1);
+  expect(normal.land).toHaveLength(1);
+  expect(normal.taps[0].o?.pos).toEqual(normal.hits[0].pos);
+  expect(normal.hits[0].strength).toBeGreaterThan(light.hits[0].strength+.07);
+  expect(fast.hits[0].strength).toBeGreaterThan(normal.hits[0].strength+.07);
+  expect(light.land[0].o!.volume!).toBeLessThan(normal.land[0].o!.volume!);
+  expect(fast.land[0].o!.volume!).toBeGreaterThan(normal.land[0].o!.volume!);
+  expect(land(2.6,true).hits).toHaveLength(0);
+  expect(land(0).hits).toHaveLength(0);
+});
 
 it('hears the silk at landing and the crook at the left hip only when it reaches the sash', () => {
   for (const cancel of [false, true]) {
