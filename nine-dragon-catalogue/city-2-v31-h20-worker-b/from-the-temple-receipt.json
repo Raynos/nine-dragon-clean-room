@@ -1,0 +1,67 @@
+{
+  "source": "golden/from-the-temple",
+  "exactSourceCamera": [
+    14.1,
+    260.8,
+    142.1
+  ],
+  "target": [
+    3.552196569138051,
+    258.848342004817,
+    125.21998596405396
+  ],
+  "fov": 52,
+  "sourceTriangles": 609808,
+  "contextCells": 129,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 18,
+  "trialTargetVisiblePixels": 18,
+  "stockVisibleOwnerFaces": 3,
+  "trialVisibleOwnerFaces": 3,
+  "exactGuardScreenPixels": 17,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 17,
+  "fullFrameSignificantChangePixels": 0,
+  "fullFrameSignificantChangePercent": 0.0,
+  "recessGeomPixels": 0,
+  "visibleGeomPixelsByDesign": {
+    "02-thin-lower-vaulted-wall-stringer": 0,
+    "03-thin-upper-bastion-drain-spine": 0,
+    "19-compact-deep-phase72-courtyard-bays": 0,
+    "04-tall-thin-utility-core-reveal": 0,
+    "05-narrow-deep-cottage-entrance-rebate": 0,
+    "01-long-cloister-backwall-ribs": 0,
+    "21-upper-phase73-low-stair-home": 0,
+    "13-foundry-deep-phase66-gallery-shell": 0,
+    "09-foundry-low-heavy-wall-plinth": 0,
+    "12-foundry-phase64-court-dado": 0,
+    "07-foundry-tall-backwall-rainscreen": 0,
+    "08-foundry-ultrathin-wall-shallow-channel": 0,
+    "06-foundry-medium-backwall-bracket-course": 0,
+    "11-foundry-narrow-occupied-gallery": 0,
+    "10-foundry-tall-heavy-wall-spandrel": 0,
+    "14-foundry-low-phase68-pier-cassette": 0,
+    "17-mid-rise-broad-court-shaft": 0,
+    "18-lower-short-home-basement-fascia": 0,
+    "20-upper-phase72-mid-gallery-weathercap": 0,
+    "15-upper-deep-single-floor-weather-course": 0,
+    "16-upper-shallow-single-floor-pier-apron": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "12": 10,
+    "15": 4,
+    "63": 4
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "12": 10,
+    "15": 4,
+    "63": 4
+  },
+  "occlusionTransitionPixels": 0,
+  "offTargetNativePositionAndRGBBitExactPixels": 575982,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

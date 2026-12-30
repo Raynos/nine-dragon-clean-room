@@ -1,0 +1,64 @@
+{
+  "source": "zone/hanging-village",
+  "exactSourceCamera": [
+    -177.40234479813813,
+    360.4693534895098,
+    -126.72115743136382
+  ],
+  "target": [
+    -167.49966411072242,
+    357.6858914703085,
+    -109.56921134962872
+  ],
+  "fov": 52,
+  "sourceTriangles": 795402,
+  "contextCells": 146,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 507,
+  "trialTargetVisiblePixels": 507,
+  "stockVisibleOwnerFaces": 4,
+  "trialVisibleOwnerFaces": 4,
+  "exactGuardScreenPixels": 412,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 412,
+  "fullFrameSignificantChangePixels": 0,
+  "fullFrameSignificantChangePercent": 0.0,
+  "recessGeomPixels": 2,
+  "visibleGeomPixelsByDesign": {
+    "14-village-tall-broad-occupied-shaft": 0,
+    "13-village-tall-thin-occupied-spine": 2,
+    "01-bridge-thin-deep-backwall-ribs": 0,
+    "11-compact-narrow-multi-storey-house": 0,
+    "15-compact-6m-harbour-terrace": 0,
+    "16-broad-6m-harbour-terrace": 0,
+    "04-narrow-phase80-tall-backwall-spine": 0,
+    "09-short-courtyard-spandrel": 0,
+    "10-tall-courtyard-cassette": 0,
+    "06-square-9m-home-plinth": 0,
+    "07-square-tall-court-jambs": 0,
+    "05-high-square-occupied-piers": 0,
+    "08-bridge-mid-housing-cassette": 0,
+    "02-low-broad-backwall-recess": 0,
+    "03-wide-coffered-backwall-bank": 0,
+    "12-short-stair-side-house": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "0": 101,
+    "4": 19,
+    "7": 345,
+    "99": 42
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "0": 101,
+    "4": 19,
+    "7": 345,
+    "99": 42
+  },
+  "occlusionTransitionPixels": 0,
+  "offTargetNativePositionAndRGBBitExactPixels": 1023493,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

@@ -1,0 +1,4302 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "totalHousing": 8857,
+  "novelEligibleWholeOwners": 6347,
+  "originalClosedAddressAssociations": 42663,
+  "sourceWholeUprightM2": 680087.01,
+  "sourceGroups": 1991,
+  "currentRejoinedObservedOwners": 205,
+  "currentRejoinedAuthoredObservedOwners": 187,
+  "exclusions": {
+    "nonhousing shader lane": 137,
+    "prior exact/physical/held evidence": 1926,
+    "native whole hold": 122,
+    "no exact closed register association": 312,
+    "cut/size mismatch": 13
+  },
+  "authoredAnchorGroups": [
+    {
+      "sourceGroup": "477",
+      "owners": 1,
+      "sourceUprightM2": 237.6,
+      "rawClosedAddresses": 9,
+      "authoredClearWallSamples": 298,
+      "allClearWallSamples": 298,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "radio-lane": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2538",
+      "owners": 1,
+      "sourceUprightM2": 172.92,
+      "rawClosedAddresses": 4,
+      "authoredClearWallSamples": 278,
+      "allClearWallSamples": 278,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "493",
+      "owners": 1,
+      "sourceUprightM2": 345.6,
+      "rawClosedAddresses": 29,
+      "authoredClearWallSamples": 258,
+      "allClearWallSamples": 258,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "radio-lane": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3764",
+      "owners": 1,
+      "sourceUprightM2": 133.06,
+      "rawClosedAddresses": 6,
+      "authoredClearWallSamples": 248,
+      "allClearWallSamples": 248,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1889",
+      "owners": 1,
+      "sourceUprightM2": 2056.19,
+      "rawClosedAddresses": 169,
+      "authoredClearWallSamples": 246,
+      "allClearWallSamples": 246,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3762",
+      "owners": 1,
+      "sourceUprightM2": 123.7,
+      "rawClosedAddresses": 10,
+      "authoredClearWallSamples": 240,
+      "allClearWallSamples": 240,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1370",
+      "owners": 3,
+      "sourceUprightM2": 236.94,
+      "rawClosedAddresses": 17,
+      "authoredClearWallSamples": 226,
+      "allClearWallSamples": 226,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1895",
+      "owners": 1,
+      "sourceUprightM2": 1936.62,
+      "rawClosedAddresses": 166,
+      "authoredClearWallSamples": 224,
+      "allClearWallSamples": 224,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2068",
+      "owners": 1,
+      "sourceUprightM2": 654.74,
+      "rawClosedAddresses": 58,
+      "authoredClearWallSamples": 218,
+      "allClearWallSamples": 218,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3763",
+      "owners": 1,
+      "sourceUprightM2": 124.05,
+      "rawClosedAddresses": 12,
+      "authoredClearWallSamples": 213,
+      "allClearWallSamples": 213,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2696",
+      "owners": 1,
+      "sourceUprightM2": 273.69,
+      "rawClosedAddresses": 15,
+      "authoredClearWallSamples": 210,
+      "allClearWallSamples": 221,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "engine-row": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "498",
+      "owners": 1,
+      "sourceUprightM2": 349.44,
+      "rawClosedAddresses": 21,
+      "authoredClearWallSamples": 198,
+      "allClearWallSamples": 198,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "lantern-terrace": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2779",
+      "owners": 1,
+      "sourceUprightM2": 427.28,
+      "rawClosedAddresses": 48,
+      "authoredClearWallSamples": 196,
+      "allClearWallSamples": 196,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "dragon-gate": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2074",
+      "owners": 1,
+      "sourceUprightM2": 289.55,
+      "rawClosedAddresses": 23,
+      "authoredClearWallSamples": 193,
+      "allClearWallSamples": 193,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "sign-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "495",
+      "owners": 1,
+      "sourceUprightM2": 669.6,
+      "rawClosedAddresses": 63,
+      "authoredClearWallSamples": 191,
+      "allClearWallSamples": 191,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "lantern-terrace": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1910",
+      "owners": 1,
+      "sourceUprightM2": 2021.63,
+      "rawClosedAddresses": 168,
+      "authoredClearWallSamples": 189,
+      "allClearWallSamples": 189,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "490",
+      "owners": 1,
+      "sourceUprightM2": 677.04,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 185,
+      "allClearWallSamples": 185,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "lantern-terrace": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1366",
+      "owners": 3,
+      "sourceUprightM2": 277.18,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 181,
+      "allClearWallSamples": 181,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "260",
+      "owners": 1,
+      "sourceUprightM2": 83.52,
+      "rawClosedAddresses": 8,
+      "authoredClearWallSamples": 176,
+      "allClearWallSamples": 176,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2592",
+      "owners": 1,
+      "sourceUprightM2": 1830.4,
+      "rawClosedAddresses": 98,
+      "authoredClearWallSamples": 165,
+      "allClearWallSamples": 165,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "four-towers": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "474",
+      "owners": 1,
+      "sourceUprightM2": 345.6,
+      "rawClosedAddresses": 21,
+      "authoredClearWallSamples": 157,
+      "allClearWallSamples": 157,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "radio-lane": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2659",
+      "owners": 2,
+      "sourceUprightM2": 255.24,
+      "rawClosedAddresses": 15,
+      "authoredClearWallSamples": 154,
+      "allClearWallSamples": 154,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 2,
+      "sourceLocationCounts": {
+        "unassigned": 2
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3487",
+      "owners": 1,
+      "sourceUprightM2": 123.44,
+      "rawClosedAddresses": 10,
+      "authoredClearWallSamples": 143,
+      "allClearWallSamples": 143,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "engine-row": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "259",
+      "owners": 1,
+      "sourceUprightM2": 83.52,
+      "rawClosedAddresses": 8,
+      "authoredClearWallSamples": 141,
+      "allClearWallSamples": 141,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2561",
+      "owners": 1,
+      "sourceUprightM2": 143.0,
+      "rawClosedAddresses": 14,
+      "authoredClearWallSamples": 138,
+      "allClearWallSamples": 138,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "engine-row": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3758",
+      "owners": 1,
+      "sourceUprightM2": 68.71,
+      "rawClosedAddresses": 5,
+      "authoredClearWallSamples": 137,
+      "allClearWallSamples": 137,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3752",
+      "owners": 1,
+      "sourceUprightM2": 68.6,
+      "rawClosedAddresses": 8,
+      "authoredClearWallSamples": 135,
+      "allClearWallSamples": 135,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2564",
+      "owners": 1,
+      "sourceUprightM2": 143.0,
+      "rawClosedAddresses": 8,
+      "authoredClearWallSamples": 133,
+      "allClearWallSamples": 152,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "engine-row": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1665",
+      "owners": 8,
+      "sourceUprightM2": 1341.52,
+      "rawClosedAddresses": 42,
+      "authoredClearWallSamples": 123,
+      "allClearWallSamples": 123,
+      "exactDimensionPhaseSignatures": 4,
+      "knownAuthoredOwnerCount": 2,
+      "sourceLocationCounts": {
+        "riverside": 8
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2666",
+      "owners": 1,
+      "sourceUprightM2": 1997.46,
+      "rawClosedAddresses": 146,
+      "authoredClearWallSamples": 118,
+      "allClearWallSamples": 118,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "station-road": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1365",
+      "owners": 3,
+      "sourceUprightM2": 277.18,
+      "rawClosedAddresses": 18,
+      "authoredClearWallSamples": 114,
+      "allClearWallSamples": 114,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1892",
+      "owners": 1,
+      "sourceUprightM2": 1685.98,
+      "rawClosedAddresses": 157,
+      "authoredClearWallSamples": 110,
+      "allClearWallSamples": 110,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "467",
+      "owners": 1,
+      "sourceUprightM2": 677.04,
+      "rawClosedAddresses": 49,
+      "authoredClearWallSamples": 110,
+      "allClearWallSamples": 110,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "dragon-gate": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2061",
+      "owners": 1,
+      "sourceUprightM2": 655.24,
+      "rawClosedAddresses": 54,
+      "authoredClearWallSamples": 105,
+      "allClearWallSamples": 105,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1369",
+      "owners": 3,
+      "sourceUprightM2": 275.16,
+      "rawClosedAddresses": 17,
+      "authoredClearWallSamples": 102,
+      "allClearWallSamples": 102,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2062",
+      "owners": 1,
+      "sourceUprightM2": 543.6,
+      "rawClosedAddresses": 49,
+      "authoredClearWallSamples": 101,
+      "allClearWallSamples": 101,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2066",
+      "owners": 1,
+      "sourceUprightM2": 497.76,
+      "rawClosedAddresses": 44,
+      "authoredClearWallSamples": 99,
+      "allClearWallSamples": 99,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1268",
+      "owners": 3,
+      "sourceUprightM2": 238.08,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 98,
+      "allClearWallSamples": 98,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "rope-street": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1260",
+      "owners": 3,
+      "sourceUprightM2": 271.65,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 97,
+      "allClearWallSamples": 97,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "rope-street": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1205",
+      "owners": 3,
+      "sourceUprightM2": 242.55,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 96,
+      "allClearWallSamples": 96,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "rope-street": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1265",
+      "owners": 3,
+      "sourceUprightM2": 247.58,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 92,
+      "allClearWallSamples": 92,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "rope-street": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1269",
+      "owners": 3,
+      "sourceUprightM2": 242.83,
+      "rawClosedAddresses": 17,
+      "authoredClearWallSamples": 92,
+      "allClearWallSamples": 92,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "rope-street": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2067",
+      "owners": 1,
+      "sourceUprightM2": 396.6,
+      "rawClosedAddresses": 34,
+      "authoredClearWallSamples": 91,
+      "allClearWallSamples": 91,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "249",
+      "owners": 1,
+      "sourceUprightM2": 153.12,
+      "rawClosedAddresses": 8,
+      "authoredClearWallSamples": 90,
+      "allClearWallSamples": 90,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "under-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1243",
+      "owners": 3,
+      "sourceUprightM2": 282.71,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 88,
+      "allClearWallSamples": 88,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "west-market": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1262",
+      "owners": 3,
+      "sourceUprightM2": 277.18,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 88,
+      "allClearWallSamples": 88,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "rope-street": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2101",
+      "owners": 1,
+      "sourceUprightM2": 278.35,
+      "rawClosedAddresses": 27,
+      "authoredClearWallSamples": 84,
+      "allClearWallSamples": 84,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "goodnight-bridge-west": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1258",
+      "owners": 3,
+      "sourceUprightM2": 271.65,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 84,
+      "allClearWallSamples": 84,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "rope-street": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1266",
+      "owners": 3,
+      "sourceUprightM2": 242.83,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 82,
+      "allClearWallSamples": 82,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "rope-street": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "497",
+      "owners": 1,
+      "sourceUprightM2": 237.6,
+      "rawClosedAddresses": 16,
+      "authoredClearWallSamples": 81,
+      "allClearWallSamples": 81,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "radio-lane": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "896",
+      "owners": 3,
+      "sourceUprightM2": 270.96,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 80,
+      "allClearWallSamples": 80,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3794",
+      "owners": 1,
+      "sourceUprightM2": 75.29,
+      "rawClosedAddresses": 8,
+      "authoredClearWallSamples": 79,
+      "allClearWallSamples": 79,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5051",
+      "owners": 34,
+      "sourceUprightM2": 1815.28,
+      "rawClosedAddresses": 123,
+      "authoredClearWallSamples": 74,
+      "allClearWallSamples": 74,
+      "exactDimensionPhaseSignatures": 34,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 34
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1722",
+      "owners": 1,
+      "sourceUprightM2": 230.48,
+      "rawClosedAddresses": 17,
+      "authoredClearWallSamples": 74,
+      "allClearWallSamples": 74,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3782",
+      "owners": 1,
+      "sourceUprightM2": 124.31,
+      "rawClosedAddresses": 10,
+      "authoredClearWallSamples": 70,
+      "allClearWallSamples": 70,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1229",
+      "owners": 3,
+      "sourceUprightM2": 242.83,
+      "rawClosedAddresses": 18,
+      "authoredClearWallSamples": 67,
+      "allClearWallSamples": 67,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "west-market": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3795",
+      "owners": 1,
+      "sourceUprightM2": 75.35,
+      "rawClosedAddresses": 10,
+      "authoredClearWallSamples": 65,
+      "allClearWallSamples": 65,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1232",
+      "owners": 3,
+      "sourceUprightM2": 277.18,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 64,
+      "allClearWallSamples": 64,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1255",
+      "owners": 3,
+      "sourceUprightM2": 271.65,
+      "rawClosedAddresses": 14,
+      "authoredClearWallSamples": 64,
+      "allClearWallSamples": 64,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1721",
+      "owners": 1,
+      "sourceUprightM2": 230.48,
+      "rawClosedAddresses": 18,
+      "authoredClearWallSamples": 62,
+      "allClearWallSamples": 62,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1179",
+      "owners": 3,
+      "sourceUprightM2": 281.42,
+      "rawClosedAddresses": 16,
+      "authoredClearWallSamples": 62,
+      "allClearWallSamples": 62,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1429",
+      "owners": 3,
+      "sourceUprightM2": 277.18,
+      "rawClosedAddresses": 12,
+      "authoredClearWallSamples": 62,
+      "allClearWallSamples": 62,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2605",
+      "owners": 1,
+      "sourceUprightM2": 226.8,
+      "rawClosedAddresses": 12,
+      "authoredClearWallSamples": 62,
+      "allClearWallSamples": 62,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "kite-roofs": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1702",
+      "owners": 1,
+      "sourceUprightM2": 230.48,
+      "rawClosedAddresses": 24,
+      "authoredClearWallSamples": 61,
+      "allClearWallSamples": 61,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "foundry-rolls": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1246",
+      "owners": 3,
+      "sourceUprightM2": 282.71,
+      "rawClosedAddresses": 18,
+      "authoredClearWallSamples": 61,
+      "allClearWallSamples": 61,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1063",
+      "owners": 3,
+      "sourceUprightM2": 273.43,
+      "rawClosedAddresses": 18,
+      "authoredClearWallSamples": 61,
+      "allClearWallSamples": 61,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1245",
+      "owners": 3,
+      "sourceUprightM2": 277.18,
+      "rawClosedAddresses": 17,
+      "authoredClearWallSamples": 61,
+      "allClearWallSamples": 61,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "250",
+      "owners": 1,
+      "sourceUprightM2": 153.12,
+      "rawClosedAddresses": 8,
+      "authoredClearWallSamples": 61,
+      "allClearWallSamples": 61,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "under-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1231",
+      "owners": 3,
+      "sourceUprightM2": 282.71,
+      "rawClosedAddresses": 16,
+      "authoredClearWallSamples": 60,
+      "allClearWallSamples": 60,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1238",
+      "owners": 3,
+      "sourceUprightM2": 282.71,
+      "rawClosedAddresses": 16,
+      "authoredClearWallSamples": 60,
+      "allClearWallSamples": 60,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3746",
+      "owners": 1,
+      "sourceUprightM2": 68.49,
+      "rawClosedAddresses": 3,
+      "authoredClearWallSamples": 60,
+      "allClearWallSamples": 60,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1228",
+      "owners": 3,
+      "sourceUprightM2": 242.83,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 59,
+      "allClearWallSamples": 59,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "west-market": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3798",
+      "owners": 1,
+      "sourceUprightM2": 146.01,
+      "rawClosedAddresses": 15,
+      "authoredClearWallSamples": 59,
+      "allClearWallSamples": 59,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3134",
+      "owners": 1,
+      "sourceUprightM2": 75.61,
+      "rawClosedAddresses": 8,
+      "authoredClearWallSamples": 59,
+      "allClearWallSamples": 59,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "west-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2606",
+      "owners": 1,
+      "sourceUprightM2": 498.0,
+      "rawClosedAddresses": 48,
+      "authoredClearWallSamples": 57,
+      "allClearWallSamples": 57,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "kite-roofs": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1098",
+      "owners": 3,
+      "sourceUprightM2": 282.71,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 57,
+      "allClearWallSamples": 57,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2098",
+      "owners": 1,
+      "sourceUprightM2": 236.55,
+      "rawClosedAddresses": 22,
+      "authoredClearWallSamples": 56,
+      "allClearWallSamples": 56,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "goodnight-bridge-west": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "906",
+      "owners": 3,
+      "sourceUprightM2": 281.98,
+      "rawClosedAddresses": 18,
+      "authoredClearWallSamples": 56,
+      "allClearWallSamples": 56,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "903",
+      "owners": 3,
+      "sourceUprightM2": 271.03,
+      "rawClosedAddresses": 17,
+      "authoredClearWallSamples": 56,
+      "allClearWallSamples": 56,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3135",
+      "owners": 1,
+      "sourceUprightM2": 72.11,
+      "rawClosedAddresses": 6,
+      "authoredClearWallSamples": 55,
+      "allClearWallSamples": 55,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "west-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3132",
+      "owners": 1,
+      "sourceUprightM2": 74.66,
+      "rawClosedAddresses": 4,
+      "authoredClearWallSamples": 55,
+      "allClearWallSamples": 55,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "west-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1101",
+      "owners": 3,
+      "sourceUprightM2": 276.54,
+      "rawClosedAddresses": 12,
+      "authoredClearWallSamples": 54,
+      "allClearWallSamples": 54,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1187",
+      "owners": 3,
+      "sourceUprightM2": 281.75,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 53,
+      "allClearWallSamples": 53,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1147",
+      "owners": 3,
+      "sourceUprightM2": 277.18,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 52,
+      "allClearWallSamples": 52,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "938",
+      "owners": 3,
+      "sourceUprightM2": 241.9,
+      "rawClosedAddresses": 17,
+      "authoredClearWallSamples": 52,
+      "allClearWallSamples": 52,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1230",
+      "owners": 3,
+      "sourceUprightM2": 282.71,
+      "rawClosedAddresses": 13,
+      "authoredClearWallSamples": 52,
+      "allClearWallSamples": 52,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1096",
+      "owners": 3,
+      "sourceUprightM2": 280.37,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 51,
+      "allClearWallSamples": 51,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1065",
+      "owners": 3,
+      "sourceUprightM2": 270.51,
+      "rawClosedAddresses": 14,
+      "authoredClearWallSamples": 51,
+      "allClearWallSamples": 51,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1723",
+      "owners": 1,
+      "sourceUprightM2": 230.48,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 50,
+      "allClearWallSamples": 50,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3797",
+      "owners": 1,
+      "sourceUprightM2": 75.46,
+      "rawClosedAddresses": 8,
+      "authoredClearWallSamples": 50,
+      "allClearWallSamples": 50,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1720",
+      "owners": 1,
+      "sourceUprightM2": 155.44,
+      "rawClosedAddresses": 6,
+      "authoredClearWallSamples": 50,
+      "allClearWallSamples": 50,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1428",
+      "owners": 3,
+      "sourceUprightM2": 247.58,
+      "rawClosedAddresses": 19,
+      "authoredClearWallSamples": 49,
+      "allClearWallSamples": 49,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3144",
+      "owners": 1,
+      "sourceUprightM2": 71.47,
+      "rawClosedAddresses": 5,
+      "authoredClearWallSamples": 49,
+      "allClearWallSamples": 233,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "west-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1112",
+      "owners": 3,
+      "sourceUprightM2": 276.09,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 48,
+      "allClearWallSamples": 48,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "905",
+      "owners": 3,
+      "sourceUprightM2": 278.41,
+      "rawClosedAddresses": 18,
+      "authoredClearWallSamples": 48,
+      "allClearWallSamples": 48,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "907",
+      "owners": 3,
+      "sourceUprightM2": 242.14,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 47,
+      "allClearWallSamples": 47,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "3783",
+      "owners": 1,
+      "sourceUprightM2": 111.75,
+      "rawClosedAddresses": 11,
+      "authoredClearWallSamples": 47,
+      "allClearWallSamples": 47,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1099",
+      "owners": 3,
+      "sourceUprightM2": 271.23,
+      "rawClosedAddresses": 20,
+      "authoredClearWallSamples": 45,
+      "allClearWallSamples": 45,
+      "exactDimensionPhaseSignatures": 2,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "941",
+      "owners": 3,
+      "sourceUprightM2": 276.54,
+      "rawClosedAddresses": 18,
+      "authoredClearWallSamples": 45,
+      "allClearWallSamples": 45,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1070",
+      "owners": 3,
+      "sourceUprightM2": 274.18,
+      "rawClosedAddresses": 14,
+      "authoredClearWallSamples": 45,
+      "allClearWallSamples": 45,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 3
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    }
+  ],
+  "highestAreaSourceGroups": [
+    {
+      "sourceGroup": "627",
+      "owners": 334,
+      "sourceUprightM2": 90056.99,
+      "rawClosedAddresses": 4505,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 65,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 290,
+        "drowned-market": 44
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "445",
+      "owners": 305,
+      "sourceUprightM2": 77250.26,
+      "rawClosedAddresses": 3899,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 78,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 145,
+        "tower-lift": 23,
+        "the-well": 123,
+        "low-bridge": 14
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "4972",
+      "owners": 213,
+      "sourceUprightM2": 45496.25,
+      "rawClosedAddresses": 2434,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 51,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "round-tower": 179,
+        "unassigned": 11,
+        "scrap-yard": 22,
+        "return-flue": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "4931",
+      "owners": 203,
+      "sourceUprightM2": 39432.81,
+      "rawClosedAddresses": 1946,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 203,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "white-wards": 33,
+        "ring-below": 58,
+        "ring-foot": 33,
+        "unassigned": 74,
+        "ring-above": 5
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1059",
+      "owners": 107,
+      "sourceUprightM2": 10641.22,
+      "rawClosedAddresses": 553,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 44,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 107
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "895",
+      "owners": 82,
+      "sourceUprightM2": 9118.92,
+      "rawClosedAddresses": 554,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 42,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 82
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1425",
+      "owners": 77,
+      "sourceUprightM2": 9108.22,
+      "rawClosedAddresses": 537,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 49,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 54,
+        "slag-road": 23
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1951",
+      "owners": 71,
+      "sourceUprightM2": 8562.82,
+      "rawClosedAddresses": 287,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 180,
+      "exactDimensionPhaseSignatures": 45,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 71
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1427",
+      "owners": 66,
+      "sourceUprightM2": 7907.75,
+      "rawClosedAddresses": 424,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 30,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 60,
+        "temple-yard": 6
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5043",
+      "owners": 88,
+      "sourceUprightM2": 5628.14,
+      "rawClosedAddresses": 362,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 88,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 57,
+        "boat-yards": 6,
+        "gorge-stairs": 25
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "806",
+      "owners": 53,
+      "sourceUprightM2": 5227.34,
+      "rawClosedAddresses": 121,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 22,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 31,
+        "stair-below-red-door": 15,
+        "painters-yard": 7
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5061",
+      "owners": 85,
+      "sourceUprightM2": 5104.0,
+      "rawClosedAddresses": 329,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 85,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "east-stairs": 46,
+        "bird-market": 15,
+        "drowned-market": 7,
+        "sparrow-town-steps": 17
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1668",
+      "owners": 44,
+      "sourceUprightM2": 4942.25,
+      "rawClosedAddresses": 145,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 30,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 44
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5052",
+      "owners": 131,
+      "sourceUprightM2": 4711.65,
+      "rawClosedAddresses": 433,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 131,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "the-arches": 47,
+        "rope-street": 49,
+        "foundry-stair": 35
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1273",
+      "owners": 60,
+      "sourceUprightM2": 4618.57,
+      "rawClosedAddresses": 245,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 21,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 60
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1426",
+      "owners": 38,
+      "sourceUprightM2": 4135.56,
+      "rawClosedAddresses": 69,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 59,
+      "exactDimensionPhaseSignatures": 19,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "low-bridge": 8,
+        "temple-stair": 4,
+        "temple-street": 16,
+        "temple-stair-low": 2,
+        "unassigned": 8
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "807",
+      "owners": 34,
+      "sourceUprightM2": 3895.89,
+      "rawClosedAddresses": 119,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 30,
+      "exactDimensionPhaseSignatures": 16,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "red-door": 4,
+        "unassigned": 30
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5053",
+      "owners": 99,
+      "sourceUprightM2": 3533.74,
+      "rawClosedAddresses": 321,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 98,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "hum-stair": 14,
+        "noodle-yard": 7,
+        "unassigned": 76,
+        "hum-street": 2
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "805",
+      "owners": 38,
+      "sourceUprightM2": 3513.49,
+      "rawClosedAddresses": 90,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 15,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 38
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1443",
+      "owners": 48,
+      "sourceUprightM2": 3382.7,
+      "rawClosedAddresses": 139,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 21,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 48
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1060",
+      "owners": 34,
+      "sourceUprightM2": 3312.22,
+      "rawClosedAddresses": 170,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 15,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 34
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5048",
+      "owners": 30,
+      "sourceUprightM2": 2974.12,
+      "rawClosedAddresses": 145,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 5,
+      "exactDimensionPhaseSignatures": 30,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "temple-stair": 9,
+        "temple-stair-low": 12,
+        "unassigned": 8,
+        "riverside-street": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "894",
+      "owners": 34,
+      "sourceUprightM2": 2869.58,
+      "rawClosedAddresses": 206,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 18,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "sparrow-town": 18,
+        "unassigned": 16
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5058",
+      "owners": 38,
+      "sourceUprightM2": 2547.75,
+      "rawClosedAddresses": 133,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 38,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "stair-to-red-door": 38
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5044",
+      "owners": 57,
+      "sourceUprightM2": 2462.49,
+      "rawClosedAddresses": 197,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 57,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "gold-street": 57
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5056",
+      "owners": 11,
+      "sourceUprightM2": 2334.15,
+      "rawClosedAddresses": 97,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 11,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "stair-below-red-door": 11
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1162",
+      "owners": 21,
+      "sourceUprightM2": 2309.19,
+      "rawClosedAddresses": 123,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 9,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "foundry-stair": 21
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1908",
+      "owners": 1,
+      "sourceUprightM2": 2297.93,
+      "rawClosedAddresses": 191,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5057",
+      "owners": 13,
+      "sourceUprightM2": 2285.63,
+      "rawClosedAddresses": 113,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 91,
+      "exactDimensionPhaseSignatures": 13,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "stair-below-red-door": 12,
+        "red-door": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1161",
+      "owners": 24,
+      "sourceUprightM2": 2204.7,
+      "rawClosedAddresses": 136,
+      "authoredClearWallSamples": 6,
+      "allClearWallSamples": 6,
+      "exactDimensionPhaseSignatures": 10,
+      "knownAuthoredOwnerCount": 3,
+      "sourceLocationCounts": {
+        "unassigned": 24
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5047",
+      "owners": 24,
+      "sourceUprightM2": 2163.96,
+      "rawClosedAddresses": 118,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 24,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "riverside-street": 24
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1889",
+      "owners": 1,
+      "sourceUprightM2": 2056.19,
+      "rawClosedAddresses": 169,
+      "authoredClearWallSamples": 246,
+      "allClearWallSamples": 246,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1909",
+      "owners": 1,
+      "sourceUprightM2": 2044.53,
+      "rawClosedAddresses": 174,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1910",
+      "owners": 1,
+      "sourceUprightM2": 2021.63,
+      "rawClosedAddresses": 168,
+      "authoredClearWallSamples": 189,
+      "allClearWallSamples": 189,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2666",
+      "owners": 1,
+      "sourceUprightM2": 1997.46,
+      "rawClosedAddresses": 146,
+      "authoredClearWallSamples": 118,
+      "allClearWallSamples": 118,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "station-road": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1895",
+      "owners": 1,
+      "sourceUprightM2": 1936.62,
+      "rawClosedAddresses": 166,
+      "authoredClearWallSamples": 224,
+      "allClearWallSamples": 224,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5045",
+      "owners": 43,
+      "sourceUprightM2": 1907.78,
+      "rawClosedAddresses": 137,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 43,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 35,
+        "last-stair": 8
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2592",
+      "owners": 1,
+      "sourceUprightM2": 1830.4,
+      "rawClosedAddresses": 98,
+      "authoredClearWallSamples": 165,
+      "allClearWallSamples": 165,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "four-towers": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5051",
+      "owners": 34,
+      "sourceUprightM2": 1815.28,
+      "rawClosedAddresses": 123,
+      "authoredClearWallSamples": 74,
+      "allClearWallSamples": 74,
+      "exactDimensionPhaseSignatures": 34,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 34
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2667",
+      "owners": 1,
+      "sourceUprightM2": 1709.76,
+      "rawClosedAddresses": 163,
+      "authoredClearWallSamples": 42,
+      "allClearWallSamples": 42,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "station-road": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1892",
+      "owners": 1,
+      "sourceUprightM2": 1685.98,
+      "rawClosedAddresses": 157,
+      "authoredClearWallSamples": 110,
+      "allClearWallSamples": 110,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5059",
+      "owners": 39,
+      "sourceUprightM2": 1683.47,
+      "rawClosedAddresses": 126,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 39,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "station-road": 19,
+        "kite-lift": 11,
+        "unassigned": 9
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1905",
+      "owners": 1,
+      "sourceUprightM2": 1628.03,
+      "rawClosedAddresses": 141,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1902",
+      "owners": 1,
+      "sourceUprightM2": 1577.68,
+      "rawClosedAddresses": 126,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1898",
+      "owners": 1,
+      "sourceUprightM2": 1536.84,
+      "rawClosedAddresses": 116,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1897",
+      "owners": 1,
+      "sourceUprightM2": 1443.04,
+      "rawClosedAddresses": 138,
+      "authoredClearWallSamples": 31,
+      "allClearWallSamples": 31,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1665",
+      "owners": 8,
+      "sourceUprightM2": 1341.52,
+      "rawClosedAddresses": 42,
+      "authoredClearWallSamples": 123,
+      "allClearWallSamples": 123,
+      "exactDimensionPhaseSignatures": 4,
+      "knownAuthoredOwnerCount": 2,
+      "sourceLocationCounts": {
+        "riverside": 8
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1904",
+      "owners": 1,
+      "sourceUprightM2": 1312.36,
+      "rawClosedAddresses": 106,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2678",
+      "owners": 1,
+      "sourceUprightM2": 1230.64,
+      "rawClosedAddresses": 109,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 585,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5054",
+      "owners": 32,
+      "sourceUprightM2": 1200.49,
+      "rawClosedAddresses": 107,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 32,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "station-road-north": 32
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5055",
+      "owners": 20,
+      "sourceUprightM2": 1135.61,
+      "rawClosedAddresses": 73,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 20,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "kite-stair": 20
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5060",
+      "owners": 33,
+      "sourceUprightM2": 1094.07,
+      "rawClosedAddresses": 106,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 33,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "kite-fall": 5,
+        "unassigned": 28
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1894",
+      "owners": 1,
+      "sourceUprightM2": 1054.21,
+      "rawClosedAddresses": 88,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5049",
+      "owners": 22,
+      "sourceUprightM2": 1051.8,
+      "rawClosedAddresses": 73,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 22,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "coffin-stair": 22
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1900",
+      "owners": 1,
+      "sourceUprightM2": 1038.9,
+      "rawClosedAddresses": 97,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1669",
+      "owners": 8,
+      "sourceUprightM2": 985.04,
+      "rawClosedAddresses": 27,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 4,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "riverside-street": 8
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1444",
+      "owners": 11,
+      "sourceUprightM2": 958.58,
+      "rawClosedAddresses": 55,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 7,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 11
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2630",
+      "owners": 1,
+      "sourceUprightM2": 918.0,
+      "rawClosedAddresses": 100,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1664",
+      "owners": 5,
+      "sourceUprightM2": 903.55,
+      "rawClosedAddresses": 27,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 3,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "riverside": 5
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5046",
+      "owners": 26,
+      "sourceUprightM2": 892.31,
+      "rawClosedAddresses": 84,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 26,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "last-stair": 26
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1826",
+      "owners": 1,
+      "sourceUprightM2": 871.75,
+      "rawClosedAddresses": 72,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1847",
+      "owners": 1,
+      "sourceUprightM2": 847.92,
+      "rawClosedAddresses": 62,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1886",
+      "owners": 1,
+      "sourceUprightM2": 822.02,
+      "rawClosedAddresses": 84,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1888",
+      "owners": 1,
+      "sourceUprightM2": 810.43,
+      "rawClosedAddresses": 76,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1817",
+      "owners": 1,
+      "sourceUprightM2": 806.65,
+      "rawClosedAddresses": 72,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "carousel-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1887",
+      "owners": 1,
+      "sourceUprightM2": 791.48,
+      "rawClosedAddresses": 79,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1829",
+      "owners": 1,
+      "sourceUprightM2": 789.1,
+      "rawClosedAddresses": 74,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2596",
+      "owners": 1,
+      "sourceUprightM2": 753.66,
+      "rawClosedAddresses": 65,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1834",
+      "owners": 1,
+      "sourceUprightM2": 750.56,
+      "rawClosedAddresses": 66,
+      "authoredClearWallSamples": 22,
+      "allClearWallSamples": 22,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1792",
+      "owners": 1,
+      "sourceUprightM2": 750.32,
+      "rawClosedAddresses": 68,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "lantern-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2661",
+      "owners": 4,
+      "sourceUprightM2": 739.64,
+      "rawClosedAddresses": 59,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 4,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 4
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2595",
+      "owners": 1,
+      "sourceUprightM2": 727.82,
+      "rawClosedAddresses": 70,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "kite-makers": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1836",
+      "owners": 1,
+      "sourceUprightM2": 723.36,
+      "rawClosedAddresses": 67,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "carousel-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1859",
+      "owners": 1,
+      "sourceUprightM2": 722.56,
+      "rawClosedAddresses": 52,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2626",
+      "owners": 1,
+      "sourceUprightM2": 702.0,
+      "rawClosedAddresses": 72,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1883",
+      "owners": 1,
+      "sourceUprightM2": 697.86,
+      "rawClosedAddresses": 53,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "490",
+      "owners": 1,
+      "sourceUprightM2": 677.04,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 185,
+      "allClearWallSamples": 185,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "lantern-terrace": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "467",
+      "owners": 1,
+      "sourceUprightM2": 677.04,
+      "rawClosedAddresses": 49,
+      "authoredClearWallSamples": 110,
+      "allClearWallSamples": 110,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "dragon-gate": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "495",
+      "owners": 1,
+      "sourceUprightM2": 669.6,
+      "rawClosedAddresses": 63,
+      "authoredClearWallSamples": 191,
+      "allClearWallSamples": 191,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "lantern-terrace": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2061",
+      "owners": 1,
+      "sourceUprightM2": 655.24,
+      "rawClosedAddresses": 54,
+      "authoredClearWallSamples": 105,
+      "allClearWallSamples": 105,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2068",
+      "owners": 1,
+      "sourceUprightM2": 654.74,
+      "rawClosedAddresses": 58,
+      "authoredClearWallSamples": 218,
+      "allClearWallSamples": 218,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1870",
+      "owners": 1,
+      "sourceUprightM2": 642.17,
+      "rawClosedAddresses": 67,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "lantern-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1815",
+      "owners": 1,
+      "sourceUprightM2": 630.65,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "low-road": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2073",
+      "owners": 1,
+      "sourceUprightM2": 630.29,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2069",
+      "owners": 1,
+      "sourceUprightM2": 605.47,
+      "rawClosedAddresses": 54,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1868",
+      "owners": 1,
+      "sourceUprightM2": 602.51,
+      "rawClosedAddresses": 41,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "riverside": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1837",
+      "owners": 1,
+      "sourceUprightM2": 600.88,
+      "rawClosedAddresses": 53,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2060",
+      "owners": 1,
+      "sourceUprightM2": 596.41,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 42,
+      "allClearWallSamples": 42,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1866",
+      "owners": 1,
+      "sourceUprightM2": 588.17,
+      "rawClosedAddresses": 59,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "lantern-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1880",
+      "owners": 1,
+      "sourceUprightM2": 583.17,
+      "rawClosedAddresses": 55,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "floating-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "487",
+      "owners": 1,
+      "sourceUprightM2": 561.6,
+      "rawClosedAddresses": 45,
+      "authoredClearWallSamples": 12,
+      "allClearWallSamples": 12,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "lantern-terrace": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1845",
+      "owners": 1,
+      "sourceUprightM2": 560.83,
+      "rawClosedAddresses": 67,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1833",
+      "owners": 1,
+      "sourceUprightM2": 559.38,
+      "rawClosedAddresses": 46,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "noodle-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1856",
+      "owners": 1,
+      "sourceUprightM2": 557.61,
+      "rawClosedAddresses": 46,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "sail-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1864",
+      "owners": 1,
+      "sourceUprightM2": 547.54,
+      "rawClosedAddresses": 57,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2054",
+      "owners": 1,
+      "sourceUprightM2": 544.53,
+      "rawClosedAddresses": 43,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "foundry-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1842",
+      "owners": 1,
+      "sourceUprightM2": 544.14,
+      "rawClosedAddresses": 52,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "shadow-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2062",
+      "owners": 1,
+      "sourceUprightM2": 543.6,
+      "rawClosedAddresses": 49,
+      "authoredClearWallSamples": 101,
+      "allClearWallSamples": 101,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2056",
+      "owners": 1,
+      "sourceUprightM2": 539.14,
+      "rawClosedAddresses": 31,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "foundry-homes": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1816",
+      "owners": 1,
+      "sourceUprightM2": 536.01,
+      "rawClosedAddresses": 35,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "low-road": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    }
+  ],
+  "highestClosedAddressDensityGroups": [
+    {
+      "sourceGroup": "627",
+      "owners": 334,
+      "sourceUprightM2": 90056.99,
+      "rawClosedAddresses": 4505,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 65,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 290,
+        "drowned-market": 44
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "445",
+      "owners": 305,
+      "sourceUprightM2": 77250.26,
+      "rawClosedAddresses": 3899,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 78,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 145,
+        "tower-lift": 23,
+        "the-well": 123,
+        "low-bridge": 14
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "4972",
+      "owners": 213,
+      "sourceUprightM2": 45496.25,
+      "rawClosedAddresses": 2434,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 51,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "round-tower": 179,
+        "unassigned": 11,
+        "scrap-yard": 22,
+        "return-flue": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "4931",
+      "owners": 203,
+      "sourceUprightM2": 39432.81,
+      "rawClosedAddresses": 1946,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 203,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "white-wards": 33,
+        "ring-below": 58,
+        "ring-foot": 33,
+        "unassigned": 74,
+        "ring-above": 5
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "895",
+      "owners": 82,
+      "sourceUprightM2": 9118.92,
+      "rawClosedAddresses": 554,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 42,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 82
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1059",
+      "owners": 107,
+      "sourceUprightM2": 10641.22,
+      "rawClosedAddresses": 553,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 44,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 107
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1425",
+      "owners": 77,
+      "sourceUprightM2": 9108.22,
+      "rawClosedAddresses": 537,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 49,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 54,
+        "slag-road": 23
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5052",
+      "owners": 131,
+      "sourceUprightM2": 4711.65,
+      "rawClosedAddresses": 433,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 131,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "the-arches": 47,
+        "rope-street": 49,
+        "foundry-stair": 35
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1427",
+      "owners": 66,
+      "sourceUprightM2": 7907.75,
+      "rawClosedAddresses": 424,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 30,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 60,
+        "temple-yard": 6
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5043",
+      "owners": 88,
+      "sourceUprightM2": 5628.14,
+      "rawClosedAddresses": 362,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 88,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 57,
+        "boat-yards": 6,
+        "gorge-stairs": 25
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5061",
+      "owners": 85,
+      "sourceUprightM2": 5104.0,
+      "rawClosedAddresses": 329,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 85,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "east-stairs": 46,
+        "bird-market": 15,
+        "drowned-market": 7,
+        "sparrow-town-steps": 17
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5053",
+      "owners": 99,
+      "sourceUprightM2": 3533.74,
+      "rawClosedAddresses": 321,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 98,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "hum-stair": 14,
+        "noodle-yard": 7,
+        "unassigned": 76,
+        "hum-street": 2
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1951",
+      "owners": 71,
+      "sourceUprightM2": 8562.82,
+      "rawClosedAddresses": 287,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 180,
+      "exactDimensionPhaseSignatures": 45,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 71
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1273",
+      "owners": 60,
+      "sourceUprightM2": 4618.57,
+      "rawClosedAddresses": 245,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 21,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 60
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "894",
+      "owners": 34,
+      "sourceUprightM2": 2869.58,
+      "rawClosedAddresses": 206,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 18,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "sparrow-town": 18,
+        "unassigned": 16
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5044",
+      "owners": 57,
+      "sourceUprightM2": 2462.49,
+      "rawClosedAddresses": 197,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 57,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "gold-street": 57
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1908",
+      "owners": 1,
+      "sourceUprightM2": 2297.93,
+      "rawClosedAddresses": 191,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1909",
+      "owners": 1,
+      "sourceUprightM2": 2044.53,
+      "rawClosedAddresses": 174,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1060",
+      "owners": 34,
+      "sourceUprightM2": 3312.22,
+      "rawClosedAddresses": 170,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 15,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 34
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1889",
+      "owners": 1,
+      "sourceUprightM2": 2056.19,
+      "rawClosedAddresses": 169,
+      "authoredClearWallSamples": 246,
+      "allClearWallSamples": 246,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1910",
+      "owners": 1,
+      "sourceUprightM2": 2021.63,
+      "rawClosedAddresses": 168,
+      "authoredClearWallSamples": 189,
+      "allClearWallSamples": 189,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1895",
+      "owners": 1,
+      "sourceUprightM2": 1936.62,
+      "rawClosedAddresses": 166,
+      "authoredClearWallSamples": 224,
+      "allClearWallSamples": 224,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2667",
+      "owners": 1,
+      "sourceUprightM2": 1709.76,
+      "rawClosedAddresses": 163,
+      "authoredClearWallSamples": 42,
+      "allClearWallSamples": 42,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "station-road": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1892",
+      "owners": 1,
+      "sourceUprightM2": 1685.98,
+      "rawClosedAddresses": 157,
+      "authoredClearWallSamples": 110,
+      "allClearWallSamples": 110,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2666",
+      "owners": 1,
+      "sourceUprightM2": 1997.46,
+      "rawClosedAddresses": 146,
+      "authoredClearWallSamples": 118,
+      "allClearWallSamples": 118,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "station-road": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1668",
+      "owners": 44,
+      "sourceUprightM2": 4942.25,
+      "rawClosedAddresses": 145,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 30,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 44
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5048",
+      "owners": 30,
+      "sourceUprightM2": 2974.12,
+      "rawClosedAddresses": 145,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 5,
+      "exactDimensionPhaseSignatures": 30,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "temple-stair": 9,
+        "temple-stair-low": 12,
+        "unassigned": 8,
+        "riverside-street": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1905",
+      "owners": 1,
+      "sourceUprightM2": 1628.03,
+      "rawClosedAddresses": 141,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1443",
+      "owners": 48,
+      "sourceUprightM2": 3382.7,
+      "rawClosedAddresses": 139,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 21,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 48
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1897",
+      "owners": 1,
+      "sourceUprightM2": 1443.04,
+      "rawClosedAddresses": 138,
+      "authoredClearWallSamples": 31,
+      "allClearWallSamples": 31,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5045",
+      "owners": 43,
+      "sourceUprightM2": 1907.78,
+      "rawClosedAddresses": 137,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 43,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 35,
+        "last-stair": 8
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1161",
+      "owners": 24,
+      "sourceUprightM2": 2204.7,
+      "rawClosedAddresses": 136,
+      "authoredClearWallSamples": 6,
+      "allClearWallSamples": 6,
+      "exactDimensionPhaseSignatures": 10,
+      "knownAuthoredOwnerCount": 3,
+      "sourceLocationCounts": {
+        "unassigned": 24
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5058",
+      "owners": 38,
+      "sourceUprightM2": 2547.75,
+      "rawClosedAddresses": 133,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 38,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "stair-to-red-door": 38
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5059",
+      "owners": 39,
+      "sourceUprightM2": 1683.47,
+      "rawClosedAddresses": 126,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 39,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "station-road": 19,
+        "kite-lift": 11,
+        "unassigned": 9
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1902",
+      "owners": 1,
+      "sourceUprightM2": 1577.68,
+      "rawClosedAddresses": 126,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1162",
+      "owners": 21,
+      "sourceUprightM2": 2309.19,
+      "rawClosedAddresses": 123,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 9,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "foundry-stair": 21
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5051",
+      "owners": 34,
+      "sourceUprightM2": 1815.28,
+      "rawClosedAddresses": 123,
+      "authoredClearWallSamples": 74,
+      "allClearWallSamples": 74,
+      "exactDimensionPhaseSignatures": 34,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 34
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "806",
+      "owners": 53,
+      "sourceUprightM2": 5227.34,
+      "rawClosedAddresses": 121,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 22,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 31,
+        "stair-below-red-door": 15,
+        "painters-yard": 7
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "807",
+      "owners": 34,
+      "sourceUprightM2": 3895.89,
+      "rawClosedAddresses": 119,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 30,
+      "exactDimensionPhaseSignatures": 16,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "red-door": 4,
+        "unassigned": 30
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5047",
+      "owners": 24,
+      "sourceUprightM2": 2163.96,
+      "rawClosedAddresses": 118,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 24,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "riverside-street": 24
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1898",
+      "owners": 1,
+      "sourceUprightM2": 1536.84,
+      "rawClosedAddresses": 116,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5057",
+      "owners": 13,
+      "sourceUprightM2": 2285.63,
+      "rawClosedAddresses": 113,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 91,
+      "exactDimensionPhaseSignatures": 13,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "stair-below-red-door": 12,
+        "red-door": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2678",
+      "owners": 1,
+      "sourceUprightM2": 1230.64,
+      "rawClosedAddresses": 109,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 585,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5054",
+      "owners": 32,
+      "sourceUprightM2": 1200.49,
+      "rawClosedAddresses": 107,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 32,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "station-road-north": 32
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1904",
+      "owners": 1,
+      "sourceUprightM2": 1312.36,
+      "rawClosedAddresses": 106,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5060",
+      "owners": 33,
+      "sourceUprightM2": 1094.07,
+      "rawClosedAddresses": 106,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 33,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "kite-fall": 5,
+        "unassigned": 28
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2630",
+      "owners": 1,
+      "sourceUprightM2": 918.0,
+      "rawClosedAddresses": 100,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2592",
+      "owners": 1,
+      "sourceUprightM2": 1830.4,
+      "rawClosedAddresses": 98,
+      "authoredClearWallSamples": 165,
+      "allClearWallSamples": 165,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "four-towers": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5056",
+      "owners": 11,
+      "sourceUprightM2": 2334.15,
+      "rawClosedAddresses": 97,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 11,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "stair-below-red-door": 11
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1900",
+      "owners": 1,
+      "sourceUprightM2": 1038.9,
+      "rawClosedAddresses": 97,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "805",
+      "owners": 38,
+      "sourceUprightM2": 3513.49,
+      "rawClosedAddresses": 90,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 15,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 38
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1894",
+      "owners": 1,
+      "sourceUprightM2": 1054.21,
+      "rawClosedAddresses": 88,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5046",
+      "owners": 26,
+      "sourceUprightM2": 892.31,
+      "rawClosedAddresses": 84,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 26,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "last-stair": 26
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1886",
+      "owners": 1,
+      "sourceUprightM2": 822.02,
+      "rawClosedAddresses": 84,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1887",
+      "owners": 1,
+      "sourceUprightM2": 791.48,
+      "rawClosedAddresses": 79,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1888",
+      "owners": 1,
+      "sourceUprightM2": 810.43,
+      "rawClosedAddresses": 76,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1829",
+      "owners": 1,
+      "sourceUprightM2": 789.1,
+      "rawClosedAddresses": 74,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5055",
+      "owners": 20,
+      "sourceUprightM2": 1135.61,
+      "rawClosedAddresses": 73,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 20,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "kite-stair": 20
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "5049",
+      "owners": 22,
+      "sourceUprightM2": 1051.8,
+      "rawClosedAddresses": 73,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 22,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "coffin-stair": 22
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1826",
+      "owners": 1,
+      "sourceUprightM2": 871.75,
+      "rawClosedAddresses": 72,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1817",
+      "owners": 1,
+      "sourceUprightM2": 806.65,
+      "rawClosedAddresses": 72,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "carousel-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2626",
+      "owners": 1,
+      "sourceUprightM2": 702.0,
+      "rawClosedAddresses": 72,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2595",
+      "owners": 1,
+      "sourceUprightM2": 727.82,
+      "rawClosedAddresses": 70,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "kite-makers": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1426",
+      "owners": 38,
+      "sourceUprightM2": 4135.56,
+      "rawClosedAddresses": 69,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 59,
+      "exactDimensionPhaseSignatures": 19,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "low-bridge": 8,
+        "temple-stair": 4,
+        "temple-street": 16,
+        "temple-stair-low": 2,
+        "unassigned": 8
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1792",
+      "owners": 1,
+      "sourceUprightM2": 750.32,
+      "rawClosedAddresses": 68,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "lantern-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1836",
+      "owners": 1,
+      "sourceUprightM2": 723.36,
+      "rawClosedAddresses": 67,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "carousel-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1870",
+      "owners": 1,
+      "sourceUprightM2": 642.17,
+      "rawClosedAddresses": 67,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "lantern-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1845",
+      "owners": 1,
+      "sourceUprightM2": 560.83,
+      "rawClosedAddresses": 67,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1834",
+      "owners": 1,
+      "sourceUprightM2": 750.56,
+      "rawClosedAddresses": 66,
+      "authoredClearWallSamples": 22,
+      "allClearWallSamples": 22,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "drowned-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2596",
+      "owners": 1,
+      "sourceUprightM2": 753.66,
+      "rawClosedAddresses": 65,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "495",
+      "owners": 1,
+      "sourceUprightM2": 669.6,
+      "rawClosedAddresses": 63,
+      "authoredClearWallSamples": 191,
+      "allClearWallSamples": 191,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "lantern-terrace": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1847",
+      "owners": 1,
+      "sourceUprightM2": 847.92,
+      "rawClosedAddresses": 62,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2661",
+      "owners": 4,
+      "sourceUprightM2": 739.64,
+      "rawClosedAddresses": 59,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 4,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 4
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1866",
+      "owners": 1,
+      "sourceUprightM2": 588.17,
+      "rawClosedAddresses": 59,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "lantern-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2068",
+      "owners": 1,
+      "sourceUprightM2": 654.74,
+      "rawClosedAddresses": 58,
+      "authoredClearWallSamples": 218,
+      "allClearWallSamples": 218,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1864",
+      "owners": 1,
+      "sourceUprightM2": 547.54,
+      "rawClosedAddresses": 57,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1444",
+      "owners": 11,
+      "sourceUprightM2": 958.58,
+      "rawClosedAddresses": 55,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 7,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 11
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1880",
+      "owners": 1,
+      "sourceUprightM2": 583.17,
+      "rawClosedAddresses": 55,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "floating-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1813",
+      "owners": 1,
+      "sourceUprightM2": 443.58,
+      "rawClosedAddresses": 55,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "floating-market": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2061",
+      "owners": 1,
+      "sourceUprightM2": 655.24,
+      "rawClosedAddresses": 54,
+      "authoredClearWallSamples": 105,
+      "allClearWallSamples": 105,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2069",
+      "owners": 1,
+      "sourceUprightM2": 605.47,
+      "rawClosedAddresses": 54,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1883",
+      "owners": 1,
+      "sourceUprightM2": 697.86,
+      "rawClosedAddresses": 53,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1837",
+      "owners": 1,
+      "sourceUprightM2": 600.88,
+      "rawClosedAddresses": 53,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1859",
+      "owners": 1,
+      "sourceUprightM2": 722.56,
+      "rawClosedAddresses": 52,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1842",
+      "owners": 1,
+      "sourceUprightM2": 544.14,
+      "rawClosedAddresses": 52,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "shadow-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2065",
+      "owners": 1,
+      "sourceUprightM2": 477.06,
+      "rawClosedAddresses": 52,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "490",
+      "owners": 1,
+      "sourceUprightM2": 677.04,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 185,
+      "allClearWallSamples": 185,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "lantern-terrace": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1815",
+      "owners": 1,
+      "sourceUprightM2": 630.65,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "low-road": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2073",
+      "owners": 1,
+      "sourceUprightM2": 630.29,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2060",
+      "owners": 1,
+      "sourceUprightM2": 596.41,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 42,
+      "allClearWallSamples": 42,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1855",
+      "owners": 1,
+      "sourceUprightM2": 533.79,
+      "rawClosedAddresses": 50,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "wash-steps": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "467",
+      "owners": 1,
+      "sourceUprightM2": 677.04,
+      "rawClosedAddresses": 49,
+      "authoredClearWallSamples": 110,
+      "allClearWallSamples": 110,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "dragon-gate": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2062",
+      "owners": 1,
+      "sourceUprightM2": 543.6,
+      "rawClosedAddresses": 49,
+      "authoredClearWallSamples": 101,
+      "allClearWallSamples": 101,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "yard-stair": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2064",
+      "owners": 1,
+      "sourceUprightM2": 514.38,
+      "rawClosedAddresses": 49,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1821",
+      "owners": 1,
+      "sourceUprightM2": 496.43,
+      "rawClosedAddresses": 49,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "wash-steps": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2606",
+      "owners": 1,
+      "sourceUprightM2": 498.0,
+      "rawClosedAddresses": 48,
+      "authoredClearWallSamples": 57,
+      "allClearWallSamples": 57,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "kite-roofs": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2059",
+      "owners": 1,
+      "sourceUprightM2": 487.41,
+      "rawClosedAddresses": 48,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2628",
+      "owners": 1,
+      "sourceUprightM2": 486.0,
+      "rawClosedAddresses": 48,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "unassigned": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "2779",
+      "owners": 1,
+      "sourceUprightM2": 427.28,
+      "rawClosedAddresses": 48,
+      "authoredClearWallSamples": 196,
+      "allClearWallSamples": 196,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 1,
+      "sourceLocationCounts": {
+        "dragon-gate": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    },
+    {
+      "sourceGroup": "1833",
+      "owners": 1,
+      "sourceUprightM2": 559.38,
+      "rawClosedAddresses": 46,
+      "authoredClearWallSamples": 0,
+      "allClearWallSamples": 0,
+      "exactDimensionPhaseSignatures": 1,
+      "knownAuthoredOwnerCount": 0,
+      "sourceLocationCounts": {
+        "noodle-yard": 1
+      },
+      "scope": "current source group; unobserved owners require source camera proof"
+    }
+  ],
+  "scope": "Original existing whole housing only, exact current native geometry and unique known closed source register, no prior selection, no model/installation/visible proof for unobserved owners. Group/dimension signatures are not unique GLB designs. Adopt whole banks in source family order, preserving all original fixtures, near/collision and exact guard apertures. New reaims or live game comparisons mandatory for large previously unobserved groups."
+}

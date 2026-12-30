@@ -1,0 +1,857 @@
+{
+  "scope": "Current actual source desktop and independent phone native opposite-bank draw plus original current pavement/terrain/harbour/dome, fixed grade; source-aware eligible original ground plus FLATS upper policy holding all PODIUM. Actual GPU whole and roof-only masks. Two original matched day source eyes plus previously untested original westward cross daylight control and exact recorded dusk/wet, motion/night/wet controls. No new geometry/model, full gameplay or hardware performance claim. Off-mask only immediate 1-LSB grade neighbor permitted; any larger or farther rejects.",
+  "results": {
+    "desktop": {
+      "sourceInstances": 7721,
+      "stockTriangles": 46326,
+      "selectedExactSourceOwnerCount": 4702,
+      "selectedExactUpperFlatsCount": 559,
+      "selectedGroundNonPodiumCount": 4143,
+      "selectedRetailPodiumCount": 0,
+      "nativeGeometryBytesMatchedActualGPU": 463872,
+      "nativeCPUStockAndCandidateSourceAttributes": [
+        {
+          "name": "position",
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "normal",
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iHarbour",
+          "sha256": "d4e7991dade8f281267940b5b3b6232fc6820e5b0fe695e33a2ce301332947be",
+          "bytes": 123536,
+          "count": 7721,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iPlot",
+          "sha256": "fcf0bf0e7ec4e4d48eca254d4662f389be343f5ad77e3346e07aa436a885bfff",
+          "bytes": 123536,
+          "count": 7721,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iTurn",
+          "sha256": "a4374bc2c6462167877faa2ccc742a2e05973ed7d0e8ccbe2f0aa9508255579c",
+          "bytes": 123536,
+          "count": 7721,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iEast",
+          "sha256": "4eba65e1d1f864fa94ef2ce799542953c3b631f59cc18670bc0bdf7cd1e85687",
+          "bytes": 30884,
+          "count": 7721,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iWest",
+          "sha256": "aed93a6fdb8e62dcb19f00c92cdc88d654820f7e8ac18109e24a895c99ca0837",
+          "bytes": 30884,
+          "count": 7721,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iReturn",
+          "sha256": "6ea114c2d6623bc0ae3c5d5434a4489b808e610d519503002345c92f3bb943c3",
+          "bytes": 30884,
+          "count": 7721,
+          "type": "Float32Array",
+          "itemSize": 1,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "index",
+          "sha256": "cbfe08bcb2f991cba9a1341d6dc2506c56d122cefce0cde7bef8f7107fcd4ce8",
+          "bytes": 36,
+          "count": 18,
+          "type": "Uint16Array",
+          "itemSize": 1,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        }
+      ],
+      "actualGPUAttributeParity": [
+        {
+          "name": "position",
+          "available": true,
+          "bytes": 288,
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "exact": true
+        },
+        {
+          "name": "normal",
+          "available": true,
+          "bytes": 288,
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "exact": true
+        },
+        {
+          "name": "iHarbour",
+          "available": true,
+          "bytes": 123536,
+          "sha256": "d4e7991dade8f281267940b5b3b6232fc6820e5b0fe695e33a2ce301332947be",
+          "exact": true
+        },
+        {
+          "name": "iPlot",
+          "available": true,
+          "bytes": 123536,
+          "sha256": "fcf0bf0e7ec4e4d48eca254d4662f389be343f5ad77e3346e07aa436a885bfff",
+          "exact": true
+        },
+        {
+          "name": "iTurn",
+          "available": true,
+          "bytes": 123536,
+          "sha256": "a4374bc2c6462167877faa2ccc742a2e05973ed7d0e8ccbe2f0aa9508255579c",
+          "exact": true
+        },
+        {
+          "name": "iEast",
+          "available": true,
+          "bytes": 30884,
+          "sha256": "4eba65e1d1f864fa94ef2ce799542953c3b631f59cc18670bc0bdf7cd1e85687",
+          "exact": true
+        },
+        {
+          "name": "iWest",
+          "available": true,
+          "bytes": 30884,
+          "sha256": "aed93a6fdb8e62dcb19f00c92cdc88d654820f7e8ac18109e24a895c99ca0837",
+          "exact": true
+        },
+        {
+          "name": "iReturn",
+          "available": true,
+          "bytes": 30884,
+          "sha256": "6ea114c2d6623bc0ae3c5d5434a4489b808e610d519503002345c92f3bb943c3",
+          "exact": true
+        },
+        {
+          "name": "index",
+          "available": true,
+          "bytes": 36,
+          "sha256": "cbfe08bcb2f991cba9a1341d6dc2506c56d122cefce0cde7bef8f7107fcd4ce8",
+          "exact": true
+        }
+      ],
+      "selectorCPUAuditBytesNotShaderVertexBuffer": 30884,
+      "nativeContext": {
+        "crossEngineIdentity": {
+          "nativeCPUPreciseWaterfrontHash": "30e41e65b7255ca9ef6538a4d6a7746af44a18b3f8bb6369d9590aba63eb85cd",
+          "actualBrowserPreciseWaterfrontHash": "11250387b7279f8f08942daa3b73fcd7262f3dee1ce920acce1a5f7b914aafd8",
+          "preciseDoubleHashExact": false,
+          "browserIndependentWaterfrontExact": true,
+          "nativeCPUPavementSHA256": "9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760",
+          "actualBrowserPavementSHA256": "9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760",
+          "browserIndependentPavementExact": true,
+          "CPUOriginalPavementChangedBytes": 0,
+          "CPUOriginalPavementMaxLSB": 0,
+          "CPUOriginalPavementChannelChanges": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "CPUOriginalPavementSumLSB": 0
+        },
+        "sourcePavementSHA256": "9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760",
+        "sourcePavementWidth": 1024,
+        "sourcePavementHeight": 1024,
+        "authoritativeLotHash": "11250387b7279f8f08942daa3b73fcd7262f3dee1ce920acce1a5f7b914aafd8",
+        "sourcePavementSharedInBothModes": true,
+        "terrainName": "harbour, hills",
+        "terrainTriangles": 122882,
+        "domeName": "harbour, sky",
+        "domeTriangles": 12,
+        "terrainRenderOrder": 999.5,
+        "domeRenderOrder": 999,
+        "terrainDepthWrite": false,
+        "domeDepthWrite": false
+      },
+      "results": [
+        {
+          "lens": "above",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 164325,
+            "changedRGBPixels": 163720,
+            "changedAtLeast8": 88175,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 37658,
+          "macroVsStock": {
+            "targetMaskPixels": 164325,
+            "changedRGBPixels": 163719,
+            "changedAtLeast8": 81212,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "roofVsStock": {
+            "targetMaskPixels": 37658,
+            "changedRGBPixels": 36790,
+            "changedAtLeast8": 16827,
+            "offMaskAnyRGB": 2,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "combinedVsMacroOnly": {
+            "targetMaskPixels": 37658,
+            "changedRGBPixels": 36720,
+            "changedAtLeast8": 16316,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "combinedVsRoofOnly": {
+            "targetMaskPixels": 164325,
+            "changedRGBPixels": 163713,
+            "changedAtLeast8": 81804,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          }
+        },
+        {
+          "lens": "south",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 171356,
+            "changedRGBPixels": 170823,
+            "changedAtLeast8": 85278,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 16931,
+          "macroVsStock": {
+            "targetMaskPixels": 171356,
+            "changedRGBPixels": 170823,
+            "changedAtLeast8": 82431,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "roofVsStock": {
+            "targetMaskPixels": 16931,
+            "changedRGBPixels": 16478,
+            "changedAtLeast8": 7823,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "combinedVsMacroOnly": {
+            "targetMaskPixels": 16931,
+            "changedRGBPixels": 16485,
+            "changedAtLeast8": 7764,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "combinedVsRoofOnly": {
+            "targetMaskPixels": 171356,
+            "changedRGBPixels": 170824,
+            "changedAtLeast8": 82801,
+            "offMaskAnyRGB": 2,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          }
+        },
+        {
+          "lens": "above-motion",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 163836,
+            "changedRGBPixels": 163231,
+            "changedAtLeast8": 88087,
+            "offMaskAnyRGB": 4,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 37587
+        },
+        {
+          "lens": "south-night",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 171356,
+            "changedRGBPixels": 96120,
+            "changedAtLeast8": 4,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 16931
+        },
+        {
+          "lens": "above-wet",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 164325,
+            "changedRGBPixels": 162997,
+            "changedAtLeast8": 48457,
+            "offMaskAnyRGB": 0,
+            "offMaskMaxRGB": 0,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 37658
+        },
+        {
+          "lens": "cross-day",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 186484,
+            "changedRGBPixels": 185351,
+            "changedAtLeast8": 79638,
+            "offMaskAnyRGB": 3,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 20397,
+          "heldOriginalPodiumMaskPixels": 3627,
+          "selectedOriginalUpperFlatsMaskPixels": 84887,
+          "podiumAtLeast8Changes": 0,
+          "podiumBeyondAdjacency": 0
+        },
+        {
+          "lens": "cross",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 186484,
+            "changedRGBPixels": 89152,
+            "changedAtLeast8": 0,
+            "offMaskAnyRGB": 0,
+            "offMaskMaxRGB": 0,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 20397,
+          "heldOriginalPodiumMaskPixels": 3627,
+          "selectedOriginalUpperFlatsMaskPixels": 84887,
+          "podiumAtLeast8Changes": 0,
+          "podiumBeyondAdjacency": 0
+        }
+      ],
+      "actualFrames": 59
+    },
+    "phone": {
+      "sourceInstances": 4554,
+      "stockTriangles": 27324,
+      "selectedExactSourceOwnerCount": 2654,
+      "selectedExactUpperFlatsCount": 559,
+      "selectedGroundNonPodiumCount": 2095,
+      "selectedRetailPodiumCount": 0,
+      "nativeGeometryBytesMatchedActualGPU": 273852,
+      "nativeCPUStockAndCandidateSourceAttributes": [
+        {
+          "name": "position",
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "normal",
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iHarbour",
+          "sha256": "6f56a4dc3918492ce5a73fad2bfaabf260af640f89af635938be0f9d110d0aee",
+          "bytes": 72864,
+          "count": 4554,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iPlot",
+          "sha256": "fc32a3e43f4632d967f4ba5d5d5734bd0d4542f000258003979f642d5b8c0797",
+          "bytes": 72864,
+          "count": 4554,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iTurn",
+          "sha256": "0240bcc233e045f8baa9ab79d88b131abf30f43221ccc99858874606b13c1747",
+          "bytes": 72864,
+          "count": 4554,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iEast",
+          "sha256": "380584d2ead2c7849606e14dd21da28e7034ac952d0b74f0ff0b2ddd6dc59cb6",
+          "bytes": 18216,
+          "count": 4554,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iWest",
+          "sha256": "be2fa404930f372db325b98fd0076650a768f8ad825cc055da5a4cf0a43e0ce4",
+          "bytes": 18216,
+          "count": 4554,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iReturn",
+          "sha256": "0572ad31378cdfdceb05749a10fb44868b94f98489aa5562d4173dcd93713c7a",
+          "bytes": 18216,
+          "count": 4554,
+          "type": "Float32Array",
+          "itemSize": 1,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "index",
+          "sha256": "cbfe08bcb2f991cba9a1341d6dc2506c56d122cefce0cde7bef8f7107fcd4ce8",
+          "bytes": 36,
+          "count": 18,
+          "type": "Uint16Array",
+          "itemSize": 1,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        }
+      ],
+      "actualGPUAttributeParity": [
+        {
+          "name": "position",
+          "available": true,
+          "bytes": 288,
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "exact": true
+        },
+        {
+          "name": "normal",
+          "available": true,
+          "bytes": 288,
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "exact": true
+        },
+        {
+          "name": "iHarbour",
+          "available": true,
+          "bytes": 72864,
+          "sha256": "6f56a4dc3918492ce5a73fad2bfaabf260af640f89af635938be0f9d110d0aee",
+          "exact": true
+        },
+        {
+          "name": "iPlot",
+          "available": true,
+          "bytes": 72864,
+          "sha256": "fc32a3e43f4632d967f4ba5d5d5734bd0d4542f000258003979f642d5b8c0797",
+          "exact": true
+        },
+        {
+          "name": "iTurn",
+          "available": true,
+          "bytes": 72864,
+          "sha256": "0240bcc233e045f8baa9ab79d88b131abf30f43221ccc99858874606b13c1747",
+          "exact": true
+        },
+        {
+          "name": "iEast",
+          "available": true,
+          "bytes": 18216,
+          "sha256": "380584d2ead2c7849606e14dd21da28e7034ac952d0b74f0ff0b2ddd6dc59cb6",
+          "exact": true
+        },
+        {
+          "name": "iWest",
+          "available": true,
+          "bytes": 18216,
+          "sha256": "be2fa404930f372db325b98fd0076650a768f8ad825cc055da5a4cf0a43e0ce4",
+          "exact": true
+        },
+        {
+          "name": "iReturn",
+          "available": true,
+          "bytes": 18216,
+          "sha256": "0572ad31378cdfdceb05749a10fb44868b94f98489aa5562d4173dcd93713c7a",
+          "exact": true
+        },
+        {
+          "name": "index",
+          "available": true,
+          "bytes": 36,
+          "sha256": "cbfe08bcb2f991cba9a1341d6dc2506c56d122cefce0cde7bef8f7107fcd4ce8",
+          "exact": true
+        }
+      ],
+      "selectorCPUAuditBytesNotShaderVertexBuffer": 18216,
+      "nativeContext": {
+        "crossEngineIdentity": {
+          "nativeCPUPreciseWaterfrontHash": "be896d9041e0cae55aff642620037b6c01d07b27eba4bd5bbf4f44798bd6b22b",
+          "actualBrowserPreciseWaterfrontHash": "c89bdcf30e2c812c60dc13828b15cb2ce80a9b028836827ac471d1f802b2930c",
+          "preciseDoubleHashExact": false,
+          "browserIndependentWaterfrontExact": true,
+          "nativeCPUPavementSHA256": "3159825abaeecc49afc6f64b908ea783de0d3f9173a5bdff4b0bfa60f3dcbc1b",
+          "actualBrowserPavementSHA256": "3159825abaeecc49afc6f64b908ea783de0d3f9173a5bdff4b0bfa60f3dcbc1b",
+          "browserIndependentPavementExact": true,
+          "CPUOriginalPavementChangedBytes": 0,
+          "CPUOriginalPavementMaxLSB": 0,
+          "CPUOriginalPavementChannelChanges": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "CPUOriginalPavementSumLSB": 0
+        },
+        "sourcePavementSHA256": "3159825abaeecc49afc6f64b908ea783de0d3f9173a5bdff4b0bfa60f3dcbc1b",
+        "sourcePavementWidth": 704,
+        "sourcePavementHeight": 704,
+        "authoritativeLotHash": "c89bdcf30e2c812c60dc13828b15cb2ce80a9b028836827ac471d1f802b2930c",
+        "sourcePavementSharedInBothModes": true,
+        "terrainName": "harbour, hills",
+        "terrainTriangles": 35678,
+        "domeName": "harbour, sky",
+        "domeTriangles": 12,
+        "terrainRenderOrder": 999.5,
+        "domeRenderOrder": 999,
+        "terrainDepthWrite": false,
+        "domeDepthWrite": false
+      },
+      "results": [
+        {
+          "lens": "above",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 159750,
+            "changedRGBPixels": 159147,
+            "changedAtLeast8": 82114,
+            "offMaskAnyRGB": 2,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 40598,
+          "macroVsStock": {
+            "targetMaskPixels": 159750,
+            "changedRGBPixels": 159148,
+            "changedAtLeast8": 75138,
+            "offMaskAnyRGB": 2,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "roofVsStock": {
+            "targetMaskPixels": 40598,
+            "changedRGBPixels": 39706,
+            "changedAtLeast8": 19424,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "combinedVsMacroOnly": {
+            "targetMaskPixels": 40598,
+            "changedRGBPixels": 39636,
+            "changedAtLeast8": 18291,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "combinedVsRoofOnly": {
+            "targetMaskPixels": 159750,
+            "changedRGBPixels": 159148,
+            "changedAtLeast8": 75820,
+            "offMaskAnyRGB": 2,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          }
+        },
+        {
+          "lens": "south",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 175847,
+            "changedRGBPixels": 175020,
+            "changedAtLeast8": 73893,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 14176,
+          "macroVsStock": {
+            "targetMaskPixels": 175847,
+            "changedRGBPixels": 175020,
+            "changedAtLeast8": 71805,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "roofVsStock": {
+            "targetMaskPixels": 14176,
+            "changedRGBPixels": 13795,
+            "changedAtLeast8": 6233,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "combinedVsMacroOnly": {
+            "targetMaskPixels": 14176,
+            "changedRGBPixels": 13787,
+            "changedAtLeast8": 6229,
+            "offMaskAnyRGB": 2,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "combinedVsRoofOnly": {
+            "targetMaskPixels": 175847,
+            "changedRGBPixels": 175020,
+            "changedAtLeast8": 72042,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          }
+        },
+        {
+          "lens": "above-motion",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 159263,
+            "changedRGBPixels": 158662,
+            "changedAtLeast8": 81678,
+            "offMaskAnyRGB": 2,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 40517
+        },
+        {
+          "lens": "south-night",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 175847,
+            "changedRGBPixels": 90415,
+            "changedAtLeast8": 10,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 14176
+        },
+        {
+          "lens": "above-wet",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 159750,
+            "changedRGBPixels": 158172,
+            "changedAtLeast8": 38625,
+            "offMaskAnyRGB": 2,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 40598
+        },
+        {
+          "lens": "cross-day",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 181513,
+            "changedRGBPixels": 180579,
+            "changedAtLeast8": 78457,
+            "offMaskAnyRGB": 3,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 20269,
+          "heldOriginalPodiumMaskPixels": 3630,
+          "selectedOriginalUpperFlatsMaskPixels": 85240,
+          "podiumAtLeast8Changes": 0,
+          "podiumBeyondAdjacency": 0
+        },
+        {
+          "lens": "cross",
+          "stockNoopRepeatRestoreExact": true,
+          "combinedVsStock": {
+            "targetMaskPixels": 181513,
+            "changedRGBPixels": 87945,
+            "changedAtLeast8": 0,
+            "offMaskAnyRGB": 1,
+            "offMaskMaxRGB": 1,
+            "outsideOnePixelAdjacencyAnyRGB": 0,
+            "offMaskAtLeast8": 0
+          },
+          "actualRoofMaskPixels": 20269,
+          "heldOriginalPodiumMaskPixels": 3630,
+          "selectedOriginalUpperFlatsMaskPixels": 85240,
+          "podiumAtLeast8Changes": 0,
+          "podiumBeyondAdjacency": 0
+        }
+      ],
+      "actualFrames": 59
+    }
+  },
+  "boards": [
+    {
+      "file": "matched-desktop-above.jpg",
+      "sha256": "f85850d0c3b5e9400de615ffb8df1817d3fef909423ad4b167c9b429bfa62c78",
+      "actualSourceCrop": [
+        0,
+        350,
+        960,
+        600
+      ]
+    },
+    {
+      "file": "matched-desktop-south.jpg",
+      "sha256": "12430c4fb2e46cc1b69c8ce0ed83a8dd0774fde9aba3a34555051b21aaf38619",
+      "actualSourceCrop": [
+        0,
+        350,
+        960,
+        600
+      ]
+    },
+    {
+      "file": "matched-desktop-south-night.jpg",
+      "sha256": "8d33693131565d8758476d2eebc92e3876cd1a54557b82182e947ce2981f6b98",
+      "actualSourceCrop": [
+        0,
+        350,
+        960,
+        600
+      ]
+    },
+    {
+      "file": "matched-desktop-above-wet.jpg",
+      "sha256": "f648bb0ab197560f7628490f0ef3edf0dd3804887a8604ae4892692b500b66f9",
+      "actualSourceCrop": [
+        0,
+        350,
+        960,
+        600
+      ]
+    },
+    {
+      "file": "matched-desktop-cross-day.jpg",
+      "sha256": "d46000b9c41c6423a0a4e833cadd4ec3872e05350a5c9675d2e69ebf2e127098",
+      "actualSourceCrop": [
+        0,
+        350,
+        960,
+        600
+      ]
+    },
+    {
+      "file": "matched-desktop-cross.jpg",
+      "sha256": "81500620d3da0c78de69b2764577743e9981311a7f267c29c9717196d4d3856e",
+      "actualSourceCrop": [
+        0,
+        350,
+        960,
+        600
+      ]
+    },
+    {
+      "file": "matched-phone-above.jpg",
+      "sha256": "da59f0e1943662f9cacfc032900d63d6ed5900f91f6d9ee2470fb8d1b34aab34",
+      "actualSourceCrop": [
+        0,
+        350,
+        960,
+        600
+      ]
+    }
+  ]
+}

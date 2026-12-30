@@ -1,0 +1,10 @@
+{
+  "pin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "localOriginMain": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "sourceDependencyCount": 672,
+  "sourceDependencyChanges": [],
+  "compiledDependencyCount": 39,
+  "compiledDependencyChanges": [],
+  "exact": true,
+  "scope": "Local refreshed origin/main ref only; parent may have a later source pin. No source writes."
+}

@@ -1,0 +1,166 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "priorH19Pin": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "sourceParityAll22": [
+    {
+      "path": "pages/city/hours.ts",
+      "priorGit": "a5aa15f302ef4f8658b5c67b5e8889e89579b891",
+      "currentGit": "a5aa15f302ef4f8658b5c67b5e8889e89579b891",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/core/rng.ts",
+      "priorGit": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "currentGit": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/ferry.ts",
+      "priorGit": "3d05021bd4bdede8e83eda8b90cf18900b0d95c3",
+      "currentGit": "3d05021bd4bdede8e83eda8b90cf18900b0d95c3",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/harbour.ts",
+      "priorGit": "95ffa426bb77fa88b08951519a5e6365756108bb",
+      "currentGit": "239e23e4d8c528caadb533c5692e2e54266fe906",
+      "unchanged": false,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/hours.ts",
+      "priorGit": "bb5591de18640a4d54fd745a22b5f8f4d2b75d27",
+      "currentGit": "bb5591de18640a4d54fd745a22b5f8f4d2b75d27",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/channel.ts",
+      "priorGit": "2537cfe8bf01e5e4d130425121edd3f4d273fe5c",
+      "currentGit": "2537cfe8bf01e5e4d130425121edd3f4d273fe5c",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/streets.ts",
+      "priorGit": "e340a8b23bf339396b5cb1ddd5c3fc3df430ff1a",
+      "currentGit": "e340a8b23bf339396b5cb1ddd5c3fc3df430ff1a",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/terrace-light.ts",
+      "priorGit": "ed3aa29d83541c30595cc22578278bb786846537",
+      "currentGit": "ed3aa29d83541c30595cc22578278bb786846537",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/terminal.ts",
+      "priorGit": "f20002ea987b632669fb7ea10bc19de9698124a0",
+      "currentGit": "f20002ea987b632669fb7ea10bc19de9698124a0",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/tsl.ts",
+      "priorGit": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "currentGit": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "pages/city/dome.ts",
+      "priorGit": "18e73861f560286bc9f2911d1635c7a4a7b7084b",
+      "currentGit": "18e73861f560286bc9f2911d1635c7a4a7b7084b",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/mountains.ts",
+      "priorGit": "08bf6fc148bcf39f8a35691f8aa8f67a5e2c00f0",
+      "currentGit": "08bf6fc148bcf39f8a35691f8aa8f67a5e2c00f0",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/range.ts",
+      "priorGit": "377ae94b049bfdf4831e400d2faed9ada3e5c3d6",
+      "currentGit": "377ae94b049bfdf4831e400d2faed9ada3e5c3d6",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/relay.ts",
+      "priorGit": "4bb6550f1c711b8f0bca36d335db55b24c64ee52",
+      "currentGit": "4bb6550f1c711b8f0bca36d335db55b24c64ee52",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/gap.ts",
+      "priorGit": "ee750262f87fac7d1c28a920d99ca279e529fecf",
+      "currentGit": "ee750262f87fac7d1c28a920d99ca279e529fecf",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/profiles.json",
+      "priorGit": "75df7d963de2902aae86fd0bf803fc9f7673e4af",
+      "currentGit": "75df7d963de2902aae86fd0bf803fc9f7673e4af",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/core/base64.ts",
+      "priorGit": "f46b34c7a059c8baf282ce1f97c3a39d970e01ea",
+      "currentGit": "f46b34c7a059c8baf282ce1f97c3a39d970e01ea",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/dark.ts",
+      "priorGit": "f5725ec2025e78620aaa9d146d7e4a3bfbd8a4e8",
+      "currentGit": "f5725ec2025e78620aaa9d146d7e4a3bfbd8a4e8",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "pages/city/harbour-light.ts",
+      "priorGit": "cccc062962d14ba75253035b82b63dcfe6ad4aef",
+      "currentGit": "cccc062962d14ba75253035b82b63dcfe6ad4aef",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/pavement.ts",
+      "priorGit": "37674c265a7d4d813ff41ab83cc3a3c981fcc23f",
+      "currentGit": "5d6aab3640900cf06d1f857cea76b8669f5670a9",
+      "unchanged": false,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "pages/city/day.ts",
+      "priorGit": "8b772df0bf3a6af9f796fcc3297ef8e89fcf3e57",
+      "currentGit": "8b772df0bf3a6af9f796fcc3297ef8e89fcf3e57",
+      "unchanged": true,
+      "sourceMirrorExact": true
+    },
+    {
+      "path": "src/look/light/kowloon/podium.ts",
+      "priorGit": null,
+      "currentGit": "f91dce9cc16f43c7b71ed12dd14aaae08ccce26e",
+      "unchanged": false,
+      "sourceMirrorExact": true
+    }
+  ],
+  "sourceCameraCSVExact": true,
+  "stockPrefixThroughCurrentWaterfrontByteExact": true,
+  "originalDrawGeometryThroughCurrentIReturnExact": true,
+  "originalSourceVertexAndLightingThroughNewArcadeCanopyExact": true,
+  "CPUSelectorNotConsumedShaderVertexBinding": true,
+  "strictPriorPatchFuzz": 0
+}

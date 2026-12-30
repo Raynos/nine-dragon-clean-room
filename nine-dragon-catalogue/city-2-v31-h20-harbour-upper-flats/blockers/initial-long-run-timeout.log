@@ -1,0 +1,176 @@
+38 undefined undefined undefined
+1099 build current authoritative waterfront and original pavement WebGPU undefined
+2408 render original stock WebGPU undefined
+3418 render original stock WebGPU undefined
+4460 render original stock WebGPU undefined
+5481 render original stock WebGPU undefined
+6487 compile exact macro variant with strength 0 WebGPU undefined
+7508 GPU immutable attribute parity WebGPU undefined
+8517 ready stock WebGPU undefined
+cross-engine source identity {"nativeCPUPreciseWaterfrontHash":"30e41e65b7255ca9ef6538a4d6a7746af44a18b3f8bb6369d9590aba63eb85cd","actualBrowserPreciseWaterfrontHash":"11250387b7279f8f08942daa3b73fcd7262f3dee1ce920acce1a5f7b914aafd8","preciseDoubleHashExact":false,"browserIndependentWaterfrontExact":true,"nativeCPUPavementSHA256":"9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760","actualBrowserPavementSHA256":"9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760","browserIndependentPavementExact":true,"CPUOriginalPavementChangedBytes":0,"CPUOriginalPavementMaxLSB":0,"CPUOriginalPavementChannelChanges":[0,0,0,0],"CPUOriginalPavementSumLSB":0}
+await font
+font ready
+render above stock
+render complete above stock
+capture complete above stock
+render above stock-repeat
+render complete above stock-repeat
+capture complete above stock-repeat
+render above noop
+render complete above noop
+capture complete above noop
+render above macro-only
+render complete above macro-only
+capture complete above macro-only
+render above roof-only
+render complete above roof-only
+capture complete above roof-only
+render above candidate
+render complete above candidate
+capture complete above candidate
+render above candidate-repeat
+render complete above candidate-repeat
+capture complete above candidate-repeat
+render above restored
+render complete above restored
+capture complete above restored
+render above mask
+render complete above mask
+capture complete above mask
+render above roof-mask
+render complete above roof-mask
+capture complete above roof-mask
+render south stock
+render complete south stock
+capture complete south stock
+render south stock-repeat
+render complete south stock-repeat
+capture complete south stock-repeat
+render south noop
+render complete south noop
+capture complete south noop
+render south macro-only
+render complete south macro-only
+capture complete south macro-only
+render south roof-only
+render complete south roof-only
+capture complete south roof-only
+render south candidate
+render complete south candidate
+capture complete south candidate
+render south candidate-repeat
+render complete south candidate-repeat
+capture complete south candidate-repeat
+render south restored
+render complete south restored
+capture complete south restored
+render south mask
+render complete south mask
+capture complete south mask
+render south roof-mask
+render complete south roof-mask
+capture complete south roof-mask
+render above-motion stock
+render complete above-motion stock
+capture complete above-motion stock
+render above-motion noop
+render complete above-motion noop
+capture complete above-motion noop
+render above-motion candidate
+render complete above-motion candidate
+capture complete above-motion candidate
+render above-motion candidate-repeat
+render complete above-motion candidate-repeat
+capture complete above-motion candidate-repeat
+render above-motion restored
+render complete above-motion restored
+capture complete above-motion restored
+render above-motion mask
+render complete above-motion mask
+capture complete above-motion mask
+render above-motion roof-mask
+render complete above-motion roof-mask
+capture complete above-motion roof-mask
+render south-night stock
+render complete south-night stock
+capture complete south-night stock
+render south-night noop
+render complete south-night noop
+capture complete south-night noop
+render south-night candidate
+render complete south-night candidate
+capture complete south-night candidate
+render south-night candidate-repeat
+render complete south-night candidate-repeat
+capture complete south-night candidate-repeat
+render south-night restored
+render complete south-night restored
+capture complete south-night restored
+render south-night mask
+render complete south-night mask
+capture complete south-night mask
+render south-night roof-mask
+render complete south-night roof-mask
+capture complete south-night roof-mask
+render above-wet stock
+render complete above-wet stock
+capture complete above-wet stock
+render above-wet noop
+render complete above-wet noop
+capture complete above-wet noop
+render above-wet candidate
+render complete above-wet candidate
+capture complete above-wet candidate
+render above-wet candidate-repeat
+render complete above-wet candidate-repeat
+capture complete above-wet candidate-repeat
+render above-wet restored
+render complete above-wet restored
+capture complete above-wet restored
+render above-wet mask
+render complete above-wet mask
+capture complete above-wet mask
+render above-wet roof-mask
+render complete above-wet roof-mask
+capture complete above-wet roof-mask
+render cross-day stock
+render complete cross-day stock
+capture complete cross-day stock
+render cross-day noop
+render complete cross-day noop
+capture complete cross-day noop
+render cross-day candidate
+render complete cross-day candidate
+capture complete cross-day candidate
+render cross-day candidate-repeat
+render complete cross-day candidate-repeat
+capture complete cross-day candidate-repeat
+render cross-day restored
+render complete cross-day restored
+capture complete cross-day restored
+render cross-day mask
+render complete cross-day mask
+capture complete cross-day mask
+render cross-day roof-mask
+render complete cross-day roof-mask
+capture complete cross-day roof-mask
+render cross-day podium-mask
+render complete cross-day podium-mask
+capture complete cross-day podium-mask
+render cross-day upper-flats-mask
+render complete cross-day upper-flats-mask
+capture complete cross-day upper-flats-mask
+render cross stock
+render complete cross stock
+capture complete cross stock
+render cross noop
+render complete cross noop
+capture complete cross noop
+render cross candidate
+render complete cross candidate
+capture complete cross candidate
+render cross candidate-repeat
+Error: timeout 90000 ms
+    at Timeout._onTimeout (file:///tmp/nd2-h20-harbour-final-repro-check/capture.mjs:9:91)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)

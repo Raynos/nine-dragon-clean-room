@@ -1,0 +1,144 @@
+[
+  {
+    "tier": "desktop",
+    "sourceWaterfrontLotCount": 7453,
+    "sourceWaterfrontPreciseLotHash": "30e41e65b7255ca9ef6538a4d6a7746af44a18b3f8bb6369d9590aba63eb85cd",
+    "sourceInstanceCount": 7721,
+    "sourceOriginalPrimaryParts": 7663,
+    "sourceReturnInstanceCount": 58,
+    "sourceTriangles": 46326,
+    "sourceIndexCount": 18,
+    "priorH19EligiblePhysicalOwners": 4702,
+    "strictGroundSelectorCount": 4569,
+    "strictPodiumCount": 426,
+    "strictUpperFlatsCount": 0,
+    "recommendedSelectorCount": 4702,
+    "recommendedUpperFlatsCount": 559,
+    "recommendedPodiumCount": 0,
+    "exactH19PhysicalOwnerKeyAndOrderPreservedByRecommended": true,
+    "newUpstreamPodiumFlatPairs": 559,
+    "sourcePartTolerance": 0.016,
+    "minimumPodiumPartSeparation": 0.25,
+    "minimumFlatsPartSeparation": 0.125,
+    "sourcePainterToleranceClassifiesExactNativePartCodes": true,
+    "upstreamTopYMaxAbsoluteError": 0.00000762939453125,
+    "upstreamPodiumWingContactMaxAbsoluteError": 0.00000476837158203125,
+    "upstreamWingMaxNarrowing": 24.53295135498047,
+    "upstreamPodiumMaxWidening": 34.80615425109863,
+    "staleH19OrdinalSelectorRejected": true,
+    "originalDrawContract": {
+      "material": "MeshBasicNodeMaterial",
+      "depthWrite": false,
+      "depthTest": true,
+      "renderOrder": 1000,
+      "frustumCulled": false
+    },
+    "currentOriginalPavement": {
+      "worldExtent": 2816,
+      "width": 1024,
+      "height": 1024,
+      "bytes": 4194304,
+      "sha256": "9cfb7f3e5052a8286c1ff302c07044476fefbd70c4a6f7cbff2de4707996f760",
+      "priorH19SHA256": "e5f0088bb6bc30f4b707b7a70784f58c522399ceaca02d6475a3ad964fdf660a",
+      "deltaBytesByChannel": [
+        253403,
+        54828,
+        122205,
+        54370
+      ],
+      "maxDeltaByChannel": [
+        242,
+        159,
+        210,
+        205
+      ],
+      "nonzeroChannels": [
+        482596,
+        241852,
+        213434,
+        95700
+      ],
+      "channelSums": [
+        88603870,
+        10036583,
+        6401673,
+        2607073
+      ],
+      "exactIndependentBake": true,
+      "sharedLotsNotMutated": true,
+      "magFilter": 1006,
+      "minFilter": 1006
+    }
+  },
+  {
+    "tier": "phone",
+    "sourceWaterfrontLotCount": 4286,
+    "sourceWaterfrontPreciseLotHash": "be896d9041e0cae55aff642620037b6c01d07b27eba4bd5bbf4f44798bd6b22b",
+    "sourceInstanceCount": 4554,
+    "sourceOriginalPrimaryParts": 4496,
+    "sourceReturnInstanceCount": 58,
+    "sourceTriangles": 27324,
+    "sourceIndexCount": 18,
+    "priorH19EligiblePhysicalOwners": 2654,
+    "strictGroundSelectorCount": 2521,
+    "strictPodiumCount": 426,
+    "strictUpperFlatsCount": 0,
+    "recommendedSelectorCount": 2654,
+    "recommendedUpperFlatsCount": 559,
+    "recommendedPodiumCount": 0,
+    "exactH19PhysicalOwnerKeyAndOrderPreservedByRecommended": true,
+    "newUpstreamPodiumFlatPairs": 559,
+    "sourcePartTolerance": 0.016,
+    "minimumPodiumPartSeparation": 0.25,
+    "minimumFlatsPartSeparation": 0.125,
+    "sourcePainterToleranceClassifiesExactNativePartCodes": true,
+    "upstreamTopYMaxAbsoluteError": 0.00000762939453125,
+    "upstreamPodiumWingContactMaxAbsoluteError": 0.00000476837158203125,
+    "upstreamWingMaxNarrowing": 24.53295135498047,
+    "upstreamPodiumMaxWidening": 34.80615425109863,
+    "staleH19OrdinalSelectorRejected": true,
+    "originalDrawContract": {
+      "material": "MeshBasicNodeMaterial",
+      "depthWrite": false,
+      "depthTest": true,
+      "renderOrder": 1000,
+      "frustumCulled": false
+    },
+    "currentOriginalPavement": {
+      "worldExtent": 2816,
+      "width": 704,
+      "height": 704,
+      "bytes": 1982464,
+      "sha256": "3159825abaeecc49afc6f64b908ea783de0d3f9173a5bdff4b0bfa60f3dcbc1b",
+      "priorH19SHA256": "d10cce949840380f0adde3179c64b87d807a08e2c6e73b2de5986c099de2eced",
+      "deltaBytesByChannel": [
+        119973,
+        28454,
+        58719,
+        26032
+      ],
+      "maxDeltaByChannel": [
+        241,
+        118,
+        226,
+        186
+      ],
+      "nonzeroChannels": [
+        224854,
+        116110,
+        105993,
+        47727
+      ],
+      "channelSums": [
+        40530824,
+        4670514,
+        3437621,
+        1400258
+      ],
+      "exactIndependentBake": true,
+      "sharedLotsNotMutated": true,
+      "magFilter": 1006,
+      "minFilter": 1006
+    }
+  }
+]

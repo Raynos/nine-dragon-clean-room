@@ -1,0 +1,56 @@
+{
+  "source": "golden/from-the-temple",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "golden/from-the-temple",
+    "kind": "authored fixed source lens",
+    "hero": {
+      "x": 10,
+      "y": 256.5,
+      "z": 132
+    },
+    "eye": [
+      14.1,
+      260.8,
+      142.1
+    ],
+    "target": [
+      3.552196569138051,
+      258.848342004817,
+      125.21998596405396
+    ],
+    "fov": 52
+  },
+  "eye": [
+    14.1,
+    260.8,
+    142.1
+  ],
+  "at": [
+    3.552196569138051,
+    258.848342004817,
+    125.21998596405396
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 609808,
+  "vertices": 1290504,
+  "cells": 129,
+  "nearTarget": 0,
+  "farTarget": 64,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

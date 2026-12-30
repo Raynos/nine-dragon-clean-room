@@ -1,0 +1,38 @@
+{
+  "byCurrentAuthoredLens": {
+    "from-the-temple": [],
+    "masks": [],
+    "low-bridge": [],
+    "bridges": [
+      52
+    ],
+    "own-window": [
+      271
+    ],
+    "tea-hill": [
+      19,
+      23,
+      245,
+      273
+    ],
+    "whole-city": [
+      19,
+      71,
+      95,
+      135,
+      272
+    ]
+  },
+  "holdFaceUnion": [
+    19,
+    23,
+    52,
+    71,
+    95,
+    135,
+    245,
+    271,
+    272,
+    273
+  ]
+}

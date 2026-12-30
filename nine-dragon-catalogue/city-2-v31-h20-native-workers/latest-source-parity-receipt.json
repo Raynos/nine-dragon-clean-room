@@ -1,0 +1,4090 @@
+{
+  "pinned": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "observedNewer": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "allSourcePaths": 680,
+  "matches": 680,
+  "changed": [],
+  "paths": [
+    {
+      "file": "package.json",
+      "pinned": "778d212e721d634a3c52cd686249ed7513f60d8a",
+      "new": "778d212e721d634a3c52cd686249ed7513f60d8a",
+      "same": true
+    },
+    {
+      "file": "pages/city/facade.ts",
+      "pinned": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "new": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "same": true
+    },
+    {
+      "file": "pages/city/fronts.ts",
+      "pinned": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "new": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "same": true
+    },
+    {
+      "file": "pages/city/letters.ts",
+      "pinned": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "new": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "same": true
+    },
+    {
+      "file": "pages/city/look.ts",
+      "pinned": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "new": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "same": true
+    },
+    {
+      "file": "pages/city/now.json",
+      "pinned": "7eb2bf049fe66bbf8c8bfa693791cd72e2197fed",
+      "new": "7eb2bf049fe66bbf8c8bfa693791cd72e2197fed",
+      "same": true
+    },
+    {
+      "file": "pages/city/places.json",
+      "pinned": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "new": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "same": true
+    },
+    {
+      "file": "pages/city/tenement.ts",
+      "pinned": "dcb90911edbf422e97573268b0981baff6698209",
+      "new": "dcb90911edbf422e97573268b0981baff6698209",
+      "same": true
+    },
+    {
+      "file": "pnpm-lock.yaml",
+      "pinned": "89357d863cf3224195d0bd20bad7555988006da5",
+      "new": "89357d863cf3224195d0bd20bad7555988006da5",
+      "same": true
+    },
+    {
+      "file": "src/actors/camera.ts",
+      "pinned": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "new": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "same": true
+    },
+    {
+      "file": "src/actors/steady.ts",
+      "pinned": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "new": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "same": true
+    },
+    {
+      "file": "src/combat/hurt.ts",
+      "pinned": "874a193aef517fa02e1c33aff55493e7e4e1f67c",
+      "new": "874a193aef517fa02e1c33aff55493e7e4e1f67c",
+      "same": true
+    },
+    {
+      "file": "src/core/breath.ts",
+      "pinned": "fa4081d0bed800808518b2d5a20e3b2746126f33",
+      "new": "fa4081d0bed800808518b2d5a20e3b2746126f33",
+      "same": true
+    },
+    {
+      "file": "src/core/canvas-roof.ts",
+      "pinned": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "new": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "same": true
+    },
+    {
+      "file": "src/core/ends.ts",
+      "pinned": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "new": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "same": true
+    },
+    {
+      "file": "src/core/frees.ts",
+      "pinned": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "new": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "same": true
+    },
+    {
+      "file": "src/core/hands.ts",
+      "pinned": "046cb8a24c73db53042218a1950c63ea4b0ed115",
+      "new": "046cb8a24c73db53042218a1950c63ea4b0ed115",
+      "same": true
+    },
+    {
+      "file": "src/core/hook.ts",
+      "pinned": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "new": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "same": true
+    },
+    {
+      "file": "src/core/ktx-cut.ts",
+      "pinned": "f7d44d099e12ed4ca6b635c78ffc9509f8c95a28",
+      "new": "f7d44d099e12ed4ca6b635c78ffc9509f8c95a28",
+      "same": true
+    },
+    {
+      "file": "src/core/line.ts",
+      "pinned": "a31a05e505aaf273d6a6423b1a8233728a386ed9",
+      "new": "a31a05e505aaf273d6a6423b1a8233728a386ed9",
+      "same": true
+    },
+    {
+      "file": "src/core/moves.ts",
+      "pinned": "cd04190143c09b6d6269c817362cf887b7fb8457",
+      "new": "cd04190143c09b6d6269c817362cf887b7fb8457",
+      "same": true
+    },
+    {
+      "file": "src/core/physics.ts",
+      "pinned": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "new": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "same": true
+    },
+    {
+      "file": "src/core/place.ts",
+      "pinned": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "new": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "same": true
+    },
+    {
+      "file": "src/core/rides.ts",
+      "pinned": "2bb8b46f1c517eb8f8004f48da696fda49361ee1",
+      "new": "2bb8b46f1c517eb8f8004f48da696fda49361ee1",
+      "same": true
+    },
+    {
+      "file": "src/core/rng.ts",
+      "pinned": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "new": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "same": true
+    },
+    {
+      "file": "src/core/space.ts",
+      "pinned": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "new": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "same": true
+    },
+    {
+      "file": "src/core/sure-worker.ts",
+      "pinned": "c4d84a5b133290a887ceb631e2a4c11ee326bd00",
+      "new": "c4d84a5b133290a887ceb631e2a4c11ee326bd00",
+      "same": true
+    },
+    {
+      "file": "src/core/track.ts",
+      "pinned": "f62f55fc6086cf100219197ea30062d89fe75cde",
+      "new": "f62f55fc6086cf100219197ea30062d89fe75cde",
+      "same": true
+    },
+    {
+      "file": "src/core/world-stamp.ts",
+      "pinned": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "new": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "same": true
+    },
+    {
+      "file": "src/districts/arch-foot/card.ts",
+      "pinned": "d8329e7373842553b025c0784a7e87f6d07450a5",
+      "new": "d8329e7373842553b025c0784a7e87f6d07450a5",
+      "same": true
+    },
+    {
+      "file": "src/districts/arch-foot/where.ts",
+      "pinned": "0a54016723e18bc6dffc3c2e1753b05e80ecd264",
+      "new": "0a54016723e18bc6dffc3c2e1753b05e80ecd264",
+      "same": true
+    },
+    {
+      "file": "src/districts/ash-rooms/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/ash-rooms/site.ts",
+      "pinned": "280d20770d5dc3828a129a95a5849a906a1261af",
+      "new": "280d20770d5dc3828a129a95a5849a906a1261af",
+      "same": true
+    },
+    {
+      "file": "src/districts/bell-round/card.ts",
+      "pinned": "d3854fb13400959649bbcea8ea7f42d31bfb0270",
+      "new": "d3854fb13400959649bbcea8ea7f42d31bfb0270",
+      "same": true
+    },
+    {
+      "file": "src/districts/bell-round/where.ts",
+      "pinned": "424e11df4e3e70fe631250feca1a4d5ebe1b1ad5",
+      "new": "424e11df4e3e70fe631250feca1a4d5ebe1b1ad5",
+      "same": true
+    },
+    {
+      "file": "src/districts/bell-school/card.ts",
+      "pinned": "2bc7f4420fa248f5e4adddc7cebe0a9dcb754940",
+      "new": "2bc7f4420fa248f5e4adddc7cebe0a9dcb754940",
+      "same": true
+    },
+    {
+      "file": "src/districts/bell-school/site.ts",
+      "pinned": "6fca89bf0e7116dcfc847c1c1880d96217ac987e",
+      "new": "6fca89bf0e7116dcfc847c1c1880d96217ac987e",
+      "same": true
+    },
+    {
+      "file": "src/districts/bird-market/card.ts",
+      "pinned": "78a91155525af324c487702d58eb089642653c1b",
+      "new": "78a91155525af324c487702d58eb089642653c1b",
+      "same": true
+    },
+    {
+      "file": "src/districts/bird-market/where.ts",
+      "pinned": "adfab5635181f56d54d4c73dd310b679c1ac8804",
+      "new": "adfab5635181f56d54d4c73dd310b679c1ac8804",
+      "same": true
+    },
+    {
+      "file": "src/districts/black-streets-west/card.ts",
+      "pinned": "357f150553a2fec9468ccb714fa3ad5a59513d8e",
+      "new": "357f150553a2fec9468ccb714fa3ad5a59513d8e",
+      "same": true
+    },
+    {
+      "file": "src/districts/black-streets-west/where.ts",
+      "pinned": "119e199999874eaf31b081f766f315f15149f9ba",
+      "new": "119e199999874eaf31b081f766f315f15149f9ba",
+      "same": true
+    },
+    {
+      "file": "src/districts/black-streets/card.ts",
+      "pinned": "282ff61eef1b0f9a64dba5846de60c975506b623",
+      "new": "282ff61eef1b0f9a64dba5846de60c975506b623",
+      "same": true
+    },
+    {
+      "file": "src/districts/black-streets/climb.ts",
+      "pinned": "1f0303821a8fcf61b7fa88d857694da697eda949",
+      "new": "1f0303821a8fcf61b7fa88d857694da697eda949",
+      "same": true
+    },
+    {
+      "file": "src/districts/black-streets/covers.json",
+      "pinned": "0a6cc6a58584936601a2dfbb08c3bb72ceaee2b2",
+      "new": "0a6cc6a58584936601a2dfbb08c3bb72ceaee2b2",
+      "same": true
+    },
+    {
+      "file": "src/districts/black-streets/gorge.json",
+      "pinned": "01e14056012d90256471cf2471d546dee9c77505",
+      "new": "01e14056012d90256471cf2471d546dee9c77505",
+      "same": true
+    },
+    {
+      "file": "src/districts/black-streets/nest.ts",
+      "pinned": "fc469fe547cff84374aab673eab9704c99ca301f",
+      "new": "fc469fe547cff84374aab673eab9704c99ca301f",
+      "same": true
+    },
+    {
+      "file": "src/districts/black-streets/where.ts",
+      "pinned": "df77d6cff3d666411c1f00d041800588b1087e0c",
+      "new": "df77d6cff3d666411c1f00d041800588b1087e0c",
+      "same": true
+    },
+    {
+      "file": "src/districts/boat-yards/card.ts",
+      "pinned": "44e4821ffcc001f5b3595e0530d84b912bcef1b4",
+      "new": "44e4821ffcc001f5b3595e0530d84b912bcef1b4",
+      "same": true
+    },
+    {
+      "file": "src/districts/boat-yards/plan.ts",
+      "pinned": "c850bec04338c5b343aaead665fa552010862844",
+      "new": "c850bec04338c5b343aaead665fa552010862844",
+      "same": true
+    },
+    {
+      "file": "src/districts/boat-yards/turns.ts",
+      "pinned": "4c772535282fc76760b46f27775f48535012bd46",
+      "new": "4c772535282fc76760b46f27775f48535012bd46",
+      "same": true
+    },
+    {
+      "file": "src/districts/boat-yards/where.ts",
+      "pinned": "2d818b64d620bd1f0ea3bce35e1fef1acb7aae2e",
+      "new": "2d818b64d620bd1f0ea3bce35e1fef1acb7aae2e",
+      "same": true
+    },
+    {
+      "file": "src/districts/boat-yards/yard.ts",
+      "pinned": "a1a6c729d74beeb188cf05c4d151f69065686b0d",
+      "new": "a1a6c729d74beeb188cf05c4d151f69065686b0d",
+      "same": true
+    },
+    {
+      "file": "src/districts/brace-ends/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/brace-ends/site.ts",
+      "pinned": "e4d956aed6bd7ac87aad2a6c960596728715a60c",
+      "new": "e4d956aed6bd7ac87aad2a6c960596728715a60c",
+      "same": true
+    },
+    {
+      "file": "src/districts/brass-bed/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/brass-bed/site.ts",
+      "pinned": "74f3ee750a4f7e3889d5df00442b0accca89166f",
+      "new": "74f3ee750a4f7e3889d5df00442b0accca89166f",
+      "same": true
+    },
+    {
+      "file": "src/districts/carousel-yard/card.ts",
+      "pinned": "833d637b33c6ba5113ebf4b4ed07d00566a21b5c",
+      "new": "833d637b33c6ba5113ebf4b4ed07d00566a21b5c",
+      "same": true
+    },
+    {
+      "file": "src/districts/carousel-yard/where.ts",
+      "pinned": "e8b8730426fe8f46f86bcee86b00c4b70ab78dbf",
+      "new": "e8b8730426fe8f46f86bcee86b00c4b70ab78dbf",
+      "same": true
+    },
+    {
+      "file": "src/districts/casting-floor/card.ts",
+      "pinned": "7eafea19f156127291cf9d3daf72e23880b49b2b",
+      "new": "7eafea19f156127291cf9d3daf72e23880b49b2b",
+      "same": true
+    },
+    {
+      "file": "src/districts/casting-floor/where.ts",
+      "pinned": "6ce3f4fc497134dfca2c8ba1acd61c656dbaa080",
+      "new": "6ce3f4fc497134dfca2c8ba1acd61c656dbaa080",
+      "same": true
+    },
+    {
+      "file": "src/districts/chess-yard/card.ts",
+      "pinned": "ae607f6463b9cd633b2b40d4ad77af0f16498619",
+      "new": "ae607f6463b9cd633b2b40d4ad77af0f16498619",
+      "same": true
+    },
+    {
+      "file": "src/districts/chess-yard/where.ts",
+      "pinned": "97738bd1c219d8bc2ddac36c997b4de4edc3adac",
+      "new": "97738bd1c219d8bc2ddac36c997b4de4edc3adac",
+      "same": true
+    },
+    {
+      "file": "src/districts/chime-hill/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/chime-hill/site.ts",
+      "pinned": "d3a7ce946dbfab61f381233d8dba0a167f165e15",
+      "new": "d3a7ce946dbfab61f381233d8dba0a167f165e15",
+      "same": true
+    },
+    {
+      "file": "src/districts/cliff-stair/card.ts",
+      "pinned": "316d8a8ae85da07c5b6c33126aeda306eed12489",
+      "new": "316d8a8ae85da07c5b6c33126aeda306eed12489",
+      "same": true
+    },
+    {
+      "file": "src/districts/cliff-stair/covers.json",
+      "pinned": "594e3561b8fe11e17515827ab824892459ebb648",
+      "new": "594e3561b8fe11e17515827ab824892459ebb648",
+      "same": true
+    },
+    {
+      "file": "src/districts/cliff-stair/plan.ts",
+      "pinned": "34c6e9832c5fc23e51e5e67134efd83b84ffb599",
+      "new": "34c6e9832c5fc23e51e5e67134efd83b84ffb599",
+      "same": true
+    },
+    {
+      "file": "src/districts/cliff-stair/stair.json",
+      "pinned": "a85af2ad136288945e2cd1f9fc3414f2c5665992",
+      "new": "a85af2ad136288945e2cd1f9fc3414f2c5665992",
+      "same": true
+    },
+    {
+      "file": "src/districts/cliff-stair/where.ts",
+      "pinned": "b52e5bfba6ac2369a4791da9d2996a53ca2b1cd1",
+      "new": "b52e5bfba6ac2369a4791da9d2996a53ca2b1cd1",
+      "same": true
+    },
+    {
+      "file": "src/districts/cloud-gardens/card.ts",
+      "pinned": "12316ab33a6b240a5830c843f82a7049759246ed",
+      "new": "12316ab33a6b240a5830c843f82a7049759246ed",
+      "same": true
+    },
+    {
+      "file": "src/districts/cloud-gardens/climb.ts",
+      "pinned": "a01c4202a78d04a1dc24a80928e3319d0be5f43d",
+      "new": "a01c4202a78d04a1dc24a80928e3319d0be5f43d",
+      "same": true
+    },
+    {
+      "file": "src/districts/cloud-gardens/last.ts",
+      "pinned": "c4bee2bf1b9a71c61f8e9142f0cc69165d931113",
+      "new": "c4bee2bf1b9a71c61f8e9142f0cc69165d931113",
+      "same": true
+    },
+    {
+      "file": "src/districts/cloud-gardens/plants.ts",
+      "pinned": "dcb9c2ec1fc9877d340e29407d7fe4990181dae4",
+      "new": "dcb9c2ec1fc9877d340e29407d7fe4990181dae4",
+      "same": true
+    },
+    {
+      "file": "src/districts/cloud-gardens/stone.ts",
+      "pinned": "92c5aafa76edba001fa50a7ef40d20c9f2cbb953",
+      "new": "92c5aafa76edba001fa50a7ef40d20c9f2cbb953",
+      "same": true
+    },
+    {
+      "file": "src/districts/cloud-gardens/where.ts",
+      "pinned": "276e5c6ece0678cabc25c43f0d3c235cdf6e6ac0",
+      "new": "276e5c6ece0678cabc25c43f0d3c235cdf6e6ac0",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-river/card.ts",
+      "pinned": "f7d7af8bad481a6717b8f02f6f8b0826341f9818",
+      "new": "f7d7af8bad481a6717b8f02f6f8b0826341f9818",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-river/plan.ts",
+      "pinned": "6d6c460467092ae0167a417c22f905c86b47419d",
+      "new": "6d6c460467092ae0167a417c22f905c86b47419d",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-river/where.ts",
+      "pinned": "e1e673010f38142603250dd6c07bf36020e73332",
+      "new": "e1e673010f38142603250dd6c07bf36020e73332",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-river/yard.ts",
+      "pinned": "5a01eae2c65f5c388cb8943850b8423acbf997bf",
+      "new": "5a01eae2c65f5c388cb8943850b8423acbf997bf",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-row/card.ts",
+      "pinned": "b13a6f119b8c77d53dbf4467e297cffdb5110e52",
+      "new": "b13a6f119b8c77d53dbf4467e297cffdb5110e52",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-row/roads.ts",
+      "pinned": "f745fff567a6a726cf266edffc015007f95e860f",
+      "new": "f745fff567a6a726cf266edffc015007f95e860f",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-row/where.ts",
+      "pinned": "39bcf1e85fe83f178557b2f8fc3a15dcb464ca7d",
+      "new": "39bcf1e85fe83f178557b2f8fc3a15dcb464ca7d",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-stair/card.ts",
+      "pinned": "af0a9f5fc88aa93bad73a3229919e2e119b242dd",
+      "new": "af0a9f5fc88aa93bad73a3229919e2e119b242dd",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-stair/covers.json",
+      "pinned": "4588cbc236c94afc58eb140786505a357365712c",
+      "new": "4588cbc236c94afc58eb140786505a357365712c",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-stair/plan.ts",
+      "pinned": "95fdf8c3530d6145c7ffc6df4c07fd07ade66f2a",
+      "new": "95fdf8c3530d6145c7ffc6df4c07fd07ade66f2a",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-stair/stair.json",
+      "pinned": "904c979d3a4dd0914b65df46f286d93f3eeaff7d",
+      "new": "904c979d3a4dd0914b65df46f286d93f3eeaff7d",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-wall/card.ts",
+      "pinned": "39f2c800a92c3681c8584d85659d07e3a9a2b262",
+      "new": "39f2c800a92c3681c8584d85659d07e3a9a2b262",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-wall/hall.ts",
+      "pinned": "8c5177ce1d22ed83037e270ab1563b0303b5ae49",
+      "new": "8c5177ce1d22ed83037e270ab1563b0303b5ae49",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-wall/plan.ts",
+      "pinned": "c0f980dddc5bbc537f58351e4671f6f8d14d92de",
+      "new": "c0f980dddc5bbc537f58351e4671f6f8d14d92de",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-wall/shaft.ts",
+      "pinned": "58be47d0e1b2d978cb666e1962f9c7212dcbb540",
+      "new": "58be47d0e1b2d978cb666e1962f9c7212dcbb540",
+      "same": true
+    },
+    {
+      "file": "src/districts/coffin-wall/where.ts",
+      "pinned": "5d10ff9fde9bbbefdef5cc87f27c186e78743a03",
+      "new": "5d10ff9fde9bbbefdef5cc87f27c186e78743a03",
+      "same": true
+    },
+    {
+      "file": "src/districts/coil-houses/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/coil-houses/site.ts",
+      "pinned": "e8be26c395d8e696554c909e78501298bd5f9cec",
+      "new": "e8be26c395d8e696554c909e78501298bd5f9cec",
+      "same": true
+    },
+    {
+      "file": "src/districts/coil-steps/card.ts",
+      "pinned": "727c6e5ea21383e26986658732d39b7e1b0d7e2e",
+      "new": "727c6e5ea21383e26986658732d39b7e1b0d7e2e",
+      "same": true
+    },
+    {
+      "file": "src/districts/coil-steps/where.ts",
+      "pinned": "5544fb939a0ba5d58cc6ff43b2aefe13991c1034",
+      "new": "5544fb939a0ba5d58cc6ff43b2aefe13991c1034",
+      "same": true
+    },
+    {
+      "file": "src/districts/coin-steps/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/coin-steps/site.ts",
+      "pinned": "0fc2dbc2f3207ab27bbd3f6965d30aa2c832ee27",
+      "new": "0fc2dbc2f3207ab27bbd3f6965d30aa2c832ee27",
+      "same": true
+    },
+    {
+      "file": "src/districts/crane-pans/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/crane-pans/site.ts",
+      "pinned": "57fc7ba2529af154f80ecf101b501b456d2227ca",
+      "new": "57fc7ba2529af154f80ecf101b501b456d2227ca",
+      "same": true
+    },
+    {
+      "file": "src/districts/dam-gardens/card.ts",
+      "pinned": "947f153880b3253b0d414f4aee9ab8d76addf680",
+      "new": "947f153880b3253b0d414f4aee9ab8d76addf680",
+      "same": true
+    },
+    {
+      "file": "src/districts/dam-gardens/where.ts",
+      "pinned": "3df6de87f2be52519ecdeb2c4bfe845b330082ee",
+      "new": "3df6de87f2be52519ecdeb2c4bfe845b330082ee",
+      "same": true
+    },
+    {
+      "file": "src/districts/dam-meadow/card.ts",
+      "pinned": "ec8393e600965e5a928cdef16daba323803a926a",
+      "new": "ec8393e600965e5a928cdef16daba323803a926a",
+      "same": true
+    },
+    {
+      "file": "src/districts/dam-meadow/where.ts",
+      "pinned": "1fbe0f72aa77e57981464fa3990d509ba8268f33",
+      "new": "1fbe0f72aa77e57981464fa3990d509ba8268f33",
+      "same": true
+    },
+    {
+      "file": "src/districts/dish-run/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/dish-run/site.ts",
+      "pinned": "e875861234c0aa67e48c0689e846e5f3ee65ddf6",
+      "new": "e875861234c0aa67e48c0689e846e5f3ee65ddf6",
+      "same": true
+    },
+    {
+      "file": "src/districts/door-room/card.ts",
+      "pinned": "b41ee0171d00f5fdf502413046b32bc902cf1aac",
+      "new": "b41ee0171d00f5fdf502413046b32bc902cf1aac",
+      "same": true
+    },
+    {
+      "file": "src/districts/door-stock/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/door-stock/site.ts",
+      "pinned": "1cb5291c9b0a7bf81082e9688c9d58d8c6dd5104",
+      "new": "1cb5291c9b0a7bf81082e9688c9d58d8c6dd5104",
+      "same": true
+    },
+    {
+      "file": "src/districts/dragon-gate/card.ts",
+      "pinned": "865ca7abca94c958c155cc62d3f7f240d27d18df",
+      "new": "865ca7abca94c958c155cc62d3f7f240d27d18df",
+      "same": true
+    },
+    {
+      "file": "src/districts/dragon-gate/hall.ts",
+      "pinned": "1a93dd47fca0ceb3fbc0853bd0a410695f441bfd",
+      "new": "1a93dd47fca0ceb3fbc0853bd0a410695f441bfd",
+      "same": true
+    },
+    {
+      "file": "src/districts/dragon-gate/plan.ts",
+      "pinned": "5efdd6285cb34ff8638ec10420288a5b1c2def3c",
+      "new": "5efdd6285cb34ff8638ec10420288a5b1c2def3c",
+      "same": true
+    },
+    {
+      "file": "src/districts/drowned-market/card.ts",
+      "pinned": "4ad05fdfefa5d5ff0a3d3ea452bcc1a0e35f580b",
+      "new": "4ad05fdfefa5d5ff0a3d3ea452bcc1a0e35f580b",
+      "same": true
+    },
+    {
+      "file": "src/districts/drowned-market/hooks.ts",
+      "pinned": "553c2f7c60682c7b937cad96e531ffea6487de2a",
+      "new": "553c2f7c60682c7b937cad96e531ffea6487de2a",
+      "same": true
+    },
+    {
+      "file": "src/districts/drowned-market/where.ts",
+      "pinned": "bd500939c459dc23cc1fa3b2c28d541f2038daa0",
+      "new": "bd500939c459dc23cc1fa3b2c28d541f2038daa0",
+      "same": true
+    },
+    {
+      "file": "src/districts/dyers-hall/card.ts",
+      "pinned": "4a2d004a82d64e950ae7f48ec75c3078b0cb3d2b",
+      "new": "4a2d004a82d64e950ae7f48ec75c3078b0cb3d2b",
+      "same": true
+    },
+    {
+      "file": "src/districts/dyers-hall/plan.ts",
+      "pinned": "627deefee979a83c274c82f424770d372cc8def5",
+      "new": "627deefee979a83c274c82f424770d372cc8def5",
+      "same": true
+    },
+    {
+      "file": "src/districts/dyers-hall/stands.ts",
+      "pinned": "b55e1067244ffcf9c006da40abdddb311196dec3",
+      "new": "b55e1067244ffcf9c006da40abdddb311196dec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/east-bridge/card.ts",
+      "pinned": "454d3e296cbef64e44ba1cf6cff45db4967b4b56",
+      "new": "454d3e296cbef64e44ba1cf6cff45db4967b4b56",
+      "same": true
+    },
+    {
+      "file": "src/districts/east-bridge/plan.ts",
+      "pinned": "86cdc967800d3a174913e7b75cd0a125af157174",
+      "new": "86cdc967800d3a174913e7b75cd0a125af157174",
+      "same": true
+    },
+    {
+      "file": "src/districts/east-stairs/card.ts",
+      "pinned": "3982001a2886806eb62187439d0610a4f0f7dbf6",
+      "new": "3982001a2886806eb62187439d0610a4f0f7dbf6",
+      "same": true
+    },
+    {
+      "file": "src/districts/east-stairs/counter.ts",
+      "pinned": "02c8cea72a70f2f41197c7a1e0a26e0504a2251d",
+      "new": "02c8cea72a70f2f41197c7a1e0a26e0504a2251d",
+      "same": true
+    },
+    {
+      "file": "src/districts/east-stairs/covers.json",
+      "pinned": "60a8a3f0da66a0957516e5b0d4a96636a74f04c8",
+      "new": "60a8a3f0da66a0957516e5b0d4a96636a74f04c8",
+      "same": true
+    },
+    {
+      "file": "src/districts/east-stairs/where.ts",
+      "pinned": "45d227019ba3aa66ce5378faaa087a4546ca6d36",
+      "new": "45d227019ba3aa66ce5378faaa087a4546ca6d36",
+      "same": true
+    },
+    {
+      "file": "src/districts/edge-gate-yard/card.ts",
+      "pinned": "df4e0238d470c05260dc2ce9c6e723e46156fbc5",
+      "new": "df4e0238d470c05260dc2ce9c6e723e46156fbc5",
+      "same": true
+    },
+    {
+      "file": "src/districts/edge-gate-yard/where.ts",
+      "pinned": "5473fab856d6c70866ce0427a3b8f2d670fbd8d0",
+      "new": "5473fab856d6c70866ce0427a3b8f2d670fbd8d0",
+      "same": true
+    },
+    {
+      "file": "src/districts/engine-row-last/card.ts",
+      "pinned": "9f53db593ea7126c10f584d939966411d7fbcf44",
+      "new": "9f53db593ea7126c10f584d939966411d7fbcf44",
+      "same": true
+    },
+    {
+      "file": "src/districts/engine-row-last/where.ts",
+      "pinned": "002b2a6ee2d7aa09cbbfa68b3a9d1705c762ab07",
+      "new": "002b2a6ee2d7aa09cbbfa68b3a9d1705c762ab07",
+      "same": true
+    },
+    {
+      "file": "src/districts/engine-row/card.ts",
+      "pinned": "e15464668f9b88adee572deb83924683a55635d3",
+      "new": "e15464668f9b88adee572deb83924683a55635d3",
+      "same": true
+    },
+    {
+      "file": "src/districts/engine-row/plate.ts",
+      "pinned": "648a703f9a2c206598c032aafcfff7d3aaa4b63f",
+      "new": "648a703f9a2c206598c032aafcfff7d3aaa4b63f",
+      "same": true
+    },
+    {
+      "file": "src/districts/engine-row/where.ts",
+      "pinned": "575669523ef8928a3c38400ea189849f9bb89920",
+      "new": "575669523ef8928a3c38400ea189849f9bb89920",
+      "same": true
+    },
+    {
+      "file": "src/districts/engine-row/wind-gap.ts",
+      "pinned": "2d2cc6e7fa5f2785440960515520d13662846883",
+      "new": "2d2cc6e7fa5f2785440960515520d13662846883",
+      "same": true
+    },
+    {
+      "file": "src/districts/engine-watch/card.ts",
+      "pinned": "543ea0d9b9d058639b088e58e933cfdd32e52b25",
+      "new": "543ea0d9b9d058639b088e58e933cfdd32e52b25",
+      "same": true
+    },
+    {
+      "file": "src/districts/engine-watch/site.ts",
+      "pinned": "426c0b5ef98df72d08a67a6e10f91b7a32f867de",
+      "new": "426c0b5ef98df72d08a67a6e10f91b7a32f867de",
+      "same": true
+    },
+    {
+      "file": "src/districts/ferry-lockers/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/ferry-lockers/site.ts",
+      "pinned": "de73b4d4a72f1fc28ec78074701a45fa74c3ce17",
+      "new": "de73b4d4a72f1fc28ec78074701a45fa74c3ce17",
+      "same": true
+    },
+    {
+      "file": "src/districts/fine-wire/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/fine-wire/site.ts",
+      "pinned": "477722eab62ec2d2d1c0726f526faae060dd68d1",
+      "new": "477722eab62ec2d2d1c0726f526faae060dd68d1",
+      "same": true
+    },
+    {
+      "file": "src/districts/fire-roofs/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/fire-roofs/site.ts",
+      "pinned": "9a1059956bc88451485513812ed4ca53a2ec63ca",
+      "new": "9a1059956bc88451485513812ed4ca53a2ec63ca",
+      "same": true
+    },
+    {
+      "file": "src/districts/first-station-wheels/card.ts",
+      "pinned": "aa8872a4313e336359fc8385aac97e939fd2367a",
+      "new": "aa8872a4313e336359fc8385aac97e939fd2367a",
+      "same": true
+    },
+    {
+      "file": "src/districts/first-station-wheels/where.ts",
+      "pinned": "74838f47da3624f3e054f97be6be1d9e555669e6",
+      "new": "74838f47da3624f3e054f97be6be1d9e555669e6",
+      "same": true
+    },
+    {
+      "file": "src/districts/first-station/card.ts",
+      "pinned": "e220117996bc1c1a2e061e015af82d9b57065f81",
+      "new": "e220117996bc1c1a2e061e015af82d9b57065f81",
+      "same": true
+    },
+    {
+      "file": "src/districts/first-station/where.ts",
+      "pinned": "94e055ec06680b1280ad520f18f7dc28f59d0227",
+      "new": "94e055ec06680b1280ad520f18f7dc28f59d0227",
+      "same": true
+    },
+    {
+      "file": "src/districts/floating-market/card.ts",
+      "pinned": "ac44f53c3c90f739edfcbd3dc442b5b02984426a",
+      "new": "ac44f53c3c90f739edfcbd3dc442b5b02984426a",
+      "same": true
+    },
+    {
+      "file": "src/districts/floating-market/where.ts",
+      "pinned": "0384f074da93a8a260c8d54d971d60e9d593bc40",
+      "new": "0384f074da93a8a260c8d54d971d60e9d593bc40",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry-homes/card.ts",
+      "pinned": "f204fec579de399bcc4f4bdeabf0a59efc199082",
+      "new": "f204fec579de399bcc4f4bdeabf0a59efc199082",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry-homes/chimneys.ts",
+      "pinned": "af8b375b4fd26f82fe4b269df2a12947a052a326",
+      "new": "af8b375b4fd26f82fe4b269df2a12947a052a326",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry-homes/where.ts",
+      "pinned": "27da1cc8e6354c152283abb270f629f337d94131",
+      "new": "27da1cc8e6354c152283abb270f629f337d94131",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry-homes/works.ts",
+      "pinned": "5cbb3d50c7d17bc07a5a44f96b90f5a87317eaa4",
+      "new": "5cbb3d50c7d17bc07a5a44f96b90f5a87317eaa4",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry-rolls/card.ts",
+      "pinned": "3922ca91f8468cc321907c543953762cebbf92b0",
+      "new": "3922ca91f8468cc321907c543953762cebbf92b0",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry-rolls/where.ts",
+      "pinned": "14d95cb724eb9c1ac539b1cde4925b23a6dc645b",
+      "new": "14d95cb724eb9c1ac539b1cde4925b23a6dc645b",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry-stair/card.ts",
+      "pinned": "3b239acc9daea42b483125f3c189aec645bf23cd",
+      "new": "3b239acc9daea42b483125f3c189aec645bf23cd",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry-stair/covers.json",
+      "pinned": "4a90b708e45632e3d0bb631400c44cb0454e508a",
+      "new": "4a90b708e45632e3d0bb631400c44cb0454e508a",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry-stair/where.ts",
+      "pinned": "0e2f7a07a6aaee54434f14e36408bad9b5d8d53c",
+      "new": "0e2f7a07a6aaee54434f14e36408bad9b5d8d53c",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry/card.ts",
+      "pinned": "cf60a63f814fc29877a044b444f641ea79cef9c1",
+      "new": "cf60a63f814fc29877a044b444f641ea79cef9c1",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry/hall.ts",
+      "pinned": "37cb231eca526de0c79402554a80f5e3ff25e9e3",
+      "new": "37cb231eca526de0c79402554a80f5e3ff25e9e3",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry/where.ts",
+      "pinned": "ad0c7a499509da1bd1cb1a953a2bef0cb12a7fb5",
+      "new": "ad0c7a499509da1bd1cb1a953a2bef0cb12a7fb5",
+      "same": true
+    },
+    {
+      "file": "src/districts/foundry/works.ts",
+      "pinned": "ee516fb2a82ba8cf6bfe3875eabce6c6f8988464",
+      "new": "ee516fb2a82ba8cf6bfe3875eabce6c6f8988464",
+      "same": true
+    },
+    {
+      "file": "src/districts/four-towers/card.ts",
+      "pinned": "3f641c3e5a202b533ebf6b8a342e53bf37ca15a5",
+      "new": "3f641c3e5a202b533ebf6b8a342e53bf37ca15a5",
+      "same": true
+    },
+    {
+      "file": "src/districts/four-towers/cradles.ts",
+      "pinned": "f329b791b44b161979f7de7fab396416081380c0",
+      "new": "f329b791b44b161979f7de7fab396416081380c0",
+      "same": true
+    },
+    {
+      "file": "src/districts/four-towers/gallery.ts",
+      "pinned": "aebeb7fb314b767bfcbfbb6d76ed6424a2b1a7eb",
+      "new": "aebeb7fb314b767bfcbfbb6d76ed6424a2b1a7eb",
+      "same": true
+    },
+    {
+      "file": "src/districts/four-towers/plan.ts",
+      "pinned": "7f41d7cf873e1d976081cc1fcf8fa5fc73fa5798",
+      "new": "7f41d7cf873e1d976081cc1fcf8fa5fc73fa5798",
+      "same": true
+    },
+    {
+      "file": "src/districts/four-towers/states.json",
+      "pinned": "9e7f78ecf76540782e5cb0390e909d50ec227cc9",
+      "new": "9e7f78ecf76540782e5cb0390e909d50ec227cc9",
+      "same": true
+    },
+    {
+      "file": "src/districts/four-towers/stone.ts",
+      "pinned": "88b65b6085259306d448a83594686066d7a7cbb6",
+      "new": "88b65b6085259306d448a83594686066d7a7cbb6",
+      "same": true
+    },
+    {
+      "file": "src/districts/gilders-yard/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/gilders-yard/site.ts",
+      "pinned": "576bb1f6e94ddbf2945c0bd18bd10cd75b6ce286",
+      "new": "576bb1f6e94ddbf2945c0bd18bd10cd75b6ce286",
+      "same": true
+    },
+    {
+      "file": "src/districts/gold-street/card.ts",
+      "pinned": "0549f974d79ebeedb6b4b48dd624e1d4b547de02",
+      "new": "0549f974d79ebeedb6b4b48dd624e1d4b547de02",
+      "same": true
+    },
+    {
+      "file": "src/districts/gold-street/covers.json",
+      "pinned": "c2448ef66e92a096ee5520a7430ba8e119a676a5",
+      "new": "c2448ef66e92a096ee5520a7430ba8e119a676a5",
+      "same": true
+    },
+    {
+      "file": "src/districts/gold-street/where.ts",
+      "pinned": "c21349ce063b17373691cb8a4c9b54744551cccd",
+      "new": "c21349ce063b17373691cb8a4c9b54744551cccd",
+      "same": true
+    },
+    {
+      "file": "src/districts/golden-carp/card.ts",
+      "pinned": "67255b25da92c2d81b7bed10e5c5a19e672970c5",
+      "new": "67255b25da92c2d81b7bed10e5c5a19e672970c5",
+      "same": true
+    },
+    {
+      "file": "src/districts/golden-carp/where.ts",
+      "pinned": "d8267173020b533930fabf05172a6b6e39c7a8e9",
+      "new": "d8267173020b533930fabf05172a6b6e39c7a8e9",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge-east/card.ts",
+      "pinned": "da2345beb3b067ad861982d49d346c85ac020483",
+      "new": "da2345beb3b067ad861982d49d346c85ac020483",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge-east/where.ts",
+      "pinned": "dbdcbb6cc15f5acf75f5277538d544d5210e1516",
+      "new": "dbdcbb6cc15f5acf75f5277538d544d5210e1516",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge-end/card.ts",
+      "pinned": "b342bdcbcebf0bf3d976fb16e5a953ae990e4593",
+      "new": "b342bdcbcebf0bf3d976fb16e5a953ae990e4593",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge-end/where.ts",
+      "pinned": "6aed2fe2ae66a20b850afb1df4600a53afe4212d",
+      "new": "6aed2fe2ae66a20b850afb1df4600a53afe4212d",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge-west/card.ts",
+      "pinned": "b4beb96b830756f62fe09ea9568863150e60f1d7",
+      "new": "b4beb96b830756f62fe09ea9568863150e60f1d7",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge-west/where.ts",
+      "pinned": "7d5655c52dab41271ef463435bc904d96fe12973",
+      "new": "7d5655c52dab41271ef463435bc904d96fe12973",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge/card.ts",
+      "pinned": "a4c464913139591846a8d863a988f6ba0890175b",
+      "new": "a4c464913139591846a8d863a988f6ba0890175b",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge/high.ts",
+      "pinned": "4f228974a7481f50c197737bd0d927d3c799510c",
+      "new": "4f228974a7481f50c197737bd0d927d3c799510c",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge/loft-where.ts",
+      "pinned": "10cc1dbf076a1ed3be2aa23b45e9d152eee8f686",
+      "new": "10cc1dbf076a1ed3be2aa23b45e9d152eee8f686",
+      "same": true
+    },
+    {
+      "file": "src/districts/goodnight-bridge/where.ts",
+      "pinned": "405f7caf97c26821659a64e784db6d03637d3278",
+      "new": "405f7caf97c26821659a64e784db6d03637d3278",
+      "same": true
+    },
+    {
+      "file": "src/districts/gorge-lift/card.ts",
+      "pinned": "a4c19d83fa7c572d9b0fe7a7e18f002d6ad6d88d",
+      "new": "a4c19d83fa7c572d9b0fe7a7e18f002d6ad6d88d",
+      "same": true
+    },
+    {
+      "file": "src/districts/gorge-lift/made.ts",
+      "pinned": "e7baf5324606f9994bd0955292bf808f88abeb8a",
+      "new": "e7baf5324606f9994bd0955292bf808f88abeb8a",
+      "same": true
+    },
+    {
+      "file": "src/districts/gorge-lift/plan.ts",
+      "pinned": "f7a3e604a2e3eb34796919bc467c086281e0be65",
+      "new": "f7a3e604a2e3eb34796919bc467c086281e0be65",
+      "same": true
+    },
+    {
+      "file": "src/districts/gorge-lift/where.ts",
+      "pinned": "a8eea198dad2bee18223d7b7cb154a67868ec3ec",
+      "new": "a8eea198dad2bee18223d7b7cb154a67868ec3ec",
+      "same": true
+    },
+    {
+      "file": "src/districts/gorge-stairs/card.ts",
+      "pinned": "a0a2a4c4b629a6b33ea0af652cdb433a017ff46d",
+      "new": "a0a2a4c4b629a6b33ea0af652cdb433a017ff46d",
+      "same": true
+    },
+    {
+      "file": "src/districts/gorge-stairs/covers.json",
+      "pinned": "38feda0f5bcd42e539b058086526ce8724e44880",
+      "new": "38feda0f5bcd42e539b058086526ce8724e44880",
+      "same": true
+    },
+    {
+      "file": "src/districts/gorge-stairs/where.ts",
+      "pinned": "9f8859d838d32ecd0fbeab96efcd6380bfb502c9",
+      "new": "9f8859d838d32ecd0fbeab96efcd6380bfb502c9",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-galleries/card.ts",
+      "pinned": "ca0cfe4da8ba2efa37c3bfad1d3c581067cc4aa6",
+      "new": "ca0cfe4da8ba2efa37c3bfad1d3c581067cc4aa6",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-galleries/plan.ts",
+      "pinned": "ec24d21c0e605a46f048c6829ce5a56da8da1a30",
+      "new": "ec24d21c0e605a46f048c6829ce5a56da8da1a30",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/below.ts",
+      "pinned": "f3bf19a13779d46e4298a5861ee40bef2af7d39b",
+      "new": "f3bf19a13779d46e4298a5861ee40bef2af7d39b",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/card.ts",
+      "pinned": "6ebe9f0b6b7daff7dd73ac8c23493deb615fa75b",
+      "new": "6ebe9f0b6b7daff7dd73ac8c23493deb615fa75b",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/cliff.json",
+      "pinned": "4b944d15424a5cc3a60d6d670c8fe587af664991",
+      "new": "4b944d15424a5cc3a60d6d670c8fe587af664991",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/deck.ts",
+      "pinned": "5fb44a31092df99e407153c6a4d7e811a1385453",
+      "new": "5fb44a31092df99e407153c6a4d7e811a1385453",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/houses.ts",
+      "pinned": "aeb48086a8da399f1c4e3a3104d7956447b5a5f0",
+      "new": "aeb48086a8da399f1c4e3a3104d7956447b5a5f0",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/rock.ts",
+      "pinned": "eae9c5d43bd9d1de3a2e654d3afe131a6999cdef",
+      "new": "eae9c5d43bd9d1de3a2e654d3afe131a6999cdef",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/second.ts",
+      "pinned": "1e50c6c3dadec4885e05f174d3013e13754ec605",
+      "new": "1e50c6c3dadec4885e05f174d3013e13754ec605",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/stall.ts",
+      "pinned": "700aa2b28c96ad5d3c683e579709ce7514878f17",
+      "new": "700aa2b28c96ad5d3c683e579709ce7514878f17",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/tops.ts",
+      "pinned": "90d68d835568335d222c712a87d4504de8daac9e",
+      "new": "90d68d835568335d222c712a87d4504de8daac9e",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/way.ts",
+      "pinned": "908de274e1eb81bf2ad7b879f74b20ce456fc671",
+      "new": "908de274e1eb81bf2ad7b879f74b20ce456fc671",
+      "same": true
+    },
+    {
+      "file": "src/districts/hanging-village/where.ts",
+      "pinned": "4b23c7a5e8b7a5dea968f0c41f5378a82850a2fc",
+      "new": "4b23c7a5e8b7a5dea968f0c41f5378a82850a2fc",
+      "same": true
+    },
+    {
+      "file": "src/districts/hatless-street/card.ts",
+      "pinned": "39150f50e6357661ba17e4012aae3badf6dbf934",
+      "new": "39150f50e6357661ba17e4012aae3badf6dbf934",
+      "same": true
+    },
+    {
+      "file": "src/districts/hatless-street/states.json",
+      "pinned": "4cd197ab59856d5fbc61946128f014c209e7903e",
+      "new": "4cd197ab59856d5fbc61946128f014c209e7903e",
+      "same": true
+    },
+    {
+      "file": "src/districts/hatless-street/where.ts",
+      "pinned": "1c3f78a09a266933b611c6d8aea43689b5b9d5ec",
+      "new": "1c3f78a09a266933b611c6d8aea43689b5b9d5ec",
+      "same": true
+    },
+    {
+      "file": "src/districts/hum-stair/card.ts",
+      "pinned": "adbecbf7cb7bd3c1496eb7ad3f164ffdb51bc994",
+      "new": "adbecbf7cb7bd3c1496eb7ad3f164ffdb51bc994",
+      "same": true
+    },
+    {
+      "file": "src/districts/hum-stair/covers.json",
+      "pinned": "4ea0390dd6f4f3c8bde3955ca85beb6cad94f069",
+      "new": "4ea0390dd6f4f3c8bde3955ca85beb6cad94f069",
+      "same": true
+    },
+    {
+      "file": "src/districts/hum-stair/plan.ts",
+      "pinned": "8f3f3c975ec05d3ad2672616f0cc2b5b29a38b49",
+      "new": "8f3f3c975ec05d3ad2672616f0cc2b5b29a38b49",
+      "same": true
+    },
+    {
+      "file": "src/districts/hum-stair/stair.json",
+      "pinned": "89c1a0378f5b88026d049cd70ef7b12311f60d30",
+      "new": "89c1a0378f5b88026d049cd70ef7b12311f60d30",
+      "same": true
+    },
+    {
+      "file": "src/districts/hum-street/bridge-where.ts",
+      "pinned": "716823b2689816c88ffb99b630b913842ede18e5",
+      "new": "716823b2689816c88ffb99b630b913842ede18e5",
+      "same": true
+    },
+    {
+      "file": "src/districts/hum-street/card.ts",
+      "pinned": "dee5fa4e2c553e5a8d0560e47abe6a2b23b55edb",
+      "new": "dee5fa4e2c553e5a8d0560e47abe6a2b23b55edb",
+      "same": true
+    },
+    {
+      "file": "src/districts/hum-street/where.ts",
+      "pinned": "c8cbb6debb5a03437e81fc4f3f3bb850315c342e",
+      "new": "c8cbb6debb5a03437e81fc4f3f3bb850315c342e",
+      "same": true
+    },
+    {
+      "file": "src/districts/ice-yard/card.ts",
+      "pinned": "6d20dd22d01389b4ff1d1a564909f66ad7147d17",
+      "new": "6d20dd22d01389b4ff1d1a564909f66ad7147d17",
+      "same": true
+    },
+    {
+      "file": "src/districts/ice-yard/where.ts",
+      "pinned": "97e09c56f18626a0ca4360abd80a779b0aba2510",
+      "new": "97e09c56f18626a0ca4360abd80a779b0aba2510",
+      "same": true
+    },
+    {
+      "file": "src/districts/kitchen-line-arm/card.ts",
+      "pinned": "3d381765af37659a3a8cb2246a17f4031993e3b7",
+      "new": "3d381765af37659a3a8cb2246a17f4031993e3b7",
+      "same": true
+    },
+    {
+      "file": "src/districts/kitchen-line/card.ts",
+      "pinned": "d4d1489e5d76ae254d264cb6a3a1de1df91086f7",
+      "new": "d4d1489e5d76ae254d264cb6a3a1de1df91086f7",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-fall/card.ts",
+      "pinned": "393aafb8c2b7a620735023bc10b48b7b56aa0003",
+      "new": "393aafb8c2b7a620735023bc10b48b7b56aa0003",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-fall/where.ts",
+      "pinned": "3a079368595361b8e449282d68e9ff2e4fc020dc",
+      "new": "3a079368595361b8e449282d68e9ff2e4fc020dc",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-lift/card.ts",
+      "pinned": "4256cb4c776989750d6fea5903dbc7aded73192d",
+      "new": "4256cb4c776989750d6fea5903dbc7aded73192d",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-lift/where.ts",
+      "pinned": "761860906420c7a23ed5ded05c24e9ea3ba8f233",
+      "new": "761860906420c7a23ed5ded05c24e9ea3ba8f233",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-makers/card.ts",
+      "pinned": "86779adfae577e2f3b61c33acca31a539a18b992",
+      "new": "86779adfae577e2f3b61c33acca31a539a18b992",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-makers/plan.ts",
+      "pinned": "3d3737cca201b45066a827cb79391c242d50a2a4",
+      "new": "3d3737cca201b45066a827cb79391c242d50a2a4",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-roofs/card.ts",
+      "pinned": "c585594c85a1809727017980e697cd88f9beb4c2",
+      "new": "c585594c85a1809727017980e697cd88f9beb4c2",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-roofs/ridge.ts",
+      "pinned": "1a224b71d75250914484019bdbb45f5194e25c92",
+      "new": "1a224b71d75250914484019bdbb45f5194e25c92",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-roofs/where.ts",
+      "pinned": "962b05c70fcc0bfa53873280ca22a0d753cdc0c7",
+      "new": "962b05c70fcc0bfa53873280ca22a0d753cdc0c7",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-stair/card.ts",
+      "pinned": "73fd743534f5e3ea0909daee6cfd0ab11ddc580f",
+      "new": "73fd743534f5e3ea0909daee6cfd0ab11ddc580f",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-stair/covers.json",
+      "pinned": "a61a025e79dc2e1209a75c8ea56065391c3a6bf3",
+      "new": "a61a025e79dc2e1209a75c8ea56065391c3a6bf3",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-stair/plan.ts",
+      "pinned": "56d1f49ae0a9078786478fb45457b3943bd75de5",
+      "new": "56d1f49ae0a9078786478fb45457b3943bd75de5",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-stair/stair.json",
+      "pinned": "ab03328048c73d9b135d9e0eb8e2087b12ad8fd4",
+      "new": "ab03328048c73d9b135d9e0eb8e2087b12ad8fd4",
+      "same": true
+    },
+    {
+      "file": "src/districts/kite-stair/where.ts",
+      "pinned": "f363f05545adfda424ba047c14999154f2750b88",
+      "new": "f363f05545adfda424ba047c14999154f2750b88",
+      "same": true
+    },
+    {
+      "file": "src/districts/knot-houses/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/knot-houses/site.ts",
+      "pinned": "7a2b9d875189225f93c3cce08328de02cca1a2e6",
+      "new": "7a2b9d875189225f93c3cce08328de02cca1a2e6",
+      "same": true
+    },
+    {
+      "file": "src/districts/ladle-steps/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/ladle-steps/site.ts",
+      "pinned": "fdd3a87e0822ea4ccc4153c71f43467cc04ce4f3",
+      "new": "fdd3a87e0822ea4ccc4153c71f43467cc04ce4f3",
+      "same": true
+    },
+    {
+      "file": "src/districts/lamp-cellars/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/lamp-cellars/site.ts",
+      "pinned": "a2ea543ce1b0975c565d73700b46dc07ed70c475",
+      "new": "a2ea543ce1b0975c565d73700b46dc07ed70c475",
+      "same": true
+    },
+    {
+      "file": "src/districts/lampless-lane/card.ts",
+      "pinned": "99c90cff2d0094709e552067775b38efb7605b9f",
+      "new": "99c90cff2d0094709e552067775b38efb7605b9f",
+      "same": true
+    },
+    {
+      "file": "src/districts/lampless-lane/where.ts",
+      "pinned": "2c1e9f366d96b4a7fb891d34fa4b30de3665e80f",
+      "new": "2c1e9f366d96b4a7fb891d34fa4b30de3665e80f",
+      "same": true
+    },
+    {
+      "file": "src/districts/lantern-hoist/card.ts",
+      "pinned": "6838365fbd40956c17f783e708af8ebec605f113",
+      "new": "6838365fbd40956c17f783e708af8ebec605f113",
+      "same": true
+    },
+    {
+      "file": "src/districts/lantern-hoist/where.ts",
+      "pinned": "a67e9f35ed1d5edb2df47e95d9042d0e3287e699",
+      "new": "a67e9f35ed1d5edb2df47e95d9042d0e3287e699",
+      "same": true
+    },
+    {
+      "file": "src/districts/lantern-terrace/card.ts",
+      "pinned": "15b2014fae345de92e18d1bf52f94964e0b155ec",
+      "new": "15b2014fae345de92e18d1bf52f94964e0b155ec",
+      "same": true
+    },
+    {
+      "file": "src/districts/lantern-terrace/hall.ts",
+      "pinned": "6bc8841f2750398e1b1e5f86855a15d5e9a07cbd",
+      "new": "6bc8841f2750398e1b1e5f86855a15d5e9a07cbd",
+      "same": true
+    },
+    {
+      "file": "src/districts/lantern-terrace/plan.ts",
+      "pinned": "0830ec81d748dd17d8333ba4e3be7bd38c0e16e7",
+      "new": "0830ec81d748dd17d8333ba4e3be7bd38c0e16e7",
+      "same": true
+    },
+    {
+      "file": "src/districts/lantern-yard/card.ts",
+      "pinned": "aa4cd55ddebc1c0b8a8856133eef7eeabbef0369",
+      "new": "aa4cd55ddebc1c0b8a8856133eef7eeabbef0369",
+      "same": true
+    },
+    {
+      "file": "src/districts/lantern-yard/where.ts",
+      "pinned": "40701cafac720880747f9ade9212a1012e9ba361",
+      "new": "40701cafac720880747f9ade9212a1012e9ba361",
+      "same": true
+    },
+    {
+      "file": "src/districts/last-roof/card.ts",
+      "pinned": "0853d7d063a552ffe250cca7a63ab1afdacec218",
+      "new": "0853d7d063a552ffe250cca7a63ab1afdacec218",
+      "same": true
+    },
+    {
+      "file": "src/districts/last-roof/where.ts",
+      "pinned": "fd433d77acbee18dd1caa4ed3ef3bd82c08c41c2",
+      "new": "fd433d77acbee18dd1caa4ed3ef3bd82c08c41c2",
+      "same": true
+    },
+    {
+      "file": "src/districts/last-stair/card.ts",
+      "pinned": "ca077d79c689cafb99143b1b33068ba4d51f2055",
+      "new": "ca077d79c689cafb99143b1b33068ba4d51f2055",
+      "same": true
+    },
+    {
+      "file": "src/districts/last-stair/covers.json",
+      "pinned": "a841801630c7e406dfbeaba246a164ee9202f5d4",
+      "new": "a841801630c7e406dfbeaba246a164ee9202f5d4",
+      "same": true
+    },
+    {
+      "file": "src/districts/last-stair/where.ts",
+      "pinned": "97c6bb442678d9be6a0f2eb74fbfe034df5d0eb1",
+      "new": "97c6bb442678d9be6a0f2eb74fbfe034df5d0eb1",
+      "same": true
+    },
+    {
+      "file": "src/districts/letter-quay/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/letter-quay/site.ts",
+      "pinned": "ac23ae25a5381417d5570a464d4196355775666e",
+      "new": "ac23ae25a5381417d5570a464d4196355775666e",
+      "same": true
+    },
+    {
+      "file": "src/districts/letter-walk/card.ts",
+      "pinned": "998a569083c40ce6599dfe8bfcf3650d0aa0c1f9",
+      "new": "998a569083c40ce6599dfe8bfcf3650d0aa0c1f9",
+      "same": true
+    },
+    {
+      "file": "src/districts/letter-walk/plan.ts",
+      "pinned": "45926e039f1bfbb14bdb0238884de6e9b5d7ac31",
+      "new": "45926e039f1bfbb14bdb0238884de6e9b5d7ac31",
+      "same": true
+    },
+    {
+      "file": "src/districts/linen-walk/card.ts",
+      "pinned": "9d76d6a1b6c29d6f21e35430d2dd41b634c63900",
+      "new": "9d76d6a1b6c29d6f21e35430d2dd41b634c63900",
+      "same": true
+    },
+    {
+      "file": "src/districts/linen-walk/site.ts",
+      "pinned": "7aa3c5bb783fa185be36be904998e346a45656bb",
+      "new": "7aa3c5bb783fa185be36be904998e346a45656bb",
+      "same": true
+    },
+    {
+      "file": "src/districts/loop-steps/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/loop-steps/site.ts",
+      "pinned": "e8997f2652e8f90b479b273868f754354d600b4a",
+      "new": "e8997f2652e8f90b479b273868f754354d600b4a",
+      "same": true
+    },
+    {
+      "file": "src/districts/lost-luggage/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/lost-luggage/site.ts",
+      "pinned": "f5bdd453c3e023aa8958eed5adc6aecc8825bbe1",
+      "new": "f5bdd453c3e023aa8958eed5adc6aecc8825bbe1",
+      "same": true
+    },
+    {
+      "file": "src/districts/low-bridge/card.ts",
+      "pinned": "a16a2ae15d8b42d1f8cae00f4f42a41f210c55da",
+      "new": "a16a2ae15d8b42d1f8cae00f4f42a41f210c55da",
+      "same": true
+    },
+    {
+      "file": "src/districts/low-bridge/where.ts",
+      "pinned": "154cb55d589ae6f4c609f9d07e6d2ecee6a4d07f",
+      "new": "154cb55d589ae6f4c609f9d07e6d2ecee6a4d07f",
+      "same": true
+    },
+    {
+      "file": "src/districts/low-road-east/card.ts",
+      "pinned": "e9f53b3d8ef9ede674ed6df23fb265bd38a7a1b9",
+      "new": "e9f53b3d8ef9ede674ed6df23fb265bd38a7a1b9",
+      "same": true
+    },
+    {
+      "file": "src/districts/low-road-east/where.ts",
+      "pinned": "f042037d282475335ee201dcf6618067fa9f7111",
+      "new": "f042037d282475335ee201dcf6618067fa9f7111",
+      "same": true
+    },
+    {
+      "file": "src/districts/low-road/card.ts",
+      "pinned": "4c942f9853cb1aa649f1caa28b420a4d05bd9652",
+      "new": "4c942f9853cb1aa649f1caa28b420a4d05bd9652",
+      "same": true
+    },
+    {
+      "file": "src/districts/low-road/where.ts",
+      "pinned": "1b6dbd6013924346cbe2fb31395a86aa6b22d8a9",
+      "new": "1b6dbd6013924346cbe2fb31395a86aa6b22d8a9",
+      "same": true
+    },
+    {
+      "file": "src/districts/lunch-line/card.ts",
+      "pinned": "ebd0955d4b5cc8d696c7688a63e70a3ba186617a",
+      "new": "ebd0955d4b5cc8d696c7688a63e70a3ba186617a",
+      "same": true
+    },
+    {
+      "file": "src/districts/lunch-line/where.ts",
+      "pinned": "83333f76eabecf66c78e39e628f11120204e3839",
+      "new": "83333f76eabecf66c78e39e628f11120204e3839",
+      "same": true
+    },
+    {
+      "file": "src/districts/market-bank/card.ts",
+      "pinned": "a4a8a188bf129df17330271eb393000f1b2ced9b",
+      "new": "a4a8a188bf129df17330271eb393000f1b2ced9b",
+      "same": true
+    },
+    {
+      "file": "src/districts/market-bank/plan.ts",
+      "pinned": "970c888efa946d1f009bad53b860836775c3fb04",
+      "new": "970c888efa946d1f009bad53b860836775c3fb04",
+      "same": true
+    },
+    {
+      "file": "src/districts/mask-yard/card.ts",
+      "pinned": "333ea780521c7be046a656d30d7c7631ba5d99d3",
+      "new": "333ea780521c7be046a656d30d7c7631ba5d99d3",
+      "same": true
+    },
+    {
+      "file": "src/districts/mask-yard/where.ts",
+      "pinned": "29c306f303f45c1fb16bc57bc7e3939276536606",
+      "new": "29c306f303f45c1fb16bc57bc7e3939276536606",
+      "same": true
+    },
+    {
+      "file": "src/districts/meal-rail/card.ts",
+      "pinned": "dc5844500f7d32763a595fbdbb0a923fe364e918",
+      "new": "dc5844500f7d32763a595fbdbb0a923fe364e918",
+      "same": true
+    },
+    {
+      "file": "src/districts/meal-rail/site.ts",
+      "pinned": "c05a68fa8413b902973d57d9dd3201bd6616aba1",
+      "new": "c05a68fa8413b902973d57d9dd3201bd6616aba1",
+      "same": true
+    },
+    {
+      "file": "src/districts/mill-roofs/card.ts",
+      "pinned": "1b96ac97c1ce27b58bb3fd577c0795d9d3e8693b",
+      "new": "1b96ac97c1ce27b58bb3fd577c0795d9d3e8693b",
+      "same": true
+    },
+    {
+      "file": "src/districts/mill-roofs/plan.ts",
+      "pinned": "e0252c1b5d504a926e41d31ba19416deaf408feb",
+      "new": "e0252c1b5d504a926e41d31ba19416deaf408feb",
+      "same": true
+    },
+    {
+      "file": "src/districts/moon-yard/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/moon-yard/site.ts",
+      "pinned": "ead0ef8829250ff9db7b9ec362f48ba7ef2f2de7",
+      "new": "ead0ef8829250ff9db7b9ec362f48ba7ef2f2de7",
+      "same": true
+    },
+    {
+      "file": "src/districts/mould-court/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/mould-court/site.ts",
+      "pinned": "5d6bb22cf879e58d3e5d55ece790d35d3ca2c8f3",
+      "new": "5d6bb22cf879e58d3e5d55ece790d35d3ca2c8f3",
+      "same": true
+    },
+    {
+      "file": "src/districts/new-tower/card.ts",
+      "pinned": "e9102b7c9fa3907964165e18aa6e24a2a4384e88",
+      "new": "e9102b7c9fa3907964165e18aa6e24a2a4384e88",
+      "same": true
+    },
+    {
+      "file": "src/districts/new-tower/mak.ts",
+      "pinned": "e4225e55d0d7b13434a7f3b871fdd9758e8c6ba8",
+      "new": "e4225e55d0d7b13434a7f3b871fdd9758e8c6ba8",
+      "same": true
+    },
+    {
+      "file": "src/districts/new-tower/marks.ts",
+      "pinned": "e90a95a7d5954d5b467b34248dca96cd73914da2",
+      "new": "e90a95a7d5954d5b467b34248dca96cd73914da2",
+      "same": true
+    },
+    {
+      "file": "src/districts/new-tower/plan.ts",
+      "pinned": "e6ac96a724ab3f60c606fac4daf1e7cd09e8b976",
+      "new": "e6ac96a724ab3f60c606fac4daf1e7cd09e8b976",
+      "same": true
+    },
+    {
+      "file": "src/districts/night-market/card.ts",
+      "pinned": "29472b1ddd3fc8e2bba32455eabd4468968b9f81",
+      "new": "29472b1ddd3fc8e2bba32455eabd4468968b9f81",
+      "same": true
+    },
+    {
+      "file": "src/districts/night-market/states.json",
+      "pinned": "30b09498b63831d10001abd83491eaa67ad78420",
+      "new": "30b09498b63831d10001abd83491eaa67ad78420",
+      "same": true
+    },
+    {
+      "file": "src/districts/night-porters/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/night-porters/site.ts",
+      "pinned": "39d8024b767fc89d30b038b71b9698eedb0ce08c",
+      "new": "39d8024b767fc89d30b038b71b9698eedb0ce08c",
+      "same": true
+    },
+    {
+      "file": "src/districts/noodle-yard/card.ts",
+      "pinned": "85dd3ca84ee1aa08dcbad6e46100109016c80051",
+      "new": "85dd3ca84ee1aa08dcbad6e46100109016c80051",
+      "same": true
+    },
+    {
+      "file": "src/districts/noodle-yard/where.ts",
+      "pinned": "4a0365518b94f23dd2c8ee6800c84292c2b82e90",
+      "new": "4a0365518b94f23dd2c8ee6800c84292c2b82e90",
+      "same": true
+    },
+    {
+      "file": "src/districts/north-dam/card.ts",
+      "pinned": "c463adaa3597ceb2e5b5f9df7d08c86099dd8c28",
+      "new": "c463adaa3597ceb2e5b5f9df7d08c86099dd8c28",
+      "same": true
+    },
+    {
+      "file": "src/districts/north-dam/where.ts",
+      "pinned": "cddd8e0e67f397b0504b95cea0f90625311f336c",
+      "new": "cddd8e0e67f397b0504b95cea0f90625311f336c",
+      "same": true
+    },
+    {
+      "file": "src/districts/north-road-east/card.ts",
+      "pinned": "bb92d3565ef7a1797f11cd5b0157db18c873c997",
+      "new": "bb92d3565ef7a1797f11cd5b0157db18c873c997",
+      "same": true
+    },
+    {
+      "file": "src/districts/north-road-east/where.ts",
+      "pinned": "04ca8608317ef821b6cfce53c5bf6961bdecce01",
+      "new": "04ca8608317ef821b6cfce53c5bf6961bdecce01",
+      "same": true
+    },
+    {
+      "file": "src/districts/north-road/card.ts",
+      "pinned": "a47633b924e85e9bea1390071a81110ec263146e",
+      "new": "a47633b924e85e9bea1390071a81110ec263146e",
+      "same": true
+    },
+    {
+      "file": "src/districts/north-road/road.ts",
+      "pinned": "559b51dcb4c2a199a7505e3e79937679a854fa8b",
+      "new": "559b51dcb4c2a199a7505e3e79937679a854fa8b",
+      "same": true
+    },
+    {
+      "file": "src/districts/north-road/where.ts",
+      "pinned": "05c5bc99674e4cbe22cabf326a42a499ab9edd9a",
+      "new": "05c5bc99674e4cbe22cabf326a42a499ab9edd9a",
+      "same": true
+    },
+    {
+      "file": "src/districts/painters-yard/card.ts",
+      "pinned": "1da35e96e949958536b4547290b05d188f45b7ff",
+      "new": "1da35e96e949958536b4547290b05d188f45b7ff",
+      "same": true
+    },
+    {
+      "file": "src/districts/painters-yard/where.ts",
+      "pinned": "7788cfaca82a190163d1fddb4340130aa6dbfdfd",
+      "new": "7788cfaca82a190163d1fddb4340130aa6dbfdfd",
+      "same": true
+    },
+    {
+      "file": "src/districts/peg-houses/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/peg-houses/site.ts",
+      "pinned": "26f7adbb29154a310e058f4ff797a33777bed6f1",
+      "new": "26f7adbb29154a310e058f4ff797a33777bed6f1",
+      "same": true
+    },
+    {
+      "file": "src/districts/porters-row/card.ts",
+      "pinned": "198d47a51f8889639ce45c3f5dd043ffd3a0e068",
+      "new": "198d47a51f8889639ce45c3f5dd043ffd3a0e068",
+      "same": true
+    },
+    {
+      "file": "src/districts/porters-row/plan.ts",
+      "pinned": "a5b9a43eae93539fc30ac9c7c3a040a2969fe523",
+      "new": "a5b9a43eae93539fc30ac9c7c3a040a2969fe523",
+      "same": true
+    },
+    {
+      "file": "src/districts/pot-line/card.ts",
+      "pinned": "324a72b0182f00b50cd4b550eff242d7746f045f",
+      "new": "324a72b0182f00b50cd4b550eff242d7746f045f",
+      "same": true
+    },
+    {
+      "file": "src/districts/pot-line/where.ts",
+      "pinned": "ce1cbf8a7654edf9f188413ad77f6df41fb5a316",
+      "new": "ce1cbf8a7654edf9f188413ad77f6df41fb5a316",
+      "same": true
+    },
+    {
+      "file": "src/districts/pressure-hall/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/pressure-hall/site.ts",
+      "pinned": "eeaa0cf369af877c673e572bc91f041918feb919",
+      "new": "eeaa0cf369af877c673e572bc91f041918feb919",
+      "same": true
+    },
+    {
+      "file": "src/districts/quarter.ts",
+      "pinned": "f3511ede95c77edd230349ac184fd74c239f030e",
+      "new": "f3511ede95c77edd230349ac184fd74c239f030e",
+      "same": true
+    },
+    {
+      "file": "src/districts/radio-lane/card.ts",
+      "pinned": "2217d548f82e5185c324a27d0eb30d6800a1979a",
+      "new": "2217d548f82e5185c324a27d0eb30d6800a1979a",
+      "same": true
+    },
+    {
+      "file": "src/districts/radio-lane/mail.ts",
+      "pinned": "636bc07fd6182baf34f8a25ca07939e2aa7bec24",
+      "new": "636bc07fd6182baf34f8a25ca07939e2aa7bec24",
+      "same": true
+    },
+    {
+      "file": "src/districts/radio-lane/plan.ts",
+      "pinned": "9ab370d95c4c9b60922ca41129359daa84c02fa3",
+      "new": "9ab370d95c4c9b60922ca41129359daa84c02fa3",
+      "same": true
+    },
+    {
+      "file": "src/districts/rain-garden/card.ts",
+      "pinned": "a94a928999c16b25ca36fdc2361b87f69fbbe6ba",
+      "new": "a94a928999c16b25ca36fdc2361b87f69fbbe6ba",
+      "same": true
+    },
+    {
+      "file": "src/districts/rain-garden/where.ts",
+      "pinned": "8dbb86b76c1c5bbca36f9953cb62b561a71f478f",
+      "new": "8dbb86b76c1c5bbca36f9953cb62b561a71f478f",
+      "same": true
+    },
+    {
+      "file": "src/districts/ready-curtains/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/ready-curtains/site.ts",
+      "pinned": "c11427a088895bfcc1296e253dbccf796b29fc06",
+      "new": "c11427a088895bfcc1296e253dbccf796b29fc06",
+      "same": true
+    },
+    {
+      "file": "src/districts/receiving-floors/card.ts",
+      "pinned": "d7e3beefbf5e741db2ae35c8151afd8fadaec341",
+      "new": "d7e3beefbf5e741db2ae35c8151afd8fadaec341",
+      "same": true
+    },
+    {
+      "file": "src/districts/receiving-floors/gate.ts",
+      "pinned": "b95128f02e6617f19fc1a84c1d8b3e4be2c014d9",
+      "new": "b95128f02e6617f19fc1a84c1d8b3e4be2c014d9",
+      "same": true
+    },
+    {
+      "file": "src/districts/receiving-floors/plan.ts",
+      "pinned": "6ad08dda04b15f116675d69207fd32e051a90849",
+      "new": "6ad08dda04b15f116675d69207fd32e051a90849",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/afar-where.ts",
+      "pinned": "fe54f7c1021d040af699bcbe873cbf369555648e",
+      "new": "fe54f7c1021d040af699bcbe873cbf369555648e",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/afar.json",
+      "pinned": "796c036a3a90744db9593acc2f7f42e97d719b82",
+      "new": "796c036a3a90744db9593acc2f7f42e97d719b82",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/afar.ts",
+      "pinned": "78d531c70df2d3fd23a21e66a4c25059ffff8d7f",
+      "new": "78d531c70df2d3fd23a21e66a4c25059ffff8d7f",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/binding.ts",
+      "pinned": "32d1977942ed0091afac50daaa68e27876c7526a",
+      "new": "32d1977942ed0091afac50daaa68e27876c7526a",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/card.ts",
+      "pinned": "4ad3a3c54f2e361ce596f22a6a9481ddb9b6f4cb",
+      "new": "4ad3a3c54f2e361ce596f22a6a9481ddb9b6f4cb",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/covers.json",
+      "pinned": "9b4e800de2294f3d189debee1c8c79d9bc60917f",
+      "new": "9b4e800de2294f3d189debee1c8c79d9bc60917f",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/frame.ts",
+      "pinned": "d34453be95bb7051769cd95789682055e318c598",
+      "new": "d34453be95bb7051769cd95789682055e318c598",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/m6.ts",
+      "pinned": "388db2f0cf34c4061bd8fcfebe5dc469063a6207",
+      "new": "388db2f0cf34c4061bd8fcfebe5dc469063a6207",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/open.ts",
+      "pinned": "7f498fd7d9b2b3795501226507c6e264ccb8daa0",
+      "new": "7f498fd7d9b2b3795501226507c6e264ccb8daa0",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/roof-homes.ts",
+      "pinned": "db66f809a5738ab140348310be9d5ef096b64187",
+      "new": "db66f809a5738ab140348310be9d5ef096b64187",
+      "same": true
+    },
+    {
+      "file": "src/districts/red-door/trade.ts",
+      "pinned": "e375b6c085928fe10e3b75f0831bd9fa38175354",
+      "new": "e375b6c085928fe10e3b75f0831bd9fa38175354",
+      "same": true
+    },
+    {
+      "file": "src/districts/return-flue/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/return-flue/site.ts",
+      "pinned": "59cb014303b45df6a25c615f738589939a95a19c",
+      "new": "59cb014303b45df6a25c615f738589939a95a19c",
+      "same": true
+    },
+    {
+      "file": "src/districts/ring-above/card.ts",
+      "pinned": "1cf76e5946bd194b6be03a0b5f009ca09c9c46b7",
+      "new": "1cf76e5946bd194b6be03a0b5f009ca09c9c46b7",
+      "same": true
+    },
+    {
+      "file": "src/districts/ring-above/where.ts",
+      "pinned": "a1e4d76096c6a8f0b8b4e36fea10d17b997422d8",
+      "new": "a1e4d76096c6a8f0b8b4e36fea10d17b997422d8",
+      "same": true
+    },
+    {
+      "file": "src/districts/ring-below/card.ts",
+      "pinned": "a9f920607fe24289f5ac1752b35e8ed730a956ea",
+      "new": "a9f920607fe24289f5ac1752b35e8ed730a956ea",
+      "same": true
+    },
+    {
+      "file": "src/districts/ring-below/where.ts",
+      "pinned": "10eb839f0348f03b29688b16e41d4f0cecb3cd36",
+      "new": "10eb839f0348f03b29688b16e41d4f0cecb3cd36",
+      "same": true
+    },
+    {
+      "file": "src/districts/ring-foot/card.ts",
+      "pinned": "5f06474f7d54ecafb54ae032ab528109a5691ec2",
+      "new": "5f06474f7d54ecafb54ae032ab528109a5691ec2",
+      "same": true
+    },
+    {
+      "file": "src/districts/ring-foot/where.ts",
+      "pinned": "76cc3ac9bb3ab0768d4df6e39e443654c86cc5ba",
+      "new": "76cc3ac9bb3ab0768d4df6e39e443654c86cc5ba",
+      "same": true
+    },
+    {
+      "file": "src/districts/river-bank/card.ts",
+      "pinned": "bf35457131aa4701b314c3881d5e375e44455b7e",
+      "new": "bf35457131aa4701b314c3881d5e375e44455b7e",
+      "same": true
+    },
+    {
+      "file": "src/districts/river-bank/plan.ts",
+      "pinned": "4437f9ac136da9d492f3acd728595ed505e10ec2",
+      "new": "4437f9ac136da9d492f3acd728595ed505e10ec2",
+      "same": true
+    },
+    {
+      "file": "src/districts/river-clay/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/river-clay/site.ts",
+      "pinned": "c6f386a60f5429ae78ea8384442de454defe23cc",
+      "new": "c6f386a60f5429ae78ea8384442de454defe23cc",
+      "same": true
+    },
+    {
+      "file": "src/districts/riverside-street/card.ts",
+      "pinned": "a3a0b6df38d9397930c4faf13f5cbeeb0eda7e36",
+      "new": "a3a0b6df38d9397930c4faf13f5cbeeb0eda7e36",
+      "same": true
+    },
+    {
+      "file": "src/districts/riverside-street/where.ts",
+      "pinned": "f88a1ab1cac504dd770bc6bf4323f4d01ac82952",
+      "new": "f88a1ab1cac504dd770bc6bf4323f4d01ac82952",
+      "same": true
+    },
+    {
+      "file": "src/districts/riverside/bar.ts",
+      "pinned": "9e1bcb145a4aba8d0ce63dc79265338c16813376",
+      "new": "9e1bcb145a4aba8d0ce63dc79265338c16813376",
+      "same": true
+    },
+    {
+      "file": "src/districts/riverside/bridges.ts",
+      "pinned": "fe54d8849af2578d2576ca8f56d3afc144957660",
+      "new": "fe54d8849af2578d2576ca8f56d3afc144957660",
+      "same": true
+    },
+    {
+      "file": "src/districts/riverside/card.ts",
+      "pinned": "123dc1e21b1c01a1d0be481fa931e1b0a8fb0917",
+      "new": "123dc1e21b1c01a1d0be481fa931e1b0a8fb0917",
+      "same": true
+    },
+    {
+      "file": "src/districts/riverside/crossing.ts",
+      "pinned": "e8e99fe52380f3a8851d09002be78454ad8cf998",
+      "new": "e8e99fe52380f3a8851d09002be78454ad8cf998",
+      "same": true
+    },
+    {
+      "file": "src/districts/riverside/end-wall.ts",
+      "pinned": "501644fdca83d68ba50237f2bcb7f24ac137c1f8",
+      "new": "501644fdca83d68ba50237f2bcb7f24ac137c1f8",
+      "same": true
+    },
+    {
+      "file": "src/districts/riverside/tide.ts",
+      "pinned": "161f97dcb1d60aaab70f63eec7f5dc5cd6cea4c6",
+      "new": "161f97dcb1d60aaab70f63eec7f5dc5cd6cea4c6",
+      "same": true
+    },
+    {
+      "file": "src/districts/riverside/where.ts",
+      "pinned": "ad722f4dca48fc7f3e8b2ed6305d2926de4681ac",
+      "new": "ad722f4dca48fc7f3e8b2ed6305d2926de4681ac",
+      "same": true
+    },
+    {
+      "file": "src/districts/rope-lofts/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/rope-lofts/site.ts",
+      "pinned": "e8ad79ef712bea532195fe10769c794d2dd0e1da",
+      "new": "e8ad79ef712bea532195fe10769c794d2dd0e1da",
+      "same": true
+    },
+    {
+      "file": "src/districts/rope-street/card.ts",
+      "pinned": "989670dc5a7854072c30fb730046bd8842bc9b26",
+      "new": "989670dc5a7854072c30fb730046bd8842bc9b26",
+      "same": true
+    },
+    {
+      "file": "src/districts/rope-street/covers.json",
+      "pinned": "43d830e69741379088adae42e18e8d68ba6a4427",
+      "new": "43d830e69741379088adae42e18e8d68ba6a4427",
+      "same": true
+    },
+    {
+      "file": "src/districts/rope-street/where.ts",
+      "pinned": "acd4308e1f867f99d721db55c7474b6d82e6b599",
+      "new": "acd4308e1f867f99d721db55c7474b6d82e6b599",
+      "same": true
+    },
+    {
+      "file": "src/districts/round-hall/card.ts",
+      "pinned": "6b06d61629969d6c19af19c817b1de8c5990b36f",
+      "new": "6b06d61629969d6c19af19c817b1de8c5990b36f",
+      "same": true
+    },
+    {
+      "file": "src/districts/round-hall/where.ts",
+      "pinned": "a783068f1c7dd8382981eefed7c744225dbccb2f",
+      "new": "a783068f1c7dd8382981eefed7c744225dbccb2f",
+      "same": true
+    },
+    {
+      "file": "src/districts/round-tower/card.ts",
+      "pinned": "3f802af141c78b87ec4c0548c23d900c8188fd77",
+      "new": "3f802af141c78b87ec4c0548c23d900c8188fd77",
+      "same": true
+    },
+    {
+      "file": "src/districts/round-tower/where.ts",
+      "pinned": "5a0b07590ee02f17a6295e07ea16d3fccf422d3a",
+      "new": "5a0b07590ee02f17a6295e07ea16d3fccf422d3a",
+      "same": true
+    },
+    {
+      "file": "src/districts/sail-yard/card.ts",
+      "pinned": "e7a6347a10c0c9557f52c94468c40cd26100928b",
+      "new": "e7a6347a10c0c9557f52c94468c40cd26100928b",
+      "same": true
+    },
+    {
+      "file": "src/districts/sail-yard/where.ts",
+      "pinned": "a367d250c343f31a25d630ac841da41f11a23e3e",
+      "new": "a367d250c343f31a25d630ac841da41f11a23e3e",
+      "same": true
+    },
+    {
+      "file": "src/districts/sampan-steps/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/sampan-steps/site.ts",
+      "pinned": "2bbc6ff5ac70fa8ee71240794be55c59388e6870",
+      "new": "2bbc6ff5ac70fa8ee71240794be55c59388e6870",
+      "same": true
+    },
+    {
+      "file": "src/districts/scrap-yard/card.ts",
+      "pinned": "d29abce6a7d00805360035b1c11149969819766d",
+      "new": "d29abce6a7d00805360035b1c11149969819766d",
+      "same": true
+    },
+    {
+      "file": "src/districts/scrap-yard/where.ts",
+      "pinned": "f2637390924c58a19698282de5479f227ea608ac",
+      "new": "f2637390924c58a19698282de5479f227ea608ac",
+      "same": true
+    },
+    {
+      "file": "src/districts/shadow-yard/card.ts",
+      "pinned": "704fc1bff6b1e4416a641a5b808c3315051f7630",
+      "new": "704fc1bff6b1e4416a641a5b808c3315051f7630",
+      "same": true
+    },
+    {
+      "file": "src/districts/shadow-yard/where.ts",
+      "pinned": "aa99e0ce4d45044ee8031f833ba7c7dcf9a01177",
+      "new": "aa99e0ce4d45044ee8031f833ba7c7dcf9a01177",
+      "same": true
+    },
+    {
+      "file": "src/districts/shutter-street/card.ts",
+      "pinned": "65534467b4cb57e744cb56af3e22c679b2b35e4b",
+      "new": "65534467b4cb57e744cb56af3e22c679b2b35e4b",
+      "same": true
+    },
+    {
+      "file": "src/districts/shutter-street/hooks.ts",
+      "pinned": "cb2f732d76e890106a5024231d5455ab7d24addb",
+      "new": "cb2f732d76e890106a5024231d5455ab7d24addb",
+      "same": true
+    },
+    {
+      "file": "src/districts/shutter-street/plan.ts",
+      "pinned": "092bc1a27ea73832e7d3969e54f59f85a2b6bdd9",
+      "new": "092bc1a27ea73832e7d3969e54f59f85a2b6bdd9",
+      "same": true
+    },
+    {
+      "file": "src/districts/sign-yard/card.ts",
+      "pinned": "643aa6e5005f7835cb77a4f821e649a3e13b8fea",
+      "new": "643aa6e5005f7835cb77a4f821e649a3e13b8fea",
+      "same": true
+    },
+    {
+      "file": "src/districts/sign-yard/where.ts",
+      "pinned": "1232ef23a3fccc44d68f64042519db25a37cbe36",
+      "new": "1232ef23a3fccc44d68f64042519db25a37cbe36",
+      "same": true
+    },
+    {
+      "file": "src/districts/signal-stair/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/signal-stair/site.ts",
+      "pinned": "2369848027ed5e1e4232b92d098074d420e8d065",
+      "new": "2369848027ed5e1e4232b92d098074d420e8d065",
+      "same": true
+    },
+    {
+      "file": "src/districts/sky-cable/card.ts",
+      "pinned": "654aef8aac41beffceead736b1e4d36e76ab3fce",
+      "new": "654aef8aac41beffceead736b1e4d36e76ab3fce",
+      "same": true
+    },
+    {
+      "file": "src/districts/sky-cable/gap.ts",
+      "pinned": "45c060c220297c85ecd905ee6ed1ee5b9f2136f4",
+      "new": "45c060c220297c85ecd905ee6ed1ee5b9f2136f4",
+      "same": true
+    },
+    {
+      "file": "src/districts/sky-cable/where.ts",
+      "pinned": "29260a4c8b158ceaa1ab919a6ba9cbb05c3f6a24",
+      "new": "29260a4c8b158ceaa1ab919a6ba9cbb05c3f6a24",
+      "same": true
+    },
+    {
+      "file": "src/districts/skyline/lit-door.ts",
+      "pinned": "37d392e0a7363eaedc9977106c966c9bbc0c39da",
+      "new": "37d392e0a7363eaedc9977106c966c9bbc0c39da",
+      "same": true
+    },
+    {
+      "file": "src/districts/slag-heap/card.ts",
+      "pinned": "b174f6b2cc3e6516632647528bdc93023e3fc389",
+      "new": "b174f6b2cc3e6516632647528bdc93023e3fc389",
+      "same": true
+    },
+    {
+      "file": "src/districts/slag-heap/where.ts",
+      "pinned": "9ec10c6e404565ea3ad15f9157e307dbc25d2c23",
+      "new": "9ec10c6e404565ea3ad15f9157e307dbc25d2c23",
+      "same": true
+    },
+    {
+      "file": "src/districts/slag-road/card.ts",
+      "pinned": "d67e0656ec408d87794588afb404928a4397aa44",
+      "new": "d67e0656ec408d87794588afb404928a4397aa44",
+      "same": true
+    },
+    {
+      "file": "src/districts/slag-road/where.ts",
+      "pinned": "473887c00921a720e078258a6d22639f6371cd41",
+      "new": "473887c00921a720e078258a6d22639f6371cd41",
+      "same": true
+    },
+    {
+      "file": "src/districts/sparrow-town-below/card.ts",
+      "pinned": "f08a55a387739fffeaf7b2886133fdc408dcc003",
+      "new": "f08a55a387739fffeaf7b2886133fdc408dcc003",
+      "same": true
+    },
+    {
+      "file": "src/districts/sparrow-town-below/where.ts",
+      "pinned": "6bf09111ac478bf3f00b0251a268e1c306bab1d7",
+      "new": "6bf09111ac478bf3f00b0251a268e1c306bab1d7",
+      "same": true
+    },
+    {
+      "file": "src/districts/sparrow-town-steps/card.ts",
+      "pinned": "32082c0c665a6e2b79a2e0dad0ce3e3a3d7aa361",
+      "new": "32082c0c665a6e2b79a2e0dad0ce3e3a3d7aa361",
+      "same": true
+    },
+    {
+      "file": "src/districts/sparrow-town/card.ts",
+      "pinned": "bbf60b3e4b72dd216f9f6e385b8c1e3dec702247",
+      "new": "bbf60b3e4b72dd216f9f6e385b8c1e3dec702247",
+      "same": true
+    },
+    {
+      "file": "src/districts/sparrow-town/states.json",
+      "pinned": "1180f0e3bd8af7919d4b7aa2b71db2820555aba7",
+      "new": "1180f0e3bd8af7919d4b7aa2b71db2820555aba7",
+      "same": true
+    },
+    {
+      "file": "src/districts/sparrow-town/where.ts",
+      "pinned": "d619bbf685cd9c3a7e6ee1d9706321183abb9cb8",
+      "new": "d619bbf685cd9c3a7e6ee1d9706321183abb9cb8",
+      "same": true
+    },
+    {
+      "file": "src/districts/spout-court/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/spout-court/site.ts",
+      "pinned": "756406df7ee3db6d254459ae37bdc429c66bf2be",
+      "new": "756406df7ee3db6d254459ae37bdc429c66bf2be",
+      "same": true
+    },
+    {
+      "file": "src/districts/stair-below-red-door/card.ts",
+      "pinned": "145974c57b5a419378b375c386e07539221224a4",
+      "new": "145974c57b5a419378b375c386e07539221224a4",
+      "same": true
+    },
+    {
+      "file": "src/districts/stair-below-red-door/covers.json",
+      "pinned": "fd09998dee29275cf4cdfb944dbb24d9e06524b0",
+      "new": "fd09998dee29275cf4cdfb944dbb24d9e06524b0",
+      "same": true
+    },
+    {
+      "file": "src/districts/stair-below-red-door/plan.ts",
+      "pinned": "6b9d9fd4535746d0b94edbd7a2de88649df60d2b",
+      "new": "6b9d9fd4535746d0b94edbd7a2de88649df60d2b",
+      "same": true
+    },
+    {
+      "file": "src/districts/stair-below-red-door/stair.json",
+      "pinned": "5cc91458dc07b9f496c1339cb7972dd68dbd65b7",
+      "new": "5cc91458dc07b9f496c1339cb7972dd68dbd65b7",
+      "same": true
+    },
+    {
+      "file": "src/districts/stair-to-red-door/card.ts",
+      "pinned": "43436890b1a70cac2f53a82cb3a4de9e33fd29cf",
+      "new": "43436890b1a70cac2f53a82cb3a4de9e33fd29cf",
+      "same": true
+    },
+    {
+      "file": "src/districts/stair-to-red-door/covers.json",
+      "pinned": "c6a13ba316ce420c9a0bd9e668ca755d1df6bbbf",
+      "new": "c6a13ba316ce420c9a0bd9e668ca755d1df6bbbf",
+      "same": true
+    },
+    {
+      "file": "src/districts/stair-to-red-door/where.ts",
+      "pinned": "593b38f4dc98d05cb2ecad43dc30f242302a36aa",
+      "new": "593b38f4dc98d05cb2ecad43dc30f242302a36aa",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road-bridge/card.ts",
+      "pinned": "8d74c00f442928d73a634077fd2886b6072487e1",
+      "new": "8d74c00f442928d73a634077fd2886b6072487e1",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road-bridge/plan.ts",
+      "pinned": "99b81812ce5af3780c6cd8dc0b1c0b6625138b8d",
+      "new": "99b81812ce5af3780c6cd8dc0b1c0b6625138b8d",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road-end/card.ts",
+      "pinned": "02a0d3abb7062e4de347cbd560efd15a1e8f5d68",
+      "new": "02a0d3abb7062e4de347cbd560efd15a1e8f5d68",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road-end/where.ts",
+      "pinned": "0aaff5eea1319856bafa6ee5083db8918ecec032",
+      "new": "0aaff5eea1319856bafa6ee5083db8918ecec032",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road-north/card.ts",
+      "pinned": "c9ea726c4db3c37f072bf377c95a7cf8ebab7668",
+      "new": "c9ea726c4db3c37f072bf377c95a7cf8ebab7668",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road-north/covers.json",
+      "pinned": "c42e15a7c4da4c3e6a6cbcad4f2aa47ad947f3ad",
+      "new": "c42e15a7c4da4c3e6a6cbcad4f2aa47ad947f3ad",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road-north/plan.ts",
+      "pinned": "72643ca270bb2a9ba95c3904a2857b4ef7cfe242",
+      "new": "72643ca270bb2a9ba95c3904a2857b4ef7cfe242",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road-south/card.ts",
+      "pinned": "7f05a3df68e36a6e6b09b6a95dfa8f557f3c7ba1",
+      "new": "7f05a3df68e36a6e6b09b6a95dfa8f557f3c7ba1",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road/along.ts",
+      "pinned": "dd02bdb6dba9fbd1f43b1bc773ee3b3d4314bec6",
+      "new": "dd02bdb6dba9fbd1f43b1bc773ee3b3d4314bec6",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road/card.ts",
+      "pinned": "22c9ff46699921ed9656a30986d8f6eea5775dd7",
+      "new": "22c9ff46699921ed9656a30986d8f6eea5775dd7",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road/covers.json",
+      "pinned": "615ae13d7bc40181d28129c97f015cbd5293a87d",
+      "new": "615ae13d7bc40181d28129c97f015cbd5293a87d",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road/drop.ts",
+      "pinned": "68b03d5592ae614f26bf10cd9b757457f2550c94",
+      "new": "68b03d5592ae614f26bf10cd9b757457f2550c94",
+      "same": true
+    },
+    {
+      "file": "src/districts/station-road/plan.ts",
+      "pinned": "f19b080662e457674db9da6dcf307f57e9865721",
+      "new": "f19b080662e457674db9da6dcf307f57e9865721",
+      "same": true
+    },
+    {
+      "file": "src/districts/steel-door/card.ts",
+      "pinned": "7ffa851bf8b311173f273d15f13c96cf8f0ee0fb",
+      "new": "7ffa851bf8b311173f273d15f13c96cf8f0ee0fb",
+      "same": true
+    },
+    {
+      "file": "src/districts/steel-door/where.ts",
+      "pinned": "f943a98381765442f41dd9b7a3be540bff43869b",
+      "new": "f943a98381765442f41dd9b7a3be540bff43869b",
+      "same": true
+    },
+    {
+      "file": "src/districts/sunken-court/card.ts",
+      "pinned": "98b5ac96f040f23a12bf28684e0d2c01001e5b1f",
+      "new": "98b5ac96f040f23a12bf28684e0d2c01001e5b1f",
+      "same": true
+    },
+    {
+      "file": "src/districts/sunken-court/plan.ts",
+      "pinned": "1f1577617a544ebff02c15ebddd0e3a8685389a2",
+      "new": "1f1577617a544ebff02c15ebddd0e3a8685389a2",
+      "same": true
+    },
+    {
+      "file": "src/districts/swallow-walk/card.ts",
+      "pinned": "8adf0617a99ec9cee4adb9d9515cbbc6d349de95",
+      "new": "8adf0617a99ec9cee4adb9d9515cbbc6d349de95",
+      "same": true
+    },
+    {
+      "file": "src/districts/swallow-walk/where.ts",
+      "pinned": "efe0d4976d62e12df8c9f9a53581a722dbfea781",
+      "new": "efe0d4976d62e12df8c9f9a53581a722dbfea781",
+      "same": true
+    },
+    {
+      "file": "src/districts/switch-houses/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/switch-houses/site.ts",
+      "pinned": "b689c198bf7e1182d7ba937dd750500d2158728a",
+      "new": "b689c198bf7e1182d7ba937dd750500d2158728a",
+      "same": true
+    },
+    {
+      "file": "src/districts/tea-knots/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/tea-knots/site.ts",
+      "pinned": "b94dc3370e8bb01abc17f7c7c2ebcde08b3042ca",
+      "new": "b94dc3370e8bb01abc17f7c7c2ebcde08b3042ca",
+      "same": true
+    },
+    {
+      "file": "src/districts/tea-terraces/card.ts",
+      "pinned": "756a10a373bcff2b6699751246fd959c4d78c114",
+      "new": "756a10a373bcff2b6699751246fd959c4d78c114",
+      "same": true
+    },
+    {
+      "file": "src/districts/tea-terraces/plan.ts",
+      "pinned": "a2cde05091105a2ec1f33d4a20f74ace8de11783",
+      "new": "a2cde05091105a2ec1f33d4a20f74ace8de11783",
+      "same": true
+    },
+    {
+      "file": "src/districts/tea-terraces/stands.ts",
+      "pinned": "5cecb07f7d8dd0bdbcc74b31cb5251697ed1e208",
+      "new": "5cecb07f7d8dd0bdbcc74b31cb5251697ed1e208",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-stair-low/card.ts",
+      "pinned": "0b79a906b39bd6da482c3e316822e386a918e40b",
+      "new": "0b79a906b39bd6da482c3e316822e386a918e40b",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-stair-low/plan.ts",
+      "pinned": "fd049806269b5ac8d6405d506a89db7613548e14",
+      "new": "fd049806269b5ac8d6405d506a89db7613548e14",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-stair/card.ts",
+      "pinned": "641bb9cc035985bbba0e6ff20003cf47b41127f7",
+      "new": "641bb9cc035985bbba0e6ff20003cf47b41127f7",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-stair/covers.json",
+      "pinned": "2443372eb9c4d5e7eb9ad44cccc45ac05065e4e4",
+      "new": "2443372eb9c4d5e7eb9ad44cccc45ac05065e4e4",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-stair/plan.ts",
+      "pinned": "cc5af819b102b136ea4c37c36db0ce2fcbf18014",
+      "new": "cc5af819b102b136ea4c37c36db0ce2fcbf18014",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-stair/stair.json",
+      "pinned": "cdcc43fca58ac8f390d493a560f32667794555b7",
+      "new": "cdcc43fca58ac8f390d493a560f32667794555b7",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-street/card.ts",
+      "pinned": "a4363d5ca15a742f44fed4f93b96dd5453d2f834",
+      "new": "a4363d5ca15a742f44fed4f93b96dd5453d2f834",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-street/loft.ts",
+      "pinned": "690abdc2b06cacd8c49c5c93bd832145280a3aa9",
+      "new": "690abdc2b06cacd8c49c5c93bd832145280a3aa9",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-street/where.ts",
+      "pinned": "47a0209577f9886f73fcec3a4fec5899fcdd4458",
+      "new": "47a0209577f9886f73fcec3a4fec5899fcdd4458",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-yard/card.ts",
+      "pinned": "134cdd87f9c9b57672ca9ff043350be2a2fb7881",
+      "new": "134cdd87f9c9b57672ca9ff043350be2a2fb7881",
+      "same": true
+    },
+    {
+      "file": "src/districts/temple-yard/where.ts",
+      "pinned": "6da129f3c2a9081575e9e6ca4ced578e45426c9e",
+      "new": "6da129f3c2a9081575e9e6ca4ced578e45426c9e",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-arches/card.ts",
+      "pinned": "fbbb2ac563129a8a7e814ffea985b6b5db1f2cd5",
+      "new": "fbbb2ac563129a8a7e814ffea985b6b5db1f2cd5",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-arches/covers.json",
+      "pinned": "65739a0f2437e8f464999a0cb86b0a0276f8caae",
+      "new": "65739a0f2437e8f464999a0cb86b0a0276f8caae",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-arches/where.ts",
+      "pinned": "00895e6ccdb1d45a9da076b2ad443d36116efe70",
+      "new": "00895e6ccdb1d45a9da076b2ad443d36116efe70",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-drains/card.ts",
+      "pinned": "8d668c3f11b24f7ddae380811510b4c7104ccb2a",
+      "new": "8d668c3f11b24f7ddae380811510b4c7104ccb2a",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-drains/where.ts",
+      "pinned": "16f1fbcf6694ffc64a1c239f0b82744dd237465d",
+      "new": "16f1fbcf6694ffc64a1c239f0b82744dd237465d",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-well-west/card.ts",
+      "pinned": "8568b61ecf983d604face420d7bec9da33d98823",
+      "new": "8568b61ecf983d604face420d7bec9da33d98823",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-well-west/where.ts",
+      "pinned": "57796b8ff14aac9dee4e5b9068f8d808d9d28fe0",
+      "new": "57796b8ff14aac9dee4e5b9068f8d808d9d28fe0",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-well/card.ts",
+      "pinned": "5a2bc241199258236682a03d7437c68a35a58413",
+      "new": "5a2bc241199258236682a03d7437c68a35a58413",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-well/hen-way.ts",
+      "pinned": "6f5e1c32d63f14c90ee79907d741deeb5690ca37",
+      "new": "6f5e1c32d63f14c90ee79907d741deeb5690ca37",
+      "same": true
+    },
+    {
+      "file": "src/districts/the-well/where.ts",
+      "pinned": "820e542b951ff01bbe411f5a3906772788c20825",
+      "new": "820e542b951ff01bbe411f5a3906772788c20825",
+      "same": true
+    },
+    {
+      "file": "src/districts/tile-post/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/tile-post/site.ts",
+      "pinned": "b08125dbd51dcaef2b74f6b4b3f1763dd99b7801",
+      "new": "b08125dbd51dcaef2b74f6b4b3f1763dd99b7801",
+      "same": true
+    },
+    {
+      "file": "src/districts/tongue-court/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/tongue-court/site.ts",
+      "pinned": "fe649750622ef391e6b7d665346e2eb37475693a",
+      "new": "fe649750622ef391e6b7d665346e2eb37475693a",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-bridge/card.ts",
+      "pinned": "2e48ab08ad3f2c8ea20fb97a0593b3e409a06d21",
+      "new": "2e48ab08ad3f2c8ea20fb97a0593b3e409a06d21",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-bridge/where.ts",
+      "pinned": "1eea4742b3e6a2a1463dc203e94ff826c4f463d6",
+      "new": "1eea4742b3e6a2a1463dc203e94ff826c4f463d6",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-lift/card.ts",
+      "pinned": "1c801bd0528fb3984fddf8e11d20edf51d4290f8",
+      "new": "1c801bd0528fb3984fddf8e11d20edf51d4290f8",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-lift/where.ts",
+      "pinned": "035778582a57b12979bfa7855b9793297d429f88",
+      "new": "035778582a57b12979bfa7855b9793297d429f88",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-rail.ts",
+      "pinned": "e6465b8da8ff2f233120e9e7fb13fb42ee8bd136",
+      "new": "e6465b8da8ff2f233120e9e7fb13fb42ee8bd136",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-stair/card.ts",
+      "pinned": "fd5f98995cd019fa3bc8dd13a3255dd67c5c8ac4",
+      "new": "fd5f98995cd019fa3bc8dd13a3255dd67c5c8ac4",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-stair/plan.ts",
+      "pinned": "5b1d2a5cefcea159fbddcc2cb060d0633db3874f",
+      "new": "5b1d2a5cefcea159fbddcc2cb060d0633db3874f",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-stair/stands.ts",
+      "pinned": "64885a42d5aee26b9aa684d08ee9bbd8707f2fa8",
+      "new": "64885a42d5aee26b9aa684d08ee9bbd8707f2fa8",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-walk/card.ts",
+      "pinned": "178702409ca5be3f14bb4d44d3c746c77141e47b",
+      "new": "178702409ca5be3f14bb4d44d3c746c77141e47b",
+      "same": true
+    },
+    {
+      "file": "src/districts/tower-walk/plan.ts",
+      "pinned": "d7579d60b5cf7d662463e0c343689e5bdd9ba485",
+      "new": "d7579d60b5cf7d662463e0c343689e5bdd9ba485",
+      "same": true
+    },
+    {
+      "file": "src/districts/turnout-houses/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/turnout-houses/site.ts",
+      "pinned": "c6d22d9a9a513ac62d6dd4e79fd74adb733b3cf7",
+      "new": "c6d22d9a9a513ac62d6dd4e79fd74adb733b3cf7",
+      "same": true
+    },
+    {
+      "file": "src/districts/under-market/card.ts",
+      "pinned": "2fd4d874683f2b90fbfca4db7388cfb714f5e93f",
+      "new": "2fd4d874683f2b90fbfca4db7388cfb714f5e93f",
+      "same": true
+    },
+    {
+      "file": "src/districts/under-market/where.ts",
+      "pinned": "91c21023aa2de972120855b8e9fde4c39dac6f58",
+      "new": "91c21023aa2de972120855b8e9fde4c39dac6f58",
+      "same": true
+    },
+    {
+      "file": "src/districts/village-wheel/card.ts",
+      "pinned": "e1a2b78000f4d5cb86792b9a6a56841fcc7f76b7",
+      "new": "e1a2b78000f4d5cb86792b9a6a56841fcc7f76b7",
+      "same": true
+    },
+    {
+      "file": "src/districts/village-wheel/made.ts",
+      "pinned": "425398990c8910803cf532e8edd421725bc8ac95",
+      "new": "425398990c8910803cf532e8edd421725bc8ac95",
+      "same": true
+    },
+    {
+      "file": "src/districts/village-wheel/ride.ts",
+      "pinned": "c45a455f9b716f73fc82e630672158d65bee204c",
+      "new": "c45a455f9b716f73fc82e630672158d65bee204c",
+      "same": true
+    },
+    {
+      "file": "src/districts/village-wheel/tall.ts",
+      "pinned": "e8ef5c5c05b69174f982904c1637eef403213af7",
+      "new": "e8ef5c5c05b69174f982904c1637eef403213af7",
+      "same": true
+    },
+    {
+      "file": "src/districts/village-wheel/where.ts",
+      "pinned": "32c02eff996b91fa2ae72231c3c4920db55ad1ff",
+      "new": "32c02eff996b91fa2ae72231c3c4920db55ad1ff",
+      "same": true
+    },
+    {
+      "file": "src/districts/wash-steps/card.ts",
+      "pinned": "4a9ec08584afa192a7d30190abaefcdd64163f14",
+      "new": "4a9ec08584afa192a7d30190abaefcdd64163f14",
+      "same": true
+    },
+    {
+      "file": "src/districts/wash-steps/plan.ts",
+      "pinned": "5e696c33c4d430ef5bb7af7bb7998b80c9553c9f",
+      "new": "5e696c33c4d430ef5bb7af7bb7998b80c9553c9f",
+      "same": true
+    },
+    {
+      "file": "src/districts/wash-steps/wash.ts",
+      "pinned": "119d1091382d3eb21180b4821409cfcc9ff13b0e",
+      "new": "119d1091382d3eb21180b4821409cfcc9ff13b0e",
+      "same": true
+    },
+    {
+      "file": "src/districts/wash-steps/where.ts",
+      "pinned": "3e4d81a1bce1d6fe3a52f3c124c7871cff5ff1bf",
+      "new": "3e4d81a1bce1d6fe3a52f3c124c7871cff5ff1bf",
+      "same": true
+    },
+    {
+      "file": "src/districts/west-market/card.ts",
+      "pinned": "5b2bea37cbf69252a2c5065a2b1e3022f0cc1e8e",
+      "new": "5b2bea37cbf69252a2c5065a2b1e3022f0cc1e8e",
+      "same": true
+    },
+    {
+      "file": "src/districts/west-market/plan.ts",
+      "pinned": "1d05eddb34ca7543feb73353dc8e0f80970a028a",
+      "new": "1d05eddb34ca7543feb73353dc8e0f80970a028a",
+      "same": true
+    },
+    {
+      "file": "src/districts/west-market/stalls.ts",
+      "pinned": "98ca2c9755ae1a8b75e276af655836197f03b420",
+      "new": "98ca2c9755ae1a8b75e276af655836197f03b420",
+      "same": true
+    },
+    {
+      "file": "src/districts/west-market/where.ts",
+      "pinned": "12f7afb35c1b8b7d88f5479ca280b1508ad307aa",
+      "new": "12f7afb35c1b8b7d88f5479ca280b1508ad307aa",
+      "same": true
+    },
+    {
+      "file": "src/districts/wheel-makers/card.ts",
+      "pinned": "920168d4c863d3bd9586ce7d0ede7bd742aa191c",
+      "new": "920168d4c863d3bd9586ce7d0ede7bd742aa191c",
+      "same": true
+    },
+    {
+      "file": "src/districts/wheel-makers/where.ts",
+      "pinned": "a32f43a4c142c3987ff54b14d2515abd3758cf1b",
+      "new": "a32f43a4c142c3987ff54b14d2515abd3758cf1b",
+      "same": true
+    },
+    {
+      "file": "src/districts/wheel-sheds/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/wheel-sheds/site.ts",
+      "pinned": "31704ea89a24f36ffcb1c7d92d9fc60235945057",
+      "new": "31704ea89a24f36ffcb1c7d92d9fc60235945057",
+      "same": true
+    },
+    {
+      "file": "src/districts/whistle-court/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/whistle-court/site.ts",
+      "pinned": "356022376b6382eda159039ab40bab3f7f0e0bab",
+      "new": "356022376b6382eda159039ab40bab3f7f0e0bab",
+      "same": true
+    },
+    {
+      "file": "src/districts/white-wards/card.ts",
+      "pinned": "5f2ea7afe49e337830f91840e697c9544d4fd09b",
+      "new": "5f2ea7afe49e337830f91840e697c9544d4fd09b",
+      "same": true
+    },
+    {
+      "file": "src/districts/white-wards/where.ts",
+      "pinned": "ec9220befd042d6c6b6c1043f3c105851c42f64e",
+      "new": "ec9220befd042d6c6b6c1043f3c105851c42f64e",
+      "same": true
+    },
+    {
+      "file": "src/districts/wicker-turn/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/wicker-turn/site.ts",
+      "pinned": "6db19111b0f7a1c7bed651b10cd348700d164503",
+      "new": "6db19111b0f7a1c7bed651b10cd348700d164503",
+      "same": true
+    },
+    {
+      "file": "src/districts/wind-comb/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/wind-comb/site.ts",
+      "pinned": "75c4432d63db999c41757643e2b2e401f218b247",
+      "new": "75c4432d63db999c41757643e2b2e401f218b247",
+      "same": true
+    },
+    {
+      "file": "src/districts/wind-shed/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/wind-shed/site.ts",
+      "pinned": "3a54f14a33675eda023001d3b9d19e002f303205",
+      "new": "3a54f14a33675eda023001d3b9d19e002f303205",
+      "same": true
+    },
+    {
+      "file": "src/districts/winding-rooms/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/winding-rooms/site.ts",
+      "pinned": "9790e9420dfd033797be536255b1366ec3e1afbb",
+      "new": "9790e9420dfd033797be536255b1366ec3e1afbb",
+      "same": true
+    },
+    {
+      "file": "src/districts/wire-bridge/card.ts",
+      "pinned": "e63991ab562bcaa62b2fae12eb59356dfade3682",
+      "new": "e63991ab562bcaa62b2fae12eb59356dfade3682",
+      "same": true
+    },
+    {
+      "file": "src/districts/wire-bridge/where.ts",
+      "pinned": "e4f360c1307278fbf44b53df16a1068aaf553606",
+      "new": "e4f360c1307278fbf44b53df16a1068aaf553606",
+      "same": true
+    },
+    {
+      "file": "src/districts/woven-steps/card.ts",
+      "pinned": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "new": "e8b098f0e6052157f14cb3c1d787f9e08bdbcec3",
+      "same": true
+    },
+    {
+      "file": "src/districts/woven-steps/site.ts",
+      "pinned": "85427ec9f795547f43c35f52293f8e30ff30a003",
+      "new": "85427ec9f795547f43c35f52293f8e30ff30a003",
+      "same": true
+    },
+    {
+      "file": "src/districts/yard-stair/card.ts",
+      "pinned": "5848326765534db993b228810a57aa83a19c5b99",
+      "new": "5848326765534db993b228810a57aa83a19c5b99",
+      "same": true
+    },
+    {
+      "file": "src/districts/yard-stair/covers.json",
+      "pinned": "b122f325032ba9809583457bfbd353b31d065492",
+      "new": "b122f325032ba9809583457bfbd353b31d065492",
+      "same": true
+    },
+    {
+      "file": "src/districts/yard-stair/where.ts",
+      "pinned": "58cb9f6ee00b545befefb4cade3c2602c7fea3bb",
+      "new": "58cb9f6ee00b545befefb4cade3c2602c7fea3bb",
+      "same": true
+    },
+    {
+      "file": "src/draw/bounds.ts",
+      "pinned": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "new": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "same": true
+    },
+    {
+      "file": "src/draw/idle.ts",
+      "pinned": "97b4c0d2fb5fd808678d1ab14f0d74db11c695f8",
+      "new": "97b4c0d2fb5fd808678d1ab14f0d74db11c695f8",
+      "same": true
+    },
+    {
+      "file": "src/draw/in-cube.ts",
+      "pinned": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "new": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "same": true
+    },
+    {
+      "file": "src/draw/indexed.ts",
+      "pinned": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "new": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "same": true
+    },
+    {
+      "file": "src/draw/one-build.ts",
+      "pinned": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "new": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "same": true
+    },
+    {
+      "file": "src/draw/shared.ts",
+      "pinned": "405ed347872805010078f630154c1599fb0cf1ec",
+      "new": "405ed347872805010078f630154c1599fb0cf1ec",
+      "same": true
+    },
+    {
+      "file": "src/draw/tiles.ts",
+      "pinned": "e03610fd662cb6028d15aa512c5ffce850140730",
+      "new": "e03610fd662cb6028d15aa512c5ffce850140730",
+      "same": true
+    },
+    {
+      "file": "src/draw/uploaded.ts",
+      "pinned": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "new": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "same": true
+    },
+    {
+      "file": "src/draw/wall-tiles.ts",
+      "pinned": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "new": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "same": true
+    },
+    {
+      "file": "src/draw/whole.ts",
+      "pinned": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "new": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "same": true
+    },
+    {
+      "file": "src/dungeons/drains/deep.ts",
+      "pinned": "a472350a668d961a22364fc9941d09216a1a7726",
+      "new": "a472350a668d961a22364fc9941d09216a1a7726",
+      "same": true
+    },
+    {
+      "file": "src/dungeons/drains/look.ts",
+      "pinned": "5fb1a730de98e6d33162e9d5204042b47b051d58",
+      "new": "5fb1a730de98e6d33162e9d5204042b47b051d58",
+      "same": true
+    },
+    {
+      "file": "src/dungeons/drains/where.ts",
+      "pinned": "72dc461928d9b406d76223c16cc7080a4f22a230",
+      "new": "72dc461928d9b406d76223c16cc7080a4f22a230",
+      "same": true
+    },
+    {
+      "file": "src/far/far.ts",
+      "pinned": "59823e07755a36d6e05262254fc996d0ec982b93",
+      "new": "59823e07755a36d6e05262254fc996d0ec982b93",
+      "same": true
+    },
+    {
+      "file": "src/far/seen.ts",
+      "pinned": "3e8341f63a7955d8d79afeae9a4b01feb86c79a0",
+      "new": "3e8341f63a7955d8d79afeae9a4b01feb86c79a0",
+      "same": true
+    },
+    {
+      "file": "src/foes/data.ts",
+      "pinned": "2c1cfdceefe52515d8cab87447da2add35836a9c",
+      "new": "2c1cfdceefe52515d8cab87447da2add35836a9c",
+      "same": true
+    },
+    {
+      "file": "src/foes/field.ts",
+      "pinned": "195e4bf396043dde759ada4c37ae8da0fcdca38a",
+      "new": "195e4bf396043dde759ada4c37ae8da0fcdca38a",
+      "same": true
+    },
+    {
+      "file": "src/foes/kinds/index.ts",
+      "pinned": "82165e8aa626c9891fa32c1a7fde3b4b185aae94",
+      "new": "82165e8aa626c9891fa32c1a7fde3b4b185aae94",
+      "same": true
+    },
+    {
+      "file": "src/foes/mind.ts",
+      "pinned": "628d730882c454197b3c6e9daac822dd51ca85cd",
+      "new": "628d730882c454197b3c6e9daac822dd51ca85cd",
+      "same": true
+    },
+    {
+      "file": "src/fronts/around.ts",
+      "pinned": "689df159d0ac1740c65c96b534baf194162ccc3a",
+      "new": "689df159d0ac1740c65c96b534baf194162ccc3a",
+      "same": true
+    },
+    {
+      "file": "src/fronts/eyes.ts",
+      "pinned": "c7b3e060b3d08ceed2e1813ccb241eaadbf29edf",
+      "new": "c7b3e060b3d08ceed2e1813ccb241eaadbf29edf",
+      "same": true
+    },
+    {
+      "file": "src/fronts/feet.ts",
+      "pinned": "24422ed51590cd7c7f6551f4b27db63a3a0aa7fd",
+      "new": "24422ed51590cd7c7f6551f4b27db63a3a0aa7fd",
+      "same": true
+    },
+    {
+      "file": "src/fronts/form.ts",
+      "pinned": "a678df8733b29f44f61d4f45402f87ff269dec2a",
+      "new": "a678df8733b29f44f61d4f45402f87ff269dec2a",
+      "same": true
+    },
+    {
+      "file": "src/fronts/passages.ts",
+      "pinned": "d1c153e5b53cbeb07072907d3785d17db643d364",
+      "new": "d1c153e5b53cbeb07072907d3785d17db643d364",
+      "same": true
+    },
+    {
+      "file": "src/fronts/plain.ts",
+      "pinned": "eb7ba03e5e5e4d5c5eacfb90e9b17be25d79e8ec",
+      "new": "eb7ba03e5e5e4d5c5eacfb90e9b17be25d79e8ec",
+      "same": true
+    },
+    {
+      "file": "src/kit/brought.ts",
+      "pinned": "489393851157f8437ebc95d16fc0f29a127c0c89",
+      "new": "489393851157f8437ebc95d16fc0f29a127c0c89",
+      "same": true
+    },
+    {
+      "file": "src/kit/grey.ts",
+      "pinned": "ebb3310f33f2b83ab4d08948b7f71b5e15cb1e57",
+      "new": "ebb3310f33f2b83ab4d08948b7f71b5e15cb1e57",
+      "same": true
+    },
+    {
+      "file": "src/kit/sergeant.ts",
+      "pinned": "86ed959842cf27bafe0f755e0059ee9a10d94354",
+      "new": "86ed959842cf27bafe0f755e0059ee9a10d94354",
+      "same": true
+    },
+    {
+      "file": "src/kit/wreck-hall.ts",
+      "pinned": "302eca9c26ce66acc1d6c09a4578e78e9fc8e3e9",
+      "new": "302eca9c26ce66acc1d6c09a4578e78e9fc8e3e9",
+      "same": true
+    },
+    {
+      "file": "src/kit/wreck.ts",
+      "pinned": "9a07fef28b05f4b9f26be8e8c401b5ce013046e0",
+      "new": "9a07fef28b05f4b9f26be8e8c401b5ce013046e0",
+      "same": true
+    },
+    {
+      "file": "src/look/bitmap.ts",
+      "pinned": "d317ec70176f9315031cccb3dd324cbdc866556e",
+      "new": "d317ec70176f9315031cccb3dd324cbdc866556e",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/catalogue.ts",
+      "pinned": "4536fd3b5336f3d038ee8e72c68994beee4ca16b",
+      "new": "4536fd3b5336f3d038ee8e72c68994beee4ca16b",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/few.json",
+      "pinned": "e350cb050f5f5599fe4981ed0744f3ced8c2d229",
+      "new": "e350cb050f5f5599fe4981ed0744f3ced8c2d229",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/lane.json",
+      "pinned": "ddccb23ad23612000ba60a72d382097952fd7754",
+      "new": "ddccb23ad23612000ba60a72d382097952fd7754",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/lane.ts",
+      "pinned": "aee19a9d9ff90e4c6a00fabd9f272de698027b36",
+      "new": "aee19a9d9ff90e4c6a00fabd9f272de698027b36",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/market.json",
+      "pinned": "b7f53206f8411f909c89156c1562dae679cd188e",
+      "new": "b7f53206f8411f909c89156c1562dae679cd188e",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/mourning.json",
+      "pinned": "7fcd3ccc5a304cedc3adc0cc34578ffb42bdd7ee",
+      "new": "7fcd3ccc5a304cedc3adc0cc34578ffb42bdd7ee",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/mourning.ts",
+      "pinned": "4f1abdbca26a6b9ce1df76e2b220fbe61e4386d8",
+      "new": "4f1abdbca26a6b9ce1df76e2b220fbe61e4386d8",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/posters.json",
+      "pinned": "3fd97bc5ba111f794125b712000e64b734230e1d",
+      "new": "3fd97bc5ba111f794125b712000e64b734230e1d",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/posters.ts",
+      "pinned": "2c7bbeb818288e9a4fbe2badf356c30be3f3d876",
+      "new": "2c7bbeb818288e9a4fbe2badf356c30be3f3d876",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/red-door-homes.json",
+      "pinned": "007fbf25742b5420ffa72d8d95aa15262db06182",
+      "new": "007fbf25742b5420ffa72d8d95aa15262db06182",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/red-door-street.json",
+      "pinned": "66615cd3052a7900922c88bbaa4cf283aad70b6d",
+      "new": "66615cd3052a7900922c88bbaa4cf283aad70b6d",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/red-door-theatre.json",
+      "pinned": "8ef80ebe24a17b21c8d03071fa439199a99e6c2f",
+      "new": "8ef80ebe24a17b21c8d03071fa439199a99e6c2f",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/red-door.ts",
+      "pinned": "67e559e239b4a1aa2db3cdeb8ac2c58ebe9f8610",
+      "new": "67e559e239b4a1aa2db3cdeb8ac2c58ebe9f8610",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/ruin.json",
+      "pinned": "810db1cf17d697c1a0751007a99e4ad299feb28c",
+      "new": "810db1cf17d697c1a0751007a99e4ad299feb28c",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/ruin.ts",
+      "pinned": "da5512885dd20c052cd5a885e4cd17a6630b87d0",
+      "new": "da5512885dd20c052cd5a885e4cd17a6630b87d0",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/station-road.json",
+      "pinned": "a066636371511d05c8a2a42f60c228e5ba94dde4",
+      "new": "a066636371511d05c8a2a42f60c228e5ba94dde4",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/station-road.ts",
+      "pinned": "cea013fb8a22d82b61a3a95a43a0e3b43514e1fa",
+      "new": "cea013fb8a22d82b61a3a95a43a0e3b43514e1fa",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/west-market.json",
+      "pinned": "fff1a2b219e2453e41eaed39244a99f4e1279cae",
+      "new": "fff1a2b219e2453e41eaed39244a99f4e1279cae",
+      "same": true
+    },
+    {
+      "file": "src/look/catalogue/west-market.ts",
+      "pinned": "d839dd2fdb8da961b9cc48233a02de9af61877ac",
+      "new": "d839dd2fdb8da961b9cc48233a02de9af61877ac",
+      "same": true
+    },
+    {
+      "file": "src/look/common.ts",
+      "pinned": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "new": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "same": true
+    },
+    {
+      "file": "src/look/decoder.ts",
+      "pinned": "864ac4515ff110347ba196950525474d7394d563",
+      "new": "864ac4515ff110347ba196950525474d7394d563",
+      "same": true
+    },
+    {
+      "file": "src/look/doors/doors.ts",
+      "pinned": "27948cdf919f117a735de9ff679349076fb36b3f",
+      "new": "27948cdf919f117a735de9ff679349076fb36b3f",
+      "same": true
+    },
+    {
+      "file": "src/look/doors/fronts.ts",
+      "pinned": "1d9abbb6600fcb8cbc4861f1511c5f979aa49c77",
+      "new": "1d9abbb6600fcb8cbc4861f1511c5f979aa49c77",
+      "same": true
+    },
+    {
+      "file": "src/look/doors/hanging.ts",
+      "pinned": "b25bac0de35fd5ad788ebaeb1866c47f3f53425f",
+      "new": "b25bac0de35fd5ad788ebaeb1866c47f3f53425f",
+      "same": true
+    },
+    {
+      "file": "src/look/doors/insides.ts",
+      "pinned": "035390df4f672d28bdd0e3e66b7bea6566deb164",
+      "new": "035390df4f672d28bdd0e3e66b7bea6566deb164",
+      "same": true
+    },
+    {
+      "file": "src/look/doors/vestibule.ts",
+      "pinned": "e817eca61035af03180c6e062b105276d82d2900",
+      "new": "e817eca61035af03180c6e062b105276d82d2900",
+      "same": true
+    },
+    {
+      "file": "src/look/far/cells.ts",
+      "pinned": "b74beee84edc58bf2f90cc560c775ce8c2f4c4c5",
+      "new": "b74beee84edc58bf2f90cc560c775ce8c2f4c4c5",
+      "same": true
+    },
+    {
+      "file": "src/look/far/hand-over.ts",
+      "pinned": "c1d5f6e18fdbf5668182d239f1c5a43eaf0a5b09",
+      "new": "c1d5f6e18fdbf5668182d239f1c5a43eaf0a5b09",
+      "same": true
+    },
+    {
+      "file": "src/look/finer.ts",
+      "pinned": "2e65a78c9334825b1aa047cf5d257fbe339d3fcb",
+      "new": "2e65a78c9334825b1aa047cf5d257fbe339d3fcb",
+      "same": true
+    },
+    {
+      "file": "src/look/green/awning.ts",
+      "pinned": "381c34936023939b0d2b6ac8db1b9c62ae6d6482",
+      "new": "381c34936023939b0d2b6ac8db1b9c62ae6d6482",
+      "same": true
+    },
+    {
+      "file": "src/look/green/batch.ts",
+      "pinned": "333449c7c17058c31743d9f78b8d0fac1576d8e3",
+      "new": "333449c7c17058c31743d9f78b8d0fac1576d8e3",
+      "same": true
+    },
+    {
+      "file": "src/look/green/cliff.ts",
+      "pinned": "0fc3a8a5930ed8d39ac5e87b14c10d889825ee48",
+      "new": "0fc3a8a5930ed8d39ac5e87b14c10d889825ee48",
+      "same": true
+    },
+    {
+      "file": "src/look/green/cloth.json",
+      "pinned": "415674a1dee85f1fee74f4a7078600237fa68e19",
+      "new": "415674a1dee85f1fee74f4a7078600237fa68e19",
+      "same": true
+    },
+    {
+      "file": "src/look/green/goods.json",
+      "pinned": "6f9e787f6360f77a287549d50c7dc2e8d426b521",
+      "new": "6f9e787f6360f77a287549d50c7dc2e8d426b521",
+      "same": true
+    },
+    {
+      "file": "src/look/green/goods.ts",
+      "pinned": "aed487da734672d71d6520117e5d26d1d9197b59",
+      "new": "aed487da734672d71d6520117e5d26d1d9197b59",
+      "same": true
+    },
+    {
+      "file": "src/look/green/green.ts",
+      "pinned": "83348ba35b84ecebea65f0251e562de8771b5f6d",
+      "new": "83348ba35b84ecebea65f0251e562de8771b5f6d",
+      "same": true
+    },
+    {
+      "file": "src/look/green/leaves.json",
+      "pinned": "9c50474668caf5b40fe9819df91f7b060abf9803",
+      "new": "9c50474668caf5b40fe9819df91f7b060abf9803",
+      "same": true
+    },
+    {
+      "file": "src/look/green/plants.ts",
+      "pinned": "3e9cbc7a9c3ea0839efab018456e6fc215589af6",
+      "new": "3e9cbc7a9c3ea0839efab018456e6fc215589af6",
+      "same": true
+    },
+    {
+      "file": "src/look/green/rock-form.json",
+      "pinned": "e733cfa84808fe6842ee9738f520ec9457cc1e4a",
+      "new": "e733cfa84808fe6842ee9738f520ec9457cc1e4a",
+      "same": true
+    },
+    {
+      "file": "src/look/green/washing.ts",
+      "pinned": "89b7c8e2339ec33965f4508698696e8134be287f",
+      "new": "89b7c8e2339ec33965f4508698696e8134be287f",
+      "same": true
+    },
+    {
+      "file": "src/look/hall/build.ts",
+      "pinned": "e5bd13015f18cd44c0247b86dd0e3186e9222a45",
+      "new": "e5bd13015f18cd44c0247b86dd0e3186e9222a45",
+      "same": true
+    },
+    {
+      "file": "src/look/hall/paints.ts",
+      "pinned": "f6624cde2fb5558486b45c7706517e99d0b33d77",
+      "new": "f6624cde2fb5558486b45c7706517e99d0b33d77",
+      "same": true
+    },
+    {
+      "file": "src/look/kit/block.ts",
+      "pinned": "f4ba5486d2f02548c7b3f5a56065aa3b5ee5bf01",
+      "new": "f4ba5486d2f02548c7b3f5a56065aa3b5ee5bf01",
+      "same": true
+    },
+    {
+      "file": "src/look/kit/wreck.ts",
+      "pinned": "de4ff15a52596e74037a005c0b7e00314cc13a91",
+      "new": "de4ff15a52596e74037a005c0b7e00314cc13a91",
+      "same": true
+    },
+    {
+      "file": "src/look/let-go.ts",
+      "pinned": "c4fb5912ca9d8a067d64b359b6231fd505d5b574",
+      "new": "c4fb5912ca9d8a067d64b359b6231fd505d5b574",
+      "same": true
+    },
+    {
+      "file": "src/look/letters/kai.woff2",
+      "pinned": "3c040e294feb9825b2da795970e48cdf424e9c4c",
+      "new": "3c040e294feb9825b2da795970e48cdf424e9c4c",
+      "same": true
+    },
+    {
+      "file": "src/look/letters/signs.css",
+      "pinned": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "new": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "same": true
+    },
+    {
+      "file": "src/look/letters/song.woff2",
+      "pinned": "6b590e2de3118d95eb1293df6b1540fa76aa05bb",
+      "new": "6b590e2de3118d95eb1293df6b1540fa76aa05bb",
+      "same": true
+    },
+    {
+      "file": "src/look/light/hours.ts",
+      "pinned": "bb5591de18640a4d54fd745a22b5f8f4d2b75d27",
+      "new": "bb5591de18640a4d54fd745a22b5f8f4d2b75d27",
+      "same": true
+    },
+    {
+      "file": "src/look/light/reflections.ts",
+      "pinned": "37bf470b1366c038ba81c775366e505383b928e5",
+      "new": "37bf470b1366c038ba81c775366e505383b928e5",
+      "same": true
+    },
+    {
+      "file": "src/look/noise.ts",
+      "pinned": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "new": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "same": true
+    },
+    {
+      "file": "src/look/one-text.ts",
+      "pinned": "016dbf5bd991caab6cdd6dd0c00d5edf607dae3f",
+      "new": "016dbf5bd991caab6cdd6dd0c00d5edf607dae3f",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/alcove.ts",
+      "pinned": "f92e3625b32a5d7e73106195d989b00fe8f4f291",
+      "new": "f92e3625b32a5d7e73106195d989b00fe8f4f291",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/glass-water.ts",
+      "pinned": "caeb680adb57fabc9460e43abb039c858d6e71c8",
+      "new": "caeb680adb57fabc9460e43abb039c858d6e71c8",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/grad.ts",
+      "pinned": "af526559cd5023f43fed2702e687f08010a83e90",
+      "new": "af526559cd5023f43fed2702e687f08010a83e90",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/neon.json",
+      "pinned": "9a3990756cfaec265639e392221ff0199ff60350",
+      "new": "9a3990756cfaec265639e392221ff0199ff60350",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/opposite.ts",
+      "pinned": "a69659fbbe5a8bc03d1345fdf5679174e7bc2ff8",
+      "new": "a69659fbbe5a8bc03d1345fdf5679174e7bc2ff8",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/outline.json",
+      "pinned": "051020511c4bd1e45eca317ff9c805ab3270f775",
+      "new": "051020511c4bd1e45eca317ff9c805ab3270f775",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/panes.ts",
+      "pinned": "fa1e370c97b41d00d90709619ed4ce20d30a9a61",
+      "new": "fa1e370c97b41d00d90709619ed4ce20d30a9a61",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/parts.ts",
+      "pinned": "b03567006587fc70a6280fc089201e3441c4a3b0",
+      "new": "b03567006587fc70a6280fc089201e3441c4a3b0",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/resident.ts",
+      "pinned": "7446181ffc37785eca6c745bc4c7c9e3009020e6",
+      "new": "7446181ffc37785eca6c745bc4c7c9e3009020e6",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/rows.ts",
+      "pinned": "a51e3f32682d9b459993a6e02d32714b187f3ce9",
+      "new": "a51e3f32682d9b459993a6e02d32714b187f3ce9",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/shape.ts",
+      "pinned": "13c54be3e17e3107c2ead99b73c3766f74d57003",
+      "new": "13c54be3e17e3107c2ead99b73c3766f74d57003",
+      "same": true
+    },
+    {
+      "file": "src/look/parts/steam.ts",
+      "pinned": "fd147085ae36879b9f0d7d49ab8948c1173804de",
+      "new": "fd147085ae36879b9f0d7d49ab8948c1173804de",
+      "same": true
+    },
+    {
+      "file": "src/look/pictures.ts",
+      "pinned": "792672a4fc7e6d38b22ef62e540e64cacc8659d2",
+      "new": "792672a4fc7e6d38b22ef62e540e64cacc8659d2",
+      "same": true
+    },
+    {
+      "file": "src/look/plain.ts",
+      "pinned": "f53e4d5048300bc789629bd71d589a71cb2a0059",
+      "new": "f53e4d5048300bc789629bd71d589a71cb2a0059",
+      "same": true
+    },
+    {
+      "file": "src/look/price.ts",
+      "pinned": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "new": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "same": true
+    },
+    {
+      "file": "src/look/scans/scans.ts",
+      "pinned": "82834b4f8b4d4f1efe7fbf765f28bfbec7e81504",
+      "new": "82834b4f8b4d4f1efe7fbf765f28bfbec7e81504",
+      "same": true
+    },
+    {
+      "file": "src/look/scans/sets.json",
+      "pinned": "e82c7dc69f2f2e76800ff376af0bd3b72f1ddf92",
+      "new": "e82c7dc69f2f2e76800ff376af0bd3b72f1ddf92",
+      "same": true
+    },
+    {
+      "file": "src/look/sheet.ts",
+      "pinned": "c543b1a301fede4d3d0bc0e0d6aab190debcffb9",
+      "new": "c543b1a301fede4d3d0bc0e0d6aab190debcffb9",
+      "same": true
+    },
+    {
+      "file": "src/look/signs.ts",
+      "pinned": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "new": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "same": true
+    },
+    {
+      "file": "src/look/stand/street.ts",
+      "pinned": "b1f3a329804d306eab8942979a0bf3ce4665e0ea",
+      "new": "b1f3a329804d306eab8942979a0bf3ce4665e0ea",
+      "same": true
+    },
+    {
+      "file": "src/look/street/by-hand.ts",
+      "pinned": "f89ac2172b9acaf0081b86e91bc20b5ecc42c1a9",
+      "new": "f89ac2172b9acaf0081b86e91bc20b5ecc42c1a9",
+      "same": true
+    },
+    {
+      "file": "src/look/street/dark.ts",
+      "pinned": "17d16380c3233aa32ca9d66c2cb3c8e598027a58",
+      "new": "17d16380c3233aa32ca9d66c2cb3c8e598027a58",
+      "same": true
+    },
+    {
+      "file": "src/look/street/dress.ts",
+      "pinned": "881ff363329fe3ff05c86149781a52c990a51a35",
+      "new": "881ff363329fe3ff05c86149781a52c990a51a35",
+      "same": true
+    },
+    {
+      "file": "src/look/street/edges.ts",
+      "pinned": "293782f605990a4871af1be6bdac0523cb482e16",
+      "new": "293782f605990a4871af1be6bdac0523cb482e16",
+      "same": true
+    },
+    {
+      "file": "src/look/street/hut.ts",
+      "pinned": "6987636af6b07b3b73f7b0125ae011f51efbd8cf",
+      "new": "6987636af6b07b3b73f7b0125ae011f51efbd8cf",
+      "same": true
+    },
+    {
+      "file": "src/look/street/look.ts",
+      "pinned": "7c78c158e365a7aff6835214ad4e41f706bcba29",
+      "new": "7c78c158e365a7aff6835214ad4e41f706bcba29",
+      "same": true
+    },
+    {
+      "file": "src/look/street/over-way.ts",
+      "pinned": "c94af57b4334edb4e6b30b957c05b6b78fdc3e60",
+      "new": "c94af57b4334edb4e6b30b957c05b6b78fdc3e60",
+      "same": true
+    },
+    {
+      "file": "src/look/street/plan.ts",
+      "pinned": "f5bbe3566485994e631976393c58e45fa120fd32",
+      "new": "f5bbe3566485994e631976393c58e45fa120fd32",
+      "same": true
+    },
+    {
+      "file": "src/look/street/rail-light.ts",
+      "pinned": "0fab4134377c194e4dda3400d73ab755e02ad79c",
+      "new": "0fab4134377c194e4dda3400d73ab755e02ad79c",
+      "same": true
+    },
+    {
+      "file": "src/look/street/signs.ts",
+      "pinned": "f88420a09dbdff1477878dfc4da3127217b795d5",
+      "new": "f88420a09dbdff1477878dfc4da3127217b795d5",
+      "same": true
+    },
+    {
+      "file": "src/look/street/terrace.ts",
+      "pinned": "96409c0a44a0f101e81570f41ed486ecad28b031",
+      "new": "96409c0a44a0f101e81570f41ed486ecad28b031",
+      "same": true
+    },
+    {
+      "file": "src/look/street/tones.ts",
+      "pinned": "3ac780646ba644ff2a1383b50f22f9023afb7fdf",
+      "new": "3ac780646ba644ff2a1383b50f22f9023afb7fdf",
+      "same": true
+    },
+    {
+      "file": "src/look/street/where.ts",
+      "pinned": "9c424b118e2046fba8a5de1ee4f0d448cc6423a1",
+      "new": "9c424b118e2046fba8a5de1ee4f0d448cc6423a1",
+      "same": true
+    },
+    {
+      "file": "src/look/terrace/door-gold.ts",
+      "pinned": "125102164872db44376dd176dfc0209c152e3840",
+      "new": "125102164872db44376dd176dfc0209c152e3840",
+      "same": true
+    },
+    {
+      "file": "src/look/terrace/hall.ts",
+      "pinned": "9611520f1f62cb23fdb28aefbf9c096af046d048",
+      "new": "9611520f1f62cb23fdb28aefbf9c096af046d048",
+      "same": true
+    },
+    {
+      "file": "src/look/terrace/leaves.ts",
+      "pinned": "d620c3d1c103d566cd582a3a1cdac32015216084",
+      "new": "d620c3d1c103d566cd582a3a1cdac32015216084",
+      "same": true
+    },
+    {
+      "file": "src/look/terrace/signs.ts",
+      "pinned": "6acede6bf85e9f17a92dfbbac25bb5de598dc843",
+      "new": "6acede6bf85e9f17a92dfbbac25bb5de598dc843",
+      "same": true
+    },
+    {
+      "file": "src/look/terrace/stair.ts",
+      "pinned": "93fdc864a760edeecc7818415379d0ebdbc6fe65",
+      "new": "93fdc864a760edeecc7818415379d0ebdbc6fe65",
+      "same": true
+    },
+    {
+      "file": "src/look/terrace/valley/towers.json",
+      "pinned": "b095ca0768818e6d914c1d00f32b329e03b344bf",
+      "new": "b095ca0768818e6d914c1d00f32b329e03b344bf",
+      "same": true
+    },
+    {
+      "file": "src/look/things/all.ts",
+      "pinned": "b274d528f2f773cb7760ed949ccf3fbb2b5d38e9",
+      "new": "b274d528f2f773cb7760ed949ccf3fbb2b5d38e9",
+      "same": true
+    },
+    {
+      "file": "src/look/things/home.ts",
+      "pinned": "74cbe67acb6d9814e1304db42e37b6c53af43121",
+      "new": "74cbe67acb6d9814e1304db42e37b6c53af43121",
+      "same": true
+    },
+    {
+      "file": "src/look/things/make.ts",
+      "pinned": "1dc1c77e795989f57c68dfd6c11bb5a82b881410",
+      "new": "1dc1c77e795989f57c68dfd6c11bb5a82b881410",
+      "same": true
+    },
+    {
+      "file": "src/look/things/market.ts",
+      "pinned": "6783272bdc9c27c96605d25d8b82f267906e1dcc",
+      "new": "6783272bdc9c27c96605d25d8b82f267906e1dcc",
+      "same": true
+    },
+    {
+      "file": "src/look/things/more.ts",
+      "pinned": "6931313956a3aacb5fd17081d99241f312a54010",
+      "new": "6931313956a3aacb5fd17081d99241f312a54010",
+      "same": true
+    },
+    {
+      "file": "src/look/things/thing.ts",
+      "pinned": "a495df6241efa2b7cad7a75778480b76e44992bf",
+      "new": "a495df6241efa2b7cad7a75778480b76e44992bf",
+      "same": true
+    },
+    {
+      "file": "src/look/things/work.ts",
+      "pinned": "ed16af83658b5be93e6b823f6aa93e8589a18601",
+      "new": "ed16af83658b5be93e6b823f6aa93e8589a18601",
+      "same": true
+    },
+    {
+      "file": "src/look/towers/behind.ts",
+      "pinned": "d57c03e128ff7d200b0c6b162d441f9cf681588c",
+      "new": "d57c03e128ff7d200b0c6b162d441f9cf681588c",
+      "same": true
+    },
+    {
+      "file": "src/look/towers/facades.ts",
+      "pinned": "41e056e4002000cb8c495cfc13b94c530d5b9cb0",
+      "new": "41e056e4002000cb8c495cfc13b94c530d5b9cb0",
+      "same": true
+    },
+    {
+      "file": "src/look/towers/hazed.ts",
+      "pinned": "74f20f97a3a7acd828c1e50728163146735ba800",
+      "new": "74f20f97a3a7acd828c1e50728163146735ba800",
+      "same": true
+    },
+    {
+      "file": "src/look/towers/mesh.ts",
+      "pinned": "6e016605812d586c1b4e49120996e3c47351bd44",
+      "new": "6e016605812d586c1b4e49120996e3c47351bd44",
+      "same": true
+    },
+    {
+      "file": "src/look/towers/paint.ts",
+      "pinned": "1fadadd95774e974acb7dcfe482e9be473ac1aa4",
+      "new": "1fadadd95774e974acb7dcfe482e9be473ac1aa4",
+      "same": true
+    },
+    {
+      "file": "src/look/towers/shipped.ts",
+      "pinned": "5b3f60d26ca4116c4fb17f769ec55c6d29a20d44",
+      "new": "5b3f60d26ca4116c4fb17f769ec55c6d29a20d44",
+      "same": true
+    },
+    {
+      "file": "src/look/tsl.ts",
+      "pinned": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "new": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "same": true
+    },
+    {
+      "file": "src/metrics.ts",
+      "pinned": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "new": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "same": true
+    },
+    {
+      "file": "src/night/loud.ts",
+      "pinned": "004cc33b13e0df26cde7ea3100e59f898b38a218",
+      "new": "004cc33b13e0df26cde7ea3100e59f898b38a218",
+      "same": true
+    },
+    {
+      "file": "src/night/parts.ts",
+      "pinned": "10bff429e3035b622658bf5ecf6356e4c94ddd04",
+      "new": "10bff429e3035b622658bf5ecf6356e4c94ddd04",
+      "same": true
+    },
+    {
+      "file": "src/night/spots.ts",
+      "pinned": "2cdfd2d28f61058e7fd77162975d66d1d720661b",
+      "new": "2cdfd2d28f61058e7fd77162975d66d1d720661b",
+      "same": true
+    },
+    {
+      "file": "src/one/m3/where.ts",
+      "pinned": "00a0c9f985c0d504174d1b678187e1ec145c78e6",
+      "new": "00a0c9f985c0d504174d1b678187e1ec145c78e6",
+      "same": true
+    },
+    {
+      "file": "src/page/cells.ts",
+      "pinned": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "new": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "same": true
+    },
+    {
+      "file": "src/page/city-file.ts",
+      "pinned": "5af9bfb01664a67c8d5653f9c1aad79d632672cf",
+      "new": "5af9bfb01664a67c8d5653f9c1aad79d632672cf",
+      "same": true
+    },
+    {
+      "file": "src/page/city-pack.ts",
+      "pinned": "50f87bfa2d7b6b35204357bfbfb828248009ff4a",
+      "new": "50f87bfa2d7b6b35204357bfbfb828248009ff4a",
+      "same": true
+    },
+    {
+      "file": "src/page/draw.ts",
+      "pinned": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "new": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "same": true
+    },
+    {
+      "file": "src/page/drawn.ts",
+      "pinned": "68aae162c2ad7c33b19aa63c98b03bc171a6986e",
+      "new": "68aae162c2ad7c33b19aa63c98b03bc171a6986e",
+      "same": true
+    },
+    {
+      "file": "src/page/land.ts",
+      "pinned": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "new": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "same": true
+    },
+    {
+      "file": "src/page/pieces.ts",
+      "pinned": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "new": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "same": true
+    },
+    {
+      "file": "src/page/rock.ts",
+      "pinned": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "new": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "same": true
+    },
+    {
+      "file": "src/page/water.ts",
+      "pinned": "ff1c286210eda6081cc45a8259e031ac7ddddd79",
+      "new": "ff1c286210eda6081cc45a8259e031ac7ddddd79",
+      "same": true
+    },
+    {
+      "file": "src/plan/rooms/things.ts",
+      "pinned": "317aa8df884fb0a399ad9f9fc9b0a1d54da98862",
+      "new": "317aa8df884fb0a399ad9f9fc9b0a1d54da98862",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/again.ts",
+      "pinned": "913346f8607fc9fedfd666576a822ab114d84536",
+      "new": "913346f8607fc9fedfd666576a822ab114d84536",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/before-doors.ts",
+      "pinned": "24ebf2ad209d4941fa3142e570fb5ce9331509fc",
+      "new": "24ebf2ad209d4941fa3142e570fb5ce9331509fc",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/blocks.ts",
+      "pinned": "b77db175428457ffab2debe0cf957a37e54e12f0",
+      "new": "b77db175428457ffab2debe0cf957a37e54e12f0",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/bodies.ts",
+      "pinned": "a701f00f768ddea66f1ca6b7afe96cabb5f88927",
+      "new": "a701f00f768ddea66f1ca6b7afe96cabb5f88927",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/cut.ts",
+      "pinned": "ab51e912e1337449e38ab0290f79c5802b483fb8",
+      "new": "ab51e912e1337449e38ab0290f79c5802b483fb8",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/cuts.ts",
+      "pinned": "8b7c5768634812fa552d8612d2dfe14866afbfe9",
+      "new": "8b7c5768634812fa552d8612d2dfe14866afbfe9",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/cuts/878defec.json",
+      "pinned": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "new": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/district.ts",
+      "pinned": "fe2df4b04933bfba1a39492d21b1b055058245ed",
+      "new": "fe2df4b04933bfba1a39492d21b1b055058245ed",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/edges.ts",
+      "pinned": "cc720327bf65cf4f775d8c3cc9021fa3122789ec",
+      "new": "cc720327bf65cf4f775d8c3cc9021fa3122789ec",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/files.ts",
+      "pinned": "c41fd5b1a6b1b27fa6bd4d9a44643fc4317566ba",
+      "new": "c41fd5b1a6b1b27fa6bd4d9a44643fc4317566ba",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/fronts/878defec.fronts",
+      "pinned": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "new": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/land.ts",
+      "pinned": "45670fbf663833033203a021502be8e8f0dc13ca",
+      "new": "45670fbf663833033203a021502be8e8f0dc13ca",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/land/878defec.land",
+      "pinned": "d20e5b81a7fe15724e58e249cc5ae9dfadb7cdf0",
+      "new": "d20e5b81a7fe15724e58e249cc5ae9dfadb7cdf0",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/land/878defec.raised.json",
+      "pinned": "1bbc5ac05fa18375469c7f829421b3e56bcc161e",
+      "new": "1bbc5ac05fa18375469c7f829421b3e56bcc161e",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/line-cabins.ts",
+      "pinned": "55f966643e06c5f4e2977b86995f90ce626d4c77",
+      "new": "55f966643e06c5f4e2977b86995f90ce626d4c77",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/now.ts",
+      "pinned": "513b8060282b88c903e6c3b0df92c6b751bd3ffe",
+      "new": "513b8060282b88c903e6c3b0df92c6b751bd3ffe",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/railing.ts",
+      "pinned": "15c65caf92b558cdc7dac972494d5fc5a2d30f2b",
+      "new": "15c65caf92b558cdc7dac972494d5fc5a2d30f2b",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/roofs.ts",
+      "pinned": "0a659cc46645459386fffd3ea40e09a41dd7efa1",
+      "new": "0a659cc46645459386fffd3ea40e09a41dd7efa1",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/roofs/878defec.json",
+      "pinned": "d454d18964a485f42951b1a635cad6bcd0667d18",
+      "new": "d454d18964a485f42951b1a635cad6bcd0667d18",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/shapes.ts",
+      "pinned": "91b75b683937e82cdf3a303c69a08f4512439208",
+      "new": "91b75b683937e82cdf3a303c69a08f4512439208",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/skyline.ts",
+      "pinned": "c2c160d5b99be6ceca65db52bee6657bf69c433d",
+      "new": "c2c160d5b99be6ceca65db52bee6657bf69c433d",
+      "same": true
+    },
+    {
+      "file": "src/zone/city/undress.ts",
+      "pinned": "f5d519050fcf5a29710caadaf99e0647c2e67b46",
+      "new": "f5d519050fcf5a29710caadaf99e0647c2e67b46",
+      "same": true
+    },
+    {
+      "file": "src/zone/comes.ts",
+      "pinned": "6c1cd00fda89628d65d9e2728f41924b7f0bcff1",
+      "new": "6c1cd00fda89628d65d9e2728f41924b7f0bcff1",
+      "same": true
+    },
+    {
+      "file": "src/zone/rooms/open/near.ts",
+      "pinned": "4be68fe921bfce5e5151db6e35151dd6c9841a6a",
+      "new": "4be68fe921bfce5e5151db6e35151dd6c9841a6a",
+      "same": true
+    },
+    {
+      "file": "src/zone/rooms/street/block.ts",
+      "pinned": "f7f90146a1903b501cd5b8a3ea1388bc1758487d",
+      "new": "f7f90146a1903b501cd5b8a3ea1388bc1758487d",
+      "same": true
+    },
+    {
+      "file": "src/zone/rooms/street/courts.ts",
+      "pinned": "f5ecc6f24b7cef247a02ea34784a10bd81b5b01f",
+      "new": "f5ecc6f24b7cef247a02ea34784a10bd81b5b01f",
+      "same": true
+    },
+    {
+      "file": "src/zone/rooms/street/gallery.ts",
+      "pinned": "aff8ccc6f2a5a13f6314cc2a31e8096b2946da07",
+      "new": "aff8ccc6f2a5a13f6314cc2a31e8096b2946da07",
+      "same": true
+    },
+    {
+      "file": "src/zone/rooms/street/plan.ts",
+      "pinned": "c4d1d5ee5f0dd417af60fd4e64ce33cae4f2b616",
+      "new": "c4d1d5ee5f0dd417af60fd4e64ce33cae4f2b616",
+      "same": true
+    },
+    {
+      "file": "src/zone/rooms/street/work.ts",
+      "pinned": "a7d294b9a35f6be48ebc4d4ce397406b114ffb7a",
+      "new": "a7d294b9a35f6be48ebc4d4ce397406b114ffb7a",
+      "same": true
+    },
+    {
+      "file": "src/zone/stories/as.ts",
+      "pinned": "8084dd721cb1d9251fd2c790be195a113d3363dd",
+      "new": "8084dd721cb1d9251fd2c790be195a113d3363dd",
+      "same": true
+    },
+    {
+      "file": "tools/media/shots/golden.js",
+      "pinned": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "new": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "same": true
+    },
+    {
+      "file": "tools/media/shots/zone.js",
+      "pinned": "8e6ab22f8cfe1dfb61479e97796bfd282e9941cd",
+      "new": "8e6ab22f8cfe1dfb61479e97796bfd282e9941cd",
+      "same": true
+    }
+  ],
+  "scope": "Exact current pinned native CPU extraction, worker guard, source camera code, compiled GPU shader/source/module/asset Git blob paths. No full gameplay."
+}

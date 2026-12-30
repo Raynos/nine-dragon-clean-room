@@ -1,0 +1,57 @@
+{
+  "method": "Conservative union of actual generated tagged triangles with measured depth >.015m; exact current GPU source camera, actual world Float32 positions, perspective and near/far clipping; 2px dilation accommodates raster/MSAA edges. Occluded relief can enlarge support; not first-hit or full guard pixel proof.",
+  "rows": [
+    {
+      "lens": 0,
+      "camera": "inspection/whole-city-1891-1893-1896-1899 current exact authored source eye, re-aimed inspection; current H20 selected source FAR cells only",
+      "taggedTrianglesTotal": 9034,
+      "projectedPossibleTriangles": 2652,
+      "unionProjectedPossiblePixels": 5375,
+      "dilated2PxSupportPixels": 9804,
+      "depthOnlyChangedPixels": 4,
+      "depthOnlySignificantPixels": 2,
+      "colorChangedBeyond2PxProjectedTagSupport": 0,
+      "significantChangedBeyond2PxProjectedTagSupport": 0,
+      "maxOutsideChannelDelta": 0
+    },
+    {
+      "lens": 1,
+      "camera": "golden/whole-city verified current authored route eye/aim; current H20 selected source FAR cells only",
+      "taggedTrianglesTotal": 9034,
+      "projectedPossibleTriangles": 9034,
+      "unionProjectedPossiblePixels": 1661,
+      "dilated2PxSupportPixels": 4346,
+      "depthOnlyChangedPixels": 75,
+      "depthOnlySignificantPixels": 31,
+      "colorChangedBeyond2PxProjectedTagSupport": 2,
+      "significantChangedBeyond2PxProjectedTagSupport": 0,
+      "maxOutsideChannelDelta": 1
+    },
+    {
+      "lens": 2,
+      "camera": "golden/square-from-above verified current authored route eye/aim; current H20 selected source FAR cells only",
+      "taggedTrianglesTotal": 9034,
+      "projectedPossibleTriangles": 5593,
+      "unionProjectedPossiblePixels": 5411,
+      "dilated2PxSupportPixels": 10115,
+      "depthOnlyChangedPixels": 865,
+      "depthOnlySignificantPixels": 244,
+      "colorChangedBeyond2PxProjectedTagSupport": 1,
+      "significantChangedBeyond2PxProjectedTagSupport": 0,
+      "maxOutsideChannelDelta": 4
+    },
+    {
+      "lens": 3,
+      "camera": "inspection/square-from-above-476-481 current exact authored source eye, re-aimed inspection; current H20 selected source FAR cells only",
+      "taggedTrianglesTotal": 9034,
+      "projectedPossibleTriangles": 1532,
+      "unionProjectedPossiblePixels": 12305,
+      "dilated2PxSupportPixels": 17024,
+      "depthOnlyChangedPixels": 4222,
+      "depthOnlySignificantPixels": 1382,
+      "colorChangedBeyond2PxProjectedTagSupport": 0,
+      "significantChangedBeyond2PxProjectedTagSupport": 0,
+      "maxOutsideChannelDelta": 0
+    }
+  ]
+}

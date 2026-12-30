@@ -1,0 +1,3592 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "actualCurrentOwners": 56,
+  "allDirectRuntimeNameKeysUniqueAmongCurrentCityPieces": true,
+  "actualCurrentFrontRecords": 221,
+  "priorGuardRecordsExactExceptRowOrdinal": 221,
+  "directRuntimeClosedAddressOwnersExact": 2013,
+  "rawRegisterClosedAddressAndApertureExact": 2013,
+  "rawRegisterOwnerAndApertureExact": 1826,
+  "rawRegisterOwnerAbsentButUniqueCurrentRuntimeOwnerExact": 187,
+  "rawOwnerAbsentRecords": [
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        0,
+        1,
+        16103,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.68,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        0,
+        2,
+        16100,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5175,
+        0.25,
+        1.7516,
+        2.0323
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        0,
+        3,
+        16097,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.8,
+        1.8666,
+        1.4823
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        1,
+        0,
+        16233,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        1,
+        1,
+        16230,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        1,
+        3,
+        16224,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.92,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        2,
+        0,
+        16360,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        2,
+        1,
+        16357,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        2,
+        3,
+        16351,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.92,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        3,
+        0,
+        16487,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.8469,
+        1.4944
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        3,
+        1,
+        16484,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        3,
+        3,
+        16478,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.92,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        4,
+        0,
+        16614,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        4,
+        2,
+        16608,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8316,
+        1.6023
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        4,
+        3,
+        16605,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.92,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        5,
+        0,
+        16741,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        5,
+        1,
+        16738,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        5,
+        2,
+        16735,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.92,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        5,
+        3,
+        16732,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.92,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        6,
+        0,
+        16868,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        6,
+        1,
+        16865,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        6,
+        2,
+        16862,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        6,
+        3,
+        16859,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        7,
+        0,
+        16995,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        7,
+        1,
+        16992,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        7,
+        2,
+        16989,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        7,
+        3,
+        16986,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        8,
+        0,
+        17122,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        8,
+        1,
+        17119,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        8,
+        2,
+        17116,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        8,
+        3,
+        17113,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        9,
+        0,
+        17249,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        9,
+        1,
+        17246,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        9,
+        2,
+        17243,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        9,
+        3,
+        17240,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        10,
+        0,
+        17376,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        10,
+        2,
+        17370,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        10,
+        3,
+        17367,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.8884,
+        1.6269
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        11,
+        1,
+        17500,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        11,
+        2,
+        17497,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        11,
+        3,
+        17494,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        12,
+        1,
+        17627,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9775,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        12,
+        2,
+        17624,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.92,
+        1.3,
+        1.0034,
+        1.1269
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        12,
+        3,
+        17621,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        13,
+        0,
+        17757,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5175,
+        0.25,
+        1.8405,
+        2.1118
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        13,
+        1,
+        17754,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5175,
+        0.12,
+        1.8405,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        13,
+        2,
+        17751,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        2.0114,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        14,
+        0,
+        17884,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5175,
+        0.12,
+        1.8405,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        14,
+        1,
+        17881,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5175,
+        0.12,
+        1.8405,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        14,
+        2,
+        17878,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        2.0114,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x+",
+        14,
+        3,
+        17875,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.46,
+        0.92,
+        2.0114,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        0,
+        0,
+        16097,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5484,
+        0.8,
+        1.8666,
+        1.4823
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        0,
+        1,
+        16100,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.6059,
+        0.25,
+        1.7516,
+        2.0323
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        0,
+        2,
+        16103,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0856,
+        0.68,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        1,
+        0,
+        16224,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0084,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        1,
+        2,
+        16230,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0856,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        1,
+        3,
+        16233,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0856,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        2,
+        0,
+        16351,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0084,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        2,
+        2,
+        16357,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0856,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        2,
+        3,
+        16360,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0856,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        3,
+        0,
+        16478,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0084,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        3,
+        2,
+        16484,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0856,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        3,
+        3,
+        16487,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5681,
+        0.92,
+        1.8469,
+        1.4944
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        4,
+        0,
+        16605,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0084,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        4,
+        1,
+        16608,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0659,
+        0.8,
+        0.8316,
+        1.6023
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        4,
+        3,
+        16614,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0856,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        5,
+        0,
+        16732,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0084,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        5,
+        1,
+        16735,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0084,
+        1.3,
+        0.9466,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        5,
+        2,
+        16738,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0856,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        5,
+        3,
+        16741,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0856,
+        0.8,
+        0.8119,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        6,
+        0,
+        16859,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        6,
+        1,
+        16862,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        6,
+        2,
+        16865,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        6,
+        3,
+        16868,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        7,
+        0,
+        16986,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        7,
+        1,
+        16989,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        7,
+        2,
+        16992,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        7,
+        3,
+        16995,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        8,
+        0,
+        17113,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        8,
+        1,
+        17116,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        8,
+        2,
+        17119,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        8,
+        3,
+        17122,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        9,
+        0,
+        17240,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        9,
+        1,
+        17243,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        9,
+        2,
+        17246,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        9,
+        3,
+        17249,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        10,
+        0,
+        17367,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0091,
+        0.8,
+        0.8884,
+        1.6269
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        10,
+        1,
+        17370,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        10,
+        3,
+        17376,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        11,
+        0,
+        17494,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        11,
+        1,
+        17497,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        11,
+        2,
+        17500,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        12,
+        0,
+        17621,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4916,
+        0.92,
+        1.9234,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        12,
+        1,
+        17624,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9516,
+        1.3,
+        1.0034,
+        1.1269
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        12,
+        2,
+        17627,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.9611,
+        0.8,
+        0.9364,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        13,
+        1,
+        17751,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4036,
+        0.92,
+        2.0114,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        13,
+        2,
+        17754,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.517,
+        0.12,
+        1.8405,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        13,
+        3,
+        17757,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.517,
+        0.12,
+        1.8405,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        14,
+        0,
+        17875,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4036,
+        0.92,
+        2.0114,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        14,
+        1,
+        17878,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4036,
+        0.92,
+        2.0114,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        14,
+        2,
+        17881,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.517,
+        0.12,
+        1.8405,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 x-",
+        14,
+        3,
+        17884,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.517,
+        0.12,
+        1.8405,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        0,
+        0,
+        16097,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.6104,
+        0.8,
+        2.0776,
+        1.4823
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        0,
+        1,
+        16100,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.6744,
+        0.25,
+        1.9496,
+        2.0323
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        0,
+        2,
+        16103,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.2084,
+        0.68,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        1,
+        0,
+        16224,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.1224,
+        1.3,
+        1.0536,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        1,
+        2,
+        16230,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.2084,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        1,
+        3,
+        16233,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.2084,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        2,
+        0,
+        16351,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.1224,
+        1.3,
+        1.0536,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        2,
+        2,
+        16357,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.2084,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        2,
+        3,
+        16360,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.2084,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        3,
+        0,
+        16478,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.1224,
+        1.3,
+        1.0536,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        3,
+        2,
+        16484,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.2084,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        3,
+        3,
+        16487,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.6324,
+        0.92,
+        2.0556,
+        1.4944
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        4,
+        0,
+        16605,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.1224,
+        1.3,
+        1.0536,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        4,
+        1,
+        16608,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.1864,
+        0.8,
+        0.9256,
+        1.6023
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        4,
+        3,
+        16614,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.2084,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        5,
+        0,
+        16732,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.1224,
+        1.3,
+        1.0536,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        5,
+        1,
+        16735,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.1224,
+        1.3,
+        1.0536,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        5,
+        2,
+        16738,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.2084,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        5,
+        3,
+        16741,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.2084,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        6,
+        0,
+        16859,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        6,
+        1,
+        16862,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        6,
+        2,
+        16865,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        6,
+        3,
+        16868,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        7,
+        0,
+        16986,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        7,
+        1,
+        16989,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        7,
+        2,
+        16992,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        7,
+        3,
+        16995,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        8,
+        0,
+        17113,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        8,
+        1,
+        17116,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        8,
+        2,
+        17119,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        8,
+        3,
+        17122,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        9,
+        0,
+        17240,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        9,
+        1,
+        17243,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        9,
+        2,
+        17246,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        9,
+        3,
+        17249,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        10,
+        0,
+        17367,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.1232,
+        0.8,
+        0.9888,
+        1.6269
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        10,
+        1,
+        17370,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        10,
+        3,
+        17376,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        11,
+        0,
+        17494,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        11,
+        1,
+        17497,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        11,
+        2,
+        17500,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        12,
+        0,
+        17621,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5472,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        12,
+        1,
+        17624,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0592,
+        1.3,
+        1.1168,
+        1.1269
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        12,
+        2,
+        17627,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.0698,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        13,
+        1,
+        17751,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4492,
+        0.92,
+        2.2388,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        13,
+        2,
+        17754,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5754,
+        0.12,
+        2.0486,
+        2.2418
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        13,
+        3,
+        17757,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5754,
+        0.12,
+        2.0486,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        14,
+        0,
+        17875,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4492,
+        0.92,
+        2.2388,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        14,
+        1,
+        17878,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.4492,
+        0.92,
+        2.2388,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        14,
+        2,
+        17881,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5754,
+        0.12,
+        2.0486,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z+",
+        14,
+        3,
+        17884,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.5754,
+        0.12,
+        2.0486,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        0,
+        1,
+        16103,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.68,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        0,
+        2,
+        16100,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.576,
+        0.25,
+        1.9496,
+        2.0323
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        0,
+        3,
+        16097,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.512,
+        0.8,
+        2.0776,
+        1.4823
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        1,
+        1,
+        16230,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        1,
+        3,
+        16224,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.024,
+        1.3,
+        1.0536,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        2,
+        0,
+        16360,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        2,
+        1,
+        16357,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        3,
+        3,
+        16478,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.024,
+        1.3,
+        1.0536,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        4,
+        0,
+        16614,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        4,
+        2,
+        16608,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        0.9256,
+        1.6023
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        4,
+        3,
+        16605,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.024,
+        1.3,
+        1.0536,
+        1.1023
+      ],
+      "kind": "window.barred"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        5,
+        0,
+        16741,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        5,
+        1,
+        16738,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        0.9036,
+        1.6144
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        6,
+        0,
+        16868,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        6,
+        1,
+        16865,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        6,
+        3,
+        16859,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.512,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        7,
+        0,
+        16995,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        7,
+        1,
+        16992,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        7,
+        3,
+        16986,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.512,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        8,
+        0,
+        17122,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        8,
+        1,
+        17119,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        9,
+        0,
+        17249,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        9,
+        1,
+        17246,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        10,
+        0,
+        17376,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        10,
+        3,
+        17367,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        0.9888,
+        1.6269
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        11,
+        1,
+        17500,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        11,
+        2,
+        158362,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.35,
+        0.55,
+        2.5,
+        1.9
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        11,
+        3,
+        17494,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.512,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        12,
+        1,
+        17627,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        1.088,
+        0.8,
+        1.0422,
+        1.5613
+      ],
+      "kind": "window.shutters"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        12,
+        3,
+        17621,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.512,
+        0.92,
+        2.1408,
+        1.5069
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        13,
+        1,
+        17754,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.576,
+        0.12,
+        2.0486,
+        2.2418
+      ],
+      "kind": "balcony.wall"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        13,
+        2,
+        17751,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.512,
+        0.92,
+        2.2388,
+        1.4957
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        14,
+        1,
+        17881,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.576,
+        0.25,
+        2.0486,
+        2.1118
+      ],
+      "kind": "window.wide"
+    },
+    {
+      "key": [
+        "7,4,5",
+        "221.77 275.81 102.64 z-",
+        14,
+        3,
+        17875,
+        0
+      ],
+      "directRuntimeOwner": "22429",
+      "rawRegisterOwners": [],
+      "aperture": [
+        0.512,
+        0.92,
+        2.2388,
+        1.4957
+      ],
+      "kind": "window.wide"
+    }
+  ],
+  "currentRegisterShardSHA256": {
+    "view-addresses-00.json.gz": "9a06cc9119252fa0e8c7e4869aae3c3198f4e15c1ba2a79442f9482dc7567e13",
+    "view-addresses-01.json.gz": "cc8becbf9eb724d483b265a7fb056072415644b68aa930bb23aa7e603e056353",
+    "view-addresses-02.json.gz": "51fdfc1c53748d009e28af3b8874d58a08b480886f77e4c7be0caeb3d880c676",
+    "view-addresses-03.json.gz": "58adf378866717b7a875bb42d41df3cc391c48e8badeaa636079a3155b1f1dac",
+    "view-addresses-04.json.gz": "a5626aa3ad079fa0b2d9fd0104b12242ab537d0ae0f7508a72f91bf48075aea8",
+    "view-addresses-05.json.gz": "a4fc633702428354c952923771127d8106838441d96bea24b22015e7ac98af35",
+    "view-addresses-06.json.gz": "549593e233dfe55618859f396938c8ed73aeb3c294eb26c5b204609e408db609",
+    "view-addresses-07.json.gz": "508c50ab6662ab96139210e0b2ffa7fac99191aaf96a6687948c3ff9440abde3",
+    "view-addresses-08.json.gz": "f359b7a5637cbe95fc247b7f3015ca87130cd9bc98662519434b2c46a48159ed",
+    "view-addresses-09.json.gz": "12d05100c11cd41ba3e0eb2f3ceecfed4e9146d031dbeb4de53003af8f1f126e",
+    "view-addresses-10.json.gz": "907185c455dfe1d343d010764eac375cddfec88bf442a342a0bef27c698f34e8",
+    "view-addresses-11.json.gz": "97d73ac246595452b73ae655cdab7f5d1f5d6878b4951834caff23d3778cb05e",
+    "view-addresses-12.json.gz": "fc803685142fb192f803227daf0f5e697e0a28de15f69f075e829195822b326d",
+    "view-addresses-13.json.gz": "e2bb33e5184a86319b3c011bb0c78595b920a5667b1c3fbdc61cdac796901469",
+    "view-addresses-14.json.gz": "528ca6f5dd6aaa83994304bf4ef73080c729ae807cc46852098720abd13500fb",
+    "view-addresses-15.json.gz": "676a5ecda50a648715c680408722f8dde86120d16d15802192aefc2a174d6c3d",
+    "view-addresses-16.json.gz": "de1e10d99baaf5b458ef99499abb1a5e397e918aa5df03f1a45a9db4743d78e2",
+    "view-addresses-17.json.gz": "d2c5308534637382bac223a8ecfb6fc523aeb5cca728657d87ed7a5f26414d96",
+    "view-addresses-18.json.gz": "eee59c410108a60f503a684bbce54ac523bacfb9d02f9e57b4837ebdc8a3220b",
+    "view-addresses-19.json.gz": "335be975d81bc7b0cafb67f09aea67fa33642fbee252c739cabeb7083936aac4",
+    "view-addresses-20.json.gz": "185a358b3632922d12907769752a308ddf4d4c670ff286b44eb974666d793021",
+    "view-addresses-21.json.gz": "88c58cad2e52768c065f9024597acd49bae7185e1abda29910950cf319633079"
+  },
+  "currentWorkerGuardsSHA256": "157ca6b1b1792630a28643b2353b7b3f5ab33cb50448c8f35c90c810254f0dbe",
+  "scope": "All protected addresses exact current CityFronts and Passages data, exact direct dressed native whole owner unique globally by nameOf/keyOf. Raw register aperture and identity exact for all; raw owner association missing for some records, never silently trusted. No changed conflicting raw owner accepted."
+}

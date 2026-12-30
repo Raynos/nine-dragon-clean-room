@@ -1,0 +1,90 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "originalMergedH19PlacementsSHA256": "9274b8e3211c3c06382ae8f5094ab6316ddd5eac60a4025849e788cd8c154f33",
+  "effectiveRuntimeOnlyPlacementsSHA256": "8440142c9270f62186427389df32d7c4b7bb99330b859a71ff9a9b38b55eaad2",
+  "screenReceipts": [
+    {
+      "file": "preliminary-native-screen-guard-receipt.json",
+      "sha256": "0df0a1b13f65d02de628a84cba268e12585d699329792a0d4d35c4bbd812c6f8",
+      "failedExactFaces": [
+        [
+          "17625",
+          "5,1,7",
+          0
+        ],
+        [
+          "17625",
+          "5,1,7",
+          4
+        ],
+        [
+          "17629",
+          "5,1,7",
+          0
+        ],
+        [
+          "18740",
+          "6,3,4",
+          1
+        ],
+        [
+          "18818",
+          "1,4,3",
+          0
+        ],
+        [
+          "25618",
+          "0,5,5",
+          0
+        ]
+      ]
+    }
+  ],
+  "heldPhysicalFaces": 6,
+  "priorPhysicalPocketsHeld": 61,
+  "holds": [
+    {
+      "piece": "18818",
+      "cell": "1,4,3",
+      "face": 0,
+      "priorPhysicalPockets": 6,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    },
+    {
+      "piece": "18740",
+      "cell": "6,3,4",
+      "face": 1,
+      "priorPhysicalPockets": 20,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    },
+    {
+      "piece": "17625",
+      "cell": "5,1,7",
+      "face": 0,
+      "priorPhysicalPockets": 6,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    },
+    {
+      "piece": "17625",
+      "cell": "5,1,7",
+      "face": 4,
+      "priorPhysicalPockets": 8,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    },
+    {
+      "piece": "17629",
+      "cell": "5,1,7",
+      "face": 0,
+      "priorPhysicalPockets": 15,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    },
+    {
+      "piece": "25618",
+      "cell": "0,5,5",
+      "face": 0,
+      "priorPhysicalPockets": 6,
+      "reason": "Current selected native CPU source first-hit guard screen hold"
+    }
+  ],
+  "scope": "Optional H20 native runtime-only adapter complete original stock face fallback at current selected subset CPU guard sample failures. H19 frozen models/placements not modified, no new GLBs."
+}

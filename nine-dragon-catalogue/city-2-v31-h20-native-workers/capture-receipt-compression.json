@@ -1,0 +1,20 @@
+{
+  "rawBytes": 5592449,
+  "compressedBytes": 207817,
+  "rawSHA256": "81b4d16f3a08faeef759771de0bf078e3d9f43c4e2e4fb7c4602d74a6c545a97",
+  "compressedSHA256": "55ff392c57bb4db50306efc9ca11f8e45bb130d601b7bc1af18dd344a3c056ca",
+  "requestedLenses": [
+    0,
+    3,
+    1,
+    2
+  ],
+  "completedLenses": [
+    0,
+    3,
+    1,
+    2
+  ],
+  "actualFrames": 28,
+  "checkpointRedundantAfterComplete": true
+}

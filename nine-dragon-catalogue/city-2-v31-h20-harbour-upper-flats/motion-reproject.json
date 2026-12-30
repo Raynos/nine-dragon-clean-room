@@ -1,0 +1,41 @@
+{
+  "scope": "Pure yaw, original same camera center; actual stock and combined native WebGPU matched roof interior. Bilinear reprojected luma residual, not gameplay/hardware temporal-AA guarantee.",
+  "tiers": {
+    "desktop": {
+      "matchedInteriorRoofPixels": 21901,
+      "medianProjectedPixelShift": 3.9370386264792177,
+      "pureYawRadians": 0.004,
+      "metrics": {
+        "stock": {
+          "meanLumaMotionResidual": 6.609156373645113,
+          "medianLumaMotionResidual": 4.640570413335183,
+          "p90LumaMotionResidual": 15.192518536066075
+        },
+        "candidate": {
+          "meanLumaMotionResidual": 1.2856625625068316,
+          "medianLumaMotionResidual": 0.4225766992921933,
+          "p90LumaMotionResidual": 2.757393045747392
+        }
+      },
+      "meanResidualChangePercent": -80.54725157308152
+    },
+    "phone": {
+      "matchedInteriorRoofPixels": 27485,
+      "medianProjectedPixelShift": 4.067587893358151,
+      "pureYawRadians": 0.004,
+      "metrics": {
+        "stock": {
+          "meanLumaMotionResidual": 6.6371454503758525,
+          "medianLumaMotionResidual": 4.790324488423948,
+          "p90LumaMotionResidual": 14.875496843109667
+        },
+        "candidate": {
+          "meanLumaMotionResidual": 1.219353272543043,
+          "medianLumaMotionResidual": 0.3965154703984126,
+          "p90LumaMotionResidual": 2.3561932472157556
+        }
+      },
+      "meanResidualChangePercent": -81.62834788449615
+    }
+  }
+}

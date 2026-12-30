@@ -1,0 +1,66 @@
+{
+  "source": "golden/tea-hill",
+  "exactSourceCamera": [
+    244.08955572888217,
+    424.0698875764834,
+    -15.463199626680547
+  ],
+  "target": [
+    224.1382747236857,
+    422.6747581016009,
+    -15.463199626680549
+  ],
+  "fov": 52,
+  "sourceTriangles": 456414,
+  "contextCells": 111,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 477,
+  "trialTargetVisiblePixels": 456,
+  "stockVisibleOwnerFaces": 5,
+  "trialVisibleOwnerFaces": 5,
+  "exactGuardScreenPixels": 304,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 304,
+  "fullFrameSignificantChangePixels": 32,
+  "fullFrameSignificantChangePercent": 0.003125,
+  "recessGeomPixels": 42,
+  "visibleGeomPixelsByDesign": {
+    "14-village-tall-broad-occupied-shaft": 0,
+    "13-village-tall-thin-occupied-spine": 0,
+    "01-bridge-thin-deep-backwall-ribs": 0,
+    "11-compact-narrow-multi-storey-house": 0,
+    "15-compact-6m-harbour-terrace": 15,
+    "16-broad-6m-harbour-terrace": 27,
+    "04-narrow-phase80-tall-backwall-spine": 0,
+    "09-short-courtyard-spandrel": 0,
+    "10-tall-courtyard-cassette": 0,
+    "06-square-9m-home-plinth": 0,
+    "07-square-tall-court-jambs": 0,
+    "05-high-square-occupied-piers": 0,
+    "08-bridge-mid-housing-cassette": 0,
+    "02-low-broad-backwall-recess": 0,
+    "03-wide-coffered-backwall-bank": 0,
+    "12-short-stair-side-house": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "33": 4,
+    "34": 87,
+    "37": 4,
+    "38": 217,
+    "62": 165
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "33": 4,
+    "34": 87,
+    "37": 14,
+    "38": 205,
+    "62": 146
+  },
+  "occlusionTransitionPixels": 32,
+  "offTargetNativePositionAndRGBBitExactPixels": 1023523,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}
