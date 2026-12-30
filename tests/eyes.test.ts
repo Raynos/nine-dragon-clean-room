@@ -74,3 +74,21 @@ it('keeps even the far corner of the near plane inside the player on the way dow
     expect(c.roll).toBe(0);
   }
 });
+
+it('pivots ahead of the collar on a full look down, even on descending steps', () => {
+  for (const aspect of [.46,1.6,4.5]) {
+    const c = new Eyes();
+    for (let i=0;i<72;i++) {
+      const yaw = i*Math.PI/18;
+      const p = { x:0, y:feet.y-Math.floor(i/3)*.188, z:i*.1 };
+      if (i%3 === 0) c.stepOn(contact);
+      c.step(1/30,p,{ yaw,pitch:-1.35 },true,aspect,1);
+      const dx = c.eye.x-p.x, dz = c.eye.z-p.z;
+      expect(-dx*Math.sin(yaw)-dz*Math.cos(yaw)).toBeGreaterThan(.18);
+      const dy = Math.max(0,c.eye.y-p.y-M.bodyRadius-2*M.bodyHalfHeight);
+      const edge = Math.tan(c.fov*Math.PI/360);
+      expect(c.near).toBeGreaterThan(.012);
+      expect(Math.hypot(dx,dy,dz)+c.near*Math.hypot(1,edge,edge*aspect)).toBeLessThan(M.bodyRadius);
+    }
+  }
+});

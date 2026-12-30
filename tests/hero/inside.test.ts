@@ -1,11 +1,53 @@
-import { Group, Mesh, Vector3 } from 'three/webgpu';
+import { Group, Mesh, Raycaster, Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
+import { Viewpoint } from '../../pages/one/viewpoint';
+import { M } from '../../src/metrics';
 import { create } from '../../src/hero/hero';
 import { HIM } from '../../src/hero/him';
 import { Inside } from '../../src/hero/inside';
 import { idleState } from '../../src/hero/state';
 
 for (const tier of ['heroPhone','hero'] as const) {
+  it(`meets the front of the ${tier} coat across the lower edge of a downward view`, () => {
+    const body = create(HIM.params,HIM.seed,tier), st = idleState(), view = new Viewpoint();
+    const near = new Inside(), ray = new Raycaster(), origin = new Vector3();
+    const part = (name: string) => body.meshes.find(m=>m.name===name) as Mesh;
+    const gear = part('gear'), cloth = part('cloth');
+    const before = [gear,cloth].map(m=>({ ...m.geometry.drawRange }));
+    const arm = { eye:st.pos,look:{ yaw:0,pitch:0 },yaw:Math.PI,pitch:-1.35,near:.1,fov:52,roll:0,shakes:1,heroShown:true };
+    st.travelling = st.armed = true;
+    view.toggle();
+    // Looking down used to show a detached trouser tube and the ground
+    // through his waist. Intersect the actual animated coat on both rigs.
+    for (const speed of [0,M.runSpeed,M.sprintSpeed,-M.runSpeed]) {
+      st.vel.z = speed;
+      st.sprinting = speed === M.sprintSpeed;
+      for (let i=0;i<34;i++) {
+        st.pos.z += speed/30;
+        view.begin('move',true,false);
+        const { eye } = view.lens(null,arm,st.pos,1/30,true,.46);
+        st.peering = view.eyes.bend;
+        st.facing = view.bearing(speed<0 ? Math.PI : 0);
+        near.restore();
+        body.update(1/30,st);
+        near.show(body,true);
+        body.group.updateMatrixWorld(true);
+        if (i < 25 || i%4) continue;
+        expect(cloth.visible).toBe(true);
+        expect(cloth.geometry.drawRange.count).toBeGreaterThan(0);
+        expect(cloth.geometry.drawRange.count).toBeLessThan(cloth.geometry.index!.count);
+        for (const side of [-.12,0,.12]) {
+          ray.set(origin.copy(eye),new Vector3(side,-1,-.41).normalize());
+          const d = ray.intersectObject(gear,false)[0]?.distance ?? Infinity;
+          expect(d).toBeGreaterThan(.064);
+          expect(d).toBeLessThan(.51);
+        }
+      }
+    }
+    near.restore();
+    expect([gear,cloth].map(m=>m.geometry.drawRange)).toEqual(before);
+  });
+
   it(`keeps the real fingers, cuffs, boots and shaft in ${tier} without drawing the collar through the lens`, () => {
     const body = create(HIM.params,HIM.seed,tier), st = idleState();
     const near = new Inside(), gear = body.meshes.find(o=>o.name === 'gear') as Mesh;

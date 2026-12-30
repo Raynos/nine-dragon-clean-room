@@ -13,6 +13,7 @@ export class Viewpoint {
   readonly eyes = new Eyes();
   private chosen = false;
   private suspended = false;
+  private planted = false;
   private nod = 0;
   inside = false;
 
@@ -24,15 +25,17 @@ export class Viewpoint {
       (mode === 'move' || mode === 'dodge' || this.suspended);
   }
 
-  /** Turn under the handle when looking across a bank. Keep a little
+  /** Turn under the handle, or step around on foot, keeping a little
    * shoulder lead in the direction of travel. Never steer the controls. */
   bearing(facing: number): number {
-    if (!this.inside || !this.suspended) return facing;
+    if (!this.inside) return facing;
     const forward = this.eyes.look.yaw + Math.PI;
-    return forward + .19*Math.sin(facing-forward);
+    if (this.suspended) return forward + .19*Math.sin(facing-forward);
+    return this.planted ? forward + .21*Math.sin(facing-forward) : facing;
   }
 
   lens(loan: Lens | null, cam: Arm, feet: Vec, dt: number, grounded: boolean, aspect: number, gaze?: number | null): Lens {
+    this.planted = grounded;
     if (this.inside && !loan) {
       // A swipe takes over at this exact pitch. Letting the nod unwind
       // against the finger feels like a second player moving the lens.
@@ -40,11 +43,12 @@ export class Viewpoint {
         cam.pitch = clamp(cam.pitch+this.nod,-1.35,1.3);
         this.nod = 0;
       }
-      const lens = this.eyes.step(dt,feet,cam,grounded,aspect,cam.shakes);
       const to = damp(this.nod,gaze ?? 0,8,dt);
       this.nod += clamp(to-this.nod,-dt*1.85,dt*1.85);
-      lens.look.pitch = clamp(cam.pitch+this.nod,-1.35,1.3);
-      return lens;
+      const look = this.eyes.look;
+      look.yaw = cam.yaw;
+      look.pitch = clamp(cam.pitch+this.nod,-1.35,1.3);
+      return this.eyes.step(dt,feet,look,grounded,aspect,cam.shakes);
     }
     this.inside = false;
     this.nod = 0;

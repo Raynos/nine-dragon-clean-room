@@ -64,6 +64,21 @@ it('turns the suspended shoulders toward the gaze without changing the route or 
   }
 });
 
+it('faces the walking body into the turn while the controls can still move backwards', () => {
+  const view = new Viewpoint(), down = { ...cam,pitch:-1.35 };
+  view.toggle();
+  for (let i=0;i<50;i++) {
+    const yaw = down.yaw = i*Math.PI/24;
+    view.begin('move',true,false);
+    const lens = view.lens(null,down,feet,1/30,true,.46);
+    expect(lens.look.yaw).toBe(yaw);
+    expect(Math.cos(view.bearing(.7)-yaw)).toBeLessThan(-.96);
+    expect(view.bearing(yaw)).toBeCloseTo(yaw+Math.PI);
+  }
+  view.begin('move',true,true);
+  expect(view.bearing(.7)).toBe(.7);
+});
+
 it('takes a manual swipe at the exact current pitch on rising or diving', () => {
   for (const hz of [20,30,60,120]) {
     const view = new Viewpoint(), orbit = { ...cam,pitch:-.1 };

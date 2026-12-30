@@ -175,6 +175,8 @@ export interface HeroState {
   /** A load on the forearm and the long coat change how the Courier
    * stands, even when the blade is down. Choreographed poses opt out. */
   travelling?: boolean;
+  /** Weight over the feet as he turns his gaze down past the lapels, 0..1. */
+  peering?: number;
   /**
    * What the right hand has in it for good, and so how it is carried: 'chopper' low at the side, up and ready when `armed`;
    * 'long' a long gun across the body in both hands, lower and forward when `armed`; 'kettle' hanging at the side and

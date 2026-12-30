@@ -44,8 +44,11 @@ export class Hero {
   /** Attachment points that ride the bones: parent weapons, the hook line or effects to them. */
   readonly sockets = {} as Record<SocketName, THREE.Object3D>;
   readonly meshes: THREE.Object3D[] = [];
-  /** First-person cut of the courier's gear, ending after the cuffs. */
+  /** First-person cuts of the courier's indexed gear. Looking down,
+   * show the whole coat and skirt, stopping short of the scarf. */
   cuffs = 0;
+  coat = 0;
+  skirt = 0;
   /** The shell and its eye lamps occupy a suffix of the same indexed draw. */
   mask: { geometry: THREE.BufferGeometry; start: number } | null = null;
   wearMask(on: boolean): void {
@@ -362,6 +365,7 @@ export function* creating(...[params = {}, seed = 1, tier = 'hero', opts = {}]: 
     yield; sashBelt(W);
     if (W.courier) roadKit(W);
     if (!out.stripped) yield* piece('coat', () => skirt(W));
+    if (hero.cuffs) { hero.coat = gear.idx.length; hero.skirt = cloth.idx.length; }
     yield; if (out.scarf) scarf(W);
     if (out.hat) { yield* piece('hat', () => hat(W)); hero.brim = out.hat; }
     if (out.hood) hood(W);

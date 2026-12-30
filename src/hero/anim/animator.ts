@@ -474,6 +474,14 @@ export class Animator {
       leanF = lerp(this.braceF,leanF,ease);
       leanS = lerp(this.braceS,leanS,ease);
     }
+    // As he looks down he carries the weight over his hips. His neck
+    // is already moving forward. Let the shoulders trail his gaze.
+    if (st.peering && onGround && st.travelling) {
+      const down = st.peering;
+      leanF = lerp(leanF,clamp(leanF*.21,-.035,.031),down);
+      leanS = lerp(leanS,clamp(leanS*.31,-.071,.071),down);
+      p.hips.z *= 1-.78*down;
+    }
     const pelYaw = -amp * lerp(0.11, 0.2, run) * Math.cos(th - 0.2);
     p.hipsRot.set(leanF * 0.45 - this.land * 0.5, pelYaw + sh * 0.07, leanS * 0.5 + amp * lerp(0.05, 0.035, run) * Math.sin(th - 0.2) + sh * 0.085);
     p.spine.set(leanF * 0.3 + breath * 0.008, -pelYaw * 0.8, leanS * 0.25 - sh * 0.05 - amp * 0.025 * Math.sin(th - 0.2));
@@ -508,7 +516,7 @@ export class Animator {
       p.hips.y -= (set * idle + .019 * amp) * s;
       p.hipsRot.y -= .071 * idle;
       p.chest.y += .163 * idle;
-      p.spine.x += .041 * idle + .066 * run * amp;
+      p.spine.x += (.041 * idle + .066 * run * amp) * (1-(st.peering ?? 0));
       p.neck.x -= .036 * idle + .041 * run * amp;
       p.neck.y -= .062 * idle;
     }

@@ -242,6 +242,7 @@ export class OneGame implements PlayedGame {
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
     c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
     this.inside.restore();
+    this.body.st.peering = this.viewpoint.inside ? this.viewpoint.eyes.bend : 0;
     this.body.st.armed = this.armed && this.hero.swordFree; this.him.lifted = this.rides.carrying !== null; const own = p?.body?.(gone); this.taught.quiet = !!own;
     if (own) this.him.update(gone, own);
     else {
@@ -254,7 +255,7 @@ export class OneGame implements PlayedGame {
       this.body.draw(gone, feet, this.contact.deck ?? this.deck, k, this.viewpoint.bearing(hero.facing));
       st.face = feel;
     }
-    if (this.viewpoint.inside) this.inside.show(this.him);
+    if (this.viewpoint.inside) this.inside.show(this.him, this.viewpoint.eyes.bend > .88);
     else this.him.group.visible = lens.hero !== false;
     this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);

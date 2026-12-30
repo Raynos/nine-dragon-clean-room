@@ -26,6 +26,7 @@ export class Eyes {
   readonly eye = { x: 0, y: 0, z: 0 };
   readonly look = { yaw: 0, pitch: 0 };
   readonly hero = false;
+  bend = 0;
   roll = 0;
   fov = 66;
   near = .035;
@@ -42,7 +43,7 @@ export class Eyes {
   reset(): void {
     this.live = false;
     this.x.reset(); this.y.reset(); this.z.reset();
-    this.stair = this.breath = this.effort = this.roll = 0;
+    this.stair = this.breath = this.effort = this.roll = this.bend = 0;
   }
 
   stepOn({ side, facing, strength, landing }: Pick<Footfall,'side'|'facing'|'strength'|'landing'>): void {
@@ -72,15 +73,21 @@ export class Eyes {
     const gain = clamp(shakes,0,1);
     const x = gain*clamp(this.x.x,-.015,.015), z = gain*clamp(this.z.x,-.015,.015);
     const air = Math.sin(this.breath)*(.0015+.001*this.effort);
-    const y = RULES.eyeHeight + this.stair + gain*(clamp(this.y.x,-.042,0)+air);
-    this.eye.x = feet.x+x; this.eye.y = feet.y+y; this.eye.z = feet.z+z;
+    // A look down pivots from the base of the neck. Put both eyes in
+    // front of his lapels, without taking the lens outside the capsule.
+    const down = this.bend = smooth(.25,.884,-look.pitch);
+    const y = RULES.eyeHeight + this.stair + gain*(clamp(this.y.x,-.042,0)+air) - .051*down;
+    const neckOffset = Math.max(0,y-NECK), radius = M.bodyRadius-.055;
+    const reach = Math.min(.242*down, Math.sqrt(radius*radius-neckOffset*neckOffset)-Math.hypot(x,z));
+    const left = x-Math.sin(look.yaw)*reach, ahead = z-Math.cos(look.yaw)*reach;
+    this.eye.x = feet.x+left; this.eye.y = feet.y+y; this.eye.z = feet.z+ahead;
     this.look.yaw = look.yaw; this.look.pitch = look.pitch;
     this.roll = clamp((z*Math.sin(look.yaw)-x*Math.cos(look.yaw))*.43,-.007,.007);
     this.fov = 66 + 10*smooth(1.5,.5,aspect);
     // The entire near plane has to fit, including its outside corners
     // looking up at an awning on the way down a flight of stairs.
     const tangent = Math.tan(this.fov*Math.PI/360);
-    const room = M.bodyRadius - Math.hypot(x,z,Math.max(0,y-NECK)) - .01;
+    const room = M.bodyRadius - Math.hypot(left,ahead,neckOffset) - .01;
     this.near = Math.min(.035,room/Math.hypot(1,tangent,tangent*aspect));
     return this;
   }
