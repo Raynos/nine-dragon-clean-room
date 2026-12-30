@@ -1,0 +1,724 @@
+{
+  "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+  "artBase": "1ca40a26db10b86adafa883e6ee130cbf10398d1",
+  "finalPlacementSHA256": "f3074d8672d3b5c4cf2926652ec50032a84fecc7f328d0da457d68e104ef94a8",
+  "fileCountExcludingManifest": 143,
+  "bytesExcludingManifest": 7116747,
+  "files": [
+    {
+      "file": "01-carp-on-cables-existing-banks.jpg",
+      "size": 373478,
+      "sha256": "85cf0d1b9c4354eefb939f8ab2bd7e3c2c6262b9ccf6739640250669a5523e7e"
+    },
+    {
+      "file": "01-dive-9000ms-existing-banks.jpg",
+      "size": 349346,
+      "sha256": "1282f4af05695ddaf8feec0390d010d2ce7067c310e4da851d5cb3c6079da3fc"
+    },
+    {
+      "file": "01-from-the-temple-existing-banks.jpg",
+      "size": 244284,
+      "sha256": "7d2fa8f32b6e6e3dfeafa4fe2e961b93cd9e69266f151fe2d98160aa0c96f4e0"
+    },
+    {
+      "file": "01-harbour-dive-broad-house.glb",
+      "size": 84568,
+      "sha256": "940f19bb2f381133b308934760aff175c739d0c63440e6530482f30364da1813"
+    },
+    {
+      "file": "01-mask-yard-existing-banks.jpg",
+      "size": 269876,
+      "sha256": "72a74590ca77ffa89247d85eb28ff5898b47eccdee14af327c5af6e826385b29"
+    },
+    {
+      "file": "01-masks-existing-banks.jpg",
+      "size": 293508,
+      "sha256": "783c1429c1cf3b14e413194adfb4144aa680da26b1f89ed443b6085e6b8f899e"
+    },
+    {
+      "file": "01-mills-existing-banks.jpg",
+      "size": 174185,
+      "sha256": "92805439e1a2507ef6921e3d8ce4aa968c49018ece0492aca17f12e42137337e"
+    },
+    {
+      "file": "01-tea-hill-existing-banks.jpg",
+      "size": 232111,
+      "sha256": "21f1dc00f4a7ed3c1ac83107fc502e06d6766a2a39e7990a0f8a403a98b15295"
+    },
+    {
+      "file": "01-train-bridge-existing-banks.jpg",
+      "size": 384102,
+      "sha256": "5b1e79147cca87d5a7c91a30b284d460a87816186255854381e16e4a834a1e0c"
+    },
+    {
+      "file": "01-whole-city-existing-banks.jpg",
+      "size": 236438,
+      "sha256": "4ea72ab343ec5f755aae98b02df5a9ab8296620c25ec79c92526924910bcacae"
+    },
+    {
+      "file": "01-wide-2000ms-existing-banks.jpg",
+      "size": 309825,
+      "sha256": "6fe46551860c9c4e315808ad6f9b07f54410cd6dea32260d2f42cb0d855c8d2c"
+    },
+    {
+      "file": "01-wide-4000ms-existing-banks.jpg",
+      "size": 355766,
+      "sha256": "04e2dd5938225d0b7f44cb451692fc20b3f77a2159ddac11c29d0eeb2cb5bdb9"
+    },
+    {
+      "file": "02-harbour-dive-compact-house.glb",
+      "size": 31192,
+      "sha256": "f2768c3843eb38455c0d782ce6303430b391bbc4de3de745538a311cd53f5016"
+    },
+    {
+      "file": "03-existing-residual-1059-matched.jpg",
+      "size": 188242,
+      "sha256": "8a9174ea8b63e21eacf6f50fc85d2d4cf5a88e427f0ca2f7c70fc5d4862ccc8a"
+    },
+    {
+      "file": "03-existing-residual-2549+2550+2551+2553-matched.jpg",
+      "size": 195521,
+      "sha256": "0bbe09cecc5205f851fe0348af40a69bd2f983420495950ceffac22870101be4"
+    },
+    {
+      "file": "03-existing-residual-2686-matched.jpg",
+      "size": 179679,
+      "sha256": "6a814b2e5aabbc2e5da94af03a6d5a0d05d8c82ad4df5c5735aeef7a4752d809"
+    },
+    {
+      "file": "03-existing-residual-489-matched.jpg",
+      "size": 172720,
+      "sha256": "a62c3e93382fbcee459f945b4c5ae25c84bbc4a903aea4c616a2341672e6393d"
+    },
+    {
+      "file": "03-existing-residual-5046-matched.jpg",
+      "size": 170178,
+      "sha256": "1fbbc026d3400aefbe2a23d890dd9370728bd4ce48491cad29a8db96f3947075"
+    },
+    {
+      "file": "03-harbour-dive-lower-support.glb",
+      "size": 103012,
+      "sha256": "a292c5c62f1b5362370637f4f611ba7448d8899ce0831321e742336bc220f642"
+    },
+    {
+      "file": "04-wholecity-thin-tall-bearing.glb",
+      "size": 26104,
+      "sha256": "e62eaa9a8e988249fdb510c1e9030cca1a0824a658d438e44a2c9cb549ad8be5"
+    },
+    {
+      "file": "04-worker-a-model-families-01.jpg",
+      "size": 221288,
+      "sha256": "d326f5b6a69d04dbe2fd7f4f5308a021678d917c17ce2acc8dca647b252ed628"
+    },
+    {
+      "file": "04-worker-a-model-families-02.jpg",
+      "size": 192652,
+      "sha256": "6ab93f051f6e05c8be54deaf467e953e4b71656ea03ae575fd265ffcc1cda093"
+    },
+    {
+      "file": "04-worker-a-model-families-03.jpg",
+      "size": 209353,
+      "sha256": "1e46e65afdbff9a03c09d1b06f30ed8274eb377bcb1031dc9dcd883b305c244a"
+    },
+    {
+      "file": "04-worker-a-model-families-04.jpg",
+      "size": 205568,
+      "sha256": "d5ae3bb44b55c21f66c9331e086a351b1add65686164fe71ca9b9beff0899867"
+    },
+    {
+      "file": "04-worker-a-model-families-05.jpg",
+      "size": 188972,
+      "sha256": "b1d2b06c6688bce85b21169823ca8b4233bf1fa6679bb11228b75a066f7f3765"
+    },
+    {
+      "file": "05-wholecity-deeper-tall-bearing.glb",
+      "size": 26520,
+      "sha256": "35e6ca979c27808e045f4e23c3bfb3b97aab7d3fa3ded85c5e816750cc848060"
+    },
+    {
+      "file": "06-wholecity-short-bearing.glb",
+      "size": 45200,
+      "sha256": "44e1b9f6746fab4b2fb6aa84b432d77dfce6893c5e59f38c6014d63d79ebc6dd"
+    },
+    {
+      "file": "07-wholecity-narrow-occupied.glb",
+      "size": 57472,
+      "sha256": "4cc12c46dfd75604811e0493596768f3d6c9a597fbcf3592aa993c2107f67abc"
+    },
+    {
+      "file": "08-wholecity-low-occupied.glb",
+      "size": 47720,
+      "sha256": "bfb940e56774d502e61b9d392551d94dd19478cb567af32792678d71bcd08e79"
+    },
+    {
+      "file": "09-teahill-tall-structural.glb",
+      "size": 61312,
+      "sha256": "340a615c1cee0135ab1efee7fe471ed6f3ae4fa4937121a7aceb591b54146614"
+    },
+    {
+      "file": "10-teahill-phase69-occupied.glb",
+      "size": 18844,
+      "sha256": "1e15d8253846b987d5a10839f0caa0d869ec719b44b6f7d5ba2870c4339dcba3"
+    },
+    {
+      "file": "11-teahill-phase75-occupied.glb",
+      "size": 32628,
+      "sha256": "1df6766eaf94df9b222b6cb5bcb2d76d7a8118ed81dd1d269aec6002d76f01f9"
+    },
+    {
+      "file": "13-mills-phase64-upper-tower.glb",
+      "size": 83964,
+      "sha256": "4c8c58ba907b20b6b747a2c7fd44fe9624ecad8a1705e4b63e2d80b6c4b3b8df"
+    },
+    {
+      "file": "14-upper-phase72-tall-housing.glb",
+      "size": 54740,
+      "sha256": "f02f6197b94ad7fc1546c10ca6ccc4b9b8285ad101a6a5d0a698c142bc8c7237"
+    },
+    {
+      "file": "15-masks-phase68-court-house.glb",
+      "size": 22608,
+      "sha256": "76b5cc4ac119b908c8459c8c56bd63e1446e6b3bbe438b9a9514b2b99e421983"
+    },
+    {
+      "file": "README.md",
+      "size": 4623,
+      "sha256": "dcc496228fb0c680ffa0df0029b847966343b01c891cb25080b6c7fc4b69d532"
+    },
+    {
+      "file": "append-candidate.py",
+      "size": 1704,
+      "sha256": "925ad8c3801bf59dafa68ba831cac6098c85ade86f730c68fcf0b8f994dda43b"
+    },
+    {
+      "file": "asset-index.json",
+      "size": 5865,
+      "sha256": "fc5baa36ef948f70998b6186674111e53c4c023a997ed0d2b6237a9769ce37da"
+    },
+    {
+      "file": "bank-review.py",
+      "size": 2052,
+      "sha256": "7f9cabca2ea47112642e9585a5ed25f1c8ff50f2dc8d0d0dd4cbe57538407cbd"
+    },
+    {
+      "file": "build.py",
+      "size": 23033,
+      "sha256": "391dc2d111a9ab4ed3fff6e4df699a03d93539255248780c74949cc9dc1c0c56"
+    },
+    {
+      "file": "cached-stock-reuse-receipt.json",
+      "size": 4444,
+      "sha256": "bac0cd690bcc741c607bce4d858c72cc598fa525c46eb99debff2b947c8a87ac"
+    },
+    {
+      "file": "camera-source-verification.json",
+      "size": 7401,
+      "sha256": "dae91da72194115cb0428b27bebfa87025a9bda9cd85ef0f1e69dec0302f8d4b"
+    },
+    {
+      "file": "carp-on-cables-receipt.json",
+      "size": 1912,
+      "sha256": "193809c0eed145243bd36a28804b5319120daa6293f0a7f6a5b91add0d891939"
+    },
+    {
+      "file": "compose-bank-review.py",
+      "size": 3114,
+      "sha256": "1dc531e8c7a1ec8709dcf5282cab6d4d4bd6c6e953fdb4feddf27bf28e40f981"
+    },
+    {
+      "file": "compose-model-pairs.py",
+      "size": 2994,
+      "sha256": "6f3f35ed43bd28af17923781e46488d86a0464ab295ab0d2fa128fbc55d2ae2b"
+    },
+    {
+      "file": "conforming-edge-receipt.json",
+      "size": 2409,
+      "sha256": "2b1a602f33c29b6ce991a3c619f4695d35aa783eff6029814db9116106e2465a"
+    },
+    {
+      "file": "constrained-topology-receipt.json",
+      "size": 3824,
+      "sha256": "ab0e00912ed02d416ddf5b501d7f71d7651f6ec0da1e04d0cb1d4539f085d981"
+    },
+    {
+      "file": "coverage-receipt.json",
+      "size": 4807,
+      "sha256": "7b506d55175b372e2b040dd06af7a62baa7e2b9211be32022331300da9d5fbe7"
+    },
+    {
+      "file": "coverage.py",
+      "size": 2877,
+      "sha256": "dbe8d78975704e4ae45c07d81033212fb0bafae4b8eaa362730553cca06fcf2b"
+    },
+    {
+      "file": "current-carp-on-cables-camera.json",
+      "size": 1031,
+      "sha256": "9aa426f026de69a84b2393a2bf2d597630d6926381e8a9d5aa4da2b8d6b404b4"
+    },
+    {
+      "file": "current-dive-9000ms-camera.json",
+      "size": 2262,
+      "sha256": "812c082fa8a5de66fcfd42e4928c2603ec74da1f07871bf913543199a9c0a3de"
+    },
+    {
+      "file": "current-from-the-temple-camera.json",
+      "size": 1118,
+      "sha256": "2364509e59c6c6c7949581f0f5761d479b40341aa3f056cf091fde95daa90344"
+    },
+    {
+      "file": "current-ledger-receipt.json",
+      "size": 553,
+      "sha256": "8c1c3ff4bfdb6c6128a44110faf91f30277e24e89cffa80678aa3078301fadbf"
+    },
+    {
+      "file": "current-mask-yard-camera.json",
+      "size": 1870,
+      "sha256": "ea62ab834dbcd22a2ed468cb54b1c2ee8eb22f0794b50cc5c8af2b3859794517"
+    },
+    {
+      "file": "current-masks-camera.json",
+      "size": 1844,
+      "sha256": "e1e48578ca107ce319fc053bf82d55e507819d7c13b399af92bf847372a8312f"
+    },
+    {
+      "file": "current-mills-camera.json",
+      "size": 1713,
+      "sha256": "4f6ded2bab22eac2f7c8b8898470b46439c9c048dbd0e8f2dc8598bea0ae7cf3"
+    },
+    {
+      "file": "current-normalized-geometry.json",
+      "size": 6453,
+      "sha256": "92fc7a27a23ef2bdaaaff2993957e3ffc04c8b088739049cae6c9f0042df35c5"
+    },
+    {
+      "file": "current-register-guard-receipt.json",
+      "size": 2737,
+      "sha256": "2a844dde303f51eade13717dcb57a06a543036be4fd80b0aa7680d0eba131c50"
+    },
+    {
+      "file": "current-rejoin-receipt.json",
+      "size": 370,
+      "sha256": "be617a1642672aa7c05a7ff67763cd62532dda9659e76f90b8734c7d0028d45c"
+    },
+    {
+      "file": "current-tea-hill-camera.json",
+      "size": 1826,
+      "sha256": "438b6df735fdfdb1818eb4e1cec24d764e0473b451dae8ef6a8c08c33769884e"
+    },
+    {
+      "file": "current-train-bridge-camera.json",
+      "size": 962,
+      "sha256": "66ec552abdd76c897b4d4f24a0eea672778a6a435d6d11c19c47ed4b2b3152cd"
+    },
+    {
+      "file": "current-whole-city-camera.json",
+      "size": 958,
+      "sha256": "dccf8daff6f6127d7482d8b3e66f240309ea5de87b7395ea0d81cbf3d257b65d"
+    },
+    {
+      "file": "current-wide-2000ms-camera.json",
+      "size": 2220,
+      "sha256": "8ba9ec9b2e44fc48ea572e4c22eb284cd06e7bf9ddeed1e762c9ff105dc74c8b"
+    },
+    {
+      "file": "current-wide-4000ms-camera.json",
+      "size": 2216,
+      "sha256": "83ee65fc2f382562adaba9d80cef27784fbe68db534f081f607b5d6dac6550dc"
+    },
+    {
+      "file": "current-worker-a-1059-camera.json",
+      "size": 1303,
+      "sha256": "2139026c7f03a8f08224a3af90ab0d369866f845b973be26663357823d892b95"
+    },
+    {
+      "file": "current-worker-a-2549+2550+2551+2553-camera.json",
+      "size": 1394,
+      "sha256": "7ab9667a28da272b771e45a5d885204d7c8a111ae38011be3d665a26132c5f8e"
+    },
+    {
+      "file": "current-worker-a-2686-camera.json",
+      "size": 1295,
+      "sha256": "01fae0a3ad3bf7429f4e174419d50d11c67acb910d4e24951cecb6ad31fe4a5b"
+    },
+    {
+      "file": "current-worker-a-489-camera.json",
+      "size": 2001,
+      "sha256": "e007fa93e96b23861390a9329adef09788bfb6ddc7e8864bcee96e0137e89809"
+    },
+    {
+      "file": "current-worker-a-5046-camera.json",
+      "size": 2081,
+      "sha256": "c9ac70f39e2f925aac520e7f5031c8526ce4f42321aaa5d574fedc4fd4838462"
+    },
+    {
+      "file": "dive-9000ms-receipt.json",
+      "size": 2217,
+      "sha256": "d2cff309ad5b0ff2affdd486cf2477c5dc530b2b7ee354e8efe2da280ba07700"
+    },
+    {
+      "file": "earcut-faces.mjs",
+      "size": 647,
+      "sha256": "f119f5b1e27608015e03cc1ed274231cebf4780d23aab2d840b8507641232201"
+    },
+    {
+      "file": "export-whole-owners.py",
+      "size": 6460,
+      "sha256": "b00814949e59f67047441ce4cc401666a964b97eb514307522753ed46b661335"
+    },
+    {
+      "file": "extract.mjs",
+      "size": 10509,
+      "sha256": "638aea92240db19e82cc16a14d667a346c5650f533575033a69af97a28ee5d87"
+    },
+    {
+      "file": "final-hold-face-ids.json",
+      "size": 29,
+      "sha256": "21121e857b35a18b6810a73bb5f7394677fa854ad3e0b1a143bbfbf45a57bb60"
+    },
+    {
+      "file": "final-screen-gate.json",
+      "size": 4608,
+      "sha256": "342a17f9e282a85f5aa611ffbe787bd03b47976e5e77c185dda9a45a6dddb8ce"
+    },
+    {
+      "file": "finalize.py",
+      "size": 6267,
+      "sha256": "ad2ccb6375b72a4e4dda9e7b19023d96e1b616f829a78aebc4d2841fb4b18315"
+    },
+    {
+      "file": "fit-receipt.json",
+      "size": 12892,
+      "sha256": "72698b2daa2888c6403e14f1884dda94f4518750c3c63c208d80668a309851dd"
+    },
+    {
+      "file": "from-the-temple-receipt.json",
+      "size": 2138,
+      "sha256": "305c53d1738f4b972f24ecd9e7adcf24139b9ff8bed6932c0b88c0cb21ec4113"
+    },
+    {
+      "file": "guarded-closed-addresses.json.gz",
+      "size": 12065,
+      "sha256": "c439a2a18dfca58ba65686018a9de01947510bd396d9de6a9412389854b5e7f1"
+    },
+    {
+      "file": "held-owners.json.gz",
+      "size": 22,
+      "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f"
+    },
+    {
+      "file": "hooks.mjs",
+      "size": 4250,
+      "sha256": "f6cde34c6b475bf356133ee904ad2ce656b56607e7a65eb39435ff7a929d2a2a"
+    },
+    {
+      "file": "independent-validation.json",
+      "size": 5380,
+      "sha256": "a7afa0c79300e0be3714f207fa7ae057fcf26cf67db0cf5d4fdfb98ca750adc0"
+    },
+    {
+      "file": "initial-screen-hold-evidence.json",
+      "size": 672,
+      "sha256": "ba957a1a73ebbfffff0d77b8c3ace16cb9949f9266ddfc829b14582f705797c9"
+    },
+    {
+      "file": "isolated-1059-receipt.json",
+      "size": 598,
+      "sha256": "7c81f7254954f7bee345e3deb56ad76f8bbc95eafd9ce86bf77b374ffc7e5e84"
+    },
+    {
+      "file": "isolated-2549+2550+2551+2553-receipt.json",
+      "size": 618,
+      "sha256": "d20ea75decfd14b4b3013acd5fbf2eeed1c01731691cca1c4d2290d66b6991b5"
+    },
+    {
+      "file": "isolated-2686-receipt.json",
+      "size": 601,
+      "sha256": "71434f9eb81d1178e22c38ec7642903a41bf8772fea5327290c5d0764fbd554a"
+    },
+    {
+      "file": "isolated-489-receipt.json",
+      "size": 592,
+      "sha256": "849cd5ce65b17bd843791dd6ccd9f7ef61f45efdd38dca153a01fc2d4844080f"
+    },
+    {
+      "file": "isolated-5046-receipt.json",
+      "size": 594,
+      "sha256": "61ee7ff1c606fc97a9c6f2c9145d7a3df960eebd646f4fd76b75618bbe52b2ae"
+    },
+    {
+      "file": "lenses.json",
+      "size": 59577,
+      "sha256": "902f88b92049a7b5910f3553a3301335fe39d62ab62d1a0fbda9d253a88719b8"
+    },
+    {
+      "file": "mask-yard-receipt.json",
+      "size": 2000,
+      "sha256": "a53d095b996679c85117ebacc91804e9226ebe660ed7ff4137cdc1ea8bbbcbd9"
+    },
+    {
+      "file": "masks-receipt.json",
+      "size": 1991,
+      "sha256": "ba0b9ddffebf757e9366e82cb915aa8baf1be5988ccbae2100459d51a45546c4"
+    },
+    {
+      "file": "material-receipt.json",
+      "size": 343,
+      "sha256": "ca481c231d796348c5ed9f7dd0b6da029ecaaa290ae67dc4b432ebea8b951e92"
+    },
+    {
+      "file": "mills-receipt.json",
+      "size": 1970,
+      "sha256": "841e5f784450bccb79271814d6f34440791ea0f7972deb0ab6ddc247fd494d56"
+    },
+    {
+      "file": "model-cpu-review-receipt.json",
+      "size": 8591,
+      "sha256": "ef653377854602a84d336edf8f60cab8b1a12c79d77b76dc3b96c23d1fb2957e"
+    },
+    {
+      "file": "native-coordinate-handoff.json",
+      "size": 1273,
+      "sha256": "d4719d18ac7d3fa4d79085fd0b0ae624a2d170a8eaaf2818d2d1a4c89ebc9d63"
+    },
+    {
+      "file": "native-faces.json.gz",
+      "size": 84691,
+      "sha256": "3fb570be8b63f4f3dbd490f510ac73b7b843c57722e80fa3f31efeab5c586220"
+    },
+    {
+      "file": "native-owner-admission.json.gz",
+      "size": 17044,
+      "sha256": "40444a054c474286c1ce5ff956d2ec5ef22a57fcdc206b1e23ca1782b6b6cfce"
+    },
+    {
+      "file": "native.mjs",
+      "size": 2498,
+      "sha256": "bac17910a36d17e26b0ebc64a2efde0160e56583f4d5ecbe8e623c0ad052d222"
+    },
+    {
+      "file": "owner-status.json",
+      "size": 44817,
+      "sha256": "d4041de59cb211565319274e9a7dd46547ebf3beffb1e2f1a79e54fb87121662"
+    },
+    {
+      "file": "owner-status.py",
+      "size": 2501,
+      "sha256": "c0ae53c69f5a3748c025502a2c878c3788ceb7aff0087dddf3b326a5c3963dbc"
+    },
+    {
+      "file": "package-report.py",
+      "size": 6132,
+      "sha256": "66a1b11e0f51f4aa84d68604f9d3725020470249d763ffcf2f08fce3e58c3939"
+    },
+    {
+      "file": "phone-corner-check.mjs",
+      "size": 3247,
+      "sha256": "23b684687aeb1eaa1bc3ca72c4bbf05ae0d61bd9374529811526339d8d158cc7"
+    },
+    {
+      "file": "phone-corner-receipt.json",
+      "size": 31806,
+      "sha256": "d95cd68ac5d54b3f841d2ff523a67acf54ca6fbe713959abd22e2228fea18937"
+    },
+    {
+      "file": "placements.json.gz",
+      "size": 322999,
+      "sha256": "f3074d8672d3b5c4cf2926652ec50032a84fecc7f328d0da457d68e104ef94a8"
+    },
+    {
+      "file": "preview.sh",
+      "size": 1399,
+      "sha256": "3eb9b7a3b8bec43354c2d8ed8c07274d34adb0e39b8f2049b22c1aed22027a85"
+    },
+    {
+      "file": "prior-glb-nondup-receipt.json",
+      "size": 1453,
+      "sha256": "701000759e5697deb2f363a9f7153456a69c6c78e3f1499cce9a6775c4e08b66"
+    },
+    {
+      "file": "prior-nonoverlap-receipt.json",
+      "size": 15076,
+      "sha256": "9ada28447f163c9d5341e6337c4a967cf537855c4db80a73c80621665db5fcab"
+    },
+    {
+      "file": "prior-overlap.py",
+      "size": 1584,
+      "sha256": "08452a816a24c02da0cbec3299ea0da80656dc223449c86536555cb5b5eea3aa"
+    },
+    {
+      "file": "prior-residual-queue.json.gz",
+      "size": 12643,
+      "sha256": "40b94e575e5de09a99db0d03121eaead8a2eeacd037e366408c1867919fe3b68"
+    },
+    {
+      "file": "raster-in-place.cpp",
+      "size": 5805,
+      "sha256": "55328c33406158cdce522f319eb575dbf21a00f486fa42dee7214a5932b2e0d5"
+    },
+    {
+      "file": "rederive-route-lenses.mjs",
+      "size": 6359,
+      "sha256": "cf5cbe715be52cdff695e3f5d1cd1606fa486a8df4366c87d7df93d0c4e84d6f"
+    },
+    {
+      "file": "register-reconcile.py",
+      "size": 2159,
+      "sha256": "e45b4f1031d6426362cec3e55d78a4807b01b7398e0d35ce2b32a9daa2d1ece4"
+    },
+    {
+      "file": "rejoin.mjs",
+      "size": 2229,
+      "sha256": "a43c0598d46c45911902cc762cc444c09382b793fc03e23a205fae7ff97654ed"
+    },
+    {
+      "file": "render-glb-cpu-review.py",
+      "size": 4489,
+      "sha256": "06a8b243d60ad235b5257f47035b5a5f1b12e5a986809e2699b3ec04c9d55adf"
+    },
+    {
+      "file": "replay-preview.sh",
+      "size": 2583,
+      "sha256": "ad6eb00aeb8de14d8ddbae218a13e695d2732e75756b01faf043da252aadedf0"
+    },
+    {
+      "file": "representatives-single-face-qa.json",
+      "size": 13079,
+      "sha256": "e48c1c1244e08e91e12470c220da6372be786c52afa1013b97e42abe210a325c"
+    },
+    {
+      "file": "representatives.json",
+      "size": 31761,
+      "sha256": "f3bf25c91d85d8fdc07eb3f7fe2c1b51500c7a6630435aee3231c1b4f96ef9d6"
+    },
+    {
+      "file": "retriangulate.py",
+      "size": 7532,
+      "sha256": "2ce8fbf11858120453f6f1d32a5d79d15fa797c660f3a891ae488322449d14c4"
+    },
+    {
+      "file": "screen-hold-receipt.json",
+      "size": 4868,
+      "sha256": "cc8f49acc660406bd22fb83c8b8d4c5a82b45cdbbcdcabb36fb7fb5c54e434f8"
+    },
+    {
+      "file": "shade.py",
+      "size": 15466,
+      "sha256": "014e088969e8ef4703913ea6819fb9f7baf9fe25c64a831dbc2ff4bf2295af73"
+    },
+    {
+      "file": "source-owner-queue.json.gz",
+      "size": 13749,
+      "sha256": "b64cac118fa6a605f4a2d71f7321fd881a1a4667663fa3aea7f06cc44f89850d"
+    },
+    {
+      "file": "source-receipt.json",
+      "size": 55114,
+      "sha256": "7ff2a30bcc1c1db8758995c0dd688a7ca81e69423a1ac2aa1b235dcc9e124051"
+    },
+    {
+      "file": "stitch-collinear.py",
+      "size": 4580,
+      "sha256": "bcb2fdc1c1bbc68da9d30a3c8fbf057313c1e40982b17ec2d9f70e1eb9b3bd70"
+    },
+    {
+      "file": "tea-hill-receipt.json",
+      "size": 2685,
+      "sha256": "b732b0fa37a0f550b66638b9872f5539fa19346bed35f0c131f3452cd53b1a90"
+    },
+    {
+      "file": "train-bridge-receipt.json",
+      "size": 2183,
+      "sha256": "20bc41e14b6b83b8e51a62e196f8442dd7ee800adf0176ce3bdf5d67996bf813"
+    },
+    {
+      "file": "validate-whole-owners.py",
+      "size": 4742,
+      "sha256": "410567760a71e7da68ad4f4749b717536f584e4051d99fc4179070969e9f8cec"
+    },
+    {
+      "file": "validate.py",
+      "size": 8589,
+      "sha256": "224cc52a0f17173a1cfe80c6fe6106002a811ba673ac93213d81aa01a2ac0972"
+    },
+    {
+      "file": "verify-normalized.py",
+      "size": 4146,
+      "sha256": "5dfe816bc948fb757bc43d8ff007b8cc1f1d13844c7957bb36d93eec7d99790d"
+    },
+    {
+      "file": "verify-prior-models.py",
+      "size": 1205,
+      "sha256": "7eff825adf1097cd827c5b4e51e3a25043ccf1795760e9aaf56cb8db86924ff8"
+    },
+    {
+      "file": "whole-city-receipt.json",
+      "size": 3432,
+      "sha256": "31bf1b63c7895f765a751877cc0a45e3012601e84030bb48d96a2d3b85f8a069"
+    },
+    {
+      "file": "whole-owner-independent-validation.json",
+      "size": 10598,
+      "sha256": "b83e5c382e9d60f8b276a0fe8986e8f2dbdf3c01132ab4c4895f2c50ea51c02a"
+    },
+    {
+      "file": "whole-owner-source.json",
+      "size": 141800,
+      "sha256": "2762e2a77b36ed72b7ce4cd8a482905fdf8019fa2fbbe642e32f6a434b67464c"
+    },
+    {
+      "file": "whole-owner-source.mjs",
+      "size": 1831,
+      "sha256": "09f76596df6c2fbf24d4290365831d614ca3dafe99beef0ae661db33e36f9333"
+    },
+    {
+      "file": "whole-source-gate.json",
+      "size": 545,
+      "sha256": "4227313ea30ee38c62595d81feb82b714a3cb0d1a68c671d93e8c45b16219703"
+    },
+    {
+      "file": "whole-source-gate.mjs",
+      "size": 1999,
+      "sha256": "7477cf4e69ec032b68d5c1e67ed39be9e37a2273f1d1fb98cc3677c2208a3941"
+    },
+    {
+      "file": "wide-2000ms-receipt.json",
+      "size": 1970,
+      "sha256": "fb147aa42d2fe491708fc6b512a1b09c5b3085824a5daf1a635a9c94127bfc08"
+    },
+    {
+      "file": "wide-4000ms-receipt.json",
+      "size": 2214,
+      "sha256": "b7bcaa0605e9dcf7c042c8859fd41962105bcf2a695f8472a609f84ef835bce0"
+    },
+    {
+      "file": "worker-guards.json.gz",
+      "size": 56236,
+      "sha256": "ebbed4cc6d2bc0d0a5bba24d48c3530d875bf02dbf1145bdde1e1f908fe56a7b"
+    },
+    {
+      "file": "worker-guards.mjs",
+      "size": 3569,
+      "sha256": "2f813fe8aace4b5b8dd01539681589e5b811a23063a69c3a0265c4e4566fd411"
+    },
+    {
+      "file": "worker-receipt.json",
+      "size": 52933,
+      "sha256": "07ea9fbebdf5834833899ff2b30af314de8fa7875224f8f257157d66926a18a6"
+    },
+    {
+      "file": "world-float-check.py",
+      "size": 941,
+      "sha256": "4edb949e5c7f17ad3a1d3b89e15f6236b6d028126a3373a022d756e1db01d5dd"
+    },
+    {
+      "file": "world-float-hold-ids.json",
+      "size": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "file": "world-float-receipt.json",
+      "size": 318,
+      "sha256": "095774853a8e34ed29e530687324fa5182e810efbd419efd831e0b75a7d9d5a8"
+    }
+  ]
+}

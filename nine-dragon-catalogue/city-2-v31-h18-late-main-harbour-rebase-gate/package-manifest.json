@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "5742d0868bf5844b48079ae68a70634cda4a97a1950537d663b78923236cadf3",
+      "bytes": 1199
+    },
+    {
+      "path": "final-main-parity.json",
+      "sha256": "02e2b99ae8cf0af64dd972a56d35e58a63dc32ff639ef8d0901ec2ff3d5e5b89",
+      "bytes": 1619
+    },
+    {
+      "path": "upstream-change-stat.txt",
+      "sha256": "434f57fbd36779d0cc6207734b998f61e899bc0669e72e95c0a86aebff38442a",
+      "bytes": 293
+    }
+  ]
+}

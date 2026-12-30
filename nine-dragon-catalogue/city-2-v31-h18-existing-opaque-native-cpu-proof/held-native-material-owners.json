@@ -1,0 +1,182 @@
+[
+  {
+    "piece": "690",
+    "group": "183",
+    "cell": "5,3,6",
+    "nth": 235549,
+    "pieceIndex": 678,
+    "paint": {
+      "as": 38,
+      "tint": 0
+    },
+    "half": [
+      11.172,
+      1.4,
+      2.5
+    ],
+    "nativeHash": "bbc32c1bee85c91fda2e998d6c764a3e6ebf24a13be140b29897993284006ba0",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "2951",
+    "group": "302",
+    "cell": "1,3,6",
+    "nth": 237744,
+    "pieceIndex": 2873,
+    "paint": {
+      "as": 38,
+      "tint": 0
+    },
+    "half": [
+      22.0475,
+      2.5,
+      4
+    ],
+    "nativeHash": "97a39a3a67d1ac59a1f505e768ada7430b4f914408f708a7d6d9e940a1ccc7f9",
+    "reason": "code38 stock structural shading held"
+  },
+  {
+    "piece": "8243",
+    "group": "1059",
+    "cell": "5,1,7",
+    "nth": 243264,
+    "pieceIndex": 8159,
+    "paint": {
+      "as": 16,
+      "tint": 122
+    },
+    "half": [
+      3.5955,
+      0.4,
+      2.5
+    ],
+    "nativeHash": "19ead0e6e1107c4e7c6ea6e74bd7892e33c3c0a249d0c7d55650a3595a189bc8",
+    "reason": "short code16 concrete phase held"
+  },
+  {
+    "piece": "8263",
+    "group": "1059",
+    "cell": "5,1,7",
+    "nth": 243284,
+    "pieceIndex": 8179,
+    "paint": {
+      "as": 16,
+      "tint": 122
+    },
+    "half": [
+      3.5955,
+      0.4,
+      2.5
+    ],
+    "nativeHash": "8873906c090632757071a3ff1689de4fabe8589e996816592557588947e9b3c0",
+    "reason": "short code16 concrete phase held"
+  },
+  {
+    "piece": "8173",
+    "group": "1059",
+    "cell": "5,1,7",
+    "nth": 243194,
+    "pieceIndex": 8089,
+    "paint": {
+      "as": 16,
+      "tint": 12
+    },
+    "half": [
+      3.6165,
+      0.4,
+      2.5
+    ],
+    "nativeHash": "392746515381826c639c4fe05138d887327e26ca17e1a771afaf28b24dcb7c4b",
+    "reason": "short code16 concrete phase held"
+  },
+  {
+    "piece": "8088",
+    "group": "1059",
+    "cell": "5,1,7",
+    "nth": 243109,
+    "pieceIndex": 8004,
+    "paint": {
+      "as": 16,
+      "tint": 12
+    },
+    "half": [
+      3.641,
+      0.4,
+      2.5
+    ],
+    "nativeHash": "7c3ffa27baeba38d5774ec804195d064295e7983bc09a77a02ae154d97626b5c",
+    "reason": "short code16 concrete phase held"
+  },
+  {
+    "piece": "7990",
+    "group": "1059",
+    "cell": "5,1,6",
+    "nth": 243011,
+    "pieceIndex": 7906,
+    "paint": {
+      "as": 16,
+      "tint": 122
+    },
+    "half": [
+      3.669,
+      0.4,
+      2.5
+    ],
+    "nativeHash": "ab113e905885fc1cbd0de36d5c9af2ee38fd7535143181cebf87fce695c7103d",
+    "reason": "short code16 concrete phase held"
+  },
+  {
+    "piece": "45171",
+    "group": "5046",
+    "cell": "0,6,1",
+    "nth": 296753,
+    "pieceIndex": 44998,
+    "paint": {
+      "as": 16,
+      "tint": 0
+    },
+    "half": [
+      3.7,
+      0.55,
+      2.17
+    ],
+    "nativeHash": "960f125a37e19246bb9148d2caa85d169859a4cb2b2f6a6d4f27c6edef94f15d",
+    "reason": "short code16 concrete phase held"
+  },
+  {
+    "piece": "45328",
+    "group": "5046",
+    "cell": "0,6,1",
+    "nth": 297090,
+    "pieceIndex": 45155,
+    "paint": {
+      "as": 16,
+      "tint": 119
+    },
+    "half": [
+      2.71,
+      0.225,
+      2.7975
+    ],
+    "nativeHash": "3fe7ba146f11ecea02dcc13e847f55042ef43e9e41c97785ec8c64a596c05993",
+    "reason": "short code16 concrete phase held"
+  },
+  {
+    "piece": "45340",
+    "group": "5046",
+    "cell": "0,6,1",
+    "nth": 297102,
+    "pieceIndex": 45167,
+    "paint": {
+      "as": 16,
+      "tint": 119
+    },
+    "half": [
+      2.71,
+      0.225,
+      2.9225
+    ],
+    "nativeHash": "ced3efdce2a1633599371fb41f92b6329a630a96842cc4e4fda81d4a8044c66f",
+    "reason": "short code16 concrete phase held"
+  }
+]

@@ -1,0 +1,2021 @@
+{
+  "source": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+  "geometryOwners": 61,
+  "provisionalNativePackingEligible": 51,
+  "heldForNativePaintSemantics": 10,
+  "positions": 565932,
+  "triangles": 188644,
+  "scope": "Provisional typed-array ranges from exact current native source geometry. Native shader/renderer not changed. Code38 structural and short concrete code16 historical height-phase risk cases held; all other provisional candidates require separate material/GPU/runtime admission. No game integration.",
+  "admission": [
+    {
+      "group": "798",
+      "piece": "4228",
+      "cell": "3,3,3",
+      "center": [
+        -7.235,
+        218.92,
+        -43.511
+      ],
+      "half": [
+        7,
+        0.08,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9953961983671789,
+        "z": 0,
+        "w": -0.09584575252022395
+      },
+      "paint": {
+        "as": 19,
+        "tint": 65
+      },
+      "nativeHash": "ef7b87ec56f8d9f1ee4848f0a6a027bdc5601f2366d24130b3e03b3ce4b9d078",
+      "candidateTriangles": 4224,
+      "candidateVertices": 12672,
+      "positionScalarOffset": 0,
+      "indexScalarOffset": 0,
+      "linearColorScalarOffset": 0,
+      "triangleOffset": 0,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "6781",
+      "piece": "59423",
+      "cell": "6,6,5",
+      "center": [
+        175.117,
+        394.85,
+        71.969
+      ],
+      "half": [
+        8.95,
+        0.15,
+        3
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9164046489902938,
+        "z": 0,
+        "w": 0.4002530690812706
+      },
+      "paint": {
+        "as": 19,
+        "tint": 98
+      },
+      "nativeHash": "909a095e8115c2d221227dc65e2fdd307391be8f5db8e55e6564a544150bae92",
+      "candidateTriangles": 3840,
+      "candidateVertices": 11520,
+      "positionScalarOffset": 38016,
+      "indexScalarOffset": 12672,
+      "linearColorScalarOffset": 50688,
+      "triangleOffset": 4224,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2549",
+      "piece": "20690",
+      "cell": "1,5,2",
+      "center": [
+        -144.488,
+        331.85,
+        -112.995
+      ],
+      "half": [
+        4.5,
+        0.25,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.710498633337648,
+        "z": 0,
+        "w": 0.7036985803775182
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "0325215591732e7939482741930798b8db8ae025b8284bf8fae7ec2f4015739d",
+      "candidateTriangles": 3120,
+      "candidateVertices": 9360,
+      "positionScalarOffset": 146880,
+      "indexScalarOffset": 48960,
+      "linearColorScalarOffset": 195840,
+      "triangleOffset": 16320,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2536",
+      "piece": "20652",
+      "cell": "1,5,0",
+      "center": [
+        -144.44,
+        331.85,
+        -214.805
+      ],
+      "half": [
+        3.75,
+        0.25,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6694936955161643,
+        "z": 0,
+        "w": 0.7428177378496756
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "1617f48e90b6cd18766aace28beab5e9fda0ef41c2cf76afee33fd5835ad12bd",
+      "candidateTriangles": 3120,
+      "candidateVertices": 9360,
+      "positionScalarOffset": 174960,
+      "indexScalarOffset": 58320,
+      "linearColorScalarOffset": 233280,
+      "triangleOffset": 19440,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2553",
+      "piece": "20702",
+      "cell": "1,5,2",
+      "center": [
+        -154.417,
+        331.85,
+        -78.465
+      ],
+      "half": [
+        4.5,
+        0.25,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7459411454241821,
+        "z": 0,
+        "w": 0.6660118674342517
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "be53a4dbcdcd63f3bee59cd7a8a43187e0062ca844fed542bb949b14ae707265",
+      "candidateTriangles": 3120,
+      "candidateVertices": 9360,
+      "positionScalarOffset": 203040,
+      "indexScalarOffset": 67680,
+      "linearColorScalarOffset": 270720,
+      "triangleOffset": 22560,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2550",
+      "piece": "20693",
+      "cell": "1,5,2",
+      "center": [
+        -146.222,
+        331.85,
+        -97.466
+      ],
+      "half": [
+        4.5,
+        0.25,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7157293016614942,
+        "z": 0,
+        "w": 0.6983778108897432
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "d764b8cb9104e3f4572b3f1f26bc6cf152ab985b3c75e1a73e3a85dfeff56255",
+      "candidateTriangles": 3120,
+      "candidateVertices": 9360,
+      "positionScalarOffset": 231120,
+      "indexScalarOffset": 77040,
+      "linearColorScalarOffset": 308160,
+      "triangleOffset": 25680,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2551",
+      "piece": "20696",
+      "cell": "1,5,2",
+      "center": [
+        -147.447,
+        331.85,
+        -90.294
+      ],
+      "half": [
+        3.75,
+        0.25,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7213554188132116,
+        "z": 0,
+        "w": 0.6925650581344802
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "5b0b9233fb3fbee217338b863e760db457a13e77f0fdd048e10fe6f6bff79392",
+      "candidateTriangles": 3120,
+      "candidateVertices": 9360,
+      "positionScalarOffset": 259200,
+      "indexScalarOffset": 86400,
+      "linearColorScalarOffset": 345600,
+      "triangleOffset": 28800,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "8300",
+      "cell": "5,2,7",
+      "center": [
+        65.006,
+        129.6,
+        206.499
+      ],
+      "half": [
+        3.5955,
+        0.4,
+        7.63
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6957874493101814,
+        "z": 0,
+        "w": 0.7182477465209561
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "3087f5fae18314ef104473680b13695d051b0fd30c61c895241afbd3dc0e14d4",
+      "candidateTriangles": 3792,
+      "candidateVertices": 11376,
+      "positionScalarOffset": 287280,
+      "indexScalarOffset": 95760,
+      "linearColorScalarOffset": 383040,
+      "triangleOffset": 31920,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "7846",
+      "cell": "4,2,6",
+      "center": [
+        62.382,
+        129.6,
+        170.757
+      ],
+      "half": [
+        4.03,
+        0.4,
+        7.63
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6526804168640596,
+        "z": 0,
+        "w": 0.7576333370715397
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "eb25079506bfd41fdfc1d57596d612f5985b8184b32afc21f1481804fa007c43",
+      "candidateTriangles": 3792,
+      "candidateVertices": 11376,
+      "positionScalarOffset": 321408,
+      "indexScalarOffset": 107136,
+      "linearColorScalarOffset": 428544,
+      "triangleOffset": 35712,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "8101",
+      "cell": "5,2,7",
+      "center": [
+        64.392,
+        129.6,
+        192.335
+      ],
+      "half": [
+        3.641,
+        0.4,
+        7.63
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.68671967032214,
+        "z": 0,
+        "w": 0.7269223441280721
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "9c008b91290001d36d15d96e6e821471864b2bb8d67e28260dfeaf40a42e97bf",
+      "candidateTriangles": 3792,
+      "candidateVertices": 11376,
+      "positionScalarOffset": 355536,
+      "indexScalarOffset": 118512,
+      "linearColorScalarOffset": 474048,
+      "triangleOffset": 39504,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "8186",
+      "cell": "5,2,7",
+      "center": [
+        64.744,
+        129.6,
+        199.422
+      ],
+      "half": [
+        3.6165,
+        0.4,
+        7.63
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6919982933671713,
+        "z": 0,
+        "w": 0.7218991355978495
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "b4566b34604b7671e8190496f9a8068428c5b5c8faf7c725f182d674626e5b2e",
+      "candidateTriangles": 3792,
+      "candidateVertices": 11376,
+      "positionScalarOffset": 389664,
+      "indexScalarOffset": 129888,
+      "linearColorScalarOffset": 519552,
+      "triangleOffset": 43296,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "7931",
+      "cell": "4,2,6",
+      "center": [
+        63.299,
+        129.6,
+        178.063
+      ],
+      "half": [
+        3.761,
+        0.4,
+        7.63
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6711126778628045,
+        "z": 0,
+        "w": 0.7413553625703504
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "3bf6c8d74f48dbf880a6a7b746ba007caec27a01cbff5909cd60159ce983c7be",
+      "candidateTriangles": 3792,
+      "candidateVertices": 11376,
+      "positionScalarOffset": 423792,
+      "indexScalarOffset": 141264,
+      "linearColorScalarOffset": 565056,
+      "triangleOffset": 47088,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "8016",
+      "cell": "4,2,6",
+      "center": [
+        63.924,
+        129.6,
+        185.224
+      ],
+      "half": [
+        3.669,
+        0.4,
+        7.63
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6803116336762897,
+        "z": 0,
+        "w": 0.7329229707716206
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "5cb8d329652eb99b484d00d5281b6d289d412dc8cb5e8603f902ada92b0fbf6b",
+      "candidateTriangles": 3792,
+      "candidateVertices": 11376,
+      "positionScalarOffset": 457920,
+      "indexScalarOffset": 152640,
+      "linearColorScalarOffset": 610560,
+      "triangleOffset": 50880,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "8281",
+      "cell": "5,1,7",
+      "center": [
+        70.133,
+        119.6,
+        206.336
+      ],
+      "half": [
+        3.5955,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6957874493101814,
+        "z": 0,
+        "w": 0.7182477465209561
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "4d9e502eb9ed8dd8685f27feab693afd69bf1131d06964b827278bf62ec10cbe",
+      "candidateTriangles": 2160,
+      "candidateVertices": 6480,
+      "positionScalarOffset": 530928,
+      "indexScalarOffset": 176976,
+      "linearColorScalarOffset": 707904,
+      "triangleOffset": 58992,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "7820",
+      "cell": "5,1,6",
+      "center": [
+        67.455,
+        111.6,
+        169.998
+      ],
+      "half": [
+        4.03,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6526804168640596,
+        "z": 0,
+        "w": 0.7576333370715397
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "25cbcae6af43134bd17facdb91e277bcdd255b0e3dd41d5544513b9e68fea5e9",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 550368,
+      "indexScalarOffset": 183456,
+      "linearColorScalarOffset": 733824,
+      "triangleOffset": 61152,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "7918",
+      "cell": "5,1,6",
+      "center": [
+        68.404,
+        119.6,
+        177.554
+      ],
+      "half": [
+        3.761,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6711126778628045,
+        "z": 0,
+        "w": 0.7413553625703504
+      },
+      "paint": {
+        "as": 18,
+        "tint": 54
+      },
+      "nativeHash": "a1df45588cbbc5645c206a556a18dae0ed0b3f2b4a07b916920363caa0714edb",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 575802,
+      "indexScalarOffset": 191934,
+      "linearColorScalarOffset": 767736,
+      "triangleOffset": 63978,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "8003",
+      "cell": "5,1,6",
+      "center": [
+        69.04,
+        119.6,
+        184.843
+      ],
+      "half": [
+        3.669,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6803116336762897,
+        "z": 0,
+        "w": 0.7329229707716206
+      },
+      "paint": {
+        "as": 18,
+        "tint": 54
+      },
+      "nativeHash": "37e470829b70cd81e2dca578ef2563480e2c13bfeb8937d7892efd75f5f09314",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 601236,
+      "indexScalarOffset": 200412,
+      "linearColorScalarOffset": 801648,
+      "triangleOffset": 66804,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "7833",
+      "cell": "5,1,6",
+      "center": [
+        67.455,
+        119.6,
+        169.998
+      ],
+      "half": [
+        4.03,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6526804168640596,
+        "z": 0,
+        "w": 0.7576333370715397
+      },
+      "paint": {
+        "as": 18,
+        "tint": 59
+      },
+      "nativeHash": "9dade4ef4e72deb7dab3208a96e0ba3d8a881e91606fce3ce36493bd6b980ce6",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 677538,
+      "indexScalarOffset": 225846,
+      "linearColorScalarOffset": 903384,
+      "triangleOffset": 75282,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "7905",
+      "cell": "5,1,6",
+      "center": [
+        68.404,
+        111.6,
+        177.554
+      ],
+      "half": [
+        3.761,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6711126778628045,
+        "z": 0,
+        "w": 0.7413553625703504
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "88e871ff1ac9b62a03d0ab1caf07f2d391d97742060c43124503988e92702235",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 702972,
+      "indexScalarOffset": 234324,
+      "linearColorScalarOffset": 937296,
+      "triangleOffset": 78108,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "8242",
+      "cell": "4,1,7",
+      "center": [
+        63.437,
+        98.6,
+        206.549
+      ],
+      "half": [
+        3.5955,
+        0.4,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6957874493101814,
+        "z": 0,
+        "w": 0.7182477465209561
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "2eb235280d699cd65836d5e6095f705c1c4f5ed66555e79574871fb2cf8b8f0b",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 753840,
+      "indexScalarOffset": 251280,
+      "linearColorScalarOffset": 1005120,
+      "triangleOffset": 83760,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "8280",
+      "cell": "4,1,7",
+      "center": [
+        62.807,
+        119.6,
+        206.569
+      ],
+      "half": [
+        3.5955,
+        0.4,
+        4.83
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6957874493101814,
+        "z": 0,
+        "w": 0.7182477465209561
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "49e7734e1dccd918f53a28030626b0becf97e7bb8175c0881869e2ccad748410",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 779274,
+      "indexScalarOffset": 259758,
+      "linearColorScalarOffset": 1039032,
+      "triangleOffset": 86586,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1059",
+      "piece": "8262",
+      "cell": "4,1,7",
+      "center": [
+        63.047,
+        111.6,
+        206.561
+      ],
+      "half": [
+        3.5955,
+        0.4,
+        4.59
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6957874493101814,
+        "z": 0,
+        "w": 0.7182477465209561
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "3a410452460fff26d90220821e0840d88ae38192d89fc05e63fc202ee32f92c7",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 804708,
+      "indexScalarOffset": 268236,
+      "linearColorScalarOffset": 1072944,
+      "triangleOffset": 89412,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22425",
+      "cell": "7,4,6",
+      "center": [
+        234.147,
+        275.55,
+        190.027
+      ],
+      "half": [
+        3.137,
+        0.25,
+        6.856
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7232685313990683,
+        "z": 0,
+        "w": 0.6905668913927419
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "96bcb6444065c800feeb953e2845e60fbf7896257e6df89e3ad79b47a7ec0fff",
+      "candidateTriangles": 3552,
+      "candidateVertices": 10656,
+      "positionScalarOffset": 830142,
+      "indexScalarOffset": 276714,
+      "linearColorScalarOffset": 1106856,
+      "triangleOffset": 92238,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22420",
+      "cell": "7,4,6",
+      "center": [
+        233.814,
+        264.45,
+        190.043
+      ],
+      "half": [
+        3.137,
+        0.25,
+        6.523
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7232685313990683,
+        "z": 0,
+        "w": 0.6905668913927419
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "d06c2bee6df60709ffd19b8d05d103988c5aa4b16571bed6fa6ae839aa2ec60d",
+      "candidateTriangles": 3552,
+      "candidateVertices": 10656,
+      "positionScalarOffset": 862110,
+      "indexScalarOffset": 287370,
+      "linearColorScalarOffset": 1149480,
+      "triangleOffset": 95790,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22414",
+      "cell": "7,4,7",
+      "center": [
+        234.418,
+        275.55,
+        196.385
+      ],
+      "half": [
+        3.1315,
+        0.25,
+        6.856
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7206237205989907,
+        "z": 0,
+        "w": 0.6933263685379836
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "445523f58e2935d22a9c0d2c90b5a5b9c8b2b59c53e8ad7ea7dc0bf6950cd295",
+      "candidateTriangles": 3552,
+      "candidateVertices": 10656,
+      "positionScalarOffset": 894078,
+      "indexScalarOffset": 298026,
+      "linearColorScalarOffset": 1192104,
+      "triangleOffset": 99342,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22409",
+      "cell": "7,4,7",
+      "center": [
+        234.085,
+        264.45,
+        196.398
+      ],
+      "half": [
+        3.1315,
+        0.25,
+        6.523
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7206237205989907,
+        "z": 0,
+        "w": 0.6933263685379836
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "4760e7c6af0e0081ac995862092066307dd7ef2bed67ebcf8ced6331e5a6a57c",
+      "candidateTriangles": 3552,
+      "candidateVertices": 10656,
+      "positionScalarOffset": 926046,
+      "indexScalarOffset": 308682,
+      "linearColorScalarOffset": 1234728,
+      "triangleOffset": 102894,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22403",
+      "cell": "7,4,7",
+      "center": [
+        234.646,
+        275.55,
+        202.724
+      ],
+      "half": [
+        3.1305,
+        0.25,
+        6.856
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7181991696431314,
+        "z": 0,
+        "w": 0.6958375907666362
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "d8eb1c6bd06f554845acbd45480b44e00b2eff8d57307eea97cd598b36195c77",
+      "candidateTriangles": 3552,
+      "candidateVertices": 10656,
+      "positionScalarOffset": 958014,
+      "indexScalarOffset": 319338,
+      "linearColorScalarOffset": 1277352,
+      "triangleOffset": 106446,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22398",
+      "cell": "7,4,7",
+      "center": [
+        234.313,
+        264.45,
+        202.734
+      ],
+      "half": [
+        3.1305,
+        0.25,
+        6.523
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7181991696431314,
+        "z": 0,
+        "w": 0.6958375907666362
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "bd43268b7e5276a4b3c22f0f223a9497bb2eb32068dd46b8523118e7695ac7ad",
+      "candidateTriangles": 3552,
+      "candidateVertices": 10656,
+      "positionScalarOffset": 989982,
+      "indexScalarOffset": 329994,
+      "linearColorScalarOffset": 1319976,
+      "triangleOffset": 109998,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22417",
+      "cell": "7,4,6",
+      "center": [
+        233.556,
+        258.8,
+        190.055
+      ],
+      "half": [
+        3.137,
+        0.3,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7232685313990683,
+        "z": 0,
+        "w": 0.6905668913927419
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "55aa2d6e63f256a1c3385b9f7fca7f600e6771167b474e03486203e27f937909",
+      "candidateTriangles": 3218,
+      "candidateVertices": 9654,
+      "positionScalarOffset": 1021950,
+      "indexScalarOffset": 340650,
+      "linearColorScalarOffset": 1362600,
+      "triangleOffset": 113550,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22422",
+      "cell": "7,4,6",
+      "center": [
+        233.982,
+        269.9,
+        190.035
+      ],
+      "half": [
+        3.137,
+        0.3,
+        6.691
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7232685313990683,
+        "z": 0,
+        "w": 0.6905668913927419
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "e15cd56f94fac8b2b78f1d4da1db34c7131148d7cee5230293c8bbe484a86d19",
+      "candidateTriangles": 3956,
+      "candidateVertices": 11868,
+      "positionScalarOffset": 1050912,
+      "indexScalarOffset": 350304,
+      "linearColorScalarOffset": 1401216,
+      "triangleOffset": 116768,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22395",
+      "cell": "7,4,7",
+      "center": [
+        234.055,
+        258.8,
+        202.743
+      ],
+      "half": [
+        3.1305,
+        0.3,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7181991696431314,
+        "z": 0,
+        "w": 0.6958375907666362
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "33475c7d272bc61a8b1da5d4510e8bd35de4d55784077190a04b164fabc505de",
+      "candidateTriangles": 3218,
+      "candidateVertices": 9654,
+      "positionScalarOffset": 1086516,
+      "indexScalarOffset": 362172,
+      "linearColorScalarOffset": 1448688,
+      "triangleOffset": 120724,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22406",
+      "cell": "7,4,7",
+      "center": [
+        233.828,
+        258.8,
+        196.408
+      ],
+      "half": [
+        3.1315,
+        0.3,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7206237205989907,
+        "z": 0,
+        "w": 0.6933263685379836
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "648921f0cf7884f78ccc568953c882ea0fc7b87f07427db41c8a29b54e3ba43a",
+      "candidateTriangles": 3218,
+      "candidateVertices": 9654,
+      "positionScalarOffset": 1115478,
+      "indexScalarOffset": 371826,
+      "linearColorScalarOffset": 1487304,
+      "triangleOffset": 123942,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22411",
+      "cell": "7,4,7",
+      "center": [
+        234.253,
+        269.9,
+        196.392
+      ],
+      "half": [
+        3.1315,
+        0.3,
+        6.691
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7206237205989907,
+        "z": 0,
+        "w": 0.6933263685379836
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "575315c88e6a34cadf57f2dcea3f0d8482af6fad2d13c39b78ca9ab6cfb09b11",
+      "candidateTriangles": 3956,
+      "candidateVertices": 11868,
+      "positionScalarOffset": 1144440,
+      "indexScalarOffset": 381480,
+      "linearColorScalarOffset": 1525920,
+      "triangleOffset": 127160,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22400",
+      "cell": "7,4,7",
+      "center": [
+        234.481,
+        269.9,
+        202.729
+      ],
+      "half": [
+        3.1305,
+        0.3,
+        6.691
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7181991696431314,
+        "z": 0,
+        "w": 0.6958375907666362
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "0e402355863697bed40e17b817cf0c31f93dd867ee706651419e620f65af9ede",
+      "candidateTriangles": 3956,
+      "candidateVertices": 11868,
+      "positionScalarOffset": 1180044,
+      "indexScalarOffset": 393348,
+      "linearColorScalarOffset": 1573392,
+      "triangleOffset": 131116,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22393",
+      "cell": "7,3,7",
+      "center": [
+        234.055,
+        248.05,
+        202.743
+      ],
+      "half": [
+        3.1305,
+        2.05,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7181991696431314,
+        "z": 0,
+        "w": 0.6958375907666362
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "5cd419c075aa89cf9bada8d37ee6ddade1abea45520ed31a1b65d5fe6f401384",
+      "candidateTriangles": 2784,
+      "candidateVertices": 8352,
+      "positionScalarOffset": 1215648,
+      "indexScalarOffset": 405216,
+      "linearColorScalarOffset": 1620864,
+      "triangleOffset": 135072,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2669",
+      "piece": "22404",
+      "cell": "7,3,7",
+      "center": [
+        233.828,
+        248.05,
+        196.408
+      ],
+      "half": [
+        3.1315,
+        2.05,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7206237205989907,
+        "z": 0,
+        "w": 0.6933263685379836
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "60670d336b751c8d158d6512975a0f53ddd00a91b10f32e2cb5c8752cd6e6e2b",
+      "candidateTriangles": 2784,
+      "candidateVertices": 8352,
+      "positionScalarOffset": 1240704,
+      "indexScalarOffset": 413568,
+      "linearColorScalarOffset": 1654272,
+      "triangleOffset": 137856,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "5046",
+      "piece": "45166",
+      "cell": "0,6,1",
+      "center": [
+        -222,
+        425,
+        -176.493
+      ],
+      "half": [
+        0.5,
+        8.3335,
+        1.63
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 16,
+        "tint": 108
+      },
+      "nativeHash": "a07fba937c1a395e8c4989e7e0f53df570b8c8cb37232ec822221e5ff688f244",
+      "candidateTriangles": 1792,
+      "candidateVertices": 5376,
+      "positionScalarOffset": 1265760,
+      "indexScalarOffset": 421920,
+      "linearColorScalarOffset": 1687680,
+      "triangleOffset": 140640,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "5046",
+      "piece": "45167",
+      "cell": "0,6,1",
+      "center": [
+        -222.624,
+        441.67199999999997,
+        -176.459
+      ],
+      "half": [
+        0.5,
+        8.338500000000002,
+        2.255
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 16,
+        "tint": 108
+      },
+      "nativeHash": "5eecbad06c1967ffe478c26f7d5d1ea409db5235f56a408687de52cffa4221de",
+      "candidateTriangles": 1792,
+      "candidateVertices": 5376,
+      "positionScalarOffset": 1281888,
+      "indexScalarOffset": 427296,
+      "linearColorScalarOffset": 1709184,
+      "triangleOffset": 142432,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "5046",
+      "piece": "45165",
+      "cell": "0,6,1",
+      "center": [
+        -221.251,
+        408.083,
+        -176.534
+      ],
+      "half": [
+        0.5,
+        8.5835,
+        0.88
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 16,
+        "tint": 108
+      },
+      "nativeHash": "f4dc1eb74a7b95c864fabdfc042c2933bce9417febb6df6a5a7e973d2f07209e",
+      "candidateTriangles": 1280,
+      "candidateVertices": 3840,
+      "positionScalarOffset": 1298016,
+      "indexScalarOffset": 432672,
+      "linearColorScalarOffset": 1730688,
+      "triangleOffset": 144224,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "5046",
+      "piece": "45158",
+      "cell": "0,6,1",
+      "center": [
+        -222.349,
+        425,
+        -182.883
+      ],
+      "half": [
+        0.5,
+        8.3335,
+        1.88
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 16,
+        "tint": 108
+      },
+      "nativeHash": "42f266cc3e744c1ed51017e0f31e6f7b44f02e06ab51a0179b21f946ea894e01",
+      "candidateTriangles": 1792,
+      "candidateVertices": 5376,
+      "positionScalarOffset": 1309536,
+      "indexScalarOffset": 436512,
+      "linearColorScalarOffset": 1746048,
+      "triangleOffset": 145504,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "5046",
+      "piece": "45157",
+      "cell": "0,6,1",
+      "center": [
+        -221.476,
+        408.083,
+        -182.931
+      ],
+      "half": [
+        0.5,
+        8.5835,
+        1.005
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 16,
+        "tint": 108
+      },
+      "nativeHash": "bec3af0d8f9b429e6921b262df4ce9a17d1d1e2d21610bfccd7d83da0f895461",
+      "candidateTriangles": 1280,
+      "candidateVertices": 3840,
+      "positionScalarOffset": 1325664,
+      "indexScalarOffset": 441888,
+      "linearColorScalarOffset": 1767552,
+      "triangleOffset": 147296,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "5046",
+      "piece": "45194",
+      "cell": "0,6,1",
+      "center": [
+        -210.822,
+        433.083,
+        -180.308
+      ],
+      "half": [
+        3.7,
+        0.25,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "1f83c0a586c4feb6a0e6582f3896852c96043b0f6f2c3282b16128de608b3627",
+      "candidateTriangles": 3218,
+      "candidateVertices": 9654,
+      "positionScalarOffset": 1337184,
+      "indexScalarOffset": 445728,
+      "linearColorScalarOffset": 1782912,
+      "triangleOffset": 148576,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "5046",
+      "piece": "45213",
+      "cell": "0,7,1",
+      "center": [
+        -210.822,
+        449.75,
+        -180.308
+      ],
+      "half": [
+        3.7,
+        0.25,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "47be562a03cdf16fefad3e8d0f241cbac5fc3bab5a43d3bbdf3a214c0770712e",
+      "candidateTriangles": 3218,
+      "candidateVertices": 9654,
+      "positionScalarOffset": 1366146,
+      "indexScalarOffset": 455382,
+      "linearColorScalarOffset": 1821528,
+      "triangleOffset": 151794,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "5046",
+      "piece": "45172",
+      "cell": "0,6,1",
+      "center": [
+        -210.822,
+        399.755,
+        -180.308
+      ],
+      "half": [
+        3.7,
+        0.255,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "133cd4673150b1346919e9616835db23109d2bb8a7f8cdfad59cf780f51e443b",
+      "candidateTriangles": 3218,
+      "candidateVertices": 9654,
+      "positionScalarOffset": 1395108,
+      "indexScalarOffset": 465036,
+      "linearColorScalarOffset": 1860144,
+      "triangleOffset": 155012,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "5046",
+      "piece": "45176",
+      "cell": "0,6,1",
+      "center": [
+        -210.822,
+        416.417,
+        -180.308
+      ],
+      "half": [
+        3.7,
+        0.25,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "e6958f230a3226a2eede5a9a316a39ac6fabf6c5a6bd28e19aa19acc3837d0ca",
+      "candidateTriangles": 3218,
+      "candidateVertices": 9654,
+      "positionScalarOffset": 1424070,
+      "indexScalarOffset": 474690,
+      "linearColorScalarOffset": 1898760,
+      "triangleOffset": 158230,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "443",
+      "piece": "3102",
+      "cell": "7,6,2",
+      "center": [
+        224.549,
+        402.4,
+        -80.373
+      ],
+      "half": [
+        5.5,
+        0.39999999999997726,
+        5.5
+      ],
+      "rot": null,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "21ad6d757a79ae03a1de59918f4a0871d222dc628b54d6df9663d2b112fdebb2",
+      "candidateTriangles": 4118,
+      "candidateVertices": 12354,
+      "positionScalarOffset": 1518534,
+      "indexScalarOffset": 506178,
+      "linearColorScalarOffset": 2024712,
+      "triangleOffset": 168726,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1664",
+      "piece": "15378",
+      "cell": "2,1,2",
+      "center": [
+        -74.802,
+        76.6,
+        -121.885
+      ],
+      "half": [
+        4.2615,
+        0.4,
+        6.04
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7089309386694935,
+        "z": 0,
+        "w": 0.7052779056493906
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "4d131a19eef0de5e2b5763a8fbaea0398b3dbbe9d66b1c2860016e89f146ad15",
+      "candidateTriangles": 3956,
+      "candidateVertices": 11868,
+      "positionScalarOffset": 1555596,
+      "indexScalarOffset": 518532,
+      "linearColorScalarOffset": 2074128,
+      "triangleOffset": 172844,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "1664",
+      "piece": "15396",
+      "cell": "2,1,2",
+      "center": [
+        -74.896,
+        76.6,
+        -113.48
+      ],
+      "half": [
+        4.267,
+        0.4,
+        6.04
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7131464593231701,
+        "z": 0,
+        "w": 0.701015069420641
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "1223f23083c44e9480870f2ddc1273c75cc21b025f436af3c9d76ec7afa6816e",
+      "candidateTriangles": 3956,
+      "candidateVertices": 11868,
+      "positionScalarOffset": 1591200,
+      "indexScalarOffset": 530400,
+      "linearColorScalarOffset": 2121600,
+      "triangleOffset": 176800,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2680",
+      "piece": "22491",
+      "cell": "7,5,5",
+      "center": [
+        242.421,
+        328.905,
+        112.347
+      ],
+      "half": [
+        3.9,
+        1.105,
+        3.281
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7932364518667149,
+        "z": 0,
+        "w": 0.6089137306958228
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "f128617fa3d51d3f287aa1241e06dd699bb64a7c0f85c1d90522c0a1f1d44f98",
+      "candidateTriangles": 2208,
+      "candidateVertices": 6624,
+      "positionScalarOffset": 1626804,
+      "indexScalarOffset": 542268,
+      "linearColorScalarOffset": 2169072,
+      "triangleOffset": 180756,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2686",
+      "piece": "22503",
+      "cell": "7,6,2",
+      "center": [
+        240.852,
+        393.905,
+        -87.283
+      ],
+      "half": [
+        4.65,
+        1.105,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.8435648883197061,
+        "z": 0,
+        "w": 0.5370272611275537
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "6bac524d5d507a6df7fc411ac4fff446572c1a38282d8a362357784b2b0d68b6",
+      "candidateTriangles": 3216,
+      "candidateVertices": 9648,
+      "positionScalarOffset": 1646676,
+      "indexScalarOffset": 548892,
+      "linearColorScalarOffset": 2195568,
+      "triangleOffset": 182964,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    },
+    {
+      "group": "2551",
+      "piece": "20694",
+      "cell": "1,4,2",
+      "center": [
+        -147.547,
+        316.05,
+        -90.298
+      ],
+      "half": [
+        3.45,
+        9.05,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7213554188132116,
+        "z": 0,
+        "w": 0.6925650581344802
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "64ce7083a70a61e949497720534213e4c7e634a503138c545e23b131bc562e6d",
+      "candidateTriangles": 2464,
+      "candidateVertices": 7392,
+      "positionScalarOffset": 1675620,
+      "indexScalarOffset": 558540,
+      "linearColorScalarOffset": 2234160,
+      "triangleOffset": 186180,
+      "reason": "provisional source opaque geometry range; exact original material source fields mandatory, native runtime validation not yet attempted"
+    }
+  ],
+  "held": [
+    {
+      "group": "183",
+      "piece": "690",
+      "cell": "5,3,6",
+      "center": [
+        66.06,
+        220.6,
+        156.382
+      ],
+      "half": [
+        11.172,
+        1.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9890545258817803,
+        "z": 0,
+        "w": 0.14755048231966786
+      },
+      "paint": {
+        "as": 38,
+        "tint": 0
+      },
+      "nativeHash": "bbc32c1bee85c91fda2e998d6c764a3e6ebf24a13be140b29897993284006ba0",
+      "candidateTriangles": 3744,
+      "candidateVertices": 11232,
+      "positionScalarOffset": 72576,
+      "indexScalarOffset": 24192,
+      "linearColorScalarOffset": 96768,
+      "triangleOffset": 8064,
+      "reason": "code38 stock structural shading; retain stock until native material contract independently demonstrated"
+    },
+    {
+      "group": "302",
+      "piece": "2951",
+      "cell": "1,3,6",
+      "center": [
+        -173.537,
+        247.5,
+        142.191
+      ],
+      "half": [
+        22.0475,
+        2.5,
+        4
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9999905946092131,
+        "z": 0,
+        "w": 0.0043371295936887036
+      },
+      "paint": {
+        "as": 38,
+        "tint": 0
+      },
+      "nativeHash": "97a39a3a67d1ac59a1f505e768ada7430b4f914408f708a7d6d9e940a1ccc7f9",
+      "candidateTriangles": 4512,
+      "candidateVertices": 13536,
+      "positionScalarOffset": 106272,
+      "indexScalarOffset": 35424,
+      "linearColorScalarOffset": 141696,
+      "triangleOffset": 11808,
+      "reason": "code38 stock structural shading; retain stock until native material contract independently demonstrated"
+    },
+    {
+      "group": "1059",
+      "piece": "8243",
+      "cell": "5,1,7",
+      "center": [
+        70.133,
+        98.6,
+        206.336
+      ],
+      "half": [
+        3.5955,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6957874493101814,
+        "z": 0,
+        "w": 0.7182477465209561
+      },
+      "paint": {
+        "as": 16,
+        "tint": 122
+      },
+      "nativeHash": "19ead0e6e1107c4e7c6ea6e74bd7892e33c3c0a249d0c7d55650a3595a189bc8",
+      "candidateTriangles": 2160,
+      "candidateVertices": 6480,
+      "positionScalarOffset": 492048,
+      "indexScalarOffset": 164016,
+      "linearColorScalarOffset": 656064,
+      "triangleOffset": 54672,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "1059",
+      "piece": "8263",
+      "cell": "5,1,7",
+      "center": [
+        70.133,
+        111.6,
+        206.336
+      ],
+      "half": [
+        3.5955,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6957874493101814,
+        "z": 0,
+        "w": 0.7182477465209561
+      },
+      "paint": {
+        "as": 16,
+        "tint": 122
+      },
+      "nativeHash": "8873906c090632757071a3ff1689de4fabe8589e996816592557588947e9b3c0",
+      "candidateTriangles": 2160,
+      "candidateVertices": 6480,
+      "positionScalarOffset": 511488,
+      "indexScalarOffset": 170496,
+      "linearColorScalarOffset": 681984,
+      "triangleOffset": 56832,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "1059",
+      "piece": "8173",
+      "cell": "5,1,7",
+      "center": [
+        69.869,
+        119.6,
+        199.205
+      ],
+      "half": [
+        3.6165,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6919982933671713,
+        "z": 0,
+        "w": 0.7218991355978495
+      },
+      "paint": {
+        "as": 16,
+        "tint": 12
+      },
+      "nativeHash": "392746515381826c639c4fe05138d887327e26ca17e1a771afaf28b24dcb7c4b",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 626670,
+      "indexScalarOffset": 208890,
+      "linearColorScalarOffset": 835560,
+      "triangleOffset": 69630,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "1059",
+      "piece": "8088",
+      "cell": "5,1,7",
+      "center": [
+        69.513,
+        119.6,
+        192.043
+      ],
+      "half": [
+        3.641,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.68671967032214,
+        "z": 0,
+        "w": 0.7269223441280721
+      },
+      "paint": {
+        "as": 16,
+        "tint": 12
+      },
+      "nativeHash": "7c3ffa27baeba38d5774ec804195d064295e7983bc09a77a02ae154d97626b5c",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 652104,
+      "indexScalarOffset": 217368,
+      "linearColorScalarOffset": 869472,
+      "triangleOffset": 72456,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "1059",
+      "piece": "7990",
+      "cell": "5,1,6",
+      "center": [
+        69.04,
+        111.6,
+        184.843
+      ],
+      "half": [
+        3.669,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6803116336762897,
+        "z": 0,
+        "w": 0.7329229707716206
+      },
+      "paint": {
+        "as": 16,
+        "tint": 122
+      },
+      "nativeHash": "ab113e905885fc1cbd0de36d5c9af2ee38fd7535143181cebf87fce695c7103d",
+      "candidateTriangles": 2826,
+      "candidateVertices": 8478,
+      "positionScalarOffset": 728406,
+      "indexScalarOffset": 242802,
+      "linearColorScalarOffset": 971208,
+      "triangleOffset": 80934,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "5046",
+      "piece": "45171",
+      "cell": "0,6,1",
+      "center": [
+        -210.512,
+        398.95,
+        -180.325
+      ],
+      "half": [
+        3.7,
+        0.55,
+        2.17
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "960f125a37e19246bb9148d2caa85d169859a4cb2b2f6a6d4f27c6edef94f15d",
+      "candidateTriangles": 2318,
+      "candidateVertices": 6954,
+      "positionScalarOffset": 1453032,
+      "indexScalarOffset": 484344,
+      "linearColorScalarOffset": 1937376,
+      "triangleOffset": 161448,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "5046",
+      "piece": "45328",
+      "cell": "0,6,1",
+      "center": [
+        -220.68,
+        441.442,
+        -179.77
+      ],
+      "half": [
+        2.71,
+        0.225,
+        2.7975
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 16,
+        "tint": 119
+      },
+      "nativeHash": "3fe7ba146f11ecea02dcc13e847f55042ef43e9e41c97785ec8c64a596c05993",
+      "candidateTriangles": 2480,
+      "candidateVertices": 7440,
+      "positionScalarOffset": 1473894,
+      "indexScalarOffset": 491298,
+      "linearColorScalarOffset": 1965192,
+      "triangleOffset": 163766,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "5046",
+      "piece": "45340",
+      "cell": "0,6,1",
+      "center": [
+        -220.804,
+        446.997,
+        -179.763
+      ],
+      "half": [
+        2.71,
+        0.225,
+        2.9225
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6875629056173673,
+        "z": 0,
+        "w": 0.726124817658096
+      },
+      "paint": {
+        "as": 16,
+        "tint": 119
+      },
+      "nativeHash": "ced3efdce2a1633599371fb41f92b6329a630a96842cc4e4fda81d4a8044c66f",
+      "candidateTriangles": 2480,
+      "candidateVertices": 7440,
+      "positionScalarOffset": 1496214,
+      "indexScalarOffset": 498738,
+      "linearColorScalarOffset": 1994952,
+      "triangleOffset": 166246,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    }
+  ]
+}

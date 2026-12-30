@@ -1,0 +1,87 @@
+{
+  "sourceFaces": 236,
+  "facesWithStitchedAlignedEdges": 0,
+  "trianglesAddedByConforming": 0,
+  "finalOutwardTriangles": 11448,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "06-wholecity-short-bearing": {
+      "faces": 32,
+      "finalTriangles": 1152,
+      "trianglesAddedByConforming": 0
+    },
+    "05-wholecity-deeper-tall-bearing": {
+      "faces": 40,
+      "finalTriangles": 944,
+      "trianglesAddedByConforming": 0
+    },
+    "04-wholecity-thin-tall-bearing": {
+      "faces": 36,
+      "finalTriangles": 1080,
+      "trianglesAddedByConforming": 0
+    },
+    "07-wholecity-narrow-occupied": {
+      "faces": 24,
+      "finalTriangles": 656,
+      "trianglesAddedByConforming": 0
+    },
+    "03-harbour-dive-lower-support": {
+      "faces": 8,
+      "finalTriangles": 1520,
+      "trianglesAddedByConforming": 0
+    },
+    "01-harbour-dive-broad-house": {
+      "faces": 12,
+      "finalTriangles": 696,
+      "trianglesAddedByConforming": 0
+    },
+    "02-harbour-dive-compact-house": {
+      "faces": 8,
+      "finalTriangles": 304,
+      "trianglesAddedByConforming": 0
+    },
+    "14-upper-phase72-tall-housing": {
+      "faces": 4,
+      "finalTriangles": 272,
+      "trianglesAddedByConforming": 0
+    },
+    "15-masks-phase68-court-house": {
+      "faces": 4,
+      "finalTriangles": 88,
+      "trianglesAddedByConforming": 0
+    },
+    "08-wholecity-low-occupied": {
+      "faces": 12,
+      "finalTriangles": 648,
+      "trianglesAddedByConforming": 0
+    },
+    "09-teahill-tall-structural": {
+      "faces": 40,
+      "finalTriangles": 3152,
+      "trianglesAddedByConforming": 0
+    },
+    "12-teahill-phase68-occupied": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "11-teahill-phase75-occupied": {
+      "faces": 4,
+      "finalTriangles": 200,
+      "trianglesAddedByConforming": 0
+    },
+    "10-teahill-phase69-occupied": {
+      "faces": 4,
+      "finalTriangles": 80,
+      "trianglesAddedByConforming": 0
+    },
+    "13-mills-phase64-upper-tower": {
+      "faces": 4,
+      "finalTriangles": 648,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

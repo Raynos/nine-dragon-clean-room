@@ -1,0 +1,532 @@
+{
+  "scope": "Complete H18 root source/validation catalogue package; all files hashed excluding manifest itself.",
+  "fileCount": 105,
+  "bytes": 7730666,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3936,
+      "sha256": "65052307f3e0fffd1e4286a56db225f8a4333ca09e8054ec581ab66a4afd0ec2"
+    },
+    {
+      "path": "affected-lens-refresh/current-native-ranked-rows.json.gz",
+      "bytes": 1012198,
+      "sha256": "d8ac276bf1354ce40d5539511fac8044ad9c1774fd343f52d12eddcedd21cec8"
+    },
+    {
+      "path": "affected-lens-refresh/current-ranked-refs.json.gz",
+      "bytes": 502373,
+      "sha256": "cf6d7fa0e2f55de62bcf6c11dc9c60158943987fadaca180aaa6031d678d8536"
+    },
+    {
+      "path": "affected-lens-refresh/lens-manifest.json",
+      "bytes": 52288,
+      "sha256": "0c3bd5933d00d6f79d3aea6ace3c7b0ad1efb2accd08b9167b63979cfbea0e2c"
+    },
+    {
+      "path": "affected-lens-refresh/rank-admission.py",
+      "bytes": 3903,
+      "sha256": "cd241b2e11981465924dce7bfd7fbcdcdae3ea0fffb556107092db1914f2ccb8"
+    },
+    {
+      "path": "affected-lens-refresh/rank-historical-remap-held.json.gz",
+      "bytes": 22,
+      "sha256": "21947b02ead137acb20e602e9448c7c453b2836d1a755aadd5e1c61ecd2eb034"
+    },
+    {
+      "path": "affected-lens-refresh/rank-historical-remap-summary.json",
+      "bytes": 473,
+      "sha256": "be37716fd62e0c446a5aa101da3fb743b89cb34a0cc1361420579435c13a6542"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/archive-dive-9000ms.jpg",
+      "bytes": 86691,
+      "sha256": "09bd57ef8e6333853c5f3f687ded6389a22d096be16be4a37c8851e1e7eccc2f"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/archive-dive-9000ms.json",
+      "bytes": 213660,
+      "sha256": "0f02f570d1d6a2ec1058fdb69b63b356d1e58ff93eec7d0dd982d034a3e99b6c"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/archive-wide-4000ms.jpg",
+      "bytes": 106690,
+      "sha256": "9cdbdaf085e7510dd39f65a09f1e3613e8fb2bcb9203df36f7030d1dc023fba5"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/archive-wide-4000ms.json",
+      "bytes": 287937,
+      "sha256": "3058f385d8ed0feb6efd89e8074d594e4b395cf29d9f6f9cc0ab625abff5daf9"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-from-the-temple.jpg",
+      "bytes": 50213,
+      "sha256": "df4c792c1393bdc99c87351b376a3666cfdb39e8a819b15e6c87e2406600fca1"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-from-the-temple.json",
+      "bytes": 155582,
+      "sha256": "445d331e49091293ae4149474f6e8c5e65513b419a9043b4605e922f5894f63a"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-kites.jpg",
+      "bytes": 37508,
+      "sha256": "d5aaaa46d90e27b74eb8203cd7dc068d1ebbe598f2f01f0a845182638fcad071"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-kites.json",
+      "bytes": 7195,
+      "sha256": "39dd1220936ab78dcae6950d9bf252f6c098b2326978bf62e1548cb269b60d4b"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-masks.jpg",
+      "bytes": 82538,
+      "sha256": "6dc69539c42213a264236b4298491ebcd6e682e73854eb11e554dfd302cfb298"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-masks.json",
+      "bytes": 118310,
+      "sha256": "6ede9dc6667af63824bf69183322efad991c43f4193f0747a476d6e1dd2452ef"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-own-window.jpg",
+      "bytes": 89478,
+      "sha256": "7b36862e5e79257ba90cb131d752a0d7020c4c46d7b4a376b92ff0c719320afa"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-own-window.json",
+      "bytes": 177487,
+      "sha256": "8b16a68e8e6d0c37ba373646e607498efd9d2eadce72d94155cf1ee69292f740"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-square-from-above.jpg",
+      "bytes": 69152,
+      "sha256": "be91bcee30f2b7ceaa37fa417e274525c71a6784a436a6bb1fc2a4ff8eb5fb55"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-square-from-above.json",
+      "bytes": 59757,
+      "sha256": "7c3af093e3c4eeb266cd5e0dec40bfc2066c08634679539c907e8779e17df3db"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-tea-hill.jpg",
+      "bytes": 68231,
+      "sha256": "1721e739ce1f2d2fc9ceac6ad73dd4f698757e7b24fdc92959fbc0ec84c1260c"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-tea-hill.json",
+      "bytes": 454569,
+      "sha256": "e6314c45eae4963533c836d6e07a8ac173200043b0ca0cc702c433757ec59137"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-whole-city.jpg",
+      "bytes": 71483,
+      "sha256": "da1df5969adc26160376f18800dcfa178ccc48343e03e1d48323e2c7e5d1dfd9"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/golden-whole-city.json",
+      "bytes": 895687,
+      "sha256": "7bbe34514b1f18426dea6a4af4447c75bc48294972215809b73a425cfb1b2934"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/harbour-dive-4500ms.jpg",
+      "bytes": 73032,
+      "sha256": "3b049568a4a7602c8c8cda4e333c66829292f61aed8ec01e56554b7f59951df7"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/harbour-dive-4500ms.json",
+      "bytes": 129410,
+      "sha256": "a2cad55d8b8d46fa2ff2001459de3823cdfc5d72d7c1b3250f428f7ebbf4e8a8"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/harbour-wide-3000ms.jpg",
+      "bytes": 107092,
+      "sha256": "d13593b25e4894725868f4ee27338c7423df96ddc94626c81007f909767a3516"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/harbour-wide-3000ms.json",
+      "bytes": 277405,
+      "sha256": "0ed960e932f94a20c7e7a1eb9b5b36ce7f42668cf8ce6fb52c901a3b92ec39bc"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/harbour-wide-6000ms.jpg",
+      "bytes": 38925,
+      "sha256": "ad3f44d0643fd7a25e73202fdb9ba0331c766f28071a9035b373b051b8ae6a54"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/harbour-wide-6000ms.json",
+      "bytes": 60659,
+      "sha256": "ccf8150ef07c929bf5d60214439a7f82ca2d8b8c69961630c1458eb159714ee2"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-bell-round.jpg",
+      "bytes": 35003,
+      "sha256": "142e8af1eb6f8f6a9f01a69f5284ff9aec33761cc4efc6fb6b67b6759848a384"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-bell-round.json",
+      "bytes": 10868,
+      "sha256": "0e87588f439417002835abb7edb612669321bdf486dd5e28923ed8b9a2f0eb2e"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-dragon-gate.jpg",
+      "bytes": 30362,
+      "sha256": "d2c67422fa75e3d1206753f039f4d5693978db1df5a49d55aaff306320682d01"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-dragon-gate.json",
+      "bytes": 5365,
+      "sha256": "16c1f8b99edb6cd5f1d647fbdf7218d80f1dd99e431549624935972aff3d3a35"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-four-towers.jpg",
+      "bytes": 44978,
+      "sha256": "9fc2b30ee20a32f7b8d3a9fcb4caa9af1ef0e117a89fab7e4eabdd66741b8221"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-four-towers.json",
+      "bytes": 25989,
+      "sha256": "ee7e89eb033cbff5fd36ac6e98d4d0983b78d6ff6e68c79bbaa64f81e0580a6e"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-gold-street.jpg",
+      "bytes": 31326,
+      "sha256": "f80b7e6645ca5b4408480eeaf359494f770dc1f64874645469d735f0a93cfc20"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-gold-street.json",
+      "bytes": 7510,
+      "sha256": "64c0bfb79fdf0018737b9df573b5eb54f16d87e12fd32adfc19755c9163c53e2"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-hanging-village.jpg",
+      "bytes": 45954,
+      "sha256": "802bb8acdf07633898180042856738ed75d89b68af398ea64890c82b6dd473b8"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-hanging-village.json",
+      "bytes": 82720,
+      "sha256": "f9b50d747283ac24aac78e392a9a82338a69678cea74d21c271249cd400b6aa7"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-kite-roofs.jpg",
+      "bytes": 32942,
+      "sha256": "c9afa00953d3aa289854fd7cb91818161b055e4ac8dc045e5f6424b06f981590"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-kite-roofs.json",
+      "bytes": 8486,
+      "sha256": "9746cbb2931fa10c02c08df6942cb27db2cb2e651d3e7bd8633086cd3497d71f"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-last-street.jpg",
+      "bytes": 27807,
+      "sha256": "e3389ea198aa95b53db0225ce4bcab6b07ce2a8447ff4c60d355ae7015e41be8"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-last-street.json",
+      "bytes": 3346,
+      "sha256": "403e16e8a40d8dd5c18db7de1334b403473dea9f741843410455aef6299b1e6b"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-mask-yard.jpg",
+      "bytes": 59574,
+      "sha256": "497e46f47cc888bd5856b91836a2075509af69adcd590bd3ed057d48eb00e9b3"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-mask-yard.json",
+      "bytes": 104759,
+      "sha256": "2a2fca9a6d66bbb28e2f06b707b2cc3a0dc9750f95eba8a57eeb559f702c9fae"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-mill-roofs.jpg",
+      "bytes": 33635,
+      "sha256": "08e70257f98b289cba9aaebdcf584bd436541ab3cd4cce96581a0c59b7bfa65d"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-mill-roofs.json",
+      "bytes": 39738,
+      "sha256": "c7df7c1834f8a905272e36ae8e4034ce4bbb2776e97e518d32d2462b499092a7"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-rain-garden.jpg",
+      "bytes": 39903,
+      "sha256": "d27ff432c55c6728a4eb5ca19652d8f1571d08a857b14a80565f9ce8700d49c6"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-rain-garden.json",
+      "bytes": 27383,
+      "sha256": "694fb27a5514a4f04d3c91fa851f18f03ce91c6b38121b3fe055439353040ec7"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-white-wards.jpg",
+      "bytes": 46631,
+      "sha256": "0d919683fce77f92efcf7d9f1d6023e9ca1f8844640c4de393a86c50a5f70e1a"
+    },
+    {
+      "path": "affected-lens-refresh/ranks/zone-white-wards.json",
+      "bytes": 1855,
+      "sha256": "d8f9412646826e6ab630b0db4dca4d5d8b543f1e72d1d4111b1ac0913316c94e"
+    },
+    {
+      "path": "affected-lens-refresh/raster-owners.cpp",
+      "bytes": 4683,
+      "sha256": "484e81856e3e3fb36365cb35789f4e8509d200f1330c0f3305e3a27a7f419b0c"
+    },
+    {
+      "path": "affected-lens-refresh/raster-stream.mjs",
+      "bytes": 4447,
+      "sha256": "46fea61b33bbe9e0ae297ae0fc2a03f3bb587ebecddbd49c5b060137940bb532"
+    },
+    {
+      "path": "affected-lens-refresh/selected-archived-lenses.json",
+      "bytes": 22761,
+      "sha256": "269f80e915923dbe116888662b0466e473df1542637778273b7f71d91627468b"
+    },
+    {
+      "path": "affected-lens-refresh/selection-receipt.json",
+      "bytes": 5815,
+      "sha256": "fad53ffc7c86a94789d326707f722d9ad7f7313a5ad170ffcb58a079903ece74"
+    },
+    {
+      "path": "affected-lens-refresh/source-receipt.json",
+      "bytes": 371783,
+      "sha256": "f24ecbbde15b048f5c4e422b6611e52d849957ef9294d819ce2e609e53446263"
+    },
+    {
+      "path": "build-impact-queue.py",
+      "bytes": 3991,
+      "sha256": "d0ad76e737c29c92145fd1fef0de4d62d779763ffdb0bf3bea52533b16eee45d"
+    },
+    {
+      "path": "candidate-native-coverage.json.gz",
+      "bytes": 256461,
+      "sha256": "3c9993b8b725606e824aee284c4740925d951ff6977d65ed5cbcf6d192018e6f"
+    },
+    {
+      "path": "collect-physical.mjs",
+      "bytes": 4220,
+      "sha256": "3956227bf0ff1f38be003e220fd9c3b639a99a1f936e9218bf7d835de5c86302"
+    },
+    {
+      "path": "collect.mjs",
+      "bytes": 4143,
+      "sha256": "306e6e0e50431c6d149beb37bc3a643af0b5fe518287713575d1622530de22f7"
+    },
+    {
+      "path": "cumulative-coverage.py",
+      "bytes": 9629,
+      "sha256": "4c5738c98e631cbb435f3f96b0441efc2b1c02894ad1123c35e7a24768f4caaf"
+    },
+    {
+      "path": "cumulative-input-receipt.json",
+      "bytes": 32529,
+      "sha256": "8add29312dbe9e15d4d5efb778b310a94870d2061506bce30771787f09e08a20"
+    },
+    {
+      "path": "cumulative-summary.json",
+      "bytes": 1555,
+      "sha256": "c01b0b8bdd629a8bd4eca9457ad55b3b7636b84de7d9b37200fe4dfa7f6fd1ef"
+    },
+    {
+      "path": "current-native-ledger.mjs",
+      "bytes": 1919,
+      "sha256": "fae059995eb4131d7686f0e3f8282945968aa9e4d87994a87f0ab137999d390f"
+    },
+    {
+      "path": "current-native-receipt.json",
+      "bytes": 54418,
+      "sha256": "55c1d3e382f6b29b3a6cec16351b2828350b17c4916517dd1a0db1a70d4c817a"
+    },
+    {
+      "path": "current-rank-unjoined.json.gz",
+      "bytes": 22,
+      "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f"
+    },
+    {
+      "path": "derive-carved-native-children.mjs",
+      "bytes": 815,
+      "sha256": "24fb7cdeafb9a8beab83235926e641baa4e1938c2ea64feae80bc2aa725352ef"
+    },
+    {
+      "path": "dragon-gate-porch-lineage.json",
+      "bytes": 1952,
+      "sha256": "00e6022c1c1d1e17571be481b42ef443c7cc9080646ceee66c99de4108899b21"
+    },
+    {
+      "path": "front-register.mjs",
+      "bytes": 16088,
+      "sha256": "190c8db9e5aeb6b49544ae397c524079cbac7307a4c5dfb5827e68c4863d5651"
+    },
+    {
+      "path": "glb-independent.json",
+      "bytes": 18094,
+      "sha256": "2428e2b161e1720f0cfbee72bb2ecb473c73a88115befbda38b26118a470ee5d"
+    },
+    {
+      "path": "glb-prior-nondup-receipt.json",
+      "bytes": 340,
+      "sha256": "5f58d00bec77ecf991d9ab62116b23145e41695e1ff7aba2a911fda3ceb91d23"
+    },
+    {
+      "path": "hooks.mjs",
+      "bytes": 4250,
+      "sha256": "f6cde34c6b475bf356133ee904ad2ce656b56607e7a65eb39435ff7a929d2a2a"
+    },
+    {
+      "path": "hour18-native-fit-independent.json",
+      "bytes": 1045,
+      "sha256": "3fb1ddc9667701af5445b0ffac4e37f6190efa39947a8503e2ad1af088e24002"
+    },
+    {
+      "path": "housing-coverage-by-location.csv",
+      "bytes": 2836,
+      "sha256": "7ac82f6cf738be35246f11ce7e30a58fb856dafd5ee2c0cc7a64727866abf8b5"
+    },
+    {
+      "path": "housing-lineage-audit.mjs",
+      "bytes": 3619,
+      "sha256": "8dd2c7c9fa11d0b19b6b1fcec00eff7b09ab0fabd0345863743cbedfead18c78"
+    },
+    {
+      "path": "latest-main-parity-preflight.json",
+      "bytes": 3330,
+      "sha256": "9368a365a04b11a031fa8c408c08fd7944aea857517a7ce6db0f1ca01cc4d4fa"
+    },
+    {
+      "path": "legacy-owner-holds.py",
+      "bytes": 4389,
+      "sha256": "17496fd161f845a9db9c311f1b49173410b02a13901bdff663b96103f35d4a5c"
+    },
+    {
+      "path": "native.mjs",
+      "bytes": 2498,
+      "sha256": "bac17910a36d17e26b0ebc64a2efde0160e56583f4d5ecbe8e623c0ad052d222"
+    },
+    {
+      "path": "prior-rank-rejoin.json.gz",
+      "bytes": 180761,
+      "sha256": "c1bcd2572105813124df0b49ef408b643693ab8a899a0bd04f854448a27cc456"
+    },
+    {
+      "path": "prior-selected-owner-holds-receipt.json",
+      "bytes": 22923,
+      "sha256": "625c5c5eac77754027cc03f7e786ce3b6acdbe0569ea01f0c3c5c3119cb69709"
+    },
+    {
+      "path": "prior-selected-owner-holds.json.gz",
+      "bytes": 27485,
+      "sha256": "5a59d76921353d37fd3d6dd92fc08f4c120b9e8108d1579dd289810d20cd977b"
+    },
+    {
+      "path": "rank-68-lens-summary.json",
+      "bytes": 10005,
+      "sha256": "d510fc09efafee18ea7c9973720fe9be271b13523911a533da17d93c2c661385"
+    },
+    {
+      "path": "ranked-remaining-68-lens-owners.json.gz",
+      "bytes": 64181,
+      "sha256": "824508130280507bb2b41fd08aa83d9532b14c9c83cbd3d6969ec5c3048e6059"
+    },
+    {
+      "path": "recorded-view-audit/advisory-recorded-rejoin-summary.json",
+      "bytes": 1479,
+      "sha256": "cadcf68f28d4c456427ef94cae4308d4c705605f2d572f8e105abc87d18bda0f"
+    },
+    {
+      "path": "recorded-view-audit/advisory-recorded-remaining-owners.json.gz",
+      "bytes": 17802,
+      "sha256": "9342d45a69598c10ea2ec9eec7651246c13e5c98e8ed793467b7843bfa769226"
+    },
+    {
+      "path": "recorded-view-audit/advisory-recorded-top100.csv",
+      "bytes": 5706,
+      "sha256": "5769a134d7a135b5027aa7b58c67d39a582b4b8e61d391e32ad5dfd94bd3c720"
+    },
+    {
+      "path": "recorded-view-audit/current-native-ranked-rows.json.gz",
+      "bytes": 52166,
+      "sha256": "89d2815ec10464c557b958af52128f8f25518ac4207fabc70eb1bc61cd9eb170"
+    },
+    {
+      "path": "recorded-view-audit/current-rank-unjoined.json.gz",
+      "bytes": 22,
+      "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f"
+    },
+    {
+      "path": "recorded-view-audit/current-ranked-refs.json.gz",
+      "bytes": 26714,
+      "sha256": "9b98cc66316c5867820f4bc5a24c13cea81acadd4fb971c68805d608764e82cb"
+    },
+    {
+      "path": "recorded-view-audit/rank-historical-remap-held.json.gz",
+      "bytes": 22,
+      "sha256": "21947b02ead137acb20e602e9448c7c453b2836d1a755aadd5e1c61ecd2eb034"
+    },
+    {
+      "path": "recorded-view-audit/rank-historical-remap-summary.json",
+      "bytes": 461,
+      "sha256": "d8cc6f0ba456b2d9c5762b7b748cf25e625e03b04c746ccf78ded97180fca442"
+    },
+    {
+      "path": "recorded-view-audit/rank-recorded-advisory.py",
+      "bytes": 7490,
+      "sha256": "07c8997350bf93be3ffaac3adb413bf7446bb6709ddf279119767adfaa2138e1"
+    },
+    {
+      "path": "recorded-view-audit/source-receipt.json",
+      "bytes": 90133,
+      "sha256": "259808ec541983d0c1ff945af0d869981b34e5fd118bd0909f8758635022776a"
+    },
+    {
+      "path": "remaining-68-lens.py",
+      "bytes": 7327,
+      "sha256": "bf0a9f152684d2ea83df629bb1abd0d01ffd759fa6c9cc554961a82a110fa697"
+    },
+    {
+      "path": "remap-rank-refs.py",
+      "bytes": 3430,
+      "sha256": "22f5d85c9d990e2351462bf9c7c60b375755971ec4f6e948ba40243e3f14b8d3"
+    },
+    {
+      "path": "source-world-delta.json",
+      "bytes": 9293,
+      "sha256": "7a5c35769bcf23f31f33198f78c19dce3a5581f0e97233981b32ef2a54f72aff"
+    },
+    {
+      "path": "stock-register-summary.json",
+      "bytes": 12175,
+      "sha256": "47649fd8436207d991bef93855c9c771a7674071e2fbe2994416cb863b12d203"
+    },
+    {
+      "path": "targets.json",
+      "bytes": 130661,
+      "sha256": "c9c32dbb965bdfe8122c643a4b9b3ca9f666cfd169f81a45f529523bb33dd729"
+    },
+    {
+      "path": "top100-impact-detail.csv",
+      "bytes": 36947,
+      "sha256": "8ca2e980961d6b7072890d5464b451124c4d3c90f0ac2a16038d2584c4314758"
+    },
+    {
+      "path": "top100-impact-detail.json",
+      "bytes": 133516,
+      "sha256": "b73d2570262fac562574e91a6af26414837fb4b01204a1f80cac301a61d4ddd9"
+    },
+    {
+      "path": "top100-uncovered-current.csv",
+      "bytes": 6111,
+      "sha256": "5d508ca415b06a87f6c8421bb297080d09c2473544a025e83c7af4f6fc9a6410"
+    },
+    {
+      "path": "verify-hour18-native-fits.py",
+      "bytes": 2034,
+      "sha256": "b52ae01b179093b974238d269833e1b66d9f48e07f76dc9f2af2b126b2e419bb"
+    },
+    {
+      "path": "verify_glbs.py",
+      "bytes": 4172,
+      "sha256": "759eb4d8c620c6fd3c8e0a90cfb6423f5216ac40e0ab444d48deef5b3a41c207"
+    }
+  ]
+}

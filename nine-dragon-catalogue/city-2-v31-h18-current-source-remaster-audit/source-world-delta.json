@@ -1,0 +1,271 @@
+{
+  "previousSource": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+  "currentSource": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+  "priorNativeRows": 19321,
+  "currentNativeRows": 19324,
+  "physicalNativeMeshRowsPreserved": 19320,
+  "nativeNthDrift": 17851,
+  "activePieceIndexDrift": 17851,
+  "flagsChanged": 0,
+  "missingOriginalIDs": [
+    "3390"
+  ],
+  "newDerivedIDs": [
+    "3390.0",
+    "3390.1",
+    "3390.2",
+    "3390.3"
+  ],
+  "removedRows": [
+    {
+      "key": [
+        "3390",
+        "3,3,5",
+        [
+          -14.2,
+          254.8,
+          94.4
+        ],
+        [
+          3.3,
+          4.8,
+          3.7
+        ],
+        "16c0740cfd20df3e856f8eec029b400be98adde9f742694a8684f7730d671957"
+      ],
+      "count": 1
+    }
+  ],
+  "addedRows": [
+    {
+      "key": [
+        "3390.1",
+        "3,3,5",
+        [
+          -15.085,
+          251.275,
+          94.4
+        ],
+        [
+          3.3,
+          1.275,
+          2.815
+        ],
+        "aaef680fb1870854aa47bd8b83483c0188a17e30a972c9412067f4879488cf6f"
+      ],
+      "count": 1
+    },
+    {
+      "key": [
+        "3390.2",
+        "3,3,5",
+        [
+          -10.815,
+          251.275,
+          94.4
+        ],
+        [
+          3.3,
+          1.275,
+          0.315
+        ],
+        "0218c3c5caf3cf11979146c43fd40b375caa90eb5f24a585e9212a2e36874a4b"
+      ],
+      "count": 1
+    },
+    {
+      "key": [
+        "3390.3",
+        "3,3,5",
+        [
+          -11.7,
+          251.275,
+          93.815
+        ],
+        [
+          2.715,
+          1.275,
+          0.57
+        ],
+        "b28c8d4d4ad61452c8d15a9047e161fac3e80c3c18948fc34363b5f979356ee9"
+      ],
+      "count": 1
+    },
+    {
+      "key": [
+        "3390.0",
+        "3,4,5",
+        [
+          -14.2,
+          256.075,
+          94.4
+        ],
+        [
+          3.3,
+          3.525,
+          3.7
+        ],
+        "03fc26e7e6e845e20fe7cded106def20471bf872405ba7bc9898b963535ad3d2"
+      ],
+      "count": 1
+    }
+  ],
+  "priorCandidateIntersectionAffected": {
+    "exact": [],
+    "physicalOnly": [],
+    "heldOnly": []
+  },
+  "originalRawRegisterByteParity": {
+    "groups.json.gz": {
+      "prior": "287630638306631eefd7e8c82d9cab1b75ff7a28480a9c68e2ae29371d131367",
+      "current": "287630638306631eefd7e8c82d9cab1b75ff7a28480a9c68e2ae29371d131367",
+      "same": true
+    },
+    "view-addresses-17.json.gz": {
+      "prior": "d2c5308534637382bac223a8ecfb6fc523aeb5cca728657d87ed7a5f26414d96",
+      "current": "d2c5308534637382bac223a8ecfb6fc523aeb5cca728657d87ed7a5f26414d96",
+      "same": true
+    },
+    "view-addresses-21.json.gz": {
+      "prior": "88c58cad2e52768c065f9024597acd49bae7185e1abda29910950cf319633079",
+      "current": "88c58cad2e52768c065f9024597acd49bae7185e1abda29910950cf319633079",
+      "same": true
+    },
+    "view-addresses-05.json.gz": {
+      "prior": "a4fc633702428354c952923771127d8106838441d96bea24b22015e7ac98af35",
+      "current": "a4fc633702428354c952923771127d8106838441d96bea24b22015e7ac98af35",
+      "same": true
+    },
+    "register-summary.json": {
+      "prior": "2081e23f7642c0962aaeb867048ab1ba945c200d629543709c578c82cca32089",
+      "current": "47649fd8436207d991bef93855c9c771a7674071e2fbe2994416cb863b12d203",
+      "same": false
+    },
+    "view-addresses-15.json.gz": {
+      "prior": "676a5ecda50a648715c680408722f8dde86120d16d15802192aefc2a174d6c3d",
+      "current": "676a5ecda50a648715c680408722f8dde86120d16d15802192aefc2a174d6c3d",
+      "same": true
+    },
+    "housing-blocks.json.gz": {
+      "prior": "8aa18e5980f2242457a085de2f4dc04aa48e87dc49ed061a44a6f4702aa76f07",
+      "current": "8aa18e5980f2242457a085de2f4dc04aa48e87dc49ed061a44a6f4702aa76f07",
+      "same": true
+    },
+    "view-addresses-02.json.gz": {
+      "prior": "51fdfc1c53748d009e28af3b8874d58a08b480886f77e4c7be0caeb3d880c676",
+      "current": "51fdfc1c53748d009e28af3b8874d58a08b480886f77e4c7be0caeb3d880c676",
+      "same": true
+    },
+    "view-addresses-11.json.gz": {
+      "prior": "97d73ac246595452b73ae655cdab7f5d1f5d6878b4951834caff23d3778cb05e",
+      "current": "97d73ac246595452b73ae655cdab7f5d1f5d6878b4951834caff23d3778cb05e",
+      "same": true
+    },
+    "sills.json": {
+      "prior": "23b01cd845d7504739f65f3898c3843c7d58c5b12d6cdb09147279d21779f39b",
+      "current": "5b555819b6b20f20c9558853f4963dc3582655a8e96a014a3eb68f02dcd8f374",
+      "same": false
+    },
+    "view-addresses-07.json.gz": {
+      "prior": "508c50ab6662ab96139210e0b2ffa7fac99191aaf96a6687948c3ff9440abde3",
+      "current": "508c50ab6662ab96139210e0b2ffa7fac99191aaf96a6687948c3ff9440abde3",
+      "same": true
+    },
+    "view-addresses-00.json.gz": {
+      "prior": "9a06cc9119252fa0e8c7e4869aae3c3198f4e15c1ba2a79442f9482dc7567e13",
+      "current": "9a06cc9119252fa0e8c7e4869aae3c3198f4e15c1ba2a79442f9482dc7567e13",
+      "same": true
+    },
+    "view-addresses-01.json.gz": {
+      "prior": "cc8becbf9eb724d483b265a7fb056072415644b68aa930bb23aa7e603e056353",
+      "current": "cc8becbf9eb724d483b265a7fb056072415644b68aa930bb23aa7e603e056353",
+      "same": true
+    },
+    "view-addresses-08.json.gz": {
+      "prior": "f359b7a5637cbe95fc247b7f3015ca87130cd9bc98662519434b2c46a48159ed",
+      "current": "f359b7a5637cbe95fc247b7f3015ca87130cd9bc98662519434b2c46a48159ed",
+      "same": true
+    },
+    "view-addresses-14.json.gz": {
+      "prior": "528ca6f5dd6aaa83994304bf4ef73080c729ae807cc46852098720abd13500fb",
+      "current": "528ca6f5dd6aaa83994304bf4ef73080c729ae807cc46852098720abd13500fb",
+      "same": true
+    },
+    "view-addresses-18.json.gz": {
+      "prior": "eee59c410108a60f503a684bbce54ac523bacfb9d02f9e57b4837ebdc8a3220b",
+      "current": "eee59c410108a60f503a684bbce54ac523bacfb9d02f9e57b4837ebdc8a3220b",
+      "same": true
+    },
+    "view-addresses-09.json.gz": {
+      "prior": "12d05100c11cd41ba3e0eb2f3ceecfed4e9146d031dbeb4de53003af8f1f126e",
+      "current": "12d05100c11cd41ba3e0eb2f3ceecfed4e9146d031dbeb4de53003af8f1f126e",
+      "same": true
+    },
+    "view-addresses-06.json.gz": {
+      "prior": "549593e233dfe55618859f396938c8ed73aeb3c294eb26c5b204609e408db609",
+      "current": "549593e233dfe55618859f396938c8ed73aeb3c294eb26c5b204609e408db609",
+      "same": true
+    },
+    "face-register.csv.gz": {
+      "prior": "c76cfd6f2dd72afead4d4bd068e5b1a4d44628755388b0738ea70ff3147db708",
+      "current": "c76cfd6f2dd72afead4d4bd068e5b1a4d44628755388b0738ea70ff3147db708",
+      "same": true
+    },
+    "view-addresses-16.json.gz": {
+      "prior": "de1e10d99baaf5b458ef99499abb1a5e397e918aa5df03f1a45a9db4743d78e2",
+      "current": "de1e10d99baaf5b458ef99499abb1a5e397e918aa5df03f1a45a9db4743d78e2",
+      "same": true
+    },
+    "view-addresses-12.json.gz": {
+      "prior": "fc803685142fb192f803227daf0f5e697e0a28de15f69f075e829195822b326d",
+      "current": "fc803685142fb192f803227daf0f5e697e0a28de15f69f075e829195822b326d",
+      "same": true
+    },
+    "view-addresses-19.json.gz": {
+      "prior": "335be975d81bc7b0cafb67f09aea67fa33642fbee252c739cabeb7083936aac4",
+      "current": "335be975d81bc7b0cafb67f09aea67fa33642fbee252c739cabeb7083936aac4",
+      "same": true
+    },
+    "view-addresses-13.json.gz": {
+      "prior": "e2bb33e5184a86319b3c011bb0c78595b920a5667b1c3fbdc61cdac796901469",
+      "current": "e2bb33e5184a86319b3c011bb0c78595b920a5667b1c3fbdc61cdac796901469",
+      "same": true
+    },
+    "cells.json": {
+      "prior": "b364b481749f63341fc380b288609aafbedcb020c24e12e76f30e92bf6d02f6b",
+      "current": "b364b481749f63341fc380b288609aafbedcb020c24e12e76f30e92bf6d02f6b",
+      "same": true
+    },
+    "view-manifest.json": {
+      "prior": "e384a7d5672f684f25f1f8304e352108d36b0326d19ea4980d70538cb8d121e0",
+      "current": "e384a7d5672f684f25f1f8304e352108d36b0326d19ea4980d70538cb8d121e0",
+      "same": true
+    },
+    "view-addresses-04.json.gz": {
+      "prior": "a5626aa3ad079fa0b2d9fd0104b12242ab537d0ae0f7508a72f91bf48075aea8",
+      "current": "a5626aa3ad079fa0b2d9fd0104b12242ab537d0ae0f7508a72f91bf48075aea8",
+      "same": true
+    },
+    "view-addresses-20.json.gz": {
+      "prior": "185a358b3632922d12907769752a308ddf4d4c670ff286b44eb974666d793021",
+      "current": "185a358b3632922d12907769752a308ddf4d4c670ff286b44eb974666d793021",
+      "same": true
+    },
+    "view-addresses-10.json.gz": {
+      "prior": "907185c455dfe1d343d010764eac375cddfec88bf442a342a0bef27c698f34e8",
+      "current": "907185c455dfe1d343d010764eac375cddfec88bf442a342a0bef27c698f34e8",
+      "same": true
+    },
+    "view-addresses-03.json.gz": {
+      "prior": "58adf378866717b7a875bb42d41df3cc391c48e8badeaa636079a3155b1f1dac",
+      "current": "58adf378866717b7a875bb42d41df3cc391c48e8badeaa636079a3155b1f1dac",
+      "same": true
+    },
+    "top-housing-groups.csv": {
+      "prior": "3441cd09149b13caf34517e1c79c5e092e9ac6a3e11f5b262ec613fc31f928f4",
+      "current": "3441cd09149b13caf34517e1c79c5e092e9ac6a3e11f5b262ec613fc31f928f4",
+      "same": true
+    }
+  },
+  "scope": "Actual native source exact physical geometry mesh SHA and complete duplicate flag multisets, global mutable nth/index drift due new porch carve; prior guarded model owners unaffected. Four new derived child pieces held from candidate admission; no new housing count. Source worker archive unchanged, no actual gameplay."
+}

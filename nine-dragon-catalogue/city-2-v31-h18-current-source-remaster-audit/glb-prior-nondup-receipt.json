@@ -1,0 +1,9 @@
+{
+  "currentCount": 40,
+  "currentDistinctNormalized": 40,
+  "priorFiles": 339,
+  "priorDistinctNormalized": 339,
+  "normalizedOverlap": [],
+  "binaryOverlap": [],
+  "scope": "Independent complete GLB normalized geometry hashes across parsable earlier H10-H17 root ledgers. Per-package validators compare extended prior sets separately."
+}

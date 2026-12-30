@@ -1,0 +1,751 @@
+{
+  "scope": "Known deeb975 cityWalls FAR concrete only: original source high endpoint verified, tall>=1.2m admitted saturates original stands. Candidate nonflat triangles constant-high checked in packed native bytes. Perspective analytical CPU gradient at projected vertices/centroids of nondegenerate overlapping-frustum source-lens triangles. No actual GPU fwidth, visibility, clipping or runtime proof; unknown material/near phase held.",
+  "concreteOwners": 10,
+  "sourceStandingUpperThresholdM": 0.7,
+  "candidateHeightDerivativeThresholdMPerPixel": 7e-07,
+  "testedProjectionTriangleInstances": 44421,
+  "testedProjectionSamples": 177684,
+  "minimumIdealSampledWorldYDerivativeMPerPixel": 0.03185599983307962,
+  "records": [
+    {
+      "piece": "22393",
+      "stockHeightM": 4.1,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 2480,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 2480,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.44324065780886857,
+          "samples": 9920,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 2480,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.08296874436798092,
+          "samples": 9920,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 2480,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.18277700152353785,
+          "samples": 9920,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22404",
+      "stockHeightM": 4.1,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 2480,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 2480,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.44871000633124586,
+          "samples": 9920,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 2480,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.08006908047397814,
+          "samples": 9920,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 2480,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.17728408433581228,
+          "samples": 9920,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "45166",
+      "stockHeightM": 16.667,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1680,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1680,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 1.0655680222750656,
+          "samples": 6720,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 1680,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5610980661909425,
+          "samples": 6720,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "45167",
+      "stockHeightM": 16.677000000000003,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1680,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1680,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 1.0618791981814124,
+          "samples": 6720,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 1680,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5563714216393459,
+          "samples": 6720,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "45165",
+      "stockHeightM": 17.167,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1200,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1200,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 1.069107959596926,
+          "samples": 4800,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 1107,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.36272658208352804,
+          "samples": 4428,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 1200,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5643875222584093,
+          "samples": 4800,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "45158",
+      "stockHeightM": 16.667,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1680,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1680,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 1.0707558044089949,
+          "samples": 6720,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 378,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3881618375090462,
+          "samples": 1512,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 1680,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5612191475119664,
+          "samples": 6720,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "45157",
+      "stockHeightM": 17.167,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1200,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1200,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 1.0742479422214155,
+          "samples": 4800,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 1200,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3675162150405369,
+          "samples": 4800,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 1200,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5645092913813134,
+          "samples": 4800,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22491",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1817,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1817,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5349928469445898,
+          "samples": 7268,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22503",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 2633,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 2633,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6544858638884953,
+          "samples": 10532,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 662,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03185599983307962,
+          "samples": 2648,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "20694",
+      "stockHeightM": 18.1,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 2288,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 2288,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.9698037173175084,
+          "samples": 9152,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 2288,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.2547484656001512,
+          "samples": 9152,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 2288,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.46896655285494626,
+          "samples": 9152,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/bridges",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-train-bridge-798",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-masks-183",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-tea-terraces-6781",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-302",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-443",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-zone-station-road-2669",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/station-road",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "zone/tea-terraces",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    }
+  ]
+}

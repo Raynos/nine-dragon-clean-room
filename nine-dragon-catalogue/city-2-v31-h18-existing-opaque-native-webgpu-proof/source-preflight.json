@@ -1,0 +1,304 @@
+{
+  "currentSourcePin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+  "verifiedCurrentModules": 37,
+  "scope": "Exact byte mirror from current git source; actual compiled module ids must be reverified after Vite build. No game changes.",
+  "priorH16Changed": [],
+  "rows": [
+    {
+      "path": "pages/city/facade.ts",
+      "currentGit": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "actualBlob": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "priorH16Git": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "pages/city/fronts.ts",
+      "currentGit": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "actualBlob": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "priorH16Git": "a9ec57be7b6805ee30e13d4672788abd23f5c7fb",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "pages/city/letters.ts",
+      "currentGit": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "actualBlob": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "priorH16Git": "ec6f3eea7e8d2bfa0274c25eafa0ade2a483a615",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "pages/city/look.ts",
+      "currentGit": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "actualBlob": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "priorH16Git": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "pages/city/tenement.ts",
+      "currentGit": "dcb90911edbf422e97573268b0981baff6698209",
+      "actualBlob": "dcb90911edbf422e97573268b0981baff6698209",
+      "priorH16Git": "dcb90911edbf422e97573268b0981baff6698209",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/actors/camera.ts",
+      "currentGit": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "actualBlob": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "priorH16Git": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/actors/steady.ts",
+      "currentGit": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "actualBlob": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "priorH16Git": "f56c51df46d3d2d241f500a0b7e07385e12c7476",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/core/canvas-roof.ts",
+      "currentGit": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "actualBlob": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "priorH16Git": "56c06a2eed61b8768587370714d4db5362f06d6e",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/core/ends.ts",
+      "currentGit": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "actualBlob": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "priorH16Git": "d0b0c03f1d5826963633a9df7f568a31454c7ec6",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/core/frees.ts",
+      "currentGit": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "actualBlob": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "priorH16Git": "8686df44282ff8b9364eb72cb49c3b8b00a9d128",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/core/hook.ts",
+      "currentGit": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "actualBlob": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "priorH16Git": "eaf1e087056650d9d263d8ddf7c778bfb5157d65",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/core/physics.ts",
+      "currentGit": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "actualBlob": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "priorH16Git": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/core/place.ts",
+      "currentGit": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "actualBlob": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "priorH16Git": "6e7275846b922aa952e94df876b35d3ae3e8776c",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/core/rng.ts",
+      "currentGit": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "actualBlob": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "priorH16Git": "c16818ff9e9792ac1c5f1cd24818b09c82797258",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/core/space.ts",
+      "currentGit": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "actualBlob": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "priorH16Git": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/core/world-stamp.ts",
+      "currentGit": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "actualBlob": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "priorH16Git": "a30144bfbc5bc3798b4bfce8e4deb8b2c323f6c3",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/draw/bounds.ts",
+      "currentGit": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "actualBlob": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "priorH16Git": "ec6d11777e657e7bf7b9b2c289536a252841c252",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/draw/in-cube.ts",
+      "currentGit": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "actualBlob": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "priorH16Git": "a927f4a4e18f5785a66ffe89a549da8ff422e8af",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/draw/indexed.ts",
+      "currentGit": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "actualBlob": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "priorH16Git": "e26af7da61b7120cd0d259301b86f76c62a1a25f",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/draw/one-build.ts",
+      "currentGit": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "actualBlob": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "priorH16Git": "1acc7757ac2e367bd37b140e58034ab9309854b0",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/draw/shared.ts",
+      "currentGit": "405ed347872805010078f630154c1599fb0cf1ec",
+      "actualBlob": "405ed347872805010078f630154c1599fb0cf1ec",
+      "priorH16Git": "405ed347872805010078f630154c1599fb0cf1ec",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/draw/uploaded.ts",
+      "currentGit": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "actualBlob": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "priorH16Git": "ed4c7a2eae8cf043d93118a622978afb8fe2d26d",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/draw/wall-tiles.ts",
+      "currentGit": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "actualBlob": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "priorH16Git": "31d51bfb78f0e7b0e3d8602e63a143055076da27",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/draw/whole.ts",
+      "currentGit": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "actualBlob": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "priorH16Git": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/look/common.ts",
+      "currentGit": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "actualBlob": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "priorH16Git": "79229b967aa38b69b78de6c27369239f6a0310c9",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/look/letters/signs.css",
+      "currentGit": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "actualBlob": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "priorH16Git": "ef6db4a7040768f9f611b73f0a36d260de87491f",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/look/light/reflections.ts",
+      "currentGit": "37bf470b1366c038ba81c775366e505383b928e5",
+      "actualBlob": "37bf470b1366c038ba81c775366e505383b928e5",
+      "priorH16Git": "37bf470b1366c038ba81c775366e505383b928e5",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/look/noise.ts",
+      "currentGit": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "actualBlob": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "priorH16Git": "f55d9e709bc585042e9fb6ecd3ec7b695d52562d",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/look/price.ts",
+      "currentGit": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "actualBlob": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "priorH16Git": "b75099febb867d097e60e2fa58df013654b5e53c",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/look/signs.ts",
+      "currentGit": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "actualBlob": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "priorH16Git": "4e8c3227c07824aaead9ea50ddd29be50d4038a2",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/look/tsl.ts",
+      "currentGit": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "actualBlob": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "priorH16Git": "2da30ae8a44017d33bd47e2bb40007bc50183319",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/metrics.ts",
+      "currentGit": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "actualBlob": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "priorH16Git": "86090ed4ae8a7b5f393e552f06431f1699c27961",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/page/cells.ts",
+      "currentGit": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "actualBlob": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "priorH16Git": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/page/draw.ts",
+      "currentGit": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "actualBlob": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "priorH16Git": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/page/land.ts",
+      "currentGit": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "actualBlob": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "priorH16Git": "10c046bb77e400b8d1b5d5519218faa576be5ab8",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/page/pieces.ts",
+      "currentGit": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "actualBlob": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "priorH16Git": "7c2a366cee637742da8f861f1ac6623fa6ca3cb8",
+      "sameAsH16": true,
+      "exactCurrent": true
+    },
+    {
+      "path": "src/page/rock.ts",
+      "currentGit": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "actualBlob": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "priorH16Git": "6ba5d18aa33769c8477d86c7e7144c0a84d93313",
+      "sameAsH16": true,
+      "exactCurrent": true
+    }
+  ]
+}

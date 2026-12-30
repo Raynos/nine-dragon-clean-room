@@ -1,0 +1,115 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 336,
+  "sourceFaces": 84,
+  "oldFullStripCandidateTriangles": 17558,
+  "newConstrainedCandidateTriangles": 7704,
+  "actualNonPlanarGuardRectangleChecks": 708738,
+  "designs": {
+    "11-upper-sixm-phase68-pier-cassette": {
+      "sourceFaces": 8,
+      "geometryCandidates": 0,
+      "pockets": 0,
+      "candidateTriangles": 16,
+      "candidateVertices": 32,
+      "pocketM2": 0
+    },
+    "06-court-long-terrace-spines": {
+      "sourceFaces": 8,
+      "geometryCandidates": 7,
+      "pockets": 45,
+      "candidateTriangles": 1086,
+      "candidateVertices": 572,
+      "pocketM2": 127.75497556034486
+    },
+    "07-court-wide-mid-rise": {
+      "sourceFaces": 4,
+      "geometryCandidates": 2,
+      "pockets": 2,
+      "candidateTriangles": 56,
+      "candidateVertices": 40,
+      "pocketM2": 1.6559677715449372
+    },
+    "02-upper-short-service-fascias": {
+      "sourceFaces": 8,
+      "geometryCandidates": 4,
+      "pockets": 14,
+      "candidateTriangles": 352,
+      "candidateVertices": 200,
+      "pocketM2": 23.48408650870275
+    },
+    "01-upper-compact-mid-floor-jambs": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 8,
+      "candidateTriangles": 192,
+      "candidateVertices": 112,
+      "pocketM2": 20.241958081164277
+    },
+    "12-upper-broad-phase68-base-belt": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 13,
+      "candidateTriangles": 424,
+      "candidateVertices": 224,
+      "pocketM2": 33.59225210382098
+    },
+    "05-court-tall-rainscreen-bands": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 54,
+      "candidateTriangles": 1706,
+      "candidateVertices": 896,
+      "pocketM2": 172.3597693732321
+    },
+    "03-upper-long-gallery-housing": {
+      "sourceFaces": 12,
+      "geometryCandidates": 5,
+      "pockets": 11,
+      "candidateTriangles": 376,
+      "candidateVertices": 224,
+      "pocketM2": 24.319364330300054
+    },
+    "04-upper-tall-narrow-gallery": {
+      "sourceFaces": 8,
+      "geometryCandidates": 4,
+      "pockets": 17,
+      "candidateTriangles": 558,
+      "candidateVertices": 304,
+      "pocketM2": 38.07452891228209
+    },
+    "09-upper-phase72-crown-raincap": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 29,
+      "candidateTriangles": 936,
+      "candidateVertices": 480,
+      "pocketM2": 84.46320262700429
+    },
+    "10-upper-tall-phase68-pilaster-shafts": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 26,
+      "candidateTriangles": 840,
+      "candidateVertices": 432,
+      "pocketM2": 81.4614385870989
+    },
+    "13-upper-phase68-mid-floor-reveals": {
+      "sourceFaces": 8,
+      "geometryCandidates": 5,
+      "pockets": 17,
+      "candidateTriangles": 410,
+      "candidateVertices": 236,
+      "pocketM2": 35.75240302483933
+    },
+    "08-upper-phase64-high-gallery": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 31,
+      "candidateTriangles": 752,
+      "candidateVertices": 388,
+      "pocketM2": 117.80383428203234
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Retained profile surfaces share pocket edges; no gameplay integration."
+}

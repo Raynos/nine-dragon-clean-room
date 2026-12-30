@@ -1,0 +1,90 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-tin-awning-lapped-dripline.glb",
+      "triangles": 4224,
+      "meshes": 4,
+      "sha256": "2fda9032f60e4aca27cfb22a6bf05bba35dc8947229b9abbf344cc5dea990145"
+    },
+    {
+      "file": "02-span-closed-diamond-web.glb",
+      "triangles": 3744,
+      "meshes": 4,
+      "sha256": "fd7ffc199b2e3d363d38eb8a47c73116763f42b39c11d2d087dbceaabcde6dd5"
+    },
+    {
+      "file": "03-long-span-chevron-box-web.glb",
+      "triangles": 4512,
+      "meshes": 4,
+      "sha256": "c6b2e3b12a6d39a7b8e809788fb023a26571f25e2eb50dbfdd6ba385fcb72f01"
+    },
+    {
+      "file": "04-housing-ledge-folded-bracket.glb",
+      "triangles": 3120,
+      "meshes": 4,
+      "sha256": "20ac76e4c7199597ba1c3db55abe0635b69a00270dd2108396fb458dda44ba18"
+    },
+    {
+      "file": "05-long-balcony-double-rib.glb",
+      "triangles": 3792,
+      "meshes": 4,
+      "sha256": "97fe8a5493b16b47a02678b61dc15a998a0a7321c592ebe4ac16ce8e611ec138"
+    },
+    {
+      "file": "06-return-balcony-radial-bays.glb",
+      "triangles": 2160,
+      "meshes": 4,
+      "sha256": "46477e2f6f07c802233ba1cc3935047372af1f76d18802a52134ba84591e14de"
+    },
+    {
+      "file": "07-slab-low-profile-cantilever.glb",
+      "triangles": 3552,
+      "meshes": 4,
+      "sha256": "26b509c63a43e9a299b8537183f8f8d8b6a9229acb30ffc77d6cfd6833b5eb8d"
+    },
+    {
+      "file": "08-slab-deep-transfer-grillage.glb",
+      "triangles": 3218,
+      "meshes": 4,
+      "sha256": "6c16b9e16253853ab180d097390d31ecf944f14434417083e813721ec8c1ab08"
+    },
+    {
+      "file": "09-apartment-opaque-service-band.glb",
+      "triangles": 2784,
+      "meshes": 3,
+      "sha256": "d075d174db437e1364d25ae8fb7fb702bf84d95c641d2bf49bc7948834a3c4d6"
+    },
+    {
+      "file": "10-blade-pier-step-collars.glb",
+      "triangles": 1792,
+      "meshes": 3,
+      "sha256": "b8599a685ee1d550bfb4283710787ac1dba54303f9ff8e46742fe83d94e9c008"
+    },
+    {
+      "file": "11-mezzanine-edge-bearing.glb",
+      "triangles": 3218,
+      "meshes": 4,
+      "sha256": "bb41b4664b8350d9597c3c722ab81de70723ba77f4bbad30579b84cb5cad3155"
+    },
+    {
+      "file": "12-platform-paired-compression-bays.glb",
+      "triangles": 4118,
+      "meshes": 3,
+      "sha256": "64a2f98d8f15a59836e1ba1f6deb32135008cdd61f39646e275e840099a037f8"
+    },
+    {
+      "file": "13-service-podium-cast-parapet.glb",
+      "triangles": 2208,
+      "meshes": 3,
+      "sha256": "0bebfee66ee61c5f16cae3314dbfbec62d6793e6f5927737af96615d58a30879"
+    },
+    {
+      "file": "14-upright-stair-support-plinth.glb",
+      "triangles": 2464,
+      "meshes": 3,
+      "sha256": "f4683a3c402c988657341ced2e552f9d7dd29afe88a223b1670c49a9af1da3c8"
+    }
+  ],
+  "validGLBs": 14
+}

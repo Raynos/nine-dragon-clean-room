@@ -1,0 +1,530 @@
+[
+  {
+    "file": "06-court-long-terrace-spines.glb",
+    "faceId": 6,
+    "source": {
+      "piece": "20714",
+      "row": 258725,
+      "activePieceIndex": 20522,
+      "group": "2153",
+      "cell": "1,5,1",
+      "center": [
+        -158.68,
+        338.85,
+        -183.551
+      ],
+      "half": [
+        4.65,
+        13.85,
+        5.067
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.69842153100173,
+        "z": 0,
+        "w": 0.7156866388533459
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 147,
+        "pitch": 2.9
+      },
+      "meshHash": "a3304493a277278ea97fe2f851b83972d5d77b15c5971db64aa139b215ddd062",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 5
+    },
+    "design": "06-court-long-terrace-spines",
+    "triangles": 218,
+    "vertices": 654,
+    "sha256": "f47cb24adc0fcae042addd2bac832c2ef3bae7c50ec3d672aeb3b8b02bf7e72d"
+  },
+  {
+    "file": "07-court-wide-mid-rise.glb",
+    "faceId": 12,
+    "source": {
+      "piece": "20720",
+      "row": 258731,
+      "activePieceIndex": 20528,
+      "group": "2156",
+      "cell": "1,5,1",
+      "center": [
+        -158.765,
+        333.75,
+        -151.371
+      ],
+      "half": [
+        6.4,
+        8.75,
+        5.2315
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 244,
+        "pitch": 2.9
+      },
+      "meshHash": "74ef56728d51d093b085e37415477200f526c5ef1a93f76aef520afeb58d00a5",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 56
+    },
+    "design": "07-court-wide-mid-rise",
+    "triangles": 26,
+    "vertices": 78,
+    "sha256": "76f55685eb2beee46ebb7a4a86f5482a3112c48496f828221d836bbd84e80791"
+  },
+  {
+    "file": "02-upper-short-service-fascias.glb",
+    "faceId": 17,
+    "source": {
+      "piece": "19474",
+      "row": 257160,
+      "activePieceIndex": 19290,
+      "group": "2091",
+      "cell": "4,5,3",
+      "center": [
+        54.618,
+        341,
+        -54.6
+      ],
+      "half": [
+        2.674999999999997,
+        3.25,
+        3.1499999999999986
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 1,
+      "paint": {
+        "as": 71,
+        "tint": 119,
+        "pitch": 2.9
+      },
+      "meshHash": "9fd1902e4729a42146545418e63b7c8a3036e3a609a46637dce62521695536af",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 60
+    },
+    "design": "02-upper-short-service-fascias",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "637ad08f3ee2a68e1e603144f8b67a0cd0a75ea97bc686497b46c4d5ec911ede"
+  },
+  {
+    "file": "01-upper-compact-mid-floor-jambs.glb",
+    "faceId": 20,
+    "source": {
+      "piece": "19485",
+      "row": 257171,
+      "activePieceIndex": 19301,
+      "group": "2102",
+      "cell": "1,5,2",
+      "center": [
+        -133.538,
+        342.5,
+        -67.4
+      ],
+      "half": [
+        3.575,
+        4.75,
+        3.15
+      ],
+      "rot": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "w": 6.123233995736766e-17
+      },
+      "face": 0,
+      "paint": {
+        "as": 71,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "a6b43d1bf6ea17fcedd002a3850e5a6697d4da66a0d65a00bbee9627bd0fad97",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 216
+    },
+    "design": "01-upper-compact-mid-floor-jambs",
+    "triangles": 50,
+    "vertices": 150,
+    "sha256": "62ebeab8eb5e5270998ac5847d1ad538e5f3ef0825dd1397547b437804b98cb7"
+  },
+  {
+    "file": "12-upper-broad-phase68-base-belt.glb",
+    "faceId": 30,
+    "source": {
+      "piece": "20698",
+      "row": 258709,
+      "activePieceIndex": 20506,
+      "group": "2552",
+      "cell": "1,5,2",
+      "center": [
+        -149.905,
+        328.3,
+        -84.411
+      ],
+      "half": [
+        4.45,
+        3.3,
+        3.6
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6802476714909188,
+        "z": 0,
+        "w": 0.7329823363705179
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 239,
+        "pitch": 2.9
+      },
+      "meshHash": "e4de4dda3d8ed7971dc92079170c75282bc49488af04690f623446b62ea70773",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 221
+    },
+    "design": "12-upper-broad-phase68-base-belt",
+    "triangles": 130,
+    "vertices": 390,
+    "sha256": "2a9da1c6da7a1122360ce66786c2d8db554667ac21bbdc17b344d60d778878d0"
+  },
+  {
+    "file": "05-court-tall-rainscreen-bands.glb",
+    "faceId": 33,
+    "source": {
+      "piece": "20730",
+      "row": 258741,
+      "activePieceIndex": 20538,
+      "group": "2161",
+      "cell": "1,5,2",
+      "center": [
+        -162.661,
+        338.85,
+        -92.749
+      ],
+      "half": [
+        3.9,
+        13.85,
+        4.8305
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7183266764810811,
+        "z": 0,
+        "w": 0.6957059622107922
+      },
+      "face": 1,
+      "paint": {
+        "as": 68,
+        "tint": 147,
+        "pitch": 2.9
+      },
+      "meshHash": "bfe7f98739b93d1af974ee9c9245fa9730b14ac27adac12d5c3456b137840488",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 76
+    },
+    "design": "05-court-tall-rainscreen-bands",
+    "triangles": 386,
+    "vertices": 1158,
+    "sha256": "306f775da22bc5d599df8951e214e058271f1a7502a5e9a23c23419d7a05c274"
+  },
+  {
+    "file": "03-upper-long-gallery-housing.glb",
+    "faceId": 48,
+    "source": {
+      "piece": "19491",
+      "row": 257176,
+      "activePieceIndex": 19306,
+      "group": "2108",
+      "cell": "2,5,2",
+      "center": [
+        -69.554,
+        341,
+        -67.4
+      ],
+      "half": [
+        4.875,
+        3.25,
+        3.15
+      ],
+      "rot": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "w": 6.123233995736766e-17
+      },
+      "face": 0,
+      "paint": {
+        "as": 71,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "befad7fe051bf8c6480ef2c293e9aa97fe01e3b326fc7bbdde42fbfb45648c08",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 78
+    },
+    "design": "03-upper-long-gallery-housing",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "7e385cdcb49a888e59e35914f8a2e7fe9bbaeb92a897be874dfe654d054349d1"
+  },
+  {
+    "file": "04-upper-tall-narrow-gallery.glb",
+    "faceId": 60,
+    "source": {
+      "piece": "19501",
+      "row": 257186,
+      "activePieceIndex": 19316,
+      "group": "2118",
+      "cell": "6,5,2",
+      "center": [
+        129.127,
+        344,
+        -67.4
+      ],
+      "half": [
+        2.675,
+        6.25,
+        3.15
+      ],
+      "rot": {
+        "x": 0,
+        "y": 1,
+        "z": 0,
+        "w": 6.123233995736766e-17
+      },
+      "face": 0,
+      "paint": {
+        "as": 71,
+        "tint": 28,
+        "pitch": 2.9
+      },
+      "meshHash": "cfa20c391b66864a0d6b7815aae5f6f301f1e43e6a682afc232238f0fce7a29c",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 242
+    },
+    "design": "04-upper-tall-narrow-gallery",
+    "triangles": 162,
+    "vertices": 486,
+    "sha256": "4fee707babdbf84c8ef919a063eafa2483c3db241ab3b5a545ed9b88bf146d77"
+  },
+  {
+    "file": "09-upper-phase72-crown-raincap.glb",
+    "faceId": 66,
+    "source": {
+      "piece": "22502",
+      "row": 261186,
+      "activePieceIndex": 22355,
+      "group": "2685",
+      "cell": "7,6,2",
+      "center": [
+        239.284,
+        405.75,
+        -76.962
+      ],
+      "half": [
+        5.034,
+        10.75,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9005199748138253,
+        "z": 0,
+        "w": 0.4348146443731024
+      },
+      "face": 4,
+      "paint": {
+        "as": 72,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "16aab2ef27eeb075701d6a24b56f7bbb5292ae181c24993d3046349308a01ea8",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 47
+    },
+    "design": "09-upper-phase72-crown-raincap",
+    "triangles": 226,
+    "vertices": 678,
+    "sha256": "ee3e1c4b23cf91e089ddf70d6daa43e645a3dea35933da66636fd66167828b99"
+  },
+  {
+    "file": "10-upper-tall-phase68-pilaster-shafts.glb",
+    "faceId": 70,
+    "source": {
+      "piece": "22431",
+      "row": 261115,
+      "activePieceIndex": 22284,
+      "group": "2672",
+      "cell": "7,4,5",
+      "center": [
+        214.249,
+        272.11,
+        72.251
+      ],
+      "half": [
+        4.65,
+        18.99000000000001,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.8739419328719168,
+        "z": 0,
+        "w": 0.48603034675635026
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "183950e53f3e1e7d43eebe961b2d5cadce86b55408a2f75faad577451305efe8",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 110
+    },
+    "design": "10-upper-tall-phase68-pilaster-shafts",
+    "triangles": 194,
+    "vertices": 582,
+    "sha256": "6e07249520d70c9efa08fb09ef3c88fe05e15df967a06882ce92447f3639a9fc"
+  },
+  {
+    "file": "13-upper-phase68-mid-floor-reveals.glb",
+    "faceId": 74,
+    "source": {
+      "piece": "20645",
+      "row": 258656,
+      "activePieceIndex": 20453,
+      "group": "2534",
+      "cell": "1,5,0",
+      "center": [
+        -145.976,
+        328.3,
+        -226.662
+      ],
+      "half": [
+        3.7,
+        3.3,
+        3.6
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7593848772977246,
+        "z": 0,
+        "w": 0.6506416895123766
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "17ae8ed48da2c5a131f5545fd962c7b17f0ccf3d6d74dc1c0579c233fe133540",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 203
+    },
+    "design": "13-upper-phase68-mid-floor-reveals",
+    "triangles": 122,
+    "vertices": 366,
+    "sha256": "87f90aa0d1cc9aefd52079b92ebedec673a2f0e1856aa05d82efe8248661ca7d"
+  },
+  {
+    "file": "08-upper-phase64-high-gallery.glb",
+    "faceId": 80,
+    "source": {
+      "piece": "22484",
+      "row": 261168,
+      "activePieceIndex": 22337,
+      "group": "2676",
+      "cell": "7,5,2",
+      "center": [
+        210.873,
+        344.75,
+        -68.173
+      ],
+      "half": [
+        3.426,
+        14.75,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.8588436959811425,
+        "z": 0,
+        "w": 0.5122377435073004
+      },
+      "face": 0,
+      "paint": {
+        "as": 64,
+        "tint": 100,
+        "pitch": 2.9
+      },
+      "meshHash": "fb8be0d8623bba577bc98522573833a9151ceb7b2e0dd194a231edc7bc0228cd",
+      "phase": 0,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 244
+    },
+    "design": "08-upper-phase64-high-gallery",
+    "triangles": 194,
+    "vertices": 582,
+    "sha256": "39233a9ca5b89534ae8c9765ad6c45e3d3459779f579fe4842a80a854c7729c1"
+  }
+]

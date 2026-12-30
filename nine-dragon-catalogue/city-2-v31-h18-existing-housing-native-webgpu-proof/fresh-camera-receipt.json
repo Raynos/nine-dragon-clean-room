@@ -1,0 +1,16 @@
+{
+  "currentPin": "deeb975c680333613f30cfe6c0f2aa09d0b401b5",
+  "routeLens": "Native actual SpringCamera and local Physics re-solve from current marked source",
+  "priorEyesExact": true,
+  "priorCameraHashes": [
+    "f807f30ba50ac22e3e5ba9ec04bfe91907a2fce750dda6c63ca08bce9b8678b5",
+    "296dd13a94be849f1d93223847317a91272c817f491b69adf1db6b0370eec71b"
+  ],
+  "fixedSource": "tools/media/shots/golden.js:10 (current exact Git blob)",
+  "lenses": [
+    "inspection/residual-2595",
+    "zone/still-pool",
+    "inspection/residual-1060",
+    "golden/whole-city"
+  ]
+}
