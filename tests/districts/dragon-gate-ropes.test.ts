@@ -5,6 +5,28 @@ import type { Vec } from '../../src/core/hook';
 const gap = (a: Vec, b: Vec) => Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
 const rest = { x: 0, y: 0, z: 0 };
 
+it('leaves both the descent and the climb clear between the upper swags', () => {
+  // Eye to chest on the portrait pullout, then the desktop return.
+  const glances = [
+    [{ x: 5.24, y: 244.44, z: 119.12 }, { x: 3.42, y: 244, z: 112.33 }],
+    [{ x: 3.62, y: 244.18, z: 118.79 }, { x: 1.47, y: 244.54, z: 113.59 }],
+  ] as const;
+  const lines = new Garlands();
+  let margin = Infinity;
+  for (let clock = 0; clock <= 330; clock++) {
+    lines.step(1/30);
+    for (const [a, b] of glances) {
+      const x = b.x - a.x, y = b.y - a.y, z = b.z - a.z;
+      for (const { body: p, size } of lines.all) {
+        const t = Math.max(0, Math.min(1, ((p.x-a.x)*x + (p.y-a.y)*y + (p.z-a.z)*z) / (x*x+y*y+z*z)));
+        const d = Math.hypot(p.x-a.x-x*t, p.y-a.y-y*t, p.z-a.z-z*t);
+        margin = Math.min(margin, d - .223*size);
+      }
+    }
+  }
+  expect(margin).toBeGreaterThan(.4);
+});
+
 it.each([20, 30, 60])('keeps the hooks where they were and both drops tight over a flying shoulder at %s Hz', hz => {
   const still = new Garlands(), over = new Garlands();
   const at = { x: 4.83, y: 247, z: 111.55 };

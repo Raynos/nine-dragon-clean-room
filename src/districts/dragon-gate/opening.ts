@@ -9,6 +9,7 @@ import { turned } from '../../look/things/make';
 import { bar } from '../../zone/city/railing';
 import { hangNet } from './market-net';
 import { garden } from './garden';
+import { TIES } from './garlands';
 import { FLOOR, WELL } from './plan';
 
 const [X0, X1, Z0, Z1] = WELL, MX = (X0 + X1) / 2, MZ = (Z0 + Z1) / 2;
@@ -70,6 +71,15 @@ export function opening(b: Block): void {
   });
   stairs(b);
   hangNet(s);
+  // Each wire bears on an eye below a slab or a beam. The diagonal
+  // stay and the plate run back under the edge, clear of the steps.
+  for (const [i, ties] of TIES.entries()) for (const { x, y, z } of ties) {
+    const top = i ? GALLERIES[0] - .2 : BEAM[0];
+    const dx = i === 2 ? 0 : .42 * Math.sign(x - MX), dz = i === 2 ? .42 * Math.sign(z - MZ) : 0;
+    s.tube([[x, top, z], [x, y, z], [x + dx, top, z + dz]], .021, IRON, 6);
+    s.tube([[x, y - .044, z], [x, y + .051, z]], .047, GOLD, 7, true);
+    s.tube([[x, top - .072, z], [x, top, z]], .082, IRON, 6, true);
+  }
   // The washing and three strings of lamps move in across.ts and garlands.ts.
   b.distant = false;
 }

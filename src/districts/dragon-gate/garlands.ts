@@ -6,6 +6,13 @@ import { clamp, smooth } from '../../core/rng';
 
 export interface Passing { pos: Vec; vel: Vec; open: number }
 export type Rattle = (at: Vec) => void;
+// Tie the high strand across the north side of the shaft. The two lower
+// ones still cross under the flyer. The brackets use these very ends.
+export const TIES = [
+  [{ x: -7.6, y: 246.4, z: 115 }, { x: 9.6, y: 245.6, z: 106.5 }],
+  [{ x: 9.6, y: 241.2, z: 107.5 }, { x: -7.6, y: 241.6, z: 119 }],
+  [{ x: -2, y: 241, z: 105.4 }, { x: 6, y: 240.6, z: 122.6 }],
+] as const;
 const STEP = 1 / 120;
 const G = 9.81;
 
@@ -89,10 +96,10 @@ class Strand {
   readonly lamps: Globe[] = [];
   private readonly spans: number[] = [];
   private after = 0;
-  constructor(a: Vec, b: Vec, seed: number) {
+  constructor(a: Vec, b: Vec, seed: number, pair: number) {
     const sag = distance(a, b) * .06;
     for (let i = 0; i <= 10; i++) {
-      const u = clamp((i - .5) / 9, 0, 1);
+      const u = clamp((i - .5 + (i % 2 ? -pair : pair)) / 9, 0, 1);
       const k = new Knot(a.x + (b.x-a.x) * u, a.y + (b.y-a.y) * u - sag * Math.sin(u * Math.PI), a.z + (b.z-a.z) * u, i && i < 10 ? 1 : 0);
       this.points.push(k);
       if (i > 0) this.spans.push(distance(k, this.points[i-1]!));
@@ -119,11 +126,7 @@ class Strand {
 }
 
 export class Garlands {
-  readonly strings = [
-    new Strand({ x: -7.6, y: 246.4, z: 111 }, { x: 9.6, y: 245.6, z: 121 }, 21),
-    new Strand({ x: 9.6, y: 241.2, z: 107.5 }, { x: -7.6, y: 241.6, z: 119 }, 22),
-    new Strand({ x: -2, y: 241, z: 105.4 }, { x: 6, y: 240.6, z: 122.6 }, 23),
-  ];
+  readonly strings = TIES.map(([a, b], i) => new Strand(a, b, 21 + i, i === 0 ? .21 : 0));
   readonly all = this.strings.flatMap(s => s.lamps);
   time = 0;
   private owed = 0;
