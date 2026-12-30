@@ -169,17 +169,31 @@ export class Framing {
     if (on && Math.abs(d) < 0.02) this.turning = false;
   }
 
-  /** Nobody to fight, but a wall at the hero's back: the boom is cut short and their coat would fill a phone. It looks from higher up then, and down past the hat. */
+  /** The reserve has no name plates yet, but their coats still fill the
+   *  lens. Collect nearby bodies once for all the shots in this plan. */
+  private nearby(feet: Vec): void {
+    this.bodies.length = 0;
+    if (this.duel) return;
+    for (const m of this.fight.foes) {
+      if (m.awake && m.alive && !m.gone && !m.yielded &&
+          Math.abs(m.pos.x - feet.x) < FRAME.attacker && Math.abs(m.pos.z - feet.z) < FRAME.attacker) this.bodies.push(m);
+    }
+  }
+
+  /** Between attacks a wall or a guard changing ends may fill the view.
+   *  Look down past the hat without changing the player's heading. */
   private room(feet: Vec, aspect: number): void {
     const { cam, fight } = this, { st } = fight.hero, { shot } = cam;
     if (this.busy || cam.riding || fight.fighter.fp || fight.fighter.sights || (st !== 'move' && st !== 'stun')) { this.wantOver = 0; this.restTilt = 0; return; }
+    this.nearby(feet);
     const now = shot.boom;
     let best = Infinity, over = 0, tilt = 0;
     for (const up of [0, ...FRAME.walkOver]) for (const t of up ? FRAME.walkTilt : [0]) {
       shot.boom = 1;
       const pitch = clamp(cam.pitch + t, -1.35, 1.3);
       cam.probe(feet, aspect, cam.yaw, pitch, this.eye, up);
-      const cost = this.crowds(feet, aspect, pitch) + FRAME.lostCost * this.lost(feet, aspect, cam.yaw, pitch) + (up ? 0.12 + up * 0.05 : 0) - t * 0.08 - (up === this.wantOver ? FRAME.hold : 0);
+      const cost = this.crowds(feet, aspect, pitch) + FRAME.lostCost * this.lost(feet, aspect, cam.yaw, pitch)
+        + .48 * this.screened(feet) + (up ? 0.12 + up * 0.05 : 0) - t * 0.08 - (up === this.wantOver ? FRAME.hold : 0);
       if (cost < best - 1e-6) { best = cost; over = up; tilt = t; }
     }
     shot.boom = now;
@@ -226,13 +240,7 @@ export class Framing {
     const { cam } = this, also = this.acquiring ? null : this.also, will = this.soon(foe), v = this.fight.hero.vel, lead = this.duel ? this.own.ahead : 0, to = Math.atan2(feet.x + v.x * lead - will.x, feet.z + v.z * lead - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
     let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0, over = 0, longest = 0;
     const now = cam.shot.boom, fightAngle = this.fight.halfView * .7;
-    // The reserve has no name plates yet, but their coats still fill the
-    // lens. Collect the nearby bodies once for all the shots in this plan.
-    this.bodies.length = 0;
-    if (!this.duel && this.fight.foes.length > 1) for (const m of this.fight.foes) {
-      if (m.awake && m.alive && !m.gone && !m.yielded &&
-          Math.abs(m.pos.x - feet.x) < FRAME.attacker && Math.abs(m.pos.z - feet.z) < FRAME.attacker) this.bodies.push(m);
-    }
+    this.nearby(feet);
     // (two alone with a wall at his back: from the side both are seen, from over his hat neither is)
     let tight = false;
     const look = (y: number, s: number, up = 0) => {

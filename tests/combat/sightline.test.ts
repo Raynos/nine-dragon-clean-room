@@ -52,3 +52,28 @@ it('leaves a deliberate player pan alone even when passing the reserve', async (
     expect(cam.yaw).toBeCloseTo(-.004 * i, 6);
   }
 });
+
+it('looks past the next guard while the two attackers are between waves without turning the player', async () => {
+  const { cam, framing, hero, foe, guard } = await stage(2.65);
+  foe.hold(Infinity);
+  foe.hidden = true;
+  guard.pos.x = hero.pos.x + .5;
+  cam.pitch = .06;
+  // The low roof shot after the previous target falls.
+  const picture = () => {
+    framing.update(1 / 30, hero.pos, 16 / 9);
+    cam.shot.boom *= .74;
+    cam.shot.rise -= .2;
+    cam.shot.tilt = Math.max(cam.shot.tilt, -.2 - cam.pitch);
+    cam.update(1 / 30, hero.pos, 16 / 9);
+  };
+  for (let i = 0; i < 30; i++) picture();
+  expect(framing.foe).toBeNull();
+  expect(covered(cam.eye, hero.pos, guard.pos)).toBe(false);
+  expect(cam.yaw).toBeCloseTo(0, 5);
+  const above = cam.eye.y;
+  guard.pos.x += 3;
+  for (let i = 0; i < 100; i++) picture();
+  expect(cam.eye.y).toBeLessThan(above - .45);
+  expect(cam.pitch).toBeCloseTo(.06, 5);
+});
