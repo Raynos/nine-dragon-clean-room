@@ -4,6 +4,7 @@
 // Rock lies behind its line and never before it, so the free way stays free. It wears the same scanned surfaces as the walls: no mesh,
 // no material and no draw of its own.
 import type { Ask, PartName } from '../kit/block';
+import { railLight } from './rail-light';
 import { WARM, rail } from '../parts/parts';
 import type { Paint, Shape, V3 } from '../parts/shape';
 import { dice, type RGB } from '../stand/street';
@@ -118,7 +119,11 @@ export function drawStretch(s: Shape, plan: StreetPlan, q: Stretch): void {
       const X = .06, H = HEAD + 1.6, [first, second] = q.posts ?? [true, q.last]; if (first) s.tube([[X, y(X), -.14], [X, y(X) + H, -.14]], .035, IRON, 6); if (second) s.tube([[W - .06, y(W), -.14], [W - .06, y(W) + H, -.14]], .035, IRON, 6);
       if (W < 1.2) return; // too short for lanterns: it only closes a gap
       const wire = (t: number): V3 => [X + (W - X) * t, y(0) + (y(W) - y(0)) * t + H - .05 - Math.sin(t * Math.PI) * W * .035, -.14]; s.tube(Array.from({ length: 9 }, (_, i) => wire(i / 8)), .008, CORD, 3);
-      const warm = r() < .7; for (let i = 0, n = Math.max(2, Math.round(W / 1.7)); i < n; i++) { const p = wire((i + .5) / n), out = r() < .2, tint: RGB = pick(r, [[1, .24, .07], [1, .62, .2], [1, .36, .1]] as RGB[]); s.tube([[p[0], p[1] - .06, p[2]], [p[0], p[1] - .14, p[2]], [p[0], p[1] - .26, p[2]], [p[0], p[1] - .34, p[2]]], .1, { scan: 'plain', tint: out ? [.12, .04, .03] : tint, glow: out ? 0 : .42 }, 14, true); }
+      const warm = r() < .7;
+      for (let i = 0, n = Math.max(2, Math.round(W / 1.7)); i < n; i++) {
+        const p = wire((i + .5) / n), out = r() < .2, tint = pick(r, [[1, .24, .07], [1, .62, .2], [1, .36, .1]] as RGB[]);
+        railLight(s, p, out ? null : tint);
+      }
       s.lamp({ at: [W / 2, y(W / 2) + H - .5, .1], colour: warm ? [1, .55, .22] : COLD, power: 22, reach: 8, kind: 'lamp' }); return;
     }
     face(s, q); const high = q.top - Math.max(y(0), y(W)), x = W * (.3 + r() * .4);
