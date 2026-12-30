@@ -2,6 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { halved } from '../../src/faces/file';
 import { bitmapAt } from '../../src/look/bitmap';
+import { sheet } from '../../src/look/sheet';
 
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
@@ -39,4 +40,21 @@ test('a browser unable to decode the file still uses the ordinary retrying pictu
   expect(fallback).toHaveBeenCalledWith('locks.webp');
   expect(t).toBe(original);
   expect(t.flipY).toBe(false);
+});
+
+test('two districts use one decoded poster sheet with its lettering the right way up', async () => {
+  const file = new Blob(['ink']), image = { width: 2048, height: 1536 };
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, blob: async () => file })));
+  const decode = vi.fn(async () => image);
+  vi.stubGlobal('createImageBitmap', decode);
+  vi.spyOn(THREE.TextureLoader.prototype, 'loadAsync').mockResolvedValue(new THREE.Texture<HTMLImageElement>());
+  const set = vi.fn((t: THREE.Texture) => { t.colorSpace = THREE.SRGBColorSpace; });
+  const [a, b] = await Promise.all([sheet('posters.webp?x', set), sheet('posters.webp?x', set)]);
+  expect(a).toBe(b);
+  expect(a.image).toBe(image);
+  expect(a.colorSpace).toBe(THREE.SRGBColorSpace);
+  expect(a.flipY).toBe(false);
+  expect(set).toHaveBeenCalledOnce();
+  expect(decode).toHaveBeenCalledOnce();
+  expect(decode).toHaveBeenCalledWith(file, expect.objectContaining({ imageOrientation: 'flipY' }));
 });
