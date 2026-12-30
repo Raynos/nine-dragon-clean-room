@@ -120,13 +120,28 @@ export const moved = (bars: readonly Row[]): void => {
  *  A cut can leave several pieces. Apply later cuts to those in file order. */
 function openings(pieces: CityPiece[], cards: readonly Card[]): CityPiece[] {
   const raised = cards.flatMap((k) => k.raised ?? []), cuts = cards.flatMap((k) => k.carved ?? []);
-  if (!raised.length && !cuts.length) return pieces;
+  const houses = cards.flatMap(k => k.footprints ?? []);
+  if (!raised.length && !cuts.length && !houses.length) return pieces;
   const out: CityPiece[] = [];
   const add = (p: CityPiece, start: number): void => {
     if ((p.shape === 'box' || p.shape === 'homes') && !p.steps && !p.ends) {
       // Either horizontal half-extent fits inside the larger full side,
       // even when turned. The extra metre includes the cut tolerance.
       const x = p.c[0], z = p.c[2], reach = Math.max(p.size[0], p.size[2]) + 1;
+      // Some houses already give their world width and depth. Keep
+      // their fronts turned toward the street, but measure the block in
+      // its own axes before cutting any rooms. Match all six planes so
+      // a neighbour, or an already corrected file, keeps its own size.
+      if (!start && p.shape === 'homes' && Math.abs(p.yaw % 180) === 90) {
+        const [w,h,d] = p.size, y = p.c[1];
+        for (const { min,max } of houses) {
+          if (Math.abs(x-w/2-min.x) > .001 || Math.abs(x+w/2-max.x) > .001 ||
+              Math.abs(z-d/2-min.z) > .001 || Math.abs(z+d/2-max.z) > .001 ||
+              Math.abs(y-h/2-min.y) > .001 || Math.abs(y+h/2-max.y) > .001) continue;
+          p = { ...p, size:[d,h,w] };
+          break;
+        }
+      }
       if (!start) for (const { at, to } of raised) {
         if (Math.abs(at.x - x) <= reach && Math.abs(at.z - z) <= reach) p = raise(p, at, to);
       }

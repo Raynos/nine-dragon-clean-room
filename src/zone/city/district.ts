@@ -63,6 +63,7 @@ export interface Card {
   /** now and then its power fails for a minute (open/happens.ts) */ fails?: true;
   /** city pieces that lie wholly inside one of these are not there at all, neither seen nor solid. After a change here the enemies' floors
    *  are felt anew (tools/zone/ways.mjs) */ gone?: readonly Box[];
+  /** Houses whose packed lengths were measured on world axes before the turn toward their street. */ footprints?: readonly Box[];
   /** Rooms cut out of one of the city's own blocks: it stays, from near and from afar, but for this. The enemies' floors are felt anew */ carved?: readonly Box[];
   /** Houses of the city's whose ground storey the district opens: a point in the block, and the height where its body begins from now on. What stands under it is the district's */ raised?: readonly { at: { x: number; y: number; z: number }; to: number }[];
   /** Rooms it has cut into the city's rock, in city metres. The land, the enemies' floors and the hooks are files: after a change here they are made
