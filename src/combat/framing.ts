@@ -61,6 +61,7 @@ export class Framing {
   /** the second who matters, or null */
   also: Foe | null = null;
   private other: { foe: Foe | null; t: number } = { foe: null, t: 0 };
+  private acquiring = false;
   private wantYaw = 0;
   private wantTilt: number = FRAME.level;
   private wantOver = 0;
@@ -190,6 +191,7 @@ export class Framing {
 
   /** one foe at a time, and not a new one at every blow */
   private choose(dt: number): void {
+    this.acquiring = false;
     const two = this.fight.focus(FRAME.attacker, FRAME.near);
     const pair = this.fight.fighter.paired ?? this.fight.fighter.airTarget;
     if (pair && !pair.gone) {
@@ -209,6 +211,7 @@ export class Framing {
     if (foe !== this.other.foe) { this.other.foe = foe; this.other.t = 0; }
     this.other.t += dt;
     if (this.foe && !late && this.other.t < FRAME.settle) return;
+    this.acquiring = !!foe && this.also === foe;
     this.foe = foe;
     this.also = two.find((x) => x !== foe) ?? null;
     this.wait = 0;
@@ -218,7 +221,9 @@ export class Framing {
   private soon(foe: Foe): Vec { const t = foe.act ? FRAME.ahead : this.duel && (foe.mind as { walking?: boolean } | null)?.walking ? this.own.walks : 0; return { x: foe.pos.x + foe.vel.x * t, y: foe.pos.y, z: foe.pos.z + foe.vel.z * t }; }
   private floor(over: number): number { return this.duel ? (over > 0.3 ? FRAME.steepDuelOver : FRAME.steepDuel) : over > 0.3 ? FRAME.steepOver : FRAME.steep; }
   private plan(foe: Foe, feet: Vec, aspect: number, free: boolean): void {
-    const { cam, also } = this, will = this.soon(foe), v = this.fight.hero.vel, lead = this.duel ? this.own.ahead : 0, to = Math.atan2(feet.x + v.x * lead - will.x, feet.z + v.z * lead - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
+    // On a change of attacker the first plan is for the new threat alone.
+    // Once the camera has picked him up it makes room for the second man.
+    const { cam } = this, also = this.acquiring ? null : this.also, will = this.soon(foe), v = this.fight.hero.vel, lead = this.duel ? this.own.ahead : 0, to = Math.atan2(feet.x + v.x * lead - will.x, feet.z + v.z * lead - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
     let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0, over = 0, longest = 0;
     const now = cam.shot.boom, fightAngle = this.fight.halfView * .7;
     // The reserve has no name plates yet, but their coats still fill the
@@ -234,14 +239,14 @@ export class Framing {
       cam.shot.boom = up ? FRAME.overBoom : this.boom;
       // In a duel the attacker can fill the lens from behind the Courier.
       // Value a clear attack line, as well as the number of body points visible.
-      const reverse = also || near < .6 ? 0 : Math.max(0, Math.abs(angDiff(y, to)) - (this.duel && !tight ? Math.min(this.own.most, fightAngle) : fightAngle)) * (this.duel ? (tight ? SWING.beside : this.own.beside) : .35);
+      const reverse = this.acquiring || also || near < .6 ? 0 : Math.max(0, Math.abs(angDiff(y, to)) - (this.duel && !tight ? Math.min(this.own.most, fightAngle) : fightAngle)) * (this.duel ? (tight ? SWING.beside : this.own.beside) : .35);
       // (straight behind him his own back is in front of both blades, however much of the foe shows round it)
       const behind = !this.duel || near < .6 || up ? 0 : this.own.line * Math.max(0, 1 - Math.abs(angDiff(y, to)) / this.own.aside);
       const open = this.duel ? (foe.mind as { open?: number } | null)?.open ?? 0 : 0, back = open && near > 0.6 && !up ? this.own.front * clamp(-angDiff(to, y) * open / 0.3, 0, 1) : 0;
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
         const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, this.rise + up + this.lift), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
-        const score = this.shows(foe, feet, aspect, y, pitch) - reverse - behind - back - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? this.own.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? this.own.level * Math.abs(pitch - this.own.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up - (this.duel ? 0 : FRAME.aboveCost * this.above(feet))
+        const score = this.shows(foe, feet, aspect, y, pitch) * (this.acquiring ? 1 + FRAME.second : 1) - reverse - behind - back - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? this.own.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? this.own.level * Math.abs(pitch - this.own.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up - (this.duel ? 0 : FRAME.aboveCost * this.above(feet))
           + (s !== 0 && s === this.side ? (this.duel ? this.own.hold : FRAME.hold) : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0)
           - (this.bodies.length < 2 ? 0 : .48 * this.screened(feet) + .38 * this.screened(will, foe) + (also ? .12 * this.screened(also.pos, also) : 0));
         if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
