@@ -2,6 +2,7 @@ import { Vector3 } from 'three/webgpu';
 import { clamp, Rng } from '../../core/rng';
 import { SHADE } from '../../hero/props';
 import type { CanopyRim } from './canopy-rim';
+import { BrimWater } from './brim-water';
 
 const CHANNELS = SHADE.ribs;
 export const DROPS = 156;
@@ -12,6 +13,7 @@ export type Hit = (point: Vector3, distance: number) => void;
  * can throw a ring of water. Amounts in ml. One bead represents a group
  * of drops too close to distinguish at the playing distance. */
 export class Runoff {
+  readonly brim = new BrimWater();
   readonly drops = Array.from({ length: DROPS }, () => ({
     pos: new Vector3(), vel: new Vector3(), tip: -1, age: Infinity, life: 0, width: 0,
   }));
@@ -24,6 +26,7 @@ export class Runoff {
   private beat = .097;
   count = 0;
   get stored(): number { return this.path.reduce((v, p) => v + p.ml, this.film); }
+  private readonly release = this.shed.bind(this);
 
   private shed(at: Vector3, tip: number, x: number, y: number, z: number, width: number, life: number) {
     const d = this.drops[this.head];
@@ -51,6 +54,7 @@ export class Runoff {
   advance(dt: number, rim: CanopyRim, rain: number, wind: Vector3, hit?: Hit) {
     if (!(dt > 0)) return;
     this.tick(dt, wind);
+    this.brim.advance(dt, wind, this.release);
     const { centre, radius, tips, velocity: v } = rim, { rand } = this;
     if (radius < .32) {
       if (!this.folded) {

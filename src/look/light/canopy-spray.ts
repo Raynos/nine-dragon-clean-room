@@ -53,7 +53,8 @@ export class CanopySpray extends Runoff {
       if (dist < .38 || dist > 16) continue;
       ray.multiplyScalar(1 / dist);
       along.copy(d.vel);
-      if (rim.radius) along.sub(rim.velocity);
+      if (d.tip < -1) along.sub(this.brim.velocity);
+      else if (rim.radius) along.sub(rim.velocity);
       along.addScaledVector(ray, -ray.dot(along));
       const speed = along.length();
       if (speed < .01) along.set(0,1,0);
