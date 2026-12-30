@@ -25,7 +25,18 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   expect(shader.includes('waterline')).toBe(true);
   expect(shader.includes('shorePosition')).toBe(true);
   expect(shader.includes('textureSample')).toBe(false);
-  day.dispose();
+  // The tiny rooms on top are pumps and lift gear. They used to carry
+  // the same wall of lit windows as the flats they serve.
+  const bank = oppositeBank(day['way'], day['under'], day['far'], false);
+  scene.add(bank);
+  const n = r.backend.createNodeBuilder(bank, r);
+  n.scene = scene; n.camera = camera; n.material = bank.material; n.context.material = bank.material;
+  n.lightsNode = r.lighting.getNode(scene, camera);
+  n.environmentNode = null; n.fogNode = null; n.clippingContext = null; n.build();
+  const wall = n.fragmentShader as string;
+  expect(wall.includes('plantRoom')).toBe(true);
+  expect(wall.includes('textureSample')).toBe(false);
+  bank.geometry.dispose(); bank.material.dispose(); day.dispose();
 });
 
 it('admits the whole bank behind the opening in one batch and leaves depth to the street', () => {
