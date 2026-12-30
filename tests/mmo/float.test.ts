@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import type { Frame } from '../../src/mmo/hud/aside';
 import type { Box } from '../../src/mmo/hud/city-map';
-import { frameOf, openLabel } from '../../src/mmo/hud/float';
+import { frameOf, openLabel, stackPlate } from '../../src/mmo/hud/float';
 
 const portrait = (b: Box, occupied: Frame[]) => {
   const at = openLabel(b,390,844,occupied), f = frameOf(at);
@@ -43,4 +43,29 @@ it('uses the nearest gap between the active readouts, without touching a free on
   expect(at.x).toBe(b.x);
   expect(at.foot).toBeGreaterThan(330);
   expect(openLabel(b,390,844,[])).toEqual(b);
+});
+
+it('stacks the three names as they cross on the roof and holds every letter inside the glass', () => {
+  const taken: Frame[] = [];
+  for (const x of [12,30,48]) {
+    const b = { x,foot:328,half:44,high:32 };
+    const label = stackPlate(b,390,taken), frame = frameOf(label);
+    expect(frame.left).toBeGreaterThan(0);
+    for (const r of taken) expect(frame.bottom).toBeLessThan(r.top);
+    taken.push(frame);
+  }
+  const other = stackPlate({x:387,foot:315,half:44,high:32},390,taken);
+  expect(frameOf(other).right).toBeLessThan(390);
+  expect(other.foot).toBe(315);
+});
+
+it('puts the parry near the attacking guard when a second name lies just under the target bar', () => {
+  const busy = [
+    {left:60,right:330,top:210,bottom:247},
+    {left:81,right:160,top:258,bottom:287},
+    {left:121,right:209,top:296,bottom:327},
+  ];
+  const warn = { x:169,foot:292,half:54,high:30 };
+  const at = portrait(warn,busy);
+  expect(Math.hypot(at.x-warn.x,at.foot-warn.foot)).toBeLessThan(80);
 });

@@ -9,7 +9,7 @@ import type { Seen } from './hud';
 import type { Box } from './city-map';
 import { teaches, type Learned } from './answers';
 import { aside, besideHim, clearOfTitle, type Beside, type Frame } from './aside';
-import { frameOf, openLabel } from './float';
+import { frameOf, openLabel, stackPlate } from './float';
 import { deed } from '../../ui/icons';
 import { answer, breathless, comesIn, endless, fights, holdsOnce, known, named, pressNow, skull, threat } from './target';
 
@@ -194,8 +194,15 @@ export class Over {
       let down = s.out || y < 160; for (const r of this.frames) if (y - tall - 40 < r.bottom && y > r.top && x + wide / 2 > r.left && x - wide / 2 < r.right) down = true;
       for (const r of this.frames) if (y - tall < r.bottom && y > r.top && x + wide / 2 > r.left && x - wide / 2 < r.right) { if (r.top > innerHeight * 0.5) { y = r.top - 6; continue; } y = r.bottom + tall + 6; /* (nor on his own name, which stands there already) */ if (!s.out && y > top) y = Math.max(y, top + 38 + tall); }
       if ((named(f) || f.rank === 'elite') && !s.out && Math.min(w, innerHeight) < 500) { const px = (at: Vec, up: number) => this.find(g, { x: at.x, y: at.y + up, z: at.z }), half = (at: Vec, tall: number): number => Math.min(60, Math.max(14, (px(at, 0.1).y - px(at, tall).y) * 0.2)), h = f.kind.height; const to = besideHim({ x: s.x, shoulder: px(f.pos, h * 0.8).y, knees: px(f.pos, h * 0.42).y, half: half(f.pos, h) }, { x: px(g.hero.pos, 1.2).x, half: half(g.hero.pos, 1.75) }, wide, tall, w, this.beside.get(f.act!) ?? null); this.beside.set(f.act!, to.at); ({ x, y } = to); down = true; }
-      for (let n = 0; n < 6 && taken.some((o) => Math.abs(o.x - x) < (wide + o.wide) / 2 && y > o.y - o.tall && y - tall < o.y); n++) y += down ? tall : -tall; taken.push({ x, y, wide, tall });
-      if (this.numbers.length) this.occupied.push({left:x-wide/2,right:x+wide/2,top:y-tall,bottom:y});
+      for (let n = 0; n < 6 && taken.some((o) => Math.abs(o.x - x) < (wide + o.wide) / 2 && y > o.y - o.tall && y - tall < o.y); n++) y += down ? tall : -tall;
+      // A second guard may stand behind the first one's Parry sign. Keep
+      // the boss's own shoulder framing, and keep an ordinary cue nearby.
+      if (!s.out && !named(f) && f.rank==='common') {
+        const at = openLabel({x,foot:y,half:wide/2,high:tall},w,innerHeight,this.occupied);
+        if (Math.hypot(at.x-x,at.foot-y)<=88) { x = at.x; y = at.foot; }
+      }
+      taken.push({ x, y, wide, tall });
+      this.occupied.push({left:x-wide/2,right:x+wide/2,top:y-tall,bottom:y});
       let sign = this.signs[i++]; if (!sign) { const fill = h('i'), glyph = h('em'), key = h('kbd'), word = h('span'), under = h('small'), el = h('div', '', h('b', '', fill), h('div', '', glyph, key, word), under); this.front.append(el); this.signs.push((sign = { el, fill, glyph, shows: '', key, word, under })); }
       const k = comesIn(g.fight, f), soon = pressNow(g.fight, f), cls = `mmo-warn ${says[0]}${full ? ' boss' : ''}${short ? ' short' : again ? ' again' : soon ? ' now' : ''}`; sign.el.hidden = false; if (sign.el.className !== cls) sign.el.className = cls; say(sign.word, word); say(sign.key, cap); say(sign.under, under); if (sign.shows !== shows) { sign.shows = shows; sign.glyph.innerHTML = shows ? deed(shows as 'parry' | 'dodge' | 'jump') : ''; } put(sign.fill, 'transform', `scaleY(${k.toFixed(3)})`); sign.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
@@ -243,7 +250,7 @@ export class Over {
     // The same text and type size stay in place throughout each rise.
     const occupied = this.occupied;
     occupied.length = 0;
-    if (this.numbers.length) {
+    if (this.numbers.length || g.fight.foes.length) {
       occupied.push(...this.frames,...this.said,...this.controls);
       for (const n of this.numbers) if (!n.width) {
         n.width = n.el.offsetWidth || 0;
@@ -255,23 +262,24 @@ export class Over {
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };
     const far = (f: Foe): number => Math.hypot(f.pos.x - hero.pos.x, f.pos.y - hero.pos.y, f.pos.z - hero.pos.z), men = fight.foes.filter((f) => fights(f) && known(f) && far(f) < (f.awake ? FAR : ASLEEP)).sort((a, b) => far(a) - far(b)).slice(0, NAMES), big = new Set(men.filter((f) => f.awake).sort((a, b) => this.first(b) - this.first(a) || far(a) - this.keeps(a) - far(b) + this.keeps(b)).slice(0, FULL));
     for (const p of this.plates) if (p.foe && !men.includes(p.foe)) { p.foe = null; p.top = NaN; p.el.hidden = true; }
-    const taken: { x: number; y: number; w: number; h: number }[] = [];
+    const taken: Frame[] = [];
     for (const f of men) {
       let p = this.plates.find((x) => x.foe === f) ?? this.plates.find((x) => !x.foe);
       if (!p) { const level = h('b', 'mmo-level'), name = h('span'), hp = h('i'), stagger = h('i'), el = h('div', 'mmo-plate', h('div', 'mmo-who', level, name), h('div', 'bar', hp), h('div', 'bar thin', stagger)); this.root.append(el); this.plates.push((p = { big: false, lift: 0, el, level, name, hp, stagger, top: NaN, foe: null, seen: false, look: 0 })); }
       if (p.foe !== f) { p.foe = f; p.look = 0; p.seen = false; p.lift = 0; p.big = false; say(p.name, f.name); (p.hp.parentElement as HTMLElement).hidden = endless(f); p.el.className = `mmo-plate ${f.rank}${named(f) ? ' named' : ''}`; }
-      const top = f.pos.y + f.kind.height + 0.28, on = at(f.pos.x, top, f.pos.z) && v.x > -40 && v.x < w + 40 && v.y > 40 && v.y < height - 40;
+      const top = f.pos.y + f.kind.height + 0.28, on = at(f.pos.x, top, f.pos.z) && v.x > 0 && v.x < w && v.y > 40 && v.y < height - 40;
       // (nobody is given away through a wall: looked for a few times a second)
       if ((p.look -= dt) <= 0) { p.look = 0.18; const c = camera.position, dx = f.pos.x - c.x, dy = top - 0.4 - c.y, dz = f.pos.z - c.z, l = Math.hypot(dx, dy, dz); p.seen = l < 0.5 || !fight.phys.cast(c.x, c.y, c.z, dx / l, dy / l, dz / l, l - 0.5); }
       p.el.hidden = !on; p.top = NaN; if (!on) continue; const near = Math.max(0.72, Math.min(1, 1.15 - camera.position.distanceTo(f.pos as Vector3) / 40));
       p.big = big.has(f) || f.rank !== 'common' || named(f) || (!f.awake && men.length < 5); p.el.classList.toggle('small', !p.big); p.el.classList.toggle('hid', !p.seen); p.el.classList.toggle('asleep', !f.awake); p.el.classList.toggle('broken', f.broken); say(p.level, String(f.level)); p.level.dataset.is = threat(f.level, fight.fighter.level); p.level.classList.toggle('skull', skull(f.level, fight.fighter.level));
-      // (the names of two who stand close stand one above the other)
-      let up = 0; if (p.seen) { const wide = (p.big ? 122 : 62) * near, tall = (p.big ? 33 : 22) * near; for (let i = 0; i < 16 && taken.some((o) => Math.abs(o.x - v.x) < (o.w + wide) / 2 && v.y - up > o.y - o.h && v.y - up - tall < o.y); i++) up += 6; taken.push({ x: v.x, y: v.y - up, w: wide, h: tall }); } p.lift += (up - p.lift) * Math.min(1, dt * 9);
-      if (this.covered(v.x, v.y - p.lift, (p.big ? 61 : 31) * near, 34 * near)) { p.el.hidden = true; continue; }
-      if (p.seen) p.top = v.y - p.lift - (p.big ? 33 : 22) * near;
-      if (p.seen && this.numbers.length) {
-        const half = (p.big ? 61 : 31)*near;
-        occupied.push({left:v.x-half,right:v.x+half,top:p.top,bottom:v.y-p.lift});
+      // Open a gap immediately as names cross. Ease back down when it clears.
+      const half = (p.big ? w<=700 || height<=500 ? 47 : 61 : 31)*near;
+      const label = stackPlate({x:v.x,foot:v.y-p.lift*Math.max(0,1-dt*9),half,high:(p.big ? 33 : 22)*near},w,taken);
+      v.x = label.x; p.lift = v.y-label.foot;
+      if (label.foot-label.high<0 || this.covered(v.x,label.foot,half,34*near)) { p.el.hidden = true; continue; }
+      if (p.seen) {
+        const frame = frameOf(label);
+        p.top = frame.top; taken.push(frame); occupied.push(frame);
       }
       p.el.style.transform = `translate(-50%, -100%) translate(${v.x.toFixed(1)}px, ${(v.y - p.lift).toFixed(1)}px) scale(${near.toFixed(2)})`; put(p.hp, 'transform', `scaleX(${Math.max(0, f.hp / f.maxHp).toFixed(3)})`); put(p.stagger, 'transform', `scaleX(${f.stagger.toFixed(3)})`);
     }

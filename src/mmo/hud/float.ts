@@ -8,6 +8,20 @@ export const frameOf = (b: Box): Frame =>
 
 const GAP = 4;
 
+/** A name may rise above a closer one, but must stay over its owner. Recheck
+ * earlier names each time it steps up a row. */
+export function stackPlate(b: Box, width: number, taken: readonly Frame[]): Box {
+  const x = Math.max(b.half+GAP,Math.min(width-b.half-GAP,b.x));
+  let foot = b.foot;
+  for (let i=0;i<taken.length;i++) {
+    const before = foot;
+    for (const r of taken) if (x-b.half<r.right+2 && x+b.half>r.left-2 &&
+      foot>r.top-2 && foot-b.high<r.bottom+2) foot = r.top-2;
+    if (foot===before) break;
+  }
+  return {x,foot,half:b.half,high:b.high};
+}
+
 /** The nearest point in a clear rectangle is either the label's own anchor
  * or on an edge of something in its way. Try the original column first.
  * Columns any further away than a known gap need no testing. */
