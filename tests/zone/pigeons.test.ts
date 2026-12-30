@@ -95,6 +95,21 @@ it.each(roosts.map((s,i)=>[s.name,i] as const))('leaves the hands free for other
   expect(a.sounds).toContain('wings');
 });
 
+it('keeps the offer open while the grounded walk controller presses into the deck',()=>{
+  const a=stop();
+  a.hero.pos.x=a.site.at.x-.63;
+  a.hero.vel.y=-2;
+  a.hero.vel.x=4;
+  a.tick(1);
+  a.hero.vel.x=0;
+  a.tick(6*60);
+  expect(a.sounds).toEqual(['wings']);
+  expect(a.offer?.word).toBe('Offer your hand');
+  a.offer?.press();
+  a.tick(200);
+  expect(a.day.flock.birds[0]!.aboard).toBe(true);
+});
+
 it('discards late arrivals and retires an old loft on the move',async()=>{
   const a=stop();
   let starts=0;

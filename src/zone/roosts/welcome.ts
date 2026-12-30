@@ -79,7 +79,8 @@ export class Welcome {
     this.air.at.x=p.x;
     this.air.at.y=p.y+1.24;
     this.air.at.z=p.z;
-    this.air.speed=Math.hypot(v.x,v.y,v.z);
+    // The walk controller keeps a negative vertical speed into the floor.
+    this.air.speed=Math.hypot(v.x,hero.grounded ? 0 : v.y,v.z);
     this.air.alarm=fight.fighter.act ? 6 : hero.st==='glide' ? 4.1 : 0;
 
     if (this.release>0 && (this.release-=dt)<=0) this.palm.release();
