@@ -2,7 +2,6 @@
 // red columns, boards of light and lanterns. Under it lies the middle of the Night Market (D14), whose floor at 226 m is not drawn here: iron stairs go down to it.
 // The city has the ring of beams (247.2 to 249 m, 1.5 m into the opening) and the four columns, both solid; the homes and galleries are solid here.
 import type { Solid } from '../../core/place';
-import { lanterns } from '../../look/doors/fronts';
 import type { Block } from '../../look/kit/block';
 import type { Paint, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
@@ -71,8 +70,7 @@ export function opening(b: Block): void {
   });
   stairs(b);
   hangNet(s);
-  // lanterns from gallery to gallery, and washing across
-  for (const [a, c, seed] of [[[X0 + 1.4, 246.4, 111], [X1 - 1.4, 245.6, 121], 21], [[X1 - 1.4, 241.2, 107.5], [X0 + 1.4, 241.6, 119], 22], [[-2, 241, Z0 + 1.4], [6, 240.6, Z1 - 1.4], 23]] as const) lanterns(s, a, c, { seed, count: 9 });
+  // The three strings of lamps between these lines swing in garlands.ts.
   for (const [a, to, seed] of [[[X0 + 1.4, 243.6, 114], [X1 - X0 - 2.8, .2, .8], 24], [[5.4, 240.4, Z0 + 1.4], [-.8, .1, Z1 - Z0 - 2.8], 26]] as const) b.draw('line', a, 0, { seed, to });
   b.distant = false;
 }

@@ -15,6 +15,9 @@ import { ClothLight } from '../../hero/cloth-light';
 import { seeThrough } from '../../look/transparent';
 import { SkyLights } from './sky-lights';
 import { WishLights } from './wish-lights';
+import { HangingLights } from './hanging-lights';
+import type { Passing, Rattle } from './garlands';
+import { spread } from '../../move/canopy';
 import { Festival } from './wish-sounds';
 import { SquareDay } from './day-look';
 import { Dragon, Moves } from './dragon';
@@ -61,10 +64,16 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   lamps.push({ at: [-3, 252, 110], colour: [1, .245, .065], power: 164, reach: 10, kind: 'lamp' });
   const banks = lamps.length;
   for (const _ of wishes.points) lamps.push({ at: [1, 237, 114], colour: [1, .303, .083], power: 51, reach: 12, kind: 'lamp' });
+  const ropes = new HangingLights(phone), bulbs = lamps.length;
+  for (const p of ropes.lit) lamps.push({
+    at: [p.body.x, p.body.y, p.body.z], colour: p.yellow ? [1, .53, .19] : [1, .17, .075], power: 13, reach: 5, kind: 'lamp',
+  });
+  let passing: Passing | undefined, rattle: Rattle | undefined;
   let hero: (() => Vec) | undefined, sounds: Festival | undefined, spill: ClothLight | undefined;
   return { ...drawn, lamps,
     ground: { ...drawn.ground, softs: marketNets() },
     carries(hands) {
+      ropes.lit.forEach(({ body }, i) => hands.carry(bulbs + i, body.x, body.y, body.z));
       dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); });
       const a = school.lamp;
       hands.carry(pilot, a.x, a.y, a.z);
@@ -77,6 +86,9 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     begin(game) {
       comes ??= aloft(up);
       hero = () => game.hero.pos;
+      const visitor = passing = { pos: game.hero.pos, vel: game.hero.vel, open: 0 };
+      let lifting = 0;
+      rattle = p => game.sound('lantern-bamboo', p);
       const fire = field = fromSky(game.scene, sky.flow.shells, game.fight.phys);
       seeThrough(game.scene, sky.mesh.material, sky.smoke.mesh.material);
       const source = spill = new ClothLight(game.scene, game.fight.phys);
@@ -104,18 +116,23 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       const dance = new Dragon(game, dragon), stop = square.begin(game);
       return {
         tick(dt) {
+          visitor.pos = game.hero.pos;
+          visitor.vel = game.hero.vel;
+          lifting = game.hero.st === 'glide' ? lifting + dt : 0;
+          visitor.open = spread(lifting);
           dance.tick(dt);
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
         },
-        draw() { dance.draw(); }, stop() { hero = sounds = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { hero = sounds = passing = rattle = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
-    things: [school.mesh, wishes.mesh, sky.mesh, sky.smoke.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
+    things: [school.mesh, wishes.mesh, sky.mesh, sky.smoke.mesh, ropes.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
     draw(dt, eye, covered) {
       draw(eye);
       const at = hero?.();
+      ropes.draw(dt, eye, covered, passing, rattle);
       school.advance(dt, at, covered);
       wishes.advance(dt, at, school.leader, covered);
       if (!covered) sky.advance(dt, eye, sounds?.sky);
@@ -124,6 +141,6 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       else spill?.cover();
       if (!covered) sounds?.draw(dt, eye, school.lamp, wishes.flow);
     },
-    end() { sky.dispose(); field?.end(); spill?.end(); school.dispose(); wishes.dispose(); },
+    end() { sky.dispose(); field?.end(); spill?.end(); school.dispose(); wishes.dispose(); ropes.dispose(); },
   };
 };
