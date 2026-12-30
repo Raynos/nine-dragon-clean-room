@@ -1,6 +1,7 @@
 // Whose shader is made when: under the cover what the first view needs, then one thing after the other, the nearest first.
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
+import { FloorShade } from '../../src/crowd/floor-shade';
 import { personOf } from '../../src/look/ready';
 import { Gate, ROOM, first } from '../../src/look/turns';
 
@@ -27,9 +28,13 @@ it('while the place is being built, only what lies over the picture goes through
   g.as('over', () => { came = [g.lets(over, glow), g.lets(wall, wall.material)]; }); expect(came).toEqual([true, false]); expect(g.mode).toBe('first'); expect(g.lets(wall, wall.material)).toBe(true);
   expect(() => g.as('over', () => { throw new Error('no picture'); })).toThrow('no picture'); expect(g.mode).toBe('first');
 });
-it('lets the street\'s people into the first picture, all with one shader, and their shade on the floor later', () => {
-  const g = new Gate(personOf), scene = new THREE.Scene(), folk = lit('crowd, far'), shade = lit('crowd, floor shade'); shade.transparent = true; g.mode = 'first'; const [a, b, s] = [at(20, folk, scene), at(30, folk, scene), at(20, shade, scene)];
-  expect([g.lets(a, folk), g.lets(b, folk), g.lets(s, shade)]).toEqual([true, true, false]); const wash = lit('washing'); expect(g.lets(at(5, wash, scene), wash)).toBe(false);
+it('grounds the street people in the first picture, even 250 m above the origin of their shared quad', () => {
+  const g = new Gate(personOf), scene = new THREE.Scene(), folk = lit('crowd, far'), shade = new FloorShade();
+  scene.add(shade.mesh); shade.begin(scene); shade.add('seller', 20, 250, 4, 1.7, 3); shade.end();
+  g.mode = 'first'; const [a, b] = [at(20, folk, scene), at(30, folk, scene)];
+  expect([g.lets(a, folk), g.lets(b, folk), g.lets(shade.mesh, shade.material)]).toEqual([true, true, true]);
+  const wash = lit('washing'); expect(g.lets(at(5, wash, scene), wash)).toBe(false);
+  expect(g.lets(at(5, lit('', true), scene), lit('', true))).toBe(false);
 });
 it('lets no more than so many bytes of new shapes into one picture while he walks, and one thing however large it is', async () => {
   const g = new Gate(personOf), scene = new THREE.Scene(), stone = lit('stone'), big = (n: number): THREE.Mesh => { const m = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(n / 4), 3)), stone); m.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1); scene.add(m); return m; };

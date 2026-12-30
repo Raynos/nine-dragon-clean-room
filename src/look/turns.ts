@@ -28,7 +28,10 @@ const top = (o: THREE.Object3D): THREE.Object3D | null => { let at = o; while (a
 export const within = (o: THREE.Object3D, whom: THREE.Object3D | null | undefined): boolean => { for (let at: THREE.Object3D | null = o; whom && at; at = at.parent) if (at === whom) return true; return false; };
 /** can the first view not do without it? `person`: is it part of somebody */
 export function first(o: THREE.Object3D, m: THREE.Material, him: THREE.Object3D | null | undefined, person: boolean): boolean {
-  if (!top(o) || within(o, him)) return true; const lit = !!(m as { isMeshStandardMaterial?: boolean; isMeshStandardNodeMaterial?: boolean }).isMeshStandardNodeMaterial || !!(m as { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial;
+  // The soles are transparent and positioned in the shader. Their shared quad
+  // ranks hundreds of metres from the square even when it is under his feet.
+  if (!top(o) || within(o, him) || m.name === 'crowd, floor shade') return true;
+  const lit = !!(m as { isMeshStandardMaterial?: boolean; isMeshStandardNodeMaterial?: boolean }).isMeshStandardNodeMaterial || !!(m as { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial;
   return (lit || isHouse(o)) && !m.transparent && !person && !LATER.test(m.name);
 }
 
