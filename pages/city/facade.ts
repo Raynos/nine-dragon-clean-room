@@ -102,12 +102,22 @@ export function facade({ no, across, storey, high, tall, own, side, soft, base, 
   // A fresh patch keeps the dye the builder chose. On exposed faces
   // daylight and the lime below the wash have bleached the older paint.
   const plaster: N = mix(vec3(1.12, 1, .84), vec3(.92, 1, 1.025), b(19)).mul(chalk);
-  const bleached: N = h(71).mul(.26).add(.26).add(stain.mul(.13));
-  const paint: N = mix(mix(painted, plaster, bleached), block, far.mul(.84));
-  const { wall, course, pipes } = bricksOf({ no, across, storey, high, tall, own, side, soft, paint, patch: patch.mul(far.mul(.8).oneMinus()), along, near }); const edge: N = max(x0.sub(across), across.sub(x1)).mul(2.9).toVar();
+  const edge: N = max(x0.sub(across), across.sub(x1)).mul(2.9).toVar();
+  const border: N = max(edge, max(y0.sub(high), high.sub(y1))).toVar();
+  const repair: N = step(.62, c(291)).mul(some)
+    .mul(smoothstep(soft.add(.31), -.08, border.add(patch.sub(.5).mul(.23)))).toVar('limeRepair');
+  const age: N = h(71).mul(.19).add(.42).add(stain.mul(.21));
+  const bleached: N = age.mul(repair.mul(.68).oneMinus());
+  const paint: N = mix(mix(painted, plaster, bleached).mul(repair.mul(.22).add(.99)), block, far.mul(.84));
+  const { wall, course, pipes } = bricksOf({ no, across, storey, high, tall, own, side, soft, paint, patch: patch.mul(far.mul(.8).oneMinus()).mul(repair.mul(.65).oneMinus()), along, near });
   const wet: N = belowSill(y0.sub(high), edge, side, soft, stain, cell,
     here.mul(some).mul(balcony.oneMinus()).mul(smoothstep(-.23, .025, y0.sub(high))));
-  let q: N = wall.mul(wet);
+  // Accumulated grit below the slab, darker down a construction joint.
+  const joint: N = abs(fract(no.add(shift).add(across).mul(.5).add(.5)).sub(.5)).mul(5.8);
+  const leak: N = smoothstep(side.mul(2.9).add(.32), .01, joint.add(stain.sub(.5).mul(.15)))
+    .mul(stain.mul(.28).add(.22)).mul(here).toVar('leakingJoint');
+  const lip: N = smoothstep(.39, .035, tall.sub(high)).mul(here).mul(.24);
+  let q: N = wall.mul(wet).mul(float(1).sub(leak).sub(lip));
   // what the rain draws under a sill, and the shade in which a balcony puts the wall
   const wept: N = box(across, x0.add(.04), x1.sub(.04), side.add(.03)).mul(smoothstep(0, 1.1, high)).mul(step(high, y0.sub(.08))).mul(some); q = q.mul(wept.mul(.34).oneMinus()).mul(course.mul(far.mul(.24).add(.26)).oneMinus());
   q = mix(q, vec3(.1, .09, .085), pipes); q = mix(q, mix(vec3(.3, .29, .27), paint.mul(1.25), h(29)), rim);
@@ -122,7 +132,7 @@ export function facade({ no, across, storey, high, tall, own, side, soft, base, 
   const mounted: N = mix(polished, vec3(.115, .108, .096), max(bar, grid.mul(.8))).mul(reveal.mul(.53).oneMinus());
   q = mix(q, mix(recess, mounted, room.glass), hole);
   // shutters to both sides of it, their slats and their colour
-  const wing: N = max(box(across, x0.sub(.17), x0.sub(.02), side), box(across, x1.add(.02), x1.add(.17), side)).mul(box(high, y0.sub(.03), y1.add(.03), soft)).mul(shut).mul(some), gay: N = list(GAY, h(61)); q = mix(q, gay.mul(up.mul(.5).add(.5)).mul(lines(high.div(.11), .3).mul(.4).oneMinus()).mul(stain.mul(.3).oneMinus()), wing.mul(far.mul(.8).oneMinus()));
+  const wing: N = max(box(across, x0.sub(.17), x0.sub(.02), side), box(across, x1.add(.02), x1.add(.17), side)).mul(box(high, y0.sub(.03), y1.add(.03), soft)).mul(shut).mul(some), gay: N = mix(list(GAY, h(61)), plaster, stain.mul(.24).add(.13)); q = mix(q, gay.mul(up.mul(.5).add(.5)).mul(lines(high.div(.11), .3).mul(.4).oneMinus()).mul(stain.mul(.3).oneMinus()), wing.mul(far.mul(.8).oneMinus()));
   // a balcony: its slab, a rail of bars or a painted parapet, and what hangs over it to dry
   const on: N = balcony.mul(some), span: N = box(across, .06, .94, side), solid: N = step(.45, h(83)), rail: N = span.mul(box(high, .14, 1.06, soft)).mul(on), slab: N = span.mul(box(high, -.02, .16, soft)).mul(on), bars: N = max(max(lines(across.mul(26), .24), box(high, .98, 1.06, soft)), solid), over: N = span.mul(box(high, 1.06, 2.75, soft)).mul(on);
   q = q.mul(over.mul(hole.oneMinus()).mul(.38).oneMinus()); q = mix(q, mix(vec3(.07, .075, .075), mix(paint.mul(1.2), gay, step(.5, h(89))).mul(stain.mul(.35).oneMinus()), solid), rail.mul(bars).mul(far.mul(.6).oneMinus())); q = mix(q, vec3(.33, .32, .3), slab);
@@ -136,7 +146,6 @@ export function facade({ no, across, storey, high, tall, own, side, soft, base, 
   const veiled: N = max(step(.7, l(43)), step(l(17).mul(1.6), k)), fold: N = cos(k.mul(l(67).mul(16).add(30)).add(cos(k.mul(9).add(l(71).mul(6))).mul(1.6))).mul(.5).add(.5), folds: N = mix(float(1), fold.mul(.62).add(.38).mul(smoothstep(y0.sub(.1), y0.add(.45), high).mul(.4).add(.6)), veiled.mul(near));
   const paneLight: N = mix(room.light, float(.78), max(veiled, blind)).mul(room.glass.mul(.87).add(.09));
   const mask: N = max(bar, grid.mul(.8)).oneMinus().mul(rail.mul(bars).oneMinus()).mul(hung.oneMinus());
-  const border: N = max(edge, max(y0.sub(high), high.sub(y1)));
   const bounce: N = smoothstep(.32, -.015, border).mul(hole.oneMinus()).mul(.093).mul(some);
   const intensity: N = l(23).mul(l(23)).mul(1.9).add(.35).mul(awake);
   const shine: N = hue.mul(intensity).mul(shade).mul(drawn).mul(folds).mul(lamp)

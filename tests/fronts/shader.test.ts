@@ -48,6 +48,8 @@ test('what a house shows only from afar is reckoned behind an If', () => {
   const reveals = behindIfs(text).filter(q => q.includes('sillShadow')).sort((a, b) => a.length - b.length);
   expect(reveals.length).toBeGreaterThan(0);
   expect(reveals[0]).toContain('sillRun');
+  expect(text).toContain('limeRepair');
+  expect(text).toContain('leakingJoint');
   expect(reveals[0]).not.toMatch(/dpdx|dpdy|fwidth|textureSample|discard/);
   expect(reveals[0]!.length).toBeLessThan(5800);
 });
