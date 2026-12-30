@@ -2,7 +2,7 @@
 
 [Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/) · [Camera controls](../viewfinder/README.md) · [Film gallery](../README.md)
 
-Take a photograph with **B** or the shutter in **Pause → Camera**. Bring it to West Market. The newest shot from your roll will be waiting in the developer.
+Take a photograph with **B** or the shutter in **Pause → Camera**. Bring it to West Market. The newest shot from your roll will be waiting in the developer. You can now [take a swallow print back to the kite seller](../family/README.md).
 
 | On film | Under the red bulb |
 |---|---|
@@ -28,7 +28,7 @@ From the West Market transit stop, turn south. Follow the shopfronts for about 5
 |---|---|
 | ![No. 20 between a lantern and the medicine shop](door.jpg) | ![Street photographs clipped to the cord](review.jpg) |
 
-On the left, choose **Look at the pictures**. Walk left or right, or swipe along the line. The shop can hang twelve pictures at a time. **Step back** to return to the table. The shop reads your local roll on entry. Without any pictures, you can develop the studio portrait.
+On the left, choose **Look at the pictures**. Walk left or right, or swipe along the line. The shop can hang twelve pictures at a time. Choose **Use in tray** to make an enlargement from another frame. **Step back** leaves the current selection in the tray. The shop reads your local roll on entry. Without any pictures, you can develop the studio portrait.
 
 ## Rock the tray
 

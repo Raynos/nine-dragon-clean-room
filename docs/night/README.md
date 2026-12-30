@@ -19,12 +19,13 @@ For [Two swallows](swallows/README.md), bank left or right about a second after 
 
 Press **T**, click the right stick or double tap the view. Press **B** for a photograph, or open **Pause → Camera** to look through three lenses and keep a roll of twelve pictures. [See the controls and actual JPEGs](viewfinder/README.md).
 
-At [the darkroom at No. 20](darkroom/README.md), find your photographs on the line and develop the latest one by hand in the red light of West Market.
+At [the darkroom at No. 20](darkroom/README.md), choose a photograph from the line and develop it by hand in the red light of West Market. If you caught both swallow fireworks, [bring the print back to the seller](family/README.md).
 
 ## Watch the runs
 
 | Film | What to look for |
 |---|---|
+| [The family print](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-family-print.mp4) · 57 s · 68.8 MB | Two kites, one shutter press and a photograph you can visit again. Five cuts from one game, with travel and placement shortcuts at the shops. |
 | [Two swallows](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-two-swallows.mp4) · 52 s · 87.6 MB | Two opposed flights, both handoffs and the answer above the rooftops in one continuous take |
 | [The lantern wind](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4) · 26 s · 75.7 MB | One take from the opening step to the landing. Watch the ribs shed rain as Ren dives at 11 seconds. The picture above comes from 16.28 seconds. |
 | [Dragon Gate, before and after](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-dragon-gate-before-and-after.mp4) · 24 s · 76.2 MB | Same starting point and controls. The first pair follows the boarding ramp. The second stops at the brass viewer. |
