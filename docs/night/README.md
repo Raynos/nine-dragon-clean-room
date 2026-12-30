@@ -53,6 +53,7 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [Upstairs in Dragon Gate Square](occupants/README.md) | Matched views, the fourteenth review, the three independent scorecards and repeat frame timings |
 | [On the other side of the glass](windows/README.md) | The bedroom, kitchen and dining table from the pavement, with matched shots and measurements |
 | [The far side of the post](bindings/README.md) | Hanging Village rail repairs seen from above the drop and from the plank walk |
+| [Rain on the market paving](rain/README.md) | Ankle-height and standing camera pairs, a shower 240 ms apart and the cost of four material variants |
 | [The streets across the water](avenues/README.md) | Before and after the roads, moving traffic, shop lights and tower shadows, with 95 measurements |
 | [Cable car roof](roof/README.md) | Live route, boarding, contact, combat and landing |
 
