@@ -518,8 +518,14 @@ export class Animator {
     // standing, the elbows hang in by the ribs and the two arms are not a pair
     const hang = this.stoop * 0.3; // a bent back: the arms still hang by their weight
     const out = lerp(0.045, 0.11, amp) + .085 * carried * idle + 0.07 * run + idle * 0.012 * breath + this.armOut * (1 - 0.6 * amp) + down * (.165 + .13 * run);
-    S.arm(p, 'L', hang + bias - aA * ph + idle * (0.07 - 0.03 * sh), out + idle * 0.02 * sh, bend + idle * 0.12 + 0.22 * amp * Math.max(0, -ph), tw + idle * 0.25);
-    S.arm(p, 'R', hang + bias + aA * ph + idle * (0.01 + 0.03 * sh), out - idle * 0.02 * sh, bend + 0.22 * amp * Math.max(0, ph), tw + idle * 0.15);
+    // Drive the free elbow straight ahead. His chest already turns with
+    // each stride. Turning the forearm as far again crosses the midline.
+    const drive = carried && onGround && !st.contact && !st.load && !st.action && !st.blow &&
+      !this.blow && !st.tied && !st.pole && !st.carry && !st.stance && this.closing < 0 ? run * amp : 0;
+    const straight = drive * (.46 + .064 * sprint);
+    p.handL.release(); p.handR.release();
+    S.arm(p, 'L', hang + bias - aA * ph + idle * (0.07 - 0.03 * sh), out + idle * 0.02 * sh, bend + idle * 0.12 + 0.22 * amp * Math.max(0, -ph), tw + idle * 0.25 - straight);
+    S.arm(p, 'R', hang + bias + aA * ph + idle * (0.01 + 0.03 * sh), out - idle * 0.02 * sh, bend + 0.22 * amp * Math.max(0, ph), tw + idle * 0.15 - (st.armed ? 0 : straight));
     if (manner && easeIn > 0) {
       const direction = manner.side;
       const elbow = flex * (0.82 + scan * 0.15);
@@ -855,6 +861,19 @@ export class Animator {
     if (this.closing >= 0) {
       stow(p, this.tmp, S, this.rig.id.hips, this.rig.id.chest, s, this.closing, blade);
       if (blade && this.closing < SASH.hilt) this.swordInHand = false;
+    }
+    if (drive > .001) {
+      // The thumb comes toward the index just after the wrist rises.
+      // The fingers relax again on the downswing. Leave active grips alone.
+      const trail = Math.cos(th - .55);
+      for (const sd of SIDES) {
+        const h = p.hand(sd);
+        if ((sd === 'R' && st.armed) || S.shuts[sd] || h.rotW > .01) continue;
+        const forward = sd === 'L' ? -trail : trail;
+        h.curl = lerp(h.curl, .585 + .034 * forward, drive);
+        h.thumb = lerp(h.thumb, .50 - .055 * forward, drive);
+        h.pinch = (.603 + .19 * forward) * drive;
+      }
     }
     S.solve(p, st.contact?.leftSleeve, dt, st.facing);
     const on = both ? S.grasp() : 0;

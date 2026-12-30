@@ -2,11 +2,22 @@ import { Vector3 } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { buildHand, buildLimb, makeBody } from '../../src/hero/body';
 import { Geo, MAT } from '../../src/hero/geo';
-import { create } from '../../src/hero/hero';
+import { create, type Hero } from '../../src/hero/hero';
 import { HIM } from '../../src/hero/him';
 import { idleState } from '../../src/hero/state';
 import { resolveParams, TIERS } from '../../src/hero/params';
 import { buildRig, fingerRest, HAND } from '../../src/hero/skeleton';
+import { M } from '../../src/metrics';
+
+/** Centre of the soft tissue of a fingertip after the live pose. */
+function pad(actor: Hero, side: 'L' | 'R', f: number) {
+  const rig = actor.rig, scale = rig.m.hand / .189, wrist = rig.id['hand' + side];
+  const digit = fingerRest(f, side === 'L' ? 1 : -1, scale, rig.restPos[wrist], rig.restQ[wrist]);
+  const tip = HAND.len[f].reduce((a, b) => a + b, 0) - .75 * HAND.rad[f];
+  const bone = rig.finger(side, f, 2);
+  return digit.pos.addScaledVector(digit.d, tip * scale).sub(rig.restPos[bone])
+    .applyQuaternion(rig.restQ[bone].clone().invert()).applyMatrix4(actor.bones[bone].matrixWorld);
+}
 
 describe('hand anatomy', () => {
   it('cuts and rubs a leather glove independently of skin tone while keeping the grip and wrist', () => {
@@ -31,24 +42,53 @@ describe('hand anatomy', () => {
     expect(Math.max(...pale)).toBeLessThan(1);
   });
   for (const tier of ['heroPhone', 'npc'] as const) it(`${tier} pinches the edge of the ticket between thumb and index`, () => {
-    const actor = create(HIM.params, HIM.seed, tier), st = idleState(), rig = actor.rig;
+    const actor = create(HIM.params, HIM.seed, tier), st = idleState();
     const edge = new Vector3(-.13, .88, .42);
     st.mode = 'sit';
     st.contact = { weight: 1, right: { x: edge.x, y: edge.y, z: edge.z, pinch: true,
       palm: { fingers: [0, 0, 1], back: [-1, 0, 0] } }, curl: .88 };
     for (let i = 0; i < 60; i++) actor.update(1 / 60, st);
     actor.group.updateMatrixWorld(true);
-    const scale = rig.m.hand / .189, wrist = rig.id.handR;
-    const pads = [0, 1].map(f => {
-      const digit = fingerRest(f, -1, scale, rig.restPos[wrist], rig.restQ[wrist]);
-      const tip = HAND.len[f].reduce((a, b) => a + b, 0) - .75 * HAND.rad[f];
-      const bone = rig.finger('R', f, 2);
-      return digit.pos.addScaledVector(digit.d, tip * scale).sub(rig.restPos[bone])
-        .applyQuaternion(rig.restQ[bone].clone().invert()).applyMatrix4(actor.bones[bone].matrixWorld);
-    });
+    const pads = [pad(actor, 'R', 0), pad(actor, 'R', 1)];
     for (const pad of pads) expect(pad.distanceTo(edge)).toBeLessThan(.013);
     expect(pads[0].distanceTo(pads[1])).toBeGreaterThan(.006);
     expect(pads[0].distanceTo(pads[1])).toBeLessThan(.021);
+  });
+
+  for (const tier of ['hero', 'heroPhone'] as const) it(`${tier} runs straight through the shoulder, fingers loose near the thumb`, () => {
+    const actor = create(HIM.params, HIM.seed, tier), st = idleState();
+    st.armed = st.travelling = true;
+    const wrist = actor.bones[actor.rig.id.handL];
+    for (const speed of [M.runSpeed, M.sprintSpeed]) {
+      const dt = tier === 'hero' ? 1/60 : 1/30;
+      st.vel.z = speed;
+      st.sprinting = speed > M.runSpeed;
+      const front: number[] = [], back: number[] = [], across: number[] = [];
+      for (let t = 0; t < 2.3; t += dt) {
+        st.pos.z += speed * dt;
+        actor.update(dt, st);
+        if (t < 1) continue;
+        actor.group.updateMatrixWorld(true);
+        const thumb = pad(actor, 'L', 0), index = pad(actor, 'L', 1);
+        const height = wrist.matrixWorld.elements[13];
+        if (height > 1.15) front.push(thumb.distanceTo(index));
+        if (height < .97) back.push(thumb.distanceTo(index));
+        // With the former inward swing the fingers crossed the centre
+        // of his chest by up to 12 cm, just below the eye-level lens.
+        for (let f = 0; f < 5; f++) across.push(pad(actor, 'L', f).x);
+      }
+      expect(front.length).toBeGreaterThan(4);
+      expect(Math.min(...across)).toBeGreaterThan(0);
+      expect(Math.min(...front)).toBeGreaterThan(.014);
+      expect(Math.max(...front)).toBeLessThan(.036);
+      expect(Math.max(...back)).toBeGreaterThan(Math.max(...front) + .008);
+      expect(actor.anim.pose.handR.curl).toBeGreaterThan(.99);
+      expect(actor.anim.pose.handR.pinch).toBe(0);
+    }
+    st.mode = 'glide';
+    st.grounded = st.travelling = false;
+    for (let i = 0; i < 30; i++) actor.update(1/30, st);
+    expect(actor.anim.pose.handL.pinch).toBe(0);
   });
 
   for (const [tier, { q, fingers }] of Object.entries(TIERS)) it(`${tier} joins the forearm and keeps five separate tips`, () => {

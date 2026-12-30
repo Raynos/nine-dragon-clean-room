@@ -10,6 +10,7 @@ import { clamp } from '../rng';
 
 const SIDES: Side[] = ['L', 'R'];
 const SX = { L: 1, R: -1 } as const;
+const REST = [-.07, 0, .07, .15];
 
 export class Limb {
   /** Wrist or ankle target. */
@@ -23,7 +24,12 @@ export class Limb {
   /** Fingers: 0 flat .. 1 fist; thumb apart. Toes: bend. */
   curl = 0.25; thumb = 0.3; spread = 0; pinch = 0;
   /** Fingers: what each adds to the hand's curl, index to little. A hand at rest is not a paddle: the little finger is the most bent. */
-  readonly shape = [-0.07, 0, 0.07, 0.15];
+  readonly shape = REST.slice();
+  /** Release the last gesture before posing a new hand on the same limb. */
+  release() {
+    this.pinch = 0;
+    for (let i = 0; i < 4; i++) this.shape[i] = REST[i];
+  }
   copy(o: Limb) { this.pos.copy(o.pos); this.pole.copy(o.pole); this.rot.copy(o.rot); this.rotW = o.rotW; this.pitch = o.pitch; this.yaw = o.yaw; this.roll = o.roll; this.curl = o.curl; this.thumb = o.thumb; this.spread = o.spread; this.pinch = o.pinch; for (let i = 0; i < 4; i++) this.shape[i] = o.shape[i]; return this; }
   lerp(o: Limb, t: number) {
     this.pos.lerp(o.pos, t); this.pole.lerp(o.pole, t);
