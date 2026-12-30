@@ -53,6 +53,13 @@ class EyeLight extends THREE.PhysicalLightingModel {
     const wide = clamp(positionView.z.negate().mul(.022).add(.055), .06, .14), off = acos(clamp(dot(this.round, at), -1, .99999));
     const facing = smoothstep(0, .45, dot(this.ahead, L));
     reflectedLight.directSpecular.addAssign(lightColor.mul(smoothstep(wide, wide.mul(.55), off)).mul(facing).mul(this.free).mul(.8));
+    // A source shining through glass below the brow still reaches a
+    // shaded iris. Reflect that source only inside the actual openings
+    // of the moving car. The bright core and the wide pane travel apart
+    // as the eye turns, including under the sergeant's peak.
+    const ray = reflect(positionViewDirection.negate(), this.round);
+    const gleam = smoothstep(.973, .999, dot(ray, L)).mul(.23).add(.022);
+    reflectedLight.directSpecular.addAssign(lightColor.mul(this.panes).mul(gleam.mul(facing)));
     // Refraction gathers the incident light on the far side of the
     // pupil. A little of it travels across to the opposite limbus too.
     // Approximate the two as one radial profile, driven by each lamp.
@@ -141,9 +148,9 @@ function material(): THREE.Material {
   // entirely on the raised cornea.
   const clear = smoothstep(0, .0012, top.sub(q.y)).mul(smoothstep(-.0004, .00045, q.y.sub(bottom)))
     .mul(smoothstep(.94, .72, across)).toVar('clearSclera');
-  m.panes = windows.mul(clear);
+  m.panes = windows.mul(clear).mul(smoothstep(brim.add(.1), brim.sub(.05), brow)).toVar('underPeak');
   const high = smoothstep(1.25, 1.05, out);
-  m.emissiveNode = front.mul(room.w.mul(.92).oneMinus()).add(festival('eyes')).mul(high).add(tubes).mul(clear);
+  m.emissiveNode = front.mul(room.w.oneMinus()).add(festival('eyes')).mul(high).add(tubes).mul(clear);
   // under the lids there is nothing to see, and a cheek that rises would let the ball through
   m.maskNode = q.y.greaterThan(bottom.sub(.0009)).and(q.y.lessThan(line(up).add(.0016)));
   return (ofAll = m);
