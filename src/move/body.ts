@@ -4,17 +4,29 @@ import type { HeroMode, HeroState } from '../hero/state';
 import { M } from '../metrics';
 import type { Climber } from './climber';
 import { draftAt } from './draft';
+import { OFF_WALL, type Lip } from './feel-walls';
+import { N } from './numbers';
 
 /** seconds the arm keeps the hook's throw after the rope has bitten */
 const THROW = 0.3;
 
+/** A thick wall, a projecting roof and a corner can give the same grip.
+ *  Feel for the wall at each boot separately, also while crossing a corner. */
+function brace(place: Climber['place'], lip: Lip, side: number, height: number): number | null {
+  const { x, y, z, nx, nz } = lip;
+  const hit = place.phys.cast(x + nx * OFF_WALL - nz * side, y - N.hangDrop + height,
+    z + nz * OFF_WALL + nx * side, -nx, 0, -nz, OFF_WALL + .09);
+  return hit && hit.nx * nx + hit.nz * nz > .7 ? hit.t - OFF_WALL : null;
+}
+
 /** The same contacts for a traveller in a mission and the fighting body
  *  on the street. Clear them explicitly when he lets go. */
-export function holds(st: HeroState, h: Pick<Climber, 'vel'> & Partial<Pick<Climber, 'wall' | 'lip' | 'over' | 'edge'>>): void {
+export function holds(st: HeroState, h: Pick<Climber, 'vel'> & Partial<Pick<Climber, 'wall' | 'lip' | 'over' | 'edge' | 'place'>>): void {
   const wall = st.mode === 'wallrun' && h.wall;
   const lip = (st.mode === 'hang' || st.mode === 'mantle') && h.lip;
   st.wall = wall ? { up: wall.up, side: wall.side } : null;
   st.lip = lip ? { x: lip.x, y: lip.y, z: lip.z, over: h.over ?? 0 } : null;
+  if (lip && st.lip && h.place) st.lip.brace = { L: brace(h.place, lip, .13, .3), R: brace(h.place, lip, -.1, .12) };
   st.teeter = !!h.edge && h.edge.t > .1 && Math.hypot(h.vel.x, h.vel.z) < .6;
 }
 

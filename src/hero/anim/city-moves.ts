@@ -25,6 +25,11 @@ export class CityMoves {
   private readonly tmp = new Pose();
   private readonly lip = { x: 0, y: 1.9, z: 0.37 };
   private rail = 0;
+  private held = 0;
+  private arriving = 0;
+  private swing = 0;
+  private readonly loose = { L: 0, R: 0 };
+  private readonly depth = { L: 0, R: 0 };
   private over = 0;
   private readonly rest: Record<Side, Vector3>;
 
@@ -43,7 +48,19 @@ export class CityMoves {
       this.lip.y = st.lip.y - st.pos.y; this.lip.z = dx * sin + dz * cos;
       this.over = m === 'mantle' ? st.lip.over : 0;
       this.rail = st.lip.rail ?? 0;
+      // A handhold may be on a sheer wall, a corner, or the outer edge
+      // of a projecting eave. Let a boot that misses the wall swing free.
+      for (const sd of SIDES) {
+        const behind = st.lip.brace?.[sd];
+        this.loose[sd] = damp(this.loose[sd], behind === null ? 1 : 0, this.held ? 20 : 90, dt);
+        this.depth[sd] = behind ?? 0;
+      }
+      this.held += dt;
+      this.swing = (.32 + .12 * this.arriving) * Math.sin(3.7 * this.held) * Math.exp(-1.95 * this.held);
       this.along += dt * (st.vel.x * cos - st.vel.z * sin) * (m === 'hang' ? 1.3 : 0);
+    } else {
+      this.held = 0;
+      this.arriving = Math.min(1, Math.hypot(st.vel.x, st.vel.z) / 7);
     }
     this.wEdge = damp(this.wEdge, m === 'move' && st.grounded && st.teeter ? 1 : 0, st.teeter ? 9 : 6, dt);
 
@@ -114,16 +131,19 @@ export class CityMoves {
     }
   }
 
-  /** By the hands: arms long, the weight under them, toes on the wall. */
+  /** By the hands. With both boots free, let the hips settle under the grip. */
   private hang(p: Pose): void {
     const S = this.S, s = this.s, sway = Math.sin(this.t * 1.7) * 0.012, step = Math.sin(this.along * Math.PI * 2);
-    p.hips.set(0.03 * step * s, -0.02 * s, 0.02 * s);
-    p.hipsRot.set(-0.04, 0, sway + 0.05 * step); p.spine.set(-0.05, 0, 0); p.chest.set(-0.07, 0, -0.03 * step);
+    const { L, R } = this.loose, both = L * R, bias = R - L;
+    p.hips.set((.03 * step + .03 * bias) * s, (-.02 - .055 * both) * s, (.02 + (.165 + this.swing * .37) * both) * s);
+    p.hipsRot.set(-.04 + .1 * both, .09 * bias, sway + .05 * step); p.spine.set(-.05 + .09 * both, 0, 0); p.chest.set(-.07 + .1 * both, -.07 * bias, -.03 * step);
     p.neck.set(-0.12, 0, 0); p.head.set(-0.26, 0.05 * Math.sin(this.t * 0.7), 0); p.shrugL = p.shrugR = 0.42;
     S.trunk(p);
     this.grab(p, 0.23, this.along);
     const wall = this.lip.z - .02 * s - this.rail;
-    this.sole(p, 'L', (0.13 + 0.03 * step) * s, 0.3 * s, wall, -0.25, 0.12); this.sole(p, 'R', (-0.1 + 0.03 * step) * s, 0.12 * s, wall, -0.1, -0.12);
+    const swing = this.swing * (.35 + .65 * both);
+    this.sole(p, 'L', (.13 + .03 * step) * s, lerp(.3, .117, L) * s, lerp(wall + this.depth.L, (.12 + swing) * s, L), lerp(-.25, .55 + swing, L), .12);
+    this.sole(p, 'R', (-.1 + .03 * step) * s, lerp(.12, .045, R) * s, lerp(wall + this.depth.R, (.065 + swing * .92) * s, R), lerp(-.1, .46 + swing, R), -.12);
     p.footL.pole.set(0.45, 0.25, 1); p.footR.pole.set(-0.35, 0.2, 1);
   }
 

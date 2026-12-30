@@ -8,8 +8,14 @@ import { box, floor, Hands, yard } from '../move/hands';
 
 // The main game draws the player's fighting body even outside combat.
 // Exercise that path with a real controller and his sword drawn.
-async function course(height: number, x: number, z: number) {
-  const place = await yard([floor(0), box(0, height / 2, -8, 15, height / 2, 4)]);
+async function course(height: number, x: number, z: number, support: 'wall' | 'eave' | 'half' = 'wall') {
+  const front = [box(0, height / 2, -8, 15, height / 2, 4)];
+  if (support !== 'wall') {
+    front[0] = box(0, height / 2, -8.55, 15, height / 2, 4);
+    front.push(box(0, height - .065, -4.32, 15, .065, .32));
+    if (support === 'half') front.push(box(-.25, height / 2, -4.3, .25, height / 2, .3));
+  }
+  const place = await yard([floor(0), ...front]);
   const h = new Hands(place, { x, y: .03, z }), { hero } = h;
   const nav = new GridNav(place.phys, { min: { x: -12, y: -1, z: -10 }, max: { x: 12, y: 7, z: 6 } });
   const drawn = new HeroBody(new Fight({ place, hero, nav, level: 1, seed: 'on foot' }), 'npcPhone');
@@ -21,6 +27,40 @@ async function course(height: number, x: number, z: number) {
   draw();
   return { h, hero, drawn, tick() { h.tick(); draw(); } };
 }
+
+it.each(['wall', 'eave', 'half'] as const)('hangs from the actual support beneath a %s, one boot at a time', async support => {
+  const { h, hero, drawn, tick } = await course(3, 0, -3.6, support);
+  try {
+    const lip = findLip(h.place.phys, { x: 0, y: 1, z: -3.6 }, 0, -1, 1, 2.2, .55)!;
+    hero.reviveOn(lip, 100);
+    const b = drawn.body;
+    const toe = (side: 'L' | 'R') => b.bones[b.rig.id[`toe${side}`]].matrixWorld.elements;
+    const depth = (side: 'L' | 'R') => toe(side)[14] - lip.z;
+    const swing: number[] = [];
+    for (let i = 0; i < 100; i++) {
+      tick();
+      if (i < 16) continue;
+      swing.push(depth('R'));
+      for (const grip of [b.sockets.gripL, b.sockets.gripR]) {
+        const [, y, z] = grip.matrixWorld.elements.slice(12);
+        expect(Math.hypot(z - lip.z, y - lip.y)).toBeLessThan(.072);
+      }
+    }
+    expect(hero.st).toBe('hang');
+    for (const side of ['L', 'R'] as const) {
+      const free = support === 'eave' || support === 'half' && side === 'R';
+      if (free) expect(depth(side)).toBeGreaterThan(.12);
+      else expect(depth(side)).toBeGreaterThan(0);
+      if (!free) expect(depth(side)).toBeLessThan(.05);
+    }
+    if (support === 'eave') {
+      const range = (a: number[]) => Math.max(...a) - Math.min(...a);
+      expect(range(swing.slice(0, 30))).toBeGreaterThan(.09);
+      expect(range(swing.slice(-20))).toBeLessThan(.045);
+      expect(b.bones[b.rig.id.hips].matrixWorld.elements[14] - lip.z).toBeLessThan(.25);
+    }
+  } finally { h.place.phys.world.free(); }
+});
 
 it('passes the real ledge and progress through the pull-up, freeing both hands and then recovering the blade', async () => {
   const { h, hero, drawn, tick } = await course(3, 0, -3.6);
