@@ -6,6 +6,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import type { Solid } from '../../core/place';
 import { boardingStops } from './boarding';
+import { freight } from './freight';
 import { produceLamp } from './produce-lamp';
 import { canvasStops, cover } from './canvas';
 import { hallStops } from './hall';
@@ -98,7 +99,8 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
   b.at([x, FLOOR, z], turn, () => {
     for (const [px, pz] of [[-1.42, 0], [1.42, 0]] as const) s.tube([[px, 0, pz], [px, 3, pz]], .035, IRON, 7); s.tube([[-1.5, 3, 0], [1.5, 3, 0]], .03, IRON, 6);
     produceLamp(s, i, IRON);
-    if (i % 2) b.draw('crates', [1.05, 0, .55], i * 20, { seed: i }); else b.draw('basket', [-1.1, 0, .65], i, { seed: i });
+    freight(s, i);
+    if (i % 2 === 0) b.draw('basket', [-1.1, 0, .65], i, { seed: i });
   }); });
   // a lantern on a thin pole at the near end of the two benches: the stalls' light comes from behind, and whoever sits there was a black shape
   for (const [px, pz, dx, dz] of [[-6.55, 95.55, .89, -.45], [3.1, 96.1, -.84, -.54]] as const) s.at([px, FLOOR, pz], 0, () => {
