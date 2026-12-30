@@ -3,7 +3,7 @@
 // A TSL function on the material also enters its shader cache key.
 import { type Material, Vector3, Vector4 } from 'three/webgpu';
 import { If, diffuseColor, positionViewDirection, uniform } from 'three/tsl';
-import { Fn, abs, attribute, cameraViewMatrix, dot, length, max, mix, normalView, normalViewGeometry, positionGeometry, smoothstep, vec3, vec4 } from '../look/tsl';
+import { Fn, abs, attribute, cameraViewMatrix, dot, fwidth, length, max, mix, normalView, normalViewGeometry, positionGeometry, smoothstep, vec3, vec4 } from '../look/tsl';
 import { onStreet } from '../hero/cloth-light';
 
 // TSL's result width depends on its inputs, see look/tsl.ts.
@@ -53,7 +53,15 @@ const axis = uniform(new Vector4()).onObjectUpdate(({ scene, object }) => onStre
 const burst = uniform(new Vector3()).onObjectUpdate(({ scene, object }) => onStreet(scene, object).burst);
 const source = uniform(new Vector3()).onObjectUpdate(({ scene, object }) => onStreet(scene, object).source);
 
-export function catchesLight(m: Material & { emissiveNode: N }, over: N): void {
+export function catchesLight(m: Material & { emissiveNode: N; colorNode: N }, over: N): void {
+  // Change the pigment under the cornea. The reflection stays at the
+  // surface and does not shrink with the pupil.
+  const eye = smoothstep(.53, .43, abs(attribute('mat', 'float').sub(6)));
+  const r = length(attribute('uv1', 'vec2'));
+  const radius = axis.w.mul(-.073).add(.259);
+  const blur = fwidth(r).mul(.55).add(.008);
+  const pupil = smoothstep(radius.add(blur), radius.sub(blur), r).mul(eye).mul(smoothstep(.16, .055, blur));
+  m.colorNode = mix(m.colorNode, vec3(.001, .001, .002), pupil);
   const spill = Fn(() => {
     const result = vec3(0).toVar('streetLight');
     If(paper.x.add(burst.x).add(burst.y).add(burst.z).greaterThan(.001), () => {

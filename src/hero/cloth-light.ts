@@ -93,6 +93,30 @@ class Neighbour {
   readonly shade = new Shade(1.5, false);
   readonly at = new Vector3();
   when = -1;
+  private ready = 0;
+  private until = 0;
+  private peak = 0;
+
+  // On a resident the spare component carries pupil contraction. A short
+  // flash has passed by the time the iris starts to close. The two meshes
+  // share one response so a change of distance cannot reset the eyes.
+  adapt(time: number, dt: number, reset: boolean, x: number, z: number): void {
+    const { axis, light, burst, source } = this.shade;
+    if (reset) { this.peak = this.until = axis.w = 0; }
+    const lamp = Math.max(0, .21 + .79 * (axis.x * x + axis.z * z));
+    const shell = Math.max(0, .21 + .79 * (source.x * x + source.z * z));
+    const energy = lamp * (.21 * light.x + .72 * light.y + .07 * light.z)
+      + shell * (.21 * burst.x + .72 * burst.y + .07 * burst.z);
+    const level = energy / (.86 + energy);
+    if (level > .04 && level >= this.peak) {
+      if (!this.peak) this.ready = time + .2;
+      this.peak = level;
+      this.until = time + .75;
+    } else if (time >= this.until) this.peak = level > .04 ? level : 0;
+    if (!this.peak && axis.w < .001) { axis.w = 0; return; }
+    const aim = time < this.ready ? 0 : this.peak;
+    axis.w += (aim - axis.w) * (1 - Math.exp(-(aim > axis.w ? 5.5 : .88) * dt));
+  }
 }
 
 /** Select by incident energy. Occlusion costs at most four short rays for
@@ -157,6 +181,7 @@ export class ClothLight {
       if (actor.sky.sees(this.solid, this.clock, at, x, y, z)) shade.flash(x, y, z, f);
     }
     shade.finish(reset ? 1 : 1 - Math.exp(-15 * dt));
+    actor.adapt(this.clock, dt, reset, m[8], m[10]);
     return shade;
   }
 

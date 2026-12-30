@@ -62,3 +62,30 @@ it('checks overhead shelter, limits casts and forgets a previous wearer at a cut
   field.end();
   expect(onStreet(scene, a.near).light.length()).toBe(0);
 });
+
+it('contracts the pupil only after a visible flash, then recovers slowly across the detail change', () => {
+  const scene = {}, a = guest(1), b = guest(1);
+  b.body.rotation.y = Math.PI;
+  b.body.updateMatrixWorld();
+  const field = new ClothLight(scene, { cast: () => null });
+  const flash = { ...blue, y: 270, z: 151 };
+  const step = (shell = false) => {
+    field.draw(.01, at, [], [], shell ? [flash] : []);
+    return [onStreet(scene, a.near).axis.w, onStreet(scene, b.near).axis.w] as const;
+  };
+  step();
+  expect(step(true)[0]).toBe(0);
+  for (let i = 0; i < 18; i++) expect(step()[0]).toBe(0);
+  for (let i = 0; i < 55; i++) step();
+  const [peak, away] = step();
+  expect(peak).toBeGreaterThan(.45);
+  expect(away).toBe(0);
+  expect(onStreet(scene, a.far).axis.w).toBe(peak);
+  for (let i = 0; i < 57; i++) step();
+  const half = step()[0];
+  expect(half).toBeLessThan(peak * .9);
+  expect(half).toBeGreaterThan(peak * .5);
+  for (let i = 0; i < 310; i++) step();
+  expect(step()[0]).toBeLessThan(peak * .1);
+  field.end();
+});
