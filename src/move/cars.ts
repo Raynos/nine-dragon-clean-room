@@ -30,14 +30,26 @@ export const HATCH = { x: 0, z: -4.6, half: 0.7 } as const;
 export const PLATFORM = { hx: 1.3, z0: -7.5, z1: -8.7 } as const;
 /** The car the game opens in: the same one, with its side doors shut, a hatch to climb out of and a platform at its end. The hatch
  *  shuts as he stands over it; Ride.lidKept keeps it so */
-export function openingCar(): CarShape {
+export function openingCar(entry = 0): CarShape {
   const { hx, hz, roof } = CABLE_CAR, t = 0.1, y = roof - 0.15, { x, z, half } = HATCH, base = cableCar(), P = PLATFORM;
   const boxes = base.boxes.filter((b) => !(b.y === y && b.hx === hx));
+  const doors: BoxCol[] = [];
+  if (entry > 0) {
+    // The end opposite the maintenance deck has two jambs and a door
+    // controlled by the same Ride that carries him and the roof.
+    const wall = boxes.findIndex((b) => b.z === hz - t && b.hx === hx);
+    const end = boxes[wall]!;
+    boxes.splice(wall, 1, ...[-1, 1].map((sign) => ({
+      ...end, hx: (hx - entry) / 2, x: sign * (hx + entry) / 2,
+    })));
+    boxes.push(box(0, 2.415, hz - t, entry, .185, t));
+    doors.push(box(0, 1.115, hz - .287, entry, 1.115, .052));
+  }
   const slab = (x0: number, x1: number, z0: number, z1: number) => boxes.push(box((x0 + x1) / 2, y, (z0 + z1) / 2, (x1 - x0) / 2, 0.15, (z1 - z0) / 2));
   slab(-hx, hx, z + half, hz); slab(-hx, hx, -hz, z - half); slab(-hx, x - half, z - half, z + half); slab(x + half, hx, z - half, z + half);
   for (const s of [1, -1]) boxes.push(box(s * (hx - t), y / 2, 0, t, y / 2, 0.65));
   boxes.push(box(0, -0.15, (P.z0 + P.z1) / 2, P.hx, 0.15, (P.z0 - P.z1) / 2));
-  return { boxes, doors: [], hx, hz, roof, lid: box(x, y, z, half, 0.15, half) };
+  return { boxes, doors, hx, hz, roof, lid: box(x, y, z, half, 0.15, half) };
 }
 export const cableLine = (id: string, corners: Vec[], stops: RideStop[]): RideSpec => ({
   id, kind: 'rail', loop: false, corners, radius: 30, stops, car: cableCar(), speed: N.cableSpeed,

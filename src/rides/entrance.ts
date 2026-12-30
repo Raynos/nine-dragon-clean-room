@@ -21,8 +21,10 @@ export class Crossing {
   readonly threshold: number;
   readonly duration: number;
   private readonly here: Vec;
+  private readonly start: Vec;
 
   constructor(p: Vec) {
+    this.start = { ...p };
     this.here = { x: p.x, y: Math.min(.64, Math.max(.03, p.y)), z: Math.max(8.37, p.z) };
     this.threshold = .69 + Math.hypot(p.x, this.here.z - 8.37) * .239;
     this.duration = this.threshold + 1.18;
@@ -34,15 +36,22 @@ export class Crossing {
     const inside = ease(.08, 1.18, u);
     const stride = Math.PI * (u * 3.5 + .23);
     const weight = ease(0, .22, t) * (1 - ease(.6, 1.14, u));
+    const across = ease(-.37, 1.18, u);
+    const feet = {
+      x: p.x * (1 - inStep),
+      y: lerp(this.start.y, .05, inStep),
+      z: lerp(this.start.z, 8.37, inStep) * (1 - across) + 3.4 * across,
+    };
+    const sill = Math.exp(-((u + .015) ** 2) / .006);
     const eye = {
       x: p.x * (1 - inStep) + .62 * inside + .024 * weight * Math.sin(stride),
-      y: 1.6 + p.y * (1 - inStep) + .033 * weight * Math.cos(2 * stride),
-      z: lerp(p.z, 8.37, inStep) - 5.32 * ease(-.37, 1.18, u),
+      y: 1.6 + p.y * (1 - inStep) + .033 * weight * Math.cos(2 * stride) - .04 * sill,
+      z: lerp(p.z, 8.37, inStep) * (1 - across) + 3.05 * across,
     };
     // Two independent drives. The catch is already down before his
     // leading foot crosses. The heavier doors close once his coat is clear.
     return {
-      eye, roll: Math.sin(stride - .24) * weight * .009,
+      feet, eye, roll: Math.sin(stride - .24) * weight * .009 + .004 * sill,
       pitchTo: 1.32 - .71 * (1 - ease(-.16, .59, u)), fov: 57 - 13 * ease(.36, 1.18, u),
       gate: ease(0, .34, t) * (1 - ease(.28, .68, u)),
       door: ease(.01, .51, t) * (1 - ease(.34, 1.09, u)),

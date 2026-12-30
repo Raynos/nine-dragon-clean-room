@@ -2,6 +2,8 @@ import { expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { carShape } from '../../src/rides/cable-look';
 import { Line } from '../../src/one/m1/line';
+import { openingCar } from '../../src/move/cars';
+import { boardingStops } from '../../src/districts/dragon-gate/boarding';
 import { Crossing, entrance, GATE, TRAVEL } from '../../src/rides/entrance';
 
 const barrier = (o: THREE.Object3D, x: number, y: number) => {
@@ -22,6 +24,31 @@ it('opens a walkable hole in just the end that serves the lookout', () => {
   expect(barrier(open, -.94, .61)).toBe(true);
   expect(barrier(open, 1.54, 1.36)).toBe(true);
   expect(barrier(open, 0, 2.46)).toBe(true);
+});
+
+it('carries his body down the steps and through a real passage in the car hull', () => {
+  const car = openingCar(GATE);
+  expect(car.doors).toHaveLength(1);
+  expect(car.doors[0]!.hx).toBeCloseTo(GATE);
+  const rail = boardingStops().find((s) => Math.abs(s.z - 74.12) < .01 && s.tone === 'wall')!;
+  expect(rail.edge).toBe(-1);
+  for (const x of [-2.19, .3, 2.15]) {
+    const from = { x, y: .44, z: 10.84 }, path = new Crossing(from);
+    let prev = from;
+    for (let i = 0; i <= 180; i++) {
+      const { feet, door, gate } = path.at(i / 60);
+      expect(Math.hypot(feet.x - prev.x, feet.y - prev.y, feet.z - prev.z)).toBeLessThan(.115);
+      if (Math.abs(feet.z - 7.5) < .38) {
+        expect(Math.abs(feet.x) + .3).toBeLessThan(GATE);
+        expect(door).toBeGreaterThan(.9);
+        expect(gate).toBeGreaterThan(.88);
+      }
+      prev = feet;
+    }
+    expect(prev.x).toBeCloseTo(0);
+    expect(prev.z).toBeCloseTo(3.4);
+    expect(prev.y).toBeCloseTo(.05);
+  }
 });
 
 it('slides both leaves clear of the frame and retracts the fixed barrier only when someone boards', () => {
@@ -65,7 +92,9 @@ it('boards exactly once on skip, closes the doors and leaves no queued footsteps
   const line = {
     stands: (to: string) => calls.push(to),
     game: { put: (to: string) => calls.push(to) },
-    city: { hero: { pos: { x: -10, y: 249, z: 75 } }, sound: (s: string) => sounds.push(s) },
+    city: { hero: { pos: { x: -10, y: 249, z: 75 }, teleport() {}, carry() {} },
+      fight: { phys: { opens: () => () => calls.push('shut') } }, sound: (s: string) => sounds.push(s) },
+    rides: { get: () => ({ spec: { stops: [{ doors: [] }] } }) },
     pose: { x: -8.9, y: 249, z: 66.4, yaw: 0, rot: { x: 0, y: 0, z: 0, w: 1 } },
     openDoor: 1, doors: { set: (a: number, b: number) => state.push([a, b]) },
   };
@@ -74,7 +103,7 @@ it('boards exactly once on skip, closes the doors and leaves no queued footsteps
   trip.skip!();
   expect(trip.tick(.016)).toBe('done');
   trip.stop();
-  expect(calls).toEqual(['home', 'seat']);
+  expect(calls).toEqual(['home', 'seat', 'shut']);
   expect(state.at(-1)).toEqual([0, 0]);
   expect(sounds.filter((s) => s.startsWith('step_'))).toEqual([]);
 });

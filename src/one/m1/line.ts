@@ -17,7 +17,7 @@ import { CABLE_CAR, cableLine, HATCH, openingCar, WayBack } from '../../move/car
 import { Deck, DeckFight } from '../../move/deck';
 import { APART, farCar, twoCars } from '../../move/gap';
 import { farCar as farView } from '../../rides/cable-far';
-import { CableLook, LINE_UP } from '../../rides/cable-look';
+import { CableLook, GATE, LINE_UP } from '../../rides/cable-look';
 import { Crossing, entrance } from '../../rides/entrance';
 import { hatchLight } from '../../rides/hatch-light';
 import { as, Frame } from '../../zone/stories/as';
@@ -32,7 +32,13 @@ export const STOPS = { home: 66.4, out: 28 } as const;
 /** m/s; so far under its roof he has fallen (m); and the other car comes from so far, for it hangs beside the lookout too (m) */
 const PACE = 2.5, UNDER = 16, LEAD = 37, RUN = 420, /** s he may stand under the roof in a fight */ LOW = 7, /** the cars' own hooks (move/gap.ts) */ CARS = /^(own|far)-(lamp|end)/;
 
-const his = (): RideSpec => ({ ...cableLine('roof', [{ x: X, y: FLOOR, z: -20 }, { x: X, y: FLOOR, z: 90 }], [{ id: 'home', at: { x: X, y: FLOOR, z: STOPS.home } }, { id: 'out', at: { x: X, y: FLOOR, z: STOPS.out } }]), car: openingCar(), sway: undefined });
+const his = (): RideSpec => ({
+  ...cableLine('roof', [{ x: X, y: FLOOR, z: -20 }, { x: X, y: FLOOR, z: 90 }], [
+    { id: 'home', at: { x: X, y: FLOOR, z: STOPS.home }, doors: [] },
+    { id: 'out', at: { x: X, y: FLOOR, z: STOPS.out }, doors: [] },
+  ]),
+  car: openingCar(GATE), sway: undefined,
+});
 /** the other car's own numbers count from where his stands while the two are side by side */
 const other = (): RideSpec => { const far = farCar(), at = (v: Vec): Vec => ({ x: v.x + X, y: v.y + FLOOR, z: v.z + STOPS.out }); return { ...far, corners: far.corners.map(at), stops: far.stops.map((s) => ({ ...s, at: at(s.at) })) }; };
 
@@ -87,7 +93,11 @@ export class Line {
     const path = new Crossing(toCar(this.pose, this.city.hero.pos));
     const k = this.openDoor, initial = k * k * (3 - 2 * k);
     const at = (x: number, y: number, z: number) => fromCar(this.pose, { x, y, z });
-    let t = 0, aboard = false, skipped = false;
+    const dock = this.rides.get('roof').spec.stops[0]!;
+    const close = this.city.fight.phys.opens(at(0, .5, 7.72), .48, true);
+    const h = this.city.hero;
+    h.teleport({ ...h.pos }, Math.PI);
+    let t = 0, skipped = false;
     this.crossing = true;
     this.city.sound('lever', at(.84, .8, 7.72));
     if (initial < .2) this.city.sound('door', at(0, 1, 7.23));
@@ -97,7 +107,9 @@ export class Line {
         const old = t;
         t = skipped ? path.duration : Math.min(path.duration, t + dt);
         const s = path.at(t);
-        this.doors.set(t < path.threshold ? initial + (1 - initial) * s.door : s.door, s.gate);
+        const open = t < path.threshold ? initial + (1 - initial) * s.door : s.door;
+        this.doors.set(open, t < path.threshold ? .62 * initial + (1 - .62 * initial) * s.gate : s.gate);
+        if (!!dock.doors?.length !== (open > .54)) dock.doors = open > .54 ? [0] : [];
         const crosses = (offset: number) => !skipped && old < path.threshold + offset && t >= path.threshold + offset;
         if (crosses(-.45)) this.city.sound((weather()?.now ?? 0) > .05 ? 'step_wet' : 'step_stone', at(s.eye.x, .03, s.eye.z));
         if (crosses(-.023)) this.city.sound('step_metal', at(-.13, .02, 7.47));
@@ -105,10 +117,8 @@ export class Line {
         if (crosses(.34)) this.city.sound('door', at(0, 1, 7.23));
         if (crosses(.55)) this.city.sound('step_wood', at(-.13, .02, 5.16));
         if (crosses(.84)) this.city.sound('step_wood', at(.27, .02, 3.8));
-        if (!aboard && t > path.threshold + .25) {
-          aboard = true;
-          this.game.put('seat');
-        }
+        if (t < path.duration) h.carry(fromCar(this.pose, s.feet), 0);
+        else this.game.put('seat');
         return t >= path.duration ? 'done' : 'on';
       },
       lens: () => {
@@ -116,6 +126,8 @@ export class Line {
         return this.shows({ ...shot(eye, { x: 0, y: pitchTo, z: 1.9 }, fov, this.city.camera.aspect), roll, hero: false });
       },
       stop: () => {
+        close();
+        dock.doors = [];
         this.crossing = false;
         this.openDoor = 0;
         this.doors.set(0, 0);
@@ -133,7 +145,8 @@ export class Line {
     if (from === this.openDoor) return;
     if (from === 0 || from === 1) this.city.sound('door', { x: X, y: FLOOR + 1.3, z: STOPS.home + 7.22 });
     const k = this.openDoor;
-    this.doors.set(k * k * (3 - 2 * k), 0);
+    const open = k * k * (3 - 2 * k);
+    this.doors.set(open, .62 * open);
   }
 
   /** while he is at it: the rides move and carry him, and a fall ends on the car again */

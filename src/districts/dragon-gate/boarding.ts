@@ -29,6 +29,7 @@ export function boardingStops(): Solid[] {
     const low = Math.min(y, h), high = Math.max(y, h) + (i === NECK.length ? .75 : 1.05);
     return { tone: 'wall', x: (a + x) / 2, y: (low + high) / 2, z: (b + z) / 2,
       hx: Math.hypot(x - a, z - b) / 2 + .035, hy: (high - low) / 2, hz: .06,
+      ...(i === NECK.length ? { edge: -1 as const } : {}),
       rot: { x: 0, y: Math.sin(turn), z: 0, w: Math.cos(turn) } };
   });
   return [...slabs, ...rails];
