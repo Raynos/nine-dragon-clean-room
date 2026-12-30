@@ -60,6 +60,7 @@ const LISTED: Readonly<Record<string, readonly [n: number, why: string]>> = {
   'src/look/fx.ts': [4, 'sparks, leaves and strokes of a fight'],
   'src/look/light/canopy-spray.ts': [1, 'drops from the parasol, lit with the rain just above it'],
   'src/look/light/harbour.ts': [1, 'the opposite bank takes the haze at its true range before fitting under the far plane'],
+  'src/look/light/kowloon/mountains.ts': [1, 'the survey uses the channel atmosphere at its real distance and elevation before projection to the far plane'],
   'src/look/light/rain.ts': [1, 'rain'],
   'src/look/ringwater.ts': [1, 'water, as in the Drowned Market'],
   'src/look/stand/neighbours.ts': [1, 'the test ground'],
