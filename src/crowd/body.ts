@@ -323,7 +323,7 @@ export class Body {
     if (this.own) { carry(doll, this.habit, this.t, this.pose); doll.solve(); }
     // (one pose goes over into the next: from the one they had a moment ago)
     if (this.pose !== this.was) { this.was = this.pose; this.last = anew || !this.drawn.length ? null : this.drawn.map((q) => q.clone()); this.lastHips.copy(this.drawnHips); this.turns = 0; }
-    if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t); }
+    if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t, this.habit); }
     if (afterPose) { doll.solve(); afterPose(doll, this.t); }
     if (this.last) { this.turns += dt / OVER; if (this.turns >= 1) this.last = null; else { const k = this.turns * this.turns * (3 - 2 * this.turns); for (let i = 0; i < doll.q.length; i++) doll.q[i].copy(_q.copy(this.last[i]).slerp(doll.q[i], k)); doll.hips.copy(_v.copy(this.lastHips).lerp(doll.hips, k)); } }
     if (this.own) { doll.q.forEach((q, i) => { (this.drawn[i] ??= new THREE.Quaternion()).copy(q); }); this.drawnHips.copy(doll.hips); }

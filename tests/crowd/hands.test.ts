@@ -1,9 +1,39 @@
-import { Vector3 } from 'three/webgpu';
+import { Line3, Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { bend, carry } from '../../src/crowd/poses';
 import { resolveParams } from '../../src/hero/params';
 import { buildRig, HAND } from '../../src/hero/skeleton';
 import { Doll } from '../../src/town/jobs';
+import { nightRoster } from '../../src/crowd/wardrobe';
+
+it('crosses one sleeve above the other with both sets of fingers resting on cloth', () => {
+  for (const o of nightRoster()) {
+    const rig = buildRig(resolveParams(o.params, o.seed), o.outfit.boots.sole, false);
+    const d = new Doll(rig), { id, m } = rig, scale = m.H / 1.75;
+    for (const habit of [.1, .8]) {
+      const t = 6 * habit;
+      d.set(rig.localQ, rig.localPos[0]); d.solve(); carry(d, habit, t, 'fold'); d.solve();
+      bend(d, 'fold', t, habit); d.solve();
+      const arm = (side: 'L' | 'R') => new Line3(d.wp[id['fore' + side]], d.wp[id['hand' + side]]);
+      const left = arm('L'), right = arm('R');
+      const axis = left.delta(new Vector3()).cross(right.delta(new Vector3())).normalize();
+      const gap = Math.abs(left.start.clone().sub(right.start).dot(axis)) / scale;
+      expect(gap).toBeGreaterThan(.082);
+      expect(gap).toBeLessThan(.115);
+      expect(left.start.y > right.start.y).toBe(habit < .5);
+      for (const side of ['L', 'R'] as const) {
+        const other = side === 'L' ? 'R' : 'L', fore = arm(other);
+        const sleeve = new Line3(fore.start, d.wp[id['arm' + other]]);
+        const finger = rig.finger(side, 2, 1);
+        const pad = new Vector3(0, .039 * scale, 0).applyQuaternion(d.wq[finger]).add(d.wp[finger]);
+        const gap = (line: Line3) => line.closestPointToPoint(pad, true, new Vector3()).distanceTo(pad) / scale;
+        const contact = Math.min(gap(sleeve), gap(fore));
+        expect(contact).toBeLessThan(.085);
+        expect(contact).toBeGreaterThan(.041);
+      }
+    }
+  }
+});
 
 it('raises two open palms ahead of the face when startled, or one while shielding a child', () => {
   for (const [height, age] of [[1.34, 10], [1.54, 76], [1.68, 44], [1.87, 25]]) {

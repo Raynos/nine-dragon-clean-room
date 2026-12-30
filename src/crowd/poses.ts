@@ -1,6 +1,7 @@
 // What people do with their hands and heads in a street at night, over whatever their legs do. The street's older jobs are in
 // town/jobs.ts and stay as they are. A pose never repeats on a short loop: `t` runs on, and two people have two times.
 import { Quaternion, Vector3 } from 'three/webgpu';
+import { basis } from '../hero/skeleton';
 import type { Doll } from '../town/jobs';
 import { steadyPole } from './yoke';
 
@@ -26,13 +27,30 @@ function hand(d: Doll, side: 'L' | 'R', x: number, y: number, z: number, out = 0
 /** Thumb then middle finger, the two articulated digits of a resident. */
 const OPEN = [[0, 0, .07], [0, 1, .15], [2, 0, .14], [2, 1, .29]] as const;
 /** Rotation of the palm in body space, with the resting grip opened to a slight cup. */
-function openHand(d: Doll, side: 'L' | 'R', facing: Quaternion, cup: number): void {
+function openHand(d: Doll, side: 'L' | 'R', facing: Quaternion, cup: number, curl?: number): void {
   const rig = d.rig, id = rig.id;
   d.q[id['hand' + side]].copy(d.wq[id['fore' + side]]).invert().multiply(facing);
   for (const [f, k, angle] of OPEN) {
     const i = rig.finger(side, f, k);
-    d.q[i].copy(rig.localQ[i]).multiply(_r.setFromAxisAngle(X, -angle * cup));
+    const bend = curl && f ? k ? curl : .29 : angle * cup;
+    d.q[i].copy(rig.localQ[i]).multiply(_r.setFromAxisAngle(X, -bend));
   }
+}
+/** The top palm wraps the opposite biceps. The other hand comes up
+ * from underneath to support that elbow. Keep the forearms a sleeve
+ * thickness apart even as the wearer leans to one side. */
+function folded(d: Doll, side: 'L' | 'R', top: boolean): void {
+  const { id, m } = d.rig, chest = d.wq[id.chest], s = side === 'L' ? 1 : -1;
+  // Shoulder breadth changes with the build. The elbow span depends
+  // instead on how far the forearm and fingers can reach across.
+  const across = ((top ? .177 : .156) * m.H / 1.75 - m.sw) / m.upper;
+  _p.set(s * across, top ? -.53 : -.833, top ? .848 : .554).applyQuaternion(chest);
+  d.aim('arm' + side, 'fore' + side, _p.x, _p.y, _p.z);
+  _p.set(-s, top ? .073 : -.066, top ? -.275 : .342).applyQuaternion(chest);
+  d.aim('fore' + side, 'hand' + side, _p.x, _p.y, _p.z);
+  if (top) basis(_p.set(-s, .125, -.255), _b.set(-s * .26, 0, 1), _w);
+  else basis(_p.set(-s, .246, .008), _b.set(0, -1, .178), _w);
+  openHand(d, side, _w.premultiply(chest), .75, top ? .84 : 1.06);
 }
 /** Thumb inside, heel of the palm forward, fingers a little back from it. */
 function ward(d: Doll, side: 'L' | 'R', across: number, tilt: number, cup: number): void {
@@ -134,7 +152,7 @@ export function reels(much: () => number, seed = 0): Bend {
   };
 }
 /** bends a solved doll. `t`: seconds of their own */
-export function bend(d: Doll, pose: Pose, t: number): void {
+export function bend(d: Doll, pose: Pose, t: number, habit = 0): void {
   const { rig } = d, s = Math.sin, tall = (rig.m.H + rig.m.sole) / 1.7;
   switch (pose) {
     case 'eat': case 'bowl': {
@@ -388,6 +406,8 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     case 'pockets': tip(d, 'chest', 0.07); d.solve(); tip(d, 'head', 0.06, 0.12 * s(t * 0.41)); d.solve(); hand(d, 'L', 0.155, 0.9 * tall, 0.09, 0.25, 1.3); hand(d, 'R', -0.155, 0.9 * tall, 0.09, 0.25, 1.3); return;
     // into the rain: bent, the chin in, one hand at the collar
     case 'rain': tip(d, 'spine', 0.1); d.solve(); tip(d, 'chest', 0.1); d.solve(); tip(d, 'neck', 0.12); d.solve(); tip(d, 'head', 0.1 + 0.03 * s(t * 0.8), 0.08 * s(t * 0.5)); d.solve(); hand(d, 'R', -0.02, 1.27 * tall, 0.2, 0.6); return;
-    case 'fold': lean(d, 'L', 1, 0.1); tip(d, 'head', 0.05, 0.35 * s(t * 0.37)); d.solve(); hand(d, 'L', -0.13, 1.13 * tall, 0.18, 0.9); hand(d, 'R', 0.12, 1.08 * tall, 0.21, 0.9); return;
+    case 'fold':
+      lean(d, 'L', 1, 0.1); tip(d, 'head', 0.05, 0.35 * s(t * 0.37)); d.solve();
+      folded(d, 'L', habit < .5); folded(d, 'R', habit >= .5); return;
   }
 }
