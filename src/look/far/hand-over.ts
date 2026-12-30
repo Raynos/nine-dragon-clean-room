@@ -51,30 +51,63 @@ export function inOrder(g: THREE.BufferGeometry, many?: Many, /** the first one 
   for (let t = 0; t < idx.length; t += 3) { join(idx[t]!, idx[t + 1]!); join(idx[t]!, idx[t + 2]!); 
     for (let k = 0; k < 3; k++) { const p = spot[idx[t + k]!]!, q = spot[idx[t + (k + 1) % 3]!]!, a = Math.min(p, q), b = Math.max(p, q); let h = Math.imul(a, 73856093) ^ Math.imul(b, 19349663); h = mixed(h) & (size - 1); while (low[h]! >= 0 && (low[h] !== a || high[h] !== b)) h = (h + 1) & (size - 1); if (low[h]! < 0) { low[h] = a; high[h] = b; } if (sides[h] === 0) one[h] = idx[t]!; else if (sides[h] === 1) other[h] = idx[t]!; if (sides[h]! < 3) sides[h]!++; } }
   for (let h = 0; h < size; h++) if (sides[h] === 2) join(one[h]!, other[h]!);
-  const tris = new Map<number, number[]>(); for (let t = 0; t < idx.length; t += 3) { const r = find(idx[t]!), l = tris.get(r); if (l) l.push(t); else tris.set(r, [t]); }
+  // Keep each connected piece in index order. All levels use this same list.
+  const tris = new Map<number, number[]>();
+  for (let t = 0; t < idx.length; t += 3) {
+    const r = find(idx[t]!);
+    let list = tris.get(r); if (!list) tris.set(r, list = []);
+    list.push(idx[t]!, idx[t + 1]!, idx[t + 2]!);
+  }
+  const normal = new THREE.Vector3();
   const far = new Int8Array(n * 4), pieces: (Piece & { tris: number[] })[] = []; let seed = 7;
   for (const [first, list] of tris) {
-    const ids = [...new Set(list.flatMap((t) => [idx[t]!, idx[t + 1]!, idx[t + 2]!]))], m = middle(at, ids), way = longWay(at, ids, m); let lo = 1e9, hi = -1e9, wide = 0, area = 0;
-    const out = (i: number): [number, number, number] => { const d = [0, 1, 2].map((k) => at[i * 3 + k]! - m[k]!), l = d[0]! * way[0]! + d[1]! * way[1]! + d[2]! * way[2]!; lo = Math.min(lo, l); hi = Math.max(hi, l); return [d[0]! - way[0]! * l, d[1]! - way[1]! * l, d[2]! - way[2]! * l]; };
-    const outs = ids.map(out), reach = Math.max(...ids.map((i) => Math.max(...[0, 1, 2].map((k) => Math.abs(at[i * 3 + k]! - m[k]!))))); for (const o of outs) wide = Math.max(wide, Math.hypot(...o) * 2);
-    const looks = [0, 0, 0]; for (const t of list) { const [a, b, c] = [0, 1, 2].map((q) => [0, 1, 2].map((k) => at[idx[t + q]! * 3 + k]!)) as [number[], number[], number[]], e = b.map((v, k) => v - a[k]!), f = c.map((v, k) => v - a[k]!), w = [e[1]! * f[2]! - e[2]! * f[1]!, e[2]! * f[0]! - e[0]! * f[2]!, e[0]! * f[1]! - e[1]! * f[0]!]; area += Math.hypot(...w) / 2; w.forEach((v, k) => { looks[k]! += v / 2; }); }
+    const ids = [...new Set(list)], m = middle(at, ids), way = longWay(at, ids, m);
+    let lo = 1e9, hi = -1e9, wide = 0, reach = 0;
+    const outs = ids.map((i) => {
+      const x = at[i * 3]! - m[0]!, y = at[i * 3 + 1]! - m[1]!, z = at[i * 3 + 2]! - m[2]!;
+      const l = x * way[0]! + y * way[1]! + z * way[2]!;
+      lo = Math.min(lo, l); hi = Math.max(hi, l);
+      reach = Math.max(reach, Math.abs(x), Math.abs(y), Math.abs(z));
+      const a = x - way[0]! * l, b = y - way[1]! * l, c = z - way[2]! * l;
+      wide = Math.max(wide, Math.hypot(a, b, c) * 2);
+      return [a, b, c];
+    });
     if (many && reach > many.size) { ids.forEach((i) => { far[i * 4 + 3] = KEEPS; }); pieces.push({ shows: KEEPS, first, wide, tris: list }); continue; }
     if (many) { // one after the other: how many are left falls with the square of the distance, as each of them grows
       seed = (seed * 48271) % 2147483647; const by = seed / 2147483647, byte = Math.min(KEEPS - 1, byteOf(many.until ? (many.tiny && reach <= many.tiny.size ? many.tiny.until : many.until) * (.8 + .2 * by) : many.from / Math.sqrt(Math.max(1e-6, by))));
       ids.forEach((i) => { for (let k = 0; k < 3; k++) far[i * 4 + k] = Math.round(Math.max(-1, Math.min(1, (at[i * 3 + k]! - m[k]!) / many.size)) * 127); far[i * 4 + 3] = byte; }); pieces.push({ shows: byte, first, wide, tris: list }); continue;
     }
+    let area = 0;
+    const looks = [0, 0, 0];
+    for (let t = 0; t < list.length; t += 3) {
+      faceAt(normal, at, list, t);
+      area += Math.hypot(normal.x, normal.y, normal.z) / 2;
+      looks[0]! += normal.x / 2; looks[1]! += normal.y / 2; looks[2]! += normal.z / 2;
+    }
     // a wire that hangs in a bow is no wider for it: what counts is the skin it has for its length. It thins towards itself, not towards the straight line
-    const flat = Math.min(1, Math.hypot(...looks) / Math.max(1e-9, area)), skin = area / Math.max(.001, hi - lo) * (.5 + .5 * flat), /* (all of a sheet looks one way; a pipe looks every way, and half of it is its back) */ bent = skin < wide * .6 && list.length > 6, size = bent ? skin : wide, byte = byteOf(size * SHOWS), scale = metres(byte) / SHOWS, close = bent && byte < KEEPS ? middles(at, ids, skin, spot) : null;
+    const flat = Math.min(1, Math.hypot(...looks) / Math.max(1e-9, area)), skin = area / Math.max(.001, hi - lo) * (.5 + .5 * flat), /* (all of a sheet looks one way; a pipe looks every way, and half of it is its back) */ bent = skin < wide * .6 && list.length > 6 * 3, size = bent ? skin : wide, byte = byteOf(size * SHOWS), scale = metres(byte) / SHOWS, close = bent && byte < KEEPS ? middles(at, ids, skin, spot) : null;
     ids.forEach((i, j) => { const o = close ? close[j]! : outs[j]!; if (byte < KEEPS) for (let k = 0; k < 3; k++) far[i * 4 + k] = Math.round(Math.max(-1, Math.min(1, o[k]! / scale)) * 127); far[i * 4 + 3] = byte; }); pieces.push({ shows: byte, first, wide, tris: list });
   }
   pieces.sort((a, b) => b.shows - a.shows || a.first - b.first);
   // the corners go in the order the pieces ask for them, so that the first part of the list needs only the first part of the corners
   const to = new Int32Array(n).fill(-1), from: number[] = [], lists: number[] = [], levels: Level[] = [];
-  for (const p of pieces) for (const t of p.tris) for (let k = 0; k < 3; k++) { const i = idx[t + k]!; if (to[i]! < 0) { to[i] = from.length; from.push(i); } }
-  const before = new Map<(typeof pieces)[number], ArrayLike<number>>(), bare = new Map<(typeof pieces)[number], Bare>(), local = new Int32Array(n).fill(-1), cutUp = pieces.some((p) => p.tris.length > 12);
+  for (const p of pieces) for (const i of p.tris) if (to[i]! < 0) { to[i] = from.length; from.push(i); }
+  const before = new Map<(typeof pieces)[number], number[]>(), bare = new Map<(typeof pieces)[number], Bare>(), local = new Int32Array(n).fill(-1), cutUp = pieces.some((p) => p.tris.length > 12 * 3);
   const bared = (p: (typeof pieces)[number], list: number[]): Bare => { let b = bare.get(p); if (!b) bare.set(p, b = bareOf(g, list, spot, local)); return b; };
   for (const level of steps) { if (level && many && !cutUp) break; const start = lists.length, counts = new Uint32Array(KEEPS + 1);
-    for (const p of pieces) { if (metres(p.shows) <= level) break; const list = p.tris.flatMap((t) => [idx[t]!, idx[t + 1]!, idx[t + 2]!]), was = before.get(p) ?? list, wide = many ? p.wide / Math.max(1, level / many.from) : metres(p.shows) / SHOWS, now = level && p.tris.length > 12 ? coarser(g, list, bared(p, list), Math.min(level / SHOWS / (many ? Math.max(1, level / many.from) : 1), wide * .3)) : list, best = now.length < was.length ? now : was; before.set(p, best); for (let i = 0; i < best.length; i++) lists.push(to[best[i]!]!); const sum = lists.length - start; for (let b = 0; b < p.shows; b++) counts[b] = sum; if (p.shows >= KEEPS) counts[KEEPS] = sum; }
+    for (const p of pieces) {
+      if (metres(p.shows) <= level) break;
+      const list = p.tris, was = before.get(p) ?? list;
+      if (!was.length) continue;
+      const wide = many ? p.wide / Math.max(1, level / many.from) : metres(p.shows) / SHOWS;
+      const now = level && list.length > 12 * 3 ? coarser(g, list, bared(p, list), normal, Math.min(level / SHOWS / (many ? Math.max(1, level / many.from) : 1), wide * .3)) : list;
+      const best = now.length < was.length ? now : was; before.set(p, best);
+      for (const i of best) lists.push(to[i]!);
+      // The pieces are already sorted by reach. Record only the last
+      // count for each byte, then fill the intervening distances once.
+      if (p.shows > 0) counts[p.shows === KEEPS ? KEEPS : p.shows - 1] = lists.length - start;
+    }
+    for (let b = KEEPS - 1; b >= 0; b--) if (!counts[b]) counts[b] = counts[b + 1]!;
     levels.push({ from: level, start, counts }); }
   const order = Int32Array.from(from); return { geometry: placed(g, order, some(new THREE.BufferAttribute(far, 4, true), order) as unknown as Int8Array, n > 65535 ? Uint32Array.from(lists) : Uint16Array.from(lists)), levels, from: order };
 }
@@ -128,15 +161,34 @@ function bareOf(g: THREE.BufferGeometry, list: number[], spot: Int32Array, local
   return { here, bare, pos, tint };
 }
 
+/** Outward normal whose length is twice the area. A district has a million
+ *  of these, so both passes write into a vector they already own. */
+function faceAt(normal: THREE.Vector3, pos: Float32Array, list: ArrayLike<number>, t: number): void {
+  const a = list[t]! * 3, b = list[t + 1]! * 3, c = list[t + 2]! * 3;
+  const x = pos[b]! - pos[a]!, y = pos[b + 1]! - pos[a + 1]!, z = pos[b + 2]! - pos[a + 2]!;
+  const u = pos[c]! - pos[a]!, v = pos[c + 1]! - pos[a + 1]!, w = pos[c + 2]! - pos[a + 2]!;
+  normal.set(y * w - z * v, z * u - x * w, x * v - y * u);
+}
+
 /** The same piece with fewer triangles, nowhere more than `off` metres beside it. The bare form is made simpler, one corner a spot; then each new triangle
  *  takes, of the painted corners that lie in a spot, the one that looks its way most. (Asked with all of them, the program stops at every edge of a box.) */
-function coarser(g: THREE.BufferGeometry, list: number[], { here, bare, pos, tint }: Bare, off: number): number[] {
+function coarser(g: THREE.BufferGeometry, list: number[], { here, bare, pos, tint }: Bare, normal: THREE.Vector3, off: number): number[] {
   const n = g.attributes.normal!;
   if (!bare.length) return []; // (a thing that has shrunk to one spot has nothing to draw, and the simplifier takes no empty list)
   let less: ArrayLike<number> = bare; for (let o = off, i = 0; i < 4; i++, o /= 2) { const [now] = MeshoptSimplifier.simplifyWithAttributes(Uint32Array.from(bare), pos, 3, tint, 3, [off * 2, off * 2, off * 2], null, 3, o, ['ErrorAbsolute', 'Permissive']); if (now.length) { less = now; break; } }
   const out: number[] = []; if (less.length >= list.length) return list;
-  for (let t = 0; t < less.length; t += 3) { const s = [less[t]!, less[t + 1]!, less[t + 2]!], p = s.map((i) => [pos[i * 3]!, pos[i * 3 + 1]!, pos[i * 3 + 2]!]), e = [0, 1, 2].map((k) => p[1]![k]! - p[0]![k]!), f = [0, 1, 2].map((k) => p[2]![k]! - p[0]![k]!), way = [e[1]! * f[2]! - e[2]! * f[1]!, e[2]! * f[0]! - e[0]! * f[2]!, e[0]! * f[1]! - e[1]! * f[0]!];
-    for (const i of s) { let best = here[i]![0]!, most = -Infinity; for (const v of here[i]!) { const d = n.getX(v) * way[0]! + n.getY(v) * way[1]! + n.getZ(v) * way[2]!; if (d > most) { most = d; best = v; } } out.push(best); } }
+  for (let t = 0; t < less.length; t += 3) {
+    faceAt(normal, pos, less, t);
+    for (let k = t; k < t + 3; k++) {
+      const corners = here[less[k]!]!;
+      let best = corners[0]!, most = -Infinity;
+      for (const i of corners) {
+        const d = n.getX(i) * normal.x + n.getY(i) * normal.y + n.getZ(i) * normal.z;
+        if (d > most) { most = d; best = i; }
+      }
+      out.push(best);
+    }
+  }
   return out;
 }
 

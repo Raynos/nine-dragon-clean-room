@@ -24,6 +24,20 @@ const upTo = (o: Ordered, d: number): number => range({ ...o, levels: o.levels.s
 
 describe('from near to far', () => {
   beforeAll(ready);
+  it('keeps the exact prefix for every distance, including gaps, equal reaches and permanent pieces', () => {
+    const s = new Shape();
+    for (const [i, w] of [0.004, 0.03, 0.03, 0.1, 0.7, 2].entries())
+      s.box([i * 5, 0, 0], [w, 3, w], paint);
+    const { geometry, levels } = inOrder(s.build());
+    const far = geometry.attributes.aFar!.array, index = geometry.index!.array;
+    for (const [i, { start, counts }] of levels.entries()) {
+      const end = levels[i + 1]?.start ?? index.length;
+      const sorted = Array.from(index.slice(start, end), corner => far[corner * 4 + 3]!);
+      expect(sorted).toEqual(sorted.slice().sort((a, b) => b - a));
+      expect([...counts]).toEqual(Array.from(counts, (_, distance) =>
+        sorted.filter(reach => reach > distance || reach === 127).length));
+    }
+  });
   it('leaves everything as it was close by', () => {
     const s = new Shape(); s.box([0, 0, 0], [.05, 3, .05], paint); s.tube([[1, 0, 0], [1, 1, .2], [1, 2, 0]], .02, paint, 6); const g = s.build(), o = inOrder(g);
     expect(upTo(o, 3)).toBe(g.index!.count); expect(skin(o, 0, g.index!.count, 5)).toBeCloseTo(skin(o, 0, g.index!.count, 0), 5);
