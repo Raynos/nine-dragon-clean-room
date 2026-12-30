@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { positionWorldDirection } from 'three/tsl';
 import { expect, it } from 'vitest';
 import { coast, oppositeBank } from '../../../src/look/light/harbour';
+import { terminals } from '../../../src/look/light/terminal';
 import { first } from '../../../src/look/turns';
 import { Day } from '../../../pages/city/day';
 
@@ -52,11 +53,48 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   expect(wall.includes('plantRoom')).toBe(true);
   expect(wall).toContain('serviceShaft');
   expect(wall).toContain('harbourGlass');
+  expect(n.vertexShader).toContain('gantryPoint');
   // The glass uses the point already projected by the ferry vertex
   // shader. It mustn't rotate every ferry again at each window pixel.
   expect(wall).not.toContain('sin(');
   expect(wall.includes('textureSample')).toBe(false);
   bank.geometry.dispose(); bank.material.dispose(); day.dispose();
+});
+
+it('puts the cranes clear of both ferries with a landing for the load at each end', () => {
+  const { parts } = terminals(coast);
+  const loads = parts.filter(b => b.part === -13);
+  expect(loads.length).toBeGreaterThanOrEqual(6);
+  for (const b of parts) {
+    const travel = b.part! <= -11 && b.part! >= -13 ? 23 : 0;
+    const reach = Math.hypot(b.x, b.z) - Math.hypot(b.deep, b.wide) * .5 - travel;
+    expect(reach).toBeGreaterThan(453 + 18);
+  }
+  for (const load of loads) {
+    const c = Math.cos(load.turn), s = Math.sin(load.turn);
+    for (const end of [-23, 23]) {
+      const pad = parts.find(b => {
+        if (b.part !== -5 || b.turn !== load.turn) return false;
+        const x = load.x + c * end - b.x, z = load.z + s * end - b.z;
+        return Math.abs(x * c + z * s) * 2 + load.deep <= b.deep && Math.abs(z * c - x * s) * 2 + load.wide <= b.wide;
+      });
+      expect(pad).toBeDefined();
+      expect(pad!.base + pad!.high).toBeCloseTo(load.base, 4);
+    }
+    const ropes = parts.filter(b => b.part === -12 && b.seed === load.seed && b.turn === load.turn);
+    const dolly = parts.find(b => b.part === -11 && b.seed === load.seed && b.turn === load.turn);
+    const legs = parts.filter(b => b.part === -6 && b.base === 0 && b.seed === load.seed && b.turn === load.turn);
+    expect(legs).toHaveLength(4);
+    for (const leg of legs) {
+      const along = (leg.z - load.z) * c - (leg.x - load.x) * s;
+      expect(Math.abs(along) - leg.wide / 2).toBeGreaterThan(load.wide / 2);
+    }
+    expect(ropes).toHaveLength(2);
+    for (const rope of ropes) {
+      expect(rope.base).toBeCloseTo(load.base + load.high);
+      expect(rope.base + rope.high).toBeCloseTo(dolly!.base);
+    }
+  }
 });
 
 it('puts the skyline and stepped spire at the same world positions at both levels of detail', () => {

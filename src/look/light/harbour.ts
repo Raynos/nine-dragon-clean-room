@@ -3,6 +3,7 @@
 // The ground is part of the sky. The houses are one batch of solid shapes.
 import * as THREE from 'three/webgpu';
 import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
+import { berthed, hoist, terminalColour, terminals } from './terminal';
 import { If, cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
 import { Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3, vec4 } from '../tsl';
 
@@ -96,7 +97,7 @@ function water(v: View, p: N, px: N): N {
   const id = angle(depth).div(TAU).add(.5).mul(PIERS);
   const projected = id.add(rough.mul(h.mul(.002).add(.26)));
   const narrow = smoothstep(.56, .07, abs(fract(projected).sub(.5)));
-  const source = signal(floor(projected).mod(PIERS));
+  const source = signal(floor(projected).mod(PIERS)).mul(berthed(projected, h, PIERS).mul(.88).oneMinus());
   const light = source.mul(smoothstep(170, 6, h)).mul(narrow).mul(rough.mul(1.43).add(.245).max(0)).mul(v.lamps);
   return wake(surface.add(light), p, rough, v.time, v.sky, v.d, v.lamps);
 }
@@ -218,7 +219,8 @@ function estates(phone: boolean): Offshore[] {
  * longer streets up the hillside. Owners of neighbouring lots build to
  * the same line. The nearer rows are the same on a phone. */
 function blocks(phone: boolean): Offshore[] {
-  const all = seawall().concat(skyline(), estates(phone));
+  const ports = terminals(coast);
+  const all = seawall().concat(ports.parts, skyline(), estates(phone));
   let seed = 2142;
   const next = (): number => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   for (let row = 0; row < (phone ? 9 : 15); row++) {
@@ -238,12 +240,13 @@ function blocks(phone: boolean): Offshore[] {
         const x = Math.cos(bearing) * metres, z = Math.sin(bearing) * metres;
         const high = 3.4 * Math.floor(3 + next() * 7 + next() ** 2 * zone * (row ? 66 : 22));
         const h = { x, z, base: 0, high, wide, deep, turn: angle, seed: next(), pier: row === 0 ? i : -1 };
-        all.push(h);
+        const build = row > 2 || !ports.occupied(x, z, Math.hypot(deep, wide) * .5);
+        if (build) all.push(h);
         if (high > 75 || next() < .23) {
           // Keep the skyline and streets on a phone. The back rows'
           // little lift rooms disappear first at this distance.
           const room = next() * 8 + 3;
-          if (!phone || metres < 1010 || high > 158) all.push({ ...h, base: high, deep: deep * .53, wide: wide * .41, high: room, pier: -1 });
+          if (build && (!phone || metres < 1010 || high > 158)) all.push({ ...h, base: high, deep: deep * .53, wide: wide * .41, high: room, pier: -1 });
         }
       }
     }
@@ -274,7 +277,7 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   m.name = 'harbour, opposite bank';
   const at = attribute('iHarbour', 'vec4'), plot = attribute('iPlot', 'vec4'), turn = attribute('iTurn', 'vec4');
   const rotate = (v: N): N => vec3(v.x.mul(turn.x).sub(v.z.mul(turn.y)), v.y, v.z.mul(turn.x).add(v.x.mul(turn.y)));
-  const p = positionGeometry.mul(plot.xyz), place = sailing(at, p, turn, tide);
+  const p = positionGeometry.mul(plot.xyz), place = sailing(at, hoist(p, turn.w, at.w, tide), turn, tide);
   const clip = (cameraProjectionMatrix as N).mul(cameraViewMatrix.mul(vec4(place, 1)));
   m.vertexNode = vec4(clip.xy, reversed ? 0 : clip.w, clip.w);
   const normal = rotate(normalGeometry), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).mul(step(-.5, turn.w)).toVar('plantRoom');
@@ -346,7 +349,8 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const runs = smoothstep(.11, .06, abs(fract(p.z.div(2.1)).sub(.5))).mul(smoothstep(2.2, .85, thick));
   const plate = painted.mul(.20).add(.22).sub(step(.935, painted).mul(.17)).sub(runs.mul(.09));
   const top = under.mul(pigment).mul(plate.mul(smoothstep(1, 3.6, rim).mul(.48).add(.53)).add(smoothstep(1, .2, rim).mul(.29)));
-  const surface = promenade(mix(body.add(window), top, roof), plot, p, at.y, under, lamps);
+  const quay = promenade(mix(body.add(window), top, roof), plot, p, at.y, under, lamps);
+  const surface = terminalColour(quay, turn.w, at.w, p, plot, sun, normal, under, lamps, tide);
   // The setting sun lights the haze on its own side of the harbour.
   const sunset = pow(max(0, dot(ray, sun)), 8);
   const through = exp(dist.div(-3420));
