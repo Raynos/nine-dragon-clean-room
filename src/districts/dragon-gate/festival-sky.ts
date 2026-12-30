@@ -1,5 +1,6 @@
 // The two banks across the gorge. All distances are in city metres.
 // Each void was checked from the gallery and from the air over the well.
+import type { Silk } from '../../zone/neighbourhood/dragon-gate/silk';
 import { Rng, smooth } from '../../core/rng';
 import type { Vec } from '../../core/hook';
 
@@ -67,29 +68,91 @@ export function split(point: Vec, a: ReturnType<typeof star>, at: number, age: n
   point.z = a.vz * d + (a.vz * speed + 1.13 * Math.sin(bearing)) * grain;
 }
 
+// A shell carries the outline in the directions of its stars. It is
+// only a swallow from one side of the square. From a passing balcony
+// the same flight foreshortens, breaks up and falls like any other.
+const contour = [
+  [0,.48],[.068,.43],[.092,.32],[.244,.44],[.51,.51],[.77,.53],
+  [.92,.57],[1,.64],[.91,.49],[.67,.26],[.46,.18],[.25,.143],
+  [.34,.065],[.175,.059],[.093,-.26],[.31,-.85],[0,-.52],
+] as const;
+const seam = [0];
+for (let i = 1; i < contour.length; i++) {
+  const a = contour[i-1]!, b = contour[i]!;
+  seam.push(seam[i-1]! + Math.hypot(a[0]-b[0],a[1]-b[1]));
+}
+
+function swallow(shell: Flower, tint: Tint, eye: Vec, tilt: number) {
+  const a = eye.x-shell.x, b = eye.y-shell.y, c = eye.z-shell.z;
+  const flat = Math.hypot(a,c), length = Math.hypot(a,b,c);
+  const x = a/flat, z = c/flat, dy = b/length, dy0 = flat/length;
+  const roll = Math.cos(tilt), bank = Math.sin(tilt);
+  const rand = new Rng(shell.x*22+234), count = shell.round.length;
+  return shell.round.map((s,i) => {
+    // Measure along the entire edge, keeping both wing tips and the
+    // two points of the fork equally visible in the shorter phone set.
+    const side = i%2 ? 1 : -1;
+    const along = seam[seam.length-1]!*(Math.floor(i/2)+rand.range(.26,.74))/Math.ceil(count/2);
+    let j = 1;
+    while (along > seam[j]!) j++;
+    const k = (along-seam[j-1]!)/(seam[j]!-seam[j-1]!);
+    const left = contour[j-1]!, right = contour[j]!;
+    const u = side*(left[0]+(right[0]-left[0])*k) + rand.range(-.012,.012);
+    const v = left[1]+(right[1]-left[1])*k + rand.range(-.014,.014);
+    const drag = rand.range(1.33,1.48), speed = shell.room*1.29;
+    const xx = (u*roll-v*bank)*speed, yy = (u*bank+v*roll)*speed;
+    const depth = (Math.sin(u*4.7)*.042+rand.range(-.033,.033))*speed;
+    const vx = xx*z + x*(depth*dy0-yy*dy);
+    const vz = -xx*x + z*(depth*dy0-yy*dy);
+    const vy = yy*dy0 + depth*dy;
+    let life = rand.range(1.15,1.68);
+    while (life > .39) {
+      const d = fall(life,drag), w = life-d;
+      if (Math.hypot(vx*d + w*.81, vy*d - G/drag*w, vz*d) < shell.room-.5) break;
+      life -= .038;
+    }
+    const trim = j === 15 || j <= 2 || i % 19 === 0;
+    const colour = trim ? GOLD : tint;
+    return { ...s, vx, vy, vz, life, drag, colour, flare: !trim, fade: rand.range(.51,.74),
+      width: rand.range(.054,.08), power: rand.range(.86,1.42),
+      start: rand.range(.029,.071), trail: rand.range(.025,.083) };
+  });
+}
+
 export class Flower {
   private plume = false;
   private heard = false;
   private crackle = false;
-  readonly stars: readonly ReturnType<typeof star>[];
+  readonly round: readonly ReturnType<typeof star>[];
+  stars: readonly ReturnType<typeof star>[];
+  tint: Tint;
   readonly foot: Vec;
   age = Infinity;
   power = 0;
   radius = 0;
   constructor(
     readonly x: number, readonly y: number, readonly z: number,
-    readonly room: number, readonly tint: Tint, readonly delay: number,
+    readonly room: number, private readonly usual: Tint, readonly delay: number,
     readonly flight: number, phone: boolean,
   ) {
+    const tint = this.tint = usual;
     const n = (phone ? 82 : 142) + (tint === GOLD ? 27 : 0);
     const rand = new Rng(x * 891 + z);
-    this.stars = Array.from({ length: n }, (_, i) => star(rand, i, n, room, tint));
+    this.stars = this.round = Array.from({ length: n }, (_, i) => star(rand, i, n, room, tint));
     this.foot = { x, y: y - room * .89, z: z + 2 };
   }
+  get patterned(): boolean { return this.stars !== this.round; }
   get live(): boolean { return this.age < 5; }
 
-  start(): void {
-    this.age = -this.delay;
+  pattern(silk: Silk, eye: Vec, tilt: number): void {
+    if (this.age >= 0) return;
+    this.tint = silk === 'red' ? CINNABAR : JADE;
+    this.stars = swallow(this, this.tint, eye, tilt);
+  }
+  start(delay = this.delay): void {
+    this.stars = this.round;
+    this.tint = this.usual;
+    this.age = -delay;
     this.plume = this.heard = this.crackle = false;
     this.power = this.radius = 0;
   }
@@ -111,6 +174,9 @@ export class Flower {
     this.power = gentle
       ? .056 * smooth(0, .41, t) * burning / this.stars.length
       : Math.min(1, flash + .35 * burning / this.stars.length);
+    // A pattern has thin, short-burning points. It deposits much less
+    // light into the intervening air than a bank of trailing flowers.
+    if (this.patterned) this.power *= .25 + .23*Math.exp(-9*t);
     this.radius = this.room * fall(t, 1.48);
     if (!this.heard && t >= time(this)) {
       this.heard = true;
@@ -141,6 +207,16 @@ export class FireSky {
   salute(bank: 'rise' | 'return'): void {
     const i = bank === 'rise' ? 0 : 3;
     for (let j = i; j < i + 3; j++) this.shells[j]!.start();
+  }
+  caught(silk: Silk): void {
+    this.shells[1]!.pattern(silk,{ x: 4, y: 264, z: 112 },silk === 'red' ? .25 : -.32);
+  }
+  both(): void {
+    const roof = { x: -10, y: 273, z: 114 };
+    const red = this.shells[2]!, jade = this.shells[5]!;
+    red.start(3.24); red.pattern('red',roof,.35);
+    jade.start(3.89); jade.pattern('jade',roof,-.41);
+    this.shells[4]!.start(4.71);
   }
   advance(dt: number, eye: Vec, hear?: Hear): void {
     if (dt > 0) for (const b of this.shells) b.update(dt, eye, hear, this.gentle);

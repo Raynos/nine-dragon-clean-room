@@ -91,7 +91,7 @@ export class Powder {
     if (t <= -b.flight || t >= 4.8) return;
     const n = this.phone ? 12 : 22;
     if (t > 0) {
-      const fade = (1 - smooth(.54, 4.8, t)) * smooth(0, .085, t);
+      const fade = (1 - smooth(.54, 4.8, t)) * smooth(0, .085, t) * (b.patterned ? .35 : 1);
       const radius = b.room * (1 - Math.exp(-4.7 * t));
       this.wisp(eye, b.x + .81*t, b.y + .94*t, b.z, .46 * radius + t, fade * .37, b.x, t);
       for (let j = 0; j < n; j++) {

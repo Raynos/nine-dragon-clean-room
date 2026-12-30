@@ -110,8 +110,8 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       const source = spill = new ClothLight(game.scene, game.fight.phys);
       const festival = sounds = new Festival((id, at) => game.sound(id, at));
       const silk = flight = new KiteDay(game, {
-        caught: () => school.part(),
-        both: () => sky.flow.salute('return'),
+        caught: silk => { school.part(); sky.flow.caught(silk); },
+        both: () => { sky.warm(); sky.flow.both(); },
       });
       const lower = onShow(game.scene, {
         get lamp() {
