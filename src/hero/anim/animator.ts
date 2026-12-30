@@ -1947,7 +1947,8 @@ export class Animator {
   }
   private poseGlide(p: Pose, vf: number, vs: number, st: HeroState) {
     const S = this.S, t = this.t, s = this.s;
-    const { fore, side, tension: pull } = this.hung;
+    const { fore, side, tension: pull, shoulders, legs } = this.hung;
+    const snap = shoulders - legs;
     const bank = clamp(-this.yawRate * .087 - vs * .018, -.32, .32);
     const roll = bank + .56 * side + Math.sin(t * 1.3) * .032;
     const curl = clamp(-st.vel.y / 26, 0, 1);
@@ -1955,25 +1956,29 @@ export class Animator {
     p.hipsRot.set(-.11 + clamp(vf * .012, 0, .16) - .55 * fore - .063 * pull, -.22 * bank, roll);
     p.spine.set(-.04 + .076 * pull, .11 * bank, -roll * .24);
     p.chest.set(-.08 + .129 * fore, .22 * bank, -roll * .24);
-    p.neck.set(.05, 0, 0);
+    p.neck.set(.05 + .14 * snap, 0, 0);
     p.head.set(.12 + .11 * curl, -.34 * bank, -roll * .39);
-    p.shrugL = p.shrugR = .3 + .195 * pull;
+    p.shrugL = p.shrugR = .3 + .195 * pull + .093 * shoulders;
     S.trunk(p);
     // both hands on the umbrella's shaft over the head; legs trail and swing
     S.dirFromChest(_blade.set(.03 - .23 * side, 1, .058 + .16 * fore).normalize());
     S.dirFromChest(_edge.set(.3, 0, 1));
     // Fix the centres of both fists on the shaft. A wrist target leaves
     // the lower palm a hand's breadth clear of the handle in the turns.
-    S.hold(p, 'R', S.fromChest((-.025 - .016 * side) * s, (.692 + .013 * pull) * s, (.243 + .009 * pull) * s, _hp), _blade, _edge);
+    S.hold(p, 'R', S.fromChest((-.025 - .016 * side) * s, (.692 + .013 * pull + .024 * shoulders) * s,
+      (.243 + .009 * pull - .018 * shoulders) * s, _hp), _blade, _edge);
     p.handR.pole.set(-0.8, -0.2, 0.3); p.handR.curl = 1; p.handR.thumb = 0.9;
     S.dirFromChest(_edge.set(-.37, 0, 1));
     S.hold(p, 'L', _hp.addScaledVector(_blade, -.093 * s), _blade, _edge);
     p.handL.pole.set(.8, -.2, .3); p.handL.curl = 1; p.handL.thumb = .9;
     const swing = .58 * fore - clamp(vf * .021, -.07, .25);
-    S.leg(p, 'L', -.08 + .087 * Math.sin(t * 1.3 + 1) + swing + .19 * pull,
-      .067 + .18 * side, .45 + .1 * Math.sin(t * 1.1) + .29 * pull);
-    S.leg(p, 'R', .21 + .09 * Math.sin(t * 1.3) + swing + .43 * pull,
-      .063 - .19 * side, .7 + .1 * Math.sin(t * 1.1 + 2) + .42 * pull);
+    // Both boots are dragged down as the shaft catches him. Keep a
+    // little bend in each knee, then gather the right one first.
+    const recover = Math.max(0, pull - .72 * shoulders);
+    S.leg(p, 'L', lerp(-.08 + .087 * Math.sin(t * 1.3 + 1) + .19 * recover, -.136, legs) + swing,
+      .067 + .18 * side, lerp(.45 + .1 * Math.sin(t * 1.1) + .29 * recover, .15, legs));
+    S.leg(p, 'R', lerp(.32 + .09 * Math.sin(t * 1.3) + .43 * recover, -.015, legs) + swing,
+      .063 - .19 * side, lerp(.825 + .1 * Math.sin(t * 1.1 + 2) + .42 * recover, .23, legs));
     p.footL.pitch = .62 - .24 * fore; p.footR.pitch = .49 - .26 * fore;
     p.footL.yaw = p.footR.yaw = .16 * bank;
     p.footL.spread = p.footR.spread = 0;

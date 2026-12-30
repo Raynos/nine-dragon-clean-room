@@ -4,6 +4,40 @@ import { create } from '../../src/hero/hero';
 import { HIM } from '../../src/hero/him';
 import { idleState } from '../../src/hero/state';
 
+it.each([['hero',60],['heroPhone',30],['heroPhone',20]] as const)(
+  'the opening shock reaches the shoulders before the boots on %s at %i Hz', (tier,hz) => {
+    // Same dive speed and gait phase. Only one rider catches air, at
+    // the measured deceleration of the first pull out of the well.
+    const run = (braked: boolean) => {
+      const body = create(HIM.params,HIM.seed,tier), st = idleState();
+      const { id } = body.rig, dt = 1/hz, v = new Vector3();
+      const height = (i: number) => body.bones[i].getWorldPosition(v).y;
+      const samples = [];
+      st.grounded = false; st.mode = 'glide'; st.pos.y = 260;
+      for (let i=-hz; i<=2*hz; ++i) {
+        st.vel.y = -24 + (braked ? 40*Math.min(.6,Math.max(0,i*dt)) : 0);
+        st.pos.y += st.vel.y*dt;
+        body.update(dt,st);
+        if (i < 0) continue;
+        body.group.updateMatrixWorld(true);
+        const palm = body.sockets.gripR.getWorldPosition(v).y;
+        samples.push({ reach: palm - height(id.head), leg: height(id.thighR) - height(id.footR) });
+      }
+      return samples;
+    };
+    const quiet = run(false), loaded = run(true);
+    const reach = loaded.map((s,i) => s.reach - quiet[i]!.reach);
+    const leg = loaded.map((s,i) => s.leg - quiet[i]!.leg);
+    const lift = reach.findIndex(v => v > .012), boot = leg.findIndex(v => v > .023);
+    const note = JSON.stringify({ hz, lift, boot, reach: Math.max(...reach), leg: Math.max(...leg), low: Math.min(...leg) });
+    expect.soft(lift,note).toBeGreaterThan(0);
+    expect.soft(lift/hz,note).toBeLessThan(.21);
+    expect.soft(boot,note).toBeGreaterThan(lift);
+    expect.soft(boot/hz,note).toBeLessThan(.4);
+    expect.soft(Math.max(...leg),note).toBeGreaterThan(.035);
+    expect.soft(Math.abs(leg.at(-1)!),note).toBeLessThan(.008);
+  });
+
 it('the feet swing ahead after braking and the shoulders extend in a hard pullout', () => {
   const run = (quick: boolean) => {
     const actor = create(HIM.params, HIM.seed, 'heroPhone'), st = idleState();
