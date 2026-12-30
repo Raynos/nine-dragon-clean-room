@@ -1,0 +1,5 @@
+Made from: the square's own static geometry and lamp positions in shapes.ts.
+
+Regenerate shade.bin with node tools/look/bake-paving.mjs when furniture
+moves. The two channels store coverage of diffuse sky and fixed lamps
+along the deck. They contain no photographic material.

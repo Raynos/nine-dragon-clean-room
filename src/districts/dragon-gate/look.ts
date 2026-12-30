@@ -5,6 +5,7 @@ import { Group, Mesh, Texture } from 'three/webgpu';
 import { clothMaterial, clothSheet } from '../../look/green/leaf-material';
 import { KiteDay } from './kite-day';
 import { Kites } from './kites';
+import { floorShade } from './shade';
 import { Wash } from './wash';
 import { turn } from '../../core/breath';
 import type { Vec } from '../../core/hook';
@@ -56,9 +57,9 @@ const unseenFrom = ({ x, y, z }: Vec): boolean => Math.hypot(x - card.spots.star
 export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone: false }): Promise<Looks> => {
   const up = new Group(); let comes: Promise<void> | null = at && unseenFrom(at) ? null : aloft(up);
   // (all at once: none needs another, and whoever comes for the first time waits for the slowest only)
-  const [{ prints, kept, ...drawn }, { things: pieces, draw }, art, dragon, cotton] = await Promise.all([
+  const [{ prints, kept, ...drawn }, { things: pieces, draw }, art, dragon, cotton, shade] = await Promise.all([
     shapesOf(card.id, { phone }), props(), artThings(), Moves.drawn(phone),
-    typeof document === 'undefined' ? new Texture() : clothSheet(), comes,
+    typeof document === 'undefined' ? new Texture() : clothSheet(), floorShade(), comes,
   ]);
   const wash = new Wash(kept!.shirts!.g, kept!.shirts!.parts);
   const shirts = new Mesh(wash.g, clothMaterial(cotton).material);
@@ -150,7 +151,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
         draw() { dance.draw(); }, stop() { silk.end(); flight = undefined; hero = sounds = passing = rattle = shake = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
       };
     },
-    look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
+    look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE, cover: shade?.cover }) },
     things: [school.mesh, wishes.mesh, kites.mesh, sky.mesh, sky.smoke.mesh, ropes.mesh, shirts, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
     draw(dt, eye, covered) {
       draw(eye);
@@ -175,7 +176,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     },
     end() {
       kites.dispose(); sky.dispose(); field?.end(); spill?.end(); school.dispose(); wishes.dispose(); ropes.dispose();
-      wash.g.dispose(); shirts.material.dispose();
+      wash.g.dispose(); shirts.material.dispose(); shade?.dispose();
     },
   };
 };

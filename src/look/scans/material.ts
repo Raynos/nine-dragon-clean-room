@@ -14,7 +14,7 @@ import * as THREE from 'three/webgpu';
 import { twin } from '../one-text';
 import {
   Fn, attribute, cameraPosition, clamp, dFdx, dFdy, dot, exp, float, fwidth, max, min, mix, normalize, normalWorldGeometry, pow, positionWorld, smoothstep,
-  sqrt, step, texture, uv, vec2, vec3,
+  sqrt, step, texture, uv, vec2, vec3, vec4, output,
 } from '../tsl';
 import { normalMap } from 'three/tsl';
 import { bakeNoise } from '../noise';
@@ -61,7 +61,7 @@ export interface Extra {
    *  What a level wet face mirrors, already blurred by its roughness: added by the mirror's strength (Fresnel) */
   mirror?: (rough: N, slope: N) => N;
   /** Ground that people keep wet, whatever the weather and the roof over it: damp all over, without black standing water, so that lamps draw long soft lines in it (a paint's `wet` says how dark it is: .6 and more all soaked, .2 trodden nearly dry): what it throws back of those too far for the real lights (light/lines.ts), added */
-  damp?: ((rough: N, slope: N) => N) & { /** darker and wetter still, for painted lines (`streaks`); how bright its stone is there, 0 to 1 */ soaked?: () => N; /** how many times lighter the whole ground is made while its lamps burn: by day, whatever lamps burn then, it is darker than its paints say, or sun and shade on it are both white */ stone?: number };
+  damp?: ((rough: N, slope: N) => N) & { /** darker and wetter still, for painted lines (`streaks`); how bright its stone is there, 0 to 1 */ soaked?: () => N; /** how many times lighter the whole ground is made while its lamps burn: by day, whatever lamps burn then, it is darker than its paints say, or sun and shade on it are both white */ stone?: number; /** fraction of the hemisphere (r) and lamp light (g) blocked by nearby objects */ cover?: () => N };
   /** For cloth in the sun: the light that falls on its other side, and shines through in the cloth's own colour */
   through?: () => N;
 }
@@ -229,11 +229,17 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   mat.metalnessNode = max(surf.w, ribs.mul(.28).mul(grime.mul(.7).oneMinus()));
   mat.aoNode = mix(kept ? flat.mul(mix(float(1), sky.day ? mix(float(.16), float(1), sky.day) : float(.16), stone ? wetness : soak)) : flat, float(1), plain);
   mat.normalNode = normalMap(vec3(slope.mul(.5).add(.5), sqrt(clamp(float(1).sub(dot(slope, slope)), .05, 1)).mul(.5).add(.5)) as N);
+  // Reflected signs, direct lamps and light from the grid all meet here.
+  // Keep a little scattered light even under a completely covered table.
+  const block: N = extra.damp?.cover?.();
+  const visible: N = block && block.r.mul(.89).oneMinus().mul(block.g.mul(sky.power).mul(.76).oneMinus());
+  if (visible) mat.outputNode = vec4(output.rgb.mul(visible), output.a);
   const { through } = extra;
   if (through) { mat.emissiveNode = Fn(() => own.add(skin.mul(tint).mul(cloud).mul(grime.mul(.5).oneMinus()).mul(through())))(); return mat; }
   if (!extra.mirror) {
     const broken = smoothstep(.1, .42, deep).mul(n3.r.mul(.26).add(.74));
-    receiveFilm(mat, howWet({ pool, film: puddles }).mul(broken).mul(level).mul(slabs));
+    const reflected = howWet({ pool, film: puddles }).mul(broken).mul(level).mul(slabs);
+    receiveFilm(mat, visible ? reflected.mul(visible) : reflected);
   }
   // (damp stone breaks the picture up in its own grain: only standing water shows all of it, else the whole floor is one pale sheet)
   if (extra.damp) { mat.emissiveNode = Fn(() => own.add((soaked ? extra.damp!(rough, slope.mul(1.7)).mul(flat) : extra.damp!(rough.mul(.62), slope.mul(1.7)).mul(mix(float(.9), float(1.6), soak)).mul(mix(pow(flat, float(3)), float(1), soak))).mul(level).mul(float(1).sub(plain))))(); return mat; }
