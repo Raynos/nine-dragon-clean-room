@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { DoubleSide, Mesh, MeshBasicMaterial, Raycaster, Vector3 } from 'three';
+import { lives } from '../../src/districts/dragon-gate/lives';
 import { PLAN } from '../../src/districts/dragon-gate/plan';
 import { shapes } from '../../src/districts/dragon-gate/shapes';
 import { create } from '../../src/hero/hero';
@@ -10,6 +11,28 @@ import { M } from '../../src/metrics';
 import { bodyState } from '../../src/move/body';
 import { findLip, fits, OFF_WALL } from '../../src/move/feel-walls';
 import { floor, Hands, yard } from '../move/hands';
+
+it('clears the sightline past the wash on reaching the fruit awning', () => {
+  const b = new Block({ ground: 250 });
+  lives(b);
+  const material = new MeshBasicMaterial({ side: DoubleSide });
+  const meshes = [b.washing, b.walls, b.leaves].map(g => new Mesh(g.build(), material));
+  // Actual approach behind the left shoulder on the canopy at y=252.83.
+  // Long trousers hung directly across the face as he ran north past z=109.
+  const ray = new Raycaster(), to = new Vector3();
+  try {
+    for (let z = 110; z > 106.8; z -= .08) for (const y of [253.9, 254.27, 254.58]) {
+      ray.ray.origin.set(-16.79, 254.92, z + 4.10);
+      to.set(-18.53, y, z).sub(ray.ray.origin);
+      ray.far = to.length(); ray.ray.direction.copy(to).normalize();
+      const hit = ray.intersectObjects(meshes, false)[0];
+      expect(hit?.point.toArray(), `overhead obstruction at z=${z}, height=${y}`).toBeUndefined();
+    }
+  } finally {
+    for (const mesh of meshes) mesh.geometry.dispose();
+    material.dispose();
+  }
+});
 
 it('he can stand and run along the canvas without passing through a balcony', () => {
   const b = new Block({ ground: 250 });

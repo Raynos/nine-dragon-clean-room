@@ -1,5 +1,5 @@
-// What people hang out over the square: washing before the upper floors, and green over the edges of roofs and balconies. All of it hangs higher
-// than anybody reaches, so it is drawn as for afar; and the lights at the temple's front.
+// Washing before the upper floors, green over the edges of roofs and
+// balconies, and the lights at the temple's front.
 import { climber } from '../../look/green/plants';
 import { poles } from '../../look/green/washing';
 import type { Block } from '../../look/kit/block';
@@ -15,10 +15,10 @@ function on(id: string, side: Side, along: number, up: number, out = .04): { at:
   const [x0, x1, z0] = HOUSES[id]!; return side === 'e' ? { at: [x1 + out, y + up, z0 + along], turn: 90 } : side === 'w' ? { at: [x0 - out, y + up, z0 + along], turn: 270 } : { at: [x0 + along, y + up, z0 - out], turn: 180 };
 }
 /** house, side, metres along it, metres up, how wide. All but the last where one looks from the travel stop */
-const WASHING = [['tea', 'e', 4, 5.9, 3.5], ['w3', 'e', 4.4, 10, 3.4], ['w3', 'e', 4.6, 5.6, 3.3], ['w4', 'e', 3.7, 10.8, 4], ['w5', 'e', 1.7, 8.5, 2.9], ['w1', 'e', 5.9, 5.9, 2.8], ['e3', 'w', 4.2, 7.6, 3.2]] as const;
+const WASHING = [['tea', 'e', 4, 5.9, 3.5], ['w3', 'e', 4.4, 10, 3.4], ['w3', 'e', 4.6, 6.25, 3.3], ['w4', 'e', 3.7, 10.8, 4], ['w5', 'e', 1.7, 8.5, 2.9], ['w1', 'e', 5.9, 5.9, 2.8], ['e3', 'w', 4.2, 7.6, 3.2]] as const;
 /** the same for what grows in boxes on the wall, and how far it hangs down */
 const GREEN = [['tea', 'e', 6.1, 7.2, 1.5, 1.6], ['tea', 'e', 2.9, 4.2, 1.6, 1.2], ['tea', 'e', .8, 7.6, 1.6, 1.6], ['tea', 'e', .5, 4.5, 1.3, 1.2], ['tea', 'n', 1.4, 7.2, 1.6, 1.6], ['tea', 'n', .9, 4.3, 1.3, 1.1],
-  ['w3', 'e', 8.2, 11.9, 1.7, 1.7], ['w3', 'e', 4.4, 13, 1.6, 1.6], ['w3', 'e', 4.8, 7.3, 1.6, 1.4], ['w3', 'e', 2.2, 4.6, 1.5, 1.2], ['w4', 'e', 7.2, 9.6, 1.6, 1.6], ['e2', 'w', 2.6, 6.7, 2.2, 1.5], ['e3', 'w', 7.6, 11, 1.8, 2.3]] as const;
+  ['w3', 'e', 8.2, 11.9, 1.7, 1.7], ['w3', 'e', 4.4, 13, 1.6, 1.6], ['w3', 'e', 4.8, 7.3, 1.6, 1.4], ['w3', 'e', 1.9, 6.35, 1.5, 1.2], ['w4', 'e', 7.2, 9.6, 1.6, 1.6], ['e2', 'w', 2.6, 6.7, 2.2, 1.5], ['e3', 'w', 7.6, 11, 1.8, 2.3]] as const;
 /** and for windows with a curtain drawn and a lamp behind it: which cloth */
 const CURTAINS = [['tea', 'e', 1.75, 4.9, [.95, .1, .24]], ['w3', 'e', 7.4, 8.2, [.8, .05, .035]], ['w4', 'e', 5.8, 7.7, [.95, .13, .2]]] as const;
 /** bulbs on the house fronts, over the washing, so that cloth and leaves are seen by evening: house, side, along, up, how strong */
@@ -28,7 +28,15 @@ const BULBS = [['tea', 'e', 4.2, 6.7, 9], ['tea', 'e', .9, 5.9, 5], ['tea', 'n',
 const CLAY_BOX: Paint = { scan: 'plain', tint: [.42, .17, .1], wet: .3, grime: .5 }, FRAME: Paint = { scan: 'wood-dark', tint: [1.1, .7, .5], wet: .4, grime: .4 }, BULB: Paint = { scan: 'plain', tint: [1, .74, .42], glow: 1 };
 export function lives(b: Block): void {
   const s = b.walls; b.distant = true;
-  WASHING.forEach(([id, side, along, up, wide], i) => { const q = on(id, side, along, up); b.at(q.at, q.turn, () => poles(b.washing, s, { seed: 90 + i * 3, near: 0, wide, out: .9, rows: 1, only: 'faded', size: 1.75 })); });
+  WASHING.forEach(([id, side, along, up, wide], i) => {
+    // On the fruit awning the line is just above his hat. Use life-size
+    // garments and pegs here so the trousers clear the run.
+    const q = on(id, side, along, up), close = id === 'w3' && up < 7;
+    b.at(q.at, q.turn, () => poles(b.washing, s, {
+      seed: 90 + i * 3, near: close ? 1 : 0, wide, out: .9, rows: 1, only: 'faded',
+      size: close ? 1 : 1.75, pegs: close ? 1 : 2,
+    }));
+  });
   GREEN.forEach(([id, side, along, up, wide, high], i) => { const q = on(id, side, along, up); b.at(q.at, q.turn, () => { s.box([-wide * .42, -.2, 0], [wide * .42, .04, .34], CLAY_BOX, { skip: 'z' }); b.leaves.at([0, 0, .1], 0, () => climber(b.leaves, { seed: 61 + i * 5, wide, drop: high, near: 0, coarse: 1.7, out: .5, own: LEAF })); }); });
   for (const [id, side, along, up, cloth] of CURTAINS) { const q = on(id, side, along, up, .02); b.at(q.at, q.turn, () => curtain(s, cloth)); }
   for (const [id, side, along, up, power] of BULBS) { const q = on(id, side, along, up); b.at(q.at, q.turn, () => { s.tube([[0, .1, 0], [0, .16, .7], [0, .02, .95]], .014, FRAME, 4); s.tube([[0, .02, .95], [0, -.12, .95]], .055, BULB, 7, true); s.lamp({ at: [0, -.1, 1.25], colour: [1, .7, .42], power, reach: 7, kind: 'lamp' }); }); }
