@@ -35,7 +35,11 @@ it('admits the whole bank behind the opening in one batch and leaves depth to th
     scene.add(bank);
     expect(first(bank, bank.material, null, false)).toBe(true);
     expect(bank.material.depthWrite).toBe(false);
-    expect(bank.renderOrder).toBeLessThan(0);
+    expect(bank.material.depthTest).toBe(true);
+    expect(bank.material.vertexNode).not.toBeNull();
+    expect(bank.renderOrder).toBeGreaterThan(0);
+    // The base has no underside above the ground.
+    expect(bank.geometry.getIndex()!.count).toBe(30);
     const g = bank.geometry, at = g.getAttribute('iHarbour'), plot = g.getAttribute('iPlot');
     expect(g.instanceCount).toBe(at.count);
     expect(g.instanceCount).toBeGreaterThan(1000);

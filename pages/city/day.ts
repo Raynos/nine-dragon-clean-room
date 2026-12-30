@@ -120,7 +120,7 @@ export class Day {
     (s as N).colorNode = Fn(() => { const two: N = (texture3D(this.suns, this.where(off)) as N).level(0); return this.sunColour.mul(smoothstep(0.08, 0.7, mix(two.r, two.g, this.which))).mul(mix(1, this.dusk, this.afar)); })();
     scene.add(all, s, s.target); (scene as N).backgroundNode = Fn(() => this.behind(positionWorldDirection))(); (scene as N).fogNode = Fn(() => this.veil())();
     this.dark = darkPicture(renderer, scene, camera, { phone, shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
-    this.bank = oppositeBank(this.way, this.under, this.far, phone); this.dark.clear(this.bank.material); scene.add(this.bank);
+    this.bank = oppositeBank(this.way, this.under, this.far, phone, renderer.reversedDepthBuffer); this.dark.clear(this.bank.material); scene.add(this.bank);
     this.set(this.now);
     return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.pools?.follow(feet); this.follow(feet); }, draw: () => { const e = camera.matrixWorld.elements; this.outside.value = outsideOf([e[12]!, e[13]!, e[14]!], this.file); this.dark!.render(); } };
   };

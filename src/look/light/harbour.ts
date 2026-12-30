@@ -2,8 +2,8 @@
 // and the low city are now in metres, in the same place from every terrace.
 // The ground is part of the sky. The houses are one batch of solid shapes.
 import * as THREE from 'three/webgpu';
-import { mx_noise_float } from 'three/tsl';
-import { abs, atan, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3 } from '../tsl';
+import { cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
+import { abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3, vec4 } from '../tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -112,13 +112,13 @@ function blocks(phone: boolean): House[] {
   return all.sort((a, b) => b.x * b.x + b.z * b.z - (a.x * a.x + a.z * a.z) || a.base - b.base);
 }
 
-/** A single opaque background draw. The 900 m camera would clip the far
- * shore. Scaling every point by the same factor towards the lens changes
- * neither the silhouette nor the parallax. Use the true distance in the
- * haze and leave the depth buffer for the city that can be entered. */
-export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
+/** A single opaque background draw. Put its depth on the far plane after
+ * projection. The 900 m camera still sees the far bank with true parallax.
+ * Draw it last so a street or a ceiling rejects the hidden pixels before
+ * lighting a single window. The depth buffer stays the playable city's. */
+export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
   const list = blocks(phone), n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
-  g.index = box.index;
+  g.setIndex(Array.from(box.index!.array).filter((i) => box.attributes.normal.getY(i) > -.5));
   for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]);
   const centre = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
   const size = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
@@ -134,7 +134,8 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean): THREE.
   const at = attribute('iHarbour', 'vec4'), plot = attribute('iPlot', 'vec4'), turn = attribute('iTurn', 'vec2');
   const rotate = (v: N): N => vec3(v.x.mul(turn.x).sub(v.z.mul(turn.y)), v.y, v.z.mul(turn.x).add(v.x.mul(turn.y)));
   const p = positionGeometry.mul(plot.xyz), place = rotate(p).add(at.xyz);
-  m.positionNode = mix(cameraPosition, place, .22);
+  const clip = (cameraProjectionMatrix as N).mul(cameraViewMatrix.mul(vec4(place, 1)));
+  m.vertexNode = vec4(clip.xy, reversed ? 0 : clip.w, clip.w);
   const normal = rotate(normalGeometry), roof = step(.5, normalGeometry.y);
   const to = place.sub(cameraPosition), dist = length(to);
   const sunward = clamp(dot(normal, sun), 0, 1);
@@ -155,6 +156,6 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean): THREE.
   const lit = mix(wall, under.mul(concrete).mul(.42), roof);
   m.colorNode = mix(under.mul(.7), lit, exp(dist.div(-1880)));
   const mesh = new THREE.Mesh(g, m);
-  mesh.name = m.name; mesh.frustumCulled = false; mesh.renderOrder = -1000;
+  mesh.name = m.name; mesh.frustumCulled = false; mesh.renderOrder = 1000;
   return mesh;
 }
