@@ -14,8 +14,22 @@ export class LanternWind {
   private t = 0;
   private opened = false;
   private active = false;
+  private branch: 'first' | 'dive' | 'lift' | 'home' = 'first';
+  private low = Infinity;
+  private passed = 0;
   constructor(private readonly hero: Climber, private readonly controls: Controls) {}
   get age(): number { return this.t; }
+  /** Progress around the square. An optional dive leaves this circuit
+   * and comes back on the windward side of the same roof. */
+  get course(): number { return this.branch === 'first' ? this.t : this.branch === 'home' ? this.t - this.passed + 3.53 : 3.53; }
+  get diving(): boolean { return this.branch === 'dive'; }
+  get lifting(): boolean { return this.branch === 'lift'; }
+  get caught(): boolean { return this.low < 249.8 && this.branch === 'home'; }
+  get canDive(): boolean {
+    const p = this.hero.pos;
+    return this.branch === 'first' && this.t >= 2.32 && this.t < 5.72
+      && this.hero.st === 'glide' && Math.abs(p.x - 1) < 6.4 && Math.abs(p.z - 114) < 6.7;
+  }
 
   static ready(h: Climber): boolean {
     return h.st === 'move' && h.umbrella && h.grounded && h.stamina > 7
@@ -41,19 +55,41 @@ export class LanternWind {
   tick(dt: number): 'on' | 'done' {
     const h = this.hero;
     this.t += dt;
-    const t = this.t;
-    if (!this.active || h.dead || t > 14 || h.grounded) return 'done';
+    if (!this.active || h.dead || this.t > 21 || h.grounded) return 'done';
     if (!this.opened) {
       if (h.st === 'glide') this.opened = true;
-      else if (h.st !== 'move' || t > .83) return 'done';
-      else if (t >= .46 && h.takeWind(this.controls)) this.opened = true;
+      else if (h.st !== 'move' || this.t > .83) return 'done';
+      else if (this.t >= .46 && h.takeWind(this.controls)) this.opened = true;
       else this.push();
       return 'on';
     }
+    const a = this.air, p = h.pos;
+    if (h.st === 'dive' && this.branch === 'first' && this.t > 1.55 && this.t < 6.13) {
+      this.branch = 'dive';
+      a.x = 1; a.z = 114; a.y0 = 231.7; a.r = 7.5;
+      a.lift = 9.34;
+    }
+    if (this.diving) {
+      if (Math.abs(p.x - 1) > 7.55 || Math.abs(p.z - 114) > 7.86 || p.y < a.y0) return 'done';
+      if (h.st === 'dive') return 'on';
+      if (h.st !== 'glide' || !h.place.updraft(p)) return 'done';
+      this.branch = 'lift';
+    }
     if (h.st !== 'glide') return 'done';
+    if (this.lifting) {
+      this.low = Math.min(p.y, this.low);
+      if (Math.hypot(p.x - a.x, p.z - a.z) > a.r) return 'done';
+      const out = smooth(251, 261, p.y);
+      a.x = 1 + 3 * out;
+      a.z = 114 - 4.48 * out;
+      if (p.y < 261.2 || h.vel.y < 0) return 'on';
+      this.branch = 'home';
+      this.passed = this.t;
+      a.r = 8.7; a.y0 = 250.15;
+    }
     // A slow turn above the middle, then the crosswind toward the market
     // and a lee behind its roof. At rest on the stick, return to the walk.
-    const a = this.air;
+    const t = this.course;
     a.x = -3.4 + 7.64 * smooth(.3, 2.67, t) - 9.12 * smooth(3.32, 7.46, t) - 6.69 * smooth(6.8, 9.28, t);
     a.z = 115.4 - 6.86 * smooth(.76, 4.57, t) + 3.82 * smooth(5.25, 9.11, t);
     a.lift = 3.52 * (1 - smooth(4.04, 4.84, t));

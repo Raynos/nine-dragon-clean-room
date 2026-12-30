@@ -65,6 +65,67 @@ it('responds to the stick and preserves a voluntary fold while clearing the loca
   expect(ends[1]! - ends[0]!).toBeGreaterThan(4);
 });
 
+it.each([2.8, 3.6, 4.45, 5.32])('a timed dive at %ss can take the second current from below the gallery', async start => {
+  const { d, h, wind } = await opening();
+  expect(wind.begin()).toBe(true);
+  let pressed = false, reopened = false, down = 0, up = 0, low = 300, summit = 0;
+  let finish = false;
+  for (let j = 0; j < 1200; j++) {
+    if (wind.age >= start && !pressed) {
+      expect(wind.canDive).toBe(true);
+      d.pad.tap('dodge'); pressed = true;
+    }
+    if (h.st === 'dive' && wind.age - start >= .61 && !reopened) {
+      d.pad.tap('jump'); reopened = true;
+    }
+    d.tick();
+    if (pressed) {
+      down = Math.min(down, h.vel.y); low = Math.min(low, h.pos.y);
+      if (reopened) { summit = Math.max(summit, h.pos.y); up = Math.max(up, h.vel.y); }
+    }
+    if (wind.tick(M.tick) === 'done') { finish = true; break; }
+  }
+  wind.stop();
+  const got = JSON.stringify({ low, summit, up, down, exit: h.pos, state: h.st, age: wind.age });
+  expect(reopened, got).toBe(true);
+  expect(down, got).toBeLessThan(-24);
+  expect(low, got).toBeLessThan(249.8);
+  expect(low, got).toBeGreaterThan(233);
+  expect(up, got).toBeGreaterThan(7);
+  expect(summit, got).toBeGreaterThan(261);
+  expect(summit, got).toBeLessThan(269);
+  expect(wind.caught, got).toBe(true);
+  expect(h.pos.x, got).toBeLessThan(-9.6);
+  expect(finish && h.grounded, got).toBe(true);
+  expect(h.place.rising(h.pos)).toBe(null);
+  d.remove();
+});
+
+it('a shallow pullout rises but earns no catch, and there is no forced reopening during a dive', async () => {
+  for (const early of [true, false]) {
+    const { d, h, wind } = await opening();
+    wind.begin();
+    let plunged = false, opened = false, highest = 0;
+    for (let j = 0; j < 1200; j++) {
+      if (j === 231) d.pad.tap('dodge');
+      if (early && j === 238) d.pad.tap('jump');
+      d.tick();
+      if (h.st === 'dive') plunged = true;
+      if (plunged && h.st === 'glide') opened = true;
+      if (opened) highest = Math.max(highest, h.pos.y);
+      if (wind.tick(M.tick) === 'done') break;
+    }
+    expect(plunged).toBe(true);
+    expect(opened).toBe(early);
+    expect(wind.caught).toBe(false);
+    if (early) expect(highest).toBeGreaterThan(262);
+    else expect(h.pos.y).toBeLessThan(232);
+    wind.stop();
+    expect(h.place.rising(h.pos)).toBe(null);
+    d.remove();
+  }
+});
+
 it('cannot lend him another jump or umbrella and leaves an unrelated column alone', async () => {
   const { d, h, wind } = await opening();
   h.place.setDraft('roof', { x: 1, y0: 250, y1: 260, z: 114, r: 2, lift: 7 });
