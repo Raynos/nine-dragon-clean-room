@@ -66,10 +66,11 @@ export class BodySounds {
   private rainLeft = .084;
   private crook = -1;
   private steel = -1;
-  constructor(private readonly hero: Moves, private readonly out: Out, private readonly rains?: Rain) {
+  get breath() { return this.effort.breath; }
+  constructor(private readonly hero: Moves, private readonly out: Out, private readonly rains?: Rain, mouth?: () => Vec3) {
     this.top = hero.pos.y;
     this.last = { ...hero.pos };
-    this.effort = new Effort(out);
+    this.effort = new Effort(out,mouth);
     this.climb = new ClimbSounds(out, rains);
     this.effort.reset(hero);
   }

@@ -26,8 +26,11 @@ export class HisSounds<A extends Heard = AudioEngine> {
     this.onWeight?.(event);
     if (event.landing) this.onLanding?.(event);
   };
-  /** `rains`: does rain fall on this spot? */
-  constructor(hero: Moves, readonly audio: A, rains?: (x: number, y: number, z: number) => boolean) { this.body = new BodySounds(hero, audio, rains); }
+  get breath() { return this.body.breath; }
+  /** Rain at a footfall and the source of the breaths, when a body is drawn. */
+  constructor(hero: Moves, readonly audio: A, rains?: (x: number, y: number, z: number) => boolean, mouth?: () => Vec3) {
+    this.body = new BodySounds(hero,audio,rains,mouth);
+  }
   /** in a browser: with an audio engine of its own */
   static open(hero: Moves, tier: ConstructorParameters<typeof AudioEngine>[0], query = new URLSearchParams(location.search)): HisSounds {
     const audio = new AudioEngine(tier); if (wantsSilence(query, navigator.webdriver)) audio.setMuted(true); else listenToPage(audio, document, window);

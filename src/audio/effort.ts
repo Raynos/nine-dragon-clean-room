@@ -1,4 +1,5 @@
-import { clamp } from '../core/rng';
+import { Breathing } from '../move/breathing';
+import type { Vec3 } from './types';
 import type { Moves, Out } from './body-sounds';
 
 /** Close body Foley. Sleeves follow a direction change faster than the
@@ -6,13 +7,13 @@ import type { Moves, Out } from './body-sounds';
 export class Effort {
   private vx = 0; private vz = 0;
   private cloth = 0;
-  private work = 0; private next = 0; private release = false;
+  readonly breath = new Breathing();
 
-  constructor(private readonly out: Out) {}
+  constructor(private readonly out: Out, private readonly mouth?: () => Vec3) {}
 
   reset(h: Moves): void {
     this.vx = h.vel.x; this.vz = h.vel.z; this.cloth = 0;
-    this.work = this.next = 0; this.release = false;
+    this.breath.reset();
   }
 
   private brush(h: Moves, volume: number, delay: number): void {
@@ -39,20 +40,14 @@ export class Effort {
     // Moving platforms and free flight cost no effort. Tighten the
     // intervals as his pulse rises, letting the exhale finish on release.
     const work = pulling ? .65 + .08 * Math.min(3, Math.abs(vel.y)) : running ? (pace - 2.4) / 4.5 : 0;
-    const want = clamp(work * (1 + .6 * load), 0, 1);
-    this.work += (want - this.work) * (1 - Math.exp(-dt / (want > this.work ? 4.3 : 5.4)));
-    if (push) this.work = Math.min(1, this.work + .08);
-    this.next -= dt;
-    if (this.next > 0 || (!this.release && this.work < .29)) { this.next = Math.max(0, this.next); return; }
-    const pos3 = { x: pos.x, y: pos.y + 1.56, z: pos.z };
-    const period = 2.59 - 1.22 * this.work;
-    if (this.release) {
-      this.out.play('duel_breath', { pos: pos3, pitch: .93 + .14 * this.work, spread: .86, volume: .011 + .06 * this.work });
-      this.next += period * .59;
+    const cue = this.breath.step(dt,work*(1+.6*load),push);
+    if (!cue) return;
+    const pos3 = this.mouth?.() ?? { x: pos.x, y: pos.y + 1.56, z: pos.z };
+    const effort = this.breath.effort;
+    if (cue === 'out') {
+      this.out.play('duel_breath', { pos: pos3, pitch: .93 + .14*effort, spread: .86, volume: .011 + .06*effort });
     } else {
-      this.out.play('inhale', { pos: pos3, pitch: .95 + .1 * this.work, volume: .065 + .22 * this.work });
-      this.next += period * .41;
+      this.out.play('inhale', { pos: pos3, pitch: .95 + .1*effort, volume: .065 + .22*effort });
     }
-    this.release = !this.release;
   }
 }
