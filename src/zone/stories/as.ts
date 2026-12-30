@@ -17,7 +17,12 @@ export class Frame {
   readonly group = new THREE.Group(); readonly game: Game; private readonly eye = new THREE.PerspectiveCamera(); private readonly feet: Vec = { x: 0, y: 0, z: 0 };
   constructor(private readonly of: Game, /** where its zero lies now */ private readonly at: () => Vec) {
     const { feet } = this, him = as(of.hero as unknown as Game, { get pos() { const p = of.hero.pos, o = at(); feet.x = p.x - o.x; feet.y = p.y - o.y; feet.z = p.z - o.z; return feet; }, carry: (to: Vec, turn: number) => { const o = at(); of.hero.carry({ x: to.x + o.x, y: to.y + o.y, z: to.z + o.z }, turn); } });
-    this.game = as(of, { scene: this.group as unknown as THREE.Scene, camera: this.eye, hero: him as unknown as Game['hero'] });
+    // The light follows the same carriage as the lens, even inside another frame.
+    const cityOf = (p: Vec): Vec => {
+      const o = at(), q = { x: o.x + p.x, y: o.y + p.y, z: o.z + p.z };
+      return of.cityOf?.(q) ?? q;
+    };
+    this.game = as(of, { scene: this.group as unknown as THREE.Scene, camera: this.eye, hero: him as unknown as Game['hero'], cityOf });
   }
   follow(): void { const o = this.at(), { eye, of: { camera } } = this; eye.copy(camera, false); eye.position.x -= o.x; eye.position.y -= o.y; eye.position.z -= o.z; eye.updateMatrixWorld(true); }
 }

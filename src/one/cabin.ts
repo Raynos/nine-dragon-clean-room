@@ -7,6 +7,7 @@ import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game } from '../../pages/one/types';
 import { clamp } from '../core/rng';
 import { CREW, HO, SERGEANT } from '../foes/clips/crew';
+import { films } from '../game/talk-view';
 import { inWay, passengers } from './crowds';
 import { CABLE_CAR } from '../move/cars';
 import { TALKS } from '../talk/book';
@@ -91,8 +92,17 @@ export const bucket: Beat = async ({ game, fresh }) => {
   return {
     hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}),
     tick(dt) { const is = talk.tick(dt); if (is === 'done') cabin.room(); return is; },
-    draw(dt, between) { talk.draw?.(dt, between); }, lens: () => told(says('m1/bucket', game.line), game.camera.aspect),
-    stop() { talk.stop(); },
+    draw(dt, between) { talk.draw?.(dt, between); },
+    lens() {
+      const who = says('m1/bucket', game.line), lens = told(who, game.camera.aspect);
+      const speaker = who === 'tao' ? null : who === 'sergeant' ? cabin.all[1] : cabin.ho;
+      const { x, y, z } = speaker?.pos ?? game.hero.pos;
+      // Bounce from the window sits under the brim. The car moves while Ho speaks.
+      const face = { x, y: y + (speaker?.eyes ?? 1.5), z };
+      films({ eye: lens.eye, faces: [face], up: .06, much: .68 }, game);
+      return lens;
+    },
+    stop() { films(null); talk.stop(); },
   };
 };
 /** the way out: all of them are still there, also when he begins here again */
