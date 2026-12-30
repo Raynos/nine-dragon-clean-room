@@ -374,7 +374,7 @@ export class Dress {
     /* (two at a time: the worker has the next one already while the last goes into the picture) */ const one = async (): Promise<void> => {
       for (let next = this.soonest(); next; next = this.soonest()) {
         const { q, tile } = next, here = (): boolean => !this.ended && this.all.get(q.card.id) === q; if (!here()) continue;
-        let order: Ordered; try { order = await ordered(tile.geometry, tile.many, this.city.phone && !tile.many ? COARSE : undefined); } catch (e) { if (this.ended) return; const { index, attributes } = tile.geometry; console.warn(`${q.card.id}, ${tile.name}: a tile of ${(index?.count ?? 0) / 3} triangles (${attributes.position?.array.constructor.name}, ${Object.keys(attributes).join(' ')}) is drawn whole at every distance:`, e); continue; }
+        let order: Ordered; try { order = await ordered(tile.geometry, tile.many, this.city.phone && !tile.many ? COARSE : undefined, tile.lot ? 'batched' : 'drawn'); } catch (e) { if (this.ended) return; const { index, attributes } = tile.geometry; console.warn(`${q.card.id}, ${tile.name}: a tile of ${(index?.count ?? 0) / 3} triangles (${attributes.position?.array.constructor.name}, ${Object.keys(attributes).join(' ')}) is drawn whole at every distance:`, e); continue; }
         await share(); if (!here()) { order.geometry.dispose(); continue; }
         q.whole = q.whole.filter((w) => w !== next); const { x, y, z } = q.looks.at ?? { x: 0, y: 0, z: 0 }, { min, max } = order.geometry.boundingBox!; q.thin.push({ order, low: [min.x + x, min.y + y, min.z + z], high: [max.x + x, max.y + y, max.z + z], part: tile.puts(order) });
       }

@@ -17,7 +17,10 @@ export interface Plain { attrs: Attr[]; index: Uint16Array | Uint32Array; /** ho
 export interface Order extends Plain { id: number; many?: Many; /** m: it is only ever drawn as from this far off or farther, and the rest is left out (`lighter`) */ least?: number }
 export interface Answer { id: number; made?: Plain & { levels: Level[]; low: number[]; high: number[] }; wrong?: string }
 
-export const plain = (g: THREE.BufferGeometry): Plain => ({ attrs: Object.entries(g.attributes).map(([name, a]) => ({ name, array: a.array as THREE.TypedArray, size: a.itemSize, normalized: a.normalized })), index: g.index!.array as Uint32Array, ...(g.attributes.position?.array instanceof Float32Array && g.attributes.position.itemSize === 3 && { bounds: boundsOf(g.attributes.position.array) }) });
+/** Ordering already computes the tile's bounds. Skip looking through every
+ *  corner for them again when sending the arrays in either direction. */
+export const streams = (g: THREE.BufferGeometry): Plain => ({ attrs: Object.entries(g.attributes).map(([name, a]) => ({ name, array: a.array as THREE.TypedArray, size: a.itemSize, normalized: a.normalized })), index: g.index!.array as Uint32Array });
+export const plain = (g: THREE.BufferGeometry): Plain => ({ ...streams(g), ...(g.attributes.position?.array instanceof Float32Array && g.attributes.position.itemSize === 3 && { bounds: boundsOf(g.attributes.position.array) }) });
 export const drawn = ({ attrs, index, bounds }: Plain): THREE.BufferGeometry => { const g = new THREE.BufferGeometry(); for (const a of attrs) g.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.size, a.normalized)); g.setIndex(new THREE.BufferAttribute(index, 1)); return bounds ? bounded(g, bounds) : g; };
 
 /** Says of each corner that it never gets thin. A material that thins needs this on all it draws, and pieces of one SharedMeshes must be alike */
@@ -37,20 +40,31 @@ export function wholeCopy(g: THREE.BufferGeometry, copy: () => void): void {
 /** its script did not come: the browser drops whatever is under way when the network changes, and then says nothing of why (seen on the live address, 23 December 2026). ms before each new try */
 class NotHere extends Error {} const TRIES = [300, 1500] as const;
 let worker: Worker | null = null, last = 0; const waits = new Map<number, { yes(m: NonNullable<Answer['made']>): void; no(e: Error): void }>();
-let gives: (() => void) | null = null; const goes = (): void => { worker?.terminate(); worker = null; gives?.(); gives = null; };
+let answered = false;
+let gives: (() => void) | null = null; const goes = (): void => { worker?.terminate(); worker = null; answered = false; gives?.(); gives = null; };
 /** on a phone he takes his turn with the others, and lets whoever is needed more go before the next tile */
 const comes = async (): Promise<void> => { if (!HANDS.phone || waits.size) return; if (gives && isWanted(RANKS.tiles)) goes(); if (!gives) await new Promise<void>((r) => { gives = takesTurn(RANKS.tiles, r); }); };
 const breaks = (e: Error): void => { for (const w of waits.values()) w.no(e); waits.clear(); goes(); }, idle = new Idle(() => { if (!waits.size) goes(); });
-/** The same thing in order. The worker gets copies: what is drawn meanwhile stays as it is. Ask for one after the other, or all the copies are there at once */
-export async function ordered(g: THREE.BufferGeometry, many?: Many, least?: number): Promise<Ordered> {
-  for (const ms of TRIES) { try { return await asks(g, many, least); } catch (e) { if (!(e instanceof NotHere)) throw e; } await new Promise((r) => { setTimeout(r, ms); }); } return asks(g, many, least);
+type Use = 'drawn' | 'batched';
+/** A live mesh needs copies. For a static wall already copied into its
+ *  batch, the source arrays can go to the worker once it has started. */
+export async function ordered(g: THREE.BufferGeometry, many?: Many, least?: number, use: Use = 'drawn'): Promise<Ordered> {
+  for (const ms of TRIES) { try { return await asks(g, many, least, use); } catch (e) { if (!(e instanceof NotHere)) throw e; } await new Promise((r) => { setTimeout(r, ms); }); } return asks(g, many, least, use);
 }
-async function asks(g: THREE.BufferGeometry, many?: Many, least?: number): Promise<Ordered> {
+async function asks(g: THREE.BufferGeometry, many: Many | undefined, least: number | undefined, use: Use): Promise<Ordered> {
   idle.works(); await comes();
   if (!worker) { worker = new Worker(new URL('./cells-worker.ts', import.meta.url), { type: 'module' });
-    worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = waits.get(data.id); waits.delete(data.id); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); if (!waits.size) { if (gives && isWanted(Infinity)) goes(); else idle.rests(); } }; worker.onerror = (e) => { breaks(e.message ? new Error(e.message) : new NotHere('the worker that puts things in order did not come')); }; }
-  const { attrs, index } = plain(g), id = ++last, order: Order = { id, many, least, index: index.slice(), attrs: attrs.filter((a) => a.name !== 'aFar').map((a) => ({ ...a, array: a.array.slice() as THREE.TypedArray })) };
-  const { levels, low, high, ...made } = await new Promise<NonNullable<Answer['made']>>((yes, no) => { waits.set(id, { yes, no }); worker!.postMessage(order, [order.index.buffer, ...order.attrs.map((a) => a.array.buffer)] as ArrayBuffer[]); });
+    worker.onmessage = ({ data }: MessageEvent<Answer>) => { answered = true; const w = waits.get(data.id); waits.delete(data.id); if (data.made) w?.yes(data.made); else w?.no(new Error(data.wrong)); if (!waits.size) { if (gives && isWanted(Infinity)) goes(); else idle.rests(); } };
+    worker.onerror = (e) => { breaks(e.message || answered ? new Error(e.message || 'the ordering worker stopped') : new NotHere('the worker that puts things in order did not come')); };
+  }
+  const { attrs, index } = streams(g), id = ++last;
+  const hand = use === 'batched' && answered;
+  const send = <T extends THREE.TypedArray>(a: T): T => hand && a.buffer instanceof ArrayBuffer && a.byteLength === a.buffer.byteLength ? a : a.slice() as T;
+  const order: Order = { id, many, least, index: send(index), attrs: attrs.filter((a) => a.name !== 'aFar').map((a) => ({ ...a, array: send(a.array) })) };
+  const { levels, low, high, ...made } = await new Promise<NonNullable<Answer['made']>>((yes, no) => {
+    waits.set(id, { yes, no });
+    worker!.postMessage(order, [...new Set([order.index.buffer, ...order.attrs.map((a) => a.array.buffer)])] as ArrayBuffer[]);
+  });
   const geometry = drawn(made); geometry.boundingBox = new THREE.Box3(new THREE.Vector3(...low as [number, number, number]), new THREE.Vector3(...high as [number, number, number])); geometry.boundingSphere = geometry.boundingBox.getBoundingSphere(new THREE.Sphere()); return { geometry, levels };
 }
 /** what a tile in order draws of its triangles from so far off (m), as a part of all of them: 40 tiles of the Night Market, the Red Door and the Drowned Market, 24 December 2026 */
