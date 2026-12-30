@@ -1,6 +1,5 @@
 // What a blow leaves in the air for an instant: the blur of the steel, sparks where metal meets metal, a throw of blood
-// where it meets a man, and dust under a hard step. Nothing glows: the blur is the colour of the blade, and the sparks are
-// gone in three pictures.
+// where it meets a man, and dust under a hard step. The blur is the colour of the blade. Only hot filings shine.
 import * as THREE from 'three/webgpu';
 import { attribute, float, smoothstep, uv } from 'three/tsl';
 import type { Vec } from '../core/hook';
@@ -87,9 +86,16 @@ export class Bits {
     }
     this.all.push({ kind, p, v, t: 0, span, size, floor: roof?.y ?? floor, down: false, roof, hue: hues[this.seed % hues.length] });
   }
-  /** metal on metal at `at`, thrown mostly along (dx, dz): two or three bright pictures */
-  sparks(at: Vec, dx: number, dz: number, n: number, floor: number): void {
-    for (let i = 0; i < n; i++) { const s = this.dice(3, 9); this.add('spark', at, dx * s + this.dice(-3.5, 3.5), this.dice(-0.5, 4.5), dz * s + this.dice(-3.5, 3.5), this.dice(0.05, 0.11), this.dice(0.005, 0.01), floor); }
+  /** Hot filings along the edge either side of the contact. A few
+   *  deflect steeply down and can skip off the floor before cooling. */
+  sparks(at: Vec, dx: number, dz: number, n: number, floor: number, roof?: Roof, force = 1): void {
+    const length = Math.hypot(dx, dz), x = length ? dx / length : 0, z = length ? dz / length : 1;
+    for (let i = 0; i < n; i++) {
+      const forward = this.dice(-1, 5) * force, along = (i % 2 ? -1 : 1) * this.dice(1.1, 7) * force;
+      const low = i % 7 === 4, up = (low ? this.dice(-8.3, -6.2) : this.dice(-2, 4.6)) * force;
+      const span = low ? this.dice(.19, .235) : this.dice(.105, .178);
+      this.add('spark', at, forward * x + along * z, up, forward * z - along * x, span, this.dice(.008, .014), floor, roof);
+    }
   }
   /** a cut on a man: thrown the way the blade was going, a fan of drops and never a cloud */
   blood(at: Vec, dx: number, dz: number, n: number, floor: number, roof?: Roof): void {
@@ -110,7 +116,7 @@ export class Bits {
       // Solve the instant of impact rather than advancing to the next
       // picture, which moved a mark a hand's breadth at phone frame rates.
       const h = b.p.y - b.floor - LIFT, vy = b.v.y;
-      const hit = b.kind === 'blood' && h + dt * (vy - .5 * G * dt) <= 0;
+      const hit = h + dt * (vy - .5 * G * dt) <= 0;
       const t = hit ? (vy + Math.sqrt(vy * vy + 2 * G * Math.max(0, h))) / G : dt;
       b.p.addScaledVector(b.v, t);
       b.p.y -= .5 * G * t * t;
@@ -119,6 +125,14 @@ export class Bits {
         if (b.roof && (Math.abs(b.p.x) > b.roof.hx || Math.abs(b.p.z) > b.roof.hz)) {
           b.floor = -Infinity;
           b.span = Math.min(b.span, b.t + .45);
+        } else if (b.kind === 'spark') {
+          const left = Math.max(0, dt - t);
+          b.v.x *= .62; b.v.z *= .62; b.v.y *= -.31;
+          b.p.y = b.floor + LIFT;
+          b.p.addScaledVector(b.v, left);
+          b.p.y = Math.max(b.floor + LIFT, b.p.y - .5 * G * left * left);
+          b.v.y -= G * left;
+          b.span = Math.min(b.span, b.t + .055);
         } else { b.down = true; b.p.y = b.floor + LIFT; }
       }
     }
@@ -136,8 +150,11 @@ export class Bits {
         q.premultiply(mount);
       }
       m.compose(world, q, sc); this.mesh.setMatrixAt(i, m);
-      const c = b.hue, a = b.kind === 'dust' ? 0.13 * (1 - u) : b.kind === 'spark' ? 1 : b.down ? Math.min(0.85, (1 - u) * 3) : 0.95;
-      this.tint.setXYZW(i, c.r, c.g, c.b, a);
+      const c = b.hue;
+      if (b.kind === 'spark') {
+        const heat = 1 - u;
+        this.tint.setXYZW(i, c.r * (1 + 1.5 * heat), c.g * 2.4 * heat * heat, c.b * 2.3 * heat ** 4, 1 - u * u);
+      } else this.tint.setXYZW(i, c.r, c.g, c.b, b.kind === 'dust' ? .13 * (1 - u) : b.down ? Math.min(.85, (1 - u) * 3) : .95);
     });
     sends(all.length, this.mesh.instanceMatrix, this.tint);
   }
