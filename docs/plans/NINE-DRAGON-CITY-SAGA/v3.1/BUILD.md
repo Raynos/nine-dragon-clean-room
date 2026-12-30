@@ -1,5 +1,7 @@
 # Ten priorities for the city
 
+[30 December baseline · West Market comparison, boarding costs and three independent reviews](evidence/dec30.md)
+
 [Graphics plan](../2026-12-29-codex-v3.1-graphics-PLAN.md) · [Work map](map.html) · [District briefs](DISTRICTS.md) · [V3 production rows](../2026-12-29-codex-v3-remake-PLAN.md#progress) · [Review sheet](PROOF.md)
 
 **29 December 2026 · In production.** Start with what someone sees from hundreds of places. Follow the damage down to the one landing or doorway that can spoil a whole journey. This order guides the next build when work competes for a machine. An unsafe route, broken save or object disappearing in a fight takes precedence immediately.
