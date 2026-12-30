@@ -15,7 +15,7 @@ interface Walls {
   cast(x: number, y: number, z: number, dx: number, dy: number, dz: number, far: number, filter: number): { t: number } | null;
 }
 const SIDE = 32, AREA = SIDE*SIDE, BANKS = 6;
-export const RANGE = 72;
+export const RANGE = 196;
 const fields = new WeakMap<object, Firelight>();
 const ways = new Float32Array(AREA*3);
 for (let i = 0; i < AREA; i++) {
@@ -72,7 +72,9 @@ export class Firelight {
         for (; ray < stop; ray++) {
           const v = (ray % AREA)*3, b = bursts[Math.floor(ray/AREA)]!;
           const hit = world.cast(b.x, b.y, b.z, ways[v]!, ways[v+1]!, ways[v+2]!, RANGE, G_WORLD);
-          this.depth[ray] = hit ? Math.round(255*hit.t/RANGE) : 255;
+          // Give the close rail and the distant viaduct different
+          // precision while keeping all six maps in six kilobytes.
+          this.depth[ray] = hit ? Math.round(255*Math.sqrt(hit.t/RANGE)) : 255;
         }
         if (start < stop && stop % AREA === 0) this.map.needsUpdate = true;
         let winner = -1, power = .001;
@@ -99,7 +101,7 @@ export class Firelight {
     const u = z < 0 ? (1-Math.abs(y)/d)*(x < 0 ? -1 : 1) : x/d;
     const v = z < 0 ? (1-Math.abs(x)/d)*(y < 0 ? -1 : 1) : y/d;
     const i = Math.round((u*.5+.5)*(SIDE-1)), j = Math.round((v*.5+.5)*(SIDE-1));
-    return this.depth[this.colour.w*AREA + j*SIDE + i]! * RANGE / 255;
+    return (this.depth[this.colour.w*AREA + j*SIDE + i]! / 255) ** 2 * RANGE;
   }
 
   /** Irradiance falls with the inverse square outside the hot core.
@@ -118,13 +120,14 @@ export class Firelight {
           const back: N = abs(way.yx).oneMinus().mul(sign);
           const st: N = mix(way.xy, back, step(way.z, 0)).mul(.5).add(.5).mul(SIDE-1).add(.5);
           const uv: N = st.add(vec2(0, rgb.w.mul(SIDE))).div(vec2(SIDE, SIDE*BANKS));
-          const reach: N = (texture(this.map, uv) as N).level(0).r.mul(RANGE).toVar('burstReach');
+          const sample: N = (texture(this.map, uv) as N).level(0).r.toVar();
+          const reach: N = sample.mul(sample).mul(RANGE).toVar('burstReach');
           const penumbra: N = d.mul(.052).add(.29);
           const seen: N = smoothstep(penumbra.mul(1.65), .04, d.sub(reach));
           const cosine: N = dot(normal, from).negate().div(d);
           const face: N = cosine.mul(.87).add(.13).max(0);
           const cut: N = smoothstep(RANGE, RANGE*.61, d);
-          const fall: N = float(3500).div(d2.add(source.w.oneMinus().mul(73)).add(102));
+          const fall: N = float(10250).div(d2.add(source.w.oneMinus().mul(139)).add(324));
           lit.assign(rgb.xyz.mul(source.w).mul(seen).mul(cut).mul(face).mul(fall));
         });
       });

@@ -61,3 +61,20 @@ test('a delayed close of the previous district cannot cancel a new display', () 
   next.draw();
   expect(lamp.at.w).toBe(0);
 });
+
+test('reaches the bridge behind the red shell without losing the near parapet', () => {
+  const a = { ...shell(-17), y: 275, z: 73, power: 1 };
+  const lamp = new Firelight();
+  const bank = lamp.listen([a], { cast(x, y, z, dx, dy, dz, far) {
+    const t = dx > .72 ? 4.25 / dx : dz < -.75 ? (z + 53.4) / -dz : Infinity;
+    return t <= far ? { t } : null;
+  } });
+  for (let i = 0; i < 46; i++) bank.draw();
+  const bridge = new Vector3(-17, 322, -53.4);
+  const distance = bridge.distanceTo(new Vector3(a.x, a.y, a.z));
+  expect(lamp.range(bridge)).toBeCloseTo(distance, -1);
+  expect(lamp.range(new Vector3(-12, 275, 73))).toBeCloseTo(4.25, 0);
+  expect(RANGE - distance).toBeGreaterThan(20);
+  bank.end();
+  lamp.dispose();
+});
