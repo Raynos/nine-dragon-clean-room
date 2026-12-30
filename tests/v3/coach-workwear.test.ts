@@ -1,6 +1,8 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { bucketIn, HO, lidOn } from '../../src/foes/clips/crew';
+import { hardHat } from '../../src/foes/clips/inspection';
+import { helmetMark } from '../../src/foes/clips/helmet-mark';
 import { create } from '../../src/hero/hero';
 
 it('forms Ho’s pail and helmet in the mesh and shares one close material while keeping the rim separate', () => {
@@ -26,4 +28,24 @@ it('forms Ho’s pail and helmet in the mesh and shares one close material while
   });
   expect(draws).toBeLessThanOrEqual(6);
   expect(triangles).toBeLessThan(11000);
+});
+
+it('keeps Ho’s handwritten label above the brim, off the crown ribs and out of the pail texture', () => {
+  const paint = new Uint8ClampedArray(512 * 256 * 4), normal = paint.slice();
+  helmetMark(paint, normal);
+  expect(paint.subarray(0, 512 * 128 * 4).some(Boolean)).toBe(false);
+  const colour = (x: number, y: number) => paint[4 * ((128 + y) * 512 + x)]!;
+  expect(colour(247, 43)).toBeGreaterThan(130);
+  expect(colour(253, 43)).toBeLessThan(35);
+  const { position, uv } = hardHat(1).geometry.attributes;
+  let patch = 0;
+  for (let i = 0; i < uv.count; i++) {
+    const row = uv.getY(i) * 256 - 128;
+    if (Math.abs(uv.getX(i) * 512 - 259) >= 18 || Math.abs(row - 43) >= 10) continue;
+    expect(position.getZ(i)).toBeGreaterThan(.108);
+    expect(position.getY(i)).toBeGreaterThan(.012);
+    expect(position.getY(i)).toBeLessThan(.059);
+    patch++;
+  }
+  expect(patch).toBeGreaterThan(10);
 });

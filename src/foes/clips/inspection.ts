@@ -7,21 +7,34 @@ import { finish } from './galvanized';
 const turned = (profile: number[][], segments: number): THREE.LatheGeometry =>
   new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), segments);
 
-/** The brim projects furthest above the eyes. Ease its lip into the shell
- * and press a low strengthening rib from the forehead to the nape. */
+/** The brim projects furthest above the eyes. A narrow gutter turns
+ * water away from the ears. Three stiffening ribs stop
+ * above the forehead, leaving a flat patch to write on. */
 export function hardHat(k: number): THREE.Mesh {
-  const profile = [[.124, -.009], [.135, -.011], [.137, -.010], [.137, -.0075], [.134, -.006], [.127, -.004]];
-  for (let j = 0; j <= 15; j++) {
-    const a = j * Math.PI / 30;
+  const profile = [[.124, -.009], [.135, -.011], [.137, -.010], [.137, -.0075], [.134, -.006], [.129, -.0055],
+    [.128, -.003], [.128, .0065], [.1276, .0075], [.126, .008]];
+  const crown = profile.length;
+  for (let j = 0; j <= 16; j++) {
+    const a = .078 + j * (Math.PI / 2 - .078) / 16;
     profile.push([.126 * Math.cos(a), .126 * Math.sin(a)]);
   }
-  const g = turned(profile, 60).rotateY(Math.PI), { position: p, uv } = g.attributes;
+  const g = turned(profile, 84).rotateY(Math.PI), { position: p, uv } = g.attributes;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i), row = i % profile.length;
     const brim = (row > 0 && row < 5 ? 1 : 0) * Math.max(0, z / .137) ** 4;
-    const rib = row < 6 ? 0 : .005 * (1 - THREE.MathUtils.smoothstep(Math.abs(x), .012, .023));
-    p.setXYZ(i, .93 * x, y + rib * y / .126 - brim * .004, 1.1 * z + brim * .023 + rib * z / .126);
-    uv.setY(i, .52 + .46 * uv.getY(i));
+    const smooth = THREE.MathUtils.smoothstep;
+    const rib = .006 * (1 - smooth(Math.abs(x), .009, .021)) * smooth(y, .059, .086)
+      + .0046 * (1 - smooth(Math.abs(Math.abs(x) - .050), .004, .015)) * smooth(y, .040, .064);
+    // Form the six suspension lugs from the shell itself. They step
+    // down at their shoulders and taper into the band at the brim.
+    const step = Math.abs(Math.floor(i / profile.length) - 42);
+    const delta = Math.min(Math.abs(step - 11), Math.abs(step - 22), Math.abs(step - 34));
+    const proud = row < 5 || row > 11 ? 0 : .0051 * (row === 5 || row === 11 ? .25 : 1);
+    const lug = 1 + proud * (delta === 0 ? 1 : delta === 1 ? .82 : 0) / .128;
+    const side = row === 5 ? .002 : 0;
+    p.setXYZ(i, .93 * x * lug, y + rib * y / .126 - brim * .004 + side * Math.abs(x / .129), 1.1 * z * lug + brim * .023 + rib * z / .126);
+    const across = row < crown ? .045 + row * .018 : .235 + (row - crown) * .046;
+    uv.setY(i, .5 + .5 * across);
   }
   g.computeVertexNormals();
   // Duplicate vertices along the UV wrap must have the same normal.

@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { normalMap, texture } from 'three/tsl';
 import { rng } from '../../look/rng';
+import { helmetMark } from './helmet-mark';
 
 const W = 512, H = 128;
 let kept: THREE.MeshStandardNodeMaterial | undefined;
@@ -71,6 +72,7 @@ export function finish(): THREE.MeshStandardNodeMaterial {
     form[j + 1] = 128 + (grain[i + 1] ?? 0) * 8 + ((cut[i + W] ?? 0) - nick) * 34;
     form[j + 2] = 255;
   }
+  helmetMark(pigment, form);
   const sheet = (bytes: Uint8ClampedArray, name: string) => {
     const map = new THREE.DataTexture(new Uint8Array(bytes.buffer), W, H * 2);
     map.name = name; map.wrapS = THREE.RepeatWrapping; map.generateMipmaps = true;
