@@ -108,11 +108,17 @@ export class LanternWind {
     const t = this.course;
     a.x = -3.4 + 7.64 * smooth(.3, 2.67, t) - 9.12 * smooth(3.32, 7.46, t) - 6.69 * smooth(6.8, 9.28, t);
     a.z = 115.4 - 6.86 * smooth(.76, 4.57, t) + 3.82 * smooth(5.25, 9.11, t);
+    // Keep his chosen side of the current through the first turn. Near
+    // the edge of the well, let the column draw him in before a dive.
+    // A folded umbrella and the vertical return use the unshifted riser.
+    const bank = this.branch === 'first'
+      ? .86 * smooth(1.3, 2.8, t) * (1 - smooth(5, 7.35, t)) * smooth(7.04, 5.65, Math.hypot(p.x - 1, p.z - 114))
+      : 0;
     // The lee spreads along the paving, with little room across the rail.
     // The ordinary glide controller still owns the velocity and contact.
     const lee = smooth(4.18, 8.53, t);
-    a.x += .42 * lee * Math.tanh(this.across);
-    a.z += 1.18 * lee * Math.tanh(this.along);
+    a.x += (bank + .42 * lee) * Math.tanh(this.across);
+    a.z += (bank + 1.18 * lee) * Math.tanh(this.along);
     a.lift = 3.52 * (1 - smooth(4.04, 4.84, t));
     return 'on';
   }

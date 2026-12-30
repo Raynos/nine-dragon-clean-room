@@ -97,6 +97,50 @@ it.each([false,true])('a short early steer still changes where the boots touch d
   expect(results[2]! - results[1]!, results.join(',')).toBeGreaterThan(.45);
 });
 
+it.each([0, 168, 216, 267, 319])('keeps eight early steering choices distinct over the well and returns to a healthy deck, dive tick %i', async dive => {
+  type Cross = { x: number; z: number };
+  const straight: Cross[] = [];
+  const gaps: number[] = [];
+  // A short push, then the stick returns to centre. These are the same
+  // 0.8–2.15 s controls as the paired live left and right flight captures.
+  for (let turn = -1; turn < 8; turn++) {
+    const { d, h, wind } = await opening();
+    const dx = turn < 0 ? 0 : Math.sin(turn * Math.PI / 4);
+    const dz = turn < 0 ? 0 : Math.cos(turn * Math.PI / 4);
+    const note = () => JSON.stringify({ turn, dive, at: h.pos, age: wind.age, state: h.st });
+    try {
+      expect(wind.begin()).toBe(true);
+      for (let j = 0; j < 1260; j++) {
+        const push = j >= 48 && j < 129;
+        d.stick(push ? dx : 0, push ? dz : 0);
+        if (dive && j === dive) {
+          expect(wind.canDive, note()).toBe(true);
+          d.pad.tap('dodge');
+        }
+        if (dive && j === dive + 37) d.pad.tap('jump');
+        d.tick();
+        if (wind.tick(M.tick) === 'done') break;
+        if (!dive && j >= 180 && j < 330) {
+          const { x, z } = h.pos;
+          if (turn < 0) straight[j] = { x, z };
+          else gaps.push(dx * (x - straight[j]!.x) + dz * (z - straight[j]!.z));
+        }
+      }
+      wind.stop();
+      d.run(.15);
+      const s = note();
+      expect(h.grounded && h.pos.x < -9.6 && h.pos.z > 110.5 && h.pos.z < 114.2, s).toBe(true);
+      expect(h.pos.y, s).toBeCloseTo(250, 1);
+      expect(h.vital.hp, s).toBe(100);
+      expect(wind.caught, s).toBe(!!dive);
+    } finally { wind.stop(); d.remove(); d.place.phys.world.free(); }
+  }
+  if (!dive) {
+    expect(gaps).toHaveLength(150 * 8);
+    expect(Math.min(...gaps)).toBeGreaterThan(.35);
+  }
+});
+
 it('winds into the leap, still rises when he lets go and only brakes hard once the cloth has spread', async () => {
   const { d, h, wind } = await opening();
   h.facing = Math.PI;
