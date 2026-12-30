@@ -1,4 +1,4 @@
-// The two cabins of the old cable line that runs down over the city from the heights (its ropes are in the city's file, drawn.bars). In the file each is a bare red box, 4.4 by 2.8 by 2.6 m, and one of them hangs
+// The two cabins of the old cable line that runs down over the city from the heights. In the file each is a bare red box, 4.4 by 2.8 by 2.6 m, and one of them hangs
 // before the New Tower for whoever rides the cable car of mission 1. Here each has a hull with a row of lit windows, a roof, a door and the arm it hangs by. They stand still, and one bumps into the plain box as ever: the hull lies a hand's breadth round it.
 import { Shape, type Paint, type V3 } from '../../look/parts/shape';
 import type { Box } from './district';
@@ -18,15 +18,44 @@ function rider(s: Shape, x: number, z: number, coat: Paint, step: number): void 
   const round = [[.19, -.2], [.215, .06], [.18, .22], [.07, .29], [.06, .34], [.095, .38], [.115, .47], [.085, .56], [.02, .6]] as const, at = (r: number, y: number, i: number): V3 => { const a = i * Math.PI / 4; return [x + Math.cos(a) * r, y, z + Math.sin(a) * r]; };
   for (let k = 0; k + 1 < round.length; k++) for (let i = 0; i < 8; i += step) { const [r0, y0] = round[k]!, [r1, y1] = round[k + 1]!; s.quad(at(r0, y0, i + step), at(r0, y0, i), at(r1, y1, i), at(r1, y1, i + step), k > 2 && k < 6 ? SKIN : k > 5 ? INK : coat); }
 }
+// Only a few sections of the ropes remain in drawn.bars. Those are
+// near pieces and vanish from Station Road. Match the two terminal
+// houses and the 13 m sag of the city's line, including both saddles.
+const RUN = 250.55, ACROSS = 243.37, DROP = 147, BOW = 52;
+function ropes(s: Shape, phone: boolean): void {
+  for (const dx of [-2, 2]) {
+    const path: V3[] = [];
+    for (let i = 0; i <= 20; i++) {
+      if (phone && i % 2 && i !== 7 && i !== 13) continue;
+      const t = i / 20;
+      path.push([224.55 + dx - RUN * t, 406 - DROP * t - BOW * t * (1 - t), -80.37 + ACROSS * t]);
+    }
+    s.tube(path, phone ? .14 : .115, IRON, phone ? 3 : 6);
+  }
+}
+
+/** On a phone fade the light from sill to ceiling across one face. */
+function cabinLight(s: Shape, w: number, z: number): void {
+  const corner = (x: number, high: boolean) => {
+    const y = high ? .92 : -.2;
+    return s.point([x, y, z], [0, 0, 1], x, y, ROOM[high ? 11 : 0]!);
+  };
+  const a = corner(-w, false), b = corner(w, false), c = corner(w, true), d = corner(-w, true);
+  s.tri(a, b, c); s.tri(a, c, d);
+}
+
 /** `phone`: a light one, without ribs, soot and round edges, and with one who rides in it */
 export function cabins(phone = false): Shape {
   const s = new Shape(), [hx, hy, hz] = [BOX[0] + .05, BOX[1] + .05, BOX[2] + .05];
+  ropes(s, phone);
   for (const [no, [at, turn]] of CABINS.entries()) s.at(at, turn, () => {
     // Under the windows red, a cream line, over them red again. The windows are open: behind them lies a gangway round the lit middle of the cabin, and who rides in it sits there
-    s.box([-hx, -hy, -hz], [hx, -.22, hz], HULL); s.box([-hx - .03, -.3, -hz - .03], [hx + .03, -.2, hz + .03], CREAM); s.box([-hx, .92, -hz], [hx, hy, hz], HULL);
+    s.box([-hx, -hy, -hz], [hx, -.22, hz], HULL, { skip: 'Y' }); s.box([-hx - .03, -.3, -hz - .03], [hx + .03, -.2, hz + .03], CREAM); s.box([-hx, .92, -hz], [hx, hy, hz], HULL, { skip: 'Y' });
     for (const [turn, half, z] of [[0, hx, hz], [180, hx, hz], [90, hz, hx], [270, hz, hx]] as const) s.at([0, 0, 0], turn, () => {
       const flat = (x0: number, y0: number, x1: number, y1: number, at: number, by: Paint): void => s.quad([x0, y0, at], [x1, y0, at], [x1, y1, at], [x0, y1, at], by), w = half - DEEP, back = z - DEEP;
-      for (let i = 0, n = phone ? 3 : 1; i < ROOM.length; i += n) flat(-w, -.2 + i * .0934, w, -.2 + (i + n) * .0934, back, ROOM[i + (n >> 1)]!); s.box([-w - .2, -.22, back], [w + .2, .02, back + .3], BENCH, { skip: 'zy' }); if (!phone) s.box([-w, .02, back], [w, .3, back + .05], BENCH, { skip: 'zy' }); s.box([-w * .6, .85, back + .1], [w * .6, .9, back + .18], LAMP, { skip: phone ? 'YzxX' : 'Y' });
+      if (phone) cabinLight(s, w, back);
+      else for (let i = 0; i < ROOM.length; i++) flat(-w, -.2 + i * .0934, w, -.2 + (i + 1) * .0934, back, ROOM[i]!);
+      s.box([-w - .2, -.22, back], [w + .2, .02, back + .3], BENCH, { skip: 'zy' }); if (!phone) s.box([-w, .02, back], [w, .3, back + .05], BENCH, { skip: 'zy' }); s.box([-w * .6, .85, back + .1], [w * .6, .9, back + .18], LAMP, { skip: phone ? 'YzxX' : 'Y' });
       // its sheets: ribs pressed into them, soot that ran down from the sill, rust along the lower edge
       if (!phone) for (let x = -half + .45; x < half - .3; x += .56) s.box([x, -hy + .1, z], [x + .045, -.32, z + .022], HULL, { skip: 'z' }); flat(-half, -hy, half, -hy + .09, z + .012, RUST);
       if (!phone) for (let i = 0; i < half * 5; i++) { const x = -half + .12 + i * .39 + (i * 7 % 5) * .03, long = .14 + (i * 5 % 7) * .085; s.quad([x + .02, -.31 - long, z + .012], [x + .045, -.31 - long, z + .012], [x + .075, -.31, z + .012], [x, -.31, z + .012], SOOT); }
@@ -35,13 +64,20 @@ export function cabins(phone = false): Shape {
     });
     for (const [x, z, coat] of [[-1.15, hz - .36, 0], [.95, hz - .36, 1], [-.5, .36 - hz, 1], [1.3, .36 - hz, 2], [hx - .36, .3, 2], [.36 - hx, -.25, 0]].slice(0, phone ? 1 : 6) as [number, number, number][]) rider(s, x, z, COATS[coat]!, phone ? 2 : 1);
     for (const e of [-1, 1]) {
-      for (let i = 0; i <= 5; i += phone ? 5 : 1) { const x = -hx + (i === 5 ? 2 * hx - .07 : i * .87); s.box([x, -.22, e * hz - .035], [x + .07, .95, e * hz + .035], HULL); }
-      s.box([e * hx - .03, -.22, -.05], [e * hx + .03, .95, .05], HULL); s.box([e * (hx + .02) - .03, -.85, -.16], [e * (hx + .02) + .03, -.6, .16], e < 0 ? HEAD : RED); }
+      for (let i = 0; i <= 5; i += phone ? 5 : 1) { const x = -hx + (i === 5 ? 2 * hx - .07 : i * .87); s.box([x, -.22, e * hz - .035], [x + .07, .95, e * hz + .035], HULL, { skip: 'yY' }); }
+      s.box([e * hx - .03, -.22, -.05], [e * hx + .03, .95, .05], HULL, { skip: 'yY' }); s.box([e * (hx + .02) - .03, -.85, -.16], [e * (hx + .02) + .03, -.6, .16], e < 0 ? HEAD : RED, { skip: e < 0 ? 'X' : 'x' }); }
     // the door on the side of the valley, and its step
-    s.box([-.5, -1.32, hz], [.5, .92, hz + .05], CREAM, { skip: 'z', bevel: phone ? 0 : .02 }); s.quad([-.37, .1, hz + .062], [.37, .1, hz + .062], [.37, .5, hz + .062], [-.37, .5, hz + .062], ROOM[4]!); s.quad([-.37, .5, hz + .062], [.37, .5, hz + .062], [.37, .8, hz + .062], [-.37, .8, hz + .062], ROOM[8]!); s.box([-.6, -hy - .06, hz - .1], [.6, -hy + .02, hz + .32], IRON); s.box([-1.7, -hy - .12, -.75], [1.7, -hy, .75], IRON);
+    s.box([-.5, -1.32, hz], [.5, .92, hz + .05], CREAM, { skip: 'z', bevel: phone ? 0 : .02 }); s.quad([-.37, .1, hz + .062], [.37, .1, hz + .062], [.37, .5, hz + .062], [-.37, .5, hz + .062], ROOM[4]!); s.quad([-.37, .5, hz + .062], [.37, .5, hz + .062], [.37, .8, hz + .062], [-.37, .8, hz + .062], ROOM[8]!); s.box([-.6, -hy - .06, hz - .1], [.6, -hy + .02, hz + .32], IRON); s.box([-1.7, -hy - .12, -.75], [1.7, -hy, .75], IRON, { skip: 'Y' });
     // its roof with the eaves, and the arm up to the rope 2.8 m over its middle, with two wheels on it
     s.box([-hx - .18, hy, -hz - .18], [hx + .18, hy + .09, hz + .18], ROOF, { bevel: phone ? 0 : .03 }); s.box([-hx + .25, hy + .09, -hz + .3], [hx - .25, hy + .2, hz - .3], ROOF, { bevel: phone ? 0 : .04, skip: 'y' });
-    for (const e of [-1, 1]) s.tube([[e * 1.1, hy + .15, 0], [e * .3, 2.3, 0], [e * .3, 2.7, 0]], .07, IRON, phone ? 3 : 6); s.box([-.7, 2.4, -.1], [.7, 2.52, .1], IRON); if (!phone) for (const e of [-1, 1]) s.tube([[e * .5, 2.66, -.09], [e * .5, 2.66, .09]], .2, IRON, 10, true);
+    // The rollers follow the local slope while the floor stays level.
+    const t = no === 0 ? .65 : .35, slope = (DROP + BOW * (1 - 2 * t)) / Math.hypot(RUN, ACROSS);
+    s.at([0, 0, 0], Math.atan2(ACROSS, RUN) * 180 / Math.PI - turn, () => {
+      const saddle = (x: number, z: number): V3 => [x, (phone ? 2.82 : 3.08) + x * slope, z];
+      for (const e of [-1, 1]) s.tube([[e * 1.1, hy + .15, 0], [e * .3, 2.3, 0], saddle(e * .3, 0)], .07, IRON, phone ? 3 : 6);
+      s.tube([saddle(-.7, 0), saddle(.7, 0)], .1, IRON, 4, true);
+      if (!phone) for (const e of [-1, 1]) s.tube([saddle(e * .5, -.09), saddle(e * .5, .09)], .2, IRON, 10, true);
+    });
   });
   s.lamps.length = 0; return s;
 }
