@@ -4,6 +4,7 @@ import { Body, Bones } from '../../src/crowd/body';
 import { make } from '../../src/crowd/cut';
 import { nightRoster } from '../../src/crowd/wardrobe';
 import { MAT } from '../../src/hero/geo';
+import { HAND } from '../../src/hero/skeleton';
 import { Bracing } from '../../src/one/coach-pose';
 
 async function rider(index: number, name: string, pose: Body['pose']) {
@@ -37,6 +38,13 @@ it('takes up the strap under the porter’s palm without pulling his feet out of
   }
   const palm = () => d.wp[id.handR].clone().lerp(d.wp[d.rig.finger('R', 2, 0)], .68)
     .sub(d.wp[id.chest]).applyQuaternion(d.wq[id.chest].clone().invert()).add(d.rig.restPos[id.chest]);
+  // The last phalanx shares a joint with the middle one on a resident.
+  const pad = (finger: number) => {
+    const at = d.rig.finger('R', finger, 1), [, middle, last] = HAND.len[finger];
+    return new THREE.Vector3(0, (middle + .64 * last) * d.rig.m.hand / .189, 0)
+      .applyQuaternion(d.wq[at]).add(d.wp[at])
+      .sub(d.wp[id.chest]).applyQuaternion(d.wq[id.chest].clone().invert()).add(d.rig.restPos[id.chest]);
+  };
   const low = palm();
   let rise = 0;
   for (let t = 0; t < 5; t += 1 / 60) {
@@ -44,6 +52,11 @@ it('takes up the strap under the porter’s palm without pulling his feet out of
     const at = palm();
     rise = Math.max(rise, at.y - low.y);
     expect(Math.min(...seam.map(p => p.distanceTo(at)))).toBeLessThan(.036);
+    for (const fingertip of [pad(0), pad(2)]) {
+      const near = seam.reduce((a, b) => a.distanceTo(fingertip) < b.distanceTo(fingertip) ? a : b);
+      expect(near.distanceTo(fingertip)).toBeLessThan(.044);
+      expect(fingertip.z - near.z).toBeGreaterThan(-.012);
+    }
   }
   expect(rise).toBeGreaterThan(.046);
   expect(palm().distanceTo(low)).toBeLessThan(.005);

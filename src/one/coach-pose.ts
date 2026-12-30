@@ -12,6 +12,9 @@ const wrist = new Vector3(), fingers = new Vector3(), elbow = new Vector3();
 const X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 const arm = new Quaternion(), forearm = new Quaternion(), knuckle = new Quaternion();
 const cup = [[0, 0, .22], [0, 1, .2], [2, 0, .14], [2, 1, .53]] as const;
+// Curl the index and middle fingers back over the far edge. The thumb
+// swings under the near edge before bending, so its tip clears the coat.
+const pinch = [[0, 0, -.11], [0, 1, .83], [2, 0, .57], [2, 1, 2.04]] as const;
 
 /** Aim the centre of the palm. The landmarks are on the loose part of
  * the shoulder strap and on the button placket, measured on the two
@@ -21,8 +24,8 @@ function reach(d: Doll, i: number, k: number, lift: number): void {
   const { rig, q, wp, wq } = d, { id } = rig;
   const chest = id.chest, hand = id.handR;
   if (i === 6) {
-    wrist.set(-.016 - .051 * lift, 1.281 + .058 * lift, .158 - .018 * lift);
-    fingers.set(.68, .8, -.06);
+    wrist.set(-.022 - .051 * lift, 1.274 + .058 * lift, .157 - .018 * lift);
+    fingers.set(.617, .775, .142);
   } else if (i === 7) {
     wrist.set(-.01, 1.232, .203);
     fingers.set(.81, .52, -.1);
@@ -33,7 +36,7 @@ function reach(d: Doll, i: number, k: number, lift: number): void {
   }
   wrist.sub(rig.restPos[chest]).applyQuaternion(wq[chest]).add(wp[chest]);
   basis(fingers, Z, palm);
-  if (!i) palm.multiply(twist.setFromAxisAngle(Y, -2.79));
+  if (i === 6 || !i) palm.multiply(twist.setFromAxisAngle(Y, i ? .17 : -2.79));
   palm.premultiply(wq[chest]);
   // The free hand sweeps out around the coat as it comes up from the
   // side. Bending directly across the body takes it through the cloth.
@@ -45,9 +48,11 @@ function reach(d: Doll, i: number, k: number, lift: number): void {
   d.reach('armR', 'foreR', 'handR', wrist, elbow.set(-.67, -1, -.26));
   q[hand].copy(wq[id.foreR]).invert().multiply(palm).slerp(knuckle, 1 - k);
   q[id.armR].slerp(arm, 1 - weight); q[id.foreR].slerp(forearm, 1 - weight);
-  for (const [finger, joint, curl] of cup) {
+  for (const [finger, joint, curl] of i === 6 ? pinch : cup) {
     const at = rig.finger('R', finger, joint);
-    q[at].slerp(knuckle.copy(rig.localQ[at]).multiply(twist.setFromAxisAngle(X, -curl * (i === 6 ? 1.36 : .67))), k);
+    knuckle.copy(rig.localQ[at]);
+    if (i === 6 && !finger && !joint) knuckle.multiply(twist.setFromAxisAngle(Z, -.4));
+    q[at].slerp(knuckle.multiply(twist.setFromAxisAngle(X, -curl * (i === 6 ? 1 : .67))), k);
   }
 }
 
