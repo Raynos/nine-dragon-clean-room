@@ -10,7 +10,7 @@ const locks = [
   [-46, -56, 19, -1, 4], [-43, -46, 24, 1, 5], [-41, -37, 22, 2, 3],
   [-32, -35, 28, -1, 4], [-27, -19, 21, -2, 2],
   [-8, -2, 16, 2, 2], [3, 10, 27, -3, 4], [16, 23, 26, -3, 3],
-  [23, 32, 23, 1, 5], [30, 34, 14, 3, 3], [33, 41, 17, 3, 5],
+  [23, 32, 23, 1, 5], [30, 34, 18, 3, 3], [33, 41, 19, 3, 5],
   [39, 49, 24, 2, 5], [43, 53, 16, 3, 3], [46, 57, 21, 4, 4],
 ];
 
@@ -43,7 +43,10 @@ export function forelock(close: boolean): BufferGeometry {
       const across = j ? rand.range(-.86, .86) : 0;
       const end = j ? rand.range(-.6, .86) : 0;
       const up = j ? rand.range(-2, 8) : 0, lift = rand.range(.8, 2.6);
-      const thick = j ? rand.range(.075, .205) : .49 * width, tint = rand.int(12, 244);
+      const thick = j ? rand.range(.064, .156) : .72 * width, tint = rand.int(12, 244);
+      // Leave a few individual threads just outside a broader lock.
+      // The first four columns on the sheet separate as they taper.
+      const column = j ? 255 : Math.round(255 * (tint % 4) / 7);
       for (let k = 0; k <= sections; k++) {
         const t = k / sections, arc = Math.sin(Math.PI * t);
         const x = x0 + (x1 - x0) * t + bow * arc + width * ((1 - t) * across + t * end);
@@ -56,11 +59,11 @@ export function forelock(close: boolean): BufferGeometry {
         normal.set(x / 65, .26, 1).normalize();
         const first = p.length / 3;
         for (const side of [-1, 1]) {
-          const dx = side * thick * (.05 + .95 * (1 - t ** 1.4));
+          const dx = side * thick * (1 - (j ? .95 : .73) * t ** 1.4);
           p.push(.001 * (x + dx), .001 * y, .001 * (z - dx * x / 64));
           n.push(normal.x, normal.y, normal.z);
           way.push(Math.round(127 * tangent.x), Math.round(127 * tangent.y), Math.round(127 * tangent.z), 127);
-          shade.push(side > 0 ? 255 : 0, Math.round(t * 255), 255, tint);
+          shade.push(side > 0 ? 255 : 0, Math.round(t * 255), column, tint);
           bone.push(1, 0, 0, 0); weight.push(255, 0, 0, 0);
         }
         if (k) idx.push(first - 2, first, first - 1, first, first + 1, first - 1);
