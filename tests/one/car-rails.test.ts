@@ -70,9 +70,12 @@ it.each([['near', 0, 1], ['far', 1, -1]] as const)('is open where the %s leaf ha
 });
 it('sets him back on the roof of the car, wherever that is by then, and not on a ledge he touched on his way down', async () => {
   const place = await yard([floor(-250, 900), { ...floor(246, 3), x: X, z: 77 }]), hero = new Climber(place, { x: 30, y: -249.9, z: 30 }, 0), fight: Fight = new Fight({ level: 1, seed: 3, hero, place, nav: { nearest: (p) => p, path: (_, to) => [to], lineClear: () => true } });
+  const live = () => ({ bodies: place.phys.world.bodies.len(), platforms: place.phys.platforms.size });
+  const before = live();
   const back: { aboard: (() => { at: { x: number; y: number; z: number } } | null) | null } = { aboard: null }, city = { scene: new Scene(), cam: { ease() {} }, hero, fight, back, marks: {}, sound() {}, cue() {}, talk() {}, put() {}, camera: { aspect: 1 } } as unknown as Game, line = new Line(city), goes = (secs: number): void => { for (let t = 0; t < secs; t += M.tick) (city as unknown as { moves(): void }).moves(); };
   line.stands('out'); line.on(true); line.goes('home'); goes(2); const p = line.pose; hero.teleport({ x: p.x, y: p.y + roof + .05, z: p.z }, 0); goes(.2);
   // (off it, on to a ledge 6 m lower, and the car goes on)
   hero.teleport({ x: X, y: 246.03, z: 77 }, 0); hero.grounded = true; goes(3); const now = line.pose, at = toCar(now, back.aboard!()!.at); expect(now.z).toBeGreaterThan(p.z + 1); expect(line.still).toBe(false);
   expect(at.y).toBeCloseTo(roof + .04, 1); expect(Math.abs(at.x)).toBeLessThan(hx - .5); expect(Math.abs(at.z)).toBeLessThan(hz - .5); line.stop();
+  expect(live()).toEqual(before);
 });

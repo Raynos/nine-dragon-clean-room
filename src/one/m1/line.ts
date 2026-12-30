@@ -201,5 +201,16 @@ export class Line {
     paneWeather(this.look.air, dt, intensity);
     this.falls.draw(dt, lit ? 1 - Math.max(0, Math.cos(angle)) : 0, intensity);
   }
-  stop(): void { movingShelter(this.city.scene).clear(); this.on(false); this.rails.stop(); this.look.dispose(); this.look.noise.dispose(); this.group.removeFromParent(); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const r of this.rides.rides) for (const c of r.cars) this.city.fight.phys.world.removeRigidBody(c.body); }
+  stop(): void {
+    movingShelter(this.city.scene).clear();
+    this.on(false);
+    this.rails.stop();
+    this.look.dispose();
+    this.look.noise.dispose();
+    this.group.removeFromParent();
+    this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); });
+    // Each car also owns its landing gates and a platform lookup. The
+    // district can come back many times in the same physics world.
+    for (const ride of [...this.rides.rides]) ride.retire(this.rides);
+  }
 }
