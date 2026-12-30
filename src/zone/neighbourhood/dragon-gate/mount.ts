@@ -127,6 +127,39 @@ export function clip(): THREE.BufferGeometry {
   return g;
 }
 
+/** The red shade over the fruit is behind the paper. A thick silver
+ * print passes much less light than the silk wings. Bake a diffuse term
+ * from this fixed source, with a penumbra behind the middle upright.
+ * The gain also accounts for fill off the canopy and the counter. */
+export function bounce(x: number, down: number): number {
+  // KIOSKS[1] and produceLamp(1), in metres relative to the top edge.
+  const depth = location.x + 15, rise = 252.434-location.y+down;
+  const r2 = depth*depth + rise*rise + x*x;
+  const falloff = Math.max(0,1-r2*r2/2401);
+  const irradiance = 48 * falloff*falloff * depth/(r2*Math.sqrt(r2));
+  const open = smooth(.016,.061,Math.abs(x));
+  return irradiance * (.106 + .050*open);
+}
+
+function transmitted(box: Size): THREE.DataTexture {
+  const w = 40, h = 24;
+  const bytes = new Uint8Array(w*h*4);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const x = ((i+.5)/w-.5)*box.width*scale;
+    const down = (1-(j+.5)/h)*box.height*scale;
+    const light = Math.min(1,bounce(x,down)/2);
+    const p = (j*w+i)*4;
+    bytes[p] = 255*light;
+    bytes[p+1] = 194*light;
+    bytes[p+2] = 135*light;
+    bytes[p+3] = 255;
+  }
+  const map = new THREE.DataTexture(bytes,w,h);
+  map.magFilter = map.minFilter = THREE.LinearFilter;
+  map.needsUpdate = true;
+  return map;
+}
+
 export class Mount {
   readonly root = new THREE.Group();
   private readonly map: THREE.CanvasTexture;
@@ -143,7 +176,7 @@ export class Mount {
     this.map = new THREE.CanvasTexture(canvas);
     this.map.colorSpace = THREE.SRGBColorSpace;
     this.sheet = new THREE.Mesh(paper(box),new THREE.MeshStandardNodeMaterial({
-      map:this.map, roughness:.63, metalness:0,
+      map:this.map, roughness:.61, metalness:0, lightMap:transmitted(box), lightMapIntensity:2,
     }));
     this.sheet.receiveShadow = this.clasp.receiveShadow = true;
     for (const part of [this.sheet,this.clasp]) {
@@ -165,6 +198,7 @@ export class Mount {
 
   stop(): void {
     this.root.removeFromParent();
+    this.sheet.material.lightMap?.dispose();
     this.sheet.material.dispose(); this.sheet.geometry.dispose();
     this.clasp.material.dispose(); this.clasp.geometry.dispose();
     this.map.dispose();

@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { Group } from 'three/webgpu';
-import { border, silver, paper, clip, Mount, location } from '../../src/zone/neighbourhood/dragon-gate/mount';
+import { border, silver, paper, clip, Mount, location, bounce } from '../../src/zone/neighbourhood/dragon-gate/mount';
 
 it.each([[1440,900],[603,1311],[1679,711],[420,420]])('keeps the whole %d by %d photograph and a white edge', (w,h) => {
   const box = border(w,h);
@@ -58,6 +58,15 @@ it('keeps the bright red sparks legible against a dark sky on both kinds of prin
   expect(pixels[5]).toBeLessThan(pixels[4]*.65);
   expect(pixels[9]-pixels[1]).toBeGreaterThan(81);
   expect(pixels[8]).toBeLessThan(pixels[9]*.65);
+});
+
+it('the warm bulb shines through both sides of the print around the centre post', () => {
+  const top = bounce(.117,.018), bottom = bounce(.117,.24), post = bounce(.001,.018);
+  expect(top).toBeGreaterThan(bottom);
+  expect(top).toBeGreaterThan(post);
+  expect(post).toBeGreaterThan(top*.48);
+  expect(bounce(-.117,.018)).toBeCloseTo(top,3);
+  expect(top).toBeLessThan(4);
 });
 
 it('hangs from the same anchor, damps the swing and releases the picture on departure', () => {
