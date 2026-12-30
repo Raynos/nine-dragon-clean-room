@@ -3,6 +3,7 @@
 import type { BossCue } from '../combat/boss';
 import { isRanged } from '../combat/data';
 import type { Fight } from '../combat/fight';
+import { struckSurface } from '../combat/impact';
 import type { Strike } from '../foes/data';
 import type { PlayOpts, SfxId, Vec3 } from './types';
 
@@ -123,8 +124,7 @@ export function fightCues(fight: Fight, out: Speaker): void {
       case 'hit': {
         const h = e.hit;
         if (h.weapon === 'firework' && !h.blocked) break;
-        const family: string = h.foe.kind.family;
-        const steel = family === 'machine', armor = family === 'company' || family === 'visors';
+        const surface = struckSurface(h.foe), steel = surface === 'machine', armor = surface === 'plate';
         const blade = !isRanged(h.weapon) && h.weapon !== 'hook' && h.weapon !== 'drop';
         const main = h.blocked ? 'block' : h.crit ? 'crit' : h.weapon === 'rail-rifle' ? 'thunder_crack' :
           !blade ? 'jian_hit' : steel ? 'hit_metal' : h.weapon === 'guandao' ? 'guandao_hit' :
