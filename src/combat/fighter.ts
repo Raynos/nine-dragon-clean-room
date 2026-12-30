@@ -594,6 +594,10 @@ export class Fighter {
     if (!hit) return;
     a.arc = RULES.elbowArc;
     if (a.checked) return;
+    // On the wind-up side the shortened arc already keeps the steel
+    // clear. A post behind the departing arm cannot ring or claim a
+    // contact that belongs to the wall in front.
+    if (a.weapon === 'jian' && side !== out) return;
     // A post beside his shoulder still restricts his reach. But if it
     // ends behind his wrist, let the edge meet what is in front of it.
     if (a.weapon === 'jian') {
@@ -605,7 +609,7 @@ export class Fighter {
       if (!wrist || Math.abs(wrist.t-hit.t)>.2) return;
     }
     const at = { x:p.x+x*side*hit.t, y, z:p.z+z*side*hit.t };
-    if (a.weapon === 'jian' && out === side) {
+    if (a.weapon === 'jian') {
       // Elbow room sets the arc, but the point touches the wall ahead
       // of him. Use the radius and height of the forward sweep measured
       // on the two rigs. On a short board the elbow contact is all we

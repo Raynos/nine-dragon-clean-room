@@ -135,6 +135,35 @@ describe('melee', () => {
     } finally { r.fight.phys.world.free(); }
   });
 
+  it.each([false,true])('a post on the wind-up side of a cut shortens the arc without ringing behind the blade (eye level %s)', async eyes => {
+    // A left step off the brass lookout left the post 1.125 m off
+    // his left shoulder. At the contact tick his wrist was already
+    // 72 cm forward, and the edge over a metre from that shoulder.
+    const r = await ring({ boxes:[{ ...box(1.325,50.75,-.405,.2,.75,.2), floor:'metal' }] });
+    try {
+      r.fighter.eyeLevel = eyes;
+      r.hand.tap('attack');
+      r.run(.18);
+      expect(r.fighter.act?.arc).toBe(RULES.elbowArc);
+      expect(r.of('clang')).toHaveLength(0);
+    } finally { r.fight.phys.world.free(); }
+  });
+
+  it('a wall on the wind-up side cannot claim the strike from a board in front of the blade', async () => {
+    const r = await ring({ boxes:[
+      { ...box(.9,52,0,.1,2,4), floor:'metal' },
+      { ...box(0,52,-1.2,4,2,.1), floor:'wood' },
+    ] });
+    try {
+      r.hand.tap('attack');
+      r.run(.4);
+      expect(r.of('clang')).toHaveLength(1);
+      const hit = r.of('clang')[0].wall!;
+      expect(hit.at.z).toBeCloseTo(-1.1,3);
+      expect(hit.floor).toBe('wood');
+    } finally { r.fight.phys.world.free(); }
+  });
+
   it('at eye level a free cut follows the view while his feet take the same sidestep', async () => {
     const step = async (eyes:boolean) => {
       const r = await ring({ level:5 });
