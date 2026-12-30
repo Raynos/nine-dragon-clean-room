@@ -24,6 +24,7 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   const shader = b.fragmentShader as string;
   expect(shader.includes('waterline')).toBe(true);
   expect(shader.includes('shorePosition')).toBe(true);
+  expect(shader.includes('ferryImage')).toBe(true);
   expect(shader.includes('textureSample')).toBe(false);
   // The tiny rooms on top are pumps and lift gear. They used to carry
   // the same wall of lit windows as the flats they serve.
@@ -78,7 +79,7 @@ it('keeps the ferries in clear water on both banks of the channel and sends them
   const g = bank.geometry, at = g.getAttribute('iHarbour'), plot = g.getAttribute('iPlot'), turn = g.getAttribute('iTurn');
   expect(turn.itemSize).toBe(4);
   const lanes = new Set<number>();
-  let ferries = 0;
+  let ferries = 0, wheelhouses = 0, flags = 0;
   for (let i = 0; i < turn.count; i++) {
     const velocity = turn.getZ(i);
     if (velocity === 0) continue;
@@ -87,8 +88,19 @@ it('keeps the ferries in clear water on both banks of the channel and sends them
     expect(r - reach).toBeGreaterThan(Math.hypot(256, 256));
     expect(r + reach).toBeLessThan(660 - 90 - 58 - 24);
     if (turn.getW(i) === 1) ferries++;
+    // Each stack is flanked by a small enclosed wheelhouse and an aft
+    // flag. Both must clear the canopy without floating over the lights.
+    const base = at.getY(i) - plot.getY(i) / 2;
+    if (base > 7.5 && plot.getX(i) > 3 && plot.getY(i) > .95) wheelhouses++;
+    if (base > 9 && plot.getZ(i) > 1 && plot.getX(i) < .1) {
+      const along = -at.getX(i) * turn.getY(i) + at.getZ(i) * turn.getX(i);
+      expect(along * velocity).toBeLessThan(0);
+      flags++;
+    }
   }
   expect([...lanes].sort()).toEqual([-1, 1]);
   expect(ferries).toBeGreaterThan(4);
+  expect(wheelhouses).toBe(ferries);
+  expect(flags).toBe(ferries);
   g.dispose(); bank.material.dispose(); day.dispose();
 });

@@ -76,7 +76,8 @@ export class Day {
     const bank: N = (mx_noise_float(at.mul(vec2(0.55, 1.3))) as N).add((mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)) as N).mul(0.5)).mul(this.cloud).mul(0.75).mul(smoothstep(0, 0.07, up)).add(1).max(0.2);
     const base: N = mix(this.zenith, this.skyline, low).mul(bank).add(this.strip.mul(exp(up.mul(-19))).mul(to.mul(0.75).add(0.25)).mul(bank).mul(smoothstep(-0.14, 0, d.y)));
     const hills = withHills(farTowers(base, this.under, this.skyline, this.far, d), this.under, this.skyline, d);
-    return harbour(hills, cameraPosition, d, this.way, this.under, this.skyline, this.far, this.tide).add(this.glow.mul(pow(to, 6).mul(0.55).add(pow(to, 90).mul(1.6))).mul(low.mul(0.8).add(0.2)));
+    const sunset = this.glow.mul(pow(to, 6).mul(0.55).add(pow(to, 90).mul(1.6))).mul(low.mul(0.8).add(0.2));
+    return harbour(hills.add(sunset), cameraPosition, d, this.way, this.under, this.skyline, this.far, this.tide);
   }
   /** TSL: 1 where no sky gets in, 0 in the open */ private shut(open: N): N { return smoothstep(0.02, 0.3, open).oneMinus(); }
   /** TSL: 1 in the city, 0 from 8 m outside it on */

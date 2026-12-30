@@ -62,7 +62,7 @@ function water(v: View, p: N, px: N): N {
   const narrow = smoothstep(.42, .02, abs(fract(projected).sub(.5)));
   const source = signal(floor(projected).mod(PIERS));
   const light = source.mul(smoothstep(190, 6, h)).mul(narrow).mul(rough.mul(1.42).add(.22).max(0)).mul(v.lamps);
-  return wake(sky.add(vec3(1, .53, .25).mul(glow).mul(.72)).add(light), p, rough, v.time, v.sky);
+  return wake(sky.add(vec3(1, .53, .25).mul(glow).mul(.72)).add(light), p, rough, v.time, v.sky, v.d, v.lamps);
 }
 
 /** The gorge has a river of its own which runs past the carriage even
