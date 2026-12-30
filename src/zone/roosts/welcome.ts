@@ -2,6 +2,7 @@ import type { Vec } from '../../core/hook';
 import type { Zone } from '../open';
 import { streetLife } from '../street-life';
 import { Loft, type Disturbance, type Roost } from './flight';
+import { Ring } from './call';
 import { Palm } from './hand';
 
 // An address stamped on a brass ring. He can meet the same racing
@@ -11,6 +12,7 @@ const ring = 'secret/engine-row/nineteen';
 export class Welcome {
   readonly flock: Loft;
   private readonly palm: Palm;
+  private readonly ring: Ring;
   private readonly air: Disturbance;
   private known: boolean;
   private waiting = 0;
@@ -21,6 +23,7 @@ export class Welcome {
   constructor(private readonly o: Zone, readonly site: Roost) {
     this.flock = new Loft(site);
     this.palm = new Palm(o.game.him);
+    this.ring = new Ring(o.audio);
     this.known = streetLife(o.visit).read(ring)?.result === 'won';
     this.air = { at:{...site.at}, speed:0, alarm:0, visible:to=>this.clear(to) };
   }
@@ -59,7 +62,7 @@ export class Welcome {
   private stop(): void {
     const lead=this.flock.birds[0]!;
     if (this.offered && lead.state==='hand') {
-      this.o.game.sound('cage-wings',{...lead.at});
+      if (!this.o.audio) this.o.game.sound('cage-wings',{...lead.at});
       this.release=.18;
     } else this.palm.release();
     this.offered=false;
@@ -87,10 +90,11 @@ export class Welcome {
     if (this.offered && ((this.holding+=dt)>14 || !this.still())) this.stop();
     this.palm.tick(dt);
     if (this.palm.raised && this.offered && lead.state==='rest' && lead.invite()) {
-      game.sound('cage-wings',{...lead.at});
+      if (!this.o.audio) game.sound('cage-wings',{...lead.at});
     }
     const hand=this.offered && lead.state==='hand' ? this.palm.where() : undefined;
     const first=this.flock.tick(dt,this.air,hand);
+    this.ring.tick(dt,lead,this.air);
     if (first) {
       if (this.offered) this.stop();
       if (this.o.audio) this.o.audio.play('wings',{pos:first,volume:.31,pitch:.94,spread:1.2});

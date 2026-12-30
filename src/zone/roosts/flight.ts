@@ -44,6 +44,8 @@ export interface Pigeon {
   /** head turns and downward reach */
   gaze: number;
   peck: number;
+  /** Expansion of the upper crop in a coo. */
+  throat: number;
   size: number;
   coat: number;
   ring: boolean;
@@ -68,6 +70,7 @@ export class Homing implements Pigeon {
   squat = 0;
   gaze = 0;
   peck = 0;
+  throat = 0;
   state: State = 'rest';
   private time = 1;
   private count = 0;
@@ -180,6 +183,7 @@ export class Homing implements Pigeon {
     } else if (!here) this.land();
     else {
       this.rest(dt,visitor);
+      this.yaw = turn(this.yaw,atan2(visitor.x-this.at.x,visitor.z-this.at.z),Math.min(1,dt*8));
       this.squat += .36*(1-ease((this.time-.93)/.17));
     }
   }
