@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
 import { channel } from './kowloon/channel';
 import { HIP, skyline } from './kowloon/streets';
+import { sampleSuns, terraces } from './kowloon/terrace-light';
 import { berthed, hoist, terminalColour, terminals } from './terminal';
 import { If, cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
 import { Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3, vec4 } from '../tsl';
@@ -251,6 +252,24 @@ function blocks(phone: boolean): Offshore[] {
   return all.sort((a, b) => b.x * b.x + b.z * b.z - (a.x * a.x + a.z * a.z) || a.base - b.base);
 }
 
+// Eight solar bearings per lot. Send only the interpolated shadow height
+// and the street's mean obstruction to the fragment shader.
+function shadowLine(sun: N, p: N, world: N) {
+  const a = attribute('iEast', 'vec4').mul(510), b = attribute('iWest', 'vec4').mul(510);
+  const az = atan(sun.x, max(.001, sun.z));
+  const cuts = [a.x, a.y, a.z, a.w, b.x, b.y, b.z, b.w];
+  let line = cuts[0];
+  for (let i = 1; i < cuts.length; i++) {
+    line = mix(cuts[i], line, smoothstep(sampleSuns[i]!.azimuth, sampleSuns[i - 1]!.azimuth, az));
+  }
+  const near = dot(a.add(b), vec4(.125));
+  const data = vec2(line, near).toVarying();
+  const elevation = world.y.sub(p.y.mul(.14));
+  const open = smoothstep(-52, 76, elevation.sub(data.y));
+  const clear = smoothstep(-6, 10, world.y.sub(data.x)).toVar('sunlitFloors');
+  return { open, clear };
+}
+
 /** A single opaque background draw. Put its depth on the far plane after
  * projection. The 900 m camera still sees the far bank with true parallax.
  * Draw it last so a street or a ceiling rejects the hidden pixels before
@@ -268,6 +287,9 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
     style.setXYZW(i, Math.cos(b.turn), Math.sin(b.turn), b.velocity ?? 0, b.part ?? 0);
   });
   g.setAttribute('iHarbour', centre); g.setAttribute('iPlot', size); g.setAttribute('iTurn', style); g.instanceCount = n;
+  const [eastSky, westSky] = terraces(list);
+  g.setAttribute('iEast', new THREE.InstancedBufferAttribute(eastSky, 4, true));
+  g.setAttribute('iWest', new THREE.InstancedBufferAttribute(westSky, 4, true));
   const m = new THREE.MeshBasicNodeMaterial({ fog: false, depthWrite: false });
   m.name = 'harbour, opposite bank';
   const at = attribute('iHarbour', 'vec4'), plot = attribute('iPlot', 'vec4'), turn = attribute('iTurn', 'vec4');
@@ -313,25 +335,30 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const along = normal.z.mul(sun.x).sub(normal.x.mul(sun.z));
   const reveal = smoothstep(.095, .015, abs(abs(bay).sub(.168))).mul(resolve);
   const cheek = smoothstep(-.06, .1, bay.mul(along)).mul(reveal);
-  const tint = mix(vec3(.95, .85, .73), vec3(.52, .69, .73), at.w);
-  const pigment = mix(tint, vec3(.66, .46, .35), step(.88, fract(at.w.mul(37))).mul(.72));
-  const open = smoothstep(0, 120, world.y);
-  const landing = mix(.21, .38, tower).mul(open.mul(.65).add(.46));
+  const tint = mix(vec3(.99, .86, .69), vec3(.47, .69, .71), at.w);
+  const pigment = mix(tint, vec3(.62, .38, .27), step(.78, fract(at.w.mul(37))).mul(.78));
+  const shadowAt = shadowLine(sun,p,world);
+  const open = shadowAt.open.mul(.76).add(smoothstep(0,180,world.y).mul(.24));
+  const landing = mix(.19, .34, tower).mul(open.mul(.87).add(.27));
   const daylight = smoothstep(.05, .75, sun.y);
-  const raking = lit.mul(1.27).add(cheek.mul(.42)).mul(daylight.mul(.74).add(.26));
-  const wall = pigment.mul(under).mul(landing.add(raking));
+  const clearAir = smoothstep(.899, .999, dot(sun,sun));
+  const warm = mix(vec3(1,.436,.21),vec3(1,.94,.84),daylight);
+  const beam = warm.mul(clearAir).mul(shadowAt.clear).mul(daylight.mul(.94).add(.96));
+  const raking = lit.mul(1.04).add(cheek.mul(.44)).mul(beam);
+  const wall = pigment.mul(landing.mul(under).add(raking));
   const grate = smoothstep(.36, .49, q.y).mul(balcony).mul(clear);
-  const shadow = recess.mul(.65).add(stair.mul(clear).mul(.23)).oneMinus();
-  const concrete = wall.mul(grate.mul(.56).oneMinus()).mul(shadow);
+  const shadow = recess.mul(.71).add(stair.mul(clear).mul(.23)).oneMinus();
+  const concrete = wall.mul(grate.mul(.58).oneMinus()).mul(shadow);
   // Blue curtain wall and windows reflect a different part of the sky
   // from every terrace. At grazing angles the glass reflects more light.
   const glint = pow(max(0, dot(ray, sun).add(east.mul(facing).mul(2))), 74);
   const reflection = facing.oneMinus().mul(facing.oneMinus()).mul(.54).add(.10);
   const sky = under.mul(vec3(.46, .77, .94)).mul(open.mul(.71).add(.29));
-  const glass = sky.mul(reflection.add(line.mul(.095))).add(vec3(1, .84, .54).mul(glint).mul(daylight.mul(1.2).add(.24))).toVar('harbourGlass');
+  const glass = sky.mul(reflection.add(line.mul(.095))).add(beam.mul(glint).mul(1.54)).toVar('harbourGlass');
   const glazing = mix(office.mul(.46).add(.27), pane.add(office.mul(pane.oneMinus()).mul(.37)), clear);
   const belt = smoothstep(1.3, .22, abs(fract(y.div(41)).sub(.5)).mul(12)).mul(office).mul(step(.55, fract(at.w.mul(14))));
-  const body = mix(concrete, glass.mul(shadow), glazing.mul(tank.oneMinus())).mul(belt.mul(.47).oneMinus());
+  const crown = step(.1, hip);
+  const body = mix(concrete, glass.mul(shadow), mix(glazing.mul(tank.oneMinus()), .81, crown)).mul(belt.mul(.47).oneMinus());
   // Ground-floor awnings, strips of signs at the quay, and occasional
   // paired vertical lights at the outer edge of a glazed tower.
   const river = signal(plot.w).mul(inland.oneMinus());
@@ -349,12 +376,13 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const painted = hash(dot(floor(p.xz.add(80).div(4)), vec2(1, 337)).add(at.w.mul(8191)));
   const runs = smoothstep(.11, .06, abs(fract(p.z.div(2.1)).sub(.5))).mul(smoothstep(2.2, .85, thick));
   const plate = painted.mul(.20).add(.22).sub(step(.935, painted).mul(.17)).sub(runs.mul(.09));
-  const top = under.mul(pigment).mul(plate.mul(smoothstep(1, 3.6, rim).mul(.48).add(.53)).add(smoothstep(1, .2, rim).mul(.29)));
-  const quay = promenade(mix(body.add(window), top, roof), plot, p, at.y, under, lamps);
+  const top = under.mul(open.mul(.43).add(.33)).add(beam.mul(max(0,sun.y))).mul(pigment)
+    .mul(plate.mul(smoothstep(1, 3.6, rim).mul(.56).add(.41)).add(smoothstep(1, .2, rim).mul(.34)));
+  const quay = promenade(mix(body.add(window.mul(crown.mul(.92).oneMinus())), top, roof), plot, p, at.y, under, lamps);
   const surface = terminalColour(quay, turn.w, at.w, p, plot, sun, normal, under, lamps, tide);
   // The setting sun lights the haze on its own side of the harbour.
   const sunset = pow(max(0, dot(ray, sun)), 8);
-  const through = exp(dist.div(-3420));
+  const through = exp(dist.div(-5620));
   const air = under.mul(.64).add(amber().mul(sunset).mul(lamps).mul(.87));
   // On the far side of the harbour the strike can be almost overhead.
   // Evaluate its direction and inverse square falloff per corner.
