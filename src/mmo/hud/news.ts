@@ -12,7 +12,10 @@ export class News {
   /** the large name of the district he has come into: it stands only as long as the map says so too */
   names(n: Note, place: string): void { this.names_.set(n, place); }
   /** asked once a picture: is it behind him? (Something large that begins in the street may never stand in the list: it goes only with its place) */
-  gone(n: Note, now: number, place: string | null, tasks: readonly Pick<Task, 'name'>[]): boolean {
+  gone(n: Note, now: number, place: string | null, tasks: readonly Pick<Task, 'name'>[], airborne = false): boolean {
+    // He has left the lookout. Keep the discovery in the log and
+    // clear the space just ahead of him for steering and landing.
+    if (airborne && n.type === 'found') return true;
     const own = this.names_.get(n); if (own !== undefined) return place !== null && place !== own;
     const was = n.type === 'task' && n.what === 'new' ? this.told.get(n) : undefined; if (!was) return false;
     if (tasks.some((t) => t.name === (n as { name: string }).name)) { was.listed = true; return false; }

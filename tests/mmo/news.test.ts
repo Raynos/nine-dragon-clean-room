@@ -2,6 +2,16 @@ import { expect, test } from 'vitest';
 import { News } from '../../src/mmo/hud/news';
 import type { Note } from '../../src/mmo/state';
 
+test('a leap clears the discovery across the lens, leaving level changes and contracts alone', () => {
+  const news = new News();
+  const view: Note = { type: 'found', word: 'Viewpoint', name: 'The opening', have: 1, of: 3 };
+  news.tells(view, 2, 'here');
+  expect(news.gone(view, 2.1, 'here', [], false)).toBe(false);
+  expect(news.gone(view, 2.2, 'here', [], true)).toBe(true);
+  expect(news.gone({ type: 'level', level: 9, gives: [] }, 2.2, 'here', [], true)).toBe(false);
+  expect(news.gone({ type: 'task', name: 'One', what: 'done' }, 2.2, 'here', [], true)).toBe(false);
+});
+
 const taken = (name: string): Note => ({ type: 'task', name, what: 'new' }), list = (...all: string[]) => all.map((name) => ({ name }));
 
 test('a contract of the district he has left is not told as new in the next one', () => {

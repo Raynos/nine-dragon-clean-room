@@ -150,7 +150,7 @@ export class Hud {
     this.over.points(g, this.mmo.shows(now.to, hero.pos), now.comes ?? null, this.mmo.shows(followed(this.mmo)?.at ?? null, hero.pos), this.learned, (does) => (this.input.device === 'touch' ? '' : press(does, this.input.device, settings.keys).caps.map((c) => SHORT[c] ?? c).join('+')), [now.to, followed(this.mmo)?.at ?? null].map((at) => (at && !(g.cam.aloft && this.mmo.road(at)) ? this.mmo.metres(at, hero.pos) : null)) as [number | null, number | null], this.mmo.level < SURE);
     this.signs.draw(dt,g,this.mmo,(x,low,half,tall) => this.over.covered(x,low,half,tall),
       this.over.goals,b => this.over.obstructsName(b));
-    this.map.draw(dt, g, now.to); this.drawLog(dt); this.drawNotice(); this.lays(dt);
+    this.map.draw(dt, g, now.to); this.drawLog(dt, !g.hero.grounded); this.drawNotice(); this.lays(dt);
   }
 
   private meters(dt: number, g: Seen): void {
@@ -270,9 +270,9 @@ export class Hud {
     if (n.type !== 'task') return null; const { mmo, fight } = this, q = mmo.quests.find((x) => x.id === mmo.followed && x.kind === 'side' && x.state !== 'done' && x.state !== 'later' && !x.rests && x.name !== n.name), him = fight?.hero.pos;
     return others(n, mmo.quests, this.input.device === 'touch' ? '' : press('log', this.input.device, settings.keys).caps.at(-1) ?? '', q?.at && him ? { name: q.name, far: mmo.metres(q.at, him) } : null);
   }
-  private drawLog(dt: number): void {
+  private drawLog(dt: number, airborne: boolean): void {
     if (this.under && this.stands) { const text = this.after(this.stands); if (text) say(this.under, text); }
-    this.clock += dt; const old = (n: Note): boolean => this.news.gone(n, this.clock, this.mmo.area?.id ?? null, this.mmo.tasks); this.toasts = this.toasts.filter((n) => !old(n)); if (this.stands && old(this.stands)) this.toastLeft = Math.min(this.toastLeft, 0);
+    this.clock += dt; const old = (n: Note): boolean => this.news.gone(n, this.clock, this.mmo.area?.id ?? null, this.mmo.tasks, airborne); this.toasts = this.toasts.filter((n) => !old(n)); if (this.stands && old(this.stands)) this.toastLeft = Math.min(this.toastLeft, 0);
     if (this.calm === 0) this.toastLeft = Math.min(this.toastLeft, 0); /* (one that stands there goes as somebody comes at him) */ if ((this.toastLeft -= dt) > 0) return; if (this.toastLeft > -0.5) { this.toast.classList.remove('on'); this.stands = null; this.mmo.banner = false; return; } /* (nothing large while somebody is after him, and for two seconds after: the log has it at once) */ if (this.calm < 2) return;
     // (and what had to wait long is no news any more, but a new level)
     let n = this.toasts.shift(); while (n && n.type !== 'level' && this.clock - (this.since.get(n) ?? this.clock) > STALE) n = this.toasts.shift(); if (!n) return;
