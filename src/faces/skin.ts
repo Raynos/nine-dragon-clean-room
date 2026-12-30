@@ -56,9 +56,13 @@ function makeSkin(clay: boolean): THREE.Material {
   const at = eyes[0], spot = (x: N, y: N, wide: number, high: number): N => smoothstep(1, .15, length(vec2(abs(p.x).sub(x).div(wide), p.y.sub(y).div(high)))).mul(smoothstep(-55, -25, p.z));
   const between = at.y.add(seam.y).div(2), blood = max(spot(at.x.add(8), between, 26, 22), spot(0, between.sub(5), 17, 18), spot(0, chin.y.add(8), 17, 14).mul(.6)), cool = smoothstep(at.x.add(14), at.x.add(40), abs(p.x)).mul(smoothstep(-70, -45, p.z)).mul(smoothstep(chin.y.sub(25), chin.y, p.y));
   colour = colour.mul(mix(vec3(1), vec3(1.07, .93, .90), blood.mul(blotch.mul(.28).add(.55)))).mul(mix(vec3(1), vec3(1.03, 1.01, .93), spot(0, at.y.add(42), 48, 26).mul(.7))).mul(mix(vec3(1), vec3(.93, .97, 1.0), cool.mul(.8)));
-  // pores and small vessels: tone and shine change from one millimetre to the next
-  const small = mx_noise_float(p.mul(vec3(1.7, 1.5, 1.7))), next = mx_noise_float(p.mul(.62).add(4)), vessels = mx_noise_float(p.mul(.24).add(17));
-  colour = colour.mul(small.mul(.11).add(next.mul(.09)).mul(grain).add(1)).mul(mix(vec3(1), vec3(1.05, .94, .92), smoothstep(-.25, .55, vessels).mul(grain)));
+  // A pore is about half a millimetre across. Average each band as soon as it
+  // gets smaller than a pixel, including on the cheek turning away from us.
+  // The colour and oil must agree or the highlights still crawl as we move.
+  const mm = max(length(t.dFdx(p)), length(t.dFdy(p))).toVar('skinFootprint');
+  const pores = smoothstep(.16, .72, mm).oneMinus(), specks = smoothstep(.45, 1.8, mm).oneMinus(), veins = smoothstep(1.2, 4.8, mm).oneMinus();
+  const small = mx_noise_float(p.mul(vec3(1.7, 1.5, 1.7))).mul(pores), next = mx_noise_float(p.mul(.62).add(4)).mul(specks), vessels = mx_noise_float(p.mul(.24).add(17));
+  colour = colour.mul(small.mul(.11).add(next.mul(.09)).mul(grain).add(1)).mul(mix(vec3(1), vec3(1.05, .94, .92), smoothstep(-.25, .55, vessels).mul(grain).mul(veins)));
   const coarse = small.mul(.10).add(next.mul(.07)).add(.07).mul(grain); m.less = grain.mul(.5).oneMinus();
   const grime = smoothstep(.05, .75, mx_noise_float(p.mul(vec3(.05, .032, .05)).add(9)).mul(.55).add(mx_noise_float(p.mul(.21)).mul(.3)).add(float(1).sub(open).mul(.8))).mul(today.dirt);
   colour = mix(colour, colour.mul(vec3(.60, .49, .40)), grime.mul(.62));
@@ -78,16 +82,18 @@ function makeSkin(clay: boolean): THREE.Material {
   const x = abs(p.x), brow = smoothstep(14, 30, p.y).mul(smoothstep(52, 30, x)), ridge = smoothstep(15, 6, x).mul(smoothstep(-52, -44, p.y)).mul(smoothstep(12, 0, p.y)), damp = max(brow, ridge).mul(max(today.wet.sub(.35), 0)).mul(1.6);
   // single drops standing on the skin, a few on the brow and the cheeks
   const cell = floor(p.xy.div(7.5)), any = (k: number): N => fract(sin(cell.x.mul(12.99).add(cell.y.mul(78.23)).add(k)).mul(4375.85)), away = p.xy.div(7.5).sub(cell).sub(vec2(any(1).mul(.6).add(.2), any(2).mul(.6).add(.2))).mul(7.5).mul(vec2(1, .8)), big = any(3).mul(.55).add(.5);
-  const drop = smoothstep(1, .72, length(away).div(big)).mul(step(.62, any(4))).mul(smoothstep(-5, 8, p.z)).mul(smoothstep(-75, -55, p.y)).mul(smoothstep(10, 22, abs(p.y.add(8)))).mul(today.drops);
-  const pearl = smoothstep(.52, .60, mx_noise_float(p.mul(vec3(.9, .55, .9))).mul(.5).add(.5));
-  m.roughnessNode = clamp(fine.b.add(coarse).sub(today.wet.mul(.10)).add(grime.mul(.12)).sub(damp.mul(.12)).sub(max(brow, ridge).mul(.07)).add(cool.mul(.05)).sub(drop.mul(.5)), .08, 1);
+  const drop = smoothstep(1, .72, length(away).div(big)).mul(step(.62, any(4))).mul(smoothstep(-5, 8, p.z)).mul(smoothstep(-75, -55, p.y)).mul(smoothstep(10, 22, abs(p.y.add(8)))).mul(today.drops).mul(specks);
+  const pearl = mix(.4, smoothstep(.52, .60, mx_noise_float(p.mul(vec3(.9, .55, .9))).mul(.5).add(.5)), specks);
+  // The missing normal variation spreads the specular lobe at a distance.
+  const spread = specks.oneMinus().mul(.035);
+  m.roughnessNode = clamp(fine.b.add(coarse).add(spread).sub(today.wet.mul(.10)).add(grime.mul(.12)).sub(damp.mul(.12)).sub(max(brow, ridge).mul(.07)).add(cool.mul(.05)).sub(drop.mul(.5)), .08, 1);
   m.metalness = 0; m.ior = 1.4;
-  const slope = fine.rg.sub(.5).div(.7).mul(drop.oneMinus()).sub(away.div(big).mul(drop).mul(.75).mul(vec2(1, -1)));
+  const slope = fine.rg.sub(.5).div(.7).mul(mix(.72, 1, specks)).mul(drop.oneMinus()).sub(away.div(big).mul(drop).mul(.75).mul(vec2(1, -1)));
   m.normalNode = normalMap(vec3(slope.negate(), 1).mul(.5).add(.5));
   const shade = max(open, .08);
   m.specularIntensityNode = shade.mul(hairy.mul(.55).oneMinus());
   m.clearcoatNode = today.wet.mul(mix(.45, 1, pearl)).add(damp.mul(.8)).add(drop).mul(smoothstep(.62, .34, fine.b)).mul(shade).mul(hairy.mul(.8).oneMinus());
-  m.clearcoatRoughnessNode = mix(mix(.26, .17, damp), .05, drop);
+  m.clearcoatRoughnessNode = mix(mix(.26, .17, damp).add(spread), .05, drop);
   m.aoNode = pow(shade, 1.15);
   // light comes through the ears alone. The mask also calls lids, lips and cheeks thin, since the hollows of the eyes and the mouth
   // lie behind them; but behind those is the rest of the head, and no lamp shines through that
