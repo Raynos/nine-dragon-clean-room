@@ -44,8 +44,21 @@ const BODIES = Object.entries(import.meta.glob<readonly Row[]>('./bodies/*/*.jso
 export const SHAPES = import.meta.glob<Shapes>('../../districts/*/shapes.ts', { eager: true, import: 'shapes' });
 /** in the city's metres. (Ten districts reckon in their own, and all their houses, railings and boards lay in a heap at 0, 0, 0: from Mrs Yiu's platform the arrow led down the shaft, 24 December) */
 export const placed = ({ at = { x: 0, y: 0, z: 0 }, ground }: Pick<Drawn, 'at' | 'ground'>): Solid[] => ground.solids.filter((b) => !b.edge).map((b) => ({ ...b, x: b.x + at.x, y: b.y + at.y, z: b.z + at.z }));
-let drawn: Solid[] | undefined;
-const setIn = (): Solid[] => drawn ??= EVERY.filter((c) => c.open).flatMap(({ id }) => { const s = SHAPES[`../../districts/${id}/shapes.ts`]?.({ phone: false }); return s ? placed(withRooms(s, ROOMS.filter((r) => r.group === id))) : []; });
+/** A bridge, the station and a hoist extend more than a cell from their cards. Always take them. For every other card even its furthest solid plus the 3 m apron fits within one cell of its box (solids-in-place.test.ts). */
+export const SPANS: ReadonlySet<string> = new Set(['dragon-gate', 'station-road', 'lantern-hoist']);
+const drawn = new Map<string, Solid[]>();
+function setIn(round: ReadonlySet<CellId>): Solid[] {
+  const touches = (box: Box): boolean => {
+    for (const { i, k, lo, hi } of columns([box])) for (let j = lo; j <= hi; j++) if (round.has(`${i},${j},${k}`)) return true;
+    return false;
+  };
+  return EVERY.filter((c) => c.open && (SPANS.has(c.id) || touches(c.box))).flatMap(({ id }) => {
+    const was = drawn.get(id); if (was) return was;
+    const s = SHAPES[`../../districts/${id}/shapes.ts`]?.({ phone: false });
+    const solids = s ? placed(withRooms(s, ROOMS.filter((r) => r.group === id))) : [];
+    drawn.set(id, solids); return solids;
+  });
+}
 /** what is baked: the first part, and every district that has a card, whether open, closed or still waiting */
 export const OPEN: readonly Column[] = columns([...FIRST, ...EVERY.flatMap(wide)]);
 
@@ -55,7 +68,7 @@ export async function standing(file: Packed, open: readonly Column[]): Promise<P
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));
-  for (const own of OWN) phys.addStatic(hollowed(own.floors())); for (const rows of BODIES) phys.addStatic(hollowed(rows)); phys.addStatic(setIn());
+  for (const own of OWN) phys.addStatic(hollowed(own.floors())); for (const rows of BODIES) phys.addStatic(hollowed(rows)); phys.addStatic(setIn(round));
   phys.refreshQueries(); return phys;
 }
 /** The floors of these columns, without the gates between them: several processes can each feel some */
