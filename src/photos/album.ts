@@ -11,13 +11,17 @@ export interface Photograph {
   readonly height: number;
   readonly blob: Blob;
   readonly subject?: Subject;
+  /** A single physical print. The JPEG stays with the negative. */
+  readonly paper?: { readonly exposure: number; readonly given?: number };
 }
 export type Receipt = 'kept' | 'session' | 'full';
 
+type Edit = (current: Photograph) => Photograph | null;
 interface Store {
   all(): Promise<Photograph[]>;
   insert(photo: Photograph, space: number): Promise<boolean>;
   remove(id: string): Promise<void>;
+  change(id: string, edit: Edit): Promise<Photograph | null>;
 }
 
 const usable = (p: Photograph): boolean => p && typeof p.id === 'string' &&
@@ -28,6 +32,8 @@ export class Album {
   private readonly memory = new Map<string, Photograph>();
   private earlier: Photograph[] = [];
   private pending = Promise.resolve();
+  private version = 0;
+  get revision(): number { return this.version; }
 
   constructor(private readonly store: Store | null) {}
 
@@ -59,21 +65,44 @@ export class Album {
         try {
           if (!await this.store.insert(photo, EXPOSURES - this.memory.size)) return 'full';
           this.earlier.push(photo);
+          this.version++;
           return 'kept';
         } catch { await this.refresh(); }
       }
       if (this.earlier.length + this.memory.size >= EXPOSURES) return 'full';
       this.memory.set(photo.id, photo);
+      this.version++;
       return 'session';
     });
+  }
+
+  private paper(id: string, edit: Edit): Promise<Photograph | null> {
+    return this.run(async () => {
+      const use: Edit = p => usable(p) && p.id === id && p.subject === 'swallows' && !p.paper?.given ? edit(p) : null;
+      const here = this.memory.get(id);
+      const next = here ? use(here) : await this.store?.change(id,use);
+      if (!next) return null;
+      if (here) this.memory.set(id,next);
+      else this.earlier = this.earlier.map(p => p.id === id ? next : p);
+      this.version++;
+      return next;
+    });
+  }
+
+  wash(id: string, exposure: number): Promise<Photograph | null> {
+    return this.paper(id, p => exposure >= 0 && exposure <= 1 ? { ...p, paper:{ exposure } } : null);
+  }
+
+  present(id: string): Promise<Photograph | null> {
+    return this.paper(id, p => p.paper ? { ...p, paper:{ ...p.paper, given:Date.now() } } : null);
   }
 
   temporary(id: string): boolean { return this.memory.has(id); }
 
   remove(id: string): Promise<void> {
     return this.run(async () => {
-      if (this.memory.delete(id)) return;
-      await this.store?.remove(id);
+      if (!this.memory.delete(id)) await this.store?.remove(id);
+      this.version++;
       this.earlier = this.earlier.filter(p => p.id !== id);
     });
   }
@@ -112,6 +141,15 @@ export const album = new Album({
     const n = s.count();
     n.onsuccess = () => { if (n.result < space) s.add(photo); };
     return () => n.result < space;
+  }),
+  change: (id, edit) => transaction('readwrite', s => {
+    // Re-read in the same transaction so another tab's deletion wins.
+    let changed: Photograph | null = null;
+    const r = s.get(id);
+    r.onsuccess = () => {
+      if (r.result && (changed = edit(r.result))) s.put(changed);
+    };
+    return () => changed;
   }),
   remove: id => transaction('readwrite', s => {
     s.delete(id);
