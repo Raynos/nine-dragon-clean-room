@@ -134,8 +134,10 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
       { g: basket(z > 0 ? 11 : 47).translate(0, 0, z), c: CANE, rough: .84 },
       { g: new THREE.CylinderGeometry(.16, .15, .018, 20).translate(0, -.893, z), c: hex(0x56371b) },
       { g: new THREE.TorusGeometry(.213, .014, 5, 24).rotateX(Math.PI / 2).translate(0, -.7, z), c: hex(0x815126) },
-      { g: new THREE.CircleGeometry(0.205, 14).rotateX(-Math.PI / 2).translate(0, -0.696, z), c: hex(z > 0 ? 0x1c2a12 : 0x3a1c08) },
-      ...(z > 0 ? [[0, 0], [0.12, 0.03], [-0.05, 0.12], [-0.12, -0.03], [0.04, -0.12]].flatMap(([x, d], i) => laid(greens(i + 1, 0.115), x!, i ? -0.725 : -0.69, z + d!, 0.8)) : laid(fruit('orange', 2, 0.205, 0.042), 0, -0.71, z)),
+      { g: new THREE.CircleGeometry(.205, 20).rotateX(-Math.PI / 2).translate(0, -.737, z), c: hex(z > 0 ? 0x15250c : 0x291502) },
+      ...(z > 0 ? [[0, 0], [.12, .03], [-.05, .12], [-.12, -.03], [.04, -.12]].flatMap(([x, d], i) =>
+        laid(greens(i + 1, i ? .128 : .14), x!, i ? -.703 : -.66, z + d!, .57))
+        : laid(fruit('orange', 2, .205, .042, 7), 0, -.695, z, .43)),
     ]),
   ],
   // a bamboo cage with a dome and a hook, and a yellow bird on its perch. (Its bars are thicker than real ones, dark, and few: at 8 m two thin pale ones side by side are a haze)

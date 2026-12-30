@@ -47,13 +47,32 @@ export function basket(seed: number): BufferGeometry {
       const width = .149 + .067 * t + .007 * Math.sin(Math.PI * t);
       for (let i = 0; i < skin.count; i++) {
         const a = TAU * i / skin.count, front = (row + i) % 2 === 0;
-        const r = width + rise + (front ? .0018 : -.0018) + .0015 * Math.sin(a * 5 + seed);
+        // The two courses meet on a common edge even where the weave reverses.
+        const r = width + rise + (rise > 0 ? front ? .0018 : -.0018 : 0) + .0015 * Math.sin(a * 5 + seed);
         const y = -.9 + .2 * t + .0018 * Math.sin(3 * a + seed + t * 2);
         const k = dye * shade * stain * (front ? 1.1 : .71) * (.85 + .29 * hash2(seed, row, i));
         skin.point(r * Math.sin(a), y, r * Math.cos(a), straw, k);
       }
       if (part) skin.join();
     }
+  }
+  // Every third stay is wider and takes a rope. It bends over the rolled lip.
+  for (let i = 0; i < 9; i++) {
+    const a = .4 + TAU * i / 9, broad = i % 3 === 0, half = broad ? .04 : .024;
+    const start = skin.p.length / 3;
+    const band = (r: number, y: number, k: number): void => {
+      const b = skin.p.length / 3;
+      for (const edge of [a - half, a + half]) skin.point(r * Math.sin(edge), y, r * Math.cos(edge), broad ? rind : straw, k);
+      if (b > start) skin.index.push(b - 2, b - 1, b, b, b - 1, b + 1);
+    };
+    for (let j = 0; j < 10; j++) {
+      const t = j / 10, proud = broad || j % 2;
+      band(.149 + .067 * t + .007 * Math.sin(Math.PI * t) + (proud ? .006 : -.001), -.9 + .2 * t, (proud ? 1 : .32) * (.66 + .44 * hash2(seed, i, j)));
+    }
+    band(.228, -.703, .83);
+    band(.221, -.686, 1.19);
+    band(.207, -.685, 1);
+    band(.198, -.707, .55);
   }
   return skin.finish();
 }

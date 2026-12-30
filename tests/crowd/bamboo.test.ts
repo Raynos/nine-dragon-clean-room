@@ -10,6 +10,7 @@ it('weaves both carriers in the existing pole draw and seats the ties on the bow
   expect(p.count / 3).toBeLessThan(9000);
   for (const end of [-.74, .74]) {
     const shades = new Set<number>(), courses = new Set<number>();
+    const stays = new Set<number>();
     let binding = 0;
     for (let i = 0; i < p.count; i++) {
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i), radial = Math.hypot(x, z - end);
@@ -18,9 +19,12 @@ it('weaves both carriers in the existing pole draw and seats the ties on the bow
         courses.add(Math.round(y * 1000));
       }
       if (Math.abs(z - end) < .019 && y + bow(z) > .017) binding++;
+      const a = Math.atan2(x, z - end) - .4;
+      if (radial > .216 && y > -.723 && y < -.716 && Math.cos(9 * a) > .92) stays.add((9 + Math.round(9 * a / (2 * Math.PI))) % 9);
     }
     expect(courses.size).toBeGreaterThan(16);
     expect(shades.size).toBeGreaterThan(60);
     expect(binding).toBeGreaterThan(5);
+    expect(stays.size).toBe(9);
   }
 });
