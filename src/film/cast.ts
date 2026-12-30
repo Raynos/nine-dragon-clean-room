@@ -153,7 +153,15 @@ export class RealPerson {
       const turn = this.turn[id.handR].clone().slerp(own.clone().multiply(palm), reach);
       const point = this.at[id.handR].clone().lerp(local(wrist), reach);
       const elbow = V(-.55, -.8, -.55).lerp(V(0, -1, 0).applyQuaternion(turn), .8 * Math.sin(reach * Math.PI / 2));
+      // Lifting the wrist to the brim does not mean lifting the whole
+      // elbow past her eyes. It travels forward and opens underneath.
+      if (this.touch.low) elbow.lerp(V(-.35, .05, .72), this.touch.low);
       this.limb(id.armR, id.foreR, id.handR, point, elbow, turn);
+      if (this.touch.loose) {
+        const fore = this.at[id.handR].clone().sub(this.at[id.foreR]).normalize();
+        const along = V(0, 1, 0).applyQuaternion(turn), bend = along.angleTo(fore);
+        if (bend > .91) this.set(id.handR, Q().setFromAxisAngle(along.cross(fore).normalize(), (bend - .91) * this.touch.loose).multiply(turn));
+      }
       for (const { joint, q } of fingers) S.localQ[joint].slerp(q, reach);
     }
   }

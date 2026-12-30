@@ -1,4 +1,4 @@
-import { type Mesh, type SkinnedMesh, Matrix4, Triangle, Vector3 } from 'three/webgpu';
+import { type Mesh, type SkinnedMesh, Matrix4, Ray, Triangle, Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { smooth } from '../../src/core/rng';
 import { ZHEN } from '../../src/duel/body';
@@ -32,7 +32,7 @@ it('puts two pads under the brim and the thumb against the fold through the whol
   const digits = [0, 1, 2].map(f => [0, 1, 2].map(k => rig.finger('R', f, k)));
   const pad = Array.from({ length: position.count }, (_, i) => digits.findIndex(ids => ids.includes(skinIndex.getX(i))));
   const p = new Vector3(), q = new Vector3();
-  let bend = 0, most = 0, checks = 0;
+  let bend = 0, most = 0, checks = 0, clear = Infinity;
   for (let i = -22; i < 33; i++) {
     const t = STRAIGHT + i / 30;
     ho.askew = 1 - smooth(STRAIGHT, STRAIGHT + .3, t);
@@ -42,6 +42,15 @@ it('puts two pads under the brim and the thumb against the fold through the whol
     const up = new Vector3(0, 1, 0).transformDirection(wrist.matrixWorld);
     bend = Math.max(bend, up.angleTo(wrist.getWorldPosition(p).sub(fore.getWorldPosition(q))));
     if (i < 0 || i > 10 || i % 2) continue;
+    for (const aspect of [1.6, 402 / 874]) {
+      const lens = new Vector3().copy(score.lens(t, { ...live, aspect }).eye);
+      const shoulder = bones[rig.id.armR].getWorldPosition(new Vector3());
+      const elbow = fore.getWorldPosition(new Vector3()), hand = wrist.getWorldPosition(new Vector3());
+      for (const eye of [rig.id.eyeL, rig.id.eyeR]) {
+        const ray = new Ray(lens, bones[eye].getWorldPosition(p).sub(lens).normalize());
+        clear = Math.min(clear, ray.distanceSqToSegment(shoulder, elbow), ray.distanceSqToSegment(elbow, hand));
+      }
+    }
     const local = new Matrix4().copy(lid.matrixWorld).invert().multiply(skin.matrixWorld);
     const gap = digits.map(() => Infinity);
     pad.forEach((f, v) => {
@@ -59,6 +68,7 @@ it('puts two pads under the brim and the thumb against the fold through the whol
   expect(checks).toBe(6);
   expect(most).toBeLessThan(.0014);
   expect(bend).toBeLessThan(1.12);
+  expect(Math.sqrt(clear)).toBeGreaterThan(.105);
   expect(fit(STRAIGHT + 1.1)).toBeUndefined();
 });
 

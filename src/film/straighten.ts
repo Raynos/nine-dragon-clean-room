@@ -31,6 +31,9 @@ export interface Touch {
   palm: Quaternion;
   fingers: { joint: number; q: Quaternion }[];
   reach: number;
+  /** Outside of the elbow clears the brim. The hand can relax as it comes back. */
+  low?: number;
+  loose?: number;
 }
 
 /** Called after Ho has taken his pose and before Zhen takes hers. */
@@ -51,6 +54,8 @@ export function straighten(ho: Hero, zhen: Hero) {
     const when = t - STRAIGHT;
     if (t < AT_HATCH || when >= 1.01) return;
     const k = smooth(-.56, -.06, when);
+    hold.low = lift.low = smooth(-.6, -.035, when) * smooth(.9, .33, when);
+    hold.loose = smooth(.4, .54, when) * smooth(.99, .79, when);
     if (k) {
       hold.reach = smooth(1.01, .4, when);
       hat.updateWorldMatrix(true, false);
