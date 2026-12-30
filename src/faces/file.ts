@@ -42,7 +42,7 @@ export interface HeadFile {
   /** long hair: joints from the head down (mm), and how thick the hair is round each */
   chains: { joints: [number, number, number][]; fat: number[]; swing?: number[]; front?: number }[];
 }
-export interface Head { file: HeadFile; data: Record<string, ArrayBuffer>; color: THREE.Texture; detail: THREE.Texture; mask: THREE.Texture; teeth: THREE.Texture; locks: THREE.Texture; diction?: boolean }
+export interface Head { file: HeadFile; data: Record<string, ArrayBuffer>; color: THREE.Texture; detail: THREE.Texture; mask: THREE.Texture; teeth: THREE.Texture; locks: THREE.Texture; cane?: THREE.Texture; diction?: boolean }
 
 const urls = import.meta.glob<string>('./heads/**/*.{json,bin,webp,ktx2}', { query: '?url', import: 'default', eager: true });
 const url = (path: string): string => { const u = urls[`./heads/${path}`]; if (!u) throw new Error(`No such file: heads/${path}`); return u; };
@@ -77,18 +77,19 @@ async function fetched(path: string, colour: boolean): Promise<THREE.Texture> {
 export function readHead(name: string, sizes: string[]): Promise<Head> {
   const key = [name, ...sizes].join(); let one = read.get(key);
   if (!one) { one = load(name, sizes); read.set(key, one); one.catch(() => read.delete(key)); } // (a second body with the same head shares its files and pictures)
-  return one.then(async (h) => { /* (off the card since: back before he shows his face) */ await Promise.all([h.color, h.detail, h.mask].map((t) => whole(t).catch(() => undefined))); return h; });
+  return one.then(async (h) => { /* (off the card since: back before he shows his face) */ await Promise.all([h.color, h.detail, h.mask, h.cane].map((t) => t && whole(t).catch(() => undefined))); return h; });
 }
 const read = new Map<string, Promise<Head>>();
 async function load(name: string, sizes: string[]): Promise<Head> {
   const size = sizes.includes('close') && !PHONE ? '' : '-half';
   const get = async (f: string): Promise<Response> => { const r = await fetch(url(`${name}/${f}`)); if (!r.ok) throw new Error(`${f}: ${r.status}`); return r; };
   const info = get('head.json').then((r) => r.json() as Promise<HeadFile>);
-  const [file, bins, color, detail, mask, teeth, locks] = await Promise.all([
+  const [file, bins, color, detail, mask, teeth, locks, cane] = await Promise.all([
     info, Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()).then(unpack))),
     picture(`${name}/color${size}.ktx2`, true), picture(skinOf(name, `detail${size}`), false), picture(`${name}/mask${size}.ktx2`, false), picture(`${name}/teeth.webp`, true), info.then((f) => picture(f.cards ? 'cards.webp' : 'locks.webp', false)),
+    name === 'ren-tao' ? picture(`${name}/cane${size}.ktx2`, false) : undefined,
   ]);
-  return { file, data: Object.fromEntries(sizes.map((f, i) => [f, bins[i]])), color, detail, mask, teeth, locks,
+  return { file, data: Object.fromEntries(sizes.map((f, i) => [f, bins[i]])), color, detail, mask, teeth, locks, cane,
     diction: (name === 'ho' || name === 'officer') && !file.moves.includes('mouthPucker') };
 }
 

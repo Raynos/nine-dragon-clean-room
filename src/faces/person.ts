@@ -127,8 +127,8 @@ export class Person {
     if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
     if (look.hat) {
       // both hats are there from the start, in one material: changing them costs nothing
-      const cane = this.cane = new Cane(look.wet);
-      const m = hatMaterial(HAT, cane.wet), hats = [HAT, WHOLE].map((shape) => {
+      const cane = this.cane = new Cane(look.wet, this.hat);
+      const m = hatMaterial(HAT, cane.wet, head.cane!), hats = [HAT, WHOLE].map((shape) => {
         const one = new THREE.Group(), hat = new THREE.Mesh(hatGeometry(shape, cut), m); hat.castShadow = hat.receiveShadow = true;
         one.add(hat);
         if (cut !== 'far') { const mesh = drops(shape); cane.beads.push(mesh); one.add(mesh); }
@@ -150,12 +150,16 @@ export class Person {
   static async load(name: string, o: Options = {}): Promise<Person> { const head = await readHead(name, !o.size || o.size === 'close' ? ['close', 'hair'] : [o.size]); return new Person(head, lookOf(name, head.file), o); }
 
   /** his hat as it was before the cut, or with the piece gone */
-  whole(yes: boolean): void { const [cut, whole] = this.hat.children; if (whole) { cut.visible = !yes; whole.visible = yes; } }
+  whole(yes: boolean): void {
+    const [cut, whole] = this.hat.children;
+    if (whole) { cut.visible = !yes; whole.visible = yes; }
+    if (this.cane) this.cane.shape = yes ? WHOLE : HAT;
+  }
   private piece: THREE.Group | null = null;
   /** the piece out of his hat, standing in the world where it was cut, about its own middle; always the same one, put back there */
   slice(): THREE.Group {
     if (!this.piece) {
-      const g = sliceGeometry(HAT), mesh = new THREE.Mesh(g, hatMaterial(HAT, this.cane?.wet ?? this.today.wet)); g.computeBoundingBox(); g.boundingBox!.getCenter(mesh.position).negate();
+      const g = sliceGeometry(HAT), mesh = new THREE.Mesh(g, hatMaterial(HAT, this.cane?.wet ?? this.today.wet, this.face.head.cane!)); g.computeBoundingBox(); g.boundingBox!.getCenter(mesh.position).negate();
       mesh.castShadow = mesh.receiveShadow = true; this.piece = new THREE.Group().add(mesh); // (its weave is drawn from where it lay in the hat, so the points stay as they are)
     }
     const { piece } = this, mid = piece.children[0].position.clone().negate();

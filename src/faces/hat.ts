@@ -4,15 +4,13 @@ import * as THREE from 'three/webgpu';
 import { t, type N } from './tsl';
 import type { Size } from './eyes';
 
-const { abs, atan, attribute, clamp, float, floor, fract, length, max, mix, mod, mx_noise_float, normalize, positionGeometry, smoothstep, sqrt, step, transformNormalToView, vec3 } = t;
+const { atan, attribute, clamp, length, mix, mx_noise_float, normalize, positionGeometry, smoothstep, step, transformNormalToView, vec3 } = t;
 
 export interface HatShape { radius: number; rise: number; cut: number; wide: number; deep: number }
 export const HAT: HatShape = { radius: .232, rise: .128, cut: .21, wide: .066, deep: .033 };
 /** the same hat before anybody cut it */
 export const WHOLE: HatShape = { ...HAT, deep: 0 };
 const RIM = .0056;
-/** the strips lie straight on the cone laid flat: each just touches a circle round the point. Two rows of them, joined under a hoop */
-const ROWS = { hoop: .150, outer: { touch: .150 * .93, many: 46 }, inner: { touch: .052, many: 22 } }, HALF = .0036;
 
 const rough = (a: number, s: number): number => Math.sin(a * 91 + s) * .5 + Math.sin(a * 223 + s * 2.1) * .3 + Math.sin(a * 517 + s * 3.7) * .2;
 /** how deep the edge is cut at an angle round the hat (m) */
@@ -97,54 +95,56 @@ export function hatGeometry(h: HatShape, size: Size = 'close'): THREE.BufferGeom
   return g;
 }
 
-export function hatMaterial(h: HatShape, wet: N): THREE.Material {
-  const m = new THREE.MeshPhysicalNodeMaterial({ side: THREE.DoubleSide, metalness: 0, name: 'head: straw hat' }), p = positionGeometry, kind = attribute('kind', 'float');
-  const flat = Math.hypot(1, h.rise / h.radius), r = max(length(p.xz), .004), a = atan(p.x, p.z), down = r.mul(flat).add(mx_noise_float(p.mul(22)).mul(.0014));
-  const outer = step(ROWS.hoop, down), touch = mix(ROWS.inner.touch, ROWS.outer.touch, outer), many = mix(ROWS.inner.many, ROWS.outer.many, outer).div(2 * Math.PI);
-  const reach = sqrt(max(down.mul(down).sub(touch.mul(touch)), 1e-6)), lean0 = atan(reach, touch).mul(flat);
-  const one = a.add(lean0).mul(many), two = a.sub(lean0).mul(many), fat = clamp(many.mul(flat).mul(HALF).div(reach), 0, .42);
-  /** one strip across its own width: its height, and how fast that changes */
-  const strip = (x: N, other: N, family: number): { on: N; high: N; lean: N } => {
-    // split by hand: no two of one width, none quite straight or in its place, here and there one worn through
-    const own = mx_noise_float(vec3(floor(x).mul(5.3), outer.mul(9), family)), wear = mx_noise_float(vec3(floor(x).mul(3.1), other.mul(.33), family + 20));
-    const w = fat.mul(own.mul(.55).add(1).add(mx_noise_float(vec3(floor(x).mul(7), other.mul(2.6), family)).mul(.14))).min(.46);
-    const c = fract(x).sub(.5).sub(mx_noise_float(vec3(floor(x).mul(2.3), other.mul(.5), family + 5)).mul(fat.oneMinus().mul(.34))), on = smoothstep(w, w.mul(.84), abs(c)).mul(smoothstep(.60, .54, wear));
-    return { on, high: float(1).sub(c.div(w).mul(c.div(w)).mul(.5)).mul(on), lean: c.div(w).negate().mul(on) };
-  };
-  const A = strip(one, two, 1), B = strip(two, one, 2), over = mod(floor(one).add(floor(two)), 2), topA = step(.5, over);
-  const aUp = max(topA, B.on.oneMinus()).mul(A.on), bUp = aUp.oneMinus().mul(B.on);
-  const lean = A.lean.mul(aUp), leanB = B.lean.mul(bUp);
-  const grainA = mx_noise_float(vec3(one.mul(26), two.mul(.9), 3)), grainB = mx_noise_float(vec3(two.mul(26), one.mul(.9), 8)), grain = grainA.mul(aUp).add(grainB.mul(bUp));
-  const edge = smoothstep(0, .10, abs(fract(two).sub(.5)).sub(fat)).mul(aUp).add(smoothstep(0, .10, abs(fract(one).sub(.5)).sub(fat)).mul(bUp));
-  const hoop = smoothstep(.0042, .0032, abs(down.sub(ROWS.hoop))).add(smoothstep(.066, .064, down)).clamp(0, 1), strips = clamp(aUp.add(bUp).add(hoop), 0, 1), piece = mx_noise_float(vec3(floor(one).mul(aUp).add(floor(two).mul(bUp)).mul(3.7), aUp.mul(5), 1)).mul(.5).add(.5);
-  const mat = smoothstep(.2, .9, abs(fract(p.x.mul(330)).sub(.5)).mul(2)).mul(smoothstep(.2, .9, abs(fract(p.z.mul(330)).sub(.5)).mul(2)));
-  const cane = mix(vec3(.020, .013, .009), vec3(.072, .047, .029), clamp(piece.mul(.8).add(grain.mul(.35)), 0, 1)), lining = vec3(.0125, .0115, .0125).mul(mat.mul(1.1).add(.35)).mul(mx_noise_float(p.mul(60)).mul(.6).add(1));
-  const outside = float(1).sub(step(.5, kind)), raw = step(1.5, kind).mul(float(1).sub(step(2.5, kind))), rim = step(2.5, kind);
-  const bound = mix(vec3(.020, .013, .009), vec3(.066, .042, .025), mx_noise_float(vec3(a.mul(7), p.y.mul(800), r.mul(800))).mul(.5).add(.5)).mul(mix(1, .75, fract(kind)));
-  let colour: N = mix(lining, cane, strips).mul(outside).add(vec3(.018, .013, .010).mul(step(.5, kind).mul(float(1).sub(step(1.5, kind)))));
-  colour = colour.add(vec3(.17, .098, .046).mul(mx_noise_float(p.mul(1300)).mul(.6).add(.7)).mul(raw)).add(bound.mul(rim));
-  m.colorNode = colour.mul(mix(1, .72, wet)).mul(mix(.45, 1, clamp(strips.mul(edge.mul(.4).add(.6)).add(rim).add(raw), 0, 1)));
-  const side = normalize(vec3(p.z, 0, p.x.negate())), fall = normalize(vec3(p.x, -h.rise / h.radius * 1, p.z).mul(vec3(1, .001, 1)).add(vec3(0, -.5, 0).mul(r)));
-  const steep = touch.div(reach), to1 = normalize(side.add(fall.mul(steep))), to2 = normalize(side.sub(fall.mul(steep)));
-  const cord = mx_noise_float(vec3(a.mul(9), p.y.mul(900), r.mul(900))).mul(.6);
-  const bend = to1.mul(lean).add(to2.mul(leanB)).mul(-.85).mul(outside).add(vec3(mat.sub(.5).mul(.5), 0, mat.sub(.5).mul(-.4)).mul(strips.oneMinus()).mul(outside)).add(vec3(0, cord, 0).mul(rim)).add(vec3(grain, 0, grain).mul(.12).mul(outside));
-  m.normalNode = normalize(transformNormalToView(attribute('normal', 'vec3').add(bend)));
-  const beads = smoothstep(.60, .66, mx_noise_float(p.mul(420)).mul(.5).add(.5));
-  m.roughnessNode = clamp(mix(.62, .34, wet).add(strips.oneMinus().mul(.3).mul(outside)).sub(beads.mul(.3)), .10, 1);
-  m.clearcoatNode = wet.mul(beads.mul(.8).add(.12)).mul(max(outside, rim)); m.clearcoatRoughness = .12;
-  m.aoNode = mix(.35, 1, clamp(strips.add(rim).add(raw), 0, 1));
+export function hatMaterial(h: HatShape, wet: N, weave: THREE.Texture): THREE.MeshPhysicalNodeMaterial {
+  const m = new THREE.MeshPhysicalNodeMaterial({ side: THREE.DoubleSide, metalness: 0, name: 'head: straw hat' });
+  // Plan view of a 480 mm square. The slice keeps its original local
+  // coordinates as it flies. A pore or a splint crosses the cut once.
+  const p = positionGeometry, r = length(p.xz), a = atan(p.x, p.z), kind = attribute('kind', 'float');
+  const d = t.texture(weave, p.xz.mul(.232 / (.48 * h.radius)).add(.5));
+  const top = step(.5, kind).oneMinus(), raw = step(1.5, kind).mul(step(2.5, kind).oneMinus()), rim = step(2.5, kind);
+  const split = smoothstep(.18, .57, d.b);
+  const strand = mx_noise_float(vec3(a.mul(8), p.y.mul(775), r.mul(775)));
+  const twist = a.mul(175).add(p.y.mul(692)).add(r.mul(983)).sin();
+  const winding = strand.mul(.33).add(twist.mul(.14)).add(.52);
+  const bound = mix(vec3(.028,.013,.006), vec3(.115,.062,.028), winding).mul(mix(1, .65, kind.sub(3).clamp(0,1)));
+  const fill = mix(vec3(.004,.003,.003), vec3(.037,.029,.022), d.a.mul(2.23).min(1));
+  const cane = vec3(.365,.201,.099).mul(d.a.mul(d.a)).add(vec3(.014,.008,.004));
+  const wood = mix(fill, cane, split);
+  const torn = vec3(.215,.131,.054).mul(strand.mul(.42).add(.87));
+  const under = vec3(.021,.014,.008).mul(d.a.mul(.62).add(.76));
+  const colour = mix(mix(mix(under, wood, top), torn, raw), bound, rim);
+  m.colorNode = colour.mul(mix(1, .72, wet));
+
+  // Slopes and contact occlusion are filtered together in cane.py.
+  // Across the lacquer a reflected lamp breaks on each raised edge.
+  const slope = d.rg.sub(.5).mul(2.13);
+  const bend = vec3(slope.x, 0, slope.y).mul(top).add(vec3(0, twist.mul(.18).add(strand.mul(.27)), 0).mul(rim));
+  const shell = attribute('normal', 'vec3');
+  m.normalNode = normalize(transformNormalToView(shell.add(bend)));
+  m.clearcoatNormalNode = normalize(transformNormalToView(shell.add(bend.mul(.59))));
+  const visible = smoothstep(.0038, .00075, length(t.fwidth(p)));
+  const bead = smoothstep(.185, .37, mx_noise_float(p.mul(381))).mul(wet).mul(visible);
+  const exposed = split.mul(top).max(rim);
+  const polished = d.b.mul(top).add(winding.mul(rim));
+  const film = wet.mul(exposed);
+  m.roughnessNode = clamp(t.float(.799).sub(polished.mul(.32)).sub(film.mul(.21)).sub(bead.mul(.25)), .112, .88);
+  m.clearcoatNode = film.mul(bead.mul(.75).add(.22));
+  m.clearcoatRoughnessNode = mix(.19, .085, bead);
+  m.aoNode = mix(1, mix(.57, 1, split), top);
   return m;
 }
-
 /** A portrait sets moisture once. Out on the street the split cane
  * sheds rain much faster than a coat, and shelters most of his face. */
 export class Cane {
   readonly wet: N;
   readonly beads: THREE.InstancedMesh[] = [];
-  constructor(damp: number) { this.wet = t.uniform(damp); }
+  shape = HAT;
+  falling = 0;
+  constructor(damp: number, readonly frame = new THREE.Group()) { this.wet = t.uniform(damp); }
 
   rain(hat: THREE.Vector4, coat: THREE.Vector4, today: { wet: { value: number }; drops: { value: number } }, ready: boolean): void {
     this.wet.value = hat.x;
+    this.falling = hat.z;
     today.wet.value = .106 + .48 * coat.y;
     today.drops.value = .57 * coat.y;
     // The first draw warms the glass, including if it is dry. Once

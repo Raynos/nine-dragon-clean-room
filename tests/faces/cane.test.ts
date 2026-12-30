@@ -1,6 +1,29 @@
-import { Matrix4, Vector3, Vector4 } from 'three/webgpu';
+import { readFileSync } from 'node:fs';
+import { Matrix4, Texture, Vector3, Vector4 } from 'three/webgpu';
 import { expect, it } from 'vitest';
-import { Cane, HAT, WHOLE, drops } from '../../src/faces/hat';
+import { Cane, HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry } from '../../src/faces/hat';
+
+it('uses a single filtered weave, including the piece Zhen cuts away', () => {
+  for (const [suffix, n, levels] of [['-half', 512, 10], ['', 1024, 11]] as const) {
+    const packed = new Uint8Array(readFileSync(new URL('../../src/faces/heads/ren-tao/cane' + suffix + '.ktx2', import.meta.url)));
+    // UASTC stays at most one byte per pixel before its mip chain.
+    expect(packed.length).toBeLessThan(n*n * 4/3 + 4096);
+    const file = new DataView(packed.buffer);
+    expect([20, 24, 40].map(i => file.getUint32(i, true))).toEqual([n, n, levels]);
+  }
+  for (const g of [hatGeometry(HAT), hatGeometry(WHOLE, 'far'), sliceGeometry(HAT)]) {
+    const a = g.getAttribute('position');
+    for (let i = 0; i < a.count; i++) {
+      if (g.getAttribute('kind').getX(i) !== 0) continue;
+      if (Math.hypot(a.getX(i), a.getZ(i)) >= .24) throw Error('weave wraps');
+    }
+    g.dispose();
+  }
+  const mat = hatMaterial(HAT, new Cane(0).wet, new Texture());
+  expect(mat.normalNode).toBeTruthy();
+  expect(mat.clearcoatNormalNode).toBeTruthy();
+  mat.dispose();
+});
 
 it('keeps film lighting until play starts, warms every mesh once and never draws beads on a dry day', () => {
   const hat = new Cane(.62), coat = new Vector4(0, 0, 0, 0), water = coat.clone();
