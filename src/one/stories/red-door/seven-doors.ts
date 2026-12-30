@@ -183,7 +183,7 @@ export const story: Story = {
     if (!o.visit.quests.past('seven-doors', 'stair') && !o.visit.quests.late('seven-doors')) for (const role of MEN) {
       const b = new FoeBody({ kind: OWN.shield, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); (o.game.light as { edge?: { on(o: THREE.Object3D): void } }).edge?.on(b.body.group);
       // (no slab: he has a door)
-      for (const c of [...b.body.group.children]) if ((c as THREE.Mesh).geometry instanceof THREE.BoxGeometry) c.visible = false; await props.makes(b.body.group); it.men.push(b);
+      for (const c of [...b.body.group.children]) if ((c as THREE.Mesh).geometry instanceof THREE.BoxGeometry) c.visible = false; await props.fighter(b.body.group); it.men.push(b);
     }
     const miss = t.cast.get('miss-fu').body, tung = t.cast.get('tung').body; miss.sockets.gripL.add(it.tin); it.tin.rotation.x = PI; tung.sockets.gripL.add(it.jar); tung.sockets.gripR.add(it.book);
   },

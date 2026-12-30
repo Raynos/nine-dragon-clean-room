@@ -199,7 +199,7 @@ async function seven(t: Tools): Promise<void> {
   const it = things.get(t)!, { cast, props, o } = t, { quests } = o.visit, gone = (): boolean => things.get(t) !== it; if (quests.past(ID, 'fight') || quests.done(ID) || quests.late(ID)) return;
   try {
     for (const [i, [who]] of BACK.entries()) { if (gone() || quests.past(ID, 'climb')) break; await cast.makes(who, MEN[i], (g) => props.makes(g)); if (gone()) return cast.stop(); waiting(t, quests.on(ID) ? quests.step(ID)?.id ?? null : null); }
-    for (const role of [...MEN, COAT]) { if (gone()) return; const b = new FoeBody({ kind: OWN.cleaver, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); (o.game.light as { edge?: { on(x: THREE.Object3D): void } }).edge?.on(b.body.group); await props.makes(b.body.group); it.men.push(b); }
+    for (const role of [...MEN, COAT]) { if (gone()) return; const b = new FoeBody({ kind: OWN.cleaver, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); (o.game.light as { edge?: { on(x: THREE.Object3D): void } }).edge?.on(b.body.group); await props.fighter(b.body.group); it.men.push(b); }
   } catch (e) { console.warn('the seven come in plain clothes:', e); }
 }
 /** his six at the back of the queue, until they go up */

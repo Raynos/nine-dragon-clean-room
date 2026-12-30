@@ -3,6 +3,7 @@ import * as THREE from 'three/webgpu';
 import type { Game } from '../../../pages/one/types';
 import type { Wear } from '../../../pages/one/stage';
 import type { Vec } from '../../core/hook';
+import { ends } from '../../draw/ends';
 import { boardAtlas, boardMaterial, boardMesh } from '../../look/parts/boards';
 import { paneMaterial, paneMesh } from '../../look/parts/panes';
 import { Shape } from '../../look/parts/shape';
@@ -13,6 +14,7 @@ interface Dressed { screen?: { wear?: Wear }; view?: { makes?(o: THREE.Object3D)
 
 /** the weather of whoever has none: one for all, so that their shaders are written once (look/one-text.ts) */ const STILL = weather();
 export class Props {
+  private readonly fighters = new Set<THREE.Object3D>();
   /** its signs: painted a moment later */ private readonly boards: Promise<void>[] = []; private readonly drawn: { dispose(): void }[] = []; private over = false;
   readonly group = new THREE.Group(); private readonly skin: THREE.Material; private readonly glass: THREE.Material | null; private readonly game: Dressed;
   constructor(game: Game) {
@@ -29,5 +31,14 @@ export class Props {
   /** its shaders now, and not in the picture it is first seen in */
   async readies(): Promise<void> { await Promise.all(this.boards); await this.game.view?.makes?.(this.group); }
   makes(o: THREE.Object3D): Promise<void> { return this.game.view?.makes?.(o) ?? Promise.resolve(); }
-  stop(): void { this.over = true; for (const d of this.drawn) d.dispose(); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); this.group.removeFromParent(); this.skin.dispose(); this.glass?.dispose(); }
+  /** The fight gets its own doubles. Even the ones nobody meets will be remembered by the renderer after makes. */
+  async fighter(o: THREE.Object3D): Promise<void> {
+    try { if (!this.over) await this.makes(o); }
+    finally { if (this.over) { o.removeFromParent(); ends(o); } else this.fighters.add(o); }
+  }
+  stop(): void {
+    this.over = true;
+    for (const o of this.fighters) { o.removeFromParent(); ends(o); } this.fighters.clear();
+    for (const d of this.drawn) d.dispose(); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); this.group.removeFromParent(); this.skin.dispose(); this.glass?.dispose();
+  }
 }
