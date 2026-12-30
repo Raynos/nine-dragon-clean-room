@@ -109,3 +109,23 @@ it.each([-1, 1])('a guard rushing a planted sword cut stops short and keeps his 
   expect(side * (f.pos.x - r.hero.pos.x)).toBeGreaterThan(.045);
   expect(r.of('hit')).toHaveLength(1);
 });
+
+it.each([-1, 1])('a reserve at shoulder %i stays clear of a sword cut while changing ends without becoming a target', async side => {
+  const r = await ring({ level: 3 }), h = r.hero.pos;
+  const f = r.fight.spawn('cleaver_boy', 3, { x: h.x + .16 * side, y: h.y, z: h.z - .78 });
+  f.wake();
+  f.hold(Infinity);
+  f.hidden = f.grounded = true;
+  f.line = new SafetyLine({ ...f.pos });
+  f.vel.z = 4.2;
+  r.hand.tap('attack');
+  let closest = Infinity;
+  for (let i = 0; i < 18; i++) {
+    r.tick();
+    closest = Math.min(closest, Math.hypot(f.pos.x - h.x, f.pos.z - h.z));
+  }
+  expect(closest).toBeGreaterThan(.5);
+  expect(side * (f.pos.x - h.x)).toBeGreaterThan(.2);
+  expect(f.waits).toBe(true);
+  expect(r.of('hit')).toHaveLength(0);
+});

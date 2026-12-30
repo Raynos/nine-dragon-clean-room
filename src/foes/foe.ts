@@ -1332,7 +1332,10 @@ export class Foe {
     }
     const { hero, fighter } = this.fight;
     if (fighter.act) {
-      if (!this.open || Math.abs(this.pos.y - hero.pos.y) >= 1.6) return;
+      // A reserve walking along the roof has no target plate yet, but
+      // still occupies the lane while the active pair change places.
+      const reserve = this.waits && this.line && !this.line.held && this.st === 'fight';
+      if ((!this.open && !reserve) || Math.abs(this.pos.y - hero.pos.y) >= 1.6) return;
       const pair = fighter.paired;
       // A dash, dodge or cut meant to pass through still does. A guard
       // rushing a planted sword arm has to stop short or pass to one side.
@@ -1349,13 +1352,15 @@ export class Foe {
     const dx = this.pos.x - h.x, dz = this.pos.z - h.z;
     const t = span > .001 ? clamp((dx * x + dz * z) / span, 0, 1) : 0;
     const rx = dx - t * x, rz = dz - t * z, d = Math.hypot(rx, rz);
-    // A lone shoulder can give a hand's width in close quarters.
-    const room = this.kind.radius + M.bodyRadius - (h === other ? .12 : 0);
+    // Two opponents can close by a hand's width. Someone still coming
+    // up behind them leaves the same room he'd give a pair.
+    const duelling = h === other && !this.waits;
+    const room = this.kind.radius + M.bodyRadius - (duelling ? .12 : 0);
     if (d > room + .2) return;
     const nx = d > .001 ? rx / d : Math.cos(this.facing), nz = d > .001 ? rz / d : -Math.sin(this.facing);
     // A collision with a lone fighter stops only the step that would
     // go through him. A locked pair has time to be seen in advance.
-    const v = this.vel, out = h === other && d > room ? (room - d) / DT : Math.min(2.8, (room - d) * 15);
+    const v = this.vel, out = duelling && d > room ? (room - d) / DT : Math.min(2.8, (room - d) * 15);
     const push = Math.max(0, out - v.x * nx - v.z * nz);
     v.x += nx * push;
     v.z += nz * push;
