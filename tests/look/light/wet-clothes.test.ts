@@ -57,3 +57,31 @@ it('gives equal soaking at 20 and 120 fps and needs no roof samples on dry night
   expect(play(20).sub(play(120)).lengthSq()).toBeLessThan(1e-8);
   expect(queries).toBe(2 * (20 + 120));
 });
+
+it('remembers the wearer across a body exchange without lending the next wearer a wet jacket', () => {
+  const s = new Scene(), c = new WetClothes(s, { now: 1, dry: (p) => p.x > 5 });
+  const under = { ...ground, x: 8 };
+  c.draw(2, ground, WEATHER.rain);
+  const out = c.resident('porter', ground, 1.6, false);
+  expect(out.x).toBeGreaterThan(.2);
+  expect(c.resident('shopkeeper', under, 1.6, false).x).toBe(0);
+  const x = out.x, y = out.y;
+  expect(c.resident('porter', ground, 1.6, false).x).toBe(x);
+  c.draw(3, ground, WEATHER.rain);
+  const back = c.resident('porter', under, 1.6, false);
+  expect(back).toBe(out);
+  expect(back.x).toBeGreaterThan(x * .9);
+  expect(back.y).toBeLessThan(y * .67);
+});
+
+it('lets a stranger share a passing canopy and keeps a raised hand umbrella dry underneath', () => {
+  const scene = new Scene(), c = new WetClothes(scene, falling);
+  movingShelter(scene).canopy({ ...ground, y: ground.y + 2.2 }, .94, { x: 0, y: 0, z: 0 });
+  c.draw(2, ground, WEATHER.rain);
+  expect(c.resident('old', ground, 1.58, false).y).toBe(0);
+  const beside = { ...ground, z: ground.z + 2 };
+  expect(c.resident('next', beside, 1.58, true).y).toBe(0);
+  expect(c.resident('open', beside, 1.58, false).y).toBeGreaterThan(.75);
+  c.draw(2, ground, WEATHER.rain);
+  expect(c.resident('old', beside, 1.58, false).y).toBeGreaterThan(.75);
+});

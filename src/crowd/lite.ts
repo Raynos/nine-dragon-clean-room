@@ -14,13 +14,13 @@ const ROUGH    = [0.88, 0.97, 0.56, 0.75, 0.33, 0.6,  0.19, 0.7,  0.87, 0.4,  0.
   HOLLOW       = [0.93, 0.87, 0.88, 0.86, 0.95, 0.97, 1,    0.88, 0.93, 1,    0.97];
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-/** `wet`: the page's one wetness; `skinWet`: how much rain reaches this person's skin; `face`: their painted face */
+/** `wet`: how wet their coat and skin are; `skinWet`: the protection of a hat; `face`: their painted face */
 export function liteMaterial({ face, wet, skinWet }: { face: THREE.Texture; wet: any; skinWet: any }): THREE.MeshStandardNodeMaterial {
   const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide }), made: any = attribute('mat', 'float'), /* (polish, the twelfth, is plain hide from here) */ kind: any = mix(made, float(2), smoothstep(10.5, 10.9, made)), vc: any = vertexColor(), uv1: any = attribute('uv1', 'vec2');
   const row: any = (uniformArray(ROUGH.map((r, i) => new THREE.Vector4(r, WET_ROUGH[i], WET_DARK[i], HOLLOW[i])), 'vec4') as any).element(int(kind.add(0.5))).toVar();
   const isFace: any = smoothstep(9.5, 9.9, kind), isSkin: any = smoothstep(4.5, 4.9, kind).mul(smoothstep(5.5, 5.1, kind)).add(isFace).min(1), isCloth: any = smoothstep(1.5, 1.1, kind), isHair: any = smoothstep(6.5, 6.9, kind).mul(smoothstep(7.5, 7.1, kind));
   const isCard: any = isHair.mul(smoothstep(0.4, 0.6, uv1.x)), isMetal: any = smoothstep(3.5, 3.9, kind).mul(smoothstep(4.5, 4.1, kind)), light = vec3(0.2126, 0.7152, 0.0722);
-  const rain: any = wet.mul(smoothstep(-0.35, 0.75, (normalWorld as any).y)).mul(mix(float(0.75), skinWet.mul(0.4), isSkin));
+  const rain: any = mix(wet.x, wet.y, isSkin).mul(smoothstep(-0.35, 0.75, (normalWorld as any).y)).mul(mix(float(0.75), skinWet.mul(0.4), isSkin));
   let base: any = vc.rgb;
   base = mix(base, base.mul(float(0.04).div(dot(base, light).max(1e-4)).max(1).min(2)), isCloth);
   base = mix(base, base.mul((texture(face, uv1) as any).rgb).mul(vec3(0.89, 0.84, 0.79)), isFace);

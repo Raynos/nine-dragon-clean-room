@@ -51,6 +51,9 @@ const COAT = uniform(new THREE.Vector4()).onObjectUpdate(({ scene, object }) => 
   const rain = wornIn(scene);
   return rain ? object?.name === 'umbrella' ? rain.canopy : rain.coat : page.set(WET.value, WET.value, 0, 0);
 });
+/** The whole and light meshes of a resident carry the same coat. */
+export const STREET_WATER = uniform(new THREE.Vector4()).onObjectUpdate(({ object }) =>
+  (object?.userData.mine as { water?: THREE.Vector4 } | undefined)?.water ?? page.set(WET.value, WET.value, 0, 0));
 const DARK = new THREE.Color(0, 0, 0);
 /**
  * A light of somebody's own, added to all of them: a hit's white flash, the glow of a blow that is coming. Asked for anew for
@@ -81,7 +84,8 @@ const AGE = uniform(0).onObjectUpdate(({ object }) => own(object)?.age.value ?? 
 /** how bright such a thing is beside a sunlit wall (1), steady and at full flare */
 const SHINE = 1.6, FLARE = 6;
 
-export interface MaterialOpts { /** a mesh of simulated cloth: it brings its sheet along (`mesh.userData.mine`, ClothGPU.mine) */ cloth?: boolean; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean; /** with a face: one material for all such heads, and each mesh brings its painted face (`mesh.userData.own`) and its face's moves (`mesh.userData.moves`, src/faces/own.ts) along */ shares?: boolean; /** the skin of a man bare to the waist: his arms carry a painted map (bare.ts writes where), and he sweats */ arm?: boolean }
+export interface MaterialOpts { /** a mesh of simulated cloth: it brings its sheet along (`mesh.userData.mine`, ClothGPU.mine) */ cloth?: boolean; courier?: boolean; brim?: number; face?: THREE.Texture; detailSize?: number; /** the mesh carries hair cards (head.ts): cut them into strands */ hair?: boolean; /** with a face: one material for all such heads, and each mesh brings its painted face (`mesh.userData.own`) and its face's moves (`mesh.userData.moves`, src/faces/own.ts) along */ shares?: boolean; /** the skin of a man bare to the waist: his arms carry a painted map (bare.ts writes where), and he sweats */ arm?: boolean;
+  /** A whole resident in one draw (crowd/body.ts). */ resident?: boolean }
 
 /** Normal bent by a tangent-space map, with the frame taken from screen derivatives (no tangents needed). */
 function perturb(N: any, st: any, mapXY: any, strength: any) {
@@ -116,7 +120,7 @@ const made = new Map<string, THREE.MeshPhysicalNodeMaterial>();
 /** The material, and the numbers that are this person's own: put them on every mesh that wears it, `mesh.userData.own = uniforms`. A painted face has a material of its own unless it `shares`: the street's crowd (src/crowd/body.ts) changes the one it gets.
  *  Until 24 December 2026 no head shared: 19 of the 63 shaders made in his first 16 s in the Night Market were heads, 15 to 36 ms each, all the same */
 export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
-  if (o.face && !o.shares) return build(o);
+  if (o.resident || (o.face && !o.shares)) return build(o);
   const name = [o.cloth ? 'cloth' : o.face ? 'head' : 'body', ...(o.courier ? ['courier'] : []), ...(o.arm ? ['bare arms'] : [])].join(', '), key = `${name} ${o.detailSize ?? 256} ${o.hair ?? ''} ${o.brim ?? ''}`;
   let m = made.get(key); if (!m) { m = build(o).material; m.name = name; made.set(key, m); }
   return { material: m, uniforms: { wet: WET, glow: { value: 0 }, glowColor: { value: EMBER }, age: { value: 0 }, skinWet: { value: 1 }, hairBody: { value: 1 }, face: o.face } as unknown as HeroUniforms };
@@ -138,7 +142,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   const matF = attribute('mat', 'float');
   /** skin of the body and of the face */
   const isSkin: any = smoothstep(4.5, 4.9, matF).mul(smoothstep(5.5, 5.1, matF)).add(isFace).min(1);
-  const wet: any = o.courier || o.brim !== undefined ? mix(COAT.x, COAT.y, isSkin) : WET;
+  const water = o.resident ? STREET_WATER : o.courier || o.brim !== undefined ? COAT : null;
+  const wet: any = water ? mix(water.x, water.y, isSkin) : WET;
 
   let N: any = normalView, Nw: any = normalWorld; // the world normal says what the rain reaches
   if (o.cloth) {

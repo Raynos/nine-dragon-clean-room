@@ -6,7 +6,7 @@ import { gives } from '../draw/uploaded';
 import * as THREE from 'three/webgpu';
 import { If, attribute, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, smoothstep, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
 import { Animator } from '../hero/anim/animator';
-import { heroMaterial } from '../hero/materials';
+import { heroMaterial, STREET_WATER } from '../hero/materials';
 import { catchesLight, scatters } from './skin-light';
 import { MAT } from '../hero/geo';
 import { resolveParams } from '../hero/params';
@@ -61,7 +61,7 @@ export class Bones {
 }
 
 /** what the one shader reads from whoever is being drawn */
-interface Mine { threads: THREE.Vector4; age: number; skinWet: number; face: THREE.Texture; row: number; feeling: THREE.Vector4; /** the shadow of what is over them: how dark, and from which height up (m) */ under: THREE.Vector2 }
+interface Mine { threads: THREE.Vector4; age: number; skinWet: number; water?: THREE.Vector4; face: THREE.Texture; row: number; feeling: THREE.Vector4; /** the shadow of what is over them: how dark, and from which height up (m) */ under: THREE.Vector2 }
 const of = (o: THREE.Object3D | null | undefined): Mine | undefined => o?.userData.mine as Mine | undefined;
 interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; getChildren(): Iterable<Asked> }
 /** every node of a shader once. (three's own `traverse` goes down a shared branch each time it meets it: 300 ms for this skin, in the middle of the first talk) */
@@ -86,7 +86,7 @@ function expression(f: any): any {
 
 /** one material for all of them. `face`: any one of their faces. `light`: by night cloth is as dark as it is dyed and has the sky's edge; by day the old street's warm light thrown back; in the sun nothing but the scene's own light */
 export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day' | 'sun' = 'day', /** for six metres and more (lite.ts) */ lite = false): THREE.Material {
-  const { material: whole, uniforms: u } = heroMaterial({ face, hair: true }), m = lite ? liteMaterial({ face, wet: u.wet, skinWet: u.skinWet }) : whole; m.name = lite ? 'crowd, far' : 'crowd, near';
+  const { material: whole, uniforms: u } = heroMaterial({ face, hair: true, resident: true }), m = lite ? liteMaterial({ face, wet: STREET_WATER, skinWet: u.skinWet }) : whole; m.name = lite ? 'crowd, far' : 'crowd, near';
   clothed(m, light === 'night');
   if (light === 'night') skyLight(m, true); else if (light === 'day') tailorLight(m); else { sunPrint(m); dayAir(m); }
   const bone: any = attribute('aBones', 'uvec4'), weight: any = attribute('aWeights', 'vec4');
@@ -168,7 +168,7 @@ export class Body {
     const f = (a: Float32Array | Uint16Array, n: number): THREE.BufferAttribute => new THREE.BufferAttribute(a, n);
     const few = FREES.phone ? small(b) : null, parts = { position: f(b.pos, 3), normal: few?.normal ?? f(b.nrm, 3), uv: f(b.uv, 2), uv1: f(b.uv1, 2), mat: f(b.mat, 1), aBones: few?.aBones ?? f(b.bones, 4), aWeights: few?.aWeights ?? f(b.weights, 4) };
     const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row, feeling: this.moves, under: new THREE.Vector2() };
-    this.shaded = (umbrella) => { const tall = rig.m.H; if (umbrella) mine.under.set(0.56, 0.66 * tall); else if (o.outfit.hat) mine.under.set(0.5, 0.84 * tall); else mine.under.set(0, 9); };
+    this.shaded = (umbrella, water) => { mine.water = water; const tall = rig.m.H; if (umbrella) mine.under.set(0.56, 0.66 * tall); else if (o.outfit.hat) mine.under.set(0.5, 0.84 * tall); else mine.under.set(0, 9); };
     const mesh = (idx: Uint32Array, name: string, material: THREE.Material): THREE.Mesh => {
       const m = new THREE.Mesh(geometry(few?.tris(idx) ?? new THREE.BufferAttribute(idx, 1), this.colour, parts), material);
       m.userData.mine = mine; m.name = name; m.receiveShadow = true; this.group.add(m);
@@ -177,7 +177,7 @@ export class Body {
     this.near = mesh(b.idx, 'resident', whole); this.far = mesh(b.far, 'resident far', light); this.small = mesh(b.small, 'resident small', light);
     this.group.visible = false;
   }
-  /** under a sunshade, or not */ readonly shaded: (umbrella: boolean) => void;
+  /** under a sunshade, or not */ readonly shaded: (umbrella: boolean, water?: THREE.Vector4) => void;
   /** Whoever wanted something of its corners has had it (`bare`, `mottle`): on a phone the page gives up its own copy of them, each list once it has been drawn from. Its colours are written again for the next one
    *  who has this body, and `tone` reads where its skin is: those stay */
   settles(): void {

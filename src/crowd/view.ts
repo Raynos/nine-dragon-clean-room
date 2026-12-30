@@ -5,6 +5,7 @@ import { FREES, frees } from '../core/frees';
 import * as THREE from 'three/webgpu';
 import { angDiff, hash2 } from '../core/rng';
 import { ends } from '../draw/ends';
+import { wornIn } from '../look/light/wet-clothes';
 import type { Vec } from '../core/hook';
 import type { GroundProbe } from '../hero/state';
 import type { GangRole } from '../hero/gang';
@@ -210,7 +211,7 @@ export class CrowdView {
     all.sort((p, q) => p.rank - q.rank);
     const got = this.hand(all.filter((x) => (x.near < REACH || x.far < FINE) && !(x.a.many && x.near * (has.has(x.key) ? KEEP : 1) > MANY)));
 
-    const { shade, things } = this.o;
+    const { shade, things } = this.o, rain = wornIn(this.scene);
     for (const f of this.figures.values()) f.begin();
     shade?.begin(this.scene); things?.begin();
     let bodies = 0, fine = 0, figures = 0;
@@ -224,7 +225,8 @@ export class CrowdView {
         b.group.visible = x.inSight;
         this.move(b, s, a, dt, x.near, x.inSight, ground);
         if (a.inHands && x.inSight && handsShown(b.group.position)) a.inHands(b);
-        b.close(close, x.near); b.shaded(a.holds?.includes('umbrella') ?? false);
+        const umbrella = a.holds?.includes('umbrella') ?? false;
+        b.close(close, x.near); b.shaded(umbrella, rain?.resident(x.key, s, b.doll.wp[b.rig.id.head].y * tall, umbrella));
         if (x.inSight) { bodies++; if (close) fine++; }
         if (shade && x.inSight && x.far < 22 && a.job !== 'sit') {
           const { wp, rig } = b.doll, c = Math.cos(s.facing), n = Math.sin(s.facing);
