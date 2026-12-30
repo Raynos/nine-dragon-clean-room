@@ -27,7 +27,11 @@ export type Ground = 'stone' | 'wood' | 'metal' | 'tile' | 'wet' | 'dirt';
 type Side = 'L' | 'R';
 type Rain = (x: number, y: number, z: number) => boolean;
 /** World positions of the balls of the feet, as in hero/anim/animator.ts. */
-export type FootPlants = Readonly<Record<Side, Vec3 & { readonly planted: boolean }>>;
+export type FootPlants = Readonly<Record<Side, Vec3 & {
+  readonly planted: boolean;
+  /** Ball height at push-off and the tread found during the swing. */
+  readonly fy?: number; readonly up?: boolean; readonly down?: boolean;
+}>>;
 export interface Footfall {
   /** Point on the supporting floor. Safe for a listener to keep. */
   pos: Vec3; side: Side; surface: Ground; wet: boolean;
@@ -71,11 +75,18 @@ export class BodySounds {
     const pos = hit ? { x, y: from - hit.t, z } : { x: h.pos.x, y: h.pos.y, z: h.pos.z };
     const surface = hit?.floor ?? 'stone';
     const wet = surface === 'wet' || !!this.rains?.(pos.x, pos.y + .1, pos.z);
-    const strength = clamp(landing ? .59 + .085 * drop + .3 * load : .24 + .064 * speed + .35 * load, 0, 1);
+    // The grounded controller has a small downward velocity even on
+    // level stone. Read the change of support from this boot's two
+    // contacts instead. The same leg covers two steps. Impact velocity
+    // scales with the square root of the height that the legs absorb.
+    const change = landing ? 0 : (foot.fy ?? foot.y) - foot.y;
+    const brake = foot.down ? Math.sqrt(clamp((change - .04) / 1.1, 0, 1)) : 0;
+    const climb = foot.up ? Math.sqrt(clamp((-change - .04) / 1.1, 0, 1)) : 0;
+    const strength = clamp(landing ? .59 + .085 * drop + .3 * load : .24 + .064 * speed + .35 * load + .23 * brake + .045 * climb, 0, 1);
     // The same contact drives the street even with the sound switched off.
     onStep?.({ pos, side, surface, wet, strength, landing, speed, facing: h.facing ?? Math.atan2(h.vel.x, h.vel.z) });
-    const pitch = (side === 'L' ? 1.015 : .985) - .18 * load - (landing ? .1 : 0);
-    const volume = (.23 + .92 * strength) * (landing ? .69 : 1);
+    const pitch = (side === 'L' ? 1.015 : .985) - .18 * load - (landing ? .1 : 0) - .085 * brake + .035 * climb;
+    const volume = (.23 + .92 * strength) * (landing ? .69 : 1 + .53 * brake + .29 * climb);
     out.play(`step_${surface}`, { pos, volume, pitch, spread: .66 });
     // On a wet plank the wood still sounds under the expelled water.
     if (wet && surface !== 'wet') out.play('step_wet', { pos, volume: volume * .56, delay: .013, pitch, spread: 1.25 });

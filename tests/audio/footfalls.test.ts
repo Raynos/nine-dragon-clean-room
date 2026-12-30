@@ -95,6 +95,30 @@ describe('footfalls in the single game', () => {
     expect(heavy.cues[0].opts!.volume!).toBeGreaterThan(run.cues[0].opts!.volume!);
   });
 
+  it.each([2.3, 6.3])('brakes on the lower tread with a heavier contact than level travel at %f m/s', speed => {
+    function on(change: number, movingFloor = false) {
+      const w = walk(), feet = shoes();
+      w.hero.vel.z = speed;
+      w.hero.vel.y = -2; // normal grounded controller velocity, even on a level floor
+      feet.L.planted = false;
+      w.frame(feet);
+      const L = { ...feet.L, planted: true, fy: feet.L.y - change, up: !movingFloor && change > 0, down: !movingFloor && change < 0 };
+      w.frame({ ...feet, L });
+      const strikes = w.cues.filter(c => c.id.startsWith('step_'));
+      expect(strikes).toHaveLength(1);
+      expect(w.events).toHaveLength(1);
+      expect(w.reads()).toBe(1);
+      return { ...strikes[0].opts!, strength: w.events[0].strength };
+    }
+    const down = on(-.67), up = on(.67), level = on(0);
+    expect(down.volume!).toBeGreaterThan(level.volume! * 1.4);
+    expect(down.pitch!).toBeLessThan(level.pitch!);
+    expect(up.pitch!).toBeGreaterThan(level.pitch!);
+    expect(down.strength).toBeGreaterThan(up.strength);
+    expect(down.strength).toBeGreaterThan(on(-.17).strength);
+    expect(on(-.67, true)).toEqual(level);
+  });
+
   it.each([[1 / 60], [1 / 30], [1 / 60, 1 / 20, 1 / 30, 1 / 24]])('follows Ren’s real gait across fixed and uneven frame times starting at %f', (...times: number[]) => {
     const rig = buildRig(resolveParams({}, 5), .02, false), anim = new Animator(rig, sockets(rig), 5, 1);
     const w = walk(), st = idleState();
