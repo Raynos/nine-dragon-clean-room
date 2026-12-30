@@ -4,6 +4,7 @@ import { Shape } from '../../look/parts/shape';
 import type { Shapes } from '../../zone/city/shapes';
 import { across } from './across';
 import { ARCADE_SOLID, arcade } from './arcade';
+import { copingSolids } from './coping';
 import { coils } from './coils';
 import { SOLID, hollow } from './hollow';
 import { LEDGE_LENS, LEDGE_SOLID, ledge } from './ledge';
@@ -19,5 +20,5 @@ const LENS: readonly Solid[] = HOUSES.map((h): Solid => ({ x: h.front - 0.8, y: 
 export const shapes: Shapes = () => {
   const all: Record<string, Shape> = {}; for (const [name, part] of Object.entries({ hollow, shops, coils, candles, ledge, arcade })) { const s = (all[name] = new Shape()); s.at([0, 0, 0], TURN, () => part(s)); }
   across((all.across = new Shape())); const s = (all.stall = new Shape()); s.at([0, 0, 0], TURN, () => s.at([GIFTS.q, 0.03, GIFTS.s], 0, () => stall(s))); const t = (all.tea = new Shape()); t.at([0, 0, 0], TURN, () => t.at([TEA.q, 0.03, TEA.s], TEA.turn, () => tea(t)));
-  return { look: { shapes: all, lens: LENS.map(turned) }, lamps: Object.values(all).flatMap((s) => s.lamps), solids: [], prints: [], at: AT, ground: { solids: [...SOLID, ...STANDS, ...LEDGE_SOLID, ...ARCADE_SOLID, /* (it is turned by half a turn: only its place changes) */ ...TEA_SOLID.map((b) => ({ ...b, x: TEA.q - b.x, z: TEA.s - b.z })), { x: GIFTS.q, y: 0.45, z: GIFTS.s, hx: STALL.wide / 2, hy: 0.45, hz: STALL.deep / 2, tone: 'wall' as const }].map(turned) } };
+  return { look: { shapes: all, lens: LENS.map(turned) }, lamps: Object.values(all).flatMap((s) => s.lamps), solids: [], prints: [], at: AT, ground: { solids: [...SOLID, ...copingSolids(), ...STANDS, ...LEDGE_SOLID, ...ARCADE_SOLID, /* (it is turned by half a turn: only its place changes) */ ...TEA_SOLID.map((b) => ({ ...b, x: TEA.q - b.x, z: TEA.s - b.z })), { x: GIFTS.q, y: 0.45, z: GIFTS.s, hx: STALL.wide / 2, hy: 0.45, hz: STALL.deep / 2, tone: 'wall' as const }].map(turned) } };
 };
