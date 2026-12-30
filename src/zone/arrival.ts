@@ -41,14 +41,17 @@ export class Arrival {
 
   notice(a: Live): void {
     if (a.look || a.stare || a.act || (a.doing !== 'stand' && a.doing !== 'walk')) return;
-    if (!this.above && (this.watches.get(a) ?? 0) <= this.clock) return;
+    const watching = (this.watches.get(a) ?? 0) > this.clock;
+    if (!this.above && !watching) return;
     const at = this.eyes, head = a.pos.y + (a.who.kind === 'child' ? 1.24 : 1.58);
     const dx = at.x - a.pos.x, dz = at.z - a.pos.z, dy = at.y - head;
     if (dy < -.45 || dy > 6.4 || Math.abs(dx) > 7 || Math.abs(dz) > 7) return;
     const d = Math.hypot(dx, dz), interest = hash2(a.who.seed, 149);
-    if (d < .32 || d > 5.1 + 1.9 * interest || dy > 1.2 + 2 * d) return;
+    // An umbrella already in view is easier to follow as it crosses
+    // overhead. Do not drop the gaze for just the apex of the pass.
+    if (d < .32 || d > 5.1 + 1.9 * interest || dy > (watching ? 1.8 : 1.2) + 2 * d) return;
     const across = (Math.sin(a.facing) * dx + Math.cos(a.facing) * dz) / d;
-    if (across < .2 - .22 * interest) return;
+    if (across < (watching ? -.15 : .2 - .22 * interest)) return;
     const r = Math.hypot(d, dy);
     if (this.ground.cast(a.pos.x, head, a.pos.z, dx / r, dy / r, dz / r, r - .18)) return;
     if (this.above) {

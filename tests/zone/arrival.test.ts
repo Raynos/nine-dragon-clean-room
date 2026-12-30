@@ -77,3 +77,18 @@ it('does not borrow a look from work, from behind or through a wall', () => {
   wall = true;
   expect(watch({}).look).toBeNull();
 });
+
+it('keeps tracking a glider that briefly passes close overhead, without attracting new looks from there', () => {
+  const a = shopper(), h = glide(), arrival = new Arrival({ cast: () => null });
+  arrival.tick(.01, h);
+  arrival.notice(a);
+  expect(a.look).not.toBeNull();
+  a.look = null; a.stare = 0;
+  h.pos.x = a.pos.x + .61; h.pos.z = a.pos.z; h.pos.y = a.pos.y + 2.74;
+  arrival.tick(.18, h);
+  arrival.notice(a);
+  expect(a.look).not.toBeNull();
+  const late = shopper();
+  arrival.notice(late);
+  expect(late.look).toBeNull();
+});
