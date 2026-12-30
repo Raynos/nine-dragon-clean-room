@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { t, type N } from './tsl';
 import type { HeadFile } from './file';
 import { once, own } from './own';
+import { ceiling } from './ceiling';
 
 const { abs, acos, atan, cameraPosition, clamp, dot, float, length, max, mix, modelWorldMatrixInverse, mx_noise_float, normalize, positionLocal, positionView, positionViewDirection, reflect, sin, smoothstep, sqrt, transformNormalToView, uniform, vec3, vec4 } = t;
 
@@ -52,10 +53,10 @@ class EyeMaterial extends THREE.MeshPhysicalNodeMaterial {
   override setupLightingModel(): THREE.PhysicalLightingModel { return new EyeLight(this.ahead, this.round, this.free); }
 }
 
-export interface EyeLook { iris?: [number, number, number]; ring?: [number, number, number] }
+export interface EyeLook { iris?: [number, number, number]; ring?: [number, number, number]; /** sine of elevation to the brim */ brim?: number }
 
 /** what the material reads from one eye (`userData.eye`): `shut` is how far it is closed, 0 to 1, and the shade of the upper lid comes down with it */
-interface Eye { up: THREE.Vector3; low: THREE.Vector3; shut: number; back: THREE.Matrix4; glint: { value: THREE.Color } }
+interface Eye { up: THREE.Vector3; low: THREE.Vector3; shut: number; back: THREE.Matrix4; glint: { value: THREE.Color }; room: THREE.Vector4 }
 const eye = (first: unknown, get: (e: Eye) => unknown): N => own(first, (_f, o) => get(o.userData.eye as Eye)), three = (v: readonly number[]): THREE.Vector3 => new THREE.Vector3(...v);
 let ofAll: THREE.Material | null = null;
 /** the eyeballs of every head (own.ts) */
@@ -85,10 +86,16 @@ function material(): THREE.Material {
   m.colorNode = mix(white, iris, smoothstep(1.07, .93, out)).mul(lid).mul(smoothstep(1.1, .62, across).mul(.42).add(.58));
   m.specularIntensityNode = lid; m.clearcoatNode = smoothstep(.0002, .0022, top.sub(q.y)).mul(.75).add(.25);
   m.envMapIntensity = 1.0;
-  m.ahead = normalize(transformNormalToView(vec3(0, 0, 1))); m.round = normalize(transformNormalToView(n)); m.free = smoothstep(1.25, 1.05, out).mul(smoothstep(0, .0009, top.sub(q.y)));
+  const room = own(new THREE.Vector4(), (_f, o) => ceiling.seen(o.matrixWorld, (o.userData.eye as Eye).room));
+  const brim = own(.74, f => f.look.eyes?.brim ?? (f.look.hat ? .3 : f.look.cap ? .38 : .74));
+  m.ahead = normalize(transformNormalToView(vec3(0, 0, 1))); m.round = normalize(transformNormalToView(n)); m.free = smoothstep(1.25, 1.05, out).mul(smoothstep(0, .0009, top.sub(q.y))).mul(room.w.mul(.78).oneMinus());
   // the light he looks towards, small and sharp on the wet cornea; an eye without one looks dead
   const seen = normalize(transformNormalToView(n)), back = reflect(positionViewDirection.negate(), seen);
-  m.emissiveNode = glint.mul(smoothstep(.9955, .9985, dot(back, normalize(vec3(.26, .16, 1)))).add(smoothstep(.93, .99, dot(back, normalize(vec3(-.5, .1, 1)))).mul(.022))).mul(smoothstep(1.25, 1.05, out)).mul(smoothstep(0, .0012, top.sub(q.y)));
+  const front = glint.mul(smoothstep(.9955, .9985, dot(back, normalize(vec3(.26, .16, 1)))).add(smoothstep(.93, .99, dot(back, normalize(vec3(-.5, .1, 1)))).mul(.022)));
+  // In the car replace the fixed catchlight and most of each point
+  // lamp's glint with the filaments actually visible under the brim.
+  const ray = reflect(v.negate(), n), brow = turnBack.mul(vec4(ray, 0)).y;
+  m.emissiveNode = front.mul(room.w.mul(.92).oneMinus()).add(ceiling.glint(room, ray, brow, brim)).mul(smoothstep(1.25, 1.05, out)).mul(smoothstep(0, .0012, top.sub(q.y)));
   // under the lids there is nothing to see, and a cheek that rises would let the ball through
   m.maskNode = q.y.greaterThan(bottom.sub(.0009)).and(q.y.lessThan(line(up).add(.0016)));
   return (ofAll = m);
@@ -140,7 +147,7 @@ export class Eyes {
     const g = ball(file.radius / 1000, size), wet = (WET ??= new THREE.MeshPhysicalNodeMaterial({ color: 0x3a2019, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .55, name: 'head: tears' }));
     const flesh = (FLESH ??= new THREE.MeshPhysicalNodeMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .3, clearcoat: .6, clearcoatRoughness: .1, name: 'head: corner of the eye' }));
     file.eyes.forEach((c, i) => {
-      const [up, low] = i === 0 ? file.lids.slice(2) : file.lids.slice(0, 2), one: Eye = { up: curve(up, c), low: curve(low, c), shut: 0, back: new THREE.Matrix4(), glint: this.glint };
+      const [up, low] = i === 0 ? file.lids.slice(2) : file.lids.slice(0, 2), one: Eye = { up: curve(up, c), low: curve(low, c), shut: 0, back: new THREE.Matrix4(), glint: this.glint, room: new THREE.Vector4() };
       const eye = new THREE.Mesh(g, material()); eye.userData.eye = one;
       eye.position.set(c[0] / 1000, c[1] / 1000, c[2] / 1000); eye.receiveShadow = true;
       this.group.add(eye);

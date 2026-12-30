@@ -2,11 +2,12 @@
 // without turning, so the distances to its own walls never need updating.
 import type { Vec } from '../core/hook';
 import { smooth } from '../core/rng';
+import { ceiling } from '../faces/ceiling';
 import { CABIN, TUBES } from '../look/kit/car';
 import { roundOf } from '../look/light/round';
 import { lends } from '../zone/city/now';
 
-const y = TUBES.y, power = 1.85;
+const y = TUBES.y, power = 1.85, colour = [1, .83, .62] as const;
 const pairs = [-1, 1].flatMap(e => TUBES.at.map(row => {
   const z = row * e;
   // The pressed metal tray above each downward-facing tube blocks the
@@ -21,7 +22,7 @@ const pairs = [-1, 1].flatMap(e => TUBES.at.map(row => {
 
 export class Tubes {
   private lit = false;
-  private readonly lamps = pairs.map(p => ({ ...p, at: [0, 0, 0] as [number, number, number], colour: [1, .83, .62] as const, power: 0 }));
+  private readonly lamps = pairs.map(p => ({ ...p, at: [0, 0, 0] as [number, number, number], colour, power: 0 }));
 
   /** His feet in the cabin, the cabin in the city. The four lamps are
    * free again before he draws his sword on top of the car. */
@@ -32,7 +33,8 @@ export class Tubes {
       l.at[0] = car.x; l.at[1] = car.y + y; l.at[2] = car.z + l.z;
       l.power = amount * power;
     }
+    ceiling.follow(car, CABIN, TUBES, colour, amount);
     lends(this.lamps); this.lit = true;
   }
-  stop(): void { if (this.lit) { this.lit = false; lends(null); } }
+  stop(): void { if (this.lit) { this.lit = false; ceiling.stop(); lends(null); } }
 }

@@ -1,11 +1,43 @@
+import { Matrix4, Vector4 } from 'three/webgpu';
 import { expect, it, vi } from 'vitest';
-import { CABIN, cabin } from '../../src/look/kit/car';
+import { ceiling } from '../../src/faces/ceiling';
+import { CABIN, cabin, TUBES } from '../../src/look/kit/car';
 import { reaches } from '../../src/look/light/round';
 import { Shape } from '../../src/look/parts/shape';
 import { Lent, type Lends } from '../../src/zone/city/lent';
 import { SPARE } from '../../src/zone/city/indoors';
 import * as city from '../../src/zone/city/now';
 import { Tubes } from '../../src/one/tubes';
+
+it('sees the eight tubes in the same places from a seat through the ride, never from the roof or platform', () => {
+  const tubes = new Tubes(), car = { x: -8.9, y: 249, z: 66.4 }, feet = { x: .4, y: .03, z: 3.4 };
+  const ball = new Matrix4(), out = new Vector4();
+  const at = (x = 1.7, y = 1.38, z = -4) => ceiling.seen(ball.makeTranslation(car.x + x, car.y + y, car.z + z), out);
+  const scene = new Shape();
+  cabin(scene);
+  try {
+    for (car.z of [66.4, 12.1, -281.2]) {
+      tubes.follow(feet, car);
+      const eye = at();
+      expect(eye).toBe(out);
+      expect(eye.x).toBeCloseTo(1.7);
+      expect(eye.y).toBeCloseTo(1.38 - CABIN.high + TUBES.inset);
+      expect(eye.z).toBeCloseTo(-4);
+      expect(eye.w).toBe(1);
+      const { x, y, z, w } = ceiling.shape;
+      expect(w).toBeCloseTo(.58);
+      expect(scene.lamps.filter(l => Math.abs(l.at[0]) === x && [y, z].includes(Math.abs(l.at[2])))).toHaveLength(8);
+      expect(at(0, CABIN.high + .01).w).toBe(0);
+      expect(at(0, 1.2, CABIN.z + .02).w).toBe(0);
+      expect(at(CABIN.x + .02).w).toBe(0);
+      expect(at(0, -.05).w).toBe(0);
+    }
+    feet.y = 2.24; tubes.follow(feet, car);
+    expect(at().w).toBeGreaterThan(0);
+    expect(at().w).toBeLessThan(1);
+  } finally { tubes.stop(); }
+  expect(at().w).toBe(0);
+});
 
 it('borrows four lamps at the hanging pairs and confines their light to the moving cabin', () => {
   const scene = new Shape();
