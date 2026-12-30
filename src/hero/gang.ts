@@ -15,6 +15,7 @@ import { livery } from './livery';
 import { DEAD, deadCap, pigtail, talisman } from './dead';
 import { atOnce } from '../core/breath';
 import { guard, laid, pad } from './guard';
+import { serviceCap } from './service-cap';
 import { riot } from './riot';
 import { aerial, beamGeo, faceplate, fins, helmet, neon, NEON, smgGeo, vest, vibroGeo, visor } from './visors';
 import { butterflyGeo, knifeGeo, coil, dartGeo, flags, guandaoGeo, lanternGeo, OPERA, plumes, pompoms, wings, yoke } from './opera';
@@ -118,6 +119,7 @@ export function wraps(W: Wardrobe) {
 export function cap(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, hk = M.hk, c = W.out.cap, head = B.rig.id.head;
   if (!c) return;
+  if (W.out.guard && c.peak) return serviceCap(W);
   const m0 = g.mark(), q = new Quaternion();
   // [height over the head bone, width, depth] in head units: turned in at the foot, flat on top with a soft edge
   const R = [[0.1, 0.079, 0.097], [0.098, 0.0865, 0.105], [0.124, 0.088, 0.1065], [0.128, 0.0865, 0.105], [0.186, 0.086, 0.104], [0.197, 0.08, 0.098], [0.2, 0.066, 0.082]];

@@ -283,7 +283,7 @@ export function plans(W: Wardrobe) {
 /** The peak of a cap (gang.ts makes the cap), and a badge over it. */
 export function peak(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, hk = M.hk, c = W.out.cap, head = B.rig.id.head;
-  if (!c?.peak) return;
+  if (!c?.peak || W.out.guard) return; // the guard's peaked cap is made whole in gang.ts
   const sk = new Skin().one(head), y0 = M.headY + 0.104 * hk, cz = -0.006 * hk, n = Math.max(8, Math.round(18 * B.q)), p = new Vector3(), col = [c.peak[0], c.peak[1], c.peak[2], 1];
   // a stiff shade over the eyes: widest at the front, dipping a little, gone before the ears
   for (const side of [1, -1]) {
