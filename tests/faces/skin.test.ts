@@ -37,6 +37,15 @@ it('lets the painted brow carry the colour of single hairs thinner than one samp
   expect(fragment.includes('fwidth(')).toBe(true);
 });
 
+it.each([true, false])('filters individual lashes in the fragment without a second hair sample, cards %s', cards => {
+  const { vertex, fragment } = compile(hairMaterial(new THREE.Texture(), cards));
+  expect(vertex.includes('lashCoverage')).toBe(false);
+  expect(fragment.includes('lashCoverage')).toBe(true);
+  // Three also samples the split-sum BRDF with roughness and N dot V.
+  const samples = fragment.split('\n').filter(line => line.includes('textureSample'));
+  expect(samples.filter(line => !line.includes('Roughness'))).toHaveLength(1);
+});
+
 it('keeps black atlas borders out of distant teeth and breaks up the wet reflection', () => {
   const material = teethMaterial() as THREE.MeshPhysicalNodeMaterial, { fragment } = compile(material);
   expect(fragment.includes('enamel')).toBe(true);

@@ -60,6 +60,21 @@ function browCoverage(strip: N, single: N): N {
   return single.mul(brow).mul(smoothstep(2.5, 6, t.fwidth(strip.x))).oneMinus().toVar('browCoverage');
 }
 
+// Both hair layouts put the lashes in the solid column with shade zero.
+// Their strips are only .1 mm wide. At a fraction of a pixel the unlit
+// black strip otherwise crawls down the lower lid as a dotted line.
+function lashes(strip: N, solid: N): { roots: N; coverage: N; colour(base: N): N } {
+  const p = t.positionGeometry, width = t.fwidth(strip.x);
+  const band = smoothstep(-.013, -.008, p.y).mul(smoothstep(.013, .008, p.y)).mul(smoothstep(-.009, -.002, p.z));
+  const roots = solid.mul(step(strip.w, .003)).mul(band);
+  const coverage = roots.mul(smoothstep(2.6, 5, width)).oneMinus().toVar('lashCoverage');
+  // When the hair covers only part of a sample, let some of the warm
+  // lid through. Lashes pointing down lie across a brighter surface.
+  const lower = smoothstep(.1, -.21, attribute('tangent', 'vec4').y);
+  const through = roots.mul(smoothstep(.57, 2.1, width)).mul(lower.mul(.38).add(.4));
+  return { roots, coverage, colour: base => mix(base, vec3(.21, .098, .061), through) };
+}
+
 const v3 = (get: (f: Face) => readonly number[]): N => own(new THREE.Vector3(), once((f) => new THREE.Vector3(...get(f)))), n1 = (get: (f: Face) => number): N => own(0, get);
 /** how a head's hair looks, read from the head that is drawn (own.ts) */
 const look = { grey: v3((f) => f.look.hair?.grey ?? [0, 0, 0]), greys: n1((f) => (f.look.hair?.grey ? 1 : 0)), even: n1((f) => f.look.hair?.even ?? 0), under: n1((f) => f.look.hair?.under ?? .42), bound: n1((f) => (f.look.hair?.bound ? 1 : 0)) };
@@ -88,19 +103,19 @@ function makeHair(sheet: THREE.Texture, cards: boolean, over: Ground | null): TH
   }
   const column = floor(strip.z.mul(7).add(.5)), one = smoothstep(6.4, 6.6, column);
   const lock = texture(sheet, vec2(column.add(mix(strip.x.mul(.94).add(.03), .5, one)).div(8), strip.y.mul(.98).add(.01)));
-  const shade = strip.w;
+  const shade = strip.w, lash = lashes(strip, one);
   let bright: N = lock.r, deep: N = lock.g;
   // the shell under the locks (the only plain piece with no shade of its own) shows hair combed the same way, if it is bound
   const comb = once((f) => { const [m0, m1] = f.look.hair?.bound ?? [[0, 18, -88], [0, 76, -152]], mid = new THREE.Vector3(...m0), to = new THREE.Vector3(...m1).sub(mid).normalize(), a = new THREE.Vector3(0, 1, 0).cross(to).normalize(); return { mid, to, a, b: to.clone().cross(a) }; }), way = (k: 'mid' | 'to' | 'a' | 'b'): N => own(new THREE.Vector3(), (f) => comb(f)[k]);
-  const d = attribute('position', 'vec3').mul(1000).sub(way('mid')), round = vec2(dot(d, way('a')), dot(d, way('b'))).add(1e-6).normalize(), on = one.mul(step(shade, .003)).mul(look.bound), slow = dot(d, way('to')).mul(.012);
+  const d = attribute('position', 'vec3').mul(1000).sub(way('mid')), round = vec2(dot(d, way('a')), dot(d, way('b'))).add(1e-6).normalize(), on = one.mul(step(shade, .003)).mul(look.bound).mul(lash.roots.oneMinus()), slow = dot(d, way('to')).mul(.012);
   const fine = mx_noise_float(vec3(round.mul(150), slow)).mul(.6).add(mx_noise_float(vec3(round.mul(48), slow)).mul(.6)).add(.5).clamp(0, 1);
   bright = mix(bright, fine.mul(.85).add(.1), on); deep = mix(deep, smoothstep(.1, .6, fine).mul(.75).add(.1), on);
   // its edge along the brow is no edge: it thins out hair by hair
   const thread = mx_noise_float(vec3(round.mul(210), slow.mul(.35))).mul(.5).add(.5), cover0 = mix(1, .28, on), cover = mix(1, smoothstep(-.12, .12, strip.y.mul(1.25).sub(thread.mul(.95)).sub(.06)), on);
   const colour = mix(v3((f) => f.look.hair?.root ?? LOCKS.root), v3((f) => f.look.hair?.tip ?? LOCKS.tip), smoothstep(.1, 1, strip.y).mul(.6).add(shade.mul(.4)));
   const under = mix(1, look.under, on); // the shell lies in the shadow of the locks
-  m.colorNode = colour.mul(under).mul(bright.mul(bright).mul(.85).add(.06)).mul(deep.mul(.75).add(.25));
-  const there = mix(lock.a, cover, one), brow = browCoverage(strip, one);
+  m.colorNode = lash.colour(colour.mul(under).mul(bright.mul(bright).mul(.85).add(.06)).mul(deep.mul(.75).add(.25)));
+  const there = mix(lock.a, cover, one), brow = browCoverage(strip, one).mul(lash.coverage);
   thinned(m, there.mul(brow).greaterThan(.42), smoothstep(.08, t.fwidth(there).add(.0801), there).mul(brow));
   m.roughnessNode = mix(.62, .4, wet);
   m.specularIntensityNode = float(.25);
@@ -164,7 +179,8 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, w
   const unresolved = smoothstep(3, 19, footprint).mul(fill.oneMinus());
   const areaWeight = mix(.08, 1, unresolved);
   const covered = mix(mix(sharp, alpha, areaWeight), 1, solid.add(thread));
-  const coverage = covered.mul(spreadSingles(m, strip)).mul(browCoverage(strip, solid));
+  const lash = lashes(strip, solid);
+  const coverage = covered.mul(spreadSingles(m, strip)).mul(browCoverage(strip, solid)).mul(lash.coverage);
   const pixel = t.screenCoordinate.xy;
   const grid = pixel.add(vec2(pixel.y, pixel.x.negate()).mul(shade));
   const noise = t.interleavedGradientNoise(grid.add(vec2(shade.mul(157), shade.mul(391))));
@@ -194,7 +210,7 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, w
   const grown = n1((f) => (f.look.hair?.even ? Math.max(paler(f), Math.min(1, (light(f.look.hair.root) - .03) / .1)) : paler(f)));
   const fine = mix(vec3(.039, .020, .014), v3((f) => f.look.hair?.root ?? [0, 0, 0]).mul(.62), grown).mul(tone.mul(.8).add(.6));
   const tips = smoothstep(.38, .98, strip.y).mul(lock.add(is(10))).mul(own(1, (_f, o) => (o.userData.play ? 0 : 1)));
-  m.colorNode = mix(mix(strand, fine, baby), fine.mul(1.4), tips);
+  m.colorNode = lash.colour(mix(mix(strand, fine, baby), fine.mul(1.4), tips));
   m.aoNode = mix(depth, 1, solid.add(baby));
   m.specularIntensityNode = mix(depth.mul(.17), .25, solid);
   m.roughnessNode = mix(.62, .4, wet);
