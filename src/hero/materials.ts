@@ -137,12 +137,16 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   const tab = (k: keyof typeof T): any => { const i = keys.indexOf(k); return float(packs[i >> 2]['xyzw'[i & 3]]); };
   const vc = vertexColor();
   const st: any = uv().mul(tab('tiles'));
-  const d = texture(detailTextures(o.detailSize ?? 256), st).depth(int(tab('layer')));
   const isFace = smoothstep(9.5, 9.9, attribute('mat', 'float')).mul(smoothstep(10.9, 10.5, attribute('mat', 'float')));
   const isGlow = smoothstep(8.5, 8.9, attribute('mat', 'float')).mul(smoothstep(9.9, 9.5, attribute('mat', 'float')));
   const matF = attribute('mat', 'float');
   /** skin of the body and of the face */
   const isSkin: any = smoothstep(4.5, 4.9, matF).mul(smoothstep(5.5, 5.1, matF)).add(isFace).min(1);
+  // The courier's bare hands have a second UV below zero. Read
+  // their ridges and calluses in the existing body detail sample.
+  const hand = o.courier && !o.cloth && !o.face ? smoothstep(-.18,-.36,attribute('uv1','vec2').x).mul(isSkin) : null;
+  const layer = hand ? mix(tab('layer'),float(LAYER.hand),hand) : tab('layer');
+  const d = texture(detailTextures(o.detailSize ?? 256), st).depth(int(layer));
   const water = o.resident ? STREET_WATER : o.courier || o.brim !== undefined ? COAT : null;
   const wet: any = water ? mix(water.x, water.y, isSkin) : WET;
 
@@ -196,6 +200,7 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   const skinTint = vec3(1.015, 0.997, 0.99).add(vec3(0.075, -0.024, -0.047).mul(skinVar)).mul(fine.mul(0.026).add(1));
 
   let base: any = vc.rgb;
+  if (hand) base = base.mul(vec3(.32,.52,.69).mul(d.a.sub(.5).mul(hand)).add(1));
   let silk: any = float(0);
   if (o.courier && o.cloth) {
     const panel: any = attribute('panel', 'vec2'), scarf = smoothstep(0.2, 0.8, matF);
@@ -284,7 +289,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   base = mix(base, base.mul(1.25).add(vec3(0.016, 0.014, 0.011)), wear.mul(0.55));
   base = base.mul(foldH.oneMinus().mul(foldK).mul(0.1).oneMinus());
   const variation = d.a.sub(0.5).mul(2).mul(tab('colV')).add(1);
-  const cavity = mix(float(1), d.b.mul(0.9).add(0.25).min(1), tab('cavity'));
+  const depth = hand ? tab('cavity').add(hand.mul(.52)) : tab('cavity');
+  const cavity = mix(float(1), d.b.mul(0.9).add(0.25).min(1), depth);
   // seen through an open mouth, the inside of the skull must be dark, not a lit wall
   const isHair: any = smoothstep(6.5, 6.9, matF).mul(smoothstep(7.5, 7.1, matF));
   /** a hair card keeps its strands' fullness in the colour's alpha, where other things keep how hollow they are */
@@ -334,7 +340,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
     const shade = smoothstep(o.brim - 0.105, o.brim + 0.021, P0.y);
     base = base.mul(shade.mul(-0.39).add(1));
   }
-  const bump = boot ? tab('bump').mul(boot.wax.mul(-.59).add(1)) : tab('bump');
+  const strength = hand ? tab('bump').add(hand.mul(.28)) : tab('bump');
+  const bump = boot ? strength.mul(boot.wax.mul(-.59).add(1)) : strength;
   let Nf: any = perturb(N, st, d.xy.mul(2).sub(1), bump), sweat: any = float(0);
   if (o.arm) {
     const { map, there } = armSkin(), at: any = attribute('uv1', 'vec2'), on: any = smoothstep(0.4, 0.6, at.x).mul(isSkin).mul(there as any), look = (du: number, dv: number): any => texture(map, vec2(at.x.add(du), at.y.oneMinus().sub(dv)));

@@ -4,8 +4,9 @@
 import * as THREE from 'three/webgpu';
 import { fbm, noise3 } from './rng';
 import { carrier } from './carrier';
+import { handPrint } from './hand-print';
 
-export const LAYER = { cloth: 0, wool: 1, leather: 2, straw: 3, metal: 4, skin: 5, hair: 6, rough: 7, carrier: 8 } as const;
+export const LAYER = { cloth: 0, wool: 1, leather: 2, straw: 3, metal: 4, skin: 5, hair: 6, rough: 7, carrier: 8, hand: 9 } as const;
 const LAYERS = Object.keys(LAYER).length;
 
 let cache: { size: number; tex: THREE.DataArrayTexture } | null = null;
@@ -77,9 +78,10 @@ export function detailTextures(size = 256): THREE.DataArrayTexture {
   };
   heights[LAYER.rough] = (u, v) => [0.5 + A(u * 2, v * 2) * 0.8 + Bn(u, v) * 0.1, 0.5 + A(u, v)];
   heights[LAYER.carrier] = (u, v) => carrier(u, v, A(u, v), Bn(u, v));
+  heights[LAYER.hand] = (u,v) => handPrint(u,v,A(u,v),Bn(u,v));
 
   const data = new Uint8Array(n * 4 * LAYERS), hbuf = new Float32Array(n);
-  const strength = [2.2, 3.2, 2.4, 3.4, 0.9, 1.6, 2.6, 2.0, 1.85];
+  const strength = [2.2, 3.2, 2.4, 3.4, 0.9, 1.6, 2.6, 2.0, 1.85, 2.45];
   for (let l = 0; l < LAYERS; l++) {
     const fn = heights[l], off = l * n * 4;
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
