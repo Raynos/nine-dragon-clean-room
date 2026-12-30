@@ -49,6 +49,7 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [Two swallows](swallows/README.md) | Both kite returns, the family’s answer in the sky, the mountain survey and the eleventh review |
 | [At eye level](viewfinder/README.md) | The first-person flight, market lights, street camera, photographs and twelfth review |
 | [Above the market](silver/README.md) | Paired skylines, silver fireworks, upstairs residents, frame timings and thirteenth review |
+| [Upstairs in Dragon Gate Square](occupants/README.md) | Matched views, the fourteenth review, the three independent scorecards and repeat frame timings |
 | [On the other side of the glass](windows/README.md) | The bedroom, kitchen and dining table from the pavement, with matched shots and measurements |
 | [The far side of the post](bindings/README.md) | Hanging Village rail repairs seen from above the drop and from the plank walk |
 | [Cable car roof](roof/README.md) | Live route, boarding, contact, combat and landing |
