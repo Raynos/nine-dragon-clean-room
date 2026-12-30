@@ -155,6 +155,8 @@ export class SpringCamera {
   leads(dyaw: number): void { this.yaw += dyaw; this.out = { ...this.out, round: 0 }; this.orbitWait = Math.max(this.orbitWait, 2 * CRAMPED.every); }
   /** seconds since the player last turned it */
   get handsOff(): number { return this.idle; }
+  /** vertical look the player has asked for since the last picture (radians) */
+  get pitchInput(): number { return this.thumb.pitch; }
   shake(amount: number): void { this.trauma = Math.min(1, this.trauma + amount * this.shakes); }
   /** knocked to one side (rad), and the picture closed in (degrees, under 0) or thrown open: both are gone again in a moment */
   kick(yaw: number, pitch: number): void { this.kicked.yaw += yaw * this.shakes; this.kicked.pitch += pitch * this.shakes; }

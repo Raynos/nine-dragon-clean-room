@@ -35,6 +35,7 @@ export class FallCam {
   private steep = 0; private steepTo = 0; private steepT = 0;
   private hasty = false;
   private roof: Vec | null = null;
+  private roofLook = 0;
   /** his hands caught him, and the lens is still on the wall's side of him */
   private saved = false;
   /** and he still hangs where he was caught */
@@ -134,7 +135,11 @@ export class FallCam {
     // Leave yaw and the player's pitch alone, including a deliberate look up.
     if (h.st !== 'vault') this.roof = h.zip?.a.rail ? h.zip.a.land : null;
     const roof = this.roof;
-    const framing = roof && cam.handsOff > .045 && cam.pitch < .28;
+    // Steering across the gap often needs a small horizontal pan. Only
+    // a deliberate vertical look takes over the tilt, until he lands.
+    if (!roof) this.roofLook = 0;
+    else if (Math.abs(this.roofLook) < .028) this.roofLook += cam.pitchInput;
+    const framing = roof && Math.abs(this.roofLook) < .028 && cam.pitch < .28;
     if (framing) {
       const range = Math.hypot(h.pos.x - roof.x, h.pos.z - roof.z);
       const pitch = -clamp(Math.atan2(h.pos.y + 1.1 - roof.y, range + 4), .13, .28);

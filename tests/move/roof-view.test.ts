@@ -40,3 +40,27 @@ it.each([16 / 9, 390 / 844])('shows the second roof under his feet on the way ac
   expect(cam.shot.boom).toBeCloseTo(1, 2);
   h.remove();
 });
+
+it('keeps the deck in view as the player pans, yields to a vertical look for the whole crossing', async () => {
+  const place = await yard([floor(250, 2.6, -1.3), floor(250, 2.6, 15.9)]);
+  const h = new Hands(place, { x: 0, y: 250.03, z: 0 }), cam = new SpringCamera(place.phys), lens = new FallCam(h.hero, cam);
+  cam.pitch = .055;
+  cam.yaw = -Math.PI / 2;
+  const frame = (pan = 0, tilt = 0) => {
+    h.tick(); h.tick();
+    cam.turn(pan, tilt);
+    lens.update(2 * M.tick, 16 / 9);
+    cam.update(2 * M.tick, h.hero.pos, 16 / 9);
+  };
+  for (let i = 0; i < 30; i++) frame();
+  h.hero.hookTo({ id: 'at the rail', x: 13.5, y: 251.9, z: 0, land: { x: 14.6, y: 250, z: 0 }, rail: 1.1 });
+  for (let i = 0; i < 9; i++) frame(.004);
+  expect(cam.shot.tilt).toBeLessThan(-.16);
+  expect(cam.yaw).toBeCloseTo(-Math.PI / 2 - .036, 5);
+  frame(.004, -.1);
+  for (let i = 0; i < 8; i++) frame();
+  expect(h.hero.st).toBe('vault');
+  expect(cam.pitch).toBeCloseTo(.155, 5);
+  expect(cam.shot.tilt).toBeGreaterThan(-.04);
+  h.remove();
+});
