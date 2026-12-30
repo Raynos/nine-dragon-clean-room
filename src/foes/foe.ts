@@ -1324,10 +1324,32 @@ export class Foe {
       const dx = this.pos.x - p.x, dz = this.pos.z - p.z, d = Math.hypot(dx, dz), m = this.kind.radius + r;
       if (d < m && d > 1e-3 && Math.abs(p.y - this.pos.y) < 1.8) { this.vel.x += (dx / d) * (m - d) * k; this.vel.z += (dz / d) * (m - d) * k; }
     };
-    for (const o of this.fight.foes) if (o !== this && o.alive && o.st !== 'air') apart(o.pos, o.kind.radius + 0.25, 5);
+    // A reserve changing ends gives way to the man defending the lane.
+    // Share the same separation impulse equally between two active fighters.
+    for (const o of this.fight.foes) if (o !== this && o.alive && o.st !== 'air') {
+      const held = this.line && o.line && this.waits !== o.waits;
+      apart(o.pos, o.kind.radius + 0.25, held ? (this.waits ? 8 : 2) : 5);
+    }
     // a hero in a swing, a dodge or on the rope goes past or through; one just walking is stepped back from
     const { hero, fighter } = this.fight;
+    const pair = fighter.paired;
+    if (pair && pair !== this && this.open && Math.abs(this.pos.y - hero.pos.y) < 1.6) this.passPair(hero.pos, pair.pos);
     if (this.act?.a.strike !== 'dash' && !fighter.act && hero.st === 'move') apart(hero.pos, M.bodyRadius + 0.1, 3);
+  }
+
+  /** Two people locked together occupy the space between them. Carry
+   *  the third man's step along that line, shedding only the inward part
+   *  of his momentum. The ordinary edge and wall tests still follow. */
+  private passPair(h: Vec, other: Vec): void {
+    const x = other.x - h.x, z = other.z - h.z, span = x * x + z * z;
+    const dx = this.pos.x - h.x, dz = this.pos.z - h.z;
+    const t = span > .001 ? clamp((dx * x + dz * z) / span, 0, 1) : 0;
+    const rx = dx - t * x, rz = dz - t * z, d = Math.hypot(rx, rz), room = this.kind.radius + M.bodyRadius;
+    if (d > room + .2) return;
+    const nx = d > .001 ? rx / d : Math.cos(this.facing), nz = d > .001 ? rz / d : -Math.sin(this.facing);
+    const v = this.vel, out = Math.min(2.8, (room - d) * 15), push = Math.max(0, out - v.x * nx - v.z * nz);
+    v.x += nx * push;
+    v.z += nz * push;
   }
 
   private land(): void {

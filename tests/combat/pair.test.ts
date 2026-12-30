@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { FINISHER, RULES } from '../../src/combat/data';
 import { M } from '../../src/metrics';
+import { SafetyLine } from '../../src/move/line';
 import { ring } from './ring';
 
 it('steps into or backs out to the shared mark, then holds both actors until release', async () => {
@@ -40,4 +41,53 @@ it('gives a wide strike one shared impact hold even if it hits three targets', a
   expect(r.of('hit')).toHaveLength(3);
   expect(stops).toHaveLength(1);
   expect(stops[0] * M.tick).toBeLessThanOrEqual(0.15);
+});
+
+it.each([-1, 1])('a third guard carries his momentum past the occupied finishing mark on side %i', async side => {
+  const r = await ring({ level: 3 }), [f] = r.face(['cleaver_boy'], 1.95);
+  r.run(.1);
+  f.turnedAside(true);
+  f.turnedAside(true);
+  r.run(.05);
+  expect(r.fighter.finish).toBe(f);
+  const h = r.hero.pos;
+  const other = r.fight.spawn('cleaver_boy', 3, { x: h.x + side * .6, y: h.y, z: h.z - .9 });
+  other.wake();
+  other.hold(2);
+  other.grounded = true;
+  other.vel.x = -side * 4.2;
+  other.vel.z = 2.7;
+  r.hand.tap('attack');
+  r.tick();
+  expect(r.fighter.paired).toBe(f);
+  const start = r.fight.time;
+  let closest = Infinity, speed = 0;
+  for (let i = 0; i < 90 && r.fighter.paired; i++) {
+    r.tick();
+    const dx = other.pos.x - h.x, dz = other.pos.z - h.z;
+    closest = Math.min(closest, Math.hypot(dx, dz));
+    speed = Math.max(speed, Math.hypot(other.vel.x, other.vel.z));
+    if (r.fight.time - start > .32) expect(side * dx).toBeGreaterThan(.55);
+  }
+  expect(closest).toBeGreaterThan(.57);
+  expect(speed).toBeLessThan(5.5);
+  expect(r.of('finish')).toHaveLength(1);
+});
+
+it('a reserve changing ends yields most of the step to his active partner', async () => {
+  const r = await ring({ level: 3 }), h = r.hero.pos;
+  const guard = (x: number, hold: number) => {
+    const f = r.fight.spawn('cleaver_boy', 3, { x: h.x + x, y: h.y, z: h.z - 2 });
+    f.wake();
+    f.hold(hold);
+    f.grounded = true;
+    f.line = new SafetyLine({ ...f.pos });
+    return f;
+  };
+  const lead = guard(-.32, 2), reserve = guard(.32, Infinity);
+  const xl = lead.pos.x, xr = reserve.pos.x;
+  r.tick();
+  expect(lead.pos.x).toBeLessThan(xl);
+  expect(reserve.pos.x - xr).toBeGreaterThan(2 * (xl - lead.pos.x));
+  expect(reserve.waits).toBe(true);
 });
