@@ -23,7 +23,13 @@ function sections(rows: number[][], sides: number, fish: boolean): BufferGeometr
       if (i && h) faces.push(j, r - sides, r);
       const wave = fish || !h ? 0 : Math.sin(i * 1.6 + 3 * a);
       const cut = fish ? 1 : 1 + .28 * Math.abs(t * u) + .036 * wave;
-      v.push((x + 1.3 * wave) * .001, (y + h * u * cut) * .001, (w * t * cut + wave) * .001);
+      const py = y + h * u * cut, pz = w * t * cut + wave;
+      // A thumb-sized tuck under the fish. On the palm side, thin the
+      // towel at the heel and let it fill the shallow cup of the fingers.
+      const tuck = 17 * Math.max(0, -py / 42) * Math.max(0, Math.min(1, (-x - 6) / 21));
+      const rim = 2.4 * Math.min(1, (x / 28) ** 2);
+      const pad = Math.max(0, pz / 15) * Math.max(-6, Math.min(9, 2.2 + rim + .28 * py));
+      v.push((x + 1.3 * wave) * .001, (fish ? py : py + tuck) * .001, (fish ? pz : pz + pad) * .001);
       const ink = fish ? u > .9 ? 0x7a5661 : u > .62 ? 0xdf887b : Math.abs(u) < .15 ? 0xe0aa40 : 0xe8e9e1
         : i === 2 || i === 4 ? 0x427d9b : 0xe6e1ce;
       const shade = fish ? 1 - Math.max(0, (x + 62) * .023) : .85 + .12 * wave - .24 * Math.max(0, t);

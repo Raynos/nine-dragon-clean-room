@@ -1,4 +1,4 @@
-import { MeshBasicMaterial, Texture, Vector3 } from 'three/webgpu';
+import { MeshBasicMaterial, Texture, Triangle, Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { Body, Bones } from '../../src/crowd/body';
 import { compress, offEye, PAD } from '../../src/crowd/compress';
@@ -25,6 +25,23 @@ it('keeps both the bench and the fish from the doctor’s line', () => {
   }
   for (let i = 1; i < bits.length; i++) expect(bits[i]!.boundingBox!.intersectsBox(bits[i - 1]!.boundingBox!)).toBe(true);
   expect(bits[2]!.boundingBox!.min.x).toBeLessThan(-.135);
+});
+
+it('folds clear of the thumb and fills the gap beneath the fingers', () => {
+  // Palm space, measured on the skinned porter at the first press.
+  // Units in millimetres. Permit two millimetres of give in the fabric.
+  const [cloth] = compress(), p = cloth.attributes.position, idx = cloth.index!.array;
+  const faces: Triangle[] = [];
+  const vertex = (v: number) => new Vector3().fromBufferAttribute(p, v).multiplyScalar(1e3);
+  for (let i = 0; i < idx.length; i += 3) faces.push(new Triangle(vertex(idx[i]), vertex(idx[i + 1]), vertex(idx[i + 2])));
+  const point = new Vector3(), on = new Vector3();
+  for (const [x, y, z] of [
+    [-28, -29, -.9], [-12.7, -34.7, 4.2], [-27.7, 6, 20.4], [-8.4, 20.9, 22.3], [11.5, 24.2, 22], [.5, 2.3, 16.1],
+  ]) {
+    point.set(x, y, z);
+    const gap = Math.min(...faces.map(f => f.closestPointToPoint(point, on).distanceTo(point)));
+    expect(gap).toBeLessThan(2.1);
+  }
 });
 
 it('winces on contact and relaxes the eyelids before the next person uses this face', () => {
