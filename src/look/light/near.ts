@@ -62,16 +62,30 @@ export class Near {
   /** The list is another one: a district of the city came or went. A lamp that hangs in both, in the same spot, burns on in its place, with the shade it had until the new one is worked out. (All of them went
    *  out here once and came back one by one: for a second everything he saw by lamplight was dark, 22 December 2026) */
   set(lamps: Float32Array, carried?: ReadonlyMap<number, number>): void {
-    const old = this.lamps, spot = (l: Float32Array, n: number): string => `${l[n * LAMP]} ${l[n * LAMP + 1]} ${l[n * LAMP + 2]} ${l[n * LAMP + 3]}`;
-    const now = new Map<string, number>(), reserved = carried?.size ? new Set(carried.values()) : undefined;
-    for (let n = 0; n < lamps.length / LAMP; n++) {
+    // Only a lamp with a live slot can keep its shade. Index these few
+    // instead of formatting four numbers for every lamp in the city.
+    // The sum finds candidates. Both the position and reach must match.
+    const old = this.lamps, candidates = new Map<number, number[]>(), now = new Map<number, number>();
+    const sum = (a: Float32Array, i: number): number => a[i]! + a[i + 1]! + a[i + 2]! + a[i + 3]!;
+    for (const slot of this.slots) if (slot && !this.carried.has(slot.lamp)) {
+      const k = sum(old, slot.lamp * LAMP), row = candidates.get(k);
+      if (row) row.push(slot.lamp);
+      else candidates.set(k, [slot.lamp]);
+    }
+    const reserved = carried?.size ? new Set(carried.values()) : undefined;
+    if (candidates.size) for (let n = 0; n < lamps.length / LAMP; n++) {
       if (reserved?.has(n)) continue;
-      const k = spot(lamps, n); if (!now.has(k)) now.set(k, n);
+      const i = n * LAMP, row = candidates.get(sum(lamps, i));
+      if (!row) continue;
+      for (const lamp of row) {
+        const j = lamp * LAMP;
+        if (lamps[i] === old[j] && lamps[i + 1] === old[j + 1] && lamps[i + 2] === old[j + 2] && lamps[i + 3] === old[j + 3] && !now.has(lamp)) now.set(lamp, n);
+      }
     }
     this.place.clear(); this.kept.length = 0;
     this.slots.forEach((s, i) => {
       if (!s) return;
-      const n = this.carried.has(s.lamp) ? carried?.get(s.lamp) : now.get(spot(old, s.lamp));
+      const n = this.carried.has(s.lamp) ? carried?.get(s.lamp) : now.get(s.lamp);
       if (n === undefined || this.place.has(n)) { this.slots[i] = null; return; }
       s.lamp = n; this.place.set(n, i); this.kept.push(n);
     });
