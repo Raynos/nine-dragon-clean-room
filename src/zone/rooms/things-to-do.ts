@@ -4,6 +4,7 @@ import type { Object3D } from 'three/webgpu';
 import { clamp } from '../../core/rng';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { BARE, BLACK, BRASS, CHINA, DARK, PAPER, RED_WOOD, STEEL, WOOD, between, bowl, can, dye, dyed, p, plain, turned, type RGB } from '../../look/things/make';
+import { hood } from './safelight';
 import { STILL, type Hands, type Now } from './hands';
 import { endless } from '../../core/ends';
 
@@ -104,6 +105,7 @@ function picture(s: Shape, k: number): void {
 export const bath: Hands = {
   from: [0, 0.42, 0.3], to: [0, 0, 0], fov: 36, half: 0.17, keys: 'Rock the tray: left, right', glass: 'Rock the tray with a finger',
   parts: {
+    hood,
     tray: (s) => { const w = 0.15, d = 0.115, e = plain([0.5, 0.48, 0.42], { wet: 0.7 }); s.box([-w, 0, -d], [w, 0.006, d], e); for (const [x0, z0, x1, z1] of [[-w, -d, w, -d + 0.008], [-w, d - 0.008, w, d], [-w, -d, -w + 0.008, d], [w - 0.008, -d, w, d]] as const) s.box([x0, 0, z0], [x1, 0.036, z1], e, { bevel: 0.003 }); },
     ...Object.fromEntries(Array.from({ length: STEPS }, (_, i) => [`print ${i}`, (s: Shape): void => { picture(s, i / (STEPS - 1)); }])),
     tongs: (s) => {
@@ -123,16 +125,18 @@ export const bath: Hands = {
   },
   begins(r) {
     let k = 0, lean = 0, was = 0, rock = 0, up = 0, t = 0; const slow = between(r, 0.85, 1.15);
-    const print = { paper: null as Object3D | null, get exposure() { return k; } };
+    const print = { tray: undefined as Object3D | undefined, get lift() { return up * up * (3 - 2 * up); }, paper: null as Object3D | null, get exposure() { return k; } };
     return {
       print, get done() { return up >= 1; }, count: null, word: 'Take it out',
       get says() { return k < 0.5 ? '“Too soon. They look like steam.” She hangs it up all the same.' : k > 0.82 ? '“Too long. That is a photograph of the night.”' : '“There they are. Three of them, and the door was still blue.”'; },
       tick(dt, n) { t += dt; if (up > 0) { up = Math.min(1, up + dt / 0.8); return null; } lean = near(lean, n.x, dt, 8); rock = near(rock, Math.min(1, Math.abs(lean - was) / Math.max(dt, 1e-3) / 2.2), dt, 3); was = lean; k = Math.min(1, k + dt * (0.012 + 0.085 * rock) * slow); if (n.press) { up = 0.01; return 'splash'; } return null; },
       wise: (): Now => (k > 0.68 ? { ...STILL, press: true, held: true } : { ...STILL, x: Math.sign(Math.sin(t * 5)) }),
-      get pullBack() { return .18 * up * up * (3 - 2 * up); },
+      get pullBack() { return .18 * print.lift; },
       shows(part, now) {
-        const lift = up * up * (3 - 2 * up), roll = lean * (1 - lift);
-        put(part('tray'), 0, 0, 0).rotation.z = -roll * .09;
+        const lift = print.lift, roll = lean * (1 - lift);
+        put(part('hood'), 0, 0, 0);
+        print.tray = put(part('tray'), 0, 0, 0);
+        print.tray.rotation.z = -roll * .09;
         const on = Math.min(STEPS - 1, Math.round(k * (STEPS - 1)));
         for (let i = 0; i < STEPS; i++) {
           const o = part(`print ${i}`);

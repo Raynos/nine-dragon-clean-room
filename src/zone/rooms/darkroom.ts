@@ -1,8 +1,10 @@
 import * as THREE from 'three/webgpu';
 import { attribute, dot, float, mix, texture, uniform, uv, vec3 } from 'three/tsl';
 import { contactSheet, type Negative, type Reader, type Sheet } from './contact-sheet';
+import type { AudioEngine } from '../../audio/engine';
 import type { RoomCard } from './card';
 import type { Round } from './hands';
+import { Developer } from './developer';
 import { onLine, type ReaderInput } from './line';
 import type { Peg } from './pegs';
 
@@ -89,6 +91,7 @@ const readLocal: Read = async () => (await import('../../photos/album')).readRol
  * district after leaving. At no point does a bad photo block the game. */
 export class Darkroom {
   private prints?: Paper;
+  private readonly bath: Developer;
   private last: string[] = [];
   private ticket = 0;
   private closed = false;
@@ -96,7 +99,11 @@ export class Darkroom {
   constructor(
     private readonly wall: THREE.Object3D, private readonly pegs: readonly Peg[],
     private readonly read: Read = readLocal, private readonly reader?: Reader,
-  ) {}
+  ) {
+    let scene = wall;
+    while (scene.parent) scene = scene.parent;
+    this.bath = new Developer(scene);
+  }
 
   async refresh(): Promise<void> {
     if (this.closed) return;
@@ -117,14 +124,20 @@ export class Darkroom {
     } catch { /* The keeper's own portraits still work without a local roll. */ }
   }
 
-  draw(print: Round['print']): void { this.prints?.draw(print); }
+  draw(print: Round['print'], dt = 0, audio?: AudioEngine): void {
+    if (this.closed) return;
+    if (print?.tray) this.bath.follow(print.tray,print.lift ?? 0,dt,audio);
+    this.prints?.draw(print);
+  }
 
   look(card: RoomCard, input: ReaderInput, aspect: () => number) {
     return this.prints ? onLine(card, this.prints.pins, input, aspect) : null;
   }
 
   stop(): void {
+    if (this.closed) return;
     this.closed = true;
+    this.bath.stop();
     ++this.ticket;
     this.prints?.stop();
     this.prints = undefined;

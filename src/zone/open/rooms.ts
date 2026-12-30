@@ -122,7 +122,7 @@ export class Within {
   }
   /** how the lens stands decides which walls are drawn, and what stands before it goes */
   draw(dt: number): void {
-    for (const t of this.tables) { t.draw(dt); if (t.round.print) this.prints?.draw(t.round.print); }
+    for (const t of this.tables) { t.draw(dt); if (t.round.print) this.prints?.draw(t.round.print, dt, this.busy ? this.o.audio : undefined); }
     const { card } = this, { camera, hero: { pos } } = this.o.game, hide = behind(card, camera.position), eye = into(card, camera.position), him = into(card, { x: pos.x, y: pos.y + 1.1, z: pos.z });
     for (const [side, g] of this.made.parts) g.visible = side === 'middle' || (!hide.has(side) && !this.without.has(side)); for (const [p, side, g] of this.made.things) g.visible = !(side && hide.has(side)) && (this.busy || !before(p, eye, him));
   }

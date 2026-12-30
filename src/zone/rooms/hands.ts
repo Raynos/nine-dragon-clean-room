@@ -16,7 +16,7 @@ export const STILL: Now = { x: 0, y: 0, held: false, press: false };
 export interface Round {
   readonly done: boolean;
   /** When a sheet is in the developer, this is the visible surface to print on. */
-  readonly print?: { readonly paper: THREE.Object3D | null; readonly exposure: number };
+  readonly print?: { readonly paper: THREE.Object3D | null; readonly exposure: number; readonly tray?: THREE.Object3D; readonly lift?: number };
   /** Extra working distance as his hands lift a piece toward his face. */
   readonly pullBack?: number;
   /** in the corner: 'Parcels 1 of 3' */ readonly count: string | null;
@@ -69,9 +69,9 @@ export function plays(h: Hands, q: Round, place: Place, o: { input: Pick<Input, 
   const slid = finger(typeof window === 'undefined' ? null : window), how = reminds(); let t = 0, back = 0, idle = 0, last = 0, over = false, moved = false, zoom = 0;
   return {
     hands: 'none', get count() { return q.count; },
-    get prompt() { if (q.done) return null; if (!moved && t < SAYS) return { press: 'walk' as const, text: o.input.device === 'touch' ? h.glass : h.keys }; return q.word ? { press: 'interact' as const, text: q.word, ...(h.holds && { hold: 1, far: q.far ?? 0 }) } : { press: 'interact' as const, text: 'Let go' }; },
+    get prompt() { if (q.done || q.print?.lift) return null; if (!moved && t < SAYS) return { press: 'walk' as const, text: o.input.device === 'touch' ? h.glass : h.keys }; return q.word ? { press: 'interact' as const, text: q.word, ...(h.holds && { hold: 1, far: q.far ?? 0 }) } : { press: 'interact' as const, text: 'Let go' }; },
     tick(dt) {
-      t += dt; { const line = o.input.device === 'touch' ? h.glass : h.keys, far = q.count; /* (and how far he is: the city's page shows no counter) */ if (over || q.done) how.says(null); else how.says(!moved && t < SAYS ? null : line, far); } if (over) return 'done'; if (q.done) { last += dt; if (last > LAST) return 'done'; return 'on'; } const { input } = o;
+      t += dt; { const line = o.input.device === 'touch' ? h.glass : h.keys, far = q.count; /* (and how far he is: the city's page shows no counter) */ if (over || q.done || q.print?.lift) how.says(null); else how.says(!moved && t < SAYS ? null : line, far); } if (over) return 'done'; if (q.done) { last += dt; if (last > LAST) return 'done'; return 'on'; } const { input } = o;
       /* (the press that brought him here is not the first of it) */ const early = t < 0.4, press = input.consume('interact') && !early, n: Now = { x: input.move.x || slid.x, y: input.move.y || slid.y, held: !early && input.isHeld('interact'), press };
       const busy = Math.abs(n.x) > 0.2 || n.held || n.press || (!!h.back && Math.abs(n.y) > 0.2); if (busy) moved = true; idle = busy ? 0 : idle + dt; back = !h.back && n.y < -0.6 && Math.abs(n.x) < 0.5 ? back + dt : 0;
       if (back > BACK || idle > IDLE || (press && !q.word)) { over = true; return 'done'; }
