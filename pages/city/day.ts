@@ -76,10 +76,11 @@ export class Day {
   /** Seconds of simulation time at the wharves. */
   readonly tide = common(0);
   private bank: ReturnType<typeof oppositeBank> | null = null;
+  private terrain: ReturnType<HarbourLight['terrain']> | null = null;
   private dome: ReturnType<typeof dome> | null = null;
   private clouds?: Clouds;
 
-  private behind(d: N): N { return this.horizon.behind(d, cameraPosition, this.tide, this.clouds); }
+  private behind(d: N): N { return this.horizon.behind(d, cameraPosition, this.tide, this.clouds, !!this.terrain); }
   /** TSL: 1 where no sky gets in, 0 in the open */ private shut(open: N): N { return smoothstep(0.02, 0.3, open).oneMinus(); }
   /** TSL: 1 in the city, 0 from 8 m outside it on */
   private within(p: N): N { const { low, n, cell } = this.file, half = n.map((v) => (v * cell) / 2), off: N = p.sub(vec3(...low).add(vec3(...half))).abs().sub(vec3(...half)); return smoothstep(0, 8, max(off.x, max(off.y, off.z))).oneMinus(); }
@@ -131,6 +132,8 @@ export class Day {
     scene.add(all, s, s.target); (scene as N).backgroundNode = null; (scene as N).fogNode = Fn(() => this.veil())();
     this.dark = darkPicture(renderer, scene, camera, { phone, haze: this.firelight.air(camera, this.haze), shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
     this.clouds = new Clouds(phone);
+    this.terrain = this.horizon.terrain(phone, renderer.reversedDepthBuffer);
+    this.dark.clear(this.terrain.material); scene.add(this.terrain);
     this.dome = dome(direction => this.behind(direction), renderer.reversedDepthBuffer);
     this.dark.clear(this.dome.material); scene.add(this.dome);
     this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide, this.horizon.lightning.source); this.dark.clear(this.bank.material); scene.add(this.bank);
@@ -141,6 +144,7 @@ export class Day {
   /** the city is left: its pictures and passes go */
   dispose(): void {
     this.clouds?.dispose(); this.clouds = undefined;
+    this.terrain?.removeFromParent(); this.terrain?.geometry.dispose(); this.terrain?.material.dispose(); this.terrain = null;
     this.dome?.removeFromParent(); this.dome?.geometry.dispose(); this.dome?.material.dispose(); this.dome = null;
     this.bank?.removeFromParent(); this.bank?.geometry.dispose(); this.bank?.material.dispose(); this.bank = null; this.pools?.dispose(); this.firelight.dispose(); this.light.dispose(); this.suns.dispose(); this.streets.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
 

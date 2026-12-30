@@ -3,6 +3,7 @@
 // The ground is part of the sky. The houses are one batch of solid shapes.
 import * as THREE from 'three/webgpu';
 import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
+import { channel } from './kowloon/channel';
 import { berthed, hoist, terminalColour, terminals } from './terminal';
 import { If, cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
 import { Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3, vec4 } from '../tsl';
@@ -113,7 +114,7 @@ function water(v: View, p: N, px: N): N {
 
 /** The gorge has a river of its own which runs past the carriage even
  * when the camera is standing still (hills.ts). */
-export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N, time: N, moon: N, bolt: N = vec4(0)): N {
+export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N, time: N, moon: N, bolt: N = vec4(0), far?: { rain: N; glow: N }): N {
   return Fn(() => {
     // Take the derivative before the rays part. Only the narrow strip
     // straddling the shore has to shade both water and streets.
@@ -122,7 +123,7 @@ export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N
     If(down.greaterThan(.003), () => {
       const across = d.xz.div(max(length(d.xz), .0001)).toVar();
       const v: View = { eye, d, across, sun, under, sky, lamps, time, moon, bolt };
-      const t = min(9000, max(1, eye.y).div(down)).toVar('waterline');
+      const t = min(far ? 84000 : 9000, max(1, eye.y).div(down)).toVar('waterline');
       const p = eye.xz.add(d.xz.mul(t)).toVar('shorePosition'), px = pixel.mul(t).div(max(.12, down));
       const bank = length(p).sub(coastAt(atan(p.y, p.x)));
       const below = vec3(0).toVar('shoreColour');
@@ -130,7 +131,19 @@ export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N
       If(bank.greaterThan(px.negate()), () => {
         below.assign(mix(below, land(v, p, px, bank), smoothstep(px.negate(), px, bank)));
       });
-      colour.assign(mix(colour, below, exp(t.div(-3200)).mul(smoothstep(.003, .035, down))));
+      if (far) {
+        const veil = under.mul(.64).add(amber().mul(pow(max(0, dot(d, sun)), 8)).mul(lamps).mul(.87));
+        const low = mix(colour,veil,smoothstep(290,1280,t));
+        const city = mix(low,below,exp(t.div(-3420))).toVar('cityPlain');
+        If(length(p).greaterThan(2010), () => {
+          const w = { ...far, sun, air: under, sky, lamps, strike: bolt };
+          const { haze, clarity, shore } = channel(w,d,vec3(p.x,0,p.y),t,float(0),clamp(far.rain,0,1),px);
+          city.assign(mix(city, mix(haze,shore,clarity), smoothstep(2010,2610,length(p))));
+        });
+        colour.assign(mix(colour,city,smoothstep(24700,9450,t).mul(smoothstep(.003,.015,down))));
+      } else {
+        colour.assign(mix(colour, below, exp(t.div(-3200)).mul(smoothstep(.003, .035, down))));
+      }
     });
     return colour;
   })();

@@ -14,19 +14,22 @@ export function rangeGeometry(phone: boolean): THREE.BufferGeometry {
   const rows = new Float32Array(rings);
   const x = new Float32Array(around), z = new Float32Array(around);
   for (let i = 0; i < around; i++) {
-    const a = i * 2 * Math.PI / around;
+    // Fit the western islands into the sunset window between the
+    // pillars. The small change of scale fades out before the north.
+    const angle = i * 2 * Math.PI / around;
+    const a = angle + .247*Math.exp(-(((angle-4.41)/.54)**2));
     x[i] = Math.sin(a); z[i] = -Math.cos(a);
   }
   for (let j = 0; j < rings; j++) {
     const metres = survey.metres[j * hop];
-    const radius = rows[j] = 2610 + 4900*Math.log1p((metres-1170)/9000);
+    const radius = rows[j] = 2610 + 3160*Math.log1p((metres-1170)/5800);
     for (let i = 0; i < around; i++) {
       const k = (j*around+i)*3;
       // Drop sea clutter and the low roofs of the actual Kowloon.
       const at = (j*survey.width+i)*hop;
       const sample = phone && j+1 < rings ? Math.max(field[at],field[at+1],field[at+survey.width],field[at+survey.width+1]) : field[at];
       xyz[k] = radius*x[i];
-      xyz[k+1] = Math.max(0, sample*survey.quantum-33) * Math.min(1, j/3);
+      xyz[k+1] = Math.max(0, sample*survey.quantum*1.15-29) * Math.min(1, j*hop/3);
       xyz[k+2] = radius*z[i];
     }
   }
@@ -34,13 +37,19 @@ export function rangeGeometry(phone: boolean): THREE.BufferGeometry {
   let count = 0;
   // Inner slopes cover the valley behind. Keep the far plane clean for
   // the roofs, distant traffic and water painted on the same horizon.
+  const angleScale = new Float32Array(around);
+  for (let i = 0; i < around; i++) {
+    const left = (i+around-1)%around, right = (i+1)%around;
+    angleScale[i] = 1/Math.hypot(x[right]-x[left],z[right]-z[left]);
+  }
   for (let j = rings-1; j >= 0; j--) {
     const below = Math.max(0,j-1), above = Math.min(rings-1,j+1);
-    const dn = 1/(rows[above]-rows[below]), da = around/(4*Math.PI*rows[j]);
+    const dn = 1/(rows[above]-rows[below]);
     for (let i = 0; i < around; i++) {
       const left = (i+around-1)%around, right = (i+1)%around;
       const a = j*around+i, b = j*around+right, c = a+around, d = b+around;
       const rise = (xyz[(above*around+i)*3+1]-xyz[(below*around+i)*3+1])*dn;
+      const da = angleScale[i]/rows[j];
       const across = (xyz[b*3+1]-xyz[(j*around+left)*3+1])*da;
       const up = 127/Math.sqrt(1+rise*rise+across*across);
       normal[a*3] = Math.round(up*(z[i]*across-x[i]*rise));

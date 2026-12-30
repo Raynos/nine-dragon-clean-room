@@ -5,6 +5,7 @@ import { common } from '../../src/look/common';
 import { clamp, dot, exp, float, max, mix, normalize, pow, smoothstep, vec3, vec4 } from '../../src/look/tsl';
 import type { Clouds } from './clouds';
 import { headlands } from '../../src/look/light/hills';
+import { mountains } from '../../src/look/light/kowloon/mountains';
 import { harbour } from '../../src/look/light/harbour';
 import type { HourLight } from '../../src/look/light/hour-light';
 import type { Storm } from '../../src/look/light/storm';
@@ -96,7 +97,12 @@ export class HarbourLight {
     this.way.value.set(...toSun(hour)).multiplyScalar(direct * (1 - Math.min(1, rain) * .05));
   }
 
-  behind(d: N, eye: N, time: N, clouds?: Clouds): N {
+  terrain(phone: boolean, reversed: boolean) {
+    return mountains({ sun: this.way, air: this.under, sky: this.skyline, glow: this.glow,
+      rain: this.wet, lamps: this.lamps, strike: this.lightning.source }, phone, reversed);
+  }
+
+  behind(d: N, eye: N, time: N, clouds?: Clouds, terrain = false): N {
     const up = clamp(d.y, 0, 1), to = max(dot(normalize(d), this.way), 0), low = exp(up.mul(-3.8));
     const strip = this.strip.mul(exp(up.mul(-19))).mul(to.mul(.75).add(.25)).mul(smoothstep(-.14, 0, d.y));
     const base = mix(this.zenith, this.skyline, low).add(strip);
@@ -109,7 +115,9 @@ export class HarbourLight {
     // shorter stretch of haze in the harbour lies in front of them.
     const sunset = this.glow.mul(pow(to, 6).mul(.55).add(pow(to, 90).mul(1.6))).mul(low.mul(.8).add(.2)).mul(bank.w.mul(.61).add(.39));
     const channel = clouds ? this.lightning.through(d, eye, bank.w, clouds.channels) : vec3(0);
-    const hills = headlands(bank.rgb.add(distant).add(sunset.mul(.75)).add(channel), this.under, this.skyline, d, eye, this.lamps, this.way);
-    return harbour(hills.add(sunset.mul(.25)), eye, d, this.way, this.under, this.skyline, this.lamps, time, this.sky.glint, this.lightning.source);
+    const light = bank.rgb.add(distant).add(sunset.mul(.75)).add(channel);
+    const hills = terrain ? light : headlands(light, this.under, this.skyline, d, eye, this.lamps, this.way);
+    return harbour(hills.add(sunset.mul(.25)), eye, d, this.way, this.under, this.skyline, this.lamps, time, this.sky.glint, this.lightning.source,
+      terrain ? { rain: this.wet, glow: this.glow } : undefined);
   }
 }

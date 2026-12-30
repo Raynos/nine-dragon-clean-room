@@ -32,7 +32,7 @@ export function first(o: THREE.Object3D, m: THREE.Material, him: THREE.Object3D 
   const root = top(o);
   // The soles are transparent and positioned in the shader. Their shared quad
   // ranks hundreds of metres from the square even when it is under his feet.
-  if (!root || within(o, him) || m.name === 'crowd, floor shade' || m.name === 'wet footfalls' || m.name === 'harbour, sky' || m.name === 'harbour, opposite bank') return true;
+  if (!root || within(o, him) || m.name === 'crowd, floor shade' || m.name === 'wet footfalls' || m.name === 'harbour, sky' || m.name === 'harbour, hills' || m.name === 'harbour, opposite bank') return true;
   // The first view looks through the hanging clothes and the trees. They appeared a second into the walk on a phone.
   if (m.name === 'Dragon Gate, paper carp' || (root.name === 'dragon-gate' && (m.name === 'leaves' || m.name === 'washing'))) return true;
   const lit = !!(m as { isMeshStandardMaterial?: boolean; isMeshStandardNodeMaterial?: boolean }).isMeshStandardNodeMaterial || !!(m as { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial;

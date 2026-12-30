@@ -1,0 +1,36 @@
+import { expect, it } from 'vitest';
+import * as THREE from 'three/webgpu';
+import { Day } from '../../../pages/city/day';
+import { first, Gate } from '../../../src/look/turns';
+
+it.each([false,true])('lights solid headlands between the dome and the far buildings, reversed depth %s', reversed => {
+  const day = new Day(), scene = new THREE.Scene();
+  const hills = day.horizon.terrain(false,reversed);
+  scene.add(hills);
+  const m = hills.material;
+  expect(first(hills, m, null, false)).toBe(true);
+  const gate = new Gate(() => null);
+  gate.as('over', () => expect(gate.lets(hills, m)).toBe(false));
+  gate.as('first', () => expect(gate.lets(hills, m)).toBe(true));
+  expect(hills.renderOrder).toBeGreaterThan(999);
+  expect(hills.renderOrder).toBeLessThan(1000);
+  expect(hills.frustumCulled).toBe(false);
+  expect(m.depthTest).toBe(true);
+  expect(m.depthWrite).toBe(false);
+  expect(m.transparent).toBe(false);
+  expect(m.fog).toBe(false);
+  const canvas = { width: 8, height: 8, style: {}, addEventListener() {}, removeEventListener() {}, getContext: () => null };
+  const r = new THREE.WebGPURenderer({ canvas: canvas as unknown as HTMLCanvasElement }) as unknown as Record<string, any>;
+  r.hasFeature = () => true;
+  r._bindings = undefined;
+  const b = r.backend.createNodeBuilder(hills, r);
+  b.scene = scene; b.camera = new THREE.PerspectiveCamera(); b.material = m; b.context.material = m;
+  b.lightsNode = r.lighting.getNode(scene, b.camera);
+  b.environmentNode = null; b.fogNode = null; b.clippingContext = null; b.build();
+  expect(b.vertexShader).toContain('ridgeClip');
+  expect(b.fragmentShader).toContain('exposedGranite');
+  expect(b.fragmentShader).toContain('ridgeAir');
+  expect(b.fragmentShader).toContain('jadeChannel');
+  expect(b.fragmentShader).not.toContain('discard');
+  m.dispose(); hills.geometry.dispose(); day.dispose();
+});
