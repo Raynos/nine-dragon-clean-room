@@ -83,11 +83,18 @@ for (let i = 1; i < contour.length; i++) {
   seam.push(seam[i-1]! + Math.hypot(a[0]-b[0],a[1]-b[1]));
 }
 
-function swallow(shell: Flower, tint: Tint, eye: Vec, tilt: number) {
+function swallow(shell: Flower, tint: Tint, eye: Vec, tilt: number, pair: boolean) {
   const a = eye.x-shell.x, b = eye.y-shell.y, c = eye.z-shell.z;
   const flat = Math.hypot(a,c), length = Math.hypot(a,b,c);
   const x = a/flat, z = c/flat, dy = b/length, dy0 = flat/length;
   const roll = Math.cos(tilt), bank = Math.sin(tilt);
+  // In the paired display, carry some upward motion through the
+  // break. Lighter points decelerate sooner so that the longer burning
+  // leading red fork can fall without passing through a roof.
+  const lead = pair && tint === CINNABAR;
+  const dragMean = pair ? lead ? 2.02 : 2.18 : 1.405;
+  const speed = shell.room * (pair ? lead ? 1.48 : 1.50 : 1.29);
+  const lift = pair ? lead ? 4.01 : 4.28 : 0;
   const rand = new Rng(shell.x*22+234), count = shell.round.length;
   return shell.round.map((s,i) => {
     // Measure along the entire edge, keeping both wing tips and the
@@ -100,13 +107,13 @@ function swallow(shell: Flower, tint: Tint, eye: Vec, tilt: number) {
     const left = contour[j-1]!, right = contour[j]!;
     const u = side*(left[0]+(right[0]-left[0])*k) + rand.range(-.012,.012);
     const v = left[1]+(right[1]-left[1])*k + rand.range(-.014,.014);
-    const drag = rand.range(1.33,1.48), speed = shell.room*1.29;
+    const drag = dragMean + rand.range(-.075,.075);
     const xx = (u*roll-v*bank)*speed, yy = (u*bank+v*roll)*speed;
     const depth = (Math.sin(u*4.7)*.042+rand.range(-.033,.033))*speed;
     const vx = xx*z + x*(depth*dy0-yy*dy);
     const vz = -xx*x + z*(depth*dy0-yy*dy);
-    const vy = yy*dy0 + depth*dy;
-    let life = rand.range(1.15,1.68);
+    const vy = yy*dy0 + depth*dy + lift;
+    let life = pair ? rand.range(-.11,.11) + (lead ? 2.11 : 1.62) : rand.range(1.15,1.68);
     while (life > .39) {
       const d = fall(life,drag), w = life-d;
       if (Math.hypot(vx*d + w*.81, vy*d - G/drag*w, vz*d) < shell.room-.5) break;
@@ -114,8 +121,8 @@ function swallow(shell: Flower, tint: Tint, eye: Vec, tilt: number) {
     }
     const trim = j === 15 || j <= 2 || i % 19 === 0;
     const colour = trim ? GOLD : tint;
-    return { ...s, vx, vy, vz, life, drag, colour, flare: !trim, fade: rand.range(.51,.74),
-      width: rand.range(.054,.08), power: rand.range(.86,1.42),
+    return { ...s, vx, vy, vz, life, drag, colour, flare: !trim, fade: pair ? rand.range(.64,.82) : rand.range(.51,.74),
+      width: rand.range(.054,.08) * (pair && count < 120 ? 1.16 : 1), power: rand.range(.86,1.42),
       start: rand.range(.029,.071), trail: rand.range(.025,.083) };
   });
 }
@@ -145,10 +152,10 @@ export class Flower {
   get patterned(): boolean { return this.stars !== this.round; }
   get live(): boolean { return this.age < 5; }
 
-  pattern(silk: Silk, eye: Vec, tilt: number): void {
+  pattern(silk: Silk, eye: Vec, tilt: number, pair = false): void {
     if (this.age >= 0) return;
     this.tint = silk === 'red' ? CINNABAR : JADE;
-    this.stars = swallow(this, this.tint, eye, tilt);
+    this.stars = swallow(this, this.tint, eye, tilt, pair);
   }
   start(delay = this.delay): void {
     this.stars = this.round;
@@ -232,8 +239,8 @@ export class FireSky {
   both(): void {
     const roof = { x: -10, y: 273, z: 114 };
     const red = this.shells[2]!, jade = this.shells[5]!;
-    red.start(3.24); red.pattern('red',roof,.35);
-    jade.start(3.89); jade.pattern('jade',roof,-.41);
+    red.start(3.24); red.pattern('red',roof,.35,true);
+    jade.start(3.89); jade.pattern('jade',roof,-.41,true);
     this.silver(6);
     this.shells[4]!.start();
   }

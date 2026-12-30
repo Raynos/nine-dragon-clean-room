@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { FireSky, fall, G, type Flower } from '../../src/districts/dragon-gate/festival-sky';
+import { FireSky, fall, G, heatAt, type Flower } from '../../src/districts/dragon-gate/festival-sky';
 import { SkyLights } from '../../src/districts/dragon-gate/sky-lights';
 
 function spread(shell: Flower, eye: { x: number; y: number; z: number }) {
@@ -37,6 +37,34 @@ it.each([true,false])('a caught line changes only the unlit flower in this fligh
   sky.caught('red');
   expect(next.tint[0]).toBe(1);
   expect(spread(next,eye)).toBeLessThan(.16);
+});
+
+it.each([true,false])('keeps both forked outlines alight for a photograph, phone %s', phone => {
+  const sky = new FireSky(phone);
+  sky.both();
+  const pair = [sky.shells[2]!, sky.shells[5]!];
+  for (const shell of pair) {
+    const lit = (time: number, stars = shell.stars) => stars.filter(star => heatAt(star, time + shell.age - star.start) > .32*star.power).length / stars.length;
+    // Total radiance alone can pass after the falling tail has gone out.
+    const tail = shell.stars.filter(star => star.vy < -4);
+    for (let i = 0; i <= 42; i++) {
+      const time = 4.26 + i/60;
+      expect(lit(time)).toBeGreaterThan(.88);
+      expect(lit(time,tail)).toBeGreaterThan(.77);
+    }
+    expect(lit(5.76)).toBeLessThan(.06);
+  }
+});
+
+it.each([true,false])('spends at most five quads per short point while both outlines are burning, phone %s', phone => {
+  const sky = new SkyLights(phone), eye = {x:-10,y:273,z:114};
+  sky.flow.both();
+  sky.advance(4.67,eye);
+  const points = sky.flow.shells[2]!.stars.length + sky.flow.shells[5]!.stars.length;
+  const quads = sky.mesh.geometry.drawRange.count / 6;
+  expect(quads).toBeLessThanOrEqual(points*5 + 32);
+  expect(quads).toBeGreaterThan(points*3);
+  sky.dispose();
 });
 
 it.each([true,false])('sends two answering swallows across the west roofs without raising the particle limit, phone %s', phone => {

@@ -10,6 +10,9 @@ import { Powder } from './powder';
 
 const STRIDE = 8;
 const KNOTS = [0, .064, .192, .42, .7, 1];
+// Pattern stars keep less than 84 ms of trail. Even at full speed the
+// mid-span sag from gravity is under 6 mm with these two segments.
+const SHORT = [0, .19, 1];
 type Star = Flower['stars'][number];
 type RGB = readonly [number, number, number];
 const HOT: RGB = [1, .84, .54];
@@ -132,7 +135,7 @@ export class SkyLights {
     }
     const tail = Math.min(t, a.trail);
     let x = 0, y = 0, z = 0, e = 0;
-    for (const u of KNOTS) {
+    for (const u of b.patterned ? SHORT : KNOTS) {
       const age = t - tail * u, d = fall(age, a.drag), w = age - d;
       const px = b.x + a.vx * d + .81 * w;
       const py = b.y + a.vy * d - G / a.drag * w;
