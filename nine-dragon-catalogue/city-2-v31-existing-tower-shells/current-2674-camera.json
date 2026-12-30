@@ -1,0 +1,99 @@
+{
+  "source": "inspection/2674",
+  "author": {
+    "id": "inspection/2674",
+    "eye": [
+      -2.85676,
+      256.35975,
+      119.03657
+    ],
+    "target": [
+      218.892,
+      356.7,
+      -12.641
+    ],
+    "hero": {
+      "x": 0.59213,
+      "y": 255.09753,
+      "z": 114.57376
+    },
+    "fov": 15.265353206451381,
+    "trace": {
+      "view": "wide",
+      "elapsed_ms": "2037.13742",
+      "simulation_s": "11.81667",
+      "x": "0.59213",
+      "y": "255.09753",
+      "z": "114.57376",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "2.22481",
+      "yaw": "5.50323",
+      "hands_off": "14.21596",
+      "eye_x": "-2.85676",
+      "eye_y": "256.35975",
+      "eye_z": "119.03657",
+      "qx": "-0.04518",
+      "qy": "0.37608",
+      "qz": "-0.01836",
+      "qw": "-0.9253",
+      "fov": "52",
+      "hp": "100",
+      "pitch": "",
+      "vy": "",
+      "opened": "",
+      "spray_quads": "",
+      "scarf_dx": "",
+      "scarf_dy": "",
+      "scarf_dz": ""
+    },
+    "scope": "Prior actual game recording camera sample, native current-pinned geometry diagnostic. Not matched to any exact archived frame/time.",
+    "quat": [
+      -0.045180122474442,
+      0.37608101948180944,
+      -0.018360049770490376,
+      -0.9253025083134393
+    ],
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "group": "2674",
+    "kind": "Archived exact eye reaimed and zoomed at stock native group; all other city geometry removed. Not gameplay."
+  },
+  "eye": [
+    -2.85676,
+    256.35975,
+    119.03657
+  ],
+  "at": [
+    218.892,
+    356.7,
+    -12.641
+  ],
+  "fov": 15.265353206451381,
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 24,
+  "vertices": 48,
+  "cells": 1,
+  "nearTarget": 0,
+  "farTarget": 8,
+  "heldOwners": [],
+  "nativeInfo": {
+    "source": "1b237f686e71caf396917d14fcdac81e65257424",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Original source native group 2674 only; same archived flight eye reaimed and zoomed at real bank for model inspection. Context removed; no new buildings or live gameplay."
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "01-baltimore-subdivided-deck",
+    "file": "01-baltimore-subdivided-deck.glb",
+    "description": "Heavy subdivided Baltimore-style web, vertical compression posts and subordinate diagonal reinforcement; 51m existing bridge.",
+    "group": "15",
+    "piece": "283",
+    "sha256": "e564169b20b31101ea8f63b25268bb5606f6caafcb48dfc4f031302ee2e13763",
+    "normalizedGeometrySHA256": "d0b992ed1db11984dac7b61ccf5f6b3ed1ce174f65e069641880e80caafdc28b",
+    "candidateTriangles": 1704,
+    "half": [
+      25.5,
+      3.0,
+      4.0
+    ],
+    "memberPrisms": 142
+  },
+  {
+    "id": "02-bowed-lenticular-deck",
+    "file": "02-bowed-lenticular-deck.glb",
+    "description": "Curved lower thrust chord and triangulated ties beneath original straight deck; 48.9m existing crossing.",
+    "group": "16",
+    "piece": "284",
+    "sha256": "39e117cc5ce6a98267cbb08fc1656c5b001ac9aa84756130597e0fb1dae8cf6c",
+    "normalizedGeometrySHA256": "7bc18c25b2fdfc957cf008be5ca59ed3d8a02e0e747e76324aff197abc7b189a",
+    "candidateTriangles": 1912,
+    "half": [
+      24.45,
+      3.0,
+      4.0
+    ],
+    "memberPrisms": 158
+  },
+  {
+    "id": "03-rhombic-lattice-span",
+    "file": "03-rhombic-lattice-span.glb",
+    "description": "Diamond/rhombic open-web shear panels with staggered center ties; 31.1m existing bridge.",
+    "group": "19",
+    "piece": "287",
+    "sha256": "60fa5681461e8e330076a4563757df6904b25b6a814f6734e56a1bf90944bb2a",
+    "normalizedGeometrySHA256": "95a7180f25ef5ae1efa2f9f62396875d403a889321fd3891d3a60359e69f71a3",
+    "candidateTriangles": 1776,
+    "half": [
+      15.55,
+      3.0,
+      4.0
+    ],
+    "memberPrisms": 148
+  },
+  {
+    "id": "04-fan-braced-deck",
+    "file": "04-fan-braced-deck.glb",
+    "description": "Fan web compression-tension groups, subdivided posts and flared brace sets; 44.9m existing crossing.",
+    "group": "20",
+    "piece": "288",
+    "sha256": "9ec96aef9b1b0a3c555ac0433433041f9d4b2e5b48dd7595ccbec7e5f397b86a",
+    "normalizedGeometrySHA256": "dcb2f69f65f76f6d39e7ce7a4135cf9a9fefd8f0da302fa3b3ff33f0ff4774f0",
+    "candidateTriangles": 1776,
+    "half": [
+      22.45,
+      3.0,
+      4.0
+    ],
+    "memberPrisms": 148
+  },
+  {
+    "id": "05-inset-plate-transfer-girder",
+    "file": "05-inset-plate-transfer-girder.glb",
+    "description": "Opaque inset-web plate girder with full original upper and bottom flanges, solid web, capped ends and stiffened side panels; 2 source spans.",
+    "group": "10",
+    "piece": "274",
+    "sha256": "498a3312ff9cffc902838fae7134d21ea11c9f48bd61745d24b0561699717633",
+    "normalizedGeometrySHA256": "f2376d914f47f3a3f5bf840dd527992c127dc19400026d90c657d99b3d74c473",
+    "candidateTriangles": 300,
+    "half": [
+      8.3,
+      1.05,
+      1.8
+    ],
+    "memberPrisms": 25
+  }
+]

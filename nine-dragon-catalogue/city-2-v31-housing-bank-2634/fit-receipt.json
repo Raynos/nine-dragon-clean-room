@@ -1,0 +1,156 @@
+{
+  "source": {
+    "source": "1b237f686e71caf396917d14fcdac81e65257424",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 5,
+  "GLBs": 5,
+  "sourceOwners": 81,
+  "sourceFaces": 324,
+  "sourceCameraFacingFaces": 324,
+  "workerMatchedFaces": 68,
+  "actualGuardHoleAddresses": 214,
+  "actualGuardFixtures": 161,
+  "walkBays": 2,
+  "nominalProtectedTexels": 206037,
+  "actualProtectedTexels": 91563,
+  "unionProtectedTexels": 209337,
+  "changedOpaqueTexels": 592140,
+  "opaqueSurfaceM2": 3346.5286912932534,
+  "nonPlanarTrianglesSafe": 9610,
+  "stockOutwardTriangles": 648,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Native paint16/18 opaque upright faces use palette proxy, stock phase64/68/69/72 use phase-correct nominal aperture/bounce/washing/pipe/fixture rectangle union + exact current raw and clipped worker holes, projecting fixture bounds, balcony/walk bays and cut bands. Every pocket independently clear of every rectangle.",
+  "scope": "Candidate existing far outward and camera-facing tangent replacement surfaces. Five exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "02-double-sill-drainage-fascia": {
+      "sourceFaces": 192,
+      "changedFaces": 192,
+      "pockets": 192,
+      "candidateTriangles": 11904,
+      "surfaceM2": 846.7530681317945,
+      "pocketAreaM2": 623.4016560054729,
+      "heldNoWorker": 0
+    },
+    "01-battered-concrete-collar": {
+      "sourceFaces": 64,
+      "changedFaces": 64,
+      "pockets": 64,
+      "candidateTriangles": 3200,
+      "surfaceM2": 1241.6168447403402,
+      "pocketAreaM2": 860.0646760144626,
+      "heldNoWorker": 0
+    },
+    "04-middle-phase-bifurcated-spandrel": {
+      "sourceFaces": 20,
+      "changedFaces": 11,
+      "pockets": 25,
+      "candidateTriangles": 1940,
+      "surfaceM2": 1229.27192031168,
+      "pocketAreaM2": 86.7841073380222,
+      "heldNoWorker": 0
+    },
+    "05-high-phase-banded-shoulder": {
+      "sourceFaces": 24,
+      "changedFaces": 18,
+      "pockets": 42,
+      "candidateTriangles": 2292,
+      "surfaceM2": 1674.4083727841562,
+      "pocketAreaM2": 106.91861784407573,
+      "heldNoWorker": 0
+    },
+    "03-low-phase-nested-cassettes": {
+      "sourceFaces": 24,
+      "changedFaces": 14,
+      "pockets": 20,
+      "candidateTriangles": 1228,
+      "surfaceM2": 1091.4749962787716,
+      "pocketAreaM2": 105.60609596977736,
+      "heldNoWorker": 0
+    }
+  },
+  "initialStripAddedTriangles": 19916,
+  "designs": {
+    "02-double-sill-drainage-fascia": {
+      "sourceFaces": 192,
+      "sourceAreaM2": 846.7530681317945,
+      "initialConstrainedTriangles": 5376,
+      "initialGeometryCandidates": 192,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 192,
+      "retainedPockets": 192,
+      "retainedPocketM2": 623.4016560054729,
+      "finalTriangles": 5376,
+      "finalAddedTriangles": 4992
+    },
+    "01-battered-concrete-collar": {
+      "sourceFaces": 64,
+      "sourceAreaM2": 1241.6168447403402,
+      "initialConstrainedTriangles": 1792,
+      "initialGeometryCandidates": 64,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 64,
+      "retainedPockets": 64,
+      "retainedPocketM2": 860.0646760144626,
+      "finalTriangles": 1792,
+      "finalAddedTriangles": 1664
+    },
+    "04-middle-phase-bifurcated-spandrel": {
+      "sourceFaces": 20,
+      "sourceAreaM2": 1229.27192031168,
+      "initialConstrainedTriangles": 536,
+      "initialGeometryCandidates": 11,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 11,
+      "retainedPockets": 25,
+      "retainedPocketM2": 86.7841073380222,
+      "finalTriangles": 536,
+      "finalAddedTriangles": 496
+    },
+    "05-high-phase-banded-shoulder": {
+      "sourceFaces": 24,
+      "sourceAreaM2": 1674.4083727841562,
+      "initialConstrainedTriangles": 1386,
+      "initialGeometryCandidates": 18,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 18,
+      "retainedPockets": 42,
+      "retainedPocketM2": 106.91861784407573,
+      "finalTriangles": 1386,
+      "finalAddedTriangles": 1338
+    },
+    "03-low-phase-nested-cassettes": {
+      "sourceFaces": 24,
+      "sourceAreaM2": 1091.4749962787716,
+      "initialConstrainedTriangles": 524,
+      "initialGeometryCandidates": 14,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 14,
+      "retainedPockets": 20,
+      "retainedPocketM2": 105.60609596977736,
+      "finalTriangles": 524,
+      "finalAddedTriangles": 476
+    }
+  },
+  "screenGeometryHolds": 0,
+  "retainedGeometryFaces": 299,
+  "retainedPockets": 343,
+  "retainedPocketM2": 1782.7751531718109,
+  "addedOutwardTriangles": 8966,
+  "finalOutwardTriangles": 9614,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus five distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane",
+  "selectedMaterial": "concrete collars, slate drainage fascia and three phase-correct housing spandrel materials; opaque-only; transition around original aperture union. Candidate visual proof, not live game.",
+  "materialReceipt": {
+    "unionProtectedTexels": 209337,
+    "changedOpaqueTexels": 592140,
+    "opaqueSurfaceM2": 3346.5286912932534,
+    "technique": "Native stock tint-informed opaque proxy: source hue-preserving concrete collars, slate drip fascia and 3 phase-accurate housing cassette/spandrel treatments. Guard texels exactly stock; no change to lamp texture."
+  }
+}

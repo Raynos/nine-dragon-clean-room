@@ -1,0 +1,20 @@
+{
+  "lenses": 14,
+  "nativeRows": 2882,
+  "allRankReferences": 6049,
+  "exactRankReferencesMatched": 6049,
+  "rankGroupQueueRows": 277,
+  "groupQueueCount": 30,
+  "ungroupedQueueCount": 12,
+  "queueStatus": {
+    "ready-opaque-vertical": 106,
+    "conditional-worker-guard": 164,
+    "conditional-horizontal-top": 7
+  },
+  "checkedPreviousFiles": 57,
+  "currentRegisterShards": 22,
+  "noDuplicateNativeSignatures": true,
+  "noPriorGeometryOrTargetRowsInReadyQueue": true,
+  "noNativeHoldsInQueue": true,
+  "sourceFirstHitTotalsMatch": true
+}

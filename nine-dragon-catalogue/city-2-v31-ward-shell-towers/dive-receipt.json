@@ -1,0 +1,62 @@
+{
+  "source": "archive/dive-9000ms",
+  "exactSourceCamera": [
+    7.99467,
+    268.94534,
+    109.7749
+  ],
+  "target": [
+    -20.088576213978136,
+    271.18284207555234,
+    99.46350501450064
+  ],
+  "fov": 52,
+  "sourceTriangles": 372136,
+  "contextCells": 73,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 22957,
+  "trialTargetVisiblePixels": 22838,
+  "stockVisibleOwnerFaces": 10,
+  "trialVisibleOwnerFaces": 10,
+  "exactGuardScreenPixels": 17175,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 17175,
+  "fullFrameSignificantChangePixels": 5550,
+  "fullFrameSignificantChangePercent": 0.9635416666666667,
+  "recessGeomPixels": 1193,
+  "visibleGeomPixelsByDesign": {
+    "05-double-well-ceramic-base": 533,
+    "01-deep-fluted-terracotta-pilaster": 0,
+    "02-stepped-copper-sill-spandrel": 148,
+    "03-octagonal-limestone-ashlar": 89,
+    "04-chevron-braced-panel": 423
+  },
+  "visibleStockOwnerPixelCounts": {
+    "9": 937,
+    "11": 2689,
+    "17": 1062,
+    "19": 2920,
+    "21": 1070,
+    "23": 4830,
+    "29": 1047,
+    "31": 3068,
+    "37": 1032,
+    "39": 4302
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "9": 937,
+    "11": 2689,
+    "17": 1043,
+    "19": 2895,
+    "21": 1044,
+    "23": 4818,
+    "29": 1018,
+    "31": 3068,
+    "37": 1024,
+    "39": 4302
+  },
+  "occlusionTransitionPixels": 119,
+  "scope": "FrontSide current stock native source frustum and candidate outward face replacement triangles, software z-buffered same recorded flight camera pose incl quaternion roll, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

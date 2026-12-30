@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 1072,
+  "sourceFaces": 268,
+  "oldFullStripCandidateTriangles": 31640,
+  "newConstrainedCandidateTriangles": 13288,
+  "actualNonPlanarGuardRectangleChecks": 0,
+  "designs": {
+    "02-collar-support-keystone": {
+      "sourceFaces": 128,
+      "geometryCandidates": 128,
+      "pockets": 256,
+      "candidateTriangles": 4864,
+      "candidateVertices": 2816,
+      "pocketM2": 1086.3363318721747
+    },
+    "01-deep-base-pier-cassette": {
+      "sourceFaces": 36,
+      "geometryCandidates": 36,
+      "pockets": 204,
+      "candidateTriangles": 5784,
+      "candidateVertices": 3000,
+      "pocketM2": 3157.729118278286
+    },
+    "05-service-core-buttress": {
+      "sourceFaces": 24,
+      "geometryCandidates": 24,
+      "pockets": 24,
+      "candidateTriangles": 624,
+      "candidateVertices": 384,
+      "pocketM2": 672.5536084642272
+    },
+    "03-radial-transfer-fascia": {
+      "sourceFaces": 64,
+      "geometryCandidates": 64,
+      "pockets": 64,
+      "candidateTriangles": 1664,
+      "candidateVertices": 1024,
+      "pocketM2": 889.1904304154059
+    },
+    "04-folded-tin-eaves": {
+      "sourceFaces": 16,
+      "geometryCandidates": 16,
+      "pockets": 16,
+      "candidateTriangles": 352,
+      "candidateVertices": 224,
+      "pocketM2": 117.5798637610456
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

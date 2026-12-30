@@ -1,0 +1,78 @@
+{
+  "inwardTriangles": 3762,
+  "exactProtectedTexels": 233064,
+  "sourceFaces": 32,
+  "sourceCornerByteComparisons": 256,
+  "verifiedCandidateTriangles": 4658,
+  "candidateRecessPockets": 139,
+  "nativeFractionalCoordCount": 2270,
+  "retainedGeometryFaces": 31,
+  "retainedGeometryPockets": 139,
+  "retainedGeometryAddedTriangles": 4594,
+  "independentPocketRectangleChecks": 42313,
+  "screenHeldFaces": 1,
+  "models": {
+    "05-original-transfer-fascia": {
+      "hash": "63908e42a2da252e351a3a1dc4f776f49b8d3fcee6a3f3c8a45fc1b1082d3912",
+      "triangles": 38,
+      "vertices": 114,
+      "texture": [
+        93,
+        16
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 10,
+      "screenHeld": false
+    },
+    "01-south-cast-spandrel": {
+      "hash": "662c1f647d5659e4946c6e001116ad8a73cbc3413a1ab25473e20842e977dad2",
+      "triangles": 290,
+      "vertices": 870,
+      "texture": [
+        55,
+        239
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 7,
+      "screenHeld": false
+    },
+    "02-tall-east-ward-arcade": {
+      "hash": "af7e1f9bac35c8ab1df79b192be7a7f88f7d0246e266dcffc48c78bfe049c42b",
+      "triangles": 398,
+      "vertices": 1194,
+      "texture": [
+        93,
+        348
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 14,
+      "screenHeld": false
+    },
+    "03-high-west-ashlar-panel": {
+      "hash": "7323ac1839932f0037b6e65129b8fe3fc7360d94ec4ec064c4e5b6626742c1d7",
+      "triangles": 176,
+      "vertices": 528,
+      "texture": [
+        79,
+        210
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 23,
+      "screenHeld": false
+    },
+    "04-north-east-ward-reed-return": {
+      "hash": "a12d265bd9c26ce939f1a6f895a5f6c4ab42dec3ad380edeb19ea3352e0f3526",
+      "triangles": 290,
+      "vertices": 870,
+      "texture": [
+        68,
+        239
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 31,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 8,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

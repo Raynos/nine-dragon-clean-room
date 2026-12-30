@@ -1,0 +1,64 @@
+{
+  "source": "zone/mill-roofs",
+  "exactSourceCamera": [
+    150.39199437502688,
+    456.06947490714924,
+    -151.75534978282084
+  ],
+  "target": [
+    136.38748904303344,
+    453.28601288794795,
+    -137.75084445082746
+  ],
+  "fov": 52,
+  "sourceTriangles": 404653,
+  "contextCells": 98,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 5355,
+  "trialTargetVisiblePixels": 5264,
+  "stockVisibleOwnerFaces": 11,
+  "trialVisibleOwnerFaces": 11,
+  "exactGuardScreenPixels": 4156,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 4156,
+  "fullFrameSignificantChangePixels": 867,
+  "fullFrameSignificantChangePercent": 0.15052083333333335,
+  "recessGeomPixels": 115,
+  "visibleGeomPixelsByDesign": {
+    "05-double-well-ceramic-base": 0,
+    "01-deep-fluted-terracotta-pilaster": 0,
+    "02-stepped-copper-sill-spandrel": 1,
+    "03-octagonal-limestone-ashlar": 47,
+    "04-chevron-braced-panel": 67
+  },
+  "visibleStockOwnerPixelCounts": {
+    "9": 598,
+    "11": 524,
+    "15": 1,
+    "17": 1036,
+    "19": 488,
+    "29": 918,
+    "31": 505,
+    "33": 1,
+    "35": 1,
+    "37": 582,
+    "39": 701
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "9": 598,
+    "11": 524,
+    "15": 1,
+    "17": 1036,
+    "19": 488,
+    "29": 865,
+    "31": 505,
+    "33": 1,
+    "35": 1,
+    "37": 562,
+    "39": 683
+  },
+  "occlusionTransitionPixels": 91,
+  "scope": "FrontSide current stock native source frustum and candidate outward face replacement triangles, software z-buffered same recorded flight camera pose incl quaternion roll, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

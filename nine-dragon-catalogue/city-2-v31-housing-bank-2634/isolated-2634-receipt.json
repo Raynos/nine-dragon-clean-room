@@ -1,0 +1,10 @@
+{
+  "source": "inspection/bank-2634",
+  "sourceOwnerVisiblePixels": 77025,
+  "candidateOwnerVisiblePixels": 76977,
+  "protectedPixelCount": 26553,
+  "guardChanged": 0,
+  "changedPixels": 29794,
+  "geometryPixels": 29070,
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; prior archive eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}
