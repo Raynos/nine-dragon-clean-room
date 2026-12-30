@@ -44,6 +44,8 @@ export interface Weather {
   home?: N;
   /** Local elapsed time. Stands still while the player pauses. */
   seconds?: N;
+  /** Travel of rain on exposed panes and the supply of new drops. */
+  runoff?: N;
   /** 0 by evening and night, 1 in full day (light/light.ts `fill`) */
   day?: N;
 }

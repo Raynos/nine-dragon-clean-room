@@ -9,7 +9,7 @@ import type { Weather } from '../scans/material';
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 
-export function opposite(sheet: THREE.Texture, inside: N, dir: N, local: N, film: N, sky: Weather): N {
+export function opposite(sheet: THREE.Texture, inside: N, dir: N, local: N, film: N, sky: Weather, water: N): N {
   const probe = attribute('aProbe','vec4');
   return Fn(() => {
     const p = floor(probe.mul(255).add(.5)).toVar();
@@ -29,7 +29,7 @@ export function opposite(sheet: THREE.Texture, inside: N, dir: N, local: N, film
     const result = inside.toVar();
     If(p.x.greaterThan(0), () => {
       const which = p.x.sub(1), origin = vec2(which.mod(5),floor(which.div(5)));
-      const tile = origin.add(clamp(image,.036,.964)).div(cell);
+      const tile = origin.add(clamp(image.sub(water.xy.mul(vec2(.32,.52))),.036,.964)).div(cell);
       const size = film.mul(2.4).add(1.05);
       const sample = (at: N): N => texture(sheet,at).grad(dx.mul(size),dy.mul(size)).rgb;
       const night = sample(tile), noon = sample(tile.add(vec2(0,.5)));
@@ -40,7 +40,7 @@ export function opposite(sheet: THREE.Texture, inside: N, dir: N, local: N, film
       const pair = one.mul(2).div(one.add(1));
       const border = min(image,image.oneMinus());
       const fade = smoothstep(.005,.105,min(border.x,border.y));
-      const energy = pair.mul(fade).mul(film.mul(.83).oneMinus());
+      const energy = mix(pair,float(.35),water.z).mul(fade).mul(film.mul(.83).oneMinus());
       // These captures have a display curve. Restore the headroom of
       // the brightest lamps before combining in linear light.
       const radiance = wall.mul(1.38).div(vec3(1).sub(wall.mul(.86)));

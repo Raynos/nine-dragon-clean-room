@@ -7,6 +7,7 @@
 //   4  const dark = darkPicture(renderer, scene, camera, { ..., haze: air.haze?.apply });  air.dress(dark)
 //   5  once a frame, before dark.render():  air.follow(camera, dt)
 import * as THREE from 'three/webgpu';
+import { waterTime } from '../parts/glass-water';
 import { vertexStage as stage } from 'three/tsl';
 import { float, max, mix, positionWorld, smoothstep, uniform } from '../tsl';
 import { DAYLIGHT } from './hours';
@@ -42,6 +43,7 @@ export class CityAir {
   /** does the eye get used to a street without power? Not where the lights are out for two seconds only */
   adapts = true;
   private readonly seconds = uniform(0);
+  private readonly runoff = uniform(new THREE.Vector4());
   private readonly wet = uniform(1); private readonly floor: (eye: number) => number | null;
 
   constructor(renderer: THREE.WebGPURenderer, scene: THREE.Scene, o: AirOpts) {
@@ -58,7 +60,7 @@ export class CityAir {
     this.rain = has('rain') ? new Rain(scene, light.grids, (x, y, z, lean) => light.roofs(x, y, z, lean)) : null; light.roofed = (m) => this.rain?.take(m);
   }
   /** TSL: how wet and how lit each place is, for the materials. Under a roof a third of the wet stays. `power` is 0 by daylight and after a cut, `cut` only after a cut. */
-  weather(): { seconds: N; wet: N; power: N; cut: N; home: N; day: N } { const wet: N = this.wet; return { seconds: this.seconds, wet: this.rain ? wet.mul(mix(0.34, 1, this.rain.wets(positionWorld))) : wet, power: this.power.at(positionWorld).mul(this.burns(positionWorld)), cut: this.power.at(positionWorld), home: this.hours.home, day: this.light.fill }; }
+  weather(): { runoff: N; seconds: N; wet: N; power: N; cut: N; home: N; day: N } { const wet: N = this.wet; return { runoff: this.runoff, seconds: this.seconds, wet: this.rain ? wet.mul(mix(0.34, 1, this.rain.wets(positionWorld))) : wet, power: this.power.at(positionWorld).mul(this.burns(positionWorld)), cut: this.power.at(positionWorld), home: this.hours.home, day: this.light.fill }; }
   /** TSL: the lamps' own rule (hours.ts `burning`) for what glows: windows and signs go out where the day is bright. Read in the wide grid, once a corner. */
   private burns(p: N): N { const { light } = this, day: N = max(light.grids.coarse.at('bounce', p).a, 0).mul(light.day); return vertexStage(float(1).sub(smoothstep(DAYLIGHT[0], DAYLIGHT[1], day))); }
   private hold: ((much: number) => void) | null = null; private held = 0; private seen = false; private readonly hands: Hands | null; /** seconds without power where he stands */ private black = 0; private used = 0;
@@ -83,6 +85,7 @@ export class CityAir {
     if (used !== this.used) { this.used = used; hours.used(used); (light.lift.value as THREE.Vector2).y = Math.max(light.least, used * 1.2); }
     if (this.hands?.tick(this.black, dt, power.now)) light.again();
     storm.tick(dt); this.wet.value = storm.wet; this.seconds.value = storm.time;
+    waterTime(this.runoff.value, storm.time, storm.wet, storm.now.rain);
     // In the harbour the luminous channel and directional light are
     // explicit. Leave only the diffuse return for rain and local haze.
     hours.strike(storm.flash * (storm.coast ? .13 : 1));

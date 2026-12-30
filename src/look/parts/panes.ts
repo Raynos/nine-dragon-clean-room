@@ -2,11 +2,12 @@
 // box behind the pane, so the room shifts as you walk past. Its back wall is one of eight painted rooms or six painted
 // shops, its side walls are that picture again, mirrored and darker, and floor and ceiling carry on from its edge. All panes of a place are one mesh.
 import * as THREE from 'three/webgpu';
+import { glassWater } from './glass-water';
 import { hash2 } from '../../core/rng';
 import { resident } from './resident';
 import { opposite } from './opposite';
 import { twin } from '../one-text';
-import { Fn, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, luminance, max, min, mix, normalize, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3 } from '../tsl';
+import { Fn, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, hash, luminance, max, min, mix, normalize, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3, vec4 } from '../tsl';
 import { grad } from './grad';
 import type { Pane } from './shape';
 import type { Weather } from '../scans/material';
@@ -82,6 +83,7 @@ function glazed(pictures: Pictures, noise: THREE.Texture, sky: Weather, day?: (w
   const seed: N = mix(home.x, fract(pane.w.mul(97.31)), step(.0001, pane.w)), h1: N = hash(seed.mul(9173).add(1)), h2: N = hash(seed.mul(5501).add(2)), h3: N = hash(seed.mul(3307).add(3));
   // the room behind: a little wider and taller than the pane, 2.2 to 3.4 m deep (a shop 2.6)
   const dir: N = vec3(dot(eye, across), eye.y, max(dot(eye, n).negate(), .03)), from: N = vec3(at.x.mul(W), at.y.mul(H), 0);
+  const water: N = sky.runoff ? glassWater(from.xy, pane.xy, home.xz, sky.wet.mul(shop.oneMinus()), sky.runoff) : vec4(0);
   const spare: N = mix(h1.mul(.5).add(.35), float(.12), shop), deep: N = mix(h2.mul(1.2).add(2.2), float(2.4), shop), under: N = mix(float(.75), float(.1), shop), over: N = mix(float(.45), float(.25), shop);
   const lo: N = vec3(spare.negate(), under.negate(), 0), hi: N = vec3(W.add(spare), H.add(over), deep);
   const wall: N = mix(lo, hi, step(0, dir)), long: N = wall.sub(from).div(mix(min(dir, -1e-4), max(dir, 1e-4), step(0, dir)));
@@ -92,7 +94,7 @@ function glazed(pictures: Pictures, noise: THREE.Texture, sky: Weather, day?: (w
   // (every other room the other way round: eight pictures are few for a whole city, and in a tower's front the same one stands twice beside itself. A shop has writing in it)
   const turned: N = step(.5, hash(seed.mul(7177).add(4))).mul(shop.oneMinus()), seenAt: N = vec2(mix(flat.x, flat.x.oneMinus(), turned), flat.y);
   const cell: N = mix(vec2(4, 2), vec2(2, 3), shop), id: N = which.sub(shop.mul(8)), col: N = id.mod(cell.x), row: N = floor(id.div(cell.x));
-  const inset: N = clamp(seenAt, .012, .988), place: N = vec2(inset.x.add(col).div(cell.x), inset.y.add(cell.y.sub(1).sub(row)).div(cell.y));
+  const inset: N = clamp(seenAt.sub(water.xy.mul(.023)), .012, .988), place: N = vec2(inset.x.add(col).div(cell.x), inset.y.add(cell.y.sub(1).sub(row)).div(cell.y));
   // (the picture jumps at the folds: its sharpness is taken from the pane, not from there)
   const picture = (of: THREE.Texture): N => grad(of, place, at.mul(.4).div(cell));
   const painted: N = mix(picture(pictures.rooms).rgb, picture(pictures.shops).rgb, shop);
@@ -108,12 +110,15 @@ function glazed(pictures: Pictures, noise: THREE.Texture, sky: Weather, day?: (w
   // (nobody stands before a home and looks into a room that is only a picture: from some 13 m on a net curtain takes over, thin at first and whole at 9. What is behind it still moves a little)
   const net: N = netted.mul(smoothstep(13, 9, positionWorld.sub(cameraPosition).length())).mul(shop.oneMinus()).mul(max(cloth, blind).oneMinus()), weave: N = sin(at.x.mul(W).mul(29).add(sin(at.y.mul(3)).mul(1.1))).mul(.16).add(.84);
   seen = mix(seen, vec3(.62, .43, .24).mul(weave).mul(at.y.mul(-.35).add(1)).mul(.42), net.mul(.86));
-  const dust: N = texture(noise, vec2(at.x.mul(W).mul(.7), at.y.mul(H).mul(.2)).add(seed)).r, film: N = clamp(dust.mul(.5).add(smoothstep(.0, .3, at.y).oneMinus().mul(.35)), 0, .8).mul(mix(float(1), float(.3), shop));
+  const dust: N = texture(noise, vec2(at.x.mul(W).mul(.7), at.y.mul(H).mul(.2)).add(seed)).r, soil: N = clamp(dust.mul(.5).add(smoothstep(.0, .3, at.y).oneMinus().mul(.35)), 0, .8).mul(mix(float(1), float(.3), shop));
+  const film: N = soil.mul(water.w.mul(.52).oneMinus());
   // lit is 0 for a dark flat; the rest are dimmer or brighter by it
   // (and only so many homes are awake at this hour; a shop keeps its light)
   const lit: N = pane.w.mul(sky.power).mul(sky.home ? max(shop, step(fract(h2.mul(41.3).add(h3.mul(7.9))), sky.home)) : float(1));
   mat.colorNode = mix(vec3(.012, .014, .016), vec3(.05, .047, .04), film).mul(shop.oneMinus());
-  mat.roughnessNode = mix(mix(float(.06), float(.45), film), float(1), shop);
+  mat.roughnessNode = mix(mix(float(.055), float(.45), film).mul(water.z.mul(.65).oneMinus()), float(1), shop);
+  // Every pane stands upright. Its tangent frame is already here for the room ray.
+  if (sky.runoff) mat.normalNode = cameraViewMatrix.transformDirection(n.add(across.mul(water.x)).add(vec3(0,water.y,0)));
   mat.metalnessNode = float(0);
   const glassy: N = shop.oneMinus();
   mat.emissiveNode = seen.mul(tint).mul(lit).mul(film.mul(.6).oneMinus()).mul(mix(float(5.5), float(6.5), shop));
@@ -130,7 +135,7 @@ function glazed(pictures: Pictures, noise: THREE.Texture, sky: Weather, day?: (w
   }
   if (pictures.probes && !day) {
     const local = from.xy.sub(pane.xy.mul(.5));
-    mat.emissiveNode = opposite(pictures.probes,mat.emissiveNode,dir,local,film,sky);
+    mat.emissiveNode = opposite(pictures.probes,mat.emissiveNode,dir,local,film,sky,water);
   }
   void exp; void luminance;
   return mat;
