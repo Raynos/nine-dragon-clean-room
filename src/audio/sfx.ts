@@ -251,6 +251,28 @@ export const RECIPES: Record<SfxId, Recipe> = {
     thump(s, other, 178, 67, .13, .31);
     s.ring({ t: other, f: panel, r: [1, 2.85], dur: .19, peak: .074 });
   } },
+  rail_pipe: { g: .79, sp: 1.5, ref: 6, fn: s => {
+    // Cloth against the pipe, the post ringing down into its socket,
+    // then the much shorter knock as the nearby joint takes the load.
+    s.noise({ dur: .086, peak: .62, f: 1850, f2: 470, q: .8, type: 'lowpass' });
+    thump(s, .004, 177, 59, .16, .62);
+    s.ring({ t: .006, f: rand(215, 245), r: [1, 2.82, 5.31, 9.22], dur: .41, peak: .154, tilt: 1.15 });
+    const joint = rand(.027, .048);
+    click(s, joint, 1720, .28, .028);
+    s.ring({ t: joint, f: rand(720, 880), r: [1, 2.76], dur: .12, peak: .076 });
+  } },
+  rail_chain: { g: .77, sp: 1.8, ref: 6, fn: s => {
+    // Weight comes on one link and runs out into the neighbours.
+    thump(s, .002, 164, 52, .14, .54);
+    s.noise({ dur: .095, peak: .55, f: 1670, f2: 490, q: .82, type: 'lowpass' });
+    let t = .008;
+    for (let i = 0; i < 6; i++) {
+      const load = 1 / (1 + .55 * i);
+      click(s, t, rand(1800, 3750), .48 * load, .019);
+      s.ring({ t, f: rand(760, 1430), r: [1, 2.66, 4.13], dur: .116, peak: .139 * load });
+      t += rand(.019, .036) + .009 * i;
+    }
+  } },
   line_catch: { g: .81, sp: 1.6, ref: 7, fn: s => {
     // The hook loads first. Weight reaches the deck through the rail,
     // and the last stretch of cable vibrates against the ferrule.

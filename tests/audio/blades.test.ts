@@ -4,6 +4,7 @@ import { RECORDED } from '../../src/audio/recorded';
 import type { PlayOpts, SfxId } from '../../src/audio/types';
 import type { Hit } from '../../src/combat/events';
 import { OWN } from '../../src/foes/kinds';
+import type { Deck } from '../../src/move/deck';
 import { ring } from '../combat/ring';
 
 async function stage() {
@@ -19,6 +20,21 @@ async function stage() {
   };
   return { r, heard, blow, guard, drone };
 }
+
+it('a shove against the pipe and a crash into loose links sound at the point of contact without doubling the catch', async () => {
+  const { r, guard, heard } = await stage();
+  const at = { x: 2.54, y: 51.1, z: .2 };
+  const e = { type: 'rail_hit', deck: {} as Deck, at, dx: 1, dz: 0, wet: .7, speed: 2, chain: false, caught: false } as const;
+  r.fight.emit(e);
+  r.fight.emit({ ...e, speed: 7, foe: guard });
+  r.fight.emit({ ...e, speed: 6, chain: true });
+  r.fight.emit({ ...e, speed: 8, caught: true, foe: guard });
+  at.z += 4;
+  expect(heard.map(h => h.id)).toEqual(['rail_pipe', 'rail_pipe', 'rail_chain']);
+  expect(heard[0].opts.volume!).toBeLessThan(heard[1].opts.volume!);
+  expect(heard[0].opts.pitch!).toBeGreaterThan(heard[1].opts.pitch!);
+  for (const h of heard) expect(h.opts.pos?.z).toBe(.2);
+});
 
 it('uses different contacts on cloth, plate, a raised baton and a machine', async () => {
   const { heard, blow, guard, drone } = await stage();

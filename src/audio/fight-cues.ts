@@ -51,6 +51,12 @@ export function fightCues(fight: Fight, out: Speaker): void {
   fight.on((e) => {
     switch (e.type) {
       // ---- the foes
+      case 'rail_hit': {
+        if (e.caught) break; // The line already has its own snap at the belt.
+        const k = Math.min(1, e.speed / 8);
+        at(e.chain ? 'rail_chain' : 'rail_pipe', e.at, { pitch: 1.17 - .27 * k, volume: (.29 + .88 * k) * (e.foe ? .74 : 1) });
+        break;
+      }
       case 'deck_step': {
         // Coincident treads are one sound. Never queue a late footstep
         // behind a warning or the impact of a blade.

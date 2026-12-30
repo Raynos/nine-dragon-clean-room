@@ -4,6 +4,7 @@ import { SpringCamera } from '../../src/actors/camera';
 import { feel } from '../../src/combat/feel';
 import type { FightEvent, Hit } from '../../src/combat/events';
 import { M } from '../../src/metrics';
+import type { Deck } from '../../src/move/deck';
 import { ring } from './ring';
 
 /** the farthest the lens is turned in the third of a second after it (degrees), and how far the picture closes in */
@@ -20,6 +21,17 @@ const hit = (o: Partial<Hit>) => (r: Awaited<ReturnType<typeof ring>>): FightEve
 };
 
 describe('what a blow does to the lens', () => {
+  it('a throw against the rail nudges the view with his body, never on behalf of a guard', async () => {
+    const event = (speed: number, other = false) => (r: Awaited<ReturnType<typeof ring>>): FightEvent => ({
+      type: 'rail_hit', at: r.hero.pos, deck: {} as Deck, dx: 1, dz: 0, speed,
+      chain: false, caught: false, wet: 0, foe: other ? r.face(['cleaver_boy'], 2)[0] : undefined,
+    });
+    const light = await after(event(2)), hard = await after(event(8)), guard = await after(event(8, true));
+    expect(guard.turned).toBeLessThan(.01);
+    expect(hard.turned).toBeGreaterThan(light.turned + .18);
+    expect(hard.turned).toBeLessThan(1.2);
+    expect(hard.closed).toBeLessThan(.05);
+  });
   it('a tap for a cut, more for the third of a row, and most for a heavy one and the one that ends a man', async () => {
     const cut = await after(hit({})), third = await after(hit({ move: 'thrust', stop: 6 })), ends = await after(hit({ killed: true, stop: 7 })), heavy = await after(hit({ heavy: true, stop: 9 }));
     expect(cut.turned).toBeGreaterThan(0.3); expect(third.turned).toBeGreaterThan(cut.turned * 1.15); expect(ends.turned).toBeGreaterThan(third.turned * 1.1); expect(heavy.turned).toBeGreaterThan(third.turned * 1.1);

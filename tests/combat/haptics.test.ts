@@ -1,6 +1,7 @@
 import { afterEach, expect, test, vi } from 'vitest';
 import type { Footfall } from '../../src/audio/body-sounds';
 import { impacts } from '../../src/combat/haptics';
+import type { Deck } from '../../src/move/deck';
 import { ring } from './ring';
 
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
@@ -35,6 +36,21 @@ test('a knockdown cuts through a glancing hit but multiple contacts never buzz o
   fight.emit({ type: 'clang' });
   fight.emit({ type: 'scathed', how: 'down', what: 'steam', amount: 25, hp: 75, dx: 1, dz: 0 });
   fight.emit({ type: 'clang' });
+  expect(vibrate).toHaveBeenCalledTimes(2);
+  expect(vibrate.mock.calls[1]![0][0]).toBeGreaterThan(vibrate.mock.calls[0]![0][0]);
+});
+
+test('only a collision with his own shoulder reaches the controller', async () => {
+  const r = await ring({ level: 3 }), [foe] = r.face(['cleaver_boy'], 2);
+  const vibrate = vi.fn();
+  vi.stubGlobal('navigator', { vibrate });
+  impacts(r.fight, { device: 'touch', blocked: false, vibration: 1 });
+  vi.spyOn(performance, 'now').mockReturnValueOnce(10).mockReturnValueOnce(500).mockReturnValue(1000);
+  const e = { type: 'rail_hit', deck: {} as Deck, at: r.hero.pos, dx: 1, dz: 0, speed: 3, chain: false, caught: false, wet: 0 } as const;
+  r.fight.emit({ ...e, foe });
+  expect(vibrate).not.toHaveBeenCalled();
+  r.fight.emit(e);
+  r.fight.emit({ ...e, speed: 7 });
   expect(vibrate).toHaveBeenCalledTimes(2);
   expect(vibrate.mock.calls[1]![0][0]).toBeGreaterThan(vibrate.mock.calls[0]![0][0]);
 });

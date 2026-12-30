@@ -102,6 +102,17 @@ export class Bits {
   blood(at: Vec, dx: number, dz: number, n: number, floor: number, roof?: Roof): void {
     for (let i = 0; i < n; i++) { const s = this.dice(1.2, 5.2), r = this.dice(-0.9, 0.9); this.add('blood', at, dx * s - dz * r, this.dice(0.3, 2.9), dz * s + dx * r, 5, this.dice(0.009, 0.022), floor, roof); }
   }
+  /** A wet pipe flexes out and springs back. Most beads leave on the
+   *  first motion, a few on the return, falling back onto the deck. */
+  shed(at: Vec, dx: number, dz: number, force: number, roof: Roof): void {
+    const n = Math.round(17 * force);
+    for (let i = 0; i < n; i++) {
+      const along = this.dice(-.44, .44), back = i % 3 === 1;
+      const out = (back ? -1 : 1) * this.dice(.35, 1.95) * force * (1 - Math.abs(along));
+      const p = { x: at.x + dz * along, y: at.y + .021, z: at.z - dx * along };
+      this.add('spray', p, out * dx + along * dz, this.dice(.08, 1.12) * force, out * dz - along * dx, .73, this.dice(.009, .017), at.y, roof);
+    }
+  }
   /** Water pushed out from the outer edge of a planted sole. A drop
    *  onto both feet gives a centre point instead of a solved boot. */
   splash(at: Vec, facing: number, force: number, roof: Roof, foot?: 'L' | 'R'): void {

@@ -34,6 +34,9 @@ export class Contact {
     fight.on((e) => {
       const me = hero.pos;
       switch (e.type) {
+        case 'rail_hit':
+          if (e.wet > 0) bits.shed(e.at, e.dx, e.dz, e.wet * Math.min(1, e.speed / 7), e.deck);
+          break;
         case 'deck_step':
           if (e.wet > 0 && e.foe.nav instanceof Deck) {
             const strength = Math.min(.39, .09 + e.speed * .053);

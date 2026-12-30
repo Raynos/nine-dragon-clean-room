@@ -27,6 +27,12 @@ export function impacts(fight: Fight, hand: Pick<Input, 'device' | 'blocked' | '
   };
   fight.on((e) => {
     switch (e.type) {
+      case 'rail_hit': {
+        if (e.foe) break;
+        const force = Math.min(1, e.speed / 8);
+        pulse(.47 * force, (e.chain ? .56 : .28) * force, Math.round(24 + 58 * force));
+        break;
+      }
       case 'hit': {
         const h = e.hit;
         if (!h.stop || isRanged(h.weapon) || h.weapon === 'drop' || h.move === 'finisher') break;

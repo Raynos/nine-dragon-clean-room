@@ -21,6 +21,9 @@ export function feel(fight: Fight, cam: SpringCamera): void {
   const knock = (dx: number, dz: number, by: number): void => { const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw); cam.kick(-(c * dx - s * dz) * by, (-s * dx - c * dz) * by * 0.6); };
   fight.on((e) => {
     switch (e.type) {
+      case 'rail_hit':
+        if (!e.foe) knock(-e.dx, -e.dz, Math.min(1, e.speed / 8) * (e.chain ? .005 : .009));
+        break;
       case 'hit': {
         const { hit: h } = e, bow = isRanged(h.weapon), l = LANDS[landsAs(h)];
         if (h.stop && h.weapon !== 'drop' && h.move !== 'finisher') {
