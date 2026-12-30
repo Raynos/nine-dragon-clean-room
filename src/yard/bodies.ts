@@ -7,6 +7,7 @@ import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
 import { fromCar, type Pose } from '../core/rides';
 import { angDiff } from '../core/rng';
+import { holds } from '../move/body';
 import { Deck } from '../move/deck';
 import { draftAt } from '../move/draft';
 import { lukBlow, lukStands, turned } from '../foes/clips/luk';
@@ -108,7 +109,13 @@ export class HeroBody {
     else if (fighter.parrying > 0) st.action = { name: 'parry', t: Math.min(0.28, this.wards) };
     else if (h.zip && h.zip.t < M.grappleWindup) st.action = { name: 'hookFire', t: h.zip.t };
     st.blow = this.hurt < BLOW.dur ? { from: this.from, t: this.hurt, power: this.power } : null;
+    holds(st, h);
+    // A drawn blade used to pin the right arm at his side through the
+    // entire climb. Keep his choice of weapon for the return to his feet.
+    const armed = st.armed;
+    if (st.wall || st.lip) st.armed = false;
     this.body.update(dt, st);
+    st.armed = armed;
   }
 }
 
