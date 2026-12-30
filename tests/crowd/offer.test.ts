@@ -1,5 +1,7 @@
 import { Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
+import { Feeling } from '../../src/crowd/feeling';
+import { inPalm } from '../../src/crowd/offer';
 import { bend, carry } from '../../src/crowd/poses';
 import { Things } from '../../src/crowd/things';
 import { people } from '../../src/districts/dragon-gate/people';
@@ -7,6 +9,31 @@ import { resolveParams } from '../../src/hero/params';
 import { buildRig, HAND } from '../../src/hero/skeleton';
 import { Doll } from '../../src/town/jobs';
 import { planOf } from '../../src/zone/people';
+
+it('looks down to inspect it, lifts both eyes to the buyer and raises a brow before the price', () => {
+  const rig = buildRig(resolveParams({ height: 1.67, sex: 1, age: 50 } as Parameters<typeof resolveParams>[0], 12), .02, false);
+  const d = new Doll(rig), f = new Feeling();
+  function pose(t: number) {
+    d.set(rig.localQ, rig.localPos[0]!); d.solve();
+    carry(d, 0, t, 'offers'); d.solve();
+    bend(d, 'offers', t, 0); d.solve();
+    return { ...f.at(t, 1 / 30, 'offers', 'sell', false, true, 0, false) };
+  }
+  const down = pose(.45);
+  expect(down.press).toBeGreaterThan(.15);
+  const gaze = (eye: number) => new Vector3(0, 0, 1).applyQuaternion(d.wq[eye]);
+  const eyes = [rig.id.eyeL, rig.id.eyeR];
+  const inspecting = eyes.map(gaze);
+  for (const eye of eyes) {
+    const offset = inPalm(d, new Vector3()).sub(d.wp[eye]);
+    expect(gaze(eye).angleTo(offset)).toBeLessThan(.28);
+  }
+  expect(inspecting[0]!.angleTo(inspecting[1]!)).toBeGreaterThan(.052);
+  const show = pose(2.4), ask = pose(3.45);
+  expect(show.smile).toBeGreaterThan(.18);
+  expect(ask.browUpL).toBeGreaterThan(.27);
+  for (const [k, eye] of eyes.entries()) expect(gaze(eye).y - inspecting[k]!.y).toBeGreaterThan(.34);
+});
 
 it('offers fruit at the three orange tables and keeps the kite seller free to greet visitors', () => {
   const { plan, own } = planOf(people, 'dragon-gate', { rain: true });

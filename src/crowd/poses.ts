@@ -4,6 +4,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import { basis } from '../hero/skeleton';
 import type { Doll } from '../town/jobs';
 import { steadyPole } from './yoke';
+import { inspect, offerTime } from './offer';
 
 /** proud: the cage, the chin up and the eyes on what goes on at the side. over: far across a counter for the thing at the back. leads, led: a woman's left hand and a child's right.
  * pole: two baskets on a shoulder pole. tells, hears: two who talk as they walk, she on his right. eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. fan: the left hand on the hip. behind: the hands clasped behind the back. shades: a hand over the eyes. points: at something on the counter. listen and talk: two who have stopped */
@@ -158,10 +159,10 @@ export function bend(d: Doll, pose: Pose, t: number, habit = 0): void {
     case 'offers': {
       // Study the skin, present the unbruised side, let the customer
       // judge it. The elbow carries the reach. The wrist rolls last.
-      const period = 6.5 + 2.8 * habit;
-      const show = lift(t, period, .18, .33, .66, .79);
-      const turn = lift(t, period, .27, .39, .54, .71);
-      const ask = lift(t, period, .46, .55, .62, .75);
+      const u = offerTime(t, habit);
+      const show = lift(u, 1, .18, .33, .66, .79);
+      const turn = lift(u, 1, .27, .39, .54, .71);
+      const ask = lift(u, 1, .46, .55, .62, .75);
       const liftUp = .07 * show + .11 * turn;
       tip(d, 'spine', .042 + .063 * show); d.solve();
       tip(d, 'chest', .052 - .062 * turn, .092 * show); d.solve();
@@ -181,6 +182,7 @@ export function bend(d: Doll, pose: Pose, t: number, habit = 0): void {
       // An open hand by the belt lifts with the price.
       hand(d, 'L', (.151 + .035 * ask) * tall, (.95 + .161 * ask) * tall, (.18 + .134 * ask) * tall, .84);
       openHand(d, 'L', basis(_p.set(-.6 + .31 * ask, -.62 + .58 * ask, .72), _b.set(.8, -.27 - .5 * ask, 0), _w), 1.5);
+      inspect(d, 1 - lift(u, 1, .154, .206, .755, .829));
       return;
     }
     case 'eat': case 'bowl': {

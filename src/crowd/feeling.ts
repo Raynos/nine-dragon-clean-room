@@ -5,6 +5,7 @@ import { MAT } from '../hero/geo';
 import { MORPHS } from '../hero/head';
 import type { Job } from '../town/jobs';
 import type { Cut } from './cut';
+import { offerTime } from './offer';
 import type { Bend, Pose } from './poses';
 
 // Travel per metre of the two packed shapes, in face coordinates. The
@@ -94,6 +95,18 @@ export class Feeling {
       const beat = Math.max(0, .49 + .34 * Math.sin(t * 17) + .17 * Math.sin(t * 28));
       f.jaw = say * (pose === 'calls' ? .15 + .36 * beat : .39 * beat * Math.min(1, phrase * 3));
       f.round = .28 * say * breath;
+    } else if (pose === 'offers' && !(looking && serving)) {
+      // Inspecting the rind, a one-sided smile on the turn, a question
+      // before the free hand comes up. The mouth shuts to wait for a bid.
+      const u = offerTime(t, habit), shows = lift(u, 1, .17, .31, .72, .8);
+      const price = lift(u, 1, .435, .49, .58, .64);
+      f.browDown = .22 * (1 - shows);
+      f.press = .19 * (1 - shows);
+      f.squint += .092 * (1 - shows) + .041 * price;
+      f.smile = .21 * shows;
+      f.smileR = shows * (.048 + .102 * habit);
+      f.browUpL = .31 * price;
+      f.jaw = .022 * shows + .09 * price;
     } else if (pose === 'listen' || pose === 'hears') {
       f.browUpR = .13 + .36 * lift(t, 4.1, .4, .66, .79, 1.17); f.smileR = .13 + .08 * breath;
     } else if (job === 'wave' || job === 'cheer' || pose === 'child runs') {

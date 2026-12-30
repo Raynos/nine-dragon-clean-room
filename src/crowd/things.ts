@@ -5,6 +5,7 @@ import { attribute, frontFacing, mix, normalize, select, transformNormalToView, 
 import type { RGB } from '../town/clothes';
 import { fruit, greens, mandarin, packing } from './produce';
 import { bow, yoke } from './yoke';
+import { inPalm } from './offer';
 import { basket, stave } from './bamboo';
 import type { Baskets } from './loads';
 import type { Doll } from '../town/jobs';
@@ -267,11 +268,8 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
     case 'umbrella': p.copy(w('handR', -0.23, 1.12, 0.2)); if (d) p.addScaledVector(along('R'), 0.085); else p.z += 0.085 * k; p.y -= 0.03; q.setFromEuler(_e.set(-0.14, 0, -0.2)); return;
     case 'mandarin': {
       if (!d) { p.set(-.12, 1.13, .39).multiplyScalar(k); return; }
-      // The fingers point up the palm's Y axis. The back of the hand
-      // faces +Z. Glue the rind to the heel of the fingers, not the wrist.
-      const i = d.rig.id.handR;
-      p.set(-.002, .09, -.051).multiplyScalar(d.rig.m.hand / .189).applyQuaternion(d.wq[i]).add(d.wp[i]);
-      q.copy(d.wq[i]).multiply(UPTURN);
+      inPalm(d, p);
+      q.copy(d.wq[d.rig.id.handR]).multiply(UPTURN);
       return;
     }
     case 'bowl': p.copy(w('handL', 0.09, 1.2, 0.3)); p.x -= 0.02; p.y += 0.03; p.z += 0.07; return;
