@@ -48,7 +48,9 @@ export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s:
   edge.set(0,0,1).applyQuaternion(rotation);
   S.hold(q,'L',at,axis,edge);
   q.handL.pole.set(.8,-.2-.45*lower,.3-.92*lower);
-  q.handL.curl = 1 - .67*ss(.941,1.047,t);
+  const letFall = ss(.941,1.047,t);
+  S.crook.L = 1-letFall;
+  q.handL.curl = 1 - .67*letFall;
   q.handL.thumb = 1;
   p.handL.lerp(q.handL,1-release);
   if (letGo < 1) {
@@ -59,6 +61,7 @@ export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s:
     const away = ss(SASH.transfer,.28,t), open = ss(.142,.231,t);
     q.handR.pos.addScaledVector(S.dirFromChest(edge.set(-.325,.008,.057)),s*away);
     q.handR.pole.set(-.8,.23-.43*ss(.235,.436,t),.3-.55*ss(.142,.256,t));
+    S.crook.R = 1-open;
     q.handR.curl = 1 - .65*open;
     q.handR.thumb = .9 - .5*open;
     p.handR.lerp(q.handR,1-letGo);

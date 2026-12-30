@@ -11,6 +11,13 @@ import { clamp } from '../rng';
 const SIDES: Side[] = ['L', 'R'];
 const SX = { L: 1, R: -1 } as const;
 const REST = [-.07, 0, .07, .15];
+// Contact angles around the umbrella's 27 mm crook, from the palm
+// outward. Each pad meets the wood. The thumb presses on the index
+// finger instead of curling through it. Last column is lateral spread.
+const CROOK = [
+  [.619,1.096,1.261,-.385], [1.133,1.169,.931,-.071], [1.352,1.065,1.199,-.083],
+  [1.384,1.042,1.07,-.082], [1.468,.7,.943,-.086],
+];
 
 export class Limb {
   /** Wrist or ankle target. */
@@ -111,6 +118,7 @@ export class Solver {
   readonly hangs: Record<Side, number> = { L: 0, R: 0 };
   /** a fist round what it holds, whatever the pose says */
   readonly shuts: Record<Side, boolean> = { L: false, R: false };
+  readonly crook: Record<Side, number> = { L: 0, R: 0 };
   private readonly thumb: Record<Side, Vector3> = { L: new Vector3(), R: new Vector3() };
   private readonly _u = new Vector3(); private readonly _t = new Vector3(); private readonly _w = new Vector3(); private readonly _x = new Vector3(); private readonly _tq = new Quaternion(); private readonly _fq = new Quaternion();
   /** the turn about the forearm, in the forearm's own space, that brings the thumb round to the front; the lower the arm hangs the more of it */
@@ -536,7 +544,7 @@ export class Solver {
   }
 
   private fingers(s: Side, h: Limb) {
-    const { rig, localQ } = this;
+    const { rig, localQ } = this, grasp = this.crook[s];
     for (let f = 0; f < 5; f++) {
       if (!rig.fullFingers && f !== 0 && f !== 2) continue;
       const n = rig.fullFingers ? 3 : 2;
@@ -552,9 +560,14 @@ export class Solver {
             : rig.fullFingers ? (k === 0 ? .88 : k === 1 ? 1.04 : .68) : (k === 0 ? .98 : 1.17);
           ang += (bend - ang) * h.pinch;
         }
+        if (grasp) ang += (CROOK[f][k]-ang)*grasp;
         _q.setFromAxisAngle(_d.set(1, 0, 0), -ang);
         if (k === 0 && f === 0 && h.pinch) _q.multiply(_q2.setFromAxisAngle(_d.set(0, 0, 1), .365 * h.pinch * SX[s]));
-        if (k === 0 && f > 0 && h.spread) _q.multiply(_q2.setFromAxisAngle(_d.set(0, 0, 1), (f - 2.5) * -0.14 * h.spread * SX[s]));
+        if (k === 0 && f > 0 && h.spread) _q.multiply(_q2.setFromAxisAngle(_d.set(0, 0, 1), (f - 2.5) * -0.14 * h.spread * SX[s]*(1-grasp)));
+        if (grasp && k===0) {
+          _q.multiply(_q2.setFromAxisAngle(_d.set(0,0,1),CROOK[f][3]*grasp*SX[s]));
+          if (f===0) _q.multiply(_q2.setFromAxisAngle(_d.set(0,1,0),1.2*grasp*SX[s]));
+        }
         localQ[b].copy(rig.localQ[b]).multiply(_q);
       }
     }

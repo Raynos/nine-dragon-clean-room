@@ -29,6 +29,39 @@ function pad(actor: Hero, side: 'L' | 'R', f: number) {
 }
 
 describe('hand anatomy', () => {
+  it.each(['hero','heroPhone'] as const)('wraps each finger around the crook, releases and takes it back on %s', tier => {
+    const actor = create(HIM.params,HIM.seed,tier), st = idleState(), shaft = actor.umbrella!;
+    const dt = tier==='hero' ? 1/60 : 1/30;
+    st.armed = true; st.grounded = false; st.pos.y = 265;
+    st.vel.x = 3; st.vel.z = 8;
+    for (let i=0;i*dt<3.45;i++) {
+      const t = i*dt;
+      st.mode = t>3 ? 'move' : t<1 || t>1.6 ? 'glide' : 'dive';
+      st.grounded = t>3;
+      st.vel.y = t<1 ? -3 : t<1.6 ? -Math.min(24,3+(t-1)*42) : t>3 ? 0 : Math.min(9,-24+40*(t-1.6));
+      st.facing = t*.52; st.pos.y += dt*st.vel.y;
+      actor.update(dt,st);
+      if (![.8,1.4,2.8,3.4].some(time=>Math.abs(time-t)<1e-5)) continue;
+      actor.group.updateMatrixWorld(true);
+      expect(shaft.visible).toBe(true);
+      for (const side of ['L','R'] as const) {
+        const fingers = Array.from({ length:5 },(_,f)=>shaft.worldToLocal(pad(actor,side,f)));
+        const touch = fingers.slice(1).map(v=>Math.hypot(v.x,v.z));
+        if (st.mode==='dive' && side==='L' || st.mode==='move' && side==='R') {
+          expect(Math.min(...touch)).toBeGreaterThan(.15);
+          continue;
+        }
+        // 13–14 mm of wood, then the pad. The last two fingers used
+        // to close through the centreline. The thumb rests on the index.
+        expect(Math.min(...touch)).toBeGreaterThan(.018);
+        expect(Math.max(...touch)).toBeLessThan(.025);
+        const pinch = fingers[0].distanceTo(fingers[1]);
+        expect(pinch).toBeGreaterThan(.016);
+        expect(pinch).toBeLessThan(.024);
+      }
+    }
+  });
+
   it('cuts and rubs a leather glove independently of skin tone while keeping the grip and wrist', () => {
     const make = (skin: number, dye: number) => {
       const p = resolveParams({ height: 1.68, skin, age: 18 }), body = makeBody(buildRig(p, .032, false), p, .5);

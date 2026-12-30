@@ -897,6 +897,17 @@ export class Animator {
     }
     if (st.tied) this.bind(p);
     const blade = this.closing >= 0 && st.armed ? this.sheath : undefined;
+    S.crook.R = this.divingGrip ? 1 : m==='glide' ? ss(.025,.102,this.reaching) : 0;
+    S.crook.L = 0;
+    if (m==='glide') {
+      // The free hand is still reaching. Leave it open until it sweeps
+      // around the handle, a little earlier on the return from a plunge.
+      const take = this.divingGrip ? ss(.133,.215,this.reaching) : ss(.186,.292,this.reaching);
+      S.crook.L = take;
+      p.handL.curl = lerp(.14,1,take);
+      p.handL.thumb = lerp(.22,.9,take);
+      p.handL.spread = .24*(1-take);
+    }
     if (this.closing >= 0) {
       stow(p, this.tmp, S, this.rig.id.hips, this.rig.id.chest, s, this.closing, blade);
       if (blade && this.closing < SASH.hilt) this.swordInHand = false;
