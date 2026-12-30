@@ -21,6 +21,7 @@ export class CityMoves {
   private readonly w: Record<Mode, number> = { wallrun: 0, hang: 0, mantle: 0, airdash: 0, swim: 0 };
   private wEdge = 0;
   private wFall = 0;
+  private tuck = 0;
   private t = 0;
   /** the stride on a wall, the hands along a lip (turns) */
   private stride = 0; private along = 0; private travel = 0;
@@ -80,6 +81,16 @@ export class CityMoves {
     if (w.swim > 0.002) { this.swim(q, Math.hypot(st.vel.x, st.vel.z), st.vel.y); p.lerp(q, w.swim); }
     if (w.hang > 0.002) { this.hang(q); p.lerp(q, w.hang); }
     if (w.mantle > 0.002) { this.climbOver(q); p.lerp(q, w.mantle); }
+    // A conical hat is taller than the capsule. Fold through the knees
+    // and upper back on the way up, release as he leaves the ceiling.
+    if (m !== 'move') this.tuck = 0;
+    else if (st.headroom !== undefined || this.tuck > .002) {
+      const tuck = st.headroom === undefined ? 0 : 1 - ss(1.78, 2.15, st.headroom / this.s);
+      this.tuck = Math.max(tuck, this.tuck * Math.exp(-14 * dt));
+      p.hips.y -= .102 * this.s * this.tuck;
+      p.spine.x += .09 * this.tuck; p.chest.x += .11 * this.tuck;
+      p.neck.x += .06 * this.tuck; p.head.x += .08 * this.tuck;
+    }
   }
 
   /** a foot's sole flat against something: where the ball of it goes, how far the toes point down */

@@ -68,7 +68,17 @@ function canopy(s: Shape, r: Dice, w: number, h: number, near: boolean): void {
     for (let i = 0; i < n; i++) {
       const a = -W + 2 * W * i / n - .05, e = -W + 2 * W * (i + 1) / n + .05, q = i % 2 * .014, x = dye(c, between(r, .6, 1.15)), D = d + between(r, -.08, .08);
       s.quad([a, y - .3 + q, D], [e, y - .3 + q, D], [e, y + q, 0], [a, y + q, 0], x);
-      s.quad([e, y - .312 + q, D], [a, y - .312 + q, D], [a, y - .012 + q, 0], [e, y - .012 + q, 0], dye(x, .5));
+      const depth = s.panels ? .096 : .012, low = y + q - depth;
+      s.quad([e, low - .3, D], [a, low - .3, D], [a, low, 0], [e, low, 0], dye(x, .5));
+      if (s.panels) {
+        s.panel([(a + e) / 2, y + q - .15, D / 2], e - a, D, .3, depth);
+        // The folded face and side returns close the frame at the corners.
+        s.quad([a, low - .3, D], [e, low - .3, D], [e, y + q - .3, D], [a, y + q - .3, D], STEEL);
+        for (const u of [a, e]) {
+          const l = u === a ? 0 : D, r = D - l;
+          s.quad([u, low - .3 * l / D, l], [u, low - .3 * r / D, r], [u, y + q - .3 * r / D, r], [u, y + q - .3 * l / D, l], STEEL);
+        }
+      }
       // Hang the rigid roof from the lintel. A low strut crossed the lens at
       // the tea shop. Bolt each tie to its own sheet, including the stagger.
       const tie = (u: number): void => {

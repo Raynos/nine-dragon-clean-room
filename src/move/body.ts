@@ -27,6 +27,12 @@ export function holds(st: HeroState, h: Pick<Climber, 'vel'> & Partial<Pick<Clim
   st.wall = wall ? { up: wall.up, side: wall.side } : null;
   st.lip = lip ? { x: lip.x, y: lip.y, z: lip.z, over: h.over ?? 0 } : null;
   if (lip && st.lip && h.place) st.lip.brace = { L: brace(h.place, lip, .13, .3), R: brace(h.place, lip, -.1, .12) };
+  st.headroom = undefined;
+  if (st.mode === 'move' && !st.grounded && h.vel.y > -5 && h.place) {
+    const { x, y, z } = st.pos;
+    const above = h.place.phys.cast(x, y + 1.35, z, 0, 1, 0, .82);
+    if (above && above.ny < -.3) st.headroom = 1.35 + above.t;
+  }
   st.teeter = !!h.edge && h.edge.t > .1 && Math.hypot(h.vel.x, h.vel.z) < .6;
 }
 

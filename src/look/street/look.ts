@@ -4,7 +4,7 @@
 //   const { look, things, solids, lamps, none } = streetLook(plan);
 import type * as THREE from 'three/webgpu';
 import { Block } from '../kit/block';
-import { Shape, type Lamp } from '../parts/shape';
+import { Shape, type Lamp, type TinPanel } from '../parts/shape';
 import { BY_HAND, byHand, handSolids, hangByHand } from './by-hand';
 import { build, dress, inTheLens, type Hung, type Roof } from './dress';
 import type { StreetPlan } from './plan';
@@ -32,10 +32,12 @@ export const streetThings = (given: StreetPlan, prints: readonly StreetPrint[]):
 /** `also` hangs what the place has of its own: stalls, a stair, a sign. */
 export function streetLook(given: StreetPlan, also?: (b: Block) => void): StreetLook { const { prints, ...all } = streetShapes(given, also); return { ...all, things: streetThings(given, prints) }; }
 /** the same without its pictures, and so for a worker too (src/zone/city/shapes.ts) */
-export function streetShapes(given: StreetPlan, also?: (b: Block) => void): Omit<StreetLook, 'things'> & { prints: StreetPrint[] } {
+export function streetShapes(given: StreetPlan, also?: (b: Block) => void, panels?: TinPanel[]): Omit<StreetLook, 'things'> & { prints: StreetPrint[] } {
   const plan = withLane(given);
   const { pieces, solids } = dress(plan), b = new Block({ ground: plan.way[0]!.at[1] }), wet = new Shape(), prints: StreetPrint[] = []; let none = 0;
+  b.walls.panels = panels;
   b.walls.dead = !!plan.dead; for (const p of pieces) none += build(p, b, wet, prints); b.walls.dead = false; if (plan.dead) prints.splice(0, Infinity, ...prints.filter((q) => !TUBES.includes(q.name))); if (plan.day) byDay(b.walls); hangByHand(plan.id, b); also?.(b);
+  b.walls.panels = undefined;
   // The surface sampler skips a lamp's narrow shaft. Its own shape
   // records that obstruction even on galleries high above the street.
   const lens = [...inTheLens(plan, pieces).map(yawed), ...overWay([b.walls, b.awnings], solids.map(yawed), plan.way, plan.yard), ...(b.walls.stems ?? [])];
