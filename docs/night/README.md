@@ -19,6 +19,8 @@ For [Two swallows](swallows/README.md), bank left or right about a second after 
 
 Press **T**, click the right stick or double tap the view. Press **B** for a photograph, or open **Pause → Camera** to look through three lenses and keep a roll of twelve pictures. [See the controls and actual JPEGs](viewfinder/README.md).
 
+At [the darkroom at No. 20](darkroom/README.md), find your photographs on the line and develop the latest one by hand in the red light of West Market.
+
 ## Watch the runs
 
 | Film | What to look for |
