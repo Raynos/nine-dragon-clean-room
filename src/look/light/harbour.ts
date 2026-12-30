@@ -17,7 +17,7 @@ const BENDS = [[3, .8, 90], [5, -.6, 58], [11, 1, 24]] as const;
 export function coast(a: number): number { let r = 660; for (const [n, p, h] of BENDS) r += Math.sin(a * n + p) * h; return r; }
 function coastAt(a: N): N { let r = float(660); for (const [n, p, h] of BENDS) r = r.add(sin(a.mul(n).add(p)).mul(h)); return r; }
 
-interface View { eye: N; d: N; across: N; sun: N; under: N; sky: N; lamps: N; time: N; moon: N }
+interface View { eye: N; d: N; across: N; sun: N; under: N; sky: N; lamps: N; time: N; moon: N; bolt: N }
 
 // The roads between the warehouses, picked out at night by groups of
 // moving lamps. As a pixel covers more than a lane take their mean.
@@ -93,7 +93,16 @@ function water(v: View, p: N, px: N): N {
   const sun = path(v.sun).mul(smoothstep(.87, .996, dot(v.sun, v.sun)));
   const moon = path(v.moon.xyz).mul(v.moon.w).toVar('moonPath');
   const pathLight = vec3(3, 1.93, .93).mul(sun).add(vec3(.62, .8, 1).mul(moon));
-  const surface = sky.add(pathLight.mul(open.mul(.84).add(.16)).mul(glancing.add(.33)));
+  const surface = sky.add(pathLight.mul(open.mul(.84).add(.16)).mul(glancing.add(.33))).toVar();
+  If(v.bolt.w.greaterThan(.0001), () => {
+    const to = v.bolt.xyz.sub(vec3(p.x, 0, p.y));
+    const from = (h: number) => {
+      const q = vec3(to.x, h, to.z);
+      return path(q.div(max(1, length(q))));
+    };
+    const pulse = from(360).add(from(766)).add(from(1060)).mul(v.bolt.w).toVar('boltPath');
+    surface.addAssign(vec3(.24, .41, .77).mul(pulse).mul(open.mul(.77).add(.23)));
+  });
   const id = angle(depth).div(TAU).add(.5).mul(PIERS);
   const projected = id.add(rough.mul(h.mul(.002).add(.26)));
   const narrow = smoothstep(.56, .07, abs(fract(projected).sub(.5)));
@@ -104,7 +113,7 @@ function water(v: View, p: N, px: N): N {
 
 /** The gorge has a river of its own which runs past the carriage even
  * when the camera is standing still (hills.ts). */
-export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N, time: N, moon: N): N {
+export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N, time: N, moon: N, bolt: N = vec4(0)): N {
   return Fn(() => {
     // Take the derivative before the rays part. Only the narrow strip
     // straddling the shore has to shade both water and streets.
@@ -112,7 +121,7 @@ export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N
     const colour = air.toVar(), down = d.y.negate();
     If(down.greaterThan(.003), () => {
       const across = d.xz.div(max(length(d.xz), .0001)).toVar();
-      const v: View = { eye, d, across, sun, under, sky, lamps, time, moon };
+      const v: View = { eye, d, across, sun, under, sky, lamps, time, moon, bolt };
       const t = min(9000, max(1, eye.y).div(down)).toVar('waterline');
       const p = eye.xz.add(d.xz.mul(t)).toVar('shorePosition'), px = pixel.mul(t).div(max(.12, down));
       const bank = length(p).sub(coastAt(atan(p.y, p.x)));

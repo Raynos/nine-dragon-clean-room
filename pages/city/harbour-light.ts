@@ -11,6 +11,7 @@ import type { Storm } from '../../src/look/light/storm';
 import { toSun, type RGB } from '../../src/look/light/hours';
 import { HOURS, SUNS, type Hour } from './hours';
 import { NightSky } from './night-sky';
+import { Lightning } from './discharge';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -40,13 +41,15 @@ export class HarbourLight {
   readonly skyline = colour(); readonly under = colour(); readonly glow = colour();
   readonly lamps = common(0);
   private readonly zenith = colour(); private readonly strip = colour();
-  private readonly cloud = common(0); private readonly flash = common(0);
+  readonly lightning = new Lightning();
+  private readonly cloud = common(0);
   private readonly wet = common(0);
   private readonly drift = common(new THREE.Vector2());
   private last = NaN; private rain = NaN;
 
   /** The stand-alone city page has a fixed hour. */
   fixed(name: keyof typeof HOURS): void {
+    this.lightning.follow(undefined, 0);
     this.sky.fixed(); this.last = NaN;
     this.way.value.set(...SUNS[name].dir);
     this.paint(HOURS[name], HOURS[name], 0, 0);
@@ -73,13 +76,13 @@ export class HarbourLight {
     this.cloud.value = blend(blend(a.cloud, b.cloud, k), .88, wet);
   }
 
-  follow(sky: Pick<HourLight, 'clock' | 'hour'>, storm: Pick<Storm, 'now' | 'flash'>, dt: number, date = 0): void {
+  follow(sky: Pick<HourLight, 'clock' | 'hour'>, storm: Pick<Storm, 'now' | 'flash' | 'bolt'>, dt: number, date = 0): void {
     const { clock, hour } = sky, { rain, from, wind } = storm.now;
     const drift = this.drift.value;
     drift.x += Math.cos(from) * wind * dt / 1800;
     drift.y += Math.sin(from) * wind * dt / 1800;
     this.sky.follow(clock, date, rain, dt);
-    this.flash.value = storm.flash;
+    this.lightning.follow(storm.bolt, storm.flash);
     if (this.last === clock && Math.abs(this.rain - rain) < .001) return;
     this.last = clock; this.rain = rain;
     let i = 1;
@@ -96,16 +99,17 @@ export class HarbourLight {
   behind(d: N, eye: N, time: N, clouds?: Clouds): N {
     const up = clamp(d.y, 0, 1), to = max(dot(normalize(d), this.way), 0), low = exp(up.mul(-3.8));
     const strip = this.strip.mul(exp(up.mul(-19))).mul(to.mul(.75).add(.25)).mul(smoothstep(-.14, 0, d.y));
-    const base = mix(this.zenith, this.skyline, low).add(strip).add(vec3(.54, .69, 1.12).mul(this.flash));
+    const base = mix(this.zenith, this.skyline, low).add(strip);
     const bank = clouds ? clouds.light(d, eye, base, {
       sun: this.way, zenith: this.zenith, skyline: this.skyline, glow: this.glow, lamps: this.lamps,
-      cover: this.cloud, wet: this.wet, drift: this.drift, flash: this.flash, moon: this.sky.moon, moonlight: this.sky.visible,
+      cover: this.cloud, wet: this.wet, drift: this.drift, source: this.lightning.source, moon: this.sky.moon, moonlight: this.sky.visible,
     }).toVar() : vec4(base, 1);
     const distant = this.sky.lights(d, float(.72), this.way).mul(bank.w);
     // The long path of low sunlight ends behind the peaks. Only the
     // shorter stretch of haze in the harbour lies in front of them.
     const sunset = this.glow.mul(pow(to, 6).mul(.55).add(pow(to, 90).mul(1.6))).mul(low.mul(.8).add(.2)).mul(bank.w.mul(.61).add(.39));
-    const hills = headlands(bank.rgb.add(distant).add(sunset.mul(.75)), this.under, this.skyline, d, eye, this.lamps, this.way);
-    return harbour(hills.add(sunset.mul(.25)), eye, d, this.way, this.under, this.skyline, this.lamps, time, this.sky.glint);
+    const channel = clouds ? this.lightning.through(d, eye, bank.w, clouds.channels) : vec3(0);
+    const hills = headlands(bank.rgb.add(distant).add(sunset.mul(.75)).add(channel), this.under, this.skyline, d, eye, this.lamps, this.way);
+    return harbour(hills.add(sunset.mul(.25)), eye, d, this.way, this.under, this.skyline, this.lamps, time, this.sky.glint, this.lightning.source);
   }
 }

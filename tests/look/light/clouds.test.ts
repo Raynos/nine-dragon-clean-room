@@ -50,13 +50,17 @@ it.each([false, true])('uses explicit LOD through the cloud layer on phone %s an
   b.lightsNode = r.lighting.getNode(scene, camera);
   b.environmentNode = null; b.fogNode = null; b.clippingContext = null; b.build();
   expect(b.fragmentShader).toContain('cloudTransmission');
+  expect(b.fragmentShader).toContain('electricCloud');
+  expect(b.fragmentShader).toContain('returnStroke');
+  expect(b.fragmentShader).toContain('boltPath');
   expect(b.fragmentShader).toContain('textureSampleLevel(');
   expect(b.fragmentShader).not.toContain('textureSample(');
   expect(b.fragmentShader).toContain('waterline');
   const used = clouds.field;
   let gone = 0;
   used.addEventListener('dispose', () => gone++);
+  clouds.channels.addEventListener('dispose', () => gone++);
   clouds.dispose();
-  expect(gone).toBe(1);
+  expect(gone).toBe(2);
   sky.geometry.dispose(); sky.material.dispose(); day.dispose();
 });

@@ -1,12 +1,13 @@
 import { Break, If, Loop } from 'three/tsl';
 import { Fn, clamp, dot, exp, float, length, max, min, mix, pow, smoothstep, texture3D, vec3, vec4 } from '../../src/look/tsl';
 import { vapour } from '../../src/look/light/vapour';
+import { channels } from '../../src/look/light/channels';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 interface Air {
   sun: N; zenith: N; skyline: N; glow: N; lamps: N; cover: N; wet: N;
-  drift: N; flash: N; moon: N; moonlight: N;
+  drift: N; source: N; moon: N; moonlight: N;
 }
 
 const FLOOR = 1060, DEPTH = 620;
@@ -16,8 +17,9 @@ const FLOOR = 1060, DEPTH = 620;
  * Front-to-back integration returns radiance and remaining transmission. */
 export class Clouds {
   readonly field = vapour();
+  readonly channels = channels();
   constructor(private readonly phone: boolean) {}
-  dispose(): void { this.field.dispose(); }
+  dispose(): void { this.field.dispose(); this.channels.dispose(); }
 
   light(d: N, eye: N, sky: N, a: Air): N {
     return Fn(() => {
@@ -83,8 +85,15 @@ export class Clouds {
           const light = thin.mul(.68).add(trans.mul(.54)).add(lifted.mul(.91)).add(.36);
           const face = ambient.mul(light).add(city.mul(base.g.mul(.94).add(.44)));
           const silver = beam.mul(trans.add(.047)).mul(low.mul(.59).add(1));
-          const flash = vec3(.77, .91, 1.34).mul(a.flash).mul(base.g.add(.2));
-          const colour = face.add(silver).add(flash);
+          const colour = face.add(silver).toVar();
+          If(a.source.w.greaterThan(.0001), () => {
+            // The density field travels in the wind. The discharge stays
+            // where it was, even while we move through the rain.
+            const at = origin.add(drift).add(d.mul(stride.mul(j)));
+            const v = at.sub(a.source.xyz).div(349);
+            const glow = a.source.w.mul(7.6).div(dot(v, v).add(1)).toVar('electricCloud');
+            colour.addAssign(vec3(.57, .82, 1.28).mul(glow).mul(thin.mul(.56).add(.74)));
+          });
           sum.addAssign(colour.mul(left).mul(opacity));
           left.mulAssign(opacity.oneMinus());
           If(left.lessThan(.003), () => { Break(); });
