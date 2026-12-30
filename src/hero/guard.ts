@@ -5,7 +5,7 @@
 // the body's skinned mesh and costs no draw.
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { MAT, Skin, type Geo, type Ring } from './geo';
-import { PLATE, STRIP } from './carrier';
+import { LABEL, PLATE, SLEEVE } from './carrier';
 import { beltY, coatRing, dressRing, headAt, overlap, type RGB, type Wardrobe } from './garments';
 import { clamp, fbm, lerp, spl, ss } from './rng';
 import { basis } from './skeleton';
@@ -25,6 +25,8 @@ const X = new Vector3(1, 0, 0), PI = Math.PI;
 /** a point on something worn: across, up (m) from the piece's middle, and how far off the surface */
 export type On = (x: number, y: number, lift: number, out: Vector3) => Vector3;
 interface Pad {
+  /** Centre of the printed rank in the tape row. Mirror across the back. */
+  mark?: number; back?: boolean;
   w: number; h: number; /** corners: 2 round, 8 nearly square */ n?: number; thick: number; /** how far the middle stands out over the edge */ crown?: number; bevel?: number;
   mat: number; col: RGB; edge?: RGB; /** scuffs on the face too */ scuff?: number; skin: (p: Vector3, o: Skin) => void; /** bends the outline */ cut?: (x: number, y: number) => readonly [number, number]; seg?: number;
 }
@@ -37,13 +39,14 @@ export function pad(g: Geo, on: On, o: Pad): void {
   const wall: Row[] = [[0, 0, -0.004, 0], [0, 0, t - b, 0.35]], face: Row[] = [[b * 1.3, 0, t, 0.3], ...(o.w > 0.05 ? [[b * 1.3, 0.4, t + up * 0.75, 0] as Row] : []), [0, 1, t + up, 0]];
   // (a hard piece has a crease on each side of its bevel, a soft one is round all over)
   const hard = o.mat === MAT.shell || o.mat === MAT.plate, runs: Row[][] = o.w < 0.012 ? [[[0, 0, -0.002, 0], [0, 0, t * 0.65, 0.5], [0, 1, t + up, 0]]] : hard ? [wall, [wall[1], [b * 1.3, 0, t, 1]], face] : [o.w < 0.045 ? [wall[0], wall[1], face[0], face[face.length - 1]] : [...wall, ...face]];
-  const panel = o.mat === MAT.plate ? PLATE : o.mat === MAT.tape ? STRIP : null;
+  const panel = o.mat === MAT.plate ? PLATE : o.mat === MAT.tape ? LABEL : null;
   const edge = o.edge ?? o.col, base = g.verts, rows = runs.flat();
   for (const [inset, mid, lift, rub] of rows) for (let j = 0; j <= nu; j++) {
     const a = (j / nu) * PI * 2, s = Math.sin(a), c = Math.cos(a), k = 1 - mid;
     let x = Math.sign(s) * Math.abs(s) ** ex * (o.w - inset) * k, y = Math.sign(c) * Math.abs(c) ** ex * (o.h - inset) * k;
     // Cut the fitted panel and its edge stitching together.
-    const u = panel ? .5 + .46 * x / o.w : x, v = panel ? panel.mid + panel.half * y / o.h : y;
+    const u = o.mark ? o.mark + (o.back ? -.23 : .23) * x / o.w : panel ? .5 + .46 * x / o.w : x;
+    const v = panel ? panel.mid + panel.half * y / o.h : y;
     if (o.cut) [x, y] = o.cut(x, y);
     on(x, y, lift, p); sk.clear(); o.skin(p, sk);
     // rubbed where it is caught on things: the edges, in patches
@@ -109,7 +112,7 @@ export function* guard(W: Wardrobe): Generator<undefined, void> {
     yield; pad(g, chest(0, mid, 0.017 * s, back), { w: wide, h: half, n: 7, thick: 0.016 * s, crown: 0.003 * s, mat: MAT.wool, col: c.web, edge: mm(c.web, 1.7), skin: trunk, cut: shoulders(0.34), seg: 24 });
     pad(g, chest(0, mid + 0.016 * s, 0.03 * s, back, 0.7), { w: wide * 0.88, h: half * 0.86, n: 9, thick: 0.013 * s, crown: 0.004 * s, bevel: 0.007 * s, mat: MAT.plate, col: c.shell, edge: c.edge, scuff: c.scuffed, skin: trunk, cut: shoulders(0.36), seg: 24 });
     // the pale band: on the chest a strip, on the back wide enough to be seen across a street
-    pad(g, chest(0, mid + half * (back ? 0.36 : 0.42), 0.0435 * s, back, 0.7), { w: wide * (back ? 0.72 : 0.62), h: (back ? 0.03 : 0.021) * s, n: 7, thick: 0.004 * s, crown: 0.004 * s, mat: MAT.tape, col: c.band, skin: trunk });
+    pad(g, chest(0, mid + half * (back ? 0.36 : 0.42), 0.0435 * s, back, 0.7), { w: wide * (back ? 0.72 : 0.62), h: (back ? 0.03 : 0.021) * s, n: 7, thick: 0.004 * s, crown: 0.004 * s, mat: MAT.tape, col: c.band, skin: trunk, mark: c.long && c.bare ? 1 : .5, back });
   }
   // two straps over the shoulders
   for (const sx of [-1, 1]) {
@@ -171,7 +174,7 @@ export function* guard(W: Wardrobe): Generator<undefined, void> {
     // a pale band sewn round the sleeve, as on all who work at a height
     { const kind = 'arm', t = 0.74, e = 0.0265, half = 0.075, m = g.mark();
       g.tube([[-half, e - 0.008], [-half, e], [half, e], [half, e - 0.008]].map(([d, off]) => ({
-        ...B.limbRing(kind, side, t + d, off * s), s: t + d, v: STRIP.mid + STRIP.half * d / half,
+        ...B.limbRing(kind, side, t + d, off * s), s: t + d, v: SLEEVE.mid + SLEEVE.half * d / half,
       })), 14, { mat: MAT.tape, turns: 2, skin: (r, _i, _a, _p, o) => B.limbSkin(kind, side, r.s!, o),
         col: (_r, _i, _a, o) => { for (let k = 0; k < 3; k++) o[k] = c.band[k]; } });
       g.smooth(m);
