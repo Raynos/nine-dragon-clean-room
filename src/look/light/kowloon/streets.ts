@@ -14,7 +14,13 @@ export function skyline(): Offshore[] {
     const plot = { x: Math.cos(a) * r, z: Math.sin(a) * r, turn, seed, pier: -1 };
     let base = 0;
     return (high: number, wide: number, deep: number, part = -1) => {
-      lots.push({ ...plot, base, high, wide, deep, part });
+      if (part === HIP) {
+        // Run the roof's local Z towards the city. Even a lens 900 m
+        // up and 700 m out must stay behind its far sloping end.
+        const approach = Math.abs(Math.cos(a - turn)) * r - 700 + deep / 2;
+        high = Math.max(high, .39 * deep * (901 - base) / approach);
+        lots.push({ ...plot, base, high, wide: deep, deep: wide, turn: turn + Math.PI / 2, part });
+      } else lots.push({ ...plot, base, high, wide, deep, part });
       base += high;
     };
   }

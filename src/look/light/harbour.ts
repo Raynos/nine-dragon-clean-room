@@ -276,7 +276,8 @@ function shadowLine(sun: N, p: N, world: N) {
  * lighting a single window. The depth buffer stays the playable city's. */
 export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
   const list = blocks(phone).concat(fleet()), n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
-  g.setIndex(Array.from(box.index!.array).filter((i) => box.attributes.normal.getY(i) > -.5));
+  const sides = box.attributes.normal;
+  g.setIndex(Array.from(box.index!.array).filter(i => sides.getY(i) > -.5 && sides.getZ(i) < .5));
   for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]);
   const centre = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
   const size = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
@@ -300,10 +301,21 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const scale = positionGeometry.y.add(.5).mul(hip).mul(2).oneMinus();
   const pitchY = dot(abs(normalGeometry.xz), plot.xz).mul(hip).div(max(.01, plot.y));
   const p = positionGeometry.mul(plot.xyz).mul(vec3(scale, 1, scale));
-  const place = sailing(at, hoist(p, turn.w, at.w, tide), turn, tide);
+  // Both ends lie on constant local Z planes. Only one can face the
+  // camera. Rotate just that quad half a turn when we look the other
+  // way. At the swap neither end is visible. Undo the ferry's orbit
+  // first so its bow still faces the channel round the far bend.
+  const spin = turn.z.mul(tide), orbit = vec2(sin(spin.add(Math.PI / 2)),sin(spin));
+  const eye = vec2(dot(cameraPosition.xz,orbit),cameraPosition.z.mul(orbit.x).sub(cameraPosition.x.mul(orbit.y)));
+  const zEye = dot(eye.sub(at.xz),vec2(turn.y.negate(),turn.x));
+  const sign = step(0,zEye).mul(abs(normalGeometry.z)).mul(2).oneMinus().toVarying('harbourEnd');
+  const flip = vec3(sign,1,sign);
+  const end = positionGeometry.z.mul(sign);
+  const actual = p.mul(flip);
+  const place = sailing(at, hoist(actual, turn.w, at.w, tide, end), turn, tide, orbit, end);
   const clip = (cameraProjectionMatrix as N).mul(cameraViewMatrix.mul(vec4(place, 1)));
   m.vertexNode = vec4(clip.xy, reversed ? 0 : clip.w, clip.w);
-  const normal = rotate(normalGeometry.add(vec3(0, pitchY, 0)).normalize()).toVarying(), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).mul(step(-.5, turn.w)).toVar('plantRoom');
+  const normal = rotate(normalGeometry.mul(flip).add(vec3(0, pitchY, 0)).normalize()).toVarying(), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).mul(step(-.5, turn.w)).toVar('plantRoom');
   const world = place.toVarying(), to = world.sub(cameraPosition), dist = length(to), east = dot(normal, sun);
   const lit = max(0, east), side = abs(normalGeometry.z), kind = fract(at.w.mul(57.77));
   const ray = to.div(max(1, dist)), facing = max(0, dot(normal, ray).negate());
@@ -378,8 +390,8 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const plate = painted.mul(.20).add(.22).sub(step(.935, painted).mul(.17)).sub(runs.mul(.09));
   const top = under.mul(open.mul(.43).add(.33)).add(beam.mul(max(0,sun.y))).mul(pigment)
     .mul(plate.mul(smoothstep(1, 3.6, rim).mul(.56).add(.41)).add(smoothstep(1, .2, rim).mul(.34)));
-  const quay = promenade(mix(body.add(window.mul(crown.mul(.92).oneMinus())), top, roof), plot, p, at.y, under, lamps);
-  const surface = terminalColour(quay, turn.w, at.w, p, plot, sun, normal, under, lamps, tide);
+  const quay = promenade(mix(body.add(window.mul(crown.mul(.92).oneMinus())), top, roof), plot, actual, at.y, under, lamps);
+  const surface = terminalColour(quay, turn.w, at.w, actual, plot, sun, normal, under, lamps, tide);
   // The setting sun lights the haze on its own side of the harbour.
   const sunset = pow(max(0, dot(ray, sun)), 8);
   const through = exp(dist.div(-5620));

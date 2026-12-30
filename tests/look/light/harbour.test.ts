@@ -54,6 +54,7 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   expect(wall).toContain('serviceShaft');
   expect(wall).toContain('harbourGlass');
   expect(n.vertexShader).toContain('gantryPoint');
+  expect(n.vertexShader).toContain('harbourEnd');
   // The glass uses the point already projected by the ferry vertex
   // shader. It mustn't rotate every ferry again at each window pixel.
   expect(wall).not.toContain('sin(');
@@ -126,6 +127,26 @@ it('puts the skyline and stepped spire at the same world positions at both level
   day.dispose();
 });
 
+it('keeps the omitted sloping end facing away even above the highest district', () => {
+  const day = new Day();
+  const bank = oppositeBank(day['way'], day['under'], day['far'], false), g = bank.geometry;
+  const p = g.getAttribute('iHarbour'), s = g.getAttribute('iPlot'), axes = g.getAttribute('iTurn');
+  let checked = 0;
+  for (let i = 0; i < p.count; i++) {
+    if (axes.getW(i) !== -.75) continue;
+    const along = Math.abs(p.getZ(i) * axes.getX(i) - p.getX(i) * axes.getY(i));
+    const top = s.getY(i), half = s.getZ(i) * .5;
+    const slope = .39 * s.getZ(i) / top;
+    const up = 900 - p.getY(i) + top / 2;
+    // Test the most exposed point of a cylinder around the city,
+    // including the diagnostic cameras out over the water.
+    expect(along + half - 700 - slope * up).toBeGreaterThan(0);
+    checked++;
+  }
+  expect(checked).toBeGreaterThan(4);
+  g.dispose(); bank.material.dispose(); day.dispose();
+});
+
 it('breaks up the empty ring between the waterfront and distant offices with streets of flats', () => {
   const day = new Day();
   for (const phone of [true, false]) {
@@ -153,8 +174,16 @@ it('admits the whole bank behind the opening in one batch and leaves depth to th
     expect(bank.material.depthTest).toBe(true);
     expect(bank.material.vertexNode).not.toBeNull();
     expect(bank.renderOrder).toBeGreaterThan(0);
-    // The base has no underside above the ground.
-    expect(bank.geometry.getIndex()!.count).toBe(30);
+    // Both long sides, the visible end and the roof. Never draw an
+    // underside, or the far end facing away from the moving camera.
+    expect(bank.geometry.getIndex()!.count).toBe(24);
+    const faces = new Map<number, number>();
+    const n = bank.geometry.getAttribute('normal');
+    for (const v of bank.geometry.index!.array) {
+      const normal = n.getX(v) + 2 * n.getY(v) + 3 * n.getZ(v);
+      faces.set(normal, (faces.get(normal) ?? 0) + 1);
+    }
+    expect(faces).toEqual(new Map([[1,6],[-1,6],[2,6],[-3,6]]));
     const g = bank.geometry, at = g.getAttribute('iHarbour'), plot = g.getAttribute('iPlot'), turn = g.getAttribute('iTurn');
     expect(g.instanceCount).toBe(at.count);
     expect(g.instanceCount).toBeGreaterThan(1000);

@@ -74,7 +74,7 @@ export function berthed(quay: N, height: N, count: number): N {
 }
 
 const is = (part: N, id: number): N => step(abs(part.sub(id)), .5);
-export function hoist(p: N, part: N, seed: N, time: N): N {
+export function hoist(p: N, part: N, seed: N, time: N, end: N): N {
   return Fn(() => {
     const out = p.toVar('gantryPoint');
     If(part.lessThan(-8.5), () => {
@@ -85,7 +85,7 @@ export function hoist(p: N, part: N, seed: N, time: N): N {
       const reach = smoothstep(-.65, .65, swing).mul(SPAN * 2).sub(SPAN);
       const high = smoothstep(.965, .67, abs(swing)).mul(LIFT);
       const paid = is(part, ROPE).mul(float(.5).sub(positionGeometry.y)).add(is(part, LOAD));
-      const bow = is(part, BOW).mul(positionGeometry.z.add(.5));
+      const bow = is(part, BOW).mul(end.add(.5));
       const carriage = step(part, -10.5).mul(step(LOAD, part));
       out.x.addAssign(reach.mul(carriage).sub(p.x.mul(bow).mul(.84)));
       out.y.addAssign(slope.mul(p.x).add(high.mul(paid)).add(bow.mul(1.46)));

@@ -47,13 +47,13 @@ export function fleet(): Offshore[] {
 const is = (part: N, kind: number): N => step(abs(part.sub(kind)), .5);
 
 /** Rotate around the island after turning each hull into the channel. */
-export function sailing(at: N, p: N, turn: N, seconds: N): N {
-  const spin = turn.z.mul(seconds), c = sin(spin.add(Math.PI / 2)), s = sin(spin);
+export function sailing(at: N, p: N, turn: N, seconds: N, orbit: N, end: N): N {
+  const c = orbit.x, s = orbit.y;
   const bow = is(turn.w, BOW).sub(is(turn.w, STERN));
-  const taper = max(0, bow.mul(positionGeometry.z).mul(2).mul(turn.z.sign()));
+  const taper = max(0, bow.mul(end).mul(2).mul(turn.z.sign()));
   const low = positionGeometry.y.oneMinus().sub(.5);
   const slim = step(turn.w, STERN).mul(step(.5, turn.w)).mul(low);
-  const loose = positionGeometry.z.mul(turn.z.sign()).negate().add(.5).mul(is(turn.w, FLAG));
+  const loose = end.mul(turn.z.sign()).negate().add(.5).mul(is(turn.w, FLAG));
   const flap = loose.mul(sin(seconds.mul(6).add(at.w.mul(31))));
   const x = p.x.mul(taper.mul(.73).oneMinus()).mul(slim.mul(.13).oneMinus()).add(flap.mul(.32));
   const y = p.y.add(taper.mul(.48).mul(low.oneMinus())).add(flap.mul(.18)).sub(loose.mul(.22));
