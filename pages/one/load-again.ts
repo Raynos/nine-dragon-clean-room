@@ -5,7 +5,7 @@ import { keyName } from '../../src/core/keys';
 
 export interface Told { /** the mission still waits for it */ waits(): boolean; /** nothing lies over the city, and he only walks about */ free(): boolean; /** does the site answer? Without it he would leave the game for the browser's own page */ answers(): Promise<boolean>; opens(): void }
 /** ms: so long the whole sentence stands, then the button alone */ export const READS = 10000;
-/** The key on the button: L, or the first of the others that he has given no work of his own (none of them has any by itself. In a talk L opens the log, and there the button isn't) */ export const keyOf = (his: Readonly<Record<string, string>>): string | null => ['KeyL', 'KeyO', 'KeyB', 'KeyT', 'KeyN'].find((k) => !Object.values(his).includes(k)) ?? null;
+/** The key on the button: L, or the first of the others that he has given no work of his own (none of them has any by itself. In a talk L opens the log, and there the button isn't) */ export const keyOf = (his: Readonly<Record<string, string>>): string | null => ['KeyL', 'KeyO', 'KeyB', 'KeyN', 'Digit0'].find((k) => !Object.values(his).includes(k)) ?? null;
 export class LoadAgain {
   /** what is to be seen of it now */ looks: 'none' | 'whole' | 'button' = 'none'; over = false; private had = 0; private asks = false; private silent = false;
   constructor(readonly name: string, private readonly o: Told) {}

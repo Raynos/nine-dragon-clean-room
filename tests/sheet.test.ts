@@ -1,7 +1,7 @@
 // P30: every row of the control sheet is pressed on the real input, by key, by gamepad and by thumb, and no two share a press.
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Input, type Action } from '../src/core/input';
-import { DEEDS, USUAL, type Deed } from '../src/core/keys';
+import { DEEDS, USUAL, readKeys, type Deed } from '../src/core/keys';
 import { clashes, discOf, padAction, press, SHEET, THUMB_HOLD, type Way, type WayId } from '../src/core/sheet';
 import { RULES } from '../src/combat/data';
 import { edgePlaces, SPRINT_R, TechniqueGesture, Thumbs, thumbLayout, type Insets, type ThumbAction } from '../src/ui/thumbs';
@@ -42,6 +42,12 @@ describe('the control sheet', () => {
   it.each(rows.filter(([, w]) => !/^(ask|corner|menu|fly)/.test(w.thumb)))('%s by thumb', (a, w) => {
     const { input, wait } = hands(), l = thumbLayout(402, 874, { top: 62, right: 0, bottom: 34, left: 0 }), t = new Thumbs(input, l); input.rangedMode = w.hand === 'bow';
     if (w.thumb === 'rim') { t.down(1, l.rest.x, l.rest.y); t.move(1, l.rest.x, l.rest.y - SPRINT_R - 2); wait(0.05); return void expect(came(input, a)).toBe(true); }
+    if (w.thumb === 'double') {
+      t.down(1, 235, 275); t.up(1); wait(.05);
+      expect(came(input,a)).toBe(false);
+      t.down(2, 239, 273); t.up(2);
+      return void expect(came(input,a)).toBe(true);
+    }
     const d = l.buttons[w.thumb as ThumbAction];
     if (w.thumbHow === 'slide') { const g = new TechniqueGesture(1, l, d.x, d.y, 0), to = g.discs[w.to!]; g.move(to.x, to.y); return void expect(g.selected).toBe(w.to); }
     t.show([w.thumb as ThumbAction]); t.down(1, d.x, d.y); wait(0.05);
@@ -66,6 +72,45 @@ describe('the control sheet', () => {
     expect(press('heavy', 'touch', USUAL)).toEqual({ hold: true, caps: ['Cut'] });
     expect([discOf('glide'), discOf('walk'), discOf('interact')]).toEqual(['jump', null, null]);
   });
+});
+
+it('switches view only on a deliberate double tap clear of buttons, with the stick still live', () => {
+  const { input } = hands(), l = thumbLayout(402,874,{ top: 62, right: 0, bottom: 34, left: 0 });
+  let time = 0;
+  const t = new Thumbs(input,l,() => time);
+  const tap = (x: number,y: number,duration = 45) => {
+    t.down(1,x,y); time += duration; t.up(1); time += 60;
+  };
+  t.down(2,l.rest.x,l.rest.y);
+  t.move(2,l.rest.x,l.rest.y-45);
+  tap(240,275); tap(243,271);
+  expect(input.consume('view')).toBe(true);
+  expect(t.uses('stick')).toBe(true);
+  tap(204,280); tap(340,280);
+  expect(input.consume('view')).toBe(false);
+  time += 700; tap(341,281);
+  expect(input.consume('view')).toBe(false);
+  t.down(3,340,280); t.move(3,210,280); t.move(3,340,280); t.up(3); tap(340,280);
+  expect(input.consume('view')).toBe(false);
+  t.releaseAll(); tap(340,280);
+  expect(input.consume('view')).toBe(false);
+  tap(340,280,310);
+  expect(input.consume('view')).toBe(false);
+  const jump = l.buttons.jump;
+  tap(jump.x,jump.y); tap(jump.x,jump.y);
+  expect(input.consume('view')).toBe(false);
+  expect(input.consume('jump')).toBe(true);
+});
+
+it('keeps a customised T and finds the view switch an unused key on an old save', () => {
+  const { view: unused, ...old } = USUAL;
+  expect(unused).toBe('KeyT');
+  const keys = readKeys({ ...old, grapple: 'KeyT' });
+  expect(keys.grapple).toBe('KeyT');
+  expect(keys.view).not.toBe('KeyT');
+  expect(press('view','desktop',keys).caps).toEqual([keys.view.slice(3)]);
+  expect(press('view','touch',keys).caps).toEqual(['Double tap the view']);
+  expect(discOf('view')).toBeNull();
 });
 
 // (the checker's play on 22 December: "Side button Block" on a laptop, whose trackpad has none)

@@ -11,4 +11,13 @@ test('in a fight, a talk or a menu it is not there and can not be pressed, and a
 test('it opens the page once', async () => { const { o, is } = page(); is.tick(200); const first = is.press(); expect(await is.press()).toBe(false); expect(await first).toBe(true); expect(await is.press()).toBe(false); expect(o.opened).toBe(1); });
 test('the mission is over, or he has left it: it goes', async () => { const { o, is } = page(); is.tick(200); o.waits = false; is.tick(200); expect(is.over).toBe(true); expect(await is.press()).toBe(false); });
 test('without a line he stays in the game, is told so, and can press it again', async () => { const { o, is } = page(); is.tick(200); o.answers = false; expect(await is.press()).toBe(false); expect(o.opened).toBe(0); expect(is.says).toContain('does not answer'); is.tick(200); expect(is.looks).toBe('whole'); o.answers = true; expect(await is.press()).toBe(true); expect(o.opened).toBe(1); });
-test('its key is nobody else\'s, also when he has given L a work of its own', () => { expect(keyOf(USUAL)).toBe('KeyL'); for (const k of ['KeyL', 'KeyO', 'KeyB', 'KeyT', 'KeyN']) expect(Object.values(DEEDS).map((d) => d[1])).not.toContain(k); expect(keyOf({ ...USUAL, map: 'KeyL' })).toBe('KeyO'); });
+test('its key is nobody else\'s, even when all the spare letters have been assigned', () => {
+  const held: Record<string,string> = { ...USUAL };
+  for (const k of ['KeyL', 'KeyO', 'KeyB', 'KeyN', 'Digit0']) {
+    expect(Object.values(DEEDS).map(d => d[1])).not.toContain(k);
+    expect(keyOf(held)).toBe(k);
+    held[k] = k;
+  }
+  expect(keyOf(held)).toBeNull();
+  expect(keyOf({ ...USUAL, map: 'KeyL' })).toBe('KeyO');
+});

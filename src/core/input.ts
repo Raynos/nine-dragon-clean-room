@@ -6,12 +6,12 @@ import { padAction, THUMB_HOLD } from './sheet';
 
 export type Action =
   | 'jump' | 'dodge' | 'parry' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'fly' | 'interact'
-  | 'holster' | 'nextMelee' | 'nextRanged' | 'rise' | 'reversal' | 'sweep' | 'ultimate' | 'map' | 'menu' | 'bag' | 'character' | 'log';
+  | 'holster' | 'nextMelee' | 'nextRanged' | 'rise' | 'reversal' | 'sweep' | 'ultimate' | 'map' | 'menu' | 'bag' | 'character' | 'log' | 'view';
 
 /** what each deed of the keys is to the game; the four ways to walk are read as they are held */
 const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', parry: 'parry', attack: 'attack', aim: 'aim', grapple: 'grapple', fly: 'fly', interact: 'interact', holster: 'holster', nextMelee: 'nextMelee',
   nextRanged: 'nextRanged', reload: 'reload', rise: 'rise', reversal: 'reversal', sweep: 'sweep', ultimate: 'ultimate',
-  map: 'map', bag: 'bag', character: 'character', log: 'log', pause: 'menu',
+  map: 'map', bag: 'bag', character: 'character', log: 'log', pause: 'menu', view: 'view',
 };
 const MOUSE = .0023, TOUCH = .0052;
 
@@ -206,6 +206,7 @@ export class Input {
     this.set(a, true);
     this.set(a, false);
   }
+  switchView(): void { this.tap('view'); }
 
   // ---- read by the game
   isHeld(a: Action): boolean {

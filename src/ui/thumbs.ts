@@ -16,6 +16,7 @@ export interface ThumbSink {
   addTouchLook(dx: number, dy: number): void;
   set(a: Press, down: boolean): void;
   cancel?(a: Press): void;
+  switchView?(): void;
 }
 export interface Insets { top: number; right: number; bottom: number; left: number }
 export interface Disc { x: number; y: number; r: number }
@@ -124,8 +125,10 @@ export class Thumbs {
   shown: readonly ThumbAction[] = ALWAYS;
   private fingers = new Map<number, { x: number; y: number; use: Use }>();
   private lookId: number | null = null;
+  private still: { x: number; y: number; at: number } | null = null;
+  private tapped: { x: number; y: number; at: number } | null = null;
 
-  constructor(private to: ThumbSink, layout: ThumbLayout) {
+  constructor(private to: ThumbSink, layout: ThumbLayout, private readonly clock = () => performance.now()) {
     this.layout = layout;
     this.rest();
   }
@@ -158,8 +161,13 @@ export class Thumbs {
     if (!use) return;
     this.fingers.set(id, { x, y, use });
     if (use.for === 'stick') { this.base.x = x; this.base.y = y; this.push(x, y); }
-    else if (use.for === 'look') this.lookId = id;
-    else this.to.set(press(use.for), true);
+    else if (use.for === 'look') {
+      this.lookId = id;
+      this.still = { x,y,at: this.clock() };
+    } else {
+      this.tapped = null;
+      this.to.set(press(use.for), true);
+    }
   }
   private useAt(x: number, y: number): Use | null {
     for (const a of this.shown) {
@@ -177,6 +185,8 @@ export class Thumbs {
     const u = f.use, dx = x - f.x, dy = y - f.y;
     f.x = x; f.y = y;
     if (u.for === 'stick') return this.push(x, y);
+    // Returning to the starting point after a drag is never a tap.
+    if (u.for === 'look' && this.still && Math.hypot(x-this.still.x,y-this.still.y) > SLOP) this.still = null;
     // a thumb that stays on a button (jump, held for the umbrella) still turns the camera
     if (u.for !== 'look' && !u.turning) { u.turning = Math.hypot(x - u.x0, y - u.y0) > SLOP; return; }
     if (this.lookId === null) this.lookId = id;
@@ -211,8 +221,15 @@ export class Thumbs {
       this.release('sprint', cancelled);
       this.rest();
     } else if (f.use.for !== 'look') this.release(f.use.for, cancelled);
+    else {
+      const start = this.still, last = this.tapped, at = this.clock();
+      this.still = this.tapped = null;
+      if (cancelled || !start || at-start.at > 200) return;
+      if (last && at-last.at <= 340 && Math.hypot(last.x-f.x,last.y-f.y) < 32) this.to.switchView?.();
+      else this.tapped = { x:f.x, y:f.y, at };
+    }
   }
-  releaseAll(): void { for (const id of this.fingers.keys()) this.up(id, true); }
+  releaseAll(): void { for (const id of this.fingers.keys()) this.up(id, true); this.still = this.tapped = null; }
   private release(a: ThumbAction | 'sprint', cancelled: boolean): void {
     if (cancelled && this.to.cancel) this.to.cancel(press(a)); else this.to.set(press(a), false);
   }
