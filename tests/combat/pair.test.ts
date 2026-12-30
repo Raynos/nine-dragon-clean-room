@@ -111,6 +111,24 @@ it.each([-1, 1])('a guard rushing a planted sword cut stops short and keeps his 
   expect(r.of('hit')).toHaveLength(1);
 });
 
+it.each(['swing', 'high'])('a roof guard plants short of a stationary target and still lands his %s on time', async id => {
+  const r = await ring({ level: 3 }), h = r.hero.pos;
+  const f = r.fight.spawn('cleaver_boy', 3, { ...h, z: h.z - 1.04 }, { own: OWN.baton });
+  f.wake();
+  f.grounded = true;
+  f.line = new SafetyLine({ ...f.pos });
+  const a = f.kind.attacks.find(a => a.id === id)!, at = r.fight.time + a.wind;
+  f.begin(a, at);
+  let closest = Infinity;
+  while (r.fight.time < at + .05 && !r.of('hurt').length) {
+    r.tick();
+    closest = Math.min(closest, Math.hypot(f.pos.x - h.x, f.pos.z - h.z));
+  }
+  expect(r.of('hurt')).toHaveLength(1);
+  expect(r.fight.time).toBeCloseTo(at, 2);
+  expect(closest).toBeGreaterThan(.55);
+});
+
 it('leaves a scripted stance in place during the windup instead of pushing the opponent out of a lesson', async () => {
   const r = await ring({ level: 3 }), h = r.hero.pos;
   const own = { ...OWN.baton, mind: () => ({ fight: () => true }) };

@@ -1351,7 +1351,12 @@ export class Foe {
         // Street fighters and the guards on safety lines can give way.
         if (!this.mind || this.whole || this.line) this.passBy(hero.pos);
       }
-    } else if (this.act?.a.strike !== 'dash' && hero.st === 'move') apart(hero.pos, M.bodyRadius + 0.1, 3);
+    } else if (this.act?.a.strike !== 'dash' && hero.st === 'move') {
+      apart(hero.pos, M.bodyRadius + 0.1, 3);
+      // A baton step can carry a guard right through a stationary target.
+      // Plant short even when the player hasn't thrown a cut of his own.
+      if (this.line && this.st === 'attack' && hero.grounded && Math.abs(this.pos.y - hero.pos.y) < 1.6) this.passBy(hero.pos);
+    }
   }
 
   /** Two people locked together occupy the space between them. Carry
