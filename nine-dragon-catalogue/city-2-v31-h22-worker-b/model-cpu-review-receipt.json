@@ -1,0 +1,545 @@
+{
+  "models": [
+    {
+      "file": "05-1951-tall-shallow-side-wall-vertical-drainage-rebates.glb",
+      "orthographicSourceNormalDirection": [
+        0.9814930222608809,
+        0.18935332971898755,
+        -0.028579079368205466
+      ],
+      "extentM": [
+        8.377015627319388,
+        8.66480350978903
+      ],
+      "stock": {
+        "binarySHA256": "0d1ec85d42d00ca545f7d1b517e113a3a40fad7646a4e69b6845380d5a5d757e",
+        "modelVisiblePixels": 101406
+      },
+      "candidate": {
+        "binarySHA256": "c43ee1e20dd7ca79f456c0f46b7eab2af3c8cbe4280f953c17f5c951c9ec9c50",
+        "modelVisiblePixels": 101406
+      }
+    },
+    {
+      "file": "02-1951-compact-two-level-courtyard-pier-cassette.glb",
+      "orthographicSourceNormalDirection": [
+        -0.981736234819093,
+        0.18935332971898758,
+        0.018419602806872663
+      ],
+      "extentM": [
+        5.124148334802855,
+        6.896415032121136
+      ],
+      "stock": {
+        "binarySHA256": "95ab1d651faee4a84e14e7809e81625873e53615ab7ad224272c6ed45d02c8a3",
+        "modelVisiblePixels": 85548
+      },
+      "candidate": {
+        "binarySHA256": "b0a3dee7c9401b98b720894cc61b6f857c1151fd42a8487e02a006a88e3a61ce",
+        "modelVisiblePixels": 85548
+      }
+    },
+    {
+      "file": "12-1951-single-storey-long-return-recessed-eave-course.glb",
+      "orthographicSourceNormalDirection": [
+        -0.030600329875486117,
+        0.18935332971898755,
+        -0.9814320844234937
+      ],
+      "extentM": [
+        11.481270004822642,
+        4.763484140082642
+      ],
+      "stock": {
+        "binarySHA256": "e48e82251b725f600954fe9bcbe0cb3e354f66bdbb93f99e7e89f80d14370d4e",
+        "modelVisiblePixels": 124354
+      },
+      "candidate": {
+        "binarySHA256": "0b4c414db302e1e8ad7323e7a3cd5239346679531ff82da2be71a2f076da0c05",
+        "modelVisiblePixels": 124354
+      }
+    },
+    {
+      "file": "03-1951-low-horizontal-guarded-court-belt-weather-rebate.glb",
+      "orthographicSourceNormalDirection": [
+        -0.9817362358024115,
+        0.18935332971898755,
+        0.018419550397448404
+      ],
+      "extentM": [
+        7.527966225876766,
+        7.560140638602555
+      ],
+      "stock": {
+        "binarySHA256": "0eec7a7553602bb3c51ee91e68bdcc06b247c57b2750d83fa5a195bcd0892ac8",
+        "modelVisiblePixels": 107198
+      },
+      "candidate": {
+        "binarySHA256": "0cce48937897c7217144cc122b2b38d829491ecef0bbd354517e6a0f75b73c18",
+        "modelVisiblePixels": 107198
+      }
+    },
+    {
+      "file": "10-1951-single-storey-extended-arcade-fascia.glb",
+      "orthographicSourceNormalDirection": [
+        0.9814320670272352,
+        0.18935332971898755,
+        -0.030600887813602862
+      ],
+      "extentM": [
+        9.746031112840512,
+        5.512237656044888
+      ],
+      "stock": {
+        "binarySHA256": "399be5e2ed82dde94fef67ad088032bc7a9656222e563e8796e1480e025b03f3",
+        "modelVisiblePixels": 153522
+      },
+      "candidate": {
+        "binarySHA256": "9b087d9d3db73ff3ce0fbed080010c8f751ef78d7edd2a7c6dada7498afd5eb5",
+        "modelVisiblePixels": 153522
+      }
+    },
+    {
+      "file": "06-1951-short-broad-court-paired-bearing-band-recesses.glb",
+      "orthographicSourceNormalDirection": [
+        -0.9817362359799748,
+        0.18935332971898755,
+        0.018419540933578702
+      ],
+      "extentM": [
+        8.324487637200962,
+        7.7681983587117305
+      ],
+      "stock": {
+        "binarySHA256": "a5ecd9233e0aebf46ee20f1c92d81b1b8410e2a21c5b2057aa5d198296ea6346",
+        "modelVisiblePixels": 113658
+      },
+      "candidate": {
+        "binarySHA256": "d7c00ea75cc80709b2ca5e9a2a8a39fd2a23a8e89d0baafa3bcc034ad4cdc9e3",
+        "modelVisiblePixels": 113658
+      }
+    },
+    {
+      "file": "04-1951-extended-long-side-gallery-bearing-rails.glb",
+      "orthographicSourceNormalDirection": [
+        0.018419532710405126,
+        0.18935332971898758,
+        0.9817362361342596
+      ],
+      "extentM": [
+        12.284121181143194,
+        8.456491779062988
+      ],
+      "stock": {
+        "binarySHA256": "6a1afb99308551cb38b08b1a0f8922c171c56cbe086bcf4c7a74234ddef6b65c",
+        "modelVisiblePixels": 155394
+      },
+      "candidate": {
+        "binarySHA256": "b6c5d49f65f5c09a762b4f30913d1019bb4e6d8e097516c789ea3879fac296f0",
+        "modelVisiblePixels": 155394
+      }
+    },
+    {
+      "file": "07-1951-mid-tier-recessed-horizontal-plinth-stringer.glb",
+      "orthographicSourceNormalDirection": [
+        0.0184194323370297,
+        0.18935332971898755,
+        0.9817362380174798
+      ],
+      "extentM": [
+        9.470304653540953,
+        6.588209057073883
+      ],
+      "stock": {
+        "binarySHA256": "0fce454a52dcc010a8067e7d744d80bfa8a7407ee7417208d829ed68c0e9e44d",
+        "modelVisiblePixels": 155016
+      },
+      "candidate": {
+        "binarySHA256": "610c5473abb6451b5b29d800f13b05581aa93105196d43299dd35523d1b1340c",
+        "modelVisiblePixels": 155016
+      }
+    },
+    {
+      "file": "19-807-paired-opaque-aperture-side-pilasters.glb",
+      "orthographicSourceNormalDirection": [
+        0.41958219245821643,
+        0.18935332971898755,
+        -0.8877477683983716
+      ],
+      "extentM": [
+        5.446529384940049,
+        9.033979204710391
+      ],
+      "stock": {
+        "binarySHA256": "3cd83ef5441c42d91fea67396d0e72de84d7e033934554c6f77347c3870a11a4",
+        "modelVisiblePixels": 68964
+      },
+      "candidate": {
+        "binarySHA256": "ce950b34aa60e103a03f38f7c470dc4286df2e8e8f5a47d15dfd837fd4b8ef2c",
+        "modelVisiblePixels": 68964
+      }
+    },
+    {
+      "file": "08-807-compact-stacked-terrace-casing-and-spandrel.glb",
+      "orthographicSourceNormalDirection": [
+        -0.41447750214963014,
+        0.18935332971898755,
+        0.8901425260800294
+      ],
+      "extentM": [
+        5.62931103292897,
+        7.108036925173191
+      ],
+      "stock": {
+        "binarySHA256": "98bc173e428aec151c4f08512997612ebfc4fb110d8cd902efea1154d72f5def",
+        "modelVisiblePixels": 88664
+      },
+      "candidate": {
+        "binarySHA256": "9e79cdb0d440e9a97df88e543eb2796ba336487b05d97785be1d60b250dc89a9",
+        "modelVisiblePixels": 88664
+      }
+    },
+    {
+      "file": "17-807-short-compact-weather-apron-recess.glb",
+      "orthographicSourceNormalDirection": [
+        -0.41447735480135767,
+        0.18935332971898755,
+        0.8901425946898631
+      ],
+      "extentM": [
+        5.935343581242671,
+        6.682254225933582
+      ],
+      "stock": {
+        "binarySHA256": "f9ecce95c2aeef43becac26b1c98a69532d003b67859764ad62b31fee8cd06a6",
+        "modelVisiblePixels": 98298
+      },
+      "candidate": {
+        "binarySHA256": "7dfa7e82898a0cb437b9487eaa45fd07621c06a31edaaef32af2f60b7237873b",
+        "modelVisiblePixels": 98298
+      }
+    },
+    {
+      "file": "15-5057-low-opaque-foundation-cassette.glb",
+      "orthographicSourceNormalDirection": [
+        -0.40347812262317967,
+        0.18935332971898755,
+        0.8951819485941429
+      ],
+      "extentM": [
+        5.969299331594041,
+        3.9018020144934416
+      ],
+      "stock": {
+        "binarySHA256": "1b54520b19ffc05fb88dfa16c05d9c6f9d7328c45659a9a3c22e47325b8fdee1",
+        "modelVisiblePixels": 164332
+      },
+      "candidate": {
+        "binarySHA256": "c4d08c81f55cdbfa4c0bd7ac80d53b2cca067788b0f3912ce5c8841ff0b0c00c",
+        "modelVisiblePixels": 164332
+      }
+    },
+    {
+      "file": "01-4972-wide-thin-triple-floor-court-spandrels-and-drain-strips.glb",
+      "orthographicSourceNormalDirection": [
+        0.9257246479662345,
+        0.18935332971898755,
+        0.32738233408680373
+      ],
+      "extentM": [
+        8.737840017298423,
+        11.045821069399173
+      ],
+      "stock": {
+        "binarySHA256": "408e76a9f0695d0ece48b86869a1745a403137d894726cb52c2c599bb40ff500",
+        "modelVisiblePixels": 89998
+      },
+      "candidate": {
+        "binarySHA256": "097c20c9c2022292b3fe893f0d58202e61c9c5352c0bfed10345f8fff0057817",
+        "modelVisiblePixels": 89998
+      }
+    },
+    {
+      "file": "16-4972-wide-thin-raised-sill-casings.glb",
+      "orthographicSourceNormalDirection": [
+        0.9257246425723691,
+        0.18935332971898755,
+        0.32738234933879967
+      ],
+      "extentM": [
+        8.669926146349052,
+        5.146008124933199
+      ],
+      "stock": {
+        "binarySHA256": "b21d0e76c7a5e82dd573c044e4130dea0a0d6eecd36fe1cbda04622dac726497",
+        "modelVisiblePixels": 173222
+      },
+      "candidate": {
+        "binarySHA256": "decff18f387526875fdc20522fd18f6e931375d31b18c18f742d98b568119ef9",
+        "modelVisiblePixels": 173222
+      }
+    },
+    {
+      "file": "14-4972-wide-thin-low-western-court-weather-apron.glb",
+      "orthographicSourceNormalDirection": [
+        -0.3273824013666289,
+        0.18935332971898755,
+        0.9257246241727353
+      ],
+      "extentM": [
+        8.705140985218637,
+        5.150342256626776
+      ],
+      "stock": {
+        "binarySHA256": "e9268d981faf6d10fb8b673b8a0e40d075da9ec03a1cfa9a9d845b680653729d",
+        "modelVisiblePixels": 173664
+      },
+      "candidate": {
+        "binarySHA256": "14fd9b5b864aaabab4d4f44db9a2b5f8e46b30774e99339ec9452306cfc690b4",
+        "modelVisiblePixels": 173664
+      }
+    },
+    {
+      "file": "09-4972-wide-thin-tall-residential-wall-recessed-pier-strips.glb",
+      "orthographicSourceNormalDirection": [
+        0.9653922319419782,
+        0.18935332971898755,
+        -0.1793408905699375
+      ],
+      "extentM": [
+        8.705140775661693,
+        11.041796429401485
+      ],
+      "stock": {
+        "binarySHA256": "f2824fe93e0aa604991b081086ca53085aabdaa5f4fba66398a0cb1068f3348b",
+        "modelVisiblePixels": 90020
+      },
+      "candidate": {
+        "binarySHA256": "58bf76362cd511f6f112fe1e87246725486277ed189cf9550df066a7e64e527a",
+        "modelVisiblePixels": 90020
+      }
+    },
+    {
+      "file": "24-4972-wide-thin-tall-recessed-continuation-coursing.glb",
+      "orthographicSourceNormalDirection": [
+        -0.978914121644172,
+        0.18935332971898755,
+        -0.07663197093871227
+      ],
+      "extentM": [
+        8.634711785410548,
+        11.033127922168882
+      ],
+      "stock": {
+        "binarySHA256": "dd6ae6b1333af0109608db3c0e63ed084d03dac10a0bb807485cfdfa04311ac4",
+        "modelVisiblePixels": 89438
+      },
+      "candidate": {
+        "binarySHA256": "f83edae189c82a96e8d4a3c87735b7810e11a80eb960808f8d20033fafa2b18c",
+        "modelVisiblePixels": 89438
+      }
+    },
+    {
+      "file": "22-807-short-residential-corner-casing.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8901425119368062,
+        0.18935332971898758,
+        -0.4144775325239781
+      ],
+      "extentM": [
+        5.183929205012021,
+        7.729291013167718
+      ],
+      "stock": {
+        "binarySHA256": "0b851bb2b108b4dad31d45d31902e24775d88afaba545557078709aa792015a3",
+        "modelVisiblePixels": 78292
+      },
+      "candidate": {
+        "binarySHA256": "17aba70a7583da00b38d18a066b95a48222b49102e8d194d66818fc49b295293",
+        "modelVisiblePixels": 78292
+      }
+    },
+    {
+      "file": "11-807-tall-deep-gallery-shaft-separated-recessed-side-ribs.glb",
+      "orthographicSourceNormalDirection": [
+        0.8877478487184701,
+        0.18935332971898755,
+        0.41958202251772037
+      ],
+      "extentM": [
+        9.705068441651918,
+        9.28067971469364
+      ],
+      "stock": {
+        "binarySHA256": "c0b8d84cf2960d6c163f819c6117d0cbd932b1df50d6ab06ec4ecb99dc99c19a",
+        "modelVisiblePixels": 116990
+      },
+      "candidate": {
+        "binarySHA256": "383cc70fdd2e7b117b85ea9754351515f0c18c6d314523da1039002384c612df",
+        "modelVisiblePixels": 116990
+      }
+    },
+    {
+      "file": "21-5057-compact-core-interstorey-opaque-casing.glb",
+      "orthographicSourceNormalDirection": [
+        0.40347798358890236,
+        0.18935332971898755,
+        -0.8951820112599258
+      ],
+      "extentM": [
+        8.228066825128996,
+        17.498581274309934
+      ],
+      "stock": {
+        "binarySHA256": "af874a40790602da361979e5ad16b2befbb7412528d6060da7a9841014a81c39",
+        "modelVisiblePixels": 55794
+      },
+      "candidate": {
+        "binarySHA256": "0f20c3f25826f6a7167f5fffd28ad91e43ec54083873e16fcdced605b121088f",
+        "modelVisiblePixels": 55794
+      }
+    },
+    {
+      "file": "13-5057-short-stacked-court-perimeter-rebate.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8951820065111903,
+        0.18935332971898755,
+        -0.40347799412474955
+      ],
+      "extentM": [
+        5.396978030875713,
+        6.916497047802972
+      ],
+      "stock": {
+        "binarySHA256": "3bc7646c26925b4a8e522d62134b7fcd6d630fb9171074238bbae688a71f98bb",
+        "modelVisiblePixels": 88644
+      },
+      "candidate": {
+        "binarySHA256": "9b0248a9b9434d64dc0dd4fca6cb66df52060959052c66a5961c806d8ec9288d",
+        "modelVisiblePixels": 88644
+      }
+    },
+    {
+      "file": "27-5057-medium-compact-core-recessed-diagonal-facing-jambs.glb",
+      "orthographicSourceNormalDirection": [
+        0.40347820363746445,
+        0.18935332971898758,
+        -0.8951819120792249
+      ],
+      "extentM": [
+        8.702205919753407,
+        17.636704267065614
+      ],
+      "stock": {
+        "binarySHA256": "70b9aafe5a274d5361b8b76eabf963a025ee4c73510becc6c58f2bb2d7200672",
+        "modelVisiblePixels": 58222
+      },
+      "candidate": {
+        "binarySHA256": "6ad2786b03f41037e7524fa427765dddba3be72d133455ab8aff9b1415d3458b",
+        "modelVisiblePixels": 58222
+      }
+    },
+    {
+      "file": "18-5057-low-apartment-shoulder-rainscreen.glb",
+      "orthographicSourceNormalDirection": [
+        -0.4034780561716835,
+        0.18935332971898755,
+        0.8951819785452857
+      ],
+      "extentM": [
+        6.206536949648334,
+        6.8700829800818
+      ],
+      "stock": {
+        "binarySHA256": "80c40e6c66a48a3e661e6c0aa0ca87b0a456357694daa5fbe3c8384a178be19f",
+        "modelVisiblePixels": 103236
+      },
+      "candidate": {
+        "binarySHA256": "f9f08878b360eb828c0c5bfab4b67cc523fd34679e7f7a7d377580c952968ef9",
+        "modelVisiblePixels": 103236
+      }
+    },
+    {
+      "file": "23-5057-tall-broad-nested-guarded-belt-course.glb",
+      "orthographicSourceNormalDirection": [
+        -0.40347802662054577,
+        0.18935332971898755,
+        0.8951819918646277
+      ],
+      "extentM": [
+        9.154547017309211,
+        17.768476805051765
+      ],
+      "stock": {
+        "binarySHA256": "15b868429ea55252ccde1003707da7b29c6e740c2f73f518fd5ceb449b3b7fbf",
+        "modelVisiblePixels": 60612
+      },
+      "candidate": {
+        "binarySHA256": "bbcd07577aadf35e29f77ac7b96b16ccd9b3f6585bd4ea40552e0385be14bf60",
+        "modelVisiblePixels": 60612
+      }
+    },
+    {
+      "file": "25-5057-single-storey-narrow-fascia-and-corner-reveal.glb",
+      "orthographicSourceNormalDirection": [
+        -0.40347818931417945,
+        0.18935332971898758,
+        0.8951819185350448
+      ],
+      "extentM": [
+        4.655039061718784,
+        3.6126009481446433
+      ],
+      "stock": {
+        "binarySHA256": "d3f95b9f135c58720e1ed34e142a47cb91653724a9b4dc20b7b7f6c8f7d40eb5",
+        "modelVisiblePixels": 140938
+      },
+      "candidate": {
+        "binarySHA256": "0c8a5ffda6fd82b7bd5c7da7da3fed097a0e5dd14cd7136ea4b196087b5ee61c",
+        "modelVisiblePixels": 140938
+      }
+    },
+    {
+      "file": "20-5057-tall-broad-shoulder-rainfall-spine-shaft.glb",
+      "orthographicSourceNormalDirection": [
+        0.40347820363746445,
+        0.18935332971898758,
+        -0.8951819120792249
+      ],
+      "extentM": [
+        9.154546177488102,
+        17.76847681122074
+      ],
+      "stock": {
+        "binarySHA256": "98724972310d64db83c6f9f0c7e9869dfc5da27b56cbc4501af39a3effe421cd",
+        "modelVisiblePixels": 60612
+      },
+      "candidate": {
+        "binarySHA256": "1edb2578ed858f929e502740e5c08a910126d2a57fe8c533dda751f1920118ef",
+        "modelVisiblePixels": 60612
+      }
+    },
+    {
+      "file": "26-4972-wide-thin-double-floor-gallery-fascia.glb",
+      "orthographicSourceNormalDirection": [
+        -0.7463837808757537,
+        0.18935332971898758,
+        0.638009849586938
+      ],
+      "extentM": [
+        8.634711676618489,
+        8.087400911552571
+      ],
+      "stock": {
+        "binarySHA256": "8f069df511b928b657a4ce2b2fc778d56d72a687bf2e92aef8d6bbf0b87ddd64",
+        "modelVisiblePixels": 118000
+      },
+      "candidate": {
+        "binarySHA256": "edc4001bdfe4c779618b0a1334af0b8d02237f386f2d2a0deb3a04665c107e1f",
+        "modelVisiblePixels": 118000
+      }
+    }
+  ],
+  "scope": "Deterministic CPU raster of real complete GLB model bytes with stock embedded proxy material, original exact geometry and UV, fixed matched stock OBB camera and flat-normal directional shading. Isolated model QA, not gameplay."
+}

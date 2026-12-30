@@ -1,0 +1,125 @@
+[
+  {
+    "lens": 0,
+    "scope": "zone/riverside exact current source lens static source native subset, desktop; context near stock, current conservative cover masks. Not gameplay.",
+    "pixels": 576000,
+    "originalVsPhaseStockChangedPixels": 2,
+    "originalVsPhaseStockAtLeast8": 0,
+    "originalVsPhaseStockMaxChannelDelta": 1,
+    "stockAndCandidateRepeatExact": false,
+    "restoredStockPixelExact": false,
+    "stockRepeatChangedPixels": 0,
+    "candidateRepeatChangedPixels": 1,
+    "candidateRepeatAtLeast8": 0,
+    "candidateRepeatMaxChannelDelta": 1,
+    "stockRestoreChangedPixels": 1,
+    "candidateVsStockChangedPixels": 12191,
+    "candidateVsStockAtLeast8": 2121,
+    "candidateVsStockMaxChannelDelta": 98,
+    "actualGPUBytesRetired": 2451588,
+    "gpuChangedBytes": 399498,
+    "offTargetGPUBytes": 0,
+    "actualGPUBytesDisagreeWithExpected": 0,
+    "restoredGPUExact": true,
+    "actualMSAA": 4,
+    "depthOnlyChangedPixels": 2061,
+    "depthOnlyAtLeast8": 1641,
+    "presentationHeld": "Strict pixel repeat or restoration failed although exact GPU native-array proof passed; no result photo presented."
+  }
+]
+[
+  {
+    "lens": 0,
+    "camera": "zone/riverside exact current source lens static source native subset, desktop; context near stock, current conservative cover masks. Not gameplay.",
+    "admittedExactPhysicalOwners": 11,
+    "stockAndCandidateNativeTriangles": 3624,
+    "projectedTriangles": 3052,
+    "possibleOwnerScreenUnion": 52892,
+    "dilatedPossibleOwnerScreenUnion": 54424,
+    "candidateVsStockSignificantChangedPixels": 2121,
+    "significantChangedOutsideOwnerScreenUnion": 0,
+    "allChangedOutsideOwnerScreenUnion": 0,
+    "maxOutsideChannelDelta": 0
+  }
+]
+[
+  {
+    "lens": 0,
+    "camera": "zone/riverside exact current source lens static source native subset, desktop; context near stock, current conservative cover masks. Not gameplay.",
+    "taggedTrianglesTotal": 2730,
+    "projectedPossibleTriangles": 2282,
+    "unionProjectedPossiblePixels": 7263,
+    "dilated2PxSupportPixels": 13020,
+    "depthOnlyChangedPixels": 2061,
+    "depthOnlySignificantPixels": 1641,
+    "colorChangedBeyond2PxProjectedTagSupport": 0,
+    "significantChangedBeyond2PxProjectedTagSupport": 0,
+    "maxOutsideChannelDelta": 0
+  }
+]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: hold candidate; actual strict source frame or off-target screen gate failed
+[
+  {
+    "lens": 0,
+    "scope": "golden/river exact current source lens static source native subset, phone; context near stock, current conservative cover masks. Not gameplay.",
+    "pixels": 576000,
+    "originalVsPhaseStockChangedPixels": 14,
+    "originalVsPhaseStockAtLeast8": 2,
+    "originalVsPhaseStockMaxChannelDelta": 35,
+    "stockAndCandidateRepeatExact": false,
+    "restoredStockPixelExact": false,
+    "stockRepeatChangedPixels": 4,
+    "candidateRepeatChangedPixels": 4,
+    "candidateRepeatAtLeast8": 1,
+    "candidateRepeatMaxChannelDelta": 15,
+    "stockRestoreChangedPixels": 6,
+    "candidateVsStockChangedPixels": 16345,
+    "candidateVsStockAtLeast8": 2619,
+    "candidateVsStockMaxChannelDelta": 111,
+    "actualGPUBytesRetired": 2455188,
+    "gpuChangedBytes": 432810,
+    "offTargetGPUBytes": 0,
+    "actualGPUBytesDisagreeWithExpected": 0,
+    "restoredGPUExact": true,
+    "actualMSAA": 4,
+    "depthOnlyChangedPixels": 2447,
+    "depthOnlyAtLeast8": 2023,
+    "presentationHeld": "Strict pixel repeat or restoration failed although exact GPU native-array proof passed; no result photo presented."
+  }
+]
+[
+  {
+    "lens": 0,
+    "camera": "golden/river exact current source lens static source native subset, phone; context near stock, current conservative cover masks. Not gameplay.",
+    "admittedExactPhysicalOwners": 12,
+    "stockAndCandidateNativeTriangles": 4032,
+    "projectedTriangles": 3772,
+    "possibleOwnerScreenUnion": 64444,
+    "dilatedPossibleOwnerScreenUnion": 66058,
+    "candidateVsStockSignificantChangedPixels": 2619,
+    "significantChangedOutsideOwnerScreenUnion": 0,
+    "allChangedOutsideOwnerScreenUnion": 0,
+    "maxOutsideChannelDelta": 0
+  }
+]
+[
+  {
+    "lens": 0,
+    "camera": "golden/river exact current source lens static source native subset, phone; context near stock, current conservative cover masks. Not gameplay.",
+    "taggedTrianglesTotal": 3042,
+    "projectedPossibleTriangles": 2859,
+    "unionProjectedPossiblePixels": 9112,
+    "dilated2PxSupportPixels": 16521,
+    "depthOnlyChangedPixels": 2447,
+    "depthOnlySignificantPixels": 2023,
+    "colorChangedBeyond2PxProjectedTagSupport": 4,
+    "significantChangedBeyond2PxProjectedTagSupport": 2,
+    "maxOutsideChannelDelta": 93
+  }
+]
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+AssertionError: hold candidate; actual strict source frame or off-target screen gate failed
+0 independent accepted actual source contexts

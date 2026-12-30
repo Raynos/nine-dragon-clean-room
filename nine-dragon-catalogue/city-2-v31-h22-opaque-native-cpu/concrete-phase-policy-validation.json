@@ -1,0 +1,3227 @@
+{
+  "scope": "Known 854c5ef cityWalls FAR concrete only: original source high endpoint verified, tall>=1.2m admitted saturates original stands. Candidate nonflat triangles constant-high checked in packed native bytes. Perspective analytical CPU gradient at projected vertices/centroids of nondegenerate overlapping-frustum source-lens triangles. No actual GPU fwidth, visibility, clipping or runtime proof; unknown material/near phase held.",
+  "concreteOwners": 29,
+  "sourceStandingUpperThresholdM": 0.7,
+  "candidateHeightDerivativeThresholdMPerPixel": 7e-07,
+  "testedProjectionTriangleInstances": 145694,
+  "testedProjectionSamples": 582776,
+  "minimumIdealSampledWorldYDerivativeMPerPixel": 0.01853757407297184,
+  "records": [
+    {
+      "piece": "21578",
+      "stockHeightM": 3.8,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 2196,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 2196,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7003253828664195,
+          "samples": 8784,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 2196,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.36447352451416565,
+          "samples": 8784,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 2196,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03638696508299146,
+          "samples": 8784,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 2196,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03899588433680605,
+          "samples": 8784,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21572",
+      "stockHeightM": 3.8,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 2196,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 2196,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7478790295240885,
+          "samples": 8784,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 2196,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.37237214793125656,
+          "samples": 8784,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 2196,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03836012000770761,
+          "samples": 8784,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 2196,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.04102276223347364,
+          "samples": 8784,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21570",
+      "stockHeightM": 3.8,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1602,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1602,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7296563987585549,
+          "samples": 6408,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1602,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.415168858795235,
+          "samples": 6408,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 904,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.039396104511842445,
+          "samples": 3616,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 1602,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.04223043077516183,
+          "samples": 6408,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21574",
+      "stockHeightM": 3.8,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1532,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1532,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7127242237267597,
+          "samples": 6128,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1532,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3960252575479327,
+          "samples": 6128,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 1532,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03847240289278353,
+          "samples": 6128,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 1532,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.04114837993591407,
+          "samples": 6128,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21582",
+      "stockHeightM": 3.8,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1292,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1292,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6723561281621602,
+          "samples": 5168,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1292,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3563225396860771,
+          "samples": 5168,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 1292,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03592429381210218,
+          "samples": 5168,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 1292,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.0384904957567114,
+          "samples": 5168,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 115,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03330927816055036,
+          "samples": 460,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21568",
+      "stockHeightM": 3.8,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1529,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1529,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7578023047739014,
+          "samples": 6116,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1529,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.40128483238547435,
+          "samples": 6116,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 1529,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.04063914775620992,
+          "samples": 6116,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 1529,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.04346729234653028,
+          "samples": 6116,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21576",
+      "stockHeightM": 3.8,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1529,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1529,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7175851347175175,
+          "samples": 6116,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1529,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.37732654102145075,
+          "samples": 6116,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 1529,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.037930466487915,
+          "samples": 6116,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 1529,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.040552576437317744,
+          "samples": 6116,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 718,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03540600826964082,
+          "samples": 2872,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "59491",
+      "stockHeightM": 34.242,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 2016,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 2016,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6261767332506766,
+          "samples": 8064,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 2016,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.22953025560545254,
+          "samples": 8064,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 1440,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.038771602306534515,
+          "samples": 5760,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 864,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.05538120396699275,
+          "samples": 3456,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 2016,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.07088084742886452,
+          "samples": 8064,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21734",
+      "stockHeightM": 8,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 792,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 792,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.7254452682810496,
+          "samples": 3168,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 792,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.28600439197751953,
+          "samples": 3168,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 792,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.01853757407297184,
+          "samples": 3168,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "55604",
+      "stockHeightM": 28.15,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1728,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1728,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6628186744659235,
+          "samples": 6912,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1728,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.2787645641451867,
+          "samples": 6912,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 1728,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.058591179833766764,
+          "samples": 6912,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "55603",
+      "stockHeightM": 3.45,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1328,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1328,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6101242103105944,
+          "samples": 5312,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1328,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.26953595215297843,
+          "samples": 5312,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 1328,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.053917267980309054,
+          "samples": 5312,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 1311,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06959950796191015,
+          "samples": 5244,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "49917",
+      "stockHeightM": 20,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1488,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1488,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6915997842884058,
+          "samples": 5952,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1488,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.2934655024444053,
+          "samples": 5952,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 1240,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06155887171096124,
+          "samples": 4960,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "46576",
+      "stockHeightM": 18.75,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1488,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1488,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.9828419492722275,
+          "samples": 5952,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 1488,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3301189809022267,
+          "samples": 5952,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 1488,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5554980490894071,
+          "samples": 5952,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 1488,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03958900029641233,
+          "samples": 5952,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "49916",
+      "stockHeightM": 20.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1232,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6992551379574288,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.2947998178557518,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.061882199914935106,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "49896",
+      "stockHeightM": 20.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1232,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6897118656132002,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.29053260448608464,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.060972536978407224,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "46575",
+      "stockHeightM": 19.25,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1232,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.9901587539270061,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3247320383621765,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5581915098574158,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 448,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.040068979348924116,
+          "samples": 1792,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22426",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1641,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1641,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.49659546438762264,
+          "samples": 6564,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 1641,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.031242227974991325,
+          "samples": 6564,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 1641,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.05706064900284314,
+          "samples": 6564,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22501",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1202,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1202,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.648131229489646,
+          "samples": 4808,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1202,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.29995576723128226,
+          "samples": 4808,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 244,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03429750561468515,
+          "samples": 976,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 1202,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.03147059991653568,
+          "samples": 4808,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22283",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1491,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1491,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6007156783062748,
+          "samples": 5964,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1491,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.2587663703034269,
+          "samples": 5964,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 1491,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.054365430683536366,
+          "samples": 5964,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 1491,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.07017958093059802,
+          "samples": 5964,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22481",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1897,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1897,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6870581931750042,
+          "samples": 7588,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1897,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3008684169689815,
+          "samples": 7588,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22497",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1563,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1563,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6003982246376023,
+          "samples": 6252,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1563,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.2522548130637964,
+          "samples": 6252,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 1563,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.0208999818229469,
+          "samples": 6252,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22430",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1897,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1897,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5583769012547567,
+          "samples": 7588,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1897,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.24449797797682396,
+          "samples": 7588,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 357,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.05194183458841164,
+          "samples": 1428,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 1897,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.06354518734832446,
+          "samples": 7588,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22285",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1897,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1897,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6626358238487579,
+          "samples": 7588,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1897,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.281350766229577,
+          "samples": 7588,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 1897,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.058926380894724475,
+          "samples": 7588,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22525",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1920,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1920,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6968382397439999,
+          "samples": 7680,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1920,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.2873293576229376,
+          "samples": 7680,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "22483",
+      "stockHeightM": 2.21,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1585,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1585,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6959007275206235,
+          "samples": 6340,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1585,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3012898359166518,
+          "samples": 6340,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "18242",
+      "stockHeightM": 2.6,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1516,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1516,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5800540579547525,
+          "samples": 6064,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 1516,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.19458936406625346,
+          "samples": 6064,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 1516,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.052776448795486354,
+          "samples": 6064,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 973,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.07391399849278862,
+          "samples": 3892,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "59469",
+      "stockHeightM": 9.0,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 968,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 968,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.6100664310319216,
+          "samples": 3872,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 968,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.253078504987954,
+          "samples": 3872,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 968,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.021139065937919685,
+          "samples": 3872,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "17410",
+      "stockHeightM": 8.2,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1120,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1120,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.935073154109196,
+          "samples": 4480,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 1006,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.023823982876709594,
+          "samples": 4024,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "17409",
+      "stockHeightM": 5.0,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1312,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1312,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8308090626382648,
+          "samples": 5248,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/dive-9000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/train-bridge",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/tea-hill",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2633-015",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2626-037",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2670-057",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-1500ms-2635-022",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6176-012",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-tea-hill-5051-023",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2685-063",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6827-035",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1957-039",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1797-049",
+          "triangles": 1312,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.02082786369684577,
+          "samples": 5248,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-6849-006",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-low-bridge-decks-067",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-dive-9000ms-tin-cluster-066",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    }
+  ]
+}

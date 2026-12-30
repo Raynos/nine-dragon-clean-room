@@ -1,0 +1,1640 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "scope": "CPU candidate capture plan. Lens-specific exact current clear source owner subset; use their exact source cells and independent current context cells. Current actual screenshot capture still pending. For original positional route lenses derive fresh current source camera; archived traces use exact quaternion/up. Stock and candidate same source admission, hold all candidate faces if strict protected or off-target first-hit moves.",
+  "lenses": [
+    {
+      "lens": "golden/river",
+      "camera": {
+        "eye": [
+          -62.38,
+          65.96638644983062,
+          -86.0383475625115
+        ],
+        "target": [
+          -62.379999999999995,
+          63.875817184477555,
+          -105.92878546987697
+        ],
+        "fov": 52,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "quat": null,
+        "feet": {
+          "x": -63,
+          "y": 64.05,
+          "z": -90
+        },
+        "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only"
+      },
+      "selectedOwners": [
+        {
+          "piece": "14",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234858,
+          "sourceHash": "7ae1310baeeb16f1724ed9dde3d03f7349a322ec943931462f096dfa9cea9997",
+          "sourceRegisterViewCount": 95,
+          "wallPixels": 4657
+        },
+        {
+          "piece": "13",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234857,
+          "sourceHash": "1673c5a914a1ad75487d20648b1f4c71e306c8eba8e02ab1a344fecae78b5675",
+          "sourceRegisterViewCount": 88,
+          "wallPixels": 3916
+        },
+        {
+          "piece": "34",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234878,
+          "sourceHash": "bd55d8bbbc15744be0aef99c327d94b5a6873494e56bbcf054c76f016f3e1ca6",
+          "sourceRegisterViewCount": 79,
+          "wallPixels": 3671
+        },
+        {
+          "piece": "33",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234877,
+          "sourceHash": "de130c69a0c076dca8ccb07dd95cc19cb6ced9f539bb701c7a5a311e9d3cd6bc",
+          "sourceRegisterViewCount": 84,
+          "wallPixels": 3510
+        },
+        {
+          "piece": "30",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234874,
+          "sourceHash": "3b74cb20b4bb4e2d4670724a40df5c0deb4e49e8351c5245022611ba614615c5",
+          "sourceRegisterViewCount": 80,
+          "wallPixels": 2536
+        },
+        {
+          "piece": "31",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234875,
+          "sourceHash": "cd416371eec62281ecca061f0182a67b90435177864dd423c0904f5ec419e3a3",
+          "sourceRegisterViewCount": 80,
+          "wallPixels": 2501
+        },
+        {
+          "piece": "32",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234876,
+          "sourceHash": "c312cda85a2de15f4cbfc770cafed8d765fbaa0f15a7cb98425839dfc147b1ab",
+          "sourceRegisterViewCount": 86,
+          "wallPixels": 2486
+        },
+        {
+          "piece": "29",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234873,
+          "sourceHash": "31ac23c7e3e9e3cc47a9c4e0414bd44aadf59c361372d2e6b715ff24b37b984b",
+          "sourceRegisterViewCount": 82,
+          "wallPixels": 2448
+        },
+        {
+          "piece": "15",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234859,
+          "sourceHash": "88ccc4dd451a9161831c14b1ee249d47a249852eb6373722a021f2b11d8562b4",
+          "sourceRegisterViewCount": 88,
+          "wallPixels": 720
+        },
+        {
+          "piece": "28",
+          "group": "0",
+          "cell": "4,1,0",
+          "row": 234872,
+          "sourceHash": "cfd248febe4b9fcd32c26c413f2079c1a083512f2082fa2f0d1680d68eaf0825",
+          "sourceRegisterViewCount": 82,
+          "wallPixels": 394
+        },
+        {
+          "piece": "35",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234879,
+          "sourceHash": "d7d2e91b87a3258f9a55413ff2f575d0f4128615a9c1be950194f182e749d2b6",
+          "sourceRegisterViewCount": 69,
+          "wallPixels": 306
+        },
+        {
+          "piece": "12",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234856,
+          "sourceHash": "05f248c335ee6596cd810a83cde2d6017b531a63de60823c9a8b27670b92e518",
+          "sourceRegisterViewCount": 85,
+          "wallPixels": 59
+        }
+      ],
+      "targetCells": [
+        "3,1,0",
+        "4,1,0"
+      ],
+      "contextCells": [
+        {
+          "cell": "3,1,1",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": 14
+        },
+        {
+          "cell": "2,0,2",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": null,
+          "source": "current exact original route collision local cell"
+        },
+        {
+          "cell": "2,1,2",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": null,
+          "source": "current exact original route collision local cell"
+        },
+        {
+          "cell": "3,0,2",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": null,
+          "source": "current exact original route collision local cell"
+        },
+        {
+          "cell": "3,1,2",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": null,
+          "source": "current exact original route collision local cell"
+        }
+      ],
+      "historicalExactCurrentWallSamples": 27204,
+      "sourceGuardAssociationCount": 998,
+      "sourceOrdinalGuard": "All selected owners current exact FAR and phone, current per-lens near/card/skyline predicates clear. Context cell ranking from source-rejoined historical stock first-hit samples, not current GPU visibility."
+    },
+    {
+      "lens": "zone/riverside",
+      "camera": {
+        "eye": [
+          -62.38,
+          66.389484998911,
+          -84.02675385635293
+        ],
+        "target": [
+          -62.379999999999995,
+          63.60602297970969,
+          -103.83211523118433
+        ],
+        "fov": 52,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "quat": null,
+        "feet": {
+          "x": -63,
+          "y": 64.05,
+          "z": -90
+        },
+        "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only"
+      },
+      "selectedOwners": [
+        {
+          "piece": "14",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234858,
+          "sourceHash": "7ae1310baeeb16f1724ed9dde3d03f7349a322ec943931462f096dfa9cea9997",
+          "sourceRegisterViewCount": 95,
+          "wallPixels": 4725
+        },
+        {
+          "piece": "13",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234857,
+          "sourceHash": "1673c5a914a1ad75487d20648b1f4c71e306c8eba8e02ab1a344fecae78b5675",
+          "sourceRegisterViewCount": 88,
+          "wallPixels": 2978
+        },
+        {
+          "piece": "34",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234878,
+          "sourceHash": "bd55d8bbbc15744be0aef99c327d94b5a6873494e56bbcf054c76f016f3e1ca6",
+          "sourceRegisterViewCount": 79,
+          "wallPixels": 2914
+        },
+        {
+          "piece": "33",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234877,
+          "sourceHash": "de130c69a0c076dca8ccb07dd95cc19cb6ced9f539bb701c7a5a311e9d3cd6bc",
+          "sourceRegisterViewCount": 84,
+          "wallPixels": 2797
+        },
+        {
+          "piece": "30",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234874,
+          "sourceHash": "3b74cb20b4bb4e2d4670724a40df5c0deb4e49e8351c5245022611ba614615c5",
+          "sourceRegisterViewCount": 80,
+          "wallPixels": 2493
+        },
+        {
+          "piece": "31",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234875,
+          "sourceHash": "cd416371eec62281ecca061f0182a67b90435177864dd423c0904f5ec419e3a3",
+          "sourceRegisterViewCount": 80,
+          "wallPixels": 2452
+        },
+        {
+          "piece": "32",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234876,
+          "sourceHash": "c312cda85a2de15f4cbfc770cafed8d765fbaa0f15a7cb98425839dfc147b1ab",
+          "sourceRegisterViewCount": 86,
+          "wallPixels": 2435
+        },
+        {
+          "piece": "29",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234873,
+          "sourceHash": "31ac23c7e3e9e3cc47a9c4e0414bd44aadf59c361372d2e6b715ff24b37b984b",
+          "sourceRegisterViewCount": 82,
+          "wallPixels": 2384
+        },
+        {
+          "piece": "15",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234859,
+          "sourceHash": "88ccc4dd451a9161831c14b1ee249d47a249852eb6373722a021f2b11d8562b4",
+          "sourceRegisterViewCount": 88,
+          "wallPixels": 1142
+        },
+        {
+          "piece": "35",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234879,
+          "sourceHash": "d7d2e91b87a3258f9a55413ff2f575d0f4128615a9c1be950194f182e749d2b6",
+          "sourceRegisterViewCount": 69,
+          "wallPixels": 498
+        },
+        {
+          "piece": "28",
+          "group": "0",
+          "cell": "4,1,0",
+          "row": 234872,
+          "sourceHash": "cfd248febe4b9fcd32c26c413f2079c1a083512f2082fa2f0d1680d68eaf0825",
+          "sourceRegisterViewCount": 82,
+          "wallPixels": 399
+        }
+      ],
+      "targetCells": [
+        "3,1,0",
+        "4,1,0"
+      ],
+      "contextCells": [
+        {
+          "cell": "3,1,1",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": 4
+        },
+        {
+          "cell": "2,0,2",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": null,
+          "source": "current exact original route collision local cell"
+        },
+        {
+          "cell": "2,1,2",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": null,
+          "source": "current exact original route collision local cell"
+        },
+        {
+          "cell": "3,0,2",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": null,
+          "source": "current exact original route collision local cell"
+        },
+        {
+          "cell": "3,1,2",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": null,
+          "source": "current exact original route collision local cell"
+        }
+      ],
+      "historicalExactCurrentWallSamples": 25217,
+      "sourceGuardAssociationCount": 913,
+      "sourceOrdinalGuard": "All selected owners current exact FAR and phone, current per-lens near/card/skyline predicates clear. Context cell ranking from source-rejoined historical stock first-hit samples, not current GPU visibility."
+    },
+    {
+      "lens": "golden/bridges",
+      "camera": {
+        "eye": [
+          -55,
+          150,
+          60
+        ],
+        "target": [
+          -40,
+          140,
+          -120
+        ],
+        "fov": 54,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "quat": null,
+        "feet": null,
+        "kind": "authored fixed source lens"
+      },
+      "selectedOwners": [
+        {
+          "piece": "123",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234967,
+          "sourceHash": "7524e31d9fab20b0cfd521f186062314f717b64dde0cf4faad06cb7d68de87bc",
+          "sourceRegisterViewCount": 56,
+          "wallPixels": 1200
+        },
+        {
+          "piece": "124",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234968,
+          "sourceHash": "0e06564b3fdfb666cfd87c88f1fa685bb8f1757b9589a0ca29d8c5453e11d913",
+          "sourceRegisterViewCount": 55,
+          "wallPixels": 1143
+        },
+        {
+          "piece": "55",
+          "group": "0",
+          "cell": "3,2,0",
+          "row": 234899,
+          "sourceHash": "ff1bc2d5076cd4631b42ede357f28921a07d61a83ee0938cfc88586357b2738c",
+          "sourceRegisterViewCount": 68,
+          "wallPixels": 1125
+        },
+        {
+          "piece": "122",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234966,
+          "sourceHash": "7cc6c28288abfa62818bef12a192c33c203975d5906277f783370a4313631f9e",
+          "sourceRegisterViewCount": 43,
+          "wallPixels": 1094
+        },
+        {
+          "piece": "15",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234859,
+          "sourceHash": "88ccc4dd451a9161831c14b1ee249d47a249852eb6373722a021f2b11d8562b4",
+          "sourceRegisterViewCount": 88,
+          "wallPixels": 1080
+        },
+        {
+          "piece": "53",
+          "group": "0",
+          "cell": "3,2,0",
+          "row": 234897,
+          "sourceHash": "423ae6f3d024fad41605c2e72ae18bc3f0431d4b1b9d435b652bddda8a67c782",
+          "sourceRegisterViewCount": 68,
+          "wallPixels": 1071
+        },
+        {
+          "piece": "57",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234901,
+          "sourceHash": "d2d006a80d83f2f5a8105b0785d5ec2a0dff02f4808813912f8fe77efd05f94b",
+          "sourceRegisterViewCount": 80,
+          "wallPixels": 1052
+        },
+        {
+          "piece": "14",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234858,
+          "sourceHash": "7ae1310baeeb16f1724ed9dde3d03f7349a322ec943931462f096dfa9cea9997",
+          "sourceRegisterViewCount": 95,
+          "wallPixels": 1047
+        },
+        {
+          "piece": "121",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234965,
+          "sourceHash": "a7f7dbb558147a5b241e3a4c2d79c39e5bf3f27f3baeb7fb97e0a7ffd906c4ce",
+          "sourceRegisterViewCount": 50,
+          "wallPixels": 1034
+        },
+        {
+          "piece": "54",
+          "group": "0",
+          "cell": "3,2,0",
+          "row": 234898,
+          "sourceHash": "a7e4e2124ecdc6e854d67364d322a01cd1ecb52ec892c150fed36c51012ac3c2",
+          "sourceRegisterViewCount": 74,
+          "wallPixels": 1015
+        },
+        {
+          "piece": "13",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234857,
+          "sourceHash": "1673c5a914a1ad75487d20648b1f4c71e306c8eba8e02ab1a344fecae78b5675",
+          "sourceRegisterViewCount": 88,
+          "wallPixels": 999
+        },
+        {
+          "piece": "56",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234900,
+          "sourceHash": "c06b6c6153dc2cb21fe0dbfa6937899407138720213e6e4cb356488303031443",
+          "sourceRegisterViewCount": 71,
+          "wallPixels": 995
+        },
+        {
+          "piece": "120",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234964,
+          "sourceHash": "1612a9c78eaa1b2922f03c3cef555606ab355bcea3568317d967bc5d45e5f7ea",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 965
+        },
+        {
+          "piece": "17",
+          "group": "0",
+          "cell": "2,1,0",
+          "row": 234861,
+          "sourceHash": "e331602ba05d71b01c7279f519960aa174adacf0bcd5b3cbbb91e7b67de56f09",
+          "sourceRegisterViewCount": 92,
+          "wallPixels": 922
+        },
+        {
+          "piece": "119",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234963,
+          "sourceHash": "ee21421d3295efd2d46f4e0a861faa524012e81f409b70f7020373ed7acadc37",
+          "sourceRegisterViewCount": 58,
+          "wallPixels": 903
+        },
+        {
+          "piece": "16",
+          "group": "0",
+          "cell": "2,1,0",
+          "row": 234860,
+          "sourceHash": "feea40861315d2565ecd0da954ab8500bab11d57e5fb1243109c90a1bf88e25f",
+          "sourceRegisterViewCount": 95,
+          "wallPixels": 895
+        },
+        {
+          "piece": "98",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234942,
+          "sourceHash": "0b5cc44ef2170a677eda644c5e2f05f90a248a377edc01c2fccd359e114c4004",
+          "sourceRegisterViewCount": 51,
+          "wallPixels": 672
+        },
+        {
+          "piece": "58",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234902,
+          "sourceHash": "924fe2f76ba32fd41a4bccc296684ca80b787c2aa71a67a8c75b2ae390f247f3",
+          "sourceRegisterViewCount": 63,
+          "wallPixels": 663
+        },
+        {
+          "piece": "97",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234941,
+          "sourceHash": "aeac68c3abf2ab76a6c327c914f1db5bb586e460e9a7f836185e4b2dc32188cb",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 657
+        },
+        {
+          "piece": "100",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234944,
+          "sourceHash": "3dca400fcbeb5d1270d23b453478667d1a0e0ee95d3971d13bc9f0d2a0ccdc9d",
+          "sourceRegisterViewCount": 50,
+          "wallPixels": 604
+        },
+        {
+          "piece": "99",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234943,
+          "sourceHash": "3b60f74bcb7a34d1c550af747eb16a0d2cb14ccef439ff3450f08c479808a499",
+          "sourceRegisterViewCount": 46,
+          "wallPixels": 593
+        },
+        {
+          "piece": "101",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234945,
+          "sourceHash": "a23a8b9904793af31067e90f5f1b376d7ad46e20867665979449cb425d93dfbb",
+          "sourceRegisterViewCount": 50,
+          "wallPixels": 579
+        },
+        {
+          "piece": "102",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234946,
+          "sourceHash": "b5fb4a50e2e208f309b2418fd7017db77b78fa2c1f0ab630e4f8a95bfb88789c",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 537
+        },
+        {
+          "piece": "78",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234922,
+          "sourceHash": "29e16c64e8c37a383237d65cbfb0cbb59f606f11d0fd90e14e63092b15d2128c",
+          "sourceRegisterViewCount": 59,
+          "wallPixels": 380
+        },
+        {
+          "piece": "76",
+          "group": "0",
+          "cell": "3,2,0",
+          "row": 234920,
+          "sourceHash": "944d4ce5a846cb02f8c0e6360ce3a20d5e4d4c22cab212961d376a50526a08dd",
+          "sourceRegisterViewCount": 73,
+          "wallPixels": 359
+        },
+        {
+          "piece": "37",
+          "group": "0",
+          "cell": "2,1,0",
+          "row": 234881,
+          "sourceHash": "8f2cbb94ac934ab6bb476d773330363afd789f3753cee9f0cd28ba0023d0e213",
+          "sourceRegisterViewCount": 76,
+          "wallPixels": 356
+        },
+        {
+          "piece": "36",
+          "group": "0",
+          "cell": "2,1,0",
+          "row": 234880,
+          "sourceHash": "85c3403b132d931daf4b2c1b33ddde332761dbd55f1a80b60819a70a1e07ffde",
+          "sourceRegisterViewCount": 58,
+          "wallPixels": 337
+        },
+        {
+          "piece": "79",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234923,
+          "sourceHash": "874b824dda1e64bfac3f7fbf4075a159f912af17942b361a01cb276df4761588",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 334
+        },
+        {
+          "piece": "77",
+          "group": "0",
+          "cell": "3,2,0",
+          "row": 234921,
+          "sourceHash": "e0534a46d024570886be4293ab7f2b3d18d47d29f8609a4f469aa750a329fd26",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 310
+        },
+        {
+          "piece": "35",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234879,
+          "sourceHash": "d7d2e91b87a3258f9a55413ff2f575d0f4128615a9c1be950194f182e749d2b6",
+          "sourceRegisterViewCount": 69,
+          "wallPixels": 224
+        },
+        {
+          "piece": "80",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234924,
+          "sourceHash": "7cf435c8ef4b3cd9cb40477d0e5f7e5df8a4f567ea4495619f8585eaec430fa4",
+          "sourceRegisterViewCount": 58,
+          "wallPixels": 218
+        },
+        {
+          "piece": "118",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234962,
+          "sourceHash": "bad10b014fe96f3df06a7dcce818f88ff22db8f4b0d6624f97b567076e15b48d",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 194
+        },
+        {
+          "piece": "38",
+          "group": "0",
+          "cell": "2,1,0",
+          "row": 234882,
+          "sourceHash": "00e0bedcd98e1465b40c5523048d61f1f1cdcae5998c281e05856af120fd805f",
+          "sourceRegisterViewCount": 70,
+          "wallPixels": 192
+        },
+        {
+          "piece": "75",
+          "group": "0",
+          "cell": "3,2,0",
+          "row": 234919,
+          "sourceHash": "7df9184e72e6f07261eac4455b495fe114530b679a211fc7b4438ab5b1a403b4",
+          "sourceRegisterViewCount": 70,
+          "wallPixels": 164
+        },
+        {
+          "piece": "96",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234940,
+          "sourceHash": "cfaee167f07cb6f73f34334bef6f7588677370dc5f6b7a432c072db1e68cf938",
+          "sourceRegisterViewCount": 49,
+          "wallPixels": 156
+        },
+        {
+          "piece": "125",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234969,
+          "sourceHash": "c1f7bee7bc480fd4ed63c5869396942894d0356bf8de37aa2dac54f2de8c5123",
+          "sourceRegisterViewCount": 53,
+          "wallPixels": 144
+        },
+        {
+          "piece": "34",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234878,
+          "sourceHash": "bd55d8bbbc15744be0aef99c327d94b5a6873494e56bbcf054c76f016f3e1ca6",
+          "sourceRegisterViewCount": 79,
+          "wallPixels": 130
+        },
+        {
+          "piece": "52",
+          "group": "0",
+          "cell": "3,2,0",
+          "row": 234896,
+          "sourceHash": "2285f4dec914380850620ded69eaf3626be63753ea8a034ccf9d4cebf041892e",
+          "sourceRegisterViewCount": 70,
+          "wallPixels": 126
+        },
+        {
+          "piece": "33",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234877,
+          "sourceHash": "de130c69a0c076dca8ccb07dd95cc19cb6ced9f539bb701c7a5a311e9d3cd6bc",
+          "sourceRegisterViewCount": 84,
+          "wallPixels": 86
+        },
+        {
+          "piece": "103",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234947,
+          "sourceHash": "397facb65a7f9084286a9456a274d1d96c78d6b7d15170993923c9b461047d29",
+          "sourceRegisterViewCount": 46,
+          "wallPixels": 15
+        },
+        {
+          "piece": "32",
+          "group": "0",
+          "cell": "3,1,0",
+          "row": 234876,
+          "sourceHash": "c312cda85a2de15f4cbfc770cafed8d765fbaa0f15a7cb98425839dfc147b1ab",
+          "sourceRegisterViewCount": 86,
+          "wallPixels": 5
+        }
+      ],
+      "targetCells": [
+        "2,1,0",
+        "2,2,0",
+        "2,3,0",
+        "3,1,0",
+        "3,2,0",
+        "3,3,0"
+      ],
+      "contextCells": [
+        {
+          "cell": "2,1,2",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 13235
+        },
+        {
+          "cell": "2,1,3",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": 9942
+        },
+        {
+          "cell": "2,1,1",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 6699
+        },
+        {
+          "cell": "2,2,1",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 5282
+        },
+        {
+          "cell": "3,1,3",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": 4985
+        },
+        {
+          "cell": "3,2,3",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": 4305
+        }
+      ],
+      "historicalExactCurrentWallSamples": 24575,
+      "sourceGuardAssociationCount": 2661,
+      "sourceOrdinalGuard": "All selected owners current exact FAR and phone, current per-lens near/card/skyline predicates clear. Context cell ranking from source-rejoined historical stock first-hit samples, not current GPU visibility."
+    },
+    {
+      "lens": "golden/train-bridge",
+      "camera": {
+        "eye": [
+          70,
+          290,
+          60
+        ],
+        "target": [
+          0,
+          270,
+          -120
+        ],
+        "fov": 54,
+        "up": [
+          0,
+          1,
+          0
+        ],
+        "quat": null,
+        "feet": null,
+        "kind": "authored fixed source lens"
+      },
+      "selectedOwners": [
+        {
+          "piece": "64",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234908,
+          "sourceHash": "0151402ce6942df8cb688dfefda4554310b33800ba92e02b60f6619a258549e1",
+          "sourceRegisterViewCount": 59,
+          "wallPixels": 1155
+        },
+        {
+          "piece": "65",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234909,
+          "sourceHash": "a205b1eb4836aeeb395294748fff730e5e7be9e8ce8b029e026f7f86c21fda2f",
+          "sourceRegisterViewCount": 58,
+          "wallPixels": 1095
+        },
+        {
+          "piece": "66",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234910,
+          "sourceHash": "fae591c3baceea97772df16b0282fae77e8e17ff70b5edf028612962a09cd3b7",
+          "sourceRegisterViewCount": 62,
+          "wallPixels": 1066
+        },
+        {
+          "piece": "43",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234887,
+          "sourceHash": "fdf80eb5c635adcf341cf905dc5690b949c9a7a2080f73d5e3c20ef46bd01507",
+          "sourceRegisterViewCount": 74,
+          "wallPixels": 1064
+        },
+        {
+          "piece": "44",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234888,
+          "sourceHash": "bb956949ab184abd6644b82f9088131cbc5237367c64de5660062442c659f75d",
+          "sourceRegisterViewCount": 71,
+          "wallPixels": 1027
+        },
+        {
+          "piece": "67",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234911,
+          "sourceHash": "1f122a8e6f5fe8bf7bf1a08a1166f8da68eb3064b9c8107e751df8278617015e",
+          "sourceRegisterViewCount": 66,
+          "wallPixels": 991
+        },
+        {
+          "piece": "45",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234889,
+          "sourceHash": "9b1c720cbd84cf029875e9f4c641da3e7ef22f86cf0540a1e0344f9b9eb8513a",
+          "sourceRegisterViewCount": 72,
+          "wallPixels": 987
+        },
+        {
+          "piece": "46",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234890,
+          "sourceHash": "2930415bd0200d4bc7a98f8e616a3ae81f8d20d0d85bdc5f713ce5217b92e5f4",
+          "sourceRegisterViewCount": 66,
+          "wallPixels": 961
+        },
+        {
+          "piece": "42",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234886,
+          "sourceHash": "e5124f8005013622adb72f446ac43d2d4982f9166ac38fbbc6ef3d1fa530d26b",
+          "sourceRegisterViewCount": 66,
+          "wallPixels": 919
+        },
+        {
+          "piece": "68",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234912,
+          "sourceHash": "14a5a5cf44d989570ba137b8ba0cdb41ec786e37adb4a7bc0ac46527e9dc85e2",
+          "sourceRegisterViewCount": 69,
+          "wallPixels": 900
+        },
+        {
+          "piece": "58",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234902,
+          "sourceHash": "924fe2f76ba32fd41a4bccc296684ca80b787c2aa71a67a8c75b2ae390f247f3",
+          "sourceRegisterViewCount": 63,
+          "wallPixels": 810
+        },
+        {
+          "piece": "63",
+          "group": "0",
+          "cell": "5,2,0",
+          "row": 234907,
+          "sourceHash": "617a65440777a356079318f9dfea10016a09360513fd8913535551cb4159b0b4",
+          "sourceRegisterViewCount": 49,
+          "wallPixels": 538
+        },
+        {
+          "piece": "81",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234925,
+          "sourceHash": "d3d0421310186100e82862abc38d729efcf87f3a3f4021574777d59ee42bcaea",
+          "sourceRegisterViewCount": 55,
+          "wallPixels": 511
+        },
+        {
+          "piece": "41",
+          "group": "0",
+          "cell": "5,2,0",
+          "row": 234885,
+          "sourceHash": "4d5dd9d2e45635605bc7e17744502678a2f841d1553fc5297b227875bb39a684",
+          "sourceRegisterViewCount": 66,
+          "wallPixels": 490
+        },
+        {
+          "piece": "26",
+          "group": "0",
+          "cell": "4,1,0",
+          "row": 234870,
+          "sourceHash": "fafbf617de8c126abf5a3e1edfd9b04ad6fc74473a401c714f45c64c74d91841",
+          "sourceRegisterViewCount": 91,
+          "wallPixels": 472
+        },
+        {
+          "piece": "25",
+          "group": "0",
+          "cell": "4,1,0",
+          "row": 234869,
+          "sourceHash": "f24fd1aef383c3942f08685b318600026fa95b18f00eb0c81af40a48a08c50ba",
+          "sourceRegisterViewCount": 79,
+          "wallPixels": 459
+        },
+        {
+          "piece": "69",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234913,
+          "sourceHash": "509d5906ff7eff41c0c790cc457106560e0df2d4216057c1977dfa5e4fda4ff7",
+          "sourceRegisterViewCount": 69,
+          "wallPixels": 452
+        },
+        {
+          "piece": "59",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234903,
+          "sourceHash": "19d078dbfa870a615d904f5c612adaad4df7e08228d2cc878efce867dfe6ef94",
+          "sourceRegisterViewCount": 59,
+          "wallPixels": 432
+        },
+        {
+          "piece": "102",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234946,
+          "sourceHash": "b5fb4a50e2e208f309b2418fd7017db77b78fa2c1f0ab630e4f8a95bfb88789c",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 399
+        },
+        {
+          "piece": "103",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234947,
+          "sourceHash": "397facb65a7f9084286a9456a274d1d96c78d6b7d15170993923c9b461047d29",
+          "sourceRegisterViewCount": 46,
+          "wallPixels": 384
+        },
+        {
+          "piece": "24",
+          "group": "0",
+          "cell": "4,1,0",
+          "row": 234868,
+          "sourceHash": "797883a115a8825ef44a5a94f4bbb9ab790e7ee789b448b303af73152abbadeb",
+          "sourceRegisterViewCount": 88,
+          "wallPixels": 376
+        },
+        {
+          "piece": "47",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234891,
+          "sourceHash": "d8477bc0076b0ec0072f8c672f96bd7e630bfac706e7eea38b611cb0e80cd27c",
+          "sourceRegisterViewCount": 68,
+          "wallPixels": 363
+        },
+        {
+          "piece": "124",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234968,
+          "sourceHash": "0e06564b3fdfb666cfd87c88f1fa685bb8f1757b9589a0ca29d8c5453e11d913",
+          "sourceRegisterViewCount": 55,
+          "wallPixels": 331
+        },
+        {
+          "piece": "125",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234969,
+          "sourceHash": "c1f7bee7bc480fd4ed63c5869396942894d0356bf8de37aa2dac54f2de8c5123",
+          "sourceRegisterViewCount": 53,
+          "wallPixels": 312
+        },
+        {
+          "piece": "86",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234930,
+          "sourceHash": "21e50941a624f0e48b46adabf87a615b7c008451a0f8c65382fccc8cc8541bc4",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 307
+        },
+        {
+          "piece": "80",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234924,
+          "sourceHash": "7cf435c8ef4b3cd9cb40477d0e5f7e5df8a4f567ea4495619f8585eaec430fa4",
+          "sourceRegisterViewCount": 58,
+          "wallPixels": 306
+        },
+        {
+          "piece": "23",
+          "group": "0",
+          "cell": "4,1,0",
+          "row": 234867,
+          "sourceHash": "c2b9d8deb384ebd0bfd7e7443451793f038a09804812a7c617a8e67ade208d93",
+          "sourceRegisterViewCount": 64,
+          "wallPixels": 272
+        },
+        {
+          "piece": "90",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234934,
+          "sourceHash": "b30f30c2a2b36b8d7ca84bdb2275f3f5d1422a260346e350aa8340349532e627",
+          "sourceRegisterViewCount": 56,
+          "wallPixels": 257
+        },
+        {
+          "piece": "38",
+          "group": "0",
+          "cell": "2,1,0",
+          "row": 234882,
+          "sourceHash": "00e0bedcd98e1465b40c5523048d61f1f1cdcae5998c281e05856af120fd805f",
+          "sourceRegisterViewCount": 70,
+          "wallPixels": 253
+        },
+        {
+          "piece": "87",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234931,
+          "sourceHash": "4154f9b1b71b49ac7226e7312ce2b6376dd62286a8c869024c9acb1419ddc587",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 252
+        },
+        {
+          "piece": "89",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234933,
+          "sourceHash": "d761fd0e967a1fcac466cfc643cfb4cc8fa63f3417f789ccbd042ab56be81286",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 225
+        },
+        {
+          "piece": "88",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234932,
+          "sourceHash": "02db73d60ebee2f8eaadba341fc022d34619d07bd1c3d3d62df57da1d1be1a0d",
+          "sourceRegisterViewCount": 42,
+          "wallPixels": 216
+        },
+        {
+          "piece": "85",
+          "group": "0",
+          "cell": "5,3,0",
+          "row": 234929,
+          "sourceHash": "3a3ac5343a9f94b84c3cd7fb47ae8e3bd9ce70572fc8c8de080f49465e06e2d7",
+          "sourceRegisterViewCount": 56,
+          "wallPixels": 134
+        },
+        {
+          "piece": "91",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234935,
+          "sourceHash": "d2c4c81c6f3049f8b702e0f1cfae8ffe1e8c0b5d76375491c1c9c0d0c4e49c14",
+          "sourceRegisterViewCount": 56,
+          "wallPixels": 122
+        },
+        {
+          "piece": "112",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234956,
+          "sourceHash": "df181ee54de57eccd088560e98b3a664daf5095dcb02b7f891120bb33e9ef0b3",
+          "sourceRegisterViewCount": 48,
+          "wallPixels": 116
+        },
+        {
+          "piece": "111",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234955,
+          "sourceHash": "62943d91ba7c8c5780b5cf8172285ccf945a78018bad3acfe1ab5e583e031a55",
+          "sourceRegisterViewCount": 48,
+          "wallPixels": 110
+        },
+        {
+          "piece": "104",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234948,
+          "sourceHash": "43fd4f3dd7b550c26deb114ff114e425a204e6baa40487ada8e4d5ff5a796d38",
+          "sourceRegisterViewCount": 58,
+          "wallPixels": 91
+        },
+        {
+          "piece": "110",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234954,
+          "sourceHash": "c40971726c868bf169641cab0bb65b27d7be0193726896c6fea734b3f06ae02c",
+          "sourceRegisterViewCount": 56,
+          "wallPixels": 81
+        },
+        {
+          "piece": "109",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234953,
+          "sourceHash": "893c587afdd1b33e125eb070714f78168394be0a9fac4910a5909a6cbe29c4b5",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 77
+        },
+        {
+          "piece": "82",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234926,
+          "sourceHash": "c3b9a2dd152188aee837b6bc918c44f4a74a8e1e284a006b213225b6bb42722c",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 65
+        },
+        {
+          "piece": "108",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234952,
+          "sourceHash": "7dcaa584d57ee501ec710dd30c85d82fdd2ad4ece1e9cb29750ac936bc5820cd",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 42
+        },
+        {
+          "piece": "113",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234957,
+          "sourceHash": "71603da45321bee471596fc0fd09cb703e825d956468632cd06ccf2bf8351753",
+          "sourceRegisterViewCount": 50,
+          "wallPixels": 42
+        },
+        {
+          "piece": "22",
+          "group": "0",
+          "cell": "4,1,0",
+          "row": 234866,
+          "sourceHash": "9917cc5c56f785ff9443a252ebcecaaddb3372ecf0488b224ee90d7351a11a4e",
+          "sourceRegisterViewCount": 66,
+          "wallPixels": 35
+        },
+        {
+          "piece": "39",
+          "group": "0",
+          "cell": "2,1,0",
+          "row": 234883,
+          "sourceHash": "4d4a6dd2adbfc50f20b1ec3a39c61e53f8f332e50cc8336ce61369459b9d0557",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 12
+        }
+      ],
+      "targetCells": [
+        "2,1,0",
+        "2,2,0",
+        "2,3,0",
+        "4,1,0",
+        "4,2,0",
+        "4,3,0",
+        "5,2,0",
+        "5,3,0"
+      ],
+      "contextCells": [
+        {
+          "cell": "4,4,2",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 19763
+        },
+        {
+          "cell": "4,4,3",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": 14581
+        },
+        {
+          "cell": "3,4,2",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 13934
+        },
+        {
+          "cell": "2,4,3",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 12762
+        },
+        {
+          "cell": "3,4,3",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 12078
+        },
+        {
+          "cell": "2,4,1",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 10792
+        }
+      ],
+      "historicalExactCurrentWallSamples": 19509,
+      "sourceGuardAssociationCount": 2656,
+      "sourceOrdinalGuard": "All selected owners current exact FAR and phone, current per-lens near/card/skyline predicates clear. Context cell ranking from source-rejoined historical stock first-hit samples, not current GPU visibility."
+    },
+    {
+      "lens": "harbour/wide-3000ms",
+      "camera": {
+        "eye": [
+          3.5083,
+          258.98181,
+          118.24858
+        ],
+        "target": [
+          7.268604861008178,
+          265.152752695181,
+          89.13192542559756
+        ],
+        "fov": 52.0,
+        "up": [
+          -0.026354792577940753,
+          0.9786154994514189,
+          0.20400276748520743
+        ],
+        "quat": [
+          -0.10318992556397406,
+          0.06382995395627933,
+          -0.006639995210241183,
+          -0.9925892839959783
+        ],
+        "feet": {
+          "x": 3.54886,
+          "y": 258.29795,
+          "z": 112.85049
+        },
+        "kind": "Actual previous v08 seventh-review trace pose, current pinned source diagnostic; not matched to exact archived still nor current live."
+      },
+      "selectedOwners": [
+        {
+          "piece": "122",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234966,
+          "sourceHash": "7cc6c28288abfa62818bef12a192c33c203975d5906277f783370a4313631f9e",
+          "sourceRegisterViewCount": 43,
+          "wallPixels": 1101
+        },
+        {
+          "piece": "121",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234965,
+          "sourceHash": "a7f7dbb558147a5b241e3a4c2d79c39e5bf3f27f3baeb7fb97e0a7ffd906c4ce",
+          "sourceRegisterViewCount": 50,
+          "wallPixels": 1073
+        },
+        {
+          "piece": "102",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234946,
+          "sourceHash": "b5fb4a50e2e208f309b2418fd7017db77b78fa2c1f0ab630e4f8a95bfb88789c",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 997
+        },
+        {
+          "piece": "109",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234953,
+          "sourceHash": "893c587afdd1b33e125eb070714f78168394be0a9fac4910a5909a6cbe29c4b5",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 960
+        },
+        {
+          "piece": "108",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234952,
+          "sourceHash": "7dcaa584d57ee501ec710dd30c85d82fdd2ad4ece1e9cb29750ac936bc5820cd",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 960
+        },
+        {
+          "piece": "101",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234945,
+          "sourceHash": "a23a8b9904793af31067e90f5f1b376d7ad46e20867665979449cb425d93dfbb",
+          "sourceRegisterViewCount": 50,
+          "wallPixels": 957
+        },
+        {
+          "piece": "120",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234964,
+          "sourceHash": "1612a9c78eaa1b2922f03c3cef555606ab355bcea3568317d967bc5d45e5f7ea",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 930
+        },
+        {
+          "piece": "100",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234944,
+          "sourceHash": "3dca400fcbeb5d1270d23b453478667d1a0e0ee95d3971d13bc9f0d2a0ccdc9d",
+          "sourceRegisterViewCount": 50,
+          "wallPixels": 922
+        },
+        {
+          "piece": "99",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234943,
+          "sourceHash": "3b60f74bcb7a34d1c550af747eb16a0d2cb14ccef439ff3450f08c479808a499",
+          "sourceRegisterViewCount": 46,
+          "wallPixels": 904
+        },
+        {
+          "piece": "85",
+          "group": "0",
+          "cell": "5,3,0",
+          "row": 234929,
+          "sourceHash": "3a3ac5343a9f94b84c3cd7fb47ae8e3bd9ce70572fc8c8de080f49465e06e2d7",
+          "sourceRegisterViewCount": 56,
+          "wallPixels": 881
+        },
+        {
+          "piece": "87",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234931,
+          "sourceHash": "4154f9b1b71b49ac7226e7312ce2b6376dd62286a8c869024c9acb1419ddc587",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 876
+        },
+        {
+          "piece": "86",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234930,
+          "sourceHash": "21e50941a624f0e48b46adabf87a615b7c008451a0f8c65382fccc8cc8541bc4",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 855
+        },
+        {
+          "piece": "123",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234967,
+          "sourceHash": "7524e31d9fab20b0cfd521f186062314f717b64dde0cf4faad06cb7d68de87bc",
+          "sourceRegisterViewCount": 56,
+          "wallPixels": 818
+        },
+        {
+          "piece": "107",
+          "group": "0",
+          "cell": "5,3,0",
+          "row": 234951,
+          "sourceHash": "0b26c14c5f73ef4046d77073b9ce33a1b6dd4ff7b51759fcf002b5bd241d5a9a",
+          "sourceRegisterViewCount": 39,
+          "wallPixels": 809
+        },
+        {
+          "piece": "110",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234954,
+          "sourceHash": "c40971726c868bf169641cab0bb65b27d7be0193726896c6fea734b3f06ae02c",
+          "sourceRegisterViewCount": 56,
+          "wallPixels": 764
+        },
+        {
+          "piece": "84",
+          "group": "0",
+          "cell": "5,3,0",
+          "row": 234928,
+          "sourceHash": "471a77050e9751d76b1cd7f7db260a67f9b9b336e35f9657a19cca69ecc07eb3",
+          "sourceRegisterViewCount": 45,
+          "wallPixels": 691
+        },
+        {
+          "piece": "98",
+          "group": "0",
+          "cell": "3,3,0",
+          "row": 234942,
+          "sourceHash": "0b5cc44ef2170a677eda644c5e2f05f90a248a377edc01c2fccd359e114c4004",
+          "sourceRegisterViewCount": 51,
+          "wallPixels": 656
+        },
+        {
+          "piece": "88",
+          "group": "0",
+          "cell": "4,3,0",
+          "row": 234932,
+          "sourceHash": "02db73d60ebee2f8eaadba341fc022d34619d07bd1c3d3d62df57da1d1be1a0d",
+          "sourceRegisterViewCount": 42,
+          "wallPixels": 502
+        },
+        {
+          "piece": "103",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234947,
+          "sourceHash": "397facb65a7f9084286a9456a274d1d96c78d6b7d15170993923c9b461047d29",
+          "sourceRegisterViewCount": 46,
+          "wallPixels": 440
+        },
+        {
+          "piece": "78",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234922,
+          "sourceHash": "29e16c64e8c37a383237d65cbfb0cbb59f606f11d0fd90e14e63092b15d2128c",
+          "sourceRegisterViewCount": 59,
+          "wallPixels": 388
+        },
+        {
+          "piece": "79",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234923,
+          "sourceHash": "874b824dda1e64bfac3f7fbf4075a159f912af17942b361a01cb276df4761588",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 380
+        },
+        {
+          "piece": "106",
+          "group": "0",
+          "cell": "5,3,0",
+          "row": 234950,
+          "sourceHash": "7b032436bc9e3b6c9bc5b6864b57791ab057498a5c1cc2957d3512aa6bb6b5e9",
+          "sourceRegisterViewCount": 49,
+          "wallPixels": 366
+        },
+        {
+          "piece": "65",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234909,
+          "sourceHash": "a205b1eb4836aeeb395294748fff730e5e7be9e8ce8b029e026f7f86c21fda2f",
+          "sourceRegisterViewCount": 58,
+          "wallPixels": 333
+        },
+        {
+          "piece": "64",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234908,
+          "sourceHash": "0151402ce6942df8cb688dfefda4554310b33800ba92e02b60f6619a258549e1",
+          "sourceRegisterViewCount": 59,
+          "wallPixels": 324
+        },
+        {
+          "piece": "80",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234924,
+          "sourceHash": "7cf435c8ef4b3cd9cb40477d0e5f7e5df8a4f567ea4495619f8585eaec430fa4",
+          "sourceRegisterViewCount": 58,
+          "wallPixels": 309
+        },
+        {
+          "piece": "77",
+          "group": "0",
+          "cell": "3,2,0",
+          "row": 234921,
+          "sourceHash": "e0534a46d024570886be4293ab7f2b3d18d47d29f8609a4f469aa750a329fd26",
+          "sourceRegisterViewCount": 54,
+          "wallPixels": 305
+        },
+        {
+          "piece": "124",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234968,
+          "sourceHash": "0e06564b3fdfb666cfd87c88f1fa685bb8f1757b9589a0ca29d8c5453e11d913",
+          "sourceRegisterViewCount": 55,
+          "wallPixels": 299
+        },
+        {
+          "piece": "63",
+          "group": "0",
+          "cell": "5,2,0",
+          "row": 234907,
+          "sourceHash": "617a65440777a356079318f9dfea10016a09360513fd8913535551cb4159b0b4",
+          "sourceRegisterViewCount": 49,
+          "wallPixels": 284
+        },
+        {
+          "piece": "125",
+          "group": "0",
+          "cell": "2,3,0",
+          "row": 234969,
+          "sourceHash": "c1f7bee7bc480fd4ed63c5869396942894d0356bf8de37aa2dac54f2de8c5123",
+          "sourceRegisterViewCount": 53,
+          "wallPixels": 250
+        },
+        {
+          "piece": "66",
+          "group": "0",
+          "cell": "4,2,0",
+          "row": 234910,
+          "sourceHash": "fae591c3baceea97772df16b0282fae77e8e17ff70b5edf028612962a09cd3b7",
+          "sourceRegisterViewCount": 62,
+          "wallPixels": 236
+        },
+        {
+          "piece": "62",
+          "group": "0",
+          "cell": "5,2,0",
+          "row": 234906,
+          "sourceHash": "fb58d7a0bc5c67913b0fa4790bff86340dcd307f2e2b018361498c87312da8e1",
+          "sourceRegisterViewCount": 52,
+          "wallPixels": 190
+        },
+        {
+          "piece": "81",
+          "group": "0",
+          "cell": "2,2,0",
+          "row": 234925,
+          "sourceHash": "d3d0421310186100e82862abc38d729efcf87f3a3f4021574777d59ee42bcaea",
+          "sourceRegisterViewCount": 55,
+          "wallPixels": 103
+        },
+        {
+          "piece": "83",
+          "group": "0",
+          "cell": "5,3,0",
+          "row": 234927,
+          "sourceHash": "42e3c4e77410211436634e2fdfe178959c09cc191694da0d6ae27fd820889e5f",
+          "sourceRegisterViewCount": 44,
+          "wallPixels": 74
+        },
+        {
+          "piece": "76",
+          "group": "0",
+          "cell": "3,2,0",
+          "row": 234920,
+          "sourceHash": "944d4ce5a846cb02f8c0e6360ce3a20d5e4d4c22cab212961d376a50526a08dd",
+          "sourceRegisterViewCount": 73,
+          "wallPixels": 22
+        }
+      ],
+      "targetCells": [
+        "2,2,0",
+        "2,3,0",
+        "3,2,0",
+        "3,3,0",
+        "4,2,0",
+        "4,3,0",
+        "5,2,0",
+        "5,3,0"
+      ],
+      "contextCells": [
+        {
+          "cell": "3,4,4",
+          "mode": "near-stock",
+          "archivedExactCurrentRankPixels": 13521
+        },
+        {
+          "cell": "3,4,2",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 11902
+        },
+        {
+          "cell": "4,4,2",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 11746
+        },
+        {
+          "cell": "3,3,2",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 10612
+        },
+        {
+          "cell": "6,6,2",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 10202
+        },
+        {
+          "cell": "4,3,2",
+          "mode": "far-stock",
+          "archivedExactCurrentRankPixels": 10129
+        }
+      ],
+      "historicalExactCurrentWallSamples": 19959,
+      "sourceGuardAssociationCount": 1782,
+      "sourceOrdinalGuard": "All selected owners current exact FAR and phone, current per-lens near/card/skyline predicates clear. Context cell ranking from source-rejoined historical stock first-hit samples, not current GPU visibility."
+    }
+  ]
+}

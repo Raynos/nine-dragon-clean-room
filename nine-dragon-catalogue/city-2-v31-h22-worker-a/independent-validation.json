@@ -1,0 +1,246 @@
+{
+  "independentPocketRectangleChecks": 89211,
+  "inwardTriangles": 18908,
+  "exactProtectedTexels": 1098885,
+  "sourceFaces": 108,
+  "sourceCornerByteComparisons": 864,
+  "verifiedCandidateTriangles": 22616,
+  "candidateRecessPockets": 582,
+  "nativeFractionalCoordCount": 11160,
+  "retainedGeometryFaces": 98,
+  "retainedGeometryPockets": 582,
+  "retainedGeometryAddedTriangles": 22400,
+  "screenHeldFaces": 1,
+  "models": {
+    "14-back-broad-18m-residence": {
+      "hash": "547523bd333877948af607dd4b28260263265b3051a45db1b58cbed2592e1e9f",
+      "triangles": 42,
+      "vertices": 126,
+      "texture": [
+        101,
+        157
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 2,
+      "screenHeld": false
+    },
+    "19-back-phase68-12m-compact-residence": {
+      "hash": "f3a51b42b7cc93ec921b76cee0ef21f72964310144d57d58dbe5c70a5a36d337",
+      "triangles": 194,
+      "vertices": 582,
+      "texture": [
+        83,
+        105
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 6,
+      "screenHeld": false
+    },
+    "13-ts68-18m-occupied-tower": {
+      "hash": "ddcae2dd45b53faeb9648ee652d6ef432fbfaa10746118c325db4b7a316f8627",
+      "triangles": 482,
+      "vertices": 1446,
+      "texture": [
+        84,
+        157
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 10,
+      "screenHeld": false
+    },
+    "12-ts68-broad-21m-occupied-block": {
+      "hash": "bf245db8de556f5f149ef53cbe4566698156db40cad80f9767eac85ca7ef57b0",
+      "triangles": 482,
+      "vertices": 1446,
+      "texture": [
+        100,
+        183
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 14,
+      "screenHeld": false
+    },
+    "15-back-15m-compact-residence": {
+      "hash": "596d9c60186d1dffeac3e7784a020ada8bd3b443fbf5b83c973796b3c4ce7c83",
+      "triangles": 354,
+      "vertices": 1062,
+      "texture": [
+        87,
+        131
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 78,
+      "screenHeld": false
+    },
+    "18-back-phase68-radio-stacked-housing": {
+      "hash": "41bba6f0ba433af710b5678e74857f90aaa636fa4a93161836616d202054aa4b",
+      "triangles": 242,
+      "vertices": 726,
+      "texture": [
+        79,
+        84
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 23,
+      "screenHeld": false
+    },
+    "17-back-phase71-mid-height-housing": {
+      "hash": "158094e57659ec624fd9887bb618e29662a2dfb003d1e32c72f42a6a8103ddbc",
+      "triangles": 282,
+      "vertices": 846,
+      "texture": [
+        55,
+        109
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 29,
+      "screenHeld": false
+    },
+    "16-back-high-courtyard-15-6m-housing": {
+      "hash": "7eaf9797541505124380c2632bed6a0d73f360add27dd40fb4065d3b69ca7a49",
+      "triangles": 202,
+      "vertices": 606,
+      "texture": [
+        79,
+        136
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 40,
+      "screenHeld": false
+    },
+    "02-sw41-b-compact-41m-shaft": {
+      "hash": "b94a9aa0f0f5a248249a22e88383add6ccf4c16eec9f3873f84f7b32c2da92d7",
+      "triangles": 562,
+      "vertices": 1686,
+      "texture": [
+        82,
+        357
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 51,
+      "screenHeld": false
+    },
+    "04-sw29-a-29m-narrow-court-towers": {
+      "hash": "087a313304e4c60383caecd935582eeb6895083b096f978627522ab5eaff2c93",
+      "triangles": 282,
+      "vertices": 846,
+      "texture": [
+        80,
+        253
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 71,
+      "screenHeld": false
+    },
+    "01-sw41-a-broad-central-41m-occupied-towers": {
+      "hash": "9d9d022e3905ee974bd1e304834756f1f296a023a807d4013cd030d6ec05cc13",
+      "triangles": 522,
+      "vertices": 1566,
+      "texture": [
+        87,
+        357
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 66,
+      "screenHeld": false
+    },
+    "03-sw35-mid-35m-occupied-shaft": {
+      "hash": "9d8913cf7e2b760652662685b58c2371184100a4a573f36b9bc6ffb27cee3005",
+      "triangles": 642,
+      "vertices": 1926,
+      "texture": [
+        82,
+        305
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 63,
+      "screenHeld": false
+    },
+    "05-sw21-occupied-rectangular-tower": {
+      "hash": "e4c8da9c662f203d5b3f922b1cb7b403d0cd7f1f807d537a309ba28c79769ea4",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        58,
+        183
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 72,
+      "screenHeld": false
+    },
+    "11-cm68-deep-rectangular-court": {
+      "hash": "6ff141fd8e16b26ec5d5c7ee806e157d05a2480b9f61ec0ce85da5dbbedb75cd",
+      "triangles": 258,
+      "vertices": 774,
+      "texture": [
+        64,
+        131
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 87,
+      "screenHeld": false
+    },
+    "10-cm68-compact-tall-bridge-court": {
+      "hash": "c041b7b62db5354733c4b024ff0e9d1fd9f2a3d33a8ab5bf30d0588b3f7dfc41",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        62,
+        131
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 88,
+      "screenHeld": false
+    },
+    "08-mg72-tall-thin-bridge-spine": {
+      "hash": "f50f89d820722591000486970c29f1e5cff2510cceed7643ad38434fb63a2fbb",
+      "triangles": 122,
+      "vertices": 366,
+      "texture": [
+        87,
+        210
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 93,
+      "screenHeld": false
+    },
+    "09-mg72-tall-wider-service-wall": {
+      "hash": "ac511fbd89e7e1031810bd3818a556c7eb9606c0e944f6e1eb3be2783d2f0593",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        105,
+        207
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 97,
+      "screenHeld": false
+    },
+    "07-mg75-tall-broad-raised-block": {
+      "hash": "6933f8fb554ff761baadd2bc182242ebbdad6d6489b806a312deae14c0a96c36",
+      "triangles": 42,
+      "vertices": 126,
+      "texture": [
+        131,
+        114
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 102,
+      "screenHeld": false
+    },
+    "06-mg75-broad-low-raised-block": {
+      "hash": "0907d7756af49e2d0271dabfef562bc6a84875c45c9aa12c0756e889e9377a33",
+      "triangles": 162,
+      "vertices": 486,
+      "texture": [
+        122,
+        79
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 106,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 27,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

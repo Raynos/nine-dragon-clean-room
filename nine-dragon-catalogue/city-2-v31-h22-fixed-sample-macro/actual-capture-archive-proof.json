@@ -1,0 +1,45 @@
+{
+  "scope": "Independent verification of all named actual source raw native PNG hashes and gzip-lossless deterministic derived raw RGB hashes after archive/deduplication. GPU raw intermediate and all exact original geometry digest receipts retained; no whole-game or hardware-MSAA acceptance.",
+  "captures": [
+    {
+      "capture": "replay-first-fixed2-capture",
+      "actualFrames": 9,
+      "originalGPUBytesExact": 10893048,
+      "strictFixedSamplePass": true,
+      "rawNativeSize": [
+        1120,
+        700
+      ],
+      "derivedDisplaySize": [
+        560,
+        350
+      ],
+      "nativeSignificantPixels": 27387,
+      "derivedSignificantPixels": 8410,
+      "rawAndResolvedOffTargetPixels": 0,
+      "originalOwners": 90,
+      "sourceTriangles": 174549,
+      "losslessArchiveRawPNGAndResolvedRGBVerified": true
+    },
+    {
+      "capture": "golden-carp-fixed2-capture",
+      "actualFrames": 9,
+      "originalGPUBytesExact": 10496748,
+      "strictFixedSamplePass": true,
+      "rawNativeSize": [
+        1920,
+        1200
+      ],
+      "derivedDisplaySize": [
+        960,
+        600
+      ],
+      "nativeSignificantPixels": 88242,
+      "derivedSignificantPixels": 23676,
+      "rawAndResolvedOffTargetPixels": 0,
+      "originalOwners": 152,
+      "sourceTriangles": 186910,
+      "losslessArchiveRawPNGAndResolvedRGBVerified": true
+    }
+  ]
+}

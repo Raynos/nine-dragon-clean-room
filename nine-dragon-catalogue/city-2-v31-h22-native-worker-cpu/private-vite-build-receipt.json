@@ -1,0 +1,42 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "sourceModuleMatches": 39,
+  "compiledAssets": [
+    {
+      "path": "assets/index-DHYychb4.js",
+      "sha256": "8291717f4adebceabf6d6f3c04ceec4b9fbafc15ad7710f213ec1204e7cd260d",
+      "bytes": 1000313
+    },
+    {
+      "path": "assets/kai-C4L5ZMfm.woff2",
+      "sha256": "76c91029a856e3a1b2c190291e3449c8ba63360082fe7ad290ca765b1b1c0ce7",
+      "bytes": 56656
+    },
+    {
+      "path": "assets/signs-B8YP6-VA.css",
+      "sha256": "f9ed497b7ad9737d6a5680ff976307395e0856f1c77e9ba7d75e73c61a252fbf",
+      "bytes": 287
+    },
+    {
+      "path": "assets/song-B6EVntuw.woff2",
+      "sha256": "f21a71915a754fd3c9a840a4d7ab541a85516abe973952a46a8c46391ad425c8",
+      "bytes": 160624
+    },
+    {
+      "path": "index.html",
+      "sha256": "e678ec7f2eb6274a5812a607f36f0f76efddfd72eb1fb3aa08f7479b905c3e85",
+      "bytes": 406
+    },
+    {
+      "path": "source-modules.json",
+      "sha256": "a5e2e20ff4651885c8b30efff18fb727fed6c6ed0d13199eeea6c055456b75c3",
+      "bytes": 918
+    }
+  ],
+  "scope": "H22 separate CPU preflight build. Vite exact source symlink reused only immutable H21 source copy; each actual source blob rehashed. No GPU launch.",
+  "finalDataFile": {
+    "file": "whole-preview-data.json.gz",
+    "sha256": "640786135a0d14343ac47e50e2bec54581d7db12882ce18bb3f9395d2868a6bf",
+    "bytes": 2530939
+  }
+}

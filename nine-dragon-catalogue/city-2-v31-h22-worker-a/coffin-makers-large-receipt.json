@@ -1,0 +1,66 @@
+{
+  "source": "reaim/coffin-makers-large",
+  "exactSourceCamera": [
+    -84.51468335046641,
+    208.889484998911,
+    -170.4621290582049
+  ],
+  "target": [
+    -79.05194523365665,
+    94.52181164219468,
+    -182.7609475167447
+  ],
+  "fov": 52,
+  "sourceTriangles": 236649,
+  "contextCells": 32,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 2725,
+  "trialTargetVisiblePixels": 2724,
+  "stockVisibleOwnerFaces": 3,
+  "trialVisibleOwnerFaces": 3,
+  "exactGuardScreenPixels": 2170,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 2170,
+  "fullFrameSignificantChangePixels": 67,
+  "fullFrameSignificantChangePercent": 0.00654296875,
+  "recessGeomPixels": 62,
+  "visibleGeomPixelsByDesign": {
+    "14-back-broad-18m-residence": 0,
+    "19-back-phase68-12m-compact-residence": 0,
+    "13-ts68-18m-occupied-tower": 0,
+    "12-ts68-broad-21m-occupied-block": 0,
+    "15-back-15m-compact-residence": 0,
+    "18-back-phase68-radio-stacked-housing": 0,
+    "17-back-phase71-mid-height-housing": 0,
+    "16-back-high-courtyard-15-6m-housing": 0,
+    "02-sw41-b-compact-41m-shaft": 0,
+    "04-sw29-a-29m-narrow-court-towers": 0,
+    "01-sw41-a-broad-central-41m-occupied-towers": 0,
+    "03-sw35-mid-35m-occupied-shaft": 0,
+    "05-sw21-occupied-rectangular-tower": 0,
+    "20-back-phase72-broader-8-6m-house": 0,
+    "11-cm68-deep-rectangular-court": 6,
+    "10-cm68-compact-tall-bridge-court": 56,
+    "08-mg72-tall-thin-bridge-spine": 0,
+    "09-mg72-tall-wider-service-wall": 0,
+    "07-mg75-tall-broad-raised-block": 0,
+    "06-mg75-broad-low-raised-block": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "85": 68,
+    "89": 706,
+    "91": 1951
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "85": 68,
+    "89": 706,
+    "91": 1950
+  },
+  "occlusionTransitionPixels": 1,
+  "offTargetNativePositionAndRGBBitExactPixels": 1021275,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched same exact authored source eye / reaim target only, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

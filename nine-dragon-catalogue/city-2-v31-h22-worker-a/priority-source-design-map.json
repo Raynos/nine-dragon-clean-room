@@ -1,0 +1,1368 @@
+{
+  "scope": "Planning-only, provisional 20 genuine architectural intentions; count complete GLB families only after fitting and final proof. Repeated owner instances share family definition and exact current physical constraints; no geometry built.",
+  "owners": [
+    {
+      "piece": "17653",
+      "source": {
+        "cell": "6,1,7",
+        "center": [
+          160.093,
+          84.5,
+          206.732
+        ],
+        "far": true,
+        "group": "1905",
+        "half": [
+          4.9635,
+          20.5,
+          4.9635
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "a097e19289f043119b1e32b78abb00747e576cb1bb1bf575c57a4a1c5407c96f",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 41
+        },
+        "phone": true,
+        "piece": "17653",
+        "pieceIndex": 17473,
+        "rot": {
+          "w": 0.9997267309830092,
+          "x": 0,
+          "y": -0.023376555734879127,
+          "z": 0
+        },
+        "row": 254249,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 5070,
+      "stockUprightM2": 1628.028,
+      "exactClosedGuardCount": 141,
+      "familyPlan": 1,
+      "familyDescription": "SW41-A broad central 41m occupied towers",
+      "geometryIntention": "paired full-height opaque pilaster channels and phase-aligned stepped bearing bands; repeated silhouette from common source route",
+      "provisionalMaxInwardM": 0.32,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17631",
+      "source": {
+        "cell": "5,1,7",
+        "center": [
+          118.56,
+          78.5,
+          206.91
+        ],
+        "far": true,
+        "group": "1894",
+        "half": [
+          4.544,
+          14.5,
+          4.544
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "190e8d264e5b5b00fc00de01d6460ac6615bd5ce3f6617ba8eb9b5f0406760a1",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 125
+        },
+        "phone": true,
+        "piece": "17631",
+        "pieceIndex": 17451,
+        "rot": {
+          "w": 0.9996591500351959,
+          "x": 0,
+          "y": 0.0261071589972882,
+          "z": 0
+        },
+        "row": 254227,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 2380,
+      "stockUprightM2": 1054.208,
+      "exactClosedGuardCount": 90,
+      "familyPlan": 4,
+      "familyDescription": "SW29-A 29m narrow court towers",
+      "geometryIntention": "low/mid/crown opaque recessed channel hierarchy, source setback protected",
+      "provisionalMaxInwardM": 0.27,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17643",
+      "source": {
+        "cell": "6,1,7",
+        "center": [
+          143.899,
+          78.5,
+          193.438
+        ],
+        "far": true,
+        "group": "1900",
+        "half": [
+          4.478,
+          14.5,
+          4.478
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "837a339aa0ce8d0e0feb6f660ecc315337452f8301989aa62f302456008ec6a4",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 140
+        },
+        "phone": true,
+        "piece": "17643",
+        "pieceIndex": 17463,
+        "rot": {
+          "w": 0.9999991659576206,
+          "x": 0,
+          "y": 0.001291543287408405,
+          "z": 0
+        },
+        "row": 254239,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 2325,
+      "stockUprightM2": 1038.896,
+      "exactClosedGuardCount": 99,
+      "familyPlan": 4,
+      "familyDescription": "SW29-A 29m narrow court towers",
+      "geometryIntention": "low/mid/crown opaque recessed channel hierarchy, source setback protected",
+      "provisionalMaxInwardM": 0.27,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17647",
+      "source": {
+        "cell": "6,1,7",
+        "center": [
+          144.411,
+          84.5,
+          223.038
+        ],
+        "far": true,
+        "group": "1902",
+        "half": [
+          4.81,
+          20.5,
+          4.81
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "35fc46ff1ff23a7d9d54e4aff2aa410f6e65e1a1801bf5d2eae03b19a3e71da4",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 125
+        },
+        "phone": true,
+        "piece": "17647",
+        "pieceIndex": 17467,
+        "rot": {
+          "w": 0.9999983998070434,
+          "x": 0,
+          "y": -0.0017889615290656974,
+          "z": 0
+        },
+        "row": 254243,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 2003,
+      "stockUprightM2": 1577.68,
+      "exactClosedGuardCount": 126,
+      "familyPlan": 1,
+      "familyDescription": "SW41-A broad central 41m occupied towers",
+      "geometryIntention": "paired full-height opaque pilaster channels and phase-aligned stepped bearing bands; repeated silhouette from common source route",
+      "provisionalMaxInwardM": 0.32,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "21573",
+      "source": {
+        "cell": "7,6,0",
+        "center": [
+          221,
+          400.3,
+          -205
+        ],
+        "far": true,
+        "group": "2628",
+        "half": [
+          7,
+          4.5,
+          6.5
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "a220325b386946fd60b1b86cba91e204f301991032b3c222ac58f018cdf7afd1",
+        "near": false,
+        "paint": {
+          "as": 75,
+          "pitch": 2.9,
+          "tint": 180
+        },
+        "phone": true,
+        "piece": "21573",
+        "pieceIndex": 21430,
+        "rot": {
+          "w": 0.7313537016191705,
+          "x": 0,
+          "y": -0.6819983600624985,
+          "z": 0
+        },
+        "row": 260215,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 1715,
+      "stockUprightM2": 486.0,
+      "exactClosedGuardCount": 48,
+      "familyPlan": 6,
+      "familyDescription": "MG75 broad low raised block",
+      "geometryIntention": "phase75 broad opaque bearing belts and long horizontal cassette groups",
+      "provisionalMaxInwardM": 0.25,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "21350",
+      "source": {
+        "cell": "6,6,0",
+        "center": [
+          186.014,
+          407.05,
+          -220.844
+        ],
+        "far": true,
+        "group": "2595",
+        "half": [
+          2.55,
+          12.05,
+          5
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "2e9edc30c004222453317364fc2f2bea05bdbce8b198d55a604d29f5c2a25d96",
+        "near": false,
+        "paint": {
+          "as": 72,
+          "pitch": 2.9,
+          "tint": 111
+        },
+        "phone": true,
+        "piece": "21350",
+        "pieceIndex": 21205,
+        "rot": {
+          "w": 0.7627417007606621,
+          "x": 0,
+          "y": 0.6467032533710749,
+          "z": 0
+        },
+        "row": 259938,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 1699,
+      "stockUprightM2": 727.82,
+      "exactClosedGuardCount": 72,
+      "familyPlan": 8,
+      "familyDescription": "MG72 tall thin bridge spine",
+      "geometryIntention": "24.1m phase72 vertical lamella recess, narrow side preserves all source facilities",
+      "provisionalMaxInwardM": 0.24,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17565",
+      "source": {
+        "cell": "3,1,2",
+        "center": [
+          -15.223000000000003,
+          71.5,
+          -88.056
+        ],
+        "far": true,
+        "group": "1861",
+        "half": [
+          3.654000000000001,
+          7.5,
+          3.5305000000000035
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "603f2a1d0f41a95851b776d7c5ea8c0da05293dee8e8ec030baf25c5b14995c2",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 51
+        },
+        "phone": true,
+        "piece": "17565",
+        "pieceIndex": 17385,
+        "rot": null,
+        "row": 254161,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 1496,
+      "stockUprightM2": 431.07,
+      "exactClosedGuardCount": 50,
+      "familyPlan": 10,
+      "familyDescription": "CM68 compact tall bridge court",
+      "geometryIntention": "phase68 compact shaft with grouped recessed belt and tall side wall panels",
+      "provisionalMaxInwardM": 0.23,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "19455",
+      "source": {
+        "cell": "5,1,7",
+        "center": [
+          102.128,
+          74.5,
+          201.743
+        ],
+        "far": true,
+        "group": "2073",
+        "half": [
+          4.18,
+          10.5,
+          3.3235
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "6ba2a40956740d52fde70507e9ec2c69033d4c8199e0ea40fc51639dee9ebac2",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 108
+        },
+        "phone": true,
+        "piece": "19455",
+        "pieceIndex": 19273,
+        "rot": {
+          "w": 0.9996573249755573,
+          "x": 0,
+          "y": 0.026176948307873153,
+          "z": 0
+        },
+        "row": 257143,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 1462,
+      "stockUprightM2": 630.294,
+      "exactClosedGuardCount": 54,
+      "familyPlan": 5,
+      "familyDescription": "SW21 occupied rectangular tower",
+      "geometryIntention": "double jamb weather screen on existing broad opaque side strips; never overwrite terrace windows",
+      "provisionalMaxInwardM": 0.24,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "21569",
+      "source": {
+        "cell": "7,6,0",
+        "center": [
+          219,
+          402.3,
+          -232
+        ],
+        "far": true,
+        "group": "2626",
+        "half": [
+          7.5,
+          6.5,
+          6
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "931bdf58e8c87e85cbf6ec14d33109247da293870a847577cd10139ff94ac386",
+        "near": false,
+        "paint": {
+          "as": 75,
+          "pitch": 2.9,
+          "tint": 180
+        },
+        "phone": true,
+        "piece": "21569",
+        "pieceIndex": 21426,
+        "rot": {
+          "w": 0.6819983600624985,
+          "x": 0,
+          "y": -0.7313537016191705,
+          "z": 0
+        },
+        "row": 260211,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 1267,
+      "stockUprightM2": 702.0,
+      "exactClosedGuardCount": 72,
+      "familyPlan": 7,
+      "familyDescription": "MG75 tall broad raised block",
+      "geometryIntention": "phase75 multi-tier broad lower apron recesses and paired horizontal spandrel coffers",
+      "provisionalMaxInwardM": 0.27,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17651",
+      "source": {
+        "cell": "6,1,7",
+        "center": [
+          157.351,
+          81.5,
+          192.951
+        ],
+        "far": true,
+        "group": "1904",
+        "half": [
+          4.687,
+          17.5,
+          4.687
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "0675ee657c7ce444312b0a8052ac7a44aeb211077e94c782bb6783c2a6f42df2",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 121
+        },
+        "phone": true,
+        "piece": "17651",
+        "pieceIndex": 17471,
+        "rot": {
+          "w": 0.9976503233239691,
+          "x": 0,
+          "y": -0.06851154918391526,
+          "z": 0
+        },
+        "row": 254247,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 1016,
+      "stockUprightM2": 1312.36,
+      "exactClosedGuardCount": 106,
+      "familyPlan": 3,
+      "familyDescription": "SW35 mid 35m occupied shaft",
+      "geometryIntention": "three-section restrained tier collar and double vertical service channels",
+      "provisionalMaxInwardM": 0.29,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17639",
+      "source": {
+        "cell": "6,1,7",
+        "center": [
+          130.551,
+          84.5,
+          220.721
+        ],
+        "far": true,
+        "group": "1898",
+        "half": [
+          4.6855,
+          20.5,
+          4.6855
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "30bdc63972eef4ad887527d6eaf87bd0239499318afe8831dc6dedb52c676fd7",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 121
+        },
+        "phone": true,
+        "piece": "17639",
+        "pieceIndex": 17459,
+        "rot": {
+          "w": 0.9991579192403948,
+          "x": 0,
+          "y": -0.04102989665115998,
+          "z": 0
+        },
+        "row": 254235,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 532,
+      "stockUprightM2": 1536.844,
+      "exactClosedGuardCount": 117,
+      "familyPlan": 2,
+      "familyDescription": "SW41-B compact 41m shaft",
+      "geometryIntention": "tall narrow inset rain-screen coffers with vertical terminal jamb rhythm, preserve source apertures",
+      "provisionalMaxInwardM": 0.3,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17477",
+      "source": {
+        "cell": "4,1,3",
+        "center": [
+          14.757,
+          74.5,
+          -59.084
+        ],
+        "far": true,
+        "group": "1817",
+        "half": [
+          5.7170000000000005,
+          10.5,
+          3.886000000000003
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "da645ebad4385edd46aaae8f92e7f93e38042e2971656ef6259cb98c7ac3ac7c",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 111
+        },
+        "phone": true,
+        "piece": "17477",
+        "pieceIndex": 17298,
+        "rot": null,
+        "row": 254074,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 485,
+      "stockUprightM2": 806.652,
+      "exactClosedGuardCount": 72,
+      "familyPlan": 12,
+      "familyDescription": "TS68 broad 21m occupied block",
+      "geometryIntention": "21m phase68 broad-height residential wall with twin vertical fields and long weather belt",
+      "provisionalMaxInwardM": 0.28,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17583",
+      "source": {
+        "cell": "3,1,3",
+        "center": [
+          -3.428,
+          73,
+          -60.676
+        ],
+        "far": true,
+        "group": "1870",
+        "half": [
+          4.7955,
+          9,
+          4.1235
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "ec98ee84a6b6df9f61fdca404ebb823a819dc91b393ce13de1ac46ad966a2bcd",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 123
+        },
+        "phone": true,
+        "piece": "17583",
+        "pieceIndex": 17403,
+        "rot": {
+          "w": 0.9993908270190958,
+          "x": 0,
+          "y": 0.03489949670250097,
+          "z": 0
+        },
+        "row": 254179,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 450,
+      "stockUprightM2": 642.168,
+      "exactClosedGuardCount": 67,
+      "familyPlan": 13,
+      "familyDescription": "TS68 18m occupied tower",
+      "geometryIntention": "18m phase68 broad court, tiered inset connected bays with guard seam margin",
+      "provisionalMaxInwardM": 0.26,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "21352",
+      "source": {
+        "cell": "7,6,0",
+        "center": [
+          208.902,
+          406.85,
+          -217.049
+        ],
+        "far": true,
+        "group": "2596",
+        "half": [
+          1.95,
+          11.85,
+          6
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "295290cfad76b1fc80ade5e613c929c5fd83120b534a8217d8797febb07b7f9c",
+        "near": false,
+        "paint": {
+          "as": 72,
+          "pitch": 2.9,
+          "tint": 51
+        },
+        "phone": true,
+        "piece": "21352",
+        "pieceIndex": 21207,
+        "rot": {
+          "w": 0.7627417007606621,
+          "x": 0,
+          "y": 0.6467032533710749,
+          "z": 0
+        },
+        "row": 259940,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 352,
+      "stockUprightM2": 753.66,
+      "exactClosedGuardCount": 68,
+      "familyPlan": 9,
+      "familyDescription": "MG72 tall wider service wall",
+      "geometryIntention": "23.7m phase72 side-wall service bands with wider nested channel profiles, broad wall stock top exact",
+      "provisionalMaxInwardM": 0.24,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17469",
+      "source": {
+        "cell": "3,1,2",
+        "center": [
+          -6.925,
+          71.5,
+          -99.902
+        ],
+        "far": true,
+        "group": "1813",
+        "half": [
+          3.668,
+          7.5,
+          3.725
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "fb083339b4258dfb3558ba5dc42d69b45fcfa3da55afacb5ac2e3079a35814d2",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 52
+        },
+        "phone": true,
+        "piece": "17469",
+        "pieceIndex": 17290,
+        "rot": {
+          "w": 0.9993908270190958,
+          "x": 0,
+          "y": 0.03489949670250097,
+          "z": 0
+        },
+        "row": 254066,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "large alternative stock visible",
+      "maxFreshStockWallPixels": 36,
+      "stockUprightM2": 443.58,
+      "exactClosedGuardCount": 57,
+      "familyPlan": 11,
+      "familyDescription": "CM68 deep rectangular court",
+      "geometryIntention": "phase68 broad compact housing, shallow horizontal bearing spandrel recess",
+      "provisionalMaxInwardM": 0.2,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17637",
+      "source": {
+        "cell": "6,1,7",
+        "center": [
+          130.844,
+          84.5,
+          207.585
+        ],
+        "far": true,
+        "group": "1897",
+        "half": [
+          4.3995,
+          20.5,
+          4.3995
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "cd82514bd506390dfda3ff53409707181c74b7c5dc9d6b52150bc3028d320c31",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 125
+        },
+        "phone": true,
+        "piece": "17637",
+        "pieceIndex": 17457,
+        "rot": {
+          "w": 0.9999613114002183,
+          "x": 0,
+          "y": 0.008796345988859365,
+          "z": 0
+        },
+        "row": 254233,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary ordinal 128 visible 41m tower",
+      "maxFreshStockWallPixels": 3408,
+      "stockUprightM2": 1443.036,
+      "exactClosedGuardCount": 138,
+      "familyPlan": 2,
+      "familyDescription": "SW41-B compact 41m shaft",
+      "geometryIntention": "tall narrow inset rain-screen coffers with vertical terminal jamb rhythm, preserve source apertures",
+      "provisionalMaxInwardM": 0.3,
+      "priorityTier": "major visible source"
+    },
+    {
+      "piece": "17511",
+      "source": {
+        "cell": "5,1,4",
+        "center": [
+          121.121,
+          73,
+          63.154
+        ],
+        "far": true,
+        "group": "1834",
+        "half": [
+          5.7835,
+          9,
+          4.641
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "95dc969675ca1e2fc2140abfd1064310c8ec97a7f04dfd9cc7e908716a18de40",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 52
+        },
+        "phone": true,
+        "piece": "17511",
+        "pieceIndex": 17331,
+        "rot": {
+          "w": 0.996917333733128,
+          "x": 0,
+          "y": 0.07845909572784494,
+          "z": 0
+        },
+        "row": 254107,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 22,
+      "stockUprightM2": 750.564,
+      "exactClosedGuardCount": 68,
+      "familyPlan": 14,
+      "familyDescription": "BACK broad 18m residence",
+      "geometryIntention": "existing wide profile deep opaque pier channels and lower gallery cassette",
+      "provisionalMaxInwardM": 0.26,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "17589",
+      "source": {
+        "cell": "3,1,1",
+        "center": [
+          -61.946,
+          71.5,
+          -180.511
+        ],
+        "far": true,
+        "group": "1873",
+        "half": [
+          3.26,
+          7.5,
+          3.9055
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "89ff776bb8e7c11abdd6aa937b328795d18e50527b00eafb110ecfaf894ecf07",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 51
+        },
+        "phone": true,
+        "piece": "17589",
+        "pieceIndex": 17409,
+        "rot": {
+          "w": 0.996917333733128,
+          "x": 0,
+          "y": 0.07845909572784494,
+          "z": 0
+        },
+        "row": 254185,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 21,
+      "stockUprightM2": 429.93,
+      "exactClosedGuardCount": 42,
+      "familyPlan": 15,
+      "familyDescription": "BACK 15m compact residence",
+      "geometryIntention": "existing phase68 15m housing, opposed narrow jamb recess bank and source collar",
+      "provisionalMaxInwardM": 0.24,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "3423",
+      "source": {
+        "cell": "3,4,7",
+        "center": [
+          -29,
+          257.8,
+          213.4
+        ],
+        "far": true,
+        "group": "487",
+        "half": [
+          4.5,
+          7.8,
+          4.5
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "e61d1e38eaec04af1e8c31c476be75036565f186e9417cdcc527da1ecef4de17",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 111
+        },
+        "phone": true,
+        "piece": "3423",
+        "pieceIndex": 3347,
+        "rot": {
+          "w": 0.7071067811865476,
+          "x": 0,
+          "y": 0.7071067811865475,
+          "z": 0
+        },
+        "row": 238218,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 12,
+      "stockUprightM2": 561.6,
+      "exactClosedGuardCount": 45,
+      "familyPlan": 16,
+      "familyDescription": "BACK high courtyard 15.6m housing",
+      "geometryIntention": "existing tall radio courtyard source, source-safe paired vertical channels",
+      "provisionalMaxInwardM": 0.24,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "19496",
+      "source": {
+        "cell": "4,5,2",
+        "center": [
+          58.605,
+          344,
+          -67.4
+        ],
+        "far": true,
+        "group": "2113",
+        "half": [
+          3.575,
+          6.25,
+          3.15
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "88e6de74052a69b1bd0bde8889923645216102aeb0c7027de96f2ef7f95df827",
+        "near": false,
+        "paint": {
+          "as": 71,
+          "pitch": 2.9,
+          "tint": 52
+        },
+        "phone": true,
+        "piece": "19496",
+        "pieceIndex": 19311,
+        "rot": {
+          "w": 6.123233995736766e-17,
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "row": 257181,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 19,
+      "stockUprightM2": 336.25,
+      "exactClosedGuardCount": 20,
+      "familyPlan": 17,
+      "familyDescription": "BACK phase71 mid-height housing",
+      "geometryIntention": "existing phase71 shifted floor rhythm, guarded narrow weather field cassettes",
+      "provisionalMaxInwardM": 0.2,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "19419",
+      "source": {
+        "cell": "1,1,7",
+        "center": [
+          -176.723,
+          71.5,
+          202.091
+        ],
+        "far": true,
+        "group": "2055",
+        "half": [
+          4.988,
+          7.5,
+          3.821
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "3843202c2c7e7b5d8736fead2cb29fb82857d47a5030ee4f11831a3370de022f",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 140
+        },
+        "phone": true,
+        "piece": "19419",
+        "pieceIndex": 19237,
+        "rot": {
+          "w": 0.9996573249755573,
+          "x": 0,
+          "y": 0.026176948307873153,
+          "z": 0
+        },
+        "row": 257107,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 7,
+      "stockUprightM2": 528.54,
+      "exactClosedGuardCount": 35,
+      "familyPlan": 15,
+      "familyDescription": "BACK 15m compact residence",
+      "geometryIntention": "existing phase68 15m housing, opposed narrow jamb recess bank and source collar",
+      "provisionalMaxInwardM": 0.24,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "3402",
+      "source": {
+        "cell": "3,4,6",
+        "center": [
+          -10.6,
+          256.3,
+          155.8
+        ],
+        "far": true,
+        "group": "466",
+        "half": [
+          4.6,
+          6.3,
+          4.5
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "c83cf1e5032793aad33555e5b8b1005d4b09549109a2bd10c1aa5bdfc90080d0",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 119
+        },
+        "phone": true,
+        "piece": "3402",
+        "pieceIndex": 3330,
+        "rot": {
+          "w": 0.7071067811865476,
+          "x": 0,
+          "y": -0.7071067811865475,
+          "z": 0
+        },
+        "row": 238201,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 8,
+      "stockUprightM2": 458.64,
+      "exactClosedGuardCount": 35,
+      "familyPlan": 18,
+      "familyDescription": "BACK phase68 radio stacked housing",
+      "geometryIntention": "existing broad courtyard modules, grouped larger horizontal source-safe recess pockets without new openings",
+      "provisionalMaxInwardM": 0.22,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "17557",
+      "source": {
+        "cell": "5,1,4",
+        "center": [
+          107.485,
+          70,
+          40.971
+        ],
+        "far": true,
+        "group": "1857",
+        "half": [
+          4.742999999999995,
+          6,
+          3.2730000000000032
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "fc7d85f915b4471ed548e1ceeac9c0d31b6b899e99f881f5451cdbf2ae87cc65",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 51
+        },
+        "phone": true,
+        "piece": "17557",
+        "pieceIndex": 17377,
+        "rot": null,
+        "row": 254153,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 9,
+      "stockUprightM2": 384.768,
+      "exactClosedGuardCount": 20,
+      "familyPlan": 19,
+      "familyDescription": "BACK phase68 12m compact residence",
+      "geometryIntention": "small tall-shaped occupied block, distinct dual deep jamb profile",
+      "provisionalMaxInwardM": 0.21,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "16973",
+      "source": {
+        "cell": "2,1,7",
+        "center": [
+          -121.077,
+          69.3,
+          221.075
+        ],
+        "far": true,
+        "group": "1719",
+        "half": [
+          3.6,
+          4.3,
+          3.1
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "5b37f23e597f16272b3c0b3a78dfdd6bd87b98413124eabee08cdccb3b2788c6",
+        "near": false,
+        "paint": {
+          "as": 72,
+          "pitch": 2.9,
+          "tint": 111
+        },
+        "phone": true,
+        "piece": "16973",
+        "pieceIndex": 16812,
+        "rot": {
+          "w": 0.5524317259122449,
+          "x": 0,
+          "y": -0.8335581492647159,
+          "z": 0
+        },
+        "row": 253510,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 24,
+      "stockUprightM2": 230.48,
+      "exactClosedGuardCount": 20,
+      "familyPlan": 20,
+      "familyDescription": "BACK phase72 broader 8.6m house",
+      "geometryIntention": "phase72 wide house, shallow two-bay inset masonry ridge; only if exact visibility coverage warrants",
+      "provisionalMaxInwardM": 0.16,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "3408",
+      "source": {
+        "cell": "3,3,6",
+        "center": [
+          -29,
+          254.8,
+          175
+        ],
+        "far": true,
+        "group": "472",
+        "half": [
+          4.5,
+          4.8,
+          4.5
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "f54325b7625655a3116068351f971bbb4c85a96fef65cda86e7242b744602301",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 52
+        },
+        "phone": true,
+        "piece": "3408",
+        "pieceIndex": 3333,
+        "rot": {
+          "w": 0.7071067811865476,
+          "x": 0,
+          "y": 0.7071067811865475,
+          "z": 0
+        },
+        "row": 238204,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 7,
+      "stockUprightM2": 345.6,
+      "exactClosedGuardCount": 19,
+      "familyPlan": 18,
+      "familyDescription": "BACK phase68 radio stacked housing",
+      "geometryIntention": "existing broad courtyard modules, grouped larger horizontal source-safe recess pockets without new openings",
+      "provisionalMaxInwardM": 0.22,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "3414",
+      "source": {
+        "cell": "3,3,7",
+        "center": [
+          -10.6,
+          254.8,
+          194.2
+        ],
+        "far": true,
+        "group": "478",
+        "half": [
+          4.6,
+          4.8,
+          4.5
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "91b8ec7d00e703b6b38d4d173d059f6036d7e28bd9d634f6c5a161cac915a388",
+        "near": false,
+        "paint": {
+          "as": 68,
+          "pitch": 2.9,
+          "tint": 111
+        },
+        "phone": true,
+        "piece": "3414",
+        "pieceIndex": 3339,
+        "rot": {
+          "w": 0.7071067811865476,
+          "x": 0,
+          "y": -0.7071067811865475,
+          "z": 0
+        },
+        "row": 238210,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 5,
+      "stockUprightM2": 349.44,
+      "exactClosedGuardCount": 24,
+      "familyPlan": 18,
+      "familyDescription": "BACK phase68 radio stacked housing",
+      "geometryIntention": "existing broad courtyard modules, grouped larger horizontal source-safe recess pockets without new openings",
+      "provisionalMaxInwardM": 0.22,
+      "priorityTier": "lower visibility fallback"
+    },
+    {
+      "piece": "19495",
+      "source": {
+        "cell": "4,5,2",
+        "center": [
+          50.325,
+          342.5,
+          -67.4
+        ],
+        "far": true,
+        "group": "2112",
+        "half": [
+          2.675,
+          4.75,
+          3.15
+        ],
+        "hull": false,
+        "inside": false,
+        "nativeMeshHash": "1b8b34c722c1fce6b1fb3496ece3dd88e81867b53615b1e7995b703340a64af2",
+        "near": false,
+        "paint": {
+          "as": 71,
+          "pitch": 2.9,
+          "tint": 51
+        },
+        "phone": true,
+        "piece": "19495",
+        "pieceIndex": 19310,
+        "rot": {
+          "w": 6.123233995736766e-17,
+          "x": 0,
+          "y": 1,
+          "z": 0
+        },
+        "row": 257180,
+        "since": null,
+        "staticSkyline": false,
+        "was": null,
+        "shape": "homes",
+        "kind": "shell"
+      },
+      "origin": "primary broad existing source backup",
+      "maxFreshStockWallPixels": 10,
+      "stockUprightM2": 221.35,
+      "exactClosedGuardCount": 19,
+      "familyPlan": 17,
+      "familyDescription": "BACK phase71 mid-height housing",
+      "geometryIntention": "existing phase71 shifted floor rhythm, guarded narrow weather field cassettes",
+      "provisionalMaxInwardM": 0.2,
+      "priorityTier": "lower visibility fallback"
+    }
+  ],
+  "familyPlanCount": 20
+}

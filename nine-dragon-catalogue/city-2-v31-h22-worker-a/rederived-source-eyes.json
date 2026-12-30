@@ -1,0 +1,557 @@
+[
+  {
+    "id": "golden/bridges",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      -55,
+      150,
+      60
+    ],
+    "target": [
+      -40,
+      140,
+      -120
+    ],
+    "fov": 54
+  },
+  {
+    "id": "golden/from-the-temple",
+    "kind": "authored fixed source lens",
+    "hero": {
+      "x": 10,
+      "y": 256.5,
+      "z": 132
+    },
+    "eye": [
+      14.1,
+      260.8,
+      142.1
+    ],
+    "target": [
+      3.552196569138051,
+      258.848342004817,
+      125.21998596405396
+    ],
+    "fov": 52
+  },
+  {
+    "id": "golden/masks",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "mask-yard/gorge",
+    "feet": {
+      "x": 127.4,
+      "y": 192.10000000000002,
+      "z": -1.1
+    },
+    "headingDegrees": 315,
+    "requestedPitch": 0,
+    "zoom": 1.05,
+    "actualPitch": 0,
+    "actualYaw": 8.63937979737193,
+    "eyes": [
+      130.1541809127216,
+      193.60000000000002,
+      -4.730993321392918
+    ],
+    "target": [
+      116.01204528899065,
+      193.60000000000002,
+      9.411142302338014
+    ],
+    "arm": 4.515,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "5,2,3",
+      "5,2,4",
+      "5,3,3",
+      "5,3,4",
+      "6,2,3",
+      "6,2,4",
+      "6,3,3",
+      "6,3,4"
+    ],
+    "stockSolids": 10662,
+    "fov": 52
+  },
+  {
+    "id": "golden/moon-gate",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "cloud-gardens/gate",
+    "feet": {
+      "x": 209.6,
+      "y": 412.05,
+      "z": -123.77
+    },
+    "headingDegrees": 90,
+    "requestedPitch": -2,
+    "zoom": 1.7,
+    "actualPitch": -0.03490658503988659,
+    "actualYaw": 4.71238898038469,
+    "eyes": [
+      202.22304977968983,
+      413.8076087781956,
+      -123.14999999999999
+    ],
+    "target": [
+      222.21086632007174,
+      413.10961884414553,
+      -123.14999999999999
+    ],
+    "arm": 7.381446798259641,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,6,1",
+      "6,6,2",
+      "7,6,1",
+      "7,6,2"
+    ],
+    "stockSolids": 4354,
+    "fov": 52
+  },
+  {
+    "id": "golden/square-from-above",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      -26,
+      282,
+      60
+    ],
+    "target": [
+      6,
+      250,
+      112
+    ],
+    "fov": 54
+  },
+  {
+    "id": "golden/tea-hill",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "tea-terraces/stop",
+    "feet": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "headingDegrees": -90,
+    "requestedPitch": -4,
+    "zoom": 1.7,
+    "actualPitch": -0.06981317007977318,
+    "actualYaw": 1.5707963267948966,
+    "eyes": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      224.1382747236857,
+      422.6747581016009,
+      -15.463199626680549
+    ],
+    "arm": 7.452893596519277,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "7,6,3",
+      "7,6,4"
+    ],
+    "stockSolids": 1332,
+    "fov": 52
+  },
+  {
+    "id": "golden/whole-city",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      0,
+      235,
+      0
+    ],
+    "fov": 46
+  },
+  {
+    "id": "zone/bird-market",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "bird-market/stop",
+    "feet": {
+      "x": 192.4,
+      "y": 124.08,
+      "z": 191.4
+    },
+    "headingDegrees": 45,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.9269908169872414,
+    "eyes": [
+      187.7378709417951,
+      126.419484998911,
+      187.6146833504664
+    ],
+    "target": [
+      201.74237627378852,
+      123.6360229797097,
+      201.61918868245982
+    ],
+    "arm": 6.031948653295327,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,1,6",
+      "6,1,7",
+      "6,2,6",
+      "7,1,6",
+      "7,1,7",
+      "7,2,6",
+      "7,2,7"
+    ],
+    "stockSolids": 16688,
+    "fov": 52
+  },
+  {
+    "id": "zone/coffin-makers",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "coffin-wall/stop",
+    "feet": {
+      "x": -88.3,
+      "y": 206.55,
+      "z": -165.8
+    },
+    "headingDegrees": 315,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 8.63937979737193,
+    "eyes": [
+      -84.51468335046641,
+      208.889484998911,
+      -170.4621290582049
+    ],
+    "target": [
+      -98.51918868245984,
+      206.1060229797097,
+      -156.45762372621152
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "2,2,1",
+      "2,3,1"
+    ],
+    "stockSolids": 5787,
+    "fov": 52
+  },
+  {
+    "id": "zone/drowned-market",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "drowned-market/stair-east",
+    "feet": {
+      "x": 139.4,
+      "y": 64.25,
+      "z": 140
+    },
+    "headingDegrees": 270,
+    "requestedPitch": -4,
+    "zoom": 1.35,
+    "actualPitch": -0.06981317007977318,
+    "actualYaw": 7.853981633974483,
+    "eyes": [
+      145.30405722064944,
+      66.16285189897208,
+      139.38
+    ],
+    "target": [
+      125.35277621545296,
+      64.76772242408957,
+      139.38
+    ],
+    "arm": 5.918474326647662,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "5,0,5",
+      "5,0,6",
+      "5,1,5",
+      "5,1,6",
+      "6,0,5",
+      "6,0,6",
+      "6,1,5",
+      "6,1,6"
+    ],
+    "stockSolids": 7976,
+    "fov": 52
+  },
+  {
+    "id": "zone/floating-market",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "floating-market/stop",
+    "feet": {
+      "x": -34.2,
+      "y": 64.08,
+      "z": -76.7
+    },
+    "headingDegrees": 119.99999999999999,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 5.235987755982988,
+    "eyes": [
+      -38.3473888342063,
+      66.30335076137531,
+      -73.58967196728217
+    ],
+    "target": [
+      -21.195442752471195,
+      63.519888742174004,
+      -83.49235265469787
+    ],
+    "arm": 5.1974801521946254,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "3,0,2",
+      "3,0,3",
+      "3,1,2",
+      "3,1,3"
+    ],
+    "stockSolids": 3792,
+    "fov": 52
+  },
+  {
+    "id": "zone/foundry",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "foundry/stop",
+    "feet": {
+      "x": -62.2859847857728,
+      "y": 65.08,
+      "z": 109.65240849123951
+    },
+    "headingDegrees": 0,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.141592653589793,
+    "eyes": [
+      -62.905984785772795,
+      67.419484998911,
+      103.67916234759244
+    ],
+    "target": [
+      -62.905984785772795,
+      64.6360229797097,
+      123.48452372242384
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "2,0,5",
+      "2,1,5",
+      "3,0,5",
+      "3,1,5"
+    ],
+    "stockSolids": 4484,
+    "fov": 52
+  },
+  {
+    "id": "zone/mask-yard",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "mask-yard/stop",
+    "feet": {
+      "x": 133,
+      "y": 192.10000000000002,
+      "z": -2.2
+    },
+    "headingDegrees": 318,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 8.69173967493176,
+    "eyes": [
+      136.5361320222333,
+      194.439484998911,
+      -7.053847938896615
+    ],
+    "target": [
+      123.28375855633602,
+      191.65602297970972,
+      7.664403883519183
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "5,2,3",
+      "5,2,4",
+      "5,3,3",
+      "5,3,4",
+      "6,2,3",
+      "6,2,4",
+      "6,3,3",
+      "6,3,4"
+    ],
+    "stockSolids": 10662,
+    "fov": 52
+  },
+  {
+    "id": "zone/scrap-yard",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "scrap-yard/top",
+    "feet": {
+      "x": -126,
+      "y": 74.28,
+      "z": 121.5
+    },
+    "headingDegrees": 45,
+    "requestedPitch": 0,
+    "zoom": 1.35,
+    "actualPitch": 0,
+    "actualYaw": 3.9269908169872414,
+    "eyes": [
+      -130.54316106912358,
+      75.78,
+      117.83365133954776
+    ],
+    "target": [
+      -116.40102544539263,
+      75.78,
+      131.97578696327872
+    ],
+    "arm": 5.805000000000001,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "1,0,5",
+      "1,0,6",
+      "1,1,5",
+      "1,1,6",
+      "2,0,5",
+      "2,0,6",
+      "2,1,5",
+      "2,1,6"
+    ],
+    "stockSolids": 12484,
+    "fov": 52
+  },
+  {
+    "id": "zone/station-road",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "station-road/road",
+    "feet": {
+      "x": 186,
+      "y": 250.17000000000002,
+      "z": 31
+    },
+    "headingDegrees": 45,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.9269908169872414,
+    "eyes": [
+      181.3378709417951,
+      252.509484998911,
+      27.214683350466416
+    ],
+    "target": [
+      195.34237627378852,
+      249.7260229797097,
+      41.21918868245983
+    ],
+    "arm": 6.031948653295327,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,3,4",
+      "6,4,4",
+      "7,3,4",
+      "7,4,4"
+    ],
+    "stockSolids": 3900,
+    "fov": 52
+  },
+  {
+    "id": "zone/swallow-walk",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "swallow-walk/stop",
+    "feet": {
+      "x": 196.8,
+      "y": 192.10000000000002,
+      "z": 162.4
+    },
+    "headingDegrees": 5,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.2288591161895095,
+    "eyes": [
+      195.66175658291897,
+      194.439484998911,
+      156.50352042180538
+    ],
+    "target": [
+      197.38790756392817,
+      191.65602297970972,
+      176.23351641720348
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,2,6",
+      "6,3,6",
+      "7,2,6",
+      "7,3,6"
+    ],
+    "stockSolids": 11251,
+    "fov": 52
+  },
+  {
+    "id": "zone/temple-street",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "temple-street/stop",
+    "feet": {
+      "x": -127.91258873049328,
+      "y": 110.05,
+      "z": 14.827871125724153
+    },
+    "headingDegrees": 270,
+    "requestedPitch": 4,
+    "zoom": 1.35,
+    "actualPitch": 0.06981317007977318,
+    "actualYaw": 7.853981633974483,
+    "eyes": [
+      -122.23510576303009,
+      111.15299171622172,
+      14.207871125724155
+    ],
+    "target": [
+      -142.18638676822658,
+      112.54812119110423,
+      14.20787112572415
+    ],
+    "arm": 5.691323985820313,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "1,1,3",
+      "1,1,4",
+      "1,2,3",
+      "1,2,4",
+      "2,1,3",
+      "2,1,4",
+      "2,2,3",
+      "2,2,4"
+    ],
+    "stockSolids": 14061,
+    "fov": 52
+  }
+]

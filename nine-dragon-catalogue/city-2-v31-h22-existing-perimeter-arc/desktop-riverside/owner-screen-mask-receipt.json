@@ -1,0 +1,18 @@
+{
+  "scope": "Independent conservative actual source owner projection mask for original and replacement native stock/world Float32 triangles with exact authored or same-eye reaim lens and 2-pixel dilation. Hidden triangles enlarge support; not full first-hit or window pixel guarantee. Candidate-vs-stock spatial containment; source phase and exact apertures are independently validated.",
+  "rows": [
+    {
+      "lens": 0,
+      "camera": "zone/riverside exact current source lens static source native subset, desktop; context near stock, current conservative cover masks. Not gameplay.",
+      "admittedExactPhysicalOwners": 11,
+      "stockAndCandidateNativeTriangles": 3624,
+      "projectedTriangles": 3052,
+      "possibleOwnerScreenUnion": 52892,
+      "dilatedPossibleOwnerScreenUnion": 54424,
+      "candidateVsStockSignificantChangedPixels": 2121,
+      "significantChangedOutsideOwnerScreenUnion": 0,
+      "allChangedOutsideOwnerScreenUnion": 0,
+      "maxOutsideChannelDelta": 0
+    }
+  ]
+}

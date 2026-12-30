@@ -1,0 +1,551 @@
+{
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "sourceHashesScope": "Source module parity receipt independently checked; native rows verified through raw source and current exact meshes.",
+  "painterReceipts": [
+    {
+      "path": "src/zone/city/painters/district-stairs.ts",
+      "defaultHasFarTrue": false,
+      "sha256": "53b65d661f555d34efa84b12c0d73d502df3c43e1eb8bacad2e2d03cadb401f6"
+    },
+    {
+      "path": "src/zone/city/painters/fronts.ts",
+      "defaultHasFarTrue": false,
+      "sha256": "134b46806f15c7aa841f5cb26113c3cab2e9504d15cdfc6ff63815dd4c4d7d42"
+    },
+    {
+      "path": "src/zone/city/painters/lift-cars.ts",
+      "defaultHasFarTrue": false,
+      "sha256": "a63263960c3d7b105a08eec085e98c7bd97b347ee3379ea95d0d2b1ee47f2267"
+    },
+    {
+      "path": "src/zone/city/painters/side-rails.ts",
+      "defaultHasFarTrue": false,
+      "sha256": "13f1c6eaecec72ccedb4f40fb84a935bb6f4e71e72dc09f46bf3da9ecbcefae9"
+    },
+    {
+      "path": "src/zone/city/painters/signs.ts",
+      "defaultHasFarTrue": false,
+      "sha256": "84e4dea37d7b08f637e7ae5cc0c421b579f24cfee1d902132fea0d50a98eb0a7"
+    },
+    {
+      "path": "src/zone/city/painters/surfaces.ts",
+      "defaultHasFarTrue": false,
+      "sha256": "4efcc6705d40329f24b6f4143bad9df2edfe4e903c7bfc04e5c03a9ca6751208"
+    },
+    {
+      "path": "src/zone/city/painters/things.ts",
+      "defaultHasFarTrue": false,
+      "sha256": "411979398498a201c09990baab0a9a6ddb0435d71b9ae0fb5dc00cf16f290606"
+    }
+  ],
+  "lenses": [
+    {
+      "name": "golden-river",
+      "camera": {
+        "eye": [
+          -62.38,
+          65.96638644983062,
+          -86.0383475625115
+        ],
+        "target": [
+          -62.379999999999995,
+          63.875817184477555,
+          -105.92878546987697
+        ],
+        "fov": 52,
+        "near": 0.1,
+        "scope": "golden/river exact recorded/authored source eye; current native supported FAR context, conservative cover/near/skyline exclusion; no gameplay"
+      },
+      "archivedRankPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+      "queueOnly": false,
+      "admitted": [
+        {
+          "piece": "14",
+          "pieceIndex": 14,
+          "nth": 234858,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -46.656,
+            79.5,
+            -232.747
+          ],
+          "half": [
+            4.678,
+            15.5,
+            13
+          ],
+          "sourceHash": "7ae1310baeeb16f1724ed9dde3d03f7349a322ec943931462f096dfa9cea9997",
+          "wallPixelsArchived": 4657,
+          "family": 1,
+          "area": 2192.072,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 120
+        },
+        {
+          "piece": "13",
+          "pieceIndex": 13,
+          "nth": 234857,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -37.768,
+            79.5,
+            -234.68
+          ],
+          "half": [
+            4.6935,
+            15.5,
+            13
+          ],
+          "sourceHash": "1673c5a914a1ad75487d20648b1f4c71e306c8eba8e02ab1a344fecae78b5675",
+          "wallPixelsArchived": 3916,
+          "family": 1,
+          "area": 2193.994,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 96
+        },
+        {
+          "piece": "34",
+          "pieceIndex": 34,
+          "nth": 234878,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -46.668,
+            110.5,
+            -232.796
+          ],
+          "half": [
+            4.6795,
+            15.5,
+            11.5
+          ],
+          "sourceHash": "bd55d8bbbc15744be0aef99c327d94b5a6873494e56bbcf054c76f016f3e1ca6",
+          "wallPixelsArchived": 3671,
+          "family": 1,
+          "area": 2006.258,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 288
+        },
+        {
+          "piece": "33",
+          "pieceIndex": 33,
+          "nth": 234877,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -37.778,
+            110.5,
+            -234.73
+          ],
+          "half": [
+            4.695,
+            15.5,
+            11.5
+          ],
+          "sourceHash": "de130c69a0c076dca8ccb07dd95cc19cb6ced9f539bb701c7a5a311e9d3cd6bc",
+          "wallPixelsArchived": 3510,
+          "family": 1,
+          "area": 2008.18,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 264
+        },
+        {
+          "piece": "30",
+          "pieceIndex": 30,
+          "nth": 234874,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -10.573,
+            110.5,
+            -237.692
+          ],
+          "half": [
+            4.7115,
+            15.5,
+            11.5
+          ],
+          "sourceHash": "3b74cb20b4bb4e2d4670724a40df5c0deb4e49e8351c5245022611ba614615c5",
+          "wallPixelsArchived": 2536,
+          "family": 1,
+          "area": 2010.226,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 192
+        },
+        {
+          "piece": "31",
+          "pieceIndex": 31,
+          "nth": 234875,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -19.7,
+            110.5,
+            -237.193
+          ],
+          "half": [
+            4.708,
+            15.5,
+            11.5
+          ],
+          "sourceHash": "cd416371eec62281ecca061f0182a67b90435177864dd423c0904f5ec419e3a3",
+          "wallPixelsArchived": 2501,
+          "family": 1,
+          "area": 2009.792,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 216
+        },
+        {
+          "piece": "32",
+          "pieceIndex": 32,
+          "nth": 234876,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -28.778,
+            110.5,
+            -236.2
+          ],
+          "half": [
+            4.701,
+            15.5,
+            11.5
+          ],
+          "sourceHash": "c312cda85a2de15f4cbfc770cafed8d765fbaa0f15a7cb98425839dfc147b1ab",
+          "wallPixelsArchived": 2486,
+          "family": 1,
+          "area": 2008.924,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 240
+        },
+        {
+          "piece": "29",
+          "pieceIndex": 29,
+          "nth": 234873,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -1.427,
+            110.5,
+            -237.692
+          ],
+          "half": [
+            4.7115,
+            15.5,
+            11.5
+          ],
+          "sourceHash": "31ac23c7e3e9e3cc47a9c4e0414bd44aadf59c361372d2e6b715ff24b37b984b",
+          "wallPixelsArchived": 2448,
+          "family": 1,
+          "area": 2010.226,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 168
+        },
+        {
+          "piece": "15",
+          "pieceIndex": 15,
+          "nth": 234859,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -55.407,
+            79.5,
+            -230.379
+          ],
+          "half": [
+            4.663,
+            15.5,
+            13
+          ],
+          "sourceHash": "88ccc4dd451a9161831c14b1ee249d47a249852eb6373722a021f2b11d8562b4",
+          "wallPixelsArchived": 720,
+          "family": 1,
+          "area": 2190.212,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 144
+        },
+        {
+          "piece": "28",
+          "pieceIndex": 28,
+          "nth": 234872,
+          "group": "0",
+          "cell": "4,1,0",
+          "paint": 80,
+          "center": [
+            7.7,
+            110.5,
+            -237.193
+          ],
+          "half": [
+            4.708,
+            15.5,
+            11.5
+          ],
+          "sourceHash": "cfd248febe4b9fcd32c26c413f2079c1a083512f2082fa2f0d1680d68eaf0825",
+          "wallPixelsArchived": 394,
+          "family": 1,
+          "area": 2009.792,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 312
+        },
+        {
+          "piece": "35",
+          "pieceIndex": 35,
+          "nth": 234879,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -55.422,
+            110.5,
+            -230.427
+          ],
+          "half": [
+            4.664,
+            15.5,
+            11.5
+          ],
+          "sourceHash": "d7d2e91b87a3258f9a55413ff2f575d0f4128615a9c1be950194f182e749d2b6",
+          "wallPixelsArchived": 306,
+          "family": 1,
+          "area": 2004.3360000000002,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 312
+        },
+        {
+          "piece": "12",
+          "pieceIndex": 12,
+          "nth": 234856,
+          "group": "0",
+          "cell": "3,1,0",
+          "paint": 80,
+          "center": [
+            -28.771,
+            79.5,
+            -236.15
+          ],
+          "half": [
+            4.7,
+            15.5,
+            13
+          ],
+          "sourceHash": "05f248c335ee6596cd810a83cde2d6017b531a63de60823c9a8b27670b92e518",
+          "wallPixelsArchived": 59,
+          "family": 1,
+          "area": 2194.7999999999997,
+          "desktopFar": true,
+          "phoneFar": true,
+          "marked": 4,
+          "vertexOffset": 72
+        }
+      ],
+      "heldCount": 0,
+      "held": [],
+      "excluded": {
+        "nearCells": 16,
+        "coverRows": 2469,
+        "skylineRows": 66,
+        "notFarRows": 230839,
+        "emptyCells": 3,
+        "offFrustumCells": 301
+      },
+      "sourceRankedWallSamples": 27204,
+      "workerRegisterGuard": true,
+      "sourceUprightM2": 24838.811999999998,
+      "rows": [
+        {
+          "id": "1,1,0",
+          "target": false,
+          "stockHash": "7af5c851cb7f014b4946ba1e311194174a7ce05e251d0b2839a8e226f5493874",
+          "stockRoom": {
+            "vertices": 360,
+            "indices": 540
+          },
+          "triangles": 180,
+          "faces": 0,
+          "vertices": 0,
+          "area": 0,
+          "taggedTriangles": 0,
+          "maskHash": null
+        },
+        {
+          "id": "2,0,0",
+          "target": false,
+          "stockHash": "fb412be82418e8209850e4439d2ea351ecd9b4013b3c98ee0b705079f23f3a96",
+          "stockRoom": {
+            "vertices": 24,
+            "indices": 36
+          },
+          "triangles": 12,
+          "faces": 0,
+          "vertices": 0,
+          "area": 0,
+          "taggedTriangles": 0,
+          "maskHash": null
+        },
+        {
+          "id": "2,1,0",
+          "target": false,
+          "stockHash": "6eed703a318feaa419f4922b5323654941e12951284d2fb4efe0810806c9c01c",
+          "stockRoom": {
+            "vertices": 6843,
+            "indices": 8103
+          },
+          "triangles": 2701,
+          "faces": 0,
+          "vertices": 0,
+          "area": 0,
+          "taggedTriangles": 0,
+          "maskHash": null
+        },
+        {
+          "id": "3,0,0",
+          "target": false,
+          "stockHash": "002932e2234cf4fe3815cf353e1fc9352652a875fdcdb3b606998df59aaea0d1",
+          "stockRoom": {
+            "vertices": 807,
+            "indices": 831
+          },
+          "triangles": 277,
+          "faces": 0,
+          "vertices": 0,
+          "area": 0,
+          "taggedTriangles": 0,
+          "maskHash": null
+        },
+        {
+          "id": "3,1,0",
+          "target": true,
+          "stockHash": "292bebff94912d2ddddd69d19bde770c8402451c9d82c29e39423fe8ee5808e2",
+          "stockRoom": {
+            "vertices": 5625,
+            "indices": 5841
+          },
+          "triangles": 1947,
+          "faces": 44,
+          "vertices": 176,
+          "area": 22829.019999999997,
+          "taggedTriangles": 88,
+          "maskHash": "1adadeefe77140e44dd42e63367c4f966bc8ddbd0a11c5257aea9b277bcb3cf5"
+        },
+        {
+          "id": "4,0,0",
+          "target": false,
+          "stockHash": "253bf4bb1a67f7aa02ed1d93ec4a386f47c7057ede56a5d71a9c12b0c0a2a825",
+          "stockRoom": {
+            "vertices": 72,
+            "indices": 108
+          },
+          "triangles": 36,
+          "faces": 0,
+          "vertices": 0,
+          "area": 0,
+          "taggedTriangles": 0,
+          "maskHash": null
+        },
+        {
+          "id": "4,0,1",
+          "target": false,
+          "stockHash": "8ff23f98e39c6e1cbb99f1f3f432ea58a96fa0b1db061f2aadd92547e4f1b446",
+          "stockRoom": {
+            "vertices": 384,
+            "indices": 576
+          },
+          "triangles": 192,
+          "faces": 0,
+          "vertices": 0,
+          "area": 0,
+          "taggedTriangles": 0,
+          "maskHash": null
+        },
+        {
+          "id": "4,1,0",
+          "target": true,
+          "stockHash": "9a080952f1c359f4275870a07a1e1f6c7d3f78c8baa3f523133c98c97a5e7d96",
+          "stockRoom": {
+            "vertices": 6600,
+            "indices": 7116
+          },
+          "triangles": 2372,
+          "faces": 4,
+          "vertices": 16,
+          "area": 2009.792,
+          "taggedTriangles": 8,
+          "maskHash": "ccb81ba16bba615139c7603013c2c43eb20b04fd2493df48013f08806c7252c8"
+        },
+        {
+          "id": "4,1,1",
+          "target": false,
+          "stockHash": "2414022891341e0f276c2632ad6d90c9e74cb7e61fc28c3b6798dd5dc86e6f8f",
+          "stockRoom": {
+            "vertices": 24048,
+            "indices": 33000
+          },
+          "triangles": 11000,
+          "faces": 0,
+          "vertices": 0,
+          "area": 0,
+          "taggedTriangles": 0,
+          "maskHash": null
+        },
+        {
+          "id": "5,1,0",
+          "target": false,
+          "stockHash": "efdf1a13b64ea9fbb9838dee7eca38c8748520145483bebc8c0a37fd784412ae",
+          "stockRoom": {
+            "vertices": 5004,
+            "indices": 5940
+          },
+          "triangles": 1980,
+          "faces": 0,
+          "vertices": 0,
+          "area": 0,
+          "taggedTriangles": 0,
+          "maskHash": null
+        }
+      ],
+      "dataSHA256": "9c912f1f36e98b00a91737e1c0882b61183b48bf755eb08a310f1c214b625a56"
+    }
+  ]
+}

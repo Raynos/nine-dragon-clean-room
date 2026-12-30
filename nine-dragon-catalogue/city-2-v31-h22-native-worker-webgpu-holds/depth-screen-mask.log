@@ -1,0 +1,28 @@
+[
+  {
+    "lens": 0,
+    "camera": "inspection/whole-city-1889-1910 current exact authored source eye, re-aimed inspection; current H22 selected source FAR cells only",
+    "taggedTrianglesTotal": 10800,
+    "projectedPossibleTriangles": 4726,
+    "unionProjectedPossiblePixels": 4950,
+    "dilated2PxSupportPixels": 9874,
+    "depthOnlyChangedPixels": 70,
+    "depthOnlySignificantPixels": 52,
+    "colorChangedBeyond2PxProjectedTagSupport": 0,
+    "significantChangedBeyond2PxProjectedTagSupport": 0,
+    "maxOutsideChannelDelta": 0
+  },
+  {
+    "lens": 1,
+    "camera": "inspection/goodnight-bridge-3752-3764 current exact authored source eye, re-aimed inspection; current H22 selected source FAR cells only",
+    "taggedTrianglesTotal": 10800,
+    "projectedPossibleTriangles": 1954,
+    "unionProjectedPossiblePixels": 14254,
+    "dilated2PxSupportPixels": 19710,
+    "depthOnlyChangedPixels": 3707,
+    "depthOnlySignificantPixels": 2099,
+    "colorChangedBeyond2PxProjectedTagSupport": 0,
+    "significantChangedBeyond2PxProjectedTagSupport": 0,
+    "maxOutsideChannelDelta": 0
+  }
+]

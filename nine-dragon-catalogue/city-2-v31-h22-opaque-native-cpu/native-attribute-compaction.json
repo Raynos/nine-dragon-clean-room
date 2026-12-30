@@ -1,0 +1,492 @@
+{
+  "scope": "Exact index compaction of non-cap native 19-byte attribute tuples: xyz32 nrm8 source material + paint8 tint/phase/owner. Native caps appended unchanged and excluded from compaction. All originally index-expanded attributes compare byte-for-byte. No triangle or visual change.",
+  "rows": 48,
+  "expandedVerticesNonCap": 337356,
+  "compactedVerticesNonCap": 269197,
+  "savedVertices": 68159,
+  "savedReservedBytesVsExpanded": 1363180,
+  "verifiedCornerBytes": 6409764,
+  "exactCornerExpansionRows": 48,
+  "receipts": [
+    {
+      "piece": "21578",
+      "originalExpandedVertices": 11310,
+      "uniqueAttributeTupleVertices": 8449,
+      "savedVertices": 2861,
+      "cornerBytesVerified": 214890,
+      "expandedNativeAttributeSHA256": "404714c4ddde3024d6d1f432d0600f11f0e78d0c5b6c50d7436930ec5a934061",
+      "reexpandedNativeAttributeSHA256": "404714c4ddde3024d6d1f432d0600f11f0e78d0c5b6c50d7436930ec5a934061",
+      "exact": true
+    },
+    {
+      "piece": "21572",
+      "originalExpandedVertices": 11310,
+      "uniqueAttributeTupleVertices": 8458,
+      "savedVertices": 2852,
+      "cornerBytesVerified": 214890,
+      "expandedNativeAttributeSHA256": "1fc6322151c8693d32e8e130d4096774359b0e2eb9ab118bfebcc70cc5757d72",
+      "reexpandedNativeAttributeSHA256": "1fc6322151c8693d32e8e130d4096774359b0e2eb9ab118bfebcc70cc5757d72",
+      "exact": true
+    },
+    {
+      "piece": "21570",
+      "originalExpandedVertices": 8088,
+      "uniqueAttributeTupleVertices": 5938,
+      "savedVertices": 2150,
+      "cornerBytesVerified": 153672,
+      "expandedNativeAttributeSHA256": "c0762754487fbc03e0386315641d4921ca6639bbf20af2652b4603722056e22f",
+      "reexpandedNativeAttributeSHA256": "c0762754487fbc03e0386315641d4921ca6639bbf20af2652b4603722056e22f",
+      "exact": true
+    },
+    {
+      "piece": "21574",
+      "originalExpandedVertices": 8088,
+      "uniqueAttributeTupleVertices": 5868,
+      "savedVertices": 2220,
+      "cornerBytesVerified": 153672,
+      "expandedNativeAttributeSHA256": "9a4a49e202e7cedc29e51046a3c6b8ff428434c4b2a4adf7fc1eeded369ae7db",
+      "reexpandedNativeAttributeSHA256": "9a4a49e202e7cedc29e51046a3c6b8ff428434c4b2a4adf7fc1eeded369ae7db",
+      "exact": true
+    },
+    {
+      "piece": "21582",
+      "originalExpandedVertices": 6264,
+      "uniqueAttributeTupleVertices": 4544,
+      "savedVertices": 1720,
+      "cornerBytesVerified": 119016,
+      "expandedNativeAttributeSHA256": "5413bb54a1ba4a0d4b03a7ce5fb153a4925e27fa8c5774a9ec9e0882a364e3f2",
+      "reexpandedNativeAttributeSHA256": "5413bb54a1ba4a0d4b03a7ce5fb153a4925e27fa8c5774a9ec9e0882a364e3f2",
+      "exact": true
+    },
+    {
+      "piece": "21568",
+      "originalExpandedVertices": 8088,
+      "uniqueAttributeTupleVertices": 5880,
+      "savedVertices": 2208,
+      "cornerBytesVerified": 153672,
+      "expandedNativeAttributeSHA256": "6f6f56e3cd9600e87034f8bad5e82d4c82f27be83c07c39fc61c61f8086d24f9",
+      "reexpandedNativeAttributeSHA256": "6f6f56e3cd9600e87034f8bad5e82d4c82f27be83c07c39fc61c61f8086d24f9",
+      "exact": true
+    },
+    {
+      "piece": "21576",
+      "originalExpandedVertices": 8088,
+      "uniqueAttributeTupleVertices": 5868,
+      "savedVertices": 2220,
+      "cornerBytesVerified": 153672,
+      "expandedNativeAttributeSHA256": "457abb69510f9b8735877a626383771c6a0f6a0780cd9127a598cc40b44fc19f",
+      "reexpandedNativeAttributeSHA256": "457abb69510f9b8735877a626383771c6a0f6a0780cd9127a598cc40b44fc19f",
+      "exact": true
+    },
+    {
+      "piece": "59491",
+      "originalExpandedVertices": 6048,
+      "uniqueAttributeTupleVertices": 4790,
+      "savedVertices": 1258,
+      "cornerBytesVerified": 114912,
+      "expandedNativeAttributeSHA256": "d2a80c28a7b9fb4e8773f53af63c7826e5e783e597227c086f488f075cb40096",
+      "reexpandedNativeAttributeSHA256": "d2a80c28a7b9fb4e8773f53af63c7826e5e783e597227c086f488f075cb40096",
+      "exact": true
+    },
+    {
+      "piece": "21734",
+      "originalExpandedVertices": 2376,
+      "uniqueAttributeTupleVertices": 1972,
+      "savedVertices": 404,
+      "cornerBytesVerified": 45144,
+      "expandedNativeAttributeSHA256": "b62b0e4820dedc1fb046be3d719f6825bcc11fc6ae3d20043273cb3f8ba60996",
+      "reexpandedNativeAttributeSHA256": "b62b0e4820dedc1fb046be3d719f6825bcc11fc6ae3d20043273cb3f8ba60996",
+      "exact": true
+    },
+    {
+      "piece": "55604",
+      "originalExpandedVertices": 5184,
+      "uniqueAttributeTupleVertices": 3878,
+      "savedVertices": 1306,
+      "cornerBytesVerified": 98496,
+      "expandedNativeAttributeSHA256": "0b2a7da303f9a1774bdcfe96dc54946b30b96946e2c48a4d5c9e0e8d12d78ec5",
+      "reexpandedNativeAttributeSHA256": "0b2a7da303f9a1774bdcfe96dc54946b30b96946e2c48a4d5c9e0e8d12d78ec5",
+      "exact": true
+    },
+    {
+      "piece": "55603",
+      "originalExpandedVertices": 7032,
+      "uniqueAttributeTupleVertices": 5032,
+      "savedVertices": 2000,
+      "cornerBytesVerified": 133608,
+      "expandedNativeAttributeSHA256": "43b6e54edd1ec6898e99f5a4b88b8b4ea8c1d99091fd514e0d222b602cbcfc6d",
+      "reexpandedNativeAttributeSHA256": "43b6e54edd1ec6898e99f5a4b88b8b4ea8c1d99091fd514e0d222b602cbcfc6d",
+      "exact": true
+    },
+    {
+      "piece": "49917",
+      "originalExpandedVertices": 4464,
+      "uniqueAttributeTupleVertices": 3520,
+      "savedVertices": 944,
+      "cornerBytesVerified": 84816,
+      "expandedNativeAttributeSHA256": "9160633d1fb164a1f855b7596bb709ea8ecfa16df43f30e15180b073f8a3b0f3",
+      "reexpandedNativeAttributeSHA256": "9160633d1fb164a1f855b7596bb709ea8ecfa16df43f30e15180b073f8a3b0f3",
+      "exact": true
+    },
+    {
+      "piece": "46576",
+      "originalExpandedVertices": 4464,
+      "uniqueAttributeTupleVertices": 3526,
+      "savedVertices": 938,
+      "cornerBytesVerified": 84816,
+      "expandedNativeAttributeSHA256": "45024ce4e0883bdf3c7782e6e787caa07f82e1d4d888aa14ae89fb0728549549",
+      "reexpandedNativeAttributeSHA256": "45024ce4e0883bdf3c7782e6e787caa07f82e1d4d888aa14ae89fb0728549549",
+      "exact": true
+    },
+    {
+      "piece": "49916",
+      "originalExpandedVertices": 3696,
+      "uniqueAttributeTupleVertices": 2822,
+      "savedVertices": 874,
+      "cornerBytesVerified": 70224,
+      "expandedNativeAttributeSHA256": "56efa9f76aec3292d6e0f104702b66e524b6f0d23cd2ab3a6cc85ca9ee259936",
+      "reexpandedNativeAttributeSHA256": "56efa9f76aec3292d6e0f104702b66e524b6f0d23cd2ab3a6cc85ca9ee259936",
+      "exact": true
+    },
+    {
+      "piece": "49896",
+      "originalExpandedVertices": 3696,
+      "uniqueAttributeTupleVertices": 2822,
+      "savedVertices": 874,
+      "cornerBytesVerified": 70224,
+      "expandedNativeAttributeSHA256": "6d42f5f5b04875aab38958331d03481566840433256e6b6b74b1e8e08361076f",
+      "reexpandedNativeAttributeSHA256": "6d42f5f5b04875aab38958331d03481566840433256e6b6b74b1e8e08361076f",
+      "exact": true
+    },
+    {
+      "piece": "46575",
+      "originalExpandedVertices": 3696,
+      "uniqueAttributeTupleVertices": 2824,
+      "savedVertices": 872,
+      "cornerBytesVerified": 70224,
+      "expandedNativeAttributeSHA256": "71b82321d8e44a9de6ddd1080d5830a8e799ab1d707236e589eded77aae558fa",
+      "reexpandedNativeAttributeSHA256": "71b82321d8e44a9de6ddd1080d5830a8e799ab1d707236e589eded77aae558fa",
+      "exact": true
+    },
+    {
+      "piece": "22426",
+      "originalExpandedVertices": 9672,
+      "uniqueAttributeTupleVertices": 7690,
+      "savedVertices": 1982,
+      "cornerBytesVerified": 183768,
+      "expandedNativeAttributeSHA256": "c4567656b33ab16d4018b41bd507238a53697acbd19f33aecd4551728ddacb06",
+      "reexpandedNativeAttributeSHA256": "c4567656b33ab16d4018b41bd507238a53697acbd19f33aecd4551728ddacb06",
+      "exact": true
+    },
+    {
+      "piece": "22501",
+      "originalExpandedVertices": 7560,
+      "uniqueAttributeTupleVertices": 6016,
+      "savedVertices": 1544,
+      "cornerBytesVerified": 143640,
+      "expandedNativeAttributeSHA256": "97ec2d2d2ae617fcca2778472bf7abe22ff69b84496fc4aa0331403c15c3d55b",
+      "reexpandedNativeAttributeSHA256": "97ec2d2d2ae617fcca2778472bf7abe22ff69b84496fc4aa0331403c15c3d55b",
+      "exact": true
+    },
+    {
+      "piece": "22283",
+      "originalExpandedVertices": 9672,
+      "uniqueAttributeTupleVertices": 7736,
+      "savedVertices": 1936,
+      "cornerBytesVerified": 183768,
+      "expandedNativeAttributeSHA256": "f0221ed336544c914ceef05022f3f4013b44a8a184467e2a7346d7b36c9eef6e",
+      "reexpandedNativeAttributeSHA256": "f0221ed336544c914ceef05022f3f4013b44a8a184467e2a7346d7b36c9eef6e",
+      "exact": true
+    },
+    {
+      "piece": "22481",
+      "originalExpandedVertices": 11310,
+      "uniqueAttributeTupleVertices": 8760,
+      "savedVertices": 2550,
+      "cornerBytesVerified": 214890,
+      "expandedNativeAttributeSHA256": "fefccc887e5c365d23ea643cdc9eadc217976f412b46cf9619833864bb1db5ce",
+      "reexpandedNativeAttributeSHA256": "fefccc887e5c365d23ea643cdc9eadc217976f412b46cf9619833864bb1db5ce",
+      "exact": true
+    },
+    {
+      "piece": "22497",
+      "originalExpandedVertices": 8772,
+      "uniqueAttributeTupleVertices": 6800,
+      "savedVertices": 1972,
+      "cornerBytesVerified": 166668,
+      "expandedNativeAttributeSHA256": "c0b44b5d641226d0bea0819db763595dca0ab2b6f6e35b3ed683d5108564314c",
+      "reexpandedNativeAttributeSHA256": "c0b44b5d641226d0bea0819db763595dca0ab2b6f6e35b3ed683d5108564314c",
+      "exact": true
+    },
+    {
+      "piece": "22430",
+      "originalExpandedVertices": 11310,
+      "uniqueAttributeTupleVertices": 8754,
+      "savedVertices": 2556,
+      "cornerBytesVerified": 214890,
+      "expandedNativeAttributeSHA256": "67efb30ac9e47778c45888540972fe547614957a8b3e5e0eceee450fca1889fc",
+      "reexpandedNativeAttributeSHA256": "67efb30ac9e47778c45888540972fe547614957a8b3e5e0eceee450fca1889fc",
+      "exact": true
+    },
+    {
+      "piece": "22285",
+      "originalExpandedVertices": 11310,
+      "uniqueAttributeTupleVertices": 8756,
+      "savedVertices": 2554,
+      "cornerBytesVerified": 214890,
+      "expandedNativeAttributeSHA256": "11a3b84d8289c8e9ae3c99da1db71a9022d4c6f0adafb22e09b0f78872874427",
+      "reexpandedNativeAttributeSHA256": "11a3b84d8289c8e9ae3c99da1db71a9022d4c6f0adafb22e09b0f78872874427",
+      "exact": true
+    },
+    {
+      "piece": "22525",
+      "originalExpandedVertices": 11310,
+      "uniqueAttributeTupleVertices": 8764,
+      "savedVertices": 2546,
+      "cornerBytesVerified": 214890,
+      "expandedNativeAttributeSHA256": "de87e8fcedfe01d69a4f3640cc3a59ec1406ff3f56be635e9053bb2df049fac8",
+      "reexpandedNativeAttributeSHA256": "de87e8fcedfe01d69a4f3640cc3a59ec1406ff3f56be635e9053bb2df049fac8",
+      "exact": true
+    },
+    {
+      "piece": "22483",
+      "originalExpandedVertices": 8772,
+      "uniqueAttributeTupleVertices": 6794,
+      "savedVertices": 1978,
+      "cornerBytesVerified": 166668,
+      "expandedNativeAttributeSHA256": "6b66654e1bf93c67b867e0a309b6a2148598c090a4986cc416141d6e53647cf8",
+      "reexpandedNativeAttributeSHA256": "6b66654e1bf93c67b867e0a309b6a2148598c090a4986cc416141d6e53647cf8",
+      "exact": true
+    },
+    {
+      "piece": "21478",
+      "originalExpandedVertices": 11064,
+      "uniqueAttributeTupleVertices": 9584,
+      "savedVertices": 1480,
+      "cornerBytesVerified": 210216,
+      "expandedNativeAttributeSHA256": "37d73b0738a53b5dbce40b497f021c9ff79c3a14575d98f9cfbb43339a8ab088",
+      "reexpandedNativeAttributeSHA256": "37d73b0738a53b5dbce40b497f021c9ff79c3a14575d98f9cfbb43339a8ab088",
+      "exact": true
+    },
+    {
+      "piece": "21466",
+      "originalExpandedVertices": 11064,
+      "uniqueAttributeTupleVertices": 9584,
+      "savedVertices": 1480,
+      "cornerBytesVerified": 210216,
+      "expandedNativeAttributeSHA256": "4ef814bd97535dcc62b643d2a311f890f5588c803b194000264e9df28369f184",
+      "reexpandedNativeAttributeSHA256": "4ef814bd97535dcc62b643d2a311f890f5588c803b194000264e9df28369f184",
+      "exact": true
+    },
+    {
+      "piece": "18242",
+      "originalExpandedVertices": 9912,
+      "uniqueAttributeTupleVertices": 7420,
+      "savedVertices": 2492,
+      "cornerBytesVerified": 188328,
+      "expandedNativeAttributeSHA256": "b2e423ad764851e8dcef3d541beeb9377ce13eb4a771ae68cf383e821a4861d4",
+      "reexpandedNativeAttributeSHA256": "b2e423ad764851e8dcef3d541beeb9377ce13eb4a771ae68cf383e821a4861d4",
+      "exact": true
+    },
+    {
+      "piece": "59469",
+      "originalExpandedVertices": 2904,
+      "uniqueAttributeTupleVertices": 2302,
+      "savedVertices": 602,
+      "cornerBytesVerified": 55176,
+      "expandedNativeAttributeSHA256": "99c02cbf2ceda56c2b3357b5331b6d08fcb14ce1054f816880e89496426a9677",
+      "reexpandedNativeAttributeSHA256": "99c02cbf2ceda56c2b3357b5331b6d08fcb14ce1054f816880e89496426a9677",
+      "exact": true
+    },
+    {
+      "piece": "17410",
+      "originalExpandedVertices": 3360,
+      "uniqueAttributeTupleVertices": 2668,
+      "savedVertices": 692,
+      "cornerBytesVerified": 63840,
+      "expandedNativeAttributeSHA256": "008451e6cc19f136e843394de0606e69e8acbc2db2e17038151b9880eab81691",
+      "reexpandedNativeAttributeSHA256": "008451e6cc19f136e843394de0606e69e8acbc2db2e17038151b9880eab81691",
+      "exact": true
+    },
+    {
+      "piece": "17409",
+      "originalExpandedVertices": 6264,
+      "uniqueAttributeTupleVertices": 4692,
+      "savedVertices": 1572,
+      "cornerBytesVerified": 119016,
+      "expandedNativeAttributeSHA256": "368b52e9d97b72073be52bc9d7022cef8690d8dc98b48d8e8058f12121a1837e",
+      "reexpandedNativeAttributeSHA256": "368b52e9d97b72073be52bc9d7022cef8690d8dc98b48d8e8058f12121a1837e",
+      "exact": true
+    },
+    {
+      "piece": "12666",
+      "originalExpandedVertices": 9432,
+      "uniqueAttributeTupleVertices": 8348,
+      "savedVertices": 1084,
+      "cornerBytesVerified": 179208,
+      "expandedNativeAttributeSHA256": "253bf1882c5870478e38e99c2f584f2cf1d0ef1b9672af8782edbf60fe751524",
+      "reexpandedNativeAttributeSHA256": "253bf1882c5870478e38e99c2f584f2cf1d0ef1b9672af8782edbf60fe751524",
+      "exact": true
+    },
+    {
+      "piece": "329",
+      "originalExpandedVertices": 9432,
+      "uniqueAttributeTupleVertices": 8212,
+      "savedVertices": 1220,
+      "cornerBytesVerified": 179208,
+      "expandedNativeAttributeSHA256": "11fcd531b0ec88dfd5cb8c78b7ab93ed6570b8d25fb5963305084dacae06544f",
+      "reexpandedNativeAttributeSHA256": "11fcd531b0ec88dfd5cb8c78b7ab93ed6570b8d25fb5963305084dacae06544f",
+      "exact": true
+    },
+    {
+      "piece": "2969",
+      "originalExpandedVertices": 6504,
+      "uniqueAttributeTupleVertices": 5572,
+      "savedVertices": 932,
+      "cornerBytesVerified": 123576,
+      "expandedNativeAttributeSHA256": "225d0c01ba834116a17495ab94a7a7f70449c8ea460d951a39ca9e0017821593",
+      "reexpandedNativeAttributeSHA256": "225d0c01ba834116a17495ab94a7a7f70449c8ea460d951a39ca9e0017821593",
+      "exact": true
+    },
+    {
+      "piece": "2970",
+      "originalExpandedVertices": 6504,
+      "uniqueAttributeTupleVertices": 5594,
+      "savedVertices": 910,
+      "cornerBytesVerified": 123576,
+      "expandedNativeAttributeSHA256": "6ae91dfc097a4a7d40d86f9c8b3a775c328c27ed44c67c563699e49950f74609",
+      "reexpandedNativeAttributeSHA256": "6ae91dfc097a4a7d40d86f9c8b3a775c328c27ed44c67c563699e49950f74609",
+      "exact": true
+    },
+    {
+      "piece": "5543",
+      "originalExpandedVertices": 4968,
+      "uniqueAttributeTupleVertices": 4248,
+      "savedVertices": 720,
+      "cornerBytesVerified": 94392,
+      "expandedNativeAttributeSHA256": "6c7641c8f357904b6115032739ff5cfbdd5c9406ff26688092bec108c90231ca",
+      "reexpandedNativeAttributeSHA256": "6c7641c8f357904b6115032739ff5cfbdd5c9406ff26688092bec108c90231ca",
+      "exact": true
+    },
+    {
+      "piece": "20678",
+      "originalExpandedVertices": 4968,
+      "uniqueAttributeTupleVertices": 4256,
+      "savedVertices": 712,
+      "cornerBytesVerified": 94392,
+      "expandedNativeAttributeSHA256": "f72b2bcba803d848e9029056e728fe577b3d93e357ddfbf02756caed5f9f02c5",
+      "reexpandedNativeAttributeSHA256": "f72b2bcba803d848e9029056e728fe577b3d93e357ddfbf02756caed5f9f02c5",
+      "exact": true
+    },
+    {
+      "piece": "20037",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4584,
+      "savedVertices": 816,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "9be37963c518da6692472853e3b0603eeaa0e7000deb566bf7fbebacc5cf5049",
+      "reexpandedNativeAttributeSHA256": "9be37963c518da6692472853e3b0603eeaa0e7000deb566bf7fbebacc5cf5049",
+      "exact": true
+    },
+    {
+      "piece": "25669",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4584,
+      "savedVertices": 816,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "7c708462078c7348704367b0afdc9aabd979e95e176b208a892584f29d88e70c",
+      "reexpandedNativeAttributeSHA256": "7c708462078c7348704367b0afdc9aabd979e95e176b208a892584f29d88e70c",
+      "exact": true
+    },
+    {
+      "piece": "25670",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4584,
+      "savedVertices": 816,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "e51552e978dd931a60fe9a07aebd63e55a774192991e3e6842b40ffe59b13b89",
+      "reexpandedNativeAttributeSHA256": "e51552e978dd931a60fe9a07aebd63e55a774192991e3e6842b40ffe59b13b89",
+      "exact": true
+    },
+    {
+      "piece": "25674",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4600,
+      "savedVertices": 800,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "e3d5c0b89542152bd8320b8e9dff170e824cf6cc3b2edef6fda550ca14069701",
+      "reexpandedNativeAttributeSHA256": "e3d5c0b89542152bd8320b8e9dff170e824cf6cc3b2edef6fda550ca14069701",
+      "exact": true
+    },
+    {
+      "piece": "25675",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4584,
+      "savedVertices": 816,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "5a2409776996dd0487c8b07f312bcdf3bdc160a3c6e76b66dcf8e4999d8b066e",
+      "reexpandedNativeAttributeSHA256": "5a2409776996dd0487c8b07f312bcdf3bdc160a3c6e76b66dcf8e4999d8b066e",
+      "exact": true
+    },
+    {
+      "piece": "25676",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4586,
+      "savedVertices": 814,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "90557f7210ed36d8435afc3623156c77a322e04a2a4547e5eafec1d6dd853ddc",
+      "reexpandedNativeAttributeSHA256": "90557f7210ed36d8435afc3623156c77a322e04a2a4547e5eafec1d6dd853ddc",
+      "exact": true
+    },
+    {
+      "piece": "25677",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4592,
+      "savedVertices": 808,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "bdbf85a1141d746f49fd402fb5bfe257a4cbd8e83b030a395b612e93fa3f1747",
+      "reexpandedNativeAttributeSHA256": "bdbf85a1141d746f49fd402fb5bfe257a4cbd8e83b030a395b612e93fa3f1747",
+      "exact": true
+    },
+    {
+      "piece": "25678",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4584,
+      "savedVertices": 816,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "870d0e768b21ea663bdf5b028a9d9eeed95618c6ce417f4d91bddd0d17420a27",
+      "reexpandedNativeAttributeSHA256": "870d0e768b21ea663bdf5b028a9d9eeed95618c6ce417f4d91bddd0d17420a27",
+      "exact": true
+    },
+    {
+      "piece": "25683",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4590,
+      "savedVertices": 810,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "d2e40d14c709a72ed5d032097d7412c7d78088bef203a838957732ea272b74e8",
+      "reexpandedNativeAttributeSHA256": "d2e40d14c709a72ed5d032097d7412c7d78088bef203a838957732ea272b74e8",
+      "exact": true
+    },
+    {
+      "piece": "25684",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4584,
+      "savedVertices": 816,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "1a3f638294e20621c4126368939fc8cb2d277959d162b76dbd2ba49fbc38343a",
+      "reexpandedNativeAttributeSHA256": "1a3f638294e20621c4126368939fc8cb2d277959d162b76dbd2ba49fbc38343a",
+      "exact": true
+    },
+    {
+      "piece": "20093",
+      "originalExpandedVertices": 5400,
+      "uniqueAttributeTupleVertices": 4584,
+      "savedVertices": 816,
+      "cornerBytesVerified": 102600,
+      "expandedNativeAttributeSHA256": "0f436ef4c861e537688aa333830ecf4a9cc00a71dceb36912fe309c89e234658",
+      "reexpandedNativeAttributeSHA256": "0f436ef4c861e537688aa333830ecf4a9cc00a71dceb36912fe309c89e234658",
+      "exact": true
+    }
+  ]
+}

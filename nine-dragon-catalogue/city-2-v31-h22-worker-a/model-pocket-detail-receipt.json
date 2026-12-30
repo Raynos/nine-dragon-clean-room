@@ -1,0 +1,158 @@
+[
+  {
+    "file": "05-detail-12-ts68-broad-21m-occupied-block.jpg",
+    "model": "12-ts68-broad-21m-occupied-block.glb",
+    "stockSHA256": "ab2d66e98a0e06fc3452d2fbca80df8e32522e5ea4cfd01c0caaa5fd2a4c89f6",
+    "candidateSHA256": "c09337c145ebc394ca96905bd12de1abffcf54aed550cebeb2912aa3188434c3",
+    "sourcePiece": "17477",
+    "faceId": 14,
+    "orthographicSourceNormalDirection": [
+      0.20433662369944652,
+      0.10703346955685294,
+      0.973031541425936
+    ],
+    "centerRelativeToSourceOwnerM": [
+      4.500616246000247,
+      -9.051724137931032,
+      3.886001953125003
+    ],
+    "extentM": [
+      8.0,
+      6.4
+    ],
+    "visibleStockPixels": 437084,
+    "visibleCandidatePixels": 437083,
+    "changedRGBPixelsGE8": 51948,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-02-sw41-b-compact-41m-shaft.jpg",
+    "model": "02-sw41-b-compact-41m-shaft.glb",
+    "stockSHA256": "fc09114fb547edc08202d3e8500e49983fcc57f86c083338ebf881f5f8f64762",
+    "candidateSHA256": "a25c0503f8f409376c29121f03ed7a43b07dd0547b5dcb2a183da796c792db4b",
+    "sourcePiece": "17639",
+    "faceId": 51,
+    "orthographicSourceNormalDirection": [
+      -0.12386915448987161,
+      0.10703346955685297,
+      -0.9865091327304509
+    ],
+    "centerRelativeToSourceOwnerM": [
+      -1.17240909830727,
+      3.255882352941171,
+      -4.797777140299473
+    ],
+    "extentM": [
+      8.0,
+      7.564705882352941
+    ],
+    "visibleStockPixels": 766400,
+    "visibleCandidatePixels": 766400,
+    "changedRGBPixelsGE8": 75018,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-04-sw29-a-29m-narrow-court-towers.jpg",
+    "model": "04-sw29-a-29m-narrow-court-towers.glb",
+    "stockSHA256": "12f3e9c8b21c25a5e612087dd22bcbc1378d8ad107d933fb04aedde48c679443",
+    "candidateSHA256": "8899865f06d0f040054bba2641e4a9f1cf1957fb70ddeb2f25982b6d4f68852a",
+    "sourcePiece": "17631",
+    "faceId": 71,
+    "orthographicSourceNormalDirection": [
+      -0.25484688277794165,
+      0.10703346955685294,
+      -0.9610394907250108
+    ],
+    "centerRelativeToSourceOwnerM": [
+      -0.5725006647964648,
+      3.262500000000003,
+      -4.5202811049977925
+    ],
+    "extentM": [
+      8.0,
+      8.058333333333334
+    ],
+    "visibleStockPixels": 729600,
+    "visibleCandidatePixels": 729600,
+    "changedRGBPixelsGE8": 96615,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-01-sw41-a-broad-central-41m-occupied-towers.jpg",
+    "model": "01-sw41-a-broad-central-41m-occupied-towers.glb",
+    "stockSHA256": "9f736333bcaaa626beb10739a3249fb6370eced0fa3a6395dd0100dc6ff034d6",
+    "candidateSHA256": "20226cd9435c97b9c2381a7e53d31f070d01f3becb3115d44287c264f9143294",
+    "sourcePiece": "17653",
+    "faceId": 66,
+    "orthographicSourceNormalDirection": [
+      0.15863349044304537,
+      0.10703346955685294,
+      0.9815188495920383
+    ],
+    "centerRelativeToSourceOwnerM": [
+      2.2787840681920386,
+      -15.797058823529412,
+      5.0755614742121224
+    ],
+    "extentM": [
+      8.0,
+      6.4
+    ],
+    "visibleStockPixels": 785600,
+    "visibleCandidatePixels": 785600,
+    "changedRGBPixelsGE8": 111089,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-10-cm68-compact-tall-bridge-court.jpg",
+    "model": "10-cm68-compact-tall-bridge-court.glb",
+    "stockSHA256": "535a3450a961a2148dfa986e5d184868081b01528a2b6d94e54344148cbb8283",
+    "candidateSHA256": "011b46056c85e10eeb08636355bf1f40bed060f56fe03f00001838ed2532bcbc",
+    "sourcePiece": "17565",
+    "faceId": 88,
+    "orthographicSourceNormalDirection": [
+      0.973031541425936,
+      0.10703346955685294,
+      -0.20433662369944652
+    ],
+    "centerRelativeToSourceOwnerM": [
+      3.6539997558593775,
+      0.12096774193548754,
+      0.36522462200295536
+    ],
+    "extentM": [
+      7.061004638671875,
+      6.4
+    ],
+    "visibleStockPixels": 669600,
+    "visibleCandidatePixels": 669600,
+    "changedRGBPixelsGE8": 40381,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  },
+  {
+    "file": "05-detail-06-mg75-broad-low-raised-block.jpg",
+    "model": "06-mg75-broad-low-raised-block.glb",
+    "stockSHA256": "2c3c04ff1bf5b09e7985278f0c336478401171ba47640f27d974942f57242302",
+    "candidateSHA256": "1541b30f88869a10d630252aa8184c0ad671a165506151c421a22e9edc66fb30",
+    "sourcePiece": "21573",
+    "faceId": 106,
+    "orthographicSourceNormalDirection": [
+      -0.9564074737869264,
+      0.10703346955685294,
+      0.2717141521509911
+    ],
+    "centerRelativeToSourceOwnerM": [
+      -6.85459321120689,
+      -3.527039234058293,
+      -4.843986511230469
+    ],
+    "extentM": [
+      8.0,
+      6.4
+    ],
+    "visibleStockPixels": 345946,
+    "visibleCandidatePixels": 345944,
+    "changedRGBPixelsGE8": 24325,
+    "scope": "Actual complete GLB pixel raster, same zoomed source-local camera and stock proxy lights. Crop selected from largest retained opaque pocket; no generated illustration."
+  }
+]

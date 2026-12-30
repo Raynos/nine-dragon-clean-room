@@ -1,0 +1,3 @@
+# Separate indexed source-mask retry harness
+
+Exact current source 854c5ef, Vite compiled37 tracked source modules and both frozen native data subsets verified. Previous preflight remains unchanged. Mask pass repeats actual Whole/Joined native indexed geometry and original slot draw order with extra binary combined side/lower red versus exact top blue class attribute; black context, no tone mapping. Exact same 15 raw capture sequence, no threshold or dilation waiver. GPU service result in ../publish/service-indexed-retry: original source strict pass, inspection one persistent RGB1 outside exact mask, explicit hold. No tower run. No further lane action.

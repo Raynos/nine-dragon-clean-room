@@ -1,0 +1,79 @@
+{
+  "currentSourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "actualSoftwareWebGPU": true,
+  "sourceOwners": 7,
+  "trueNativeSourceCells": 6,
+  "changedNativeSourceCells": [
+    "7,6,0",
+    "7,6,1"
+  ],
+  "compiledTrackedModules": 37,
+  "actualGPUReadbackFrames": 12,
+  "actualGPUAllModeRepeatHashesExact": true,
+  "actualGPUAllModesExpectedMismatchBytes": 0,
+  "actualGPUAllModesOutsideSlotBytes": 0,
+  "initialNativeCPUToGPUUploadExact": true,
+  "stockRestoreGPUBytesExact": true,
+  "actualFrames": [
+    {
+      "camera": "source",
+      "anyRGBChangedPixels": 333,
+      "strongRGB8ChangedPixels": 261,
+      "stockAndRestoredRGBExact": true,
+      "candidateRepeatRGBExact": true,
+      "stockRepeatRGBExact": true
+    },
+    {
+      "camera": "inspection",
+      "anyRGBChangedPixels": 91361,
+      "strongRGB8ChangedPixels": 70987,
+      "stockAndRestoredRGBExact": true,
+      "candidateRepeatRGBExact": true,
+      "stockRepeatRGBExact": true
+    }
+  ],
+  "actualIndependentGPUProjectionMask": [
+    {
+      "camera": "source",
+      "stockCombinedSideLowerPixels": 352,
+      "stockLowerPixels": 0,
+      "candidateCombinedSideLowerPixels": 360,
+      "candidateLowerPixels": 0,
+      "stockUpperExcludedPixels": 0,
+      "candidateUpperExcludedPixels": 0,
+      "sideLowerProjectedUnionPixels": 361,
+      "changedOutsideExactSideLowerMask": 0,
+      "changedOutsideExactSideLowerMaskRGB8": 0,
+      "changedOutsideFullOwnerProjectionIncludingUpperDiagnosticOnly": 0,
+      "changedOnExcludedUpperOnly": 0,
+      "ambiguousMaskPixels": 0,
+      "maskDilatedPixels": 0,
+      "strictPass": true
+    },
+    {
+      "camera": "inspection",
+      "stockCombinedSideLowerPixels": 110884,
+      "stockLowerPixels": 0,
+      "candidateCombinedSideLowerPixels": 110830,
+      "candidateLowerPixels": 0,
+      "stockUpperExcludedPixels": 0,
+      "candidateUpperExcludedPixels": 0,
+      "sideLowerProjectedUnionPixels": 110903,
+      "changedOutsideExactSideLowerMask": 1,
+      "changedOutsideExactSideLowerMaskRGB8": 0,
+      "changedOutsideFullOwnerProjectionIncludingUpperDiagnosticOnly": 1,
+      "changedOnExcludedUpperOnly": 0,
+      "ambiguousMaskPixels": 0,
+      "maskDilatedPixels": 0,
+      "strictPass": false
+    }
+  ],
+  "strictSideLowerMaskPassed": false,
+  "actualSourceStockRestoredAfterMasksExact": true,
+  "scope": "Independent raw captured PNG pixel equality and actual GPU backend readback SHA comparison across repeated candidate and stock/restore frames; actual independent GPU source non-top side/lower projected mask with no dilation, no full gameplay or hardware performance proof."
+}
+Traceback (most recent call last):
+  File "/workspace/scratch/9d7164ac4279/nd2-v31-hour22-opaque-native-gpu/preflight-indexed-retry/verify-readbacks.py", line 56, in <module>
+    (P/'independent-gpu-readback-validation.json').write_text(json.dumps(Q,indent=2)+'\n');print(json.dumps(Q,indent=2));assert strict,('strict exact source side/lower GPU mask failed',maskRows)
+                                                                                                                                ^^^^^^
+AssertionError: ('strict exact source side/lower GPU mask failed', [{'camera': 'source', 'stockCombinedSideLowerPixels': 352, 'stockLowerPixels': 0, 'candidateCombinedSideLowerPixels': 360, 'candidateLowerPixels': 0, 'stockUpperExcludedPixels': 0, 'candidateUpperExcludedPixels': 0, 'sideLowerProjectedUnionPixels': 361, 'changedOutsideExactSideLowerMask': 0, 'changedOutsideExactSideLowerMaskRGB8': 0, 'changedOutsideFullOwnerProjectionIncludingUpperDiagnosticOnly': 0, 'changedOnExcludedUpperOnly': 0, 'ambiguousMaskPixels': 0, 'maskDilatedPixels': 0, 'strictPass': True}, {'camera': 'inspection', 'stockCombinedSideLowerPixels': 110884, 'stockLowerPixels': 0, 'candidateCombinedSideLowerPixels': 110830, 'candidateLowerPixels': 0, 'stockUpperExcludedPixels': 0, 'candidateUpperExcludedPixels': 0, 'sideLowerProjectedUnionPixels': 110903, 'changedOutsideExactSideLowerMask': 1, 'changedOutsideExactSideLowerMaskRGB8': 0, 'changedOutsideFullOwnerProjectionIncludingUpperDiagnosticOnly': 1, 'changedOnExcludedUpperOnly': 0, 'ambiguousMaskPixels': 0, 'maskDilatedPixels': 0, 'strictPass': False}])

@@ -1,0 +1,112 @@
+{
+  "sourceFaces": 108,
+  "facesWithStitchedAlignedEdges": 0,
+  "trianglesAddedByConforming": 0,
+  "finalOutwardTriangles": 22616,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "14-back-broad-18m-residence": {
+      "faces": 4,
+      "finalTriangles": 168,
+      "trianglesAddedByConforming": 0
+    },
+    "19-back-phase68-12m-compact-residence": {
+      "faces": 4,
+      "finalTriangles": 520,
+      "trianglesAddedByConforming": 0
+    },
+    "13-ts68-18m-occupied-tower": {
+      "faces": 4,
+      "finalTriangles": 1928,
+      "trianglesAddedByConforming": 0
+    },
+    "12-ts68-broad-21m-occupied-block": {
+      "faces": 4,
+      "finalTriangles": 1288,
+      "trianglesAddedByConforming": 0
+    },
+    "15-back-15m-compact-residence": {
+      "faces": 8,
+      "finalTriangles": 1296,
+      "trianglesAddedByConforming": 0
+    },
+    "18-back-phase68-radio-stacked-housing": {
+      "faces": 12,
+      "finalTriangles": 1384,
+      "trianglesAddedByConforming": 0
+    },
+    "17-back-phase71-mid-height-housing": {
+      "faces": 8,
+      "finalTriangles": 1296,
+      "trianglesAddedByConforming": 0
+    },
+    "16-back-high-courtyard-15-6m-housing": {
+      "faces": 4,
+      "finalTriangles": 768,
+      "trianglesAddedByConforming": 0
+    },
+    "02-sw41-b-compact-41m-shaft": {
+      "faces": 8,
+      "finalTriangles": 3296,
+      "trianglesAddedByConforming": 0
+    },
+    "04-sw29-a-29m-narrow-court-towers": {
+      "faces": 8,
+      "finalTriangles": 2016,
+      "trianglesAddedByConforming": 0
+    },
+    "01-sw41-a-broad-central-41m-occupied-towers": {
+      "faces": 8,
+      "finalTriangles": 3216,
+      "trianglesAddedByConforming": 0
+    },
+    "03-sw35-mid-35m-occupied-shaft": {
+      "faces": 4,
+      "finalTriangles": 2488,
+      "trianglesAddedByConforming": 0
+    },
+    "05-sw21-occupied-rectangular-tower": {
+      "faces": 4,
+      "finalTriangles": 520,
+      "trianglesAddedByConforming": 0
+    },
+    "20-back-phase72-broader-8-6m-house": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "11-cm68-deep-rectangular-court": {
+      "faces": 4,
+      "finalTriangles": 968,
+      "trianglesAddedByConforming": 0
+    },
+    "10-cm68-compact-tall-bridge-court": {
+      "faces": 4,
+      "finalTriangles": 264,
+      "trianglesAddedByConforming": 0
+    },
+    "08-mg72-tall-thin-bridge-spine": {
+      "faces": 4,
+      "finalTriangles": 208,
+      "trianglesAddedByConforming": 0
+    },
+    "09-mg72-tall-wider-service-wall": {
+      "faces": 4,
+      "finalTriangles": 408,
+      "trianglesAddedByConforming": 0
+    },
+    "07-mg75-tall-broad-raised-block": {
+      "faces": 4,
+      "finalTriangles": 88,
+      "trianglesAddedByConforming": 0
+    },
+    "06-mg75-broad-low-raised-block": {
+      "faces": 4,
+      "finalTriangles": 488,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

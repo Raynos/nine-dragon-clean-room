@@ -1,0 +1,26 @@
+{
+  "1951": {
+    "faces": 276,
+    "geometryFaces": 142,
+    "pockets": 294,
+    "pocketSurfaceM2": 647.8356749201968
+  },
+  "807": {
+    "faces": 116,
+    "geometryFaces": 44,
+    "pockets": 116,
+    "pocketSurfaceM2": 193.30705646219042
+  },
+  "5057": {
+    "faces": 52,
+    "geometryFaces": 25,
+    "pockets": 43,
+    "pocketSurfaceM2": 61.61021397572631
+  },
+  "4972": {
+    "faces": 36,
+    "geometryFaces": 24,
+    "pockets": 69,
+    "pocketSurfaceM2": 154.2597103262926
+  }
+}

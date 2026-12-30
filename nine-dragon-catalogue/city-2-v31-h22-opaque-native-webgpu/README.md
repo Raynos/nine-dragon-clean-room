@@ -1,0 +1,9 @@
+# H22 actual native service-deck GPU proof — original source PASS, inspection HOLD
+
+Two independent actual current source WebGPU native cityWalls/Whole capture experiments for seven existing original service deck owners. Exact pinned source 854c5ef61bb0f3c9c8b8d782481c63d98c72c081. No new model count, branch update, game installation, new buildings or full gameplay claim. Standard authored Whole City source camera and narrowed same-eye inspection deliberately distinguished.
+
+- service/: original actual renderer run, 15 raw captures, native GPU stock/candidate/repeat/restore exact; strict independent mask held due tone-mapped color ambiguity and one persistent RGB1 inspection off-mask pixel.
+- service-indexed-retry/: independent actual native indexed no-tone-map mask retry, 15 raw captures, pixel-identical shader views across both runs. Original source strict side/lower mask PASS (333 RGB changed, 261≥8, 0 off mask). Zoomed same-source-eye inspection strict HOLD (91,361 RGB changed,70,987≥8, one persistent RGB1 off-mask x352,y253, zero ≥8 outside); zero mask ambiguity, no dilation/threshold waiver. Source stock/candidate/repeat/restore GPU bytes all exact. Raw captures retained, byte-identical physical files hardlinked with all original names intact, explicitly labeled PASS/HOLD comparison JPGs. No tower GPU run.
+- reproduction/: exact original and indexed-retry preflight scripts and source/compiled/dependency/mask proof receipts, plus source-pinned compile reconstruction helper. Source blobs referenced at original exact Git pin and large frozen preview data referenced from separate H22 opaque-native CPU package, not duplicated.
+
+Root manifest includes both frozen actual raw evidence directories and reproduction entries. Existing raw capture folders and their own manifests are unchanged.

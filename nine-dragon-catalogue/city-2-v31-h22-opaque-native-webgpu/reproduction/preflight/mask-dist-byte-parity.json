@@ -1,0 +1,20 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "rows": [
+    {
+      "mode": "service",
+      "sourceMaskPackedSHA256": "b8f0c5236f123b5cb68fadf81f906bc6742d303197d6fd08dd10bf46c9e80765",
+      "preflightPublicDistByteExact": true,
+      "maskRows": 6,
+      "sourceOwners": 7
+    },
+    {
+      "mode": "tower",
+      "sourceMaskPackedSHA256": "4fa82188466ff8fc445f0918b3162a7709957935ef5667bdfbbce83631988943",
+      "preflightPublicDistByteExact": true,
+      "maskRows": 6,
+      "sourceOwners": 2
+    }
+  ],
+  "scope": "Exact frozen prepared target owner mask source tags equal Vite bundled public bytes. No GPU execution."
+}

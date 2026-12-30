@@ -1,0 +1,374 @@
+[
+  {
+    "id": "01-deep-square-service-platforms",
+    "file": "01-deep-square-service-platforms.glb",
+    "description": "3.8m deep existing square service podiums: cruciform lower load cells and broad closed edge bearings; original top stays exact",
+    "group": "2628+2631",
+    "piece": "21578",
+    "sourceOwners": [
+      "21578",
+      "21572"
+    ],
+    "sha256": "300f03d392109194e6ed3753fc878f6a17b8fd0d69a53c0ec75d03fc61a90cfd",
+    "normalizedGeometrySHA256": "cff9e8091187fec09f9ca8577a3fd9a6b2363f5b485704bb06791e601f14d704",
+    "candidateTriangles": 3886,
+    "half": [
+      7.25,
+      1.9,
+      7.75
+    ],
+    "shellBands": 10
+  },
+  {
+    "id": "02-deep-rectangular-service-platforms",
+    "file": "02-deep-rectangular-service-platforms.glb",
+    "description": "3.8m deep original long service decks: longitudinal load galleries, diagonal closed edge cassette and parallel lower beams; preserve top/perimeter",
+    "group": "2626+2627+2629+2630+2633",
+    "piece": "21570",
+    "sourceOwners": [
+      "21570",
+      "21574",
+      "21582",
+      "21568",
+      "21576"
+    ],
+    "sha256": "f3f871731e5b8b2fb394e6cfb15a47ac884ce3e492d557c8d1dc61937081d6ce",
+    "normalizedGeometrySHA256": "b6b4cc09d8df5d07dda00b7077cbd542bb17030027a10fe5043a0e3ea8fe68d7",
+    "candidateTriangles": 2784,
+    "half": [
+      7.25,
+      1.9,
+      8.25
+    ],
+    "shellBands": 11
+  },
+  {
+    "id": "03-tower-34m-square-column",
+    "file": "03-tower-34m-square-column.glb",
+    "description": "Original 34.24m square tower shaft: large continuous structural rhythm with deep capital, long grouped inset spine and stepped concrete collars; no added mass or new apertures",
+    "group": "6849",
+    "piece": "59491",
+    "sourceOwners": [
+      "59491"
+    ],
+    "sha256": "c738ceff456f9778b7cb335cb63a1db3b7b78d8dbde93ef6d34b366fde65182f",
+    "normalizedGeometrySHA256": "1d1dbe8f439c59e559254b9b1bcb01f6659efc1d4a7f9deae81a63b58682ab5b",
+    "candidateTriangles": 2160,
+    "half": [
+      1.7,
+      17.121,
+      1.7
+    ],
+    "shellBands": 15
+  },
+  {
+    "id": "04-compact-eight-metre-service-core",
+    "file": "04-compact-eight-metre-service-core.glb",
+    "description": "Original 8m compact service core: asymmetric lower bearing, repeated panel formwork recess and robust stepped original caps",
+    "group": "2635",
+    "piece": "21734",
+    "sourceOwners": [
+      "21734"
+    ],
+    "sha256": "e37c6eea4956ebc0d6f97f1f55bf61e5f0250d614992eb7f1d9208f5dee076f3",
+    "normalizedGeometrySHA256": "1dd153c90a70dc0f043d129c8cd127ee6acda337faa12d75e1af10f17d067547",
+    "candidateTriangles": 880,
+    "half": [
+      1.1,
+      4.0,
+      2.0
+    ],
+    "shellBands": 10
+  },
+  {
+    "id": "05-thin-tall-wall-pier",
+    "file": "05-thin-tall-wall-pier.glb",
+    "description": "Original 28m slim supporting wall/plate: restrained inset long shear web and paired vertical compression ribs; source concrete phase and lower/upper corners exact",
+    "group": "6176",
+    "piece": "55604",
+    "sourceOwners": [
+      "55604"
+    ],
+    "sha256": "8d3eb3d1e7da23a16a4e5cd5ec6f34c9e8189afcd822ec01d4b68106172e2188",
+    "normalizedGeometrySHA256": "fba0e18a3452c6beca7d77a6bfc5deaa4b8567bcab1999180caf6f943878a467",
+    "candidateTriangles": 1872,
+    "half": [
+      0.25,
+      14.075,
+      1.75
+    ],
+    "shellBands": 13
+  },
+  {
+    "id": "06-deep-service-core-transfer",
+    "file": "06-deep-service-core-transfer.glb",
+    "description": "Original broad 3.45m service block below tall support: inset thick plate bearing with geometric lower channels, no near/collision change",
+    "group": "6176",
+    "piece": "55603",
+    "sourceOwners": [
+      "55603"
+    ],
+    "sha256": "0bccd2ed1b31e8e1c2571f0a7d24bdedb663a3ea8ae84105e0075008a069b31b",
+    "normalizedGeometrySHA256": "91cd347a5683a570a590e90653dc52145fa940643b1775a4ec139122f137daea",
+    "candidateTriangles": 2432,
+    "half": [
+      4.7,
+      1.725,
+      3.34
+    ],
+    "shellBands": 9
+  },
+  {
+    "id": "07-vertical-wide-blade-pier-bank",
+    "file": "07-vertical-wide-blade-pier-bank.glb",
+    "description": "Original 18\u201320m broad blade wall/piers: sculpted inward interrupted load webs, large seam rhythm, exact source caps, no exterior protrusion",
+    "group": "5051+5059",
+    "piece": "49917",
+    "sourceOwners": [
+      "49917",
+      "46576"
+    ],
+    "sha256": "b4a9f1587ff28b53d8c40bc71277d008f029ee204acd9badb4a1d49c9d647dc0",
+    "normalizedGeometrySHA256": "5efd4f9db7b4289d690819145666eceabbbb079f1723e11bedbc24d900546c92",
+    "candidateTriangles": 1612,
+    "half": [
+      0.5,
+      10.0,
+      1.755
+    ],
+    "shellBands": 13
+  },
+  {
+    "id": "08-vertical-narrow-blade-column-bank",
+    "file": "08-vertical-narrow-blade-column-bank.glb",
+    "description": "Original narrow 19\u201320m supporting blade columns: closed paired axial compression channels and interrupted collars; geometry distinct from wide plate shear web",
+    "group": "5051+5059",
+    "piece": "49916",
+    "sourceOwners": [
+      "49916",
+      "49896",
+      "46575"
+    ],
+    "sha256": "ab0cd3b772f62ff8ad6ac1e3294e5ccc8571d8ac4c99320aa1cf7a6e6a504683",
+    "normalizedGeometrySHA256": "ada68b1755925b505a9a5dc7ef635afb25de3855bd846acfb74c2e188224a567",
+    "candidateTriangles": 1344,
+    "half": [
+      0.5,
+      10.25,
+      1.13
+    ],
+    "shellBands": 12
+  },
+  {
+    "id": "09-tall-transfer-beam-bank",
+    "file": "09-tall-transfer-beam-bank.glb",
+    "description": "Existing broad 2.21m deep service transfer panels across sibling groups: paired recessed load-bearing underside and broad material joints",
+    "group": "2666+2670+2685",
+    "piece": "22426",
+    "sourceOwners": [
+      "22426",
+      "22501",
+      "22283"
+    ],
+    "sha256": "f2293ff39f8a9e58bbfd8f928317315e385ac9941291d85c4f7d90254535414e",
+    "normalizedGeometrySHA256": "9fa691d5820741072ee1b9ece9f0493ff8f670b31f2c9013f46c02ff51e586ca",
+    "candidateTriangles": 3328,
+    "half": [
+      5.4,
+      1.105,
+      5.75
+    ],
+    "shellBands": 10
+  },
+  {
+    "id": "10-compact-transfer-beam-bank",
+    "file": "10-compact-transfer-beam-bank.glb",
+    "description": "Existing compact 2.21m deep original transfer blocks: large staggered load diaphragms and inward stepped edge; no recolor copy of larger beam channel",
+    "group": "2667+2672+2675+2676+2683+2697",
+    "piece": "22481",
+    "sourceOwners": [
+      "22481",
+      "22497",
+      "22430",
+      "22285",
+      "22525",
+      "22483"
+    ],
+    "sha256": "47d6f703ad7224442f7078d480f03297e086a120f564d42d83e425ad9ba3315a",
+    "normalizedGeometrySHA256": "cd54795b8c73c0e309e0450afa5cf2d74096cf7de3217a181ad5cdbe928410e7",
+    "candidateTriangles": 3886,
+    "half": [
+      4.65,
+      1.105,
+      5.75
+    ],
+    "shellBands": 10
+  },
+  {
+    "id": "11-giant-thin-platform-underside-bank",
+    "file": "11-giant-thin-platform-underside-bank.glb",
+    "description": "Original 26.5\u00d721.6m service slabs, ~573m\u00b2 original top per slab; meaningful broad underside rib-grid and source lower edge, no top or walk updates",
+    "group": "2614",
+    "piece": "21478",
+    "sourceOwners": [
+      "21478",
+      "21466"
+    ],
+    "sha256": "631565703b50f579784fe2a2673ba94a662c16f5d194aeb0d762966b14a76a04",
+    "normalizedGeometrySHA256": "30fac7974329e839f50786249403aa4c30ecadf5391f48e609e910b9ec6b08f9",
+    "candidateTriangles": 3808,
+    "half": [
+      13.259,
+      0.3,
+      10.8
+    ],
+    "shellBands": 9
+  },
+  {
+    "id": "12-wide-deep-transfer-apron",
+    "file": "12-wide-deep-transfer-apron.glb",
+    "description": "Original 24.6\u00d714.6\u00d72.6m transfer podium at group1957; high-impact deep closed coffer pockets, long load path and preserved upper surface",
+    "group": "1957",
+    "piece": "18242",
+    "sourceOwners": [
+      "18242"
+    ],
+    "sha256": "ae875722ba6fe41215201d8ebb7990c2bfd4adcfa2a3e26b88bc485262c81a07",
+    "normalizedGeometrySHA256": "bf4970d3461cb67c9063f0b41345859e06ffe2b7743bea797ba1d722f767e971",
+    "candidateTriangles": 3408,
+    "half": [
+      12.3,
+      1.3,
+      7.3
+    ],
+    "shellBands": 11
+  },
+  {
+    "id": "13-tower-edge-nine-metre-support",
+    "file": "13-tower-edge-nine-metre-support.glb",
+    "description": "Original 9m group6827 edge support: large capital/footing and long closed recessed service bay, exact original phase and top",
+    "group": "6827",
+    "piece": "59469",
+    "sourceOwners": [
+      "59469"
+    ],
+    "sha256": "d9a1cb78b294d85b8c173b3bbc9c226fdd1c4038e084309c12b37b67e59d00d8",
+    "normalizedGeometrySHA256": "1665be4b2a67ed76b3517af0177628b7cd5f938df7238165b775509e61f82274",
+    "candidateTriangles": 1056,
+    "half": [
+      1.6,
+      4.5,
+      2.0
+    ],
+    "shellBands": 12
+  },
+  {
+    "id": "14-bridge-paired-support-vertical",
+    "file": "14-bridge-paired-support-vertical.glb",
+    "description": "Original bridge 1797/1802/1805 tall structural support: closed long load web, broad original caps and no new openings",
+    "group": "1797",
+    "piece": "17410",
+    "sourceOwners": [
+      "17410"
+    ],
+    "sha256": "8240c238b0c485b0648d544f01116b654dd7b0618084f7604d7d6d3c23f7653f",
+    "normalizedGeometrySHA256": "2faae8f24e2dc226c2b2776c46174cebdd6a4cc15bc73b174aa44db82ef1d299",
+    "candidateTriangles": 1232,
+    "half": [
+      1.2,
+      4.1,
+      2.112
+    ],
+    "shellBands": 11
+  },
+  {
+    "id": "15-bridge-paired-support-transfer-cap",
+    "file": "15-bridge-paired-support-transfer-cap.glb",
+    "description": "Original bridge supports compact lower transfer block: thick closed bearing collars over exact original footprint",
+    "group": "1797",
+    "piece": "17409",
+    "sourceOwners": [
+      "17409"
+    ],
+    "sha256": "cdf24d26793973bd95bdb2911b5f3f4a65996049f9fa0aae5b330559e20065e8",
+    "normalizedGeometrySHA256": "3a0f7ab460a5460c0ebe0fb170a3b7bb153c228967ba6e3cb2bb03996a6e44fe",
+    "candidateTriangles": 2160,
+    "half": [
+      3.2,
+      2.5,
+      4.112
+    ],
+    "shellBands": 11
+  },
+  {
+    "id": "16-long-platform-underframe-bank",
+    "file": "16-long-platform-underframe-bank.glb",
+    "description": "Existing long thin platforms with substantial visible lower face, transversely folded baffle pockets and exact perimeter",
+    "group": "1426+57",
+    "piece": "12666",
+    "sourceOwners": [
+      "12666",
+      "329"
+    ],
+    "sha256": "0e05a89c5f35c5bdd39335a35002bc16a13b51c62a6afe2e4753ffaa6f81cfb0",
+    "normalizedGeometrySHA256": "dd11e2d5fee3602cc264b28b3bb740e6729eb97ca67d0465da32bbafc40721a6",
+    "candidateTriangles": 3260,
+    "half": [
+      3.7065,
+      0.4,
+      7.75
+    ],
+    "shellBands": 8
+  },
+  {
+    "id": "17-large-terrace-deck-bank",
+    "file": "17-large-terrace-deck-bank.glb",
+    "description": "Existing broad thin 50m\u00b2+ deck owners: closed inward repeated diaphragm cells under original top, no walk apertures",
+    "group": "2545+314+315+891",
+    "piece": "2969",
+    "sourceOwners": [
+      "2969",
+      "2970",
+      "5543",
+      "20678"
+    ],
+    "sha256": "5d16f3bf55e0e181826ea5833ead916724cbe229eca8e723e86613334cdd40b0",
+    "normalizedGeometrySHA256": "addb0aea7e39a75e4794a6568d07a9c7400d5d702e143af004a9a88409076024",
+    "candidateTriangles": 2256,
+    "half": [
+      4.5295,
+      0.45,
+      4.0
+    ],
+    "shellBands": 8
+  },
+  {
+    "id": "18-tin-terrace-grouped-lap-bank",
+    "file": "18-tin-terrace-grouped-lap-bank.glb",
+    "description": "Existing tin roof/service terrace cohorts; source-preserved top and clearly separate inward folded lower seam rhythm",
+    "group": "2328+2336+3231+3232+3236+3237+3238+3239+3240+3245+3246",
+    "piece": "20037",
+    "sourceOwners": [
+      "20037",
+      "25669",
+      "25670",
+      "25674",
+      "25675",
+      "25676",
+      "25677",
+      "25678",
+      "25683",
+      "25684",
+      "20093"
+    ],
+    "sha256": "c89c7a826905d6b65905d846fed05efe69ff724813243371e09e69878350d794",
+    "normalizedGeometrySHA256": "10a64a90b505fa56c73d3506396b3897a88e62df72330717b4847a7ae73782ba",
+    "candidateTriangles": 1872,
+    "half": [
+      3.1,
+      0.15,
+      2.75
+    ],
+    "shellBands": 9
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "actualWorkerFaces": 360,
+  "strictSourcePlaneMatches": 360,
+  "maxAbsoluteError": {
+    "normal": 2.0095036745715333e-14,
+    "planeM": 6.714666691998161e-06,
+    "tangentStartM": 6.7146666777873065e-06,
+    "wideM": 4.5013427651952043e-07,
+    "baseM": 6.639480602643744e-06,
+    "highM": 3.8146972514141453e-07
+  },
+  "mismatches": [],
+  "scope": "Independent exact current actual raw worker plane/base/height/rotation/cell; not runtime/gameplay."
+}

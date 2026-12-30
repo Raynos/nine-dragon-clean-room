@@ -1,0 +1,80 @@
+{
+  "source": "reaim/moon-gate-large",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "reaim/moon-gate-large",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "cloud-gardens/gate",
+    "feet": {
+      "x": 209.6,
+      "y": 412.05,
+      "z": -123.77
+    },
+    "headingDegrees": 90,
+    "requestedPitch": -2,
+    "zoom": 1.7,
+    "actualPitch": -0.03490658503988659,
+    "actualYaw": 4.71238898038469,
+    "eyes": [
+      202.22304977968983,
+      413.8076087781956,
+      -123.14999999999999
+    ],
+    "target": [
+      215.58103958468527,
+      403.5654908686383,
+      -219.43859859089648
+    ],
+    "arm": 7.381446798259641,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,6,1",
+      "6,6,2",
+      "7,6,1",
+      "7,6,2"
+    ],
+    "stockSolids": 4354,
+    "fov": 52,
+    "authoredSourceEye": "golden/moon-gate",
+    "sourceOriginalTarget": [
+      222.21086632007174,
+      413.10961884414553,
+      -123.14999999999999
+    ],
+    "mode": "same exact authored source eye/hero with weighted existing stock source cluster target",
+    "originalLens": "golden/moon-gate"
+  },
+  "eye": [
+    202.22304977968983,
+    413.8076087781956,
+    -123.14999999999999
+  ],
+  "at": [
+    215.58103958468527,
+    403.5654908686383,
+    -219.43859859089648
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 98387,
+  "vertices": 207885,
+  "cells": 9,
+  "nearTarget": 0,
+  "farTarget": 16,
+  "nativeInfo": {
+    "source": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Current exact authored golden/moon-gate source eye re-aimed toward existing source building group; target changed only + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

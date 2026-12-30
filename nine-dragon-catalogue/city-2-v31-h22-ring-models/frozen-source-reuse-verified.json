@@ -1,0 +1,7 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "frozenH22RootRingReviewFiles": 98,
+  "allExactSHA256": true,
+  "frozenManifestSHA256": "7778467300dd0f379bf5700186c4f38b2cbdc941e678b6039f0e316b085aeaf0",
+  "scope": "All frozen H22 source ring preflight files unchanged after independent GLB derivation."
+}

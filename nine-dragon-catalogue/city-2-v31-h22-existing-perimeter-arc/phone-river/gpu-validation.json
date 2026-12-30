@@ -1,0 +1,32 @@
+{
+  "scope": "Actual verified current source modules, native Whole/Joined stock/candidate, GPU buffer checks, 4\u00d7 hardware pipeline MSAA under software WebGPU. Current exact source eyes, current native FAR cell subset (not full game); closed-address guard CPU proof separate from pixel output.",
+  "cases": [
+    {
+      "lens": 0,
+      "scope": "golden/river exact current source lens static source native subset, phone; context near stock, current conservative cover masks. Not gameplay.",
+      "pixels": 576000,
+      "originalVsPhaseStockChangedPixels": 14,
+      "originalVsPhaseStockAtLeast8": 2,
+      "originalVsPhaseStockMaxChannelDelta": 35,
+      "stockAndCandidateRepeatExact": false,
+      "restoredStockPixelExact": false,
+      "stockRepeatChangedPixels": 4,
+      "candidateRepeatChangedPixels": 4,
+      "candidateRepeatAtLeast8": 1,
+      "candidateRepeatMaxChannelDelta": 15,
+      "stockRestoreChangedPixels": 6,
+      "candidateVsStockChangedPixels": 16345,
+      "candidateVsStockAtLeast8": 2619,
+      "candidateVsStockMaxChannelDelta": 111,
+      "actualGPUBytesRetired": 2455188,
+      "gpuChangedBytes": 432810,
+      "offTargetGPUBytes": 0,
+      "actualGPUBytesDisagreeWithExpected": 0,
+      "restoredGPUExact": true,
+      "actualMSAA": 4,
+      "depthOnlyChangedPixels": 2447,
+      "depthOnlyAtLeast8": 2023,
+      "presentationHeld": "Strict pixel repeat or restoration failed although exact GPU native-array proof passed; no result photo presented."
+    }
+  ]
+}

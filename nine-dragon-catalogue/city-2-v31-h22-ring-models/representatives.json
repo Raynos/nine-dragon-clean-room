@@ -1,0 +1,1172 @@
+[
+  {
+    "design": "01-foundation-pilaster-double-shell",
+    "file": "01-foundation-pilaster-double-shell.glb",
+    "source": {
+      "piece": "17",
+      "row": 234861,
+      "activePieceIndex": 17,
+      "group": "0",
+      "cell": "2,1,0",
+      "center": [
+        -72.449,
+        79.5,
+        -224.436
+      ],
+      "half": [
+        4.634,
+        15.5,
+        13
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9818562584929464,
+        "z": 0,
+        "w": 0.18962670607863305
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "e331602ba05d71b01c7279f519960aa174adacf0bcd5b3cbbb91e7b67de56f09",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 108
+    },
+    "tier": 0,
+    "sourceOwner": "17",
+    "description": "Foundation: paired three-step axial pilaster negative panels; broad structural sidewalls retained.",
+    "historicalRankedWallSamples": 922,
+    "sourceOriginalClosedAddressAssociations": 92,
+    "sourceRaw": {
+      "id": "17",
+      "kind": "",
+      "g": "0",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -72.449,
+        79.5,
+        -224.436
+      ],
+      "size": [
+        9.268,
+        31,
+        26
+      ],
+      "yaw": -158.138,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    "selectedRadialFaceIds": [
+      103,
+      102
+    ],
+    "pairedProfiles": [
+      "inner-foundation-pilaster",
+      "outer-foundation-pilaster"
+    ],
+    "pockets": 20,
+    "pocketM2": 41.26273355825791,
+    "maxDepth": 0.55,
+    "largestPocketM2": 8.059131657798648,
+    "faceId": 103,
+    "sha256": "95792f799c1acd3c0adc8dbbe81b81c42d45c381c467d3716a7497943cff71aa",
+    "triangles": 652,
+    "vertices": 1956,
+    "weldedVertices": 328,
+    "weldedEdges": 978,
+    "closedCompleteManifold": true,
+    "Euler": 2,
+    "originalSourceFaceBoundaryCornersExact": 24,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 4,
+        "triangles": 322,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 10,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 5,
+        "triangles": 322,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 10,
+        "originalBoundaryCornersExact": 4
+      }
+    ],
+    "sourceNativeCellOrigin": [
+      -96,
+      96,
+      -224
+    ],
+    "previewCenterNodeTranslation": [
+      -23.551000000000002,
+      16.5,
+      0.43600000000000705
+    ],
+    "actualClosedAddressesGuarded": 92,
+    "actualRadialClosedAddressesGuarded": 56,
+    "actualTangentStockAddressesHeld": 36,
+    "stockPreviewSHA256": "746feb210f508ab2c78dd5b57dd9f1a2e4f80907b31e738bf2cb4ee22e89de2f",
+    "sourceStockAndCandidateSameExactMaterialProxy": true,
+    "materialProxyFacts": [
+      {
+        "face": 0,
+        "stockTextureProxySHA256": "ab43e62d2baa34d133801081f8d9a1b0d6533d3f640812683617c74f6bb4b749",
+        "width": 227,
+        "height": 270,
+        "guardedTexels": 38695,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 262,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 1,
+        "stockTextureProxySHA256": "ab43e62d2baa34d133801081f8d9a1b0d6533d3f640812683617c74f6bb4b749",
+        "width": 227,
+        "height": 270,
+        "guardedTexels": 38967,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 278,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 4,
+        "stockTextureProxySHA256": "032683fbcc6ed6e0c10a640ca3b53f479bb9652657130e1bf87fed0a5f73e827",
+        "width": 81,
+        "height": 270,
+        "guardedTexels": 14518,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 218,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 5,
+        "stockTextureProxySHA256": "032683fbcc6ed6e0c10a640ca3b53f479bb9652657130e1bf87fed0a5f73e827",
+        "width": 81,
+        "height": 270,
+        "guardedTexels": 13940,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 192,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      }
+    ]
+  },
+  {
+    "design": "02-lower-retaining-web-rebate",
+    "file": "02-lower-retaining-web-rebate.glb",
+    "source": {
+      "piece": "34",
+      "row": 234878,
+      "activePieceIndex": 34,
+      "group": "0",
+      "cell": "3,1,0",
+      "center": [
+        -46.668,
+        110.5,
+        -232.796
+      ],
+      "half": [
+        4.6795,
+        15.5,
+        11.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9927992171141706,
+        "z": 0,
+        "w": 0.11979029383672943
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "bd55d8bbbc15744be0aef99c327d94b5a6873494e56bbcf054c76f016f3e1ca6",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 232
+    },
+    "tier": 1,
+    "sourceOwner": "34",
+    "description": "Lower retaining web: stepped axial web with contrasting inner cheek cross-section; actual source apertures remain flat.",
+    "historicalRankedWallSamples": 6715,
+    "sourceOriginalClosedAddressAssociations": 79,
+    "sourceRaw": {
+      "id": "34",
+      "kind": "",
+      "g": "0",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -46.668,
+        110.5,
+        -232.796
+      ],
+      "size": [
+        9.359,
+        31,
+        23
+      ],
+      "yaw": -166.24,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    "selectedRadialFaceIds": [
+      91,
+      90
+    ],
+    "pairedProfiles": [
+      "inner-low-retaining-web",
+      "outer-low-retaining-web"
+    ],
+    "pockets": 21,
+    "pocketM2": 65.47317908125508,
+    "maxDepth": 0.52,
+    "largestPocketM2": 9.836909051713171,
+    "faceId": 91,
+    "sha256": "d2b398c24f149a3c1297769517165b9a933b2d80b00c961774f47f41f2a9bb68",
+    "triangles": 684,
+    "vertices": 2052,
+    "weldedVertices": 344,
+    "weldedEdges": 1026,
+    "closedCompleteManifold": true,
+    "Euler": 2,
+    "originalSourceFaceBoundaryCornersExact": 24,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 4,
+        "triangles": 322,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 10,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 5,
+        "triangles": 354,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 11,
+        "originalBoundaryCornersExact": 4
+      }
+    ],
+    "sourceNativeCellOrigin": [
+      -32,
+      96,
+      -224
+    ],
+    "previewCenterNodeTranslation": [
+      14.668,
+      -14.5,
+      8.795999999999992
+    ],
+    "actualClosedAddressesGuarded": 79,
+    "actualRadialClosedAddressesGuarded": 52,
+    "actualTangentStockAddressesHeld": 27,
+    "stockPreviewSHA256": "2999fd0cfe2812a4f2e92c8338b9bc3e233ead1cb7e7281ff775d5ee3ee93af7",
+    "sourceStockAndCandidateSameExactMaterialProxy": true,
+    "materialProxyFacts": [
+      {
+        "face": 0,
+        "stockTextureProxySHA256": "3a7f296864233ca5c8f26edeed25ad74506c7344386a978bdfe03d8e6501e259",
+        "width": 200,
+        "height": 270,
+        "guardedTexels": 30287,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 213,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 1,
+        "stockTextureProxySHA256": "3a7f296864233ca5c8f26edeed25ad74506c7344386a978bdfe03d8e6501e259",
+        "width": 200,
+        "height": 270,
+        "guardedTexels": 30282,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 227,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 4,
+        "stockTextureProxySHA256": "398753ce55ea56a392a1ea53d23c99acad7b34a58c9bd8845cf6b1982b19e1e0",
+        "width": 82,
+        "height": 270,
+        "guardedTexels": 12509,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 196,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 5,
+        "stockTextureProxySHA256": "398753ce55ea56a392a1ea53d23c99acad7b34a58c9bd8845cf6b1982b19e1e0",
+        "width": 82,
+        "height": 270,
+        "guardedTexels": 12388,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 180,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      }
+    ]
+  },
+  {
+    "design": "03-deep-bearing-spandrel-cassettes",
+    "file": "03-deep-bearing-spandrel-cassettes.glb",
+    "source": {
+      "piece": "55",
+      "row": 234899,
+      "activePieceIndex": 55,
+      "group": "0",
+      "cell": "3,2,0",
+      "center": [
+        -55.436,
+        141.5,
+        -230.475
+      ],
+      "half": [
+        4.6655,
+        15.5,
+        10
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9896100228746614,
+        "z": 0,
+        "w": 0.14377761517709275
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "ff1bc2d5076cd4631b42ede357f28921a07d61a83ee0938cfc88586357b2738c",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 38
+    },
+    "tier": 2,
+    "sourceOwner": "55",
+    "description": "Deep bearing spandrel: broad horizontal lip and stepped spandrel section; actual source window pitch unchanged.",
+    "historicalRankedWallSamples": 1125,
+    "sourceOriginalClosedAddressAssociations": 68,
+    "sourceRaw": {
+      "id": "55",
+      "kind": "",
+      "g": "0",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -55.436,
+        141.5,
+        -230.475
+      ],
+      "size": [
+        9.331,
+        31,
+        20
+      ],
+      "yaw": -163.467,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    "selectedRadialFaceIds": [
+      203,
+      202
+    ],
+    "pairedProfiles": [
+      "inner-deep-bearing-spandrel",
+      "outer-deep-bearing-spandrel"
+    ],
+    "pockets": 24,
+    "pocketM2": 88.22759087831415,
+    "maxDepth": 0.46,
+    "largestPocketM2": 9.529534973428449,
+    "faceId": 203,
+    "sha256": "9154901cb3e4adc1aa4982cd1de9f49fe9dd2b49a3435069ddf00720b1a76bd6",
+    "triangles": 780,
+    "vertices": 2340,
+    "weldedVertices": 392,
+    "weldedEdges": 1170,
+    "closedCompleteManifold": true,
+    "Euler": 2,
+    "originalSourceFaceBoundaryCornersExact": 24,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 4,
+        "triangles": 386,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 12,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 5,
+        "triangles": 386,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 12,
+        "originalBoundaryCornersExact": 4
+      }
+    ],
+    "sourceNativeCellOrigin": [
+      -32,
+      160,
+      -224
+    ],
+    "previewCenterNodeTranslation": [
+      23.436,
+      18.5,
+      6.474999999999994
+    ],
+    "actualClosedAddressesGuarded": 68,
+    "actualRadialClosedAddressesGuarded": 48,
+    "actualTangentStockAddressesHeld": 20,
+    "stockPreviewSHA256": "579d04cbcca1ca02c922d5d3ad1c85b8076cebc6b7c57170a0f8bf7b111ee10c",
+    "sourceStockAndCandidateSameExactMaterialProxy": true,
+    "materialProxyFacts": [
+      {
+        "face": 0,
+        "stockTextureProxySHA256": "f3da40f887f57680c6531afe6ec3c71057a1f575e8a42ddf3d290f8b9ac3d661",
+        "width": 174,
+        "height": 270,
+        "guardedTexels": 30286,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 232,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 1,
+        "stockTextureProxySHA256": "f3da40f887f57680c6531afe6ec3c71057a1f575e8a42ddf3d290f8b9ac3d661",
+        "width": 174,
+        "height": 270,
+        "guardedTexels": 30312,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 246,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 4,
+        "stockTextureProxySHA256": "b9ed2bac408dff7715b86b68bd2dfa0a42b2432d7b7260e8c054e049372ddd18",
+        "width": 82,
+        "height": 270,
+        "guardedTexels": 12723,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 241,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 5,
+        "stockTextureProxySHA256": "b9ed2bac408dff7715b86b68bd2dfa0a42b2432d7b7260e8c054e049372ddd18",
+        "width": 82,
+        "height": 270,
+        "guardedTexels": 12492,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 209,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      }
+    ]
+  },
+  {
+    "design": "04-mid-arc-multilevel-coffer",
+    "file": "04-mid-arc-multilevel-coffer.glb",
+    "source": {
+      "piece": "65",
+      "row": 234909,
+      "activePieceIndex": 65,
+      "group": "0",
+      "cell": "4,2,0",
+      "center": [
+        52.06,
+        172.5,
+        -227.743
+      ],
+      "half": [
+        4.6545,
+        15.5,
+        8.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9859085820047033,
+        "z": 0,
+        "w": 0.16728499014996878
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "a205b1eb4836aeeb395294748fff730e5e7be9e8ce8b029e026f7f86c21fda2f",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 88
+    },
+    "tier": 3,
+    "sourceOwner": "65",
+    "description": "Middle arc coffer: paired four-stage depressed coffers, deeper corner/web transition; original continuous envelope.",
+    "historicalRankedWallSamples": 1567,
+    "sourceOriginalClosedAddressAssociations": 58,
+    "sourceRaw": {
+      "id": "65",
+      "kind": "",
+      "g": "0",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        52.06,
+        172.5,
+        -227.743
+      ],
+      "size": [
+        9.309,
+        31,
+        17
+      ],
+      "yaw": 160.74,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    "selectedRadialFaceIds": [
+      171,
+      170
+    ],
+    "pairedProfiles": [
+      "inner-middle-arc-coffer",
+      "outer-middle-arc-coffer"
+    ],
+    "pockets": 13,
+    "pocketM2": 64.92532421971268,
+    "maxDepth": 0.44,
+    "largestPocketM2": 10.69545198473764,
+    "faceId": 171,
+    "sha256": "0bf5f444306cd39afb223b81e3b3657954cc43fdd106d0481f3f68c98232f3ff",
+    "triangles": 532,
+    "vertices": 1596,
+    "weldedVertices": 268,
+    "weldedEdges": 798,
+    "closedCompleteManifold": true,
+    "Euler": 2,
+    "originalSourceFaceBoundaryCornersExact": 24,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 4,
+        "triangles": 242,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 6,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 5,
+        "triangles": 282,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 7,
+        "originalBoundaryCornersExact": 4
+      }
+    ],
+    "sourceNativeCellOrigin": [
+      32,
+      160,
+      -224
+    ],
+    "previewCenterNodeTranslation": [
+      -20.060000000000002,
+      -12.5,
+      3.742999999999995
+    ],
+    "actualClosedAddressesGuarded": 58,
+    "actualRadialClosedAddressesGuarded": 50,
+    "actualTangentStockAddressesHeld": 8,
+    "stockPreviewSHA256": "de6bda6fd41abf737108af9295c1e4899056789008624b9fdcf42db829240930",
+    "sourceStockAndCandidateSameExactMaterialProxy": true,
+    "materialProxyFacts": [
+      {
+        "face": 0,
+        "stockTextureProxySHA256": "e93327a8c348d402bc3fba2281dcd00a30aab09c493e4a13c0e7a40a5b125bd2",
+        "width": 148,
+        "height": 270,
+        "guardedTexels": 26118,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 152,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 1,
+        "stockTextureProxySHA256": "e93327a8c348d402bc3fba2281dcd00a30aab09c493e4a13c0e7a40a5b125bd2",
+        "width": 148,
+        "height": 270,
+        "guardedTexels": 26118,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 136,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 4,
+        "stockTextureProxySHA256": "e097c7c195a878b8284d8590d21d41f4fbd798e67087bbf9d5a56adb91365fb8",
+        "width": 81,
+        "height": 270,
+        "guardedTexels": 11937,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 191,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 5,
+        "stockTextureProxySHA256": "e097c7c195a878b8284d8590d21d41f4fbd798e67087bbf9d5a56adb91365fb8",
+        "width": 81,
+        "height": 270,
+        "guardedTexels": 11917,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 171,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      }
+    ]
+  },
+  {
+    "design": "05-upper-setback-web-recess",
+    "file": "05-upper-setback-web-recess.glb",
+    "source": {
+      "piece": "87",
+      "row": 234931,
+      "activePieceIndex": 87,
+      "group": "0",
+      "cell": "4,3,0",
+      "center": [
+        52.076,
+        203.5,
+        -227.79
+      ],
+      "half": [
+        4.656,
+        15.5,
+        7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9859085820047033,
+        "z": 0,
+        "w": 0.16728499014996878
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "4154f9b1b71b49ac7226e7312ce2b6376dd62286a8c869024c9acb1419ddc587",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 160
+    },
+    "tier": 4,
+    "sourceOwner": "87",
+    "description": "Upper setback web: three-stage setback rib-web inset; exact original taper roof retained.",
+    "historicalRankedWallSamples": 4260,
+    "sourceOriginalClosedAddressAssociations": 52,
+    "sourceRaw": {
+      "id": "87",
+      "kind": "",
+      "g": "0",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        52.076,
+        203.5,
+        -227.79
+      ],
+      "size": [
+        9.312,
+        31,
+        14
+      ],
+      "yaw": 160.74,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    "selectedRadialFaceIds": [
+      279,
+      278
+    ],
+    "pairedProfiles": [
+      "inner-upper-setback-web",
+      "outer-upper-setback-web"
+    ],
+    "pockets": 20,
+    "pocketM2": 59.91381218456941,
+    "maxDepth": 0.4,
+    "largestPocketM2": 10.897025663711377,
+    "faceId": 279,
+    "sha256": "972562180a0696d12c2fd65b85efecdb2dcabd5a54b72c15c38aec17d0ad86b2",
+    "triangles": 652,
+    "vertices": 1956,
+    "weldedVertices": 328,
+    "weldedEdges": 978,
+    "closedCompleteManifold": true,
+    "Euler": 2,
+    "originalSourceFaceBoundaryCornersExact": 24,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 4,
+        "triangles": 322,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 10,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 5,
+        "triangles": 322,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 10,
+        "originalBoundaryCornersExact": 4
+      }
+    ],
+    "sourceNativeCellOrigin": [
+      32,
+      224,
+      -224
+    ],
+    "previewCenterNodeTranslation": [
+      -20.076,
+      20.5,
+      3.789999999999992
+    ],
+    "actualClosedAddressesGuarded": 52,
+    "actualRadialClosedAddressesGuarded": 52,
+    "actualTangentStockAddressesHeld": 0,
+    "stockPreviewSHA256": "eb8474670f290d8b63a3822f1f8c461cbcb327941f0b67405d3794dcdb6d547c",
+    "sourceStockAndCandidateSameExactMaterialProxy": true,
+    "materialProxyFacts": [
+      {
+        "face": 0,
+        "stockTextureProxySHA256": "7694b5fa60edc84745cddbf3d137766e836797dd4f94961d23490829759c9ffe",
+        "width": 122,
+        "height": 270,
+        "guardedTexels": 24344,
+        "sourceWorkerGuardMatched": false,
+        "sourceNominalAndActualGuardRects": 124,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 1,
+        "stockTextureProxySHA256": "7694b5fa60edc84745cddbf3d137766e836797dd4f94961d23490829759c9ffe",
+        "width": 122,
+        "height": 270,
+        "guardedTexels": 24344,
+        "sourceWorkerGuardMatched": false,
+        "sourceNominalAndActualGuardRects": 124,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 4,
+        "stockTextureProxySHA256": "90b56f855309bd1765ea10901a7554babde8dd66996844862f4c760aedde36d9",
+        "width": 81,
+        "height": 270,
+        "guardedTexels": 15813,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 162,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 5,
+        "stockTextureProxySHA256": "90b56f855309bd1765ea10901a7554babde8dd66996844862f4c760aedde36d9",
+        "width": 81,
+        "height": 270,
+        "guardedTexels": 15725,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 160,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      }
+    ]
+  },
+  {
+    "design": "06-crown-spandrel-multi-step",
+    "file": "06-crown-spandrel-multi-step.glb",
+    "source": {
+      "piece": "121",
+      "row": 234965,
+      "activePieceIndex": 121,
+      "group": "0",
+      "cell": "3,3,0",
+      "center": [
+        -55.479,
+        234.5,
+        -230.618
+      ],
+      "half": [
+        4.669,
+        15.5,
+        5.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9896100228746614,
+        "z": 0,
+        "w": 0.14377761517709275
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "a7f7dbb558147a5b241e3a4c2d79c39e5bf3f27f3baeb7fb97e0a7ffd906c4ce",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 35
+    },
+    "tier": 5,
+    "sourceOwner": "121",
+    "description": "Crown spandrel: outer four-stage rain-cap inset with inner three-stage weather lip; paired broad structural pockets.",
+    "historicalRankedWallSamples": 4119,
+    "sourceOriginalClosedAddressAssociations": 50,
+    "sourceRaw": {
+      "id": "121",
+      "kind": "",
+      "g": "0",
+      "dist": 0,
+      "shape": "box",
+      "c": [
+        -55.479,
+        234.5,
+        -230.618
+      ],
+      "size": [
+        9.338,
+        31,
+        11
+      ],
+      "yaw": -163.467,
+      "look": {
+        "surface": 0,
+        "tint": 0
+      }
+    },
+    "selectedRadialFaceIds": [
+      367,
+      366
+    ],
+    "pairedProfiles": [
+      "inner-crown-spandrel",
+      "outer-crown-spandrel"
+    ],
+    "pockets": 23,
+    "pocketM2": 101.00936954619542,
+    "maxDepth": 0.36,
+    "largestPocketM2": 31.987632262516982,
+    "faceId": 367,
+    "sha256": "ad66d2d7e9da7e6b272b0f3941998efa9745b540aa72f9e9ec52b9831443248f",
+    "triangles": 836,
+    "vertices": 2508,
+    "weldedVertices": 420,
+    "weldedEdges": 1254,
+    "closedCompleteManifold": true,
+    "Euler": 2,
+    "originalSourceFaceBoundaryCornersExact": 24,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "candidate": false,
+        "stockExact": true,
+        "pockets": 0,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 4,
+        "triangles": 442,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 11,
+        "originalBoundaryCornersExact": 4
+      },
+      {
+        "face": 5,
+        "triangles": 386,
+        "candidate": true,
+        "stockExact": false,
+        "pockets": 12,
+        "originalBoundaryCornersExact": 4
+      }
+    ],
+    "sourceNativeCellOrigin": [
+      -32,
+      224,
+      -224
+    ],
+    "previewCenterNodeTranslation": [
+      23.479,
+      -10.5,
+      6.617999999999995
+    ],
+    "actualClosedAddressesGuarded": 50,
+    "actualRadialClosedAddressesGuarded": 50,
+    "actualTangentStockAddressesHeld": 0,
+    "stockPreviewSHA256": "5f2430e638366236264bcfc4b68771972532c9fcde543dff9eceb1edf6d0a38d",
+    "sourceStockAndCandidateSameExactMaterialProxy": true,
+    "materialProxyFacts": [
+      {
+        "face": 0,
+        "stockTextureProxySHA256": "2ec299d5259aa75a8e971711183ba7bb845f9f8abc9e22027731f57d962616e2",
+        "width": 96,
+        "height": 270,
+        "guardedTexels": 13751,
+        "sourceWorkerGuardMatched": false,
+        "sourceNominalAndActualGuardRects": 86,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 1,
+        "stockTextureProxySHA256": "2ec299d5259aa75a8e971711183ba7bb845f9f8abc9e22027731f57d962616e2",
+        "width": 96,
+        "height": 270,
+        "guardedTexels": 13751,
+        "sourceWorkerGuardMatched": false,
+        "sourceNominalAndActualGuardRects": 86,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 4,
+        "stockTextureProxySHA256": "65fd955ee635dcc71e42c64f25180b78b7fd7ca9df943666a17c8c328e3c41c1",
+        "width": 82,
+        "height": 270,
+        "guardedTexels": 11977,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 188,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      },
+      {
+        "face": 5,
+        "stockTextureProxySHA256": "65fd955ee635dcc71e42c64f25180b78b7fd7ca9df943666a17c8c328e3c41c1",
+        "width": 82,
+        "height": 270,
+        "guardedTexels": 11850,
+        "sourceWorkerGuardMatched": true,
+        "sourceNominalAndActualGuardRects": 186,
+        "scope": "Same exact source nominal source stock-color/lamp QA proxy texture in both stock and candidate; never substitute actual native source procedural shader."
+      }
+    ]
+  }
+]

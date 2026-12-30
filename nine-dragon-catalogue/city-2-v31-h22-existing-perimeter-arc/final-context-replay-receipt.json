@@ -1,0 +1,90 @@
+{
+  "sourcePin": "854c5ef61bb0f3c9c8b8d782481c63d98c72c081",
+  "scope": "Four actual source-native CPU first-hit contextual source replay inputs, not actual WebGPU or gameplay. All packed native source data raw SHA checked.",
+  "contexts": [
+    {
+      "name": "desktop-bridges",
+      "rawNativeDataSHA256": "8affdb046a24fd8e826d40eea78b85326120179b37a2b4ff3f1dc01b4e82a969",
+      "sourceStockCandidateRows": 12,
+      "selectedExistingOwners": 41,
+      "stockTriangles": 103750,
+      "candidateTriangles": 118582,
+      "nativeCPUResult": {
+        "lens": 0,
+        "camera": "golden/bridges exact current source lens static source native subset, desktop; context near stock, current conservative cover masks. Not gameplay.",
+        "stockSelectedOwnerPixels": 34981,
+        "guardedStockSelectedFaceFirstHitPixels": 23362,
+        "protectedChangedFirstHitSamples": 0,
+        "offTargetStockFirstHitCount": 295051,
+        "offTargetMoveSamples": 0,
+        "selectedSameOwnerGeometryMovePixels": 1737,
+        "selectedSameOwnerNormalMovePixels": 443,
+        "failedFaces": [],
+        "maxGuardedWorldPositionDeltaM": 2.288818359375e-05
+      }
+    },
+    {
+      "name": "desktop-river",
+      "rawNativeDataSHA256": "8ff7cb80ea2e0df3429f6907faf0e63381722dabd92bf97c737918dbdd3ee981",
+      "sourceStockCandidateRows": 7,
+      "selectedExistingOwners": 12,
+      "stockTriangles": 57919,
+      "candidateTriangles": 61663,
+      "nativeCPUResult": {
+        "lens": 0,
+        "camera": "golden/river exact current source lens static source native subset, desktop; context near stock, current conservative cover masks. Not gameplay.",
+        "stockSelectedOwnerPixels": 32698,
+        "guardedStockSelectedFaceFirstHitPixels": 21248,
+        "protectedChangedFirstHitSamples": 0,
+        "offTargetStockFirstHitCount": 518814,
+        "offTargetMoveSamples": 0,
+        "selectedSameOwnerGeometryMovePixels": 2481,
+        "selectedSameOwnerNormalMovePixels": 1135,
+        "failedFaces": [],
+        "maxGuardedWorldPositionDeltaM": 1.7481138973067626e-05
+      }
+    },
+    {
+      "name": "desktop-riverside",
+      "rawNativeDataSHA256": "692ee0a6f6216343d89f3d9dd8d77ddf1fe10116e1996963ffdc3f90270cd917",
+      "sourceStockCandidateRows": 7,
+      "selectedExistingOwners": 11,
+      "stockTriangles": 57919,
+      "candidateTriangles": 61279,
+      "nativeCPUResult": {
+        "lens": 0,
+        "camera": "zone/riverside exact current source lens static source native subset, desktop; context near stock, current conservative cover masks. Not gameplay.",
+        "stockSelectedOwnerPixels": 26848,
+        "guardedStockSelectedFaceFirstHitPixels": 18017,
+        "protectedChangedFirstHitSamples": 0,
+        "offTargetStockFirstHitCount": 525238,
+        "offTargetMoveSamples": 0,
+        "selectedSameOwnerGeometryMovePixels": 2089,
+        "selectedSameOwnerNormalMovePixels": 970,
+        "failedFaces": [],
+        "maxGuardedWorldPositionDeltaM": 1.7481138973067626e-05
+      }
+    },
+    {
+      "name": "phone-river",
+      "rawNativeDataSHA256": "77742bd8f6492aec1374675e2158e2d54a0532f99325a0ac1d147733c0bb8512",
+      "sourceStockCandidateRows": 7,
+      "selectedExistingOwners": 12,
+      "stockTriangles": 57835,
+      "candidateTriangles": 61579,
+      "nativeCPUResult": {
+        "lens": 0,
+        "camera": "golden/river exact current source lens static source native subset, phone; context near stock, current conservative cover masks. Not gameplay.",
+        "stockSelectedOwnerPixels": 32698,
+        "guardedStockSelectedFaceFirstHitPixels": 21248,
+        "protectedChangedFirstHitSamples": 0,
+        "offTargetStockFirstHitCount": 518814,
+        "offTargetMoveSamples": 0,
+        "selectedSameOwnerGeometryMovePixels": 2481,
+        "selectedSameOwnerNormalMovePixels": 1135,
+        "failedFaces": [],
+        "maxGuardedWorldPositionDeltaM": 1.7481138973067626e-05
+      }
+    }
+  ]
+}

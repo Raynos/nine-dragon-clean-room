@@ -1,0 +1,114 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-deep-square-service-platforms.glb",
+      "triangles": 3886,
+      "meshes": 4,
+      "sha256": "300f03d392109194e6ed3753fc878f6a17b8fd0d69a53c0ec75d03fc61a90cfd"
+    },
+    {
+      "file": "02-deep-rectangular-service-platforms.glb",
+      "triangles": 2784,
+      "meshes": 4,
+      "sha256": "f3f871731e5b8b2fb394e6cfb15a47ac884ce3e492d557c8d1dc61937081d6ce"
+    },
+    {
+      "file": "03-tower-34m-square-column.glb",
+      "triangles": 2160,
+      "meshes": 3,
+      "sha256": "c738ceff456f9778b7cb335cb63a1db3b7b78d8dbde93ef6d34b366fde65182f"
+    },
+    {
+      "file": "04-compact-eight-metre-service-core.glb",
+      "triangles": 880,
+      "meshes": 3,
+      "sha256": "e37c6eea4956ebc0d6f97f1f55bf61e5f0250d614992eb7f1d9208f5dee076f3"
+    },
+    {
+      "file": "05-thin-tall-wall-pier.glb",
+      "triangles": 1872,
+      "meshes": 3,
+      "sha256": "8d3eb3d1e7da23a16a4e5cd5ec6f34c9e8189afcd822ec01d4b68106172e2188"
+    },
+    {
+      "file": "06-deep-service-core-transfer.glb",
+      "triangles": 2432,
+      "meshes": 4,
+      "sha256": "0bccd2ed1b31e8e1c2571f0a7d24bdedb663a3ea8ae84105e0075008a069b31b"
+    },
+    {
+      "file": "07-vertical-wide-blade-pier-bank.glb",
+      "triangles": 1612,
+      "meshes": 3,
+      "sha256": "b4a9f1587ff28b53d8c40bc71277d008f029ee204acd9badb4a1d49c9d647dc0"
+    },
+    {
+      "file": "08-vertical-narrow-blade-column-bank.glb",
+      "triangles": 1344,
+      "meshes": 3,
+      "sha256": "ab0cd3b772f62ff8ad6ac1e3294e5ccc8571d8ac4c99320aa1cf7a6e6a504683"
+    },
+    {
+      "file": "09-tall-transfer-beam-bank.glb",
+      "triangles": 3328,
+      "meshes": 4,
+      "sha256": "f2293ff39f8a9e58bbfd8f928317315e385ac9941291d85c4f7d90254535414e"
+    },
+    {
+      "file": "10-compact-transfer-beam-bank.glb",
+      "triangles": 3886,
+      "meshes": 4,
+      "sha256": "47d6f703ad7224442f7078d480f03297e086a120f564d42d83e425ad9ba3315a"
+    },
+    {
+      "file": "11-giant-thin-platform-underside-bank.glb",
+      "triangles": 3808,
+      "meshes": 4,
+      "sha256": "631565703b50f579784fe2a2673ba94a662c16f5d194aeb0d762966b14a76a04"
+    },
+    {
+      "file": "12-wide-deep-transfer-apron.glb",
+      "triangles": 3408,
+      "meshes": 4,
+      "sha256": "ae875722ba6fe41215201d8ebb7990c2bfd4adcfa2a3e26b88bc485262c81a07"
+    },
+    {
+      "file": "13-tower-edge-nine-metre-support.glb",
+      "triangles": 1056,
+      "meshes": 3,
+      "sha256": "d9a1cb78b294d85b8c173b3bbc9c226fdd1c4038e084309c12b37b67e59d00d8"
+    },
+    {
+      "file": "14-bridge-paired-support-vertical.glb",
+      "triangles": 1232,
+      "meshes": 3,
+      "sha256": "8240c238b0c485b0648d544f01116b654dd7b0618084f7604d7d6d3c23f7653f"
+    },
+    {
+      "file": "15-bridge-paired-support-transfer-cap.glb",
+      "triangles": 2160,
+      "meshes": 4,
+      "sha256": "cdf24d26793973bd95bdb2911b5f3f4a65996049f9fa0aae5b330559e20065e8"
+    },
+    {
+      "file": "16-long-platform-underframe-bank.glb",
+      "triangles": 3260,
+      "meshes": 4,
+      "sha256": "0e05a89c5f35c5bdd39335a35002bc16a13b51c62a6afe2e4753ffaa6f81cfb0"
+    },
+    {
+      "file": "17-large-terrace-deck-bank.glb",
+      "triangles": 2256,
+      "meshes": 4,
+      "sha256": "5d16f3bf55e0e181826ea5833ead916724cbe229eca8e723e86613334cdd40b0"
+    },
+    {
+      "file": "18-tin-terrace-grouped-lap-bank.glb",
+      "triangles": 1872,
+      "meshes": 4,
+      "sha256": "c89c7a826905d6b65905d846fed05efe69ff724813243371e09e69878350d794"
+    }
+  ],
+  "validGLBs": 18
+}
