@@ -3,7 +3,7 @@
 // The look stick always wins: whoever turns it keeps what he turned to for N.camYield seconds.
 import type { SpringCamera } from '../actors/camera';
 import type { Vec } from '../core/hook';
-import { angDiff, clamp, damp, lerp } from '../core/rng';
+import { angDiff, clamp, damp, lerp, smooth } from '../core/rng';
 import { M } from '../metrics';
 import { overWater } from './catches';
 import type { Climber } from './climber';
@@ -167,7 +167,13 @@ export class FallCam {
     // shoulder. Turning faster than the arm can travel sees past his
     // head, especially as the canopy brakes a fall and the eye is high.
     if (!held && h.st === 'dive') cam.shot.tilt = Math.max(wasTilt - 2.05 * dt, cam.shot.tilt);
-    if (!held && h.st === 'glide' && wasTilt < 0) cam.shot.tilt = Math.min(wasTilt + 1.12 * dt, cam.shot.tilt);
+    if (!held && h.st === 'glide' && wasTilt < 0) {
+      // He can still accelerate downward for a quarter of a second
+      // after his hand goes up. Let the arm settle before looking up.
+      const free = h.vel.y < -M.glideOpen && h.place.rising(h.pos)?.plunge;
+      const rate = free ? 1.12 * smooth(-17, -M.glideOpen, h.vel.y) : 1.12;
+      cam.shot.tilt = Math.min(wasTilt + rate * dt, cam.shot.tilt);
+    }
     const out = why === 'edge' || (!why && this.k < 0.4) ? 0 : s;
     // (its own boom is a good quarter longer already when it looks down)
     cam.shot.boom = damp(cam.shot.boom, this.hangs && !this.saved ? HANG.boom : roof ? 1.12 : lerp(1, N.camBoom / (M.boomWide * 1.25), out), this.hangs ? 4 : 8, dt);

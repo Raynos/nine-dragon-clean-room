@@ -8,6 +8,7 @@ import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { Flow } from './flow';
 import { Suspension } from './suspension';
+import { spread } from '../../move/canopy';
 import { BLOWS, MORE, hipsOf, poseBlow, type BlowName, type Blow, type Life, type Step } from './blows';
 import { oppose, release } from './opponent';
 import { CityMoves } from './city-moves';
@@ -360,7 +361,7 @@ export class Animator {
       if (warped) this.hung.reset();
       this.hung.step(dt, st.vel, sinF, cosF);
     } else if (this.wGlide > .002) this.hung.reset();
-    const drawn = this.reaching >= .094 ? .025 + .975 * ss(.154, .318, this.reaching) : 0;
+    const drawn = spread(this.reaching);
     this.umbrella = m === 'glide' ? Math.max(this.umbrella, drawn) : damp(this.umbrella, 0, 15, dt);
     if (!st.grounded) { this.airT += dt; if (st.vel.y > this.lastVy + 3 && this.airT > 0.12) this.flip = 1; } else this.airT = 0;
     this.flip = Math.max(0, this.flip - dt * 2.6);

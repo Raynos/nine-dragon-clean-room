@@ -68,6 +68,38 @@ it('responds to the stick and preserves a voluntary fold while clearing the loca
   expect(ends[1]! - ends[0]!).toBeGreaterThan(4);
 });
 
+it('winds into the leap, still rises when he lets go and only brakes hard once the cloth has spread', async () => {
+  const { d, h, wind } = await opening();
+  h.facing = Math.PI;
+  expect(wind.begin()).toBe(true);
+  const turns = [], fall = [], pull = [];
+  let before = Math.PI;
+  for (let j = 0; j < 300; j++) {
+    if (j === 189) d.pad.tap('dodge');
+    if (j === 226) d.pad.tap('jump');
+    const v = h.vel.y;
+    d.tick();
+    if (j < 27) turns.push(before - h.facing);
+    before = h.facing;
+    if (j >= 189 && j < 226) fall.push(h.vel.y);
+    if (j >= 226) pull.push((h.vel.y - v) / M.tick);
+    wind.tick(M.tick);
+  }
+  expect.soft(turns[0]).toBeLessThan(.02);
+  expect.soft(Math.max(...turns)).toBeLessThan(.11);
+  expect.soft(turns[9]).toBeGreaterThan(.044);
+  expect.soft(turns.reduce((a, b) => a + b, 0)).toBeCloseTo(Math.PI - Math.atan2(7, -2.2), 2);
+  expect.soft(fall[0]).toBeGreaterThan(2);
+  expect.soft(fall[5]).toBeLessThan(0);
+  expect.soft(Math.min(...fall)).toBeGreaterThan(-28);
+  expect.soft(Math.max(...pull.slice(0, 10))).toBeLessThan(2);
+  expect.soft(pull[18]).toBeGreaterThan(38);
+  expect.soft(Math.max(...pull)).toBeLessThan(50);
+  expect.soft(pull[45]).toBeLessThan(pull[18]!);
+  wind.stop();
+  d.remove();
+});
+
 it.each([2.8, 3.6, 4.45, 5.32])('a timed dive at %ss can take the second current from below the gallery', async start => {
   const { d, h, wind } = await opening();
   expect(wind.begin()).toBe(true);

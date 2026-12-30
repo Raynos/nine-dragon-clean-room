@@ -43,7 +43,7 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
       // Start following his dive before the normal long-fall camera
       // takes hold. At the bottom look towards the opening in the roof.
       const sky = .116 * smooth(1.39, 3.41, t) * (1 - smooth(5.07, 6.81, t));
-      const tilt = plunge ? .22 - .48 * smooth(0, 21, -hero.vel.y) : (sky - .21 * smooth(5.43, 7.27, t)) * flying;
+      const tilt = plunge ? .22 - .34 * smooth(-6, 12, -hero.vel.y) : (sky - .21 * smooth(5.43, 7.27, t)) * flying;
       shot.tilt = damp(shot.tilt, aimed ? 0 : tilt, wind.lifting ? 2.45 : 6, dt);
       if (!aimed) {
         // Let the shoulder clear the viewer's post before swinging

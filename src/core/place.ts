@@ -18,7 +18,11 @@ export interface Solid extends BoxCol {
 /** `as`: how it is drawn, 8 to 127, whatever the look makes of it; `tint`: the number of its colour, 0 to 255; `pitch`: metres from window to window, on walls that have them; `board`: something is written on it, or it is a shop's front, so its corners say where on it a dot lies (src/page/cells.ts, `onBoard`) */
 export interface Paint { as: number; tint: number; pitch?: number; board?: true }
 /** an upright column of rising air. `keeps`: so thick that it holds an open umbrella near its middle until this far (m) under its top: nobody has to circle in it */
-export interface Updraft { x: number; z: number; r: number; y0: number; y1: number; lift: number; keeps?: number }
+export interface Updraft {
+  x: number; z: number; r: number; y0: number; y1: number; lift: number; keeps?: number;
+  /** A column deep enough for a free dive and a full opening under load. */
+  plunge?: boolean;
+}
 /** `turn`: about y; without it a label reads from +z */
 export interface Label extends Vec { text: string; turn?: number }
 export interface PlaceGeo { solids: Solid[]; /** drawn and not solid, and large enough to hide somebody (core/physics.ts, G_VEIL) */ veils?: Veil[]; anchors: Anchor[]; updrafts: Updraft[]; labels: Label[]; spawn: Vec; rides?: RideSpec[] }

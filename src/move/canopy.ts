@@ -1,6 +1,24 @@
 import type { Vec } from '../core/hook';
-import { clamp } from '../core/rng';
+import { clamp, smooth } from '../core/rng';
 import { M } from '../metrics';
+
+/** From the crown to the outside edge of the cloth in metres. */
+export const RIB = { radius: .88, drop: .27, fold: 1.14 } as const;
+
+/** Raise the shaft past his brow, then release the runner. */
+export function spread(seconds: number): number {
+  return seconds < .094 ? 0 : .025 + .975 * smooth(.154, .318, seconds);
+}
+
+/** Project the turning rib onto the horizontal plane just as the mesh
+ * does. The air acts on the disc swept out by its tip. */
+export function openingArea(seconds: number): number {
+  const open = spread(seconds);
+  if (!open) return 0;
+  const angle = (1 - open) * RIB.fold;
+  const radius = Math.cos(angle) - Math.sin(angle) * RIB.drop / RIB.radius;
+  return radius * radius;
+}
 
 /** Kang's umbrella. The ribs lag the handle in a turn. Take the
  * difference in velocity over a short interval rather than dividing

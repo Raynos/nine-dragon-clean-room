@@ -2,9 +2,10 @@
 // shaft. All parts share a material and draw together with the frame.
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin, type Ring, type TubeOpts } from './geo';
+import { RIB } from '../move/canopy';
 
-export const SHADE = { radius: .88, hub: .84, peg: .43, runner: .532, ribs: 10 };
-const drop = (t: number) => .27 * Math.pow(t, 1.9);
+export const SHADE = { radius: RIB.radius, hub: .84, peg: .43, runner: .532, ribs: 10 };
+const drop = (t: number) => RIB.drop * Math.pow(t, 1.9);
 export const JOINT = { r: SHADE.peg * SHADE.radius, y: SHADE.hub - drop(SHADE.peg) - .009 };
 
 export class Cut {

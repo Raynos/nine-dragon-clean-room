@@ -12,6 +12,7 @@ import { BALL, Catches, outOfWater, intoWater, type CatchGeo, type Ending, type 
 import { Fall, healthAfter, hurtBy, landing } from './falls';
 import { findLip, findWall, fits, freeWay, OFF_WALL, type Lip, type Wall } from './feel-walls';
 import { N } from './numbers';
+import { openingArea } from './canopy';
 
 const DT = M.tick;
 const COS = (deg: number) => Math.cos((deg * Math.PI) / 180);
@@ -93,6 +94,7 @@ export class Climber extends Mover {
   /** how long some lip has been marked without a break (s) */
   private marked = 0;
   private asked = 0;
+  private openingDive = false;
   private onFoot = 0;
   /** he brushes a rim in this tick: the way past it */
   private past: Vec | null = null;
@@ -148,7 +150,7 @@ export class Climber extends Mover {
   override teleport(p: Vec, facing = this.facing): void {
     super.teleport(p, facing);
     this.wall = null; this.lip = null; this.hold = null; this.water = null; this.path = null; this.down = null; this.ease = null; this.last = null; this.ending = null; this.edge = null; this.near = null; this.taking = null;
-    this.late = this.spent = false; this.noHands = this.noWall = this.asked = this.onFoot = this.marked = 0;
+    this.late = this.spent = this.openingDive = false; this.noHands = this.noWall = this.asked = this.onFoot = this.marked = 0;
     this.grounded = true;
     this.rested(p.y);
   }
@@ -887,6 +889,7 @@ export class Climber extends Mover {
   }
   protected override startGlide(c: Controls): void {
     c.consume('jump', 1); // the press that opened it must not fold it
+    this.openingDive = this.st === 'dive' && !!this.place.rising(this.pos)?.plunge;
     this.late = this.stamina <= 5;
     this.sprinting = false;
     this.enter('glide');
@@ -899,13 +902,41 @@ export class Climber extends Mover {
     if (this.late) this.stamina = Math.max(this.stamina, 0.5);
     super.tickGlide(c, look, wx, wz, wl);
     if (this.late) { const s = Math.hypot(this.vel.x, this.vel.z), k = s > N.umbrellaLate ? N.umbrellaLate / s : 1; this.vel.x *= k; this.vel.z *= k; }
+    if (this.st === 'glide' && this.openingDive) {
+      const air = this.place.rising(this.pos);
+      if (air?.plunge) {
+        // While he is reaching, only his body meets the oncoming air.
+        // Blend into the ordinary updraft response as the disc spreads.
+        const speed = clamp((air.lift - was) / M.topSpeed, 0, 1);
+        const body = was - M.gravityDown * (1 - speed * speed) * DT;
+        const held = Math.min(this.vel.y, was + M.diveAccel * DT);
+        this.vel.y = lerp(body, held, openingArea(this.stT));
+        if (this.stT > .32 && this.vel.y >= -M.glideOpen) this.openingDive = false;
+        return;
+      }
+      this.openingDive = false;
+    }
     // it does not stop a fall at once: it takes hold
-    if (was < -M.glideOpen) this.vel.y = Math.min(-M.glideOpen, was + N.umbrellaBrake * DT);
+    if (was < -M.glideOpen && (this.st === 'glide' || !this.place.rising(this.pos)?.plunge)) this.vel.y = Math.min(-M.glideOpen, was + N.umbrellaBrake * DT);
+  }
+  protected override startDive(): void {
+    const speed = this.vel.y;
+    super.startDive();
+    // Keep the column's momentum when he folds. The push off the
+    // handle is small enough for the first few steps still to rise.
+    if (this.place.rising(this.pos)?.plunge) this.vel.y = speed - M.diveStart * (1 - Math.exp(-12 * DT));
   }
   protected override tickDive(c: Controls, wx: number, wz: number, wl: number): void {
     if (c.consume('jump')) this.asked = N.ledgePress;
     if (this.asked > 0) { this.asked = 0; if (this.canOpen) return this.startGlide(c); return this.enter('move'); }
+    const was = this.vel.y;
     super.tickDive(c, wx, wz, wl);
+    const air = this.place.rising(this.pos);
+    if (air?.plunge && this.st === 'dive') {
+      // Half the column speed reaches his folded silhouette. Ease
+      // toward terminal velocity before hitting the city speed limit.
+      this.vel.y = Math.max(this.vel.y, damp(was, air.lift * .5 - M.topSpeed, 20, DT));
+    }
   }
 
   // ---------------------------------------------------------------- the hook

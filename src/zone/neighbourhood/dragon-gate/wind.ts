@@ -3,14 +3,15 @@
 // can fold, dive, or leave by a hook. There is no moving floor.
 import type { Controls } from '../../../actors/mover';
 import type { Updraft } from '../../../core/place';
-import { angDiff, clamp, smooth } from '../../../core/rng';
+import { angDiff, smooth } from '../../../core/rng';
 import { M } from '../../../metrics';
 import type { Climber } from '../../../move/climber';
 
 const ID = 'dragon gate lantern wind';
 
 export class LanternWind {
-  private readonly air: Updraft = { x: -3.4, z: 115.4, r: 8.7, y0: 250.15, y1: 270, lift: 3.52, keeps: 1 };
+  private readonly air: Updraft = { x: -3.4, z: 115.4, r: 8.7, y0: 250.15, y1: 270, lift: 3.52, keeps: 1, plunge: true };
+  private twist = 0;
   private t = 0;
   private opened = false;
   private active = false;
@@ -38,18 +39,21 @@ export class LanternWind {
   begin(): boolean {
     const h = this.hero;
     if (this.active || !LanternWind.ready(h) || !h.toss(M.jumpSpeed)) return false;
+    this.twist = angDiff(h.facing, Math.atan2(7, -2.2));
     this.active = true;
     h.place.setDraft(ID, this.air);
-    this.push();
+    this.push(0);
     return true;
   }
-  private push(): void {
+  private push(dt: number): void {
     const h = this.hero;
     // Spring nearly straight up to get above the viewer, then cross the
     // rail on the last part of the jump. Gravity still sets the height.
     const f = smooth(.112, .278, this.t);
-    const heading = Math.atan2(7, -2.2), by = angDiff(h.facing, heading);
-    h.facing += clamp(by, -.154, .154);
+    // Unwind as the hips come past the post. A quarter turn takes most
+    // of the rise. Let the last of it settle just before the catch.
+    const span = Math.min(.45, .245 + .097 * Math.abs(this.twist));
+    h.facing += this.twist * (smooth(0, span, this.t) - smooth(0, span, this.t - dt));
     h.drive(10.36 * f, -3.17 * f);
   }
   tick(dt: number): 'on' | 'done' {
@@ -60,7 +64,7 @@ export class LanternWind {
       if (h.st === 'glide') this.opened = true;
       else if (h.st !== 'move' || this.t > .83) return 'done';
       else if (this.t >= .46 && h.takeWind(this.controls)) this.opened = true;
-      else this.push();
+      else this.push(dt);
       return 'on';
     }
     const a = this.air, p = h.pos;

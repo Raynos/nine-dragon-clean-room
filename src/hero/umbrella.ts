@@ -1,6 +1,6 @@
 import { DynamicDrawUsage, type BufferAttribute, type BufferGeometry } from 'three/webgpu';
 import type { Vec } from '../core/hook';
-import { Canopy } from '../move/canopy';
+import { Canopy, RIB } from '../move/canopy';
 import { Cut, JOINT, SHADE, umbrellaGeo } from './props';
 
 const STAY2 = (JOINT.r - .016) ** 2 + (JOINT.y - SHADE.runner) ** 2;
@@ -63,7 +63,7 @@ export class UmbrellaFrame {
     air.open(dt, v);
     this.phase += dt * (12.6 + 22 * air.flow);
     const u = 1 - open;
-    const angle = u * 1.14;
+    const angle = u * RIB.fold;
     const c = Math.cos(angle), d = Math.sin(angle), top = TOP * s;
     const jr = JOINT.r * c - (TOP - JOINT.y) * d;
     const jy = TOP - JOINT.r * d - (TOP - JOINT.y) * c;
