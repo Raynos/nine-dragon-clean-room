@@ -145,8 +145,11 @@ async function run() {
   async function finger(id, where) {
     const type = where ? (fingers.has(id) ? 'touchMove' : 'touchStart') : 'touchEnd';
     if (!where && !fingers.has(id)) return;
+    // Chromium ends the listed contact. Sending the stick here ended the
+    // left thumb and turned a right-thumb tap into a held heavy attack.
+    const released = fingers.get(id);
     if (where) fingers.set(id, { id, x: where.x, y: where.y }); else fingers.delete(id);
-    await send('Input.dispatchTouchEvent', { type, touchPoints: [...fingers.values()] });
+    await send('Input.dispatchTouchEvent', { type, touchPoints: where || !fingers.size ? [...fingers.values()] : [released] });
   }
   const click = async ({ x, y }) => {
     if (touch) { await finger(3, { x, y }); await delay(55); await finger(3, null); }
