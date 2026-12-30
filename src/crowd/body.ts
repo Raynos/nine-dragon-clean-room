@@ -7,6 +7,7 @@ import * as THREE from 'three/webgpu';
 import { If, attribute, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, smoothstep, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
 import { Animator } from '../hero/anim/animator';
 import { heroMaterial } from '../hero/materials';
+import { scatters } from './skin-light';
 import { MAT } from '../hero/geo';
 import { resolveParams } from '../hero/params';
 import { buildRig, sockets, type Rig } from '../hero/skeleton';
@@ -107,6 +108,7 @@ export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day'
   if (light === 'sun') m.colorNode = (m.colorNode as any).mul(smoothstep(over.y, over.y.add(0.16), positionGeometry.y).mul(over.x).mul(straw).oneMinus());
   own.skinWet.onObjectUpdate(({ object }) => of(object)?.skinWet ?? 1);
   const seen = new Set<Asked>(); for (const part of Object.values(m) as (Asked | null | undefined)[]) if (part?.isNode) each(part, (n) => { if (n.value === face) n.onObjectUpdate(({ object }) => of(object)?.face ?? face); }, seen);
+  if (!lite) scatters(m);
   return givesWay(m, 'body');
 }
 

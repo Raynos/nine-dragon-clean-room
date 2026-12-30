@@ -88,6 +88,9 @@ class CityLightNode extends (THREE as N).AnalyticLightNode {
       context.irradiance.addAssign((filled ? even.add(filled.mul(gives)) : even).mul(lit)); if (extra) context.reflectedLight.directDiffuse.addAssign(extra.mul(max(gives, y.z)).mul(lit));
     }
     // (among twenty lamps their edges burnt white: together they give no more than MOST. And a small figure is all edge)
+    // Close street faces can reuse the incident light above. Other materials
+    // keep precisely the same lighting graph.
+    if (guest && parts.near && builder.material.scatterNode) context.reflectedLight.directSpecular.addAssign(builder.material.scatterNode(from));
     if (outline) context.reflectedLight.directSpecular.addAssign(burns.div(max(max(burns.r, burns.g), burns.b).div(MOST).add(1)).mul(smoothstep(20, 5, length(p.sub(cameraPosition))).mul(.88).add(.12)));
   }
 }
