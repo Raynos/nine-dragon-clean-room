@@ -7,7 +7,7 @@ import { basis } from '../../hero/skeleton';
 // the end of the grip. Curl each around the 16 mm shaft. The thumb
 // folds across the first two fingers.
 const BEND = [
-  [.32, .63, .93, .1, .32],
+  [.33, .79, 1.09, .09, .31],
   [1.7, 1.22, .98, .01, -.008],
   [1.74, 1.24, .91, .01, -.007],
   [1.74, 1.21, .93, -.002, .001],

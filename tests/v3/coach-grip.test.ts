@@ -1,4 +1,4 @@
-import { Quaternion, Scene, Vector3 } from 'three/webgpu';
+import { Matrix4, Quaternion, Scene, type SkinnedMesh, Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { HO } from '../../src/foes/clips/crew';
 import { Standing } from '../../src/one/standing';
@@ -12,11 +12,34 @@ it('keeps the bail across the knuckles while Ho offers, lowers and carries the b
   const s = body.body.s, { id } = rig;
   let skew = 0, bend = 0, thumb = 0, turn = 0;
   const previous = new Quaternion();
+  // The handle has an 8 mm waist and flares to 9 at either end.
+  // Inspect the actual skinned hide in its frame, not the joint centres.
+  const glove = body.meshes.find(m => m.name === 'skin') as SkinnedMesh;
+  const { position, skinIndex } = glove.geometry.attributes;
+  const where = new Matrix4(), sample = new Vector3();
+  const fingers = Array.from({ length: 5 }, (_, f) => [0, 1, 2].map(k => rig.finger('L', f, k)));
+  const groups = Array.from({ length: skinIndex.count }, (_, i) => i)
+    .map(i => fingers.findIndex(ids => ids.includes(skinIndex.getX(i))));
+  const seats = () => {
+    where.copy(grip.matrixWorld).invert().multiply(glove.matrixWorld);
+    const gap = fingers.map(() => Infinity);
+    groups.forEach((f, i) => {
+      if (f < 0) return;
+      glove.applyBoneTransform(i, sample.fromBufferAttribute(position, i)).applyMatrix4(where).divideScalar(s);
+      const y = Math.abs(sample.y);
+      if (y > .047) return;
+      const radius = .008 + Math.max(0, y - .034) / 13;
+      gap[f] = Math.min(gap[f], Math.hypot(sample.x, sample.z) - radius);
+    });
+    expect(Math.max(...gap)).toBeLessThan(.0012);
+    expect(Math.min(...gap)).toBeGreaterThan(-.0015);
+  };
   try {
     for (let i = 0; i < 198; i++) {
       ho.bears = i < 135 ? 'bucket' : null;
       ho.gesture = i < 135 ? i / 65 : null;
       ho.tick(1 / 30); ho.draw(1 / 30); scene.updateMatrixWorld();
+      if (i % 30 === 0) seats();
       const wire = new Vector3(-1, 0, 0).transformDirection(bucket.matrixWorld);
       const palm = new Vector3(0, 1, 0).transformDirection(grip.matrixWorld);
       skew = Math.max(skew, wire.angleTo(palm));
@@ -29,6 +52,7 @@ it('keeps the bail across the knuckles while Ho offers, lowers and carries the b
       if (i) turn = Math.max(turn, previous.angleTo(q));
       previous.copy(q);
     }
+    expect(body.triangles).toBeLessThanOrEqual(22500);
     expect(skew).toBeLessThan(.001);
     expect(turn).toBeLessThan(.43);
     expect(bend).toBeLessThan(.75);

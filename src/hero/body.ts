@@ -188,7 +188,11 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, g
   const rig = B.rig, sx = SX[side], hb = rig.id['hand' + side], hq = rig.restQ[hb], hp = rig.restPos[hb];
   const hs = rig.m.hand / 0.189, tone = B.skinTone;
   const m0 = g.mark();
-  const nuP = wristSegments(B), nuF = B.q > 0.8 ? 10 : B.q > 0.6 ? 8 : 6;
+  // Ho's hands are seen as closely as the courier's when he offers
+  // the pail. He keeps all his finger joints on a lighter body. Follow
+  // each bend with two folds in the leather, without changing the mitts.
+  const fitted = mat === MAT.leather && glove && rig.fullFingers && B.q <= .5;
+  const nuP = wristSegments(B), nuF = fitted || B.q > 0.8 ? 10 : B.q > 0.6 ? 8 : 6;
   // The palm grows out of the forearm's own last ring, so the wrist shows no step; it is thick at the ball of the thumb and
   // thins to the knuckle line, where it is no thicker than a finger, so the knuckles stand proud of it.
   // rings: [y, halfWidth, back, palm, centreX, squareness]
@@ -246,7 +250,10 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, g
       const n = B.q > 0.8 ? [0.12, 0.5, 0.88] : [0.5];
       for (const u of n) if (acc + u * L[k] > 0.009 * hs) ts.push(acc + u * L[k]);
       acc += L[k];
-      if (k < 2) ts.push(acc);
+      if (k < 2) {
+        if (fitted) ts.push(acc - .0045 * hs, acc + .0045 * hs);
+        ts.push(acc);
+      }
     }
     ts.push(total - r0 * 0.55, total - r0 * 0.22, total - r0 * 0.04);
     // The two samples nearest the nail can change order with finger length.
@@ -283,7 +290,16 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, g
       disp: (r, _i, a) => {
         const t = r.s! / hs;
         const web = f === 0 ? 0.007 * Math.exp(-Math.pow((t - 0.017) / 0.017, 2)) * ss(0.05, 0.84, -sx * Math.sin(a)) : 0;
-        return hs * (web + (f > 0 ? 0.0024 : 0.001) * Math.exp(-Math.pow(t / 0.0075, 2)) * ss(0.1, 0.85, Math.cos(a)));
+        let piping = 0;
+        if (fitted && t > 0) {
+          // Turned seam along each side, with wrinkles gathered in the
+          // crook. The outside of the joint stays round under tension.
+          const joint = Math.min(Math.abs(t - L[0] / hs), Math.abs(t - (L[0] + L[1]) / hs));
+          const welt = Math.pow(Math.abs(Math.sin(a)), 12) * ss(.01, .022, t) * ss(total / hs, total / hs - .009, t);
+          const fold = ss(.007, 0, joint) * ss(.6, -.4, Math.cos(a));
+          piping = .00088 * welt - .00125 * fold;
+        }
+        return hs * (piping + web + (f > 0 ? 0.0024 : 0.001) * Math.exp(-Math.pow(t / 0.0075, 2)) * ss(0.1, 0.85, Math.cos(a)));
       },
       col: (r, _i, a, o) => {
         // nail: a paler, glossier patch on the back of the last joint
@@ -292,7 +308,8 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, g
         const crease = (Math.exp(-Math.pow((r.s! - L[0]) / (0.0022 * hs), 2)) + Math.exp(-Math.pow((r.s! - L[0] - L[1]) / (0.002 * hs), 2))) * ss(0.3, -0.5, Math.cos(a));
         if (hide) {
           const pad = ss(.35, -.45, Math.cos(a)) * ss(.005 * hs, total, r.s!);
-          leather(o, kn * .82 + pad * .91 + nail * .44, crease);
+          const side = fitted ? Math.pow(Math.abs(Math.sin(a)), 10) : 0;
+          leather(o, kn * .82 + pad * .91 + nail * .44 + .31 * side, crease);
           return;
         }
         const edge = nail * ss(total - r0 * 0.5, total - r0 * 0.17, r.s!);
