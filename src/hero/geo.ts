@@ -4,7 +4,7 @@ import { BufferGeometry, Float32BufferAttribute, Quaternion, Vector3 } from 'thr
 import { joints } from '../draw/joints';
 
 /** Material ids, read by the shader through the `mat` attribute. */
-export const MAT = { cloth: 0, wool: 1, leather: 2, straw: 3, metal: 4, skin: 5, eye: 6, hair: 7, sole: 8, glow: 9, face: 10, polish: 11, /** hard matt plastic: helmets and plates */ shell: 12, /** smooth thread: light runs along its folds (chest.ts, silken) */ silk: 13 } as const;
+export const MAT = { cloth: 0, wool: 1, leather: 2, straw: 3, metal: 4, skin: 5, eye: 6, hair: 7, sole: 8, glow: 9, face: 10, polish: 11, /** hard matt plastic: helmets and plates */ shell: 12, /** smooth thread: light runs along its folds (chest.ts, silken) */ silk: 13, plate: 14, tape: 15 } as const;
 
 /** Collects bone weights for one vertex; keeps the four largest. */
 export class Skin {
@@ -47,6 +47,7 @@ export interface TubeOpts {
   disp?: (r: Ring, i: number, a: number) => number;
   cap0?: boolean; cap1?: boolean;
   uScale?: number;
+  /** For a fitted wrap, a fixed number of repeats across every ring. */ turns?: number;
   /** Second UV set, for a part with its own painted map. */
   uv1?: (p: Vector3, out: number[], ring: Ring, angle: number) => void;
 }
@@ -108,7 +109,7 @@ export class Geo {
       _sk.clear(); o.skin(r, i, a, _p, _sk);
       _col[0] = _col[1] = _col[2] = _col[3] = 1; o.col?.(r, i, a, _col);
       _uv1[0] = _uv1[1] = 0; o.uv1?.(_p, _uv1, r, a);
-      const circ = Math.PI * (r.rx + r.rz);
+      const circ = o.turns ?? Math.PI * (r.rx + r.rz);
       return this.vert(_p, _sk, (j / nu - 0.5) * circ * us, r.v * us, o.mat, _col, _uv1[0], _uv1[1]);
     });
     const cap = (ri: number, flip: boolean) => {
