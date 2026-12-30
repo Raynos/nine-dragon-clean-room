@@ -35,6 +35,7 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [The galleries](galleries/README.md) | Occupied apartments, suspended lamps, stereo field, timings and the three scorecards |
 | [Above the harbour](harbour/README.md) | Matching weather, three wet-stone trials, six recorded routes and the seventh review |
 | [Steering on the way home](crosswind/README.md) | Opposing steering trials, the hanging village, eleven runs and the eighth review |
+| [Back on the paving](sash/README.md) | [Landing comparison](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-umbrella-at-the-belt.mp4), smoke lighting, thirteen recorded routes and the ninth review |
 | [Cable car roof](roof/README.md) | Live route, boarding, contact, combat and landing |
 
 Each round records the build that actually ran. Later changes can affect the pictures, motion and timing. The phone measurements here use Chrome touch emulation on a Mac.

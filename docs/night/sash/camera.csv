@@ -1,0 +1,5 @@
+area,shot,eye_x,eye_y,eye_z,toward_x,toward_y,toward_z,fov,hour,rain,launch,age_s,previous_draws,previous_triangles,current_draws,current_triangles
+yard,slate,-173.4,331.82,-106.4,-171,330.17,-102.8,64,16,0.21,,,174,1046178,164,952200
+steady,gold,2.3,264.67,106.21,-39,277,92,47,18.5,0.85,rise,3.27,124,1155721,124,1159568
+steady,rose,5.2,262.1,114.4,-16,274,73,53,18.5,0.85,rise,2.22,176,1537070,197,1357159
+steady,jade,5.3,264,112,-4,272,67,49,18.5,0.85,return,0.98,197,1908808,198,1897373
