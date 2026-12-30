@@ -3,6 +3,9 @@ import { fightCues } from '../../src/audio/fight-cues';
 import type { SfxId } from '../../src/audio/types';
 import type { Hit } from '../../src/combat/events';
 import { OWN } from '../../src/foes/kinds';
+import { turn } from '../../src/core/physics';
+import type { Ride } from '../../src/core/rides';
+import { Deck } from '../../src/move/deck';
 import { Contact } from '../../src/yard/contact';
 import { ring } from '../combat/ring';
 
@@ -32,6 +35,25 @@ it('the gun drone and the Mirror Drone both sound and shed metal, leaving no blo
     expect(tick(.033)).toBeGreaterThan(6);
     expect(tick(.3)).toBe(0);
   }
+});
+
+it('a dry roof takes the weight quietly, while a wet one throws more water from the high landing', async () => {
+  const { fight, guard, lamp, tick } = await stage();
+  const pose = { x: 0, y: 47.1, z: 0, rot: turn('y', 0), yaw: 0 };
+  guard.nav = new Deck({ cars: [{ pose }] } as unknown as Ride, 0, 2.9, 2.6, 7.5);
+  const land = (speed: number, wet: number) => {
+    fight.emit({ type: 'deck_impact', foe: guard, at: guard.pos, speed, wet });
+    return tick(.05);
+  };
+  expect(land(20, 0)).toBe(0);
+  const drop = land(21, 1);
+  expect(drop).toBeGreaterThan(12);
+  expect(lamp.intensity).toBe(0);
+  expect(tick(.72)).toBe(0);
+  const vault = land(8, 1);
+  expect(vault).toBeLessThan(drop);
+  expect(vault).toBeGreaterThan(0);
+  expect(tick(.72)).toBe(0);
 });
 
 it('a cut across a breastplate raises fewer and shorter marks than a cut through cloth', async () => {

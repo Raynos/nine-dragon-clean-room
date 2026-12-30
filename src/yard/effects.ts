@@ -46,16 +46,17 @@ export class SteelBlur {
   }
 }
 
-type Kind = 'spark' | 'blood' | 'dust';
+type Kind = 'spark' | 'blood' | 'dust' | 'spray';
 type Roof = Pick<Deck, 'pose' | 'hx' | 'hz' | 'y'>;
 interface Bit { kind: Kind; p: THREE.Vector3; v: THREE.Vector3; t: number; span: number; size: number; floor: number; down: boolean; roof?: Roof; hue: THREE.Color }
 const HUES: Record<Kind, THREE.Color[]> = {
   spark: [new THREE.Color(1.5, 1.25, 0.85), new THREE.Color(1.4, 0.95, 0.45)],
   blood: [new THREE.Color(0x5c0508), new THREE.Color(0x3d0306), new THREE.Color(0x74090c)],
   dust: [new THREE.Color(0x8d8175)],
+  spray: [new THREE.Color(0xd8e6fc), new THREE.Color(0x8eabcb), new THREE.Color(0xf1cfa6)],
 };
 const MAX = 260, G = 9.81, LIFT = .008;
-/** Sparks, blood and dust: one mesh, drawn out along the way each bit flies. Blood that comes down stays a while as a stain. */
+/** Sparks, blood, spray and dust share one mesh. Blood stays a while as a stain. */
 export class Bits {
   readonly mesh: THREE.InstancedMesh;
   private readonly all: Bit[] = [];
@@ -101,6 +102,24 @@ export class Bits {
   blood(at: Vec, dx: number, dz: number, n: number, floor: number, roof?: Roof): void {
     for (let i = 0; i < n; i++) { const s = this.dice(1.2, 5.2), r = this.dice(-0.9, 0.9); this.add('blood', at, dx * s - dz * r, this.dice(0.3, 2.9), dz * s + dx * r, 5, this.dice(0.009, 0.022), floor, roof); }
   }
+  /** Water pushed out from the outer edge of a planted sole. A drop
+   *  onto both feet gives a centre point instead of a solved boot. */
+  splash(at: Vec, facing: number, force: number, roof: Roof, foot?: 'L' | 'R'): void {
+    if (force <= 0) return;
+    const k = Math.min(1, force), n = Math.ceil(2 + 10 * k);
+    const s = Math.sin(facing), c = Math.cos(facing);
+    const width = foot ? .048 : .19;
+    for (let side = -1; side <= 1; side += 2) {
+      if (foot && side !== (foot === 'L' ? 1 : -1)) continue;
+      const p = { x: at.x + side * c * width, y: at.y + .017, z: at.z - side * s * width };
+      for (let i = 0; i < n; i++) {
+        const a = this.dice(-1.32, 1.32), v = this.dice(.7, 1.26) * (.52 + 1.52 * k);
+        const across = side * v * Math.cos(a), along = v * Math.sin(a);
+        const up = this.dice(.43, 1.07) * (.68 + 1.5 * k);
+        this.add('spray', p, across * c + along * s, up, along * c - across * s, .56, this.dice(.009, .019), at.y, roof);
+      }
+    }
+  }
   /** under a hard step */
   dust(at: Vec, n: number): void {
     for (let i = 0; i < n; i++) { const a = this.dice(0, 6.28), s = this.dice(0.3, 1.1); this.add('dust', { x: at.x, y: at.y + 0.03, z: at.z }, Math.cos(a) * s, this.dice(0.1, 0.4), Math.sin(a) * s, this.dice(0.35, 0.7), this.dice(0.1, 0.22), at.y); }
@@ -133,7 +152,10 @@ export class Bits {
           b.p.y = Math.max(b.floor + LIFT, b.p.y - .5 * G * left * left);
           b.v.y -= G * left;
           b.span = Math.min(b.span, b.t + .055);
-        } else { b.down = true; b.p.y = b.floor + LIFT; }
+        } else {
+          b.down = true; b.p.y = b.floor + LIFT;
+          if (b.kind === 'spray') b.span = b.t - dt + t + .075;
+        }
       }
     }
     this.mesh.count = all.length;
@@ -154,6 +176,9 @@ export class Bits {
       if (b.kind === 'spark') {
         const heat = 1 - u;
         this.tint.setXYZW(i, c.r * (1 + 1.5 * heat), c.g * 2.4 * heat * heat, c.b * 2.3 * heat ** 4, 1 - u * u);
+      } else if (b.kind === 'spray') {
+        const a = b.down ? .45 * Math.max(0, (b.span - b.t) / .075) : .71 - u * .28;
+        this.tint.setXYZW(i, c.r, c.g, c.b, a);
       } else this.tint.setXYZW(i, c.r, c.g, c.b, b.kind === 'dust' ? .13 * (1 - u) : b.down ? Math.min(.85, (1 - u) * 3) : .95);
     });
     sends(all.length, this.mesh.instanceMatrix, this.tint);

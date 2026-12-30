@@ -30,6 +30,11 @@ export class Contact {
     fight.on((e) => {
       const me = hero.pos;
       switch (e.type) {
+        case 'deck_impact':
+          if (e.wet > 0 && e.foe.nav instanceof Deck) {
+            bits.splash(e.at, e.foe.facing, e.wet * Math.min(1, e.speed / 21), e.foe.nav);
+          }
+          break;
         case 'hit': {
           const { hit: h } = e, across = h.move === 'cut' || h.move === 'draw cut' ? 1 : h.move === 'back cut' ? -1 : 0;
           const surface = struckSurface(h.foe), floor = h.foe.pos.y, roof = h.foe.nav instanceof Deck ? h.foe.nav : undefined;

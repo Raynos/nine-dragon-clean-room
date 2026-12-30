@@ -41,6 +41,32 @@ it('a spray thrown over the edge does not hang in the air beside the car', () =>
   expect(bits.mesh.count).toBe(0);
 });
 
+it('the two boots throw wet fans outwards from the same moving panels at 30 and 120 Hz', () => {
+  function landing(fps: number) {
+    const car = deck(), bits = new Bits();
+    bits.splash({ ...point, y: 250.9 }, 0, 1, car);
+    for (let i = 0; i < fps / 5; i++) {
+      car.pose = pose(i * 7 / fps, i / fps);
+      bits.update(1 / fps);
+    }
+    const drops = positions(bits).map(p => toCar(car.pose, p));
+    expect(drops.filter(p => p.x > .23).length).toBeGreaterThan(3);
+    expect(drops.filter(p => p.x < -.23).length).toBeGreaterThan(3);
+    expect(drops.every(p => p.y > car.y && p.y < car.y + .32)).toBe(true);
+    expect(drops.some(p => p.y > car.y + .1)).toBe(true);
+    bits.update(.65);
+    expect(bits.mesh.count).toBe(0);
+    return drops;
+  }
+  const a = landing(30), b = landing(120);
+  expect(a).toHaveLength(b.length);
+  a.forEach((p, i) => {
+    expect(p.x).toBeCloseTo(b[i].x, 4);
+    expect(p.y).toBeCloseTo(b[i].y, 4);
+    expect(p.z).toBeCloseTo(b[i].z, 4);
+  });
+});
+
 it('the same droplets strike the same places at 30, 60 and 120 Hz', () => {
   const landed = (fps: number) => {
     const bits = new Bits();
