@@ -14,7 +14,7 @@
 // So cover the picture until all() has ended, or show only what may come piece by piece. Whatever is drawn only once in a
 // while (a sun's shadow, a meter's first reading) has to be drawn again after it. WebGL2 needs KHR_parallel_shader_compile to do this.
 import * as THREE from 'three/webgpu';
-import { castAfter } from '../draw/shade-turns';
+import { castAfter, shaderNext } from '../draw/shade-turns';
 import { did, works } from '../core/works';
 import { letsTextsGo } from './modules';
 import { OnceMore, type Wants } from './once-more';
@@ -79,6 +79,7 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
   const parallel = backend.isWebGPUBackend || (backend.isWebGLBackend && typeof backend.parallel?.COMPLETION_STATUS_KHR === 'number');
   if (parallel) seeHouses(renderer);
   /** how many shaders are on their way for a thing */ const coming = new Map<THREE.Object3D, number>(), gate = new Gate(personOf), misses = (person: THREE.Object3D): boolean => { if (gate.lacks(person)) return true; for (const o of coming.keys()) for (let at: THREE.Object3D | null = o; at; at = at.parent) if (at === person) return true; return false; };
+  gate.preparing = () => shaderNext(renderer);
   /** whose a thing is, as long as he has never been whole. After that he is drawn as he comes: a new sword must not make him blink */ const whose = new WeakMap<THREE.Object3D, THREE.Object3D | null>(), met = new WeakMap<THREE.Object3D, number>(), whole = new WeakSet<THREE.Object3D>();
   const waits = (o: THREE.Object3D): boolean => {
     let person = whose.get(o); if (person === undefined) whose.set(o, (person = personOf(o))); if (!person) return false;

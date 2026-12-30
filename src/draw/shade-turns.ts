@@ -29,6 +29,12 @@ interface Frame { renderer: THREE.WebGPURenderer; frameId: number }
 const Base = THREE.ShadowNode as unknown as new (light: THREE.Light, shadow?: THREE.LightShadow | null) => THREE.Node & { renderShadow(frame: Frame): void; getShadowMaterial(): THREE.NodeMaterial };
 
 const waits = new WeakSet<THREE.LightShadow>(); let busy = -1;
+// The first encounter with a material can cost as much as a whole frame.
+// The gate picks it after the previous picture. Keep that next picture
+// clear of optional maps, even when both suns have been waiting.
+const preparing = new WeakSet<object>();
+export function shaderNext(renderer: THREE.WebGPURenderer): void { preparing.add(renderer); }
+
 export function inTurns(sun: Sun): void { if (!sun.shadow.needsUpdate) waits.add(sun.shadow); sun.shadow.needsUpdate = true; }
 /** in the next picture after all, though somebody has said it may wait */
 export function atOnce(sun: Sun): void { waits.delete(sun.shadow); sun.shadow.needsUpdate = true; }
@@ -57,6 +63,7 @@ export class ShadeInTurns extends Base {
     linking.set(sun.shadow.camera, { sun, pending: new Set() });
   }
   override updateBefore(frame: THREE.NodeFrame): undefined {
+    if (frame.renderer && preparing.delete(frame.renderer)) busy = frame.frameId;
     const { shadow } = this.sun; if (shadow.needsUpdate) { if (busy === frame.frameId && waits.has(shadow)) return; busy = frame.frameId; waits.delete(shadow); }
     super.updateBefore(frame);
   }

@@ -104,3 +104,19 @@ it('recognises the same skin shader on another rig only with as many joints', ()
   expect(gate.lets(body(36), material)).toBe(true);
   expect(gate.lets(body(58), material)).toBe(false);
 });
+
+it('announces the shader turn when the new material wins and only then', async () => {
+  const gate = new Gate(personOf), scene = new THREE.Scene(), material = lit();
+  let notices = 0;
+  gate.preparing = () => notices++;
+  gate.mode = 'slow';
+  const owner = at(1, material, scene);
+  expect(gate.lets(owner, material)).toBe(false);
+  expect(notices).toBe(0);
+  await rest();
+  expect(notices).toBe(1);
+  expect(gate.lets(owner, material)).toBe(true);
+  expect(gate.lets(at(2, material, scene), material)).toBe(true);
+  await rest();
+  expect(notices).toBe(1);
+});

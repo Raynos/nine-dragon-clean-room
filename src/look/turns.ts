@@ -64,6 +64,7 @@ export function rank(o: THREE.Object3D, him: THREE.Vector3Like): number {
 
 export class Gate {
   mode: Mode = 'all';
+  /** A shader has won the next turn. */ preparing?: () => void;
   /** he himself */ him: () => THREE.Object3D | null | undefined = () => null;
   /** whom a thing belongs to (ready.ts) */ constructor(private readonly personOf: (o: THREE.Object3D) => THREE.Object3D | null, private readonly every = EVERY) {}
   private readonly through = new WeakSet<THREE.Object3D>(); private readonly known = new WeakMap<THREE.Material, Set<string>>();
@@ -128,6 +129,6 @@ export class Gate {
     this.open = false; this.room = 0; const now = this.picture++; this.reserve(now); for (const [o, w] of this.waiting) if (now - w.last > 120) this.waiting.delete(o);
     if (this.mode !== 'slow' || now < this.due) return; if (full() && this.polite++ < POLITE) return; this.polite = 0; this.due = now + this.every; const at = new THREE.Vector3().setFromMatrixPosition(this.him()?.matrixWorld ?? new THREE.Matrix4());
     let best: THREE.Object3D | null = null, least = Infinity; for (const [o, w] of this.waiting) if (w.last === now && !this.knows(o, w.m)) { const r = rank(o, at); if (r < least) { least = r; best = o; } }
-    if (best) { this.goes(best, this.waiting.get(best)!.m); takes(); }
+    if (best) { this.goes(best, this.waiting.get(best)!.m); takes(); this.preparing?.(); }
   }
 }

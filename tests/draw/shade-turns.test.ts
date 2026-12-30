@@ -1,7 +1,7 @@
 // Two suns never draw their shadow in one picture when one of them may wait, and what nobody would see throws none (src/draw/shade-turns.ts)
 import { expect, it } from 'vitest';
 import * as THREE from 'three/webgpu';
-import { atOnce, BODY, inTurns, ShadeInTurns, tooSmall } from '../../src/draw/shade-turns';
+import { atOnce, BODY, inTurns, shaderNext, ShadeInTurns, tooSmall } from '../../src/draw/shade-turns';
 
 const lamp = (): { sun: THREE.DirectionalLight; shade: ShadeInTurns; draws: () => number } => {
   const sun = new THREE.DirectionalLight(); sun.shadow.autoUpdate = false; const shade = new ShadeInTurns(sun); let n = 0;
@@ -23,4 +23,29 @@ it('leaves out what is small and far off, and never what holds many things in on
 });
 it('gives a body its shadow near him and none far off', () => {
   const body = new THREE.SkinnedMesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial()), eye = new THREE.Vector3(); for (const [x, out] of [[BODY - 1, false], [BODY + 1, true]] as const) { body.position.set(x, 0, 0); body.updateMatrixWorld(); expect(tooSmall(body, eye)).toBe(out); }
+});
+
+it('keeps only optional maps out of the picture promised to a shader, then drains both suns', () => {
+  const a = lamp(), b = lamp(), c = lamp(), frame = picture(61);
+  const renderer = frame.renderer as THREE.WebGPURenderer;
+  shaderNext(renderer);
+  inTurns(a.sun); inTurns(b.sun); atOnce(c.sun);
+  for (const s of [a, b, c]) s.shade.updateBefore(frame);
+  expect([a.draws(), b.draws(), c.draws()]).toEqual([0, 0, 1]);
+  frame.frameId++;
+  for (const s of [a, b]) s.shade.updateBefore(frame);
+  expect([a.draws(), b.draws()]).toEqual([1, 0]);
+  frame.frameId++;
+  for (const s of [a, b]) s.shade.updateBefore(frame);
+  expect([a.draws(), b.draws()]).toEqual([1, 1]);
+});
+
+it('forgets a shader turn after a picture with no map due', () => {
+  const a = lamp(), frame = picture(71);
+  shaderNext(frame.renderer as THREE.WebGPURenderer);
+  a.shade.updateBefore(frame);
+  frame.frameId++;
+  inTurns(a.sun);
+  a.shade.updateBefore(frame);
+  expect(a.draws()).toBe(1);
 });
