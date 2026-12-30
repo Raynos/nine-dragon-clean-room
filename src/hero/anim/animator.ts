@@ -879,6 +879,13 @@ export class Animator {
   carried(from: { x: number; y: number; z: number; yaw: number }, to: { x: number; y: number; z: number; yaw: number }) {
     const a = wrap(to.yaw - from.yaw), s = Math.sin(a), c = Math.cos(a);
     const x = (px: number, pz: number) => to.x + c * (px - from.x) + s * (pz - from.z), z = (px: number, pz: number) => to.z - s * (px - from.x) + c * (pz - from.z);
+    // Keep the previous body origin in the same frame as its planted
+    // soles. Otherwise a sword step borrows the speed of the cable.
+    if (!this.first) {
+      const px = x(this.lx, this.lz), pz = z(this.lx, this.lz);
+      this.lx = px; this.ly += to.y - from.y; this.lz = pz;
+      this.flow.carried(px, this.ly, pz);
+    }
     for (const sd of SIDES) {
       const f = this.feet[sd];
       [f.x, f.z] = [x(f.x, f.z), z(f.x, f.z)]; [f.fx, f.fz] = [x(f.fx, f.fz), z(f.fx, f.fz)]; [f.tx, f.tz] = [x(f.tx, f.tz), z(f.tx, f.tz)]; [f.ox, f.oz] = [c * f.ox + s * f.oz, c * f.oz - s * f.ox];

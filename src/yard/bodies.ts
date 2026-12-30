@@ -5,7 +5,9 @@ import { Vector3 } from 'three/webgpu';
 import type { Fight } from '../combat/fight';
 import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
+import type { Pose } from '../core/rides';
 import { angDiff } from '../core/rng';
+import { Deck } from '../move/deck';
 import { draftAt } from '../move/draft';
 import { lukBlow, lukStands, turned } from '../foes/clips/luk';
 import { COUNTED, tsangBlow, tsangStands } from '../foes/clips/tsang';
@@ -38,8 +40,31 @@ const oldClock = (u: number): number => (u < 1 ? u : u < 2 ? 1 + 0.25 * (u - 1) 
 /** how far his body goes with a blow, by what it does to him (combat/hurt.ts) */
 const TAKES: Readonly<Record<Reaction, number>> = { flinch: 0.4, stagger: 0.85, down: 1 };
 
+/** Bones are solved once a picture, while the car may have advanced by
+ *  several ticks. Carry the old plants through the full distance first. */
+class Footing {
+  private deck: Deck | null = null;
+  private pose: Pose | null = null;
+  reset(): void { this.deck = null; this.pose = null; }
+  step(body: Hero, deck: Deck | null, at: Vec, k = 1): void {
+    if (!deck || !deck.on(at)) return this.reset();
+    const { prev, pose } = deck.ride.cars[deck.car];
+    if (this.deck === deck && this.pose && this.pose !== pose) body.carried(this.pose, pose);
+    this.deck = deck;
+    this.pose = pose;
+    // The cable cars draw at their current tick. Interpolate the player's
+    // own stride, leaving the part of the movement due to the floor intact.
+    if (k !== 1) {
+      at.x += (pose.x - prev.x) * (1 - k);
+      at.y += (pose.y - prev.y) * (1 - k);
+      at.z += (pose.z - prev.z) * (1 - k);
+    }
+  }
+}
+
 export class HeroBody {
   readonly body: Hero;
+  private readonly footing = new Footing();
   private readonly air = { x: 0, y: 0, z: 0 };
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private hurt = Infinity; private from = 0; private power = 0; private wards = 0; private lain = 0;
@@ -62,10 +87,11 @@ export class HeroBody {
       this.hurt = 0; this.power = TAKES[e.how]; this.from = far > 0.05 ? Math.atan2(p.x - me.x, p.z - me.z) : fight.hero.facing;
     });
   }
-  draw(dt: number, feet: Vec): void {
+  draw(dt: number, feet: Vec, deck: Deck | null = null, k = 1): void {
     const { st, fight } = this, { hero: h, fighter } = fight, a = fighter.act;
     this.hurt += dt; this.wards = fighter.parrying > 0 ? this.wards + dt : 0; this.lain = fighter.down ? this.lain + dt : 0;
     st.pos.x = feet.x; st.pos.y = feet.y - M.bodySkin; st.pos.z = feet.z; // (a body rides its skin's width over the floor; its soles do not)
+    this.footing.step(this.body, h.grounded ? deck : null, st.pos, k);
     const wet = h.grounded ? (h as { wade?: number }).wade ?? 1 : 1; // (in water he strides as far as he gets; only move/climber.ts knows water)
     st.facing = h.facing; st.vel.x = h.vel.x * wet; st.vel.y = h.vel.y; st.vel.z = h.vel.z * wet; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
     st.wind = h.st === 'glide' || h.st === 'dive' ? draftAt(feet, h.place.rising(feet), this.air) : null;
@@ -126,6 +152,7 @@ export class FoeBody {
   static *making(foe: Foe, tier: Tier = 'npc', who?: GangRole & Pick<CreateOptions, 'fittings'> & { holds?: boolean }, parts?: Parts): Generator<undefined, FoeBody> { const body = yield* creating(...asked(foe, tier, who, parts)); yield; return new FoeBody(foe, tier, who, parts, body); }
   readonly body: Hero;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
+  private readonly footing = new Footing();
   /** which way he goes down, and how far over he is already as he lands (s) */
   private way: FallWay = 'back'; private tipped = 0; private flew = false; private fell = false; private wasY = 0; /** cut down and not thrown: his knees go first */ private sinks = false; /** s he has lain there, beaten and awake */ private lain = 0; /** he was up on something a moment ago: the last bit down is still its doing */ private rode = false; /** s he has stood where he is */ private stood = 0; /** s since he had his chest over the edge again */ private edge = Infinity;
   private last: Foe['struck'] = null; /** when he was last hit at all, taken or caught */ private touched = -Infinity; private readonly blow = { from: 0, t: 9, power: 1, high: 0, caught: false };
@@ -142,7 +169,7 @@ export class FoeBody {
   /** his own face, if his look has one */ private readonly mien: FacePose | null;
   /** the blow he was last seen at, when, and how often running he has struck it */ private acted: Foe['act'] = null; private actedAt = -9; private turns = 0;
   /** how far he is drawn turned into his run (radians) */ private into = 0;
-  takes(foe: Foe): this { this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; this.kneels = 0; this.st.leads = undefined; return this; }
+  takes(foe: Foe): this { this.footing.reset(); this.foe = foe; this.last = foe.struck; this.touched = foe.hurtAt; this.lit = 0; this.blow.t = 9; this.kneels = 0; this.st.leads = undefined; return this; }
   private readonly life = { phase: 0, heat: 0 };
   /** what one of the newer kinds holds */
   readonly thing: Thing | null;
@@ -184,6 +211,7 @@ export class FoeBody {
     } else b.t += dt;
     const hit = b.t < BLOW.dur && !lying && !thrown, busy = lying || hit || thrown || f.st === 'attack' || f.st === 'stagger' || f.st === 'broken', fin = f.fight.fighter.act?.kill === f ? f.fight.fighter.act : null;
     st.pos.x = f.pos.x; st.pos.y = f.pos.y - M.bodySkin; st.pos.z = f.pos.z; st.facing = f.facing;
+    this.footing.step(this.body, f.grounded && !f.line?.held && f.nav instanceof Deck ? f.nav : null, st.pos);
     // (stepping in to strike he strides; else what is done to him moves him, not his legs)
     const steps = f.st === 'attack' && Math.hypot(f.vel.x, f.vel.z) > 0.5, still = busy && !steps;
     const wet = f.grounded ? f.wade : 1;

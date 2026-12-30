@@ -220,7 +220,7 @@ export class OneGame implements PlayedGame {
     else {
       const { st } = this.body, feel = st.face;
       st.face = this.speech.face(this.scene, gone, feel ?? null, true);
-      this.body.draw(gone, feet);
+      this.body.draw(gone, feet, this.contact.deck ?? this.deck, k);
       st.face = feel;
     }
     this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);

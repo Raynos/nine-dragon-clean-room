@@ -131,6 +131,9 @@ export class Flow {
   begin(span: number): void { this.young = 0; this.lowNew = this.highNew = true; this.k = SPAN / span; }
   /** he is somewhere else, or nobody has looked for a while: start from the next pose as it is */
   reset(): void { this.fresh = true; }
+  /** The previous root, carried with the floor. Only travel across that
+   *  floor belongs in the speed of a releasing foot. */
+  carried(x: number, y: number, z: number): void { this.at.set(x, y, z); }
 
   /** before the solve: the hips and the feet, of somebody who stands at (x, y, z). `stands`: which feet hold the floor. `trust`: his feet and hands keep to something in the world, and go with it as fast as it goes. `same`: may a foot stay so far from where it was meant to come down? */
   lower(p: Pose, dt: number, x: number, y: number, z: number, facing: number, stands: Record<Side, boolean>, trust = false, quick = false, drops: Record<Side, boolean> | null = null, same: ((sd: Side, x: number, z: number) => boolean) | null = null): void {
