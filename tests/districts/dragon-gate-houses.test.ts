@@ -16,23 +16,25 @@ it('keeps the tea house position, height and facing while seating its footprint,
   const other = { ...house, c:[-14.2,279.8,94.4] }, square = { ...house, yaw:0 };
   const file = { city:{ pieces:[house,other,square], land:{}, counts:{ pieces:3 } },
     drawn:{ rows:[], bars:[] } } as unknown as Packed;
-  undress(file,[card]);
+  const plain = { ...card, carved:[] };
+  undress(file,[plain]);
   const [tea,above,straight] = file.city.pieces;
   expect(tea).toEqual({ ...house, size:[6.6,9.6,7.4] });
   expect(above).toBe(other);
   expect(straight).toBe(square);
-  undress(file,[card]);
+  undress(file,[plain]);
   expect(file.city.pieces[0]).toBe(tea);
 });
 
 const film = `.vite/films/${now.file.split('/').pop()!}`;
 it.skipIf(!existsSync(film))('feels all four sides of every original house against the street plan', async () => {
   const file = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
-  undress(file,[card]);
   const fronts = Object.entries(HOUSES).filter(([id]) => !id.startsWith('south'));
-  const built = file.city.pieces.filter(p => p.shape==='homes' && fronts.some(([,b]) =>
-    Math.abs(2*p.c[0]-b[0]-b[1])<.01 && Math.abs(2*p.c[2]-b[2]-b[3])<.01 && Math.abs(p.c[1]-p.size[1]/2-FLOOR)<.01));
-  expect(built).toHaveLength(14);
+  const homes = new Set(file.city.pieces.filter(p => p.shape==='homes' && fronts.some(([,b]) =>
+    Math.abs(2*p.c[0]-b[0]-b[1])<.01 && Math.abs(2*p.c[2]-b[2]-b[3])<.01 && Math.abs(p.c[1]-p.size[1]/2-FLOOR)<.01)).map(p=>p.id));
+  expect(homes.size).toBe(14);
+  undress(file,[card]);
+  const built = file.city.pieces.filter(p => homes.has(p.id.split('.')[0]!));
   const place = await yard([floor(FLOOR,40,0,111), ...built.flatMap(solidsOf)]), { phys } = place;
   try {
     phys.step();
@@ -49,6 +51,21 @@ it.skipIf(!existsSync(film))('feels all four sides of every original house again
     expect(phys.cast(-17,251.55,98.45,0,0,-1,1)?.t).toBeCloseTo(.75,3);
     // The tea shop corner sits on the approach to the cable car.
     phys.addStatic(stops());
+    phys.step();
+    // Walk the tea house recess. The side jambs, transom and staff
+    // gate stay shut. A step on the mosaic should sound like tile.
+    for (const x of [-12.33,-11.07]) expect(phys.cast(x,251.55,98.45,0,0,-1,1)?.t).toBeCloseTo(.75,3);
+    expect(phys.cast(-11.7,252.65,98.45,0,0,-1,1)?.t).toBeCloseTo(.75,3);
+    expect(phys.cast(-11.7,251.55,98.45,0,0,-1,2)?.t).toBeCloseTo(1.92,3);
+    expect(phys.cast(-11.7,251,96.9,0,-1,0,1)?.floor).toBe('tile');
+    const guest = new Hands(place, { x:-11.7, y:FLOOR+.03, z:99.2 });
+    guest.stick(0,-1);
+    guest.run(.75);
+    expect(guest.hero.pos.z).toBeCloseTo(96.88,2);
+    expect(guest.hero.grounded).toBe(true);
+    guest.stick(0,1);
+    expect(guest.run(.9,()=>guest.hero.pos.z>99)).toBe(true);
+    guest.remove();
     const h = new Hands(place, { ...card.spots.first!.at, y:FLOOR+.03 });
     h.stick(0,-1);
     expect(h.run(5.65,()=>h.hero.pos.z<88),JSON.stringify(h.hero.pos)).toBe(true);

@@ -27,6 +27,7 @@ import { awningDown, awningOf, fishTank, grille, grilleFrame, hose, ice, lampPos
 import { basket, carton, cliffRail, gasBottle, handcart, plasticCrate, stack, stall } from '../things/market';
 
 export interface Ask {
+  /** Real depth behind the front before the counter back or closed leaf. */ recess?: number;
   seed: number; /** metres along the wall, held between what the part allows */ wide?: number; /** metres up or down, for what has a height of its own: a door's hole, a pipe's length, how far a climber hangs */ high?: number;
   /** lit, and open where one can go in. Shut and dark if left out */ open?: boolean; /** what a shop sells */ trade?: Trade; /** an awning's cloth, and how far it stands out from the wall: 2.3 to 2.8 m by its seed if left out */ cloth?: AwningCloth; reach?: number; /** the other end of a line or of lanterns, from the part's own place */ to?: V3; /** which board: an id out of src/look/signs.ts */ sign?: string;
   /** a whole stall: its table alone, .74 m high, for goods that somebody else lays on it */ bare?: boolean; /** round fruit in a single tray (true), along the front row, or covering the whole counter */ pieces?: boolean | 'front' | 'whole'; /** Handwritten price cards on bamboo sticks */ priced?: boolean; /** a broken stall: what lies in it; its seed says if left out */ sells?: Heaped;
@@ -43,8 +44,8 @@ const SIGNS = ['pharmacy', 'herbal', 'wanhinglung', 'store', 'electric', 'restau
 
 export const PARTS = {
   // in a hole of the wall
-  door: { from: 'lower middle of the hole', size: [1.2, .3, 2.5], wide: [1.1, 2.4], draw: (b, o) => doorway(b.walls, { seed: o.seed, open: !!o.open, wide: o.wide, high: o.high, hall: true, clear: !!o.open }) },
-  shop: { from: 'lower middle of the hole', size: [3.6, 1.4, 2.6], wide: [2, 6], draw: (b, o) => front(b.walls, { seed: o.seed, open: !!o.open, wide: o.wide, high: o.high, trade: o.trade }) },
+  door: { from: 'lower middle of the hole', size: [1.2, .3, 2.5], wide: [1.1, 2.4], draw: (b, o) => doorway(b.walls, { seed: o.seed, open: !!o.open, wide: o.wide, high: o.high, hall: true, clear: !!o.open, recess:o.recess }) },
+  shop: { from: 'lower middle of the hole', size: [3.6, 1.4, 2.6], wide: [2, 6], draw: (b, o) => front(b.walls, { seed: o.seed, open: !!o.open, wide: o.wide, high: o.high, trade: o.trade, deep:o.recess }) },
   window: { from: 'lower middle of the hole, which is .16 m deep', size: [1.4, .3, 1.3], wide: [.6, 3], draw: (b, o) => { const r = dice(o.seed * 31 + 7), tall = o.high ?? 1.3; window(b.walls, { at: [-o.wide / 2, 0], wide: o.wide, tall, lit: o.open ? between(r, .5, 1.6) : 0, room: Math.floor(r() * 4), tint: pick(r, [[1.2, 1.25, 1.15], [.9, 1.3, 1.1], [1.6, 1.5, 1.35], [.7, .9, 1.1]] as const) }); } },
   // on the wall
   cage: { from: 'lower middle of the window it is before', size: [1.6, .55, 1.5], wide: [.8, 3], draw: (b, o) => cage(b.walls, { seed: o.seed, wide: o.wide, tall: o.high ?? 1.5, leaves: b.leaves }) },

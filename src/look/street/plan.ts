@@ -32,6 +32,8 @@ export interface FrontDoor {
   to?: string;
   /** a hole right through the front, with no leaf in it: whoever gives the plan draws what is behind it */
   through?: boolean;
+  /** Depth from the street face to a recessed inner leaf. */
+  recess?: number;
 }
 export interface Front {
   id: string;
@@ -62,6 +64,8 @@ export interface Front {
   sides?: false;
   /** fronts of the same house stand beside this one: its body begins over the shops, or it would brick up their windows, and no shed stands on its roof */
   corner?: true;
+  /** Depth available behind this counter when another bay meets its back. */
+  shopDepth?: number;
   /** its ground storey is open behind its shops: whoever comes from behind walks under the house, between its posts, up to the shops' back wall. 'through': its front is open as well, but for its shops, and each of them leaves a way through beside it */
   open?: true | 'through';
   /** a corner house without lamps on the walls behind its shops: the district has as many as it may */

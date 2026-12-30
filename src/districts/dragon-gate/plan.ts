@@ -27,6 +27,13 @@ export const KIOSKS = [[-15, 106.5, -90], [-15, 113, -90], [-15, 120, -90], [17,
 export const RING = [-1.6, 94.6] as const;
 
 const OUT = .03, y = FLOOR;
+/** The tiled porch from the public door to a closed inner leaf.
+ * The bay of the neighbouring tea counter is shallower to make room. */
+const south = HOUSES.tea![3], middle = HOUSES.tea![0]+6.2, depth = 1.2;
+export const PORCH = {
+  min: { x:middle-.57, y:FLOOR, z:south+OUT-depth },
+  max: { x:middle+.57, y:FLOOR+2.55, z:south },
+};
 const door = (id: string, at: number, open: boolean, wide = 1.2): FrontDoor => ({ id: `${id} door`, at, y: y + .05, wide, high: 2.5, open, to: open ? `dragon-gate ${id}` : undefined });
 type Side = 'e' | 'w' | 'n' | 's';
 /** the side of a house that looks east, west, north or south */
@@ -52,7 +59,7 @@ export const PLAN: StreetPlan = {
     shops('w1', 'e', ['cakes'], door('w1', 7.6, false)), shops('w2', 'e', ['noodles', 'roast'], door('w2', 4.5, true)), { ...shops('w3', 'e', ['herbs', 'fruit'], door('w3', 1.3, false)), wakes: 4, grilles: true }, { ...shops('w4', 'e', ['tailor'], door('w4', 6.8, true, 2.4)), wakes: 4 }, shops('w5', 'e', ['tea', 'cakes'], door('w5', 7.8, false)), shops('w6', 'e', ['hardware'], door('w6', 1.4, true)),
     shops('e1', 'w', ['electric'], door('e1', 1.4, false)), shops('e2', 'w', ['tea', 'noodles'], door('e2', 7.7, true)), shops('e3', 'w', ['roast', 'fruit'], door('e3', 1.3, false)), shops('e4', 'w', ['herbs', 'fish'], ...holes), /* (nothing stands before the smith: he trades there) */ { ...shops('e5', 'w', ['smith'], door('e5', 2, true, 2.4)), tidy: true }, shops('e6', 'w', ['coats', 'cakes'], door('e6', 7.7, false)),
     // the tea house stands free: its shop looks at the square, its other sides are homes
-    shops('tea', 'e', ['tea'], door('tea e', 5.3, false)), shops('tea', 's', ['cakes'], door('tea', 6.2, true)), shops('tea', 'n', ['tea', 'noodles']), shops('corner', 's', ['noodles'], door('corner', 1.2, true)),
+    { ...shops('tea', 'e', ['tea'], door('tea e', 5.3, false)), shopDepth:.57 }, shops('tea', 's', ['cakes'], { ...door('tea', 6.2, true), recess:depth }), shops('tea', 'n', ['tea', 'noodles']), shops('corner', 's', ['noodles'], door('corner', 1.2, true)),
     rail('well w', [wx0 - E, wz0 - E], [wx0 - E, wz1 + E]), rail('well s', [wx0 - E, wz1 + E], [wx1 + E, wz1 + E]), rail('well e', [wx1 + E, wz1 + E], [wx1 + E, wz0 - E]), rail('well n', [7.85, wz0 - E], [wx0 - E, wz0 - E]),
     rail('north w', [-29.9, 83.1], [-12.9, 83.1]), rail('north e', [-5.1, 83.1], [31.9, 83.1]),
     shops('south0', 'n', ['tea', 'fruit'], door('south0', 6.6, true)), shops('south1', 'n', ['noodles'], door('south1', 1.3, false)), shops('south2', 'n', ['herbs', 'roast'], door('south2', 7.8, false)),

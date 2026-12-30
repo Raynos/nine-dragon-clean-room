@@ -11,7 +11,7 @@
 //   next to    West Market below and south-west, Station Road, Kitchen Line
 import type { Card } from '../../zone/city/district';
 import { DOOR, OLD_POST, ROOM } from './hall';
-import { DECK, FLOOR, HOUSES, KIOSKS, RING, STAIR, WELL } from './plan';
+import { DECK, FLOOR, HOUSES, KIOSKS, PORCH, RING, STAIR, WELL } from './plan';
 
 const RAD = Math.PI / 180;
 /** `turn` in degrees: 0 looks south to the temple, 90 east */
@@ -29,7 +29,7 @@ export const card: Card = {
   footprints: Object.values(HOUSES).filter(([,,,z]) => z <= DECK[3]).map(([x0,x1,z0,z1,y]) =>
     ({ min:{ x:x0, y:FLOOR, z:z0 }, max:{ x:x1, y, z:z1 } })),
   // The closed hall becomes a room, and two uprights stand either side of the old post.
-  carved: [ROOM, DOOR],
+  carved: [ROOM, DOOR, PORCH],
   // the post and the kiosk before the head of the iron stair
   gone: [OLD_POST, { min: { x: 7, y: FLOOR - .05, z: 99.8 }, max: { x: 11, y: FLOOR + 3.2, z: 103.8 } }],
   // sheds, tanks, balconies and parapets above 3 m, which are not drawn here and would still stand in his way: the roofs are flat and free

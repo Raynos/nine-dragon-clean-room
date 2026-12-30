@@ -8,6 +8,7 @@ import { GOLD, WARM } from '../parts/parts';
 import { BARE, BLACK, BLUE_RIM, BRASS, CARD, CLOTHS, DARK, ENAMEL, INOX, PALE, PAPER, PLANK, PLASTICS, RED_WOOD, RUB, STEEL, WOOD, ZINC, between, can, cloth, dye, dyed, hung, least, p, painted, pick, plain, plastic, soft, turned, wire, worn, type Dice, type RGB } from '../things/make';
 import { shoe } from '../things/work';
 import { dice } from '../stand/street';
+import { vestibule } from './vestibule';
 
 export const FRAMES = ['steel', 'tiles', 'timber', 'concrete', 'stone', 'tin', 'brass', 'brick'] as const;
 export const LEAVES = ['panels', 'plate', 'glazed', 'slats', 'planks', 'louvres'] as const;
@@ -19,7 +20,7 @@ export const STEPS = ['stone', 'two', 'tiled', 'ramp', 'mat'] as const;
 export const MENDS = ['patch', 'plank', 'tin', 'tiles gone', 'pipe'] as const;
 export const ODDS = ['umbrella', 'shoes', 'bird cage', 'broom', 'bucket', 'bottles', 'stool', 'pot', 'bag', 'gas bottle', 'letters', 'incense', 'mirror', 'cat', 'radio', 'slippers and a paper'] as const;
 export interface DoorPlan { open: boolean; frame: typeof FRAMES[number]; leaf: typeof LEAVES[number]; veil: typeof VEILS[number]; bar: typeof BARS[number]; lamp: typeof LAMPS[number]; hood: typeof HOODS[number]; step: typeof STEPS[number]; mend: typeof MENDS[number]; odd: typeof ODDS[number]; paint: RGB; under: RGB; light: RGB; left: boolean; number: number }
-export interface DoorSet { seed: number; open: boolean; /** the rooms' doors are 1.2 x 2.5, those of fight rooms and shops 2.4 x 2.5 */ wide?: number; high?: number; thick?: number; /** a painted hall behind, where no real room is */ hall?: boolean; lamp?: boolean; plan?: Partial<DoorPlan>; /** nothing stands beside it, so that the ground before it is free */ clear?: boolean }
+export interface DoorSet { seed: number; open: boolean; /** the rooms' doors are 1.2 x 2.5, those of fight rooms and shops 2.4 x 2.5 */ wide?: number; high?: number; thick?: number; /** a painted hall behind, where no real room is */ hall?: boolean; recess?: number; lamp?: boolean; plan?: Partial<DoorPlan>; /** nothing stands beside it, so that the ground before it is free */ clear?: boolean }
 /** a piece of a doorway that swings from `at`; draw it on its own and move it with `sway` */
 export interface Swing { at: V3; far: number; every: number; seed: number; draw(s: Shape): void }
 
@@ -185,8 +186,8 @@ export function plate(s: Shape, n: number, x: number, y: number, z: number, grou
 }
 
 /** the curtain of an open door: from above only, so that the way below it is plainly free */
-function veil(k: DoorPlan, seed: number, w: number, h: number): Swing | null {
-  const drop = { 'split cloth': .72, strips: 1.15, beads: 1.0, 'long cloth': h - .5, none: 0 }[k.veil]; if (!drop) return null; const c = CLOTHS[(seed * 5) % CLOTHS.length]!, W = w - .08;
+function veil(k: DoorPlan, seed: number, w: number, h: number, split = .72): Swing | null {
+  const drop = { 'split cloth': split, strips: 1.15, beads: 1.0, 'long cloth': h - .5, none: 0 }[k.veil]; if (!drop) return null; const c = CLOTHS[(seed * 5) % CLOTHS.length]!, W = w - .08;
   return { at: [0, h - .09, -.05], far: k.veil === 'long cloth' ? .05 : .16, every: 2.7 + (seed % 5) * .35, seed, draw: (s) => {
     const r = dice(seed + 31); s.tube([[-W, 0, 0], [W, 0, 0]], .012, k.veil === 'strips' ? INOX : PALE, 6);
     if (k.veil === 'split cloth') { const n = w > .8 ? 4 : 3; for (let i = 0; i < n; i++) { const a = -W + i * 2 * W / n, b = a + 2 * W / n - .015; hung(s, [a, b], .01, drop * between(r, .96, 1.03), 0, dyed(c), { folds: 1.5, deep: .012, seed: i }); } }
@@ -203,6 +204,13 @@ export function doorway(s: Shape, o: DoorSet): Swing[] {
   plate(s, k.number, (k.left ? 1 : -1) * (w + .14), 1.85, k.frame === 'stone' ? .092 : k.frame === 'concrete' ? .102 : .062);
   const lit = lamp(s, k, w, h, o.open && o.lamp !== false); if (lit) out.push(lit);
   if (!o.open) { shut(s, k, r, w, h); return out; }
+  if (o.recess) {
+    vestibule(s,w,h,o.recess);
+    // A short valance clears the brim where the player can walk in.
+    const cloth = veil({ ...k, veil:'split cloth' },o.seed,w,h,.3);
+    if (cloth) out.push(cloth);
+    return out;
+  }
   const two = w > .8, W = two ? w - .06 : w * 2 - .12; // the leaf lies flat behind the wall: half open, it would pass for shut
   if (!small(s)) for (const a of two ? [-1, 1] : [k.left ? -1 : 1]) s.at([a * (w - .03), 0, -thick - (o.hall ? 0 : .06)], a < 0 ? (o.hall ? 99 : 177) : (o.hall ? 81 : 3), () => s.at([0, .05, 0], 0, () => leaf(s, k, r, W, h - .12, 0)));
   if (o.hall) hall(s, k, r, w, h, thick);

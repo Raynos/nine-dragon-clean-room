@@ -7,6 +7,7 @@ import { card } from '../../src/districts/dragon-gate/card';
 import { PLAN } from '../../src/districts/dragon-gate/plan';
 import { ServiceGate } from '../../src/districts/dragon-gate/service-gate';
 import { dress } from '../../src/look/street/dress';
+import { Block } from '../../src/look/kit/block';
 import type { WallStrike } from '../../src/combat/events';
 import { Bits } from '../../src/yard/effects';
 import { ring } from '../combat/ring';
@@ -14,6 +15,35 @@ import { ring } from '../combat/ring';
 const at = { x:-16.96, y:251.55, z:97.7 };
 const wall = { at, floor:'wood' as const, normal:{ x:0,y:0,z:1 }, heavy:false };
 const far = { x:-17,y:250,z:99 };
+
+it.each([false,true])('builds a walk-in recess with its inner leaf at the collision face, plain %s', plain => {
+  const b = new Block({ plain }), parts = dress(PLAN).pieces.flatMap(p=>p.hung);
+  const door = parts.find(q=>q.leads==='dragon-gate tea')!;
+  const shop = parts.find(q=>q.part==='shop' && Math.abs(q.at[0]+10.47)<.01 && q.at[2]>94 && q.at[2]<98)!;
+  b.draw('door', door.at, door.turn, door.ask);
+  b.draw('shop', shop.at, shop.turn, shop.ask);
+  const material = new MeshBasicMaterial({ side:DoubleSide });
+  const mesh = new Mesh(b.walls.build(),material);
+  const ray = new Raycaster();
+  try {
+    expect(b.walls.panes.length).toBeGreaterThan(0);
+    for (const pane of b.walls.panes) expect(pane.at[0]).toBeGreaterThan(-11.13);
+    expect(b.walls.boards.some(p => p.id==='tea' && p.at[2]>96.38 && p.at[2]<96.53)).toBe(true);
+    expect(b.triangles).toBeLessThan(plain ? 1920 : 3910);
+    const heights = [250.45,251.11,251.31];
+    if (!plain) heights.push(251.679,252.079); // two cut heights on the upper grille
+    for (const x of [-11.93,-11.695,-11.47]) for (const y of heights) {
+      ray.ray.origin.set(x,y,98.05);
+      ray.ray.direction.set(0,0,-1);
+      const p = ray.intersectObject(mesh,false)[0]?.point;
+      expect(p?.z).toBeGreaterThan(96.51);
+      expect(p?.z).toBeLessThan(96.565);
+    }
+    ray.ray.origin.set(-11.7,251,96.92);
+    ray.ray.direction.set(0,-1,0);
+    expect(ray.intersectObject(mesh,false)[0]?.point.y).toBeCloseTo(250.09,3);
+  } finally { material.dispose(); mesh.geometry.dispose(); }
+});
 
 it.each([false,true])('has timber at the two real cuts and leaves both the keeper and the front door free, phone %s', phone => {
   const gate = new ServiceGate(phone), door = dress(PLAN).pieces.flatMap(p=>p.hung).find(q=>q.leads==='dragon-gate tea');
