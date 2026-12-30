@@ -5,6 +5,7 @@ import { hairUnder } from './cuts';
 import * as THREE from 'three/webgpu';
 import { atOnce } from '../core/breath';
 import { roadKit } from './road-kit';
+import { seatedGrip } from './jian';
 import { Geo, MAT } from './geo';
 import { buildRig, sockets as socketSpecs, type Rig } from './skeleton';
 import { BARE_TONE, BODY_TINT, makeBody, buildTorso, buildLimb, buildHand, type Body } from './body';
@@ -25,7 +26,7 @@ import { faceTexture } from './facetex';
 import { gangWork } from './gang';
 import { mask } from './opera';
 import { tradePieces } from './trades';
-import { COURIER_OUTFIT, SWORD, besideJacket, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
+import { COURIER_OUTFIT, besideJacket, bracers, boots, coatUpper, hat, hood, sashBelt, scabbard, scarf, skirt, sleeves, swordGeo, trousers, type Outfit, type Wardrobe } from './garments';
 
 const _s = new THREE.Vector3(), _q = new THREE.Quaternion();
 type Deck = { x: number; y: number; z: number; yaw: number };
@@ -112,8 +113,11 @@ export class Hero {
     if (!this.sword) return;
     const s = this.body.s;
     if (where === 'drawn') { this.sockets.gripR.add(this.sword); this.sword.position.set(0, 0, 0); }
-    else { this.sockets.sheath.add(this.sword); this.sword.position.set(0, -SWORD.guard * s - 0.004, 0); }
-    this.sword.quaternion.identity();
+    else { this.sockets.sheath.add(this.sword); this.sword.position.set(0, seatedGrip(s), 0); }
+    // The jian has two edges. Seat it with the one his knuckles face
+    // toward his body so the grip keeps its roll as it changes sockets.
+    if (where === 'sheathed') this.sword.quaternion.set(0, 1, 0, 0);
+    else this.sword.quaternion.identity();
   }
 
   /** A capsule between two bones, or between two points given in person space at rest that ride on those bones. */

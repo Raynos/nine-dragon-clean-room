@@ -1,5 +1,6 @@
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { basis } from '../skeleton';
+import { seatedGrip, SWORD } from '../jian';
 import { lerp, ss } from '../rng';
 import type { Pose, Solver } from './pose';
 
@@ -7,6 +8,7 @@ import type { Pose, Solver } from './pose';
 // side of the sash, with the tip trailing behind the boot.
 export const SASH = {
   transfer: .138, folded: .424, hooked: .984, free: 1.235, grip: .093,
+  hilt: .56, lift: .602, clear: .927,
   palm: new Vector3(.267, .086, -.036),
   hang: basis(new Vector3(.125, -.731, -.671), new Vector3(-1, -.16, 0)),
 };
@@ -14,11 +16,12 @@ const upright = basis(new Vector3(.03,1,.058), new Vector3(-.37,0,1));
 const out = basis(new Vector3(.493,.165,-.91), new Vector3(-.8,.49,-.32));
 const axis = new Vector3(), edge = new Vector3(), at = new Vector3(), belt = new Vector3();
 const rotation = new Quaternion(), finish = new Quaternion();
+export interface Scabbard { pos?: Vector3; q: Quaternion }
 
 /** The left fist already holds the handle just above the crook. Keep
  * it there while the right hand lets go. Carry the folded canopy clear
  * of the hat, then roll the wrist to hook it over the sash. */
-export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s: number, t: number): void {
+export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s: number, t: number, sword?: Scabbard): void {
   // Start turning while the hands are high and spread the drop over
   // the full sweep. The ferrule is nearly a metre out from his palm.
   const push = ss(.035,.315,t), lower = ss(.274,.745,t);
@@ -26,6 +29,12 @@ export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s:
   const letGo = ss(.18,.62,t), around = ss(.216,.8,t);
   p.shrugL = lerp(.3,p.shrugL,lower);
   p.shrugR = lerp(.3,p.shrugR,letGo);
+  if (sword) {
+    // Make room between the rising sleeve and the brim.
+    const lean = ss(.581,.822,t)*(1-ss(.931,1.155,t));
+    p.spine.z -= .148*lean;
+    p.neck.z -= .03*lean;
+  }
   S.trunk(p);
   q.copy(p);
   // The handle goes forward past the hat before either wrist drops.
@@ -53,5 +62,20 @@ export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s:
     q.handR.curl = 1 - .65*open;
     q.handR.thumb = .9 - .5*open;
     p.handR.lerp(q.handR,1-letGo);
+  }
+  if (sword?.pos && t > .384) {
+    // Take the hilt before breaking it loose. Keep the edge in the
+    // slot all the way out, then roll the point forward into guard.
+    const take = ss(.384,SASH.hilt,t), lift = ss(SASH.lift,SASH.clear,t);
+    rotation.copy(S.wq[hip]).multiply(sword.q);
+    axis.set(0,1,0).applyQuaternion(rotation);
+    edge.set(0,0,-1).applyQuaternion(rotation);
+    at.copy(sword.pos).applyQuaternion(S.wq[hip]).add(S.wp[hip]);
+    at.addScaledVector(axis,seatedGrip(s) - (SWORD.blade*s + .018)*lift);
+    S.hold(q,'R',at,axis,edge);
+    q.handR.pole.set(-1,-.47,-.65);
+    q.handR.thumb = .93;
+    q.handR.curl = 1;
+    p.handR.lerp(q.handR,take*(1-ss(SASH.clear,SASH.free,t)));
   }
 }

@@ -1,6 +1,7 @@
 import { Matrix4, Quaternion, Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { create } from '../../src/hero/hero';
+import { SWORD } from '../../src/hero/garments';
 import { HIM } from '../../src/hero/him';
 import { idleState } from '../../src/hero/state';
 
@@ -101,12 +102,60 @@ for (const [tier, hz] of [['heroPhone',20],['hero',30],['hero',60]] as const) {
   });
 }
 
-it('leaves both hands available for a cut even in the middle of folding', () => {
+for (const [tier, hz] of [['heroPhone',20],['hero',30],['hero',60]] as const) {
+  it(`${tier} at ${hz} Hz takes the hilt and slides the point out of the scabbard before the turn`, () => {
+    const { actor, st } = glide(tier, hz);
+    st.armed = true;
+    const { sheath, gripR } = actor.sockets, sword = actor.sword!;
+    const tip = new Vector3(), before = new Vector3(), palm = new Vector3();
+    const inMouth = new Matrix4(), size = actor.body.s;
+    let taken = false, clear = false, entered = 1, peak = 0, radial = 0, sliding = 0;
+    for (let j = 0; j <= 1.3*hz; j++) {
+      if (j) actor.update(1/hz, st);
+      actor.group.updateMatrixWorld(true);
+      inMouth.copy(sheath.matrixWorld).invert();
+      tip.set(0, (SWORD.guard + SWORD.blade)*size, 0).applyMatrix4(sword.matrixWorld);
+      if (j) peak = Math.max(peak, before.distanceTo(tip)*hz);
+      before.copy(tip);
+      if (sword.parent !== gripR) continue;
+      palm.setFromMatrixPosition(gripR.matrixWorld).applyMatrix4(inMouth);
+      tip.applyMatrix4(inMouth);
+      if (!taken) {
+        entered = Math.hypot(palm.x, palm.y + SWORD.guard*size + .004, palm.z);
+        taken = true;
+      }
+      if (tip.y < 0) clear = true;
+      if (!clear) {
+        if (tip.y > .13 && tip.y < .65) sliding++;
+        radial = Math.max(radial, Math.hypot(tip.x, tip.z), Math.hypot(palm.x, palm.z));
+      }
+    }
+    const got = JSON.stringify({ entered, sliding, clear, radial, peak });
+    expect(entered, got).toBeLessThan(.006);
+    expect(sliding, got).toBeGreaterThanOrEqual(3);
+    expect(clear, got).toBe(true);
+    expect(radial, got).toBeLessThan(.003);
+    expect(peak, got).toBeLessThan(8);
+    expect(sword.parent).toBe(gripR);
+  });
+}
+
+it.each([5, 21, 30])('leaves both hands available for a cut on landing frame %i', j => {
   const { actor, st } = glide('hero',30);
-  for (let j=0; j<5; j++) actor.update(1/30,st);
+  for (let i=0; i<j; i++) actor.update(1/30,st);
   st.action = { name: 'slash1', t: .07 };
   actor.update(1/30,st);
   expect(actor.anim.swordInHand).toBe(true);
+  expect(actor.umbrella!.parent).toBe(actor.bones[actor.rig.id.hips]);
+  expect(actor.sword!.parent).toBe(actor.sockets.gripR);
+});
+
+it.each([5, 21, 30])('yields immediately to the city fighter on landing frame %i', j => {
+  const { actor, st } = glide('hero', 30);
+  for (let i=0; i<j; i++) actor.update(1/30, st);
+  st.clip = { name: 'cut', u: .18 };
+  actor.update(1/30, st);
+  expect(actor.anim.closing).toBeLessThan(0);
   expect(actor.umbrella!.parent).toBe(actor.bones[actor.rig.id.hips]);
   expect(actor.sword!.parent).toBe(actor.sockets.gripR);
 });

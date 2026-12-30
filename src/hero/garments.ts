@@ -12,6 +12,8 @@ import { fbm, lerp, spl, ss, clamp, gauss } from './rng';
 import type { Guard } from './guard';
 import type { Riot } from './riot';
 import { basis, type Side } from './skeleton';
+import { SWORD } from './jian';
+export { SWORD } from './jian';
 
 export type RGB = [number, number, number];
 
@@ -1037,8 +1039,6 @@ export function prism(g: Geo, sections: Vector3[][], sk: Skin, mat: number, col:
     g.smooth(m0);
   }
 }
-
-export const SWORD = { blade: 0.74, grip: 0.17, guard: 0.085 };
 
 /**
  * The jian, in its own space: the grip's middle at the origin, the blade up +Y, the edges along Z.

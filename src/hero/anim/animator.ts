@@ -8,7 +8,7 @@ import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { Flow } from './flow';
 import { Suspension } from './suspension';
-import { SASH, stow } from './stow';
+import { SASH, stow, type Scabbard } from './stow';
 import { spread } from '../../move/canopy';
 import { BLOWS, MORE, hipsOf, poseBlow, type BlowName, type Blow, type Life, type Step } from './blows';
 import { oppose, release } from './opponent';
@@ -193,6 +193,7 @@ const _hips = new Vector3(), _turn = new Quaternion(), _unturn = new Quaternion(
 const _knee = { L: new Vector3(), R: new Vector3() };
 export class Animator {
   readonly S: Solver;
+  private readonly sheath?: Scabbard;
   /** on walls, lips and in water */
   private readonly city: CityMoves;
   private readonly loads: Loads;
@@ -271,6 +272,7 @@ export class Animator {
   private readonly free = { L: 0, R: 0 }; private did = ''; private actT = 0; private blowT = Infinity; private hits = 0; private hit = 0; private acts = 0;
   constructor(readonly rig: Rig, grips: Record<string, { q: Quaternion; pos?: Vector3 }>, seed = 1, lidClose = 0.8) {
     this.S = new Solver(rig, grips);
+    if (grips.sheath?.pos) this.sheath = grips.sheath;
     this.city = new CityMoves(this.S, rig, rig.m.H / 1.75);
     this.loads = new Loads(this.S, rig, rig.m.H / 1.75);
     this.flow = new Flow(rig); this.arms = ['armL', 'foreL', 'handL', 'armR', 'foreR', 'handR'].map((n) => rig.id[n]);
@@ -363,7 +365,7 @@ export class Animator {
     if (touchdown) { this.closing = 0; this.hooked = true; }
     if (this.closing >= 0) {
       this.closing += dt;
-      if (this.closing >= SASH.free || warped || !st.grounded || m !== 'move' || st.action ||
+      if (this.closing >= SASH.free || warped || !st.grounded || m !== 'move' || st.action || st.clip ||
         st.blow || st.stance || st.pole || st.load || st.carry || st.tied || st.contact || st.rope) {
         this.closing = -1;
         this.umbrella = 0;
@@ -817,10 +819,16 @@ export class Animator {
       h.rot.premultiply(_turn); h.pole.applyQuaternion(_turn);
     }
     if (st.tied) this.bind(p);
-    if (this.closing >= 0) stow(p, this.tmp, S, this.rig.id.hips, this.rig.id.chest, s, this.closing);
+    const blade = this.closing >= 0 && st.armed ? this.sheath : undefined;
+    if (this.closing >= 0) {
+      stow(p, this.tmp, S, this.rig.id.hips, this.rig.id.chest, s, this.closing, blade);
+      if (blade && this.closing < SASH.hilt) this.swordInHand = false;
+    }
     S.solve(p, st.contact?.leftSleeve, dt, st.facing);
     const on = both ? S.grasp() : 0;
-    this.flow.upper(S.localQ, dt, keeps, inBlow && !!st.clip);
+    // The draw runs along the scabbard. Smoothing the solved wrist
+    // independently would make the blade cut across its leather.
+    this.flow.upper(S.localQ, dt, keeps || (!!blade && this.closing > .3), inBlow && !!st.clip);
     this.held = on > 0 ? Math.min(1, this.held + dt / BLEND.over) : 0;
     if (both) { S.regrasp(on * this.held); this.flow.keep(S.localQ, this.arms, dt); }
     // the eyes: aimed on their own at `gaze`, else they lead the head a little
