@@ -171,13 +171,15 @@ export function bend(d: Doll, pose: Pose, t: number, habit = 0): void {
         (.25 + .219 * show) * tall, .47);
       const palm = basis(_p.set(.45 - .48 * show, .25 - .23 * show, 1), _b.set(-.29 + .46 * turn, -1, 0), _w);
       openHand(d, 'R', palm, 1);
+      // Seat the rind on the palm. Oppose the thumb to the middle
+      // and ring fingers and let the little finger fall a little clear.
       const thumb = rig.finger('R', 0, 0);
-      basis(_p.set(-.32, .71, -.64), _b.set(-.66, .14, .71), d.q[thumb]);
-      basis(_p.set(.064 + .057 * turn, .97, -.19), _b.set(-.88, .09, .46), _w);
+      basis(_p.set(-.5, .71, -.529), _b.set(-.66, .14, .71), d.q[thumb]);
+      basis(_p.set(-.004 + .014 * turn, .97, -.064), _b.set(-.88, .09, .46), _w);
       d.q[rig.finger('R', 0, 1)].copy(d.q[thumb]).invert().multiply(_w);
       for (let k = 0; k < 2; k++) {
         const j = rig.finger('R', 2, k);
-        d.q[j].copy(rig.localQ[j]).multiply(_r.setFromAxisAngle(X, k ? -.95 : -.72));
+        d.q[j].copy(rig.localQ[j]).multiply(_r.setFromAxisAngle(X, k ? -1.06 : -.60));
       }
       // An open hand by the belt lifts with the price.
       hand(d, 'L', (.151 + .035 * ask) * tall, (.95 + .161 * ask) * tall, (.18 + .134 * ask) * tall, .84);

@@ -8,7 +8,7 @@ export const offerTime = (t: number, habit: number): number => t / (6.5 + 2.8 * 
  * of the hand and the fingers point towards +Y. */
 export function inPalm(d: Doll, point: Vector3): Vector3 {
   const i = d.rig.id.handR;
-  return point.set(-.002, .09, -.051).multiplyScalar(d.rig.m.hand / .189).applyQuaternion(d.wq[i]).add(d.wp[i]);
+  return point.set(-.0067, .093, -.0445).multiplyScalar(d.rig.m.hand / .189).applyQuaternion(d.wq[i]).add(d.wp[i]);
 }
 
 const fruit = new Vector3(), ray = new Vector3(), goal = new Quaternion(), inverse = new Quaternion();
