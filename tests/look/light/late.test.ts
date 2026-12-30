@@ -3,10 +3,12 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { CityLight, type Source } from '../../../src/look/light/light';
+import { upright } from '../../../src/look/light/boxes';
+import { readWalls } from '../../../src/look/light/wall-changes';
 import { stepAt } from '../../../src/look/light/near';
 import { TEXELS } from '../../../src/look/light/round';
 
-interface Ask { do: string; aside?: boolean; which?: 'fine' | 'coarse'; burns?: Float32Array; lamps?: Float32Array; age?: number }
+interface Ask { do: string; aside?: boolean; which?: 'fine' | 'coarse'; burns?: Float32Array; lamps?: Float32Array; age?: number; boxes?: Float32Array; reuse?: Int32Array }
 class Still { static all: Still[] = []; asked: Ask[] = []; onmessage: ((e: { data: unknown }) => void) | null = null; constructor() { Still.all.push(this); } /** (on a phone one thread does both: what is marked as an aside is put down as the second one's, which is what it is there) */ postMessage(q: Ask): void { const { aside, ...plain } = structuredClone(q); if (!aside) { this.asked.push(plain); return; } const second = Still.all[1] ?? new Still(); second.onmessage = this.onmessage; second.asked.push(plain); } terminate(): void { /* nothing runs */ } }
 beforeEach(() => { Still.all = []; vi.stubGlobal('Worker', Still); }); afterEach(() => { vi.unstubAllGlobals(); });
 
@@ -108,6 +110,29 @@ test('while he plays the near grid comes first after other lamps, then the wide 
   expect(after(false)).toEqual(['fine', 'coarse', 'fine']); expect(after(true), 'its own wide grid is empty: that one first').toEqual(['coarse', 'fine']);
   expect(after(false, true), 'the cover lifts long before the new wide grid arrives').toEqual(['fine', 'coarse', 'fine']);
   expect(after(true, true), 'a cached answer still has no sky in the worker').toEqual(['coarse', 'fine']);
+});
+
+test('the shade list advances twice during a bake and the grid uses its own offsets', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
+  const wall = (x: number) => ({ x, y: 1, z: 0, hx: .4, hy: 1, hz: .4 });
+  const base = [wall(1), wall(2)], more = [wall(3), ...base], last = [base[1]!, more[0]!];
+  const light = new CityLight(renderer, base, lamps(3)), [slow, quick] = Still.all as [Still, Still];
+  const opens = (w: Still) => w.asked.filter((q) => q.do === 'open');
+  const tick = () => light.follow(new THREE.Vector3(), .016);
+  light.daylight(5); tick();
+  light.relit(more, lamps(4)); tick();
+  light.relit(last, lamps(5)); tick();
+  expect(opens(slow)).toHaveLength(1);
+  slow.onmessage!({ data: answer(slow.asked.find((q) => q.do === 'bake')!, 3, opens(slow)[0]!.age) });
+  tick();
+  const read = (w: Still) => opens(w).reduce((old, q) => readWalls(q.boxes!, q.reuse, old), new Float32Array(0) as Float32Array);
+  expect(opens(quick).map((q) => q.boxes!.length)).toEqual([12, 6, 0]);
+  expect(opens(slow).map((q) => q.boxes!.length)).toEqual([12, 6]);
+  expect(read(quick)).toEqual(upright(last));
+  expect(read(slow)).toEqual(upright(last));
+  light.rebuilt(base, [-4, -4, -4, 4, 4, 4]);
+  light.relit(more, lamps(4)); tick();
+  expect(opens(quick).at(-1)!.boxes).toEqual(upright(more));
 });
 
 test('lists that come while the slow thread works wait for its answer, and only the last of them is sent', () => {

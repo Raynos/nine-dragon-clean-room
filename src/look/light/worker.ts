@@ -2,6 +2,7 @@
 import { Baker, type Block, type Steps, type Sun } from './bake';
 import { Boxes } from './boxes';
 import { Askews, lookRound } from './round';
+import { readWalls } from './wall-changes';
 import { roofsRound } from './roofs';
 import { LAMP } from './bake';
 import { First, shelf } from './first';
@@ -9,7 +10,7 @@ import { First, shelf } from './first';
 /** `aside`: on a phone this thread also does what a second one does on a computer, the short questions: shade maps and rain. They have a list of lamps of their own here, as they have there, and are answered between two pieces of a bake */
 export type Ask = { aside?: boolean } & (
   /* (`boxes` left out: the walls it was last told aside. On a phone the 26 MB of them go to this thread once and not three times) */
-  | { do: 'open'; /** the number of this list of lamps, which goes with every answer about it */ age: number; fine: Block; coarse: Block; boxes?: Float32Array; lamps: Float32Array; /** no grids here: only shade maps and rain */ quick?: boolean }
+  | { do: 'open'; /** the number of this list of lamps, which goes with every answer about it */ age: number; fine: Block; coarse: Block; boxes?: Float32Array; reuse?: Int32Array; lamps: Float32Array; /** no grids here: only shade maps and rain */ quick?: boolean }
   | { /** the walls that stand askew, as they are (round.ts, `askews`): for the shade maps alone, so only whoever makes those gets them, after each list of boxes */ do: 'askew'; walls: Float32Array }
   | { do: 'boxes'; boxes?: Float32Array; /** the space that changed: low x, y, z, high x, y, z */ where: readonly number[] }
   | { do: 'bake'; which: 'fine' | 'coarse'; low: [number, number, number]; power: Float32Array; sun: Sun; /** by lamp, 0 to 1: put out by daylight */ burns: Float32Array }
@@ -37,7 +38,7 @@ const side: { age: number; askew?: Askews; boxes: Boxes | null; covers: Boxes | 
 /** The walls, with their index: 18 MB for the city. Both ask about the same ones, and share them */
 const walled = (at: Float32Array | undefined, had: Boxes | null | undefined): Boxes => (!at ? had! : had && had.at.length === at.length && had.at.every((n, i) => n === at[i]) ? had : new Boxes(at));
 function aside(q: Ask): void {
-  if (q.do === 'open') { side.age = q.age; side.boxes = walled(q.boxes, boxes); side.lamps = q.lamps; side.round.clear(); }
+  if (q.do === 'open') { side.age = q.age; side.boxes = walled(q.boxes && readWalls(q.boxes, q.reuse, side.boxes?.at), boxes); side.lamps = q.lamps; side.round.clear(); }
   else if (q.do === 'boxes') { side.boxes = walled(q.boxes, boxes); touched(side.round, side.lamps, q.where); }
   else if (q.do === 'askew') { side.askew = new Askews(q.walls); side.round.clear(); }
   else if (q.do === 'covers') side.covers = new Boxes(q.boxes);
@@ -50,7 +51,7 @@ onmessage = ({ data: q }: MessageEvent<Ask>): void => { if (q.aside) { aside(q);
 const breaks = (e: unknown): void => { setTimeout(() => { throw e; }); };
 
 async function does(q: Ask): Promise<void> {
-  if (q.do === 'open') { age = q.age; boxes = walled(q.boxes, side.boxes); walls = boxes.at; lamps = q.lamps; round.clear(); if (q.quick) return; /* (the wide grid of the list before stays: the near one is made first and takes its sky from it) */ if (coarse && fine) { coarse.stand(boxes); fine.stand(boxes); } else { coarse = new Baker(q.coarse, boxes, round); fine = new Baker(q.fine, boxes, round, coarse); } }
+  if (q.do === 'open') { age = q.age; boxes = walled(q.boxes && readWalls(q.boxes, q.reuse, boxes?.at), side.boxes); walls = boxes.at; lamps = q.lamps; round.clear(); if (q.quick) return; /* (the wide grid of the list before stays: the near one is made first and takes its sky from it) */ if (coarse && fine) { coarse.stand(boxes); fine.stand(boxes); } else { coarse = new Baker(q.coarse, boxes, round); fine = new Baker(q.fine, boxes, round, coarse); } }
   else if (q.do === 'boxes') {
     boxes = walled(q.boxes, side.boxes); walls = boxes.at; fine?.stand(boxes); coarse?.stand(boxes); touched(round, lamps, q.where);
   } else if (q.do === 'bake') { const b = await first.of(q, age, walls, lamps, coarse!, fine!); send({ did: 'bake', age, which: q.which, ...b }, [b.lamps.buffer, b.bounce.buffer, b.way.buffer]); }

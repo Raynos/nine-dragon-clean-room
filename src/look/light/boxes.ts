@@ -89,7 +89,15 @@ export const upright = (solids: readonly Turned[]): Float32Array => atOnce(uprig
 /** so many solids are looked up in one step */ const LOOKED = 8000;
 /** the same in steps, while he plays (core/breath.ts) */
 export function* uprights(solids: readonly Turned[]): Generator<undefined, Float32Array> {
-  const where: Known[] = new Array<Known>(solids.length), fresh: number[] = [], { solids: was, where: had } = before; let n = 0, looks = LOOKS;
+  const rows = yield* wallRows(solids);
+  const out = new Float32Array(rows.reduce((n, a) => n + a.length, 0));
+  let at = 0;
+  for (const row of rows) { out.set(row, at); at += row.length; }
+  return out;
+}
+/** Keep the block identities so a worker can reuse the walls that stayed. */
+export function* wallRows(solids: readonly Turned[]): Generator<undefined, Float32Array[]> {
+  const where: Known[] = new Array<Known>(solids.length), fresh: number[] = [], { solids: was, where: had } = before; let looks = LOOKS;
   for (let i = 0, j = 0; i < solids.length; i++) {
     if (i % LOOKED === LOOKED - 1) yield;
     const s = solids[i]!; let is: Known | undefined;
@@ -102,12 +110,12 @@ export function* uprights(solids: readonly Turned[]): Generator<undefined, Float
     some.forEach((at, no) => { const s = solids[at]!, is = { of, no }; cut(s, all); from[no + 1] = all.length; known.set(s, is); where[at] = is; });
     of.at = new Float32Array(all); yield;
   }
-  for (const { of, no } of where) n += of.from[no + 1]! - of.from[no]!;
-  yield; const out = new Float32Array(n); let runs = 0;
+  yield; const out: Float32Array[] = [];
   // (those that came together lie together: copied in one go as far as they follow each other)
-  for (let i = 0, to = 0; i < where.length;) {
+  for (let i = 0; i < where.length;) {
     const { of, no } = where[i]!; let last = no; while (++i < where.length && where[i]!.of === of && where[i]!.no === last + 1) last++;
-    const some = of.at.subarray(of.from[no], of.from[last + 1]); out.set(some, to); to += some.length; if (++runs % 2000 === 0) yield;
+    out.push(of.at.subarray(of.from[no], of.from[last + 1]));
+    if (out.length % 2000 === 0) yield;
   }
   before = { solids, where }; return out;
 }
