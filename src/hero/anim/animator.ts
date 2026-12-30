@@ -205,6 +205,8 @@ export class Animator {
   /** True while the sword belongs in the hand; 0..1 how far the umbrella is open. */
   swordInHand = false; umbrella = 0;
   private reaching = 0;
+  divingGrip = false;
+  private tuck = 0;
   closing = -1;
   private braceF = 0; private braceS = 0;
   hooked = false;
@@ -346,9 +348,21 @@ export class Animator {
     this.sinceLand = st.grounded ? this.sinceLand + dt : 0;
     const air = !stiff && !st.grounded && (m === 'move' || m === 'vault' || m === 'stun');
     this.wAir = damp(this.wAir, air ? 1 : 0, air ? 14 : 22, dt);
+    // A plunge from the open umbrella keeps the crook in his palm.
+    // Reach with that arm again before the runner opens on the return.
+    const leftFlight = m !== 'glide' && m !== 'dive';
+    if (leftFlight || (warped && Math.abs(jy - st.vel.y*dt) > .65)) this.divingGrip = false;
+    else if (m === 'dive' && this.reaching > 0) this.divingGrip = true;
+    else if (m === 'glide' && this.reaching > .27) this.divingGrip = false;
     const folding = m === 'dive' && this.umbrella > .36;
-    this.wGlide = damp(this.wGlide, m === 'glide' || folding ? 1 : 0, m === 'glide' ? 17 : 9, dt);
-    this.wDive = damp(this.wDive, m === 'dive' && !folding ? 1 : 0, m === 'glide' ? 20 : 7, dt);
+    this.wGlide = damp(this.wGlide, m === 'glide' || folding || this.divingGrip ? 1 : 0, m === 'glide' ? 17 : 9, dt);
+    if (this.divingGrip) {
+      if (!folding) this.tuck = clamp(this.tuck + (m === 'dive' ? dt/.37 : -dt/.232),0,1);
+      this.wDive = ss(0,1,this.tuck);
+    } else {
+      this.tuck = 0;
+      this.wDive = damp(this.wDive, m === 'dive' && !folding ? 1 : 0, m === 'glide' ? 20 : 7, dt);
+    }
     this.wZip = damp(this.wZip, m === 'zip' ? 1 : 0, 16, dt);
     this.wDodge = damp(this.wDodge, m === 'dodge' ? 1 : 0, 22, dt);
     this.wClimb = damp(this.wClimb, m === 'climb' ? 1 : 0, 10, dt);
@@ -576,6 +590,14 @@ export class Animator {
     if (this.wCower > 0.002) { this.poseCower(this.tmp, p); p.lerp(this.tmp, ease(this.wCower)); }
     if (this.wGlide > 0.002) { this.poseGlide(this.tmp, vf, vs, st); p.lerp(this.tmp, this.wGlide); }
     if (this.wDive > 0.002) { this.poseDive(this.tmp, vs); p.lerp(this.tmp, this.wDive); }
+    if (this.divingGrip) {
+      // Lift out to the right before the elbow comes down. A straight
+      // wrist path takes the packet of folded silk through his brim.
+      const arc = 4*this.wDive*(1-this.wDive)*s;
+      p.handR.pos.x -= .23*arc;
+      p.handR.pos.y += .08*arc;
+      p.handR.pos.z += .08*arc;
+    }
     this.aim(st, sinF, cosF);
     if (this.wZip > 0.002) { this.poseZip(this.tmp, st, sinF, cosF); p.lerp(this.tmp, this.wZip); }
     if (this.wClimb > 0.002) { this.poseClimb(this.tmp, st, dt, false); p.lerp(this.tmp, this.wClimb); }
@@ -599,7 +621,7 @@ export class Animator {
     const carry = st.carry ?? this.carry;
     // (on his knee he hangs on the hilt, its point in the floor: poseKnee has that arm. And thrown or lying nobody holds it out as for a fight: it stood in the floor)
     const drawing = this.closing >= 0 && this.closing < SASH.folded;
-    this.wArmed = damp(this.wArmed, st.armed && !drawing && m !== 'glide' && m !== 'climb' && m !== 'ladder' && m !== 'down' ? 1 : 0, m === 'down' ? 16 : carry ? 6 : 12, dt);
+    this.wArmed = damp(this.wArmed, st.armed && !drawing && !this.divingGrip && m !== 'glide' && m !== 'climb' && m !== 'ladder' && m !== 'down' ? 1 : 0, m === 'down' ? 16 : carry ? 6 : 12, dt);
     this.wCarry = damp(this.wCarry, carry && m !== 'down' ? 1 : 0, 10, dt);
     if (carry === 'long' && this.wCarry > 0.01) {
       // a long gun in both hands across the body, the muzzle up by the left shoulder; when there is a fight, lower and forward
@@ -691,7 +713,7 @@ export class Animator {
       this.tmp.handR.curl = 1; this.tmp.handR.thumb = 0.9;
       p.handR.lerp(this.tmp.handR, this.wCarry);
     }
-    if (m === 'glide' || drawing || this.umbrella > .02) this.swordInHand = false;
+    if (m === 'glide' || this.divingGrip || drawing || this.umbrella > .02) this.swordInHand = false;
     // (how he stands lies under a blow the whole time, so that the blow comes back to it and not to how anybody stands)
     // (nor does a reel end upright: he comes out of it into his stance, which begins under the last of it. Between the two he stood up straight for a moment and drew a foot off the floor)
     const rests = st.stance && m === 'move' && (!act || (act.name === 'stagger' && act.t > REEL_ENDS)) ? BLOWS[st.stance as BlowName] ?? MORE[st.stance] ?? null : null;
@@ -836,9 +858,9 @@ export class Animator {
     }
     S.solve(p, st.contact?.leftSleeve, dt, st.facing);
     const on = both ? S.grasp() : 0;
-    // The draw runs along the scabbard. Smoothing the solved wrist
-    // independently would make the blade cut across its leather.
-    this.flow.upper(S.localQ, dt, keeps || (!!blade && this.closing > .3), inBlow && !!st.clip);
+    // The draw runs along the scabbard. The folded umbrella rides the
+    // wrist arc above. Smoothing either wrist again loses the clearance.
+    this.flow.upper(S.localQ, dt, keeps || this.divingGrip || (!!blade && this.closing > .3), inBlow && !!st.clip);
     this.held = on > 0 ? Math.min(1, this.held + dt / BLEND.over) : 0;
     if (both) { S.regrasp(on * this.held); this.flow.keep(S.localQ, this.arms, dt); }
     // the eyes: aimed on their own at `gaze`, else they lead the head a little
@@ -1965,6 +1987,14 @@ export class Animator {
     S.trunk(p);
     S.arm(p, 'L', -0.42 + sh * 3, 0.24, 0.12, 0); S.arm(p, 'R', -0.42 - sh * 3, 0.24, 0.12, 0);
     p.handL.curl = p.handR.curl = 0.1; p.handL.spread = p.handR.spread = 0.2;
+    if (this.divingGrip) {
+      // Fold outside the right shoulder. The slipstream takes the
+      // ferrule upward as the chest pitches down past the hand.
+      S.hold(p,'R',S.fromChest(-.478*this.s,.362*this.s,.105*this.s,_hp),
+        _blade.set(-.14,1,-.113).normalize(),_edge.set(.26,0,1).normalize());
+      p.handR.pole.set(-.87,-.38,-.42);
+      p.handR.curl = 1; p.handR.thumb = .9; p.handR.spread = 0;
+    }
     S.leg(p, 'L', -0.1 - sh * 2, 0.07, 0.12); S.leg(p, 'R', -0.05 + sh * 2, 0.07, 0.2);
     p.footL.pitch = p.footR.pitch = 1.0; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
   }

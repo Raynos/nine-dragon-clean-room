@@ -192,7 +192,7 @@ export class Hero {
     if (this.umbrella) {
       const { umbrella: u, closing, hooked } = this.anim, m = this.umbrella;
       const hand = closing >= 0 ? closing < SASH.transfer ? 'gripR' : closing < SASH.hooked ? 'gripL' : null
-        : u > .02 ? 'gripR' : null;
+        : u > .02 || this.anim.divingGrip ? 'gripR' : null;
       const on = hand ? this.sockets[hand] : this.bones[this.rig.id.hips];
       if ((hooked || hand) && m.parent !== on) {
         on.add(m);
