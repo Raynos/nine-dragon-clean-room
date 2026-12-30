@@ -5,6 +5,20 @@ import { clamp, smooth } from '../core/rng';
 import { M } from '../metrics';
 
 const NECK = M.bodyRadius + 2*M.bodyHalfHeight;
+const vertical = (aspect: number) => 66 + 10*smooth(1.5,.5,aspect);
+/** His eyes move back about the base of the skull as he tips his
+ * chin towards the shaft. The near plane stays within the capsule. */
+const under = (pitch: number) => .085*smooth(.18,.88,pitch);
+
+/** Sight past the lower fist. A moving lapel or a low first frame of
+ * deployment should never send the look through the floor. */
+export function underGrip(palm: Vec, yaw: number, aspect: number): number {
+  const y = palm.y-RULES.eyeHeight;
+  const ahead = -Math.sin(yaw)*palm.x - Math.cos(yaw)*palm.z;
+  const top = Math.atan(.68*Math.tan(vertical(aspect)*Math.PI/360));
+  const want = Math.atan2(y,ahead+.08) - top;
+  return clamp(Math.atan2(y,ahead+under(want))-top,.42,.95);
+}
 
 // Exact critically damped spring. Even when a picture takes 50 ms
 // the impulse can peak between frames without adding energy.
@@ -55,7 +69,7 @@ export class Eyes {
     this.effort = Math.min(1,this.effort+.12*strength);
   }
 
-  step(dt: number, feet: Vec, look: { yaw: number; pitch: number }, grounded: boolean, aspect: number, shakes: number): this {
+  step(dt: number, feet: Vec, look: { yaw: number; pitch: number }, grounded: boolean, aspect: number, shakes: number, suspended = false): this {
     const dy = feet.y-this.last.y, walk = Math.hypot(feet.x-this.last.x, feet.z-this.last.z);
     if (dt > .25 || Math.hypot(walk,dy) > Math.max(1,dt*42)) this.reset();
     if (this.live && dt > 0) {
@@ -78,12 +92,13 @@ export class Eyes {
     const down = this.bend = smooth(.25,.884,-look.pitch);
     const y = RULES.eyeHeight + this.stair + gain*(clamp(this.y.x,-.042,0)+air) - .051*down;
     const neckOffset = Math.max(0,y-NECK), radius = M.bodyRadius-.055;
-    const reach = Math.min(.242*down, Math.sqrt(radius*radius-neckOffset*neckOffset)-Math.hypot(x,z));
+    const reach = Math.min(.242*down, Math.sqrt(radius*radius-neckOffset*neckOffset)-Math.hypot(x,z))
+      - (suspended ? under(look.pitch) : 0);
     const left = x-Math.sin(look.yaw)*reach, ahead = z-Math.cos(look.yaw)*reach;
     this.eye.x = feet.x+left; this.eye.y = feet.y+y; this.eye.z = feet.z+ahead;
     this.look.yaw = look.yaw; this.look.pitch = look.pitch;
     this.roll = clamp((z*Math.sin(look.yaw)-x*Math.cos(look.yaw))*.43,-.007,.007);
-    this.fov = 66 + 10*smooth(1.5,.5,aspect);
+    this.fov = vertical(aspect);
     // The entire near plane has to fit, including its outside corners
     // looking up at an awning on the way down a flight of stairs.
     const tangent = Math.tan(this.fov*Math.PI/360);

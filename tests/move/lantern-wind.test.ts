@@ -464,6 +464,8 @@ it('looks up for the kites, down the well in a plunge and frees the eyes on a tu
       d.tick();
       ride.tick(M.tick);
       if (j===90) expect(ride.shot!.gaze).toBeGreaterThan(.43);
+      if (j===159) expect(ride.shot!.grip).toBeGreaterThan(.87);
+      if (j>=204) expect(ride.shot!.grip).toBe(0);
       if (j===235) expect(ride.shot!.gaze).toBeLessThan(-.39);
       if (j>=253) expect(ride.shot!.gaze).toBeNull();
     }

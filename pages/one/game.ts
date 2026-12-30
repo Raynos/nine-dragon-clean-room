@@ -236,6 +236,8 @@ export class OneGame implements PlayedGame {
     cam.aims = aiming;
     p?.draw?.(dt, k);
     const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null;
+    if (this.viewpoint.inside && !finder && wish?.grip)
+      this.viewpoint.followGrip(wish.grip,this.him.group.position,this.him.sockets.gripL.matrixWorld.elements);
     const lens: Lens = this.viewpoint.lens(bowLens(fight.fighter.arc, feet, cam, given),cam,feet,dt,hero.grounded,c.aspect,wish?.gaze);
     // (no post between the lens and him, or those he fights)
     { const { foe, also } = framing, by = fight.fighting ? foe?.pos : undefined; looksPast(dt, given === null && !this.viewpoint.inside, feet, by, by && also?.pos); }

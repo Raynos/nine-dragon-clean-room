@@ -9,6 +9,39 @@ const cam = {
 };
 const feet = { x: 5,y: 250,z: 117 };
 
+it('looks under the actual lower palm through a bank and hands the exact angle back to a swipe', () => {
+  for (const aspect of [.46,1.6]) for (const forward of [.02,.11]) {
+    const view = new Viewpoint(), orbit = { ...cam, yaw:0,pitch:-.1 };
+    const hand = new Array<number>(16).fill(0);
+    hand[12]=feet.x+.03; hand[13]=feet.y+RULES.eyeHeight+.3; hand[14]=feet.z-forward;
+    view.toggle();
+    view.begin('glide',true,false);
+    const step = (guide: number | null) => {
+      view.followGrip(1,feet,hand);
+      return view.lens(null,orbit,feet,1/30,false,aspect,guide);
+    };
+    let lens = step(.18);
+    for (let i=0;i<28;i++) {
+      const was = lens.look.pitch;
+      lens = step(.18);
+      expect(Math.abs(lens.look.pitch-was)).toBeLessThan(2/30);
+    }
+    // Read the landing of the real grip on the image plane. It belongs
+    // under the upper rim, clear of the horizon and the centre of play.
+    const target = Math.atan2(hand[13]-lens.eye.y,lens.eye.z-hand[14]);
+    const screen = Math.tan(target-lens.look.pitch)/Math.tan(lens.fov*Math.PI/360);
+    expect(screen).toBeGreaterThan(.5);
+    expect(screen).toBeLessThan(.82);
+    expect(lens.eye.z-feet.z).toBeGreaterThan(.02);
+    const last = lens.look.pitch;
+    orbit.pitch -= .22;
+    expect(step(null).look.pitch).toBeCloseTo(last-.22,5);
+    orbit.pitch = -.3;
+    expect(step(null).look.pitch).toBeCloseTo(-.3,5);
+    expect(orbit.yaw).toBe(0);
+  }
+});
+
 it('starts behind the traveller, then keeps his actual aim even through a bank and a dive', () => {
   const view = new Viewpoint();
   const display = () => view.lens(null,cam,feet,1/30,false,.46);
