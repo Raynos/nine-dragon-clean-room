@@ -5,7 +5,7 @@ import { Shape } from '../../src/look/parts/shape';
 import { build, dress, facade, winding } from '../../src/look/street/dress';
 import { HEAD, faults, joinRails, onWay, preparedWay, type StreetPlan, type WayPoint } from '../../src/look/street/plan';
 import { streetLook } from '../../src/look/street/look';
-import { highest } from '../../src/look/street/over-way';
+import { highest, overWay } from '../../src/look/street/over-way';
 import { CUT, type StreetPrint } from '../../src/look/street/signs';
 import { EDGES, TRIAL } from '../../src/look/street/trial';
 import { inTheWay, whole } from './in-the-way';
@@ -94,4 +94,20 @@ it('lets the height of the lens boxes rise beside a stair without a step', () =>
   const way = [{ at: [0, 0, 20], free: 7 }, { at: [0, 0, 10], free: 7, steps: 16 }, { at: [0, 3, 2], free: 7 }, { at: [0, 3, -10], free: 7 }] as unknown as StreetPlan['way']; let most = 0, was = highest(way, 0, 20);
   for (let z = 19.9; z > -10; z -= 0.1) { const now = highest(way, 0, z); most = Math.max(most, Math.abs(now - was)); was = now; }
   expect(highest(way, 0, 19)).toBe(0); expect(highest(way, 0, -8)).toBe(3); expect(highest(way, 0, 9)).toBeGreaterThan(1.5); expect(most).toBeLessThan(0.3);
+});
+
+it('checks the walls beside each canopy separately, including a rotated wall and an open lane', () => {
+  const way: WayPoint[] = [{ at: [0, 0, -10], free: 6 }, { at: [0, 0, 10], free: 6 }];
+  const canopy = (z: number): Shape => {
+    const s = new Shape();
+    s.quad([-.6, 3, z - .6], [.6, 3, z - .6], [.6, 3, z + .6], [-.6, 3, z + .6], { scan: 'plain' });
+    return s;
+  };
+  const a = canopy(-2), b = canopy(2);
+  const wall = { x: 0, y: 3, z: -2, hx: 1.2, hy: 1.2, hz: 1.2, yaw: Math.PI / 4 };
+  const open = overWay([b], [], way);
+  expect(open.length).toBeGreaterThan(0);
+  expect(overWay([a], [wall], way)).toEqual([]);
+  expect(overWay([a, b], [wall], way)).toEqual(open);
+  expect(overWay([b, a], [wall], way)).toEqual(open);
 });

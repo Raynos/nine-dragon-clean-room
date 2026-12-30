@@ -25,24 +25,58 @@ export function overWay(drawn: readonly Drawn[], solids: readonly Yawed[], way: 
   const cells = new Map<string, { at: readonly [number, number, number]; full: number; lo: number[]; hi: number[] }>();
   const near = solids.map((s) => ({ s, n: Math.sin(-s.yaw), m: Math.cos(s.yaw), r: Math.hypot(s.hx, s.hz) + OFF }));
   type Near = (typeof near)[number];
-  const inWall = (by: readonly Near[], x: number, y: number, z: number): boolean => by.some(({ s, n, m, r }) => {
-    const dx = x - s.x, dz = z - s.z; if (Math.abs(y - s.y) > s.hy + OFF || Math.abs(dx) > r || Math.abs(dz) > r) return false;
-    return Math.abs(dx * m + dz * n) < s.hx + OFF && Math.abs(dz * m - dx * n) < s.hz + OFF;
-  });
+  const inWall = (by: readonly Near[], x: number, y: number, z: number): boolean => {
+    for (const { s, n, m, r } of by) {
+      const dx = x - s.x, dz = z - s.z; if (Math.abs(y - s.y) > s.hy + OFF || Math.abs(dx) > r || Math.abs(dz) > r) continue;
+      if (Math.abs(dx * m + dz * n) < s.hx + OFF && Math.abs(dz * m - dx * n) < s.hz + OFF) return true;
+    }
+    return false;
+  };
   const peak = Math.max(...way.map((p) => p.at[1])), tops = new Map<number, number>(), top = (x: number, z: number, y: number): number => { if (peak - y < 0.05) return y + TO; const k = Math.round(x * 10) * 65536 + Math.round(z * 10); let h = tops.get(k); if (h === undefined) tops.set(k, (h = highest(way, x, z))); return Math.min(h + TO, y + MOST); };
   // (most of a street is too low or too high for the lens, and that is told without a look at the way)
   const ys = way.map((p) => p.at[1]), low = Math.min(...ys) + FROM, high = Math.max(...ys) + MOST;
+  // Nearby triangles usually meet the same few walls. For one starting
+  // in a 4 m square and reaching at most 2 m, look 4 m from the centre
+  // plus the wall radius. Larger faces still test the whole street.
+  const lists = new Map<number, Near[]>();
+  const around = (a: V3, size: number): Near[] => {
+    if (size > 2) return near;
+    const i = Math.floor(a[0] / 4), j = Math.floor(a[2] / 4), key = i * 65536 + j;
+    let list = lists.get(key);
+    if (!list) {
+      list = near.filter(({ s, r }) => Math.abs(s.x - i * 4 - 2) <= r + 4 && Math.abs(s.z - j * 4 - 2) <= r + 4);
+      lists.set(key, list);
+    }
+    return list;
+  };
+  const by: Near[] = [];
   for (const d of drawn) d.each((a, b, c) => {
     if ((a[1] < low && b[1] < low && c[1] < low) || (a[1] > high && b[1] > high && c[1] > high)) return;
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2], area = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2; if (area < 1e-5) return;
     const mid = project((a[0] + b[0] + c[0]) / 3, (a[2] + b[2] + c[2]) / 3), size = Math.max(Math.hypot(ux, uz), Math.hypot(vx, vz)); if (mid.off - size > mid.free / 2 + aside || Math.max(a[1], b[1], c[1]) < mid.y + FROM - size || Math.min(a[1], b[1], c[1]) > mid.y + MOST + size) return;
-    const n = Math.max(1, Math.ceil(Math.sqrt(area / EACH))), by = near.filter(({ s, r }) => Math.abs(s.x - a[0]) < r + size && Math.abs(s.z - a[2]) < r + size);
+    const n = Math.max(1, Math.ceil(Math.sqrt(area / EACH)));
+    let checked = false;
     for (let i = 0; i < n; i++) for (let j = 0; j < 2 * i + 1; j++) {
       // (the triangle in n rows of small ones, and the middle of each)
-      const odd = j % 2, k = (j - odd) / 2, s = (i + (odd ? 1 / 3 : 2 / 3)) / n, t = (k + (odd ? 2 / 3 : 1 / 3)) / n, p = [a[0] + ux * (s - t) + vx * t, a[1] + uy * (s - t) + vy * t, a[2] + uz * (s - t) + vz * t], on = project(p[0], p[2]);
-      if (on.off > on.free / 2 + aside || p[1] < on.y + FROM || (p[1] > on.y + TO && p[1] > top(p[0], p[2], on.y)) || inWall(by, p[0], p[1], p[2])) continue;
-      const at = [Math.floor(p[0] / CELL[0]), Math.floor(p[1] / CELL[1]), Math.floor(p[2] / CELL[2])] as const, key = at.join(), q = cells.get(key) ?? { at, full: 0, lo: [...p], hi: [...p] };
-      q.full += area / (n * n); for (const d of [0, 1, 2]) { q.lo[d] = Math.min(q.lo[d], p[d]); q.hi[d] = Math.max(q.hi[d], p[d]); } cells.set(key, q);
+      const odd = j % 2, k = (j - odd) / 2, s = (i + (odd ? 1 / 3 : 2 / 3)) / n, t = (k + (odd ? 2 / 3 : 1 / 3)) / n;
+      const x = a[0] + ux * (s - t) + vx * t, y = a[1] + uy * (s - t) + vy * t, z = a[2] + uz * (s - t) + vz * t;
+      const on = project(x, z);
+      if (on.off > on.free / 2 + aside || y < on.y + FROM || (y > on.y + TO && y > top(x, z, on.y))) continue;
+      if (!checked) {
+        by.length = 0;
+        for (const wall of around(a, size)) {
+          const { s, r } = wall;
+          if (Math.abs(s.x - a[0]) < r + size && Math.abs(s.z - a[2]) < r + size) by.push(wall);
+        }
+        checked = true;
+      }
+      if (inWall(by, x, y, z)) continue;
+      const cx = Math.floor(x / CELL[0]), cy = Math.floor(y / CELL[1]), cz = Math.floor(z / CELL[2]), key = cx + ',' + cy + ',' + cz;
+      let q = cells.get(key);
+      if (!q) { q = { at: [cx, cy, cz], full: 0, lo: [x, y, z], hi: [x, y, z] }; cells.set(key, q); }
+      q.full += area / (n * n);
+      q.lo[0] = Math.min(q.lo[0], x); q.lo[1] = Math.min(q.lo[1], y); q.lo[2] = Math.min(q.lo[2], z);
+      q.hi[0] = Math.max(q.hi[0], x); q.hi[1] = Math.max(q.hi[1], y); q.hi[2] = Math.max(q.hi[2], z);
     }
   });
   // full cells beside each other are one box: along the street first, then across, then up
