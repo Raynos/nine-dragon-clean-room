@@ -112,19 +112,26 @@ function tears(points: [number, number, number][], centre: [number, number, numb
 
 /** the flesh in the inner corner, between the lids and the ball: seen from the side one would look past the ball into the head */
 function corner(up: [number, number, number][], low: [number, number, number][], centre: [number, number, number], radius: number, size: Size): THREE.BufferGeometry {
-  const along = size === 'close' ? 10 : 4, over = size === 'close' ? 6 : 2, place: number[] = [], tint: number[] = [], index: number[] = [], r = radius * 1000 - .12;
+  const along = size === 'close' ? 10 : 4, over = size === 'close' ? 6 : 2, place: number[] = [], tint: number[] = [], index: number[] = [], r = radius * 1000 - .76;
   const from = (line: [number, number, number][], s: number): THREE.Vector3 => { // s from 0 in the corner by the nose
     const q = Math.abs(line[0][0]) < Math.abs(line[line.length - 1][0]) ? line : [...line].reverse(), k = s * (q.length - 1), i = Math.min(q.length - 2, Math.floor(k));
     return new THREE.Vector3(...q[i]).lerp(new THREE.Vector3(...q[i + 1]), k - i);
   };
-  const tip = from(up, 0).lerp(from(low, 0), .5), cx = Math.abs(tip.x - centre[0]), end = (cx - 6.6) / Math.abs(from(up, 1).x - tip.x); // it ends on the white beside the iris
+  const tip = from(up, 0).lerp(from(low, 0), .5), cx = Math.abs(tip.x - centre[0]), span = Math.abs(from(up, 1).x - tip.x);
   for (let i = 0; i <= along; i++) for (let j = 0; j <= over; j++) {
-    const s = i / along, k = j / over, p = from(up, s * end).lerp(from(low, s * end), k), dy = p.y - centre[1], ball = centre[2] + Math.sqrt(Math.max(1, r * r - 43 - dy * dy)) - .1;
+    const s = i / along, k = j / over, round = 4 * k * (1 - k);
+    // The pale fold at the caruncle curves towards the iris halfway
+    // between the lids. Bury its whole rim under the faceted sclera.
+    const inset = Math.min(1.6, (cx - 6.8) * .38) * (1 - round);
+    const reach = s * (cx - 6.8 - inset), p = from(up, reach / span).lerp(from(low, reach / span), k);
+    p.x = tip.x + Math.sign(centre[0] - tip.x) * reach;
     p.y += 1.1 * Math.max(0, 1 - 3 * k) - .4 * Math.max(0, 3 * k - 2); // (its edges lie under the lids)
-    p.z = Math.min(p.z - .4, tip.z - .6 + (ball - tip.z + .6) * s * (1.5 - .5 * s)); // it slopes down from the corner of the lids to the ball
+    const dx = p.x - centre[0], dy = p.y - centre[1], ball = centre[2] + Math.sqrt(Math.max(1, r * r - dx * dx - dy * dy));
+    const curve = s * s * (3 - 2 * s);
+    p.z = Math.min(p.z - .4, tip.z - .6 + (ball - tip.z + .6) * curve + round * s * (1 - s));
     place.push(p.x / 1000, p.y / 1000, p.z / 1000);
-    const red = Math.max(0, 1 - s / .7), shade = .55 + .45 * Math.min(1, k * 2.2);
-    tint.push((.25 + .12 * red) * shade, (.205 - .10 * red) * shade, (.19 - .105 * red) * shade);
+    const red = Math.max(0, 1 - s / .86), shade = .32 + .46 * round + .1 * k;
+    tint.push((.21 + .10 * red) * shade, (.165 - .098 * red) * shade, (.146 - .092 * red) * shade);
     if (i < along && j < over) { const a = i * (over + 1) + j, b = a + over + 1; index.push(a, b, a + 1, a + 1, b, b + 1); }
   }
   if (tip.x < centre[0]) for (let i = 0; i < index.length; i += 3) [index[i], index[i + 1]] = [index[i + 1], index[i]]; // the other eye is its mirror: both face out
