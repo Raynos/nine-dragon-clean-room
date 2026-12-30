@@ -92,6 +92,7 @@ export class SpringCamera {
   fights = false;
   gliding = false;
   private canopy = 0;
+  private drifting = 0;
   private readonly held = { yaw: 0, pitch: 0 };
   /** somebody else has found the place for it: it looks for no other (game/talk-cam.ts) */
   placed = false;
@@ -146,6 +147,7 @@ export class SpringCamera {
     this.hid = this.lost = this.unseen = 0; this.vain.length = 0;
     this.arm = this.over = this.relief = this.peek = this.side = this.slope = 0;
     this.level = null;
+    this.drifting = 0;
     this.held.yaw = this.held.pitch = 0; this.cap = Infinity; this.tuck = null;
     this.armCrowded = this.beside = this.clear = false;
     Object.assign(this.going, { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, wasPitch: 0 });
@@ -274,8 +276,17 @@ export class SpringCamera {
 
   private pivot(tall: boolean, rise = this.shot.rise): number { return (tall ? M.pivotTall : M.pivotWide) + rise + this.lift; }
   private boomAt(pitch: number, tall: boolean): number { return (tall ? M.boomTall : M.boomWide) * (1 + clamp(-pitch, -0.9, 1) * 0.28) * this.shot.boom; }
+  /** Looking down from a moving umbrella, the shoulder alone clears
+   * the landing but loses the man beneath it. Ease the last part of
+   * the orbit out behind him. Resting inspection keeps its full arc. */
+  private framedPitch(input = this.pitch): number {
+    const aim = clamp(input + this.shot.tilt, -1.35, 1.3);
+    if (!this.drifting || this.placed || this.aims || aim >= -.55) return aim;
+    const down = -aim - .55;
+    return lerp(aim, -.55 - down / (1 + 2.25 * down), this.drifting);
+  }
   /** the whole boom at this window shape, as the player has it pitched */
-  boom(aspect: number): number { return this.boomAt(clamp(this.pitch + this.shot.tilt, -1.35, 1.3), aspect < 1); }
+  boom(aspect: number): number { return this.boomAt(this.framedPitch(), aspect < 1); }
   /** Where the lens would come to rest, turned this way: the same legs as update(), with no easing and no shake. */
   probe(feet: Vec, aspect: number, yaw: number, pitch: number, out: Vec, rise = this.shot.rise, beside?: number, over = this.over): number {
     const tall = aspect < 1, pivot = this.pivot(tall, rise + over), cp = Math.cos(pitch), boom = this.boomAt(pitch, tall);
@@ -437,7 +448,7 @@ export class SpringCamera {
   private looking: Generator<void, Out> | null = null; private seenAt = ''; private same = 0; private waits = false;
   /** In a fight: where else the lens could be when there is no room for it here, the least it has to turn */
   private wayRound(feet: Vec, aspect: number): Out {
-    const none = NONE, pitch = clamp(this.pitch + this.shot.tilt, -1.35, 1.3), room = (down: number, round: number): number => {
+    const none = NONE, pitch = this.framedPitch(), room = (down: number, round: number): number => {
       const yaw = this.yaw + round, tilt = Math.min(pitch, Math.max(CRAMPED.floor, pitch - down)); this.probe(feet, aspect, yaw, tilt, this.tried, this.shot.rise, undefined, 0);
       return this.shows(this.tried, yaw, tilt, feet, aspect) ? this.off(this.tried, feet) : Math.min(0.6, 0.4 * this.off(this.tried, feet));
     };
@@ -457,7 +468,7 @@ export class SpringCamera {
   /** Where else the lens could be when there is no room for it here, without a turn: looking down on him from higher up, or over his head and looking down as far as it takes to see his head and shoulders, and no farther.
    *  Where the ceiling is too low for that as well he is not drawn (`heroShown`), and one sees what he sees. Whoever looks up on purpose is left to it */
   private *wayOut(feet: Vec, aspect: number): Generator<void, Out> {
-    const none = NONE, pitch = clamp(this.pitch + this.shot.tilt, -1.35, 1.3), e = this.tried, { out } = this;
+    const none = NONE, pitch = this.framedPitch(), e = this.tried, { out } = this;
     let done = 0; const room = (tilt: number, over: number): number => { done++; this.probe(feet, aspect, this.yaw, tilt, e, this.shot.rise, undefined, over); return this.off(e, feet); }, seen = (tilt: number, spare = 0): boolean => this.shows(e, this.yaw, tilt, feet, aspect, spare);
     const begun = out.down !== 0 || out.over !== 0 || out.near < Infinity, had = room(pitch, 0), clear = had >= (begun ? CRAMPED.enough : CRAMPED.least) && seen(pitch) && !this.failed(none);
     if (this.riding || this.aims || this.placed || clear) { this.hid = 0; return none; }
@@ -497,7 +508,7 @@ export class SpringCamera {
 
   /** looking down so much he is in the picture from the side of him it is on now: 0 more. Or only a little farther down: so much more (rad). Or `both`: then on the way it may go that little too far, and is there sooner */
   private falls(feet: Vec, aspect: number, down: number, had: number): { more: number; both: boolean } {
-    const own = clamp(this.pitch + this.shot.tilt, -1.35, 1.3), e = this.tried, seen = (more: number): boolean => { const tilt = Math.max(CRAMPED.steep, own + down - more); this.probe(feet, aspect, this.yaw, tilt, e, this.shot.rise, this.side, this.out.over); return this.off(e, feet) > CLEAR && this.shows(e, this.yaw, tilt, feet, aspect); };
+    const own = this.framedPitch(), e = this.tried, seen = (more: number): boolean => { const tilt = Math.max(CRAMPED.steep, own + down - more); this.probe(feet, aspect, this.yaw, tilt, e, this.shot.rise, this.side, this.out.over); return this.off(e, feet) > CLEAR && this.shows(e, this.yaw, tilt, feet, aspect); };
     const here = seen(0), lower = seen(CRAMPED.more); return { more: /* (once it is needed it stays: it moves the shoulder too, and on and off it nodded) */ had || (!here && lower ? CRAMPED.more : 0), both: here && lower };
   }
 
@@ -529,6 +540,9 @@ export class SpringCamera {
       const g = this.going, k = 1 - Math.exp(-20 * dt), far = Math.hypot(feet.x - this.feet.x, feet.y - this.feet.y, feet.z - this.feet.z) > Math.max(1.5, STEADY.jump * dt);
       for (const a of ['x', 'y', 'z'] as const) g[a] = far ? 0 : g[a] + ((feet[a] - this.feet[a]) / dt - g[a]) * k;
       g.yaw = far ? 0 : g.yaw + (angDiff(g.was, this.yaw) / dt - g.yaw) * k; g.was = this.yaw;
+      const drift = this.gliding && !this.placed && !this.aims ? smooth(.2, 1.25, Math.hypot(g.x, g.y, g.z)) : 0;
+      this.drifting = damp(this.drifting, drift, 11, dt);
+      if (this.drifting < .001) this.drifting = 0;
     }
     // how steep the ground is they run on (a fall or a jump is not ground): down a stair the lens looks down it, not out over it
     const run = Math.hypot(feet.x - this.feet.x, feet.z - this.feet.z), up = feet.y - this.feet.y;
@@ -579,7 +593,7 @@ export class SpringCamera {
     this.cap = this.out.near < Infinity ? damp(Math.min(this.cap, Math.max(this.arm, this.out.near)), this.out.near, CRAMPED.go, dt) : Infinity; this.peek = this.out.peek || other ? comes(this.peek, this.out.peek, CRAMPED.go, dt) : damp(this.peek, 0, CRAMPED.back, dt);
     /* (but not off a place beside him that it has found: from there he is seen) */ if (this.out.round && (this.beside || !this.fights)) this.out = { ...this.out, round: 0 };
     if (this.out.round && this.orbitWait === 0) { const turn = this.out.round * (1 - Math.exp(-4 * dt)); this.yaw += turn; this.out = { ...this.out, round: this.out.round - turn }; }
-    const own = clamp(this.pitch + this.shot.tilt, -1.35, 1.3), pitch = Math.min(own, Math.max(fights ? CRAMPED.floor : CRAMPED.steep, own + this.relief)), pivot = this.pivot(tall, this.shot.rise + this.over);
+    const own = this.framedPitch(), pitch = Math.min(own, Math.max(fights ? CRAMPED.floor : CRAMPED.steep, own + this.relief)), pivot = this.pivot(tall, this.shot.rise + this.over);
     const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw), cp = Math.cos(pitch);
     const fx = -Math.sin(this.yaw) * cp, fy = Math.sin(pitch), fz = -Math.cos(this.yaw) * cp;
 
@@ -625,6 +639,9 @@ export class SpringCamera {
     this.beside = keeps && this.off(e, feet) < least + 0.02 && this.aside(e, feet, least + 0.15); if (!this.beside) this.step = 0;
     const shown = this.clear && this.off(e, feet) > least;
     this.holds(dt, fresh ? e : lens.eye, feet, aspect, pitch, keeps); const { held } = this;
+    // The spring accepts a swipe immediately. Give it the same arc as
+    // the boom, or the last part of a fast swipe overshoots and rebounds.
+    if (this.drifting && this.thumb.pitch) this.thumb.pitch = own - this.framedPitch(this.pitch - this.thumb.pitch);
     lens.step(dt, e, this.yaw + held.yaw, clamp(pitch + held.pitch + this.peek, -1.4, 1.4), feet, this.shoulder, this.hub, this.thumb, (p) => this.open(this.shoulder, p), this.behind || free < len - 0.05, (at) => {
       const d = this.off(at, feet);
       if (!shown || d >= least || d < 1e-3) return null;
@@ -647,6 +664,12 @@ export class SpringCamera {
     if (this.aims) lens.face(this.yaw, pitch);
     this.look.yaw = lens.yaw + n(11) * s * 0.045 + this.kicked.yaw;
     this.look.pitch = lens.pitch + n(1) * s * 0.045 + this.kicked.pitch;
+    // From this lower shoulder the tall frame has enough room to tilt
+    // down past him to the net. Ease out of it as a wall reels him in.
+    if (this.drifting) {
+      const arc = own - clamp(this.pitch + this.shot.tilt, -1.35, 1.3);
+      this.look.pitch -= arc * (tall ? .57 : .31) * smooth(2.3, 5.6, this.arm);
+    }
     this.roll = n(31) * s * 0.05;
     this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov + this.punched;
     // The near plane is perpendicular to this frame's look. Using the
