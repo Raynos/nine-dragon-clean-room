@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import type { Frame } from '../../src/mmo/hud/aside';
 import type { Box } from '../../src/mmo/hud/city-map';
 import { frameOf, openLabel, stackPlate } from '../../src/mmo/hud/float';
+import { pointerBox } from '../../src/mmo/hud/over';
 
 const portrait = (b: Box, occupied: Frame[]) => {
   const at = openLabel(b,390,844,occupied), f = frameOf(at);
@@ -68,4 +69,23 @@ it('puts the parry near the attacking guard when a second name lies just under t
   const warn = { x:169,foot:292,half:54,high:30 };
   const at = portrait(warn,busy);
   expect(Math.hypot(at.x-warn.x,at.foot-warn.foot)).toBeLessThan(80);
+});
+
+it('slides the 5 m guard arrow along the top edge beside Parry on a phone held across', () => {
+  const arrow = pointerBox(396,118,'5 m',844), taken = [
+    {left:364,right:468,top:123,bottom:149},
+    {left:372,right:459,top:82,bottom:114},
+  ];
+  const at = openLabel(arrow,844,390,taken,'row');
+  expect(at.foot).toBe(arrow.foot);
+  expect(frameOf(at).right).toBeLessThan(364);
+  // As the lower guard leaves the screen his neighbour is still above.
+  // The same arrow must stay on the top rail throughout that turn.
+  const next = openLabel(arrow,844,390,taken.slice(1),'row');
+  expect(next.foot).toBe(arrow.foot);
+  expect(frameOf(next).right).toBeLessThan(372);
+  const side = pointerBox(26,154,'7 m',844);
+  const shifted = openLabel(side,844,390,[{left:33,right:100,top:158,bottom:183}],'column');
+  expect(shifted.x).toBe(side.x);
+  expect(shifted.foot).toBeLessThan(158);
 });

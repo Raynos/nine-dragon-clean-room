@@ -162,13 +162,22 @@ export class Over {
         if (this.controls.length) s.y += aboveControls(pointerBox(s.x,s.y,text,innerWidth),this.controls,b=>this.obstructsName(b));
       } else if (s.out) s.y = underSaid(s.x, s.y, this.said);
       if ((!s.out && !always) || all.length >= POINTERS || all.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < 46)) return;
-      const box = pointerBox(s.x,s.y,text,innerWidth);
+      let box = pointerBox(s.x,s.y,text,innerWidth);
       if (cls.startsWith('goal')) this.goals.push(box);
-      if (this.numbers.length) this.occupied.push(frameOf(box));
+      else if (s.out) {
+        const edge = Math.min(innerWidth,innerHeight)<500 ? SMALL : LARGE;
+        const side = s.x<=edge[0]+1 || s.x>=innerWidth-edge[1]-1;
+        const placed = openLabel(box,innerWidth,innerHeight,this.occupied,side ? 'column' : 'row');
+        s.x += placed.x-box.x; s.y += placed.foot-box.foot;
+        box = placed;
+      }
+      if (this.numbers.length || men.length) this.occupied.push(frameOf(box));
       all.push({ ...s, cls: `${cls}${s.out ? '' : ' in'}`, text });
     };
     // (whoever strikes comes before everything else, the soonest first. One who only spars with another is `over` from the start)
-    const blows = men.filter((f) => f.act && !f.act.tell.done && !f.act.over).sort((a, b) => comesIn(fight, b) - comesIn(fight, a)); for (const f of blows) add({ x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }, 'foe hot', false); this.warns(g, blows, learned, key, fresh);
+    const blows = men.filter((f) => f.act && !f.act.tell.done && !f.act.over).sort((a, b) => comesIn(fight, b) - comesIn(fight, a));
+    this.warns(g,blows,learned,key,fresh);
+    for (const f of blows) add({ x: f.pos.x, y: f.pos.y + 1.2, z: f.pos.z }, 'foe hot', false);
     if (to && far(to) > 2.5) add({ x: to.x, y: to.y + 0.6, z: to.z }, 'goal', true, metres[0]); if (side && !men.length && far(side) > 2.5) add({ x: side.x, y: side.y + 0.6, z: side.z }, 'goal side', true, metres[1]);
     // (nobody is here yet: where the first of them comes from, also if it is in the picture, for the haze hides him)
     const coming = men.length > 0 && Math.min(...men.map((f) => far(f.pos))) > 14 ? men.reduce((a, b) => (far(b.pos) < far(a.pos) ? b : a)) : null;
