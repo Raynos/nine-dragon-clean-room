@@ -236,7 +236,22 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     // one hand before the mouth, the other arm across the belly
     case 'gasps': {
       tip(d, 'spine', -0.04); d.solve(); tip(d, 'neck', 0.05); d.solve(); tip(d, 'head', 0.04 + 0.02 * s(t * 0.9), 0.06 * s(t * 0.4)); d.solve();
-      const h = d.wp[rig.id.head]; hand(d, 'R', h.x - 0.015, h.y - 0.03, h.z + 0.135, 0.7, 0); hand(d, 'L', -0.08, 1.02 * tall, 0.19, 0.8); return;
+      // The hand covers the mouth even when looking over a shoulder.
+      // Place the knuckles in head space, then solve back to the wrist.
+      // Leaving the wrist at the lips sent the fingers through the eyes.
+      const { id } = rig, head = d.wq[id.head], knuckle = rig.finger('R', 2, 0);
+      const breath = .5 + .5 * s(3.7 * t);
+      _w.copy(head).multiply(_r.setFromAxisAngle(Z, -1.05)).multiply(_r.setFromAxisAngle(X, .17));
+      _p.set(-.022, -.046 - .003 * breath, .133 + .003 * breath).multiplyScalar(rig.m.hk).applyQuaternion(head).add(d.wp[id.head]);
+      _p.sub(_b.copy(rig.localPos[knuckle]).applyQuaternion(_w));
+      hand(d, 'R', _p.x, _p.y, _p.z, .64, .07);
+      d.q[id.handR].copy(d.wq[id.foreR]).invert().multiply(_w);
+      // Open the resting grip to cup a breath.
+      for (const [finger, joint, curl] of [[2, 0, .14], [2, 1, .29], [0, 0, .07], [0, 1, .15]] as const) {
+        const jointId = rig.finger('R', finger, joint);
+        d.q[jointId].copy(rig.localQ[jointId]).multiply(_r.setFromAxisAngle(X, -curl));
+      }
+      hand(d, 'L', -.08, 1.02 * tall, .19, .8); return;
     }
     // the neck long, the arms forgotten
     case 'stares': tip(d, 'spine', 0.05); d.solve(); tip(d, 'neck', 0.12); d.solve(); tip(d, 'head', -0.12, 0.05 * s(t * 0.5)); d.solve(); d.arm('L', [0.2, -1, 0.04], [0.06, -1, 0.3 + 0.02 * s(t)]); d.arm('R', [0.17, -1, -0.02], [0.05, -1, 0.2]); return;
