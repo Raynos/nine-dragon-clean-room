@@ -1,0 +1,261 @@
+[
+  {
+    "id": "zone/bell-round",
+    "eye": [
+      253.46298290345578,
+      397.38948499891103,
+      -136.9235588221699
+    ],
+    "target": [
+      236.3110368217207,
+      394.60602297970973,
+      -127.02087813475417
+    ],
+    "hero": {
+      "x": 248.6,
+      "y": 395.05,
+      "z": -133.4
+    },
+    "fov": 52,
+    "source": {
+      "id": "zone/bell-round",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "bell-round/view",
+      "feet": {
+        "x": 248.6,
+        "y": 395.05,
+        "z": -133.4
+      },
+      "headingDegrees": 300.00000000000006,
+      "requestedPitch": -8,
+      "zoom": 1.35,
+      "actualPitch": -0.13962634015954636,
+      "actualYaw": 8.377580409572783,
+      "eyes": [
+        253.46298290345578,
+        397.38948499891103,
+        -136.9235588221699
+      ],
+      "target": [
+        236.3110368217207,
+        394.60602297970973,
+        -127.02087813475417
+      ],
+      "arm": 6.031948653295327,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "7,5,2",
+        "7,6,1",
+        "7,6,2"
+      ],
+      "stockSolids": 3281,
+      "fov": 52
+    }
+  },
+  {
+    "id": "golden/carp-on-cables",
+    "eye": [
+      -100,
+      392,
+      -80
+    ],
+    "target": [
+      -150,
+      378,
+      -122
+    ],
+    "hero": {
+      "x": -166,
+      "y": 372.05,
+      "z": -90.4
+    },
+    "fov": 50,
+    "source": {
+      "id": "golden/carp-on-cables",
+      "kind": "authored fixed source lens",
+      "hero": {
+        "x": -166,
+        "y": 372.05,
+        "z": -90.4
+      },
+      "eye": [
+        -100,
+        392,
+        -80
+      ],
+      "target": [
+        -150,
+        378,
+        -122
+      ],
+      "fov": 50
+    }
+  },
+  {
+    "id": "golden/bridges",
+    "eye": [
+      -55,
+      150,
+      60
+    ],
+    "target": [
+      -40,
+      140,
+      -120
+    ],
+    "hero": {
+      "x": -55,
+      "y": 147,
+      "z": 60
+    },
+    "fov": 54,
+    "source": {
+      "id": "golden/bridges",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        -55,
+        150,
+        60
+      ],
+      "target": [
+        -40,
+        140,
+        -120
+      ],
+      "fov": 54
+    }
+  },
+  {
+    "id": "zone/golden-carp",
+    "eye": [
+      -169.7853166495336,
+      374.38948499891103,
+      -85.7378709417951
+    ],
+    "target": [
+      -155.78081131754018,
+      371.60602297970973,
+      -99.74237627378851
+    ],
+    "hero": {
+      "x": -166,
+      "y": 372.05,
+      "z": -90.4
+    },
+    "fov": 52,
+    "source": {
+      "id": "zone/golden-carp",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "golden-carp/stop",
+      "feet": {
+        "x": -166,
+        "y": 372.05,
+        "z": -90.4
+      },
+      "headingDegrees": 135,
+      "requestedPitch": -8,
+      "zoom": 1.35,
+      "actualPitch": -0.13962634015954636,
+      "actualYaw": 5.497787143782138,
+      "eyes": [
+        -169.7853166495336,
+        374.38948499891103,
+        -85.7378709417951
+      ],
+      "target": [
+        -155.78081131754018,
+        371.60602297970973,
+        -99.74237627378851
+      ],
+      "arm": 6.031948653295326,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "1,5,2",
+        "1,6,2"
+      ],
+      "stockSolids": 4118,
+      "fov": 52
+    }
+  },
+  {
+    "id": "inspection/zone-bell-round-5060",
+    "eye": [
+      253.46298290345578,
+      397.38948499891103,
+      -136.9235588221699
+    ],
+    "target": [
+      218.2217742946708,
+      359.20265627881247,
+      -45.26505919232897
+    ],
+    "hero": {
+      "x": 248.6,
+      "y": 395.05,
+      "z": -133.4
+    },
+    "fov": 20,
+    "source": {
+      "kind": "same real source eye, deliberately diagnostic narrow look-at of source owners",
+      "sourceLens": "zone/bell-round",
+      "sourceGroups": [
+        "5060"
+      ]
+    }
+  },
+  {
+    "id": "inspection/golden-bridges-1665",
+    "eye": [
+      -55,
+      150,
+      60
+    ],
+    "target": [
+      -76.60582799325464,
+      76.6,
+      -81.50370994940978
+    ],
+    "hero": {
+      "x": -55,
+      "y": 147,
+      "z": 60
+    },
+    "fov": 18,
+    "source": {
+      "kind": "same real source eye, deliberately diagnostic narrow look-at of source owners",
+      "sourceLens": "golden/bridges",
+      "sourceGroups": [
+        "1665"
+      ]
+    }
+  },
+  {
+    "id": "inspection/golden-carp-on-cables-2539",
+    "eye": [
+      -100,
+      392,
+      -80
+    ],
+    "target": [
+      -143.134,
+      331.85,
+      -194.09300000000002
+    ],
+    "hero": {
+      "x": -166,
+      "y": 372.05,
+      "z": -90.4
+    },
+    "fov": 13,
+    "source": {
+      "kind": "same real source eye, deliberately diagnostic narrow look-at of source owners",
+      "sourceLens": "golden/carp-on-cables",
+      "sourceGroups": [
+        "2539"
+      ]
+    }
+  }
+]

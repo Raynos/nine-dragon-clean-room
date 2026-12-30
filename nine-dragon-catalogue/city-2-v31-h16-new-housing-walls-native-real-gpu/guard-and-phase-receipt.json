@@ -1,0 +1,30 @@
+{
+  "sourcePin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+  "acceptedExactOwners": 66,
+  "acceptedByNativePhase": {
+    "68": 2,
+    "80": 54,
+    "72": 8,
+    "71": 2
+  },
+  "phase80Admitted": 54,
+  "phase80HeldAllOwners": 4,
+  "phase80HeldWithPhysicalRelief": 1,
+  "phase64to79NoPhysicalReliefHeld": 3,
+  "protectedCurrentClosedAddresses": 1629,
+  "actualWorkerFronts": 164,
+  "actualWorkerHoles": 1655,
+  "actualWorkerFixtures": 1107,
+  "actualWorkerWalk": 37,
+  "reliefFaces": 152,
+  "reliefPockets": 680,
+  "exactActualTriangleGuardChecks": 1286650,
+  "barycentricSamples": 1122304,
+  "maxFloatPhaseError": 1.1625921070290701e-07,
+  "maxAnalyticPositionPhaseError": 5.8083312781676e-07,
+  "maxRoundedBytePhaseError": 0.48068454290393836,
+  "roundedByteBayMismatchSamples": 192919,
+  "guardSHA256": "261b768ff8cdc20509dfd753df8e7fb13eaf3735cef2a3d7c573f6d58d035338",
+  "placementsSHA256": "f281c4692f313736e6a7cd1bae37c73d8150ab5b3539748f38d60259296fadef",
+  "scope": "Current register independently rejoined for admitted exact original housing kind 64\u201379 and kind80 backwalls. True native phase semantics are distinct bare backwall 3.2m vs 3m housing, with effective source tag. Protected original addresses not newly installed windows; CPU geometry/phase only."
+}

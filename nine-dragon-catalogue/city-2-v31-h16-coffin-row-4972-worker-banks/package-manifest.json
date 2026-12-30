@@ -1,0 +1,428 @@
+{
+  "files": {
+    "01-coffin-core-bearing-foot.glb": {
+      "sha256": "fd7f283a43be15c6a9412c044ce5f230989d337e7b0936de4215963837443d2e",
+      "bytes": 61608
+    },
+    "01-coffin-row-existing-banks.jpg": {
+      "sha256": "def675c3acbd97a7dd34059acaa16d4e6a537c1d715bd96cc6ea4a5e679ea37f",
+      "bytes": 208147
+    },
+    "01-mask-yard-existing-banks.jpg": {
+      "sha256": "7fcbaa605e7b92375bcce3e4c1a05891996dca6f5c0da21ae416298a73e97442",
+      "bytes": 271570
+    },
+    "01-reaim-coffin-4972-existing-banks.jpg": {
+      "sha256": "59c70f627d5547c5ac009b9d32159afa891921d5626299a10bdce9628ad94a2a",
+      "bytes": 244184
+    },
+    "02-coffin-low-storey-rebate.glb": {
+      "sha256": "62bf9d2225ef20894b3e48e125da68547db27327f40ec8b2049cbfacd48524ed",
+      "bytes": 61048
+    },
+    "02-reaim-coffin-4972-target-detail.jpg": {
+      "sha256": "476b44fb9b1075d566c5d8d8f398e4a4a464520b9d59ef36001d5b35094ffc5d",
+      "bytes": 166668
+    },
+    "03-coffin-transition-buttress.glb": {
+      "sha256": "98d05f7710c6508d4bfbb75783f1f41e704f5dc4fb4fdf033ac320ee088b446a",
+      "bytes": 61308
+    },
+    "03-existing-middle-tier-4972-zoom-matched.jpg": {
+      "sha256": "77ce6486ac00a64fb301c4e19733107f8abdc0e42b7bea67c0b2fe150419b698",
+      "bytes": 450414
+    },
+    "03-existing-residual-4972-matched.jpg": {
+      "sha256": "cf26572854528cfa34659b573496e963871650160ccaf067e94a7bd4f190bb82",
+      "bytes": 371298
+    },
+    "04-coffin-middle-storey-coffer.glb": {
+      "sha256": "5b8bd5600bc7a3a62794994d169e0a5318bd4b2d830ad64d4558b3fcd2ef06e6",
+      "bytes": 44744
+    },
+    "04-coffin-row-model-families-01.jpg": {
+      "sha256": "ed25956991f3b6e8c495326b6d23f627b7a01f567fa589f9607afbe4d385e531",
+      "bytes": 199428
+    },
+    "04-coffin-row-model-families-02.jpg": {
+      "sha256": "056c3e7af22388f63d2fc28752936f514364d08dc90f8161219b5e384dadae3c",
+      "bytes": 198824
+    },
+    "04-coffin-row-model-families-03.jpg": {
+      "sha256": "0b58e08ecd162859b29b9851026b68205874c39297ff5885ed32646001ebdc72",
+      "bytes": 106217
+    },
+    "05-coffin-high-banded-spandrel.glb": {
+      "sha256": "9cc825248c5c1cd474edcd9ddc566f1c83ba76a8593d4466926a9bb3a67ebe89",
+      "bytes": 78308
+    },
+    "06-coffin-top-pilaster-web.glb": {
+      "sha256": "96c47864a5446ea56a03a06793d51747ee1d35853d30eb00ed60bf80d0041efd",
+      "bytes": 70852
+    },
+    "07-coffin-occupied-window-belt.glb": {
+      "sha256": "eb8bf6581c1030c58918c51cb7e65b345e6a707761d4e055aaaf511a31e89c07",
+      "bytes": 47028
+    },
+    "README.md": {
+      "sha256": "77af176f430276cfde3a39236dca3875190ae84495da13ee0cb950d4d24ebdf5",
+      "bytes": 11693
+    },
+    "append-candidate.py": {
+      "sha256": "925ad8c3801bf59dafa68ba831cac6098c85ade86f730c68fcf0b8f994dda43b",
+      "bytes": 1704
+    },
+    "bank-review.py": {
+      "sha256": "7f9cabca2ea47112642e9585a5ed25f1c8ff50f2dc8d0d0dd4cbe57538407cbd",
+      "bytes": 2052
+    },
+    "build.py": {
+      "sha256": "986c5d717d4de4d43aa23941aca708daf67d81b1c8e6417639ec63b089639ae3",
+      "bytes": 20726
+    },
+    "check-package.py": {
+      "sha256": "d13ccc12e1ac7f8345f50f5c006c7513a0e4596a8eef32ea58f85a69be3e809b",
+      "bytes": 2802
+    },
+    "coffin-row-receipt.json": {
+      "sha256": "1305ed58d74fb170c8cec02545dd96a88a8fb144e030010356a745b73c3cf033",
+      "bytes": 2126
+    },
+    "compose-bank-review.py": {
+      "sha256": "ea140871a14552b96a0b132258c4e12b2609ae489ef637977c70231292e9fbef",
+      "bytes": 2900
+    },
+    "compose-model-pairs.py": {
+      "sha256": "dc2588eab5f74d4a27abaa3dd3fb4b6d82b9dbeb8966513d7cf0d4602e3496a9",
+      "bytes": 1880
+    },
+    "conforming-edge-receipt.json": {
+      "sha256": "9de628beab794e015cb0959c5df11d7d18857e35bcfe205b347a22497f6f4d6c",
+      "bytes": 1375
+    },
+    "constrained-topology-receipt.json": {
+      "sha256": "4386e41fbe44457f19659276ae91f39a4c39f3a44a02f7399da9046a9ba39964",
+      "bytes": 2065
+    },
+    "coverage-receipt.json": {
+      "sha256": "d8282532d6680c33f5e545a1a4841462e203feedb16cd4a50a45d61c5f775c65",
+      "bytes": 1180
+    },
+    "coverage.py": {
+      "sha256": "e2d2ab9290c257042da153cead3a95ad2419f1dd4848a555700d51ff8ee3bf6b",
+      "bytes": 2895
+    },
+    "current-coffin-row-camera.json": {
+      "sha256": "33643ed15a65bdbbd6e155b3c5fcc3f5d3bb73f54f8f4579611111cf5463e293",
+      "bytes": 1622
+    },
+    "current-mask-yard-camera.json": {
+      "sha256": "d091cfa83dd222f83fd1037e21676992b2262a1cc85c554cfd485886b3ff7612",
+      "bytes": 1691
+    },
+    "current-normalized-geometry.json": {
+      "sha256": "266b299fe80ed20f91183d7db1ec07911d9c838e8af09785d80e99c9f92db3f5",
+      "bytes": 3441
+    },
+    "current-rank-exact-join-receipt.json": {
+      "sha256": "e54d7a021ccb5456a8906bdd2a8d0caf21558156c832a56632e18191f8973a3c",
+      "bytes": 310
+    },
+    "current-reaim-coffin-4972-camera.json": {
+      "sha256": "fb9a166ac72de8172f9fa34e6bb7b61e3d8ee9f4f2097f4158cf279f0281829c",
+      "bytes": 1600
+    },
+    "current-register-guard-receipt.json": {
+      "sha256": "20826fdc901db00339a316955af6b86ea9059dda557873cedaa36d367bc73004",
+      "bytes": 2736
+    },
+    "current-rejoin-receipt.json": {
+      "sha256": "deb44c21cf13d477aeee16ff98eafa613aa2b5055615eda4f86cc2d2dc2b06f1",
+      "bytes": 368
+    },
+    "current-residual-4972-camera.json": {
+      "sha256": "2b3e14d73764929998baa33892bcc354e165fbab163e605919d24492cf1b1f02",
+      "bytes": 1609
+    },
+    "current-zoom-4972-camera.json": {
+      "sha256": "9eea23838d2b4954e50677f2c1fb027f6ce26209703ed289848935906058806c",
+      "bytes": 1601
+    },
+    "earcut-faces.mjs": {
+      "sha256": "f119f5b1e27608015e03cc1ed274231cebf4780d23aab2d840b8507641232201",
+      "bytes": 647
+    },
+    "enhance-pocket-material.py": {
+      "sha256": "64bff4c80634ef0188e4df7bf3b8cb16e51b91639a141a966addcc72f4c8295c",
+      "bytes": 4717
+    },
+    "export-whole-owners.py": {
+      "sha256": "ad4846f74b379e1d379523ee2a636ecb528c0825985c46d4aa3df01546ba60e1",
+      "bytes": 6460
+    },
+    "extract.mjs": {
+      "sha256": "17b8aba022869c20b195a0c5437918cd0e492bc2763da9b679d2a096695ccf94",
+      "bytes": 10550
+    },
+    "final-hold-face-ids.json": {
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    "finalize.py": {
+      "sha256": "fe0ddcbbd41ee6857075830aa0f72f98acc81b7ef249756b36170ce4bdef6d01",
+      "bytes": 5851
+    },
+    "fit-receipt.json": {
+      "sha256": "9fe39e61c510df35dea6075ee28486827e9f4b361ff1074d0c14569b867a2fa5",
+      "bytes": 6905
+    },
+    "guarded-closed-addresses.json.gz": {
+      "sha256": "f2ac0e848784e68e1629f81b656d524a189e09c118007a8e2b4b27abc6a68d00",
+      "bytes": 7251
+    },
+    "held-owners.json.gz": {
+      "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f",
+      "bytes": 22
+    },
+    "hooks.mjs": {
+      "sha256": "1fa8b2bbc804118ab1da725beb6e69e6e2c0c5810d52525b70da35967c7d1a68",
+      "bytes": 4250
+    },
+    "independent-validation.json": {
+      "sha256": "97877860b372e1cba5f3f1b727ee2ca945a5cca8f9ce8a78fcd43653a1f07327",
+      "bytes": 3088
+    },
+    "initial-screen-guard-evidence.json": {
+      "sha256": "52b5cb5abafef1025be87e43db2b8bcdbb3556c3408375b6e047d900068870e7",
+      "bytes": 1408
+    },
+    "isolated-4972-receipt.json": {
+      "sha256": "58f1835dbf594fb0758d5ef3dad2e2243a2f3e955144a7abc5fef5aa396ce8ed",
+      "bytes": 607
+    },
+    "isolated-zoom-4972-receipt.json": {
+      "sha256": "3b4ddad4873a7b133047c0812f2d793bf6b5c43b0716eeba1a0c84044b4572b7",
+      "bytes": 604
+    },
+    "lenses.json": {
+      "sha256": "52c418f6229743ed4d475e7dac1b1212dd8403dd02d9f3730bef9a9cf76e1d43",
+      "bytes": 57016
+    },
+    "mask-yard-receipt.json": {
+      "sha256": "7533201fd3dd8dab19aa91bbd820a1644fde5728f1d399d8414eaa1f55bcb889",
+      "bytes": 1654
+    },
+    "material-receipt.json": {
+      "sha256": "1b9d67c52583f6b40f5cd51e83327085432a89726188488ae0f7439ca814d4cf",
+      "bytes": 378
+    },
+    "model-cpu-review-receipt.json": {
+      "sha256": "e7883f8f641ea065c27ebcbfdfd83d3c0105a440f706df40e7413edfa112bd15",
+      "bytes": 4423
+    },
+    "native-coordinate-handoff.json": {
+      "sha256": "ad54f0b7d19d5c710b1d832d3e5de4c561888a64d63674a9aade915734e33076",
+      "bytes": 1350
+    },
+    "native-faces.json.gz": {
+      "sha256": "5cf318a425fa4fc42c696822825e115ae9fce2dc0468bc1206586c322db785ce",
+      "bytes": 48492
+    },
+    "native-owner-admission.json.gz": {
+      "sha256": "25e03319e9f5159426a79a46b8b28070d4db77dab2764913113ff80f79d4bedb",
+      "bytes": 5613
+    },
+    "native.mjs": {
+      "sha256": "bac17910a36d17e26b0ebc64a2efde0160e56583f4d5ecbe8e623c0ad052d222",
+      "bytes": 2498
+    },
+    "phone-corner-check.mjs": {
+      "sha256": "70e0006a1e58ebf1cc4176a2d5f19484265fadf71441949c9832f8dcd9f7c482",
+      "bytes": 3165
+    },
+    "phone-corner-receipt.json": {
+      "sha256": "5003b8a51919a91ca5d0a63752b6ce764470b753ceaf6c0364b925d2ef65ca1f",
+      "bytes": 9180
+    },
+    "placements.json.gz": {
+      "sha256": "4b4770d96c07e02e77994ee30b1532e8dc84b21d99f82ef2ebff840afd53327f",
+      "bytes": 164125
+    },
+    "pocket-material-receipt.json": {
+      "sha256": "6f7f03a37e5fe6f3a211b2702a8593f4ccf504af09792f15667b5d7bc96d185b",
+      "bytes": 15402
+    },
+    "preview-zoom.sh": {
+      "sha256": "5ea684e2cf3d808f4cafe65d02bcac2e147aa1b968b1c99805d71986d66708f3",
+      "bytes": 1648
+    },
+    "preview.sh": {
+      "sha256": "d4b150f287a823d78a98e8d84d284e60832c54503c4e3aa7ce01fe7ea4e5b2c2",
+      "bytes": 1378
+    },
+    "prior-glb-nondup-receipt.json": {
+      "sha256": "447a01898739378810eaf716ce4bb0881e3483eaeaee7b9e29982b5d4abaabe7",
+      "bytes": 1340
+    },
+    "prior-nonoverlap-receipt.json": {
+      "sha256": "8774a99dd9a87bc33714d8feefb2ba0be1bf0631210ed05e63058905785c4dd5",
+      "bytes": 13566
+    },
+    "prior-overlap.py": {
+      "sha256": "f03de630e8493be816a9e7c79aa744a07b783820b9b853eee7e0cce6a882a0aa",
+      "bytes": 1447
+    },
+    "prior-residual-queue.json.gz": {
+      "sha256": "2e11b4fc94406724661b852eb452bdeeacb8d7cbdb25d73f42e538dde76b7dc0",
+      "bytes": 3982
+    },
+    "prior-stable-owner-hold-receipt.json": {
+      "sha256": "1b1c1de8613b3f628ebd3a58cc139c8e2e6988b4d44a59c28de4cf5eeca485f7",
+      "bytes": 316
+    },
+    "raster-in-place.cpp": {
+      "sha256": "55328c33406158cdce522f319eb575dbf21a00f486fa42dee7214a5932b2e0d5",
+      "bytes": 5805
+    },
+    "reaim-coffin-4972-receipt.json": {
+      "sha256": "cec061e1eac3f370c6c0bb0d67387f9ad69c5a137baa04c19c8d7ac62b11aecd",
+      "bytes": 1918
+    },
+    "register-reconcile.py": {
+      "sha256": "5c3778d65d42a2b37c6131901d05a359339ba761259f1f842e580ef199f9c820",
+      "bytes": 2159
+    },
+    "rejoin.mjs": {
+      "sha256": "a43c0598d46c45911902cc762cc444c09382b793fc03e23a205fae7ff97654ed",
+      "bytes": 2229
+    },
+    "render-glb-cpu-review.py": {
+      "sha256": "06a8b243d60ad235b5257f47035b5a5f1b12e5a986809e2699b3ec04c9d55adf",
+      "bytes": 4489
+    },
+    "representatives-single-face-qa.json": {
+      "sha256": "e1fcaa831d0e72895b130a13ce72ca748b588254863f6db302e8a201a5b494b9",
+      "bytes": 6502
+    },
+    "representatives.json": {
+      "sha256": "e8c910a860a845c65035e52a3c42de734a2fcb6de7ce1758d70f1d8875dfbc79",
+      "bytes": 15814
+    },
+    "retriangulate.py": {
+      "sha256": "2f2c8a941f6df162b10f9c5d63652bffaa9c9cc45b6ba26c73fe7ed0456e7a82",
+      "bytes": 7222
+    },
+    "screen-hold-receipt.json": {
+      "sha256": "8db082c645c0ce58104371fa5ade5c9fc9ff3336dcd276bbc2801fa1e242690c",
+      "bytes": 145
+    },
+    "shade.py": {
+      "sha256": "71bd376f6e2589bbc802e5ffc811a3e5b07804028226226c87a1de890e73382f",
+      "bytes": 17163
+    },
+    "source-owner-queue.json.gz": {
+      "sha256": "d893afe8b1bb110fb0c463e431a0e844df272d8d310e0755a0336dc10d7401a9",
+      "bytes": 4475
+    },
+    "source-receipt.json": {
+      "sha256": "83a519d06eb873ff52207d9b03905b6ecb37053680a2d4375aaca12c386ad77f",
+      "bytes": 54862
+    },
+    "stitch-collinear.py": {
+      "sha256": "7c0847f7b325b18718389870eae11f42060aec3b690b650a9ee8ad8425dafaf1",
+      "bytes": 4510
+    },
+    "validate-whole-owners.py": {
+      "sha256": "410567760a71e7da68ad4f4749b717536f584e4051d99fc4179070969e9f8cec",
+      "bytes": 4742
+    },
+    "validate.py": {
+      "sha256": "224cc52a0f17173a1cfe80c6fe6106002a811ba673ac93213d81aa01a2ac0972",
+      "bytes": 8589
+    },
+    "verify-current-ranks.py": {
+      "sha256": "16be0496cd6f32a09a794745ceb39daa397ede55c90eab1cf0a578f98254c6c4",
+      "bytes": 1758
+    },
+    "verify-normalized.py": {
+      "sha256": "3ba049f9f288885d622d89e0f87e3c6b52dfd8fcd294041f750ee5e52393cd9b",
+      "bytes": 4155
+    },
+    "verify-prior-models.py": {
+      "sha256": "6cfb5dd537844f205f2c98c22eb7735016ebc34be14a65e187b7ba224e11df73",
+      "bytes": 1214
+    },
+    "whole-owner-independent-validation.json": {
+      "sha256": "bad2a5dfa9e06b65ce41f8002b5d7dbfbb8d312fdf50dec6a1b58f1460702b2f",
+      "bytes": 5488
+    },
+    "whole-owner-source.json": {
+      "sha256": "29e74dd428a7e3f99e84d2d75f131e3f091e39a26000de8ec35abc52dc9f6250",
+      "bytes": 69122
+    },
+    "whole-owner-source.mjs": {
+      "sha256": "09f76596df6c2fbf24d4290365831d614ca3dafe99beef0ae661db33e36f9333",
+      "bytes": 1831
+    },
+    "whole-source-gate.json": {
+      "sha256": "efb7b7f5ceb2b74f128ae7827632458feff0ff0146cd4c6a9946a51b78d5294a",
+      "bytes": 545
+    },
+    "whole-source-gate.mjs": {
+      "sha256": "7477cf4e69ec032b68d5c1e67ed39be9e37a2273f1d1fb98cc3677c2208a3941",
+      "bytes": 1999
+    },
+    "worker-guards.json.gz": {
+      "sha256": "454c7ea6a9afc4c3e7faa031060e4eef45c44d493cde2bc173617a9f055c4b29",
+      "bytes": 35947
+    },
+    "worker-guards.mjs": {
+      "sha256": "f012dce548721edad504f27a05299d9e017cf886c055e63c9f7748afaab763ee",
+      "bytes": 3498
+    },
+    "worker-receipt.json": {
+      "sha256": "b603be4d05905218395b98f886a8f0fc3d39c9f1b5db3b6f2d2bee6b34ed8912",
+      "bytes": 52693
+    }
+  },
+  "fileCountExcludingManifest": 96,
+  "bytesExcludingManifest": 3418232,
+  "cameraReceipts": [
+    {
+      "camera": "zone/coffin-row",
+      "significantPixels": 976,
+      "inwardGeometryPixels": 1223,
+      "protectedPixels": 9056,
+      "offTargetPixels": 563182
+    },
+    {
+      "camera": "zone/mask-yard",
+      "significantPixels": 0,
+      "inwardGeometryPixels": 0,
+      "protectedPixels": 9,
+      "offTargetPixels": 575987
+    },
+    {
+      "camera": "context/reaim-coffin-4972",
+      "significantPixels": 3886,
+      "inwardGeometryPixels": 4687,
+      "protectedPixels": 30450,
+      "offTargetPixels": 532118
+    },
+    {
+      "camera": "inspection/residual-4972",
+      "significantPixels": 9718,
+      "inwardGeometryPixels": 12602,
+      "protectedPixels": 78348,
+      "offTargetPixels": 1183079
+    },
+    {
+      "camera": "inspection/zoom-4972",
+      "significantPixels": 28828,
+      "inwardGeometryPixels": 38174,
+      "protectedPixels": 219112,
+      "offTargetPixels": 976758
+    }
+  ],
+  "scope": "Exact published file, model, source, guard and final matched CPU lens receipts checked. No live gameplay claim."
+}

@@ -1,0 +1,47 @@
+{
+  "mask445-worker": {
+    "references": 112,
+    "matchedReferences": 112,
+    "nativeRows": 28,
+    "stableSourcePieces": 28,
+    "geometryCandidateRows": 23,
+    "geometryCandidateStablePieces": 23,
+    "heldOnlyRows": 5
+  },
+  "coffin4972-worker": {
+    "references": 64,
+    "matchedReferences": 64,
+    "nativeRows": 16,
+    "stableSourcePieces": 16,
+    "geometryCandidateRows": 16,
+    "geometryCandidateStablePieces": 16,
+    "heldOnlyRows": 0
+  },
+  "stillpool-worker": {
+    "references": 116,
+    "matchedReferences": 116,
+    "nativeRows": 29,
+    "stableSourcePieces": 29,
+    "geometryCandidateRows": 28,
+    "geometryCandidateStablePieces": 28,
+    "heldOnlyRows": 1
+  },
+  "opaque-banks": {
+    "references": 46,
+    "matchedReferences": 46,
+    "nativeRows": 46,
+    "stableSourcePieces": 46,
+    "geometryCandidateRows": 46,
+    "geometryCandidateStablePieces": 46,
+    "heldOnlyRows": 0
+  },
+  "_total": {
+    "references": 338,
+    "uniqueNativeRows": 119,
+    "uniqueStablePieces": 119,
+    "geometryCandidateRows": 113,
+    "geometryCandidateStablePieces": 113,
+    "heldOnlyRows": 6,
+    "scope": "Exact physical native mesh hash, cell and stable source plus current FAR/phone and uncut, no since. Alternate dormant cut rows identical hash are not counted."
+  }
+}

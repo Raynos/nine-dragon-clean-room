@@ -1,0 +1,33 @@
+{
+  "scope": "Actual verified current source modules, native Whole/Joined stock/candidate, GPU buffer checks, 4\u00d7 hardware pipeline MSAA under software WebGPU. Current exact source eyes, current native FAR cell subset (not full game); closed-address guard CPU proof separate from pixel output.",
+  "cases": [
+    {
+      "lens": 2,
+      "scope": "zone/coffin-row verified current authored route eye/aim; current H16 selected source FAR cells only",
+      "pixels": 576000,
+      "originalVsPhaseStockChangedPixels": 65253,
+      "originalVsPhaseStockAtLeast8": 56739,
+      "originalVsPhaseStockMaxChannelDelta": 199,
+      "stockAndCandidateRepeatExact": false,
+      "restoredStockPixelExact": false,
+      "stockRepeatChangedPixels": 2,
+      "candidateRepeatChangedPixels": 2,
+      "candidateRepeatAtLeast8": 2,
+      "candidateRepeatMaxChannelDelta": 17,
+      "stockRestoreChangedPixels": 2,
+      "candidateVsStockChangedPixels": 11908,
+      "candidateVsStockAtLeast8": 1729,
+      "candidateVsStockMaxChannelDelta": 61,
+      "actualGPUBytesRetired": 6803424,
+      "gpuChangedBytes": 3202535,
+      "offTargetGPUBytes": 0,
+      "actualGPUBytesDisagreeWithExpected": 0,
+      "restoredGPUExact": true,
+      "actualMSAA": 4,
+      "depthOnlyChangedPixels": 2758,
+      "depthOnlyAtLeast8": 1431,
+      "presentationHeld": "Strict pixel repeat or restoration failed although exact GPU native-array proof passed; no result photo presented."
+    }
+  ],
+  "decision": "REJECT uniformFlow alternate. Actual stock original parity fails massively and repeat/restore pixel checks fail. Exact GPU byte checks pass; no result image, no promotion."
+}

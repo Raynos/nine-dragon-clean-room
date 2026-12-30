@@ -1,0 +1,131 @@
+{
+  "sourceCommit": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+  "actualUniqueCompleteModels": 11,
+  "wholeCityInstallationCount": 0,
+  "distinctSourceFitRows": 29,
+  "physicalGeometryRows": 28,
+  "guardedWindowAddresses": 845,
+  "models": [
+    {
+      "design": "09-mask-yard-upper-service-panel",
+      "file": "09-mask-yard-upper-service-panel.glb",
+      "sourcePiece": "42305",
+      "sourceGroup": "627",
+      "exactSourceRow": 290988,
+      "cell": "6,2,5",
+      "triangles": 204,
+      "sha256": "10dc08298e2b49b8eee439c90b591d4b95fc400d0f6d75f2c31d41e76453ae5f",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "07-mask-yard-lower-core-bays",
+      "file": "07-mask-yard-lower-core-bays.glb",
+      "sourcePiece": "41599",
+      "sourceGroup": "627",
+      "exactSourceRow": 290282,
+      "cell": "5,2,5",
+      "triangles": 156,
+      "sha256": "18f18ad21c56ef58616df458f962935d00b7c48ae7026e1f048118f36fa1644c",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "08-mask-yard-mid-core-returns",
+      "file": "08-mask-yard-mid-core-returns.glb",
+      "sourcePiece": "41613",
+      "sourceGroup": "627",
+      "exactSourceRow": 290296,
+      "cell": "5,2,5",
+      "triangles": 396,
+      "sha256": "c7f9a2fc332cc9119883e3b25a4b796d0ee9429c1a29b107d876bb122292729b",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "11-sky-housing-2076-jamb-field",
+      "file": "11-sky-housing-2076-jamb-field.glb",
+      "sourcePiece": "19459",
+      "sourceGroup": "2076",
+      "exactSourceRow": 257144,
+      "cell": "1,5,3",
+      "triangles": 468,
+      "sha256": "7b7acff3e549c5b2f653ad1bceddd5cafa97ecf5f3d7fcb031e0b2c4d2b4c5d0",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "12-sky-housing-2094-crown-panel",
+      "file": "12-sky-housing-2094-crown-panel.glb",
+      "sourcePiece": "19477",
+      "sourceGroup": "2094",
+      "exactSourceRow": 257160,
+      "cell": "5,5,3",
+      "triangles": 332,
+      "sha256": "1bd68513a4a7aa60f583c2f2724d582608db36362c44fb63bd5094d3849345ab",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "06-still-pool-narrow-plinth-collar",
+      "file": "06-still-pool-narrow-plinth-collar.glb",
+      "sourcePiece": "21351",
+      "sourceGroup": "2596",
+      "exactSourceRow": 259936,
+      "cell": "7,6,0",
+      "triangles": 252,
+      "sha256": "626071f8665b1a4805e81d891fc3bd006445b41df79dfaee99ce38717aec8299",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "04-still-pool-short-stack-cassette",
+      "file": "04-still-pool-short-stack-cassette.glb",
+      "sourcePiece": "21362",
+      "sourceGroup": "2596",
+      "exactSourceRow": 259947,
+      "cell": "7,6,0",
+      "triangles": 812,
+      "sha256": "1cb06cefb4c004a657b764ed610ac7818f4d98a2297e3f3ab1eb5100fd8e52e2",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "05-still-pool-wide-bearing-podium",
+      "file": "05-still-pool-wide-bearing-podium.glb",
+      "sourcePiece": "21393",
+      "sourceGroup": "2596",
+      "exactSourceRow": 259978,
+      "cell": "7,6,0",
+      "triangles": 300,
+      "sha256": "978df32d734fc06c04bfabfd60594cbea7430829ad5a68d2097c5df05bb43649",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "03-still-pool-narrow-rainscreen",
+      "file": "03-still-pool-narrow-rainscreen.glb",
+      "sourcePiece": "21373",
+      "sourceGroup": "2596",
+      "exactSourceRow": 259958,
+      "cell": "7,6,0",
+      "triangles": 716,
+      "sha256": "8807ff324ae814ddde57a5ca58b5cbd0072e2f2f9efc3a392c37fb89b51e99a8",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "02-still-pool-wide-stack-spandrels",
+      "file": "02-still-pool-wide-stack-spandrels.glb",
+      "sourcePiece": "21394",
+      "sourceGroup": "2596",
+      "exactSourceRow": 259979,
+      "cell": "7,6,0",
+      "triangles": 588,
+      "sha256": "38b26661f0d6ac65811d9fe913893f8a490dcd8bb83d6926139ba3a2a075402a",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    },
+    {
+      "design": "01-still-pool-high-stack-jambs",
+      "file": "01-still-pool-high-stack-jambs.glb",
+      "sourcePiece": "21398",
+      "sourceGroup": "2596",
+      "exactSourceRow": 259983,
+      "cell": "7,6,1",
+      "triangles": 876,
+      "sha256": "d8e1268321bfbffa11f7890d44ff0879a5ba9d43b8674fcf0b5160562feab76a",
+      "status": "source-fit candidate; closed GLB validated, not game installed"
+    }
+  ]
+}

@@ -1,0 +1,3209 @@
+{
+  "decodedSHA256": "6429922d025fd13f8d90be8abb6899d9714539e4f1dc1bea23fc0d4274e14739",
+  "sourcePlacementsSHA256": "b3eec50c205c116b5359d585d33cc2f6465686b13b6cb40a9a8668e5702f8f11",
+  "sourceGuardSHA256": "113ff4fa6e6207bc2bc4f51194d26f7ddac7ff2c341adfe8bf75aa4c4f530cb5",
+  "records": [
+    {
+      "piece": "13119",
+      "cell": "1,2,4",
+      "nativeHash": "7c96f15fe2bb0e0d15f9c6a44a9e81ff1800e77fdb32035b04d1affe8e40d6fd",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 17,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 918,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 4.729551617010941e-08,
+          "maxAnalyticPositionPhaseError": 2.349278493268825e-07,
+          "maxRoundedBytePhaseError": 0.19837177291826746,
+          "roundedByteBayMismatchSamples": 1222
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 35,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1890,
+          "projectedUVArea": 1.0000000000000002,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 4.7666821378911095e-08,
+          "maxAnalyticPositionPhaseError": 2.21194811786396e-07,
+          "maxRoundedBytePhaseError": 0.19996342675044954,
+          "roundedByteBayMismatchSamples": 1267
+        }
+      ],
+      "totalVertices": 460,
+      "totalIndices": 468,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13427",
+      "cell": "1,2,4",
+      "nativeHash": "9e4f5921242bfb6886b82d42f16a5370aeb906d58ebad042b5328726cfeab333",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 14,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 756,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.6373507417717406e-08,
+          "maxAnalyticPositionPhaseError": 2.079366339113875e-07,
+          "maxRoundedBytePhaseError": 0.14225988743246076,
+          "roundedByteBayMismatchSamples": 1120
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 14,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 756,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.6748681087626096e-08,
+          "maxAnalyticPositionPhaseError": 2.0873325401460363e-07,
+          "maxRoundedBytePhaseError": 0.14280489535778518,
+          "roundedByteBayMismatchSamples": 1059
+        }
+      ],
+      "totalVertices": 460,
+      "totalIndices": 468,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13132",
+      "cell": "1,3,4",
+      "nativeHash": "c2eb0a60a03a623d6aeb6fea286d17ca18b3ccc92b569d077f5b942d90df3f49",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 41,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1476,
+          "projectedUVArea": 1.0000000000000002,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.6373507417717406e-08,
+          "maxAnalyticPositionPhaseError": 5.65043121181219e-08,
+          "maxRoundedBytePhaseError": 0.14249878960233353,
+          "roundedByteBayMismatchSamples": 656
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 55,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 990,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.100920996703451e-08,
+          "maxAnalyticPositionPhaseError": 6.054743773020732e-08,
+          "maxRoundedBytePhaseError": 0.14280489535778518,
+          "roundedByteBayMismatchSamples": 58
+        }
+      ],
+      "totalVertices": 244,
+      "totalIndices": 252,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13141",
+      "cell": "1,3,4",
+      "nativeHash": "7d2c9199994722dbfd9075a4780b9f959e85f43553c135c102e135778fcc40dc",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 102,
+          "indices": 102,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 20,
+          "pockets": 2,
+          "guardRects": 28,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 560,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 4.50433486065549e-08,
+          "maxAnalyticPositionPhaseError": 1.544340891973528e-07,
+          "maxRoundedBytePhaseError": 0.2361568725217471,
+          "roundedByteBayMismatchSamples": 727
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 102,
+          "indices": 102,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 20,
+          "pockets": 2,
+          "guardRects": 28,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 560,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 4.53964537072693e-08,
+          "maxAnalyticPositionPhaseError": 1.5421446969421382e-07,
+          "maxRoundedBytePhaseError": 0.2380081589296419,
+          "roundedByteBayMismatchSamples": 701
+        }
+      ],
+      "totalVertices": 220,
+      "totalIndices": 228,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13150",
+      "cell": "1,3,4",
+      "nativeHash": "43da08acda5b19d7414a1f2ef5c07738eb1e2a23ddbabaabcbe28acc9e2ade2b",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 46,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 828,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 2.702505830232127e-08,
+          "maxAnalyticPositionPhaseError": 9.831694149087244e-08,
+          "maxRoundedBytePhaseError": 0.09068104792875786,
+          "roundedByteBayMismatchSamples": 69
+        },
+        {
+          "face": 5,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        }
+      ],
+      "totalVertices": 98,
+      "totalIndices": 108,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13163",
+      "cell": "1,3,4",
+      "nativeHash": "a63d5ab55ce1a1fa27b2e7944137c236e673097fe2071baf016d197b45c7ccb5",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 17,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 306,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.374490497089823e-08,
+          "maxAnalyticPositionPhaseError": 3.7488192772272555e-08,
+          "maxRoundedBytePhaseError": 0.1803379753802432,
+          "roundedByteBayMismatchSamples": 507
+        },
+        {
+          "face": 5,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        }
+      ],
+      "totalVertices": 98,
+      "totalIndices": 108,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13203",
+      "cell": "1,3,4",
+      "nativeHash": "1f088e31801fb3d997b32bad3234dd29694d0f60aaaf41890761e6e673ca64af",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 39,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1404,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.096153832262473e-08,
+          "maxAnalyticPositionPhaseError": 1.8636004173178122e-07,
+          "maxRoundedBytePhaseError": 0.18892549801739758,
+          "roundedByteBayMismatchSamples": 154
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 39,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1404,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.100920996703451e-08,
+          "maxAnalyticPositionPhaseError": 2.3668184701008954e-07,
+          "maxRoundedBytePhaseError": 0.1904065271437135,
+          "roundedByteBayMismatchSamples": 136
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13221",
+      "cell": "1,3,4",
+      "nativeHash": "4552089a25c4b5941d31deb987cb4726a0f80221647b26fecd9d19faaa8affa6",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 44,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 792,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.374490497089823e-08,
+          "maxAnalyticPositionPhaseError": 2.3243660596250493e-07,
+          "maxRoundedBytePhaseError": 0.1803379753802432,
+          "roundedByteBayMismatchSamples": 507
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 50,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 900,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.416622328446863e-08,
+          "maxAnalyticPositionPhaseError": 1.4903015022049715e-07,
+          "maxRoundedBytePhaseError": 0.18175168500081762,
+          "roundedByteBayMismatchSamples": 524
+        }
+      ],
+      "totalVertices": 172,
+      "totalIndices": 180,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13233",
+      "cell": "1,3,4",
+      "nativeHash": "482b8263ead191f97831154a73459ba059266c0aee258fd28da5ec4e7d81c37e",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 22,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 396,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.374490497089823e-08,
+          "maxAnalyticPositionPhaseError": 7.067058493959166e-08,
+          "maxRoundedBytePhaseError": 0.1803379753802432,
+          "roundedByteBayMismatchSamples": 507
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 32,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 576,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.416622328446863e-08,
+          "maxAnalyticPositionPhaseError": 1.9133767570345128e-07,
+          "maxRoundedBytePhaseError": 0.18175168500081762,
+          "roundedByteBayMismatchSamples": 524
+        }
+      ],
+      "totalVertices": 172,
+      "totalIndices": 180,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13246",
+      "cell": "1,3,4",
+      "nativeHash": "cc924b80c5a4e55c210451ea64602c71edd4e86e58fc63072bbe6187d1ed2af5",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 198,
+          "indices": 198,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 52,
+          "pockets": 2,
+          "guardRects": 70,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 3640,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.140816972115658e-08,
+          "maxAnalyticPositionPhaseError": 1.9191289846176574e-07,
+          "maxRoundedBytePhaseError": 0.21562149230246463,
+          "roundedByteBayMismatchSamples": 1035
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 198,
+          "indices": 198,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 52,
+          "pockets": 2,
+          "guardRects": 56,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2912,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.181116979890987e-08,
+          "maxAnalyticPositionPhaseError": 1.9702202402882563e-07,
+          "maxRoundedBytePhaseError": 0.21731179728358607,
+          "roundedByteBayMismatchSamples": 1062
+        }
+      ],
+      "totalVertices": 412,
+      "totalIndices": 420,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13274",
+      "cell": "1,3,4",
+      "nativeHash": "b11f6b4cde886d194a0befb2880d3a30a60bd88f0840e54d16f48c42ce292b16",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 28,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1008,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.656955837096689e-08,
+          "maxAnalyticPositionPhaseError": 2.3684619709918309e-07,
+          "maxRoundedBytePhaseError": 0.09499919306822235,
+          "roundedByteBayMismatchSamples": 903
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 28,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1008,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.6747643251142676e-08,
+          "maxAnalyticPositionPhaseError": 2.613577381183063e-07,
+          "maxRoundedBytePhaseError": 0.09520326357185671,
+          "roundedByteBayMismatchSamples": 867
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13283",
+      "cell": "1,3,4",
+      "nativeHash": "f57e7874aef480280b5f783248497724dc258931cf54abf5b1777b0251be491a",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 54,
+          "indices": 54,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 10,
+          "pockets": 1,
+          "guardRects": 26,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 260,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 4.50433486065549e-08,
+          "maxAnalyticPositionPhaseError": 5.097389266239816e-08,
+          "maxRoundedBytePhaseError": 0.2361568725217471,
+          "roundedByteBayMismatchSamples": 533
+        },
+        {
+          "face": 5,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        }
+      ],
+      "totalVertices": 74,
+      "totalIndices": 84,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13292",
+      "cell": "1,3,4",
+      "nativeHash": "2dcb198fb1da3f0fa313929d85b63481c376a31d2016530be50aaba6661dee92",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 26,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 468,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 2.702505830232127e-08,
+          "maxAnalyticPositionPhaseError": 6.625845749841375e-08,
+          "maxRoundedBytePhaseError": 0.09068104792875786,
+          "roundedByteBayMismatchSamples": 69
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 34,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 612,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.410067838163002e-09,
+          "maxAnalyticPositionPhaseError": 1.3264087694864202e-07,
+          "maxRoundedBytePhaseError": 0.18153174951308937,
+          "roundedByteBayMismatchSamples": 102
+        }
+      ],
+      "totalVertices": 172,
+      "totalIndices": 180,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13305",
+      "cell": "1,3,4",
+      "nativeHash": "108bbcdcaa440dcd3bdc337650e3deff24c744b3e980611b3ee3410b27f1d25f",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 20,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 360,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.374490497089823e-08,
+          "maxAnalyticPositionPhaseError": 1.1488375384338667e-07,
+          "maxRoundedBytePhaseError": 0.1803379753802432,
+          "roundedByteBayMismatchSamples": 507
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 42,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 756,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.416622328446863e-08,
+          "maxAnalyticPositionPhaseError": 1.0024660079821501e-07,
+          "maxRoundedBytePhaseError": 0.18175168500081762,
+          "roundedByteBayMismatchSamples": 524
+        }
+      ],
+      "totalVertices": 172,
+      "totalIndices": 180,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13318",
+      "cell": "1,3,4",
+      "nativeHash": "ef4506713c6a44ed47979271595ed1e5332251ab42ab0e2f2755a34e79b617c8",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 198,
+          "indices": 198,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 52,
+          "pockets": 2,
+          "guardRects": 61,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 3172,
+          "projectedUVArea": 1.0000000000000002,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.164024563519831e-08,
+          "maxAnalyticPositionPhaseError": 2.004013401890603e-07,
+          "maxRoundedBytePhaseError": 0.21455960507524785,
+          "roundedByteBayMismatchSamples": 746
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 198,
+          "indices": 198,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 52,
+          "pockets": 2,
+          "guardRects": 57,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2964,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.182159568128952e-08,
+          "maxAnalyticPositionPhaseError": 1.9861043321078853e-07,
+          "maxRoundedBytePhaseError": 0.21726409304504224,
+          "roundedByteBayMismatchSamples": 697
+        }
+      ],
+      "totalVertices": 412,
+      "totalIndices": 420,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13346",
+      "cell": "1,3,4",
+      "nativeHash": "388cbfb31410ae0d9697f9badc71e526ab427574608e1700bd415d8639748c82",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 28,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1512,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.096153832262473e-08,
+          "maxAnalyticPositionPhaseError": 2.95071383549228e-07,
+          "maxRoundedBytePhaseError": 0.14249878960233353,
+          "roundedByteBayMismatchSamples": 390
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 56,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2016,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.100920996703451e-08,
+          "maxAnalyticPositionPhaseError": 2.143579647118088e-07,
+          "maxRoundedBytePhaseError": 0.1426320889031416,
+          "roundedByteBayMismatchSamples": 146
+        }
+      ],
+      "totalVertices": 388,
+      "totalIndices": 396,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13374",
+      "cell": "1,3,4",
+      "nativeHash": "e2b4cfae19857ae161cf828a8b4809e39763ecf6652dd2fccb50ebfe2eaf4d65",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 44,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1584,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 3.2430069962785524e-08,
+          "maxAnalyticPositionPhaseError": 2.4274826637693536e-07,
+          "maxRoundedBytePhaseError": 0.1811340528771822,
+          "roundedByteBayMismatchSamples": 707
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 46,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1656,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 3.24997340150901e-08,
+          "maxAnalyticPositionPhaseError": 2.8253871220407234e-07,
+          "maxRoundedBytePhaseError": 0.18175168500081745,
+          "roundedByteBayMismatchSamples": 704
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13377",
+      "cell": "1,3,4",
+      "nativeHash": "ed55bf19066734de852a613c9de61e6b11c564f4d1c3c9c0ce0b4b6b91643e0a",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 294,
+          "indices": 294,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 78,
+          "pockets": 3,
+          "guardRects": 29,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2262,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 3.249284197259783e-08,
+          "maxAnalyticPositionPhaseError": 1.8441312832351286e-07,
+          "maxRoundedBytePhaseError": 0.18159013883784858,
+          "roundedByteBayMismatchSamples": 707
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 294,
+          "indices": 294,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 78,
+          "pockets": 3,
+          "guardRects": 29,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2262,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 3.249328162091558e-08,
+          "maxAnalyticPositionPhaseError": 5.937188785054559e-08,
+          "maxRoundedBytePhaseError": 0.18175168500081745,
+          "roundedByteBayMismatchSamples": 710
+        }
+      ],
+      "totalVertices": 604,
+      "totalIndices": 612,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13387",
+      "cell": "1,3,4",
+      "nativeHash": "bd311840848164a8997bc478e06396190b961c65751df9ebd759e6ed3393961b",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 18,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 648,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.374490497089823e-08,
+          "maxAnalyticPositionPhaseError": 2.9832659298456576e-07,
+          "maxRoundedBytePhaseError": 0.18090600989684913,
+          "roundedByteBayMismatchSamples": 727
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 36,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1296,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.416622328446863e-08,
+          "maxAnalyticPositionPhaseError": 2.6731759628084717e-07,
+          "maxRoundedBytePhaseError": 0.18175168500081762,
+          "roundedByteBayMismatchSamples": 718
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13401",
+      "cell": "1,3,4",
+      "nativeHash": "dad210542341fa9b8f0de50495469de34af290fbd24a80f8eb0bcb8041b328c6",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 198,
+          "indices": 198,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 52,
+          "pockets": 2,
+          "guardRects": 33,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1716,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.140816972115658e-08,
+          "maxAnalyticPositionPhaseError": 2.3737029897219486e-07,
+          "maxRoundedBytePhaseError": 0.21562149230246463,
+          "roundedByteBayMismatchSamples": 1035
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 102,
+          "indices": 102,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 26,
+          "pockets": 1,
+          "guardRects": 61,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1586,
+          "projectedUVArea": 1.0000000000000002,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.181116979890987e-08,
+          "maxAnalyticPositionPhaseError": 2.4443811996732734e-07,
+          "maxRoundedBytePhaseError": 0.21731179728358607,
+          "roundedByteBayMismatchSamples": 529
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13472",
+      "cell": "1,3,4",
+      "nativeHash": "053dcbe1ebcd009081875f53e773b8aae7a800b61017074553c1bf57acacf414",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 31,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1116,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.3722848170068005e-08,
+          "maxAnalyticPositionPhaseError": 1.5210983250746324e-07,
+          "maxRoundedBytePhaseError": 0.1813620958575155,
+          "roundedByteBayMismatchSamples": 638
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 33,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1782,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.4168205032567585e-08,
+          "maxAnalyticPositionPhaseError": 1.5246446993799623e-07,
+          "maxRoundedBytePhaseError": 0.18178493340949964,
+          "roundedByteBayMismatchSamples": 1247
+        }
+      ],
+      "totalVertices": 388,
+      "totalIndices": 396,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13478",
+      "cell": "1,3,4",
+      "nativeHash": "88d1a86b096dc15c5b78a635135ed961dbcf3427a60dc20e9a2f17e3f74d104a",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 102,
+          "indices": 102,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 26,
+          "pockets": 1,
+          "guardRects": 27,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 702,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 2.702505830232127e-08,
+          "maxAnalyticPositionPhaseError": 2.25679217036312e-07,
+          "maxRoundedBytePhaseError": 0.09068104792875786,
+          "roundedByteBayMismatchSamples": 70
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 102,
+          "indices": 102,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 26,
+          "pockets": 1,
+          "guardRects": 29,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 754,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.410067838163002e-09,
+          "maxAnalyticPositionPhaseError": 3.1585186809068855e-07,
+          "maxRoundedBytePhaseError": 0.18153174951308937,
+          "roundedByteBayMismatchSamples": 105
+        }
+      ],
+      "totalVertices": 220,
+      "totalIndices": 228,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13488",
+      "cell": "1,3,4",
+      "nativeHash": "c70d0d5af381d50d4d7f71bb615ae8612df97fef62cac58d649926904c9c6565",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 10,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 360,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.400958658086097e-08,
+          "maxAnalyticPositionPhaseError": 1.5924189655791565e-07,
+          "maxRoundedBytePhaseError": 0.18118794294600515,
+          "roundedByteBayMismatchSamples": 1057
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 28,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1008,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.4178113773062364e-08,
+          "maxAnalyticPositionPhaseError": 1.5944203379802957e-07,
+          "maxRoundedBytePhaseError": 0.18175168500081762,
+          "roundedByteBayMismatchSamples": 1062
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13494",
+      "cell": "1,3,4",
+      "nativeHash": "1f7914b4ab984241b6321895db3fd9c7424e7089bd4d8d40f8f0cb231514a7d1",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 294,
+          "indices": 294,
+          "coplanarTriangles": 26,
+          "opaqueReliefTriangles": 72,
+          "pockets": 4,
+          "guardRects": 13,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 936,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 6656,
+          "maxFloatPhaseError": 5.1644852172572087e-08,
+          "maxAnalyticPositionPhaseError": 1.7179076761131284e-07,
+          "maxRoundedBytePhaseError": 0.34749889485430463,
+          "roundedByteBayMismatchSamples": 1732
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 294,
+          "indices": 294,
+          "coplanarTriangles": 26,
+          "opaqueReliefTriangles": 72,
+          "pockets": 4,
+          "guardRects": 13,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 936,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 6656,
+          "maxFloatPhaseError": 5.181057760594854e-08,
+          "maxAnalyticPositionPhaseError": 1.7257314532947987e-07,
+          "maxRoundedBytePhaseError": 0.34762060291156416,
+          "roundedByteBayMismatchSamples": 1740
+        }
+      ],
+      "totalVertices": 604,
+      "totalIndices": 612,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13505",
+      "cell": "1,3,4",
+      "nativeHash": "e92a78e8bcc05bffaabfaa3d1c431ba4b1ee8562d191996d4f81442e2b3cb622",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 678,
+          "indices": 678,
+          "coplanarTriangles": 44,
+          "opaqueReliefTriangles": 182,
+          "pockets": 7,
+          "guardRects": 27,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 4914,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 11264,
+          "maxFloatPhaseError": 4.6530100217268e-08,
+          "maxAnalyticPositionPhaseError": 2.1202550104515439e-07,
+          "maxRoundedBytePhaseError": 0.30358437784844994,
+          "roundedByteBayMismatchSamples": 1575
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 678,
+          "indices": 678,
+          "coplanarTriangles": 44,
+          "opaqueReliefTriangles": 182,
+          "pockets": 7,
+          "guardRects": 69,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 12558,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 11264,
+          "maxFloatPhaseError": 4.657362651094843e-08,
+          "maxAnalyticPositionPhaseError": 2.8396975826350257e-07,
+          "maxRoundedBytePhaseError": 0.3038683633153889,
+          "roundedByteBayMismatchSamples": 1607
+        }
+      ],
+      "totalVertices": 1372,
+      "totalIndices": 1380,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13525",
+      "cell": "1,2,5",
+      "nativeHash": "9604705d1b01d45abe0cc6e3eb80ab0e9c3bbcadbde92c9e3a0c6de8e042d455",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 16,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 864,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.0777749338593026e-08,
+          "maxAnalyticPositionPhaseError": 2.1985800346957518e-07,
+          "maxRoundedBytePhaseError": 0.2853559324594765,
+          "roundedByteBayMismatchSamples": 603
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 16,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 864,
+          "projectedUVArea": 1.0000000000000002,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.107568190609868e-08,
+          "maxAnalyticPositionPhaseError": 2.20017618568491e-07,
+          "maxRoundedBytePhaseError": 0.28548923176028457,
+          "roundedByteBayMismatchSamples": 633
+        }
+      ],
+      "totalVertices": 460,
+      "totalIndices": 468,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13474",
+      "cell": "1,3,5",
+      "nativeHash": "fc8204a5be7fe59c48c6c7e16a16f4349e55e77f111a6296baeb7648df4acd02",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 43,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 774,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 3.2430069962785524e-08,
+          "maxAnalyticPositionPhaseError": 1.745591826640691e-07,
+          "maxRoundedBytePhaseError": 0.09068104792875764,
+          "roundedByteBayMismatchSamples": 459
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 31,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 558,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 3.24997340150901e-08,
+          "maxAnalyticPositionPhaseError": 2.5329484798497504e-07,
+          "maxRoundedBytePhaseError": 0.09087584250040859,
+          "roundedByteBayMismatchSamples": 459
+        }
+      ],
+      "totalVertices": 172,
+      "totalIndices": 180,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13490",
+      "cell": "1,3,5",
+      "nativeHash": "d96cabcd300d747b857cfada230c1edf96b5c51aafeb6822a7406ffecda80111",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 27,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 486,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 2.702505830232127e-08,
+          "maxAnalyticPositionPhaseError": 1.764130723308499e-07,
+          "maxRoundedBytePhaseError": 0.09068104792875786,
+          "roundedByteBayMismatchSamples": 70
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 13,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 234,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 2.7050338635703497e-08,
+          "maxAnalyticPositionPhaseError": 1.841012019637711e-07,
+          "maxRoundedBytePhaseError": 0.09087584250040873,
+          "roundedByteBayMismatchSamples": 66
+        }
+      ],
+      "totalVertices": 172,
+      "totalIndices": 180,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13547",
+      "cell": "1,3,5",
+      "nativeHash": "de02b164b71b4b9addf5474639777a51d6da6b8ad12a571decdbe41495619557",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 54,
+          "indices": 54,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 10,
+          "pockets": 1,
+          "guardRects": 10,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 100,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.662392998928567e-09,
+          "maxAnalyticPositionPhaseError": 1.7751984660030473e-07,
+          "maxRoundedBytePhaseError": 0.18892549801739758,
+          "roundedByteBayMismatchSamples": 434
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 54,
+          "indices": 54,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 10,
+          "pockets": 1,
+          "guardRects": 24,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 240,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.667690095023659e-09,
+          "maxAnalyticPositionPhaseError": 1.7891146428250515e-07,
+          "maxRoundedBytePhaseError": 0.1904065271437135,
+          "roundedByteBayMismatchSamples": 418
+        }
+      ],
+      "totalVertices": 124,
+      "totalIndices": 132,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13562",
+      "cell": "1,3,5",
+      "nativeHash": "cb80cd591725ce7cb34106fecc14494640c51326c3ede3eb4a72887afd232597",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 582,
+          "indices": 582,
+          "coplanarTriangles": 38,
+          "opaqueReliefTriangles": 156,
+          "pockets": 6,
+          "guardRects": 13,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2028,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 9728,
+          "maxFloatPhaseError": 5.378901857255869e-08,
+          "maxAnalyticPositionPhaseError": 9.962712765876347e-08,
+          "maxRoundedBytePhaseError": 0.1813620958575155,
+          "roundedByteBayMismatchSamples": 1787
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 582,
+          "indices": 582,
+          "coplanarTriangles": 38,
+          "opaqueReliefTriangles": 156,
+          "pockets": 6,
+          "guardRects": 13,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2028,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 9728,
+          "maxFloatPhaseError": 5.4168205032567585e-08,
+          "maxAnalyticPositionPhaseError": 9.985940374601654e-08,
+          "maxRoundedBytePhaseError": 0.18178493340949964,
+          "roundedByteBayMismatchSamples": 1649
+        }
+      ],
+      "totalVertices": 1180,
+      "totalIndices": 1188,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13590",
+      "cell": "1,3,5",
+      "nativeHash": "4a0025e0d9c984ac6b326ad7b83d87e751244024c71cf879429220079a8d5830",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 294,
+          "indices": 294,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 78,
+          "pockets": 3,
+          "guardRects": 65,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 5070,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.181057760594854e-08,
+          "maxAnalyticPositionPhaseError": 2.7193394713798114e-07,
+          "maxRoundedBytePhaseError": 0.2173436001092821,
+          "roundedByteBayMismatchSamples": 1217
+        }
+      ],
+      "totalVertices": 314,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13592",
+      "cell": "1,3,5",
+      "nativeHash": "b070f37d198c4e1ee4e8e8cebf76730ba9ca9b5b5ada35f0c32b5d566f41dc09",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 102,
+          "indices": 102,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 26,
+          "pockets": 1,
+          "guardRects": 57,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1482,
+          "projectedUVArea": 1.0000000000000002,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 2.8435061305565057e-08,
+          "maxAnalyticPositionPhaseError": 1.841597800922301e-07,
+          "maxRoundedBytePhaseError": 0.1724971938419717,
+          "roundedByteBayMismatchSamples": 97
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 102,
+          "indices": 102,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 26,
+          "pockets": 1,
+          "guardRects": 57,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1482,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 2.846166058390054e-08,
+          "maxAnalyticPositionPhaseError": 1.8433205084544824e-07,
+          "maxRoundedBytePhaseError": 0.17384943782686885,
+          "roundedByteBayMismatchSamples": 96
+        }
+      ],
+      "totalVertices": 220,
+      "totalIndices": 228,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13620",
+      "cell": "1,3,5",
+      "nativeHash": "9f9b1ecc129a28aaa53b981fca23d4969f780bcf76c8bc0d72a0e66ef0cf456f",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 17,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 918,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.096153832262473e-08,
+          "maxAnalyticPositionPhaseError": 2.661753362165342e-07,
+          "maxRoundedBytePhaseError": 0.14249878960233353,
+          "roundedByteBayMismatchSamples": 387
+        },
+        {
+          "face": 5,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        }
+      ],
+      "totalVertices": 242,
+      "totalIndices": 252,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13621",
+      "cell": "1,3,5",
+      "nativeHash": "acabbd31b49cf1dfab842e7e6055c2af614d97b0a1e50bb94a5c4974e0301c94",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 44,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 792,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 8.493589831459758e-09,
+          "maxAnalyticPositionPhaseError": 5.351911557538447e-07,
+          "maxRoundedBytePhaseError": 0.14249878960233375,
+          "roundedByteBayMismatchSamples": 95
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 78,
+          "indices": 78,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 18,
+          "pockets": 1,
+          "guardRects": 22,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 396,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 8.501535031513185e-09,
+          "maxAnalyticPositionPhaseError": 6.045732287157657e-07,
+          "maxRoundedBytePhaseError": 0.14263208890314172,
+          "roundedByteBayMismatchSamples": 93
+        }
+      ],
+      "totalVertices": 172,
+      "totalIndices": 180,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13640",
+      "cell": "1,3,5",
+      "nativeHash": "9b9427f21ebe7c11a94e748e999f3258ea48a71939466828f33d5addf2e168a3",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 198,
+          "indices": 198,
+          "coplanarTriangles": 26,
+          "opaqueReliefTriangles": 40,
+          "pockets": 4,
+          "guardRects": 14,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 560,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 6656,
+          "maxFloatPhaseError": 4.514733054072906e-08,
+          "maxAnalyticPositionPhaseError": 1.5314635337659865e-07,
+          "maxRoundedBytePhaseError": 0.2855948346293493,
+          "roundedByteBayMismatchSamples": 1327
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 198,
+          "indices": 198,
+          "coplanarTriangles": 26,
+          "opaqueReliefTriangles": 40,
+          "pockets": 4,
+          "guardRects": 14,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 560,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 6656,
+          "maxFloatPhaseError": 4.5401125081667715e-08,
+          "maxAnalyticPositionPhaseError": 1.5345588910697927e-07,
+          "maxRoundedBytePhaseError": 0.2856392677296186,
+          "roundedByteBayMismatchSamples": 1313
+        }
+      ],
+      "totalVertices": 412,
+      "totalIndices": 420,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13641",
+      "cell": "1,3,5",
+      "nativeHash": "a11a772bb05278fce8a4e501b3272f4653378128c069e962d86e285a32db8f76",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 54,
+          "indices": 54,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 10,
+          "pockets": 1,
+          "guardRects": 28,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 280,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.630418598023823e-08,
+          "maxAnalyticPositionPhaseError": 2.4894228900507187e-07,
+          "maxRoundedBytePhaseError": 0.09499919306822235,
+          "roundedByteBayMismatchSamples": 447
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 54,
+          "indices": 54,
+          "coplanarTriangles": 8,
+          "opaqueReliefTriangles": 10,
+          "pockets": 1,
+          "guardRects": 12,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 120,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 2048,
+          "maxFloatPhaseError": 5.674556713408663e-08,
+          "maxAnalyticPositionPhaseError": 3.7827279975033434e-08,
+          "maxRoundedBytePhaseError": 0.0950880592687613,
+          "roundedByteBayMismatchSamples": 430
+        }
+      ],
+      "totalVertices": 124,
+      "totalIndices": 132,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13644",
+      "cell": "1,3,5",
+      "nativeHash": "64b87221ce9451c527742faa6bcb1e8b489c946bed62f29450a4c18d31900cb3",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 16,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 576,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.374490497089823e-08,
+          "maxAnalyticPositionPhaseError": 1.8454350803054353e-07,
+          "maxRoundedBytePhaseError": 0.1803379753802432,
+          "roundedByteBayMismatchSamples": 1007
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 16,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 576,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.416622328446863e-08,
+          "maxAnalyticPositionPhaseError": 1.7994578205282608e-07,
+          "maxRoundedBytePhaseError": 0.18175168500081762,
+          "roundedByteBayMismatchSamples": 1028
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13658",
+      "cell": "1,3,5",
+      "nativeHash": "ffa7b860e99e532aab496cd673a32b9f16fa078d7dfe599271e4c2b0eab59b96",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 22,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 792,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 3.2430069962785524e-08,
+          "maxAnalyticPositionPhaseError": 3.5418376648221894e-07,
+          "maxRoundedBytePhaseError": 0.18033797538024315,
+          "roundedByteBayMismatchSamples": 545
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 22,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 792,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 3.250171554114445e-08,
+          "maxAnalyticPositionPhaseError": 3.673982205965043e-07,
+          "maxRoundedBytePhaseError": 0.18175168500081745,
+          "roundedByteBayMismatchSamples": 538
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13659",
+      "cell": "1,3,5",
+      "nativeHash": "2b22c2e97b467fdd6d6c094c17a4cf01892cc6d8abe441fac275e4ebef80a049",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 38,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2052,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.374490497089823e-08,
+          "maxAnalyticPositionPhaseError": 1.7819179198852453e-07,
+          "maxRoundedBytePhaseError": 0.18107807859921254,
+          "roundedByteBayMismatchSamples": 1243
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 222,
+          "indices": 222,
+          "coplanarTriangles": 20,
+          "opaqueReliefTriangles": 54,
+          "pockets": 3,
+          "guardRects": 16,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 864,
+          "projectedUVArea": 0.9999999999999999,
+          "barycentricSamples": 5120,
+          "maxFloatPhaseError": 5.416523229939685e-08,
+          "maxAnalyticPositionPhaseError": 1.7848014600974071e-07,
+          "maxRoundedBytePhaseError": 0.18178493340949964,
+          "roundedByteBayMismatchSamples": 1159
+        }
+      ],
+      "totalVertices": 460,
+      "totalIndices": 468,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13678",
+      "cell": "1,3,5",
+      "nativeHash": "863605c998c2c3c73210b8eaeade02bbcfd6b800d601310a114f2eeffd1bf2f0",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 18,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 648,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.352433696259595e-08,
+          "maxAnalyticPositionPhaseError": 2.646835710606865e-07,
+          "maxRoundedBytePhaseError": 0.17959787216127387,
+          "roundedByteBayMismatchSamples": 698
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 18,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 648,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 5.4156314321929244e-08,
+          "maxAnalyticPositionPhaseError": 2.8508356528234025e-07,
+          "maxRoundedBytePhaseError": 0.18171843659213538,
+          "roundedByteBayMismatchSamples": 625
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13679",
+      "cell": "1,3,5",
+      "nativeHash": "c0223be4e1ab8c408587d77efa85aa4c7aad99695a93702e8747227e3c8185ba",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 29,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 1044,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 3.2430069962785524e-08,
+          "maxAnalyticPositionPhaseError": 5.150890531879782e-07,
+          "maxRoundedBytePhaseError": 0.18033797538024315,
+          "roundedByteBayMismatchSamples": 422
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 150,
+          "indices": 150,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 36,
+          "pockets": 2,
+          "guardRects": 17,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 612,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 3.2460406362844196e-08,
+          "maxAnalyticPositionPhaseError": 4.1938500891514074e-07,
+          "maxRoundedBytePhaseError": 0.18175168500081745,
+          "roundedByteBayMismatchSamples": 413
+        }
+      ],
+      "totalVertices": 316,
+      "totalIndices": 324,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13698",
+      "cell": "1,3,5",
+      "nativeHash": "8bb028ab818a9912951e1699489f23c8766cb1a02d876784edcbd1d55f9de80c",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 390,
+          "indices": 390,
+          "coplanarTriangles": 26,
+          "opaqueReliefTriangles": 104,
+          "pockets": 4,
+          "guardRects": 33,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 3432,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 6656,
+          "maxFloatPhaseError": 5.164024563519831e-08,
+          "maxAnalyticPositionPhaseError": 2.7465646858237935e-07,
+          "maxRoundedBytePhaseError": 0.3449943876839434,
+          "roundedByteBayMismatchSamples": 933
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 486,
+          "indices": 486,
+          "coplanarTriangles": 32,
+          "opaqueReliefTriangles": 130,
+          "pockets": 5,
+          "guardRects": 37,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 4810,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 8192,
+          "maxFloatPhaseError": 5.182159568128952e-08,
+          "maxAnalyticPositionPhaseError": 2.986529676618499e-07,
+          "maxRoundedBytePhaseError": 0.3476988756537377,
+          "roundedByteBayMismatchSamples": 1373
+        }
+      ],
+      "totalVertices": 892,
+      "totalIndices": 900,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13699",
+      "cell": "1,3,5",
+      "nativeHash": "c6804dc5a7763fe200d2c5eb258fa9efb2b1d7ab8429cdb9f08b8271825c4b39",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 390,
+          "indices": 390,
+          "coplanarTriangles": 26,
+          "opaqueReliefTriangles": 104,
+          "pockets": 4,
+          "guardRects": 66,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 6864,
+          "projectedUVArea": 1.0000000000000002,
+          "barycentricSamples": 6656,
+          "maxFloatPhaseError": 5.164024563519831e-08,
+          "maxAnalyticPositionPhaseError": 2.771203425344648e-07,
+          "maxRoundedBytePhaseError": 0.34695357468394267,
+          "roundedByteBayMismatchSamples": 864
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 390,
+          "indices": 390,
+          "coplanarTriangles": 26,
+          "opaqueReliefTriangles": 104,
+          "pockets": 4,
+          "guardRects": 50,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 5200,
+          "projectedUVArea": 1.0000000000000002,
+          "barycentricSamples": 6656,
+          "maxFloatPhaseError": 5.182159568128952e-08,
+          "maxAnalyticPositionPhaseError": 3.009971918793708e-07,
+          "maxRoundedBytePhaseError": 0.34727812950330167,
+          "roundedByteBayMismatchSamples": 802
+        }
+      ],
+      "totalVertices": 796,
+      "totalIndices": 804,
+      "protectedTopBottomExact": true
+    },
+    {
+      "piece": "13702",
+      "cell": "1,3,5",
+      "nativeHash": "a8861bf93fa6c50eb46e5fa658f8f0f4a219fa13a05bd50c3588051ce27ebce4",
+      "perFace": [
+        {
+          "face": 0,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 1,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 2,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 3,
+          "stockExact": true,
+          "vertices": 4,
+          "indices": 6,
+          "phaseStockExact": true
+        },
+        {
+          "face": 4,
+          "stockExact": false,
+          "vertices": 198,
+          "indices": 198,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 52,
+          "pockets": 2,
+          "guardRects": 43,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2236,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 2.8435061305565057e-08,
+          "maxAnalyticPositionPhaseError": 2.282814075549311e-07,
+          "maxRoundedBytePhaseError": 0.13010759050647858,
+          "roundedByteBayMismatchSamples": 199
+        },
+        {
+          "face": 5,
+          "stockExact": false,
+          "vertices": 198,
+          "indices": 198,
+          "coplanarTriangles": 14,
+          "opaqueReliefTriangles": 52,
+          "pockets": 2,
+          "guardRects": 43,
+          "maxGuardOverlapUV": 0.0,
+          "actualReliefTriangleGuardChecks": 2236,
+          "projectedUVArea": 1.0,
+          "barycentricSamples": 3584,
+          "maxFloatPhaseError": 2.849614344491158e-08,
+          "maxAnalyticPositionPhaseError": 2.2877178540436915e-07,
+          "maxRoundedBytePhaseError": 0.13038707837015173,
+          "roundedByteBayMismatchSamples": 200
+        }
+      ],
+      "totalVertices": 412,
+      "totalIndices": 420,
+      "protectedTopBottomExact": true
+    }
+  ],
+  "scope": "Exact H15 native guarded housing geometry carried into native stock cell geometry with added float phase. CPU interpolation only; original full shader GPU output unverified. Opaque recesses carry coherent tagged original housing kind; source shader integration remains opt-in only."
+}

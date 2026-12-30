@@ -1,0 +1,16 @@
+{
+  "provisionalSourceCameraHoldIDs": {
+    "bad-context-bell-round": [],
+    "bad-context-low-bridge": [],
+    "bad-context-mask-yard": [],
+    "bad-context-residual-445": [
+      86
+    ],
+    "bad-context-train-bridge": [],
+    "bad-context-wide-3000ms": []
+  },
+  "rejectedIDs": [
+    86
+  ],
+  "scope": "All five authored/trace source views exact guard before conformance; isolated source-eye reaim found one protected stock pixel, entire face86 is held at original plane for all comparisons."
+}

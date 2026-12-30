@@ -1,0 +1,44 @@
+{
+  "lenses": [
+    {
+      "lens": "zone/mask-yard",
+      "observationPixels": 29318,
+      "admittedSourceRows": 19,
+      "reaim": {
+        "piece": "30718",
+        "center": [
+          50.289,
+          152.76,
+          8.756
+        ],
+        "half": [
+          4.9785,
+          7.24,
+          1.9225
+        ],
+        "cell": "4,2,4",
+        "group": "445"
+      }
+    },
+    {
+      "lens": "zone/coffin-row",
+      "observationPixels": 12633,
+      "admittedSourceRows": 13
+    },
+    {
+      "lens": "zone/still-pool",
+      "observationPixels": 8688,
+      "admittedSourceRows": 6
+    }
+  ],
+  "contextCells": [
+    "4,3,5",
+    "4,3,6",
+    "2,1,4",
+    "2,2,4",
+    "6,6,1",
+    "6,7,1"
+  ],
+  "admittedOwners": 55,
+  "scope": "Exact archived authored route eye from H15, H16 actual current resource join; context chosen by prior authoritative stock clear FAR raster cell coverage (not full city)."
+}

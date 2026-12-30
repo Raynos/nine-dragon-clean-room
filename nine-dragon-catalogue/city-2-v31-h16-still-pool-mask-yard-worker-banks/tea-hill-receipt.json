@@ -1,0 +1,60 @@
+{
+  "source": "golden/tea-hill",
+  "exactSourceCamera": [
+    244.08955572888217,
+    424.0698875764834,
+    -15.463199626680547
+  ],
+  "target": [
+    224.1382747236857,
+    422.6747581016009,
+    -15.463199626680549
+  ],
+  "fov": 52,
+  "sourceTriangles": 456402,
+  "contextCells": 111,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 349,
+  "trialTargetVisiblePixels": 329,
+  "stockVisibleOwnerFaces": 4,
+  "trialVisibleOwnerFaces": 4,
+  "exactGuardScreenPixels": 161,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 161,
+  "fullFrameSignificantChangePixels": 85,
+  "fullFrameSignificantChangePercent": 0.014756944444444444,
+  "recessGeomPixels": 37,
+  "visibleGeomPixelsByDesign": {
+    "09-mask-yard-upper-service-panel": 0,
+    "07-mask-yard-lower-core-bays": 0,
+    "08-mask-yard-mid-core-returns": 0,
+    "11-sky-housing-2076-jamb-field": 18,
+    "12-sky-housing-2094-crown-panel": 19,
+    "06-still-pool-narrow-plinth-collar": 0,
+    "04-still-pool-short-stack-cassette": 0,
+    "05-still-pool-wide-bearing-podium": 0,
+    "03-still-pool-narrow-rainscreen": 0,
+    "02-still-pool-wide-stack-spandrels": 0,
+    "01-still-pool-high-stack-jambs": 0,
+    "10-mask-yard-thin-occupied-gallery": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "16": 53,
+    "18": 23,
+    "20": 112,
+    "22": 161
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "16": 53,
+    "18": 17,
+    "20": 112,
+    "22": 147
+  },
+  "occlusionTransitionPixels": 20,
+  "offTargetNativePositionAndRGBBitExactPixels": 575651,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

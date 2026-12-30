@@ -1,0 +1,121 @@
+{
+  "priorPin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+  "sourcePin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+  "changedPaths": 168,
+  "currentNativeDeps": 647,
+  "priorNativeDeps": 645,
+  "unchangedPriorNativeDeps": 640,
+  "changedPriorNativeDeps": {
+    "src/districts/red-door/afar.json": [
+      "9910ff99fc0d97631643589e3ea50e2eab89e054",
+      "796c036a3a90744db9593acc2f7f42e97d719b82"
+    ],
+    "src/look/parts/panes.ts": [
+      "9eb6dae7e2d7c1df21d35348413bede16fd20eee",
+      "e12dc77e3ec6479bc189c1c0a4e19ded22a5330b"
+    ],
+    "src/look/parts/parts.ts": [
+      "7c854303bc0d04d09d43ebb226ed5a4e377342bb",
+      "b03567006587fc70a6280fc089201e3441c4a3b0"
+    ],
+    "src/look/parts/shape.ts": [
+      "6d854acc773dd842e48166c8c1b039c2cce2747a",
+      "eb89cf36798d7ecca32dbb7eb9d411fbcbf7ca61"
+    ],
+    "src/look/street/dress.ts": [
+      "cb52175739b60fb85b2a096db7a36bae1ebfe43e",
+      "4f239af4470c04e85007ab75185ec7c6bd3563d2"
+    ]
+  },
+  "selectedSourceBlobs": {
+    "src/look/light/harbour.ts": {
+      "prior": "84a56e1ebe76cbe6ac7d3bb13b95e2c6780bc461",
+      "current": "84a56e1ebe76cbe6ac7d3bb13b95e2c6780bc461"
+    },
+    "src/look/parts/panes.ts": {
+      "prior": "9eb6dae7e2d7c1df21d35348413bede16fd20eee",
+      "current": "e12dc77e3ec6479bc189c1c0a4e19ded22a5330b"
+    },
+    "src/look/parts/parts.ts": {
+      "prior": "7c854303bc0d04d09d43ebb226ed5a4e377342bb",
+      "current": "b03567006587fc70a6280fc089201e3441c4a3b0"
+    },
+    "src/look/parts/shape.ts": {
+      "prior": "6d854acc773dd842e48166c8c1b039c2cce2747a",
+      "current": "eb89cf36798d7ecca32dbb7eb9d411fbcbf7ca61"
+    },
+    "src/look/parts/opposite.ts": {
+      "prior": null,
+      "current": "1b5627ff49a89eda9df540590312eaa9fea917a6"
+    },
+    "src/look/parts/resident.ts": {
+      "prior": null,
+      "current": "3c268ee00e651d1685430689b4c62d08be636c00"
+    },
+    "src/look/street/dress.ts": {
+      "prior": "cb52175739b60fb85b2a096db7a36bae1ebfe43e",
+      "current": "4f239af4470c04e85007ab75185ec7c6bd3563d2"
+    },
+    "src/look/light/air.ts": {
+      "prior": "d51cfad8578605a5d759880ce12570574b59e0e1",
+      "current": "ab7b115190145f19ff98d49d8f15068f0f06eb22"
+    },
+    "src/draw/shade-turns.ts": {
+      "prior": "58095af319bc6c4abf804f03ae46533062f15d0b",
+      "current": "0ad61e972a2942be682687442b7f1d3e1b56936d"
+    },
+    "src/zone/city/dress.ts": {
+      "prior": "cd7e536f5a6b67640599abcd0dca8a4b0a5886ce",
+      "current": "92c42f3961e75c96edc0f27259354cceb1cc7823"
+    },
+    "src/page/cells.ts": {
+      "prior": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "current": "4b15788d97c914f74a82de52eeeba9ff78e65f1c"
+    },
+    "src/page/draw.ts": {
+      "prior": "37f747ea29b4236e3764b923012c874ec3eb0bbb",
+      "current": "37f747ea29b4236e3764b923012c874ec3eb0bbb"
+    },
+    "src/far/far.ts": {
+      "prior": "59823e07755a36d6e05262254fc996d0ec982b93",
+      "current": "59823e07755a36d6e05262254fc996d0ec982b93"
+    },
+    "pages/city/day.ts": {
+      "prior": "2922cf0b578234899e839adfb9f782ae9942090f",
+      "current": "2922cf0b578234899e839adfb9f782ae9942090f"
+    },
+    "pages/city/look.ts": {
+      "prior": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+      "current": "18a418ed33cf5966ff3477b042d6a9d2817814aa"
+    },
+    "pages/city/facade.ts": {
+      "prior": "3ca591359592db25027c765f98dc33ee7d4dbf6f",
+      "current": "3ca591359592db25027c765f98dc33ee7d4dbf6f"
+    },
+    "src/zone/city/stream.ts": {
+      "prior": "73b5cd1821ff6af9c57c6b01fa75d8db9615d37b",
+      "current": "73b5cd1821ff6af9c57c6b01fa75d8db9615d37b"
+    },
+    "tools/media/shots/zone.js": {
+      "prior": "8e6ab22f8cfe1dfb61479e97796bfd282e9941cd",
+      "current": "8e6ab22f8cfe1dfb61479e97796bfd282e9941cd"
+    },
+    "tools/media/shots/golden.js": {
+      "prior": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "current": "b58b4ad8152d158dacdd88430c3fa15651295e01"
+    },
+    "src/actors/camera.ts": {
+      "prior": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "current": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a"
+    },
+    "src/core/physics.ts": {
+      "prior": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "current": "22f5387fefb5d583efd43abebd3915bf70e04d74"
+    }
+  },
+  "sourceAuditNotes": [
+    "Upstream main changes include actual game glass position, pressed frames, neighbour resident baked atlas, reflections projected from 20 outward views, shared shadow material, recorded silver/darkroom captures. Not H16 changes.",
+    "Actual source compiled native renderer dependencies validated in component receipts; no full game here.",
+    "Prior original 68 source route map and current native exact target records independently rejoined; new recorded camera views advisory due no player origin."
+  ]
+}

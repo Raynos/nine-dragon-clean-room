@@ -1,0 +1,70 @@
+{
+  "source": "inspection/residual-2596",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "inspection/residual-2596",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "cloud-gardens/pool",
+    "feet": {
+      "x": 237.1,
+      "y": 422.05,
+      "z": -45.35
+    },
+    "headingDegrees": 225,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 7.0685834705770345,
+    "eyes": [
+      241.7621290582049,
+      424.38948499891103,
+      -41.56468335046641
+    ],
+    "target": [
+      203.37925443653216,
+      412.8711031988245,
+      -189.16394879620205
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "7,6,3"
+    ],
+    "stockSolids": 868,
+    "fov": 29,
+    "sourceEye": "zone/still-pool"
+  },
+  "eye": [
+    241.7621290582049,
+    424.38948499891103,
+    -41.56468335046641
+  ],
+  "at": [
+    203.37925443653216,
+    412.8711031988245,
+    -189.16394879620205
+  ],
+  "fov": 29,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 168,
+  "vertices": 336,
+  "cells": 2,
+  "nearTarget": 0,
+  "farTarget": 44,
+  "nativeInfo": {
+    "source": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored zone/still-pool source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

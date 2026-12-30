@@ -1,0 +1,1484 @@
+{
+  "source": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+  "geometryOwners": 46,
+  "provisionalNativePackingEligible": 46,
+  "heldForNativePaintSemantics": 0,
+  "positions": 282138,
+  "triangles": 94046,
+  "scope": "Provisional typed-array offsets; prior source-specific opaque native standing-phase policy, fresh H16 native adapter and runtime GPU proof required. No integration.",
+  "admission": [
+    {
+      "group": "5060",
+      "piece": "50248",
+      "cell": "7,5,3",
+      "center": [
+        218.117,
+        354.375,
+        -45.276
+      ],
+      "half": [
+        0.5,
+        8.125,
+        1.755
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7100440565074639,
+        "z": 0,
+        "w": 0.7041572536148621
+      },
+      "paint": {
+        "as": 16,
+        "tint": 11
+      },
+      "nativeHash": "89783631857b57662bed2ab49e121d60dd5bd7cb919c19747b27f8e1967ec23c",
+      "candidateTriangles": 1848,
+      "candidateVertices": 5544,
+      "positionScalarOffset": 0,
+      "indexScalarOffset": 0,
+      "linearColorScalarOffset": 0,
+      "triangleOffset": 0
+    },
+    {
+      "group": "5060",
+      "piece": "50249",
+      "cell": "7,5,3",
+      "center": [
+        218.492,
+        370.625,
+        -45.279
+      ],
+      "half": [
+        0.5,
+        8.125,
+        2.13
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7100440565074639,
+        "z": 0,
+        "w": 0.7041572536148621
+      },
+      "paint": {
+        "as": 16,
+        "tint": 11
+      },
+      "nativeHash": "2c0db4684c22428621cad2f24bb952e38b74ce3355b817404b26d80905d2c8bf",
+      "candidateTriangles": 1296,
+      "candidateVertices": 3888,
+      "positionScalarOffset": 16632,
+      "indexScalarOffset": 5544,
+      "linearColorScalarOffset": 22176,
+      "triangleOffset": 1848
+    },
+    {
+      "group": "5060",
+      "piece": "50247",
+      "cell": "7,5,3",
+      "center": [
+        217.367,
+        337.875,
+        -45.27
+      ],
+      "half": [
+        0.5,
+        8.375,
+        1.005
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7100440565074639,
+        "z": 0,
+        "w": 0.7041572536148621
+      },
+      "paint": {
+        "as": 16,
+        "tint": 11
+      },
+      "nativeHash": "848f3e22e67d2fe3cdbea58a20de27cfd97edd3325a653c639696cc78e9b60d5",
+      "candidateTriangles": 784,
+      "candidateVertices": 2352,
+      "positionScalarOffset": 28296,
+      "indexScalarOffset": 9432,
+      "linearColorScalarOffset": 37728,
+      "triangleOffset": 3144
+    },
+    {
+      "group": "5060",
+      "piece": "50237",
+      "cell": "7,5,3",
+      "center": [
+        217.397,
+        337.875,
+        -41.701
+      ],
+      "half": [
+        0.5,
+        8.375,
+        1.005
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7100440565074639,
+        "z": 0,
+        "w": 0.7041572536148621
+      },
+      "paint": {
+        "as": 16,
+        "tint": 11
+      },
+      "nativeHash": "23421ee2153f0b60e86081f1f6ddeeed85526e40ec1989de655d57263f0bfad8",
+      "candidateTriangles": 784,
+      "candidateVertices": 2352,
+      "positionScalarOffset": 35352,
+      "indexScalarOffset": 11784,
+      "linearColorScalarOffset": 47136,
+      "triangleOffset": 3928
+    },
+    {
+      "group": "627",
+      "piece": "42240",
+      "cell": "5,3,5",
+      "center": [
+        124.251,
+        224.5,
+        96.836
+      ],
+      "half": [
+        4.4555,
+        2.5,
+        1.773
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9987954562051724,
+        "z": 0,
+        "w": -0.04906767432741801
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "a8d6edc91f620ee6edc8574ae81b5972d41eb1e754771b1a1c6cf7746bdc3a22",
+      "candidateTriangles": 1920,
+      "candidateVertices": 5760,
+      "positionScalarOffset": 42408,
+      "indexScalarOffset": 14136,
+      "linearColorScalarOffset": 56544,
+      "triangleOffset": 4712
+    },
+    {
+      "group": "627",
+      "piece": "41612",
+      "cell": "5,2,5",
+      "center": [
+        81.516,
+        152.5,
+        119.43
+      ],
+      "half": [
+        4.5075,
+        2.5,
+        2.036
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8577286100002721,
+        "z": 0,
+        "w": 0.5141027441932217
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "808975f6f9cc262a4e182dfc902524279d385b74a0d042d4a518bda888f61596",
+      "candidateTriangles": 1920,
+      "candidateVertices": 5760,
+      "positionScalarOffset": 59688,
+      "indexScalarOffset": 19896,
+      "linearColorScalarOffset": 79584,
+      "triangleOffset": 6632
+    },
+    {
+      "group": "627",
+      "piece": "41642",
+      "cell": "5,3,5",
+      "center": [
+        81.665,
+        198.5,
+        119.509
+      ],
+      "half": [
+        4.474,
+        2.5,
+        1.868
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8577286100002721,
+        "z": 0,
+        "w": 0.5141027441932217
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "a98ca48cfa8b4c3a0efc4f565b2b7792f4206eb2afd10336f095d69f9fd53e61",
+      "candidateTriangles": 1920,
+      "candidateVertices": 5760,
+      "positionScalarOffset": 76968,
+      "indexScalarOffset": 25656,
+      "linearColorScalarOffset": 102624,
+      "triangleOffset": 8552
+    },
+    {
+      "group": "627",
+      "piece": "41500",
+      "cell": "5,2,5",
+      "center": [
+        78.243,
+        152.5,
+        127.333
+      ],
+      "half": [
+        4.5075,
+        2.5,
+        2.036
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8032075314806449,
+        "z": 0,
+        "w": 0.5956993044924334
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "dab2bcd8128d917b2f99b04f301706ed120be5c040a1514297fac3a4dd1a8584",
+      "candidateTriangles": 1920,
+      "candidateVertices": 5760,
+      "positionScalarOffset": 94248,
+      "indexScalarOffset": 31416,
+      "linearColorScalarOffset": 125664,
+      "triangleOffset": 10472
+    },
+    {
+      "group": "627",
+      "piece": "41401",
+      "cell": "5,2,6",
+      "center": [
+        76.574,
+        152.5,
+        135.723
+      ],
+      "half": [
+        4.5075,
+        2.5,
+        2.036
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7409511253549591,
+        "z": 0,
+        "w": 0.6715589548470184
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "8e1bd87eddb2c6c1a05c8dccc7aa26be045d54f6a7d3062e976642d13f63a773",
+      "candidateTriangles": 1920,
+      "candidateVertices": 5760,
+      "positionScalarOffset": 111528,
+      "indexScalarOffset": 37176,
+      "linearColorScalarOffset": 148704,
+      "triangleOffset": 12392
+    },
+    {
+      "group": "627",
+      "piece": "41584",
+      "cell": "5,1,5",
+      "center": [
+        81.365,
+        105.5,
+        119.349
+      ],
+      "half": [
+        4.541,
+        2.5,
+        2.208
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8577286100002721,
+        "z": 0,
+        "w": 0.5141027441932217
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "44495bdcd363f1db79b0cd4d838024a67476d0129c765bdc7d758985a648a757",
+      "candidateTriangles": 1920,
+      "candidateVertices": 5760,
+      "positionScalarOffset": 128808,
+      "indexScalarOffset": 42936,
+      "linearColorScalarOffset": 171744,
+      "triangleOffset": 14312
+    },
+    {
+      "group": "627",
+      "piece": "41472",
+      "cell": "5,1,5",
+      "center": [
+        78.078,
+        105.5,
+        127.283
+      ],
+      "half": [
+        4.541,
+        2.5,
+        2.208
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8032075314806449,
+        "z": 0,
+        "w": 0.5956993044924334
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "429a836fde73e1143cd47e138be569006519184f2a990d46d18140076688a96b",
+      "candidateTriangles": 1920,
+      "candidateVertices": 5760,
+      "positionScalarOffset": 146088,
+      "indexScalarOffset": 48696,
+      "linearColorScalarOffset": 194784,
+      "triangleOffset": 16232
+    },
+    {
+      "group": "627",
+      "piece": "41373",
+      "cell": "5,1,6",
+      "center": [
+        76.403,
+        105.5,
+        135.706
+      ],
+      "half": [
+        4.541,
+        2.5,
+        2.208
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7409511253549591,
+        "z": 0,
+        "w": 0.6715589548470184
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "5dfa9dca2c714e3cc5bcaa8f5194752e80da62285238b9d724ea71b5275a6545",
+      "candidateTriangles": 1920,
+      "candidateVertices": 5760,
+      "positionScalarOffset": 163368,
+      "indexScalarOffset": 54456,
+      "linearColorScalarOffset": 217824,
+      "triangleOffset": 18152
+    },
+    {
+      "group": "627",
+      "piece": "42289",
+      "cell": "6,2,5",
+      "center": [
+        132.667,
+        152.5,
+        98.243
+      ],
+      "half": [
+        4.5075,
+        2.5,
+        2.036
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.989176509964781,
+        "z": 0,
+        "w": -0.14673047445536164
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "d8c037354085b73cdb940b2dc02d18004782df5e15766010e7f57f4803042bda",
+      "candidateTriangles": 1920,
+      "candidateVertices": 5760,
+      "positionScalarOffset": 180648,
+      "indexScalarOffset": 60216,
+      "linearColorScalarOffset": 240864,
+      "triangleOffset": 20072
+    },
+    {
+      "group": "2581",
+      "piece": "21259",
+      "cell": "6,4,0",
+      "center": [
+        160.041,
+        318.25,
+        -194.846
+      ],
+      "half": [
+        1.7,
+        9.25,
+        1.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "0f2ed7bbe67ef82fe638118bc78fc07c8f287a6f7bb32f980a09f63ce0da3a43",
+      "candidateTriangles": 1584,
+      "candidateVertices": 4752,
+      "positionScalarOffset": 197928,
+      "indexScalarOffset": 65976,
+      "linearColorScalarOffset": 263904,
+      "triangleOffset": 21992
+    },
+    {
+      "group": "2581",
+      "piece": "21253",
+      "cell": "6,4,1",
+      "center": [
+        159.501,
+        318.25,
+        -173.652
+      ],
+      "half": [
+        1.7,
+        9.25,
+        1.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "12c475c3497e4c6404f48065584c68b75a0302c9438be1741dad87c1751f7ccf",
+      "candidateTriangles": 1584,
+      "candidateVertices": 4752,
+      "positionScalarOffset": 212184,
+      "indexScalarOffset": 70728,
+      "linearColorScalarOffset": 282912,
+      "triangleOffset": 23576
+    },
+    {
+      "group": "2581",
+      "piece": "21256",
+      "cell": "6,4,1",
+      "center": [
+        159.771,
+        318.25,
+        -184.249
+      ],
+      "half": [
+        1.7,
+        9.25,
+        1.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "9cb12b00baae8b390479d567dd5498ebc60e6d8f233bdff542c9bf47e44f5219",
+      "candidateTriangles": 1584,
+      "candidateVertices": 4752,
+      "positionScalarOffset": 226440,
+      "indexScalarOffset": 75480,
+      "linearColorScalarOffset": 301920,
+      "triangleOffset": 25160
+    },
+    {
+      "group": "296",
+      "piece": "2929",
+      "cell": "2,3,6",
+      "center": [
+        -97.805,
+        233.283,
+        138.148
+      ],
+      "half": [
+        1.0605,
+        9.0165,
+        1.0605
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8992449798624307,
+        "z": 0,
+        "w": 0.43744538652523995
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "90cace30f11f0f153a5114df25d192d1d05d65367e1b81f0a69ff410808e1c52",
+      "candidateTriangles": 1584,
+      "candidateVertices": 4752,
+      "positionScalarOffset": 240696,
+      "indexScalarOffset": 80232,
+      "linearColorScalarOffset": 320928,
+      "triangleOffset": 26744
+    },
+    {
+      "group": "296",
+      "piece": "2932",
+      "cell": "2,3,6",
+      "center": [
+        -103.608,
+        233.283,
+        145.543
+      ],
+      "half": [
+        1.0605,
+        9.0165,
+        1.0605
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8992449798624307,
+        "z": 0,
+        "w": 0.43744538652523995
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "b4a3cf7220f831bcddd37f966490a11d4f0553ba5de87353b59b842ed779bbfb",
+      "candidateTriangles": 1584,
+      "candidateVertices": 4752,
+      "positionScalarOffset": 254952,
+      "indexScalarOffset": 84984,
+      "linearColorScalarOffset": 339936,
+      "triangleOffset": 28328
+    },
+    {
+      "group": "296",
+      "piece": "2931",
+      "cell": "2,3,6",
+      "center": [
+        -103.608,
+        215.2,
+        145.543
+      ],
+      "half": [
+        1.1815,
+        9.0665,
+        1.1815
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8992449798624307,
+        "z": 0,
+        "w": 0.43744538652523995
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "9fddac23bbcf17256c4e383bbaba6b494543e6828349fb289b850e775309071a",
+      "candidateTriangles": 1584,
+      "candidateVertices": 4752,
+      "positionScalarOffset": 269208,
+      "indexScalarOffset": 89736,
+      "linearColorScalarOffset": 358944,
+      "triangleOffset": 29912
+    },
+    {
+      "group": "296",
+      "piece": "2928",
+      "cell": "2,3,6",
+      "center": [
+        -97.805,
+        215.2,
+        138.148
+      ],
+      "half": [
+        1.1815,
+        9.0665,
+        1.1815
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8992449798624307,
+        "z": 0,
+        "w": 0.43744538652523995
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "c48f7599f60ab22a8d7b6935d8b4e9d0bbda9a085bd69b068d86bc4948c6e26c",
+      "candidateTriangles": 1584,
+      "candidateVertices": 4752,
+      "positionScalarOffset": 283464,
+      "indexScalarOffset": 94488,
+      "linearColorScalarOffset": 377952,
+      "triangleOffset": 31496
+    },
+    {
+      "group": "5060",
+      "piece": "50253",
+      "cell": "7,5,3",
+      "center": [
+        214.328,
+        329.755,
+        -38.476
+      ],
+      "half": [
+        2.71,
+        0.255,
+        4.4
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7100440565074639,
+        "z": 0,
+        "w": 0.7041572536148621
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "192b700b8b5dc3ad2c21a39c63c220b2ecf8537cbaac14a05be0068fe90bda08",
+      "candidateTriangles": 1200,
+      "candidateVertices": 3600,
+      "positionScalarOffset": 297720,
+      "indexScalarOffset": 99240,
+      "linearColorScalarOffset": 396960,
+      "triangleOffset": 33080
+    },
+    {
+      "group": "627",
+      "piece": "41570",
+      "cell": "5,2,5",
+      "center": [
+        74.243,
+        169.75,
+        126.12
+      ],
+      "half": [
+        4.951,
+        0.25,
+        2.35
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8032075314806449,
+        "z": 0,
+        "w": 0.5956993044924334
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "b94d52af36042706f518b4ce4c46818e0180b63b2ebf1449c8268022c9c5b177",
+      "candidateTriangles": 1838,
+      "candidateVertices": 5514,
+      "positionScalarOffset": 308520,
+      "indexScalarOffset": 102840,
+      "linearColorScalarOffset": 411360,
+      "triangleOffset": 34280
+    },
+    {
+      "group": "627",
+      "piece": "41672",
+      "cell": "5,2,5",
+      "center": [
+        77.83,
+        169.75,
+        117.46
+      ],
+      "half": [
+        4.951,
+        0.25,
+        2.35
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8577286100002721,
+        "z": 0,
+        "w": 0.5141027441932217
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "378fc0aedc2f782b8d67f60732bd88b3544abcd33de6bd499045ce46613f00f3",
+      "candidateTriangles": 1838,
+      "candidateVertices": 5514,
+      "positionScalarOffset": 325062,
+      "indexScalarOffset": 108354,
+      "linearColorScalarOffset": 433416,
+      "triangleOffset": 36118
+    },
+    {
+      "group": "2539",
+      "piece": "20661",
+      "cell": "1,5,0",
+      "center": [
+        -143.134,
+        331.85,
+        -194.093
+      ],
+      "half": [
+        3,
+        0.25,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6935904443510681,
+        "z": 0,
+        "w": 0.7203695548153656
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "7b8a37f7620ba8311899d4a7919ce65e87562f6950f7c5e1fd26939602115e68",
+      "candidateTriangles": 1750,
+      "candidateVertices": 5250,
+      "positionScalarOffset": 341604,
+      "indexScalarOffset": 113868,
+      "linearColorScalarOffset": 455472,
+      "triangleOffset": 37956
+    },
+    {
+      "group": "2538",
+      "piece": "20658",
+      "cell": "1,5,0",
+      "center": [
+        -143.364,
+        331.85,
+        -199.642
+      ],
+      "half": [
+        3,
+        0.25,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6909328820214983,
+        "z": 0,
+        "w": 0.7229189114565107
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "4ec4c2cc90c76d32b28852607d386af5c5b010df1a0952b7e2632d7250a34ca0",
+      "candidateTriangles": 1750,
+      "candidateVertices": 5250,
+      "positionScalarOffset": 357354,
+      "indexScalarOffset": 119118,
+      "linearColorScalarOffset": 476472,
+      "triangleOffset": 39706
+    },
+    {
+      "group": "2537",
+      "piece": "20655",
+      "cell": "1,5,0",
+      "center": [
+        -143.943,
+        331.85,
+        -209.474
+      ],
+      "half": [
+        3,
+        0.25,
+        4.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6780057348426141,
+        "z": 0,
+        "w": 0.7350566124595621
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "f6b0c119f1071bca32b0721173d7539b6452401f12b616a43ff4a5c15ad3e1b7",
+      "candidateTriangles": 1750,
+      "candidateVertices": 5250,
+      "positionScalarOffset": 373104,
+      "indexScalarOffset": 124368,
+      "linearColorScalarOffset": 497472,
+      "triangleOffset": 41456
+    },
+    {
+      "group": "1665",
+      "piece": "15474",
+      "cell": "2,1,2",
+      "center": [
+        -76.44,
+        76.6,
+        -82.356
+      ],
+      "half": [
+        3.341,
+        0.4,
+        6.04
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7433666767245954,
+        "z": 0,
+        "w": 0.6688841334158188
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "4133319eb95d4456f63784ced669c9d8b796e639136a47b42878e2ceff79f0f3",
+      "candidateTriangles": 1548,
+      "candidateVertices": 4644,
+      "positionScalarOffset": 388854,
+      "indexScalarOffset": 129618,
+      "linearColorScalarOffset": 518472,
+      "triangleOffset": 43206
+    },
+    {
+      "group": "1665",
+      "piece": "15498",
+      "cell": "2,1,2",
+      "center": [
+        -77.239,
+        76.6,
+        -76.015
+      ],
+      "half": [
+        3.3415,
+        0.4,
+        6.04
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7565101629511645,
+        "z": 0,
+        "w": 0.6539819365636964
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "8937f9263057e9abf92f2330080517db604fb7cf168fa1a2a2b335771c08e23d",
+      "candidateTriangles": 1548,
+      "candidateVertices": 4644,
+      "positionScalarOffset": 402786,
+      "indexScalarOffset": 134262,
+      "linearColorScalarOffset": 537048,
+      "triangleOffset": 44754
+    },
+    {
+      "group": "1665",
+      "piece": "15456",
+      "cell": "2,1,2",
+      "center": [
+        -75.88,
+        76.6,
+        -88.71
+      ],
+      "half": [
+        3.302,
+        0.4,
+        6.04
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7314846224256293,
+        "z": 0,
+        "w": 0.6818579376635829
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "38671b76fef7f103bd3c5475782678a3afb366dd2069e045c404550e51ad30bb",
+      "candidateTriangles": 1548,
+      "candidateVertices": 4644,
+      "positionScalarOffset": 416718,
+      "indexScalarOffset": 138906,
+      "linearColorScalarOffset": 555624,
+      "triangleOffset": 46302
+    },
+    {
+      "group": "295",
+      "piece": "2926",
+      "cell": "0,3,6",
+      "center": [
+        -204.219,
+        249.555,
+        140.449
+      ],
+      "half": [
+        4,
+        0.455,
+        8.85
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7805504309275109,
+        "z": 0,
+        "w": 0.6250928129317094
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "499bcf469331405832476fe05423a56cbca212a5c468da518c508a309e6d5c1d",
+      "candidateTriangles": 3724,
+      "candidateVertices": 11172,
+      "positionScalarOffset": 430650,
+      "indexScalarOffset": 143550,
+      "linearColorScalarOffset": 574200,
+      "triangleOffset": 47850
+    },
+    {
+      "group": "2645",
+      "piece": "21884",
+      "cell": "0,3,7",
+      "center": [
+        -238.628,
+        248.905,
+        207.519
+      ],
+      "half": [
+        3.9,
+        1.105,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7235878496756959,
+        "z": 0,
+        "w": 0.6902322969853718
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "d48ef793e2223014f8cd84bd91d5cfab226e7cc7db0bb83ab6df0e6f6950309b",
+      "candidateTriangles": 1618,
+      "candidateVertices": 4854,
+      "positionScalarOffset": 464166,
+      "indexScalarOffset": 154722,
+      "linearColorScalarOffset": 618888,
+      "triangleOffset": 51574
+    },
+    {
+      "group": "2684",
+      "piece": "22499",
+      "cell": "7,5,4",
+      "center": [
+        224.463,
+        328.905,
+        20.941
+      ],
+      "half": [
+        7.4,
+        1.105,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9096352909439566,
+        "z": 0,
+        "w": 0.4154077965918592
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "59923ae24dd3a154ff8886f3dcb08e2979fbcc923ef3dc7beb8cf2d3de2607c0",
+      "candidateTriangles": 3022,
+      "candidateVertices": 9066,
+      "positionScalarOffset": 478728,
+      "indexScalarOffset": 159576,
+      "linearColorScalarOffset": 638304,
+      "triangleOffset": 53192
+    },
+    {
+      "group": "2647",
+      "piece": "21888",
+      "cell": "0,3,7",
+      "center": [
+        -239.982,
+        248.905,
+        232.222
+      ],
+      "half": [
+        7.4,
+        1.105,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7109406399198428,
+        "z": 0,
+        "w": 0.703252022044988
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "ebd0735467049b06537ce64f30c4ccbb393b8cba5c65adaa5546ce7f41e498fe",
+      "candidateTriangles": 3022,
+      "candidateVertices": 9066,
+      "positionScalarOffset": 505926,
+      "indexScalarOffset": 168642,
+      "linearColorScalarOffset": 674568,
+      "triangleOffset": 56214
+    },
+    {
+      "group": "2581",
+      "piece": "21260",
+      "cell": "6,5,1",
+      "center": [
+        149.174,
+        329.05,
+        -184.519
+      ],
+      "half": [
+        13.5,
+        1.55,
+        13.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "f401af71409fdfd2ff632d9653d53b955a3d32519132902c055d714aa293e5a0",
+      "candidateTriangles": 7990,
+      "candidateVertices": 23970,
+      "positionScalarOffset": 533124,
+      "indexScalarOffset": 177708,
+      "linearColorScalarOffset": 710832,
+      "triangleOffset": 59236
+    },
+    {
+      "group": "2595",
+      "piece": "21349",
+      "cell": "6,5,0",
+      "center": [
+        186.014,
+        378.55,
+        -220.844
+      ],
+      "half": [
+        2.55,
+        16.55,
+        3
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6467032533710749,
+        "z": 0,
+        "w": 0.7627417007606621
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "a4d73c0861cfd9e411ccaa2b1a2ebd1e8c496964762389302ef6b380e5133af4",
+      "candidateTriangles": 2200,
+      "candidateVertices": 6600,
+      "positionScalarOffset": 605034,
+      "indexScalarOffset": 201678,
+      "linearColorScalarOffset": 806712,
+      "triangleOffset": 67226
+    },
+    {
+      "group": "2581",
+      "piece": "21258",
+      "cell": "6,4,0",
+      "center": [
+        149.444,
+        306.25,
+        -195.115
+      ],
+      "half": [
+        1.7,
+        21.25,
+        1.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "296fbf35707d9999447b1af5cd3c78d412b88ffb92f30fb1a93c17fa0b659cb9",
+      "candidateTriangles": 2552,
+      "candidateVertices": 7656,
+      "positionScalarOffset": 624834,
+      "indexScalarOffset": 208278,
+      "linearColorScalarOffset": 833112,
+      "triangleOffset": 69426
+    },
+    {
+      "group": "2581",
+      "piece": "21252",
+      "cell": "6,4,1",
+      "center": [
+        148.904,
+        306.25,
+        -173.922
+      ],
+      "half": [
+        1.7,
+        21.25,
+        1.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "07db603c9e98a737829b1e3433e5ffcb4c9f5e4a3079a47803018d80d14eefe7",
+      "candidateTriangles": 2552,
+      "candidateVertices": 7656,
+      "positionScalarOffset": 647802,
+      "indexScalarOffset": 215934,
+      "linearColorScalarOffset": 863736,
+      "triangleOffset": 71978
+    },
+    {
+      "group": "2581",
+      "piece": "21255",
+      "cell": "6,4,1",
+      "center": [
+        149.174,
+        306.25,
+        -184.519
+      ],
+      "half": [
+        1.7,
+        21.25,
+        1.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "1dfff1309a2116a9b87dab8289c5a5fdcdc8029704a51d0ba722e64c900d4791",
+      "candidateTriangles": 2552,
+      "candidateVertices": 7656,
+      "positionScalarOffset": 670770,
+      "indexScalarOffset": 223590,
+      "linearColorScalarOffset": 894360,
+      "triangleOffset": 74530
+    },
+    {
+      "group": "2581",
+      "piece": "21257",
+      "cell": "6,4,0",
+      "center": [
+        138.848,
+        306.25,
+        -195.385
+      ],
+      "half": [
+        1.7,
+        21.25,
+        1.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "7cdbec6b611e99287793eaa9be55b722dae340516854566baee7d25ec409f6ff",
+      "candidateTriangles": 2552,
+      "candidateVertices": 7656,
+      "positionScalarOffset": 693738,
+      "indexScalarOffset": 231246,
+      "linearColorScalarOffset": 924984,
+      "triangleOffset": 77082
+    },
+    {
+      "group": "2581",
+      "piece": "21254",
+      "cell": "6,4,1",
+      "center": [
+        138.578,
+        306.25,
+        -184.789
+      ],
+      "half": [
+        1.7,
+        21.25,
+        1.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "nativeHash": "57d6ad3e9c17cecfa6d5324a11d894a08a4c682b03b3f5348021b561bf31f55e",
+      "candidateTriangles": 2552,
+      "candidateVertices": 7656,
+      "positionScalarOffset": 716706,
+      "indexScalarOffset": 238902,
+      "linearColorScalarOffset": 955608,
+      "triangleOffset": 79634
+    },
+    {
+      "group": "2595",
+      "piece": "21359",
+      "cell": "6,6,0",
+      "center": [
+        183.661,
+        402.975,
+        -215.303
+      ],
+      "half": [
+        3.057,
+        0.875,
+        5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6574147013799164,
+        "z": 0,
+        "w": 0.7535289711813046
+      },
+      "paint": {
+        "as": 16,
+        "tint": 74
+      },
+      "nativeHash": "06f0c8bffde5c453139554f07ca91fb32832efa84ef77fae9660f658e676c5a2",
+      "candidateTriangles": 890,
+      "candidateVertices": 2670,
+      "positionScalarOffset": 739674,
+      "indexScalarOffset": 246558,
+      "linearColorScalarOffset": 986232,
+      "triangleOffset": 82186
+    },
+    {
+      "group": "2595",
+      "piece": "21370",
+      "cell": "6,6,0",
+      "center": [
+        181.936,
+        402.975,
+        -209.939
+      ],
+      "half": [
+        3.2245,
+        0.875,
+        5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6691241211713678,
+        "z": 0,
+        "w": 0.7431506647152007
+      },
+      "paint": {
+        "as": 16,
+        "tint": 74
+      },
+      "nativeHash": "3502c3c7d6ad23c5d59f85d446ba6ed202e1e11ef8b0c28609dd11900a8e680a",
+      "candidateTriangles": 890,
+      "candidateVertices": 2670,
+      "positionScalarOffset": 747684,
+      "indexScalarOffset": 249228,
+      "linearColorScalarOffset": 996912,
+      "triangleOffset": 83076
+    },
+    {
+      "group": "296",
+      "piece": "2933",
+      "cell": "2,3,6",
+      "center": [
+        -100.706,
+        243.4,
+        141.846
+      ],
+      "half": [
+        6.4,
+        1.1,
+        2.4
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8992449798624307,
+        "z": 0,
+        "w": 0.43744538652523995
+      },
+      "paint": {
+        "as": 19,
+        "tint": 109
+      },
+      "nativeHash": "ff5f19dfcc412db5aca693ebf183d433d18979f7205595b604d66e630c51e7c3",
+      "candidateTriangles": 1150,
+      "candidateVertices": 3450,
+      "positionScalarOffset": 755694,
+      "indexScalarOffset": 251898,
+      "linearColorScalarOffset": 1007592,
+      "triangleOffset": 83966
+    },
+    {
+      "group": "296",
+      "piece": "2934",
+      "cell": "2,3,6",
+      "center": [
+        -100.706,
+        220.7,
+        141.846
+      ],
+      "half": [
+        6.4,
+        1.3,
+        1.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8992449798624307,
+        "z": 0,
+        "w": 0.43744538652523995
+      },
+      "paint": {
+        "as": 19,
+        "tint": 109
+      },
+      "nativeHash": "a88fac701605616d879ec01c3c276c652acefe6c52a0166fbbf83ccad2547b2a",
+      "candidateTriangles": 1150,
+      "candidateVertices": 3450,
+      "positionScalarOffset": 766044,
+      "indexScalarOffset": 255348,
+      "linearColorScalarOffset": 1021392,
+      "triangleOffset": 85116
+    },
+    {
+      "group": "2581",
+      "piece": "21288",
+      "cell": "6,6,1",
+      "center": [
+        141.277,
+        440.3,
+        -184.72
+      ],
+      "half": [
+        13.5,
+        0.3,
+        5.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "6711d1e0eb1e2532e5e1bc7eddc09e947c75d215f74ef2c6cc8dbbee08e3b6df",
+      "candidateTriangles": 3890,
+      "candidateVertices": 11670,
+      "positionScalarOffset": 776394,
+      "indexScalarOffset": 258798,
+      "linearColorScalarOffset": 1035192,
+      "triangleOffset": 86266
+    },
+    {
+      "group": "2581",
+      "piece": "21289",
+      "cell": "6,7,1",
+      "center": [
+        157.072,
+        457.3,
+        -184.318
+      ],
+      "half": [
+        13.5,
+        0.3,
+        5.7
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6980467026329249,
+        "z": 0,
+        "w": 0.716052233390345
+      },
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "nativeHash": "c37e75ba20479ca96db257b217812c778c55f0ade0e363f4cadc9461e237867e",
+      "candidateTriangles": 3890,
+      "candidateVertices": 11670,
+      "positionScalarOffset": 811404,
+      "indexScalarOffset": 270468,
+      "linearColorScalarOffset": 1081872,
+      "triangleOffset": 90156
+    }
+  ],
+  "held": []
+}

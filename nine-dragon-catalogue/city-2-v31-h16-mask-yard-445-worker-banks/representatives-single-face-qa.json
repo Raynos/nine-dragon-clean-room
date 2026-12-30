@@ -1,0 +1,354 @@
+[
+  {
+    "file": "10-mask-yard-upper-crown-house.glb",
+    "faceId": 1,
+    "source": {
+      "piece": "32645",
+      "row": 281049,
+      "activePieceIndex": 32472,
+      "group": "445",
+      "cell": "3,3,3",
+      "center": [
+        -18.971,
+        217.25,
+        -35.234
+      ],
+      "half": [
+        3.748,
+        6.25,
+        1.9625
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.970031253194544,
+        "z": 0,
+        "w": 0.24298017990326398
+      },
+      "face": 1,
+      "paint": {
+        "as": 68,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "a9e02d4f988f41affb3d6ed24726573cb137cae91e1da190e26a39278859e2ba",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 30
+    },
+    "design": "10-mask-yard-upper-crown-house",
+    "triangles": 34,
+    "vertices": 102,
+    "sha256": "8978e29cb979ea5c58e00e589192833fadc190eb6fc670783ce42ca86fa9894e"
+  },
+  {
+    "file": "05-mask-yard-radial-gallery-pier.glb",
+    "faceId": 28,
+    "source": {
+      "piece": "30732",
+      "row": 279092,
+      "activePieceIndex": 30560,
+      "group": "445",
+      "cell": "4,2,4",
+      "center": [
+        44.863,
+        162.76,
+        4
+      ],
+      "half": [
+        0.668,
+        2.76,
+        4.2625
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "d45e83303b160255b4c09b377004216aa349c361823d9dccacabe8b7d668c703",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 9
+    },
+    "design": "05-mask-yard-radial-gallery-pier",
+    "triangles": 50,
+    "vertices": 150,
+    "sha256": "dc44a7327ac4af02f8140b8f7f3e61f0b6eb043f602ecd59b601fe9012b89e65"
+  },
+  {
+    "file": "06-mask-yard-radial-crown-pier.glb",
+    "faceId": 32,
+    "source": {
+      "piece": "30733",
+      "row": 279093,
+      "activePieceIndex": 30561,
+      "group": "445",
+      "cell": "4,2,4",
+      "center": [
+        44.863,
+        171.76,
+        4
+      ],
+      "half": [
+        0.656,
+        6.24,
+        4.2625
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "a4ca8c474871131ae5e18f17729273448c29d1cec2185fd25eabcad9c5862868",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 208
+    },
+    "design": "06-mask-yard-radial-crown-pier",
+    "triangles": 226,
+    "vertices": 678,
+    "sha256": "7499ed44ab76e27ea9e2bff31adc93773d39a34e69f868deaabb36aaadbec736"
+  },
+  {
+    "file": "02-mask-yard-arc-lower-rainscreen.glb",
+    "faceId": 79,
+    "source": {
+      "piece": "30988",
+      "row": 279348,
+      "activePieceIndex": 30816,
+      "group": "445",
+      "cell": "4,2,4",
+      "center": [
+        39.508,
+        152.76,
+        34.782
+      ],
+      "half": [
+        4.9785,
+        7.24,
+        1.9225
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.4275550934302821,
+        "z": 0,
+        "w": 0.9039892931234433
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "de53ac00511a4eec9146e6b7f8b5897a739d406d291f85c53d755c4602f41370",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 194
+    },
+    "design": "02-mask-yard-arc-lower-rainscreen",
+    "triangles": 194,
+    "vertices": 582,
+    "sha256": "d02adfeb5e65af2b2e5e95cfe3372700e40ea9005cdb7c35d321726c95603f52"
+  },
+  {
+    "file": "03-mask-yard-arc-gallery-fascia.glb",
+    "faceId": 95,
+    "source": {
+      "piece": "31088",
+      "row": 279448,
+      "activePieceIndex": 30916,
+      "group": "445",
+      "cell": "4,2,4",
+      "center": [
+        32.759,
+        162.76,
+        41.48
+      ],
+      "half": [
+        4.971,
+        2.76,
+        1.886
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.33688985339222005,
+        "z": 0,
+        "w": 0.9415440651830208
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "7c41ed929469149c744cea0d453c62972ca7501a6dd7d98dee34661679b97860",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 66
+    },
+    "design": "03-mask-yard-arc-gallery-fascia",
+    "triangles": 130,
+    "vertices": 390,
+    "sha256": "4c4a935823ab7ae5455dcf34d9aeb9dda6674aa7f97135a3012e55eaa0e92adb"
+  },
+  {
+    "file": "04-mask-yard-arc-upper-crown.glb",
+    "faceId": 99,
+    "source": {
+      "piece": "31089",
+      "row": 279449,
+      "activePieceIndex": 30917,
+      "group": "445",
+      "cell": "4,2,4",
+      "center": [
+        32.738,
+        171.76,
+        41.455
+      ],
+      "half": [
+        4.9645,
+        6.24,
+        1.853
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.33688985339222005,
+        "z": 0,
+        "w": 0.9415440651830208
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "cabd9ea5afebf28ae256bbc68004e1f7a9a17e5d54601768b8721a15cc776763",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 9
+    },
+    "design": "04-mask-yard-arc-upper-crown",
+    "triangles": 170,
+    "vertices": 510,
+    "sha256": "c150a9cd12dced86a9c872ede0a1fcd0e630064273af38b11b959c7c169d2f85"
+  },
+  {
+    "file": "01-mask-yard-arc-foundation-plinth.glb",
+    "faceId": 74,
+    "source": {
+      "piece": "30987",
+      "row": 279347,
+      "activePieceIndex": 30815,
+      "group": "445",
+      "cell": "4,2,4",
+      "center": [
+        39.536,
+        142.76,
+        34.805
+      ],
+      "half": [
+        4.9855,
+        2.76,
+        1.959
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.4275550934302821,
+        "z": 0,
+        "w": 0.9039892931234433
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "038f3c5501d421e679a1f6703b5fec65a362bd39a3a20f08ad879e3a319ddeb8",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 26
+    },
+    "design": "01-mask-yard-arc-foundation-plinth",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "995683f704621337e47a3f12c4d39122cf90f939738aa603102831e6c9f1d6eb"
+  },
+  {
+    "file": "08-mask-yard-bridge-house-jambs.glb",
+    "faceId": 111,
+    "source": {
+      "piece": "33568",
+      "row": 282008,
+      "activePieceIndex": 33395,
+      "group": "445",
+      "cell": "4,2,4",
+      "center": [
+        42.367,
+        166.6,
+        0.024
+      ],
+      "half": [
+        3.2935,
+        6.6,
+        1.9625
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.740951125354959,
+        "z": 0,
+        "w": -0.6715589548470184
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 135,
+        "pitch": 2.9
+      },
+      "meshHash": "538407c383a330c2138ea72f8fe4cce6a4ea606a5f2f31843481aa0bdd593d91",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 160
+    },
+    "design": "08-mask-yard-bridge-house-jambs",
+    "triangles": 26,
+    "vertices": 78,
+    "sha256": "12bf5f87df3ab82ec88d9ff4a4c94f127d75578687c7ebdbac9edfaabd35bfb3"
+  }
+]

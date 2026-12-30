@@ -1,0 +1,9 @@
+{
+  "newActualDistinctGLBs": 40,
+  "priorIndependentGeometryHashes": 255,
+  "overlap": {},
+  "newTriangles": 36258,
+  "newZeroArea": 0,
+  "newRepeatedIndex": 0,
+  "scope": "Independent unpacked all actual new GLBs; validates finite positions, normals, index bounds, triangle winding, nondegenerate, normalized geometry hash. Prior independent receipts only, not entire repository."
+}

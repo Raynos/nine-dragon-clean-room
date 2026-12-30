@@ -1,0 +1,7274 @@
+{
+  "status": "rendered",
+  "images": [
+    {
+      "name": "stock-native-shader.png",
+      "sha256": "3910b228a4b99c13ac921603ce9d7cca59e6ddcb8cbe02a5d99d91eca67f76b2",
+      "bytes": 88679
+    },
+    {
+      "name": "stock-repeat-native-shader.png",
+      "sha256": "3910b228a4b99c13ac921603ce9d7cca59e6ddcb8cbe02a5d99d91eca67f76b2",
+      "bytes": 88679
+    },
+    {
+      "name": "candidate-native-shader.png",
+      "sha256": "2d53857e3c54ba2f34cd0adb7f64129b94886213ed37a26cbaad8eb83d54245c",
+      "bytes": 89413
+    },
+    {
+      "name": "candidate-repeat-native-shader.png",
+      "sha256": "2d53857e3c54ba2f34cd0adb7f64129b94886213ed37a26cbaad8eb83d54245c",
+      "bytes": 89413
+    },
+    {
+      "name": "stock-restored-native-shader.png",
+      "sha256": "3910b228a4b99c13ac921603ce9d7cca59e6ddcb8cbe02a5d99d91eca67f76b2",
+      "bytes": 88679
+    },
+    {
+      "name": "inspection-stock-native-shader.png",
+      "sha256": "b78c2a0bde93dc324d7b5e9880988ca58779cb25465d575ab35c2f15f0f0ed2a",
+      "bytes": 470655
+    },
+    {
+      "name": "inspection-stock-repeat-native-shader.png",
+      "sha256": "b78c2a0bde93dc324d7b5e9880988ca58779cb25465d575ab35c2f15f0f0ed2a",
+      "bytes": 470655
+    },
+    {
+      "name": "inspection-candidate-native-shader.png",
+      "sha256": "0d855f18b8f27a84a502da56147a6631331f6fca15fff1f62b4c761cfcd6b0c2",
+      "bytes": 473500
+    },
+    {
+      "name": "inspection-candidate-repeat-native-shader.png",
+      "sha256": "0d855f18b8f27a84a502da56147a6631331f6fca15fff1f62b4c761cfcd6b0c2",
+      "bytes": 473500
+    },
+    {
+      "name": "inspection-stock-restored-native-shader.png",
+      "sha256": "b78c2a0bde93dc324d7b5e9880988ca58779cb25465d575ab35c2f15f0f0ed2a",
+      "bytes": 470655
+    }
+  ],
+  "events": [],
+  "scope": "Actual current Whole/Joined/Indexed BatchedMesh + current cityWalls material, exact native source cell subsets and source H16OpaquePilot.most capacity, simplified lights, actual software WebGPU retirement/re-add and frames; not full gameplay, no hardware performance claim.",
+  "state": {
+    "stage": "ready stock",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 16776.699999999255
+      }
+    ],
+    "pin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "camera": {
+      "eye": [
+        253.46298290345578,
+        397.38948499891103,
+        -136.9235588221699
+      ],
+      "target": [
+        236.3110368217207,
+        394.60602297970973,
+        -127.02087813475417
+      ],
+      "fov": 52,
+      "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+    },
+    "cameras": {
+      "source": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          236.3110368217207,
+          394.60602297970973,
+          -127.02087813475417
+        ],
+        "fov": 52,
+        "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "inspection": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          218.2217742946708,
+          359.20265627881247,
+          -45.26505919232897
+        ],
+        "fov": 20,
+        "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+      }
+    },
+    "lens": "source",
+    "cells": [
+      {
+        "id": "7,5,3",
+        "stockHash": "73e2b0235ed8135535a9b5b485da0744ed7da900621b84c5dbc357d7c11d535e",
+        "candidateHash": "dea3fb27e076b0c688b283877a69e39bdb01df60fd5f21d1e018e455dcf24323",
+        "changed": true,
+        "stockTriangles": 8080,
+        "candidateTriangles": 13622,
+        "stockRoom": {
+          "vertices": 17496,
+          "indices": 24240
+        },
+        "capacity": {
+          "vertices": 27130,
+          "indices": 40866
+        }
+      }
+    ],
+    "accepted": 5,
+    "held": [],
+    "backend": "WebGPU",
+    "wholeClass": "Whole",
+    "batchClass": "Joined",
+    "batchIsBatchedMesh": true,
+    "nativeReservedBytes": 706064,
+    "slotRooms": [
+      {
+        "cell": "7,5,3",
+        "start": 0,
+        "room": 40866,
+        "bare": false
+      }
+    ],
+    "cpuBeforeRetire": [
+      {
+        "name": "index",
+        "arrayLength": 40866,
+        "byteLength": 163464,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 196620,
+        "byteLength": 786480,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "gpuBeforeRetire": [
+      {
+        "name": "index",
+        "size": 163464,
+        "usage": 28,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "size": 786480,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      }
+    ],
+    "gpuInitialCPUComparison": [
+      {
+        "name": "index",
+        "bytes": 163464,
+        "disagree": 0,
+        "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3"
+      },
+      {
+        "name": "position",
+        "bytes": 786480,
+        "disagree": 0,
+        "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44"
+      },
+      {
+        "name": "normal",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038"
+      },
+      {
+        "name": "tone",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a"
+      }
+    ],
+    "wholeTickReturned": true,
+    "cpuAfterRetire": [
+      {
+        "name": "index",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "given": [
+      [
+        "a shape",
+        1474264
+      ]
+    ],
+    "initialDraws": 1,
+    "gpuHistory": [
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      }
+    ],
+    "mode": "stock",
+    "ms": 16776.89999999851
+  },
+  "candidateState": {
+    "stage": "ready candidate",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 16776.699999999255
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 18679
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 20604.199999999255
+      },
+      {
+        "mode": "candidate",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 22348.099999997765
+      }
+    ],
+    "pin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "camera": {
+      "eye": [
+        253.46298290345578,
+        397.38948499891103,
+        -136.9235588221699
+      ],
+      "target": [
+        236.3110368217207,
+        394.60602297970973,
+        -127.02087813475417
+      ],
+      "fov": 52,
+      "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+    },
+    "cameras": {
+      "source": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          236.3110368217207,
+          394.60602297970973,
+          -127.02087813475417
+        ],
+        "fov": 52,
+        "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "inspection": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          218.2217742946708,
+          359.20265627881247,
+          -45.26505919232897
+        ],
+        "fov": 20,
+        "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+      }
+    },
+    "lens": "source",
+    "cells": [
+      {
+        "id": "7,5,3",
+        "stockHash": "73e2b0235ed8135535a9b5b485da0744ed7da900621b84c5dbc357d7c11d535e",
+        "candidateHash": "dea3fb27e076b0c688b283877a69e39bdb01df60fd5f21d1e018e455dcf24323",
+        "changed": true,
+        "stockTriangles": 8080,
+        "candidateTriangles": 13622,
+        "stockRoom": {
+          "vertices": 17496,
+          "indices": 24240
+        },
+        "capacity": {
+          "vertices": 27130,
+          "indices": 40866
+        }
+      }
+    ],
+    "accepted": 5,
+    "held": [],
+    "backend": "WebGPU",
+    "wholeClass": "Whole",
+    "batchClass": "Joined",
+    "batchIsBatchedMesh": true,
+    "nativeReservedBytes": 706064,
+    "slotRooms": [
+      {
+        "cell": "7,5,3",
+        "start": 0,
+        "room": 40866,
+        "bare": false
+      }
+    ],
+    "cpuBeforeRetire": [
+      {
+        "name": "index",
+        "arrayLength": 40866,
+        "byteLength": 163464,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 196620,
+        "byteLength": 786480,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "gpuBeforeRetire": [
+      {
+        "name": "index",
+        "size": 163464,
+        "usage": 28,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "size": 786480,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      }
+    ],
+    "gpuInitialCPUComparison": [
+      {
+        "name": "index",
+        "bytes": 163464,
+        "disagree": 0,
+        "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3"
+      },
+      {
+        "name": "position",
+        "bytes": 786480,
+        "disagree": 0,
+        "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44"
+      },
+      {
+        "name": "normal",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038"
+      },
+      {
+        "name": "tone",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a"
+      }
+    ],
+    "wholeTickReturned": true,
+    "cpuAfterRetire": [
+      {
+        "name": "index",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "given": [
+      [
+        "a shape",
+        1474264
+      ]
+    ],
+    "initialDraws": 1,
+    "gpuHistory": [
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "mode": "candidate",
+    "ms": 22348.099999997765,
+    "lastFrame": {
+      "mode": "candidate",
+      "lens": "source",
+      "camera": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          236.3110368217207,
+          394.60602297970973,
+          -127.02087813475417
+        ],
+        "fov": 52,
+        "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "rewrites": [
+        "7,5,3"
+      ],
+      "retired": true,
+      "cpu": [
+        {
+          "name": "index",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 40866,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        }
+      ],
+      "gpu": [
+        {
+          "name": "index",
+          "size": 163464,
+          "usage": 28,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "size": 786480,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        }
+      ],
+      "draws": 1,
+      "slotCounts": [
+        {
+          "cell": "7,5,3",
+          "indexCount": 40866,
+          "vertexCount": 27130,
+          "reservedIndexCount": 40866,
+          "reservedVertexCount": 27130
+        }
+      ],
+      "elapsedMS": 22348.099999997765
+    }
+  },
+  "restoredState": {
+    "stage": "ready stock",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 16776.699999999255
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 18679
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 20604.199999999255
+      },
+      {
+        "mode": "candidate",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 22348.099999997765
+      },
+      {
+        "mode": "candidate",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 24162.099999997765
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 24891.800000000745
+      }
+    ],
+    "pin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "camera": {
+      "eye": [
+        253.46298290345578,
+        397.38948499891103,
+        -136.9235588221699
+      ],
+      "target": [
+        236.3110368217207,
+        394.60602297970973,
+        -127.02087813475417
+      ],
+      "fov": 52,
+      "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+    },
+    "cameras": {
+      "source": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          236.3110368217207,
+          394.60602297970973,
+          -127.02087813475417
+        ],
+        "fov": 52,
+        "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "inspection": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          218.2217742946708,
+          359.20265627881247,
+          -45.26505919232897
+        ],
+        "fov": 20,
+        "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+      }
+    },
+    "lens": "source",
+    "cells": [
+      {
+        "id": "7,5,3",
+        "stockHash": "73e2b0235ed8135535a9b5b485da0744ed7da900621b84c5dbc357d7c11d535e",
+        "candidateHash": "dea3fb27e076b0c688b283877a69e39bdb01df60fd5f21d1e018e455dcf24323",
+        "changed": true,
+        "stockTriangles": 8080,
+        "candidateTriangles": 13622,
+        "stockRoom": {
+          "vertices": 17496,
+          "indices": 24240
+        },
+        "capacity": {
+          "vertices": 27130,
+          "indices": 40866
+        }
+      }
+    ],
+    "accepted": 5,
+    "held": [],
+    "backend": "WebGPU",
+    "wholeClass": "Whole",
+    "batchClass": "Joined",
+    "batchIsBatchedMesh": true,
+    "nativeReservedBytes": 706064,
+    "slotRooms": [
+      {
+        "cell": "7,5,3",
+        "start": 0,
+        "room": 40866,
+        "bare": false
+      }
+    ],
+    "cpuBeforeRetire": [
+      {
+        "name": "index",
+        "arrayLength": 40866,
+        "byteLength": 163464,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 196620,
+        "byteLength": 786480,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "gpuBeforeRetire": [
+      {
+        "name": "index",
+        "size": 163464,
+        "usage": 28,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "size": 786480,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      }
+    ],
+    "gpuInitialCPUComparison": [
+      {
+        "name": "index",
+        "bytes": 163464,
+        "disagree": 0,
+        "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3"
+      },
+      {
+        "name": "position",
+        "bytes": 786480,
+        "disagree": 0,
+        "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44"
+      },
+      {
+        "name": "normal",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038"
+      },
+      {
+        "name": "tone",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a"
+      }
+    ],
+    "wholeTickReturned": true,
+    "cpuAfterRetire": [
+      {
+        "name": "index",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "given": [
+      [
+        "a shape",
+        1474264
+      ]
+    ],
+    "initialDraws": 1,
+    "gpuHistory": [
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      }
+    ],
+    "mode": "stock",
+    "ms": 24891.800000000745,
+    "lastFrame": {
+      "mode": "stock",
+      "lens": "source",
+      "camera": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          236.3110368217207,
+          394.60602297970973,
+          -127.02087813475417
+        ],
+        "fov": 52,
+        "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "rewrites": [
+        "7,5,3"
+      ],
+      "retired": true,
+      "cpu": [
+        {
+          "name": "index",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 40866,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        }
+      ],
+      "gpu": [
+        {
+          "name": "index",
+          "size": 163464,
+          "usage": 28,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "size": 786480,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        }
+      ],
+      "draws": 1,
+      "slotCounts": [
+        {
+          "cell": "7,5,3",
+          "indexCount": 24240,
+          "vertexCount": 17496,
+          "reservedIndexCount": 40866,
+          "reservedVertexCount": 27130
+        }
+      ],
+      "elapsedMS": 24891.800000000745
+    }
+  },
+  "inspectionStockState": {
+    "stage": "ready stock",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 16776.699999999255
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 18679
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 20604.199999999255
+      },
+      {
+        "mode": "candidate",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 22348.099999997765
+      },
+      {
+        "mode": "candidate",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 24162.099999997765
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 24891.800000000745
+      },
+      {
+        "mode": "stock",
+        "lens": "inspection",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            218.2217742946708,
+            359.20265627881247,
+            -45.26505919232897
+          ],
+          "fov": 20,
+          "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 29072.800000000745
+      }
+    ],
+    "pin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "camera": {
+      "eye": [
+        253.46298290345578,
+        397.38948499891103,
+        -136.9235588221699
+      ],
+      "target": [
+        218.2217742946708,
+        359.20265627881247,
+        -45.26505919232897
+      ],
+      "fov": 20,
+      "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+    },
+    "cameras": {
+      "source": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          236.3110368217207,
+          394.60602297970973,
+          -127.02087813475417
+        ],
+        "fov": 52,
+        "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "inspection": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          218.2217742946708,
+          359.20265627881247,
+          -45.26505919232897
+        ],
+        "fov": 20,
+        "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+      }
+    },
+    "lens": "inspection",
+    "cells": [
+      {
+        "id": "7,5,3",
+        "stockHash": "73e2b0235ed8135535a9b5b485da0744ed7da900621b84c5dbc357d7c11d535e",
+        "candidateHash": "dea3fb27e076b0c688b283877a69e39bdb01df60fd5f21d1e018e455dcf24323",
+        "changed": true,
+        "stockTriangles": 8080,
+        "candidateTriangles": 13622,
+        "stockRoom": {
+          "vertices": 17496,
+          "indices": 24240
+        },
+        "capacity": {
+          "vertices": 27130,
+          "indices": 40866
+        }
+      }
+    ],
+    "accepted": 5,
+    "held": [],
+    "backend": "WebGPU",
+    "wholeClass": "Whole",
+    "batchClass": "Joined",
+    "batchIsBatchedMesh": true,
+    "nativeReservedBytes": 706064,
+    "slotRooms": [
+      {
+        "cell": "7,5,3",
+        "start": 0,
+        "room": 40866,
+        "bare": false
+      }
+    ],
+    "cpuBeforeRetire": [
+      {
+        "name": "index",
+        "arrayLength": 40866,
+        "byteLength": 163464,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 196620,
+        "byteLength": 786480,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "gpuBeforeRetire": [
+      {
+        "name": "index",
+        "size": 163464,
+        "usage": 28,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "size": 786480,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      }
+    ],
+    "gpuInitialCPUComparison": [
+      {
+        "name": "index",
+        "bytes": 163464,
+        "disagree": 0,
+        "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3"
+      },
+      {
+        "name": "position",
+        "bytes": 786480,
+        "disagree": 0,
+        "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44"
+      },
+      {
+        "name": "normal",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038"
+      },
+      {
+        "name": "tone",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a"
+      }
+    ],
+    "wholeTickReturned": true,
+    "cpuAfterRetire": [
+      {
+        "name": "index",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "given": [
+      [
+        "a shape",
+        1474264
+      ]
+    ],
+    "initialDraws": 1,
+    "gpuHistory": [
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      }
+    ],
+    "mode": "stock",
+    "ms": 29072.800000000745,
+    "lastFrame": {
+      "mode": "stock",
+      "lens": "inspection",
+      "camera": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          218.2217742946708,
+          359.20265627881247,
+          -45.26505919232897
+        ],
+        "fov": 20,
+        "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+      },
+      "rewrites": [],
+      "retired": true,
+      "cpu": [
+        {
+          "name": "index",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 40866,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        }
+      ],
+      "gpu": [
+        {
+          "name": "index",
+          "size": 163464,
+          "usage": 28,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "size": 786480,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        }
+      ],
+      "draws": 1,
+      "slotCounts": [
+        {
+          "cell": "7,5,3",
+          "indexCount": 24240,
+          "vertexCount": 17496,
+          "reservedIndexCount": 40866,
+          "reservedVertexCount": 27130
+        }
+      ],
+      "elapsedMS": 29072.800000000745
+    }
+  },
+  "inspectionCandidateState": {
+    "stage": "ready candidate",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 16776.699999999255
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 18679
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 20604.199999999255
+      },
+      {
+        "mode": "candidate",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 22348.099999997765
+      },
+      {
+        "mode": "candidate",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 24162.099999997765
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 24891.800000000745
+      },
+      {
+        "mode": "stock",
+        "lens": "inspection",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            218.2217742946708,
+            359.20265627881247,
+            -45.26505919232897
+          ],
+          "fov": 20,
+          "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 29072.800000000745
+      },
+      {
+        "mode": "stock",
+        "lens": "inspection",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            218.2217742946708,
+            359.20265627881247,
+            -45.26505919232897
+          ],
+          "fov": 20,
+          "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 33192.800000000745
+      },
+      {
+        "mode": "candidate",
+        "lens": "inspection",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            218.2217742946708,
+            359.20265627881247,
+            -45.26505919232897
+          ],
+          "fov": 20,
+          "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 38364.5
+      }
+    ],
+    "pin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "camera": {
+      "eye": [
+        253.46298290345578,
+        397.38948499891103,
+        -136.9235588221699
+      ],
+      "target": [
+        218.2217742946708,
+        359.20265627881247,
+        -45.26505919232897
+      ],
+      "fov": 20,
+      "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+    },
+    "cameras": {
+      "source": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          236.3110368217207,
+          394.60602297970973,
+          -127.02087813475417
+        ],
+        "fov": 52,
+        "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "inspection": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          218.2217742946708,
+          359.20265627881247,
+          -45.26505919232897
+        ],
+        "fov": 20,
+        "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+      }
+    },
+    "lens": "inspection",
+    "cells": [
+      {
+        "id": "7,5,3",
+        "stockHash": "73e2b0235ed8135535a9b5b485da0744ed7da900621b84c5dbc357d7c11d535e",
+        "candidateHash": "dea3fb27e076b0c688b283877a69e39bdb01df60fd5f21d1e018e455dcf24323",
+        "changed": true,
+        "stockTriangles": 8080,
+        "candidateTriangles": 13622,
+        "stockRoom": {
+          "vertices": 17496,
+          "indices": 24240
+        },
+        "capacity": {
+          "vertices": 27130,
+          "indices": 40866
+        }
+      }
+    ],
+    "accepted": 5,
+    "held": [],
+    "backend": "WebGPU",
+    "wholeClass": "Whole",
+    "batchClass": "Joined",
+    "batchIsBatchedMesh": true,
+    "nativeReservedBytes": 706064,
+    "slotRooms": [
+      {
+        "cell": "7,5,3",
+        "start": 0,
+        "room": 40866,
+        "bare": false
+      }
+    ],
+    "cpuBeforeRetire": [
+      {
+        "name": "index",
+        "arrayLength": 40866,
+        "byteLength": 163464,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 196620,
+        "byteLength": 786480,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "gpuBeforeRetire": [
+      {
+        "name": "index",
+        "size": 163464,
+        "usage": 28,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "size": 786480,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      }
+    ],
+    "gpuInitialCPUComparison": [
+      {
+        "name": "index",
+        "bytes": 163464,
+        "disagree": 0,
+        "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3"
+      },
+      {
+        "name": "position",
+        "bytes": 786480,
+        "disagree": 0,
+        "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44"
+      },
+      {
+        "name": "normal",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038"
+      },
+      {
+        "name": "tone",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a"
+      }
+    ],
+    "wholeTickReturned": true,
+    "cpuAfterRetire": [
+      {
+        "name": "index",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "given": [
+      [
+        "a shape",
+        1474264
+      ]
+    ],
+    "initialDraws": 1,
+    "gpuHistory": [
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "mode": "candidate",
+    "ms": 38364.800000000745,
+    "lastFrame": {
+      "mode": "candidate",
+      "lens": "inspection",
+      "camera": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          218.2217742946708,
+          359.20265627881247,
+          -45.26505919232897
+        ],
+        "fov": 20,
+        "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+      },
+      "rewrites": [
+        "7,5,3"
+      ],
+      "retired": true,
+      "cpu": [
+        {
+          "name": "index",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 40866,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        }
+      ],
+      "gpu": [
+        {
+          "name": "index",
+          "size": 163464,
+          "usage": 28,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "size": 786480,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        }
+      ],
+      "draws": 1,
+      "slotCounts": [
+        {
+          "cell": "7,5,3",
+          "indexCount": 40866,
+          "vertexCount": 27130,
+          "reservedIndexCount": 40866,
+          "reservedVertexCount": 27130
+        }
+      ],
+      "elapsedMS": 38364.5
+    }
+  },
+  "inspectionRestoredState": {
+    "stage": "ready stock",
+    "errors": [],
+    "returns": [
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 16776.699999999255
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 18679
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 20604.199999999255
+      },
+      {
+        "mode": "candidate",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 22348.099999997765
+      },
+      {
+        "mode": "candidate",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 24162.099999997765
+      },
+      {
+        "mode": "stock",
+        "lens": "source",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            236.3110368217207,
+            394.60602297970973,
+            -127.02087813475417
+          ],
+          "fov": 52,
+          "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 24891.800000000745
+      },
+      {
+        "mode": "stock",
+        "lens": "inspection",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            218.2217742946708,
+            359.20265627881247,
+            -45.26505919232897
+          ],
+          "fov": 20,
+          "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 29072.800000000745
+      },
+      {
+        "mode": "stock",
+        "lens": "inspection",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            218.2217742946708,
+            359.20265627881247,
+            -45.26505919232897
+          ],
+          "fov": 20,
+          "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 33192.800000000745
+      },
+      {
+        "mode": "candidate",
+        "lens": "inspection",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            218.2217742946708,
+            359.20265627881247,
+            -45.26505919232897
+          ],
+          "fov": 20,
+          "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 38364.5
+      },
+      {
+        "mode": "candidate",
+        "lens": "inspection",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            218.2217742946708,
+            359.20265627881247,
+            -45.26505919232897
+          ],
+          "fov": 20,
+          "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+        },
+        "rewrites": [],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 40866,
+            "vertexCount": 27130,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 46897.199999999255
+      },
+      {
+        "mode": "stock",
+        "lens": "inspection",
+        "camera": {
+          "eye": [
+            253.46298290345578,
+            397.38948499891103,
+            -136.9235588221699
+          ],
+          "target": [
+            218.2217742946708,
+            359.20265627881247,
+            -45.26505919232897
+          ],
+          "fov": 20,
+          "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+        },
+        "rewrites": [
+          "7,5,3"
+        ],
+        "retired": true,
+        "cpu": [
+          {
+            "name": "index",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 40866,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "arrayLength": 0,
+            "byteLength": 0,
+            "count": 65540,
+            "version": 1
+          }
+        ],
+        "gpu": [
+          {
+            "name": "index",
+            "size": 163464,
+            "usage": 28,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "position",
+            "size": 786480,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "normal",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          },
+          {
+            "name": "tone",
+            "size": 262160,
+            "usage": 44,
+            "copySource": true,
+            "uploadedVersion": 1,
+            "version": 1
+          }
+        ],
+        "draws": 1,
+        "slotCounts": [
+          {
+            "cell": "7,5,3",
+            "indexCount": 24240,
+            "vertexCount": 17496,
+            "reservedIndexCount": 40866,
+            "reservedVertexCount": 27130
+          }
+        ],
+        "elapsedMS": 54673.199999999255
+      }
+    ],
+    "pin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+    "camera": {
+      "eye": [
+        253.46298290345578,
+        397.38948499891103,
+        -136.9235588221699
+      ],
+      "target": [
+        218.2217742946708,
+        359.20265627881247,
+        -45.26505919232897
+      ],
+      "fov": 20,
+      "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+    },
+    "cameras": {
+      "source": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          236.3110368217207,
+          394.60602297970973,
+          -127.02087813475417
+        ],
+        "fov": 52,
+        "scope": "Exact authored zone/bell-round source-eye/target/FOV; only selected FAR source cells, no full city/district dressing."
+      },
+      "inspection": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          218.2217742946708,
+          359.20265627881247,
+          -45.26505919232897
+        ],
+        "fov": 20,
+        "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+      }
+    },
+    "lens": "inspection",
+    "cells": [
+      {
+        "id": "7,5,3",
+        "stockHash": "73e2b0235ed8135535a9b5b485da0744ed7da900621b84c5dbc357d7c11d535e",
+        "candidateHash": "dea3fb27e076b0c688b283877a69e39bdb01df60fd5f21d1e018e455dcf24323",
+        "changed": true,
+        "stockTriangles": 8080,
+        "candidateTriangles": 13622,
+        "stockRoom": {
+          "vertices": 17496,
+          "indices": 24240
+        },
+        "capacity": {
+          "vertices": 27130,
+          "indices": 40866
+        }
+      }
+    ],
+    "accepted": 5,
+    "held": [],
+    "backend": "WebGPU",
+    "wholeClass": "Whole",
+    "batchClass": "Joined",
+    "batchIsBatchedMesh": true,
+    "nativeReservedBytes": 706064,
+    "slotRooms": [
+      {
+        "cell": "7,5,3",
+        "start": 0,
+        "room": 40866,
+        "bare": false
+      }
+    ],
+    "cpuBeforeRetire": [
+      {
+        "name": "index",
+        "arrayLength": 40866,
+        "byteLength": 163464,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 196620,
+        "byteLength": 786480,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 262160,
+        "byteLength": 262160,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "gpuBeforeRetire": [
+      {
+        "name": "index",
+        "size": 163464,
+        "usage": 28,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "size": 786480,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "size": 262160,
+        "usage": 44,
+        "copySource": true,
+        "uploadedVersion": 1,
+        "version": 1
+      }
+    ],
+    "gpuInitialCPUComparison": [
+      {
+        "name": "index",
+        "bytes": 163464,
+        "disagree": 0,
+        "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3"
+      },
+      {
+        "name": "position",
+        "bytes": 786480,
+        "disagree": 0,
+        "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44"
+      },
+      {
+        "name": "normal",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038"
+      },
+      {
+        "name": "tone",
+        "bytes": 262160,
+        "disagree": 0,
+        "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a"
+      }
+    ],
+    "wholeTickReturned": true,
+    "cpuAfterRetire": [
+      {
+        "name": "index",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 40866,
+        "version": 1
+      },
+      {
+        "name": "position",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "normal",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      },
+      {
+        "name": "tone",
+        "arrayLength": 0,
+        "byteLength": 0,
+        "count": 65540,
+        "version": 1
+      }
+    ],
+    "given": [
+      [
+        "a shape",
+        1474264
+      ]
+    ],
+    "initialDraws": 1,
+    "gpuHistory": [
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "candidate",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 78057,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "b68440346ce3f1b8d1bb8427cd37ee503e8dbf8a755bcd901a5d7e81f0ad2de3",
+            "targetRanges": [
+              [
+                0,
+                163464
+              ]
+            ]
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 243955,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "06591e0117ac4ddfae6878472f3a590b65af7ca9e930b09f507790f8e077cff2",
+            "targetRanges": [
+              [
+                0,
+                325560
+              ]
+            ]
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 79795,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "77e967c014df7b707b90950684157cac27e08c57996feff0d16d16371c1c2a2d",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 73152,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "a1c58f1b0c22675639e851b2ecb6ee97872ddf1e3cfd57ed362762146eaa9796",
+            "targetRanges": [
+              [
+                0,
+                108520
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "stock",
+        "buffers": [
+          {
+            "name": "index",
+            "bytes": 163464,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "68da74d0a0141fb64dd869b0686a939c305b6e96cef83ce88faffd25da99c6c3",
+            "targetRanges": []
+          },
+          {
+            "name": "position",
+            "bytes": 786480,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "c298d72de706a45636855458f071ca394ccdaa5fd2851dc59020d2c9a6450b44",
+            "targetRanges": []
+          },
+          {
+            "name": "normal",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "6b7f68459222a02d4a65a66db6cccbbc2f749e35b8b859c5167419ce2e60d038",
+            "targetRanges": []
+          },
+          {
+            "name": "tone",
+            "bytes": 262160,
+            "changedVsInitialGPU": 0,
+            "changedOutsideTargetRanges": 0,
+            "bytesDisagreeWithExpected": 0,
+            "sha256": "95a959e36333eb42c80e4d4cf7d66d5a2021863c4d44e8c4153b69b61bf9055a",
+            "targetRanges": []
+          }
+        ]
+      }
+    ],
+    "mode": "stock",
+    "ms": 54673.199999999255,
+    "lastFrame": {
+      "mode": "stock",
+      "lens": "inspection",
+      "camera": {
+        "eye": [
+          253.46298290345578,
+          397.38948499891103,
+          -136.9235588221699
+        ],
+        "target": [
+          218.2217742946708,
+          359.20265627881247,
+          -45.26505919232897
+        ],
+        "fov": 20,
+        "scope": "Source eye/hero unchanged, re-aim toward actual group5060 Bell Round piers and narrowed fov. Selected FAR subset only."
+      },
+      "rewrites": [
+        "7,5,3"
+      ],
+      "retired": true,
+      "cpu": [
+        {
+          "name": "index",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 40866,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "arrayLength": 0,
+          "byteLength": 0,
+          "count": 65540,
+          "version": 1
+        }
+      ],
+      "gpu": [
+        {
+          "name": "index",
+          "size": 163464,
+          "usage": 28,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "position",
+          "size": 786480,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "normal",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        },
+        {
+          "name": "tone",
+          "size": 262160,
+          "usage": 44,
+          "copySource": true,
+          "uploadedVersion": 1,
+          "version": 1
+        }
+      ],
+      "draws": 1,
+      "slotCounts": [
+        {
+          "cell": "7,5,3",
+          "indexCount": 24240,
+          "vertexCount": 17496,
+          "reservedIndexCount": 40866,
+          "reservedVertexCount": 27130
+        }
+      ],
+      "elapsedMS": 54673.199999999255
+    }
+  }
+}

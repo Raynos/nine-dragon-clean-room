@@ -1,0 +1,68 @@
+{
+  "currentPin": "7b8b3eaf09dc262ff3538e605e7c3244a37980ab",
+  "routeCameraMatches": [
+    {
+      "id": "zone/mask-yard",
+      "exactCurrentRoute": true,
+      "fields": [
+        "target",
+        "fov",
+        "feet",
+        "eyes",
+        "mark",
+        "near",
+        "actualPitch",
+        "actualYaw",
+        "stockSolids",
+        "localCells",
+        "arm"
+      ]
+    },
+    {
+      "id": "zone/low-bridge",
+      "exactCurrentRoute": true,
+      "fields": [
+        "target",
+        "fov",
+        "feet",
+        "eyes",
+        "mark",
+        "near",
+        "actualPitch",
+        "actualYaw",
+        "stockSolids",
+        "localCells",
+        "arm"
+      ]
+    },
+    {
+      "id": "zone/bell-round",
+      "exactCurrentRoute": true,
+      "fields": [
+        "target",
+        "fov",
+        "feet",
+        "eyes",
+        "mark",
+        "near",
+        "actualPitch",
+        "actualYaw",
+        "stockSolids",
+        "localCells",
+        "arm"
+      ]
+    },
+    {
+      "id": "golden/train-bridge",
+      "exactCurrentRoute": true,
+      "fields": [
+        "target",
+        "fov",
+        "eye"
+      ]
+    }
+  ],
+  "recordedHarbourCamera": "H13/H15 exact archived trace pose repeated; no current moving sequence claim",
+  "rederivedSHA256": "610d78dacafadf1f4afc5f788bc35e20076329e892765235445e1adff46aafb0",
+  "scope": "Current real stock collision and camera module rederived four source route/fixed cameras. Exact direct numeric comparison, same hero, FOV, eye/target/camera arm where applicable."
+}

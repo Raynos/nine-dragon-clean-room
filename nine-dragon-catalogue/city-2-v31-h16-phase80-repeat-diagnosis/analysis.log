@@ -1,0 +1,314 @@
+/workspace/scratch/9d7164ac4279/nd2-v31-hour16-phase80-repeat-diagnosis/publish/analyze.py:105: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  rowsOut.append({'pixel':info['pixel'],'isRepeat':info['isRepeat'],'sourcePiece':m['source'],'face':m['face'],'cell':cid,'triangle':i,'triangleProjectedAreaPx2':float(abs(np.cross(uv[1]-uv[0],uv[2]-uv[0]))/2),'projectedEdgeDistPx':float(min(line_dist(px,uv[j],uv[(j+1)%3]) for j in range(3))),
+/workspace/scratch/9d7164ac4279/nd2-v31-hour16-phase80-repeat-diagnosis/publish/analyze.py:62: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  d=b-a;return abs(np.cross(d,pt-a))/np.linalg.norm(d)
+/workspace/scratch/9d7164ac4279/nd2-v31-hour16-phase80-repeat-diagnosis/publish/analyze.py:109: DeprecationWarning: Arrays of 2-dimensional vectors are deprecated. Use arrays of 3-dimensional vectors instead. (deprecated in NumPy 2.0)
+  'phaseBayAtCentreChangedByUsingRayParentPlane':bool(np.floor(phase[0])!=np.floor(parentPhase[0])),'floorAtCentreChangedByUsingRayParentPlane':bool(np.floor(hit[0,1]/3.2)!=np.floor(parentHit[0,1]/3.2)),'physicalBricksRowFwidth':float(fwr(hit[:,1])),'parentBricksRowFwidth':float(fwr(parentHit[:,1])),'subpixelProjectedTriangle':bool(abs(np.cross(uv[1]-uv[0],uv[2]-uv[0]))/2<1)})
+{
+  "lens": 0,
+  "controlSampling": "uniform random deterministic up to300 stable changed screen pixels, filtered by exact CPU first-hit source tag16 relief",
+  "repeat": {
+    "n": 27,
+    "flatRelief": 0,
+    "axisSelectChanged": 1,
+    "lotChanged": 2,
+    "subpixelProjectedTriangle": 5,
+    "phaseBayAtCentreChangedByUsingRayParentPlane": 1,
+    "floorAtCentreChangedByUsingRayParentPlane": 1,
+    "triangleProjectedAreaPx2": {
+      "min": 0.1454554117818244,
+      "median": 3.0874935340390426,
+      "p95": 4.845532036645613,
+      "max": 4.845532036645613
+    },
+    "projectedEdgeDistPx": {
+      "min": 7.3826108156912104e-06,
+      "median": 0.12905551901751022,
+      "p95": 0.3946169852734561,
+      "max": 0.43467388751733654
+    },
+    "parentVsPhysicalNormalDot": {
+      "min": 0.8725414766164851,
+      "median": 0.999999999999822,
+      "p95": 0.9999999999999947,
+      "max": 0.999999999999997
+    },
+    "phaseFwidth": {
+      "min": 0.2328636908602854,
+      "median": 0.49139488706193957,
+      "p95": 0.5404942152579603,
+      "max": 0.5484395045035723
+    },
+    "parentPlanePhaseFwidth": {
+      "min": 0.429469919644331,
+      "median": 0.49123476959661905,
+      "p95": 0.5401272338820655,
+      "max": 0.5480481892439047
+    },
+    "phaseWidthRatio": {
+      "min": 0.46809144969730043,
+      "median": 1.0005023292240671,
+      "p95": 1.0006931004747723,
+      "max": 1.0007140161528632
+    },
+    "worldYFwidthM": {
+      "min": 1.0080026823856372,
+      "median": 1.4596640560533558,
+      "p95": 1.5285984185762316,
+      "max": 1.5528677743989476
+    },
+    "parentPlaneYFwidthM": {
+      "min": 1.3760954833491041,
+      "median": 1.4632878287813753,
+      "p95": 1.5277723964760213,
+      "max": 1.5519392011724733
+    },
+    "yWidthRatio": {
+      "min": 0.6905155899467906,
+      "median": 1.000500744832813,
+      "p95": 1.0006953457755023,
+      "max": 1.0007150060836574
+    },
+    "physicalBricksRowFwidth": {
+      "min": 6.720017882570877,
+      "median": 9.79020498321825,
+      "p95": 32.76397116789585,
+      "max": 32.896753399376095
+    },
+    "parentBricksRowFwidth": {
+      "min": 9.173969888993883,
+      "median": 9.823929162986737,
+      "p95": 32.93647083017395,
+      "max": 32.972799963388
+    }
+  },
+  "stableChangedControl": {
+    "n": 45,
+    "flatRelief": 4,
+    "axisSelectChanged": 8,
+    "lotChanged": 0,
+    "subpixelProjectedTriangle": 15,
+    "phaseBayAtCentreChangedByUsingRayParentPlane": 0,
+    "floorAtCentreChangedByUsingRayParentPlane": 2,
+    "triangleProjectedAreaPx2": {
+      "min": 0.07007972327328083,
+      "median": 2.815086926417605,
+      "p95": 4.522849300093127,
+      "max": 4.8163888206517935
+    },
+    "projectedEdgeDistPx": {
+      "min": 0.0005839908439650678,
+      "median": 0.11009318539015851,
+      "p95": 0.31301396093619427,
+      "max": 0.3380526038880645
+    },
+    "parentVsPhysicalNormalDot": {
+      "min": 0.48568884272330204,
+      "median": 0.9999999999995184,
+      "p95": 0.9999999999999944,
+      "max": 0.9999999999999947
+    },
+    "phaseFwidth": {
+      "min": 0.15568215378112538,
+      "median": 0.47620763260913823,
+      "p95": 0.5285854129211965,
+      "max": 0.5438910214519661
+    },
+    "parentPlanePhaseFwidth": {
+      "min": 0.4209969637842752,
+      "median": 0.49458952183206084,
+      "p95": 0.5298826808894177,
+      "max": 0.5435029561969701
+    },
+    "phaseWidthRatio": {
+      "min": 0.2952840376519049,
+      "median": 1.0004492370108167,
+      "p95": 1.0118616452488802,
+      "max": 1.0746470427152675
+    },
+    "worldYFwidthM": {
+      "min": 0.4850375628610948,
+      "median": 1.4053850332512354,
+      "p95": 1.5315567648395187,
+      "max": 1.5559279880799295
+    },
+    "parentPlaneYFwidthM": {
+      "min": 1.3075648671515978,
+      "median": 1.4622499282037893,
+      "p95": 1.5334628432462296,
+      "max": 1.5549975826770037
+    },
+    "yWidthRatio": {
+      "min": 0.31674939594851903,
+      "median": 1.0004544172136838,
+      "p95": 1.0006494705945335,
+      "max": 1.0007149996372302
+    },
+    "physicalBricksRowFwidth": {
+      "min": 3.2335837524071174,
+      "median": 9.814508241785612,
+      "p95": 33.82092635777881,
+      "max": 38.49361165520199
+    },
+    "parentBricksRowFwidth": {
+      "min": 9.189873064352769,
+      "median": 9.91832906863844,
+      "p95": 33.42380169169168,
+      "max": 33.94956755232276
+    }
+  }
+}
+{
+  "lens": 1,
+  "controlSampling": "uniform random deterministic up to300 stable changed screen pixels, filtered by exact CPU first-hit source tag16 relief",
+  "repeat": {
+    "n": 200,
+    "flatRelief": 10,
+    "axisSelectChanged": 29,
+    "lotChanged": 9,
+    "subpixelProjectedTriangle": 8,
+    "phaseBayAtCentreChangedByUsingRayParentPlane": 0,
+    "floorAtCentreChangedByUsingRayParentPlane": 7,
+    "triangleProjectedAreaPx2": {
+      "min": 0.6829983604874953,
+      "median": 54.53685589684663,
+      "p95": 83.01508375324485,
+      "max": 83.01508375324485
+    },
+    "projectedEdgeDistPx": {
+      "min": 2.3897851383402277e-05,
+      "median": 0.4338970518299813,
+      "p95": 1.7050527787734644,
+      "max": 2.159920086442389
+    },
+    "parentVsPhysicalNormalDot": {
+      "min": 0.4779303028846372,
+      "median": 0.9999999999997278,
+      "p95": 0.9999999999999947,
+      "max": 0.9999999999999987
+    },
+    "phaseFwidth": {
+      "min": 0.031877684887074875,
+      "median": 0.11330712851801594,
+      "p95": 0.12169565242613946,
+      "max": 0.28883884533021487
+    },
+    "parentPlanePhaseFwidth": {
+      "min": 0.09388682434124074,
+      "median": 0.11625649570827573,
+      "p95": 0.12171935452806341,
+      "max": 0.12298369120352631
+    },
+    "phaseWidthRatio": {
+      "min": 0.26455980217319086,
+      "median": 1.000540541021981,
+      "p95": 1.0315496261840988,
+      "max": 2.348594699863204
+    },
+    "worldYFwidthM": {
+      "min": 0.11188936440271391,
+      "median": 0.326340166033134,
+      "p95": 0.35876659570362507,
+      "max": 0.5799108754883093
+    },
+    "parentPlaneYFwidthM": {
+      "min": 0.2922621393872191,
+      "median": 0.33053373801442376,
+      "p95": 0.35834193971587497,
+      "max": 0.3598085705571066
+    },
+    "yWidthRatio": {
+      "min": 0.3140119403156876,
+      "median": 1.0005007508080208,
+      "p95": 1.000685119138629,
+      "max": 1.781360824509177
+    },
+    "physicalBricksRowFwidth": {
+      "min": 0.745929096018088,
+      "median": 2.184106935848831,
+      "p95": 40.29407017476484,
+      "max": 41.52516883713119
+    },
+    "parentBricksRowFwidth": {
+      "min": 1.948414262581234,
+      "median": 2.2124738784489937,
+      "p95": 40.431410030004,
+      "max": 40.51058402308249
+    }
+  },
+  "stableChangedControl": {
+    "n": 75,
+    "flatRelief": 6,
+    "axisSelectChanged": 9,
+    "lotChanged": 0,
+    "subpixelProjectedTriangle": 3,
+    "phaseBayAtCentreChangedByUsingRayParentPlane": 1,
+    "floorAtCentreChangedByUsingRayParentPlane": 0,
+    "triangleProjectedAreaPx2": {
+      "min": 0.4023990283109327,
+      "median": 42.1514173204944,
+      "p95": 82.34530794635702,
+      "max": 83.01508375324485
+    },
+    "projectedEdgeDistPx": {
+      "min": 0.004354912583192748,
+      "median": 0.3005921321953856,
+      "p95": 1.3480340156217006,
+      "max": 1.8779342873438352
+    },
+    "parentVsPhysicalNormalDot": {
+      "min": 0.6215475966298705,
+      "median": 0.9999999999995184,
+      "p95": 0.9999999999999947,
+      "max": 0.9999999999999987
+    },
+    "phaseFwidth": {
+      "min": 0.033659430623989614,
+      "median": 0.1137943858518502,
+      "p95": 0.12268058999947493,
+      "max": 0.12460160677319188
+    },
+    "parentPlanePhaseFwidth": {
+      "min": 0.09425594712682583,
+      "median": 0.11653213673786433,
+      "p95": 0.1217020254281564,
+      "max": 0.12286230717652796
+    },
+    "phaseWidthRatio": {
+      "min": 0.311099038111364,
+      "median": 1.0005405404426946,
+      "p95": 1.0322519503530156,
+      "max": 1.1110346470076822
+    },
+    "worldYFwidthM": {
+      "min": 0.1608656664051864,
+      "median": 0.3264770704283819,
+      "p95": 0.3580751496304003,
+      "max": 0.3607804412257565
+    },
+    "parentPlaneYFwidthM": {
+      "min": 0.29257395074543524,
+      "median": 0.32918502936996674,
+      "p95": 0.35820100032016455,
+      "max": 0.3605854835040532
+    },
+    "yWidthRatio": {
+      "min": 0.512792934218575,
+      "median": 1.0004962863042979,
+      "p95": 1.0006855017820468,
+      "max": 1.0007150057851963
+    },
+    "physicalBricksRowFwidth": {
+      "min": 1.0724377760343415,
+      "median": 2.181148758823232,
+      "p95": 2.4050170105366906,
+      "max": 41.53690266199162
+    },
+    "parentBricksRowFwidth": {
+      "min": 1.9504930049697573,
+      "median": 2.2034603444899403,
+      "p95": 2.403717393303229,
+      "max": 40.53248897516096
+    }
+  }
+}
