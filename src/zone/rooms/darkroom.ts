@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, dot, float, mix, smoothstep, texture, uniform, uv, vec3 } from 'three/tsl';
 import { contactSheet, type Negative, type Reader, type Sheet } from './contact-sheet';
+import { album, type Album } from '../../photos/album';
 import type { AudioEngine } from '../../audio/engine';
 import type { RoomCard } from './card';
 import type { Round } from './hands';
@@ -129,6 +130,20 @@ export class Darkroom {
     if (this.closed) return;
     this.prints?.draw(print);
     if (print?.tray) this.bath.follow(print.tray,print.lift ?? 0,dt,audio,this.prints?.wet);
+  }
+
+  /** Only the last tick of an actual lift transfers the exposure.
+   * A cancelled hand action leaves the roll and the seller alone. */
+  finish(print: Round['print'], store: Album = album): Promise<string> | null {
+    const frame = this.negative;
+    if (!print?.paper || print.lift !== 1 || frame?.subject !== 'swallows') return null;
+    if (frame.paper?.given) return Promise.resolve('“I saw this one hanging over the oranges.”');
+    return store.wash(frame.id,print.exposure).then(p => {
+      if (!p?.paper) return '“That negative is gone.”';
+      if (p.paper.exposure < .5) return '“A little pale. Try again, or take it to the kite seller.”';
+      if (p.paper.exposure > .82) return '“Heavy on the black. Another try before you see the kite seller?”';
+      return '“One for each of his children. Take this to the kite seller at Dragon Gate.”';
+    }).catch(() => '“Leave it here a little longer. Try again.”');
   }
 
   look(card: RoomCard, input: ReaderInput, aspect: () => number) {

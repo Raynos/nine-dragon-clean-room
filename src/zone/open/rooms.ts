@@ -104,6 +104,7 @@ export class Within {
     }
   }
   get tables(): readonly Table[] { return this.made.tables; }
+  finish(print: Round['print']) { return this.prints?.finish(print); }
   review(look = false): void {
     if (!this.prints) return;
     void this.prints.refresh();
@@ -204,7 +205,19 @@ export default {
     };
     /** he bends over it, and the lens with him */
     const bends = (w: Within, t: Table): void => {
-      t.again(); if (o.plays(plays(t.does.hands!.what, t.round, t.place, { input: o.input, sound: (id) => { if (id === 'cricket') chirps(o.audio); else game.sound(id, t.place.at); }, aspect: () => game.camera.aspect, ends: (q) => { if (q.says) says(w, q.says); done(w, t.does, !!q.says); }, stops: () => { w.busy = false; } }))) w.busy = true;
+      t.again();
+      if (o.plays(plays(t.does.hands!.what, t.round, t.place, {
+        input: o.input,
+        sound: (id) => { if (id === 'cricket') chirps(o.audio); else game.sound(id, t.place.at); },
+        aspect: () => game.camera.aspect,
+        ends(q) {
+          const reply = w.finish(q.print);
+          if (reply) void reply.then(line => { if (room === w) says(w,line); });
+          else if (q.says) says(w,q.says);
+          done(w,t.does,!!reply || !!q.says);
+        },
+        stops: () => { w.busy = false; },
+      }))) w.busy = true;
     };
     const does = (w: Within, d: Does): void => {
       if (d.id === 'look' || d.id === 'bath') w.review(d.id === 'look');

@@ -2,6 +2,7 @@ import { expect, it, vi } from 'vitest';
 import { Group, type Mesh } from 'three/webgpu';
 import { indoors } from '../../src/districts/west-market/indoors';
 import { into } from '../../src/zone/rooms/card';
+import { Album } from '../../src/photos/album';
 import { onLine } from '../../src/zone/rooms/line';
 import { dryingLine } from '../../src/zone/rooms/shell';
 import { Darkroom } from '../../src/zone/rooms/darkroom';
@@ -80,6 +81,28 @@ it('uses the negative chosen on the line and never changes the tray on a skip', 
   expect(room.negative?.id).toBe('p0');
   room.stop();
   expect(room.negative).toBeUndefined();
+});
+
+it('carries the real tray density to the seller only for a fully lifted, readable pair', async () => {
+  const { room, replace, paper } = stage();
+  const store = new Album(null);
+  const negative = { id:'two', taken:17, place:'Dragon Gate Square', subject:'swallows' as const,
+    width:300,height:200,blob:new Blob(['two birds'], {type:'image/jpeg'}) };
+  await store.keep(negative);
+  const lift = {paper, exposure:.69, lift:1};
+  await room.refresh();
+  expect(room.finish(lift,store)).toBeNull();
+  replace([pictures[3],negative]);
+  await room.refresh();
+  expect(room.finish({...lift,lift:.97},store)).toBeNull();
+  expect(room.finish({...lift,paper:null},store)).toBeNull();
+  expect((await store.read())[0].paper).toBeUndefined();
+  expect(await room.finish(lift,store)).toMatch(/kite seller/i);
+  expect((await store.read())[0].paper?.exposure).toBe(.69);
+  await store.remove(negative.id);
+  expect(await room.finish(lift,store)).not.toMatch(/kite seller/i);
+  room.stop();
+  expect(room.finish(lift,store)).toBeNull();
 });
 
 it('reads the actual clips from the newest out, without framing damaged negatives', async () => {
