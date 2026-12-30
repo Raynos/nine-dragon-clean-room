@@ -34,6 +34,7 @@ export class CityMoves {
   private readonly from = new Vector3();
   private readonly tmp = new Pose();
   private readonly lip = { x: 0, y: 1.9, z: 0.37, grade: 0 };
+  private runningStep = false;
   private rail = 0;
   private held = 0;
   private arriving = 0;
@@ -71,6 +72,8 @@ export class CityMoves {
       this.lip.y = st.lip.y - st.pos.y; this.lip.z = dx * sin + dz * cos;
       this.lip.grade = st.lip.grade ?? 0;
       this.over = m === 'mantle' ? st.lip.over : 0;
+      if (!this.held) this.runningStep = m === 'mantle' && !st.lip.rail && this.over < .25 &&
+        this.lip.y >= .5 * this.s && this.lip.y < 1.42 * this.s;
       if (m === 'hang') this.hanging = this.lip.y;
       this.rail = st.lip.rail ?? 0;
       // A handhold may be on a sheer wall, a corner, or the outer edge
@@ -207,8 +210,11 @@ export class CityMoves {
   /** Up and over: a pull, the hands turn from hanging to pushing, a knee and then a foot on the top. */
   private climbOver(p: Pose): void {
     const S = this.S, s = this.s, k = this.over, up = ss(0.05, 0.55, k), in_ = ss(0.55, 0.95, k), y = this.lip.y, z = this.lip.z;
-    const bow = up * (1 - in_ * 0.65);
-    p.hips.set(0, (0.04 - 0.3 * bow) * s, (0.05 * up - 0.02) * s);
+    // From a running jump the hands meet a much lower edge. Fold
+    // sooner to keep weight on them while the first knee clears.
+    const step = this.runningStep, load = step ? ss(.1, .31, k) * (1 - ss(.33, .73, k)) : 0;
+    const bow = up * (1 - in_ * 0.65) + .18 * load;
+    p.hips.set(0, (0.04 - 0.3 * bow - .082 * load) * s, (0.05 * up - 0.02) * s);
     p.hipsRot.set(0.55 * bow, 0.1 * bow, 0.1 * bow); p.spine.set(0.3 * bow, 0, 0); p.chest.set(0.22 * bow, -0.08 * bow, 0);
     p.neck.set(-0.2, 0, 0); p.head.set(-0.3 + 0.1 * up, 0, 0); p.shrugL = p.shrugR = lerp(0.42, 0.12, up);
     S.trunk(p);
@@ -219,8 +225,9 @@ export class CityMoves {
     // A narrow rail is no foothold. Draw the leading knee higher and
     // keep the following boot against the outside of the car.
     const wall = Math.min(z - 0.02 * s - this.rail, 0.34 * s);
-    const knee = ss(.19, .445, k), over = ss(.423, .54, k);
-    const rise = Math.min(.59 * s, y + (.05 + .17 * (1 - over)) * s);
+    const knee = step ? ss(.025, .29, k) : ss(.19, .445, k);
+    const over = step ? ss(.27, .385, k) : ss(.423, .54, k);
+    const rise = Math.min((step ? .785 : .59) * s, y + (.05 + .17 * (1 - over)) * s);
     const ry = this.rail ? lerp(.12 * s, y + .16 * s, ss(.3, .7, k)) : lerp(.12 * s, rise, knee);
     const rz = this.rail ? lerp(wall, z + .16 * s, ss(.5, .75, k)) : lerp(wall - .12 * knee * s, z + .16 * s, over);
     // Set the leading foot at the height of the board under the toe,

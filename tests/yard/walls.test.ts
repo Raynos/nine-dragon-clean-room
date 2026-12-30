@@ -134,6 +134,48 @@ it.each([1, 2])('loads the grips and keeps purchase until a boot takes over at %
   } finally { h.place.phys.world.free(); }
 });
 
+it.each([1, 2])('loads a short running mount before the lead boot takes over at %i ticks per frame', async ticks => {
+  const { h, hero, drawn, tick } = await course(2.48, 0, 0, 'slope');
+  try {
+    h.stick(0, -1);
+    for (let j = 0; j < 60 && hero.pos.z > -2.78; j++) tick();
+    h.pad.press('jump');
+    for (let j = 0; j < 7; j++) tick();
+    h.pad.release('jump');
+    const b = drawn.body, hips = b.bones[b.rig.id.hips];
+    const toe = b.bones[b.rig.id.toeR];
+    let last = hips.matrixWorld.elements[13], peak = 0, loads = 0, miss = 0, boot = 0;
+    let start = 0, elapsed = 0;
+    for (let j = 0; j < 48; j += ticks) {
+      tick(ticks);
+      const top = hips.matrixWorld.elements[13], speed = (top - last) / (ticks * M.tick);
+      last = top;
+      if (hero.st !== 'mantle') continue;
+      const lip = hero.lip!, k = hero.over;
+      if (!elapsed) start = lip.y - hero.pos.y;
+      const grip = Math.min(...[b.sockets.gripL, b.sockets.gripR].map(g => {
+        const e = g.matrixWorld.elements;
+        return Math.hypot(e[13] - lip.y, e[14] - lip.z);
+      }));
+      const [, y, z] = toe.matrixWorld.elements.slice(12), height = y - (2.48 + (-4 - z) * .35);
+      const planted = z < -4.06 && height > .02 && height < .11;
+      if (planted) boot += ticks;
+      if (grip < .106) loads += ticks;
+      else if (!planted && k >= .12 && k <= .82) miss += ticks;
+      peak = Math.max(peak, speed);
+      elapsed += ticks;
+    }
+    const info = JSON.stringify({ start, elapsed, peak, loads, miss, boot });
+    expect(start, info).toBeLessThan(1.26);
+    expect(start, info).toBeGreaterThan(.88);
+    expect(elapsed, info).toBeLessThanOrEqual(24);
+    expect(peak, info).toBeLessThan(7);
+    expect(loads, info).toBeGreaterThanOrEqual(6);
+    expect(boot, info).toBeGreaterThanOrEqual(5);
+    expect(miss, info).toBeLessThanOrEqual(2);
+  } finally { h.place.phys.world.free(); }
+});
+
 it.each([1, 2])('plants on the actual inclined surface beyond the grip at %i ticks per frame', async ticks => {
   const { h, hero, drawn, tick } = await course(3, 0, -3.6, 'slope');
   try {

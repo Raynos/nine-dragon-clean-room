@@ -6,7 +6,7 @@
 import { Mover, type Controls, type Look, type MoveAction } from '../actors/mover';
 import type { Anchor, Vec } from '../core/hook';
 import type { Place } from '../core/place';
-import { clamp, damp, lerp } from '../core/rng';
+import { clamp, damp, lerp, smooth } from '../core/rng';
 import { M } from '../metrics';
 import { BALL, Catches, outOfWater, intoWater, type CatchGeo, type Ending, type HoldFace, type Soft, type Water } from './catches';
 import { Fall, healthAfter, hurtBy, landing } from './falls';
@@ -593,6 +593,9 @@ export class Climber extends Mover {
   }
   private goOver(time: number): void {
     const lip = this.lip!, to = lip.stand!, up = lip.y + 0.05;
+    // A hip-high obstacle still takes one running step. When his feet
+    // are much lower, allow a little longer to push off the rim.
+    if (time === N.clamberTime) time = lerp(time, N.mantleTime, .54 * smooth(.62, N.hangBelow, up - this.pos.y));
     this.ease = null;
     this.path = { a: { ...this.pos }, b: { x: lip.x + lip.nx * OFF_WALL, y: up, z: lip.z + lip.nz * OFF_WALL }, c: { x: to.x, y: Math.max(up, to.y), z: to.z }, d: { ...to }, time };
     this.over = 0;
@@ -633,10 +636,12 @@ export class Climber extends Mover {
     // From a full hang he starts at rest, loads the grips, then extends
     // into the push. A running step over a low sill keeps its momentum.
     const pulling = b.y - a.y >= N.hangBelow && time >= N.mantleTime;
-    const crest = pulling ? .66 : .6;
+    const load = pulling ? 1 : smooth(.62, N.hangBelow, b.y - a.y);
+    const crest = .6 + .06 * load;
     if (k < crest) {
       const t = k / crest;
-      step(a, b, pulling ? t * t * (3 - 2 * t) : 1 - (1 - t) * (1 - t));
+      const push = t * t * (3 - 2 * t) + (pulling ? 0 : .32 * t * (1 - t) ** 2);
+      step(a, b, lerp(1 - (1 - t) ** 2, push, load));
     } else if (k < .92) step(b, c, (k - crest) / (.92 - crest));
     else step(c, d, (k - .92) / .08);
     this.setVel((this.pos.x - was.x) / DT, (this.pos.y - was.y) / DT, (this.pos.z - was.z) / DT);
