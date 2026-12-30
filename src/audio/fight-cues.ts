@@ -175,12 +175,14 @@ export function fightCues(fight: Fight, out: Speaker): void {
       }
       case 'clang': {
         if (!e.wall) { at('hit_metal'); break; }
-        const { at:point, floor, heavy } = e.wall;
+        const { at:point, floor, heavy, fixture } = e.wall;
         const k = rebound[floor], load = heavy ? 1 : .77;
-        // The surface sounds first. Enough of the blow comes back
-        // through the blade to hear a separate ring on a hard wall.
-        at(WALL[floor],point,{ pitch:heavy ? .84 : 1.04, volume:load });
-        at('blade_clash',point,{ pitch:heavy ? .79 : .98, volume:load*(.07+.59*k), delay:.008 });
+        // Strike harder and the mounting still rings at its own pitch.
+        // A check near the hand damps more of the blade's separate ring.
+        const sound = fixture==='rail' ? 'blade_rail' : fixture==='post' ? 'blade_post' : WALL[floor];
+        at(sound,point,{ pitch:fixture ? 1 : heavy ? .84 : 1.04, volume:load });
+        const ring = load*(.07+.59*k)*(fixture==='rail' ? .69 : 1);
+        at('blade_clash',point,{ pitch:heavy ? .79 : .98, volume:ring, delay:.008 });
         break;
       }
       case 'draw': at('weapon_swap'); break;

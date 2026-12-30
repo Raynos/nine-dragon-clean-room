@@ -43,6 +43,23 @@ test('a blade that catches metal rings in the fingers and a hard swing carries m
   expect(wood.duration!).toBeLessThan(steel.duration!);
 });
 
+test('the bar stops the blade nearer the hand than the brass post', async () => {
+  const { fight } = await ring();
+  try {
+    const playEffect = vi.fn(async (_type:string,_effect:GamepadEffectParameters) => 'complete');
+    vi.stubGlobal('navigator',{ getGamepads:()=>[{ connected:true, vibrationActuator:{ playEffect } }] });
+    impacts(fight,{ device:'gamepad', blocked:false, vibration:1 });
+    vi.spyOn(performance,'now').mockReturnValueOnce(100).mockReturnValue(500);
+    const at = { x:0,y:51,z:-.35 }, normal = { x:0,y:0,z:1 };
+    for (const fixture of ['post','rail'] as const)
+      fight.emit({ type:'clang',wall:{ at,normal,floor:'metal',heavy:false,fixture } });
+    const [post,rail] = playEffect.mock.calls.map(c=>c[1]);
+    expect(post.weakMagnitude!).toBeGreaterThan(rail.weakMagnitude!);
+    expect(post.strongMagnitude!).toBeLessThan(rail.strongMagnitude!);
+    expect(post.duration!).toBeLessThan(rail.duration!);
+  } finally { fight.phys.world.free(); }
+});
+
 test('a knockdown cuts through a glancing hit but multiple contacts never buzz over it', async () => {
   const { fight } = await ring({ level: 3, seed: 1 });
   const vibrate = vi.fn();

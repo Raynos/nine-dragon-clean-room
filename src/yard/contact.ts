@@ -18,8 +18,8 @@ const GLOW = .098, FAR = 4.5, BRIGHT = 3.8;
 
 /** Only cut a groove if both ends would land on the same fixed face.
  * Moving cars, cloth, thin edges and gaps still throw fragments. */
-function roomForCut(phys: Fight['phys'], { at, normal, floor }: WallStrike): boolean {
-  if (floor === 'wet' || floor === 'dirt' || Math.abs(normal.y) > .001) return false;
+function roomForCut(phys: Fight['phys'], { at, normal, floor, fixture }: WallStrike): boolean {
+  if (fixture || floor === 'wet' || floor === 'dirt' || Math.abs(normal.y) > .001) return false;
   const { x, z } = normal;
   if (x*x+z*z < .999) return false;
   const end = (s: number) => {

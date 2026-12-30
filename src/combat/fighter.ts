@@ -16,7 +16,7 @@ import { M } from '../metrics';
 import { bite, foeHit, heroHit, heroHp } from './balance';
 import { COUNTER, FINISHER, isRanged, MELEE_IDS, RANGED_IDS, RULES, WEAPONS, weaponLevel, type Melee, type MeleeId, type Move, type Ranged, type RangedId, type WeaponId } from './data';
 import { eased, fullFor, spared } from './ease';
-import { tellLive, type Hit, type Tell } from './events';
+import { tellLive, type Hit, type Tell, type WallStrike } from './events';
 import type { Fight } from './fight';
 import { fallWay, HURT, reactionTo, type Reaction } from './hurt';
 import { fullMagazines, readWeapons, type WeaponSave } from './loadout';
@@ -650,7 +650,16 @@ export class Fighter {
     if (!face) return;
     a.checked = true;
     if (move.wide) a.wall = face;
-    this.fight.emit({ type:'clang', wall:{ at:face.at, normal:face.normal, floor:hit.floor ?? 'stone', heavy:!!move.heavy } });
+    const { at, normal:n } = face;
+    const wall: WallStrike = { at, normal:n, floor:hit.floor ?? 'stone', heavy:!!move.heavy };
+    if (face.rim && hit.floor === 'metal') {
+      // A rail carries the blow along its span. The brass lookout has a
+      // short body instead. Probe both ways so the end still sounds hollow.
+      const spans = (t: number) => phys.cast(at.x+.03*n.x+t*n.z,at.y-.02,at.z+.03*n.z-t*n.x,
+        -n.x,0,-n.z,.06)?.collider === hit.collider;
+      wall.fixture = spans(.46) || spans(-.46) ? 'rail' : 'post';
+    }
+    this.fight.emit({ type:'clang', wall });
   }
 
   private cut(a: NonNullable<Fighter['act']>): void {

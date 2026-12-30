@@ -41,7 +41,11 @@ export const tellLive = (t: Tell): boolean => !t.done || t.flying > 0 || t.linge
 
 export type Cause = 'hero' | 'fall' | 'talisman' | 'lost' | 'gave_up';
 /** Where a wide swing ran out of room. The normal faces back into the street. */
-export interface WallStrike { at: Vec; normal: Vec; floor: Floor; heavy: boolean }
+export interface WallStrike {
+  at: Vec; normal: Vec; floor: Floor; heavy: boolean;
+  /** What rings when the blade catches an exposed metal edge. */
+  fixture?: 'post' | 'rail';
+}
 /** Why a cut hardly did anything. An optional action lights the player's
  * binding on the second denial, while ordinary advice waits for three. */
 export interface Weak { word: string; line: string; way?: WayId }

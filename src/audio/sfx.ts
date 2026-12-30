@@ -509,6 +509,26 @@ export const RECIPES: Record<SfxId, Recipe> = {
     transient(s,0,.42,1260);
     for (let i=0;i<3;i++) click(s,.011+i*.017+rand(0,.009),rand(1620,3140),.32-.067*i,.021);
   } },
+  blade_post: { g:.74, sp:.08, fixed:true, fn: s => {
+    // A short bright shell and the double knock of its swivel.
+    transient(s,0,.57,4020);
+    s.ring({ f:718, r:[1,1.36,2.77,4.63], dur:.39, peak:.176, tilt:.87 });
+    thump(s,.003,244,126,.103,.29);
+    const play = rand(.019,.034);
+    click(s,play,2180,.37,.012);
+    s.ring({ t:play, f:386, r:[1,3.32], dur:.19, peak:.081 });
+    click(s,play+rand(.023,.042),1410,.21,.018);
+  } },
+  blade_rail: { g:.81, sp:.12, fixed:true, fn: s => {
+    // The lower pipe mode outlives the scrape. Then the nearest joint
+    // starts up, with the same hollow body as a shoulder hitting it.
+    transient(s,0,.54,3460);
+    s.ring({ f:238, r:[1,2.82,5.31,9.22], dur:.64, peak:.22, tilt:.84 });
+    s.noise({ t:.002, dur:.081, a:.013, peak:.34, type:'bandpass', f:3410, f2:1100, q:1.43 });
+    const joint = rand(.025,.04);
+    thump(s,joint,183,66,.12,.44);
+    s.ring({ t:joint, f:837, r:[1,2.76], dur:.166, peak:.094 });
+  } },
   hit_metal: { g: 0.7, sp: 1.2, fixed:true, fn: (s) => {
     transient(s, 0, 0.5, 3000);
     s.ring({ f: rand(1050, 1150), r: [1, 2.76, 5.4], dur: 0.65, peak: 0.17 });

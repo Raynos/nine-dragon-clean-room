@@ -5,6 +5,7 @@ import type { PlayOpts, SfxId } from '../../src/audio/types';
 import type { Hit } from '../../src/combat/events';
 import { OWN } from '../../src/foes/kinds';
 import type { Deck } from '../../src/move/deck';
+import { box } from '../bot';
 import { ring } from '../combat/ring';
 
 async function stage() {
@@ -20,6 +21,27 @@ async function stage() {
   };
   return { r, heard, blow, guard, drone };
 }
+
+it.each([
+  [-.1,.2,.75,'blade_post'], [0,4,.55,'blade_rail'], [3.8,4,.55,'blade_rail'], [0,4,2,'hit_metal'],
+] as const)('hears the real metal span at x %d and half width %d', async (x,width,h,sound) => {
+  // Also strike within a hand of a rail's end. It has to sound like
+  // the middle even with only one ray finding the support.
+  const r = await ring({ level:5, boxes:[{ ...box(x,50+h,-.55,width,h,.2),floor:'metal' }] });
+  try {
+    const heard: { id:SfxId; opts:PlayOpts }[] = [];
+    fightCues(r.fight,{ play:(id,opts={})=>heard.push({ id,opts }) });
+    r.hand.tap('attack'); r.run(.7);
+    r.hand.tap('heavy'); r.run(1);
+    const surface = heard.filter(h=>h.id===sound);
+    const strikes = r.of('clang');
+    expect(strikes).toHaveLength(2);
+    expect(surface.map(h=>h.opts.pos)).toEqual(strikes.map(s=>s.wall?.at));
+    expect(surface[1].opts.volume!).toBeGreaterThan(surface[0].opts.volume!);
+    if (sound!=='hit_metal') expect(surface[0].opts.pitch).toBe(surface[1].opts.pitch);
+    expect(heard.filter(h=>h.id==='blade_clash')).toHaveLength(2);
+  } finally { r.fight.phys.world.free(); }
+});
 
 it('places both the wall impact and the ringing blade at the point of contact', async () => {
   const { r, heard } = await stage();

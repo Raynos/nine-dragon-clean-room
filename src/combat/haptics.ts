@@ -51,7 +51,11 @@ export function impacts(fight: Fight, hand: Pick<Input, 'device' | 'blocked' | '
       case 'clang': {
         if (!e.wall) { pulse(.07,.47,35); break; }
         const k = rebound[e.wall.floor], load = e.wall.heavy ? 1 : .62;
-        pulse(.32*load,.07+.58*k*load,Math.round(19+31*k+11*load));
+        // The rail checks the blade close to his hand. A short post
+        // meets the outer steel and carries less weight into the grip.
+        const rail = e.wall.fixture === 'rail', post = e.wall.fixture === 'post';
+        pulse((rail ? .47 : post ? .25 : .32)*load,.07+(post ? .66 : .58)*k*load,
+          Math.round(19+31*k+11*load+(rail ? 7 : post ? -7 : 0)));
         break;
       }
       case 'finish': case 'drop_strike': pulse(.8, .55, 114); break;
