@@ -123,7 +123,7 @@ export class FallCam {
     const wet = this.kept ? -WET * this.high : 0; this.kept = false;
     this.onWall(dt);
     const { hero: h, cam } = this, why = this.wants, held = cam.handsOff < N.camYield;
-    const was = this.k;
+    const was = this.k, wasTilt = cam.shot.tilt;
     this.k = why ? Math.min(1, this.k + dt / N.camTurn) : Math.max(0, this.k - dt / (N.camTurn * (h.st === 'hang' ? 2 : 1)));
     const s = this.k * this.k * (3 - 2 * this.k); /* (falling, or with his hands on a wall, the lens may go round him to find room, as in a fight) */ if (this.k > 0 || h.st === 'hang' || h.st === 'climb') cam.fights = true;
     // (on foot nothing turns the picture for him, wherever the wall is: what the lens does without room is camera.ts's, wayOut)
@@ -163,6 +163,11 @@ export class FallCam {
       // from where he looks himself to where the fall is
       cam.shot.tilt = Math.min(0, -Math.max(this.down, Math.min(STEEP.most, this.down + more)) - cam.pitch) * s;
     } else if (!why && this.k > 0) { if (!held) cam.shot.tilt = damp(cam.shot.tilt, h.st === 'hang' ? this.atHim() : wet, 7, dt); } else if (!why) cam.shot.tilt = damp(cam.shot.tilt, wet, 9, dt);
+    // In a dive the spring has to travel a full arm's length around the
+    // shoulder. Turning faster than the arm can travel sees past his
+    // head, especially as the canopy brakes a fall and the eye is high.
+    if (!held && h.st === 'dive') cam.shot.tilt = Math.max(wasTilt - 2.05 * dt, cam.shot.tilt);
+    if (!held && h.st === 'glide' && wasTilt < 0) cam.shot.tilt = Math.min(wasTilt + 1.12 * dt, cam.shot.tilt);
     const out = why === 'edge' || (!why && this.k < 0.4) ? 0 : s;
     // (its own boom is a good quarter longer already when it looks down)
     cam.shot.boom = damp(cam.shot.boom, this.hangs && !this.saved ? HANG.boom : roof ? 1.12 : lerp(1, N.camBoom / (M.boomWide * 1.25), out), this.hangs ? 4 : 8, dt);

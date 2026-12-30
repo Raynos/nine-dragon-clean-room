@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
 import { M } from '../../src/metrics';
 import { LanternWind } from '../../src/zone/neighbourhood/dragon-gate/wind';
+import { SpringCamera } from '../../src/actors/camera';
+import { FallCam } from '../../src/move/fall-cam';
 import { box, floor, Hands, yard } from './hands';
 import { holdsWind, rideWind } from '../../src/zone/neighbourhood/dragon-gate/wind-ride';
 import { onShow } from '../../src/zone/neighbourhood/dragon-gate/show';
@@ -200,4 +202,49 @@ it.each(['coast', 'dive', 'stop'])('signals the player and the square once along
   expect(delta).toBeLessThan(.06);
   expect(h.place.rising(h.pos)).toBe(null);
   d.remove();
+});
+
+it.each([1.6, 390 / 844])('keeps the chest in frame through the bottom turn at aspect %f', async aspect => {
+  for (const stride of [2, 1, 3]) for (const delay of [23, 36, 42]) {
+    const { d, h } = await opening();
+    const hero = Object.assign(h, { people: [] });
+    const cam = new SpringCamera(h.place.phys), lens = new FallCam(h, cam);
+    cam.pitch = .04;
+    const game = { hero, cam, hand: d.pad } as unknown as Game;
+    const dt = stride * M.tick;
+    for (let i = 0; i < 60; i++) cam.update(dt, h.pos, aspect);
+    let ride!: Playing;
+    rideWind({ game, plays: p => { ride = p; return true; } });
+    let edge = 0, worst = 0, lost = 0, high = 0;
+    for (let j = 0; j <= 480; j++) {
+      if (j === 187) d.pad.tap('dodge');
+      if (j === 187 + delay) d.pad.tap('jump');
+      d.look.yaw = cam.yaw;
+      d.tick();
+      ride.tick(M.tick);
+      if (j % stride !== 0) continue;
+      cam.gliding = h.st === 'glide';
+      lens.update(dt, aspect);
+      const old = { ...cam.shot };
+      cam.shot.boom *= ride.shot!.boom!;
+      cam.shot.tilt += ride.shot!.tilt!;
+      cam.shot.rise += ride.shot!.rise!;
+      cam.update(dt, h.pos, aspect);
+      Object.assign(cam.shot, old);
+      if (j < 180) continue;
+      const { yaw, pitch } = cam.look;
+      const ahead = (cam.eye.x - h.pos.x) * Math.sin(yaw) + (cam.eye.z - h.pos.z) * Math.cos(yaw);
+      const angle = Math.atan2(h.pos.y + 1.28 - cam.eye.y, ahead) - pitch;
+      const over = Math.abs(Math.tan(angle) / Math.tan(cam.fov * Math.PI / 360));
+      high = Math.max(high, pitch);
+      if (over > edge) { edge = over; worst = j; }
+      if (!cam.heroShown || !cam.sees(h.pos, aspect)) lost++;
+    }
+    const label = JSON.stringify({ stride, delay, edge, worst, high, lost });
+    expect.soft(edge, label).toBeLessThan(.75);
+    expect.soft(lost, label).toBe(0);
+    if (delay >= 36) expect.soft(high, label).toBeGreaterThan(.12);
+    ride.stop();
+    d.remove();
+  }
 });

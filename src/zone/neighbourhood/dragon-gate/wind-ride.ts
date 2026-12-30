@@ -40,8 +40,8 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
       if (cam.handsOff < .16) aimed = true;
       // Start following his dive before the normal long-fall camera
       // takes hold. At the bottom look towards the opening in the roof.
-      const tilt = plunge ? .24 - .54 * smooth(0, 21, -hero.vel.y) : -.214 * smooth(2.12, 5.8, t) * flying;
-      shot.tilt = damp(shot.tilt, aimed ? 0 : tilt, plunge ? 8 : 6, dt);
+      const tilt = plunge ? .22 - .48 * smooth(0, 21, -hero.vel.y) : -.214 * smooth(2.12, 5.8, t) * flying;
+      shot.tilt = damp(shot.tilt, aimed ? 0 : tilt, wind.lifting ? 2.45 : 6, dt);
       if (!aimed) {
         const yaw = -1.09 + 1.37 * smooth(1.1, 3.72, t) + 1.21 * smooth(3.28, 5.9, t) - 1.49 * smooth(7.6, 10.26, t);
         const by = angDiff(cam.yaw, yaw) * (1 - Math.exp(-dt * 4.4));
