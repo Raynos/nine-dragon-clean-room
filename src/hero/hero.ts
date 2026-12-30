@@ -190,6 +190,7 @@ export class Hero {
     this.lower += (low - this.lower) * (1 - Math.exp(-12 * dt));
     Object.assign(st, src); st.pos = { x: src.pos.x, y: this.visY - this.lower, z: src.pos.z };
     st.floorIn = src.floorIn;
+    st.breathing = src.breathing;
     // (what is left out of a state stays as it last was; these are for now only)
     // The rack authors two-handed constraints only while wielding a pole.
     // Letting the last one persist overrides later attacks and speaking hands.

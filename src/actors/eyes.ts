@@ -3,6 +3,7 @@ import { RULES } from '../combat/data';
 import type { Vec } from '../core/hook';
 import { clamp, smooth } from '../core/rng';
 import { M } from '../metrics';
+import type { Breath } from '../move/breathing';
 
 const NECK = M.bodyRadius + 2*M.bodyHalfHeight;
 const vertical = (aspect: number) => 66 + 10*smooth(1.5,.5,aspect);
@@ -51,13 +52,12 @@ export class Eyes {
   private live = false;
   private planted = false;
   private stair = 0;
-  private breath = 0;
-  private effort = 0;
+  breathing?: Breath;
 
   reset(): void {
     this.live = false;
     this.x.reset(); this.y.reset(); this.z.reset();
-    this.stair = this.breath = this.effort = this.roll = this.bend = 0;
+    this.stair = this.roll = this.bend = 0;
   }
 
   stepOn({ side, facing, strength, landing }: Pick<Footfall,'side'|'facing'|'strength'|'landing'>): void {
@@ -66,7 +66,6 @@ export class Eyes {
     this.x.v += shift*Math.cos(facing);
     this.z.v -= shift*Math.sin(facing);
     this.y.v -= (landing ? 1.55 : .83)*strength;
-    this.effort = Math.min(1,this.effort+.12*strength);
   }
 
   step(dt: number, feet: Vec, look: { yaw: number; pitch: number }, grounded: boolean, aspect: number, shakes: number, suspended = false): this {
@@ -74,8 +73,6 @@ export class Eyes {
     if (dt > .25 || Math.hypot(walk,dy) > Math.max(1,dt*42)) this.reset();
     if (this.live && dt > 0) {
       this.x.advance(dt,10); this.z.advance(dt,10); this.y.advance(dt,20);
-      this.effort *= Math.exp(-dt/4);
-      this.breath += dt*(1.5+this.effort*2);
       // Spread a tread over the ankle and knee travel. Follow the
       // interpolated feet directly on a lift, a jump or a plunge.
       const step = grounded && this.planted && Math.abs(dy) < .35 && walk > .002;
@@ -86,7 +83,7 @@ export class Eyes {
     this.last.x = feet.x; this.last.y = feet.y; this.last.z = feet.z;
     const gain = clamp(shakes,0,1);
     const x = gain*clamp(this.x.x,-.015,.015), z = gain*clamp(this.z.x,-.015,.015);
-    const air = Math.sin(this.breath)*(.0015+.001*this.effort);
+    const air = this.breathing ? this.breathing.rise*(.0015+.001*this.breathing.effort) : 0;
     // A look down pivots from the base of the neck. Put both eyes in
     // front of his lapels, without taking the lens outside the capsule.
     const down = this.bend = smooth(.25,.884,-look.pitch);

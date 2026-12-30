@@ -2,6 +2,7 @@
 // The body never moves itself: it is placed at `pos`, turned to `facing`, and
 // animates to match the velocity and mode it is given.
 
+import type { Breath } from '../move/breathing';
 import type { BlowName } from './anim/blows';
 import type { FacePose } from './anim/face';
 import type { LoadPose } from './anim/loads';
@@ -196,6 +197,8 @@ export interface HeroState {
   /** A load on the forearm and the long coat change how the Courier
    * stands, even when the blade is down. Choreographed poses opt out. */
   travelling?: boolean;
+  /** Measured exertion through a run and its recovery. */
+  breathing?: Breath;
   /** Weight over the feet as he turns his gaze down past the lapels, 0..1. */
   peering?: number;
   /** How far he brings a drawn point across his coat in a narrow space. */

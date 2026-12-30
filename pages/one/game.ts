@@ -112,6 +112,7 @@ export class OneGame implements PlayedGame {
       });
     this.sounds.onLanding = impacts(fight, input);
     this.sounds.onWeight = step => this.viewpoint.eyes.stepOn(step);
+    this.body.st.breathing = this.viewpoint.eyes.breathing = this.sounds.breath;
     fightCues(fight, told.audio); this.walk = walks(input);
     this.born = new Set(phys.platforms.keys()); this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
   }

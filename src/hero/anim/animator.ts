@@ -485,7 +485,11 @@ export class Animator {
     this.shift = damp(this.shift, moving ? 0 : this.support, 1.6, dt);
     const manner = this.street, ownTime = manner ? this.t * manner.pace + manner.phase : this.t;
     const steady = st.contact?.steady ? st.contact.weight * st.contact.steady : 0;
-    const breath = Math.sin(ownTime * 1.7), idle = 1 - amp, sh = this.shift * idle * (1 + CONVERSE.shift * this.cv) * (1 - steady);
+    // His stride stops before the work of breathing subsides. Keep
+    // shoulders and jaw moving on the heard cycle through recovery.
+    const airNow = st.travelling && !st.speak ? st.breathing : undefined;
+    const breath = airNow?.rise ?? Math.sin(ownTime * 1.7), exertion = airNow?.effort ?? 0;
+    const idle = 1 - amp, sh = this.shift * idle * (1 + CONVERSE.shift * this.cv) * (1 - steady);
 
     p.hips.set(sh * 0.046 * s + amp * 0.018 * s * (1 - run) * Math.sin(th - 0.3), 0, 0);
     const bobA = lerp(0.022, -0.045, run) * s * amp;
@@ -523,10 +527,10 @@ export class Animator {
     const pelYaw = -amp * lerp(0.11, 0.2, run) * Math.cos(th - 0.2);
     p.hipsRot.set(leanF * 0.45 - this.land * 0.5, pelYaw + sh * 0.07, leanS * 0.5 + amp * lerp(0.05, 0.035, run) * Math.sin(th - 0.2) + sh * 0.085);
     p.spine.set(leanF * 0.3 + breath * 0.008, -pelYaw * 0.8, leanS * 0.25 - sh * 0.05 - amp * 0.025 * Math.sin(th - 0.2));
-    p.chest.set(leanF * 0.25 - breath * 0.02 - this.land * 0.6, -pelYaw * 0.95 - sh * 0.05, leanS * 0.25 - sh * 0.065 - amp * 0.02 * Math.sin(th - 0.2));
+    p.chest.set(leanF * 0.25 - breath * (.02 + .023*exertion) - this.land * 0.6, -pelYaw * 0.95 - sh * 0.05, leanS * 0.25 - sh * 0.065 - amp * 0.02 * Math.sin(th - 0.2));
     p.neck.set(-leanF * 0.25 + .22 * down - .07 * up, pelYaw * 0.35, -leanS * 0.3);
     p.head.set(-leanF * 0.35 + this.land * 0.4 + idle * 0.03 * Math.sin(this.t * 0.31 + 1), pelYaw * 0.4 + idle * 0.07 * Math.sin(this.t * 0.23) * Math.sin(this.t * 0.071 + 2), -leanS * 0.2 + sh * 0.035);
-    p.shrugL = p.shrugR = breath * 0.016 + 0.02 * run;
+    p.shrugL = p.shrugR = breath * (.016 + .041*exertion) + .02 * run;
     if (this.stoop > 0) { const k = this.stoop; p.hips.y -= 0.03 * s * k; p.hipsRot.x += 0.05 * k; p.spine.x += 0.14 * k; p.chest.x += 0.26 * k; p.neck.x -= 0.1 * k; p.head.x -= 0.2 * k; p.hips.z -= 0.02 * s * k; p.shrugL -= 0.035 * k; p.shrugR -= 0.035 * k; }
     const easeIn = manner && !st.contact && !st.down && !seated ? idle * (1 - this.cv) : 0;
     const weight = manner ? manner.side * easeIn : 0;
@@ -1051,14 +1055,16 @@ export class Animator {
       // In play the eyes lead a glance. A slower breath opens the jaw when
       // running, while drawing the sword sets it. Spoken acting owns the face.
       const moving = this.runBlend, set = st.armed ? 1 : 0;
-      const inhale = .5 + .5 * breath;
+      const inhale = .5 + .5 * breath, flow = airNow?.flow ?? 0;
+      const opening = Math.abs(flow)*ss(.16,.72,exertion)*(1-.5*set);
       const f = this.travellingFace, glance = Math.min(1, Math.abs(gy)*3.6);
       f.squint = .119 + .064 * glance + .23 * moving + .164 * set;
       f.browDown = .174 + .091 * moving + .28 * set;
       f.browUpL = .096 + .092 * glance + .043 * inhale;
-      f.press = (.078 + .115 * set) * (1 - moving);
-      f.smileR = (.107 + .061 * inhale) * (1 - moving) * (1 - set);
-      f.jaw = moving * (.112 + .132 * inhale);
+      f.press = (.078 + .115 * set) * (1 - moving) * (1 - opening);
+      f.smileR = (.107 + .061 * inhale) * (1 - moving) * (1 - set) * (1 - opening);
+      f.jaw = Math.max(moving * (.112 + .132 * inhale), opening*(flow>0 ? .215 : .163));
+      f.round = flow<0 ? .122*opening : 0;
       expression = f;
     }
     F.update(dt, expression, st.talk ?? 0, gy, gp);
