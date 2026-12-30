@@ -4,6 +4,7 @@ import { inBackground } from '../../src/look/ready';
 import { Facades, house } from '../../src/look/towers/facades';
 import { first } from '../../src/look/turns';
 import { Dress } from '../../src/zone/city/dress';
+import { Stale } from '../../src/zone/city/stale';
 import { CityGround } from '../../src/zone/city/stream';
 
 function scene() {
@@ -69,17 +70,20 @@ test('a delayed house opens its door once and can take over without closing the 
     phys: { openRoom: (_: string, on: boolean) => room.push(on) },
     drawing: { unreadies: (id: string) => released.push(id) },
   }) as unknown as CityGround;
-  const district = Object.assign(Object.create(Dress.prototype) as object, { city: ground }) as unknown as { covers(q: object): void };
+  const stale = new Stale();
+  const district = Object.assign(Object.create(Dress.prototype) as object, { city: ground, stale }) as unknown as { covers(q: object): void };
   const card = { id: 'side', covers: [{ min: { x: 1, y: 0, z: 1 }, max: { x: 5, y: 3, z: 5 } }] };
   const q = { card, facades: wait(), cover: { now: () => () => { throw new Error('premature cover'); } } };
   draw(awake);
   district.covers(q);
+  expect(stale.tick(0, 1, false)).toBe(true);
   expect(room).toEqual([true]);
   expect(hidden.get('side')).toEqual([]);
   expect(released).toContain('side');
   draw(asleep);
   expect(q.facades.ready()).toBe(true);
   district.covers(q);
+  expect(stale.tick(0, 1, false)).toBe(true);
   expect(hidden.get('side')).toEqual(card.covers);
   expect(room).toEqual([true]);
   expect(q.facades).toBeUndefined();
