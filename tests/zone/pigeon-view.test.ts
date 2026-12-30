@@ -1,0 +1,65 @@
+import { expect, it } from 'vitest';
+import { Scene, Vector3 } from 'three/webgpu';
+import { Homing } from '../../src/zone/roosts/flight';
+import { LoftView } from '../../src/zone/roosts/view';
+
+const rail = { name:'loft', at:{x:87,y:330,z:90}, yaw:0, feet:[0,1], depth:6 };
+it('lays the flight feathers to the sides at rest and turns both wrists on the downstroke', () => {
+  const b = new Homing(rail,0);
+  b.yaw = 0;
+  const flock = new LoftView([b],rail.at), g=flock.mesh.geometry;
+  const position = g.getAttribute('position'), array = position.array;
+  const size = () => { g.computeBoundingBox(); return g.boundingBox!.getSize(new Vector3()); };
+  const folded=size();
+  expect(folded.z).toBeGreaterThan(.295);
+  expect(folded.z).toBeLessThan(.365);
+  expect(folded.y).toBeGreaterThan(.22);
+  expect(folded.x).toBeLessThan(.16);
+  expect(g.boundingBox!.min.y).toBeGreaterThan(-.014);
+  b.spread = b.stroke = b.fan = b.tuck = 1;
+  b.phase = 1.97;
+  flock.draw();
+  expect(size().x).toBeGreaterThan(.55);
+  b.phase = 0;
+  flock.draw();
+  const wingUp = size();
+  expect(wingUp.x).toBeLessThan(.44);
+  expect(g.boundingBox!.max.y).toBeGreaterThan(.34);
+  // The outer feathers reach their lowest point after the shoulder.
+  b.phase = Math.PI;
+  flock.draw(); size();
+  const shoulderLow = g.boundingBox!.min.y;
+  b.phase += .51;
+  flock.draw(); size();
+  expect(g.boundingBox!.min.y).toBeLessThan(shoulderLow-.015);
+  expect(g.boundingBox!.min.y).toBeLessThan(-.085);
+  expect(g.getAttribute('position').array).toBe(array);
+  flock.end();
+});
+
+it('keeps the whole flock in a single indexed draw with correct culling through a turn', () => {
+  const birds = Array.from({length:12},(_,i)=>new Homing({...rail,feet:[0,1],name:'loft '+i},i%2));
+  const flock=new LoftView(birds,rail.at);
+  const {geometry:g}=flock.mesh;
+  const p=g.getAttribute('position'), n=g.getAttribute('normal');
+  expect(g.index!.count/3).toBeLessThan(24000);
+  expect(Math.max(...g.index!.array)).toBeLessThan(p.count);
+  expect(g.groups).toHaveLength(0);
+  const v=new Vector3();
+  birds.forEach((b,i)=>{
+    b.at.z+=.68*i;
+    b.at.y+=.21*i;
+    b.roll=i*.31; b.pitch=i*.05; b.spread=i/11;
+  });
+  flock.draw();
+  let normal=Infinity, out=-Infinity;
+  for(let i=0;i<p.count;i++) {
+    out=Math.max(out,g.boundingSphere!.distanceToPoint(v.fromBufferAttribute(p,i)));
+    normal=Math.min(normal,v.fromBufferAttribute(n,i).length());
+  }
+  expect(out).toBeLessThan(0);
+  expect(normal).toBeGreaterThan(.01);
+  const scene=new Scene(); scene.add(flock.mesh);
+  flock.end();
+  expect(flock.mesh.parent).toBeNull();
+});
