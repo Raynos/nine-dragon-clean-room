@@ -13,11 +13,13 @@ test('the mission is over, or he has left it: it goes', async () => { const { o,
 test('without a line he stays in the game, is told so, and can press it again', async () => { const { o, is } = page(); is.tick(200); o.answers = false; expect(await is.press()).toBe(false); expect(o.opened).toBe(0); expect(is.says).toContain('does not answer'); is.tick(200); expect(is.looks).toBe('whole'); o.answers = true; expect(await is.press()).toBe(true); expect(o.opened).toBe(1); });
 test('its key is nobody else\'s, even when all the spare letters have been assigned', () => {
   const held: Record<string,string> = { ...USUAL };
-  for (const k of ['KeyL', 'KeyO', 'KeyB', 'KeyN', 'Digit0']) {
+  for (const k of ['KeyL', 'KeyO', 'KeyN', 'Digit0', 'Digit9']) {
     expect(Object.values(DEEDS).map(d => d[1])).not.toContain(k);
     expect(keyOf(held)).toBe(k);
     held[k] = k;
   }
   expect(keyOf(held)).toBeNull();
+  // Moving the shutter elsewhere must not change the reload prompt to B.
+  expect(keyOf({ ...held, photo: 'Digit8' })).toBeNull();
   expect(keyOf({ ...USUAL, map: 'KeyL' })).toBe('KeyO');
 });
