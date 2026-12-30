@@ -1,0 +1,318 @@
+[
+  {
+    "id": "golden/masks",
+    "eye": [
+      130.1541809127216,
+      193.60000000000002,
+      -4.730993321392918
+    ],
+    "target": [
+      116.01204528899065,
+      193.60000000000002,
+      9.411142302338014
+    ],
+    "hero": {
+      "x": 127.4,
+      "y": 192.10000000000002,
+      "z": -1.1
+    },
+    "fov": 52,
+    "source": {
+      "id": "golden/masks",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "mask-yard/gorge",
+      "feet": {
+        "x": 127.4,
+        "y": 192.10000000000002,
+        "z": -1.1
+      },
+      "headingDegrees": 315,
+      "requestedPitch": 0,
+      "zoom": 1.05,
+      "actualPitch": 0,
+      "actualYaw": 8.63937979737193,
+      "eyes": [
+        130.1541809127216,
+        193.60000000000002,
+        -4.730993321392918
+      ],
+      "target": [
+        116.01204528899065,
+        193.60000000000002,
+        9.411142302338014
+      ],
+      "arm": 4.515,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "5,2,3",
+        "5,2,4",
+        "5,3,3",
+        "5,3,4",
+        "6,2,3",
+        "6,2,4",
+        "6,3,3",
+        "6,3,4"
+      ],
+      "stockSolids": 10662,
+      "fov": 52
+    }
+  },
+  {
+    "id": "inspection-masks-girder306",
+    "eye": [
+      130.1541809127216,
+      193.60000000000002,
+      -4.730993321392918
+    ],
+    "target": [
+      61.629,
+      247.5,
+      143.593
+    ],
+    "hero": {
+      "x": 127.4,
+      "y": 192.10000000000002,
+      "z": -1.1
+    },
+    "fov": 25,
+    "source": {
+      "id": "golden/masks",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "mask-yard/gorge",
+      "feet": {
+        "x": 127.4,
+        "y": 192.10000000000002,
+        "z": -1.1
+      },
+      "headingDegrees": 315,
+      "requestedPitch": 0,
+      "zoom": 1.05,
+      "actualPitch": 0,
+      "actualYaw": 8.63937979737193,
+      "eyes": [
+        130.1541809127216,
+        193.60000000000002,
+        -4.730993321392918
+      ],
+      "target": [
+        116.01204528899065,
+        193.60000000000002,
+        9.411142302338014
+      ],
+      "arm": 4.515,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "5,2,3",
+        "5,2,4",
+        "5,3,3",
+        "5,3,4",
+        "6,2,3",
+        "6,2,4",
+        "6,3,3",
+        "6,3,4"
+      ],
+      "stockSolids": 10662,
+      "fov": 52
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  },
+  {
+    "id": "golden/square-from-above",
+    "eye": [
+      -26,
+      282,
+      60
+    ],
+    "target": [
+      6,
+      250,
+      112
+    ],
+    "hero": {
+      "x": -26,
+      "y": 279,
+      "z": 60
+    },
+    "fov": 54,
+    "source": {
+      "id": "golden/square-from-above",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        -26,
+        282,
+        60
+      ],
+      "target": [
+        6,
+        250,
+        112
+      ],
+      "fov": 54
+    }
+  },
+  {
+    "id": "inspection-square-decks895",
+    "eye": [
+      -26,
+      282,
+      60
+    ],
+    "target": [
+      167.7,
+      118.0,
+      87.7
+    ],
+    "hero": {
+      "x": -26,
+      "y": 279,
+      "z": 60
+    },
+    "fov": 25,
+    "source": {
+      "id": "golden/square-from-above",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        -26,
+        282,
+        60
+      ],
+      "target": [
+        6,
+        250,
+        112
+      ],
+      "fov": 54
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  },
+  {
+    "id": "golden/whole-city",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      0,
+      235,
+      0
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 46,
+    "source": {
+      "id": "golden/whole-city",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        520,
+        330,
+        560
+      ],
+      "target": [
+        0,
+        235,
+        0
+      ],
+      "fov": 46
+    }
+  },
+  {
+    "id": "inspection-whole-city-piers5061",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      205,
+      160,
+      177
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 16,
+    "source": {
+      "id": "golden/whole-city",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        520,
+        330,
+        560
+      ],
+      "target": [
+        0,
+        235,
+        0
+      ],
+      "fov": 46
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  },
+  {
+    "id": "zone/station-road",
+    "eye": [
+      181.3378709417951,
+      252.509484998911,
+      27.214683350466416
+    ],
+    "target": [
+      195.34237627378852,
+      249.7260229797097,
+      41.21918868245983
+    ],
+    "hero": {
+      "x": 186,
+      "y": 250.17000000000002,
+      "z": 31
+    },
+    "fov": 52,
+    "source": {
+      "id": "zone/station-road",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "station-road/road",
+      "feet": {
+        "x": 186,
+        "y": 250.17000000000002,
+        "z": 31
+      },
+      "headingDegrees": 45,
+      "requestedPitch": -8,
+      "zoom": 1.35,
+      "actualPitch": -0.13962634015954636,
+      "actualYaw": 3.9269908169872414,
+      "eyes": [
+        181.3378709417951,
+        252.509484998911,
+        27.214683350466416
+      ],
+      "target": [
+        195.34237627378852,
+        249.7260229797097,
+        41.21918868245983
+      ],
+      "arm": 6.031948653295327,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "6,3,4",
+        "6,4,4",
+        "7,3,4",
+        "7,4,4"
+      ],
+      "stockSolids": 3900,
+      "fov": 52
+    }
+  }
+]

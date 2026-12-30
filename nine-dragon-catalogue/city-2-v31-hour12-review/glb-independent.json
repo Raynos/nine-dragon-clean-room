@@ -1,0 +1,563 @@
+{
+  "627-opaque": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "3e2d4060ab63d61e977ac9e2e1f23bee4e3edb4e8076f1e9eecc79a511f69715",
+        "file": "01-tile-platform-deep-coffer.glb",
+        "bytes": 69396,
+        "sha256": "84c4bdcd6b644959130b8c643aa31fdd5d17f5d58349bcf686a81ea26f4be346",
+        "triangles": 784,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.06945664468958057
+      },
+      {
+        "normalized_geometry_sha256": "a4c9307ff27298b7e2d5b760cbd6f521c7d40ea9518f087cf74ce7ae12f53fdd",
+        "file": "02-upper-concrete-corbel.glb",
+        "bytes": 35716,
+        "sha256": "1f1391fbe48c0fbe61ad7f0f388ec25408e6aefc3763fa224fd32807ccda28f6",
+        "triangles": 384,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.09148681163787842
+      },
+      {
+        "normalized_geometry_sha256": "52533201347a2112d15f486a3f5cbd84eb8a860a28589d8623e4f16894e7062e",
+        "file": "03-intermediate-raked-cassette.glb",
+        "bytes": 41140,
+        "sha256": "39566e701b20aa55f2a66f962b9fde707547fd95855ce64c192e51ee5466f471",
+        "triangles": 448,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.09807001054286957
+      },
+      {
+        "normalized_geometry_sha256": "b5e706d59d1d99355012ca081a2440438633d3657e4004aae55096ca8dfcf076",
+        "file": "04-low-tier-fluted-pilaster.glb",
+        "bytes": 43768,
+        "sha256": "451c500d60ca7ccbc93f539976ee7735b8dc9ade6b4b9f039507c2d6674dc2f9",
+        "triangles": 480,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.06305535764772685
+      },
+      {
+        "normalized_geometry_sha256": "487e7148e284353ff7b50a252a2478dd0b748ee0b0ae46af41907978d5673566",
+        "file": "05-thin-tile-edge-fold.glb",
+        "bytes": 30460,
+        "sha256": "836af474eb73fbaef4bc0a9cada35036b38a4e7443ebbca12eb3e9ff88f2d86e",
+        "triangles": 320,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02056249976158142
+      },
+      {
+        "normalized_geometry_sha256": "6e31f88e8bf0000e3fb7f29683e7ea69acc8e64d01cd866a33b5a6f09e8c1cfa",
+        "file": "06-narrow-pedestal-return.glb",
+        "bytes": 31748,
+        "sha256": "ce23f25de697dc01d8fc227019238e1cb243f610d747931fe0f736a4d36d2849",
+        "triangles": 336,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.09162999233126623
+      }
+    ],
+    "glb_count": 6,
+    "triangles_sum_across_exports": 2752,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 6
+  },
+  "627-worker": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "e1f897218c6b1579f4d801c1e81af65e4a39185432ba82bff3449e7b18714383",
+        "file": "01-market-low-return-cassette.glb",
+        "bytes": 67728,
+        "sha256": "8bddeb709a852ac1da62afa1b13510800775bc1f758fbb03cb039e3218d6c6e7",
+        "triangles": 480,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.023129508569734007
+      },
+      {
+        "normalized_geometry_sha256": "18e630e231f66a2bc5521539a9a291b51c1caca6aa10feb9e4061fa10d089a7c",
+        "file": "02-market-service-stack-spine.glb",
+        "bytes": 47612,
+        "sha256": "26c2f9f1e81e3f16ff1172567dceae90f9502975ce0fd036f2bbaca91cea1c95",
+        "triangles": 320,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.05311371101898127
+      },
+      {
+        "normalized_geometry_sha256": "0965820aa2d71842ad26c928aa0077588a4c45e043619f0411abe5d13cc44e30",
+        "file": "03-market-lower-twin-fold.glb",
+        "bytes": 44124,
+        "sha256": "b3dc8b5226f63ebfb2fbcd78388e3dcc28106db08fd37f06af2f299fcae2b120",
+        "triangles": 300,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.016395231746106284
+      },
+      {
+        "normalized_geometry_sha256": "bed70b387beaeda4a3ea5ce9d9e74fd56d27ca04b9a3ce5bb543eb8881d302e5",
+        "file": "04-market-bridge-spandrel-trough.glb",
+        "bytes": 51920,
+        "sha256": "99547c907cc7718347f43f0597ff943064a4df662da6c55a999fecd894d1aadd",
+        "triangles": 372,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.04526018451367098
+      },
+      {
+        "normalized_geometry_sha256": "658a16240b6fbad3fb14738c9e78232d50f68bbf818219cb0cc8efdecfb4c8ae",
+        "file": "05-market-upper-octagonal-coffer.glb",
+        "bytes": 37528,
+        "sha256": "c5b7798f047611b19a063c293e5f79d048f093af87058e30bced5b8ac27366e4",
+        "triangles": 250,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.032282494762395884
+      },
+      {
+        "normalized_geometry_sha256": "51317b13b2843baa47114fe0dc63d54216f7e012c1de9749b988958a2bea833e",
+        "file": "06-market-top-drain-chamber.glb",
+        "bytes": 43920,
+        "sha256": "31f677da3fb30a787942c5fdddf9aeab6f0b5ab36f189df8f1e3eb21577e1f01",
+        "triangles": 300,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.029090332001867468
+      },
+      {
+        "normalized_geometry_sha256": "bab8913e903d08262fb38feb235b61bd7a9e07e309cc6541a7e8e488355cea0f",
+        "file": "07-market-crown-diamond-web.glb",
+        "bytes": 42660,
+        "sha256": "cb2323a804c8ecfba0b1b438c1136ffe053930ba6b3dc92931827b8cc4ed0798",
+        "triangles": 272,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0482028567807689
+      }
+    ],
+    "glb_count": 7,
+    "triangles_sum_across_exports": 2294,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 7
+  },
+  "212": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "da15f3e7b455c98bec3acbddbf7ef4f473d1ba1219bcff6c9ebafc4ef8fe2caa",
+        "file": "01-battered-socket-column.glb",
+        "bytes": 38628,
+        "sha256": "e8d3dbd74fc1a8e0698da9e3fc8ce85b62746c37c246d13d367907943a966a5f",
+        "triangles": 416,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.2383535115377848
+      },
+      {
+        "normalized_geometry_sha256": "7b90ac9898d35e76046f43f4d8221acacf3175d17c91783782bcd792caced085",
+        "file": "02-fluted-needle-column.glb",
+        "bytes": 56176,
+        "sha256": "56984aa7ddc1d6cf20b06f6bf58328e25266f1821261030c4e2f97a55208e1f1",
+        "triangles": 624,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.08724042408658621
+      },
+      {
+        "normalized_geometry_sha256": "27c4034c935309b254836ac08d48fa0f35754131f40e1473847ad8b79a53f3eb",
+        "file": "03-collar-splice-pier.glb",
+        "bytes": 89764,
+        "sha256": "780d4b9e372dddcb342e5315cb87e2a4720374f16c4880c6599b1900b132abd9",
+        "triangles": 1024,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.07386204035052177
+      },
+      {
+        "normalized_geometry_sha256": "4731f31bf0ffb9eca7204fca21a7c40fe40d3b977937dc48b9fab24a536c3d19",
+        "file": "04-coffered-transfer-deck.glb",
+        "bytes": 56068,
+        "sha256": "c4b5e6bc2143366668225f92d83fd1207d8958a1051b0c3a0c7f94f281164cbe",
+        "triangles": 624,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.09504771747858314
+      },
+      {
+        "normalized_geometry_sha256": "673397ed12775984700f1fed9562a7fbf45a264f06fc6a3109d2468ef3b42eff",
+        "file": "05-directional-rib-edge-deck.glb",
+        "bytes": 64204,
+        "sha256": "77e2038a4125d538f13adb7a930e0707c7a145b90fc1eda879e25835b7fabea7",
+        "triangles": 720,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.07467665617202585
+      },
+      {
+        "normalized_geometry_sha256": "3d5b90ba4981622de3de207a6cfd60fc4468f4c465ac7daf88e4f510ab717d07",
+        "file": "06-radial-bearing-infill-deck.glb",
+        "bytes": 55888,
+        "sha256": "99927939ec62f9cd2d20797368b6ff14f2a18ba453e340f1a675d4d234b20a0c",
+        "triangles": 624,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.1335033572763184
+      }
+    ],
+    "glb_count": 6,
+    "triangles_sum_across_exports": 4032,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 6
+  },
+  "212-worker": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "8eabc5b8f87d276f484f89a29d00da6b3fe4bde442ae34188e2820e7c39d2a14",
+        "file": "01-mask-yard-sill-trough.glb",
+        "bytes": 56184,
+        "sha256": "b0e10daec2d1f902486b033e05de3b129245e57d7e1800eae6efc59bb3643761",
+        "triangles": 372,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.04473673828274459
+      },
+      {
+        "normalized_geometry_sha256": "b0f6d6d5cc057a0c299ed68f1d71d730e646e8ad6dbb983b79ac9be9b0d268f5",
+        "file": "02-mask-yard-diamond-keel.glb",
+        "bytes": 68640,
+        "sha256": "616fb7b381b5df6eb785291ed123ce0d554ca537f9e01aa44034c9f02262b6d2",
+        "triangles": 480,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.15724603890221298
+      },
+      {
+        "normalized_geometry_sha256": "6403b6cd1fcb7362fc3820ddb7d072cca6ef65880c3d66bc3cd2a729b336f754",
+        "file": "03-mask-yard-angled-return.glb",
+        "bytes": 78300,
+        "sha256": "b839acfeefa3d773571a0693c5cf4dbe9f90a851ffb90754252c65e0db6b732b",
+        "triangles": 544,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.05936781794511773
+      }
+    ],
+    "glb_count": 3,
+    "triangles_sum_across_exports": 1396,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 3
+  },
+  "4931": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "3dd63d72eeb026d7f6c47d9f06de038499dd5f1a7bbc7e0dcff3291b061abd1c",
+        "file": "01-ward-cambered-deck-edge.glb",
+        "bytes": 51652,
+        "sha256": "7539652b9865c295b0cd02fcf4ad55ec8540a9afafd5a3d4b4108c2a661f273d",
+        "triangles": 404,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.024642015165342198
+      },
+      {
+        "normalized_geometry_sha256": "ebba370105864e2cee13003fe6bcc690ec6430f61b0a971bd489ae3f8a5dee0f",
+        "file": "02-ward-pier-chevron-web.glb",
+        "bytes": 20368,
+        "sha256": "c3ea423ac3da17e228ce861d037dffadc3944c0d082d4df7a1f09b40678e5c2b",
+        "triangles": 92,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.5031655188567176
+      },
+      {
+        "normalized_geometry_sha256": "1f51ee29ff3a7b37120373f6284bd376a1e7869791b7028239507d4cf94d69b1",
+        "file": "03-ward-partywall-long-flute.glb",
+        "bytes": 21196,
+        "sha256": "8d366a268c5ec1cad844bc33c3dda4813fa5679d70768048a79abf7028d42920",
+        "triangles": 108,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.08467547427559184
+      },
+      {
+        "normalized_geometry_sha256": "8932e682396b9efa6c049c69e37c7cf5503699cf77620eec185ad78e7ff41d2e",
+        "file": "04-ward-upper-terrace-spandrel.glb",
+        "bytes": 29884,
+        "sha256": "cd6f728505d795d6ffd86df0fade36858590df47bdcaf035e4972d013a124335",
+        "triangles": 180,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.09187542760366127
+      },
+      {
+        "normalized_geometry_sha256": "8029c7e1fa37f4ec83f941590e7db7a56552bf2a47d24fc377abd3dd4c0a2dd2",
+        "file": "05-ward-lower-plinth-courses.glb",
+        "bytes": 37460,
+        "sha256": "d0b5e52d996419736776d1e4ea76e6c87f814044c6089fca16c550363d7ca257",
+        "triangles": 252,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.021078296132132145
+      },
+      {
+        "normalized_geometry_sha256": "40f4ac7be2c182c92363f1c4607974b47c0c9f17b4f58f923f78f3ba3c28e4cb",
+        "file": "06-ward-house-bay-lozenge.glb",
+        "bytes": 38596,
+        "sha256": "b441c74f4c7fc9c93082e1b29f72420a07945de409adc640613999bbe444f21b",
+        "triangles": 252,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0560052307394761
+      }
+    ],
+    "glb_count": 6,
+    "triangles_sum_across_exports": 1288,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 6
+  },
+  "structural": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "312ee799d535700d3c728c93e547fbc6a0bfd617557d958fbcc139c757899a35",
+        "file": "01-terrace-tower-reed-stack.glb",
+        "bytes": 206924,
+        "sha256": "c3b344d2ba6702f90a772a3fa8ccfe3fec9d8edddb267481027ebafb76b214a8",
+        "triangles": 1500,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.044789530130208
+      },
+      {
+        "normalized_geometry_sha256": "c326623de14df486e241d841df4ec8a846ff03e81c79156205c726824000d074",
+        "file": "02-market-tower-raked-spandrel.glb",
+        "bytes": 89948,
+        "sha256": "033f727d5897bfde2d13cee80c55eb5b60dbf82cadc0c2082220d5b63d40c5d1",
+        "triangles": 468,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.05849312455942064
+      },
+      {
+        "normalized_geometry_sha256": "64a0d3847552ad5e24263c463763ecacb3246281fb68f96efe5a105e93fa1a23",
+        "file": "03-meadow-low-sill-bands.glb",
+        "bytes": 21012,
+        "sha256": "82c9791bd0a2d9f40adfb5b88dee515384a8e48102b6c74b4b31cead3dde101f",
+        "triangles": 112,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.04545561472307037
+      },
+      {
+        "normalized_geometry_sha256": "16ccbed4260a5a5e4f43438320ba42e78dcd545bdaec3614018c7dce66124bd2",
+        "file": "04-meadow-shouldered-cassette.glb",
+        "bytes": 30828,
+        "sha256": "bb204ebc8acc2ca55c2e4ebac7e88c8a9a9b1d8c32acc8a7bd6b8437b1f29c4c",
+        "triangles": 194,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.052348571857678765
+      },
+      {
+        "normalized_geometry_sha256": "eb84ee9fd49b5dd026f85b33dd6a87b2d871f4919d60acab53f7f1d36f113662",
+        "file": "05-meadow-folded-bearing-shell.glb",
+        "bytes": 22708,
+        "sha256": "d3b81a0b12c6c91e0a71ddddaefa6ed263ba36423acb7bfc7f549b3a74439f5a",
+        "triangles": 116,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.1214678847147928
+      },
+      {
+        "normalized_geometry_sha256": "fc74d1b5af6fe72ba641d3cdada72d0636345beb348ad1a3c9bc195adc3ae835",
+        "file": "06-tower-edge-double-step.glb",
+        "bytes": 19984,
+        "sha256": "9fe34df45c80305bed90a4fa7b1affed9784ced8b8b72447bcdf8a9dc5b0b59c",
+        "triangles": 108,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.036198468194419006
+      },
+      {
+        "normalized_geometry_sha256": "9798211dc99d3e950aecf9bb26752036845b25bdea55c1385d9ce78e7b4b6068",
+        "file": "07-meadow-terrace-drip-edge.glb",
+        "bytes": 17860,
+        "sha256": "aa4f224da53dc82865a3893915f4c39d557d902ec8269a25c0b60740b4253e48",
+        "triangles": 92,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02054411970845446
+      },
+      {
+        "normalized_geometry_sha256": "c926624d12b71fd6dcd0f7cd9232de5427c44e57f28c50e62d6b7b4aeec68065",
+        "file": "08-meadow-closed-foundation-recess.glb",
+        "bytes": 22420,
+        "sha256": "428ffba75b03e093cd55f11a512ece9b75bac58f54e0d852d943a7d3c7a78878",
+        "triangles": 116,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.4383745605757738
+      }
+    ],
+    "glb_count": 8,
+    "triangles_sum_across_exports": 2706,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 8
+  },
+  "structural-189": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "68a5227f6612d430a3a9f3d5d545f7da50a7c5195cd01c1a39ade92e7120cefb",
+        "file": "01-pratt-portal-transfer.glb",
+        "bytes": 87796,
+        "sha256": "b35027bfe557344a17a6be0607fe61563e29cf6f09e2a173dec4455bfcf6fc08",
+        "triangles": 996,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.04410002698898552
+      }
+    ],
+    "glb_count": 1,
+    "triangles_sum_across_exports": 996,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 1
+  },
+  "2700": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "473675bbc319291b733be016ed1478205a9d221dc123d24fdd6c251e1174df16",
+        "file": "01-radial-crown-coffer.glb",
+        "bytes": 54660,
+        "sha256": "c05fc6d884d90e48947dfd9666a28458d9d1a05d43d07d082975a812df8cabe0",
+        "triangles": 600,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.15737797399628306
+      },
+      {
+        "normalized_geometry_sha256": "16b430d80ee5f0220187288641b051ca1d8713fb3c722543fb72ca3587ce214b",
+        "file": "02-shallow-keyed-spoke.glb",
+        "bytes": 44660,
+        "sha256": "1230ba59d095d290eb4a635107316872b837486eb2aee557124ae59cb0088ded",
+        "triangles": 480,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.2700000035762784
+      },
+      {
+        "normalized_geometry_sha256": "8b3ad5569ad9a6f4a2bb5c589ba324a6cdc54c561f3b64b16c5a1daab895f53b",
+        "file": "03-deep-junction-spoke.glb",
+        "bytes": 79924,
+        "sha256": "afbddafd657c5c11f472c6c9ade565cc62ae55ba58229aa0b2228288d17e180e",
+        "triangles": 900,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.09449996101856328
+      },
+      {
+        "normalized_geometry_sha256": "45d9bcd4bc05ce295ddddaa7f243cc21b189b9d220e5d2856cbc2e4c986dd946",
+        "file": "04-43m-coursed-bridge-pier.glb",
+        "bytes": 58024,
+        "sha256": "66d30c6ff007b81c4185de7796cd3a9380dd2dd56a89b9fd58e8bfaec519ed03",
+        "triangles": 640,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.45866658337911304
+      },
+      {
+        "normalized_geometry_sha256": "ec2bf94e9862ec9266844051b42e0641a8c742e7ca85f5c4959ee2e88a5d9afe",
+        "file": "05-cast-drip-fascia-deck.glb",
+        "bytes": 75740,
+        "sha256": "9c389f4c3ead7de57b01ce01e08b64a6c0d6e3cbb05ad657771e947bc5410147",
+        "triangles": 850,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.038179999656676955
+      }
+    ],
+    "glb_count": 5,
+    "triangles_sum_across_exports": 3470,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 5
+  },
+  "bonus-opaque": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "c1467b16cf6b5a698bf247d622c5dfdf058a9dad26b3923713d7b7bbb66ae47f",
+        "file": "01-long-girder-raked-shear-web.glb",
+        "bytes": 71712,
+        "sha256": "36149738e7c6de3e38c1c10d1f3c74302e270dd83203228b4f37f411e48ffdec",
+        "triangles": 812,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.027046111111758364
+      },
+      {
+        "normalized_geometry_sha256": "9b1093897f0e0f53e1b3b5d95043e6e1847a4584773ecaa9fe71319645bb76cb",
+        "file": "02-tile-roof-hat-cornice.glb",
+        "bytes": 60076,
+        "sha256": "cc167c68a5d566b0e6616d04a184003b933a3ebd1df7d530ecf4f742ca90922c",
+        "triangles": 672,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.010602662870724089
+      },
+      {
+        "normalized_geometry_sha256": "56486e7a7f317cfe382d5a1ddf751c22ae9a2378185f14b6b304a250c0e10155",
+        "file": "03-short-deck-bolster-shelf.glb",
+        "bytes": 31796,
+        "sha256": "5d6e1dbbd64abcf7bbca016a6bfd5d6fe209d12a015cfc38abbe7c5993d0fe69",
+        "triangles": 336,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.004192505921125189
+      },
+      {
+        "normalized_geometry_sha256": "1c26624acac223411e3b46d4822aeb15b16458f58aea7972855ca995bf4961a0",
+        "file": "04-tall-pier-banded-rustication.glb",
+        "bytes": 55868,
+        "sha256": "3e1866b69c02fdf0165af133bd57ab0dcf93ab053bb4de0df90558da7055d257",
+        "triangles": 624,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.026615989529787498
+      },
+      {
+        "normalized_geometry_sha256": "63c9a02236b4190a8dd16494be7135a901d0d349f23f85d9ae651d53d21fc732",
+        "file": "05-slim-pier-necked-collar.glb",
+        "bytes": 57172,
+        "sha256": "40667ee843cd05ee8b8246af7cf0becb9efbb8901221cb49d01e7bc7c5441ca5",
+        "triangles": 640,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.07139999136924757
+      },
+      {
+        "normalized_geometry_sha256": "5c38441b22f3c7158d4712b7082541f363751fb0290e963aeab892a44e6f27cc",
+        "file": "06-ground-return-haunched-plinth.glb",
+        "bytes": 43960,
+        "sha256": "e0cb5d28bab0e5ccb659430b8b24c6b638f496c128256ee70a20eeae5ed3b0a2",
+        "triangles": 480,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.08951250832080859
+      }
+    ],
+    "glb_count": 6,
+    "triangles_sum_across_exports": 3564,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 6
+  },
+  "_audit": {
+    "glb_count": 48,
+    "distinct_binary_sha256": 48,
+    "repeated_binary": {},
+    "repeated_normalized_geometry": {},
+    "triangles_across_exports": 22498,
+    "zero_area_triangles": 0,
+    "repeated_index_triangles": 0
+  }
+}

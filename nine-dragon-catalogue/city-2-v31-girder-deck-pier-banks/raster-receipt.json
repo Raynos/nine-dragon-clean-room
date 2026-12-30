@@ -1,0 +1,202 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide actual native scene geometry CPU depth raster, recorded source camera, current native desktop cell and conservative cover masking; no live shader or gameplay; actual GLBs isolated separately.",
+  "results": {
+    "golden-masks": {
+      "sourceVisibleStockPixels": 4440,
+      "candidatePixels": 4440,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 1658,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 1658,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-masks-girder306": {
+      "sourceVisibleStockPixels": 15410,
+      "candidatePixels": 15410,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 5713,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 5713,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-square-from-above": {
+      "sourceVisibleStockPixels": 3550,
+      "candidatePixels": 3550,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 254,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 145,
+        "3": 109,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-square-decks895": {
+      "sourceVisibleStockPixels": 16479,
+      "candidatePixels": 16479,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 809,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 565,
+        "3": 244,
+        "4": 0,
+        "5": 0,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-whole-city": {
+      "sourceVisibleStockPixels": 2463,
+      "candidatePixels": 2461,
+      "stockPixelsRevealingExistingDepth": 2,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 1182,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 46,
+        "2": 0,
+        "3": 5,
+        "4": 867,
+        "5": 212,
+        "6": 52
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-whole-city-piers5061": {
+      "sourceVisibleStockPixels": 16209,
+      "candidatePixels": 16156,
+      "stockPixelsRevealingExistingDepth": 53,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 7655,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 19,
+        "4": 5736,
+        "5": 1900,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "zone-station-road": {
+      "sourceVisibleStockPixels": 335,
+      "candidatePixels": 335,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 277,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 124,
+        "4": 153,
+        "5": 0,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    }
+  },
+  "photos": [
+    {
+      "file": "matched-golden-masks.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "8885e735321c3ba8c7ee1b55bdccd7fc8625b89ba61b136551b04579e6c4cd3d"
+    },
+    {
+      "file": "matched-golden-square-from-above.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "893cd1b074d28eacb33ca21f9c7260ab6574a7eb63007a71aea64ed3d64880d6"
+    },
+    {
+      "file": "matched-golden-whole-city.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "bcad34fb55c6fdb6cacea68fdc11ee5f6032d547d891e549f1fe0df4bd8a49e1"
+    },
+    {
+      "file": "matched-inspection-masks-girder306.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "5a5ce2168f9a2b9e0beb09b91e36e3011bf42fe700e032dc8201fd9cae3cfd6e"
+    },
+    {
+      "file": "matched-inspection-square-decks895.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "abc869070ce5896b6ff436b7a2f4e501a2b3b4dda0f0cee147da7306fb0670a6"
+    },
+    {
+      "file": "matched-inspection-whole-city-piers5061.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "ea0a1f4b979e3fe300335e905a8b8c61cbec1e8b253ebc566fbc2f671c92aa2e"
+    },
+    {
+      "file": "matched-zone-station-road.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "af3a2a26eb1126ee92b7b4b53082de1534922b98436ae63b84c36eb7611ef619"
+    },
+    {
+      "file": "model-board-01.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "443cc114ae363f0809c274699129339bbc62b934dcc9bd5a72eaabfc0d00b356"
+    },
+    {
+      "file": "model-board-02.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "68b8242b76685994702e5fe117a2f580e53daf5518d2328d8f55aa5441a57606"
+    }
+  ]
+}

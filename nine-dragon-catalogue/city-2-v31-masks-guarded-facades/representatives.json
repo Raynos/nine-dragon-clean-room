@@ -1,0 +1,290 @@
+[
+  {
+    "file": "03-mask-yard-angled-return.glb",
+    "faceId": 18,
+    "source": {
+      "piece": "1286",
+      "row": 236144,
+      "activePieceIndex": 1273,
+      "group": "212",
+      "cell": "3,2,5",
+      "center": [
+        -9,
+        132.29,
+        92.858
+      ],
+      "half": [
+        10.0575,
+        7.69,
+        0.885
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 4,
+        "pitch": 2.9
+      },
+      "meshHash": "8bcf02436f709942e5e3a19a489fdf306a1856c369f5d889c326e8d116ec1e65",
+      "phase": 0,
+      "coords": [
+        0,
+        7
+      ],
+      "own": 179
+    },
+    "design": "03-mask-yard-angled-return",
+    "triangles": 544,
+    "vertices": 1632,
+    "sha256": "b839acfeefa3d773571a0693c5cf4dbe9f90a851ffb90754252c65e0db6b732b",
+    "oldSingleFaceHash": "f26e7abc5be8a764ec2a1825d6755b9906737f8346a9aceda446cbd787bb3996",
+    "wholeOwner": true,
+    "weldedVertices": 274,
+    "weldedEdges": 816,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 30,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 16,
+        "recessPockets": 1
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 17,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 254,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 18,
+        "recessPockets": 9
+      },
+      {
+        "face": 5,
+        "triangles": 254,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 19,
+        "recessPockets": 9
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "78bc4818e1281456bc39c5b0511e3b1dc2059aed5af95560bc5d5857f0cc3399"
+  },
+  {
+    "file": "01-mask-yard-sill-trough.glb",
+    "faceId": 50,
+    "source": {
+      "piece": "1906",
+      "row": 236764,
+      "activePieceIndex": 1893,
+      "group": "212",
+      "cell": "3,3,5",
+      "center": [
+        -9,
+        205.79,
+        93.1
+      ],
+      "half": [
+        10.3,
+        5.19,
+        0.6
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.7071067811865475,
+        "z": 0,
+        "w": 0.7071067811865476
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 4,
+        "pitch": 2.9
+      },
+      "meshHash": "92982517ea2abaa82b6a5211d43afe9eaac88d8975854bab7b832f531bca6ed9",
+      "phase": 0,
+      "coords": [
+        0,
+        7
+      ],
+      "own": 99
+    },
+    "design": "01-mask-yard-sill-trough",
+    "triangles": 372,
+    "vertices": 1116,
+    "sha256": "b0e10daec2d1f902486b033e05de3b129245e57d7e1800eae6efc59bb3643761",
+    "oldSingleFaceHash": "9828994153a70251e05c8e843364e5b400a4460eaabda326030ee7d3664f8c14",
+    "wholeOwner": true,
+    "weldedVertices": 188,
+    "weldedEdges": 558,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 48,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 49,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 182,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 50,
+        "recessPockets": 9
+      },
+      {
+        "face": 5,
+        "triangles": 182,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 51,
+        "recessPockets": 9
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "52313fa0c3efbede81715e842ee036fe9d4dfb57c812e1a969c2f64bd7751947"
+  },
+  {
+    "file": "02-mask-yard-diamond-keel.glb",
+    "faceId": 42,
+    "source": {
+      "piece": "1588",
+      "row": 236446,
+      "activePieceIndex": 1575,
+      "group": "212",
+      "cell": "4,2,5",
+      "center": [
+        21.3,
+        171.29,
+        124
+      ],
+      "half": [
+        10.900000000000002,
+        6.689999999999998,
+        0.7199999999999989
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 4,
+        "pitch": 2.9
+      },
+      "meshHash": "fbf968703877304048398ca34a3daa31cb8915aae14b5cb33b920e6764c9b99d",
+      "phase": 0,
+      "coords": [
+        0,
+        8
+      ],
+      "own": 106
+    },
+    "design": "02-mask-yard-diamond-keel",
+    "triangles": 480,
+    "vertices": 1440,
+    "sha256": "616fb7b381b5df6eb785291ed123ce0d554ca537f9e01aa44034c9f02262b6d2",
+    "oldSingleFaceHash": "b0d04cda9d356b4f5cd27faa72bb43ec849d95b3118c2b29d85a73fcdddf754b",
+    "wholeOwner": true,
+    "weldedVertices": 242,
+    "weldedEdges": 720,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 40,
+        "recessPockets": 0
+      },
+      {
+        "face": 1,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 41,
+        "recessPockets": 0
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 236,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 42,
+        "recessPockets": 9
+      },
+      {
+        "face": 5,
+        "triangles": 236,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 43,
+        "recessPockets": 9
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "db8ef039f9d212c25c4f5f2e2b43e7d6ae888b859dfed25521ca9c7ea23c4a13"
+  }
+]

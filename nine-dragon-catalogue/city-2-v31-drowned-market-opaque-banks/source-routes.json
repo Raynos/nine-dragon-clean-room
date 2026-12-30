@@ -1,0 +1,227 @@
+[
+  {
+    "id": "golden/masks",
+    "eye": [
+      130.1541809127216,
+      193.60000000000002,
+      -4.730993321392918
+    ],
+    "target": [
+      116.01204528899065,
+      193.60000000000002,
+      9.411142302338014
+    ],
+    "hero": {
+      "x": 127.4,
+      "y": 192.10000000000002,
+      "z": -1.1
+    },
+    "fov": 52,
+    "source": {
+      "id": "golden/masks",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "mask-yard/gorge",
+      "feet": {
+        "x": 127.4,
+        "y": 192.10000000000002,
+        "z": -1.1
+      },
+      "headingDegrees": 315,
+      "requestedPitch": 0,
+      "zoom": 1.05,
+      "actualPitch": 0,
+      "actualYaw": 8.63937979737193,
+      "eyes": [
+        130.1541809127216,
+        193.60000000000002,
+        -4.730993321392918
+      ],
+      "target": [
+        116.01204528899065,
+        193.60000000000002,
+        9.411142302338014
+      ],
+      "arm": 4.515,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "5,2,3",
+        "5,2,4",
+        "5,3,3",
+        "5,3,4",
+        "6,2,3",
+        "6,2,4",
+        "6,3,3",
+        "6,3,4"
+      ],
+      "stockSolids": 10662,
+      "fov": 52
+    }
+  },
+  {
+    "id": "inspection-masks-group627",
+    "eye": [
+      130.1541809127216,
+      193.60000000000002,
+      -4.730993321392918
+    ],
+    "target": [
+      95,
+      221,
+      113
+    ],
+    "hero": {
+      "x": 127.4,
+      "y": 192.10000000000002,
+      "z": -1.1
+    },
+    "fov": 33,
+    "source": {
+      "id": "golden/masks",
+      "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+      "mark": "mask-yard/gorge",
+      "feet": {
+        "x": 127.4,
+        "y": 192.10000000000002,
+        "z": -1.1
+      },
+      "headingDegrees": 315,
+      "requestedPitch": 0,
+      "zoom": 1.05,
+      "actualPitch": 0,
+      "actualYaw": 8.63937979737193,
+      "eyes": [
+        130.1541809127216,
+        193.60000000000002,
+        -4.730993321392918
+      ],
+      "target": [
+        116.01204528899065,
+        193.60000000000002,
+        9.411142302338014
+      ],
+      "arm": 4.515,
+      "heroShown": true,
+      "near": 0.1,
+      "localCells": [
+        "5,2,3",
+        "5,2,4",
+        "5,3,3",
+        "5,3,4",
+        "6,2,3",
+        "6,2,4",
+        "6,3,3",
+        "6,3,4"
+      ],
+      "stockSolids": 10662,
+      "fov": 52
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  },
+  {
+    "id": "golden/square-from-above",
+    "eye": [
+      -26,
+      282,
+      60
+    ],
+    "target": [
+      6,
+      250,
+      112
+    ],
+    "hero": {
+      "x": -26,
+      "y": 279,
+      "z": 60
+    },
+    "fov": 54,
+    "source": {
+      "id": "golden/square-from-above",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        -26,
+        282,
+        60
+      ],
+      "target": [
+        6,
+        250,
+        112
+      ],
+      "fov": 54
+    }
+  },
+  {
+    "id": "inspection-square-group627",
+    "eye": [
+      -26,
+      282,
+      60
+    ],
+    "target": [
+      95,
+      219,
+      115
+    ],
+    "hero": {
+      "x": -26,
+      "y": 279,
+      "z": 60
+    },
+    "fov": 32,
+    "source": {
+      "id": "golden/square-from-above",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        -26,
+        282,
+        60
+      ],
+      "target": [
+        6,
+        250,
+        112
+      ],
+      "fov": 54
+    },
+    "inspectionOnly": "unchanged source eye and hero; target re-aimed at assigned native geometry, narrowed field of view"
+  },
+  {
+    "id": "golden/whole-city",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      0,
+      235,
+      0
+    ],
+    "hero": {
+      "x": 520,
+      "y": 327,
+      "z": 560
+    },
+    "fov": 46,
+    "source": {
+      "id": "golden/whole-city",
+      "kind": "authored fixed source lens",
+      "hero": null,
+      "eye": [
+        520,
+        330,
+        560
+      ],
+      "target": [
+        0,
+        235,
+        0
+      ],
+      "fov": 46
+    }
+  }
+]

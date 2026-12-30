@@ -1,0 +1,152 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide actual native scene geometry CPU depth raster, recorded source camera, current native desktop cell and conservative cover masking; no live shader or gameplay; actual GLBs isolated separately.",
+  "results": {
+    "golden-masks": {
+      "sourceVisibleStockPixels": 1840,
+      "candidatePixels": 1840,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 855,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 841,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 14,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 15
+    },
+    "inspection-masks-group627": {
+      "sourceVisibleStockPixels": 20243,
+      "candidatePixels": 20243,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 13283,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 6963,
+        "2": 0,
+        "3": 6301,
+        "4": 0,
+        "5": 19,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 9
+    },
+    "golden-square-from-above": {
+      "sourceVisibleStockPixels": 34387,
+      "candidatePixels": 34414,
+      "stockPixelsRevealingExistingDepth": 6,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 22857,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 12174,
+        "2": 3087,
+        "3": 5453,
+        "4": 2125,
+        "5": 18,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-square-group627": {
+      "sourceVisibleStockPixels": 65260,
+      "candidatePixels": 65028,
+      "stockPixelsRevealingExistingDepth": 236,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 43149,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 27388,
+        "2": 5825,
+        "3": 9742,
+        "4": 181,
+        "5": 13,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-whole-city": {
+      "sourceVisibleStockPixels": 3491,
+      "candidatePixels": 3491,
+      "stockPixelsRevealingExistingDepth": 0,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 1766,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 450,
+        "2": 282,
+        "3": 375,
+        "4": 659,
+        "5": 0,
+        "6": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    }
+  },
+  "photos": [
+    {
+      "file": "matched-golden-masks.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "d6c033b5c1cdb3a4e527e962ed1f921ca1bda6f0180955dd739b70f917e724cd"
+    },
+    {
+      "file": "matched-golden-square-from-above.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "080ccdf5d7938e55da520b7a86517ad7457bdbffaa3503b90138851e48ff4927"
+    },
+    {
+      "file": "matched-golden-whole-city.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "e137702cd30a30ebf178bcce11637190d36e4cef9271e00d3e2ef36c953b1d86"
+    },
+    {
+      "file": "matched-inspection-masks-group627.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "34674abdc0a43ef1eb0d46e9084d874418b20ec6be1efe6ff4c82b517d5013e4"
+    },
+    {
+      "file": "matched-inspection-square-group627.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "df6aac49e8f7e83dea622ff1bc7cd0f04033a64f8ad6dc5d64ce4be87ddca4dc"
+    },
+    {
+      "file": "model-board-01.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "976ca740582d006146aaed94689086b9b310b7a8d2afd898a135ec134999052b"
+    },
+    {
+      "file": "model-board-02.jpg",
+      "dimensions": [
+        2040,
+        1500
+      ],
+      "sha256": "a5ba939f86088b4c346b6105a281c9edb37f3e1b8015a6dfdccbffdb434d4714"
+    }
+  ]
+}

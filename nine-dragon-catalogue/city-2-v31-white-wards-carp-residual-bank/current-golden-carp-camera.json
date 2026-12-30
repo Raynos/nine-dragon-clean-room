@@ -1,0 +1,70 @@
+{
+  "source": "zone/golden-carp",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "zone/golden-carp",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "golden-carp/stop",
+    "feet": {
+      "x": -166,
+      "y": 372.05,
+      "z": -90.4
+    },
+    "headingDegrees": 135,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 5.497787143782138,
+    "eyes": [
+      -169.7853166495336,
+      374.38948499891103,
+      -85.7378709417951
+    ],
+    "target": [
+      -155.78081131754018,
+      371.60602297970973,
+      -99.74237627378851
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "1,5,2",
+      "1,6,2"
+    ],
+    "stockSolids": 4118,
+    "fov": 52
+  },
+  "eye": [
+    -169.7853166495336,
+    374.38948499891103,
+    -85.7378709417951
+  ],
+  "at": [
+    -155.78081131754018,
+    371.60602297970973,
+    -99.74237627378851
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 327852,
+  "vertices": 682332,
+  "cells": 54,
+  "nearTarget": 0,
+  "farTarget": 592,
+  "nativeInfo": {
+    "source": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

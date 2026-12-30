@@ -1,0 +1,351 @@
+[
+  {
+    "file": "01-terrace-tower-reed-stack.glb",
+    "faceId": 19,
+    "source": {
+      "piece": "2921",
+      "row": 237714,
+      "activePieceIndex": 2843,
+      "group": "294",
+      "cell": "3,3,6",
+      "center": [
+        -40.225,
+        218.167,
+        144.828
+      ],
+      "half": [
+        8.55,
+        30.9335,
+        2.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9519825598647785,
+        "z": 0,
+        "w": 0.30615225903674703
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "0412c38d8b1925ffc06970225451c43f351106381235fb0d0751de3fa92c11e8",
+      "phase": 0,
+      "coords": [
+        0,
+        6
+      ],
+      "own": 22
+    },
+    "design": "01-terrace-tower-reed-stack",
+    "triangles": 458,
+    "vertices": 1374,
+    "sha256": "4efcbe10bbe39c86ed61465f614a33376ec9643d42ecf652a8cb6b95baa315a8"
+  },
+  {
+    "file": "02-market-tower-raked-spandrel.glb",
+    "faceId": 10,
+    "source": {
+      "piece": "2954",
+      "row": 237747,
+      "activePieceIndex": 2876,
+      "group": "303",
+      "cell": "4,3,6",
+      "center": [
+        41.945,
+        218.167,
+        148.022
+      ],
+      "half": [
+        8.55,
+        30.9335,
+        2.2
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.2689114154260148,
+        "z": 0,
+        "w": 0.9631649135291305
+      },
+      "face": 4,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "5bb72ac58d2f769ee27e599cc3c680d7176c636a39e44f7dd630cf21c68b6cda",
+      "phase": 0,
+      "coords": [
+        0,
+        6
+      ],
+      "own": 104
+    },
+    "design": "02-market-tower-raked-spandrel",
+    "triangles": 314,
+    "vertices": 942,
+    "sha256": "5c06f05162e752068a17a652a9b5c80c26edf7d41beb7ccb1127a9acb5a431c4"
+  },
+  {
+    "file": "06-tower-edge-double-step.glb",
+    "faceId": 20,
+    "source": {
+      "piece": "2922",
+      "row": 237715,
+      "activePieceIndex": 2844,
+      "group": "294",
+      "cell": "3,3,6",
+      "center": [
+        -40.225,
+        249.555,
+        144.828
+      ],
+      "half": [
+        4,
+        0.455,
+        8.55
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.456670985211249,
+        "z": 0,
+        "w": 0.8896356620921776
+      },
+      "face": 0,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "99689a3662ef049147badf0f87b3d2422350a441852c0b4bbb485b00833fd131",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 60
+    },
+    "design": "06-tower-edge-double-step",
+    "triangles": 26,
+    "vertices": 78,
+    "sha256": "24bcac80cf513ae1cc2d163cfa3467716c6675e541ec671b0d3698e0cd005e98"
+  },
+  {
+    "file": "07-meadow-terrace-drip-edge.glb",
+    "faceId": 84,
+    "source": {
+      "piece": "21767",
+      "row": 260452,
+      "activePieceIndex": 21621,
+      "group": "2636",
+      "cell": "1,4,0",
+      "center": [
+        -129.209,
+        258.1,
+        -216.604
+      ],
+      "half": [
+        2.755,
+        0.3,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6692732675905982,
+        "z": 0,
+        "w": 0.7430163479282292
+      },
+      "face": 0,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "63b7ed457bcb06a7b63ee06fa290ea12c35c8f04c5e440812093c4dd36c8de86",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 15
+    },
+    "design": "07-meadow-terrace-drip-edge",
+    "triangles": 22,
+    "vertices": 66,
+    "sha256": "dcd9e923a3131fc3c72051b528140777245c185b6bb6922d180f898d4b948f14"
+  },
+  {
+    "file": "04-meadow-shouldered-cassette.glb",
+    "faceId": 108,
+    "source": {
+      "piece": "21777",
+      "row": 260462,
+      "activePieceIndex": 21631,
+      "group": "2636",
+      "cell": "1,4,0",
+      "center": [
+        -131.226,
+        260.95,
+        -210.956
+      ],
+      "half": [
+        2.761,
+        2.55,
+        4.202
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6772035092384112,
+        "z": 0,
+        "w": 0.7357957645129395
+      },
+      "face": 0,
+      "paint": {
+        "as": 66,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "2fa3745249a26ca8002334512fc88a860942d39e9faf1343798728e6a5b0fd41",
+      "phase": 0.16666666666666666,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 76
+    },
+    "design": "04-meadow-shouldered-cassette",
+    "triangles": 80,
+    "vertices": 240,
+    "sha256": "bbe585002770dd742fb68ef6c811a5e64f192cf2d7e0ec4dfd0f516ebf1edc4c"
+  },
+  {
+    "file": "03-meadow-low-sill-bands.glb",
+    "faceId": 78,
+    "source": {
+      "piece": "21762",
+      "row": 260447,
+      "activePieceIndex": 21616,
+      "group": "2636",
+      "cell": "1,4,0",
+      "center": [
+        -132.521,
+        267.65,
+        -221.71
+      ],
+      "half": [
+        2.7905,
+        3.65,
+        4.37
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6614296843358456,
+        "z": 0,
+        "w": 0.7500071817518708
+      },
+      "face": 4,
+      "paint": {
+        "as": 64,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "b4b62f31bc0a49d2d1536031961910196c9045278a8671f8e3ce3400a36076f2",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 11
+    },
+    "design": "03-meadow-low-sill-bands",
+    "triangles": 62,
+    "vertices": 186,
+    "sha256": "2f56a63aa32ee9c9833304824aad620e130b2f42f9fde45b252e67057a55d8b5"
+  },
+  {
+    "file": "08-meadow-closed-foundation-recess.glb",
+    "faceId": 148,
+    "source": {
+      "piece": "21765",
+      "row": 260450,
+      "activePieceIndex": 21619,
+      "group": "2636",
+      "cell": "1,3,0",
+      "center": [
+        -129.209,
+        248.05,
+        -216.604
+      ],
+      "half": [
+        2.755,
+        2.05,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6692732675905982,
+        "z": 0,
+        "w": 0.7430163479282292
+      },
+      "face": 0,
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "meshHash": "e4d840e7400f8e581ebb819ed923011e140a1cbc9fa741f33841657429edcf94",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 29
+    },
+    "design": "08-meadow-closed-foundation-recess",
+    "triangles": 28,
+    "vertices": 84,
+    "sha256": "e4f3995c6fb43885805dd4da0f954d3073a62a9ce885cc8f2ec9365bda2384a3"
+  },
+  {
+    "file": "05-meadow-folded-bearing-shell.glb",
+    "faceId": 160,
+    "source": {
+      "piece": "21775",
+      "row": 260460,
+      "activePieceIndex": 21629,
+      "group": "2636",
+      "cell": "1,3,0",
+      "center": [
+        -128.698,
+        253.95,
+        -211.166
+      ],
+      "half": [
+        2.761,
+        3.85,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6772035092384112,
+        "z": 0,
+        "w": 0.7357957645129395
+      },
+      "face": 0,
+      "paint": {
+        "as": 68,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "5ed3e0fa41d3f74a77dd9e86133ad86f2386ed6edb52677ac6164f0c9eedf5c7",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 6
+    },
+    "design": "05-meadow-folded-bearing-shell",
+    "triangles": 54,
+    "vertices": 162,
+    "sha256": "bb85f78554fd88116444ff320e969e476da765e0ef00b695d2498c2008191837"
+  }
+]

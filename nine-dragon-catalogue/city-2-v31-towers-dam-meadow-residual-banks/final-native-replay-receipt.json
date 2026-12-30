@@ -1,0 +1,117 @@
+{
+  "ledgerSHA256": "bfeb27c4b800ddcdc235389bcfe6d483e266f6489653bf85b38ea1e7cdade88b",
+  "uncompressedSHA256": "17f99b5895b78dd862d237fa593cb3d1049429db74293ef004ee06ae35453400",
+  "sourceFaces": 164,
+  "allFinalScreenHoldListsEmpty": true,
+  "finalLedgerMatchesRenderedGeometry": true,
+  "context": {
+    "square-from-above": {
+      "changedRGB": 5463,
+      "physicalDepthSamples": 3811,
+      "protectedExactSamples": 26936,
+      "protectedMismatches": 0
+    },
+    "masks": {
+      "changedRGB": 1449,
+      "physicalDepthSamples": 414,
+      "protectedExactSamples": 7784,
+      "protectedMismatches": 0
+    },
+    "edge-of-the-city": {
+      "changedRGB": 2017,
+      "physicalDepthSamples": 1529,
+      "protectedExactSamples": 5270,
+      "protectedMismatches": 0
+    }
+  },
+  "banks": {
+    "294": {
+      "source": "inspection/residual-294",
+      "sourceOwnerVisiblePixels": 19165,
+      "candidateOwnerVisiblePixels": 19141,
+      "protectedPixelCount": 14116,
+      "guardChanged": 0,
+      "changedPixels": 3063,
+      "geometryPixels": 1591,
+      "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual ranked source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+    },
+    "303": {
+      "source": "inspection/residual-303",
+      "sourceOwnerVisiblePixels": 21496,
+      "candidateOwnerVisiblePixels": 21479,
+      "protectedPixelCount": 17593,
+      "guardChanged": 0,
+      "changedPixels": 2279,
+      "geometryPixels": 857,
+      "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual ranked source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+    },
+    "2636": {
+      "source": "inspection/residual-2636",
+      "sourceOwnerVisiblePixels": 100114,
+      "candidateOwnerVisiblePixels": 100112,
+      "protectedPixelCount": 49163,
+      "guardChanged": 0,
+      "changedPixels": 25982,
+      "geometryPixels": 30134,
+      "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual ranked source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+    }
+  },
+  "photos": [
+    {
+      "file": "01-edge-of-the-city-existing-banks.jpg",
+      "dimensions": [
+        1920,
+        980
+      ],
+      "SHA256": "1ce7a9e03e1e5602bc128f759ffbe2fef34436614984de4996b67c6a6cc9d8e5"
+    },
+    {
+      "file": "01-masks-existing-banks.jpg",
+      "dimensions": [
+        1920,
+        980
+      ],
+      "SHA256": "73910ac2f9d9e699f62612de3f6a944812ca8ad501fadef3f0f16692450d6872"
+    },
+    {
+      "file": "01-square-from-above-existing-banks.jpg",
+      "dimensions": [
+        1920,
+        980
+      ],
+      "SHA256": "1d0f66d93cc50a90b24d8e7279884491ca9037b6bc96d41971ff31063594c8b8"
+    },
+    {
+      "file": "02-tower-meadow-model-systems.jpg",
+      "dimensions": [
+        1840,
+        3966
+      ],
+      "SHA256": "0ecca05487fd82d61709237663547665370b7b82ef0fcaa73120e986d00585c0"
+    },
+    {
+      "file": "03-existing-residual-2636-matched.jpg",
+      "dimensions": [
+        2400,
+        1230
+      ],
+      "SHA256": "77a59c7b5970f5b31279358598a9d870bd0ba0940d22754cd5abae9e5a7bfe87"
+    },
+    {
+      "file": "03-existing-residual-294-matched.jpg",
+      "dimensions": [
+        2400,
+        1230
+      ],
+      "SHA256": "4833e43ed347d15f5e80b6602ab22af32947d980fee8b30bd92d776bd3d9835b"
+    },
+    {
+      "file": "03-existing-residual-303-matched.jpg",
+      "dimensions": [
+        2400,
+        1230
+      ],
+      "SHA256": "267d050357b9c20a8fbb7e99b48b9641d7d1312c0de674ab51ae490bdb14e16b"
+    }
+  ]
+}

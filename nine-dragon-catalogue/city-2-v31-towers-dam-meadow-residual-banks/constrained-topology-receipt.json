@@ -1,0 +1,75 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 656,
+  "sourceFaces": 164,
+  "oldFullStripCandidateTriangles": 17890,
+  "newConstrainedCandidateTriangles": 7290,
+  "actualNonPlanarGuardRectangleChecks": 1940424,
+  "designs": {
+    "01-terrace-tower-reed-stack": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 106,
+      "candidateTriangles": 2536,
+      "candidateVertices": 1304,
+      "pocketM2": 402.3956517716996
+    },
+    "02-market-tower-raked-spandrel": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 66,
+      "candidateTriangles": 1592,
+      "candidateVertices": 824,
+      "pocketM2": 306.1825652376511
+    },
+    "06-tower-edge-double-step": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 8,
+      "candidateTriangles": 208,
+      "candidateVertices": 128,
+      "pocketM2": 78.65485357580168
+    },
+    "07-meadow-terrace-drip-edge": {
+      "sourceFaces": 60,
+      "geometryCandidates": 60,
+      "pockets": 60,
+      "candidateTriangles": 1320,
+      "candidateVertices": 840,
+      "pocketM2": 228.3940344588131
+    },
+    "04-meadow-shouldered-cassette": {
+      "sourceFaces": 20,
+      "geometryCandidates": 5,
+      "pockets": 11,
+      "candidateTriangles": 326,
+      "candidateVertices": 223,
+      "pocketM2": 25.145160582990137
+    },
+    "03-meadow-low-sill-bands": {
+      "sourceFaces": 20,
+      "geometryCandidates": 8,
+      "pockets": 14,
+      "candidateTriangles": 320,
+      "candidateVertices": 220,
+      "pocketM2": 29.131957949013486
+    },
+    "08-meadow-closed-foundation-recess": {
+      "sourceFaces": 20,
+      "geometryCandidates": 20,
+      "pockets": 20,
+      "candidateTriangles": 560,
+      "candidateVertices": 340,
+      "pocketM2": 585.5461060349785
+    },
+    "05-meadow-folded-bearing-shell": {
+      "sourceFaces": 20,
+      "geometryCandidates": 12,
+      "pockets": 15,
+      "candidateTriangles": 428,
+      "candidateVertices": 275,
+      "pocketM2": 52.22415272852047
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Three profile surfaces share pocket edges; no gameplay integration."
+}

@@ -1,0 +1,27 @@
+{
+  "sourceFaces": 96,
+  "facesWithStitchedAlignedEdges": 0,
+  "trianglesAddedByConforming": 0,
+  "finalOutwardTriangles": 7496,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "03-mask-yard-angled-return": {
+      "faces": 20,
+      "finalTriangles": 2000,
+      "trianglesAddedByConforming": 0
+    },
+    "01-mask-yard-sill-trough": {
+      "faces": 60,
+      "finalTriangles": 3800,
+      "trianglesAddedByConforming": 0
+    },
+    "02-mask-yard-diamond-keel": {
+      "faces": 16,
+      "finalTriangles": 1696,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

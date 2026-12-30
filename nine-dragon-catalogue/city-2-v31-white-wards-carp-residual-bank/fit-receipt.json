@@ -1,0 +1,177 @@
+{
+  "source": {
+    "source": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 6,
+  "GLBs": 6,
+  "sourceOwners": 155,
+  "sourceFaces": 620,
+  "sourceCameraFacingFaces": 620,
+  "workerMatchedFaces": 336,
+  "actualGuardHoleAddresses": 1547,
+  "actualGuardFixtures": 782,
+  "walkBays": 12,
+  "nominalProtectedTexels": 1297949,
+  "actualProtectedTexels": 611233,
+  "unionProtectedTexels": 1318776,
+  "changedOpaqueTexels": 496508,
+  "opaqueSurfaceM2": 8052.509114561042,
+  "nonPlanarTrianglesSafe": 18012,
+  "stockOutwardTriangles": 1240,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Native paint16/18 opaque upright faces use palette proxy, stock phase64\u201380 use phase-correct nominal aperture/bounce/washing/pipe/fixture rectangle union + exact current raw and clipped worker holes, projecting fixture bounds, balcony/walk bays and cut bands. Every pocket independently clear of every rectangle.",
+  "scope": "Candidate existing far outward and camera-facing tangent replacement surfaces. Six exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "04-ward-upper-terrace-spandrel": {
+      "sourceFaces": 252,
+      "changedFaces": 117,
+      "pockets": 264,
+      "candidateTriangles": 17426,
+      "surfaceM2": 12259.781597579939,
+      "pocketAreaM2": 905.3266608379503,
+      "heldNoWorker": 118
+    },
+    "06-ward-house-bay-lozenge": {
+      "sourceFaces": 32,
+      "changedFaces": 16,
+      "pockets": 25,
+      "candidateTriangles": 1612,
+      "surfaceM2": 2099.132072598286,
+      "pocketAreaM2": 76.9957604850565,
+      "heldNoWorker": 12
+    },
+    "02-ward-pier-chevron-web": {
+      "sourceFaces": 28,
+      "changedFaces": 28,
+      "pockets": 28,
+      "candidateTriangles": 1736,
+      "surfaceM2": 747.0981092935672,
+      "pocketAreaM2": 578.3135953620857,
+      "heldNoWorker": 0
+    },
+    "03-ward-partywall-long-flute": {
+      "sourceFaces": 132,
+      "changedFaces": 42,
+      "pockets": 62,
+      "candidateTriangles": 3240,
+      "surfaceM2": 4088.111162242297,
+      "pocketAreaM2": 190.40841349805007,
+      "heldNoWorker": 40
+    },
+    "05-ward-lower-plinth-courses": {
+      "sourceFaces": 164,
+      "changedFaces": 76,
+      "pockets": 179,
+      "candidateTriangles": 9882,
+      "surfaceM2": 5296.215880672706,
+      "pocketAreaM2": 403.6811589151186,
+      "heldNoWorker": 74
+    },
+    "01-ward-cambered-deck-edge": {
+      "sourceFaces": 12,
+      "changedFaces": 12,
+      "pockets": 42,
+      "candidateTriangles": 2184,
+      "surfaceM2": 86.58808203664533,
+      "pocketAreaM2": 61.07086559583194,
+      "heldNoWorker": 0
+    }
+  },
+  "initialStripAddedTriangles": 34840,
+  "designs": {
+    "04-ward-upper-terrace-spandrel": {
+      "sourceFaces": 252,
+      "sourceAreaM2": 12259.781597579939,
+      "initialConstrainedTriangles": 7822,
+      "initialGeometryCandidates": 117,
+      "screenHolds": 1,
+      "retainedGeometryFaces": 116,
+      "retainedPockets": 263,
+      "retainedPocketM2": 904.2267037703415,
+      "finalTriangles": 7868,
+      "finalAddedTriangles": 7364
+    },
+    "06-ward-house-bay-lozenge": {
+      "sourceFaces": 32,
+      "sourceAreaM2": 2099.132072598286,
+      "initialConstrainedTriangles": 662,
+      "initialGeometryCandidates": 16,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 16,
+      "retainedPockets": 25,
+      "retainedPocketM2": 76.9957604850565,
+      "finalTriangles": 664,
+      "finalAddedTriangles": 600
+    },
+    "02-ward-pier-chevron-web": {
+      "sourceFaces": 28,
+      "sourceAreaM2": 747.0981092935672,
+      "initialConstrainedTriangles": 616,
+      "initialGeometryCandidates": 28,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 28,
+      "retainedPockets": 28,
+      "retainedPocketM2": 578.3135953620857,
+      "finalTriangles": 616,
+      "finalAddedTriangles": 560
+    },
+    "03-ward-partywall-long-flute": {
+      "sourceFaces": 132,
+      "sourceAreaM2": 4088.111162242297,
+      "initialConstrainedTriangles": 1752,
+      "initialGeometryCandidates": 42,
+      "screenHolds": 3,
+      "retainedGeometryFaces": 39,
+      "retainedPockets": 56,
+      "retainedPocketM2": 170.83829719733052,
+      "finalTriangles": 1608,
+      "finalAddedTriangles": 1344
+    },
+    "05-ward-lower-plinth-courses": {
+      "sourceFaces": 164,
+      "sourceAreaM2": 5296.215880672706,
+      "initialConstrainedTriangles": 4592,
+      "initialGeometryCandidates": 76,
+      "screenHolds": 4,
+      "retainedGeometryFaces": 72,
+      "retainedPockets": 168,
+      "retainedPocketM2": 380.2646929453679,
+      "finalTriangles": 4360,
+      "finalAddedTriangles": 4032
+    },
+    "01-ward-cambered-deck-edge": {
+      "sourceFaces": 12,
+      "sourceAreaM2": 86.58808203664533,
+      "initialConstrainedTriangles": 1140,
+      "initialGeometryCandidates": 12,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 12,
+      "retainedPockets": 42,
+      "retainedPocketM2": 61.07086559583194,
+      "finalTriangles": 1200,
+      "finalAddedTriangles": 1176
+    }
+  },
+  "screenGeometryHolds": 8,
+  "retainedGeometryFaces": 283,
+  "retainedPockets": 582,
+  "retainedPocketM2": 2171.709915356014,
+  "addedOutwardTriangles": 15076,
+  "finalOutwardTriangles": 16316,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus six distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane; exact conforming collinear interior edges",
+  "selectedMaterial": "cambered deck edge, chevron pier, long partywall flutes, cross-rib terrace fields, plinth courses and occupied lozenges; opaque-only; transition around original aperture union. Candidate visual proof, not live game.",
+  "materialReceipt": {
+    "unionProtectedTexels": 1318776,
+    "changedOpaqueTexels": 496508,
+    "opaqueSurfaceM2": 8052.509114561042,
+    "technique": "Native stock tint-informed opaque proxy: cambered deck edge, chevron pier, long partywall flutes, stepped terrace fields, plinth courses and lozenge spandrels. Guard texels exactly stock; no change to lamp texture."
+  }
+}

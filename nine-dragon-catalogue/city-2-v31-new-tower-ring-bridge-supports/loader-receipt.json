@@ -1,0 +1,36 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-radial-crown-coffer.glb",
+      "triangles": 600,
+      "meshes": 5,
+      "sha256": "c05fc6d884d90e48947dfd9666a28458d9d1a05d43d07d082975a812df8cabe0"
+    },
+    {
+      "file": "02-shallow-keyed-spoke.glb",
+      "triangles": 480,
+      "meshes": 5,
+      "sha256": "1230ba59d095d290eb4a635107316872b837486eb2aee557124ae59cb0088ded"
+    },
+    {
+      "file": "03-deep-junction-spoke.glb",
+      "triangles": 900,
+      "meshes": 5,
+      "sha256": "afbddafd657c5c11f472c6c9ade565cc62ae55ba58229aa0b2228288d17e180e"
+    },
+    {
+      "file": "04-43m-coursed-bridge-pier.glb",
+      "triangles": 640,
+      "meshes": 5,
+      "sha256": "66d30c6ff007b81c4185de7796cd3a9380dd2dd56a89b9fd58e8bfaec519ed03"
+    },
+    {
+      "file": "05-cast-drip-fascia-deck.glb",
+      "triangles": 850,
+      "meshes": 5,
+      "sha256": "9c389f4c3ead7de57b01ce01e08b64a6c0d6e3cbb05ad657771e947bc5410147"
+    }
+  ],
+  "validGLBs": 5
+}

@@ -1,0 +1,42 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-long-girder-raked-shear-web.glb",
+      "triangles": 812,
+      "meshes": 4,
+      "sha256": "36149738e7c6de3e38c1c10d1f3c74302e270dd83203228b4f37f411e48ffdec"
+    },
+    {
+      "file": "02-tile-roof-hat-cornice.glb",
+      "triangles": 672,
+      "meshes": 4,
+      "sha256": "cc167c68a5d566b0e6616d04a184003b933a3ebd1df7d530ecf4f742ca90922c"
+    },
+    {
+      "file": "03-short-deck-bolster-shelf.glb",
+      "triangles": 336,
+      "meshes": 4,
+      "sha256": "5d6e1dbbd64abcf7bbca016a6bfd5d6fe209d12a015cfc38abbe7c5993d0fe69"
+    },
+    {
+      "file": "04-tall-pier-banded-rustication.glb",
+      "triangles": 624,
+      "meshes": 4,
+      "sha256": "3e1866b69c02fdf0165af133bd57ab0dcf93ab053bb4de0df90558da7055d257"
+    },
+    {
+      "file": "05-slim-pier-necked-collar.glb",
+      "triangles": 640,
+      "meshes": 4,
+      "sha256": "40667ee843cd05ee8b8246af7cf0becb9efbb8901221cb49d01e7bc7c5441ca5"
+    },
+    {
+      "file": "06-ground-return-haunched-plinth.glb",
+      "triangles": 480,
+      "meshes": 4,
+      "sha256": "e0cb5d28bab0e5ccb659430b8b24c6b638f496c128256ee70a20eeae5ed3b0a2"
+    }
+  ],
+  "validGLBs": 6
+}

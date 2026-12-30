@@ -1,0 +1,29 @@
+{
+  "sourcePin": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "workerIndependentPackageSHA256": {
+    "source-owner-queue.json.gz": "d082d052d433cb6107ec5665beb6057aebefc5fe4fcf3f0eb52e22c4edbf118e",
+    "native-faces.json.gz": "eea2955b09d712c339e1797fd358bab80c232a450cd546cec52c6bbe9a89183d",
+    "placements.json.gz": "8cb355a1ac75950a77d183d95123b1dc1feedc750b8f737613bbe3eaca93555b",
+    "worker-guards.json.gz": "b2f8601b283303cceafce3e1be6c7fcf5a524a01b24d55f3325b243cbf9289a2",
+    "fit-receipt.json": "dd557ef8136dd556eabe13f5903b5959b0dd0cb5ef5e033e63f7a94e02049af7",
+    "whole-owner-independent-validation.json": "7484795435bdb82027c760d25d329e24cd09a6c4ecb72913e6fd0a15394a59ca",
+    "current-register-guard-receipt.json": "a1e30143670a186508afcab721cbfda69486d59f095013824c0062583b37c803"
+  },
+  "opaqueIndependentPackageSHA256": {
+    "placements.json.gz": "11aab8037dcdd22e1769d0aeb313c5aaae9e69fa254cb4353071e8f3895da35b",
+    "candidate-scene.json.gz": "102380dfb2cbfa80b6ee170e9d2a72ac04f1f19d3f712dbed913813eb57470b5",
+    "source-native.json.gz": "0e85413ee7dedd78233c04231f07e8a5006249f937893fd8ba0ee4c71193b02d",
+    "fit-receipt.json": "96eb962cf5f382c7058cd13be47de403fe4e4a22e6e95d47786037a901f3dc55",
+    "native-tier-corners.json": "d9ef9a88a5c27fb82a96c580697b3aa57e3ae7ef930d8593a9f440dbacced143",
+    "geometry-independent.json": "2a40859c2a7c12e300d435dd16fad03366427f4fe48ae926cfed0eb3c6d4cd1b",
+    "provenance-validation.json": "49ac827481614a93f28024d05e94b58a52edda5af642771de46075e18526b501"
+  },
+  "workerRows": 119,
+  "opaqueRows": 91,
+  "duplicateStablePieces": 0,
+  "exactPhysicalRowOverlap": 0,
+  "totalExistingSourcePiecesCandidateSet": 210,
+  "additionalGLBsOrModels": 0,
+  "scope": "This is only a combined actual native CPU source visual proof of separately frozen packages; no new models, no game changes."
+}

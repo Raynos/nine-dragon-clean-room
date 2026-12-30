@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "sourceGroup": "212",
+  "priorQueueRows": 147,
+  "actualNativeRows": 180,
+  "exactPriorMatches": 147,
+  "selectedNativeRows": 75,
+  "targetUniqueSourcePieces": 75,
+  "uniqueDesigns": 6,
+  "heldNativeRows": 105,
+  "heldReasons": {
+    "multi-fragment whole owner; unmodified (cross-cell atomic admission not implemented)": 72,
+    "source owner OBB mismatch": 9,
+    "worker-dependent original packed front/phase; unmodified": 24
+  },
+  "priorSourceSamples": 14121,
+  "stockTrianglesReplacement": 900,
+  "candidateTriangles": 54848,
+  "sourceTopAreaM2": 5235.478491999999,
+  "maxTopCornerErrorM": 0.0,
+  "maxEnvelopeOverrunM": 6.835937500060396e-06,
+  "allModelsClosedOrientedManifold": true,
+  "sourceWorkerViewsChanged": 0,
+  "scope": "No runtime changes or gameplay. Original near/top/collision and all worker owners remain unchanged; native render adapter not yet installed."
+}

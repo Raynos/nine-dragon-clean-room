@@ -1,0 +1,59 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 2480,
+  "sourceFaces": 620,
+  "oldFullStripCandidateTriangles": 36080,
+  "newConstrainedCandidateTriangles": 16584,
+  "actualNonPlanarGuardRectangleChecks": 384880,
+  "designs": {
+    "04-ward-upper-terrace-spandrel": {
+      "sourceFaces": 252,
+      "geometryCandidates": 117,
+      "pockets": 264,
+      "candidateTriangles": 7822,
+      "candidateVertices": 4704,
+      "pocketM2": 905.3266608379503
+    },
+    "06-ward-house-bay-lozenge": {
+      "sourceFaces": 32,
+      "geometryCandidates": 16,
+      "pockets": 25,
+      "candidateTriangles": 662,
+      "candidateVertices": 428,
+      "pocketM2": 76.9957604850565
+    },
+    "02-ward-pier-chevron-web": {
+      "sourceFaces": 28,
+      "geometryCandidates": 28,
+      "pockets": 28,
+      "candidateTriangles": 616,
+      "candidateVertices": 392,
+      "pocketM2": 578.3135953620857
+    },
+    "03-ward-partywall-long-flute": {
+      "sourceFaces": 132,
+      "geometryCandidates": 42,
+      "pockets": 62,
+      "candidateTriangles": 1752,
+      "candidateVertices": 1272,
+      "pocketM2": 190.40841349805007
+    },
+    "05-ward-lower-plinth-courses": {
+      "sourceFaces": 164,
+      "geometryCandidates": 76,
+      "pockets": 179,
+      "candidateTriangles": 4592,
+      "candidateVertices": 2804,
+      "pocketM2": 403.6811589151186
+    },
+    "01-ward-cambered-deck-edge": {
+      "sourceFaces": 12,
+      "geometryCandidates": 12,
+      "pockets": 42,
+      "candidateTriangles": 1140,
+      "candidateVertices": 636,
+      "pocketM2": 61.07086559583194
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Six profile surfaces share pocket edges; no gameplay integration."
+}

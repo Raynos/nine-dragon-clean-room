@@ -1,0 +1,81 @@
+{
+  "source": "inspection/residual-303",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "inspection/residual-303",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "mask-yard/gorge",
+    "feet": {
+      "x": 127.4,
+      "y": 192.10000000000002,
+      "z": -1.1
+    },
+    "headingDegrees": 315,
+    "requestedPitch": 0,
+    "zoom": 1.05,
+    "actualPitch": 0,
+    "actualYaw": 8.63937979737193,
+    "eyes": [
+      130.1541809127216,
+      193.60000000000002,
+      -4.730993321392918
+    ],
+    "target": [
+      41.945,
+      208.8937649378483,
+      148.022
+    ],
+    "arm": 4.515,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "5,2,3",
+      "5,2,4",
+      "5,3,3",
+      "5,3,4",
+      "6,2,3",
+      "6,2,4",
+      "6,3,3",
+      "6,3,4"
+    ],
+    "stockSolids": 10662,
+    "fov": 59.862252361719996,
+    "eye": [
+      130.1541809127216,
+      193.60000000000002,
+      -4.730993321392918
+    ]
+  },
+  "eye": [
+    130.1541809127216,
+    193.60000000000002,
+    -4.730993321392918
+  ],
+  "at": [
+    41.945,
+    208.8937649378483,
+    148.022
+  ],
+  "fov": 59.862252361719996,
+  "aspect": 1.6,
+  "W": 1200,
+  "H": 750,
+  "triangles": 48,
+  "vertices": 96,
+  "cells": 3,
+  "nearTarget": 0,
+  "farTarget": 12,
+  "nativeInfo": {
+    "source": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual ranked source eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

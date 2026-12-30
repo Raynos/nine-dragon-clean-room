@@ -1,0 +1,35 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 384,
+  "sourceFaces": 96,
+  "oldFullStripCandidateTriangles": 23942,
+  "newConstrainedCandidateTriangles": 7412,
+  "actualNonPlanarGuardRectangleChecks": 913026,
+  "designs": {
+    "03-mask-yard-angled-return": {
+      "sourceFaces": 20,
+      "geometryCandidates": 12,
+      "pockets": 70,
+      "candidateTriangles": 1984,
+      "candidateVertices": 1060,
+      "pocketM2": 293.4375600130572
+    },
+    "01-mask-yard-sill-trough": {
+      "sourceFaces": 60,
+      "geometryCandidates": 30,
+      "pockets": 184,
+      "candidateTriangles": 3762,
+      "candidateVertices": 2080,
+      "pocketM2": 412.22016561495394
+    },
+    "02-mask-yard-diamond-keel": {
+      "sourceFaces": 16,
+      "geometryCandidates": 8,
+      "pockets": 64,
+      "candidateTriangles": 1666,
+      "candidateVertices": 896,
+      "pocketM2": 275.9910250825016
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Three independently shaped profile surfaces share pocket edges; no gameplay integration."
+}

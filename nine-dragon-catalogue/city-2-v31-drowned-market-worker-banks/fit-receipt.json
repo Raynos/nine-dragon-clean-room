@@ -1,0 +1,198 @@
+{
+  "source": {
+    "source": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 7,
+  "GLBs": 7,
+  "sourceOwners": 119,
+  "sourceFaces": 476,
+  "sourceCameraFacingFaces": 476,
+  "workerMatchedFaces": 244,
+  "actualGuardHoleAddresses": 2510,
+  "actualGuardFixtures": 1477,
+  "walkBays": 15,
+  "nominalProtectedTexels": 2075325,
+  "actualProtectedTexels": 1134756,
+  "unionProtectedTexels": 2115561,
+  "changedOpaqueTexels": 681074,
+  "opaqueSurfaceM2": 13210.894321262798,
+  "nonPlanarTrianglesSafe": 25304,
+  "stockOutwardTriangles": 952,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "roofGeometryChanged": false,
+  "sourceMasks": "Stock phase64\u201380 use phase-correct nominal aperture/bounce/washing/pipe/fixture rectangle union + exact current raw and clipped worker holes, projecting fixture bounds, balcony/walk bays and cut bands. Every pocket independently clear of every rectangle.",
+  "scope": "Candidate existing far outward and camera-facing tangent replacement surfaces. Distinct exemplar GLBs, fitted face arrays supplied; no renderer integration or gameplay claim.",
+  "initialStripTopologyDesigns": {
+    "01-market-low-return-cassette": {
+      "sourceFaces": 72,
+      "changedFaces": 36,
+      "pockets": 146,
+      "candidateTriangles": 9710,
+      "surfaceM2": 8654.318512931342,
+      "pocketAreaM2": 596.4060696767637,
+      "heldNoWorker": 34
+    },
+    "03-market-lower-twin-fold": {
+      "sourceFaces": 76,
+      "changedFaces": 30,
+      "pockets": 78,
+      "candidateTriangles": 5326,
+      "surfaceM2": 5134.676640810699,
+      "pocketAreaM2": 333.5962915225993,
+      "heldNoWorker": 36
+    },
+    "05-market-upper-octagonal-coffer": {
+      "sourceFaces": 64,
+      "changedFaces": 28,
+      "pockets": 74,
+      "candidateTriangles": 5100,
+      "surfaceM2": 4239.311384987567,
+      "pocketAreaM2": 221.32935944571943,
+      "heldNoWorker": 32
+    },
+    "07-market-crown-diamond-web": {
+      "sourceFaces": 84,
+      "changedFaces": 40,
+      "pockets": 161,
+      "candidateTriangles": 11184,
+      "surfaceM2": 8864.620785837118,
+      "pocketAreaM2": 613.7183389235189,
+      "heldNoWorker": 40
+    },
+    "06-market-top-drain-chamber": {
+      "sourceFaces": 52,
+      "changedFaces": 22,
+      "pockets": 57,
+      "candidateTriangles": 3786,
+      "surfaceM2": 3419.325407630854,
+      "pocketAreaM2": 138.0756396690788,
+      "heldNoWorker": 26
+    },
+    "02-market-service-stack-spine": {
+      "sourceFaces": 60,
+      "changedFaces": 28,
+      "pockets": 96,
+      "candidateTriangles": 5858,
+      "surfaceM2": 5849.549045646463,
+      "pocketAreaM2": 371.3988970444211,
+      "heldNoWorker": 30
+    },
+    "04-market-bridge-spandrel-trough": {
+      "sourceFaces": 68,
+      "changedFaces": 29,
+      "pockets": 121,
+      "candidateTriangles": 7404,
+      "surfaceM2": 4552.463313335025,
+      "pocketAreaM2": 249.8633193204437,
+      "heldNoWorker": 34
+    }
+  },
+  "initialStripAddedTriangles": 47416,
+  "designs": {
+    "01-market-low-return-cassette": {
+      "sourceFaces": 72,
+      "sourceAreaM2": 8654.318512931342,
+      "initialConstrainedTriangles": 3920,
+      "initialGeometryCandidates": 36,
+      "screenHolds": 1,
+      "retainedGeometryFaces": 35,
+      "retainedPockets": 137,
+      "retainedPocketM2": 580.9704393747326,
+      "finalTriangles": 3706,
+      "finalAddedTriangles": 3562
+    },
+    "03-market-lower-twin-fold": {
+      "sourceFaces": 76,
+      "sourceAreaM2": 5134.676640810699,
+      "initialConstrainedTriangles": 2636,
+      "initialGeometryCandidates": 30,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 30,
+      "retainedPockets": 78,
+      "retainedPocketM2": 333.5962915225993,
+      "finalTriangles": 2648,
+      "finalAddedTriangles": 2496
+    },
+    "05-market-upper-octagonal-coffer": {
+      "sourceFaces": 64,
+      "sourceAreaM2": 4239.311384987567,
+      "initialConstrainedTriangles": 2634,
+      "initialGeometryCandidates": 28,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 28,
+      "retainedPockets": 74,
+      "retainedPocketM2": 221.32935944571943,
+      "finalTriangles": 2644,
+      "finalAddedTriangles": 2516
+    },
+    "07-market-crown-diamond-web": {
+      "sourceFaces": 84,
+      "sourceAreaM2": 8864.620785837118,
+      "initialConstrainedTriangles": 4316,
+      "initialGeometryCandidates": 40,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 40,
+      "retainedPockets": 161,
+      "retainedPocketM2": 613.7183389235189,
+      "finalTriangles": 4354,
+      "finalAddedTriangles": 4186
+    },
+    "06-market-top-drain-chamber": {
+      "sourceFaces": 52,
+      "sourceAreaM2": 3419.325407630854,
+      "initialConstrainedTriangles": 1458,
+      "initialGeometryCandidates": 22,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 22,
+      "retainedPockets": 57,
+      "retainedPocketM2": 138.0756396690788,
+      "finalTriangles": 1472,
+      "finalAddedTriangles": 1368
+    },
+    "02-market-service-stack-spine": {
+      "sourceFaces": 60,
+      "sourceAreaM2": 5849.549045646463,
+      "initialConstrainedTriangles": 2210,
+      "initialGeometryCandidates": 28,
+      "screenHolds": 0,
+      "retainedGeometryFaces": 28,
+      "retainedPockets": 96,
+      "retainedPocketM2": 371.3988970444211,
+      "finalTriangles": 2232,
+      "finalAddedTriangles": 2112
+    },
+    "04-market-bridge-spandrel-trough": {
+      "sourceFaces": 68,
+      "sourceAreaM2": 4552.463313335025,
+      "initialConstrainedTriangles": 2516,
+      "initialGeometryCandidates": 29,
+      "screenHolds": 1,
+      "retainedGeometryFaces": 28,
+      "retainedPockets": 113,
+      "retainedPocketM2": 231.42014587653932,
+      "finalTriangles": 2396,
+      "finalAddedTriangles": 2260
+    }
+  },
+  "screenGeometryHolds": 2,
+  "retainedGeometryFaces": 211,
+  "retainedPockets": 716,
+  "retainedPocketM2": 2490.5091118566093,
+  "addedOutwardTriangles": 18500,
+  "finalOutwardTriangles": 19452,
+  "topology": "four exact original native cell-local corners; constrained plane holes plus seven distinct relief pocket profiles, rejected screen-sensitive geometry replaced by original plane; exact conforming collinear interior edges",
+  "selectedMaterial": "seven tier-specific source-fitted opaque relief fields; opaque-only; transition around original aperture union. Candidate visual proof, not live game.",
+  "materialReceipt": {
+    "unionProtectedTexels": 2115561,
+    "changedOpaqueTexels": 681074,
+    "opaqueSurfaceM2": 13210.894321262798,
+    "technique": "Native stock tint-informed opaque proxy: tier-specific folded return cassettes, service spines, twin-folds, transverse troughs, octagonal coffers, drainage chambers and crown diamond webs. Guard texels exactly stock; no change to lamp texture."
+  }
+}

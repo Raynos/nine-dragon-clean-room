@@ -1,0 +1,168 @@
+[
+  {
+    "id": "01-radial-crown-coffer",
+    "file": "01-radial-crown-coffer.glb",
+    "description": "8.882 \u00d7 4.5 \u00d7 21 m source radial crown, broad cast rim and inset multi-bay wall coffers",
+    "group": "2700",
+    "piece": "22582",
+    "sourceOwners": [
+      "22582",
+      "22583",
+      "22581",
+      "22580",
+      "22579",
+      "22578",
+      "22577",
+      "22576",
+      "22584",
+      "22567",
+      "22566",
+      "22568",
+      "22565",
+      "22569",
+      "22570",
+      "22571",
+      "22564",
+      "22572",
+      "22573",
+      "22574"
+    ],
+    "sha256": "c05fc6d884d90e48947dfd9666a28458d9d1a05d43d07d082975a812df8cabe0",
+    "normalizedGeometrySHA256": "4ed53e1b5b7e59a7773ad23a7c85fc064a2ed2298e02fd870ecd1311849ef03c",
+    "candidateTriangles": 600,
+    "half": [
+      4.441,
+      2.25,
+      10.5
+    ],
+    "memberPrisms": 0,
+    "weldedVertices": 302,
+    "weldedManifoldEdges": 900
+  },
+  {
+    "id": "02-shallow-keyed-spoke",
+    "file": "02-shallow-keyed-spoke.glb",
+    "description": "3.6 \u00d7 5 \u00d7 20.6 m source radial spoke body, sealed tall recess grooves and broad flange side belts",
+    "group": "2700",
+    "piece": "22552",
+    "sourceOwners": [
+      "22552",
+      "22551",
+      "22550",
+      "22549",
+      "22545",
+      "22544",
+      "22537",
+      "22538",
+      "22536",
+      "22539",
+      "22553",
+      "22534",
+      "22540",
+      "22535",
+      "22541",
+      "22542"
+    ],
+    "sha256": "1230ba59d095d290eb4a635107316872b837486eb2aee557124ae59cb0088ded",
+    "normalizedGeometrySHA256": "22ad056417d2a7c637386221bf798084f4b793e51c7d8641198c39f6228b65f2",
+    "candidateTriangles": 480,
+    "half": [
+      1.8,
+      2.5,
+      10.3
+    ],
+    "memberPrisms": 0,
+    "weldedVertices": 242,
+    "weldedManifoldEdges": 720
+  },
+  {
+    "id": "03-deep-junction-spoke",
+    "file": "03-deep-junction-spoke.glb",
+    "description": "4.2 \u00d7 5 \u00d7 20.6 m original wider radial junction, twin recessed channels separated by integral center ridge",
+    "group": "2700",
+    "piece": "22548",
+    "sourceOwners": [
+      "22548",
+      "22546"
+    ],
+    "sha256": "afbddafd657c5c11f472c6c9ade565cc62ae55ba58229aa0b2228288d17e180e",
+    "normalizedGeometrySHA256": "ba46f6f347c70f2d8340d3ff0c8d0c15b1ff16c07f9963799e143e0c37951d7f",
+    "candidateTriangles": 900,
+    "half": [
+      2.1,
+      2.5,
+      10.3
+    ],
+    "memberPrisms": 0,
+    "weldedVertices": 452,
+    "weldedManifoldEdges": 1350
+  },
+  {
+    "id": "04-43m-coursed-bridge-pier",
+    "file": "04-43m-coursed-bridge-pier.glb",
+    "description": "3.2 \u00d7 43 \u00d7 4 m actual concrete support pier, long vertical inset web and course collars",
+    "group": "1675",
+    "piece": "17035",
+    "sourceOwners": [
+      "17035",
+      "16988",
+      "16706",
+      "16606",
+      "16753",
+      "16559",
+      "16512",
+      "16659",
+      "16800",
+      "16847",
+      "16941",
+      "16894",
+      "17036",
+      "16989",
+      "16895",
+      "16942",
+      "16560",
+      "16801",
+      "16754",
+      "16513",
+      "16607",
+      "16848",
+      "16707"
+    ],
+    "sha256": "66d30c6ff007b81c4185de7796cd3a9380dd2dd56a89b9fd58e8bfaec519ed03",
+    "normalizedGeometrySHA256": "6dbf870bc243d3abefda008968046ee72c3bb5918de52c890e4ff21daf23bfea",
+    "candidateTriangles": 640,
+    "half": [
+      1.6,
+      21.5,
+      2.0
+    ],
+    "memberPrisms": 0,
+    "weldedVertices": 322,
+    "weldedManifoldEdges": 960
+  },
+  {
+    "id": "05-cast-drip-fascia-deck",
+    "file": "05-cast-drip-fascia-deck.glb",
+    "description": "Actual 1.2m bridge slab, recessed casting/drip fascia and under-deck coffers; full upper deck unchanged",
+    "group": "1675",
+    "piece": "17001",
+    "sourceOwners": [
+      "17001",
+      "16572",
+      "16525",
+      "17050",
+      "16619"
+    ],
+    "sha256": "9c389f4c3ead7de57b01ce01e08b64a6c0d6e3cbb05ad657771e947bc5410147",
+    "normalizedGeometrySHA256": "c936e1666452fc202dcd9136ee289ca6e44e99e965d79c6f900fee5d6e8fc682",
+    "candidateTriangles": 850,
+    "half": [
+      3.98,
+      0.6,
+      5.1875
+    ],
+    "memberPrisms": 0,
+    "weldedVertices": 427,
+    "weldedManifoldEdges": 1275
+  }
+]

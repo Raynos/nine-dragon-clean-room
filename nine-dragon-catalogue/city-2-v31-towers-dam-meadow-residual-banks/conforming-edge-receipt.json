@@ -1,0 +1,52 @@
+{
+  "sourceFaces": 164,
+  "facesWithStitchedAlignedEdges": 7,
+  "trianglesAddedByConforming": 30,
+  "finalOutwardTriangles": 6508,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "01-terrace-tower-reed-stack": {
+      "faces": 8,
+      "finalTriangles": 2056,
+      "trianglesAddedByConforming": 24
+    },
+    "02-market-tower-raked-spandrel": {
+      "faces": 8,
+      "finalTriangles": 1288,
+      "trianglesAddedByConforming": 4
+    },
+    "06-tower-edge-double-step": {
+      "faces": 8,
+      "finalTriangles": 208,
+      "trianglesAddedByConforming": 0
+    },
+    "07-meadow-terrace-drip-edge": {
+      "faces": 60,
+      "finalTriangles": 1320,
+      "trianglesAddedByConforming": 0
+    },
+    "04-meadow-shouldered-cassette": {
+      "faces": 20,
+      "finalTriangles": 326,
+      "trianglesAddedByConforming": 0
+    },
+    "03-meadow-low-sill-bands": {
+      "faces": 20,
+      "finalTriangles": 320,
+      "trianglesAddedByConforming": 0
+    },
+    "08-meadow-closed-foundation-recess": {
+      "faces": 20,
+      "finalTriangles": 560,
+      "trianglesAddedByConforming": 0
+    },
+    "05-meadow-folded-bearing-shell": {
+      "faces": 20,
+      "finalTriangles": 430,
+      "trianglesAddedByConforming": 2
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

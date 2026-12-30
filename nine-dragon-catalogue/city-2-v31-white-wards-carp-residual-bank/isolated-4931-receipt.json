@@ -1,0 +1,10 @@
+{
+  "source": "inspection/residual-4931",
+  "sourceOwnerVisiblePixels": 69806,
+  "candidateOwnerVisiblePixels": 69741,
+  "protectedPixelCount": 47124,
+  "guardChanged": 0,
+  "changedPixels": 10788,
+  "geometryPixels": 7916,
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; actual authored Golden Carp route camera eye and target, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

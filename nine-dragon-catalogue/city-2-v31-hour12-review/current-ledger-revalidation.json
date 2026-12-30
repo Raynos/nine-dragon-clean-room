@@ -1,0 +1,9 @@
+{
+  "currentPin": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "rows": 19108,
+  "stableSourcePieces": 16512,
+  "priorDecodedSHA256": "1529f316db90dc0aa0eb06f6f297b25e33a346786ba3dd4881f888b60bdad5e1",
+  "currentDecodedSHA256": "1529f316db90dc0aa0eb06f6f297b25e33a346786ba3dd4881f888b60bdad5e1",
+  "exactRowsAndPieces": true,
+  "scope": "Current target ID set re-evaluated from real stock source, not immutable cached scene substitution."
+}

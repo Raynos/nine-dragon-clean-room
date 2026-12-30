@@ -1,0 +1,92 @@
+{
+  "627-opaque": {
+    "references": 91,
+    "matchedReferences": 91,
+    "nativeRows": 91,
+    "stableSourcePieces": 91,
+    "geometryCandidateRows": 91,
+    "geometryCandidateStablePieces": 91,
+    "heldOnlyRows": 0
+  },
+  "627-worker": {
+    "references": 476,
+    "matchedReferences": 476,
+    "nativeRows": 119,
+    "stableSourcePieces": 119,
+    "geometryCandidateRows": 106,
+    "geometryCandidateStablePieces": 106,
+    "heldOnlyRows": 13
+  },
+  "212": {
+    "references": 75,
+    "matchedReferences": 75,
+    "nativeRows": 75,
+    "stableSourcePieces": 75,
+    "geometryCandidateRows": 75,
+    "geometryCandidateStablePieces": 75,
+    "heldOnlyRows": 0
+  },
+  "212-worker": {
+    "references": 96,
+    "matchedReferences": 96,
+    "nativeRows": 24,
+    "stableSourcePieces": 24,
+    "geometryCandidateRows": 24,
+    "geometryCandidateStablePieces": 24,
+    "heldOnlyRows": 0
+  },
+  "4931": {
+    "references": 620,
+    "matchedReferences": 620,
+    "nativeRows": 155,
+    "stableSourcePieces": 155,
+    "geometryCandidateRows": 131,
+    "geometryCandidateStablePieces": 131,
+    "heldOnlyRows": 24
+  },
+  "structural": {
+    "references": 164,
+    "matchedReferences": 164,
+    "nativeRows": 41,
+    "stableSourcePieces": 41,
+    "geometryCandidateRows": 37,
+    "geometryCandidateStablePieces": 37,
+    "heldOnlyRows": 4
+  },
+  "structural-189": {
+    "references": 1,
+    "matchedReferences": 1,
+    "nativeRows": 1,
+    "stableSourcePieces": 1,
+    "geometryCandidateRows": 1,
+    "geometryCandidateStablePieces": 1,
+    "heldOnlyRows": 0
+  },
+  "2700": {
+    "references": 66,
+    "matchedReferences": 66,
+    "nativeRows": 66,
+    "stableSourcePieces": 66,
+    "geometryCandidateRows": 66,
+    "geometryCandidateStablePieces": 66,
+    "heldOnlyRows": 0
+  },
+  "bonus-opaque": {
+    "references": 41,
+    "matchedReferences": 41,
+    "nativeRows": 41,
+    "stableSourcePieces": 41,
+    "geometryCandidateRows": 41,
+    "geometryCandidateStablePieces": 41,
+    "heldOnlyRows": 0
+  },
+  "_total": {
+    "references": 1630,
+    "uniqueNativeRows": 613,
+    "uniqueStablePieces": 613,
+    "geometryCandidateRows": 572,
+    "geometryCandidateStablePieces": 572,
+    "heldOnlyRows": 41,
+    "scope": "Exact physical native mesh hash, cell and stable source plus current FAR/phone and uncut, no since. Alternate dormant cut rows identical hash are not counted."
+  }
+}
