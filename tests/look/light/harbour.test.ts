@@ -39,6 +39,11 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   expect(horizon).toBeGreaterThan(angle);
   expect(sea).toBeGreaterThan(horizon);
   expect(ship).toBeGreaterThan(sea);
+  // Cross-island traffic belongs to the land. Compute it only below
+  // the horizon and past the waterline, with explicit pixel footprints.
+  const lane = shader.indexOf('harbourLane =');
+  expect(lane).toBeGreaterThan(sea);
+  expect(shader.indexOf('harbourTraffic =')).toBeGreaterThan(lane);
   expect(shader.indexOf('moonPath =')).toBeGreaterThan(sea);
   expect(shader.slice(horizon)).not.toContain('fwidth(');
   // The tiny rooms on top are pumps and lift gear. They used to carry

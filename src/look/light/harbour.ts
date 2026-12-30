@@ -22,9 +22,74 @@ function coastAt(a: N): N { let r = float(660); for (const [n, p, h] of BENDS) r
 
 interface View { eye: N; d: N; across: N; sun: N; under: N; sky: N; lamps: N; time: N; moon: N; bolt: N }
 
+// The same bands between plots that the surveyor clears below.
+// Cars travel in opposing streams. Compute their stations in complete
+// turns, so a tail lamp crosses the atan seam without changing lanes.
+function streets(v: View, p: N, px: N, bank: N, angle: N): N {
+  const along = angle.div(TAU).add(.5);
+  const ring = bank.sub(1.5).div(81).add(.5).floor().max(1);
+  const offset = bank.sub(ring.mul(81)).sub(1.5).toVar('harbourLane');
+  const side = abs(offset), dir = step(0,offset).mul(2).sub(1);
+  const span = ring.mul(81).add(661.5).mul(TAU);
+  const footprint = clamp(px.mul(.49),.32,4);
+  const road = smoothstep(footprint.add(8.4),float(8.4).sub(footprint),side);
+  const width = abs(side.sub(4.55));
+  const asphalt = smoothstep(footprint.add(3.25),float(3.25).sub(footprint),width);
+  const pier = floor(along.mul(PIERS)), crossing = abs(fract(along.mul(PIERS)).sub(.5)).oneMinus();
+  const service = smoothstep(.91,.975,crossing).mul(step(.79,hash(pier.add(34))));
+  const terrace = floor(bank.add(39).div(81));
+  const plot = hash(terrace.mul(2063).add(floor(along.mul(149))));
+  const alley = abs(fract(along.mul(149)).sub(.5)).mul(span.div(149));
+  const back = smoothstep(14,2,alley);
+  const yard = smoothstep(8,21,side).mul(smoothstep(41,22,side));
+  const cover = mix(.12,.39,yard).add(back.mul(.25)).mul(plot.mul(.47).add(.59));
+  const patches = hash(dot(floor(p.div(vec2(5.4,7.2))),vec2(37,1301)));
+  const stone = cover.mul(patches.mul(.28).add(.86));
+  const deck = mix(stone, .34, max(road,service));
+  const paving = v.under.mul(mix(deck,.083,asphalt)).mul(vec3(.85,.85,.88));
+  const dash = smoothstep(.91,.16,width).mul(step(.44,fract(along.mul(731))));
+  const edge = smoothstep(.68,.05,abs(width.sub(3.02)));
+  const lane = dash.add(edge).mul(asphalt).mul(.16);
+
+  // A pocket of amber at each bent arm. Carry part of it into the
+  // loading bays and the browner light behind the department stores.
+  const pitch = ring.mul(15).add(132);
+  const lamp = fract(along.mul(pitch).add(dir.mul(.24))).sub(.5).mul(span.div(pitch));
+  const from = vec2(lamp,side.sub(8.5));
+  const d2 = dot(from,from);
+  const bulb = float(1).div(d2.mul(1.6).add(1));
+  const pool = float(1).div(d2.mul(.012).add(1));
+  const bay = back.mul(yard).mul(step(.47,plot));
+  const warm = amber().mul(pool.mul(.63).add(bulb.mul(3.7)).add(bay.mul(.38)));
+  const yardLamp = colour(plot).mul(back.mul(back)).mul(yard).mul(step(.73,patches)).mul(.87);
+  const lampLit = warm.add(yardLamp).add(amber().mul(lane));
+
+  const count = ring.mul(17).add(166);
+  const station = fract(along.sub(dir.mul(v.time).mul(10.6).div(span)));
+  const cell = station.mul(count);
+  const id = hash(floor(cell).add(ring.mul(731)).add(dir.mul(103)));
+  const bus = step(.897,id);
+  const train = fract(cell).sub(.5).mul(span.div(count));
+  const extent = bus.mul(3).add(2.25);
+  const within = abs(side.sub(mix(2.96,6,step(.64,fract(id.mul(23))))));
+  const vehicle = max(abs(train).sub(extent),within.sub(1.04));
+  const chassis = smoothstep(footprint,footprint.negate(),vehicle).mul(step(.39,id));
+  const paint = mix(vec3(.09,.12,.16),vec3(.61,.65,.63),step(.66,id));
+  const line = mix(paint,vec3(.83,.053,.025),bus);
+  const lightAt = length(vec2(abs(train).sub(extent),within));
+  const radius = max(.93,footprint);
+  const spot = smoothstep(radius.mul(1.69),0,lightAt).div(radius);
+  const front = step(0,train.mul(dir));
+  const running = mix(vec3(1,.045,.013),vec3(1,.91,.70),front);
+  const beams = running.mul(spot).mul(front.mul(1.9).add(2.1)).mul(step(.39,id));
+  const traffic = mix(paving.add(v.under.mul(lane)),line.mul(v.under.mul(.72).add(.26)),chassis)
+    .add(lampLit.add(beams).mul(v.lamps)).toVar('harbourTraffic');
+  return traffic;
+}
+
 // The roads between the warehouses, picked out at night by groups of
 // moving lamps. As a pixel covers more than a lane take their mean.
-function land(v: View, p: N, px: N, bank: N): N {
+function land(v: View, p: N, px: N, bank: N, angle: N): N {
   const grid = vec2(p.x.add(p.y.mul(.24)), p.y.sub(p.x.mul(.24))).add(sin(p.yx.mul(.003)).mul(62));
   const district = mx_noise_float(grid.div(250)) as N;
   const parcel = hash(dot(floor(grid.div(21)).add(800), vec2(1, 2281)));
@@ -36,7 +101,12 @@ function land(v: View, p: N, px: N, bank: N): N {
   const dots = road.mul(.05).add(strip.mul(parcel.mul(.54))).add(lamp.mul(.72)).add(step(.83, parcel).mul(.055));
   const busy = clamp(district.mul(1.68).add(.42), .02, 1);
   const land = v.under.mul(parcel.mul(.08).add(.16)).mul(busy.mul(.36).add(.7));
-  return land.add(amber().mul(mix(.032, dots, smoothstep(34, 7, px)).mul(v.lamps).mul(busy)));
+  const town = land.add(amber().mul(mix(.032, dots, smoothstep(34, 7, px)).mul(v.lamps).mul(busy))).toVar();
+  If(bank.lessThan(470), () => {
+    const light = streets(v,p,px,bank,angle);
+    town.assign(mix(light,town,smoothstep(419,470,bank)));
+  });
+  return town;
 }
 
 // The lit parapets and their reflections share a quay number.
@@ -127,11 +197,11 @@ export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N
       const v: View = { eye, d, across, sun, under, sky, lamps, time, moon, bolt };
       const t = min(far ? 84000 : 9000, max(1, eye.y).div(down)).toVar('waterline');
       const p = eye.xz.add(d.xz.mul(t)).toVar('shorePosition'), px = pixel.mul(t).div(max(.12, down));
-      const bank = length(p).sub(coastAt(atan(p.y, p.x)));
+      const angle = atan(p.y,p.x).toVar(), bank = length(p).sub(coastAt(angle));
       const below = vec3(0).toVar('shoreColour');
       If(bank.lessThan(px), () => { below.assign(water(v, p, px)); });
       If(bank.greaterThan(px.negate()), () => {
-        below.assign(mix(below, land(v, p, px, bank), smoothstep(px.negate(), px, bank)));
+        below.assign(mix(below, land(v, p, px, bank, angle), smoothstep(px.negate(), px, bank)));
       });
       if (far) {
         const veil = under.mul(.64).add(amber().mul(pow(max(0, dot(d, sun)), 8)).mul(lamps).mul(.87));
@@ -171,17 +241,31 @@ function seawall(): Offshore[] {
   return wall;
 }
 
-// On a tight bend it is the outside corners of the warehouse that reach
-// the water first. Move only the lots which would cover the promenade.
-function setback(bearing: number, r: number, angle: number, wide: number, deep: number): number {
-  const c = Math.cos(angle), s = Math.sin(angle);
-  let extra = 0;
-  for (const x of [-deep / 2, deep / 2]) for (const z of [-wide / 2, wide / 2]) {
-    const a = Math.cos(bearing) * r + c * x - s * z;
-    const b = Math.sin(bearing) * r + s * x + c * z;
-    extra = Math.max(extra, coast(Math.atan2(b, a)) + 13 - Math.hypot(a, b));
+// The carriageways follow the shore at 81 m intervals. Each shop
+// turns towards its own section of street, including inside a bend.
+// Check both the corners and the midpoint of each wall against the footways.
+function frontage(row: number, bearing: number, drift: number, angle: number, wide: number, deep: number) {
+  const r = coast(bearing) + 42 + row * 81;
+  const slope = (coast(bearing+.005) - coast(bearing-.005))/(r*.01);
+  const turn = bearing - Math.atan(slope) + .36*(angle-bearing);
+  const c = Math.cos(turn), s = Math.sin(turn), u = Math.cos(bearing), v = Math.sin(bearing);
+  const metres = r + drift*.34;
+  const x = u*metres, z = v*metres;
+  let size = 1;
+  const bound = row ? 31.4 : 29;
+  for (let attempt=0; attempt<3; attempt++) {
+    let edge = 0;
+    for (let i=-1; i<=1; i++) for (let j=-1; j<=1; j++) {
+      if (!i && !j) continue;
+      const a = i*deep*.5*size, b = j*wide*.5*size;
+      const xx = x+c*a-s*b, zz = z+s*a+c*b;
+      const d = Math.hypot(xx,zz)-coast(Math.atan2(zz,xx));
+      edge = Math.max(edge,Math.abs(d - (42+row*81)));
+    }
+    if (edge<=bound) break;
+    size *= (bound-1)/edge;
   }
-  return r + extra;
+  return { x,z,turn,deep:deep*size,wide:wide*size };
 }
 
 // The foothills are shared by estates of two to four short, parallel
@@ -228,21 +312,22 @@ function blocks(phone: boolean): Offshore[] {
       for (let j = 0; j < n; j++) {
         const bearing = a + ((j + .5) / n - .5) * TAU / count;
         const deep = 21 + next() * 38, wide = block / n * (.62 + next() * .31);
-        const at = r + (next() - .5) * (69 - deep);
-        const metres = row ? at : setback(bearing, at, angle, wide, deep);
-        const x = Math.cos(bearing) * metres, z = Math.sin(bearing) * metres;
+        const drift = (next() - .5) * (69 - deep);
+        const lot = row < 6 ? frontage(row,bearing,drift,angle,wide,deep)
+          : { x:Math.cos(bearing)*(r+drift), z:Math.sin(bearing)*(r+drift), turn:angle, deep,wide };
+        const metres = Math.hypot(lot.x,lot.z);
         const high = 3.4 * Math.floor(3 + next() * 7 + next() ** 2 * zone * (row ? 66 : 22));
-        const h = { x, z, base: 0, high, wide, deep, turn: angle, seed: next(), pier: row === 0 ? i : -1 };
+        const h = { ...lot, base: 0, high, seed: next(), pier: row === 0 ? i : -1 };
         // Trade the lowest sheds behind the fourth street for a
         // continuous skyline. Keep the same lots and sun on both screens.
         const build = row > 2 ? !phone || metres < 1130 || high >= 22
-          : !ports.occupied(x, z, Math.hypot(deep, wide) * .5);
+          : !ports.occupied(lot.x, lot.z, Math.hypot(lot.deep, lot.wide) * .5);
         if (build) all.push(h);
         if (high > 75 || next() < .23) {
           // Keep the skyline and streets on a phone. The back rows'
           // little lift rooms disappear first at this distance.
           const room = next() * 8 + 3;
-          if (build && (!phone || metres < 1010 || high > 158)) all.push({ ...h, base: high, deep: deep * .53, wide: wide * .41, high: room, pier: -1 });
+          if (build && (!phone || metres < 1010 || high > 158)) all.push({ ...h, base: high, deep: lot.deep * .53, wide: lot.wide * .41, high: room, pier: -1 });
         }
       }
     }
