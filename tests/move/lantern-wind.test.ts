@@ -285,11 +285,23 @@ it('offers a ride only during the procession with free hands and gives up the vi
   const hero = Object.assign(h, { rooted: false, busy: false, tied: null, how: null, people: [] });
   const cam = { yaw: 0, handsOff: 2, leads(by: number) { this.yaw += by; } };
   const game = { hero, cam, hand: d.pad, sound() {} } as unknown as Game;
-  expect(holdsWind(game.hero, false)).toBe(false);
-  expect(holdsWind(game.hero, true)).toBe(true);
+  const scene = {};
+  expect(holdsWind(game.hero, scene)).toBe(false);
+  let ready = true, rising = false;
+  const close = onShow(scene, {
+    lamp: hero.pos, get ready() { return ready; }, get rising() { return rising; },
+  });
+  expect(holdsWind(game.hero, scene)).toBe(false);
+  ready = false; rising = true;
+  expect(holdsWind(game.hero, scene)).toBe(true);
+  rising = false;
+  expect(holdsWind(game.hero, scene), 'back at the rail before the display ends').toBe(true);
   hero.rooted = true;
-  expect(holdsWind(game.hero, true)).toBe(false);
+  expect(holdsWind(game.hero, scene)).toBe(false);
   hero.rooted = false;
+  ready = true;
+  expect(holdsWind(game.hero, scene)).toBe(false);
+  close();
   expect(rideWind({ game, plays: () => false })).toBe(false);
   expect(h.grounded).toBe(true);
   let ride!: Playing;

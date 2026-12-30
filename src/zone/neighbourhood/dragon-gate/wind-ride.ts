@@ -4,15 +4,21 @@ import { angDiff, clamp, damp, smooth } from '../../../core/rng';
 import { LanternWind } from './wind';
 import { showIn } from './show';
 
-export function holdsWind(h: Game['hero'], rising: boolean): boolean {
-  return rising && !h.busy && !h.rooted && !h.tied && !h.how && !h.people.length && LanternWind.ready(h);
+function free(h: Game['hero']): boolean {
+  return !h.busy && !h.rooted && !h.tied && !h.how && !h.people.length && LanternWind.ready(h);
+}
+
+/** He can walk the first kite back before the lights settle. Keep the
+ * current open until the viewer can send up another bank of lanterns. */
+export function holdsWind(h: Game['hero'], scene: object): boolean {
+  return showIn(scene)?.ready === false && free(h);
 }
 
 /** A second, optional press while the light well is breathing out.
  * Leave the normal controls live. A hand on the lens takes it back. */
 export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean {
   const { hero, cam } = game;
-  if (!holdsWind(hero, true)) return false;
+  if (!free(hero)) return false;
   const wind = new LanternWind(hero, game.hand);
   let skip = false, aimed = false, pan = 0;
   const square = showIn(game.scene);

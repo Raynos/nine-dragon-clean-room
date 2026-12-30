@@ -98,7 +98,7 @@ export default {
     const district = CARDS.find((c) => c.id === place)?.partOf ?? place, written = district !== place && !!SHEETS[district]?.fixed;
     const dim = (v: View): boolean => !!v.unlit && unbegun(visit.quests, v.unlit), dims = (): number => posts.filter((p) => dim(p.v)).length; let was = 0;
     const wind = (v: View): boolean => place === 'dragon-gate' && v.id === 'opening'
-      && holdsWind(game.hero, !!showIn(game.scene)?.rising);
+      && holdsWind(game.hero, game.scene);
     const tells = (): void => {
       const open = posts.filter((p) => has('view', p.v.id));
       const pins: Mark[] = [
