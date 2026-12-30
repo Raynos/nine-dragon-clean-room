@@ -48,7 +48,10 @@ const BLACK: RGB = [0.017, 0.014, 0.013], WHITE: RGB = [0.3, 0.295, 0.29];
 export const hairOf = (cut: CutName, grey = 0, brown = 0): { col: [number, number, number]; style: 'short' | 'long' | 'bun'; cut: CutName; grey: number } => ({
   col: [0, 1, 2].map((i) => lerp(BLACK[i] * (1 + brown * [1.4, 0.9, 0.5][i]), WHITE[i], grey * 0.9)) as [number, number, number], style: CUTS[cut].tied === 'knot' ? 'bun' : cut === 'bob' || cut === 'fringe' || cut === 'tail' ? 'long' : 'short', cut, grey });
 /** somebody's hair as it lies under what they wear on it */
-export const hairUnder = <H extends object>(o: { hair: H; hat?: unknown; cap?: unknown; hood?: unknown; band?: unknown }): H & { under: boolean } => ({ ...o.hair, under: !!(o.hat || o.cap || o.hood || o.band) });
+export const hairUnder = <H extends object>(o: { hair: H; hat?: unknown; cap?: unknown; hood?: unknown; band?: unknown }): H & { under: boolean; openTop: boolean } => {
+  const covered = !!(o.hat || o.cap || o.hood);
+  return { ...o.hair, under: covered || !!o.band, openTop: !covered && !!o.band };
+};
 export const isCut = (c: string | undefined): c is CutName => !!c && c in CUTS;
 /** where the scalp's painted roots begin (facetex.ts): a little above the lowest hair, and never on a cheek or an ear that hair hangs over */
 export const rootsOf = (name: CutName, theta: number): number => { const a = Math.abs(theta), c = CUTS[name]; return c.hang ? line(a, theta, 0, 0.026, 0.056, -0.016) : c.low(a, theta); };
@@ -56,6 +59,7 @@ export const rootsOf = (name: CutName, theta: number): number => { const a = Mat
 export interface Grow {
   g: Geo; sk: Skin; name: CutName; col: RGB; hk: number; origin: Vector3; head: number; neck: number; q: number; seed: number;
   /** The street mesh cut keeps only a single quad across a lock. */ street?: boolean;
+  /** Linen tied around the brow leaves the crown uncovered. */ openTop?: boolean;
   /** grey among the black, 0 to 1 */ grey: number; /** pressed flat by what is worn over it */ under: boolean;
   /** the skull's skin at an angle and a height */ cast(theta: number, Y: number, out: Vector3): void; /** the first free number for a lock */ card: number;
 }
@@ -82,18 +86,24 @@ export function growHair(o: Grow): void {
     D.subVectors(AT, MID).normalize(); S.set(1, 0, 0); N.crossVectors(D, S); const v = P2.subVectors(p, MID); return Math.atan2(v.dot(S), v.dot(N));
   };
   const P2 = new Vector3(), Q = new Vector3();
+  // Y follows a meridian over the skull. Release the pressure of a
+  // headband a few millimetres above its upper hem.
+  const freeAt = (Y: number) => o.openTop ? ss(.127, .175, Y) : 0;
   const off = (th: number, Y: number): number => {
     const a = Math.abs(th), lo = low(th), up = clamp((Y - 0.06) / 0.13, 0, 1), rise = C.hang && lo < 0.03 ? 1 : ss(-0.002, 0.034, Y - lo);
     let t = C.thick(a, up, th) * (0.22 + 0.78 * rise);
     // (a hat or a cap lies on it)
-    if (o.under) t = lerp(t, Math.min(t, 0.0035), ss(0.055, 0.085, Y));
+    if (o.under) {
+      const compressed = Math.min(t, o.openTop ? .0024 : .0035);
+      t = lerp(t, compressed, ss(.055, .085, Y) * (1 - freeAt(Y)));
+    }
     return t;
   };
   /** a place on the mass: `lift` off it (m) */
   const on = (th: number, Y: number, lift: number, out: Vector3): Vector3 => {
     const over = Y > YC, e = over ? (Y - YC) / CAP : 0; let R = bone(th, Y) + off(th, Y);
     if (C.hang && !over) { const from = hung(th), k = clamp((YC - Y) / 0.14, 0, 1); R = Math.max(R, from) - 0.026 * ss(0.5, 1, k) ** 2 * ss(1.0, 1.4, Math.abs(th)); R = lerp(bone(th, YC) + off(th, YC), R, ss(YC, 0.045, Y)); }
-    R += lift; return out.set(Math.sin(th) * Math.cos(e) * R, (over ? YC : Y) + Math.sin(e) * R, ZC + Math.cos(th) * Math.cos(e) * R);
+    R += o.openTop && Y > .073 ? lift * freeAt(Y) : lift; return out.set(Math.sin(th) * Math.cos(e) * R, (over ? YC : Y) + Math.sin(e) * R, ZC + Math.cos(th) * Math.cos(e) * R);
   };
   const turns = Math.round((Math.PI * 2) / C.strand), furrow = (u: number, Y: number): number => Math.sin(u * turns + 4 * fbm(2 * Math.cos(u), 2 * Math.sin(u) + Y * 9, 5, 2, 23) + 1.3);
   const curl = (th: number, Y: number): number => Math.sin(th * 11 + 2.1 * Math.sin(Y * 60)) * Math.sin(Y * 105 + 1.7 * Math.sin(th * 7));
@@ -156,7 +166,8 @@ export function growHair(o: Grow): void {
     for (let i = 0; i < l.n; i++) { const v = b + i * 2; g.quad(v, v + 1, v + 3, v + 2); }
   };
   sk.one(o.head);
-  const flat = o.under ? 0.25 : 1, over = (Y: number): boolean => o.under && Y > 0.075;
+  const flat = o.openTop ? .69 : o.under ? .25 : 1;
+  const over = (Y: number): boolean => o.under && Y > .075 && freeAt(Y) < .22;
   for (let i = 0, n = n_(C.locks); i < n; i++) {
     const k = (i + 0.5) / n, wide = C.wide * (0.75 + 0.5 * r()), k1 = 0.86 + 0.32 * r(), l: Lock = { long: C.long * (0.8 + 0.35 * r()), wide, n: C.long > 0.07 ? 5 : 3, rise: 0.0012, lift: C.lift * (0.5 + r()) * flat, k: C.curls ? 0.95 + 0.12 * r() : k1, body: 0.97 };
     if (C.comb === 'part') { // from the parting to either side; the last third from halfway down, past the hem

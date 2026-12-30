@@ -182,7 +182,7 @@ function rowsFor(q: number, yM: number, ey: number) {
   return out;
 }
 
-export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hair']; courier?: boolean; street?: boolean } = {}): HeadBuild {
+export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hair'] & { openTop?: boolean }; courier?: boolean; street?: boolean } = {}): HeadBuild {
   const p = B.p, F = p.face, rig = B.rig, id = rig.id, hk = rig.m.hk, q = B.q;
   const origin = rig.restPos[id.head].clone();
   const eyeW = rig.restPos[id.eyeL].clone().sub(origin).multiplyScalar(1 / hk);
@@ -591,7 +591,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   const cropped = style === 'short' && !cut && thin <= 0.5;
   const gathered = style === 'bun' || cropped;
   const cards = q >= 0.5 && !!opts.hair && style !== 'bald';
-  if (own && opts.hair) growHair({ g, sk, name: own, col: opts.hair.col, hk, origin, head: id.head, neck: id.neck, q, seed: Math.round(p.height * 1000) + Math.round(p.age) * 131 + Math.round(p.skin * 97) + 7, grey: opts.hair.grey ?? 0, under: !!opts.hair.under, cast, card: 64, street });
+  if (own && opts.hair) growHair({ g, sk, name: own, col: opts.hair.col, hk, origin, head: id.head, neck: id.neck, q, seed: Math.round(p.height * 1000) + Math.round(p.age) * 131 + Math.round(p.skin * 97) + 7, grey: opts.hair.grey ?? 0, under: !!opts.hair.under, openTop: street && opts.hair.openTop, cast, card: 64, street });
   if (opts.hair && !own && style !== 'bald' && !(cards && thin > 0.5)) {
     const m0 = g.mark(), hc = opts.hair.col, nuH = Math.max(20, Math.round((gathered ? 58 : 44) * q)), nvH = Math.max(8, Math.round(16 * q));
     // under cards the shell is only an undercoat, so no scalp shows between locks
