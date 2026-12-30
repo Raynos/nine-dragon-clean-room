@@ -5,6 +5,23 @@ import { upright } from '../../src/look/light/boxes';
 import { zone } from '../../src/districts/west-market/zone';
 import { Entering, bodiesFor } from '../../src/zone/city/entering';
 
+test('one large vertex buffer is paid for once across the parts of a stall', () => {
+  const scene = new THREE.Group(), cloth = new THREE.MeshBasicMaterial(), met = new WeakSet([cloth]);
+  const points = new THREE.BufferAttribute(new Float32Array(450_000), 3);
+  for (let k = 0; k < 5; k++) {
+    const g = new THREE.BufferGeometry().setAttribute('position', points);
+    g.setDrawRange(k * 3, 3);
+    scene.add(new THREE.Mesh(g, cloth));
+  }
+  const other = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', points.clone()), cloth);
+  scene.add(other, new THREE.Mesh(new THREE.BoxGeometry(), cloth));
+  const e = new Entering(scene), visible = () => scene.children.filter(q => q.visible).length;
+  e.next(met); expect(visible()).toBe(1);
+  e.next(met); expect(visible()).toBe(6);
+  e.next(met); expect(visible()).toBe(7);
+  expect(e.next(met)).toBe(true);
+});
+
 test('one new material in each picture, and at the end all is as it was', () => {
   const a = new THREE.MeshBasicMaterial(), b = new THREE.MeshBasicMaterial(), known = new THREE.MeshBasicMaterial(), box = new THREE.BoxGeometry(), group = new THREE.Group(), mesh = (m: THREE.Material): THREE.Mesh => { const x = new THREE.Mesh(box, m); group.add(x); return x; };
   const all = [mesh(known), mesh(known), mesh(a), mesh(a), mesh(b)], hidden = mesh(b), whole = mesh(known); hidden.visible = false; whole.frustumCulled = false;
