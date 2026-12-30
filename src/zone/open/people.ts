@@ -9,6 +9,7 @@ import { hash2 } from '../../core/rng';
 import type { CrowdView, Live } from '../../crowd/view';
 import type { Dye } from '../../town/clothes';
 import { Crowd, type Ball } from '../../town/crowd';
+import { followLight, showIn } from '../neighbourhood/dragon-gate/show';
 import type { Part, Zone } from '../open';
 import { away, CARDS, NEAR, type Card } from '../city/district';
 import { onPhone, stands, weather } from '../city/now';
@@ -90,6 +91,7 @@ export default {
       tick(dt: number) {
         comes(); const { hero } = game, rain = weather(); danger.length = 0; if (!o.ground.people?.brave) for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
         crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, runs: street.runs, posts: street.posts, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
+        const show = showIn(game.scene);
         for (const a of crowd.awake as Iterable<Somebody>) {
           const h = own.get(a.who.id)!;
           /* (not their turn: as they were a moment ago. Whoever a story sends away goes at once) */ if (!a.turn && a.there !== null && !street.gone.size) { if (a.there) { if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a); } continue; }
@@ -97,6 +99,7 @@ export default {
           a.pose = (post && Math.hypot(a.vel.x, a.vel.z) < 0.4 ? poseAt(post, hands) : post && !hands?.holds.length ? null : hands?.pose) ?? (waits ? (Math.hypot(a.vel.x, a.vel.z) > 0.4 ? 'rain' : WAITING[a.who.seed % WAITING.length]!) : null); a.holds = hands?.holds ?? [];
           if (a.walk && a.far < STEPS) { const hit = o.fight.place.phys.below(a.pos.x, a.pos.y + 0.8, a.pos.z, 1.5); if (hit && 0.8 - hit.t <= RISE) a.pos.y += 0.8 - hit.t; }
           /* (whoever says something to him looks at him, and their hands speak too if there is nothing in them) */ if (street.speaks?.id === a.who.id && !flees) { a.look = street.speaks.to; if (!a.pose && !a.holds.length && !a.job && !a.seat && Math.hypot(a.vel.x, a.vel.z) < 0.4) a.pose = 'talk'; }
+          if (show && h.on === 'dragon-gate' && !flees && !a.haven && !post && street.speaks?.id !== a.who.id) followLight(a, show.lamp);
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
         mute.clear(); for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) { const now = g.now(dt); next.push(...now); if (g.mute) for (const a of now) mute.add(a); }

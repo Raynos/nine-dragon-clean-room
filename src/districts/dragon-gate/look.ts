@@ -1,5 +1,6 @@
 // The square's look for the city (src/zone/city/district.ts): fetched when he is within 90 m of it. What is drawn and what is solid is in shapes.ts. The furniture of the home on the roof is in rooms.ts.
 import { gateAt } from '../../zone/neighbourhood/dragon-gate/day';
+import { onShow } from '../../zone/neighbourhood/dragon-gate/show';
 import { Group } from 'three/webgpu';
 import { turn } from '../../core/breath';
 import type { Vec } from '../../core/hook';
@@ -60,6 +61,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     begin(game) {
       comes ??= aloft(up);
       hero = () => game.hero.pos;
+      const lower = onShow(game.scene, school);
       const dance = new Dragon(game, dragon), stop = square.begin(game);
       return {
         tick(dt) {
@@ -67,7 +69,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
         },
-        draw() { dance.draw(); }, stop() { hero = undefined; dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { hero = undefined; lower(); dance.stop(); stop(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
