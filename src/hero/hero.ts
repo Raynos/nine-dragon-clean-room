@@ -160,7 +160,7 @@ export class Hero {
   update(dt: number, state: HeroState | null = null) {
     const t0 = performance.now(), left = state ?? this.rest;
     // (far off or out of the picture he only goes on, and his limbs follow a little later. A blow, a shove and a load are never left out)
-    this.owed += dt; if (this.laid && !left.blow && !left.contact && !left.load && !left.clip) { const every = seldomMoved(left.pos); if (every > 1 && ++this.turn % every) { this.group.position.set(left.pos.x, left.carried ? left.pos.y : Number.isNaN(this.visY) ? left.pos.y : this.visY, left.pos.z); this.group.rotation.set(0, left.facing, 0); this.lastMs = 0; return; } }
+    this.owed += dt; if (this.laid && !left.blow && !left.contact && !left.load && !left.clip) { const every = seldomMoved(left.pos, this.group.parent?.matrixWorld); if (every > 1 && ++this.turn % every) { this.group.position.set(left.pos.x, left.carried ? left.pos.y : Number.isNaN(this.visY) ? left.pos.y : this.visY, left.pos.z); this.group.rotation.set(0, left.facing, 0); this.lastMs = 0; return; } }
     const calm = this.calm || this.owed > dt * 1.5; dt = Math.min(0.15, this.owed); this.owed = 0;
     const s = this.body.s, src = state ?? this.rest, st = this.st;
     // stairs arrive as jumps in height; the eye gets a ramp

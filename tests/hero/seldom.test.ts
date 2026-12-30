@@ -13,6 +13,27 @@ it('moves whoever is near in every picture, and more seldom the smaller he is in
   expect([-4, -12, -34, -60].map((z) => seldomMoved(at(0, z)))).toEqual([1, 1, 1, 2]);
   expect([3, 12, 40].map((z) => seldomMoved(at(0, z)))).toEqual([1, 2, 8]); // behind the lens
 });
+it('updates a speaker in a moving car at the lens rate, even when the car origin is far from the city origin', () => {
+  const c = lens(), car = new THREE.Group(), deck = new THREE.Group();
+  car.position.set(-10, 250, 71); car.rotation.y = Math.PI/2;
+  deck.position.set(0, 0, 3); car.add(deck);
+  const body = create({}, 11, 'npc', { outfit: townOutfit(11) }), state = idleState();
+  deck.add(body.group); state.pos.z = 1.9;
+  let pictures = 0;
+  const update = body.anim.update.bind(body.anim);
+  body.anim.update = (dt, ...args) => { pictures++; update(dt, ...args); };
+  looksThrough(c);
+  for (let i = 0; i < 24; i++) {
+    car.position.z -= .09; car.updateMatrixWorld();
+    c.position.set(-5, 251.6, car.position.z + 1.6); c.updateMatrixWorld();
+    body.update(1/30, state);
+  }
+  expect(pictures).toBe(24);
+  // The same body is no longer close once the car leaves the lens behind.
+  car.position.z += 80; car.updateMatrixWorld(); pictures = 0;
+  for (let i = 0; i < 24; i++) body.update(1/30, state);
+  expect(pictures).toBe(3);
+});
 it('looks through a narrow lens as if he stood nearer', () => { const c = lens(); c.fov = 20; c.updateProjectionMatrix(); looksThrough(c); expect(seldomMoved(at(0, -60))).toBe(1); });
 
 it('knows when the lens looks down on him from close by, and only then', () => {

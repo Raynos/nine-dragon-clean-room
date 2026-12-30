@@ -14,8 +14,13 @@ export function filmed(): void { films = performance.now(); }
 const /** m, through a lens of 60 degrees: past it he moves in every second picture. `NEAR`: his shadow can still fall into the picture */ FAR = 36, NEAR = 18, WIDE = Math.tan(Math.PI / 6), AT = new THREE.Vector3(), VIEW = new THREE.Frustum(), M = new THREE.Matrix4(), BALL = new THREE.Sphere();
 /** In every how many pictures his bones, face and cloth have to move. His place moves in all of them. From 36 m he is some 40 pixels high; out of the picture there is only
  *  his shadow, and whoever comes back into it has moved no more than an eighth of a second before */
-export function seldomMoved(at: { x: number; y: number; z: number }): 1 | 2 | 8 {
-  if (!lens) return 1; const away = AT.setFromMatrixPosition(lens.matrixWorld).distanceTo(BALL.center.set(at.x, at.y + 0.9, at.z)); if (away < 6) return 1;
+export function seldomMoved(at: { x: number; y: number; z: number }, frame?: THREE.Matrix4): 1 | 2 | 8 {
+  if (!lens) return 1;
+  // An actor in a moving car or a story interior stands in that place's
+  // metres. Both the lens and its frustum are in city metres.
+  BALL.center.set(at.x, at.y + 0.9, at.z);
+  if (frame) BALL.center.applyMatrix4(frame);
+  const away = AT.setFromMatrixPosition(lens.matrixWorld).distanceTo(BALL.center); if (away < 6) return 1;
   BALL.radius = ROOM; VIEW.setFromProjectionMatrix(M.multiplyMatrices(lens.projectionMatrix, lens.matrixWorldInverse), lens.coordinateSystem); if (!VIEW.intersectsSphere(BALL)) return away < NEAR || performance.now() - films < 1000 ? 2 : 8;
   const as = away * Math.tan(lens.fov * Math.PI / 360) / lens.zoom / WIDE; return as < FAR ? 1 : 2;
 }
