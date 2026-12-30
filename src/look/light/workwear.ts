@@ -14,7 +14,7 @@ export class Workwear {
   private inside = false;
 
   /** Height of the centre of the peak above the eyes in mm. */
-  constructor(body: Hero, shell: Object3D, readonly peak: number) {
+  constructor(body: Hero, shell: Object3D, public peak: number) {
     worn.set(body.group, this);
     worn.set(shell, this);
     for (const u of body.uniforms) u.wet = this.coat;

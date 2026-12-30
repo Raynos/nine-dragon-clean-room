@@ -18,6 +18,7 @@ import { partsOf } from '../yard/parts';
 import { Standing, headed, shot } from './standing';
 import { Wire } from './wire';
 import { Tubes } from './tubes';
+import { crooked } from './crooked';
 import { pailGlance } from './pail-glance';
 
 export const PLACES = {
@@ -43,6 +44,7 @@ export class Cabin implements Extra {
   private readonly local = new THREE.Matrix4();
   private readonly pail?: THREE.Object3D;
   private readonly wire = new Wire();
+  private readonly nudge: ReturnType<typeof crooked>;
   private readonly kit: Workwear;
   private readonly tubes = new Tubes();
   private readonly origin = new THREE.Vector3();
@@ -57,7 +59,9 @@ export class Cabin implements Extra {
     for (const person of this.all) game.light?.edge?.on(person.body.group);
     for (const [s, who] of [[this.ho, 'ho'], [this.all[1], 'sergeant']] as const) s.speaks = () => says('m1/bucket', game.line) === who;
     const young = this.ho, chief = this.all[1];
-    this.kit = new Workwear(young.body, lidOf(young.body)!.children[0], 32);
+    const hat = lidOf(young.body)!;
+    this.nudge = crooked(young.body, hat);
+    this.kit = new Workwear(young.body, hat.children[0], 32);
     this.pail = young.body.sockets.gripL.children.find(o => o.userData.level);
     young.looks = () => this.glancing ?? (!this.open && game.line === 'other' && chief.spoken > .06 && chief.spoken < .54 ? chief.pos : him());
     young.feels = () => {
@@ -164,6 +168,7 @@ export class Cabin implements Extra {
     // (nobody fills the picture when he turns round among them)
     if (this.open) for (const s of this.all) { const was = this.out.has(s), is = inWay(camera.position, hero.pos, s.pos, was); if (is !== was) { s.hide(is); if (is) this.out.add(s); else this.out.delete(s); } }
     for (const s of this.all) s.draw(dt);
+    this.kit.peak = 32 + 8 * this.nudge(dt, !this.open && this.game.line === 'evening' ? this.ho.spoken : null);
     if (!this.open && this.game.line) {
       // Read the previous pose in the moving car, ready for the next tick.
       // Even when the hand turns, the riders can track the lip of the pail.
