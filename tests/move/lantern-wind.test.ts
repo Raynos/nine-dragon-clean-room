@@ -2,6 +2,8 @@ import { expect, it } from 'vitest';
 import { M } from '../../src/metrics';
 import { LanternWind } from '../../src/zone/neighbourhood/dragon-gate/wind';
 import { box, floor, Hands, yard } from './hands';
+import { holdsWind, rideWind } from '../../src/zone/neighbourhood/dragon-gate/wind-ride';
+import type { Game, Playing } from '../../pages/one/types';
 
 async function opening(x = -10.3, z = 117.59) {
   const place = await yard([
@@ -74,5 +76,31 @@ it('cannot lend him another jump or umbrella and leaves an unrelated column alon
   expect(wind.begin()).toBe(false);
   wind.stop();
   expect(h.place.updraft({ x: 1, y: 252, z: 114 })).toBe(7);
+  d.remove();
+});
+
+it('offers a ride only during the procession with free hands and gives up the view when the player turns', async () => {
+  const { d, h } = await opening();
+  const hero = Object.assign(h, { rooted: false, busy: false, tied: null, how: null, people: [] });
+  const cam = { yaw: 0, handsOff: 2, leads(by: number) { this.yaw += by; } };
+  const game = { hero, cam, hand: d.pad, sound() {} } as unknown as Game;
+  expect(holdsWind(game.hero, false)).toBe(false);
+  expect(holdsWind(game.hero, true)).toBe(true);
+  hero.rooted = true;
+  expect(holdsWind(game.hero, true)).toBe(false);
+  hero.rooted = false;
+  expect(rideWind({ game, plays: () => false })).toBe(false);
+  expect(h.grounded).toBe(true);
+  let ride!: Playing;
+  expect(rideWind({ game, plays: p => { ride = p; return true; } })).toBe(true);
+  for (let j = 0; j < 90; j++) { d.tick(); ride.tick(M.tick); }
+  expect(Math.abs(cam.yaw)).toBeGreaterThan(.23);
+  expect(h.st).toBe('glide');
+  cam.handsOff = 0;
+  const was = cam.yaw;
+  for (let j = 0; j < 60; j++) { d.tick(); ride.tick(M.tick); }
+  expect(cam.yaw).toBe(was);
+  ride.stop();
+  expect(h.place.rising(h.pos)).toBe(null);
   d.remove();
 });

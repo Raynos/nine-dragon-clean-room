@@ -79,6 +79,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           return p.power > .33 && p.y >= 251.8 && p.y < 259 ? p : school.lamp;
         },
         get ready() { return !wishes.flow.running; },
+        get rising() { return wishes.flow.age < 14.4; },
         release: at => {
           if (!wishes.release()) return;
           festival.trigger(at);

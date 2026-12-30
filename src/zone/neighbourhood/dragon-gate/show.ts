@@ -4,7 +4,7 @@ import { clamp, hash2, smooth } from '../../../core/rng';
 import type { Live } from '../../../crowd/view';
 import type { Lens } from '../../../../pages/one/types';
 
-interface Show { readonly lamp: Vec; readonly ready?: boolean; release?(at: Vec): void }
+interface Show { readonly lamp: Vec; readonly ready?: boolean; readonly rising?: boolean; release?(at: Vec): void }
 const shows = new WeakMap<object, Show>();
 export const showIn = (scene: object): Show | undefined => shows.get(scene);
 export function onShow(scene: object, show: Show): () => void {

@@ -5,6 +5,7 @@ import { cameraPosition, float, positionWorld, smoothstep, time, uv, vec3 } from
 import cityHours from '../../../story/city-hours.json';
 import { lookout } from '../../actors/camera-lookout';
 import { followWishes, showIn } from '../neighbourhood/dragon-gate/show';
+import { holdsWind, rideWind } from '../neighbourhood/dragon-gate/wind-ride';
 import type { Vec } from '../../core/hook';
 import type { Physics } from '../../core/physics';
 import { Rng } from '../../core/rng';
@@ -95,6 +96,8 @@ export default {
     const count = (what: 'view' | 'find'): { have: number; of: number } => { const l = what === 'view' ? posts.map((p) => p.v) : all.map((x) => x.h); return { have: l.filter((x) => has(what, x.id)).length, of: l.length }; };
     const district = CARDS.find((c) => c.id === place)?.partOf ?? place, written = district !== place && !!SHEETS[district]?.fixed;
     const dim = (v: View): boolean => !!v.unlit && unbegun(visit.quests, v.unlit), dims = (): number => posts.filter((p) => dim(p.v)).length; let was = 0;
+    const wind = (v: View): boolean => place === 'dragon-gate' && v.id === 'opening'
+      && holdsWind(game.hero, !!showIn(game.scene)?.rising);
     const tells = (): void => {
       const open = posts.filter((p) => has('view', p.v.id));
       const pins: Mark[] = [
@@ -106,7 +109,11 @@ export default {
       lights.show((i) => (i < all.length ? !has('find', all[i]!.h.id) : !has('view', posts[i - all.length]!.v.id) && !dim(posts[i - all.length]!.v))); was = dims();
       o.offers([
         ...all.filter((x) => !has('find', x.h.id)).map((x): Offer => ({ id: `find ${x.h.id}`, at: x.at, reach: 1.5, word: 'Open', press: () => opens(x.h, x.at) })),
-        ...posts.map(({ v, at }): Offer => ({ id: `view ${v.id}`, at, reach: 1.4, word: 'Look out', press: () => out(v, at) })),
+        ...posts.map(({ v, at }): Offer => ({
+          id: `view ${v.id}`, at, reach: 1.4,
+          get word() { return wind(v) ? 'Ride the lantern wind' : 'Look out'; },
+          press: () => { if (wind(v)) rideWind(o); else out(v, at); },
+        })),
       ]);
     };
     const keeps = (what: 'view' | 'find', id: string): boolean => { if (has(what, id)) return false; finds.push(nameOf(place, what, id)); o.soon(); return true; };
