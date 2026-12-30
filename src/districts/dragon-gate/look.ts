@@ -70,7 +70,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
     things: [school.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
-    draw(dt, eye) { draw(eye); school.advance(dt, hero?.()); },
+    draw(dt, eye, covered) { draw(eye); school.advance(dt, hero?.(), covered); },
     end() { school.dispose(); },
   };
 };

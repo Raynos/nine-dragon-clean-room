@@ -30,6 +30,10 @@ it('moves the pilot light with a real fish in the well and releases the mesh whe
   const carp = new Carp(false);
   const f = new Flight();
   const at = carp.lamp.clone();
+  // Rendering to compile shaders under the cover must not consume the
+  // arrival of the leading fish before the player can see it.
+  for (let i = 0; i < 120; i++) carp.advance(1 / 30, undefined, true);
+  expect(carp.lamp.distanceTo(at)).toBe(0);
   const mesh = carp.mesh, geometry = mesh.geometry;
   const first = geometry.getAttribute('iAt');
   expect(geometry.instanceCount).toBe(SCHOOL);

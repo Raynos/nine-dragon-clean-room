@@ -101,7 +101,8 @@ export interface Looks extends Pick<PlaceParts, 'look' | 'things' | 'solids' | '
   /** Where people have a candle at hand, on what it stands on; only for a district whose power `fails` (look/things/candles.ts) */ candles?: readonly (readonly [number, number, number])[];
   /** solid things of its own, such as stalls; `softs`: nets that take any fall, awnings that break one (src/move/catches.ts) */ ground?: Pick<PlaceParts['ground'], 'solids'> & { softs?: readonly Soft[] };
   /** Something of it shall look another way (`game.show`): false if it has nothing of that name */ shows?(name: string, how: string): boolean;
-  /** once a picture, while he is near */ draw?(dt: number, eye: THREE.Vector3): void;
+  /** Once a picture while he is near. Covered frames warm up the renderer before he can see the district. */
+  draw?(dt: number, eye: THREE.Vector3, covered?: boolean): void;
   /** Lamps that change as they burn (melt, sparks), asked once a picture: `tint(lamp, r, g, b)` with the lamp's place in its own `lamps`, and linear colour times
    *  power. List each with its usual one: which are the nearest, and the wide light, keep to that */ burns?(tint: (lamp: number, r: number, g: number, b: number) => void): void;
   /** Once a picture as well, for lamps that somebody carries, lights or puts out; `lamp` is its place in `lamps`. `carry` says where one is now, in the city's metres: it is

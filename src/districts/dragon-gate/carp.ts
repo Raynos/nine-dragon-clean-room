@@ -2,7 +2,7 @@
 // frame of the well. Only the pilot light competes for a lamp slot.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
-import { attribute, clamp, float, instanceIndex, mix, positionGeometry, sin, texture, uniform, uv, vec3 } from '../../look/tsl';
+import { abs, attribute, cameraPosition, clamp, dot, float, instanceIndex, length, mix, normalGeometry, normalize, positionGeometry, sin, smoothstep, texture, transformNormalToView, uniform, uv, vec3 } from '../../look/tsl';
 import { Flight, SCHOOL } from './carp-flight';
 import { paintedCarp } from './carp-ink';
 import { paperBody } from './carp-paper';
@@ -24,17 +24,31 @@ function lantern(sheet: THREE.Texture, burn: ReturnType<typeof uniform>): THREE.
   const cloth = sin(phase.sub(press.y.mul(1.44)).mul(2).add(p.y.mul(2.2))).mul(press.y);
   const bow = p.z.mul(p.z).mul(.81);
   const x = p.x.add(side.w.mul(bow)).add(beat).add(cloth.mul(.138));
-  const y = p.y.add(up.w.mul(bow)).add(sin(phase).mul(press.z).mul(.235)).add(cloth.mul(.062));
+  const y = p.y.add(up.w.mul(bow)).add(sin(phase).mul(abs(press.z)).mul(.32)).add(cloth.mul(.078));
   const z = p.z.mul(float(1).sub(side.w.mul(side.w).add(up.w.mul(up.w)).mul(bow).mul(.52)));
   const offset = side.xyz.mul(x).add(up.xyz.mul(y)).add(forward.xyz.mul(z));
   m.positionNode = from.xyz.add(offset.mul(from.w));
+  const local = normalGeometry;
+  const n = normalize(side.xyz.mul(local.x).add(up.xyz.mul(local.y)).add(forward.xyz.mul(local.z)));
+  m.normalNode = transformNormalToView(n);
+  const eye = cameraPosition.sub(vec3(1, 250, 114)).sub(m.positionNode);
+  const angle = abs(dot(n, normalize(eye)));
   // Heavy ink transmits little light, exposed paper glows from the pair of
   // lamps, and the ribs darken the sleeve even from across the square.
-  const lamp = sin(p.z.mul(2.8).add(.45)).mul(.116).add(1)
-    .mul(sin(forward.w.mul(3)).mul(.012).add(1)).mul(press.x).toVarying();
+  const bulb = (z: number, strength: number) => {
+    const along = p.z.sub(z);
+    return float(strength).div(along.mul(along).mul(3.7).add(p.y.mul(p.y).mul(.55)).add(.58));
+  };
+  // A longer path through the paper at grazing angles. Only a little
+  // lamplight reaches the extremities past the last hoop.
+  const through = smoothstep(.01, .94, angle).mul(.81).add(.19);
+  const lamp = bulb(.68, 1.73).add(bulb(-.71, 1.13)).add(bulb(1.68, .32)).add(.125)
+    .mul(through).add(.066).mul(press.x).mul(sin(forward.w.mul(3)).mul(.011).add(1))
+    .mul(mix(float(.58), float(1), from.w)).toVarying();
   const choice = sin(float(instanceIndex).mul(11.36)).toVarying();
   const stain = mix(vec3(.94, .83, .7), vec3(1.14, .58, .46), choice.mul(.5).add(.5));
-  m.colorNode = texture(sheet, uv()).rgb.mul(lamp).mul(stain).mul(burn);
+  const far = smoothstep(16, 64, length(eye)).toVarying();
+  m.colorNode = mix(texture(sheet, uv()).rgb.mul(lamp).mul(stain).mul(burn), vec3(.071, .057, .069), far.mul(.66));
   return m;
 }
 
@@ -60,7 +74,8 @@ export class Carp {
     this.mesh.position.copy(ORIGIN);
     this.advance(0);
   }
-  advance(dt: number, hero?: Vec): void {
+  advance(dt: number, hero?: Vec, covered = false): void {
+    if (covered) return;
     this.rig.move(dt, hero);
     const a = this.buffer.array;
     for (let i = 0; i < SCHOOL; i++) {
