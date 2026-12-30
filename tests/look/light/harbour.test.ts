@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { positionWorldDirection } from 'three/tsl';
 import { expect, it } from 'vitest';
-import { oppositeBank } from '../../../src/look/light/harbour';
+import { coast, oppositeBank } from '../../../src/look/light/harbour';
 import { first } from '../../../src/look/turns';
 import { Day } from '../../../pages/city/day';
 
@@ -102,5 +102,39 @@ it('keeps the ferries in clear water on both banks of the channel and sends them
   expect(ferries).toBeGreaterThan(4);
   expect(wheelhouses).toBe(ferries);
   expect(flags).toBe(ferries);
+  g.dispose(); bank.material.dispose(); day.dispose();
+});
+
+it('grounds each waterfront building inland of a continuous lit quay', () => {
+  const day = new Day(), bank = oppositeBank(day['way'], day['under'], day['far'], true);
+  const g = bank.geometry, at = g.getAttribute('iHarbour'), plot = g.getAttribute('iPlot'), turn = g.getAttribute('iTurn');
+  let lamps = 0, beds = 0, piers = 0, least = Infinity;
+  const angles: number[] = [];
+  for (let i = 0; i < turn.count; i++) {
+    const kind = plot.getW(i);
+    if (kind <= -2) {
+      if (at.getY(i) > 8) lamps++;
+      else if (at.getY(i) < 2) {
+        const a = Math.atan2(at.getZ(i), at.getX(i)), r = Math.hypot(at.getX(i), at.getZ(i));
+        expect(Math.abs(coast(a) - r)).toBeLessThan(10);
+        angles.push(a); beds++;
+      }
+    }
+    if (kind < 0) continue;
+    piers++;
+    for (const dx of [-.5, .5]) for (const dz of [-.5, .5]) {
+      const deep = plot.getX(i) * dx, wide = plot.getZ(i) * dz;
+      const x = at.getX(i) + deep * turn.getX(i) - wide * turn.getY(i);
+      const z = at.getZ(i) + deep * turn.getY(i) + wide * turn.getX(i);
+      least = Math.min(least, Math.hypot(x, z) - coast(Math.atan2(z, x)));
+    }
+  }
+  expect(piers).toBeGreaterThan(70);
+  expect(least).toBeGreaterThan(7);
+  expect(lamps).toBe(beds);
+  expect(beds).toBeGreaterThan(90);
+  angles.sort((a, b) => a - b);
+  angles.push(angles[0]! + 2 * Math.PI);
+  for (let i = 1; i < angles.length; i++) expect(angles[i]! - angles[i - 1]!).toBeLessThan(.06);
   g.dispose(); bank.material.dispose(); day.dispose();
 });

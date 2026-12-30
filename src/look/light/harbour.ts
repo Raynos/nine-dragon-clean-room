@@ -3,8 +3,8 @@
 // The ground is part of the sky. The houses are one batch of solid shapes.
 import * as THREE from 'three/webgpu';
 import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
-import { cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
-import { abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3, vec4 } from '../tsl';
+import { If, cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
+import { Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3, vec4 } from '../tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -13,7 +13,7 @@ const amber = (): N => vec3(1, .53, .21);
 const colour = (a: N): N => mix(mix(amber(), vec3(.48, .82, 1), step(.61, a)), vec3(1, .25, .18), step(.91, a));
 // The surveyor and the shader use the same coast.
 const BENDS = [[3, .8, 90], [5, -.6, 58], [11, 1, 24]] as const;
-function coast(a: number): number { let r = 660; for (const [n, p, h] of BENDS) r += Math.sin(a * n + p) * h; return r; }
+export function coast(a: number): number { let r = 660; for (const [n, p, h] of BENDS) r += Math.sin(a * n + p) * h; return r; }
 function coastAt(a: N): N { let r = float(660); for (const [n, p, h] of BENDS) r = r.add(sin(a.mul(n).add(p)).mul(h)); return r; }
 
 interface View { eye: N; d: N; across: N; pixel: N; sun: N; under: N; sky: N; lamps: N; time: N }
@@ -37,8 +37,31 @@ function land(v: View, p: N, px: N, bank: N): N {
 
 // The lit parapets and their reflections share a quay number.
 function signal(n: N): N {
-  const id = hash(n.add(491));
-  return colour(fract(id.mul(131))).mul(id.mul(id).mul(id).mul(1.8).add(.04));
+  const id = hash(n.add(491)), hue = fract(id.mul(131));
+  const neon = mix(mix(amber(), vec3(.21, .71, 1), step(.40, hue)), vec3(1, .095, .13), step(.68, hue));
+  return mix(neon, vec3(.19, 1, .71), step(.87, hue)).mul(id.mul(id).mul(2.8).add(.17));
+}
+
+/** Light from each terminal runs partway along the sea wall. The amber
+ * street lights and their pools on the promenade all face the water. */
+function promenade(behind: N, plot: N, p: N, height: N, under: N, lamps: N): N {
+  return Fn(() => {
+    const c = behind.toVar();
+    If(plot.w.lessThan(-1.5), () => {
+      const stone = hash(floor(p.z.add(301).div(3)));
+      const waterline = smoothstep(-1.2, 1.27, p.y);
+      const splash = under.mul(stone.mul(.13).add(.36)).mul(waterline);
+      const face = signal(plot.w.negate().sub(2)).mul(smoothstep(.46, .12, abs(p.y.sub(.91)))).mul(lamps);
+      const edge = smoothstep(1.4, .15, abs(abs(p.x).sub(5.6)));
+      const pool = smoothstep(12, 1, length(vec2(p.x, p.z.mul(.82))));
+      const bulb = amber().mul(lamps);
+      const top = under.mul(edge.mul(.43).add(.14)).add(bulb.mul(pool.mul(.86).add(.075)));
+      const deck = mix(splash.add(face), top, step(.5, normalGeometry.y));
+      const post = under.mul(.17).add(bulb.mul(12).mul(step(8, height)));
+      c.assign(mix(deck, post, step(2, height)));
+    });
+    return c;
+  })();
 }
 
 function water(v: View, p: N, px: N): N {
@@ -59,9 +82,9 @@ function water(v: View, p: N, px: N): N {
   const h = depth.mul(v.d.y.negate()).div(max(.001, length(v.d.xz))).sub(v.eye.y).max(0);
   const id = angle(depth).div(TAU).add(.5).mul(PIERS);
   const projected = id.add(rough.mul(h.mul(.002).add(.26)));
-  const narrow = smoothstep(.42, .02, abs(fract(projected).sub(.5)));
+  const narrow = smoothstep(.56, .07, abs(fract(projected).sub(.5)));
   const source = signal(floor(projected).mod(PIERS));
-  const light = source.mul(smoothstep(190, 6, h)).mul(narrow).mul(rough.mul(1.42).add(.22).max(0)).mul(v.lamps);
+  const light = source.mul(smoothstep(170, 6, h)).mul(narrow).mul(rough.mul(1.43).add(.245).max(0)).mul(v.lamps);
   return wake(sky.add(vec3(1, .53, .25).mul(glow).mul(.72)).add(light), p, rough, v.time, v.sky, v.d, v.lamps);
 }
 
@@ -78,11 +101,44 @@ export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N
   return mix(air, below, exp(t.div(-3200)).mul(smoothstep(.003, .035, down)));
 }
 
+// The flat of the wall follows a chord between two points on the bank.
+// A lamp comes every 25–40 m. Negative plot numbers below −1 mark the
+// promenade, sharing their light colour with the terminal behind them.
+function seawall(): Offshore[] {
+  const wall: Offshore[] = [];
+  const edge = (i: number): [number, number] => {
+    const a = i * TAU / (2 * PIERS) - Math.PI, r = coast(a) + 2;
+    return [Math.cos(a) * r, Math.sin(a) * r];
+  };
+  for (let i = 0; i < PIERS * 2; i++) {
+    const [x0, z0] = edge(i), [x1, z1] = edge(i + 1);
+    const turn = Math.atan2(x0 - x1, z1 - z0);
+    const site = { x: (x0 + x1) * .5, z: (z0 + z1) * .5, turn, seed: i / (PIERS * 2), pier: -2 - Math.floor(i / 2) };
+    wall.push({ ...site, base: -.42, high: 3.1, deep: 12, wide: Math.hypot(x1 - x0, z1 - z0) + 3.8 });
+    wall.push({ ...site, base: 2.68, high: 5.37, deep: .24, wide: .24 });
+    wall.push({ ...site, base: 8.05, high: .71, deep: 1.38, wide: .88 });
+  }
+  return wall;
+}
+
+// On a tight bend it is the outside corners of the warehouse that reach
+// the water first. Move only the lots which would cover the promenade.
+function setback(bearing: number, r: number, angle: number, wide: number, deep: number): number {
+  const c = Math.cos(angle), s = Math.sin(angle);
+  let extra = 0;
+  for (const x of [-deep / 2, deep / 2]) for (const z of [-wide / 2, wide / 2]) {
+    const a = Math.cos(bearing) * r + c * x - s * z;
+    const b = Math.sin(bearing) * r + s * x + c * z;
+    extra = Math.max(extra, coast(Math.atan2(b, a)) + 13 - Math.hypot(a, b));
+  }
+  return r + extra;
+}
+
 /** Factories and warehouses on the shore, then clusters of housing on
  * longer streets up the hillside. Owners of neighbouring lots build to
  * the same line. The nearer rows are the same on a phone. */
 function blocks(phone: boolean): Offshore[] {
-  const all: Offshore[] = [];
+  const all = seawall();
   let seed = 2142;
   const next = (): number => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   for (let row = 0; row < (phone ? 9 : 15); row++) {
@@ -97,7 +153,8 @@ function blocks(phone: boolean): Offshore[] {
       for (let j = 0; j < n; j++) {
         const bearing = a + ((j + .5) / n - .5) * TAU / count;
         const deep = 21 + next() * 38, wide = block / n * (.62 + next() * .31);
-        const metres = r + (next() - .5) * (69 - deep);
+        const at = r + (next() - .5) * (69 - deep);
+        const metres = row ? at : setback(bearing, at, angle, wide, deep);
         const x = Math.cos(bearing) * metres, z = Math.sin(bearing) * metres;
         const high = 3.4 * Math.floor(3 + next() * 7 + next() ** 2 * zone * (row ? 66 : 22));
         const h = { x, z, base: 0, high, wide, deep, turn: angle, seed: next(), pier: row === 0 ? i : -1 };
@@ -178,7 +235,7 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const runs = smoothstep(.11, .06, abs(fract(p.z.div(2.1)).sub(.5))).mul(smoothstep(2.2, .85, thick));
   const plate = painted.mul(.20).add(.22).sub(step(.935, painted).mul(.17)).sub(runs.mul(.09));
   const top = under.mul(pigment).mul(plate.mul(smoothstep(1, 3.6, rim).mul(.48).add(.53)).add(smoothstep(1, .2, rim).mul(.29)));
-  const surface = mix(body.add(window), top, roof);
+  const surface = promenade(mix(body.add(window), top, roof), plot, p, at.y, under, lamps);
   // The setting sun lights the haze on its own side of the harbour.
   const sunset = pow(max(0, dot(to.div(max(1, dist)), sun)), 8);
   const through = exp(dist.div(-2630));
