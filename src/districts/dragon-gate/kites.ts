@@ -4,7 +4,8 @@ import * as THREE from 'three/webgpu';
 import { diffuseColor, positionViewDirection } from 'three/tsl';
 import type { Vec } from '../../core/hook';
 import type { KitePose } from '../../zone/neighbourhood/dragon-gate/silk';
-import { abs, attribute, dot, float, max, mix, normalView, smoothstep, texture, uv, vec3 } from '../../look/tsl';
+import { bumpNormal } from '../../look/surface';
+import { abs, attribute, dot, float, fract, max, mix, normalView, smoothstep, texture, uv, vec3 } from '../../look/tsl';
 import { kiteInk } from './kite-ink';
 import { cutKites, LINKS, SLIPS } from './kite-paper';
 
@@ -29,13 +30,21 @@ class Paper extends THREE.MeshStandardNodeMaterial {
     this.name = 'Dragon Gate, lacquered swallow';
     this.map = sheet;
     const ink = texture(sheet, uv()).rgb, lining = attribute('lining', 'vec2');
-    const gold = smoothstep(.42, .84, ink.r).mul(smoothstep(.18, .47, ink.g)).mul(smoothstep(.31, .12, ink.b));
+    const gold = smoothstep(.42, .84, ink.r).mul(smoothstep(.18, .47, ink.g)).mul(smoothstep(.12, .31, ink.b).oneMinus());
     const leaf = lining.y, dull = lining.x;
+    // Gold size stands above the thin washes. Derive the height from
+    // the filtered ink so the glint falls away with the painted line.
+    const goldSize = gold.mul(.00073).add(ink.g.mul(.00024));
+    this.normalNode = bumpNormal(goldSize.mul(leaf));
     this.colorNode = ink.mul(dull);
-    this.roughnessNode = mix(float(.58), float(.28), gold).add(dull.oneMinus().mul(.24));
-    this.metalnessNode = gold.mul(.41);
+    this.roughnessNode = mix(float(.55), float(.21), gold).add(dull.oneMinus().mul(.23));
+    this.metalnessNode = gold.mul(.54);
     const through = abs(dot(normalView, positionViewDirection)).mul(.61).add(.39);
-    this.emissiveNode = ink.mul(vec3(1, .93, .82)).mul(dull).mul(leaf.mul(.33).add(.04)).mul(through);
+    // The ribbons are one layer. Their unpainted borders and cutouts
+    // show more of the sky behind them than the doubled wing fabric.
+    const ribbon = smoothstep(.722, .747, fract(uv().y.mul(2)));
+    const clear = leaf.mul(ribbon.mul(.36).add(.31)).mul(gold.mul(.27).oneMinus()).add(.04);
+    this.emissiveNode = ink.mul(vec3(1, .93, .82)).mul(dull).mul(clear).mul(through);
   }
 }
 
@@ -126,7 +135,7 @@ export class Kites {
       edge.normalize();
       front.crossVectors(path, edge);
       const curling = sin(p.phase - .81 * i) * .77 * loose;
-      const wide = (i === 0 ? .016 : i === LINKS ? .035 : .049) * size;
+      const wide = (i === 0 ? .016 : i === LINKS ? .042 : .058) * size;
       const put = (k: number, x: number, y: number, z: number, drop: number) => {
         pos.setXYZ(k, here.x + edge.x * x + path.x * y + front.x * z,
           here.y + edge.y * x + path.y * y + front.y * z - drop,

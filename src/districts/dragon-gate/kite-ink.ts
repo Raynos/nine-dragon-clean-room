@@ -25,6 +25,7 @@ function paint(c: CanvasRenderingContext2D, red: boolean): void {
     for (let j = 0; j < 5; ++j) {
       ink('M0 8 Q-30 -4 -29 -27 C-29 -48 -7 -56 0 -45 C16 -58 30 -44 28 -24 Q28 -7 0 8', petal, dusk, 3);
       ink('M0 5 Q-20 -14 -15 -28 L-7 -16 L-4 -32 L2 -18 L8 -24 Q14 -8 0 5', silk, GOLD, 1);
+      line('M-1 -8 Q-15 -22 -17 -38 M-1 -4 Q12 -15 15 -34 M-2 -19 L1 -39', '#75213976', 1.5);
       c.rotate(Math.PI * .4);
     }
     spot(0, 0, 15, 15, dusk);
@@ -53,6 +54,8 @@ function paint(c: CanvasRenderingContext2D, red: boolean): void {
       c.scale(.9 + .23 * s, .73 + .32 * Math.sin(s * Math.PI) - s * .09);
       ink('M-7 -9 Q30 68 13 119 Q3 140 -8 126 Q-29 69 -7 -9', i % 4 === 1 ? GOLD : IVORY, dusk, 4);
       ink('M-5 8 Q13 80 7 110 Q4 79 -5 65 L-10 79 Z', silk, INK, 1.6);
+      line('M-8 25 L-13 43 M-6 35 L-13 54 M-4 46 L-13 70 M3 94 L-7 107', '#65143480', 2);
+      spot(3, 137, 3.3, 5.5, GOLD);
       c.restore();
     }
     ink('M42 210 Q196 167 283 150 Q483 158 487 293 Q357 236 267 348 Q170 390 70 312 Z', silk, GOLD, 8);
@@ -77,8 +80,10 @@ function paint(c: CanvasRenderingContext2D, red: boolean): void {
     c.save(); c.scale(side, 1);
     // The brow and fork are cut to a different point on each bird.
     ink('M-2 155 Q6 87 85 86 Q50 105 70 146 Q54 178 25 172 L0 203 Z', silk, GOLD, 4);
-    spot(36, 132, 29, 32, IVORY); spot(33, 133, 22, 25, INK);
-    spot(27, 124, 7, 7, IVORY); spot(46, 143, 4, 4, GOLD);
+    line('M6 114 Q36 65 77 101 M6 99 Q41 60 71 88', GOLD, 2.6);
+    spot(36, 132, 25, 28, IVORY); spot(33, 133, 19, 23, INK);
+    spot(27, 124, 5, 6, IVORY); spot(46, 143, 2.7, 3, GOLD);
+    line('M10 150 Q34 181 61 150 M12 158 Q36 188 58 158', IVORY, 2.3);
     ink('M65 183 Q40 189 27 225 Q46 211 65 213 Q73 191 65 183', accent, INK, 3);
     ink('M48 429 C147 497 258 621 362 696 L363 739 Q194 649 -2 540 L0 431', INK, GOLD, 7);
     ink('M38 481 C153 524 237 639 333 703 Q202 639 27 547', IVORY, dusk, 3);
@@ -104,6 +109,22 @@ function paint(c: CanvasRenderingContext2D, red: boolean): void {
   for (let x = -80; x <= 80; x += 27) {
     const y = 483 - x * x * .0045;
     spot(x, y, 10, 14, GOLD); spot(x, y, 6, 10, accent);
+  }
+  // A dark tide mark along each spar and overlapping strokes of a
+  // broad brush on the lighter, otherwise almost uniform feathers.
+  for (const side of [-1, 1]) {
+    c.save(); c.scale(side, 1);
+    const relief = c.createLinearGradient(0, 223, 0, 470);
+    relief.addColorStop(0, '#37112e00'); relief.addColorStop(.26, '#37112e27');
+    relief.addColorStop(.63, '#fff0b500'); relief.addColorStop(.87, '#3f13204c');
+    c.fillStyle = relief; c.fillRect(83, 223, 400, 245);
+    for (let i = 0; i < 22; i++) {
+      const x = 95 + 14 * i, y = 420 - i * i * .18;
+      c.save(); c.translate(x, y); c.rotate(-.2 - i / 27);
+      line('M-5 -112 L-10 6', i % 2 ? '#fcd9a31b' : '#160b2f28', r.range(2, 7));
+      c.restore();
+    }
+    c.restore();
   }
   c.restore();
   c.fillStyle = silk; c.fillRect(0, 760, 511, 105);

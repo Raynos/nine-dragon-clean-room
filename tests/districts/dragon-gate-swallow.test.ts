@@ -44,6 +44,12 @@ it.each([true, false])('fits the peg, tails and canopy contact in one indexed dr
   expect(b.max.z).toBeGreaterThan(114.42);
   expect(b.min.x).toBeGreaterThan(-13.27);
   expect(b.max.x).toBeLessThan(-13.01);
+  // A small round binding joins the three strings. Both halves of the
+  // knot stand proud of the bridle, even at the smaller cut.
+  const knot = new Vector3().copy(red.at).addScaledVector(red.up, .04 * red.size)
+    .addScaledVector(red.normal, .122 * red.size);
+  for (const z of [-1, 1]) expect(near(knot.clone().addScaledVector(red.normal, z * .015 * red.size))).toBeLessThan(.003);
+  expect(mesh.material.normalNode).toBeTruthy();
   const before = pos.array.slice();
   jade.held = true; jade.home = false; jade.phase += 2; jade.flutter = -.17;
   jade.tail[9]!.x += .27; red.size = 0;

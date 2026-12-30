@@ -39,7 +39,11 @@ export function cutKites(phone: boolean) {
       const a = i / span * PI / 2, q = sin(a), x = .111 + q * .649;
       const high = .123 + cos(a) * (.108 + .171 * q + .025 * sin(8 * a));
       const low = .113 - cos(a) * (.202 + .155 * q) - .013 * cos(a) * (i % 2);
-      const z = -.008 + .043 * sin(t * PI) * cos(a) - .016 * q * q + .013 * sin(q * 10 + t * 3) * q;
+      // A tight cross spar interrupts the belly of the silk. Between
+      // ribs the thin paper puckers a few millimetres at each scallop.
+      const hollow = sin(t * PI) * cos(a);
+      const z = -.008 + hollow * (.056 + .006 * sin(58 * q + 3 * t) - .023 * Math.exp(-150 * (t - .69) ** 2))
+        - .016 * q * q + .013 * sin(q * 10 + t * 3) * q;
       return [x * side, low + (high - low) * t, z];
     };
     grid(span, depth, (i, j) => paper(wing(i, j / depth), (i ? 1 : .56) * (j === 0 || j === depth ? .81 : 1)), side < 0);
@@ -73,6 +77,15 @@ export function cutKites(phone: boolean) {
     cane([[k * .255, .144, .012], [0, .04, .122]], .0017, true);
   }
   cane([[0, -.212, .072], [0, .04, .122]], .00175);
+  // The two wing stays and the lower line meet in a rolling knot.
+  // The raised middle turn is wrapped in gold thread.
+  const wraps = phone ? 6 : 10;
+  grid(6, wraps, (i, j) => {
+    const a = i * PI / 6, b = j * 2 * PI / wraps;
+    const r = .015 * sin(a);
+    pt([r * sin(b), .04 + .017 * cos(a), .122 + r * cos(b)], 213 + 8 * j, i === 3 ? 957 : 901,
+      i === 3 ? 1 : .74, 0);
+  });
   for (const end of [-1, 1]) {
     const loop = Array.from({ length: 13 }, (_, i): P => {
       const a = i * PI / 6;
