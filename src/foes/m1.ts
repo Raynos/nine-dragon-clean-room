@@ -533,7 +533,7 @@ export const ho: Beat = (c) => {
   let mind: Afraid | null = null, said = false, t = 0; game.sound('hatch', hatch);
   const kind = arrives({ ...OWN.baton, name: 'Ho', mind: (f, b) => (mind = new Afraid(f, b, deck)) }, past(() => game.hero.pos, up), () => { said = true; });
   const f = guard(game, deck, up(0)!.p, kind);
-  firstWeek(dressed(game, f, HO).body).enter(game);
+  firstWeek(dressed(game, f, HO).body).enter(game, 'm1/ho.week');
   return {
     tick(dt) { crew.tick(); if (t < 1 && (t += dt) >= 1) game.cue('ho-out'); if (mind?.off) mind.since += dt; if (beaten(game)) return 'lost'; return said && mind?.gone ? 'done' : 'on'; },
     stop() { if (!f.gone) game.fight.remove(f); },

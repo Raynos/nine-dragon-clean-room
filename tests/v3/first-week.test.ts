@@ -20,7 +20,7 @@ it('checks the edge during his answer, wets his uniform and reuses one actor on 
   const game = { scene, sound() {}, get saying() { return speaking ? week.voice : null; } } as unknown as Game;
   const run = firstWeek(young);
   await run.ready;
-  run.enter(game);
+  run.enter(game, week.voice);
   const kit = workwear(lid.children[0])!;
   const st: HeroState = {
     pos: { x: 1, y: 0, z: 0 }, facing: 0, grounded: true,
@@ -55,8 +55,10 @@ it('checks the edge during his answer, wets his uniform and reuses one actor on 
   expect(kit.shell).toBeGreaterThan(wet * .93);
   const again = firstWeek(young);
   expect(again).toBe(run);
-  speaking = false;
-  again.enter(game);
+  // A retry reuses the actor. If the scene is still finishing the
+  // previous take's line, wait for the one the new entrance asked for.
+  speaking = true;
+  again.enter(game, 'alternate/ho.week');
   for (let i = 0; i < 30; i++) young.update(1 / 30, st);
   expect(eyes.cur.browSad).toBeLessThan(.4);
   expect(young.sockets.gripL.children.filter(o => o.userData.level)).toHaveLength(1);

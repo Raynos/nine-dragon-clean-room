@@ -24,6 +24,7 @@ export function firstWeek(body: Hero): FirstWeek {
 class FirstWeek {
   readonly ready: Promise<void>;
   private game?: Game;
+  private replyCue = '';
   private time = 0;
   private answer = 0;
   private readonly eyes = new Vector3();
@@ -54,14 +55,15 @@ class FirstWeek {
     this.ready = typeof document === 'undefined' ? Promise.resolve() : headed(body, 'ho', false, false);
   }
 
-  enter(game: Game) {
+  enter(game: Game, replyCue: string) {
+    this.replyCue = replyCue;
     if (this.game) { this.wire = new Wire(); this.speech = new Speaking(); }
     this.kit.duty(game.scene);
     this.game = game; this.time = this.answer = 0;
   }
 
   private look(dt: number, st: HeroState, game: Game) {
-    const says = game.saying === 'm1/ho.week';
+    const says = game.saying === this.replyCue;
     if (st.action || st.down || st.mode !== 'move') return;
     const reply = this.speech.progress;
     // With "I can't" he checks the gap by his feet. It takes a beat
