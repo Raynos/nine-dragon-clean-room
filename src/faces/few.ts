@@ -4,11 +4,19 @@ import * as THREE from 'three/webgpu';
 
 export class Few extends THREE.BufferAttribute {
   private readonly at: Uint16Array; private last = 0;
-  /** `all`: x, y, z of every point, most of them 0. What goes less far than `least` stays where it is */
-  constructor(all: Float32Array, least = 0) {
-    const at: number[] = [], goes = (v: number): boolean => Math.abs(v) > least; for (let i = 0; i < all.length; i += 3) if (goes(all[i]!) || goes(all[i + 1]!) || goes(all[i + 2]!)) at.push(i / 3);
-    const by = new Float32Array(at.length * 3); at.forEach((p, k) => by.set(all.subarray(p * 3, p * 3 + 3), k * 3));
-    super(by, 3); this.at = Uint16Array.from(at); (this as { count: number }).count = all.length / 3;
+  /** `all`: x, y, z of every point. Hair can read the move straight from the skin at each root. */
+  constructor(all: Float32Array, least = 0, roots?: Uint16Array) {
+    const count = roots?.length ?? all.length / 3, at: number[] = [];
+    for (let i = 0; i < count; i++) {
+      const p = (roots ? roots[i]! : i) * 3;
+      if (Math.abs(all[p]!) > least || Math.abs(all[p + 1]!) > least || Math.abs(all[p + 2]!) > least) at.push(i);
+    }
+    const by = new Float32Array(at.length * 3);
+    for (let k = 0; k < at.length; k++) {
+      const i = at[k]!, p = (roots ? roots[i]! : i) * 3;
+      by[k * 3] = all[p]!; by[k * 3 + 1] = all[p + 1]!; by[k * 3 + 2] = all[p + 2]!;
+    }
+    super(by, 3); this.at = Uint16Array.from(at); (this as { count: number }).count = count;
   }
   private of(i: number, axis: number): number {
     const { at } = this; let k = this.last;

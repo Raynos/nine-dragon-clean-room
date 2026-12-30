@@ -90,6 +90,17 @@ const places = (data: ArrayBuffer, [at, count, reach]: Places): Float32Array => 
   return to;
 };
 
+/** Expand only the points that move. Creating a new typed array view per
+ * point made even the play head allocate tens of thousands in one load. */
+function offsets(data: ArrayBuffer, move: Piece['moves'][string], to: Float32Array): void {
+  const points = new Uint16Array(data, ...move.at), [start, count, reach] = move.by;
+  const from = new Int16Array(data, start, count), k = reach / 32767 / 1000;
+  for (let i = 0; i < points.length; i++) {
+    const p = points[i] * 3;
+    to[p] = from[i * 3] * k; to[p + 1] = from[i * 3 + 1] * k; to[p + 2] = from[i * 3 + 2] * k;
+  }
+}
+
 /** Smooth normals of a mesh whose texture seams are joined by `same`. */
 function normals(place: Float32Array, index: Uint16Array, same: Uint16Array): Float32Array {
   const n = new Float32Array(place.length);
@@ -190,16 +201,17 @@ function* shape(head: Head, name: string, turn: boolean, slim: boolean): Generat
   g.setAttribute('skinIndex', joints(bones)); g.setAttribute('skinWeight', new THREE.BufferAttribute(much, 4, much instanceof Uint8Array));
   g.morphTargetsRelative = true;
   const rest = turn && same ? normals(place, index, same) : null, by: THREE.BufferAttribute[] = [], tilt: THREE.BufferAttribute[] = [];
+  const under = p.rides ? head.file.parts[p.rides] : undefined;
+  const skin = under && p.root ? { under, roots: new Uint16Array(data, ...p.root), shift: new Float32Array(under.points * 3) } : undefined;
+  let direct: Float32Array | undefined;
   for (const move of head.file.moves) {
-    const d = new Float32Array(place.length), m = p.moves[move], under = p.rides ? head.file.parts[p.rides] : undefined;
-    if (under?.moves[move] && p.root) {
-      const { at, by: far } = under.moves[move], from = head.data[under.file], skin = new Float32Array(under.points * 3), v = places(from, far), root = new Uint16Array(data, p.root[0], p.root[1]);
-      new Uint16Array(from, at[0], at[1]).forEach((q, i) => skin.set(v.subarray(i * 3, i * 3 + 3), q * 3));
-      root.forEach((q, i) => d.set(skin.subarray(q * 3, q * 3 + 3), i * 3));
-    } else if (m) { const at = new Uint16Array(data, m.at[0], m.at[1]), v = places(data, m.by); at.forEach((q, i) => d.set(v.subarray(i * 3, i * 3 + 3), q * 3)); }
-    by.push(new Few(d));
+    const rides = skin?.under.moves[move] ? skin : undefined;
+    const d = (rides?.shift ?? (direct ??= new Float32Array(place.length))).fill(0);
+    if (rides) offsets(head.data[rides.under.file], rides.under.moves[move], d);
+    else if (p.moves[move]) offsets(data, p.moves[move], d);
+    by.push(new Few(d, 0, rides?.roots));
     if (rest && same) {
-      const moved = normals(place.map((v, i) => v + d[i]), index, same);
+      const moved = normals(place.map((v, i) => v + d[rides ? rides.roots[Math.floor(i / 3)] * 3 + i % 3 : i]), index, same);
       tilt.push(new Few(moved.map((v, i) => v - rest[i])));
     }
     yield;
