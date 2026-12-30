@@ -26,6 +26,8 @@ const RACE = 5.6, QUEUE = 2.6;
 /** how near the hero's way may come to somebody before they give way (m) */
 /** m/s: slower than this he stands, and people go round him */ const STANDS = 0.8;
 const ASIDE = 1.2;
+/** Body width including the walking arms and a small load. */
+const SHOULDERS = .65;
 /** One short sidestep. The customer turns a shoulder before the courier
  * reaches the awning, then lets his coat and load clear before returning. */
 interface Passage {
@@ -448,6 +450,12 @@ export class Crowd {
       : his > 5 || a.scared || (a.haven && !post) ? 4.2 : pace && his < STANDS ? 1 : 2;
     const k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
     a.off.x += gx * k; a.off.z += gz * k;
+    if (pace > 0 && a.far < 12 && !rides && !a.scared && !a.haven && !pass && !w.keep.length) {
+      for (const b of this.up) {
+        if (b === a || b.far > 14 || b.there === false) continue;
+        this.separate(a, on, b.pos, dt, w);
+      }
+    }
 
     const fx = a.fore.x * a.fore.m, fz = a.fore.z * a.fore.m;
     this.rise(a, dt);
@@ -609,6 +617,20 @@ export class Crowd {
   private turnRound(a: Person, w: World): void {
     const at = (k: number): number => worst(along(a.walk!, clamp(a.s + k * 9, 0, a.walk!.length), { x: 0, y: 0, z: 0 }), w.danger);
     if (at(-a.scared) > at(a.scared) + 2) a.scared = a.scared === 1 ? -1 : 1;
+  }
+
+  // A turn at a stall can leave two walkers on top of each other despite
+  // their earlier sidesteps. Resolve at walking speed, within the same
+  // allowance for a detour, before their velocity and gait are measured.
+  private separate(a: Person, on: Vec, b: Vec, dt: number, w: World): void {
+    if (Math.abs(on.y - b.y) > 1.25) return;
+    const dx = on.x + a.off.x - b.x, dz = on.z + a.off.z - b.z, d2 = dx * dx + dz * dz;
+    if (d2 >= SHOULDERS * SHOULDERS || d2 < 1e-10) return;
+    const d = Math.sqrt(d2), step = Math.min(1.55 * dt, SHOULDERS - d) / d;
+    const x = a.off.x + dx * step, z = a.off.z + dz * step;
+    if (x * x + z * z > 1.9 ** 2 || Math.hypot(on.x + x - w.hero.x, on.z + z - w.hero.z) < .8) return;
+    if (w.feel(on, on.x + x, on.z + z) === null) return;
+    a.off.x = x; a.off.z = z;
   }
 
   /** Where to stand instead, off the round: out of the hero's way, out of what is kept free, past who comes the other way. */
