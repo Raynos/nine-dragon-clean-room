@@ -7,6 +7,38 @@ const { inWay, marketCrowd, passengers } = await import('../../src/one/crowds');
 
 const stage = () => ({ scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), hero: { pos: { x: 0, y: 0.05, z: 3.4 } } }), T = 1 / 60;
 describe('the passengers', () => {
+  it('tracks the moving bucket with staggered eye and head turns, then gives the hatch cue', async () => {
+    const g = stage(), p = await passengers(g);
+    const next = (line: string, count: number, spoken = 0) => {
+      for (let i = 0; i < count; i++) { p.aisle.hear(line, T, spoken, g.hero.pos); p.tick(T); }
+    };
+    next('evening', 60);
+    const porter = p.people[6]!, shopper = p.people[7]!;
+    expect(porter.look).not.toBe(shopper.look);
+    let leads = false;
+    for (let i = 0; i < 85; i++) {
+      next('evening', 1, .7);
+      leads ||= porter.gaze === p.aisle.pail && porter.look !== porter.gaze;
+    }
+    expect(leads).toBe(true);
+    p.aisle.pail.set(.25, 1.18, 2.33);
+    expect(porter.look).toBe(p.aisle.pail);
+    expect(shopper.look).toBe(p.aisle.pail);
+    next('fit', 60);
+    expect(porter.look).not.toBe(shopper.look);
+    expect(p.people.some(q => q.pose === 'talk')).toBe(true);
+    next('other', 60);
+    expect(p.people.some(q => q.pose === 'talk')).toBe(false);
+    expect(porter.look).toBe(p.aisle.chief);
+    next('other', 100);
+    expect(porter.look?.z).toBe(g.hero.pos.z);
+    const actor = { x: .4, y: 1.65, z: 1.3 };
+    p.watch(actor); p.tick(T);
+    expect(p.people.every(q => q.look === actor && !q.gaze)).toBe(true);
+    p.watch(null); p.back(true);
+    expect(p.people.every(q => !q.gaze)).toBe(true);
+    expect(p.people[0]!.look?.y).toBeGreaterThan(2.5);
+  });
   it('leave a clear way from his seat to the hatch within two seconds, and nobody stands in anybody', async () => {
     const p = await passengers(stage()); p.back(); for (let i = 0; i < 120; i++) p.tick(T);
     for (const a of p.people) { if (a.pos.z < 3.4 && a.pos.z > -4.8) expect(Math.abs(a.pos.x)).toBeGreaterThan(0.95); for (const b of p.people) if (a !== b) expect(Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z)).toBeGreaterThan(0.45); expect(Math.hypot(a.vel.x, a.vel.z)).toBe(0); }

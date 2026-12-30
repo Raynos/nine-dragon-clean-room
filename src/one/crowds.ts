@@ -18,18 +18,20 @@ import type { Dye, RGB } from '../town/clothes';
 import { mirrored } from '../town/figures';
 import type { StreetVoiceId } from '../town/lines';
 import { CANVAS } from './folk';
+import { Aisle } from './aisle';
 import { Startle, type Place } from './startle';
 
 /** what these need of the page's game (pages/one/types.ts, Game) */
 export interface Stage { readonly scene: THREE.Scene; readonly camera: THREE.PerspectiveCamera; readonly hero: { readonly pos: Vec }; /** the last picture was a scene's, not his own lens's */ readonly filmed?: boolean; readonly marks?: Readonly<Record<string, { at: Vec; facing: number }>> }
 export interface People { readonly people: readonly Live[]; tick(dt: number): void; draw(dt: number): void; stop(): void; /** from him to the nearest of them (m) */ nearest(): number | null }
-export interface Passengers extends People { /** back to the walls, with a clear way from his seat to the hatch. `now`: they stand there already */ back(now?: boolean): void; /** they all look there; null: where they like */ watch(at: Vec | null): void }
+export interface Passengers extends People { readonly aisle: Aisle; /** back to the walls, with a clear way from his seat to the hatch. `now`: they stand there already */ back(now?: boolean): void; /** they all look there; null: where they like */ watch(at: Vec | null): void }
 export interface Forty { /** down the stair in step until the front rank stands at `at`; `now`: they stand there already. `steep`: how much the stair rises for each metre */ come(at: Vec, facing: number, now?: boolean, steep?: number): void; /** or each at a place of his own, once a tick for as long as they move: how fast they go is what lies between two calls. Whoever has no place is not seen */ stands(places: readonly { x: number; y: number; z: number; facing: number }[]): void; readonly there: boolean; gone(): void }
 export interface Market extends People { /** he lands there, now: arms up, a step back, a child pulled away; later they talk again. Call it anew for another try */ falls(at: Vec): void; /** the lamps are out: nobody moves; false: they are on */ still(yes: boolean): void; /** her four in canvas coats, winding up a hose about here; null: not there */ four(at: Vec | null, facing?: number): void; readonly forty: Forty }
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
 interface Spot { who: StreetVoiceId; child?: boolean; from: readonly [x: number, z: number]; to?: readonly [x: number, z: number]; seat?: number; pose?: Pose; then?: Pose; holds?: readonly Thing[]; face?: number; wears?: Dye }
 class One implements Live {
+  gaze?: Vec | null;
   readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing: number; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; job: Live['job'] = null; readonly seat?: number;
   pose: Pose | null; holds: readonly Thing[]; own: RGB = hex(0x26231f); wears?: Dye;
   constructor(id: string, seed: number, readonly spot: Spot, y = 0) {
@@ -64,6 +66,7 @@ export async function passengers(game: Stage): Promise<Passengers> {
   const people = CAR.map((s, i) => new One(`car/${i}`, 610 + i * 13, { ...s, face: s.seat ? (s.from[0] > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.atan2(SEAT.x - s.from[0], SEAT.z - s.from[1]) + (hash2(i, 5) - 0.5) }));
   await view.make();
   const byDoors = { x: 0, y: SEAT.y, z: 0 };
+  const aisle = new Aisle(people);
   let gone = -1, clock = 0, seen: Vec | null = null;
   // (in the talk the lens has places of its own, where nobody is in its way)
   const out = new Set<One>(), shown = (): One[] => (gone < 0 ? people : people.filter((p) => { const hit = inWay(game.camera.position, game.hero.pos, p.pos, out.has(p)); if (hit) out.add(p); else out.delete(p); return !hit; }));
@@ -77,12 +80,17 @@ export async function passengers(game: Stage): Promise<Passengers> {
       if (k >= 1 && !p.holds.length) p.pose = i % 2 ? 'pressed' : 'fold';
       const wall = Math.sign((to ?? from)[0]) * (Math.PI / 2);
       if (!seat) p.facing = turn(p.facing, out ? wall : k >= 1 ? -wall : p.facing, 2.6 * dt);
+      if (!seen && !out && gone < 0 && aisle.direct(p, i, dt)) {
+        if (aisle.quiet && p.pose === 'talk') p.pose = 'listen';
+        return;
+      }
+      p.gaze = null;
       p.look = seen ?? (out ? { x: Math.sign((to ?? from)[0]) * 9, y: 2.4, z: p.pos.z } : i === 0 && gone > 1.4 ? HATCH : gone >= 0 || hash2(i, 3) < 0.7 ? { ...game.hero.pos, y: game.hero.pos.y + 1.45 } : null);
     });
   };
   step(0);
   return {
-    people, tick: step, watch(at) { seen = at; }, back(now = false) { if (gone < 0) gone = now ? 9 : 0; if (now) step(1); }, nearest: () => nearestOf(people, game.hero.pos),
+    people, aisle, tick: step, watch(at) { seen = at; }, back(now = false) { if (gone < 0) gone = now ? 9 : 0; if (now) step(1); }, nearest: () => nearestOf(people, game.hero.pos),
     draw(dt) {
       mirrored.value = -1e6; ownLight(0.25);
       // On the final approach, give the close meshes to those by the doors.

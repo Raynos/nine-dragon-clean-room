@@ -30,6 +30,8 @@ export const says = (talk: string, line: string | null): string | null => { cons
 const DOORS = [CREW[0], CREW[3]];
 
 export class Cabin implements Extra {
+  private readonly local = new THREE.Matrix4();
+  private readonly pail?: THREE.Object3D;
   readonly ho: Standing; readonly all: Standing[]; /** Both speakers are ready before the lens enters */ private readonly faced: Promise<void[]>; private open = false;
   private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>, actors: readonly (() => Standing)[]) {
     const him = () => game.hero.pos;
@@ -39,6 +41,7 @@ export class Cabin implements Extra {
     for (const person of this.all) game.light?.edge?.on(person.body.group);
     for (const [s, who] of [[this.ho, 'ho'], [this.all[1], 'sergeant']] as const) s.speaks = () => says('m1/bucket', game.line) === who;
     const young = this.ho, chief = this.all[1];
+    this.pail = young.body.sockets.gripL.children.find(o => o.userData.level);
     young.looks = () => !this.open && game.line === 'other' && chief.spoken > .06 && chief.spoken < .54 ? chief.pos : him();
     young.feels = () => {
       if (this.open) return null;
@@ -113,6 +116,17 @@ export class Cabin implements Extra {
     // (nobody fills the picture when he turns round among them)
     if (this.open) for (const s of this.all) { const was = this.out.has(s), is = inWay(camera.position, hero.pos, s.pos, was); if (is !== was) { s.hide(is); if (is) this.out.add(s); else this.out.delete(s); } }
     for (const s of this.all) s.draw(dt);
+    if (!this.open && this.game.line) {
+      // Read the previous pose in the moving car, ready for the next tick.
+      // Even when the hand turns, the riders can track the lip of the pail.
+      const { aisle } = this.people, { ho, local } = this;
+      local.copy(ho.body.group.parent!.matrixWorld).invert();
+      aisle.young.setFromMatrixPosition(ho.body.sockets.head.matrixWorld).applyMatrix4(local);
+      aisle.chief.setFromMatrixPosition(this.all[1]!.body.sockets.head.matrixWorld).applyMatrix4(local);
+      aisle.young.y -= .115; aisle.chief.y -= .115;
+      if (this.pail) aisle.pail.set(0, -.175 * ho.body.body.s, 0).applyMatrix4(this.pail.matrixWorld).applyMatrix4(local);
+      aisle.hear(this.game.line, dt, ho.spoken, hero.pos);
+    }
   }
   stop(): void { this.people.stop(); for (const s of this.all) s.stop(); cabins.delete(this.game); this.game.extras.delete(this); }
 }

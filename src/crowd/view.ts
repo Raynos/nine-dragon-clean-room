@@ -69,6 +69,8 @@ const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle'
 export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string; /** so many times as tall as they would be: 1 if it is left out */ tall?: number; /** one of many: farther off than MANY they are a figure, even if a body is free */ many?: boolean;
   /** A prop drawn by the district itself, only while its holder has visible hands. */
   inHands?(body: Body): void;
+  /** The eyes can turn before the head, with both hands still at work. */
+  gaze?: Vec | null;
 }
 /** Bodies past six metres have the light shader (lite.ts): five judges saw no loss (22 December). Off only to measure what it saves; set it before anybody is made */
 export const LITE = { on: true };
@@ -352,7 +354,7 @@ export class CrowdView {
     if (!b.fresh && (glides ? b.waits > 0 : (this.frame + b.row) % every)) { b.glides(far > HALF); return; }
     st.pos.x = s.x; st.pos.y = s.y; st.pos.z = s.z; st.facing = s.facing;
     st.vel.x = walks ? s.vx : 0; st.vel.z = walks ? s.vz : 0;
-    st.lookAt = a.look; st.stare = a.stare ?? 0; st.gaze = a.stare ? a.look : null; st.action = a.act; st.seat = a.seat;
+    st.lookAt = a.look; st.stare = a.stare ?? 0; st.gaze = a.gaze ?? (a.stare ? a.look : null); st.action = a.act; st.seat = a.seat;
     b.serving = !!this.o.player && (!!a.body || a.pose === 'pot' || a.pose === 'bowl');
     b.pose = a.pose ?? null;
     b.job = pace > 2.6 ? (a.job === 'parcel' ? 'parcel' : null) : pace > 0.25 && a.job !== 'carry' && a.job !== 'parcel' ? null : a.job;
