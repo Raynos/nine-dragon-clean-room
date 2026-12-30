@@ -1,7 +1,7 @@
 // The films of the first mission on its own page (pages/one/README.md): c2, Zhen lands, and c3, the first defeat. Each is a scene of src/film/scenes, played
 // by the scene player on the page's own car, with the real people (cast.ts). The page has the loop, the keys and the light; this
 // adds the people while a film is on, and says where the lens is.
-import * as THREE from 'three/webgpu';
+import { RollingPail } from './rolling';
 import type { Beat, Cue, Game, Lens } from '../../pages/one/types';
 import { M } from '../metrics';
 import type { ActorPose } from '../scene/score';
@@ -20,17 +20,8 @@ import { endless } from '../core/ends';
 
 export { people };
 
-/** the bucket for the knives: steel, with its rim and its handle; its middle on the floor */
-function bucket(): THREE.Group {
-  const g = new THREE.Group(), steel = new THREE.MeshStandardNodeMaterial({ color: 0x9aa0a4, roughness: 0.38, metalness: 0.85, side: THREE.DoubleSide }), black = new THREE.MeshStandardNodeMaterial({ color: 0x1a1a1a, roughness: 0.7 });
-  const side = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.3, 36, 1, true), steel), foot = new THREE.Mesh(new THREE.CircleGeometry(0.12, 28).rotateX(Math.PI / 2), steel), rim = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.006, 8, 36).rotateX(Math.PI / 2), steel), bow = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.004, 6, 24, Math.PI).rotateZ(-0.25), steel), hold = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.011, 0.1, 10).rotateZ(Math.PI / 2), black);
-  foot.position.y = -0.15; rim.position.y = bow.position.y = 0.15; hold.position.set(0.035, 0.305, 0);
-  // (three of the knives people have put in it)
-  for (const [x, z, a] of [[0.05, 0.03, 0.3], [-0.06, 0.02, -0.25], [0, -0.06, 0.1]] as const) { const h = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.13, 0.018), black); h.position.set(x, 0.17, z); h.rotation.z = a; g.add(h); }
-  g.add(side, foot, rim, bow, hold); g.traverse((o) => { o.castShadow = o.receiveShadow = true; });
-  // (it lies on its side and rolls)
-  const lies = new THREE.Group(); g.rotation.z = Math.PI / 2; lies.add(g); return lies;
-}
+/** Kept with the cast so replaying the rescue reuses the cutlery meshes. */
+let pail: RollingPail | undefined;
 
 /** How far the line has come into the drawn city in the first defeat (m), and how fast it goes on: as the blades lock; and as he falls, when the market's light well lies under that side of the roof and stays there */
 const COMES = [270, 2.5] as const, WELL = [326, 0] as const, REAL = 380;
@@ -40,7 +31,8 @@ const PYLONS = 60, BETWEEN = 32;
 /** a scene as a beat of the page. Its own time may go slower than the page's: then a tick of the page is less than one of the scene */
 const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   const g = c.game; await readies(g);
-  const cast = await people(), nums: Record<string, number> = { helmet: 0, dip: 0, drums: 1, sign1: 1, sign2: 1, sign3: 1 }, scene = data(g), can = bucket(), third = scene.id === 'c03', props = third ? new Defeat(cast.get('hero')!.body, cast.get('hero')!.head, cast.get('ho')?.body ?? null) : null;
+  const cast = await people(), nums: Record<string, number> = { helmet: 0, dip: 0, drums: 1, sign1: 1, sign2: 1, sign3: 1 }, scene = data(g), third = scene.id === 'c03', props = third ? new Defeat(cast.get('hero')!.body, cast.get('hero')!.head, cast.get('ho')?.body ?? null) : null;
+  const can = third ? null : pail ??= new RollingPail(cast.get('ho')!.body.body.s);
   if (c.fresh) { const at = g.deck!.point(0.8, 2.9); g.put({ at: { ...at, y: at.y + 0.03 }, facing: Math.PI / 2 }); }
   const scenes = new ScenePlayer({ hero: g.hero, cam: g.cam, phys: g.fight.phys, rides: g.rides, stage: {
     do: (e) => g.cue(e), get: (n) => nums[n] ?? 0, set: (n, v) => { nums[n] = v; }, sound: (id: string, at) => g.sound(id, at),
@@ -50,7 +42,8 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   const setHat = third ? null : straighten(cast.get('ho')!.body, cast.get('zhen')!.body);
   if (setHat) here.sort(([a], [b]) => Number(a === 'zhen') - Number(b === 'zhen'));
   for (const [, p] of here) { p.mesh.visible = false; g.scene.add(p.mesh); }
-  can.visible = false; g.scene.add(can); if (props) g.scene.add(props.group);
+  if (can) { can.mesh.visible = false; g.scene.add(can.mesh); }
+  if (props) g.scene.add(props.group);
   const begin = (): void => { if (refused) refused = scenes.play(scene, true, true); };
   begin();
   const at = (between: number): number => Math.min(1, due + between * scenes.pace);
@@ -73,7 +66,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
       const air = { x: 0.8, y: 0, z: -g.drift.speed * 1.2 };
       for (const [who, p] of here) { const a = acting.get(who); p.mesh.visible = !!a; if (!a) continue; if (who === 'ho') p.askew = nums.helmet; p.drawn = third; p.show(a, dt * scenes.pace, air, fresh, who === 'zhen' ? setHat?.(scenes.main.t + k * M.tick) : undefined); }
       if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(scenes.main.t, g.deck!.point(0, 0), [nums.sign1, nums.sign2, nums.sign3]); }
-      const b = acting.get('bucket'); can.visible = !!b; if (b) { can.position.set(b.pos.x, b.pos.y + 0.16, b.pos.z); can.rotation.z = -b.pos.x / 0.16; }
+      if (can) { const b = acting.get('bucket'); can.mesh.visible = !!b; if (b) can.roll(g.deck!.pose, b.pos); }
     },
     lens(dt): Lens | null {
       if (!scenes.main) return null;
@@ -81,7 +74,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
       const l = scenes.lens(dt * scenes.pace, g.camera.aspect, at(0)); return { eye: l.eye, look: l.look, roll: l.roll, fov: l.fov, near: l.near, hero: false };
     },
     skip() { if (scenes.main) scenes.stop('skip'); refused = null; },
-    stop() { for (const [, p] of here) { p.let(); g.scene.remove(p.mesh); } g.scene.remove(can); props?.close(); },
+    stop() { for (const [, p] of here) { p.let(); g.scene.remove(p.mesh); } if (can) g.scene.remove(can.mesh); props?.close(); },
   };
 };
 

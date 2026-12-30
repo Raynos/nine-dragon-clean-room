@@ -110,9 +110,11 @@ export function strawIn(body: Hero, lid: THREE.Object3D | undefined = lidOf(body
   straw.position.set(0.016 * k, 0.012 * k, -0.103 * k); straw.rotation.set(0.95, 0, 0.2); lid.add(straw);
   return straw;
 }
+/** The same load once it comes out of his hand on the roof. */
+export const loadedPail = (scale: number): THREE.Group => pail(scale, STEEL, WOOD);
 /** the bucket for everybody's knives, in Ho's left hand */
 export function bucketIn(body: Hero): THREE.Object3D {
-  const g = pail(body.body.s, STEEL, WOOD);
+  const g = loadedPail(body.body.s);
   // Halfway between the lip (.175 m) and the pressed foot (.425 m).
   g.name = 'held'; body.sockets.gripL.add(g); g.userData.level = suspended(body.sockets.gripL, g, .3 * body.body.s);
   return g;

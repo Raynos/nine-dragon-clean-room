@@ -32,14 +32,14 @@ export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     hero: { at: [0.8, 0, Z + 0.45], facing: Math.PI / 2, speed: 3 },
     zhen: { at: [LIP - 0.27, HIGH, Z - 0.3 + ROOF.speed * FALLS], facing: Math.PI, height: 1.72 },
     ho: { at: [LIP, 0, Z], facing: Math.PI / 2, height: 1.68 },
-    bucket: { role: 'prop', at: [0.7, 0, Z - 1.25], height: 0.34 },
+    bucket: { role: 'prop', at: [0.7, 0, Z - .85], height: 0.34 },
   },
   length: 10.75,
 
   moves: {
     hero: [{ t: 0, to: [1.62, 0, Z + 0.42], speed: 3 }],
     // it lies where he dropped it, until the roof tips
-    bucket: [{ t: WEIGHT - 0.36, to: [LIP - 0.42, 0, Z - 1.25], speed: 1.5 }],
+    bucket: [{ t: WEIGHT - 0.36, to: [LIP - .354, 0, Z - .85], speed: 1.5 }],
   },
   flights: {
     hero: [{ t: LANDING, how: 'cut', to: 'stood' }],
@@ -100,7 +100,7 @@ export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
       // she takes his weight: up, and back from the edge, on one straight arm
       { t: WEIGHT - 0.1, crouch: 0.16, bend: 10, lean: [2, 270], twist: 26, over: 1.3 },
       // the bucket rolls for the edge, and her foot is there
-      { t: WEIGHT + 0.42, footL: [LIP - 0.1, 0, Z - 1.2], over: 0.32 },
+      { t: WEIGHT + 0.42, footL: [LIP - .17, 0, Z - .77], over: 0.32 },
       { t: HELMET, footL: null, crouch: 0.02, bend: 3, twist: 0, lean: [0, 0], right: 'ho:collar', over: 0 },
       { t: HELMET + 1.1, fistR: 0, right: 'ho:brow', over: 0.4 },
       { t: HELMET + 2.2, right: null, over: 0.55 },
@@ -135,7 +135,8 @@ export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     { t: LANDING, name: 'the landing', frame: [[LIP, 2.3, Z], [LIP + 0.2, -0.5, Z], [0.9, 0.9, Z], [LIP + 1.1, 0.9, Z]], az: -8, el: -4, fov: 50, fill: 0.84, push: 0.88, track: 0, tall: { frame: [[LIP, 2.4, Z], [LIP, -0.6, Z], [LIP - 1.15, 0.9, Z], [LIP + 0.95, 0.9, Z]], az: -22, el: 5, fov: 54, fill: 0.84 } },
     // 2b. her hand takes his shirt: her face, her arm, and him at the end of it
     { t: FIST, name: 'the collar', frame: ['ho:collar', 'ho:top', 'zhen:top', 'zhen:chest'], az: -2, el: 12, fov: 24, fill: 0.8, push: 0.95, track: 9, tall: { fov: 36, fill: 0.86 } },
-    { t: WEIGHT, name: 'his weight', frame: [[LIP, 2, Z], [LIP + 0.2, -0.3, Z], [0.9, 0.9, Z], [LIP + 0.9, 0.9, Z]], az: 14, el: 9, fov: 32, fill: 0.84, push: 0.9, track: 0, tall: { frame: ['hero:top', 'hero:hips', 'ho:top', 'ho:feet'], fov: 40, fill: 0.84 } },
+    // Across the deck. Keep the rolling pail clear of Tao's coat and her stopping heel above the lower edge even in portrait.
+    { t: WEIGHT, name: 'his weight', frame: [[LIP + .22, 1.95, Z], [LIP - .24, -.18, Z - .96], [1.45, 1.32, Z + .7], [LIP + .67, 1.4, Z - .01]], az: -121, el: 16, fov: 32, fill: .81, push: .94, track: 0, tall: { fov: 40, fill: .8 } },
     // 3. she sets him on his feet. Past the two of them, far off, he still stands with his hand out
     { t: HELMET, name: 'the helmet', frame: ['zhen:top', 'zhen:hips', 'ho:top', 'ho:hips'], az: 150, el: 3, fov: 28, fill: 0.7, push: 0.93, track: 3, tall: { fov: 36, fill: 0.7 } },
     // 4. behind him. She turns round, and the two of them stand there: the one shot that takes its time (3.5 s), and it is her face that it is for: from far off, so that he is not so much larger than she is
