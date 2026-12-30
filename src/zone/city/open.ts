@@ -34,6 +34,7 @@ import { Soles } from '../../look/light/soles';
 import { StepSpray } from '../../look/light/step-spray';
 import { G_WORLD } from '../../core/physics';
 import { underLamps } from '../../crowd/floor-shade';
+import { cityPicture } from '../../look/transparent';
 import { Contact } from '../../yard/contact';
 import { closed, shuts } from './edge';
 import { forgetsScene } from './forgets';
@@ -89,6 +90,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   // (its things glow as the hour has it, like the city's own windows)
   const dress = new Dress({ renderer, scene, camera, stands: built.geo.solids.filter((b) => !b.near), there: (b) => !ground.phys.absent(b), clock, wear: host.screen.wear, phone: host.told.phone, done, hides: (c, yes) => ground.hides(c, yes), hiding: (c, yes) => ground.hiding(c, yes), unready: (c) => ground.unready(c), veils: (boxes) => { const body = ground.phys.addVeils(boxes); return { dispose: () => ground.phys.world.removeRigidBody(body) }; }, solid: (boxes) => { const body = ground.phys.addStatic(boxes), by = `district ${++added}`; for (const b of boxes) { if (b.edge) continue; const { min, max, on, core } = shuts(b); if (max.y > min.y) ground.nav.close(min, max, by, on, core); } return { *removing() { ground.phys.removeBody(body); yield; yield* ground.nav.opening(by); } }; }, game: () => game as Game | null, cells: () => ground.drawing.triangles, covered: () => document.documentElement.dataset.shown !== 'yes' || document.body.classList.contains('loading') }, closed(CARDS, done));
   underLamps(scene, dress.air.light.near);
+  if (day.dark) cityPicture(scene, day.dark);
   dress.air.light.plain = day; OPEN.city = (p) => smoothstep(.02, .3, day.air(p).open);
   const anew = async (mission: string): Promise<void> => { if (done(mission)) return; over.add(mission); settle(done); for (const c of CARDS) if (laters(c).some((l) => l.mission === mission)) { if (c.gone?.length) ground.clears(`${c.id} after ${mission}`, c.gone); await rest(); await dress.remakes(c); } };
   // (in the districts' own material and light: private to dress.ts, and nobody else asks for them)
