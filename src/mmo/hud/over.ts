@@ -27,12 +27,13 @@ const SMALL = [26, 26, 118, 92] as const, LARGE = [54, 54, 140, 150] as const;
 export const offThumbs = (x: number, y: number, w: number, h: number, /** the buttons are at his left */ left = false): number => { const off = left ? x : w - x; return Math.min(w, h) >= 500 ? y : h > w ? Math.min(y, h - 256) : off < 205 ? Math.min(y, 128) : w - off < 170 ? Math.min(y, h - 194) : y; };
 /** px that its metres go to the side of where they start (the arrow is 40 wide): under the middle of it, and whole in the picture. Those of four digits stood off it, and were cut at the right edge ("1120 n") */
 export const farAt = (x: number, text: string, w: number): number => { const half = text.length * 4.3; return Math.max(half + 4, Math.min(w - half - 4, x)) - x + (half > 20 ? 20 - half : 0); };
+const ABOVE = 34, BELOW = 28;
 /** The 40 px pointer and its metre label may have different centres near an edge.
  * Reserve their whole outline, including the rotated arrow head and the text shadow. */
 export function pointerBox(x: number, y: number, text: string, w: number): Box {
   const half = text.length*4.3, centre = x + farAt(x,text,w) + Math.max(0,half-20);
   const left = Math.min(x-20,centre-half), right = Math.max(x+20,centre+half);
-  return { x:(left+right)/2, foot:y+28, half:(right-left)/2, high:62 };
+  return { x:(left+right)/2, foot:y+BELOW, half:(right-left)/2, high:ABOVE+BELOW };
 }
 /** When a hand spans the centre, the outward slide can put the arrow beyond
  * the edge even though farAt has brought its metres back into the picture. */
@@ -57,7 +58,10 @@ export function clearHand(x: number, y: number, text: string, w: number, h: numb
   return best;
 }
 /** and on a desk or an upright phone off the box with his tasks, under the round map: it lay behind it, and only its metres looked out. It stands under it */
-export const offTasks = (x: number, y: number, box: { left: number; right: number; top: number; bottom: number } | null): number => { if (!box || x < box.left - 24 || x > box.right + 24 || y < box.top - 34 || y > box.bottom + 22) return y; return box.bottom + 24; };
+export const offTasks = (x: number, y: number, box: { left: number; right: number; top: number; bottom: number } | null): number => {
+  if (!box || x < box.left - 24 || x > box.right + 24 || y < box.top - BELOW - 6) return y;
+  return Math.max(y,box.bottom+ABOVE+2);
+};
 /** On a phone held across the box with his tasks hangs left of the round map, and right under it is the jump button: an arrow that would lie behind the box stands left of it, at the same height */
 export const besideTasks = (x: number, y: number, box: { left: number; right: number; top: number; bottom: number } | null): { x: number; y: number } => (box && offTasks(x, y, box) !== y ? { x: box.left - 26, y } : { x, y });
 /** Under a long box in a low window there is no room any more: the arrow lay on the menu's buttons there. Then it stands to the left of the box, as high as it was */

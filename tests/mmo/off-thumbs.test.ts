@@ -1,6 +1,6 @@
 // An arrow at the edge of a phone's picture lies on none of the buttons, and not on the stick: it lay on the blade, upright (23 December 2026).
 import { expect, it } from 'vitest';
-import { besideTasks, farAt, offTasks, offThumbs, underSaid } from '../../src/mmo/hud/over';
+import { besideTasks, farAt, offTasks, offThumbs, pointerBox, underSaid } from '../../src/mmo/hud/over';
 import { onThumbs } from '../../src/mmo/hud/signs';
 import { thumbLayout } from '../../src/ui/thumbs';
 
@@ -18,6 +18,14 @@ for (const [w, h] of [[390, 844], [375, 667], [844, 390], [667, 375]] as const) 
 it('stands under the box with his tasks, not behind it', () => {
   const box = { left: 1036, right: 1260, top: 206, bottom: 375 };
   expect(offTasks(1226, 350, box)).toBeGreaterThan(box.bottom + 20); expect(offTasks(1226, 520, box)).toBe(520); expect(offTasks(600, 300, box)).toBe(300); expect(offTasks(1226, 350, null)).toBe(350);
+});
+it('keeps the tip and outline of a turning destination arrow clear of the tracker on the glide down', () => {
+  const tracker = { left:202, right:392, top:127.5, bottom:195.5 };
+  for (const y of [187,217.6,219.5,226,235]) {
+    const at = offTasks(217.5,y,tracker), arrow = pointerBox(217.5,at,'40 m',402);
+    expect(arrow.foot-arrow.high).toBeGreaterThan(tracker.bottom);
+    if (y===235) expect(at).toBe(y);
+  }
 });
 it('stands left of the box with his tasks on a phone held across, never behind it nor under it on the jump button', () => {
   // (24 December 2026, mission 1 at 844x390: an arrow to a guard behind him lay in the box)
