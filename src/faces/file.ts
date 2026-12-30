@@ -7,6 +7,7 @@ import * as THREE from 'three/webgpu';
 import { joints } from '../draw/joints';
 import { whole } from '../look/let-go';
 import { faceAt } from '../look/pictures';
+import { bitmapAt } from '../look/bitmap';
 import type { Look } from './person';
 
 /** a phone's screen shows no pores: it gets the pictures of half the size for the close head too */
@@ -57,11 +58,16 @@ const skinOf = (name: string, what: string): string => (urls[`./heads/${name}/${
 export function headsRest(): void { for (const p of pictures.values()) void p.then((t) => t.dispose()).catch(() => { /* (it never came) */ }); }
 /** The hair's sheets and the teeth lie uncompressed: with half the edge they are 5 MB of a phone's graphics chip instead of 21. (Its alpha is how thick the hair is, so the colours are not multiplied by it.) Where it can't be done the picture stays as it is */
 export async function halved(t: THREE.Texture): Promise<THREE.Texture> {
-  const i = t.image as HTMLImageElement; if (typeof createImageBitmap !== 'function' || !(i.width > 1)) return t;
-  try { t.image = await createImageBitmap(i, { resizeWidth: i.width >> 1, resizeHeight: i.height >> 1, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); t.needsUpdate = true; } catch { /* (as it came) */ } return t;
+  const i = t.image as HTMLImageElement | ImageBitmap; if (typeof createImageBitmap !== 'function' || !(i.width > 1)) return t;
+  try {
+    t.image = await createImageBitmap(i, { resizeWidth: i.width >> 1, resizeHeight: i.height >> 1, resizeQuality: 'high', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+    t.needsUpdate = true;
+    if ('close' in i) i.close();
+  } catch { /* (as it came) */ }
+  return t;
 }
 async function fetched(path: string, colour: boolean): Promise<THREE.Texture> {
-  const p = await (path.endsWith('.ktx2') ? faceAt(url(path), !path.includes('-half.')) : new THREE.TextureLoader().loadAsync(url(path)).then((t) => (PHONE ? halved(t) : t)));
+  const p = await (path.endsWith('.ktx2') ? faceAt(url(path), !path.includes('-half.')) : bitmapAt(url(path), false).then((t) => (PHONE ? halved(t) : t)));
   p.flipY = false; p.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace; p.anisotropy = 8;
   return p;
 }
