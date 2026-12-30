@@ -5,6 +5,7 @@ import { attribute, frontFacing, mix, normalize, select, transformNormalToView, 
 import type { RGB } from '../town/clothes';
 import { fruit, greens } from './produce';
 import { bow, yoke } from './yoke';
+import { basket, stave } from './bamboo';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
@@ -122,10 +123,17 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
     ...[-0.32, 0.02, 0.35].flatMap((x, k): Bit[] => [{ g: new THREE.CylinderGeometry(0.16, 0.12, 0.11, 12, 1, true).translate(x, 0.895, 0.62), c: hex(0xa07a44) }, ...laid(fruit((['orange', 'lime', 'apple'] as const)[k]!, 11 + k, 0.15, k === 1 ? 0.034 : 0.04, 2), x, 0.945, 0.62)])],
   // a carrying pole over one shoulder, a little bent by what hangs from its two ends: greens in front, oranges behind
   pole: () => [
-    ...[-3, -2, -1, 0, 1, 2].map((i): Bit => ({ g: rod(.017, 0, -bow(i * .26), i * .26, 0, -bow((i + 1) * .26), (i + 1) * .26, 6), c: POLE })),
+    { g: stave(), c: POLE, rough: .48 },
     ...[-0.74, 0.74].flatMap((z): Bit[] => [
+      { g: new THREE.CircleGeometry(.021, 10).scale(1, .63, 1).translate(0, -bow(.78), Math.sign(z) * .78), c: hex(0x754425) },
+      ...[-.013, 0, .013].map((off): Bit => ({
+        g: new THREE.TorusGeometry(.0195, .0074, 4, 10).scale(1.15, .87, 1).translate(0, -bow(z + off), z + off),
+        c: hex(off ? 0x432c1c : 0x92542d), rough: .89,
+      })),
       ...[0, 1, 2].map((i): Bit => { const a = (i / 3) * Math.PI * 2 + 0.4; return { g: rod(ROPE, 0, -0.03, z, Math.sin(a) * 0.2, -0.72, z + Math.cos(a) * 0.2, 4), c: hex(0x33281a) }; }),
-      { g: new THREE.CylinderGeometry(0.215, 0.15, 0.2, 14, 1).translate(0, -0.8, z), c: hex(0xa07a44) }, { g: new THREE.TorusGeometry(0.213, 0.014, 5, 16).rotateX(Math.PI / 2).translate(0, -0.7, z), c: hex(0x8a6436) },
+      { g: basket(z > 0 ? 11 : 47).translate(0, 0, z), c: CANE, rough: .84 },
+      { g: new THREE.CylinderGeometry(.16, .15, .018, 20).translate(0, -.893, z), c: hex(0x56371b) },
+      { g: new THREE.TorusGeometry(.213, .014, 5, 24).rotateX(Math.PI / 2).translate(0, -.7, z), c: hex(0x815126) },
       { g: new THREE.CircleGeometry(0.205, 14).rotateX(-Math.PI / 2).translate(0, -0.696, z), c: hex(z > 0 ? 0x1c2a12 : 0x3a1c08) },
       ...(z > 0 ? [[0, 0], [0.12, 0.03], [-0.05, 0.12], [-0.12, -0.03], [0.04, -0.12]].flatMap(([x, d], i) => laid(greens(i + 1, 0.115), x!, i ? -0.725 : -0.69, z + d!, 0.8)) : laid(fruit('orange', 2, 0.205, 0.042), 0, -0.71, z)),
     ]),
