@@ -35,6 +35,19 @@ it('uses different contacts on cloth, plate, a raised baton and a machine', asyn
   expect(RECORDED.blade_air?.[0]).toBe('sword-swing');
 });
 
+it('lets a human fall with cloth and equipment while a machine spins down', async () => {
+  const { r, heard, guard, drone } = await stage();
+  const down = (foe: typeof guard, cause: 'hero' | 'gave_up' | 'lost') =>
+    r.fight.emit({ type: 'kill', foe, cause, credited: cause === 'hero', xp: 0 });
+  down(guard, 'hero');
+  down(drone, 'hero');
+  down(guard, 'gave_up');
+  down(drone, 'lost');
+  expect(heard.map(h => h.id)).toEqual(['body_fall', 'enemy_die']);
+  expect(heard[0].opts.pos).toEqual(guard.pos);
+  expect(heard[1].opts.pos).toEqual(drone.pos);
+});
+
 it('starts the sleeve on the leading side and carries the edge to the opposite side, reversed on the back cut', async () => {
   const { r, heard } = await stage();
   r.hero.facing = 0;

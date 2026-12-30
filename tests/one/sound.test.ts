@@ -16,6 +16,12 @@ import { BEATS, LAYERS, MOMENTS, NAMES, OneSound } from '../../src/one/sound';
 /** (the first film went with the page of its own) */ const M1 = ALL.filter((b) => b.id !== 'c1');
 const quiet = () => ({ play: vi.fn(), into: () => null });
 describe('what one hears in the first mission', () => {
+  it('hears the weight on a guard’s safety line apart from releasing the hook', () => {
+    const e = quiet(), one = new OneSound(e), pos = { x: 8, y: 249, z: 4 };
+    one.sound('line-tight', pos);
+    one.sound('grapple_release', pos);
+    expect(e.play.mock.calls).toEqual([['line_catch', { pos }], ['grapple_release', { pos }]]);
+  });
   it('knows every beat, and every beat of the list only', () => { expect(Object.keys(BEATS).sort()).toEqual(M1.map((b) => b.id).sort()); });
   it('has drums for the ten and for nobody else, and a violin from the moment Zhen lands until the defeat', () => {
     const one = new OneSound(quiet()), with_ = (l: 'drums' | 'violin') => M1.filter((b) => { one.beat(b.id); return one.want[l] > 0; }).map((b) => b.id);

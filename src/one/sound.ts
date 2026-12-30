@@ -57,7 +57,7 @@ export const MOMENTS: Readonly<Record<string, readonly [Mix, secs: number]>> = {
 };
 /** one-off sounds: how loud, what moment comes with it, and what stands in until it has a file of its own */
 const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId; /** cut to a film: always at the same pitch and level, and it fades when the next beat begins, so that it ends with a scene he skips */ film?: true }>> = {
-  clack: { till: 'grapple_hit' }, 'line-tight': { till: 'grapple_release' }, 'car-stop': { till: 'monorail_pass' }, 'car-go': { till: 'lever' }, plank: { till: 'hit_metal' }, pylon: { till: 'cablecar' }, hatch: { till: 'door' }, bucket: { till: 'hit_metal' },
+  clack: { till: 'grapple_hit' }, 'line-tight': { till: 'line_catch' }, 'car-stop': { till: 'monorail_pass' }, 'car-go': { till: 'lever' }, plank: { till: 'hit_metal' }, pylon: { till: 'cablecar' }, hatch: { till: 'door' }, bucket: { till: 'hit_metal' },
   duel_breath: {}, duel_touch: {}, duel_roll: {}, duel_point: {}, reel: { till: 'grapple_zip' }, 'sign-fall': { gain: 0.6, till: 'wall_fall' }, stall: { till: 'block_fall' }, boots: {},
   'lights-out': { with: 'hum-stops', till: 'blackout_down' }, bulb: { till: 'neon_buzz' }, 'lamps-on': { with: 'hum-back', till: 'blackout_up' }, grille: { till: 'wall_fall' },
   // (mission 4: three knocks from inside, and eighty-eight people clap, for a long time)

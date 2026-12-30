@@ -233,9 +233,20 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ dur: 0.5, a: 0.06, peak: 0.35, color: 'p', type: 'bandpass', f: 900, f2: 4200, q: 2.2 });
   } },
   grapple_release: { g: 0.5, sp: 1, fn: (s) => {
-    click(s, 0, 4200, 0.35, 0.015);
-    s.tone({ f: 1300, f2: 450, dur: 0.18, peak: 0.05, w: 'sawtooth' });
-    s.noise({ dur: 0.18, peak: 0.12, type: 'bandpass', f: 3000, f2: 1200, q: 3 });
+    // Pawl opens, then the line pays back through the guide.
+    click(s, 0, 4200, .42, .022);
+    s.ring({ f: rand(1400, 1700), r: [1, 2.67], dur: .083, peak: .065 });
+    s.noise({ t: .01, dur: .18, a: .022, peak: .26, f: 3000, f2: 870, q: .89, lin: true });
+  } },
+  line_catch: { g: .81, sp: 1.6, ref: 7, fn: s => {
+    // The hook loads first. Weight reaches the deck through the rail,
+    // and the last stretch of cable vibrates against the ferrule.
+    transient(s, 0, .43, 2000);
+    s.ring({ f: rand(870, 1020), r: [1, 2.72, 4.45], dur: .15, peak: .105 });
+    thump(s, .009, rand(128, 162), 46, .24, .65);
+    s.noise({ t: .012, dur: .16, a: .012, peak: .42, color: 'p', f: 920, f2: 350, q: .8 });
+    s.ring({ t: .016, f: rand(195, 236), r: [1, 2.05, 3.21], dur: .38, peak: .115, tilt: 1.2 });
+    click(s, rand(.048, .085), 1800, .23, .033);
   } },
   umbrella_open: { g: 0.6, sp: 0.8, fn: (s) => {
     s.noise({ dur: 0.3, a: 0.02, peak: 0.5, color: 'p', type: 'lowpass', f: 400, f2: 2800, f3: 700, sw: 0.25, q: 1.2 });
@@ -373,10 +384,14 @@ export const RECIPES: Record<SfxId, Recipe> = {
     if (chance(0.3)) s.tone({ t: 0.02, f: 3800, f2: 1900, dur: 0.25, peak: 0.03 }); // ricochet
   } },
   crit: { g: 0.75, sp: 0.6, duck: 0.25, fn: (s) => {
-    shimmer(s, 0, 0.12, rand(2000, 2200));
-    s.tone({ f: 2000, f2: 4200, dur: 0.25, peak: 0.05, w: 'triangle' });
-    thump(s, 0, 70, 30, 0.3, 0.7);
-    transient(s, 0, 0.4, 5000);
+    // A grip giving out. The brief double crack can still be picked
+    // out over a sword hit, even on speakers with very little bass.
+    transient(s, 0, .46, 2800);
+    thump(s, .004, 152, 41, .29, .82);
+    s.noise({ t: .007, dur: .17, a: .01, peak: .57, f: 1350, f2: 360, q: .81 });
+    const off = rand(.038, .064);
+    transient(s, off, .31, 1900);
+    s.ring({ t: off, f: rand(1110, 1270), r: [1, 2.74, 4.62], dur: .23, peak: .104 });
   } },
 
   // ---- ranged
@@ -468,11 +483,26 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ t: 0.08, dur: 0.28, peak: 0.3, color: 'b', type: 'lowpass', f: 700 });
     s.fm({ f: 620, f2: 75, ratio: 1.5, idx: 4, dur: 0.55, peak: 0.06, w: 'sawtooth' }); // cyber death warble
   } },
+  body_fall: { g: .72, sp: 1.8, fn: s => {
+    // Clothing slides, then a knee and shoulder take the weight in turn.
+    const knee = rand(.09, .14), shoulder = knee + rand(.12, .17);
+    s.noise({ dur: shoulder + .07, a: .036, peak: .37, color: 'p', f: 1800, f2: 490, q: .78, lin: true });
+    thump(s, knee, 147, 64, .145, .48);
+    s.noise({ t: knee, dur: .14, peak: .49, type: 'lowpass', f: 1700, f2: 340 });
+    thump(s, shoulder, 108, 41, .24, .79);
+    s.noise({ t: shoulder, dur: .21, peak: .53, type: 'lowpass', f: 1120, f2: 340 });
+    click(s, shoulder + .039, 1570, .29, .065);
+  } },
   // ---- warnings. Placeholders. Each is known by its shape and not only its pitch, starts at once, and is over
   // inside the shortest wind-up (0.5 s) so the blow itself is heard apart.
-  tell_arc: { g: 1.5, sp: 0.4, ref: 9, fn: (s) => { // a blade drawn back: one rising scrape
-    s.noise({ dur: 0.34, a: 0.2, peak: 0.5, type: 'bandpass', f: 1500, f2: 4600, q: 5 });
-    s.tone({ f: 420, f2: 840, dur: 0.32, a: 0.16, peak: 0.09, w: 'triangle' });
+  tell_arc: { g: 1.5, sp: 0.4, ref: 9, fn: (s) => {
+    // Same rising scrape for every wind-up. The grip catches first,
+    // then the sleeve and the broad hiss of a blade drawn back.
+    click(s, 0, rand(1100, 1500), .28, .036);
+    s.noise({ dur: .25, a: .036, peak: .38, color: 'p', f: 390, f2: 970, q: .73, lin: true });
+    s.noise({ t: .021, dur: .31, a: .164, peak: .26, f: 1100, f2: 4400, q: 1.1, lin: true });
+    s.noise({ t: .045, dur: .26, a: .154, peak: .22, color: 'c', f: 1460, f2: 3580, q: 1.6 });
+    s.ring({ t: .16, f: rand(960, 1060), r: [1, 2.84], a: .022, dur: .18, peak: .052 });
   } },
   tell_ring: { g: 1, sp: 0.3, ref: 12, fn: (s) => { // a weight lifted: low, climbing, shaking
     // (and once more at 800 Hz: a phone has no low notes, and under the music they are covered)

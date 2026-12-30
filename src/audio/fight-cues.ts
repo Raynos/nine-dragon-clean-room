@@ -84,7 +84,13 @@ export function fightCues(fight: Fight, out: Speaker): void {
       }
       case 'wake': { const f = fight.foes.find((x) => x.den === e.den && x.awake); at('enemy_alert', f?.chest); break; }
       case 'rise': at('jiangshi_groan', e.foe.pos); break;
-      case 'kill': at('enemy_die', e.foe.pos); break;
+      case 'kill': {
+        if (e.cause === 'lost' || e.cause === 'gave_up') break;
+        const surface = struckSurface(e.foe);
+        if (surface === 'machine') at('enemy_die', e.foe.pos);
+        else at('body_fall', e.foe.pos, { pitch: surface === 'plate' ? .84 : 1, volume: surface === 'plate' ? 1 : .81 });
+        break;
+      }
       case 'stagger': {
         // The contact is heard on the hit. The buckling suit follows it.
         const family: string = e.foe.kind.family;
