@@ -180,7 +180,7 @@ export const BODY_TINT = 0.76;
  * equally bright). A body that has it says so: `userData.tone` of its skin mesh */
 export const BARE_TONE: readonly [number, number, number] = [1, 0.9, 0.79];
 
-export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, glove?: readonly number[] | null) {
+export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, glove?: readonly number[] | null, joint = B.rig.finger) {
   const rig = B.rig, sx = SX[side], hb = rig.id['hand' + side], hq = rig.restQ[hb], hp = rig.restPos[hb];
   const hs = rig.m.hand / 0.189, tone = B.skinTone;
   const m0 = g.mark();
@@ -232,7 +232,7 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, g
   wristNormals(g, m0.v, nuP, wr);
   for (let f = 0; f < 5; f++) {
     const mf = g.mark();
-    const b0 = rig.finger(side, f, 0), { pos: base, q, d: dir } = fingerRest(f, sx, hs, hp, hq);
+    const b0 = joint(side, f, 0), { pos: base, q, d: dir } = fingerRest(f, sx, hs, hp, hq);
     const L = HAND.len[f].map((l) => l * hs), r0 = HAND.rad[f] * hs * (f === 0 ? 1.13 : 1.06);
     const total = L[0] + L[1] + L[2];
     const ts: number[] = [-0.018 * hs, -0.009 * hs, 0, 0.007 * hs];
@@ -269,7 +269,7 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, g
       skin: (r, _i, _a, _p, o) => {
         const t = r.s!, w = 0.005 * hs;
         const a = ss(L[0] - w, L[0] + w, t), b = ss(L[0] + L[1] - w, L[0] + L[1] + w, t);
-        o.add(b0, 1 - a).add(rig.finger(side, f, 1), a * (1 - b)).add(rig.finger(side, f, 2), b);
+        o.add(b0, 1 - a).add(joint(side, f, 1), a * (1 - b)).add(joint(side, f, 2), b);
         // The skin bridging thumb and index rides the palm until the first joint.
         const web = f === 0 ? ss(0.05, 0.84, -sx * Math.sin(_a)) : 0;
         o.mix(hb, 1 - (f === 0 ? ss(0, (0.013 + 0.022 * web) * hs, t) : ss(-0.012 * hs, 0.004 * hs, t)));

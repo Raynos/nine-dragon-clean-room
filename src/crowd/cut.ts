@@ -20,6 +20,7 @@ import { LOOKS, type LookId, type LookSpec } from '../town/looks';
 import { ornaments, portrait } from '../town/portrait';
 import { tailor, type Order } from '../town/tailor';
 import { farFigure } from './figure';
+import { fingers } from './knuckles';
 import { herOwn, openCoat } from './her';
 import { drawIn, looseTrousers, overSeam } from './loose';
 import { INNER, plainClothes, tiedApron, type Plain } from './near';
@@ -52,7 +53,11 @@ export function wanted(slot: number): Wanted {
 /** all of one person, in one geometry */
 function whole(rig: Rig, o: Wanted, head: Geo): Cut {
   const B = makeBody(rig, resolveParams(o.params, o.seed), o.hers ? 0.72 : TIERS.npc.q), g = new Geo(), W: wear.Wardrobe = { B, gear: g, cloth: new ClothGeo(), sim: new ClothSim(), sheets: [], out: o.outfit, resident: true };
-  for (const side of ['L', 'R'] as const) { buildHand(g, B, side); buildLimb(g, B, 'arm', side, o.plain ? (o.plain.cut === 'singlet' ? 0 : Math.min(1.8, (o.plain.sleeve ?? 0.66) - 0.14)) : Math.min(1.8, o.outfit.coat.sleeve - 0.1), 2); }
+  const joints = fingers(rig);
+  for (const side of ['L', 'R'] as const) {
+    buildHand(g, B, side, MAT.skin, null, joints);
+    buildLimb(g, B, 'arm', side, o.plain ? (o.plain.cut === 'singlet' ? 0 : Math.min(1.8, (o.plain.sleeve ?? 0.66) - 0.14)) : Math.min(1.8, o.outfit.coat.sleeve - 0.1), 2);
+  }
   if (o.plain) {
     plainClothes(W, o.seed % 97, o.plain); wear.boots(W); ornaments(W, o.look, o.variation);
     if (o.outfit.hat) { const from = g.mark(); wear.hat(W); rightWay(g, from, B.q); }

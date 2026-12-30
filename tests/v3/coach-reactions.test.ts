@@ -2,20 +2,21 @@ import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { Body, Bones } from '../../src/crowd/body';
 import { make } from '../../src/crowd/cut';
+import { fingers } from '../../src/crowd/knuckles';
 import { nightRoster } from '../../src/crowd/wardrobe';
 import { MAT } from '../../src/hero/geo';
-import { HAND } from '../../src/hero/skeleton';
+import { fingerRest, HAND } from '../../src/hero/skeleton';
 import { Bracing } from '../../src/one/coach-pose';
 
 async function rider(index: number, name: string, pose: Body['pose']) {
   const o = { ...nightRoster().find(v => v.key === name)!, figure: undefined };
-  const cast = await make(o), get = () => {
-    const b = new Body(o, cast, new Bones(64, 1), 0, new THREE.Texture(), new THREE.MeshBasicMaterial());
+  const cast = await make(o), bones = new Bones(64, 1), get = (skin: Bones) => {
+    const b = new Body(o, cast, skin, 0, new THREE.Texture(), new THREE.MeshBasicMaterial());
     b.pose = pose;
     if (!index) { b.job = 'sit'; b.st.seat = .45; }
     return b;
   };
-  const body = get(), usual = get(), car = new Bracing(), facing = index ? 0 : Math.PI / 2;
+  const body = get(bones), usual = get(new Bones(64, 1)), car = new Bracing(), facing = index ? 0 : Math.PI / 2;
   const after = car.pose(index, { facing }), { doll: d, rig: { id } } = body;
   const tick = (t: number | null, swing = 0) => {
     car.tick(1 / 60, swing, t, null);
@@ -24,11 +25,42 @@ async function rider(index: number, name: string, pose: Body['pose']) {
     for (const i of [id.footL, id.footR]) expect(d.wp[i].distanceTo(usual.doll.wp[i])).toBeLessThan(1e-6);
   };
   for (let i = 0; i < 60; i++) tick(null);
-  return { tick, usual: usual.doll, d, id, cut: cast.body };
+  return { tick, usual: usual.doll, d, id, cut: cast.body, bones };
 }
 
+function move(m: Float32Array, joint: number, p: THREE.Vector3) {
+  const a = 12 * joint, row = (n: number) => m[n] * p.x + m[n + 1] * p.y + m[n + 2] * p.z + m[n + 3];
+  return new THREE.Vector3(row(a), row(a + 4), row(a + 8));
+}
+
+it('curls the little finger round its own joint without stretching it across the strap', async () => {
+  const { cut, bones, tick } = await rider(6, 'porter 8', 'strap');
+  const { idx, pos, mat, weights, uv1 } = cut, m = bones.data;
+  const finger = (v: number) => pos[v * 3] < 0 && mat[v] === MAT.skin && uv1[2 * v] < -.9;
+  const rest = (v: number) => new THREE.Vector3().fromArray(pos, 3 * v);
+  const surface = (v: number) => {
+    const p = rest(v), now = new THREE.Vector3();
+    for (let i = v * 4; i < v * 4 + 4; i++) {
+      if (weights[i]) now.addScaledVector(move(m, cut.bones[i], p), weights[i]);
+    }
+    return now;
+  };
+  const edges: [number, number][] = [];
+  for (let i = 0; i < idx.length; i += 3) for (let j = 0; j < 3; j++) {
+    const a = idx[i + j], b = idx[i + (j + 1) % 3];
+    if (a < b && finger(a) && finger(b)) edges.push([a, b]);
+  }
+  expect(edges.length).toBeGreaterThan(700);
+  for (let f = 0; f <= 72; f++) {
+    tick(f / 60);
+    if (f % 18) continue;
+    const strain = edges.map(([a, b]) => surface(a).distanceTo(surface(b)) - rest(a).distanceTo(rest(b)));
+    expect(Math.max(...strain)).toBeLessThan(.006);
+  }
+});
+
 it('takes up the strap under the porter’s palm without pulling his feet out of place', async () => {
-  const { tick, d, id, cut } = await rider(6, 'porter 8', 'strap');
+  const { tick, d, id, cut, bones } = await rider(6, 'porter 8', 'strap');
   // The strip's centre seam goes over the shoulder and down his back.
   const seam: THREE.Vector3[] = [];
   for (let i = 0; i < cut.mat.length; i++) {
@@ -38,11 +70,13 @@ it('takes up the strap under the porter’s palm without pulling his feet out of
   }
   const palm = () => d.wp[id.handR].clone().lerp(d.wp[d.rig.finger('R', 2, 0)], .68)
     .sub(d.wp[id.chest]).applyQuaternion(d.wq[id.chest].clone().invert()).add(d.rig.restPos[id.chest]);
-  // The last phalanx shares a joint with the middle one on a resident.
+  // Measure the actual distal phalanx, including its last bend on the skin.
+  const joint = fingers(d.rig);
   const pad = (finger: number) => {
-    const at = d.rig.finger('R', finger, 1), [, middle, last] = HAND.len[finger];
-    return new THREE.Vector3(0, (middle + .64 * last) * d.rig.m.hand / .189, 0)
-      .applyQuaternion(d.wq[at]).add(d.wp[at])
+    const [first, middle, last] = HAND.len[finger], scale = d.rig.m.hand / .189;
+    const p = fingerRest(finger, -1, scale, d.rig.restPos[id.handR], d.rig.restQ[id.handR]);
+    p.pos.addScaledVector(p.d, (first + middle + .64 * last) * scale);
+    return move(bones.data, joint('R', finger, 2), p.pos)
       .sub(d.wp[id.chest]).applyQuaternion(d.wq[id.chest].clone().invert()).add(d.rig.restPos[id.chest]);
   };
   const low = palm();

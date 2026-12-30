@@ -26,6 +26,7 @@ import { clothed } from './cloth';
 import { placed } from '../look/before';
 import { endless } from '../core/ends';
 import { Feeling } from './feeling';
+import { Knuckles } from './knuckles';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** s from one job to the next */
@@ -154,6 +155,7 @@ export class Body {
   private readonly own: boolean; private readonly habit: number;
   private readonly near: THREE.Mesh; private readonly far: THREE.Mesh; private readonly small: THREE.Mesh;
   readonly doll: Doll;
+  private readonly fingers: Knuckles;
   readonly rig: Rig; readonly anim: Animator; /** a finished head in place of their own */ head: TrueHead | null = null; private readonly skull: readonly [number, number]; private readonly inverse: THREE.Quaternion[];
   private readonly colour: THREE.BufferAttribute; private readonly dyes: Float32Array;
   private plain = false; private now: Job | null = null; private full = 0; private t: number; private readonly haste: number;
@@ -163,6 +165,7 @@ export class Body {
     const p = resolveParams(o.params, o.seed), rig = (this.rig = buildRig(p, o.outfit.boots.sole, false)), b = c.body;
     this.look = o.look; this.key = o.key; this.own = o.arms !== undefined; this.habit = (row * 0.618 + 0.13) % 1; this.t = row * 7.31; this.haste = 0.86 + ((row * 0.618) % 1) * 0.3; this.doll = new Doll(rig); this.inverse = rig.restQ.map((q) => q.clone().invert());
     this.anim = new Animator(rig, sockets(rig), o.seed, c.lidClose);
+    this.fingers = new Knuckles(rig);
     this.anim.armOut = armRoom(o.outfit) * (o.arms ?? 1); this.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26)); this.anim.street = mannerOf(o.seed, p.age);
     this.skull = b.head; this.colour = new THREE.BufferAttribute(b.col, 4); this.dyes = b.dye;
     const f = (a: Float32Array | Uint16Array, n: number): THREE.BufferAttribute => new THREE.BufferAttribute(a, n);
@@ -252,6 +255,7 @@ export class Body {
       _v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]);
       bones.set(row, i, _q, _v.x, _v.y, _v.z);
     }
+    this.fingers.lay(bones, row, doll, this.inverse);
   }
   /** Look up from the work without moving either hand. Aim from this frame's
    *  bent head, then use the eyes for the remainder (§8.1). */
