@@ -518,15 +518,40 @@ export const FULL = 0.1;
  *  middle of their light, their colour and their bones: nothing shows the line, and with the arm raised neither leaves the other. `near`: how far from the other piece (m) */
 function sewn(W: Wardrobe, sleeve: { v: number; i: number }, side: 1 | -1, near = 0.024): void {
   const { gear: g, coat } = W, s = W.B.s, M = W.B.rig.m; if (!coat) return;
-  const old = { pos: g.pos.slice(), nrm: g.nrm.slice(), col: g.col.slice(), si: g.si.slice(), sw: g.sw.slice() }, coatEnd = coat.base + (coat.nu + 1) * coat.rows, coatIdx = [coat.base, coatEnd] as const;
+  const old = { pos: g.pos, nrm: g.nrm.slice(), col: g.col.slice(), si: g.si.slice(), sw: g.sw.slice() }, coatEnd = coat.base + (coat.nu + 1) * coat.rows, coatIdx = [coat.base, coatEnd] as const;
   const at = (v: number, out: Vector3): Vector3 => out.fromArray(old.pos, v * 3), here = (v: number): boolean => old.pos[v * 3] * side > M.sw - 0.09 * s && old.pos[v * 3 + 1] > M.shY - 0.2 * s;
-  const tris = (from: number, to: number): number[] => { const out: number[] = []; for (let i = 0; i < g.idx.length; i += 3) { const a = g.idx[i]; if (a >= from && a < to && (here(a) || here(g.idx[i + 1]) || here(g.idx[i + 2]))) out.push(i); } return out; };
-  const T = new Triangle(), P = new Vector3(), Q = new Vector3(), best = new Vector3(), bary = new Vector3(), N1 = new Vector3(), N2 = new Vector3();
+  // Nearby triangles keep their original order. A shrinking box
+  // around each query rejects those too far to replace the nearest.
+  const tris = (from: number, to: number): number[] => {
+    const out: number[] = [], p = g.pos;
+    for (let i = 0; i < g.idx.length; i += 3) {
+      const v = g.idx[i], w = g.idx[i + 1], t = g.idx[i + 2];
+      if (v < from || v >= to || !(here(v) || here(w) || here(t))) continue;
+      const a = 3 * v, b = 3 * w, c = 3 * t;
+      out.push(i, Math.min(p[a], p[b], p[c]), Math.max(p[a], p[b], p[c]),
+        Math.min(p[a + 1], p[b + 1], p[c + 1]), Math.max(p[a + 1], p[b + 1], p[c + 1]),
+        Math.min(p[a + 2], p[b + 2], p[c + 2]), Math.max(p[a + 2], p[b + 2], p[c + 2]));
+    }
+    return out;
+  };
+  const T = new Triangle(), P = new Vector3(), Q = new Vector3(), bary = new Vector3(), N1 = new Vector3(), N2 = new Vector3();
   const meet = (from: number, to: number, other: readonly number[]): void => {
     for (let v = from; v < to; v++) {
-      if (!here(v)) continue; at(v, P); let d = 1e9, hit = -1;
-      for (const i of other) { at(g.idx[i], T.a); at(g.idx[i + 1], T.b); at(g.idx[i + 2], T.c); T.closestPointToPoint(P, Q); const e = Q.distanceTo(P); if (e < d) { d = e; hit = i; best.copy(Q); T.getBarycoord(Q, bary); } }
-      if (hit < 0 || d > 3 * near * s) continue;
+      if (!here(v)) continue;
+      // At 1.8 widths even a perfectly aligned pair blends by under
+      // two percent, below the threshold used for an actual stitch.
+      at(v, P); let d = 1.8 * near * s, hit = -1;
+      for (let j = 0; j < other.length; j += 7) {
+        if (P.x < other[j + 1] - d || P.x > other[j + 2] + d ||
+            P.y < other[j + 3] - d || P.y > other[j + 4] + d ||
+            P.z < other[j + 5] - d || P.z > other[j + 6] + d) continue;
+        const i = other[j];
+        at(g.idx[i], T.a); at(g.idx[i + 1], T.b); at(g.idx[i + 2], T.c);
+        T.closestPointToPoint(P, Q);
+        const e = Q.distanceTo(P);
+        if (e < d) { d = e; hit = i; T.getBarycoord(Q, bary); }
+      }
+      if (hit < 0) continue;
       const c = [g.idx[hit], g.idx[hit + 1], g.idx[hit + 2]], b = [bary.x, bary.y, bary.z]; N2.set(0, 0, 0); for (let j = 0; j < 3; j++) N2.addScaledVector(Q.fromArray(old.nrm, c[j] * 3), b[j]);
       N2.normalize(); N1.fromArray(old.nrm, v * 3); /* (under the arm they face one another: there each keeps its own) */ const k = 0.5 * Math.exp(-((d / (near * s)) ** 2)) * ss(0.25, 0.7, N1.dot(N2)); if (k < 0.02) continue; g.setNormal(v, N1.lerp(N2, k).normalize());
       for (let j = 0; j < 4; j++) g.col[v * 4 + j] = lerp(old.col[v * 4 + j], b[0] * old.col[c[0] * 4 + j] + b[1] * old.col[c[1] * 4 + j] + b[2] * old.col[c[2] * 4 + j], k);
