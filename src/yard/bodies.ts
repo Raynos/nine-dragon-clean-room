@@ -28,7 +28,7 @@ import { HIM } from '../hero/him';
 import { GANG, type GangKind, type GangRole } from '../hero/gang';
 import { create, creating, type CreateOptions, type Hero, type Who } from '../hero/hero';
 import type { Tier } from '../hero/params';
-import type { FallWay, HeroActionName, HeroState } from '../hero/state';
+import type { FallWay, HeroActionName, HeroState, SwordSpace } from '../hero/state';
 import { M } from '../metrics';
 import { TIPS } from './fire';
 import type { Parts } from './parts';
@@ -72,7 +72,20 @@ export class HeroBody {
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private hurt = Infinity; private from = 0; private power = 0; private wards = 0; private lain = 0;
   private readonly near = new Vector3(); private readonly far = new Vector3();
-  private readonly room = { left:0, right:0, front:0, overLeft:false, overRight:false, overFront:false, nx:0, nz:0, gap:Infinity };
+  private readonly room: SwordSpace = { left:0, right:0, front:0, overLeft:false, overRight:false, overFront:false, nx:0, nz:0, gap:Infinity };
+  // The whole blade can run through a narrow post between the shoulder
+  // probes while the grip and the tip each look clear. Check the carried
+  // sword along its actual length after the walk and turn have blended.
+  private readonly point = (palm: Vec, dir: Vec, length: number): void => {
+    const { facing, pos:p } = this.st, c = Math.cos(facing), s = Math.sin(facing);
+    const h = this.fight.phys.cast(p.x+c*palm.x+s*palm.z,p.y+palm.y,p.z+c*palm.z-s*palm.x,
+      c*dir.x+s*dir.z,dir.y,c*dir.z-s*dir.x,length+.016);
+    if (!h || h.t<.002 || Math.abs(h.ny)>.01) return;
+    const nx = s*h.nz-c*h.nx, nz = -s*h.nx-c*h.nz;
+    this.room.nx = nx;
+    this.room.nz = nz;
+    this.room.gap = (palm.x+dir.x*h.t)*nx+(palm.z+dir.z*h.t)*nz-.017;
+  };
   private recover = 0;
   /** Room on either side while the sword is out, including the return
    * to rest after a draw cut. While walking, only check it if the guard
@@ -83,11 +96,17 @@ export class HeroBody {
       // Return to guard takes longer than the move's input lockout.
       this.recover = a.weapon === 'jian' && !a.kill && !a.grab && (a.move.wide || a.move.id === 'thrust') ? .72 : 0;
     } else if (this.recover > 0) this.recover -= dt;
-    if ((this.recover <= 0 && !st.guardRoom) || !st.armed || !st.travelling || (!a && (st.action || st.clip))) return;
-    const c = Math.cos(st.facing), s = Math.sin(st.facing), p = st.pos, y = p.y+.96+M.bodySkin;
+    if (!st.armed || !st.travelling || (!a && (st.action || st.clip))) return;
     const room = this.room;
+    room.edge = !a && this.recover<=0 && st.grounded && !st.blow && !st.load && !st.pole && !fight.fighting ? this.point : undefined;
     room.overLeft = room.overRight = room.overFront = false;
     room.gap = Infinity;
+    if (this.recover<=0 && !st.guardRoom) {
+      if (!room.edge) return;
+      room.left = room.right = room.front = Infinity;
+      return room;
+    }
+    const c = Math.cos(st.facing), s = Math.sin(st.facing), p = st.pos, y = p.y+.96+M.bodySkin;
     // On a slant, a box of reach in body space fits only up to the
     // corner touching the face. At a shallow angle a ray can miss the
     // wall entirely. Keep the actual plane to check the long point.
@@ -117,7 +136,7 @@ export class HeroBody {
     const h = fight.phys.cast(p.x,y,p.z,s,0,c,2.14);
     room.front = h && h.t>.1 ? Math.max(.213,face(h,true)-.011) : Infinity;
     if (h) room.overFront = !fight.phys.cast(p.x,y+.22,p.z,s,0,c,h.t+.04);
-    return room.front !== Infinity || room.left !== Infinity || room.right !== Infinity ? room : undefined;
+    return room.edge || room.front !== Infinity || room.left !== Infinity || room.right !== Infinity ? room : undefined;
   }
   /** Bring the blade inside before it reaches a wall or a counter.
    * Probe at knuckle height on the right and allow part of the stride

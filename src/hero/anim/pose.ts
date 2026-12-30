@@ -438,6 +438,7 @@ export class Solver {
     const a = id.armR, f = id.foreR, h = id.handR;
     const grip = _a.copy(this.gripAt.R).applyQuaternion(wq[h]).add(wp[h]);
     const from = _c.set(0,1,0).applyQuaternion(this.gripLocal.R).applyQuaternion(wq[h]);
+    room.edge?.(grip,from,blade);
     const { nx, nz, gap } = room;
     const over = (x: number,z: number) => ((grip.x+blade*x)*nx+(grip.z+blade*z)*nz-gap)/blade;
     if (over(from.x,from.z)<0 && wp[h].x < left-.042 && wp[h].x > .042-right && grip.z < front-.076 && grip.z+blade*from.z < front

@@ -67,6 +67,33 @@ it.each([1,2,3])('keeps the drawn jian this side of a wall through the stop and 
   }
 });
 
+it.each([1,2,3])('turns his blade cleanly around a post between the shoulder probes (%i ticks)', async ticks => {
+  // Shoulder range misses the near corner when turning out from behind
+  // the brass scope. The hand AND tip can both be clear with the edge
+  // through the post. Follow the entire blade as he steps off.
+  const place = await yard([floor(0),box(0,.75,-.55,.2,.75,.2)]);
+  try {
+    const h = new Hands(place, { x:.15, y:.03, z:.1 }), { hero } = h;
+    const nav = new GridNav(place.phys, { min:{ x:-12, y:-1, z:-10 }, max:{ x:12, y:7, z:6 } });
+    const drawn = new HeroBody(new Fight({ place, hero, nav, level:1, seed:'at the scope' }), 'heroPhone');
+    const palm = new Vector3(), axis = new Vector3();
+    for (let i=-73;i<32;i+=ticks) {
+      h.stick(i>0 ? -1 : 0,i<=-42 ? -1 : 0);
+      for (let j=0;j<ticks;j++) h.tick();
+      drawn.st.armed = true;
+      drawn.draw(ticks*M.tick,hero.pos);
+      const g = drawn.body.sockets.gripR;
+      g.updateWorldMatrix(true,false);
+      palm.setFromMatrixPosition(g.matrixWorld);
+      axis.set(0,(SWORD.blade+SWORD.guard)*drawn.body.body.s,0).applyMatrix4(g.matrixWorld).sub(palm);
+      const length = axis.length(); axis.normalize();
+      const hit = place.phys.cast(palm.x,palm.y,palm.z,axis.x,axis.y,axis.z,length);
+      expect(hit?.t,`tick ${i}`).toBeUndefined();
+    }
+    expect(hero.pos.x).toBeLessThan(-1.5);
+  } finally { place.phys.world.free(); }
+});
+
 it.each([1,2,3])('holds his boots against a blocked rail until the first unblocked step (%i ticks)', async ticks => {
   const { h, hero, drawn, tick } = await course(1.05,0,-2);
   try {
