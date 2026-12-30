@@ -44,15 +44,15 @@ function housing(q: Shell): Shell {
 }
 
 /** Circumference in the xy plane. As the cut comes towards the eye it also turns over the lip and back inside. */
-function rings(g: Green, x: number, y: number, sides: number, dir: 1 | -1) {
+function rings(g: Green, x: number, y: number, sides: number, dir: 1 | -1, aspect = 1, stamped = false) {
   let previous = -1;
   return (radius: number, depth: number, slope: number, finish: Finish, aperture = 0): void => {
     const first = g.points, [r, green, b, rough, metal] = finish;
     const radial = Math.cos(slope), along = Math.sin(slope) * dir;
     for (let i = 0; i < sides; i++) {
       const a = 2 * Math.PI * i / sides, c = Math.cos(a), s = Math.sin(a) * dir;
-      g.point([x + radius * c, y + radius * s, depth * dir], [radial * c, radial * s, along],
-        .5 + c * aperture * .5, .5 + s * aperture * .5, [2, 0, 2 * r], .96, rough, metal, green, b);
+      g.point([x + radius * c, y + aspect * radius * s, depth * dir], [radial * c, radial * s / aspect, along],
+        .5 + c * aperture * .5, .5 + s * aperture * .5, [stamped ? 1 : 2, 0, 2 * r], .96, rough, metal, green, b);
       if (previous < 0) continue;
       const next = (i + 1) % sides;
       g.tri(previous + i, previous + next, first + i);
@@ -60,6 +60,32 @@ function rings(g: Green, x: number, y: number, sides: number, dir: 1 | -1) {
     }
     previous = first;
   };
+}
+
+function faceplate(g: Green): void {
+  const rim = rings(g, 0, 1.276, 40, 1, .657);
+  rim(.174, .182, .05, BRASS);
+  rim(.165, .215, .32, NICKEL);
+  rim(.161, .221, 1.02, NICKEL);
+  rim(.154, .222, 1.54, BRASS);
+  rim(.151, .220, 2.54, IRON);
+  rim(.15, .219, 2.82, IRON);
+  const plate = rings(g, 0, 1.276, 40, 1, .625, true);
+  plate(.159, .219, .34, NICKEL, .159 / .16);
+  plate(.149, .222, Math.PI / 2, NICKEL, .149 / .16);
+  plate(0, .222, Math.PI / 2, NICKEL);
+  for (const side of [-1, 1]) for (const up of [-1, 1]) {
+    const x = .108 * side, y = 1.276 + up * .047, ring = rings(g, x, y, 10, 1);
+    ring(.007, .221, 0, IRON);
+    ring(.007, .224, .47, BRASS);
+    ring(.0053, .225, 1.24, BRASS);
+    ring(0, .225, Math.PI / 2, BRASS);
+    // A screwdriver slot, each head left at a different angle.
+    const angle = side * 1.25 + up * .69, c = Math.cos(angle), s = Math.sin(angle), i = g.points;
+    for (const a of [-.0055, .0055]) for (const b of [-.00088, .00088])
+      g.point([x + c * a - s * b, y + s * a + c * b, .2252], [0, 0, 1], 0, 0, [2, 0, .025], .21, .76, .1, .01, .01);
+    g.tri(i, i + 2, i + 1); g.tri(i + 1, i + 2, i + 3);
+  }
 }
 
 function lens(g: Green, x: number, y: number, z: number, r: number, dir: 1 | -1): void {
@@ -74,6 +100,7 @@ export function telescope(g: Green, props: Pick<Props<'telescope'>, 'corners'>):
   const start = g.triangles, shell = housing(props.corners('telescope')), { index } = shell;
   const first = g.copies(shell, 0, () => 0);
   for (let i = 0; i < index.length; i += 3) g.tri(first + index[i]!, first + index[i + 1]!, first + index[i + 2]!);
+  faceplate(g);
   for (const side of [-1, 1]) {
     const x = side * .0325, ring = rings(g, x, 1.276, 20, 1);
     ring(.031, .214, 0, BRASS);

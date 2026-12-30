@@ -55,3 +55,20 @@ test('the catalogue and the fixed footprint survive a row of turned scopes in on
   const a = original.build(), b = after.build();
   for (const name of Object.keys(a.attributes)) expect(b.attributes[name]!.array).toEqual(a.attributes[name]!.array);
 });
+
+test('the stamped face sits between the housing and eyecups, with its screws outside the glass', () => {
+  const g = new Green();
+  telescope(g, props);
+  const geo = g.build(), { position: p, aTint: t, uv } = geo.attributes;
+  const vs = [...new Set(geo.index!.array)];
+  const plate = vs.filter(i => Math.abs(t!.getX(i) - .5) < .02);
+  expect(plate.length).toBeGreaterThan(80);
+  expect(Math.max(...plate.map(i => p!.getZ(i)))).toBeCloseTo(.222, 4);
+  for (const i of plate) {
+    expect(Math.abs((uv!.getX(i) - .5) * .32 - p!.getX(i))).toBeLessThan(.001);
+    expect(Math.abs((uv!.getY(i) - .5) * .20 + 1.276 - p!.getY(i))).toBeLessThan(.001);
+  }
+  const screws = vs.filter(i => p!.getY(i) > 1.2 && p!.getZ(i) > .224 && p!.getZ(i) < .234 && Math.abs(p!.getX(i)) > .09);
+  expect(screws.length).toBeGreaterThan(36);
+  for (const i of screws) expect(Math.abs(p!.getX(i))).toBeLessThan(.151);
+});
