@@ -21,6 +21,7 @@ import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
 import { rtt } from 'three/tsl';
 import { ExposureClock, response } from './meter';
+import { reflectedStreet, streetNormal } from './light/reflections';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -133,11 +134,12 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
   const tone: Record<string, N> = { exposure: uniform(DARK.exposure), contrast: uniform(DARK.contrast), saturation: uniform(DARK.saturation), corners: uniform(DARK.corners), grain: uniform(DARK.grain), eye: uniform(DARK.eye),
     shadow: uniform(new THREE.Vector3(...DARK.shadow)), light: uniform(new THREE.Vector3(...DARK.light)), time: uniform(0), cap: uniform(0) };
   const steady = o.steady !== false && !o.phone, shade = o.shade !== false && !o.phone;
+  const reflects = steady && shade && (camera as THREE.PerspectiveCamera).isPerspectiveCamera;
   const deep = renderer.reversedDepthBuffer ? { depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) } : {};
   const scenePass: N = pass(scene, camera, steady || shade ? deep : { samples: 4, ...deep });
   let nothing: N = null; const made: N[] = [scenePass];
   if (steady || shade) {
-    const outs: Record<string, N> = { output, ...(steady ? { velocity } : {}), ...(shade ? { normal: packNormalToRGB(normalView) } : {}) }, targets: N = mrt(outs), zero: Record<string, N> = {};
+    const outs: Record<string, N> = { output, ...(steady ? { velocity } : {}), ...(shade ? { normal: reflects ? streetNormal() : packNormalToRGB(normalView) } : {}) }, targets: N = mrt(outs), zero: Record<string, N> = {};
     // glow, rain and steam must not write their own slopes over the wall behind them (bible 1.7)
     for (const k of Object.keys(outs)) if (k !== 'output') { targets.setBlendMode(k, new (THREE as N).BlendMode(THREE.MaterialBlending)); zero[k] = vec4(0); }
     zero.output = output;
@@ -151,6 +153,10 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     const corner: N = ao(depth, sample((u: N) => unpackRGBToNormal(slopes.sample(u))) as N, camera);
     corner.resolutionScale = .5; corner.samples.value = 8; corner.useTemporalFiltering = steady;
     corner.radius.value = 1.1; corner.thickness.value = 1.4; corner.distanceExponent.value = 1.4;
+    if (reflects) {
+      tone.reflections = uniform(1);
+      light = vec4(reflectedStreet(camera as THREE.PerspectiveCamera, light, depth, slopes, tone.reflections), 1);
+    }
     // what glows casts no shade on itself
     made.push(corner); light = vec4(light.rgb.mul(mix(corner.getTextureNode().r, float(1), smoothstep(.6, 2.4, luminance(light.rgb)))), 1);
   }

@@ -8,6 +8,7 @@
 import * as THREE from 'three/webgpu';
 import { abs, attribute, cameraPosition, clamp, color, float, floor, fract, fwidth, hash, luminance, max, min, mix, normalWorldGeometry, positionWorld, select, sign, smoothstep, step, texture, varying, vec2, vec3 } from 'three/tsl';
 import { commonList } from '../../src/look/common';
+import { receiveFilm } from '../../src/look/light/reflections';
 import { bakeNoise } from '../../src/look/noise';
 import { INDOORS } from '../../src/page/pieces';
 import { concrete, facade, oldPaving, roofTop, slabs, streetSlabs, tinRoof, officePane, officeRoom } from './facade';
@@ -37,7 +38,7 @@ export interface Dot {
   /** 1 on the floor of a room behind an open front (its `as` is that of its surface, as out of doors), 0 everywhere else */ indoors: F;
 }
 /** `normal`: as a material's normalNode has it, in the eye's space. What is left out stays as it was */
-export type NearLook = (dot: Dot) => { colour: THREE.Node; normal?: THREE.Node; rough?: THREE.Node; metal?: THREE.Node; /** light it throws back, added to what shines */ shine?: THREE.Node };
+export type NearLook = (dot: Dot) => { colour: THREE.Node; normal?: THREE.Node; rough?: THREE.Node; metal?: THREE.Node; /** standing water, 0–1 */ film?: THREE.Node; /** light it throws back, added to what shines */ shine?: THREE.Node };
 /** `lit`: how strongly all that shines does so, 0 to 1 */
 export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Node, near?: NearLook): THREE.MeshStandardNodeMaterial {
   // (a hair further back than it is: whatever a district lays on the city's own floor, at the same height, lies on top. They fought for every pixel)
@@ -139,5 +140,6 @@ export function cityWalls(palette: readonly number[] | undefined, lit: THREE.Nod
   if (!near) { m.colorNode = c; return m; }
   const made = near({ as, base: c, paint: dye, at: on as unknown as Dot['at'], flat: flat as unknown as Dot['flat'], across: t.z as unknown as F, high, own: floor(t.w.add(0.5)) as unknown as F, stain, patch, runs, close, by, rock: select(as.equal(4), moss.oneMinus().mul(max(max(mouth, masonry), wept).oneMinus()), float(0)) as unknown as F, slab: { own: set.one, joint: set.joint, lean: set.lean } as unknown as Dot['slab'], indoors });
   m.colorNode = made.colour as typeof m.colorNode; if (made.normal) m.normalNode = made.normal as typeof m.normalNode; if (made.rough) m.roughnessNode = made.rough as typeof m.roughnessNode; if (made.metal) m.metalnessNode = made.metal as typeof m.metalnessNode; if (made.shine) m.emissiveNode = ((m.emissiveNode ?? vec3(0)) as unknown as V).add(made.shine as unknown as V) as unknown as V;
+  if (made.film) receiveFilm(m, made.film);
   return m;
 }

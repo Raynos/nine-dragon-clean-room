@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { float } from 'three/tsl';
 import { cityWalls } from '../../pages/city/look';
 import { near } from '../../src/look/near/slot';
+import { filmOf } from '../../src/look/light/reflections';
 import { MADE, ORDER, PICKS } from '../../src/look/near/near';
 import { SCANS } from '../../src/look/scans/scans';
 import { joinMesh } from '../../src/page/cells';
@@ -35,6 +36,8 @@ describe('the near material of the plain city', () => {
   it('can be written out for the graphics chip, with four reads of the scans, fourteen of the two pictures of rock (none beyond 140 m), and one of the sheet of runs', () => {
     const pic = (): THREE.CompressedArrayTexture => new THREE.CompressedArrayTexture([{ data: new Uint8Array(16 * SCANS.length), width: 4, height: 4 }] as never, 4, 4, SCANS.length, THREE.RGBA_BPTC_Format), scans = { nodes: {}, colour: pic(), relief: pic() };
     const sheet = new THREE.DataTexture(new Uint8Array(4), 1, 1); sheet.minFilter = THREE.LinearMipmapLinearFilter; sheet.magFilter = THREE.LinearFilter; const palette = Array.from({ length: 200 }, (_, i) => i * 70000), m = cityWalls(palette, float(1) as never, near({ scans: scans as never, dirt: { streaks: sheet } })), g = new THREE.BoxGeometry(); g.setAttribute('tone', new THREE.BufferAttribute(new Uint8Array(24 * 4), 4, true));
+    expect(filmOf(m)).toBeDefined();
+    expect(filmOf(cityWalls(palette, float(1) as never))).toBeUndefined();
     const text = written(new THREE.Mesh(g, m));
     if (process.env.SHOW) writeFileSync(process.env.SHOW, text);
     expect(text.match(/textureSampleGrad\(/g)?.length).toBe(19); expect(text).toContain('mat3x3');

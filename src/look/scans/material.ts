@@ -23,6 +23,7 @@ import { RAIN_METRES, RAIN_OFFSET } from './runs';
 import streaksUrl from '../painted/streaks.webp?url';
 import { normalWorld } from 'three/tsl';
 import { CALM, everWet, smooth, streaks, water, wetness as howWet } from '../near/wet';
+import { receiveFilm } from '../light/reflections';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -155,8 +156,11 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   const slabs: N = PAVING.reduce((n: N, k) => n.add(step(layer.sub(k).abs(), .25)), float(0)).mul(smoothstep(.02, .1, paint.a));
   const kept = !!extra.damp, soaked = extra.damp?.soaked, 
     /* (what lies level and may get wet at all is never quite dry, whatever the weather: near/wet.ts. By its paint alone, .4 on most paving, one dot in a hundred held water) */ rain: N = kept ? paint.a : max(paint.a.mul(sky.wet), everWet().mul(max(smoothstep(.2, .38, paint.a), slabs)).mul(level));
-  const { pool } = water({ much: rain, slow: n1.r, fine: n2.r, high: colour.a, level });
-  const film: N = rain.mul(mix(n2.b.mul(.25).add(.45).add(damp.mul(.35)), float(1), level));
+  // The market used to ignore passing showers. Its paving is washed before
+  // opening and retains water in the low spots long after the crowns dry.
+  const puddles = extra.damp?.stone ? max(rain, slabs.mul(clamp(paint.a.add(.48).add(sky.wet.mul(.32)), 0, 1))) : rain;
+  const { pool } = water({ much: puddles, slow: n1.r, fine: n2.r, high: colour.a, level });
+  const film: N = mix(rain, puddles, level).mul(mix(n2.b.mul(.25).add(.45).add(damp.mul(.35)), float(1), level));
 
   // rust breaks through paint and tin in patches, with a dark run under each
   const rusts: N = mean4.w, n3: N = texture(dirt.noise, face.mul(3.3)), sore: N = n1.r.mul(.5).add(n2.r.mul(.32)).add(n3.r.mul(.18)).add(thin.sub(.5).mul(.12)).add(own1.sub(.55).mul(made).mul(.13)), zinc: N = afar4.w.mul(away), blots: N = smoothstep(.5, .56, n1.r.mul(.5).add(n2.r.mul(.44)).add(n3.r.mul(.06))), rust: N = mix(smoothstep(.565, .63, sore), blots, step(.01, zinc).mul(away)).mul(rusts), stainRun: N = smoothstep(.49, .62, sore.add(thin.sub(.5).mul(.3))).mul(rusts).mul(.5);
@@ -173,11 +177,11 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   const soaks: N = smoothstep(.25, .75, relief.b);
   // (what is only damp, without rain, stays as light as it was: by lamplight a darker floor looked dirty, not wet)
   const rained: N = kept ? float(1) : clamp(paint.a.mul(sky.wet).div(max(rain, .001)), 0, 1);
-  base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)).mul(rained.mul(.8).add(.2)))).mul(float(1).sub(pool.mul(kept ? .2 : .42)));
+  base = base.mul(float(1).sub(film.mul(soaks.mul(.34).add(.1)).mul(rained.mul(.8).add(.2)))).mul(float(1).sub(pool.mul(soaked ? .2 : .42)));
 
   // (soaked stone is dark, and gives back lamps rather than the air's pale light: that comes from every side and made it look dry)
   // how soaked it is: soaked stone is dark, glossy, and gets little of the sky's light; hardly damp stone is stone (only for ground that asks for it by `stone`: other streets were looked at with little of the sky)
-  const wetness: N = smoothstep(.15, .6, paint.a), soak: N = extra.damp?.stone ? wetness : float(1);
+  const wetness: N = smoothstep(.15, .6, paint.a), soak: N = extra.damp?.stone ? mix(wetness, float(1), pool) : float(1);
   if (kept) base = base.mul(soaked ? soaked().mul(.34) : mix(float(.95), float(.42), wetness)).mul(extra.damp!.stone ? mix(float(.6), float(extra.damp!.stone), clamp(sky.power, 0, 1).mul(sky.day ? sky.day.oneMinus() : float(1))) : /* (paints are tuned by lamplight: in the noon sun they were plain white, joints and all) */ sky.day ? mix(float(1), float(.7), sky.day) : float(1));
   const ribs: N = ribbed.mul(rust.oneMinus());
   // Paint without a scan was one colour from edge to edge, and whole walls and doors wear it. From .4 m up it is quiet plaster on what is higher or lower than a door, and gloss paint on doors and wood, darker at its rim and foot and where hands push it. A piece tells its
@@ -212,6 +216,10 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   mat.normalNode = normalMap(vec3(slope.mul(.5).add(.5), sqrt(clamp(float(1).sub(dot(slope, slope)), .05, 1)).mul(.5).add(.5)) as N);
   const { through } = extra;
   if (through) { mat.emissiveNode = Fn(() => own.add(skin.mul(tint).mul(cloud).mul(grime.mul(.5).oneMinus()).mul(through())))(); return mat; }
+  if (!extra.mirror) {
+    const broken = smoothstep(.1, .42, deep).mul(n3.r.mul(.26).add(.74));
+    receiveFilm(mat, howWet({ pool, film: puddles }).mul(broken).mul(level).mul(slabs));
+  }
   // (damp stone breaks the picture up in its own grain: only standing water shows all of it, else the whole floor is one pale sheet)
   if (extra.damp) { mat.emissiveNode = Fn(() => own.add((soaked ? extra.damp!(rough, slope.mul(1.7)).mul(flat) : extra.damp!(rough.mul(.62), slope.mul(1.7)).mul(mix(float(.9), float(1.6), soak)).mul(mix(pow(flat, float(3)), float(1), soak))).mul(level).mul(float(1).sub(plain))))(); return mat; }
   if (!extra.mirror) { const lean: N = (normalWorld as N).xz.div(max((normalWorld as N).y, .2)).mul(CALM); mat.emissiveNode = own.add(streaks({ rough: smooth(pool), slope: lean, high: colour.a, wet: howWet({ pool, film }).mul(level) }).mul(level).mul(float(1).sub(plain))); return mat; }

@@ -31,5 +31,8 @@ export const near = (wear: { scans: Scans; dirt?: { streaks: unknown } }): NearL
   // ground under the sky is wet, near and far: concrete, paving, and the land where it lies level.
   const as: N = dot.as, is = (k: number): N => step((as.sub(k) as N).abs(), 0.25), level: N = smoothstep(0.93, 0.98, (normalWorldGeometry as N).y), holds: N = clamp((max as N)(everWet(), (groundWater.rain as unknown as N).mul(groundWater.outside)), 0, 1).mul(max(/* (landings and steps: damp, hardly a puddle) */ is(16).mul(0.62), max(is(18), is(4).mul(0.8)))).mul(level).mul(/* (the floor of a room behind an open front is dry) */ (dot.indoors as N).oneMinus());
   const w = water({ much: holds, slow: dot.stain, fine: dot.patch, high: q.high, level }), wet = wetted({ colour, rough, ...w, soaks: float(0.8) }); colour = wet.colour; rough = wet.rough; faces = normalize((mix as N)(vec3(0, 1, 0), faces, max(wet.calm, level.oneMinus())));
-  return { colour, normal: (cameraViewMatrix as N).transformDirection(faces), rough, metal: q.metal, shine: streaks({ rough: smooth(w.pool), slope: faces.xz.div(max(faces.y, 0.2)).mul(CALM), high: q.high, /* (only on paving, not on landings) */ wet: wetness(w).mul(level).mul(is(18)) }).mul(level) };
+  const film: N = wetness(w).mul(level).mul(is(18));
+  return { colour, normal: (cameraViewMatrix as N).transformDirection(faces), rough, metal: q.metal,
+    film: film.mul(smoothstep(.1, .42, q.high)),
+    shine: streaks({ rough: smooth(w.pool), slope: faces.xz.div(max(faces.y, 0.2)).mul(CALM), high: q.high, wet: film }).mul(level) };
 });
