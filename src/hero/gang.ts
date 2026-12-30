@@ -221,15 +221,31 @@ export function headband(W: Wardrobe) {
   // leaving the wider wrap over the runners' loose locks.
   const pressed = !!W.out.hair.cut;
   const rows = pressed
-    ? [[.068, .085, .1055], [.074, .089, .108], [.103, .085, .101], [.112, .078, .093]]
+    ? [[.076, .085, .106], [.078, .087, .108], [.080, .088, .1078],
+      [.089, .089, .106], [.094, .087, .1035], [.103, .086, .102],
+      [.112, .081, .096], [.114, .079, .094]]
     : [[.066, .084, .103], [.073, .0925, .1115], [.108, .0945, .1135], [.115, .086, .105]];
   const rings = rows.map(([y, rx, rz]) => ({ c: new Vector3(0, M.headY + y * hk, -.006 * hk), q, rx: rx * hk, rz: rz * hk, v: y * hk }));
-  g.tube(rings, Math.max(12, Math.round(24 * B.q)), {
-    mat: MAT.cloth, col: tint, turns: .59 * hk,
+  g.tube(rings, Math.max(pressed ? 16 : 12, Math.round(24 * B.q)), {
+    mat: MAT.cloth, col: pressed ? (r, i, a, o) => {
+      tint(r, i, a, o);
+      // The turned hem traps a little grime. Where damp linen is pulled
+      // tight across the temples the weave darkens again.
+      const height = r.v / hk, sweat = (.5 + .5 * Math.sin(5 * a + .6)) * ss(.106, .077, height);
+      const edge = height < .077 || height > .113, under = Math.abs(height - .094) < .001;
+      const k = (edge ? .68 : under ? .82 : 1) - .13 * sweat;
+      o[0] *= k; o[1] *= k; o[2] *= k;
+    } : tint, turns: .59 * hk,
     skin: (r, _i, angle, p, sk) => {
       // Slightly off level where the two ends gather at the back.
       const gather = (.5 - .5 * Math.cos(angle)) ** 3;
       p.y += .002 * hk * Math.sin(angle) + (.092 * hk - r.v) * .36 * gather;
+      if (pressed) {
+        const line = ss(.076, .094, r.v / hk) * ss(.114, .094, r.v / hk);
+        p.y += hk * (.0016 * Math.sin(2 * angle + .4) + .0029 * line * Math.sin(3 * angle - .6));
+        // The polygon runs inside the elliptical arc between samples.
+        p.z += .0016 * hk * Math.max(0, Math.cos(angle));
+      }
       sk.one(head);
     },
   });
