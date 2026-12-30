@@ -15,6 +15,8 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
   if (!holdsWind(hero, true)) return false;
   const wind = new LanternWind(hero, game.hand);
   let skip = false, aimed = false, pan = 0;
+  const square = showIn(game.scene);
+  let cue: string | undefined;
   let rise = false, pull = false, back = false, fastest = 0;
   const shot = { boom: 1, rise: 0, tilt: 0, vista: false };
   const out = angDiff(-1.09, cam.yaw);
@@ -86,13 +88,14 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
     get prompt() {
       if (wind.diving) return { press: 'jump' as const, text: 'Catch the wind' };
       if (wind.canDive) return { press: 'dodge' as const, text: 'Dive into the well' };
-      if (wind.age >= .63 && wind.age < 2.32) return { press: 'walk' as const, text: 'Steer your umbrella' };
+      if (wind.age >= .63 && wind.age < 2.32) return { press: 'walk' as const, text: cue ?? 'Steer your umbrella' };
       return null;
     },
     skip() { skip = true; },
-    stop() { wind.stop(); },
+    stop() { wind.stop(); square?.fold?.(); },
   };
   if (!plays(ride) || !wind.begin()) return false;
-  showIn(game.scene)?.scatter?.();
+  cue = square?.lines?.();
+  square?.scatter?.();
   return true;
 }

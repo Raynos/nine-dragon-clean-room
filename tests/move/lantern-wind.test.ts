@@ -255,6 +255,31 @@ it('cannot lend him another jump or umbrella and leaves an unrelated column alon
   d.remove();
 });
 
+it('cues the open kite line on a live ride and folds it away when the rider leaves', async () => {
+  const { d, h } = await opening();
+  const hero = Object.assign(h, { people: [] });
+  const scene = {}, changes: string[] = [];
+  const game = { hero, hand: d.pad, scene, cam: { yaw: 0, handsOff: 0 } } as unknown as Game;
+  const off = onShow(scene, {
+    lamp: h.pos,
+    lines() { changes.push('offer'); return 'Bank right to catch the jade kite'; },
+    fold() { changes.push('clear'); },
+  });
+  expect(rideWind({ game, plays: () => false })).toBe(false);
+  expect(changes).toEqual([]);
+  let ride!: Playing;
+  expect(rideWind({ game, plays(p) { ride = p; return true; } })).toBe(true);
+  for (let i = 0; i < 49; i++) { d.tick(); ride.tick(M.tick); }
+  expect(ride.prompt?.text).toMatch(/jade/);
+  for (let i = 0; i < 108; i++) { d.tick(); ride.tick(M.tick); }
+  expect(ride.prompt?.press).toBe('dodge');
+  off();
+  ride.stop();
+  expect(changes).toEqual(['offer', 'clear']);
+  d.remove();
+  d.place.phys.world.free();
+});
+
 it('offers a ride only during the procession with free hands and gives up the view when the player turns', async () => {
   const { d, h } = await opening();
   const hero = Object.assign(h, { rooted: false, busy: false, tied: null, how: null, people: [] });
