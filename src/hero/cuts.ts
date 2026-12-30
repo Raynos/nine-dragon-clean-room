@@ -55,9 +55,14 @@ export const rootsOf = (name: CutName, theta: number): number => { const a = Mat
 
 export interface Grow {
   g: Geo; sk: Skin; name: CutName; col: RGB; hk: number; origin: Vector3; head: number; neck: number; q: number; seed: number;
+  /** The street mesh cut keeps only a single quad across a lock. */ street?: boolean;
   /** grey among the black, 0 to 1 */ grey: number; /** pressed flat by what is worn over it */ under: boolean;
   /** the skull's skin at an angle and a height */ cast(theta: number, Y: number, out: Vector3): void; /** the first free number for a lock */ card: number;
 }
+
+/** Broad flat roots show as teeth across the brow. Start in a few fibres,
+ * then open and taper along the comb. The undercoat fills the gaps. */
+export const streetLock = (t: number): number => (.064 + .89 * ss(.08, .54, t)) * (1 - .985 * ss(.45, 1, t));
 
 export function growHair(o: Grow): void {
   const { g, sk, col, hk, origin, q } = o, C = CUTS[o.name], r = rng(o.seed), AT = new Vector3(...C.at), P = new Vector3(), N = new Vector3(), D = new Vector3(), S = new Vector3(), MID = new Vector3(0, YC, ZC);
@@ -139,9 +144,14 @@ export function growHair(o: Grow): void {
     }
     const one = card++, b = g.verts, u0 = across(pts[1]);
     for (let i = 0; i <= l.n; i++) {
-      const t = i / l.n; D.subVectors(pts[Math.min(l.n, i + 1)], pts[Math.max(0, i - 1)]).normalize(); S.crossVectors(D, nrm[i]).normalize(); const w = l.wide * (0.55 + 0.45 * ss(0, 0.3, t)) * (1 - 0.72 * ss(0.5, 1, t));
+      const t = i / l.n; D.subVectors(pts[Math.min(l.n, i + 1)], pts[Math.max(0, i - 1)]).normalize(); S.crossVectors(D, nrm[i]).normalize();
       const h = height(pts[i]), c = dye(u0, th, l.k * tone(u0, th, h) * lerp(0.62, 1.12, ss(0, 0.5, t)));
-      for (const x of [-0.5, 0.5]) { P.copy(pts[i]).addScaledVector(S, x * w); Q.copy(nrm[i]).addScaledVector(S, x * 0.9).normalize(); const v = g.vert(place(P), sk, one * 0.37 + x * w, t * l.long, MAT.hair, [...c, l.body], one + 0.03 + 0.94 * (x + 0.5), t); g.setNormal(v, Q); }
+      // A short lock crossing onto bare skin ends in a much finer fringe
+      // than the same lock halfway up the crown.
+      const depth = o.street && !C.hang ? ss(-.004, .018, h - low(angle(pts[i]))) : 1;
+      const w = l.wide * (o.street ? streetLock(t) * (.14 + .86 * depth) : (0.55 + 0.45 * ss(0, 0.3, t)) * (1 - 0.72 * ss(0.5, 1, t)));
+      const full = l.body * (o.street ? ss(0, .47, t) * (.36 + .64 * depth) : 1);
+      for (const x of [-0.5, 0.5]) { P.copy(pts[i]).addScaledVector(S, x * w); Q.copy(nrm[i]).addScaledVector(S, x * 0.9).normalize(); const v = g.vert(place(P), sk, one * 0.37 + x * w, t * l.long, MAT.hair, [...c, full], one + 0.03 + 0.94 * (x + 0.5), t); g.setNormal(v, Q); }
     }
     for (let i = 0; i < l.n; i++) { const v = b + i * 2; g.quad(v, v + 1, v + 3, v + 2); }
   };
@@ -157,7 +167,8 @@ export function growHair(o: Grow): void {
   }
   // ---- its edge: fine locks that leave the mass over the skin before it, or on swept hair rise from the skin into it, so that nowhere it begins like a cap
   for (let i = 0, n = n_(C.edge); i < n; i++) {
-    const s = i % 2 ? 1 : -1, a = C.hang ? 0.03 + 0.82 * ((i + r()) / n) : 0.02 + 1.2 * ((i + r()) / n), th = s * a, swept = C.comb === 'back', Y = low(th) + (swept ? -0.005 + 0.004 * r() : 0.012 + 0.006 * r()); if (over(Y)) continue;
+    const s = i % 2 ? 1 : -1, a = C.hang ? 0.03 + 0.82 * ((i + r()) / n) : 0.02 + 1.2 * ((i + r()) / n), th = s * a, swept = C.comb === 'back';
+    const Y = low(th) + (swept ? (o.street ? -.001 : -.005) + .004 * r() : .012 + .006 * r()); if (over(Y)) continue;
     lock(th, Y, swept ? { long: 0.03 + 0.014 * r(), wide: 0.006 + 0.005 * r(), n: 3, rise: -0.0012, lift: 0.0045, k: 0.9 + 0.2 * r(), body: 0.8 }
       : { long: 0.02 + (C.hang ? 0.006 : 0.013) * r(), wide: 0.007 + 0.006 * r(), n: 3, rise: 0.0006, lift: -0.001, k: 0.95 + 0.2 * r(), body: 0.85, go: (p, d) => { if (C.comb === 'part' && !C.hang) d.set((p.x > AT.x ? 1 : -1) * 0.9, -0.75, 0.2); else d.set(s * 0.1 + 0.5 * (r() - 0.5) * (C.hang ? 0.4 : 1.6), -1, 0.25); } });
   }

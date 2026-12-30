@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { make, MOST, wanted } from '../../src/crowd/cut';
+import { cityRoster } from '../../src/crowd/wardrobe';
 import { MAT } from '../../src/hero/geo';
 import { tailor } from '../../src/town/tailor';
 
@@ -20,8 +21,9 @@ it('keeps upper lashes on the turning lids and a moving brow even on a single-dr
 });
 
 it('starts locks of hair in narrow tufts around the forehead', () => {
-  for (const slot of [0, 2, 8]) {
-    const { head: { geo: g, marks: { origin, hk } } } = tailor({ ...wanted(slot), figure: undefined }, { street: true });
+  const cast = cityRoster();
+  for (const resident of [wanted(0), wanted(2), wanted(8), ...cast.filter(o => ['porter 0', 'granny 2', 'porter 8'].includes(o.key))]) {
+    const { head: { geo: g, marks: { origin, hk } } } = tailor({ ...resident, figure: undefined }, { street: true });
     const widths: number[] = [];
     for (let v = 0; v + 1 < g.mat.length; v++) {
       if (g.mat[v] !== MAT.hair || g.uv1[v * 2] < 64 || g.uv1[v * 2 + 1] !== 0 || g.uv1[v * 2 + 3] !== 0) continue;
@@ -29,7 +31,9 @@ it('starts locks of hair in narrow tufts around the forehead', () => {
       widths.push(Math.abs(g.uv[v * 2 + 2] - g.uv[v * 2]) / hk!);
     }
     expect(widths.length).toBeGreaterThan(4);
-    expect(Math.max(...widths)).toBeLessThan(.0065);
+    expect(Math.max(...widths)).toBeLessThan(.0025);
+    const roots = g.mat.flatMap((mat, i) => mat === MAT.hair && g.uv1[i * 2] >= 64 && g.uv1[i * 2 + 1] === 0 ? [g.col[4 * i + 3]] : []);
+    expect(Math.max(...roots)).toBeLessThan(.12);
   }
 });
 

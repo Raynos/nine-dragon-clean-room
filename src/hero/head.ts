@@ -7,7 +7,7 @@
 //
 // Head space: metres for a head of scale 1, origin at the head bone, +Z the
 // face, +X the person's left.
-import { growHair, isCut, rootsOf } from './cuts';
+import { growHair, isCut, rootsOf, streetLock } from './cuts';
 import { Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin } from './geo';
 import type { Few } from '../faces/few';
@@ -575,7 +575,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   const cropped = style === 'short' && !cut && thin <= 0.5;
   const gathered = style === 'bun' || cropped;
   const cards = q >= 0.5 && !!opts.hair && style !== 'bald';
-  if (own && opts.hair) growHair({ g, sk, name: own, col: opts.hair.col, hk, origin, head: id.head, neck: id.neck, q, seed: Math.round(p.height * 1000) + Math.round(p.age) * 131 + Math.round(p.skin * 97) + 7, grey: opts.hair.grey ?? 0, under: !!opts.hair.under, cast, card: 64 });
+  if (own && opts.hair) growHair({ g, sk, name: own, col: opts.hair.col, hk, origin, head: id.head, neck: id.neck, q, seed: Math.round(p.height * 1000) + Math.round(p.age) * 131 + Math.round(p.skin * 97) + 7, grey: opts.hair.grey ?? 0, under: !!opts.hair.under, cast, card: 64, street });
   if (opts.hair && !own && style !== 'bald' && !(cards && thin > 0.5)) {
     const m0 = g.mark(), hc = opts.hair.col, nuH = Math.max(20, Math.round((gathered ? 58 : 44) * q)), nvH = Math.max(8, Math.round(16 * q));
     // under cards the shell is only an undercoat, so no scalp shows between locks
@@ -690,7 +690,9 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const t = k / o.nseg;
         tk.subVectors(pts[Math.min(o.nseg, k + 1)], pts[Math.max(0, k - 1)]).normalize();
         side.crossVectors(tk, nrm[k]).normalize();
-        const wk = o.width * (opts.courier || street ? .16 + .8 * ss(0, .39, t) : .48 + .48 * ss(0, .33, t)) * (1 - 0.94 * ss(0.45, 1, t));
+        const spread = opts.courier ? .16 + .8 * ss(0, .39, t) : .48 + .48 * ss(0, .33, t);
+        const wk = o.width * (street ? streetLock(t) : spread * (1 - .94 * ss(.45, 1, t)));
+        const full = (o.body ?? 1) * (street ? ss(0, .47, t) : 1);
         for (let a = 0; a <= na; a++) {
           const x = a / na - 0.5;
           pk.copy(pts[k]).addScaledVector(side, x * wk).addScaledVector(nrm[k], (0.25 - x * x) * wk * 0.5);
@@ -704,7 +706,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
           pk.multiplyScalar(hk).add(origin);
           // darker at the root, where one lock shades the next
           const c = tone * lerp(0.35, 1.13, ss(0, 0.62, t)), grey = (o.silver ?? 0) * c * (0.31 + x * 0.4);
-          const v = g.vert(pk, sk, cardNo * 0.37 + x * wk * hk, t * o.len * hk, MAT.hair, [hc[0] * c + grey, hc[1] * c + grey, hc[2] * c + grey * 1.07, o.body ?? 1], cardNo + 0.03 + 0.94 * (x + 0.5), t);
+          const v = g.vert(pk, sk, cardNo * 0.37 + x * wk * hk, t * o.len * hk, MAT.hair, [hc[0] * c + grey, hc[1] * c + grey, hc[2] * c + grey * 1.07, full], cardNo + 0.03 + 0.94 * (x + 0.5), t);
           g.setNormal(v, vn); lipSide.push(0); lidW.push(0);
         }
       }
@@ -791,8 +793,9 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         continue;
       }
       const pull = style === 'bun' || cut === 'brushed';
-      lock(theta, hairline(theta) + (pull ? -0.006 : 0.009) + r() * 0.004, {
-        len: (stray ? 0.033 : 0.018) + r() * 0.014, width: street ? .0018 + .0027 * r() : (fine ? .002 : .006) + .005 * r(),
+      const start = street ? (pull ? -.0015 : .012) : (pull ? -.006 : .009);
+      lock(theta, hairline(theta) + start + r() * .004, {
+        len: (stray ? 0.033 : 0.018) + r() * 0.014, width: street ? .00085 + .0016 * r() : (fine ? .002 : .006) + .005 * r(),
         nseg: q < 0.6 ? 2 : 4, grav: pull ? 0 : 0.23, lift0: 0.002, lift1: 0.0025 + r() * 0.003,
         swell: stray ? 0.011 : 0.003, shade: 0.78 + 0.53 * r(), body: 0.86,
         flow: (pt, out, t) => pull ? out.subVectors(BUN, pt) : out.set(side * ((1 - temple) * 0.84 + 0.09), -0.17 - t - 0.28 * temple, 0.43 - 0.72 * temple),
