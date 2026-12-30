@@ -18,6 +18,8 @@ export interface Disturbance {
   speed: number;
   /** radius of a sharp sound, mark or open wing */
   alarm: number;
+  /** Walls can mask movement. A sharp noise can still be heard. */
+  visible?(foot: Vec): boolean;
 }
 export function ease(x: number): number {
   return x <= 0 ? 0 : x >= 1 ? 1 : x*x*(3-2*x);
@@ -159,7 +161,8 @@ export class Homing implements Pigeon {
     this.state = 'rest'; this.time = 0;
     this.squat = .68; this.tuck = 0;
   }
-  private join(dt: number, hand?: Vec): void {
+  get aboard(): boolean { return this.state === 'hand' && this.time >= 1.2; }
+  private join(dt: number, visitor: Vec, hand?: Vec): void {
     if (this.state === 'hand' && !hand) {
       this.state = 'back'; this.time = 0;
       Object.assign(this.from, this.at);
@@ -176,7 +179,7 @@ export class Homing implements Pigeon {
       this.fly(dt,t,cos(PI*u)*.17,0);
     } else if (!here) this.land();
     else {
-      this.rest(dt);
+      this.rest(dt,visitor);
       this.squat += .36*(1-ease((this.time-.93)/.17));
     }
   }
@@ -193,7 +196,7 @@ export class Homing implements Pigeon {
       this.spread = ease((q-.42)/.62);
       if (q >= 1) { this.state = 'out'; this.time = 0; this.phase = 0; this.squat = 0; }
     } else if (this.state === 'out') this.circuit(dt);
-    else this.join(dt,hand);
+    else this.join(dt,disturbance.at,hand);
   }
 }
 
@@ -204,13 +207,15 @@ export class Loft {
   constructor(place: Roost) { this.birds = place.feet.map((_,i) => new Homing(place,i)); }
   tick(dt: number, disturbance: Disturbance, hand?: Vec): Vec | undefined {
     this.quiet -= dt;
-    const range = Math.max(disturbance.alarm,disturbance.speed > 2 ? 2.7 : .75);
+    const range = Math.max(disturbance.alarm,disturbance.speed > 2 ? 2.7 : disturbance.speed > .2 ? .75 : 0);
     let nearest = range, first: Vec | undefined;
     for (const b of this.birds) {
       b.tick(dt,disturbance,b.ring ? hand : undefined);
       if (hand || this.quiet > 0 || b.state !== 'rest') continue;
       const d = length(b.foot,disturbance.at);
-      if (d < nearest) { nearest = d; first = b.foot; }
+      if (d < nearest && (d < disturbance.alarm || !disturbance.visible || disturbance.visible(b.foot))) {
+        nearest = d; first = b.foot;
+      }
     }
     if (first) {
       for (const b of this.birds) {

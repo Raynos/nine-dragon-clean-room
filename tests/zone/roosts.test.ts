@@ -66,6 +66,22 @@ it('one numbered pigeon hops to a moving grip, folds, then leaves the hand witho
   expect(lead.state).toBe('rest');
 });
 
+it('hears a disturbance through a stall, but lets a still courier wait beside the rail', () => {
+  const flock = new Loft(site);
+  const at = {...site.at,x:site.at.x-.49};
+  expect(flock.tick(1/60,{at,alarm:0,speed:4,visible:()=>false})).toBeUndefined();
+  expect(flock.tick(1/60,{at,alarm:0,speed:0})).toBeUndefined();
+  expect(flock.tick(1/60,{at,alarm:3,speed:0,visible:()=>false})).toEqual(site.at);
+  for(let i=0;i<400;i++) expect(flock.tick(1/60,{at,alarm:0,speed:0})).toBeUndefined();
+  expect(flock.birds[0]!.invite()).toBe(true);
+  for(let i=0;i<60;i++) flock.tick(1/60,{at,speed:0,alarm:0},at);
+  expect(flock.birds[0]!.aboard).toBe(false);
+  for(let i=0;i<22;i++) flock.tick(1/60,{at,speed:0,alarm:0},at);
+  expect(flock.birds[0]!.aboard).toBe(true);
+  flock.tick(1/60,{at,speed:0,alarm:0});
+  expect(flock.birds[0]!.aboard).toBe(false);
+});
+
 it('respects elevation and the radius of a shock at rest', () => {
   const flock = new Loft(site);
   expect(flock.tick(1/60,{...walk,at:{...still.at,y:260}})).toBeUndefined();
