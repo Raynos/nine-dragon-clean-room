@@ -9,6 +9,7 @@ import type { Ground } from '../../zone/grounds';
 import { insides } from './rooms-open';
 import { artThings } from './art';
 import { card } from './card';
+import { Carp } from './carp';
 import { SquareDay } from './day-look';
 import { Dragon, Moves } from './dragon';
 import { MarketNet, marketNets } from './market-net';
@@ -45,10 +46,18 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   // the dragon that goes round the square (dragon.ts), with a light in its pearl and one in its middle
   const first = drawn.lamps?.length ?? 0, lamps: NonNullable<Looks['lamps']> = [...drawn.lamps ?? [], ...dragon.lights.map(({ x, y, z }, i) => ({ at: [x, y, z] as const, colour: [1, .5, .2] as const, power: i ? 22 : 18, reach: i ? 9 : 7, kind: 'lamp' as const }))];
   const net = new MarketNet(), square = new SquareDay(dragon);
-  return { ...drawn, lamps, ground: { ...drawn.ground, softs: marketNets() },
-    carries(hands) { dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); }); },
+  const school = new Carp(phone), pilot = lamps.length;
+  let hero: (() => Vec) | undefined;
+  return { ...drawn, lamps: [...lamps, { at: [-3, 252, 110], colour: [1, .245, .065], power: 41, reach: 10, kind: 'lamp' }],
+    ground: { ...drawn.ground, softs: marketNets() },
+    carries(hands) {
+      dragon.lights.forEach((l, i) => { hands.carry(first + i, l.x, l.y, l.z); });
+      const a = school.lamp;
+      hands.carry(pilot, a.x, a.y, a.z);
+    },
     begin(game) {
       comes ??= aloft(up);
+      hero = () => game.hero.pos;
       const dance = new Dragon(game, dragon), stop = square.begin(game);
       return {
         tick(dt) {
@@ -56,9 +65,12 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
         },
-        draw() { dance.draw(); }, stop() { dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { hero = undefined; dance.stop(); stop(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
-    things: [...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE, draw: (_, eye) => { draw(eye); } };
+    things: [school.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
+    draw(dt, eye) { draw(eye); school.advance(dt, hero?.()); },
+    end() { school.dispose(); },
+  };
 };
