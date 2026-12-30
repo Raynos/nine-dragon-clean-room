@@ -26,6 +26,7 @@ export class Sitter {
   private readonly wait: number;
   private readonly duration: number;
   private readonly delay: number;
+  private across = 0;
   private age = 0;
   private responds = 0;
 
@@ -64,6 +65,13 @@ export class Sitter {
     this.eye.y = m[13]! - .29 * Math.abs(aside);
     this.eye.z = m[14]! - (a.pos.x - m[12]!) * .62 * aside;
     a.gaze = a.look = this.eye;
+    if (this.greets && this.posed) {
+      // A wave that clears his cheek from the front can hide the
+      // entire face when the customer stands further down the counter.
+      const x = this.eye.x - a.pos.x, z = this.eye.z - a.pos.z;
+      const across = (x * Math.cos(a.facing) - z * Math.sin(a.facing)) / Math.max(.25, Math.hypot(x, z));
+      this.across = Math.max(-.72, Math.min(.72, across));
+    }
     a.expression = f;
     if (this.posed && this.age < this.duration && (this.greets || this.shy)
       && a.doing === 'stand' && !a.job && !a.holds?.length && Math.hypot(a.vel.x, a.vel.z) < .1
@@ -82,12 +90,15 @@ export class Sitter {
     d.solve();
     const palm = 'hand' + side, fore = 'fore' + side;
     const chin = wp[id.head];
-    hand.set(chin.x + s * scale * (shy ? .14 - .067 * up : .27 + .097 * wave),
+    const x = s * (shy ? .14 - .067 * up : .27 + .097 * wave), z = .276 + .038 * this.responds;
+    const a = this.across, c = Math.sqrt(1 - a * a);
+    hand.set(chin.x + scale * (x * c + z * a),
       chin.y - scale * (.375 - (shy ? .308 : .366) * up),
-      chin.z + scale * (.276 + .038 * this.responds));
+      chin.z + scale * (z * c - x * a));
     d.reach('arm' + side, fore, palm, hand, fingers.set(s * .71, -1, -.38));
     fingers.set(s * (shy ? -.33 : .12 + wave), 1, shy ? -.085 : .08);
-    back.set(-.26 * s, .1, -1);
+    const curl = -.26 * s;
+    back.set(curl * c - a, .1, -c - curl * a);
     q[id[palm]].copy(wq[id[fore]]).invert().multiply(basis(fingers, back, turn));
     for (const [finger, joint, flex] of digits) {
       const i = rig.finger(side, finger, joint);

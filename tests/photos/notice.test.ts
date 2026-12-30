@@ -111,3 +111,21 @@ it('the rolling shoulder lifts a real open palm and the timid sitter shades a ch
     else expect(Math.abs(hand.x - head.x)).toBeGreaterThan(.21);
   }
 });
+
+it.each([-.84, .84])('a welcoming palm leaves the face clear, even looking across the fruit stall at %s radians', angle => {
+  const { person, step } = street(), sitter = person(1);
+  sitter.facing = -angle;
+  const rig = buildRig(resolveParams({ height: 1.69, sex: 0, age: 38 } as Parameters<typeof resolveParams>[0], 12), .02, false);
+  const d = new Doll(rig);
+  for (let i = 0; i <= 100; i++) {
+    step([sitter], i / 60);
+    if (i < 70) continue;
+    d.set(rig.localQ, rig.restPos[rig.id.hips]); d.solve();
+    if (typeof sitter.pose !== 'function') throw Error('Expected the wave');
+    sitter.pose(d, 0); d.solve();
+    const palm = rig.id.handR, across = d.wp[palm].clone().sub(d.wp[rig.id.head]);
+    const view = new Vector3(Math.sin(angle), 0, Math.cos(angle));
+    expect(across.x * view.z - across.z * view.x).toBeLessThan(-.16);
+    expect(new Vector3(0, 0, -1).applyQuaternion(d.wq[palm]).dot(view)).toBeGreaterThan(.69);
+  }
+});
