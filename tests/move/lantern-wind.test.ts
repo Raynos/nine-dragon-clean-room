@@ -69,6 +69,34 @@ it('responds to the stick and preserves a voluntary fold while clearing the loca
   expect(ends[1]! - ends[0]!).toBeGreaterThan(4);
 });
 
+it.each([false,true])('a short early steer still changes where the boots touch down, dive %s', async dive => {
+  const results: number[] = [];
+  for (const bearing of [-1, 0, 1]) {
+    const { d, h, wind } = await opening();
+    expect(wind.begin()).toBe(true);
+    try {
+      for (let j = 0; j < 1260; j++) {
+        d.stick(0, j >= 48 && j < 129 ? bearing : 0);
+        if (dive && j === 190) d.pad.tap('dodge');
+        if (dive && j === 227) d.pad.tap('jump');
+        d.tick();
+        if (wind.tick(M.tick) === 'done') break;
+      }
+      wind.stop();
+      d.run(.15);
+      const note = JSON.stringify({ bearing, dive, at: h.pos, age: wind.age });
+      expect(h.grounded && h.pos.x < -9.6, note).toBe(true);
+      expect(h.pos.y, note).toBeCloseTo(250,1);
+      expect(wind.caught, note).toBe(dive);
+      expect(h.pos.z, note).toBeGreaterThan(110.5);
+      expect(h.pos.z, note).toBeLessThan(114.2);
+      results.push(h.pos.z);
+    } finally { wind.stop(); d.remove(); d.place.phys.world.free(); }
+  }
+  expect(results[1]! - results[0]!, results.join(',')).toBeGreaterThan(.45);
+  expect(results[2]! - results[1]!, results.join(',')).toBeGreaterThan(.45);
+});
+
 it('winds into the leap, still rises when he lets go and only brakes hard once the cloth has spread', async () => {
   const { d, h, wind } = await opening();
   h.facing = Math.PI;

@@ -18,6 +18,8 @@ export class LanternWind {
   private branch: 'first' | 'dive' | 'lift' | 'home' = 'first';
   private low = Infinity;
   private passed = 0;
+  private across = 0;
+  private along = 0;
   constructor(private readonly hero: Climber, private readonly controls: Controls) {}
   get age(): number { return this.t; }
   /** Progress around the square. An optional dive leaves this circuit
@@ -40,6 +42,8 @@ export class LanternWind {
     const h = this.hero;
     if (this.active || !LanternWind.ready(h) || !h.toss(M.jumpSpeed)) return false;
     this.twist = angDiff(h.facing, Math.atan2(7, -2.2));
+    this.along = (h.pos.z - 117.6)*.43;
+    this.across = (h.pos.x + 10.3)*.35;
     this.active = true;
     h.place.setDraft(ID, this.air);
     this.push(0);
@@ -68,6 +72,14 @@ export class LanternWind {
       return 'on';
     }
     const a = this.air, p = h.pos;
+    // The folded canopy cannot steer. While open, bank across the width of
+    // the current. Carry that choice through the turn even after the player
+    // moves their thumb back to the lens. The riser itself stays in the well.
+    if (h.st === 'glide') {
+      const keep = Math.exp(-dt/20);
+      this.across = this.across*keep + h.push.x*dt;
+      this.along = this.along*keep + h.push.z*dt;
+    }
     if (h.st === 'dive' && this.branch === 'first' && this.t > 1.55 && this.t < 6.13) {
       this.branch = 'dive';
       a.x = 1; a.z = 114; a.y0 = 231.7; a.r = 7.5;
@@ -96,6 +108,11 @@ export class LanternWind {
     const t = this.course;
     a.x = -3.4 + 7.64 * smooth(.3, 2.67, t) - 9.12 * smooth(3.32, 7.46, t) - 6.69 * smooth(6.8, 9.28, t);
     a.z = 115.4 - 6.86 * smooth(.76, 4.57, t) + 3.82 * smooth(5.25, 9.11, t);
+    // The lee spreads along the paving, with little room across the rail.
+    // The ordinary glide controller still owns the velocity and contact.
+    const lee = smooth(4.18, 8.53, t);
+    a.x += .42 * lee * Math.tanh(this.across);
+    a.z += 1.18 * lee * Math.tanh(this.along);
     a.lift = 3.52 * (1 - smooth(4.04, 4.84, t));
     return 'on';
   }
