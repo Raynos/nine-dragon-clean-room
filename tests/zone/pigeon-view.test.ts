@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { Scene, Vector3 } from 'three/webgpu';
+import { BufferAttribute, Scene, StaticDrawUsage, Vector3 } from 'three/webgpu';
 import { Homing } from '../../src/zone/roosts/flight';
 import { LoftView } from '../../src/zone/roosts/view';
 
@@ -57,6 +57,29 @@ it('turns the collar with the skull without tugging the planted feet', () => {
   flock.mesh.material.addEventListener('dispose',()=>{ released++; });
   flock.end();
   expect(released).toBe(1);
+});
+
+it('only transfers the banded guest on a held pose, preserving any pending full uploads',()=>{
+  const birds=[new Homing(rail,0),new Homing(rail,1)];
+  const flock=new LoftView(birds,rail.at), g=flock.mesh.geometry;
+  const p=g.getAttribute('position') as BufferAttribute;
+  const n=g.getAttribute('normal') as BufferAttribute;
+  expect(p.usage).toBe(StaticDrawUsage);
+  const full=p.count*3;
+  expect(p.updateRanges).toEqual([{start:0,count:full}]);
+  birds[0]!.at.y+=.22;
+  flock.draw(true);
+  expect(p.updateRanges).toEqual([{start:0,count:full}]);
+  p.clearUpdateRanges(); n.clearUpdateRanges();
+  const before=p.array[1]!;
+  birds[0]!.at.y+=.19;
+  flock.draw(true);
+  expect(p.array[1]!-before).toBeCloseTo(.19);
+  expect(p.updateRanges).toEqual(n.updateRanges);
+  expect(p.updateRanges[0]!.count).toBeLessThan(full*.56);
+  flock.draw();
+  expect(p.updateRanges).toEqual([{start:0,count:full}]);
+  flock.end();
 });
 
 it('keeps the whole flock in a single indexed draw with correct culling through a turn', () => {

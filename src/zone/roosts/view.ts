@@ -48,8 +48,8 @@ export class LoftView {
     g.setAttribute('aQuill',new THREE.BufferAttribute(vane,4));
     g.setIndex(new THREE.BufferAttribute(idx,1));
     g.setAttribute('color',new THREE.BufferAttribute(ink,3,true));
-    g.setAttribute('position',new THREE.BufferAttribute(this.pos,3).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('normal',new THREE.BufferAttribute(this.n,3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('position',new THREE.BufferAttribute(this.pos,3));
+    g.setAttribute('normal',new THREE.BufferAttribute(this.n,3));
     this.sphere=g.boundingSphere=new THREE.Sphere();
     this.mesh=new THREE.Mesh(g,coat());
     this.mesh.name=this.mesh.material.name='Racing pigeons';
@@ -58,7 +58,7 @@ export class LoftView {
     this.draw();
   }
 
-  draw(): void {
+  draw(leadOnly=false): void {
     let f=0;
     const {pos,n}=this;
     this.sphere.makeEmpty();
@@ -68,6 +68,7 @@ export class LoftView {
       const height=.112-b.squat*.023;
       offset.copy(b.at).sub(this.mesh.position);
       this.sphere.expandByPoint(offset);
+      if (leadOnly && q>0) continue;
       const ax=offset.x, ay=offset.y, az=offset.z;
       body.makeRotationFromEuler(angles.set(-pitch,yaw,roll,'YXZ'));
       offset.set(0,.112,0).applyMatrix4(body);
@@ -137,8 +138,16 @@ export class LoftView {
       f+=cut.pos.length;
     }
     this.sphere.radius+=.45;
-    this.mesh.geometry.attributes.position.needsUpdate=true;
-    this.mesh.geometry.attributes.normal.needsUpdate=true;
+    for (const key of ['position','normal']) {
+      const attr=this.mesh.geometry.getAttribute(key) as THREE.BufferAttribute;
+      // Keep a longer pending upload if the camera turned away. Most
+      // frames with a visitor need just the first bird's moving sockets.
+      if (attr.updateRanges.length===0 || attr.updateRanges[0]!.count<f) {
+        attr.clearUpdateRanges();
+        attr.addUpdateRange(0,f);
+      }
+      attr.needsUpdate=true;
+    }
   }
 
   end():void {

@@ -46,9 +46,11 @@ export function rails(o:Zone, load=meet) {
     draw(dt:number) {
       if (!stop) return;
       idle-=dt;
-      if (!stop.day.follow() && idle>0) return;
-      idle=o.near(stop.day.site.at,6) ? .052 : .1;
-      stop.view.draw();
+      const moving=stop.day.follow();
+      if (!moving && idle>0) return;
+      const only=idle>0 && !stop.day.flock.birds.some(b=>!b.ring && (b.state!=='rest' || b.spread>0));
+      if (!only) idle=o.near(stop.day.site.at,6) ? .052 : .1;
+      stop.view.draw(only);
     },
     end() { over=true; leave(); },
   };
