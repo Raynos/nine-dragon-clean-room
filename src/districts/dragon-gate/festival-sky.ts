@@ -6,7 +6,7 @@ import type { Vec } from '../../core/hook';
 
 export const G = 9.81;
 export type SkyCall = 'charge' | 'break' | 'embers';
-type Hear = (cue: SkyCall, at: Vec) => void;
+export type Hear = (cue: SkyCall, at: Vec, silk?: Silk) => void;
 type Tint = readonly [number, number, number];
 const GOLD: Tint = [1, .52, .155], CINNABAR: Tint = [1, .029, .049],
   SILVER: Tint = [.73, .83, 1], JADE: Tint = [.13, 1, .68];
@@ -180,7 +180,10 @@ export class Flower {
     this.radius = this.room * fall(t, 1.48);
     if (!this.heard && t >= time(this)) {
       this.heard = true;
-      hear?.('break', this);
+      // An ordinary red or green flower still has the round report.
+      // Only the thin, short-lived patterns have the lighter crackle.
+      const silk = this.patterned ? (this.tint === JADE ? 'jade' : 'red') : undefined;
+      hear?.('break', this, silk);
     }
     if (!this.crackle && this.tint === GOLD && t - .42 >= time(this)) {
       this.crackle = true;

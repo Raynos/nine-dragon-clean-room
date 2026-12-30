@@ -17,6 +17,7 @@ export const RECORDED: Partial<Record<SfxId, readonly [take: string, lift: numbe
   'wet-snap': ['wet-snap', 1],
   'kite-red': ['kite-red', 4.6], 'kite-jade': ['kite-jade', 2.1],
   'sky-burst': ['sky-burst', 1.5], 'sky-spark': ['sky-spark', 2.6],
+  'sky-red': ['sky-red', 2.0], 'sky-jade': ['sky-jade', 1.3],
   'bay-peal': ['bay-peal', 1.8], 'bay-roll': ['bay-roll', 1.6],
   'umbrella-strain': ['umbrella-strain', 3.5],
   'umbrella-fold': ['umbrella-fold', 3.5],
@@ -45,6 +46,8 @@ export class Recorded {
       this.fetch('lantern-paper');
       this.fetch('wet-snap');
       this.fetch('sky-burst');
+      this.fetch('sky-red');
+      this.fetch('sky-jade');
       this.fetch('sky-spark');
       this.fetch('kite-red');
       this.fetch('kite-jade');

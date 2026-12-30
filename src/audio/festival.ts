@@ -38,6 +38,17 @@ export const festival = {
     s.noise({ t: .024, dur: 1.46, a: .024, color: 'b', f: 317, f2: 115, peak: .49, type: 'lowpass', q: .61 });
     s.noise({ t: .169, dur: .74, a: .036, f: 962, f2: 468, peak: .17, type: 'bandpass', q: .91 });
   } },
+  'sky-red': { g: .72, sp: .47, ref: 34, fixed: true, duck: .074, fn: s => {
+    s.noise({ dur: .051, peak: .74, f: 2703, type: 'highpass' });
+    thump(s, .024, 161, 64, .26, .57);
+    s.noise({ t: .043, dur: .72, a: .044, peak: .126, f: 5670, f2: 2110, type: 'bandpass' });
+  } },
+  'sky-jade': { g: .75, sp: .41, ref: 37, fixed: true, duck: .089, fn: s => {
+    thump(s, .012, 181, 58, .34, .59);
+    for (const t of [.009,.071,.159,.235,.291,.434,.515,.684,.934,1.36]) {
+      s.noise({ t, dur: t < .1 ? .057 : .10, peak: .51 / (1 + t*6), f: rand(1530,5200), type: 'bandpass', q: 1.12 });
+    }
+  } },
   'sky-spark': { g: .56, sp: .96, ref: 32, fixed: true, fn: s => {
     s.noise({ a: .147, dur: 1.63, f: 3970, f2: 2500, peak: .085, type: 'bandpass', q: 1.3 });
     for (let i = 0; i < 16; i++) {

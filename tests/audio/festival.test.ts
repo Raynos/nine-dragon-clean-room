@@ -4,6 +4,7 @@ import { RECIPES } from '../../src/audio/sfx';
 import type { S } from '../../src/audio/synth';
 import type { Vec } from '../../src/core/hook';
 import { Festival } from '../../src/districts/dragon-gate/wish-sounds';
+import { FireSky } from '../../src/districts/dragon-gate/festival-sky';
 import { Wishes } from '../../src/districts/dragon-gate/wish-flight';
 import { RECORDED } from '../../src/audio/recorded';
 import { takes } from '../../src/sound/book';
@@ -43,6 +44,26 @@ it('keeps the distant salute distinct from combat, and places the tail below the
   expect(takes('effects', RECORDED['sky-spark']?.[0] ?? '')).toHaveLength(2);
   for (const cue of ['sky-climb', 'sky-burst', 'sky-spark'] as const) {
     expect(SFX_IDS).toContain(cue);
+    expect(RECIPES[cue].ref).toBeGreaterThan(20);
+  }
+});
+
+it('hears both birds from their own roofs before the full silver report', () => {
+  const heard: [string, number, number][] = [];
+  let t = 0;
+  const sound = new Festival((id, at) => {
+    if (id !== 'sky-climb') heard.push([id, at.x, t]);
+  });
+  const sky = new FireSky(false), eye = { x: -10, y: 273, z: 114 };
+  sky.both();
+  for (; t < 7; t += 1/120) sky.advance(1/120, eye, sound.sky);
+  expect(heard.map(([id,x]) => [id,x])).toEqual([['sky-red',-38],['sky-jade',-50],['sky-burst',-48]]);
+  expect(heard[0]![2]).toBeGreaterThan(3.32);
+  expect(heard[1]![2]).toBeGreaterThan(3.98);
+  expect(heard[2]![2]).toBeGreaterThan(5.25);
+  for (const cue of ['sky-red', 'sky-jade'] as const) {
+    expect(takes('effects', RECORDED[cue]![0])).toHaveLength(1);
+    expect(RECIPES[cue].fixed).toBe(true);
     expect(RECIPES[cue].ref).toBeGreaterThan(20);
   }
 });

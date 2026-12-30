@@ -3,16 +3,16 @@
 import type { Vec } from '../../core/hook';
 import type { SfxId } from '../../audio/types';
 import type { Wishes } from './wish-flight';
-import type { SkyCall } from './festival-sky';
+import type { Hear } from './festival-sky';
 
 export class Festival {
   private close = false;
   private hooks = 0;
   private folds = 0;
   constructor(private readonly sound: (id: SfxId, at: Vec) => void) {}
-  readonly sky = (cue: SkyCall, at: Vec): void => {
+  readonly sky: Hear = (cue, at, silk) => {
     if (cue === 'charge') this.sound('sky-climb', at);
-    if (cue === 'break') this.sound('sky-burst', at);
+    if (cue === 'break') this.sound(silk ? `sky-${silk}` : 'sky-burst', at);
     if (cue === 'embers') this.sound('sky-spark', { x: at.x + 1.7, y: at.y - 3.7, z: at.z });
   };
   trigger(at: Vec): void {

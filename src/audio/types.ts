@@ -10,7 +10,7 @@ export const SFX_IDS = [
   'umbrella-fold', 'umbrella-belt', 'canvas-give',
   'cabin-slide', 'cabin-buffer', 'cabin-seal', 'cabin-truck', 'cabin-rain',
   'lantern-catch', 'lantern-bamboo', 'lantern-paper', 'lantern-fan', 'wet-snap',
-  'sky-climb', 'sky-burst', 'sky-spark', 'bay-peal', 'bay-roll', 'kite-red', 'kite-jade',
+  'sky-climb', 'sky-burst', 'sky-red', 'sky-jade', 'sky-spark', 'bay-peal', 'bay-roll', 'kite-red', 'kite-jade',
   // traversal
   'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush', 'wings', 'bike_bell', 'rats', 'squeal', 'cart', 'crackers',
   // melee

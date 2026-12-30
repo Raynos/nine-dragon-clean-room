@@ -5,7 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import { smooth } from '../../core/rng';
 import { attribute, exp, uv } from '../../look/tsl';
-import { fall, FireSky, type Flower, G, heatAt, type SkyCall, split } from './festival-sky';
+import { fall, FireSky, type Flower, G, heatAt, type Hear, split } from './festival-sky';
 import { Powder } from './powder';
 
 const STRIDE = 8;
@@ -178,7 +178,7 @@ export class SkyLights {
     for (const a of b.stars) this.ember(b, a);
   }
 
-  advance(dt: number, eye: Vec, hear?: (id: SkyCall, at: Vec) => void): void {
+  advance(dt: number, eye: Vec, hear?: Hear): void {
     if (!this.flow.live && !this.priming) { this.mesh.visible = this.smoke.mesh.visible = false; return; }
     if (this.reduced) this.flow.gentle = this.reduced.matches;
     this.flow.advance(dt, eye, hear);
