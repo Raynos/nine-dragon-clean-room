@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import type { Body } from '../../src/crowd/body';
 import { CrowdView, type Live } from '../../src/crowd/view';
 import { nightDye, nightRoster } from '../../src/crowd/wardrobe';
+import { KiteHands } from '../../src/zone/neighbourhood/dragon-gate/kite-hands';
 
 const player = { x: 0, y: 0, z: 4.5 };
 const resident = (id: string, x: number, z: number, voice: Live['who']['voice'] = 'shop'): Live => ({
@@ -63,6 +64,31 @@ it.each([331, 402, 900])('keeps the working face in the near mesh and light at %
   cook.look = null;
   for (let i = 0; i < 66; i++) step(cook);
   expect(aim(id.eyeL).y).toBeLessThan(-.35);
+}, 60000);
+
+it('keeps both eyes on the hook when the hawker turns a shoulder under the rising hand', async () => {
+  const { step, body } = await hall(900, [5]);
+  const seller = resident('hawker', .18, 4.7, 'skewer');
+  const hands = new KiteHands('jade', true);
+  seller.pose = hands.pose;
+  seller.expression = hands.face;
+  seller.gaze = seller.look = { x: .18, y: 2.13, z: 2.68 };
+  for (let i = 0; i < 60; i++) {
+    hands.at(i / 60);
+    step(seller);
+  }
+  const { doll, rig: { id } } = body('hawker')!;
+  const hook = new THREE.Vector3(0, 2.13, 2.02);
+  for (const i of [id.eyeL, id.eyeR]) {
+    const aim = new THREE.Vector3(0, 0, 1).applyQuaternion(doll.wq[i]!);
+    expect(aim.angleTo(hook.clone().sub(doll.wp[i]!))).toBeLessThan(.065);
+  }
+  expect(doll.wp[id.handR]!.y).toBeGreaterThan(1.5);
+  seller.gaze = null;
+  seller.expression = null;
+  seller.pose = null;
+  step(seller);
+  expect(body('hawker')?.serving).toBe(false);
 }, 60000);
 
 it('fills the near approach when the earlier crowd still occupies every body', async () => {
