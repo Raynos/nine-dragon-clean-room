@@ -79,7 +79,8 @@ export class HeroBody {
   private readonly point = (palm: Vec, dir: Vec, length: number): void => {
     // Behind his shoulder a back cut can pick up the corner of a stall.
     // Ahead, the stroke follows its own contact plane and spring.
-    if (this.fight.fighter.act && palm.z+dir.z*length>=0) return;
+    const cut = this.fight.fighter.act;
+    if (cut && (cut.pitch === undefined || cut.wall) && palm.z+dir.z*length>=0) return;
     const { facing, pos:p } = this.st, c = Math.cos(facing), s = Math.sin(facing);
     const x = c*palm.x+s*palm.z, z = c*palm.z-s*palm.x, y = p.y+palm.y;
     const { phys } = this.fight;

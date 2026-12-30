@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import { Vector3 } from 'three/webgpu';
+import { Viewpoint } from '../../pages/one/viewpoint';
+import { RULES } from '../../src/combat/data';
 import { SWORD } from '../../src/hero/jian';
 import { M } from '../../src/metrics';
 import { HeroBody } from '../../src/yard/bodies';
@@ -95,6 +97,35 @@ it.each([
   } finally { r.fight.phys.world.free(); }
 });
 
+// Eye-level cuts used to put both splinters above the top of a
+// landscape phone. Check the actual first rendered blade and its ray.
+it.each([-.24,.24])('sets a close free cut under the eye at pitch %d', async pitch => {
+  const r = await ring({ level:5, boxes:[{ ...box(0,52,-.45,6,2,.1), floor:'wood' }] });
+  try {
+    r.fighter.eyeLevel = true; r.look.pitch = pitch;
+    const b = new HeroBody(r.fight,'heroPhone');
+    const length = (SWORD.guard+SWORD.blade)*b.body.body.s, grip = b.body.sockets.gripR;
+    const tip = new Vector3();
+    let strikes = 0;
+    for (let i=-36; i<49; i++) {
+      if (i===0 || i===19) r.hand.tap('attack');
+      r.tick();
+      if ((i+1)%2) continue;
+      b.draw(M.tick*2,r.hero.pos);
+      const cut = r.of('clang')[strikes]?.wall;
+      if (!cut) continue;
+      grip.updateWorldMatrix(true,false);
+      tip.set(0,length,0).applyMatrix4(grip.matrixWorld);
+      expect(tip.distanceTo(cut.at)).toBeLessThan(.03);
+      const p = r.hero.pos;
+      expect(Math.atan2(cut.at.y-p.y-RULES.eyeHeight,p.z-cut.at.z)).toBeCloseTo(pitch,2);
+      expect(Math.abs(cut.at.x-p.x)).toBeLessThan(.06);
+      strikes++;
+    }
+    expect(strikes).toBe(2);
+  } finally { r.fight.phys.world.free(); }
+});
+
 it.each([false,true])('lets only the free steel clear a measured rim (post beside rail %s)', async post => {
   // Same heights and gap as the brass lookout and the west well rail.
   // A square cut here used to turn the tip down for one frame, missing
@@ -168,6 +199,38 @@ it.each([
     expect(fastest).toBeLessThan(turn ? 55 : 72);
     expect(r.of('swing').map(e=>e.move)).toEqual(turn ? ['draw cut'] : ['cut','back cut']);
     if (turn) expect(r.hero.pos.x).toBeLessThan(-.45);
+  } finally { r.fight.phys.world.free(); }
+});
+
+it('slides a free guard past the brass sight at his elbow without sparking on it', async () => {
+  const r = await ring({ level:5, boxes:[
+    { ...box(.55,50.75,-.195,.2,.75,.2), floor:'metal' },
+    { ...box(1.13,50.54,0,.08,.54,8), floor:'metal' },
+  ] });
+  try {
+    const b = new HeroBody(r.fight,'heroPhone'), { body } = b;
+    const len = (SWORD.guard+SWORD.blade)*body.body.s;
+    const grip = new Vector3(), tip = new Vector3(), axis = new Vector3();
+    const view = new Viewpoint();
+    view.toggle();
+    r.fighter.eyeLevel = view.begin('move',true,false);
+    view.lens(null,{ eye:r.hero.pos, look:r.look, yaw:0, pitch:-.1, roll:0, fov:66, near:.1,
+      heroShown:true, shakes:1 },r.hero.pos,M.tick,true,1.6);
+    r.hand.move.x = 1;
+    for (let i=-36; i<174; i++) {
+      if (i===0 || i===19) r.hand.tap('attack');
+      if (i===79) r.hand.tap('heavy');
+      r.tick();
+      b.draw(M.tick,r.hero.pos,null,1,view.bearing(r.hero.facing,r.fighter.act));
+      const socket = body.sockets.gripR;
+      socket.updateWorldMatrix(true,false);
+      grip.setFromMatrixPosition(socket.matrixWorld);
+      tip.set(0,len,0).applyMatrix4(socket.matrixWorld);
+      axis.subVectors(tip,grip).normalize();
+      expect(r.fight.phys.cast(grip.x,grip.y,grip.z,axis.x,axis.y,axis.z,len),`tick ${i}`).toBeNull();
+    }
+    expect(r.of('swing').map(e=>e.move)).toEqual(['cut','back cut','draw cut']);
+    expect(r.of('clang')).toHaveLength(0);
   } finally { r.fight.phys.world.free(); }
 });
 

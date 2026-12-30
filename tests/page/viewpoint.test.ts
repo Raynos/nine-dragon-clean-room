@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { Viewpoint } from '../../pages/one/viewpoint';
-import { RULES } from '../../src/combat/data';
+import { RULES, WEAPONS } from '../../src/combat/data';
 import { settingsPage } from '../../src/menu/pages/settings';
 
 const cam = {
@@ -73,6 +73,22 @@ it('gives a film or bow the entire lens, steps out for a fight and returns to th
   expect(view.begin('move',true,false)).toBe(true);
   expect(view.lens(null,cam,feet,1/30,true,1.6)).toBe(view.eyes);
   expect(view.inside).toBe(true);
+});
+
+it('can look over a shoulder without wrenching the committed edge from its mark', () => {
+  const view = new Viewpoint(), orbit = { ...cam, yaw: .6 };
+  view.toggle();
+  view.begin('move',true,false);
+  const facing = Math.PI, move = WEAPONS.jian.lights[0];
+  const cut = { yaw:facing, t:move.wind, pitch:-.1, move, weapon:'jian' as const,
+    lunge:0, late:0, hit:new Set<never>(), arc:move.arc };
+  expect(view.lens(null,orbit,feet,1/30,true,1.6).look.yaw).toBeCloseTo(orbit.yaw,5);
+  expect(view.bearing(facing,cut)).toBeCloseTo(cut.yaw,5);
+  const free = view.bearing(facing);
+  expect(free-facing).toBeGreaterThan(.4);
+  const t = (move.end+move.wind+move.active)/2;
+  expect(view.bearing(facing,{ ...cut,t })).toBeCloseTo((free+facing)/2,5);
+  expect(view.bearing(facing,{ ...cut,t:move.end })).toBeCloseTo(free,5);
 });
 
 it('explains the switch in the normal settings without adding a disc', () => {

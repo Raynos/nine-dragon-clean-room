@@ -135,6 +135,39 @@ describe('melee', () => {
     } finally { r.fight.phys.world.free(); }
   });
 
+  it('at eye level a free cut follows the view while his feet take the same sidestep', async () => {
+    const step = async (eyes:boolean) => {
+      const r = await ring({ level:5 });
+      try {
+        r.fighter.eyeLevel = eyes;
+        r.hand.move.x = 1;
+        r.hand.tap('attack');
+        r.run(.2);
+        return { yaw:r.fighter.act!.yaw, x:r.hero.pos.x, z:r.hero.pos.z, t:r.of('swing')[0].t };
+      } finally { r.fight.phys.world.free(); }
+    };
+    const free = await step(true), normal = await step(false);
+    expect(Math.sin(normal.yaw)).toBeCloseTo(1,4);
+    expect(Math.cos(free.yaw)).toBeCloseTo(-1,4);
+    expect(free.x).toBeGreaterThan(.5);
+    expect(free.x).toBeCloseTo(normal.x,3);
+    expect(free.z).toBeCloseTo(normal.z,3);
+    expect(free.t).toBe(normal.t);
+  });
+
+  it('keeps the chosen opponent on the tick a fight takes the eye-level lens', async () => {
+    const r = await ring({ level:5 });
+    try {
+      r.fighter.eyeLevel = true;
+      const f = r.fight.spawn('cleaver_boy',1,{ x:1.7,y:50,z:0 });
+      f.wake();
+      r.hand.move.x = 1; r.hand.tap('attack');
+      r.tick();
+      expect(Math.sin(r.fighter.act!.yaw)).toBeCloseTo(1,3);
+      expect(r.fighter.act!.pitch).toBeUndefined();
+    } finally { r.fight.phys.world.free(); }
+  });
+
   it('checks each forward stroke once against the brass post and never marks thin air over it', async () => {
     const r = await ring({ boxes:[{ ...box(0,50.75,-.55,.2,.75,.2), floor:'metal' }] });
     try {

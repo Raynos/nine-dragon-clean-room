@@ -449,10 +449,14 @@ export class Solver {
     room.edge?.(grip,from,blade);
     const { nx, nz, gap } = room;
     const over = (x: number,z: number,d = blade) => ((grip.x+d*x)*nx+(grip.z+d*z)*nz-gap)/d;
-    if (!room.touch && over(from.x,from.z)<0 && wp[h].x < left-.042 && wp[h].x > .042-right && grip.z < front-.076 && grip.z+blade*from.z < front
+    // When a turn catches the guard on the corner of a post, the tip
+    // can already point clear while the palm is still inside it.
+    const inside = grip.x*nx+grip.z*nz-gap+.042;
+    if (!room.touch && inside<=0 && over(from.x,from.z)<0 && wp[h].x < left-.042 && wp[h].x > .042-right && grip.z < front-.076 && grip.z+blade*from.z < front
       && wp[f].z < front-.075 && wp[f].x < left-.067 && wp[f].x > .067-right) return;
     // He draws the hilt towards his right hip when the wall reaches
     // his forearm. Reserve room for the wrist behind the knuckles.
+    if (inside>0 && !room.touch) { grip.x -= inside*nx; grip.z -= inside*nz; }
     const pull = Math.max(0,grip.z-front+.093);
     grip.z -= pull;
     grip.x = clamp(grip.x-.35*pull,.113-right,left-.113);

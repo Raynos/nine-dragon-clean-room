@@ -77,7 +77,9 @@ export class Fighter {
   ranged: RangedId = 'crossbow';
   /** Attached by the city's Haul. Other games keep their own loadout. */
   arc?: Arc;
-  /** which hand is up: melee is played in third person, ranged in first */
+  /** The unobstructed eye-level view can sight a free cut across a sidestep. */
+  eyeLevel = false;
+  /** which hand is up */
   drawn: 'melee' | 'ranged' = 'melee';
   /** 0 third person .. 1 first person, and 0 .. 1 down the sights */
   fp = 0;
@@ -95,6 +97,8 @@ export class Fighter {
     hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number;
     /** this stroke already hit a surface */ checked?: boolean;
     /** where the blade met the face ahead */ wall?: { at:Vec; rim:boolean };
+    /** A free cut at eye level. The step and the swing have separate bearings. */
+    step?:number; pitch?:number;
   } | null = null;
   get paired(): Foe | undefined {
     const a = this.act;
@@ -450,7 +454,9 @@ export class Fighter {
     const reach = Math.max(move.reach + move.lunge, move.reach * .55 + RULES.stepMost) + (move.lunge > RULES.stepMost - 1 ? RULES.reachOut : .6);
     const f = chosen ?? this.target(reach + pursuit, stick);
     if (f) this.at = { foe: f, t: this.fight.time };
-    const yaw = f ? Math.atan2(f.pos.x - p.x, f.pos.z - p.z) : stick ?? h.facing;
+    const sight = this.eyeLevel && h.grounded && !f && !this.fight.fighting && w === WEAPONS.jian
+      && (move.wide || move.id === 'thrust');
+    const yaw = f ? Math.atan2(f.pos.x - p.x, f.pos.z - p.z) : sight ? this.fight.look.yaw+Math.PI : stick ?? h.facing;
     let lunge = stick === null ? 0.2 * move.lunge : 0.5 * move.lunge;
     if (f && move.lunge > 0) {
       const d = Math.hypot(f.pos.x - p.x, f.pos.z - p.z);
@@ -460,9 +466,11 @@ export class Fighter {
       if (lunge > step && !this.room(yaw, lunge + M.bodyRadius)) lunge = 0;
       if (move.through && this.room(yaw, d + move.through)) lunge = Math.min(d + move.through, move.lunge + move.through);
     }
-    if (!this.room(yaw, lunge)) lunge = 0;
+    const step = sight && stick !== null ? stick : yaw;
+    if (!this.room(step, lunge)) lunge = 0;
     const late = move.through ? 0 : Math.max(0, lunge / RULES.stepSpeed - move.wind);
     this.act = { move, weapon: w.id, t: -late, late, yaw, lunge, hit: new Set(), arc: move.arc };
+    if (sight) { this.act.step = step; this.act.pitch = this.fight.look.pitch; }
     this.fight.emit({ type: 'swing', weapon: w.id, move: move.id, heavy: !!move.heavy });
   }
   /** the blade up, to whoever strikes next */
@@ -549,7 +557,8 @@ export class Fighter {
     }
     else if (a.lunge) {
       const pace = move.through ? (a.t < step ? a.lunge / (step + a.late) : 0) : stepPace(a.lunge, a.t + a.late, step + a.late);
-      if (pace > 0) this.hero.drive(Math.sin(a.yaw) * pace, Math.cos(a.yaw) * pace);
+      const bearing = a.step ?? a.yaw;
+      if (pace > 0) this.hero.drive(Math.sin(bearing) * pace, Math.cos(bearing) * pace);
       else if (a.t < step + GLIDE + DT) this.hero.drive(0, 0);
     }
     if (!this.hero.grounded && a.t < live && !(move === SPIKE && a.hit.size)) this.hero.vel.y = Math.max(this.hero.vel.y, 0); // it hangs for the cut
@@ -588,7 +597,11 @@ export class Fighter {
     // A post beside his shoulder still restricts his reach. But if it
     // ends behind his wrist, let the edge meet what is in front of it.
     if (a.weapon === 'jian') {
-      const wrist = phys.cast(p.x-z*.27,y,p.z+x*.27,x*side,0,z*side,room);
+      // Closer to his ribs he turns the forearm farther forward. A
+      // telescope that ends under the elbow should never ring a metre
+      // behind the steel. A short board at full reach still can.
+      const fore = clamp(.82-.75*hit.t,.27,.54);
+      const wrist = phys.cast(p.x-z*fore,y,p.z+x*fore,x*side,0,z*side,room);
       if (!wrist || Math.abs(wrist.t-hit.t)>.2) return;
     }
     const at = { x:p.x+x*side*hit.t, y, z:p.z+z*side*hit.t };
@@ -629,8 +642,11 @@ export class Fighter {
     // The blade rolls up a close wall. Aim along the raised point, then
     // try the lower edge for a parapet or a post. Do not mark a second
     // object through a gap in the first one.
-    const high = (move.heavy || thrust ? 1.78 : 1.96)-.69*clamp((hit.t-1)/.65,0,1);
-    const across = move.heavy ? -.025 : thrust ? -.11 : -.22;
+    // At eye level, meet his gaze where the wrist can still reach it.
+    // Looking straight up cannot extend his arm beyond the blade.
+    const high = a.pitch === undefined ? (move.heavy || thrust ? 1.78 : 1.96)-.69*clamp((hit.t-1)/.65,0,1)
+      : clamp(RULES.eyeHeight+Math.tan(clamp(a.pitch,-1,1))*hit.t,1.44,1.87);
+    const across = a.pitch !== undefined ? -.044 : move.heavy ? -.025 : thrust ? -.11 : -.22;
     const edge = (y: number, shift: number, rim = false) => {
       const ox = p.x+z*shift, oz = p.z-x*shift;
       const h = phys.cast(ox,p.y+y,oz,x,0,z,reach);

@@ -204,6 +204,7 @@ export class OneGame implements PlayedGame {
     if (this.comes && !this.comes.tick(hero)) { fight.phys.step(); return; }
     /* (in the free city he flies whenever he likes, and nothing unseen holds him; a mission's beat has him on his feet) */ hero.roams = !!this.comes && (!p || !!p.roams); if (input.consume('fly') && this.mayFly(p, still)) hero.fly(); else if (hero.flies && !hero.roams) hero.fly(false);
     bowHands(this, input, hands, fight.fighter.arc?.signal?.()); fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all' || hero.dead; // (a blow on a man who has fallen to his death would count as his defeat)
+    fight.fighter.eyeLevel = this.eyeLevel && !this.filmed && !p?.duel && hands==='all';
     fight.tick(hands === 'none' ? NONE : hands === 'walk' ? this.walk : input, this.cam); bowMode(this, input); if (this.comes && !hero.dead) hero.within(N.worldSide);
     if (mayFall(still ? null : p, this.filmed)) this.falls();
     this.back.tick(M.tick / hero.pace);
@@ -256,7 +257,7 @@ export class OneGame implements PlayedGame {
       st.lookAt = lead?.lookAt ?? null;
       st.gaze = lead?.gaze ?? null;
       if (lead?.face) st.face = { ...lead.face, ...st.face };
-      this.body.draw(gone, feet, this.contact.deck ?? this.deck, k, this.viewpoint.bearing(hero.facing));
+      this.body.draw(gone, feet, this.contact.deck ?? this.deck, k, this.viewpoint.bearing(hero.facing,fight.fighter.act));
       st.face = feel;
     }
     if (this.viewpoint.inside && finder) this.him.group.visible = false;

@@ -2,7 +2,8 @@ import type { SpringCamera } from '../../src/actors/camera';
 import { Eyes, underGrip } from '../../src/actors/eyes';
 import type { MoveState } from '../../src/actors/mover';
 import type { Vec } from '../../src/core/hook';
-import { clamp, damp } from '../../src/core/rng';
+import type { Fighter } from '../../src/combat/fighter';
+import { angDiff, clamp, damp, smooth } from '../../src/core/rng';
 import type { Lens } from './types';
 
 type Arm = Pick<SpringCamera,'eye'|'look'|'yaw'|'pitch'|'roll'|'fov'|'near'|'heroShown'|'shakes'>;
@@ -38,11 +39,18 @@ export class Viewpoint {
 
   /** Turn under the handle, or step around on foot, keeping a little
    * shoulder lead in the direction of travel. Never steer the controls. */
-  bearing(facing: number): number {
+  bearing(facing: number, cut?: Fighter['act']): number {
     if (!this.inside) return facing;
     const forward = this.eyes.look.yaw + Math.PI;
     if (this.suspended) return forward + .19*Math.sin(facing-forward);
-    return this.planted ? forward + .21*Math.sin(facing-forward) : facing;
+    if (!this.planted) return facing;
+    const shoulders = forward + .21*Math.sin(facing-forward);
+    if (cut?.pitch === undefined) return shoulders;
+    // A sidestep may take him left or right, but his shoulders have
+    // committed through the blow. His eyes can already turn to the next.
+    const release = cut.move.wind + cut.move.active;
+    const weight = smooth(0,.067,cut.t)*smooth(cut.move.end,release,cut.t);
+    return shoulders + weight*angDiff(shoulders,cut.yaw);
   }
 
   lens(loan: Lens | null, cam: Arm, feet: Vec, dt: number, grounded: boolean, aspect: number, gaze?: number | null): Lens {
