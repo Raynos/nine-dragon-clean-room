@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { PODIUM } from '../../../src/look/light/kowloon/podium';
 import { Day } from '../../../pages/city/day';
 import { coast, oppositeBank } from '../../../src/look/light/harbour';
 
@@ -10,7 +11,7 @@ it.each([true,false])('keeps the shopfronts back from the five nearest streets (
   let houses = 0, tight = Infinity;
   try {
     for (let i=0; i<p.count; i++) {
-      if (t.getW(i)!==0 || s.getW(i)<-1 || p.getY(i)-s.getY(i)/2 > .01) continue;
+      if ((t.getW(i)!==0 && t.getW(i)!==PODIUM) || s.getW(i)<-1 || p.getY(i)-s.getY(i)/2 > .01) continue;
       const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x,z);
       const d = r - coast(Math.atan2(z,x));
       if (d<8 || d>=488) continue;

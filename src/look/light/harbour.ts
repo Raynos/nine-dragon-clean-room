@@ -2,6 +2,7 @@
 // and the low city are now in metres, in the same place from every terrace.
 // The ground is part of the sky. The houses are one batch of solid shapes.
 import * as THREE from 'three/webgpu';
+import { FLATS, PODIUM, podium } from './kowloon/podium';
 import { WATERFRONT } from './kowloon/pavement';
 import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
 import { channel } from './kowloon/channel';
@@ -361,7 +362,20 @@ export function waterfront(phone: boolean): Offshore[] {
         // continuous skyline. Keep the same lots and sun on both screens.
         const build = row > 2 ? !phone || metres < 1130 || high >= 22
           : !ports.occupied(lot.x, lot.z, Math.hypot(lot.deep, lot.wide) * .5);
-        if (build) all.push(h);
+        if (build) {
+          // Densify the first six blocks without disturbing the random
+          // sequence that sets out the hills or the working docks.
+          const corner = h.seed*131%1;
+          const retail = row<6 && high>=27.2 && corner>.17;
+          if (retail) {
+            const w = Math.max(wide,block/n*(.91+corner*.07));
+            const d = Math.max(deep,47+corner*13);
+            const shops = frontage(row,bearing,drift,angle,w,d);
+            if (row>2 || !ports.occupied(lot.x,lot.z,Math.hypot(shops.deep,shops.wide)*.5)) {
+              all.push(...podium(h,shops));
+            } else all.push(h);
+          } else all.push(h);
+        }
         if (high > 75 || next() < .23) {
           // Keep the skyline and streets on a phone. The back rows'
           // little lift rooms disappear first at this distance.
@@ -464,6 +478,8 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const inland = step(0, plot.w).oneMinus(), street = step(.5, plot.y.sub(20)), tower = step(68, plot.y);
   // The tight light wells of older flats, a hotel with long balcony
   // bands, and the paired vertical lights of new office towers.
+  const arcade = step(abs(turn.w.sub(PODIUM)),.016);
+  const upstairs = step(abs(turn.w.sub(FLATS)),.016);
   const office = max(step(.69, kind).mul(tower), step(.936, at.w).mul(step(turn.w, -.5)));
   const balcony = step(.63, fract(at.w.mul(21))).mul(office.oneMinus());
   const period = mix(at.w.mul(1.9).add(2.6), 2.25, office);
@@ -538,7 +554,9 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const edge = border.mul(office).mul(step(.42, fract(at.w.mul(36))));
   const electric = colour(fract(kind.mul(18))).mul(step(.73, at.w)).mul(edge.add(cap.mul(tower))).mul(.94);
   const strip = river.mul(low.mul(1.7).add(cap.mul(.84)));
-  const shops = colour(kind).mul(low.mul(street).mul(.4)).mul(who.mul(who).add(.25));
+  const canopy = smoothstep(1.04,.24,abs(y.sub(5.96))).mul(arcade);
+  const signs = max(street,arcade).mul(upstairs.oneMinus());
+  const shops = colour(kind).mul(low.mul(signs).mul(.4).add(canopy.mul(.86))).mul(who.mul(who).add(.25));
   const window = mix(vec3(0), glow.mul(shadow).mul(belt.oneMinus()).mul(core.oneMinus()).add(shops).add(electric).add(strip), tank.oneMinus()).mul(lamps);
   // On the roofs: low parapets, their own shade and patches over vent
   // shafts, visible from the high terraces but nowhere near the horizon.

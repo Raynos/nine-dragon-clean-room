@@ -3,6 +3,7 @@
 // spill from amber and cold shopfronts. One survey per city, no readback.
 import * as THREE from 'three/webgpu';
 import type { Offshore } from '../ferry';
+import { FLATS, PODIUM } from './podium';
 
 // Enclose the furthest point on the fifth road, plus enough room to
 // follow sunlight across the next block before the field runs out.
@@ -12,7 +13,8 @@ export function pavement(lots: readonly Offshore[], phone: boolean, shore: (angl
   const n = phone ? 704 : 1024, step = WATERFRONT/n;
   const bytes = new Uint8Array(n*n*4);
   for (const b of lots) {
-    if (b.base !== 0 || b.velocity || b.part || b.pier < -1) continue;
+    const upper = b.part === FLATS, shop = b.part === PODIUM;
+    if (b.velocity || b.pier < -1 || (!upper && !shop && (b.base !== 0 || b.part))) continue;
     // Allow one whole block and a long low sun ray beyond the blend.
     const limit = shore(Math.atan2(b.z,b.x)) + 647;
     if (b.x*b.x + b.z*b.z > limit*limit) continue;
@@ -28,8 +30,8 @@ export function pavement(lots: readonly Offshore[], phone: boolean, shore: (angl
     // Use the same dye and ground floor as the windows on the mesh.
     const dye = b.seed*57.77%1;
     const channel = dye >= .61 && dye < .91 ? 3 : 2;
-    const wattage = b.high < 20.5 ? 0 : (b.pier < 0 ? 123 : 182);
-    const height = Math.min(255, Math.round(b.high));
+    const wattage = upper || (!shop && b.high < 20.5) ? 0 : (b.pier < 0 ? 123 : 182);
+    const height = Math.min(255, Math.round(b.base+b.high));
     for (let j=j0; j<j1; j++) {
       const z = (j+.5-n*.5)*step-b.z;
       for (let i=i0; i<i1; i++) {
