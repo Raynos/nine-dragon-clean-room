@@ -452,7 +452,8 @@ export class Crowd {
       : his > 5 || a.scared || (a.haven && !post) ? 4.2 : pace && his < STANDS ? 1 : 2;
     const k = g > 1e-4 ? Math.min(1, (quick * dt) / g) : 0;
     a.off.x += gx * k; a.off.z += gz * k;
-    if (pace > 0 && a.far < 12 && !rides && !a.scared && !a.haven && !pass && !w.keep.length) {
+    const walkingBack = !a.walk && a.spot.kind === 'stand' && !a.spot.snug && Math.abs(a.off.x) + Math.abs(a.off.z) > .04;
+    if ((pace > 0 || walkingBack) && a.far < 12 && !post && !rides && !a.scared && !a.haven && !pass && !w.keep.length) {
       for (const b of this.up) {
         if (b === a || b.far > 14 || b.there === false) continue;
         this.separate(a, on, b.pos, dt, w);
@@ -641,7 +642,10 @@ export class Crowd {
     const berth = w.berth ?? ASIDE; let x = 0, z = 0, most = 1.5, round: [number, number] | null = null;
     const passing = a.spot.snug && !a.walk ? [] : [{ pos: w.hero, vel: w.vel }];
     if (w.runs && passing.length) passing.push(w.runs);
-    if (pace && a.far < 12 && !a.scared && w.carriers?.length) passing.push(...w.carriers);
+    // A shopper pauses at both ends of an aisle. Hold the gap through
+    // that turn, keeping vendors and seated people at their own posts.
+    if (w.carriers?.length && a.far < 12 && !a.scared && passing.length &&
+        (pace || (!a.walk && a.who.walks.length && a.spot.kind === 'stand' && !a.spot.job && !w.posts?.has(a.who.id)))) passing.push(...w.carriers);
     for (const h of passing) {
       if (Math.abs(h.pos.y - on.y) >= 2 || Math.hypot(a.pos.x - h.pos.x, a.pos.y - h.pos.y, a.pos.z - h.pos.z) >= 9) continue;
       const speed = Math.hypot(h.vel.x, h.vel.z);

@@ -4,6 +4,27 @@ import { people as well } from '../../src/districts/the-well/people';
 import { Crowd, type World } from '../../src/town/crowd';
 import { planOf } from '../../src/zone/people';
 
+test('when a shopper stops to turn, they keep the return trip of the loaded porter clear', () => {
+  const at = (x: number, z: number) => ({ x, y: 0, z });
+  const c = new Crowd();
+  c.add(planOf({ stands: [], rounds: [{ id: 'buyer', along: [at(0, 0), at(9, 0)], pace: 1,
+    stops: [{ at: 0, secs: 7 }, { at: 1, secs: 1 }] }] }, 'stall').plan);
+  const courier = { pos: at(0, .26), vel: at(0, 0) };
+  const w: World = {
+    hero: at(0, 5), vel: at(0, 0), rain: 0, danger: [], keep: [], ready: () => true, feel: () => 0, carriers: [courier],
+  };
+  let near = Infinity, count = 0;
+  for (let i = 0; i < 2400; i++) {
+    c.tick(1 / 60, w);
+    for (const a of c.awake) if (Math.abs(a.pos.x) < .35 && i > 60) {
+      near = Math.min(near, Math.hypot(a.pos.x, a.pos.z - courier.pos.z));
+      count++;
+    }
+  }
+  expect(count).toBeGreaterThan(120);
+  expect(near).toBeGreaterThan(.57);
+});
+
 test('a porter sorting freight in the aisle keeps his place while a shopper passes on foot', () => {
   const at = (x: number, z: number) => ({ x, y: 0, z });
   const c = new Crowd();
