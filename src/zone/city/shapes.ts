@@ -44,7 +44,7 @@ const BLOCK = { ...DENSE, span: 6, packed: { most: 100_000, fine: 16 } };
 type Kind = 'shapes' | 'green' | 'cloth' | 'awnings' | 'sails' | 'goods' | 'near' | 'rock' | 'wet';
 const REST = ['green', 'cloth', 'awnings', 'sails', 'goods', 'near', 'rock', 'wet'] as const, sizeOf = (kind: Kind): number => (kind === 'shapes' ? TILE.walls : kind === 'sails' ? TILE.whole : TILE.rest);
 interface Cut extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { kind: Kind; name: string; tiles: Plain[] }
-export interface Packed { cut: Cut[]; rest: Omit<Drawn, 'look' | 'prints' | 'loose' | 'kept'>; lens: NonNullable<Looks['look']>['lens']; prints: { name: StreetPrint['name']; at: number[] }[]; loose: Loose[]; kept: { name: string; g: Plain; parts: Parted['parts'] }[] }
+export interface Packed { cut: Cut[]; rest: Omit<Drawn, 'look' | 'prints' | 'loose' | 'kept'>; lens: NonNullable<Looks['look']>['lens']; prints: { name: StreetPrint['name']; at: number[] }[]; loose: Loose[]; kept: { name: string; g: Plain; parts: Parted['parts']; rows?: Parted['rows'] }[] }
 interface Loose extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { name: string; g: Plain }
 
 /** as much of a Shape as is needed to put it into the picture */
@@ -71,14 +71,14 @@ export function pack({ look, prints, loose = [], kept = {}, ...rest }: Drawn): P
   const one = (kind: Kind, name: string, s: Shape): Cut => ({ kind, name, triangles: two && (kind === 'near' || (kind === 'shapes' && name === two.name)) ? made(kind, name, s).index!.count / 3 : s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, tiles: s.triangles ? (kind === 'near' ? smalls(made(kind, name, s), rest.floors) : tiled(made(kind, name, s), sizeOf(kind))).map(plain) : [] });
   const takes = (from: object, name: string): Shape => { const all = from as Record<string, Shape>, s = all[name]!; delete all[name]; return s; };
   return { cut: [...Object.keys(look.shapes).map((name) => one('shapes', name, takes(look.shapes, name))), ...REST.flatMap((k) => (look[k] ? [one(k, k, takes(look, k))] : []))], rest, lens: look.lens, prints: prints.map(({ name, at }) => ({ name, at: at.toArray() })),
-    loose: loose.map(({ name, shape: s }) => ({ name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, g: plain(s.build()) })), kept: Object.entries(kept).map(([name, { g, parts }]) => ({ name, g: plain(g), parts })) };
+    loose: loose.map(({ name, shape: s }) => ({ name, triangles: s.triangles, panes: s.panes, boards: s.boards, bills: s.bills, g: plain(s.build()) })), kept: Object.entries(kept).map(([name, { g, ...parts }]) => ({ name, g: plain(g), ...parts })) };
 }
 /** the buffers in it, which change hands instead of being copied */
 export const buffers = (p: Packed): ArrayBuffer[] => [...new Set([...p.cut.flatMap((c) => c.tiles), ...p.loose.map((q) => q.g), ...p.kept.map((q) => q.g)].flatMap((t) => [t.index.buffer, ...t.attrs.map((a) => a.array.buffer)]))] as ArrayBuffer[];
 export function unpack({ cut: all, rest, lens, prints, loose, kept }: Packed): Drawn {
   const made = all.map((c) => [c, new Ready(c.tiles.map(drawn), c.triangles, c.panes, c.boards, c.bills) as unknown as Shape] as const), of = (k: Kind): [string, Shape][] => made.filter(([c]) => c.kind === k).map(([c, s]) => [c.name, s]);
   return { ...rest, look: { shapes: Object.fromEntries(of('shapes')), ...Object.fromEntries(REST.flatMap(of)), lens }, prints: prints.map(({ name, at }) => ({ name, at: new THREE.Matrix4().fromArray(at) })),
-    ...(loose.length && { loose: loose.map(({ name, g, ...s }) => ({ name, shape: { ...s, build: () => drawn(g) } })) }), ...(kept.length && { kept: Object.fromEntries(kept.map(({ name, g, parts }) => [name, { g: drawn(g), parts }])) }) };
+    ...(loose.length && { loose: loose.map(({ name, g, ...s }) => ({ name, shape: { ...s, build: () => drawn(g) } })) }), ...(kept.length && { kept: Object.fromEntries(kept.map(({ name, g, ...parts }) => [name, { g: drawn(g), ...parts }])) }) };
 }
 
 const here = import.meta.glob<Shapes>('../../districts/*/shapes.ts', { import: 'shapes' }), path = (id: string): string => `../../districts/${id}/shapes.ts`;

@@ -3,10 +3,11 @@
 // triangles of the look that isn't shown are folded to nothing. So nothing is loaded in the middle of a fight, and no look costs a draw more.
 import * as THREE from 'three/webgpu';
 import { Green } from '../green/green';
+import type { Stretch } from './strips';
 import { Shape } from '../parts/shape';
 
 /** see Kept.parted. Of each part: its name, the first and last place in the index, the first and last corner */
-export interface Parted { g: THREE.BufferGeometry; parts: [name: string, from: number, to: number, first: number, last: number][] }
+export interface Parted { rows?: Stretch[]; g: THREE.BufferGeometry; parts: [name: string, from: number, to: number, first: number, last: number][] }
 /** A Green in which named parts can be shown and hidden after it was built. */
 export class Kept extends Green {
   private readonly parts = new Map<string, readonly [from: number, to: number, first: number, last: number]>(); private still: ArrayLike<number> = []; private built: THREE.BufferGeometry | null = null; private fixed: THREE.BufferGeometry | null = null; private all: ArrayLike<number> = []; private readonly gone = new Set<string>();
