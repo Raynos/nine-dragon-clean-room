@@ -105,7 +105,7 @@ export class Person {
     for (const c of chains) for (let i = 0; i < c.rest.length; i++) { const b = new THREE.Bone(); b.matrixAutoUpdate = false; this.group.add(b); this.bones.push(b); this.laid.push(b.matrix); }
     // (the number of bones is part of a shader: skin and teeth hang on two, hair on one of two numbers)
     const hung = (n: number): THREE.Skeleton => { const l = Array.from({ length: n }, (_, i) => this.bones[i] ?? this.trunk); return new THREE.Skeleton(l, l.map(() => new THREE.Matrix4())); }, two = hung(2), many = hung(this.bones.length <= 20 ? 20 : Math.max(72, this.bones.length));
-    this.face = { head, look, today: this.today, shut: this.shut, mouth: this.mouth, tint: new THREE.Color(1, 1, 1) };
+    this.face = { group: this.group, head, look, today: this.today, shut: this.shut, mouth: this.mouth, tint: new THREE.Color(1, 1, 1) };
     const cut = o.size ?? 'close', size = cut === 'close' ? '' : ` ${cut}`, add = (what: string, g: THREE.BufferGeometry, m: THREE.Material, shade = true): THREE.Mesh => {
       const mesh = new THREE.SkinnedMesh(g, m); mesh.userData.face = this.face; const moves = (mesh.userData.moves = movesOf(g, this.skull.matrix)); if (moves.count) this.moving.push(moves);
       mesh.bind(what === 'hair' ? many : two, new THREE.Matrix4()); mesh.castShadow = shade; mesh.receiveShadow = true; mesh.frustumCulled = false; this.group.add(mesh);
