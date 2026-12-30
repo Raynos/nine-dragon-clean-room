@@ -2,6 +2,7 @@ import type { Footfall } from '../audio/body-sounds';
 import { tap } from '../core/haptics';
 import type { Input } from '../core/input';
 import { isRanged } from './data';
+import { rebound } from './impact';
 import type { Fight } from './fight';
 
 /** Weight in the low motor, a metal edge in the high one. One blow can
@@ -47,7 +48,12 @@ export function impacts(fight: Fight, hand: Pick<Input, 'device' | 'blocked' | '
         else pulse(.32, .18, 52);
         break;
       case 'parry': pulse(e.tell.attack.heavy ? .62 : .25, e.precise ? .9 : .58, 64); break;
-      case 'clang': pulse(.07, .47, 35); break;
+      case 'clang': {
+        if (!e.wall) { pulse(.07,.47,35); break; }
+        const k = rebound[e.wall.floor], load = e.wall.heavy ? 1 : .62;
+        pulse(.32*load,.07+.58*k*load,Math.round(19+31*k+11*load));
+        break;
+      }
       case 'finish': case 'drop_strike': pulse(.8, .55, 114); break;
       case 'fire': if (e.charged) pulse(.45, .3, 65); else pulse(.12, .31, 34); break;
     }

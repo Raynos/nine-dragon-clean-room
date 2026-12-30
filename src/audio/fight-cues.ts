@@ -3,7 +3,8 @@
 import type { BossCue } from '../combat/boss';
 import { isRanged } from '../combat/data';
 import type { Fight } from '../combat/fight';
-import { struckSurface } from '../combat/impact';
+import { rebound, struckSurface } from '../combat/impact';
+import type { Floor } from '../core/physics';
 import type { Strike } from '../foes/data';
 import type { PlayOpts, SfxId, Vec3 } from './types';
 
@@ -34,6 +35,10 @@ const BOSS: Record<BossCue, readonly [SfxId, PlayOpts]> = {
 
 /** three cuts in a row are not one sound three times: the second a little brighter, the thrust lower and fuller */
 const CHAIN: Partial<Record<string, PlayOpts>> = { 'back cut': { pitch: 1.07 }, thrust: { pitch: 0.86, volume: 1.2 } };
+
+const WALL: Record<Floor,SfxId> = {
+  stone:'blade_stone', metal:'hit_metal', tile:'pane_tap', wet:'wet-snap', wood:'blade_wood', dirt:'ledge_grip',
+};
 
 export interface Speaker { play(id: SfxId, opts?: PlayOpts): void }
 
@@ -168,7 +173,16 @@ export function fightCues(fight: Fight, out: Speaker): void {
         if (h.killed && !h.blocked && !h.heavy && !isRanged(h.weapon)) at('jian_heavy', h.at, { pitch: 1.12, volume: .7 });
         break;
       }
-      case 'clang': at('hit_metal'); break;
+      case 'clang': {
+        if (!e.wall) { at('hit_metal'); break; }
+        const { at:point, floor, heavy } = e.wall;
+        const k = rebound[floor], load = heavy ? 1 : .77;
+        // The surface sounds first. Enough of the blow comes back
+        // through the blade to hear a separate ring on a hard wall.
+        at(WALL[floor],point,{ pitch:heavy ? .84 : 1.04, volume:load });
+        at('blade_clash',point,{ pitch:heavy ? .79 : .98, volume:load*(.07+.59*k), delay:.008 });
+        break;
+      }
       case 'draw': at('weapon_swap'); break;
       case 'fire': at(e.weapon === 'firework' ? 'firework_launch' : e.weapon === 'rail-rifle' ? 'thunder_shot' : 'crossbow_shot', undefined, e.charged ? { pitch: .75, volume: 1.3 } : {}); break;
       case 'blast': at('firework_burst', e.at, e.charged ? { pitch: .82, volume: 1.2 } : {}); break;

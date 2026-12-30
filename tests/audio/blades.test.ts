@@ -21,6 +21,30 @@ async function stage() {
   return { r, heard, blow, guard, drone };
 }
 
+it('places both the wall impact and the ringing blade at the point of contact', async () => {
+  const { r, heard } = await stage();
+  const at = { x:-.81,y:51.12,z:-.42 }, normal = { x:1,y:0,z:0 };
+  const ring = (floor: 'metal'|'wood'|'tile'|'stone'|'wet'|'dirt', heavy = false) => {
+    heard.length = 0;
+    r.fight.emit({ type:'clang', wall:{ at, normal, floor, heavy } });
+    expect(heard).toHaveLength(2);
+    for (const { opts } of heard) expect(opts.pos).toEqual(at);
+    expect(heard[1].id).toBe('blade_clash');
+    return heard.slice();
+  };
+  const steel = ring('metal'), wood = ring('wood'), soil = ring('dirt');
+  expect(steel[0].id).toBe('hit_metal');
+  expect(wood[1].opts.volume!).toBeLessThan(steel[1].opts.volume!);
+  expect(soil[1].opts.volume!).toBeLessThan(wood[1].opts.volume!);
+  expect(ring('wood',true)[0].opts.pitch!).toBeLessThan(wood[0].opts.pitch!);
+  const attacks = [steel,wood,soil,ring('stone'),ring('tile'),ring('wet')];
+  expect(new Set(attacks.map(s=>s[0].id)).size).toBe(6);
+  // A fighter's own block still sounds at the fighter.
+  heard.length = 0;
+  r.fight.emit({ type:'clang' });
+  expect(heard.map(h=>h.id)).toEqual(['hit_metal']);
+});
+
 it('a shove against the pipe and a crash into loose links sound at the point of contact without doubling the catch', async () => {
   const { r, guard, heard } = await stage();
   const at = { x: 2.54, y: 51.1, z: .2 };

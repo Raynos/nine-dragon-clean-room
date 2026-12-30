@@ -27,6 +27,22 @@ test('a hard drop has weight, metal rings more than dirt and a step never buzzes
   expect(playEffect).toHaveBeenCalledTimes(3);
 });
 
+test('a blade that catches metal rings in the fingers and a hard swing carries more weight', async () => {
+  const { fight } = await ring({ level: 3 });
+  const playEffect = vi.fn(async (_type: string, _effect: GamepadEffectParameters) => 'complete');
+  vi.stubGlobal('navigator', { getGamepads: () => [{ connected:true, vibrationActuator:{ playEffect } }] });
+  impacts(fight, { device:'gamepad', blocked:false, vibration:1 });
+  vi.spyOn(performance,'now').mockReturnValueOnce(50).mockReturnValueOnce(450).mockReturnValue(900);
+  const wall = { at:{x:.84,y:51,z:0}, normal:{x:-1,y:0,z:0}, heavy:false };
+  fight.emit({ type:'clang',wall:{ ...wall, floor:'wood' } });
+  fight.emit({ type:'clang',wall:{ ...wall, floor:'metal' } });
+  fight.emit({ type:'clang',wall:{ ...wall, floor:'metal', heavy:true } });
+  const [wood,steel,heavy] = playEffect.mock.calls.map(c=>c[1]);
+  expect(wood.weakMagnitude!).toBeLessThan(steel.weakMagnitude!);
+  expect(heavy.strongMagnitude!).toBeGreaterThan(steel.strongMagnitude!);
+  expect(wood.duration!).toBeLessThan(steel.duration!);
+});
+
 test('a knockdown cuts through a glancing hit but multiple contacts never buzz over it', async () => {
   const { fight } = await ring({ level: 3, seed: 1 });
   const vibrate = vi.fn();

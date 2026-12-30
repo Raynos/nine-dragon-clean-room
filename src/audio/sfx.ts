@@ -480,7 +480,21 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.ring({ f: rand(540, 690), r: [1, 2.4, 3.91], dur: .145, peak: .094 });
     s.noise({ t: .023, dur: .11, a: .007, peak: .32, type: 'bandpass', f: 1900, f2: 630, q: .73 });
   } },
-  hit_metal: { g: 0.7, sp: 1.2, fn: (s) => {
+  blade_stone: { g:.62, sp:1.4, fixed:true, fn: s => {
+    // A hard tick, followed by a longer rasp as the point skates.
+    transient(s,0,.61,4520);
+    thump(s,.002,246,94,.091,.36);
+    s.noise({ t:.005, dur:rand(.081,.136), a:.015, peak:.41, color:'p', f:3690, f2:1110, q:1.3 });
+    crackle(s,.032,.097,.16,2290);
+  } },
+  blade_wood: { g:.74, sp:1.6, fixed:true, fn: s => {
+    // The board gives a low knock, then a few fibres break unevenly.
+    thump(s,0,184,81,.113,.61);
+    s.tone({ f:rand(284,358), f2:205, dur:.084, peak:.21, w:'triangle' });
+    transient(s,0,.42,1260);
+    for (let i=0;i<3;i++) click(s,.011+i*.017+rand(0,.009),rand(1620,3140),.32-.067*i,.021);
+  } },
+  hit_metal: { g: 0.7, sp: 1.2, fixed:true, fn: (s) => {
     transient(s, 0, 0.5, 3000);
     s.ring({ f: rand(1050, 1150), r: [1, 2.76, 5.4], dur: 0.65, peak: 0.17 });
     if (chance(0.3)) s.tone({ t: 0.02, f: 3800, f2: 1900, dur: 0.25, peak: 0.03 }); // ricochet
