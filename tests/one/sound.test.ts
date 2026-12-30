@@ -22,6 +22,29 @@ describe('what one hears in the first mission', () => {
     one.sound('grapple_release', pos);
     expect(e.play.mock.calls).toEqual([['line_catch', { pos }], ['grapple_release', { pos }]]);
   });
+  it('lets boots hit before the pylon hook and keeps the walking crew on time', () => {
+    const e = quiet(), one = new OneSound(e), pos = { x: 8, y: 249, z: 4 };
+    one.beat('ten');
+    one.sound('clack', pos);
+    const [id, hook] = e.play.mock.calls[0];
+    expect(id).toBe('grapple_hit');
+    expect(hook.pos).toEqual(pos);
+    expect(hook.delay).toBeGreaterThan(.06);
+    expect(hook.delay).toBeLessThan(.15);
+    expect(hook.volume).toBeLessThan(.8);
+    const play = vi.fn();
+    for (const beat of ['ten', 'five'] as const) {
+      one.beat(beat);
+      Object.assign(one, { once: { play } });
+      one.sound('clack', pos);
+      Object.assign(one, { once: null });
+    }
+    const [[name, drop], [, step]] = play.mock.calls;
+    expect(name).toBe('one-clack');
+    expect(drop.wait).toBe(hook.delay);
+    expect(drop.gain).toBeCloseTo(hook.volume * step.gain);
+    expect(step.wait).toBeUndefined();
+  });
   it('knows every beat, and every beat of the list only', () => { expect(Object.keys(BEATS).sort()).toEqual(M1.map((b) => b.id).sort()); });
   it('has drums for the ten and for nobody else, and a violin from the moment Zhen lands until the defeat', () => {
     const one = new OneSound(quiet()), with_ = (l: 'drums' | 'violin') => M1.filter((b) => { one.beat(b.id); return one.want[l] > 0; }).map((b) => b.id);

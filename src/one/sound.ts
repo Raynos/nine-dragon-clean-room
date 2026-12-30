@@ -69,7 +69,12 @@ const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId
 };
 export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS)];
 
+/** On a drop the soles and the spring of the panel sound first.
+ *  The hook snaps shut as the weight settles, before the next pair lands. */
+const LATCH = { volume: .6, delay: .085, pitch: .91 };
+
 export class OneSound {
+  private pylon = false;
   /** what should be heard now, whether or not there is sound yet */
   readonly want: Record<Layer, number>;
   /** begun once, and then only louder or softer: a silent loop costs a computer next to nothing */ private readonly level = new Map<Layer, GainNode>(); /** those out of a file: how each ends, and how long it has been silent (s) */ private readonly loops = new Map<Layer, { ends(): void; still: number }>(); private secs = 0.6; private once: Sounds | null = null; private eye: Ear | null = null; /** what is cut to a film and still sounds */ private film: { fade: GainNode; source: AudioBufferSourceNode }[] = []; private scene = 0;
@@ -80,17 +85,28 @@ export class OneSound {
   constructor(private readonly engine: Engine) { PAGE.audio = engine; onSettings((s) => engine.setVolumes?.({ master: FULL.master * s.master, music: FULL.music * s.music, sfx: FULL.sfx * s.sfx, ambience: FULL.ambience * s.ambience })); this.want = Object.fromEntries(Object.keys(LAYERS).map((l) => [l, 0])) as Record<Layer, number>; }
 
   /** that mission is on its way: what has to be computed for it is begun */ near(mission: string): void { if (mission === 'm1') this.ahead.begins(); }
-  beat(id: M1Beat): void { this.cut(); this.bed.out(); const [mix, secs] = BEATS[id]; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0; this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply(); }
+  beat(id: M1Beat): void {
+    this.cut(); this.bed.out(); this.pylon = id === 'ten';
+    const [mix, secs] = BEATS[id];
+    for (const l of Object.keys(this.want) as Layer[]) this.want[l] = mix[l] ?? 0;
+    this.quiet = id === 'wreck' ? TALK : Infinity; this.secs = secs; this.apply();
+  }
   /** when a beat of any mission begins: what that beat sounds like, or else its place */
   at(mission: string, beat: string, place: string): void {
     if (mission === 'm1') { this.beat(beat as M1Beat); return; }
+    this.pylon = false;
     this.cut(); this.bed.out(); const bed = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place]; if (!bed) console.warn(`no bed of sound for ${mission}.${beat} (${place}): src/one/beds.ts`); const [mix, secs] = bed ?? [{}, 1]; this.place = mix; this.low = false; this.next = TRAINS.first; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
     const o = ONCE[id], moment = MOMENTS[o?.with ?? id];
     if (moment) { for (const [l, v] of Object.entries(moment[0]) as [Layer, number][]) this.want[l] = v; if (o?.with) this.quiet = o.with === 'hum-back' ? TALK : Infinity; this.secs = moment[1]; this.apply(); }
     if (o) {
-      if (this.once && takes('effects', `one-${id}`).length) { const { gain, pan } = this.heard(at), how = { gain: gain * (o.gain ?? 1), pan }; if (o.film) void this.along(`one-${id}`, how); else void this.once.play(`one-${id}`, how); } else if (o.till) this.engine.play(o.till, at ? { pos: at } : undefined);
+      const hook = this.pylon && id === 'clack' ? LATCH : undefined;
+      if (this.once && takes('effects', `one-${id}`).length) {
+        const { gain, pan } = this.heard(at), how = { gain: gain * (o.gain ?? 1) * (hook?.volume ?? 1), pan };
+        if (o.film) void this.along(`one-${id}`, how);
+        else void this.once.play(`one-${id}`, hook ? { ...how, wait: hook.delay, pitch: hook.pitch } : how);
+      } else if (o.till) this.engine.play(o.till, hook ? { ...hook, pos: at && { ...at } } : at ? { pos: at } : undefined);
     } else if (!moment && (SFX_IDS as readonly string[]).includes(id)) this.engine.play(id as SfxId, at ? { pos: at } : undefined);
   }
   /** once a picture: the first one after his first tap opens it all */
