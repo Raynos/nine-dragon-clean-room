@@ -28,7 +28,8 @@ const /** GPUBufferUsage and GPUMapMode, whose names the types don't know */ USE
 
 /** One thing, or one piece of a batch: its box in the city and what the answers said of it */
 export interface Asked { box: Float64Array; /** the part of it that was seen */ by: Float64Array; /** where it stood when the box was worked out */ at: Float64Array; ready: boolean; /** answers in a row in which it was hidden */ row: number; hidden: boolean }
-interface Thing extends Asked { o: THREE.Mesh; material: THREE.Material; version: number; drawn: number; last: number; /** of an instanced mesh: the state of its places */ places: number; /** how often they changed */ lively: number; pieces: (Asked & { of: unknown })[] | null }
+interface Thing extends Asked { o: THREE.Mesh; material: THREE.Material; version: number; drawn: number; last: number; geometry: number; /** of an instanced mesh: the state of its places */ places: number; /** how often they changed */ lively: number; pieces: (Asked & { of: unknown })[] | null }
+const placesOf = (o: THREE.Mesh): number => { const m = o as THREE.InstancedMesh; return m.isInstancedMesh ? m.count * 1e6 + m.instanceMatrix.version : 0; };
 interface Batch extends THREE.Mesh { isBatchedMesh?: boolean; perObjectFrustumCulled: boolean; _instanceInfo: { visible: boolean; active: boolean; geometryIndex: number }[]; _geometryInfo: { boundingBox: THREE.Box3 | null; start: number; count: number; indexStart: number; indexCount: number }[]; getBoundingBoxAt(n: number, to: THREE.Box3): THREE.Box3 | null; getMatrixAt(n: number, to: THREE.Matrix4): THREE.Matrix4; _matricesTexture: unknown; _updateDrawParameters(camera: THREE.Camera, ...rest: unknown[]): void }
 
 const asked = (): Asked => ({ box: new Float64Array(6), by: new Float64Array(6), at: new Float64Array(16), ready: false, row: 0, hidden: false });
@@ -125,8 +126,14 @@ export class Behind {
   private hides(o: THREE.Mesh, material: THREE.Material): boolean {
     const { r } = this; if (r._compilationPromises || r.getRenderTarget() !== this.pass()?.renderTarget) return false; this.drew = true; /* (without a first answer nothing is hidden, so nothing is noted either) */ if (!this.has || this.off) return false;
     if (!this.tested) try { this.tests(); } catch (e) { /* (better all of it drawn than no picture) */ console.error('what is hidden is drawn from now on:', e); this.off = true; return false; }
-    let t = this.things.get(o); if (!t) { if (!this.may(o, material)) return false; this.things.set(o, t = { ...asked(), o, material, version: material.version, drawn: 0, last: 0, places: -1, lively: 0, pieces: (o as unknown as Batch).isBatchedMesh ? [] : null }); if (t.pieces) this.wraps(o as unknown as Batch, t.pieces); }
+    let t = this.things.get(o); if (!t) { if (!this.may(o, material)) return false; this.things.set(o, t = { ...asked(), o, material, version: material.version, drawn: 0, last: 0, geometry: -1, places: -1, lively: 0, pieces: (o as unknown as Batch).isBatchedMesh ? [] : null }); if (t.pieces) this.wraps(o as unknown as Batch, t.pieces); }
     t.last = this.picture; if (t.material !== material || t.version !== material.version) { t.material = material; t.version = material.version; t.drawn = 0; }
+    // A thing may return from outside the lens before tests() asks again.
+    // An answer for its old shape or position cannot hide it here.
+    if (t.hidden && !t.pieces && !o.userData.room && (t.geometry !== o.geometry.id || t.places !== placesOf(o) || !same(t.at, o.matrixWorld.elements))) {
+      t.hidden = false;
+      t.row = 0;
+    }
     this.told.asked++; if (t.drawn < MET || !(t.pieces || o.frustumCulled) || !this.gone(t)) { t.drawn++; return false; } this.told.hidden++; return true;
   }
   private gone(t: Asked): boolean { return t.hidden && !this.jumped; }
@@ -184,10 +191,10 @@ export class Behind {
   /** Its box, if it isn't known or no longer right; 1 if that took work. What was moved since is seen for now */
   private stands(t: Thing): number {
     const room = t.o.userData.room as THREE.Box3 | undefined; if (room) { if (!t.ready) t.ready = put(t.box, BOX.copy(room).applyMatrix4(t.o.matrixWorld)); return 0; }
-    const { o, at } = t, g = o.geometry, m = o as THREE.InstancedMesh, places = m.isInstancedMesh ? m.count * 1e6 + m.instanceMatrix.version : 0;
-    if (t.ready && t.places === places && same(at, o.matrixWorld.elements)) return 0;
+    const { o, at } = t, g = o.geometry, m = o as THREE.InstancedMesh, places = placesOf(o), unchanged = t.geometry === g.id && t.places === places;
+    if (t.ready && unchanged && same(at, o.matrixWorld.elements)) return 0;
     if (t.ready && t.places !== places && ++t.lively > 8) { t.ready = false; t.places = places; return 0; } if (t.lively > 8) { t.ready = false; return 0; }
-    const known = t.places === places && !!(m.isInstancedMesh ? m.boundingBox : g.boundingBox); t.places = places; t.by.fill(0); t.row = 0; t.hidden = false; keep(at, o.matrixWorld.elements);
+    const known = unchanged && !!(m.isInstancedMesh ? m.boundingBox : g.boundingBox); t.geometry = g.id; t.places = places; t.by.fill(0); t.row = 0; t.hidden = false; keep(at, o.matrixWorld.elements);
     if (!g.boundingBox && !bounds(g)) { t.ready = false; return 0; }
     if (m.isInstancedMesh) { if (!known) m.computeBoundingBox(); BOX.copy(m.boundingBox!); } else BOX.copy(g.boundingBox!);
     t.ready = put(t.box, BOX.applyMatrix4(o.matrixWorld)); return known ? 0 : 1;

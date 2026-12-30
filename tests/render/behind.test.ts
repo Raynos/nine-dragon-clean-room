@@ -58,6 +58,29 @@ describe('what stands behind something', () => {
     expect(await goes(20)).toBe(20); now.far = 0; await goes(20); expect(await goes(10)).toBe(0); now.far = 1; expect(await goes(20)).toBeGreaterThan(15);
   });
   it('lets go what was not drawn for long', async () => { const { picture, held } = drawn(1), o = box(), other = box(); for (let i = 0; i < 20; i++) await picture(o); expect(held()).toBe(1); for (let i = 0; i < 1000; i++) await picture(other); expect(held()).toBe(1); });
+  it.each(['moves', 'changes shape', 'changes places'])('shows what returns and %s on its first picture', async (change) => {
+    const { picture, it: now } = drawn(1);
+    const o = change === 'changes places' ? new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial(), 1) : box();
+    o.position.z = -10;
+    o.updateMatrixWorld();
+    now.far = 0;
+    for (let i = 0; i < 30; i++) await picture(o);
+    const before = now.drawn;
+    await picture(o);
+    expect(now.drawn).toBe(before);
+    const other = box();
+    for (let i = 0; i < 6; i++) await picture(other);
+    const away = now.drawn;
+    if (o instanceof THREE.InstancedMesh) {
+      o.setMatrixAt(0, new THREE.Matrix4().makeTranslation(0, 0, 8));
+      o.instanceMatrix.needsUpdate = true;
+    } else if (change === 'moves') {
+      o.position.z = -2;
+      o.updateMatrixWorld();
+    } else o.geometry = new THREE.BoxGeometry().translate(0, 0, 8);
+    await picture(o);
+    expect(now.drawn).toBe(away + 1);
+  });
   it('releases a departed district promptly and keeps a street outside the field of view', async () => {
     const { picture, held, it: now } = drawn(1);
     const scene = new THREE.Scene(), district = new THREE.Group(), stall = box(), street = box();
