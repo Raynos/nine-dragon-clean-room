@@ -46,6 +46,33 @@ describe('a lamp in somebody\'s hand', () => {
   test('picked up, the grids are made again once without it', () => {
     const { light, next } = made(), again = vi.spyOn(light, 'again'); light.carry(1, 3, 1.5, 4); light.carry(1, 3.1, 1.5, 4); light.carry(1, 3.2, 1.5, 4); expect(again).toHaveBeenCalledTimes(1); expect([...next().burns!]).toEqual([1, 0, 1]);
   });
+  test('a moving light keeps its shadow and intensity while neighbouring streets stream, even if its number changes', () => {
+    const { light, saw, rounds } = made();
+    const intensity = (n: number): number => {
+      const { data, place } = light.near as unknown as { data: THREE.Vector4[]; place: Map<number, number> };
+      return data[data.length / 2 + place.get(n)!]!.x;
+    };
+    const fish = light.lamps[1]!;
+    light.carry(1, 3.1, 1.5, 4);
+    saw(1);
+    for (let i = 0; i < 40; i++) light.follow(eye, .016);
+    const before = intensity(1);
+    expect(before).toBeGreaterThan(5);
+    const k = rounds().length;
+    // Same nominal starting point for two different carriers.
+    light.relit([], [fish, ...lamps(3)]);
+    light.carry(0, 3.18, 1.5, 4);
+    light.follow(eye, .016);
+    expect(intensity(0)).toBeCloseTo(before, 5);
+    expect(intensity(2)).toBe(0);
+    expect(rounds().slice(k).flatMap(r => r.lamps).filter(n => n === 0)).toHaveLength(1);
+    // A different source has no right to the old lamp's shadow.
+    light.relit([], lamps(3));
+    light.carry(1, 3.19, 1.5, 4);
+    light.follow(eye, .016);
+    expect(intensity(1)).toBe(0);
+    light.dispose();
+  });
   test('put down, both workers hear where before the next bake, and it is in the grids again', () => {
     const { light, slow, quick, next } = made(); light.carry(1, 3, 1.5, 4); light.putDown(1); const set = { do: 'set', lamp: 1, at: [3, 1.5, 4] }; expect(quick.asked).toContainEqual(set); const at = slow.asked.findIndex((q) => q.do === 'set'); expect(slow.asked[at]).toEqual(set);
     const bake = next(); expect(slow.asked.indexOf(bake)).toBeGreaterThan(at); expect([...bake.burns!]).toEqual([1, 1, 1]); expect(quick.asked.at(-1), 'and its shade is that of the place').toMatchObject({ do: 'round', lamps: [1], at: [3, 1.5, 4] });

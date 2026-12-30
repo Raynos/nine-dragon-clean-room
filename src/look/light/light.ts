@@ -198,9 +198,18 @@ export class CityLight extends THREE.Light {
   }
   private lists(solids: readonly Turned[], lamps: readonly Source[], list: Float32Array, from: Int32Array, ready: Ready): void {
     const { burns, levels } = this, day = this.day.value as number;
+    // A moving lamp no longer stands at its address in either list. A
+    // district keeps each Source object until it leaves. Match these by
+    // identity, including two carriers that started at the same address.
+    const hands = new Map<Source, number>(), carried = new Map<number, number>();
+    this.held.forEach((held, i) => { if (held) hands.set(this.lamps[i]!, i); });
+    if (hands.size) lamps.forEach((l, k) => {
+      const old = hands.get(l);
+      if (old !== undefined) { from[k] = old; carried.set(old, k); }
+    });
     // (as bright as it was a moment ago; and a lamp nobody had yet goes by the sky that stood open there before. All of them burned here, at noon too, until the slow thread had answered)
     this.burns = Float32Array.from(lamps, (l, k) => { const i = from[k]!; return i >= 0 ? burns[i]! : l.inside || !this.airy ? 1 : burning(this.opens({ x: l.at[0], y: l.at[1], z: l.at[2] }), day); });
-    this.levels = Float32Array.from(from, (i) => levels[i] ?? 1); this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list); this.near.few = lamps.flatMap((l, i) => (l.few ? [i] : [])); this.next = { solids, list, boxes: null, ready };
+    this.levels = Float32Array.from(from, (i) => levels[i] ?? 1); this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list, carried); this.near.few = lamps.flatMap((l, i) => (l.few ? [i] : [])); this.next = { solids, list, boxes: null, ready };
   }
   private next: { solids: readonly Turned[]; list: Float32Array; /** worked out already, for these solids */ ready?: Ready | undefined; /** once the quick thread has it */ boxes: Float32Array | null } | null = null;
   /** (on a phone no copy: one thread gets them, once) */ private twice(boxes: Float32Array, walls: Float32Array): Ready { return { boxes, copy: this.phone ? boxes : boxes.slice(), walls }; }

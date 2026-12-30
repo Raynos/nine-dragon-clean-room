@@ -61,9 +61,20 @@ export class Near {
   }
   /** The list is another one: a district of the city came or went. A lamp that hangs in both, in the same spot, burns on in its place, with the shade it had until the new one is worked out. (All of them went
    *  out here once and came back one by one: for a second everything he saw by lamplight was dark, 22 December 2026) */
-  set(lamps: Float32Array): void {
-    const old = this.lamps, spot = (l: Float32Array, n: number): string => `${l[n * LAMP]} ${l[n * LAMP + 1]} ${l[n * LAMP + 2]} ${l[n * LAMP + 3]}`, now = new Map<string, number>(); for (let n = 0; n < lamps.length / LAMP; n++) { const k = spot(lamps, n); if (!now.has(k)) now.set(k, n); }
-    this.place.clear(); this.slots.forEach((s, i) => { const n = s && !this.carried.has(s.lamp) ? now.get(spot(old, s.lamp)) : undefined; if (!s || n === undefined || this.place.has(n)) { this.slots[i] = null; return; } s.lamp = n; this.place.set(n, i); this.kept.push(n); });
+  set(lamps: Float32Array, carried?: ReadonlyMap<number, number>): void {
+    const old = this.lamps, spot = (l: Float32Array, n: number): string => `${l[n * LAMP]} ${l[n * LAMP + 1]} ${l[n * LAMP + 2]} ${l[n * LAMP + 3]}`;
+    const now = new Map<string, number>(), reserved = carried?.size ? new Set(carried.values()) : undefined;
+    for (let n = 0; n < lamps.length / LAMP; n++) {
+      if (reserved?.has(n)) continue;
+      const k = spot(lamps, n); if (!now.has(k)) now.set(k, n);
+    }
+    this.place.clear(); this.kept.length = 0;
+    this.slots.forEach((s, i) => {
+      if (!s) return;
+      const n = this.carried.has(s.lamp) ? carried?.get(s.lamp) : now.get(spot(old, s.lamp));
+      if (n === undefined || this.place.has(n)) { this.slots[i] = null; return; }
+      s.lamp = n; this.place.set(n, i); this.kept.push(n);
+    });
     this.list8 = lamps; this.live.clear(); this.carried.clear(); this.own.clear(); this.from.setScalar(1e9); /* (the rows' shares go by places in the old list) */ this.share.clear(); this.told.setScalar(1e9);
   }
   /** those that burn on: what stands round them may be new, so they are asked for again */ private readonly kept: number[] = [];
@@ -113,7 +124,8 @@ export class Near {
       for (let n = 0; n < l.length / LAMP; n++) { const o = n * LAMP, d = Math.hypot(l[o] - eye.x, l[o + 1] - eye.y, l[o + 2] - eye.z); if (d < 72 && !(this.share.get(n)! < 0)) this.order.push({ n, d }); }
       this.order.sort((a, b) => a.d - b.d);
       this.radius = Math.min(56, this.order[this.most]?.d ?? 56); this.order.length = Math.min(this.order.length, this.most);
-      const now = new Set(this.order.map((q) => q.n)), want = this.kept.splice(0).filter((n) => now.has(n));
+      // A carrier may have asked for its new position in move() above.
+      const now = new Set(this.order.map((q) => q.n)), want = this.kept.splice(0).filter((n) => now.has(n) && !this.carried.get(n)?.asked);
       slots.forEach((s, i) => { if (s && !now.has(s.lamp)) { place.delete(s.lamp); slots[i] = null; } });
       let free = 0; for (const { n } of this.order) if (!place.has(n)) { while (slots[free]) free++; slots[free] = { lamp: n, map: null, on: 0 }; place.set(n, free); want.push(n); }
       for (const n of want) { const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); } /* (whose shade is known needs no answer: a room he was put into stayed dark until the worker had been through all the others, 2 s and more) */ const own = this.own.get(n); if (own) this.saw(n, own.map); }
