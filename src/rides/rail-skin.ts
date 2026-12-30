@@ -16,7 +16,7 @@ type N = any;
 export const LAMPS = 8;
 /** the surfaces a railway asks for */
 export const RAIL_SCANS = ['rock-dark', 'paving-blocks', 'paving-granite', 'paving-slabs', 'concrete-dark', 'concrete-stained', 'concrete-cast', 'metal-flaking', 'metal-green', 'metal-sheet', 'metal-shutter', 'wood-dark', 'wood-planks', 'tile-white', 'tile-mosaic', 'tile-brown', 'plaster-mossy', 'plaster-pink', 'plaster-teal', 'roof-tin'] as const;
-export interface Surfaces { scans: Scans; dirt: { streaks: THREE.Texture; noise: THREE.Texture }; /** the painted rooms, if the page has them (parts/panes.ts) */ rooms?: { rooms: THREE.Texture; shops: THREE.Texture } }
+export interface Surfaces { scans: Scans; dirt: { streaks: THREE.Texture; noise: THREE.Texture }; /** the painted rooms, if the page has them (parts/panes.ts) */ rooms?: import('../look/parts/panes').Pictures }
 
 export class RailLight {
   /** where the eye is, and the way to the sun, in the scenery's own metres */

@@ -1,8 +1,9 @@
 // The neighbours perform behind the glass but in front of the painted
 // room. See tools/look/neighbours.mjs for the poses and packed channels.
+import { gradients } from './grad';
 import type * as THREE from 'three/webgpu';
 import { If } from 'three/tsl';
-import { Fn, clamp, dFdx, dFdy, floor, fract, min, mix, sin, smoothstep, step, texture, vec2, vec3 } from '../tsl';
+import { Fn, clamp, floor, fract, min, mix, sin, smoothstep, step, texture, vec2, vec3 } from '../tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -15,7 +16,7 @@ export function resident(sheet: THREE.Texture, room: N, home: N, from: N, dir: N
     const point = from.xy.add(dir.xy.mul(depth.div(dir.z)));
     const scale = vec2(1 / 1.2, 1 / 1.4);
     const frame = point.mul(scale).div(12);
-    const dx = dFdx(frame).toVar(), dy = dFdy(frame).toVar();
+    const [dx,dy] = gradients(frame);
     If(home.y.greaterThan(.001).and(wall.greaterThan(depth)), () => {
       const centre = width.sub(.5).mul(home.y).add(.25);
       const face = step(.5,home.y).mul(-2).add(1);

@@ -1,9 +1,10 @@
 // A low-resolution view from each front, reprojected as the player
 // passes the pane. Never sample the player's own rendered frame.
 // See tools/look/street-probes.mjs for the layout and capture lens.
+import { gradients } from './grad';
 import type * as THREE from 'three/webgpu';
 import { If } from 'three/tsl';
-import { Fn, attribute, clamp, dFdx, dFdy, float, floor, max, min, mix, smoothstep, texture, vec2, vec3 } from '../tsl';
+import { Fn, attribute, clamp, float, floor, max, min, mix, smoothstep, texture, vec2, vec3 } from '../tsl';
 import type { Weather } from '../scans/material';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -25,7 +26,7 @@ export function opposite(sheet: THREE.Texture, inside: N, dir: N, local: N, film
     const cell = vec2(5,8);
     const uv = image.div(cell);
     // Never take implicit derivatives inside a branch or across tiles.
-    const dx = dFdx(uv).toVar(), dy = dFdy(uv).toVar();
+    const [dx,dy] = gradients(uv);
     const result = inside.toVar();
     If(p.x.greaterThan(0), () => {
       const which = p.x.sub(1), origin = vec2(which.mod(5),floor(which.div(5)));

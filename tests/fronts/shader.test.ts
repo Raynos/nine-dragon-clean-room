@@ -8,6 +8,7 @@ import { Middle } from '../../src/fronts/middle';
 import { drawn } from '../../src/look/far/cells';
 import { awningMaterial, clothMaterial, leafMaterial } from '../../src/look/green/leaf-material';
 import { goodsMaterial } from '../../src/look/green/goods';
+import { paneMaterial, paneMesh } from '../../src/look/parts/panes';
 import { boardMaterial } from '../../src/look/parts/boards';
 import { glassMaterial, middleMaterials } from '../../src/look/parts/middle';
 import { scanMaterial, weather } from '../../src/look/scans/material';
@@ -53,6 +54,17 @@ test('what a house shows only from afar is reckoned behind an If', () => {
   expect(reveals[0]).not.toMatch(/dpdx|dpdy|fwidth|textureSample|discard/);
   expect(reveals[0]!.length).toBeLessThan(5800);
 });
+test('an occupied wet shopfront leaves eleven of sixteen texture slots to the city lights, weather and depth', () => {
+  const pictures = { rooms: new THREE.Texture(), alcoves: new THREE.Texture(), neighbours: new THREE.Texture(), probes: new THREE.Texture() };
+  const panes = paneMesh([{ at: [0,0,0], right: [1,0,0], up: [0,1,0], wide: 1, tall: 1.6, room: 3, lit: .5, who: .6 }]);
+  const sky = { ...weather(), runoff: vec4(.4,.7,.9,1), seconds: float(2), day: float(.25) };
+  const m = paneMaterial(pictures, new THREE.Texture(), sky);
+  const text = written(new THREE.Mesh(panes,m), 'glazed');
+  expect(text.match(/texture_2d</g)).toHaveLength(5);
+  expect(text).toContain('textureSampleGrad');
+  for (const q of behindIfs(text)) expect(q).not.toMatch(/dpdx|dpdy|fwidth|textureSample\(/);
+});
+
 test('the haze lies before every material of the houses', () => {
   const pic = (): THREE.CompressedArrayTexture => new THREE.CompressedArrayTexture([{ data: new Uint8Array(16 * SCANS.length), width: 4, height: 4 }] as never, 4, 4, SCANS.length, THREE.RGBA_BPTC_Format), t = new THREE.DataTexture(new Uint8Array(4), 1, 1), dirt = { streaks: t, noise: t }, sky = weather(), haze = vec4(output.rgb.mul(.4242), 1);
   const all: Record<string, THREE.Material> = { ...middleMaterials(sky), glass: glassMaterial(sky), walls: scanMaterial({ nodes: {}, colour: pic(), relief: pic() } as never, dirt, sky), leaves: leafMaterial(t).material, washing: clothMaterial(t).material, awnings: awningMaterial({ paint: t, creases: t, wear: t }).material, goods: goodsMaterial({ paint: t, form: t }), boards: boardMaterial({ texture: t } as never, t, sky), city: cityWalls(Array.from({ length: 200 }, (_, i) => i * 70000), float(1) as never) };

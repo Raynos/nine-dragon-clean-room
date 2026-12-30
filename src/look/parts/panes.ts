@@ -1,9 +1,11 @@
 // Windows and open shop fronts: a flat pane, and behind it a room that is not there. The line of sight is cut against a
-// box behind the pane, so the room shifts as you walk past. Its back wall is one of eight painted rooms or six painted
-// shops, its side walls are that picture again, mirrored and darker, and floor and ceiling carry on from its edge. All panes of a place are one mesh.
+// box behind the pane, so the room shifts as you walk past. Its back wall is one of eight painted rooms or six shops.
+// The returns have fittings of their own. All panes of a place are one mesh.
 import * as THREE from 'three/webgpu';
 import { glassWater } from './glass-water';
 import { hash2 } from '../../core/rng';
+import { alcove } from './alcove';
+import alcovesUrl from '../painted/alcoves.ktx2?url';
 import { resident } from './resident';
 import { opposite } from './opposite';
 import { twin } from '../one-text';
@@ -12,10 +14,9 @@ import { grad } from './grad';
 import type { Pane } from './shape';
 import type { Weather } from '../scans/material';
 import { pictureAt } from '../pictures';
-import roomsUrl from '../painted/rooms.ktx2?url';
+import roomsUrl from '../painted/interiors.ktx2?url';
 import neighboursUrl from '../painted/neighbours.ktx2?url';
 import probesUrl from '../painted/probes.ktx2?url';
-import shopsUrl from '../painted/shops.ktx2?url';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -25,23 +26,26 @@ export const ROOMS = { kitchen: 0, living: 1, workshop: 2, bedroom: 3, noodles: 
 /** added to `room` of a home: close by a net curtain hangs in its window. (Not in others: the temple's windows over the market are looked through from the title) */
 export const NETTED = 16;
 
-interface Pictures { rooms: THREE.Texture; shops: THREE.Texture; neighbours?: THREE.Texture; probes?: THREE.Texture }
+export interface Pictures { rooms: THREE.Texture; neighbours?: THREE.Texture; probes?: THREE.Texture; alcoves?: THREE.Texture }
 
 export async function roomPictures(): Promise<Pictures> {
-  const [rooms, shops, neighbours, street] = await Promise.all([pictureAt(roomsUrl), pictureAt(shopsUrl), pictureAt(neighboursUrl), pictureAt(probesUrl)]);
-  for (const t of [rooms, shops]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; }
-  rooms.name = 'Painted • rooms'; shops.name = 'Painted • shops';
+  const [rooms, neighbours, street, sides] = await Promise.all([pictureAt(roomsUrl), pictureAt(neighboursUrl), pictureAt(probesUrl), pictureAt(alcovesUrl)]);
+  rooms.colorSpace = THREE.SRGBColorSpace; rooms.anisotropy = 4;
+  rooms.name = 'Painted • rooms and shops';
   const probes = (street as THREE.CompressedTexture).isCompressedTexture ? street : undefined;
   if (probes) { probes.name = 'The street opposite'; probes.colorSpace = THREE.SRGBColorSpace; }
   else street.dispose();
+  const alcoves = (sides as THREE.CompressedTexture).isCompressedTexture ? sides : undefined;
+  if (alcoves) { alcoves.name = 'Room returns'; alcoves.colorSpace = THREE.SRGBColorSpace; }
+  else sides.dispose();
   // If decoding failed, don't put a rectangle of the fallback colour behind a window.
   if (!(neighbours as THREE.CompressedTexture).isCompressedTexture) {
     neighbours.dispose();
-    return { rooms, shops, probes };
+    return { rooms, probes, alcoves };
   }
   neighbours.name = 'The neighbours';
   neighbours.colorSpace = THREE.NoColorSpace;
-  return { rooms, shops, neighbours, probes };
+  return { rooms, neighbours, probes, alcoves };
 }
 
 export function paneMesh(panes: readonly Pane[]): THREE.BufferGeometry {
@@ -88,17 +92,16 @@ function glazed(pictures: Pictures, noise: THREE.Texture, sky: Weather, day?: (w
   const lo: N = vec3(spare.negate(), under.negate(), 0), hi: N = vec3(W.add(spare), H.add(over), deep);
   const wall: N = mix(lo, hi, step(0, dir)), long: N = wall.sub(from).div(mix(min(dir, -1e-4), max(dir, 1e-4), step(0, dir)));
   const t: N = min(long.x, min(long.y, long.z)), hit: N = from.add(dir.mul(t)), inward: N = clamp(hit.z.div(deep), 0, 1);
-  // where that is on the painted back wall. The sides fold out from the picture's edges
-  const back: N = hit.xy.sub(lo.xy).div(hi.xy.sub(lo.xy)), fold: N = float(1).sub(inward).mul(.16), flank: N = float(1).sub(inward).mul(.6), side: N = step(long.x, min(long.y, long.z)), lid: N = step(long.y, min(long.x, long.z));
-  const flat: N = vec2(mix(back.x, mix(flank, float(1).sub(flank), step(.5, back.x)), side), mix(back.y, mix(fold, float(1).sub(fold), step(.5, back.y)), lid));
+  const back: N = hit.xy.sub(lo.xy).div(hi.xy.sub(lo.xy)), side: N = step(long.x, min(long.y, long.z)), lid: N = step(long.y, min(long.x, long.z));
   // (every other room the other way round: eight pictures are few for a whole city, and in a tower's front the same one stands twice beside itself. A shop has writing in it)
-  const turned: N = step(.5, hash(seed.mul(7177).add(4))).mul(shop.oneMinus()), seenAt: N = vec2(mix(flat.x, flat.x.oneMinus(), turned), flat.y);
+  const turned: N = step(.5, hash(seed.mul(7177).add(4))).mul(shop.oneMinus()), seenAt: N = vec2(mix(back.x, back.x.oneMinus(), turned), back.y);
   const cell: N = mix(vec2(4, 2), vec2(2, 3), shop), id: N = which.sub(shop.mul(8)), col: N = id.mod(cell.x), row: N = floor(id.div(cell.x));
-  const inset: N = clamp(seenAt.sub(water.xy.mul(.023)), .012, .988), place: N = vec2(inset.x.add(col).div(cell.x), inset.y.add(cell.y.sub(1).sub(row)).div(cell.y));
-  // (the picture jumps at the folds: its sharpness is taken from the pane, not from there)
-  const picture = (of: THREE.Texture): N => grad(of, place, at.mul(.4).div(cell));
-  const painted: N = mix(picture(pictures.rooms).rgb, picture(pictures.shops).rgb, shop);
-  const room: N = painted.mul(painted.mul(1.6).add(1)).mul(mix(float(1), float(.42).add(inward.mul(.5)), max(side, lid)));
+  // Rooms in the upper half of the sheet, shops in the lower. The
+  // sheet starts at its top edge, but the room is measured from below.
+  const inset: N = clamp(seenAt.sub(water.xy.mul(.023)), .012, .988);
+  const place: N = vec2(inset.x.add(col).div(cell.x), inset.y.oneMinus().add(row).div(cell.y).add(shop).mul(.5));
+  const painted: N = grad(pictures.rooms, place, at.mul(vec2(.4,.2)).div(cell)).rgb;
+  const room: N = alcove(pictures.alcoves, painted, which, at, back, inward, side, lid, water.xy.mul(.023));
   // curtains in some flats, drawn part of the way; their folds glow with the room's light
   const kind: N = h3.mul(5).floor(), drawn: N = step(kind, 1.5).mul(shop.oneMinus()), edge: N = h1.mul(.75).add(.2), x: N = mix(at.x, at.x.oneMinus(), step(.5, h2));
   const cloth: N = drawn.mul(smoothstep(edge, edge.add(.015), x).oneMinus()), folds: N = sin(x.mul(W).mul(41).add(sin(at.y.mul(4)).mul(1.4))).mul(.25).add(.72);
