@@ -56,8 +56,10 @@ export function ringOn(body: Hero): THREE.Mesh {
   const s = body.body.s, { id, restPos, restQ } = body.rig, ring = hang(body, id.hips, new THREE.TorusGeometry(0.034 * s, 0.006 * s, 8, 20), STEEL), back = restQ[id.hips].clone().invert();
   // (at the belt, on his left, in front of the hip)
   ring.position.set(0.135 * s, restPos[id.hips].y + 0.055 * s, 0.135 * s).sub(restPos[id.hips]).applyQuaternion(back); ring.quaternion.copy(back).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.75, 0)));
+  ring.name = 'belt-ring';
   return ring;
 }
+export const ringOf = (body: Hero): THREE.Object3D | undefined => body.bones[body.rig.id.hips].getObjectByName('belt-ring');
 /** a red wool band round the right wrist: the second man from the pylon */
 export function bandOn(body: Hero): THREE.Mesh {
   const s = body.body.s, { id, localPos } = body.rig, at = localPos[id.handR], band = hang(body, id.foreR, new THREE.CylinderGeometry(0.041 * s, 0.045 * s, 0.062 * s, 16, 1, true), WOOL);

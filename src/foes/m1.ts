@@ -15,7 +15,7 @@ import type { Deck } from '../move/deck';
 import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
 import { partsOf } from '../yard/parts';
-import { BAND, BRAKE, bucketIn, CREW, cutOn, HO } from './clips/crew';
+import { BAND, BRAKE, bucketIn, CREW, cutOn, HO, ringOf } from './clips/crew';
 import type { Foe } from './foe';
 import { OWN } from './kinds';
 import { looksAt } from '../move/turns';
@@ -192,7 +192,9 @@ export class Crew {
     }, o.first, o.post);
     const f = guard(game, deck, o.way(0)!.p, this.rail.wants(kind));
     if (o.post) { this.pylon.add(f); reserve(f); }
-    this.men.push(f); if (o.flies) this.flies.add(f); dressed(game, f, o.role);
+    this.men.push(f); if (o.flies) this.flies.add(f);
+    const ring = ringOf(dressed(game, f, o.role).body);
+    if (ring) this.lines.rings.set(f, ring);
     return f;
   }
   get left(): number { return this.men.filter((f) => !out(f)).length; }

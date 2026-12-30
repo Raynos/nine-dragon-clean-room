@@ -5,7 +5,8 @@ import type { Cue, Game } from '../../pages/one/types';
 import { SpringCamera } from '../../src/actors/camera';
 import { Fight } from '../../src/combat/fight';
 import { Rides, toCar } from '../../src/core/rides';
-import { five, ho, readies, ROOF, ten, three } from '../../src/foes/m1';
+import { CREW } from '../../src/foes/clips/crew';
+import { Crew, five, ho, readies, ROOF, ten, three } from '../../src/foes/m1';
 import { M } from '../../src/metrics';
 import { cableLine, CABLE_CAR, openingCar, ROOF_RAIL } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
@@ -36,6 +37,37 @@ export async function roof(seed = 1) {
   };
   return { ring, fight, deck, hero, game, cues, worn, sounds, play, local: (f: { pos: { x: number; y: number; z: number } }) => toCar(deck.pose, f.pos), whole: () => { fight.fighter.hp = fight.fighter.maxHp; } };
 }
+
+it('the first link stays threaded through the actual belt ring during a throw and the catch', async () => {
+  const r = await roof(), crew = new Crew(r.game, r.deck);
+  let suit!: Parameters<Game['wears']>[1], ring!: THREE.Object3D;
+  r.game.wears = (_, body) => { suit = body; };
+  const at = r.deck.point(.8, 2);
+  const f = crew.comes({ role: CREW[0], hp: 1, way: t => t > 0 ? null : { p: at, walks: true } });
+  suit.group.traverse(o => {
+    if (o instanceof THREE.Mesh && o.geometry instanceof THREE.TorusGeometry && o.parent?.name === 'hips') ring = o;
+  });
+  expect(ring).toBeDefined();
+  const m = new THREE.Matrix4(), link = new THREE.Vector3(), hip = new THREE.Vector3();
+  let worst = 0, free = 0, held = 0;
+  for (let t = 0; t < 3; t += M.tick) {
+    r.ring.tick();
+    crew.tick();
+    suit.draw(M.tick, r.hero.pos);
+    crew.lines.draw(M.tick, crew.men);
+    if (!f.line) continue;
+    if (f.grounded && t > 1 && !free) f.hurl(4, 0, 5.2);
+    if (f.st !== 'air') continue;
+    if (f.line.held) held++; else free++;
+    crew.lines.mesh.getMatrixAt(0, m);
+    link.set(0, -.5 / 1.02, 0).applyMatrix4(m);
+    worst = Math.max(worst, link.distanceTo(ring.getWorldPosition(hip)));
+  }
+  expect(free).toBeGreaterThan(25);
+  expect(held).toBeGreaterThan(25);
+  expect(worst).toBeLessThan(.005);
+  crew.lines.dispose();
+});
 
 it.each([[1, ROOF.edge], [-1, 1.1], [1, 2.6], [-1, 3.05]])('a throw on side %i starting %fm inside the car clears the handrail before the safety line catches', async (side, gap) => {
   const r = await roof(), d = r.deck;
