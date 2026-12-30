@@ -86,6 +86,7 @@ export class Framing {
   /** how far the lens has come in over his head, for want of room behind him (0 to 1) */
   private near = 0;
   private readonly eye: Vec = { x: 0, y: 0, z: 0 };
+  private readonly bodies: Foe[] = [];
   /** a wall at his back, and no picture of him from here: the lens goes round beside him, whatever the player's hand does. And how long he has been out of the picture (s) */
   private stuck = false;
   private gone = 0;
@@ -209,6 +210,7 @@ export class Framing {
     this.other.t += dt;
     if (this.foe && !late && this.other.t < FRAME.settle) return;
     this.foe = foe;
+    this.also = two.find((x) => x !== foe) ?? null;
     this.wait = 0;
   }
 
@@ -219,6 +221,13 @@ export class Framing {
     const { cam, also } = this, will = this.soon(foe), v = this.fight.hero.vel, lead = this.duel ? this.own.ahead : 0, to = Math.atan2(feet.x + v.x * lead - will.x, feet.z + v.z * lead - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
     let best = -Infinity, yaw = cam.yaw, tilt = this.wantTilt, side = 0, over = 0, longest = 0;
     const now = cam.shot.boom, fightAngle = this.fight.halfView * .7;
+    // The reserve has no name plates yet, but their coats still fill the
+    // lens. Collect the nearby bodies once for all the shots in this plan.
+    this.bodies.length = 0;
+    if (!this.duel && this.fight.foes.length > 1) for (const m of this.fight.foes) {
+      if (m.awake && m.alive && !m.gone && !m.yielded &&
+          Math.abs(m.pos.x - feet.x) < FRAME.attacker && Math.abs(m.pos.z - feet.z) < FRAME.attacker) this.bodies.push(m);
+    }
     // (two alone with a wall at his back: from the side both are seen, from over his hat neither is)
     let tight = false;
     const look = (y: number, s: number, up = 0) => {
@@ -233,7 +242,8 @@ export class Framing {
         const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, this.rise + up + this.lift), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
         const score = this.shows(foe, feet, aspect, y, pitch) - reverse - behind - back - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? this.own.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? this.own.level * Math.abs(pitch - this.own.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up - (this.duel ? 0 : FRAME.aboveCost * this.above(feet))
-          + (s !== 0 && s === this.side ? (this.duel ? this.own.hold : FRAME.hold) : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0);
+          + (s !== 0 && s === this.side ? (this.duel ? this.own.hold : FRAME.hold) : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0)
+          - (this.bodies.length < 2 ? 0 : .48 * this.screened(feet) + .38 * this.screened(will, foe) + (also ? .12 * this.screened(also.pos, also) : 0));
         if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
       }
     };
@@ -304,6 +314,24 @@ export class Framing {
       ok++;
     }
     return ok && this.fight.clear(e, foe.chest) ? ok / POINTS.length : 0;
+  }
+  /** How much of the line to a chest is hidden by another man. The soft
+   *  edge lets a shot hold as a shoulder or helmet just grazes the line. */
+  private screened(p: Vec, target?: Foe): number {
+    const e = this.eye, dx = p.x - e.x, dz = p.z - e.z, l = dx * dx + dz * dz;
+    if (l < .01) return 0;
+    const dy = p.y + (target ? target.kind.height * .65 : 1.14) - e.y;
+    let most = 0;
+    for (const m of this.bodies) {
+      if (m === target) continue;
+      const x = m.pos.x - e.x, z = m.pos.z - e.z, t = (x * dx + z * dz) / l;
+      if (t <= .01 || t >= .98) continue;
+      const y = e.y + t * dy - m.pos.y;
+      if (y < .18 || y > m.kind.height + .1) continue;
+      const a = x - t * dx, b = z - t * dz, r = m.kind.radius + .09;
+      most = Math.max(most, Math.min(1, (1 - (a * a + b * b) / (r * r)) * 1.5, (m.kind.height + .1 - y) * 5));
+    }
+    return most;
   }
   /** does the line from the eye by (x, y, z) pass through the hero's body? */
   private behind(feet: Vec, x: number, y: number, z: number): boolean {
