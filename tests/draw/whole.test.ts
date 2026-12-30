@@ -14,6 +14,18 @@ const row = (n: number): { w: Whole; draws(x: number, wide: number): number[][] 
   } };
 };
 
+it('rejects a high lintel beyond the frame even when its sphere covers the eye', () => {
+  const { w, draws } = row(1);
+  const lintel = () => new THREE.BoxGeometry(76, .3, 1);
+  w.add('0', lintel(), [0, 8, 0]);
+  expect(draws(0, 8)).toEqual([]);
+  w.add('0', lintel(), [0, 5.05, 0]);
+  expect(draws(0, 8)).toEqual([[0, 1]]);
+  w.add('0', lintel(), [0, -6, 0]);
+  expect(draws(0, 8)).toEqual([]);
+  w.dispose();
+});
+
 it('keeps the empty skyline out of shader preparation until its first cell supplies the vertex layout', () => {
   const w = new Whole(new THREE.MeshBasicMaterial(), new Map([['first', ROOM], ['second', ROOM]]), 'skyline');
   expect(w.mesh.geometry.attributes.position).toBeUndefined();

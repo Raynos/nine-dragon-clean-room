@@ -45,7 +45,14 @@ export class Joined extends Indexed {
     for (let i = 0; i < this.slots.length; i++) {
       const s = this.slots[i]!;
       if (!s.on || s.bare || !this.getVisibleAt(i)) { end = -1; continue; }
-      if (!view.intersectsSphere(s.ball)) { skipped += s.room; if (skipped > ALONG) end = -1; continue; }
+      // A long parapet can wrap the camera in its sphere and still sit
+      // entirely above the frame. The box is already in city coordinates.
+      const box = me._geometryInfo[i]!.boundingBox;
+      if (!view.intersectsSphere(s.ball) || (box && !view.intersectsBox(box))) {
+        skipped += s.room;
+        if (skipped > ALONG) end = -1;
+        continue;
+      }
       if (end >= 0) counts[n - 1] = s.start + s.room - starts[n - 1]! / 4; else { starts[n] = s.start * 4; counts[n] = s.room; me._mergedDrawInstanceCounts[n++] = 1; }
       end = s.start + s.room; skipped = 0;
     }
