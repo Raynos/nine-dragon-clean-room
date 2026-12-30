@@ -1,5 +1,31 @@
 import { PadReader, type Word } from '../menu/pad';
 
+/** Fill the available shelf with prints of equal height in shutter order.
+ * Use the same wrapping rule as flexbox. Once the labels would become
+ * illegible, let the sheet scroll instead of shrinking the pictures again. */
+export function contactSize(width: number, height: number, shots: readonly { width:number; height:number }[]) {
+  const gap = width < 550 ? 9 : 16;
+  const room = Math.max(1, Math.floor(width));
+  const layout = (h: number) => {
+    const widths = shots.map(p => Math.min(room, Math.max(96, Math.ceil(h * p.width / p.height) + 2)));
+    let rows = 1, used = 0;
+    for (const w of widths) {
+      if (used + w > room) { rows++; used = 0; }
+      used += w + gap;
+    }
+    return { height:h, gap, widths, rows, total:rows * (h + 30) + (rows - 1) * gap };
+  };
+  const tallest = Math.min(...shots.map(p => (room - 2) * p.height / p.width));
+  const vertical = shots.length > 0 && shots.every(p => p.height > p.width * 1.4);
+  let lo = vertical ? 182 : 98, hi = Math.floor(Math.min(height - 30, tallest));
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (layout(mid).total <= height) lo = mid;
+    else hi = mid - 1;
+  }
+  return layout(lo);
+}
+
 export interface FrameBox { x: number; y: number; width: number; height: number }
 type Step = Exclude<Word,'ok' | 'back'>;
 const arrows: Readonly<Record<string, Step>> = {

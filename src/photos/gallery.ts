@@ -1,6 +1,6 @@
 import { EXPOSURES, type Photograph } from './album';
 import { filename, type CameraBack } from './expose';
-import { contactKeys } from './contact';
+import { contactKeys, contactSize } from './contact';
 import './film.css';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = ''): HTMLElementTagNameMap[K] {
@@ -61,6 +61,22 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
     else done(false);
   }
 
+  function arrange() {
+    const strip = body.querySelector<HTMLElement>('.strip');
+    if (!strip) return;
+    const style = getComputedStyle(body);
+    const w = body.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const h = body.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const size = contactSize(w,h,roll);
+    strip.style.gap = size.gap + 'px';
+    strip.style.setProperty('--height',size.height + 'px');
+    size.widths.forEach((width,i) => {
+      (strip.children[i] as HTMLElement).style.width = width + 'px';
+    });
+  }
+  const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(arrange);
+  resize?.observe(body);
+
   function sheet(focus = -1) {
     if (!root.isConnected) return;
     index = -1;
@@ -72,7 +88,7 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
     const lift = button('Raise camera',() => done(true),'lift');
     lift.disabled = full || !mayRaise;
     const strip = el('div','strip');
-    strip.dataset.length = String(roll.length);
+    strip.setAttribute('aria-label','Film roll');
     if (!roll.length) {
       const insert = el('div','unexposed');
       const glass = el('div','aperture');
@@ -84,7 +100,10 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
     } else {
       roll.forEach((p,i) => {
         const cell = button('',() => view(i),'print');
-        cell.append(print(p),el('span','sequence',number(roll.length - i)),el('span','place',p.place));
+        const moment = new Date(p.taken);
+        const time = number(moment.getHours()) + ':' + number(moment.getMinutes());
+        cell.title = p.place + ' · ' + time;
+        cell.append(print(p),el('span','sequence',number(roll.length - i)),el('span','place',p.place),el('time','time',time));
         if (temporary(p)) cell.append(el('em','','This tab'));
         strip.append(cell);
       });
@@ -96,6 +115,7 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
       roll.length ? 'Saved in this browser. Look for your prints in the West Market darkroom.' :
       'Twelve exposures, saved in this browser. Download your favourites to keep them.';
     footer.replaceChildren(news,lift);
+    arrange();
     const selected = strip.children[focus] as HTMLElement | undefined;
     (selected ?? (lift.disabled ? strip.querySelector('button') ?? close : lift)).focus();
     if (selected) selected.scrollIntoView({ block:'nearest' });
@@ -164,6 +184,7 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
   void camera.roll().then(pictures => { roll = pictures; sheet(); });
   return () => {
     release();
+    resize?.disconnect();
     root.remove();
     for (const address of urls.values()) URL.revokeObjectURL(address);
     urls.clear();
