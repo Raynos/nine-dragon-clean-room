@@ -25,7 +25,7 @@ import { dayAir, skyLight } from './sky';
 import { clothed } from './cloth';
 import { placed } from '../look/before';
 import { endless } from '../core/ends';
-import { Feeling } from './feeling';
+import { Feeling, SMILE } from './feeling';
 import { Knuckles } from './knuckles';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -76,10 +76,12 @@ function expression(f: any): any {
   If(word.greaterThan(0), () => {
     const fields: any = word.div(vec4(1, 16, 256, 4096)).floor().mod(16).div(vec4(2250, 4750, 2250, 3800));
     const side = p.x.sign(), smile = f.x.add(side.mul(f.w).mul(.45)), lift = f.y.add(side.mul(f.w).mul(.6));
-    const corner = fields.x.mul(smile), cheek = fields.y.mul(smile.max(0)), brow = fields.z.mul(lift);
-    const x = corner.max(0).add(brow.min(0).mul(.28)).mul(side);
-    const y = corner.mul(5.2 / 5.8).add(cheek).add(brow).add(fields.w.mul(f.z));
-    const z = cheek.mul(.77).sub(corner.max(0).mul(.52)).sub(brow.mul(.11));
+    const { corner, cheek } = SMILE;
+    const pull: any = vec3(...corner).mul(fields.x).add(vec3(...cheek).mul(fields.y)).mul(smile.max(0));
+    const brow = fields.z.mul(lift);
+    const x = pull.x.add(brow.min(0).mul(.28)).mul(side);
+    const y = pull.y.add(fields.x.mul(smile.min(0)).mul(5.2 / 5.8)).add(brow).add(fields.w.mul(f.z));
+    const z = pull.z.sub(brow.mul(.11));
     p.addAssign(vec3(x, y, z));
   });
   return p;

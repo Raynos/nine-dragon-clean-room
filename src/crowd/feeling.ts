@@ -7,6 +7,12 @@ import type { Job } from '../town/jobs';
 import type { Cut } from './cut';
 import type { Bend, Pose } from './poses';
 
+// Travel per metre of the two packed shapes, in face coordinates. The
+// corners move up, out and back while the cheek rolls up and forward.
+// BU-3DFE landmarks put a large smile in the 13–16 mm range at the
+// commissure. The old speech shapes alone reached only half that range.
+export const SMILE = { corner: [1.42, 1.64, -1.18], cheek: [.17, 1.67, 1.04] } as const;
+
 const lift = (t: number, period: number, a: number, b: number, c: number, d: number): number => {
   const x = t % period, k = Math.min(1, Math.max(0, Math.min((x - a) / (b - a), (d - x) / (d - c))));
   return k * k * (3 - 2 * k);
