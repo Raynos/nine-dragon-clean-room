@@ -68,7 +68,7 @@ const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId
   // (mission 6: the Red Door's second fall, 13 s in one piece)
   'house-falls': { gain: 0.8, till: 'block_fall', film: true },
 };
-const IN_CAR = { 'cage-wings': .046, 'cage-chirp': .035, 'pail-wire': .059, 'pail-blades': .032 } as const;
+const IN_CAR = { 'cage-wings': .046, 'cage-chirp': .035, 'pail-wire': .12, 'pail-blades': .086 } as const;
 export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS), ...Object.keys(IN_CAR)];
 
 /** On a drop the soles and the spring of the panel sound first.

@@ -29,6 +29,17 @@ it('ignores ordinary sway, silent pose resets and a stationary arm on the moving
   for (let i = 0; i < 80; ++i) expect(arc(wire, .12, 1 / 60, i * .04)).toBeNull();
 });
 
+it('lets the rim ring through the next correction of the wrist', () => {
+  const wire = new Wire(), heard: string[] = [];
+  for (let i = 0; i < 120; ++i) {
+    const t = i / 60 - .4;
+    const a = t > 0 && t % .8 < .28 ? .13 * Math.sin(Math.PI * (t % .8) / .28) : 0;
+    const sound = arc(wire, a, 1 / 60, 0);
+    if (sound) heard.push(sound);
+  }
+  expect(heard).toEqual(['pail-wire', 'pail-blades']);
+});
+
 it('places the ring to the side of the near listener and disconnects afterwards', () => {
   const pan = { value: 0 }, side = { pan, connect() {}, disconnect: vi.fn() };
   const param = { setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} };

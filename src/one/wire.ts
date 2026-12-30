@@ -22,7 +22,9 @@ export class Wire {
       if (angle < .1298 && speed > -.09) return null;
       const hard = this.peak > .069;
       this.peak = 0;
-      this.wait = hard ? .62 : .27;
+      // A second correction of the wrist finds the blades settled
+      // against one another. Give them time to shake free again.
+      this.wait = hard ? 1.06 : .27;
       return hard ? 'pail-blades' : null;
     }
     if (angle > .047 && speed > .39) { this.peak = angle; return 'pail-wire'; }
