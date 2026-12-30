@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { FINISHER, RULES } from '../../src/combat/data';
+import { OWN } from '../../src/foes/kinds';
 import { M } from '../../src/metrics';
 import { SafetyLine } from '../../src/move/line';
 import { ring } from './ring';
@@ -108,6 +109,20 @@ it.each([-1, 1])('a guard rushing a planted sword cut stops short and keeps his 
   expect(closest).toBeGreaterThan(.54);
   expect(side * (f.pos.x - r.hero.pos.x)).toBeGreaterThan(.045);
   expect(r.of('hit')).toHaveLength(1);
+});
+
+it('leaves a scripted stance in place during the windup instead of pushing the opponent out of a lesson', async () => {
+  const r = await ring({ level: 3 }), h = r.hero.pos;
+  const own = { ...OWN.baton, mind: () => ({ fight: () => true }) };
+  const f = r.fight.spawn('cleaver_boy', 3, { ...h, z: h.z - .4 }, { own });
+  f.wake();
+  f.grounded = true;
+  const { x, z } = f.pos;
+  r.hand.tap('attack');
+  r.tick();
+  expect(r.fighter.act).toBeTruthy();
+  expect(r.of('hit')).toHaveLength(0);
+  expect(Math.hypot(f.pos.x - x, f.pos.z - z)).toBeLessThan(.002);
 });
 
 it.each([-1, 1])('a reserve at shoulder %i stays clear of a sword cut while changing ends without becoming a target', async side => {

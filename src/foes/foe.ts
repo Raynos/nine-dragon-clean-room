@@ -1345,7 +1345,12 @@ export class Foe {
       // The shared mark outlasts the actual blow. Once the victim is
       // down the next guard can step over him during the follow-through.
       if (pair?.alive && pair !== this) this.passBy(hero.pos, pair.pos);
-      else if (!fighter.act.move.through && this.act?.a.strike !== 'dash' && hero.st === 'move' && hero.grounded) this.passBy(hero.pos);
+      else if (!fighter.act.move.through && this.act?.a.strike !== 'dash' && hero.st === 'move' && hero.grounded) {
+        // Teachers and duellists place their own feet. Pushing one back
+        // during the windup spoils a lesson or moves a timed strike.
+        // Street fighters and the guards on safety lines can give way.
+        if (!this.mind || this.whole || this.line) this.passBy(hero.pos);
+      }
     } else if (this.act?.a.strike !== 'dash' && hero.st === 'move') apart(hero.pos, M.bodyRadius + 0.1, 3);
   }
 
