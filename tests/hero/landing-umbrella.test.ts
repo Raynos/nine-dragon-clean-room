@@ -140,6 +140,39 @@ for (const [tier, hz] of [['heroPhone',20],['hero',30],['hero',60]] as const) {
   });
 }
 
+it.each([20,30,60])('keeps control of the shaft when a running landing meets the rail at %i Hz', hz => {
+  // Hold right on the approach to the Night Market. He can reach the
+  // rail at a full run before the canopy has finished closing.
+  for (const side of [-1, 1]) {
+    const { actor, st } = glide(hz === 20 ? 'heroPhone' : 'hero', hz);
+    st.armed = true;
+    const shade = actor.umbrella!, { head } = actor.sockets;
+    const tip = new Vector3(), was = new Vector3(), elbow = new Vector3(), wrist = new Vector3(), p = new Vector3();
+    let fastest = 0, gap = 2;
+    for (let i = 1; i <= hz; ++i) {
+      const t = i/hz;
+      st.facing = side*.76*Math.exp(-15*t);
+      st.vel.z = t < .36 ? 6.25-3.45*Math.exp(-12*t) : 0;
+      st.pos.z += st.vel.z/hz;
+      actor.update(1/hz,st);
+      shade.localToWorld(tip.set(0,.955,0)).sub(actor.group.position);
+      if (i > 1) fastest = Math.max(fastest,tip.distanceTo(was)*hz);
+      was.copy(tip);
+      actor.bones[actor.rig.id.foreR].getWorldPosition(elbow);
+      actor.bones[actor.rig.id.handR].getWorldPosition(wrist);
+      for (let j=0; j<=10; ++j) {
+        head.worldToLocal(p.lerpVectors(elbow,wrist,j/10));
+        const r = Math.hypot(p.x,p.z-.004), k = actor.rig.m.hk;
+        const crown = k*(.07-.15*Math.pow(r/(.294*k),.92));
+        gap = Math.min(gap, Math.max(r-.294*k,Math.abs(p.y-crown)));
+      }
+    }
+    const got = JSON.stringify({ side, fastest, gap });
+    expect(fastest, got).toBeLessThan(9.5);
+    expect(gap, got).toBeGreaterThan(.043);
+  }
+});
+
 it.each([5, 21, 30])('leaves both hands available for a cut on landing frame %i', j => {
   const { actor, st } = glide('hero',30);
   for (let i=0; i<j; i++) actor.update(1/30,st);

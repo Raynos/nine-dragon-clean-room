@@ -58,7 +58,7 @@ export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s:
     // elbow leads back to clear the brim as the palm descends.
     const away = ss(SASH.transfer,.28,t), open = ss(.142,.231,t);
     q.handR.pos.addScaledVector(S.dirFromChest(edge.set(-.325,.008,.057)),s*away);
-    q.handR.pole.set(-.8,-.2,.3-.55*ss(.142,.256,t));
+    q.handR.pole.set(-.8,.23-.43*ss(.235,.436,t),.3-.55*ss(.142,.256,t));
     q.handR.curl = 1 - .65*open;
     q.handR.thumb = .9 - .5*open;
     p.handR.lerp(q.handR,1-letGo);

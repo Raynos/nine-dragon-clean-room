@@ -206,6 +206,7 @@ export class Animator {
   swordInHand = false; umbrella = 0;
   private reaching = 0;
   closing = -1;
+  private braceF = 0; private braceS = 0;
   hooked = false;
   private readonly hung = new Suspension();
   /** The face: morph weights and the jaw, eye and lid angles. */
@@ -448,8 +449,17 @@ export class Animator {
     const slope = ground?.rise && onGround ? amp * ss(.065, .58, Math.abs(this.slope)) : 0;
     const up = this.slope > 0 ? slope : 0, down = slope - up;
     const grade = (up * .255 - down * (.045 + .11 * run)) / Math.max(1, speed);
-    const leanF = clamp(af * 0.011, -0.16, 0.2) + amp * lerp(0.035, 0.2, run) + sprint * 0.1 + swayF + grade * vf;
-    const leanS = clamp(-as * 0.008 - this.yawRate * speed * 0.006, -0.3, 0.3) - swayS - grade * vs;
+    let leanF = clamp(af * 0.011, -0.16, 0.2) + amp * lerp(0.035, 0.2, run) + sprint * 0.1 + swayF + grade * vf;
+    let leanS = clamp(-as * 0.008 - this.yawRate * speed * 0.006, -0.3, 0.3) - swayS - grade * vs;
+    if (this.closing >= 0) {
+      // He braces the shaft against a turn or a sudden stop. Dampen
+      // the torso before solving either hand, keeping both grips firm.
+      this.braceF = touchdown ? 0 : damp(this.braceF,leanF,5,dt);
+      this.braceS = touchdown ? 0 : damp(this.braceS,leanS,5,dt);
+      const ease = ss(.8,1.15,this.closing);
+      leanF = lerp(this.braceF,leanF,ease);
+      leanS = lerp(this.braceS,leanS,ease);
+    }
     const pelYaw = -amp * lerp(0.11, 0.2, run) * Math.cos(th - 0.2);
     p.hipsRot.set(leanF * 0.45 - this.land * 0.5, pelYaw + sh * 0.07, leanS * 0.5 + amp * lerp(0.05, 0.035, run) * Math.sin(th - 0.2) + sh * 0.085);
     p.spine.set(leanF * 0.3 + breath * 0.008, -pelYaw * 0.8, leanS * 0.25 - sh * 0.05 - amp * 0.025 * Math.sin(th - 0.2));
