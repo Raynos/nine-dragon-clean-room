@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, frontFacing, mix, normalize, select, transformNormalToView, uniform, vec3 } from 'three/tsl';
 import type { RGB } from '../town/clothes';
+import { givesWay } from '../town/clearing';
 import { fruit, greens, mandarin, packing } from './produce';
 import { bow, yoke } from './yoke';
 import { inPalm } from './offer';
@@ -200,7 +201,7 @@ function geometry(name: Thing): THREE.InstancedBufferGeometry {
   const g = new THREE.InstancedBufferGeometry(), p = points(name); for (const [k, n] of [['position', 3], ['normal', 3], ['aCol', 4], ['aHow', 2]] as const) g.setAttribute(k, new THREE.BufferAttribute(p[k], n)); return g;
 }
 
-const STRIDE = 16, _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _a = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1), Y = new THREE.Vector3(0, 1, 0);
+const STRIDE = 20, _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _p = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _a = new THREE.Vector3(), Z = new THREE.Vector3(0, 0, 1), Y = new THREE.Vector3(0, 1, 0);
 
 export class Things {
   /** a mesh for each kind: seen while somebody has one */ readonly mesh = new THREE.Group(); readonly meshes: readonly THREE.Mesh[]; readonly material: THREE.Material;
@@ -210,7 +211,7 @@ export class Things {
   constructor(private readonly most = 60) {
     this.kinds = THINGS.map((name) => {
       /* (not marked DynamicDrawUsage: three then sends all of it, empty seats too, again in each pass; `end` says what changed) */ const data = new Float32Array(most * STRIDE), buf = new THREE.InstancedInterleavedBuffer(data, STRIDE, 1), geo = geometry(name);
-      ['iX', 'iY', 'iZ', 'iOwn'].forEach((at, i) => geo.setAttribute(at, new THREE.InterleavedBufferAttribute(buf, 4, i * 4))); geo.instanceCount = 0;
+      ['iX', 'iY', 'iZ', 'iOwn', 'iAt'].forEach((at, i) => geo.setAttribute(at, new THREE.InterleavedBufferAttribute(buf, 4, i * 4))); geo.instanceCount = 0;
       return { data, buf, geo, n: 0 };
     });
     /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -228,7 +229,7 @@ export class Things {
     // (a sunshade, `glow` below nothing, lets some of the sun through: that is all the light its underside has. The normal is its top's on both sides)
     const glow = how.y.toVarying(); m.emissiveNode = colour.mul(glow.max(0)); m.colorNode = colour.mul(mix(1, select(frontFacing, 1, this.through), glow.negate().clamp(0, 1)));
     /* eslint-enable @typescript-eslint/no-explicit-any */
-    m.name = 'crowd, things'; this.material = steady(m); this.mesh.name = 'things';
+    m.name = 'crowd, things'; this.material = givesWay(steady(m), 'figure'); this.mesh.name = 'things';
     this.meshes = this.kinds.map(({ geo }, i) => { const own = new THREE.Mesh(geo, this.material); own.name = THINGS[i]; own.frustumCulled = false; own.visible = false; own.receiveShadow = true; return own; });
     this.mesh.add(...this.meshes);
   }
@@ -237,10 +238,13 @@ export class Things {
   readonly through = uniform(0.3);
   begin(): void { for (const k of this.kinds) k.n = 0; }
   /** at that place and turn of the world */
-  add(t: Thing, p: THREE.Vector3, q: THREE.Quaternion, own: RGB, size = 1, load?: Baskets, dt = 0): void {
+  add(t: Thing, p: THREE.Vector3, q: THREE.Quaternion, own: RGB, size = 1, load?: Baskets, dt = 0, feet = p): void {
     const kind = this.kinds[THINGS.indexOf(t)]; if (kind.n >= this.most) return;
     const e = _m.compose(p, q, _s.setScalar(size)).elements, o = kind.n++ * STRIDE, d = kind.data;
     for (let r = 0; r < 3; r++) { d[o + r * 4] = e[r]; d[o + r * 4 + 1] = e[4 + r]; d[o + r * 4 + 2] = e[8 + r]; d[o + r * 4 + 3] = e[12 + r]; }
+    // In a tight pass the carrier disappears from head to shoe. Use
+    // the same point for the item even if it is held out at arm's length.
+    d[o + 16] = feet.x; d[o + 17] = feet.y; d[o + 18] = feet.z;
     if (t === 'pole') {
       if (load) d.set(load.offset(p, q, dt), o + 12);
       else d.fill(0, o + 12, o + 16);
@@ -252,7 +256,7 @@ export class Things {
     _p.applyAxisAngle(Y, facing); _p.x += x; _p.y += y; _p.z += z;
     // (a small person's umbrella is a little smaller, and no higher over the head)
     const size = t === 'umbrella' ? Math.min(1, tall / 1.7) : t === 'mandarin' && doll ? doll.rig.m.hand / .189 : 1;
-    this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, size, load, dt);
+    this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, size, load, dt, _a.set(x, y, z));
   }
   end(): void { this.kinds.forEach(({ geo, buf, n }, i) => { geo.instanceCount = n; this.meshes[i].visible = n > 0; if (n) { buf.clearUpdateRanges(); buf.addUpdateRange(0, n * STRIDE); buf.needsUpdate = true; } }); }
 }
