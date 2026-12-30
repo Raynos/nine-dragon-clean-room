@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { hash2 } from '../../core/rng';
 import { resident } from './resident';
+import { opposite } from './opposite';
 import { twin } from '../one-text';
 import { Fn, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, luminance, max, min, mix, normalize, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3 } from '../tsl';
 import { grad } from './grad';
@@ -12,6 +13,7 @@ import type { Weather } from '../scans/material';
 import { pictureAt } from '../pictures';
 import roomsUrl from '../painted/rooms.ktx2?url';
 import neighboursUrl from '../painted/neighbours.ktx2?url';
+import probesUrl from '../painted/probes.ktx2?url';
 import shopsUrl from '../painted/shops.ktx2?url';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -22,25 +24,28 @@ export const ROOMS = { kitchen: 0, living: 1, workshop: 2, bedroom: 3, noodles: 
 /** added to `room` of a home: close by a net curtain hangs in its window. (Not in others: the temple's windows over the market are looked through from the title) */
 export const NETTED = 16;
 
-interface Pictures { rooms: THREE.Texture; shops: THREE.Texture; neighbours?: THREE.Texture }
+interface Pictures { rooms: THREE.Texture; shops: THREE.Texture; neighbours?: THREE.Texture; probes?: THREE.Texture }
 
 export async function roomPictures(): Promise<Pictures> {
-  const [rooms, shops, neighbours] = await Promise.all([pictureAt(roomsUrl), pictureAt(shopsUrl), pictureAt(neighboursUrl)]);
+  const [rooms, shops, neighbours, street] = await Promise.all([pictureAt(roomsUrl), pictureAt(shopsUrl), pictureAt(neighboursUrl), pictureAt(probesUrl)]);
   for (const t of [rooms, shops]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; }
   rooms.name = 'Painted • rooms'; shops.name = 'Painted • shops';
+  const probes = (street as THREE.CompressedTexture).isCompressedTexture ? street : undefined;
+  if (probes) { probes.name = 'The street opposite'; probes.colorSpace = THREE.SRGBColorSpace; }
+  else street.dispose();
   // If decoding failed, don't put a rectangle of the fallback colour behind a window.
   if (!(neighbours as THREE.CompressedTexture).isCompressedTexture) {
     neighbours.dispose();
-    return { rooms, shops };
+    return { rooms, shops, probes };
   }
   neighbours.name = 'The neighbours';
   neighbours.colorSpace = THREE.NoColorSpace;
-  return { rooms, shops, neighbours };
+  return { rooms, shops, neighbours, probes };
 }
 
 export function paneMesh(panes: readonly Pane[]): THREE.BufferGeometry {
   const n = panes.length, p = new Float32Array(n * 12), normal = new Float32Array(n * 12), t = new Float32Array(n * 8), data = new Float32Array(n * 16), tint = new Float32Array(n * 12), index: number[] = [];
-  const homes = new Uint8Array(n * 16);
+  const homes = new Uint8Array(n * 16), probes = new Uint8Array(n * 16);
   panes.forEach((q, i) => {
     // Don't identify a flat by the brightness of its lamps. Every
     // dark window would have the same curtains and the same stains.
@@ -51,6 +56,7 @@ export function paneMesh(panes: readonly Pane[]): THREE.BufferGeometry {
     [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([a, b], k) => {
       for (let c = 0; c < 3; c++) { p[i * 12 + k * 3 + c] = q.at[c] + r[c] * a * q.wide + u[c] * b * q.tall; normal[i * 12 + k * 3 + c] = out[c]; tint[i * 12 + k * 3 + c] = (q.colour ?? [1, 1, 1])[c]; }
       homes.set(home, i * 16 + k * 4);
+      if (q.probe) probes.set(q.probe, i * 16 + k * 4);
       t.set([a, b], i * 8 + k * 2); data.set([q.wide, q.tall, q.room, q.lit], i * 16 + k * 4);
     });
     index.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
@@ -58,6 +64,7 @@ export function paneMesh(panes: readonly Pane[]): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(normal, 3)); g.setAttribute('uv', new THREE.BufferAttribute(t, 2));
   g.setAttribute('aHome', new THREE.BufferAttribute(homes, 4, true));
+  g.setAttribute('aProbe', new THREE.BufferAttribute(probes, 4, true));
   g.setAttribute('aPane', new THREE.BufferAttribute(data, 4)); g.setAttribute('aTint', new THREE.BufferAttribute(tint, 3)); g.setIndex(index);
   return g;
 }
@@ -120,6 +127,10 @@ function glazed(pictures: Pictures, noise: THREE.Texture, sky: Weather, day?: (w
     // the power is out: one flat in fifteen has a candle, a seventh of a lit room
     const candle: N = step(fract(h1.mul(71.7).add(h3.mul(13.3))), .067).mul(sky.cut.oneMinus()).mul(glassy);
     mat.emissiveNode = (mat.emissiveNode as N).add(room.mul(vec3(1, .52, .18)).mul(candle.mul(.15 * 5.5)));
+  }
+  if (pictures.probes && !day) {
+    const local = from.xy.sub(pane.xy.mul(.5));
+    mat.emissiveNode = opposite(pictures.probes,mat.emissiveNode,dir,local,film,sky);
   }
   void exp; void luminance;
   return mat;
