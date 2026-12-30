@@ -36,6 +36,19 @@ it('grounds the street people in the first picture, even 250 m above the origin 
   const wash = lit('washing'); expect(g.lets(at(5, wash, scene), wash)).toBe(false);
   expect(g.lets(at(5, lit('', true), scene), lit('', true))).toBe(false);
 });
+it('has the travel signs, Dragon Gate trees, hanging clothes and paper carp in the first picture', () => {
+  const gate = new Gate(personOf), scene = new THREE.Scene(), square = new THREE.Group();
+  square.name = 'dragon-gate'; scene.add(square); gate.mode = 'first';
+  const carp = new THREE.MeshBasicNodeMaterial({ transparent: true });
+  carp.name = 'Dragon Gate, paper carp';
+  const stop = lit('travel stop');
+  expect(gate.lets(at(8, stop, scene), stop)).toBe(true);
+  expect(gate.lets(at(6, carp, scene), carp)).toBe(true);
+  for (const cloth of [lit('leaves'), lit('washing')]) {
+    expect(gate.lets(at(12, cloth, square), cloth)).toBe(true);
+  }
+  expect(gate.held).toBe(0);
+});
 it('lets no more than so many bytes of new shapes into one picture while he walks, and one thing however large it is', async () => {
   const g = new Gate(personOf), scene = new THREE.Scene(), stone = lit('stone'), big = (n: number): THREE.Mesh => { const m = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(n / 4), 3)), stone); m.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1); scene.add(m); return m; };
   g.mode = 'first'; expect(g.lets(big(1200), stone)).toBe(true); await Promise.resolve(); g.mode = 'slow'; const all = [big(ROOM * 2), big(ROOM * 0.6), big(ROOM * 0.6), big(ROOM * 0.3)];

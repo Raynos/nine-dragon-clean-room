@@ -21,16 +21,19 @@ export type Mode = 'over' | 'first' | 'slow' | 'all';
  * admission turns may ever run once the camera has turned away. */
 const UNSEEN = 1000;
 /** Lit and solid, and yet nobody misses them in the first second. (Not the street's people: they were in it, and the square stood empty in his first picture. One shader is enough for all of them, 24 December 2026) */
-const LATER = /^(Bills|Prints|StreetPrints|washing|leaves|travel stop|old bronze|eye shade)/;
+const LATER = /^(Bills|Prints|StreetPrints|washing|leaves|old bronze|eye shade)/;
 
 /** the outermost thing it hangs in below the scene; null: it is in no scene, and lies over the whole picture */
 const top = (o: THREE.Object3D): THREE.Object3D | null => { let at = o; while (at.parent) { if ((at.parent as THREE.Scene).isScene) return at; at = at.parent; } return null; };
 export const within = (o: THREE.Object3D, whom: THREE.Object3D | null | undefined): boolean => { for (let at: THREE.Object3D | null = o; whom && at; at = at.parent) if (at === whom) return true; return false; };
 /** can the first view not do without it? `person`: is it part of somebody */
 export function first(o: THREE.Object3D, m: THREE.Material, him: THREE.Object3D | null | undefined, person: boolean): boolean {
+  const root = top(o);
   // The soles are transparent and positioned in the shader. Their shared quad
   // ranks hundreds of metres from the square even when it is under his feet.
-  if (!top(o) || within(o, him) || m.name === 'crowd, floor shade' || m.name === 'wet footfalls' || m.name === 'harbour, opposite bank') return true;
+  if (!root || within(o, him) || m.name === 'crowd, floor shade' || m.name === 'wet footfalls' || m.name === 'harbour, opposite bank') return true;
+  // The first view looks through the hanging clothes and the trees. They appeared a second into the walk on a phone.
+  if (m.name === 'Dragon Gate, paper carp' || (root.name === 'dragon-gate' && (m.name === 'leaves' || m.name === 'washing'))) return true;
   const lit = !!(m as { isMeshStandardMaterial?: boolean; isMeshStandardNodeMaterial?: boolean }).isMeshStandardNodeMaterial || !!(m as { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial;
   return (lit || isHouse(o)) && !m.transparent && !person && !LATER.test(m.name);
 }
