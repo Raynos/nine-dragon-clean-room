@@ -331,6 +331,36 @@ it('all ten carry their actual descent velocity into the last step and clip only
   expect(r.sounds.filter(id => id === 'clack')).toHaveLength(10);
 });
 
+it.each([1, -1])('on a departing car the climbing crew stay with end %i until all three are on the roof', async end => {
+  const r = await roof(13, true), start = r.deck.point(0, -end * 4);
+  r.hero.revive({ ...start, y: start.y + .05 }, end > 0 ? 0 : Math.PI, r.fight.fighter.maxHp);
+  const opening = await three({ place: r.game, game: r.game, fresh: true } as unknown as Cue);
+  const hooked = new Map<number, number>();
+  const z0 = r.deck.pose.z;
+  for (let t = 0; t < 3.8; t += M.tick) {
+    r.ring.tick();
+    opening.tick(M.tick);
+    expect(r.fight.foes).toHaveLength(3);
+    for (const f of r.fight.foes) {
+      const local = r.local(f);
+      if (!f.line) {
+        expect(end * local.z).toBeGreaterThan(r.deck.hz - 1.1);
+        expect(end * local.z).toBeLessThan(r.deck.hz + .46);
+      } else if (!hooked.has(f.id)) {
+        expect(end * local.z).toBeCloseTo(r.deck.hz - 1, 1);
+        expect(local.y).toBeCloseTo(r.deck.y, 1);
+        expect(f.grounded).toBe(true);
+        hooked.set(f.id, t);
+      }
+      expect(f.line?.held).not.toBe(true);
+    }
+  }
+  expect(Math.abs(r.deck.pose.z - z0)).toBeGreaterThan(7);
+  expect(hooked.size).toBe(3);
+  for (const [i, t] of [...hooked.values()].entries()) expect(t).toBeCloseTo(1.25 + i * ROOF.apart.three, 1);
+  opening.stop();
+});
+
 it('three come up at the far end, clip on, fight one at a time, and hang on their lines when they are thrown', async () => {
   const r = await roof(), first = new Map<unknown, { z: number; clipped: boolean }>(); r.ring.play(); let most = 0;
   let calls = false;

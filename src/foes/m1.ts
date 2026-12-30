@@ -54,8 +54,16 @@ const mix = (a: Vec, b: Vec, k: number): Vec => ({ x: a.x + (b.x - a.x) * k, y: 
 const ease = (k: number): number => k * k * (3 - 2 * k);
 /** hand over hand up the end of the car, and a step in */
 const climbs = (d: Deck, x: number, end: number): Way => {
-  const on = d.point(x, end * (d.hz - 1)), under = { ...d.point(x, end * (d.hz + 0.38)), y: on.y - 1.35 }, lip = { ...d.point(x, end * (d.hz + 0.2)), y: on.y + 0.05 };
-  return (t) => (t < 0.75 ? { p: mix(under, lip, ease(t / 0.75)), walks: false } : t < 1.25 ? { p: mix(lip, on, (t - 0.75) / 0.5), walks: true } : null);
+  // From the first handhold, even while waiting his turn, he travels
+  // with the car. By the third hook it can have moved half a roof length.
+  const at = (z: number, y: number): Vec => ({ x, y: d.y + y, z: end * (d.hz + z) });
+  const under = at(.38, -1.35), lip = at(.2, .05), on = at(-1, M.bodySkin);
+  return t => {
+    if (t >= 1.25) return null;
+    const walks = t >= .75;
+    const p = walks ? mix(lip, on, (t - .75) / .5) : mix(under, lip, ease(t / .75));
+    return { p: fromCar(d.pose, p), walks };
+  };
 };
 const walks = (from: Vec, to: Vec, speed: number): Way => { const all = Math.hypot(to.x - from.x, to.z - from.z) / speed; return (t) => (t < all ? { p: mix(from, to, t / all), walks: true } : null); };
 /** from point to point, on foot */
