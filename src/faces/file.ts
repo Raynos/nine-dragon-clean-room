@@ -109,11 +109,11 @@ function normals(place: Float32Array, index: Uint16Array, same: Uint16Array): Fl
     const ux = place[b] - place[a], uy = place[b + 1] - place[a + 1], uz = place[b + 2] - place[a + 2];
     const vx = place[c] - place[a], vy = place[c + 1] - place[a + 1], vz = place[c + 2] - place[a + 2];
     const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
-    for (const p of [index[i], index[i + 1], index[i + 2]]) { const q = same[p] * 3; n[q] += x; n[q + 1] += y; n[q + 2] += z; }
+    for (let j = i; j < i + 3; j++) { const q = same[index[j]] * 3; n[q] += x; n[q + 1] += y; n[q + 2] += z; }
   }
   for (let i = 0; i < same.length; i++) {
-    const q = same[i] * 3, l = Math.hypot(n[q], n[q + 1], n[q + 2]) || 1;
-    if (same[i] === i) { n[q] /= l; n[q + 1] /= l; n[q + 2] /= l; } else { n[i * 3] = n[q]; n[i * 3 + 1] = n[q + 1]; n[i * 3 + 2] = n[q + 2]; }
+    const q = same[i] * 3;
+    if (same[i] === i) { const l = Math.sqrt(n[q] ** 2 + n[q + 1] ** 2 + n[q + 2] ** 2) || 1; n[q] /= l; n[q + 1] /= l; n[q + 2] /= l; } else { n[i * 3] = n[q]; n[i * 3 + 1] = n[q + 1]; n[i * 3 + 2] = n[q + 2]; }
   }
   return n;
 }
@@ -204,15 +204,21 @@ function* shape(head: Head, name: string, turn: boolean, slim: boolean): Generat
   const under = p.rides ? head.file.parts[p.rides] : undefined;
   const skin = under && p.root ? { under, roots: new Uint16Array(data, ...p.root), shift: new Float32Array(under.points * 3) } : undefined;
   let direct: Float32Array | undefined;
+  const moved = rest ? new Float32Array(place.length) : undefined;
   for (const move of head.file.moves) {
     const rides = skin?.under.moves[move] ? skin : undefined;
     const d = (rides?.shift ?? (direct ??= new Float32Array(place.length))).fill(0);
     if (rides) offsets(head.data[rides.under.file], rides.under.moves[move], d);
     else if (p.moves[move]) offsets(data, p.moves[move], d);
     by.push(new Few(d, 0, rides?.roots));
-    if (rest && same) {
-      const moved = normals(place.map((v, i) => v + d[rides ? rides.roots[Math.floor(i / 3)] * 3 + i % 3 : i]), index, same);
-      tilt.push(new Few(moved.map((v, i) => v - rest[i])));
+    if (rest && same && moved) {
+      for (let i = 0; i < place.length; i += 3) {
+        const j = rides ? rides.roots[i / 3] * 3 : i;
+        moved[i] = place[i] + d[j]; moved[i + 1] = place[i + 1] + d[j + 1]; moved[i + 2] = place[i + 2] + d[j + 2];
+      }
+      const delta = normals(moved, index, same);
+      for (let i = 0; i < delta.length; i++) delta[i] -= rest[i];
+      tilt.push(new Few(delta));
     }
     yield;
   }

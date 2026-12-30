@@ -31,3 +31,33 @@ test('Ho’s hair follows the moving skin exactly without a temporary view per v
   }
   expect(views).toBe(0);
 });
+
+test('a moving cheek turns both copies of its UV seam and leaves the far corner still', () => {
+  // Two triangles share the line from 0 to 1. Vertex 3 repeats 0 for the second triangle.
+  const data = new ArrayBuffer(82);
+  new Int16Array(data, 0, 15).set([0, 0, 0, 32767, 0, 0, 0, 32767, 0, 0, 0, 0, 0, -32767, 0]);
+  new Uint16Array(data, 30, 6).set([0, 1, 2, 3, 4, 1]);
+  new Uint16Array(data, 42, 5).set([0, 1, 2, 0, 4]);
+  new Uint16Array(data, 68, 1)[0] = 2;
+  new Int16Array(data, 70, 6).set([0, 0, 32767, 0, 0, -32767]);
+  const play = {
+    file: 'play', points: 5, place: [0, 15, 1000], index: [30, 6], same: [42, 5], normal: [52, 15],
+    moves: { up: { at: [68, 1], by: [70, 3, 1000] }, down: { at: [68, 1], by: [76, 3, 1000] } },
+  };
+  const head = { file: { parts: { play }, moves: ['up', 'down'], lips: { chin: [0, 0, 0] } }, data: { play: data } } as unknown as Head;
+  const maps = vi.spyOn(Float32Array.prototype, 'map');
+  const turns = geometry(head, 'play', true).morphAttributes.normal!;
+  const copies = maps.mock.calls.length;
+  maps.mockRestore();
+  for (const [k, m] of turns.entries()) {
+    const sign = k ? 1 : -1;
+    for (const i of [0, 1, 3]) {
+      expect(m.getY(i)).toBeCloseTo(sign / Math.sqrt(5), 6);
+      expect(m.getZ(i)).toBeCloseTo(2 / Math.sqrt(5) - 1, 6);
+    }
+    expect(m.getY(2)).toBeCloseTo(sign / Math.sqrt(2), 6);
+    expect(m.getZ(2)).toBeCloseTo(1 / Math.sqrt(2) - 1, 6);
+    expect([m.getX(4), m.getY(4), m.getZ(4)]).toEqual([0, 0, 0]);
+  }
+  expect(copies).toBe(0);
+});
