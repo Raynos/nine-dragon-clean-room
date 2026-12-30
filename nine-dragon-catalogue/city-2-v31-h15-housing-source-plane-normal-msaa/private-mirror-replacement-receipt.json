@@ -1,0 +1,18 @@
+{
+  "sourcePin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+  "replacedSeparateCopies": [
+    {
+      "path": "src/draw/shared.ts",
+      "oldGitBlob": "46b6c6ef7ac849a52f47e2d05b173724cc60cf93",
+      "newGitBlob": "405ed347872805010078f630154c1599fb0cf1ec"
+    }
+  ],
+  "oldStockUnchanged": true,
+  "addedSeparateCopies": [
+    {
+      "path": "src/draw/wall-tiles.ts",
+      "oldGitBlob": null,
+      "newGitBlob": "31d51bfb78f0e7b0e3d8602e63a143055076da27"
+    }
+  ]
+}

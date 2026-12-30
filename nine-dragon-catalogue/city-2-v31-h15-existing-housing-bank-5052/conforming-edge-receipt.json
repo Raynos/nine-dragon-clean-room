@@ -1,0 +1,62 @@
+{
+  "sourceFaces": 192,
+  "facesWithStitchedAlignedEdges": 22,
+  "trianglesAddedByConforming": 68,
+  "finalOutwardTriangles": 7632,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "01-tea-bank-podium-rectilinear-dado": {
+      "faces": 32,
+      "finalTriangles": 1152,
+      "trianglesAddedByConforming": 18
+    },
+    "07-tea-bank-phase68-flush-spandrel": {
+      "faces": 8,
+      "finalTriangles": 224,
+      "trianglesAddedByConforming": 2
+    },
+    "08-tea-bank-phase69-71-window-belt": {
+      "faces": 16,
+      "finalTriangles": 224,
+      "trianglesAddedByConforming": 0
+    },
+    "10-tea-bank-phase73-74-cap-panel": {
+      "faces": 8,
+      "finalTriangles": 208,
+      "trianglesAddedByConforming": 4
+    },
+    "02-tea-bank-lower-service-cassette": {
+      "faces": 36,
+      "finalTriangles": 1824,
+      "trianglesAddedByConforming": 18
+    },
+    "09-tea-bank-phase72-pier-cassette": {
+      "faces": 8,
+      "finalTriangles": 184,
+      "trianglesAddedByConforming": 4
+    },
+    "03-tea-bank-middle-vertical-bay": {
+      "faces": 32,
+      "finalTriangles": 544,
+      "trianglesAddedByConforming": 2
+    },
+    "06-tea-bank-phase64-66-corridor-panel": {
+      "faces": 8,
+      "finalTriangles": 208,
+      "trianglesAddedByConforming": 0
+    },
+    "05-tea-bank-upper-wide-spandrel": {
+      "faces": 36,
+      "finalTriangles": 2952,
+      "trianglesAddedByConforming": 20
+    },
+    "04-tea-bank-upper-narrow-rainscreen": {
+      "faces": 8,
+      "finalTriangles": 112,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

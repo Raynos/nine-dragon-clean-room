@@ -1,0 +1,424 @@
+{
+  "files": {
+    "01-masks-existing-banks.jpg": {
+      "sha256": "0087ee4598d45ea043531ef4f1cd14acc98a9f974f031afd448652728a345b3e",
+      "bytes": 288809
+    },
+    "01-tea-bank-podium-rectilinear-dado.glb": {
+      "sha256": "1121745cc9c620e3b2278670cc6828cd1124fe6311c80b17d823fbe7d1fd4d52",
+      "bytes": 43568
+    },
+    "01-tea-hill-existing-banks.jpg": {
+      "sha256": "6994f177014681a1ecdad915b92ba8a709cbe282c16fb74930a5814b61b1bc9e",
+      "bytes": 225712
+    },
+    "01-whole-city-existing-banks.jpg": {
+      "sha256": "0107874db888ce1d6a4cef2036f70ceb0c8d778f8b3696230a261500838803af",
+      "bytes": 222388
+    },
+    "02-tea-bank-lower-service-cassette.glb": {
+      "sha256": "410337b9ae2bfb8e6fe9582fbc9a702dc6e47f3bb44076bee97f33e9d860f29d",
+      "bytes": 33808
+    },
+    "03-existing-middle-tier-5052-zoom-matched.jpg": {
+      "sha256": "2ac7a9c73977f8851adea25fcf51395a602f1b05b23e8df70377fc8f9cb5cdb1",
+      "bytes": 287893
+    },
+    "03-existing-residual-5052-matched.jpg": {
+      "sha256": "d0ea6a65bfb7de26ed0593635475a46e9279030bafd48f44b2ebd30f88f61893",
+      "bytes": 207426
+    },
+    "03-tea-bank-middle-vertical-bay.glb": {
+      "sha256": "a87a04957370f44c6c41ea290c0b4a07346b6475512df1eb4c4593be2372bbee",
+      "bytes": 17964
+    },
+    "04-tea-bank-upper-narrow-rainscreen.glb": {
+      "sha256": "d1a4befa78e62d1ec9e92155ca1c82fb5f291322799ea086015e4bb89d6505a2",
+      "bytes": 21132
+    },
+    "04-tea-hill-model-families-01.jpg": {
+      "sha256": "d2d76eb11edb42e9c8be2960e6ad37e7e0ba55b2b982b0e09b996fd94e8d38c2",
+      "bytes": 186839
+    },
+    "04-tea-hill-model-families-02.jpg": {
+      "sha256": "93b06359d5cdcf5a7a467f6cd5f0a736415a0c4b1971b3bf40da108fc1249411",
+      "bytes": 183207
+    },
+    "04-tea-hill-model-families-03.jpg": {
+      "sha256": "d0fcf70d08ff56eb31f437af1222692001cdf0c9cd18f8f7e72a1afe2e380843",
+      "bytes": 198830
+    },
+    "04-tea-hill-model-families-04.jpg": {
+      "sha256": "ff3254e9de31e1e3afa31f3941d814a9a2f86310cf65edefcb7cad54ad884851",
+      "bytes": 120588
+    },
+    "05-tea-bank-upper-wide-spandrel.glb": {
+      "sha256": "dbbadebf3d95cb524583ec8f388977d6da9db5b7ca6dadad33c77106d3895f81",
+      "bytes": 41680
+    },
+    "06-tea-bank-phase64-66-corridor-panel.glb": {
+      "sha256": "abb68e623c532493f68d5ae8529e3a7e36237520a6ab61908e214294498e910b",
+      "bytes": 22048
+    },
+    "07-tea-bank-phase68-flush-spandrel.glb": {
+      "sha256": "5ee9aec4a5c4a300398ea447013329124cc1b9feff0afe51dd6617206f8d253a",
+      "bytes": 19024
+    },
+    "08-tea-bank-phase69-71-window-belt.glb": {
+      "sha256": "9e0589d4d4910f1ac6a3cacf85c4b37746c92b4dfa0f20a41e99a546ea087f22",
+      "bytes": 21480
+    },
+    "09-tea-bank-phase72-pier-cassette.glb": {
+      "sha256": "4502e2b57800030a48d1d466a39cfdbfa03dc5bf16acc941f19c090ebdd45d91",
+      "bytes": 27144
+    },
+    "10-tea-bank-phase73-74-cap-panel.glb": {
+      "sha256": "68360dc5ba4d487a16364e933e64ee5d524a7a439901bc3c29a26f24f78c3bff",
+      "bytes": 22640
+    },
+    "README.md": {
+      "sha256": "58475e1fc8ffc920482cac052336c1b75f54bee5bc600b43792016f413f96f65",
+      "bytes": 9225
+    },
+    "append-candidate.py": {
+      "sha256": "925ad8c3801bf59dafa68ba831cac6098c85ade86f730c68fcf0b8f994dda43b",
+      "bytes": 1704
+    },
+    "bank-review.py": {
+      "sha256": "7f9cabca2ea47112642e9585a5ed25f1c8ff50f2dc8d0d0dd4cbe57538407cbd",
+      "bytes": 2052
+    },
+    "build.py": {
+      "sha256": "ea0a90090d43b97ee961f3f8cc382ef997ac04caeaa4e2582c13125bdc106241",
+      "bytes": 21263
+    },
+    "check-package.py": {
+      "sha256": "451b08bf56dde5686ea7f1c2f16b3bd1515832640241e8cd24dd7a5ee45d8755",
+      "bytes": 2804
+    },
+    "compose-bank-review.py": {
+      "sha256": "3ba48f0c4cc05d3828816b3924e7dbf9d01d772a95db7403595e04597eecfd77",
+      "bytes": 2898
+    },
+    "compose-model-pairs.py": {
+      "sha256": "cfc7e9cdfe02d191a99a68319771417944f3444451ac3eb6edc9c9c421b8e732",
+      "bytes": 2558
+    },
+    "conforming-edge-receipt.json": {
+      "sha256": "a59a8950832a45e3f03625cb42e3847d3ff129d99474109891431793d6f6453c",
+      "bytes": 1822
+    },
+    "constrained-topology-receipt.json": {
+      "sha256": "51829f04b499862093ba3e8674b91da1da8f6538185afd42781e5f28aba03d00",
+      "bytes": 2792
+    },
+    "coverage-receipt.json": {
+      "sha256": "43b09d03d1851eb0cb6b2912c0223b242901bf4043bcc00fa1f4eb0831db3bd1",
+      "bytes": 1185
+    },
+    "coverage.py": {
+      "sha256": "b5a251427a43806c0e1ffdb8576c2a511a84d1f0075cf4b842383c986571621a",
+      "bytes": 2877
+    },
+    "current-masks-camera.json": {
+      "sha256": "746cd246ad6afa2d41d0f5e3794d1d01a871c9c330b9a3b56c9c596190965ec1",
+      "bytes": 1663
+    },
+    "current-normalized-geometry.json": {
+      "sha256": "41a76d6aab661b8f259205e09d63646e1968ccd51c31b7bc0e114609ff3f58d7",
+      "bytes": 4780
+    },
+    "current-register-guard-receipt.json": {
+      "sha256": "81e1cfc8bf767fb48a22760aac7ee7009460c1e04ea6589d3fe0cf0bfafb6ecf",
+      "bytes": 2737
+    },
+    "current-rejoin-receipt.json": {
+      "sha256": "25e0b28bd65ba05350c5f891a684f3dc14c533ea7cb9fae4b6625a40f4259238",
+      "bytes": 368
+    },
+    "current-residual-5052-camera.json": {
+      "sha256": "88d460d00d90ec656cfa63d0a101c1e052d4b0a49aa5b7f2dcbf2aea3e710602",
+      "bytes": 1685
+    },
+    "current-tea-hill-camera.json": {
+      "sha256": "0f02abceae56e526a31fe97344e0a4a2aec3b6e64ddf5936e24e049ab4912589",
+      "bytes": 1630
+    },
+    "current-whole-city-camera.json": {
+      "sha256": "7e8bc655124d0781395e96cd3e34effb3198b96c0a751d04eb769996491ee239",
+      "bytes": 958
+    },
+    "current-zoom-5052-camera.json": {
+      "sha256": "1ddbb0f6a6d1ff75921bbca6a35e846bdf4184c9d4833f84be15b5c4117d5248",
+      "bytes": 1729
+    },
+    "earcut-faces.mjs": {
+      "sha256": "f119f5b1e27608015e03cc1ed274231cebf4780d23aab2d840b8507641232201",
+      "bytes": 647
+    },
+    "export-whole-owners.py": {
+      "sha256": "ea6cf6ead30f049c6774c053556bd0898906c6939da22cbc5e8835b517f2c07a",
+      "bytes": 6460
+    },
+    "extract.mjs": {
+      "sha256": "a299477b4937900e19f2ab24c272d377168d0257814fbfd6801a4aeb8fb749c3",
+      "bytes": 10452
+    },
+    "final-hold-face-ids.json": {
+      "sha256": "ab1e4909df6c40c543c5bc992d63689adba4b01b84826a6991d9ce184529cf24",
+      "bytes": 93
+    },
+    "finalize.py": {
+      "sha256": "9692094a6acbed0981970d3080d7255b20176315347eeb880b1661318b80f690",
+      "bytes": 5851
+    },
+    "fit-receipt.json": {
+      "sha256": "e1101e1f46f9ef100cffe1a9721c69c495b7a2562a4e866b3284ac2279975d34",
+      "bytes": 8906
+    },
+    "guarded-closed-addresses.json.gz": {
+      "sha256": "f211acbfa1bdc32e2f78de3a62d5893459ed1ce7c6fc2dd092626a31675a1a21",
+      "bytes": 11372
+    },
+    "held-owners.json.gz": {
+      "sha256": "d15254cd9d142b950433cb8d1c0efb328352fa04db90c0f4d6eb2a68dead445f",
+      "bytes": 22
+    },
+    "hooks.mjs": {
+      "sha256": "9d44f788c5049bf24cc6f24cb28aeacb6a934f16f29bb6e7d0a714189612d31a",
+      "bytes": 4250
+    },
+    "independent-validation.json": {
+      "sha256": "7836e4967ccaa0681984595f1df847084ce89e623f78a7e2eec315441353caa2",
+      "bytes": 4140
+    },
+    "initial-screen-hold-evidence.json": {
+      "sha256": "9963bf15796b3860fa2b4bb59cabfac5b1228f513f9aa77beb900a98c15486c6",
+      "bytes": 789
+    },
+    "isolated-5052-receipt.json": {
+      "sha256": "cc2d742863a3f19c9cd51decafe67612d54ed478035d9353aab87af088619368",
+      "bytes": 598
+    },
+    "isolated-zoom-5052-receipt.json": {
+      "sha256": "cc2a01def11ff127330412057eb8bf9e027f6fab9d6a26523504414eaafef54a",
+      "bytes": 596
+    },
+    "lenses.json": {
+      "sha256": "fcdc8137c943d46fd2352a95b465e6066ab38b1ce3f793c4cb5989db0437d74b",
+      "bytes": 38669
+    },
+    "masks-receipt.json": {
+      "sha256": "1fd02ecb447f27edaaa50fd41df00ed5fa67b4f12cb3d7ebe8e32fa10eff3b4e",
+      "bytes": 2453
+    },
+    "material-receipt.json": {
+      "sha256": "551e986643ba191fc2247b3f6b1b91c56c1190f3c3590e3f5fa8d94516ab3dc2",
+      "bytes": 343
+    },
+    "model-cpu-review-receipt.json": {
+      "sha256": "53377c8da239d29a4e5732d9ec163aceaee621d6583d1827c6e09e439d9ed1fd",
+      "bytes": 6266
+    },
+    "native-coordinate-handoff.json": {
+      "sha256": "52399753910d3aaae00cbef8168f64cb74e38a4e1959cee9f1fce3fea3e3e4a5",
+      "bytes": 1257
+    },
+    "native-faces.json.gz": {
+      "sha256": "53c06d65d10f1c0198473679d35bf99459f6582690025d30eaafe1c0a8344bec",
+      "bytes": 89024
+    },
+    "native-owner-admission.json.gz": {
+      "sha256": "bfde2994f5afe3aee2230d4c536e62fb6b09708e5af7e2e7ecc158ca2d2cd4f3",
+      "bytes": 10903
+    },
+    "native.mjs": {
+      "sha256": "bac17910a36d17e26b0ebc64a2efde0160e56583f4d5ecbe8e623c0ad052d222",
+      "bytes": 2498
+    },
+    "phone-corner-check.mjs": {
+      "sha256": "4941a5ef4013f51dfa5f1fd78e0019ddf14b902771797d8c1090c1f296ce5105",
+      "bytes": 3165
+    },
+    "phone-corner-receipt.json": {
+      "sha256": "4eac1cc4c2172411f102ae00d2d0821bab5dea22da4f7dc6c78fbe3cc9e93004",
+      "bytes": 26078
+    },
+    "placements.json.gz": {
+      "sha256": "af4571f935969f9c40da5f8afad6407029f627566e07ee192915b4dea2f07a03",
+      "bytes": 244367
+    },
+    "preview-zoom.sh": {
+      "sha256": "8533de36feb634ea2a51e641ecb1d49cf7709cfdbcdb364b4db2668631252cac",
+      "bytes": 1648
+    },
+    "preview.sh": {
+      "sha256": "712fc953a78a68b552c063b1c60cfbc89e6476937de0162a6b10d70b42b8887c",
+      "bytes": 1379
+    },
+    "prior-glb-nondup-receipt.json": {
+      "sha256": "a7c07183bbe9adb0d764b8c2f5b83f28c9e36a8adcfe8bd9e040b272fc752f34",
+      "bytes": 1285
+    },
+    "prior-nonoverlap-receipt.json": {
+      "sha256": "0f478765381953e593f1729decd74f2893cb37b5d612b2ca13d60cf135841be2",
+      "bytes": 12811
+    },
+    "prior-overlap.py": {
+      "sha256": "506a8c06d6cc6f6ea331576278bc110ff61d88eac0744dd1b2007eb30ba3efa3",
+      "bytes": 1384
+    },
+    "prior-residual-queue.json.gz": {
+      "sha256": "41a8c05df049767a389c8138b7cb479abe54b9021f59d8b71734879e4a9e672f",
+      "bytes": 7959
+    },
+    "prior-stable-owner-hold-receipt.json": {
+      "sha256": "bf248d7977c39858f858b88e6264e1aac68f5b8e3d8ca7342e2dac6a0e6df165",
+      "bytes": 492
+    },
+    "raster-in-place.cpp": {
+      "sha256": "55328c33406158cdce522f319eb575dbf21a00f486fa42dee7214a5932b2e0d5",
+      "bytes": 5805
+    },
+    "register-reconcile.py": {
+      "sha256": "12062d19da87d592a44fbb3fb0ca8a73c9626fbf5b8a53df0aa2ba01bf9ad1c5",
+      "bytes": 2159
+    },
+    "rejoin.mjs": {
+      "sha256": "a43c0598d46c45911902cc762cc444c09382b793fc03e23a205fae7ff97654ed",
+      "bytes": 2229
+    },
+    "render-glb-cpu-review.py": {
+      "sha256": "06a8b243d60ad235b5257f47035b5a5f1b12e5a986809e2699b3ec04c9d55adf",
+      "bytes": 4489
+    },
+    "representatives-single-face-qa.json": {
+      "sha256": "54bb0080f2860856b1655b585c5e86c4bc2e1f57133fd583b0cb5b9aa7777835",
+      "bytes": 9475
+    },
+    "representatives.json": {
+      "sha256": "ba8431818912dd404d5a4bb946a2ee1146a3c6b4cf059ad2c61d5924b0776364",
+      "bytes": 22782
+    },
+    "retriangulate.py": {
+      "sha256": "f40eefc5b5dbb976e002daaf925e8ee8ad68295cca3f858b1d844feca7ffbffc",
+      "bytes": 7207
+    },
+    "screen-hold-receipt.json": {
+      "sha256": "36a09a50d25e5816e06248de966232c26de6a3edf5f242bd07526c7b405489e5",
+      "bytes": 22920
+    },
+    "shade.py": {
+      "sha256": "a07159d88deadd60487be3733844f434f128a10e840ab2855fea634c38b560cc",
+      "bytes": 15463
+    },
+    "source-owner-queue.json.gz": {
+      "sha256": "da00bc8316199af55e38fc4b30fa7905e753924a3dfd61b07e542921b1390612",
+      "bytes": 8873
+    },
+    "source-receipt.json": {
+      "sha256": "82d84389da7ecf80b67013f3f5e3683efa1e074f613a31707401ae8a530d8957",
+      "bytes": 54708
+    },
+    "stitch-collinear.py": {
+      "sha256": "7c0847f7b325b18718389870eae11f42060aec3b690b650a9ee8ad8425dafaf1",
+      "bytes": 4510
+    },
+    "tea-hill-receipt.json": {
+      "sha256": "49a18e88cd5561067675794b21eab5023dcc3f6634ea38581e7eb7780249c977",
+      "bytes": 2766
+    },
+    "validate-whole-owners.py": {
+      "sha256": "410567760a71e7da68ad4f4749b717536f584e4051d99fc4179070969e9f8cec",
+      "bytes": 4742
+    },
+    "validate.py": {
+      "sha256": "224cc52a0f17173a1cfe80c6fe6106002a811ba673ac93213d81aa01a2ac0972",
+      "bytes": 8589
+    },
+    "verify-normalized.py": {
+      "sha256": "5285ad4c909d7bd2138301dae968c198f1d29005d65167ddb11e34d8e50e0351",
+      "bytes": 4149
+    },
+    "verify-prior-models.py": {
+      "sha256": "5439329d528549f2117504fa59560015abc3bc7d5f7c80fc0f48446f6b761bdc",
+      "bytes": 1208
+    },
+    "whole-city-receipt.json": {
+      "sha256": "bae2ebf88b12507563afe71e1030e06413395bac18244b04c6716669ae9ff16b",
+      "bytes": 3767
+    },
+    "whole-owner-independent-validation.json": {
+      "sha256": "6d423c50f8967d71641fc38f6346cbb1080b44c60218203048d642f551e1ecfe",
+      "bytes": 7766
+    },
+    "whole-owner-source.json": {
+      "sha256": "9a266650258359a3a8ea7faf19ac8e8652e1cefa6221f380640569f70a205027",
+      "bytes": 101106
+    },
+    "whole-owner-source.mjs": {
+      "sha256": "09f76596df6c2fbf24d4290365831d614ca3dafe99beef0ae661db33e36f9333",
+      "bytes": 1831
+    },
+    "whole-source-gate.json": {
+      "sha256": "77094ff86416a10cae02ac8604147801c772e1691f870ca5c72672cac0df3145",
+      "bytes": 545
+    },
+    "whole-source-gate.mjs": {
+      "sha256": "7477cf4e69ec032b68d5c1e67ed39be9e37a2273f1d1fb98cc3677c2208a3941",
+      "bytes": 1999
+    },
+    "worker-guards.json.gz": {
+      "sha256": "825b4c96f4b0a2963108bbbc44406c764d0524bc355b1b589e0871caec064f7d",
+      "bytes": 51190
+    },
+    "worker-guards.mjs": {
+      "sha256": "b86405daa693dea7888bde2599cc4b481f4b290570ed2dfad73bf21944217674",
+      "bytes": 3498
+    },
+    "worker-receipt.json": {
+      "sha256": "d783bc656a93d091502982aed65a972dab7464b96b1ece8df5ab19c4a306eac3",
+      "bytes": 52541
+    }
+  },
+  "fileCountExcludingManifest": 95,
+  "bytesExcludingManifest": 3171384,
+  "cameraReceipts": [
+    {
+      "camera": "golden/whole-city",
+      "significantPixels": 21,
+      "inwardGeometryPixels": 20,
+      "protectedPixels": 999,
+      "offTargetPixels": 1022624
+    },
+    {
+      "camera": "golden/tea-hill",
+      "significantPixels": 1,
+      "inwardGeometryPixels": 10,
+      "protectedPixels": 856,
+      "offTargetPixels": 1022659
+    },
+    {
+      "camera": "golden/masks",
+      "significantPixels": 5,
+      "inwardGeometryPixels": 15,
+      "protectedPixels": 459,
+      "offTargetPixels": 1023275
+    },
+    {
+      "camera": "inspection/residual-5052",
+      "significantPixels": 54,
+      "inwardGeometryPixels": 318,
+      "protectedPixels": 6498,
+      "offTargetPixels": 1286663
+    },
+    {
+      "camera": "inspection/zoom-5052",
+      "significantPixels": 677,
+      "inwardGeometryPixels": 4589,
+      "protectedPixels": 53138,
+      "offTargetPixels": 1214741
+    }
+  ],
+  "scope": "Exact published file, model, source, guard and all five final matched CPU lens receipts checked. No live gameplay claim."
+}

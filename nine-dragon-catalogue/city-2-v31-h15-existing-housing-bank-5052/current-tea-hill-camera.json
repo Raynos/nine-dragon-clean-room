@@ -1,0 +1,70 @@
+{
+  "source": "golden/tea-hill",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "golden/tea-hill",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "tea-terraces/stop",
+    "feet": {
+      "x": 236.6548170065829,
+      "y": 422.05,
+      "z": -14.843199626680548
+    },
+    "headingDegrees": -90,
+    "requestedPitch": -4,
+    "zoom": 1.7,
+    "actualPitch": -0.06981317007977318,
+    "actualYaw": 1.5707963267948966,
+    "eyes": [
+      244.08955572888217,
+      424.0698875764834,
+      -15.463199626680547
+    ],
+    "target": [
+      224.1382747236857,
+      422.6747581016009,
+      -15.463199626680549
+    ],
+    "arm": 7.452893596519277,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "7,6,3",
+      "7,6,4"
+    ],
+    "stockSolids": 1332,
+    "fov": 52
+  },
+  "eye": [
+    244.08955572888217,
+    424.0698875764834,
+    -15.463199626680547
+  ],
+  "at": [
+    224.1382747236857,
+    422.6747581016009,
+    -15.463199626680549
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 456402,
+  "vertices": 968598,
+  "cells": 111,
+  "nearTarget": 0,
+  "farTarget": 128,
+  "nativeInfo": {
+    "source": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

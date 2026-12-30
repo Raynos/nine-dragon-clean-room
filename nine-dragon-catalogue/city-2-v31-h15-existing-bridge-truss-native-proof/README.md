@@ -1,0 +1,24 @@
+# V3.1 hour 15 — source-native structural adapter (opt-in only)
+Current exact main pin: `43c4aa16b63fff490a1ce5b805fa2e0a1005720e`. This package reuses the twelve **already authored H14** structural GLBs via their fitted scene on **38 existing whole source owners**. No new designs, new GLBs, extra source placements or remastered windows are claimed. It changes the distant visual mesh only if deliberately installed and enabled; it is not installed in the actual game. Original physics/near/phone behavior is stock. Original bridge deck tops and support extents are retained.
+
+## Actual source and CPU evidence
+- Each owner maps to exact current native `Cells.solid` geometry (source ID/group, row, cell, position, half-extents, rotation, original paint, exact stock Mesh hash and local arrays). All 38 are whole unsplit owners; each passes desktop/phone FAR source predicate, no interior/hull/near/replaced/room or static skyline cover. Native full worker archive independently scanned (44,493 fronts, zero target owner matches); all 22 fresh worker register shards separately checked (186,708 private aperture rows, no selected owner on any front).
+- Renderer authoring preserves the existing source-native paint code, tint and own channel, not the authored GLB's custom RGB. Paint 18/19/38 use existing world-space opaque phase. Paint 16 on these known concrete owners uses the narrow saturated standing-board policy; analytical samples are not actual GPU fwidth. Unknown materials and phase are held.
+- All 38 exact native top faces copy stock +Y vertices/normals/tones/indices. 35 retain the exact stock -Y face; the three real lattice designs intentionally retain their open, authored lower rail geometry, not a fictitious full lower-plane closure. Every vertex is in the original source OBB. No added occluders outside original extents.
+- Actual current `Cells.make`, `Cells.most`, `toGeometry`, `Whole.add/remove` and source CPU packed array checks passed; all 330 cells accounted for, 312 unmodified capacity, affected 18 cells. Capacity rises 78,636,792→81,138,224 bytes (+2,501,432; +3.181%); stock reserved indices/triangles equivalent 1,425,151→1,459,807. Stock capacity intentionally rejects the expanded candidates; reserve candidate capacity. Unrelated source boxes and land are byte-exact under nine masks; source stock top and applicable bottom caps byte-exact. Near source untouched. Stale source/rotation/owner/phase, duplicate data, out-of-bounds index, altered tone or cap and bad pin blocked.
+- The separate GPU package uses two highest-priority existing trusses: rail X-chevron owner 485 (cell 3,1,1) and kingpost owner 2778 (cell 3,5,2), 18 real source FAR cells. Both target ownership and all context cell residency guards passed for three documented lenses (one exact authored camera plus two held-eye diagnostic re-aims). Source subset is incomplete and not gameplay. See its actual GPU readback and matched images; only these two owned changes are present in its candidate variant.
+
+## Reproduce with Node 24 + source dependencies
+Set `PIN=/path/to/current-source-checkout`, `CITY=/path/to/current-city.gz`, `H14=/path/to/hour14-structural-banks`, and `OUT` to this package. Use installed Three dependency as `CITY2_THREE_DIR=/path/to/node_modules/three` and `CITY2_NODE_MODULES=/path/to/node_modules` if dependencies are not under the checkout. The hooks use exact Git blobs, not a modified renderer. With source/asset dependencies available:
+```sh
+node --experimental-transform-types "$OUT/extract-current.mjs" "$PIN" "$CITY" "$H14/placements.json.gz" "$OUT"
+python "$OUT/build-pilot-data.py" "$OUT" "$H14"
+python "$OUT/check-current-register.py" "$OUT" /path/to/current-register
+python "$OUT/check-concrete-phase.py" "$OUT" "$OUT/final-source-routes.json"
+node --experimental-transform-types "$OUT/test-native-decks.mjs" "$PIN" "$CITY" "$OUT"
+node --experimental-transform-types "$OUT/extract-truss-preview.mjs" "$PIN" "$CITY" "$OUT/v31-far-art-pilot-data.json.gz" "$OUT" "$OUT/final-source-routes.json"
+```
+Original H14 cameras retained because the route/camera sources and packed city remain byte-unchanged. Explicit diagnostic narrow re-aims are not original authored routes.
+
+## Future integration (not done)
+`stream-opt-in-proposal.diff` is an apply-check-only sketch for this current pin. Copy adapter as `src/zone/city/h15-truss-native-pilot.ts` and gunzip packed JSON to the matching `h15-truss-native-pilot-data.json` only on a disposable review branch; run typecheck/build and test actual full-world renderer, route survey, runtime masking, district occlusion, collision, phone and repeat/restore. The default and phone paths preserve stock and skip data. Enable desktop evaluation with `?v31FarArt=h15-truss-pilot`. No production promotion until whole-game capture and visual review.

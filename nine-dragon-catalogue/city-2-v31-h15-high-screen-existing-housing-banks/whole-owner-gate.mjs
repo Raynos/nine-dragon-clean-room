@@ -1,0 +1,9 @@
+import {cells,city,nativeInfo} from './native.mjs';
+import {readFileSync,writeFileSync} from 'node:fs';import {gunzipSync,gzipSync} from 'node:zlib';import {join} from 'node:path';import assert from 'node:assert/strict';
+const [p]=process.argv.slice(4),q=JSON.parse(gunzipSync(readFileSync(join(p,'source-owner-queue-all.json.gz'))));const wanted=new Set(q.map(r=>String(r.piece))),fragment=new Map();
+for(const c of cells.ids)for(const b of cells.solid(c).boxes){const id=String(city.city.pieces[b.piece]?.id);if(!wanted.has(id))continue;const a=fragment.get(id)??[];a.push({cell:c,row:b.nth,center:[b.x,b.y,b.z],half:[b.hx,b.hy,b.hz],paint:b.paint,near:!!b.near,was:b.was??null,hull:!!b.hull,inside:!!b.inside,since:b.since??null});fragment.set(id,a);}
+const by=new Map();for(const r of q){const a=by.get(r.piece)??[];a.push(r);by.set(r.piece,a);}
+const held=[],safe=[];
+for(const [id,rows] of by){const all=fragment.get(id)??[];if(rows.length!==all.length){held.push({piece:id,group:rows[0].group,reason:'whole source owner has unranked sibling native fragments; hold entire owner and all sibling geometry stock',rankedRows:rows,actualFragments:all});continue;}safe.push(...rows);}
+assert.equal(safe.length+held.reduce((a,h)=>a+h.rankedRows.length,0),q.length);
+writeFileSync(join(p,'source-owner-queue.json.gz'),gzipSync(JSON.stringify(safe)));writeFileSync(join(p,'held-whole-source-owners.json.gz'),gzipSync(JSON.stringify(held)));writeFileSync(join(p,'whole-owner-admission-receipt.json'),JSON.stringify({pin:nativeInfo.source,exactRankedRows:q.length,actualAllNativeFragments:[...fragment.values()].reduce((a,b)=>a+b.length,0),admittedWholeOwnerRows:safe.length,heldWholeOwners:held.length,heldRankedRows:held.reduce((a,h)=>a+h.rankedRows.length,0),heldActualNativeFragments:held.reduce((a,h)=>a+h.actualFragments.length,0)},null,2)+'\n');console.log('safe',safe.length,'held',held.length,held.map(r=>[r.piece,r.group,r.actualFragments.length]));

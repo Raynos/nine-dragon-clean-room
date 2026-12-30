@@ -1,0 +1,90 @@
+{
+  "pin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+  "priorCameraPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+  "nativeCameraSourceBlobComparisons": {
+    "tools/media/shots/zone.js": {
+      "prior": "8e6ab22f8cfe1dfb61479e97796bfd282e9941cd",
+      "current": "8e6ab22f8cfe1dfb61479e97796bfd282e9941cd",
+      "same": true
+    },
+    "tools/media/shots/golden.js": {
+      "prior": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "current": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "same": true
+    },
+    "src/actors/camera.ts": {
+      "prior": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "current": "d4e2bafba8cc4c26fe7a106389254c2d9a2f234a",
+      "same": true
+    },
+    "src/core/physics.ts": {
+      "prior": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "current": "22f5387fefb5d583efd43abebd3915bf70e04d74",
+      "same": true
+    },
+    "src/core/space.ts": {
+      "prior": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "current": "01453ab8d48a74335f315ec1379c5e2bd39019a7",
+      "same": true
+    },
+    "src/core/stream.ts": {
+      "prior": "9136e39d9a82e6c672f90827ce25c0f8a42e9681",
+      "current": "9136e39d9a82e6c672f90827ce25c0f8a42e9681",
+      "same": true
+    },
+    "src/page/cells.ts": {
+      "prior": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "current": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "same": true
+    },
+    "src/zone/city/district.ts": {
+      "prior": "9bf61a296da2eeac42f49424bbd922886ff376f0",
+      "current": "9bf61a296da2eeac42f49424bbd922886ff376f0",
+      "same": true
+    },
+    "src/zone/city/blocks.ts": {
+      "prior": "b77db175428457ffab2debe0cf957a37e54e12f0",
+      "current": "b77db175428457ffab2debe0cf957a37e54e12f0",
+      "same": true
+    },
+    "src/zone/city/skyline.ts": {
+      "prior": "c2c160d5b99be6ceca65db52bee6657bf69c433d",
+      "current": "c2c160d5b99be6ceca65db52bee6657bf69c433d",
+      "same": true
+    }
+  },
+  "priorLensRows": 46,
+  "verifiedLenses": [
+    {
+      "id": "archive/dive-9000ms",
+      "originFile": "publish/lenses/archive-dive-9000ms.json.gz",
+      "originSHA256": "527f2f0df8e7491c9cb6d48ac596f44b0d471948cddbcba8e7083081cb4ef642",
+      "kind": "exact prior current H13 source-eye, target, hero, camera metadata"
+    },
+    {
+      "id": "golden/tea-hill",
+      "originFile": "publish/lenses/golden-tea-hill.json.gz",
+      "originSHA256": "4078ddb47d5b7ea003a02a61cfb15b464d98de5b860183972db98ed43b228f6c",
+      "kind": "exact prior current H13 source-eye, target, hero, camera metadata"
+    },
+    {
+      "id": "golden/whole-city",
+      "originFile": "publish/lenses/golden-whole-city.json.gz",
+      "originSHA256": "1bd1ac6afe794ed5a518d1d2b9d81ea64fbba65eafb8d3f5fd5b821d5c767385",
+      "kind": "exact prior current H13 source-eye, target, hero, camera metadata"
+    },
+    {
+      "id": "inspection/residual-1443",
+      "originFile": "publish/lenses/golden-tea-hill.json.gz",
+      "originSHA256": "4078ddb47d5b7ea003a02a61cfb15b464d98de5b860183972db98ed43b228f6c",
+      "kind": "exact prior source eye + hero, re-aimed target and FOV for isolated source group"
+    },
+    {
+      "id": "inspection/residual-1444",
+      "originFile": "publish/lenses/golden-tea-hill.json.gz",
+      "originSHA256": "4078ddb47d5b7ea003a02a61cfb15b464d98de5b860183972db98ed43b228f6c",
+      "kind": "exact prior source eye + hero, re-aimed target and FOV for isolated source group"
+    }
+  ],
+  "scope": "Prior source lens receipts are exact input camera identity (or explicitly re-aimed same source eyes). No assertion that current game photographer capture reproduces an archived frame."
+}

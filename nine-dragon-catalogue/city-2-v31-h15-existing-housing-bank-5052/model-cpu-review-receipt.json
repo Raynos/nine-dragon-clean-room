@@ -1,0 +1,205 @@
+{
+  "models": [
+    {
+      "file": "01-tea-bank-podium-rectilinear-dado.glb",
+      "orthographicSourceNormalDirection": [
+        0.4639998368199573,
+        0.18935332971898755,
+        0.8653608888523823
+      ],
+      "extentM": [
+        6.414093731993239,
+        15.93674052838671
+      ],
+      "stock": {
+        "binarySHA256": "796c052e44b4d51a7cdd65a3cc757bbe04213c85524b39fcee57b1546d532a9b",
+        "modelVisiblePixels": 47892
+      },
+      "candidate": {
+        "binarySHA256": "1121745cc9c620e3b2278670cc6828cd1124fe6311c80b17d823fbe7d1fd4d52",
+        "modelVisiblePixels": 47892
+      }
+    },
+    {
+      "file": "07-tea-bank-phase68-flush-spandrel.glb",
+      "orthographicSourceNormalDirection": [
+        0.8653608478809443,
+        0.18935332971898758,
+        -0.463999913231787
+      ],
+      "extentM": [
+        9.116816942451164,
+        18.254787522479297
+      ],
+      "stock": {
+        "binarySHA256": "07aa80f2d9e7cd0733a45653110fc59448d5aa9fca1557415a773ba0377c67b6",
+        "modelVisiblePixels": 58716
+      },
+      "candidate": {
+        "binarySHA256": "5ee9aec4a5c4a300398ea447013329124cc1b9feff0afe51dd6617206f8d253a",
+        "modelVisiblePixels": 58716
+      }
+    },
+    {
+      "file": "08-tea-bank-phase69-71-window-belt.glb",
+      "orthographicSourceNormalDirection": [
+        0.8653608618811411,
+        0.18935332971898758,
+        -0.46399988712138823
+      ],
+      "extentM": [
+        9.11681681356682,
+        16.12699068505685
+      ],
+      "stock": {
+        "binarySHA256": "08a6ce6631463a144f536ff573dba22387624de1c46a623d351b369374279459",
+        "modelVisiblePixels": 66214
+      },
+      "candidate": {
+        "binarySHA256": "9e0589d4d4910f1ac6a3cacf85c4b37746c92b4dfa0f20a41e99a546ea087f22",
+        "modelVisiblePixels": 66214
+      }
+    },
+    {
+      "file": "10-tea-bank-phase73-74-cap-panel.glb",
+      "orthographicSourceNormalDirection": [
+        0.8653608618811411,
+        0.18935332971898758,
+        -0.46399988712138823
+      ],
+      "extentM": [
+        9.11681681356682,
+        18.25478752363616
+      ],
+      "stock": {
+        "binarySHA256": "e33974c71d5e40ab61adbf81f71adda5561cf4390e4e8eab16a4940b25cb83fc",
+        "modelVisiblePixels": 58716
+      },
+      "candidate": {
+        "binarySHA256": "68360dc5ba4d487a16364e933e64ee5d524a7a439901bc3c29a26f24f78c3bff",
+        "modelVisiblePixels": 58716
+      }
+    },
+    {
+      "file": "02-tea-bank-lower-service-cassette.glb",
+      "orthographicSourceNormalDirection": [
+        -0.46399973297948566,
+        0.18935332971898758,
+        -0.8653609445308347
+      ],
+      "extentM": [
+        7.042926859674466,
+        18.14193374814487
+      ],
+      "stock": {
+        "binarySHA256": "6d67a31da8cf1de5f08a4431bfaf98d461cfe133f348070640e474a1acaa55e8",
+        "modelVisiblePixels": 45918
+      },
+      "candidate": {
+        "binarySHA256": "410337b9ae2bfb8e6fe9582fbc9a702dc6e47f3bb44076bee97f33e9d860f29d",
+        "modelVisiblePixels": 45918
+      }
+    },
+    {
+      "file": "09-tea-bank-phase72-pier-cassette.glb",
+      "orthographicSourceNormalDirection": [
+        0.8653608618811411,
+        0.18935332971898758,
+        -0.46399988712138823
+      ],
+      "extentM": [
+        7.983240982384056,
+        17.924562382961685
+      ],
+      "stock": {
+        "binarySHA256": "0d8d3bf30a45b836158da27bc86850dd5174e2bb5f0d060ad524689090f7bc79",
+        "modelVisiblePixels": 52624
+      },
+      "candidate": {
+        "binarySHA256": "4502e2b57800030a48d1d466a39cfdbfa03dc5bf16acc941f19c090ebdd45d91",
+        "modelVisiblePixels": 52624
+      }
+    },
+    {
+      "file": "03-tea-bank-middle-vertical-bay.glb",
+      "orthographicSourceNormalDirection": [
+        -0.46399973696453717,
+        0.18935332971898755,
+        -0.8653609423940813
+      ],
+      "extentM": [
+        6.623704998330773,
+        18.090336084868692
+      ],
+      "stock": {
+        "binarySHA256": "cbb02949a90441097cca694d384ae020491f86c9e5ab70c24794b5ea6d02beaa",
+        "modelVisiblePixels": 43336
+      },
+      "candidate": {
+        "binarySHA256": "a87a04957370f44c6c41ea290c0b4a07346b6475512df1eb4c4593be2372bbee",
+        "modelVisiblePixels": 43336
+      }
+    },
+    {
+      "file": "06-tea-bank-phase64-66-corridor-panel.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8653608618811411,
+        0.18935332971898758,
+        0.46399988712138823
+      ],
+      "extentM": [
+        6.620770031443235,
+        17.52765716580486
+      ],
+      "stock": {
+        "binarySHA256": "73a2cd3c1afc1919b777b2610ef7348a5080548422ef14c43d1f4bf0215a83e2",
+        "modelVisiblePixels": 45634
+      },
+      "candidate": {
+        "binarySHA256": "abb68e623c532493f68d5ae8529e3a7e36237520a6ab61908e214294498e910b",
+        "modelVisiblePixels": 45634
+      }
+    },
+    {
+      "file": "05-tea-bank-upper-wide-spandrel.glb",
+      "orthographicSourceNormalDirection": [
+        0.46399994467421896,
+        0.18935332971898755,
+        0.8653608310217501
+      ],
+      "extentM": [
+        6.623704251194559,
+        18.09033633637578
+      ],
+      "stock": {
+        "binarySHA256": "5d01e0072e64e08a9961f7ab6a1060fe1d0f9ed20bc987f8ea25344b5ece9526",
+        "modelVisiblePixels": 43336
+      },
+      "candidate": {
+        "binarySHA256": "dbbadebf3d95cb524583ec8f388977d6da9db5b7ca6dadad33c77106d3895f81",
+        "modelVisiblePixels": 43336
+      }
+    },
+    {
+      "file": "04-tea-bank-upper-narrow-rainscreen.glb",
+      "orthographicSourceNormalDirection": [
+        0.46400002941004065,
+        0.18935332971898755,
+        0.8653607855870369
+      ],
+      "extentM": [
+        4.745590489973608,
+        17.859178764063607
+      ],
+      "stock": {
+        "binarySHA256": "c5a485f439395e5d1e979a1ff789d474481dc8f55368a5b0935bb96698ef1a52",
+        "modelVisiblePixels": 32222
+      },
+      "candidate": {
+        "binarySHA256": "d1a4befa78e62d1ec9e92155ca1c82fb5f291322799ea086015e4bb89d6505a2",
+        "modelVisiblePixels": 32222
+      }
+    }
+  ],
+  "scope": "Deterministic CPU raster of real complete GLB model bytes with stock embedded proxy material, original exact geometry and UV, fixed matched stock OBB camera and flat-normal directional shading. Isolated model QA, not gameplay."
+}

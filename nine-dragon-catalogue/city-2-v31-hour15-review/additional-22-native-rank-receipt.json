@@ -1,0 +1,434 @@
+{
+  "currentSource": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+  "rankLenses": [
+    {
+      "id": "golden/coils",
+      "sha256": "1526f2ec93c2040a12690e99fd35fe14cdd6f1bf0628a993deea64c6f74eb63a",
+      "firstHitPixels": 576000,
+      "rankedGroups": 0,
+      "topGroups": [],
+      "eligibleSourcePixelCount": 0,
+      "clearPixels": 0
+    },
+    {
+      "id": "golden/kites",
+      "sha256": "e74318756decd72dcc2258ec443d326674fad82954ce5531fca1a2b16a7d51df",
+      "firstHitPixels": 576000,
+      "rankedGroups": 1,
+      "topGroups": [
+        {
+          "key": "group:2700",
+          "clear": 8410,
+          "total": 8410
+        }
+      ],
+      "eligibleSourcePixelCount": 8410,
+      "clearPixels": 8410
+    },
+    {
+      "id": "golden/moon-gate",
+      "sha256": "57c264a94b99efc5fbc9529f539e379dcbb441a4d08231e88559dad7bc19ff0b",
+      "firstHitPixels": 576000,
+      "rankedGroups": 0,
+      "topGroups": [],
+      "eligibleSourcePixelCount": 0,
+      "clearPixels": 0
+    },
+    {
+      "id": "golden/wind-engines",
+      "sha256": "86e126a42f06319ee5a09848593133ae7e93f7742fafb34ad2a60d0566de873b",
+      "firstHitPixels": 576000,
+      "rankedGroups": 1,
+      "topGroups": [
+        {
+          "key": "group:5046",
+          "clear": 0,
+          "total": 24
+        }
+      ],
+      "eligibleSourcePixelCount": 24,
+      "clearPixels": 0
+    },
+    {
+      "id": "zone/bell-round",
+      "sha256": "945a53f6d5dbc7d6519d8a4d656b481cbd0087321ad0402259c741856ad93f71",
+      "firstHitPixels": 576000,
+      "rankedGroups": 12,
+      "topGroups": [
+        {
+          "key": "group:5060",
+          "clear": 6521,
+          "total": 6521
+        },
+        {
+          "key": "group:2675",
+          "clear": 1352,
+          "total": 1352
+        },
+        {
+          "key": "group:2700",
+          "clear": 817,
+          "total": 817
+        },
+        {
+          "key": "group:2774",
+          "clear": 795,
+          "total": 795
+        },
+        {
+          "key": "group:2699",
+          "clear": 693,
+          "total": 693
+        }
+      ],
+      "eligibleSourcePixelCount": 11417,
+      "clearPixels": 11118
+    },
+    {
+      "id": "zone/bird-market",
+      "sha256": "ac81556777839782081294c70601c945789304e5312a27a24bd041000859a68f",
+      "firstHitPixels": 576000,
+      "rankedGroups": 0,
+      "topGroups": [],
+      "eligibleSourcePixelCount": 0,
+      "clearPixels": 0
+    },
+    {
+      "id": "zone/black-streets",
+      "sha256": "91dbbbf436de4b7dc1864e37cb7580c138854c4c3fffd6d7b1ffd9bd672ae0b1",
+      "firstHitPixels": 576000,
+      "rankedGroups": 1,
+      "topGroups": [
+        {
+          "key": "group:1675",
+          "clear": 0,
+          "total": 4608
+        }
+      ],
+      "eligibleSourcePixelCount": 4608,
+      "clearPixels": 0
+    },
+    {
+      "id": "zone/cloud-gardens",
+      "sha256": "c2c2c6f9281d7a31aae37e5fe2f4c9802fca65fd5614dcc88b58a0699d8e4ad7",
+      "firstHitPixels": 576000,
+      "rankedGroups": 0,
+      "topGroups": [],
+      "eligibleSourcePixelCount": 0,
+      "clearPixels": 0
+    },
+    {
+      "id": "zone/coffin-makers",
+      "sha256": "9e61c61980a76279f901fb8707e2383615987a01b0b229f3ca5110b3b11bc304",
+      "firstHitPixels": 576000,
+      "rankedGroups": 0,
+      "topGroups": [],
+      "eligibleSourcePixelCount": 0,
+      "clearPixels": 0
+    },
+    {
+      "id": "zone/coffin-row",
+      "sha256": "9ffbfcbc9155559ace83dc034f36dc493497da9263304b055222506c1c7b2b08",
+      "firstHitPixels": 576000,
+      "rankedGroups": 5,
+      "topGroups": [
+        {
+          "key": "group:2",
+          "clear": 22502,
+          "total": 22502
+        },
+        {
+          "key": "group:4972",
+          "clear": 12826,
+          "total": 12826
+        },
+        {
+          "key": "group:71",
+          "clear": 1533,
+          "total": 1533
+        },
+        {
+          "key": "group:297",
+          "clear": 189,
+          "total": 189
+        },
+        {
+          "key": "group:1674",
+          "clear": 29,
+          "total": 29
+        }
+      ],
+      "eligibleSourcePixelCount": 37079,
+      "clearPixels": 37079
+    },
+    {
+      "id": "zone/drowned-market",
+      "sha256": "78dbaebf5aebb026b2bbcb7c861e561fa67447068bb03db9e6567e2f3f92d211",
+      "firstHitPixels": 576000,
+      "rankedGroups": 0,
+      "topGroups": [],
+      "eligibleSourcePixelCount": 0,
+      "clearPixels": 0
+    },
+    {
+      "id": "zone/first-station",
+      "sha256": "7e7436be9a1baed88a931b359293d4b3d5d23dec6ee9e5dda249c6f5852cb14f",
+      "firstHitPixels": 576000,
+      "rankedGroups": 0,
+      "topGroups": [],
+      "eligibleSourcePixelCount": 0,
+      "clearPixels": 0
+    },
+    {
+      "id": "zone/floating-market",
+      "sha256": "7b345832c6836e5097af2b0c6d27002309a764cd78e3749bdba68dc2aee882ea",
+      "firstHitPixels": 576000,
+      "rankedGroups": 3,
+      "topGroups": [
+        {
+          "key": "group:5053",
+          "clear": 967,
+          "total": 967
+        },
+        {
+          "key": "group:1668",
+          "clear": 193,
+          "total": 193
+        },
+        {
+          "key": "group:1799",
+          "clear": 3,
+          "total": 3
+        }
+      ],
+      "eligibleSourcePixelCount": 1163,
+      "clearPixels": 1163
+    },
+    {
+      "id": "zone/foundry",
+      "sha256": "755b5a94df25ee2f94fb1528f8a22d110dcee9e85fd70c26dc0fa3d264ffa2ab",
+      "firstHitPixels": 576000,
+      "rankedGroups": 5,
+      "topGroups": [
+        {
+          "key": "group:1273",
+          "clear": 1918,
+          "total": 1918
+        },
+        {
+          "key": "group:1675",
+          "clear": 45,
+          "total": 45
+        },
+        {
+          "key": "group:1708",
+          "clear": 0,
+          "total": 748
+        },
+        {
+          "key": "group:1712",
+          "clear": 0,
+          "total": 546
+        },
+        {
+          "key": "group:1710",
+          "clear": 0,
+          "total": 491
+        }
+      ],
+      "eligibleSourcePixelCount": 3748,
+      "clearPixels": 1963
+    },
+    {
+      "id": "zone/kite-fall",
+      "sha256": "e44b2aaaf908ce013b01781b2c0427d83277adf3e4e26f37d6585f00d097add1",
+      "firstHitPixels": 576000,
+      "rankedGroups": 1,
+      "topGroups": [
+        {
+          "key": "group:2682",
+          "clear": 991,
+          "total": 991
+        }
+      ],
+      "eligibleSourcePixelCount": 991,
+      "clearPixels": 991
+    },
+    {
+      "id": "zone/kite-makers",
+      "sha256": "fce62fc94fb1aba1f0e6abe9b30ecd4940ae99cffd8bd55a2b49cd2ab1022afa",
+      "firstHitPixels": 576000,
+      "rankedGroups": 0,
+      "topGroups": [],
+      "eligibleSourcePixelCount": 0,
+      "clearPixels": 0
+    },
+    {
+      "id": "zone/mask-yard",
+      "sha256": "c4efe57b5bc3a023c9923ad60e71586a13000920c40fc8aa1fd19b6019dc0eb9",
+      "firstHitPixels": 576000,
+      "rankedGroups": 87,
+      "topGroups": [
+        {
+          "key": "group:627",
+          "clear": 35060,
+          "total": 75271
+        },
+        {
+          "key": "group:212",
+          "clear": 29225,
+          "total": 29840
+        },
+        {
+          "key": "group:445",
+          "clear": 26369,
+          "total": 40122
+        },
+        {
+          "key": "group:303",
+          "clear": 9732,
+          "total": 9732
+        },
+        {
+          "key": "group:180",
+          "clear": 5621,
+          "total": 5788
+        }
+      ],
+      "eligibleSourcePixelCount": 176735,
+      "clearPixels": 119413
+    },
+    {
+      "id": "zone/rain-garden",
+      "sha256": "8788849cd3cf3598ed7da1edbf594cfe2d81a687eac18680fc3ae96580a2703c",
+      "firstHitPixels": 576000,
+      "rankedGroups": 4,
+      "topGroups": [
+        {
+          "key": "group:2700",
+          "clear": 66228,
+          "total": 66228
+        },
+        {
+          "key": "group:6833",
+          "clear": 1821,
+          "total": 1821
+        },
+        {
+          "key": "group:6781",
+          "clear": 125,
+          "total": 125
+        },
+        {
+          "key": "group:6859",
+          "clear": 46,
+          "total": 46
+        }
+      ],
+      "eligibleSourcePixelCount": 68220,
+      "clearPixels": 68220
+    },
+    {
+      "id": "zone/sail-yard",
+      "sha256": "61c8a21ba79b2bb29b853280219f1cde8a62735a7573f88d070a4f8dcf1f68b9",
+      "firstHitPixels": 576000,
+      "rankedGroups": 2,
+      "topGroups": [
+        {
+          "key": "piece:1",
+          "clear": 27,
+          "total": 27
+        },
+        {
+          "key": "piece:21",
+          "clear": 11,
+          "total": 11
+        }
+      ],
+      "eligibleSourcePixelCount": 38,
+      "clearPixels": 38
+    },
+    {
+      "id": "zone/still-pool",
+      "sha256": "8e153788bfe1254f74c16358862619d12f45ad5da58eae990f45f6640423dacc",
+      "firstHitPixels": 576000,
+      "rankedGroups": 106,
+      "topGroups": [
+        {
+          "key": "group:2571",
+          "clear": 10643,
+          "total": 12271
+        },
+        {
+          "key": "group:2554",
+          "clear": 9198,
+          "total": 9198
+        },
+        {
+          "key": "group:2596",
+          "clear": 8693,
+          "total": 8693
+        },
+        {
+          "key": "cell:6,6,2/row:61664/owner:None",
+          "clear": 2341,
+          "total": 2341
+        },
+        {
+          "key": "group:2660",
+          "clear": 1693,
+          "total": 1693
+        }
+      ],
+      "eligibleSourcePixelCount": 84974,
+      "clearPixels": 43530
+    },
+    {
+      "id": "zone/tea-terraces",
+      "sha256": "bbeaeea091e25cf04412f8bb3e6febd556ba28f7a8f4b1adeb271c420560296f",
+      "firstHitPixels": 576000,
+      "rankedGroups": 12,
+      "topGroups": [
+        {
+          "key": "group:2700",
+          "clear": 92209,
+          "total": 92209
+        },
+        {
+          "key": "group:6833",
+          "clear": 3058,
+          "total": 3058
+        },
+        {
+          "key": "group:2668",
+          "clear": 639,
+          "total": 639
+        },
+        {
+          "key": "group:6781",
+          "clear": 614,
+          "total": 614
+        },
+        {
+          "key": "group:6859",
+          "clear": 518,
+          "total": 518
+        }
+      ],
+      "eligibleSourcePixelCount": 97587,
+      "clearPixels": 97587
+    },
+    {
+      "id": "zone/temple-street",
+      "sha256": "1152a0b43bba5630ae6e4613eea4b88243c71d4a3b8009110258a9849a9e0bfb",
+      "firstHitPixels": 576000,
+      "rankedGroups": 0,
+      "topGroups": [],
+      "eligibleSourcePixelCount": 0,
+      "clearPixels": 0
+    }
+  ],
+  "firstHitRasterPixels": 12672000,
+  "noRankedGroups": 9,
+  "scope": "22 authored source route/eye lenses settled in local native SpringCamera; exact stock CPU first-hit native geometry, not gameplay or actual rendered scene."
+}

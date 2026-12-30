@@ -1,0 +1,162 @@
+{
+  "independentPocketRectangleChecks": 48094,
+  "inwardTriangles": 6078,
+  "exactProtectedTexels": 1453890,
+  "sourceFaces": 224,
+  "sourceCornerByteComparisons": 1792,
+  "verifiedCandidateTriangles": 8608,
+  "candidateRecessPockets": 347,
+  "nativeFractionalCoordCount": 4028,
+  "retainedGeometryFaces": 102,
+  "retainedGeometryPockets": 347,
+  "retainedGeometryAddedTriangles": 8160,
+  "screenHeldFaces": 7,
+  "models": {
+    "10-harbour-support-edge": {
+      "hash": "e42d174f418fba932647aab9e3f0d5f78edabaf4d3b4c2c6b294371ba49523f3",
+      "triangles": 170,
+      "vertices": 510,
+      "texture": [
+        59,
+        153
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 5,
+      "screenHeld": false
+    },
+    "04-long-partywall-three-ledge": {
+      "hash": "de5cf8726912baa5cf5101a49ce40070db0b098f66278d108d654e8535cbd812",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        134,
+        134
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 14,
+      "screenHeld": false
+    },
+    "11-harbour-upper-home-course": {
+      "hash": "5a1a5381c95b7d330527bc6663d88ab70da5715615698a4b4622c1fd98882884",
+      "triangles": 66,
+      "vertices": 198,
+      "texture": [
+        26,
+        145
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 66,
+      "screenHeld": false
+    },
+    "01-tall-partywall-recess-bay": {
+      "hash": "bf46f0d964618d7df91741955f14ce38b384b0277d14630eaec3acdd1bd3badd",
+      "triangles": 218,
+      "vertices": 654,
+      "texture": [
+        130,
+        727
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 98,
+      "screenHeld": false
+    },
+    "05-harbour-backwall-flutes": {
+      "hash": "b9acb649324a8009bc1c63a11d39de9b55f274372a5ec521f4a51907a03c357f",
+      "triangles": 50,
+      "vertices": 150,
+      "texture": [
+        61,
+        164
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 133,
+      "screenHeld": false
+    },
+    "06-harbour-housing-sill": {
+      "hash": "ac6e3d9e271ad89d4568381490257b5cd5a9d705ad971e301795deb50b443521",
+      "triangles": 26,
+      "vertices": 78,
+      "texture": [
+        44,
+        156
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 154,
+      "screenHeld": false
+    },
+    "07-small-home-jamb-pocket": {
+      "hash": "904afdc8bb4c812eccae5eaf4b187e0811c30e85f6b953ebb6d7017efd062c5d",
+      "triangles": 82,
+      "vertices": 246,
+      "texture": [
+        55,
+        109
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 176,
+      "screenHeld": false
+    },
+    "13-paired-low-housing-well": {
+      "hash": "6af53d994c529f744a5c22a770223ed85c1e5d20334ae85310344e181698d21c",
+      "triangles": 122,
+      "vertices": 366,
+      "texture": [
+        84,
+        57
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 194,
+      "screenHeld": false
+    },
+    "03-mid-house-straight-apron": {
+      "hash": "751bff475a08dfa38eb259a668476d2b89d706e5494e3b55bdc800d98780660b",
+      "triangles": 82,
+      "vertices": 246,
+      "texture": [
+        72,
+        209
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 199,
+      "screenHeld": false
+    },
+    "02-tall-home-floor-collar": {
+      "hash": "21a94d1cac6cbc314dbd8c4d8a2f923c63f2fda6c726f598f599c7695af16788",
+      "triangles": 218,
+      "vertices": 654,
+      "texture": [
+        114,
+        408
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 201,
+      "screenHeld": false
+    },
+    "12-wide-terrace-transfer-band": {
+      "hash": "01462eea431ded144921d55e9768a084368504502d346aabed93d7b2ed2acf29",
+      "triangles": 194,
+      "vertices": 582,
+      "texture": [
+        310,
+        74
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 219,
+      "screenHeld": false
+    },
+    "09-tall-home-step-cladding": {
+      "hash": "52bdec64e2710f6bd0e02b0643b728f1cef6c535f9f9ca054b2cfffda8736be7",
+      "triangles": 226,
+      "vertices": 678,
+      "texture": [
+        129,
+        344
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 223,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 51,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

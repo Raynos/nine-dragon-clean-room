@@ -1,0 +1,13 @@
+
+ RUN  v5.1.2 <private-source-test-worktree>
+
+·······················
+
+ Test Files  3 passed (3)
+      Tests  23 passed (23)
+   Start at  09:57:07
+   Duration  10.06s (import 47%, tests 30%, transform 23%, worker 1%)
+
+    Isolate  3 workers spawned · ~948ms startup each (spawn + environment, per file)
+             at least ~1.90s faster with isolate: false — reuses workers across files instead of one per file
+

@@ -1,0 +1,72 @@
+{
+  "sourceFaces": 476,
+  "facesWithStitchedAlignedEdges": 22,
+  "trianglesAddedByConforming": 53,
+  "finalOutwardTriangles": 9184,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "02-tea-mid-retaining-double-rebate": {
+      "faces": 80,
+      "finalTriangles": 1648,
+      "trianglesAddedByConforming": 8
+    },
+    "10-tea-phase70-long-housing-courses": {
+      "faces": 40,
+      "finalTriangles": 656,
+      "trianglesAddedByConforming": 8
+    },
+    "01-tea-low-retaining-reveal": {
+      "faces": 28,
+      "finalTriangles": 328,
+      "trianglesAddedByConforming": 0
+    },
+    "03-tea-upper-retaining-flutes": {
+      "faces": 32,
+      "finalTriangles": 688,
+      "trianglesAddedByConforming": 0
+    },
+    "04-tea-crown-retaining-plinth": {
+      "faces": 28,
+      "finalTriangles": 1496,
+      "trianglesAddedByConforming": 12
+    },
+    "08-tea-phase66-long-house-belt": {
+      "faces": 32,
+      "finalTriangles": 592,
+      "trianglesAddedByConforming": 5
+    },
+    "09-tea-phase70-low-housing": {
+      "faces": 16,
+      "finalTriangles": 176,
+      "trianglesAddedByConforming": 0
+    },
+    "06-tea-slim-crown-wall-vertical": {
+      "faces": 24,
+      "finalTriangles": 880,
+      "trianglesAddedByConforming": 8
+    },
+    "11-tea-phase68-upper-housing-bays": {
+      "faces": 96,
+      "finalTriangles": 1608,
+      "trianglesAddedByConforming": 8
+    },
+    "12-tea-phase72-occupied-crown-bays": {
+      "faces": 60,
+      "finalTriangles": 744,
+      "trianglesAddedByConforming": 0
+    },
+    "05-tea-slim-mid-wall-coursing": {
+      "faces": 32,
+      "finalTriangles": 352,
+      "trianglesAddedByConforming": 4
+    },
+    "07-tea-phase64-low-house-panel": {
+      "faces": 8,
+      "finalTriangles": 16,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

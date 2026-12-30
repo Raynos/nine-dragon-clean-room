@@ -1,0 +1,33 @@
+{
+  "sourcePin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+  "sourceFiles": [
+    {
+      "file": "tests/draw/wall-tiles.test.ts",
+      "gitBlob": "28c018b0935936dc2bdc47157e2115a1c1f6f228"
+    },
+    {
+      "file": "tests/draw/shared.test.ts",
+      "gitBlob": "349e1cbfe65ea76d7e92cdc5f892b03f546ac8b5"
+    },
+    {
+      "file": "tests/draw/whole.test.ts",
+      "gitBlob": "e810bde5015c8866658e0e44a796d51f7bba73a0"
+    },
+    {
+      "file": "src/draw/wall-tiles.ts",
+      "gitBlob": "31d51bfb78f0e7b0e3d8602e63a143055076da27"
+    },
+    {
+      "file": "src/draw/shared.ts",
+      "gitBlob": "405ed347872805010078f630154c1599fb0cf1ec"
+    },
+    {
+      "file": "src/draw/whole.ts",
+      "gitBlob": "97767ed8101c6ff61b9fb0eb4faf8f04e07fc3bf"
+    }
+  ],
+  "testFilesPassed": 3,
+  "testsPassed": 23,
+  "command": "vitest run --config minimal private node config --reporter=dot",
+  "scope": "Existing current source component tests of SharedMeshes, native Whole and new WallTiles AABB culling. Not full game, art installation or physical-performance certification."
+}

@@ -1,0 +1,15 @@
+{
+  "source": {
+    "source": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "selectedOwners": 48,
+  "wholeOwnersExact": 48,
+  "otherActiveFarSourceFragments": [],
+  "holdStablePieces": [],
+  "scope": "Independently check every selected stable source ID has no unselected active FAR physical fragment; hold whole owner if it cannot be consistently treated."
+}

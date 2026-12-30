@@ -1,0 +1,510 @@
+{
+  "pin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+  "uniqueGLBs": 11,
+  "priorQueueRows": 119,
+  "geometryMappedNativeRows": 80,
+  "geometryMappedStablePieces": 80,
+  "materialOnlyNativeRows": 36,
+  "materialOnlyStablePieces": 36,
+  "geometryFaces": 159,
+  "totalPockets": 319,
+  "models": [
+    {
+      "file": "02-tea-mid-retaining-double-rebate.glb",
+      "sha256": "233053aac0e82a1e2fb35e86ce5a0f3af391cc81de3cd144e620b9cccaf86b90",
+      "source": {
+        "piece": "13678",
+        "group": "1444",
+        "cell": "1,3,5",
+        "row": 249875,
+        "meshHash": "863605c998c2c3c73210b8eaeade02bbcfd6b800d601310a114f2eeffd1bf2f0",
+        "center": [
+          -189.6,
+          229.1,
+          75.697
+        ],
+        "half": [
+          3.405,
+          5.1,
+          0.525
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.10077847014172996,
+          "z": 0,
+          "w": 0.9949088902788499
+        },
+        "paint": {
+          "as": 80,
+          "tint": 2,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        6.81,
+        10.2,
+        1.05
+      ],
+      "exampleTriangles": 108,
+      "closedWatertight": true,
+      "actualGeometryRows": 17,
+      "distinctStableOwners": 17,
+      "actualMappedGeometryFaces": 32,
+      "inwardPocketCount": 62,
+      "profile": "v",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "10-tea-phase70-long-housing-courses.glb",
+      "sha256": "a880e8709c89d2ac6b132da13fcaef22ec4446743da20c71c47fef47fe6287f4",
+      "source": {
+        "piece": "13267",
+        "group": "1443",
+        "cell": "1,2,4",
+        "row": 249311,
+        "meshHash": "ea0c89da7811d049d4fa77b93c4988a855eea39d650029751193137511b8119c",
+        "center": [
+          -178.996,
+          187.175,
+          44.074
+        ],
+        "half": [
+          1.2825,
+          2.775,
+          4.284
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.816273721919408,
+          "z": 0,
+          "w": 0.5776653104556625
+        },
+        "paint": {
+          "as": 70,
+          "tint": 224,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        2.565,
+        5.55,
+        8.568
+      ],
+      "exampleTriangles": 172,
+      "closedWatertight": true,
+      "actualGeometryRows": 7,
+      "distinctStableOwners": 7,
+      "actualMappedGeometryFaces": 10,
+      "inwardPocketCount": 18,
+      "profile": "c",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "01-tea-low-retaining-reveal.glb",
+      "sha256": "d0cb4f5f023fbb47dafa841e1c2d2af83b5a8442bd76dc239cc9a12ef41addcb",
+      "source": {
+        "piece": "13141",
+        "group": "1443",
+        "cell": "1,3,4",
+        "row": 249113,
+        "meshHash": "7d2c9199994722dbfd9075a4780b9f959e85f43553c135c102e135778fcc40dc",
+        "center": [
+          -173.904,
+          206.1,
+          26.944
+        ],
+        "half": [
+          3.255,
+          4.1,
+          0.625
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.20977215014879502,
+          "z": 0,
+          "w": 0.9777502978889607
+        },
+        "paint": {
+          "as": 80,
+          "tint": 2,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        6.51,
+        8.2,
+        1.25
+      ],
+      "exampleTriangles": 76,
+      "closedWatertight": true,
+      "actualGeometryRows": 5,
+      "distinctStableOwners": 5,
+      "actualMappedGeometryFaces": 9,
+      "inwardPocketCount": 17,
+      "profile": "v",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "03-tea-upper-retaining-flutes.glb",
+      "sha256": "7840e37aa5582383b911145255b611eeff72c4c100bbe9a29141baf688d98992",
+      "source": {
+        "piece": "13659",
+        "group": "1444",
+        "cell": "1,3,5",
+        "row": 249856,
+        "meshHash": "2b22c2e97b467fdd6d6c094c17a4cf01892cc6d8abe441fac275e4ebef80a049",
+        "center": [
+          -191.242,
+          217.1,
+          84.089
+        ],
+        "half": [
+          3.33,
+          6.1,
+          0.575
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.10077847014172996,
+          "z": 0,
+          "w": 0.9949088902788499
+        },
+        "paint": {
+          "as": 80,
+          "tint": 2,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        6.66,
+        12.2,
+        1.15
+      ],
+      "exampleTriangles": 156,
+      "closedWatertight": true,
+      "actualGeometryRows": 8,
+      "distinctStableOwners": 8,
+      "actualMappedGeometryFaces": 15,
+      "inwardPocketCount": 26,
+      "profile": "v",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "04-tea-crown-retaining-plinth.glb",
+      "sha256": "99539d937c6f909daa5c9b708735a617500decaae0e0acdb421c982d969551aa",
+      "source": {
+        "piece": "13699",
+        "group": "1444",
+        "cell": "1,3,5",
+        "row": 249896,
+        "meshHash": "c6804dc5a7763fe200d2c5eb258fa9efb2b1d7ab8429cdb9f08b8271825c4b39",
+        "center": [
+          -191.389,
+          242.1,
+          84.059
+        ],
+        "half": [
+          3.48,
+          7.1,
+          0.475
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.10077847014172996,
+          "z": 0,
+          "w": 0.9949088902788499
+        },
+        "paint": {
+          "as": 80,
+          "tint": 2,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        6.96,
+        14.2,
+        0.95
+      ],
+      "exampleTriangles": 268,
+      "closedWatertight": true,
+      "actualGeometryRows": 7,
+      "distinctStableOwners": 7,
+      "actualMappedGeometryFaces": 13,
+      "inwardPocketCount": 45,
+      "profile": "w",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "08-tea-phase66-long-house-belt.glb",
+      "sha256": "15ba6fa59d0fed4f3cadfbf5a2c7222b1000aa3dece3e705af1f361678783863",
+      "source": {
+        "piece": "13395",
+        "group": "1443",
+        "cell": "1,3,4",
+        "row": 249529,
+        "meshHash": "40e1aadee93c743528cc41ec101a3f84a4b301fa0d748a41265b0611fbacf9cf",
+        "center": [
+          -182.403,
+          231.175,
+          55.144
+        ],
+        "half": [
+          1.467,
+          2.775,
+          4.499
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.803477768542165,
+          "z": 0,
+          "w": 0.5953347591553033
+        },
+        "paint": {
+          "as": 66,
+          "tint": 224,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        2.934,
+        5.55,
+        8.998
+      ],
+      "exampleTriangles": 108,
+      "closedWatertight": true,
+      "actualGeometryRows": 7,
+      "distinctStableOwners": 7,
+      "actualMappedGeometryFaces": 9,
+      "inwardPocketCount": 22,
+      "profile": "h",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "09-tea-phase70-low-housing.glb",
+      "sha256": "48f7e18177b77ca10d15f61d60253774441bd674fab90708cd9773ec26e6532d",
+      "source": {
+        "piece": "13368",
+        "group": "1443",
+        "cell": "1,3,4",
+        "row": 249484,
+        "meshHash": "da18d88dc7186c26c56d4b71b2e6378fb8d06e93ee450852c86621fd5532ed8d",
+        "center": [
+          -182.514,
+          207.775,
+          55.095
+        ],
+        "half": [
+          1.382,
+          2.175,
+          4.379
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.803477768542165,
+          "z": 0,
+          "w": 0.5953347591553033
+        },
+        "paint": {
+          "as": 70,
+          "tint": 224,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        2.764,
+        4.35,
+        8.758
+      ],
+      "exampleTriangles": 84,
+      "closedWatertight": true,
+      "actualGeometryRows": 3,
+      "distinctStableOwners": 3,
+      "actualMappedGeometryFaces": 5,
+      "inwardPocketCount": 6,
+      "profile": "v",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "06-tea-slim-crown-wall-vertical.glb",
+      "sha256": "bb9b9ae424ddf3f889ddb19ec40b6290675c1b6daffc4723ead2f67ad9541663",
+      "source": {
+        "piece": "13562",
+        "group": "1444",
+        "cell": "1,3,5",
+        "row": 249759,
+        "meshHash": "cb80cd591725ce7cb34106fecc14494640c51326c3ede3eb4a72887afd232597",
+        "center": [
+          -188.564,
+          217.1,
+          71.408
+        ],
+        "half": [
+          3.4,
+          6.1,
+          0.38
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.1019331369902923,
+          "z": 0,
+          "w": 0.9947912522651766
+        },
+        "paint": {
+          "as": 80,
+          "tint": 2,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        6.8,
+        12.2,
+        0.76
+      ],
+      "exampleTriangles": 396,
+      "closedWatertight": true,
+      "actualGeometryRows": 5,
+      "distinctStableOwners": 5,
+      "actualMappedGeometryFaces": 10,
+      "inwardPocketCount": 26,
+      "profile": "v",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "11-tea-phase68-upper-housing-bays.glb",
+      "sha256": "1832c92664519c4eb594f77361dee0f3382323772d10a2260bddc9959104ecd5",
+      "source": {
+        "piece": "13666",
+        "group": "1444",
+        "cell": "1,3,5",
+        "row": 249863,
+        "meshHash": "c1ed2231517a2713cd7b0e89d3f57f6596fd3375fb1fc86766c52a55a8274f68",
+        "center": [
+          -191.386,
+          219.963,
+          81.778
+        ],
+        "half": [
+          1.6355,
+          2.9875,
+          3.955
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7747679626137807,
+          "z": 0,
+          "w": 0.6322456833441342
+        },
+        "paint": {
+          "as": 68,
+          "tint": 117,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        3.271,
+        5.975,
+        7.91
+      ],
+      "exampleTriangles": 156,
+      "closedWatertight": true,
+      "actualGeometryRows": 13,
+      "distinctStableOwners": 13,
+      "actualMappedGeometryFaces": 39,
+      "inwardPocketCount": 59,
+      "profile": "w",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "12-tea-phase72-occupied-crown-bays.glb",
+      "sha256": "873ced3ce12f148cdb197eebd022b91c66b8b5403f27f03b7431d7ad26c606be",
+      "source": {
+        "piece": "13627",
+        "group": "1444",
+        "cell": "1,3,5",
+        "row": 249824,
+        "meshHash": "8b61ebd5a4ac7255d90e0feca5420cabc5b2428e36fde992fe6d7386509254cc",
+        "center": [
+          -190.795,
+          193.488,
+          81.884
+        ],
+        "half": [
+          1.5505,
+          2.4875,
+          3.355
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7747679626137807,
+          "z": 0,
+          "w": 0.6322456833441342
+        },
+        "paint": {
+          "as": 72,
+          "tint": 117,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        3.101,
+        4.975,
+        6.71
+      ],
+      "exampleTriangles": 156,
+      "closedWatertight": true,
+      "actualGeometryRows": 6,
+      "distinctStableOwners": 6,
+      "actualMappedGeometryFaces": 13,
+      "inwardPocketCount": 26,
+      "profile": "h",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    },
+    {
+      "file": "05-tea-slim-mid-wall-coursing.glb",
+      "sha256": "834edc02c52389a92c64b676ef183bf085e37dd7072a0b860675116289d990ac",
+      "source": {
+        "piece": "13494",
+        "group": "1443",
+        "cell": "1,3,4",
+        "row": 249682,
+        "meshHash": "1f7914b4ab984241b6321895db3fd9c7424e7089bd4d8d40f8f0cb231514a7d1",
+        "center": [
+          -186.135,
+          229.1,
+          60.568
+        ],
+        "half": [
+          3.475,
+          5.1,
+          0.345
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.12483972153861796,
+          "z": 0,
+          "w": 0.9921769216859261
+        },
+        "paint": {
+          "as": 80,
+          "tint": 2,
+          "pitch": 2.9
+        }
+      },
+      "dimensionsM": [
+        6.95,
+        10.2,
+        0.69
+      ],
+      "exampleTriangles": 204,
+      "closedWatertight": true,
+      "actualGeometryRows": 2,
+      "distinctStableOwners": 2,
+      "actualMappedGeometryFaces": 4,
+      "inwardPocketCount": 12,
+      "profile": "h",
+      "scope": "Complete exact existing owner source-fit representative, geometry candidate only; not production integrated."
+    }
+  ],
+  "materialOnlyFamily": "07-tea-phase64-low-house-panel (no safe physical relief; not counted as model)",
+  "integration": "placements.json.gz: exact per-face candidate, reapply current source stock cell and no/along/phase identity, never add new owner or change stock tops/near/collision."
+}

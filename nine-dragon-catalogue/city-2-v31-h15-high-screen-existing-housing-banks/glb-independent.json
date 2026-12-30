@@ -1,0 +1,139 @@
+{
+  "highscreen-worker": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "d65a69d0505ce4a69e842435a6c90c2d8b815e600c0ecafbe88b2156342812d6",
+        "file": "01-tall-partywall-recess-bay.glb",
+        "bytes": 136640,
+        "sha256": "5274a44d9037d39f3de696cfd67b42979f31f8285bdd64fca12d77092b522f53",
+        "triangles": 660,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.030092363110084723
+      },
+      {
+        "normalized_geometry_sha256": "2b65192bbed1c860954619bf8ca26323cefca18436d760d460b8ed6a0253449d",
+        "file": "02-tall-home-floor-collar.glb",
+        "bytes": 137556,
+        "sha256": "63153de62f84eaac50508fafdda4dd90bee26fd23c685d8c519fa46c0b5b1224",
+        "triangles": 876,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.021464083042746877
+      },
+      {
+        "normalized_geometry_sha256": "4f1ab96da001cbb6ee48e6b9cafc2c04ba08db952ff6e9eebe8fc01bddeafab1",
+        "file": "03-mid-house-straight-apron.glb",
+        "bytes": 53256,
+        "sha256": "ece1fd227dcc45eddfec7b1ecc07ad988039fb33b2784b39a63e2dc27aa59b77",
+        "triangles": 332,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.17684203982891497
+      },
+      {
+        "normalized_geometry_sha256": "857f586d9e13113038e3a4018734a920cc533055de3428c8734ed6afb2fcb270",
+        "file": "04-long-partywall-three-ledge.glb",
+        "bytes": 46760,
+        "sha256": "aa29e64a446bd23cf1023a3072686a3c06c24c32d30a34986a9ce5a6373a98a7",
+        "triangles": 268,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0137134560756455
+      },
+      {
+        "normalized_geometry_sha256": "1ae90d6e3f55962d9f0f55397570254ff37bc5b9beace9b86210b6bbf8ce20ae",
+        "file": "05-harbour-backwall-flutes.glb",
+        "bytes": 24728,
+        "sha256": "09748067c7bb24c4d91e996ff9a3b72f66acfe9405aac67f1c4b7c01d605ad32",
+        "triangles": 108,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.2955341566502839
+      },
+      {
+        "normalized_geometry_sha256": "c95e2e1e567810320012ac838ff35edae265301748c3faa1e2364764b24ae57a",
+        "file": "06-harbour-housing-sill.glb",
+        "bytes": 16756,
+        "sha256": "89eb0ec3dd6f96d8b0c5c3dde3fd04e432e22b1e474b1a99d6790d263b9136ab",
+        "triangles": 60,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.08901000667967211
+      },
+      {
+        "normalized_geometry_sha256": "44ed746ce6b2e4a4a3b5b646e18085df99599a2bf5e0d526db9efa62102c1e58",
+        "file": "07-small-home-jamb-pocket.glb",
+        "bytes": 49876,
+        "sha256": "30e179edd17fb9697ce6ddb2b2b2bd176d929fe8b3033e9b3677032cc848d33e",
+        "triangles": 332,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.046381288190105216
+      },
+      {
+        "normalized_geometry_sha256": "67e620d17850bbe5f4a733aa1582b5ce3cba30d3214f2b8e41425f628b544009",
+        "file": "09-tall-home-step-cladding.glb",
+        "bytes": 95112,
+        "sha256": "76d28eab40e539cb434e1d7a86ed55dc09e79ed1dc91dcebae9b11307f996ed8",
+        "triangles": 556,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.020483449849159126
+      },
+      {
+        "normalized_geometry_sha256": "cdc0710c8cee07db87e0e40dab50f8fa85fca69e4ad0d3af52a25e1df0d638d7",
+        "file": "10-harbour-support-edge.glb",
+        "bytes": 50636,
+        "sha256": "d2370072213fdc1680b3071d5b6cc6a3697f1c70cbab448b6ade453da64f23d2",
+        "triangles": 348,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.04586434412240899
+      },
+      {
+        "normalized_geometry_sha256": "7fa42c6db71893eb0e901f4fa9f70a064eb0cea1b5e968780ddc4d5eb5480731",
+        "file": "11-harbour-upper-home-course.glb",
+        "bytes": 25152,
+        "sha256": "15a0fedd47eb01ee8cb14d372d9cb8463a3a11e82da57403627a4f06c45d3ad7",
+        "triangles": 140,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.044568336848056195
+      },
+      {
+        "normalized_geometry_sha256": "aa8d8f2c165ea521d47e46225c5be23d19966a131878a5fc5c90b223d009b611",
+        "file": "12-wide-terrace-transfer-band.glb",
+        "bytes": 50988,
+        "sha256": "02ff264f55a1920d74b9bf6c8d7292471f5e49f13edd52f8bfab1e729a3a6baf",
+        "triangles": 300,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.011151259463561677
+      },
+      {
+        "normalized_geometry_sha256": "db9b0ff913ca8ce90274c7ea9304bd410722149cb279c0c92c74de93e01bd1c4",
+        "file": "13-paired-low-housing-well.glb",
+        "bytes": 37508,
+        "sha256": "efb48f8c2abc30f78abd8c122b972d4ba71ae53088609040af6e723deae312d5",
+        "triangles": 252,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.026030916811003654
+      }
+    ],
+    "glb_count": 12,
+    "triangles_sum_across_exports": 4232,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 12
+  },
+  "_audit": {
+    "glb_count": 12,
+    "distinct_binary_sha256": 12,
+    "repeated_binary": {},
+    "repeated_normalized_geometry": {},
+    "triangles_across_exports": 4232,
+    "zero_area_triangles": 0,
+    "repeated_index_triangles": 0
+  }
+}

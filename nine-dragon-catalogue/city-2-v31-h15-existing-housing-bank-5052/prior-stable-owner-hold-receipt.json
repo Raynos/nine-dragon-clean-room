@@ -1,0 +1,9 @@
+{
+  "priorArt": "e66b50ebe76eb0f3140e6f002fae9450166ef941",
+  "priorSelectedHoldReceipt": "nd2-v31-hour14-root/publish/prior-selected-owner-holds.json.gz",
+  "priorSelectedHoldSHA256": "e9283d3ccf1408e6c76293f45caaab50e5de8fdbc8f2b7e3826ac1bd37d4c52d",
+  "priorStableOwnerIds": 7349,
+  "currentDistinctStableSourceIds": 48,
+  "priorStableOwnerIdOverlap": [],
+  "scope": "Independent exact stable ID rejection against all prior selected/held owner history, not just prior geometric claims."
+}

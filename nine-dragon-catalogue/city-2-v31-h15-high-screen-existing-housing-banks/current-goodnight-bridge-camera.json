@@ -1,0 +1,87 @@
+{
+  "source": "zone/goodnight-bridge",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "zone/goodnight-bridge",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": [
+      -44,
+      337.85,
+      -63.6,
+      90
+    ],
+    "feet": {
+      "x": -44,
+      "y": 337.85,
+      "z": -63.6
+    },
+    "headingDegrees": 90,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 4.71238898038469,
+    "eyes": [
+      -49.97324614364708,
+      340.18948499891104,
+      -62.980000000000004
+    ],
+    "target": [
+      -30.167884768815675,
+      337.40602297970975,
+      -62.98
+    ],
+    "arm": 6.031948653295326,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "3,4,2",
+      "3,4,3",
+      "3,5,2",
+      "3,5,3"
+    ],
+    "stockSolids": 1268,
+    "fov": 52,
+    "eye": [
+      -49.97324614364708,
+      340.18948499891104,
+      -62.980000000000004
+    ],
+    "hero": {
+      "x": -44,
+      "y": 337.85,
+      "z": -63.6
+    }
+  },
+  "eye": [
+    -49.97324614364708,
+    340.18948499891104,
+    -62.980000000000004
+  ],
+  "at": [
+    -30.167884768815675,
+    337.40602297970975,
+    -62.98
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 352410,
+  "vertices": 748110,
+  "cells": 72,
+  "nearTarget": 4,
+  "farTarget": 64,
+  "nativeInfo": {
+    "source": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}
