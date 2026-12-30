@@ -41,6 +41,7 @@ export class CityMoves {
   private readonly loose = { L: 0, R: 0 };
   private readonly depth = { L: 0, R: 0 };
   private over = 0;
+  private hanging = 0;
   private readonly rest: Record<Side, Vector3>;
 
   constructor(private readonly S: Solver, rig: Rig, private readonly s: number) {
@@ -67,6 +68,7 @@ export class CityMoves {
       const dx = st.lip.x - st.pos.x, dz = st.lip.z - st.pos.z;
       this.lip.y = st.lip.y - st.pos.y; this.lip.z = dx * sin + dz * cos;
       this.over = m === 'mantle' ? st.lip.over : 0;
+      if (m === 'hang') this.hanging = this.lip.y;
       this.rail = st.lip.rail ?? 0;
       // A handhold may be on a sheer wall, a corner, or the outer edge
       // of a projecting eave. Let a boot that misses the wall swing free.
@@ -82,6 +84,7 @@ export class CityMoves {
       this.travel = damp(this.travel, Math.min(1, Math.abs(along) / .5), 23, dt);
     } else {
       this.held = 0;
+      this.hanging = 0;
       this.arriving = Math.min(1, Math.hypot(st.vel.x, st.vel.z) / 7);
     }
     this.wEdge = damp(this.wEdge, m === 'move' && st.grounded && st.teeter ? 1 : 0, st.teeter ? 9 : 6, dt);
@@ -95,7 +98,9 @@ export class CityMoves {
     if (w.airdash > 0.002) { this.dash(q); p.lerp(q, w.airdash); }
     if (w.wallrun > 0.002) { if (this.up) this.runUp(q); else this.runAlong(q); p.lerp(q, w.wallrun); }
     if (w.swim > 0.002) { this.swim(q, Math.hypot(st.vel.x, st.vel.z), st.vel.y); p.lerp(q, w.swim); }
-    if (w.hang > 0.002) { this.hang(q); p.lerp(q, w.hang); }
+    // Carry the load straight from the hang into the pull. Blending each
+    // with the jump underneath used to pull both hands through the rim.
+    if (w.hang > .002) { this.hang(q); p.lerp(q, m === 'mantle' ? Math.min(1, w.hang + w.mantle) : w.hang); }
     if (w.mantle > 0.002) { this.climbOver(q); p.lerp(q, w.mantle); }
     // A conical hat is taller than the capsule. Fold through the knees
     // and upper back on the way up, release as he leaves the ceiling.
@@ -175,6 +180,11 @@ export class CityMoves {
     }
   }
 
+  /** The high boot keeps its purchase as the hips begin to rise. */
+  private push(): number {
+    return Math.min(.21 * this.s, Math.max(0, this.hanging - this.lip.y)) * (1 - this.loose.L) * (1 - ss(.12, .32, this.over));
+  }
+
   /** By the hands. With both boots free, let the hips settle under the grip. */
   private hang(p: Pose): void {
     const S = this.S, s = this.s, sway = Math.sin(this.t * 1.7) * 0.012, step = Math.sin(this.along * Math.PI * 2) * this.travel;
@@ -186,7 +196,7 @@ export class CityMoves {
     this.grab(p, 0.23, this.travel);
     const wall = this.lip.z - .02 * s - this.rail;
     const swing = this.swing * (.35 + .65 * both);
-    this.sole(p, 'L', (.13 + .03 * step) * s, lerp(.3, .117, L) * s, lerp(wall + this.depth.L, (.12 + swing) * s, L), lerp(-.25, .55 + swing, L), .12);
+    this.sole(p, 'L', (.13 + .03 * step) * s, lerp(.3, .117, L) * s - this.push(), lerp(wall + this.depth.L, (.12 + swing) * s, L), lerp(-.25, .55 + swing, L), .12);
     this.sole(p, 'R', (-.1 + .03 * step) * s, lerp(.12, .045, R) * s, lerp(wall + this.depth.R, (.065 + swing * .92) * s, R), lerp(-.1, .46 + swing, R), -.12);
     p.footL.pole.set(0.45, 0.25, 1); p.footR.pole.set(-0.35, 0.2, 1);
   }
@@ -206,9 +216,17 @@ export class CityMoves {
     // A narrow rail is no foothold. Draw the leading knee higher and
     // keep the following boot against the outside of the car.
     const wall = Math.min(z - 0.02 * s - this.rail, 0.34 * s);
-    const lift = this.rail ? .14 * s : 0;
-    this.sole(p, 'R', -0.12 * s, lerp(0.12 * s, y + 0.02 + lift, ss(0.3, 0.7, k)), lerp(wall, z + 0.16 * s, ss(0.5, 0.75, k)), lerp(-0.1, 0.15, up), -0.1);
-    this.sole(p, 'L', 0.12 * s, lerp(0.3 * s, Math.max(y + 0.06, 0.02), ss(0.62, 1, k)), lerp(wall, z + 0.05 * s, ss(0.72, 1, k)), lerp(-0.25, 0.5, ss(0.6, 0.85, k)) * (1 - ss(0.9, 1, k)), 0.1);
+    const knee = ss(.19, .445, k), over = ss(.423, .54, k);
+    const rise = Math.min(.59 * s, y + (.05 + .17 * (1 - over)) * s);
+    const ry = this.rail ? lerp(.12 * s, y + .16 * s, ss(.3, .7, k)) : lerp(.12 * s, rise, knee);
+    const rz = this.rail ? lerp(wall, z + .16 * s, ss(.5, .75, k)) : lerp(wall - .12 * knee * s, z + .16 * s, over);
+    this.sole(p, 'R', -.12 * s, ry, rz, lerp(-.1, .15, up), -.1);
+    // Push off with the high foot before swinging it clear. Its initial
+    // purchase stays on the wall as the hips rise past it.
+    const brace = (1 - this.loose.L) * (1 - ss(.12, .32, k));
+    const ly = lerp(.3 * s - this.push(), Math.max(y + .06, .02), ss(.62, 1, k));
+    const lz = lerp(wall + this.depth.L * brace, z + .05 * s, ss(.72, 1, k));
+    this.sole(p, 'L', .12 * s, ly, lz, lerp(-.25, .5, ss(.6, .85, k)) * (1 - ss(.9, 1, k)), .1);
     if (this.over > 0.98) { p.footR.pos.y = Math.max(p.footR.pos.y, 0); }
     p.footR.pole.set(-0.3, 0.45, 1); p.footL.pole.set(0.4, 0.3, 1);
   }

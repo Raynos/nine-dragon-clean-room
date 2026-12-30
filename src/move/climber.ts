@@ -630,7 +630,15 @@ export class Climber extends Mover {
     if (this.down) return this.tickDown(this.down);
     const { a, b, c, d, time } = this.path!, k = this.over = Math.min(1, this.stT / time), was = { ...this.pos };
     const step = (p: Vec, q: Vec, t: number) => this.put(lerp(p.x, q.x, t), lerp(p.y, q.y, t), lerp(p.z, q.z, t));
-    if (k < 0.6) { const t = k / 0.6; step(a, b, 1 - (1 - t) * (1 - t)); } else if (k < 0.92) step(b, c, (k - 0.6) / 0.32); else step(c, d, (k - 0.92) / 0.08);
+    // From a full hang he starts at rest, loads the grips, then extends
+    // into the push. A running step over a low sill keeps its momentum.
+    const pulling = b.y - a.y >= N.hangBelow && time >= N.mantleTime;
+    const crest = pulling ? .66 : .6;
+    if (k < crest) {
+      const t = k / crest;
+      step(a, b, pulling ? t * t * (3 - 2 * t) : 1 - (1 - t) * (1 - t));
+    } else if (k < .92) step(b, c, (k - crest) / (.92 - crest));
+    else step(c, d, (k - .92) / .08);
     this.setVel((this.pos.x - was.x) / DT, (this.pos.y - was.y) / DT, (this.pos.z - was.z) / DT);
     if (k < 1) return;
     const lip = this.lip!, go = wl > 0.5 ? M.runSpeed * 0.7 : 0.5;

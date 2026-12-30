@@ -89,6 +89,48 @@ it('passes the real ledge and progress through the pull-up, freeing both hands a
   expect(drawn.body.anim.swordInHand).toBe(true);
 });
 
+it.each([1, 2])('loads the grips and keeps purchase until a boot takes over at %i ticks per frame', async ticks => {
+  const { h, hero, drawn, tick } = await course(3, 0, -3.6);
+  try {
+    const lip = findLip(h.place.phys, { x: 0, y: 1, z: -3.6 }, 0, -1, 1, 2.2, .55)!;
+    hero.reviveOn(lip, 100);
+    for (let j = 0; j < 46; j += ticks) tick(ticks);
+    const b = drawn.body, grip = b.sockets.gripR, hips = b.bones[b.rig.id.hips];
+    const ft = (side: 'L' | 'R') => b.bones[b.rig.id[`toe${side}`]].matrixWorld.elements;
+    let peak = 0, first = 0, unsupported = 0, samples = 0, previous = hips.matrixWorld.elements[13];
+    let support = 0, topDepth = Infinity, brace = 0;
+    const footAt = ft('L')[13];
+    h.stick(0, -1);
+    for (let j = 0; j < 52; j += ticks) {
+      tick(ticks);
+      if (hero.st !== 'mantle') continue;
+      const [, y, z] = grip.matrixWorld.elements.slice(12);
+      const top = hips.matrixWorld.elements[13], speed = (top - previous) / (M.tick * ticks);
+      previous = top;
+      const L = ft('L'), R = ft('R');
+      const hold = Math.hypot(y - lip.y, z - lip.z);
+      const plant = [L, R].some(a => Math.abs(a[13] - lip.y - .04) < .075 && a[14] < lip.z - .04);
+      if (hero.over < .2 && Math.abs(L[13] - footAt) < .018 && L[14] < lip.z + .065) brace += ticks;
+      if (R[14] < lip.z - .08) {
+        topDepth = Math.min(topDepth, R[13] - lip.y);
+        if (R[13] < lip.y + .08) support += ticks;
+      }
+      if (!plant && hold > .11) unsupported += ticks;
+      if (hero.over < .11) first = Math.max(first, speed);
+      peak = Math.max(peak, speed);
+      samples += ticks;
+    }
+    const detail = JSON.stringify({ peak, first, unsupported, samples, support, topDepth, brace });
+    expect(samples, detail).toBeGreaterThan(18);
+    expect(first, detail).toBeLessThan(4.5);
+    expect(peak, detail).toBeLessThan(8.5);
+    expect(unsupported, detail).toBeLessThan(2);
+    expect(brace, detail).toBeGreaterThanOrEqual(4);
+    expect(support, detail).toBeGreaterThanOrEqual(9);
+    expect(topDepth, detail).toBeGreaterThan(.035);
+  } finally { h.place.phys.world.free(); }
+});
+
 it.each([-1, 1])('locks each palm to a patch of the ledge as he traverses in direction %i', async side => {
   const { h, hero, drawn, tick } = await course(3, 0, -3.6);
   try {
