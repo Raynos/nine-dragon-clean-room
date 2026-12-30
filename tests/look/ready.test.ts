@@ -4,9 +4,10 @@ import * as THREE from 'three/webgpu';
 import { firstPictures, inBackground, reaches } from '../../src/look/ready';
 
 const rest = (ms: number) => new Promise((done) => setTimeout(done, ms));
-function chip(webgpu = true) {
+function chip(webgpu = true, parallel = false) {
   const ends: (() => void)[] = [], waited: string[] = [];
-  const backend = { isWebGPUBackend: webgpu, createRenderPipeline(item: string, promises: Promise<unknown>[] | null) { if (!promises) { waited.push(item); return; } promises.push(new Promise<void>((done) => ends.push(done))); } };
+  const backend = { isWebGPUBackend: webgpu, isWebGLBackend: !webgpu, parallel: parallel ? { COMPLETION_STATUS_KHR: 0x91b1 } : null,
+    createRenderPipeline(item: string, promises: Promise<unknown>[] | null) { if (!promises) { waited.push(item); return; } promises.push(new Promise<void>((done) => ends.push(done))); } };
   return { ends, waited, backend, ready: inBackground({ backend } as unknown as THREE.WebGPURenderer) };
 }
 
@@ -15,9 +16,21 @@ it('asks for a shader beside the drawing, not in its way', () => {
   backend.createRenderPipeline('wall', null);
   expect(waited).toEqual([]); expect(ends.length).toBe(1); expect([ready.asked, ready.here]).toEqual([1, 0]);
 });
-it('leaves WebGL2 as it is', () => {
+it('leaves WebGL2 synchronous when the driver cannot report completion', () => {
   const { backend, waited } = chip(false);
   backend.createRenderPipeline('wall', null); expect(waited).toEqual(['wall']);
+});
+it('lets WebGL2 link in parallel and counts both live and prepared programs until they finish', async () => {
+  const { backend, waited, ends, ready } = chip(false, true), pending: Promise<unknown>[] = [];
+  backend.createRenderPipeline('wall', null);
+  backend.createRenderPipeline('awnings', pending);
+  expect(waited).toEqual([]);
+  expect(pending).toHaveLength(1);
+  expect([ready.asked, ready.here]).toEqual([2, 0]);
+  ends[1]!(); await Promise.all(pending); await rest(0);
+  expect(ready.here).toBe(1);
+  ends[0]!(); await rest(0);
+  expect(ready.here).toBe(2);
 });
 it('is ready when the last is there and two pictures more have asked for nothing', async () => {
   const { backend, ends, ready } = chip(); let pictures = 0, done = false;

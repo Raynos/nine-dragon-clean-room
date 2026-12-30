@@ -18,14 +18,14 @@ export const isHouse = (o: THREE.Object3D): boolean => houses.has(o);
 
 interface Item { object: THREE.Object3D; material: THREE.Material; camera: THREE.Camera }
 interface Info { render: { drawCalls: number } }
-interface Backend { isWebGPUBackend?: boolean; draw?(item: Item, info: Info): void }
+interface Backend { draw?(item: Item, info: Info): void }
 
 /** onAfterRender is called even with an unfinished pipeline, and a rejected
  *  shader can return from draw without sending anything. Require an actual
  *  colour submission on this camera. No scene or material is kept alive. */
 export function seeHouses(renderer: THREE.WebGPURenderer): void {
   const backend = renderer.backend as unknown as Backend, draw = backend.draw;
-  if (!backend.isWebGPUBackend || !draw || drawn.has(renderer)) return;
+  if (!draw || drawn.has(renderer)) return;
   const seen = new WeakMap<THREE.Object3D, number>();
   drawn.set(renderer, seen);
   backend.draw = function (item, info) {

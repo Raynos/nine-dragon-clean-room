@@ -7,10 +7,10 @@ import { Dress } from '../../src/zone/city/dress';
 import { Stale } from '../../src/zone/city/stale';
 import { CityGround } from '../../src/zone/city/stream';
 
-function scene() {
+function scene(gl = false) {
   const camera = new THREE.PerspectiveCamera(), info = { render: { drawCalls: 0 } };
   const backend = {
-    isWebGPUBackend: true,
+    isWebGPUBackend: !gl, isWebGLBackend: gl, parallel: gl ? { COMPLETION_STATUS_KHR: 0x91b1 } : null,
     draw(item: { object: THREE.Mesh; material: THREE.Material; camera: THREE.Camera; approved: boolean }, stats: typeof info) {
       if (item.approved) stats.render.drawCalls++;
     },
@@ -39,8 +39,8 @@ test('a structural, baked wall belongs in the first view even with an unlit mate
   expect(first(awake, awake.material, null, false)).toBe(false);
 });
 
-test('the first successful wall and its neighbour must both submit to the player camera', () => {
-  const { awake, asleep, raw, wait, draw, camera } = scene();
+test.each([false, true])('the first wall and its neighbour must both submit to the player camera, WebGL2 %s', gl => {
+  const { awake, asleep, raw, wait, draw, camera } = scene(gl);
   const walls = wait();
   expect(walls.holds(12)).toBe(true);
   draw(raw);
