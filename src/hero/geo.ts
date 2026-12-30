@@ -47,6 +47,8 @@ export interface TubeOpts {
   disp?: (r: Ring, i: number, a: number) => number;
   cap0?: boolean; cap1?: boolean;
   uScale?: number;
+  /** Start the weave under the arm, leaving the front and back unbroken. */
+  sideSeam?: boolean;
   /** For a fitted wrap, a fixed number of repeats across every ring. */ turns?: number;
   /** Second UV set, for a part with its own painted map. */
   uv1?: (p: Vector3, out: number[], ring: Ring, angle: number) => void;
@@ -100,11 +102,12 @@ export class Geo {
   /** Loft a tube through rings. */
   tube(rings: Ring[], nu: number, o: TubeOpts): number {
     const us = o.uScale ?? 1, ROUND = Math.PI * 2;
+    const first = o.sideSeam ? Math.round(nu * .75) : 0;
     // Folds that wander do not end where they began, and the tube would stand open along that line: its last fifth goes over into the beginning
     const open = o.disp ? rings.map((r, i) => Math.abs(o.disp!(r, i, ROUND) - o.disp!(r, i, 0)) > 1e-7) : [];
     const off = (r: Ring, i: number, a: number): number => { const d = o.disp!(r, i, a), k = open[i] ? Math.max(0, a / ROUND - 0.8) * 5 : 0; return k ? d + (o.disp!(r, i, a - ROUND) - d) * k * k * (3 - 2 * k) : d; };
     const base = this.grid(nu, rings.length - 1, (i, j) => {
-      const r = rings[i], a = (j / nu) * Math.PI * 2;
+      const r = rings[i], at = first ? (j + first) % nu : j, a = (at / nu) * Math.PI * 2;
       this.ringPoint(r, a, o.disp ? off(r, i, a) : 0, _p);
       _sk.clear(); o.skin(r, i, a, _p, _sk);
       _col[0] = _col[1] = _col[2] = _col[3] = 1; o.col?.(r, i, a, _col);

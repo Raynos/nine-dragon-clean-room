@@ -116,7 +116,12 @@ export const COURIER_OUTFIT: Outfit = {
   hair: { col: [0.012, 0.011, 0.012], style: 'bun' },
 };
 
-export interface Wardrobe { courier?: boolean; B: Body; gear: Geo; cloth: ClothGeo; sim: ClothSim; sheets: { slot: number; patch: number }[]; out: Outfit; /** where the coat's body is in `gear`, once it is cut: its first vertex, how many go round, how many rings */ coat?: { base: number; nu: number; rows: number } }
+export interface Wardrobe {
+  courier?: boolean; resident?: boolean;
+  B: Body; gear: Geo; cloth: ClothGeo; sim: ClothSim; sheets: { slot: number; patch: number }[]; out: Outfit;
+  /** Where the coat starts in `gear`, how many vertices go around it and how many rings it has. */
+  coat?: { base: number; nu: number; rows: number };
+}
 
 const ID_Q = new Quaternion();
 const flat = (c: RGB, a = 1) => (_r: Ring, _i: number, _a: number, o: number[]) => { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; o[3] = a; };
@@ -420,7 +425,11 @@ export function coatUpper(W: Wardrobe) {
     const drape = ss(yb + 0.1 * s, yb + 0.25 * s, y) * ss(-0.2, -0.9, Math.cos(a)) * Math.sin(a * 5 + 1.2 * Math.sin(y * 9));
     return ((0.003 + 0.007 * blouse) * s * fold(a * 2.2, y * 9, 5) + 0.009 * s * pleat + 0.005 * s * drape) * ss(shTop + 0.01, shTop - 0.06, y);
   };
+  // Keep one length of cloth through the shoulder. Pulling in its weave
+  // by the full change in girth sheared the print across the collarbone.
+  const chest = rings[Math.round(n1 * .65)];
   g.tube(rings, Math.round(34 * B.q), {
+    sideSeam: W.resident, turns: W.resident ? Math.PI * (chest.rx + chest.rz) : undefined,
     mat: MAT.cloth, skin: (_r, _i, _a, p, o) => B.torsoSkin(p, o),
     col: (r, i, a, o) => {
       const under = ss(shTop - 0.10, shTop + 0.02, r.s!) * ss(0.85, 1, Math.abs(Math.sin(a)));

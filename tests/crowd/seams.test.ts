@@ -53,6 +53,23 @@ describe('hems and wear', async () => {
     }
   });
 
+  it('keeps the chest weave continuous up to the collar, with no cut down the sternum', () => {
+    for (const { o, b } of all.slice(0, 3)) {
+      const front = new Map<string, number>();
+      let top = 0;
+      for (let i = b.head[0]; i < b.head[1]; i++) top = Math.max(top, b.pos[i * 3 + 1]);
+      for (let v = 0; v < b.head[0]; v++) {
+        if (!cloth(b, v) || Math.abs(b.pos[v * 3]) > .0001 || b.pos[v * 3 + 2] < .035) continue;
+        const height = b.pos[v * 3 + 1], u = b.uv[v * 2];
+        if (height < top * .69 || Math.abs(height - b.uv[v * 2 + 1]) > .017) continue;
+        const mm = [height, b.pos[v * 3 + 2]].map(n => Math.round(n * 1000)).join(), other = front.get(mm);
+        if (other !== undefined) expect(Math.abs(u - other), o.key).toBeLessThan(.001);
+        front.set(mm, u);
+      }
+      expect(front.size, o.key).toBeGreaterThan(4);
+    }
+  });
+
   it('leaves whatever somebody wears within sight of its own colour', () => {
     for (const { o, b } of all) for (let i = 0; i < b.dye.length; i += 4) {
       const most = Math.max(b.dye[i + 1], b.dye[i + 2], b.dye[i + 3]);
