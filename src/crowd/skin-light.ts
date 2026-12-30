@@ -1,13 +1,50 @@
 // A street face shares one draw with its clothes. Reuse the visible lamps'
 // combined direction from CityLightNode, once, after the last light.
 // A TSL function on the material also enters its shader cache key.
-import { type Material, Vector3, Vector4 } from 'three/webgpu';
+import { type Material, type Quaternion, Vector3, Vector4 } from 'three/webgpu';
 import { If, diffuseColor, positionViewDirection, uniform } from 'three/tsl';
-import { Fn, abs, attribute, cameraViewMatrix, dot, fwidth, length, max, mix, normalView, normalViewGeometry, positionGeometry, smoothstep, vec3, vec4 } from '../look/tsl';
+import { Fn, abs, attribute, cameraViewMatrix, dot, fwidth, length, max, mix, normalView, normalViewGeometry, positionGeometry, smoothstep, vec2, vec3, vec4 } from '../look/tsl';
 import { onStreet } from '../hero/cloth-light';
 
 // TSL's result width depends on its inputs, see look/tsl.ts.
 type N = any;
+
+/** The actual aim after looking up from a counter. Eye UVs span a
+ * radius. Use both local rotations so convergence cancels out. */
+export function openings(out: Vector4, face: { jaw: number; lid: number }, close: number, l: Quaternion, r: Quaternion): void {
+  // A one millimetre gap between the lips admits little light to the
+  // incisors behind. The bright edge comes back on a laugh or a shout.
+  const k = Math.max(0, Math.min(1, (face.jaw - .01) / .119));
+  out.set(l.y*l.w + l.x*l.z + r.y*r.w + r.x*r.z,
+    l.x*l.w - l.y*l.z + r.x*r.w - r.y*r.z,
+    Math.sin(.56 * close - face.lid), .075 + .77 * k * k * (3 - 2 * k));
+}
+
+/** Only those parts of a face the near material resolves. A lid casts
+ * a soft shadow on the ball. The tissue at the corners stays in shadow
+ * even when the iris turns away. Leave the skin itself alone. */
+export function shadeOpenings(m: N, pose: N): void {
+  const mat = attribute('mat', 'float'), uv = attribute('uv1', 'vec2');
+  const eye = smoothstep(.51, .38, abs(mat.sub(6)));
+  const at = uv.add(pose.xy.mul(towards(uv)).mul(vec2(1, -1)));
+  const top = pose.z.sub(at.x.mul(at.x).mul(.34));
+  const below = top.sub(at.y);
+  const lid = smoothstep(-.03, .45, below).mul(.78).add(.22);
+  const corner = smoothstep(.42, .94, abs(at.x));
+  const edge = smoothstep(-.35, -.14, at.y).mul(.3).add(.7);
+  const globe = mix(vec3(.89, .92, .96), vec3(.64, .39, .40), corner).mul(lid).mul(edge);
+  // Mouth and shoes share a material number. The mouth has one
+  // constant address, including the gap behind the tongue.
+  const marker = abs(uv.x.sub(.004)).add(abs(uv.y.sub(.004)));
+  const mouth = smoothstep(.001, .0002, marker).mul(smoothstep(.5, .2, abs(mat.sub(8))));
+  const gate = mix(1, pose.w, mouth).toVar('betweenLips');
+  const aperture = smoothstep(-.015, .108, below).mul(corner.mul(.74).oneMinus());
+  const clear = mix(1, aperture, eye).toVar('underLid');
+  m.colorNode = m.colorNode.mul(mix(vec3(1), globe, eye)).mul(gate);
+  m.specularIntensityNode = m.specularIntensityNode.mul(clear).mul(gate);
+  m.emissiveNode = m.emissiveNode.mul(clear).mul(gate);
+}
+const towards = (uv: N) => dot(uv, uv).mul(-.5).add(1).clamp(0, 1);
 
 export function scatters(m: Material): void {
   (m as Material & { scatterNode: N }).scatterNode = Fn(([from]: N[]) => {

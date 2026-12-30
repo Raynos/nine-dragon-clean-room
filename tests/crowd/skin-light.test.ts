@@ -2,6 +2,37 @@ import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { Bones, skinOf } from '../../src/crowd/body';
 import { STREET_WATER } from '../../src/hero/materials';
+import { openings } from '../../src/crowd/skin-light';
+import { make } from '../../src/crowd/cut';
+import { cityRoster } from '../../src/crowd/wardrobe';
+import { MAT } from '../../src/hero/geo';
+
+it('draws the upper shadow down with the lid and leaves enamel in shade behind a small smile', () => {
+  const out = new THREE.Vector4(), face = { jaw: .0132, lid: .15, eyePitch: .12, eyeYaw: -.09 };
+  const eye = new THREE.Quaternion().setFromEuler(new THREE.Euler(face.eyePitch, face.eyeYaw, 0, 'YXZ'));
+  openings(out, face, .8, eye, eye);
+  expect(out.x).toBeCloseTo(Math.sin(face.eyeYaw) * Math.cos(face.eyePitch));
+  expect(out.y).toBeCloseTo(Math.sin(face.eyePitch));
+  expect(out.z).toBeGreaterThan(.2);
+  expect(out.w).toBeLessThan(.12);
+  openings(out, { ...face, jaw: .144, lid: .8 }, .8, eye, eye);
+  expect(out.z).toBeLessThan(-.25);
+  expect(out.w).toBeGreaterThan(.68);
+  expect(out.w).toBeLessThan(1);
+});
+
+it('shares one shader without giving leather soles the shade of the teeth', async () => {
+  const { body } = await make({ ...cityRoster()[5], figure: undefined });
+  let mouth = 0;
+  for (const v of new Set(body.idx)) {
+    if (body.mat[v] !== MAT.sole) continue;
+    const inside = v >= body.head[0] && v < body.head[1];
+    const marker = Math.abs(body.uv1[v * 2] - .004) + Math.abs(body.uv1[v * 2 + 1] - .004) < .001;
+    if (inside) mouth++;
+    expect(marker).toBe(inside);
+  }
+  expect(mouth).toBeGreaterThan(30);
+});
 
 it('only the near crowd material contributes lamp scatter and it is part of the shader key', () => {
   const bones = new Bones(64, 1), face = new THREE.Texture();

@@ -7,7 +7,7 @@ import * as THREE from 'three/webgpu';
 import { If, attribute, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, smoothstep, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
 import { Animator } from '../hero/anim/animator';
 import { heroMaterial, STREET_WATER } from '../hero/materials';
-import { catchesLight, scatters } from './skin-light';
+import { catchesLight, openings, scatters, shadeOpenings } from './skin-light';
 import { MAT } from '../hero/geo';
 import { resolveParams } from '../hero/params';
 import { buildRig, sockets, type Rig } from '../hero/skeleton';
@@ -62,7 +62,7 @@ export class Bones {
 }
 
 /** what the one shader reads from whoever is being drawn */
-interface Mine { threads: THREE.Vector4; age: number; skinWet: number; water?: THREE.Vector4; face: THREE.Texture; row: number; feeling: THREE.Vector4; /** the shadow of what is over them: how dark, and from which height up (m) */ under: THREE.Vector2 }
+interface Mine { threads: THREE.Vector4; age: number; skinWet: number; water?: THREE.Vector4; face: THREE.Texture; row: number; feeling: THREE.Vector4; openings: THREE.Vector4; /** the shadow of what is over them: how dark, and from which height up (m) */ under: THREE.Vector2 }
 const of = (o: THREE.Object3D | null | undefined): Mine | undefined => o?.userData.mine as Mine | undefined;
 interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; getChildren(): Iterable<Asked> }
 /** every node of a shader once. (three's own `traverse` goes down a shared branch each time it meets it: 300 ms for this skin, in the middle of the first talk) */
@@ -110,7 +110,10 @@ export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day'
   own.skinWet.onObjectUpdate(({ object }) => of(object)?.skinWet ?? 1);
   const seen = new Set<Asked>(); for (const part of Object.values(m) as (Asked | null | undefined)[]) if (part?.isNode) each(part, (n) => { if (n.value === face) n.onObjectUpdate(({ object }) => of(object)?.face ?? face); }, seen);
   if (light === 'night') catchesLight(m, over);
-  if (!lite) scatters(m);
+  if (!lite) {
+    shadeOpenings(m, uniform(neutral).onObjectUpdate(({ object }) => of(object)?.openings ?? neutral));
+    scatters(m);
+  }
   return givesWay(m, 'body');
 }
 
@@ -136,6 +139,8 @@ export class Body {
   readonly group = new THREE.Group();
   private readonly feeling = new Feeling();
   private readonly moves = new THREE.Vector4(0, 0, 0, 0);
+  private readonly openings = new THREE.Vector4(0, 0, .31, .075);
+  private readonly lidClose: number;
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' };
   who: string | null = null;
   /** seconds since they were last moved */
@@ -164,13 +169,14 @@ export class Body {
   constructor(readonly o: Wanted, c: Cast, private readonly bones: Bones, readonly row: number, face: THREE.Texture, private readonly whole: THREE.Material, /** past six metres */ private readonly light = whole) {
     const p = resolveParams(o.params, o.seed), rig = (this.rig = buildRig(p, o.outfit.boots.sole, false)), b = c.body;
     this.look = o.look; this.key = o.key; this.own = o.arms !== undefined; this.habit = (row * 0.618 + 0.13) % 1; this.t = row * 7.31; this.haste = 0.86 + ((row * 0.618) % 1) * 0.3; this.doll = new Doll(rig); this.inverse = rig.restQ.map((q) => q.clone().invert());
+    this.lidClose = c.lidClose;
     this.anim = new Animator(rig, sockets(rig), o.seed, c.lidClose);
     this.fingers = new Knuckles(rig);
     this.anim.armOut = armRoom(o.outfit) * (o.arms ?? 1); this.anim.stoop = Math.min(1, Math.max(0, (p.age - 58) / 26)); this.anim.street = mannerOf(o.seed, p.age);
     this.skull = b.head; this.colour = new THREE.BufferAttribute(b.col, 4); this.dyes = b.dye;
     const f = (a: Float32Array | Uint16Array, n: number): THREE.BufferAttribute => new THREE.BufferAttribute(a, n);
     const few = FREES.phone ? small(b) : null, parts = { position: f(b.pos, 3), normal: few?.normal ?? f(b.nrm, 3), uv: f(b.uv, 2), uv1: f(b.uv1, 2), mat: f(b.mat, 1), aBones: few?.aBones ?? f(b.bones, 4), aWeights: few?.aWeights ?? f(b.weights, 4) };
-    const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row, feeling: this.moves, under: new THREE.Vector2() };
+    const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row, feeling: this.moves, openings: this.openings, under: new THREE.Vector2() };
     this.shaded = (umbrella, water) => { mine.water = water; const tall = rig.m.H; if (umbrella) mine.under.set(0.56, 0.66 * tall); else if (o.outfit.hat) mine.under.set(0.5, 0.84 * tall); else mine.under.set(0, 9); };
     const mesh = (idx: Uint32Array, name: string, material: THREE.Material): THREE.Mesh => {
       const m = new THREE.Mesh(geometry(few?.tris(idx) ?? new THREE.BufferAttribute(idx, 1), this.colour, parts), material);
@@ -328,6 +334,7 @@ export class Body {
     if (this.last) { this.turns += dt / OVER; if (this.turns >= 1) this.last = null; else { const k = this.turns * this.turns * (3 - 2 * this.turns); for (let i = 0; i < doll.q.length; i++) doll.q[i].copy(_q.copy(this.last[i]).slerp(doll.q[i], k)); doll.hips.copy(_v.copy(this.lastHips).lerp(doll.hips, k)); } }
     if (this.own) { doll.q.forEach((q, i) => { (this.drawn[i] ??= new THREE.Quaternion()).copy(q); }); this.drawnHips.copy(doll.hips); }
     if (this.serving && (st.lookAt || Math.abs(this.yaw) + Math.abs(this.pitch) > .001)) this.glance(dt);
+    openings(this.openings, anim.face, this.lidClose, doll.q[rig.id.eyeL], doll.q[rig.id.eyeR]);
     doll.solve(); this.steps = this.step = 0;
     this.quick = Math.max(0, this.quick - dt); for (const [k, b] of ENDS.entries()) { const p = doll.wp[rig.id[b]], w = this.ends[k]; if (!anew && dt > 0 && p.distanceTo(w) > QUICK * dt) this.quick = CALMS; w.copy(p); }
     if (steps > 1 && !anew) { this.keeps(this.to ??= new Float32Array(doll.wq.length * 7)); this.steps = steps; this.glides(); } else this.lays();
