@@ -132,7 +132,7 @@ export class Homing implements Pigeon {
     this.spread = Math.max(0,this.spread-dt*3.8);
     this.fan = Math.max(0,this.fan-dt*3);
     this.tuck = 0;
-    this.yaw = turn(this.yaw,this.stance,dt*2.2);
+    if (this.state!=='hand') this.yaw = turn(this.yaw,this.stance,dt*2.2);
   }
   private fly(dt: number, t: number, rise: number, arc: number): void {
     // The high-power first beats steepen, then soften into a bank.
@@ -187,7 +187,14 @@ export class Homing implements Pigeon {
     } else if (!here) this.land();
     else {
       this.rest(dt,visitor);
-      this.yaw = turn(this.yaw,atan2(visitor.x-this.at.x,visitor.z-this.at.z),Math.min(1,dt*8));
+      const target=atan2(visitor.x-this.at.x,visitor.z-this.at.z);
+      this.yaw=turn(this.yaw,target,1-Math.exp(-8*dt));
+      // The eyes are at the sides. Study his face with one, then the
+      // other, holding each gaze longer than the flick between them.
+      const t=this.time-1.16, easeIn=ease((t+.11)/.28);
+      const glance=.72*Math.tanh(4.8*(cos(2.53*t)+.23*sin(t)))+.09*sin(5*t);
+      this.gaze=turn(this.yaw,target,1)-this.yaw+glance*easeIn;
+      this.peck=.23*easeIn*ease((sin(4.9*t)-.70)/.30);
       this.squat += .36*(1-ease((this.time-.93)/.17));
     }
   }

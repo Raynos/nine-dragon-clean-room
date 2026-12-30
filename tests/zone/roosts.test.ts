@@ -88,3 +88,23 @@ it('respects elevation and the radius of a shock at rest', () => {
   expect(flock.tick(1/60,{...still,alarm:6})).toEqual(flock.birds[0]!.foot);
   expect(flock.birds[0]!.invite()).toBe(false);
 });
+
+it('studies the visitor with both eyes while both claws stay planted',()=>{
+  const bird=new Loft(site).birds[0]!;
+  const hand={x:site.at.x-.41,y:site.at.y+.15,z:site.at.z};
+  const air={at:{...hand,x:hand.x-.49},speed:0,alarm:0};
+  bird.invite();
+  for(let i=0;i<92;i++) bird.tick(1/60,air,hand);
+  let left=0,right=0,dip=0;
+  for(let i=0;i<252;i++) {
+    bird.tick(1/60,air,hand);
+    if(bird.gaze<-.46) left++;
+    if(bird.gaze>.46) right++;
+    if(bird.peck>.06) dip++;
+    expect(bird.at).toEqual(hand);
+    expect(bird.tuck).toBe(0);
+    expect(bird.spread).toBe(0);
+  }
+  expect(Math.min(left,right)).toBeGreaterThan(70);
+  expect(dip).toBeGreaterThan(15);
+});
