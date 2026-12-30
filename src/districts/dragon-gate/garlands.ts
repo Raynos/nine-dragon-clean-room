@@ -11,9 +11,9 @@ export type Rattle = (at: Vec) => void;
 export const TIES = [
   [{ x: -7.6, y: 246.4, z: 115 }, { x: 9.6, y: 245.6, z: 106.5 }],
   [{ x: 9.6, y: 241.2, z: 107.5 }, { x: -7.6, y: 241.6, z: 119 }],
-  // Bring the south eye one bay west. The tail still swings past his
-  // shoulder on a deep return without lining up with the chase camera.
-  [{ x: -2, y: 241, z: 105.4 }, { x: 4, y: 240.6, z: 122.6 }],
+  // Run close to north-south. The last globes pass the near shoulder
+  // even if a late catch puts the climb a metre west of the dive.
+  [{ x: -2, y: 241, z: 105.4 }, { x: 2.3, y: 240.6, z: 122.6 }],
 ] as const;
 const STEP = 1 / 120;
 const G = 9.81;

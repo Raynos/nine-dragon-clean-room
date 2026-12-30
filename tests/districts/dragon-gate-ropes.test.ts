@@ -5,10 +5,10 @@ import type { Vec } from '../../src/core/hook';
 const gap = (a: Vec, b: Vec) => Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
 const rest = { x: 0, y: 0, z: 0 };
 
-it('swings close without hiding his shoulders through the low point of the dive', () => {
+it.each([
   // Low desktop reopening. Time in ms, feet, eye. The south strand
   // used to run almost straight down the lens for a quarter second.
-  const pass = [
+  { view: 'desktop', pass: [
     [4168, 3.93, 243.69, 112.09, 6.23, 246.38, 117.65],
     [4375, 3.31, 240.23, 112.46, 5.47, 242.68, 118.14],
     [4584, 2.71, 238.59, 112.84, 4.85, 240.47, 118.4],
@@ -16,7 +16,28 @@ it('swings close without hiding his shoulders through the low point of the dive'
     [4938, 1.77, 238.29, 113.46, 3.92, 239.57, 118.76],
     [5140, 1.39, 239.03, 113.71, 3.52, 239.99, 118.85],
     [5385, 1.09, 240.24, 113.91, 3.21, 240.98, 118.92],
-  ] as const;
+  ] },
+  // With a late catch the climb comes up a metre further west. A
+  // portrait lens passed through the gold tassel on its way back out.
+  { view: 'portrait, low', pass: [
+    [4543, 2.88, 237.64, 112.83, 4.71, 240, 119.67],
+    [4762, 2.32, 236.78, 113.17, 4.15, 238.73, 119.88],
+    [4970, 1.76, 236.88, 113.51, 3.61, 238.27, 119.99],
+    [5296, 1.24, 238.11, 113.83, 3.06, 238.97, 120.05],
+    [5488, 1, 239.46, 113.98, 2.8, 240.11, 120.07],
+    [5793, .83, 241.57, 114.09, 2.61, 242.08, 120.09],
+  ] },
+  { view: 'desktop, low', pass: [
+    [4756, 2.86, 234.75, 112.63, 5.03, 238.51, 118.32],
+    [4953, 2.28, 233.92, 113.05, 4.41, 236.24, 118.51],
+    [5256, 1.61, 234.19, 113.53, 3.77, 235.46, 118.84],
+    [5463, 1.27, 235.03, 113.78, 3.41, 235.98, 118.92],
+    [5739, .94, 236.89, 114.03, 3.06, 237.58, 119.01],
+    [5956, .83, 238.38, 114.11, 2.94, 238.99, 119.04],
+    [6158, .77, 239.99, 114.15, 2.88, 240.56, 119.05],
+    [6450, .77, 242.56, 114.16, 2.87, 243.1, 119.02],
+  ] },
+] as const)('swings close without hiding his shoulders through the dive ($view)', ({ pass }) => {
   let margin = Infinity, near = Infinity;
   for (const wait of [2, 5, 9]) {
     const lines = new Garlands();
