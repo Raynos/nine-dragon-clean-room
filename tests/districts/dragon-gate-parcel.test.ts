@@ -2,12 +2,50 @@ import { Bone, Scene, Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import type { Game } from '../../pages/one/types';
 import { KiteDay } from '../../src/districts/dragon-gate/kite-day';
+import { Parcel } from '../../src/districts/dragon-gate/kite-sash';
 import { Kites } from '../../src/districts/dragon-gate/kites';
 import { keepSilk, type KitePose, type Silk } from '../../src/zone/neighbourhood/dragon-gate/silk';
 import { peg } from '../../src/zone/neighbourhood/dragon-gate/kite-stall';
 
 const loop = (p: KitePose) => new Vector3().copy(p.at).addScaledVector(p.up, .51 * p.size);
 const hem = (p: KitePose) => new Vector3().copy(p.at).addScaledVector(p.up, -.51 * p.size);
+
+it.each(['red','jade'] as const)('folds the %s sail around his shoulder without touching his head', silk => {
+  // Two rib paths on touchdown. The jade streamer has crossed the centre
+  // of the umbrella already when the closing canopy passes the shoulder.
+  const hips = new Bone(), eye = new Vector3(0,1.56,0);
+  hips.position.y = .94;
+  hips.rotation.y = Math.PI;
+  const game = { hero: { vel: new Vector3() }, him: { bones: [hips], rig: { id: { hips: 0 } } } } as unknown as Game;
+  const red = silk === 'red', at = new Vector3(), end = new Vector3();
+  const up = new Vector3(red ? -.24 : .16, .97, red ? -.11 : .14).normalize();
+  const normal = new Vector3(red ? -.21 : -.03, red ? .06 : -.14, .98).normalize();
+  const tail = Array.from({ length: 10 }, () => new Vector3());
+  const p = { at, up, normal, right: new Vector3().crossVectors(up,normal), silk, tail,
+    held: true, home: false, size: 1, phase: 0, flutter: 0 };
+  const folded = new Parcel(p), kites = new Kites(!red);
+  const start = red ? new Vector3(-1.19,2.93,-1.42) : new Vector3(.81,2.95,-.67);
+  const finish = red ? new Vector3(-.54,2.07,-.76) : new Vector3(-.01,2.05,-.66);
+  const vertex = new Vector3();
+  let face = Infinity, chest = Infinity;
+  for (let i = 0; i <= 40; i++) {
+    const k = i / 40;
+    p.size = .76 - .41 * k;
+    at.lerpVectors(start,finish,k);
+    end.set(red ? -.68 + .4*k : .37 - .57*k, 1.96 - .35*k, red ? -.78 + .31*k : -.06 - .3*k);
+    for (const [j, tip] of tail.entries()) tip.copy(hem(p)).lerp(end, j / (tail.length - 1));
+    kites.draw(1/60, [folded.show(game,p,0,k)], eye, false);
+    const pos = kites.mesh.geometry.getAttribute('position');
+    for (let j = red ? 0 : pos.count/2; j < (red ? pos.count/2 : pos.count); j++) {
+      vertex.fromBufferAttribute(pos,j).add(kites.mesh.position);
+      face = Math.min(face,vertex.distanceTo(eye));
+      if (vertex.y > .9 && vertex.y < 1.69) chest = Math.min(chest, Math.hypot(vertex.x,vertex.z));
+    }
+  }
+  kites.dispose();
+  expect(face).toBeGreaterThan(.26);
+  expect(chest).toBeGreaterThan(.22);
+});
 const fixed = () => {
   const scene = new Scene(), hips = new Bone(), pos = new Vector3(-11.8, 250.03, 112.9);
   hips.position.copy(pos).y += .98;

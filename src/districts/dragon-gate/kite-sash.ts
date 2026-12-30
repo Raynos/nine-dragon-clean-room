@@ -94,7 +94,16 @@ export class Parcel implements KitePose {
     this.right.crossVectors(this.up,this.normal).normalize();
     this.up.crossVectors(this.normal,this.right);
     root.addScaledVector(this.up, -loop * this.size);
-    if (rest < 1) root.lerp(p.at,1 - rest);
+    if (rest < 1) {
+      root.lerp(p.at, 1 - rest);
+      // The caught rib is opposite the loop on his belt. Bring the folded
+      // wings past that shoulder and round his back, clear of his face.
+      const arc = sin(Math.PI * rest);
+      this.axis.setFromMatrixColumn(hips.matrixWorld, 0).setY(0).normalize();
+      root.addScaledVector(this.axis, -side * .46 * arc);
+      this.axis.setFromMatrixColumn(hips.matrixWorld, 2).setY(0).normalize();
+      root.addScaledVector(this.axis, -.49 * arc);
+    }
 
     const foot = this.foot.copy(root).addScaledVector(this.up,-loop * this.size);
     const loose = p.home ? smooth(.69,1.08,time) : 1 - rest;
