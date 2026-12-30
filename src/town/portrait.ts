@@ -6,6 +6,7 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import type { Outfit, Wardrobe } from '../hero/garments';
 import type { FaceParams } from '../hero/params';
 import { MAT } from '../hero/geo';
+import { earOf } from '../hero/pinna';
 import { Forge, JADE, BONE, WINE, RED, GOLD, BRASS, HIDE, STEEL, INDIGO } from '../hero/raider';
 import { cut } from './clothes';
 import { frogs } from './fastenings';
@@ -113,11 +114,7 @@ export function ornaments(w: Wardrobe, id: LookId, i: number) {
   if (id === 'shop' || id === 'granny' || id === 'bun') {
     const metal = id === 'granny' ? STEEL : BRASS,
       drop = id === 'bun' ? RED : i === 1 ? BONE : JADE;
-    for (const s of [-1, 1]) {
-      const x = s * 0.082;
-      p.rod([x, 0.008, 0.003], [x * 1.07, -0.012, 0.007], 0.004, metal, 5);
-      p.rod([x * 1.065, -0.01, 0.007], [x * 1.06, -0.026, 0.008], 0.008, drop, 6, MAT.metal, 0.004);
-    }
+    for (const s of [-1, 1]) eardrop(w, s, metal, drop);
     if (id === 'shop' && i === 0) {
       // Two enamel pins sliding against the part.
       p.rod([0.058, 0.095, 0.078], [0.085, 0.081, 0.034], 0.0045, BRASS, 5);
@@ -139,6 +136,34 @@ export function ornaments(w: Wardrobe, id: LookId, i: number) {
     p.rod([0.062, 0.1, 0.068], [0.081, 0.078, 0.035], 0.006, i ? WINE : JADE, 5);
     p.rod([0.069, 0.092, 0.061], [0.074, 0.087, 0.065], 0.012, GOLD, 6);
   }
+}
+
+/** Hook, crimp and a polished drop. Fit the hook to the same contour as
+ * the pierced lobe. The head and the body have independent scales. */
+function eardrop(w: Wardrobe, side: number, metal: number[], stone: number[]) {
+  const r = w.B.rig, pin = new Vector3(), q = new Quaternion(), mm = .001 * r.m.hk;
+  earOf(w.B.p, side).place(pin, 5, 12);
+  pin.multiplyScalar(r.m.hk).add(r.restPos[r.id.head]);
+  const start = w.gear.mark();
+  const profile = [
+    // Height, reach and radius in millimetres, bottom to top.
+    [-36, 6, 1.8], [-34, 6, 4.9], [-30, 6, 5.7], [-21, 6, 2.8],
+    [-19, 6, 2], [-17, 6, 1.2], [-5, 5, 1.1], [0, 3, 2.3], [1, -.8, 1.4],
+  ];
+  const rings = profile.map(([y, x, radius]) => ({
+    c: new Vector3(side * x * mm, y * mm, x * .34 * mm).add(pin), q,
+    rx: radius * mm, rz: radius * mm, v: y * mm,
+  }));
+  w.gear.tube(rings, 6, {
+    mat: MAT.metal, cap0: true, cap1: true,
+    skin: (_, _i, _a, _p, out) => out.one(r.id.head),
+    col: (_, i, a, out) => {
+      const c = i < 4 ? stone : metal;
+      const k = i === 0 ? .58 : i === 4 || i === 8 ? .67 : 1 + .115 * Math.sin(a * 2 + i);
+      for (let j = 0; j < 3; j++) out[j] = c[j] * k;
+    },
+  });
+  w.gear.smooth(start);
 }
 
 /** A swept lock at the temple, on the same bones and scale as the scalp.
