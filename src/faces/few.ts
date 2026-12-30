@@ -4,7 +4,8 @@ import * as THREE from 'three/webgpu';
 import { deltas, type Deltas } from './deltas';
 
 export class Few extends THREE.BufferAttribute {
-  private readonly at: Uint16Array; private last = 0;
+  /** Point indices in the same order as the triples in the sparse array. */
+  readonly at: Uint16Array; private last = 0;
   /** `all`: x, y, z of every point. Hair can read the move straight from the skin at each root. */
   constructor(all: Float32Array | Deltas, least = 0, roots?: Uint16Array) {
     const { count, at, by } = 'by' in all ? all : deltas(all, least, roots);

@@ -21,3 +21,23 @@ test('the moves of a shape lie in one picture, point by point; given back and dr
   expect(movesOf(g, new THREE.Matrix4()).picture).toBe(m.picture);
 });
 test('what goes less far than anybody sees is no move', () => { const some = new Float32Array(9); some.set([1e-6, 0, 0, 1e-3, 0, 0], 0); expect(new Few(some, 1e-5).array).toHaveLength(3); expect(new Few(some).array).toHaveLength(6); });
+
+test('point headers above 1024 share one pair of texels when both the vertex and its normal move', () => {
+  const n = 2051, g = new THREE.BufferGeometry(), a = new Float32Array(n * 3), b = new Float32Array(n * 3);
+  a.set([0, 1 / 4, -1 / 8]); a.set([1 / 16, 0, 1 / 2], 2050 * 3);
+  b.set([0, 0, 1e-5]); b.set([0, 1 / 8, -1 / 4], 2050 * 3);
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const still = new Few(new Float32Array(n * 3));
+  g.morphAttributes.position = [new Few(a), ...Array<THREE.BufferAttribute>(23).fill(still)];
+  g.morphAttributes.normal = [new THREE.BufferAttribute(b, 3), ...Array<THREE.BufferAttribute>(22).fill(still), new Few(b)];
+  const { picture, count } = movesOf(g, new THREE.Matrix4()), data = picture.image.data as Uint16Array;
+  const read = (i: number, size: number) => [...data.subarray(i * 4, i * 4 + size)].map(THREE.DataUtils.fromHalfFloat);
+  expect(count).toBe(24);
+  expect(read(0, 4)).toEqual([3, 2, 1, 0]);
+  expect(read(2049, 4)).toEqual([5, 2, 0, 0]);
+  expect(read(2050, 4)).toEqual([5, 2, 2, 0]);
+  expect(read(n, 8)).toEqual([0, 1 / 4, -1 / 8, 0, 0, 0, 0, 0]);
+  expect(read(n + 2, 8)).toEqual([1 / 16, 0, 1 / 2, 0, 0, 1 / 8, -1 / 4, 0]);
+  expect(read(n + 4, 8)).toEqual([0, 0, 0, 23, 0, 1 / 8, -1 / 4, 0]);
+  g.dispose();
+});
