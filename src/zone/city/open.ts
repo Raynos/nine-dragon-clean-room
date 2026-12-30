@@ -130,6 +130,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
       trail.draw(camera.position, dt, day.dark?.ripples);
       if (game) shower.rim.follow(game.him, game.hero.vel);
       clothes.draw(dt, game?.hero.pos, dress.air.storm.now, shower.rim.radius > 0);
+      game?.inRain(clothes.hat, clothes.coat);
       dress.film = !!light.film; dress.draw(camera.position, dt);
       // Dress advances the storm. Give the horizon the same instant as the street.
       day.horizon.follow(dress.air.hours, dress.air.storm, dt, host.told.cityDate?.());

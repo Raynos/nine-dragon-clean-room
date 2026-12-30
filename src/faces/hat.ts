@@ -136,13 +136,36 @@ export function hatMaterial(h: HatShape, wet: N): THREE.Material {
   return m;
 }
 
+/** A portrait sets moisture once. Out on the street the split cane
+ * sheds rain much faster than a coat, and shelters most of his face. */
+export class Cane {
+  readonly wet: N;
+  readonly beads: THREE.InstancedMesh[] = [];
+  constructor(damp: number) { this.wet = t.uniform(damp); }
+
+  rain(hat: THREE.Vector4, coat: THREE.Vector4, today: { wet: { value: number }; drops: { value: number } }, ready: boolean): void {
+    this.wet.value = hat.x;
+    today.wet.value = .106 + .48 * coat.y;
+    today.drops.value = .57 * coat.y;
+    // The first draw warms the glass, including if it is dry. Once
+    // warm, no glass is sent to the renderer until the brim is wet.
+    const n = Math.round(46 * hat.y * hat.x);
+    for (const mesh of this.beads) {
+      mesh.visible = n > 0 || !ready;
+      mesh.count = Math.min(mesh.instanceMatrix.count, Math.max(1, n));
+    }
+  }
+}
+
 /** water hanging from the rim, not yet fallen */
 export function drops(h: HatShape, count = 150): THREE.InstancedMesh {
   const g = new THREE.SphereGeometry(1, 10, 8), m = new THREE.MeshPhysicalNodeMaterial({ name: 'head: drops', color: 0x0c0f14, roughness: .04, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .5, envMapIntensity: 3 });
   const mesh = new THREE.InstancedMesh(g, m, count), to = new THREE.Matrix4();
   for (let i = 0; i < count; i++) {
     const a = (i + .5 * rough(i, 2)) / count * 2 * Math.PI - Math.PI, big = Math.abs(rough(i * 1.7, 5)) ** 2, r = .0006 + .0019 * big, long = 1.15 + big * 1.1;
-    to.makeScale(r, r * long, r).setPosition(Math.sin(a) * h.radius, h.deep && Math.abs(a - h.cut) < h.wide * 1.1 ? -9 : -RIM * 1.1 - r * long * .8, Math.cos(a) * h.radius); mesh.setMatrixAt(i, to);
+    // Scatter the first drops all round it. The complete set for a
+    // portrait is unchanged (59 and 150 are coprime).
+    to.makeScale(r, r * long, r).setPosition(Math.sin(a) * h.radius, h.deep && Math.abs(a - h.cut) < h.wide * 1.1 ? -9 : -RIM * 1.1 - r * long * .8, Math.cos(a) * h.radius); mesh.setMatrixAt(count === 150 ? i * 59 % count : i, to);
   }
   return mesh;
 }

@@ -5,7 +5,7 @@ import { t } from './tsl';
 import { skinMaterial, teethMaterial, wear } from './skin';
 import { Eyes, type EyeLook, type Size } from './eyes';
 import { hairMaterial, type HairLook } from './hair';
-import { HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry } from './hat';
+import { Cane, HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry } from './hat';
 import { band, collar, scarf } from './cloth';
 import { comb } from './comb';
 import { Ground, Sway, type Chain } from './sway';
@@ -81,6 +81,7 @@ export interface Options { /** not needed any more: the hair sees for itself whe
 export class Person {
   readonly group = new THREE.Group();
   readonly hat = new THREE.Group();
+  readonly cane?: Cane;
   readonly eyes: Eyes;
   readonly today = wear();
   /** how far the eyes look up when nothing is asked of them (radians) */
@@ -126,9 +127,12 @@ export class Person {
     if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
     if (look.hat) {
       // both hats are there from the start, in one material: changing them costs nothing
-      const m = hatMaterial(HAT, this.today.wet), hats = [HAT, WHOLE].map((shape) => {
+      const cane = this.cane = new Cane(look.wet);
+      const m = hatMaterial(HAT, cane.wet), hats = [HAT, WHOLE].map((shape) => {
         const one = new THREE.Group(), hat = new THREE.Mesh(hatGeometry(shape, cut), m); hat.castShadow = hat.receiveShadow = true;
-        one.add(hat); if (cut !== 'far') one.add(drops(shape)); this.hat.add(one); return one;
+        one.add(hat);
+        if (cut !== 'far') { const mesh = drops(shape); cane.beads.push(mesh); one.add(mesh); }
+        this.hat.add(one); return one;
       }), hat = hats[0].children[0] as THREE.Mesh;
       hats[1].visible = false; this.hat.position.set(0, look.hat.up, look.hat.back); this.hat.rotation.x = look.hat.tilt; this.skull.add(this.hat);
       this.triangles.hat = hat.geometry.index!.count / 3;
@@ -151,7 +155,7 @@ export class Person {
   /** the piece out of his hat, standing in the world where it was cut, about its own middle; always the same one, put back there */
   slice(): THREE.Group {
     if (!this.piece) {
-      const g = sliceGeometry(HAT), mesh = new THREE.Mesh(g, hatMaterial(HAT, this.today.wet)); g.computeBoundingBox(); g.boundingBox!.getCenter(mesh.position).negate();
+      const g = sliceGeometry(HAT), mesh = new THREE.Mesh(g, hatMaterial(HAT, this.cane?.wet ?? this.today.wet)); g.computeBoundingBox(); g.boundingBox!.getCenter(mesh.position).negate();
       mesh.castShadow = mesh.receiveShadow = true; this.piece = new THREE.Group().add(mesh); // (its weave is drawn from where it lay in the hat, so the points stay as they are)
     }
     const { piece } = this, mid = piece.children[0].position.clone().negate();

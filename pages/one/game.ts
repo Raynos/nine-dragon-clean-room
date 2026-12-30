@@ -147,6 +147,7 @@ export class OneGame implements PlayedGame {
     this.sounds.onDeckStep = deck ? step => this.contact.step(step) : undefined;
   }
   private head: Worn | null = null;
+  inRain(hat: THREE.Vector4, coat: THREE.Vector4): void { this.head?.inRain(hat, coat); }
   hat(whole: boolean): void { this.head?.hat(whole); }
   get line(): string | null { return this.told.line; }
   get saying(): string | null { return this.told.saying ?? null; }

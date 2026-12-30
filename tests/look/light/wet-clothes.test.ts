@@ -7,6 +7,19 @@ import { WetClothes, wornIn } from '../../../src/look/light/wet-clothes';
 const ground = { x: 1, y: 248, z: -2 };
 const falling = { now: 1, dry: () => false };
 
+it('wets the brim before the coat and dries it below a roof while the sleeves stay soaked', () => {
+  const rain = { ...falling }, clothes = new WetClothes(new Scene(), rain);
+  clothes.draw(1, ground, WEATHER.rain);
+  expect(clothes.hat.x).toBeGreaterThan(.70);
+  expect(clothes.hat.x).toBeGreaterThan(clothes.coat.x);
+  clothes.draw(20, ground, WEATHER.rain);
+  rain.dry = () => true;
+  clothes.draw(18, ground, WEATHER.rain);
+  expect(clothes.hat.x).toBeLessThan(.21);
+  expect(clothes.hat.z).toBe(0);
+  expect(clothes.coat.x).toBeGreaterThan(.6);
+});
+
 it('soaks the face first and leaves damp cloth after the skin dries under cover', () => {
   const scene = new Scene(), rain = { ...falling };
   const clothes = new WetClothes(scene, rain);
@@ -37,6 +50,7 @@ it('keeps the moving shield wet while it protects the courier while descending',
   movingShelter(scene).canopy(rim, 1, { x: 0, y: 0, z: 0 });
   clothes.draw(9, ground, WEATHER.rain, true);
   expect(clothes.coat.x).toBeLessThan(.01);
+  expect(clothes.hat.x).toBeLessThan(.01);
   expect(clothes.canopy.x).toBeGreaterThan(.93);
   clothes.draw(9, { ...ground, x: 4 }, WEATHER.rain);
   expect(clothes.coat.x).toBeGreaterThan(.69);

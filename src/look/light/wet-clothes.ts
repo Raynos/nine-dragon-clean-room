@@ -24,6 +24,7 @@ function soak(p: Vector4, rain: number, dt: number, time: number, lacquer = fals
 export class WetClothes {
   /** Garment saturation, skin film, falling rain and seconds in this scene. */
   readonly coat = new Vector4(0, 0, 0, 0);
+  readonly hat = new Vector4(0, 0, 0, 0);
   readonly canopy = new Vector4(0, 0, 0, 0);
   private readonly people = new Map<string, Vector4>();
   private readonly sky;
@@ -51,6 +52,7 @@ export class WetClothes {
     if (this.shower.now) [this.windX, this.windZ] = leanOf(air);
     const falling = at && this.shower.now && !this.shower.dry(at) ? this.shower.now : 0;
     soak(this.coat, falling && at && !this.covered(at, 1.59) ? falling : 0, dt, this.time);
+    soak(this.hat, falling && at && !this.covered(at, 1.82) ? falling : 0, dt, this.time, true);
     soak(this.canopy, open ? falling : 0, dt, this.time, true);
   }
 
