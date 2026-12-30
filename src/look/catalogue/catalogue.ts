@@ -47,6 +47,9 @@ export class Props<K extends string = PropName> {
   private paint: THREE.MeshStandardNodeMaterial | null = null;
   constructor(private readonly facts: Readonly<Record<K, PropFacts>>, private readonly bytes: Uint8Array, private readonly page: THREE.Texture) {}
 
+  /** For fittings made to measure before a prop is turned into place (the eyepieces in telescope.ts). All copies share these arrays. */
+  corners(name: K): Readonly<Read> { return this.level(name, 2); }
+
   /** Draws a prop into `g`. Returns its triangles */
   put(g: Green, name: K, o: PutProp = {}): number {
     const p = this.facts[name], q = this.level(name, o.near ?? 2), way = o.paint === undefined ? 0 : p.paints.indexOf(o.paint), dirt = o.dirt ?? .5; if (way < 0) throw new Error(`${name} has no paint ${o.paint}, only ${p.paints.join(', ')}`);

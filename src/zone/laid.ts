@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { Physics } from '../core/physics';
 import { FINDS, bronze, openFinds, type FindsName } from '../look/catalogue/finds';
+import { telescope } from '../look/catalogue/telescope';
 import { Green } from '../look/green/green';
 
 export interface Lying { id: string; look: FindsName; at: Vec; /** its front (rad): 0 looks along +z */ facing: number }
@@ -45,12 +46,13 @@ export class Laid {
   }
   /** makes the mesh from what is known now */
   lays(): void {
-    const g = new Green(); this.triangles = 0; const put = (name: FindsName, x: number, y: number, z: number, turn: number, into = g): void => into.at([x, y, z], turn * 180 / Math.PI, () => { this.triangles += this.props.put(into, name); });
+    const g = new Green(); this.triangles = 0; const put = (name: FindsName, x: number, y: number, z: number, turn: number): void => g.at([x, y, z], turn * 180 / Math.PI, () => { this.triangles += this.props.put(g, name); });
     this.things.forEach(({ id, look, at, facing }, i) => {
       // (the open chest is .17 m deeper, for its lid leans back: its body stays where it was)
       const open = look === 'iron-chest' && this.isOpen(id), back = open ? .085 : 0; put(open ? 'iron-chest-open' : look, at.x - Math.sin(facing) * back, this.floors[i] ?? at.y, at.z - Math.cos(facing) * back, facing);
     });
-    const all = this.triangles, h = new Green(); for (const s of this.scopes) if (s) put('telescope', s.x, s.y, s.z, s.turn, h);
+    const all = this.triangles, h = new Green();
+    for (const s of this.scopes) if (s) h.at([s.x, s.y, s.z], s.turn * 180 / Math.PI, () => { this.triangles += telescope(h, this.props); });
     this.drops(); if (all) this.lies(this.props.mesh(g)); if (this.triangles > all) { const m = new THREE.Mesh(h.build(), this.brass ??= bronze(this.props.picture)); m.name = 'telescopes'; m.castShadow = m.receiveShadow = true; this.lies(m); }
   }
   tick(dt: number): void { if ((this.late += dt) < 1 || this.scopes.every((s) => s !== undefined) && this.floors.every((f) => f !== null)) return; this.late = 0; if (this.feels()) this.lays(); }
