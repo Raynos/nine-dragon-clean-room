@@ -16,7 +16,7 @@ test.each([0, .431, 1.72])('distant eaves grow from the same sides as occupied b
   maker.stands(id, [[nameOf(houses[0]!), 9, 0xBA9266]]);
   const parts = maker.eaves(id);
   const types = new Set<number>();
-  let coolers = 0, balconies = 0;
+  let coolers = 0, balconies = 0, rails = 0, posts = 0;
   const opening = city.in(id).flatMap(f => f.bays);
   expect(parts.length % STRIDE).toBe(0);
   expect(parts.length).toBeGreaterThan(20 * STRIDE);
@@ -34,11 +34,19 @@ test.each([0, .431, 1.72])('distant eaves grow from the same sides as occupied b
     const kind = parts[i + 11]!;
     if (kind === PART.cooler) coolers++;
     if (kind === PART.slab) balconies++;
+    if (kind === PART.rail) rails++;
+    if (kind === PART.post) {
+      posts++;
+      expect(parts[i+5]).toBeCloseTo(.98);
+      expect(parts[i+6]).toBeCloseTo(.95);
+    }
     types.add(kind);
   }
   expect(types.size).toBeGreaterThanOrEqual(4);
   expect(coolers).toBe(opening.flatMap(b => b.hung).filter(h => h.is === 'airbox').length);
   expect(balconies).toBe(opening.filter(b => b.fill.is === 'balcony').length);
+  expect(rails).toBeGreaterThan(0);
+  expect(posts).toBe(2 * rails);
   maker.stands(id, []);
   expect(maker.eaves(id)).toHaveLength(0);
   maker.stands(id, [[nameOf(houses[0]!), 9, 0xBA9266]]);

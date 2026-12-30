@@ -2,11 +2,12 @@
 // One draw in the city's lighting. Each placement is from the same
 // worker and occupancy record as the balcony that takes over at street level.
 import * as THREE from 'three/webgpu';
+import { time } from 'three/tsl';
 import { cellMid, type CellId } from '../../core/space';
 import { PART, STRIDE } from '../../fronts/eaves';
 import {
   abs, attribute, cameraPosition, cameraViewMatrix, float, fract, max, mix,
-  normalGeometry, positionGeometry, smoothstep, step, uv, vec3,
+  normalGeometry, positionGeometry, sin, smoothstep, step, uv, vec3,
 } from '../tsl';
 
 const small = .635;
@@ -22,9 +23,13 @@ function metal(limit: number) {
   const depth = size.z.mul(smoothstep(reach, reach.mul(.74), distance));
   const fade = smoothstep(reach, reach.mul(.89), distance);
   // Parapets stand on the outer edge of the projecting slab.
-  const thin = max(is(PART.parapet), is(PART.rail));
-  const z = mix(where, where.mul(.105).add(.895), thin).mul(depth);
-  const x = positionGeometry.x.mul(size.x).mul(fade);
+  const cloth = is(PART.linen), loose = cloth.mul(float(.5).sub(positionGeometry.y));
+  const breeze = sin(time.mul(2.43).add(at.x.mul(1.4)).add(at.z.mul(1.63)).add(at.y)).mul(loose);
+  const thin = max(max(is(PART.parapet), is(PART.rail)), is(PART.post));
+  const outside = mix(where, where.mul(.105).add(.895), thin);
+  const linen = where.mul(.046).add(.954).add(breeze.mul(.091));
+  const z = mix(outside, linen, max(cloth, is(PART.rod))).mul(depth);
+  const x = positionGeometry.x.mul(size.x).add(breeze.mul(.041)).mul(fade);
   const y = positionGeometry.y.mul(size.y).sub(hood.mul(where.sub(.5)).mul(.125)).mul(fade);
   m.positionNode = at.xyz.add(vec3(x.mul(size.w).add(z.mul(at.w)), y, z.mul(size.w).sub(x.mul(at.w))));
   const n = normalGeometry, up = n.y;
@@ -32,14 +37,17 @@ function metal(limit: number) {
   const normal = vec3(n.x.mul(size.w).add(outer.mul(at.w)), up, outer.mul(size.w).sub(n.x.mul(at.w)));
   m.normalNode = cameraViewMatrix.transformDirection(normal).toVarying();
   const ambient = up.mul(.285).add(.73).mul(where.mul(.46).add(.54)).mul(positionGeometry.y.mul(.17).add(.915));
-  const light = dye.rgb.mul(ambient).toVarying();
+  const light = dye.rgb.mul(ambient).mul(loose.mul(-.18).add(1)).toVarying();
   // The compressor's slatted grille and socket, with the light edge of the casing.
   const face = is(PART.cooler).mul(n.z).toVarying();
   const p = uv().sub(.5), fan = p.x.add(.09).mul(1.55).pow2().add(p.y.pow2());
   const ribs = step(.37, fract(p.y.mul(8)));
   const screen = smoothstep(.18, .115, fan).mul(ribs.mul(.32).add(.52));
   const socket = smoothstep(.29, .34, p.x).mul(smoothstep(.42, .32, abs(p.y))).mul(.38);
-  m.colorNode = light.mul(float(1).sub(max(screen, socket).mul(face)));
+  const paint = max(is(PART.parapet), is(PART.end)).toVarying();
+  const rims = smoothstep(.32, .5, abs(p.x)).mul(.17).add(smoothstep(.29, .5, p.y.negate()).mul(.2));
+  const streak = sin(p.x.mul(49).add(dye.r.toVarying().mul(34))).mul(.028);
+  m.colorNode = light.mul(float(1).sub(max(screen, socket).mul(face)).sub(rims.add(streak).mul(paint)));
   return m;
 }
 

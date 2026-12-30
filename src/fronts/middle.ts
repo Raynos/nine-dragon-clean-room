@@ -9,6 +9,7 @@ import { SELLS, signShape, type Trade } from '../look/doors/fronts';
 import { SIGNS } from '../look/signs';
 import { hash, ofTower, washOf } from './plain';
 import { household, leafWidth } from './households';
+import { GAY, LINEN } from './linen';
 import { inCity, type Bay, type Behind, type Front, type Home, type Hung } from './form';
 
 /** what a corner's first byte says. `wall`: by is its colour, last byte its shade; tone is the wall's kind, how far along its window a corner lies, that window's number, and the wall's own. `glass`: at is where on the pane, last byte its light; by is its size in fortieths of a metre, its room (and 16 if somebody is in it), and its lamp's colour times 8 with its curtain.
@@ -22,7 +23,7 @@ export const LAMPS = [[1, .43, .12], [1, .56, .22], [.62, .86, 1], [1, .24, .12]
 const TRADES = Object.keys(SELLS) as Trade[];
 export const SIGN_LIGHT: readonly (readonly [number, number, number])[] = [[.01, .01, .01], ...TRADES.map((t) => { const q = SIGNS.find((s) => s.id === SELLS[t].word)!, hex = (q.style === 'neon' ? undefined : q.bg) ?? q.fg; return [1, 3, 5].map((i) => { const c = (parseInt(hex.slice(i, i + 2), 16) / 255) ** 2.2; /* (what the board's own material gives back at the light it has there, over the .75 times 4 of this one) */ return c * (c * .6 + .4) * .24 * (q.style === 'neon' ? .4 : 1); }) as [number, number, number]; })];
 type RGB = readonly [number, number, number]; type P3 = readonly [number, number, number];
-const GAY: readonly RGB[] = [[.3, .08, .06], [.08, .2, .17], [.09, .14, .24], [.3, .22, .1], [.34, .33, .3]], /* washing is pale, as it is from near (src/look/green/washing.ts) */ LINEN: readonly RGB[] = [[.42, .33, .31], [.45, .43, .4], [.24, .28, .34], [.38, .25, .22], [.4, .36, .28]], CLOTH: readonly RGB[] = [[.24, .07, .05], [.07, .15, .13], [.08, .12, .2], [.26, .2, .1], [.32, .31, .28], [.16, .16, .17]];
+const CLOTH: readonly RGB[] = [[.24, .07, .05], [.07, .15, .13], [.08, .12, .2], [.26, .2, .1], [.32, .31, .28], [.16, .16, .17]];
 const TIN: RGB = [.24, .26, .25], IRON: RGB = [.085, .07, .06], SLAB: RGB = [.24, .23, .21], COOLER: RGB = [.42, .42, .38], GLASS_ROOM: Record<Home, number> = { living: ROOMS.living, kitchen: ROOMS.kitchen, bedroom: ROOMS.bedroom, workshop: ROOMS.workshop, corridor: ROOMS.corridor, mahjong: ROOMS.mahjong };
 const pick = <T>(l: readonly T[], seed: number): T => l[Math.min(l.length - 1, Math.floor(hash(seed) * l.length))]!, byte = (v: number): number => Math.max(0, Math.min(255, Math.round(v * 255))), root = (c: RGB): [number, number, number] => [byte(Math.sqrt(c[0])), byte(Math.sqrt(c[1])), byte(Math.sqrt(c[2]))];
 /** a pane's own number for the shader, out of its bay's: as the mesh keeps it, in two bytes */
