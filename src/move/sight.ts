@@ -6,6 +6,7 @@ import { clamp } from '../core/rng';
 import type { Climber } from './climber';
 import { edgePlace, markAt, type View } from './edge-mark';
 import type { Landing } from './falls';
+import { HookCable } from './hook-cable';
 import { Splash } from './splash';
 
 const COLOURS: Record<Landing, number> = { clean: 0x7dffc0, hurt: 0xffc63a, dead: 0xff3b2e };
@@ -27,7 +28,7 @@ export class Sight {
   private readonly marks = {} as Record<Landing, THREE.Group>;
   private readonly hooks: THREE.Sprite[] = [];
   private readonly ledge = new THREE.Group();
-  private readonly rope = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 5).translate(0, 0.5, 0), new THREE.MeshStandardNodeMaterial({ color: 0x2b2a27, roughness: 0.8 }));
+  private readonly cable = new HookCable();
   private readonly spot: Vec = { x: 0, y: 0, z: 0 };
   private shown = 0;
   /** the landing's mark at the picture's edge: where it is in the picture, and how much it is there and not at its place (0 to 1) */
@@ -52,8 +53,7 @@ export class Sight {
     for (const [hex, grow, order] of [[0x0b0d10, 0.05, 22], [COLOURS.clean, 0, 23]] as const) for (const [x, w, up] of [[0, 1, 0.12], [-0.5, 0.12, 0.42], [0.5, 0.12, 0.42]] as const) {
       const bar = new THREE.Mesh(new THREE.BoxGeometry(w + grow * 2, up + grow * 2, 0.12 + grow * 2).translate(x, up / 2, 0), paint(hex)); bar.renderOrder = order; this.ledge.add(bar);
     }
-    this.rope.castShadow = true;
-    this.group.add(this.ledge, this.rope);
+    this.group.add(this.ledge, this.cable.mesh);
   }
 
   /** once a frame. `view`: how the lens looks; `hand`: where the rope starts */
@@ -89,14 +89,10 @@ export class Sight {
     if (l) { this.ledge.position.set(l.x, l.y, l.z); this.ledge.rotation.y = Math.atan2(l.nx, l.nz);
       // never thinner in the picture than a finger, however far down it is; and it beats, so the eye finds it
       this.ledge.scale.setScalar(Math.max(0.8, Math.hypot(l.x - eye.x, l.y - eye.y, l.z - eye.z) * 0.1) * (1 + 0.1 * Math.sin(this.t * 16))); }
-    const z = h.zip; this.rope.visible = !!z;
-    if (z) {
-      const out = clamp(z.t / 0.14, 0, 1), d = new THREE.Vector3(z.a.x - hand.x, z.a.y - hand.y, z.a.z - hand.z), len = d.length();
-      this.rope.position.set(hand.x, hand.y, hand.z); this.rope.scale.set(1, Math.max(0.05, len * out), 1); this.rope.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
-    }
+    this.cable.update(hand, h.zip);
     if (this.warm > 0 && this.group.visible) {
       this.warm--;
-      for (const o of [...Object.values(this.marks), ...this.hooks.slice(0, 4), this.ledge, this.rope]) {
+      for (const o of [...Object.values(this.marks), ...this.hooks.slice(0, 4), this.ledge, this.cable.mesh]) {
         o.traverse((m) => { m.frustumCulled = this.warm === 0; });
         if (!o.visible && this.warm > 0) { o.visible = true; o.scale.setScalar(1e-4); }
       }

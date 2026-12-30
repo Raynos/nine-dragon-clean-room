@@ -65,6 +65,7 @@ export interface Solid { readonly from: Physics; readonly which: readonly Return
 /** pictures from one pose to the next of a man so far off who neither strikes nor was struck: as he goes, and as he stands. (The crowd's do the same, crowd/view.ts) */ const SELDOM = { goes: 2, stands: 3 } as const;
 export class OneGame implements PlayedGame {
   private readonly speech = new Speaking();
+  private readonly launcher = new THREE.Vector3();
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
   /** where he is drawn */ readonly feet: Vec;
@@ -222,7 +223,10 @@ export class OneGame implements PlayedGame {
     this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
-    const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);
+    const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all';
+    // Read the left forearm after the pose is solved, in the same interpolated world as the car.
+    if (hero.zip) this.launcher.setFromMatrixPosition(this.him.sockets.hook.matrixWorld);
+    this.sight.update(dt, hero, cam, c.aspect, this.launcher, near);
     this.sounds.update(dt, { eye: c.position, look: lens.look }, own || given ? null : this.him.anim.feet); this.parts.draw?.(dt, k, this); this.view.draw(dt);
   }
   /** While the place is still covered: the men who stand there already get their heads and faces from the workers, as those get who come later. Made in the middle of a picture, twelve of them kept the page still for 1.5 s */
