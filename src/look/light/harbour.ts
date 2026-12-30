@@ -399,9 +399,17 @@ function shadowLine(sun: N, p: N, world: N) {
  * Draw it last so a street or a ceiling rejects the hidden pixels before
  * lighting a single window. The depth buffer stays the playable city's. */
 export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0), lots = waterfront(phone)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
-  const list = lots.concat(fleet()), n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
+  // Opposite sides of a rectangular building cannot both face the
+  // eye. A high lens can see both sloping panels on a hipped roof,
+  // and an approaching ferry shows both cheeks of its bow.
+  const list: Offshore[] = [], other: number[] = [];
+  for (const part of lots.concat(fleet())) {
+    list.push(part); other.push(0);
+    if (part.both) { list.push(part); other.push(1); }
+  }
+  const n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
   const sides = box.attributes.normal;
-  g.setIndex(Array.from(box.index!.array).filter(i => sides.getY(i) > -.5 && sides.getZ(i) < .5));
+  g.setIndex(Array.from(box.index!.array).filter(i => sides.getY(i) > -.5 && sides.getZ(i) < .5 && sides.getX(i) < .5));
   for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]);
   const centre = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
   const size = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
@@ -412,6 +420,7 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
     style.setXYZW(i, Math.cos(b.turn), Math.sin(b.turn), b.velocity ?? 0, b.part ?? 0);
   });
   g.setAttribute('iHarbour', centre); g.setAttribute('iPlot', size); g.setAttribute('iTurn', style); g.instanceCount = n;
+  g.setAttribute('iReturn', new THREE.InstancedBufferAttribute(new Float32Array(other), 1));
   const [eastSky, westSky] = terraces(list);
   g.setAttribute('iEast', new THREE.InstancedBufferAttribute(eastSky, 4, true));
   g.setAttribute('iWest', new THREE.InstancedBufferAttribute(westSky, 4, true));
@@ -425,20 +434,27 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const scale = positionGeometry.y.add(.5).mul(hip).mul(2).oneMinus();
   const pitchY = dot(abs(normalGeometry.xz), plot.xz).mul(hip).div(max(.01, plot.y));
   const p = positionGeometry.mul(plot.xyz).mul(vec3(scale, 1, scale));
-  // Both ends lie on constant local Z planes. Only one can face the
-  // camera. Rotate just that quad half a turn when we look the other
-  // way. At the swap neither end is visible. Undo the ferry's orbit
-  // first so its bow still faces the channel round the far bend.
+  // Select the two visible walls in local coordinates. Each quad can
+  // turn independently by half a turn, preserving winding and the
+  // grain of the plaster. Undo the ferry's orbit before choosing.
   const spin = turn.z.mul(tide), orbit = vec2(sin(spin.add(Math.PI / 2)),sin(spin));
   const eye = vec2(dot(cameraPosition.xz,orbit),cameraPosition.z.mul(orbit.x).sub(cameraPosition.x.mul(orbit.y)));
   const zEye = dot(eye.sub(at.xz),vec2(turn.y.negate(),turn.x));
   const sign = step(0,zEye).mul(abs(normalGeometry.z)).mul(2).oneMinus().toVarying('harbourEnd');
-  const flip = vec3(sign,1,sign);
-  const end = positionGeometry.z.mul(sign);
+  const xEye = dot(eye.sub(at.xz),turn.xy);
+  const back = attribute('iReturn','float');
+  const axis = abs(normalGeometry.x);
+  const flankSign = step(0,xEye).sub(back).abs().mul(axis).mul(2).oneMinus().toVarying('harbourSide');
+  const turnFace = sign.mul(flankSign);
+  const flip = vec3(turnFace,1,turnFace);
+  const end = positionGeometry.z.mul(turnFace);
   const actual = p.mul(flip);
   const place = sailing(at, hoist(actual, turn.w, at.w, tide, end), turn, tide, orbit, end);
   const clip = (cameraProjectionMatrix as N).mul(cameraViewMatrix.mul(vec4(place, 1)));
-  m.vertexNode = vec4(clip.xy, reversed ? 0 : clip.w, clip.w);
+  // The second instance supplies only the other sloping flank. Its
+  // roof and end collapse to zero area before rasterisation.
+  const use = back.mul(axis.oneMinus()).oneMinus();
+  m.vertexNode = vec4(clip.xy.mul(use), reversed ? 0 : clip.w, clip.w);
   const normal = rotate(normalGeometry.mul(flip).add(vec3(0, pitchY, 0)).normalize()).toVarying(), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).mul(step(-.5, turn.w)).toVar('plantRoom');
   const world = place.toVarying(), to = world.sub(cameraPosition), dist = length(to), east = dot(normal, sun);
   const lit = max(0, east), side = abs(normalGeometry.z), kind = fract(at.w.mul(57.77));

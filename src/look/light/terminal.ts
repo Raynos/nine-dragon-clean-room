@@ -18,7 +18,7 @@ export function terminals(coast: (a: number) => number) {
     const turn = a + Math.atan((coast(a - .1) - coast(a + .1)) / (.2 * r));
     const x = Math.cos(a) * r, z = Math.sin(a) * r, c = Math.cos(turn), s = Math.sin(turn);
     const put = (part: number, out: number, along: number, base: number, deep: number, wide: number, high: number, seed = (.23 + .39 * i) % 1) => {
-      parts.push({ x: x + c * out - s * along, z: z + s * out + c * along, base, high, deep, wide, turn, seed, pier: -1, part });
+      parts.push({ x: x + c * out - s * along, z: z + s * out + c * along, base, high, deep, wide, turn, seed, pier: -1, part, both: part === BOW });
     };
     // The coasters berth outside the lamps on the promenade. A pair of
     // courses on board and four ashore put both landing pads at 10.4 m.

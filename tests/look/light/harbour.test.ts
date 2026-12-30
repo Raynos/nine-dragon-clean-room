@@ -63,6 +63,7 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   expect(wall).toContain('harbourGlass');
   expect(n.vertexShader).toContain('gantryPoint');
   expect(n.vertexShader).toContain('harbourEnd');
+  expect(n.vertexShader).toContain('harbourSide');
   // The glass uses the point already projected by the ferry vertex
   // shader. It mustn't rotate every ferry again at each window pixel.
   expect(wall).not.toContain('sin(');
@@ -202,18 +203,35 @@ it('admits the whole bank behind the opening in one batch and leaves depth to th
     expect(bank.material.depthTest).toBe(true);
     expect(bank.material.vertexNode).not.toBeNull();
     expect(bank.renderOrder).toBeGreaterThan(0);
-    // Both long sides, the visible end and the roof. Never draw an
-    // underside, or the far end facing away from the moving camera.
-    expect(bank.geometry.getIndex()!.count).toBe(24);
+    // One side, one end and the roof. Both facing directions are
+    // resolved from the moving camera in each lot's local frame.
+    expect(bank.geometry.getIndex()!.count).toBe(18);
     const faces = new Map<number, number>();
     const n = bank.geometry.getAttribute('normal');
     for (const v of bank.geometry.index!.array) {
       const normal = n.getX(v) + 2 * n.getY(v) + 3 * n.getZ(v);
       faces.set(normal, (faces.get(normal) ?? 0) + 1);
     }
-    expect(faces).toEqual(new Map([[1,6],[-1,6],[2,6],[-3,6]]));
+    expect(faces).toEqual(new Map([[-1,6],[2,6],[-3,6]]));
     const g = bank.geometry, at = g.getAttribute('iHarbour'), plot = g.getAttribute('iPlot'), turn = g.getAttribute('iTurn');
     expect(g.instanceCount).toBe(at.count);
+    // A sloping roof can expose both flanks at once from above,
+    // and the two halves of a tapered bow meet at the waterline.
+    const other = g.getAttribute('iReturn');
+    const twice = new Set([-.75, -14, 2, 3]);
+    let extra = 0;
+    for (let i = 0; i < at.count; i++) {
+      const again = twice.has(turn.getW(i));
+      if (other.getX(i)) {
+        if (!again || !i || other.getX(i-1)) throw Error('Extra flank on a rectangular block');
+        for (const a of [turn, at, plot]) for (let j=0; j<4; j++) {
+          expect(a.getComponent(i,j)).toBe(a.getComponent(i-1,j));
+        }
+        extra++;
+      } else if (again && other.getX(i+1)!==1) throw Error('Missing the other slope');
+    }
+    expect(extra).toBeGreaterThan(30);
+    expect(extra).toBeLessThan(200);
     expect(g.instanceCount).toBeGreaterThan(1000);
     const triangles = g.instanceCount * g.getIndex()!.count / 3;
     expect(triangles).toBeLessThan(phone ? 32_000 : 75_000);

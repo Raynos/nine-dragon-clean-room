@@ -19,7 +19,7 @@ export function skyline(): Offshore[] {
         // up and 700 m out must stay behind its far sloping end.
         const approach = Math.abs(Math.cos(a - turn)) * r - 700 + deep / 2;
         high = Math.max(high, .39 * deep * (901 - base) / approach);
-        lots.push({ ...plot, base, high, wide: deep, deep: wide, turn: turn + Math.PI / 2, part });
+        lots.push({ ...plot, base, high, wide: deep, deep: wide, turn: turn + Math.PI / 2, part, both: true });
       } else lots.push({ ...plot, base, high, wide, deep, part });
       base += high;
     };

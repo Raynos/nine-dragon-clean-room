@@ -12,7 +12,7 @@ const LANES = [
   { radius: 411, speed: 7.5, count: 8, offset: .91 },
 ] as const;
 
-export interface Offshore { x: number; z: number; base: number; high: number; wide: number; deep: number; turn: number; seed: number; pier: number; velocity?: number; part?: number }
+export interface Offshore { x: number; z: number; base: number; high: number; wide: number; deep: number; turn: number; seed: number; pier: number; velocity?: number; part?: number; /** both side walls can face one eye */ both?: boolean }
 
 const HULL = 1, BOW = 2, STERN = 3, CABIN = 4, ROOF = 5, FUNNEL = 6, MAST = 7, LIGHT = 8, BRIDGE = 9, FLAG = 10;
 
@@ -24,7 +24,7 @@ export function fleet(): Offshore[] {
     const turn = (i + offset) * TAU / count - Math.PI, c = Math.cos(turn), s = Math.sin(turn), seed = ((i + count) * .71803) % 1;
     const put = (part: number, along: number, base: number, deep: number, wide: number, high: number): void => {
       const end = along * Math.sign(speed);
-      parts.push({ x: c * radius - s * end, z: s * radius + c * end, base, high, wide, deep, turn, seed, pier: -1, velocity: speed / radius, part });
+      parts.push({ x: c * radius - s * end, z: s * radius + c * end, base, high, wide, deep, turn, seed, pier: -1, velocity: speed / radius, part, both: part === BOW || part === STERN });
     };
     put(HULL, 0, -.17, 8.9, 25.4, 2.24);
     put(BOW, 15.1, -.17, 8.9, 4.8, 2.24); put(STERN, -15.1, -.17, 8.9, 4.8, 2.24);
