@@ -15,6 +15,21 @@ import { FONG } from '../../src/one/folk';
 import { FEI, RAIL_KING, SOUP } from '../../src/one/m2/folk';
 import { ROLES } from '../../src/one/m3/folk';
 
+test('a braid follows the same sewn faces on a scaled coat without touching the shared body geometry', () => {
+  const coat = new THREE.Mesh(new THREE.BoxGeometry(.17, .23, .075)); coat.name = 'gear';
+  coat.geometry.translate(0, -.18, 0);
+  const positions = coat.geometry.attributes.position.array.slice(), place = new THREE.Vector3(.021, .012, -.003);
+  const sheet = shoulders({ meshes: [coat] }, place, .93);
+  const mesh = sheet[0]; mesh.rotation.z = .13; mesh.updateMatrix();
+  const back = Ground.behind(sheet, .01), front = Ground.before(sheet, .01);
+  const baked = new THREE.Mesh(mesh.geometry.clone().applyMatrix4(mesh.matrix));
+  expect(back.high).toEqual(Ground.behind([baked], .01).high);
+  expect(front.high).toEqual(Ground.before([baked], .01).high);
+  expect(back.high.some(y => y > 0)).toBe(true);
+  expect(front.high.some(y => y > 0)).toBe(true);
+  expect(coat.geometry.attributes.position.array).toEqual(positions);
+});
+
 const WHO: [string, GangRole][] = [['fei', FEI], ['rail-king', RAIL_KING], ['fishmonger', SOUP], ['carrier', ROLES.mother], ['watchman', ROLES.big]];
 test.each(WHO)('%s: a short neck over a collar that covers the nape', (name, role) => {
   const body = create(role.params, role.seed, 'npc', { outfit: { ...role.outfit, held: null, hat: null } }), { rig } = body, s = rig.m.H / 1.75, p = new THREE.Vector3();

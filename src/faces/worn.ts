@@ -251,12 +251,16 @@ export function dye(body: Hero, tone: readonly number[]): void {
 export const sizeOn = (body: Pick<Hero, 'rig'>, name: string): number => LEADS.has(name) ? 1 : Math.max(.9, Math.min(1.1, body.rig.m.hk));
 
 /** the body's shoulders, collar and back at rest, in the head's space: long hair lies on them */
-export function shoulders(body: Hero, place: THREE.Vector3, size = 1): THREE.Mesh[] {
+export function shoulders(body: Pick<Hero, 'meshes'>, place: THREE.Vector3, size = 1): THREE.Mesh[] {
   return (body.meshes as THREE.Mesh[]).filter((m) => m.name === 'skin' || m.name === 'gear').map((m) => {
     const p = m.geometry.attributes.position, from = m.geometry.index!, index: number[] = [], top = m.name === 'gear' ? -.045 : -.13; // (a collar stands high at the nape, and hair hangs outside it)
+    const inside = (i: number) => {
+      const y = (p.getY(i) - place.y) / size;
+      return y < top && y > -.62;
+    };
     for (let i = 0; i < from.count; i += 3) {
-      const of = [0, 1, 2].map((k) => from.getX(i + k)), y = of.map((k) => (p.getY(k) - place.y) / size);
-      if (Math.max(...y) < top && Math.min(...y) > -.62) index.push(...of);
+      const a = from.getX(i), b = from.getX(i + 1), c = from.getX(i + 2);
+      if (inside(a) && inside(b) && inside(c)) index.push(a, b, c);
     }
     const g = new THREE.BufferGeometry().setAttribute('position', p).setIndex(index), one = new THREE.Mesh(g); one.position.copy(place).multiplyScalar(-1 / size); one.scale.setScalar(1 / size); return one;
   });

@@ -12,21 +12,34 @@ export class Ground {
   /** and of a chest, for a braid that comes forward over the shoulder */
   static before(meshes: THREE.Mesh[], cell = .005): Ground { return Ground.turned(meshes, cell, CHEST); }
   private static turned(meshes: THREE.Mesh[], cell: number, way: THREE.Matrix4): Ground {
-    const g = Ground.under(meshes.map((m) => { m.updateMatrix(); return new THREE.Mesh(m.geometry.clone().applyMatrix4(m.matrix).applyMatrix4(way)); }), cell); g.way = way; g.home = way.clone().invert(); return g;
+    const g = Ground.field(meshes, cell, 2, way); g.way = way; g.home = way.clone().invert(); return g;
   }
   private way: THREE.Matrix4 | null = null; private home: THREE.Matrix4 | null = null;
   /** as `lift`, for a field made by `behind` or `before` */
   push(p: THREE.Vector3, radius: number): boolean { p.applyMatrix4(this.way!); const hit = this.lift(p, radius); p.applyMatrix4(this.home!); return hit; }
   /** `meshes` stand in the space of the body; `past`: how many cells further than its edge the cloth is carried */
-  static under(meshes: THREE.Mesh[], cell = .005, past = 2): Ground {
+  static under(meshes: THREE.Mesh[], cell = .005, past = 2): Ground { return Ground.field(meshes, cell, past); }
+  private static field(meshes: THREE.Mesh[], cell: number, past: number, way?: THREE.Matrix4): Ground {
     const g = new Ground(-.36, -.34, Math.ceil(.72 / cell), Math.ceil(.64 / cell), cell), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), C = cell;
     for (const m of meshes) {
-      const p = m.geometry.attributes.position, index = m.geometry.index!; m.updateMatrix();
+      const index = m.geometry.index!; if (!index.count) continue;
+      m.updateMatrix();
+      let p = m.geometry.attributes.position;
+      if (way) {
+        // Keep both transforms at the precision of the sewn positions. A
+        // second mesh, index and all its other attributes would be wasted.
+        p = 'isInterleavedBufferAttribute' in p ? p.clone({}) : p.clone();
+        p.applyMatrix4(m.matrix).applyMatrix4(way);
+      }
       for (let i = 0; i < index.count; i += 3) {
-        a.fromBufferAttribute(p, index.getX(i)).applyMatrix4(m.matrix); b.fromBufferAttribute(p, index.getX(i + 1)).applyMatrix4(m.matrix); c.fromBufferAttribute(p, index.getX(i + 2)).applyMatrix4(m.matrix);
+        a.fromBufferAttribute(p, index.getX(i)); b.fromBufferAttribute(p, index.getX(i + 1)); c.fromBufferAttribute(p, index.getX(i + 2));
+        if (!way) { a.applyMatrix4(m.matrix); b.applyMatrix4(m.matrix); c.applyMatrix4(m.matrix); }
         const area = (b.x - a.x) * (c.z - a.z) - (c.x - a.x) * (b.z - a.z); if (Math.abs(area) < 1e-12) continue;
-        const from = (v: number, o: number): number => Math.max(0, Math.ceil((v - o) / C)), to = (v: number, o: number, n: number): number => Math.min(n - 1, Math.floor((v - o) / C));
-        for (let k = from(Math.min(a.z, b.z, c.z), g.z0); k <= to(Math.max(a.z, b.z, c.z), g.z0, g.deep); k++) for (let j = from(Math.min(a.x, b.x, c.x), g.x0); j <= to(Math.max(a.x, b.x, c.x), g.x0, g.wide); j++) {
+        const left = Math.max(0, Math.ceil((Math.min(a.x, b.x, c.x) - g.x0) / C));
+        const right = Math.min(g.wide - 1, Math.floor((Math.max(a.x, b.x, c.x) - g.x0) / C));
+        const top = Math.max(0, Math.ceil((Math.min(a.z, b.z, c.z) - g.z0) / C));
+        const bottom = Math.min(g.deep - 1, Math.floor((Math.max(a.z, b.z, c.z) - g.z0) / C));
+        for (let k = top; k <= bottom; k++) for (let j = left; j <= right; j++) {
           const x = g.x0 + j * C, z = g.z0 + k * C, v = ((x - a.x) * (c.z - a.z) - (c.x - a.x) * (z - a.z)) / area, w = ((b.x - a.x) * (z - a.z) - (x - a.x) * (b.z - a.z)) / area;
           if (v < -1e-6 || w < -1e-6 || v + w > 1 + 1e-6) continue;
           const at = k * g.wide + j; g.high[at] = Math.max(g.high[at], a.y + (b.y - a.y) * v + (c.y - a.y) * w);
@@ -34,11 +47,13 @@ export class Ground {
       }
     }
     // carry the edge of the cloth a few cells further, so that no height is ever mixed with "nothing here"
+    if (past <= 0) return g;
+    const was = new Float32Array(g.high.length);
     for (let r = 0; r < past; r++) {
-      const was = g.high.slice();
+      was.set(g.high);
       for (let k = 1; k < g.deep - 1; k++) for (let j = 1; j < g.wide - 1; j++) {
         const at = k * g.wide + j; if (was[at] > -8) continue;
-        for (const q of [at - 1, at + 1, at - g.wide, at + g.wide]) g.high[at] = Math.max(g.high[at], was[q]);
+        g.high[at] = Math.max(was[at], was[at - 1], was[at + 1], was[at - g.wide], was[at + g.wide]);
       }
     }
     return g;
