@@ -1,4 +1,5 @@
 // Things rooms have that no list of furniture has: a window with the street's light in it, and what only a tailor has. A card names them like any other thing (`it: windowOf(...)`).
+import { clips, cord } from './pegs';
 import { robe } from '../../look/doors/insides';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { BARE, BLACK, BRASS, CLOTHS, PAPER, RED_WOOD, STEEL, WOOD, between, cloth, dye, dyed, hung, plain, turned, type RGB } from '../../look/things/make';
@@ -52,8 +53,8 @@ export const foot = (wide: number, deep: number, high: number): Look => own('low
 });
 /** photographs drying on a string, each held by a peg */
 export const drying = (wide: number, seed = 0): Look => own('photographs on a string', [wide, 0.06, 0.3], (s, r: () => number) => {
-  const w = wide / 2, sag = (x: number): number => 0.27 - 0.05 * (1 - (x / w) ** 2); s.tube(Array.from({ length: 13 }, (_, i) => { const x = -w + wide * i / 12; return [x, sag(x), 0] as V3; }), 0.0016, BLACK, 5);
-  for (let x = -w + 0.12, i = seed; x < w - 0.06; x += 0.19, i++) { const y = sag(x), tilt = between(r, -5, 5); s.at([x, y, 0], tilt * 2, () => { const h = 0.17, a = 0.062; s.box([-a, -h, -0.001], [a, -0.008, 0.001], plain([0.62, 0.6, 0.55])); const z = 0.0016, q = (x0: number, y0: number, x1: number, y1: number, g: number, up = 0): void => { s.quad([x0, y0, z + up], [x1, y0, z + up], [x1, y1, z + up], [x0, y1, z + up], plain([g, g, g * 0.95])); }; q(-a + 0.007, -h + 0.007, a - 0.007, -0.015, 0.3 + i % 3 * 0.06); /* (always a door, and somebody before it) */ q(-0.026, -h + 0.02, 0.026, -0.05, 0.08, 0.0004); const n = 1 + (i * 7) % 3; for (let k = 0; k < n; k++) { const at = (k - (n - 1) / 2) * 0.026; q(at - 0.009, -h + 0.014, at + 0.009, -0.098 + (k + i) % 2 * 0.012, 0.16 + (k + i) % 3 * 0.16, 0.0008); q(at - 0.005, -0.096 + (k + i) % 2 * 0.012, at + 0.005, -0.082 + (k + i) % 2 * 0.012, 0.5, 0.0008); } s.box([-0.005, -0.02, -0.006], [0.005, 0.012, 0.006], BARE, { bevel: 0.002 }); }); }
+  s.tube(Array.from({ length: 13 }, (_, i) => { const x = -wide / 2 + wide * i / 12; return [x, cord(wide, x), 0] as V3; }), 0.0016, BLACK, 5);
+  for (const [index, { x, y, turn }] of clips(wide, r).entries()) { const i = seed + index; s.at([x, y, 0], turn, () => { const h = 0.17, a = 0.062; s.box([-a, -h, -0.001], [a, -0.008, 0.001], plain([0.62, 0.6, 0.55])); const z = 0.0016, q = (x0: number, y0: number, x1: number, y1: number, g: number, up = 0): void => { s.quad([x0, y0, z + up], [x1, y0, z + up], [x1, y1, z + up], [x0, y1, z + up], plain([g, g, g * 0.95])); }; q(-a + 0.007, -h + 0.007, a - 0.007, -0.015, 0.3 + i % 3 * 0.06); /* (always a door, and somebody before it) */ q(-0.026, -h + 0.02, 0.026, -0.05, 0.08, 0.0004); const n = 1 + (i * 7) % 3; for (let k = 0; k < n; k++) { const at = (k - (n - 1) / 2) * 0.026; q(at - 0.009, -h + 0.014, at + 0.009, -0.098 + (k + i) % 2 * 0.012, 0.16 + (k + i) % 3 * 0.16, 0.0008); q(at - 0.005, -0.096 + (k + i) % 2 * 0.012, at + 0.005, -0.082 + (k + i) % 2 * 0.012, 0.5, 0.0008); } s.box([-0.005, -0.02, -0.006], [0.005, 0.012, 0.006], BARE, { bevel: 0.002 }); }); }
 });
 /** cages for crickets on hooks under a shelf of wood, some with a cloth over them */
 export const cages = (wide: number): Look => own('cricket cages on hooks', [wide, 0.2, 0.42], (s, r: () => number) => {

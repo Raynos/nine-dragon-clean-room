@@ -4,6 +4,7 @@ import type { Vec } from '../../core/hook';
 import type { BoxCol } from '../../core/physics';
 import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { dice } from '../../look/stand/street';
+import { clips, type Peg } from './pegs';
 import { LOOKS, seedOf, sizeOf } from '../../look/things/all';
 import { Boxes } from '../../look/light/boxes';
 import { roundOf } from '../../look/light/round';
@@ -59,7 +60,21 @@ export function draws(c: RoomCard, s: Shape, part: Side | 'middle', on = ON): vo
 export const stands = (p: Piece): boolean => !p.thin && !p.up;
 /** it is drawn by itself, so that it can go out of the lens's way: what stands, and a shelf that comes 0.3 m out of the wall */
 export const alone = (p: Piece): boolean => stands(p) || (!!p.up && sizeOf(lookOf(p.it))[1] > 0.3);
-export function thing(c: RoomCard, s: Shape, i: number): void { const p = c.pieces[i]!, l = lookOf(p.it); s.at([p.at[0], p.up ?? 0, p.at[1]], p.turn ?? 0, () => { l.draw(s, dice(p.seed ?? seedOf(`${c.id} ${i}`)), sizeOf(l)); }); }
+const pieceDice = (c: RoomCard, i: number) => dice(c.pieces[i]!.seed ?? seedOf(`${c.id} ${i}`));
+export function thing(c: RoomCard, s: Shape, i: number): void { const p = c.pieces[i]!, l = lookOf(p.it); s.at([p.at[0], p.up ?? 0, p.at[1]], p.turn ?? 0, () => { l.draw(s, pieceDice(c, i), sizeOf(l)); }); }
+
+/** Hang the newest first, nearest the room's centre. Leave the other portraits alone. */
+export function dryingLine(card: RoomCard): { piece: Piece; pegs: Peg[] } | null {
+  const i = card.pieces.findIndex(p => p.prints);
+  if (i < 0) return null;
+  const piece = card.pieces[i]!, [wide] = sizeOf(lookOf(piece.it));
+  const yaw = (piece.turn ?? 0) * Math.PI / 180;
+  const pegs = clips(wide, pieceDice(card, i)).map(({x, y, turn}) => ({
+    x: piece.at[0] + x * Math.cos(yaw), z: piece.at[1] - x * Math.sin(yaw),
+    y: (piece.up ?? 0) + y, yaw: yaw + turn * Math.PI / 180,
+  })).sort((a, b) => Math.abs(a.x) - Math.abs(b.x));
+  return { piece, pegs };
+}
 /** is that thing in the lens's face, or between it and him? Both in the room's own metres */
 export function before(p: Piece, eye: Vec, him: Vec): boolean {
   const [hx, hz] = halves(p), up = p.up ?? 0, h = up + sizeOf(lookOf(p.it))[2], lo = [p.at[0] - hx - 0.12, up && up - 0.1, p.at[1] - hz - 0.12], hi = [p.at[0] + hx + 0.12, h + 0.1, p.at[1] + hz + 0.12], a = [eye.x, eye.y, eye.z], d = [him.x - eye.x, him.y - eye.y, him.z - eye.z]; let t0 = 0, t1 = 0.85;

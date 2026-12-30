@@ -19,7 +19,7 @@ export const indoors: readonly RoomCard[] = [
     lamps: [{ at: [0.1, 1.9, -0.5], colour: RED, power: 9 }, { at: [0, 2.2, 0.4], colour: RED, power: 5, bare: true }, { at: [-1.2, 1.2, 1], colour: RED, power: 2.4, bare: true }],
     pieces: [
       { it: 'steel kitchen table', at: [0, -0.85] }, { it: 'enamel sink on pipe legs', at: [1.35, -0.2], turn: -90 }, { it: 'steel angle shelf', at: [-1.55, -0.6], turn: 90 }, { it: 'bottle crate', at: [-1.45, 0.75], turn: 90 }, { it: 'round steel stool', at: [1.1, 0.95] },
-      { it: drying(3.2), at: [0, -1.35], up: 1.72 }, { it: drying(2.8, 4), at: [0.1, -0.35], up: 1.95 }, { it: 'bottles and a glass', at: [-0.55, -1], up: 0.9 }, { it: 'alarm clock', at: [0.55, -1.05], up: 0.9 },
+      { it: drying(3.2), at: [0, -1.35], up: 1.72 }, { it: drying(2.8, 4), at: [0.1, -0.35], up: 1.95, prints: true }, { it: 'bottles and a glass', at: [-0.55, -1], up: 0.9 }, { it: 'alarm clock', at: [0.55, -1.05], up: 0.9 },
     ],
     lives: [{ at: [0.95, -1.25], turn: -50, does: 'stand', pose: 'over', voice: 'shop', seed: 55 }],
     does: [

@@ -110,12 +110,13 @@ export const bath: Hands = {
   },
   begins(r) {
     let k = 0, lean = 0, was = 0, rock = 0, up = 0, t = 0; const slow = between(r, 0.85, 1.15);
+    const print = { paper: null as Object3D | null, get exposure() { return k; } };
     return {
-      get done() { return up >= 1; }, count: null, word: 'Take it out',
+      print, get done() { return up >= 1; }, count: null, word: 'Take it out',
       get says() { return k < 0.5 ? '“Too soon. They look like steam.” She hangs it up all the same.' : k > 0.82 ? '“Too long. That is a photograph of the night.”' : '“There they are. Three of them, and the door was still blue.”'; },
       tick(dt, n) { t += dt; if (up > 0) { up = Math.min(1, up + dt / 0.8); return null; } lean = near(lean, n.x, dt, 8); rock = near(rock, Math.min(1, Math.abs(lean - was) / Math.max(dt, 1e-3) / 2.2), dt, 3); was = lean; k = Math.min(1, k + dt * (0.012 + 0.085 * rock) * slow); if (n.press) { up = 0.01; return 'splash'; } return null; },
       wise: (): Now => (k > 0.68 ? { ...STILL, press: true, held: true } : { ...STILL, x: Math.sign(Math.sin(t * 5)) }),
-      shows(part, now) { put(part('tray'), 0, 0, 0).rotation.z = -lean * 0.09; const on = Math.min(STEPS - 1, Math.round(k * (STEPS - 1))); for (let i = 0; i < STEPS; i++) { const o = put(part(`print ${i}`), -lean * 0.012, 0.012 + up * 0.17, up * 0.05); o.visible = i === on; o.rotation.set(up * 0.75, Math.sin(now * 0.9) * 0.01, -lean * 0.09); } put(part('tongs'), 0.02, 0.016 + up * 0.17, 0.12 + up * 0.06).rotation.x = up * 0.4; },
+      shows(part, now) { put(part('tray'), 0, 0, 0).rotation.z = -lean * 0.09; const on = Math.min(STEPS - 1, Math.round(k * (STEPS - 1))); for (let i = 0; i < STEPS; i++) { const o = put(part(`print ${i}`), -lean * 0.012, 0.012 + up * 0.17, up * 0.05); o.visible = i === on; if (o.visible) print.paper = o; o.rotation.set(up * 0.75, Math.sin(now * 0.9) * 0.01, -lean * 0.09); } put(part('tongs'), 0.02, 0.016 + up * 0.17, 0.12 + up * 0.06).rotation.x = up * 0.4; },
     };
   },
 };

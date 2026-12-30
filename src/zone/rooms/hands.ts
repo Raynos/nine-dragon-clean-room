@@ -15,6 +15,8 @@ export const STILL: Now = { x: 0, y: 0, held: false, press: false };
 /** One time of it, from the start to the end: rules only, nothing of the page. */
 export interface Round {
   readonly done: boolean;
+  /** When a sheet is in the developer, this is the visible surface to print on. */
+  readonly print?: { readonly paper: THREE.Object3D | null; readonly exposure: number };
   /** in the corner: 'Parcels 1 of 3' */ readonly count: string | null;
   /** what the button does now; null: nothing, so it lets go */ readonly word: string | null; /** ... and it is to be held; 0 to 1: how far that is */ readonly far?: number;
   /** gives the sound of what just happened */ tick(dt: number, n: Now): string | null;
