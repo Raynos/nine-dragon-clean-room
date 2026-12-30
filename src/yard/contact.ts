@@ -5,7 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Footfall } from '../audio/body-sounds';
 import type { Vec } from '../core/hook';
 import type { Fight } from '../combat/fight';
-import { cuts } from '../combat/hurt';
+import { cuts, type Reaction } from '../combat/hurt';
 import { struckSurface } from '../combat/impact';
 import { Deck } from '../move/deck';
 import { Bits } from './effects';
@@ -19,10 +19,12 @@ export class Contact {
   readonly group = new THREE.Group();
   readonly bits = new Bits();
   deck: Deck | null = null;
+  /** Water held by the moving surface, from the same source as boot sounds. */
+  water?: (at: Vec, deck: Deck) => number;
   /** the lamp of the flash, for a place that wants it in its scene before anybody fights there: one lamp more, and three.js writes every shader of the scene again */ static lamp(): THREE.PointLight { return new THREE.PointLight(0xffd9a0, 0, FAR, 2); }
   private age = GLOW;
   private peak = 0;
-  private clang: { at: Vec; dx: number; dz: number; floor: number } | null = null;
+  private clang: { at: Vec; dx: number; dz: number; floor: number; roof?: Deck } | null = null;
   private readonly flying: Flying; private readonly fire: Fire;
   /** `light`: Contact.lamp(), which stands in the scene already */
   constructor(fight: Fight, private readonly light: THREE.PointLight = Contact.lamp()) {
@@ -67,22 +69,23 @@ export class Contact {
         // the estimate only if no better contact arrives in this picture.
         case 'clang': {
           const s = Math.sin(hero.facing), c = Math.cos(hero.facing);
-          this.clang = { at: { x: me.x + s * .8, y: me.y + 1.2, z: me.z + c * .8 }, dx: -s, dz: -c, floor: me.y };
+          const roof = this.deck?.on(me) ? this.deck : undefined;
+          this.clang = { at: { x: me.x + s * .8, y: me.y + 1.2, z: me.z + c * .8 }, dx: -s, dz: -c, floor: me.y, roof };
           break;
         }
         case 'hurt': {
           // from the side the blow came in on, thrown the way it was going
           const at = { x: me.x - e.dx * 0.22, y: me.y + 1.2, z: me.z - e.dz * 0.22 };
-          if (cuts(e.tell)) bits.blood(at, e.dx, e.dz, e.how === 'down' ? 18 : e.how === 'stagger' ? 10 : 5, me.y);
-          if (e.how === 'down') bits.dust(me, 14); else if (e.how === 'stagger') bits.dust(me, 4);
+          const roof = this.recoil(me, e.how, e.dx, e.dz);
+          if (cuts(e.tell)) bits.blood(at, e.dx, e.dz, e.how === 'down' ? 18 : e.how === 'stagger' ? 10 : 5, me.y, roof);
           break;
         }
         // (what sort of place it was says what flies: src/kit/hazards.ts)
         case 'scathed': {
           const at = { x: me.x - e.dx * 0.25, y: me.y + (e.what === 'row' || e.what === 'plate' ? 0.1 : 1.1), z: me.z - e.dz * 0.25 };
-          if (e.what === 'row') { bits.sparks(at, e.dx * 0.5, e.dz * 0.5, 26, me.y); this.flash(at, 2); }
-          else if (e.what === 'glass') bits.blood(at, e.dx, e.dz, 7, me.y);
-          if (e.how !== 'flinch') bits.dust(me, e.how === 'down' ? 14 : 4);
+          const roof = this.recoil(me, e.how, e.dx, e.dz);
+          if (e.what === 'row') { bits.sparks(at, e.dx * 0.5, e.dz * 0.5, 26, me.y, roof); this.flash(at, 2); }
+          else if (e.what === 'glass') bits.blood(at, e.dx, e.dz, 7, me.y, roof);
           break;
         }
         // On the car, actual planted feet displace water. A sword
@@ -91,6 +94,18 @@ export class Contact {
       }
     });
   }
+  /** The feet displace water sideways as the blow drives him back. A
+   *  cut can fall on the metal even when the man is off his feet. */
+  private recoil(me: Vec, how: Reaction, dx: number, dz: number): Deck | undefined {
+    const roof = this.deck?.on(me) ? this.deck : undefined;
+    if (how === 'flinch') return roof;
+    if (!roof) this.bits.dust(me, how === 'down' ? 14 : 4);
+    else {
+      const at = roof.surface(me);
+      if (at) this.bits.splash(at, Math.atan2(dx, dz), (this.water?.(at, roof) ?? 0) * (how === 'down' ? .81 : .43), roof);
+    }
+    return roof;
+  }
   /** A mission can keep the car running while he walks on the platform.
    *  Only a sole supported by the roof should leave a mark moving with it. */
   step(e: Footfall): void {
@@ -98,7 +113,7 @@ export class Contact {
     if (!e.wet || !deck) return;
     const at = deck.surface(e.pos);
     if (!at) return;
-    const k = e.strength * (e.landing ? .9 : .48);
+    const k = e.strength * (e.landing ? .9 : .48) * (this.water?.(at, deck) ?? 1);
     this.bits.splash(at, e.facing, k, deck, e.landing ? undefined : e.side);
   }
   /** once, when it stands in the scene: `dark` is the page's picture (look/dark.ts), `more` whatever else of a fight one sees through */
@@ -112,8 +127,8 @@ export class Contact {
   /** `dt` seconds of the game: the air is not held when the two of them are */
   update(dt: number): void {
     if (this.clang) {
-      const { at, dx, dz, floor } = this.clang;
-      this.bits.sparks(at, dx, dz, 12, floor);
+      const { at, dx, dz, floor, roof } = this.clang;
+      this.bits.sparks(at, dx, dz, 12, floor, roof);
       this.flash(at, .7);
       this.clang = null;
     }

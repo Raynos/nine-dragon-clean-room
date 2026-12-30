@@ -139,6 +139,7 @@ export class OneGame implements PlayedGame {
   get light(): Scenery['light'] { return this.view.light; }
   movingDeck(deck: Deck | null): void {
     this.contact.deck = deck;
+    this.contact.water = deck ? surfaceWater : undefined;
     this.sounds.onDeckStep = deck ? step => this.contact.step(step) : undefined;
   }
   private head: Worn | null = null;

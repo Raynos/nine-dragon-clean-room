@@ -92,6 +92,35 @@ it('a cut across a breastplate raises fewer and shorter marks than a cut through
   expect(tick(.3)).toBeGreaterThan(0);
 });
 
+it('a hard knock on the car displaces only the water underfoot, and a cut travels with that panel', async () => {
+  const { fight, marks, tick, guard, man } = await stage();
+  const pose = { x: 0, y: 47.1, z: 0, rot: turn('y', 0), yaw: 0 };
+  marks.deck = new Deck({ cars: [{ pose }] } as unknown as Ride, 0, 2.9, 2.6, 7.5);
+  let wet = 0;
+  marks.water = () => wet;
+  const strike = (foe: typeof guard) => {
+    const tell = { id: 1, foe, attack: foe.kind.attacks[0], at: foe.pos, yaw: 0, t0: 0, strikeAt: 1, flying: 0,
+      spot: null, to: null, locked: true, struck: true, cancelled: false, done: true };
+    fight.emit({ type: 'hurt', tell, how: 'stagger', dx: 0, dz: 1, amount: 12, hp: 88 });
+    return tick(.035);
+  };
+  expect(strike(guard)).toBe(0);
+  wet = .33;
+  const light = strike(guard);
+  expect(light).toBeGreaterThan(0);
+  expect(tick(.78)).toBe(0);
+  wet = .93;
+  expect(strike(guard)).toBeGreaterThan(light);
+  expect(tick(.78)).toBe(0);
+  wet = 0;
+  expect(strike(man)).toBeGreaterThan(0);
+  marks.deck = null; // The player has left. The cut stays on this roof.
+  pose.x = 6;
+  const n = tick(.1);
+  expect(n).toBeGreaterThan(0);
+  for (let i = 0; i < n; i++) expect(marks.bits.mesh.instanceMatrix.array[16 * i + 12]).toBeGreaterThan(5.5);
+});
+
 it('a single stopped cut produces one shower at the weapon and an identical pulse at 30 and 120 Hz', async () => {
   const sample = async (fps: number) => {
     const { fight, hit, tick, guard, lamp } = await stage();
