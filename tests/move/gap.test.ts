@@ -38,6 +38,42 @@ async function apart() {
   return c;
 }
 
+it('springs from the roof before the line goes taut, clearing the rails on both crossings', async () => {
+  const c = await cars();
+  c.go(1); c.gap.brake(); c.go(20, 0, 0, () => c.gap.state === 'stands');
+  c.fight.shield = true;
+  c.go(1.2, 1, 0, () => c.on().x > 1.6); c.go(.3);
+  const across = (from: typeof c.on, to: typeof c.there) => {
+    expect(c.hero.hook?.id).toMatch(/lamp/);
+    const rail = CABLE_CAR.hx - .06;
+    const start = from().x;
+    c.tap('grapple');
+    c.go(.1);
+    expect(from().x).toBeCloseTo(start, 1);
+    expect(from().y - roof).toBeGreaterThan(.72);
+    let peak = 0, leaving = 0, entering = 0, landed = false;
+    for (let tick = 0; tick < 75; tick++) {
+      c.go(M.tick);
+      peak = Math.max(peak, from().y - roof);
+      if (!leaving && from().x >= rail) leaving = from().y - roof;
+      if (!entering && to().x <= rail) entering = to().y - roof;
+      expect(c.hero.speed).toBeLessThanOrEqual(M.topSpeed + .001);
+      if (c.hero.grounded) { landed = true; break; }
+    }
+    expect(leaving).toBeGreaterThan(1.13);
+    expect(entering).toBeGreaterThan(1.13);
+    expect(peak).toBeLessThan(2.2);
+    expect(landed).toBe(true);
+    expect(to().x).toBeLessThan(CABLE_CAR.hx - .6);
+    expect(to().y).toBeCloseTo(roof, 1);
+  };
+  across(c.on, c.there);
+  c.go(1); c.gap.guard!.hurl(22, 0, 4);
+  c.go(4, 0, 0, () => c.gap.guardDown); c.go(.5);
+  c.go(.12, -1); c.go(.24);
+  across(c.there, c.on);
+});
+
 describe('out of the hatch', () => {
   it.each(['one jump', 'two jumps'])('from the floor of the car on to its roof, by %s and the edge; and the hatch holds him', async (how) => {
     const c = await cars(true); c.go(1); expect(c.hero.grounded).toBe(true); expect(c.on().y).toBeLessThan(0.1);

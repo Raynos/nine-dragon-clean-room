@@ -14,6 +14,7 @@ import { menOf, Room } from './room';
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): BoxCol => ({ x, y, z, hx, hy, hz });
 /** half its width and length, and the height of its roof over its floor (m) */
 export const CABLE_CAR = { hx: 2.6, hz: 7.5, roof: 2.9 } as const;
+export const ROOF_RAIL = 1.1;
 /** A big cable car: a cabin with an open doorway each side, and a flat roof to fight on. The hanger stands at the side, clear of the roof. */
 export function cableCar(): CarShape {
   const { hx, hz, roof } = CABLE_CAR, t = 0.1, door = 1.3, side = (hz - door) / 2;
@@ -57,11 +58,11 @@ export const cableLine = (id: string, corners: Vec[], stops: RideStop[]): RideSp
 });
 
 /** a hook point on a car: where its ring is and where he comes down, both in the car's own frame */
-export interface CarHook { id: string; car: number; at: Vec; land: Vec; /** as Anchor.reach */ reach?: number; /** it is there to take now. Left out: always */ on?: () => boolean }
+export interface CarHook { id: string; car: number; at: Vec; land: Vec; /** as Anchor.rail */ rail?: number; /** as Anchor.reach */ reach?: number; /** it is there to take now. Left out: always */ on?: () => boolean }
 /** Hook points that ride. The rope reads its ring every tick, so it is enough to keep the ring where the car is. */
 export class CarHooks {
   private readonly all: { h: CarHook; ride: Ride; a: Anchor }[] = [];
-  add(ride: Ride, hooks: readonly CarHook[]): void { for (const h of hooks) this.all.push({ h, ride, a: { id: h.id, ...h.at, land: { ...h.land }, ...(h.reach ? { reach: h.reach } : {}) } }); this.moved(); }
+  add(ride: Ride, hooks: readonly CarHook[]): void { for (const h of hooks) this.all.push({ h, ride, a: { id: h.id, ...h.at, land: { ...h.land }, ...(h.rail ? { rail: h.rail } : {}), ...(h.reach ? { reach: h.reach } : {}) } }); this.moved(); }
   /** they are his to use beside whatever else he can hook */
   give(hero: Mover): void { const more = hero.moreHooks; hero.moreHooks = (eye) => [...more(eye), ...this.near(eye, hero.hookReach)]; }
   near(p: Vec, r: number): Anchor[] { return this.all.filter(({ a, h }) => (!h.on || h.on()) && Math.hypot(a.x - p.x, a.y - p.y, a.z - p.z) < Math.max(r, h.reach ?? 0)).map((o) => o.a); }

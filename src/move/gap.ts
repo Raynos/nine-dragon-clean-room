@@ -13,7 +13,7 @@ import type { Foe } from '../foes/foe';
 import { send } from '../foes/kinds';
 import type { Nav, Way } from '../foes/nav';
 import { M } from '../metrics';
-import { cableLine, CABLE_CAR, CarHooks, openingCar, PLATFORM } from './cars';
+import { cableLine, CABLE_CAR, CarHooks, openingCar, PLATFORM, ROOF_RAIL } from './cars';
 import type { Climber } from './climber';
 import { clip, Deck, DeckFight } from './deck';
 import { findLip } from './feel-walls';
@@ -109,7 +109,7 @@ export class TwoCars {
     const { own, far, fight, hero } = o, { hooks } = this;
     this.own = new Deck(own, 0, roof); this.far = new Deck(far, 0, roof); this.farFight = new DeckFight(fight, this.far);
     this.bridge = new Bridge(this.own, this.far, () => this.plank !== null);
-    const lamp = (id: string, z: number, on: () => boolean) => ({ id, car: 0, at: { x: LAMPS.x, y: LAMPS.up, z }, land: { x: hx - 1.3, y: roof, z }, on });
+    const lamp = (id: string, z: number, on: () => boolean) => ({ id, car: 0, rail: ROOF_RAIL, at: { x: LAMPS.x, y: LAMPS.up, z }, land: { x: hx - 1.3, y: roof, z }, on });
     const back = () => this.state === 'apart' && !this.missing;
     hooks.add(far, LAMPS.far.map((z, i) => lamp(`far-lamp-${i}`, z, () => this.state === 'stands' && !this.plank && !this.over)));
     hooks.add(own, [...LAMPS.own.map((z, i) => lamp(`own-lamp-${i}`, z, () => back() || (this.state === 'stands' && this.over))),

@@ -67,7 +67,7 @@ export class Mover {
   /** eye to anchor: how far the hook reaches now */
   get hookReach(): number { return M.grappleRange; }
   /** the anchor the hero hangs on now */
-  zip: { a: Anchor; t: number; speed: number; stuck: number } | null = null;
+  zip: { a: Anchor; t: number; speed: number; stuck: number; spring?: boolean } | null = null;
   readonly cap: Capsule;
   /** holds that are not built into the place (foes): the same rule picks among these and the anchors */
   moreHooks: (eye: Vec) => readonly Anchor[] = () => [];
@@ -127,7 +127,11 @@ export class Mover {
   hookTo(a: Anchor): void {
     if (this.canHook && !this.canHook(a)) return;
     this.pendingHook = null;
-    this.zip = { a, t: 0, speed: M.zipSpeed, stuck: 0 };
+    // A standing throw across two guarded roofs begins with a jump in
+    // place. An airborne resumption cannot buy another jump.
+    const spring = !!a.rail && this.grounded && Math.abs(a.land.y - this.pos.y) < .4;
+    this.zip = { a, t: 0, speed: M.zipSpeed, stuck: 0, spring };
+    if (spring) this.setVel(0, M.jumpSpeed, 0);
     this.facing = Math.atan2(a.x - this.pos.x, a.z - this.pos.z);
     this.hook = null;
     this.grounded = false;
@@ -358,15 +362,24 @@ export class Mover {
   protected tickZip(c: Controls): void {
     const z = this.zip!, v = this.vel, eye = this.eye;
     z.t += DT;
-    if (z.t < M.grappleWindup) { const k = Math.exp(-6 * DT); this.setVel(v.x * k, v.y * k - 6 * DT, v.z * k); return; }
-    const dx = z.a.x - eye.x, dy = z.a.y - eye.y, dz = z.a.z - eye.z, d = Math.hypot(dx, dy, dz);
+    if (z.t < M.grappleWindup) {
+      if (z.spring) v.y -= M.gravityUp * DT;
+      else { const k = Math.exp(-6 * DT); this.setVel(v.x * k, v.y * k - 6 * DT, v.z * k); }
+      return;
+    }
+    // The rope pulls at his extended arm. Coming to a lamp he has to
+    // swing the feet above the rail before the short vault onto the roof.
+    const dx = z.a.x - eye.x, dz = z.a.z - eye.z;
+    const dy = z.a.rail ? z.a.land.y + z.a.rail + .2 - this.pos.y : z.a.y - eye.y;
+    const d = Math.hypot(dx, dy, dz);
     if (d <= M.hookArrive) return this.startVault(z.a);
     // let go early, or the rope is caught on something
     if ((c.consume('jump') && z.t > 0.2) || z.stuck > 0.22 || z.t > 2) return this.cutLine();
     z.speed = Math.min(M.topSpeed, z.speed + M.zipAccel * DT);
     // never past the anchor in one tick
     const s = Math.min(z.speed, d / DT);
-    this.setVel((dx / d) * s, (dy / d) * s, (dz / d) * s);
+    const pull = (dy / d) * s;
+    this.setVel((dx / d) * s, z.spring ? Math.max(v.y - M.gravityUp * DT, pull) : pull, (dz / d) * s);
   }
   protected endHook(st: MoveState): void {
     this.zip = null;

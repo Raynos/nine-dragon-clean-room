@@ -9,12 +9,12 @@ import type { Vec } from '../../core/hook';
 import { G_EDGE, groups, type Physics } from '../../core/physics';
 import { Shape, type V3 } from '../../look/parts/shape';
 import { M } from '../../metrics';
-import { CABLE_CAR } from '../../move/cars';
+import { CABLE_CAR, ROOF_RAIL } from '../../move/cars';
 import { PAINTS, type CableLook } from '../../rides/cable-look';
 
 const { hx, hz, roof } = CABLE_CAR;
 /** m: how high it is, and how far in from the roof's edge; the leaf, from where to where along the car (on the far side the same, turned round); s it takes to fold; and the open middle of both ends, where chains hang (half, m) */
-export const RAIL = { high: 1.1, in: .06, leaf: [.95, 3.95], folds: .45, chains: 1.75 } as const;
+export const RAIL = { high: ROOF_RAIL, in: .06, leaf: [.95, 3.95], folds: .45, chains: 1.75 } as const;
 const X = hx - RAIL.in, Z = hz - RAIL.in, CUT = .42, [L0, L1] = RAIL.leaf;
 /** a side of it: its middle, half its length and height, and which way the drop is. `leaf`: only while that one stands up */
 interface Side { x: number; z: number; hx: number; hz: number; nx: number; nz: number; leaf?: 0 | 1 }
