@@ -7,6 +7,7 @@ import type { GangRole } from '../../hero/gang';
 import type { Outfit, RGB } from '../../hero/garments';
 import type { Guard } from '../../hero/guard';
 import type { Hero } from '../../hero/hero';
+import { suspension } from './suspension';
 import { hardHat, pail } from './inspection';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
@@ -78,9 +79,9 @@ export function cutOn(body: Hero): THREE.Object3D {
 /** Ho's helmet, a size too big, a little over one ear. `lid.rotation` is his to push straight */
 export function lidOn(body: Hero): THREE.Object3D {
   const { id, m, restPos, restQ } = body.rig, k = m.hk, lid = new THREE.Group(), back = restQ[id.head].clone().invert(); lid.name = 'lid';
-  lid.add(hardHat(k));
-  const turn = new THREE.Group(); turn.add(lid); lid.rotation.set(0.1, 0, 0.13);
-  turn.position.set(0, m.headY + 0.1 * k, -0.008 * k).sub(restPos[id.head]).applyQuaternion(back); turn.quaternion.copy(back); body.bones[id.head].add(turn);
+  lid.add(hardHat(k), suspension(k));
+  const turn = new THREE.Group(); turn.add(lid); lid.rotation.set(.079, 0, .13);
+  turn.position.set(0, m.headY + .108 * k, -.008 * k).sub(restPos[id.head]).applyQuaternion(back); turn.quaternion.copy(back); body.bones[id.head].add(turn);
   return lid;
 }
 /** the helmet of a body that `worn` has dressed */
@@ -89,6 +90,10 @@ export const lidOf = (body: Hero): THREE.Object3D | undefined => body.bones[body
  *  brim, as long as a hand. `lid`: what `lidOn` gave, or the one he has on; the straw is a thing of its own, for whoever takes it out */
 export function strawIn(body: Hero, lid: THREE.Object3D | undefined = lidOf(body)): THREE.Object3D {
   if (!lid) throw new Error('straw: he has no helmet on');
+  // In the later inspection the adjustable band is lifted out to show
+  // the piece tucked behind the lining.
+  const cradle = lid.getObjectByName('suspension');
+  if (cradle) cradle.visible = false;
   const k = body.rig.m.hk, add = (on: THREE.Object3D, g: THREE.BufferGeometry, color: number, side: THREE.Side = THREE.FrontSide): THREE.Mesh => { const o = new THREE.Mesh(g, new THREE.MeshStandardNodeMaterial({ color, roughness: 0.92, side })); o.receiveShadow = true; on.add(o); return o; };
   add(lid, new THREE.SphereGeometry(0.1195 * k, 22, 12, 0, Math.PI * 2, 0, Math.PI * 0.53), 0x34322f, THREE.BackSide).scale.set(0.93, 1, 1.1);
   const band = add(lid, new THREE.CylinderGeometry(0.115 * k, 0.1175 * k, 0.034 * k, 26, 1, true), 0x5b4636, THREE.DoubleSide); band.scale.set(0.93, 1, 1.1); band.position.y = 0.008 * k;

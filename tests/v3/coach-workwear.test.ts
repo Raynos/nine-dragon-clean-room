@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
-import { bucketIn, HO, lidOn } from '../../src/foes/clips/crew';
+import { bucketIn, HO, lidOn, strawIn } from '../../src/foes/clips/crew';
 import { hardHat } from '../../src/foes/clips/inspection';
 import { helmetMark } from '../../src/foes/clips/helmet-mark';
 import { create } from '../../src/hero/hero';
@@ -28,6 +28,26 @@ it('forms Ho’s pail and helmet in the mesh and shares one close material while
   });
   expect(draws).toBeLessThanOrEqual(6);
   expect(triangles).toBeLessThan(11000);
+});
+
+it('fits the band inside the tilted shell without hiding the later reveal', () => {
+  const ho = create(HO.params, HO.seed, 'npc', { outfit: HO.outfit }), hat = lidOn(ho);
+  const ring = hat.getObjectByName('suspension') as THREE.Mesh;
+  const k = ho.rig.m.hk, p = ring.geometry.getAttribute('position');
+  expect(ring.visible).toBe(true);
+  let lugs = 0;
+  const v = new THREE.Vector3(), edge = (x: number, z: number) => Math.hypot(x / .93, z / 1.1);
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i).divideScalar(k);
+    expect(edge(v.x, v.z)).toBeLessThan(.135);
+    if (edge(v.x, v.z) > .128) lugs++;
+    const y = v.applyQuaternion(hat.quaternion).y + hat.parent!.position.y / k;
+    if (v.z > .05) expect(y).toBeGreaterThan(.052 + .018);
+  }
+  expect(lugs).toBeGreaterThanOrEqual(6 * 4);
+  const straw = strawIn(ho, hat);
+  expect(ring.visible).toBe(false);
+  expect(straw.parent).toBe(hat);
 });
 
 it('keeps Ho’s handwritten label above the brim, off the crown ribs and out of the pail texture', () => {
