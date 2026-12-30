@@ -4,6 +4,18 @@ import type { Game } from '../../pages/one/types';
 import { KiteDay } from '../../src/districts/dragon-gate/kite-day';
 import { keepSilk, type Silk } from '../../src/zone/neighbourhood/dragon-gate/silk';
 
+it('brings one quiet pair into the streamed square and releases its bamboo and paint on departure', async () => {
+  const { load } = await import('../../src/districts/dragon-gate/look');
+  const view = await load({ phone: true });
+  const mesh = view.things!.find(t => t.name === 'Dragon Gate, two swallows') as Mesh;
+  expect(mesh).toBeDefined();
+  expect(mesh.visible).toBe(false);
+  let disposed = 0;
+  mesh.geometry.addEventListener('dispose', () => disposed++);
+  view.end!();
+  expect(disposed).toBe(1);
+});
+
 function market() {
   const scene = new Scene(), taken: Silk[] = [], hung = new Set<Silk>();
   const sounds: string[] = [], sky: string[] = [];

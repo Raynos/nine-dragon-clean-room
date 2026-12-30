@@ -3,6 +3,8 @@ import { gateAt } from '../../zone/neighbourhood/dragon-gate/day';
 import { onShow } from '../../zone/neighbourhood/dragon-gate/show';
 import { Group, Mesh, Texture } from 'three/webgpu';
 import { clothMaterial, clothSheet } from '../../look/green/leaf-material';
+import { KiteDay } from './kite-day';
+import { Kites } from './kites';
 import { Wash } from './wash';
 import { turn } from '../../core/breath';
 import type { Vec } from '../../core/hook';
@@ -71,6 +73,8 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   // into the player's lens. The lower walk sees the rest of the school.
   const school = new Carp(phone, -2.34), pilot = lamps.length;
   const wishes = new WishLights(phone), sky = new SkyLights(phone);
+  const kites = new Kites(phone);
+  let flight: KiteDay | undefined;
   let field: ReturnType<typeof fromSky>;
   lamps.push({ at: [-3, 252, 110], colour: [1, .245, .065], power: 164, reach: 10, kind: 'lamp' });
   const banks = lamps.length;
@@ -105,6 +109,10 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       seeThrough(game.scene, sky.mesh.material, sky.smoke.mesh.material);
       const source = spill = new ClothLight(game.scene, game.fight.phys);
       const festival = sounds = new Festival((id, at) => game.sound(id, at));
+      const silk = flight = new KiteDay(game, {
+        caught: () => school.part(),
+        both: () => sky.flow.salute('return'),
+      });
       const lower = onShow(game.scene, {
         get lamp() {
           const p = wishes.points[0]!;
@@ -113,6 +121,8 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
         get ready() { return !wishes.flow.running; },
         get rising() { return wishes.flow.age < 14.4; },
         scatter: () => school.scatter(),
+        lines: () => silk.begin(),
+        fold: () => silk.end(),
         salute: bank => {
           if (bank === 'rise') school.part();
           sky.flow.salute(bank);
@@ -132,18 +142,23 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           visitor.vel = game.hero.vel;
           lifting = game.hero.st === 'glide' ? lifting + dt : 0;
           visitor.open = spread(lifting);
+          silk.tick(dt,visitor.open);
           dance.tick(dt);
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
         },
-        draw() { dance.draw(); }, stop() { hero = sounds = passing = rattle = shake = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { silk.end(); flight = undefined; hero = sounds = passing = rattle = shake = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
-    things: [school.mesh, wishes.mesh, sky.mesh, sky.smoke.mesh, ropes.mesh, shirts, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
+    things: [school.mesh, wishes.mesh, kites.mesh, sky.mesh, sky.smoke.mesh, ropes.mesh, shirts, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
     draw(dt, eye, covered) {
       draw(eye);
       const at = hero?.();
+      if (flight && !covered) {
+        flight.seat();
+        kites.draw(dt,flight.pair,eye,false);
+      } else kites.mesh.visible = false;
       ropes.draw(dt, eye, covered, passing, rattle);
       if (at && at.y < 247.5 && at.y > 233 && Math.abs(at.x - 1) < 11 && Math.abs(at.z - 114) < 11) lastPass = 2.5;
       if (!covered && lastPass > 0) {
@@ -159,7 +174,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       if (!covered) sounds?.draw(dt, eye, school.lamp, wishes.flow);
     },
     end() {
-      sky.dispose(); field?.end(); spill?.end(); school.dispose(); wishes.dispose(); ropes.dispose();
+      kites.dispose(); sky.dispose(); field?.end(); spill?.end(); school.dispose(); wishes.dispose(); ropes.dispose();
       wash.g.dispose(); shirts.material.dispose();
     },
   };
