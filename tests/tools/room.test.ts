@@ -199,13 +199,13 @@ it('lets a short test that has waited long go before every longer run, but not o
   runs[0].kill('SIGKILL'); expect(await until(() => isIn().length === 2)).toBe(true); expect(isIn()[1]).toBe('tests: quick');
 }, 150_000);
 
-it('lets mission 1 go first, then the join, then missions 2 to 6, then levels 1 to 6, then the checker and all others, whatever their kind', async () => {
+it('puts the city join ahead of mission 1, then missions 2 to 6, levels 1 to 6, the checker and all others', async () => {
   const a = start('a', 'strength', 8); expect(await until(() => isIn().length === 1)).toBe(true);
   for (const [name, kind, gb, more] of [['strong', 'strength', 6, {}], ['skins (L16i)', 'strength', 6, {}], ['the checker, films', 'types', 3, {}], ['test', 'types', 6, { L16: '1' }], ['L16 stills', 'pages', 6, {}], ['L16 M3 wall', 'strength', 6, {}], ['L16 M3 Kang\'s head', 'strength', 6, {}], ['L16 M2 Red Door', 'strength', 6, {}], ['fight', 'types', 6, { L16: 'L16 M6' }], ['L16 city page, 2 min', 'pages', 6, {}], ['join', 'strength', 6, {}], ['walk', 'pages', 6, { L16: 'L16 M1' }], ['film L16 M1', 'pages', 6, {}]] as const) {
     start(name, kind, gb, more); expect(await waits(`${name.replace(/[()]/g, '\\$&')}, process`)).toBe(true);
   }
   expect(await waits('mission 1 {2}film L16 M1')).toBe(true); expect(await waits('next city {2}join')).toBe(true);
-  expect([...list().matchAll(/^ {2}waits .* {2}(.+), process/gm)].map((m) => m[1])).toEqual(['L16 M1: walk', 'film L16 M1', 'join', 'L16 M2 Red Door', 'L16 M6: fight', 'L16 city page, 2 min', 'L16 M3 Kang\'s head', 'L16 M3 wall', 'L16: test', 'L16 stills', 'the checker, films', 'strong', 'skins (L16i)']);
+  expect([...list().matchAll(/^ {2}waits .* {2}(.+), process/gm)].map((m) => m[1])).toEqual(['join', 'L16 M1: walk', 'film L16 M1', 'L16 M2 Red Door', 'L16 M6: fight', 'L16 city page, 2 min', 'L16 M3 Kang\'s head', 'L16 M3 wall', 'L16: test', 'L16 stills', 'the checker, films', 'strong', 'skins (L16i)']);
   spawnSync('python3', ['-I', ROOM, 'first', '--pid', String(runs[5].pid), '--what', 'the lead said so'], { env: env() });
   a.kill('SIGKILL'); expect(await until(() => isIn().length === 2, 60)).toBe(true); expect(isIn()[1]).toBe('L16 stills');
 }, 150_000);

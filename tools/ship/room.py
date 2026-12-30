@@ -17,8 +17,8 @@ Whoever has waited ten minutes goes before all but the whole city and those with
 the smallest first (three at once
 while 30 wait and 6 GB are really free), unless somebody has waited 25 minutes or the whole city waits. The checker's oldest run (its
 name begins "the checker" or "tests: checker", 3 GB at most) stands before all but those put first by hand, one at a time. A test of under two
-minutes that has waited 20 stands next. Before the checker the join
-of the next city (its name is "join"). Before it whatever has "L16 M1" in its name (mission 1), behind it "L16 M2" to
+minutes that has waited 20 stands next. The open zone has priority over the join
+of the next city (its name is "join"). Behind the join come "L16 M1" (mission 1), "L16 M2" to
 "L16 M6" (the other missions) and "L16 city page" (the grey city for the owner), then other runs with "L16" (levels 1 to 6); L16='L16 M1' or L16=1 in front of a command writes that there.
 Among the missions 2 to 6 pages and tests go first, with the New Tower's core and the Red Door, then heads, then all other strength runs.
 Pages go turn and turn about: after each one of mission 1 the oldest of the missions 2 to 6 (one per mission at a time), and never more than
@@ -263,7 +263,7 @@ def city_now(at):
 
 
 def marked(one):
-    """what the lead's day needs, by its name: 'L16 M1' (mission 1) goes before all, behind the join 'L16 M2' to 'L16 M6' and 'L16 city page', then 'L16' (levels 1 to 6).
+    """what the lead's day needs, by its name: 'L16 M1' (mission 1) follows the city join, ahead of 'L16 M2' to 'L16 M6' and 'L16 city page', then 'L16' (levels 1 to 6).
     L16='L16 M1' or L16=1 in front of a command writes it there. The rows L16a, L16b ... are the faces' and mean nothing here."""
     if of(one) == 'pages' and re.search(r'\bZONE\b|\b[Oo]pen zone\b|\b[Dd]istrict\b|\([OD]\d+\)', one['what']): return 'zone'     # the open zone in the main game, before the missions (the owner, 22 December 15:38)
     if zonework(one): return 'zonework'
@@ -300,7 +300,7 @@ def brief(at, one):
     return not took or took[-1] < 120
 
 
-MARKS = {'zone': (-4.5, 'the open zone'), 'join': (-4.3, 'needed for the join of 16:30'), 'zonework': (-4.5, 'the open zone, one heavy run at a time'), 'joinlater': (-3.9, 'for the join'), 'm1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-1) and the checker (0), and what list says
+MARKS = {'zone': (-4.5, 'the open zone'), 'join': (-4.3, 'needed for the join of 16:30'), 'zonework': (-4.5, 'the open zone, one heavy run at a time'), 'joinlater': (-3.9, 'for the join'), 'm1': (-3, 'mission 1'), 'm2-6': (-.9, 'missions 2 to 6, city page'), 'l16': (-.5, 'levels 1 to 6')}      # where they stand beside the join (-4.35) and the checker (0), and what list says
 
 
 def ones(one): return of(one) == 'pages' and marked(one) == 'm1'
