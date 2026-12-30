@@ -190,12 +190,15 @@ export class Dress {
     }
     if (this.seconds >= this.tended) { this.tended = this.seconds + 1; this.tends(eye); }
     if (!this.busy && !this.city.covered() && !(this.city.phone && this.city.late?.())) { const next = this.next(eye); /* (on a phone one after the other: until all of a district is in order it stands there twice in parts. Whoever is nearly in the next one gets it all the same) */ if (next && (!this.city.phone || !(this.orders || this.tiles.length) || this.needs.has(next.id) || this.off(eye, next) < FIRST)) void this.comes(next); }
+    // A district can have replaced the lamp list just now. Seat the talk lamp
+    // beside its moving lens before the nearest lights are picked for this frame.
+    this.key.draw(dt, this.air.light, this.spare < 0 ? -1 : this.spare + SPARE.length, talkShown());
     for (const b of this.blown) b.wind(this.air.storm); this.air.follow(this.city.camera, dt); shines.phone = this.city.phone; shines.follow(eye, this.air.light.near.lamps, this.city.camera, (this.city.game() as { feet?: Vec } | null)?.feet?.y, dt); this.holds.updateMatrixWorld();
     const { sun, hour } = this.air.hours; if (this.stale.tick(dt, this.city.cells(), sun.shadow.needsUpdate) && hour.sun[0] > 0.02) inTurns(sun);
     for (const q of this.all.values()) if (typeof q !== 'string' && !q.nets && q.looks.ground?.softs?.length) this.nets(q);
     for (const q of this.all.values()) if (typeof q !== 'string' && q.card.unseen) this.shows(q, eye);
     const { shade } = this.air.hours; if (shade) shade.around = this.shades;
-    groundWater.outside.value = this.indoors.room ? 0 : 1; groundWater.rain.value = this.air.storm.wet; this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.lent.draw(eye, this.air.light, this.spare, !!this.indoors.room); this.key.draw(dt, this.air.light, this.spare < 0 ? -1 : this.spare + SPARE.length, talkShown());
+    groundWater.outside.value = this.indoors.room ? 0 : 1; groundWater.rain.value = this.air.storm.wet; this.indoors.draw(eye, this.air.light, this.spare, [...this.all.values()].flatMap((q) => (typeof q === 'string' ? [] : [q.group])), sun.shadow, this.air.hours.colour, this.air.hours); this.lent.draw(eye, this.air.light, this.spare, !!this.indoors.room);
     const film = this.film || talkShown() ? 1 : 0; if (film !== this.filmed) { this.filmed += Math.sign(film - this.filmed) * Math.min(Math.abs(film - this.filmed), dt / FADES); this.air.light.filmed(this.filmed); }
   }
   /** he is in a room of a house (indoors.ts), and where its lamps are in the list */ readonly indoors = new Indoors(); /** the same lamps, for what a story puts up outside */ readonly lent = new Lent(); private spare = -1; private readonly key = new KeyLight(); /** a scene holds the lens: its faces were lit by hand, and what lights people in the streets keeps out of it */ film = false; private filmed = 0;

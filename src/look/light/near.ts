@@ -84,15 +84,24 @@ export class Near {
   forget(where: readonly number[]): void { const l = this.lamps, again: number[] = []; for (const s of this.slots) if (s) { const o = s.lamp * LAMP, r = l[o + 3]; if ([0, 1, 2].every((a) => l[o + a] + r >= where[a] && l[o + a] - r <= where[a + 3])) again.push(s.lamp); } if (again.length) this.ask(again); }
 
   /** Lamps whose shade somebody else reckons: one in a room of a house hangs inside a solid of the city, and a turned solid is cut into many boxes here, each of which stops it (round.ts, roundOf) */
-  private readonly own = new Map<number, Float32Array>();
+  private readonly own = new Map<number, { map: Float32Array; faded: boolean }>();
   /** what this lamp sees from now on, wherever it is carried; null: what stands round it in the city again. Another list of lamps (`set`) forgets it */
-  shade(lamp: number, map: Float32Array | null): void { if (map && this.own.get(lamp) === map) return; if (map) { this.own.set(lamp, map); this.saw(lamp, map); } else if (this.own.delete(lamp) && this.place.has(lamp)) this.ask([lamp]); }
+  shade(lamp: number, map: Float32Array | null, /** the owner already fades its power */ faded = false): void {
+    const old = this.own.get(lamp);
+    if (map && old?.map === map && old.faded === faded) return;
+    if (map) { this.own.set(lamp, { map, faded }); this.saw(lamp, map); }
+    else if (this.own.delete(lamp) && this.place.has(lamp)) this.ask([lamp]);
+  }
   /** what a lamp sees has been worked out */
   saw(lamp: number, reckoned: Float32Array): void {
-    const map = this.own.get(lamp) ?? reckoned;
+    const own = this.own.get(lamp), map = own?.map ?? reckoned;
     const c = this.carried.get(lamp), at = this.place.get(lamp); if (c) c.asked = false; if (at === undefined) return; const s = this.slots[at]!, x = (at % ACROSS) * SIDE, y = Math.floor(at / ACROSS) * SIDE, H = THREE.DataUtils.toHalfFloat;
     for (let i = 0; i < TEXELS; i++) this.seen[(y + Math.floor(i / SIDE)) * ACROSS * SIDE + x + (i % SIDE)] = H(map[i]);
-    s.map = map; this.round.needsUpdate = true;
+    s.map = map;
+    // A talk fades its own lamp continuously across districts. Restarting this
+    // second fade on every new list made the face go black for half a second.
+    if (own?.faded) s.on = 1;
+    this.round.needsUpdate = true;
   }
 
   /** Once a frame. About 0.1 ms, and 0.5 when he has gone a metre and the nearest are picked again. */
@@ -107,7 +116,7 @@ export class Near {
       const now = new Set(this.order.map((q) => q.n)), want = this.kept.splice(0).filter((n) => now.has(n));
       slots.forEach((s, i) => { if (s && !now.has(s.lamp)) { place.delete(s.lamp); slots[i] = null; } });
       let free = 0; for (const { n } of this.order) if (!place.has(n)) { while (slots[free]) free++; slots[free] = { lamp: n, map: null, on: 0 }; place.set(n, free); want.push(n); }
-      for (const n of want) { const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); } /* (whose shade is known needs no answer: a room he was put into stayed dark until the worker had been through all the others, 2 s and more) */ const map = this.own.get(n); if (map) this.saw(n, map); }
+      for (const n of want) { const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); } /* (whose shade is known needs no answer: a room he was put into stayed dark until the worker had been through all the others, 2 s and more) */ const own = this.own.get(n); if (own) this.saw(n, own.map); }
       if (want.length) this.ask(want);
     }
     // (a metre and a half to spare: he may go one before they are picked again, and the edge may glide both ways)

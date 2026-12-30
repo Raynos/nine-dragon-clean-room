@@ -1,6 +1,8 @@
 // The small lamp beside the lens in a talk (src/zone/city/key-light.ts).
 import { expect, it } from 'vitest';
 import { films, talkShown } from '../../src/game/talk-view';
+import { pack } from '../../src/look/light/light';
+import { Near } from '../../src/look/light/near';
 import { KEY, KeyLight, keyAt } from '../../src/zone/city/key-light';
 import type { Game } from '../../pages/one/types';
 import { AtDoor, Doorway } from '../../src/one/m3/where';
@@ -13,6 +15,25 @@ it('hangs between the face and the lens, over the eyes and to one side', () => {
   const [x, y, z] = keyAt(eye, [face]); expect(z).toBeGreaterThan(.8); expect(z).toBeLessThan(eye.z); expect(y).toBeGreaterThan(face.y); expect(Math.abs(x)).toBeGreaterThan(.3);
   // two in the picture: before the middle of them
   expect(keyAt(eye, [{ ...face, x: -1 }, { ...face, x: 1 }])).toEqual(keyAt(eye, [face]));
+});
+it('keeps the power of a moving close-up through the first picture of each new district list', () => {
+  const key = new KeyLight(), near = new Near(pack([KEY]), () => {}), view = new THREE.Vector3().copy(eye);
+  const light = { near, fill: { value: 0 }, carry: near.move.bind(near) } as unknown as Parameters<KeyLight['draw']>[1];
+  const picture = (slot: number) => {
+    key.draw(1 / 30, light, slot, { eye, faces: [face], much: .68 });
+    near.follow(view, 1 / 30, Float32Array.of(1));
+    let lit = 0;
+    near.onFloor(0, 250, 0, (_dx, _h, _dz, e) => { lit += e; });
+    return lit;
+  };
+  for (let i = 0; i < 20; i++) picture(0);
+  const before = picture(0);
+  expect(before).toBeGreaterThan(.05);
+  near.set(pack([{ ...KEY, at: [180, 255, 0] }, KEY]));
+  expect(picture(1)).toBeCloseTo(before, 5);
+  near.set(pack([KEY]));
+  expect(picture(0)).toBeCloseTo(before, 5);
+  near.dispose();
 });
 it('comes up softly with a talk, is weaker by day, and is put away dark after it', () => {
   const k = new KeyLight(), t = told(); k.draw(.1, t.light, 7, null); expect(t.at, 'no talk: nothing is touched').toHaveLength(0);
