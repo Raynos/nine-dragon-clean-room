@@ -86,7 +86,10 @@ export class Hero {
   private armedShown: boolean | null = null;
   /** A short-lived offer to a visitor. Work, the umbrella and authored
    * gestures always take priority over an outstretched empty hand. */
-  idleHand?: HeroState['contact'];
+  idleHand?: NonNullable<HeroState['contact']> & {
+    /** Stow or draw on the free hand. Null keeps the blade in its sheath. */
+    sword?: { name:'sheathe' | 'draw'; t:number } | null;
+  };
   private rest = idleState();
   private st: HeroState = idleState();
   /** For the renderer, at the same instant as the current bones. */
@@ -190,11 +193,16 @@ export class Hero {
     // (what is left out of a state stays as it last was; these are for now only)
     // The rack authors two-handed constraints only while wielding a pole.
     // Letting the last one persist overrides later attacks and speaking hands.
+    st.action = src.action;
     st.pole = src.pole; st.clip = src.clip ?? null; st.contact = src.contact; st.opponent = src.opponent; st.load = src.load ?? null; st.landsIn = src.landsIn;
     st.speak = src.speak ?? 0; st.listen = src.listen ?? 0; st.stare = src.stare ?? 0; st.blow = src.blow ?? null;
     if (this.idleHand && this.anim.closing < 0 && !alighting && !this.lifted && st.grounded && st.mode === 'move'
       && !st.contact && !st.pole && !st.action && !st.clip && !st.blow && !st.load && !st.carry && !st.rope && !st.tied && !st.stance) {
-      st.contact = this.idleHand;
+      if (st.armed && this.idleHand.sword !== undefined) {
+        st.action = this.idleHand.sword;
+        st.armed = false;
+      }
+      if (this.idleHand.weight > 0) st.contact = this.idleHand;
     }
     this.group.position.set(st.pos.x, st.pos.y, st.pos.z);
     this.group.rotation.set(0, st.facing, 0);

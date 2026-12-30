@@ -52,7 +52,7 @@ export class Welcome {
         this.holding=0;
         this.ask('');
         const {pos,facing}=this.o.game.hero;
-        this.palm.offer(pos,facing);
+        this.palm.offer(pos,facing,this.o.game.armed);
       },
     }]);
   }
