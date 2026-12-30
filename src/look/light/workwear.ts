@@ -5,6 +5,10 @@ import type { Hero } from '../../hero/hero';
 import { wornIn } from './wet-clothes';
 
 const worn = new WeakMap<Object3D, Workwear>();
+// The duty guard changes skeletons between free play and the rescue.
+type Damp = { shell: number; brow: number; coat: number };
+const onDuty = new WeakMap<Object3D, Damp>();
+const officer = new WeakMap<Object3D, Damp>();
 export const workwear = (on?: Object3D | null): Workwear | undefined => on ? worn.get(on) : undefined;
 
 export class Workwear {
@@ -12,12 +16,25 @@ export class Workwear {
   shell = 0;
   brow = 0;
   private inside = false;
+  private shift?: Damp;
 
   /** Height of the centre of the peak above the eyes in mm. */
-  constructor(body: Hero, shell: Object3D, public peak: number) {
+  constructor(body: Hero, shell: Object3D | null, public peak: number) {
     worn.set(body.group, this);
-    worn.set(shell, this);
+    if (shell) worn.set(shell, this);
     for (const u of body.uniforms) u.wet = this.coat;
+  }
+
+  /** At the change of cast keep the rain that hit the previous uniform.
+   * A new scene starts dry, even when a warmed body is reused. */
+  duty(scene: Object3D, who: 'ho' | 'zhen' = 'ho'): void {
+    const duty = who === 'ho' ? onDuty : officer;
+    let state = duty.get(scene);
+    if (!state) duty.set(scene, state = { shell: 0, brow: 0, coat: 0 });
+    this.shift = state;
+    this.shell = state.shell;
+    this.brow = state.brow;
+    this.coat.value = state.coat;
   }
 
   /** Back on the roof, water beads on the lacquer before the canvas
@@ -30,6 +47,11 @@ export class Workwear {
     this.shell = seek(this.shell, Math.min(1, rain * 1.44), .38, 24);
     this.brow = seek(this.brow, Math.min(.39, rain * .44), 1.2, 15);
     this.coat.value = seek(this.coat.value, Math.min(.94, rain * .96), 3.2, 78);
+    if (this.shift) {
+      this.shift.shell = this.shell;
+      this.shift.brow = this.brow;
+      this.shift.coat = this.coat.value;
+    }
   }
 
   draw(dt: number, frame: Object3D): void {

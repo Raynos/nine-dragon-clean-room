@@ -66,7 +66,12 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
       if (!scenes.main) return;
       const k = at(between), acting: Map<string, ActorPose> = scenes.actors(k), shot = scenes.staged(k)?.i ?? -1, fresh = shot !== lately; lately = shot;
       const air = { x: 0.8, y: 0, z: -g.drift.speed * 1.2 }, t = scenes.main.t + k * M.tick;
-      for (const [who, p] of here) { const a = acting.get(who); p.mesh.visible = !!a; if (!a) continue; if (who === 'ho') p.askew = nums.helmet; p.drawn = third; p.show(a, dt * scenes.pace, air, fresh, who === 'zhen' ? pull?.(t) ?? setHat?.(t) : undefined); }
+      for (const [who, p] of here) {
+        const a = acting.get(who); p.mesh.visible = !!a; if (!a) continue;
+        if (who === 'ho') p.askew = nums.helmet;
+        p.roof(dt * scenes.pace, g.scene);
+        p.drawn = third; p.show(a, dt * scenes.pace, air, fresh, who === 'zhen' ? pull?.(t) ?? setHat?.(t) : undefined);
+      }
       if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(scenes.main.t, g.deck!.point(0, 0), [nums.sign1, nums.sign2, nums.sign3]); }
       if (can) { const b = acting.get('bucket'); can.mesh.visible = !!b; if (b) can.roll(g.deck!.pose, b.pos); }
     },

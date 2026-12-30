@@ -56,3 +56,31 @@ it('leaves the guard dry if the rain starts after he reports inside', () => {
   hat.draw(1 / 60, city); rain.now = 1; hat.draw(10, city);
   expect([hat.brow, hat.shell, hat.coat.value]).toEqual([0, 0, 0]);
 });
+
+it('keeps the rain on Ho through the change of cast, separate from the officer and any other city', () => {
+  const a = guard(), b = guard(), c = guard();
+  const kit = new Workwear(a.actor, a.shell, 32);
+  const close = new Workwear(b.actor, b.shell, 32);
+  const zhen = new Workwear(c.actor, null, 0);
+  const roof = new Scene(), another = new Scene();
+  const rain = { now: 1, dry: () => false };
+  new WetClothes(roof, rain);
+  kit.duty(roof); kit.outside(4, roof);
+  const held = [kit.shell, kit.brow, kit.coat.value];
+  expect(held[2]).toBeGreaterThan(.6);
+  close.duty(roof);
+  expect([close.shell, close.brow, close.coat.value]).toEqual(held);
+  zhen.duty(roof, 'zhen');
+  expect(zhen.brow).toBe(0);
+  zhen.outside(.12, roof);
+  expect(zhen.brow).toBeGreaterThan(0);
+  close.duty(another);
+  expect([close.shell, close.brow, close.coat.value]).toEqual([0, 0, 0]);
+  close.duty(roof);
+  expect([close.shell, close.brow, close.coat.value]).toEqual(held);
+  rain.now = 0;
+  close.outside(3, roof);
+  expect(close.brow).toBeLessThan(kit.brow);
+  kit.duty(roof);
+  expect(kit.brow).toBe(close.brow);
+});

@@ -56,6 +56,7 @@ class FirstWeek {
 
   enter(game: Game) {
     if (this.game) { this.wire = new Wire(); this.speech = new Speaking(); }
+    this.kit.duty(game.scene);
     this.game = game; this.time = this.answer = 0;
   }
 

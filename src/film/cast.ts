@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { ZHEN } from '../duel/body';
 import type { Touch } from './straighten';
+import { Workwear } from '../look/light/workwear';
 import { Worn } from '../faces/worn';
 import { CREW, HO, lidOn, ringOn } from '../foes/clips/crew';
 import { HIM } from '../hero/him';
@@ -59,6 +60,7 @@ export class RealPerson {
   private held: Held = stands();
   private touch?: Touch;
   private readonly lid: THREE.Object3D | null = null;
+  private readonly uniform?: Workwear;
   private readonly at: THREE.Vector3[]; private readonly turn: THREE.Quaternion[];
   private readonly feet = V();
   private fresh = true;
@@ -72,12 +74,20 @@ export class RealPerson {
     // somebody else's, and turned back to where the film had left her she stood with her back to him)
     const { anim } = body, own = anim.update.bind(anim);
     anim.update = (dt, st, ground) => { own(dt, st, ground); if (this.films) this.pose(); };
-    if (kind === 'ho') { this.lid = lidOn(body); ringOn(body); }
-    if (kind === 'zhen') tassel(body);
+    if (kind === 'ho') { this.lid = lidOn(body); ringOn(body); this.uniform = new Workwear(body, this.lid.children[0], 32); }
+    if (kind === 'zhen') { tassel(body); this.uniform = new Workwear(body, null, 0); }
   }
   static async make(kind: Kind): Promise<RealPerson> {
     const { role, head } = WHO[kind], body = create(role.params, role.seed, 'hero', { outfit: role.outfit, ...await partsOf(role, 'hero', !!head) });
     return new RealPerson(kind, body, head ? await Worn.on(body, head, { close: true }) : null);
+  }
+  /** Rain reaches the cloth and face at different rates. The roll of
+   * the loose helmet brings one side of the brim down towards the eye. */
+  roof(dt: number, scene: THREE.Object3D): void {
+    if (!this.uniform) return;
+    this.uniform.duty(scene, this.lid ? 'ho' : 'zhen');
+    if (this.lid) this.uniform.peak = 32 + 8 * this.askew;
+    this.uniform.outside(dt, scene);
   }
   /** where every bone is and how it is turned, in the body's own space, from one bone on */
   private walk(): void {
