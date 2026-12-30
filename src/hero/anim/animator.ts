@@ -1618,7 +1618,7 @@ export class Animator {
   private converse(dt: number, st: HeroState, p: Pose, still: boolean) {
     // (a line with a speech track has no loudness: its mouth shapes come in `face`, and the jaw is how loud it is; a line
     // with no voice at all has only `speak`, and beats to a rhythm of its own)
-    const f = st.face, shapes = f ? Math.max((f.jaw ?? 0) * 1.5, f.round ?? 0, f.funnel ?? 0, (f.wide ?? 0) * 0.7) : 0, told = (st.speak ?? 0) > 0;
+    const f = st.silentFace ? null : st.face, shapes = f ? Math.max((f.jaw ?? 0) * 1.5, f.round ?? 0, f.funnel ?? 0, (f.wide ?? 0) * 0.7) : 0, told = (st.speak ?? 0) > 0;
     const mute = told && shapes < 0.04 && (st.talk ?? 0) < 0.02 ? 0.3 + 0.7 * Math.max(0, Math.sin(this.t * 7.3) * Math.sin(this.t * 2.1 + 1)) : 0;
     const C = CONVERSE, talk = Math.max(st.talk ?? 0, Math.min(1, shapes), told ? 0.05 : 0, mute), carry = st.carry ?? this.carry, onLeft = carry === 'kettle' || carry === 'paddle' || carry === 'lantern';
     const may = still && !st.armed && (carry == null || onLeft);

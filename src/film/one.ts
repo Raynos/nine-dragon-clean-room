@@ -11,6 +11,8 @@ import { CABLE_CAR } from '../move/cars';
 import { people, readies } from './ready';
 import { straighten } from './straighten';
 import { takeWeight } from './take-weight';
+import { rescueLight } from './rescue-light';
+import { films } from '../game/talk-view';
 import { Defeat } from './props';
 import { c02 } from './scenes/c02';
 import { c03, T3 } from './scenes/c03';
@@ -42,6 +44,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   const here = Object.keys(scene.cast).flatMap((who) => { const p = cast.get(who); return p ? [[who, p] as const] : []; });
   const setHat = third ? null : straighten(cast.get('ho')!.body, cast.get('zhen')!.body);
   const pull = third ? null : takeWeight(cast.get('ho')!.body, cast.get('zhen')!.body);
+  const bounce = third ? null : rescueLight(g.deck!, cast.get('ho')!.body, cast.get('zhen')!.body);
   if (setHat) here.sort(([a], [b]) => Number(a === 'zhen') - Number(b === 'zhen'));
   for (const [, p] of here) { p.mesh.visible = false; g.scene.add(p.mesh); }
   if (can) { can.mesh.visible = false; g.scene.add(can.mesh); }
@@ -72,6 +75,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
         p.roof(dt * scenes.pace, g.scene);
         p.drawn = third; p.show(a, dt * scenes.pace, air, fresh, who === 'zhen' ? pull?.(t) ?? setHat?.(t) : undefined);
       }
+      if (bounce) films(bounce(t), g);
       if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(scenes.main.t, g.deck!.point(0, 0), [nums.sign1, nums.sign2, nums.sign3]); }
       if (can) { const b = acting.get('bucket'); can.mesh.visible = !!b; if (b) can.roll(g.deck!.pose, b.pos); }
     },
@@ -81,7 +85,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
       const l = scenes.lens(dt * scenes.pace, g.camera.aspect, at(0)); return { eye: l.eye, look: l.look, roll: l.roll, fov: l.fov, near: l.near, hero: false };
     },
     skip() { if (scenes.main) scenes.stop('skip'); refused = null; },
-    stop() { pull?.(0); for (const [, p] of here) { p.let(); g.scene.remove(p.mesh); } if (can) g.scene.remove(can.mesh); props?.close(); },
+    stop() { if (bounce) films(null); pull?.(0); for (const [, p] of here) { p.let(); g.scene.remove(p.mesh); } if (can) g.scene.remove(can.mesh); props?.close(); },
   };
 };
 

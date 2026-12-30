@@ -163,6 +163,7 @@ export class RealPerson {
     const { st } = this, blow = a.strike, cut = this.fresh || shot || this.feet.distanceToSquared(V(a.pos.x, a.pos.y, a.pos.z)) > 1.5;
     this.feet.set(a.pos.x, a.pos.y, a.pos.z); this.held = a.held ?? stands();
     st.pos = a.pos; st.facing = a.facing; st.vel = a.vel; st.grounded = !a.air; st.lookAt = a.lookAt; st.gaze = a.gaze; st.face = a.face; st.wind = air; st.talk = (a as { talk?: number }).talk ?? 0;
+    st.silentFace = !a.line && !st.talk;
     st.mode = a.air?.how === 'haul' || a.air?.how === 'reel' ? 'zip' : 'move'; st.hookTarget = a.air?.hook ?? null;
     st.armed = this.kind === 'tao' || this.drawn || !!blow; st.tied = this.kind === 'zhen';
     st.clip = null; st.action = null;

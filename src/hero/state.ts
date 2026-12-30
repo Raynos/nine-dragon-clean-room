@@ -255,6 +255,8 @@ export interface HeroState {
   stare?: number;
   /** What the face is doing: speech shapes and feeling (anim/face.ts). Omit and it rests, blinks and breathes. */
   face?: FacePose | null;
+  /** A gasp or wince in a silent scene. The mouth moves without calling for a speaker's hand gestures. */
+  silentFace?: boolean;
   /** Where the eyes look, in the world; they move apart from the head. Omit and they follow `lookAt`, or wander. */
   gaze?: Vec3Like | null;
 }

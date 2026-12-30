@@ -13,7 +13,7 @@ const Z = 2.5, HATCH = -4.6;
 const HIGH = 5.2, FALLS = Math.sqrt((2 * HIGH) / 9.8), JUMPS = 0.62, LANDS = JUMPS + FALLS;
 /** the cuts */
 const LANDING = 1.12, FIST = LANDS + 0.05, GRAB = LANDS + 0.24, WEIGHT = LANDS + 0.66, HELMET = 4.65, TURN = 7.2;
-export const STRAIGHT = HELMET + 1.55, TAKES = GRAB, AT_HATCH = HELMET;
+export const STRAIGHT = HELMET + 1.55, TAKES = GRAB, AT_HATCH = HELMET, TURNS = TURN;
 
 /** where the pylon stands over the roof at the scene's start, for whoever builds it: she steps off it at JUMPS */
 export const PYLON = { z: Z - 0.3 + ROOF.speed * (FALLS + JUMPS), up: HIGH } as const;
@@ -57,6 +57,42 @@ export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     ho: [{ t: 0, at: [6, -8, Z] }, { t: WEIGHT + 0.5, at: 'zhen:head' },
       // by the hatch he looks back at what he nearly went into, then at her, then at his boots
       { t: HELMET, at: 'zhen:belt' }, { t: HELMET + 0.4, at: [7, -5, HATCH + 2.5] }, { t: HELMET + 1.12, at: 'zhen:eyes' }, { t: HELMET + 2.15, at: 'zhen:belt' }],
+  },
+  // Nobody speaks. The guard catches his breath twice. She lets
+  // him see the beginnings of a smile before she turns back to Tao.
+  faces: {
+    hero: [
+      { t: 0, pose: { browDown: .32, jaw: .09 } },
+      { t: .69, pose: { browUp: .36, wideEyes: .34, jaw: .2 } },
+      { t: LANDS, pose: { browSad: .33, press: .44 } },
+      { t: HELMET, pose: { browSad: .24, browUpR: .3, jaw: .075 } },
+      { t: TURN + .74, pose: { browDown: .24, press: .47, squint: .15 } },
+    ],
+    ho: [
+      { t: 0, pose: { browSad: .59, browUpR: .26, wideEyes: .24, jaw: .14 } },
+      { t: .43, pose: { browSad: .76, wideEyes: .55, jaw: .29, round: .12 } },
+      { t: GRAB - .02, pose: { shut: .91, browSad: .69, press: .51 } },
+      { t: GRAB + .2, pose: { browSad: .71, squint: .44, jaw: .17, wide: .09 } },
+      { t: WEIGHT + .27, pose: { browUp: .28, browSad: .55, jaw: .14, wideEyes: .19 } },
+      { t: HELMET, pose: { browSad: .54, press: .58, squint: .32 } },
+      { t: HELMET + .3, pose: { browUpL: .26, browSad: .62, jaw: .25, round: .32 } },
+      { t: HELMET + .78, pose: { wideEyes: .33, jaw: .11, browSad: .57 } },
+      { t: HELMET + 1.26, pose: { browSad: .39, browUpL: .17, press: .16 } },
+      { t: STRAIGHT - .074, pose: { shut: .8, browSad: .33, press: .36 } },
+      { t: STRAIGHT + .06, pose: { browSad: .33, press: .27 } },
+      { t: STRAIGHT + .4, pose: { squint: .13, jaw: .086, round: .22, smileL: .12 } },
+      { t: TURN, pose: { press: .16, browSad: .31 } },
+    ],
+    zhen: [
+      { t: 0, pose: { browDown: .32, squint: .27, press: .38 } },
+      { t: GRAB, pose: { browDown: .57, squint: .43, jaw: .12, upper: .15 } },
+      { t: WEIGHT + .63, pose: { browDown: .41, squint: .27, press: .46 } },
+      { t: HELMET, pose: { browSad: .29, press: .15, browUpL: .13 } },
+      { t: HELMET + 1.1, pose: { browSad: .19, smileL: .2, smile: .11, squint: .12 } },
+      { t: TURN - .12, pose: { press: .29, browDown: .17 } },
+      { t: TURN + .82, pose: { browDown: .36, press: .37, squint: .22 } },
+      { t: TURN + 2, pose: { browUpR: .085, browDown: .23, squint: .12, jaw: .037 } },
+    ],
   },
   stances: {
     hero: [

@@ -32,6 +32,9 @@ describe('talking and listening', () => {
   it('a mouth that moves is a speaker too, with nothing else said', () => {
     expect(stand({ face: { jaw: 0.5 } }, 8).far).toBeGreaterThan(0.3);
   });
+  it('a silent gasp leaves the hands free for the action', () => {
+    expect(stand({ face: { jaw: .5, round: .3 }, silentFace: true }, 4).far).toBeLessThan(.1);
+  });
   it('a listener nods and does something with the arms', () => {
     const s = stand({ listen: 1 }, 16);
     expect(s.nod).toBeGreaterThan(0.12);
