@@ -56,6 +56,7 @@ export class Aisle {
   private line: string | null = null;
   private since = 0;
   private offered = false;
+  get waiting(): number | null { return this.line === 'evening' ? this.since : null; }
   get quiet(): boolean { return this.line === 'other' && this.since > .38; }
   get officer(): number | null { return this.line === 'other' ? this.since : null; }
   get reply(): number | null { return this.line === 'fit' ? this.since : null; }

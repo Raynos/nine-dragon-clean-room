@@ -5,6 +5,22 @@ import { thump } from './synth';
 import { rand } from './voice';
 
 export const carriage = {
+  // The weight comes off the strap in two movements. The buckle
+  // touches the frame only at the end of the second one.
+  'cabin-shift': { g: .41, sp: .48, ref: 4.1, fn: s => {
+    s.noise({ dur: .36, a: .12, peak: .095, color: 'p', type: 'bandpass', f: 626, f2: 1084, q: 1.8 });
+    s.noise({ t: .31, dur: .28, a: .08, peak: .123, type: 'bandpass', f: 808, f2: 1684, q: 2.5 });
+    s.ring({ t: .58, f: 1917, r: [1, 1.7, 2.5], dur: .062, peak: .043 });
+  } },
+  'cabin-strap': { g: .47, sp: .45, ref: 4.1, fn: s => {
+    s.noise({ dur: .36, a: .044, peak: .127, color: 'p', type: 'bandpass', f: 426, f2: 910, f3: 510, sw: .68, q: 2.6 });
+    s.noise({ t: .178, dur: .223, a: .039, peak: .084, type: 'bandpass', f: 982, f2: 2204, q: 2.9 });
+    for (const t of [.39,.433]) s.ring({ t, f: 1581, r: [1, 1.51, 2.79], dur: .049, peak: .054 });
+  } },
+  'cabin-lapel': { g: .38, sp: .74, ref: 3.7, fn: s => {
+    s.noise({ dur: .312, a: .08, type: 'bandpass', f: 1485, f2: 2450, f3: 821, sw: .4, q: .63, peak: .091 });
+    s.noise({ t: .29, dur: .234, a: .032, type: 'bandpass', f: 1058, f2: 539, q: .85, peak: .076 });
+  } },
   'cabin-slide': { g: .57, sp: .56, ref: 4.6, fn: (s) => {
     s.noise({ dur: .17, a: .012, peak: .115, type: 'bandpass', f: 3160, f2: 1630, q: 1.05 });
     s.noise({ t: .024, dur: .52, a: .082, hold: .2, peak: .23, color: 'p', type: 'bandpass', f: 206, f2: 658, f3: 281, sw: .54, q: 1.82, lin: true });

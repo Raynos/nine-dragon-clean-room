@@ -64,7 +64,8 @@ it('scatters rain across the real sheet metal and stops on pause, in dry weather
 });
 
 it('keeps all the near-car sounds spatial and backed by a fallback on the effects bus', () => {
-  for (const id of ['cabin-slide', 'cabin-buffer', 'cabin-seal', 'cabin-truck', 'cabin-rain'] as const) {
+  for (const id of ['cabin-slide', 'cabin-buffer', 'cabin-seal', 'cabin-truck', 'cabin-rain',
+    'cabin-shift', 'cabin-strap', 'cabin-lapel'] as const) {
     expect(SFX_IDS).toContain(id);
     expect(RECIPES[id].ui).toBeFalsy();
     expect(RECIPES[id].fn).toBeTypeOf('function');

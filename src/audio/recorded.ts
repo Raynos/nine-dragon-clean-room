@@ -13,6 +13,9 @@ export const RECORDED: Partial<Record<SfxId, readonly [take: string, lift: numbe
   land_heavy: ['land-stone', 4.1], grapple_fire: ['hook-throw', -4.9], grapple_hit: ['hook-bite', -0.8], grapple_zip: ['hook-reel', -9.9], umbrella_open: ['umbrella-open', -3.7],
   blade_air: ['sword-swing', 1], blade_cut: ['sword-hit', -1.5], blade_clash: ['sword-clash', -1],
   'cabin-seal': ['door-steel', .3],
+  'cabin-shift': ['cabin-shift', 3],
+  'cabin-strap': ['cabin-strap', 1],
+  'cabin-lapel': ['cabin-lapel', 1.5],
   'lantern-paper': ['lantern-paper', 0],
   'wet-snap': ['wet-snap', 1],
   shutter: ['shutter', 3],
@@ -42,6 +45,11 @@ export class Recorded {
   }
   /** false while there is no take yet: play the synthesised one */
   play(id: SfxId, v: Voice, t: number, pitch: number): boolean {
+    if (id === 'cabin-slide' || id === 'cabin-seal') {
+      this.fetch('cabin-shift');
+      this.fetch('cabin-strap');
+      this.fetch('cabin-lapel');
+    }
     // Give the passing sleeves the climb from the lower rail to load.
     if (id === 'lantern-catch') {
       this.fetch('lantern-paper');

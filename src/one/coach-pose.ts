@@ -61,11 +61,27 @@ export class Bracing {
   private officer = -1;
   private hold = 0;
   private smile = -1;
-  tick(dt: number, angle: number, officer: number | null, reply: number | null): void {
+  private wait = 0;
+  private shift = 0;
+  constructor(private readonly hear?: (p: 6 | 7, id: 'cabin-shift' | 'cabin-strap' | 'cabin-lapel') => void) {}
+  tick(dt: number, angle: number, officer: number | null, reply: number | null, waiting: number | null = null): void {
     // The cage gives the direction of the apparent vertical inside the
     // car. Filter the fast swing out. A cut releases the gesture gently.
     this.swing += (clamp(angle, -.16, .16) - this.swing) * (1 - Math.exp(-9 * dt));
-    if (officer !== null) { this.officer = officer; this.hold = 1; }
+    // If Tao takes his time to answer, the porter eases his pack
+    // higher. A quick answer cancels the gesture before it starts.
+    if (waiting !== null) {
+      this.shift = .45 * wave(waiting, 5.21, 5.95, 6.18, 7.52);
+      if (this.wait < 5.32 && waiting >= 5.32 && waiting < 5.57) this.hear?.(6, 'cabin-shift');
+    } else this.shift *= Math.exp(-7 * dt);
+    this.wait = waiting ?? 0;
+    if (officer !== null) {
+      // Once per gesture, while the strap slides and just as the
+      // shopkeeper closes her fingers on her coat. Ignore jumps.
+      if (this.officer < .49 && officer >= .49 && officer < .74) this.hear?.(6, 'cabin-strap');
+      if (this.officer < 1.64 && officer >= 1.64 && officer < 1.89) this.hear?.(7, 'cabin-lapel');
+      this.officer = officer; this.hold = 1;
+    }
     else this.hold = Math.max(0, this.hold - dt / .34);
     this.smile = reply ?? (this.smile < 0 ? -1 : this.smile + dt);
   }
@@ -76,7 +92,7 @@ export class Bracing {
     return d => {
       const t = this.officer, held = smooth(0, 1, this.hold);
       const check = held * wave(t - late, 0, .21, .29, .82);
-      const lift = i === 6 ? held * wave(t, .38, .87, 2.08, 3.61) : 0;
+      const lift = i === 6 ? Math.max(this.shift, held * wave(t, .38, .87, 2.08, 3.61)) : 0;
       const hand = i === 7 ? held * wave(t, 1.31, 1.84, 2.84, 3.59)
         : i === 0 ? held * wave(t, .51, .9, 1.13, 1.72) : 0;
       const chuckle = i === 6 || i === 7 ? wave(this.smile - (i === 6 ? .56 : 1), 0, .17, .21, .53) : 0;

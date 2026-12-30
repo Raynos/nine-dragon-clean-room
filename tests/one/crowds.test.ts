@@ -7,6 +7,54 @@ const { inWay, marketCrowd, passengers } = await import('../../src/one/crowds');
 
 const stage = () => ({ scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), hero: { pos: { x: 0, y: 0.05, z: 3.4 } } }), T = 1 / 60;
 describe('the passengers', () => {
+  it.each([20,30,60,120])('hears the actual gestures from the two shoulders in a moving car at %i Hz', async hz => {
+    const g = stage(), dt = 1/hz;
+    const heard: Array<{ name: string; x: number; y: number; z: number }> = [];
+    let offset = 80;
+    const p = await passengers({ ...g,
+      cityOf: v => ({ x: v.x - 9, y: v.y + 249, z: v.z + offset }),
+      sound(name, at) { if (name.startsWith('cabin-')) heard.push({ name, ...at! }); },
+    });
+    function wait(line: string, seconds: number) {
+      for (let n = 0; n < Math.round(seconds*hz); n++) {
+        offset -= dt;
+        p.aisle.hear(line, dt, 0, g.hero.pos);
+        p.tick(dt);
+      }
+    }
+    wait('evening', 5);
+    expect(heard).toEqual([]);
+    wait('evening', 3);
+    wait('fit', 2);
+    expect(heard.map(x => x.name)).toEqual(['cabin-shift']);
+    wait('other', 5);
+    expect(heard.map(x => x.name)).toEqual(['cabin-shift', 'cabin-strap', 'cabin-lapel']);
+    for (const x of heard) {
+      expect(x.y).toBeGreaterThan(250.13);
+      expect(x.y).toBeLessThan(250.57);
+      expect(x.x > -9).toBe(x.name !== 'cabin-lapel');
+    }
+    expect(heard[1]!.z).toBeCloseTo(80-10-.50-1.7, 0);
+    expect(heard[2]!.z).toBeCloseTo(80-10-1.64-2, 0);
+    p.stop();
+  });
+
+  it('never queues clothing behind a cut or plays it on a skipped inspection', async () => {
+    const g = stage(), heard: string[] = [];
+    const p = await passengers({ ...g, sound: name => heard.push(name) });
+    for (const line of ['evening', 'fit', 'other']) {
+      p.aisle.hear(line, .15, 0, g.hero.pos);
+      p.tick(.15);
+    }
+    p.back(true);
+    for (let j=0; j<175; j++) {
+      p.aisle.hear('other', .05, 0, g.hero.pos);
+      p.tick(.05);
+    }
+    expect(heard.filter(id => id.startsWith('cabin-'))).toEqual([]);
+    p.stop();
+  });
+
   it('trades a private smile at the joke and loses it at the name, leaving the bird keeper time to look up', async () => {
     for (const hz of [24, 60, 90]) {
       const g = stage(), p = await passengers(g);

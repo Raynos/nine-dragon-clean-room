@@ -103,12 +103,17 @@ const CAR: readonly (Spot & { glances: Glances; body?: keyof typeof FACES })[] =
     glances: [null, 'young', 'tao', 'chief', 'tao'] },
 ];
 const SEAT = { x: 0, y: 1.45, z: 3.4 }, HATCH = { x: 0, y: 2.9, z: -4.6 }, STEP = 1.1;
-export async function passengers(game: Stage): Promise<Passengers> {
+export async function passengers(game: Stage & { cityOf?(v: Vec): Vec; sound?(id: string, at?: Vec): void }): Promise<Passengers> {
   ownLight(0.25);
   const heads = typeof createImageBitmap === 'function' ? FACES : undefined;
   const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), heads, most: 20, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(24), heldOnPhone: true });
   const people = CAR.map((s, i) => new One(`car/${i}`, 610 + i * 13, { ...s, face: s.seat ? (s.from[0] > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.atan2(SEAT.x - s.from[0], SEAT.z - s.from[1]) + (hash2(i, 5) - 0.5) }));
-  const bracing = new Bracing();
+  const bracing = new Bracing((index, id) => {
+    const { pos, facing } = people[index]!;
+    const hand = { x: pos.x + .15 * Math.sin(facing), y: pos.y + (index === 6 ? 1.31 : 1.23),
+      z: pos.z + .15 * Math.cos(facing) };
+    game.sound?.(id, game.cityOf?.(hand) ?? hand);
+  });
   people.forEach((p, i) => { p.body = CAR[i]!.body; p.afterPose = bracing.pose(i, p); });
   await view.make();
   const byDoors = { x: 0, y: SEAT.y, z: 0 };
@@ -120,7 +125,8 @@ export async function passengers(game: Stage): Promise<Passengers> {
   const step = (dt: number): void => {
     clock += dt; if (gone >= 0) gone += dt;
     bird.tick(dt, gone < 0 ? aisle.officer : null);
-    bracing.tick(dt, bird.group.rotation.x, gone < 0 ? aisle.officer : null, gone < 0 ? aisle.reply : null);
+    bracing.tick(dt, bird.group.rotation.x, gone < 0 ? aisle.officer : null, gone < 0 ? aisle.reply : null,
+      gone < 0 ? aisle.waiting : null);
     // (once he is out on the roof they are at the windows, and see who goes past)
     const out = game.hero.pos.y > 2.5;
     people.forEach((p, i) => {
