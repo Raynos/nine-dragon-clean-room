@@ -1,17 +1,55 @@
 // Project the moving pail from Ho's real off hand through the dialogue lens.
 // Canvas, people behind Ho and downloaded heads do not take part in his pose.
-import { PerspectiveCamera, Scene, Vector3, type Mesh } from 'three/webgpu';
+import { Group, PerspectiveCamera, Scene, Vector3, type Mesh } from 'three/webgpu';
 import { expect, it, vi } from 'vitest';
-import type { Game } from '../../pages/one/types';
-import { Cabin, FIRST } from '../../src/one/cabin';
+import type { Extra, Game } from '../../pages/one/types';
+import { Cabin, FIRST, bucket } from '../../src/one/cabin';
+import { CABLE_CAR, HATCH } from '../../src/move/cars';
 import { Aisle } from '../../src/one/aisle';
 import { shot } from '../../src/one/standing';
 import { speaksHere } from '../../src/one/speaking';
+import { Frame } from '../../src/zone/stories/as';
 
 let aisle: Aisle;
 vi.mock('../../src/one/crowds', () => ({ passengers: async () => ({ aisle: aisle = new Aisle([]), tick() {}, draw() {}, stop() {}, back() {} }) }));
 vi.mock('../../src/one/standing', async (load) => ({ ...(await load<object>()), headed: async () => {} }));
 vi.mock('../../src/yard/parts', () => ({ partsOf: async () => undefined }));
+
+it('follows the moving rim, leads a turn to the sergeant with the eyes and finds the hatch on the last word', async () => {
+  const car = { x: -8.9, y: 249, z: 66.4 }, extras = new Set<Extra>();
+  const city = {
+    scene: new Scene(), camera: new PerspectiveCamera(), extras, line: 'fit',
+    hero: { pos: { x: car.x, y: car.y + .03, z: car.z + 3.4 } },
+    him: { body: { s: 1 }, sockets: { sheath: new Group() } },
+    talk: () => ({ tick: () => 'on', stop() {} }),
+  } as unknown as Game;
+  const frame = new Frame(city, () => car), game = frame.game;
+  const beat = await bucket({ game, place: game, fresh: false, tries: 0, other: () => null });
+  try {
+    expect(city.talkPose).toBeTypeOf('function');
+    aisle.pail.set(.26, 1.37, 2.24);
+    const at = (t: number) => city.talkPose!(t)!;
+    expect(at(.05).gaze?.z).toBeCloseTo(car.z + 2.24);
+    car.z -= 5;
+    aisle.pail.z -= .087;
+    expect(at(.05).gaze?.z).toBeCloseTo(car.z + aisle.pail.z);
+    expect(at(.22).gaze?.x).toBeCloseTo(car.x + aisle.young.x);
+    expect(at(.28).face?.smileL).toBeGreaterThan(0);
+    expect(at(.28).face?.jaw).toBeUndefined();
+    const turn = at(.44);
+    expect(turn.gaze?.x).toBeCloseTo(car.x + aisle.chief.x);
+    expect(turn.lookAt?.x).toBeCloseTo(car.x + aisle.young.x);
+    expect(at(.52).lookAt?.x).toBeCloseTo(car.x + aisle.chief.x);
+    expect(at(.52).face?.smileL).toBe(0);
+    expect(at(.82).gaze?.y).toBeCloseTo(car.y + CABLE_CAR.roof);
+    expect(at(.82).gaze?.z).toBeCloseTo(car.z + HATCH.z);
+    expect(at(1).gaze?.x).toBeCloseTo(car.x + aisle.young.x);
+  } finally {
+    beat.stop();
+    for (const e of extras) e.stop();
+  }
+  expect(city.talkPose).toBeUndefined();
+});
 
 it('registers the inspector and guards for moving sole contacts in their own carriage', async () => {
   const on = vi.fn(), game = { scene: new Scene(), extras: new Set(), hero: { pos: { x: 0, y: 0, z: 3.4 } }, light: { edge: { on } } };

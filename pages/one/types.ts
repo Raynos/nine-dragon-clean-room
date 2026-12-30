@@ -75,6 +75,8 @@ export interface Game extends Place, Story {
   /** his body as it is drawn; and hers, one for the film before the duel, the duel and the film after it */ readonly him: Hero; zhen?: Hero; /** the bare sword is in his hand */ armed: boolean; /** his hat whole, or with the gap that she cuts into it */ hat?(whole: boolean): void; /** the line of an open talk that is on the screen, by its id */ readonly line: string | null;
   /** him, put there, with the lens behind him */ put(mark: string | Mark): void;
   /** a talk of story/talks, 'm1/bucket', as a beat of its own */ talk(id: string): Playing;
+  /** Optional direction over the player's speech, in city metres. The talk releases it on stop. */
+  talkPose?: (progress: number) => Pick<HeroState, 'lookAt' | 'gaze' | 'face'> | null;
   /** something happened that somebody has a word about: 'first-on-his-line', 'first-clean-block', 'third-clean-block', 'left-side' (src/talk/mission.ts) */ cue(name: string): void;
   sound(id: string, at?: Vec): void;
   /** a thing of the place in another state: show('stall 4', 'broken'). False: the place has no such thing */ show(name: string, how: string): boolean;

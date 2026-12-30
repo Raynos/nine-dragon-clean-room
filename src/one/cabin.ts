@@ -5,11 +5,12 @@
 // In the car's own frame, as pages/one/README.md has it: floor y 0, his seat z 3.4, the hatch over z -4.6, side doors at x +-2.5, z 0.
 import * as THREE from 'three/webgpu';
 import type { Beat, Extra, Game } from '../../pages/one/types';
+import type { Vec } from '../core/hook';
 import { clamp, smooth } from '../core/rng';
 import { CREW, HO, SERGEANT } from '../foes/clips/crew';
 import { films } from '../game/talk-view';
 import { inWay, passengers } from './crowds';
-import { CABLE_CAR } from '../move/cars';
+import { CABLE_CAR, HATCH } from '../move/cars';
 import { TALKS } from '../talk/book';
 import { isLine } from '../talk/data';
 import { partsOf } from '../yard/parts';
@@ -28,6 +29,7 @@ export const says = (talk: string, line: string | null): string | null => { cons
 
 /** the two guards at the doors */
 const DOORS = [CREW[0], CREW[3]];
+const ROOF = { x: HATCH.x, y: CABLE_CAR.roof, z: HATCH.z };
 
 export class Cabin implements Extra {
   private readonly local = new THREE.Matrix4();
@@ -96,6 +98,24 @@ export class Cabin implements Extra {
   }
   /** from him to the next of the passengers (m), for what is said round him */
   nearest(): number | null { return this.people.nearest(); }
+  /** A dry answer. His eyes come back from the bucket first, then lead the turn to the officer. */
+  reply(t: number) {
+    const { game, people } = this, { young, chief, pail } = people.aisle;
+    if (this.open || !game.line) return null;
+    let eyes: Vec = young, head: Vec = young, face = null;
+    if (game.line === 'evening') {
+      if (this.ho.spoken > .69) eyes = pail;
+    } else if (game.line === 'fit') {
+      // The pause before "Tell Zhen" and his glance up on "roof".
+      const target = (p: number) => p < .42 ? young : p < .74 ? chief : p < .91 ? ROOF : young;
+      eyes = t < .1 ? pail : target(t);
+      head = target(t - .035);
+      const dry = smooth(.12, .28, t) * (1 - smooth(.38, .52, t));
+      face = { smileL: .21 * dry, browUpL: .29 * dry, squint: .14 * dry };
+    } else if (game.line === 'other') eyes = head = chief;
+    const lookAt = game.cityOf?.(head) ?? head;
+    return { lookAt, gaze: eyes === head ? lookAt : game.cityOf?.(eyes) ?? eyes, face };
+  }
   /** the talk is over, and they have made room */
   get clear(): boolean { return this.open; } private readonly out = new Set<Standing>();
   /** s since they were drawn last, and pictures */ private due = 0; private turn = 0;
@@ -138,12 +158,22 @@ export const cabinClear = (game: Game): boolean => cabins.get(game)?.clear ?? fa
 
 /** the talk's first picture, in which the film before it ends (src/film/opening.ts): Ho from close by, his mouth and the hand with the bucket */
 export const FIRST = { eye: { x: 0.62, y: 1.6, z: 3.05 }, at: { x: 0, y: 1.32, z: 1.9 }, fov: 44 } as const;
-/** Ho; the sergeant, large, with Ho at the edge; and Tao, from where Ho stands. Nobody of crowds.ts is in the way of these */
-const told = (who: string | null, aspect: number) => who === 'tao' ? shot({ x: 0.62, y: 1.6, z: 2 }, { x: -0.02, y: 1.36, z: 3.4 }, 40, aspect) : who === 'sergeant' ? shot({ x: -0.55, y: 1.6, z: 3 }, { x: -0.75, y: 1.5, z: 0.9 }, 37, aspect) : shot(FIRST.eye, FIRST.at, FIRST.fov, aspect);
+/** Down by the pail for the answer. The low sightline clears the woven rim even when Tao nods. */
+function told(who: string | null, aspect: number) {
+  if (who === 'tao') return shot({ x: .81, y: 1.342, z: 2.11 }, { x: -.073, y: 1.412, z: 3.4 }, 32, aspect);
+  if (who === 'sergeant') {
+    // Keep Ho on the edge of the wide shot. On a tall screen, where
+    // that shoulder is out of view, bring the officer into the frame.
+    const narrow = smooth(.98, .46, aspect);
+    return shot({ x: -.55, y: 1.6, z: 3 }, { x: -.75 - .32 * narrow, y: 1.5 - .08 * narrow, z: .9 }, 37 - 5 * narrow, aspect);
+  }
+  return shot(FIRST.eye, FIRST.at, FIRST.fov, aspect);
+}
 
 /** The talk. Done when it is over or skipped; they make room for him while he already has his legs back */
 export const bucket: Beat = async ({ game, fresh }) => {
   const cabin = await Cabin.of(game); if (fresh) game.put('seat'); wrap(game); const talk = game.talk('bucket');
+  game.talkPose = t => cabin.reply(t);
   return {
     hands: 'none', ...(talk.skip ? { skip: () => talk.skip!() } : {}),
     tick(dt) { const is = talk.tick(dt); if (is === 'done') cabin.room(); return is; },
@@ -154,10 +184,10 @@ export const bucket: Beat = async ({ game, fresh }) => {
       const { x, y, z } = speaker?.pos ?? game.hero.pos;
       // Bounce from the window sits under the brim. The car moves while Ho speaks.
       const face = { x, y: y + (speaker?.eyes ?? 1.5), z };
-      films({ eye: lens.eye, faces: [face], up: .06, much: .68 }, game);
+      films({ eye: lens.eye, faces: [face], up: speaker ? .06 : -.025, much: speaker ? .68 : .9 }, game);
       return lens;
     },
-    stop() { films(null); talk.stop(); },
+    stop() { game.talkPose = undefined; films(null); talk.stop(); },
   };
 };
 /** the way out: all of them are still there, also when he begins here again */

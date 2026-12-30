@@ -65,6 +65,7 @@ export interface Solid { readonly from: Physics; readonly which: readonly Return
 /** pictures from one pose to the next of a man so far off who neither strikes nor was struck: as he goes, and as he stands. (The crowd's do the same, crowd/view.ts) */ const SELDOM = { goes: 2, stands: 3 } as const;
 export class OneGame implements PlayedGame {
   private readonly speech = new Speaking();
+  talkPose?: Game['talkPose'];
   private readonly launcher = new THREE.Vector3();
   private readonly holds = { L: new THREE.Vector3(), R: new THREE.Vector3() };
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
@@ -226,6 +227,10 @@ export class OneGame implements PlayedGame {
     else {
       const { st } = this.body, feel = st.face;
       st.face = this.speech.face(this.scene, gone, feel ?? null, true);
+      const lead = this.talkPose?.(this.speech.progress);
+      st.lookAt = lead?.lookAt ?? null;
+      st.gaze = lead?.gaze ?? null;
+      if (lead?.face) st.face = { ...lead.face, ...st.face };
       this.body.draw(gone, feet, this.contact.deck ?? this.deck, k);
       st.face = feel;
     }

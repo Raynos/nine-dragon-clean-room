@@ -1,6 +1,6 @@
 // Follow the inspection through the moving car and all three speakers. The city's
 // light grid only understands the coordinates outside.
-import { Group, PerspectiveCamera, Scene } from 'three/webgpu';
+import { Group, PerspectiveCamera, Scene, Vector3 } from 'three/webgpu';
 import { expect, it, vi } from 'vitest';
 import type { Extra, Game } from '../../pages/one/types';
 import { talkShown } from '../../src/game/talk-view';
@@ -12,6 +12,53 @@ import { Frame } from '../../src/zone/stories/as';
 vi.mock('../../src/one/crowds', () => ({ passengers: async () => ({ aisle: new Aisle([]), tick() {}, draw() {}, stop() {}, back() {} }) }));
 vi.mock('../../src/one/standing', async (load) => ({ ...(await load<object>()), headed: async () => {} }));
 vi.mock('../../src/yard/parts', () => ({ partsOf: async () => undefined }));
+
+it('looks under the bamboo brim and keeps the sergeant in frame on a narrow phone', async () => {
+  const extras = new Set<Extra>(), camera = new PerspectiveCamera();
+  const car = {
+    scene: new Scene(), camera, extras, line: 'fit', hero: { pos: { x: 0, y: .03, z: 3.4 } },
+    him: { body: { s: 1 }, sockets: { sheath: new Group() } },
+    talk: () => ({ tick: () => 'on', stop() {} }),
+  };
+  const game = car as unknown as Game;
+  const beat = await bucket({ game, place: game, fresh: false, tries: 0, other: () => null });
+  const set = () => {
+    const { eye, look, fov } = beat.lens!(1 / 30)!;
+    camera.fov = fov;
+    camera.position.copy(eye);
+    camera.rotation.set(look.pitch, look.yaw, 0, 'YXZ');
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+  };
+  try {
+    for (const aspect of [390 / 844, 402 / 874, 3 / 4, 16 / 9]) {
+      camera.aspect = aspect;
+      car.line = 'fit';
+      set();
+      // Twenty centimetres forward at the rim, clear a 25 mm downward head tilt.
+      const eyes = new Vector3(0, 1.56, 3.29);
+      const below = eyes.y - eyes.clone().lerp(camera.position, .20 / eyes.distanceTo(camera.position)).y;
+      // The pail is still up on the cut. Clear its full rim by the near plane.
+      const rim = new Vector3(.27, 1.39, 2.13);
+      expect(camera.position.distanceTo(rim)).toBeGreaterThan(.16 + camera.near);
+      expect(below).toBeGreaterThan(.025);
+      expect(Math.abs(eyes.project(camera).x)).toBeLessThan(.42);
+      car.line = 'other';
+      set();
+      // Both endpoints of the speaker's lean stay close to the left third.
+      for (const [x, z] of [[-1.09, .99], [-1.17, 1.13]]) {
+        const eye = new Vector3(x, 1.82, z).project(camera);
+        expect(eye.x).toBeGreaterThan(-.4);
+        expect(eye.x).toBeLessThan(.1);
+        expect(eye.y).toBeLessThan(.66);
+      }
+      expect(new Vector3(-1.45, 1.56, 1.11).project(camera).x).toBeGreaterThan(-.98);
+    }
+  } finally {
+    beat.stop();
+    for (const e of extras) e.stop();
+  }
+});
 
 it('carries the inspection light with the speaker, changes seats and leaves no lamp after a skip', async () => {
   const car = { x: -8.9, y: 249, z: 66.4 };
