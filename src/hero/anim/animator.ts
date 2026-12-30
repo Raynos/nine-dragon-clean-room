@@ -511,7 +511,7 @@ export class Animator {
     if (this.wGlide > 0.002) { this.poseGlide(this.tmp, vf, vs, st); p.lerp(this.tmp, this.wGlide); }
     if (this.wDive > 0.002) { this.poseDive(this.tmp, vs); p.lerp(this.tmp, this.wDive); }
     this.aim(st, sinF, cosF);
-    if (this.wZip > 0.002) { this.poseZip(this.tmp); p.lerp(this.tmp, this.wZip); }
+    if (this.wZip > 0.002) { this.poseZip(this.tmp, st, sinF, cosF); p.lerp(this.tmp, this.wZip); }
     if (this.wClimb > 0.002) { this.poseClimb(this.tmp, st, dt, false); p.lerp(this.tmp, this.wClimb); }
     if (this.wLadder > 0.002) { this.poseClimb(this.tmp, st, dt, true); p.lerp(this.tmp, this.wLadder); }
     let stood = p.hips.y;
@@ -1820,17 +1820,33 @@ export class Animator {
     _aim.normalize();
   }
 
-  private poseZip(p: Pose) {
-    const S = this.S, t = this.t, elev = Math.asin(clamp(_aim.y, -1, 1)), yaw = Math.atan2(_aim.x, Math.max(0.05, _aim.z));
-    p.hips.set(0, 0.1 * this.s, 0);
-    p.hipsRot.set(clamp((Math.PI / 2 - elev) * 0.62, 0, 1.1), yaw * 0.3, 0); p.spine.set(-0.08, yaw * 0.2 - 0.1, 0); p.chest.set(-0.12, yaw * 0.2 - 0.15, 0);
-    p.neck.set(-0.2, 0, 0); p.head.set(-0.25, 0.1, 0); p.shrugL = 0.3; p.shrugR = 0;
+  private poseZip(p: Pose, st: HeroState, sinF: number, cosF: number) {
+    const S = this.S, t = this.t, elev = Math.asin(clamp(_aim.y, -1, 1)), yaw = Math.atan2(_aim.x, Math.max(.05, _aim.z));
+    // The throw starts on the legs. Only a loaded line pulls the hips out
+    // behind the left shoulder. Gather the leading knee before the vault.
+    const a = st.hookTarget, speed = Math.hypot(st.vel.x, st.vel.z);
+    const draw = ss(2, 25, speed), lift = (1 - draw) * ss(1, 8, st.vel.y);
+    const gather = a ? draw * ss(6.4, 1.35, Math.hypot(a.x - st.pos.x, a.z - st.pos.z)) : 0;
+    const lean = clamp((Math.PI / 2 - elev) * .62, 0, 1.1) * (.23 + .77 * draw - .53 * gather);
+    const roll = .095 * (draw - gather);
+    p.hips.set(.024 * this.s * draw, (.06 + .04 * draw) * this.s, 0);
+    p.hipsRot.set(lean, yaw * .3 + roll, roll); p.spine.set(-.08 * lean, yaw * .2 - .1, -.38 * roll); p.chest.set(-.12 * lean, yaw * .2 - .15, -.5 * roll);
+    p.neck.set(-.2 * lean, 0, 0); p.head.set(-.25 * lean + .14 * gather, .1, 0); p.shrugL = .17 + .13 * draw; p.shrugR = 0;
     S.trunk(p);
-    p.handL.pos.copy(S.wp[this.rig.id.armL]).addScaledVector(_aim, (S.upper + S.fore) * 0.985);
-    p.handL.pole.set(0.6, -0.7, -0.2); p.handL.curl = 0.9; p.handL.thumb = 0.8; p.handL.rotW = 0;
-    S.arm(p, 'R', -0.6, 0.35, 0.45, 0); p.handR.curl = 0.5;
-    S.leg(p, 'L', 0.35 + 0.05 * Math.sin(t * 9), 0.06, 0.95); S.leg(p, 'R', -0.3 + 0.05 * Math.sin(t * 9 + 2), 0.08, 0.4);
-    p.footL.pitch = 0.5; p.footR.pitch = 0.95; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
+    // His shoulder has travelled with the torso since the initial aim.
+    const shoulder = S.wp[this.rig.id.armL];
+    if (a) {
+      const x = a.x - st.pos.x, z = a.z - st.pos.z;
+      _v.set(x * cosF - z * sinF, a.y - st.pos.y, x * sinF + z * cosF).sub(shoulder);
+      if (_v.lengthSq() > .01) _aim.copy(_v).normalize();
+    }
+    p.handL.pos.copy(shoulder).addScaledVector(_aim, (S.upper + S.fore) * (.96 + .025 * draw));
+    p.handL.pole.set(.6, -.7, -.2); p.handL.curl = .9; p.handL.thumb = .8; p.handL.rotW = 0;
+    S.arm(p, 'R', -.36 - .31 * draw + .22 * gather, .35 + .43 * draw, .46 + .12 * gather); p.handR.curl = .5;
+    S.leg(p, 'L', .82 + .27 * lift + .41 * gather + .04 * Math.sin(t * 9), .14, 1.24 + .22 * lift + .14 * gather);
+    S.leg(p, 'R', -.26 + .58 * gather + .05 * Math.sin(t * 9 + 2), .12, .44 + .55 * gather);
+    p.footL.pitch = .5 - .24 * gather; p.footR.pitch = .78 + .17 * draw - .33 * gather;
+    p.footL.yaw = p.footR.yaw = p.footL.spread = p.footR.spread = 0;
   }
 
   /** A limb's hold on a wall or ladder: fixed in the world, swapped for the next when the body has passed it. */
