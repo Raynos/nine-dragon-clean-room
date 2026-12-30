@@ -16,7 +16,7 @@ import {
 } from './tsl';
 import { exp2, passTexture, select } from 'three/tsl';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
-import { bloom } from 'three/addons/tsl/display/BloomNode.js';
+import { LensGlow } from './lens-glow';
 import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
 import { rtt } from 'three/tsl';
@@ -168,7 +168,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
   let still: N = light;
   if (steady) { /* (three would make this picture itself, with a depth nobody reads, and keep it on the card when the place is gone) */ const now: N = rtt(light, null as never, null as never, { depthBuffer: false, type: THREE.HalfFloatType } as never); made.push(now); const over: N = traa(now, depth, scenePass.getTextureNode('velocity'), camera as THREE.PerspectiveCamera); made.push(over); still = over.getTextureNode(); }
   /* (the eye reads its brightness out of a picture. Without haze there was none on a phone: nothing was read, and nobody saw it but in the console) */ else if (o.haze || o.grade !== false) made.push(still = rtt(light, null as never, null as never, { depthBuffer: false, type: THREE.HalfFloatType } as never));
-  const halo: N = o.glow === false ? null : bloom(still, DARK.glow, .72, DARK.glowFrom);
+  const halo: N = o.glow === false ? null : new LensGlow(still, DARK.glow, DARK.glowFrom);
   // (in the sun every wall is brighter than `glowFrom`, and the glow of all of them is a veil: such a place starts it higher)
   if (halo) { made.push(halo); tone.glow = halo.strength; tone.glowFrom = halo.threshold; }
   let seen: N = halo ? still.rgb.add(halo.rgb) : still.rgb;
