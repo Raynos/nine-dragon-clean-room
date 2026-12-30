@@ -9,6 +9,7 @@
 import type { AudioEngine, SfxId } from '../audio/engine';
 import { SFX_IDS } from '../audio/engine';
 import { loopNames, openLoop, takes } from '../sound/book';
+import { call } from '../sound/calls';
 import { CityMusic, type Street } from '../sound/city';
 import { PAGE } from '../sound/page';
 import { SPARE } from '../sound/loops';
@@ -67,7 +68,7 @@ const ONCE: Readonly<Record<string, { gain?: number; with?: string; till?: SfxId
   // (mission 6: the Red Door's second fall, 13 s in one piece)
   'house-falls': { gain: 0.8, till: 'block_fall', film: true },
 };
-export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS)];
+export const NAMES: readonly string[] = [...Object.keys(ONCE), ...Object.keys(MOMENTS), 'cage-wings', 'cage-chirp'];
 
 /** On a drop the soles and the spring of the panel sound first.
  *  The hook snaps shut as the weight settles, before the next pair lands. */
@@ -98,6 +99,16 @@ export class OneSound {
     this.cut(); this.bed.out(); const bed = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place]; if (!bed) console.warn(`no bed of sound for ${mission}.${beat} (${place}): src/one/beds.ts`); const [mix, secs] = bed ?? [{}, 1]; this.place = mix; this.low = false; this.next = TRAINS.first; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
+    if (id === 'cage-chirp' || id === 'cage-wings') {
+      const bus = this.engine.into('ambience');
+      if (!bus) return;
+      const { gain, pan } = this.heard(at), { ctx, to } = bus;
+      const side = ctx.createStereoPanner();
+      side.pan.value = pan; side.connect(to);
+      const end = call(ctx, side, id, ctx.currentTime, gain * (id === 'cage-chirp' ? .035 : .046));
+      setTimeout(() => side.disconnect(), (end - ctx.currentTime + .1) * 1000);
+      return;
+    }
     const o = ONCE[id], moment = MOMENTS[o?.with ?? id];
     if (moment) { for (const [l, v] of Object.entries(moment[0]) as [Layer, number][]) this.want[l] = v; if (o?.with) this.quiet = o.with === 'hum-back' ? TALK : Infinity; this.secs = moment[1]; this.apply(); }
     if (o) {

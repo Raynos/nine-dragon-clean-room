@@ -19,6 +19,7 @@ import { mirrored } from '../town/figures';
 import type { StreetVoiceId } from '../town/lines';
 import { CANVAS } from './folk';
 import { Aisle, type Glances } from './aisle';
+import { Canary } from './canary';
 import { Startle, type Place } from './startle';
 
 /** what these need of the page's game (pages/one/types.ts, Game) */
@@ -103,12 +104,14 @@ export async function passengers(game: Stage): Promise<Passengers> {
   const people = CAR.map((s, i) => new One(`car/${i}`, 610 + i * 13, { ...s, face: s.seat ? (s.from[0] > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.atan2(SEAT.x - s.from[0], SEAT.z - s.from[1]) + (hash2(i, 5) - 0.5) }));
   await view.make();
   const byDoors = { x: 0, y: SEAT.y, z: 0 };
-  const aisle = new Aisle(people);
+  const aisle = new Aisle(people), bird = new Canary(game);
+  aisle.canary = bird.at;
   let gone = -1, clock = 0, seen: Vec | null = null;
   // (in the talk the lens has places of its own, where nobody is in its way)
   const out = new Set<One>(), shown = (): One[] => (gone < 0 ? people : people.filter((p) => { const hit = inWay(game.camera.position, game.hero.pos, p.pos, out.has(p)); if (hit) out.add(p); else out.delete(p); return !hit; }));
   const step = (dt: number): void => {
     clock += dt; if (gone >= 0) gone += dt;
+    bird.tick(dt, gone < 0 ? aisle.officer : null);
     // (once he is out on the roof they are at the windows, and see who goes past)
     const out = game.hero.pos.y > 2.5;
     people.forEach((p, i) => {
@@ -134,9 +137,10 @@ export async function passengers(game: Stage): Promise<Passengers> {
       // Otherwise the cut to Ho brings them in a frame behind their bags and soles.
       const { x, y, z } = game.hero.pos;
       const boarding = gone < 0 && z > CABLE_CAR.hz && Math.hypot(x, y, z) < 18;
+      bird.draw(gone >= 0);
       view.draw(dt, clock, boarding ? byDoors : game.camera.position, shown(), null);
     },
-    stop() { view.stop(); },
+    stop() { bird.stop(); view.stop(); },
   };
 }
 

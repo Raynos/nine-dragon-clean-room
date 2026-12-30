@@ -25,6 +25,8 @@ export class Aisle {
   private since = 0;
   private offered = false;
   get quiet(): boolean { return this.line === 'other' && this.since > .38; }
+  get officer(): number | null { return this.line === 'other' ? this.since : null; }
+  canary?: Vec;
 
   constructor(people: readonly Rider[]) {
     this.faces = people.map(p => ({ ...p.pos, y: p.seat ? 1.18 : p.who.kind === 'child' ? 1.03 : 1.52 }));
@@ -47,7 +49,8 @@ export class Aisle {
     if (time < 0) return true;
     const cue = this.line === 'evening' ? (this.offered && time > 1.38 ? 1 : 0)
       : this.line === 'fit' ? 2 : time > 1.28 + .33 * hash2(i, 53) ? 4 : 3;
-    const aim = row[cue], target = typeof aim === 'number' ? this.faces[aim]! : aim ? this[aim] : null;
+    const looksUp = i === 0 && this.quiet && this.since > .55 && this.since < 1.13 && this.canary;
+    const aim = row[cue], target = looksUp || (typeof aim === 'number' ? this.faces[aim]! : aim ? this[aim] : null);
     if (p.gaze !== target) { p.gaze = target; this.at[i] = .07 + .07 * hash2(i, 26); }
     else if ((this.at[i] -= dt) <= 0) p.look = target;
     return true;

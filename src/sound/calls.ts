@@ -5,6 +5,8 @@ export interface Call {
   /** noise through a band: [Hz, share, seconds] */ readonly noise?: readonly [f: number, share: number, long: number]; /** it swells instead of beginning at once (s) */ readonly swell?: number;
   /** by measure: alone and close by they lay between -30 and -54 dB, and the softest were never heard over a street */ readonly level?: number; /** so many blows, so far apart (s) */ readonly times?: readonly [least: number, most: number]; readonly gap?: number;
 }
+/** The interval between the two bill openings on the train, in seconds. */
+export const CANARY_GAP = .21;
 const calls = {
   bell: { tones: [[587, 1, 3.4], [1410, .42, 2.2], [2390, .2, 1.1], [293, .3, 2.4]], noise: [3000, .15, .02] },
   'small-bell': { tones: [[1680, 1, 1.1], [4010, .35, .6]], times: [1, 2], gap: .34 },
@@ -38,6 +40,9 @@ const calls = {
   trill: { level: 1.3, tones: [[3650, 1, .075], [7300, .12, .04]], to: .8, swell: .012, times: [7, 15], gap: .088 },
   chirp: { level: 1.5, tones: [[2550, 1, .1], [5100, .14, .06]], to: 1.42, swell: .014, times: [2, 4], gap: .21 },
   wings: { level: 2, noise: [1150, 1, .055], swell: .012, times: [6, 12], gap: .07 },
+  // One bird hopping the length of the perch and answering the sergeant.
+  'cage-wings': { noise: [1740, 1, .078], swell: .018, times: [3, 3], gap: .094 },
+  'cage-chirp': { level: 1.5, tones: [[2630, 1, .129], [5260, .13, .071]], to: 1.34, swell: .015, times: [2, 2], gap: CANARY_GAP },
 } as const satisfies Record<string, Call>;
 export type CallId = keyof typeof calls;
 export const CALLS: Readonly<Record<CallId, Call>> = calls;
