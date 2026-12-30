@@ -1,6 +1,7 @@
 // The dark under somebody's feet: on the floor he stands on, none in the air, and nobody is kept who has left.
 import * as THREE from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
+import { underLamps } from '../../../src/crowd/floor-shade';
 import { Boxes, upright } from '../../../src/look/light/boxes';
 import { floorsOf, Soles } from '../../../src/look/light/soles';
 
@@ -23,6 +24,19 @@ describe('soles', () => {
   });
   it('fades as the foot lifts, and is none in a jump', () => {
     expect(stand(floor(), 2.06)[0]!.dark).toBeLessThan(0.6); expect(stand(floor(), 3.2).length).toBe(0);
+  });
+  it('projects a standing body away from the city lamp while the floor holds, and never out over a stair', () => {
+    const scene = new THREE.Scene(), body = person(); scene.add(body); scene.updateMatrixWorld(true);
+    underLamps(scene, { onFloor(_x, _y, _z, light) { light(3, 4, 0, 1.8); } });
+    const draw = (edge: number) => {
+      const s = new Soles({ ray: (x, y, _z, _dx, _dy, _dz, far) => x < edge ? y : far, inside: () => false });
+      s.on(body); s.frame(scene, EYE);
+      const g = s.mesh.geometry as THREE.InstancedBufferGeometry, p = g.getAttribute('iHow');
+      return drawn(s).flatMap((d, i) => p.getZ(i) > 0 ? [{ ...d, dx: p.getX(i), length: p.getZ(i) }] : []);
+    };
+    const [cast] = draw(5);
+    expect(cast.dx).toBeCloseTo(1); expect(cast.length).toBeGreaterThan(1); expect(cast.dark).toBeGreaterThan(.2);
+    expect(draw(.3)).toEqual([]);
   });
   it('lays one round each foot where they stand on two steps, each on its own', () => {
     const steps = new Soles({ ray: (x, y, _z, _dx, _dy, _dz, far) => Math.min(far, y - (x < 0 ? 2 : 1.83)), inside: () => false }), all = stand(steps, 2);

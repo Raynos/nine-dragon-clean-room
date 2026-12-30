@@ -1,7 +1,8 @@
 // The shadows people throw on the floor of a street with many lamps: soft, one away from each of the two lamps that light them
 // most, as dark as that lamp's share of the light, and a dark place under the feet. One draw for everybody, drawn once and
-// not once a lamp. The lamps are whatever point and spot lights the scene has, so it does not matter who made the light.
+// not once a lamp. The city has its own grid. Elsewhere, look for point and spot lights in this scene.
 import * as THREE from 'three/webgpu';
+import type { Near } from '../look/light/near';
 import { attribute, exp, float, max, mix, smoothstep, uv, vec3, vec4 } from 'three/tsl';
 
 /** how much light comes from everywhere, beside the lamps' (the same unit as theirs, at the floor) */
@@ -11,12 +12,17 @@ const LONG = 2.6, LOW = 2;
 const STRIDE = 8;
 interface Lamp { x: number; y: number; z: number; power: number; reach: number }
 interface Cast { dx: number; dz: number; long: number; dark: number }
+const pair = (): Cast[] => [{ dx: 0, dz: 1, long: .5, dark: 0 }, { dx: 0, dz: 1, long: .5, dark: 0 }];
+type Grid = Pick<Near, 'onFloor'>;
+const lamps = new WeakMap<THREE.Object3D, Grid>();
+/** Bound to this space only. The riders of a car, in their own coordinates, see their own lights. */
+export function underLamps(scene: THREE.Object3D, near: Grid): void { lamps.set(scene, near); }
 
 export class FloorShade {
   readonly mesh: THREE.Mesh; readonly material: THREE.MeshBasicNodeMaterial;
   private readonly data: Float32Array; private readonly buf: THREE.InstancedInterleavedBuffer; private readonly geo = new THREE.InstancedBufferGeometry();
-  private readonly kept = new Map<string, { at: number; now: Cast[]; to: Cast[] }>();
-  private lamps: Lamp[] = []; private n = 0; private frame = 0;
+  private readonly kept = new Map<string | number, { at: number; now: Cast[]; to: Cast[] }>();
+  private grid?: Grid; private lamps: Lamp[] = []; private n = 0; private frame = 0;
   constructor(private readonly most = 220) {
     this.data = new Float32Array(most * STRIDE); this.buf = new THREE.InstancedInterleavedBuffer(this.data, STRIDE, 1).setUsage(THREE.DynamicDrawUsage) as THREE.InstancedInterleavedBuffer;
     // (x across, z along, from the feet on)
@@ -46,33 +52,72 @@ export class FloorShade {
       if (_v.y > LOW) this.lamps.push({ x: _v.x, y: _v.y, z: _v.z, power: l.intensity * (r * 0.21 + g * 0.72 + b * 0.07), reach: l.distance || 30 });
     });
   }
-  /** `scene`: whoever only lays down places of their own (light/soles.ts) needs no lamps looked for */ begin(scene?: THREE.Object3D): void { this.n = 0; if (this.frame++ % 90 === 0 && scene) this.look(scene); }
+  begin(scene?: THREE.Object3D, gridOnly = false): void {
+    this.n = 0; this.grid = scene && lamps.get(scene);
+    if (this.frame++ % 90 === 0) {
+      if (scene && !this.grid && !gridOnly) this.look(scene);
+      for (const [key, k] of this.kept) if (this.frame - k.at > 90) this.kept.delete(key);
+    }
+  }
   /** somebody `tall`, standing there, `far` from the lens */
   add(key: string, x: number, y: number, z: number, tall: number, far: number): void {
     this.put(x, y, z, 0, 1, -0.5, 0.62 * Math.min(1, Math.max(0, (60 - far) / 30)));
-    if (far > 34) return;
+    this.cast(key, x, y, z, tall, far, (dx, dz, long, dark) => this.put(x, y, z, dx, dz, long, dark));
+  }
+  /** Near the lens, sample every picture. Fade between lamps instead of sweeping a
+   * shadow round the body when the nearest two exchange places. */
+  cast(key: string | number, x: number, y: number, z: number, tall: number, far: number,
+    lay: (dx: number, dz: number, long: number, dark: number) => void): void {
+    if (far >= 34 || (!this.grid && !this.lamps.length)) return;
     let k = this.kept.get(key);
-    if (!k) this.kept.set(key, (k = { at: this.frame - 100, now: [{ dx: 0, dz: 1, long: 0.5, dark: 0 }, { dx: 0, dz: 1, long: 0.5, dark: 0 }], to: [] }));
-    if (this.frame - k.at > 12) { const first = k.at < 0 || !k.to.length; k.to = this.two(x, y, z, tall); k.at = this.frame; if (first) k.now = k.to.map((c) => ({ ...c })); }
-    // (from lamp to lamp it fades: it does not jump round them)
-    k.to.forEach((t, i) => { const c = k!.now[i], same = c.dx * t.dx + c.dz * t.dz > 0.6; if (same) { c.dx += (t.dx - c.dx) * 0.12; c.dz += (t.dz - c.dz) * 0.12; c.long += (t.long - c.long) * 0.12; c.dark += (t.dark - c.dark) * 0.1; } else if ((c.dark *= 0.85) < 0.02) Object.assign(c, t, { dark: 0.02 }); if (c.dark > 0.03) this.put(x, y, z, c.dx, c.dz, c.long, c.dark * Math.min(1, (34 - far) / 10)); });
+    if (!k) this.kept.set(key, (k = { at: 0, now: pair(), to: pair() }));
+    if (!k.at || this.frame - k.at >= (far < 8 ? 1 : far < 18 ? 4 : 12)) {
+      this.two(x, y, z, tall, k.to);
+      if (!k.at) { Object.assign(k.now[0], k.to[0]); Object.assign(k.now[1], k.to[1]); }
+      else {
+        // Pair each with the direction it had, even if the other is now stronger.
+        const [a, b] = k.now, [u, v] = k.to;
+        if ((a.dx - b.dx) * (u.dx - v.dx) + (a.dz - b.dz) * (u.dz - v.dz) < 0) k.to.reverse();
+      }
+      k.at = this.frame;
+    }
+    const turn = far < 8 ? .55 : .2;
+    for (let i = 0; i < 2; i++) {
+      const c = k.now[i], t = k.to[i];
+      if (!t.dark) c.dark *= .75;
+      else if (c.dx * t.dx + c.dz * t.dz > .6) {
+        c.dx += (t.dx - c.dx) * turn; c.dz += (t.dz - c.dz) * turn;
+        c.long += (t.long - c.long) * turn; c.dark += (t.dark - c.dark) * .25;
+      } else if ((c.dark *= .65) < .02) Object.assign(c, t, { dark: .02 });
+      if (c.dark > .03) lay(c.dx, c.dz, c.long, c.dark * Math.min(1, (34 - far) / 10));
+    }
   }
   /** one sole, so high over the floor (m): the dark line that says it stands there, gone as it lifts */
   sole(x: number, y: number, z: number, facing: number, up: number): void { this.put(x, y, z, Math.sin(facing), Math.cos(facing), -0.06, 0.95 * Math.max(0, 1 - up / 0.09), 0.2); }
-  private two(x: number, y: number, z: number, tall: number): Cast[] {
-    let sum = ROUND; const all: (Cast & { e: number })[] = [];
-    for (const l of this.lamps) {
-      const dx = x - l.x, dz = z - l.z, h = l.y - y, flat = Math.hypot(dx, dz), d2 = flat * flat + h * h, d = Math.sqrt(d2);
-      if (d > l.reach) continue;
-      const e = (l.power / Math.max(1, d2)) * (h / d) * (1 - (d / l.reach) ** 4) ** 2; sum += e;
-      all.push({ e, dx: dx / Math.max(flat, 0.01), dz: dz / Math.max(flat, 0.01), long: Math.min(LONG, h > tall + 0.2 ? (flat * tall) / (h - tall) : LONG), dark: 0 });
+  // Keep the two largest contributions with no per-lamp objects or sorting.
+  private sum = 0; private tall = 0; private picks = pair();
+  private readonly weigh = (dx: number, h: number, dz: number, e: number): void => {
+    this.sum += e;
+    const [a, b] = this.picks;
+    if (e <= b.dark || h < .7) return;
+    const flat = Math.sqrt(dx * dx + dz * dz);
+    if (flat < .04) return;
+    b.dx = dx / flat; b.dz = dz / flat; b.dark = e;
+    b.long = h > this.tall ? Math.min(LONG, flat * this.tall / (h - this.tall)) : LONG;
+    if (e > a.dark) { this.picks[0] = b; this.picks[1] = a; }
+  };
+  private two(x: number, y: number, z: number, tall: number, out: Cast[]): void {
+    this.sum = ROUND; this.picks = out; this.tall = tall;
+    out[0].dark = out[1].dark = 0;
+    if (this.grid) this.grid.onFloor(x, y, z, this.weigh);
+    else for (const l of this.lamps) {
+      const dx = x - l.x, dz = z - l.z, h = l.y - y, d2 = dx * dx + dz * dz + h * h, d = Math.sqrt(d2);
+      if (h > 0 && d < l.reach) this.weigh(dx, h, dz, l.power / Math.max(1, d2) * (h / d) * (1 - (d / l.reach) ** 4) ** 2);
     }
-    all.sort((a, b) => b.e - a.e);
-    const out: Cast[] = all.slice(0, 2).map(({ e, ...c }) => ({ ...c, dark: Math.min(0.75, (e / sum) * 1.15) * Math.min(1, c.long / 0.5) }));
-    while (out.length < 2) out.push({ dx: 0, dz: 1, long: 0.5, dark: 0 });
-    return out;
+    for (const c of out) c.dark = Math.min(.62, c.dark / this.sum * .9) * Math.min(1, c.long / .5);
   }
-  private put(x: number, y: number, z: number, dx: number, dz: number, long: number, dark: number, wide = 1): void {
+  /** A negative length marks the diffuse contact at the foot itself. */
+  put(x: number, y: number, z: number, dx: number, dz: number, long: number, dark: number, wide = 1): void {
     if (this.n >= this.most || dark <= 0) return;
     const l = Math.hypot(dx, dz) || 1;
     this.data.set([x, y + 0.012, z, dark, dx / l, dz / l, long, wide], this.n++ * STRIDE);
