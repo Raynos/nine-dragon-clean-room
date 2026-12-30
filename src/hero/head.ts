@@ -292,8 +292,11 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       // A shallow Cupid's bow on the seam, carried by both lips.
       if (Math.abs(Y - yM) < 0.014 && Math.abs(theta) < 0.32) {
         const u = Math.abs(theta) / 0.25;
-        Y += (0.00095 * Math.exp(-Math.pow((u - 0.35) / 0.24, 2)) - 0.00028 * Math.cos(4 * u)) *
-          ss(1.19, 0.84, u) * ss(0.014, 0, Math.abs(Y - yM));
+        // At street resolution the first sample is already a quarter
+        // of the way to the corner. Let the seam leave the centre flat.
+        const bow = street ? .00058 * ss(0, .46, u) * ss(.94, .46, u) :
+          .00095 * Math.exp(-Math.pow((u - .35) / .24, 2)) - .00028 * Math.cos(4 * u);
+        Y += bow * ss(1.19, .84, u) * ss(.014, 0, Math.abs(Y - yM));
       }
       cast(theta, Y, P);
       // Blended skinning moves points along chords. Where a point follows

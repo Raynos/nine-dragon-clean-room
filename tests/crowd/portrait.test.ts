@@ -14,6 +14,10 @@ it.each(['skewer 5', 'porter 8', 'granny 2'])('supports the lip bow and a comple
   expect(lip[centre + 1][0] - lip[centre][0]).toBeLessThan(.0067);
   expect(lip[centre - 1][0] - lip[centre][0]).toBeGreaterThan(-.0067);
   expect(Math.min(lip[centre + 2][1], lip[centre - 2][1])).toBeGreaterThan(lip[centre][1]);
+  // A sharp V through the middle survives even a broad smile. Keep
+  // this saddle shallow, including on the small jaw.
+  const slope = (i: number): number => (lip[centre + i][1] - lip[centre][1]) / Math.abs(lip[centre + i][0] - lip[centre][0]);
+  expect(Math.max(slope(1), slope(-1))).toBeLessThan(.086);
   const middle = upper.length >> 1;
   expect(upper.length).toBeGreaterThanOrEqual(7);
   expect(Math.abs(upper[middle][0] - marks.ex!)).toBeLessThan(.004);
