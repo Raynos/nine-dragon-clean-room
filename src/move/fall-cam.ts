@@ -2,6 +2,7 @@
 // It only asks things of the spring camera (src/actors/camera.ts), which keeps out of every wall by itself.
 // The look stick always wins: whoever turns it keeps what he turned to for N.camYield seconds.
 import type { SpringCamera } from '../actors/camera';
+import type { Vec } from '../core/hook';
 import { angDiff, clamp, damp, lerp } from '../core/rng';
 import { M } from '../metrics';
 import { overWater } from './catches';
@@ -33,6 +34,7 @@ export class FallCam {
   down = 0;
   private steep = 0; private steepTo = 0; private steepT = 0;
   private hasty = false;
+  private roof: Vec | null = null;
   /** his hands caught him, and the lens is still on the wall's side of him */
   private saved = false;
   /** and he still hangs where he was caught */
@@ -127,7 +129,17 @@ export class FallCam {
     const more = this.higher(dt, aspect, why === 'fall' && !held && !h.dead);
     // (over him there is room at once: the boom need not take its time)
     if (more > 0.05) { cam.shot.haste = STEEP.haste; this.hasty = true; } else if (this.hasty) { cam.shot.haste = 1; this.hasty = false; }
-    if (why && !held) {
+    // Look down the taut line to its landing. With the normal shoulder
+    // shot the roof disappeared under the picture just before touchdown.
+    // Leave yaw and the player's pitch alone, including a deliberate look up.
+    if (h.st !== 'vault') this.roof = h.zip?.a.rail ? h.zip.a.land : null;
+    const roof = this.roof;
+    const framing = roof && cam.handsOff > .045 && cam.pitch < .28;
+    if (framing) {
+      const range = Math.hypot(h.pos.x - roof.x, h.pos.z - roof.z);
+      const pitch = -clamp(Math.atan2(h.pos.y + 1.1 - roof.y, range + 4), .13, .28);
+      cam.shot.tilt = damp(cam.shot.tilt, Math.min(0, pitch - cam.pitch), 10, dt);
+    } else if (why && !held) {
       let want: number = this.saved ? SAVED.down : N.camLeast;
       if (why === 'edge') want = 48;
       else if (h.ending) {
@@ -141,7 +153,7 @@ export class FallCam {
     } else if (!why && this.k > 0) { if (!held) cam.shot.tilt = damp(cam.shot.tilt, h.st === 'hang' ? this.atHim() : wet, 7, dt); } else if (!why) cam.shot.tilt = damp(cam.shot.tilt, wet, 9, dt);
     const out = why === 'edge' || (!why && this.k < 0.4) ? 0 : s;
     // (its own boom is a good quarter longer already when it looks down)
-    cam.shot.boom = damp(cam.shot.boom, this.hangs && !this.saved ? HANG.boom : lerp(1, N.camBoom / (M.boomWide * 1.25), out), this.hangs ? 4 : 8, dt);
+    cam.shot.boom = damp(cam.shot.boom, this.hangs && !this.saved ? HANG.boom : roof ? 1.12 : lerp(1, N.camBoom / (M.boomWide * 1.25), out), this.hangs ? 4 : 8, dt);
     cam.shot.rise = damp(cam.shot.rise, why === 'edge' ? 0.5 : this.saved ? SAVED.rise : more * STEEP.rise, 6, dt);
     cam.speedFov = damp(cam.speedFov, N.camWider * out, 6, dt);
   }
