@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { BELOW, BOARDS, hangingWalk } from '../../src/districts/hanging-village/below';
-import { ROW } from '../../src/districts/hanging-village/where';
+import { ROPES, ROW, ropeAt } from '../../src/districts/hanging-village/where';
 import { ties } from '../../src/districts/hanging-village/way';
 import { Shape } from '../../src/look/parts/shape';
 
@@ -11,6 +11,19 @@ it('houses sharing a rope make one binding in each row', () => {
     seen.add([a,b,c].map(v => v.map(x => Math.round(10000*x)).join(',')).sort().join('/'));
   });
   expect(seen.size).toEqual(s.triangles);
+});
+
+it('no guy or free end enters the core of a great rope', () => {
+  const s = new Shape();
+  ties(s);
+  let least = Infinity;
+  s.each((a,b,c) => {
+    for (const [x,y,z] of [a,b,c]) for (let i = 0; i < ROPES.length; i++) {
+      const [cx, , cz] = ropeAt(i,y);
+      least = Math.min(least, Math.hypot(x-cx, z-cz));
+    }
+  });
+  expect(least).toBeGreaterThan(.125);
 });
 
 it('each hanger runs straight from the bottom bearer to a beam overhead', () => {

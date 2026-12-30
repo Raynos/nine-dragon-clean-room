@@ -111,19 +111,22 @@ export const landingRails = ({ flights, turns, landings, open, gap }: Pick<Stair
 const LAY = 2.7, STRAND = .165, OFF = .16, THIRD = Math.PI * 2/3;
 const BANDS = [...new Set(HOUSES.map(h => floorOf(h.row)-1.4))];
 
+// Radial distance to the convex hull of the three strands, allowing
+// for the thickness of any cord we are laying over them.
+function around(i: number, a: number, h: number, r: number, out: number): V3 {
+  const [x, , z] = ropeAt(i,h), delta = a - h*LAY;
+  const d = Math.abs(delta - THIRD * Math.round(delta/THIRD));
+  const u = OFF*Math.sin(d), to = Math.atan2(r*Math.sin(THIRD/2), OFF+r*.5);
+  const radius = out + (d < to ? OFF*Math.cos(d) + Math.sqrt(r*r-u*u) : (r+OFF*.5)/Math.cos(THIRD/2-d));
+  return [x + Math.cos(a)*radius, h, z + Math.sin(a)*radius];
+}
+
 /** A continuous seizing. In cross section the binder hugs a strand, crosses
  * the valley along their common tangent, then hugs the next strand. */
 function bind(s: Shape, i: number, y: number, turns: number, by: Paint, red: boolean): void {
   const line: V3[] = [], r = STRAND + .029;
-  const to = Math.atan2(r*Math.sin(THIRD/2), OFF+r*.5);
   const phase = (i ? .46 : -.43) + (luck('tie', Math.round(y*10))-.5) * .93;
-  const at = (a: number, h: number, out: number): V3 => {
-    const [x, , z] = ropeAt(i,h), delta = a - h*LAY;
-    const d = Math.abs(delta - THIRD * Math.round(delta/THIRD));
-    const u = OFF*Math.sin(d);
-    const radius = out + (d < to ? OFF*Math.cos(d) + Math.sqrt(r*r-u*u) : (r+OFF*.5)/Math.cos(THIRD/2-d));
-    return [x + Math.cos(a)*radius, h, z + Math.sin(a)*radius];
-  };
+  const at = (a: number, h: number, out: number): V3 => around(i, a, h, r, out);
   const steps = red ? 10 : 12, pitch = .061;
   line.push(at(phase-.3, y+.018, -.07));
   for (let k = 0; k <= turns*steps; k++) {
@@ -168,12 +171,43 @@ export function greatRope(s: Shape, i: number, top: number): void {
   for (const e of [-1, 1]) { s.at([x, LOW - .35, z + e * .95], e * 20, () => s.box([-.3, -.45, -.27], [.3, .4, .27], { scan: 'rock-dark', tint: [1.4, 1.35, 1.25], wet: .4 }, { bevel: .11 })); lashing(s, [x, LOW + .1, z + e * .95], .3, 2); }
   for (let k = 0; k < 5; k++) lashing(s, [x, LOW + .75 + k * .12, z], .34, 1);
 }
+// The nearer guys go round the cliff side of the rope. The long ones
+// come in on the far side. The tangent must support all three strands.
+function guy(s: Shape, i: number, from: V3, h: number): void {
+  const [x, , z] = ropeAt(i,h), dx = from[0]-x, dz = from[2]-z;
+  const distance = Math.hypot(dx,dz), side = (dz > 0 ? 1 : -1) * (distance > 4.2 ? -1 : 1);
+  // Two compressed layers of cord over the surface of the strand.
+  const r = STRAND + .101;
+  let a = Math.atan2(dz,dx);
+  for (let k = 0; k < 3; k++) {
+    const theta = h*LAY + k*THIRD, cx = OFF*Math.cos(theta), cz = OFF*Math.sin(theta);
+    const normal = Math.atan2(dz-cz, dx-cx) + side*Math.acos(r/Math.hypot(dx-cx,dz-cz));
+    if (Math.cos(normal-theta) < .5 - 1e-8) continue;
+    a = Math.atan2(cz+r*Math.sin(normal), cx+r*Math.cos(normal));
+    break;
+  }
+  const [tx, , tz] = around(i,a,h,r,0);
+  const line: V3[] = [], sag = .035 + .018*distance;
+  for (let j = 0; j <= 6; j++) {
+    const t = j/6;
+    line.push([from[0]+t*(tx-from[0]), from[1]+t*(h-from[1])-4*sag*t*(1-t), from[2]+t*(tz-from[2])]);
+  }
+  // Slide over the band, bed into it, then tuck into the next turn.
+  for (let j = 1; j <= 4; j++) line.push(around(i, a+side*.265*j, h+.008*j, r, -.002*j));
+  line.push(around(i, a+side*1.25, h+.018, r, -.089));
+  s.tube(line, .045, HEMP, 7);
+}
+
 /** from every leg's head a line to the nearest great rope, and round it */
 export function ties(s: Shape): void {
   const bound = new Set<number>();
   for (const h of HOUSES) {
     const y = floorOf(h.row) - .7, i = ROPES.map((r, k) => [Math.abs(r.z[0] - h.z), k] as const).sort((a, b) => a[0] - b[0])[0]![1], to = ropeAt(i, y - .5), t = h.turn * RAD;
-    for (const e of [-1, 1]) { const u = e * (h.wide / 2 - .7), from: V3 = [h.x + Math.cos(t) * u + Math.sin(t) * 2.3, y, h.z - Math.sin(t) * u + Math.cos(t) * 2.3]; slack(s, from, [to[0], to[1] + e * .12, to[2]], .32, .045, HEMP, 9); }
+    for (const e of [-1, 1]) {
+      const u = e * (h.wide / 2 - .7);
+      const from: V3 = [h.x + Math.cos(t) * u + Math.sin(t) * 2.3, y, h.z - Math.sin(t) * u + Math.cos(t) * 2.3];
+      guy(s, i, from, to[1] - .056 + e*.077);
+    }
     const key = h.row * ROPES.length + i;
     if (bound.has(key)) continue;
     bound.add(key);
