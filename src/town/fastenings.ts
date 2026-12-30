@@ -4,14 +4,16 @@ import { Vector3 } from 'three/webgpu';
 import { fastening, type Wardrobe } from '../hero/garments';
 import { MAT, Skin } from '../hero/geo';
 
-const turn = [[5, -3], [15, -2.5], [28, -5], [35, 0], [28, 5], [15, 2.5], [5, 3]];
+const full = [[5, -3], [15, -2.5], [28, -5], [35, 0], [28, 5], [15, 2.5], [5, 3]];
+// A single straight run out and back is enough for the phone portrait.
+const straight = [full[0], full[2], full[3], full[4], full[6]];
 
 /** Cut with the coat so the work follows the wearer's shoulders and
  * shares the cloth's draw. A jacket with no buttons takes an inset bead. */
 export function frogs(w: Wardrobe, bead: number[], thread: number[]) {
   const { B, gear: g } = w, mm = B.s / 1000, v = new Vector3(), skin = new Skin();
   if (!w.placket || w.out.apron) return;
-  const start = g.mark();
+  const start = g.mark(), turn = B.q < .4 ? straight : full;
   for (const t of [.14, .32, .5]) {
     const fit = fastening(w, t)!;
     const place = (x: number, y: number, z: number, mat: number, tint: number[], tone: number) => {
