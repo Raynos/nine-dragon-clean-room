@@ -81,7 +81,10 @@ export class CityAir {
     this.black = !this.adapts || power.here(eye) >= 0.5 ? 0 : power.busy ? this.black : this.black + dt; const used = this.black > 0 ? Math.min(1, this.black / USED) : Math.max(0, this.used - dt);
     if (used !== this.used) { this.used = used; hours.used(used); (light.lift.value as THREE.Vector2).y = Math.max(light.least, used * 1.2); }
     if (this.hands?.tick(this.black, dt, power.now)) light.again();
-    storm.tick(dt); this.wet.value = storm.wet; hours.strike(storm.flash);
+    storm.tick(dt); this.wet.value = storm.wet;
+    // In the harbour the luminous channel and directional light are
+    // explicit. Leave only the diffuse return for rain and local haze.
+    hours.strike(storm.flash * (storm.coast ? .13 : 1));
     if (rain) { const [x, z] = leanOf(storm.now); rain.hard.value = storm.now.rain; (rain.lean.value as THREE.Vector2).set(x, z); (rain.sky.value as THREE.Color).copy(light.sky.value as THREE.Color); rain.follow(eye, dt); }
     if (mirror) { mirror.time.value += dt; mirror.rain.value = storm.now.rain; const y = this.floor(eye.y); if (y !== mirror.height) mirror.lay(y); }
     if (light.grids.coarse.low) { hours.sees(light.opens(eye), this.seen ? dt : 0); this.seen = true; }

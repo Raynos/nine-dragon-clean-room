@@ -10,7 +10,7 @@ import { CanopySpray } from '../../look/light/canopy-spray';
 import { leanOf, WEATHER } from '../../look/light/storm';
 
 /** drawn so many pictures at the start, without a drop in them */
-const FIRST = 4, /** how hard it comes down: between a wet evening (1) and a storm (2), below the lightning */ HARD = 1.35, /** 0 to 1: less than this is none */ NONE = 0.02;
+const FIRST = 4, /** how hard it comes down: between a wet evening (1) and a storm (2), below local strikes, with a view of the storm offshore */ HARD = 1.35, /** 0 to 1: less than this is none */ NONE = 0.02;
 export class Shower {
   readonly rim: CanopyRim;
   readonly spray: CanopySpray;

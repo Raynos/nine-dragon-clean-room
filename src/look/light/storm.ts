@@ -60,7 +60,7 @@ export class Storm {
     // Short bursts of rain leave no credit for the following shower.
     if (this.coast && this.to.rain >= .86 && n.rain >= .55 && n.rain <= 1.4) {
       this.gathering += dt;
-      if (this.gathering >= 6.4 && this.time - this.struck >= this.interval) this.strike(this.count ? .36 + this.random() * .33 : .63);
+      if (this.gathering >= 9.1 && this.time - this.struck >= this.interval) this.strike(this.count ? .36 + this.random() * .33 : .63);
     } else this.gathering = 0;
     this.flash = this.reduced ? 0 : stroke(this.time - this.struck) * this.strong;
   }
