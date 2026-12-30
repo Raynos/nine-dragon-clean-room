@@ -70,6 +70,10 @@ export function moves(g: THREE.BufferGeometry, [x, y, z]: readonly [number, numb
 }
 export class Whole {
   readonly mesh: Joined; private readonly rooms: ReadonlyMap<string, Room>; private readonly at = new Map<string, number>(); private chip: Chip | null = null;
+  // For sorting, three wants a centre for the whole geometry and would
+  // otherwise scan three million corners on first sight. Include the
+  // padding at zero. Culling still uses each slot's exact current ball.
+  private readonly extent = new THREE.Box3(new THREE.Vector3(), new THREE.Vector3());
   /** `rooms`: the most each piece ever takes */
   constructor(material: THREE.Material, rooms: ReadonlyMap<string, Room>, name: string) {
     this.rooms = new Map([...rooms].filter(([, r]) => r.indices)); rooms = this.rooms;
@@ -92,6 +96,7 @@ export class Whole {
       if (packed(g) && !g.morphAttributes.position?.length) bounded(g);
       else { g.computeBoundingBox(); g.computeBoundingSphere(); }
     }
+    this.extent.union(g.boundingBox!).getBoundingSphere(mesh.geometry.boundingSphere ??= new THREE.Sphere());
     const ball = g.boundingSphere!.clone();
     if (had === undefined) {
       if (this.chip) throw new Error(`${id} comes too late: nothing new goes in once the page's copy is gone`);

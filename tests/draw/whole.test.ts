@@ -27,6 +27,20 @@ it('keeps the empty skyline out of shader preparation until its first cell suppl
   w.dispose();
 });
 
+it('gives the renderer a centre for sorting before the first picture and keeps it around replacements', () => {
+  const w = new Whole(new THREE.MeshBasicMaterial(), new Map([['east', ROOM], ['west', ROOM]]), 'skyline');
+  const g = w.mesh.geometry;
+  w.add('east', box(), [30, 0, 0]);
+  expect(g.boundingSphere?.containsPoint(new THREE.Vector3(31, 0, 0))).toBe(true);
+  w.add('west', box(), [-30, 0, 0]);
+  expect(g.boundingSphere?.center.x).toBe(0);
+  w.add('west', box(), [-80, 0, 0]);
+  expect(g.boundingSphere?.containsPoint(new THREE.Vector3(-81, 0, 0))).toBe(true);
+  expect(g.boundingSphere?.containsPoint(new THREE.Vector3(31, 0, 0))).toBe(true);
+  expect(w.mesh.slots[1]!.ball.radius).toBeCloseTo(Math.sqrt(3));
+  w.dispose();
+});
+
 it('pieces side by side are one draw, and one that is hidden is never drawn', () => {
   const { w, draws } = row(8); expect(draws(35, 100)).toEqual([[0, 8]]); expect(draws(35, 17)).toEqual([[2, 4]]);
   w.show('3', false); expect(draws(35, 100)).toEqual([[0, 3], [4, 4]]); w.show('3', true); w.remove('7'); expect(draws(35, 100)).toEqual([[0, 7]]);
