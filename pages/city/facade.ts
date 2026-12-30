@@ -44,6 +44,33 @@ function bricksOf({ no, across, storey, high, tall, own, side, soft, paint, patc
   const row: N = high.div(.15), bricks: N = max(lines(row, .16), lines(along.div(.42).add(floor(row).mod(2).mul(.5)), .07)), brick: N = mix(vec3(.2, .105, .075), vec3(.24, .22, .19), bricks.mul(near.mul(.6).add(.2))), course: N = max(box(high, -.1, .14, soft), box(high, tall.sub(.05), tall.add(1), soft)), pipe: N = box(inHouse, -1, .035, side), pipe2: N = box(inHouse, 2.02, 2.05, side).mul(step(.5, h(41)));
   return { wall: mix(paint, brick, patch.mul(mix(float(.45), float(.8), h(73)))), course, pipes: max(pipe, pipe2).mul(.75) };
 }
+
+/** The dirty water that escapes at the ends of a sill darkens and rusts
+ * the lime. Its skirts widen with the footprint of a pixel. All inputs
+ * are from the wall and opening already being shaded. */
+function belowSill(distance: N, edge: N, side: N, soft: N, stain: N, seed: N, visible: N) {
+  return Fn(() => {
+    const tint: N = vec3(1).toVar();
+    const p: N = vec4(distance, edge, side.mul(2.9), soft).toVar();
+    const s: N = vec3(seed, stain, visible).toVar();
+    If(s.z.greaterThan(.015), () => {
+      const fromFoot: N = p.x.max(0).toVar();
+      const jitter: N = s.y.sub(.5).mul(.052).add(fract(s.x.mul(91)).sub(.5).mul(.12));
+      const width: N = fract(s.x.mul(59)).mul(.064).add(.035).toVar();
+      const reach: N = width.add(p.z).toVar();
+      const band: N = abs(p.y.add(jitter).sub(.048));
+      const falls: N = smoothstep(fract(s.x.mul(119)).mul(1.64).add(.45), .03, fromFoot);
+      const run: N = smoothstep(reach, float(0), band).mul(width.div(reach))
+        .mul(falls).mul(s.y.mul(.79).add(.39)).toVar('sillRun');
+      const cover: N = smoothstep(p.z.add(.17), -.02, p.y);
+      const shadow: N = smoothstep(p.w.add(.37), .01, fromFoot).mul(cover).toVar('sillShadow');
+      const down: N = smoothstep(p.w.negate(), p.w, p.x);
+      const loss: N = vec3(.37, .57, .64).mul(run).add(vec3(.46, .44, .4).mul(shadow));
+      tint.assign(float(1).sub(loss.mul(s.z).mul(down).min(.79)));
+    });
+    return tint;
+  })();
+}
 /** a wall whose windows stand before it as things of their own (src/look/parts/middle.ts) */
 export function wallOf(w: Wall): N { const { wall, course } = bricksOf(w); return wall.mul(course.mul(.26).oneMinus()); }
 
@@ -71,8 +98,16 @@ export function facade({ no, across, storey, high, tall, own, side, soft, base, 
   const x0: N = barred.mul(.3).add(wide.mul(.14)).add(balcony.mul(.16)).add(shut.mul(.32)).add(h(91).mul(.06)).toVar(), x1: N = barred.mul(.68).add(wide.mul(.84)).add(balcony.mul(.82)).add(shut.mul(.66)).toVar(), y0: N = barred.mul(1.3).add(wide.mul(.92)).add(balcony.mul(.12)).add(shut.mul(.8)).toVar(), y1: N = float(2.36).add(h(57).mul(.2)).toVar();
   const hole: N = box(across, x0, x1, side).mul(box(high, y0, y1, soft)).mul(some).toVar(), rim: N = box(across, x0.sub(.028), x1.add(.028), side).mul(box(high, y0.sub(.09), y1.add(.07), soft)).mul(some).mul(hole.oneMinus()), k: N = across.sub(x0).div(x1.sub(x0)).toVar();
   // its wall: the house's wash, lighter or darker, a course at every floor, a pipe where two houses meet, and bare brick where the plaster is off
-  const wash: N = list(WASH, h(7)), grey: N = dot(base, vec3(.3, .55, .15)), block: N = list(GROUNDS, ground).mul(b(31).mul(.7).add(.65)).mul(min(grey, .5).mul(.9).add(.72)), painted: N = mix(base.mul(h(19).mul(.35).add(.62)), max(grey, .16).mul(wash).mul(h(23).mul(.5).add(.95)), up.mul(.6).add(.32)), paint: N = mix(painted, block, far.mul(.85));
-  const { wall, course, pipes } = bricksOf({ no, across, storey, high, tall, own, side, soft, paint, patch: patch.mul(far.mul(.8).oneMinus()), along, near }); let q: N = wall;
+  const wash: N = list(WASH, h(7)), grey: N = dot(base, vec3(.3, .55, .15)), block: N = list(GROUNDS, ground).mul(b(31).mul(.7).add(.65)).mul(min(grey, .5).mul(.9).add(.72)), painted: N = mix(base.mul(h(19).mul(.35).add(.62)), max(grey, .16).mul(wash).mul(h(23).mul(.5).add(.95)), up.mul(.6).add(.32)), chalk: N = dot(painted, vec3(.3, .55, .15)).mul(.74).add(.047);
+  // A fresh patch keeps the dye the builder chose. On exposed faces
+  // daylight and the lime below the wash have bleached the older paint.
+  const plaster: N = mix(vec3(1.12, 1, .84), vec3(.92, 1, 1.025), b(19)).mul(chalk);
+  const bleached: N = h(71).mul(.26).add(.26).add(stain.mul(.13));
+  const paint: N = mix(mix(painted, plaster, bleached), block, far.mul(.84));
+  const { wall, course, pipes } = bricksOf({ no, across, storey, high, tall, own, side, soft, paint, patch: patch.mul(far.mul(.8).oneMinus()), along, near }); const edge: N = max(x0.sub(across), across.sub(x1)).mul(2.9).toVar();
+  const wet: N = belowSill(y0.sub(high), edge, side, soft, stain, cell,
+    here.mul(some).mul(balcony.oneMinus()).mul(smoothstep(-.23, .025, y0.sub(high))));
+  let q: N = wall.mul(wet);
   // what the rain draws under a sill, and the shade in which a balcony puts the wall
   const wept: N = box(across, x0.add(.04), x1.sub(.04), side.add(.03)).mul(smoothstep(0, 1.1, high)).mul(step(high, y0.sub(.08))).mul(some); q = q.mul(wept.mul(.34).oneMinus()).mul(course.mul(far.mul(.24).add(.26)).oneMinus());
   q = mix(q, vec3(.1, .09, .085), pipes); q = mix(q, mix(vec3(.3, .29, .27), paint.mul(1.25), h(29)), rim);
@@ -101,7 +136,7 @@ export function facade({ no, across, storey, high, tall, own, side, soft, base, 
   const veiled: N = max(step(.7, l(43)), step(l(17).mul(1.6), k)), fold: N = cos(k.mul(l(67).mul(16).add(30)).add(cos(k.mul(9).add(l(71).mul(6))).mul(1.6))).mul(.5).add(.5), folds: N = mix(float(1), fold.mul(.62).add(.38).mul(smoothstep(y0.sub(.1), y0.add(.45), high).mul(.4).add(.6)), veiled.mul(near));
   const paneLight: N = mix(room.light, float(.78), max(veiled, blind)).mul(room.glass.mul(.87).add(.09));
   const mask: N = max(bar, grid.mul(.8)).oneMinus().mul(rail.mul(bars).oneMinus()).mul(hung.oneMinus());
-  const border: N = max(max(x0.sub(across), across.sub(x1)).mul(2.9), max(y0.sub(high), high.sub(y1)));
+  const border: N = max(edge, max(y0.sub(high), high.sub(y1)));
   const bounce: N = smoothstep(.32, -.015, border).mul(hole.oneMinus()).mul(.093).mul(some);
   const intensity: N = l(23).mul(l(23)).mul(1.9).add(.35).mul(awake);
   const shine: N = hue.mul(intensity).mul(shade).mul(drawn).mul(folds).mul(lamp)

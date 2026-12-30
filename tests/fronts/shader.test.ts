@@ -43,6 +43,13 @@ test('what a house shows only from afar is reckoned behind an If', () => {
   expect(rooms[0]).toContain('roomHit');
   expect(rooms[0]).not.toMatch(/dpdx|dpdy|fwidth|textureSample|discard/);
   expect(rooms[0]!.length).toBeLessThan(8500);
+  // Mineral runs and occlusion under the sills use the existing wall
+  // samples. The far skyline and wide roofs skip this work entirely.
+  const reveals = behindIfs(text).filter(q => q.includes('sillShadow')).sort((a, b) => a.length - b.length);
+  expect(reveals.length).toBeGreaterThan(0);
+  expect(reveals[0]).toContain('sillRun');
+  expect(reveals[0]).not.toMatch(/dpdx|dpdy|fwidth|textureSample|discard/);
+  expect(reveals[0]!.length).toBeLessThan(5800);
 });
 test('the haze lies before every material of the houses', () => {
   const pic = (): THREE.CompressedArrayTexture => new THREE.CompressedArrayTexture([{ data: new Uint8Array(16 * SCANS.length), width: 4, height: 4 }] as never, 4, 4, SCANS.length, THREE.RGBA_BPTC_Format), t = new THREE.DataTexture(new Uint8Array(4), 1, 1), dirt = { streaks: t, noise: t }, sky = weather(), haze = vec4(output.rgb.mul(.4242), 1);
