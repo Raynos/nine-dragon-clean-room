@@ -263,8 +263,7 @@ export class OneGame implements PlayedGame {
       this.body.draw(gone, feet, this.contact.deck ?? this.deck, k, this.viewpoint.bearing(hero.facing,fight.fighter.act));
       st.face = feel;
     }
-    if (this.viewpoint.inside && finder) this.him.group.visible = false;
-    else if (this.viewpoint.inside) this.inside.show(this.him, this.viewpoint.eyes.bend > .88);
+    if (this.viewpoint.inside) this.inside.show(this.him, this.viewpoint.eyes.bend > .88, !!finder);
     else this.him.group.visible = lens.hero !== false;
     this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world, edge);

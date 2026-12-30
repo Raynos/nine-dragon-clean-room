@@ -25,7 +25,13 @@ export class Inside {
   private readonly hem = new Cut();
   private readonly away: Object3D[] = [];
 
-  show(him: Hero, down = false): void {
+  show(him: Hero, down = false, finder = false): void {
+    // A street photo excludes the photographer. Keep the offered palm
+    // when the subject of a close-up is standing on that hand.
+    if (finder && !him.idleHand?.weight) {
+      him.group.visible = false;
+      return;
+    }
     him.group.visible = true;
     for (const part of him.group.children) {
       if (!part.visible || part.type === 'Bone' || part.name === 'skin') continue;

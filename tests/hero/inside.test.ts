@@ -8,6 +8,29 @@ import { Inside } from '../../src/hero/inside';
 import { idleState } from '../../src/hero/state';
 
 for (const tier of ['heroPhone','hero'] as const) {
+  it(`includes a supporting hand in a ${tier} photograph but keeps an empty frame clear`,()=>{
+    const him=create(HIM.params,HIM.seed,tier), near=new Inside();
+    him.update(1/30,idleState());
+    near.show(him,false,true);
+    expect(him.group.visible).toBe(false);
+    near.restore();
+    him.idleHand={weight:1};
+    near.show(him,false,true);
+    expect(him.group.visible).toBe(true);
+    const shown=new Set();
+    him.group.traverseVisible(m=>shown.add(m));
+    expect(shown.has(him.meshes.find(m=>m.name==='skin'))).toBe(true);
+    expect(shown.has(him.head)).toBe(false);
+    near.restore();
+    him.idleHand.weight=0;
+    near.show(him,false,true);
+    expect(him.group.visible).toBe(false);
+    near.restore();
+    near.show(him);
+    expect(him.group.visible).toBe(true);
+    near.restore();
+  });
+
   it(`keeps the ${tier} belt and chest behind the sightline when diving over the market`, () => {
     const body = create(HIM.params,HIM.seed,tier), st = idleState(), view = new Viewpoint();
     const near = new Inside(), ray = new Raycaster(), origin = new Vector3();
