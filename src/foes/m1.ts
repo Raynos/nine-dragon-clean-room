@@ -5,6 +5,7 @@
 // One rule holds for all but Ho: every man is on the rail before he fights, so nobody whom he throws dies of it (kit/lines.ts).
 import * as THREE from 'three/webgpu';
 import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
+import { Slowly } from '../core/breath';
 import type { Vec } from '../core/hook';
 import { fromCar, toCar, type Pose } from '../core/rides';
 import type { GangRole } from '../hero/gang';
@@ -310,6 +311,8 @@ function guard(game: Game, deck: Deck, at: Vec, own: OwnKind): Foe { const f = g
 /** Each return to Dragon Gate wraps the same scene in a new cable line. Keep the roof bodies with that scene.
  *  A fighter still has exclusive use of his body until he is gone. */
 const stock = new WeakMap<THREE.Scene, Map<GangRole, FoeBody[]>>();
+/** A guard in the making belongs to the same scene and role as those already made. */
+const cutting = new WeakMap<FoeBody[], Slowly<FoeBody>>();
 const stockOf = ({ scene }: Game, role: GangRole): FoeBody[] => { let all = stock.get(scene); if (!all) stock.set(scene, all = new Map()); let of = all.get(role); if (!of) all.set(role, of = []); return of; };
 /** His own stride across a sheet. A landing, the plank and a man
  *  hanging on a line have separate contacts. */
@@ -336,7 +339,11 @@ function steps(f: Foe, body: FoeBody): () => void {
 }
 /** a guard in his own clothes instead of the plain body */
 export function dressed(game: Game, f: Foe, role: GangRole): FoeBody {
-  const all = stockOf(game, role), free = all.find((b) => b.foe.gone && b.foe.kind.id === f.kind.id), body = free?.takes(f) ?? new FoeBody(f, 'npc', role);
+  const all = stockOf(game, role), free = all.find((b) => b.foe.gone && b.foe.kind.id === f.kind.id);
+  // (a fast restart may need a guard before the last piece of his clothes is ready)
+  const work = !free && f.kind.id === OWN.baton.id && cutting.get(all);
+  const body = free?.takes(f) ?? (work ? work.now().takes(f) : new FoeBody(f, 'npc', role));
+  if (work) cutting.delete(all);
   if (!free) all.push(body);
   if (role === BAND) bleeds(body);
   // (a frame of his own round it: the page takes the last man's out of the picture when it notices that he has gone, and that may be after this)
@@ -366,8 +373,13 @@ export async function readies(game: Game): Promise<void> {
     if (all.length >= most) continue;
     const parts = await partsOf(role);
     // (the fight may have had to make one meanwhile)
-    if (all.length >= most) continue;
-    const body = new FoeBody(nobody, 'npc', role, parts), { group } = body.body; all.push(body);
+    if (all.length >= most || cutting.has(all)) continue;
+    const work = new Slowly(FoeBody.making(nobody, 'npc', role, parts)); cutting.set(all, work);
+    let body: FoeBody;
+    try { body = await work.soon(); }
+    finally { if (cutting.get(all) === work) cutting.delete(all); }
+    if (body.foe !== nobody) continue;
+    const { group } = body.body; all.push(body);
     // (the light's cold edge round him changes his shaders: before he is drawn for the first time)
     game.light?.edge?.on(group);
     if (role === BAND) bleeds(body);

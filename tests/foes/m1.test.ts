@@ -1,12 +1,13 @@
 // The roof of the first mission, beat by beat, on a car that stands still as the page's does: a bot plays them.
 import * as THREE from 'three/webgpu';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import type { Cue, Game } from '../../pages/one/types';
 import { SpringCamera } from '../../src/actors/camera';
 import { Fight } from '../../src/combat/fight';
 import { Rides, toCar } from '../../src/core/rides';
 import { CREW } from '../../src/foes/clips/crew';
-import { Crew, five, ho, readies, ROOF, ten, three } from '../../src/foes/m1';
+import { OWN } from '../../src/foes/kinds';
+import { Crew, dressed, five, ho, readies, ROOF, ten, three } from '../../src/foes/m1';
 import { firstJump } from '../../src/foes/m1-view';
 import { M } from '../../src/metrics';
 import { cableLine, CABLE_CAR, openingCar, ROOF_RAIL } from '../../src/move/cars';
@@ -14,6 +15,7 @@ import { Climber } from '../../src/move/climber';
 import { Deck, DeckFight } from '../../src/move/deck';
 import { farCar, twoCars } from '../../src/move/gap';
 import { RAIL } from '../../src/one/m1/rails';
+import { FoeBody } from '../../src/yard/bodies';
 import { cityIs, surfaceWater } from '../../src/zone/city/now';
 import { as } from '../../src/zone/stories/as';
 import { Ring } from '../combat/ring';
@@ -585,6 +587,26 @@ it('returning to the same square through another cable line reuses the thirteen 
   expect(prepared.size).toBe(13);
   await readies(as(game, { id: 'car' }));
   expect(prepared.size).toBe(13);
+}, 60_000);
+
+it('the fight can claim a guard while the square is still making him in pieces', async () => {
+  const { game, deck } = await roof(8), prepared = new Set<THREE.Object3D>();
+  Object.assign(game, { camera: new THREE.PerspectiveCamera(), light: { edge: { on: (body: THREE.Object3D) => prepared.add(body) } } });
+  const foe = game.fight.spawn('cleaver_boy', 1, deck.point(0, 1), { own: OWN.baton, nav: deck });
+  let worn: FoeBody | undefined;
+  const making = FoeBody.making, pieces = vi.spyOn(FoeBody, 'making').mockImplementationOnce((...args) => {
+    queueMicrotask(() => { worn = dressed(game, foe, CREW[0]); });
+    return making(...args);
+  });
+  try {
+    await readies(game);
+    expect(worn?.foe).toBe(foe);
+    expect(pieces).toHaveBeenCalledTimes(13);
+    expect(prepared.size).toBe(12);
+    expect(prepared.has(worn!.body.group)).toBe(false);
+    expect(worn!.body.group.scale.x).toBe(1);
+    expect(worn!.body.group.parent).not.toBeNull();
+  } finally { pieces.mockRestore(); }
 }, 60_000);
 
 it.each([-1, 1])('the clipped reserve steps round Tao when he changes ends along rail %i', async side => {
