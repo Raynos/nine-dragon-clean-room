@@ -116,6 +116,9 @@ export class SpringCamera {
   private tuck: number | null = null;
   private armCrowded = false;
   private slope = 0;
+  /** A slow walk normally holds the player's exact pitch. Restore it at
+   *  the landing unless the player has already picked a new view. */
+  private level: number | null = null;
   private trauma = 0;
   private idle = 0;
   private sideWait = 0;
@@ -142,6 +145,7 @@ export class SpringCamera {
     this.looking = null; this.seenAt = ''; this.outT = 0; this.out = NONE;
     this.hid = this.lost = this.unseen = 0; this.vain.length = 0;
     this.arm = this.over = this.relief = this.peek = this.side = this.slope = 0;
+    this.level = null;
     this.held.yaw = this.held.pitch = 0; this.cap = Infinity; this.tuck = null;
     this.armCrowded = this.beside = this.clear = false;
     Object.assign(this.going, { x: 0, y: 0, z: 0, yaw: 0, pitch: 0, wasPitch: 0 });
@@ -502,7 +506,7 @@ export class SpringCamera {
    * @param follow the hero's heading and level speed: the camera drifts behind a runner who leaves it alone
    * @param move movement input, including when a wall or train stops the hero
    */
-  update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number }, move?: { x: number; y: number }): void {
+  update(dt: number, feet: Vec, aspect: number, follow?: { facing: number; speed: number; onFoot?: boolean }, move?: { x: number; y: number }): void {
     const fresh = this.fresh;
     const canopy = this.gliding && !this.aims && !this.placed ? smooth(.48, 1.04, -this.pitch - this.shot.tilt) : 0;
     this.canopy = fresh ? canopy : damp(this.canopy, canopy, 10, dt);
@@ -531,10 +535,22 @@ export class SpringCamera {
     this.slope = damp(this.slope, run > 1e-3 && run < 1 && Math.abs(up) < run ? up / run : 0, 2.5, dt);
     Object.assign(this.feet, feet);
     if (follow && this.idle > FOLLOW_IDLE && follow.speed > 3) {
+      this.level = null;
       const d = angDiff(this.yaw, follow.facing + Math.PI);
       if (!this.sideWait && Math.abs(d) < 0.76 * Math.PI) this.yaw += d * Math.min(1, dt * 0.9);
       this.pitch = damp(this.pitch, -0.1 + clamp(this.slope, -0.7, 0.4) * 0.55, Math.abs(this.slope) > 0.15 ? 1.6 : 0.5, dt);
-    }
+    } else if (follow?.onFoot && this.idle > FOLLOW_IDLE && !this.sideWait && !this.aims && !this.outlook &&
+      !this.gliding && !this.riding && !this.placed && Math.abs(angDiff(this.yaw, follow.facing + Math.PI)) < .7) {
+      // A thumb just off centre can spend two seconds descending one
+      // flight. Tip the view towards the next landing without steering.
+      const descent = smooth(.12, .52, -this.slope);
+      if (this.level === null && descent > 0 && follow.speed > .8 && this.pitch > -.46 && this.pitch < .38) this.level = this.pitch;
+      if (this.level !== null) {
+        const aim = this.level - (this.level + .46) * descent;
+        this.pitch += clamp(damp(this.pitch, aim, 4, dt) - this.pitch, -1.1 * dt, 1.1 * dt);
+        if (!descent && Math.abs(this.pitch - this.level) < .001) { this.pitch = this.level; this.level = null; }
+      }
+    } else this.level = null;
     const o = this.outlook;
     this.lift = damp(this.lift, (o?.lift ?? 0) * (aspect < 1 ? 1 : 0.5), 1.2, dt); // (a wide picture has less room below)
     if (o && this.idle > FOLLOW_IDLE) {

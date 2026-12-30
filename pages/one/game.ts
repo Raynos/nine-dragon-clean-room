@@ -209,7 +209,11 @@ export class OneGame implements PlayedGame {
     if (roof) cam.shot.tilt = Math.max(cam.shot.tilt, roofTilt(cam.pitch));
     // (a beat's own wish for the lens counts for this one picture: whoever sets the shot goes on from his own)
     const wish = p?.shot, set = wish && { ...cam.shot }; if (wish) { cam.shot.boom *= wish.boom ?? 1; cam.shot.tilt += wish.tilt ?? 0; cam.shot.rise += wish.rise ?? 0; if (wish.most) for (const [a, v] of Object.entries(wish.most) as ['boom' | 'tilt' | 'rise', number][]) cam.shot[a] = Math.min(cam.shot[a], v); }
-    cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, fight.fighting || this.deck ? undefined : { facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z) }, fall.steers(this.input.move)); fall.over(); if (set) Object.assign(cam.shot, set);
+    const follow = fight.fighting || this.deck ? undefined : {
+      facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z),
+      onFoot: hero.grounded && hero.st === 'move' && p?.hands !== 'none'
+    };
+    cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, follow, fall.steers(this.input.move)); fall.over(); if (set) Object.assign(cam.shot, set);
     p?.draw?.(dt, k);
     const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null; const lens: Lens = bowLens(fight.fighter.arc, feet, cam, given) ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
     // (no post between the lens and him, or those he fights)
