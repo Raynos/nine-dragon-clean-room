@@ -50,8 +50,13 @@ function face(x: number, z: number, angle: number) {
 test.runIf(existsSync(film))('the wall beside Tin is the hidden city piece, in one stair cover', () => {
   const packed = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
   undress(packed);
-  const b = builtCity(packed, places as never).geo.solids.find(b => b.piece === screen.piece)!;
+  // Doorways split earlier walls, shifting every subsequent array index.
+  // The owning house and the surveyed centre survive those cuts.
   const { x, y, z, across, depth, high, turn } = screen;
+  const found = builtCity(packed, places as never).geo.solids.filter(b =>
+    b.of === screen.group && b.tone === 'wall' && b.x === x && b.y === y && b.z === z);
+  expect(found).toHaveLength(1);
+  const b = found[0]!;
   expect(b).toMatchObject({ x, y, z, hx: depth, hz: across, hy: high });
   expect(Math.atan2(b.rot!.y, b.rot!.w) * 360 / Math.PI).toBeCloseTo(turn - 90, 5);
   expect(EVERY.filter(c => c.covers?.some(cover => inside(spread(b), cover))).map(c => c.id)).toEqual(['foundry-stair']);
@@ -78,7 +83,11 @@ test.runIf(existsSync(film))('the upper Nest brackets meet the existing slabs at
   undress(packed);
   const all = builtCity(packed, places as never).geo.solids;
   for (const y of landings) {
-    const slab = all.find(b => b.piece === (y === 32 ? 16188 : 16190))!;
+    const found = all.filter(b => b.of === '1675' && b.tone === 'floor' &&
+      b.x === -53.655 && b.z === 140.162 && Math.abs(b.y-y) < 1);
+    expect(found).toHaveLength(1);
+    const slab = found[0]!;
+    expect(slab).toMatchObject({ hx: 2, hy: .3, hz: 2.6 });
     const yaw = 2 * Math.atan2(slab.rot!.y, slab.rot!.w);
     const inside = (d: number) => {
       const [x, h, z] = city(11, 3, EDGE + d, y - FLOOR - .26);

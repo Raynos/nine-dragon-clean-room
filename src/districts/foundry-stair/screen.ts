@@ -3,7 +3,7 @@
 // original face. Every surface below fits inside the existing wall.
 import type { Paint, Shape } from '../../look/parts/shape';
 
-export const screen = { piece: 46733, x: -198.792, y: 71.417, z: 192.381, across: 3.5, high: 7.9165, depth: .5, turn: -4.824 };
+export const screen = { group: '5052', x: -198.792, y: 71.417, z: 192.381, across: 3.5, high: 7.9165, depth: .5, turn: -4.824 };
 const brick: Paint = { scan: 'concrete-stained', tint: [1.04, .84, .78], wet: .57, grime: .86 };
 const tile: Paint = { scan: 'tile-worn', tint: [1.04, 1.16, 1.22], wet: .8, grime: .59 };
 const rust: Paint = { scan: 'metal-flaking', tint: [1.22, .47, .23], wet: .49, grime: .6 };
