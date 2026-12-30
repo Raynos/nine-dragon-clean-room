@@ -1,0 +1,69 @@
+{
+  "kitchen-line": {
+    "designs": 5,
+    "mounts": 132,
+    "exactFrontSeedMatches": 132,
+    "partsInsideSourceFrontBounds": 355,
+    "farTriangles": 3550
+  },
+  "west-market": {
+    "designs": 5,
+    "mounts": 268,
+    "exactFrontSeedMatches": 268,
+    "partsInsideSourceFrontBounds": 794,
+    "farTriangles": 7940
+  },
+  "adjacent-housing": {
+    "designs": 5,
+    "exactFrontSeedMatches": 117,
+    "rectanglesInsideSourceFrontBounds": 117,
+    "farTriangles": 2912
+  },
+  "station-north": {
+    "structuralMeshesInsideOriginalEnvelope": 78,
+    "overlayRectsInsideStockFront": 87,
+    "farTriangles": 6844
+  },
+  "blindbacks": {
+    "designs": 5,
+    "sourceRows": 288,
+    "windowOwnersExcluded": 123,
+    "farTriangles": 15552,
+    "nearTriangles": 19656
+  },
+  "new-tower-capacity": {
+    "newDesigns": 0,
+    "integrationProofs": 1,
+    "physicalStockListsIdentity": true,
+    "patchAppliesToPinnedMain": true,
+    "tiers": [
+      {
+        "tier": "desktop",
+        "segments": 178,
+        "held": 640,
+        "affectedCells": 17,
+        "addedVertices": 7000,
+        "addedIndices": 8910,
+        "addedTriangles": 2970,
+        "addedBytes": 175640,
+        "offByteIdenticalCells": 330,
+        "cpuDrawSpans": 31,
+        "mockQueueOnly": true
+      },
+      {
+        "tier": "phone",
+        "segments": 178,
+        "held": 640,
+        "affectedCells": 17,
+        "addedVertices": 3560,
+        "addedIndices": 5340,
+        "addedTriangles": 1780,
+        "addedBytes": 92560,
+        "offByteIdenticalCells": 330,
+        "cpuDrawSpans": 31,
+        "mockQueueOnly": true
+      }
+    ],
+    "actualGpuProof": false
+  }
+}

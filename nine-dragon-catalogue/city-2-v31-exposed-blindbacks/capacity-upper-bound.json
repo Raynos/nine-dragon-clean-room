@@ -1,0 +1,61 @@
+{
+  "artOnlyEstimate": true,
+  "source": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "desktopPhoneSameFarRepresentation": true,
+  "scope": "Selected replacement rows only; retained stock and source physics unchanged. GLB per-triangle vertex upper bound, not Whole mounted capacity validation. Reserve opt-in gated exact slot extents before buffer retirement, test dirty near/far/demolition and candidate-only slots.",
+  "perCell": {
+    "1,2,4": {
+      "rows": 75,
+      "stockVertices": 1800,
+      "stockIndices": 2700,
+      "candidateVertices": 11052,
+      "candidateIndices": 11052,
+      "extraVertices": 9252,
+      "extraIndices": 8352,
+      "extraBytes20v4i": 218448
+    },
+    "1,3,4": {
+      "rows": 198,
+      "stockVertices": 4752,
+      "stockIndices": 7128,
+      "candidateVertices": 33384,
+      "candidateIndices": 33384,
+      "extraVertices": 28632,
+      "extraIndices": 26256,
+      "extraBytes20v4i": 677664
+    },
+    "1,2,5": {
+      "rows": 5,
+      "stockVertices": 120,
+      "stockIndices": 180,
+      "candidateVertices": 708,
+      "candidateIndices": 708,
+      "extraVertices": 588,
+      "extraIndices": 528,
+      "extraBytes20v4i": 13872
+    },
+    "0,3,4": {
+      "rows": 1,
+      "stockVertices": 24,
+      "stockIndices": 36,
+      "candidateVertices": 108,
+      "candidateIndices": 108,
+      "extraVertices": 84,
+      "extraIndices": 72,
+      "extraBytes20v4i": 1968
+    },
+    "1,3,5": {
+      "rows": 9,
+      "stockVertices": 216,
+      "stockIndices": 324,
+      "candidateVertices": 1404,
+      "candidateIndices": 1404,
+      "extraVertices": 1188,
+      "extraIndices": 1080,
+      "extraBytes20v4i": 28080
+    }
+  },
+  "totalExtraVertices": 39744,
+  "totalExtraIndices": 36288,
+  "totalExtraBytes20v4i": 940032
+}

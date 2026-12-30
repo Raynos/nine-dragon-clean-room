@@ -1,0 +1,47 @@
+{
+  "source": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "sourceAnchor": {
+    "tilt": false,
+    "row": 260582,
+    "piece": "21879",
+    "group": "2642",
+    "hull": null,
+    "was": null,
+    "owner": "2642",
+    "cell": "0,4,5",
+    "center": [
+      -224.882,
+      277.45,
+      115.494
+    ],
+    "half": [
+      7.4,
+      27.45,
+      5.75
+    ],
+    "rot": {
+      "x": 0,
+      "y": -0.8042304400970566,
+      "z": 0,
+      "w": 0.5943175912096955
+    },
+    "paint": {
+      "as": 68,
+      "tint": 119,
+      "pitch": 2.9
+    },
+    "tone": "wall",
+    "far": true,
+    "inside": false,
+    "pieceIndex": 21733
+  },
+  "actualApertureComparisons": 57666,
+  "nominalMaskComparisons": 143214,
+  "closedWindowBalconyViews": 282,
+  "allExistingApertures": 290,
+  "vertices": 15880,
+  "triangles": 7940,
+  "minimumTriangleAreaM2": 0.0008770394294467298,
+  "addedPacked20Vertex4IndexByteEstimate": 412880,
+  "note": "No claim of compatible Whole buffer/format or live performance. Native Shape has distinct vertex attributes; use exact capacity+format and draw lifecycle in integrator."
+}

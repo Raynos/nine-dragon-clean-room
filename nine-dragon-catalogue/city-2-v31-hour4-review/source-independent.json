@@ -1,0 +1,53 @@
+{
+  "new-tower-capacity": {
+    "declared": 636,
+    "matchedGit": 636,
+    "checkedSparseWorkingFileBytes": 582,
+    "matchedSparseWorkingFileBytes": 582,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "station-north": {
+    "declared": 618,
+    "matchedGit": 618,
+    "checkedSparseWorkingFileBytes": 564,
+    "matchedSparseWorkingFileBytes": 564,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "kitchen-line": {
+    "declared": 618,
+    "matchedGit": 618,
+    "checkedSparseWorkingFileBytes": 564,
+    "matchedSparseWorkingFileBytes": 564,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "west-market": {
+    "declared": 618,
+    "matchedGit": 618,
+    "checkedSparseWorkingFileBytes": 564,
+    "matchedSparseWorkingFileBytes": 564,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "blindbacks": {
+    "declared": 615,
+    "matchedGit": 615,
+    "checkedSparseWorkingFileBytes": 561,
+    "matchedSparseWorkingFileBytes": 561,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "adjacent-housing": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "sourcePin": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "globalDeclarationCount": 3725,
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c"
+}

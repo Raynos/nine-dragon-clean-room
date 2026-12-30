@@ -1,0 +1,41 @@
+{
+  "sourcePin": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "exactNativeSourceRecordsMountedInHeadlessWorldTransform": 165,
+  "verifiedIndexedWorldVertices": 3752,
+  "verifiedIndexedTriangles": 6844,
+  "maxWorldEnvelopeOverrunM": 1.4210854715202004e-14,
+  "rejectedAdversarialStaleIdentityOrLifecycleTests": 2580,
+  "cells": {
+    "5,4,2": {
+      "records": 72,
+      "indexCount": 8784,
+      "authorVertices": 1608
+    },
+    "5,3,2": {
+      "records": 7,
+      "indexCount": 1020,
+      "authorVertices": 184
+    },
+    "5,5,2": {
+      "records": 15,
+      "indexCount": 2220,
+      "authorVertices": 400
+    },
+    "6,3,2": {
+      "records": 6,
+      "indexCount": 696,
+      "authorVertices": 128
+    },
+    "6,4,2": {
+      "records": 49,
+      "indexCount": 5748,
+      "authorVertices": 1056
+    },
+    "6,5,2": {
+      "records": 16,
+      "indexCount": 2064,
+      "authorVertices": 376
+    }
+  },
+  "scope": "Generic world-space art mesh transform and strict source/lifecycle gate only; no GPU, no native Whole buffer reservation or live integration claim."
+}

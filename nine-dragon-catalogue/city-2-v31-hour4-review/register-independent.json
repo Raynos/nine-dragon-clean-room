@@ -1,0 +1,12 @@
+{
+  "housingUniqueIDs": 8857,
+  "exactDistinctFaceKeys": 44493,
+  "distinctClosedWindowViewKeys": 186708,
+  "viewShardFiles": 22,
+  "routes": 12,
+  "coarseRays": 9504,
+  "rankedRows": 238,
+  "rankedGroups": 46,
+  "unmappedPositiveRows": 0,
+  "scope": "Independent address/cardinality and rank receipt validation; not runtime visibility, apartments or additional models."
+}

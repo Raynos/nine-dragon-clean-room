@@ -1,0 +1,730 @@
+{
+  "scope": "Current source-authored camera lenses at 1440x900, actual candidate mesh vertex projected bounding dimensions, facing and screen overlap only. Not proof of pixel visibility/occlusion/shadow/current draw admission. Bounding box dimensions overestimate real edge widths and aliasing. No crop/zoom.",
+  "current-v3-source-blob": "8588f7c5f33ba2fcf84f3ab054565de3676fdfc3",
+  "cameraBasisFromVerifiedUnchangedPreviousProbe": "6918843a7f12cf77fc128d400de2a045e9885719",
+  "cameras": [
+    {
+      "id": "v3/title",
+      "pos": [
+        14.13,
+        260.76,
+        142.1
+      ],
+      "at": [
+        3.582196569138052,
+        258.808342004817,
+        125.21998596405396
+      ],
+      "hero": [
+        10,
+        256.5,
+        132
+      ],
+      "fov": 52,
+      "rays": 1440,
+      "nearFirst": 1014,
+      "misses": 53,
+      "firstHitCandidates": 91,
+      "coverRiskSamples": 4,
+      "candidateSamples": 123
+    },
+    {
+      "id": "v3/canyon",
+      "pos": [
+        3.8,
+        281,
+        132
+      ],
+      "at": [
+        1.0317860769783112,
+        278.90943073464695,
+        112.30313446704908
+      ],
+      "hero": [
+        3.8,
+        278,
+        132
+      ],
+      "fov": 58,
+      "rays": 1440,
+      "nearFirst": 210,
+      "misses": 100,
+      "firstHitCandidates": 203,
+      "coverRiskSamples": 19,
+      "candidateSamples": 287
+    },
+    {
+      "id": "v3/terrace",
+      "pos": [
+        240.4,
+        425.1,
+        -17.7
+      ],
+      "at": [
+        220.85065709282392,
+        422.66261313189705,
+        -14.252923390343192
+      ],
+      "hero": [
+        234.6,
+        422,
+        -15
+      ],
+      "fov": 50,
+      "rays": 1440,
+      "nearFirst": 0,
+      "misses": 619,
+      "firstHitCandidates": 155,
+      "coverRiskSamples": 0,
+      "candidateSamples": 346
+    },
+    {
+      "id": "v3/flight",
+      "pos": [
+        126.3,
+        216.8,
+        89.8
+      ],
+      "at": [
+        106.67879475619186,
+        215.05688514504683,
+        86.34025212149821
+      ],
+      "hero": [
+        117,
+        215.2,
+        89.6
+      ],
+      "fov": 60,
+      "rays": 1440,
+      "nearFirst": 954,
+      "misses": 5,
+      "firstHitCandidates": 52,
+      "coverRiskSamples": 36,
+      "candidateSamples": 106
+    }
+  ],
+  "rows": [
+    {
+      "camera": "v3/canyon",
+      "piece": "21788",
+      "model": "01-belt-ledge",
+      "count": 13,
+      "widthP10P50P90": [
+        3.874,
+        8.714,
+        25.853
+      ],
+      "heightP10P50P90": [
+        0.649,
+        0.861,
+        1.196
+      ],
+      "minEdgeP10P50P90": [
+        0.649,
+        0.861,
+        1.196
+      ],
+      "under1_5px": 13,
+      "width160ThumbUnder1_5px": 13
+    },
+    {
+      "camera": "v3/canyon",
+      "piece": "21788",
+      "model": "02-braced-corner",
+      "count": 9,
+      "widthP10P50P90": [
+        1.368,
+        1.703,
+        2.11
+      ],
+      "heightP10P50P90": [
+        3.731,
+        8.073,
+        18.288
+      ],
+      "minEdgeP10P50P90": [
+        1.368,
+        1.703,
+        2.11
+      ],
+      "under1_5px": 2,
+      "width160ThumbUnder1_5px": 9
+    },
+    {
+      "camera": "v3/canyon",
+      "piece": "21788",
+      "model": "03-solid-service-panel",
+      "count": 5,
+      "widthP10P50P90": [
+        5.039,
+        5.069,
+        5.721
+      ],
+      "heightP10P50P90": [
+        5.526,
+        5.534,
+        5.568
+      ],
+      "minEdgeP10P50P90": [
+        5.039,
+        5.069,
+        5.387
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 5
+    },
+    {
+      "camera": "v3/canyon",
+      "piece": "21788",
+      "model": "05-drip-hood",
+      "count": 8,
+      "widthP10P50P90": [
+        6.087,
+        6.775,
+        6.892
+      ],
+      "heightP10P50P90": [
+        0.589,
+        0.616,
+        0.73
+      ],
+      "minEdgeP10P50P90": [
+        0.589,
+        0.616,
+        0.73
+      ],
+      "under1_5px": 8,
+      "width160ThumbUnder1_5px": 8
+    },
+    {
+      "camera": "v3/flight",
+      "piece": "21788",
+      "model": "01-belt-ledge",
+      "count": 13,
+      "widthP10P50P90": [
+        5.227,
+        5.849,
+        16.539
+      ],
+      "heightP10P50P90": [
+        0.732,
+        2.229,
+        5.223
+      ],
+      "minEdgeP10P50P90": [
+        0.732,
+        2.229,
+        5.223
+      ],
+      "under1_5px": 4,
+      "width160ThumbUnder1_5px": 13
+    },
+    {
+      "camera": "v3/flight",
+      "piece": "21788",
+      "model": "02-braced-corner",
+      "count": 9,
+      "widthP10P50P90": [
+        1.378,
+        1.554,
+        1.968
+      ],
+      "heightP10P50P90": [
+        3.679,
+        7.246,
+        16.381
+      ],
+      "minEdgeP10P50P90": [
+        1.378,
+        1.554,
+        1.968
+      ],
+      "under1_5px": 4,
+      "width160ThumbUnder1_5px": 9
+    },
+    {
+      "camera": "v3/flight",
+      "piece": "21788",
+      "model": "03-solid-service-panel",
+      "count": 5,
+      "widthP10P50P90": [
+        3.543,
+        3.568,
+        3.86
+      ],
+      "heightP10P50P90": [
+        5.436,
+        5.704,
+        6.068
+      ],
+      "minEdgeP10P50P90": [
+        3.543,
+        3.568,
+        3.86
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 5
+    },
+    {
+      "camera": "v3/flight",
+      "piece": "21788",
+      "model": "05-drip-hood",
+      "count": 8,
+      "widthP10P50P90": [
+        4.723,
+        4.805,
+        5.308
+      ],
+      "heightP10P50P90": [
+        1.115,
+        1.423,
+        1.616
+      ],
+      "minEdgeP10P50P90": [
+        1.115,
+        1.423,
+        1.616
+      ],
+      "under1_5px": 5,
+      "width160ThumbUnder1_5px": 8
+    },
+    {
+      "camera": "v3/flight",
+      "piece": "21893",
+      "model": "01-belt-ledge",
+      "count": 8,
+      "widthP10P50P90": [
+        4.436,
+        5.121,
+        11.469
+      ],
+      "heightP10P50P90": [
+        1.752,
+        2.121,
+        9.238
+      ],
+      "minEdgeP10P50P90": [
+        1.752,
+        2.121,
+        9.238
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 8
+    },
+    {
+      "camera": "v3/flight",
+      "piece": "21893",
+      "model": "02-braced-corner",
+      "count": 6,
+      "widthP10P50P90": [
+        0.878,
+        0.924,
+        0.997
+      ],
+      "heightP10P50P90": [
+        3.067,
+        4.673,
+        10.561
+      ],
+      "minEdgeP10P50P90": [
+        0.878,
+        0.924,
+        0.997
+      ],
+      "under1_5px": 6,
+      "width160ThumbUnder1_5px": 6
+    },
+    {
+      "camera": "v3/flight",
+      "piece": "21893",
+      "model": "03-solid-service-panel",
+      "count": 6,
+      "widthP10P50P90": [
+        2.063,
+        2.241,
+        2.39
+      ],
+      "heightP10P50P90": [
+        4.816,
+        5.271,
+        5.525
+      ],
+      "minEdgeP10P50P90": [
+        2.063,
+        2.241,
+        2.39
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 6
+    },
+    {
+      "camera": "v3/flight",
+      "piece": "21893",
+      "model": "04-stepped-crown",
+      "count": 2,
+      "widthP10P50P90": [
+        3.741,
+        5.033,
+        6.324
+      ],
+      "heightP10P50P90": [
+        3.631,
+        3.847,
+        4.063
+      ],
+      "minEdgeP10P50P90": [
+        3.434,
+        3.497,
+        3.561
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 2
+    },
+    {
+      "camera": "v3/terrace",
+      "piece": "21788",
+      "model": "01-belt-ledge",
+      "count": 13,
+      "widthP10P50P90": [
+        2.236,
+        5.33,
+        5.952
+      ],
+      "heightP10P50P90": [
+        1.135,
+        3.417,
+        10.134
+      ],
+      "minEdgeP10P50P90": [
+        1.135,
+        2.315,
+        5.409
+      ],
+      "under1_5px": 4,
+      "width160ThumbUnder1_5px": 13
+    },
+    {
+      "camera": "v3/terrace",
+      "piece": "21788",
+      "model": "02-braced-corner",
+      "count": 9,
+      "widthP10P50P90": [
+        1.115,
+        1.325,
+        1.682
+      ],
+      "heightP10P50P90": [
+        3.431,
+        6.717,
+        14.714
+      ],
+      "minEdgeP10P50P90": [
+        1.115,
+        1.325,
+        1.682
+      ],
+      "under1_5px": 7,
+      "width160ThumbUnder1_5px": 9
+    },
+    {
+      "camera": "v3/terrace",
+      "piece": "21788",
+      "model": "03-solid-service-panel",
+      "count": 5,
+      "widthP10P50P90": [
+        1.741,
+        1.757,
+        1.85
+      ],
+      "heightP10P50P90": [
+        5.997,
+        6.137,
+        6.153
+      ],
+      "minEdgeP10P50P90": [
+        1.741,
+        1.757,
+        1.85
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 5
+    },
+    {
+      "camera": "v3/terrace",
+      "piece": "21788",
+      "model": "05-drip-hood",
+      "count": 8,
+      "widthP10P50P90": [
+        2.217,
+        2.241,
+        3.41
+      ],
+      "heightP10P50P90": [
+        2.17,
+        2.671,
+        2.758
+      ],
+      "minEdgeP10P50P90": [
+        1.898,
+        2.233,
+        2.273
+      ],
+      "under1_5px": 1,
+      "width160ThumbUnder1_5px": 8
+    },
+    {
+      "camera": "v3/terrace",
+      "piece": "21893",
+      "model": "01-belt-ledge",
+      "count": 8,
+      "widthP10P50P90": [
+        3.912,
+        4.305,
+        17.054
+      ],
+      "heightP10P50P90": [
+        0.958,
+        1.083,
+        2.702
+      ],
+      "minEdgeP10P50P90": [
+        0.958,
+        1.083,
+        2.702
+      ],
+      "under1_5px": 5,
+      "width160ThumbUnder1_5px": 8
+    },
+    {
+      "camera": "v3/terrace",
+      "piece": "21893",
+      "model": "02-braced-corner",
+      "count": 6,
+      "widthP10P50P90": [
+        0.871,
+        0.915,
+        1.035
+      ],
+      "heightP10P50P90": [
+        2.572,
+        4.04,
+        9.245
+      ],
+      "minEdgeP10P50P90": [
+        0.871,
+        0.915,
+        1.035
+      ],
+      "under1_5px": 6,
+      "width160ThumbUnder1_5px": 6
+    },
+    {
+      "camera": "v3/terrace",
+      "piece": "21893",
+      "model": "03-solid-service-panel",
+      "count": 6,
+      "widthP10P50P90": [
+        2.287,
+        3.009,
+        3.021
+      ],
+      "heightP10P50P90": [
+        3.856,
+        3.951,
+        4.024
+      ],
+      "minEdgeP10P50P90": [
+        2.287,
+        3.009,
+        3.021
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 6
+    },
+    {
+      "camera": "v3/terrace",
+      "piece": "21893",
+      "model": "04-stepped-crown",
+      "count": 2,
+      "widthP10P50P90": [
+        4.708,
+        4.958,
+        5.208
+      ],
+      "heightP10P50P90": [
+        1.735,
+        1.792,
+        1.849
+      ],
+      "minEdgeP10P50P90": [
+        1.735,
+        1.792,
+        1.849
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 2
+    },
+    {
+      "camera": "v3/title",
+      "piece": "21788",
+      "model": "01-belt-ledge",
+      "count": 13,
+      "widthP10P50P90": [
+        3.826,
+        8.092,
+        24.197
+      ],
+      "heightP10P50P90": [
+        0.692,
+        0.751,
+        1.29
+      ],
+      "minEdgeP10P50P90": [
+        0.692,
+        0.751,
+        1.29
+      ],
+      "under1_5px": 12,
+      "width160ThumbUnder1_5px": 13
+    },
+    {
+      "camera": "v3/title",
+      "piece": "21788",
+      "model": "02-braced-corner",
+      "count": 9,
+      "widthP10P50P90": [
+        1.235,
+        1.366,
+        1.413
+      ],
+      "heightP10P50P90": [
+        3.96,
+        8.212,
+        18.711
+      ],
+      "minEdgeP10P50P90": [
+        1.235,
+        1.366,
+        1.413
+      ],
+      "under1_5px": 9,
+      "width160ThumbUnder1_5px": 9
+    },
+    {
+      "camera": "v3/title",
+      "piece": "21788",
+      "model": "03-solid-service-panel",
+      "count": 5,
+      "widthP10P50P90": [
+        4.579,
+        4.601,
+        5.147
+      ],
+      "heightP10P50P90": [
+        5.619,
+        5.718,
+        5.945
+      ],
+      "minEdgeP10P50P90": [
+        4.579,
+        4.601,
+        5.147
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 5
+    },
+    {
+      "camera": "v3/title",
+      "piece": "21788",
+      "model": "05-drip-hood",
+      "count": 8,
+      "widthP10P50P90": [
+        5.735,
+        6.328,
+        6.459
+      ],
+      "heightP10P50P90": [
+        0.588,
+        0.628,
+        0.719
+      ],
+      "minEdgeP10P50P90": [
+        0.588,
+        0.628,
+        0.719
+      ],
+      "under1_5px": 8,
+      "width160ThumbUnder1_5px": 8
+    },
+    {
+      "camera": "v3/title",
+      "piece": "21893",
+      "model": "01-belt-ledge",
+      "count": 4,
+      "widthP10P50P90": [
+        4.248,
+        7.647,
+        9.441
+      ],
+      "heightP10P50P90": [
+        2.446,
+        9.31,
+        15.37
+      ],
+      "minEdgeP10P50P90": [
+        2.098,
+        5.211,
+        7.659
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 4
+    },
+    {
+      "camera": "v3/title",
+      "piece": "21893",
+      "model": "02-braced-corner",
+      "count": 6,
+      "widthP10P50P90": [
+        1.468,
+        1.735,
+        2.146
+      ],
+      "heightP10P50P90": [
+        4.878,
+        7.449,
+        17.157
+      ],
+      "minEdgeP10P50P90": [
+        1.468,
+        1.735,
+        2.146
+      ],
+      "under1_5px": 2,
+      "width160ThumbUnder1_5px": 6
+    },
+    {
+      "camera": "v3/title",
+      "piece": "21893",
+      "model": "03-solid-service-panel",
+      "count": 5,
+      "widthP10P50P90": [
+        2.162,
+        2.306,
+        3.883
+      ],
+      "heightP10P50P90": [
+        7.432,
+        8.388,
+        8.704
+      ],
+      "minEdgeP10P50P90": [
+        2.162,
+        2.306,
+        3.883
+      ],
+      "under1_5px": 0,
+      "width160ThumbUnder1_5px": 5
+    }
+  ]
+}

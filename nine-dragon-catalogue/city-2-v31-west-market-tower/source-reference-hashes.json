@@ -1,0 +1,15 @@
+{
+  "source": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "scope": "Referenced current source shader/camera/renderer gate blobs; these are not claimed GPU execution. Actual native extraction dependency list is separately reported.",
+  "hashes": {
+    "pages/city/facade.ts": "0f1a604345de028eefb595a295d1a0eb7c42bcf6",
+    "pages/city/look.ts": "18a418ed33cf5966ff3477b042d6a9d2817814aa",
+    "tools/media/shots/v3.js": "8588f7c5f33ba2fcf84f3ab054565de3676fdfc3",
+    "src/zone/city/stream.ts": "84110d24708e6cc7b81bd328eb5d7e96b76c6c5d",
+    "src/draw/whole.ts": "c5c45b00aab17ae6f5f2afa943904403bcfbb0d7",
+    "src/far/far.ts": "59823e07755a36d6e05262254fc996d0ec982b93",
+    "src/fronts/plain.ts": "eb7ba03e5e5e4d5c5eacfb90e9b17be25d79e8ec",
+    "src/page/cells.ts": "4ecfe6d804b3c3c944c2d81d7e3314e538f367f8",
+    "src/districts/west-market/card.ts": "5b2bea37cbf69252a2c5065a2b1e3022f0cc1e8e"
+  }
+}

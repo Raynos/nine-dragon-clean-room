@@ -1,0 +1,21 @@
+{
+  "pin": "f6f01b61ee46d57aac18016778f1f1360eb7de68",
+  "group": "1443",
+  "releaseSha256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "sourceFaces": 204,
+  "sourceRows": 51,
+  "priorHitRowsMapped": 9,
+  "sourceCuts": 289,
+  "addedTriangles": 0,
+  "scope": "Stock source face CPU proxy, re-aimed Market eye; approximate light, no surrounding city/near handoff/production shader. Nominal and matched actual aperture texel union unchanged.",
+  "faces": 204,
+  "nominalProtectedTexels": 3447504,
+  "actualProtectedTexels": 580346,
+  "unionProtectedTexels": 3458398,
+  "changedOpaqueTexels": 4061858,
+  "workerFootprints": 325,
+  "projectedFaces": 102,
+  "untouchedProtectedMask": true,
+  "zeroNewGeometryTriangles": true,
+  "liveRendererTested": false
+}

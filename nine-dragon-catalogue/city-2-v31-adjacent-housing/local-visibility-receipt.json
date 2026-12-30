@@ -1,0 +1,2141 @@
+{
+  "scope": "Source-eye ray to each candidate center against extracted surrounding native stock eligible OBBs (no source host, no full city or terrain; conservative hull OBB); visibility, camera pitch/angle, current residency and masking not proven",
+  "targets": [
+    {
+      "piece": "21788",
+      "sourceEye": "v3/canyon",
+      "eye": [
+        3.8,
+        281.0,
+        132.0
+      ],
+      "rowsTested": 443,
+      "placementCenters": 67,
+      "frontFacing": 35,
+      "clearLocalOBBCenters": 15,
+      "proof": [
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            0.12,
+            5.755,
+            2.714375,
+            5.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -133.4395646397965,
+            255.8499885559082,
+            -101.1249109661258
+          ],
+          "nearestLocalHit": 211.01662271978768
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.035625,
+            5.755,
+            11.38,
+            5.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -127.64942783277142,
+            255.8499885559082,
+            -101.0497202315996
+          ],
+          "nearestLocalHit": 263.1315371240149
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.035625,
+            11.755,
+            11.38,
+            11.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -127.64942783277142,
+            261.8499885559082,
+            -101.0497202315996
+          ],
+          "nearestLocalHit": 262.6468976094003
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            0.12,
+            17.755,
+            2.714375,
+            17.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -133.4395646397965,
+            267.8499885559082,
+            -101.1249109661258
+          ],
+          "nearestLocalHit": 210.81746579608065
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.035625,
+            17.755,
+            11.38,
+            17.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -127.64942783277142,
+            267.8499885559082,
+            -101.0497202315996
+          ],
+          "nearestLocalHit": 262.2912815401985
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.035625,
+            23.755,
+            11.38,
+            23.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -127.64942783277142,
+            273.8499885559082,
+            -101.0497202315996
+          ],
+          "nearestLocalHit": 262.0702925225511
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.035625,
+            29.755,
+            5.7250000000000005,
+            29.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -130.47668945338464,
+            279.8499885559082,
+            -101.08643505976976
+          ],
+          "nearestLocalHit": 212.55266406110482
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            8.65,
+            29.755,
+            11.38,
+            29.945
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -124.84247699966262,
+            279.8499885559082,
+            -101.01326915937894
+          ],
+          "nearestLocalHit": 266.1679789517729
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.035625,
+            35.755,
+            11.38,
+            35.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -127.64942783277142,
+            285.8499885559082,
+            -101.0497202315996
+          ],
+          "nearestLocalHit": 262.01980618831544
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            11,
+            3.19,
+            11.39,
+            5.655
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -123.66257648248364,
+            254.4224885559082,
+            -100.99794696760499
+          ],
+          "nearestLocalHit": 266.910314167948
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            11,
+            6.045,
+            11.39,
+            11.655000000000001
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -123.66257648248364,
+            258.8499885559082,
+            -100.99794696760499
+          ],
+          "nearestLocalHit": 266.5058624151545
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            11,
+            12.045,
+            11.39,
+            17.655
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -123.66257648248364,
+            264.8499885559082,
+            -100.99794696760499
+          ],
+          "nearestLocalHit": 266.07437788016375
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            11,
+            18.044999999999998,
+            11.39,
+            21.6700114440918
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -123.66257648248364,
+            269.8574942779541,
+            -100.99794696760499
+          ],
+          "nearestLocalHit": 265.81743194989616
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            11,
+            26.492525329589842,
+            11.39,
+            27.6700114440918
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -123.66257648248364,
+            277.081256942749,
+            -100.99794696760499
+          ],
+          "nearestLocalHit": 265.61270346468865
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            11,
+            30.044999999999998,
+            11.39,
+            33.6700114440918
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -123.66257648248364,
+            281.8574942779541,
+            -100.99794696760499
+          ],
+          "nearestLocalHit": 265.5851784100698
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            11,
+            38.492525329589846,
+            11.39,
+            39.6700114440918
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -123.66257648248364,
+            289.081256942749,
+            -100.99794696760499
+          ],
+          "nearestLocalHit": 265.70671502325
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.36375,
+            36.66001144409179,
+            5.26125,
+            38.3400114440918
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -130.54423653811833,
+            287.5,
+            -101.1073139127132
+          ],
+          "nearestLocalHit": 212.5467744595703
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            9.28625,
+            3.660011444091797,
+            10.838750000000001,
+            5.340011444091797
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -124.79472130610206,
+            254.5,
+            -101.03265069008599
+          ],
+          "nearestLocalHit": 267.4753608006571
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            9.28625,
+            6.660011444091797,
+            10.838750000000001,
+            8.340011444091797
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -124.79472130610206,
+            257.5,
+            -101.03265069008599
+          ],
+          "nearestLocalHit": 267.19481401300004
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            9.28625,
+            18.660011444091797,
+            10.838750000000001,
+            20.340011444091797
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -124.79472130610206,
+            269.5,
+            -101.03265069008599
+          ],
+          "nearestLocalHit": 266.40771129124937
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            9.28625,
+            30.660011444091797,
+            10.838750000000001,
+            32.3400114440918
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -124.79472130610206,
+            281.5,
+            -101.03265069008599
+          ],
+          "nearestLocalHit": 266.1598554167057
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.265,
+            8.520923004150406,
+            5.2628853988647455,
+            8.690923004150406
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -130.5944777830193,
+            258.6059115600586,
+            -100.97795538477934
+          ],
+          "nearestLocalHit": 258.7271918218759
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.265,
+            14.520923004150406,
+            5.2628853988647455,
+            14.690923004150406
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -130.5944777830193,
+            264.6059115600586,
+            -100.97795538477934
+          ],
+          "nearestLocalHit": 260.49657069523613
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            3.265,
+            20.520923004150404,
+            5.2628853988647455,
+            20.690923004150406
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -130.5944777830193,
+            270.6059115600586,
+            -100.97795538477934
+          ],
+          "nearestLocalHit": 212.49517819461678
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            6.14,
+            8.520923004150406,
+            8.137885398864746,
+            8.690923004150406
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -127.71972016701118,
+            258.6059115600586,
+            -100.94062377346573
+          ],
+          "nearestLocalHit": 262.70536529032563
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            6.14,
+            14.520923004150406,
+            8.137885398864746,
+            14.690923004150406
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -127.71972016701118,
+            264.6059115600586,
+            -100.94062377346573
+          ],
+          "nearestLocalHit": 262.28071593612856
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            6.14,
+            20.520923004150404,
+            8.137885398864746,
+            20.690923004150406
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -127.71972016701118,
+            270.6059115600586,
+            -100.94062377346573
+          ],
+          "nearestLocalHit": 261.9854083791408
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 x+",
+          "rect": [
+            6.14,
+            26.43752532958986,
+            8.237591562271119,
+            26.607525329589862
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -127.66987128829545,
+            276.52251388549803,
+            -100.9399764357722
+          ],
+          "nearestLocalHit": 261.89646565855776
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.12,
+            5.755,
+            8.716400113105774,
+            5.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.0277744808563,
+            255.8499885559082,
+            -111.83823707290564
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            9.043600115776062,
+            5.755,
+            14.680000190734864,
+            5.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.12442894540726,
+            255.8499885559082,
+            -104.39526452733536
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.12,
+            11.755,
+            8.716400113105774,
+            11.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.0277744808563,
+            261.8499885559082,
+            -111.83823707290564
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            11.865000152587891,
+            11.755,
+            14.680000190734864,
+            11.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.14274675576107,
+            261.8499885559082,
+            -102.98468344148658
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.12,
+            17.755,
+            8.716400113105774,
+            17.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.0277744808563,
+            267.8499885559082,
+            -111.83823707290564
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            9.043600115776062,
+            17.755,
+            14.680000190734864,
+            17.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.12442894540726,
+            267.8499885559082,
+            -104.39526452733536
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.12,
+            23.755,
+            8.716400113105774,
+            23.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.0277744808563,
+            273.8499885559082,
+            -111.83823707290564
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.12,
+            29.755,
+            2.9350000381469727,
+            29.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.990239005996,
+            279.8499885559082,
+            -114.72869340276264
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            5.945000076293945,
+            29.755,
+            8.716400113105774,
+            29.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.06559302672585,
+            279.8499885559082,
+            -108.92598258028409
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.12,
+            35.755,
+            8.716400113105774,
+            35.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.0277744808563,
+            285.8499885559082,
+            -111.83823707290564
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.11,
+            3.19,
+            0.5,
+            5.655
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.97436495537235,
+            254.4224885559082,
+            -115.95109035594581
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.11,
+            6.045,
+            0.5,
+            11.655000000000001
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.97436495537235,
+            258.8499885559082,
+            -115.95109035594581
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.11,
+            12.045,
+            0.5,
+            17.655
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.97436495537235,
+            264.8499885559082,
+            -115.95109035594581
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.11,
+            18.044999999999998,
+            0.5,
+            21.6700114440918
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.97436495537235,
+            269.8574942779541,
+            -115.95109035594581
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.11,
+            26.492525329589842,
+            0.5,
+            27.6700114440918
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.97436495537235,
+            277.081256942749,
+            -115.95109035594581
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.11,
+            30.044999999999998,
+            0.5,
+            33.6700114440918
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.97436495537235,
+            281.8574942779541,
+            -115.95109035594581
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.11,
+            38.492525329589846,
+            0.5,
+            39.6700114440918
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.97436495537235,
+            289.081256942749,
+            -115.95109035594581
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            14.300000190734863,
+            14.645708312988281,
+            14.690000190734864,
+            17.655
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.1586208063847,
+            266.15034271240233,
+            -101.76228648830343
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            14.300000190734863,
+            23.850011444091795,
+            14.690000190734864,
+            26.770011444091804
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.1586208063847,
+            275.31,
+            -101.76228648830343
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.6808000087738038,
+            3.660011444091797,
+            2.279200029373169,
+            5.340011444091797
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.96962390900202,
+            254.5,
+            -114.7759296999919
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.6808000087738038,
+            6.660011444091797,
+            2.279200029373169,
+            8.340011444091797
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.96962390900202,
+            257.5,
+            -114.7759296999919
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.6808000087738038,
+            18.660011444091797,
+            2.279200029373169,
+            20.340011444091797
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.96962390900202,
+            269.5,
+            -114.7759296999919
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            0.6808000087738038,
+            30.660011444091797,
+            2.279200029373169,
+            32.3400114440918
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -134.96962390900202,
+            281.5,
+            -114.7759296999919
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            6.423200082778931,
+            36.66001144409179,
+            8.376800107955933,
+            38.3400114440918
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.04649456702802,
+            287.5,
+            -108.85642872395896
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            12.520800161361695,
+            15.660011444091797,
+            14.119200181961059,
+            17.340011444091797
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.12336522505402,
+            266.5,
+            -102.93692774792602
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            3.463585860968742,
+            8.520923004150406,
+            5.516400070190429,
+            8.690923004150406
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.13869743137312,
+            258.6059115600586,
+            -111.76787855646899
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            3.463585860968742,
+            14.520923004150406,
+            5.516400070190429,
+            14.690923004150406
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.13869743137312,
+            264.6059115600586,
+            -111.76787855646899
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            3.463585860968742,
+            20.520923004150404,
+            5.516400070190429,
+            20.690923004150406
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.13869743137312,
+            270.6059115600586,
+            -111.76787855646899
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            3.3609318618430555,
+            26.43752532958986,
+            5.516400070190429,
+            26.607525329589862
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.13803095499134,
+            276.52251388549803,
+            -111.81920122878208
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            6.423585899115714,
+            8.520923004150406,
+            8.476400108337403,
+            8.690923004150406
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.17713276038612,
+            258.6059115600586,
+            -108.80812806845252
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            6.423585899115714,
+            14.520923004150406,
+            8.476400108337403,
+            14.690923004150406
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.17713276038612,
+            264.6059115600586,
+            -108.80812806845252
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 z+",
+          "rect": [
+            6.423585899115714,
+            20.520923004150404,
+            8.476400108337403,
+            20.690923004150406
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -135.17713276038612,
+            270.6059115600586,
+            -108.80812806845252
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z-",
+          "rect": [
+            3.9226000499725346,
+            5.755,
+            5.711400074958803,
+            5.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -122.98105470600301,
+            255.8499885559082,
+            -106.11652906704481
+          ],
+          "nearestLocalHit": 230.53656887612627
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z-",
+          "rect": [
+            8.277700105905533,
+            5.755,
+            10.336800134181976,
+            5.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -122.92274922083766,
+            255.8499885559082,
+            -110.60640056297648
+          ],
+          "nearestLocalHit": 230.1310843116771
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z-",
+          "rect": [
+            10.426800134181976,
+            5.755,
+            12.485900162458421,
+            5.945
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -122.89484335407951,
+            255.8499885559082,
+            -112.75531940605508
+          ],
+          "nearestLocalHit": 231.7610330243092
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-129.01 270.55 -108.78 z-",
+          "rect": [
+            1.6438000202178955,
+            11.755,
+            3.032600040435791,
+            11.945
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -123.01324169707222,
+            261.8499885559082,
+            -103.63793801627881
+          ],
+          "nearestLocalHit": 268.27888295688234
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z-",
+          "rect": [
+            14.300000190734863,
+            35.492525329589846,
+            14.690000190734864,
+            36.6700114440918
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -122.85538676197464,
+            286.081256942749,
+            -115.79371326755594
+          ],
+          "nearestLocalHit": 278.332769365857
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-129.01 270.55 -108.78 z-",
+          "rect": [
+            14.300000190734863,
+            38.492525329589846,
+            14.690000190734864,
+            39.6700114440918
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -122.85538676197464,
+            289.081256942749,
+            -115.79371326755594
+          ],
+          "nearestLocalHit": 278.4036961761173
+        },
+        {
+          "family": "05-drip-hood",
+          "front": "-129.01 270.55 -108.78 z-",
+          "rect": [
+            3.422800045013428,
+            14.810708312988286,
+            5.426533699403372,
+            14.980708312988286
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -122.87615839031717,
+            264.8956968688965,
+            -105.72280061349721
+          ],
+          "nearestLocalHit": 229.6220043770347
+        }
+      ]
+    },
+    {
+      "piece": "21893",
+      "sourceEye": "v3/terrace",
+      "eye": [
+        240.4,
+        425.1,
+        -17.7
+      ],
+      "rowsTested": 443,
+      "placementCenters": 50,
+      "frontFacing": 22,
+      "clearLocalOBBCenters": 19,
+      "proof": [
+        {
+          "family": "04-stepped-crown",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            0.08,
+            56.815,
+            2.795,
+            57.455
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -227.43122980937545,
+            382.135,
+            -16.88203394938192
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            8.65,
+            17.755,
+            11.339374999999999,
+            17.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -221.15693095951647,
+            342.85,
+            -11.062520923980653
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            0.12,
+            23.755,
+            11.339374999999999,
+            23.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -224.2532646124322,
+            348.85,
+            -13.99559830274544
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            0.12,
+            29.755,
+            11.339374999999999,
+            29.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -224.2532646124322,
+            354.85,
+            -13.99559830274544
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            0.12,
+            35.755,
+            11.339374999999999,
+            35.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -224.2532646124322,
+            360.85,
+            -13.99559830274544
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            0.11,
+            3.19,
+            0.5,
+            5.770000000000005
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -228.1915160691265,
+            329.48,
+            -17.726202802890366
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            0.11,
+            20.494830932617184,
+            0.5,
+            21.67
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -228.1915160691265,
+            346.0824154663086,
+            -17.726202802890366
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            0.11,
+            24.044999999999998,
+            0.5,
+            29.655
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -228.1915160691265,
+            351.85,
+            -17.726202802890366
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            0.11,
+            32.49483093261719,
+            0.5,
+            33.67
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -228.1915160691265,
+            358.08241546630865,
+            -17.726202802890366
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            0.66125,
+            27.66,
+            2.21375,
+            29.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -227.35558185822325,
+            353.5,
+            -16.96189249611597
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            3.36375,
+            45.66,
+            5.26125,
+            47.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -225.26836984131057,
+            371.5,
+            -14.984730136456234
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            6.23875,
+            21.66,
+            8.13625,
+            23.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -223.18115782439787,
+            347.5,
+            -13.0075677767965
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            9.11375,
+            6.66,
+            11.01125,
+            8.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -221.09394580748517,
+            332.5,
+            -11.030405417136768
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x+",
+          "rect": [
+            9.11375,
+            12.66,
+            11.01125,
+            14.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -221.09394580748517,
+            338.5,
+            -11.030405417136768
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "04-stepped-crown",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            8.705,
+            56.815,
+            11.42,
+            57.455
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -218.07839208120637,
+            382.135,
+            -26.75545441133556
+          ],
+          "nearestLocalHit": 460.57619183471064
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            0.16062500000000002,
+            17.755,
+            2.85,
+            17.945
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -211.92788078777832,
+            342.85,
+            -20.80526376400585
+          ],
+          "nearestLocalHit": 459.75560562216816
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            0.16062500000000002,
+            23.755,
+            11.38,
+            23.945
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -215.024214440694,
+            348.85,
+            -23.73834114277064
+          ],
+          "nearestLocalHit": 461.8027058849696
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            0.16062500000000002,
+            29.755,
+            11.38,
+            29.945
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -215.024214440694,
+            354.85,
+            -23.73834114277064
+          ],
+          "nearestLocalHit": 460.85001807820265
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            0.16062500000000002,
+            35.755,
+            11.38,
+            35.945
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -215.024214440694,
+            360.85,
+            -23.73834114277064
+          ],
+          "nearestLocalHit": 459.97362876873683
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            11,
+            3.19,
+            11.39,
+            5.770000000000005
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -218.9624658973883,
+            329.48,
+            -27.468945642915564
+          ],
+          "nearestLocalHit": 437.1474696599756
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            11,
+            20.494830932617184,
+            11.39,
+            21.67
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -218.9624658973883,
+            346.0824154663086,
+            -27.468945642915564
+          ],
+          "nearestLocalHit": 466.2114177493325
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            11,
+            24.044999999999998,
+            11.39,
+            29.655
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -218.9624658973883,
+            351.85,
+            -27.468945642915564
+          ],
+          "nearestLocalHit": 465.26859970806487
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            11,
+            32.49483093261719,
+            11.39,
+            33.67
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -218.9624658973883,
+            358.08241546630865,
+            -27.468945642915564
+          ],
+          "nearestLocalHit": 464.32818567370424
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            0.48875,
+            6.66,
+            2.38625,
+            8.34
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -211.89240398162048,
+            332.5,
+            -20.744108785622313
+          ],
+          "nearestLocalHit": 441.5680441647183
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            0.48875,
+            12.66,
+            2.38625,
+            14.34
+          ],
+          "facing": true,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -211.89240398162048,
+            338.5,
+            -20.744108785622313
+          ],
+          "nearestLocalHit": 440.8427220632961
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            3.36375,
+            21.66,
+            5.26125,
+            23.34
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -213.97961599853318,
+            347.5,
+            -22.721271145282046
+          ],
+          "nearestLocalHit": 460.9856924014984
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            6.23875,
+            45.66,
+            8.13625,
+            47.34
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -216.06682801544588,
+            371.5,
+            -24.698433504941775
+          ],
+          "nearestLocalHit": 459.6562880566367
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 x-",
+          "rect": [
+            9.28625,
+            27.66,
+            10.838750000000001,
+            29.34
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -218.15404003235858,
+            353.5,
+            -26.675595864601508
+          ],
+          "nearestLocalHit": 464.19707986061536
+        },
+        {
+          "family": "04-stepped-crown",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            9.680000143051148,
+            56.815,
+            12.720000190734863,
+            57.455
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -227.38981322315578,
+            382.135,
+            -19.597672182238668
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            0.17200000166893006,
+            17.755,
+            3.175000047683716,
+            17.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -220.7730178902841,
+            342.85,
+            -26.451891647833715
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            0.17200000166893006,
+            23.755,
+            12.680000190734864,
+            23.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -224.04135328357125,
+            348.85,
+            -23.00163938360185
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            0.17200000166893006,
+            29.755,
+            12.680000190734864,
+            29.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -224.04135328357125,
+            354.85,
+            -23.00163938360185
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            0.17200000166893006,
+            35.755,
+            12.680000190734864,
+            35.945
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -224.04135328357125,
+            360.85,
+            -23.00163938360185
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            12.300000190734863,
+            3.19,
+            12.690000190734864,
+            5.770000000000005
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -228.21505712624324,
+            329.48,
+            -18.595625495618034
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            12.300000190734863,
+            20.494830932617184,
+            12.690000190734864,
+            21.67
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -228.21505712624324,
+            346.0824154663086,
+            -18.595625495618034
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            12.300000190734863,
+            24.044999999999998,
+            12.690000190734864,
+            29.655
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -228.21505712624324,
+            351.85,
+            -18.595625495618034
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            12.300000190734863,
+            32.49483093261719,
+            12.690000190734864,
+            33.67
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -228.21505712624324,
+            358.08241546630865,
+            -18.595625495618034
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            0.5440000081062317,
+            6.66,
+            2.656000039577484,
+            8.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -220.7079515683978,
+            332.5,
+            -26.49149750445688
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            0.5440000081062317,
+            12.66,
+            2.656000039577484,
+            14.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -220.7079515683978,
+            338.5,
+            -26.49149750445688
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            3.7440000557899475,
+            21.66,
+            5.8560000872612,
+            23.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -222.9086192710724,
+            347.5,
+            -24.168339746666742
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            6.944000103473663,
+            45.66,
+            9.056000134944917,
+            47.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -225.10928697374706,
+            371.5,
+            -21.845181988876607
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 z+",
+          "rect": [
+            10.144000151157378,
+            27.66,
+            12.256000182628632,
+            29.34
+          ],
+          "facing": false,
+          "clearLocalOBB": false,
+          "candidateCenter": [
+            -227.3099546764217,
+            353.5,
+            -19.522024231086466
+          ],
+          "nearestLocalHit": null
+        },
+        {
+          "family": "04-stepped-crown",
+          "front": "-219.62 353.75 -18.85 z-",
+          "rect": [
+            0.08,
+            56.815,
+            3.1200000476837157,
+            57.455
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -218.4601757247119,
+            382.135,
+            -11.1388558261292
+          ],
+          "nearestLocalHit": 460.9139840620848
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 z-",
+          "rect": [
+            0.16499999999999998,
+            23.755,
+            2.576600037813187,
+            23.945
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -218.68313736092546,
+            348.85,
+            -11.034353428839475
+          ],
+          "nearestLocalHit": 465.42004721902765
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 z-",
+          "rect": [
+            0.16499999999999998,
+            35.755,
+            2.430000035762787,
+            35.945
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -218.73354640544372,
+            360.85,
+            -10.981138596498777
+          ],
+          "nearestLocalHit": 463.6559274218321
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 z-",
+          "rect": [
+            0.16499999999999998,
+            36.355000000000004,
+            2.430000035762787,
+            36.545
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -218.73354640544372,
+            361.45000000000005,
+            -10.981138596498777
+          ],
+          "nearestLocalHit": 463.57316470369506
+        },
+        {
+          "family": "01-belt-ledge",
+          "front": "-219.62 353.75 -18.85 z-",
+          "rect": [
+            7.230000107288361,
+            36.355000000000004,
+            9.495000143051147,
+            36.545
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -213.87488474174893,
+            361.45000000000005,
+            -16.11023533508025
+          ],
+          "nearestLocalHit": 458.71507579195503
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 z-",
+          "rect": [
+            0.11,
+            20.494830932617184,
+            0.5,
+            21.67
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -219.41609724972778,
+            346.0824154663086,
+            -10.260596695939437
+          ],
+          "nearestLocalHit": 466.6154376754274
+        },
+        {
+          "family": "02-braced-corner",
+          "front": "-219.62 353.75 -18.85 z-",
+          "rect": [
+            0.11,
+            24.044999999999998,
+            0.5,
+            27.190000000000023
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -219.41609724972778,
+            350.6175,
+            -10.260596695939437
+          ],
+          "nearestLocalHit": 465.86889874485246
+        },
+        {
+          "family": "03-solid-service-panel",
+          "front": "-219.62 353.75 -18.85 z-",
+          "rect": [
+            10.624000158309936,
+            6.66,
+            11.776000175476074,
+            8.34
+          ],
+          "facing": true,
+          "clearLocalOBB": true,
+          "candidateCenter": [
+            -211.93803116342204,
+            332.5,
+            -18.183977050651812
+          ],
+          "nearestLocalHit": 461.71927474449944
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "offline Cycles native local source boxes + exact candidate Shape mesh, nominal CPU aperture proxy only; fixed identical eye/light/exposure each arm and re-aimed zoom inspection lens; no terrain, game renderer, actual live masks or gameplay",
+  "cameras": [
+    {
+      "eye": [
+        3.8,
+        281,
+        132
+      ],
+      "label": "Canyon source eye",
+      "source": "v3/canyon (source FOV58, re-aimed crop)",
+      "piece": "21788",
+      "center": [
+        -129.007,
+        270.55,
+        -108.778
+      ],
+      "rangeToCenter": 275.1743938541521,
+      "renderLensMM": 156.3851776123047,
+      "localContextRows": 223,
+      "sourceNominalProxyApertures": 230,
+      "candidatePlacements": 67
+    },
+    {
+      "eye": [
+        240.4,
+        425.1,
+        -17.7
+      ],
+      "label": "Terrace source eye",
+      "source": "v3/terrace (source FOV50, re-aimed crop)",
+      "piece": "21893",
+      "center": [
+        -219.624,
+        353.75,
+        -18.853
+      ],
+      "rangeToCenter": 465.52575920672746,
+      "renderLensMM": 189.10598754882812,
+      "localContextRows": 213,
+      "sourceNominalProxyApertures": 296,
+      "candidatePlacements": 50
+    }
+  ]
+}
