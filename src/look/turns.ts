@@ -30,7 +30,7 @@ export const within = (o: THREE.Object3D, whom: THREE.Object3D | null | undefine
 export function first(o: THREE.Object3D, m: THREE.Material, him: THREE.Object3D | null | undefined, person: boolean): boolean {
   // The soles are transparent and positioned in the shader. Their shared quad
   // ranks hundreds of metres from the square even when it is under his feet.
-  if (!top(o) || within(o, him) || m.name === 'crowd, floor shade' || m.name === 'wet footfalls') return true;
+  if (!top(o) || within(o, him) || m.name === 'crowd, floor shade' || m.name === 'wet footfalls' || m.name === 'harbour, opposite bank') return true;
   const lit = !!(m as { isMeshStandardMaterial?: boolean; isMeshStandardNodeMaterial?: boolean }).isMeshStandardNodeMaterial || !!(m as { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial;
   return (lit || isHouse(o)) && !m.transparent && !person && !LATER.test(m.name);
 }

@@ -56,6 +56,7 @@ const LISTED: Readonly<Record<string, readonly [n: number, why: string]>> = {
   'src/drains/above.ts': [1, 'the light over a grating in a room under the ground'],
   'src/look/day.ts': [5, 'what it reckons for itself, never drawn'],
   'src/look/fx.ts': [4, 'sparks, leaves and strokes of a fight'],
+  'src/look/light/harbour.ts': [1, 'the opposite bank takes the haze at its true range before fitting under the far plane'],
   'src/look/light/rain.ts': [1, 'rain'],
   'src/look/ringwater.ts': [1, 'water, as in the Drowned Market'],
   'src/look/stand/neighbours.ts': [1, 'the test ground'],

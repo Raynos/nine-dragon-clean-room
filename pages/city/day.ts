@@ -12,7 +12,8 @@ import { Fn, cameraPosition, clamp, dot, exp, float, length, max, min, mix, norm
 import { darkPicture, type Dark } from '../../src/look/dark';
 import { inTurns, ShadeInTurns } from '../../src/draw/shade-turns';
 import { softShade } from '../../src/look/light/soft-shade';
-import { farTowers, lowCity, withHills } from '../../src/look/light/hills';
+import { harbour, oppositeBank } from '../../src/look/light/harbour';
+import { farTowers, withHills } from '../../src/look/light/hills';
 import type { Look } from '../../src/page/draw';
 import type { Tier } from '../../src/render/tier';
 import { HOURS, SUNS, type CityLightFile } from './hours';
@@ -65,12 +66,17 @@ export class Day {
   /** TSL: the light of lamps in the air there, and the share of open sky */
   air(p: N): { lamps: N; open: N } { const c: N = (texture3D(this.light, this.where(p)) as N).level(0).toVar(); const l: N = c.rgb.mul(c.rgb).mul(SUNS.most).toVar(); /* (right before a shop no more than the eye can take) */ return { lamps: l.div(max(l.r, max(l.g, l.b)).mul(0.35).add(1)), open: c.a }; }
 
+  /** Seconds of simulation time at the wharves. */
+  readonly tide = common(0);
+  private bank: ReturnType<typeof oppositeBank> | null = null;
+
   /** TSL: the sky along a way, as the first mission has it (src/look/light/hour-light.ts) */
   private behind(d: N): N {
     const up: N = clamp(d.y, 0, 1), to: N = max(dot(normalize(d), this.way), 0), low: N = exp(up.mul(-3.8)), at: N = d.xz.div(up.add(0.16));
     const bank: N = (mx_noise_float(at.mul(vec2(0.55, 1.3))) as N).add((mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)) as N).mul(0.5)).mul(this.cloud).mul(0.75).mul(smoothstep(0, 0.07, up)).add(1).max(0.2);
     const base: N = mix(this.zenith, this.skyline, low).mul(bank).add(this.strip.mul(exp(up.mul(-19))).mul(to.mul(0.75).add(0.25)).mul(bank).mul(smoothstep(-0.14, 0, d.y)));
-    return withHills(farTowers(base, this.under, this.skyline, this.far, d), this.under, this.skyline, d).add(lowCity(d, float(0), this.far, this.skyline)).add(this.glow.mul(pow(to, 6).mul(0.55).add(pow(to, 90).mul(1.6))).mul(low.mul(0.8).add(0.2)));
+    const hills = withHills(farTowers(base, this.under, this.skyline, this.far, d), this.under, this.skyline, d);
+    return harbour(hills, cameraPosition, d, this.way, this.under, this.skyline, this.far, this.tide).add(this.glow.mul(pow(to, 6).mul(0.55).add(pow(to, 90).mul(1.6))).mul(low.mul(0.8).add(0.2)));
   }
   /** TSL: 1 where no sky gets in, 0 in the open */ private shut(open: N): N { return smoothstep(0.02, 0.3, open).oneMinus(); }
   /** TSL: 1 in the city, 0 from 8 m outside it on */
@@ -114,12 +120,13 @@ export class Day {
     (s as N).colorNode = Fn(() => { const two: N = (texture3D(this.suns, this.where(off)) as N).level(0); return this.sunColour.mul(smoothstep(0.08, 0.7, mix(two.r, two.g, this.which))).mul(mix(1, this.dusk, this.afar)); })();
     scene.add(all, s, s.target); (scene as N).backgroundNode = Fn(() => this.behind(positionWorldDirection))(); (scene as N).fogNode = Fn(() => this.veil())();
     this.dark = darkPicture(renderer, scene, camera, { phone, shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
+    this.bank = oppositeBank(this.way, this.under, this.far, phone); this.dark.clear(this.bank.material); scene.add(this.bank);
     this.set(this.now);
     return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.pools?.follow(feet); this.follow(feet); }, draw: () => { const e = camera.matrixWorld.elements; this.outside.value = outsideOf([e[12]!, e[13]!, e[14]!], this.file); this.dark!.render(); } };
   };
 
   /** the city is left: its pictures and passes go */
-  dispose(): void { this.pools?.dispose(); this.light.dispose(); this.suns.dispose(); this.streets.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
+  dispose(): void { this.bank?.removeFromParent(); this.bank?.geometry.dispose(); this.bank?.material.dispose(); this.bank = null; this.pools?.dispose(); this.light.dispose(); this.suns.dispose(); this.streets.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
 
   set(name: keyof typeof HOURS): void {
     const h = HOURS[name]; this.now = name; const put = (u: N, v: readonly number[]): void => { (u.value as THREE.Color).setRGB(v[0]!, v[1]!, v[2]!); };
