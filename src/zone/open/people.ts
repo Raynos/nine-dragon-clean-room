@@ -100,7 +100,11 @@ export default {
           if (show && h.on === 'dragon-gate' && !flees && !a.haven && !post && street.speaks?.id !== a.who.id) followLight(a, show.lamp);
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
-        mute.clear(); for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) { const now = g.now(dt); next.push(...now); if (g.mute) for (const a of now) mute.add(a); }
+        mute.clear(); for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) {
+          const now = g.now(dt);
+          if (g.arrivals && arrival.visible) for (const a of now) if (street.speaks?.id !== a.who.id) arrival.notice(a);
+          next.push(...now); if (g.mute) for (const a of now) mute.add(a);
+        }
         /* (a story's people far off, on a phone: they say nothing of the street's) */ for (const a of afar.now()) { next.push(a); mute.add(a); }
         list = next; held.told();
         // (not over somebody who runs from a fight)

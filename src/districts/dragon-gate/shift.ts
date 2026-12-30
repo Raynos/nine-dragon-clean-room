@@ -1,6 +1,7 @@
 // The pot, the long pole and the tray meet at the turn above the west stalls. The three
 // travellers keep a city-time schedule. The two bearers alone wait on the player.
 import type { Vec } from '../../core/hook';
+import { clamp, smooth } from '../../core/rng';
 import type { Pose } from '../../crowd/poses';
 import type { Live } from '../../crowd/view';
 import type { RGB } from '../../town/clothes';
@@ -79,11 +80,40 @@ function puts(who: Live, q: Place, dt: number, pose: Live['pose'], avoid?: Vec, 
   const walk = v > .12 && v < 6;
   who.vel.x = walk ? dx / dt : 0; who.vel.z = walk ? dz / dt : 0; who.doing = walk ? 'walk' : 'stand';
   who.pos.x = x; who.pos.z = z; who.pos.y = y;
+  who.look = watch ?? null; who.stare = 0;
   who.facing = watch ? Math.atan2(watch.x - x, watch.z - z) : q.yaw;
   who.pose = pose; who.holds = typeof pose === 'string' ? AHEAD[pose] ?? EMPTY : EMPTY;
 }
 
+// Unlike the general crowd, the three market porters work to a shared
+// timetable. Step across the route as the umbrella brakes, then drift
+// back onto the same round without stopping the other two porters.
+class Passing {
+  private offset = 0;
+  put(who: Live, q: Place, dt: number, pose: Live['pose'], hero: Vec, vel?: Vec): void {
+    const high = hero.y - (q.y ?? 250.03);
+    const coming = vel && vel.y < -.62 && high >= 0 && high < 3.65;
+    if (!coming && !this.offset) { puts(who, q, dt, pose, hero); return; }
+    const c = Math.cos(q.yaw), s = Math.sin(q.yaw);
+    let want = 0;
+    if (coming || Math.abs(high) < 1.3) {
+      const lead = coming ? (1 - Math.exp(-1.5 * high / -vel.y)) / 1.5 : 0;
+      const dx = q.x - hero.x - (vel?.x ?? 0) * lead, dz = q.z - hero.z - (vel?.z ?? 0) * lead;
+      const across = dx * c - dz * s, ahead = -dx * s - dz * c;
+      const side = Math.abs(this.offset) > .1 ? Math.sign(this.offset) : across > 0 ? 1 : -1;
+      want = side * clamp(1.16 - side * across, 0, .72) * smooth(1.75, .44, Math.abs(ahead - .38));
+    }
+    const change = (want - this.offset) * (1 - Math.exp(-9 * dt));
+    this.offset += clamp(change, -dt * 1.32, dt * 1.32);
+    if (Math.abs(this.offset) < .003 && !want) this.offset = 0;
+    puts(who, place(q.x + this.offset * c, q.z - this.offset * s, q.yaw, q.y), dt, pose);
+  }
+}
+
 export class Shift {
+  private readonly kettle = new Passing();
+  private readonly pole = new Passing();
+  private readonly tray = new Passing();
   readonly seven = hand('seven', 0, OLD);
   readonly sing = hand('sing', 1, JADE);
   readonly lai = hand('lai', 2, ORANGE);
@@ -112,18 +142,18 @@ export class Shift {
   };
   begin(scene: object): () => void {
     const box = { min: { x: -15, y: 226, z: 85 }, max: { x: 10, y: 254, z: 147 } };
-    return brings(scene, { on: 'dragon-gate', box, wakes: 40, mute: true, now: () => this.live });
+    return brings(scene, { on: 'dragon-gate', box, wakes: 40, mute: true, arrivals: true, now: () => this.live });
   }
-  tick(day: Day, hero: Vec, dt: number): void {
+  tick(day: Day, hero: Vec, dt: number, glide?: Vec): void {
     const { carry: q, life, time, bounced, thief } = day;
     const { a, b, c, leg } = shiftAt(day.hour);
     const teaching = q.inside && q.rest, feeding = q.outside && q.rest;
     this.live.length = 0;
     // During the slow rehearsal the onlookers give the two performers room.
     this.live.push(this.seven, this.sing, this.lai, this.vendor, this.keeper, this.sweep, this.regular, ...this.west);
-    puts(this.seven, a, dt, this.pot, hero);
-    puts(this.sing, b, dt, leg < 7 ? 'up' : leg >= 73 ? 'rakes' : 'pole', hero);
-    puts(this.lai, c, dt, leg < 26 ? 'over' : leg >= 46 && leg < 61 ? 'bowl' : 'crate', hero);
+    this.kettle.put(this.seven, a, dt, this.pot, hero, glide);
+    this.pole.put(this.sing, b, dt, leg < 7 ? 'up' : leg >= 73 ? 'rakes' : 'pole', hero, glide);
+    this.tray.put(this.lai, c, dt, leg < 26 ? 'over' : leg >= 46 && leg < 61 ? 'bowl' : 'crate', hero, glide);
     puts(this.vendor, place(4.4, 119.78, Math.PI, 231.58), dt, bounced ? 'flings' : 'calls', undefined, bounced ? hero : null);
     puts(this.keeper, place(7.35, 108.25, .5, 226.03), dt, day.life.read(FRUIT)?.result ? 'bowl' : 'over');
     for (const [i, w] of this.west.entries()) {

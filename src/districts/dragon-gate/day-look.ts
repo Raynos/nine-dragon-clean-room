@@ -102,7 +102,7 @@ export class SquareDay {
     const day = gateAt(game.scene);
     if (!day) return;
     const p = game.hero.pos, { life, time, cartAt: c } = day;
-    this.crew.tick(day, p, dt);
+    this.crew.tick(day, p, dt, game.hero.st === 'glide' && !game.hero.grounded ? game.hero.vel : undefined);
     const { sweep } = this.crew;
     this.broom.put(sweep.pos.x, sweep.pos.y, sweep.pos.z, sweep.facing + this.crew.stroke);
     const { seven } = this.crew, pot = seven.facing;
