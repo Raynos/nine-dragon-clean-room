@@ -72,6 +72,28 @@ function seat(h: HatShape, size: Size, place: number[], normal: number[], kind: 
     }
   }
   const pairs = size === 'close' ? 16 : 8;
+  // A narrow split hoop takes the ends of the splints. Follow the cone
+  // right round the oval. A level hoop would break through at the ends.
+  const meet = (x: number, z: number): number => {
+    const at = Math.hypot(x, z) / h.radius;
+    return h.rise * (1 - at) + .010 * Math.sin(at * Math.PI) - .00165;
+  };
+  const count = size === 'close' ? 48 : size === 'play' ? 16 : 8;
+  const turns = size === 'close' ? [-1, 0, 1] : [-1, 1];
+  for (let i = 0; i <= count; i++) {
+    const a = 2 * Math.PI * i / count;
+    for (const j of turns) {
+      const k = place.length / 3;
+      const x = Math.sin(a) * (.098 + j * .0045), z = Math.cos(a) * (.115 + j * .0045);
+      place.push(x, meet(x, z) - (j ? 0 : .0029), z);
+      normal.push(Math.sin(a) * (j * .64 - .3), j === -1 ? -.34 : -.94, Math.cos(a) * (j * .64 - .3));
+      kind.push(5);
+      if (i && j > -1) {
+        const p = k - turns.length;
+        index.push(p - 1, k - 1, p, p, k - 1, k);
+      }
+    }
+  }
   for (let i = 0; i < pairs; i++) for (const way of size === 'far' ? [1] : [-1, 1]) {
     const start = place.length / 3, a = (i + .5) * 2 * Math.PI / pairs;
     // One set passes just outside the other at the crossing.
@@ -79,8 +101,7 @@ function seat(h: HatShape, size: Size, place: number[], normal: number[], kind: 
       const b = a + (end ? way * Math.PI / pairs : 0) + side * .028;
       const x = Math.sin(b) * (end ? .098 + way * .002 : .074);
       const z = Math.cos(b) * (end ? .115 + way * .002 : .097);
-      const at = Math.hypot(x, z) / h.radius;
-      const y = end ? h.rise * (1 - at) + .010 * Math.sin(at * Math.PI) - .00165 : .014;
+      const y = end ? meet(x, z) : .014;
       place.push(x, y, z); normal.push(.95 * Math.sin(b), -.312, .95 * Math.cos(b)); kind.push(6);
     }
     index.push(start, start + 1, start + 2, start + 2, start + 1, start + 3);
@@ -167,10 +188,12 @@ export function hatMaterial(h: HatShape, wet: N, weave: THREE.Texture): THREE.Me
   m.clearcoatNormalNode = normalize(transformNormalToView(shell.add(bend.mul(.59))));
   const visible = smoothstep(.0038, .00075, length(t.fwidth(p)));
   const bead = smoothstep(.185, .37, mx_noise_float(p.mul(381))).mul(wet).mul(visible);
-  const exposed = split.mul(top).max(rim).mul(inside.oneMinus());
-  const polished = d.b.mul(top).add(winding.mul(rim));
+  const outside = inside.oneMinus();
+  const exposed = split.mul(top).max(rim).mul(outside);
+  const polished = d.b.mul(top).add(winding.mul(rim)).mul(outside);
   const film = wet.mul(exposed);
-  m.roughnessNode = clamp(t.float(.799).sub(polished.mul(.32)).sub(film.mul(.21)).sub(bead.mul(.25)), .112, .88);
+  m.roughnessNode = clamp(t.float(.799).sub(polished.mul(.32)).sub(film.mul(.21)).sub(bead.mul(.25).mul(outside)), .112, .88);
+  m.specularIntensityNode = mix(1, .4, inside);
   m.clearcoatNode = film.mul(bead.mul(.75).add(.22));
   m.clearcoatRoughnessNode = mix(.19, .085, bead);
   m.aoNode = mix(1, mix(.57, 1, split), top).mul(mix(1, .62, inside));

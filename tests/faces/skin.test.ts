@@ -50,6 +50,7 @@ it('fits the dark swept roots under Tao’s hat to the skinned surface at every 
   expect(vertex.includes('underBrim')).toBe(false);
   expect(fragment.includes('underBrim')).toBe(true);
   expect(fragment.includes('wetRoots')).toBe(true);
+  expect(fragment.includes('boundRoots')).toBe(true);
   expect(fragment.includes('festival')).toBe(true);
   expect(fragment.match(/textureSample\w*\(/g)?.length).toBeLessThanOrEqual(6);
 });

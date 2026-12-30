@@ -6,7 +6,7 @@ import { Cane, HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry } from
 it('supports both crowns on the same oval winding without breaking through the upper weave or cut', () => {
   for (const size of ['close', 'play', 'far'] as const) for (const h of [HAT, WHOLE]) {
     const g = hatGeometry(h, size), p = g.getAttribute('position'), kind = g.getAttribute('kind');
-    const contacts = new Set<number>();
+    const contacts = new Set<number>(), braces = new Set<number>();
     let rx = 0, rz = 0, count = 0;
     for (let i = 0; i < p.count; i++) {
       if (kind.getX(i) < 5) continue;
@@ -14,10 +14,15 @@ it('supports both crowns on the same oval winding without breaking through the u
       const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z);
       const gap = h.rise * (1 - r / h.radius) + .010 * Math.sin(Math.PI * r / h.radius) - y;
       if (gap < .001 || r > h.radius - h.deep - .04 || y < -.006) throw Error('head ring through the cane');
-      if (gap < .0022) contacts.add(Math.floor((Math.atan2(x,z) / (Math.PI * 2) + 1) * 8) % 8);
+      if (gap < .0022) {
+        const turn = Math.floor((Math.atan2(x, z) / (Math.PI * 2) + 1) * 8 + .25) % 8;
+        if (kind.getX(i) === 6) braces.add(turn);
+        else contacts.add(turn);
+      }
       if (y < .014) { rx = Math.max(rx, Math.abs(x)); rz = Math.max(rz, Math.abs(z)); }
     }
     expect(contacts.size).toBe(8);
+    expect(braces.size).toBe(8);
     expect(rx).toBeCloseTo(.079, 2);
     expect(rz).toBeCloseTo(.102, 2);
     expect(count).toBeLessThan(size === 'close' ? 780 : size === 'play' ? 260 : 120);

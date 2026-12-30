@@ -88,6 +88,9 @@ function makeSkin(clay: boolean): THREE.Material {
   const thread = sin(sweep.mul(8.3).add(lock.mul(3.1)).add(next)).mul(smoothstep(.56, .15, mm));
   const edge = p.y.sub(brim).add(side.mul(24)).add(lock.mul(2.4)).add(thread.mul(1.7)).add(blotch.mul(4));
   const roots = smoothstep(-3, 8, edge).mul(step(.01, brim)).toVar('wetRoots');
+  // Above the winding the hair stays dry. Keep the pale reflection of
+  // the exposed temples out of the small gap between the splints.
+  const crown = roots.mul(smoothstep(brim.sub(6), brim.add(17), p.y)).toVar('boundRoots');
   const hairy = max(mask.b, roots);
   const black = vec3(.011, .0085, .0076).mul(lock.mul(.34).add(thread.mul(.19)).add(1));
   colour = mix(colour, black, roots);
@@ -100,13 +103,13 @@ function makeSkin(clay: boolean): THREE.Material {
   const pearl = mix(.4, smoothstep(.52, .60, mx_noise_float(p.mul(vec3(.9, .55, .9))).mul(.5).add(.5)), specks);
   // The missing normal variation spreads the specular lobe at a distance.
   const spread = specks.oneMinus().mul(.035);
-  m.roughnessNode = clamp(fine.b.add(coarse).add(spread).sub(today.wet.mul(.10)).add(grime.mul(.12)).sub(damp.mul(.12)).sub(max(brow, ridge).mul(.07)).add(cool.mul(.05)).sub(drop.mul(.5)), .08, 1);
+  m.roughnessNode = max(crown.mul(.79), clamp(fine.b.add(coarse).add(spread).sub(today.wet.mul(.10)).add(grime.mul(.12)).sub(damp.mul(.12)).sub(max(brow, ridge).mul(.07)).add(cool.mul(.05)).sub(drop.mul(.5)), .08, 1));
   m.metalness = 0; m.ior = 1.4;
   const slope = fine.rg.sub(.5).div(.7).mul(mix(.72, 1, specks)).mul(drop.oneMinus()).sub(away.div(big).mul(drop).mul(.75).mul(vec2(1, -1)));
   m.normalNode = normalMap(vec3(slope.negate(), 1).mul(.5).add(.5));
   // A smaller patch of sky reaches the brow than the jaw. Keep the
   // direct sun and the strip admitted by a cut in the rim independent.
-  const shade = max(open, .08).mul(under.mul(.48).oneMinus());
+  const shade = max(open, .08).mul(under.mul(.48).oneMinus()).mul(crown.mul(.87).oneMinus());
   m.specularIntensityNode = shade.mul(hairy.mul(.55).oneMinus());
   m.clearcoatNode = today.wet.mul(mix(.45, 1, pearl)).add(damp.mul(.8)).add(drop).mul(smoothstep(.62, .34, fine.b)).mul(shade).mul(hairy.mul(.8).oneMinus());
   m.clearcoatRoughnessNode = mix(mix(.26, .17, damp).add(spread), .05, drop);
