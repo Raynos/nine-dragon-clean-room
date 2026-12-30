@@ -473,8 +473,11 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   // locks of the head), and they ride the skin they stand on.
   let cardNo = 0;
   const follow = new Set<number>();
-  const fine = q >= 0.6;
-  if (fine) {
+  const fine = q >= 0.6, street = !fine && !!opts.hair;
+  // Upper lashes and a wet lower rim catch the light at speaking distance.
+  // Small heads keep one row of moving eyebrows and omit the extra draw
+  // for lid shadow. The worker still cuts the same number of triangles.
+  if (fine || street) {
     const E = new Vector3(), o = new Vector3(), d1 = new Vector3(), s1 = new Vector3(), s2 = new Vector3(), up = new Vector3(0, 1, 0), nn = new Vector3();
     const like = (v: number) => { sk.clear(); for (let k = 0; k < 4; k++) sk.add(g.si[v * 4 + k], g.sw[v * 4 + k]); };
     const put = (pt: Vector3, mat: number, col: number[], u1: number, v1: number, n: Vector3) => { tmp.copy(pt).multiplyScalar(hk).add(origin); const v = g.vert(tmp, sk, 0, 0, mat, col, u1, v1); g.setNormal(v, n); lipSide.push(0); lidW.push(0); return v; };
@@ -523,9 +526,9 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       const browY = browLine(yBrow, F.browTilt);
       const onSkin = (x: number, y: number, lift: number, out: Vector3) => { let z = 0.16; for (let i = 0; i < 40; i++) { const dd = sdf(x, y, z); if (dd < 5e-5) break; z -= dd * 0.9; } grad(x, y, z, nn); return out.set(x, y, z).addScaledVector(nn, lift); };
       sk.one(id.head);
-      for (const sgn of [1, -1]) for (let row = 0; row < 3; row++) {
+      for (const sgn of [1, -1]) for (let row = street ? 1 : 0; row < (street ? 2 : 3); row++) {
         cardNo += 5;
-        const n = 12, units = 3.4;
+        const n = street ? 8 : 12, units = 3.4;
         let prev: number[] = [];
         for (let i = 0; i <= n; i++) {
           const t = i / n, x = 0.0105 + 0.041 * t, th = (0.0046 - 0.0027 * t) * (0.6 + 0.4 * heavy), y0 = browY(t) - th * 0.59 + row * th * 0.4;
@@ -687,7 +690,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
         const t = k / o.nseg;
         tk.subVectors(pts[Math.min(o.nseg, k + 1)], pts[Math.max(0, k - 1)]).normalize();
         side.crossVectors(tk, nrm[k]).normalize();
-        const wk = o.width * (opts.courier ? .16 + .8 * ss(0, .39, t) : .48 + .48 * ss(0, .33, t)) * (1 - 0.94 * ss(0.45, 1, t));
+        const wk = o.width * (opts.courier || street ? .16 + .8 * ss(0, .39, t) : .48 + .48 * ss(0, .33, t)) * (1 - 0.94 * ss(0.45, 1, t));
         for (let a = 0; a <= na; a++) {
           const x = a / na - 0.5;
           pk.copy(pts[k]).addScaledVector(side, x * wk).addScaledVector(nrm[k], (0.25 - x * x) * wk * 0.5);
@@ -769,7 +772,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     }
     // Keep a few separate temple wisps even on the small heads. On
     // foreground cuts the longer tufts follow the sweep across the part.
-    const wisps = q < 0.4 ? 11 : q < 0.6 ? 8 : Math.round((cut ? 16 : 27) * q);
+    const wisps = q < 0.4 ? 13 : q < 0.6 ? 20 : Math.round((cut ? 16 : 27) * q);
     for (let i = 0; i < wisps; i++) {
       const a = (i + r() * 0.56) / wisps, theta = -1.195 + 2.39 * a;
       const side = theta < -0.42 ? -1 : 1;
@@ -789,7 +792,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       }
       const pull = style === 'bun' || cut === 'brushed';
       lock(theta, hairline(theta) + (pull ? -0.006 : 0.009) + r() * 0.004, {
-        len: (stray ? 0.033 : 0.018) + r() * 0.014, width: (q < 0.6 ? 0.006 : 0.002) + 0.005 * r(),
+        len: (stray ? 0.033 : 0.018) + r() * 0.014, width: street ? .0018 + .0027 * r() : .002 + .005 * r(),
         nseg: q < 0.6 ? 2 : 4, grav: pull ? 0 : 0.23, lift0: 0.002, lift1: 0.0025 + r() * 0.003,
         swell: stray ? 0.011 : 0.003, shade: 0.78 + 0.53 * r(), body: 0.86,
         flow: (pt, out, t) => pull ? out.subVectors(BUN, pt) : out.set(side * ((1 - temple) * 0.84 + 0.09), -0.17 - t - 0.28 * temple, 0.43 - 0.72 * temple),
