@@ -15,10 +15,15 @@ The cable car can wait a minute. Starting at **Dragon Gate Square**, take a coup
 
 For [Two swallows](swallows/README.md), bank left or right about a second after takeoff. Bring both lost kites back to the striped awning. The two hooks remember what you brought back.
 
+## Through Ren Tao’s eyes
+
+Press **T**, click the right stick or double tap the view. Press **B** for a photograph, or open **Pause → Camera** to look through three lenses and keep a roll of twelve pictures. [See the controls and actual JPEGs](viewfinder/README.md).
+
 ## Watch the runs
 
 | Film | What to look for |
 |---|---|
+| [Two swallows](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-two-swallows.mp4) · 52 s · 87.6 MB | Two opposed flights, both handoffs and the answer above the rooftops in one continuous take |
 | [The lantern wind](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4) · 26 s · 75.7 MB | One take from the opening step to the landing. Watch the ribs shed rain as Ren dives at 11 seconds. The picture above comes from 16.28 seconds. |
 | [Dragon Gate, before and after](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-dragon-gate-before-and-after.mp4) · 24 s · 76.2 MB | Same starting point and controls. The first pair follows the boarding ramp. The second stops at the brass viewer. |
 | [Cable car roof, before and after](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v03-night-cable-car-roof.mp4) · 32 s · 56.5 MB | Doors, boarding, the inspection and a fight on a moving roof. The two runs line up on the key actions. |
@@ -40,6 +45,7 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [Back on the paving](sash/README.md) | [Landing comparison](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-umbrella-at-the-belt.mp4), smoke lighting, thirteen recorded routes and the ninth review |
 | [A roll across the harbour](peal/README.md) | [Two flights through the well](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-through-the-well.mp4), the woven brim, Ho’s hands and thunder from across the bay |
 | [Two swallows](swallows/README.md) | Both kite returns, the family’s answer in the sky, the mountain survey and the eleventh review |
+| [At eye level](viewfinder/README.md) | The first-person flight, market lights, street camera, photographs and twelfth review |
 | [Cable car roof](roof/README.md) | Live route, boarding, contact, combat and landing |
 
 Each round records the build that actually ran. Later changes can affect the pictures, motion and timing. The phone measurements here use Chrome touch emulation on a Mac.
