@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { Vector3 } from 'three/webgpu';
 import type { KiteHand, KitePose } from '../../src/zone/neighbourhood/dragon-gate/silk';
 import { KiteFlight } from '../../src/districts/dragon-gate/kite-flight';
+import { RIB } from '../../src/move/canopy';
 
 const red = { at: { x: -13.16, y: 252.16, z: 112.19 }, yaw: Math.PI/2 + .045 };
 const jade = { at: { ...red.at, z: 113.81 }, yaw: Math.PI/2 - .045 };
@@ -53,7 +54,41 @@ it('keeps a swept crossing between frames and ignores a shut canopy, an absent k
     expect(f.tick(.05,h,null,null)).toBeNull();
     h.pos.y = 257.77;
     expect(f.tick(.05,h,null,null), state).toBe(state === 'open' ? 'red' : null);
+    if (state === 'open') {
+      const knot = f.pair[0].tail.at(-1)!;
+      // The knot travelled almost a metre relative to the canopy
+      // between these two steps. Carry it on the struck surface.
+      expect(knot.y).toBeCloseTo(h.pos.y + 2.8, 1);
+    }
   }
+});
+
+it.each([30,60,120])('keeps the spread wing in motion and the knot on the tilted ribs at %i Hz', hz => {
+  const f = new KiteFlight(), h = rider(), p = f.pair[0];
+  f.begin(true,true);
+  const axis = new Vector3(.17,.96,-.09).normalize(), crown = new Vector3();
+  const wing = new Vector3(), last = new Vector3();
+  let peak = 0, sampled = 0;
+  for (let i = 1; i <= 5*hz; i++) {
+    h.pos.y = 258 + 3.5*(i/hz - 2.9);
+    f.tick(1/hz,h,null,null);
+    if (!p.held) continue;
+    const draw = { ...h, axis, crown: crown.copy(h.pos).add({ x: .08, y: 2.8, z: .14 }) };
+    f.seat(draw);
+    const knot = p.tail.at(-1)!.clone().sub(crown);
+    const below = -knot.dot(axis);
+    const radius = knot.addScaledVector(axis,below).length()/RIB.radius;
+    expect(radius).toBeLessThanOrEqual(1.001);
+    expect(below).toBeCloseTo(RIB.drop * radius**1.9, 2);
+    const first = p.at.clone();
+    f.seat(draw);
+    expect(first.distanceTo(p.at)).toBeLessThan(.0001);
+    wing.copy(p.at).addScaledVector(p.right,.76).sub(h.pos);
+    if (sampled++) peak = Math.max(peak, last.distanceTo(wing)*hz);
+    last.copy(wing);
+  }
+  expect(sampled).toBeGreaterThan(2*hz);
+  expect(peak).toBeLessThan(10);
 });
 
 it('hangs by the upper loop through gusts and never picks up a returned kite', () => {

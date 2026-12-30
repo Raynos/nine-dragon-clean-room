@@ -17,25 +17,37 @@ const { sin, cos } = Math;
  * swept by the ribs. Over that interval the height above the domed
  * cloth is a convex quadratic, so its extremes include any contact
  * that begins and ends between samples. Allow for the trailing slip. */
-function brushes(a: Vec, b: Vec): boolean {
+function crossing(a: Vec, b: Vec): number {
   const x = b.x-a.x, z = b.z-a.z, y = b.y-a.y;
   const r = RIB.radius + .064, k = RIB.drop/(RIB.radius*RIB.radius);
   const A = x*x + z*z, B = x*a.x + z*a.z, C = a.x*a.x + a.z*a.z;
   let lo = 0, hi = 1;
   if (A < 1e-10) {
-    if (C > r*r) return false;
+    if (C > r*r) return -1;
   } else {
     const disc = B*B - A*(C-r*r);
-    if (disc < 0) return false;
+    if (disc < 0) return -1;
     const s = Math.sqrt(disc);
     lo = Math.max(0, (-B-s)/A);
     hi = Math.min(1, (-B+s)/A);
-    if (lo > hi) return false;
+    if (lo > hi) return -1;
   }
   const h = (t: number) => a.y + t*y + k*(C + t*(2*B+t*A));
   const first = h(lo), last = h(hi);
-  const bottom = A > 1e-10 ? h(clamp(-(y+2*k*B)/(2*k*A),lo,hi)) : Math.min(first,last);
-  return bottom <= .086 && Math.max(first,last) >= -.086;
+  const turn = A > 1e-10 ? clamp(-(y+2*k*B)/(2*k*A),lo,hi) : first < last ? lo : hi;
+  const bottom = h(turn);
+  if (bottom > .086 || Math.max(first,last) < -.086) return -1;
+  if (bottom >= 0) return turn;
+  if (first < 0 && last < 0) return first > last ? lo : hi;
+  // Use the first crossing along the sweep, even if the slip would
+  // already be below the canopy or past the rim by the end of the step.
+  let above = first >= 0 ? lo : hi, below = turn;
+  for (let i=0; i<10; i++) {
+    const mid = (above+below)*.5;
+    if (h(mid) > 0) above = mid;
+    else below = mid;
+  }
+  return above;
 }
 
 class Sail implements KitePose {
@@ -63,6 +75,8 @@ class Sail implements KitePose {
   private readonly axis = new Vector3();
   private age = 0;
   private yaw = 0;
+  private pitch = 0;
+  private roll = 0;
 
   constructor(readonly silk: Silk, private readonly side: number, private readonly x: number, private readonly z: number) {}
 
@@ -71,6 +85,8 @@ class Sail implements KitePose {
     this.ready = ready;
   }
   private face(yaw: number, pitch: number, roll: number): void {
+    this.pitch = pitch;
+    this.roll = roll;
     const s = sin(yaw), c = cos(yaw);
     this.normal.set(s*cos(pitch),-sin(pitch),c*cos(pitch));
     this.right.set(c,0,-s);
@@ -123,16 +139,18 @@ class Sail implements KitePose {
     this.now.subVectors(this.knot,h.pos);
     this.now.y -= CROWN;
     const open = !h.grounded && h.st === 'glide' && h.open > .93 && this.size > .98;
-    const hit = open && brushes(this.tracking ? this.last : this.now,this.now);
+    if (!this.tracking) this.last.copy(this.now);
+    const hit = open ? crossing(this.last,this.now) : -1;
     this.tracking = open;
-    this.last.copy(this.now);
-    if (!hit) return false;
+    if (hit < 0) { this.last.copy(this.now); return false; }
+    this.last.lerp(this.now,hit).setY(0).clampLength(0,RIB.radius);
     this.held = true;
     this.age = 0;
     this.yaw = Math.atan2(this.normal.x,this.normal.z);
     this.speed.set(0,0,0);
     this.previous.copy(h.vel);
     this.reach.subVectors(this.foot,this.knot);
+    this.place(h,false);
     return true;
   }
 
@@ -146,8 +164,9 @@ class Sail implements KitePose {
     this.yaw += angDiff(this.yaw,h.facing + Math.PI)*(1-Math.exp(-5*dt));
     const f = this.yaw, s = this.side;
     const rise = smooth(3,-16,h.vel.y);
-    const out = s*(1-.59*rise + .13*sin(this.phase*.7));
-    const trail = .13 + .21*cos(this.phase*.41);
+    // The fair wind carries the sail forward, just outside the canopy.
+    const out = s*(.58*(1-.59*rise) + .13*sin(this.phase*.7));
+    const trail = -.78 + .21*cos(this.phase*.41);
     this.flow.set(cos(f)*out+sin(f)*trail, .74+.64*rise, -sin(f)*out+cos(f)*trail).setLength(LENGTH-.042);
     this.speed.addScaledVector(this.previous,.44).addScaledVector(h.vel,-.44);
     this.previous.copy(h.vel);
@@ -164,7 +183,10 @@ class Sail implements KitePose {
       left -= step;
     }
     const bank = this.speed.x*cos(f)-this.speed.z*sin(f);
-    this.face(f+.22*sin(this.phase*.43),.21*cos(this.phase*.58)-.24*rise,-.17*s+.1*sin(this.phase*.7)-.059*bank);
+    const torque = 1-Math.exp(-dt*9);
+    this.face(f+.22*sin(this.phase*.43)*smooth(0,.4,this.age),
+      lerp(this.pitch,.21*cos(this.phase*.58)-.24*rise,torque),
+      lerp(this.roll,-.17*s+.1*sin(this.phase*.7)-.059*bank,torque));
     this.place(h,false);
   }
   /** Bow the line in the rising wind. The link directions turn through
@@ -191,15 +213,20 @@ class Sail implements KitePose {
     // The tassel catches where the two met, then slides out towards a
     // rib. A solved pose may refine that point, never determine a catch.
     const posed = draw && h.crown && h.axis && (h.st === 'glide' || h.grounded);
-    const open = clamp(h.open,0,1), move = smooth(.015,.42,this.age);
+    const open = clamp(h.open,0,1), move = smooth(.015,.506,this.age);
     const mast = posed ? h.axis! : UP;
     if (posed) this.knot.copy(h.crown!);
     else this.knot.copy(h.pos).addScaledVector(UP,lerp(1.58,CROWN,open));
-    this.bend.set(-cos(h.facing),0,sin(h.facing)).multiplyScalar(this.side);
+    const angle = h.facing + this.side*.18;
+    this.bend.set(-cos(angle),0,sin(angle)).multiplyScalar(this.side*RIB.radius*.94);
+    this.bend.lerp(this.last,1-move);
+    const r = this.bend.length();
     this.bend.addScaledVector(mast,-this.bend.dot(mast)).normalize();
-    this.knot.addScaledVector(this.last,1-move)
-      .addScaledVector(this.bend,move*lerp(.31,RIB.radius*.94,open))
-      .addScaledVector(mast,-move*RIB.drop*.91*open);
+    // Follow the actual curve from the centre, not a chord through
+    // the canopy. A folding rib pivots about the same ferrule.
+    const drop = RIB.drop*(r/RIB.radius)**1.9, turn = (1-open)*RIB.fold;
+    this.knot.addScaledVector(this.bend,r*cos(turn)-drop*sin(turn))
+      .addScaledVector(mast,-r*sin(turn)-drop*cos(turn));
     this.tether();
   }
 }
