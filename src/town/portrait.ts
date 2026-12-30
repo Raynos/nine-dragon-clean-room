@@ -150,15 +150,20 @@ function eardrop(w: Wardrobe, side: number, metal: number[], stone: number[]) {
     [-36, 6, 1.8], [-34, 6, 4.9], [-30, 6, 5.7], [-21, 6, 2.8],
     [-19, 6, 2], [-17, 6, 1.2], [-5, 5, 1.1], [0, 3, 2.3], [1, -.8, 1.4],
   ];
-  const rings = profile.map(([y, x, radius]) => ({
-    c: new Vector3(side * x * mm, y * mm, x * .34 * mm).add(pin), q,
-    rx: radius * mm, rz: radius * mm, v: y * mm,
-  }));
-  w.gear.tube(rings, 6, {
+  // A promoted figure on the phone keeps the same stud and stone,
+  // with fewer facets and without the extra turn on the wire.
+  const coarse = w.B.q < .45;
+  const rows = coarse ? [0, 2, 4, 7, 8] : [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  const rings = rows.map(i => {
+    const [y, x, radius] = profile[i];
+    const c = new Vector3(side * x * mm, y * mm, x * .34 * mm).add(pin);
+    return { c, q, rx: radius * mm, rz: radius * mm, v: y * mm };
+  });
+  w.gear.tube(rings, coarse ? 4 : 6, {
     mat: MAT.metal, cap0: true, cap1: true,
     skin: (_, _i, _a, _p, out) => out.one(r.id.head),
-    col: (_, i, a, out) => {
-      const c = i < 4 ? stone : metal;
+    col: (_, index, a, out) => {
+      const i = rows[index], c = i < 4 ? stone : metal;
       const k = i === 0 ? .58 : i === 4 || i === 8 ? .67 : 1 + .115 * Math.sin(a * 2 + i);
       for (let j = 0; j < 3; j++) out[j] = c[j] * k;
     },
