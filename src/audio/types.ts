@@ -14,7 +14,7 @@ export const SFX_IDS = [
   'lantern-catch', 'lantern-bamboo', 'lantern-paper', 'lantern-fan', 'wet-snap',
   'sky-climb', 'sky-burst', 'sky-red', 'sky-jade', 'sky-spark', 'bay-peal', 'bay-roll', 'kite-red', 'kite-jade',
   // traversal
-  'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush', 'wings', 'bike_bell', 'rats', 'squeal', 'cart', 'crackers',
+  'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush', 'wings', 'pigeon-clap', 'pigeon-feet', 'pigeon-coo', 'bike_bell', 'rats', 'squeal', 'cart', 'crackers',
   // melee
   'blade_air', 'blade_cut', 'blade_clash', 'blade_stone', 'blade_wood', 'blade_post', 'blade_rail',
   'gate-stop', 'gate-bolt', 'gate-knocker', 'gate-settle',
