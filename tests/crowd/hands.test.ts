@@ -5,6 +5,34 @@ import { resolveParams } from '../../src/hero/params';
 import { buildRig, HAND } from '../../src/hero/skeleton';
 import { Doll } from '../../src/town/jobs';
 
+it('raises two open palms ahead of the face when startled, or one while shielding a child', () => {
+  for (const [height, age] of [[1.34, 10], [1.54, 76], [1.68, 44], [1.87, 25]]) {
+    const params = resolveParams({ height, age, sex: age > 65 ? 1 : 0 } as Parameters<typeof resolveParams>[0], 13);
+    const rig = buildRig(params, .022, false), d = new Doll(rig), { id } = rig;
+    for (const pose of ['startled', 'shields'] as const) for (const t of [.25, .65, 1, 2.7]) {
+      d.set(rig.localQ, rig.localPos[0]); d.solve(); carry(d, .47, t, pose); d.solve(); bend(d, pose, t); d.solve();
+      for (const side of ['L', 'R'] as const) {
+        const wrist = id['hand' + side], q = d.wq[wrist];
+        if (side === 'L' && pose === 'shields') {
+          expect(d.wp[wrist].y).toBeLessThan(d.wp[id.hips].y);
+          continue;
+        }
+        const palm = new Vector3(0, 0, -1).applyQuaternion(q);
+        const up = new Vector3(0, 1, 0).applyQuaternion(d.wq[rig.finger(side, 2, 1)]);
+        expect(palm.z).toBeGreaterThan(.65);
+        expect(up.y).toBeGreaterThan(.57);
+        if (pose === 'startled') {
+          const at = d.wp[wrist].clone().sub(d.wp[id.head]).applyQuaternion(d.wq[id.head].clone().invert()).divideScalar(rig.m.hk);
+          expect(at.x * (side === 'L' ? 1 : -1)).toBeGreaterThan(.108);
+          expect(at.y).toBeLessThan(.025);
+          expect(at.y).toBeGreaterThan(-.18);
+          expect(at.z).toBeGreaterThan(.155);
+        }
+      }
+    }
+  }
+});
+
 it('covers the mouth on a gasp without putting the fingers through the nose or eyes as the head turns', () => {
   for (const [height, age] of [[1.34, 10], [1.54, 76], [1.68, 44], [1.87, 25]]) {
     const params = resolveParams({ height, age, sex: age > 65 ? 1 : 0 } as Parameters<typeof resolveParams>[0], 13);

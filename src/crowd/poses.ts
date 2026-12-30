@@ -22,6 +22,23 @@ function hand(d: Doll, side: 'L' | 'R', x: number, y: number, z: number, out = 0
   const s = side === 'L' ? 1 : -1;
   d.reach('arm' + side, 'fore' + side, 'hand' + side, _p.set(x, y, z), _b.set(out * s, -1, -back));
 }
+/** Thumb then middle finger, the two articulated digits of a resident. */
+const OPEN = [[0, 0, .07], [0, 1, .15], [2, 0, .14], [2, 1, .29]] as const;
+/** Rotation of the palm in body space, with the resting grip opened to a slight cup. */
+function openHand(d: Doll, side: 'L' | 'R', facing: Quaternion, cup: number): void {
+  const rig = d.rig, id = rig.id;
+  d.q[id['hand' + side]].copy(d.wq[id['fore' + side]]).invert().multiply(facing);
+  for (const [f, k, angle] of OPEN) {
+    const i = rig.finger(side, f, k);
+    d.q[i].copy(rig.localQ[i]).multiply(_r.setFromAxisAngle(X, -angle * cup));
+  }
+}
+/** Thumb inside, heel of the palm forward, fingers a little back from it. */
+function ward(d: Doll, side: 'L' | 'R', across: number, tilt: number, cup: number): void {
+  const s = side === 'L' ? 1 : -1;
+  _w.setFromAxisAngle(Z, across * s).multiply(_r.setFromAxisAngle(X, tilt)).multiply(_r.setFromAxisAngle(Y, Math.PI + s * .22));
+  openHand(d, side, _w, cup);
+}
 /** All the weight on one leg: the hips go out over it and tilt, the other knee gives, the shoulders tilt back the other way. The foot that carries
  * stays; the idle one goes `step` ahead, a little out, and turns its toes out */
 function lean(d: Doll, side: 'L' | 'R', by: number, step = 0): void {
@@ -231,7 +248,15 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     case 'startled': {
       const shake = 0.012 * s(t * 11); d.hips.z -= 0.05; d.hips.y -= 0.05 * tall; d.solve(); feet(d, { L: [0.12, 0, 0.07, 0], R: [-0.13, 0, -0.13 * tall, 0.1] });
       tip(d, 'spine', -0.16, -0.08); d.solve(); tip(d, 'chest', -0.06, -0.1); d.solve(); roll(d, 'clavL', 0.22); roll(d, 'clavR', -0.22); d.solve(); tip(d, 'neck', 0.1, 0.1); d.solve(); tip(d, 'head', 0.06, 0.14); d.solve();
-      const h = d.wp[rig.id.head]; hand(d, 'L', h.x + 0.2, h.y - 0.02 + shake, h.z + 0.3, 0.9, 0); hand(d, 'R', h.x - 0.17, h.y + 0.08 - shake, h.z + 0.26, 0.9, 0); return;
+      // The left arm pushes the danger away. The right shields the temple.
+      const h = d.wp[rig.id.head], face = d.wq[rig.id.head];
+      _p.set(.198, -.112 + shake, .296).multiplyScalar(rig.m.hk).applyQuaternion(face).add(h);
+      hand(d, 'L', _p.x, _p.y, _p.z, .53, -.15);
+      ward(d, 'L', .21 - 2 * shake, -.11, .3 + 8 * shake);
+      _p.set(-.158, -.04 - shake, .227).multiplyScalar(rig.m.hk).applyQuaternion(face).add(h);
+      hand(d, 'R', _p.x, _p.y, _p.z, .67, -.09);
+      ward(d, 'R', .48 + 3 * shake, -.18, .45 - 8 * shake);
+      return;
     }
     // one hand before the mouth, the other arm across the belly
     case 'gasps': {
@@ -245,12 +270,7 @@ export function bend(d: Doll, pose: Pose, t: number): void {
       _p.set(-.022, -.046 - .003 * breath, .133 + .003 * breath).multiplyScalar(rig.m.hk).applyQuaternion(head).add(d.wp[id.head]);
       _p.sub(_b.copy(rig.localPos[knuckle]).applyQuaternion(_w));
       hand(d, 'R', _p.x, _p.y, _p.z, .64, .07);
-      d.q[id.handR].copy(d.wq[id.foreR]).invert().multiply(_w);
-      // Open the resting grip to cup a breath.
-      for (const [finger, joint, curl] of [[2, 0, .14], [2, 1, .29], [0, 0, .07], [0, 1, .15]] as const) {
-        const jointId = rig.finger('R', finger, joint);
-        d.q[jointId].copy(rig.localQ[jointId]).multiply(_r.setFromAxisAngle(X, -curl));
-      }
+      openHand(d, 'R', _w, 1);
       hand(d, 'L', -.08, 1.02 * tall, .19, .8); return;
     }
     // the neck long, the arms forgotten
@@ -258,7 +278,10 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     // both hands on the edge of the stall, half behind it
     case 'grips': d.hips.y -= 0.035 * tall; d.hips.z -= 0.04; d.solve(); feet(d, { L: [0.14, 0, 0.08, 0], R: [-0.14, 0, -0.16, 0.1] }); tip(d, 'spine', 0.15); d.solve(); tip(d, 'chest', 0.05); d.solve(); roll(d, 'clavL', 0.2); roll(d, 'clavR', -0.2); d.solve(); tip(d, 'neck', -0.06); d.solve(); tip(d, 'head', -0.16, 0.05 * s(t * 0.6)); d.solve(); hand(d, 'L', 0.27, 0.93 * tall, 0.4, 0.9); hand(d, 'R', -0.25, 0.93 * tall, 0.4, 0.9); return;
     // an arm round the child at their left side, the other hand held out against whatever comes
-    case 'shields': tip(d, 'spine', 0.08, 0.3); d.solve(); roll(d, 'spine', -0.08); d.solve(); tip(d, 'chest', 0.04, 0.15); d.solve(); tip(d, 'neck', 0.02, -0.3); d.solve(); hand(d, 'L', 0.3, 0.78 * tall, 0.24, 0.9); hand(d, 'R', -0.12, 1.05 * tall, 0.36, 0.8); return;
+    case 'shields':
+      tip(d, 'spine', 0.08, 0.3); d.solve(); roll(d, 'spine', -0.08); d.solve(); tip(d, 'chest', 0.04, 0.15); d.solve(); tip(d, 'neck', 0.02, -0.3); d.solve();
+      hand(d, 'L', .3, .78 * tall, .24, .9); hand(d, 'R', -.12, 1.17 * tall, .43 * tall, .68);
+      ward(d, 'R', .17, -.14, .45 + .13 * s(3.1 * t)); return;
     // winding a hose: bent a little, hand over hand round a coil that hangs before the belly
     case 'winds': {
       const a = t * 3.1; tip(d, 'spine', 0.24); d.solve(); tip(d, 'chest', 0.14, 0.06 * s(a)); d.solve(); tip(d, 'neck', 0.12); d.solve(); tip(d, 'head', 0.08); d.solve();
