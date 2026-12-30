@@ -7,8 +7,9 @@
 import { common } from '../common';
 import * as THREE from 'three/webgpu';
 import { sheet } from '../sheet';
-import { frontFacing, positionLocal } from 'three/tsl';
-import { attribute, clamp, dFdx, dFdy, dot, float, fract, length, cameraPosition, max, mix, normalGeometry, normalView, normalize, positionView, positionWorld, pow, screenCoordinate, sin, smoothstep, step, texture, transformNormalToView, uv, vec2, vec3 } from '../tsl';
+import { frontFacing, modelWorldMatrix, positionLocal } from 'three/tsl';
+import { attribute, clamp, dFdx, dFdy, dot, float, fract, length, cameraPosition, max, mix, normalGeometry, normalView, normalize, positionView, positionWorld, pow, screenCoordinate, sin, smoothstep, step, texture, transformNormalToView, uv, vec2, vec3, vec4 } from '../tsl';
+import type { CanvasLoad } from './canvas-load';
 import type { Storm } from '../light/storm';
 import awningUrl from './awnings.ktx2?url';
 import clothUrl from './cloth.ktx2?url';
@@ -47,7 +48,7 @@ export const clothMaterial = (sheet: THREE.Texture, o: { toSun?: readonly [numbe
  *  Its creases are slopes on a sheet that repeats every 2 m; they fade where they are smaller than a point of the picture. `plain`: its shape alone, all in one chalk. */
 /** the mean colour of wear.webp (linear), as tools/look/green/wear.py says it */
 const WEAR = [.507, .406, .307] as const;
-export function awningMaterial(sheets: { paint: THREE.Texture; creases: THREE.Texture; wear: THREE.Texture }, o: { toSun?: readonly [number, number, number]; calm?: number; plain?: boolean } = {}): Leaves {
+export function awningMaterial(sheets: { paint: THREE.Texture; creases: THREE.Texture; wear: THREE.Texture }, o: { toSun?: readonly [number, number, number]; calm?: number; plain?: boolean; load?: CanvasLoad; wet?: N } = {}): Leaves {
   const all = leafMaterial(sheets.paint, { ...o, cloth: true }), mat = all.material as LeafMaterial, back: N = float(1).sub(float(frontFacing as N).mul(2)); mat.name = 'awnings';
   // a cloth on the sheet is 3.9 m wide and half the sheet, and about 3.1 m high
   const st: N = uv(), P: N = positionView, far: N = smoothstep(6, 22, length(P)), crease: N = texture(sheets.creases, st.mul(vec2(3.9, 3.1))), /* (heavy canvas, .5 where an awning has 1: canvas.ts. It is thick and pulled tight: beside a lamp the awnings' small creases stood on it like burnt flakes) */ light: N = step(.75, attribute('aWind', 'vec4').z), slope: N = crease.rg.sub(.5).mul(mix(float(.32), float(1.2), light)).mul(mix(float(1), float(.35), far));
@@ -64,6 +65,23 @@ export function awningMaterial(sheets: { paint: THREE.Texture; creases: THREE.Te
     // Heavy canvas (canvas.ts gives .5 where an awning has 1): the weave scatters what comes through. So it is paler and dimmer than the dye, and neither stains nor creases stand hard in it
     const through: N = vec3(mat.part), thin: N = look(through).mul(worn).mul(.5), grey: N = dot(through, vec3(.3, .59, .11)), heavy: N = mix(vec3(grey), through, .6).mul(mix(vec3(1), clamp(aged.rgb.div(vec3(WEAR[0], WEAR[1], WEAR[2])), .5, 1.2), .45)).mul(.24);
     mat.part = mix(heavy, thin, light); }
+  if (o.load) {
+    // Evaluate in world space even where the district was cut into
+    // smaller buffers. A heavy sail (.5) and the fixed edges (1) stay put.
+    const at: N = (modelWorldMatrix as N).mul(vec4(positionLocal, 1)).xyz;
+    const press = (foot: N): N => {
+      const d: N = at.sub(foot.xyz);
+      return foot.w.mul(float(1).sub(smoothstep(.012, .49, dot(d, d))));
+    };
+    const depth: N = float(1).sub(attribute('aWind', 'vec4').z).mul(.4).mul(light);
+    const load: N = press(common(o.load.left)).add(press(common(o.load.right)));
+    mat.positionNode = (mat.positionNode as N).sub(vec3(0, depth.mul(clamp(load, -.3, 1.15)), 0));
+    if (o.wet) {
+      const wet: N = smoothstep(.25, .8, normalGeometry.y).mul(light).mul(o.wet);
+      mat.colorNode = vec3(mat.colorNode as N).mul(float(1).sub(wet.mul(.18)));
+      mat.roughnessNode = float(.86).sub(wet.mul(.33));
+    }
+  }
   if (o.toSun) mat.receivedShadowPositionNode = positionWorld.add(vec3(...o.toSun).mul(.02));
   return all;
 }

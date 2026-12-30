@@ -1,5 +1,5 @@
 import type { Solid } from '../../core/place';
-import { awning, awningFrame, lieOf, type Awning } from '../../look/green/awning';
+import { awning, awningFrame, lieOf, rafters, type Awning } from '../../look/green/awning';
 import type { Block } from '../../look/kit/block';
 import { awningOf } from '../../look/kit/wreck';
 import { panelStop } from './eaves';
@@ -30,7 +30,7 @@ export function canvasStops(): Solid[] {
       const cloth = sheet(i, side), lie = lieOf(cloth), run = cloth.out / 2;
       // Let the raised welt stand proud of the board at the ridge.
       // Support the middle of the two bays, down to the low points of the hem.
-      const heights = [.02, (lie.rest(.125, .5) + lie.rest(.875, .5)) / 2, (lie.rest(.25, 0) + lie.rest(.75, 0)) / 2];
+      const heights = rafters(lie);
       for (let k = 0; k < 2; k++) {
         const before = heights[k], after = heights[k + 1], d = (k + .5) * run;
         out.push(panelStop({

@@ -42,6 +42,12 @@ export function lieOf(o: Awning): { ties: number[]; lobes: Lobe[]; bar(u: number
   return { ties, lobes, bar, rest, crease, top, round, hang };
 }
 
+/** The two slopes under a braced stall, from the ridge out to the hem.
+ * The walking surface and the cloth drawn over it share these heights. */
+export function rafters(lie: ReturnType<typeof lieOf>): readonly [number, number, number] {
+  return [.02, (lie.rest(.125, .5) + lie.rest(.875, .5)) / 2, (lie.rest(.25, 0) + lie.rest(.75, 0)) / 2];
+}
+
 export function awning(c: Green, o: Awning): void {
   const [cols, tops, rounds, hangs] = GRID[o.near], r = dice(o.seed * 7 + 1), lie = lieOf(o), W = o.wide, dark = o.side === 'dark', turn = r() < .5, much = o.near === 2 ? between(r, .8, .92) : between(r, .6, 1), from = r() * (1 - much), wave = r() * 6, piece = o.near === 2 ? (Math.floor(r() * 9) + r() * .12) / 9.1 : r(), /* (it keeps its red: see `pale` in leaf-material.ts) */ cutAt = (u: number): number => from + much * Math.min(1, Math.max(0, u + .016 * Math.sin(u * 11 + wave) * Math.sin(Math.PI * u))), shift = between(r, .86, 1.1), tone: RGB = [shift * between(r, .97, 1.03), shift, shift * between(r, .97, 1.03)];
   // rows lie closer where it is tied, at the wall and at the bar
@@ -51,12 +57,30 @@ export function awning(c: Green, o: Awning): void {
   if (dark) rows.push({ at: (u) => lie.round(u, 1), v: 0, hang: 0, side: true });
   for (let j = 1; j <= hangs; j++) { const s = j / hangs; rows.push({ at: (u) => lie.hang(u, s), v: dark ? 0 : SEAM + .012 + (1 - SEAM - .012) * s, hang: s, side: dark }); }
   const P = rows.map((q) => us.map((u) => q.at(u))), ids: number[][] = [], beat = r();
+  // Where a person can land, loose folds sit above the battens until
+  // a boot presses them flat. The ties stay pinned. The high quarter
+  // of aWind.z stores up to .1 m of travel in the light canvas.
+  const give = o.taut ? new Float32Array((cols + 1) * (tops + 1)) : null;
+  if (give) {
+    const [back, mid, front] = rafters(lie);
+    for (let j = 1; j < tops; j++) {
+      const row = P[j]!, d = rows[j]!.v / SEAM;
+      const y = d < .5 ? back + 2 * d * (mid - back) : mid + (2 * d - 1) * (front - mid);
+      for (let i = 1; i < cols; i++) {
+        const [x, h, z] = row[i]!, free = smooth(0, .24, Math.min(W / 2 - Math.abs(x), z, o.out - z));
+        const rise = .88 * free * Math.max(0, y + .014 - h);
+        row[i] = [x, h + rise, z];
+        give[j * (cols + 1) + i] = free * Math.max(0, Math.min(.084, h + rise - y + .011));
+      }
+    }
+  }
   rows.forEach((q, j) => { const seam = q.side && !q.hang, line = P[j]!, up = P[Math.max(0, seam ? j : j - 1)]!, down = P[Math.min(rows.length - 1, j + 1)]!;
     ids.push(line.map((at, i) => { const u = us[i]!, a = line[Math.max(0, i - 1)]!, b = line[Math.min(cols, i + 1)]!, d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e = [down[i]![0] - up[i]![0], down[i]![1] - up[i]![1], down[i]![2] - up[i]![2]], n = [e[1]! * d[2]! - e[2]! * d[1]!, e[2]! * d[0]! - e[0]! * d[2]!, e[0]! * d[1]! - e[1]! * d[0]!], l = Math.hypot(...n) || 1;
       // hollows see less of the sky than ridges, and what hangs under the bar less than what lies on it
       const v = j <= tops ? 1 - q.v / SEAM : 0, high = j <= tops ? lie.crease(at[0], v) : 0, open = j <= tops ? Math.min(1, Math.max(.5, .86 + high * 7)) : .82 - .12 * Math.abs(Math.sin(u * W * 9)), cell = CELL[q.side ? 'side' : o.cloth], across = cutAt(turn ? 1 - u : u), y = q.side ? .62 + .38 * q.hang : q.v;
       const wear = 1 - .1 * Math.max(0, Math.sin(u * 7 + beat * 9)) * (1 - v), t: RGB = [tone[0] * wear, tone[1] * wear, tone[2] * wear];
-      return c.point(at, [n[0]! / l, n[1]! / l, n[2]! / l], cell[0] + (IN + across * (1 - 2 * IN)) * .5, 1 - (cell[1] + (IN + y * (1 - 2 * IN)) * .5), t, open, q.hang ? .1 + .5 * q.hang : j <= tops ? .16 * Math.sin(Math.PI * v) * Math.sin(Math.PI * u) : 0, beat + u * .35, 1, piece); })); });
+      const cloth = give && j <= tops ? 1 - give[j * (cols + 1) + i]! / .4 : 1;
+      return c.point(at, [n[0]! / l, n[1]! / l, n[2]! / l], cell[0] + (IN + across * (1 - 2 * IN)) * .5, 1 - (cell[1] + (IN + y * (1 - 2 * IN)) * .5), t, open, q.hang ? .1 + .5 * q.hang : j <= tops ? .16 * Math.sin(Math.PI * v) * Math.sin(Math.PI * u) : 0, beat + u * .35, cloth, piece); })); });
   for (let j = 0; j + 1 < rows.length; j++) { if (dark && rows[j + 1]!.side && !rows[j + 1]!.hang) continue; for (let i = 0; i < cols; i++) { const a = ids[j]![i]!, b = ids[j]![i + 1]!, e = ids[j + 1]![i]!, f = ids[j + 1]![i + 1]!; c.tri(a, e, f); c.tri(a, f, b); } }
 }
 
