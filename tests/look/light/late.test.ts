@@ -85,12 +85,19 @@ describe('a lamp in somebody\'s hand', () => {
 });
 
 test('while he plays the near grid comes first after other lamps, then the wide one, and the near one once more; and the slow thread is told that it may rest', () => {
-  vi.stubGlobal('document', { documentElement: { dataset: { shown: 'yes' } }, body: { classList: { contains: () => false } } });
+  let covered = false;
+  vi.stubGlobal('document', { documentElement: { dataset: { shown: 'yes' } }, body: { classList: { contains: (key: string) => covered && key === 'loading' } } });
   const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
-  const after = (kept: boolean): string[] => {
+  const after = (kept: boolean, journey = false): string[] => {
+    covered = false;
     Still.all = []; const light = new CityLight(renderer, [], lamps(3), { phone: true }), [slow] = Still.all as [Still], eye = new THREE.Vector3(), bakes = (): Ask[] => slow.asked.filter((q) => q.do === 'bake'), age = (): number | undefined => slow.asked.filter((q) => q.do === 'open').at(-1)!.age;
     const next = (n: number): void => { const was = bakes().length; slow.onmessage!({ data: { ...answer(bakes().at(-1)!, n, age()) as object, kept } }); for (let i = 0; i < 200 && bakes().length === was; i++) light.follow(eye, .016); };
-    light.follow(eye, .016); expect(slow.asked).toContainEqual({ do: 'rests', on: true }); next(3); next(3); const n = bakes().length; light.relit([], lamps(8)); for (let i = 0; i < 40; i++) light.follow(eye, .016); while (bakes().length < n + 3) { const was = bakes().length; next(bakes().at(-1)!.burns!.length); if (bakes().length === was) break; }
+    light.follow(eye, .016); expect(slow.asked).toContainEqual({ do: 'rests', on: true }); next(3); next(3);
+    if (journey) {
+      covered = true; light.follow(eye, .016); expect(slow.asked).toContainEqual({ do: 'rests', on: false });
+      eye.x += 160;
+    }
+    const n = bakes().length; light.relit([], lamps(8)); for (let i = 0; i < 40; i++) light.follow(eye, .016); while (bakes().length < n + 3) { const was = bakes().length; next(bakes().at(-1)!.burns!.length); if (bakes().length === was) break; }
     return bakes().slice(n).map((q) => q.which!);
   };
   { /* (a list with every answer: the wide one is not put off for ever) */
@@ -99,6 +106,8 @@ test('while he plays the near grid comes first after other lamps, then the wide 
     expect(bakes().map((q) => q.which)).toEqual(['coarse', 'fine', 'fine', 'fine', 'coarse', 'fine', 'fine', 'fine', 'coarse', 'fine']);
   }
   expect(after(false)).toEqual(['fine', 'coarse', 'fine']); expect(after(true), 'its own wide grid is empty: that one first').toEqual(['coarse', 'fine']);
+  expect(after(false, true), 'the cover lifts long before the new wide grid arrives').toEqual(['fine', 'coarse', 'fine']);
+  expect(after(true, true), 'a cached answer still has no sky in the worker').toEqual(['coarse', 'fine']);
 });
 
 test('lists that come while the slow thread works wait for its answer, and only the last of them is sent', () => {
