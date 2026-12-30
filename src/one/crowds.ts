@@ -33,6 +33,7 @@ const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
 interface Spot { who: StreetVoiceId; child?: boolean; from: readonly [x: number, z: number]; to?: readonly [x: number, z: number]; seat?: number; pose?: Pose; then?: Pose; holds?: readonly Thing[]; face?: number; wears?: Dye }
 class One implements Live {
   gaze?: Vec | null;
+  body?: string;
   readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing: number; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; job: Live['job'] = null; readonly seat?: number;
   pose: Pose | null; holds: readonly Thing[]; own: RGB = hex(0x26231f); wears?: Dye;
   constructor(id: string, seed: number, readonly spot: Spot, y = 0) {
@@ -52,13 +53,14 @@ export function inWay(eye: Vec, him: Vec, p: Vec, is = false): boolean {
 /** no light of an open street in here: only what the scene's own lamps give */
 const ownLight = (sky: number): void => { SHOPS.much.value = 0; SKY.much.value = sky; };
 
-// The two coats seen over Ho's shoulder belong to a porter and a
-// shopper. Keep their colours as they cross the aisle and change bodies.
+// The two coats seen over Ho's shoulder belong to a porter and a shopper.
+// They and the keeper of the bird keep their own faces across the cut.
+const FACES = { 'porter 8': 'porter', 'shop 12': 'carrier', 'granny 2': 'tea-seller' };
 const jacket = (coat: number, trim: number): Dye => ({ coat: hex(coat), trim: hex(trim), legs: hex(0x27272a) });
 /** The old woman first. Seats lie on the benches (kit/car.ts, CABIN).
  * Nobody where the guards, Ho or the sergeant stand. */
-const CAR: readonly (Spot & { glances: Glances })[] = [
-  { who: 'granny', from: [-2.16, -3.2], seat: 0.45, wears: jacket(0x5e404b, 0x837162),
+const CAR: readonly (Spot & { glances: Glances; body?: keyof typeof FACES })[] = [
+  { who: 'granny', body: 'granny 2', from: [-2.16, -3.2], seat: 0.45, wears: jacket(0x5e404b, 0x837162),
     glances: ['young', 'pail', 'sword', 'chief', 'tao'] },
   { who: 'shop', from: [2.16, -2.3], seat: 0.45, holds: ['pack'],
     glances: [null, 2, 'young', 'chief', 'tao'] },
@@ -71,9 +73,9 @@ const CAR: readonly (Spot & { glances: Glances })[] = [
   { who: 'shop', from: [2.16, 5.2], seat: 0.45,
     glances: ['tao', 'tao', 'sword', 'tao', 'tao'] },
   // Those in the aisle carry their bags back to the walls.
-  { who: 'porter', from: [0.5, -1.7], to: [1.52, -1.6], pose: 'strap', holds: ['pack'], wears: jacket(0x5c6860, 0x34443e),
+  { who: 'porter', body: 'porter 8', from: [0.5, -1.7], to: [1.52, -1.6], pose: 'strap', holds: ['pack'], wears: jacket(0x5c6860, 0x34443e),
     glances: [7, 'pail', 'tao', 'chief', 'tao'] },
-  { who: 'shop', from: [-0.55, -2], to: [-1.5, -1.9], pose: 'bag', holds: ['bag'], wears: jacket(0x74372c, 0x946942),
+  { who: 'shop', body: 'shop 12', from: [-0.55, -2], to: [-1.5, -1.9], pose: 'bag', holds: ['bag'], wears: jacket(0x74372c, 0x946942),
     glances: ['bag', 'pail', 6, 'chief', 'tao'] },
   { who: 'skewer', from: [0.35, -3], to: [1.55, -4.2], pose: 'pockets',
     glances: ['window', 'window', 'young', 'chief', 'tao'] },
@@ -100,8 +102,10 @@ const CAR: readonly (Spot & { glances: Glances })[] = [
 const SEAT = { x: 0, y: 1.45, z: 3.4 }, HATCH = { x: 0, y: 2.9, z: -4.6 }, STEP = 1.1;
 export async function passengers(game: Stage): Promise<Passengers> {
   ownLight(0.25);
-  const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), most: 20, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(24), heldOnPhone: true });
+  const heads = typeof createImageBitmap === 'function' ? FACES : undefined;
+  const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), heads, most: 20, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(24), heldOnPhone: true });
   const people = CAR.map((s, i) => new One(`car/${i}`, 610 + i * 13, { ...s, face: s.seat ? (s.from[0] > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.atan2(SEAT.x - s.from[0], SEAT.z - s.from[1]) + (hash2(i, 5) - 0.5) }));
+  people.forEach((p, i) => { p.body = CAR[i]!.body; });
   await view.make();
   const byDoors = { x: 0, y: SEAT.y, z: 0 };
   const aisle = new Aisle(people), bird = new Canary(game);
