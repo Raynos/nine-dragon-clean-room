@@ -1,0 +1,45 @@
+{
+  "changedOutsideTargetUnionAnyRGB": 0,
+  "source": "golden/carp-on-cables",
+  "exactSourceCamera": [
+    -100,
+    392,
+    -80
+  ],
+  "target": [
+    -150,
+    378,
+    -122
+  ],
+  "fov": 50,
+  "sourceTriangles": 276515,
+  "contextCells": 19,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 0,
+  "trialTargetVisiblePixels": 0,
+  "stockVisibleOwnerFaces": 0,
+  "trialVisibleOwnerFaces": 0,
+  "exactGuardScreenPixels": 0,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 0,
+  "fullFrameSignificantChangePixels": 0,
+  "fullFrameSignificantChangePercent": 0.0,
+  "recessGeomPixels": 0,
+  "visibleGeomPixelsByDesign": {
+    "08-gorge-lower-backwall-courses": 0,
+    "09-gorge-occupied-belt": 0,
+    "07-gorge-upper-backwall-ribs": 0,
+    "02-terrace-deep-rolled-edge": 0,
+    "01-terrace-thin-drip-coping": 0,
+    "04-high-terrace-housing-web": 0,
+    "05-terrace-house-reveal": 0,
+    "03-terrace-bearing-plinth": 0,
+    "06-gorge-endwall-flute": 0
+  },
+  "visibleStockOwnerPixelCounts": {},
+  "visibleTrialOwnerPixelCounts": {},
+  "occlusionTransitionPixels": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

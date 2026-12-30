@@ -1,0 +1,47 @@
+{
+  "sourceFaces": 468,
+  "facesWithStitchedAlignedEdges": 31,
+  "trianglesAddedByConforming": 70,
+  "finalOutwardTriangles": 13290,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "01-outer-terrace-low-spined-backwall": {
+      "faces": 96,
+      "finalTriangles": 2722,
+      "trianglesAddedByConforming": 14
+    },
+    "05-outer-phase68-double-bay-cassette": {
+      "faces": 116,
+      "finalTriangles": 3336,
+      "trianglesAddedByConforming": 16
+    },
+    "06-outer-phase66-offset-drain-chamber": {
+      "faces": 56,
+      "finalTriangles": 280,
+      "trianglesAddedByConforming": 0
+    },
+    "04-outer-lower-raked-transverse-band": {
+      "faces": 96,
+      "finalTriangles": 2472,
+      "trianglesAddedByConforming": 20
+    },
+    "07-outer-phase70-octagonal-pier": {
+      "faces": 32,
+      "finalTriangles": 1866,
+      "trianglesAddedByConforming": 8
+    },
+    "03-outer-top-deep-diamond-spandrel": {
+      "faces": 56,
+      "finalTriangles": 2062,
+      "trianglesAddedByConforming": 8
+    },
+    "02-outer-terrace-upper-buttress": {
+      "faces": 16,
+      "finalTriangles": 552,
+      "trianglesAddedByConforming": 4
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

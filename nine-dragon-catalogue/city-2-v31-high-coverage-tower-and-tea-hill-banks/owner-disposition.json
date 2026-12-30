@@ -1,0 +1,262 @@
+[
+  {
+    "group": "1",
+    "piece": "128",
+    "row": 234972,
+    "cell": "5,1,0",
+    "nativeMeshHash": "031795bf76ba070cc8fb6ac47371fe9c4ec728c1657d15feb7e7aa96198fc7ee",
+    "geometryFaces": 3,
+    "materialFaces": 3,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "129",
+    "row": 234973,
+    "cell": "5,1,0",
+    "nativeMeshHash": "f64fc7e48c4ed459f6c71dc69921ed32233e9293197d8dcb82093bcbd9c71324",
+    "geometryFaces": 3,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "134",
+    "row": 234978,
+    "cell": "5,1,0",
+    "nativeMeshHash": "ff766da8168b7bf3a8acc5c8a98b618b1b50babf162db2cdb87b6fce0f15a91d",
+    "geometryFaces": 3,
+    "materialFaces": 3,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "135",
+    "row": 234979,
+    "cell": "5,1,0",
+    "nativeMeshHash": "6715e076346aa5bf301255618b35c96fc07860d3e1bb0b51182ced8d577efd8f",
+    "geometryFaces": 3,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "140",
+    "row": 234984,
+    "cell": "5,2,0",
+    "nativeMeshHash": "6793f7505695666ebbbb3742cbfd1145f4183b3c99d28d88eeb30ba0df359ace",
+    "geometryFaces": 3,
+    "materialFaces": 3,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "141",
+    "row": 234985,
+    "cell": "5,2,0",
+    "nativeMeshHash": "f77c525d933476c91ee85da4c2a27243c0c51e9aabf8ede6f6fb60358844ad1d",
+    "geometryFaces": 2,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "146",
+    "row": 234990,
+    "cell": "5,2,0",
+    "nativeMeshHash": "38036033b06a6bddbb4f74d96a5441e2070381425a5aa12a4385681dcc72ad6c",
+    "geometryFaces": 3,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "149",
+    "row": 234993,
+    "cell": "5,3,0",
+    "nativeMeshHash": "f1ce9c1e5c4cfd5ccd8eda0a0ba681e3f966dc18686a5a78ec7ee3c6984fe688",
+    "geometryFaces": 3,
+    "materialFaces": 3,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "150",
+    "row": 234994,
+    "cell": "5,3,0",
+    "nativeMeshHash": "2ac32513a3b9660f05bab869e7b7a5d8828b6bcc386eeae35c364a6280d1fa3f",
+    "geometryFaces": 2,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "153",
+    "row": 234997,
+    "cell": "5,3,0",
+    "nativeMeshHash": "707c73d9d3290431c2c1a08b1e7f04c15e6feb8e4fcc7d951bd486fe70ea1183",
+    "geometryFaces": 0,
+    "materialFaces": 0,
+    "disposition": "held-stock"
+  },
+  {
+    "group": "1",
+    "piece": "154",
+    "row": 234998,
+    "cell": "5,3,0",
+    "nativeMeshHash": "03cde4d1e52b254d78ad8bbf1be12f9f7fd94e949c9b1aa0298b86588e173fde",
+    "geometryFaces": 0,
+    "materialFaces": 0,
+    "disposition": "held-stock"
+  },
+  {
+    "group": "1",
+    "piece": "152",
+    "row": 234996,
+    "cell": "2,3,0",
+    "nativeMeshHash": "b1d6f62485ccc493e6a6f751c940d79033b887a714b50cd347ab9d17650fa985",
+    "geometryFaces": 3,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "1",
+    "piece": "155",
+    "row": 234999,
+    "cell": "2,3,0",
+    "nativeMeshHash": "1125a6f23d522301c9088bc706118f6de4cc0ec0755d9b84dacc62f76112b5cf",
+    "geometryFaces": 0,
+    "materialFaces": 0,
+    "disposition": "held-stock"
+  },
+  {
+    "group": "307",
+    "piece": "2959",
+    "row": 237752,
+    "cell": "7,1,6",
+    "nativeMeshHash": "7e7ea5053d9155cab60060e4ac2448f9ac7123baea978c9adbc79ff4b78284de",
+    "geometryFaces": 2,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "307",
+    "piece": "2960",
+    "row": 237753,
+    "cell": "7,2,6",
+    "nativeMeshHash": "a22a54ddad7428b31194797806cf39e3bd54c7d1f38c9211fca70187da324867",
+    "geometryFaces": 3,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "307",
+    "piece": "2961",
+    "row": 237754,
+    "cell": "7,3,6",
+    "nativeMeshHash": "03b77881f50342be38d3ae88998397ad612a5471f087eed592e5b3439111a23d",
+    "geometryFaces": 3,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "180",
+    "piece": "685",
+    "row": 235544,
+    "cell": "4,1,6",
+    "nativeMeshHash": "2fbfe031c634b4822c783500bb074f598830772761d8465454b344f5902efd3f",
+    "geometryFaces": 4,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "180",
+    "piece": "686",
+    "row": 235545,
+    "cell": "4,2,6",
+    "nativeMeshHash": "af1f1f4d6707e1a65c25710c76acdeb29b83bf29a50af826af6304abb93adec6",
+    "geometryFaces": 1,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "180",
+    "piece": "687",
+    "row": 235546,
+    "cell": "4,3,6",
+    "nativeMeshHash": "31d04417c80f2c9f2937db3cf377a7c86b52c91ce070eec0e65f0412b11c784b",
+    "geometryFaces": 4,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "2122",
+    "piece": "19509",
+    "row": 257188,
+    "cell": "3,5,2",
+    "nativeMeshHash": "c34d13ed54470cb6ce2568e017587f091366778a188528b74acb121af856a837",
+    "geometryFaces": 4,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "2104",
+    "piece": "19487",
+    "row": 257170,
+    "cell": "2,5,2",
+    "nativeMeshHash": "31eb468d1433a1a29fa84f03ed37a220206caadcc46fec02880cf1e6da8a10dd",
+    "geometryFaces": 4,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "2644",
+    "piece": "21882",
+    "row": 260567,
+    "cell": "0,3,7",
+    "nativeMeshHash": "0133c89153a6c04337d82d9d7b9bc4af2c0898b1932a8f53f3afc99705ccece4",
+    "geometryFaces": 4,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "2646",
+    "piece": "21886",
+    "row": 260571,
+    "cell": "0,3,7",
+    "nativeMeshHash": "48768c6798641eb7d835227132c9361f4b083cb92462ca62174cacbc3da6ee78",
+    "geometryFaces": 4,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "471",
+    "piece": "3407",
+    "row": 238200,
+    "cell": "3,4,6",
+    "nativeMeshHash": "6853f474b7a8637b62b24b98e624daf0393290ce38cb352f11655a020f3d01b6",
+    "geometryFaces": 4,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "2644",
+    "piece": "21883",
+    "row": 260568,
+    "cell": "0,4,7",
+    "nativeMeshHash": "ff2836961e6b413db03da99595f7bc298d73e04f373b3274c62b7d7eeed70583",
+    "geometryFaces": 1,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  },
+  {
+    "group": "2646",
+    "piece": "21887",
+    "row": 260572,
+    "cell": "0,4,7",
+    "nativeMeshHash": "daf7a880b588faea5e35cbf81e27c62eeede3d6e453901a4a433a49e483b7831",
+    "geometryFaces": 2,
+    "materialFaces": 4,
+    "disposition": "geometry"
+  }
+]

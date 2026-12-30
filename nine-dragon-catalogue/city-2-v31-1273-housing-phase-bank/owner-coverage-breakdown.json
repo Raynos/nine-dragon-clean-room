@@ -1,0 +1,18 @@
+{
+  "geometry": {
+    "all": 90,
+    "housing": 44,
+    "phase80": 46
+  },
+  "materialOnly": {
+    "all": 35,
+    "housing": 29,
+    "phase80": 6
+  },
+  "fullyHeld": [
+    "10558",
+    "10691",
+    "10692"
+  ],
+  "scope": "Exact selected source identities with actual pockets, material-only bitmap changes or no changes, distinct owner counts; no whole-house install."
+}

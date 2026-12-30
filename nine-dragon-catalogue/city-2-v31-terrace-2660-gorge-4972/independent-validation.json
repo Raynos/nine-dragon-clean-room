@@ -1,0 +1,126 @@
+{
+  "exactProtectedTexels": 1194223,
+  "sourceFaces": 348,
+  "sourceCornerByteComparisons": 2784,
+  "verifiedCandidateTriangles": 21354,
+  "candidateRecessPockets": 768,
+  "nativeFractionalCoordCount": 10175,
+  "independentPocketRectangleChecks": 38532,
+  "inwardTriangles": 16050,
+  "retainedGeometryFaces": 228,
+  "retainedGeometryPockets": 768,
+  "retainedGeometryAddedTriangles": 20658,
+  "screenHeldFaces": 2,
+  "models": {
+    "08-gorge-lower-backwall-courses": {
+      "hash": "4094e2b93b22073a3f8cdb5421a7266664a470b72799f43da180a3c62bb7ec74",
+      "triangles": 198,
+      "vertices": 594,
+      "texture": [
+        80,
+        174
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 31,
+      "screenHeld": false
+    },
+    "09-gorge-occupied-belt": {
+      "hash": "a5b1fb5cc096e13f0deb394e375c265e36c1eb7254ec0be9b1c603b842055f34",
+      "triangles": 22,
+      "vertices": 66,
+      "texture": [
+        81,
+        35
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 19,
+      "screenHeld": false
+    },
+    "07-gorge-upper-backwall-ribs": {
+      "hash": "2c1fa300f126cbca6e6d9f239bae5bbe7a4863c0922dfa3eeeb286ebeb64244f",
+      "triangles": 290,
+      "vertices": 870,
+      "texture": [
+        79,
+        192
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 111,
+      "screenHeld": false
+    },
+    "02-terrace-deep-rolled-edge": {
+      "hash": "8f47a3e2659207d86345b956eecbec57b16f586ef7a45d35de0df4f61551422b",
+      "triangles": 146,
+      "vertices": 438,
+      "texture": [
+        122,
+        24
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 204,
+      "screenHeld": false
+    },
+    "01-terrace-thin-drip-coping": {
+      "hash": "1eeca6aa51c8638ee62f5d120ef030ebbaed6ee8337de68196a834a510842f8e",
+      "triangles": 98,
+      "vertices": 294,
+      "texture": [
+        127,
+        24
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 221,
+      "screenHeld": false
+    },
+    "04-high-terrace-housing-web": {
+      "hash": "c5f16837a10af91f1e39da5952a3a2b1262e4b839338c58759a02fd733829903",
+      "triangles": 132,
+      "vertices": 396,
+      "texture": [
+        115,
+        63
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 237,
+      "screenHeld": false
+    },
+    "05-terrace-house-reveal": {
+      "hash": "4d138a6003c776264811951720fde8de4dfccb7601b887cc6dce3e3b3ae9a785",
+      "triangles": 70,
+      "vertices": 210,
+      "texture": [
+        79,
+        45
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 193,
+      "screenHeld": false
+    },
+    "03-terrace-bearing-plinth": {
+      "hash": "199c7d7fc9cca4ed17ccb13b97f42a8c9047043364eeae3f60f0b4758fc6e032",
+      "triangles": 28,
+      "vertices": 84,
+      "texture": [
+        109,
+        36
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 284,
+      "screenHeld": false
+    },
+    "06-gorge-endwall-flute": {
+      "hash": "05800a61fa8b6304d18c273219d68aac05e7a48b127bcd197387061bce2fcb19",
+      "triangles": 178,
+      "vertices": 534,
+      "texture": [
+        58,
+        202
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 332,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 87,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

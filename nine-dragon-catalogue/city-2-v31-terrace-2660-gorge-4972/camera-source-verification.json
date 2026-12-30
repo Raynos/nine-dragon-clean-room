@@ -1,0 +1,73 @@
+{
+  "pin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+  "currentRoot33LensesSHA256": "b7a7b466709e09adb8d039ebd4ddf60b68b17944ddd977fefdb8e08cde7e510b",
+  "sourceFiles": {
+    "tools/media/shots/golden.js": {
+      "sha256": "6f768c1b44575ee279a40900b29bbc4a802f753c34f5bcce9cdbbf62e2716073",
+      "gitBlob": "b58b4ad8152d158dacdd88430c3fa15651295e01"
+    },
+    "docs/night/galleries/controls.csv": {
+      "sha256": "b64a531e27f344f29d4aac0d927031081042b9e71c03d8657c1853c9e210bd7f",
+      "gitBlob": "4264ba6853b265817e21cdd5bb041953b17bc357"
+    }
+  },
+  "records": [
+    {
+      "id": "golden/carp-on-cables",
+      "parentExactSource": "golden/carp-on-cables",
+      "sameCurrentRootSourceEye": true,
+      "sameTargetAndFOV": true,
+      "derivedInspection": false
+    },
+    {
+      "id": "golden/masks",
+      "parentExactSource": "golden/masks",
+      "sameCurrentRootSourceEye": true,
+      "sameTargetAndFOV": true,
+      "derivedInspection": false
+    },
+    {
+      "id": "golden/tea-hill",
+      "parentExactSource": "golden/tea-hill",
+      "sameCurrentRootSourceEye": true,
+      "sameTargetAndFOV": true,
+      "derivedInspection": false
+    },
+    {
+      "id": "archive/dive-9000ms",
+      "parentExactSource": "archive/dive-9000ms",
+      "sameCurrentRootSourceEye": true,
+      "sameTargetAndFOV": true,
+      "derivedInspection": false
+    },
+    {
+      "id": "archive/wide-4000ms",
+      "parentExactSource": "archive/wide-4000ms",
+      "sameCurrentRootSourceEye": true,
+      "sameTargetAndFOV": true,
+      "derivedInspection": false
+    },
+    {
+      "id": "golden/whole-city",
+      "parentExactSource": "golden/whole-city",
+      "sameCurrentRootSourceEye": true,
+      "sameTargetAndFOV": true,
+      "derivedInspection": false
+    },
+    {
+      "id": "inspection/residual-2660",
+      "parentExactSource": "golden/tea-hill",
+      "sameCurrentRootSourceEye": true,
+      "sameTargetAndFOV": false,
+      "derivedInspection": true
+    },
+    {
+      "id": "inspection/residual-4972",
+      "parentExactSource": "golden/masks",
+      "sameCurrentRootSourceEye": true,
+      "sameTargetAndFOV": false,
+      "derivedInspection": true
+    }
+  ],
+  "scope": "Root H13 current source exact 33 lens pose set rejoined. Actual inspection re-aims explicitly derived from unchanged source eye; not archived frames."
+}

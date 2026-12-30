@@ -1,0 +1,14 @@
+{
+  "width": 640,
+  "height": 400,
+  "stockRepeatRGBDiffPixels": 0,
+  "candidateAnyRGBDiffPixels": 1940,
+  "candidateRGB8DiffPixels": 1205,
+  "diffBoundingRectXYXY": [
+    222,
+    181,
+    396,
+    219
+  ],
+  "scope": "Actual native source shader core and software WebGPU real browser pixels; same 4 existing native cells, same simplified lighting/camera, no full game district/art layers. Pixel bounding rect not independently rasterized owner mask."
+}

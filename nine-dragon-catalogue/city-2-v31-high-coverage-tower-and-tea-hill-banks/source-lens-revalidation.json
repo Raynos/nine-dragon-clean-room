@@ -1,0 +1,56 @@
+{
+  "previous": "3770d6fb25b4782e8dafec6c715f1bead824e91c",
+  "current": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+  "checkedFiles": [
+    {
+      "path": "tools/media/shots/golden.js",
+      "H12": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "H13": "b58b4ad8152d158dacdd88430c3fa15651295e01",
+      "unchanged": true
+    },
+    {
+      "path": "pages/city/places.json",
+      "H12": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "H13": "b01aa17eae73fa8112b6d2a32ada1086dbe17ebe",
+      "unchanged": true
+    },
+    {
+      "path": "src/zone/city/district.ts",
+      "H12": "9bf61a296da2eeac42f49424bbd922886ff376f0",
+      "H13": "9bf61a296da2eeac42f49424bbd922886ff376f0",
+      "unchanged": true
+    },
+    {
+      "path": "src/page/cells.ts",
+      "H12": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "H13": "4b15788d97c914f74a82de52eeeba9ff78e65f1c",
+      "unchanged": true
+    },
+    {
+      "path": "src/zone/city/fronts/878defec.fronts",
+      "H12": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "H13": "df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98",
+      "unchanged": true
+    },
+    {
+      "path": "src/zone/city/cuts/878defec.json",
+      "H12": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "H13": "953aff2e5f49911502e6531cf8982d096f8c654a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/night/harbour/controls.csv",
+      "H12": "49563272845f64e6a1f2399ef9e0f13621ea6ca8",
+      "H13": "49563272845f64e6a1f2399ef9e0f13621ea6ca8",
+      "unchanged": true
+    }
+  ],
+  "sourceLensIDs": [
+    "golden/masks",
+    "golden/own-window",
+    "golden/square-from-above",
+    "golden/whole-city",
+    "harbour/wide-6000ms"
+  ],
+  "scope": "Current source camera declarations, cell topology and authored route inputs compared; exact source eyes from prior full lens receipt; new current-pinned CPU raster, not live gameplay."
+}

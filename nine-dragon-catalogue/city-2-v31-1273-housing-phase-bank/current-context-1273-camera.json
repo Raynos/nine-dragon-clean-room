@@ -1,0 +1,57 @@
+{
+  "source": "inspection/context-1273",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "inspection/context-1273",
+    "kind": "Actual whole-city camera eye reaimed to target, full eligible native city context retained, narrow inspection focal length not authored gameplay camera",
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      -64.136890625,
+      95.24270312499999,
+      218.107234375
+    ],
+    "hero": null,
+    "up": [
+      0,
+      1,
+      0
+    ],
+    "fov": 10
+  },
+  "eye": [
+    520,
+    330,
+    560
+  ],
+  "at": [
+    -64.136890625,
+    95.24270312499999,
+    218.107234375
+  ],
+  "fov": 10,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 288121,
+  "vertices": 624579,
+  "cells": 50,
+  "nearTarget": 0,
+  "farTarget": 512,
+  "nativeInfo": {
+    "source": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

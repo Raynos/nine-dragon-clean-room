@@ -1,0 +1,395 @@
+[
+  {
+    "file": "08-gorge-lower-backwall-courses.glb",
+    "faceId": 31,
+    "source": {
+      "piece": "39708",
+      "row": 288337,
+      "activePieceIndex": 39535,
+      "group": "4972",
+      "cell": "2,1,5",
+      "center": [
+        -93.396,
+        110,
+        117.708
+      ],
+      "half": [
+        4.5605,
+        10,
+        1.685
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7518398074789774,
+        "z": 0,
+        "w": -0.6593458151000688
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "584a8454f8e312adf1f73baa5b05f1d7de1208bfe85ada69966debe3a395c26b",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 176
+    },
+    "design": "08-gorge-lower-backwall-courses",
+    "triangles": 198,
+    "vertices": 594,
+    "sha256": "4094e2b93b22073a3f8cdb5421a7266664a470b72799f43da180a3c62bb7ec74"
+  },
+  {
+    "file": "09-gorge-occupied-belt.glb",
+    "faceId": 19,
+    "source": {
+      "piece": "39689",
+      "row": 288318,
+      "activePieceIndex": 39516,
+      "group": "4972",
+      "cell": "2,1,5",
+      "center": [
+        -93.116,
+        122,
+        108.379
+      ],
+      "half": [
+        4.655,
+        2,
+        0.825
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8314696123025451,
+        "z": 0,
+        "w": -0.5555702330196023
+      },
+      "face": 5,
+      "paint": {
+        "as": 64,
+        "tint": 4,
+        "pitch": 2.9
+      },
+      "meshHash": "9abed3c22bc1bb632abfef20f1ecb8d974a63e6bead04c90ab8482d3aa93e6a6",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 187
+    },
+    "design": "09-gorge-occupied-belt",
+    "triangles": 22,
+    "vertices": 66,
+    "sha256": "a5b1fb5cc096e13f0deb394e375c265e36c1eb7254ec0be9b1c603b842055f34"
+  },
+  {
+    "file": "07-gorge-upper-backwall-ribs.glb",
+    "faceId": 111,
+    "source": {
+      "piece": "39661",
+      "row": 288290,
+      "activePieceIndex": 39488,
+      "group": "4972",
+      "cell": "2,2,5",
+      "center": [
+        -95.763,
+        153,
+        109.476
+      ],
+      "half": [
+        4.519,
+        11,
+        1.528
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.8314696123025451,
+        "z": 0,
+        "w": -0.5555702330196023
+      },
+      "face": 5,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "c3dcca8f3f9db0a1802bf860558e887a5a90701ea1336221d604bc274f2fc793",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 71
+    },
+    "design": "07-gorge-upper-backwall-ribs",
+    "triangles": 290,
+    "vertices": 870,
+    "sha256": "2c1fa300f126cbca6e6d9f239bae5bbe7a4863c0922dfa3eeeb286ebeb64244f"
+  },
+  {
+    "file": "02-terrace-deep-rolled-edge.glb",
+    "faceId": 204,
+    "source": {
+      "piece": "21949",
+      "row": 260632,
+      "activePieceIndex": 21801,
+      "group": "2660",
+      "cell": "0,6,2",
+      "center": [
+        -213.936,
+        428.9,
+        -110.839
+      ],
+      "half": [
+        3.1785,
+        0.3,
+        6.973
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7113394325809346,
+        "z": 0,
+        "w": 0.7028486406442244
+      },
+      "face": 0,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "3a81d2cd44f0a852d3f2f490b2a4a2e1bece6ed472e904feda71f616eda9e5e2",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 252
+    },
+    "design": "02-terrace-deep-rolled-edge",
+    "triangles": 146,
+    "vertices": 438,
+    "sha256": "8f47a3e2659207d86345b956eecbec57b16f586ef7a45d35de0df4f61551422b"
+  },
+  {
+    "file": "01-terrace-thin-drip-coping.glb",
+    "faceId": 221,
+    "source": {
+      "piece": "21955",
+      "row": 260638,
+      "activePieceIndex": 21807,
+      "group": "2660",
+      "cell": "0,6,2",
+      "center": [
+        -214.257,
+        441.25,
+        -110.842
+      ],
+      "half": [
+        3.1785,
+        0.25,
+        7.294
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7113394325809346,
+        "z": 0,
+        "w": 0.7028486406442244
+      },
+      "face": 1,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "7f3546fba324cea6071dd8a60d1e5715d44f666835464b10e86341672abad3e9",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 31
+    },
+    "design": "01-terrace-thin-drip-coping",
+    "triangles": 98,
+    "vertices": 294,
+    "sha256": "1eeca6aa51c8638ee62f5d120ef030ebbaed6ee8337de68196a834a510842f8e"
+  },
+  {
+    "file": "04-high-terrace-housing-web.glb",
+    "faceId": 237,
+    "source": {
+      "piece": "21962",
+      "row": 260644,
+      "activePieceIndex": 21813,
+      "group": "2660",
+      "cell": "0,6,2",
+      "center": [
+        -214.06,
+        414.3,
+        -104.583
+      ],
+      "half": [
+        3.102,
+        3.6,
+        6.571
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7135195264058241,
+        "z": 0,
+        "w": 0.7006353441253221
+      },
+      "face": 1,
+      "paint": {
+        "as": 75,
+        "tint": 119,
+        "pitch": 2.9
+      },
+      "meshHash": "439c27be5503ddf3c3dacbbe5520c4272da7376484d4005f7a647fe6eea68612",
+      "phase": 0.9166666666666666,
+      "coords": [
+        0,
+        5
+      ],
+      "own": 72
+    },
+    "design": "04-high-terrace-housing-web",
+    "triangles": 132,
+    "vertices": 396,
+    "sha256": "c5f16837a10af91f1e39da5952a3a2b1262e4b839338c58759a02fd733829903"
+  },
+  {
+    "file": "05-terrace-house-reveal.glb",
+    "faceId": 193,
+    "source": {
+      "piece": "21945",
+      "row": 260628,
+      "activePieceIndex": 21797,
+      "group": "2660",
+      "cell": "0,6,2",
+      "center": [
+        -216.068,
+        421.05,
+        -110.864
+      ],
+      "half": [
+        3.1785,
+        2.55,
+        4.505
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7113394325809346,
+        "z": 0,
+        "w": 0.7028486406442244
+      },
+      "face": 1,
+      "paint": {
+        "as": 70,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "4f897e37cce29293cc73722265d5e5da2c67b25c876480ee8fd9c9ddae407c3d",
+      "phase": 0.5,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 53
+    },
+    "design": "05-terrace-house-reveal",
+    "triangles": 70,
+    "vertices": 210,
+    "sha256": "4d138a6003c776264811951720fde8de4dfccb7601b887cc6dce3e3b3ae9a785"
+  },
+  {
+    "file": "03-terrace-bearing-plinth.glb",
+    "faceId": 284,
+    "source": {
+      "piece": "21978",
+      "row": 260659,
+      "activePieceIndex": 21828,
+      "group": "2660",
+      "cell": "0,6,2",
+      "center": [
+        -215.479,
+        398.05,
+        -93.239
+      ],
+      "half": [
+        2.0225,
+        2.05,
+        6.265
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7208052083203601,
+        "z": 0,
+        "w": 0.6931376859313323
+      },
+      "face": 0,
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "meshHash": "fac8d9a58a62d782d8e5023b52790ac3ce9c08fa8d0dbe8d1f600bbc150c96b9",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 74
+    },
+    "design": "03-terrace-bearing-plinth",
+    "triangles": 28,
+    "vertices": 84,
+    "sha256": "199c7d7fc9cca4ed17ccb13b97f42a8c9047043364eeae3f60f0b4758fc6e032"
+  },
+  {
+    "file": "06-gorge-endwall-flute.glb",
+    "faceId": 332,
+    "source": {
+      "piece": "38795",
+      "row": 287388,
+      "activePieceIndex": 38622,
+      "group": "4972",
+      "cell": "1,2,6",
+      "center": [
+        -140.242,
+        175.6,
+        146.668
+      ],
+      "half": [
+        0.62,
+        11.6,
+        3.2845
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.25881904510252074,
+        "z": 0,
+        "w": 0.9659258262890683
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "db4430deb67ce88082e4cc145c610f54a1cd3d63b14922e640bb13e9bcfeee0c",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 195
+    },
+    "design": "06-gorge-endwall-flute",
+    "triangles": 178,
+    "vertices": 534,
+    "sha256": "05800a61fa8b6304d18c273219d68aac05e7a48b127bcd197387061bce2fcb19"
+  }
+]

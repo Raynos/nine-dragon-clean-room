@@ -1,0 +1,93 @@
+{
+  "holds": [
+    {
+      "faceId": 38,
+      "source": {
+        "piece": "38457",
+        "row": 287050,
+        "activePieceIndex": 38284,
+        "group": "4972",
+        "cell": "2,1,6",
+        "center": [
+          -105.939,
+          91,
+          148.145
+        ],
+        "half": [
+          4.5785,
+          9,
+          1.7545
+        ],
+        "rot": {
+          "x": 0,
+          "y": 0.3214394653031616,
+          "z": 0,
+          "w": 0.9469301294951057
+        },
+        "face": 4,
+        "paint": {
+          "as": 80,
+          "tint": 0,
+          "pitch": 2.9
+        },
+        "meshHash": "d6f3c7e7b476badb394322ac6715e06a1140187bcaf36d19e8ad4770da61f997",
+        "phase": 0,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 175
+      },
+      "design": "08-gorge-lower-backwall-courses",
+      "rejectedPockets": 8,
+      "rejectedPocketM2": 16.48260927887096,
+      "rejectedTriangles": 224,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 184,
+      "source": {
+        "piece": "21943",
+        "row": 260626,
+        "activePieceIndex": 21795,
+        "group": "2660",
+        "cell": "0,6,2",
+        "center": [
+          -213.534,
+          414.3,
+          -110.834
+        ],
+        "half": [
+          3.1785,
+          3.6,
+          6.571
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.7113394325809346,
+          "z": 0,
+          "w": 0.7028486406442244
+        },
+        "face": 0,
+        "paint": {
+          "as": 75,
+          "tint": 51,
+          "pitch": 2.9
+        },
+        "meshHash": "29213ded52ea62236de9af7c89a47c9c7ca8912ee7a569de4f15c268a53530e0",
+        "phase": 0.9166666666666666,
+        "coords": [
+          0,
+          5
+        ],
+        "own": 131
+      },
+      "design": "04-high-terrace-housing-web",
+      "rejectedPockets": 2,
+      "rejectedPocketM2": 4.401025469226748,
+      "rejectedTriangles": 54,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    }
+  ],
+  "scope": "Source-camera exact aperture guard failures held, stock geometry retained. No shader mask or game state changed."
+}

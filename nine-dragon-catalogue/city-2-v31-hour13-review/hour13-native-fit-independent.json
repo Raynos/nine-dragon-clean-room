@@ -1,0 +1,56 @@
+{
+  "894-1273-opaque": {
+    "references": 97,
+    "matchedReferences": 97,
+    "nativeRows": 97,
+    "stableSourcePieces": 97,
+    "geometryCandidateRows": 97,
+    "geometryCandidateStablePieces": 97,
+    "heldOnlyRows": 0
+  },
+  "894-worker": {
+    "references": 468,
+    "matchedReferences": 468,
+    "nativeRows": 117,
+    "stableSourcePieces": 117,
+    "geometryCandidateRows": 88,
+    "geometryCandidateStablePieces": 88,
+    "heldOnlyRows": 29
+  },
+  "1273-worker": {
+    "references": 512,
+    "matchedReferences": 512,
+    "nativeRows": 128,
+    "stableSourcePieces": 128,
+    "geometryCandidateRows": 90,
+    "geometryCandidateStablePieces": 90,
+    "heldOnlyRows": 38
+  },
+  "top-structural": {
+    "references": 104,
+    "matchedReferences": 104,
+    "nativeRows": 26,
+    "stableSourcePieces": 26,
+    "geometryCandidateRows": 23,
+    "geometryCandidateStablePieces": 23,
+    "heldOnlyRows": 3
+  },
+  "2660-4972": {
+    "references": 348,
+    "matchedReferences": 348,
+    "nativeRows": 87,
+    "stableSourcePieces": 87,
+    "geometryCandidateRows": 79,
+    "geometryCandidateStablePieces": 79,
+    "heldOnlyRows": 8
+  },
+  "_total": {
+    "references": 1529,
+    "uniqueNativeRows": 455,
+    "uniqueStablePieces": 455,
+    "geometryCandidateRows": 377,
+    "geometryCandidateStablePieces": 377,
+    "heldOnlyRows": 78,
+    "scope": "Exact physical native mesh hash, cell and stable source plus current FAR/phone and uncut, no since. Alternate dormant cut rows identical hash are not counted."
+  }
+}

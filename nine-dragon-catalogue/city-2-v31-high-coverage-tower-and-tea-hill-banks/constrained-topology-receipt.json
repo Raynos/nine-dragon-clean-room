@@ -1,0 +1,91 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 416,
+  "sourceFaces": 104,
+  "oldFullStripCandidateTriangles": 20410,
+  "newConstrainedCandidateTriangles": 20292,
+  "actualNonPlanarGuardRectangleChecks": 7795800,
+  "designs": {
+    "07-whole-city-broad-backed-buttress": {
+      "sourceFaces": 52,
+      "geometryCandidates": 36,
+      "pockets": 240,
+      "candidateTriangles": 8218,
+      "candidateVertices": 4288,
+      "pocketM2": 1404.4862127444514
+    },
+    "05-station-tower-stepped-rebates": {
+      "sourceFaces": 12,
+      "geometryCandidates": 12,
+      "pockets": 176,
+      "candidateTriangles": 5613,
+      "candidateVertices": 2864,
+      "pocketM2": 503.9019504823932
+    },
+    "01-mask-tower-split-reed": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 108,
+      "candidateTriangles": 3020,
+      "candidateVertices": 1544,
+      "pocketM2": 445.65493330620063
+    },
+    "02-mask-tower-coped-deck": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 4,
+      "candidateTriangles": 136,
+      "candidateVertices": 80,
+      "pocketM2": 34.60172466018473
+    },
+    "08-own-window-standing-lap-shell": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 8,
+      "candidateTriangles": 232,
+      "candidateVertices": 128,
+      "pocketM2": 161.46000860759187
+    },
+    "06-own-window-sill-cassette": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 5,
+      "candidateTriangles": 178,
+      "candidateVertices": 101,
+      "pocketM2": 5.778475824480817
+    },
+    "11-tea-hill-stone-plinth-coursing": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 8,
+      "candidateTriangles": 208,
+      "candidateVertices": 128,
+      "pocketM2": 128.3717804273905
+    },
+    "03-square-crown-splayed-supports": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 8,
+      "candidateTriangles": 184,
+      "candidateVertices": 104,
+      "pocketM2": 39.414036878639045
+    },
+    "09-tea-hill-faceted-lintel-bank": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 42,
+      "candidateTriangles": 1184,
+      "candidateVertices": 604,
+      "pocketM2": 139.02812394836442
+    },
+    "10-tea-hill-tall-pier-bank": {
+      "sourceFaces": 4,
+      "geometryCandidates": 4,
+      "pockets": 44,
+      "candidateTriangles": 1319,
+      "candidateVertices": 676,
+      "pocketM2": 183.48672997686603
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Eleven potential profile surfaces share pocket edges; no gameplay integration."
+}
