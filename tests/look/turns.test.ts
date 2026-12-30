@@ -3,7 +3,7 @@ import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { FloorShade } from '../../src/crowd/floor-shade';
 import { personOf } from '../../src/look/ready';
-import { Gate, ROOM, first } from '../../src/look/turns';
+import { Gate, ROOM, first, weighs } from '../../src/look/turns';
 
 const box = new THREE.BoxGeometry(); box.computeBoundingSphere(); const lit = (name = '', transparent = false) => { const m = new THREE.MeshStandardNodeMaterial({ transparent }); m.name = name; return m; };
 const at = (x: number, m: THREE.Material, scene: THREE.Object3D) => { const o = new THREE.Mesh(box, m); o.position.x = x; scene.add(o); o.updateMatrixWorld(); return o; };
@@ -72,4 +72,22 @@ it('lets an oversized wall through even if small props arrive ahead of it every 
   await rest();
   expect(gate.lets(second, stone)).toBe(true);
   expect(gate.held).toBe(0);
+});
+it('admits a second view of an uploaded buffer in the same frame', async () => {
+  const gate = new Gate(personOf), scene = new THREE.Scene(), stone = lit('stone');
+  const p = new THREE.BufferAttribute(new Float32Array(ROOM / 4 + 1), 3);
+  const row = (a: THREE.BufferAttribute) => {
+    const o = new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', a), stone);
+    scene.add(o); return o;
+  };
+  const left = row(p), right = row(p), next = row(p.clone());
+  gate.mode = 'first'; expect(gate.lets(row(new THREE.BufferAttribute(new Float32Array(3), 3)), stone)).toBe(true);
+  await rest(); gate.mode = 'slow';
+  expect(weighs(left)).toBe(ROOM + 4);
+  expect(gate.lets(left, stone)).toBe(true);
+  expect(weighs(right)).toBe(0);
+  expect(gate.lets(right, stone)).toBe(true);
+  expect(gate.lets(next, stone)).toBe(false);
+  await rest();
+  expect(gate.lets(next, stone)).toBe(true);
 });

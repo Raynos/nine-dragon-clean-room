@@ -11,6 +11,7 @@
 // already drawn on a thing of the same make goes through at once, for its shader is there.
 import * as THREE from 'three/webgpu';
 import { full, takes } from '../core/breath';
+import { uploadSize } from '../draw/upload-size';
 import { isHouse } from './towers/facades';
 
 export type Mode = 'over' | 'first' | 'slow' | 'all';
@@ -47,8 +48,7 @@ export function make(o: THREE.Object3D): string {
 const sent = new WeakSet<object>();
 /** bytes the graphics card doesn't have yet of its shape */
 export function weighs(o: THREE.Object3D): number {
-  const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined; if (!g?.attributes || sent.has(g)) return 0; let n = g.index?.array.byteLength ?? 0;
-  for (const a of Object.values(g.attributes)) n += ((a as THREE.InterleavedBufferAttribute).data ?? a as THREE.BufferAttribute).array?.byteLength ?? 0; return n;
+  return uploadSize(o, sent, false);
 }
 
 const ball = new THREE.Sphere();
@@ -118,7 +118,7 @@ export class Gate {
     }
   }
   private knows(o: THREE.Object3D, m: THREE.Material): boolean { return !!this.known.get(m)?.has(make(o)); }
-  private goes(o: THREE.Object3D, m: THREE.Material): void { this.through.add(o); this.waiting.delete(o); const g = (o as THREE.Mesh).geometry; if (g) sent.add(g); let k = this.known.get(m); if (!k) this.known.set(m, (k = new Set())); k.add(make(o)); }
+  private goes(o: THREE.Object3D, m: THREE.Material): void { this.through.add(o); this.waiting.delete(o); uploadSize(o, sent, true); let k = this.known.get(m); if (!k) this.known.set(m, (k = new Set())); k.add(make(o)); }
   /** a picture is drawn in one go, so this comes right after it: who is next? */
   private ends(): void {
     this.open = false; this.room = 0; const now = this.picture++; this.reserve(now); for (const [o, w] of this.waiting) if (now - w.last > 120) this.waiting.delete(o);

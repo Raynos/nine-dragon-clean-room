@@ -3,22 +3,10 @@
 // one after the other: at most one with a new material in each picture, seen or not, and of the others as many as are quickly sent.
 import type * as THREE from 'three/webgpu';
 import type { Ground } from '../grounds';
+import { uploadSize } from '../../draw/upload-size';
 
 /** bytes of corners sent in one picture */
 const SENT = 1_500_000;
-function bytes(o: THREE.Object3D, sent: WeakSet<object>): number {
-  const g = (o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined;
-  if (!g?.attributes) return 0;
-  let n = 0;
-  for (const a of [...Object.values(g.attributes), g.index]) {
-    if (!a) continue;
-    const buffer = 'isInterleavedBufferAttribute' in a ? a.data : a;
-    if (sent.has(buffer)) continue;
-    n += buffer.array?.byteLength ?? 0;
-    sent.add(buffer);
-  }
-  return n;
-}
 
 export class Entering {
   // Several views of one set of stalls share their vertex and index buffers.
@@ -30,7 +18,7 @@ export class Entering {
   next(met: WeakSet<THREE.Material>): boolean {
     for (const o of this.lately) o.frustumCulled = true; this.lately = [];
     for (let room = SENT, fresh = false; this.left.length && room > 0 && !fresh;) {
-      const o = this.left.shift()!; o.visible = true; room -= bytes(o, this.sent); if (o.frustumCulled) { o.frustumCulled = false; this.lately.push(o); }
+      const o = this.left.shift()!; o.visible = true; room -= uploadSize(o, this.sent, true); if (o.frustumCulled) { o.frustumCulled = false; this.lately.push(o); }
       for (const m of [(o as THREE.Mesh).material].flat()) if (!met.has(m)) { met.add(m); fresh = true; }
     }
     return !this.left.length && !this.lately.length;
