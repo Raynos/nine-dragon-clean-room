@@ -640,7 +640,6 @@ export class SpringCamera {
       for (const a of ['x', 'y', 'z'] as const) this.eye[a] = lerp(lens.eye[a], p[a], k);
     }
     this.armCrowded = recover && (this.armCrowded || eased >= free) && !this.heroShown;
-    this.cutAway(feet);
 
     const gone = Math.exp(-11 * dt);
     this.kicked.yaw *= gone; this.kicked.pitch *= gone; this.punched *= Math.exp(-8 * dt);
@@ -650,5 +649,8 @@ export class SpringCamera {
     this.look.pitch = lens.pitch + n(1) * s * 0.045 + this.kicked.pitch;
     this.roll = n(31) * s * 0.05;
     this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov + this.punched;
+    // The near plane is perpendicular to this frame's look. Using the
+    // previous turn here leaves a strip of roof across his face mid-swipe.
+    this.cutAway(feet);
   }
 }

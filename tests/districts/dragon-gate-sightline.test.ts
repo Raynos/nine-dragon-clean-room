@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, expect, test } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
-import { G_WORLD, type Physics } from '../../src/core/physics';
+import { G_VEIL, G_WORLD, type Physics } from '../../src/core/physics';
 import { PLAN } from '../../src/districts/dragon-gate/plan';
 import { shapes } from '../../src/districts/dragon-gate/shapes';
 import { Shape } from '../../src/look/parts/shape';
@@ -62,4 +62,22 @@ test('the reverse pan at the top of Night Market stair looks under the roof', ()
   expect(c.eye.y).toBeGreaterThan(252);
   expect(c.heroShown).toBe(true);
   expect(phys.cast(14.2, 254.36, 87.34, 0, -1, 0, 1, G_WORLD)).toBeNull();
+});
+
+test.each([1 / 30, .06])('the opening frame of a quick turn also clears the roof at %f seconds', (dt) => {
+  const feet = { x: 11.06, y: 250.02, z: 90.8 };
+  const c = new SpringCamera(phys);
+  c.yaw = 7.88;
+  c.pitch = -.05;
+  for (let i = 0; i < 60; i++) c.update(1 / 30, feet, 402 / 874);
+  // One portrait swipe from the upper landing. It changed yaw and pitch
+  // together, putting the spring briefly across the fascia.
+  c.turn(-.83, .47);
+  c.update(dt, feet, 402 / 874);
+  expect(c.behind).toBe(true);
+  for (const up of [.9, 1.5, 1.65]) {
+    const p = { ...feet, y: feet.y + up }, b = c.begins(p);
+    const x = b.x - p.x, y = b.y - p.y, z = b.z - p.z, d = Math.hypot(x, y, z);
+    expect(phys.cast(p.x, p.y, p.z, x / d, y / d, z / d, d, G_VEIL)?.t).toBeUndefined();
+  }
 });
