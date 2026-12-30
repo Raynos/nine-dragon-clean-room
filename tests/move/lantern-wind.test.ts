@@ -3,6 +3,7 @@ import { M } from '../../src/metrics';
 import { LanternWind } from '../../src/zone/neighbourhood/dragon-gate/wind';
 import { box, floor, Hands, yard } from './hands';
 import { holdsWind, rideWind } from '../../src/zone/neighbourhood/dragon-gate/wind-ride';
+import { onShow } from '../../src/zone/neighbourhood/dragon-gate/show';
 import type { Game, Playing } from '../../pages/one/types';
 
 async function opening(x = -10.3, z = 117.59) {
@@ -162,6 +163,41 @@ it('offers a ride only during the procession with free hands and gives up the vi
   for (let j = 0; j < 60; j++) { d.tick(); ride.tick(M.tick); }
   expect(cam.yaw).toBe(was);
   ride.stop();
+  expect(h.place.rising(h.pos)).toBe(null);
+  d.remove();
+});
+
+it.each(['coast', 'dive', 'stop'])('signals the player and the square once along the way on %s', async way => {
+  const { d, h } = await opening();
+  const hero = Object.assign(h, { people: [] });
+  const cam = { yaw: 0, handsOff: 4, leads(by: number) { this.yaw += by; } };
+  const scene = {}, heard: string[] = [], seen = new Set<string>();
+  let speed = 0;
+  const off = onShow(scene, {
+    lamp: h.pos, scatter() { heard.push('scatter'); },
+    pull(_at, v) { speed = v; heard.push('pull'); },
+    salute(who) { heard.push(who); },
+  });
+  const game = { hero, cam, hand: d.pad, scene } as unknown as Game;
+  let ride!: Playing;
+  expect(rideWind({ game, plays: p => { ride = p; return true; } })).toBe(true);
+  let delta = 0;
+  for (let j = 0; j < 1150; j++) {
+    if (ride.prompt) seen.add(ride.prompt.press);
+    if (way === 'dive' && j === 189) d.pad.tap('dodge');
+    if (way === 'dive' && j === 226) d.pad.tap('jump');
+    if (way === 'stop' && j === 50) ride.skip?.();
+    const old = ride.shot!.tilt!;
+    d.tick();
+    if (ride.tick(M.tick) === 'done') break;
+    delta = Math.max(delta, Math.abs(ride.shot!.tilt! - old));
+  }
+  ride.stop();
+  off();
+  expect([...seen]).toEqual(way === 'stop' ? ['walk'] : way === 'dive' ? ['walk', 'dodge', 'jump'] : ['walk', 'dodge']);
+  expect(heard).toEqual(way === 'stop' ? ['scatter'] : way === 'dive' ? ['scatter', 'rise', 'pull', 'return'] : ['scatter', 'rise']);
+  if (way === 'dive') expect(speed).toBeGreaterThan(25);
+  expect(delta).toBeLessThan(.06);
   expect(h.place.rising(h.pos)).toBe(null);
   d.remove();
 });

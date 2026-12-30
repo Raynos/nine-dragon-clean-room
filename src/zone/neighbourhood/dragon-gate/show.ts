@@ -8,6 +8,8 @@ interface Show {
   readonly lamp: Vec; readonly ready?: boolean; readonly rising?: boolean;
   release?(at: Vec): void;
   scatter?(): void;
+  pull?(at: Vec, speed: number): void;
+  salute?(flight: 'rise' | 'return'): void;
 }
 const shows = new WeakMap<object, Show>();
 export const showIn = (scene: object): Show | undefined => shows.get(scene);

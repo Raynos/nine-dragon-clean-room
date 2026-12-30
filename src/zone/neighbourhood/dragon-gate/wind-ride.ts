@@ -1,6 +1,6 @@
 import type { Game, Playing } from '../../../../pages/one/types';
 import type { Zone } from '../../open';
-import { angDiff, clamp, smooth } from '../../../core/rng';
+import { angDiff, clamp, damp, smooth } from '../../../core/rng';
 import { LanternWind } from './wind';
 import { showIn } from './show';
 
@@ -15,17 +15,33 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
   if (!holdsWind(hero, true)) return false;
   const wind = new LanternWind(hero, game.hand);
   let skip = false, aimed = false;
+  let rise = false, pull = false, back = false;
   const shot = { boom: 1, rise: 0, tilt: 0 };
   const ride: Playing = {
     hands: 'all', shot,
     tick(dt) {
       if (skip || wind.tick(dt) === 'done') return 'done';
-      const t = wind.age;
-      const flying = smooth(.02, 1.37, t) * smooth(250, 254.3, hero.pos.y);
-      shot.boom = 1 + .36 * flying;
-      shot.tilt = -.214 * smooth(2.12, 5.8, t) * flying;
-      shot.rise = .27 * flying;
+      if (!rise && wind.age >= 1.94) {
+        rise = true;
+        showIn(game.scene)?.salute?.('rise');
+      }
+      if (!pull && wind.lifting) {
+        pull = true;
+        showIn(game.scene)?.pull?.(hero.pos, -hero.vel.y);
+      }
+      if (!back && wind.caught) {
+        back = true;
+        showIn(game.scene)?.salute?.('return');
+      }
+      const t = wind.course, plunge = wind.diving || wind.lifting;
+      const flying = plunge ? 1 : smooth(.02, 1.37, t) * smooth(250, 254.3, hero.pos.y);
+      shot.boom = damp(shot.boom, 1 + .36 * flying, 11, dt);
+      shot.rise = damp(shot.rise, .27 * flying, 11, dt);
       if (cam.handsOff < .16) aimed = true;
+      // Start following his dive before the normal long-fall camera
+      // takes hold. At the bottom look towards the opening in the roof.
+      const tilt = plunge ? .24 - .54 * smooth(0, 21, -hero.vel.y) : -.214 * smooth(2.12, 5.8, t) * flying;
+      shot.tilt = damp(shot.tilt, aimed ? 0 : tilt, plunge ? 8 : 6, dt);
       if (!aimed) {
         const yaw = -1.09 + 1.37 * smooth(1.1, 3.72, t) + 1.21 * smooth(3.28, 5.9, t) - 1.49 * smooth(7.6, 10.26, t);
         const by = angDiff(cam.yaw, yaw) * (1 - Math.exp(-dt * 4.4));
@@ -34,8 +50,10 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
       return 'on';
     },
     get prompt() {
-      if (wind.age < .63 || wind.age > 3.31) return null;
-      return { press: 'walk' as const, text: 'Steer your umbrella' };
+      if (wind.diving) return { press: 'jump' as const, text: 'Catch the wind' };
+      if (wind.canDive) return { press: 'dodge' as const, text: 'Dive into the well' };
+      if (wind.age >= .63 && wind.age < 2.32) return { press: 'walk' as const, text: 'Steer your umbrella' };
+      return null;
     },
     skip() { skip = true; },
     stop() { wind.stop(); },
