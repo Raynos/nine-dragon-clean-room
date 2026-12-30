@@ -411,6 +411,9 @@ async function boot(): Promise<void> {
     if (!trial && town && newer.tick(dt, live() && !veiled && !film && !words.talking && town.calm && now.hero.grounded && !now.hero.dead)) { covers++; renews(); }
     if (!trial) town?.draw(dt); /* (no light over finds and views while the title is up: the zone lights them anew at every picture) */ if (living && veiled) for (const x of now.scene.children) if (x.name === 'finds') x.visible = false;
     round.draw(dt, now, p, live() && !film && !words.talking && !behind && !veiled);
+    const vista = !!p?.shot?.vista && !now.fight.fighting && !input.blocked;
+    round.hud.root.classList.toggle('vista', vista);
+    use.classList.toggle('vista', vista);
   };
   let draws = { calls: 0, triangles: 0 }; const renderInfo = (): void => { const { render } = screen.renderer.info; draws = { calls: render.drawCalls, triangles: render.triangles }; screen.renderer.info.reset(); };
 

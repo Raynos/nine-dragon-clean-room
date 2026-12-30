@@ -16,7 +16,8 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
   const wind = new LanternWind(hero, game.hand);
   let skip = false, aimed = false;
   let rise = false, pull = false, back = false;
-  const shot = { boom: 1, rise: 0, tilt: 0 };
+  const shot = { boom: 1, rise: 0, tilt: 0, vista: false };
+  const out = angDiff(-1.09, cam.yaw);
   const ride: Playing = {
     hands: 'all', shot,
     tick(dt) {
@@ -34,16 +35,21 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
         showIn(game.scene)?.salute?.('return');
       }
       const t = wind.course, plunge = wind.diving || wind.lifting;
+      shot.vista = t >= .24 && (t < 9.7 || plunge);
       const flying = plunge ? 1 : smooth(.02, 1.37, t) * smooth(250, 254.3, hero.pos.y);
       shot.boom = damp(shot.boom, 1 + .36 * flying, 11, dt);
       shot.rise = damp(shot.rise, .27 * flying, 11, dt);
       if (cam.handsOff < .16) aimed = true;
       // Start following his dive before the normal long-fall camera
       // takes hold. At the bottom look towards the opening in the roof.
-      const tilt = plunge ? .22 - .48 * smooth(0, 21, -hero.vel.y) : -.214 * smooth(2.12, 5.8, t) * flying;
+      const sky = .116 * smooth(1.39, 3.41, t) * (1 - smooth(5.07, 6.81, t));
+      const tilt = plunge ? .22 - .48 * smooth(0, 21, -hero.vel.y) : (sky - .21 * smooth(5.43, 7.27, t)) * flying;
       shot.tilt = damp(shot.tilt, aimed ? 0 : tilt, wind.lifting ? 2.45 : 6, dt);
       if (!aimed) {
-        const yaw = -1.09 + 1.37 * smooth(1.1, 3.72, t) + 1.21 * smooth(3.28, 5.9, t) - 1.49 * smooth(7.6, 10.26, t);
+        // Let the shoulder clear the viewer's post before swinging
+        // around it. A fast immediate turn can lose him on a phone.
+        const start = -1.09 + out * (1 - smooth(0, .91, t));
+        const yaw = start + 1.37 * smooth(1.1, 3.72, t) + 1.21 * smooth(3.28, 5.9, t) - 1.49 * smooth(7.6, 10.26, t);
         const by = angDiff(cam.yaw, yaw) * (1 - Math.exp(-dt * 4.4));
         cam.leads(clamp(by, -1.93 * dt, 1.93 * dt));
       }

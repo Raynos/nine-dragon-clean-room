@@ -183,7 +183,7 @@ it.each(['coast', 'dive', 'stop'])('signals the player and the square once along
   const game = { hero, cam, hand: d.pad, scene } as unknown as Game;
   let ride!: Playing;
   expect(rideWind({ game, plays: p => { ride = p; return true; } })).toBe(true);
-  let delta = 0;
+  let delta = 0, summit = 0, landing = 1;
   for (let j = 0; j < 1150; j++) {
     if (ride.prompt) seen.add(ride.prompt.press);
     if (way === 'dive' && j === 189) d.pad.tap('dodge');
@@ -192,6 +192,9 @@ it.each(['coast', 'dive', 'stop'])('signals the player and the square once along
     const old = ride.shot!.tilt!;
     d.tick();
     if (ride.tick(M.tick) === 'done') break;
+    if (j === 100) expect(ride.shot?.vista).toBe(true);
+    if (j >= 141 && j <= 308) summit = Math.max(summit, ride.shot!.tilt!);
+    if (j > 446) landing = Math.min(landing, ride.shot!.tilt!);
     delta = Math.max(delta, Math.abs(ride.shot!.tilt! - old));
   }
   ride.stop();
@@ -199,6 +202,11 @@ it.each(['coast', 'dive', 'stop'])('signals the player and the square once along
   expect([...seen]).toEqual(way === 'stop' ? ['walk'] : way === 'dive' ? ['walk', 'dodge', 'jump'] : ['walk', 'dodge']);
   expect(heard).toEqual(way === 'stop' ? ['scatter'] : way === 'dive' ? ['scatter', 'rise', 'pull', 'return'] : ['scatter', 'rise']);
   if (way === 'dive') expect(speed).toBeGreaterThan(25);
+  if (way === 'coast') {
+    expect(summit).toBeGreaterThan(.08);
+    expect(landing).toBeLessThan(-.16);
+    expect(ride.shot?.vista).toBe(false);
+  }
   expect(delta).toBeLessThan(.06);
   expect(h.place.rising(h.pos)).toBe(null);
   d.remove();
