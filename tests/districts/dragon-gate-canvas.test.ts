@@ -11,7 +11,7 @@ import { findLip, fits } from '../../src/move/feel-walls';
 import { builtCity, type Packed } from '../../src/page/city-file';
 import { EVERY } from '../../src/zone/city/district';
 import { undress } from '../../src/zone/city/undress';
-import { floor, yard } from '../move/hands';
+import { floor, Hands, yard } from '../move/hands';
 
 it('supports the soles on both slopes of each kiosk including the short return by the stairs', async () => {
   const b = new Block({ ground: FLOOR });
@@ -40,6 +40,31 @@ it('supports the soles on both slopes of each kiosk including the short return b
     mesh.geometry.dispose(); mesh.material.dispose();
     phys.world.free();
   }
+});
+
+it('a late short jump under the canvas cannot hang from the air above the fruit trays', async () => {
+  const place = await yard([floor(FLOOR, 10, -15, 120), ...stops()]);
+  const h = new Hands(place, { x: -10.3, y: FLOOR + .03, z: 119.93 });
+  try {
+    h.stick(-1, 0);
+    for (let j = 0; j < 55 && h.hero.pos.x > -12.61; j++) h.tick();
+    h.pad.press('jump');
+    let high = 0, caught = 0;
+    for (let j = 0; j < 65; j++) {
+      if (j === 1) h.pad.release('jump');
+      h.tick();
+      high = Math.max(high, h.hero.pos.y - FLOOR);
+      if (h.hero.st === 'hang' || h.hero.st === 'mantle') caught++;
+    }
+    expect(high).toBeGreaterThan(.45);
+    expect(caught).toBe(0);
+    expect(h.hero.grounded).toBe(true);
+    expect(h.hero.pos.x).toBeGreaterThan(-13.75);
+    expect(h.hero.pos.x).toBeLessThan(-13.5);
+    const top = place.phys.cast(-14.15, FLOOR + 2.3, 119.93, 0, -1, 0, 2.3);
+    expect(2.3 - top!.t).toBeGreaterThan(.85);
+    expect(2.3 - top!.t).toBeLessThan(1.18);
+  } finally { place.phys.world.free(); }
 });
 
 const path = `.vite/films/${now.file.split('/').pop()!}`;

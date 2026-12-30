@@ -113,7 +113,10 @@ export function stops(): Solid[] {
     ...openingStops(), ...hallStops(), ...southStops(), ...stairwayStops(), box(10.2, 103.9, .9, .07, 1.1), ...ALLEYS.map(({ x, z0, z1 }) => box(x, (z0 + z1) / 2, .07, (z1 - z0) / 2, 1.1)), box(CORNER.x, CORNER.z, CORNER.half, .07, 1.1, CORNER.turn * Math.PI / 180), ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
     ...boardingStops(),
     ...POSTS.map(([x, z]) => box(x, z, .16, .16, 5.8)), ...[-1, 1].map((e) => box(-9.05 + e * 3.75, 83.6, .55, .75, 5.3)), box(1, 129, .6, .6, 1.1),
-    ...KIOSKS.map(([x, z, turn]) => box(x, z, 1.5, 1, 2.26, turn * Math.PI / 180)), ...canvasStops(),
+    // The table is .74 m high with a shallow tray and a heap of fruit.
+    // Leave the space above it open. A missed jump used to catch a
+    // second, invisible ledge immediately under the canvas.
+    ...KIOSKS.map(([x, z, turn]) => box(x, z, 1.5, 1, 1.04, turn * Math.PI / 180)), ...canvasStops(),
     ...CARTS.map(([x, z, turn]) => box(x, z, .45, .9, 1.1, turn * Math.PI / 180)),
   ];
 }
