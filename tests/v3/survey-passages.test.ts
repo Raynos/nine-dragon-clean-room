@@ -162,8 +162,21 @@ test('the old electric repair screen intersects the cotton gate and all three re
   for (const id of ['tongue-court-cotton', 'sampan-steps-kickboard', 'tile-post-pearl'])
     expect(original.hit.some(hit => hit.startsWith(id + ' ')), id).toBe(true);
   for (const id of ['brace-ends-split', 'coin-steps-penny-turn', 'knot-houses-knuckle', 'fine-wire-peel',
-    'fine-wire-bowl', 'knot-houses-cross', 'fine-wire-winder'])
+    'fine-wire-bowl', 'fine-wire-winder'])
     expect(original.hit.some(hit => hit.startsWith(id + ' room ')), id).toBe(true);
+  // The old tin roof's diagonal strut entered this room even before cutting
+  // doors into the front. Use its actual triangle from 4691a28cd^ as the
+  // positive control. The high tie must clear it even on the uncut mesh.
+  const crossing = 'knot-houses-cross room';
+  const site = points.find(p => p.id === crossing)!;
+  const check = indexSites([site]);
+  check.test([
+    -169.64244079589844, 364.7123718261719, -178.47476196289062,
+    -168.81410217285156, 365.10235595703125, -178.5415496826172,
+    -168.8205108642578, 365.1144104003906, -178.5507354736328,
+  ], 0, { id: 'low strut' }, 0, 'desktop');
+  expect(check.probes[0].fault?.source.id).toBe('low strut');
+  expect(original.hit.some(hit => hit.startsWith(crossing + ' '))).toBe(false);
   const desktop = inspect(bays, points, false), phone = inspect(bays, points, true);
   expect(desktop.n).toBeGreaterThan(10000);
   expect(phone.n).toBeGreaterThan(10000);
