@@ -213,11 +213,12 @@ export class OneGame implements PlayedGame {
   draw(dt: number, k: number, p: Playing | null): void {
     const { hero, cam, feet, was, fight, framing, fall, camera: c } = this, world = fight.slowed(dt), gone = fight.frozen ? 0 : world;
     const free = p?.hands !== 'none';
-    this.input.consumeLook(this.looked, free ? dt : 0); if (free) cam.turn(this.looked.x, this.looked.y);
+    const finder = this.input.finder, power = finder?.power ?? 1;
+    this.input.consumeLook(this.looked, free ? dt : 0); if (free) cam.turn(this.looked.x / power, this.looked.y / power);
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     const duel = !!p?.duel, falling = !hero.grounded && hero.drop > 3; framing.duel = duel;
     const direct = this.viewpoint.begin(hero.st, free && !p?.film && !cam.placed && !hero.dead,
-      duel || fight.fighting || !!fight.fighter.arc?.drawn);
+      duel || fight.fighting || !!fight.fighter.arc?.drawn, finder?.eyes);
     cam.gliding = hero.st === 'glide';
     const roof = this.deck && fight.fighting && !duel;
     if (fight.fighting && !falling && !fall.k) framing.update(dt, feet, c.aspect, roof ? p?.shot : undefined); else fall.update(dt, c.aspect);
@@ -240,7 +241,7 @@ export class OneGame implements PlayedGame {
     { const { foe, also } = framing, by = fight.fighting ? foe?.pos : undefined; looksPast(dt, given === null && !this.viewpoint.inside, feet, by, by && also?.pos); }
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
-    c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+    c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = finder ? finder.fov(lens.fov) : lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
     this.inside.restore();
     this.body.st.peering = this.viewpoint.inside ? this.viewpoint.eyes.bend : 0;
     this.body.st.armed = this.armed && this.hero.swordFree; this.him.lifted = this.rides.carrying !== null; const own = p?.body?.(gone); this.taught.quiet = !!own;
@@ -255,12 +256,13 @@ export class OneGame implements PlayedGame {
       this.body.draw(gone, feet, this.contact.deck ?? this.deck, k, this.viewpoint.bearing(hero.facing));
       st.face = feel;
     }
-    if (this.viewpoint.inside) this.inside.show(this.him, this.viewpoint.eyes.bend > .88);
+    if (this.viewpoint.inside && finder) this.him.group.visible = false;
+    else if (this.viewpoint.inside) this.inside.show(this.him, this.viewpoint.eyes.bend > .88);
     else this.him.group.visible = lens.hero !== false;
     this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
-    const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all';
+    const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !finder && !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all';
     // Read the left forearm after the pose is solved, in the same interpolated world as the car.
     if (hero.zip || hero.st === 'vault') this.launcher.setFromMatrixPosition(this.him.sockets.hook.matrixWorld);
     this.sight.update(dt, hero, this.viewpoint.inside ? this.viewpoint.eyes : cam, c.aspect, this.launcher, near);

@@ -19,9 +19,9 @@ export class Viewpoint {
 
   toggle(): void { this.chosen = !this.chosen; }
 
-  begin(mode: MoveState, free: boolean, combat: boolean): boolean {
+  begin(mode: MoveState, free: boolean, combat: boolean, through = this.chosen): boolean {
     this.suspended = mode === 'glide' || mode === 'dive';
-    return this.inside = this.chosen && free && !combat &&
+    return this.inside = through && free && !combat &&
       (mode === 'move' || mode === 'dodge' || this.suspended);
   }
 

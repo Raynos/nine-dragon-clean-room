@@ -3,6 +3,7 @@
 
 import { USUAL, type Deed, type Keys } from './keys';
 import { padAction, THUMB_HOLD } from './sheet';
+import type { Finder } from '../photos/finder';
 
 export type Action =
   | 'jump' | 'dodge' | 'parry' | 'sprint' | 'attack' | 'heavy' | 'fire' | 'aim' | 'reload' | 'grapple' | 'fly' | 'interact'
@@ -51,6 +52,7 @@ export class Input {
   }
   /** true while a ranged weapon is drawn: LMB = fire, RMB = aim */
   rangedMode = false;
+  finder: Finder | null = null;
   /** Menu, focus and layout changes cancel a draw, even between two ticks. */
   releases = 0;
   mouseSens = MOUSE;
@@ -306,7 +308,8 @@ export class Input {
           this.padHeld.add(bi);
           if (this.blocked || document.hidden) continue;
           this.device = 'gamepad';
-          const action = padAction(bi, this.rangedMode, !!p.buttons[10]?.pressed);
+          const action = this.finder && bi === 7 ? 'photo' : this.finder && bi === 6 ? 'aim' :
+            padAction(bi, this.rangedMode, !!p.buttons[10]?.pressed);
           if (action) this.press(`pad:${bi}`, action);
         } else if (!d && was) { this.padHeld.delete(bi); this.release(`pad:${bi}`); }
       }

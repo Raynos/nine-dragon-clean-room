@@ -9,6 +9,7 @@ import './touch.css';
 import './skin.css';
 import './techniques.css';
 
+const NO_DISCS: readonly ThumbAction[] = [];
 const NAMES: Record<ThumbAction, string> = {
   jump: 'Jump', dodge: 'Dodge', parry: 'Parry', grapple: 'Hook', attack: 'Cut', fire: 'Fire', aim: 'Sights', holster: 'Bow', nextMelee: 'Swap', nextRanged: 'Swap ranged', draw: 'Bow',
 };
@@ -129,7 +130,7 @@ export function touchControls(input: Input, show: boolean): (marked: boolean, ki
   for (const ev of ['gesturestart', 'dblclick']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
 
   return (marked, kit) => {
-    const shown = kit?.shown ?? ALWAYS;
+    const shown = input.finder ? NO_DISCS : kit?.shown ?? ALWAYS;
     if (shown !== thumbs.shown) thumbs.show(shown);
     if (!document.body.classList.contains('touch')) return;
     skills = shown.includes('holster') ? kit?.skills ?? [] : [];
