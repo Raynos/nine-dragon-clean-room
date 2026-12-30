@@ -7,6 +7,7 @@ import { angDiff } from '../core/rng';
 import { ends } from '../draw/ends';
 import { Worn } from '../faces/worn';
 import { bucketIn, worn } from '../foes/clips/crew';
+import { carryPail } from '../foes/clips/bail';
 import type { GangRole } from '../hero/gang';
 import { emptyHands } from '../hero/anim/pose';
 import { between } from '../core/breath';
@@ -40,7 +41,7 @@ export function seldom(c: PerspectiveCamera, at: Vec): number {
 
 type Role = GangRole & Pick<CreateOptions, 'fittings'>;
 export interface StandingOptions { /** the bucket for everybody's knives */ bucket?: boolean; /** keeps what his role holds */ holds?: boolean; /** his head and face, made beforehand (yard/parts.ts) */ parts?: Parts; /** how finely he is made; 'npc' for everybody who is not looked at from very near for long */ tier?: Tier }
-const whoOf = (role: Role, o: StandingOptions): Who => [role.params, role.seed, o.tier ?? 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, fittings: role.fittings, ...o.parts }];
+const whoOf = (role: Role, o: StandingOptions): Who => [role.params, role.seed, o.tier ?? 'npc', { outfit: { ...role.outfit, held: o.holds ? role.outfit.held : null }, fittings: role.fittings, fingers: o.bucket, ...o.parts }];
 
 export class Standing implements Extra {
   readonly body: Hero; readonly st: HeroState;
@@ -65,7 +66,7 @@ export class Standing implements Extra {
   static async making(scene: THREE.Object3D, role: Role, at: Stands, o: StandingOptions = {}): Promise<() => Standing> { const body = await between(creating(...whoOf(role, o))); return () => new Standing(scene, role, at, { ...o, body }); }
   constructor(private readonly scene: THREE.Object3D, role: Role, at: Stands, o: StandingOptions & { /** made already (making) */ body?: Hero } = {}) {
     this.seed = role.seed; this.body = o.body ?? create(...whoOf(role, o)); worn(role, this.body);
-    this.pos = { x: at.x, y: at.y ?? 0, z: at.z }; this.facing = this.turns = at.facing; this.level = o.bucket ? bucketIn(this.body).userData.level as (dt: number) => void : null;
+    this.pos = { x: at.x, y: at.y ?? 0, z: at.z }; this.facing = this.turns = at.facing; this.level = o.bucket ? carryPail(this.body, bucketIn(this.body)) : null;
     this.st = { pos: { ...this.pos }, facing: at.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }; scene.add(this.body.group);
   }
   /** goes there, straight, and turns that way when he has come */
@@ -90,7 +91,8 @@ export class Standing implements Extra {
     if (st.speak) st.face = (this.speech ??= new Speaking()).face(this.scene, dt, feel ?? null);
     emptyHands(this.body); this.body.update(dt, st);
     st.face = feel;
-    if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(dt); }
+    if (this.under) for (const o of this.body.group.children) o.visible = true;
+    this.level?.(dt);
   }
   /** Not to be seen yet, but drawn, deep under the floor: a body that is first drawn when it is needed comes late by as long as its shader takes. Every size of a finished head too, or she stands there without one when the finest is wanted */
   hide(on: boolean): void {

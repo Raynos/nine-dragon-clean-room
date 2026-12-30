@@ -79,14 +79,23 @@ export function pail(s: number, steel: THREE.Material, wood: THREE.Material): TH
   add(zinc(), finish()).receiveShadow = true;
   const rim = add(new THREE.TorusGeometry(.135, .0055, 8, 52), steel);
   rim.position.y = -.175 * s; rim.rotation.x = Math.PI / 2;
+  // Straight through the turned wooden grip, arched out to the lugs.
+  const bend = [[.052, 0], [.069, -.004], [.095, -.026], [.121, -.068], [.136, -.125], [.139, -.185]];
+  const wire = new THREE.CatmullRomCurve3([
+    ...bend.slice().reverse().map(([x, y]) => new THREE.Vector3(-x, y, 0)),
+    new THREE.Vector3(), ...bend.map(([x, y]) => new THREE.Vector3(x, y, 0)),
+  ]);
   const hardware: THREE.BufferGeometry[] = [
-    new THREE.TorusGeometry(.139, .0032, 8, 36, Math.PI).scale(1, 1.31, 1).translate(0, -.185, 0),
+    new THREE.TubeGeometry(wire, 36, .0032, 8),
   ];
   for (const side of [-1, 1]) {
+    hardware.push(new THREE.CylinderGeometry(.008, .008, .004, 10).rotateZ(Math.PI / 2).translate(side * .05, 0, 0));
     hardware.push(new THREE.TorusGeometry(.0075, .002, 5, 14).rotateY(Math.PI / 2).translate(side * .139, -.186, 0));
     hardware.push(new THREE.CylinderGeometry(.006, .006, .021, 12).rotateZ(Math.PI / 2).translate(side * .134, -.193, 0));
   }
-  const handles: THREE.BufferGeometry[] = [];
+  const handles: THREE.BufferGeometry[] = [
+    turned([[.006, -.049], [.009, -.047], [.008, -.034], [.008, .034], [.009, .047], [.006, .049]], 12).rotateZ(Math.PI / 2),
+  ];
   for (const [x, z, a, y, wide] of [[.05, .03, .35, -.082, 1], [-.04, .05, -.3, -.064, .94], [.01, -.06, .12, -.094, .8]]) {
     const seat = (g: THREE.BufferGeometry) => g.scale(wide, 1, wide).rotateZ(a).translate(x, y, z);
     handles.push(seat(turned([[.012, -.18], [.013, -.095], [.011, -.074], [.011, -.019], [.013, -.009], [.013, -.003], [.011, 0], [0, 0]], 14).scale(1, 1, .76)));

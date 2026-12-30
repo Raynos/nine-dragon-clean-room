@@ -272,6 +272,8 @@ export class Hero {
 export interface CreateOptions {
   /** The body alone, no clothes: the base every person shares. */
   bare?: boolean;
+  /** Keep every phalanx on a close hand prop, even at a crowd mesh density. */
+  fingers?: boolean;
   outfit?: Outfit;
   /** The face already painted (by `faceTexture` with the same params, seed and tier, in a worker say): create() then paints none. */
   face?: THREE.Texture;
@@ -298,7 +300,7 @@ export const create = (...who: Who): Hero => atOnce(creating(...who));
 export function* creating(...[params = {}, seed = 1, tier = 'hero', opts = {}]: Who): Generator<undefined, Hero> {
   const p = resolveParams(params, seed), T = TIERS[tier];
   const out = opts.outfit ?? COURIER_OUTFIT;
-  const rig = buildRig(p, opts.bare ? 0 : out.boots.sole, T.fingers);
+  const rig = buildRig(p, opts.bare ? 0 : out.boots.sole, T.fingers || !!opts.fingers);
   const courier = !opts.bare && out === COURIER_OUTFIT && (tier === 'hero' || tier === 'heroPhone');
   const body = makeBody(rig, p, T.q, courier ? 0.25 : 1);
   const head = opts.head ?? buildHead(body, { normals: tier === 'hero' || tier === 'heroPhone', hair: opts.bare ? undefined : hairUnder(out), courier });
