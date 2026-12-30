@@ -1,0 +1,63 @@
+diff --git a/src/zone/rooms/things-to-do.ts b/src/zone/rooms/things-to-do.ts
+index 10d15ed..8cd5376 100644
+--- a/src/zone/rooms/things-to-do.ts
++++ b/src/zone/rooms/things-to-do.ts
+@@ -44,8 +44,56 @@ const CUP = 0.05, LOW = 0.72, FULL = 0.95, TEA = plain([0.3, 0.1, 0.015], { wet:
+ export const pours: Hands = {
+   from: [0.02, 0.38, 0.6], to: [0, 0.12, 0], fov: 40, half: 0.27, keys: 'Fill each cup up to the red line', glass: 'Hold to pour, up to the red line', holds: true,
+   parts: {
+-    tray: (s) => { s.box([-0.24, 0, -0.1], [0.24, 0.014, 0.1], RED_WOOD, { bevel: 0.005 }); for (const z of [-0.1, 0.092]) s.box([-0.24, 0.014, z], [0.24, 0.026, z + 0.008], RED_WOOD, { bevel: 0.003 }); for (const x of [-0.24, 0.232]) s.box([x, 0.014, -0.1], [x + 0.008, 0.026, 0.1], RED_WOOD, { bevel: 0.003 }); for (const x of [-0.14, 0, 0.14]) { turned(s, [x, 0.014, 0], [[0.018, 0], [0.02, 0.006], [0.034, 0.03], [0.04, CUP + 0.008], [0.038, CUP + 0.008], [0.031, 0.03], [0.016, 0.01], [0, 0.009]], CHINA, 28); turned(s, [x, 0.014, 0], [[0.0352, 0.0415], [0.0358, 0.0435]], plain([0.55, 0.03, 0.02]), 28); } },
+-    pot: (s) => { const clay = dyed([0.2, 0.07, 0.035], { wet: 0.4 }); turned(s, [0.02, -0.035, 0], [[0.03, 0], [0.045, 0.01], [0.055, 0.03], [0.048, 0.055], [0.03, 0.066], [0.026, 0.07], [0.008, 0.078], [0.009, 0.088], [0, 0.09]], clay, 28); s.tube([[-0.025, -0.012, 0], [-0.05, 0.004, 0], [-0.066, 0.03, 0]], 0.0075, clay, 12, true); s.tube(Array.from({ length: 9 }, (_, i) => { const a = -1.2 + i / 8 * 2.4; return [0.068 + Math.cos(a) * 0.026, Math.sin(a) * 0.026, 0] as V3; }), 0.005, clay, 10); },
++    tray: (s) => {
++      if(typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('teaService') === 'porcelain') {
++        const lacquer=plain([.19,.055,.024],{wet:.62}), inside=plain([.28,.095,.038],{wet:.43}), wornEdge=plain([.4,.19,.075],{wet:.35});
++        s.box([-.24,0,-.1],[.24,.014,.1],lacquer,{bevel:.005,top:inside});
++        for(const z of [-.1,.092]) {
++          s.box([-.24,.014,z],[.24,.026,z+.008],lacquer,{bevel:.003,top:wornEdge});
++          s.box([-.23,.016,z+.002],[.23,.017,z+.006],wornEdge,{bevel:.0004});
++        }
++        for(const x of [-.24,.232]) s.box([x,.014,-.1],[x+.008,.026,.1],lacquer,{bevel:.003,top:wornEdge});
++        // Joinery and long inlay sit on the tray, inside the existing edges.
++        for(const z of [-.084,.084]) s.box([-.222,.0141,z-.0008],[.222,.0146,z+.0008],wornEdge);
++        const white=plain([.76,.83,.78],{wet:.65}), cobalt=plain([.045,.12,.23],{wet:.6}), foot=plain([.51,.52,.46],{wet:.19}), rim=plain([.6,.68,.63],{wet:.7});
++        for(const x of [-.14,0,.14]) {
++          // Retain the stock interior and the actual red fill line; exterior has a real foot ring and painted bands.
++          turned(s,[x,.014,0],[[.018,0],[.02,.002],[.02,.006],[.026,.017],[.034,.03],[.0355,.037],[.036,.0393],[.038,.0485],[.0385,.0508],[.04,CUP+.008],[.038,CUP+.008],[.031,.03],[.016,.01],[0,.009]],white,28,
++            {paints:[foot,foot,white,white,white,cobalt,white,cobalt,white,rim,white,white,white]});
++          for(let j=0;j<8;j++){
++            const a=j*Math.PI/4, point=(u:number,y:number):V3=>{const r=.034+.006*(y-.03)/.028;return [x+Math.cos(u)*r,.014+y,Math.sin(u)*r];};
++            s.tube([point(a,.040),point(a-.11,.044),point(a,.048),point(a+.11,.044),point(a,.040)],.00045,cobalt,4);
++          }
++          turned(s,[x,.014,0],[[.0352,.0415],[.0358,.0435]],plain([.55,.03,.02]),28);
++          // The stock line is buried in the wall at some views. Bring just its red surface to the inner contour,
++          // with its original two heights and no adjustment to the actual fill threshold.
++          turned(s,[x,.014,0],[[.03405,.0435],[.03355,.0415]],plain([.55,.03,.02]),28);
++        }
++        return;
++      }
++      s.box([-0.24, 0, -0.1], [0.24, 0.014, 0.1], RED_WOOD, { bevel: 0.005 }); for (const z of [-0.1, 0.092]) s.box([-0.24, 0.014, z], [0.24, 0.026, z + 0.008], RED_WOOD, { bevel: 0.003 }); for (const x of [-0.24, 0.232]) s.box([x, 0.014, -0.1], [x + 0.008, 0.026, 0.1], RED_WOOD, { bevel: 0.003 }); for (const x of [-0.14, 0, 0.14]) { turned(s, [x, 0.014, 0], [[0.018, 0], [0.02, 0.006], [0.034, 0.03], [0.04, CUP + 0.008], [0.038, CUP + 0.008], [0.031, 0.03], [0.016, 0.01], [0, 0.009]], CHINA, 28); turned(s, [x, 0.014, 0], [[0.0352, 0.0415], [0.0358, 0.0435]], plain([0.55, 0.03, 0.02]), 28); }
++    },
++    pot: (s) => {
++      if(typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('teaService') === 'porcelain') {
++        const clay=plain([.30,.105,.041],{wet:.37}), base=plain([.16,.052,.021],{wet:.22}), band=plain([.49,.21,.07],{wet:.44}), seam=plain([.12,.035,.012],{wet:.25});
++        turned(s,[.02,-.035,0],[[.03,0],[.034,.003],[.043,.009],[.05,.018],[.054,.025],[.055,.03],[.054,.041],[.051,.049],[.048,.055],[.036,.063],[.03,.066],[.026,.067],[.026,.07],[.022,.073],[.012,.076],[.008,.078],[.009,.085],[.009,.088],[0,.09]],clay,28,
++          {paints:[base,band,base,clay,clay,clay,clay,band,clay,clay,seam,band,clay,clay,band,clay,band,clay]});
++        // Stock trajectory, nozzle exit and handle dimensions are unchanged.
++        s.tube([[-.025,-.012,0],[-.05,.004,0],[-.066,.03,0]],.0075,clay,12,true);
++        s.tube(Array.from({length:9},(_,i)=>{const a=-1.2+i/8*2.4;return [.068+Math.cos(a)*.026,Math.sin(a)*.026,0] as V3;}),.005,clay,10);
++        // Bridge the stock handle endpoints to the clay body, within the original bounding box.
++        for(const sign of [-1,1]){
++          s.tube([[.07742,sign*.02423,0],[.066,sign*.023,0],[.056,sign*.021,0]],.0047,clay,10,true);
++        }
++        // Small curved clay panel details stay below the stock widest belly.
++        for(let j=0;j<10;j++){
++          const a=j*Math.PI/5, pt=(u:number,r:number,y:number):V3=>[.02+r*Math.cos(u),-.035+y,r*Math.sin(u)];
++          s.tube([pt(a,.051,.020),pt(a-.10,.0534,.026),pt(a,.054,.039),pt(a+.10,.0534,.026),pt(a,.051,.020)],.00042,band,4);
++        }
++        return;
++      }
++      const clay = dyed([0.2, 0.07, 0.035], { wet: 0.4 }); turned(s, [0.02, -0.035, 0], [[0.03, 0], [0.045, 0.01], [0.055, 0.03], [0.048, 0.055], [0.03, 0.066], [0.026, 0.07], [0.008, 0.078], [0.009, 0.088], [0, 0.09]], clay, 28); s.tube([[-0.025, -0.012, 0], [-0.05, 0.004, 0], [-0.066, 0.03, 0]], 0.0075, clay, 12, true); s.tube(Array.from({ length: 9 }, (_, i) => { const a = -1.2 + i / 8 * 2.4; return [0.068 + Math.cos(a) * 0.026, Math.sin(a) * 0.026, 0] as V3; }), 0.005, clay, 10);
++    },
+     stream: (s) => { s.tube([[0, 0, 0], [0, -1, 0]], 0.0028, TEA, 8); },
+     ...Object.fromEntries([0, 1, 2].map((i) => [`tea ${i}`, (s: Shape): void => { turned(s, [0, 0, 0], [[1, 0], [0, 0.0001]], TEA, 28); }])),
+     spilt: (s) => { turned(s, [0, 0, 0], [[0.055, 0], [0.05, 0.0015], [0, 0.0016]], TEA, 24); },
