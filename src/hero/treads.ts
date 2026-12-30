@@ -89,7 +89,21 @@ export class Treads {
     }
     if (!k) return about;
     // (a stair down begins between him and there: where, by how deep it is there already)
-    if (!this.stands && this.climb < 0.1 && k.h !== null && along > 0.3 && k.h < y - 0.12 && k.h > y - along) { const edge = along - (y - k.h) / PITCH; if (edge < this.speed * BEFORE) this.sees = true; }
+    if (!this.stands && this.climb < 0.1 && k.h !== null && along > 0.3 && k.h < y - 0.12 && k.h > y - along) {
+      const edge = along - (y - k.h) / PITCH;
+      if (edge < this.speed * BEFORE) {
+        // A flying stride can see a beam a metre below and beyond a
+        // rail. Check the way to a distant first tread at knee height.
+        // If both rays are spent, the first step can wait a picture.
+        if (this.climb > -LEVEL && k.h < y - this.low && this.soon === 0) {
+          if (this.rays >= RAYS) return y;
+          this.rays++;
+          const dx = x - this.x, dz = z - this.z, d = Math.hypot(dx, dz);
+          if (this.feels(this.x, this.y + LOW, this.z, dx/d, 0, dz/d, d)) return y;
+        }
+        this.sees = true;
+      }
+    }
     if (k.h === null || Math.abs(k.h - y) < SAME) return y;
     // (once a tread, always one: on a landing, with no ray left to look again, the second tread of the next stair was a crate all at once, and he trod through it)
     if (k.h > y + HIGH + more && !k.stair && !this.same(k)) { const stair = k.h < y + this.upTo(x, z) ? this.flight(x, z, y, k.h) : false; if (!stair) return /* (in the middle of a stair it is no crate either: a tread a finger too high for that was level floor for one picture) */ stair === null || goes > 0.3 ? about : y; }

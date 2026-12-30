@@ -184,6 +184,27 @@ it('running out of a jump or a glide does not carry its downward grade onto the 
   }
 });
 
+it('does not start down towards the light-well beam through a solid rail', async () => {
+  // The west landing has a beam one metre lower on the far side.
+  // At a run the first ray can reach that beam from two metres away.
+  for (const rail of [true, false]) {
+    const place = await yard([box(-3,-.5,0,3,.5,5), floor(-1),
+      ...(rail ? [box(0,.5,0,.05,.55,5)] : [])]);
+    const h = person(), t = onTreads(h, place.phys, () => true);
+    const st: HeroState = { mode: 'move', grounded: true, facing: Math.PI/2,
+      pos: { x: -4, y: 0, z: 0 }, vel: { x: 6, y: 0, z: 0 }, armed: true };
+    for (let i = 0; i < 10; ++i) {
+      st.pos.x += .2;
+      const ground = t.for(1/30, st, true)!;
+      ground(st.pos.x + 2.25, 0, 0);
+      expect(t.rays).toBeLessThanOrEqual(RAYS);
+    }
+    const grade = t.for(1/30, st, true)!.rise!();
+    if (rail) expect(grade).toBe(0);
+    else expect(grade).toBeLessThan(0);
+  }
+});
+
 it('on a lift he stands on its floor, up and down, and takes it for no stair', async () => {
   const hands = new Hands(await yard([floor(0)]), { x: 0, y: 0.05, z: 0 }), h = person(), t = onTreads(h, hands.place.phys, () => !h.lifted); let y = 6;
   for (let i = 0; i < 240; i++) {
