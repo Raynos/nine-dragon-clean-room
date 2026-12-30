@@ -12,6 +12,8 @@ import type { Wear } from './skin';
 /** what the materials read from a head */
 export interface Face {
   head: Head; look: Look; today: Wear; /** how far each eye is closed */ shut: { value: THREE.Vector2 }; /** how far the lips are apart */ mouth: { value: number };
+  /** Skin, eyes and hair share the light of the same body, through every change of head size. */
+  group?: THREE.Group;
   /** a colour over the whole skin (a head in the crowd comes nearer to its body's) */ tint: THREE.Color;
 }
 type Drawn = { object?: THREE.Object3D };
