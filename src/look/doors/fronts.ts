@@ -63,7 +63,24 @@ export function front(s: Shape, o: FrontSet): Swing[] {
 }
 function canopy(s: Shape, r: Dice, w: number, h: number, near: boolean): void {
   const y = h + .28, W = w + .2, d = between(r, .8, 1.25), k = r(); if (k < .5) { const c = dyed(pick(r, CLOTHS), { wet: .8 }), b = r() < .6 ? dye(c, .45) : dyed([.35, .32, .25], { wet: .8 }), m = Math.round(w * 5); cloth(s, (u, v) => [(u - .5) * W * 2, y - (1 - v) * .42 - Math.sin(u * w * 7) ** 2 * .03 * (1 - v), (1 - v) * d], near ? m * 2 : m, near ? 4 : 1, c, { stripes: b }); cloth(s, (u, v) => [(u - .5) * W * 2, y - .42 - (1 - v) * (.16 + Math.abs(Math.sin(u * w * 8)) * .05), d + .008], near ? m * 2 : m, 1, c, { stripes: b }); }
-  else { const c = p('roof-tin', [1.05, 1, .95], { wet: .8, grime: 1 }), n = Math.max(1, Math.round(w)); for (let i = 0; i < n; i++) { const a = -W + 2 * W * i / n - .05, e = -W + 2 * W * (i + 1) / n + .05, q = i % 2 * .014, x = dye(c, between(r, .6, 1.15)), D = d + between(r, -.08, .08); s.quad([a, y - .3 + q, D], [e, y - .3 + q, D], [e, y + q, 0], [a, y + q, 0], x); s.quad([e, y - .312 + q, D], [a, y - .312 + q, D], [a, y - .012 + q, 0], [e, y - .012 + q, 0], dye(x, .5)); } }
+  else {
+    const c = p('roof-tin', [1.05, 1, .95], { wet: .8, grime: 1 }), n = Math.max(1, Math.round(w));
+    for (let i = 0; i < n; i++) {
+      const a = -W + 2 * W * i / n - .05, e = -W + 2 * W * (i + 1) / n + .05, q = i % 2 * .014, x = dye(c, between(r, .6, 1.15)), D = d + between(r, -.08, .08);
+      s.quad([a, y - .3 + q, D], [e, y - .3 + q, D], [e, y + q, 0], [a, y + q, 0], x);
+      s.quad([e, y - .312 + q, D], [a, y - .312 + q, D], [a, y - .012 + q, 0], [e, y - .012 + q, 0], dye(x, .5));
+      // Hang the rigid roof from the lintel. A low strut crossed the lens at
+      // the tea shop. Bolt each tie to its own sheet, including the stagger.
+      const tie = (u: number): void => {
+        const z = D - .04, v = y + q - .3 * z / D;
+        s.tube([[u, y + .32, 0], [u, v, z]], .015, STEEL, 4);
+        if (near) s.quad([u - .034, y + .26, .01], [u + .034, y + .26, .01], [u + .034, y + .38, .01], [u - .034, y + .38, .01], STEEL);
+      };
+      if (i === 0) tie(-W + .05);
+      if (i === n - 1) tie(W - .05);
+    }
+    return;
+  }
   for (const x of [-W + .05, W - .05]) s.tube([[x, y - .75, .02], [x, y - .36, d - .04]], .014, STEEL, 5);
 }
 /** A roller shutter that is down, `w` to each side and `h` high, with its box over it. The wall is at z = 0, it runs .12 behind it */

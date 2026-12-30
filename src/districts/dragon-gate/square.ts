@@ -65,7 +65,16 @@ const CARTS = [[23.4, 93.9, 200, 2], [-17.6, 128.8, 75, 6], [18.9, 134, 290, 5]]
 function stairHouse(b: Block): void {
   const s = b.walls, [x0, x1, z0, z1] = STAIR, y = FLOOR, tile: Paint = { scan: 'tile-white', tint: [.72, .82, .76], wet: .7, grime: .7 }, tin: Paint = { scan: 'roof-tin', tint: [.75, .9, .85], wet: 1, grime: .7 };
   for (const z of [84.67, 93.33]) { s.box([13.5, y, z - .13], [19.4, y + 3.78, z + .13], tile, { skip: 'y' }); for (const x of [14.4, 18.5]) s.box([x - .5, y, z - .48], [x + .5, y + .45, z + .48], KERB, { skip: 'y', bevel: .03 }); }
-  s.box([13, y + 3.78, z0 - 1.5], [20, y + 3.9, z1 + 1.5], tin); s.box([13.1, y + 3.5, z0 - 1.1], [13.3, y + 3.78, z1 + 1.1], IRON); for (const x of [15, 18]) { s.box([x - .06, y + 3.6, 89 - 1.1], [x + .06, y + 3.72, 89 + 1.1], { scan: 'plain', tint: [.9, 1, .92], glow: .7 }); s.lamp({ at: [x, y + 3.3, 89], colour: [.8, 1, .9], power: 34, reach: 8, kind: 'lamp' }); }
+  // When he looks back up the stairs the camera can swing over this roof.
+  // Give the sheet and the deeper fascia their own exact lens stops.
+  const cover = (a: V3, e: V3, paint: Paint): void => {
+    s.box(a, e, paint);
+    const [x, y, z] = a, hx = (e[0] - x) / 2, hy = (e[1] - y) / 2, hz = (e[2] - z) / 2;
+    (s.stems ??= []).push({ x: x + hx, y: y + hy, z: z + hz, hx, hy, hz, yaw: 0 });
+  };
+  cover([13, y + 3.78, z0 - 1.5], [20, y + 3.9, z1 + 1.5], tin);
+  cover([13.1, y + 3.5, z0 - 1.1], [13.3, y + 3.78, z1 + 1.1], IRON);
+  for (const x of [15, 18]) { s.box([x - .06, y + 3.6, 89 - 1.1], [x + .06, y + 3.72, 89 + 1.1], { scan: 'plain', tint: [.9, 1, .92], glow: .7 }); s.lamp({ at: [x, y + 3.3, 89], colour: [.8, 1, .9], power: 34, reach: 8, kind: 'lamp' }); }
   b.draw('rail', [16.5, y, z0 + .05], 0, { seed: 3, wide: 5.8 }); b.draw('rail', [16.5, y, z1 - .05], 0, { seed: 4, wide: 5.8 }); b.draw('rail', [x1 + .02, y, 89], 90, { seed: 5, wide: 6.6 }); b.draw('rail', [x0, y, 87.35], 90, { seed: 6, wide: 3.2 });
 }
 export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rail', [10.2, FLOOR, 103.9], 0, { seed: 7, wide: 1.8 });
