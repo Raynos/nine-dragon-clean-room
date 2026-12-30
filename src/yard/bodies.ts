@@ -87,6 +87,26 @@ export class HeroBody {
     this.room.gap = (palm.x+dir.x*h.t)*nx+(palm.z+dir.z*h.t)*nz-.017;
   };
   private recover = 0;
+  private contact?: Vec;
+  private readonly mark = new Vector3();
+  private lag = 0;
+  /** Keep the first picture of a checked cut at its sound and chip mark.
+   * A 30 Hz picture can otherwise show the point a metre past that mark.
+   * Lose speed on impact and recover the time in the follow-through.
+   * Only this armature yields. The input and damage clocks run freely. */
+  private checkedCut(t: number, wind: number, at: Vec): number {
+    if (this.contact !== at) {
+      this.contact = at;
+      this.lag = Math.min(.045,t-wind);
+    }
+    const age = t - wind - this.lag;
+    if (age < 1e-6) {
+      const { facing, pos:p } = this.st, c = Math.cos(facing), s = Math.sin(facing);
+      const x = at.x-p.x, z = at.z-p.z;
+      this.room.touch = this.mark.set(x*c-z*s,at.y-p.y,x*s+z*c);
+    }
+    return t - (this.lag + .53*age)*(1-smooth(0,.109,age));
+  }
   /** Room on either side while the sword is out, including the return
    * to rest after a draw cut. While walking, only check it if the guard
    * already found something in his way. */
@@ -193,9 +213,11 @@ export class HeroBody {
     st.mode = fighter.down || floored ? 'down' : h.st; st.down = fighter.down ? { t: this.lain, up: Infinity, knee: true } : floored ? { t: floored.t, up: HURT.down - HURT.rise, way: floored.way } : null;
     st.travelling = !fighter.down && !floored && h.st === 'move'; st.load = h.pose;
     st.action = null; st.clip = null;
+    this.room.touch = undefined;
     if (a?.kill) { const name = finisherOf(a.kill.id).hero; st.action = { name, t: setPiece(name, a.t, a.move.wind, a.move.end) }; }
     else if (a) {
-      const u = phaseOf(a.t, a.move.wind, a.move.active, a.move.end, a.late), old = OLD[a.move.id];
+      const t = a.wall ? this.checkedCut(a.t,a.move.wind,a.wall) : a.t;
+      const u = phaseOf(t, a.move.wind, a.move.active, a.move.end, a.late), old = OLD[a.move.id];
       if (old) st.action = { name: old, t: oldClock(u) }; else st.clip = { name: SWORD[a.move.id] ?? (a.move.id in MORE ? a.move.id : 'cut'), u };
     }
     else if (fighter.parrying > 0) st.action = { name: 'parry', t: Math.min(0.28, this.wards) };

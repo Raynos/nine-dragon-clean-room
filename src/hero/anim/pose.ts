@@ -449,7 +449,7 @@ export class Solver {
     room.edge?.(grip,from,blade);
     const { nx, nz, gap } = room;
     const over = (x: number,z: number) => ((grip.x+blade*x)*nx+(grip.z+blade*z)*nz-gap)/blade;
-    if (over(from.x,from.z)<0 && wp[h].x < left-.042 && wp[h].x > .042-right && grip.z < front-.076 && grip.z+blade*from.z < front
+    if (!room.touch && over(from.x,from.z)<0 && wp[h].x < left-.042 && wp[h].x > .042-right && grip.z < front-.076 && grip.z+blade*from.z < front
       && wp[f].z < front-.075 && wp[f].x < left-.067 && wp[f].x > .067-right) return;
     // He draws the hilt towards his right hip when the wall reaches
     // his forearm. Reserve room for the wrist behind the knuckles.
@@ -460,15 +460,26 @@ export class Solver {
     // the direction of the stroke. Closer in, roll the point upwards.
     const give = smooth((front-.84)/.54)*Math.max(0,grip.z+blade*from.z-front);
     grip.z -= give;
-    let z = Math.min((front-grip.z)/blade,from.z);
+    // Bring the palm onto the sphere of possible grips around the chip.
+    // Preserve blade length, knuckle space and elbow reach at a corner.
+    if (room.touch) {
+      const at = _d.copy(room.touch);
+      at.z = Math.min(at.z,front);
+      at.x = clamp(at.x,-right,left);
+      const aim = _b.subVectors(at,grip).normalize();
+      grip.copy(at).addScaledVector(aim,-blade);
+      grip.z = Math.min(grip.z,front-.093);
+      grip.x = clamp(grip.x,.113-right,left-.113);
+    }
+    let z = room.touch ? (_d.z-grip.z)/blade : Math.min((front-grip.z)/blade,from.z);
     const radius = Math.sqrt(Math.max(0,1-z*z));
     const lift = radius-Math.hypot(from.x,from.y);
-    let x = clamp((1-.1*lift)*from.x, (-right-grip.x)/blade,(left-grip.x)/blade);
+    let x = room.touch ? (_d.x-grip.x)/blade : clamp((1-.1*lift)*from.x, (-right-grip.x)/blade,(left-grip.x)/blade);
     const past = over(x,z);
     if (past>0) { x -= nx*past; z -= nz*past; }
     // A descending edge keeps descending along an angled side wall.
     // Only a head-on stop should roll the point back above the wrist.
-    const low = from.y<0 && (z>from.z-1e-5 || (past>0 && grip.z+blade*from.z<front));
+    const low = room.touch ? _d.y<grip.y : from.y<0 && (z>from.z-1e-5 || (past>0 && grip.z+blade*from.z<front));
     const y = Math.sqrt(Math.max(0,1-z*z-x*x)) * (low ? -1 : 1);
     want.setFromUnitVectors(from,_b.set(x,y,z).normalize()).multiply(wq[h]);
     to.copy(this.gripAt.R).applyQuaternion(want).negate().add(grip);
@@ -477,7 +488,7 @@ export class Solver {
     // shoulder before his elbow can fold back on itself.
     const space = Math.hypot(to.x-wp[a].x,to.z-wp[a].z);
     const bend = .224-2.2*Math.max(0,space-.152);
-    to.y -= smooth((pull+give)/.123)*Math.max(0,to.y-wp[a].y+bend)*smooth((wp[a].y+.49-to.y)/.32);
+    if (!room.touch) to.y -= smooth((pull+give)/.123)*Math.max(0,to.y-wp[a].y+bend)*smooth((wp[a].y+.49-to.y)/.32);
     pole.subVectors(wp[f],wp[a]);
     const press = smooth((pull+give)/.19);
     pole.x -= .36*press; pole.y -= .4*press; pole.z -= .58*press;

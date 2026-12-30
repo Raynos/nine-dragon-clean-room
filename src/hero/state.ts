@@ -123,6 +123,8 @@ export interface SwordSpace {
   overLeft: boolean; overRight: boolean; overFront: boolean;
   /** Unit direction and perpendicular distance to a glancing face. */
   nx: number; nz: number; gap: number;
+  /** Point of first contact in the same space as his hands. */
+  touch?: Vec3Like;
   /** Catch a bollard or upright missed by the shoulder feelers. */
   edge?(palm: Vec3Like, dir: Vec3Like, length: number): void;
 }

@@ -89,7 +89,7 @@ export class Fighter {
   reloading = 0;
   charge = 0;
   /** the swing it is in */
-  act: { move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number; /** s the step in takes before the swing's own clock starts */ late: number; hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number; /** this stroke already hit a surface */ checked?: boolean } | null = null;
+  act: { move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number; /** s the step in takes before the swing's own clock starts */ late: number; hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number; /** this stroke already hit a surface */ checked?: boolean; /** where the point met the face ahead */ wall?: Vec } | null = null;
   get paired(): Foe | undefined {
     const a = this.act;
     return a?.kill ?? (a && !a.hit.size ? a.grab : undefined);
@@ -634,6 +634,7 @@ export class Fighter {
     const face = edge(high,across) ?? edge(1.38,across*.5) ?? edge(1.1,0) ?? edge(1.05,0) ?? edge(.96,0);
     if (!face) return;
     a.checked = true;
+    if (move.wide) a.wall = face.at;
     this.fight.emit({ type:'clang', wall:{ ...face, floor:hit.floor ?? 'stone', heavy:!!move.heavy } });
   }
 

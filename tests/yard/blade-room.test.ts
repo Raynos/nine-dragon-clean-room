@@ -63,6 +63,38 @@ it.each([1,2,3])('keeps both cuts and the thrust inside a narrow alley at %i tic
   expect(a.speed).toBeLessThan(72);
 });
 
+// A miss at the kiosk used to send splinters from a metre behind the
+// blade on some 30 Hz runs. Stop at the very first picture carrying
+// each event, including the unfavourable offsets of the combat clock.
+it.each([
+  [1,0,1.61,false], [2,1,.35,false], [3,2,.92,false], [3,1,1.35,true],
+] as const)('shows the point on the fresh cut at %i ticks, offset %i', async (stride,offset,d,heavy) => {
+  const r = await ring({ level:5, boxes:[{ ...box(0,52,-d-.1,6,2,.1), floor:'wood' }] });
+  try {
+    const b = new HeroBody(r.fight, stride===1 ? 'hero' : 'heroPhone');
+    const length = (SWORD.guard+SWORD.blade)*b.body.body.s, grip = b.body.sockets.gripR;
+    const tip = new Vector3(), prior = new Vector3();
+    let strikes = 0, speed = 0;
+    for (let i=-36; i<49; i++) {
+      if (i===0 || (!heavy && i===19)) r.hand.tap(heavy ? 'heavy' : 'attack');
+      r.tick();
+      if ((i+offset)%stride) continue;
+      b.draw(M.tick*stride,r.hero.pos);
+      grip.updateWorldMatrix(true,false);
+      tip.set(0,length,0).applyMatrix4(grip.matrixWorld);
+      if (i>=0) speed = Math.max(speed,tip.distanceTo(prior)/(M.tick*stride));
+      prior.copy(tip);
+      const latest = r.of('clang')[strikes];
+      if (!latest) continue;
+      expect(latest.wall?.floor).toBe('wood');
+      expect(tip.distanceTo(latest.wall!.at)).toBeLessThan(.03);
+      strikes++;
+    }
+    expect(strikes).toBe(heavy ? 1 : 2);
+    expect(speed).toBeLessThan(62);
+  } finally { r.fight.phys.world.free(); }
+});
+
 it('lifts the point on the draw and holds it clear until the return to guard', async () => {
   const a = await passage(.47,3,true);
   expect(a.strikes).toBe(1);
