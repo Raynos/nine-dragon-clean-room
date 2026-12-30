@@ -2,11 +2,39 @@ import { describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 // (what they are cut from needs workers; who stands where does not)
 const views: unknown[] = vi.hoisted(() => []);
-vi.mock('../../src/crowd/view', () => ({ CrowdView: class { group = new THREE.Group(); constructor() { views.push(this); } async make(): Promise<void> {} drew: unknown[] = []; draw(_a: number, _b: number, _c: unknown, who: Iterable<unknown>): void { this.drew = [...who]; } } }));
+vi.mock('../../src/crowd/view', () => ({ CrowdView: class { group = new THREE.Group(); constructor() { views.push(this); } async make(): Promise<void> {} drew: unknown[] = []; draw(_a: number, _b: number, _c: unknown, who: Iterable<unknown>): void { this.drew = [...who]; } stop() { this.drew = []; } } }));
 const { inWay, marketCrowd, passengers } = await import('../../src/one/crowds');
 
 const stage = () => ({ scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), hero: { pos: { x: 0, y: 0.05, z: 3.4 } } }), T = 1 / 60;
 describe('the passengers', () => {
+  it('trades a private smile at the joke and loses it at the name, leaving the bird keeper time to look up', async () => {
+    for (const hz of [24, 60, 90]) {
+      const g = stage(), p = await passengers(g);
+      const advance = (line: string, seconds: number) => {
+        for (let i = 0; i < Math.round(hz * seconds); i++) { p.aisle.hear(line, 1 / hz, 0, g.hero.pos); p.tick(1 / hz); }
+      };
+      const [keeper, porter, buyer] = [p.people[0]!, p.people[6]!, p.people[7]!];
+      advance('fit', .37);
+      expect(porter.expression?.smileL ?? 0).toBe(0);
+      advance('fit', .93);
+      expect(porter.expression?.smileL).toBeGreaterThan(.25);
+      expect(buyer.expression?.smileR).toBeGreaterThan(.16);
+      advance('other', .88);
+      expect(porter.expression?.smileL ?? 0).toBe(0);
+      expect(keeper.gaze).toBe(p.aisle.canary);
+      expect(keeper.expression?.smile).toBeGreaterThan(.1);
+      advance('other', 1.21);
+      expect(keeper.expression?.smile ?? 0).toBe(0);
+      expect(buyer.expression?.browSad).toBeGreaterThan(.19);
+      expect(porter.expression?.jaw).toBeGreaterThan(.025);
+      advance('other', 6);
+      expect(porter.expression).toBeNull();
+      p.back(true);
+      for (const rider of p.people) expect(rider.expression).toBeNull();
+      p.stop();
+    }
+  });
+
   it('tracks the moving bucket with staggered eye and head turns, then gives the hatch cue', async () => {
     const g = stage(), p = await passengers(g);
     const next = (line: string, count: number, spoken = 0) => {

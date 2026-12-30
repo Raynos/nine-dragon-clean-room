@@ -3,13 +3,45 @@
 import { Vector3 } from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import { hash2 } from '../core/rng';
+import type { FacePose } from '../hero/anim/face';
 
 // A number is another seat. Friends and family watch each other too.
 type Target = 'young' | 'pail' | 'tao' | 'sword' | 'chief' | 'bag' | 'window' | number | null;
 /** Ho greets Tao, offers the bucket, Tao answers, the sergeant speaks,
  * and the passengers recognise Tao. */
 export type Glances = readonly [Target, Target, Target, Target, Target];
-interface Rider { who: { kind?: string }; pos: Vec; seat?: number; look: Vec | null; gaze?: Vec | null }
+interface Rider { who: { kind?: string }; pos: Vec; seat?: number; look: Vec | null; gaze?: Vec | null; expression?: FacePose | null }
+
+// Face eases in and out of these. Times start when each rider turns,
+// after the stagger below. Leave long holds to the ordinary idle pose.
+const smile = { smileL: .49, smileR: .20, squint: .24, browUpL: .17 };
+const amused = { smileL: .14, smileR: .31, squint: .14, browUpR: .21 };
+const startled = { browUp: .39, wideEyes: .36, jaw: .09 };
+const worried = { browSad: .41, jaw: .066, wideEyes: .12 };
+const careful = { browSad: .18, press: .32, squint: .08 };
+const listens = { browUpL: .26, browUpR: .13, jaw: .042 };
+const bird = { smile: .27, squint: .11, browUp: .17 };
+function reaction(i: number, cue: number, t: number, canary: boolean): FacePose | null {
+  if (canary) return bird;
+  if (cue === 1 && t < 2.3 && i === 7) return listens;
+  if (cue === 2) {
+    // She checks his response before letting the joke show.
+    if (i === 6 && t > .37 && t < 1.55) return smile;
+    if (i === 7 && t > .78 && t < 1.68) return amused;
+    if (i === 0 && t > .54 && t < 1.57) return careful;
+  }
+  if (cue === 3 && t < .8) {
+    if (i === 6 || i === 11) return startled;
+    if (i === 7 || i === 8) return listens;
+  }
+  if (cue === 4) {
+    // At the name the porter looks back at Tao. The shopper takes longer.
+    if (i === 6 && t < 2.15) return listens;
+    if (i === 7 && t < 3.14) return worried;
+    if ((i === 0 || i === 13) && t < 2.61) return careful;
+  }
+  return null;
+}
 
 export class Aisle {
   readonly young = new Vector3(0, 1.58, 1.9);
@@ -50,6 +82,7 @@ export class Aisle {
     const cue = this.line === 'evening' ? (this.offered && time > 1.38 ? 1 : 0)
       : this.line === 'fit' ? 2 : time > 1.28 + .33 * hash2(i, 53) ? 4 : 3;
     const looksUp = i === 0 && this.quiet && this.since > .55 && this.since < 1.13 && this.canary;
+    p.expression = reaction(i, cue, time, !!looksUp);
     const aim = row[cue], target = looksUp || (typeof aim === 'number' ? this.faces[aim]! : aim ? this[aim] : null);
     if (p.gaze !== target) { p.gaze = target; this.at[i] = .07 + .07 * hash2(i, 26); }
     else if ((this.at[i] -= dt) <= 0) p.look = target;

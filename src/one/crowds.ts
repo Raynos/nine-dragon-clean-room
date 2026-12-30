@@ -33,6 +33,7 @@ const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
 interface Spot { who: StreetVoiceId; child?: boolean; from: readonly [x: number, z: number]; to?: readonly [x: number, z: number]; seat?: number; pose?: Pose; then?: Pose; holds?: readonly Thing[]; face?: number; wears?: Dye }
 class One implements Live {
   gaze?: Vec | null;
+  expression: Live['expression'] = null;
   body?: string;
   readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing: number; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; job: Live['job'] = null; readonly seat?: number;
   pose: Pose | null; holds: readonly Thing[]; own: RGB = hex(0x26231f); wears?: Dye;
@@ -128,7 +129,7 @@ export async function passengers(game: Stage): Promise<Passengers> {
         if (aisle.quiet && p.pose === 'talk') p.pose = 'listen';
         return;
       }
-      p.gaze = null;
+      p.gaze = null; p.expression = null;
       p.look = seen ?? (out ? { x: Math.sign((to ?? from)[0]) * 9, y: 2.4, z: p.pos.z } : i === 0 && gone > 1.4 ? HATCH : gone >= 0 || hash2(i, 3) < 0.7 ? { ...game.hero.pos, y: game.hero.pos.y + 1.45 } : null);
     });
   };

@@ -8,6 +8,7 @@ import { ends } from '../draw/ends';
 import { wornIn } from '../look/light/wet-clothes';
 import type { Vec } from '../core/hook';
 import type { GroundProbe } from '../hero/state';
+import type { FacePose } from '../hero/anim/face';
 import type { GangRole } from '../hero/gang';
 import type { Outfit } from '../hero/garments';
 import type { CreateOptions } from '../hero/hero';
@@ -71,6 +72,8 @@ export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonl
   inHands?(body: Body): void;
   /** The eyes can turn before the head, with both hands still at work. */
   gaze?: Vec | null;
+  /** A reaction to someone else. Absent or null, their pose sets it. */
+  expression?: FacePose | null;
 }
 /** Bodies past six metres have the light shader (lite.ts): five judges saw no loss (22 December). Off only to measure what it saves; set it before anybody is made */
 export const LITE = { on: true };
@@ -355,6 +358,7 @@ export class CrowdView {
     st.pos.x = s.x; st.pos.y = s.y; st.pos.z = s.z; st.facing = s.facing;
     st.vel.x = walks ? s.vx : 0; st.vel.z = walks ? s.vz : 0;
     st.lookAt = a.look; st.stare = a.stare ?? 0; st.gaze = a.gaze ?? (a.stare ? a.look : null); st.action = a.act; st.seat = a.seat;
+    st.face = a.expression ?? null;
     b.serving = !!this.o.player && (!!a.body || a.pose === 'pot' || a.pose === 'bowl');
     b.pose = a.pose ?? null;
     b.job = pace > 2.6 ? (a.job === 'parcel' ? 'parcel' : null) : pace > 0.25 && a.job !== 'carry' && a.job !== 'parcel' ? null : a.job;

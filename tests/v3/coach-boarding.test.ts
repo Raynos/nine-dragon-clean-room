@@ -41,5 +41,13 @@ it('already draws the bag carrier’s close mesh before cutting to Ho', async ()
     // held for a frame while the bag and both sole shadows are visible.
     expect(before.uuid).toBe(first.uuid);
     expect(fitted.mock.calls.map(([body, name]) => [body.who, name])).toEqual(pairs);
+    const [porter] = fitted.mock.calls.find(([, name]) => name === 'porter')!;
+    car.aisle.hear('fit', 1.25, 0, hero.pos);
+    for (let i = 0; i < 10; i++) draw();
+    expect(porter.anim.face.cur.smileL).toBeGreaterThan(.29);
+    car.aisle.hear('other', .54, 0, hero.pos);
+    for (let i = 0; i < 14; i++) draw();
+    expect(porter.anim.face.cur.smileL).toBeLessThan(.04);
+    expect(porter.anim.face.cur.wideEyes).toBeGreaterThan(.28);
   } finally { car.stop(); fitted.mockRestore(); vi.unstubAllGlobals(); }
 }, 30000);
