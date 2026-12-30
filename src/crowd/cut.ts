@@ -25,6 +25,7 @@ import { drawIn, looseTrousers, overSeam } from './loose';
 import { INNER, plainClothes, tiedApron, type Plain } from './near';
 import { hems, worn } from './seams';
 import { keepFeeling } from './feeling';
+import { complexion, skinDetails, stain } from './complexion';
 
 /** who it is: town/tailor.ts's order, and which of the street's looks it is */
 export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** loose trousers over their own (loose.ts): how loose */ loose?: number; /** how deep the skirt's pleats are, 1 as the hero's: a shirt has next to none */ pleats?: number; /** a shirt, blouse or singlet in place of the kit's coat, and an apron tied behind (near.ts) */ plain?: Plain; tied?: boolean; /** what hangs from the belt has the trousers' colour: a jacket and a skirt */ skirted?: boolean; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
@@ -195,8 +196,9 @@ function thin(idx: Uint32Array, pos: Float32Array, parts: readonly (readonly [Ar
 }
 
 export async function make(o: Wanted): Promise<Cast> {
+  const p = resolveParams(o.params, o.seed), tile = complexion(p.age, p.sex, o.variation), atlas = tile < 0 ? null : skinDetails();
   await fewer.ready;
-  const from = performance.now(), m = tailor(o), p = resolveParams(o.params, o.seed), rig = buildRig(p, o.outfit.boots.sole, false);
+  const from = performance.now(), m = tailor(o), rig = buildRig(p, o.outfit.boots.sole, false);
   const body = whole(rig, o, Object.assign(new Geo(), m.head.geo)), { figure } = m, mats = body.mat.map((v) => v * 0.1);
   const how = [[body.nrm, 3, 0.3], [body.col, 4, 0.5], [mats, 1, 2]] as const, all = body.idx;
   body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); /* (single locks go whole: thinned out they are torn, and the mass under them is all that is seen from there) */ const locks = isCut(o.outfit.hair.cut), stays = (v: number): boolean => body.uv1[v * 2] !== INNER && !(locks && body.mat[v] === MAT.hair && body.uv1[v * 2] >= 64);
@@ -208,6 +210,8 @@ export async function make(o: Wanted): Promise<Cast> {
     // (how it moves stays the tailor's; its shape is cut for far off)
     Object.assign(figure, farFigure(rig, o));
   }
+  const map = await atlas;
+  if (map && m.face) m.face = stain(map, tile, m.face, m.head.marks, body);
   keepFeeling(body, m.head.morphs);
   return { key: o.key, body, face: m.face, figure, lidClose: m.head.marks.lidClose ?? 0.8, ms: performance.now() - from };
 }
