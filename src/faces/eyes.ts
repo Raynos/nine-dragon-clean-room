@@ -8,18 +8,22 @@ import { ceiling } from './ceiling';
 
 const { abs, acos, atan, cameraPosition, clamp, dot, float, length, max, mix, modelWorldMatrixInverse, mx_noise_float, normalize, positionLocal, positionView, positionViewDirection, reflect, sin, smoothstep, sqrt, transformNormalToView, uniform, vec3, vec4 } = t;
 
-/** the ring of the iris (m) */
-const IRIS = .0059;
+/** The ring of the iris and anterior radius at the apex (m).
+ *  Mean anterior curvature from https://pubmed.ncbi.nlm.nih.gov/12190779/ */
+const IRIS = .0059, CORNEA = .00787;
 
 /** how finely a thing is cut: close up, at play size, or on a figure seen whole */
 export type Size = 'close' | 'play' | 'far';
 
 function ball(radius: number, size: Size): THREE.BufferGeometry {
-  const g = new THREE.BufferGeometry(), place: number[] = [], index: number[] = [], round = { close: 32, play: 14, far: 9 }[size], deep = { close: 15, play: 8, far: 5 }[size], edge = Math.asin(IRIS / radius);
+  const g = new THREE.BufferGeometry(), place: number[] = [], index: number[] = [], round = { close: 32, play: 14, far: 9 }[size], deep = { close: 15, play: 8, far: 5 }[size];
+  // Add just enough curvature at the pole to fit the cornea of each
+  // head. Both lift and slope go to zero where it meets the sclera.
+  const height = (1 / CORNEA - 1 / radius) * IRIS ** 2 / 3;
   for (let i = 0; i <= deep; i++) {
     const s = i / deep, a = (s * s * .4 + s * .6) * Math.PI * .58;
-    const x = a < edge ? 1 - (a / edge) ** 2 : 0, r = radius + .0006 * x * x * (3 - 2 * x);
-    for (let j = 0; j <= round; j++) { const b = j / round * 2 * Math.PI; place.push(r * Math.sin(a) * Math.cos(b), r * Math.sin(a) * Math.sin(b), r * Math.cos(a)); }
+    const r = radius * Math.sin(a), lift = height * Math.max(0, 1 - (r / IRIS) ** 2) ** 1.5;
+    for (let j = 0; j <= round; j++) { const b = j / round * 2 * Math.PI; place.push(r * Math.cos(b), r * Math.sin(b), radius * Math.cos(a) + lift); }
   }
   for (let i = 0; i < deep; i++) for (let j = 0; j < round; j++) { const a = i * (round + 1) + j, b = a + round + 1; index.push(a, b, a + 1, a + 1, b, b + 1); }
   g.setAttribute('position', new THREE.Float32BufferAttribute(place, 3)); g.setIndex(index); g.computeVertexNormals();
@@ -65,10 +69,18 @@ function material(): THREE.Material {
   const radius = own(.014, (f) => f.head.file.radius / 1000), up = eye(new THREE.Vector3(), (e) => e.up), low = eye(new THREE.Vector3(), (e) => e.low), shut = eye(0, (e) => e.shut), turnBack = eye(new THREE.Matrix4(), (e) => e.back), glint = eye(new THREE.Color(), (e) => e.glint.value);
   const ring = own(new THREE.Vector3(), once((f) => three(f.look.eyes?.ring ?? [.012, .006, .0035]))), tone = own(new THREE.Vector3(), once((f) => three(f.look.eyes?.iris ?? [.062, .027, .011])));
   const m = new EyeMaterial({ roughness: .12, metalness: 0, clearcoat: 1, clearcoatRoughness: .02, ior: 1.38, name: 'head: eye' });
-  const p = positionLocal, n = normalize(p), v = normalize(modelWorldMatrixInverse.mul(vec4(cameraPosition, 1)).xyz.sub(p));
+  const p = positionLocal, v = normalize(modelWorldMatrixInverse.mul(vec4(cameraPosition, 1)).xyz.sub(p));
+  // Differentiate the same cap for both refraction and reflection,
+  // even on a play head whose whole cornea spans three rings.
+  const out = length(p.xy).div(IRIS), cap = max(0, out.mul(out).oneMinus());
+  const bend = float(1 / CORNEA).sub(float(1).div(radius)).mul(sqrt(cap));
+  const base = p.z.sub(bend.mul(cap).mul(IRIS ** 2 / 3));
+  const n = normalize(vec3(p.xy.mul(base.mul(bend).add(1)), base));
+  const seen = normalize(transformNormalToView(n));
+  m.normalNode = m.clearcoatNormalNode = seen;
   const plane = own(.01, (f) => Math.sqrt((f.head.file.radius / 1000) ** 2 - IRIS * IRIS) - .0006);
   const facing = clamp(dot(v, n), 0, 1), inward = normalize(v.mul(.727).add(n.mul(sqrt(facing.mul(facing).oneMinus().mul(-.5285).add(1)).sub(facing.mul(.727))))).negate(), far = max(p.z.sub(plane), 0).div(max(inward.z.negate(), .2)), hit = p.xy.add(inward.xy.mul(far));
-  const out = length(p.xy).div(IRIS), r = length(hit).div(IRIS), a = atan(hit.y, hit.x), round = vec3(sin(a), sin(a.add(1.5708)), 0);
+  const r = length(hit).div(IRIS), a = atan(hit.y, hit.x), round = vec3(sin(a), sin(a.add(1.5708)), 0);
   const fibre = mx_noise_float(round.mul(9).add(vec3(0, 0, r.mul(1.4)))).mul(.6).add(mx_noise_float(round.mul(24).add(vec3(0, 0, r.mul(2.6)))).mul(.55)).mul(.5).add(.5);
   const collar = smoothstep(.62, .46, r).mul(smoothstep(.34, .44, r));
   let iris: N = mix(ring, tone, clamp(fibre.mul(1.25).mul(smoothstep(1.02, .5, r)).add(collar.mul(.35)), 0, 1));
@@ -88,9 +100,9 @@ function material(): THREE.Material {
   m.envMapIntensity = 1.0;
   const room = own(new THREE.Vector4(), (_f, o) => ceiling.seen(o.matrixWorld, (o.userData.eye as Eye).room));
   const brim = own(.74, f => f.look.eyes?.brim ?? (f.look.hat ? .3 : f.look.cap ? .38 : .74));
-  m.ahead = normalize(transformNormalToView(vec3(0, 0, 1))); m.round = normalize(transformNormalToView(n)); m.free = smoothstep(1.25, 1.05, out).mul(smoothstep(0, .0009, top.sub(q.y))).mul(room.w.mul(.78).oneMinus());
+  m.ahead = normalize(transformNormalToView(vec3(0, 0, 1))); m.round = seen; m.free = smoothstep(1.25, 1.05, out).mul(smoothstep(0, .0009, top.sub(q.y))).mul(room.w.mul(.94).oneMinus());
   // the light he looks towards, small and sharp on the wet cornea; an eye without one looks dead
-  const seen = normalize(transformNormalToView(n)), back = reflect(positionViewDirection.negate(), seen);
+  const back = reflect(positionViewDirection.negate(), seen);
   const front = glint.mul(smoothstep(.9955, .9985, dot(back, normalize(vec3(.26, .16, 1)))).add(smoothstep(.93, .99, dot(back, normalize(vec3(-.5, .1, 1)))).mul(.022)));
   // In the car replace the fixed catchlight and most of each point
   // lamp's glint with the filaments actually visible under the brim.
