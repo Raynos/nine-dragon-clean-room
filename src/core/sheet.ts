@@ -10,7 +10,7 @@ export type Device = 'touch' | 'desktop' | 'gamepad';
 export type Gesture = 'tap' | 'hold' | 'slide';
 /** a disc under the thumb; the stick, or past its rim; a drag anywhere else; the disc that comes with something to use;
  *  a corner of the screen; a page of the menu */
-export type ThumbPlace = ThumbAction | 'stick' | 'rim' | 'drag' | 'double' | 'ask' | 'corner-map' | 'corner-menu' | 'menu-bag' | 'menu-character' | 'menu-log' | 'fly';
+export type ThumbPlace = ThumbAction | 'stick' | 'rim' | 'drag' | 'double' | 'ask' | 'corner-map' | 'corner-menu' | 'menu-bag' | 'menu-character' | 'menu-log' | 'menu-camera' | 'fly';
 export interface Way {
   name: string;
   /** only with this in his hand; absent: always */
@@ -28,6 +28,7 @@ export const SHEET: Readonly<Record<WayId, Way>> = {
   walk: { name: 'Walk', keys: ['forward', 'left', 'back', 'right'], pad: 'left', thumb: 'stick' },
   look: { name: 'Look', keys: [], mouse: 'Mouse', pad: 'right', thumb: 'drag' },
   view: { name: 'First or third person', keys: ['view'], pad: 11, thumb: 'double' },
+  photo: { name: 'Take a photograph', keys: ['photo'], pad: 7, held: true, thumb: 'menu-camera' },
   sprint: { name: 'Run', keys: ['dodge'], keyHow: 'hold', pad: 1, padHow: 'hold', thumb: 'rim' },
   jump: { name: 'Jump', keys: ['jump'], pad: 0, thumb: 'jump' },
   glide: { name: 'Umbrella', keys: ['jump'], keyHow: 'hold', pad: 0, padHow: 'hold', thumb: 'jump', thumbHow: 'hold' },
@@ -79,7 +80,7 @@ export function clashes(sheet: Readonly<Record<string, Way>> = SHEET): string[] 
 }
 
 const PAD_NAMES = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'Left stick', 'Right stick', 'Up', 'Down', 'Left', 'Right'];
-const PLACES: Partial<Record<ThumbPlace, string>> = { stick: 'Left thumb', rim: 'Push the stick right out', drag: 'Drag', double: 'Double tap the view', ask: 'Use', 'corner-map': 'Map', 'corner-menu': 'Menu', fly: 'Fly' };
+const PLACES: Partial<Record<ThumbPlace, string>> = { stick: 'Left thumb', rim: 'Push the stick right out', drag: 'Drag', double: 'Double tap the view', ask: 'Use', 'corner-map': 'Map', 'corner-menu': 'Menu', 'menu-camera': 'Menu · Camera', fly: 'Fly' };
 /** What to press, in words: `hold`, and what is written on it. On glass the name of the disc */
 export function press(id: WayId, on: Device, keys: Keys): { hold: boolean; caps: string[] } {
   const w = SHEET[id];

@@ -15,6 +15,7 @@ export const RECORDED: Partial<Record<SfxId, readonly [take: string, lift: numbe
   'cabin-seal': ['door-steel', .3],
   'lantern-paper': ['lantern-paper', 0],
   'wet-snap': ['wet-snap', 1],
+  shutter: ['shutter', 3],
   'kite-red': ['kite-red', 4.6], 'kite-jade': ['kite-jade', 2.1],
   'sky-burst': ['sky-burst', 1.5], 'sky-spark': ['sky-spark', 2.6],
   'sky-red': ['sky-red', 2.0], 'sky-jade': ['sky-jade', 1.3],

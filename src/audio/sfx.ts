@@ -74,6 +74,13 @@ const stairBells = Object.fromEntries([587, 494, 440, 370, 330, 294, 220].map((f
 export const RECIPES: Record<SfxId, Recipe> = {
   ...carriage,
   ...festival,
+  // Little leaf shutter against the eye, then the thumb winds the next frame.
+  shutter: { g: .8, sp: .25, fn: s => {
+    s.noise({ f: 3050, f2: 1270, q: 1.4, dur: .039, peak: .32 });
+    s.ring({ t: .009, f: 423, r: [1, 2.34, 4.15], peak: .12, dur: .065 });
+    s.noise({ t: .038, f: 1930, f2: 4030, q: 1.8, dur: .018, peak: .21 });
+    for (let i = 0; i < 8; i++) s.noise({ t: .207 + .024 * i, f: 3600 - 180 * i, q: 1.35, dur: .013, peak: i === 7 ? .175 : .049 });
+  } },
   // ---- movement
   // The heavy hem catches up after the upper sleeve. Short creases on
   // top of a broad pull, with a fresh spacing and length each time.
