@@ -93,6 +93,7 @@ export class Within {
     o.mmo.within = this.his = roomOf(card); this.irons = o.game.hero.moreHooks; o.game.hero.moreHooks = this.none; this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
     const line = dryingLine(card);
     if (line) {
+      o.audio?.prepare('bath-wave','bath-paper','bath-drip');
       const side = sideOf(card, line.piece) ?? 'middle';
       const wall = made.parts.find(([s]) => s === side)?.[1];
       if (wall) void import('../rooms/darkroom').then(({Darkroom}) => {

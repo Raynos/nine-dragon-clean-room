@@ -37,6 +37,18 @@ afterEach(() => {
 });
 
 describe('audio engine', () => {
+  it('puts the rinse on the low side, lets a world position take precedence and centres the UI', async () => {
+    const { e, ctx } = await freshEngine();
+    const start = ctx.createStereoPanner.bind(ctx);
+    const heard: ReturnType<typeof start>[] = [];
+    ctx.createStereoPanner = () => { const p = start(); heard.push(p); return p; };
+    e.setListener({x:0,y:0,z:0}, {x:0,y:0,z:-1});
+    e.play('bath-wave', {pan:-.26});
+    e.play('bath-paper', {pan:1.1});
+    e.play('bath-drip', {pan:1, pos:{x:-1,y:0,z:0}});
+    e.play('ui_confirm', {pan:.19});
+    expect(heard.map(p => p.pan.value)).toEqual([-.26, 1, -.85]);
+  });
   it('puts the street behind the door, including a peal already travelling across the room', async () => {
     const { e, ctx, run } = await freshEngine();
     const start = ctx.createBiquadFilter.bind(ctx);

@@ -55,18 +55,22 @@ it('sends one ripple out from the lifted sheet and releases the surface on exit'
 
 it('follows actual reversals and the lift once even at high refresh', () => {
   const water = new Developer(new Scene()), tray = new Object3D();
-  const into = vi.fn(), audio = {into} as unknown as AudioEngine;
+  const play = vi.fn(), audio = {play} as unknown as AudioEngine;
   tray.rotation.z = .01;
   water.follow(tray,0,1/120,audio);
-  expect(into).not.toHaveBeenCalled();
+  expect(play).not.toHaveBeenCalled();
   for (const side of [1,-1,1]) {
     tray.rotation.z = side*.075;
     for (let i = 0; i < 48; i++) water.follow(tray,0,1/120,audio);
   }
-  expect(into).toHaveBeenCalledTimes(3);
+  expect(play.mock.calls.map(([id, at]) => [id, at.pan])).toEqual([
+    ['bath-wave',-.26], ['bath-wave',.26], ['bath-wave',-.26],
+  ]);
   tray.rotation.z = 0;
   for (let i = 0; i <= 120; i++) water.follow(tray,i/120,1/120,audio);
-  expect(into).toHaveBeenCalledTimes(4);
-  expect(into).toHaveBeenLastCalledWith('sfx');
+  expect(play.mock.calls.slice(3).map(([id, at]) => [id, at.delay])).toEqual([
+    ['bath-paper',0], ['bath-drip',.162], ['bath-drip',.265],
+  ]);
+  expect(play.mock.calls[4]![1].volume).toBeGreaterThan(play.mock.calls[5]![1].volume);
   water.stop();
 });

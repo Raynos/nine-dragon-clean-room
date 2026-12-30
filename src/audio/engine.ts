@@ -324,7 +324,7 @@ export class AudioEngine {
       const spread = Math.max(0, fin(opts?.spread, rec.sp ?? 0.5));
       const pitch = clamp(fin(opts?.pitch, 1), 0.1, 8) * Math.pow(2, (rand(-1, 1) * spread) / 12);
 
-      let pan = 0;
+      let pan = rec.ui ? 0 : clamp(fin(opts?.pan, 0), -1, 1);
       const volume = gain;
       let lp = 0;
       const pos = opts?.pos;

@@ -43,8 +43,6 @@ const calls = {
   // One bird hopping the length of the perch and answering the sergeant.
   'cage-wings': { noise: [1740, 1, .078], swell: .018, times: [3, 3], gap: .094 },
   'cage-chirp': { level: 1.5, tones: [[2630, 1, .129], [5260, .13, .071]], to: 1.34, swell: .015, times: [2, 2], gap: CANARY_GAP },
-  'bath-wash': { noise: [1260, 1, .214], tones: [[257, .08, .12]], to: .78, swell: .048 },
-  'bath-drop': { tones: [[862, 1, .068], [1668, .34, .035]], noise: [1780, .36, .024], to: 1.83 },
   // A worn leather glove twists on a wire handle. Thin loose steel
   // strikes the rolled rim a little later, twice in quick succession.
   'pail-wire': { noise: [760, .8, .102], tones: [[474, .33, .12], [962, .12, .084]], to: .71, swell: .018 },

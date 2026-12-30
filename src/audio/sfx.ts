@@ -74,6 +74,21 @@ const stairBells = Object.fromEntries([587, 494, 440, 370, 330, 294, 220].map((f
 export const RECIPES: Record<SfxId, Recipe> = {
   ...carriage,
   ...festival,
+  // Offline fallback for the darkroom. The edge of the paper breaks
+  // surface tension before the two separate drops leave its corner.
+  'bath-wave': { g: .28, sp: 1.7, fn: s => {
+    s.noise({ dur: .24, a: .044, peak: .28, f: 1430, f2: 910, q: .7 });
+    s.tone({ dur: .13, a: .024, peak: .019, f: 257, f2: 186 });
+  } },
+  'bath-paper': { g: .24, sp: .5, fn: s => {
+    s.noise({ dur: .178, a: .035, peak: .25, f: 810, f2: 2260, q: .95 });
+    s.noise({ t: .041, dur: .058, peak: .17, f: 3700, f2: 3190, q: 1.4 });
+  } },
+  'bath-drip': { g: .19, sp: 1.3, fn: s => {
+    s.tone({ dur: .068, peak: .21, f: 862, f2: 1577 });
+    s.tone({ dur: .035, peak: .07, f: 1668, f2: 3052 });
+    s.noise({ dur: .024, peak: .084, f: 1780, q: .7 });
+  } },
   // Little leaf shutter against the eye, then the thumb winds the next frame.
   shutter: { g: .8, sp: .25, fn: s => {
     s.noise({ f: 3050, f2: 1270, q: 1.4, dur: .039, peak: .32 });

@@ -8,6 +8,7 @@ export const SFX_IDS = [
   'step_stone', 'step_wet', 'step_wood', 'table_tap', 'pane_tap', 'step_metal', 'step_tile', 'step_dirt', 'jump', 'land', 'land_heavy', 'dodge', 'slide',
   'coat', 'inhale', 'ledge_grip', 'ledge_release', 'umbrella-strain', 'umbrella-rain',
   'umbrella-fold', 'umbrella-belt', 'canvas-give', 'shutter',
+  'bath-wave', 'bath-paper', 'bath-drip',
   'cabin-slide', 'cabin-buffer', 'cabin-seal', 'cabin-truck', 'cabin-rain',
   'cabin-shift', 'cabin-strap', 'cabin-lapel',
   'lantern-catch', 'lantern-bamboo', 'lantern-paper', 'lantern-fan', 'wet-snap',
@@ -51,6 +52,8 @@ export type MusicMood = (typeof MUSIC_MOODS)[number];
 export interface Vec3 { x: number; y: number; z: number }
 
 export interface PlayOpts {
+  /** Stereo placement relative to the screen, for actions in hand. A world position takes precedence. */
+  pan?: number;
   volume?: number;
   pitch?: number;
   /** world position for panning + distance falloff */
