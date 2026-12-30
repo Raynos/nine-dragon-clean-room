@@ -36,6 +36,13 @@ test('what a house shows only from afar is reckoned behind an If', () => {
   const g = new THREE.BoxGeometry(); g.setAttribute('tone', new THREE.BufferAttribute(new Uint8Array(24 * 4), 4, true)); const text = written(new THREE.Mesh(g, cityWalls(Array.from({ length: 200 }, (_, i) => i * 70000), float(1) as never)), 'city'), far = behindIfs(text).filter((q) => q.includes('3700.0')).sort((a, b) => a.length - b.length)[0]!;
   // (the houses as a whole stand behind an If too, that of their kind of wall: this is the innermost)
   expect(text.split('3700.0').length).toBe(far.split('3700.0').length); expect(far.length).toBeLessThan(6000); expect(far).not.toMatch(/dpdx|dpdy|fwidth|textureSample\(/);
+  // Furniture belongs only behind a lit pane large enough to resolve it.
+  // Keep derivatives above the pixel-dependent branch and sample no map there.
+  const rooms = behindIfs(text).filter(q => q.includes('roomDepth')).sort((a, b) => a.length - b.length);
+  expect(rooms.length).toBeGreaterThan(0);
+  expect(rooms[0]).toContain('roomHit');
+  expect(rooms[0]).not.toMatch(/dpdx|dpdy|fwidth|textureSample|discard/);
+  expect(rooms[0]!.length).toBeLessThan(8500);
 });
 test('the haze lies before every material of the houses', () => {
   const pic = (): THREE.CompressedArrayTexture => new THREE.CompressedArrayTexture([{ data: new Uint8Array(16 * SCANS.length), width: 4, height: 4 }] as never, 4, 4, SCANS.length, THREE.RGBA_BPTC_Format), t = new THREE.DataTexture(new Uint8Array(4), 1, 1), dirt = { streaks: t, noise: t }, sky = weather(), haze = vec4(output.rgb.mul(.4242), 1);

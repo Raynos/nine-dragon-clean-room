@@ -8,6 +8,7 @@
 //
 // Cost: arithmetic only, no picture is read. It stands in the place of two older ones, for homes and for back walls, that were both reckoned at every dot.
 import { Fn, If, cos, abs, dot, float, floor, fract, fwidth, hash, max, min, mix, select as pick, smoothstep, step, vec2, vec3, vec4 } from 'three/tsl';
+import { throughGlass } from './tenement';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -78,7 +79,13 @@ export function facade({ no, across, storey, high, tall, own, side, soft, base, 
   // the glass: dark, with the light of the sky in its upper part; frames, bars, or an old blind
   const pane: N = mix(vec3(.022, .028, .036), vec3(.1, .125, .15), smoothstep(y0, y1, high).mul(c(97))), bar: N = max(max(box(k, .32, .35, side), box(k, .65, .68, side)).mul(wide), max(box(k, .485, .515, side), box(high, 1.86, 1.92, soft)).mul(max(shut, balcony))), grid: N = max(lines(k.mul(7), .2), lines(high.div(.5), .1)).mul(barred), blind: N = step(.64, c(211)).mul(step(mix(y0, y1, c(311).mul(.7).add(.1)), high)), cloth: N = list(GAY, c(401)).mul(.55).add(.12).mul(lines(high.div(.07), .34).mul(near).mul(.45).oneMinus());
   // (its reveal lies in the shade: without that a window is a dark sheet stuck on to the wall)
-  const reveal: N = max(box(high, y1.sub(.16), y1.add(.1), soft), box(k, -.1, .06, side)); q = mix(q, mix(mix(pane, cloth, blind.mul(here)), vec3(.16, .14, .12), max(bar, grid.mul(.8))).mul(reveal.mul(.6).oneMinus()), hole);
+  const flat: N = hash(floor(no.div(2)).add(storey.mul(29)).add(own.mul(53)).add(7)).toVar(), l = (n: number): N => fract(flat.mul(n)), awake: N = step(float(.67).add(up.mul(-.03)), flat);
+  const room = throughGlass({ along: no.add(across), high, x0, x1, y0, y1, across, side, soft, hole, lamp: awake, cell });
+  const reveal: N = max(box(high, y1.sub(.16), y1.add(.1), soft), box(k, -.1, .06, side));
+  const polished: N = mix(pane.mul(.52).add(room.reflection), cloth, blind.mul(here));
+  const recess: N = paint.mul(smoothstep(y0.add(.3), y0, high).mul(.45).add(.155));
+  const mounted: N = mix(polished, vec3(.115, .108, .096), max(bar, grid.mul(.8))).mul(reveal.mul(.53).oneMinus());
+  q = mix(q, mix(recess, mounted, room.glass), hole);
   // shutters to both sides of it, their slats and their colour
   const wing: N = max(box(across, x0.sub(.17), x0.sub(.02), side), box(across, x1.add(.02), x1.add(.17), side)).mul(box(high, y0.sub(.03), y1.add(.03), soft)).mul(shut).mul(some), gay: N = list(GAY, h(61)); q = mix(q, gay.mul(up.mul(.5).add(.5)).mul(lines(high.div(.11), .3).mul(.4).oneMinus()).mul(stain.mul(.3).oneMinus()), wing.mul(far.mul(.8).oneMinus()));
   // a balcony: its slab, a rail of bars or a painted parapet, and what hangs over it to dry
@@ -89,10 +96,16 @@ export function facade({ no, across, storey, high, tall, own, side, soft, base, 
   const cools: N = step(.74, c(229)).mul(barred.add(wide)).mul(some), cooler: N = box(across, .52, .8, side).mul(box(high, .3, .76, soft)).mul(cools), drip: N = box(across, .6, .64, side.add(.01)).mul(box(high, -1, .3, soft)).mul(cools); q = mix(q.mul(drip.mul(.4).oneMinus()), vec3(.46, .46, .43).mul(lines(high.div(.09), .4).mul(box(across, .54, .68, side)).mul(.6).oneMinus()).mul(stain.mul(.4).oneMinus()), cooler);
   const hood: N = box(across, x0.sub(.06), x1.add(.06), side).mul(box(high, y1.add(.06), y1.add(.24), soft)).mul(step(.62, h(101))).mul(balcony.oneMinus()).mul(some); q = mix(q, mix(vec3(.3, .33, .32), gay.mul(.8), step(.5, h(103))).mul(lines(across.mul(18), .3).mul(.3).oneMinus()), hood.mul(far.mul(.8).oneMinus()));
   // whose light is on: a flat is two windows wide. Lamps, tubes, a red shrine, a blue screen; a curtain drawn half across, or one of colour
-  const flat: N = hash(floor(no.div(2)).add(storey.mul(29)).add(own.mul(53)).add(7)).toVar(), l = (n: number): N => fract(flat.mul(n)), awake: N = step(float(.67).add(up.mul(-.03)), flat), hue: N = select(l(91).lessThan(.62), mix(vec3(1, .48, .17), vec3(1, .72, .4), l(37)), select(l(91).lessThan(.8), vec3(.62, .86, 1), select(l(91).lessThan(.9), vec3(1, .24, .12), vec3(.5, 1, .74)))), drawn: N = mix(float(1), float(.3), step(l(17).mul(1.6), k)), lamp: N = mix(float(.45), float(1.3), smoothstep(y0, y1, high)), shade: N = mix(vec3(1), list(GAY, l(59)).mul(1.6).add(.25), step(.7, l(43)));
+  const hue: N = select(l(91).lessThan(.62), mix(vec3(1, .48, .17), vec3(1, .72, .4), l(37)), select(l(91).lessThan(.8), vec3(.62, .86, 1), select(l(91).lessThan(.9), vec3(1, .24, .12), vec3(.5, 1, .74)))), drawn: N = mix(float(1), float(.3), step(l(17).mul(1.6), k)), lamp: N = mix(float(.45), float(1.3), smoothstep(y0, y1, high)), shade: N = mix(vec3(1), list(GAY, l(59)).mul(1.6).add(.25), step(.7, l(43)));
   // (close by a curtain hangs in folds, not two alike, and is darker at its hem: a whole window of one glowing colour was a sheet of card. An old blind has its slats)
   const veiled: N = max(step(.7, l(43)), step(l(17).mul(1.6), k)), fold: N = cos(k.mul(l(67).mul(16).add(30)).add(cos(k.mul(9).add(l(71).mul(6))).mul(1.6))).mul(.5).add(.5), folds: N = mix(float(1), fold.mul(.62).add(.38).mul(smoothstep(y0.sub(.1), y0.add(.45), high).mul(.4).add(.6)), veiled.mul(near));
-  const shine: N = hue.mul(shade).mul(drawn).mul(folds).mul(lamp).mul(l(23).mul(l(23)).mul(1.9).add(.35)).mul(hole).mul(max(bar, grid.mul(.8)).oneMinus()).mul(awake).mul(rail.mul(bars).oneMinus()).mul(hung.oneMinus());
+  const paneLight: N = mix(room.light, float(.78), max(veiled, blind)).mul(room.glass.mul(.87).add(.09));
+  const mask: N = max(bar, grid.mul(.8)).oneMinus().mul(rail.mul(bars).oneMinus()).mul(hung.oneMinus());
+  const border: N = max(max(x0.sub(across), across.sub(x1)).mul(2.9), max(y0.sub(high), high.sub(y1)));
+  const bounce: N = smoothstep(.32, -.015, border).mul(hole.oneMinus()).mul(.093).mul(some);
+  const intensity: N = l(23).mul(l(23)).mul(1.9).add(.35).mul(awake);
+  const shine: N = hue.mul(intensity).mul(shade).mul(drawn).mul(folds).mul(lamp)
+    .mul(hole.mul(paneLight).add(bounce)).mul(mask);
   // (from afar: homes that are up lie beside and over each other, four windows by three storeys, and of all windows a third is lit. Three groups of four are amber, one is cool)
   // (all that only where some of it shows: from 200 m on. What it needs is worked out before the question, or the chip would have it in one branch only)
   const shineAfar: N = Fn(() => {
