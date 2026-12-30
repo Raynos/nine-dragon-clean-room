@@ -5,10 +5,45 @@ import { guestsIn } from '../../src/zone/people';
 import type { Zone } from '../../src/zone/open';
 import { streetLife } from '../../src/zone/street-life';
 import { load } from '../../src/zone/supply/cargo';
-import { lines, linesFor, type Goods } from '../../src/zone/supply/timetable';
+import { lines, linesFor, progress, type Goods } from '../../src/zone/supply/timetable';
 import { show } from '../../src/zone/supply/view';
 import { ticket } from '../../src/zone/supply/ledger';
 import { SaveShelf } from './saves/shelf';
+
+test('the Cloud Gardens courier makes room for a traveller at the post and keeps the freight clock', async () => {
+  const line = linesFor('wind'), hand = line.hands[0], visit = new SaveShelf().visit();
+  for (const wall of [-1, 1]) {
+    const scene = new Scene(), pos = { x: 213, y: 412, z: -122.7 };
+    const phys = {
+      cast: (_x: number, _y: number, _z: number, dx: number) => wall * dx > 0 ? { t: .1 } : null,
+      below: (_x: number, y: number) => ({ t: y - 412 }),
+    };
+    const o = { visit, game: { scene, hero: { pos } }, fight: { place: { phys } }, near: () => true } as unknown as Zone;
+    const view = show(o, streetLife(visit), line, hand);
+    await view.ready();
+    const sample = () => [...guestsIn(scene)].flatMap(q => q.now(.05)).find(a => a.who.id === 'supply/pattern')!.pos;
+    let clear = Infinity, fastest = 0;
+    let prev = null;
+    // Includes the return turn and repeated sorting trips to the post.
+    for (let i = 0; i < 760; i++) {
+      const time = i / 20 - line.offset;
+      view.tick(time, .05);
+      const p = sample(), at = progress(line, hand, time).at;
+      clear = Math.min(clear, Math.hypot(p.x - pos.x, p.z - pos.z));
+      expect((p.x - at.x) * wall).toBeLessThan(.001);
+      if (prev) fastest = Math.max(fastest, Math.hypot(p.x - prev.x, p.z - prev.z) * 20);
+      prev = { ...p };
+    }
+    expect(clear).toBeGreaterThan(.77);
+    expect(fastest).toBeLessThan(2.4);
+    pos.y += 3;
+    for (let i = 0; i <= 30; i++) view.tick((760 + i) / 20 - line.offset, .05);
+    const onTime = progress(line, hand, 790 / 20 - line.offset).at;
+    expect(sample().x).toBeCloseTo(onTime.x);
+    expect(sample().z).toBeCloseTo(onTime.z);
+    view.stop();
+  }
+});
 
 test('pass each bowl separately through the East Cliff window above the pavement', async () => {
   const visit = new SaveShelf().visit(), scene = new Scene(), life = streetLife(visit);

@@ -4,6 +4,7 @@ import type { Bend } from '../../crowd/poses';
 import type { Live } from '../../crowd/view';
 import type { RGB } from '../../town/clothes';
 import { stands } from '../city/now';
+import { footing } from '../footing';
 import type { Zone } from '../open';
 import { brings } from '../people';
 import type { Props } from '../stories/props';
@@ -82,14 +83,52 @@ export class Carrier {
     if (id === 'hoist' && z > 173) return x > -217 ? 'rope-street' : 'porters-row';
     return district;
   }
+  private dx = 0;
+  private dz = 0;
+  private fresh = true;
+  /** The load and hands follow the same small detour. Keep the timetable,
+   * including the repeated empty trips to a crowded travel post. */
+  private pass(at: Vec, yaw: number, dt: number): void {
+    const hero = this.o.game.hero?.pos;
+    if (!hero) return;
+    const x = at.x - hero.x, z = at.z - hero.z;
+    const distance = Math.abs(at.y - hero.y) < 1.45 ? Math.hypot(x, z) : Infinity;
+    const reach = this.cart ? 3.75 : 3.05;
+    let wantX = 0, wantZ = 0;
+    if (distance < reach) {
+      const u = Math.cos(yaw), v = -Math.sin(yaw), across = x * u + z * v;
+      // Keep the same side of the walk through the turn at the post.
+      const previous = this.dx * u + this.dz * v;
+      const side = Math.sign(Math.abs(previous) > .08 ? previous : across) || 1;
+      const fade = Math.min(1, (reach - distance) / 1.75);
+      for (const sign of [side, -side]) {
+        const room = (this.cart ? 1.16 : .95) - across * sign;
+        if (room <= 0) break;
+        const offset = sign * Math.min(1.3, room);
+        const y = footing(this.o.fight.place.phys, at, at.x + u * offset, at.z + v * offset);
+        if (y === null || Math.abs(y - at.y) > .12) continue;
+        wantX = u * offset * fade; wantZ = v * offset * fade;
+        break;
+      }
+    }
+    const a = wantX - this.dx, b = wantZ - this.dz;
+    const f = this.fresh ? 1 : Math.min(1, 1.5 * dt / Math.max(.001, Math.hypot(a, b)));
+    this.dx += a * f; this.dz += b * f;
+    this.fresh = false;
+    if (!this.dx && !this.dz) return;
+    const y = footing(this.o.fight.place.phys, at, at.x + this.dx, at.z + this.dz);
+    if (y === null || Math.abs(y - at.y) > .12) { this.dx = this.dz = 0; return; }
+    at.x += this.dx; at.y = y; at.z += this.dz;
+  }
   tick(now: number, dt: number): void {
     const f = progress(this.line, this.run, now), who = this.hand;
+    this.pass(f.at, f.yaw, dt);
     move(who,f.at,f.yaw,dt);
     const near = this.o.near(who.pos,34) && stands(this.owner);
     this.live.length = 0;
     this.loaded.visible = this.empty.visible = false;
     if (this.cart) this.cart.visible = false;
-    if (!near) return;
+    if (!near) { this.fresh = true; return; }
     this.live.push(who);
     who.pose = f.carrying || this.cart ? this.bend : f.walk ? null : (Math.sin(now*.47+who.who.seed)>.61 ? 'over' : 'listen');
     const g = f.back ? this.empty : this.loaded;
