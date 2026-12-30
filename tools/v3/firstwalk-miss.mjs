@@ -148,8 +148,12 @@ export async function miss(controls, mode = 'miss') {
     const escaped = await pause();
     await shot('out');
     if (escaped.y < 249.9 || escaped.hp < 100) throw new Error('Did not regain the square');
-    await turn(8.55, 97);
-    await turn(-8.9, 94.6);
+    // Pass between the tree seat and the map board, then cross the inlay.
+    // At z=97 the keyboard held west into the east carp bench.
+    await turn(8.55, 101.35);
+    await turn(6.15, 101.35);
+    await turn(6.15, 95);
+    await turn(-8.9, 95);
     await turn(-8.9, 86.5);
     await pause();
     await shot('gate');
