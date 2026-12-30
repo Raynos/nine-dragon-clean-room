@@ -1,7 +1,7 @@
 // What stands far behind an open side of the city (row L16, picture 07): two rows of hills with haze between them, and 250 m down the lights
 // of a low city on both banks of a river. It is painted into the sky behind everything, so it costs no draw: about six noises for a dot of sky.
 import { exp2, mx_noise_float } from 'three/tsl';
-import { abs, clamp, dot, exp, float, floor, fract, fwidth, hash, length, log2, max, mix, normalize, smoothstep, sqrt, step, vec2, vec3 } from '../tsl';
+import { abs, clamp, dFdx, dFdy, dot, exp, float, floor, fract, fwidth, hash, length, log2, max, mix, normalize, smoothstep, sqrt, step, vec2, vec3 } from '../tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -44,7 +44,7 @@ export function lowCity(d: N, gone: N, on: N, low: N): N {
  * two ranges outside the farthest harbour lots, then sample the crest and
  * its folds at the bearing of the hit. The old angular hills stood higher
  * every time the player climbed, with skyscrapers floating behind them. */
-export function headlands(air: N, under: N, low: N, d: N, eye: N, lights: N): N {
+export function headlands(air: N, under: N, low: N, d: N, eye: N, lights: N, sun: N): N {
   const flat = max(length(d.xz), .0001), axis = d.xz.div(flat).toVar();
   const grade = d.y.div(flat), along = dot(axis, eye.xz), side = eye.x.mul(axis.y).sub(eye.z.mul(axis.x));
   const px = max(.00045, length(fwidth(d)).mul(.57));
@@ -56,17 +56,27 @@ export function headlands(air: N, under: N, low: N, d: N, eye: N, lights: N): N 
     const shoulder = mx_noise_float(here.mul(4.2).add(seed)) as N;
     const spur = mx_noise_float(here.mul(13.7).add(seed + 5)) as N;
     const crag = mx_noise_float(here.mul(67).add(seed + 9)) as N;
-    const crest = shoulder.add(abs(spur).mul(.47)).add(crag.mul(.089)).mul(relief).add(mean);
-    const delta = crest.sub(height), width = px.mul(distance).add(1.4);
-    // A rib of rock runs diagonally into the valley, pale on its exposed
-    // face. In the thicker air at the foot the ground merges with the city.
-    const fold = mx_noise_float(here.mul(45).add(height.mul(.0043))) as N;
-    const ribs = fold.mul(.14).add(spur.mul(.11)).add(shoulder.mul(.08));
-    const rock = under.mul(vec3(.65, .765, .798)).mul(ribs.add(.79));
-    const mist = smoothstep(-6, 318, delta).mul(.29).add(haze);
-    const slope = mix(rock, low.mul(.82), mist);
-    const land = mix(under.mul(.52), slope, smoothstep(-41, 69, height));
-    const far = mix(land, under.mul(.41), lights.mul(.28));
+    const broad = shoulder.add(abs(spur).mul(.40)).mul(relief).add(mean);
+    const ribs = mx_noise_float(vec3(here.mul(43), height.mul(.0078))) as N;
+    const stony = mx_noise_float(vec3(here.mul(186), height.mul(.042))) as N;
+    const crest = broad.add(crag.mul(24)).add(stony.mul(7));
+    const delta = crest.sub(height), width = px.mul(distance).add(.8);
+    // Measure the fall of the ground per metre along the ridge, independent
+    // of lens, roll and distance. One side of each spur catches the sun.
+    const reliefAt = broad.add(crag.mul(13)).add(ribs.mul(21)).add(stony.mul(2.3));
+    const across = vec2(here.y.negate(), here.x);
+    const arc = vec2(dot(across, dFdx(here)), dot(across, dFdy(here))).mul(radius);
+    const tilt = dot(vec2(dFdx(reliefAt), dFdy(reliefAt)), arc).div(max(.01, dot(arc, arc)));
+    const facing = here.add(across.mul(tilt)).negate();
+    const normal = normalize(vec3(facing.x, .73, facing.y)).toVar('headlandNormal' + seed);
+    const sunlit = max(0, dot(normal, sun));
+    const bare = smoothstep(.34, .83, ribs.add(stony.mul(.51)).add(normal.y.mul(.27)));
+    const tone = mix(vec3(.362, .432, .439), vec3(.553, .519, .492), bare);
+    const rock = under.mul(tone).mul(sunlit.mul(.58).add(.66).add(stony.mul(.18)));
+    const mist = smoothstep(-70, 390, delta).mul(.29).add(haze + .032);
+    const slope = mix(rock, low.mul(.72), mist.min(.87));
+    const land = mix(under.mul(.61), slope, smoothstep(-99, 111, height.add(spur.mul(58))));
+    const far = mix(land, under.mul(.39), lights.mul(.31));
     out = mix(out, far, smoothstep(width.negate(), width, delta));
   }
   return out;

@@ -76,7 +76,7 @@ export class Day {
     const up: N = clamp(d.y, 0, 1), to: N = max(dot(normalize(d), this.way), 0), low: N = exp(up.mul(-3.8)), at: N = d.xz.div(up.add(0.16));
     const bank: N = (mx_noise_float(at.mul(vec2(0.55, 1.3))) as N).add((mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)) as N).mul(0.5)).mul(this.cloud).mul(0.75).mul(smoothstep(0, 0.07, up)).add(1).max(0.2);
     const base: N = mix(this.zenith, this.skyline, low).mul(bank).add(this.strip.mul(exp(up.mul(-19))).mul(to.mul(0.75).add(0.25)).mul(bank).mul(smoothstep(-0.14, 0, d.y)));
-    const hills = headlands(base, this.under, this.skyline, d, cameraPosition, this.far);
+    const hills = headlands(base, this.under, this.skyline, d, cameraPosition, this.far, this.way);
     const sunset = this.glow.mul(pow(to, 6).mul(0.55).add(pow(to, 90).mul(1.6))).mul(low.mul(0.8).add(0.2));
     return harbour(hills.add(sunset), cameraPosition, d, this.way, this.under, this.skyline, this.far, this.tide);
   }

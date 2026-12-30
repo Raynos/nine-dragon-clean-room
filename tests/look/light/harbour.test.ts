@@ -25,6 +25,7 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   expect(shader.includes('waterline')).toBe(true);
   expect(shader.includes('shorePosition')).toBe(true);
   expect(shader.includes('headlandHeight')).toBe(true);
+  expect(shader.includes('headlandNormal')).toBe(true);
   expect(shader.includes('ferryImage')).toBe(true);
   expect(shader.includes('textureSample')).toBe(false);
   // The tiny rooms on top are pumps and lift gear. They used to carry
