@@ -219,6 +219,16 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
     const iris = smoothstep(0.187, 0.211, r).mul(smoothstep(0.467, 0.417, r)).mul(eye);
     const inner = smoothstep(0.35, 0.19, r);
     base = base.add(vec3(0.051, 0.024, 0.007).mul(inner).add(base.mul(rays).mul(smoothstep(0.09, 0.024, fwidth(r)))).mul(iris));
+    // The limbus is curved even on the light head with ten sides to an
+    // eyeball. Warm the corners and shade the white below the upper lid.
+    const width = fwidth(r).mul(.45).add(.008);
+    const white = smoothstep(float(.486).sub(width), width.add(.503), r);
+    const corner = smoothstep(.51, .91, r).add(mottle.mul(.044)).clamp(0, 1);
+    const lid = smoothstep(-.034, .37, uvEye.y).mul(.49).oneMinus();
+    const sclera = mix(vec3(.33, .299, .273), vec3(.206, .132, .117), corner).mul(lid);
+    const border = vec3(.023, .014, .009).mul(rays.mul(.52).add(1));
+    const clear = smoothstep(.149, .057, width).mul(smoothstep(.382, .444, r)).mul(eye);
+    base = mix(base, mix(border, sclera, white), clear);
   }
   base = mix(base, base.mul(skinTint), isSkin);
   let nail: any = float(0);

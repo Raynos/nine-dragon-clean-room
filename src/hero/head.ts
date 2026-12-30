@@ -400,7 +400,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
 
   // ---- eyeballs: the pole looks forward; rings set pupil, iris, the dark ring round it and the white
   for (const sd of ['L', 'R'] as const) {
-    const m0 = g.mark(), bone = id['eye' + sd], c = rig.restPos[bone], rr = R * hk;
+    const bone = id['eye' + sd], c = rig.restPos[bone], rr = R * hk;
     const rings = [0, 0.098, 0.185, 0.203, 0.28, 0.36, 0.451, 0.484, 0.517, 0.578, 0.74, 1.04, 1.5, 2.0], nuE = Math.max(10, Math.round(20 * q));
     const iris = [0.13 + 0.06 * (1 - p.skin), 0.064 + 0.04 * (1 - p.skin), 0.031];
     const ringCol = (a: number, k: number): number[] => {
@@ -416,14 +416,20 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     sk.one(bone);
     const b0 = g.verts;
     rings.forEach((a) => {
+      // Differentiate the corneal bulge. A triangle average would tip
+      // both sides of the iris each time the angular spacing changes.
+      const t = clamp((.56 - a) / .26, 0, 1), bulge = 1 + .045 * ss(.56, .3, a);
+      const normal = a + Math.atan2(.045 * 6 * t * (1 - t), .26 * bulge);
+      const sin = Math.sin(a), cos = Math.cos(a), radius = rr * bulge;
       for (let k = 0; k <= nuE; k++) {
-        const ph = (k / nuE) * Math.PI * 2, bulge = 1 + 0.045 * ss(0.56, 0.3, a); // the cornea stands proud of the ball
-        P.set(Math.sin(a) * Math.cos(ph) * rr * bulge, Math.sin(a) * Math.sin(ph) * rr * bulge, Math.cos(a) * rr * bulge).add(c);
-        g.vert(P, sk, 0, 0, MAT.eye, ringCol(a, k), Math.sin(a) * Math.cos(ph), Math.sin(a) * Math.sin(ph)); lipSide.push(0); lidW.push(0);
+        const ph = (k / nuE) * Math.PI * 2, x = Math.cos(ph), y = Math.sin(ph);
+        P.set(sin * x * radius, sin * y * radius, cos * radius).add(c);
+        const v = g.vert(P, sk, 0, 0, MAT.eye, ringCol(a, k), sin * x, sin * y);
+        g.nrm[3*v] = Math.sin(normal) * x; g.nrm[3*v+1] = Math.sin(normal) * y; g.nrm[3*v+2] = Math.cos(normal);
+        lipSide.push(0); lidW.push(0);
       }
     });
     for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < nuE; k++) { const a = b0 + i * (nuE + 1) + k; g.quad(a, a + nuE + 1, a + nuE + 2, a + 1); }
-    g.smooth(m0);
   }
   // ---- ears: a dished shell standing off the skull, open to the front and side. Rings run from the bowl out to the
   // rolled rim, over it, and back to the head behind. Height off the ear's own plane makes the rim, the groove inside
