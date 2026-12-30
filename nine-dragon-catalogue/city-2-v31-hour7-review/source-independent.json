@@ -1,0 +1,53 @@
+{
+  "lower": {
+    "declared": 630,
+    "matchedGit": 630,
+    "checkedSparseWorkingFileBytes": 575,
+    "matchedSparseWorkingFileBytes": 575,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "middle": {
+    "declared": 629,
+    "matchedGit": 629,
+    "checkedSparseWorkingFileBytes": 574,
+    "matchedSparseWorkingFileBytes": 574,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "upper": {
+    "declared": 620,
+    "matchedGit": 620,
+    "checkedSparseWorkingFileBytes": 565,
+    "matchedSparseWorkingFileBytes": 565,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "white": {
+    "declared": 631,
+    "matchedGit": 631,
+    "checkedSparseWorkingFileBytes": 575,
+    "matchedSparseWorkingFileBytes": 575,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "infra": {
+    "declared": 617,
+    "matchedGit": 617,
+    "checkedSparseWorkingFileBytes": 563,
+    "matchedSparseWorkingFileBytes": 563,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "renderer": {
+    "declared": 624,
+    "matchedGit": 624,
+    "checkedSparseWorkingFileBytes": 570,
+    "matchedSparseWorkingFileBytes": 570,
+    "mismatches": [],
+    "workingMismatches": []
+  },
+  "sourcePin": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+  "globalDeclarationCount": 3751,
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c"
+}

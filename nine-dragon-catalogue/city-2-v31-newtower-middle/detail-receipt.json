@@ -1,0 +1,42 @@
+{
+  "samples": 64,
+  "engine": "Blender 4.3.2 Cycles CPU",
+  "representatives": [
+    {
+      "design": "01-terraced-concrete-sill",
+      "sourceId": 482,
+      "modelSHA256": "ceb7c57223b637228ebbd5c8db991831e41b9c72576ad8e4a1a3b96ad07e4691",
+      "rawInspectionPairSHA256": "48acccb38cc7a6d8d6ca28408b2672cebe231ef419fe4d98fa3fb0817587ce4e"
+    },
+    {
+      "design": "02-paired-cast-coffers",
+      "sourceId": 538,
+      "modelSHA256": "0a2bbd92ef0cce18e7a74b3328a597d2e5c7d056310f010ada592148fa61636c",
+      "rawInspectionPairSHA256": "f609436ac2dbed31447afc1a41d7ed62fd7451aaa457cbf007d3bf1d2d634b0c"
+    },
+    {
+      "design": "03-folded-celadon-panel",
+      "sourceId": 754,
+      "modelSHA256": "abfb756a730529b19ef3fbb7b6652787ba7ff273d6511205f323ca28156a31a7",
+      "rawInspectionPairSHA256": "0fbb45f328453463c1e844fc3637152c2ce0d9ea95be5e930d2c9c3b88448936"
+    },
+    {
+      "design": "04-grooved-ochre-pilaster",
+      "sourceId": 778,
+      "modelSHA256": "ec6706f5237069a176cebf1b3c69fe6ee3edcae5f20b12c4cea20332a51ac389",
+      "rawInspectionPairSHA256": "4167102e628590bf6f365513428d14bf8c7565a80c6440a2950b68915b1b581e"
+    },
+    {
+      "design": "05-recessed-copper-cap",
+      "sourceId": 446,
+      "modelSHA256": "bb34f5a376e40f9485b365909bd30ef7a96213dcec1e564a5623efe4fe7df15d",
+      "rawInspectionPairSHA256": "c45bccd405f21cca0791788276732b05f9da10ca6d0bd4907d679f98cfd7cd4b"
+    }
+  ],
+  "image": "02-newtower-middle-profile-inspection.jpg",
+  "imageSize": [
+    1820,
+    1792
+  ],
+  "scope": "Five local source-geometry before/after profiles, matching source window mask texture proxy and identical light/camera. Some profiles intentionally cropped for visual inspection. Fifth representative rerendered after Golden Mills hold. NOT live game."
+}

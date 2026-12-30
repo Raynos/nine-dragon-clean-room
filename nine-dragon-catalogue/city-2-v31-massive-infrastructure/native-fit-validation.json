@@ -1,0 +1,15 @@
+{
+  "source": {
+    "source": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "groupRows": 34,
+  "exactValidFits": 28,
+  "wrongIdentityRejected": 252,
+  "stockSourceBytesAllVerified": true,
+  "scope": "Fresh source extraction, address/hash guard never edits stock geometry or collision; not installed."
+}

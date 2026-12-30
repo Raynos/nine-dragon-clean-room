@@ -1,0 +1,101 @@
+rank,key,clearPixels,totalPixels,possibleCoverPixels,possibleSkylinePixels,nearCellPixels,nonHorizontalPixels,lensCounts,uniqueRowCount
+1,group:283,112627,112627,0,0,23472,86956,"{'golden/train-bridge': {'clear': 100390, 'total': 100390, 'coverRisk': 0, 'skyline': 0, 'nearCell': 23061, 'wall': 78708}, 'zone/hanging-village': {'clear': 12237, 'total': 12237, 'coverRisk': 0, 'skyline': 0, 'nearCell': 411, 'wall': 8248}}",151
+2,group:2700,80424,80424,0,0,0,80350,"{'golden/mills': {'clear': 29104, 'total': 29104, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 29030}, 'zone/hanging-village': {'clear': 37893, 'total': 37893, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 37893}, 'zone/mill-roofs': {'clear': 13427, 'total': 13427, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 13427}}",215
+3,group:4931,60287,60287,0,0,0,59634,"{'golden/train-bridge': {'clear': 60287, 'total': 60287, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 59634}}",242
+4,group:9,10753,10753,0,0,0,4990,"{'golden/train-bridge': {'clear': 10753, 'total': 10753, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 4990}}",2
+5,group:2664,9058,9058,0,0,0,8597,"{'golden/train-bridge': {'clear': 9058, 'total': 9058, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 8597}}",72
+6,group:8,4806,4806,0,0,0,4716,"{'golden/train-bridge': {'clear': 4806, 'total': 4806, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 4716}}",5
+7,group:5053,4508,4508,0,0,0,3189,"{'golden/train-bridge': {'clear': 4508, 'total': 4508, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 3189}}",17
+8,group:17,3811,3811,0,0,0,2857,"{'golden/train-bridge': {'clear': 3811, 'total': 3811, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 2857}}",2
+9,group:18,3750,3750,0,0,519,2734,"{'golden/train-bridge': {'clear': 3750, 'total': 3750, 'coverRisk': 0, 'skyline': 0, 'nearCell': 519, 'wall': 2734}}",4
+10,group:201,3428,3428,0,0,0,2949,"{'golden/train-bridge': {'clear': 3428, 'total': 3428, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 2949}}",1
+11,group:184,3353,3353,0,0,0,3340,"{'golden/train-bridge': {'clear': 3353, 'total': 3353, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 3340}}",9
+12,group:2634,3162,9264,6102,0,0,9180,"{'golden/train-bridge': {'clear': 3162, 'total': 9264, 'coverRisk': 6102, 'skyline': 0, 'nearCell': 0, 'wall': 9180}}",38
+13,group:2640,2908,2908,0,0,0,2876,"{'golden/train-bridge': {'clear': 2908, 'total': 2908, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 2876}}",24
+14,group:1966,2883,11349,8466,0,11349,11349,"{'zone/west-market': {'clear': 2883, 'total': 11349, 'coverRisk': 8466, 'skyline': 0, 'nearCell': 11349, 'wall': 11349}}",4
+15,group:185,2853,2853,0,0,0,2851,"{'golden/train-bridge': {'clear': 2853, 'total': 2853, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 2851}}",9
+16,group:6833,2826,2826,0,0,0,2297,"{'golden/mills': {'clear': 2070, 'total': 2070, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1615}, 'zone/hanging-village': {'clear': 756, 'total': 756, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 682}}",1
+17,group:187,2534,2534,0,0,0,2304,"{'golden/train-bridge': {'clear': 2534, 'total': 2534, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 2304}}",1
+18,group:2665,2515,2515,0,0,0,2428,"{'golden/train-bridge': {'clear': 2515, 'total': 2515, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 2428}}",59
+19,group:2637,2449,2449,0,0,0,2449,"{'golden/train-bridge': {'clear': 2449, 'total': 2449, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 2449}}",1
+20,group:2682,1988,1988,0,0,0,1633,"{'golden/mills': {'clear': 1190, 'total': 1190, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 835}, 'zone/hanging-village': {'clear': 798, 'total': 798, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 798}}",1
+21,group:2681,1788,1788,0,0,0,1521,"{'golden/mills': {'clear': 674, 'total': 674, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 407}, 'zone/hanging-village': {'clear': 1114, 'total': 1114, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1114}}",1
+22,group:128,1698,1698,0,0,0,1568,"{'golden/train-bridge': {'clear': 1698, 'total': 1698, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1568}}",3
+23,group:2653,1577,1577,0,0,0,1525,"{'zone/mill-roofs': {'clear': 1577, 'total': 1577, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1525}}",2
+24,group:5043,1540,1540,0,0,0,1223,"{'golden/train-bridge': {'clear': 1540, 'total': 1540, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1223}}",33
+25,group:2654,1460,1460,0,0,0,1423,"{'zone/mill-roofs': {'clear': 1460, 'total': 1460, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1423}}",1
+26,group:2655,1328,1328,0,0,0,1285,"{'zone/mill-roofs': {'clear': 1328, 'total': 1328, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1285}}",2
+27,group:2638,1242,1242,0,0,0,1242,"{'golden/train-bridge': {'clear': 1242, 'total': 1242, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1242}}",1
+28,piece:64,1180,1180,0,0,0,1155,"{'golden/train-bridge': {'clear': 1180, 'total': 1180, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1155}}",1
+29,group:2651,1172,1172,0,0,0,1122,"{'zone/mill-roofs': {'clear': 1172, 'total': 1172, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1122}}",1
+30,group:2581,1166,1166,0,0,0,1166,"{'golden/train-bridge': {'clear': 1166, 'total': 1166, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1166}}",2
+31,group:143,1161,1161,0,0,0,718,"{'golden/train-bridge': {'clear': 1161, 'total': 1161, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 718}}",1
+32,piece:65,1115,1115,0,0,0,1095,"{'golden/train-bridge': {'clear': 1115, 'total': 1115, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1095}}",1
+33,piece:43,1093,1093,0,0,0,1064,"{'golden/train-bridge': {'clear': 1093, 'total': 1093, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1064}}",1
+34,piece:66,1083,1083,0,0,0,1066,"{'golden/train-bridge': {'clear': 1083, 'total': 1083, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1066}}",1
+35,piece:44,1052,1052,0,0,0,1027,"{'golden/train-bridge': {'clear': 1052, 'total': 1052, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1027}}",1
+36,group:5044,1014,1014,0,0,0,1003,"{'golden/train-bridge': {'clear': 1014, 'total': 1014, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 1003}}",20
+37,piece:45,1014,1014,0,0,0,987,"{'golden/train-bridge': {'clear': 1014, 'total': 1014, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 987}}",1
+38,piece:67,991,991,0,0,0,991,"{'golden/train-bridge': {'clear': 991, 'total': 991, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 991}}",1
+39,piece:46,984,984,0,0,0,961,"{'golden/train-bridge': {'clear': 984, 'total': 984, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 961}}",1
+40,group:198,977,977,0,0,0,977,"{'golden/train-bridge': {'clear': 977, 'total': 977, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 977}}",5
+41,group:2668,966,966,0,0,0,638,"{'golden/mills': {'clear': 966, 'total': 966, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 638}}",24
+42,group:5062,958,958,0,0,0,685,"{'golden/mills': {'clear': 924, 'total': 924, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 651}, 'zone/hanging-village': {'clear': 34, 'total': 34, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 34}}",14
+43,piece:42,947,947,0,0,0,919,"{'golden/train-bridge': {'clear': 947, 'total': 947, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 919}}",1
+44,piece:68,900,900,0,0,0,900,"{'golden/train-bridge': {'clear': 900, 'total': 900, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 900}}",1
+45,group:2652,824,824,0,0,0,777,"{'zone/mill-roofs': {'clear': 824, 'total': 824, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 777}}",1
+46,group:2636,820,820,0,0,0,751,"{'golden/train-bridge': {'clear': 820, 'total': 820, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 751}}",23
+47,piece:58,816,816,0,0,0,810,"{'golden/train-bridge': {'clear': 816, 'total': 816, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 810}}",1
+48,group:6,781,781,0,0,0,718,"{'zone/hanging-village': {'clear': 781, 'total': 781, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 718}}",5
+49,group:131,739,739,0,0,0,468,"{'golden/train-bridge': {'clear': 739, 'total': 739, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 468}}",1
+50,group:2082,724,724,0,0,0,724,"{'golden/train-bridge': {'clear': 724, 'total': 724, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 724}}",1
+51,group:2639,723,723,0,0,0,723,"{'golden/train-bridge': {'clear': 723, 'total': 723, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 723}}",1
+52,group:2593,653,653,0,0,0,653,"{'golden/train-bridge': {'clear': 653, 'total': 653, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 653}}",1
+53,group:445,628,6628,6000,0,0,3372,"{'golden/train-bridge': {'clear': 628, 'total': 6628, 'coverRisk': 6000, 'skyline': 0, 'nearCell': 0, 'wall': 3372}}",21
+54,group:798,618,618,0,0,0,32,"{'golden/train-bridge': {'clear': 618, 'total': 618, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 32}}",1
+55,group:2081,616,1648,1032,0,0,1550,"{'golden/train-bridge': {'clear': 616, 'total': 616, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 616}, 'zone/hanging-village': {'clear': 0, 'total': 1032, 'coverRisk': 1032, 'skyline': 0, 'nearCell': 0, 'wall': 934}}",1
+56,group:140,572,572,0,0,0,538,"{'golden/train-bridge': {'clear': 572, 'total': 572, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 538}}",2
+57,piece:63,545,545,0,0,0,536,"{'golden/train-bridge': {'clear': 545, 'total': 545, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 536}}",1
+58,group:2160,531,531,0,0,0,531,"{'golden/train-bridge': {'clear': 531, 'total': 531, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 531}}",1
+59,group:863,519,519,0,0,0,206,"{'golden/train-bridge': {'clear': 519, 'total': 519, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 206}}",2
+60,group:2158,514,514,0,0,0,514,"{'golden/train-bridge': {'clear': 514, 'total': 514, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 514}}",1
+61,group:502,514,514,0,0,0,480,"{'golden/train-bridge': {'clear': 514, 'total': 514, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 480}}",2
+62,piece:81,511,511,0,0,0,511,"{'golden/train-bridge': {'clear': 511, 'total': 511, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 511}}",1
+63,piece:41,505,505,0,0,0,489,"{'golden/train-bridge': {'clear': 505, 'total': 505, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 489}}",1
+64,piece:26,493,493,0,0,0,472,"{'golden/train-bridge': {'clear': 493, 'total': 493, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 472}}",1
+65,piece:25,491,491,0,0,0,459,"{'golden/train-bridge': {'clear': 491, 'total': 491, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 459}}",1
+66,group:2586,477,477,0,0,0,477,"{'golden/train-bridge': {'clear': 477, 'total': 477, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 477}}",2
+67,group:2553,466,466,0,0,0,459,"{'golden/train-bridge': {'clear': 466, 'total': 466, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 459}}",3
+68,piece:69,452,452,0,0,0,452,"{'golden/train-bridge': {'clear': 452, 'total': 452, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 452}}",1
+69,group:2159,447,447,0,0,0,447,"{'golden/train-bridge': {'clear': 447, 'total': 447, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 447}}",1
+70,piece:59,447,447,0,0,0,430,"{'golden/train-bridge': {'clear': 447, 'total': 447, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 430}}",1
+71,group:2549,427,427,0,0,0,424,"{'golden/train-bridge': {'clear': 427, 'total': 427, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 424}}",2
+72,piece:24,407,407,0,0,0,376,"{'golden/train-bridge': {'clear': 407, 'total': 407, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 376}}",1
+73,group:189,399,399,0,0,0,376,"{'golden/train-bridge': {'clear': 399, 'total': 399, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 376}}",1
+74,piece:102,399,399,0,0,0,399,"{'golden/train-bridge': {'clear': 399, 'total': 399, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 399}}",1
+75,piece:103,384,384,0,0,0,384,"{'golden/train-bridge': {'clear': 384, 'total': 384, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 384}}",1
+76,piece:47,378,378,0,0,0,363,"{'golden/train-bridge': {'clear': 378, 'total': 378, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 363}}",1
+77,piece:124,373,373,0,0,0,331,"{'golden/train-bridge': {'clear': 373, 'total': 373, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 331}}",1
+78,group:127,371,371,0,0,0,204,"{'golden/train-bridge': {'clear': 371, 'total': 371, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 204}}",1
+79,group:2656,370,370,0,0,0,355,"{'zone/mill-roofs': {'clear': 370, 'total': 370, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 355}}",2
+80,piece:125,360,360,0,0,0,312,"{'golden/train-bridge': {'clear': 360, 'total': 360, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 312}}",1
+81,group:5,355,355,0,0,0,348,"{'zone/hanging-village': {'clear': 355, 'total': 355, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 348}}",4
+82,group:2617,353,3866,3513,0,0,518,"{'golden/mills': {'clear': 353, 'total': 3866, 'coverRisk': 3513, 'skyline': 0, 'nearCell': 0, 'wall': 518}}",7
+83,group:1959,346,346,0,0,0,258,"{'zone/hanging-village': {'clear': 346, 'total': 346, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 258}}",2
+84,group:5045,337,337,0,0,0,327,"{'golden/train-bridge': {'clear': 337, 'total': 337, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 327}}",7
+85,group:862,327,327,0,0,0,91,"{'golden/train-bridge': {'clear': 327, 'total': 327, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 91}}",1
+86,group:861,310,310,0,0,0,93,"{'golden/train-bridge': {'clear': 310, 'total': 310, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 93}}",1
+87,piece:80,308,308,0,0,0,306,"{'golden/train-bridge': {'clear': 308, 'total': 308, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 306}}",1
+88,piece:86,307,307,0,0,0,307,"{'golden/train-bridge': {'clear': 307, 'total': 307, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 307}}",1
+89,piece:23,304,304,0,0,0,272,"{'golden/train-bridge': {'clear': 304, 'total': 304, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 272}}",1
+90,group:2551,303,303,0,0,0,299,"{'golden/train-bridge': {'clear': 303, 'total': 303, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 299}}",2
+91,group:2161,294,294,0,0,0,294,"{'golden/train-bridge': {'clear': 294, 'total': 294, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 294}}",1
+92,group:2680,276,276,0,0,0,248,"{'golden/mills': {'clear': 251, 'total': 251, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 223}, 'zone/hanging-village': {'clear': 25, 'total': 25, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 25}}",1
+93,group:6831,267,267,0,0,0,261,"{'golden/mills': {'clear': 267, 'total': 267, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 261}}",1
+94,piece:38,267,267,0,0,0,253,"{'golden/train-bridge': {'clear': 267, 'total': 267, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 253}}",1
+95,group:2673,263,263,0,0,0,260,"{'zone/hanging-village': {'clear': 263, 'total': 263, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 260}}",8
+96,group:860,260,260,0,0,0,69,"{'golden/train-bridge': {'clear': 260, 'total': 260, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 69}}",1
+97,piece:90,257,257,0,0,0,257,"{'golden/train-bridge': {'clear': 257, 'total': 257, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 257}}",1
+98,group:2591,253,253,0,0,0,253,"{'golden/train-bridge': {'clear': 253, 'total': 253, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 253}}",1
+99,piece:87,252,252,0,0,0,252,"{'golden/train-bridge': {'clear': 252, 'total': 252, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 252}}",1
+100,group:2552,248,248,0,0,0,246,"{'golden/train-bridge': {'clear': 248, 'total': 248, 'coverRisk': 0, 'skyline': 0, 'nearCell': 0, 'wall': 246}}",2

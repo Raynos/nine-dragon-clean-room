@@ -1,0 +1,73 @@
+{
+  "source": {
+    "source": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "uniqueDesigns": 5,
+  "GLBs": 5,
+  "actualRegisterOwnerFaces": 390,
+  "actualRegisteredClosedAddresses": 4169,
+  "matchedOuterClosedAddresses": 2088,
+  "uniqueSourcePieces": 210,
+  "heldGeometryFaces": 35,
+  "designs": {
+    "01-terraced-concrete-sill": {
+      "sourceFaces": 35,
+      "sourceAreaM2": 3383.7914636927126,
+      "changedFaces": 22,
+      "pockets": 38,
+      "pocketAreaM2": 100.15309968644408,
+      "candidateTriangles": 2016
+    },
+    "02-paired-cast-coffers": {
+      "sourceFaces": 35,
+      "sourceAreaM2": 3383.7914636927126,
+      "changedFaces": 22,
+      "pockets": 36,
+      "pocketAreaM2": 182.77333370257173,
+      "candidateTriangles": 2430
+    },
+    "03-folded-celadon-panel": {
+      "sourceFaces": 70,
+      "sourceAreaM2": 6767.582927385426,
+      "changedFaces": 35,
+      "pockets": 52,
+      "pocketAreaM2": 256.9955826244001,
+      "candidateTriangles": 2718
+    },
+    "04-grooved-ochre-pilaster": {
+      "sourceFaces": 35,
+      "sourceAreaM2": 3383.7914636927126,
+      "changedFaces": 20,
+      "pockets": 31,
+      "pocketAreaM2": 168.11310537797732,
+      "candidateTriangles": 1564
+    },
+    "05-recessed-copper-cap": {
+      "sourceFaces": 35,
+      "sourceAreaM2": 3383.7914636927126,
+      "changedFaces": 19,
+      "pockets": 35,
+      "pocketAreaM2": 146.65137370306098,
+      "candidateTriangles": 1830
+    }
+  },
+  "faces": 210,
+  "nominalProtectedTexels": 1146784,
+  "actualProtectedTexels": 1476176,
+  "unionProtectedTexels": 1618075,
+  "changedOpaqueTexels": 431915,
+  "opaqueSurfaceMeters": 4275.38375569379,
+  "nonplanarTrianglesSafe": 4812,
+  "originalOutwardTriangles": 420,
+  "addedOutwardTriangles": 10138,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "sourceMasks": "Nominal Thrown plus same exact actual worker hole / whole fixture bay / walk union. Geometry strictly inward and every nonplanar triangle confined to a proven opaque guard rectangle.",
+  "scope": "Candidate exact existing middle New Tower far face replacement, exact source OBB preserved. GLBs five exemplar models; all fitted face arrays supplied. Requires native renderer mask/Whole admission and live device testing; no gameplay claim."
+}

@@ -1,0 +1,42 @@
+{
+  "variant": "full-relief",
+  "sourceCommit": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "sourceGroups": [
+    8,
+    9,
+    17,
+    18,
+    184
+  ],
+  "sourcePieces": 30,
+  "sourceFragments": 34,
+  "sourceFarAndPhoneRows": 34,
+  "registeredViewOwners": 0,
+  "registeredClosedViews": 0,
+  "registeredFaces": 0,
+  "protectedOwners": [],
+  "protectedPaint80Rows": 0,
+  "targetPlacements": 28,
+  "targetUniqueSourcePieces": 28,
+  "families": {
+    "01-inclined-box-beam-splice-web": 4,
+    "02-longitudinal-fluted-concrete-pier": 6,
+    "03-transverse-transfer-head": 8,
+    "04-segmental-concrete-viaduct-column": 6,
+    "05-stepped-foundation-plinth": 4
+  },
+  "priorStockSourceRayHitsOfFittedRows": 18912,
+  "priorStockSourceRayHitsGroup": 26473,
+  "stockTrianglesReplacement": 336,
+  "candidateTriangles": 10976,
+  "candidateVertices": 32928,
+  "stockVerticesReplacement": 672,
+  "conservativeNativeUnpaddedAddedBytes": 772800,
+  "maxEnvelopeOverrunM": 1.440429687882272e-05,
+  "minVolumeFraction": 0.8422639564592319,
+  "allCandidateClosedManifold": true,
+  "unchangedNativeUpwardFaces": 32,
+  "apertureOwnerIntersection": [],
+  "scope": "Geometry only. OBB-contained, exact source face perimeter and top maintained, source collision and navigation untouched, every registered closed-view owner and paint80 excluded. No live integration or runtime allocation proof."
+}

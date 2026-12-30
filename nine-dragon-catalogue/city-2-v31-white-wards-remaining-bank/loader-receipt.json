@@ -1,0 +1,36 @@
+{
+  "validGLBs": 5,
+  "models": [
+    {
+      "file": "03-tiered-plinth-coffer.glb",
+      "triangles": 162,
+      "vertices": 486,
+      "textureLoaded": true
+    },
+    {
+      "file": "01-podium-shear-buttress.glb",
+      "triangles": 170,
+      "vertices": 510,
+      "textureLoaded": true
+    },
+    {
+      "file": "02-lower-gallery-rebate.glb",
+      "triangles": 52,
+      "vertices": 156,
+      "textureLoaded": true
+    },
+    {
+      "file": "05-sloping-spandrel-return.glb",
+      "triangles": 146,
+      "vertices": 438,
+      "textureLoaded": true
+    },
+    {
+      "file": "04-inset-zigzag-faience.glb",
+      "triangles": 74,
+      "vertices": 222,
+      "textureLoaded": true
+    }
+  ],
+  "scope": "Actual Blender glTF re-import; not installed in game."
+}

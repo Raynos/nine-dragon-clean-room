@@ -1,0 +1,79 @@
+{
+  "cells": {
+    "6,5,6": {
+      "sourceFaces": 45,
+      "stockVertices": 180,
+      "stockTriangles": 90,
+      "candidateVertices": 1940,
+      "candidateTriangles": 3100,
+      "addedTriangleCount": 3010,
+      "estimatedAddedBytes": 71320
+    },
+    "6,6,6": {
+      "sourceFaces": 9,
+      "stockVertices": 36,
+      "stockTriangles": 18,
+      "candidateVertices": 504,
+      "candidateTriangles": 826,
+      "addedTriangleCount": 808,
+      "estimatedAddedBytes": 19056
+    },
+    "5,5,6": {
+      "sourceFaces": 55,
+      "stockVertices": 220,
+      "stockTriangles": 110,
+      "candidateVertices": 1395,
+      "candidateTriangles": 2094,
+      "addedTriangleCount": 1984,
+      "estimatedAddedBytes": 47308
+    },
+    "5,6,6": {
+      "sourceFaces": 11,
+      "stockVertices": 44,
+      "stockTriangles": 22,
+      "candidateVertices": 344,
+      "candidateTriangles": 542,
+      "addedTriangleCount": 520,
+      "estimatedAddedBytes": 12240
+    },
+    "5,5,5": {
+      "sourceFaces": 50,
+      "stockVertices": 200,
+      "stockTriangles": 100,
+      "candidateVertices": 1466,
+      "candidateTriangles": 2276,
+      "addedTriangleCount": 2176,
+      "estimatedAddedBytes": 51432
+    },
+    "5,6,5": {
+      "sourceFaces": 10,
+      "stockVertices": 40,
+      "stockTriangles": 20,
+      "candidateVertices": 180,
+      "candidateTriangles": 260,
+      "addedTriangleCount": 240,
+      "estimatedAddedBytes": 5680
+    },
+    "6,5,5": {
+      "sourceFaces": 25,
+      "stockVertices": 100,
+      "stockTriangles": 50,
+      "candidateVertices": 808,
+      "candidateTriangles": 1258,
+      "addedTriangleCount": 1208,
+      "estimatedAddedBytes": 28656
+    },
+    "6,6,5": {
+      "sourceFaces": 5,
+      "stockVertices": 20,
+      "stockTriangles": 10,
+      "candidateVertices": 132,
+      "candidateTriangles": 202,
+      "addedTriangleCount": 192,
+      "estimatedAddedBytes": 4544
+    }
+  },
+  "totalEstimatedAddedBytes": 240236,
+  "totalAddedTriangles": 10138,
+  "scope": "Conservative native geometry byte estimate, excludes textures/UV/reservation; no Whole capacity integration proof."
+}

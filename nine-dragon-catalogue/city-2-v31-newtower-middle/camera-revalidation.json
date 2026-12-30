@@ -1,0 +1,78 @@
+{
+  "priorPin": "c7cd286cee4e531283634407392ca300b0b25588",
+  "currentPin": "977ced6e4e7b61dfa7da2e5b0990efd216524ace",
+  "camera": {
+    "id": "zone/hanging-village",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "hanging-village/view",
+    "feet": {
+      "x": -175,
+      "y": 358.445,
+      "z": -123.8
+    },
+    "headingDegrees": 29.999999999999996,
+    "requestedPitch": -8,
+    "zoom": 1.35,
+    "actualPitch": -0.13962634015954636,
+    "actualYaw": 3.665191429188092,
+    "eyes": [
+      -177.40234479813813,
+      360.4693534895098,
+      -126.72115743136382
+    ],
+    "target": [
+      -167.49966411072242,
+      357.6858914703085,
+      -109.56921134962872
+    ],
+    "arm": 3.7678014928942054,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "0,5,1",
+      "0,5,2",
+      "1,5,1",
+      "1,5,2"
+    ],
+    "stockSolids": 8224,
+    "fov": 52
+  },
+  "oldFullPoseArchiveSHA256": "2e8acd43acb6ce7163dad68939cfb9502ee337769680d886afe0b0c4d69d2d28",
+  "newFullPoseArchiveSHA256": "2e8acd43acb6ce7163dad68939cfb9502ee337769680d886afe0b0c4d69d2d28",
+  "exactPoseIdentical": true,
+  "source": "Parent current settled native source camera probe; exact pose across both pins, not actual game screenshot.",
+  "goldenMillsCamera": {
+    "id": "golden/mills",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "mill-roofs/gorge",
+    "feet": {
+      "x": 150.45761783788262,
+      "y": 466.25,
+      "z": -153.85963881450775
+    },
+    "headingDegrees": 0,
+    "requestedPitch": 0,
+    "zoom": 1.4,
+    "actualPitch": 0,
+    "actualYaw": 3.141592653589793,
+    "eyes": [
+      149.83761783788262,
+      467.75,
+      -159.87963881450776
+    ],
+    "target": [
+      149.83761783788262,
+      467.75,
+      -139.87963881450776
+    ],
+    "arm": 6.02,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "6,7,1"
+    ],
+    "stockSolids": 87,
+    "fov": 52
+  },
+  "exactGoldenMillsPoseIdentical": true
+}
