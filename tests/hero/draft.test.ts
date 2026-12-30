@@ -52,6 +52,28 @@ it('air moves relative to a sinking canopy, weakens near the top and stops when 
   expect(draftAt(p, null, flow)).toBeNull();
 });
 
+it.each(['hero', 'heroPhone'] as const)('the tail on %s can fill and slacken in a gust without a rigid stop', tier => {
+  const body = create(HIM.params, HIM.seed, tier), st = idleState();
+  st.grounded = false; st.mode = 'dive'; st.pos.y = 285;
+  st.vel.y = -6;
+  const p = body.sim.patches.find(p => p.spec.name === 'scarf')!, end = 3*(p.n-3);
+  let lo = Infinity, hi = 0, last = 0, locked = 0, held = 0;
+  for (let i = 0; i < 90; i++) {
+    st.wind = { x: 1.9 + Math.cos(i*.29), y: 4.5 + 2.8*Math.sin(i*.21), z: -1.7 };
+    st.pos.y -= .2; body.update(1/30, st);
+    if (i < 30) continue;
+    const r = Math.hypot(p.pos[end]-p.goal[end], p.pos[end+1]-p.goal[end+1], p.pos[end+2]-p.goal[end+2]);
+    held = Math.abs(last - r) < .0005 ? held + 1 : 0;
+    locked = Math.max(locked, held); last = r;
+    lo = Math.min(lo, r); hi = Math.max(hi, r);
+  }
+  const why = JSON.stringify({ tier, lo, hi, locked });
+  expect(locked, why).toBeLessThan(8);
+  expect(hi - lo, why).toBeGreaterThan(.038);
+  expect(hi, why).toBeGreaterThan(.72);
+  expect(hi, why).toBeLessThan(1.2);
+});
+
 const dives = (['heroPhone', 'hero'] as const).flatMap(tier => [20, 30, 60].map(rate => ({ tier, rate })));
 it.each(dives)('the cloth remains sewn through a full-speed dive and catch on $tier at $rate Hz', ({ tier, rate }) => {
   const axis = new Vector3(), v = new Vector3();

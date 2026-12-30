@@ -198,6 +198,9 @@ export class Patch {
       const k = slip && !tail ? gain * (.23 + .8 * r / (rows - 1)) : gain;
       const lies = this.laps, h = 1 - Math.pow(1 - Math.max(hold[r] * (1 - .73 * w), 0.3 * lies), part);
       const far0 = reach[r] + (Math.min(reach[r], 0.04) - reach[r]) * lies;
+      // The cloth can lift away from its resting cut when the shoulders
+      // shed a wake. The links to the collar still set its true length.
+      const free = far0 * w * w * (1 - lies);
       // The wake shed by the shoulder travels down the tail. Push
       // across the warp, leaving the length and body constraints intact.
       const gust = w ? w * Math.sin(flutter - r * 4.6 / (rows - 1)) * dt * (.52 + .24 * slip) : 0;
@@ -211,9 +214,15 @@ export class Patch {
         vx += (rx * along + N[i] * dn * (1 - along)) * k; vy += (ry * along + N[i + 1] * dn * (1 - along)) * k; vz += (rz * along + N[i + 2] * dn * (1 - along)) * k;
         O[i] = P[i]; O[i + 1] = P[i + 1]; O[i + 2] = P[i + 2];
         P[i] += vx * keep + (G[i] - P[i]) * h; P[i + 1] += vy * keep + g + (G[i + 1] - P[i + 1]) * h; P[i + 2] += vz * keep + (G[i + 2] - P[i + 2]) * h;
-        // never further from its cut than the row allows. Done first, so the body and the cloth's own length have the last word.
+        // The resistance to folding back grows quadratically, leaving
+        // the wind room to move the tip. Scale the impulse with dt².
         const dx = P[i] - G[i], dy = P[i + 1] - G[i + 1], dz = P[i + 2] - G[i + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz);
-        if (d > far0) { const s = far0 / d; P[i] = G[i] + dx * s; P[i + 1] = G[i + 1] + dy * s; P[i + 2] = G[i + 2] + dz * s; }
+        if (d > far0) {
+          const excess = d - far0;
+          const give = free > 0 ? Math.min(.58 * free, excess / (1 + .46 * part * part * excess / free)) : 0;
+          const s = (far0 + give) / d;
+          P[i] = G[i] + dx * s; P[i + 1] = G[i + 1] + dy * s; P[i + 2] = G[i + 2] + dz * s;
+        }
         if (ahead) { const f = (P[i] - G[i]) * fx + (P[i + 2] - G[i + 2]) * fz - ahead[r]; if (f > 0) { P[i] -= fx * f; P[i + 2] -= fz * f; } }
       }
     }
