@@ -203,8 +203,11 @@ function groundFloor(s: Shape, h: House, u: Upper, all: readonly House[]): void 
   if (through) { for (const b of h.bays) if (b.kind === 'free') s.box([b.x0, y, -.3], [b.x1, h.ground, 0], u.lower, { skip: 'Y' }); const x = W / 2, z = (Z - D) / 2; s.tube([[x, y, z], [x, y - .3, z]], .014, IRON, 5); s.tube([[x, y - .42, z], [x, y - .3, z]], .2, { scan: 'metal-green', tint: [.8, .9, .85], grime: .7 }, 10, true); s.tube([[x, y - .47, z], [x, y - .42, z]], .1, { scan: 'plain', tint: [1, .8, .5], glow: .9 }, 8, true); s.lamp({ at: [x, y - .6, z], colour: WARM, power: 26, reach: 10, kind: 'lamp' }); }
   for (const [x, z] of postsOf(h, all)) { const p = POST / 2; s.box([x - p, h.low, z - p], [x + p, y, z + p], stone, { bevel: .03, skip: 'yY' }); s.box([x - p - .05, h.low, z - p - .05], [x + p + .05, base + .22, z + p + .05], SLAB, { bevel: .02, skip: 'y' }); s.box([x - p - .06, y - .18, z - p - .06], [x + p + .06, y, z + p + .06], stone, { skip: 'Y' }); }
 }
-function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h]): Roof {
-  const roof: Roof = { front: h.front.id, at: [h.at[0], h.top, h.at[2]], turn: h.turn, wide: h.wide, deep: h.deep, y: h.top, edge: .45, shed: null }, r = dice(h.seed + 21), W = h.wide, roofed = (x0: number, x1: number, y: number, z: number): void => s.box([x0 - .1, y, 0], [x1 + .1, y + .06, z + .22], TIN, { skip: 'z' });
+function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h], rooms?: Turned[]): Roof {
+  const roof: Roof = { front: h.front.id, at: [h.at[0], h.top, h.at[2]], turn: h.turn, wide: h.wide, deep: h.deep, y: h.top, edge: .45, shed: null }, r = dice(h.seed + 21), W = h.wide, roofed = (x0: number, x1: number, y: number, z: number): void => {
+    s.box([x0 - .1, y, 0], [x1 + .1, y + .06, z + .22], TIN, { skip: 'z' });
+    rooms?.push(boxOf(h, x0 - .1, x1 + .1, y, y + .06, 0, z + .22));
+  };
   s.at(h.at, h.turn, () => {
     // the body: sides, back and roof. What stands higher than its neighbour shows them
     s.box([0, h.front.corner ? h.ground : h.low, -h.deep], [W, h.top, 0], u.paint, { skip: (h.front.doors.some((q) => q.through) ? 'yzZ' : 'yZ') + (h.front.lid === false ? 'Y' : '') + (h.front.sides === false ? 'xX' : '') });
@@ -223,7 +226,9 @@ function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h]): R
     s.box([0, h.ground - .12, 0], [W, h.ground + .1, .2], SLAB, { skip: 'z' });
     for (const f of u.storeys) {
       wallWith(s, [0, f.y, W, f.y + f.tall], f.holes.map((q): Hole => [q.x, q.y, q.x + q.w, q.y + q.h]), u.paint, .16); for (const q of f.holes) { windowIn(s, q); s.box([q.x - .08, q.y - .09, 0], [q.x + q.w + .08, q.y, .11], SLAB, { skip: 'z' }); }
-      for (const q of f.rooms) { s.box([q.x0, q.y0, 0], [q.x1, q.y1, q.out], q.paint, { skip: 'z' }); roofed(q.x0, q.x1, q.y1, q.out); for (const o of q.holes) windowIn(s, o); }
+      for (const q of f.rooms) {
+        rooms?.push(boxOf(h, q.x0, q.x1, q.y0, q.y1, 0, q.out));
+        s.box([q.x0, q.y0, 0], [q.x1, q.y1, q.out], q.paint, { skip: 'z' }); roofed(q.x0, q.x1, q.y1, q.out); for (const o of q.holes) windowIn(s, o); }
     }
     // pipes and wires from the roof to the shops, and the edge of the roof
     for (let i = 0, n = 1 + Math.floor(r() * 2.5); i < n; i++) { const x = r() < .5 ? .14 + i * .15 : W - .14 - i * .15; s.tube([[x, h.ground + .1, .08], [x, h.top - r() * 1.5, .08]], .035 + r() * .035, IRON, 5); }
@@ -238,11 +243,11 @@ function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h]): R
 /** The upper floors of a street's house on any wall, for a tower that rises over a street: windows with rooms, curtains and people, balconies, cages, washing,
  *  coolers, rooms hung out, pipes and the roof's edge. `left` and `right` as somebody sees them who stands before the wall; `from` and `top` are heights.
  *  `reach`: how far it may stand out over the way, 1.25 m at most. Long walls are cut into houses 5 to 8.5 m wide. Says what stands in the way of light. */
-export function facade(b: Block, o: { left: readonly [number, number]; right: readonly [number, number]; from: number; top: number; seed: number; reach?: number; /** somebody walks on its roof: neither tank, aerial nor shed up there */ bare?: boolean; /** from there to there (heights) nothing is hung on it: a gallery runs along it */ clear?: readonly [number, number] }): Turned[] {
+export function facade(b: Block, o: { left: readonly [number, number]; right: readonly [number, number]; from: number; top: number; seed: number; reach?: number; /** somebody walks on its roof: neither tank, aerial nor shed up there */ bare?: boolean; /** from there to there (heights) nothing is hung on it: a gallery runs along it */ clear?: readonly [number, number]; /** volumes and lids of the projecting rooms, where a runner can reach them */ rooms?: Turned[] }): Turned[] {
   const front: Front = { id: `facade ${o.seed}`, left: o.left, right: o.right, foot: [o.from, o.from], top: o.top, deep: 2.6, doors: [], ...(o.bare && { walked: true as const }) }, long = longOf(front), n = Math.max(1, Math.round(long / 6.8)), t = turnOf(front) * Math.PI / 180, out: Turned[] = [];
   for (let i = 0; i < n; i++) {
     const seed = o.seed * 97 + i * 101, d = dice(seed), x = long * i / n, top = i ? o.top - d() * Math.min(1.4, (o.top - o.from) * .15) : o.top, floors = Math.max(1, Math.round((top - o.from) / (2.75 + d() * .4))), h: House = { front, at: [o.left[0] + Math.cos(t) * x, 0, o.left[1] - Math.sin(t) * x], turn: turnOf(front), wide: long / n, low: o.from, ground: o.from, top, deep: 2.6, storey: (top - o.from) / floors, floors, bays: [], room: 9, over: 2 * ((o.reach ?? 1.25) + 1), seed }, hung: Hung[] = [], u = upper(h, hung); if (o.bare && ['cistern', 'aerial'].includes(hung.at(-1)?.part ?? '')) hung.pop();
-    drawHouse(b.walls, h, u); for (const q of hung) if (!o.clear || q.at[1] < o.clear[0] || q.at[1] > o.clear[1]) b.hang(q.part as PartName, q.at, q.turn, q.ask); out.push(solidsOf(h, u)[1]!);
+    drawHouse(b.walls, h, u, undefined, o.rooms); for (const q of hung) if (!o.clear || q.at[1] < o.clear[0] || q.at[1] > o.clear[1]) b.hang(q.part as PartName, q.at, q.turn, q.ask); out.push(solidsOf(h, u)[1]!);
   }
   return out;
 }
