@@ -2,6 +2,7 @@
 // where it meets a man, and dust under a hard step. The blur is the colour of the blade. Only hot filings shine.
 import * as THREE from 'three/webgpu';
 import { attribute, float, smoothstep, uv } from 'three/tsl';
+import type { WallStrike } from '../combat/events';
 import type { Vec } from '../core/hook';
 import type { Deck } from '../move/deck';
 import { sends } from './sends';
@@ -46,7 +47,7 @@ export class SteelBlur {
   }
 }
 
-type Kind = 'spark' | 'blood' | 'dust' | 'spray';
+type Kind = 'spark' | 'blood' | 'dust' | 'spray' | 'chip' | 'score';
 type Roof = Pick<Deck, 'pose' | 'hx' | 'hz' | 'y'>;
 interface Bit { kind: Kind; p: THREE.Vector3; v: THREE.Vector3; t: number; span: number; size: number; floor: number; down: boolean; roof?: Roof; hue: THREE.Color }
 const HUES: Record<Kind, THREE.Color[]> = {
@@ -54,9 +55,15 @@ const HUES: Record<Kind, THREE.Color[]> = {
   blood: [new THREE.Color(0x5c0508), new THREE.Color(0x3d0306), new THREE.Color(0x74090c)],
   dust: [new THREE.Color(0x8d8175)],
   spray: [new THREE.Color(0xd8e6fc), new THREE.Color(0x8eabcb), new THREE.Color(0xf1cfa6)],
+  chip: [new THREE.Color(0xbab4a7), new THREE.Color(0x756f6a)],
+  score: [new THREE.Color(0x251f1a)],
+};
+const FRESH = {
+  metal: new THREE.Color(0xced7e0), dirt: new THREE.Color(0x795c44), wood: new THREE.Color(0xc29868),
+  stone: new THREE.Color(0xa9a099), tile: new THREE.Color(0xedcfb1), wet: new THREE.Color(0x8eabcb),
 };
 const MAX = 260, G = 9.81, LIFT = .008;
-/** Sparks, blood, spray and dust share one mesh. Blood stays a while as a stain. */
+/** Fragments, stains and cut marks all share one mesh and one limit. */
 export class Bits {
   readonly mesh: THREE.InstancedMesh;
   private readonly all: Bit[] = [];
@@ -74,7 +81,7 @@ export class Bits {
     this.mesh = new THREE.InstancedMesh(g, mat, MAX); this.mesh.frustumCulled = false; this.mesh.count = 0;
   }
   private dice(a: number, b: number): number { this.seed = (this.seed * 16807) % 2147483647; return a + (b - a) * (this.seed / 2147483647); }
-  private add(kind: Kind, at: Vec, vx: number, vy: number, vz: number, span: number, size: number, floor: number, roof?: Roof): void {
+  private add(kind: Kind, at: Vec, vx: number, vy: number, vz: number, span: number, size: number, floor: number, roof?: Roof, hue?: THREE.Color): void {
     if (this.all.length >= MAX) this.all.shift();
     const p = new THREE.Vector3(at.x, at.y, at.z), v = new THREE.Vector3(vx, vy, vz), hues = HUES[kind];
     // The spray inherits the car's motion. Integrate it relative to the
@@ -85,7 +92,33 @@ export class Bits {
       p.set(at.x - x, at.y - y, at.z - z).applyQuaternion(this.mount);
       v.applyQuaternion(this.mount);
     }
-    this.all.push({ kind, p, v, t: 0, span, size, floor: roof?.y ?? floor, down: false, roof, hue: hues[this.seed % hues.length] });
+    this.all.push({ kind, p, v, t: 0, span, size, floor: roof?.y ?? floor, down: false, roof, hue: hue ?? hues[this.seed % hues.length] });
+  }
+  /** What breaks away from a wall. The cut is a dark groove with a
+   * shorter rim of freshly exposed material. Return the flash strength. */
+  scrape({ at, normal, floor, heavy }: WallStrike, ground: number, score: boolean, roof?: Roof): number {
+    const { x, z } = normal, metal = floor === 'metal', wet = floor === 'wet';
+    const hot = metal ? 9 : floor === 'stone' ? 2 : 0;
+    const n = (metal ? 11 : 7) + (heavy ? 4 : 0);
+    for (let i=0; i<n; i++) {
+      const kind = i < hot ? 'spark' : wet ? 'spray' : 'chip';
+      const k = (heavy ? 1.24 : 1) * (i < hot ? 1.85 : 1);
+      const back = this.dice(.45,2.2)*k, along = this.dice(-1.7,1.7)*k;
+      const up = this.dice(-1.2,1.9)*k + back*normal.y;
+      const span = kind === 'spark' ? this.dice(.075,.17) : this.dice(.31,.71);
+      this.add(kind, at, x*back + z*along, up, z*back - x*along, span, this.dice(.006,.015), ground, roof,
+        kind === 'chip' && (floor !== 'stone' || i%2) ? FRESH[floor] : undefined);
+    }
+    if (score) {
+      const length = this.dice(.125,.163) * (heavy ? 1.14 : 1);
+      const p = { x:at.x + x*.002, y:at.y, z:at.z + z*.002 };
+      const line = (len: number, width: number, hue?: THREE.Color) =>
+        this.add('score', p, z*len, .19*len, -x*len, 35, width, ground, undefined, hue);
+      line(length,.009);
+      p.y += .005;
+      line(length*.8,.004,FRESH[floor]);
+    }
+    return (metal ? .52 : hot ? .14 : 0) * (heavy ? 1.33 : 1);
   }
   /** Hot filings along the edge either side of the contact. A few
    *  deflect steeply down and can skip off the floor before cooling. */
@@ -141,7 +174,7 @@ export class Bits {
       const b = all[i];
       b.t += dt;
       if (b.t > b.span) { all.splice(i, 1); continue; }
-      if (b.down) continue;
+      if (b.down || b.kind === 'score') continue;
       if (b.kind === 'dust') { const drag = Math.exp(-3 * dt); b.p.addScaledVector(b.v, (1 - drag) / 3); b.v.multiplyScalar(drag); continue; }
       // Solve the instant of impact rather than advancing to the next
       // picture, which moved a mark a hand's breadth at phone frame rates.
@@ -173,7 +206,9 @@ export class Bits {
     all.forEach((b, i) => {
       const u = b.t / b.span, speed = b.v.length();
       q.setFromUnitVectors(axis, b.down ? dir.set(b.v.x, 0, b.v.z).normalize() : speed > 0.01 && b.kind !== 'dust' ? dir.copy(b.v).multiplyScalar(1 / speed) : axis);
-      if (b.down) sc.set(b.size * 1.5, .003, b.size * (1.9 + .32 * Math.hypot(b.v.x, b.v.z))); else if (b.kind === 'dust') sc.setScalar(b.size * (1 + 2.2 * u)); else sc.set(b.size, b.size, b.size + speed * (b.kind === 'spark' ? 0.022 : 0.012));
+      // On the wall v is the length and direction of the groove.
+      if (b.kind === 'score') sc.set(b.size, b.size, speed);
+      else if (b.down) sc.set(b.size * 1.5, .003, b.size * (1.9 + .32 * Math.hypot(b.v.x, b.v.z))); else if (b.kind === 'dust') sc.setScalar(b.size * (1 + 2.2 * u)); else sc.set(b.size, b.size, b.size + speed * (b.kind === 'spark' ? 0.022 : 0.012));
       world.copy(b.p);
       if (b.roof) {
         const { x, y, z, rot } = b.roof.pose;
@@ -187,6 +222,8 @@ export class Bits {
       if (b.kind === 'spark') {
         const heat = 1 - u;
         this.tint.setXYZW(i, c.r * (1 + 1.5 * heat), c.g * 2.4 * heat * heat, c.b * 2.3 * heat ** 4, 1 - u * u);
+      } else if (b.kind === 'score') {
+        this.tint.setXYZW(i, c.r, c.g, c.b, Math.min(.77, 5*(1-u)));
       } else if (b.kind === 'spray') {
         const a = b.down ? .45 * Math.max(0, (b.span - b.t) / .075) : .71 - u * .28;
         this.tint.setXYZW(i, c.r, c.g, c.b, a);

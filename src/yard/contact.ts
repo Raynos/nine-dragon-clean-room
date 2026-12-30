@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Footfall } from '../audio/body-sounds';
 import type { Vec } from '../core/hook';
 import type { Fight } from '../combat/fight';
+import type { WallStrike } from '../combat/events';
 import { cuts, type Reaction } from '../combat/hurt';
 import { struckSurface } from '../combat/impact';
 import { Deck } from '../move/deck';
@@ -14,6 +15,20 @@ import { Flying } from './flying';
 
 /** Duration in seconds, reach in metres and peak in candela. */
 const GLOW = .098, FAR = 4.5, BRIGHT = 3.8;
+
+/** Only cut a groove if both ends would land on the same fixed face.
+ * Moving cars, cloth, thin edges and gaps still throw fragments. */
+function roomForCut(phys: Fight['phys'], { at, normal, floor }: WallStrike): boolean {
+  if (floor === 'wet' || floor === 'dirt' || Math.abs(normal.y) > .001) return false;
+  const { x, z } = normal;
+  if (x*x+z*z < .999) return false;
+  const end = (s: number) => {
+    const hit = phys.cast(at.x + .03*x + s*z, at.y + s*.19, at.z + .03*z - s*x, -x, 0, -z, .04);
+    return hit && Math.abs(hit.t-.03) < .002 && hit.canvas == null ? hit.collider : null;
+  };
+  const start = end(-.098);
+  return !!start?.parent()?.isFixed() && start === end(.098);
+}
 
 export class Contact {
   readonly group = new THREE.Group();
@@ -77,8 +92,13 @@ export class Contact {
         // A guard calls out the clang just before the actual hit. Keep
         // the estimate only if no better contact arrives in this picture.
         case 'clang': {
-          const s = Math.sin(hero.facing), c = Math.cos(hero.facing);
           const roof = this.deck?.on(me) ? this.deck : undefined;
+          if (e.wall) {
+            const k = bits.scrape(e.wall, me.y, roomForCut(fight.phys, e.wall), roof);
+            if (k) this.flash(e.wall.at, k);
+            break;
+          }
+          const s = Math.sin(hero.facing), c = Math.cos(hero.facing);
           this.clang = { at: { x: me.x + s * .8, y: me.y + 1.2, z: me.z + c * .8 }, dx: -s, dz: -c, floor: me.y, roof };
           break;
         }

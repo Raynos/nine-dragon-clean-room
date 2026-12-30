@@ -7,6 +7,7 @@ import { turn } from '../../src/core/physics';
 import type { Ride } from '../../src/core/rides';
 import { Deck } from '../../src/move/deck';
 import { Contact } from '../../src/yard/contact';
+import { box } from '../bot';
 import { ring } from '../combat/ring';
 
 async function stage() {
@@ -178,4 +179,52 @@ it('a single stopped cut produces one shower at the weapon and an identical puls
     return value;
   };
   expect(await sample(30)).toBeCloseTo(await sample(120), 4);
+});
+
+it.each(['wood','stone','tile','metal','dirt','wet'] as const)('a checked swing leaves the right trace on %s', async floor => {
+  const r = await ring({ boxes:[{ ...box(-.95,52,0,.1,2,6), floor }] });
+  try {
+    const lamp = Contact.lamp(), marks = new Contact(r.fight,lamp);
+    r.hand.tap('attack');
+    expect(r.run(.4,()=>!!r.of('clang').length)).toBe(true);
+    const { at } = r.of('clang')[0].wall!;
+    const { mesh } = marks.bits;
+    marks.update(.041);
+    const light = floor === 'metal' || floor === 'stone';
+    expect(lamp.intensity > 0).toBe(light);
+    if (light) expect(lamp.position.x).toBeCloseTo(at.x,3);
+    // The first fragments move back out towards the street. Leave out
+    // the dust the plant foot kicked up at the start of the swing.
+    const particles = mesh.instanceMatrix.array;
+    let loose = 0;
+    for (let i=0;i<mesh.count;i++) {
+      const x=particles[16*i+12], y=particles[16*i+13];
+      if (y > at.y-.5 && x > at.x+.01 && x < at.x+.36) loose++;
+      expect(x).toBeGreaterThanOrEqual(at.x-.001);
+    }
+    expect(loose).toBeGreaterThan(2);
+    marks.update(6);
+    expect(lamp.intensity).toBe(0);
+    const permanent = floor !== 'wet' && floor !== 'dirt';
+    expect(mesh.count).toBe(permanent ? 2 : 0);
+    for (let i=0;i<mesh.count;i++) {
+      expect(particles[i*16+12]).toBeCloseTo(at.x,2);
+      expect(Math.abs(particles[i*16+8])).toBeLessThan(.001);
+      expect(Math.abs(particles[i*16+10])).toBeGreaterThan(.06);
+    }
+    marks.update(60);
+    expect(mesh.count).toBe(0);
+  } finally { r.fight.phys.world.free(); }
+});
+
+it('never leaves the end of a cut hanging in space off the edge of a board', async () => {
+  const r = await ring({ boxes:[{ ...box(-.95,52,0,.1,2,.025), floor:'wood' }] });
+  try {
+    const marks = new Contact(r.fight);
+    r.fight.emit({ type:'clang', wall:{ at:{ x:-.85,y:51,z:0 }, normal:{ x:1,y:0,z:0 }, floor:'wood', heavy:true } });
+    marks.update(.02);
+    expect(marks.bits.mesh.count).toBeGreaterThan(0);
+    marks.update(1);
+    expect(marks.bits.mesh.count).toBe(0);
+  } finally { r.fight.phys.world.free(); }
 });
