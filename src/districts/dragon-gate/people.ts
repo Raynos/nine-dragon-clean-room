@@ -33,7 +33,7 @@ export const people: People = {
     sells(7, 2.05, 'haggles', 'bun'), buys('greens-1', 7, .85, .5, 20, 'haggles', { voice: 'porter' }), buys('greens-2', 7, .05, .75, 50, 'listen', { voice: 'shop' }),
     sells(8, -2.05, 'sell', 'granny'), buys('fruit-1', 8, .4, .28, 0, 'over', { voice: 'skewer' }),
     // tea at the wall of the tea house
-    one('tea-1', -9.85, 95.1, E, 'cup', { voice: 'porter' }),
+    one('tea-1', -9.85, 95.1, E, 'cup', { role: 'customer', voice: 'porter' }),
     // where one looks first from the travel stop: two on the bench and one who stands before them, and two at the playbills (away from the contracts' own place)
     bench('bench-1', LEFT, -.44, 24, 'chats', 'bun', { dye: dye(0xb9a98c) }), bench('bench-2', LEFT, .44, -24, 'chats', 'tiles', { dye: dye(0x415270) }), one('bench-4', .95, 96.75, 72, 'hears', { voice: 'shop', dye: dye(0x994c33) }),
     one('bill-1', -6.1, 93.8, -105, 'behind', { voice: 'tiles', dye: dye(0x415270) }), one('bill-2', -8.8, 92.6, 55, 'fold', { voice: 'shop', dye: dye(0x397365) }),

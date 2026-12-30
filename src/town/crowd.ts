@@ -433,15 +433,15 @@ export class Crowd {
     if (a.back) { way.x = -way.x; way.z = -way.z; }
     // The dry spot can be several metres away from the person's usual stop.
     // Check the pass there, even while the rest of their round is on hold.
-    if (!post && !a.scared && !wonder && !a.spot.snug && (a.haven || (!a.walk && a.spot.kind === 'customer')) &&
-        !w.keep.length && !w.runs && a.far < 10) this.passing(a, on, w);
+    if (!post && !a.scared && !a.spot.snug && (a.haven || (!a.walk && a.spot.kind === 'customer')) &&
+        !w.keep.length && a.far < 10) this.passing(a, on, w);
     else a.passage = null;
     const pass = a.passage, returning = pass && this.clock > pass.until;
     if (pass && !returning) {
       a.want.x = pass.x - on.x; a.want.z = pass.z - on.z;
       a.look ??= { x: w.hero.x, y: w.hero.y + 1.45, z: w.hero.z };
     } else if (a.haven && !a.scared) { a.want.x = a.haven.x - on.x; a.want.z = a.haven.z - on.z; if (post) this.parts(a, post, w); } else this.aside(a, on, way, pace, w);
-    if (wonder && a.bold && !a.greets && !a.spot.job && a.doing !== 'sit') this.nearer(a, on, wonder);
+    if (!pass && wonder && a.bold && !a.greets && !a.spot.job && a.doing !== 'sit') this.nearer(a, on, wonder);
     // (who walks by goes round whoever stands there at a walk: twice as fast sideways, and their feet come a metre apart)
     const his = Math.hypot(w.vel.x, w.vel.z), gx = a.want.x - a.off.x, gz = a.want.z - a.off.z, g = Math.hypot(gx, gz);
     const quick = pass ? Math.min(g * 9, returning ? 1.1 : .55 + 14 * (this.clock - pass.began), 2.15)
@@ -551,6 +551,13 @@ export class Crowd {
         const shift = s * width - side;
         if (shift * s < .06) continue;
         const x = home.x - uz * shift, z = home.z + ux * shift;
+        // A procession crossing the square only reserves its own route.
+        // Watching it must not pin everyone else in the courier's way.
+        if (w.runs && Math.abs(w.runs.pos.y - a.pos.y) < 2) {
+          const { pos, vel } = w.runs, dx = x - pos.x, dz = z - pos.z;
+          const t = clamp((dx * vel.x + dz * vel.z) / Math.max(.01, vel.x ** 2 + vel.z ** 2), 0, 1.5);
+          if ((dx - t * vel.x) ** 2 + (dz - t * vel.z) ** 2 < ASIDE ** 2) continue;
+        }
         if (a.haven && !w.dry?.({ x, y: a.pos.y, z })) continue;
         const y = w.feel(a.pos, x, z);
         if (y === null || Math.abs(y - a.pos.y) > .23 || this.crowded(a, x, z)) continue;
