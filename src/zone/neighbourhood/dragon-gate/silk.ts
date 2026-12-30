@@ -7,6 +7,9 @@ export interface KiteHook { at: Vec; yaw: number }
 export interface KiteHand {
   pos: Vec;
   vel: Vec;
+  /** Current visible canopy, used only to seat the caught ribbon for drawing. */
+  crown?: Vec;
+  axis?: Vec;
   open: number;
   facing: number;
   grounded: boolean;
