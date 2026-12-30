@@ -43,7 +43,7 @@ export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): 
   if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') return undefined;
   const o = orderOf(who, tier, covered); let had = made.get(o.key);
   if (!had) {
-    hands ??= HANDS.phone ? [tailoring()] : Array.from({ length: (navigator.hardwareConcurrency || 4) > 6 ? 3 : 2 }, () => new Tailoring());
+    hands ??= HANDS.phone ? [tailoring()] : Array.from({ length: (navigator.hardwareConcurrency || 4) > 6 ? 3 : 2 }, (_, i) => i ? new Tailoring() : tailoring());
     made.set(o.key, had = hands[turn++ % hands.length].make(o, true).then((m) => {
       did('people');
       if (!m.face) return undefined;

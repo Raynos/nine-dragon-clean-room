@@ -1,4 +1,5 @@
 // Asks the worker for people's parts. Where there is no worker, or it fails, they are made here: slower, and still right.
+import type { Expression, Skin } from '../faces/expression';
 import { SureWorker } from '../core/sure-worker';
 import { Idle } from '../draw/idle';
 import { portrait } from './portrait';
@@ -36,19 +37,53 @@ export const tailoring = (): Tailoring => (one ??= new Tailoring());
 
 export class Tailoring {
   private readonly waiting = new Map<string, { o: Request; done(m: Made | Packed): void }>();
+  private serial = 0;
+  private readonly faces = new Map<number, (s?: Skin) => void>();
   private worker: SureWorker | null = null; private broke = typeof Worker === 'undefined';
-  private readonly idle = new Idle(() => { if (this.waiting.size) return; this.worker?.terminate(); this.worker = null; });
+  private readonly idle = new Idle(() => { if (this.waiting.size || this.faces.size) return; this.worker?.terminate(); this.worker = null; });
   constructor() { this.hires(); }
+  private finished(): void {
+    if (!this.waiting.size && !this.faces.size) this.idle.rests();
+  }
   private hires(): void {
     if (this.broke || this.worker) return;
     const w = (this.worker = new SureWorker(() => new Worker(new URL('./tailor-worker.ts', import.meta.url), { type: 'module' })));
-    w.onmessage = ({ data }: MessageEvent<Made | Packed>) => { const x = this.waiting.get(data.key); this.waiting.delete(data.key); if (!this.waiting.size) this.idle.rests(); x?.done(data); };
+    w.onmessage = ({data}: MessageEvent<Made | Packed | {id: number; skin?: Skin}>) => {
+      if ('id' in data) { this.faces.get(data.id)?.(data.skin); return; }
+      const x = this.waiting.get(data.key);
+      this.waiting.delete(data.key);
+      this.finished();
+      x?.done(data);
+    };
     w.onerror = (e) => {
       console.warn(`the street's people are made without a worker: ${e.message}`);
       w.terminate(); this.worker = null; this.broke = true;
       for (const { o, done } of this.waiting.values()) void this.here(o).then(done);
       this.waiting.clear();
+      for (const finish of this.faces.values()) finish();
     };
+  }
+  /** This worker already exists for the bodies. Sharing it keeps the
+   * phone's worker count fixed. A slow or missing answer returns the
+   * job to the page, which can do a few expressions a frame itself. */
+  skin(job: Expression): Promise<Skin | undefined> {
+    this.idle.works();
+    this.hires();
+    const {worker} = this;
+    if (!worker) return Promise.resolve(undefined);
+    return new Promise(resolve => {
+      const id = this.serial++;
+      const finish = (skin?: Skin) => {
+        this.faces.delete(id);
+        clearTimeout(timer);
+        this.finished();
+        resolve(skin);
+      };
+      const timer = setTimeout(finish, 700);
+      this.faces.set(id, finish);
+      try { worker.postMessage({id,job}); }
+      catch { finish(); }
+    });
   }
   make(order: Order): Promise<Made>;
   make(order: Order, cached: true): Promise<Packed>;

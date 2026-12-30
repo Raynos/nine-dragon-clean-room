@@ -15,7 +15,11 @@ export interface Listed { data: Uint16Array<ArrayBuffer>; high: number; count: n
 export function* listMoves(g: THREE.BufferGeometry): Generator<undefined, Listed> {
   const { position, normal } = g.morphAttributes;
   const by = (position ?? []) as THREE.BufferAttribute[], turn = normal as THREE.BufferAttribute[] | undefined;
-  const points = g.attributes.position.count;
+  return yield* listData(g.attributes.position.count, by, turn);
+}
+
+/** A prepared face already has these arrays before its drawing geometry. */
+export function* listData(points: number, by: THREE.BufferAttribute[], turn?: THREE.BufferAttribute[]): Generator<undefined, Listed> {
   if (by.length > MOST) throw new Error(`a face with ${by.length} moves: at most ${MOST}`);
   const half = THREE.DataUtils.toHalfFloat, many = new Uint8Array(points), last = new Int8Array(points), next = new Uint32Array(points);
   let all = points;

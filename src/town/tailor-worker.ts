@@ -1,10 +1,20 @@
 // Makes people off the main thread, one after the other, in the order they are asked for: but those whose heads are in a file come after it (tailor.ts).
+import { arrays, type Expression } from '../faces/expression';
+import { preparedSkin } from '../faces/preparation';
 import { fetchHeads } from '../heads/heads';
 import { prepared, type Order } from './tailor';
 import { packed } from './packed';
 
-const scope = globalThis as unknown as { onmessage: (e: { data: (Order & { cached?: boolean }) | { heads: string } }) => void; postMessage(m: unknown, give?: Transferable[]): void };
+const scope = globalThis as unknown as { onmessage: (e: { data: (Order & { cached?: boolean }) | { heads: string } | {id: number; job: Expression} }) => void; postMessage(m: unknown, give?: Transferable[]): void };
 scope.onmessage = async ({ data }) => {
+  if ('job' in data) {
+    const {id, job} = data;
+    try {
+      const skin = preparedSkin(job);
+      scope.postMessage({id, skin}, arrays(skin));
+    } catch { scope.postMessage({id}); }
+    return;
+  }
   // (whoever needs no file does not wait behind one who does)
   if (data.heads) await fetchHeads(data.heads);
   if (!('key' in data)) return;
