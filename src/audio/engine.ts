@@ -292,6 +292,11 @@ export class AudioEngine {
 
   // ---------------------------------------------------------------- sfx
 
+  /** A visible event can give the recording time to arrive before the sound. */
+  prepare(...ids: SfxId[]): void {
+    if (!this.muted && this.recorded) for (const id of ids) this.recorded.fetch(id);
+  }
+
   play(id: SfxId, opts?: PlayOpts): void {
     try {
       const ctx = this.ready();
@@ -314,7 +319,7 @@ export class AudioEngine {
       const placed = pos && !rec.ui && Number.isFinite(pos.x) && Number.isFinite(pos.y) && Number.isFinite(pos.z);
       const fixed = placed && rec.fixed;
       if (placed) {
-        const p = this.hear(pos, rec.ref ?? 4, 1, !id.startsWith('tell_'));
+        const p = this.hear(pos, rec.ref ?? 4, 1, !id.startsWith('tell_'), fixed);
         gain *= p.gain; pan = p.pan; lp = p.lp;
         if (gain < 0.006) return; // inaudible: don't spend a voice
       }
@@ -363,7 +368,7 @@ export class AudioEngine {
       if (s.v.killed || now >= s.v.end) { this.fixed.splice(i, 1); continue; }
       if (now < s.next) continue;
       s.next = now + .032;
-      const p = this.hear(s.at, s.ref, 1), gain = p.gain * s.volume, hz = p.lp || 20000;
+      const p = this.hear(s.at, s.ref, 1, true, true), gain = p.gain * s.volume, hz = p.lp || 20000;
       if (Math.abs(p.pan - s.pan) > .008) s.turn?.setTargetAtTime(s.pan = p.pan, now, .024);
       if (Math.abs(gain - s.gain) > .003) s.v.out.gain.setTargetAtTime(s.gain = gain, now, .043);
       if (Math.abs(hz - s.hz) > 35) s.filter.setTargetAtTime(s.hz = hz, now, .056);
@@ -371,7 +376,7 @@ export class AudioEngine {
   }
 
   /** `ref`: full loudness up to here (m); `fall`: how fast it goes after that */
-  private hear(pos: Vec3, ref: number, fall: number, obstruct = true): Placed {
+  private hear(pos: Vec3, ref: number, fall: number, obstruct = true, fixed = false): Placed {
     const dx = pos.x - this.lpos.x, dy = pos.y - this.lpos.y, dz = pos.z - this.lpos.z;
     const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
     const gain = d > ref ? ref / (ref + (d - ref) * fall) : 1;
@@ -381,9 +386,14 @@ export class AudioEngine {
     const behind = (dx * f.x + dz * f.z) / d < -0.3;
     const far = d > ref * 3 ? 18000 / (1 + (d - ref * 3) / 12) : 20000;
     const lp = Math.max(500, behind ? far * 0.45 : far);
-    if (obstruct && this.walls && this.soundRays < 16 && d >= .85 && d < 55) {
+    if (obstruct && this.walls && this.soundRays < 16 && d >= .85 && (d < 55 || fixed)) {
       this.soundRays++;
-      const closed = this.field.blocked(this.walls, this.lpos, pos);
+      // For distant fireworks and thunder only survey the final stretch
+      // of the path, where a roof, wall or lintel can shelter the ear.
+      const b = d < 55 ? pos : {
+        x: this.lpos.x + 45 * dx / d, y: this.lpos.y + 45 * dy / d, z: this.lpos.z + 45 * dz / d,
+      };
+      const closed = this.field.blocked(this.walls, this.lpos, b);
       if (closed) return { gain: gain * (1 - .58 * closed), pan, lp: Math.min(lp, 8700 - closed * 6880) };
     }
     return { gain, pan, lp: lp > 16000 ? 0 : lp };

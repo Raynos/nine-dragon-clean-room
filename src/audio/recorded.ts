@@ -16,6 +16,7 @@ export const RECORDED: Partial<Record<SfxId, readonly [take: string, lift: numbe
   'lantern-paper': ['lantern-paper', 0],
   'wet-snap': ['wet-snap', 1],
   'sky-burst': ['sky-burst', 1.5], 'sky-spark': ['sky-spark', 2.6],
+  'bay-peal': ['bay-peal', 1.8], 'bay-roll': ['bay-roll', 1.6],
   'umbrella-strain': ['umbrella-strain', 3.5],
   'umbrella-fold': ['umbrella-fold', 3.5],
   'umbrella-belt': ['umbrella-belt', 5],
@@ -29,7 +30,7 @@ const FIRST: readonly SfxId[] = ['step_stone', 'land_heavy', 'grapple_fire', 'gr
 export class Recorded {
   private readonly got = new Map<SfxId, readonly AudioBuffer[]>(); private readonly asked = new Set<SfxId>(); private readonly last = new Map<SfxId, number>();
   constructor(private readonly ctx: AudioContext) { for (const id of FIRST) this.fetch(id); }
-  private fetch(id: SfxId): void {
+  fetch(id: SfxId): void {
     const r = RECORDED[id];
     if (!r || this.asked.has(id) || typeof this.ctx.decodeAudioData !== 'function') return;
     this.asked.add(id);

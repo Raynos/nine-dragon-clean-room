@@ -7,7 +7,7 @@ import type { Vec3 } from './types';
 export type SoundRay = (x: number, y: number, z: number, dx: number, dy: number, dz: number, length: number) =>
   { t: number; nx: number; ny: number; nz: number } | null;
 
-const SPEED = 343;
+export const SPEED = 343;
 const sides = [
   [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, 1, 0],
   [.7071, 0, .7071], [.7071, 0, -.7071], [-.7071, 0, .7071], [-.7071, 0, -.7071],

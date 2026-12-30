@@ -802,6 +802,8 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.tone({ f: 80, f2: 120, gl: 1.0, dur: 1.4, a: 0.3, peak: 0.1, w: 'sawtooth' });
     for (let i = 0; i < 4; i++) s.noise({ t: 0.5 + i * rand(0.07, 0.16), dur: 0.05, peak: 0.12, type: 'bandpass', f: 2400, q: 2 });
   } },
+  'bay-peal': { g: .91, sp: 1.1, ref: 1020, duck: .12, fixed: true, fn: s => RECIPES.thunder_near.fn(s) },
+  'bay-roll': { g: .94, sp: 1.8, ref: 1280, fixed: true, fn: s => RECIPES.thunder_far.fn(s) },
   thunder_far: { g: 0.6, sp: 2, ref: 200, fn: (s) => {
     const n = s.noise({ dur: 3.6, a: 0.4, peak: 0.45, color: 'b', type: 'lowpass', f: 260, q: 0.7, lin: true });
     s.lfo(n.frequency, rand(0.8, 1.6), 90, 0, 3.6);
