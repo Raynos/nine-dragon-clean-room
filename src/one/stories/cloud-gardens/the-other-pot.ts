@@ -162,7 +162,7 @@ export const story: Story = {
       //  She tastes it, and then she pours the other one away: `bodyguard`)
       cue(name) { t.scene(null); if (name === 'wrong-soup') t.o.game.says(`${ID}/wrong-jars.anything`); if (name === 'right-soup') { t.o.game.says(`${ID}/right-jars.measure`); it.pot = 'sink'; it.since = -.9; } },
     });
-    if (!t.o.visit.quests.done(ID)) { const b = new FoeBody({ kind: HARD, id: 0, struck: null } as unknown as Foe, 'npc', GUARD, await partsOf(GUARD)); await props.makes(b.body.group); it.body = b; }
+    if (!t.o.visit.quests.done(ID)) { const b = new FoeBody({ kind: HARD, id: 0, struck: null } as unknown as Foe, 'npc', GUARD, await partsOf(GUARD)); await props.fighter(b.body.group); it.body = b; }
     const keep = { tick(dt: number) {
       it.room.tick(dt); const { quests } = t.o.visit; if (it.said || it.room.on || !t.o.near(BINS, 4)) return;
       if (quests.late(ID)) { it.said = true; t.scene('late'); t.cue('boy-on-the-bins'); } else if (quests.done(ID) && it.week) { it.said = true; t.scene('week-later'); t.cue('passing-by'); }

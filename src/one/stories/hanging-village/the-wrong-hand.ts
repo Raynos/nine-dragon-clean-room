@@ -135,7 +135,7 @@ export const story: Story = {
   acts: { waits: lesson('waits'), grip: lesson('grip'), watches: lesson('watches'), bout },
   async begin(t) {
     const { props, o } = t, who = { id: 'jun', dress: 'student' }, zero = at(0, 0), common = { at: zero, turn: TURN, near: 3.2, leaves: 12, shows: (show: Show, side: Side) => shows(t, show, side) }, over = !!o.visit.quests.done(ID);
-    const body = new FoeBody({ kind: LEFT, id: 0, struck: null } as unknown as Foe, 'npc', ROLES['jun-untied'], await partsOf(ROLES['jun-untied']!)); if (!over) { (o.game.light as { edge?: { on(x: THREE.Object3D): void } }).edge?.on(body.body.group); await props.makes(body.body.group); }
+    const body = new FoeBody({ kind: LEFT, id: 0, struck: null } as unknown as Foe, 'npc', ROLES['jun-untied'], await partsOf(ROLES['jun-untied']!)); if (!over) { (o.game.light as { edge?: { on(x: THREE.Object3D): void } }).edge?.on(body.body.group); await props.fighter(body.body.group); }
     const it = { sword: props.add(wooden), cord: props.add(fallen, at(0.9, 0.5)), tied: props.add(knot, { x: RACK[0] + 0.51, y: RACK[1], z: RACK[2] }), seat: props.add((s) => stool(s), STOOL), load: props.add(sack), sides: {}, body, nav: null, looking: null } as Things; things.set(t, it);
     it.sides = {
       waits: await Side.make(t, { game: 'jun-moves-too-soon', data: { who, room: ROOM }, ...common }), grip: await Side.make(t, { game: 'jun-grips-too-hard', data: { who, room: ROOM }, ...common }), watches: await Side.make(t, { game: 'jun-watches-his-hand', data: { who, room: ROOM }, ...common }),

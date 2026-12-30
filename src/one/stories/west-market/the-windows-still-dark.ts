@@ -96,7 +96,7 @@ export const story: Story = {
   follows: ['columns'], acts: { rail },
   async begin(t) {
     const { props, o } = t, it: Things = { shut: props.add(shut), open: props.add(open), men: [], band: null }; things.set(t, it);
-    if (!o.visit.quests.past(ID, 'rail')) for (const role of MEN) { const b = new FoeBody({ kind: KIND, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); (o.game.light as { edge?: { on(x: THREE.Object3D): void } }).edge?.on(b.body.group); await props.makes(b.body.group); it.men.push(b); }
+    if (!o.visit.quests.past(ID, 'rail')) for (const role of MEN) { const b = new FoeBody({ kind: KIND, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); (o.game.light as { edge?: { on(x: THREE.Object3D): void } }).edge?.on(b.body.group); await props.fighter(b.body.group); it.men.push(b); }
   },
   sets(t, step) {
     const it = things.get(t)!, { cast, o, props } = t, { quests } = o.visit, waits = quests.open(t.quest), held = waits || step === 'rail', reads = step === 'columns', /* (until they are after his book: ../city/chius-book.ts) */ round = step === 'book' && !quests.ready(quests.step(ID)!), /* (the last part: nobody holds him, and he has the last register in his hand) */ asks = step === 'round' && quests.ready(quests.step(ID)!); it.shut.visible = it.open.visible = false; cast.hide('mr-chiu');

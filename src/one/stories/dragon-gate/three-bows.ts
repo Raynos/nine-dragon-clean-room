@@ -251,8 +251,8 @@ export const story: Story = {
       // (nothing stops a lamp in here: the candles behind the door count as far as it stands open)
       burns: () => [...LAMPS.map((z) => ({ at: spot(0, z, 2.25), colour: [1, 0.8, 0.52] as const, power: 34 })), { at: spot(0, ROOM.z + 1.5, 1.9), colour: [1, 0.62, 0.36] as const, power: 26 * it.ajar }] });
     it.side = await Side.make(t, { game: `${ID}/door`, at: O, near: 6, keeps: true, sends: (f, as) => sends(t, f, as), answers: (option, foes) => answers(t, option, foes) });
-    if (!t.o.visit.quests.done(ID)) for (const role of [{ ...SERGEANT, seed: 8806 }, ROLES.sergeant]) { const b = new FoeBody({ kind: LEADS, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); await props.makes(b.body.group); it.leads.push(b); }
-    if (!t.o.visit.quests.done(ID)) { const b = new FoeBody({ kind: OWN.baton, id: 1, struck: null } as unknown as Foe, 'npc', BARE, await partsOf(BARE)); await props.makes(b.body.group); it.bare = b; }
+    if (!t.o.visit.quests.done(ID)) for (const role of [{ ...SERGEANT, seed: 8806 }, ROLES.sergeant]) { const b = new FoeBody({ kind: LEADS, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); await props.fighter(b.body.group); it.leads.push(b); }
+    if (!t.o.visit.quests.done(ID)) { const b = new FoeBody({ kind: OWN.baton, id: 1, struck: null } as unknown as Foe, 'npc', BARE, await partsOf(BARE)); await props.fighter(b.body.group); it.bare = b; }
     const keep = { tick(dt: number) { it.room.tick(); it.throws?.tick(dt); it.ajar += Math.max(-dt * 1.4, Math.min(dt * 1.4, it.wants - it.ajar)); }, draw() { it.leaf.rotation.y = it.ajar * 1.75; if (it.now === 'shown') for (const who of ['groom', 'bride']) bow(t, who, it.bows); }, stop() {} };
     extras.add(keep); stops.set(t, () => { extras.delete(keep); it.throws?.stop(); it.side.stop(); it.room.stop(); });
   },

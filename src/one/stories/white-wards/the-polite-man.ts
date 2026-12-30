@@ -284,7 +284,7 @@ export const story: Story = {
       burns: () => [[-1.9, -1.5, 64, HALL], [0.6, 4.5, 50, HALL], [1.6, -5.6, 44, HALL], [9.1, -1.2, 50, WARD]].map(([x, z, power, colour]) => ({ at: [O.x + (x as number), O.y + 2.85, O.z + (z as number)] as const, colour: colour as RGB, power: power as number })) });
     // (its first word and its last are said by this file, for more comes before and after them than the fight)
     it.side = await Side.make(t, { game: `${ID}/duel`, at: O, near: 30, keeps: true, data: { room: [X - 0.4, Z - 0.5], chairs: [], cues: { opens: `${ID} begins`, end: `${ID} ends` } }, sends: (_, as) => sends(t, as), cue: (name) => { if (name === `${ID} ends`) it.beaten = true; }, shows: (show, side, dt) => moves(t, show, side, dt) });
-    cast.changes('mr-suen', 'suen-shirt'); if (!t.o.visit.quests.done(ID)) { const role = ROLES['suen-shirt']!, b = new FoeBody({ kind: POLITE, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); await props.makes(b.body.group); it.body = b; }
+    cast.changes('mr-suen', 'suen-shirt'); if (!t.o.visit.quests.done(ID)) { const role = ROLES['suen-shirt']!, b = new FoeBody({ kind: POLITE, id: 0, struck: null } as unknown as Foe, 'npc', role, await partsOf(role)); await props.fighter(b.body.group); it.body = b; }
     const keep = {
       tick() { it.room.tick(); const { quests } = t.o.visit; if (it.heard || it.room.on || !cast.has('mr-suen') || !t.o.near(STAIR.at, 4)) return; if (quests.late(ID)) { it.heard = true; say(t, 'late', 'on-the-stair'); } else if (quests.done(ID)) { it.heard = true; say(t, 'week-later', 'passing-by'); } },
       draw() {
