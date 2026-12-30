@@ -16,6 +16,7 @@ import { p } from '../look/things/make';
 import './kit';
 import { fillerOf, hangerOf, inCity, jointOf, THICK, type Bay, type Front, type Gives, type Here, type Stand } from './form';
 import { Middle, type Stuck } from './middle';
+import { eavesOf } from './eaves';
 import type { Passages } from './passages';
 import { CityFronts, hash, keyOf, ofTower, washOf } from './plain';
 import { doorOf, rockFront, seatOf, unpackRock } from './rock';
@@ -56,6 +57,7 @@ export class Maker {
     if (this.kept.size > 40) this.kept.delete(this.kept.keys().next().value!); this.kept.set(cell, l); return l;
   }
   private static at({ f, b }: Placed): readonly [number, number, number] { return inCity(f, [b.x + b.wide / 2, b.y + b.high / 2, 0]); }
+  eaves(cell: CellId): Float32Array<ArrayBuffer> { return eavesOf(this.in(cell), this.phone); }
   /** the bays in a tile, out of the cell it lies in and those beside it: a long house reaches over */
   private tile(t: Tile, size: number): Placed[] {
     const [x, y, z] = boxOf(t, size)[0].map((v) => Math.floor(v / 64)) as [number, number, number], out: Placed[] = [], n = [-1, 0, 1];
