@@ -87,12 +87,12 @@ export class Near {
   move(lamp: number, x: number, y: number, z: number): void {
     const l = this.lamps, o = lamp * LAMP; let c = this.carried.get(lamp); if (!c) this.carried.set(lamp, (c = { told: new THREE.Vector3(1e9, 0, 0), picked: new THREE.Vector3(l[o], l[o + 1], l[o + 2]), asked: false })); l[o] = x; l[o + 1] = y; l[o + 2] = z;
     if (Math.hypot(x - c.picked.x, y - c.picked.y, z - c.picked.z) > 1) this.stir = true;
-    if (!c.asked && this.place.has(lamp) && Math.hypot(x - c.told.x, y - c.told.y, z - c.told.z) > stepAt(Math.hypot(x - this.eye.value.x, y - this.eye.value.y, z - this.eye.value.z))) { c.told.set(x, y, z); c.asked = true; this.ask([lamp]); }
+    if (!c.asked && this.place.has(lamp) && !this.own.has(lamp) && Math.hypot(x - c.told.x, y - c.told.y, z - c.told.z) > stepAt(Math.hypot(x - this.eye.value.x, y - this.eye.value.y, z - this.eye.value.z))) { c.told.set(x, y, z); c.asked = true; this.ask([lamp]); }
   }
   /** It was put down where it is now: a lamp like any other again, with the shade of that place */
-  putDown(lamp: number): void { if (this.carried.delete(lamp) && this.place.has(lamp)) this.ask([lamp]); }
+  putDown(lamp: number): void { if (this.carried.delete(lamp) && this.place.has(lamp) && !this.own.has(lamp)) this.ask([lamp]); }
   /** forget what these see: something near them moved */
-  forget(where: readonly number[]): void { const l = this.lamps, again: number[] = []; for (const s of this.slots) if (s) { const o = s.lamp * LAMP, r = l[o + 3]; if ([0, 1, 2].every((a) => l[o + a] + r >= where[a] && l[o + a] - r <= where[a + 3])) again.push(s.lamp); } if (again.length) this.ask(again); }
+  forget(where: readonly number[]): void { const l = this.lamps, again: number[] = []; for (const s of this.slots) if (s && !this.own.has(s.lamp)) { const o = s.lamp * LAMP, r = l[o + 3]; if ([0, 1, 2].every((a) => l[o + a] + r >= where[a] && l[o + a] - r <= where[a + 3])) again.push(s.lamp); } if (again.length) this.ask(again); }
 
   /** Lamps whose shade somebody else reckons: one in a room of a house hangs inside a solid of the city, and a turned solid is cut into many boxes here, each of which stops it (round.ts, roundOf) */
   private readonly own = new Map<number, { map: Float32Array; faded: boolean }>();
@@ -128,8 +128,16 @@ export class Near {
       const now = new Set(this.order.map((q) => q.n)), want = this.kept.splice(0).filter((n) => now.has(n) && !this.carried.get(n)?.asked);
       slots.forEach((s, i) => { if (s && !now.has(s.lamp)) { place.delete(s.lamp); slots[i] = null; } });
       let free = 0; for (const { n } of this.order) if (!place.has(n)) { while (slots[free]) free++; slots[free] = { lamp: n, map: null, on: 0 }; place.set(n, free); want.push(n); }
-      for (const n of want) { const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); } /* (whose shade is known needs no answer: a room he was put into stayed dark until the worker had been through all the others, 2 s and more) */ const own = this.own.get(n); if (own) this.saw(n, own.map); }
-      if (want.length) this.ask(want);
+      // A moving room's own shadow is ready now. Asking the worker for
+      // street occlusion at every new position only uploads it twice.
+      let missing = 0;
+      for (const n of want) {
+        const own = this.own.get(n);
+        if (own) { this.saw(n, own.map); continue; }
+        const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); }
+        want[missing++] = n;
+      }
+      if (missing) { want.length = missing; this.ask(want); }
     }
     // (a metre and a half to spare: he may go one before they are picked again, and the edge may glide both ways)
     const e = this.edge.value as number, to = this.radius - 1.5; this.edge.value = first ? to : e + Math.max(-dt * 14, Math.min(dt * 14, to - e)); const far = this.edge.value as number;

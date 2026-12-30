@@ -50,3 +50,24 @@ it('follows a carried lamp across cells, including its own shade, and forgets it
   expect(onFloor(l)).toEqual([]);
   l.dispose();
 });
+
+it('does not ask the city to raycast a moving cabin when its own walls already supply the shade', () => {
+  const asks: number[] = [];
+  const lamps = new Float32Array([0, 251.4, 0, 8, 1, 1, 1, 0, 1, 251.4, 0, 8, 1, 1, 1, 0]);
+  const p = Float32Array.of(1), view = eye.clone(), map = new Float32Array(TEXELS).fill(6);
+  const l = new Near(lamps, list => { asks.push(...list); });
+  l.shade(0, map, true);
+  l.follow(view, 1 / 30, p);
+  expect(asks).toEqual([1]); // ordinary street lamp
+  asks.length = 0;
+  for (let i = 0; i < 180; i++) {
+    view.z = i / 12;
+    l.move(0, 0, 251.4, view.z);
+    l.follow(view, 1 / 30, p);
+    if (i === 90) l.forget([-4, 240, -4, 4, 260, 20]);
+  }
+  expect(asks).toEqual([1]);
+  asks.length = 0; l.shade(0, null);
+  expect(asks).toEqual([0]);
+  l.dispose();
+});
