@@ -24,7 +24,15 @@ type N = any;
 export interface Source { at: readonly [number, number, number]; colour: readonly [number, number, number]; power: number; reach: number; circuit?: number; /** It hangs in a room that no daylight reaches, and burns by day too. Left out: the baker goes by the sky round it, in cells of 5 m, and takes a deep room for the street before it. Not for making a street prettier at noon */ inside?: true; /** only the four nearest of these burn as real lamps (near.ts, FEW) */ few?: true }
 /** how much of its power each lamp has at this hour: `open` is the sky round it (Baker.open), `day` the day's brightness */
 export const burnsAt = (lamps: readonly Source[], open: ArrayLike<number>, day: number): Float32Array => Float32Array.from(open, (o, i) => (lamps[i]?.inside ? 1 : burning(o, day)));
-export function pack(all: readonly Source[]): Float32Array { const out = new Float32Array(all.length * 8); for (const [i, { at, reach, colour, power, circuit = 0 }] of all.entries()) out.set([at[0], at[1], at[2], reach, colour[0] * power, colour[1] * power, colour[2] * power, circuit], i * 8); return out; }
+export function pack(all: readonly Source[]): Float32Array {
+  const out = new Float32Array(all.length * 8);
+  for (let i = 0; i < all.length; i++) {
+    const { at, reach, colour, power, circuit = 0 } = all[i]!, k = i * 8;
+    out[k] = at[0]; out[k + 1] = at[1]; out[k + 2] = at[2]; out[k + 3] = reach;
+    out[k + 4] = colour[0] * power; out[k + 5] = colour[1] * power; out[k + 6] = colour[2] * power; out[k + 7] = circuit;
+  }
+  return out;
+}
 interface Ready { rows: Float32Array[]; /** the walls that stand askew (round.ts) */ walls: Float32Array }
 function* listedWalls(solids: readonly Turned[]): Generator<undefined, Ready> {
   const turns: Float32Array[] = [], rows = yield* wallRows(solids, turns);
@@ -202,7 +210,14 @@ export class CityLight extends THREE.Light {
   relit(solids: readonly Turned[], lamps: readonly Source[]): void { atOnce(this.relisted(solids, lamps))(); }
   /** The same in steps (core/breath.ts). Nothing changes until what this gives back is called: then all of it does, at once. With 60,000 walls and the lamps of ten districts it took 12 to 17 ms of one picture, each time a district came or went */
   *relisted(solids: readonly Turned[], lamps: readonly Source[]): Generator<undefined, () => void> {
-    const list = pack(lamps), before = this.lamps; yield; const places = (): Int32Array => { const was = new Map(this.lamps.map((l, i) => [spot(l), i])); return Int32Array.from(lamps, (l) => was.get(spot(l)) ?? -1); }, from = places(); yield;
+    const list = pack(lamps), before = this.lamps; yield;
+    const places = (): Int32Array => {
+      const was = new Map<string, number>(), from = new Int32Array(lamps.length);
+      for (let i = 0; i < this.lamps.length; i++) was.set(spot(this.lamps[i]!), i);
+      for (let i = 0; i < lamps.length; i++) from[i] = was.get(spot(lamps[i]!)) ?? -1;
+      return from;
+    };
+    const from = places(); yield;
     const ready = yield* listedWalls(solids); yield;
     return () => { this.lists(solids, lamps, list, this.lamps === before ? from : places(), ready); };
   }
@@ -218,8 +233,15 @@ export class CityLight extends THREE.Light {
       if (old !== undefined) { from[k] = old; carried.set(old, k); }
     });
     // (as bright as it was a moment ago; and a lamp nobody had yet goes by the sky that stood open there before. All of them burned here, at noon too, until the slow thread had answered)
-    this.burns = Float32Array.from(lamps, (l, k) => { const i = from[k]!; return i >= 0 ? burns[i]! : l.inside || !this.airy ? 1 : burning(this.opens({ x: l.at[0], y: l.at[1], z: l.at[2] }), day); });
-    this.levels = Float32Array.from(from, (i) => levels[i] ?? 1); this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++; this.near.set(list, carried); this.near.few = lamps.flatMap((l, i) => (l.few ? [i] : [])); this.next = { solids, list, boxes: null, ready };
+    const lit = new Float32Array(lamps.length), dim = new Float32Array(lamps.length), few: number[] = [];
+    for (let k = 0; k < lamps.length; k++) {
+      const i = from[k]!, l = lamps[k]!;
+      lit[k] = i >= 0 ? burns[i]! : l.inside || !this.airy ? 1 : burning(this.opens({ x: l.at[0], y: l.at[1], z: l.at[2] }), day);
+      dim[k] = levels[i] ?? 1;
+      if (l.few) few.push(k);
+    }
+    this.burns = lit; this.levels = dim; this.lamps = lamps; this.held = new Uint8Array(lamps.length); this.open = null; this.age++;
+    this.near.set(list, carried); this.near.few = few; this.next = { solids, list, boxes: null, ready };
   }
   private next: { solids: readonly Turned[]; list: Float32Array; /** worked out already, for these solids */ ready?: Ready | undefined; /** once the quick thread has it */ boxes: Float32Array[] | null } | null = null;
   // The baking thread can miss a list while busy. Advance its offsets only

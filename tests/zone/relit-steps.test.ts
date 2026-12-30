@@ -23,6 +23,20 @@ it('until the new list is whole every lamp stays as it was, and then all of it c
   expect(n).toBeGreaterThan(5); expect(light.burns).toBe(burns); r.value(); expect(light.burns).toHaveLength(8); expect([...light.burns.slice(0, 3)]).toEqual([.25, .5, .75]); expect(near).toHaveBeenCalledTimes(1);
   /* (on a phone one thread works both lists, and gets the walls once) */ light.follow(new THREE.Vector3(), .016); expect(Still.all).toHaveLength(1); expect(Still.all.flatMap((w) => w.asked).filter((q) => q.do === 'open' && q.boxes?.length).at(-1)!.boxes).toEqual(upright(walls(20_000)));
 });
+it('reads the latest light levels by address if a neighbour arrived while the list was waiting', () => {
+  const renderer = { initTexture() {}, backend: { isWebGPUBackend: true, get: () => ({ texture: {} }), device: { queue: { writeTexture() {} } } } } as unknown as THREE.WebGPURenderer;
+  const [a, b] = lamps(2), light = new CityLight(renderer, [], [a!, b!], { phone: true });
+  const apply = all(light.relisted([], [{ ...b!, few: true }, lamps(1, 4)[0]!, a!])).is;
+  light.relit([], [b!, a!, { ...b! }]);
+  light.burns.set([.25, .5, .75]);
+  light.level(1, .125);
+  light.level(2, .625);
+  apply();
+  expect([...light.burns]).toEqual([.75, 1, .5]);
+  expect([...(light as unknown as { levels: Float32Array }).levels]).toEqual([.625, 1, .125]);
+  expect(light.near.few).toEqual([0]);
+  expect([...light.near.lamps.slice(0, 8)]).toEqual([1, 2, 0, 8, 20, 16, 12, 0]);
+});
 /** as much of the dress as listing needs */
 const dressed = (): { dress: { relit(): void }; all: Map<string, { first: number }>; listed: number[]; comes(id: string, n: number): void; goes(id: string): void } => {
   // A circuit can still be occupied while the old district leaves the scene.
