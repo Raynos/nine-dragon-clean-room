@@ -34,7 +34,7 @@ export class Face {
    * fitted head has its own eye spacing and shares this same target. */
   focus = 0;
   readonly cur: Record<Key, number> = Object.fromEntries(FACE_KEYS.map((k) => [k, 0])) as Record<Key, number>;
-  private t = 0; private blinkT: number; private blinkLen = 0.168; private dbl = false;
+  private t = 0; private blinkT: number; private blinkLen = 0.168; private dbl = false; private glanceAfter = .75;
   private dartT = 0.5; private dartX = 0; private dartY = 0; private swallowT: number; private gy = 0; private gp = 0;
 
   constructor(private r: Rng, private lidClose = 0.8) { this.blinkT = 1 + r() * 3; this.swallowT = 8 + r() * 14; }
@@ -52,16 +52,24 @@ export class Face {
     const tk = clamp(talk, 0, 1), wob = Math.sin(this.t * 7.3) + 0.5 * Math.sin(this.t * 12.1);
     const jaw = clamp(c.jaw + tk * 0.75, 0, 1), wide = clamp(c.wide + tk * 0.35 * Math.max(0, wob), 0, 1), round = clamp(c.round + tk * 0.4 * Math.max(0, -wob), 0, 1);
 
-    // eyes: a big move of the gaze blinks; small darts never stop
-    const jump = Math.abs(gazeYaw - this.gy) + Math.abs(gazePitch - this.gp);
+    // A short glance can bring a blink forward if one is due. Reserve
+    // an unscheduled blink for a much wider turn. Otherwise looking at
+    // a prop and back can close the eyes at both ends of a single gesture.
+    const jump2 = (gazeYaw - this.gy) ** 2 + (gazePitch - this.gp) ** 2;
     this.gy = gazeYaw; this.gp = gazePitch;
     this.dartT -= dt;
     if (this.dartT < 0) { this.dartT = 0.35 + this.r() * 1.6; this.dartX = (this.r() - 0.5) * 0.07; this.dartY = (this.r() - 0.5) * 0.04; }
     this.eyeYaw = damp(this.eyeYaw, clamp(gazeYaw + this.dartX, -0.5, 0.5), 38, dt);
     this.eyePitch = damp(this.eyePitch, clamp(gazePitch + this.dartY, -0.42, 0.45), 38, dt);
     this.blinkT -= dt;
-    if (jump > 0.35 && this.blinkT > 0.25) this.blinkT = 0.02;
-    if (this.blinkT < -this.blinkLen) { this.dbl = !this.dbl && this.r() < 0.18; this.blinkT = this.dbl ? 0.12 : 1.4 + this.r() * 4.2; this.blinkLen = 0.151 + this.r() * 0.051; }
+    if (this.t > this.glanceAfter && this.blinkT > .25 &&
+      (jump2 > .82 ** 2 || (jump2 > .35 ** 2 && this.blinkT < .85))) this.blinkT = .02;
+    if (this.blinkT < -this.blinkLen) {
+      this.glanceAfter = this.t + .95;
+      this.dbl = !this.dbl && this.r() < 0.18;
+      this.blinkT = this.dbl ? 0.12 : 1.4 + this.r() * 4.2;
+      this.blinkLen = 0.151 + this.r() * 0.051;
+    }
     // A short downward stroke, a moment of contact and a slower release.
     // Keep a closed sample even on the phone's thirty-frame animation.
     const phase = clamp(-this.blinkT / this.blinkLen, 0, 1);
