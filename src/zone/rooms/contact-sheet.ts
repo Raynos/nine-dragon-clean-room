@@ -1,0 +1,80 @@
+// The newest negative is used twice. The big enlargement goes in the
+// developer. Smaller contact prints go on the line, six either side.
+import type { Photograph } from '../../photos/album';
+
+export type Negative = Pick<Photograph, 'id' | 'blob'>;
+export interface Reader {
+  canvas(): HTMLCanvasElement;
+  decode(blob: Blob): Promise<ImageBitmap | HTMLImageElement>;
+}
+
+const browser: Reader = {
+  canvas: () => document.createElement('canvas'),
+  async decode(blob) {
+    if (typeof createImageBitmap === 'function') return createImageBitmap(blob);
+    const url = URL.createObjectURL(blob);
+    try {
+      const image = new Image();
+      image.src = url;
+      await image.decode();
+      return image;
+    } finally { URL.revokeObjectURL(url); }
+  },
+};
+
+export interface Box { x: number; y: number; w: number; h: number }
+export interface Sheet {
+  canvas: HTMLCanvasElement;
+  contact: Box[];
+  enlargement: Box;
+}
+
+/** Keep the white margins of a real print. A tall sky shouldn't lose
+ * the street at the bottom when it is laid in a wide tray. */
+function expose(ctx: CanvasRenderingContext2D, image: CanvasImageSource & { width: number; height: number }, box: Box): void {
+  const k = Math.min((box.w - 4) / image.width, (box.h - 4) / image.height);
+  const w = image.width * k, h = image.height * k, x = box.x + (box.w - w) / 2, y = box.y + (box.h - h) / 2;
+  ctx.fillStyle = '#28211a';
+  ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+  ctx.drawImage(image, x, y, w, h);
+}
+
+/** One atlas for both meshes, at most one decoded original held at once.
+ * Leave a paper gutter round each image for the lower mip levels. */
+export async function contactSheet(
+  roll: readonly Negative[], current: () => boolean, reader: Reader = browser,
+): Promise<Sheet | null> {
+  if (!roll.length || !current()) return null;
+  const canvas = reader.canvas();
+  let kept = false;
+  try {
+    canvas.width = Math.max(624, Math.min(4, roll.length) * 240);
+    canvas.height = 444 + Math.ceil(roll.length / 4) * 316;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingQuality = 'high';
+    const enlargement = { x: 9, y: 9, w: 606, h: 426 }, contact: Box[] = [];
+    for (const photo of roll) {
+      if (!current()) return null;
+      let image: ImageBitmap | HTMLImageElement | undefined;
+      try {
+        image = await reader.decode(photo.blob);
+        if (!current()) return null;
+        if (!(image.width > 0 && image.height > 0)) continue;
+        const i = contact.length;
+        const box = { x: 8 + i % 4 * 240, y: 452 + Math.floor(i / 4) * 316, w: 224, h: 300 };
+        expose(ctx, image, box);
+        if (!i) expose(ctx, image, enlargement);
+        contact.push(box);
+      } catch { /* Skip a damaged negative and carry on with the others. */ }
+      finally { if (image && 'close' in image) image.close(); }
+    }
+    if (!contact.length) return null;
+    kept = true;
+    return { canvas, contact, enlargement };
+  } finally {
+    if (!kept) canvas.width = canvas.height = 1;
+  }
+}

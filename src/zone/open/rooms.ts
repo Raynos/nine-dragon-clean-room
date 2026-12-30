@@ -30,7 +30,8 @@ import type { InRoom } from '../../mmo/state';
 import { comesIn, faces, goesOut, holds, hull, into, placeIn, type Does, type Lives, type Piece, type RoomCard, type Side } from '../rooms/card';
 import { LAMP, POWER, front } from '../rooms/front';
 import { RoomLens } from '../rooms/lens';
-import { alone, before, behind, draws, shadeOf, sideOf, SIDES, solids, thing } from '../rooms/shell';
+import type { Darkroom } from '../rooms/darkroom';
+import { alone, before, behind, draws, dryingLine, shadeOf, sideOf, SIDES, solids, thing } from '../rooms/shell';
 import { dice } from '../../look/stand/street';
 import { plays, type Place, type Round } from '../rooms/hands';
 import { Props } from '../stories/props';
@@ -78,6 +79,7 @@ class Made {
 /** for the arrow (road.ts): the inside of the door, where 'Go out' stands; and is a goal in this very room? */
 export const roomOf = (card: RoomCard): InRoom => ({ door: placeIn(card, 0, card.size[1] / 2 - 0.3), holds: (p) => holds(card, p, 0.5) });
 export class Within {
+  private prints?: Darkroom;
   /** his hands are at one of them: the lens is there, and nothing stands before it */ busy = false; /** walls that are not drawn just now: a story has its own there, with an open door in it */ readonly without = new Set<Side>();
   private readonly body; private readonly off = new Set<number>(); private wait = 0; private readonly black: THREE.Mesh; private readonly gone: () => void;
   /** (no iron of the street's holds his line in here: it would pull him out through the wall) */ private readonly none = (): readonly Anchor[] => []; private readonly irons;
@@ -89,8 +91,19 @@ export class Within {
     indoors(card.lamps.map((l) => { const p = placeIn(card, l.at[0], l.at[2], l.at[1]); return { at: [p.x, p.y, p.z] as const, colour: l.colour, power: l.power, shade: shadeOf(card, l) }; }));
     const all = (card.lives ?? []).filter((l) => !l.hours || o.clock.between(l.hours[0], l.hours[1])).map((l, i) => this.man(l, i)), r = Math.hypot(m.hx, m.hz); this.gone = brings(o.game.scene, { on: of, box: { min: { x: m.x - r, y: m.y - m.hy, z: m.z - r }, max: { x: m.x + r, y: m.y + m.hy, z: m.z + r } }, now: () => all });
     o.mmo.within = this.his = roomOf(card); this.irons = o.game.hero.moreHooks; o.game.hero.moreHooks = this.none; this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
+    const line = dryingLine(card);
+    if (line) {
+      const side = sideOf(card, line.piece) ?? 'middle';
+      const wall = made.parts.find(([s]) => s === side)?.[1];
+      if (wall) void import('../rooms/darkroom').then(({Darkroom}) => {
+        if (o.mmo.within !== this.his) return;
+        this.prints = new Darkroom(wall, line.pegs);
+        this.review();
+      }).catch(() => { /* Keep the original portraits if the room is offline. */ });
+    }
   }
   get tables(): readonly Table[] { return this.made.tables; }
+  review(): void { void this.prints?.refresh(); }
   private man(l: Lives, i: number): Live {
     return { who: { id: `${this.of}/${this.card.id}/${i}`, role: 'sitter', voice: l.voice ?? 'tiles', kind: l.child ? 'child' : undefined, seed: l.seed, pace: 0, stops: [], walks: [] }, pos: placeIn(this.card, l.at[0], l.at[1]), vel: { x: 0, y: 0, z: 0 }, facing: this.card.door.out + l.turn * Math.PI / 180, doing: l.does, seat: l.seat ?? 0.45, look: null, far: 0, idle: true, act: null, /* (without this he would stand on his stool's place, whatever `doing` says) */ job: l.does === 'sit' ? 'sit' : null, pose: l.pose ?? null, holds: [], own: [0.02, 0.022, 0.026].map((v) => v * (0.7 + hash2(l.seed, 3))) as unknown as Live['own'] };
   }
@@ -102,13 +115,15 @@ export class Within {
   }
   /** how the lens stands decides which walls are drawn, and what stands before it goes */
   draw(dt: number): void {
-    for (const t of this.tables) t.draw(dt); const { card } = this, { camera, hero: { pos } } = this.o.game, hide = behind(card, camera.position), eye = into(card, camera.position), him = into(card, { x: pos.x, y: pos.y + 1.1, z: pos.z });
+    for (const t of this.tables) { t.draw(dt); if (t.round.print) this.prints?.draw(t.round.print); }
+    const { card } = this, { camera, hero: { pos } } = this.o.game, hide = behind(card, camera.position), eye = into(card, camera.position), him = into(card, { x: pos.x, y: pos.y + 1.1, z: pos.z });
     for (const [side, g] of this.made.parts) g.visible = side === 'middle' || (!hide.has(side) && !this.without.has(side)); for (const [p, side, g] of this.made.things) g.visible = !(side && hide.has(side)) && (this.busy || !before(p, eye, him));
   }
   private hum = 3;
   tick(dt: number): void { const { hum } = this.card; if (hum && (this.hum -= dt) <= 0) { this.hum = hum.every * (0.6 + Math.random() * 0.8); this.o.game.sound(hum.id, placeIn(this.card, 0, -this.card.size[1] / 2, 1)); } if ((this.wait -= dt) <= 0) { this.wait = AGAIN; this.clears(); } }
   end(): void {
     const { phys, dens } = this.o.fight, { world } = phys; for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); }
+    this.prints?.stop();
     world.removeRigidBody(this.body); phys.platforms.delete(this.body); this.props.stop(); this.black.removeFromParent(); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); indoors(null); this.gone(); this.o.game.hero.wade = 1; if (dens.quiet === this.quiet) dens.quiet = this.was; if (this.o.mmo.within === this.his) this.o.mmo.within = null; const { hero } = this.o.game; if (hero.moreHooks === this.none) hero.moreHooks = this.irons;
   }
 }
@@ -183,7 +198,11 @@ export default {
     const bends = (w: Within, t: Table): void => {
       t.again(); if (o.plays(plays(t.does.hands!.what, t.round, t.place, { input: o.input, sound: (id) => { if (id === 'cricket') chirps(o.audio); else game.sound(id, t.place.at); }, aspect: () => game.camera.aspect, ends: (q) => { if (q.says) says(w, q.says); done(w, t.does, !!q.says); }, stops: () => { w.busy = false; } }))) w.busy = true;
     };
-    const does = (w: Within, d: Does): void => { const t = w.tables.find((x) => x.does === d); if (t) bends(w, t); else done(w, d); };
+    const does = (w: Within, d: Does): void => {
+      if (d.id === 'look' || d.id === 'bath') w.review();
+      const t = w.tables.find((x) => x.does === d);
+      if (t) bends(w, t); else done(w, d);
+    };
     /** the words of whoever keeps the room, and their voice, if there is one for these */
     const says = (w: Within, text: string): void => { mmo.note({ type: 'say', text }); const [keeper] = w.card.lives ?? []; if (keeper) void speaks(o, 'rooms', text, keeper.child ? 'child' : keeper.voice ?? 'tiles').catch(() => {}); };
     const done = (w: Within, d: Does, told = false): void => {
