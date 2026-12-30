@@ -79,7 +79,8 @@ export function rattle(s: number, pieces: readonly Tool[], iron: BufferGeometry,
   let ready = false, moving = false;
   return (bucket: Object3D, dt: number): number => {
     centre.set(0, -.27 * s, 0).applyMatrix4(bucket.matrixWorld);
-    const jump = !ready || dt <= 0 || dt > .1 || centre.distanceToSquared(was) > .16;
+    const jump = !ready || dt > .1 || centre.distanceToSquared(was) > .16;
+    if (!jump && !(dt > 0)) return 0;
     if (jump) {
       ready = true; moving = false; force.setScalar(0);
     } else {

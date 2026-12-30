@@ -56,6 +56,12 @@ it.each([24, 30, 60, 90])('leans off the lip and rings once on the return at %i 
     bucket.position.set(x, 0, z);
     bucket.updateMatrixWorld();
     const hit = bucket.userData.rattle(bucket, 1 / hz);
+    // A redraw for a pause or photograph must preserve the load.
+    if (t >= .55 && t <= .92) {
+      const before = point(at);
+      expect(bucket.userData.rattle(bucket, 0)).toBe(0);
+      expect(point(at).distanceTo(before)).toBe(0);
+    }
     const sound = wire.step(1 / hz, bucket.position, { x, y: -.175, z }, hit);
     if (sound) sounds.push([t, sound]);
     strike = Math.max(strike, hit);
