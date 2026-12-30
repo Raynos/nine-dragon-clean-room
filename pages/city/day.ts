@@ -13,6 +13,7 @@ import { darkPicture, type Dark } from '../../src/look/dark';
 import { inTurns, ShadeInTurns } from '../../src/draw/shade-turns';
 import { softShade } from '../../src/look/light/soft-shade';
 import { oppositeBank } from '../../src/look/light/harbour';
+import { Firelight } from '../../src/look/light/firelight';
 import { HarbourLight } from './harbour-light';
 import type { Look } from '../../src/page/draw';
 import type { Tier } from '../../src/render/tier';
@@ -52,6 +53,7 @@ export class Day {
   readonly shines: N = this.lit.mul(mix(1, this.homes, this.afar));
   private readonly sunColour = colour(); private readonly sky = colour(); private readonly ground = colour();
   readonly horizon = new HarbourLight();
+  readonly firelight = new Firelight();
   private readonly skyline = this.horizon.skyline; private readonly under = this.horizon.under; private readonly glow = this.horizon.glow;
   private readonly way = common(new THREE.Vector3(0, 1, 0)); private readonly which = common(0); private readonly thrown = common(1); private readonly far = this.horizon.lamps; private readonly least = common(0.2); private readonly own = common(0); private readonly he = common(new THREE.Vector3()); private readonly haze = common(new THREE.Vector2());
   private readonly sun = new THREE.DirectionalLight(0xffffff, 1); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly gets: Uint8Array<ArrayBuffer>;
@@ -107,12 +109,16 @@ export class Day {
 
   /** the city's look in this light, for Page.open */
   readonly look = (material: THREE.Material) => (renderer: THREE.WebGPURenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, tier: Tier): Look => {
+    this.firelight.mount(scene);
     renderer.toneMapping = THREE.NoToneMapping; scene.background = null; scene.fog = null;
     const phone = tier.name === 'phone', all = new THREE.AmbientLight(0xffffff, 1), s = this.sun, c = s.shadow.camera;
     s.castShadow = !this.without.has('sun'); s.shadow.mapSize.setScalar(tier.shadowMap); Object.assign(c, { left: -NEAR, right: NEAR, top: NEAR, bottom: -NEAR, near: 1, far: 320 }); s.shadow.normalBias = 0.06; s.shadow.bias = -0.0004; (s.shadow as N).filterNode = softShade(!phone); s.shadow.autoUpdate = false; (s.shadow as N).shadowNode = this.shade;
     // (a place is read half a cell off the wall, so that no wall reads its own inside)
     const off: N = positionWorld.add(normalWorld.mul(this.file.cell * 0.6));
-    (all as N).colorNode = Fn(() => { const all: N = this.falls(this.air(off), normalWorld); return this.pools ? all.add(this.pools.falls(positionWorld, normalWorld)) : all; })();
+    (all as N).colorNode = Fn(() => {
+      const all: N = this.falls(this.air(off), normalWorld).add(this.firelight.falls(positionWorld, normalWorld));
+      return this.pools ? all.add(this.pools.falls(positionWorld, normalWorld)) : all;
+    })();
     (s as N).colorNode = Fn(() => { const two: N = (texture3D(this.suns, this.where(off)) as N).level(0); return this.sunColour.mul(smoothstep(0.08, 0.7, mix(two.r, two.g, this.which))).mul(mix(1, this.dusk, this.afar)); })();
     scene.add(all, s, s.target); (scene as N).backgroundNode = Fn(() => this.behind(positionWorldDirection))(); (scene as N).fogNode = Fn(() => this.veil())();
     this.dark = darkPicture(renderer, scene, camera, { phone, shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
@@ -122,7 +128,7 @@ export class Day {
   };
 
   /** the city is left: its pictures and passes go */
-  dispose(): void { this.bank?.removeFromParent(); this.bank?.geometry.dispose(); this.bank?.material.dispose(); this.bank = null; this.pools?.dispose(); this.light.dispose(); this.suns.dispose(); this.streets.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
+  dispose(): void { this.bank?.removeFromParent(); this.bank?.geometry.dispose(); this.bank?.material.dispose(); this.bank = null; this.pools?.dispose(); this.firelight.dispose(); this.light.dispose(); this.suns.dispose(); this.streets.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
 
   set(name: keyof typeof HOURS): void {
     const h = HOURS[name]; this.now = name; const put = (u: N, v: readonly number[]): void => { (u.value as THREE.Color).setRGB(v[0]!, v[1]!, v[2]!); };

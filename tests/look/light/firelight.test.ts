@@ -1,0 +1,63 @@
+import { expect, test } from 'vitest';
+import { Vector3 } from 'three/webgpu';
+import { Firelight, fromSky, RANGE } from '../../../src/look/light/firelight';
+
+const shell = (x: number) => ({ x, y: 70, z: 20, tint: [1, .04, .1] as const, power: 0 });
+
+test('lamps light the actual side of a parapet and spare its shadow', () => {
+  const a = shell(12);
+  const scene = {}, lamp = new Firelight();
+  lamp.mount(scene);
+  const fires = [a, shell(27)];
+  let count = 0;
+  const live = fromSky(scene, fires, { cast(x, y, z, dx, dy, dz, far) {
+    expect(dx*dx + dy*dy + dz*dz).toBeCloseTo(1);
+    count++;
+    return dx > 0 && (15-x)/dx > 0 && (15-x)/dx < far ? { t: (15-x)/dx } : null;
+  } })!;
+  for (let i = 0; i < 72; i++) {
+    const was = count;
+    live.draw();
+    expect(count - was).toBeLessThanOrEqual(64);
+  }
+  const idle = count;
+  expect(idle).toBeGreaterThan(500);
+  live.draw();
+  expect(count).toBe(idle);
+  expect(lamp.at.w).toBe(0);
+  a.power = .8;
+  live.draw();
+  expect(lamp.at.x).toBe(12);
+  expect(lamp.at.w).toBeGreaterThan(.5);
+  expect(lamp.range(new Vector3(22, 70, 20))).toBeCloseTo(3, 0);
+  expect(lamp.range(new Vector3(-12, 70, 20))).toBe(RANGE);
+  expect(lamp.range(new Vector3(12, 70, -12))).toBe(RANGE);
+  fires[1].power = 1;
+  live.draw();
+  expect(lamp.at.x).toBe(27);
+  expect(lamp.range(new Vector3(34, 70, 20))).toBe(RANGE);
+  live.hide();
+  expect(lamp.at.w).toBe(0);
+  live.draw();
+  expect(lamp.at.w).toBeGreaterThan(0);
+  live.end();
+  expect(lamp.at.w).toBe(0);
+  lamp.dispose();
+  expect(fromSky(scene, fires, { cast: () => null })).toBeUndefined();
+});
+
+test('a delayed close of the previous district cannot cancel a new display', () => {
+  const lamp = new Firelight(), scene = {}, a = shell(7), b = shell(22);
+  lamp.mount(scene);
+  const old = fromSky(scene, [a], { cast: () => null })!;
+  const next = fromSky(scene, [b], { cast: () => null })!;
+  a.power = b.power = 1;
+  for (let i = 0; i < 39; i++) next.draw();
+  old.draw();
+  old.end();
+  expect(lamp.at.x).toBe(22);
+  expect(lamp.at.w).toBeGreaterThan(.25);
+  lamp.dispose();
+  next.draw();
+  expect(lamp.at.w).toBe(0);
+});

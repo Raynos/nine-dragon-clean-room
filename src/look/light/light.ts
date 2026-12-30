@@ -12,6 +12,7 @@ import { linesBurn, linesFollow } from './lines';
 import { Near, NEAREST } from './near';
 import type { Ask } from './worker';
 import type { Roofs } from './roofs';
+import type { Firelight } from './firelight';
 import { atOnce } from '../../core/breath';
 import { upright, uprights, type Turned } from './boxes';
 import { askews } from './round';
@@ -73,6 +74,8 @@ class CityLightNode extends (THREE as N).AnalyticLightNode {
       const soft: N = mirrored ? float(1).sub(mirrored(p).mul(clamp(n.y, 0, 1))) : float(1);
       context.radiance.addAssign(one.light.mul(0.45).add(two.light.mul(0.55)).mul(shine.div(Math.PI)).mul(mix(float(1), float(0.6), roughness as N)).add(sky.mul(two.sky.mul((wide as N).x).mul(clamp(r.y.mul(1.5).add((wide as N).y), 0, 1)).div(Math.PI))).mul(soft));
     }
+    // Bodies already test a ray to each flare and have their own cloth response.
+    if (!guest && plain?.firelight) context.irradiance.addAssign(plain.firelight.falls(p, n));
     if (parts.near) near.each(p, (way, colour) => {
       builder.lightsNode.setupDirectLight(builder, this, { lightDirection: way.transformDirection(cameraView()), lightColor: colour });
       // (a lamp behind him burns along his edge in its own colour)
@@ -118,7 +121,7 @@ export class CityLight extends THREE.Light {
   readonly shade = common(new THREE.Color(0, 0, 0));
   /** The plain city's own light (pages/city/day.ts), set before anybody is drawn; null: there is no plain city round this place. TSL. `air`: the lamps' light and the share of open sky at a place, one read;
    *  `falls`: what of it falls on a face that looks along `n`. Bodies read it once a corner, a step out along their own roundness, so that each side has the light of its side */
-  plain: { air(p: N): { lamps: N; open: N }; falls(air: { lamps: N; open: N }, n: N, somebody?: boolean): N } | null = null;
+  plain: { firelight?: Firelight; air(p: N): { lamps: N; open: N }; falls(air: { lamps: N; open: N }, n: N, somebody?: boolean): N } | null = null;
   /** what falls on people beside the lamps, wherever they stand (FOLK): fill, floor, rim, least rim */ readonly folk = common(new THREE.Vector4(...folkAt(0)));
   /** when they give way to the lamps beside somebody (YIELDS) */ readonly yields = common(new THREE.Vector3(...YIELDS, 0));
   /** 0: a street; 1: a talk or a film (FILMED) */ filmed(much: number): void { (this.folk.value as THREE.Vector4).set(...folkAt(much)); (this.yields.value as THREE.Vector3).z = much; }

@@ -21,6 +21,7 @@ import { Dragon, Moves } from './dragon';
 import { MarketNet, marketNets } from './market-net';
 import { streetThings } from '../../look/street/look';
 import { lines } from '../../look/light/lines';
+import { fromSky } from '../../look/light/firelight';
 import { PLAN } from './plan';
 import { roofThings } from './roofs';
 import { roomThings } from './rooms';
@@ -56,6 +57,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   // into the player's lens. The lower walk sees the rest of the school.
   const school = new Carp(phone, -2.34), pilot = lamps.length;
   const wishes = new WishLights(phone), sky = new SkyLights(phone);
+  let field: ReturnType<typeof fromSky>;
   lamps.push({ at: [-3, 252, 110], colour: [1, .245, .065], power: 164, reach: 10, kind: 'lamp' });
   const banks = lamps.length;
   for (const _ of wishes.points) lamps.push({ at: [1, 237, 114], colour: [1, .303, .083], power: 51, reach: 12, kind: 'lamp' });
@@ -75,6 +77,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     begin(game) {
       comes ??= aloft(up);
       hero = () => game.hero.pos;
+      const fire = field = fromSky(game.scene, sky.flow.shells, game.fight.phys);
       seeThrough(game.scene, sky.mesh.material, sky.smoke.mesh.material);
       const source = spill = new ClothLight(game.scene, game.fight.phys);
       const festival = sounds = new Festival((id, at) => game.sound(id, at));
@@ -105,7 +108,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
         },
-        draw() { dance.draw(); }, stop() { hero = sounds = undefined; sky.clear(); source.end(); spill = undefined; lower(); dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { hero = sounds = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
@@ -116,10 +119,11 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       school.advance(dt, at, covered);
       wishes.advance(dt, at, school.leader, covered);
       if (!covered) sky.advance(dt, eye, sounds?.sky);
+      if (covered) field?.hide(); else field?.draw();
       if (at && !covered) spill?.draw(dt, at, school.lights, wishes.flow.running ? wishes.flow.all : [], sky.flow.shells);
       else spill?.cover();
       if (!covered) sounds?.draw(dt, eye, school.lamp, wishes.flow);
     },
-    end() { sky.dispose(); spill?.end(); school.dispose(); wishes.dispose(); },
+    end() { sky.dispose(); field?.end(); spill?.end(); school.dispose(); wishes.dispose(); },
   };
 };
