@@ -10,6 +10,7 @@
 //
 // Bible 1.3 (one node material), 4.5 (little mirror on dry stone), 4.6 (wet: darker, glossier, puddles), 4.12 (wear with a cause).
 import { common, commonList } from '../common';
+import { settlement } from './settlement';
 import * as THREE from 'three/webgpu';
 import { twin } from '../one-text';
 import {
@@ -165,7 +166,10 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   // The market used to ignore passing showers. Its paving is washed before
   // opening and retains water in the low spots long after the crowns dry.
   const puddles = extra.damp?.stone ? max(rain, slabs.mul(clamp(paint.a.add(.48).add(sky.wet.mul(.32)), 0, 1))) : rain;
-  const { pool } = water({ much: puddles, slow: n1.r, fine: n2.r, high: colour.a, level });
+  const settled = extra.damp?.stone
+    ? settlement(st,slabs.mul(level),n2.g,clamp(sky.wet,0,1)) : undefined;
+  const highStone = settled ? colour.a.add(settled.crown) : colour.a;
+  const { pool } = water({ much: puddles, slow: n1.r, fine: n2.r, high: highStone, level });
   const film: N = mix(rain, puddles, level).mul(mix(n2.b.mul(.25).add(.45).add(damp.mul(.35)), float(1), level));
 
   // rust breaks through paint and tin in patches, with a dark run under each
@@ -215,12 +219,14 @@ function scanned(scans: Scans, dirt: { streaks: THREE.Texture; noise: THREE.Text
   painted = mix(painted, mix(vec3(grey(tint)).mul(.42), mix(vec3(grey(tint)), tint, .75).mul(1.28).add(.012), wall).mul(pores), worn.mul(.7)); painted = mix(painted, stain.add(tint.mul(.25)), soiled).mul(max(exp(run.x.mul(-11)).mul(.3), exp(run.y.mul(-6)).mul(.42)).add(hand.mul(n2.r).mul(.22)).mul(wall.oneMinus()).oneMinus());
   // (wet stone glitters: its film follows the grain, finer than the scan holds)
   const grain: N = vec2(n3.r, n3.g).sub(.5).mul(film).mul(level).mul(.22).mul(rained);
-  const bent: N = relief.rg.mul(2).sub(1).mul(ribs.mul(1.5).add(1)).add(grain).mul(float(1).sub(pool.mul(kept ? .6 : .86))).mul(mix(float(1), coat.mul(mix(float(.12), float(.42), wall)), plain)), slope: N = kept ? bent.mul(.32) : bent;
+  const bent: N = relief.rg.mul(2).sub(1).mul(ribs.mul(1.5).add(1)).add(grain).mul(float(1).sub(pool.mul(kept ? .6 : .86))).mul(mix(float(1), coat.mul(mix(float(.12), float(.42), wall)), plain));
+  const slope: N = settled ? bent.mul(.32).add(settled.tilt.mul(pool.mul(.91).oneMinus())) : kept ? bent.mul(.32) : bent;
   const flat: N = float(1).sub(relief.a).mul(.85).oneMinus();
   let rough: N = mix(mix(relief.b, float(.95), grime.mul(.75)), float(.92), rust);
   rough = mix(rough, float(.62), bare);
   rough = mix(rough, rough.mul(.42).add(.05), film.mul(rained.mul(.85).add(.15))); // (mere damp leaves the grain as quiet as it was: every grain of it caught the lamps)
   rough = kept ? mix(mix(float(soaked ? .46 : .32), float(soaked ? .6 : .44), smoothstep(.2, .9, rough)), float(soaked ? .4 : .28), pool).add(soak.oneMinus().mul(.2)) : mix(rough, float(.07), pool);
+  if (settled) rough = rough.mul(settled.finish.add(1)).clamp(.17,.69);
   // slopes that change within a pixel (Tokuyoshi and Kaplanyan)
   const sx: N = dFdx(slope), sy: N = dFdy(slope), wide: N = min(dot(sx, sx).add(dot(sy, sy)).mul(.55), .16).mul(ribs.mul(.9).oneMinus());
   rough = sqrt(clamp(rough.mul(rough).add(wide), .0016, 1)).mul(ribs.mul(.42).oneMinus());

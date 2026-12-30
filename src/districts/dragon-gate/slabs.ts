@@ -1,10 +1,9 @@
 // Which of the square's slabs have a colour of their own: the deck is cool slate; a way of paler, trodden ones, 3 m wide between two lines of brass, leads from the gate and from the
 // travel stop past the stone lotus to the tea house and on along the opening; and a few in terracotta lie about. Each of those is one slab of the scan, from joint to joint; the way is cut out of them.
 import type { Lamp } from '../../look/parts/shape';
+import { REPEAT, ROWS } from '../../look/scans/flagstones';
 import { DECK, isHole } from './plan';
 
-/** the scan `paving-slabs` repeats every 3 m, in three rows. For each: where it begins and ends in the picture, and where its slabs do (m; the last one runs on into the next repeat) */
-const REPEAT = 3, ROWS = [{ from: .03, to: 1.035, joints: [.207, 1.328, 2.11, 3.207] }, { from: 1.035, to: 2.031, joints: [.258, 1.195, 2.18, 3.258] }, { from: 2.031, to: 3.03, joints: [.02, 1.016, 1.887, 3.02] }] as const;
 /** where people have walked for fifty years */
 const WAYS = [[[13, 83.4], [1.6, 89], [-5, 94.4], [-11.4, 99.6], [-11.5, 127]], [[-9.2, 82.8], [-7.6, 88], [-5.59, 92.95]]] as const, HALF = 1.5, BRASS = .035;
 /** The lamps whose light lies in the damp paving as long coloured lines: those before the deck's north half, the coloured ones first, no two within 2.5 m */
