@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { attribute, frontFacing, mix, normalize, select, transformNormalToView, uniform, vec3 } from 'three/tsl';
 import type { RGB } from '../town/clothes';
 import { fruit, greens } from './produce';
+import { bow, yoke } from './yoke';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
@@ -121,7 +122,7 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
     ...[-0.32, 0.02, 0.35].flatMap((x, k): Bit[] => [{ g: new THREE.CylinderGeometry(0.16, 0.12, 0.11, 12, 1, true).translate(x, 0.895, 0.62), c: hex(0xa07a44) }, ...laid(fruit((['orange', 'lime', 'apple'] as const)[k]!, 11 + k, 0.15, k === 1 ? 0.034 : 0.04, 2), x, 0.945, 0.62)])],
   // a carrying pole over one shoulder, a little bent by what hangs from its two ends: greens in front, oranges behind
   pole: () => [
-    ...[-3, -2, -1, 0, 1, 2].map((i): Bit => ({ g: rod(0.017, 0, -0.012 * (i / 3) ** 2 * 3, i * 0.26, 0, -0.012 * ((i + 1) / 3) ** 2 * 3, (i + 1) * 0.26, 6), c: POLE })),
+    ...[-3, -2, -1, 0, 1, 2].map((i): Bit => ({ g: rod(.017, 0, -bow(i * .26), i * .26, 0, -bow((i + 1) * .26), (i + 1) * .26, 6), c: POLE })),
     ...[-0.74, 0.74].flatMap((z): Bit[] => [
       ...[0, 1, 2].map((i): Bit => { const a = (i / 3) * Math.PI * 2 + 0.4; return { g: rod(ROPE, 0, -0.03, z, Math.sin(a) * 0.2, -0.72, z + Math.cos(a) * 0.2, 4), c: hex(0x33281a) }; }),
       { g: new THREE.CylinderGeometry(0.215, 0.15, 0.2, 14, 1).translate(0, -0.8, z), c: hex(0xa07a44) }, { g: new THREE.TorusGeometry(0.213, 0.014, 5, 16).rotateX(Math.PI / 2).translate(0, -0.7, z), c: hex(0x8a6436) },
@@ -242,7 +243,10 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
       q.setFromUnitVectors(Z, _a); return;
     }
     case 'pan': case 'ladle': { const s = t === 'pan' ? 'L' : 'R'; p.copy(w('hand' + s, s === 'L' ? 0.15 : -0.12, 1.02, 0.42)); if (d) { const f = along(s); p.addScaledVector(f, 0.07); if (t === 'ladle') q.setFromUnitVectors(Z, f); } return; }
-    case 'pole': p.copy(w('armR', -0.19, 1.36, 0)); p.x += 0.025; p.y += 0.075; q.setFromEuler(_e.set(-0.04, 0.05, 0)); return;
+    case 'pole':
+      if (d) yoke(d, p, q);
+      else { p.set(-.19 * k + .025, 1.36 * k + .075, 0); q.setFromEuler(_e.set(-.026, .05, 0)); }
+      return;
     case 'cage': p.copy(w('handL', 0.36, 0.8, 0.1)); p.y -= 0.07; p.x += 0.05; return;
     case 'bag': p.copy(w('handL', 0.24, 0.76, 0.03)); p.y -= 0.06; return;
     case 'furled': p.copy(w('handL', 0.24, 0.76, 0.03)); p.y -= 0.03; q.setFromEuler(_e.set(-0.2, 0, 0.05)); return;

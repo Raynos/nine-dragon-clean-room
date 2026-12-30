@@ -2,6 +2,7 @@
 // town/jobs.ts and stay as they are. A pose never repeats on a short loop: `t` runs on, and two people have two times.
 import { Quaternion, Vector3 } from 'three/webgpu';
 import type { Doll } from '../town/jobs';
+import { steadyPole } from './yoke';
 
 /** proud: the cage, the chin up and the eyes on what goes on at the side. over: far across a counter for the thing at the back. leads, led: a woman's left hand and a child's right.
  * pole: two baskets on a shoulder pole. tells, hears: two who talk as they walk, she on his right. eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. fan: the left hand on the hip. behind: the hands clasped behind the back. shades: a hand over the eyes. points: at something on the counter. listen and talk: two who have stopped */
@@ -217,7 +218,9 @@ export function bend(d: Doll, pose: Pose, t: number): void {
     case 'leads': roll(d, 'spine', -0.07); d.solve(); tip(d, 'chest', 0.07, 0.1); d.solve(); tip(d, 'neck', 0.06, 0.2); d.solve(); tip(d, 'head', 0.16, 0.35 + 0.1 * s(t * 0.6)); d.solve(); hand(d, 'L', 0.26, 0.66 * tall, 0.07 + 0.03 * s(t * 3), 0.4); return;
     case 'led': roll(d, 'spine', 0.08); d.solve(); tip(d, 'neck', -0.14, -0.25); d.solve(); tip(d, 'head', -0.2, -0.4 + 0.2 * s(t * 0.5)); d.solve(); hand(d, 'R', -0.21, 0.66, 0.07 + 0.03 * s(t * 3), 0.6); return;
     // the pole lies on the right shoulder and is held in front; the other arm swings wide against its weight
-    case 'pole': roll(d, 'spine', 0.09); d.solve(); tip(d, 'spine', 0.12); d.solve(); tip(d, 'neck', 0.02, 0.12); d.solve(); roll(d, 'head', 0.14); d.solve(); hand(d, 'R', -0.18, 1.25 * tall, 0.36, 0.9); d.arm('L', [0.55, -1, 0.1 + 0.12 * s(t * 5)], [0.5, -1, 0.25 + 0.12 * s(t * 5)]); return;
+    case 'pole':
+      roll(d, 'spine', .09); d.solve(); tip(d, 'spine', .12); d.solve(); tip(d, 'neck', .02, .12); d.solve(); roll(d, 'head', .14); d.solve();
+      steadyPole(d); d.arm('L', [.55, -1, .1 + .12 * s(t * 5)], [.5, -1, .25 + .12 * s(t * 5)]); return;
     case 'tells': {
       const say = 0.6 + 0.4 * s(t * 2.1);
       tip(d, 'chest', 0.02, -0.2); d.solve(); tip(d, 'neck', 0, -0.3); d.solve(); tip(d, 'head', 0.03 * s(t * 3.1), -0.45); d.solve(); roll(d, 'head', -0.08); d.solve();
