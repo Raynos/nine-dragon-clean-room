@@ -35,7 +35,21 @@ it('and it counts that stair from door to door, up and down', () => {
 it('and from up there to the door that leads down again, not over the edge', async () => {
   expect(gap(CLIMBS[0]![3], ROOF_DOWN)).toBeLessThan(0.01); const r = await runs({ x: 157.6, y: 223, z: 10.3 }, spot('hum-street', 'stop'), 12); expect(gap(r.pos, ROOF_DOWN), JSON.stringify(r)).toBeLessThan(2); expect(gap(r.at, ROOF_DOWN)).toBeLessThan(1);
 }, 60_000);
-it('but in the middle of a beat it leaves the way to the beat: in mission 4 he flies from that roof', async () => { const r = await runs({ x: 157.6, y: 223, z: 10.3 }, OUT, 1, null, M8, true); expect(gap(r.at, ROOF_DOWN), JSON.stringify(r)).toBeGreaterThan(5); const w = await runs({ x: 157.6, y: 223, z: 10.3 }, OUT, 1); expect(gap(w.at, ROOF_DOWN), JSON.stringify(w)).toBeLessThan(1); }, 60_000);
+it('but in the middle of a beat it leaves the way to the beat: in mission 4 he flies from that roof', async () => {
+  const start = { x: 157.6, y: 223, z: 10.3 };
+  const r = await runs(start, OUT, 1, null, M8, true);
+  expect(gap(r.at, ROOF_DOWN), JSON.stringify(r)).toBeGreaterThan(5);
+  // The roof now has a bend at 154.5, 223, 7.5. From here a straight
+  // line to the door leaves the path. Check the first safe turn, then
+  // follow the arrow round it and all the way to the same stair.
+  const first = await runs(start, OUT, 1);
+  const route = all.path(start, ROOF_DOWN, 20_000, true)!;
+  expect(gap(first.at, route[0]!), JSON.stringify(first)).toBeLessThan(1);
+  expect(all.lineClear(all.nearest(start, 1)!, first.at)).toBe(true);
+  const w = await runs(start, OUT, 12);
+  expect(gap(w.pos, ROOF_DOWN), JSON.stringify(w)).toBeLessThan(2);
+  expect(gap(w.at, ROOF_DOWN), JSON.stringify(w)).toBeLessThan(1);
+}, 60_000);
 it('and every stair of that kind is known to it', () => {
   const ways = Object.entries(import.meta.glob<string>('../../src/districts/*/zone.ts', { query: '?raw', import: 'default', eager: true })).flatMap(([, s]) => [...s.matchAll(/spot: '([a-z-]+)\/([a-z-]+)', within: true/g)].map((m) => [m[1]!, m[2]!] as const)); expect(ways.length).toBeGreaterThan(0);
   for (const [of, out] of ways) expect(CLIMBS.some(([id, door, up]) => id === of && (out === up || out === door)), `${of}/${out}`).toBe(true);
