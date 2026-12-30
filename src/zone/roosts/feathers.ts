@@ -173,11 +173,26 @@ export class Cut {
         const x=e*.016;
         this.quill([x,.077,0],[x,.029,-.01],.008,.003,blush);
         this.quill([x,.029,-.01],[x,.004,.005],.0035,.003,blush);
+        if (ring) {
+          // The hock and the pads fill the gaps between curved digits
+          // even in a close view of the number.
+          this.ellipsoid([x,.029,-.010],[.0041,.0046,.0043],blush,6,3);
+          this.quill([x,.004,.002],[x,.004,.008],.003,.004,blush,5);
+        }
         if(e>0&&ring) this.band(x);
         for(const t of [-1,0,1]) {
           const reach = .034-.010*Math.abs(t);
-          this.quill([x,.004,.005],[x+t*.012,-.004,reach],.0024,.0014,blush,4);
-          this.quill([x+t*.012,-.004,reach],[x+t*.014,-.012,reach+.004],.0015,.0004,bill,3);
+          if (ring) {
+            const knuckle:P=[x+t*.007,.004,reach*.68];
+            const pad:P=[x+t*.012,-.003,reach];
+            this.quill([x,.004,.005],[knuckle[0],.004,knuckle[2]+.0018],.0026,.0021,blush,4);
+            this.quill(knuckle,pad,.0021,.0017,tint(blush,.86),4);
+            this.quill(pad,[x+t*.014,-.006,reach+.004],.0018,.0012,bill,4);
+            this.quill([x+t*.014,-.006,reach+.004],[x+t*.014,-.012,reach+.004],.0012,.0003,bill,4);
+          } else {
+            this.quill([x,.004,.005],[x+t*.012,-.004,reach],.0024,.0014,blush,4);
+            this.quill([x+t*.012,-.004,reach],[x+t*.014,-.012,reach+.004],.0015,.0004,bill,3);
+          }
         }
         this.quill([x,.005,.005],[x,-.006,-.024],.0025,.0008,blush,4);
       }

@@ -43,7 +43,7 @@ it('presents an open right palm on the camera side and follows a first-person tu
   const under=tick();
   expect(under.z).toBeLessThan(-.42);
   expect(Math.abs(under.x)).toBeLessThan(.09);
-  expect(under.y).toBeCloseTo(1.338,2);
+  expect(under.y).toBeCloseTo(1.292,2);
   expect(him.anim.swordInHand).toBe(false);
   offer.end();
 },12000);
@@ -64,7 +64,11 @@ it.each(['hero','heroPhone'] as const)('raises a free palm, yields to work, then
   expect(offer.raised).toBe(false);
   const raised=tick(39);
   expect(offer.raised).toBe(true);
-  expect(raised.y).toBeCloseTo(251.338,2);
+  expect(raised.y).toBeCloseTo(251.292,2);
+  // Transform the perch back onto the actual hand, not the blade socket.
+  const palm=him.bones[him.rig.id.handL]!.worldToLocal(raised.clone());
+  expect(palm.z).toBeCloseTo(-.018,2);
+  expect(palm.y).toBeCloseTo(.078,2);
   expect(raised.z).toBeGreaterThan(112.25);
   expect(raised.x).toBeGreaterThan(-9.96);
   expect(state.contact).toBeUndefined();

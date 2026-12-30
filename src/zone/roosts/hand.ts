@@ -31,7 +31,7 @@ export class Palm {
     this.close=close;
     const c = Math.cos(facing), s = Math.sin(facing);
     const q=this.right?-1:1;
-    const side=q*(close ? .05 : .14+.104*ease((.99-distance)/.46));
+    const side=q*(close ? .027 : .14+.104*ease((.99-distance)/.46));
     const front=close ? .51 : .46;
     this.pose.turn=q*(close ? .09 : .23);
     this.pose[this.right?'right':'left'] = {
@@ -53,7 +53,9 @@ export class Palm {
   }
   where(): Vec {
     this.him.sockets[this.right?'gripR':'gripL'].getWorldPosition(this.grip);
-    this.grip.y += .034;
+    // The hilt socket is 30 mm from the hand plane. At its 78 mm
+    // station the pad rises 15.5 mm. Rest the curved toes on that pad.
+    this.grip.y -= .012;
     return this.grip;
   }
   end(): void {

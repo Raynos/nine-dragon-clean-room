@@ -49,7 +49,7 @@ it('waits for both feet to settle on the offered glove before remembering Ninete
   const bird=a.day.flock.birds[0]!;
   a.him.sockets.gripL.position.y+=.023;
   a.day.follow();
-  expect(bird.at.y).toBeCloseTo(a.him.sockets.gripL.position.y+.034);
+  expect(bird.at.y).toBeCloseTo(a.him.sockets.gripL.position.y-.012);
   a.offer?.press();
   a.tick(113);
   expect(a.him.idleHand).toBeUndefined();
