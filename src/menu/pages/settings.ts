@@ -5,7 +5,7 @@ import { PHONE } from '../../ui/phone-check';
 import type { Page, Row } from '../data';
 import { phoneCheck } from './phone-check';
 
-type Level = 'master' | 'speech' | 'sfx' | 'ambience' | 'music' | 'turn' | 'shake';
+type Level = 'master' | 'speech' | 'sfx' | 'ambience' | 'music' | 'turn' | 'shake' | 'vibration';
 const slide = (k: Level, name: string, lo = 0, hi = 1): Row => ({ slide: name, lo, hi, step: 0.05, get: () => settings[k], set: (v: number) => change({ [k]: v }) });
 const flag = (k: 'invert' | 'mini' | 'left' | 'meters' | 'fps', name: string, off = 'Off', on = 'On'): Row => ({ pick: name, of: [['false', off], ['true', on]], get: () => String(settings[k]), set: (v: string) => change({ [k]: v === 'true' }) });
 
@@ -17,8 +17,8 @@ export const settingsPage = (arc = false): Page => ({
     { head: 'Words' },
     { pick: 'Captions', of: [['off', 'Off'], ['on', 'On'], ['large', 'Large']], get: () => settings.captions, set: (v: string) => change({ captions: v as Settings['captions'] }) },
     { text: 'Talk you tap through is always written. Large makes it larger too.', quiet: true },
-    { head: 'Camera' },
-    slide('turn', 'Speed', 0.4, 2), slide('shake', 'Shake'), flag('invert', 'Up looks down'),
+    { head: 'Camera and controls' },
+    slide('turn', 'Speed', 0.4, 2), slide('shake', 'Shake'), flag('invert', 'Up looks down'), slide('vibration', 'Vibration'),
     { head: 'Screen' },
     flag('mini', 'Small map'), flag('meters', 'Health and breath', 'When needed', 'Always'),
     flag('fps', 'FPS counter'), flag('left', 'Touch buttons', 'On the right', 'On the left'),

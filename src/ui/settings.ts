@@ -12,7 +12,7 @@ export interface Settings {
   master: number; speech: number; sfx: number; ambience: number; music: number;
   /** times the camera's own speed */
   turn: number; invert: boolean;
-  shake: number;
+  shake: number; vibration: number;
   /** what is said is written too. What waits for an answer always is */
   captions: 'off' | 'on' | 'large';
   /** the stick under the right thumb, the buttons under the left */
@@ -27,12 +27,12 @@ export interface Settings {
   /** 'auto': by the device. Read once, at the next start (main.ts) */
   picture: 'auto' | 'phone' | 'desktop';
 }
-export const DEFAULTS: Settings = { master: 1, speech: 1, sfx: 1, ambience: 1, music: 1, turn: 1, invert: false, shake: 1, captions: 'on', left: false, mini: true, meters: false, fps: false, keys: USUAL, picture: 'auto' };
+export const DEFAULTS: Settings = { master: 1, speech: 1, sfx: 1, ambience: 1, music: 1, turn: 1, invert: false, shake: 1, vibration: 1, captions: 'on', left: false, mini: true, meters: false, fps: false, keys: USUAL, picture: 'auto' };
 const usual = (): Settings => ({ ...DEFAULTS, keys: { ...USUAL } });
 
-type Slide = 'master' | 'speech' | 'sfx' | 'ambience' | 'music' | 'turn' | 'shake';
+type Slide = 'master' | 'speech' | 'sfx' | 'ambience' | 'music' | 'turn' | 'shake' | 'vibration';
 const SOUND: readonly [Slide, string, number, number][] = [['master', 'Everything', 0, 1], ['speech', 'Voices', 0, 1], ['music', 'Music', 0, 1], ['sfx', 'Fights and steps', 0, 1], ['ambience', 'Streets and rain', 0, 1]];
-const CAMERA: readonly [Slide, string, number, number][] = [['turn', 'Speed', 0.4, 2], ['shake', 'Shake', 0, 1]];
+const CAMERA: readonly [Slide, string, number, number][] = [['turn', 'Speed', 0.4, 2], ['shake', 'Shake', 0, 1], ['vibration', 'Vibration', 0, 1]];
 type Choice = 'captions' | 'left' | 'picture';
 const CHOICES: Record<Choice, readonly (readonly [string, string])[]> = {
   captions: [['off', 'Off'], ['on', 'On'], ['large', 'Large']],

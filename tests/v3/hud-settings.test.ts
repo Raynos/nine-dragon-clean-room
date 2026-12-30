@@ -25,3 +25,18 @@ it('offers full meters in Settings, separately from the frame counter', () => {
     expect(JSON.stringify(keysPage().rows())).toContain('Tab');
   } finally { change(was); }
 });
+
+it('allows touch and gamepad vibration to be disabled without changing camera shake', () => {
+  const was = { ...settings };
+  try {
+    change('usual');
+    const row = settingsPage().rows().find(r => 'slide' in r && r.slide === 'Vibration');
+    if (!row || !('slide' in row)) throw new Error('No vibration slider');
+    expect(row.get()).toBe(1);
+    row.set(0);
+    expect(readSettings(JSON.stringify(settings))).toMatchObject({ vibration: 0, shake: 1 });
+    expect(readSettings('{"vibration":9}').vibration).toBe(1);
+    expect(readSettings('{"vibration":-5}').vibration).toBe(0);
+    expect(readSettings('{"shake":0.75}').vibration).toBe(1);
+  } finally { change(was); }
+});

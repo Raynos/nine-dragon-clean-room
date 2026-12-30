@@ -1,5 +1,6 @@
 import cityHours from '../../../../story/city-hours.json';
 import type { Vec } from '../../../core/hook';
+import { tap } from '../../../core/haptics';
 import { AT } from '../../../districts/drowned-market/where';
 import { stands } from '../../city/now';
 import type { Offer, Running, Zone } from '../../open';
@@ -23,7 +24,7 @@ export function pilot(o:Zone,life:Life): Running {
   const say=(text:string)=>o.mmo.note({type:'say',text});
   const clear=()=>live && !!boat?.ready && trading(o);
   const here=(at:Vec,reach:number)=>o.near(at,reach) && Math.abs(o.game.hero.pos.y-at.y)<.41;
-  const pulse=(shape:number[])=>{ if(o.input.device==='touch')globalThis.navigator?.vibrate?.(shape); };
+  const pulse=(shape:number[])=>tap(o.input,shape);
   function record(work:Work,t:Ticket,i:number){
     const result=take(life,work,t,i,now());
     if(!result)return;

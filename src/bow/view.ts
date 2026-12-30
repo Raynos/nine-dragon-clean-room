@@ -4,6 +4,7 @@ import { WEAPONS } from '../combat/data';
 import { lookDir } from '../combat/fighter';
 import type { Shot } from '../combat/shots';
 import type { Vec } from '../core/hook';
+import { tap } from '../core/haptics';
 import type { Input } from '../core/input';
 import { clamp } from '../core/rng';
 import type { Ahead } from '../look/ahead';
@@ -62,7 +63,7 @@ export class ArcView implements Extra {
     this.off = g.fight.on(e => {
       if (e.type === 'charged' && e.weapon === 'crossbow' && input.device === 'touch') {
         // Unsupported devices keep the physical closure and sight change.
-        globalThis.navigator?.vibrate?.([20, 32, 48]);
+        tap(input, [20, 32, 48]);
       }
       if (e.type === 'fire' && e.weapon === 'crossbow') {
         this.kick = 1;

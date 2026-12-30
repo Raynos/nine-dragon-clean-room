@@ -53,6 +53,7 @@ export class Input {
   mouseSens = MOUSE;
   touchSens = TOUCH;
   private padSens = 1;
+  vibration = 1;
   invertY = false;
   /** which key does what; `setKeys` changes it */
   private bound: Keys = USUAL;
@@ -62,9 +63,10 @@ export class Input {
 
   /** The settings sheet also calls this when only the volume changed.
    * Keep held buttons unless their bindings really changed. */
-  controls({ keys, turn, invert }: { keys: Keys; turn: number; invert: boolean }): void {
+  controls({ keys, turn, invert, vibration = 1 }: { keys: Keys; turn: number; invert: boolean; vibration?: number }): void {
     if ((Object.keys(this.bound) as Deed[]).some((k) => this.bound[k] !== keys[k])) this.setKeys(keys);
     this.mouseSens = MOUSE * turn; this.touchSens = TOUCH * turn; this.padSens = turn; this.invertY = invert;
+    this.vibration = vibration;
   }
 
   setKeys(keys: Keys): void {
