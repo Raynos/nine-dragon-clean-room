@@ -6,6 +6,7 @@ import type { GangRole } from '../../hero/gang';
 import type { Outfit, RGB } from '../../hero/garments';
 import type { Guard } from '../../hero/guard';
 import type { Hero } from '../../hero/hero';
+import { hardHat, pail } from './inspection';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 // (the company is slate blue with pale bands on chest, back and sleeves: they fight at dusk on a dark roof, and have to be seen at 20 m)
@@ -46,7 +47,7 @@ export const BAND: GangRole = { ...CREW[4] };
 export const HO: GangRole = { seed: 877, params: { sex: 0, age: 18, neck: NECK, height: 1.68, build: -0.5, muscle: 0.3, skin: 0.36, legRatio: 0.2, headScale: 1.03, face: { jawWidth: -0.4, chin: 0.1, cheek: 0.2, brow: -0.2, browTilt: 0.1, fat: 0.1, eyeSize: 0.4, noseLen: -0.2 } }, outfit: uniform(hex(0x8494a0), { bare: true, soft: true, kneeless: true, mute: true, pouches: 2, shell: hex(0xb98a1c), scuffed: 0.3 }) };
 export const SERGEANT: GangRole = { seed: 888, params: { sex: 0, age: 49, neck: NECK, height: 1.93, build: 0.9, muscle: 0.9, skin: 0.44, legRatio: -0.1, face: { jawWidth: 1, chin: 0.3, brow: 0.8, browTilt: 0.5, fat: 0.5, noseWidth: 0.6 } }, outfit: uniform(DUSK, { bare: true, long: true, pouches: 2, band: hex(0xe0b45a) }, { coat: { ...LONG }, cap: { col: PITCH, band: BRASS, peak: PITCH }, buttons: BRASS }) };
 
-const STEEL = new THREE.MeshStandardNodeMaterial({ color: 0xb9c0c6, roughness: 0.32, metalness: 0.85 }), PAIL = new THREE.MeshStandardNodeMaterial({ color: 0x8f979d, roughness: 0.42, metalness: 0.75, side: THREE.DoubleSide }), WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x4a2f1c, roughness: 0.7 }), WOOL = new THREE.MeshStandardNodeMaterial({ color: 0xb3202a, roughness: 0.95 }), SHELL = new THREE.MeshStandardNodeMaterial({ color: new THREE.Color(...YELLOW), roughness: 0.42, side: THREE.DoubleSide });
+const STEEL = new THREE.MeshStandardNodeMaterial({ color: 0xb9c0c6, roughness: 0.32, metalness: 0.85 }), WOOD = new THREE.MeshStandardNodeMaterial({ color: 0x6b452c, roughness: 0.54 }), WOOL = new THREE.MeshStandardNodeMaterial({ color: 0xb3202a, roughness: 0.95 });
 const GASH = new THREE.MeshStandardNodeMaterial({ color: 0x5a0505, roughness: 0.18, side: THREE.DoubleSide }), BLOOD = new THREE.MeshStandardNodeMaterial({ color: 0x7c0f0d, roughness: 0.3, side: THREE.DoubleSide });
 const hang = (body: Hero, bone: number, g: THREE.BufferGeometry, m: THREE.Material): THREE.Mesh => { const mesh = new THREE.Mesh(g, m); mesh.castShadow = true; body.bones[bone].add(mesh); return mesh; };
 /** the ring on his belt that his line goes to: on Ho it is empty, and that is what the film shows */
@@ -74,9 +75,7 @@ export function cutOn(body: Hero): THREE.Object3D {
 /** Ho's helmet, a size too big, a little over one ear. `lid.rotation` is his to push straight */
 export function lidOn(body: Hero): THREE.Object3D {
   const { id, m, restPos, restQ } = body.rig, k = m.hk, lid = new THREE.Group(), back = restQ[id.head].clone().invert(); lid.name = 'lid';
-  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.126 * k, 26, 14, 0, Math.PI * 2, 0, Math.PI * 0.53), SHELL), rim = new THREE.Mesh(new THREE.TorusGeometry(0.129 * k, 0.007 * k, 8, 30), SHELL), rib = new THREE.Mesh(new THREE.TorusGeometry(0.127 * k, 0.006 * k, 6, 20, Math.PI), SHELL);
-  shell.scale.set(0.93, 1, 1.1); rim.rotation.x = Math.PI / 2; rim.scale.set(0.95, 1.12, 1); rib.rotation.y = Math.PI / 2; rib.scale.x = 1.1; rim.position.y = -0.008 * k;
-  for (const o of [shell, rim, rib]) { o.castShadow = true; lid.add(o); }
+  lid.add(hardHat(k));
   const turn = new THREE.Group(); turn.add(lid); lid.rotation.set(0.1, 0, 0.13);
   turn.position.set(0, m.headY + 0.1 * k, -0.008 * k).sub(restPos[id.head]).applyQuaternion(back); turn.quaternion.copy(back); body.bones[id.head].add(turn);
   return lid;
@@ -105,12 +104,7 @@ export function strawIn(body: Hero, lid: THREE.Object3D | undefined = lidOf(body
 }
 /** the bucket for everybody's knives, in Ho's left hand */
 export function bucketIn(body: Hero): THREE.Object3D {
-  const s = body.body.s, g = new THREE.Group(), add = (geo: THREE.BufferGeometry, y: number, m: THREE.Material = STEEL): THREE.Mesh => { const mesh = new THREE.Mesh(geo, m); mesh.position.y = y * s; mesh.castShadow = true; g.add(mesh); return mesh; };
-  const wall = add(new THREE.CylinderGeometry(0.135 * s, 0.1 * s, 0.25 * s, 24, 1, true), -0.3, PAIL); wall.receiveShadow = true;
-  add(new THREE.CylinderGeometry(0.1 * s, 0.1 * s, 0.008 * s, 24), -0.42, PAIL); const rim = add(new THREE.TorusGeometry(0.135 * s, 0.006 * s, 8, 28), -0.175); rim.rotation.x = Math.PI / 2;
-  const grip = add(new THREE.TorusGeometry(0.135 * s, 0.004 * s, 6, 20, Math.PI), -0.175); grip.scale.y = 1.25;
-  // what he has taken in: three handles over the rim
-  for (const [x, z, a] of [[0.05, 0.03, 0.35], [-0.04, 0.05, -0.3], [0.01, -0.06, 0.12]]) { const h = add(new THREE.CylinderGeometry(0.011 * s, 0.013 * s, 0.2 * s, 8), -0.17, WOOD); h.position.x = x * s; h.position.z = z * s; h.rotation.z = a; }
+  const g = pail(body.body.s, STEEL, WOOD);
   // (it hangs straight down, whatever the hand does: whoever draws him calls `level` after his body)
   g.name = 'held'; body.sockets.gripL.add(g); g.userData.level = () => { body.sockets.gripL.getWorldQuaternion(g.quaternion).invert(); };
   return g;
