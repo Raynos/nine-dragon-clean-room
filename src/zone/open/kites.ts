@@ -1,6 +1,7 @@
 // The square can stream out while the courier is gone. Keep the catch
 // with his belongings, and hang it from the stall only on a real return.
 import { counter, hawker, peg } from '../neighbourhood/dragon-gate/kite-stall';
+import type { Ahead } from '../../look/ahead';
 import { album } from '../../photos/album';
 import { KitePrints } from '../neighbourhood/dragon-gate/kite-prints';
 import { kiteView, swallowView, printView } from '../neighbourhood/dragon-gate/approach';
@@ -45,7 +46,8 @@ export default {
       },
     };
     const leave = keepSilk(game.scene, keeper);
-    const prints = new KitePrints(game.scene,album,clear);
+    const { view } = game as { view?: Partial<Pick<Ahead,'makes'>> };
+    const prints = new KitePrints(game.scene,album,clear,undefined,root => view?.makes?.(root));
     let accepting = false;
 
     function clear() {

@@ -20,6 +20,7 @@ export class KitePrints {
     private readonly album: Album,
     private readonly changed: () => void,
     private readonly make = makePrint,
+    private readonly prepare?: (root: Object3D) => Promise<void> | undefined,
   ) {}
 
   step(dt: number, nearby: boolean): void | Promise<void> {
@@ -53,6 +54,11 @@ export class KitePrints {
     if (!hanging) return;
     try {
       const displayed = await this.make(hanging);
+      if (!current()) return displayed.stop();
+      // Prepare both material pipelines off screen. The first close-up
+      // should already see the clip and its photograph together.
+      try { await this.prepare?.(displayed.root); }
+      catch { displayed.stop(); return; }
       if (!current()) return displayed.stop();
       this.displayed = displayed;
       this.scene.add(displayed.root);

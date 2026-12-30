@@ -27,7 +27,12 @@ export function silver(data: Uint8ClampedArray, exposure: number, tint = 1): voi
     const density = smooth(.04,.65,exposure*(1.22-.26*light/255));
     const red = smooth(26,105,r - Math.max(g,b)), jade = smooth(19,82,Math.min(g,b)-r);
     const dye = tint * density;
-    const base = (1 - density*(1-.955*light/255)) * Math.sqrt(whites);
+    // Print down for the highlights. A filtered enlargement leaves
+    // pale silver under the dye, even below a saturated red flare.
+    const colour = Math.max(red,jade);
+    const lightest = Math.max(r,g,b);
+    const local = light + .87*colour*(lightest-light);
+    const base = Math.sqrt((1 - density*(1-.955*local/255))*whites);
     data[i] = 240*base*(1 - .59*jade*dye);
     data[i+1] = 234*base*(1 - .63*red*dye);
     data[i+2] = 217*base*(1 - (.12*jade + .69*red)*dye);

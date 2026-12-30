@@ -59,6 +59,27 @@ it('chooses the last lift from the line, then swaps the keeper when another is g
   prints.clear();
 });
 
+it('waits for both materials to compile before framing the present', async () => {
+  const shelf = new Album(null), scene = new Group();
+  await shelf.keep(frame('gift'));
+  await shelf.wash('gift',.71);
+  let finish!: () => void, building!: () => void;
+  const start = new Promise<void>(r => { building = r; });
+  const shader = new Promise<void>(r => { finish = r; });
+  const prints = new KitePrints(scene,shelf,vi.fn(),async p => clip(p),async () => {
+    building(); await shader;
+  });
+  await prints.step(.01,true);
+  const accepted = prints.give('gift');
+  await Promise.race([start,accepted]);
+  expect(prints.shown).toBeNull();
+  expect(scene.children).toHaveLength(0);
+  finish();
+  expect(await accepted).toBe(true);
+  expect(scene.children).toHaveLength(1);
+  prints.clear();
+});
+
 it('disposes a slow image if the player leaves between read and decode', async () => {
   const shelf = new Album(null), scene = new Group();
   const frameA = frame('a'), result = clip(frameA);

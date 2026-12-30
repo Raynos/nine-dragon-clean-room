@@ -51,6 +51,15 @@ it('developer reveals the city and fogs it black when left in the tray too long'
   expect(clear[3]).toBe(255);
 });
 
+it('keeps the bright red sparks legible against a dark sky on both kinds of print', () => {
+  const pixels = new Uint8ClampedArray([51,53,58,255,218,71,88,255,97,223,196,255]);
+  silver(pixels,.68);
+  expect(pixels[4]-pixels[0]).toBeGreaterThan(81);
+  expect(pixels[5]).toBeLessThan(pixels[4]*.65);
+  expect(pixels[9]-pixels[1]).toBeGreaterThan(81);
+  expect(pixels[8]).toBeLessThan(pixels[9]*.65);
+});
+
 it('hangs from the same anchor, damps the swing and releases the picture on departure', () => {
   const canvas = {width:640,height:360} as HTMLCanvasElement;
   const mount = new Mount(canvas,border(1440,900)), scene = new Group();
