@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { bytesOf } from '../../../core/base64';
 import survey from './profiles.json';
+import { gaps } from './gap';
 
 export function rangeGeometry(phone: boolean): THREE.BufferGeometry {
   const hop = phone ? 2 : 1, around = survey.width/hop;
@@ -70,6 +71,7 @@ export function rangeGeometry(phone: boolean): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(xyz, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(normal, 3, true));
+  g.setAttribute('aHorizon', new THREE.BufferAttribute(gaps(xyz, around), 4, true));
   g.setIndex(new THREE.BufferAttribute(index.subarray(0,count), 1));
   return g;
 }
