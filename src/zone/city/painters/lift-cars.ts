@@ -83,24 +83,31 @@ const turns = (X: number, Y: number, Z: number, yaw: number): ConstructorParamet
 const fills = (g: THREE.BufferGeometry, f: Form): void => { for (const [n, l, k] of [['position', f.place, 3], ['normal', f.out, 3], ['paint', f.paint, 4], ['pane', f.pane, 4]] as const) g.setAttribute(n, new THREE.BufferAttribute(new Float32Array(l), k)); };
 const RUN = shaft(RUNS.no, RUNS.top - RUNS.low, RUNS.low - RUNS.foot, RUNS.top - RUNS.low, false);
 class Cars implements Painter {
-  private readonly mesh: THREE.Mesh; private readonly geometry = new THREE.BufferGeometry(); private all: { no: number; at: THREE.Vector3; high: number; low: number; forms: readonly [near: readonly [number, number], far: readonly [number, number]]; far: boolean | null }[] = []; private index: THREE.BufferAttribute | null = null; private shown = ''; private readonly runs: THREE.Mesh; private readonly forms: readonly [THREE.BufferGeometry, THREE.BufferGeometry]; private t = 0;
+  private readonly mesh: THREE.Mesh; private readonly geometry = new THREE.BufferGeometry(); private all: { part: Part | undefined; no: number; at: THREE.Vector3; high: number; low: number; forms: readonly [near: readonly [number, number], far: readonly [number, number]]; far: boolean | null }[] = []; private index: THREE.BufferAttribute | null = null; private shown = ''; private readonly runs: THREE.Mesh; private readonly forms: readonly [THREE.BufferGeometry, THREE.BufferGeometry]; private t = 0;
+  // Painted owns these seven fixed parts. A cover changes which indices are
+  // visible. Rebuilding every shaft and its car took 8–14 ms for each cell.
+  private readonly known = new Set<Part>();
   private readonly parts = new Map<string, readonly Part[]>(); private readonly view = new THREE.Frustum(); private readonly turned = new THREE.Matrix4(); private readonly ball = new THREE.Sphere();
   constructor(private readonly site: Site) { this.mesh = new THREE.Mesh(this.geometry, site.lit(material())); this.mesh.name = 'the cars of the lifts'; this.mesh.frustumCulled = false; this.mesh.visible = false; site.scene.add(this.mesh);
     this.forms = [true, false].map((fine) => { const f = new Form(...turns(0, 0, 0, RUNS.yaw)); car(f, RUN, fine, 'car'); const g = new THREE.BufferGeometry(); fills(g, f); g.computeBoundingSphere(); return g; }) as [THREE.BufferGeometry, THREE.BufferGeometry];
-    this.runs = new THREE.Mesh(this.forms[1], this.mesh.material); this.runs.name = 'the lift that runs'; this.runs.position.set(RUNS.x, RUNS.low, RUNS.z); site.scene.add(this.runs); this.makes(); }
-  stands(id: string | number, parts: readonly Part[]): void { this.parts.set(String(id), parts); this.makes(); }
+    this.runs = new THREE.Mesh(this.forms[1], this.mesh.material); this.runs.name = 'the lift that runs'; this.runs.position.set(RUNS.x, RUNS.low, RUNS.z); site.scene.add(this.runs); }
+  stands(id: string | number, parts: readonly Part[]): void { this.parts.set(String(id), parts); for (const p of parts) this.known.add(p); }
   near(): void { /* (the plain box is never drawn from afar, so this one is there at every distance) */ }
   private makes(): void {
-    this.all = []; const all = new Form((x, y, z) => [x, y, z], (x, y, z) => [x, y, z]); const adds = (at: THREE.Vector3, yaw: number, s: Shaft, only?: 'shaft'): void => {
-      const forms = [true, false].map((fine) => { const f = new Form(...turns(at.x, at.y, at.z, yaw)); car(f, s, fine, only); const from = all.many; for (const k of ['place', 'out', 'paint', 'pane'] as const) for (const v of f[k]) all[k].push(v); return [from, f.many] as const; }); this.all.push({ no: s.no, at, high: s.up, low: s.down, forms: [forms[0]!, forms[1]!], far: null }); };
-    for (const p of [...this.parts.values()].flat()) adds(new THREE.Vector3(p.x, p.y, p.z), p.yaw, shaftAt(p.x, p.y, p.z)); adds(new THREE.Vector3(RUNS.x, RUNS.low, RUNS.z), RUNS.yaw, RUN, 'shaft');
+    this.all = []; const all = new Form((x, y, z) => [x, y, z], (x, y, z) => [x, y, z]); const adds = (at: THREE.Vector3, yaw: number, s: Shaft, part?: Part): void => {
+      const forms = [true, false].map((fine) => { const f = new Form(...turns(at.x, at.y, at.z, yaw)); car(f, s, fine, part ? undefined : 'shaft'); const from = all.many; for (const k of ['place', 'out', 'paint', 'pane'] as const) for (const v of f[k]) all[k].push(v); return [from, f.many] as const; }); this.all.push({ part, no: s.no, at, high: s.up, low: s.down, forms: [forms[0]!, forms[1]!], far: null }); };
+    for (const p of this.known) adds(new THREE.Vector3(p.x, p.y, p.z), p.yaw, shaftAt(p.x, p.y, p.z), p);
+    adds(new THREE.Vector3(RUNS.x, RUNS.low, RUNS.z), RUNS.yaw, RUN);
     const g = this.geometry; g.dispose(); fills(g, all);
     this.index = new THREE.BufferAttribute(new Uint32Array(Math.max(3, this.all.reduce((n, a) => n + a.forms[0][1], 0))), 1); g.setIndex(this.index); this.shown = '';
   }
   draw(eye: THREE.Vector3, dt: number): void {
+    if (this.all.length !== this.known.size + 1) this.makes();
     const { runs } = this, off = runs.position.distanceTo(eye); if (off > SHY) this.t += dt; runs.position.y = RUNS.low + rides(this.t); runs.visible = off < FAR; const form = this.forms[off > (runs.geometry === this.forms[0] ? NEAR + 3 : NEAR) ? 1 : 0]; if (runs.geometry !== form) runs.geometry = form;
     const { camera } = this.site; this.view.setFromProjectionMatrix(this.turned.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse), camera.coordinateSystem); let now = '';
-    const seen = this.all.filter((a) => { const d = a.at.distanceTo(eye), r = (a.high + a.low) / 2 + 2; if (d > FAR + r) return false; this.ball.center.copy(a.at).setY(a.at.y + (a.high - a.low) / 2); this.ball.radius = r; if (!this.view.intersectsSphere(this.ball)) return false; a.far = d > (a.far === false ? NEAR + 3 : NEAR); now += `${a.no}${a.far ? 'f' : 'n'} `; return true; });
+    const seen = this.all.filter((a) => {
+      if (a.part && !this.parts.get(a.part.cell)?.includes(a.part)) return false;
+      const d = a.at.distanceTo(eye), r = (a.high + a.low) / 2 + 2; if (d > FAR + r) return false; this.ball.center.copy(a.at).setY(a.at.y + (a.high - a.low) / 2); this.ball.radius = r; if (!this.view.intersectsSphere(this.ball)) return false; a.far = d > (a.far === false ? NEAR + 3 : NEAR); now += `${a.no}${a.far ? 'f' : 'n'} `; return true; });
     this.mesh.visible = seen.length > 0; if (now === this.shown || !this.index) return; this.shown = now; let n = 0; const l = this.index.array as Uint32Array; for (const a of seen) { const [from, many] = a.forms[a.far ? 1 : 0]; for (let i = 0; i < many; i++) l[n++] = from + i; } this.index.clearUpdateRanges(); this.index.addUpdateRange(0, n); this.index.needsUpdate = true; this.geometry.setDrawRange(0, n);
   }
   end(): void { this.mesh.removeFromParent(); this.runs.removeFromParent(); for (const g of this.forms) g.dispose(); this.geometry.dispose(); (this.mesh.material as THREE.Material).dispose(); }
