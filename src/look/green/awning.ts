@@ -5,6 +5,7 @@
 //   c.at(where, turn, () => awning(c, o)); s.at(where, turn, () => awningFrame(s, { ...o, high: where[1] }));
 //
 // The origin is the middle of its upper edge at the wall, +z the street. Triangles: near 2 (under 8 m) 10,368, near 1 2,496, near 0 840.
+import { freeCanvas } from '../../core/canvas-roof';
 import type { Shape, V3 } from '../parts/shape';
 import { dice } from '../stand/street';
 import { between, dyed, p, type RGB } from '../things/make';
@@ -67,7 +68,7 @@ export function awning(c: Green, o: Awning): void {
       const row = P[j]!, d = rows[j]!.v / SEAM;
       const y = d < .5 ? back + 2 * d * (mid - back) : mid + (2 * d - 1) * (front - mid);
       for (let i = 1; i < cols; i++) {
-        const [x, h, z] = row[i]!, free = smooth(0, .24, Math.min(W / 2 - Math.abs(x), z, o.out - z));
+        const [x, h, z] = row[i]!, free = freeCanvas(W, o.out, x, z);
         const rise = .88 * free * Math.max(0, y + .014 - h);
         row[i] = [x, h + rise, z];
         give[j * (cols + 1) + i] = free * Math.max(0, Math.min(.084, h + rise - y + .011));

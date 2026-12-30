@@ -1,5 +1,22 @@
 // The renderer stitches each cloth in (u,v). Rain needs the inverse at a
 // world column. Keep the cut and the folds the same in both directions.
+import { smooth } from './rng';
+
+/** The two boards share one sheet, pinned at the sides, ridge and lip. */
+export interface CanvasSpan { x: number; z: number; dx: number; dz: number; wide: number; out: number }
+
+export function freeCanvas(wide: number, out: number, x: number, z: number): number {
+  return smooth(0, .24, Math.min(wide / 2 - Math.abs(x), z, out - z));
+}
+
+export function freeAt(span: CanvasSpan, x: number, z: number): number {
+  x -= span.x; z -= span.z;
+  return freeCanvas(span.wide, span.out, x*span.dz - z*span.dx, x*span.dx + z*span.dz);
+}
+
+/** Damped oscillation underfoot in radians per second. */
+export function canvasRate(wet: number): number { return 43 - 14 * wet; }
+
 export type CanvasRoof =
   | { kind: 'awning'; along: 'x' | 'z'; out: 1 | -1 }
   | { kind: 'silk'; base: number; bolt: number };

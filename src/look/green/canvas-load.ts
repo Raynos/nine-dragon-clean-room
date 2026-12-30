@@ -1,4 +1,5 @@
 import { Vector4 } from 'three/webgpu';
+import { canvasRate } from '../../core/canvas-roof';
 import type { Vec } from '../../core/hook';
 
 /** A load stays where the boot pushed, even as that leg comes up. */
@@ -36,7 +37,7 @@ export class CanvasLoad {
     if (right && this.left.far(right)) this.left.clear();
     if (!left && !right && this.left.w === 0 && this.right.w === 0) return;
     const load = (.84 + .19 * carried) * (left && right ? .76 : 1);
-    const drag = 15 + 7 * wet, rate = 43 - 14 * wet, pull = drag * drag + rate * rate;
+    const drag = 15 + 7 * wet, rate = canvasRate(wet), pull = drag * drag + rate * rate;
     const decay = Math.exp(-drag * dt), s = decay * Math.sin(rate * dt) / rate, c = decay * Math.cos(rate * dt);
     this.left.press(left, load, c, s, drag, pull);
     this.right.press(right, load, c, s, drag, pull);

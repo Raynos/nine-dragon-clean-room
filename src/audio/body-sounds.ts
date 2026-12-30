@@ -2,6 +2,7 @@
 // A movement test without a rig still uses distance.
 import type { MoveState } from '../actors/mover';
 import { M } from '../metrics';
+import { canvasRate } from '../core/canvas-roof';
 import { clamp, lerp } from '../core/rng';
 import type { LoopId, PlayOpts, SfxId, Vec3 } from './types';
 import { Effort } from './effort';
@@ -22,7 +23,7 @@ export interface Moves {
   readonly place?: { readonly phys: Under };
 }
 export interface Under {
-  below(x: number, y: number, z: number, max: number): { t: number; floor?: Ground } | null;
+  below(x: number, y: number, z: number, max: number): { t: number; floor?: Ground; canvas?: number } | null;
   cast?(x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number): { floor?: Ground; t?: number; ny?: number } | null;
 }
 export interface Out { play(id: SfxId, o?: PlayOpts): void; loop(id: LoopId, gain: number, pitch?: number, pan?: number): void }
@@ -89,7 +90,15 @@ export class BodySounds {
     onStep?.({ pos, side, surface, wet, strength, landing, speed, facing: h.facing ?? Math.atan2(h.vel.x, h.vel.z) });
     const pitch = (side === 'L' ? 1.015 : .985) - .18 * load - (landing ? .1 : 0) - .085 * brake + .035 * climb;
     const volume = (.23 + .92 * strength) * (landing ? .69 : 1 + .53 * brake + .29 * climb);
-    out.play(`step_${surface}`, { pos, volume, pitch, spread: .66 });
+    // At the hem he lands on the bar. Between ties he hears more
+    // cloth, deepest just as the sheet starts pulling against the boot.
+    const free = hit?.canvas ?? 0;
+    out.play(`step_${surface}`, { pos, volume: volume * (1 - .73 * free), pitch, spread: .66 });
+    if (free > .01) {
+      const rate = canvasRate(wet ? 1 : 0);
+      out.play('canvas-give', { pos, volume: volume * free * (wet ? .74 : 1),
+        delay: .82 / rate, pitch: pitch * Math.sqrt(rate / canvasRate(0)), spread: .79 });
+    }
     // On a wet plank the wood still sounds under the expelled water.
     if (wet && surface !== 'wet') out.play('step_wet', { pos, volume: volume * .56, delay: .013, pitch, spread: 1.25 });
     if (!landing) this.effort.stride(h, speed);

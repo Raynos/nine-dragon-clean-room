@@ -29,6 +29,10 @@ it('supports the soles on both slopes of each kiosk including the short return b
         const cloth = down.intersectObject(mesh, false)[0];
         const top = phys.cast(X, FLOOR + 3.24, Z, 0, -1, 0, 1.2);
         expect(top?.floor, JSON.stringify([x, z, X, Z])).toBe('wood');
+        // Both faces share one span. The artificial join between
+        // them is not another strip of pinned cloth.
+        if (d === .12) expect(top?.canvas).toBeCloseTo(.5, 3);
+        if (d === .94) expect(top?.canvas).toBeCloseTo(1);
         errors.push(Math.abs(top!.t - cloth!.distance));
       }
     }

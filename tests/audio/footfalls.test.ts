@@ -12,7 +12,7 @@ const shoes = () => ({
   L: { x: .12, y: .08, z: .1, planted: true },
   R: { x: -.12, y: .08, z: -.1, planted: true },
 });
-function walk(rains?: (x: number, y: number, z: number) => boolean) {
+function walk(rains?: (x: number, y: number, z: number) => boolean, canvas?: number) {
   const events: Footfall[] = [], cues: { id: SfxId; opts?: PlayOpts }[] = [];
   let reads = 0;
   const floor = (x: number): Ground => x < 0 ? 'wood' : 'metal';
@@ -21,7 +21,7 @@ function walk(rains?: (x: number, y: number, z: number) => boolean) {
     grounded: true, heavy: 0, facing: .6,
     place: { phys: { below(x: number, y: number) {
       reads++;
-      return x > .8 ? null : { floor: floor(x), t: y };
+      return x > .8 ? null : { floor: floor(x), t: y, canvas };
     } } },
   };
   const mock: Heard = { play: (id, opts) => cues.push({ id, opts }), loop() {}, setListener() {}, update() {} };
@@ -31,6 +31,31 @@ function walk(rains?: (x: number, y: number, z: number) => boolean) {
 }
 
 describe('footfalls in the single game', () => {
+  it('loads the canvas between the rails and deadens it when soaked', () => {
+    const press = (canvas: number, wet: boolean, load: number) => {
+      const w = walk(() => wet, canvas), feet = shoes();
+      w.hero.heavy = load;
+      w.frame(feet);
+      feet.R.planted = false; w.frame(feet);
+      feet.R.planted = true; w.frame(feet);
+      for (let i = 0; i < 10; i++) w.frame(feet);
+      expect(w.events).toMatchObject([{ side: 'R', surface: 'wood', wet }]);
+      expect(w.cues.filter(c => c.id === 'step_wet')).toHaveLength(wet ? 1 : 0);
+      const drum = w.cues.filter(c => c.id === 'canvas-give');
+      expect(drum).toHaveLength(canvas > 0 ? 1 : 0);
+      const wood = w.cues.find(c => c.id === 'step_wood')!.opts!;
+      if (canvas > 0) expect(drum[0].opts!.pos).toEqual(wood.pos);
+      return { wood: wood.volume!, cloth: drum[0]?.opts };
+    };
+    const seam = press(0, false, 0), mid = press(1, false, 0);
+    const wet = press(1, true, 0), half = press(1, false, .5), full = press(1, false, 1);
+    expect(mid.wood).toBeLessThan(.5 * seam.wood);
+    expect(wet.cloth!.pitch!).toBeLessThan(mid.cloth!.pitch!);
+    expect(wet.cloth!.delay!).toBeGreaterThan(mid.cloth!.delay!);
+    expect(half.cloth!.volume!).toBeGreaterThan(mid.cloth!.volume!);
+    expect(full.cloth!.volume!).toBeGreaterThan(half.cloth!.volume!);
+  });
+
   it('waits for the sole, resolves the floor at that foot and crosses the seam without jitter or repeated hits', () => {
     const w = walk(x => x < 0), feet = shoes();
     for (let i = 0; i < 30; i++) w.frame(feet);

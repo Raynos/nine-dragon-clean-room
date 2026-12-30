@@ -2,6 +2,7 @@
 // shape queries. No renderer, no DOM: the tests run it as it is.
 import RAPIER from '@dimforge/rapier3d-compat';
 import { M } from '../metrics';
+import { freeAt, type CanvasSpan } from './canvas-roof';
 import type { CellId } from './space';
 import { worldStamp, type StampCollider } from './world-stamp';
 
@@ -22,7 +23,7 @@ export const groups = (member: number, filter: number) => ((member << 16) | filt
 export type Floor = 'stone' | 'wood' | 'metal' | 'tile' | 'wet' | 'dirt';
 export interface Quat { x: number; y: number; z: number; w: number }
 /** a solid box: its middle, its half sizes, and any turn (none: upright) */
-export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; floor?: Floor; /** not a wall but what stands unseen over a rail at a deadly drop: he on foot is held by it, and nobody and nothing else: no rope, no umbrella, no lens, no shot. On which side of its own z the drop is; from there he comes through */ edge?: 1 | -1; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** drawn from afar, and in nobody's way: a district hides it and draws nothing there */ hollow?: true; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts), or the rooms that are cut out of it (zone/city/cut.ts) */ room?: string; /** the other way round: it is there only once that room is open */ since?: true; /** the whole block it is a piece of: the windows on its wall are counted along that, and a district hides both or neither */ was?: Pick<BoxCol, 'x' | 'y' | 'z' | 'hx' | 'hy' | 'hz' | 'rot'> }
+export interface BoxCol { x: number; y: number; z: number; hx: number; hy: number; hz: number; rot?: Quat; floor?: Floor; /** tensioned cloth over the support */ canvasSpan?: CanvasSpan; /** not a wall but what stands unseen over a rail at a deadly drop: he on foot is held by it, and nobody and nothing else: no rope, no umbrella, no lens, no shot. On which side of its own z the drop is; from there he comes through */ edge?: 1 | -1; /** not a box but this: eight corners in the box's own frame, x, y and z of each, -x before +x, then y, then z, every side flat and the whole of it bulging (a stone of an arch). The box is still what it fits in */ hull?: readonly number[]; /** drawn from afar, and in nobody's way: a district hides it and draws nothing there */ hollow?: true; /** the building it is part of, which has a body of its own in each cell; none: the cell's */ of?: string; /** the storey of a drawn room it stands in for while that is not in (core/rooms.ts), or the rooms that are cut out of it (zone/city/cut.ts) */ room?: string; /** the other way round: it is there only once that room is open */ since?: true; /** the whole block it is a piece of: the windows on its wall are counted along that, and a district hides both or neither */ was?: Pick<BoxCol, 'x' | 'y' | 'z' | 'hx' | 'hy' | 'hz' | 'rot'> }
 /** solid triangles, wound counter-clockwise seen from outside */
 export interface TriCol { verts: ArrayLike<number>; idx: ArrayLike<number>; floor?: Floor }
 export interface Veil extends BoxCol { fixed?: boolean }
@@ -31,7 +32,7 @@ export interface CellGeo { boxes: readonly BoxCol[]; tris?: TriCol; veils?: read
 /** a turn of `a` radians about one axis */
 export const turn = (axis: 'x' | 'y' | 'z', a: number): Quat => ({ x: 0, y: 0, z: 0, w: Math.cos(a / 2), [axis]: Math.sin(a / 2) });
 
-export interface RayHit { t: number; nx: number; ny: number; nz: number; collider: RAPIER.Collider; /** left out: stone */ floor?: Floor }
+export interface RayHit { t: number; nx: number; ny: number; nz: number; collider: RAPIER.Collider; /** left out: stone */ floor?: Floor; /** loose fraction of cloth over this floor */ canvas?: number }
 export interface Capsule { body: RAPIER.RigidBody; collider: RAPIER.Collider; halfH: number; radius: number; /** Rest on the same moving floor across ticks. */ restOnDeck?: boolean }
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
@@ -72,7 +73,7 @@ export class Physics {
   private ray = new RAPIER.Ray({ x: 0, y: 0, z: 0 }, { x: 0, y: -1, z: 0 });
   private balls = new Map<number, RAPIER.Ball>();
   /** what is not stone. Rapier hands back the same object for a collider as long as it is in, and nobody has to take it out of here */
-  private readonly floors = new WeakMap<RAPIER.Collider, Floor>();
+  private readonly floors = new WeakMap<RAPIER.Collider, Floor | { floor: Floor; span: CanvasSpan }>();
 
   /** its engine is there, without a world yet */
   static async ready(): Promise<void> { await (ready ??= RAPIER.init().then(onlyOnce).catch(error => { ready = undefined; throw error; })); }
@@ -102,7 +103,9 @@ export class Physics {
     const d = ((b.hull && RAPIER.ColliderDesc.convexHull(new Float32Array(b.hull))) ?? RAPIER.ColliderDesc.cuboid(Math.max(0.02, b.hx), Math.max(0.02, b.hy), Math.max(0.02, b.hz))).setTranslation(b.x, b.y, b.z)
       .setCollisionGroups(b.edge ? groups(G_EDGE, 0xffff) : g === groups(G_VEIL, 0xffff) && b.fixed ? groups(G_SHELL, 0xffff) : g);
     if (b.rot) d.setRotation(b.rot);
-    const c = this.world.createCollider(d, body); this.like(c, b.floor);
+    const c = this.world.createCollider(d, body);
+    if (b.canvasSpan) this.floors.set(c, { floor: b.floor ?? 'stone', span: b.canvasSpan });
+    else this.like(c, b.floor);
     if (b.edge) { this.edgeX = Infinity; const q = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }; this.edges.push({ c, body, x: b.x, z: b.z, nx: 2 * (q.x * q.z + q.w * q.y) * b.edge, nz: (1 - 2 * (q.x * q.x + q.y * q.y)) * b.edge, r: Math.hypot(b.hx, b.hz), half: b.hx, low: b.y - b.hy, top: b.y + b.hy, on: true }); }
   }
   private edges: { c: RAPIER.Collider; body: RAPIER.RigidBody; x: number; z: number; nx: number; nz: number; r: number; half: number; low: number; top: number; on: boolean; /** it was opened with `eases`, and has not closed since */ eases?: boolean }[] = [];
@@ -503,6 +506,7 @@ export class Physics {
     const hit = this.world.castRayAndGetNormal(this.ray, max, true, undefined, groups(0xffff, filter), exclude);
     if (!hit) return null;
     const floor = this.floors.get(hit.collider), at = { t: hit.timeOfImpact, nx: hit.normal.x, ny: hit.normal.y, nz: hit.normal.z, collider: hit.collider };
+    if (typeof floor === 'object') return { ...at, floor: floor.floor, canvas: freeAt(floor.span, ox + dx*at.t, oz + dz*at.t) };
     return floor ? { ...at, floor } : at;
   }
 

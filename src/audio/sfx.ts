@@ -132,6 +132,13 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ dur: 0.04, peak: 0.25, type: 'bandpass', f: 1200, q: 3 });
     if (chance(0.25)) s.noise({ t: 0.03, dur: 0.12, peak: 0.06, type: 'bandpass', f: 600, f2: 900, q: 10 }); // creak
   } },
+  // A short, low drum under the tread, then the weave pulls at its ties.
+  'canvas-give': { g: .39, sp: .9, ref: 4.4, fn: s => {
+    thump(s, .001, rand(139, 163), 76, .105, .56);
+    s.noise({ dur: .058, a: .005, peak: .49, f: 1370, f2: 520, q: 1.16 });
+    s.noise({ t: .022, dur: .143, a: .023, peak: .38, color: 'p', f: 830, f2: 1640, f3: 760, q: .83 });
+    s.noise({ t: .039, dur: .101, a: .018, peak: .17, f: 470, f2: 850, f3: 570, q: 6.4 });
+  } },
   step_metal: { g: 0.17, sp: 1.5, fn: (s) => {
     s.ring({ f: rand(380, 460), r: [1, 2.71, 4.3], dur: 0.22, peak: 0.12 });
     s.noise({ dur: 0.03, peak: 0.25, type: 'highpass', f: 3000 });

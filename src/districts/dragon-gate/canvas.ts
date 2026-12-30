@@ -28,15 +28,18 @@ export function canvasStops(): Solid[] {
     for (const side of [0, 180]) {
       const yaw = (turn + side) * Math.PI / 180;
       const cloth = sheet(i, side), lie = lieOf(cloth), run = cloth.out / 2;
+      const span = { x, z, dx: Math.sin(yaw), dz: Math.cos(yaw), wide: cloth.wide, out: cloth.out };
       // Let the raised welt stand proud of the board at the ridge.
       // Support the middle of the two bays, down to the low points of the hem.
       const heights = rafters(lie);
       for (let k = 0; k < 2; k++) {
         const before = heights[k], after = heights[k + 1], d = (k + .5) * run;
-        out.push(panelStop({
-          at: [x + Math.sin(yaw) * d, FLOOR + HIGH + (before + after) / 2, z + Math.cos(yaw) * d],
+        const panel = panelStop({
+          at: [x + span.dx * d, FLOOR + HIGH + (before + after) / 2, z + span.dz * d],
           yaw, run, wide: cloth.wide, depth: .085, drop: before - after, floor: 'wood',
-        }));
+        });
+        panel.canvasSpan = span;
+        out.push(panel);
       }
     }
   });
