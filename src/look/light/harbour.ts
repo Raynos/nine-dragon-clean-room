@@ -2,13 +2,14 @@
 // and the low city are now in metres, in the same place from every terrace.
 // The ground is part of the sky. The houses are one batch of solid shapes.
 import * as THREE from 'three/webgpu';
+import { WATERFRONT } from './kowloon/pavement';
 import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
 import { channel } from './kowloon/channel';
 import { HIP, skyline, terracesBelow } from './kowloon/streets';
 import { sampleSuns, terraces } from './kowloon/terrace-light';
 import { berthed, hoist, terminalColour, terminals } from './terminal';
 import { If, cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
-import { Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3, vec4 } from '../tsl';
+import { Fn, abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, texture, vec2, vec3, vec4 } from '../tsl';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -20,7 +21,32 @@ const BENDS = [[3, .8, 90], [5, -.6, 58], [11, 1, 24]] as const;
 export function coast(a: number): number { let r = 660; for (const [n, p, h] of BENDS) r += Math.sin(a * n + p) * h; return r; }
 function coastAt(a: N): N { let r = float(660); for (const [n, p, h] of BENDS) r = r.add(sin(a.mul(n).add(p)).mul(h)); return r; }
 
-interface View { eye: N; d: N; across: N; sun: N; under: N; sky: N; lamps: N; time: N; moon: N; bolt: N }
+interface View { eye: N; d: N; across: N; sun: N; under: N; sky: N; lamps: N; time: N; moon: N; bolt: N; pavement?: THREE.DataTexture }
+
+// The loading bays sit in real gaps between plots. Follow the solar
+// ray through a few neighbouring footprints so a low sun catches a
+// road end while the far side of the same building stays in shade.
+function downstairs(v: View, p: N, stone: N, lamp: N): N {
+  if (!v.pavement) return stone.add(lamp.mul(v.lamps));
+  const map = v.pavement;
+  const read = (where: N): N => texture(map,where.div(WATERFRONT).add(.5)).level(0);
+  const shop = read(p).toVar('shopShadows');
+  const clear = float(0).toVar();
+  If(v.sun.y.greaterThan(.035), () => {
+    let shadow = float(0);
+    for (const distance of [7,19,39,72]) {
+      const h = read(p.add(v.sun.xz.mul(distance))).g.mul(255);
+      const rise = v.sun.y.mul(distance);
+      shadow = max(shadow,smoothstep(rise.mul(.39),rise.mul(1.5).add(17),h));
+    }
+    clear.assign(shadow.oneMinus().mul(smoothstep(.035,.54,v.sun.y)));
+  });
+  const open = shop.r.mul(.95).oneMinus();
+  const sky = stone.mul(open.mul(.86).add(.14)).mul(clear.mul(open).mul(.65).add(.46));
+  const spill = amber().mul(shop.b).add(vec3(.36,.8,1).mul(shop.a));
+  const shops = lamp.mul(open).add(spill.mul(1.51));
+  return sky.add(shops.mul(v.lamps));
+}
 
 // The same bands between plots that the surveyor clears below.
 // Cars travel in opposing streams. Compute their stations in complete
@@ -42,11 +68,13 @@ function streets(v: View, p: N, px: N, bank: N, angle: N): N {
   const alley = abs(fract(along.mul(149)).sub(.5)).mul(span.div(149));
   const back = smoothstep(14,2,alley);
   const yard = smoothstep(8,21,side).mul(smoothstep(41,22,side));
-  const cover = mix(.12,.39,yard).add(back.mul(.25)).mul(plot.mul(.47).add(.59));
-  const patches = hash(dot(floor(p.div(vec2(5.4,7.2))),vec2(37,1301)));
-  const stone = cover.mul(patches.mul(.28).add(.86));
-  const deck = mix(stone, .34, max(road,service));
-  const paving = v.under.mul(mix(deck,.083,asphalt)).mul(vec3(.85,.85,.88));
+  const cover = mix(.16,.24,yard).add(back.mul(.038)).mul(plot.mul(.71).add(.58));
+  // Hash converts to uint. Put lots on both banks in the positive quadrant.
+  const blocks = floor(vec2(along.mul(851),bank.div(5.4))).add(5);
+  const patches = hash(dot(blocks,vec2(37,1301)));
+  const stone = cover.mul(patches.mul(.54).add(.73));
+  const deck = mix(stone, .29, max(road,service));
+  const paving = v.under.mul(mix(deck,.087,asphalt)).mul(vec3(.85,.85,.88));
   const dash = smoothstep(.91,.16,width).mul(step(.44,fract(along.mul(731))));
   const edge = smoothstep(.68,.05,abs(width.sub(3.02)));
   const lane = dash.add(edge).mul(asphalt).mul(.16);
@@ -54,15 +82,20 @@ function streets(v: View, p: N, px: N, bank: N, angle: N): N {
   // A pocket of amber at each bent arm. Carry part of it into the
   // loading bays and the browner light behind the department stores.
   const pitch = ring.mul(15).add(132);
-  const lamp = fract(along.mul(pitch).add(dir.mul(.24))).sub(.5).mul(span.div(pitch));
+  const row = along.mul(pitch).add(dir.mul(.24));
+  const part = fract(row).sub(.5);
+  const lamp = part.mul(span.div(pitch));
   const from = vec2(lamp,side.sub(8.5));
   const d2 = dot(from,from);
   const bulb = float(1).div(d2.mul(1.6).add(1));
-  const pool = float(1).div(d2.mul(.012).add(1));
+  const pool = smoothstep(.5,.16,abs(part)).div(d2.mul(.016).add(1));
   const bay = back.mul(yard).mul(step(.47,plot));
-  const warm = amber().mul(pool.mul(.63).add(bulb.mul(3.7)).add(bay.mul(.38)));
-  const yardLamp = colour(plot).mul(back.mul(back)).mul(yard).mul(step(.73,patches)).mul(.87);
-  const lampLit = warm.add(yardLamp).add(amber().mul(lane));
+  const post = hash(floor(row).add(ring.mul(1709)));
+  const warm = mix(amber(),vec3(.62,.79,1),step(.84,post).mul(.66))
+    .mul(pool.mul(.57).add(bulb.mul(4.8))).mul(post.mul(.62).add(.79));
+  const apron = smoothstep(31,7,side).mul(.085).add(.019);
+  const yardLamp = colour(plot).mul(back.mul(back)).mul(bay).mul(patches.mul(.074).add(.15));
+  const lampLit = warm.add(yardLamp).add(amber().mul(lane.add(apron)));
 
   const count = ring.mul(17).add(166);
   const station = fract(along.sub(dir.mul(v.time).mul(10.6).div(span)));
@@ -82,14 +115,14 @@ function streets(v: View, p: N, px: N, bank: N, angle: N): N {
   const front = step(0,train.mul(dir));
   const running = mix(vec3(1,.045,.013),vec3(1,.91,.70),front);
   const beams = running.mul(spot).mul(front.mul(1.9).add(2.1)).mul(step(.39,id));
-  const traffic = mix(paving.add(v.under.mul(lane)),line.mul(v.under.mul(.72).add(.26)),chassis)
-    .add(lampLit.add(beams).mul(v.lamps)).toVar('harbourTraffic');
-  return traffic;
+  const lit = downstairs(v,p,paving.add(v.under.mul(lane)),lampLit);
+  return mix(lit,line.mul(v.under.mul(.72).add(.26)),chassis)
+    .add(beams.mul(v.lamps)).toVar('harbourTraffic');
 }
 
 // The roads between the warehouses, picked out at night by groups of
 // moving lamps. As a pixel covers more than a lane take their mean.
-function land(v: View, p: N, px: N, bank: N, angle: N): N {
+function inland(v: View, p: N, px: N, bank: N): N {
   const grid = vec2(p.x.add(p.y.mul(.24)), p.y.sub(p.x.mul(.24))).add(sin(p.yx.mul(.003)).mul(62));
   const district = mx_noise_float(grid.div(250)) as N;
   const parcel = hash(dot(floor(grid.div(21)).add(800), vec2(1, 2281)));
@@ -101,7 +134,12 @@ function land(v: View, p: N, px: N, bank: N, angle: N): N {
   const dots = road.mul(.05).add(strip.mul(parcel.mul(.54))).add(lamp.mul(.72)).add(step(.83, parcel).mul(.055));
   const busy = clamp(district.mul(1.68).add(.42), .02, 1);
   const land = v.under.mul(parcel.mul(.08).add(.16)).mul(busy.mul(.36).add(.7));
-  const town = land.add(amber().mul(mix(.032, dots, smoothstep(34, 7, px)).mul(v.lamps).mul(busy))).toVar();
+  return land.add(amber().mul(mix(.032, dots, smoothstep(34, 7, px)).mul(v.lamps).mul(busy)));
+}
+
+function land(v: View, p: N, px: N, bank: N, angle: N): N {
+  const town = vec3(0).toVar();
+  If(bank.greaterThan(419), () => { town.assign(inland(v,p,px,bank)); });
   If(bank.lessThan(470), () => {
     const light = streets(v,p,px,bank,angle);
     town.assign(mix(light,town,smoothstep(419,470,bank)));
@@ -186,7 +224,7 @@ function water(v: View, p: N, px: N): N {
 
 /** The gorge has a river of its own which runs past the carriage even
  * when the camera is standing still (hills.ts). */
-export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N, time: N, moon: N, bolt: N = vec4(0), far?: { rain: N; glow: N }): N {
+export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N, time: N, moon: N, bolt: N = vec4(0), far?: { rain: N; glow: N; pavement?: THREE.DataTexture }): N {
   return Fn(() => {
     // Take the derivative before the rays part. Only the narrow strip
     // straddling the shore has to shade both water and streets.
@@ -194,13 +232,14 @@ export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N
     const colour = air.toVar(), down = d.y.negate();
     If(down.greaterThan(.003), () => {
       const across = d.xz.div(max(length(d.xz), .0001)).toVar();
-      const v: View = { eye, d, across, sun, under, sky, lamps, time, moon, bolt };
+      const v: View = { eye, d, across, sun, under, sky, lamps, time, moon, bolt, pavement: far?.pavement };
       const t = min(far ? 84000 : 9000, max(1, eye.y).div(down)).toVar('waterline');
       const p = eye.xz.add(d.xz.mul(t)).toVar('shorePosition'), px = pixel.mul(t).div(max(.12, down));
       const angle = atan(p.y,p.x).toVar(), bank = length(p).sub(coastAt(angle));
       const below = vec3(0).toVar('shoreColour');
       If(bank.lessThan(px), () => { below.assign(water(v, p, px)); });
-      If(bank.greaterThan(px.negate()), () => {
+      const dry = bank.greaterThan(px.negate());
+      If(far ? dry.and(length(p).lessThan(2610)) : dry, () => {
         below.assign(mix(below, land(v, p, px, bank, angle), smoothstep(px.negate(), px, bank)));
       });
       if (far) {
@@ -295,7 +334,7 @@ function estates(phone: boolean): Offshore[] {
 /** Factories and warehouses on the shore, then clusters of housing on
  * longer streets up the hillside. Owners of neighbouring lots build to
  * the same line. The nearer rows are the same on a phone. */
-function blocks(phone: boolean): Offshore[] {
+export function waterfront(phone: boolean): Offshore[] {
   const ports = terminals(coast);
   const all = seawall().concat(ports.parts, skyline(), terracesBelow(), estates(phone));
   let seed = 2142;
@@ -359,8 +398,8 @@ function shadowLine(sun: N, p: N, world: N) {
  * projection. The 900 m camera still sees the far bank with true parallax.
  * Draw it last so a street or a ceiling rejects the hidden pixels before
  * lighting a single window. The depth buffer stays the playable city's. */
-export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
-  const list = blocks(phone).concat(fleet()), n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
+export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0), lots = waterfront(phone)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
+  const list = lots.concat(fleet()), n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
   const sides = box.attributes.normal;
   g.setIndex(Array.from(box.index!.array).filter(i => sides.getY(i) > -.5 && sides.getZ(i) < .5));
   for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]);

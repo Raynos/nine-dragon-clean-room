@@ -102,7 +102,7 @@ export class HarbourLight {
       rain: this.wet, lamps: this.lamps, strike: this.lightning.source }, phone, reversed);
   }
 
-  behind(d: N, eye: N, time: N, clouds?: Clouds, terrain = false): N {
+  behind(d: N, eye: N, time: N, clouds?: Clouds, terrain = false, pavement?: THREE.DataTexture): N {
     const up = clamp(d.y, 0, 1), to = max(dot(normalize(d), this.way), 0), low = exp(up.mul(-3.8));
     const strip = this.strip.mul(exp(up.mul(-19))).mul(to.mul(.75).add(.25)).mul(smoothstep(-.14, 0, d.y));
     const base = mix(this.zenith, this.skyline, low).add(strip);
@@ -118,6 +118,6 @@ export class HarbourLight {
     const light = bank.rgb.add(distant).add(sunset.mul(.75)).add(channel);
     const hills = terrain ? light : headlands(light, this.under, this.skyline, d, eye, this.lamps, this.way);
     return harbour(hills.add(sunset.mul(.25)), eye, d, this.way, this.under, this.skyline, this.lamps, time, this.sky.glint, this.lightning.source,
-      terrain ? { rain: this.wet, glow: this.glow } : undefined);
+      terrain ? { rain: this.wet, glow: this.glow, pavement } : undefined);
   }
 }

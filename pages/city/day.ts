@@ -14,7 +14,8 @@ import { Clouds } from './clouds';
 import { darkPicture, type Dark } from '../../src/look/dark';
 import { inTurns, ShadeInTurns } from '../../src/draw/shade-turns';
 import { softShade } from '../../src/look/light/soft-shade';
-import { oppositeBank } from '../../src/look/light/harbour';
+import { coast, oppositeBank, waterfront } from '../../src/look/light/harbour';
+import { pavement } from '../../src/look/light/kowloon/pavement';
 import { Firelight } from '../../src/look/light/firelight';
 import { HarbourLight } from './harbour-light';
 import type { Look } from '../../src/page/draw';
@@ -76,11 +77,12 @@ export class Day {
   /** Seconds of simulation time at the wharves. */
   readonly tide = common(0);
   private bank: ReturnType<typeof oppositeBank> | null = null;
+  private pavement?: THREE.DataTexture;
   private terrain: ReturnType<HarbourLight['terrain']> | null = null;
   private dome: ReturnType<typeof dome> | null = null;
   private clouds?: Clouds;
 
-  private behind(d: N): N { return this.horizon.behind(d, cameraPosition, this.tide, this.clouds, !!this.terrain); }
+  private behind(d: N): N { return this.horizon.behind(d, cameraPosition, this.tide, this.clouds, !!this.terrain, this.pavement); }
   /** TSL: 1 where no sky gets in, 0 in the open */ private shut(open: N): N { return smoothstep(0.02, 0.3, open).oneMinus(); }
   /** TSL: 1 in the city, 0 from 8 m outside it on */
   private within(p: N): N { const { low, n, cell } = this.file, half = n.map((v) => (v * cell) / 2), off: N = p.sub(vec3(...low).add(vec3(...half))).abs().sub(vec3(...half)); return smoothstep(0, 8, max(off.x, max(off.y, off.z))).oneMinus(); }
@@ -134,9 +136,11 @@ export class Day {
     this.clouds = new Clouds(phone);
     this.terrain = this.horizon.terrain(phone, renderer.reversedDepthBuffer);
     this.dark.clear(this.terrain.material); scene.add(this.terrain);
+    const lots = waterfront(phone);
+    this.pavement = pavement(lots,phone,coast);
     this.dome = dome(direction => this.behind(direction), renderer.reversedDepthBuffer);
     this.dark.clear(this.dome.material); scene.add(this.dome);
-    this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide, this.horizon.lightning.source); this.dark.clear(this.bank.material); scene.add(this.bank);
+    this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide, this.horizon.lightning.source, lots); this.dark.clear(this.bank.material); scene.add(this.bank);
     this.set(this.now);
     return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.pools?.follow(feet); this.follow(feet); }, draw: () => { const e = camera.matrixWorld.elements; this.outside.value = outsideOf([e[12]!, e[13]!, e[14]!], this.file); this.dark!.render(); } };
   };
@@ -144,6 +148,7 @@ export class Day {
   /** the city is left: its pictures and passes go */
   dispose(): void {
     this.clouds?.dispose(); this.clouds = undefined;
+    this.pavement?.dispose(); this.pavement = undefined;
     this.terrain?.removeFromParent(); this.terrain?.geometry.dispose(); this.terrain?.material.dispose(); this.terrain = null;
     this.dome?.removeFromParent(); this.dome?.geometry.dispose(); this.dome?.material.dispose(); this.dome = null;
     this.bank?.removeFromParent(); this.bank?.geometry.dispose(); this.bank?.material.dispose(); this.bank = null; this.pools?.dispose(); this.firelight.dispose(); this.light.dispose(); this.suns.dispose(); this.streets.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
