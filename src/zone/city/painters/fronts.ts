@@ -70,12 +70,26 @@ const placeOf = (id: Tile, size: number): Pick<Piece, 'low' | 'high'> => { const
 const pieceOf = (id: Tile, size: number): Piece => { const { low, high } = placeOf(id, size); return { id, low, high, is: 'asked', made: null, in: [], small: new Map() }; };
 
 export class Fronts implements Painter {
+  private readonly seeds: THREE.Mesh[] = [];
   private readonly cells = new Map<CellId, Cell>(); private readonly tiles = new Map<Tile, Piece>(); private readonly group = new THREE.Group(); private n = 0; private ended = false;
   private readonly waits = new Map<number, (a: Answer) => void>();  private readonly most = new URLSearchParams(globalThis.location?.search ?? '').get('fronts');
   /** ms in the worker, and triangles that are in: for whoever measures */ readonly took = { flat: 0, far: 0, near: 0 };
   constructor(private readonly site: Site, url: string, private readonly skins: Record<SkinName, THREE.Material>, private readonly glass: THREE.Material, private readonly middle: { solid: THREE.Material; bars: THREE.Material }, private readonly boards: { atlas: Awaited<ReturnType<typeof boardAtlas>>; mat: THREE.Material }, private readonly worker: Pick<Worker, 'postMessage' | 'onmessage' | 'onerror' | 'terminate'>, rock?: string) {
     // (it stands in the scene from the start, so that it gets the plain city's light: painted.ts)
-    this.group.name = 'fronts'; for (const m of [middle.solid, middle.bars]) { const seed = new THREE.Mesh(drawn(new Middle([0, -500, 0]).seed()), m); seed.name = 'fronts'; seed.frustumCulled = true; this.group.add(seed); } for (const k of Object.keys(ROOM) as PoolName[]) this.pool(k); this.shared = new SharedMeshes(middle.solid, { shadow: true, name: 'fronts' }); this.bars = new SharedMeshes(middle.bars, { shadow: true, name: 'fronts, bars', vertices: 65_536, indices: 98_304 }); this.group.add(this.shared.group, this.bars.group); site.scene.add(this.group); (globalThis as { __fronts?: Fronts }).__fronts = this;
+    this.group.name = 'fronts';
+    for (const m of [middle.solid, middle.bars]) {
+      const seed = new THREE.Mesh(drawn(new Middle([0, -500, 0]).seed()), m);
+      seed.name = 'fronts'; this.seeds.push(seed);
+    }
+    // When the last temporary wall leaves, Three forgets its shader.
+    // Keep the layout with this city while all the real walls come and go.
+    // The first submission has no triangles. Later pictures skip it entirely.
+    const sample = new THREE.Mesh(toGeometry(joinMesh([{ x: 0, y: -500, z: 0, hx: 1, hy: 1, hz: 1 }], undefined, [0, 0, 0])), site.plain);
+    sample.name = 'fronts, plain layout'; sample.receiveShadow = true;
+    sample.geometry.setDrawRange(0, 0); sample.frustumCulled = false;
+    sample.onAfterRender = () => { sample.visible = false; };
+    this.seeds.push(sample); this.group.add(...this.seeds);
+    for (const k of Object.keys(ROOM) as PoolName[]) this.pool(k); this.shared = new SharedMeshes(middle.solid, { shadow: true, name: 'fronts' }); this.bars = new SharedMeshes(middle.bars, { shadow: true, name: 'fronts, bars', vertices: 65_536, indices: 98_304 }); this.group.add(this.shared.group, this.bars.group); site.scene.add(this.group); (globalThis as { __fronts?: Fronts }).__fronts = this;
     this.worker.onmessage = ({ data }: MessageEvent<Answer>) => { const w = this.waits.get(data.n); this.waits.delete(data.n); if (data.wrong) console.warn('fronts:', data.wrong); w?.(data); };
     this.worker.onerror = (e) => { console.error('the worker of the fronts did not start:', e.message); }; this.tells({ open: url, phone: site.phone, sills: EVERY.flatMap(c => c.interiors ?? []) });
     if (rock && !site.phone) this.asks((n) => ({ n, digs: rock }), ({ tiles }) => { this.dug = (tiles ?? []).map((t) => [t, placeOf(t, FINE)] as const); this.changes++; });
@@ -171,7 +185,7 @@ export class Fronts implements Painter {
   get stats(): { draws: number; flat: number; near: number; pools: Record<string, number> } {
     const pools: Record<string, number> = {}; let flat = 0, near = 0, draws = 0; for (const [k, q] of this.pools) { pools[k] = q.triangles; near += q.triangles; if (q.mesh.visible) draws++; } for (const c of this.cells.values()) if (c.flat) { flat += c.flat.triangles + (c.flat.bars?.triangles ?? 0); draws += c.flat.bars ? 2 : 1; } return { draws, flat, near, pools };
   }
-  end(): void { this.ended = true; this.worker.terminate(); for (const [t, p] of this.tiles) this.drops(t, p); for (const [id, c] of this.cells) this.lifts(id, c); for (const q of this.pools.values()) q.dispose(); this.shared.dispose(); this.bars.dispose(); this.group.removeFromParent(); }
+  end(): void { this.ended = true; this.worker.terminate(); for (const [t, p] of this.tiles) this.drops(t, p); for (const [id, c] of this.cells) this.lifts(id, c); for (const q of this.pools.values()) q.dispose(); this.shared.dispose(); this.bars.dispose(); for (const seed of this.seeds) ends(seed); this.group.removeFromParent(); }
 }
 
 /** the city's file has this lid of a shop twice in one place (its number there): two of them flicker */

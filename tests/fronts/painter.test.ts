@@ -31,6 +31,26 @@ function walls(scene: THREE.Scene, x: number): number {
 // (less what the street hides at its foot)
 const FULL = 12 * 13;
 
+test('one empty draw keeps the temporary wall shader alive until the city leaves', () => {
+  const { is, scene } = rig(true);
+  is.stands(cell, parts(houses)); is.near(cell, true);
+  const sample = scene.getObjectByName('fronts, plain layout') as THREE.Mesh;
+  const flat = scene.getObjectByName('fronts, flat') as THREE.Mesh;
+  expect(sample).toBeDefined();
+  expect(sample.material).toBe(flat.material);
+  expect(sample.receiveShadow).toBe(flat.receiveShadow);
+  expect(Object.keys(sample.geometry.attributes)).toEqual(Object.keys(flat.geometry.attributes));
+  expect(sample.geometry.drawRange.count).toBe(0);
+  let releases = 0;
+  sample.geometry.addEventListener('dispose', () => releases++);
+  (sample.onAfterRender as () => void)();
+  expect(sample.visible).toBe(false);
+  is.near(cell, false);
+  expect(releases).toBe(0);
+  is.end();
+  expect(releases).toBe(1);
+});
+
 test.each(['ready', 'away'])('a temporary wall releases its geometry and renderer entries once the cell is %s', (where) => {
   const { is, scene, answers } = rig(true); is.stands(cell, parts(houses)); is.near(cell, true);
   const mesh = scene.getObjectByName('fronts, flat') as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
