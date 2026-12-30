@@ -931,9 +931,12 @@ export class Animator {
     if (limit < .93) {
       const set = ease(clamp((p.hips.z-.01)/.26,0,1));
       p.hips.z = Math.min(p.hips.z,limit-.329-.197*set);
-      p.footL.pos.z = Math.min(p.footL.pos.z,limit-.19);
-      p.footR.pos.z = Math.min(p.footR.pos.z,limit-.19);
       p.handL.pos.z = Math.min(p.handL.pos.z,limit-.18);
+    }
+    const boot = Math.min(limit,st.elbowRoom?.shin ?? Infinity);
+    if (boot < .93) {
+      p.footL.pos.z = Math.min(p.footL.pos.z,boot-.19);
+      p.footR.pos.z = Math.min(p.footR.pos.z,boot-.19);
     }
     S.solve(p, st.contact?.leftSleeve, dt, st.facing);
     const on = both ? S.grasp() : 0;
@@ -1172,7 +1175,7 @@ export class Animator {
         if (room) {
           const x = tx - st.pos.x, z = tz - st.pos.z;
           const side = x*cosF - z*sinF;
-          back = Math.max(0, x*sinF + z*cosF - (room.front - .1*s));
+          back = Math.max(0, x*sinF + z*cosF - (Math.min(room.front,room.shin ?? Infinity) - .1*s));
           shift = clamp(side,.093*s-room.right,room.left-.093*s) - side;
           tx += shift*cosF - back*sinF;
           tz -= shift*sinF + back*cosF;
@@ -1435,7 +1438,7 @@ export class Animator {
         // The plant drives the sole, the step sound and any water
         // displaced on landing. Shorten it before choosing the floor.
         const room = st.elbowRoom;
-        if (room) on = Math.min(on,room.front-.1*s);
+        if (room) on = Math.min(on,Math.min(room.front,room.shin ?? Infinity)-.1*s);
         const side = room ? clamp(at[0]*s,.093*s-room.right,room.left-.093*s) : at[0]*s;
         const tx = st.pos.x + cosF * side + sinF * on, tz = st.pos.z + cosF * on - sinF * side, ty = gnd(tx, tz) + this.ballH;
         f.x = lerp(f.fx, tx, e); f.z = lerp(f.fz, tz, e);

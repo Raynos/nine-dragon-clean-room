@@ -140,6 +140,7 @@ export class HeroBody {
     room.lifted = !a && !!st.guardRoom;
     room.overLeft = room.overRight = room.overFront = false;
     room.gap = Infinity;
+    room.shin = undefined;
     if (this.recover<=0 && !st.guardRoom) {
       if (!room.edge) return;
       room.left = room.right = room.front = Infinity;
@@ -175,7 +176,18 @@ export class HeroBody {
     const h = fight.phys.cast(p.x,y,p.z,s,0,c,2.14);
     room.front = h && h.t>.1 ? Math.max(.213,face(h,true)-.011) : Infinity;
     if (h) room.overFront = !fight.phys.cast(p.x,y+.22,p.z,s,0,c,h.t+.04);
-    return room.edge || room.front !== Infinity || room.left !== Infinity || room.right !== Infinity ? room : undefined;
+    // Fruit boxes and the lower rails can stop him below his hands.
+    // Only look on an approach or cut already flagged above. A
+    // walkable tread or pitched roof mustn't shorten the stride.
+    if (st.grounded && room.front>.39) {
+      const low = fight.phys.cast(p.x,p.y+M.stepHeight+M.bodySkin+.032,p.z,s,0,c,Math.min(.89,room.front));
+      if (low && low.t>.1 && Math.abs(low.ny)<.1) {
+        const along = Math.abs(s*low.nx+c*low.nz);
+        const across = Math.abs(c*low.nx-s*low.nz);
+        room.shin = Math.max(.213,low.t*along/(along+across)-.011);
+      }
+    }
+    return room.edge || room.shin || room.front !== Infinity || room.left !== Infinity || room.right !== Infinity ? room : undefined;
   }
   /** Bring the blade inside before it reaches a wall or a counter.
    * Probe at knuckle height on the right and allow part of the stride

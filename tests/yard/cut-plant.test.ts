@@ -1,6 +1,7 @@
 import { Vector3 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { BodySounds } from '../../src/audio/body-sounds';
+import { onTreads } from '../../src/hero/treads';
 import { M } from '../../src/metrics';
 import { HeroBody } from '../../src/yard/bodies';
 import { box } from '../bot';
@@ -52,14 +53,15 @@ it.each([[1,.35,false],[2,.35,false],[3,.36,true],[2,.74,true]] as const)(
   }
 );
 
-// These approach distances leave the moving boot over the lip on the
-// final frame before the controller loses its forward speed. At the
-// tea house the wooden door is solid, with a tiled step before it.
-it.each([[1,2.12],[2,1.91],[3,2.12],[2,3.50]])(
-  'sets down on the tile before the door from %i ticks and %d metres out',
-  async (stride,d) => {
+// At this pace the last plant can coincide with the stop on the
+// step at the tea house. The low market crates stop him in the
+// same way but leave his blade free above them.
+it.each([[1,2.12,2.47],[2,1.91,2.47],[3,2.12,2.47],[2,3.50,2.47],
+  [1,2.12,.64],[2,1.91,.76],[3,2.12,.96]])(
+  'keeps the shoe on tile at %i ticks from %d m before a %d m obstacle',
+  async (stride,d,height) => {
     const r = await ring({ boxes:[
-      { ...box(0,51.28,-d-.1,.57,1.28,.1), floor:'wood' },
+      { ...box(0,50.09+height/2,-d-.1,.57,height/2,.1), floor:'wood' },
       { ...box(0,50.045,-d+.745,.55,.045,.745), floor:'tile' },
     ] });
     try {
@@ -96,6 +98,31 @@ it.each([[1,2.12],[2,1.91],[3,2.12],[2,3.50]])(
       expect(physical,info).toBeGreaterThan(.05);
       expect(error,info).toBeLessThan(.055);
       expect(trail,info).toBeLessThan(.45);
+      expect(d+r.hero.pos.z).toBeCloseTo(.35,2);
+      if (height<1) expect(draw.st.elbowRoom?.front).toBe(Infinity);
     } finally { r.fight.phys.world.free(); }
   }
 );
+
+it('climbs the Night Market flight without mistaking the fourth riser for a box', async () => {
+  const run = .24, early = 1.6, end = early + 17*run;
+  const boxes = Array.from({length:17}, (_,i) =>
+    box(0,50+(i+1)/6-.25,-early-(i+.5)*run,1.4,.25,run/2));
+  const r = await ring({boxes:[...boxes,box(0,52.75,-end-3,2,.25,3)]});
+  try {
+    const draw = new HeroBody(r.fight,'heroPhone');
+    onTreads(draw.body,r.fight.phys,()=>true);
+    let blocked = 0, climb = 0;
+    for (let i=-30;i<150 && r.hero.pos.z>-end-.4;i++) {
+      if (!i) r.hand.move.y = .37;
+      r.tick();
+      if (i%2) continue;
+      draw.draw(2*M.tick,r.hero.pos);
+      if (draw.st.elbowRoom?.shin !== undefined) blocked++;
+      if (r.hero.pos.y>50.3 && r.hero.pos.y<52.9) climb++;
+    }
+    expect(climb).toBeGreaterThan(15);
+    expect(blocked).toBe(0);
+    expect(r.hero.pos.y).toBeCloseTo(53+M.bodySkin,1);
+  } finally { r.fight.phys.world.free(); }
+});

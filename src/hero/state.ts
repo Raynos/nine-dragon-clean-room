@@ -119,6 +119,8 @@ export interface Contact {
 /** Metres available to the jian in person space, Infinity on open sides. */
 export interface SwordSpace {
   left: number; right: number; front: number;
+  /** Forward clearance for the boot when the blade can pass above. */
+  shin?: number;
   /** A counter or rail the blade can pass above. */
   overLeft: boolean; overRight: boolean; overFront: boolean;
   /** Unit direction and perpendicular distance to a glancing face. */
