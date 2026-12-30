@@ -1412,7 +1412,12 @@ export class Animator {
         const far = Math.sqrt(Math.max(0.1, (0.97 * this.legMax) ** 2 - high * high)) + 0.1 * s; let on = clamp(at[1] * s + (own || drag ? 0 : Math.min(COMES * dash, 0.35 * s)), fwd * s - far, fwd * s - 0.05 * s + far);
         // (and the one drawn after him stays there while his hips go on forward and down: near enough for the lowest they come)
         if (drag) on = f.flew ? this.furthest(b.clip, true) : Math.max(on, this.furthest(b.clip));
-        const tx = st.pos.x + cosF * at[0] * s + sinF * on, tz = st.pos.z + cosF * on - sinF * at[0] * s, ty = gnd(tx, tz) + this.ballH;
+        // The plant drives the sole, the step sound and any water
+        // displaced on landing. Shorten it before choosing the floor.
+        const room = st.elbowRoom;
+        if (room) on = Math.min(on,room.front-.1*s);
+        const side = room ? clamp(at[0]*s,.093*s-room.right,room.left-.093*s) : at[0]*s;
+        const tx = st.pos.x + cosF * side + sinF * on, tz = st.pos.z + cosF * on - sinF * side, ty = gnd(tx, tz) + this.ballH;
         f.x = lerp(f.fx, tx, e); f.z = lerp(f.fz, tz, e);
         f.y = lerp(f.fy, ty, e) + (own ? 0.07 * s : f.lift) * Math.sin(Math.PI * u);
         f.yaw = f.fyaw + wrap(st.facing + at[2] - f.fyaw) * e; f.slope = f.fslope * (1 - e);
