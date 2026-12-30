@@ -86,6 +86,34 @@ it('indicates the bucket with his gaze and hands, looks back to the courier and 
   } finally { room.stop(); }
 });
 
+it('changes from a learned list to a request and recognises the warning after Ho hears his name', async () => {
+  const game = { scene: new Scene(), extras: new Set(), hero: { pos: { x: 0, y: .03, z: 3.4 } }, line: 'evening' };
+  const room = await Cabin.of(game as unknown as Game);
+  const young = room.ho, chief = room.all[1];
+  const question = vi.spyOn(young, 'spoken', 'get'), warning = vi.spyOn(chief, 'spoken', 'get');
+  try {
+    question.mockReturnValue(.61);
+    const sharp = young.feels!()!;
+    question.mockReturnValue(.93);
+    const please = young.feels!()!;
+    expect(sharp.squint ?? 0).toBeGreaterThan((please.squint ?? 0) + .12);
+    expect(please.wideEyes ?? 0).toBeGreaterThan(.12);
+    game.line = 'other';
+    warning.mockReturnValue(0);
+    const before = young.feels!()!;
+    warning.mockReturnValue(.19);
+    const heard = young.feels!()!, names = chief.feels!()!;
+    warning.mockReturnValue(.85);
+    const warns = chief.feels!()!;
+    expect(heard.wideEyes ?? 0).toBeGreaterThan((before.wideEyes ?? 0) + .25);
+    expect(warns.browDown ?? 0).toBeGreaterThan((names.browDown ?? 0) + .17);
+    expect(warns.jaw).toBeUndefined();
+    room.room();
+    expect(chief.feels!()).toBeNull();
+    expect(young.feels!()).toBeNull();
+  } finally { question.mockRestore(); warning.mockRestore(); room.stop(); }
+});
+
 it('offers the open bucket over the caption throughout the first line', async () => {
   const scene = new Scene(), pos = { x: 0, y: .03, z: 3.4 };
   const room = await Cabin.of({ scene, extras: new Set(), hero: { pos }, line: 'evening' } as unknown as Game);

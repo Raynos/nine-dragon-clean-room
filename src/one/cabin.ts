@@ -33,6 +33,10 @@ export const says = (talk: string, line: string | null): string | null => { cons
 /** the two guards at the doors */
 const DOORS = [CREW[0], CREW[3]];
 const ROOF = { x: HATCH.x, y: CABLE_CAR.roof, z: HATCH.z };
+// Fraction of the take. Both readings put these stresses within a
+// few hundredths of each other (talk/coach.json). The brow leads.
+const stress = (t: number, from: number, to: number) =>
+  smooth(from - .055, from, t) * smooth(to + .073, to, t);
 
 export class Cabin implements Extra {
   private readonly local = new THREE.Matrix4();
@@ -56,14 +60,23 @@ export class Cabin implements Extra {
     young.feels = () => {
       if (this.open) return null;
       if (game.line === 'evening') {
-        const v = 1 - smooth(.05, .25, young.spoken), please = smooth(.8, .92, young.spoken);
-        return { smileL: .15 * v, smileR: .08 * v, browUpL: .22 * v + .17 * please, browUpR: .08 * please };
+        const t = young.spoken, v = 1 - smooth(.05, .25, t);
+        const sharp = stress(t, .575, .645), please = stress(t, .88, .95);
+        return { smileL: .15 * v + .06 * please, smileR: .08 * v,
+          browUpL: .22 * v + .23 * please, browUpR: .08 * please,
+          browDown: .19 * sharp, squint: .155 * sharp, wideEyes: .17 * please };
       }
       if (game.line === 'fit') return { browUpR: .23, squint: .12 };
-      return game.line === 'other' ? { wideEyes: .36, browUpL: .32, press: .28 } : null;
+      if (game.line !== 'other') return null;
+      const heard = stress(chief.spoken, .11, .34), holds = smooth(.21, .5, chief.spoken);
+      return { wideEyes: .36 * heard, browUpL: .32 * heard, press: .12 * heard + .33 * holds };
     };
     chief.looks = () => !this.open && ((game.line === 'evening' && young.spoken > .32) || (game.line === 'other' && chief.spoken < .24)) ? young.pos : him();
-    chief.feels = () => !this.open && game.line === 'other' ? { browDown: .36, squint: .14 } : null;
+    chief.feels = () => {
+      if (this.open || game.line !== 'other') return null;
+      const call = stress(chief.spoken, .035, .095), other = stress(chief.spoken, .8, .92);
+      return { browDown: .25 + .14 * call + .29 * other, squint: .085 + .13 * other };
+    };
     this.all[2].looks = () => !this.open && game.line === 'other' && chief.spoken > .13 ? chief.pos : him();
     // The officer is framed from across the aisle. Keep the peaked cap on
     // his body and the play head under it, also in the shot over Ho's arm.
