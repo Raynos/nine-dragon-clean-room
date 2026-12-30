@@ -21,7 +21,7 @@ import { traa } from 'three/addons/tsl/display/TRAANode.js';
 import { fxaa } from 'three/addons/tsl/display/FXAANode.js';
 import { rtt } from 'three/tsl';
 import { ExposureClock, response } from './meter';
-import { reflectedStreet, streetNormal } from './light/reflections';
+import { reflectedStreet, Ripples, streetNormal } from './light/reflections';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -114,7 +114,7 @@ export interface DarkOpts { phone?: boolean; shade?: boolean; glow?: boolean; gr
   /** haze over the scene: given the light so far and the depth picture, gives the light behind the haze */
   haze?: (light: N, depth: N) => N }
 
-export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>; scenePass: N; /** the picture the eye measures by how bright it is; null: it has no eye */ reads: N | null; clear(m: THREE.Material): void; render(): void;
+export interface Dark { pipeline: THREE.RenderPipeline; tone: Record<string, N>; scenePass: N; ripples?: Ripples; /** the picture the eye measures by how bright it is; null: it has no eye */ reads: N | null; clear(m: THREE.Material): void; render(): void;
   /** Keeps the eye as open as it is, when a light goes out: else it opens and gives the light back. 1 holds it, 0 lets it go, and
    *  between them it follows slowly, as eyes get used to the dark. Whoever holds it lets it go. Not before the place is
    *  loaded and has been looked at: held on a half-made, dark picture it stays wide open and all burns out. */
@@ -135,6 +135,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     shadow: uniform(new THREE.Vector3(...DARK.shadow)), light: uniform(new THREE.Vector3(...DARK.light)), time: uniform(0), cap: uniform(0) };
   const steady = o.steady !== false && !o.phone, shade = o.shade !== false && !o.phone;
   const reflects = steady && shade && (camera as THREE.PerspectiveCamera).isPerspectiveCamera;
+  const ripples = reflects ? new Ripples() : undefined;
   const deep = renderer.reversedDepthBuffer ? { depthTexture: new THREE.DepthTexture(1, 1, THREE.FloatType) } : {};
   const scenePass: N = pass(scene, camera, steady || shade ? deep : { samples: 4, ...deep });
   let nothing: N = null; const made: N[] = [scenePass];
@@ -153,9 +154,9 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     const corner: N = ao(depth, sample((u: N) => unpackRGBToNormal(slopes.sample(u))) as N, camera);
     corner.resolutionScale = .5; corner.samples.value = 8; corner.useTemporalFiltering = steady;
     corner.radius.value = 1.1; corner.thickness.value = 1.4; corner.distanceExponent.value = 1.4;
-    if (reflects) {
+    if (ripples) {
       tone.reflections = uniform(1);
-      light = vec4(reflectedStreet(camera as THREE.PerspectiveCamera, light, depth, slopes, tone.reflections), 1);
+      light = vec4(reflectedStreet(camera as THREE.PerspectiveCamera, light, depth, slopes, tone.reflections, ripples), 1);
     }
     // what glows casts no shade on itself
     made.push(corner); light = vec4(light.rgb.mul(mix(corner.getTextureNode().r, float(1), smoothstep(.6, 2.4, luminance(light.rgb)))), 1);
@@ -184,7 +185,7 @@ export function darkPicture(renderer: THREE.WebGPURenderer, scene: THREE.Scene, 
     if (!steady) { const last: N = rtt(vec4(seen, 1), null as never, null as never, { depthBuffer: false } as never); made.push(last); seen = grained((fxaa(last) as N).rgb); }
   }
   pipeline.outputNode = vec4(seen, 1);
-  return { pipeline, tone, scenePass, reads: eye && still, hold(much) { if (eye) eye.held = much; }, anew() { eye?.anew(); }, tick(dt) { if (eye) eye.past = (eye.past ?? 0) + dt; }, rests() { for (const n of made) if (n !== eye) for (const v of Object.values(n).flat()) if ((v as THREE.RenderTarget | null)?.isRenderTarget) (v as THREE.RenderTarget).dispose(); }, dispose() { for (const n of made) n.dispose(); pipeline.dispose(); }, clear(m) { if (!nothing) return;
+  return { pipeline, tone, scenePass, ripples, reads: eye && still, hold(much) { if (eye) eye.held = much; }, anew() { eye?.anew(); }, tick(dt) { if (eye) eye.past = (eye.past ?? 0) + dt; }, rests() { for (const n of made) if (n !== eye) for (const v of Object.values(n).flat()) if ((v as THREE.RenderTarget | null)?.isRenderTarget) (v as THREE.RenderTarget).dispose(); }, dispose() { for (const n of made) n.dispose(); pipeline.dispose(); }, clear(m) { if (!nothing) return;
       // only while the picture is drawn: a mirror or a sky box has no slopes and speeds to leave alone
       Object.defineProperty(m, 'mrtNode', { configurable: true, get: () => (renderer.getMRT() ? nothing : null) }); }, render() { tone.time.value = (tone.time.value + .37) % 97; pipeline.render(); } };
 }

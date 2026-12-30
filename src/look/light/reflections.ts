@@ -2,7 +2,8 @@
 // grid and the analytic lights still cover misses and sources outside the view.
 // No extra scene render, frame history or target. This runs before the existing
 // temporal resolve, and reads the untouched colour so it cannot feed back.
-import type * as THREE from 'three/webgpu';
+import * as THREE from 'three/webgpu';
+import type { Vec } from '../../core/hook';
 import { Break, If, Loop, getScreenPosition, getViewPosition, perspectiveDepthToViewZ, reflect } from 'three/tsl';
 import { Fn, clamp, dot, float, min, mix, normalize, packNormalToRGB, normalView, screenUV,
   smoothstep, uniform, unpackRGBToNormal, vec2, vec3, vec4 } from '../tsl';
@@ -26,9 +27,40 @@ export const waterF0 = ((1.333 - 1) / (1.333 + 1)) ** 2;
 const FIRST = .055;
 export const reflectionSteps = Array.from({ length: 17 }, (_, i) => FIRST * (i + 1) ** 2);
 
-export function reflectedStreet(camera: THREE.PerspectiveCamera, colour: N, depth: N, slopes: N, amount: N): N {
+/** Two most recent impacts. The short secondary crest follows the same
+ *  travel as the sprinkle on the ground. A wall or a second street above
+ *  this one must not ripple just because the map coordinates match. */
+export class Ripples {
+  private readonly centres = [uniform(new THREE.Vector4()), uniform(new THREE.Vector4())];
+  private readonly force = uniform(new THREE.Vector2());
+  private n = 0;
+  reset(): void { this.force.value.set(0, 0); this.n = 0; }
+  add(p: Vec, radius: number, energy: number): void {
+    if (this.n === 2) return;
+    this.centres[this.n].value.set(p.x, p.y, p.z, radius);
+    this.force.value.setComponent(this.n++, energy);
+  }
+  slope(p: N): N {
+    const total = vec2(0).toVar();
+    If(this.force.x.greaterThan(0), () => {
+      for (const [i, at] of this.centres.entries()) {
+        const delta = p.sub(at.xyz), d = delta.xz.length().max(.001).toVar();
+        const along = d.sub(at.w).div(.046).toVar();
+        const trough = along.add(1.54);
+        const wake = along.mul(along.pow2().oneMinus().max(0))
+          .sub(trough.mul(trough.pow2().oneMinus().max(0)).mul(.45));
+        const sameFloor = smoothstep(.032, .092, delta.y.abs()).oneMinus();
+        total.addAssign(delta.xz.div(d).mul(wake).mul(sameFloor).mul(i ? this.force.y : this.force.x).mul(.31));
+      }
+    });
+    return total;
+  }
+}
+
+export function reflectedStreet(camera: THREE.PerspectiveCamera, colour: N, depth: N, slopes: N, amount: N, ripples: Ripples): N {
   const inverse = uniform(camera.projectionMatrixInverse), projection = uniform(camera.projectionMatrix);
   const view = uniform(camera.matrixWorldInverse);
+  const world = uniform(camera.matrixWorld);
   const near = uniform(camera.near).onRenderUpdate(() => camera.near);
   const far = uniform(camera.far).onRenderUpdate(() => camera.far);
   const ahead = (uv: N): N => perspectiveDepthToViewZ(depth.sample(uv).level(0).r, near, far);
@@ -43,7 +75,9 @@ export function reflectedStreet(camera: THREE.PerspectiveCamera, colour: N, dept
     If(wet.greaterThan(.035).and(P.z.greaterThan(-28)).and(dot(normal, up).greaterThan(.8)), () => {
       // A pool levels the grain of the stone. Keep a little of it to break
       // reflections at worn edges. Work in view space throughout the trace.
-      const plane = normalize(mix(up, normal, mix(.22, .055, wet))).toVar();
+      const change = ripples.slope(world.mul(vec4(P, 1)).xyz);
+      const tilt = view.mul(vec4(change.x, 0, change.y, 0)).xyz;
+      const plane = normalize(mix(up, normal, mix(.22, .055, wet)).add(tilt)).toVar();
       const incident = normalize(P).toVar(), dir = (reflect(incident, plane) as N).toVar();
       const grazing = clamp(dot(incident.negate(), plane), 0, 1).oneMinus();
       const fresnel = grazing.pow(5).mul(1 - waterF0).add(waterF0);

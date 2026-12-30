@@ -31,6 +31,8 @@ import { Shower } from './shower';
 import { StreetHour } from './street-hour';
 import { Dress, districtShade } from './dress';
 import { Soles } from '../../look/light/soles';
+import { StepSpray } from '../../look/light/step-spray';
+import { G_WORLD } from '../../core/physics';
 import { underLamps } from '../../crowd/floor-shade';
 import { Contact } from '../../yard/contact';
 import { closed, shuts } from './edge';
@@ -93,6 +95,13 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const onRoofs = new RoofNear(dress['skin'], roofs, { phone: host.told.phone }); scene.add(onRoofs.group);
   const bodies = new StairBodies(scene, dress['skin'], climbs, host.told.phone); dress.beside = hung.map((l) => ({ ...l, circuit: 0 }));
   const shower = new Shower(scene, dress.air, day.dark, host.told.phone); void coversOf(now.city).then((b) => { if (b) dress.air.light.covers(b); });
+  // A ride would leave a wet footprint suspended in mid air after it left.
+  const trail = new StepSpray((x, y, z) => {
+    const hit = ground.phys.cast(x, y + .12, z, 0, -1, 0, .2, G_WORLD);
+    return hit && hit.ny > .92 ? y + .12 - hit.t : undefined;
+  }, host.told.phone);
+  day.dark?.clear(trail.mesh.material);
+  scene.add(trail.mesh);
   /* (what flies, hangs and turns in the whole city: src/moving. Not on phones yet) */ const STATION = CARDS.find((c) => c.id === 'station-road')!, there = (id: string): boolean => typeof (dress.all.get(id) ?? 'none') !== 'string'; let moving: Moving | null = null; void goesOn.then((rows) => { if (rows && !stopped) moving = new Moving(scene, rows, { phone: host.told.phone, lit: (m) => { dress['lit'](m); }, air: (p) => airAt(dress.air.light, p), clear: (m) => { day.dark?.clear(m); } }); });
   /* (Before anything was ever shown: an empty picture, for the shaders of what lies over every picture. They need nothing of the street, and the page and the graphics chip have time while its files come in. With all the others they were asked for only when the street stood, 24 December 2026) */
   if (document.documentElement.dataset.shown !== 'yes') try { camera.position.set(from.x, from.y + 1.9, from.z); ground.drawing.light(from); screen.shaders.gate.as('over', () => { ground.drawing.draw(); }); } catch (e) { console.warn('no shaders before the street:', e); }
@@ -106,12 +115,14 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
         dress.air.hours.set(sky.now, dress.air.storm.now);
         if (day.now !== sky.plain) day.set(sky.plain);
       }
+      trail.draw(camera.position, dt, day.dark?.ripples);
       dress.film = !!light.film; dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); ground.painted?.draw(camera.position, dt); bodies.draw(camera.position); soles.frame(scene, camera.position); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; moving?.draw(camera, feet, dt, { wind: dress.air.storm.now.wind, blows: blowing(dress.air.storm.now), station: [away(camera.position, STATION.box), there(STATION.id), there('kitchen-line')], power: dress.air.power.here(camera.position) }); day.dressed = districtShade(feet, dress.all.values(), game); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
-    stop() { stopped = true; moving?.dispose(); looksThrough(null); behind.dispose(); forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); bodies.end(); scene.remove(soles.mesh); soles.dispose(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
+    stop() { stopped = true; if (game) game.sounds.onStep = undefined; trail.dispose(); moving?.dispose(); looksThrough(null); behind.dispose(); forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); bodies.end(); scene.remove(soles.mesh); soles.dispose(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };
   looksThrough(camera); const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };
   await near; took('round'); void onRoofs.hangs(roofs, () => dress['thins']('cloth', async () => dress['wind'](clothMaterial(await clothSheet())))).catch((e: unknown) => { console.warn('no washing on the roofs:', e); });
   const ways = await floors; if (ways) await ground.guides(ways, from); took('ways'); dress.settled(); game = await OneGame.over('city', screen, view, parts, { place: ground.place, nav: ground.nav, ready: (p) => ground.ready(p), /* (nobody is ever set back for leaving a district: the whole cube is his. The owner, 23 December 2026) */ tick: (h) => ground.tick(h) }, host.drift, host.input, host.told, mark); took('hero');
+  game.sounds.onStep = (contact) => { trail.take(contact); };
   cityIs(ground, { where: (p) => dress.zoneAt(p), beside: (p) => dress.besides(p), round: (p) => { const own = dress.first(p); if (own && !dress.all.has(own.id)) ground.hides(own, true); return dress.round(p); }, stands: (id) => dress.stands(id), anew, phone: host.told.phone, weather: shower, power: (id, on, secs) => dress.power(id, on, secs), indoors: (lamps, sunless, air) => { dress.indoors.room = lamps; dress.indoors.sunless = sunless; dress.indoors.own = air; }, lends: (lamps) => { dress.lent.lamps = lamps; } }); Object.assign(window, { __city: { get moving() { return moving; }, ground, day, built, dress, behind, soles, took: TOOK } });
   return game;
 }

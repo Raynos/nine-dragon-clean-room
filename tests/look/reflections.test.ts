@@ -25,6 +25,8 @@ describe('light in the wet paving', () => {
     const city = render();
     expect(Object.keys(city.scenePass.getMRT().outputNodes).sort()).toEqual(['normal', 'output', 'velocity']);
     expect(city.tone.reflections?.value).toBe(1);
+    expect(city.ripples).toBeDefined();
+    expect(render({ phone: true }).ripples).toBeUndefined();
     expect(render({ phone: true }).tone.reflections).toBeUndefined();
     expect(render({ shade: false }).tone.reflections).toBeUndefined();
     expect(render({ steady: false }).tone.reflections).toBeUndefined();
