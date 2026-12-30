@@ -125,7 +125,7 @@ export class Day {
     })();
     (s as N).colorNode = Fn(() => { const two: N = (texture3D(this.suns, this.where(off)) as N).level(0); return this.sunColour.mul(smoothstep(0.08, 0.7, mix(two.r, two.g, this.which))).mul(mix(1, this.dusk, this.afar)); })();
     scene.add(all, s, s.target); (scene as N).backgroundNode = null; (scene as N).fogNode = Fn(() => this.veil())();
-    this.dark = darkPicture(renderer, scene, camera, { phone, shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
+    this.dark = darkPicture(renderer, scene, camera, { phone, haze: this.firelight.air(camera, this.haze), shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
     this.clouds = new Clouds(phone);
     this.dome = dome(direction => this.behind(direction), renderer.reversedDepthBuffer);
     this.dark.clear(this.dome.material); scene.add(this.dome);

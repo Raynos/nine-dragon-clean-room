@@ -4,6 +4,31 @@ import { Firelight, fromSky, RANGE } from '../../../src/look/light/firelight';
 
 const shell = (x: number) => ({ x, y: 70, z: 20, tint: [1, .04, .1] as const, power: 0 });
 
+test('the previous bank still lights the air as the next shell takes over', () => {
+  const lamp = new Firelight(), a = shell(-10), b = shell(12), c = shell(30);
+  const display = lamp.listen([a, b, c], { cast: () => null });
+  a.power = .15; b.power = .32; c.power = .12;
+  for (let i = 0; i < 48; i++) display.draw();
+  expect(lamp.at.x).toBe(12);
+  expect(lamp.other.toArray()).toEqual([-10, 70, 20, .15]);
+  c.power = .92;
+  display.draw();
+  expect(lamp.at.x).toBe(30);
+  expect(lamp.other.toArray()).toEqual([12, 70, 20, .32]);
+  display.hide();
+  expect(lamp.at.w + lamp.other.w).toBe(0);
+  display.draw();
+  expect(lamp.other.w).toBe(.32);
+  a.power = b.power = 0;
+  display.draw();
+  expect(lamp.other.w).toBe(0);
+  b.power = .25;
+  display.draw();
+  display.end();
+  expect(lamp.at.w + lamp.other.w).toBe(0);
+  lamp.dispose();
+});
+
 test('lamps light the actual side of a parapet and spare its shadow', () => {
   const a = shell(12);
   const scene = {}, lamp = new Firelight();

@@ -1,8 +1,8 @@
 // A point above the square has a much longer reach than the local lamps.
 // The six burst positions are known. Probe the static world before the
 // festival and keep the distance to the first hit in each direction.
-import { DataTexture, LinearFilter, RedFormat, UnsignedByteType, Vector4 } from 'three/webgpu';
-import { Fn, If, abs, dot, float, max, mix, smoothstep, step, texture, vec2, vec3 } from 'three/tsl';
+import { DataTexture, LinearFilter, RedFormat, UnsignedByteType, Vector2, Vector4, type PerspectiveCamera } from 'three/webgpu';
+import { Fn, If, abs, atan, dot, exp, float, getViewPosition, length, max, min, mix, screenUV, smoothstep, step, texture, uniform, vec2, vec3, vec4 } from 'three/tsl';
 import type { Vec } from '../../core/hook';
 import { G_WORLD } from '../../core/physics';
 import { common } from '../common';
@@ -10,6 +10,7 @@ import { common } from '../common';
 interface Flash extends Vec {
   readonly tint: readonly [number, number, number];
   readonly power: number;
+  readonly radius?: number;
 }
 interface Walls {
   cast(x: number, y: number, z: number, dx: number, dy: number, dz: number, far: number, filter: number): { t: number } | null;
@@ -39,7 +40,10 @@ type N = any;
 
 export class Firelight {
   readonly at = new Vector4(0, 0, 0, 0);
+  readonly other = new Vector4(0, 0, 0, 0);
   private readonly colour = new Vector4();
+  private readonly secondary = new Vector4();
+  private readonly radii = new Vector2();
   private readonly lamp: N = common(this.at);
   private readonly band: N = common(this.colour);
   private readonly depth = new Uint8Array(AREA*BANKS);
@@ -60,9 +64,9 @@ export class Firelight {
 
   listen(bursts: readonly Flash[], world: Walls) {
     const id = ++this.owner, count = Math.min(bursts.length, BANKS);
-    this.at.w = 0;
+    this.at.w = this.other.w = 0;
     let ray = 0;
-    const off = () => { if (id === this.owner) this.at.w = 0; };
+    const off = () => { if (id === this.owner) this.at.w = this.other.w = 0; };
     return {
       draw: () => {
         if (id !== this.owner) return;
@@ -77,19 +81,27 @@ export class Firelight {
           this.depth[ray] = hit ? Math.round(255*Math.sqrt(hit.t/RANGE)) : 255;
         }
         if (start < stop && stop % AREA === 0) this.map.needsUpdate = true;
-        let winner = -1, power = .001;
+        let winner = -1, power = .001, second = -1, last = .001;
         for (let i = 0; i < Math.floor(ray/AREA); i++) {
           const f = bursts[i]!;
-          if (f.power > power) { power = f.power; winner = i; }
+          if (f.power > power) { second = winner; last = power; power = f.power; winner = i; }
+          else if (f.power > last) { second = i; last = f.power; }
         }
         if (winner < 0) { off(); return; }
         const f = bursts[winner]!, rgb = f.tint;
         this.at.set(f.x, f.y, f.z, power);
         this.colour.set(rgb[0]+.16, rgb[1]+.12, rgb[2]+.09, winner);
+        this.radii.x = f.radius ?? 0;
+        if (second >= 0) {
+          const b = bursts[second]!, c = b.tint;
+          this.other.set(b.x, b.y, b.z, last);
+          this.secondary.set(c[0]+.16, c[1]+.12, c[2]+.09, second);
+          this.radii.y = b.radius ?? 0;
+        } else this.other.w = 0;
       },
       hide: off,
       end: () => {
-        if (id === this.owner) { this.at.w = 0; this.owner++; }
+        if (id === this.owner) { off(); this.owner++; }
       },
     };
   }
@@ -135,10 +147,52 @@ export class Firelight {
     })();
   }
 
+  /** Single scattering along the visible part of the ray through a
+   * luminous shell's neighbourhood. The integral of 1 / (r² + x²) is
+   * the angle swept out at the source divided by r. Subtract its value
+   * at the rim of the volume so grazing rays fade continuously to zero.
+   * Lives in the existing HDR resolve. No extra scene draw or depth copy. */
+  air(camera: PerspectiveCamera, haze: N): (light: N, depth: N) => N {
+    const inverse: N = uniform(camera.projectionMatrixInverse), world: N = uniform(camera.matrixWorld);
+    const next: N = uniform(this.other), tint: N = uniform(this.secondary), radii: N = uniform(this.radii);
+    const reach = 48;
+    return (light: N, depth: N) => Fn(() => {
+      const added: N = vec3(0).toVar();
+      If(this.lamp.w.greaterThan(.001), () => {
+        const p: N = (getViewPosition(screenUV, depth.r, inverse) as N).toVar();
+        const eye: N = world.mul(vec4(0, 0, 0, 1)).xyz.toVar();
+        const far: N = max(.001, length(p)).toVar();
+        const way: N = world.mul(vec4(p.div(far), 0)).xyz.toVar();
+        const scatter = (lamp: N, colour: N, size: N) => {
+          const delta: N = lamp.xyz.sub(eye).toVar(), along: N = dot(delta, way).toVar();
+          const side: N = max(0, dot(delta, delta).sub(along.mul(along))).toVar();
+          const half: N = max(0, float(reach * reach).sub(side)).sqrt().toVar();
+          const a: N = max(half.negate(), along.negate()), b: N = min(half, far.sub(along));
+          const span: N = b.sub(a).toVar();
+          If(span.greaterThan(.001), () => {
+            const width: N = size.mul(.68).add(4.4), soft: N = width.mul(width).toVar();
+            const r2: N = side.add(soft).toVar(), r: N = r2.sqrt().toVar();
+            const angle: N = atan(r.mul(span), r2.add(a.mul(b)));
+            const integral: N = max(0, angle.div(r).sub(span.div(soft.add(reach * reach))));
+            // Use the same density as the skyline at the height of the
+            // burst and account for extinction back to the eye.
+            const density: N = max(haze.x, haze.y.mul(exp(max(0, lamp.y.sub(120)).mul(-Math.LN2/130)))).toVar();
+            const pass: N = exp(density.mul(max(0, along)).negate());
+            const power: N = density.mul(10250 / (4 * Math.PI)).mul(pass).mul(lamp.w);
+            added.addAssign(colour.xyz.mul(power).mul(integral));
+          });
+        };
+        scatter(this.lamp, this.band, radii.x);
+        If(next.w.greaterThan(.001), () => { scatter(next, tint, radii.y); });
+      });
+      return light.add(added);
+    })();
+  }
+
   dispose(): void {
     if (this.scene && fields.get(this.scene) === this) fields.delete(this.scene);
     this.owner++;
-    this.at.w = 0;
+    this.at.w = this.other.w = 0;
     this.map.dispose();
   }
 }
