@@ -72,6 +72,8 @@ export interface World {
   carriers?: readonly { pos: Vec; vel: Vec }[];
   /** who has a post, by their id */ posts?: ReadonlyMap<string, Post>;
   /** is a place out of the rain, and does this one care? (an umbrella). Left out: they stop nowhere wet, and hurry, but look for no roof */ dry?(p: Vec): boolean; covered?(who: Resident): boolean;
+  /** A dry spot that leaves room for customers, including the shop's second entrance. */
+  canWait?(at: Vec): boolean;
   /** is this part of the city there? */
   ready(p: Vec): boolean;
   feel: Feel;
@@ -522,12 +524,16 @@ export class Crowd {
     if (w.rain < SHELTER || !w.dry || a.who.carries === 'ride' || a.who.role === 'vendor' || w.covered?.(a.who)) { a.haven = null; a.soaked = 0; return false; }
     if (a.haven) return true; if (a.far > ROOFS) return false;
     // (under a roof already: they go on below it, and wait at its edge)
-    if (w.dry(a.pos)) { a.soaked = 0; return !!a.walk && !w.dry(along(a.walk, clamp(a.s + (a.back ? -1.5 : 1.5), 0, a.walk.length), this.on)); }
+    if (w.dry(a.pos)) {
+      a.soaked = 0;
+      return !!a.walk && !w.dry(along(a.walk, clamp(a.s + (a.back ? -1.5 : 1.5), 0, a.walk.length), this.on)) && w.canWait?.(a.pos) !== false;
+    }
     a.soaked += dt; if (a.soaked < 0.4 + 2.2 * hash2(a.who.seed, 61) || this.clock < a.looks) return false; a.looks = this.clock + 1.2;
     const from = hash2(a.who.seed, 62) * Math.PI * 2;
     for (let r = 1; r <= HAVEN; r += 0.8) for (let k = 0; k < 12; k++) {
       const t = from + (k / 12) * Math.PI * 2, x = a.pos.x + Math.sin(t) * r, z = a.pos.z + Math.cos(t) * r; if (!w.dry({ x, y: a.pos.y, z }) || this.crowded(a, x, z)) continue;
-      const y = w.feel(a.pos, x, z); if (y !== null && w.dry({ x, y, z })) { a.haven = { x, z }; return true; }
+      const y = w.feel(a.pos, x, z);
+      if (y !== null && w.dry({ x, y, z }) && w.canWait?.({ x, y, z }) !== false) { a.haven = { x, z }; return true; }
     }
     return false;
   }
@@ -573,7 +579,7 @@ export class Crowd {
           const t = clamp((dx * vel.x + dz * vel.z) / Math.max(.01, vel.x ** 2 + vel.z ** 2), 0, 1.5);
           if ((dx - t * vel.x) ** 2 + (dz - t * vel.z) ** 2 < ASIDE ** 2) continue;
         }
-        if (a.haven && !w.dry?.({ x, y: a.pos.y, z })) continue;
+        if (a.haven && (!w.dry?.({ x, y: a.pos.y, z }) || w.canWait?.({ x, y: a.pos.y, z }) === false)) continue;
         const y = w.feel(a.pos, x, z);
         if (y === null || Math.abs(y - a.pos.y) > .23 || this.crowded(a, x, z)) continue;
         const face = Math.atan2(-ux + s * uz * .65, -uz - s * ux * .65);

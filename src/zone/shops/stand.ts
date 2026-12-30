@@ -8,6 +8,7 @@ import { partsOf } from '../../yard/parts';
 import type { Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import type { Zone } from '../open';
+import { REACH } from './queue';
 
 export interface Keeper { /** the mark he stands on (game.marks), the pin and the shop */ id: string; name: string; /** the button */ word: string; /** a finished head (src/faces/heads) */ head: string; role: GangRole; /** how near one has to come, over the counter (m) */ reach: number; /** whose voice (src/zone/aside/counters.ts) */ speaks?: string; /** he holds this out in both hands, level (its middle at the origin) */ tray?: () => THREE.Object3D }
 const HAIR: RGB = [0.014, 0.012, 0.012];
@@ -61,7 +62,7 @@ export class Stand {
 export interface Counter { id: string; at: Vec; reach: number; by: Vec; stand: Stand | null; /** where the lens stands while he eats, if the place says so */ lens?: Vec; /** its other end, where one gets the same */ end?: Vec }
 /** somebody of ours, if the place says that nobody of its own stands there */
 export const ours = ({ ground }: Zone, id: string, who?: Keeper): Keeper | undefined => (ground.keepers?.includes(id) ? who : undefined);
-const REACH = 1.7;
+
 /** A place names a counter in one of two ways. With `<id>-keeper`, `<id>` is where he stands and looks over it, and the other one is who serves. With a
  *  keeper of ours alone, `<id>` is that keeper's own place, and he comes as near as he can. Null: nobody serves here, so there is none.
  *  `<id>-end` is a second place to stand, where one comes upon the counter from its side and it would be silent.

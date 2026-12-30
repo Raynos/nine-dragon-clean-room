@@ -17,6 +17,7 @@ import { away, CARDS, NEAR, type Card } from '../city/district';
 import { onPhone, stands, weather } from '../city/now';
 import { comes as again } from '../comes';
 import { Arrival } from '../arrival';
+import { canWait } from '../shops/queue';
 import { opens, folkOf, guestsIn, LampsHeld, planOf, sharedOf, type Own, type People, poseAt, street } from '../people';
 
 /** a fighter is run from as if he were so wide (m); who comes or goes by the hour does it so far off (m), or where he does not look; feet are set on the steps up to here (m) */
@@ -54,6 +55,7 @@ export default {
     /* (a district's own part runs beside the city's, which has them all already: a second one would put everybody there twice, `people` in its Ground or not) */ if (o.inside) return; const { game, clock } = o, coming = CARDS.flatMap((c) => { const get = files[`../../districts/${c.id}/people.ts`]; return get && Object.keys(c.spots).some((k) => game.marks[`${c.id}/${k}`]) ? [{ c, get }] : []; });
     if (!o.ground.people && !coming.length) return;
     const arrival = new Arrival(o.fight.place.phys);
+    const waiting = canWait(game.marks, o.ground.spots);
     const own = new Map<string, Own & { /** the district whose look has to stand first */ on?: string; wears?: Dye }>(), roofs: { box: Card['box']; sky: number }[] = [], crowd = new Crowd(), here = new Map<string, boolean>(), danger: Ball[] = [], none: Ball[] = []; let list: Live[] = [], /** names are up */ told = false;
     const live = async (p: People, id: string, card?: Card): Promise<void> => {
       const dye = p.work ? (await import('../../crowd/wardrobe')).workDye : null, made = planOf(p, id, { rain: true, phone: onPhone() }), seeds = new Map(made.plan.residents.map((r) => [r.id, r.seed])); if (card && p.sky !== undefined) roofs.push(...(typeof p.sky === 'number' ? [{ box: card.box, sky: p.sky }] : p.sky));
@@ -91,7 +93,7 @@ export default {
       tick(dt: number) {
         comes(); const { hero } = game, rain = weather(); danger.length = 0; if (!o.ground.people?.brave) for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
         const step = arrival.tick(dt, hero);
-        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, runs: street.runs ?? step, carriers, posts: street.posts, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
+        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered, canWait: waiting }), danger, keep: none, runs: street.runs ?? step, carriers, posts: street.posts, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
         const show = showIn(game.scene), frame = inFrame(o.fight);
         for (const a of crowd.awake as Iterable<Somebody>) {
           const h = own.get(a.who.id)!;
