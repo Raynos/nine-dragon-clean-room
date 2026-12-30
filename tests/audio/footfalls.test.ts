@@ -52,6 +52,8 @@ describe('footfalls in the single game', () => {
 
   it('reports one landing in a muted game and never reports a phantom plant after a cut or beside a drop', () => {
     const w = walk(), feet = shoes();
+    const aboard: Footfall[] = [];
+    w.sound.onDeckStep = step => aboard.push(step);
     w.frame(feet);
     w.hero.grounded = false; w.hero.pos.y = 2;
     feet.L.planted = feet.R.planted = false;
@@ -61,6 +63,8 @@ describe('footfalls in the single game', () => {
     feet.L.planted = feet.R.planted = true;
     w.frame(feet);
     expect(w.events).toHaveLength(1);
+    expect(aboard).toEqual(w.events);
+    w.sound.onDeckStep = undefined;
     expect(w.events[0]).toMatchObject({ landing: true, facing: .6, speed: 6.3 });
     expect(w.cues.filter(c => c.id === 'land')).toHaveLength(1);
     for (let i = 0; i < 20; i++) w.frame(feet);

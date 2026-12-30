@@ -164,6 +164,7 @@ export class Line {
     const { city } = this, back = (city as unknown as { back?: Back }).back;
     if (yes === !!this.was) return;
     city.hero.cap.restOnDeck = yes;
+    city.movingDeck?.(yes ? this.deck : null);
     if (yes) { this.was = { hooks: city.hero.moreHooks, aboard: back?.aboard ?? null }; twoCars(this.game); if (back) back.aboard = () => /* (he had touched other ground on his way down, a ledge under the lookout: there he was set back, and fell to his death again, three times over) */ this.again(); city.moves = () => this.moves(); city.aboard = () => this.fight.aboard || this.rides.get('far').aboard === 0; return; }
     city.hero.moreHooks = this.was!.hooks; if (back) back.aboard = this.was!.aboard; this.was = null; city.moves = city.aboard = null;
   }

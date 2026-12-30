@@ -73,9 +73,14 @@ it('sets him back on the roof of the car, wherever that is by then, and not on a
   const live = () => ({ bodies: place.phys.world.bodies.len(), platforms: place.phys.platforms.size });
   const before = live();
   const back: { aboard: (() => { at: { x: number; y: number; z: number } } | null) | null } = { aboard: null }, city = { scene: new Scene(), cam: { ease() {} }, hero, fight, back, marks: {}, sound() {}, cue() {}, talk() {}, put() {}, camera: { aspect: 1 } } as unknown as Game, line = new Line(city), goes = (secs: number): void => { for (let t = 0; t < secs; t += M.tick) (city as unknown as { moves(): void }).moves(); };
+  const floors: (Deck | null)[] = [];
+  city.movingDeck = deck => floors.push(deck);
   line.stands('out'); line.on(true); line.goes('home'); goes(2); const p = line.pose; hero.teleport({ x: p.x, y: p.y + roof + .05, z: p.z }, 0); goes(.2);
+  expect(floors[0] === line.deck).toBe(true);
   // (off it, on to a ledge 6 m lower, and the car goes on)
   hero.teleport({ x: X, y: 246.03, z: 77 }, 0); hero.grounded = true; goes(3); const now = line.pose, at = toCar(now, back.aboard!()!.at); expect(now.z).toBeGreaterThan(p.z + 1); expect(line.still).toBe(false);
   expect(at.y).toBeCloseTo(roof + .04, 1); expect(Math.abs(at.x)).toBeLessThan(hx - .5); expect(Math.abs(at.z)).toBeLessThan(hz - .5); line.stop();
+  expect(floors).toHaveLength(2);
+  expect(floors[1]).toBeNull();
   expect(live()).toEqual(before);
 });

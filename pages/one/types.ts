@@ -64,6 +64,8 @@ export interface Game extends Place, Story {
   /** One line of a voice at once, with its caption, whoever has the screen: says('m6/kang.late'). It stays as long as the voice takes; what it gives back ends it early, in a beat's `stop` */ says(id: string): () => void;
   /** the caption that is up, by the name of its voice ('m2/station.forty'); null: none */ readonly saying?: string | null;
   /** ground that a beat moves: called once a tick before the world's step, and whether he is on it now. Whoever sets them clears them */ moves: (() => void) | null; aboard: (() => boolean) | null;
+  /** The roof that carries his foot spray, released when the ride ends. */
+  movingDeck?(deck: Deck | null): void;
   /** where feet find their way; null on a roof that rides. Ground has changed: ways.look(box) */ readonly ways: Ways | null;
   /** as its mission calls the place */ readonly id: string; readonly scene: THREE.Scene; readonly camera: THREE.PerspectiveCamera;
   /** a place that counts in metres of its own: where in the city a point of it lies, for whatever is the city's, like its lamps. Left out: they are the city's metres already */ cityOf?(p: Vec): Vec;

@@ -13,9 +13,12 @@ export class HisSounds<A extends Heard = AudioEngine> {
   private readonly body: BodySounds;
   /** Called for the street even while the mixer is muted or locked. */
   onStep?: (event: Footfall) => void;
+  /** While the mission has a moving support under his feet. */
+  onDeckStep?: (event: Footfall) => void;
   onLanding?: (event: Footfall) => void;
   private readonly contact = (event: Footfall): void => {
     this.onStep?.(event);
+    this.onDeckStep?.(event);
     if (event.landing) this.onLanding?.(event);
   };
   /** `rains`: does rain fall on this spot? */

@@ -140,6 +140,10 @@ export class OneGame implements PlayedGame {
   get scene(): Scenery['scene'] { return this.view.scene; }
   get camera(): Screen['camera'] { return this.screen.camera; }
   get light(): Scenery['light'] { return this.view.light; }
+  movingDeck(deck: Deck | null): void {
+    this.contact.deck = deck;
+    this.sounds.onDeckStep = deck ? step => this.contact.step(step) : undefined;
+  }
   private head: Worn | null = null;
   hat(whole: boolean): void { this.head?.hat(whole); }
   get line(): string | null { return this.told.line; }

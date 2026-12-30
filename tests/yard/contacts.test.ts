@@ -24,7 +24,7 @@ async function stage() {
       killed: false, blocked: false, crit: false, heavy: false, behind: false, stop: 2, ...more } });
   };
   const tick = (dt: number) => { marks.update(dt); return marks.bits.mesh.count; };
-  return { fight, lamp, hit, tick, man, guard, drone, mirror, heard };
+  return { fight, lamp, hit, tick, man, guard, drone, mirror, heard, marks };
 }
 
 it('the gun drone and the Mirror Drone both sound and shed metal, leaving no blood on the street', async () => {
@@ -54,6 +54,31 @@ it('a dry roof takes the weight quietly, while a wet one throws more water from 
   expect(vault).toBeLessThan(drop);
   expect(vault).toBeGreaterThan(0);
   expect(tick(.72)).toBe(0);
+});
+
+it('a single wet plant follows the supporting panel and never splashes in the cabin or over the edge', async () => {
+  const { fight, marks, tick } = await stage();
+  const pose = { x: 0, y: 47.1, z: 0, rot: turn('y', 0), yaw: 0 };
+  marks.deck = new Deck({ cars: [{ pose }] } as unknown as Ride, 0, 2.9, 2.6, 7.5);
+  expect(fight.hero.grounded).toBe(true);
+  fight.emit({ type: 'swing', weapon: 'jian', move: 'cut', heavy: false });
+  expect(tick(.02)).toBe(0);
+  const plant = (x: number, y: number, wet: boolean) => {
+    marks.step({ pos: { x, y, z: 0 }, side: 'L', speed: 5, facing: 0, strength: .8, landing: false, surface: 'metal', wet });
+    return tick(.035);
+  };
+  expect(plant(0, 50, false)).toBe(0);
+  expect(plant(0, 47, true)).toBe(0);
+  expect(plant(0, 50.4, true)).toBe(0);
+  expect(plant(3, 50, true)).toBe(0);
+  expect(plant(.1, 50, true)).toBeGreaterThan(2);
+  pose.x = 2;
+  const n = tick(.045);
+  expect(n).toBeGreaterThan(2);
+  for (let i = 0; i < n; i++) expect(marks.bits.mesh.instanceMatrix.array[16 * i + 12]).toBeGreaterThan(2.1);
+  expect(tick(.7)).toBe(0);
+  marks.deck = null;
+  expect(plant(2, 50, true)).toBe(0);
 });
 
 it('a cut across a breastplate raises fewer and shorter marks than a cut through cloth', async () => {
