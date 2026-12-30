@@ -1,0 +1,450 @@
+{
+  "baseline": "049726043ac62e634b1e81867733ae8253763554",
+  "currentMainSourceChecked": "04354e3fa60338ec7eea738f8dc48cedbb977d62",
+  "source": "src/districts/first-station-wheels/nave.ts",
+  "district": "first-station-wheels",
+  "implementation": "Native reversible source patch, not integrated gameplay",
+  "scope": "Existing wheel hall only; no new structures or layout. Model-world mount equals original native PLACE (180 degrees about y then city translation). Static mounts are centers for geometry built in hall-local coordinates; moving mount at rest, motion maintained.",
+  "counts": {
+    "distinctModelDesigns": 5,
+    "placements": 23,
+    "wheelRims": 3,
+    "pumps": 6,
+    "piers": 12,
+    "mainWalkwayKit": 1,
+    "gantryUnderframe": 1,
+    "standaloneGLB": 0
+  },
+  "designs": [
+    {
+      "id": "first-station-wheel-rim",
+      "kind": "rotating wheel rim assembly",
+      "stockTriangles": 3240,
+      "candidateTriangles": 6024,
+      "dimensionsM": [
+        31.794,
+        31.794,
+        3
+      ],
+      "instances": 3,
+      "source": "nave.ts wheel()"
+    },
+    {
+      "id": "first-station-pump-motor",
+      "kind": "industrial pump body",
+      "stockTriangles": 512,
+      "candidateTriangles": 1828,
+      "dimensionsM": [
+        1.434,
+        3.18,
+        1.1
+      ],
+      "instances": 6,
+      "source": "nave.ts moving() pump()"
+    },
+    {
+      "id": "first-station-pier-jacket",
+      "kind": "concrete pier reinforcement",
+      "dimensionsM": [
+        3.8,
+        34,
+        3.8
+      ],
+      "instances": 12,
+      "source": "nave.ts still() pier rows"
+    },
+    {
+      "id": "first-station-main-walkway-girders",
+      "kind": "I-section deck and safety runners",
+      "dimensionsM": [
+        5.5,
+        0.762,
+        30.54
+      ],
+      "instances": 1,
+      "source": "nave.ts still() walkway"
+    },
+    {
+      "id": "first-station-gantry-underframe",
+      "kind": "braced mezzanine underframe",
+      "dimensionsM": [
+        3,
+        0.45,
+        28.4
+      ],
+      "instances": 1,
+      "source": "nave.ts still() upper gantry"
+    }
+  ],
+  "placements": [
+    {
+      "asset": "first-station-wheel-rim",
+      "part": "wheel-1",
+      "localXYZ": [
+        -11.4,
+        3,
+        6.5
+      ],
+      "cityXYZ": [
+        -52.65,
+        10.2,
+        -81.5
+      ],
+      "motion": "native rotationZ and PLACE"
+    },
+    {
+      "asset": "first-station-wheel-rim",
+      "part": "wheel-2",
+      "localXYZ": [
+        -11.4,
+        3,
+        -2
+      ],
+      "cityXYZ": [
+        -52.65,
+        10.2,
+        -73
+      ],
+      "motion": "native rotationZ and PLACE"
+    },
+    {
+      "asset": "first-station-wheel-rim",
+      "part": "wheel-3",
+      "localXYZ": [
+        -11.4,
+        3,
+        -10.5
+      ],
+      "cityXYZ": [
+        -52.65,
+        10.2,
+        -64.5
+      ],
+      "motion": "native rotationZ and PLACE"
+    },
+    {
+      "asset": "first-station-pump-motor",
+      "part": "pump-1",
+      "localXYZ": [
+        14.75,
+        0,
+        8.6
+      ],
+      "cityXYZ": [
+        -78.8,
+        7.2,
+        -83.6
+      ],
+      "motion": "native motor shake and PLACE"
+    },
+    {
+      "asset": "first-station-pump-motor",
+      "part": "pump-2",
+      "localXYZ": [
+        14.75,
+        0,
+        5.96
+      ],
+      "cityXYZ": [
+        -78.8,
+        7.2,
+        -80.96
+      ],
+      "motion": "native motor shake and PLACE"
+    },
+    {
+      "asset": "first-station-pump-motor",
+      "part": "pump-3",
+      "localXYZ": [
+        14.75,
+        0,
+        3.3200000000000003
+      ],
+      "cityXYZ": [
+        -78.8,
+        7.2,
+        -78.32
+      ],
+      "motion": "native motor shake and PLACE"
+    },
+    {
+      "asset": "first-station-pump-motor",
+      "part": "pump-4",
+      "localXYZ": [
+        14.75,
+        0,
+        0.6800000000000006
+      ],
+      "cityXYZ": [
+        -78.8,
+        7.2,
+        -75.68
+      ],
+      "motion": "native motor shake and PLACE"
+    },
+    {
+      "asset": "first-station-pump-motor",
+      "part": "pump-5",
+      "localXYZ": [
+        14.75,
+        0,
+        -1.959999999999999
+      ],
+      "cityXYZ": [
+        -78.8,
+        7.2,
+        -73.04
+      ],
+      "motion": "native motor shake and PLACE"
+    },
+    {
+      "asset": "first-station-pump-motor",
+      "part": "pump-6",
+      "localXYZ": [
+        14.75,
+        0,
+        -4.6
+      ],
+      "cityXYZ": [
+        -78.8,
+        7.2,
+        -70.4
+      ],
+      "motion": "native motor shake and PLACE"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-1-1",
+      "localXYZ": [
+        4.95,
+        0,
+        10.75
+      ],
+      "cityXYZ": [
+        -69.0,
+        7.2,
+        -85.75
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-1-2",
+      "localXYZ": [
+        4.95,
+        0,
+        2.25
+      ],
+      "cityXYZ": [
+        -69.0,
+        7.2,
+        -77.25
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-1-3",
+      "localXYZ": [
+        4.95,
+        0,
+        -6.25
+      ],
+      "cityXYZ": [
+        -69.0,
+        7.2,
+        -68.75
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-2-1",
+      "localXYZ": [
+        -4.95,
+        0,
+        10.75
+      ],
+      "cityXYZ": [
+        -59.099999999999994,
+        7.2,
+        -85.75
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-2-2",
+      "localXYZ": [
+        -4.95,
+        0,
+        2.25
+      ],
+      "cityXYZ": [
+        -59.099999999999994,
+        7.2,
+        -77.25
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-2-3",
+      "localXYZ": [
+        -4.95,
+        0,
+        -6.25
+      ],
+      "cityXYZ": [
+        -59.099999999999994,
+        7.2,
+        -68.75
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-3-1",
+      "localXYZ": [
+        17.55,
+        0,
+        10.75
+      ],
+      "cityXYZ": [
+        -81.6,
+        7.2,
+        -85.75
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-3-2",
+      "localXYZ": [
+        17.55,
+        0,
+        2.25
+      ],
+      "cityXYZ": [
+        -81.6,
+        7.2,
+        -77.25
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-3-3",
+      "localXYZ": [
+        17.55,
+        0,
+        -6.25
+      ],
+      "cityXYZ": [
+        -81.6,
+        7.2,
+        -68.75
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-4-1",
+      "localXYZ": [
+        -28.55,
+        0,
+        10.75
+      ],
+      "cityXYZ": [
+        -35.5,
+        7.2,
+        -85.75
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-4-2",
+      "localXYZ": [
+        -28.55,
+        0,
+        2.25
+      ],
+      "cityXYZ": [
+        -35.5,
+        7.2,
+        -77.25
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-pier-jacket",
+      "part": "pier-4-3",
+      "localXYZ": [
+        -28.55,
+        0,
+        -6.25
+      ],
+      "cityXYZ": [
+        -35.5,
+        7.2,
+        -68.75
+      ],
+      "motion": "static"
+    },
+    {
+      "asset": "first-station-main-walkway-girders",
+      "part": "main walkway",
+      "localXYZ": [
+        0,
+        0,
+        -0.2699999999999996
+      ],
+      "cityXYZ": [
+        -64.05,
+        7.2,
+        -74.73
+      ],
+      "motion": "static",
+      "spanLocal": [
+        [
+          -2.75,
+          -0.75,
+          -15.54
+        ],
+        [
+          2.75,
+          0.012,
+          15
+        ]
+      ]
+    },
+    {
+      "asset": "first-station-gantry-underframe",
+      "part": "upper gantry",
+      "localXYZ": [
+        -11.4,
+        19.7,
+        -0.7999999999999998
+      ],
+      "cityXYZ": [
+        -52.65,
+        26.9,
+        -74.2
+      ],
+      "motion": "static",
+      "spanLocal": [
+        [
+          -12.9,
+          19.25,
+          -15
+        ],
+        [
+          -9.9,
+          19.7,
+          13.4
+        ]
+      ]
+    }
+  ]
+}

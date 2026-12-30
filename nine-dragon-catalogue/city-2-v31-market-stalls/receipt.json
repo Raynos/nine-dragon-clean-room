@@ -1,0 +1,1014 @@
+{
+  "baselineMainTarget": "04354e3fa60338ec7eea738f8dc48cedbb977d62",
+  "nativeDependencyPin": "049726043ac62e634b1e81867733ae8253763554",
+  "source": "src/look/things/market.ts + src/look/green/awning.ts + src/districts/west-market/made.ts",
+  "sourceCompatibility": "market.ts, awning.ts and made.ts overlay fetched from current main commit, exact compiled trial only changed assigned art code; stall placements/draw callers unchanged from pin (West Market west-yard fronts were replaced by kitchens on latest main and are excluded).",
+  "proofScope": "native isolated authored asset geometry and source coordinates; not the game renderer, gameplay simulation, integration or device benchmark",
+  "actualDesignFamilies": 5,
+  "actualPlacementCount": 22,
+  "runtimeGLBCount": 0,
+  "stockDefaultIdentical": true,
+  "exactAllLocalBounds": true,
+  "allGoodsBuffersIdentical": true,
+  "awningPositionsTopologyUVWindAlphaIdentical": true,
+  "awningTintRGBChanged": true,
+  "allLampAndPaneRecordsIdentical": true,
+  "outsideCounterMeshHashIdentical": true,
+  "layoutOrCollisionFilesTouched": false,
+  "distinctDesigns": [
+    {
+      "id": "city2.west-market.trade-stall.tea",
+      "name": "Lacquer-panel tea canopy stall",
+      "placementCount": 4,
+      "stockWallTrisSum": 11326,
+      "candidateWallTrisSum": 15926
+    },
+    {
+      "id": "city2.west-market.trade-stall.fruit",
+      "name": "Open two-tier produce-crate canopy stall",
+      "placementCount": 6,
+      "stockWallTrisSum": 20618,
+      "candidateWallTrisSum": 51446
+    },
+    {
+      "id": "city2.west-market.trade-stall.grain",
+      "name": "Galvanized sloping grain-bin canopy stall",
+      "placementCount": 5,
+      "stockWallTrisSum": 17844,
+      "candidateWallTrisSum": 23784
+    },
+    {
+      "id": "city2.west-market.trade-stall.rope",
+      "name": "Twin-level timber rope-rack canopy stall",
+      "placementCount": 3,
+      "stockWallTrisSum": 14294,
+      "candidateWallTrisSum": 40578
+    },
+    {
+      "id": "city2.west-market.trade-stall.pots",
+      "name": "Glazed ceramic chest canopy stall",
+      "placementCount": 4,
+      "stockWallTrisSum": 21466,
+      "candidateWallTrisSum": 33622
+    }
+  ],
+  "placements": [
+    {
+      "district": "west-market",
+      "s": -33,
+      "wide": 2.6,
+      "cloth": "red",
+      "sells": "pots",
+      "seed": 11,
+      "position": [
+        -217.96692181202252,
+        250.112,
+        170.9721143923518
+      ],
+      "yaw": 263.4649832836635,
+      "localBounds": [
+        [
+          -1.6230612993240356,
+          -0.000778484100010246,
+          -0.08684787154197693
+        ],
+        [
+          1.583688735961914,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 5152,
+      "candidateWallTris": 8232,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "b917a11b541daec5ca5e0e0ebbfc42df93c4aa66a0f5db357b189a6c8fb078d5",
+      "updatedWallHash": "62ae53d4d91cdf3659aa2eea19e418419468cdd520203fb22b42fedf7a0e0d28",
+      "outsideEditHash": "d8d2ff1e24fd8ca195fbb8d731562b715d7e71f6ca846a6d643949172becfca9",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "de7f9182af1c5c7b93097ece806bc8b74f18c36f85d723657ae3c8fe508cf532",
+      "candidateAwningHash": "9eb3f6f8bd20b5623958015520f8fa92ad565b4258544eca73900c4c6f82bf68",
+      "awningGeometryHash": "744a5f35f12c0379a24b70b134648eb8f9be3c2d8f68c0b1da6a10378932088b",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": -29.4,
+      "wide": 2.4,
+      "cloth": "teal",
+      "sells": "tea",
+      "seed": 16,
+      "position": [
+        -217.54325905269855,
+        250.112,
+        167.413652998403
+      ],
+      "yaw": 263.20953104764703,
+      "localBounds": [
+        [
+          -1.5005624294281006,
+          -0.0005360974464565516,
+          -0.08684787154197693
+        ],
+        [
+          1.5306214094161987,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 2750,
+      "candidateWallTris": 3962,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "165ec9810de0ecd1e51cd184370bf4d217100b0b93629fc36cb217776b68d4bc",
+      "updatedWallHash": "d1509e6eac772fcdc9e7bf9f327e536a1565d8f73acf15830043cb2f9f4032ff",
+      "outsideEditHash": "3485e1cf3290d923af8e46d578d3b07c5d0f0dc49df20c396b00d8a31222688c",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "7595f984bb324417ef4297c2da05f3ecc2b6c3e2babb8afab7da28e4efe0ef8f",
+      "candidateAwningHash": "dac7e768e88ab5a00a01c245c73859ad25795022dadc27d3852c7a66084643fd",
+      "awningGeometryHash": "35bcd88fb225c7a0013569634357d38a0d6b52a1483f399cc699bc6a66de4a33",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": -22.6,
+      "wide": 2.7,
+      "cloth": "rose",
+      "sells": "fruit",
+      "seed": 21,
+      "position": [
+        -216.7168323226586,
+        250.112,
+        160.69441131535484
+      ],
+      "yaw": 262.74177894373423,
+      "localBounds": [
+        [
+          -1.6504515409469604,
+          -0.0005812962190248072,
+          -0.08684787154197693
+        ],
+        [
+          1.6591169834136963,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 4974,
+      "candidateWallTris": 10690,
+      "stockGoodsTris": 1862,
+      "stockAwningTris": 2496,
+      "stockWallHash": "6f8fe07aa2926aa6c0b9187d4e42c5e3c1826979d751ca13196e65185d7468f1",
+      "updatedWallHash": "5a477c8e79338716ff62490cf38fda76337bd7f8adb52085ea3ccf3f7b451a0a",
+      "outsideEditHash": "89f61d396ed8913ce9aaa2db3ee67bb1b6f53cbe02a3c18026f83282e19a9794",
+      "goodsHash": "ca59d2954b4fae242ab22ef2038a739203d29cafcf7d618f1dc863a2408ec60d",
+      "stockAwningHash": "d863a85717d094a53e295c1a083b57558fba16998be63ba765ab70a057173d38",
+      "candidateAwningHash": "08728e89cf1c4d3baf5b598505f7cf407cac8d70c3e0c52f97a2822a5276a925",
+      "awningGeometryHash": "3baeac5ea21933f4c735353510a962dfbd97d943c4e027acd305026103202b68",
+      "lampsHash": "346bdfadb029f72c719665e939c538185a021bdeb861b4e46a6dae9c2e4aa31f",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": -19,
+      "wide": 2.3,
+      "cloth": "red",
+      "sells": "grain",
+      "seed": 26,
+      "position": [
+        -216.25874965070335,
+        250.112,
+        157.15418754121598
+      ],
+      "yaw": 262.2706006819752,
+      "localBounds": [
+        [
+          -1.75,
+          -0.0007424316136166453,
+          -0.08684787154197693
+        ],
+        [
+          1.749912977218628,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 3403,
+      "candidateWallTris": 4539,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "daec5bdf640b07f2802f36a705c8f87856eb62dc58203c9f58e5c3a32fbc9bb9",
+      "updatedWallHash": "b7001728ced3523b6d7f730dcd7b28bf32870e4670e7bad1e44a0ce76faf5a18",
+      "outsideEditHash": "3f530bdbaeb676060ae09e645d1020da733c41a9f3e21fb9eb1baf30acb65cd2",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "3c2fba3e8b6dfb155835229851028b5d64120e3d45c6dcc63425786c1c72bcfa",
+      "candidateAwningHash": "90efd61a62367df1ebfacf4c3e004fde26203d9c9a561e4cc69ca92f8a9b4979",
+      "awningGeometryHash": "a9977655e44bfa2d162fb667db73db9fd717177df7dbfd315e27b2832d6197f1",
+      "lampsHash": "46349672804231f4641c55d89a9be0c4c1c9340a5deed8141795334831acd026",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": -12.4,
+      "wide": 2.7,
+      "cloth": "teal",
+      "sells": "grain",
+      "seed": 31,
+      "position": [
+        -215.3070437497115,
+        250.112,
+        150.706677361215
+      ],
+      "yaw": 260.99331263673025,
+      "localBounds": [
+        [
+          -1.9500000476837158,
+          -0.0005583844613283873,
+          -0.08684787154197693
+        ],
+        [
+          1.9499130249023438,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 3966,
+      "candidateWallTris": 5352,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "191c8c663a512cfe0612f88936a025425527fdf9fa65167861d9bb908718ddd3",
+      "updatedWallHash": "df802b28c7d17a31b18a6e71e0644ce8cee8178fce7bc178f5cc366db7f21c2f",
+      "outsideEditHash": "cc1887d8adfa85384d889d658dffb5defb069d0f605312057283895db97d1a5d",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "3dc03d9034ef0c15d7a8cac550f0f8b89eda8a25d9431cec057fd221c4d76b41",
+      "candidateAwningHash": "4f9bdeb1425e3da22f9f285c50400fdca57f8c64010a1cab21ae5b5c201993f7",
+      "awningGeometryHash": "fb04b626e581fddbd82f15179c82f382a432f14907d6c847da5fecfcc64da6b4",
+      "lampsHash": "46349672804231f4641c55d89a9be0c4c1c9340a5deed8141795334831acd026",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 9.2,
+      "wide": 2.6,
+      "cloth": "red",
+      "sells": "tea",
+      "seed": 36,
+      "position": [
+        -211.3741159496292,
+        250.112,
+        129.70733520582075
+      ],
+      "yaw": 257.41702937311555,
+      "localBounds": [
+        [
+          -1.6161903142929077,
+          -0.000836067134514451,
+          -0.08684787154197693
+        ],
+        [
+          1.5778177976608276,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 2776,
+      "candidateWallTris": 3988,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "02830f88846b7442e9b771074f3ea846b1e41aaff1215b4e38934583de4270d4",
+      "updatedWallHash": "6d4677a4828621ee95643f9c2a25d95b691edf6dbb1b73fae936d9694e5e364e",
+      "outsideEditHash": "f4a67b663855f44a74f1378ba42d62e5210498afadb15bdacd6a8fc8b332cc21",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "0ecb79ed161ddbc49f5a9145d600a4eab5c213e79d843ce71ba4ea622004db9f",
+      "candidateAwningHash": "a2934c7e1df920a2a3558a6d349b5ffe1afe28996944df8f2b27a4e4123235ed",
+      "awningGeometryHash": "2975e9ddf6a5a9ec0fe6b24e2d975e0feefec3ecdffa2d65e352e7d1ac532f99",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 12.8,
+      "wide": 2.4,
+      "cloth": "rose",
+      "sells": "fruit",
+      "seed": 41,
+      "position": [
+        -210.56924929644066,
+        250.112,
+        126.22400786037342
+      ],
+      "yaw": 257.0300487152964,
+      "localBounds": [
+        [
+          -1.5019482374191284,
+          -0.0005432040779851377,
+          -0.08684787154197693
+        ],
+        [
+          1.4750460386276245,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 4000,
+      "candidateWallTris": 8792,
+      "stockGoodsTris": 1534,
+      "stockAwningTris": 2496,
+      "stockWallHash": "7b8392c03e824b4ab6d9cbc25781e724ba18c1a6b002ea081281383e208708aa",
+      "updatedWallHash": "1c04da260213512479dc5b27a1b7109639c70c71d375ca7dd6aea58e6078f865",
+      "outsideEditHash": "4a1cf9698452074f9d62775f151130518ebfcef144323f10527f718385473254",
+      "goodsHash": "07d931bebe991961a2fb4b4785c75455f4bd2c15b3eea92ad0b479838f1dc458",
+      "stockAwningHash": "3b6126a1f53b643c539c54f257b7a2ab0a411e2c8eed8b158e91e91e8413928a",
+      "candidateAwningHash": "10040b74bb83d4de2be0315dba45ec0b12057556c3345f24bc2d7d7bb08c149a",
+      "awningGeometryHash": "1dd504b36bc6f2e61773c4c9bdd08d08392f1985835527b1069f3e9552874993",
+      "lampsHash": "346bdfadb029f72c719665e939c538185a021bdeb861b4e46a6dae9c2e4aa31f",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 19.6,
+      "wide": 2.7,
+      "cloth": "teal",
+      "sells": "rope",
+      "seed": 46,
+      "position": [
+        -209.01430348531525,
+        250.112,
+        119.6712876908408
+      ],
+      "yaw": 256.0178797794647,
+      "localBounds": [
+        [
+          -1.6505604982376099,
+          -0.0010261490242555737,
+          -0.08684787154197693
+        ],
+        [
+          1.6397777795791626,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 5038,
+      "candidateWallTris": 13846,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "8041ed55c961c5b44abfb39bc11c0e57e825b2048942123d88a1b00d03103739",
+      "updatedWallHash": "c3e11af615a9d9ec43099c6a62eb88c108be1f5d69515045b87e9ff197f63bf2",
+      "outsideEditHash": "5982f5746287587e84341f60392808ecfcd1deeb2aa967e411da75ed3edfcb93",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "33b66b71a9fd7f7cef50f6a5a57adec47fbfc26017189e8b63ac4785a57f578a",
+      "candidateAwningHash": "c84506c9a30f5733596aeb6322c04e291b22133a5a621c9f42c3e2520285a2b5",
+      "awningGeometryHash": "3eaa9131670fba4feb937077a35123c9f867fe95ba63176d70e91b17ab1090cc",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 23.4,
+      "wide": 2.4,
+      "cloth": "red",
+      "sells": "grain",
+      "seed": 51,
+      "position": [
+        -208.07164070249476,
+        250.112,
+        116.0241697568475
+      ],
+      "yaw": 255.50365235530268,
+      "localBounds": [
+        [
+          -1.7999999523162842,
+          -0.0007188569288700819,
+          -0.08684787154197693
+        ],
+        [
+          1.799912929534912,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 3519,
+      "candidateWallTris": 4539,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "2fb2b92b91f9bcd1d5c253c2289fa27f3704da8240355d3f4e063b3d6560e0d0",
+      "updatedWallHash": "c88e30cc0c338c4ca079d792e9158920a96640c5348b61cd4aea94a2fabdea1f",
+      "outsideEditHash": "d7885ebfdee4dc83a1c7fc40758ad87fb7c0e6596d0fc365d15e8cc6195a82cb",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "8fc008b6e1c66230b1c8a42f62f3727017c5aa714825e3b20a353c691475d78a",
+      "candidateAwningHash": "1142301aff80d248e927dc34b33c704520dd980b2f591ba32f24c3fcc86b573d",
+      "awningGeometryHash": "ad52f6a3ca05d584caf3d4437226bd69857aae3ca2a565e605bf55a8870cb162",
+      "lampsHash": "46349672804231f4641c55d89a9be0c4c1c9340a5deed8141795334831acd026",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 31,
+      "wide": 2.7,
+      "cloth": "rose",
+      "sells": "pots",
+      "seed": 56,
+      "position": [
+        -206.16411432856773,
+        250.112,
+        108.67453779599302
+      ],
+      "yaw": 255.3968934407426,
+      "localBounds": [
+        [
+          -1.6623337268829346,
+          -0.0006818666588515043,
+          -0.08684787154197693
+        ],
+        [
+          1.6337474584579468,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 6504,
+      "candidateWallTris": 9576,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "390f8b7e586cbd5ab70cf4f402217767eb8112ac9eedf08c67df7f9b0ec3b204",
+      "updatedWallHash": "4e706fce4da29ff21ace555e97a1f8c1a0b9b4265e5410e9545906a2c0812668",
+      "outsideEditHash": "c7b0e98f0e56d9ecd838cfba3f00aa190ce7ce66e465544b498a69a8b59de86f",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "bb82824fe48d0ec7fd515b120113c4490e7335ba4ce648618d375dd69da6f73b",
+      "candidateAwningHash": "0c7776a5d2ddbb6ef5a011825836403678421af2696a3efb4bb12c3dc8c670d7",
+      "awningGeometryHash": "df0d8fab5493a7ff3789dea7ec9aa5449f29adf6bdf14ac4fd591e7b774ec596",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 34.8,
+      "wide": 2.3,
+      "cloth": "teal",
+      "sells": "fruit",
+      "seed": 61,
+      "position": [
+        -205.20331004824186,
+        250.112,
+        104.99142504217932
+      ],
+      "yaw": 255.49609549666638,
+      "localBounds": [
+        [
+          -1.4501408338546753,
+          -0.0006930637173354626,
+          -0.08684787154197693
+        ],
+        [
+          1.4222522974014282,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 1360,
+      "candidateWallTris": 6152,
+      "stockGoodsTris": 1980,
+      "stockAwningTris": 2496,
+      "stockWallHash": "ba997a3589f2a8c9246cb9935be36eec36a460547fdb16f8741fd6850915583e",
+      "updatedWallHash": "fb361621977536441664d86ace07576a05ec223c1f7dc10e062cddabf018630c",
+      "outsideEditHash": "3084035c0cc76da75f630ed81cafc420bae498523399be91c90920143e7b756d",
+      "goodsHash": "de43c49498918dbc5a0d8390c0bde17ac8bc75a68ed2fbebc4d69bac7a421fbc",
+      "stockAwningHash": "842852b90d3add2d4531c0b88ed3819f3c3b26ae25f4508869133f37c563695e",
+      "candidateAwningHash": "8e58f2678ed2e65d05a80453bb805d188806f59c36089009628ba3cdfb519636",
+      "awningGeometryHash": "b7431769ad3ab51f10072aa3ca8fc040d49dea0b3ad83f8935bbdcb2db8f5d13",
+      "lampsHash": "346bdfadb029f72c719665e939c538185a021bdeb861b4e46a6dae9c2e4aa31f",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 39.4,
+      "wide": 2.6,
+      "cloth": "teal",
+      "sells": "fruit",
+      "seed": 131,
+      "position": [
+        -204.05644797886274,
+        250.112,
+        100.5227292711533
+      ],
+      "yaw": 255.70707523241654,
+      "localBounds": [
+        [
+          -1.6002873182296753,
+          -0.00035845860838890076,
+          -0.08684787154197693
+        ],
+        [
+          1.6389787197113037,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 1386,
+      "candidateWallTris": 6878,
+      "stockGoodsTris": 2320,
+      "stockAwningTris": 2496,
+      "stockWallHash": "892cfbdf9401ccab5acbb0dba843888ea763e6a4417d0c2d64ff7911cbc3032d",
+      "updatedWallHash": "0dcc168c26d860b04c21d8e1e8062d499ca0136af836915d5f883c39c00a7c97",
+      "outsideEditHash": "a4da5b9d589b56ec6d64143be71c34af30fda644137901909da827944ada9fa7",
+      "goodsHash": "5363db3ea0ba96961beba766ddf1868bb4a34f4bd5d691b2f5dabd513d99514c",
+      "stockAwningHash": "fae2827555604a4b35886644bab05426b83f4db312bce99773e05b20a03eb9d6",
+      "candidateAwningHash": "57ae1b8a33da17890191da64c40cfcbe24c540352cfe7ebc98de44cb8185f820",
+      "awningGeometryHash": "020f3f9f947b37a83d243c9a229e0c3b92caef190ee6a87b580c6ee29ad3edfc",
+      "lampsHash": "346bdfadb029f72c719665e939c538185a021bdeb861b4e46a6dae9c2e4aa31f",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 58,
+      "wide": 2.5,
+      "cloth": "red",
+      "sells": "tea",
+      "seed": 136,
+      "position": [
+        -199.52338856852347,
+        250.112,
+        82.46658297636678
+      ],
+      "yaw": 255.96375653207352,
+      "localBounds": [
+        [
+          -1.550113320350647,
+          -0.0006946094217710197,
+          -0.08684787154197693
+        ],
+        [
+          1.5219569206237793,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 2900,
+      "candidateWallTris": 3988,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "e75909b575d0b616e8a1032ff83fb3033f8f9364aaab03b57584ca6f7283c282",
+      "updatedWallHash": "c708a0194a343ecdc510156f7c2789003b0a82e9f44cc42b09dadeb00f3fcc2e",
+      "outsideEditHash": "694742694e6e65e924a5902d9368d62f4eb713974d646efc993eefa2aa9e73ac",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "f5a82c529fa874c938dfaefa17f9b89bbe179814898a7904582f87fdaf8562be",
+      "candidateAwningHash": "ce7d0fd281ce358205641644ef8ab8e01a351223580d36b89d760da341130960",
+      "awningGeometryHash": "5995f3ad64d1406193b5a11063751c58a476ff37109824875897c5fe81d27483",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 67.7,
+      "wide": 2.7,
+      "cloth": "rose",
+      "sells": "rope",
+      "seed": 141,
+      "position": [
+        -197.1698900399779,
+        250.112,
+        73.0713393392808
+      ],
+      "yaw": 255.73875092673973,
+      "localBounds": [
+        [
+          -1.6679335832595825,
+          -0.0006835923413746059,
+          -0.08684787154197693
+        ],
+        [
+          1.6262332201004028,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 4698,
+      "candidateWallTris": 13366,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "65c8c38f22cabbcc5c4f8c95bb6b3cb1d9d07b91745171031ef3d887fada6973",
+      "updatedWallHash": "ebfc6be6f2de62a475cac558391d0aaeb7add233f33016cedd75e5f9ebe37914",
+      "outsideEditHash": "17db46c426f571a70917b36925d77c657ca5a4a5da6c3913bdadfd94f09d2c80",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "121fb05cc2b2af34d0899edbf5a700de781d39b398e8c359a78bfe79d6a2d350",
+      "candidateAwningHash": "bd26fb03b16397497516fb06f18f50bbfe46ae199e2c85c56a5b0b8f0663cc10",
+      "awningGeometryHash": "e98f0cb826c0068aab6c02bd06f851a874c4ea76535deac8d393bdf4aaeb73fc",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 75.5,
+      "wide": 2.5,
+      "cloth": "teal",
+      "sells": "grain",
+      "seed": 146,
+      "position": [
+        -195.22481080748872,
+        250.112,
+        65.51542427010385
+      ],
+      "yaw": 255.7738630216782,
+      "localBounds": [
+        [
+          -1.850000023841858,
+          -0.0007032114081084728,
+          -0.08684787154197693
+        ],
+        [
+          1.8499130010604858,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 3553,
+      "candidateWallTris": 4815,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "310337c213780ac174d0689d1b7717ff40565399272b78070d1e8e157e5ae03a",
+      "updatedWallHash": "3dc1175f36351e9ba58491bb3136a336bb0ef0ab5f9601efefb1ed3c5788d708",
+      "outsideEditHash": "d62eedd21232ecfff59e61b84fec789537f9b910030a17f7dac571f9e1be1691",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "f31751f9356a8b34fda75a637ba123bb956ed9e18e4fe5d701bfd57c4f010d41",
+      "candidateAwningHash": "6b769456606af52ffccef11b341e6ae7ce7be356c995b7cb86e03448bbba08e1",
+      "awningGeometryHash": "1386273bb56e42afb831f2aeca7ddd590f7c16ebb3d8cf720024319a9d28befc",
+      "lampsHash": "46349672804231f4641c55d89a9be0c4c1c9340a5deed8141795334831acd026",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 85.4,
+      "wide": 2.6,
+      "cloth": "red",
+      "sells": "pots",
+      "seed": 151,
+      "position": [
+        -192.85023982396345,
+        250.112,
+        55.916544381449235
+      ],
+      "yaw": 255.59230511898312,
+      "localBounds": [
+        [
+          -1.6002166271209717,
+          -0.0006459408905357122,
+          -0.08684787154197693
+        ],
+        [
+          1.649070382118225,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 5152,
+      "candidateWallTris": 8232,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "dd73672309bfd1e83e380d4502000ab32b1c6c133cfa691c0c5cf2454cabd6b5",
+      "updatedWallHash": "6138eb434c90aca5f4e216ace1147ce104ed1570133da743010d0fba967bb4a7",
+      "outsideEditHash": "1dee8d391a0151787872322c603d44e9cfcad7d69b6aadad21531ce3bf6395d8",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "26f14b4d35399e739ca2d755a2060374401f91e6b8845c6248828e4ea8660fa6",
+      "candidateAwningHash": "1572024cfa1fa0425cf6cd7fa0f7ab53c68c20c0b76825feaef015f37e74422b",
+      "awningGeometryHash": "fd4f40c752a17dfd2ba692ed7bf92db04850fbe65decc9aefbfe3805d9901d0b",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "west-market",
+      "s": 92.5,
+      "wide": 2.4,
+      "cloth": "rose",
+      "sells": "fruit",
+      "seed": 156,
+      "position": [
+        -191.00028026626543,
+        250.112,
+        49.17160538618774
+      ],
+      "yaw": 253.96075209712933,
+      "localBounds": [
+        [
+          -1.5065486431121826,
+          -0.0005905494908802211,
+          -0.08684787154197693
+        ],
+        [
+          1.5155298709869385,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 4012,
+      "candidateWallTris": 8688,
+      "stockGoodsTris": 1792,
+      "stockAwningTris": 2496,
+      "stockWallHash": "ff371b6a0cb77eed160e3522c1bf54310da7d008da566fc83cf8c97a833f03b0",
+      "updatedWallHash": "29155e66e4dadabf0aaccc5a97bef09b5e6c9063d4e9a648492a6d19fcc8fe16",
+      "outsideEditHash": "87ca2920327aed075fc2d55701a44486ef7f09d110f83643ff1defc30ccb82cc",
+      "goodsHash": "d0c7a7418b74b1df4bb40d87bf7cb110e0c0536312c623d7c09ead9cc106891e",
+      "stockAwningHash": "cbcdeccec384c02bfadc3df720515fabccdbcff9b6d44df7d4fc17a9b74b63a1",
+      "candidateAwningHash": "80608a4cbb4b563efe12cdd11794809a5f2a6dbff02a4263f71438eb89f66f31",
+      "awningGeometryHash": "92fabd016e52008d90af00e5f2a57fddcc441ed423d0fa01f10bca4a97dee786",
+      "lampsHash": "346bdfadb029f72c719665e939c538185a021bdeb861b4e46a6dae9c2e4aa31f",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "porters-row",
+      "s": -57,
+      "wide": 2.5,
+      "cloth": "teal",
+      "sells": "tea",
+      "seed": 211,
+      "position": [
+        -220.1087104120445,
+        250.112,
+        194.69199487923387
+      ],
+      "yaw": 266.2801819252522,
+      "localBounds": [
+        [
+          -1.5807448625564575,
+          -0.00044972338946536183,
+          -0.08684787154197693
+        ],
+        [
+          1.530813455581665,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 2900,
+      "candidateWallTris": 3988,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "50d2ea94e1f60a15751c12840729b6249096e325151fc03d9a2f68604fbac6ad",
+      "updatedWallHash": "0f6cb3bb258dd10e43fdafda91bd17c50e67900ace5638ebb3d8c2d25ac79c34",
+      "outsideEditHash": "98aa49ce28b1a2d62ab5c5cb11b36c09073a3bece5f2d928a40a43e10d1a5c8a",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "62b82ced4da8ec2a686276db3c023d235371dc9da351b8e56e12a945593e4c3d",
+      "candidateAwningHash": "cf53776f4cfc8e3c5d295f1602c9c401c7e512793ed1cb05794e54a5b01b4e9a",
+      "awningGeometryHash": "bfc220f1e7a0daf4b4288bc2a78f069c0cd38dad581020e03913615684bbe9df",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "porters-row",
+      "s": -65.2,
+      "wide": 2.6,
+      "cloth": "red",
+      "sells": "rope",
+      "seed": 216,
+      "position": [
+        -220.53954213639153,
+        250.112,
+        202.81912151006065
+      ],
+      "yaw": 267.2312131933857,
+      "localBounds": [
+        [
+          -1.6006245613098145,
+          -0.0006475336849689484,
+          -0.08684787154197693
+        ],
+        [
+          1.6176955699920654,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 4558,
+      "candidateWallTris": 13366,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "68b2b177196db9779442f0d3bc9d17b3d9f027423c261ca1cb8b1bc01a5d4292",
+      "updatedWallHash": "dc6e4cdf923db1e5a4304aa2933a307a12e7744000af7ea2f5547926f17d714c",
+      "outsideEditHash": "8d9709a233ad7d27db4d97cc411b265fc3c1c6bf3f2e0bb36663069886cf5c6b",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "ee9f88c8771dfcc019c6d88a7a87401e328096bc32cf8068ec7faec6641e54fc",
+      "candidateAwningHash": "6e23bc873e0b7a25756c9ec63af22e170374052f93b19ec6e35761babd40b966",
+      "awningGeometryHash": "8dddd6ac955af4461945d96ca9c26c0d086d952fb654c9d45962d34059692a35",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "porters-row",
+      "s": -76.4,
+      "wide": 2.4,
+      "cloth": "rose",
+      "sells": "grain",
+      "seed": 221,
+      "position": [
+        -221.08349016213361,
+        250.112,
+        214.00604250652677
+      ],
+      "yaw": 267.22906595224595,
+      "localBounds": [
+        [
+          -1.7999999523162842,
+          -0.0008769971318542957,
+          -0.08684787154197693
+        ],
+        [
+          1.799912929534912,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 3403,
+      "candidateWallTris": 4539,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "8e6d2726e32b8776c4946fc296de55c2a4aaabe2a255c6b0f435c3f8ebdff174",
+      "updatedWallHash": "e1a8753aeea5cffcbe20dc787a76de51d46854b55ce735dbb0baeba646980bce",
+      "outsideEditHash": "429e3b42e673ef6b060a21026a35b2df3791563884e096d6b0eee6865d4c106d",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "a51c5cc3adc9e1a3724dd657012ef008efb39e6358815f0186dd2d47eed89dba",
+      "candidateAwningHash": "38c2e0f4b7d586667f874ff9a74f817f3b01cbce241655ff043b228fbe5a72e8",
+      "awningGeometryHash": "a63780bec0d39d8c135b25755331b512e512393ba6f185f4c413633349c6a022",
+      "lampsHash": "46349672804231f4641c55d89a9be0c4c1c9340a5deed8141795334831acd026",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "porters-row",
+      "s": -88,
+      "wide": 2.6,
+      "cloth": "teal",
+      "sells": "fruit",
+      "seed": 226,
+      "position": [
+        -221.585737120745,
+        250.112,
+        225.55186358742978
+      ],
+      "yaw": 267.89950258713407,
+      "localBounds": [
+        [
+          -1.6148321628570557,
+          -0.0003781804989557713,
+          -0.08684787154197693
+        ],
+        [
+          1.5616166591644287,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 4886,
+      "candidateWallTris": 10246,
+      "stockGoodsTris": 1828,
+      "stockAwningTris": 2496,
+      "stockWallHash": "7344324562ca93f90765ae55e8da8eb50b5d7bd7d1efcba9f067e61c7a80b076",
+      "updatedWallHash": "9972925b7ecfb7a73927f57149588fe4345db193e8be996daf9acf423d80c120",
+      "outsideEditHash": "4b90583785af050c59837947a5e37004a3cd58d51802e24a873caa45ec937e88",
+      "goodsHash": "1c17a8685c699cbbc52fd3e322357a20ecffa34416463789d42cec0db9c2cb13",
+      "stockAwningHash": "baa6375b285519047168dc0f8d5ef3da7e745c49e7da6b511d1079e365dbd84c",
+      "candidateAwningHash": "a4e05be70b209648caffcc41dcf84858031fa40c8665868db341eb8f8e76258f",
+      "awningGeometryHash": "2987e586d645b27fbfc1904d01937ac370e3e44175ac185462c809fbd59e7ed2",
+      "lampsHash": "346bdfadb029f72c719665e939c538185a021bdeb861b4e46a6dae9c2e4aa31f",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    },
+    {
+      "district": "porters-row",
+      "s": -96.6,
+      "wide": 2.4,
+      "cloth": "red",
+      "sells": "pots",
+      "seed": 231,
+      "position": [
+        -221.95620288351301,
+        250.112,
+        234.1897939741837
+      ],
+      "yaw": 267.18292211462386,
+      "localBounds": [
+        [
+          -1.5002402067184448,
+          -0.000587428396102041,
+          -0.08684787154197693
+        ],
+        [
+          1.5194326639175415,
+          2.7899999618530273,
+          2.119999885559082
+        ]
+      ],
+      "stockWallTris": 4658,
+      "candidateWallTris": 7582,
+      "stockGoodsTris": 0,
+      "stockAwningTris": 2496,
+      "stockWallHash": "804ba238770f47587c40d13b6a996f93469a1a5b3d11697447768686b41fc48e",
+      "updatedWallHash": "56ce6df03b25a0cc98bf0552189f0cfdf0ffb4b63a443cdf1c6afc4cb59dfafc",
+      "outsideEditHash": "554c9b85a905f20e126478c45354bd2c44d80c85c9ede898534307fa5ed9c374",
+      "goodsHash": "11c26e5ce4bf4a74014267bbd94c552487a09dab4efd3cd1d09dd435b7a7dadc",
+      "stockAwningHash": "ba9bba847c89be873dd17776779b70eecfc68776103541226649f494b3bf3cef",
+      "candidateAwningHash": "41c0ae878d00930e28cd5cc64ef7dd25538360e9cbf9569b7af8c82ff6e4c05e",
+      "awningGeometryHash": "bc570fc25c14f4bddafe3aac7261954d2e1a47792c09f0abd9f1153fdd06f9dc",
+      "lampsHash": "53d9b33dc3e3066d5ba7f628700c35babdbdc9b37d3760fc5c312cb8cd5bd2b3",
+      "existingBoardCount": 0,
+      "newBoardCount": 0
+    }
+  ],
+  "westMarketStreetProof": {
+    "stock": {
+      "solids": 78,
+      "solidsHash": "160b00f4bb91d914ebe65a14660c43b2c5f9e8e7569368cd130366954404deb6",
+      "lens": 3427,
+      "lensHash": "a9f41deae48573b68a27e55572d8652d8f7f0dd03e633136dec23977dd3bcb54",
+      "lampsHash": "ad8ed03e8514ffdea8635ff1373f3874b9ab998ebb9e24ff1ea4cc175caa9d4e",
+      "printHash": "ba9d9a3362c38b64a17f52ece4b7f13a0117d61c72d9411057f0c63513a4ccd3"
+    },
+    "candidate": {
+      "solids": 78,
+      "solidsHash": "160b00f4bb91d914ebe65a14660c43b2c5f9e8e7569368cd130366954404deb6",
+      "lens": 3427,
+      "lensHash": "a9f41deae48573b68a27e55572d8652d8f7f0dd03e633136dec23977dd3bcb54",
+      "lampsHash": "ad8ed03e8514ffdea8635ff1373f3874b9ab998ebb9e24ff1ea4cc175caa9d4e",
+      "printHash": "ba9d9a3362c38b64a17f52ece4b7f13a0117d61c72d9411057f0c63513a4ccd3"
+    },
+    "exact": true,
+    "scope": "streetShapes + authored byHand, with current West Market plan/dressing source overlay; new kitchens interior geometry and packed city render excluded. Native camera lens boxes and body-solids records identical."
+  },
+  "sourceHashes": {
+    "src/districts/west-market/where.ts": "49d6f3682bd7c18e75f78675fec2b758a0d5d6b640b094435aab300ddb442682",
+    "src/districts/west-market/plan.ts": "115e17c777febe829822b99f2f70affdd8e38318350eb43cc8988d26e4902c94",
+    "src/districts/west-market/made.ts": "367c14c21334d4f49498daf425e02f49b428d4c736dc01b87b3dc228009eedff",
+    "src/districts/west-market/dressing.ts": "be431a04c84761ad455326d7047eae6d3d1fc60ca93babdd20c1e1bac51787ed",
+    "src/districts/west-market/shapes.ts": "2eec4cdb57cec077eee1fef444c961933feaf6e4e8aa428717da9f3449e6b3cf",
+    "src/districts/west-market/stalls.ts": "956300fabae6a60d798dc936fcacd003f7affe171cd2d0a1520d52bf33b2b11b",
+    "src/districts/porters-row/dressing.ts": "568d4539e4126b0bf1e3c1509f186ec02286e90dcd3d7d27e45017b90b6e0750",
+    "src/districts/kitchen-line-arm/card.ts": "7b27686267c5c7645c2cba4cfb1b16dd3f24ba5b41b3350fb9ba5f85bad37c68",
+    "src/look/street/where.ts": "d3770e194226f7704179e1db7040e75b2523a3afb8b342797e16f9b002612283",
+    "src/look/street/dress.ts": "fa48508a236a1161f84a39837a284f149184d007e3551a4ac6543d41b34cc51b",
+    "src/look/street/edges.ts": "032f2e5ef8df1de0decc13230a306d530cedc45f71691242701feb4268a8db80",
+    "src/look/street/plan.ts": "c52c09ead7f49d03a04817e9ee9f8e8693efb570e95ddfdaa3053b50db063e8e",
+    "src/look/street/look.ts": "c0e7276b5ccc5494b0b8861784260336228848bc86b0120d9d031366b0517aac",
+    "src/look/street/over-way.ts": "ad0757eef4e12c01124a7f2bf0d1f195b06bb311cfa0d8ad4d583d3153a91f96",
+    "src/look/green/awning.ts": "4ec8a3b4d0b52049cd5f5e972615a7e473ebc8a8a4e3b74002a3be0e2f8aa1d8",
+    "src/look/doors/fronts.ts": "2dea1adb912634b2002d47293bb53cf7fe8d93d2259eecd8b12c54fd841890ff",
+    "src/look/kit/block.ts": "e4edfc2dd087cbe0c0635ec0adc941bd4e699ad9334de2ffe003f77016856cce",
+    "src/look/kit/wreck.ts": "ff1fd421862f03b67772b72ee4ebfac393d3d0ceb90545525ab8ee8ce060aac3",
+    "src/look/things/market.ts": "37923ac035504f92f06bc6a639420a2cef0e8743e5127b239b8345b78c005218"
+  },
+  "matchedStreetCrop": {
+    "sourceStockTriangles": {
+      "wall": 149164,
+      "goods": 8402,
+      "awnings": 27886,
+      "floor": 741,
+      "green": 17565,
+      "cloth": 408
+    },
+    "candidateTriangles": {
+      "wall": 173756,
+      "goods": 8402,
+      "awnings": 27886,
+      "floor": 741,
+      "green": 17565,
+      "cloth": 408
+    },
+    "sameCameras": true,
+    "sameLampAndBoardRecords": true,
+    "sameFloorGoodsGreenClothGeometry": true,
+    "awningGeometryAndAlphaExact": true,
+    "camera": {
+      "id": "counter",
+      "eye": [
+        -214.43764137117344,
+        251.9,
+        119.35590137751417
+      ],
+      "target": [
+        -210.10086500157945,
+        251.18,
+        117.76135770804208
+      ],
+      "lens": 23
+    }
+  }
+}

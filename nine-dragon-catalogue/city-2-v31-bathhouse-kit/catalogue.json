@@ -1,0 +1,1402 @@
+[
+  {
+    "district": "cloud-gardens",
+    "room": "cloud-in-the-bath",
+    "roomName": "A cloud in the bath",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": 230.97000000000003,
+      "y": 417.21,
+      "z": -117.92
+    },
+    "at": [
+      1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "cloud-gardens",
+    "room": "cloud-in-the-bath",
+    "roomName": "A cloud in the bath",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": 231.47000000000003,
+      "y": 417.21,
+      "z": -121.17
+    },
+    "at": [
+      -1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "cloud-gardens",
+    "room": "cloud-in-the-bath",
+    "roomName": "A cloud in the bath",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": 231.67000000000002,
+      "y": 417.21,
+      "z": -120.22
+    },
+    "at": [
+      -0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "cloud-gardens",
+    "room": "cloud-in-the-bath",
+    "roomName": "A cloud in the bath",
+    "kind": "baths",
+    "designId": "city2.bathhouse.stone-waiting-bench",
+    "name": "stone bench",
+    "world": {
+      "x": 229.77,
+      "y": 417.21,
+      "z": -121.45
+    },
+    "at": [
+      -1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 144,
+    "revisedTris": 360
+  },
+  {
+    "district": "cloud-gardens",
+    "room": "cloud-in-the-bath",
+    "roomName": "A cloud in the bath",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": 229.39000000000001,
+      "y": 417.21,
+      "z": -117.58999999999999
+    },
+    "at": [
+      1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2790,
+    "revisedTris": 8940
+  },
+  {
+    "district": "the-well",
+    "room": "second-bucket",
+    "roomName": "The second bucket",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": 13.08,
+      "y": 214.31,
+      "z": 93.36999999999999
+    },
+    "at": [
+      1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "the-well",
+    "room": "second-bucket",
+    "roomName": "The second bucket",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": 13.58,
+      "y": 214.31,
+      "z": 90.11999999999999
+    },
+    "at": [
+      -1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "the-well",
+    "room": "second-bucket",
+    "roomName": "The second bucket",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": 13.78,
+      "y": 214.31,
+      "z": 91.07
+    },
+    "at": [
+      -0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "the-well",
+    "room": "second-bucket",
+    "roomName": "The second bucket",
+    "kind": "baths",
+    "designId": "city2.bathhouse.stone-waiting-bench",
+    "name": "stone bench",
+    "world": {
+      "x": 11.879999999999999,
+      "y": 214.31,
+      "z": 89.83999999999999
+    },
+    "at": [
+      -1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 144,
+    "revisedTris": 360
+  },
+  {
+    "district": "the-well",
+    "room": "second-bucket",
+    "roomName": "The second bucket",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": 11.5,
+      "y": 214.31,
+      "z": 93.7
+    },
+    "at": [
+      1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2634,
+    "revisedTris": 8940
+  },
+  {
+    "district": "dyers-hall",
+    "room": "blue-to-the-elbow",
+    "roomName": "Blue to the elbow",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": -12.6,
+      "y": 214.3,
+      "z": 92.32
+    },
+    "at": [
+      -1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": 0,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "dyers-hall",
+    "room": "blue-to-the-elbow",
+    "roomName": "Blue to the elbow",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": -9.35,
+      "y": 214.3,
+      "z": 91.82
+    },
+    "at": [
+      1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": 0,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "dyers-hall",
+    "room": "blue-to-the-elbow",
+    "roomName": "Blue to the elbow",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": -10.3,
+      "y": 214.3,
+      "z": 91.62
+    },
+    "at": [
+      0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": 0,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "dyers-hall",
+    "room": "blue-to-the-elbow",
+    "roomName": "Blue to the elbow",
+    "kind": "baths",
+    "designId": "city2.bathhouse.stone-waiting-bench",
+    "name": "stone bench",
+    "world": {
+      "x": -9.07,
+      "y": 214.3,
+      "z": 93.52
+    },
+    "at": [
+      1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": 0,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 144,
+    "revisedTris": 360
+  },
+  {
+    "district": "dyers-hall",
+    "room": "blue-to-the-elbow",
+    "roomName": "Blue to the elbow",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": -12.93,
+      "y": 214.3,
+      "z": 93.9
+    },
+    "at": [
+      -1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": 0,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2790,
+    "revisedTris": 8940
+  },
+  {
+    "district": "goodnight-bridge-west",
+    "room": "rope-hands",
+    "roomName": "Rope hands",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": -136.23,
+      "y": 341.05,
+      "z": -55.07000000000001
+    },
+    "at": [
+      1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -3.141592653589793,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "goodnight-bridge-west",
+    "room": "rope-hands",
+    "roomName": "Rope hands",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": -132.98,
+      "y": 341.05,
+      "z": -54.57000000000001
+    },
+    "at": [
+      -1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -3.141592653589793,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "goodnight-bridge-west",
+    "room": "rope-hands",
+    "roomName": "Rope hands",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": -133.93,
+      "y": 341.05,
+      "z": -54.370000000000005
+    },
+    "at": [
+      -0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -3.141592653589793,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "goodnight-bridge-west",
+    "room": "rope-hands",
+    "roomName": "Rope hands",
+    "kind": "baths",
+    "designId": "city2.bathhouse.slatted-waiting-bench",
+    "name": "slatted bench",
+    "world": {
+      "x": -132.7,
+      "y": 341.05,
+      "z": -56.27
+    },
+    "at": [
+      -1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": -3.141592653589793,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 288,
+    "revisedTris": 1380
+  },
+  {
+    "district": "goodnight-bridge-west",
+    "room": "rope-hands",
+    "roomName": "Rope hands",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": -136.56,
+      "y": 341.05,
+      "z": -56.650000000000006
+    },
+    "at": [
+      1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": -3.141592653589793,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2946,
+    "revisedTris": 8940
+  },
+  {
+    "district": "station-road",
+    "room": "in-and-out",
+    "roomName": "In and out",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": 179.9517758317238,
+      "y": 253.42000000000002,
+      "z": -33.02578199849577
+    },
+    "at": [
+      1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -0.9434228518452479,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "station-road",
+    "room": "in-and-out",
+    "roomName": "In and out",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": 178.44874551598195,
+      "y": 253.42000000000002,
+      "z": -35.950401609652246
+    },
+    "at": [
+      -1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -0.9434228518452479,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "station-road",
+    "room": "in-and-out",
+    "roomName": "In and out",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": 179.16832934311074,
+      "y": 253.42000000000002,
+      "z": -35.29871217768735
+    },
+    "at": [
+      -0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -0.9434228518452479,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "station-road",
+    "room": "in-and-out",
+    "roomName": "In and out",
+    "kind": "baths",
+    "designId": "city2.bathhouse.slatted-waiting-bench",
+    "name": "slatted bench",
+    "world": {
+      "x": 176.90810718847715,
+      "y": 253.42000000000002,
+      "z": -35.17914708368617
+    },
+    "at": [
+      -1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": -0.9434228518452479,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 288,
+    "revisedTris": 1380
+  },
+  {
+    "district": "station-road",
+    "room": "in-and-out",
+    "roomName": "In and out",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": 178.86636861744603,
+      "y": 253.42000000000002,
+      "z": -31.831130928436504
+    },
+    "at": [
+      1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": -0.9434228518452479,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2634,
+    "revisedTris": 8940
+  },
+  {
+    "district": "four-towers",
+    "room": "until-the-bell",
+    "roomName": "Until the bell",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": 138.56,
+      "y": 333.40000000000003,
+      "z": -174.10000000000002
+    },
+    "at": [
+      1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "four-towers",
+    "room": "until-the-bell",
+    "roomName": "Until the bell",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": 139.06,
+      "y": 333.40000000000003,
+      "z": -177.35000000000002
+    },
+    "at": [
+      -1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "four-towers",
+    "room": "until-the-bell",
+    "roomName": "Until the bell",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": 139.26,
+      "y": 333.40000000000003,
+      "z": -176.4
+    },
+    "at": [
+      -0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "four-towers",
+    "room": "until-the-bell",
+    "roomName": "Until the bell",
+    "kind": "baths",
+    "designId": "city2.bathhouse.slatted-waiting-bench",
+    "name": "slatted bench",
+    "world": {
+      "x": 137.35999999999999,
+      "y": 333.40000000000003,
+      "z": -177.63000000000002
+    },
+    "at": [
+      -1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 288,
+    "revisedTris": 1380
+  },
+  {
+    "district": "four-towers",
+    "room": "until-the-bell",
+    "roomName": "Until the bell",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": 136.98,
+      "y": 333.40000000000003,
+      "z": -173.77
+    },
+    "at": [
+      1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": -1.5707963267948966,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2634,
+    "revisedTris": 8940
+  },
+  {
+    "district": "stair-to-red-door",
+    "room": "paint-comes-off",
+    "roomName": "Paint comes off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": 154.66940716305896,
+      "y": 195.3,
+      "z": -20.57378279667792
+    },
+    "at": [
+      1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -0.10866121584058808,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "stair-to-red-door",
+    "room": "paint-comes-off",
+    "roomName": "Paint comes off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": 151.49279884417066,
+      "y": 195.3,
+      "z": -21.42328829305203
+    },
+    "at": [
+      -1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -0.10866121584058808,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "stair-to-red-door",
+    "room": "paint-comes-off",
+    "roomName": "Paint comes off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": 152.45888541398335,
+      "y": 195.3,
+      "z": -21.519083593706977
+    },
+    "at": [
+      -0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -0.10866121584058808,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "stair-to-red-door",
+    "room": "paint-comes-off",
+    "roomName": "Paint comes off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.stone-waiting-bench",
+    "name": "stone bench",
+    "world": {
+      "x": 151.03008946742221,
+      "y": 195.3,
+      "z": -19.763679895667554
+    },
+    "at": [
+      -1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": -0.10866121584058808,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 144,
+    "revisedTris": 360
+  },
+  {
+    "district": "stair-to-red-door",
+    "room": "paint-comes-off",
+    "roomName": "Paint comes off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": 154.8261138152624,
+      "y": 195.3,
+      "z": -18.967313679279403
+    },
+    "at": [
+      1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": -0.10866121584058808,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2790,
+    "revisedTris": 8940
+  },
+  {
+    "district": "foundry",
+    "room": "soot-off",
+    "roomName": "Soot off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": -67.23453821594475,
+      "y": 68.33,
+      "z": 166.51486134821462
+    },
+    "at": [
+      -1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -2.076941809873252,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "foundry",
+    "room": "soot-off",
+    "roomName": "Soot off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": -68.37285962817565,
+      "y": 68.33,
+      "z": 169.5997802065408
+    },
+    "at": [
+      1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -2.076941809873252,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "foundry",
+    "room": "soot-off",
+    "roomName": "Soot off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": -67.73736654751374,
+      "y": 68.33,
+      "z": 168.86585340880765
+    },
+    "at": [
+      0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -2.076941809873252,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "foundry",
+    "room": "soot-off",
+    "roomName": "Soot off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.slatted-waiting-bench",
+    "name": "slatted bench",
+    "world": {
+      "x": -69.9954598239816,
+      "y": 68.33,
+      "z": 169.02049737012106
+    },
+    "at": [
+      1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": -2.076941809873252,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 288,
+    "revisedTris": 1380
+  },
+  {
+    "district": "foundry",
+    "room": "soot-off",
+    "roomName": "Soot off",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": -68.4564501785437,
+      "y": 68.33,
+      "z": 165.4602376448694
+    },
+    "at": [
+      -1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": -2.076941809873252,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2634,
+    "revisedTris": 8940
+  },
+  {
+    "district": "sparrow-town",
+    "room": "red-water",
+    "roomName": "Red water",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": 196.40191444007903,
+      "y": 106.3,
+      "z": 193.41889453801033
+    },
+    "at": [
+      -1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5371114722314083,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "sparrow-town",
+    "room": "red-water",
+    "roomName": "Red water",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": 197.01108587491328,
+      "y": 106.3,
+      "z": 196.6502116321659
+    },
+    "at": [
+      1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5371114722314083,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "sparrow-town",
+    "room": "red-water",
+    "roomName": "Red water",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": 197.17897785820648,
+      "y": 106.3,
+      "z": 195.69401485223727
+    },
+    "at": [
+      0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.5371114722314083,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "sparrow-town",
+    "room": "red-water",
+    "roomName": "Red water",
+    "kind": "baths",
+    "designId": "city2.bathhouse.stone-waiting-bench",
+    "name": "stone bench",
+    "world": {
+      "x": 195.32148022845766,
+      "y": 106.3,
+      "z": 196.9873062175056
+    },
+    "at": [
+      1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": -1.5371114722314083,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 144,
+    "revisedTris": 360
+  },
+  {
+    "district": "sparrow-town",
+    "room": "red-water",
+    "roomName": "Red water",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": 194.8116968442102,
+      "y": 106.3,
+      "z": 193.14229374663566
+    },
+    "at": [
+      -1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": -1.5371114722314083,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2946,
+    "revisedTris": 8940
+  },
+  {
+    "district": "black-streets",
+    "room": "warm-pipe",
+    "roomName": "The one warm pipe",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cedar-stave-bath",
+    "name": "bath of staves",
+    "world": {
+      "x": -56.87949255392806,
+      "y": 21.3,
+      "z": 83.24944694498458
+    },
+    "at": [
+      1.6,
+      -0.6499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.2419762957191647,
+    "dimensions": [
+      1,
+      1.7,
+      0.62
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 702,
+    "revisedTris": 7084
+  },
+  {
+    "district": "black-streets",
+    "room": "warm-pipe",
+    "roomName": "The one warm pipe",
+    "kind": "baths",
+    "designId": "city2.bathhouse.copper-hot-vat",
+    "name": "coopered vat",
+    "world": {
+      "x": -57.45579166428351,
+      "y": 21.3,
+      "z": 80.01210554571828
+    },
+    "at": [
+      -1.6500000000000001,
+      -1.15
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.2419762957191647,
+    "dimensions": [
+      0.9,
+      0.9,
+      1
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 304,
+    "revisedTris": 5806
+  },
+  {
+    "district": "black-streets",
+    "room": "warm-pipe",
+    "roomName": "The one warm pipe",
+    "kind": "baths",
+    "designId": "city2.bathhouse.glazed-stone-trough",
+    "name": "stone trough",
+    "world": {
+      "x": -56.9597266777992,
+      "y": 21.3,
+      "z": 80.84662308848436
+    },
+    "at": [
+      -0.7000000000000002,
+      -1.3499999999999999
+    ],
+    "up": 0,
+    "turn": 0,
+    "roomYaw": -1.2419762957191647,
+    "dimensions": [
+      0.8,
+      0.5,
+      0.9
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 384,
+    "revisedTris": 1810
+  },
+  {
+    "district": "black-streets",
+    "room": "warm-pipe",
+    "roomName": "The one warm pipe",
+    "kind": "baths",
+    "designId": "city2.bathhouse.stone-waiting-bench",
+    "name": "stone bench",
+    "world": {
+      "x": -59.15513196240743,
+      "y": 21.3,
+      "z": 80.29608186721725
+    },
+    "at": [
+      -1.9300000000000002,
+      0.5499999999999998
+    ],
+    "up": 0,
+    "turn": 90,
+    "roomYaw": -1.2419762957191647,
+    "dimensions": [
+      1.6,
+      0.5,
+      0.8
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 144,
+    "revisedTris": 360
+  },
+  {
+    "district": "black-streets",
+    "room": "warm-pipe",
+    "roomName": "The one warm pipe",
+    "kind": "baths",
+    "designId": "city2.bathhouse.cotton-trestle-rail",
+    "name": "clothes rail",
+    "world": {
+      "x": -58.26827680006138,
+      "y": 21.3,
+      "z": 84.07199075396494
+    },
+    "at": [
+      1.9300000000000002,
+      0.9299999999999999
+    ],
+    "up": 0,
+    "turn": -90,
+    "roomYaw": -1.2419762957191647,
+    "dimensions": [
+      1.4,
+      0.5,
+      1.6
+    ],
+    "prototype": "native-opt-in",
+    "stockTris": 2634,
+    "revisedTris": 8940
+  }
+]

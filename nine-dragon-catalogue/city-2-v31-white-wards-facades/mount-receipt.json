@@ -1,0 +1,17 @@
+{
+  "scope": "Actual native mounted Shape buffers; source placement transforms, metric bevels and vertical scaling; no game renderer.",
+  "rows": {
+    "close": 295,
+    "far": 295
+  },
+  "triangles": {
+    "close": 730124,
+    "far": 73020
+  },
+  "vertices": 1718632,
+  "maxDepth": {
+    "close": 0.32000567330350815,
+    "far": 0.3200058158031487
+  },
+  "largestError": 0
+}

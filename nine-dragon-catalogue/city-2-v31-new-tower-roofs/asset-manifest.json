@@ -1,0 +1,117 @@
+{
+  "package": "city-2-v31-roof-kit",
+  "sourceMain": "04354e3fa60338ec7eea738f8dc48cedbb977d62",
+  "assets": [
+    {
+      "design": "tank",
+      "file": "tank.glb",
+      "authoredSeed": 38,
+      "sourceIndex": 641,
+      "currentIndex": 637,
+      "triangles": 968,
+      "localBounds": [
+        [
+          -1.0980000495910645,
+          0,
+          -1.0980000495910645
+        ],
+        [
+          1.0980000495910645,
+          2.9181575775146484,
+          1.2456719875335693
+        ]
+      ],
+      "bytes": 75388,
+      "sha256": "45192b48af42c9b7c0ad1214c38bc67fe72bee6223201328950770bd694f2152"
+    },
+    {
+      "design": "pavilion",
+      "file": "pavilion.glb",
+      "authoredSeed": 368,
+      "sourceIndex": 648,
+      "currentIndex": 644,
+      "triangles": 2862,
+      "localBounds": [
+        [
+          -2.6579999923706055,
+          0,
+          -2.6579999923706055
+        ],
+        [
+          2.6579999923706055,
+          4.929999828338623,
+          2.6579999923706055
+        ]
+      ],
+      "bytes": 242440,
+      "sha256": "7a1602ba828ec84c1ccca4500f834d43d546fb1c2f775a6a84e5c0fc6c72650d"
+    },
+    {
+      "design": "tanks",
+      "file": "tanks.glb",
+      "authoredSeed": 296,
+      "sourceIndex": 649,
+      "currentIndex": 645,
+      "triangles": 1116,
+      "localBounds": [
+        [
+          -2.0999999046325684,
+          0,
+          -0.9980000257492065
+        ],
+        [
+          2.0999999046325684,
+          2.0799999237060547,
+          1.090000033378601
+        ]
+      ],
+      "bytes": 73724,
+      "sha256": "1977447489847484cd5cd1e5850be98ba6c68d7e7d0a9d3cf6b2a21747146123"
+    },
+    {
+      "design": "hut",
+      "file": "hut.glb",
+      "authoredSeed": 157,
+      "sourceIndex": 656,
+      "currentIndex": 652,
+      "triangles": 538,
+      "localBounds": [
+        [
+          -2.3350000381469727,
+          0,
+          -1.9249999523162842
+        ],
+        [
+          2.3350000381469727,
+          3.549999952316284,
+          2.25
+        ]
+      ],
+      "bytes": 50472,
+      "sha256": "ac95df29603e8af833a6ce1f92496d9260e78590e48e36a25a72fd462526fc4b"
+    },
+    {
+      "design": "two huts",
+      "file": "two-huts.glb",
+      "authoredSeed": 792,
+      "sourceIndex": 668,
+      "currentIndex": 664,
+      "triangles": 1098,
+      "localBounds": [
+        [
+          -3.234999895095825,
+          0,
+          -2.325000047683716
+        ],
+        [
+          3.0450000762939453,
+          5.433730602264404,
+          2.325000047683716
+        ]
+      ],
+      "bytes": 102496,
+      "sha256": "647def0237faf95e24b044e7dc6ad69bcee5b41b16ee21ad077e28b951493bb0"
+    }
+  ],
+  "productionAcceptance": "candidate model-only handoff (not integrated)"
+}
