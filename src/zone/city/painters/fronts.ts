@@ -24,6 +24,7 @@ import type { Board } from '../../../look/parts/shape';
 import { scanMaterial, weather } from '../../../look/scans/material';
 import { joinMesh } from '../../../page/cells';
 import { bounded } from '../../../draw/bounds';
+import { ends } from '../../../draw/ends';
 import { SharedMeshes } from '../../../draw/shared';
 import { toGeometry } from '../../../page/draw';
 import { paints, type Painter, type Part, type Site } from '../painted';
@@ -111,7 +112,8 @@ export class Fronts implements Painter {
     c.flat?.end(); const n = g.index!.count, cut = (shared: SharedMeshes, q: THREE.BufferGeometry, { parts, fine }: Omit<Flat, 'attrs'>): Cut => { const all = q.index!.array.slice(); shared.add(id, q, this.at.makeTranslation(...at)); return new Cut(all.length, { only: (l) => shared.only(id, all, l), end: () => shared.remove(id) }, parts, fine, this.eye, this.site.phone ? .5 : 1); };
     if (mine) { c.flat = cut(this.shared, g, mine); if (mine.bars) c.flat.bars = cut(this.bars, bounded(drawn(mine.bars.attrs)), mine.bars); return; }
     const mesh = new THREE.Mesh(g, this.site.plain); mesh.matrixAutoUpdate = false; mesh.receiveShadow = mesh.castShadow = true; mesh.position.set(...at as [number, number, number]); mesh.updateMatrix(); mesh.name = 'fronts, flat'; c.group!.add(mesh); mesh.updateMatrixWorld(true);
-    c.flat = new Cut(n, { end: () => { g.dispose(); mesh.removeFromParent(); } }, {});
+    // Its paint stays with the city. Retire the temporary mesh and its shadow entry when the finished front takes its place.
+    c.flat = new Cut(n, { end: () => { mesh.removeFromParent(); ends(mesh); } }, {});
   }
   private lifts(id: CellId, c: Cell): void { c.near = false; for (const [t, p] of this.tiles) if (c.tiles.includes(t) || p.made?.cells.includes(id)) this.drops(t, p); c.tiles = []; c.flat?.end(); c.group?.removeFromParent(); c.flat = null; c.group = null; }
 

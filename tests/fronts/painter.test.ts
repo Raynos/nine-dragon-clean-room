@@ -31,6 +31,18 @@ function walls(scene: THREE.Scene, x: number): number {
 // (less what the street hides at its foot)
 const FULL = 12 * 13;
 
+test.each(['ready', 'away'])('a temporary wall releases its geometry and renderer entries once the cell is %s', (where) => {
+  const { is, scene, answers } = rig(true); is.stands(cell, parts(houses)); is.near(cell, true);
+  const mesh = scene.getObjectByName('fronts, flat') as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
+  let buffers = 0, draws = 0, paint = 0;
+  mesh.geometry.addEventListener('dispose', () => buffers++);
+  (mesh as unknown as THREE.EventDispatcher<{ dispose: object }>).addEventListener('dispose', () => draws++);
+  mesh.material.addEventListener('dispose', () => paint++);
+  if (where === 'ready') { answers(); is.draw(new THREE.Vector3(40, 22, 90)); } else is.near(cell, false);
+  expect(mesh.parent).toBeNull();
+  expect({ buffers, draws, paint }).toEqual({ buffers: 1, draws: 1, paint: 0 });
+});
+
 test('its walls stand before the worker has answered, and after', () => {
   const { is, scene, answers } = rig(); is.stands(cell, parts(houses)); is.near(cell, true); expect(walls(scene, 10)).toBeGreaterThan(FULL - 4); answers(); expect(walls(scene, 10)).toBeGreaterThan(FULL - 4); is.near(cell, false); expect(walls(scene, 10)).toBe(0);
 });
