@@ -201,7 +201,7 @@ export class Body {
     this.colour.needsUpdate = true;
   }
   /** how a bone is turned and moved away from its rest, in their own space */
-  turned(bone: 'neck' | 'head', to: THREE.Matrix4): THREE.Matrix4 {
+  turned(bone: 'chest' | 'neck' | 'head', to: THREE.Matrix4): THREE.Matrix4 {
     const { doll, rig } = this, i = rig.id[bone]; _q.copy(doll.wq[i]).multiply(this.inverse[i]);
     return to.makeRotationFromQuaternion(_q).setPosition(_v.copy(rig.restPos[i]).applyQuaternion(_q).negate().add(doll.wp[i]));
   }

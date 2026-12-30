@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import { inSight } from '../hero/sight';
 import { ends } from '../draw/ends';
 import { finer, good, RANK } from '../look/finer';
-import { geometryAhead, PHONE, readHead } from './file';
+import { geometryAhead, PHONE, readHead, type HeadFile } from './file';
 import { lookOf, Person } from './person';
 import { Ground } from './sway';
 import { t, type N } from './tsl';
@@ -132,10 +132,9 @@ export class Worn {
   /** put the head called `name` on that body, once its files are there */
   static async on(body: Hero, name: string, o: WornOptions = {}): Promise<Worn> {
     /* (on a phone the size of the game does for a film too, seen from half a metre: the body with its head takes 10 to 19 MB of the graphics card then, not 45 to 52) */ const near = !!o.close && !PHONE, close = near && !o.later;
-    const head = await readHead(name, close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { eyes, chains } = head.file;
+    const head = await readHead(name, close ? ['close', 'hair', 'play', 'far'] : ['play', 'far']), { rig } = body, { chains } = head.file;
     await Person.ahead(head, close ? ['close', 'play', 'far'] : ['play', 'far'], { worn: true });
-    const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000), size = sizeOn(body, name); mid.x = 0;
-    const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).addScaledVector(mid, -size); place.y -= o.keep || LEADS.has(name) ? 0 : sits(body, place.y + size * head.file.lips.chin[1] / 1000);
+    const size = sizeOn(body, name), place = atCollar(body, head.file, size, o.keep || LEADS.has(name));
     const cloth = chains.length ? shoulders(body, place, size) : null, over = cloth && Ground.under(cloth, .01), back = cloth && Ground.behind(cloth, .006), chest = cloth && chains.some((c) => c.front !== undefined) ? Ground.before(cloth, .01) : null;
     const as = { worn: true, over, back, chest, top: lookOf(name, head.file)?.cap ? (rig.m.headY + .102 * rig.m.hk - place.y) / size : undefined };
     const worn = new Worn(body, Person.of(name, head, close ? ['close', 'play', 'far'] : ['play', 'far'], as), place, !!o.keep, size, neckTone(head.file.skin, lookOf(name, head.file)?.sun ?? 0));
@@ -217,7 +216,17 @@ export class Worn {
 /** these two stand as the approved pictures and the films have them */ const LEADS: ReadonlySet<string> = new Set(['ren-tao', 'zhen']);
 /** How far a finished head goes down onto its collar (m), at rest: a face made for another body, or a very tall one, else stands on too long a neck. Its chin
  *  comes as near to the seam as is natural (`neckLine` in hero/garments.ts), and no head goes down by more than 26 mm */
-export function sits(body: Hero, chin: number): number { const { m } = body.rig, s = m.H / 1.75; return Math.max(0, Math.min(.026 * s, chin - m.neckY - .032 * s)); }
+export function sits(body: Pick<Hero, 'rig'>, chin: number): number { const { m } = body.rig, s = m.H / 1.75; return Math.max(0, Math.min(.026 * s, chin - m.neckY - .032 * s)); }
+
+/** Register the eye line, then bring a high chin down to the collar. A
+ * helmet or one of the two leads fixes the height independently. */
+export function atCollar(body: Pick<Hero, 'rig'>, file: HeadFile, size: number, fixed = false): THREE.Vector3 {
+  const { rig } = body, { eyes } = file;
+  const mid = new THREE.Vector3(...eyes[0]).add(new THREE.Vector3(...eyes[1])).divideScalar(2000); mid.x = 0;
+  const place = rig.restPos[rig.id.eyeL].clone().add(rig.restPos[rig.id.eyeR]).multiplyScalar(.5).addScaledVector(mid, -size);
+  if (!fixed) place.y -= sits(body, place.y + size * file.lips.chin[1] / 1000);
+  return place;
+}
 
 /** the neck as it is seen: its painted colour, tanned as the head's own material does it (skin.ts) */
 export const neckTone = (skin: readonly number[] | undefined, sun: number): number[] | undefined => skin?.map((v, i) => v * (1 - sun * [.03, .10, .26][i]));
@@ -234,7 +243,7 @@ export function dye(body: Hero, tone: readonly number[]): void {
 }
 
 /** How large a finished head is on that body: all are painted for somebody of 1.75 m, and on a man of two metres such a head is too small */
-export const sizeOn = (body: Hero, name: string): number => LEADS.has(name) ? 1 : Math.max(.9, Math.min(1.1, body.rig.m.hk));
+export const sizeOn = (body: Pick<Hero, 'rig'>, name: string): number => LEADS.has(name) ? 1 : Math.max(.9, Math.min(1.1, body.rig.m.hk));
 
 /** the body's shoulders, collar and back at rest, in the head's space: long hair lies on them */
 export function shoulders(body: Hero, place: THREE.Vector3, size = 1): THREE.Mesh[] {
