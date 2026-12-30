@@ -25,7 +25,7 @@ it.each(['npc', 'npcPhone'] as const)('wraps both cooks’ linen tight over the 
     const actor = create(params, seed, tier, { outfit });
     const { hk, headY } = actor.rig.m;
     const gear = (actor.meshes.find(m => m.name === 'gear') as Mesh).geometry;
-    for (const y of [.079, .091, .102]) for (const angle of [-.82, -.27, .01, .27, .82]) {
+    for (const y of [.079, .086, .091, .102, .106]) for (const angle of [-.94, -.82, -.53, -.27, .01, .27, .53, .82, .94]) {
       const ray = new Ray(new Vector3(0, headY + y * hk, -.006 * hk), new Vector3(Math.sin(angle), 0, Math.cos(angle)));
       const gap = (radius(ray, gear) - radius(ray, actor.head!.geometry)) / hk;
       expect(gap, `${seed} at ${y} m, ${angle} radians`).toBeGreaterThan(0);

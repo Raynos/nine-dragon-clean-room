@@ -219,15 +219,18 @@ export function headband(W: Wardrobe) {
   const m0 = g.mark();
   // The cooks' cuts lie flat under linen. Follow the brow back over the temples,
   // leaving the wider wrap over the runners' loose locks.
-  const pressed = !!W.out.hair.cut;
-  const rows = pressed
-    ? [[.076, .085, .106], [.078, .087, .108], [.080, .088, .1078],
-      [.089, .089, .106], [.094, .087, .1035], [.103, .086, .102],
-      [.112, .081, .096], [.114, .079, .094]]
+  const pressed = !!W.out.hair.cut, hemmed = pressed && !!W.out.apron;
+  // Only a cook wears turned hems. The docker's single wrap stays snug
+  // and simple under the straps, leaving room for the drum and its buckles.
+  const rows = hemmed
+    ? [[.076, .086, .106], [.078, .0875, .108], [.080, .088, .1078],
+      [.089, .087, .104], [.094, .085, .1015], [.103, .084, .100],
+      [.112, .079, .094], [.114, .077, .092]]
+    : pressed ? [[.068, .085, .1055], [.074, .089, .108], [.103, .085, .101], [.112, .078, .093]]
     : [[.066, .084, .103], [.073, .0925, .1115], [.108, .0945, .1135], [.115, .086, .105]];
   const rings = rows.map(([y, rx, rz]) => ({ c: new Vector3(0, M.headY + y * hk, -.006 * hk), q, rx: rx * hk, rz: rz * hk, v: y * hk }));
-  g.tube(rings, Math.max(pressed ? 16 : 12, Math.round(24 * B.q)), {
-    mat: MAT.cloth, col: pressed ? (r, i, a, o) => {
+  g.tube(rings, Math.max(hemmed ? 16 : 12, Math.round(24 * B.q)), {
+    mat: MAT.cloth, col: hemmed ? (r, i, a, o) => {
       tint(r, i, a, o);
       // The turned hem traps a little grime. Where damp linen is pulled
       // tight across the temples the weave darkens again.
@@ -240,7 +243,7 @@ export function headband(W: Wardrobe) {
       // Slightly off level where the two ends gather at the back.
       const gather = (.5 - .5 * Math.cos(angle)) ** 3;
       p.y += .002 * hk * Math.sin(angle) + (.092 * hk - r.v) * .36 * gather;
-      if (pressed) {
+      if (hemmed) {
         const line = ss(.076, .094, r.v / hk) * ss(.114, .094, r.v / hk);
         p.y += hk * (.0016 * Math.sin(2 * angle + .4) + .0029 * line * Math.sin(3 * angle - .6));
         // The polygon runs inside the elliptical arc between samples.
