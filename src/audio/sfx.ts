@@ -260,6 +260,21 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.noise({ dur: 0.2, a: 0.01, peak: 0.35, color: 'p', type: 'lowpass', f: 2200, f2: 400, q: 1 });
     click(s, 0.15, 2400, 0.25, 0.02);
   } },
+  'umbrella-strain': { g: .58, sp: 1.16, ref: 4.5, fn: s => {
+    s.noise({ dur: .49, a: .068, color: 'b', type: 'bandpass', f: 310, f2: 177, f3: 278, sw: .32, peak: .173, q: 1.1 });
+    thump(s, .114, 147, 83, .11, .137);
+    for (const t of [.088, .16, .218, .331]) {
+      s.noise({ t, dur: rand(.068, .116), a: .009, color: 'p', type: 'bandpass', f: rand(1102, 1949), f2: 686, peak: .118, q: .85 });
+    }
+  } },
+  'umbrella-rain': { g: .39, sp: 2.1, ref: 4.2, fn: s => {
+    // The same membrane, struck closer to or further from a rib.
+    for (const t of [0, rand(.023, .068), rand(.073, .133)]) {
+      const f = rand(289, 567);
+      s.noise({ t, dur: rand(.021, .041), a: .001, type: 'bandpass', f: f * 4, f2: f, q: 1.2, peak: rand(.036, .101) });
+      s.ring({ t, f, r: [1, 1.61, 2.39], dur: .072, peak: rand(.008, .035) });
+    }
+  } },
   glide_loop_start: { g: 0.8, sp: 0.6, fn: (s) => {
     whoosh(s, 0, 350, 1300, 800, 0.7, 0.3, 1.2);
     s.noise({ t: 0.05, dur: 0.5, a: 0.1, peak: 0.08, type: 'bandpass', f: 600, q: 2 });
