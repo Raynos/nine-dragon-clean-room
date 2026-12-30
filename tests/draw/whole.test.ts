@@ -14,6 +14,19 @@ const row = (n: number): { w: Whole; draws(x: number, wide: number): number[][] 
   } };
 };
 
+it('keeps the empty skyline out of shader preparation until its first cell supplies the vertex layout', () => {
+  const w = new Whole(new THREE.MeshBasicMaterial(), new Map([['first', ROOM], ['second', ROOM]]), 'skyline');
+  expect(w.mesh.geometry.attributes.position).toBeUndefined();
+  expect(w.mesh.visible).toBe(false);
+  w.add('first', box(), [0, 0, 0]);
+  expect(w.mesh.geometry.attributes.position).toBeDefined();
+  expect(w.mesh.visible).toBe(true);
+  w.mesh.visible = false;
+  w.add('second', box(), [10, 0, 0]);
+  expect(w.mesh.visible).toBe(false);
+  w.dispose();
+});
+
 it('pieces side by side are one draw, and one that is hidden is never drawn', () => {
   const { w, draws } = row(8); expect(draws(35, 100)).toEqual([[0, 8]]); expect(draws(35, 17)).toEqual([[2, 4]]);
   w.show('3', false); expect(draws(35, 100)).toEqual([[0, 3], [4, 4]]); w.show('3', true); w.remove('7'); expect(draws(35, 100)).toEqual([[0, 7]]);

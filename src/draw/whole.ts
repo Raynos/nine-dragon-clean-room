@@ -68,7 +68,9 @@ export class Whole {
     this.rooms = new Map([...rooms].filter(([, r]) => r.indices)); rooms = this.rooms;
     let vertices = 0, indices = 0; for (const r of rooms.values()) { vertices += r.vertices; indices += r.indices; }
     // (with fewer corners three takes indices of two bytes)
-    this.mesh = new Joined(Math.max(1, rooms.size), Math.max(vertices, 65_540), Math.max(indices, 1), material); Object.assign(this.mesh, { name, frustumCulled: false, sortObjects: false, matrixAutoUpdate: false });
+    // The first cell supplies the vertex layout. Until then a shader made
+    // for this batch would have neither positions nor normals.
+    this.mesh = new Joined(Math.max(1, rooms.size), Math.max(vertices, 65_540), Math.max(indices, 1), material); Object.assign(this.mesh, { name, visible: false, frustumCulled: false, sortObjects: false, matrixAutoUpdate: false });
   }
   has(id: string): boolean { return this.at.has(id); }
   /** The first time in the order the buffers shall have; later on into its own place. The geometry is moved and copied: nobody else may hold it */
@@ -83,7 +85,9 @@ export class Whole {
     if (had === undefined) {
       if (this.chip) throw new Error(`${id} comes too late: nothing new goes in once the page's copy is gone`);
       const slot = mesh.addGeometry(g, room.vertices, room.indices); mesh.setMatrixAt(mesh.addInstance(slot), NONE); this.at.set(id, slot);
-      mesh.slots[slot] = { on: true, bare, start: this.info(slot).indexStart, room: room.indices, ball }; return;
+      mesh.slots[slot] = { on: true, bare, start: this.info(slot).indexStart, room: room.indices, ball };
+      if (this.at.size === 1) mesh.visible = true;
+      return;
     }
     if (this.chip) this.sends(this.chip, this.info(had), g); else mesh.setGeometryAt(had, g); Object.assign(mesh.slots[had]!, { on: true, bare, ball });
   }
