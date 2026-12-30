@@ -48,6 +48,49 @@ it('a cut while hanging forgets the hold without adding a slide', () => {
   expect(hear('ledge_release')).toHaveLength(0);
 });
 
+it.each([30, 60, 120])('a moving hand closes again at its new spot, with no chatter while held (%i Hz)', hz => {
+  const { lip, hands, frame, hear } = climb(hz);
+  const vel = { x: 0, y: 0, z: 1.5 };
+  for (const hand of [hands.L, hands.R]) Object.assign(hand, { x: lip.x + .03, y: lip.y - .015 });
+  frame({ st: 'hang', lip, vel });
+  const regrip = (hand: typeof hands.L) => {
+    hand.x += .065; hand.y += .09;
+    for (let i = 0; i < hz / 5; i++) frame();
+    hand.x -= .065; hand.y -= .09; hand.z += .71;
+    frame();
+    for (let i = 0; i < hz / 4; i++) frame();
+  };
+  regrip(hands.L);
+  regrip(hands.R);
+  frame({ vel: { x: 0, y: 0, z: 0 } });
+  regrip(hands.L);
+  const grips = hear('ledge_grip');
+  expect(grips).toHaveLength(3);
+  expect(grips[1].how!.pos!.z).toBeCloseTo(117.48);
+  expect(grips[2].how!.pos!.z).toBeCloseTo(117.94);
+  expect(grips[1].how!.volume).toBeLessThan(grips[0].how!.volume!);
+  expect(hear('step_tile')).toHaveLength(3);
+});
+
+it('a fast upward stop rings the tin only at the actual underside, never on a normal apex or cut', () => {
+  const { frame, hear } = climb();
+  const pos = { x: -10.25, y: 250.95, z: 94.67 }, still = { x: 0, y: 0, z: 0 };
+  const under = (speed: number, tin: boolean, cut = false) => {
+    frame({ pos, vel: { ...still, y: speed }, place: { phys: {
+      below: () => null,
+      cast: (x, y, z, dx, dy, dz) => tin && x === pos.x && z === pos.z && dy === 1 && dx === 0 && dz === 0
+        ? { floor: 'metal', t: 252.71 - y, ny: -1 } : null,
+    } } });
+    frame({ vel: still }, cut);
+    frame(); frame();
+  };
+  under(5, false); under(.4, true); under(5, true, true);
+  expect(hear('rail_pipe')).toHaveLength(0);
+  under(4.5, true);
+  expect(hear('rail_pipe')).toHaveLength(1);
+  expect(hear('rail_pipe')[0].how!.pos).toEqual({ x: -10.25, y: 252.71, z: 94.67 });
+});
+
 it('uses alternating boot contacts on the vertical face even with no horizontal movement', () => {
   const { lip, feet, frame, hear } = climb();
   frame({ st: 'wallrun', wall: lip, vel: { x: 0, y: 6, z: 0 } });

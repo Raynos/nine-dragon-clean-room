@@ -1,3 +1,4 @@
+import { M } from '../metrics';
 import type { Ground, Moves, Out } from './body-sounds';
 import type { Vec3 } from './types';
 
@@ -16,6 +17,8 @@ export class ClimbSounds {
   private hold: Vec3 | null = null;
   private pulled = false;
   private speed = 0;
+  private rise = 0;
+  private palms = 0;
   private boots = 0;
   private quiet = 0;
   constructor(private readonly out: Out, private readonly rains?: (x: number, y: number, z: number) => boolean) {}
@@ -28,16 +31,36 @@ export class ClimbSounds {
       this.out.play('step_wet', { pos, volume: volume * .48, delay: .012, pitch: pitch * 1.1 });
   }
 
+  /** A blocked jump loses its upward speed between pictures. Locate the
+   *  underside before playing anything. Ordinary jump apices stay quiet. */
+  private overhead(h: Moves, dt: number): void {
+    const was = this.rise;
+    const jumping = h.st === 'move' && !h.grounded;
+    this.rise = jumping ? h.vel.y : 0;
+    if (!jumping || was < M.gravityUp * dt + 1 || this.rise > .05 || this.rise < -3) return;
+    const { x, y, z } = h.pos;
+    const hit = h.place?.phys.cast?.(x, y + 1.35, z, 0, 1, 0, .55);
+    if (!hit || hit.t === undefined || (hit.ny ?? 0) > -.3) return;
+    const pos = { x, y: y + 1.35 + hit.t, z }, force = Math.min(1, was / M.jumpSpeed);
+    const sound = hit.floor === 'metal' ? 'rail_pipe' : hit.floor === 'wood' ? 'table_tap' : 'ledge_grip';
+    this.out.play(sound, { pos, volume: .28 + .34 * force, pitch: 1.19 - .13 * force });
+    this.out.play('coat', { pos, volume: .45 + .38 * force, pitch: .97, delay: .022 });
+  }
+
   update(h: Moves, dt: number, cut: boolean, points?: Points): void {
     if (cut) {
       this.hold = null;
-      this.speed = this.boots = this.quiet = 0;
+      this.speed = this.boots = this.quiet = this.rise = this.palms = 0;
       this.pulled = false;
       return;
     }
+    this.overhead(h, dt);
     const lip = (h.st === 'hang' || h.st === 'mantle') && h.lip;
     if (lip && points) {
       const left = gap(lip, points.L), right = gap(lip, points.R);
+      const mask = (left < (this.palms & 1 ? .083 : .053) ? 1 : 0) | (right < (this.palms & 2 ? .083 : .053) ? 2 : 0);
+      const caught = mask & ~this.palms;
+      this.palms = mask;
       if (Math.min(left, right) < .115 && !this.pulled) {
         if (!this.hold) {
           const pos = this.hold = project(lip, left < right ? points.L : points.R, lip.y);
@@ -45,6 +68,11 @@ export class ClimbSounds {
           const surface = h.place?.phys.below(pos.x - .045 * lip.nx, lip.y + .13, pos.z - .045 * lip.nz, .23)?.floor ?? 'stone';
           this.out.play('ledge_grip', { pos, volume: .71 + .51 * impact, pitch: 1.04 - .15 * impact });
           this.touch(pos, surface, .46 + .3 * impact, 1.2 - .13 * impact);
+        } else if (caught && h.st === 'hang' && Math.hypot(h.vel.x, h.vel.z) > .5) {
+          const pos = this.hold = project(lip, caught === 1 ? points.L : points.R, lip.y);
+          const surface = h.place?.phys.below(pos.x - .045 * lip.nx, lip.y + .13, pos.z - .045 * lip.nz, .23)?.floor ?? 'stone';
+          this.out.play('ledge_grip', { pos, volume: .31, pitch: caught === 1 ? 1.16 : 1.08 });
+          this.touch(pos, surface, .21, 1.22);
         } else if (Math.hypot(lip.x - this.hold.x, lip.z - this.hold.z) > .35)
           this.hold = project(lip, left < right ? points.L : points.R, lip.y);
       } else if (this.hold && h.st === 'mantle' && Math.min(left, right) > .19) {
@@ -53,6 +81,7 @@ export class ClimbSounds {
       }
     } else {
       if (this.hold) this.release();
+      this.palms = 0;
       this.pulled = false;
       // The controller removes the incoming velocity as he takes hold.
       this.speed = Math.hypot(h.vel.x, h.vel.y, h.vel.z);

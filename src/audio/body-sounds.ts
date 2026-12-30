@@ -20,7 +20,7 @@ export interface Moves {
 }
 export interface Under {
   below(x: number, y: number, z: number, max: number): { t: number; floor?: Ground } | null;
-  cast?(x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number): { floor?: Ground } | null;
+  cast?(x: number, y: number, z: number, dx: number, dy: number, dz: number, max: number): { floor?: Ground; t?: number; ny?: number } | null;
 }
 export interface Out { play(id: SfxId, o?: PlayOpts): void; loop(id: LoopId, gain: number, pitch?: number, pan?: number): void }
 export type Ground = 'stone' | 'wood' | 'metal' | 'tile' | 'wet' | 'dirt';
