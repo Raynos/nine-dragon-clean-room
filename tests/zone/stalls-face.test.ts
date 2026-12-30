@@ -1,8 +1,13 @@
 // Whoever walks past a stall sees its goods and its light: its front has floor before it, and no cloth hangs into a wall or a narrow way behind it (src/things/turned.ts)
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import now from '../../pages/city/now.json';
+import { FLOOR, KIOSKS } from '../../src/districts/dragon-gate/plan';
+import { middle } from '../../src/districts/dragon-gate/square';
+import { Block } from '../../src/look/kit/block';
+import type { Packed } from '../../src/page/city-file';
+import { kindAt, sortDrawn } from '../../src/page/kinds';
 import { sellsAt } from '../../src/things/lamps';
 import type { Placed } from '../../src/things/ring';
 import { OPEN_BACK, TURNED } from '../../src/things/turned';
@@ -32,21 +37,50 @@ const TIGHT = new Set([
   [182756, 'street stall', 35.47, 160.62, -0.18],
 ], SUM = 118933.2;
 
+// Dragon Gate uses two counters under pitched canvas at each of these
+// places. Keep checking the numbers in the original city and require
+// both painted counters, without the old solid tent occupying them.
+const PAIRED = [3459, 3461, 3463, 3465, 3467, 3469, 3471, 3473, 3479];
+type Counter = Pick<Placed, 'no' | 'x' | 'y' | 'z' | 'yaw' | 'kind' | 'l' | 'h' | 'rot'>;
+
 describe.skipIf(!existsSync(FILE))('the stalls of the city', () => {
-  let stalls: Placed[], floors: Floors;
+  let stalls: Placed[], floors: Floors, old: Counter[];
   beforeAll(async () => {
     const all = await DrawnThings.of(), b = gunzipSync(readFileSync(`src/zone/city/ways/${now.city}.ways`)); floors = new Floors(new Ways(new Uint8Array(b).buffer));
     stalls = [...(all as unknown as { squares: Map<string, Placed[]> }).squares.values()].flat().filter((p) => p.kind in HALF);
+    const { drawn } = JSON.parse(gunzipSync(readFileSync(FILE)).toString()) as Packed, kinds = sortDrawn(drawn);
+    old = PAIRED.map(no => {
+      const [x, y, z, l, h, , degrees] = drawn.rows[no]! as [number, number, number, number, number, number, number];
+      return { no, x, y, z, l, h, yaw: degrees * Math.PI / 180, kind: kindAt(kinds, no) };
+    });
   }, 120_000);
   /** m of floor without a gap before a side (1: the front, -1: the back), the middle one of three rows; 4 at most */
-  const floor = (p: Placed, s: 1 | -1): number => {
+  const floor = (p: Counter, s: 1 | -1, half = HALF[p.kind]!): number => {
     const y = p.y - (FOOT[p.kind] ?? p.h / 2), n = { x: -Math.sin(p.yaw) * s, z: -Math.cos(p.yaw) * s }, u = { x: Math.cos(p.yaw), z: -Math.sin(p.yaw) };
-    return [-0.3, 0, 0.3].map((o) => { let far = 0; for (let d = 0.5; d <= 4; d += 0.25) { const k = HALF[p.kind]! + d; if (floors.under({ x: p.x + u.x * o * p.l + n.x * k, y, z: p.z + u.z * o * p.l + n.z * k }, 0.45) >= 0) far = d; else if (d > 0.8) break; } return far; }).sort((a, b) => a - b)[1]!;
+    return [-0.3, 0, 0.3].map((o) => { let far = 0; for (let d = 0.5; d <= 4; d += 0.25) { const k = half + d; if (floors.under({ x: p.x + u.x * o * p.l + n.x * k, y, z: p.z + u.z * o * p.l + n.z * k }, 0.45) >= 0) far = d; else if (d > 0.8) break; } return far; }).sort((a, b) => a - b)[1]!;
   };
-  it('are all there, and none of those that turn leans', () => { const by = new Map(stalls.map((p) => [p.no, p])); expect(stalls.length).toBe(753); for (const no of TURNED) { expect(by.has(no), `${no}`).toBe(true); expect(by.get(no)!.rot).toBeUndefined(); } for (const no of OPEN_BACK) expect(by.get(no)?.kind, `${no}`).toBe('street stall'); });
+  it('are all there, and none of those that turn leans', () => { const by = new Map([...stalls, ...old].map((p) => [p.no, p])); expect(by.size).toBe(753); for (const no of TURNED) { expect(by.has(no), `${no}`).toBe(true); expect(by.get(no)!.rot).toBeUndefined(); } for (const no of OPEN_BACK) expect(by.get(no)?.kind, `${no}`).toBe('street stall'); });
+  it('fit both counters where each single tent stood in Dragon Gate', () => {
+    const block = new Block({ ground: FLOOR }), draw = vi.spyOn(block, 'draw');
+    middle(block);
+    const counters = draw.mock.calls.filter(([part]) => part === 'stall');
+    expect(counters.length).toBe(KIOSKS.length * 2);
+    for (const p of old) {
+      expect(p.kind).toBe('tent');
+      expect(stalls.some(s => s.no === p.no)).toBe(false);
+      const turns = counters.filter(([, [x, y, z]]) => x === p.x && y === p.y - p.h / 2 && z === p.z).map(([, , turn]) => turn);
+      expect(turns, String(p.no)).toEqual([Math.round(p.yaw * 180 / Math.PI), Math.round(p.yaw * 180 / Math.PI) + 180]);
+    }
+    // The stall kit leaves .1 m in front of the .95 m table.
+    for (const [, [x, y, z], turn, ask] of counters) {
+      expect(ask.out).toBe(1.05);
+      const far = floor({ kind: 'tent', no: 0, x, y, z, l: ask.wide!, h: 0, yaw: turn * Math.PI / 180 }, -1, .95);
+      expect(far, `${x},${z} ${turn}°`).toBeGreaterThanOrEqual(.8);
+    }
+  });
   // (the lists go by number: a city file with a row more or less would turn the wrong ones)
   it('are the ones the lists mean, by their place', () => {
-    const by = new Map(stalls.map((p) => [p.no, p])); for (const [no, kind, x, y, z] of PLACES) { const p = by.get(no)!; expect(p.kind).toBe(kind); expect(Math.hypot(p.x - x, p.y - y, p.z - z), `${no}`).toBeLessThan(0.02); }
+    const by = new Map([...stalls, ...old].map((p) => [p.no, p])); for (const [no, kind, x, y, z] of PLACES) { const p = by.get(no)!; expect(p.kind).toBe(kind); expect(Math.hypot(p.x - x, p.y - y, p.z - z), `${no}`).toBeLessThan(0.02); }
     let sum = 0; for (const no of TURNED) { const p = by.get(no)!; sum += p.x + p.y + p.z; } expect(Math.abs(sum - SUM)).toBeLessThan(2);
   });
   it('have at least .8 m of floor before the counter of each that is open', () => { expect(stalls.filter((p) => sellsAt(p.no, p.kind) && floor(p, 1) < 0.8).map((p) => p.no).sort((a, b) => a - b)).toEqual([...TIGHT]); });
