@@ -1,0 +1,26 @@
+archive-wide-4000ms admitted 278 target cells 15 context cells 70 tagged faces 1112 rank 109134 area 78463 held 10 exclusions {
+  nearCells: 16,
+  coverRows: 1666,
+  skylineRows: 66,
+  notFarRows: 231030,
+  emptyCells: 3,
+  offFrustumCells: 226
+}
+zone-tea-terraces admitted 92 target cells 5 context cells 21 tagged faces 368 rank 92283 area 61430 held 0 exclusions {
+  nearCells: 11,
+  coverRows: 2306,
+  skylineRows: 62,
+  notFarRows: 234001,
+  emptyCells: 2,
+  offFrustumCells: 291
+}
+golden-whole-city admitted 536 target cells 15 context cells 0 tagged faces 2144 rank 50234 area 240620 held 4 exclusions {
+  nearCells: 0,
+  coverRows: 0,
+  skylineRows: 0,
+  notFarRows: 18880,
+  emptyCells: 0,
+  offFrustumCells: 0
+}
+(node:6) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

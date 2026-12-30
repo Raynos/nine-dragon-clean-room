@@ -1,0 +1,13 @@
+{
+  "source": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "exactCurrentRecomputed": [
+    "golden/square-from-above",
+    "golden/whole-city",
+    "golden/masks",
+    "golden/own-window",
+    "golden/tea-hill",
+    "zone/mask-yard"
+  ],
+  "recomputedChanged": [],
+  "newLensCoordinatesUsed": true
+}

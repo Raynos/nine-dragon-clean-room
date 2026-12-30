@@ -1,0 +1,52 @@
+{
+  "source": "golden/bridges",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "id": "golden/bridges",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      -55,
+      150,
+      60
+    ],
+    "target": [
+      -40,
+      140,
+      -120
+    ],
+    "fov": 54
+  },
+  "eye": [
+    -55,
+    150,
+    60
+  ],
+  "at": [
+    -40,
+    140,
+    -120
+  ],
+  "fov": 54,
+  "aspect": 1.6,
+  "W": 1280,
+  "H": 800,
+  "triangles": 586061,
+  "vertices": 1236231,
+  "cells": 91,
+  "nearTarget": 0,
+  "farTarget": 36,
+  "nativeInfo": {
+    "source": "76438c94347052e73e1384f053cf29a1f3a42646",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "scope": "Exact authored fixed source camera + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

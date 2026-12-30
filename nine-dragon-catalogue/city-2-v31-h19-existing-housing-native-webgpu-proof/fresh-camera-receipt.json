@@ -1,0 +1,29 @@
+{
+  "currentPin": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "routeLens": "Native actual SpringCamera/local Physics re-solve; train-bridge and whole-city current authored fixed source camera poses",
+  "priorEyesAndAimsExact": true,
+  "priorCameraHashes": [
+    "12d9056d217aa4a886403830defaf2d7fccdb2cefd8e5a932509e0737b766da3",
+    "204263b33444480b667a23798efe8a0444075b9542882cb8ad404c329482ab7c",
+    "dccf8daff6f6127d7482d8b3e66f240309ea5de87b7395ea0d81cbf3d257b65d"
+  ],
+  "rankHashes": {
+    "golden-own-window.json": "8b16a68e8e6d0c37ba373646e607498efd9d2eadce72d94155cf1ee69292f740",
+    "golden-train-bridge.json": "c01a460592e09133c43931b4c9df858aab612336e346aef907d4e9813bf5b369",
+    "golden-whole-city.json": "7bbe34514b1f18426dea6a4af4447c75bc48294972215809b73a425cfb1b2934"
+  },
+  "lenses": [
+    "inspection/own-window-2102-2103",
+    "golden/own-window",
+    "golden/train-bridge",
+    "inspection/whole-city-1059"
+  ],
+  "contextCells": [
+    "5,4,2",
+    "2,4,2",
+    "4,4,2",
+    "3,4,2",
+    "6,5,6",
+    "6,4,6"
+  ]
+}

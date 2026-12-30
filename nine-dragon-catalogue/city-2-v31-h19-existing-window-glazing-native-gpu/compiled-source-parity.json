@@ -1,0 +1,201 @@
+{
+  "sourcePin": "76438c94347052e73e1384f053cf29a1f3a42646",
+  "files": [
+    {
+      "path": "pages/city/facade.ts",
+      "sha256": "214ac4a75df74b26b391057322eb71f587a9977ea1c3233d45ca62fa4741486e",
+      "exact": true
+    },
+    {
+      "path": "pages/city/fronts.ts",
+      "sha256": "97bf04d05dcd9bc2e72e5477352102a194f7512face6c6ef842d3eabb3b21fc1",
+      "exact": true
+    },
+    {
+      "path": "pages/city/letters.ts",
+      "sha256": "9da588eca2f7d7d600c23b73965409e94dfde24350adbb5d2130039643f96c79",
+      "exact": true
+    },
+    {
+      "path": "pages/city/look.ts",
+      "sha256": "3e008f41b91c7be1ac2464d32220aae1148d2b3a9c36a60f065c960c0e4a0195",
+      "exact": true
+    },
+    {
+      "path": "pages/city/tenement.ts",
+      "sha256": "0734ebdac41bd85217beac22102c56d513dc937847491d4ab6b4253ee195ed14",
+      "exact": true
+    },
+    {
+      "path": "src/actors/camera.ts",
+      "sha256": "31737633ba7aef110163f316364825db58835788446afc7231590b9209fb46e0",
+      "exact": true
+    },
+    {
+      "path": "src/actors/steady.ts",
+      "sha256": "c33792f7c7323d92efc1c75fbcfd8d7611b81d80efb76d95752222316bd4542b",
+      "exact": true
+    },
+    {
+      "path": "src/core/canvas-roof.ts",
+      "sha256": "2af7d707e56b5a515ab41d74131b9899e835a2fdc3bd96c8bc23137f5d40e6f4",
+      "exact": true
+    },
+    {
+      "path": "src/core/ends.ts",
+      "sha256": "cf5e1e4a0ecb8cafa13ae5f00c003137739e9a1675a54f31f2923a00bd589db6",
+      "exact": true
+    },
+    {
+      "path": "src/core/frees.ts",
+      "sha256": "457154268ed11076a515214ec8633bb3c06cf07baae56d76881e36075e55b6e6",
+      "exact": true
+    },
+    {
+      "path": "src/core/hook.ts",
+      "sha256": "cf611d46227a942a2ad4fd40c3e12de5fa33bf467f962865153dc8bdf7a02823",
+      "exact": true
+    },
+    {
+      "path": "src/core/physics.ts",
+      "sha256": "c6dd195dd813582cd2d3df5acb328bdfbbfe623c37a073c62dd6a0aa4c420440",
+      "exact": true
+    },
+    {
+      "path": "src/core/place.ts",
+      "sha256": "f8cb1e9bdd4a7e136e843174b0c22c9ed8e93521d396e160ff231f5fc3294448",
+      "exact": true
+    },
+    {
+      "path": "src/core/rng.ts",
+      "sha256": "72e0a17f2d8ad72bee8d0be26e75cbe294e93385304d57add448cf10e7d3bd05",
+      "exact": true
+    },
+    {
+      "path": "src/core/space.ts",
+      "sha256": "b13ae5a02b3b562175c51bc2da255542c67fde4db6410ab262554c90788d2ad5",
+      "exact": true
+    },
+    {
+      "path": "src/core/world-stamp.ts",
+      "sha256": "73f650db9663f4e6656643bbff4ecfe2031e909dcbf2ad5d8f985b416fea4c09",
+      "exact": true
+    },
+    {
+      "path": "src/draw/bounds.ts",
+      "sha256": "89388eff2c4e7fdbaa3d932cb59d21f7c3dfad5118046846805fd32a1311aece",
+      "exact": true
+    },
+    {
+      "path": "src/draw/in-cube.ts",
+      "sha256": "4ae70d3f2b707e2b585046d724d4d57b043089e48a599d06a783767fe850020c",
+      "exact": true
+    },
+    {
+      "path": "src/draw/indexed.ts",
+      "sha256": "1da164b5851d9b6ca72a1a5a18d9f875e1a8009ae7c2dbba79bdc324cab0e731",
+      "exact": true
+    },
+    {
+      "path": "src/draw/one-build.ts",
+      "sha256": "23da6af796845f34bd347894cf1648b9b23874f3670b287790d809b049b76a5e",
+      "exact": true
+    },
+    {
+      "path": "src/draw/shared.ts",
+      "sha256": "3b6ef6f35d1b4233b0ed823748528458de39a21f2bd29036c65fcc90bcafeeb8",
+      "exact": true
+    },
+    {
+      "path": "src/draw/uploaded.ts",
+      "sha256": "5876d7b220d2c2aa4537e18f8af1e8cbb43ff50fc6c5392e0361a65a61a4a644",
+      "exact": true
+    },
+    {
+      "path": "src/draw/wall-tiles.ts",
+      "sha256": "47aace71c2a02620b1127578efe6f55c3dd800a348263bc0fbbdc77025b79a41",
+      "exact": true
+    },
+    {
+      "path": "src/draw/whole.ts",
+      "sha256": "b884270da4cef861e1de03d4f86acc082768455a119fb9c5fcbe939edbb97a52",
+      "exact": true
+    },
+    {
+      "path": "src/look/common.ts",
+      "sha256": "36e563875ea1ea00b9aa479ffc40a5c8a6ab15b981aeb7407dadba4a08c19ec7",
+      "exact": true
+    },
+    {
+      "path": "src/look/letters/signs.css",
+      "sha256": "26edb9df8e3d08f3badbb2a2e181d05598b0dcb2ecedb7704829de131efbba48",
+      "exact": true
+    },
+    {
+      "path": "src/look/light/reflections.ts",
+      "sha256": "8c5945ed7d26c670c08b329c21f1a517f8eea61b7a6ea1650814bffa9774b85e",
+      "exact": true
+    },
+    {
+      "path": "src/look/noise.ts",
+      "sha256": "51c546e7400d3186bc61002b2120b1611153a4c1a8feca429d07eb2d1b54711a",
+      "exact": true
+    },
+    {
+      "path": "src/look/price.ts",
+      "sha256": "56f124531d0afa4261fe744dc8672735aa6b70ad900d58b6ddc3b0aadf93b633",
+      "exact": true
+    },
+    {
+      "path": "src/look/signs.ts",
+      "sha256": "b1a615c83287f6e63667fc81351b5788bec34f96d9684a1624eb2cf1cc23313d",
+      "exact": true
+    },
+    {
+      "path": "src/look/tsl.ts",
+      "sha256": "890c9528bdc9ea267a43018a8fb4064def9a096b806aae998fbbb8fb47660ba1",
+      "exact": true
+    },
+    {
+      "path": "src/metrics.ts",
+      "sha256": "97c9ec55011dc293bf0c39e55e7bce3e1a41093c7b7d713ea5caee2197b63b13",
+      "exact": true
+    },
+    {
+      "path": "src/page/cells.ts",
+      "sha256": "250726414bae3f47c16ac1bc8ef846f84fcf8a9fd930c82e2d68705744ed293f",
+      "exact": true
+    },
+    {
+      "path": "src/page/draw.ts",
+      "sha256": "49683a1e4c00c4d0211e5179c256dc2abafd22a25eb732a81ee24256f7771bec",
+      "exact": true
+    },
+    {
+      "path": "src/page/land.ts",
+      "sha256": "e640f4e1ca55510561d17674e6d72aa3eb706f7b8305ae3d05c074c84a96c581",
+      "exact": true
+    },
+    {
+      "path": "src/page/pieces.ts",
+      "sha256": "86561d210812c3271887a9221216c89be6801a7b4853ae71b440af31d165769a",
+      "exact": true
+    },
+    {
+      "path": "src/page/rock.ts",
+      "sha256": "a973b2fa188acd6129495de63a7d57bde1ed485c59a74341a62d4200270faef7",
+      "exact": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "dbbe5c5c218399f800d8d2a8447792f091c5e7a49c61800fa6460b287d4b52eb",
+      "exact": true
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "e422d28ed4bd9adaf5391839b3a6911703618c99c9a399359f9644660275ff10",
+      "exact": true
+    }
+  ],
+  "scope": "Actual compiler source mirror files byte-identical to pinned Git, current manifest/lock from checkout. The optional plugin patch is separate."
+}

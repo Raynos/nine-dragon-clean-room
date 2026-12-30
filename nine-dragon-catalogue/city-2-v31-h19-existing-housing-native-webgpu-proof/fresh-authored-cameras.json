@@ -1,0 +1,179 @@
+[
+  {
+    "id": "golden/own-window",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "north-dam/city",
+    "feet": {
+      "x": -11.762090390153437,
+      "y": 250.17000000000002,
+      "z": -233.72996467752878
+    },
+    "headingDegrees": 3.1449574646980243,
+    "requestedPitch": 6,
+    "zoom": 1.7,
+    "actualPitch": 0.10471975511965977,
+    "actualYaw": 3.196482516183947,
+    "eyes": [
+      -12.768281661312445,
+      250.92835267769757,
+      -240.74162568167876
+    ],
+    "target": [
+      -11.677046413549323,
+      253.01892194305066,
+      -220.88114417239
+    ],
+    "arm": 7.095108685941428,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "3,3,0",
+      "3,4,0",
+      "4,3,0",
+      "4,4,0"
+    ],
+    "stockSolids": 283,
+    "fov": 52
+  },
+  {
+    "id": "golden/train-bridge",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      0,
+      270,
+      -120
+    ],
+    "fov": 54,
+    "eyes": [
+      70,
+      290,
+      60
+    ]
+  },
+  {
+    "id": "golden/whole-city",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      0,
+      235,
+      0
+    ],
+    "fov": 46,
+    "eyes": [
+      520,
+      330,
+      560
+    ]
+  },
+  {
+    "id": "inspection/own-window-2102-2103",
+    "eyes": [
+      -12.768281661312445,
+      250.92835267769757,
+      -240.74162568167876
+    ],
+    "target": [
+      -128.796,
+      342.5,
+      -67.4
+    ],
+    "fov": 8,
+    "sameExactAuthoredEye": "golden/own-window",
+    "physicalOwners": [
+      "19485",
+      "19486"
+    ],
+    "sourceGroups": [
+      "2102",
+      "2103"
+    ],
+    "targetBounds": [
+      [
+        -137.113,
+        337.75,
+        -70.55000000000001
+      ],
+      [
+        -120.479,
+        347.25,
+        -64.25
+      ]
+    ],
+    "inspectionOnly": true
+  },
+  {
+    "id": "inspection/whole-city-1059",
+    "eyes": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      62.602500000000006,
+      108.6,
+      188.5885
+    ],
+    "fov": 8.760399177601574,
+    "sameExactAuthoredEye": "golden/whole-city",
+    "physicalOwners": [
+      "7821",
+      "7823",
+      "7834",
+      "7836",
+      "7837",
+      "7906",
+      "7908",
+      "7919",
+      "7921",
+      "7922",
+      "7923",
+      "7991",
+      "8004",
+      "8006",
+      "8008",
+      "8091",
+      "8165",
+      "8174",
+      "8176",
+      "8270",
+      "8133",
+      "8148",
+      "8163",
+      "8244",
+      "8245",
+      "8248",
+      "8264",
+      "8282",
+      "8283",
+      "8286"
+    ],
+    "sourceGroups": [
+      "1059"
+    ],
+    "targetBounds": [
+      [
+        57.449000000000005,
+        88.0,
+        164.45999999999998
+      ],
+      [
+        67.756,
+        129.2,
+        212.717
+      ]
+    ],
+    "inspectionOnly": true
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "lenses": [
+    {
+      "lens": "inspection/own-window-2102-2103"
+    },
+    {
+      "lens": "golden/own-window"
+    },
+    {
+      "lens": "golden/train-bridge"
+    },
+    {
+      "lens": "inspection/whole-city-1059"
+    }
+  ],
+  "contextCells": [
+    "5,4,2",
+    "2,4,2",
+    "4,4,2",
+    "3,4,2",
+    "6,5,6",
+    "6,4,6"
+  ],
+  "scope": "Current actual source native local Physics + authored source own-window re-solve and two fixed source camera paths; current source exact FAR context rankings (independently matched prior selection). Tight reaims from same verified source eyes, not gameplay or full city."
+}

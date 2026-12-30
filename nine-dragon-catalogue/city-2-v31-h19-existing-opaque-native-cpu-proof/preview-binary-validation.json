@@ -1,0 +1,173 @@
+{
+  "scope": "Independent native preview decoded buffer hashes, native indices/attribute lengths/capacity, unchanged stock context and exact planned native candidate triangle delta/cameras. GPU-ready input only; no GPU or live gameplay capture.",
+  "sets": [
+    {
+      "file": "whole-preview-city-2668.json.gz",
+      "packedSHA256": "bdf2f6577f45dcc95707a6ab4fdec867d2b7d5b8b17b553101d2121732fa6827",
+      "rawJSONSHA256": "2383de13b7c91af80d07259bb61dc8824cf00c13e6579f775d4f9ebb8c1c47de",
+      "groups": [
+        "2668"
+      ],
+      "sourceLens": "golden/whole-city",
+      "sameEyeReaim": "inspection-golden-whole-city-2668",
+      "admittedOwners": 5,
+      "heldOwners": 0,
+      "changedNativeCells": 1,
+      "unchangedContextCells": 3,
+      "exactNativeBufferRows": [
+        {
+          "cell": "7,2,7",
+          "changed": false,
+          "stockTriangles": 5957,
+          "candidateTriangles": 5957,
+          "stockHash": "741f4321b9624027b8716379828e9e9e2d358b1162f96b17ea8ee0dcf42a9597",
+          "candidateHash": "741f4321b9624027b8716379828e9e9e2d358b1162f96b17ea8ee0dcf42a9597"
+        },
+        {
+          "cell": "7,3,6",
+          "changed": false,
+          "stockTriangles": 15281,
+          "candidateTriangles": 15281,
+          "stockHash": "789034b61d0a35169ebba556d63fc482b0b60fbc6207bdb59f2e07f8ef0ffd24",
+          "candidateHash": "789034b61d0a35169ebba556d63fc482b0b60fbc6207bdb59f2e07f8ef0ffd24"
+        },
+        {
+          "cell": "7,3,7",
+          "changed": true,
+          "stockTriangles": 6872,
+          "candidateTriangles": 19572,
+          "stockHash": "b04af779b5b6e8779b30435fc4c7c47c682b2c555add773d415f0662961f37a7",
+          "candidateHash": "6bde0dfe5bcd89076623a8d9984c0f1fd21fd7b736ac2fc19498c8a2f021a97c"
+        },
+        {
+          "cell": "7,4,7",
+          "changed": false,
+          "stockTriangles": 10061,
+          "candidateTriangles": 10061,
+          "stockHash": "7f45d7572b8ca8719c6207ba180057fbc0e7347b69e6e40682dd49702fe4e7df",
+          "candidateHash": "7f45d7572b8ca8719c6207ba180057fbc0e7347b69e6e40682dd49702fe4e7df"
+        }
+      ]
+    },
+    {
+      "file": "whole-preview-data.json.gz",
+      "packedSHA256": "352dead83be3cc688c7a2968c570b9d2e6cb7352ef3dba6bde9f49ab127d9034",
+      "rawJSONSHA256": "9e103490d761f47554cb9c98e71454ce28077df2cd5539e6cc51bd42619e0c1a",
+      "groups": [
+        "632"
+      ],
+      "sourceLens": "archive/dive-9000ms",
+      "sameEyeReaim": "inspection-archive-dive-9000ms-632",
+      "admittedOwners": 1,
+      "heldOwners": 0,
+      "changedNativeCells": 1,
+      "unchangedContextCells": 4,
+      "exactNativeBufferRows": [
+        {
+          "cell": "0,3,6",
+          "changed": false,
+          "stockTriangles": 10941,
+          "candidateTriangles": 10941,
+          "stockHash": "5f11c17736d180f406cd9e97fde41306917740be19ec14fb385d6099cb708314",
+          "candidateHash": "5f11c17736d180f406cd9e97fde41306917740be19ec14fb385d6099cb708314"
+        },
+        {
+          "cell": "0,4,5",
+          "changed": false,
+          "stockTriangles": 8783,
+          "candidateTriangles": 8783,
+          "stockHash": "fe0e0f6712cbc2e1026d04071cfe9186621f253317945e76bb2da8ac5185bbb5",
+          "candidateHash": "fe0e0f6712cbc2e1026d04071cfe9186621f253317945e76bb2da8ac5185bbb5"
+        },
+        {
+          "cell": "0,4,6",
+          "changed": true,
+          "stockTriangles": 8815,
+          "candidateTriangles": 11245,
+          "stockHash": "74bb10d09b3c4096d4127da57648df311a38b1ee3c9227da4311063a69a4dd52",
+          "candidateHash": "c52f9565ca969adc068556eff1af88230e27315fc38c3290aa4c1d973715b077"
+        },
+        {
+          "cell": "0,4,7",
+          "changed": false,
+          "stockTriangles": 254,
+          "candidateTriangles": 254,
+          "stockHash": "0c1f9e9bdaaaa8e3ea4c402c396f74bcd65d459cd0edf1fd8e51654aedbbb30f",
+          "candidateHash": "0c1f9e9bdaaaa8e3ea4c402c396f74bcd65d459cd0edf1fd8e51654aedbbb30f"
+        },
+        {
+          "cell": "0,5,6",
+          "changed": false,
+          "stockTriangles": 596,
+          "candidateTriangles": 596,
+          "stockHash": "29aabdbb76226675b65bc5792ace2ff944ad21294d86d8d77aabe003d436540b",
+          "candidateHash": "29aabdbb76226675b65bc5792ace2ff944ad21294d86d8d77aabe003d436540b"
+        }
+      ]
+    },
+    {
+      "file": "whole-preview-harbour-2619.json.gz",
+      "packedSHA256": "3f8169ddd6226be2fbc7c96fb2e54b81142c8e196f4cc82ce9b5a25e461ec526",
+      "rawJSONSHA256": "17ed7ffa5d1f79eb7bfd68a28ed2027895f628e8bce770a1f0fba6f2133cec66",
+      "groups": [
+        "2619"
+      ],
+      "sourceLens": "harbour/wide-3000ms",
+      "sameEyeReaim": "inspection-harbour-wide-3000ms-2619",
+      "admittedOwners": 2,
+      "heldOwners": 0,
+      "changedNativeCells": 1,
+      "unchangedContextCells": 5,
+      "exactNativeBufferRows": [
+        {
+          "cell": "7,5,2",
+          "changed": false,
+          "stockTriangles": 4679,
+          "candidateTriangles": 4679,
+          "stockHash": "ec19697af752de0b4bce77facc8f3e9b0171a29654cf1d698eca4976de6572ba",
+          "candidateHash": "ec19697af752de0b4bce77facc8f3e9b0171a29654cf1d698eca4976de6572ba"
+        },
+        {
+          "cell": "7,6,1",
+          "changed": false,
+          "stockTriangles": 3608,
+          "candidateTriangles": 3608,
+          "stockHash": "c53d23fa5735afe78aac2c23a2f7805d37e85accee656c356b0e1df607f00c6c",
+          "candidateHash": "c53d23fa5735afe78aac2c23a2f7805d37e85accee656c356b0e1df607f00c6c"
+        },
+        {
+          "cell": "6,6,2",
+          "changed": false,
+          "stockTriangles": 3348,
+          "candidateTriangles": 3348,
+          "stockHash": "4f194862d18c4953ce45299530152f1ee4409de650a3c15a4c3f416f9fd83b28",
+          "candidateHash": "4f194862d18c4953ce45299530152f1ee4409de650a3c15a4c3f416f9fd83b28"
+        },
+        {
+          "cell": "7,6,2",
+          "changed": true,
+          "stockTriangles": 4138,
+          "candidateTriangles": 9018,
+          "stockHash": "0eb550f5104783a4fbc50b89529e16289e8225be53bee5097d2c6cf0a9a4d47b",
+          "candidateHash": "2f57889d8e20d5c5615979514d403801cd2ab660a8e937b671f47138080a8071"
+        },
+        {
+          "cell": "7,6,3",
+          "changed": false,
+          "stockTriangles": 4449,
+          "candidateTriangles": 4449,
+          "stockHash": "90acf2f335b21f0746c27ed5d50bbf53cf33df3a491462bb85743e7d68d2819a",
+          "candidateHash": "90acf2f335b21f0746c27ed5d50bbf53cf33df3a491462bb85743e7d68d2819a"
+        },
+        {
+          "cell": "7,7,2",
+          "changed": false,
+          "stockTriangles": 481,
+          "candidateTriangles": 481,
+          "stockHash": "c4e36b468232eaf19d63c720927997620fd33e80d6a78884679d29fef32e3dab",
+          "candidateHash": "c4e36b468232eaf19d63c720927997620fd33e80d6a78884679d29fef32e3dab"
+        }
+      ]
+    }
+  ]
+}

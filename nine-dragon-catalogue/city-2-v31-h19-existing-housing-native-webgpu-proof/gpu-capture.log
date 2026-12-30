@@ -1,0 +1,82 @@
+27 undefined undefined undefined
+1696 start undefined undefined
+2759 start undefined undefined
+5967 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+9835 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+10855 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+11996 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+13107 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+14134 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+15167 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+16189 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+17456 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+18477 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+19499 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+20519 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+21527 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+22659 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+23710 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+24733 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+25996 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+27033 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+28086 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+29158 prewarming optional phase/parent/depth material with stock-zero bytes WebGPU undefined
+30189 rendering stock-depth WebGPU undefined
+31201 rendering stock-depth WebGPU undefined
+32473 ready stock-depth WebGPU undefined
+render 0 original-shader
+capture 0 original-shader
+render 0 phase-stock
+capture 0 phase-stock
+render 0 phase-stock-repeat
+capture 0 phase-stock-repeat
+render 0 phase-candidate-no-depth
+capture 0 phase-candidate-no-depth
+render 0 phase-candidate
+capture 0 phase-candidate
+render 0 phase-candidate-repeat
+capture 0 phase-candidate-repeat
+render 0 phase-stock-restored
+capture 0 phase-stock-restored
+render 1 original-shader
+capture 1 original-shader
+render 1 phase-stock
+capture 1 phase-stock
+render 1 phase-stock-repeat
+capture 1 phase-stock-repeat
+render 1 phase-candidate-no-depth
+capture 1 phase-candidate-no-depth
+render 1 phase-candidate
+capture 1 phase-candidate
+render 1 phase-candidate-repeat
+capture 1 phase-candidate-repeat
+render 1 phase-stock-restored
+capture 1 phase-stock-restored
+render 2 original-shader
+capture 2 original-shader
+render 2 phase-stock
+capture 2 phase-stock
+render 2 phase-stock-repeat
+capture 2 phase-stock-repeat
+render 2 phase-candidate-no-depth
+capture 2 phase-candidate-no-depth
+render 2 phase-candidate
+capture 2 phase-candidate
+render 2 phase-candidate-repeat
+capture 2 phase-candidate-repeat
+render 2 phase-stock-restored
+capture 2 phase-stock-restored
+render 3 original-shader
+capture 3 original-shader
+render 3 phase-stock
+capture 3 phase-stock
+render 3 phase-stock-repeat
+capture 3 phase-stock-repeat
+render 3 phase-candidate-no-depth
+capture 3 phase-candidate-no-depth
+render 3 phase-candidate
+capture 3 phase-candidate
+render 3 phase-candidate-repeat
+capture 3 phase-candidate-repeat
+render 3 phase-stock-restored
+capture 3 phase-stock-restored

@@ -1,0 +1,95 @@
+{
+  "scope": "Current exact candidate source cells chosen to cover own-window and train-bridge lenses (source clear FAR wall coverage >100) and all three source group1059 cells for independently re-aimed Whole City eye inspection; remaining highest route wall pixel cell. Prior H18 observed ranking independently rejoined against H19 source geometry. CPU proof covers all admitted owners.",
+  "fullOwnerCount": 62,
+  "fullCells": 16,
+  "selectedOwnerCount": 43,
+  "selectedCells": [
+    "1,5,2",
+    "7,5,5",
+    "2,5,2",
+    "6,5,2",
+    "7,4,5",
+    "1,4,2",
+    "4,1,6",
+    "4,1,7",
+    "5,1,7",
+    "7,6,2"
+  ],
+  "scores": {
+    "4,1,6": 111,
+    "1,4,2": 285,
+    "1,5,2": 2032,
+    "7,6,2": 682,
+    "4,4,7": 157,
+    "4,1,7": 70,
+    "5,1,7": 120,
+    "1,5,0": 7,
+    "0,6,1": 330,
+    "7,5,5": 804,
+    "1,5,1": 142,
+    "4,5,3": 163,
+    "2,5,2": 1430,
+    "6,5,2": 645,
+    "7,4,5": 828,
+    "7,5,2": 31
+  },
+  "byLens": {
+    "4,1,6": {
+      "golden/whole-city": 111
+    },
+    "1,4,2": {
+      "golden/train-bridge": 285
+    },
+    "1,5,2": {
+      "golden/train-bridge": 953,
+      "golden/own-window": 1003,
+      "golden/tea-hill": 76
+    },
+    "7,6,2": {
+      "golden/whole-city": 682
+    },
+    "4,4,7": {
+      "golden/whole-city": 157
+    },
+    "4,1,7": {
+      "golden/whole-city": 70
+    },
+    "5,1,7": {
+      "golden/whole-city": 120
+    },
+    "1,5,0": {
+      "golden/train-bridge": 7
+    },
+    "0,6,1": {
+      "golden/tea-hill": 330
+    },
+    "7,5,5": {
+      "golden/own-window": 288,
+      "golden/whole-city": 516
+    },
+    "1,5,1": {
+      "golden/tea-hill": 110,
+      "golden/train-bridge": 32
+    },
+    "4,5,3": {
+      "golden/tea-hill": 130,
+      "golden/whole-city": 33
+    },
+    "2,5,2": {
+      "golden/own-window": 1415,
+      "golden/tea-hill": 12,
+      "golden/train-bridge": 3
+    },
+    "6,5,2": {
+      "golden/own-window": 645
+    },
+    "7,4,5": {
+      "golden/own-window": 650,
+      "golden/whole-city": 178
+    },
+    "7,5,2": {
+      "golden/whole-city": 31
+    }
+  },
+  "selectedDataSHA256": "d6e46eda1fd360a4e087a4a252e0b92d661941a42a1112fc97d0f5e932287749"
+}

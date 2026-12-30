@@ -1,0 +1,50 @@
+{
+  "nativeInfo": {
+    "source": "76438c94347052e73e1384f053cf29a1f3a42646",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59239
+  },
+  "rows": [
+    {
+      "sourcePin": "76438c94347052e73e1384f053cf29a1f3a42646",
+      "priorRankPin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+      "exact": true,
+      "rec": {
+        "id": "zone/tea-terraces",
+        "mark": "tea-terraces/stop",
+        "feet": {
+          "x": 236.6548170065829,
+          "y": 422.05,
+          "z": -14.843199626680548
+        },
+        "headingDegrees": 0,
+        "requestedPitch": -8,
+        "zoom": 1.35,
+        "actualPitch": -0.13962634015954636,
+        "actualYaw": 3.141592653589793,
+        "eyes": [
+          236.0348170065829,
+          424.38948499891103,
+          -20.816445770327626
+        ],
+        "target": [
+          236.0348170065829,
+          421.60602297970973,
+          -1.0110843954962192
+        ],
+        "arm": 6.031948653295326,
+        "heroShown": true,
+        "near": 0.1,
+        "localCells": [
+          "7,6,3",
+          "7,6,4"
+        ],
+        "stockSolids": 1332,
+        "fov": 52
+      }
+    }
+  ]
+}

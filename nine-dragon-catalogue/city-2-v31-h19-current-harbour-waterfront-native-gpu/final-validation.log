@@ -1,0 +1,346 @@
+{
+  "desktop": [
+    {
+      "lens": "above",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 164325,
+        "changedRGBPixels": 163720,
+        "changedAtLeast8": 88175,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 37658,
+      "macroVsStock": {
+        "targetMaskPixels": 164325,
+        "changedRGBPixels": 163719,
+        "changedAtLeast8": 81212,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "roofVsStock": {
+        "targetMaskPixels": 37658,
+        "changedRGBPixels": 36790,
+        "changedAtLeast8": 16827,
+        "offMaskAnyRGB": 2,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "combinedVsMacroOnly": {
+        "targetMaskPixels": 37658,
+        "changedRGBPixels": 36720,
+        "changedAtLeast8": 16316,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "combinedVsRoofOnly": {
+        "targetMaskPixels": 164325,
+        "changedRGBPixels": 163713,
+        "changedAtLeast8": 81804,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      }
+    },
+    {
+      "lens": "south",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 171356,
+        "changedRGBPixels": 170828,
+        "changedAtLeast8": 85277,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 16931,
+      "macroVsStock": {
+        "targetMaskPixels": 171356,
+        "changedRGBPixels": 170828,
+        "changedAtLeast8": 82430,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "roofVsStock": {
+        "targetMaskPixels": 16931,
+        "changedRGBPixels": 16478,
+        "changedAtLeast8": 7823,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "combinedVsMacroOnly": {
+        "targetMaskPixels": 16931,
+        "changedRGBPixels": 16485,
+        "changedAtLeast8": 7764,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "combinedVsRoofOnly": {
+        "targetMaskPixels": 171356,
+        "changedRGBPixels": 170829,
+        "changedAtLeast8": 82800,
+        "offMaskAnyRGB": 2,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      }
+    },
+    {
+      "lens": "above-motion",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 163836,
+        "changedRGBPixels": 163231,
+        "changedAtLeast8": 88087,
+        "offMaskAnyRGB": 4,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 37587
+    },
+    {
+      "lens": "south-night",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 171356,
+        "changedRGBPixels": 95893,
+        "changedAtLeast8": 4,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 16931
+    },
+    {
+      "lens": "above-wet",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 164325,
+        "changedRGBPixels": 162997,
+        "changedAtLeast8": 48457,
+        "offMaskAnyRGB": 0,
+        "offMaskMaxRGB": 0,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 37658
+    },
+    {
+      "lens": "cross-day",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 189481,
+        "changedRGBPixels": 188288,
+        "changedAtLeast8": 80461,
+        "offMaskAnyRGB": 3,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 21080
+    },
+    {
+      "lens": "cross",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 189481,
+        "changedRGBPixels": 90210,
+        "changedAtLeast8": 0,
+        "offMaskAnyRGB": 0,
+        "offMaskMaxRGB": 0,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 21080
+    }
+  ],
+  "phone": [
+    {
+      "lens": "above",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 159750,
+        "changedRGBPixels": 159147,
+        "changedAtLeast8": 82114,
+        "offMaskAnyRGB": 2,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 40598,
+      "macroVsStock": {
+        "targetMaskPixels": 159750,
+        "changedRGBPixels": 159148,
+        "changedAtLeast8": 75138,
+        "offMaskAnyRGB": 2,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "roofVsStock": {
+        "targetMaskPixels": 40598,
+        "changedRGBPixels": 39706,
+        "changedAtLeast8": 19424,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "combinedVsMacroOnly": {
+        "targetMaskPixels": 40598,
+        "changedRGBPixels": 39636,
+        "changedAtLeast8": 18291,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "combinedVsRoofOnly": {
+        "targetMaskPixels": 159750,
+        "changedRGBPixels": 159148,
+        "changedAtLeast8": 75820,
+        "offMaskAnyRGB": 2,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      }
+    },
+    {
+      "lens": "south",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 175847,
+        "changedRGBPixels": 175025,
+        "changedAtLeast8": 73892,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 14176,
+      "macroVsStock": {
+        "targetMaskPixels": 175847,
+        "changedRGBPixels": 175025,
+        "changedAtLeast8": 71804,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "roofVsStock": {
+        "targetMaskPixels": 14176,
+        "changedRGBPixels": 13795,
+        "changedAtLeast8": 6233,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "combinedVsMacroOnly": {
+        "targetMaskPixels": 14176,
+        "changedRGBPixels": 13787,
+        "changedAtLeast8": 6229,
+        "offMaskAnyRGB": 2,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "combinedVsRoofOnly": {
+        "targetMaskPixels": 175847,
+        "changedRGBPixels": 175025,
+        "changedAtLeast8": 72041,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      }
+    },
+    {
+      "lens": "above-motion",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 159263,
+        "changedRGBPixels": 158662,
+        "changedAtLeast8": 81678,
+        "offMaskAnyRGB": 2,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 40517
+    },
+    {
+      "lens": "south-night",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 175847,
+        "changedRGBPixels": 90187,
+        "changedAtLeast8": 10,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 14176
+    },
+    {
+      "lens": "above-wet",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 159750,
+        "changedRGBPixels": 158172,
+        "changedAtLeast8": 38625,
+        "offMaskAnyRGB": 2,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 40598
+    },
+    {
+      "lens": "cross-day",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 184536,
+        "changedRGBPixels": 183546,
+        "changedAtLeast8": 79262,
+        "offMaskAnyRGB": 2,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 20960
+    },
+    {
+      "lens": "cross",
+      "stockNoopRepeatRestoreExact": true,
+      "combinedVsStock": {
+        "targetMaskPixels": 184536,
+        "changedRGBPixels": 88839,
+        "changedAtLeast8": 0,
+        "offMaskAnyRGB": 1,
+        "offMaskMaxRGB": 1,
+        "outsideOnePixelAdjacencyAnyRGB": 0,
+        "offMaskAtLeast8": 0
+      },
+      "actualRoofMaskPixels": 20960
+    }
+  ]
+}

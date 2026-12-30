@@ -1,0 +1,70 @@
+[
+  {
+    "id": "golden/own-window",
+    "kind": "authored route mark and hold; current native SpringCamera settled in local stock source collision only",
+    "mark": "north-dam/city",
+    "feet": {
+      "x": -11.762090390153437,
+      "y": 250.17000000000002,
+      "z": -233.72996467752878
+    },
+    "headingDegrees": 3.1449574646980243,
+    "requestedPitch": 6,
+    "zoom": 1.7,
+    "actualPitch": 0.10471975511965977,
+    "actualYaw": 3.196482516183947,
+    "eyes": [
+      -12.768281661312445,
+      250.92835267769757,
+      -240.74162568167876
+    ],
+    "target": [
+      -11.677046413549323,
+      253.01892194305066,
+      -220.88114417239
+    ],
+    "arm": 7.095108685941428,
+    "heroShown": true,
+    "near": 0.1,
+    "localCells": [
+      "3,3,0",
+      "3,4,0",
+      "4,3,0",
+      "4,4,0"
+    ],
+    "stockSolids": 283,
+    "fov": 52
+  },
+  {
+    "id": "golden/train-bridge",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      70,
+      290,
+      60
+    ],
+    "target": [
+      0,
+      270,
+      -120
+    ],
+    "fov": 54
+  },
+  {
+    "id": "golden/whole-city",
+    "kind": "authored fixed source lens",
+    "hero": null,
+    "eye": [
+      520,
+      330,
+      560
+    ],
+    "target": [
+      0,
+      235,
+      0
+    ],
+    "fov": 46
+  }
+]

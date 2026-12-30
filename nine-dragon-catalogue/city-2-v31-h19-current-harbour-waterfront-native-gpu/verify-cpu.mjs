@@ -1,0 +1,41 @@
+import {root,commit,loaded} from './hooks.mjs';
+import {pathToFileURL} from 'node:url';import {join} from 'node:path';import {readFileSync,writeFileSync} from 'node:fs';import {gunzipSync,gzipSync} from 'node:zlib';import {createHash} from 'node:crypto';import assert from 'node:assert/strict';
+const {oppositeBank,waterfront,coast}=await import(pathToFileURL(join(root,'src/look/light/harbour.ts')));
+const {oppositeBankCombined}=await import(pathToFileURL(join(root,'src/look/light/harbour-combined.ts')));
+const {pavement,WATERFRONT}=await import(pathToFileURL(join(root,'src/look/light/kowloon/pavement.ts')));
+const {float,vec3,vec4}=await import(pathToFileURL(join(process.env.CITY2_THREE_DIR,'build/three.tsl.js')));
+const p=process.argv[3],prior=JSON.parse(gunzipSync(readFileSync(process.argv[4])));
+const sha=b=>createHash('sha256').update(b).digest('hex'),bytes=a=>Buffer.from(a.buffer,a.byteOffset,a.byteLength),attrs=['position','normal','iHarbour','iPlot','iTurn','iEast','iWest','iReturn','index'],args=[vec3(.3,.8,.3),vec3(1,1,1),float(0)];
+const read=(g,k)=>k==='index'?g.index:g.getAttribute(k);
+const toRows=(g)=>{const items={};for(const k of attrs.slice(2,-1))items[k]=[...read(g,k).array];const rows=[];for(let i=0;i<g.instanceCount;i++){const a=items.iHarbour.slice(4*i,4*i+4),p=items.iPlot.slice(4*i,4*i+4),s=items.iTurn.slice(4*i,4*i+4);rows.push({index:i,center:a.slice(0,3),seed:a[3],size:p.slice(0,3),pier:p[3],turn:s.slice(0,2),velocity:s[2],part:s[3],east:items.iEast.slice(4*i,4*i+4),west:items.iWest.slice(4*i,4*i+4),returnSide:items.iReturn[i]});}return rows;};
+const asRegister=(mesh,phone)=>{const g=mesh.geometry;return {phone,rows:toRows(g),basePositions:[...g.getAttribute('position').array],baseNormals:[...g.getAttribute('normal').array],indices:[...g.index.array]};};
+const meshContract=m=>({material:m.material.constructor.name,depthWrite:m.material.depthWrite,depthTest:m.material.depthTest,renderOrder:m.renderOrder,frustumCulled:m.frustumCulled});
+const result=[],registers=[];
+for(const phone of [false,true]){
+ const lots=waterfront(phone),lotHash=sha(JSON.stringify(lots)),tide=float(0),bolt=vec4(0);
+ const original=oppositeBank(...args,phone,false,tide,bolt,lots);
+ const defaultOriginal=oppositeBank(...args,phone,false,tide,bolt);
+ const rec=asRegister(original,phone),old=prior[phone?1:0],selected=rec.rows.filter(r=>r.returnSide===0&&r.velocity===0&&r.part<=0&&r.pier>=-1&&r.center[1]-r.size[1]/2<.01&&r.size[1]>=10).map(r=>r.index);
+ const candidate=oppositeBankCombined(...args,phone,false,tide,bolt,lots,selected,float(1),float(0),float(1),phone);
+ const optout=oppositeBankCombined(...args,phone,false,tide,bolt,lots);
+ const map=pavement(lots,phone,coast),map2=pavement(lots,phone,coast);
+ assert.equal(sha(JSON.stringify(lots)),lotHash,'shared exact lots mutated');
+ const identity=r=>JSON.stringify([r.center,r.seed,r.size,r.pier,r.turn,r.velocity,r.part]);
+ const primary=rec.rows.filter(r=>r.returnSide===0);const returns=rec.rows.filter(r=>r.returnSide===1);
+ assert.deepEqual(primary.map(identity),old.rows.map(identity),'original physical source row identity/order changed beyond return duplication');
+ const oldIdx=old.rows.filter(r=>r.velocity===0&&r.part<=0&&r.pier>=-1&&r.center[1]-r.size[1]/2<.01&&r.size[1]>=10).map(identity);
+ assert.deepEqual(selected.map(i=>identity(rec.rows[i])),oldIdx,'eligible physical source lots changed');
+ const priorEastWestExact=primary.filter((r,i)=>JSON.stringify([r.east,r.west])===JSON.stringify([old.rows[i].east,old.rows[i].west])).length;
+ assert.deepEqual(rec,asRegister(candidate,phone),'candidate source geometry differs');
+ const selector=[...candidate.geometry.getAttribute('iMacro').array];assert.deepEqual(selector.flatMap((s,i)=>s?[i]:[]),selected);
+ assert(selector.every(x=>x===0||x===1));assert([...optout.geometry.getAttribute('iMacro').array].every(x=>x===0));assert(!original.geometry.getAttribute('iMacro'));
+ const parity=attrs.map(k=>{const a=read(original.geometry,k),b=read(candidate.geometry,k),d=read(defaultOriginal.geometry,k),o=read(optout.geometry,k);assert.deepEqual(bytes(a.array),bytes(b.array));assert.deepEqual(bytes(a.array),bytes(d.array));assert.deepEqual(bytes(a.array),bytes(o.array));assert.equal(a.itemSize,b.itemSize);assert.equal(a.normalized,b.normalized);assert.equal(a.array.constructor,b.array.constructor);return {name:k,bytes:a.array.byteLength,sha256:sha(bytes(a.array)),itemSize:a.itemSize,normalized:a.normalized,type:a.array.constructor.name,stockDefaultSharedExplicitCandidateAndOptoutExact:true};});
+ assert.deepEqual(meshContract(original),meshContract(candidate));assert.deepEqual(meshContract(original),meshContract(optout));
+ const mb=map.image.data;assert.deepEqual(mb,map2.image.data);writeFileSync(join(p,(phone?'phone':'desktop')+'-pavement.bin.gz'),gzipSync(mb,{level:9}));const nz=[0,0,0,0],sums=[0,0,0,0];for(let i=0;i<mb.length;i++){const x=mb[i];nz[i%4]+=x!==0;sums[i%4]+=x}
+ assert.equal(sha(JSON.stringify(lots)),lotHash);
+ result.push({tier:phone?'phone':'desktop',sourceWaterfrontLotCount:lots.length,sourceWaterfrontPreciseLotHash:lotHash,sourceInstanceCount:original.geometry.instanceCount,sourceEligibleCount:selected.length,sourceTriangles:original.geometry.instanceCount*original.geometry.index.count/3,sourceIndexCount:original.geometry.index.count,primaryPhysicalRowsExactOrderAgainstH18:true,priorEastWestExactPrimaryRows:priorEastWestExact,returnInstanceCount:returns.length,eligiblePhysicalIdentitiesExactAgainstH18:true,selectedCurrentIndices:selected,attributeParity:parity,originalDrawContract:meshContract(original),newSourcePavement:{worldExtent:WATERFRONT,width:map.image.width,height:map.image.height,bytes:mb.length,sha256:sha(bytes(mb)),nonzeroChannels:nz,channelSums:sums,exactIndependentBake:true,sharedLotsNotMutated:true,magFilter:map.magFilter,minFilter:map.minFilter}});
+ registers.push(rec);for(const m of [original,defaultOriginal,candidate,optout]){m.geometry.dispose();m.material.dispose();}map.dispose();map2.dispose();
+}
+const z=gzipSync(JSON.stringify(registers),{level:9});writeFileSync(join(p,'a18eb080-native-stock-register.json.gz'),z);
+writeFileSync(join(p,'cpu-parity-receipt.json'),JSON.stringify({sourcePin:commit,scope:'CPU-only exact current stock register and candidate rebase, same authoritative waterfront arrays, stock default/explicit, new current iReturn and exact candidate opt-in/default, independently rejoined per-tier identities and original pavement bakes; CPU only',nativeRegisterSHA:sha(z),priorNativeRegisterSHA:sha(readFileSync(process.argv[4])),result},null,2)+'\n');
+console.log(result.map(r=>({tier:r.tier,parts:r.sourceInstanceCount,returns:r.returnInstanceCount,priorEastWestExact:r.priorEastWestExactPrimaryRows,eligible:r.sourceEligibleCount,lots:r.sourceWaterfrontLotCount,triangles:r.sourceTriangles,pavement:r.newSourcePavement})));

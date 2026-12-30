@@ -1,0 +1,331 @@
+{
+  directNameReceipt: [
+    {
+      key: '61.00 115.60 166.91',
+      owner: '7821',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '61.67 115.60 170.86',
+      owner: '7823',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '60.93 124.60 166.93',
+      owner: '7834',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '61.59 124.60 170.88',
+      owner: '7836',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '60.05 124.47 169.16',
+      owner: '7837',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '62.14 115.60 174.42',
+      owner: '7906',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '62.58 115.60 178.13',
+      owner: '7908',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '62.06 124.60 174.43',
+      owner: '7919',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '62.50 124.60 178.14',
+      owner: '7921',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '61.06 124.47 176.49',
+      owner: '7922',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '61.41 124.47 180.04',
+      owner: '7923',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '62.86 115.60 181.65',
+      owner: '7991',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '62.79 124.60 181.65',
+      owner: '8004',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '63.13 124.60 185.28',
+      owner: '8006',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '61.98 124.47 187.11',
+      owner: '8008',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-154.52 316.05 -78.48',
+      owner: '20700',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-147.45 328.30 -90.29',
+      owner: '20695',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-154.42 328.30 -78.46',
+      owner: '20701',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '240.85 414.75 -87.28',
+      owner: '22504',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '31.00 256.30 213.40',
+      owner: '3425',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '63.59 124.60 192.38',
+      owner: '8091',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '62.98 115.47 201.20',
+      owner: '8165',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '63.72 124.60 195.87',
+      owner: '8174',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '63.94 124.60 199.46',
+      owner: '8176',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '63.23 115.47 208.25',
+      owner: '8270',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.17 93.10 199.45',
+      owner: '8133',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.09 105.10 199.45',
+      owner: '8148',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.02 115.60 199.45',
+      owner: '8163',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.17 105.10 202.95',
+      owner: '8244',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.40 105.10 210.09',
+      owner: '8245',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.36 105.10 206.52',
+      owner: '8248',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.10 115.60 202.96',
+      owner: '8264',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.02 124.60 202.96',
+      owner: '8282',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.25 124.60 210.10',
+      owner: '8283',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '64.21 124.60 206.52',
+      owner: '8286',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-144.44 328.30 -214.80',
+      owner: '20651',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-217.11 408.08 -187.78',
+      owner: '45145',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-217.11 425.00 -187.78',
+      owner: '45146',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-217.11 441.67 -187.78',
+      owner: '45147',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-216.99 408.08 -183.18',
+      owner: '45153',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-216.99 425.00 -183.18',
+      owner: '45154',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-216.99 441.67 -183.18',
+      owner: '45155',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-223.22 441.67 -182.84',
+      owner: '45159',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-216.76 408.08 -176.78',
+      owner: '45161',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-216.76 425.00 -176.78',
+      owner: '45162',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-216.76 441.67 -176.78',
+      owner: '45163',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-217.95 424.58 -185.43',
+      owner: '45368',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-218.24 441.24 -185.41',
+      owner: '45377',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '242.42 345.25 112.35',
+      owner: '22492',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-158.65 338.85 -175.66',
+      owner: '20716',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '54.62 341.00 -54.60',
+      owner: '19474',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-133.54 342.50 -67.40',
+      owner: '19485',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-149.90 328.30 -84.41',
+      owner: '20698',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-162.66 338.85 -92.75',
+      owner: '20730',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-124.65 341.00 -67.40',
+      owner: '19486',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-69.55 341.00 -67.40',
+      owner: '19491',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '129.13 344.00 -67.40',
+      owner: '19501',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '239.28 405.75 -76.96',
+      owner: '22502',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '214.25 272.11 72.25',
+      owner: '22431',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-145.98 328.30 -226.66',
+      owner: '20645',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '-145.13 328.30 -220.75',
+      owner: '20648',
+      allCurrentNativePiecesWithKey: [Array]
+    },
+    {
+      key: '210.87 344.75 -68.17',
+      owner: '22484',
+      allCurrentNativePiecesWithKey: [Array]
+    }
+  ],
+  pin: '76438c94347052e73e1384f053cf29a1f3a42646',
+  ownersExpected: 62,
+  matchedOwners: 62,
+  fronts: 228,
+  rawBays: 2084,
+  clippedBays: 2084,
+  actualHoles: 1220,
+  actualClosed: 1174,
+  cutBands: 0,
+  hungFixtures: 1037,
+  walk: 70,
+  nativeFrontBlob: 'df3b6a8fbfb0a56bdd1ccdddf0155b511fb3aa98',
+  cutBlob: '953aff2e5f49911502e6531cf8982d096f8c654a',
+  sourceBlobHashes: 629,
+  scope: 'Current packed CityFronts archive and real current Passages clipped bays; raw/clip aperture, fixture and walk union supplied; not display screenshots.'
+}
+(node:6) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
