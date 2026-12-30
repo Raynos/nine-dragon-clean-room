@@ -1,6 +1,8 @@
 // A head made beforehand in a worker (src/yard/parts.ts) is the one create() would have made.
 import { describe, expect, it } from 'vitest';
 import { CREW, HO } from '../../src/foes/clips/crew';
+import { Few } from '../../src/faces/few';
+import { LEAST, TURNS } from '../../src/faces/own';
 import { create, type Hero } from '../../src/hero/hero';
 import { HIM } from '../../src/hero/him';
 import type { Tier } from '../../src/hero/params';
@@ -45,6 +47,25 @@ describe('a head made beforehand', () => {
     expect(cached.head.geo.pos.byteLength).toBe(0);
     expect(received.head.geo).toEqual(small(raw.head.geo));
     expect(received.head.shade).toEqual(raw.head.shade && small(raw.head.shade));
+  });
+  it('transfers only the points of a face that move and reconstructs all their deltas', async () => {
+    const t = new Tailoring(), order = orderOf(HIM, 'heroPhone');
+    const raw = (await t.make(order)).head, compact = (await t.make(order, true)).head;
+    const dense = [...raw.morphs, ...raw.normals!], sparse = [...compact.morphs, ...compact.normals!];
+    const transfer = sparse.flatMap(move => [move.at.buffer, move.by.buffer]);
+    expect(transfer.reduce((sum, b) => sum + b.byteLength, 0)).toBeLessThan(dense.reduce((sum, a) => sum + a.byteLength, 0) / 2);
+    const received = structuredClone(sparse, { transfer });
+    expect(received.length).toBe(dense.length);
+    const read = (m: Few) => {
+      const out: number[] = [];
+      m.each((i, x, y, z) => out.push(i, x, y, z));
+      return out;
+    };
+    received.forEach((move, k) => {
+      const expected = new Few(dense[k]!, k < raw.morphs.length ? LEAST : TURNS), actual = new Few(move);
+      expect(actual.count).toBe(expected.count);
+      expect(read(actual)).toEqual(read(expected));
+    });
   });
   it('restores independent writable geometry for two wearers of a cached head', () => {
     const { head } = tailor(orderOf(CREW[0], 'npc')), cut = small(head.geo);

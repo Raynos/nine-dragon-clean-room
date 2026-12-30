@@ -1,22 +1,14 @@
 // One move of a face as a table for three: most points of a head stay where they are, and only the others are kept. three reads it corner by corner when it
 // packs a face's moves into a picture for the graphics chip, and once more if the shape was given back and is drawn again.
 import * as THREE from 'three/webgpu';
+import { deltas, type Deltas } from './deltas';
 
 export class Few extends THREE.BufferAttribute {
   private readonly at: Uint16Array; private last = 0;
   /** `all`: x, y, z of every point. Hair can read the move straight from the skin at each root. */
-  constructor(all: Float32Array, least = 0, roots?: Uint16Array) {
-    const count = roots?.length ?? all.length / 3, at: number[] = [];
-    for (let i = 0; i < count; i++) {
-      const p = (roots ? roots[i]! : i) * 3;
-      if (Math.abs(all[p]!) > least || Math.abs(all[p + 1]!) > least || Math.abs(all[p + 2]!) > least) at.push(i);
-    }
-    const by = new Float32Array(at.length * 3);
-    for (let k = 0; k < at.length; k++) {
-      const i = at[k]!, p = (roots ? roots[i]! : i) * 3;
-      by[k * 3] = all[p]!; by[k * 3 + 1] = all[p + 1]!; by[k * 3 + 2] = all[p + 2]!;
-    }
-    super(by, 3); this.at = Uint16Array.from(at); (this as { count: number }).count = count;
+  constructor(all: Float32Array | Deltas, least = 0, roots?: Uint16Array) {
+    const { count, at, by } = 'by' in all ? all : deltas(all, least, roots);
+    super(by, 3); this.at = at; (this as { count: number }).count = count;
   }
   private of(i: number, axis: number): number {
     const { at } = this; let k = this.last;

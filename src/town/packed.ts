@@ -2,6 +2,7 @@
 // number, which is what the graphics card gets. Send these arrays straight
 // out of the tailor instead of cloning thousands of boxed numbers first.
 import type { Made } from './tailor';
+import { deltas, LEAST, TURNS } from '../faces/deltas';
 
 type Values = Float32Array<ArrayBuffer> | Int32Array<ArrayBuffer>;
 type Columns<T, V> = { [K in keyof T]: V };
@@ -21,6 +22,8 @@ export const large = <T extends Record<string, Values>>(g: T): Columns<T, number
 
 export function packed(m: Made) {
   const { head } = m;
-  return { ...m, head: { ...head, geo: small(head.geo), shade: head.shade && small(head.shade) } };
+  const morphs = head.morphs.map(a => deltas(a, LEAST));
+  const normals = head.normals ? head.normals.map(a => deltas(a, TURNS)) : null;
+  return { ...m, head: { ...head, geo: small(head.geo), shade: head.shade && small(head.shade), morphs, normals } };
 }
 export type Packed = ReturnType<typeof packed>;

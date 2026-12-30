@@ -9,10 +9,13 @@ scope.onmessage = async ({ data }) => {
   if (data.heads) await fetchHeads(data.heads);
   if (!('key' in data)) return;
   const m = await prepared(data), f = m.figure;
-  const morphs = [...m.head.morphs, ...(m.head.normals ?? [])];
-  const give: Transferable[] = [...(m.face ? [m.face] : []), ...morphs.map((x) => x.buffer as ArrayBuffer), ...(f ? [f.pic.buffer as ArrayBuffer, f.index.buffer as ArrayBuffer, ...Object.values(f.parts).map((x) => x.buffer as ArrayBuffer)] : [])];
-  if (!data.cached) return scope.postMessage(m, give);
+  const give: Transferable[] = [...(m.face ? [m.face] : []), ...(f ? [f.pic.buffer as ArrayBuffer, f.index.buffer as ArrayBuffer, ...Object.values(f.parts).map((x) => x.buffer as ArrayBuffer)] : [])];
+  if (!data.cached) {
+    for (const a of [...m.head.morphs, ...(m.head.normals ?? [])]) give.push(a.buffer as ArrayBuffer);
+    return scope.postMessage(m, give);
+  }
   const out = packed(m);
+  for (const a of [...out.head.morphs, ...(out.head.normals ?? [])]) give.push(a.at.buffer, a.by.buffer);
   for (const g of [out.head.geo, out.head.shade]) if (g) for (const v of Object.values(g)) give.push(v.buffer);
   scope.postMessage(out, give);
 };

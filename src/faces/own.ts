@@ -3,6 +3,7 @@
 // The moves of a face come the same way, from one picture for each shape: three's own are tied to one shape for good.
 import * as THREE from 'three/webgpu';
 import { Few } from './few';
+import { LEAST, TURNS } from './deltas';
 import { t, type N } from './tsl';
 import type { Head } from './file';
 import type { Look } from './person';
@@ -37,7 +38,7 @@ export interface Moves { /** made anew if the shape was given back and is drawn 
 /** points in a row of the picture, and what a half float counts up to exactly, with room */
 const WIDE = 512, STEP = 1024;
 /** less than this nobody sees: a hundredth of a millimetre, and a twentieth of a degree of a normal's turn */
-export const LEAST = 1e-5, TURNS = 1e-3;
+export { LEAST, TURNS };
 interface Listed { data: Uint16Array<ArrayBuffer>; high: number; count: number }
 /** All moves of a shape as one list, point by point: first for every point where its own begin and how many there are, then those, each two texels: how far the point goes and by which move, and how its
  *  normal turns. A point of the chin knows two or three of the twenty, one at the back of the head none. (As twenty whole tables side by side, nearly all of it zeros, they were 80 MB of a phone's graphics
