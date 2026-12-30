@@ -74,6 +74,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
     },
     lens(dt): Lens | null {
       if (!scenes.main) return null;
+      scenes.shakes = g.cam.shakes;
       const l = scenes.lens(dt * scenes.pace, g.camera.aspect, at(0)); return { eye: l.eye, look: l.look, roll: l.roll, fov: l.fov, near: l.near, hero: false };
     },
     skip() { if (scenes.main) scenes.stop('skip'); refused = null; },

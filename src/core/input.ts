@@ -13,6 +13,7 @@ const DOES: Partial<Record<Deed, Action>> = { jump: 'jump', dodge: 'dodge', parr
   nextRanged: 'nextRanged', reload: 'reload', rise: 'rise', reversal: 'reversal', sweep: 'sweep', ultimate: 'ultimate',
   map: 'map', bag: 'bag', character: 'character', log: 'log', pause: 'menu',
 };
+const MOUSE = .0023, TOUCH = .0052;
 
 /** How far a drag of (dx, dy) CSS pixels turns the camera (rad): slow drags are precise, fast flicks turn far. */
 export function touchTurn(dx: number, dy: number, sens: number): { x: number; y: number } {
@@ -49,14 +50,22 @@ export class Input {
   rangedMode = false;
   /** Menu, focus and layout changes cancel a draw, even between two ticks. */
   releases = 0;
-  mouseSens = 0.0023;
-  touchSens = 0.0052;
+  mouseSens = MOUSE;
+  touchSens = TOUCH;
+  private padSens = 1;
   invertY = false;
   /** which key does what; `setKeys` changes it */
   private bound: Keys = USUAL;
   private byKey = new Map<string, Action>();
   onAnyInput?: () => void;
   onLetGo?: () => void;
+
+  /** The settings sheet also calls this when only the volume changed.
+   * Keep held buttons unless their bindings really changed. */
+  controls({ keys, turn, invert }: { keys: Keys; turn: number; invert: boolean }): void {
+    if ((Object.keys(this.bound) as Deed[]).some((k) => this.bound[k] !== keys[k])) this.setKeys(keys);
+    this.mouseSens = MOUSE * turn; this.touchSens = TOUCH * turn; this.padSens = turn; this.invertY = invert;
+  }
 
   setKeys(keys: Keys): void {
     this.letGo();
@@ -261,7 +270,7 @@ export class Input {
       const rx = p.axes[2] ?? 0, ry = p.axes[3] ?? 0;
       if (!this.blocked && !document.hidden) {
         if (Math.hypot(ax, ay) > 0.18) { x = ax; y = -ay; this.device = 'gamepad'; }
-        if (Math.hypot(rx, ry) > 0.14) { this.lookX += rx * 0.045; this.lookY += ry * 0.035; this.device = 'gamepad'; }
+        if (Math.hypot(rx, ry) > 0.14) { this.lookX += rx * 0.045 * this.padSens; this.lookY += ry * 0.035 * this.padSens; this.device = 'gamepad'; }
       }
       for (let bi = 0; bi < p.buttons.length; bi++) {
         const d = !!p.buttons[bi]?.pressed;

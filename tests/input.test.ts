@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Input } from '../src/core/input';
+import { USUAL } from '../src/core/keys';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -20,6 +21,28 @@ function harness() {
 }
 
 describe('ownership of physical controls', () => {
+  it('uses the chosen keys and look settings on mouse, touch and gamepad without scaling twice', () => {
+    const { input, key, event, win, lock, pad } = harness();
+    const controls = { keys: { ...USUAL, forward: 'KeyB' }, turn: .5, invert: true };
+    const turn = { x: 0, y: 0 };
+    input.controls(controls);
+    key('KeyW', true); input.update(1);
+    expect(input.move.y).toBe(0);
+    key('KeyB', true); input.controls(controls); input.update(2);
+    expect(input.move.y).toBe(1);
+    lock(true); event(win, 'mousemove', { movementX: 10, movementY: 20 }); input.consumeLook(turn);
+    expect(turn.x).toBeCloseTo(.0115);
+    expect(turn.y).toBeCloseTo(-.023);
+    input.addTouchLook(0, 10); input.consumeLook(turn);
+    expect(turn.y).toBeCloseTo(-.0052 * .5 * 10 * (.75 + .35));
+    pad.axes[2] = .8; pad.axes[3] = .6; input.update(3); input.consumeLook(turn);
+    expect(turn.x).toBeCloseTo(.8 * .045 * .5);
+    expect(turn.y).toBeCloseTo(-.6 * .035 * .5);
+    controls.keys.forward = 'KeyN'; input.controls(controls); input.update(4);
+    expect(input.move.y).toBe(0);
+    key('KeyN', true); input.update(5);
+    expect(input.move.y).toBe(1);
+  });
   it('counts a phone as one before the first tap, so that nobody tells it a key', () => {
     expect(harness().input.device).toBe('desktop');
     vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(pointer: coarse)' })); const { input, key } = harness(); expect(input.device).toBe('touch');

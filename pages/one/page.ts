@@ -141,6 +141,7 @@ async function boot(): Promise<void> {
   }
   // (the title stands over the first picture while the place of the city he was in last loads behind it: Play sets him down there, whatever mission he was in)
   const city = new City(shelf), visit = new Visit(city, shelf), keeper = new Keeper(visit), input = new Input(canvas), done = (id: string): boolean => visit.quests.done(id);
+  onSettings((s) => input.controls(s));
   // (a side story waits for no mission that isn't played in the city yet: it opens at that mission's level)
   const from = fromOf(q); visit.quests.elsewhere = (id) => /^m\d+$/.test(id) && !INSIDE.includes(id) && id !== from?.quest;
   // (any beat from a save of its own, for whoever builds it: src/zone/stories/from.ts. It is written down and goes out of the address: opened again, the page goes on as a player's does)
@@ -372,6 +373,7 @@ async function boot(): Promise<void> {
 
   const tick = (): void => {
     time += M.tick; input.update(time);
+    if (game) game.cam.shakes = settings.shake;
     const trial = drill();
     if (trial) { if (live()) trial.tick(M.tick); return; }
     const ends = drift.end === undefined ? Infinity : Math.max(0.15, (drift.end - drift.gone) / 20); drift.speed += Math.max(-2.2 * M.tick, Math.min(1.2 * M.tick, Math.min(drift.to, ends) - drift.speed)); drift.gone += drift.speed * M.tick;
