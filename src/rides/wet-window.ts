@@ -6,28 +6,35 @@ import { abs, clamp, float, floor, fract, hash, length, max, mix, sin, smoothste
 import type { CableAir } from './cable-look';
 
 /** No need to interrupt the render pass to copy the frame if the whole
- * car is beyond refraction range. A false result lets the next (nearer)
- * window have its turn in the same render. All panes share this one view. */
+ * car is beyond refraction range. All near panes share one view. */
 export const REFRACT_RANGE = 5;
 export class PaneView extends THREE.ViewportTextureNode {
   private readonly eye = new THREE.Vector3();
   private readonly bounds = new THREE.Sphere();
+  // Transparent draws go from far to near. If the first car samples the
+  // placeholder, resizing that very texture at the second car destroys
+  // a binding still in the command buffer. Keep the tiny one alive.
+  private readonly distant = new THREE.FramebufferTexture(1, 1);
   constructor(at?: THREE.Node, private readonly pixels = new THREE.FramebufferTexture(1, 1)) {
     super(at, null, pixels);
     pixels.magFilter = pixels.minFilter = THREE.LinearFilter;
   }
   override getTextureForReference(): THREE.FramebufferTexture { return this.pixels; }
-  override updateBefore(frame: THREE.NodeFrame): boolean | undefined {
+  override updateReference(frame: THREE.NodeFrame): THREE.FramebufferTexture {
     const mesh = frame.object as THREE.Mesh | null;
     if (frame.camera && mesh?.geometry) {
       if (!mesh.geometry.boundingSphere) mesh.geometry.computeBoundingSphere();
       this.bounds.copy(mesh.geometry.boundingSphere!).applyMatrix4(mesh.matrixWorld);
       this.eye.setFromMatrixPosition(frame.camera.matrixWorld);
-      if (this.bounds.distanceToPoint(this.eye) > REFRACT_RANGE) return false;
+      if (this.bounds.distanceToPoint(this.eye) > REFRACT_RANGE) return this.value = this.distant;
     }
+    return this.value = this.pixels;
+  }
+  override updateBefore(frame: THREE.NodeFrame): boolean | undefined {
+    if (this.value === this.distant) return;
     return super.updateBefore(frame);
   }
-  override dispose(): void { this.pixels.dispose(); super.dispose(); }
+  override dispose(): void { this.distant.dispose(); this.pixels.dispose(); super.dispose(); }
 }
 
 /** A 51 cm repeat. RG contain the signed slope of a cap and B its coverage.

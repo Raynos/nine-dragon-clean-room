@@ -21,16 +21,34 @@ it('copies one view for nearby windows and never for a distant car drawn first',
   frame.object = far;
   frame.updateBeforeNode(pane);
   expect(copies).toBe(0);
+  const idle = pane.value;
+  const version = idle.version;
   frame.object = near;
   frame.updateBeforeNode(pane);
+  const live = pane.value;
+  // The far car already refers to idle in this command buffer. Resizing
+  // its texture on the first close window would invalidate the whole pass.
+  expect(live === idle).toBe(false);
+  expect(idle.version).toBe(version);
+  expect(idle.image).toMatchObject({ width: 1, height: 1 });
+  expect(live.image).toMatchObject({ width: 900, height: 576 });
+  frame.object = far;
   frame.updateBeforeNode(pane);
+  expect(pane.value === idle).toBe(true);
+  frame.object = near;
+  frame.updateBeforeNode(pane);
+  expect(pane.value === live).toBe(true);
   expect(copies).toBe(1);
   eye.position.set(0, 1, 9);
   eye.updateMatrixWorld();
   frame.renderId++;
   frame.updateBeforeNode(pane);
   expect(copies).toBe(1);
+  const released: string[] = [];
+  idle.addEventListener('dispose', () => released.push('idle'));
+  live.addEventListener('dispose', () => released.push('live'));
   pane.dispose();
+  expect(released.sort()).toEqual(['idle', 'live']);
 });
 
 it('contains a sparse field of pinned drops, with both lit and shadowed edges', () => {
