@@ -180,7 +180,7 @@ export const BODY_TINT = 0.76;
  * equally bright). A body that has it says so: `userData.tone` of its skin mesh */
 export const BARE_TONE: readonly [number, number, number] = [1, 0.9, 0.79];
 
-export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
+export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin, glove?: readonly number[] | null) {
   const rig = B.rig, sx = SX[side], hb = rig.id['hand' + side], hq = rig.restQ[hb], hp = rig.restPos[hb];
   const hs = rig.m.hand / 0.189, tone = B.skinTone;
   const m0 = g.mark();
@@ -193,16 +193,37 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
     [0.03, 0.039, 0.0165, 0.023, 0.0045, 2.4], [0.055, 0.043, 0.0145, 0.021, 0.002, 2.5], [0.078, 0.042, 0.0125, 0.0155, -0.0005, 2.5],
     [0.092, 0.041, 0.0105, 0.012, -0.001, 2.5], [0.101, 0.0385, 0.0085, 0.009, -0.001, 2.4], [0.107, 0.033, 0.004, 0.0045, -0.001, 2.2]];
   const tint = (o: number[], k = 1, red = 0) => { o[0] = tone[0] * BODY_TINT * k; o[1] = tone[1] * BODY_TINT * k * (1 - 0.1 * red); o[2] = tone[2] * BODY_TINT * k * (1 - 0.14 * red); };
+  // Black hide wears pale over the knuckles and the gripping pads. The
+  // turn-ins stay dark. Keep the wear tied to the hand through every curl.
+  const hide = mat === MAT.leather && glove ? glove : null;
+  const dark = hide ? 1 - ss(.005, .095, hide[0] * .21 + hide[1] * .72 + hide[2] * .07) : 0;
+  const leather = (o: number[], worn: number, fold: number) => {
+    const rub = Math.min(1, worn), own = 1 - fold * .38;
+    const scuff = (.014 + .051 * rub) * dark;
+    o[0] = (hide![0] + scuff * 1.07) * own;
+    o[1] = (hide![1] + scuff) * own;
+    o[2] = (hide![2] + scuff * .88) * own;
+    o[3] = 1 - .36 * fold;
+  };
+  // Use the same two lines of thread and metric pitch as the coat seams.
+  const line = hide ? (_p: Vector3, out: number[], ring: Ring, a: number) => {
+    out[0] = 2.8 + Math.sin(a) * .98; out[1] = ring.v / .005;
+  } : undefined;
   const rings: Ring[] = pr.map((r) => ({
     c: new Vector3(r[4] * sx, r[0], 0).multiplyScalar(hs).applyQuaternion(hq).add(hp), q: hq, rx: r[1] * hs, rz: r[2] * hs, rzb: r[3] * hs, n: r[5], v: r[0] * hs,
   }));
   // back of the hand darker with tendons and veins, palm paler
-  g.tube(rings, nuP, { mat, skin: (r, _i, _a, _p, o) => {
+  g.tube(rings, nuP, { mat, uv1: line, skin: (r, _i, _a, _p, o) => {
     B.limbSkin('arm', side, 2, o);
     o.mix(hb, ss(0, 0.018 * hs, r.v!));
   },
     col: (r, _i, a, o) => {
       const y = r.v! / hs, back = ss(-0.2, 0.5, Math.cos(a)), tendon = back * ss(0.03, 0.08, y) * Math.pow(Math.abs(Math.sin(a * 4.5)), 3);
+      if (hide) {
+        const grip = (1 - back) * ss(.02, .065, y);
+        leather(o, grip * .55 + back * ss(.04, .095, y) * .36, tendon * .7);
+        return;
+      }
       tint(o, lerp(1, lerp(1.1, 0.94, back) * (1 - 0.1 * tendon), ss(0, 0.02, y)), 0.25 * back * ss(0, 0.02, y));
       o[3] = 1 - 0.3 * tendon;
     },
@@ -232,7 +253,7 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
       const knob = 1 + 0.11 * (Math.exp(-Math.pow((t - L[0]) / (0.004 * hs), 2)) + Math.exp(-Math.pow((t - L[0] - L[1]) / (0.004 * hs), 2)));
       // in the palm the root is fatter than the finger, so neighbours meet in a web
       const root = f === 0 ? lerp(0.35, 1, ss(-0.018 * hs, 0.007 * hs, t)) : 1 + 0.14 * ss(0.004 * hs, -0.012 * hs, t);
-      const r = r0 * lerp(1.04, 0.86, u) * tip * knob * root;
+      const r = (r0 * lerp(1.04, 0.86, u) * knob + (hide ? .001 * hs : 0)) * tip * root;
       // The thumb grows out of the heel of the hand. Its first bone runs
       // inside the thenar pad. Only its two smaller segments are free.
       const pad = f === 0 ? ss(0.051 * hs, 0.003 * hs, t) : 0;
@@ -244,7 +265,7 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
     g.tube(fr, nuF, {
       mat,
       // Distance from a nail tip in distal phalanges, and how far around it.
-      uv1: mat === MAT.skin ? (_p, out, ring, a) => { out[0] = -2 - Math.cos(a); out[1] = (total - ring.s!) / L[2]; } : undefined,
+      uv1: mat === MAT.skin ? (_p, out, ring, a) => { out[0] = -2 - Math.cos(a); out[1] = (total - ring.s!) / L[2]; } : line,
       skin: (r, _i, _a, _p, o) => {
         const t = r.s!, w = 0.005 * hs;
         const a = ss(L[0] - w, L[0] + w, t), b = ss(L[0] + L[1] - w, L[0] + L[1] + w, t);
@@ -264,6 +285,11 @@ export function buildHand(g: Geo, B: Body, side: Side, mat: number = MAT.skin) {
         const nail = ss(total - L[2] * 0.62, total - L[2] * 0.5, r.s!) * ss(0.41, 0.76, Math.cos(a));
         const kn = (Math.exp(-Math.pow((r.s! - L[0]) / (0.005 * hs), 2)) + Math.exp(-Math.pow((r.s! - L[0] - L[1]) / (0.004 * hs), 2)) + Math.exp(-Math.pow(r.s! / (0.006 * hs), 2))) * ss(0.2, 0.8, Math.cos(a));
         const crease = (Math.exp(-Math.pow((r.s! - L[0]) / (0.0022 * hs), 2)) + Math.exp(-Math.pow((r.s! - L[0] - L[1]) / (0.002 * hs), 2))) * ss(0.3, -0.5, Math.cos(a));
+        if (hide) {
+          const pad = ss(.35, -.45, Math.cos(a)) * ss(.005 * hs, total, r.s!);
+          leather(o, kn * .82 + pad * .91 + nail * .44, crease);
+          return;
+        }
         const edge = nail * ss(total - r0 * 0.5, total - r0 * 0.17, r.s!);
         tint(o, (1 + 0.34 * nail + 0.28 * edge) * (1 - 0.14 * kn) * (1 - 0.38 * crease) * lerp(1.09, 0.94, ss(-0.3, 0.4, Math.cos(a))),
           1.16 * kn * (1 - nail) + 0.69 * nail - 0.95 * edge); o[3] = 1 - 0.29 * nail - 0.3 * kn - 0.42 * crease;

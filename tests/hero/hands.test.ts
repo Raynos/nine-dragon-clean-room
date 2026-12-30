@@ -1,7 +1,7 @@
 import { Vector3 } from 'three/webgpu';
 import { describe, expect, it } from 'vitest';
 import { buildHand, buildLimb, makeBody } from '../../src/hero/body';
-import { Geo } from '../../src/hero/geo';
+import { Geo, MAT } from '../../src/hero/geo';
 import { create } from '../../src/hero/hero';
 import { HIM } from '../../src/hero/him';
 import { idleState } from '../../src/hero/state';
@@ -9,6 +9,27 @@ import { resolveParams, TIERS } from '../../src/hero/params';
 import { buildRig, fingerRest, HAND } from '../../src/hero/skeleton';
 
 describe('hand anatomy', () => {
+  it('cuts and rubs a leather glove independently of skin tone while keeping the grip and wrist', () => {
+    const make = (skin: number, dye: number) => {
+      const p = resolveParams({ height: 1.68, skin, age: 18 }), body = makeBody(buildRig(p, .032, false), p, .5);
+      const bare = new Geo(), leather = new Geo();
+      buildHand(bare, body, 'L');
+      buildHand(leather, body, 'L', MAT.leather, [dye, dye, dye]);
+      expect(leather.sw).toEqual(bare.sw); expect(leather.si).toEqual(bare.si);
+      expect(leather.pos.slice(0, 24)).toEqual(bare.pos.slice(0, 24));
+      expect(leather.uv1.some((n, i) => !(i % 2) && n > 3.4)).toBe(true);
+      expect(bare.uv1.some((n, i) => !(i % 2) && n > 1)).toBe(false);
+      return leather.col.filter((_, i) => i % 4 === 1);
+    };
+    const black = make(.12, .006);
+    expect(black).toEqual(make(.82, .006));
+    expect(Math.max(...black)).toBeGreaterThan(.045);
+    expect(Math.min(...black)).toBeLessThan(.023);
+    expect(Math.max(...black)).toBeLessThan(.12);
+    const pale = make(.5, .69);
+    expect(Math.max(...pale)).toBeGreaterThan(.6);
+    expect(Math.max(...pale)).toBeLessThan(1);
+  });
   for (const tier of ['heroPhone', 'npc'] as const) it(`${tier} pinches the edge of the ticket between thumb and index`, () => {
     const actor = create(HIM.params, HIM.seed, tier), st = idleState(), rig = actor.rig;
     const edge = new Vector3(-.13, .88, .42);
