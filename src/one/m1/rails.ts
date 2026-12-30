@@ -9,12 +9,12 @@ import type { Vec } from '../../core/hook';
 import { G_EDGE, groups, type Physics } from '../../core/physics';
 import { Shape, type V3 } from '../../look/parts/shape';
 import { M } from '../../metrics';
-import { CABLE_CAR, HANDRAIL } from '../../move/cars';
+import { CABLE_CAR, END_CHAIN, HANDRAIL, linkHeight } from '../../move/cars';
 import { PAINTS, type CableLook } from '../../rides/cable-look';
 
 const { hx, hz, roof } = CABLE_CAR;
 /** m: how high it is, and how far in from the roof's edge; the leaf, from where to where along the car (on the far side the same, turned round); s it takes to fold; and the open middle of both ends, where chains hang (half, m) */
-export const RAIL = { ...HANDRAIL, leaf: [.95, 3.95], folds: .45, chains: 1.75 } as const;
+export const RAIL = { ...HANDRAIL, leaf: [.95, 3.95], folds: .45, chains: END_CHAIN.half } as const;
 const X = hx - RAIL.in, Z = hz - RAIL.in, CUT = .42, [L0, L1] = RAIL.leaf;
 /** a side of it: its middle, half its length and height, and which way the drop is. `leaf`: only while that one stands up */
 interface Side { x: number; z: number; hx: number; hz: number; nx: number; nz: number; leaf?: 0 | 1 }
@@ -24,7 +24,7 @@ export const SIDES: readonly Side[] = [along(1, -Z, L0), along(1, L0, L1, 0), al
 
 /** pipes from post to post, on the floor of the shape */
 function pipes(s: Shape, line: readonly V3[], posts: readonly V3[]): void { for (const h of [.56, RAIL.high]) s.tube(line.map(([x, , z]): V3 => [x, h, z]), RAIL.tube, PAINTS.red, 8, true); for (const [x, , z] of posts) { s.tube([[x, 0, z], [x, RAIL.high, z]], .024, PAINTS.red, 7, true); s.box([x - .05, 0, z - .05], [x + .05, .014, z + .05], PAINTS.iron, { bevel: .004 }); } }
-function chain(s: Shape, z: number, h: number): void { const n = 46, at = (i: number): V3 => { const u = i / n * 2 - 1; return [u * RAIL.chains, h - .13 * (1 - u * u), z]; }; for (let i = 0; i < n; i++) { const [x, y] = at(i + .5), a = i % 2 ? .014 : .005, b = i % 2 ? .005 : .014; s.box([x - .042, y - a, z - b], [x + .042, y + a, z + b], PAINTS.bright, { bevel: .003 }); } }
+function chain(s: Shape, z: number, h: number): void { const n = 46, at = (i: number): V3 => { const x = (i / n * 2 - 1) * RAIL.chains; return [x, linkHeight(x, h), z]; }; for (let i = 0; i < n; i++) { const [x, y] = at(i + .5), a = i % 2 ? .014 : .005, b = i % 2 ? .005 : .014; s.box([x - .042, y - a, z - b], [x + .042, y + a, z + b], PAINTS.bright, { bevel: .003 }); } }
 
 export class Rails {
   readonly group = new THREE.Group(); private readonly leaves = [new THREE.Group(), new THREE.Group()] as const; private readonly body: RAPIER.RigidBody; private readonly sides: { s: Side; c: RAPIER.Collider; on: boolean }[]; /** each leaf: 0 it stands, 1 it hangs folded over the edge */ private readonly folded: [number, number] = [0, 0]; /** and whether it is to be folded */ readonly open: [boolean, boolean] = [false, false];
@@ -38,7 +38,7 @@ export class Rails {
       const to = (l: readonly V3[]): V3[] => l.map(([x, y, z]): V3 => [x * e, y, z * e]); pipes(all, to([[RAIL.chains, 0, -Z], [p, 0, -Z], [X, 0, -q], [X, 0, L0 - .06]]), to([[RAIL.chains, 0, -Z], ...post(X, [-q, -5.2, -3.4, -1.6, -.3, L0 - .06])]));
       pipes(all, to([[X, 0, L1 + .06], [X, 0, q], [p, 0, Z], [RAIL.chains, 0, Z]]), to([[RAIL.chains, 0, Z], ...post(X, [L1 + .06, 5.5, q])]));
     }
-    for (const z of [-Z, Z]) for (const h of [.6, 1.04]) chain(all, z, h);
+    for (const z of [-Z, Z]) for (const h of [END_CHAIN.low, END_CHAIN.top]) chain(all, z, h);
     const add = (s: Shape, to: THREE.Group): void => { const m = look.mesh(s); m.material = look.thin; to.add(m); }; add(all, this.group);
     this.leaves.forEach((g, i) => { const s = new Shape(), e = i ? -1 : 1, z = (k: number): V3 => [0, 0, e * k]; pipes(s, [z(L0 + .04), z(L1 - .04)], [z(L0 + .04), z((L0 + L1) / 2), z(L1 - .04)]); add(s, g); g.position.x = e * X; this.group.add(g); }); this.group.position.y = roof; this.group.name = 'the railing on the roof';
   }

@@ -111,6 +111,8 @@ export interface Shown {
   stance?: string;
   /** Seconds to a planned landing, then negative while his knees take it. */
   landsIn?: number;
+  /** The link he climbs over in deck coordinates, and how far over it he is. */
+  chain?: Vec & { over: number };
   /** drawn as this blow while it is in another: the same one, meant differently */
   as?: string;
   /** 0..1, how far into that */

@@ -10,7 +10,7 @@ import { fromCar, toCar, type Pose } from '../core/rides';
 import type { GangRole } from '../hero/gang';
 import { LINES, Rail, type Roof } from '../kit/lines';
 import { M } from '../metrics';
-import { HANDRAIL, PYLON } from '../move/cars';
+import { HANDRAIL, linkHeight, PYLON } from '../move/cars';
 import { Deck } from '../move/deck';
 import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
@@ -22,7 +22,7 @@ import { OWN } from './kinds';
 import { looksAt } from '../move/turns';
 import { landings, Pylon, TEN, type Post } from './m1-ten';
 import { firstJump, Lines } from './m1-view';
-import type { Grip, Mind, OwnKind } from './mind';
+import type { Grip, Mind, OwnKind, Shown } from './mind';
 
 const DT = M.tick, PI = Math.PI;
 export const ROOF = {
@@ -49,20 +49,26 @@ export const ROOF = {
 
 // ---------------------------------------------------------------- how somebody gets on to the roof
 /** where he is `t` seconds after he set out, and whether his feet are on something; null: he is there */
-type Way = (t: number) => { p: Vec; walks: boolean; /** something carries him: he stands */ rides?: boolean; landsIn?: number } | null;
+type Way = (t: number) => { p: Vec; walks: boolean; /** something carries him: he stands */ rides?: boolean; landsIn?: number; chain?: Shown['chain'] } | null;
 const mix = (a: Vec, b: Vec, k: number): Vec => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k });
 const ease = (k: number): number => k * k * (3 - 2 * k);
 /** hand over hand up the end of the car, and a step in */
 const climbs = (d: Deck, x: number, end: number): Way => {
   // From the first handhold, even while waiting his turn, he travels
   // with the car. By the third hook it can have moved half a roof length.
-  const at = (z: number, y: number): Vec => ({ x, y: d.y + y, z: end * (d.hz + z) });
-  const under = at(.38, -1.35), lip = at(.2, .05), on = at(-1, M.bodySkin);
+  const high = linkHeight(x), endAt = 1.25, peak = high + .18;
+  const release = endAt - Math.sqrt(2 * peak / M.gravityDown);
+  const chain = { x, y: d.y + high, z: end * (d.hz - HANDRAIL.in), over: 0 };
   return t => {
-    if (t >= 1.25) return null;
-    const walks = t >= .75;
-    const p = walks ? mix(lip, on, (t - .75) / .5) : mix(under, lip, ease(t / .75));
-    return { p: fromCar(d.pose, p), walks };
+    // Pull against the chain before swinging a knee over it, then let
+    // go. Only the last part is a free fall, with a real impact.
+    t = Math.min(t, endAt);
+    const across = ease(Math.max(0, (t - .6) / (endAt - .6)));
+    const up = ease(Math.min(1, Math.max(0, (t - .08) / .8)));
+    const h = peak - 2.04 * (1 - up) - .5 * M.gravityDown * Math.max(0, t - release) ** 2;
+    const p = fromCar(d.pose, { x, y: d.y + h + M.bodySkin, z: end * (d.hz + .38 - 1.38 * across) });
+    chain.over = Math.min(1, t / release);
+    return t < release ? { p, walks: false, chain } : { p, walks: false, landsIn: endAt - t };
   };
 };
 const walks = (from: Vec, to: Vec, speed: number): Way => { const all = Math.hypot(to.x - from.x, to.z - from.z) / speed; return (t) => (t < all ? { p: mix(from, to, t / all), walks: true } : null); };
@@ -154,6 +160,7 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
         return move?.() ?? false;
       }
       const at = way(t); t += DT;
+      if (own.look) own.look.chain = at?.chain;
       if (at?.landsIn !== undefined && own.look) own.look.landsIn = at.landsIn;
       if (!at || at.landsIn === 0) {
         // On the last tick the previous sample can still be a third of a
@@ -176,7 +183,7 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
       const now = at.walks && at.landsIn === undefined && f.nav instanceof Deck && f.nav.on(at.p, false, .3) ? f.nav.pose : undefined;
       const from = now && panel && now !== panel && was ? fromCar(now, toCar(panel, was)) : was ?? at.p;
       b.put(at.p); was = at.p; panel = now;
-      if (at.landsIn !== undefined) f.vel.y = (at.p.y - from.y) / DT;
+      if (at.chain || at.landsIn !== undefined) f.vel.y = (at.p.y - from.y) / DT;
       // (he strides as fast as he goes, and has his face to where he goes)
       f.vel.x = at.rides ? 0 : (at.p.x - from.x) / DT; f.vel.z = at.rides ? 0 : (at.p.z - from.z) / DT;
       f.grounded = at.walks;

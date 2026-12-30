@@ -135,7 +135,7 @@ export interface HeroState {
   /** With mode 'wallrun': straight up it, or along it with the wall on the left (1) or the right (-1). */
   wall?: { up: boolean; side: number } | null;
   /** With modes 'hang' and 'mantle': the middle of the lip in his hands, in the world, and how far over it he is, 0 to 1. */
-  lip?: (Vec3Like & { over: number }) | null;
+  lip?: (Vec3Like & { over: number; /** A rail inset this far from the wall he braces against (m). */ rail?: number }) | null;
   /** On foot, stopped at the edge of a deadly drop: weight back, an arm out. */
   teeter?: boolean;
   /** With mode 'sit': the seat's height over `pos`, metres. Omit for a chair or a bench: 0.46. */

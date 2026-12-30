@@ -5,7 +5,7 @@ import { Vector3 } from 'three/webgpu';
 import type { Fight } from '../combat/fight';
 import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
-import type { Pose } from '../core/rides';
+import { fromCar, type Pose } from '../core/rides';
 import { angDiff } from '../core/rng';
 import { Deck } from '../move/deck';
 import { draftAt } from '../move/draft';
@@ -241,6 +241,18 @@ export class FoeBody {
     // chest in mid-air and straighten his knees on the impact frame.
     st.landsIn = busy ? undefined : f.mind?.look?.landsIn;
     if (st.landsIn !== undefined && st.landsIn > -.18) st.stance = st.life = null;
+    const chain = f.mind?.look?.chain;
+    if (st.lip) { st.armed = true; st.lip = null; }
+    if (chain && f.nav instanceof Deck) {
+      const { pose } = f.nav;
+      st.armed = false;
+      // Stay in a single pose while he waits, so his hands and heels
+      // never blend back toward a free fall as he begins to pull.
+      st.mode = 'mantle';
+      st.lip = { ...fromCar(pose, chain), over: chain.over, rail: f.nav.hz - Math.abs(chain.z) };
+      st.facing = pose.yaw + (chain.z > 0 ? Math.PI : 0);
+      st.stance = st.life = null;
+    }
     st.blow = hit ? b : null; st.action = null; st.clip = null; st.face = this.mien ?? (f.awake ? FACES.fight : null);
     st.lookAt = f.awake && !lying ? { x: hero.x, y: hero.y + 1.5, z: hero.z } : null;
     if (fin) { const k = finisherOf(f.id); st.action = { name: k.foe, t: setPiece(k.hero, fin.t, fin.move.wind, fin.move.end) }; st.face = FACES.hurt; }

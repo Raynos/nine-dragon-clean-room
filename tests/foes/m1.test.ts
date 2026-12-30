@@ -361,6 +361,49 @@ it.each([1, -1])('on a departing car the climbing crew stay with end %i until al
   opening.stop();
 });
 
+it.each([[1, 60], [-1, 60], [1, 30], [-1, 30]])('the three hang on the top chain at end %i, get both boots over it and land on the moving sheet (%i Hz)', async (end, hz) => {
+  const r = await roof(4, true), d = r.deck, z = d.hz - RAIL.in, start = d.point(0, -end * 4);
+  r.hero.revive({ ...start, y: start.y + .05 }, end > 0 ? 0 : Math.PI, r.fight.fighter.maxHp);
+  const bodies: Parameters<Game['wears']>[1][] = [];
+  r.game.wears = (_, body) => { bodies.push(body); };
+  const opening = await three({ place: r.game, game: r.game, fresh: true } as unknown as Cue);
+  const node = new THREE.Vector3(), top = (x: number) => d.y + 1.04 - .13 * (1 - (x / 1.75) ** 2);
+  const near = (part: THREE.Object3D) => {
+    const p = toCar(d.pose, part.getWorldPosition(node));
+    p.z *= end;
+    return p;
+  };
+  const actors = bodies.map(b => ({
+    hands: ['L', 'R'].map(s => b.group.getObjectByName('socket:grip' + s)!),
+    boots: ['L', 'R'].map(s => b.group.getObjectByName('toe' + s)!),
+  }));
+  const held = [0, 0, 0], crossed = new Map<THREE.Object3D, number>();
+  const prev = new Map<THREE.Object3D, ReturnType<typeof near>>();
+  for (let t = 0; t < 3.65; t += M.tick) {
+    r.ring.tick();
+    opening.tick(M.tick);
+    if (hz === 30 && Math.round(t / M.tick) % 2) continue;
+    for (const [i, { hands, boots }] of actors.entries()) {
+      bodies[i].draw(1 / hz, r.hero.pos);
+      if (hands.every(o => { const p = near(o); return Math.hypot(p.y - top(p.x), p.z - z) < .1; })) held[i]++;
+      for (const toe of boots) {
+        const old = prev.get(toe), here = near(toe);
+        if (!crossed.has(toe) && old && old.z >= z && here.z < z) {
+          const k = (old.z - z) / (old.z - here.z);
+          crossed.set(toe, old.y + (here.y - old.y) * k - top(here.x));
+        }
+        prev.set(toe, here);
+      }
+    }
+  }
+  if (process.env.SAY) console.log({ held, crossed: [...crossed.values()] });
+  expect(Math.min(...held) / hz).toBeGreaterThan(.15);
+  expect(crossed.size).toBe(6);
+  expect(Math.min(...crossed.values())).toBeGreaterThan(.035);
+  expect(r.ring.of('deck_impact')).toHaveLength(3);
+  opening.stop();
+});
+
 it('three come up at the far end, clip on, fight one at a time, and hang on their lines when they are thrown', async () => {
   const r = await roof(), first = new Map<unknown, { z: number; clipped: boolean }>(); r.ring.play(); let most = 0;
   let calls = false;

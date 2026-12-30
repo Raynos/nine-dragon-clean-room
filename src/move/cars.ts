@@ -20,6 +20,10 @@ export const PYLON = { edge: 2.85, mark: 3.15, high: 6, up: 2.7 } as const;
 export const ROOF_RAIL = 1.1;
 /** Height, inset and pipe radius, shared by the handrail, throws and safety lines. */
 export const HANDRAIL = { high: ROOF_RAIL, in: .06, tube: .027 } as const;
+/** The two hanging chains across each end. Height follows the sag of
+ *  the actual links, so hands on either side reach a little higher. */
+export const END_CHAIN = { half: 1.75, low: .6, top: 1.04 } as const;
+export const linkHeight = (x: number, h: number = END_CHAIN.top): number => h - .13 * (1 - (x / END_CHAIN.half) ** 2);
 /** A big cable car: a cabin with an open doorway each side, and a flat roof to fight on. The hanger stands at the side, clear of the roof. */
 export function cableCar(): CarShape {
   const { hx, hz, roof } = CABLE_CAR, t = 0.1, door = 1.3, side = (hz - door) / 2;

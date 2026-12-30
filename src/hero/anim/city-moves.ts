@@ -24,6 +24,7 @@ export class CityMoves {
   private side = 0; private up = false;
   private readonly tmp = new Pose();
   private readonly lip = { x: 0, y: 1.9, z: 0.37 };
+  private rail = 0;
   private over = 0;
   private readonly rest: Record<Side, Vector3>;
 
@@ -41,6 +42,7 @@ export class CityMoves {
       const dx = st.lip.x - st.pos.x, dz = st.lip.z - st.pos.z;
       this.lip.y = st.lip.y - st.pos.y; this.lip.z = dx * sin + dz * cos;
       this.over = m === 'mantle' ? st.lip.over : 0;
+      this.rail = st.lip.rail ?? 0;
       this.along += dt * (st.vel.x * cos - st.vel.z * sin) * (m === 'hang' ? 1.3 : 0);
     }
     this.wEdge = damp(this.wEdge, m === 'move' && st.grounded && st.teeter ? 1 : 0, st.teeter ? 9 : 6, dt);
@@ -120,7 +122,8 @@ export class CityMoves {
     p.neck.set(-0.12, 0, 0); p.head.set(-0.26, 0.05 * Math.sin(this.t * 0.7), 0); p.shrugL = p.shrugR = 0.42;
     S.trunk(p);
     this.grab(p, 0.23, this.along);
-    this.sole(p, 'L', (0.13 + 0.03 * step) * s, 0.3 * s, this.lip.z - 0.02 * s, -0.25, 0.12); this.sole(p, 'R', (-0.1 + 0.03 * step) * s, 0.12 * s, this.lip.z - 0.02 * s, -0.1, -0.12);
+    const wall = this.lip.z - .02 * s - this.rail;
+    this.sole(p, 'L', (0.13 + 0.03 * step) * s, 0.3 * s, wall, -0.25, 0.12); this.sole(p, 'R', (-0.1 + 0.03 * step) * s, 0.12 * s, wall, -0.1, -0.12);
     p.footL.pole.set(0.45, 0.25, 1); p.footR.pole.set(-0.35, 0.2, 1);
   }
 
@@ -136,8 +139,11 @@ export class CityMoves {
     // the push: hands stay on the lip while the body goes over them, then come away
     if (in_ > 0) for (const sd of SIDES) { const h = p.hand(sd), x = S.arm(this.free, sd, 0.35, 0.22, 0.9, 0.3); x.curl = 0.4; h.lerp(x, in_); }
     // right knee up beside the hand, then that foot on the top; the left one pushes off the wall and follows
-    const wall = Math.min(z - 0.02 * s, 0.34 * s);
-    this.sole(p, 'R', -0.12 * s, lerp(0.12 * s, y + 0.02, ss(0.3, 0.7, k)), lerp(wall, z + 0.16 * s, ss(0.5, 0.75, k)), lerp(-0.1, 0.15, up), -0.1);
+    // A narrow rail is no foothold. Draw the leading knee higher and
+    // keep the following boot against the outside of the car.
+    const wall = Math.min(z - 0.02 * s - this.rail, 0.34 * s);
+    const lift = this.rail ? .14 * s : 0;
+    this.sole(p, 'R', -0.12 * s, lerp(0.12 * s, y + 0.02 + lift, ss(0.3, 0.7, k)), lerp(wall, z + 0.16 * s, ss(0.5, 0.75, k)), lerp(-0.1, 0.15, up), -0.1);
     this.sole(p, 'L', 0.12 * s, lerp(0.3 * s, Math.max(y + 0.06, 0.02), ss(0.62, 1, k)), lerp(wall, z + 0.05 * s, ss(0.72, 1, k)), lerp(-0.25, 0.5, ss(0.6, 0.85, k)) * (1 - ss(0.9, 1, k)), 0.1);
     if (this.over > 0.98) { p.footR.pos.y = Math.max(p.footR.pos.y, 0); }
     p.footR.pole.set(-0.3, 0.45, 1); p.footL.pole.set(0.4, 0.3, 1);
