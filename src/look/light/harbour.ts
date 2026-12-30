@@ -4,7 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
 import { channel } from './kowloon/channel';
-import { HIP, skyline } from './kowloon/streets';
+import { HIP, skyline, terracesBelow } from './kowloon/streets';
 import { sampleSuns, terraces } from './kowloon/terrace-light';
 import { berthed, hoist, terminalColour, terminals } from './terminal';
 import { If, cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
@@ -213,7 +213,7 @@ function estates(phone: boolean): Offshore[] {
  * the same line. The nearer rows are the same on a phone. */
 function blocks(phone: boolean): Offshore[] {
   const ports = terminals(coast);
-  const all = seawall().concat(ports.parts, skyline(), estates(phone));
+  const all = seawall().concat(ports.parts, skyline(), terracesBelow(), estates(phone));
   let seed = 2142;
   const next = (): number => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   for (let row = 0; row < (phone ? 9 : 15); row++) {

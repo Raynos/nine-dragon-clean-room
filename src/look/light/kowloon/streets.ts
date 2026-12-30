@@ -65,3 +65,42 @@ export function skyline(): Offshore[] {
   }
   return lots;
 }
+
+// Low streets along the tramway. Each terrace follows its own straight
+// building line. Shift the junctions, keep the lanes open between rows
+// and leave an occasional yard beneath a much wider works roof.
+export function terracesBelow(): Offshore[] {
+  const lots: Offshore[] = [], dice = new Rng('old tram road');
+  const wedge = TAU / 64;
+  for (let i = 0; i < 64; i++) {
+    const a = -Math.PI + (i+.5) * wedge;
+    const bend = Math.sin(a*5+.2)*36 + Math.sin(a*9)*21;
+    const turn = a + dice.range(-.63,.63), c = Math.cos(turn), s = Math.sin(turn);
+    const r = dice.range(2091,2120) + bend;
+    const x = Math.cos(a)*r, z = Math.sin(a)*r;
+    const slope = Math.sin(a*3)*.12 + .22;
+    for (const row of [-1,0,1]) {
+      const works = dice.chance(slope);
+      const units = works ? 2 : dice.int(3,5);
+      const spacing = r*wedge/units;
+      const across = row * dice.range(175,202) + (row > 0 ? 25 : 0);
+      const start = dice.range(-16,16), deep = dice.range(97,153);
+      const storey = works ? dice.int(4,7) : dice.int(7,13);
+      const paint = dice.next();
+      for (let j = 0; j < units; j++) {
+        if (row === 0 && dice.chance(.20)) continue;
+        const along = start + (j-(units-1)*.5)*spacing;
+        const front = across + dice.range(-6,6);
+        const high = (storey + dice.int(0,4)) * 3.32;
+        const h = { x: x + c*front - s*along, z: z + s*front + c*along, turn,
+          wide: spacing*dice.range(.85,1.02), deep: deep*dice.range(.78,1), seed: (paint+j*.022)%1, pier: -1 };
+        lots.push({ ...h, high, base: 0 });
+        if (dice.chance(works ? .38 : .16)) {
+          lots.push({ ...h, high: dice.range(3,7), base: high,
+            wide: h.wide*dice.range(.22,.68), deep: h.deep*.34 });
+        }
+      }
+    }
+  }
+  return lots;
+}

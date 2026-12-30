@@ -147,6 +147,26 @@ it('keeps the omitted sloping end facing away even above the highest district', 
   g.dispose(); bank.material.dispose(); day.dispose();
 });
 
+it('connects the estates to the hill offices with occupied low streets', () => {
+  const day = new Day();
+  for (const phone of [true, false]) {
+    const bank = oppositeBank(day['way'], day['under'], day['far'], phone), g = bank.geometry;
+    const p = g.getAttribute('iHarbour'), s = g.getAttribute('iPlot');
+    let low = 0;
+    const rows = new Set<number>();
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x,z);
+      if (r < 1880 || r > 2340 || s.getY(i) > 58 || s.getY(i) < 7 || p.getY(i) - s.getY(i) / 2 > .01) continue;
+      rows.add(Math.floor((Math.atan2(z,x) / Math.PI + 1) * 32));
+      low++;
+    }
+    expect(low).toBeGreaterThan(525);
+    expect(rows.size).toBe(64);
+    g.dispose(); bank.material.dispose();
+  }
+  day.dispose();
+});
+
 it('breaks up the empty ring between the waterfront and distant offices with streets of flats', () => {
   const day = new Day();
   for (const phone of [true, false]) {
