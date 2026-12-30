@@ -14,6 +14,13 @@ const BEND = [
   [1.68, .97, .99, -.024, .019],
 ];
 
+// On the roof the four fingers share two bends, and the thumb
+// has only two joints. Seat the wire slightly nearer the palm.
+const MITT = [
+  [.363, 1.022, 0, .091, .354],
+  [1.7, 1.484, 0, -.044, .017],
+];
+
 /** Follow a hand corrected after the speaking pose. The normal pose
  * solver shares half the roll with the sleeve. Preserve that share
  * without taking the pail's swing or the helmet's pitch into the cuff. */
@@ -34,11 +41,14 @@ export function carryPail(body: Hero, bucket: Object3D): (dt: number) => void {
   const cuff = turnCuff(body, 'L');
   const grip = body.sockets.gripL, hand = bones[id.handL], fore = bones[id.foreL];
   const socket = basis(new Vector3(1, .1, 0), new Vector3(0, 1, 0));
-  grip.position.set(.004, .072, -.024).multiplyScalar(rig.m.hand / .189);
+  const full = rig.fullFingers;
+  if (full) grip.position.set(.004, .072, -.024);
+  else grip.position.set(.0068, .0711, -.0204);
+  grip.position.multiplyScalar(rig.m.hand / .189);
   grip.quaternion.copy(socket);
-  const palm = socket.invert(), held = BEND.flatMap(([base, middle, tip, across, roll], i) =>
-    [base, middle, tip].map((a, k) => {
-      const joint = rig.finger('L', i, k);
+  const palm = socket.invert(), held = (full ? BEND : MITT).flatMap(([base, middle, tip, across, roll], i) =>
+    (full ? [base, middle, tip] : [base, middle]).map((a, k) => {
+      const joint = rig.finger('L', full ? i : i * 2, k);
       const bend = new Quaternion().setFromEuler(new Euler(-a, k ? 0 : roll, k ? 0 : across, 'ZYX'));
       return { bone: bones[joint], pose: rig.localQ[joint].clone().multiply(bend) };
     }));

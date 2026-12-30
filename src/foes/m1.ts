@@ -17,6 +17,8 @@ import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
 import { partsOf, readyParts } from '../yard/parts';
 import { surfaceWater } from '../zone/city/now';
+import { Wire } from '../one/wire';
+import { carryPail } from './clips/bail';
 import { BAND, BRAKE, bucketIn, CREW, cutOn, HO, ringOf } from './clips/crew';
 import type { Foe } from './foe';
 import { OWN } from './kinds';
@@ -522,10 +524,22 @@ class Afraid implements Mind {
 }
 /** the bucket hangs in his left hand, and the stick in his right one shakes. Once for each body */
 const shaky = new WeakSet<FoeBody>();
-function shaking(body: FoeBody): void {
+function shaking(body: FoeBody, game: Game): void {
   if (shaky.has(body)) return; shaky.add(body);
-  const stick = body.body.sockets.gripR, rest = stick.rotation.z, draw = body.draw.bind(body), pail = bucketIn(body.body); let t = 0;
-  body.draw = (dt, him, move) => { draw(dt, him, move); t += dt; stick.rotation.z = rest + Math.sin(t * 41) * 0.045 + Math.sin(t * 27) * 0.03; body.body.group.updateMatrixWorld(true); (pail.userData.level as () => void)(); };
+  const actor = body.body, stick = actor.sockets.gripR, rest = stick.rotation.z, draw = body.draw.bind(body), pail = bucketIn(actor);
+  const carry = carryPail(actor, pail), wire = new Wire(), hand = new THREE.Vector3(), lip = new THREE.Vector3();
+  let t = 0, last = body.foe;
+  body.draw = (dt, him, move) => {
+    if (last !== body.foe) { last = body.foe; t = 0; }
+    draw(dt, him, move);
+    t += dt;
+    stick.rotation.z = rest + Math.sin(t * 41) * .045 + Math.sin(t * 27) * .03;
+    carry(dt);
+    hand.setFromMatrixPosition(pail.matrixWorld);
+    lip.set(0, -.175 * actor.body.s, 0).applyMatrix4(pail.matrixWorld);
+    const id = wire.step(dt, hand, lip, pail.userData.strike);
+    if (id) game.sound(id, id === 'pail-wire' ? hand : lip);
+  };
 }
 export const ho: Beat = (c) => {
   const { game } = c, crew = crewOf(game), { deck } = crew; if (c.fresh) game.put('roof');
@@ -535,7 +549,7 @@ export const ho: Beat = (c) => {
   let mind: Afraid | null = null, said = false, t = 0; game.sound('hatch', hatch);
   const kind = arrives({ ...OWN.baton, name: 'Ho', mind: (f, b) => (mind = new Afraid(f, b, deck)) }, past(() => game.hero.pos, up), () => { said = true; });
   const f = guard(game, deck, up(0)!.p, kind);
-  shaking(dressed(game, f, HO));
+  shaking(dressed(game, f, HO), game);
   return {
     tick(dt) { crew.tick(); if (t < 1 && (t += dt) >= 1) game.cue('ho-out'); if (mind?.off) mind.since += dt; if (beaten(game)) return 'lost'; return said && mind?.gone ? 'done' : 'on'; },
     stop() { if (!f.gone) game.fight.remove(f); },

@@ -555,6 +555,55 @@ it('the ten fight him as three, three, two and two: whoever waits strikes nobody
   let early = 0; for (let w = 1; w < lots.length; w++) { const before = Math.max(...lots[w - 1].map((i) => gone.get(i) ?? Infinity)); for (const i of lots[w]) if ((first.get(i) ?? Infinity) < before) early++; }
   expect(early, JSON.stringify([[...first], [...gone]])).toBeLessThanOrEqual(1);
 }, 90_000);
+it('keeps all five pads on the wire as Ho crosses the moving roof and the tools swing', async () => {
+  const r = await roof(5, true);
+  let suit!: Parameters<Game['wears']>[1];
+  r.game.wears = (_, body) => { suit = body; };
+  let frames = 0, skew = 0, swing = 0, wrist = 0, strike = 0;
+  const dir = (part: THREE.Object3D, x: number, y: number) => new THREE.Vector3(x, y, 0).transformDirection(part.matrixWorld);
+  const up = new THREE.Vector3(0, -1, 0);
+  await r.play(ho, 9, () => {
+    if (frames++ % 2) return;
+    suit.draw(2 * M.tick, r.hero.pos);
+    suit.group.updateMatrixWorld();
+    let bucket!: THREE.Object3D;
+    suit.group.traverse(o => { if (o.userData.level) bucket = o; });
+    const socket = bucket.parent!, hand = socket.parent!, elbow = hand.parent!;
+    const fore = hand.getWorldPosition(new THREE.Vector3()).sub(elbow.getWorldPosition(new THREE.Vector3()));
+    wrist = Math.max(wrist, dir(hand, 0, 1).angleTo(fore));
+    skew = Math.max(skew, dir(bucket, -1, 0).angleTo(dir(socket, 0, 1)));
+    swing = Math.max(swing, dir(bucket, 0, -1).angleTo(up));
+    strike = Math.max(strike, bucket.userData.strike);
+    if (frames !== 41) return;
+    const glove = suit.group.getObjectByName('skin') as THREE.SkinnedMesh;
+    const { position, skinIndex } = glove.geometry.attributes;
+    const where = socket.matrixWorld.clone().invert().multiply(glove.matrixWorld);
+    const pads: number[] = [], p = new THREE.Vector3();
+    let before = '';
+    for (let i = 0; i < position.count; i++) {
+      const bone = glove.skeleton.bones[skinIndex.getX(i)].name;
+      if (!/^(th|mi)L/.test(bone)) continue;
+      // Each digit starts again at its base, even on the shared joints.
+      if (bone.endsWith('1') && before !== bone) pads.push(Infinity);
+      before = bone;
+      glove.applyBoneTransform(i, p.fromBufferAttribute(position, i)).applyMatrix4(where).divideScalar(1.68 / 1.75);
+      if (Math.abs(p.y) > .047) continue;
+      const edge = .008 + Math.max(0, Math.abs(p.y) - .034) / 13;
+      pads[pads.length - 1] = Math.min(pads[pads.length - 1], Math.hypot(p.x, p.z) - edge);
+    }
+    expect(pads).toHaveLength(5);
+    expect(Math.max(...pads.map(Math.abs))).toBeLessThan(.0012);
+  });
+  expect(skew).toBeLessThan(.001);
+  expect(swing).toBeGreaterThan(.07);
+  expect(swing).toBeLessThan(.131);
+  expect(wrist).toBeLessThan(.75);
+  expect(strike).toBeGreaterThan(.64);
+  const notes = r.sounds.filter(s => s === 'pail-blades');
+  expect(notes.length).toBeGreaterThan(0);
+  expect(notes.length).toBeLessThan(8);
+});
+
 it.each(['stands', 'cuts', 'steps aside'])('Ho goes over the side by himself, whatever he does: he %s', async (does) => {
   const r = await roof(5), away = () => { if (does === 'cuts') r.ring.hand.tap('attack'); if (does === 'steps aside') r.ring.hand.move.x = 1; };
   // (he stands on the way from the hatch to the edge)
