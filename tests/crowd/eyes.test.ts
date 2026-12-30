@@ -21,7 +21,7 @@ it('keeps upper lashes on the turning lids and a moving brow even on a single-dr
 
 it('starts locks of hair in narrow tufts around the forehead', () => {
   for (const slot of [0, 2, 8]) {
-    const { head: { geo: g, marks: { origin, hk } } } = tailor({ ...wanted(slot), figure: undefined });
+    const { head: { geo: g, marks: { origin, hk } } } = tailor({ ...wanted(slot), figure: undefined }, { street: true });
     const widths: number[] = [];
     for (let v = 0; v + 1 < g.mat.length; v++) {
       if (g.mat[v] !== MAT.hair || g.uv1[v * 2] < 64 || g.uv1[v * 2 + 1] !== 0 || g.uv1[v * 2 + 3] !== 0) continue;
@@ -31,4 +31,10 @@ it('starts locks of hair in narrow tufts around the forehead', () => {
     expect(widths.length).toBeGreaterThan(4);
     expect(Math.max(...widths)).toBeLessThan(.0065);
   }
+});
+
+it('only spends the extra eyelid and hair triangles on heads destined for the street mesh cut', () => {
+  const who = { ...wanted(8), figure: undefined };
+  const plain = tailor(who).head.geo, street = tailor(who, { street: true }).head.geo;
+  expect((street.idx.length - plain.idx.length) / 3).toBeGreaterThan(55);
 });

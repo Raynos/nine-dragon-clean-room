@@ -181,7 +181,7 @@ function rowsFor(q: number, yM: number, ey: number) {
   return out;
 }
 
-export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hair']; courier?: boolean } = {}): HeadBuild {
+export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hair']; courier?: boolean; street?: boolean } = {}): HeadBuild {
   const p = B.p, F = p.face, rig = B.rig, id = rig.id, hk = rig.m.hk, q = B.q;
   const origin = rig.restPos[id.head].clone();
   const eyeW = rig.restPos[id.eyeL].clone().sub(origin).multiplyScalar(1 / hk);
@@ -473,10 +473,10 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   // locks of the head), and they ride the skin they stand on.
   let cardNo = 0;
   const follow = new Set<number>();
-  const fine = q >= 0.6, street = !fine && !!opts.hair;
+  const fine = q >= 0.6, street = !fine && !!opts.street && !!opts.hair;
   // Upper lashes and a wet lower rim catch the light at speaking distance.
-  // Small heads keep one row of moving eyebrows and omit the extra draw
-  // for lid shadow. The worker still cuts the same number of triangles.
+  // Street heads go through a fixed triangle cut, so they can afford
+  // one row of moving eyebrows. Fighters on the same tier skip the cut.
   if (fine || street) {
     const E = new Vector3(), o = new Vector3(), d1 = new Vector3(), s1 = new Vector3(), s2 = new Vector3(), up = new Vector3(0, 1, 0), nn = new Vector3();
     const like = (v: number) => { sk.clear(); for (let k = 0; k < 4; k++) sk.add(g.si[v * 4 + k], g.sw[v * 4 + k]); };
@@ -772,7 +772,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
     }
     // Keep a few separate temple wisps even on the small heads. On
     // foreground cuts the longer tufts follow the sweep across the part.
-    const wisps = q < 0.4 ? 13 : q < 0.6 ? 20 : Math.round((cut ? 16 : 27) * q);
+    const wisps = fine ? Math.round((cut ? 16 : 27) * q) : street ? 20 : q < .4 ? 11 : 8;
     for (let i = 0; i < wisps; i++) {
       const a = (i + r() * 0.56) / wisps, theta = -1.195 + 2.39 * a;
       const side = theta < -0.42 ? -1 : 1;
@@ -792,7 +792,7 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       }
       const pull = style === 'bun' || cut === 'brushed';
       lock(theta, hairline(theta) + (pull ? -0.006 : 0.009) + r() * 0.004, {
-        len: (stray ? 0.033 : 0.018) + r() * 0.014, width: street ? .0018 + .0027 * r() : .002 + .005 * r(),
+        len: (stray ? 0.033 : 0.018) + r() * 0.014, width: street ? .0018 + .0027 * r() : (fine ? .002 : .006) + .005 * r(),
         nseg: q < 0.6 ? 2 : 4, grav: pull ? 0 : 0.23, lift0: 0.002, lift1: 0.0025 + r() * 0.003,
         swell: stray ? 0.011 : 0.003, shade: 0.78 + 0.53 * r(), body: 0.86,
         flow: (pt, out, t) => pull ? out.subVectors(BUN, pt) : out.set(side * ((1 - temple) * 0.84 + 0.09), -0.17 - t - 0.28 * temple, 0.43 - 0.72 * temple),

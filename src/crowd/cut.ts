@@ -198,7 +198,7 @@ function thin(idx: Uint32Array, pos: Float32Array, parts: readonly (readonly [Ar
 export async function make(o: Wanted): Promise<Cast> {
   const p = resolveParams(o.params, o.seed), tile = complexion(p.age, p.sex, o.variation), atlas = tile < 0 ? null : skinDetails();
   await fewer.ready;
-  const from = performance.now(), m = tailor(o), rig = buildRig(p, o.outfit.boots.sole, false);
+  const from = performance.now(), m = tailor(o, { street: true }), rig = buildRig(p, o.outfit.boots.sole, false);
   const body = whole(rig, o, Object.assign(new Geo(), m.head.geo)), { figure } = m, mats = body.mat.map((v) => v * 0.1);
   const how = [[body.nrm, 3, 0.3], [body.col, 4, 0.5], [mats, 1, 2]] as const, all = body.idx;
   body.idx = thin(all, body.pos, how, o.hers ? MOST.hers : MOST.near); /* (single locks go whole: thinned out they are torn, and the mass under them is all that is seen from there) */ const locks = isCut(o.outfit.hair.cut), stays = (v: number): boolean => body.uv1[v * 2] !== INNER && !(locks && body.mat[v] === MAT.hair && body.uv1[v * 2] >= 64);
