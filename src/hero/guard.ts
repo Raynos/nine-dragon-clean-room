@@ -6,7 +6,7 @@
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { MAT, Skin, type Geo, type Ring } from './geo';
 import { LABEL, PLATE, SLEEVE } from './carrier';
-import { beltY, coatRing, dressRing, headAt, overlap, type RGB, type Wardrobe } from './garments';
+import { ARMBAND, WEBBING, beltY, coatRing, dressRing, headAt, overlap, type RGB, type Wardrobe } from './garments';
 import { clamp, fbm, lerp, spl, ss } from './rng';
 import { basis } from './skeleton';
 
@@ -169,10 +169,24 @@ export function* guard(W: Wardrobe): Generator<undefined, void> {
       pad(g, cap(0.165, 0.006), { w: 0.074 * s, h: 0.061 * s, n: 3.4, thick: 0.01 * s, crown: 0.003 * s, bevel: 0.006 * s, mat: MAT.shell, col: c.shell, edge: c.edge, scuff: c.scuffed, skin: stiff('arm', 0.2), seg: 20 });
     }
     yield; // the forearm: a guard on its outer side, and two straps
-    for (const t of [1.24, 1.66]) { const m = g.mark(); g.tube([[-0.05, 0.02], [-0.045, 0.034], [0.045, 0.034], [0.05, 0.02]].map(([d, e]) => ({ ...B.limbRing('arm', side, t + d, e * s), s: t + d })), 12, { mat: MAT.wool, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', side, r.s!, o), col: (_r, _i, _a, o) => { for (let k = 0; k < 3; k++) o[k] = c.web[k]; } }); g.smooth(m); }
-    pad(g, limb('arm', 1.45, sx * 1.1, () => 0.026), { w: 0.036 * s, h: 0.084 * s, n: 4, thick: 0.011 * s, crown: 0.004 * s, bevel: 0.006 * s, mat: MAT.shell, col: c.shell, edge: c.edge, scuff: c.scuffed, skin: stiff('arm', 1.5), cut: (x, y) => [x * (1 + 0.18 * y / (0.084 * s)), y] });
+    for (const t of WEBBING) {
+      // The return tucks under the sleeve. A fraction of the yellow
+      // guard catches over each band, hiding the end of the web.
+      const m = g.mark();
+      const web = [[-.055, .002], [-.047, .012], [.047, .012], [.055, .002]];
+      g.tube(web.map(([d, e]) => ({ ...B.limbRing('arm', side, t + d, e * s), s: t + d })), 12, {
+        mat: MAT.wool, skin: (r, _i, _a, _p, o) => B.limbSkin('arm', side, r.s!, o),
+        col: (_r, i, a, o) => {
+          const fade = i === 0 || i === 3 ? .32 : i === 1 ? 1.21 : .84;
+          const seam = Math.cos(a + sx * 1.1) > .98;
+          for (let k = 0; k < 3; k++) o[k] = c.web[k] * fade * (seam ? 1.85 : 1);
+        },
+      });
+      g.smooth(m);
+    }
+    pad(g, limb('arm', 1.45, sx * 1.1, () => .009), { w: 0.036 * s, h: 0.084 * s, n: 4, thick: 0.011 * s, crown: 0.004 * s, bevel: 0.006 * s, mat: MAT.shell, col: c.shell, edge: c.edge, scuff: c.scuffed, skin: stiff('arm', 1.5), cut: (x, y) => [x * (1 + 0.18 * y / (0.084 * s)), y] });
     // a pale band sewn round the sleeve, as on all who work at a height
-    { const kind = 'arm', t = 0.74, e = 0.0265, half = 0.075, m = g.mark();
+    { const kind = 'arm', t = ARMBAND, e = .0116, half = .075, m = g.mark();
       g.tube([[-half, e - 0.008], [-half, e], [half, e], [half, e - 0.008]].map(([d, off]) => ({
         ...B.limbRing(kind, side, t + d, off * s), s: t + d, v: SLEEVE.mid + SLEEVE.half * d / half,
       })), 14, { mat: MAT.tape, turns: 2, skin: (r, _i, _a, _p, o) => B.limbSkin(kind, side, r.s!, o),

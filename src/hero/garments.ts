@@ -151,7 +151,14 @@ const breaks = (t: number, a: number, seed: number, at: readonly (readonly [numb
 };
 /** where its rings lie: close together where it breaks */
 const LEG = [0.04, 0.1, 0.16, 0.22, 0.29, 0.38, 0.5, 0.64, 0.77, 0.85, 0.91, 0.96, 1, 1.04, 1.09, 1.15, 1.23, 1.35, 1.46, 1.53, 1.58, 1.63, 1.68, 1.73, 1.78, 1.84, 1.89];
-const ARM = [0.1, 0.18, 0.28, 0.44, 0.6, 0.74, 0.83, 0.89, 0.95, 1, 1.05, 1.11, 1.18, 1.3, 1.44, 1.56, 1.65, 1.72, 1.78, 1.84, 1.89, 1.93];
+export const ARMBAND = .68, WEBBING = [1.24, 1.66] as const;
+const ARM = [0.1, 0.18, 0.28, 0.44, .605, .755, 0.83, 0.89, 0.95, 1, 1.05, 1.11, 1.18, 1.3, 1.44, 1.59, 1.65, 1.72, 1.78, 1.84, 1.89, 1.93];
+// The straps hold down the cloth across the forearm. The folds rise
+// either side and run out again at the turned-in edge of the cuff.
+function pinched(t: number): number {
+  const d = Math.min(Math.abs(t - ARMBAND) - .075, Math.abs(t - WEBBING[0]) - .05, Math.abs(t - WEBBING[1]) - .05);
+  return 1 - ss(.015, .081, d);
+}
 const DUST: RGB = [0.2, 0.17, 0.13];
 
 export function trousers(W: Wardrobe) {
@@ -594,14 +601,18 @@ export function sleeves(W: Wardrobe, sides: readonly ('L' | 'R')[] = ['L', 'R'])
           // elbows and cuffs rubbed and dirty
           const dirt = clamp(0.5 * ss(1.55, 1.93, t) + 0.35 * gauss(t, 1, 0.12) * ss(0, -0.8, Math.cos(a)), 0, 1) * clamp(0.55 + 1.5 * fbm(a * 1.4, t * 7, seed, 2, 4), 0.1, 1);
           for (let j = 0; j < 3; j++) o[j] = lerp(o[j], DUST[j], dirt * 0.6);
-          o[3] = clamp(1 + 0.75 * Math.min(0, rolls(t, a)), 0.2, 1);
+          o[3] = (1 - .4 * pinched(t)) * clamp(1 + 0.75 * Math.min(0, rolls(t, a)), 0.2, 1);
         }
       },
       disp: (r, i, a) => {
         if (i >= last) return 0;
         const t = r.s!;
         if (end < 0.6) return 0.002 * s * fold(a * 1.1, t * 6.5, seed) * ss(0, 0.1, t);
-        if (work) return s * ss(0, 0.2, t) * (0.0075 * rolls(t, a) + 0.004 * fold(a * 1.1, t * 5, seed));
+        if (work) {
+          const pressure = pinched(t), wrinkle = .0075 * rolls(t, a) + .004 * fold(a * 1.1, t * 5, seed);
+          const free = (1 - .87 * pressure) * (1 - .88 * ss(end - .10, end, t));
+          return s * ss(0, .2, t) * (free * wrinkle - .0013 * pressure);
+        }
         const elbow = gauss(t, 1, 0.16), bag = gauss(t, end - 0.2, 0.16) * (W.courier ? 1 : 0.3), arm = ss(0, 0.2, t);
         // at the crook of the arm the cloth stacks in rings; below it, it hangs in a bag off the forearm
         const crook = gauss(t, 1.0, 0.13) * ss(-0.3, 0.7, Math.cos(a)) * Math.sin(t * 52 + 1.5 * Math.sin(a * 2 + seed));

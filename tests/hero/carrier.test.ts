@@ -1,4 +1,4 @@
-import type { Mesh } from 'three/webgpu';
+import { Vector3, type Mesh } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { CREW, HO, SERGEANT } from '../../src/foes/clips/crew';
 import { PLATE, STRIP } from '../../src/hero/carrier';
@@ -20,6 +20,40 @@ it('fits each carrier, sleeve and reflective band into its own part of the share
       expect(vs.length).toBeGreaterThan(100);
       expect(Math.max(...vs)).toBeCloseTo(range.mid + range.half, 5);
       expect(Math.min(...vs)).toBeCloseTo(range.mid - range.half, 5);
+    }
+  }
+});
+
+it('returns both edges of each fastening into the sleeve without a gap', () => {
+  for (const role of [CREW[0]!, HO, SERGEANT]) {
+    const wearer = create(role.params, role.seed, 'npc', { outfit: role.outfit });
+    const { rig, body } = wearer, { id, restPos: rest } = rig;
+    const gear = (wearer.meshes.find(m => m.name === 'gear') as Mesh).geometry;
+    const { mat, skinIndex, position, uv } = gear.attributes;
+    for (const side of ['L', 'R'] as const) {
+      const fore = id['fore' + side], upper = id['arm' + side];
+      const band: number[] = [], high: number[] = [], low: number[] = [];
+      for (let i = 0; i < mat.count; i++) {
+        const joint = skinIndex.getX(i);
+        const strip = joint === upper && mat.getX(i) === MAT.tape && uv.getY(i) < .08;
+        if (!strip && (!(joint === fore || joint === id['twist' + side]) || mat.getX(i) !== MAT.wool)) continue;
+        const p = new Vector3().fromBufferAttribute(position, i);
+        const from = rest[strip ? upper : fore], to = rest[strip ? fore : id['hand' + side]].clone().sub(from);
+        const t = (strip ? 0 : 1) + to.dot(p.clone().sub(from)) / to.lengthSq();
+        const r = body.limbRing('arm', side, t);
+        const v = p.sub(r.c).applyQuaternion(r.q.invert()), d = Math.hypot(v.x, v.z);
+        const gap = (d - Math.hypot(v.x * r.rx, v.z * r.rz) / d) / body.s;
+        (strip ? band : t < 1.45 ? high : low).push(gap);
+      }
+      // The flattened cloth lies 4–7 mm off the skin. The outer
+      // face clears it and both returns disappear under it.
+      for (const gaps of [band, high, low]) {
+        gaps.sort((a, b) => a - b);
+        expect(gaps.length).toBeGreaterThan(48);
+        expect(gaps[gaps.length / 2 - 1]).toBeLessThan(.0041);
+        expect(gaps[gaps.length / 2]).toBeGreaterThan(.008);
+        expect(gaps.at(-1)).toBeLessThan(.013);
+      }
     }
   }
 });
