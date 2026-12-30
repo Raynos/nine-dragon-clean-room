@@ -82,6 +82,9 @@ export class AudioEngine {
   private musicVol!: GainNode;
   private musicDuck!: GainNode;
   private ambVol!: GainNode;
+  private sheltered = false;
+  private streetLevel!: GainNode;
+  private streetWall!: BiquadFilterNode;
   private ambDuck!: GainNode;
   private sfxUnder!: GainNode;
   private musicUnder!: GainNode;
@@ -248,7 +251,16 @@ export class AudioEngine {
     this.ambVol = gain(this.vol.ambience);
     this.ambUnder = gain(1, this.master);
     this.ambDuck = gain(1, this.ambUnder);
-    this.ambVol.connect(this.ambDuck);
+    // A closed shop still transmits the bass of the street through its walls.
+    // The zero-dB shelf is transparent outside. Keep speech, music, and the
+    // local sounds of hands and feet off this path.
+    this.streetLevel = gain(this.sheltered ? .43 : 1, this.ambDuck);
+    this.streetWall = ctx.createBiquadFilter();
+    this.streetWall.type = 'highshelf';
+    this.streetWall.frequency.value = 740;
+    this.streetWall.gain.value = this.sheltered ? -17 : 0;
+    this.ambVol.connect(this.streetWall);
+    this.streetWall.connect(this.streetLevel);
     this.ambSend = gain(this.reverb * 0.7, verb);
     this.ambUnder.connect(this.ambSend);
 
@@ -360,6 +372,16 @@ export class AudioEngine {
   /** a way in for a part that brings sounds of its own (one/sound.ts): volume, mute and the dip under speech hold for them too. Null until there is sound */
   into(bus: 'sfx' | 'ambience' | 'music'): { ctx: AudioContext; to: AudioNode } | null { return this.ctx && this.everRan ? { ctx: this.ctx, to: bus === 'sfx' ? this.sfxWorld : bus === 'music' ? this.musicVol : this.ambVol } : null; }
 
+  /** Both door transitions can happen while an outside sound is playing. */
+  inside(closed: boolean): void {
+    if (closed === this.sheltered) return;
+    this.sheltered = closed;
+    if (!this.streetWall) return;
+    const now = this.ctx!.currentTime, through = closed ? .067 : .125;
+    this.streetLevel.gain.setTargetAtTime(closed ? .43 : 1, now, through);
+    this.streetWall.gain.setTargetAtTime(closed ? -17 : 0, now, through);
+  }
+
   /** A short parameter glide carries each fixed sound between surveys.
    * Never touch a stolen voice's gain once its fade has begun. */
   private directions(now: number): void {
@@ -386,6 +408,9 @@ export class AudioEngine {
     const behind = (dx * f.x + dz * f.z) / d < -0.3;
     const far = d > ref * 3 ? 18000 / (1 + (d - ref * 3) / 12) : 20000;
     const lp = Math.max(500, behind ? far * 0.45 : far);
+    // The far field includes thunder and fireworks. The room replaces
+    // the street mesh and would leave holes in a cast against the city.
+    if (this.sheltered && fixed && d >= 20) return { gain: gain * .33, pan, lp: Math.min(lp, 780) };
     if (obstruct && this.walls && this.soundRays < 16 && d >= .85 && (d < 55 || fixed)) {
       this.soundRays++;
       // For distant fireworks and thunder only survey the final stretch

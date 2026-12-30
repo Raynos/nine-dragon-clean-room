@@ -37,6 +37,34 @@ afterEach(() => {
 });
 
 describe('audio engine', () => {
+  it('puts the street behind the door, including a peal already travelling across the room', async () => {
+    const { e, ctx, run } = await freshEngine();
+    const start = ctx.createBiquadFilter.bind(ctx);
+    const heard: ReturnType<typeof start>[] = [];
+    ctx.createBiquadFilter = () => { const p = start(); heard.push(p); return p; };
+    const amb = e.into('ambience')!.to as unknown as { gain: { value: number } };
+    const before = amb.gain.value;
+    e.setListener({x:0,y:250,z:0}, {x:0,y:0,z:-1});
+    e.play('bay-peal',{pos:{x:50,y:270,z:-140}});
+    const roll = heard[0].frequency;
+    expect(roll.value).toBeGreaterThan(16000);
+    e.inside(true);
+    run(.25);
+    expect(roll.target).toBeGreaterThan(300);
+    expect(roll.target).toBeLessThan(1200);
+    // The shelter is separate from the player's own volume controls.
+    expect(amb.gain.value).toBe(before);
+    heard.length = 0;
+    e.play('blade_wood',{pos:{x:.4,y:250,z:-1}});
+    expect(heard[0].frequency.value).toBeGreaterThan(16000);
+    const steady = roll.events;
+    run(.25, 1/60, () => e.inside(true));
+    expect(roll.events).toBe(steady);
+    e.inside(false);
+    run(.25);
+    expect(roll.target).toBeGreaterThan(16000);
+    expect(amb.gain.value).toBe(before);
+  });
   it('hears an existing sky burst cross the head as the player turns, stopping at the end of the sound', async () => {
     const { e, ctx, run } = await freshEngine();
     const pan = ctx.createStereoPanner.bind(ctx);
