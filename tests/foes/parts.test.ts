@@ -6,6 +6,7 @@ import { HIM } from '../../src/hero/him';
 import type { Tier } from '../../src/hero/params';
 import { headOf } from '../../src/town/shared';
 import { tailor } from '../../src/town/tailor';
+import { Tailoring } from '../../src/town/tailoring';
 import { large, orderOf, partsOf, small, type Whose } from '../../src/yard/parts';
 import * as THREE from 'three/webgpu';
 
@@ -34,6 +35,17 @@ describe('a head made beforehand', () => {
     expect(back.idx).toEqual(g.idx); expect(back.si).toEqual([]); expect(back.pos).toEqual(g.pos.map(Math.fround)); back.pos.push(1); expect(kept.pos.length).toBe(3);
   });
   it('without a worker there are none, and the body makes its own', async () => { expect(await partsOf(CREW[0])).toBeUndefined(); });
+  it('can hand over all the buffers of a cached head without changing street orders', async () => {
+    const t = new Tailoring(), order = orderOf(CREW[0], 'npc');
+    const raw = await t.make(order), cached = await t.make(order, true);
+    expect(Array.isArray(raw.head.geo.pos)).toBe(true);
+    expect(cached.head.geo.pos).toBeInstanceOf(Float32Array);
+    const transfer = [cached.head.geo, cached.head.shade].flatMap(g => g ? Object.values(g).map(v => v.buffer) : []);
+    const received = structuredClone(cached, { transfer });
+    expect(cached.head.geo.pos.byteLength).toBe(0);
+    expect(received.head.geo).toEqual(small(raw.head.geo));
+    expect(received.head.shade).toEqual(raw.head.shade && small(raw.head.shade));
+  });
   it('restores independent writable geometry for two wearers of a cached head', () => {
     const { head } = tailor(orderOf(CREW[0], 'npc')), cut = small(head.geo);
     const a = large(cut), b = large(cut);

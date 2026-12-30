@@ -16,7 +16,9 @@ import type { Tier } from '../hero/params';
 import { Few } from '../faces/few';
 import { LEAST, TURNS } from '../faces/own';
 import { headOf } from '../town/shared';
-import type { Made, Order } from '../town/tailor';
+import type { Order } from '../town/tailor';
+import { large, type Packed } from '../town/packed';
+export { small, large } from '../town/packed';
 import { Tailoring, tailoring } from '../town/tailoring';
 import { HANDS } from '../core/hands';
 
@@ -35,17 +37,7 @@ export function orderOf({ params, seed, outfit }: Whose, tier: Tier, covered = f
 
 let hands: Tailoring[] | null = null, turn = 0;
 /** (his moves are held as what they are, some points that go somewhere: whole tables of every point were 46 MB of the page round West Market, and each man had a copy of his own besides, 24 December 2026) */
-interface Kept { /** its head's lists are `few` bytes here: see `small` */ m: Made; face: THREE.Texture; morphs: Few[]; normals: Few[] | null }
-/** A head as it waits for the next man of its role: four bytes a number, which is what it has on the chip. As a list out of a worker each took 16, some 15 MB at the square (25 December 2026) */
-export const small = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => [k, (v as number[]).every((n) => Number.isInteger(n) && Math.abs(n) < 2 ** 31) ? Int32Array.from(v as number[]) : Float32Array.from(v as number[])])) as T;
-/** Each wearer has his own lists. We know their full sizes already.
- * Expanding these through the typed array iterator cost a whole picture
- * over a handful of guards. */
-export const large = <T extends object>(g: T): T => Object.fromEntries(Object.entries(g).map(([k, v]) => {
-  const part = v as ArrayLike<number>, values = new Array<number>(part.length);
-  for (let i = 0; i < part.length; i++) values[i] = part[i]!;
-  return [k, values];
-})) as T;
+interface Kept { m: Packed; face: THREE.Texture; morphs: Few[]; normals: Few[] | null }
 const made = new Map<string, Promise<Kept | undefined>>();
 /** Undefined: there is no worker here, or it could not. create() then makes them itself, as it always has */
 export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): Promise<Parts | undefined> {
@@ -53,11 +45,11 @@ export async function partsOf(who: Whose, tier: Tier = 'npc', covered = false): 
   const o = orderOf(who, tier, covered); let had = made.get(o.key);
   if (!had) {
     hands ??= HANDS.phone ? [tailoring()] : Array.from({ length: (navigator.hardwareConcurrency || 4) > 6 ? 3 : 2 }, () => new Tailoring());
-    made.set(o.key, had = hands[turn++ % hands.length].make(o).then((m) => {
+    made.set(o.key, had = hands[turn++ % hands.length].make(o, true).then((m) => {
       did('people');
       if (!m.face) return undefined;
       const face = new THREE.Texture(m.face as unknown as HTMLImageElement); face.colorSpace = THREE.SRGBColorSpace; face.anisotropy = 4; face.generateMipmaps = true; face.needsUpdate = true;
-      const few = (all: readonly Float32Array[], least: number): Few[] => all.map((x) => new Few(x, least)), { head } = m, morphs = few(head.morphs, LEAST), normals = head.normals ? few(head.normals, TURNS) : null; head.morphs = []; head.normals = null; head.geo = small(head.geo); if (head.shade) head.shade = small(head.shade);
+      const few = (all: readonly Float32Array[], least: number): Few[] => all.map((x) => new Few(x, least)), { head } = m, morphs = few(head.morphs, LEAST), normals = head.normals ? few(head.normals, TURNS) : null; head.morphs = []; head.normals = null;
       return { m, face, morphs, normals };
     }).catch((e: unknown) => { console.warn('a head is made on the page, not in a worker:', e); return undefined; }));
   }
