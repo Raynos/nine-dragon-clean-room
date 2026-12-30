@@ -4,6 +4,7 @@ import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { finish } from './galvanized';
 import { cutlery, patina } from './cutlery';
+import { rattle } from './rattle';
 
 const turned = (profile: number[][], segments: number): THREE.LatheGeometry =>
   new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), segments);
@@ -98,7 +99,8 @@ export function pail(s: number, steel: THREE.Material, wood: THREE.Material): TH
     turned([[.006, -.049], [.009, -.047], [.008, -.034], [.008, .034], [.009, .047], [.006, .049]], 12).rotateZ(Math.PI / 2),
   ];
   for (const piece of [...hardware, ...handles]) patina(piece);
-  for (const item of cutlery()) {
+  const parts = cutlery();
+  for (const item of parts) {
     for (const part of [...item.iron, ...item.wood]) {
       part.rotateX(item.lean).translate(0, -.416, item.foot).rotateY(item.yaw);
     }
@@ -106,7 +108,7 @@ export function pail(s: number, steel: THREE.Material, wood: THREE.Material): TH
   }
   const iron = steel.clone(), timber = wood.clone();
   iron.vertexColors = timber.vertexColors = true;
-  add(mergeGeometries(hardware), iron);
-  add(mergeGeometries(handles), timber);
+  const metal = add(mergeGeometries(hardware), iron), woodwork = add(mergeGeometries(handles), timber);
+  group.userData.rattle = rattle(s, parts, metal.geometry, woodwork.geometry);
   return group;
 }

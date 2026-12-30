@@ -44,6 +44,7 @@ export function carryPail(body: Hero, bucket: Object3D): (dt: number) => void {
     }));
   const parent = new Quaternion(), actor = new Quaternion(), turn = new Quaternion();
   const tangent = new Vector3(), along = new Vector3(), up = new Vector3(0, 1, 0);
+  const move = bucket.userData.rattle as (pail: Object3D, dt: number) => number;
   const level = bucket.userData.level as (dt: number) => void;
   let angle: number | undefined;
   return dt => {
@@ -68,5 +69,6 @@ export function carryPail(body: Hero, bucket: Object3D): (dt: number) => void {
     bucket.quaternion.premultiply(turn.invert());
     cuff();
     group.updateMatrixWorld(true);
+    bucket.userData.strike = move(bucket, dt);
   };
 }

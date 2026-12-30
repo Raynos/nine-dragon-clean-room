@@ -180,7 +180,7 @@ export class Cabin implements Extra {
       if (this.pail) {
         this.hand.setFromMatrixPosition(this.pail.matrixWorld).applyMatrix4(local);
         aisle.pail.set(0, -.175 * ho.body.body.s, 0).applyMatrix4(this.pail.matrixWorld).applyMatrix4(local);
-        const id = this.wire.step(dt, this.hand, aisle.pail);
+        const id = this.wire.step(dt, this.hand, aisle.pail, this.pail.userData.strike);
         if (id) {
           const point = id === 'pail-wire' ? this.hand : aisle.pail;
           this.game.sound?.(id, this.game.cityOf?.(point) ?? point);

@@ -1,5 +1,7 @@
-import { Vector3 } from 'three/webgpu';
+import { MeshStandardNodeMaterial, Vector3, type Mesh } from 'three/webgpu';
 import { expect, it } from 'vitest';
+import { Wire } from '../../src/one/wire';
+import { pail } from '../../src/foes/clips/inspection';
 import { cutlery } from '../../src/foes/clips/cutlery';
 
 it('rests both knives and the scissors on the pail floor and against its rolled lip', () => {
@@ -37,4 +39,35 @@ it('rests both knives and the scissors on the pail floor and against its rolled 
     expect(top).toBeGreaterThan(-.12);
     expect(top).toBeLessThan(-.078);
   }
+});
+
+it.each([24, 30, 60, 90])('leans off the lip and rings once on the return at %i Hz', hz => {
+  const plain = new MeshStandardNodeMaterial(), bucket = pail(1, plain, plain);
+  const grip = (bucket.children[3] as Mesh).geometry.getAttribute('position');
+  const point = (i: number) => new Vector3().fromBufferAttribute(grip, i);
+  const still = point(0), at = grip.count - 1, start = point(at);
+  const wire = new Wire(), sounds: [number, string][] = [];
+  let most = 0, strike = 0;
+  for (let i = 0; i < hz * 2.5; i++) {
+    const t = i / hz, z = t * 2.45;
+    // The carriage has been moving all along. The hand makes
+    // one quick sideways correction and stops.
+    const x = t < .51 ? 0 : .12 * (1 - Math.cos(Math.min(1, (t - .51) / .335) * Math.PI));
+    bucket.position.set(x, 0, z);
+    bucket.updateMatrixWorld();
+    const hit = bucket.userData.rattle(bucket, 1 / hz);
+    const sound = wire.step(1 / hz, bucket.position, { x, y: -.175, z }, hit);
+    if (sound) sounds.push([t, sound]);
+    strike = Math.max(strike, hit);
+    most = Math.max(most, point(at).distanceTo(start));
+    expect(point(0).distanceTo(still)).toBe(0);
+    if (t < .5) expect(most).toBe(0);
+  }
+  expect(strike).toBeGreaterThan(1);
+  expect(most).toBeGreaterThan(.02);
+  expect(most).toBeLessThan(.033);
+  expect(point(at).distanceTo(start)).toBeLessThan(.0004);
+  expect(sounds.map(([, name]) => name)).toEqual(['pail-blades']);
+  expect(sounds[0][0]).toBeGreaterThan(.77);
+  expect(sounds[0][0]).toBeLessThan(.85);
 });
