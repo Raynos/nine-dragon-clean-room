@@ -69,17 +69,23 @@ export function kiteView(home: Camera, phys: Sweep, aspect: number, silk: Silk |
   const high = !hook && phys.sweepBall(M.lensRadius + .04, x, y, z, 0, height / length, across / length, length, G_WORLD | G_SHELL | G_PLATFORM) >= length;
   const tall = smooth(1.20, .46, aspect);
   const field = lerp(39 + 50 * tall, 64, close);
+  // From the roof the moving tips span bearings .67 to 1.75 radians.
+  // Give them the same horizontal space on a tall phone as in a wide
+  // window. Follow the second bird only as the first begins to go out.
+  const narrow = smooth(1.60, 1.07, aspect);
+  const wings = Math.max(48, Math.min(116, Math.atan(.646 / Math.max(.33, aspect)) * 360 / Math.PI));
   const secs = high ? 9.34 : 3.18;
   function at(t: number): Lens {
     const bank = smooth(0, 1.09, t) * (1 - smooth(secs - 1.09, secs, t));
     const up = high ? smooth(1.34, 3.91, t) * (1 - smooth(5.67, 8.24, t)) : 0;
     const head = high ? smooth(1.31, 2.98, t) * (1 - smooth(5.93, 8.1, t)) : 0;
     const follow = smooth(3.72, 4.86, t);
-    const yaw = lerp(stall, 1.258 + tall * (.417 * follow - .213), head);
+    const aim = 1.042 + .163 * smooth(3.02,4.4,t) + .19 * smooth(4.84,5.65,t);
+    const yaw = lerp(stall, lerp(1.258, aim, narrow), head);
     return bridge(home, {
       eye: { x, y: y + up * height, z: z + up * across },
       look: { yaw, pitch: lerp(-.039, .069 + tall * (.024 - .052 * follow), head) },
-      fov: field + (9 - 13 * tall) * head, hero: false,
+      fov: lerp(field, wings, head), hero: false,
     }, bank, bend);
   }
   return { at, secs };

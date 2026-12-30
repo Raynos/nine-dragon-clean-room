@@ -3,6 +3,7 @@ import { angDiff } from '../../src/core/rng';
 import type { Physics } from '../../src/core/physics';
 import { kiteView } from '../../src/zone/neighbourhood/dragon-gate/approach';
 import { peg } from '../../src/zone/neighbourhood/dragon-gate/kite-stall';
+import { fall, FireSky, G } from '../../src/districts/dragon-gate/festival-sky';
 
 const clear: Pick<Physics, 'sweepBall'> = { sweepBall: (_r, _x, _y, _z, _dx, _dy, _dz, max) => max };
 const home = (phone: boolean) => ({
@@ -46,6 +47,36 @@ it.each([false, true])('shows the two silks, clears the roof, tracks the two bur
   expect(sky.look.pitch).toBeGreaterThan(.05);
   expect(sky.look.pitch).toBeLessThan(.11);
   if (!phone) expect(sky.fov).toBe(48);
+});
+
+it.each([9/21, 402/874, 3/4, 1, 4/3, 1.6])('holds both wing tips inside an aspect ratio of %s', aspect => {
+  const sky = new FireSky(aspect < 1);
+  sky.both();
+  const shot = kiteView(home(aspect < 1), clear, aspect, 'pair')!;
+  let left = 0, right = 0;
+  for (let i = 0; i < 70; i++) {
+    const at = 3.85 + i/60;
+    const { eye, look, fov } = shot.at(at);
+    const plane = aspect * Math.tan(fov * Math.PI / 360);
+    for (const bird of [sky.shells[2]!, sky.shells[5]!]) {
+      for (const star of bird.stars) {
+        const t = at + bird.age - star.start;
+        if (t <= 0 || t > star.life) continue;
+        const d = fall(t,star.drag), w = t - d;
+        const x = bird.x + star.vx*d + w*.81 - eye.x;
+        const y = bird.y + star.vy*d - G/star.drag*w - eye.y;
+        const z = bird.z + star.vz*d - eye.z;
+        const ahead = -x*Math.sin(look.yaw) - z*Math.cos(look.yaw);
+        const depth = ahead*Math.cos(look.pitch) + y*Math.sin(look.pitch);
+        const side = (x*Math.cos(look.yaw)-z*Math.sin(look.yaw)) / (plane*depth);
+        right = Math.max(right,side);
+        left = Math.min(left,side);
+      }
+    }
+  }
+  expect(right).toBeLessThan(.953);
+  expect(left).toBeGreaterThan(-.953);
+  expect(right-left).toBeGreaterThan(1.47);
 });
 
 it.each(['red', 'jade'] as const)('finds the %s kite in the centre of the narrow portrait frame, with space for the wings', colour => {
