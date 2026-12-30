@@ -1,6 +1,7 @@
 // The square can stream out while the courier is gone. Keep the catch
 // with his belongings, and hang it from the stall only on a real return.
 import { counter, hawker, peg } from '../neighbourhood/dragon-gate/kite-stall';
+import { KiteSeller } from '../neighbourhood/dragon-gate/kite-seller';
 import { keepSilk, type Keeper, type Silk } from '../neighbourhood/dragon-gate/silk';
 import type { Offer, Part } from '../open';
 import { streetLife } from '../street-life';
@@ -14,7 +15,7 @@ export default {
   id: 'kites', places: ['city'],
   begin(o) {
     if (o.inside) return;
-    const { game, visit } = o, life = streetLife(visit);
+    const { game, visit } = o, life = streetLife(visit), seller = new KiteSeller(game);
     const entry = (silk: Silk) => life.read(ticket[silk]);
     const pending = () => colours.filter(c => entry(c)?.step === 'caught' && !entry(c)?.result);
     let bag = pending(), offer: Offer | null = null, live = true, called = false;
@@ -46,14 +47,15 @@ export default {
       const both = !!keeper.hook('red') && !!keeper.hook('jade');
       if (both) o.haul.gives(visit.earner.errand('job'), 'A pair of kites');
       o.soon();
-      game.sound('lantern-bamboo', peg[handed[0]!].at);
+      seller.hang(handed[0]!, both);
       const other = handed[0] === 'red' ? 'jade' : 'red';
       o.mmo.note({ type: 'say', text: both
         ? '“Two kites, two children. Now I can go home without picking a favourite.”'
         : '“My youngest made that one. Seen a ' + other + ' kite up there too?”' });
     }
     return {
-      tick(_dt: number) {
+      tick(dt: number) {
+        seller.tick(dt);
         if (!bag.length || !o.calm || !game.hero.grounded) return;
         const what = bag.length === 2 ? 'both kites' : bag[0] + ' kite';
         if (!offer) {
@@ -67,11 +69,12 @@ export default {
         }
         if (!called && o.near(counter, 6)) {
           called = true;
+          seller.wave();
           const call = bag.length === 2 ? 'Both my kites!' : 'My ' + what + '!';
           o.mmo.note({ type: 'say', text: '“' + call + ' Here, under the striped awning!”' });
         }
       },
-      end() { live = false; clear(); leave(); },
+      end() { live = false; clear(); seller.clear(); leave(); },
     };
   },
 } satisfies Part;

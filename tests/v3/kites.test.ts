@@ -3,6 +3,7 @@ import { keeperIn, type Silk } from '../../src/zone/neighbourhood/dragon-gate/si
 import { peg } from '../../src/zone/neighbourhood/dragon-gate/kite-stall';
 import type { Offer, Zone } from '../../src/zone/open';
 import kites from '../../src/zone/open/kites';
+import { street } from '../../src/zone/people';
 import type { Mark } from '../../src/mmo/state';
 import { SaveShelf } from './saves/shelf';
 
@@ -113,4 +114,23 @@ test('the stall can take both together on a later walk and never while the wind 
   expect(a.seller.hook('jade')).toEqual(peg.jade);
   expect(a.seller.hook('red')).toEqual(peg.red);
   a.end();
+});
+
+test('the hawker waves to the courier, then turns toward the silk and leaves the counter to the next story', () => {
+  const id = 'dragon-gate/stall-1', a = square();
+  a.seller.take('jade');
+  a.land();
+  expect(street.posts.get(id)?.job).toBe('wave');
+  expect(a.notes[0]).toContain('jade kite');
+  a.serves!.press();
+  expect(street.posts.get(id)?.look).toEqual(peg.jade.at);
+  for (let i = 0; i < 38; i++) a.land();
+  expect(street.posts.has(id)).toBe(false);
+  a.seller.take('red'); a.land();
+  const festival = { x: 0, z: 0, look: a.hero.pos };
+  street.posts.set(id, festival);
+  a.serves!.press();
+  a.end();
+  expect(street.posts.get(id)).toBe(festival);
+  street.posts.delete(id);
 });

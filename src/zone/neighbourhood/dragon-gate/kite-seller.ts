@@ -1,0 +1,66 @@
+// Let the ordinary seller stop work and follow the courier's hands.
+// Crowd posts keep her feet at the counter. Fear and shelter take priority.
+import type { Game } from '../../../../pages/one/types';
+import { street, type Called } from '../../people';
+import { hawker, peg } from './kite-stall';
+import type { Silk } from './silk';
+
+const id = 'dragon-gate/stall-1';
+
+export class KiteSeller {
+  private post: Called | null = null;
+  private age = 0;
+  private silk: Silk | null = null;
+  private together = false;
+  constructor(private readonly game: Game) {}
+
+  private show(p: Called): void {
+    this.clear();
+    if (street.posts.has(id)) return;
+    this.post = p;
+    this.age = 0;
+    street.posts.set(id, p);
+  }
+
+  wave(): void {
+    this.silk = null;
+    this.show({ ...hawker, job: 'wave', look: { ...this.game.hero.pos } });
+  }
+
+  hang(which: Silk, both: boolean): void {
+    this.silk = which;
+    this.together = both;
+    const look = peg[which].at;
+    this.show({ ...hawker, pose: 'proud', look });
+    this.game.sound('lantern-bamboo', look);
+    street.turns?.(look, both ? 2.4 : 1.28);
+  }
+
+  tick(dt: number): void {
+    const p = this.post;
+    if (!p) return;
+    if (street.posts.get(id) !== p) return this.clear();
+    const before = this.age, t = this.age += dt;
+    if (!this.silk) {
+      if (t > 3) return this.clear();
+      const { x, y, z } = this.game.hero.pos;
+      p.look.x = x; p.look.y = y + 1.56; p.look.z = z;
+      return;
+    }
+    if (before < .64 && t >= .64) this.game.sound('lantern-paper', p.look);
+    if (t > (this.together ? 5.85 : 2.85)) return this.clear();
+    if (this.together && t > 1.98) {
+      p.look = { x: -38, y: 278, z: 94 };
+      p.job = 'cheer';
+      p.pose = null;
+    } else if (t > 1.05) {
+      p.pose = this.together ? 'flings' : 'laughs';
+      p.look = this.game.hero.pos;
+    }
+  }
+
+  clear(): void {
+    if (this.post && street.posts.get(id) === this.post) street.posts.delete(id);
+    this.post = null;
+  }
+}
