@@ -1,7 +1,9 @@
 // The square can stream out while the courier is gone. Keep the catch
 // with his belongings, and hang it from the stall only on a real return.
 import { counter, hawker, peg } from '../neighbourhood/dragon-gate/kite-stall';
-import { kiteView, swallowView } from '../neighbourhood/dragon-gate/approach';
+import { album } from '../../photos/album';
+import { KitePrints } from '../neighbourhood/dragon-gate/kite-prints';
+import { kiteView, swallowView, printView } from '../neighbourhood/dragon-gate/approach';
 import { showIn } from '../neighbourhood/dragon-gate/show';
 import { KiteSeller } from '../neighbourhood/dragon-gate/kite-seller';
 import { keepSilk, type Keeper, type Silk } from '../neighbourhood/dragon-gate/silk';
@@ -43,6 +45,8 @@ export default {
       },
     };
     const leave = keepSilk(game.scene, keeper);
+    const prints = new KitePrints(game.scene,album,clear);
+    let accepting = false;
 
     function clear() {
       if (!offer) return;
@@ -88,11 +92,47 @@ export default {
     function ready() {
       return live && rest <= 0 && o.calm && game.hero.grounded && o.near(counter, reach) && showIn(game.scene)?.swallows;
     }
+    function admire(gift: boolean) {
+      const photo = prints.shown;
+      if (!photo || !ready()) return;
+      const reply = () => {
+        if (live && gift) o.mmo.note({type:'say',text:'“They keep asking whose flew higher. I’ll let them argue.”'});
+      };
+      if (gift) {
+        seller.wave();
+        game.sound('lantern-paper',{ ...counter, y:251.58 });
+      }
+      let t = 0;
+      const end = 4.1;
+      if (!o.plays({
+        hands:'none',
+        lens: () => printView(game.camera.aspect,photo.width,photo.height,t),
+        tick(dt) {
+          t += dt;
+          return t < end && prints.shown === photo ? 'on' : 'done';
+        },
+        skip() { t = end; },
+        stop() { t = end; },
+      },reply)) reply();
+    }
+
+    function share(id: string) {
+      accepting = true;
+      clear();
+      void prints.give(id).then(ok => {
+        accepting = false;
+        if (!ready()) return;
+        if (ok) admire(true);
+        else o.mmo.note({type:'say',text:'“I can’t see the print. Still got the negative?”'});
+      });
+    }
+
     function watch() {
-      if (!ready()) return clear();
+      if (accepting || !ready()) return clear();
       if (offer) return;
+      const id = prints.waiting, photo = prints.shown;
       const encore: Offer = {
-        id: 'kites/swallows', at: counter, reach, word: 'Watch swallow fireworks', shut: false,
+        id: 'kites/swallows', at: id ? { ...counter,z:113.79 } : counter, reach, word: 'Watch swallow fireworks', shut: false,
         press() {
           const fire = ready();
           if (!fire || offer !== encore) return;
@@ -113,13 +153,26 @@ export default {
         },
       };
       offer = encore;
-      o.offers([encore]);
+      // Step toward the jade tail for another show, or under the red
+      // bird to study the gift. There is no automatic shutter or trade.
+      if (id) {
+        o.offers([{
+          id:'kites/share', at:counter, reach, word:'Give swallow print', shut:false,
+          press() { if (offer === encore && ready()) share(id); },
+        },encore]);
+      } else if (photo) {
+        o.offers([encore,{
+          id:'kites/print', at:{ ...counter,z:112.23 }, reach, word:'Look at print', shut:false,
+          press() { if (offer === encore && prints.shown === photo) admire(false); },
+        }]);
+      } else o.offers([encore]);
     }
     return {
       tick(dt: number) {
         seller.tick(dt);
         if (paired) {
           if (rest > 0) rest -= dt;
+          void prints.step(dt,o.near(counter,35) && !!showIn(game.scene)?.swallows);
           return watch();
         }
         if (!bag.length || !o.calm || !game.hero.grounded) return;
@@ -140,7 +193,7 @@ export default {
           o.mmo.note({ type: 'say', text: '“' + call + ' Here, under the striped awning!”' });
         }
       },
-      end() { live = false; clear(); seller.clear(); leave(); },
+      end() { live = false; prints.clear(); clear(); seller.clear(); leave(); },
     };
   },
 } satisfies Part;

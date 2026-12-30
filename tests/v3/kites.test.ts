@@ -1,4 +1,7 @@
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
+import { Group } from 'three/webgpu';
+import { album } from '../../src/photos/album';
+import * as paper from '../../src/zone/neighbourhood/dragon-gate/mount';
 import type { Playing } from '../../pages/one/types';
 import { keeperIn, type Silk } from '../../src/zone/neighbourhood/dragon-gate/silk';
 import { peg } from '../../src/zone/neighbourhood/dragon-gate/kite-stall';
@@ -10,7 +13,7 @@ import type { Mark } from '../../src/mmo/state';
 import { SaveShelf } from './saves/shelf';
 
 function square(book = new SaveShelf(), sceneStarts?: (shot: Playing) => boolean, aspect = 1.6) {
-  const visit = book.visit(), scene = {};
+  const visit = book.visit(), scene = new Group();
   const hero = { pos: { x: -11.6, y: 250.03, z: 112.5 }, grounded: true };
   const notes: string[] = [], sounds: string[] = [], pays: string[] = [];
   let offers: readonly Offer[] = [], marks: readonly Mark[] = [], calm = true, saves = 0;
@@ -28,7 +31,7 @@ function square(book = new SaveShelf(), sceneStarts?: (shot: Playing) => boolean
   const run = kites.begin(zone)!;
   return {
     scene, visit, hero, notes, sounds, pays, seller: keeperIn(scene)!,
-    get serves() { return offers[0]; }, get signs() { return marks; }, get writes() { return saves; },
+    get menu() { return offers; }, get serves() { return offers[0]; }, get signs() { return marks; }, get writes() { return saves; },
     fly() { hero.grounded = calm = false; run.tick(.1); },
     land() { hero.grounded = calm = true; run.tick(.1); },
     wait(dt: number) { run.tick(dt); },
@@ -270,4 +273,50 @@ test('a saved pair can be watched on return, only with a present display and an 
   expect(b.writes).toBe(0);
   expect(b.pays).toEqual([]);
   b.end(); leave();
+});
+
+test('the seller keeps the actual print, the encore is still free, and deletion takes it down', async () => {
+  const a = square();
+  a.seller.take('red'); a.seller.take('jade');
+  a.land(); a.serves!.press();
+  const shots: Playing[] = [];
+  const b = a.resume(shot => { shots.push(shot); return true; });
+  let launches = 0;
+  const stop = onShow(b.scene, {lamp:peg.jade.at,swallows:() => launches++});
+  const id = 'pair-for-the-children';
+  const maker = vi.spyOn(paper,'mount').mockImplementation(async frame => {
+    expect(frame.id).toBe(id);
+    expect(frame.paper?.exposure).toBe(.62);
+    return new paper.Mount({width:640,height:360} as HTMLCanvasElement,paper.border(frame.width,frame.height));
+  });
+  try {
+    await album.keep({id,place:'Dragon Gate',taken:3,width:1440,height:900,subject:'swallows',blob:new Blob(['*'],{type:'image/jpeg'})});
+    await album.wash(id,.62);
+    await vi.waitFor(() => { b.land(); expect(b.serves?.word).toBe('Give swallow print'); });
+    const gift = b.serves!;
+    b.fly(); gift.press();
+    expect((await album.read())[0].paper?.given).toBeUndefined();
+    b.land();
+    b.serves!.press(); b.serves?.press(); gift.press();
+    await vi.waitFor(() => expect(shots).toHaveLength(1));
+    expect(maker).toHaveBeenCalledOnce();
+    expect(b.scene.children).toHaveLength(1);
+    const shot = shots.shift()!;
+    expect(shot.lens!(0)!.hero).toBe(false);
+    expect(shot.tick(.43)).toBe('on');
+    shot.skip!(); expect(shot.tick(.1)).toBe('done'); shot.stop();
+    b.wait(3);
+    expect(b.menu.map(p => p.word)).toEqual(['Watch swallow fireworks','Look at print']);
+    expect(b.pays).toHaveLength(0);
+    expect(launches).toBe(0);
+    expect(b.sounds).toContain('lantern-paper');
+    await album.remove(id);
+    await vi.waitFor(() => { b.land(); expect(b.scene.children).toHaveLength(0); });
+    b.wait(.1); b.serves!.press();
+    expect(launches).toBe(1);
+  } finally {
+    maker.mockRestore();
+    stop(); b.end();
+    if (album.temporary(id)) await album.remove(id);
+  }
 });

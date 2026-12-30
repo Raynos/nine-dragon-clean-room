@@ -48,6 +48,22 @@ function bridge(home: Camera, view: Lens, k: number, rise: number): Lens {
   };
 }
 
+/** Push in slowly enough to find the tiny marks on a contact print.
+ * Frame the paper, including the keeper's clip, in any aspect ratio. */
+export function printView(aspect: number, width: number, height: number, t: number): Lens {
+  const long = Math.max(width,height);
+  const w = .289 * width / long + .016, h = .289 * height / long + .03;
+  const approach = smooth(0,1.74,t);
+  const d = .72 - .104*approach, side = .135 - .071*smooth(0,3.55,t);
+  const lift = .085 - .029*approach;
+  const span = Math.max(h+.09, (w+.09) / Math.max(.32,aspect));
+  return {
+    eye: { x:-13.303+d, y:251.585-h*.5+lift, z:113.0006+side },
+    look: { yaw:Math.atan2(d,side), pitch:-Math.atan2(lift-.01,Math.hypot(d,side)) },
+    near:.05, fov:Math.atan(span/(2*.63))*360/Math.PI, hero:false,
+  };
+}
+
 const roof = { x: -10.06, y: 273.66, z: 114 };
 
 /** From the roof the moving tips span bearings .67 to 1.75 radians.
