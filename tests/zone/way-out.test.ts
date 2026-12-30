@@ -34,6 +34,7 @@ const OUT: Readonly<Record<string, string>> = {
   'src/zone/open/sling.ts': 'no lens, the stick pumps and brakes. Even untouched or braking all the way the sling reaches the other landing and stands him up',
   'src/zone/open/radio.ts': 'a finger turns the knob, and Let go can be tapped',
   'src/zone/rooms/hands.ts': 'a finger drawn down over the picture, or 16 s of nothing; and Let go can be tapped wherever the button has no other use',
+  'src/zone/rooms/line.ts': 'Tap Step back after 0.22 s, swipe down, or let the camera return on its own after 18 s.',
   'src/zone/open/rooms.ts': 'sitting has no lens of its own, so the stick stays and gets him up, and Get up can be tapped',
   'src/zone/open/seats.ts': 'sitting has no lens of its own, so the stick stays and gets him up, and Get up can be tapped',
   'src/zone/stories/run.ts': 'the words\' own buttons',

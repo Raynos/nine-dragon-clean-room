@@ -9,6 +9,23 @@ import { Darkroom } from '../../src/zone/rooms/darkroom';
 const card = indoors.find(c => c.id === 'darkroom')!;
 const { pegs } = dryingLine(card)!;
 const pictures = Array.from({length:12},(_,i) => ({ id: 'p' + i, blob: new Blob([String(i)]) }));
+
+it('offers a finger exit on a single drying print and lets the player walk away on idle', () => {
+  let tap = false;
+  const read = () => onLine(card,pegs.slice(0,1),{
+    device: 'touch', move: { x: 0, y: 0 }, consume: () => tap,
+  }, () => 390/844);
+  const p = read();
+  expect(p.tick(.23)).toBe('on');
+  expect(p.prompt).toMatchObject({ press: 'interact', text: 'Step back' });
+  tap = true;
+  expect(p.tick(.01)).toBe('done');
+  p.stop();
+  tap = false;
+  const unattended = read();
+  expect(unattended.tick(18.01)).toBe('done');
+  unattended.stop();
+});
 function stage() {
   const wall = new Group(), close = vi.fn(), drawImage = vi.fn(), paper = new Group();
   const canvas = vi.fn(() => ({
