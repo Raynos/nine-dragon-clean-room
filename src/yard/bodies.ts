@@ -72,34 +72,52 @@ export class HeroBody {
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private hurt = Infinity; private from = 0; private power = 0; private wards = 0; private lain = 0;
   private readonly near = new Vector3(); private readonly far = new Vector3();
-  private readonly room = { left: 0, right: 0, front: 0 };
+  private readonly room = { left:0, right:0, front:0, overLeft:false, overRight:false, overFront:false, nx:0, nz:0, gap:Infinity };
   private recover = 0;
   /** Room on either side while the sword is out, including the return
-   * to rest after a draw cut. Spare the probes when nobody is swinging. */
+   * to rest after a draw cut. While walking, only check it if the guard
+   * already found something in his way. */
   private elbowRoom(dt: number): HeroState['elbowRoom'] {
     const { st, fight } = this, a = fight.fighter.act;
     if (a) {
       // Return to guard takes longer than the move's input lockout.
       this.recover = a.weapon === 'jian' && !a.kill && !a.grab && (a.move.wide || a.move.id === 'thrust') ? .72 : 0;
     } else if (this.recover > 0) this.recover -= dt;
-    if (this.recover <= 0 || !st.armed || !st.travelling || (!a && (st.action || st.clip))) return;
-    const c = Math.cos(st.facing), s = Math.sin(st.facing), p = st.pos, y = p.y+1.1+M.bodySkin;
+    if ((this.recover <= 0 && !st.guardRoom) || !st.armed || !st.travelling || (!a && (st.action || st.clip))) return;
+    const c = Math.cos(st.facing), s = Math.sin(st.facing), p = st.pos, y = p.y+.96+M.bodySkin;
+    const room = this.room;
+    room.overLeft = room.overRight = room.overFront = false;
+    room.gap = Infinity;
+    // On a slant, a box of reach in body space fits only up to the
+    // corner touching the face. At a shallow angle a ray can miss the
+    // wall entirely. Keep the actual plane to check the long point.
+    const face = (h: { t:number; nx:number; nz:number }, front: boolean) => {
+      const nx = s*h.nz-c*h.nx, nz = -s*h.nx-c*h.nz;
+      const across = Math.abs(nx), along = Math.abs(nz);
+      const d = h.t*(front ? along : across), slope = Math.min(across,along);
+      if (slope>.025 && slope<.38 && d<room.gap) {
+        room.gap = d-.014; room.nx = nx; room.nz = nz;
+      }
+      return d/Math.max(.01,across+along);
+    };
     const side = (k: number) => {
       const h = fight.phys.cast(p.x,y,p.z,c*k,0,-s*k,1.74);
       if (!h || h.t < .1) return Infinity;
+      room[k===1 ? 'overLeft' : 'overRight'] = !fight.phys.cast(p.x,y+.22,p.z,c*k,0,-s*k,h.t+.04);
       const follow = a?.move.wide && (a.move.id === 'back cut' ? -1 : 1) === k;
       const t = a && follow ? a.t - a.move.wind : -1;
       // The blade reaches the face on the first few pictures of contact.
       // The harder it rings, the farther it kicks back towards his centre.
       const spring = t < 0 ? .061 : .009 + smooth(.028,.109,t) *
         (.036 + .135*rebound[h.floor ?? 'stone'])*Math.exp(-6*Math.max(0,t-.12));
-      return Math.max(.26,h.t - Math.min(spring,.01+.36*Math.max(0,h.t-.35)));
+      return Math.max(.213,face(h,false)-Math.min(spring,.01+.36*Math.max(0,h.t-.35)));
     };
-    this.room.left = side(1);
-    this.room.right = side(-1);
+    room.left = side(1);
+    room.right = side(-1);
     const h = fight.phys.cast(p.x,y,p.z,s,0,c,2.14);
-    this.room.front = h && h.t>.1 ? Math.max(.26,h.t-.011) : Infinity;
-    return this.room.front !== Infinity || this.room.left !== Infinity || this.room.right !== Infinity ? this.room : undefined;
+    room.front = h && h.t>.1 ? Math.max(.213,face(h,true)-.011) : Infinity;
+    if (h) room.overFront = !fight.phys.cast(p.x,y+.22,p.z,s,0,c,h.t+.04);
+    return room.front !== Infinity || room.left !== Infinity || room.right !== Infinity ? room : undefined;
   }
   /** Bring the blade inside before it reaches a wall or a counter.
    * Probe at knuckle height on the right and allow part of the stride

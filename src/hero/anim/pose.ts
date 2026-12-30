@@ -406,16 +406,29 @@ export class Solver {
   /** Set the hands after the upper-body blend. A point pressed against
    * the wall runs up it, retaining the lateral stroke and full length.
    * In a corner the free hand tucks in, too. */
-  shortCut(room: SwordSpace, blade: number): void {
-    const { left, right, front } = room;
+  braceBlade(room: SwordSpace, blade: number): void {
+    let { left, right, front } = room;
+    if (room.overLeft || room.overRight || room.overFront) {
+      // Leave a high cut free to swing out over the handrail. As it
+      // comes down the wrist takes up the last of the free travel.
+      this.regrasp(0);
+      const hand = this.id.handR, q = this.wq[hand];
+      const palm = _a.copy(this.gripAt.R).applyQuaternion(q).add(this.wp[hand]);
+      const tip = _c.set(0,blade,0).applyQuaternion(this.gripLocal.R).applyQuaternion(q).add(palm);
+      const high = 2*smooth((Math.min(palm.y-.08,tip.y,this.wp[this.id.foreR].y-.05)-1.18)/.32);
+      if (room.overLeft) left += high;
+      if (room.overRight) right += high;
+      if (room.overFront) front += high;
+    }
     if (left !== Infinity || right !== Infinity) this.checkedCut(left,right,blade);
     this.regrasp(0);
     const { id, wq, wp, localQ, want, pole, to } = this;
     const l = id.handL, e = id.foreL;
-    if (wp[l].z > front-.096 || wp[e].z > front-.065 || wp[l].x > left-.1 || wp[l].x < .1-right || wp[e].x > left-.064 || wp[e].x < .064-right) {
+    if (wp[l].z > room.front-.096 || wp[e].z > room.front-.065 || wp[l].x > room.left-.1 || wp[l].x < .1-room.right
+      || wp[e].x > room.left-.064 || wp[e].x < .064-room.right) {
       to.copy(wp[l]);
-      to.z = Math.min(to.z,front-.11);
-      to.x = clamp(to.x,.1-right,left-.1);
+      to.z = Math.min(to.z,room.front-.11);
+      to.x = clamp(to.x,.1-room.right,room.left-.1);
       pole.subVectors(wp[e],wp[id.armL]);
       this.tuck(wp[id.armL],room);
       want.copy(wq[l]);
@@ -425,7 +438,9 @@ export class Solver {
     const a = id.armR, f = id.foreR, h = id.handR;
     const grip = _a.copy(this.gripAt.R).applyQuaternion(wq[h]).add(wp[h]);
     const from = _c.set(0,1,0).applyQuaternion(this.gripLocal.R).applyQuaternion(wq[h]);
-    if (wp[h].x < left-.042 && wp[h].x > .042-right && grip.z < front-.076 && grip.z+blade*from.z < front
+    const { nx, nz, gap } = room;
+    const over = (x: number,z: number) => ((grip.x+blade*x)*nx+(grip.z+blade*z)*nz-gap)/blade;
+    if (over(from.x,from.z)<0 && wp[h].x < left-.042 && wp[h].x > .042-right && grip.z < front-.076 && grip.z+blade*from.z < front
       && wp[f].z < front-.075 && wp[f].x < left-.067 && wp[f].x > .067-right) return;
     // He draws the hilt towards his right hip when the wall reaches
     // his forearm. Reserve room for the wrist behind the knuckles.
@@ -436,11 +451,13 @@ export class Solver {
     // the direction of the stroke. Closer in, roll the point upwards.
     const give = smooth((front-.84)/.54)*Math.max(0,grip.z+blade*from.z-front);
     grip.z -= give;
-    const z = Math.min((front-grip.z)/blade,from.z);
+    let z = Math.min((front-grip.z)/blade,from.z);
     const radius = Math.sqrt(Math.max(0,1-z*z));
     const lift = radius-Math.hypot(from.x,from.y);
-    const x = clamp((1-.1*lift)*from.x, (-right-grip.x)/blade,(left-grip.x)/blade);
-    const y = Math.sqrt(Math.max(0,radius*radius-x*x)) * (z>from.z-1e-5 && from.y<0 ? -1 : 1);
+    let x = clamp((1-.1*lift)*from.x, (-right-grip.x)/blade,(left-grip.x)/blade);
+    const past = over(x,z);
+    if (past>0) { x -= nx*past; z -= nz*past; }
+    const y = Math.sqrt(Math.max(0,1-z*z-x*x)) * (z>from.z-1e-5 && from.y<0 ? -1 : 1);
     want.setFromUnitVectors(from,_b.set(x,y,z).normalize()).multiply(wq[h]);
     to.copy(this.gripAt.R).applyQuaternion(want).negate().add(grip);
     to.z = Math.min(to.z,front-.057);

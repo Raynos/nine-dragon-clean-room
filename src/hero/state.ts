@@ -117,7 +117,13 @@ export interface Contact {
 }
 
 /** Metres available to the jian in person space, Infinity on open sides. */
-export interface SwordSpace { left: number; right: number; front: number }
+export interface SwordSpace {
+  left: number; right: number; front: number;
+  /** A counter or rail the blade can pass above. */
+  overLeft: boolean; overRight: boolean; overFront: boolean;
+  /** Unit direction and perpendicular distance to a glancing face. */
+  nx: number; nz: number; gap: number;
+}
 
 export interface HeroState {
   /** The two hands on a long shaft, timed by the live portion of the blow. */

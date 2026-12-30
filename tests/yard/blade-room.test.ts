@@ -125,3 +125,33 @@ it.each([
     expect(fastest).toBeLessThan(72);
   } finally { r.fight.phys.world.free(); }
 });
+
+it.each([0,-.73,1.38])('lets a high draw pass over a rail and checks the falling edge against it at %d rad', async angle => {
+  const x = Math.sin(angle), z = Math.cos(angle), d = angle===1.38 ? .59 : .35;
+  const rail = { ...box(-x*(d+.07),50.55,-z*(d+.07),6,.55,.07),
+    rot:{ x:0, y:Math.sin(angle/2), z:0, w:Math.cos(angle/2) }, floor:'metal' as const };
+  const r = await ring({ level:5, boxes:[rail] });
+  try {
+    const b = new HeroBody(r.fight, 'heroPhone');
+    const palm = new Vector3(), point = new Vector3(), axis = new Vector3();
+    let past = 0;
+    const stride = angle ? 2 : 1;
+    for (let i=-36;i<120;i++) {
+      if (i===0) r.hand.tap('heavy');
+      r.tick();
+      if ((i+1)%stride) continue;
+      b.draw(M.tick*stride,r.hero.pos);
+      if (i<0) continue;
+      const grip = b.body.sockets.gripR;
+      grip.updateWorldMatrix(true,false);
+      palm.setFromMatrixPosition(grip.matrixWorld);
+      point.set(0,(SWORD.guard+SWORD.blade)*b.body.body.s,0).applyMatrix4(grip.matrixWorld);
+      axis.subVectors(point,palm);
+      const length = axis.length(); axis.normalize();
+      const through = r.fight.phys.cast(palm.x,palm.y,palm.z,axis.x,axis.y,axis.z,length);
+      expect(through?.t,`tick ${i}`).toBeUndefined();
+      if (point.y>51.3) past = Math.max(past,-point.x*x-point.z*z-d);
+    }
+    if (!angle) expect(past).toBeGreaterThan(.4);
+  } finally { r.fight.phys.world.free(); }
+});
