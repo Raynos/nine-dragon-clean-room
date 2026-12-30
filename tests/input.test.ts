@@ -21,6 +21,50 @@ function harness() {
 }
 
 describe('ownership of physical controls', () => {
+  it.each([20, 30, 60, 120])('takes the whole coalesced swipe without pitching through 40 degrees at once, %i Hz', hz => {
+    const { input } = harness(), move = { x: 0, y: 0 };
+    for (let i = 0; i < 6; i++) input.addTouchLook(-.35, 16);
+    let x = 0, y = 0;
+    for (let i = 0; i < Math.ceil(hz * .17) + 1; i++) {
+      input.consumeLook(move, 1 / hz);
+      if (!i) expect(move.y).toBeGreaterThan(.026);
+      expect(Math.hypot(move.x, move.y)).toBeLessThan(.165);
+      x += move.x; y += move.y;
+    }
+    const k = input.touchSens * (.75 + Math.hypot(.35, 16) * .035);
+    expect(y).toBeCloseTo(96 * k, 6);
+    expect(x).toBeCloseTo(-2.1 * k, 6);
+    expect(move).toEqual({ x: 0, y: 0 });
+  });
+
+  it.each([20, 60, 120])('preserves a full about-turn and stops at the finger, %i Hz', hz => {
+    const { input } = harness(), move = { x: 0, y: 0 };
+    const width = Math.PI / (input.touchSens * 1.85);
+    input.addTouchLook(width, 0);
+    let turned = 0;
+    for (let i = 0; i < Math.ceil(hz * .2); i++) {
+      input.consumeLook(move, 1 / hz);
+      expect(move.x).toBeLessThanOrEqual(Math.PI / 4 + .0001);
+      turned += move.x;
+    }
+    expect(turned).toBeCloseTo(Math.PI, 6);
+    input.consumeLook(move, 1 / hz);
+    expect(move.x).toBe(0);
+  });
+
+  it('keeps precise thumb placement, reversals, pause and mouse aim immediate', () => {
+    const { input, lock, win, event } = harness(), move = { x: 0, y: 0 };
+    input.addTouchLook(0, 3); input.consumeLook(move, 1 / 60);
+    expect(move.y).toBeCloseTo(3 * input.touchSens * .855, 6);
+    input.addTouchLook(0, 70); input.consumeLook(move, 1 / 60);
+    input.addTouchLook(0, -7); input.consumeLook(move, 1 / 60);
+    expect(move.y).toBeLessThan(0);
+    input.addTouchLook(0, -101); input.consumeLook(move, 1 / 60);
+    input.letGo(); input.consumeLook(move, 1 / 60); expect(move.y).toBe(0);
+    lock(true); event(win, 'mousemove', { movementX: 200, movementY: 0 });
+    input.consumeLook(move, 1 / 60);
+    expect(move.x).toBeCloseTo(200 * input.mouseSens, 6);
+  });
   it('uses the chosen keys and look settings on mouse, touch and gamepad without scaling twice', () => {
     const { input, key, event, win, lock, pad } = harness();
     const controls = { keys: { ...USUAL, forward: 'KeyB' }, turn: .5, invert: true };

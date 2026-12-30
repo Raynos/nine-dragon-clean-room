@@ -196,7 +196,7 @@ export class Page {
     const { hero, cam, parts, feet, drawing } = this, dt = this.last ? Math.min((now - this.last) / 1000, 0.1) : 0;
     this.last = now;
     parts.begin(now);
-    this.input.consumeLook(this.looked); cam.turn(this.looked.x, this.looked.y);
+    this.input.consumeLook(this.looked, dt); cam.turn(this.looked.x, this.looked.y);
     // (his last moment before a deadly landing is slower than the player's)
     const slow = hero.pace;
     if (!this.paused) for (let n = this.clock.advance(dt * slow); n > 0; n--) this.tick();

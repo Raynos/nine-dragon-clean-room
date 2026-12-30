@@ -23,9 +23,12 @@ export function touchTurn(dx: number, dy: number, sens: number): { x: number; y:
 
 export class Input {
   move = { x: 0, y: 0 };
-  /** raw look delta in "pixels" accumulated since last consumeLook() */
+  /** Requested radians accumulated since the last picture. */
   private lookX = 0;
   private lookY = 0;
+  private carryX = 0;
+  private carryY = 0;
+  private turnRate = 0;
   private owners = new Map<string, Action>();
   private held = new Set<Action>();
   private pressedAt = new Map<Action, number>();
@@ -91,6 +94,7 @@ export class Input {
     this.downAt.clear();
     this.setTouchMove(0, 0, false);
     this.lookX = this.lookY = this.move.x = this.move.y = 0;
+    this.carryX = this.carryY = this.turnRate = 0;
     this.onLetGo?.();
   }
 
@@ -239,11 +243,29 @@ export class Input {
     this.releasedAt.delete(a);
     return t - (this.downAt.get(a) ?? t);
   }
-  consumeLook(out: { x: number; y: number }) {
-    out.x = this.blocked ? 0 : this.lookX;
-    out.y = this.blocked ? 0 : this.lookY * (this.invertY ? -1 : 1);
-    this.lookX = 0;
-    this.lookY = 0;
+  consumeLook(out: { x: number; y: number }, dt = 0) {
+    let x = this.blocked ? 0 : this.lookX, y = this.blocked ? 0 : this.lookY;
+    this.lookX = this.lookY = 0;
+    if (dt > 0 && this.device === 'touch' && !this.pointerLocked && !this.blocked && !this.rangedMode) {
+      // A browser can deliver a whole flick between two pictures. Respond
+      // on this one, carrying the excess in the original direction. Never
+      // make a reversing thumb wait for the old turn to finish.
+      if (x * this.carryX + y * this.carryY < 0) this.turnRate = 0;
+      if (x * this.carryX >= 0) x += this.carryX;
+      if (y * this.carryY >= 0) y += this.carryY;
+      // A deliberate about-turn still needs *all* of its angle. Raise
+      // the speed to finish even a long flick in 160 ms at 25 Hz or up.
+      const arc = Math.hypot(x, y);
+      this.turnRate = Math.max(this.turnRate, arc / .16);
+      const step = Math.max(Math.min(.164, dt * (Math.PI / .62)), Math.min(.04, dt) * this.turnRate);
+      if (arc - step > 1e-10) {
+        const take = step / arc, keep = 1 - take;
+        this.carryX = x * keep; this.carryY = y * keep;
+        x *= take; y *= take;
+      } else this.carryX = this.carryY = this.turnRate = 0;
+    } else this.carryX = this.carryY = this.turnRate = 0;
+    out.x = x;
+    out.y = y * (this.invertY ? -1 : 1);
   }
 
   update(time: number) {

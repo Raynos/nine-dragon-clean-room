@@ -202,7 +202,8 @@ export class OneGame implements PlayedGame {
   /** one picture, `k` of the way from the last tick to the next */
   draw(dt: number, k: number, p: Playing | null): void {
     const { hero, cam, feet, was, fight, framing, fall, camera: c } = this, world = fight.slowed(dt), gone = fight.frozen ? 0 : world;
-    this.input.consumeLook(this.looked); if ((p?.hands ?? 'all') !== 'none') cam.turn(this.looked.x, this.looked.y);
+    const free = p?.hands !== 'none';
+    this.input.consumeLook(this.looked, free ? dt : 0); if (free) cam.turn(this.looked.x, this.looked.y);
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     const duel = !!p?.duel, falling = !hero.grounded && hero.drop > 3; framing.duel = duel;
     cam.gliding = hero.st === 'glide';
