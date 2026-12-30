@@ -7,6 +7,20 @@ import { planOf, type People } from '../../src/zone/people';
 
 const files = import.meta.glob<{ people: People }>('../../src/districts/*/people.ts'), zones = import.meta.glob<{ zone?: Ground; zoneNow?: () => Ground }>('../../src/districts/*/zone.ts');
 const line = [{ x: 0, y: 0, z: 0 }, { x: 14, y: 0, z: 0 }], none = { stands: [], rounds: [] };
+
+test('walkers who pause at either end of one market aisle have separate places on its slope', () => {
+  const incline = line.map(q => ({ ...q, y: q.x / 4 }));
+  const { rounds } = gather(none, { places: [{ does: 'walks', along: incline, many: 5 }] });
+  expect(rounds).toHaveLength(5);
+  for (const end of [0, 1]) {
+    const stops = rounds.map(r => r.along[end]).sort((a, b) => a.x - b.x);
+    for (const [i, p] of stops.entries()) {
+      expect(p.y).toBeCloseTo(p.x / 4);
+      if (i) expect(p.x - stops[i - 1].x).toBeGreaterThan(.7);
+    }
+  }
+  for (const r of rounds) expect(r.along[1].x - r.along[0].x).toBeGreaterThan(10);
+});
 /** the coat's hue, whatever it has faded to */
 const hue = ([r, g, b]: readonly [number, number, number]): string => { const top = Math.max(r, g, b); return [r, g, b].map((v) => (v / top).toFixed(2)).join(' '); };
 
@@ -22,7 +36,7 @@ for (const [path, get] of Object.entries(files)) test(`${path.split('/').at(-2)}
   const { people } = await get(); if (!people?.crowd) return; const { stands, rounds } = gather(people, people.crowd), all = [...stands.map((s) => ({ id: s.id, at: [s.at], coat: hue(s.dye.coat as never), goods: undefined })), ...rounds.map((r) => ({ id: r.id, at: [...r.along], coat: hue(r.dye.coat as never), goods: r.carries }))];
   expect(all.length).toBeGreaterThan(0); expect(all.length).toBeLessThanOrEqual(24); expect(() => planOf(people, 'place')).not.toThrow();
   for (const [i, a] of stands.entries()) { for (const b of [...stands.slice(i + 1), ...people.stands]) expect(apart([a.at], [b.at]), `${a.id} and ${b.id}`).toBeGreaterThan(0.45); }
-  // (six colours: more than six within 7 m would have to share one)
+  // Only the most crowded stalls can justify a repeated coat.
   for (const a of all) { const near = all.filter((b) => b !== a && apart(a.at, b.at) < ALIKE / 2); if (near.length < 5) for (const b of near) expect(a.coat, `${a.id} and ${b.id}`).not.toBe(b.coat); }
   const carry = [...rounds.map((r) => ({ id: r.id, what: r.carries, along: r.along })), ...people.rounds.map((r) => ({ id: r.id, what: r.carries, along: r.along }))]; for (const a of carry.slice(0, rounds.length)) if (a.what) for (const b of carry) if (b !== a && b.what === a.what) expect(apart(a.along, b.along), `${a.id} and ${b.id}: ${a.what}`).toBeGreaterThan(GOODS - 2);
   const made = await zones[path.replace('people.ts', 'zone.ts')]?.(), zone = made?.zone ?? made?.zoneNow?.();
