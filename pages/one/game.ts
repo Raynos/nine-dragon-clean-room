@@ -263,7 +263,7 @@ export class OneGame implements PlayedGame {
     else if (this.viewpoint.inside) this.inside.show(this.him, this.viewpoint.eyes.bend > .88);
     else this.him.group.visible = lens.hero !== false;
     this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
-    const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
+    const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world, edge);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !finder && !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all';
     // Read the left forearm after the pose is solved, in the same interpolated world as the car.

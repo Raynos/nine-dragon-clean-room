@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { Vector3 } from 'three/webgpu';
 import { fightCues } from '../../src/audio/fight-cues';
 import type { SfxId } from '../../src/audio/types';
 import type { Hit } from '../../src/combat/events';
@@ -179,6 +180,42 @@ it('a single stopped cut produces one shower at the weapon and an identical puls
     return value;
   };
   expect(await sample(30)).toBeCloseTo(await sample(120), 4);
+});
+
+it.each([-1,1])('sends splinters down the real path of the steel and leaves that groove (sign %i)', async sign => {
+  const r = await ring({ boxes:[{ ...box(3,52,-1,2,2,.1),floor:'wood' }] });
+  try {
+    const mark = new Contact(r.fight), mesh = mark.bits.mesh;
+    // As in HeroBody.edge, keep the same two vectors and pose them again.
+    const steel = [new Vector3(3-.4*sign,51.3,-.43),new Vector3(3-.4*sign,51.3,-.83)] as const;
+    mark.update(.02,steel);
+    steel[0].set(3,51,-.5); steel[1].set(3,51,-.9);
+    const at = { x:3,y:51,z:-.9 }, normal = { x:0,y:0,z:1 };
+    r.fight.emit({ type:'clang', wall:{ at,normal,floor:'wood',heavy:false } });
+    mark.update(.02,steel);
+    const a = mesh.instanceMatrix.array;
+    let shift = 0;
+    for (let i=0;i<mesh.count;i++) shift += a[i*16+12]-at.x;
+    expect(sign*shift/mesh.count).toBeGreaterThan(.012);
+    mark.update(1);
+    expect(mesh.count).toBe(2);
+    expect(a[8]*sign).toBeGreaterThan(.08);
+    expect(a[9]/a[8]).toBeCloseTo(-.75*sign,3);
+  } finally { r.fight.phys.world.free(); }
+});
+
+it('checks the ends of a vertical score against the top of the actual board', async () => {
+  const r = await ring({ boxes:[{ ...box(0,50.53,-1,4,.53,.1),floor:'wood' }] });
+  try {
+    const marks = new Contact(r.fight);
+    marks.update(.03,[new Vector3(0,51.5,-.5),new Vector3(0,51.5,-.9)]);
+    const at = { x:0,y:51,z:-.9 }, normal = { x:0,y:0,z:1 };
+    r.fight.emit({ type:'clang',wall:{ at,normal,floor:'wood',heavy:false } });
+    marks.update(.03,[new Vector3(0,51,-.5),new Vector3(0,51,-.9)]);
+    expect(marks.bits.mesh.count).toBeGreaterThan(0);
+    marks.update(1);
+    expect(marks.bits.mesh.count).toBe(0);
+  } finally { r.fight.phys.world.free(); }
 });
 
 it.each(['wood','stone','tile','metal','dirt','wet'] as const)('a checked swing leaves the right trace on %s', async floor => {

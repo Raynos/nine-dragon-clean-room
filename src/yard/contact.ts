@@ -9,21 +9,23 @@ import type { WallStrike } from '../combat/events';
 import { cuts, type Reaction } from '../combat/hurt';
 import { struckSurface } from '../combat/impact';
 import { Deck } from '../move/deck';
-import { Bits } from './effects';
+import { Bits, type Scrape } from './effects';
 import { Fire } from './fire';
 import { Flying } from './flying';
 
 /** Duration in seconds, reach in metres and peak in candela. */
 const GLOW = .098, FAR = 4.5, BRIGHT = 3.8;
+type Edge = readonly [THREE.Vector3, THREE.Vector3];
 
 /** Only cut a groove if both ends would land on the same fixed face.
  * Moving cars, cloth, thin edges and gaps still throw fragments. */
-function roomForCut(phys: Fight['phys'], { at, normal, floor, fixture }: WallStrike): boolean {
+function roomForCut(phys: Fight['phys'], { at, normal, floor, fixture }: WallStrike, stroke:Scrape): boolean {
   if (fixture || floor === 'wet' || floor === 'dirt' || Math.abs(normal.y) > .001) return false;
   const { x, z } = normal;
   if (x*x+z*z < .999) return false;
   const end = (s: number) => {
-    const hit = phys.cast(at.x + .03*x + s*z, at.y + s*.19, at.z + .03*z - s*x, -x, 0, -z, .04);
+    const hit = phys.cast(at.x + .03*x + s*z*stroke.along, at.y + s*stroke.up,
+      at.z + .03*z - s*x*stroke.along, -x, 0, -z, .04);
     return hit && Math.abs(hit.t-.03) < .002 && hit.canvas == null ? hit.collider : null;
   };
   // Brass posts and rails have a generous clearance box around the
@@ -44,8 +46,11 @@ export class Contact {
   private peak = 0;
   private clang: { at: Vec; dx: number; dz: number; floor: number; roof?: Deck } | null = null;
   private readonly flying: Flying; private readonly fire: Fire;
+  private readonly struck: { wall:WallStrike; floor:number; roof?:Deck; direction:number }[] = [];
+  private readonly previous: Edge = [new THREE.Vector3(),new THREE.Vector3()];
+  private cutting = false;
   /** `light`: Contact.lamp(), which stands in the scene already */
-  constructor(fight: Fight, private readonly light: THREE.PointLight = Contact.lamp()) {
+  constructor(private readonly fight: Fight, private readonly light: THREE.PointLight = Contact.lamp()) {
     // (always in the scene and dark: a light that comes and goes would have every material made anew)
     this.flying = new Flying(fight, (at, k) => { this.flash(at, k); }); this.fire = new Fire(fight, (at, k) => { this.flash(at, k); }); this.group.add(this.bits.mesh, this.flying.group, this.fire.group); if (!light.parent) this.group.add(light);
     const { bits } = this, hero = fight.hero;
@@ -97,8 +102,11 @@ export class Contact {
         case 'clang': {
           const roof = this.deck?.on(me) ? this.deck : undefined;
           if (e.wall) {
-            const k = bits.scrape(e.wall, me.y, roomForCut(fight.phys, e.wall), roof);
-            if (k) this.flash(e.wall.at, k);
+            // The sound and shock start on the combat tick. Emit fragments
+            // this picture once the wrists and edge have been solved.
+            const id = fight.fighter.act?.move.id;
+            const direction = id==='back cut' ? 1 : id==='cut' || id==='draw cut' ? -1 : 0;
+            this.struck.push({ wall:e.wall, floor:me.y, roof, direction });
             break;
           }
           const s = Math.sin(hero.facing), c = Math.cos(hero.facing);
@@ -156,8 +164,35 @@ export class Contact {
     this.light.intensity = this.peak = BRIGHT * k;
     this.age = 0;
   }
+  /** Find which part of the steel has touched, then follow that same
+   * part back one picture. The trail starts halfway along the blade.
+   * A strike near the guard needs the rest of the line behind it. */
+  private motion({ at, normal:n }: WallStrike, edge:Edge|null, dt:number, direction:number): Scrape {
+    if (this.cutting && edge && dt>0 && dt<.12) {
+      const [a,b] = edge, [c,d] = this.previous;
+      const x = b.x-a.x, y = b.y-a.y, z = b.z-a.z;
+      const k = ((at.x-a.x)*x+(at.y-a.y)*y+(at.z-a.z)*z)/Math.max(.001,x*x+y*y+z*z);
+      const u = Math.max(-1,Math.min(1,k));
+      const dx = (1-u)*(a.x-c.x)+u*(b.x-d.x), dz = (1-u)*(a.z-c.z)+u*(b.z-d.z);
+      const up = (1-u)*(a.y-c.y)+u*(b.y-d.y), along = n.z*dx-n.x*dz;
+      const length = Math.hypot(along,up);
+      if (length>.015) return { along:along/length, up:up/length, power:Math.min(1,length/(dt*21)) };
+    }
+    // A slow picture can contain both the wind-up and first contact.
+    return direction ? { along:direction*.96, up:-.28, power:.55 } : { along:.98, up:.2, power:0 };
+  }
   /** `dt` seconds of the game: the air is not held when the two of them are */
-  update(dt: number): void {
+  update(dt: number, edge:Edge|null = null): void {
+    if (this.struck.length) {
+      for (const { wall, floor, roof, direction } of this.struck) {
+        const stroke = this.motion(wall,roof ? null : edge,dt,direction);
+        const k = this.bits.scrape(wall,floor,roomForCut(this.fight.phys,wall,stroke),stroke,roof);
+        if (k) this.flash(wall.at,k);
+      }
+      this.struck.length = 0;
+    }
+    this.cutting = !!edge;
+    if (edge) { this.previous[0].copy(edge[0]); this.previous[1].copy(edge[1]); }
     if (this.clang) {
       const { at, dx, dz, floor, roof } = this.clang;
       this.bits.sparks(at, dx, dz, 12, floor, roof);

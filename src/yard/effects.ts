@@ -63,6 +63,9 @@ const FRESH = {
   stone: new THREE.Color(0xa9a099), tile: new THREE.Color(0xedcfb1), wet: new THREE.Color(0x8eabcb),
 };
 const MAX = 260, G = 9.81, LIFT = .008;
+/** Travel along the struck face, projected onto its tangent and up. */
+export interface Scrape { along:number; up:number; power:number }
+
 /** Fragments, stains and cut marks all share one mesh and one limit. */
 export class Bits {
   readonly mesh: THREE.InstancedMesh;
@@ -96,15 +99,17 @@ export class Bits {
   }
   /** What breaks away from a wall. The cut is a dark groove with a
    * shorter rim of freshly exposed material. Return the flash strength. */
-  scrape({ at, normal, floor, heavy }: WallStrike, ground: number, score: boolean, roof?: Roof): number {
+  scrape({ at, normal, floor, heavy, fixture }: WallStrike, ground: number, score: boolean, stroke: Scrape, roof?: Roof): number {
     const { x, z } = normal, metal = floor === 'metal', wet = floor === 'wet';
-    const hot = metal ? 9 : floor === 'stone' ? 2 : 0;
+    const hot = fixture==='post' ? 4 : metal ? 9 : floor === 'stone' ? 2 : 0;
     const n = (metal ? 11 : 7) + (heavy ? 4 : 0);
     for (let i=0; i<n; i++) {
       const kind = i < hot ? 'spark' : wet ? 'spray' : 'chip';
       const k = (heavy ? 1.24 : 1) * (i < hot ? 1.85 : 1);
-      const back = this.dice(.45,2.2)*k, along = this.dice(-1.7,1.7)*k;
-      const up = this.dice(-1.2,1.9)*k + back*normal.y;
+      // Most filings run with the steel. The heavier fragments fall away.
+      const drag = stroke.power*(kind==='spark' ? 2.2 : 1.42);
+      const back = this.dice(.45,2.2)*k, along = (this.dice(-1.47,1.47)+drag*stroke.along)*k;
+      const up = (this.dice(-1.2,1.9)+drag*stroke.up)*k + back*normal.y;
       const span = kind === 'spark' ? this.dice(.075,.17) : this.dice(.31,.71);
       this.add(kind, at, x*back + z*along, up, z*back - x*along, span, this.dice(.006,.015), ground, roof,
         kind === 'chip' && (floor !== 'stone' || i%2) ? FRESH[floor] : undefined);
@@ -113,12 +118,12 @@ export class Bits {
       const length = this.dice(.125,.163) * (heavy ? 1.14 : 1);
       const p = { x:at.x + x*.002, y:at.y, z:at.z + z*.002 };
       const line = (len: number, width: number, hue?: THREE.Color) =>
-        this.add('score', p, z*len, .19*len, -x*len, 35, width, ground, undefined, hue);
+        this.add('score', p, z*len*stroke.along, len*stroke.up, -x*len*stroke.along, 35, width, ground, undefined, hue);
       line(length,.009);
-      p.y += .005;
+      p.x -= .005*z*stroke.up; p.y += .005*stroke.along; p.z += .005*x*stroke.up;
       line(length*.8,.004,FRESH[floor]);
     }
-    return (metal ? .52 : hot ? .14 : 0) * (heavy ? 1.33 : 1);
+    return (fixture==='post' ? .27 : metal ? .52 : hot ? .14 : 0) * (heavy ? 1.33 : 1);
   }
   /** Hot filings along the edge either side of the contact. A few
    *  deflect steeply down and can skip off the floor before cooling. */
