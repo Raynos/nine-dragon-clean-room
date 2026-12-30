@@ -346,6 +346,7 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
     const falloff = turn.mul(turn).mul(0.295).oneMinus();
     const wrap = mix(vec3(0.63, 0.604, 0.63), vec3(1.139, 1.123, 1.104), bounce).mul(falloff);
     base = base.mul(mix(vec3(1), wrap, isFace));
+    if (drops) base = drops.focus(base, Nf, positionViewDirection, fine);
     // The shop window crosses the sweep of the locks. The strand map
     // breaks up each reflected band without more texture fetches.
     const comb = d.a.sub(0.5);

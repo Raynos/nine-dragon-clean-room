@@ -28,6 +28,8 @@ it('uses the same water on both coats but bends the light around individual drop
     }
     return reads(root as Parameters<typeof reads>[0]);
   }
+  expect(wet(near.colorNode)).toBe(true);
+  expect(wet(far.colorNode)).toBe(true);
   expect(wet(near.roughnessNode)).toBe(true);
   expect(wet(far.roughnessNode)).toBe(true);
   expect(wet(far.normalNode)).toBe(false);

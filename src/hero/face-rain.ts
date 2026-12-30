@@ -12,7 +12,7 @@ export function faceRain(water: N, face: N, brim: N, up: N) {
   const open = smoothstep(-.56, .34, up).mul(brim).mul(face);
   const wet = water.y.mul(open);
   const drops = Fn(() => {
-    const out = vec2(0).toVar('cheekRain');
+    const out = vec3(0).toVar('cheekRain');
     If(wet.greaterThan(.03), () => {
       const col = mm.x.mul(.1);
       const sheet = vec2(col, mm.y.div(24).add(col.floor().mul(.413)));
@@ -31,10 +31,26 @@ export function faceRain(water: N, face: N, brim: N, up: N) {
       const path = smoothstep(.46, .01, x.mul(x)).mul(smoothstep(.05, .89, end)).mul(smoothstep(.2, -3, y));
       const cap = d.oneMinus().max(0);
       const high = cap.mul(r).mul(.00038).add(path.mul(.00014));
-      const film = smoothstep(1.16, .49, d).add(path.mul(.42)).min(1);
-      out.assign(vec2(high, film).mul(live));
+      const lens = smoothstep(1.16, .49, d);
+      const film = lens.add(path.mul(.42)).min(1);
+      const rim = smoothstep(1.73, 1.03, d).sub(lens);
+      out.assign(vec3(high, film, rim).mul(live));
     });
     return out;
   })().mul(wet).mul(scale);
-  return { height: drops.x, film: drops.y };
+  // The air above the street is brighter than the pavement. Its wide
+  // reflection crosses each moving cap. The curved water also gathers
+  // light from a narrow band at its foot. Both follow the incident light
+  // in the material so an unlit face stays dark.
+  function focus(base: N, n: N, v: N, fleck: N): N {
+    const reflection = n.y.mul(dot(n, v)).mul(2).sub(v.y);
+    const high = smoothstep(.14, .81, reflection);
+    const strip = smoothstep(.29, .033, reflection.sub(.48).abs());
+    const beads = smoothstep(.45, .73, fleck).mul(wet).mul(scale);
+    const catchment = drops.y.add(beads.mul(.37));
+    const bright = catchment.mul(strip.mul(.36).add(high.mul(.19)).add(.015));
+    const edge = drops.z.mul(.23).add(drops.y.mul(.11));
+    return base.mul(edge.oneMinus()).add(vec3(.77, .88, 1).mul(bright));
+  }
+  return { height: drops.x, film: drops.y, focus };
 }
