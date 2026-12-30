@@ -2,8 +2,9 @@
 // graph of nodes it has not met, so what differs from head to head is no number in the graph: it is read from the mesh (`userData.face`) as the mesh is drawn.
 // The moves of a face come the same way, from one picture for each shape: three's own are tied to one shape for good.
 import * as THREE from 'three/webgpu';
-import { Few } from './few';
-import { LEAST, TURNS } from './deltas';
+import { atOnce } from '../core/breath';
+import { listMoves, MOST, STEP, WIDE, type Listed } from './list';
+export { LEAST, TURNS } from './deltas';
 import { t, type N } from './tsl';
 import type { Head } from './file';
 import type { Look } from './person';
@@ -34,56 +35,7 @@ export class Pictures {
   use(n: N): N { return t.Fn(() => { t.OnObjectUpdate((o: Drawn) => { const f = faceOf(o); if (f) for (const { node, get } of this.all) node.value = get(f); }); return n; })(); }
 }
 
-/** as many moves as any face has, in fours */
-const MOST = 24;
 export interface Moves { /** made anew if the shape was given back and is drawn once more */ readonly picture: THREE.DataTexture; count: number; /** how far each is made */ much: Float32Array; /** how the head is turned: a shadow is thrown by the moved face as well */ skull: THREE.Matrix4 }
-/** points in a row of the picture, and what a half float counts up to exactly, with room */
-const WIDE = 512, STEP = 1024;
-/** The integer fields in the point headers and move numbers share the same 2,049 half-float values. */
-const small = Uint16Array.from({ length: 2049 }, (_, n) => THREE.DataUtils.toHalfFloat(n));
-/** less than this nobody sees: a hundredth of a millimetre, and a twentieth of a degree of a normal's turn */
-export { LEAST, TURNS };
-interface Listed { data: Uint16Array<ArrayBuffer>; high: number; count: number }
-/** All moves of a shape as one list, point by point: first for every point where its own begin and how many there are, then those, each two texels: how far the point goes and by which move, and how its
- *  normal turns. A point of the chin knows two or three of the twenty, one at the back of the head none. (As twenty whole tables side by side, nearly all of it zeros, they were 80 MB of a phone's graphics
- *  chip round West Market and 90 of its page: 24 December 2026.) Half floats: a move of 3 cm to within 0.02 mm */
-function lists(by: readonly THREE.BufferAttribute[], turn: readonly THREE.BufferAttribute[] | null, points: number): Listed {
-  const half = THREE.DataUtils.toHalfFloat, many = new Uint8Array(points), last = new Int8Array(points), next = new Uint32Array(points);
-  let all = points;
-  // A point can move, turn, or both. Count its two texels once, then write each half directly into its final place.
-  function each(data?: Uint16Array): void {
-    last.fill(-1);
-    for (let k = 0; k < by.length; k++) for (let from = 0; from < 8; from += 4) {
-      const a = from === 0 ? by[k] : turn?.[k];
-      if (!a) continue;
-      const sparse = a instanceof Few ? a.at : undefined, v = a.array, least = from === 0 ? LEAST : TURNS;
-      for (let j = 0, end = sparse?.length ?? a.count; j < end; j++) {
-        const i = sparse ? sparse[j]! : j;
-        const x = sparse ? v[j * 3]! : a.getX(i), y = sparse ? v[j * 3 + 1]! : a.getY(i), z = sparse ? v[j * 3 + 2]! : a.getZ(i);
-        if (Math.abs(x) < least && Math.abs(y) < least && Math.abs(z) < least) continue;
-        if (last[i] !== k) {
-          last[i] = k;
-          if (data) { data[next[i]! + 3] = small[k]!; next[i]! += 8; }
-          else { many[i]!++; all += 2; }
-        }
-        if (data) {
-          const p = next[i]! - 8 + from;
-          data[p] = half(x); data[p + 1] = half(y); data[p + 2] = half(z);
-        }
-      }
-    }
-  }
-  each();
-  if (all > STEP * 2048) throw new Error(`a shape with ${(all - points) / 2} moved points: too many for its list`);
-  const high = Math.max(1, Math.ceil(all / WIDE)), data = new Uint16Array(WIDE * high * 4);
-  let from = points;
-  for (let i = 0; i < points; i++) {
-    next[i] = from * 4; data[i * 4] = small[from % STEP]!; data[i * 4 + 1] = small[Math.floor(from / STEP)]!;
-    data[i * 4 + 2] = small[many[i]!]!; from += many[i]! * 2;
-  }
-  each(data);
-  return { data, high, count: by.length };
-}
 const pictures = new WeakMap<THREE.BufferGeometry, THREE.DataTexture>();
 const gone = ({ target: g }: { target: THREE.BufferGeometry }): void => { pictures.get(g)?.dispose(); pictures.delete(g); g.removeEventListener('dispose', gone); };
 function pictureOf(g: THREE.BufferGeometry, { data, high }: Listed): THREE.DataTexture {
@@ -92,8 +44,7 @@ function pictureOf(g: THREE.BufferGeometry, { data, high }: Listed): THREE.DataT
 }
 /** the moves of a shape as a picture, and the shape without them */
 export function movesOf(g: THREE.BufferGeometry, skull: THREE.Matrix4): Moves {
-  const { position, normal } = g.morphAttributes; if ((position?.length ?? 0) > MOST) throw new Error(`a face with ${position!.length} moves: at most ${MOST}`);
-  /* (several can wear one shape: the first of them lists its moves) */ const all = (g.userData.listed ??= lists((position ?? []) as THREE.BufferAttribute[], (normal ?? null) as THREE.BufferAttribute[] | null, g.attributes.position.count)) as Listed;
+  const all = (g.userData.listed ??= atOnce(listMoves(g))) as Listed;
   g.morphAttributes = {}; pictureOf(g, all); return { get picture() { return pictureOf(g, all); }, count: all.count, much: new Float32Array(MOST), skull };
 }
 

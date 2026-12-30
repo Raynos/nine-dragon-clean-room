@@ -1,6 +1,7 @@
 // Reads a head that tools/faces/pack.py made: 16-bit places, moves kept only where the skin moves, three pictures. On the site its shapes are packed once more (tools/packed-heads.ts).
 // Millimetres in the file, metres on the page. Y is up, the face looks along +Z, the origin lies between the eyes.
 import { Few } from './few';
+import { listMoves } from './list';
 import { diction } from './diction';
 import { atOnce, between } from '../core/breath';
 import { unpack } from '../core/packed';
@@ -157,10 +158,14 @@ const ahead = new WeakMap<Head, Map<string, THREE.BufferGeometry>>();
 /** The same shape a few milliseconds a picture, while something is on the screen: a face's moves take 60 to 130 ms, which in one go is a jerk. Before that nobody waits for a picture, and it is made at once */
 export async function geometryAhead(head: Head, name: string, turn: boolean, slim = false, /** before the first picture too: the page only waits for the network just then */ early = false): Promise<void> {
   if (!early) if (typeof document === 'undefined' || document.documentElement.dataset?.shown !== 'yes') return;
-  const g = await between(shape(head, name, turn, slim)); let all = ahead.get(head); if (!all) ahead.set(head, (all = new Map())); all.set(`${name} ${turn} ${slim}`, g);
+  const key = `${name} ${turn} ${slim}`;
+  if (ahead.get(head)?.has(key)) return;
+  const g = await between(shape(head, name, turn, slim, true));
+  let all = ahead.get(head); if (!all) ahead.set(head, (all = new Map()));
+  all.set(key, g);
 }
 /** it stops for breath after every move of the face */
-function* shape(head: Head, name: string, turn: boolean, slim: boolean): Generator<undefined, THREE.BufferGeometry> {
+function* shape(head: Head, name: string, turn: boolean, slim: boolean, prepare = false): Generator<undefined, THREE.BufferGeometry> {
   const p = head.file.parts[name], g = new THREE.BufferGeometry();
   if (!p) throw new Error(`This head has no part named ${name}`);
   const data = head.data[p.file];
@@ -245,5 +250,8 @@ function* shape(head: Head, name: string, turn: boolean, slim: boolean): Generat
   }
   g.morphAttributes.position = by;
   if (rest) g.morphAttributes.normal = tilt;
+  // Include the half-float table in the same budget as the shape. Making
+  // it during assembly used to stall the first meeting with the wearer.
+  if (prepare) g.userData.listed = yield* listMoves(g);
   return g;
 }

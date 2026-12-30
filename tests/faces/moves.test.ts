@@ -1,6 +1,27 @@
 import { readFileSync } from 'node:fs';
+import { Matrix4 } from 'three/webgpu';
 import { expect, test, vi } from 'vitest';
-import { geometry, type Head, type HeadFile } from '../../src/faces/file';
+import { geometry, geometryAhead, type Head, type HeadFile } from '../../src/faces/file';
+import { movesOf } from '../../src/faces/own';
+
+test('the prepared head already has its expression sheet when the first wearer takes it', async () => {
+  const read = (name: string) => readFileSync(new URL('../../src/faces/heads/ho/' + name, import.meta.url));
+  const file = JSON.parse(read('head.json').toString()) as HeadFile;
+  const head = { file, data: { play: new Uint8Array(read('play.bin')).buffer }, diction: true } as unknown as Head;
+  for (const part of ['play', 'hair play']) {
+    const skin = part === 'play', skull = new Matrix4();
+    await geometryAhead(head, part, skin, skin, true);
+    const ready = geometry(head, part, skin, skin), second = geometry(head, part, skin, skin);
+    const data = ready.userData.listed?.data;
+    expect(data).toBeInstanceOf(Uint16Array);
+    const one = movesOf(ready, skull), two = movesOf(second, skull);
+    expect(one.picture.image.data).toBe(data);
+    expect(one.picture).not.toBe(two.picture);
+    expect(Buffer.compare(Buffer.from(data.buffer), Buffer.from(two.picture.image.data!.buffer))).toBe(0);
+    expect(one.count).toBe(two.count);
+    ready.dispose(); second.dispose();
+  }
+});
 
 test('Ho’s hair follows the moving skin exactly without a temporary view per vertex', () => {
   const read = (name: string) => readFileSync(new URL('../../src/faces/heads/ho/' + name, import.meta.url));
