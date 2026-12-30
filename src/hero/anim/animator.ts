@@ -776,7 +776,9 @@ export class Animator {
     const keeps = !!st.contact || st.rope?.wall !== undefined || m === 'ladder' || m === 'climb' || m === 'hang' || m === 'mantle';
     // (and in his stride a foot leaves the floor as fast as in a blow: held back there, the knee goes ahead without it and up through the coat)
     const strides = there && !inBlow && speed > 1 && !st.action;
-    this.flow.lower(p, dt, st.pos.x, st.pos.y, st.pos.z, st.facing, this.stands, keeps || stiff, strides || (inBlow && !!st.clip), inBlow ? this.drops : null,
+    // A hopper has rigid legs but no external handhold. Let the pelvis
+    // follow the shove out of hit-stop instead of snapping the whole torso.
+    this.flow.lower(p, dt, st.pos.x, st.pos.y, st.pos.z, st.facing, this.stands, keeps, strides || (inBlow && !!st.clip), inBlow ? this.drops : null,
       /* (on a stair a foot stays where it was seen to come down only if that is the tread it was meant for) */ this.stair && !inBlow ? (sd, x, z) => { const f = this.feet[sd], l = Math.hypot(x, z), k = l > 1e-3 ? 1 + KERB / l : 1, h = this.under?.(f.x + x * k, f.z + z * k, st.pos.y, 0.004) ?? null; return h !== null && Math.abs(h + this.ballH - f.y) < 0.05; } : null);
     for (const sd of SIDES) if (this.stands[sd]) { const f = this.feet[sd], at = this.flow.set[sd]; f.x += at.x; f.z += at.z; }
     this.settle(p, dt, keeps || stiff || !holds, inBlow);
@@ -1796,7 +1798,10 @@ export class Animator {
    */
   private poseStiff(p: Pose, ground: Pose, st: HeroState, sinF: number, cosF: number, own: boolean) {
     const S = this.S, s = this.s, r = this.rig, id = r.id;
-    const air = st.grounded ? 0 : 1, land = st.grounded ? Math.max(0, 1 - this.sinceLand / 0.22) : 0, up = clamp(st.vel.y / 4, -1, 1) * air, rock = Math.sin(this.t * 1.1) * 0.01;
+    // Both soles stop together. The knees absorb the fall over the next
+    // 65 ms before the rigid body rises back up, arms following the trunk.
+    const land = st.grounded ? ss(0, .065, this.sinceLand) * ss(.22, .065, this.sinceLand) : 0;
+    const air = st.grounded ? 0 : 1, up = clamp(st.vel.y / 4, -1, 1) * air, rock = Math.sin(this.t * 1.1) * 0.01;
     p.copy(ground);
     p.hipsRot.set(0.05 + 0.05 * air + 0.1 * land + rock, 0, 0);
     p.spine.set(0.02, 0, 0); p.chest.set(0.02 - 0.03 * land, 0, 0); p.neck.set(-0.04, 0, 0); p.head.set(-0.05 + 0.12 * land, 0, rock);

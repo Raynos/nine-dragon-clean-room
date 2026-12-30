@@ -98,6 +98,26 @@ describe('the jiangshi', () => {
     expect(Math.abs(at(h, 'hips').y - stoodHips)).toBeLessThan(0.01);
   });
 
+  it('takes the weight of the landing over several pictures even when winding up a shove', () => {
+    const h = make(0, 'npcPhone'), st = state(), dt = 1 / 60;
+    run(h, st, 1);
+    const height = () => at(h, 'chest').y - h.group.position.y;
+    // A seal pulse in the long fight starts while the hopper is coming down.
+    // On contact the ribcage used to drop the whole 6 cm in a single tick.
+    const samples: number[] = [];
+    for (let i = -19; i <= 16; i++) {
+      const t = Math.min(i * dt, 0);
+      st.grounded = i >= 0;
+      st.pos.y = -16 * t * (t + 1 / 3);
+      st.vel.y = i >= 0 ? 0 : -32 * t - 16 / 3;
+      if (i >= -5) st.action = { name: 'shove', t: (i + 5) * dt / 1.1 };
+      h.update(dt, st);
+      if (i >= -1) samples.push(height());
+    }
+    expect(samples[0] - Math.min(...samples)).toBeGreaterThan(.036);
+    expect(Math.max(...samples.slice(1).map((v, i) => Math.abs(v - samples[i])))).toBeLessThan(.027);
+  });
+
   it('throws both hooked hands up over its head and rakes them down in front; knocked down it lies flat, and gets up with its arms out again', () => {
     const h = make(), st = state(), s = h.rig.m.H / 1.75;
     run(h, st, 1);
