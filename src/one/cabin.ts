@@ -30,7 +30,7 @@ export const says = (talk: string, line: string | null): string | null => { cons
 const DOORS = [CREW[0], CREW[3]];
 
 export class Cabin implements Extra {
-  readonly ho: Standing; readonly all: Standing[]; /** Ho has his own head on */ private readonly faced: Promise<void>; private open = false;
+  readonly ho: Standing; readonly all: Standing[]; /** Both speakers are ready before the lens enters */ private readonly faced: Promise<void[]>; private open = false;
   private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>, actors: readonly (() => Standing)[]) {
     const him = () => game.hero.pos;
     this.all = actors.map(stand => stand()); this.ho = this.all[0]; for (const s of this.all) s.looks = him;
@@ -52,7 +52,10 @@ export class Cabin implements Extra {
     chief.looks = () => !this.open && ((game.line === 'evening' && young.spoken > .32) || (game.line === 'other' && chief.spoken < .24)) ? young.pos : him();
     chief.feels = () => !this.open && game.line === 'other' ? { browDown: .36, squint: .14 } : null;
     this.all[2].looks = () => !this.open && game.line === 'other' && chief.spoken > .13 ? chief.pos : him();
-    this.faced = headed(this.ho.body, 'ho'); game.extras.add(this);
+    // The officer is framed from across the aisle. Keep the peaked cap on
+    // his body and the play head under it, also in the shot over Ho's arm.
+    this.faced = Promise.all([headed(young.body, 'ho'), headed(chief.body, 'officer', true, false)]);
+    game.extras.add(this);
   }
   // Make each body alongside the passengers as soon as its parts arrive. Only attach the complete cast together.
   private static async build(game: Game): Promise<Cabin> {
@@ -60,7 +63,7 @@ export class Cabin implements Extra {
     const [people, ...actors] = await Promise.all([
       passengers(game),
       partsOf(HO, 'npc', true).then(parts => Standing.making(scene, HO, PLACES.ho[0], { bucket: true, parts })),
-      partsOf(SERGEANT).then(parts => Standing.making(scene, SERGEANT, PLACES.sergeant[0], { parts })),
+      partsOf(SERGEANT, 'npc', true).then(parts => Standing.making(scene, SERGEANT, PLACES.sergeant[0], { parts })),
       ...DOORS.map((role, i) => partsOf(role).then(parts => Standing.making(scene, role, PLACES.doors[i], { holds: true, parts }))),
     ]);
     const cabin = new Cabin(game, people, actors);
