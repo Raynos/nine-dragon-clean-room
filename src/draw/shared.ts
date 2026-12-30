@@ -30,7 +30,17 @@ export interface SharedOptions {
 }
 interface Hole { geometry: number; vertices: number; indices: number }
 interface Set { mesh: THREE.BatchedMesh; holes: Hole[]; live: number; /** where its pieces' own corners lie */ box: THREE.Box3 }
-interface Piece { set: Set; geometry: number; instance: number; vertices: number; indices: number }
+interface Piece { set: Set; geometry: number; instance: number; vertices: number; indices: number; shown: boolean; empty: boolean }
+
+// Three issues a draw for every visible range in the batch, even when
+// the occlusion or distance cut left no triangles. Keep the range's
+// state separate from requests to hide the piece for a particular pass.
+function rangeChanged(p: Piece, count: number): void {
+  const empty = count === 0;
+  if (p.empty === empty) return;
+  p.empty = empty;
+  p.set.mesh.setVisibleAt(p.instance, p.shown && !empty);
+}
 
 // The sun can ask for a shadow after the camera has encoded a floor, but
 // before WebGPU submits its commands. Both passes used the last upload to
@@ -123,26 +133,29 @@ export class SharedMeshes {
     const instance = set.mesh.addInstance(slot);
     set.mesh.setMatrixAt(instance, matrix);
     set.live++; set.mesh.visible = true;
-    this.pieces.set(id, { set, geometry: slot, instance, vertices: room.vertices, indices: room.indices });
+    const piece = { set, geometry: slot, instance, vertices: room.vertices, indices: room.indices, shown: true, empty: false };
+    rangeChanged(piece, geometry.index.count);
+    this.pieces.set(id, piece);
   }
 
   move(id: string, matrix: THREE.Matrix4): void { const p = this.need(id); p.set.mesh.setMatrixAt(p.instance, matrix); }
-  show(id: string, shown: boolean): void { const p = this.need(id); p.set.mesh.setVisibleAt(p.instance, shown); }
+  show(id: string, shown: boolean): void { const p = this.need(id); p.shown = shown; p.set.mesh.setVisibleAt(p.instance, shown && !p.empty); }
 
   /** the piece `id` takes the place and the name of `as`, and is drawn: it was put in ahead, unseen */
-  become(id: string, as: string): void { const p = this.need(id); this.remove(as); this.pieces.delete(id); this.pieces.set(as, p); p.set.mesh.setVisibleAt(p.instance, true); }
+  become(id: string, as: string): void { const p = this.need(id); this.remove(as); this.pieces.delete(id); this.pieces.set(as, p); this.show(as, true); }
 
   /** Pieces whose box passes are not drawn until what this gives back is called */
   without(passes: (box: THREE.Box3) => boolean): () => void {
     const box = new THREE.Box3(), m = new THREE.Matrix4(), gone: string[] = [];
-    for (const [id, p] of this.pieces) { const { mesh } = p.set; if (!mesh.getVisibleAt(p.instance) || !mesh.getBoundingBoxAt(p.geometry, box)) continue; mesh.getMatrixAt(p.instance, m); if (passes(box.applyMatrix4(m))) { mesh.setVisibleAt(p.instance, false); gone.push(id); } }
+    for (const [id, p] of this.pieces) { const { mesh } = p.set; if (!mesh.getVisibleAt(p.instance) || !mesh.getBoundingBoxAt(p.geometry, box)) continue; mesh.getMatrixAt(p.instance, m); if (passes(box.applyMatrix4(m))) { this.show(id, false); gone.push(id); } }
     return () => { for (const id of gone) if (this.has(id)) this.show(id, true); };
   }
 
   /** Draws only a part of its triangles, by the numbers of its own index (src/look/far/hand-over.ts `range`) */
   part(id: string, start: number, count: number): void {
     const p = this.need(id), all = (p.set.mesh as unknown as { _geometryInfo: { indexStart: number; indexCount: number; start: number; count: number }[] })._geometryInfo[p.geometry]!;
-    all.start = all.indexStart + start; all.count = Math.min(count, all.indexCount - start);
+    all.start = all.indexStart + start; all.count = Math.max(0, Math.min(count, all.indexCount - start));
+    rangeChanged(p, all.count);
   }
 
   /** Draws only these stretches of its triangles, from and how many numbers of `all`, the index it came with: they are packed one behind the other, so what is left out costs nothing */
@@ -150,6 +163,7 @@ export class SharedMeshes {
     const p = this.need(id), index = p.set.mesh.geometry.index!, to = index.array as Uint32Array, its = (p.set.mesh as unknown as { _geometryInfo: { vertexStart: number; indexStart: number; start: number; count: number }[] })._geometryInfo[p.geometry]!;
     let at = its.indexStart; const { vertexStart: v } = its; for (const [from, count] of stretches) for (let i = from, end = from + count; i < end; i++) to[at++] = all[i]! + v;
     its.start = its.indexStart; its.count = at - its.indexStart; if (its.count) { index.addUpdateRange(its.indexStart, its.count); index.needsUpdate = true; }
+    rangeChanged(p, its.count);
   }
 
   remove(id: string): void {

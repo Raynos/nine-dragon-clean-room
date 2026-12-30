@@ -14,6 +14,34 @@ function drawn(s: SharedMeshes, instance = 0): number[] {
   return [Math.min(...xs), Math.max(...xs), range.count];
 }
 
+it('omits empty ranges from batched draws and restores their individual visibility', () => {
+  const s = new SharedMeshes(new THREE.MeshBasicMaterial()), g = box(2);
+  s.add('floor', g, at(0)); s.add('door', g, at(2));
+  const [mesh] = meshes(s);
+  s.part('floor', 0, 0);
+  expect(mesh.getVisibleAt(0)).toBe(false);
+  expect(mesh.getVisibleAt(1)).toBe(true);
+  s.show('floor', true);
+  expect(mesh.getVisibleAt(0)).toBe(false);
+  s.part('floor', 0, 12);
+  expect(mesh.getVisibleAt(0)).toBe(true);
+  expect(drawn(s)[2]).toBe(12);
+  s.show('floor', false);
+  s.part('floor', 0, 0); s.part('floor', 0, 6);
+  expect(mesh.getVisibleAt(0)).toBe(false);
+  s.show('floor', true);
+  const restore = s.without(() => true);
+  s.only('floor', g.index!.array, []);
+  s.only('floor', g.index!.array, [[0, 6]]);
+  expect(mesh.getVisibleAt(0)).toBe(false);
+  restore();
+  expect(mesh.getVisibleAt(0)).toBe(true);
+  s.only('floor', g.index!.array, []);
+  expect(mesh.getVisibleAt(0)).toBe(false);
+  s.only('floor', g.index!.array, [[6, 12]]);
+  expect(mesh.getVisibleAt(0)).toBe(true);
+});
+
 it('keeps every piece whole while others come and go', () => {
   const s = new SharedMeshes(new THREE.MeshBasicMaterial());
   s.add('a', box(2), at(0)); s.add('b', box(4), at(10)); s.add('c', box(6), at(20));
