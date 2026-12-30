@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, frontFacing, mix, normalize, select, transformNormalToView, uniform, vec3 } from 'three/tsl';
 import type { RGB } from '../town/clothes';
-import { fruit, greens } from './produce';
+import { fruit, greens, packing } from './produce';
 import { bow, yoke } from './yoke';
 import { basket, stave } from './bamboo';
 import type { Baskets } from './loads';
@@ -136,8 +136,10 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
       { g: new THREE.CylinderGeometry(.16, .15, .018, 20).translate(0, -.893, z), c: hex(0x56371b) },
       { g: new THREE.TorusGeometry(.213, .014, 5, 24).rotateX(Math.PI / 2).translate(0, -.7, z), c: hex(0x815126) },
       { g: new THREE.CircleGeometry(.205, 20).rotateX(-Math.PI / 2).translate(0, -.737, z), c: hex(z > 0 ? 0x15250c : 0x291502) },
-      ...(z > 0 ? [[0, 0], [.12, .03], [-.05, .12], [-.12, -.03], [.04, -.12]].flatMap(([x, d], i) =>
-        laid(greens(i + 1, i ? .128 : .14), x!, i ? -.703 : -.66, z + d!, .57))
+      ...(z > 0 ? [
+        ...laid(packing(17, .206), 0, -.731, z, .69),
+        ...[[0, 0], [.12, .03], [-.05, .12], [-.12, -.03], [.04, -.12]].flatMap(([x, d], i) =>
+          laid(greens(i + 1, i ? .135 : .164), x!, -.723, z + d!, .57))]
         : laid(fruit('orange', 2, .205, .042, 7), 0, -.695, z, .43)),
     ]),
   ],

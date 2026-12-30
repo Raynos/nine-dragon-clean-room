@@ -40,6 +40,15 @@ function above(g: THREE.BufferGeometry, low: number): THREE.BufferGeometry {
 }
 /** darker towards the bottom of a heap, where no light comes */
 function shades(g: THREE.BufferGeometry, from: number, to: number): void { const p = g.attributes.position!, c = g.attributes.color!; for (let i = 0; i < p.count; i++) { const k = 0.35 + 0.65 * Math.min(1, Math.max(0, (p.getY(i) - from) / (to - from))); c.setXYZ(i, c.getX(i) * k, c.getY(i) * k, c.getZ(i) * k); } }
+/** Loose outer leaves pressed under the stalks to cushion the basket. */
+export function packing(seed: number, radius: number): THREE.BufferGeometry[] {
+  return Array.from({ length: 14 }, (_, i) => {
+    const k = hash2(seed, i);
+    return leaf(radius * (.95 + .16 * k), radius * .39, radius * (.09 + .08 * k), times(LEAF, .63), times(STEM, .42))
+      .rotateY((i + k * .3) * Math.PI / 7);
+  });
+}
+
 /** a head of greens of `r` m, open like a rosette, its foot at y 0 */
 export function greens(seed: number, r: number): THREE.BufferGeometry[] {
   const dark = between(hex(0x3f7228), hex(0x6d9a3a), hash2(seed, 1)), pale = hex(0xbccb8a);

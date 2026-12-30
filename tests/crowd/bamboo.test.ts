@@ -8,6 +8,14 @@ it('weaves both carriers in the existing pole draw and seats the ties on the bow
   const { position: p, aCol: c } = mesh.geometry.attributes;
   expect(mesh.material).toBe(things.material);
   expect(p.count / 3).toBeLessThan(9000);
+  // There must be stems below the visible heads, meeting the packing leaves.
+  for (const [x, z] of [[0, 0], [.12, .03], [-.05, .12], [-.12, -.03], [.04, -.12]]) {
+    let stems = 0;
+    for (let i = 0; i < p.count; i++) {
+      if (p.getY(i) < -.714 && p.getY(i) > -.732 && c.getY(i) > c.getX(i) && Math.hypot(p.getX(i) - x, p.getZ(i) - .74 - z) < .016) stems++;
+    }
+    expect(stems).toBeGreaterThan(8);
+  }
   for (const end of [-.74, .74]) {
     const shades = new Set<number>(), courses = new Set<number>();
     const stays = new Set<number>();
