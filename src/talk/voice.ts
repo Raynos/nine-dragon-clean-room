@@ -4,6 +4,8 @@
 import { SPARE, unpacks } from '../sound/loops';
 import { analyseSpeech, sampleMouth, type MouthTrack } from '../hero/anim/lipsync';
 import type { FacePose } from '../hero/anim/face';
+import { MOUTH, mouthAt, type MouthPose, type MouthTrack as Score } from '../scene/mouth';
+import coach from './coach.json';
 import { evens } from './even';
 
 /** a voice is gone this long after the tap (s) */
@@ -12,7 +14,10 @@ export const FADE = 0.08;
 const BREATH = 0.12;
 /** so many lines that have been said a phone keeps, for whoever hears one again. The older ones go: a mission has hundreds, and they stayed until the page was closed */
 export const KEPT = 10;
-interface Spoken { voice: string; at: number; clip: AudioBuffer }
+interface Spoken { voice: string; at: number; clip: AudioBuffer; score?: Score }
+/** From tools/voice/coach.mjs. A sound spectrum alone cannot tell when
+ * the lips meet or the teeth touch the lower lip. */
+const recorded: Readonly<Record<string, Score>> = coach;
 
 export class Voices {
   private readonly clips = new Map<string, Promise<AudioBuffer | null>>();
@@ -35,9 +40,15 @@ export class Voices {
     if (!line) return null;
     const { clip } = line, t = this.ctx.currentTime - line.at;
     if (t < 0 || t >= clip.duration) {
-      out.jaw = out.wide = out.round = out.press = out.fv = 0;
+      for (const channel of MOUTH) out[channel] = 0;
       return t < 0 ? 0 : 1;
     }
+    if (line.score) {
+      // mouthAt initializes all eight channels, including the first frame.
+      mouthAt(line.score, t, out as MouthPose);
+      return t / clip.duration;
+    }
+    out.funnel = out.upper = out.lower = 0;
     // Only a speaking face needs a track. It shares the lifetime of its
     // decoded take, including eviction on a phone.
     let track = this.mouths.get(clip);
@@ -58,9 +69,13 @@ export class Voices {
   async say(...voices: string[]): Promise<number> {
     this.stop();
     const turn = ++this.turn;
-    const clips = await Promise.all(voices.map(async (v) => {
+    const take: number[] = [];
+    const clips = await Promise.all(voices.map(async (v, i) => {
       const n = this.takes.get(v) ?? 0; this.takes.set(v, n + 1);
-      const takes = await this.find(v), url = takes[n % takes.length];
+      const takes = await this.find(v);
+      if (!takes.length) return null;
+      take[i] = 1 + n % takes.length;
+      const url = takes[take[i] - 1];
       if (!url) return null; const clip = this.clip(url); /* (what is only ready, and not said yet, isn't counted) */ this.said = [...this.said.filter((u) => u !== url), url]; return clip;
     }));
     if (SPARE.phone) for (const u of this.said.splice(0, Math.max(0, this.said.length - Math.max(KEPT, voices.length)))) this.clips.delete(u);
@@ -75,7 +90,10 @@ export class Voices {
       source.buffer = clip;
       const level = this.ctx.createGain(); level.gain.value = this.even.get(clip) ?? 1; source.connect(level); level.connect(gain);
       source.start(at);
-      lines.push({ voice: voices[i], at, clip });
+      // Allow for one AAC packet of padding on decode. A different
+      // recording can still use the sound-driven mouth.
+      const score = recorded[voices[i] + '.' + take[i]];
+      lines.push({ voice: voices[i], at, clip, score: score && Math.abs(score.length - clip.duration) < .024 ? score : undefined });
       at += clip.duration + BREATH;
       sources.push(source);
     }

@@ -65,3 +65,12 @@ speak S P IY K
 talking T AO K IH NG
 instructions IH N S T R AH K SH AX N Z
 any EH N IY
+# The opening carriage. Zhen is pronounced with the English J on these takes.
+ho HH OW
+tao T AW
+ren R EH N
+zhen JH EH N
+knives N AY V Z
+scissors S IH Z ER Z
+master M AE S T ER
+fit F IH T

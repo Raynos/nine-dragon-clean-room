@@ -63,8 +63,10 @@ export class Speaking {
       this.progress = Math.min(1, this.time / (track.length || 1));
     } else {
       this.progress = heard;
-      lips.funnel = .43 * lips.round;
-      lips.upper = .17 * lips.wide + .18 * lips.fv;
+      // Preserve the shaped SH in “sharp” and the lifted lip of an S.
+      // A take driven only by the spectrum has neither channel.
+      lips.funnel = Math.max(lips.funnel, .43 * lips.round);
+      lips.upper = Math.max(lips.upper, .17 * lips.wide + .18 * lips.fv);
     }
     this.time += dt;
     const out: FacePose = { ...feel };
