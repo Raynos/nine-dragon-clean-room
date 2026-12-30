@@ -7,12 +7,14 @@ import * as THREE from 'three/webgpu';
 import { instancedDynamicBufferAttribute } from 'three/tsl';
 import { Fn, cameraPosition, clamp, float, floor, fract, hash, instanceIndex, length, max, mix, mrt, normalize, positionGeometry, sin, smoothstep, step, texture, uniform, vec2, vec3, vec4 } from '../tsl';
 import type { Grids } from './grids';
+import { movingShelter } from './moving-shelter';
 import { DRIPS, NOTHING, SIDE, STEP, type Roofs } from './roofs';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
 
 export class Rain {
+  private readonly shelter;
   /** 0 none, 1 a wet evening, 2 a storm */
   readonly hard = uniform(1);
   readonly time = uniform(0);
@@ -29,6 +31,7 @@ export class Rain {
   took = 0;
 
   constructor(scene: THREE.Scene, private readonly grids: Grids, private readonly ask: (x: number, y: number, z: number, lean: [number, number]) => void, o: { near?: number; far?: number; splashes?: number } = {}) {
+    this.shelter = movingShelter(scene);
     this.map.minFilter = this.map.magFilter = THREE.NearestFilter; this.map.needsUpdate = true; this.map.name = 'Rain • where it lands';
     const add = (g: THREE.BufferGeometry, m: THREE.Material, name: string): void => { const mesh = new THREE.Mesh(g, m); mesh.frustumCulled = false; mesh.name = name; mesh.renderOrder = 6; mesh.layers.set(0); this.meshes.push(mesh); scene.add(mesh); };
     const near = o.near ?? 5600, far = o.far ?? 5200;
@@ -39,6 +42,7 @@ export class Rain {
   private last: Roofs | null = null;
   /** Does something stand over this place, by the map that the drops themselves ask? Off its edge, and before there is one, it is wet */
   dry(p: { x: number; y: number; z: number }): boolean {
+    if (this.shelter.covers(p, this.lean.value.x, this.lean.value.y)) return true;
     const r = this.last; if (!r) return false; const i = Math.round((p.x + r.lean[0] * (p.y - r.y) - r.x) / STEP), k = Math.round((p.z + r.lean[1] * (p.y - r.y) - r.z) / STEP);
     return i >= 0 && k >= 0 && i < SIDE && k < SIDE && r.land[k * SIDE + i]! + r.y > p.y + 1.6;
   }
@@ -57,7 +61,7 @@ export class Rain {
   /** TSL: the map at a place: [where a drop stops, the same with a texel to spare], as heights in the world */
   private under(p: N): N { const s: N = p.xz.add((this.slant as N).mul(p.y.sub((this.from as N).z))).sub((this.from as N).xy).div(STEP).add(0.5).div(SIDE); return { at: s, high: (texture(this.map, s) as N).level(0).xy.add((this.from as N).z), inside: step(0, s.x).mul(step(0, s.y)).mul(step(s.x, 1)).mul(step(s.y, 1)).mul((this.from as N).w) }; }
   /** TSL: 1 where rain falls at a place in the air, 0 under a roof. Past the map's edge the coarse grid answers. */
-  falls(p: N): N { return Fn(() => { const u = this.under(p); return mix(smoothstep(0.75, 0.95, this.grids.air(p).zenith), step(u.high.y, p.y), u.inside); })(); }
+  falls(p: N): N { return Fn(() => { const u = this.under(p); return mix(smoothstep(0.75, 0.95, this.grids.air(p).zenith), step(u.high.y, p.y), u.inside).mul(this.shelter.outside(p, this.lean)); })(); }
   /** TSL: how wet the rain makes a face, soft at the edge of a roof */
   wets(p: N): N {
     return Fn(() => { const q: N = p.add(vec3(0, 0.12, 0)), near = this.under(q); let sum: N = float(0);
@@ -112,7 +116,8 @@ export class Rain {
     const P: N = vec3(first.x.sub((this.slant as N).x.mul(h)), h.add((this.from as N).z).add(0.012), first.y.sub((this.slant as N).y.mul(h))).toVar(), off: N = P.sub(cameraPosition), dist: N = length(off), /* (one on an awning over his head would seem to hang in the air) */ here: N = step(-30, h).mul(step(P.y, cameraPosition.y.sub(0.15))).mul(step(dist, 14)).mul((this.from as N).w).mul(step(dice(3), clamp((this.hard as N).mul(0.7), 0, 1)));
     // a ring that opens on the wet ground, flat, so that from afar it is a short bright line
     const size: N = dice(4).mul(0.07).add(0.05), flat2: N = vec2(positionGeometry.x, positionGeometry.y.sub(0.5));
-    m.positionNode = P.add(vec3(flat2.x, 0, flat2.y).mul(size.mul(t.mul(0.8).add(0.3)).mul(2))).mul(here).add(cameraPosition.add(vec3(0, -900, 0)).mul(float(1).sub(here)));
+    const exposed = here.mul(this.shelter.outside(P, this.lean));
+    m.positionNode = P.add(vec3(flat2.x, 0, flat2.y).mul(size.mul(t.mul(0.8).add(0.3)).mul(2))).mul(exposed).add(cameraPosition.add(vec3(0, -900, 0)).mul(float(1).sub(exposed)));
     m.colorNode = (this.lit(P.add(vec3(0, 0.4, 0))) as N).toVertexStage(); const away: N = length(flat2).mul(2);
     m.opacityNode = smoothstep(0.55, 0.85, away).mul(smoothstep(1, 0.9, away)).mul(float(1).sub(t)).mul(0.5);
     return this.fresh(m, step(0.05, m.opacityNode as N));
@@ -120,7 +125,8 @@ export class Rain {
   private dripping(): THREE.Material {
     const m = clear(), e: N = instancedDynamicBufferAttribute(this.edges, 'vec4'), id: N = hash(e.x.mul(12.9).add(e.z.mul(78.2)).abs()), every: N = id.mul(1.1).add(0.35), t: N = fract(this.time.div(every).add(id.mul(9))).mul(every), gone: N = t.mul(t).mul(4.9), P: N = vec3(e.x, e.y.sub(gone), e.z).toVar();
     const off: N = P.sub(cameraPosition), side: N = normalize(vec3(off.z, 0, off.x.negate()).add(vec3(1e-4, 0, 0))), here: N = step(gone, e.w).mul(step(length(off), 26)), long: N = t.mul(0.32).add(0.03), { wide, across, faint } = this.line(length(off).mul(0.0007).add(0.004), length(off));
-    m.positionNode = P.add(side.mul(positionGeometry.x.mul(wide))).add(vec3(0, 1, 0).mul(positionGeometry.y.mul(long))).mul(here).add(cameraPosition.add(vec3(0, -900, 0)).mul(float(1).sub(here)));
+    const exposed = here.mul(this.shelter.outside(P, this.lean));
+    m.positionNode = P.add(side.mul(positionGeometry.x.mul(wide))).add(vec3(0, 1, 0).mul(positionGeometry.y.mul(long))).mul(exposed).add(cameraPosition.add(vec3(0, -900, 0)).mul(float(1).sub(exposed)));
     m.colorNode = (this.lit(P) as N).toVertexStage(); const y: N = positionGeometry.y; m.opacityNode = y.mul(float(1).sub(y)).mul(4).mul(0.95).mul(faint).mul(across); return this.fresh(m, step(0.05, m.opacityNode as N));
   }
 }

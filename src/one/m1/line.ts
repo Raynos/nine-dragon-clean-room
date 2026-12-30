@@ -7,7 +7,10 @@
 import * as THREE from 'three/webgpu';
 import type { Drift, Game, Lens, Mark } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
-import { fromCar, Rides, toCar, type RideSpec } from '../../core/rides';
+import { drawn, fromCar, Rides, toCar, type RideSpec } from '../../core/rides';
+import { movingShelter } from '../../look/light/moving-shelter';
+import { HATCH as LID } from '../../look/kit/car';
+import { weather } from '../../zone/city/now';
 import { M } from '../../metrics';
 import type { Back } from '../../move/back';
 import { CABLE_CAR, cableLine, HATCH, openingCar, WayBack } from '../../move/cars';
@@ -43,6 +46,7 @@ export class Line {
   private readonly group = new THREE.Group(); private readonly look = new CableLook(); private readonly own; private readonly far; private readonly falls = hatchLight(); private readonly fight: DeckFight; private readonly way: WayBack;
   /** told in his car's own metres: the passengers */ private readonly frame: Frame; /** round his car's roof */ readonly rails: Rails; /** somebody goes over its side now, on that of the other car or on the far one: the leaf there hangs folded */ parts: 'near' | 'far' | null = null;
   private speed = 0; private was: { hooks: Game['hero']['moreHooks']; aboard: Back['aboard'] } | null = null;
+  private aperture = 1;
 
   /** `says`: a film's own spoken line, by the name of its voice */
   constructor(readonly city: Game, says: (id: string) => void = () => undefined) {
@@ -94,7 +98,18 @@ export class Line {
   draw(dt: number, k = 1): void {
     const far = this.rides.get('far'), { pose, prev } = this.rides.get('roof').cars[0]!, { camera } = this.city; this.own.position.set(pose.x, pose.y, prev.z + (pose.z - prev.z) * k);
     this.frame.follow(); /* (a film's fight stands still, and its railing folds all the same) */ this.rails.open[0] = this.parts === 'near' || !!twoCars(this.game).plank; this.rails.open[1] = this.parts === 'far'; this.rails.draw(dt);
-    this.falls.draw(dt, this.away < 12 && this.city.hero.pos.y < FLOOR + roof - 0.3 ? 1 : 0); this.far.update(far, twoCars(this.game), k);
+    this.far.update(far, twoCars(this.game), k);
+    const r = this.rides.get('roof'), open = !(r.lidKept || r.lidOn[0]);
+    this.aperture = Math.max(0, Math.min(1, this.aperture + (open ? dt : -dt) / .42));
+    const angle = this.aperture * this.aperture * (3 - 2 * this.aperture) * LID.open * Math.PI / 180;
+    if (this.own.lid) this.own.lid.rotation.x = -angle;
+    // Both carriages travel straight. Follow their drawn poses, including
+    // the part of the physics step between this picture and the next one.
+    const rain = movingShelter(this.city.scene);
+    rain.set(0, this.own.position, CABLE_CAR, angle > .5 * Math.PI ? HATCH : undefined);
+    rain.set(1, drawn(far.cars[0]!, k), CABLE_CAR);
+    const lit = this.away < 12 && this.city.hero.pos.y < FLOOR + roof - 0.3;
+    this.falls.draw(dt, lit ? 1 - Math.max(0, Math.cos(angle)) : 0, weather()?.now ?? 0);
   }
-  stop(): void { this.on(false); this.rails.stop(); this.group.removeFromParent(); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const r of this.rides.rides) for (const c of r.cars) this.city.fight.phys.world.removeRigidBody(c.body); }
+  stop(): void { movingShelter(this.city.scene).clear(); this.on(false); this.rails.stop(); this.group.removeFromParent(); this.group.traverse((o) => { (o as THREE.Mesh).geometry?.dispose(); }); for (const r of this.rides.rides) for (const c of r.cars) this.city.fight.phys.world.removeRigidBody(c.body); }
 }
