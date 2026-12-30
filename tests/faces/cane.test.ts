@@ -3,6 +3,28 @@ import { Matrix4, Texture, Vector3, Vector4 } from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { Cane, HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry } from '../../src/faces/hat';
 
+it('supports both crowns on the same oval winding without breaking through the upper weave or cut', () => {
+  for (const size of ['close', 'play', 'far'] as const) for (const h of [HAT, WHOLE]) {
+    const g = hatGeometry(h, size), p = g.getAttribute('position'), kind = g.getAttribute('kind');
+    const contacts = new Set<number>();
+    let rx = 0, rz = 0, count = 0;
+    for (let i = 0; i < p.count; i++) {
+      if (kind.getX(i) < 5) continue;
+      ++count;
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), r = Math.hypot(x, z);
+      const gap = h.rise * (1 - r / h.radius) + .010 * Math.sin(Math.PI * r / h.radius) - y;
+      if (gap < .001 || r > h.radius - h.deep - .04 || y < -.006) throw Error('head ring through the cane');
+      if (gap < .0022) contacts.add(Math.floor((Math.atan2(x,z) / (Math.PI * 2) + 1) * 8) % 8);
+      if (y < .014) { rx = Math.max(rx, Math.abs(x)); rz = Math.max(rz, Math.abs(z)); }
+    }
+    expect(contacts.size).toBe(8);
+    expect(rx).toBeCloseTo(.079, 2);
+    expect(rz).toBeCloseTo(.102, 2);
+    expect(count).toBeLessThan(size === 'close' ? 780 : size === 'play' ? 260 : 120);
+    g.dispose();
+  }
+});
+
 it('uses a single filtered weave, including the piece Zhen cuts away', () => {
   for (const [suffix, n, levels] of [['-half', 512, 10], ['', 1024, 11]] as const) {
     const packed = new Uint8Array(readFileSync(new URL('../../src/faces/heads/ren-tao/cane' + suffix + '.ktx2', import.meta.url)));

@@ -47,6 +47,46 @@ export function sliceGeometry(h: HatShape): THREE.BufferGeometry {
   return g;
 }
 
+/** An oval sweatband bears on the forehead and temples. The thin crossed
+ * splints under the cone connect it to the lining. Both stay clear of
+ * the cut, so they can share the winding on the rim in the same draw. */
+function seat(h: HatShape, size: Size, place: number[], normal: number[], kind: number[], index: number[]): void {
+  const steps = { close: 52, play: 28, far: 16 }[size], first = place.length / 3;
+  // Cross section of the padded winding. The ends turn back into the hair.
+  const pad = [
+    [68, 93, 4, .1, -.995], [78, 102, 1, .5, -.866], [80, 103, 5, .98, -.2],
+    [79, 101, 10, .96, .28], [78, 100, 13, 1, .03], [75, 96, 19, .74, .67], [65, 85, 19, .1, .995],
+  ] as const;
+  const row = size === 'close' ? pad : size === 'play' ? [pad[0], pad[1], pad[2], pad[5], pad[6]] : [pad[0], pad[1], pad[5]];
+  for (let i = 0; i <= steps; i++) {
+    const a = 2 * Math.PI * i / steps, x = Math.sin(a), z = Math.cos(a);
+    const warp = .0007 * Math.sin(7 * a) + .0006 * Math.sin(11 * a);
+    for (const [rx, rz, y, side, up] of row) {
+      const k = place.length / 3;
+      place.push(x * (rx / 1000 + warp), y / 1000 + warp, z * (rz / 1000 + warp));
+      normal.push(x * side, up, z * side); kind.push(5);
+      if (i && k > first + i * row.length) {
+        const p = k - row.length;
+        index.push(p - 1, k - 1, p, p, k - 1, k);
+      }
+    }
+  }
+  const pairs = size === 'close' ? 16 : 8;
+  for (let i = 0; i < pairs; i++) for (const way of size === 'far' ? [1] : [-1, 1]) {
+    const start = place.length / 3, a = (i + .5) * 2 * Math.PI / pairs;
+    // One set passes just outside the other at the crossing.
+    for (const end of [false, true]) for (const side of [-1, 1]) {
+      const b = a + (end ? way * Math.PI / pairs : 0) + side * .028;
+      const x = Math.sin(b) * (end ? .098 + way * .002 : .074);
+      const z = Math.cos(b) * (end ? .115 + way * .002 : .097);
+      const at = Math.hypot(x, z) / h.radius;
+      const y = end ? h.rise * (1 - at) + .010 * Math.sin(at * Math.PI) - .00165 : .014;
+      place.push(x, y, z); normal.push(.95 * Math.sin(b), -.312, .95 * Math.cos(b)); kind.push(6);
+    }
+    index.push(start, start + 1, start + 2, start + 2, start + 1, start + 3);
+  }
+}
+
 export function hatGeometry(h: HatShape, size: Size = 'close'): THREE.BufferGeometry {
   // fine steps round the cut, coarse ones elsewhere
   const angles: number[] = [];
@@ -82,6 +122,7 @@ export function hatGeometry(h: HatShape, size: Size = 'close'): THREE.BufferGeom
     for (let k = 0; k < 3; k++) { normal.push(Math.sin(a) * .5, .8, Math.cos(a) * .5); kind.push(2); }
     index.push(n, n + 1, n + 2);
   }
+  seat(h, size, place, normal, kind, index);
   const around = { close: 9, play: 5, far: 3 }[size], bound = angles.filter((a) => !h.deep || Math.abs(a - h.cut) > h.wide * .985), rim = place.length / 3;
   bound.forEach((a, k) => {
     const turn = (a * 11 / (2 * Math.PI) + 9.3) % 1, wrap = (x: number): number => Math.exp(-(((turn - x) / .022) ** 2)), tie = Math.min(1, wrap(.47) + wrap(.53)), end = Math.min(1, .55 + .12 * rough(a * 7, 2) + Math.max(0, Math.abs(a - h.cut) - h.wide * .985) / .02), r = RIM * end * (1 + .34 * tie + .05 * Math.sin(a * 140));
@@ -106,7 +147,9 @@ export function hatMaterial(h: HatShape, wet: N, weave: THREE.Texture): THREE.Me
   const strand = mx_noise_float(vec3(a.mul(8), p.y.mul(775), r.mul(775)));
   const twist = a.mul(175).add(p.y.mul(692)).add(r.mul(983)).sin();
   const winding = strand.mul(.33).add(twist.mul(.14)).add(.52);
-  const bound = mix(vec3(.028,.013,.006), vec3(.115,.062,.028), winding).mul(mix(1, .65, kind.sub(3).clamp(0,1)));
+  const inside = step(4.5, kind);
+  const bound = mix(vec3(.028,.013,.006), vec3(.115,.062,.028), winding)
+    .mul(mix(1, .65, kind.sub(3).clamp(0,1))).mul(mix(1, 2.2, step(5.5, kind)));
   const fill = mix(vec3(.004,.003,.003), vec3(.037,.029,.022), d.a.mul(2.23).min(1));
   const cane = vec3(.365,.201,.099).mul(d.a.mul(d.a)).add(vec3(.014,.008,.004));
   const wood = mix(fill, cane, split);
@@ -124,13 +167,13 @@ export function hatMaterial(h: HatShape, wet: N, weave: THREE.Texture): THREE.Me
   m.clearcoatNormalNode = normalize(transformNormalToView(shell.add(bend.mul(.59))));
   const visible = smoothstep(.0038, .00075, length(t.fwidth(p)));
   const bead = smoothstep(.185, .37, mx_noise_float(p.mul(381))).mul(wet).mul(visible);
-  const exposed = split.mul(top).max(rim);
+  const exposed = split.mul(top).max(rim).mul(inside.oneMinus());
   const polished = d.b.mul(top).add(winding.mul(rim));
   const film = wet.mul(exposed);
   m.roughnessNode = clamp(t.float(.799).sub(polished.mul(.32)).sub(film.mul(.21)).sub(bead.mul(.25)), .112, .88);
   m.clearcoatNode = film.mul(bead.mul(.75).add(.22));
   m.clearcoatRoughnessNode = mix(.19, .085, bead);
-  m.aoNode = mix(1, mix(.57, 1, split), top);
+  m.aoNode = mix(1, mix(.57, 1, split), top).mul(mix(1, .62, inside));
   return m;
 }
 /** A portrait sets moisture once. Out on the street the split cane
