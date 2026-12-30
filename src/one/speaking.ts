@@ -70,7 +70,9 @@ export class Speaking {
     const out: FacePose = { ...feel };
     for (const key of MOUTH) {
       const rest = feel?.[key] ?? 0;
-      const weight = key === 'jaw' ? .84 : key === 'round' ? .72 : 1;
+      // The track is normalized to the loudest vowel in this take. Ease
+      // out toward it so an ordinary request never opens like a shout.
+      const weight = key === 'jaw' ? .96 - .4 * lips.jaw : key === 'round' ? .72 : 1;
       out[key] = rest + (1 - rest) * lips[key] * weight;
     }
     return out;

@@ -54,3 +54,17 @@ it('lets the supplied take drive the right actor, stops at a skip and never addr
   line = null;
   expect(tao.face(root, 1 / 30, null, true)).toBeNull();
 });
+
+it('keeps conversational vowels short of a fully open shout without flattening quieter syllables', () => {
+  const root = new Scene(), actor = new Speaking();
+  let intensity = 0;
+  speaksHere(root, () => evening, { mouth(_id, out) {
+    out.jaw = intensity;
+    return .43;
+  } });
+  const at = (level: number) => { intensity = level; return actor.face(root, 1 / 30, null)?.jaw ?? 0; };
+  expect(at(.21)).toBeGreaterThan(.16);
+  expect(at(.75)).toBeGreaterThan(at(.53));
+  expect(at(1)).toBeGreaterThan(at(.75));
+  expect(at(1)).toBeLessThan(.61);
+});
