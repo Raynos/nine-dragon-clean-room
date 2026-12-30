@@ -16,11 +16,14 @@ export class HisSounds<A extends Heard = AudioEngine> {
   onStep?: (event: Footfall) => void;
   /** While the mission has a moving support under his feet. */
   onDeckStep?: (event: Footfall) => void;
+  /** An eye-level camera takes its motion from the same planted foot. */
+  onWeight?: (event: Footfall) => void;
   onLanding?: (event: Footfall) => void;
   catchRain(): (at: Vec3, radius: number) => void { return this.body.catchRain(); }
   private readonly contact = (event: Footfall): void => {
     this.onStep?.(event);
     this.onDeckStep?.(event);
+    this.onWeight?.(event);
     if (event.landing) this.onLanding?.(event);
   };
   /** `rains`: does rain fall on this spot? */

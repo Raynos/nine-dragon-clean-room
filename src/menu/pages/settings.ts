@@ -19,6 +19,7 @@ export const settingsPage = (arc = false): Page => ({
     { text: 'Talk you tap through is always written. Large makes it larger too.', quiet: true },
     { head: 'Camera and controls' },
     slide('turn', 'Speed', 0.4, 2), slide('shake', 'Shake'), flag('invert', 'Up looks down'), slide('vibration', 'Vibration'),
+    { text: `Press ${keyName(settings.keys.view)}, click the right stick or double-tap the view to switch between first person and third person while walking or gliding.`, quiet: true },
     { head: 'Screen' },
     flag('mini', 'Small map'), flag('meters', 'Health and breath', 'When needed', 'Always'),
     flag('fps', 'FPS counter'), flag('left', 'Touch buttons', 'On the right', 'On the left'),

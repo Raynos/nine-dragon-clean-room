@@ -48,6 +48,7 @@ import { works } from '../../src/core/works';
 import { offTheEdge } from './edge';
 import { mayFall } from './rules';
 import type { Screen, Scenery } from './stage';
+import { Viewpoint } from './viewpoint';
 import type { Drift, Extra, Game, Lens, Mark, PlaceParts, Playing, PlayedGame, Told } from './types';
 
 /** a fall off the car is over so far under its roof (m): after not quite two seconds. Not in the duel, which puts him back by itself, alive: src/duel/beat.ts */
@@ -67,6 +68,7 @@ export interface Solid { readonly from: Physics; readonly which: readonly Return
 /** pictures from one pose to the next of a man so far off who neither strikes nor was struck: as he goes, and as he stands. (The crowd's do the same, crowd/view.ts) */ const SELDOM = { goes: 2, stands: 3 } as const;
 export class OneGame implements PlayedGame {
   private readonly speech = new Speaking();
+  private readonly viewpoint = new Viewpoint();
   talkPose?: Game['talkPose'];
   private readonly launcher = new THREE.Vector3();
   private readonly fold = { at: new THREE.Vector3(), left: 0, mouth: new THREE.Vector3(), exposed: 0 };
@@ -99,6 +101,7 @@ export class OneGame implements PlayedGame {
     this.body = new HeroBody(fight, 'hero', made); this.him = this.body.body; /* (his feet on the treads of a stair: not in a fight, not on what moves, and not where a scene says how he stands) */ onTreads(this.him, phys, () => !this.deck && !this.him.lifted && !this.taught.quiet && !fight.fighting); register(); this.taught = new MovesBody(this.body, () => movesOf(this.fight.moves)); this.contact = new Contact(fight, view.flash); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); /* (what one sees through writes no slopes over the floor behind it, or that is shaded in specks) */ this.contact.clears(view.dark, this.blur.mesh); this.light.edge?.on(this.him.group);
     this.sounds = new HisSounds(this.hero, told.audio, id === 'city' ? (x, y, z) => surfaceWater({ x, y, z }, this.contact.deck) > 0 : undefined);
     this.sounds.onLanding = impacts(fight, input);
+    this.sounds.onWeight = step => this.viewpoint.eyes.stepOn(step);
     fightCues(fight, told.audio); this.walk = walks(input);
     this.born = new Set(phys.platforms.keys()); this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
   }
@@ -193,6 +196,8 @@ export class OneGame implements PlayedGame {
   /** one tick; `p`: what is played now */
   tick(p: Playing | null, still: boolean): void {
     const { fight, input, hero, was } = this, hands = still ? 'none' : p?.hands ?? 'all'; Object.assign(was, hero.pos);
+    if (input.consume('view') && hands !== 'none' && !this.filmed && !input.blocked && !hero.dead &&
+      !fight.fighting && !fight.fighter.arc?.drawn) this.viewpoint.toggle();
     if (this.comes && !this.comes.tick(hero)) { fight.phys.step(); return; }
     /* (in the free city he flies whenever he likes, and nothing unseen holds him; a mission's beat has him on his feet) */ hero.roams = !!this.comes && (!p || !!p.roams); if (input.consume('fly') && this.mayFly(p, still)) hero.fly(); else if (hero.flies && !hero.roams) hero.fly(false);
     bowHands(this, input, hands, fight.fighter.arc?.signal?.()); fight.thumb = input.device === 'touch'; fight.shield = hands !== 'all' || hero.dead; // (a blow on a man who has fallen to his death would count as his defeat)
@@ -209,6 +214,8 @@ export class OneGame implements PlayedGame {
     this.input.consumeLook(this.looked, free ? dt : 0); if (free) cam.turn(this.looked.x, this.looked.y);
     for (const a of ['x', 'y', 'z'] as const) feet[a] = was[a] + (hero.pos[a] - was[a]) * k;
     const duel = !!p?.duel, falling = !hero.grounded && hero.drop > 3; framing.duel = duel;
+    const direct = this.viewpoint.begin(hero.st, free && !p?.film && !cam.placed && !hero.dead,
+      duel || fight.fighting || !!fight.fighter.arc?.drawn);
     cam.gliding = hero.st === 'glide';
     const roof = this.deck && fight.fighting && !duel;
     if (fight.fighting && !falling && !fall.k) framing.update(dt, feet, c.aspect, roof ? p?.shot : undefined); else fall.update(dt, c.aspect);
@@ -216,15 +223,19 @@ export class OneGame implements PlayedGame {
     if (roof) cam.shot.tilt = Math.max(cam.shot.tilt, roofTilt(cam.pitch));
     // (a beat's own wish for the lens counts for this one picture: whoever sets the shot goes on from his own)
     const wish = p?.shot, set = wish && { ...cam.shot }; if (wish) { cam.shot.boom *= wish.boom ?? 1; cam.shot.tilt += wish.tilt ?? 0; cam.shot.rise += wish.rise ?? 0; if (wish.most) for (const [a, v] of Object.entries(wish.most) as ['boom' | 'tilt' | 'rise', number][]) cam.shot[a] = Math.min(cam.shot[a], v); }
-    const follow = fight.fighting || this.deck ? undefined : {
+    const follow = direct || fight.fighting || this.deck ? undefined : {
       facing: hero.facing, speed: Math.hypot(hero.vel.x, hero.vel.z),
       onFoot: hero.grounded && hero.st === 'move' && p?.hands !== 'none'
     };
+    const aiming = cam.aims;
+    if (direct) cam.aims = true;
     cam.update(dt, duel ? framing.hangs(feet, dt) : feet, c.aspect, follow, fall.steers(this.input.move)); fall.over(); if (set) Object.assign(cam.shot, set);
+    cam.aims = aiming;
     p?.draw?.(dt, k);
-    const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null; const lens: Lens = bowLens(fight.fighter.arc, feet, cam, given) ?? { eye: cam.eye, look: cam.look, roll: cam.roll, fov: cam.fov, near: cam.near, hero: cam.heroShown };
+    const given = p?.lens?.(dt) ?? null; this.filmed = this.light.film = given !== null;
+    const lens: Lens = this.viewpoint.lens(bowLens(fight.fighter.arc, feet, cam, given),cam,feet,dt,hero.grounded,c.aspect);
     // (no post between the lens and him, or those he fights)
-    { const { foe, also } = framing, by = fight.fighting ? foe?.pos : undefined; looksPast(dt, given === null, feet, by, by && also?.pos); }
+    { const { foe, also } = framing, by = fight.fighting ? foe?.pos : undefined; looksPast(dt, given === null && !this.viewpoint.inside, feet, by, by && also?.pos); }
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
     c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
@@ -246,7 +257,7 @@ export class OneGame implements PlayedGame {
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all';
     // Read the left forearm after the pose is solved, in the same interpolated world as the car.
     if (hero.zip || hero.st === 'vault') this.launcher.setFromMatrixPosition(this.him.sockets.hook.matrixWorld);
-    this.sight.update(dt, hero, cam, c.aspect, this.launcher, near);
+    this.sight.update(dt, hero, this.viewpoint.inside ? this.viewpoint.eyes : cam, c.aspect, this.launcher, near);
     const climb = hero.st === 'wallrun' || hero.st === 'hang' || hero.st === 'mantle';
     if (climb) {
       const { bones, rig, sockets } = this.him;
