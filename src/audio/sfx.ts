@@ -4,6 +4,7 @@
 
 import type { SfxId } from './types';
 import { carriage } from './cabin';
+import { festival } from './festival';
 import { S, bell, chime, cymbal, gong, taiko, thump, woodblock } from './synth';
 import { chance, pick, rand } from './voice';
 
@@ -70,6 +71,7 @@ type StairBell = `stair_bell_${1 | 2 | 3 | 4 | 5 | 6 | 7}`;
 const stairBells = Object.fromEntries([587, 494, 440, 370, 330, 294, 220].map((f, i) => [`stair_bell_${i + 1}`, { g: 0.7, sp: 0, ref: 25, fn: (s: S) => bell(s, 0, f, 0.6, 4.5) }])) as Record<StairBell, Recipe>;
 export const RECIPES: Record<SfxId, Recipe> = {
   ...carriage,
+  ...festival,
   // ---- movement
   // The heavy hem catches up after the upper sleeve. Short creases on
   // top of a broad pull, with a fresh spacing and length each time.

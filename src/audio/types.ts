@@ -8,6 +8,7 @@ export const SFX_IDS = [
   'step_stone', 'step_wet', 'step_wood', 'table_tap', 'pane_tap', 'step_metal', 'step_tile', 'step_dirt', 'jump', 'land', 'land_heavy', 'dodge', 'slide',
   'coat', 'inhale',
   'cabin-slide', 'cabin-buffer', 'cabin-seal', 'cabin-truck', 'cabin-rain',
+  'lantern-catch', 'lantern-bamboo', 'lantern-paper', 'lantern-fan',
   // traversal
   'grapple_fire', 'grapple_hit', 'grapple_zip', 'grapple_release', 'umbrella_open', 'umbrella_close', 'glide_loop_start', 'wind_rush', 'wings', 'bike_bell', 'rats', 'squeal', 'cart', 'crackers',
   // melee

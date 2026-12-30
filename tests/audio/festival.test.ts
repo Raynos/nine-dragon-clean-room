@@ -1,0 +1,47 @@
+import { expect, it } from 'vitest';
+import { SFX_IDS } from '../../src/audio/types';
+import { RECIPES } from '../../src/audio/sfx';
+import type { Vec } from '../../src/core/hook';
+import { Festival } from '../../src/districts/dragon-gate/wish-sounds';
+import { Wishes } from '../../src/districts/dragon-gate/wish-flight';
+
+const ground = { x: -9.1, y: 251.8, z: 117.5 };
+const past = { x: -5, y: 254, z: 115 };
+
+it('the catch sounds once and the fastenings release along the actual balconies, independent of frame cadence', () => {
+  for (const fps of [24, 60, 90]) {
+    const events: { id: string; at: Vec }[] = [];
+    const w = new Wishes(), a = new Festival((id, at) => events.push({ id, at: { ...at } }));
+    a.trigger(ground);
+    w.release();
+    for (let i = 0; i < 10 * fps; i++) {
+      w.move(1 / fps);
+      a.draw(1 / fps, ground, past, w);
+    }
+    const catchAt = events.filter(q => q.id === 'lantern-catch');
+    expect(catchAt).toEqual([{ id: 'lantern-catch', at: ground }]);
+    const ribs = events.filter(q => q.id === 'lantern-bamboo');
+    expect(ribs).toHaveLength(3);
+    expect(ribs[0]!.at.x).toBeLessThan(-6);
+    expect(ribs[1]!.at.z).toBeGreaterThan(121);
+    expect(ribs[2]!.at.x).toBeGreaterThan(8);
+    expect(events.filter(q => q.id === 'lantern-paper')).toHaveLength(6);
+    for (const { id } of events) {
+      expect(SFX_IDS).toContain(id);
+      expect(RECIPES[id as keyof typeof RECIPES].ui).not.toBe(true);
+    }
+  }
+});
+
+it('only makes air as the lead fan passes close and waits for another fly-by', () => {
+  const events: string[] = [], a = new Festival(id => events.push(id)), w = new Wishes();
+  const far = { x: -18, y: 227, z: 115 };
+  a.draw(0, ground, past, w);
+  a.draw(.02, ground, far, w);
+  expect(events).toHaveLength(0);
+  for (let i = 0; i < 180; i++) a.draw(1 / 60, ground, past, w);
+  expect(events).toEqual(['lantern-fan']);
+  a.draw(.03, ground, far, w);
+  a.draw(.02, ground, past, w);
+  expect(events).toEqual(['lantern-fan', 'lantern-fan']);
+});
