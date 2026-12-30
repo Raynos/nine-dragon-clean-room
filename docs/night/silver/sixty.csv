@@ -1,0 +1,9 @@
+build,test,device,cap,section,intervals,seconds,fps,p50_ms,p95_ms,p99_ms,worst_ms,over_60ms,median_calls,median_tris,hp,warnings,errors
+twelfth,sixty,desktop,60,walk,337,6.72,50.18,16.7,33.4,50.0,66.7,1,231,1735191,100,0,0
+twelfth,sixty,desktop,60,board,447,7.7,58.05,16.7,16.8,33.4,33.4,0,227,1087912,100,0,0
+twelfth,sixty,portrait,60,walk,376,6.67,56.4,16.7,33.3,33.4,66.7,1,164,1020467,100,0,0
+twelfth,sixty,portrait,60,board,461,7.72,59.74,16.7,16.7,16.8,33.3,0,165,590587,100,0,0
+thirteenth,sixty,desktop,60,walk,341,6.67,51.15,16.7,33.4,50.0,50.1,0,231,1731003,100,0,0
+thirteenth,sixty,desktop,60,board,444,7.62,58.3,16.7,16.8,33.4,50.0,0,218,1069101,100,0,0
+thirteenth,sixty,portrait,60,walk,396,6.67,59.4,16.7,16.7,33.3,33.4,0,161,983430,100,0,0
+thirteenth,sixty,portrait,60,board,454,7.67,59.22,16.7,16.8,33.3,33.4,0,161,581536,100,0,0

@@ -1,0 +1,15 @@
+build,route,intervals,over_60ms,p50_ms,p95_ms,worst_ms,hp
+twelfth,gates/desktop,363,4,33.4,50.0,66.8,100
+twelfth,gates/portrait,362,3,33.4,50.1,83.3,100
+twelfth,water/desktop,482,4,33.3,50.0,66.7,100
+twelfth,water/portrait,486,0,33.3,50.0,50.1,100
+twelfth,sail/desktop,370,0,33.3,50.0,50.1,100
+twelfth,sail/portrait,379,1,33.3,50.0,66.6,100
+twelfth,steer/portrait,380,0,33.3,50.0,50.1,100
+thirteenth,gates/desktop,359,3,33.4,50.1,66.7,100
+thirteenth,gates/portrait,364,5,33.4,50.1,83.4,100
+thirteenth,water/desktop,481,1,33.3,50.0,66.7,100
+thirteenth,water/portrait,489,0,33.3,50.0,50.1,100
+thirteenth,sail/desktop,374,1,33.3,50.0,66.6,100
+thirteenth,sail/portrait,379,0,33.3,50.0,50.1,100
+thirteenth,steer/portrait,377,1,33.3,50.0,99.9,100
