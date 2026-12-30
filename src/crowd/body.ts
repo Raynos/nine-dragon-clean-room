@@ -287,8 +287,8 @@ export class Body {
     if (this.to) doll.stale();
     st.mode = modeOf(this.job);
     const asked = st.face;
-    if (!asked && !st.talk && !st.speak && !st.listen && !st.stare) {
-      st.face = this.feeling.at(this.t, dt, this.pose, this.job, !!st.lookAt, this.serving, this.habit, anew);
+    if (!asked && !st.talk && !st.speak && !st.listen) {
+      st.face = this.feeling.at(this.t, dt, this.pose, this.job, !!st.lookAt, this.serving, this.habit, anew, st.stare);
     }
     // (whoever is handed a body stands, walks or sits there already: nobody settles down as they come into sight)
     if (this.fresh) { for (let i = 0; i < 12; i++) anim.update(0.05, st, ground); this.fresh = false; }

@@ -59,3 +59,28 @@ it('keeps the face shapes inside one existing vertex buffer and leaves every oth
   const b = seller(), mesh = b.group.getObjectByName('resident') as THREE.Mesh;
   expect(Object.keys(mesh.geometry.attributes).length).toBeLessThanOrEqual(8);
 });
+
+it('follows a light overhead with a quick intake, then relaxes into a quieter look', () => {
+  const b = seller();
+  b.st.lookAt = b.st.gaze = { x: .2, y: 4.1, z: 3.1 };
+  advance(b, 35);
+  b.st.stare = 1;
+  advance(b, 17);
+  const { face } = b.anim, brow = face.cur.browUp, jaw = face.jaw;
+  expect(brow).toBeGreaterThan(.27);
+  expect(face.cur.wideEyes).toBeGreaterThan(.2);
+  expect(jaw).toBeGreaterThan(.023);
+  b.st.lookAt.x = .84;
+  advance(b, 115);
+  expect(face.cur.browUp).toBeLessThan(brow * .65);
+  expect(face.jaw).toBeLessThan(jaw * .56);
+  expect(face.cur.smile).toBeGreaterThan(.08);
+  b.st.stare = 0; b.st.lookAt = null; b.st.gaze = null;
+  advance(b, 49);
+  expect(face.cur.wideEyes).toBeLessThan(.01);
+  b.st.stare = 1; b.st.lookAt = { x: -.5, y: 4, z: 3 };
+  b.st.face = { press: .9 };
+  advance(b, 17);
+  expect(face.cur.wideEyes).toBeLessThan(.01);
+  expect(face.cur.press).toBeGreaterThan(.8);
+});

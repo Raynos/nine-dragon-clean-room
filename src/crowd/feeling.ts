@@ -36,16 +36,27 @@ export function keepFeeling({ mat, head }: Cut, shapes: Float32Array[]): void {
 export class Feeling {
   private readonly face: FacePose = {};
   private seen = 0;
+  private caught = 0;
 
   /** Same time as the doll. The face's own easing, blinks and eye darts
    * come later. Someone spoken for keeps that performance entirely. */
-  at(t: number, dt: number, pose: Pose | Bend | null, job: Job | null, looking: boolean, serving: boolean, habit: number, fresh: boolean): FacePose {
+  at(t: number, dt: number, pose: Pose | Bend | null, job: Job | null, looking: boolean, serving: boolean, habit: number, fresh: boolean, stare = 0): FacePose {
     this.seen = looking ? (fresh ? 0 : this.seen) + dt : 0;
+    this.caught = looking && stare > 0 ? (fresh ? 0 : this.caught) + dt : 0;
     const f = this.face, breath = .5 + .5 * Math.sin(t * 1.64);
     f.smile = f.smileL = f.smileR = f.frown = f.browUp = f.browUpL = f.browUpR = f.browSad = 0;
     f.jaw = f.wideEyes = f.press = f.round = 0;
     f.squint = .04 + habit * .09; f.browDown = .04 + .08 * breath;
-    if (pose === 'gasps' || pose === 'startled' || pose === 'stares' || pose === 'flings') {
+    if (this.caught > 0) {
+      // Eyes lead the intake of breath. The jaw settles first, then the
+      // brows. A slight smile comes back while they are still following it.
+      const k = Math.min(1, stare) * (.83 + .17 * habit), caught = this.caught;
+      const first = Math.exp(-1.75 * caught), intake = caught * 4.7;
+      f.squint = f.browDown = 0; f.wideEyes = k * (.087 + .48 * first);
+      f.browUp = k * (.14 + .47 * first);
+      f.jaw = k * (.036 + .023 * breath + .14 * intake * Math.exp(1 - intake));
+      f.smile = k * (.11 + .16 * habit) * (1 - first);
+    } else if (pose === 'gasps' || pose === 'startled' || pose === 'stares' || pose === 'flings') {
       f.browDown = 0; f.browUp = .66; f.wideEyes = .51; f.squint = 0;
       f.jaw = (pose === 'stares' ? .09 : .28) + .07 * breath;
     } else if (pose === 'flees' || pose === 'grips' || pose === 'shields' || job === 'duck') {
