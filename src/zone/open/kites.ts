@@ -1,6 +1,7 @@
 // The square can stream out while the courier is gone. Keep the catch
 // with his belongings, and hang it from the stall only on a real return.
 import { counter, hawker, peg } from '../neighbourhood/dragon-gate/kite-stall';
+import { kiteView } from '../neighbourhood/dragon-gate/approach';
 import { KiteSeller } from '../neighbourhood/dragon-gate/kite-seller';
 import { keepSilk, type Keeper, type Silk } from '../neighbourhood/dragon-gate/silk';
 import type { Offer, Part } from '../open';
@@ -49,9 +50,19 @@ export default {
       o.soon();
       seller.hang(handed[0]!, both);
       const other = handed[0] === 'red' ? 'jade' : 'red';
-      o.mmo.note({ type: 'say', text: both
+      const line = both
         ? '“Two kites, two children. Now I can go home without picking a favourite.”'
-        : '“My youngest made that one. Seen a ' + other + ' kite up there too?”' });
+        : '“My youngest made that one. Seen a ' + other + ' kite up there too?”';
+      const reply = () => { if (live) o.mmo.note({ type: 'say', text: line }); };
+      const shot = kiteView(game.cam, o.fight.phys, game.camera.aspect, both);
+      let t = 0;
+      if (!shot || !o.plays({
+        hands: 'none',
+        lens: () => shot.at(t),
+        tick(dt) { t += dt; return t < shot.secs ? 'on' : 'done'; },
+        skip() { t = shot.secs; },
+        stop() {},
+      }, reply)) reply();
     }
     return {
       tick(dt: number) {

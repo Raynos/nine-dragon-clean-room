@@ -1,0 +1,52 @@
+import { expect, it } from 'vitest';
+import { angDiff } from '../../src/core/rng';
+import type { Physics } from '../../src/core/physics';
+import { kiteView } from '../../src/zone/neighbourhood/dragon-gate/approach';
+import { peg } from '../../src/zone/neighbourhood/dragon-gate/kite-stall';
+
+const clear: Pick<Physics, 'sweepBall'> = { sweepBall: (_r, _x, _y, _z, _dx, _dy, _dz, max) => max };
+const home = (phone: boolean) => ({
+  eye: phone ? { x: -11.96, y: 254.41, z: 117.05 } : { x: -11.36, y: 253.78, z: 116.06 },
+  look: { yaw: 6.30, pitch: -.48 }, fov: phone ? 74 : 52, roll: -.021, near: .11, heroShown: true,
+});
+
+it.each([false, true])('shows the two silks, clears the roof, tracks the two bursts and settles back on the live lens, phone %s', phone => {
+  const cam = home(phone), aspect = phone ? 402 / 874 : 1.6;
+  const shot = kiteView(cam, clear, aspect, true)!;
+  expect(shot).toBeTruthy();
+  let prev = shot.at(0);
+  expect(prev.eye).toEqual(cam.eye);
+  expect(prev.look).toEqual(cam.look);
+  for (let i = 1; i <= shot.secs * 60 + 1; i++) {
+    cam.eye.z += .0003;
+    const frame = shot.at(i / 60);
+    const { x, y, z } = frame.eye;
+    expect(Math.hypot(x - prev.eye.x, y - prev.eye.y, z - prev.eye.z)).toBeLessThan(.223);
+    expect(Math.abs(angDiff(prev.look.yaw, frame.look.yaw))).toBeLessThan(.049);
+    expect(Math.abs(prev.look.pitch - frame.look.pitch)).toBeLessThan(.024);
+    if (y > 255) expect(x).toBeLessThan(-9.84);
+    prev = frame;
+  }
+  expect(prev.eye).toEqual(cam.eye);
+  expect(prev.look).toEqual(cam.look);
+  expect(prev.fov).toBe(cam.fov);
+  expect(prev.hero).toBe(cam.heroShown);
+  const seen = (t: number, x: number, y: number, z: number) => {
+    const { eye, look, fov } = shot.at(t);
+    const half = fov * Math.PI / 360;
+    expect(Math.abs(angDiff(look.yaw, Math.atan2(eye.x - x, eye.z - z)))).toBeLessThan(Math.atan(aspect * Math.tan(half)) * .88);
+    expect(Math.abs(look.pitch - Math.atan2(y - eye.y, Math.hypot(x - eye.x, z - eye.z)))).toBeLessThan(half * .88);
+  };
+  for (const { at } of Object.values(peg)) seen(1.31, at.x, at.y - .42, at.z);
+  seen(3.93, -38, 278, 94);
+  seen(4.58, -50, 275, 112);
+  expect(shot.at(3.93).eye.y).toBeGreaterThan(267);
+});
+
+it('does not climb for the first delivery or through an overhang, and stays home if the way to the stall is blocked', () => {
+  const roof: typeof clear = { sweepBall: (_r, _x, _y, _z, _dx, dy, _dz, max) => dy === 1 ? .25 : max };
+  const blocked = { sweepBall: () => 0 };
+  expect(kiteView(home(false), clear, 1.6, false)!.secs).toBeLessThan(4);
+  expect(kiteView(home(false), roof, 1.6, true)!.secs).toBeLessThan(4);
+  expect(kiteView(home(false), blocked, 1.6, true)).toBeNull();
+});

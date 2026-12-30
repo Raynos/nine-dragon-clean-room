@@ -13,7 +13,8 @@ function square(book = new SaveShelf()) {
   const notes: string[] = [], sounds: string[] = [], pays: string[] = [];
   let offers: readonly Offer[] = [], marks: readonly Mark[] = [], calm = true, saves = 0;
   const zone = {
-    game: { scene, hero, sound: (s: string) => sounds.push(s) }, visit,
+    game: { scene, hero, cam: { eye: { x: -11, y: 253, z: 116 } }, camera: { aspect: 1.6 }, sound: (s: string) => sounds.push(s) }, visit,
+    fight: { phys: { sweepBall: () => 0 } },
     haul: { gives: (_: unknown, from: string) => pays.push(from) },
     mmo: { note: (a: { text: string }) => notes.push(a.text) },
     get calm() { return calm; },

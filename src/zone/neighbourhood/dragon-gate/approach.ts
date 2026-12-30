@@ -32,6 +32,48 @@ function clear(a: Vec, b: Vec, phys: Sweep): number {
   return 0;
 }
 
+function bridge(home: Camera, view: Lens, k: number, rise: number): Lens {
+  if (k === 1) return view;
+  const { eye, look } = home;
+  return {
+    eye: arc(eye, view.eye, k, rise),
+    look: {
+      yaw: look.yaw + angDiff(look.yaw, view.look.yaw) * k,
+      pitch: lerp(look.pitch, view.look.pitch, k),
+    },
+    fov: lerp(home.fov, view.fov, k), roll: home.roll * (1 - k),
+    near: lerp(home.near, .1, k), hero: k < .94 && home.heroShown,
+  };
+}
+
+/** The striped stall, then both swallows over the western ridge.
+ * Stay inside the line of lanterns at x -9.5 on the way up and back.
+ * If the player has walked round the back of the stall a cloth or a
+ * wall can be in the way. Leave the view in their hands in that case. */
+export function kiteView(home: Camera, phys: Sweep, aspect: number, pair: boolean) {
+  if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return null;
+  const x = -10.06, y = 251.46, z = 116.15;
+  const bend = clear(home.eye, { x, y, z }, phys);
+  if (!bend) return null;
+  const height = 17.29;
+  const high = pair && phys.sweepBall(M.lensRadius + .04, x, y, z, 0, 1, 0, height, G_WORLD | G_SHELL | G_PLATFORM) >= height;
+  const tall = smooth(1.20, .46, aspect);
+  const secs = high ? 9 : 3.18;
+  function at(t: number): Lens {
+    const bank = smooth(0, 1.09, t) * (1 - smooth(secs - 1.09, secs, t));
+    const up = high ? smooth(1.50, 3.78, t) * (1 - smooth(5.60, 7.88, t)) : 0;
+    const head = high ? smooth(1.35, 2.93, t) * (1 - smooth(5.78, 7.68, t)) : 0;
+    const follow = smooth(3.72, 4.86, t);
+    const yaw = lerp(.988, 1.146 + tall * (.417 * follow - .173), head);
+    return bridge(home, {
+      eye: { x, y: y + up * height, z },
+      look: { yaw, pitch: lerp(-.039, .239 - .076 * follow, head) },
+      fov: 39 + 50 * tall + (13 - 17 * tall) * head, hero: false,
+    }, bank, bend);
+  }
+  return { at, secs };
+}
+
 /** Five seconds including the approach and pullback. Keep the ordinary
  * lens running beneath the shot so the last frame matches its exact pose. */
 export function approach(home: Camera, phys: Sweep): (at: Vec, t: number) => Lens {
@@ -45,16 +87,6 @@ export function approach(home: Camera, phys: Sweep): (at: Vec, t: number) => Len
     }
     if (!rise) return followWishes(at, t);
     const k = smooth(0, 1.06, t) * (1 - smooth(3.87, 4.94, t));
-    if (k === 1) return view;
-    const { eye, look } = home;
-    return {
-      eye: arc(eye, view.eye, k, rise),
-      look: {
-        yaw: look.yaw + angDiff(look.yaw, view.look.yaw) * k,
-        pitch: lerp(look.pitch, view.look.pitch, k),
-      },
-      fov: lerp(home.fov, view.fov, k), roll: home.roll * (1 - k),
-      near: lerp(home.near, .1, k), hero: k < .94 && home.heroShown,
-    };
+    return bridge(home, view, k, rise);
   };
 }
