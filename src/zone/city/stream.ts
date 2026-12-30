@@ -30,13 +30,33 @@ import { Painted, signed, type Site } from './painted';
 
 // Red Door has 748 covers. Decode each cell once, then test all of its boxes
 // against those same bounds. Shared faces alone never change the next cell.
-const meets = (id: CellId, more = 0) => {
-  const { x, y, z } = cellMid(id), h = M.cellSize / 2 + more;
+const touches = ({ x, y, z }: Vec, more = 0) => {
+  const h = M.cellSize / 2 + more;
   return ({ min, max }: Box): boolean =>
     x - h < max.x && x + h > min.x &&
     y - h < max.y && y + h > min.y &&
     z - h < max.z && z + h > min.z;
 };
+const meets = (id: CellId) => touches(cellMid(id));
+
+// Most cells have few covers. Several hundred separate flats can stand
+// in one, though, and each painter asks again for every piece it draws.
+const DIVISIONS = 8;
+function nearbyCovers(mid: Vec, boxes: Box[]): (x: number, z: number) => Box[] {
+  if (boxes.length < 20) return () => boxes;
+  const bins: Box[][] = Array.from({ length: DIVISIONS * DIVISIONS }, () => []);
+  const left = mid.x - M.cellSize / 2, front = mid.z - M.cellSize / 2;
+  // Use the original house's centre even when a piece was split at the
+  // border. A cover crossing that border also occupies the last bin.
+  const bin = (v: number) => Math.min(DIVISIONS - 1, Math.max(0, Math.floor(v * DIVISIONS / M.cellSize)));
+  for (const box of boxes) {
+    const { min, max } = box;
+    const endX = bin(max.x - left), endZ = bin(max.z - front), startZ = bin(min.z - front);
+    for (let x = bin(min.x - left); x <= endX; x++)
+      for (let z = startZ; z <= endZ; z++) bins[x * DIVISIONS + z].push(box);
+  }
+  return (x, z) => bins[bin(x - left) * DIVISIONS + bin(z - front)];
+}
 /** ticks */ const AWAITED = 90 * 60;
 interface Him { pos: Vec; vel: Vec; grounded: boolean; dead: boolean }
 
@@ -50,8 +70,19 @@ export class CityGround {
   private readonly hidden = new Map<string, readonly Box[]>();
   /** Is a piece of this cell hidden? The boxes that touch the cell are picked out once: most cells touch none, and one has up to 5,000 pieces */
   private bareIn(id: CellId, hidden: ReadonlyMap<string, readonly Box[]> = this.hidden): (b: BoxCol) => boolean {
-    const l: Box[] = [], touches = meets(id, 0.01); for (const all of hidden.values()) for (const box of all) if (touches(box)) l.push(box); if (!l.length) return () => false;
-    return (is) => { const b = is.was ?? is; let s: ReturnType<typeof spread> | null = null; for (const box of l) { const { min, max } = box; if (b.x >= min.x && b.x <= max.x && b.y >= min.y && b.y <= max.y && b.z >= min.z && b.z <= max.z && inside(s ??= spread(b), box)) return true; } return false; };
+    const mid = cellMid(id), here = touches(mid, .01), boxes: Box[] = [];
+    for (const all of hidden.values()) for (const box of all) if (here(box)) boxes.push(box);
+    if (!boxes.length) return () => false;
+    const near = nearbyCovers(mid, boxes);
+    return (is) => {
+      const b = is.was ?? is;
+      let s: ReturnType<typeof spread> | null = null;
+      for (const box of near(b.x, b.z)) {
+        const { min, max } = box;
+        if (b.x >= min.x && b.x <= max.x && b.y >= min.y && b.y <= max.y && b.z >= min.z && b.z <= max.z && inside(s ??= spread(b), box)) return true;
+      }
+      return false;
+    };
   }
   /** How often that has changed, and what it was when a cell was made. A cell waits some ticks between being made and being put in: if a
    *  district came meanwhile, it would be drawn with the plain pieces under the district's own */

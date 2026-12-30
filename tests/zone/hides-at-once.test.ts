@@ -1,6 +1,7 @@
 // What a district stands over goes out of the city in one picture, however many it took to make it ready (src/zone/city/stream.ts `hiding`)
 import { expect, it, vi } from 'vitest';
 import * as space from '../../src/core/space';
+import type { BoxCol } from '../../src/core/physics';
 import { CityGround } from '../../src/zone/city/stream';
 import type { Card } from '../../src/zone/city/district';
 
@@ -12,6 +13,28 @@ const ground = (): { g: CityGround; log: string[] } => {
   return { g, log };
 };
 const card = (id: string, x: number): Card => ({ id, covers: [box(x)] } as unknown as Card);
+
+it('checks dense cells against nearby covers, testing each turned or split house as a whole', () => {
+  const { g } = ground();
+  let reads = 0;
+  const covers = Array.from({ length: 64 }, (_, i) => {
+    const x = i % 8 * 8, z = Math.floor(i / 8) * 8;
+    return { min: { get x() { reads++; return x + .5; }, y: 1, z: z + .5 }, max: { x: x + 7.5, y: 6, z: z + 7.5 } };
+  });
+  const solid = { x: 2.5, y: 3, z: 4, hx: 2.4, hy: 1, hz: .3 };
+  const quarter = { x: 0, y: Math.SQRT1_2, z: 0, w: Math.SQRT1_2 };
+  const results: boolean[] = [];
+  Object.assign(g.cells, { ids: ['4,0,4'], make(_id: string, skips: (b: BoxCol) => boolean) {
+    reads = 0;
+    results.push(skips(solid), skips({ ...solid, rot: quarter }), skips({ ...solid, hx: 2 }));
+    results.push(skips({ ...solid, x: 60, was: solid }), skips({ ...solid, was: { ...solid, x: 60 } }));
+    for (let i = 0; i < 64; i++) results.push(skips({ ...solid, x: i % 8 * 8 + 4, z: Math.floor(i / 8) * 8 + 4 }));
+    return {};
+  } });
+  g.hides({ ...card('blocks', 0), covers }, true);
+  expect(results).toEqual([false, true, true, false, true, ...Array(64).fill(true)]);
+  expect(reads).toBeLessThan(400);
+});
 
 it('checks a cell once against many houses, leaving both neighbours that only touch the boundary alone', () => {
   const { g, log } = ground();
