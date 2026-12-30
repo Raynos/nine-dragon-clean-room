@@ -80,9 +80,18 @@ export class SteadyLens {
     // how fast he goes, and how fast what it wants goes round him: it goes with both, and does not trail behind
     const f = { x: (feet.x - this.feet.x) / dt, y: (feet.y - this.feet.y) / dt, z: (feet.z - this.feet.z) / dt };
     const yr = clamp(angDiff(this.wantYaw, yaw) / dt, -6, 6), pr = clamp((pitch - this.wantPitch) / dt, -4, 4);
-    // (a wall is coming, and it is farther out than it may be; once in a hurry it is so until it is there and at rest, or it would run past and come back)
+    // While a wall holds the lens in, let it brake under the same limits.
+    // Once clear on the right side of the wall, an orbit is free to move
+    // sideways. Keeping the pull-in limit until the orbit comes to rest
+    // would let the view turn much faster than the arm can follow.
     const stop = Math.hypot(to.x - pivot.x, to.y - pivot.y, to.z - pivot.z), over = Math.hypot(eye.x - pivot.x, eye.y - pivot.y, eye.z - pivot.z) - stop;
-    const hurry = this.hurried = (wall && over > 0.25) || (had && (over > 0.05 || Math.hypot(v.x - f.x, v.y - f.y, v.z - f.z) > 3)), push = STEADY.push * (hurry ? STEADY.hurry : 1);
+    // Judge the remaining reach in the moving player's frame. In world
+    // space a departing car can spend a frame's travel beyond the limit.
+    const orbit = !wall && Math.abs(yr) > .25;
+    const pulling = had && (orbit
+      ? Math.hypot(eye.x + f.x * dt - pivot.x, eye.y + f.y * dt - pivot.y, eye.z + f.z * dt - pivot.z) > stop + .05
+      : over > .05 || Math.hypot(v.x - f.x, v.y - f.y, v.z - f.z) > 3);
+    const hurry = this.hurried = (wall && over > .25) || pulling, push = STEADY.push * (hurry ? STEADY.hurry : 1);
     // When the shot rises over a fight the shoulder rises independently
     // of his feet. Bound the wall pull relative to that moving shoulder.
     // During a fast drop, including the lens still braking on landing,
