@@ -5,7 +5,7 @@
 //   const line = new Line(game);      line.game: the game with this line's rides, deck and named places     line.car: the same in the car's own frame
 //   line.on(true)                     he is at it: it moves, carries him and catches him     line.goes('out' | 'home')     line.stop()
 import * as THREE from 'three/webgpu';
-import type { Drift, Game, Lens, Mark } from '../../../pages/one/types';
+import type { Drift, Game, Lens, Mark, Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { drawn, fromCar, Rides, toCar, type RideSpec } from '../../core/rides';
 import { movingShelter } from '../../look/light/moving-shelter';
@@ -18,9 +18,11 @@ import { Deck, DeckFight } from '../../move/deck';
 import { APART, farCar, twoCars } from '../../move/gap';
 import { farCar as farView } from '../../rides/cable-far';
 import { CableLook, LINE_UP } from '../../rides/cable-look';
+import { Crossing, entrance } from '../../rides/entrance';
 import { hatchLight } from '../../rides/hatch-light';
 import { as, Frame } from '../../zone/stories/as';
 import { Rails } from './rails';
+import { shot } from '../standing';
 
 const { roof } = CABLE_CAR;
 /** the middle of his line, and the floor of the car: level with the last step of the lookout */
@@ -47,13 +49,18 @@ export class Line {
   /** told in his car's own metres: the passengers */ private readonly frame: Frame; /** round his car's roof */ readonly rails: Rails; /** somebody goes over its side now, on that of the other car or on the far one: the leaf there hangs folded */ parts: 'near' | 'far' | null = null;
   private speed = 0; private was: { hooks: Game['hero']['moreHooks']; aboard: Back['aboard'] } | null = null;
   private aperture = 1;
+  private readonly doors = entrance(this.look);
+  private openDoor = 0;
+  private crossing = false;
 
   /** `says`: a film's own spoken line, by the name of its voice */
   constructor(readonly city: Game, says: (id: string) => void = () => undefined) {
     this.rides = new Rides(city.fight.phys, [his(), other()]); const ride = this.rides.get('roof'); ride.spec.speed = () => this.speed;
     this.deck = new Deck(ride, 0, roof); this.fight = new DeckFight(city.fight, this.deck); this.way = new WayBack(city.hero, this.rides.rides); this.way.fight = city.fight;
-    this.own = this.look.car({ hatch: true }); this.own.add(this.falls.group); this.rails = new Rails(city.fight.phys, this.look); this.own.add(this.rails.group); this.far = farView(this.look); const ropes = [0, APART].map((x) => { const r = this.look.ropes(-60, 73, LINE_UP + roof); r.position.set(X + x, FLOOR, 0); return r; });
-    this.group.add(this.own, this.far.group, ...ropes); city.scene.add(this.group);
+    this.own = this.look.car({ hatch: true, boarding: true }); this.own.add(this.falls.group); this.rails = new Rails(city.fight.phys, this.look); this.own.add(this.rails.group); this.far = farView(this.look); const ropes = [0, APART].map((x) => { const r = this.look.ropes(-60, 73, LINE_UP + roof); r.position.set(X + x, FLOOR, 0); return r; });
+    this.own.add(this.doors.car);
+    this.doors.quay.position.set(X, FLOOR, STOPS.home + CABLE_CAR.hz + .22);
+    this.group.add(this.own, this.far.group, this.doors.quay, ...ropes); city.scene.add(this.group);
     const line = this, marks = Object.fromEntries(Object.entries(MARKS).map(([n, m]) => [n, { get at() { return fromCar(line.pose, m.at); }, facing: m.facing }]));
     this.game = as(city, { id: 'car', rides: this.rides, deck: this.deck, drift: this.drift, lead: LEAD, marks: { ...city.marks, ...marks }, talk: (id: string) => city.talk(id.includes('/') ? id : `m1/${id}`), sound: (id: string, at?: Vec) => { if (id.startsWith('m1/')) says(id); else city.sound(id, at); }, put: (m: string | Mark) => city.put(typeof m === 'string' ? marks[m] ?? m : m) });
     this.frame = new Frame(this.game, () => this.pose); this.car = this.frame.game; this.own.add(this.frame.group);
@@ -72,6 +79,62 @@ export class Line {
   /** there at once, with nobody aboard */
   stands(at: keyof typeof STOPS): void { const r = this.rides.get('roof'); r.load({ reached: r.spec.stops.map((s) => s.id), shut: [], at }); this.speed = 0; }
   get still(): boolean { return this.rides.get('roof').at !== null; }
+
+  /** Only the action on the lookout plays this. A restored game can start
+   *  directly at the inspection, even when the last save was mid-stride. */
+  board(): Playing {
+    this.stands('home');
+    const path = new Crossing(toCar(this.pose, this.city.hero.pos));
+    const k = this.openDoor, initial = k * k * (3 - 2 * k);
+    const at = (x: number, y: number, z: number) => fromCar(this.pose, { x, y, z });
+    let t = 0, aboard = false, skipped = false;
+    this.crossing = true;
+    this.city.sound('lever', at(.84, .8, 7.72));
+    if (initial < .2) this.city.sound('door', at(0, 1, 7.23));
+    return {
+      hands: 'none', skip: () => { skipped = true; },
+      tick: (dt) => {
+        const old = t;
+        t = skipped ? path.duration : Math.min(path.duration, t + dt);
+        const s = path.at(t);
+        this.doors.set(t < path.threshold ? initial + (1 - initial) * s.door : s.door, s.gate);
+        const crosses = (offset: number) => !skipped && old < path.threshold + offset && t >= path.threshold + offset;
+        if (crosses(-.45)) this.city.sound((weather()?.now ?? 0) > .05 ? 'step_wet' : 'step_stone', at(s.eye.x, .03, s.eye.z));
+        if (crosses(-.023)) this.city.sound('step_metal', at(-.13, .02, 7.47));
+        if (crosses(.26)) this.city.sound('step_wood', at(.1, .02, 6.38));
+        if (crosses(.34)) this.city.sound('door', at(0, 1, 7.23));
+        if (crosses(.55)) this.city.sound('step_wood', at(-.13, .02, 5.16));
+        if (crosses(.84)) this.city.sound('step_wood', at(.27, .02, 3.8));
+        if (!aboard && t > path.threshold + .25) {
+          aboard = true;
+          this.game.put('seat');
+        }
+        return t >= path.duration ? 'done' : 'on';
+      },
+      lens: () => {
+        const { eye, pitchTo, fov, roll } = path.at(t);
+        return this.shows({ ...shot(eye, { x: 0, y: pitchTo, z: 1.9 }, fov, this.city.camera.aspect), roll, hero: false });
+      },
+      stop: () => {
+        this.crossing = false;
+        this.openDoor = 0;
+        this.doors.set(0, 0);
+      },
+    };
+  }
+
+  private waiting(dt: number): void {
+    if (this.crossing) return;
+    const p = this.city.hero.pos;
+    const opens = !this.was && Math.abs(this.own.position.z - STOPS.home) < .025 &&
+      Math.abs(p.y - FLOOR) < 1.24 && Math.abs(p.x - X) < 2.68 && p.z > 73.9 && p.z < (this.openDoor ? 82.7 : 81.5);
+    const from = this.openDoor;
+    this.openDoor = Math.max(0, Math.min(1, from + dt * (opens ? 1 : -1) / .92));
+    if (from === this.openDoor) return;
+    if (from === 0 || from === 1) this.city.sound('door', { x: X, y: FLOOR + 1.3, z: STOPS.home + 7.22 });
+    const k = this.openDoor;
+    this.doors.set(k * k * (3 - 2 * k), 0);
+  }
 
   /** while he is at it: the rides move and carry him, and a fall ends on the car again */
   on(yes: boolean): void {
@@ -99,6 +162,7 @@ export class Line {
     const far = this.rides.get('far'), { pose, prev } = this.rides.get('roof').cars[0]!, { camera } = this.city; this.own.position.set(pose.x, pose.y, prev.z + (pose.z - prev.z) * k);
     this.frame.follow(); /* (a film's fight stands still, and its railing folds all the same) */ this.rails.open[0] = this.parts === 'near' || !!twoCars(this.game).plank; this.rails.open[1] = this.parts === 'far'; this.rails.draw(dt);
     this.far.update(far, twoCars(this.game), k);
+    this.waiting(dt);
     const r = this.rides.get('roof'), open = !(r.lidKept || r.lidOn[0]);
     this.aperture = Math.max(0, Math.min(1, this.aperture + (open ? dt : -dt) / .42));
     const angle = this.aperture * this.aperture * (3 - 2 * this.aperture) * LID.open * Math.PI / 180;

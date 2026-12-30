@@ -171,7 +171,16 @@ function hanger(s: Shape): void {
 }
 
 export type CableCarView = THREE.Group & { lid: THREE.Object3D | null; lever: THREE.Object3D | null; lights: THREE.Group; /** what it hangs on, the one at -z first, so that a page can take away the one its lens stands behind */ hangers: [THREE.Object3D, THREE.Object3D] };
-export interface CableAsk { /** benches, poles and notice */ inside?: boolean; /** 3 or 5: its number plates */ number?: 3 | 5; /** the lamp posts at the edge that the hook bites on (move/gap.ts) */ bracket?: 'own' | 'far'; /** the red handle, and which way it looks (rad) */ brake?: { at: V3; turn: number }; /** the side doors stand open, as the grey car has them; shut: as it goes over the gorge */ doors?: 'open' | 'shut'; /** the hole in the roof, with its frame and its lid */ hatch?: boolean; /** the platform behind it */ platform?: boolean; seed?: number }
+export const GATE = .755;
+export interface CableAsk {
+  /** A pocket for the end doors that face the lookout. */ boarding?: boolean;
+  /** benches, poles and notice */ inside?: boolean; /** 3 or 5: its number plates */ number?: 3 | 5;
+  /** the lamp posts at the edge that the hook bites on (move/gap.ts) */ bracket?: 'own' | 'far';
+  /** the red handle, and which way it looks (rad) */ brake?: { at: V3; turn: number };
+  /** the side doors stand open, as the grey car has them; shut: as it goes over the gorge */ doors?: 'open' | 'shut';
+  /** the hole in the roof, with its frame and its lid */ hatch?: boolean;
+  /** the platform behind it */ platform?: boolean; seed?: number;
+}
 /** the whole car but its glass, in its own frame */
 export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape; posts: Shape } {
   const s = new Shape(), glass = new Shape(), g: Glass = { shape: glass }, { deck, rib, red, iron, dark, inside, floor, bright } = PAINTS, y = roof, L = LID, holes = o.hatch ? L : null;
@@ -203,7 +212,32 @@ export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape; posts:
     if (o.doors !== 'open') for (const e of [-1, 1]) s.at([0, 0, -0.09], 0, () => glass.at([0, 0, -0.09], 0, () => { const a = e < 0 ? -1.25 : 0.012, b = e < 0 ? -0.012 : 1.25; side(s, g, a, b, [[a + 0.2, 0.98, b - 0.2, 2.24]], roof - 0.42); s.box([e * 0.13 - 0.02, 0.9, 0.01], [e * 0.13 + 0.02, 1.3, 0.07], bright, { bevel: 0.01 }); }));
     s.box([-1.3, -0.1, -0.1], [1.3, -0.02, 0.16], iron, { bevel: 0.02 });
   }));
-  for (const turn of [0, 180]) s.at([0, 0, turn ? -hz : hz], turn, () => glass.at([0, 0, turn ? -hz : hz], turn, () => side(s, g, -2.2, 2.2, row(-2.06, 3, 1.26, 0.17).filter((_, i) => !turn || i !== 1))));
+  for (const turn of [0, 180]) s.at([0, 0, turn ? -hz : hz], turn, () => glass.at([0, 0, turn ? -hz : hz], turn, () => {
+    if (turn || !o.boarding) {
+      side(s, g, -2.2, 2.2, row(-2.06, 3, 1.26, .17).filter((_, i) => !turn || i !== 1));
+      return;
+    }
+    side(s, g, -2.2, -GATE, row(-2.074, 1, 1.16, 0));
+    side(s, g, GATE, 2.2, row(.914, 1, 1.16, 0));
+    s.box([-GATE, 2.229, -.2], [GATE, 2.6, .013], PAINTS.cream);
+    s.box([-.704, 2.261, .01], [.704, 2.59, .075], PAINTS.rubber, { bevel: .03 });
+    s.box([-.84, 2.58, .032], [.84, 2.626, .168], red, { bevel: .012 });
+    s.box([-.64, 2.566, .075], [.64, 2.58, .133], PAINTS.lamp);
+    for (const e of [-1, 1]) {
+      const x = e * GATE;
+      s.box([x - .024, .012, -.214], [x + .024, 2.24, .034], bright, { bevel: .009 });
+      const h = e * .844;
+      s.tube([[h, .78, .01], [h, .83, .087], [h, 1.56, .087], [h, 1.61, .01]], .019, bright, 8);
+      for (const y of [.78, 1.61]) s.tube([[h, y, -.01], [h, y, .024]], .036, iron, 8, true);
+      const p = e * .646;
+      for (const y of [2.314, 2.538]) s.tube([[p, y, .073], [p, y, .082]], .017, bright, 6, true);
+    }
+    // The slotted sill and the broad anti-slip strip bridging the car floor.
+    s.box([-.87, -.111, -.462], [.87, .008, .081], iron, { bevel: .018 });
+    for (const z of [-.393, -.32, -.211, -.155, -.099, -.043, .013])
+      s.box([-GATE, .007, z], [GATE, .021, z + .029], bright, { bevel: .004 });
+    s.box([-GATE, .01, .048], [GATE, .019, .076], plain(.91, .43, .04));
+  }));
   for (const ex of [-1, 1]) for (const ez of [-1, 1]) for (const [y0, y1, paint] of [[-0.02, 0.72, red], [0.72, roof - 0.28, PAINTS.cream]] as const) s.tube([[ex * (hx - 0.41), y0, ez * (hz - 0.41)], [ex * (hx - 0.41), y1, ez * (hz - 0.41)]], 0.41, paint, 20);
   // under it and inside it
   s.box([-hx + 0.06, -0.5, -hz + 0.06], [hx - 0.06, -0.04, hz - 0.06], iron, { bevel: 0.14 }); for (let z = -6; z <= 6; z += 2) s.box([-hx + 0.3, -0.68, z - 0.08], [hx - 0.3, -0.48, z + 0.08], dark);
@@ -266,6 +300,8 @@ export class CableLook {
     const own = (at: V3, draw: (s: Shape) => void, shadows = true): THREE.Mesh => { const s = new Shape(); draw(s); const m = this.mesh(s, shadows); m.position.set(...at); g.add(m); return m; };
     // its number on the red band by both front ends, its name over the windows; and the bills in the cabin
     const no = o.number ?? 3, plates: Print[] = [-1, 1].flatMap((e) => [{ url: no === 3 ? three : five, at: [e * (hx + 0.036), 0.38, 6.6 * e] as V3, wide: 0.56, tall: 0.56, turn: e * 90 }, { url: line, at: [e * (hx + 0.036), 2.44, 0] as V3, wide: 1.11, tall: 0.3, turn: e * 90 }]);
+    if (o.boarding) plates.push({ url: line, at: [0, 2.424, hz + .077], wide: 1.078, tall: .28 },
+      { url: three, at: [1.58, .509, hz + .009], wide: .344, tall: .344 });
     void prints(plates).then((m) => g.add(m)); if (o.inside !== false) g.add(carPrints({ car: no }));
     const hangers = [180, 0].map((turn) => own([0, 0, 0], (s) => s.at([0, 0, turn ? -hz - 0.02 : hz + 0.02], turn, () => hanger(s)))).map((m) => { m.material = this.thin; return m; }) as unknown as [THREE.Object3D, THREE.Object3D];
     const lights = new THREE.Group(); for (const z of [-4.8, 0, 4.8]) { const l = new THREE.SpotLight(0xffbe84, 26, 7, 1.25, 0.9, 1.5); l.position.set(0, 2.5, z); l.target.position.set(0, 0, z); lights.add(l, l.target); } lights.visible = false; g.add(lights);

@@ -54,9 +54,16 @@ export function neck(b: Block): void {
       s.tube(rail.map(([x, y, z]): V3 => [x, y + up, z]), radius, paint, 7, true);
   }
   const [left, right, front, , top] = nose;
-  s.box([left, top, front], [right, top + .29, front + .2], IRON, { bevel: .03 });
-  s.box([left, top + .29, front], [right, top + .33, front + .2], BRASS);
-  s.tube([[left + .1, top + .76, front + .1], [right - .1, top + .76, front + .1]], .025, AMBER, 7);
+  // The centre catch sinks into the edge as he boards (rides/entrance.ts).
+  const x0 = (left + right) / 2;
+  for (const [a, c] of [[left, x0 - .87], [x0 + .87, right]]) {
+    s.box([a, top, front], [c, top + .29, front + .2], IRON, { bevel: .03 });
+    s.box([a, top + .29, front], [c, top + .33, front + .2], BRASS);
+    s.tube([[a + .07, top + .76, front + .1], [c - .07, top + .76, front + .1]], .025, AMBER, 7);
+    const u = a === left ? c - .066 : a + .066;
+    s.box([u - .07, top, front + .02], [u + .07, top + .85, front + .18], IRON, { bevel: .018 });
+    s.box([u - .057, top + .85, front + .03], [u + .057, top + .88, front + .17], AMBER);
+  }
   // Up arrow at the mouth. The plate and its mounting sit behind the right iron.
   const [x, y, z] = RAIL.at(-1)!;
   s.at([x, y, z], 0, () => {
@@ -67,7 +74,14 @@ export function neck(b: Block): void {
     s.tube([[.075, 1.74, .08], [.245, 1.93, .08], [.415, 1.74, .08]], .032, AMBER, 6, true);
   });
   // The lamp at the car, on a crooked iron outside the passenger's path.
-  s.tube([[left + .1, top + 1, front + .1], [left + .1, 251.55, front + .1], [-9.6, 251.55, front + .12]], .04, IRON, 8);
-  s.tube([[-9.6, 251.4, front + .12], [-9.6, 251.65, front + .12]], .13, { scan: 'plain', tint: [1, .74, .42], glow: .75 }, 10, true);
-  s.lamp({ at: [-9.4, 251.3, front + .32], colour: [1, .62, .3], power: 30, reach: 8, kind: 'lamp' });
+  const head = -10.17;
+  s.tube([[left + .1, top + 1, front + .1], [left + .1, 251.68, front + .1], [head, 251.68, front + .12]], .035, IRON, 8);
+  s.tube([[head, 251.5, front + .12], [head, 251.655, front + .12]], .092, { scan: 'plain', tint: [1, .74, .42], glow: .58 }, 12, true);
+  s.tube([[head, 251.64, front + .12], [head, 251.71, front + .12]], .14, IRON, 10, true);
+  s.tube([[head, 251.477, front + .12], [head, 251.5, front + .12]], .096, BRASS, 10, true);
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3, x = head + Math.sin(a) * .094, z = front + .12 + Math.cos(a) * .094;
+    s.tube([[x, 251.49, z], [x, 251.64, z]], .006, IRON, 5);
+  }
+  s.lamp({ at: [head, 251.48, front + .24], colour: [1, .62, .3], power: 23, reach: 7, kind: 'lamp' });
 }

@@ -94,17 +94,26 @@ export function finishes(quests: Quests): void { for (let s = quests.step(ID); s
 /** Whoever played it through while the roof's step could not be done (23 December, for an hour) stands at the first step with no beat kept, and has heard what is said on the way. For him it is over.
  *  (a beat is kept from the first moment to the last, so whoever only began has one) */
 export const was = (quests: Quests, beat: string | undefined, heard: (scene: string, line: string) => boolean): boolean => !!quests.on(ID) && !beat && quests.step(ID)?.id === 'roof' && LINES[ID]!.scenes.some((s) => (s.id === 'ho' || s.id === 'fight') && s.lines.some((l) => 'id' in l && heard(`${ID}/${s.id}`, l.id)));
-function plays(t: Tools, it: Here): void {
+function plays(t: Tools, it: Here, fromStreet = false): void {
   const { quests, file } = t.o.visit; if (it.beats) return; if (!quests.on(ID)) t.begins(); const kept = file.mine.get(beatPart).at; let away = false; it.line.on(true);
   /* (the steps before the beat he goes on with are behind him) */ const all_ = parts(t, it); for (const p of all_.slice(0, Math.max(0, all_.findIndex((x) => x.id === kept[ID])))) if (p.step) ticks(t.o.visit, ID, p.step);
-  const beats: Beats = new Beats(all_, { at: kept[ID], on: (id) => { kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { ticks(t.o.visit, ID, step); }, fell: () => t.o.game.hero.dead, left: () => !t.o.game.hero.dead && (away = BELOW.includes(kept[ID]!) ? out(t.o.game.hero.pos, it.hall.marks.lies!.at) : it.line.away > AWAY) });
+  // This crossing is transient. A save in the doorway resumes safely in
+  // the cabin and never asks the player to step across a moving car.
+  const walk = fromStreet && (!kept[ID] || kept[ID] === FIRST);
+  if (walk) {
+    all_[0]!.holdLens = true;
+    all_.unshift({ id: 'boarding', start: () => it.line.board() });
+  }
+  const beats: Beats = new Beats(all_, { at: walk ? undefined : kept[ID], on: (id) => {
+    if (id === 'boarding') { kept[ID] = FIRST; t.o.soon(); return; }
+    kept[ID] = id; t.o.hears?.({ mission: ID, beat: id }); t.o.soon(); }, done: (step) => { ticks(t.o.visit, ID, step); }, fell: () => t.o.game.hero.dead, left: () => !t.o.game.hero.dead && (away = BELOW.includes(kept[ID]!) ? out(t.o.game.hero.pos, it.hall.marks.lies!.at) : it.line.away > AWAY) });
   if (t.o.plays(beats.playing, (how) => { it.beats = null; lesson.part = null; it.line.on(false); t.scene(null); t.o.hears?.(null); if (how !== 'done') { it.again = !away; if (away) { delete kept[AMID]; fights(t.o.game, false); t.o.game.hat?.(true); t.o.soon(); } return; } delete kept[ID]; delete kept[AMID]; finishes(quests); t.o.soon(); /* (the market wakes at once, and she of the scene stands there till it is dark: two of her) */ if (t.o.covered) { GONE.fong = true; void t.o.covered(() => ends(t, it)).finally(() => { GONE.fong = false; }); } })) it.beats = beats; else { beats.playing.stop(); it.line.on(false); return; }
   kept[AMID] = 'yes';
 }
 function act(t: Tools): Act {
   const it = all.get(t)!, { o } = t, beat = (): string | undefined => o.visit.file.mine.get(beatPart).at[ID];
   /** (he left it, or the page, down in the hall: there it goes on, and not up at the lookout) */ const at = (): Vec => (BELOW.includes(beat() ?? '') ? it.hall.marks.lies!.at : LANDING);
-  const offer = { id: 'one hand', get at() { return at(); }, reach: 3.2, get word() { return (beat() ?? FIRST) === FIRST ? 'Get in' : 'Go on: One Hand'; }, press: () => plays(t, it) };
+  const offer = { id: 'one hand', get at() { return at(); }, reach: 3.2, get word() { return (beat() ?? FIRST) === FIRST ? 'Get in' : 'Go on: One Hand'; }, press: () => plays(t, it, true) };
   /** (told once: for the first minute he is about the square, before he has got in. Not asked of the quest: that is on from the opening) */ let told = 0; const why = (): boolean => told < READS && !it.beats && !beat() && !o.visit.quests.done(ID) && !(READ in o.visit.file.mine.get(beatPart).at) && o.near(LANDING, MAKES);
   const words = (id: string): string | null => { /* (he is on it already, on the platform behind it, and nothing there can be hooked) */ if (id === 'over' && it.line.under) return 'Jump twice, up to the roof'; const w = WAYS[id]; return typeof w === 'function' ? w(o.input.device) : w ?? null; };
   // The entrance lies one tread short of the sill and well inside the offer's reach.
