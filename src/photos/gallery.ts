@@ -26,7 +26,7 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
   root.setAttribute('aria-label','Camera and film roll');
   const table = el('div','negative');
   const header = el('header'), name = el('h1'), title = el('div','studio');
-  const chop = el('span','seal','九龍');
+  const chop = el('span','seal','九\n龍');
   chop.lang = 'zh-Hant';
   title.append(chop,name);
   const count = el('span','remaining');
@@ -72,6 +72,7 @@ export function gallery(camera: CameraBack, done: (raise: boolean) => void, less
     const lift = button('Raise camera',() => done(true),'lift');
     lift.disabled = full || !mayRaise;
     const strip = el('div','strip');
+    strip.dataset.length = String(roll.length);
     if (!roll.length) {
       const insert = el('div','unexposed');
       const glass = el('div','aperture');
