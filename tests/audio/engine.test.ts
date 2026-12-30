@@ -37,6 +37,25 @@ afterEach(() => {
 });
 
 describe('audio engine', () => {
+  it('hears an existing sky burst cross the head as the player turns, stopping at the end of the sound', async () => {
+    const { e, ctx, run } = await freshEngine();
+    const pan = ctx.createStereoPanner.bind(ctx);
+    const heard: ReturnType<typeof pan>[] = [];
+    ctx.createStereoPanner = () => { const p = pan(); heard.push(p); return p; };
+    const ear = { x: 0, y: 250, z: 0 }, at = { x: 42, y: 285, z: 0 };
+    e.setListener(ear, { x: 0, y: 0, z: -1 });
+    e.play('sky-burst', { pos: at });
+    const slider = heard[0].pan;
+    expect(slider.value).toBeGreaterThan(.52);
+    // The caller's position may be a shared scratch vector.
+    at.x *= -1;
+    e.setListener(ear, { x: 0, y: 0, z: 1 }); run(.25);
+    expect(slider.target).toBeLessThan(-.52);
+    const events = slider.events;
+    run(3.8);
+    e.setListener(ear, { x: 0, y: 0, z: -1 }); run(.3);
+    expect(slider.events).toBe(events);
+  });
   it('surveys only the active city, keeps warnings clear, and retires all ray queries on exit', async () => {
     const { e, run } = await freshEngine();
     let calls = 0, stale = 0;

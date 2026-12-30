@@ -17,13 +17,13 @@ export const festival = {
   } },
   // Same envelopes in a cold cache. A combat firework is much nearer,
   // and a separate voice, so its whistle stays easy to locate.
-  'sky-burst': { g: .82, sp: .69, ref: 37, duck: .12, fn: s => {
+  'sky-burst': { g: .82, sp: .69, ref: 37, fixed: true, duck: .12, fn: s => {
     s.noise({ dur: .093, peak: .75, f: 1958, type: 'highpass', q: .58 });
     thump(s, .014, 109, 38, .46, .77);
     s.noise({ t: .024, dur: 1.46, a: .024, color: 'b', f: 317, f2: 115, peak: .49, type: 'lowpass', q: .61 });
     s.noise({ t: .169, dur: .74, a: .036, f: 962, f2: 468, peak: .17, type: 'bandpass', q: .91 });
   } },
-  'sky-spark': { g: .56, sp: .96, ref: 32, fn: s => {
+  'sky-spark': { g: .56, sp: .96, ref: 32, fixed: true, fn: s => {
     s.noise({ a: .147, dur: 1.63, f: 3970, f2: 2500, peak: .085, type: 'bandpass', q: 1.3 });
     for (let i = 0; i < 16; i++) {
       const t = rand(.1, 1.62);
@@ -52,7 +52,7 @@ export const festival = {
       s.noise({ t: t + rand(0, .025), a: .003, dur: rand(.033, .078), type: 'bandpass', f: rand(1862, 4217), q: .86, peak: rand(.017, .06) });
     }
   } },
-  'lantern-fan': { g: .47, sp: .41, ref: 4.75, fn: s => {
+  'lantern-fan': { g: .47, sp: .41, ref: 4.75, fixed: true, fn: s => {
     // Air over a pair of slow impellers followed by the vibration of
     // the silk ties. Two slightly different resonances beat together.
     for (const f of [138, 141]) {

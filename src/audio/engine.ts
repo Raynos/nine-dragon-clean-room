@@ -21,7 +21,7 @@ import { RECIPES } from './sfx';
 import { SpeechDesk, type Placed, type Speaking } from './speech';
 import { S } from './synth';
 import { type AudioStats, LOOP_IDS, type LoopId, MUSIC_MOODS, type MusicMood, type PlayOpts, SFX_IDS, type SfxId, type Stratum, type Vec3 } from './types';
-import { VoicePool, clamp, fin, quiet, rand, report, setErrorHook } from './voice';
+import { type Voice, VoicePool, clamp, fin, quiet, rand, report, setErrorHook } from './voice';
 
 export { SFX_IDS, LOOP_IDS, MUSIC_MOODS, setErrorHook };
 export type { SfxId, LoopId, MusicMood, PlayOpts, AudioStats, Vec3, Speaking, Stratum };
@@ -117,6 +117,10 @@ export class AudioEngine {
   private nextSurvey = 0;
   private surveyLevel = 1;
   private soundRays = 0;
+  private readonly fixed: {
+    v: Voice; at: Vec3; ref: number; volume: number; gain: number; pan: number; hz: number;
+    turn?: AudioParam; filter: AudioParam; next: number;
+  }[] = [];
   private lpos: Vec3 = { x: 0, y: 0, z: 0 };
   private lright: Vec3 = { x: 1, y: 0, z: 0 };
   private lfwd: Vec3 = { x: 0, y: 0, z: -1 };
@@ -304,9 +308,12 @@ export class AudioEngine {
       const pitch = clamp(fin(opts?.pitch, 1), 0.1, 8) * Math.pow(2, (rand(-1, 1) * spread) / 12);
 
       let pan = 0;
+      const volume = gain;
       let lp = 0;
       const pos = opts?.pos;
-      if (pos && !rec.ui && Number.isFinite(pos.x) && Number.isFinite(pos.y) && Number.isFinite(pos.z)) {
+      const placed = pos && !rec.ui && Number.isFinite(pos.x) && Number.isFinite(pos.y) && Number.isFinite(pos.z);
+      const fixed = placed && rec.fixed;
+      if (placed) {
         const p = this.hear(pos, rec.ref ?? 4, 1, !id.startsWith('tell_'));
         gain *= p.gain; pan = p.pan; lp = p.lp;
         if (gain < 0.006) return; // inaudible: don't spend a voice
@@ -316,21 +323,28 @@ export class AudioEngine {
       this.sfx.prune(now);
       const v = this.sfx.alloc(ctx, now, t, id, gain);
       let head: AudioNode = v.out;
-      if (lp) {
+      let filter: AudioParam | undefined, turn: AudioParam | undefined;
+      if (lp || fixed) {
         const f = v.track(ctx.createBiquadFilter());
         f.type = 'lowpass';
-        f.frequency.value = lp;
+        filter = f.frequency;
+        filter.value = lp || 20000;
         head.connect(f);
         head = f;
       }
-      if (pan && typeof ctx.createStereoPanner === 'function') {
+      if ((pan || fixed) && typeof ctx.createStereoPanner === 'function') {
         const p = v.track(ctx.createStereoPanner());
         p.pan.value = pan;
+        turn = p.pan;
         head.connect(p);
         head = p;
       }
       head.connect(rec.ui ? this.uiVol : id.startsWith('tell_') ? this.warnVol : this.sfxWorld);
       if (!this.recorded?.play(id, v, t, pitch)) rec.fn(new S(ctx, this.bank!, v, t, pitch));
+      if (fixed && filter) this.fixed.push({
+        v, at: { x: pos.x, y: pos.y, z: pos.z }, ref: rec.ref ?? 4, volume, gain, pan,
+        hz: lp || 20000, turn, filter, next: t + .032,
+      });
       if (rec.duck) this.duck(rec.duck * clamp(gain, 0, 1), t);
       if (opts?.hush) this.hush(opts.hush, t);
     } catch (e) {
@@ -340,6 +354,21 @@ export class AudioEngine {
 
   /** a way in for a part that brings sounds of its own (one/sound.ts): volume, mute and the dip under speech hold for them too. Null until there is sound */
   into(bus: 'sfx' | 'ambience' | 'music'): { ctx: AudioContext; to: AudioNode } | null { return this.ctx && this.everRan ? { ctx: this.ctx, to: bus === 'sfx' ? this.sfxWorld : bus === 'music' ? this.musicVol : this.ambVol } : null; }
+
+  /** A short parameter glide carries each fixed sound between surveys.
+   * Never touch a stolen voice's gain once its fade has begun. */
+  private directions(now: number): void {
+    for (let i = this.fixed.length - 1; i >= 0; i--) {
+      const s = this.fixed[i];
+      if (s.v.killed || now >= s.v.end) { this.fixed.splice(i, 1); continue; }
+      if (now < s.next) continue;
+      s.next = now + .032;
+      const p = this.hear(s.at, s.ref, 1), gain = p.gain * s.volume, hz = p.lp || 20000;
+      if (Math.abs(p.pan - s.pan) > .008) s.turn?.setTargetAtTime(s.pan = p.pan, now, .024);
+      if (Math.abs(gain - s.gain) > .003) s.v.out.gain.setTargetAtTime(s.gain = gain, now, .043);
+      if (Math.abs(hz - s.hz) > 35) s.filter.setTargetAtTime(s.hz = hz, now, .056);
+    }
+  }
 
   /** `ref`: full loudness up to here (m); `fall`: how fast it goes after that */
   private hear(pos: Vec3, ref: number, fall: number, obstruct = true): Placed {
@@ -668,6 +697,7 @@ export class AudioEngine {
       // survive frame hitches: look further ahead when frames are long
       const ahead = clamp(d * 1.5 + 0.05, LOOKAHEAD, 0.4);
       this.sfx.prune(now);
+      this.directions(now);
       this.music?.tick(now, now + ahead, d);
       this.amb?.tick(now, now + ahead, this.workshops);
       this.updateLoops(ctx, now);

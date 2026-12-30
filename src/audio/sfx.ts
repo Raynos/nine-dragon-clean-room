@@ -18,6 +18,8 @@ export interface Recipe {
   ui?: boolean;
   /** distance at which falloff starts (m) */
   ref?: number;
+  /** Remains at its world position as the listener moves or turns. */
+  fixed?: boolean;
   /** music/ambience duck depth 0..1 */
   duck?: number;
 }
