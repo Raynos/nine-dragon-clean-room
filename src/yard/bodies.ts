@@ -189,11 +189,12 @@ export class FoeBody {
     if (lying && this.flew) this.tipped = 0.2; else if (!lying) this.tipped = 0; this.flew = thrown;
     const flies = thrown && !f.line?.held;
     st.vel.x = still && !flies ? 0 : f.vel.x * wet; st.vel.z = still && !flies ? 0 : f.vel.z * wet; st.vel.y = f.grounded ? 0 : f.vel.y; st.grounded = (f.grounded && !thrown) || lying;
-    const line = f.line?.held ? f.line : null; st.rope = line ? { x: line.at.x, y: line.at.y, z: line.at.z, up: f.pos.y - this.wasY > 1.2 * dt } : null; this.wasY = f.pos.y;
+    const line = f.line?.held ? f.line : null, grip = line?.guide ?? line?.at;
+    st.rope = grip ? { x: grip.x, y: grip.y, z: grip.z, up: f.pos.y - this.wasY > 1.2 * dt } : null; this.wasY = f.pos.y;
     st.mode = (lying && !fin) || thrown ? 'down' : 'move';
     st.down = thrown ? { t: 0, way: this.way } : lying && !fin ? { t: f.stT + this.tipped, up: f.st === 'down' ? FOES.down - GETS_UP + this.tipped : undefined, gets: GETS_UP, way: this.way, lies: dead ? f.id % 3 : 0, crumples: dead && this.sinks } : null;
     // (over the edge he comes on hands and knees, and gets up from them, whatever his line does with him meanwhile)
-    if (line && f.pos.y > line.at.y - 0.05) { if (this.edge > 9) this.edge = 0; } else if (line || dead || f.st === 'attack') this.edge = Infinity;
+    if (grip && f.pos.y > grip.y - 0.05) { if (this.edge > 9) this.edge = 0; } else if (line || dead || f.st === 'attack') this.edge = Infinity;
     const crawls = (this.edge += dt) < EDGE && !fin; if (crawls) { st.rope = null; st.mode = 'down'; st.grounded = true; st.vel.x = st.vel.y = st.vel.z = 0; st.down = { t: 1 + this.edge, up: 1 - EDGE * 0.3, gets: EDGE * 1.3, way: 'front' }; }
     const own = FOE_CLIPS[f.kind.id];
     const as = f.mind?.look?.stance ?? '', flat = own?.lies !== undefined && as === own.lies; const rides = !!own?.perched?.includes(as); st.carried = (rides || this.rode) && !thrown && !lying; this.rode = rides; if (st.carried) st.grounded = true;

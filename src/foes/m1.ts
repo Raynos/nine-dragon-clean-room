@@ -10,7 +10,7 @@ import { toCar } from '../core/rides';
 import type { GangRole } from '../hero/gang';
 import { LINES, Rail, type Roof } from '../kit/lines';
 import { M } from '../metrics';
-import { ROOF_RAIL } from '../move/cars';
+import { HANDRAIL } from '../move/cars';
 import type { Deck } from '../move/deck';
 import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
@@ -154,7 +154,7 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
 }
 
 // ---------------------------------------------------------------- the crew of one car
-const roofOf = (d: Deck): Roof => ({ hx: d.hx, hz: d.hz, rail: ROOF_RAIL, point: (x, z) => d.point(x, z), local: (p) => { const l = toCar(d.pose, p); return { x: l.x, z: l.z }; } });
+const roofOf = (d: Deck): Roof => ({ hx: d.hx, hz: d.hz, rail: HANDRAIL, point: (x, z) => d.point(x, z), local: (p) => { const l = toCar(d.pose, p); return { x: l.x, z: l.z }; } });
 /** out of the fight for good: down, or hanging on his line and staying there */
 const out = (f: Foe): boolean => !f.alive || f.gone || f.yielded || (!!f.line?.held && !f.line.climbs);
 
@@ -318,7 +318,7 @@ function wave(c: Cue, start: (crew: Crew) => void, alone = false, each?: (dt: nu
     tick(dt) { crew.tick(); each?.(dt); if (beaten(game)) return 'lost'; quiet = crew.left ? 0 : quiet + dt; return quiet > rest ? 'done' : 'on'; },
     // (they stand small on so wide a roof: nearer to the blades, and lower, than a fight on the ground is seen from)
     shot: { boom: 0.74, rise: -0.2 },
-    draw(dt) { crew.lines.draw(dt, crew.men); },
+    draw() { crew.lines.draw(crew.men); },
     stop() { crew.clear(false); },
   };
 }

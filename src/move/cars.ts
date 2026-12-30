@@ -15,6 +15,8 @@ const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number
 /** half its width and length, and the height of its roof over its floor (m) */
 export const CABLE_CAR = { hx: 2.6, hz: 7.5, roof: 2.9 } as const;
 export const ROOF_RAIL = 1.1;
+/** Height, inset and pipe radius, shared by the handrail, throws and safety lines. */
+export const HANDRAIL = { high: ROOF_RAIL, in: .06, tube: .027 } as const;
 /** A big cable car: a cabin with an open doorway each side, and a flat roof to fight on. The hanger stands at the side, clear of the roof. */
 export function cableCar(): CarShape {
   const { hx, hz, roof } = CABLE_CAR, t = 0.1, door = 1.3, side = (hz - door) / 2;

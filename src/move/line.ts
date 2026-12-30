@@ -8,6 +8,8 @@ import { M } from '../metrics';
 const HANGS = 1.6, HAULS = 2.4;
 
 export class SafetyLine {
+  /** Where the rope rides over the upper pipe on a guarded roof. */
+  guide?: Vec;
   /** hanging on it now */
   held = false;
   /** false: he hauls himself up no more, and hangs there until somebody else does something about it */
@@ -15,6 +17,9 @@ export class SafetyLine {
   /** how soon he hangs still: what goes across dies away by e^-(this) a second. Less of it is a longer swing */
   swings = 1.6;
   private t = 0;
+  private crossing = false;
+  /** The jerk at the belt dies away after the safety line runs out. */
+  get tremor(): number { return this.held ? Math.exp(-this.t * 4) * Math.sin(this.t * 36) : 0; }
   /**
    * `at`: where it is clipped, on the floor they belong on. `slack`: how far they may go from there (m).
    * `outside`: puts a place that is under that floor out beyond its edge, for a line hangs over the edge and nobody swings in below
@@ -24,21 +29,26 @@ export class SafetyLine {
 
   /**
    * Once a tick, after the body has moved. In the air, at the end of the line, `p` and `v` are put right and it is `held`.
-   * Then up again to the clip. Answers 'up' in the tick they stand there.
+   * Then up again to the clip. Answers 'up' as they come back inside.
    */
   tick(p: Vec, v: Vec, grounded: boolean): 'free' | 'held' | 'up' {
-    const { at } = this;
+    const { at, guide } = this, pivot = guide ?? at;
     if (grounded && !this.held) { this.t = 0; return 'free'; }
-    const dx = p.x - at.x, dy = p.y - at.y, dz = p.z - at.z, d = Math.hypot(dx, dy, dz);
+    // The rail takes his weight at belt height. Measure the vertical
+    // drop of his feet from the deck and the swing from the guide.
+    const dx = p.x - pivot.x, dy = p.y - at.y, dz = p.z - pivot.z, d = Math.hypot(dx, dy, dz);
     if (!this.held) {
-      if (d < this.slack || dy > -1) return 'free';
-      this.held = true; this.t = 0;
+      if (d < this.slack || dy > (guide ? 0 : -1)) return 'free';
+      this.held = true; this.t = 0; this.crossing = false;
     }
     this.t += M.tick;
-    if (this.t < HANGS || !this.climbs) {
+    // He starts hauling sooner to make the extra pull over the pipe
+    // within the same recovery window as a man on an open roof.
+    const pull = guide ? Math.max(.7, HANGS - (guide.y - at.y) / HAULS) : HANGS;
+    if (this.t < pull || !this.climbs) {
       // out to its end and no further: what goes outward is lost, what goes across swings on
       const k = Math.max(1, d / this.slack), nx = dx / d, ny = dy / d, nz = dz / d, out = v.x * nx + v.y * ny + v.z * nz;
-      p.x = at.x + dx / k; p.y = at.y + dy / k; p.z = at.z + dz / k;
+      p.x = pivot.x + dx / k; p.y = at.y + dy / k; p.z = pivot.z + dz / k;
       if (out > 0) { v.x -= nx * out; v.y -= ny * out; v.z -= nz * out; }
       const drag = Math.exp(-this.swings * M.tick); v.x *= drag; v.z *= drag;
       this.outside?.(p);
@@ -46,13 +56,21 @@ export class SafetyLine {
     }
     // up the wall, and in over the edge
     v.x = v.y = v.z = 0;
-    // (its own weight takes a little off in every tick)
-    if (p.y < at.y) { p.y = Math.min(at.y + 0.05, p.y + HAULS * M.tick); this.outside?.(p); }
+    // Bring his knees above the handrail before he swings inside. The
+    // last step down to the deck belongs to gravity after he lets go.
+    const top = guide ? guide.y + M.bodySkin : at.y + .05;
+    if (guide && !this.crossing) {
+      const step = HAULS * M.tick, k = Math.min(1, step / Math.max(step, top - p.y));
+      p.x -= dx * k; p.z -= dz * k;
+      p.y = Math.min(top, p.y + step);
+      this.outside?.(p);
+      this.crossing = p.y >= top;
+    } else if (!guide && p.y < at.y) { p.y = Math.min(top, p.y + HAULS * M.tick); this.outside?.(p); }
     else {
-      p.y = at.y + 0.05;
+      p.y = top;
       const l = Math.hypot(at.x - p.x, at.z - p.z), k = clamp((HAULS * M.tick) / Math.max(1e-6, l), 0, 1);
       p.x += (at.x - p.x) * k; p.z += (at.z - p.z) * k;
-      if (l < 0.15) { this.held = false; this.t = 0; return 'up'; }
+      if (l < (guide ? .04 : .15)) { this.held = this.crossing = false; this.t = 0; return 'up'; }
     }
     return 'held';
   }

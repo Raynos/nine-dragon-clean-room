@@ -12,6 +12,7 @@ import { cableLine, CABLE_CAR, openingCar, ROOF_RAIL } from '../../src/move/cars
 import { Climber } from '../../src/move/climber';
 import { Deck, DeckFight } from '../../src/move/deck';
 import { farCar, twoCars } from '../../src/move/gap';
+import { RAIL } from '../../src/one/m1/rails';
 import { as } from '../../src/zone/stories/as';
 import { Ring } from '../combat/ring';
 import { floor, yard } from '../move/hands';
@@ -54,7 +55,7 @@ it('the first link stays threaded through the actual belt ring during a throw an
     r.ring.tick();
     crew.tick();
     suit.draw(M.tick, r.hero.pos);
-    crew.lines.draw(M.tick, crew.men);
+    crew.lines.draw(crew.men);
     if (!f.line) continue;
     if (f.grounded && t > 1 && !free) f.hurl(4, 0, 5.2);
     if (f.st !== 'air') continue;
@@ -66,6 +67,50 @@ it('the first link stays threaded through the actual belt ring during a throw an
   expect(free).toBeGreaterThan(25);
   expect(held).toBeGreaterThan(25);
   expect(worst).toBeLessThan(.005);
+  crew.lines.dispose();
+});
+
+it.each([-1, 1])('the safety line bends over rail %i and catches without a jump, then he climbs over it', async side => {
+  const r = await roof(), d = r.deck, crew = new Crew(r.game, d);
+  const rim = d.hx - RAIL.in, at = d.point(-.45 * side, 5);
+  let suit!: Parameters<Game['wears']>[1];
+  r.game.wears = (_, body) => { suit = body; };
+  const f = crew.comes({ role: CREW[0], hp: 1, climbs: 1, way: t => t > 0 ? null : { p: at, walks: true } });
+  let sent = false, held = false, snag = 0, over = 0, back = 0, sharpest = Infinity;
+  const m = new THREE.Matrix4(), node = new THREE.Vector3();
+  for (let t = 0; t < 8; t += M.tick) {
+    const old = r.local(f);
+    r.ring.tick();
+    crew.tick();
+    suit.draw(M.tick, r.hero.pos);
+    const p = r.local(f);
+    if (!sent && f.line && f.grounded) {
+      f.carry(h => ({ ...at, y: h.y }), 0);
+      f.hurl(4 * side, 0, 5.2);
+      sent = true;
+    } else if (sent) {
+      if (!over && side * p.x >= rim) over = p.y - d.y;
+      if (!held && f.line?.held) {
+        snag = Math.hypot(p.x - old.x, p.y - old.y, p.z - old.z);
+        held = true;
+        crew.lines.draw(crew.men);
+        for (let i = 0; i < crew.lines.mesh.count; i++) {
+          crew.lines.mesh.getMatrixAt(i, m);
+          const q = toCar(d.pose, node.set(0, .5 / 1.02, 0).applyMatrix4(m));
+          sharpest = Math.min(sharpest, Math.hypot(q.x * side - rim, q.y - d.y - RAIL.high));
+        }
+      }
+      if (held && side * p.x < rim && !back) back = p.y - d.y;
+      if (held && f.grounded) break;
+    }
+  }
+  expect(over).toBeGreaterThan(RAIL.high);
+  expect(snag).toBeLessThan(.25);
+  expect(sharpest).toBeLessThan(.045);
+  expect(back).toBeGreaterThan(RAIL.high);
+  expect(f.grounded).toBe(true);
+  expect(f.line?.held).toBe(false);
+  expect(r.sounds.filter(s => s === 'line-tight')).toHaveLength(1);
   crew.lines.dispose();
 });
 

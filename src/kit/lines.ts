@@ -52,7 +52,7 @@ class Ears {
 export interface Roof {
   readonly hx: number; readonly hz: number;
   /** A handrail to clear, in metres above the deck. */
-  readonly rail?: number;
+  readonly rail?: { high: number; in: number; tube: number };
   point(x: number, z: number): Vec;
   local(p: Vec): { x: number; z: number };
 }
@@ -100,7 +100,8 @@ export class Rail extends Ears {
       // At that point y = 2 * v² * u * (1-u) / g. Gravity acts before
       // movement each tick, costing half a tick of ascent.
       out = Math.max(out, gap * 1.5);
-      const u = Math.max(.22, gap / out), v = Math.sqrt((roof.rail + .12) * g / (2 * u * (1 - u)));
+      const u = Math.max(.22, (gap - roof.rail.in) / out);
+      const v = Math.sqrt((roof.rail.high + roof.rail.tube + .09) * g / (2 * u * (1 - u)));
       lift = v + .5 * g * DT;
       air = 2 * v / g;
     }
@@ -122,7 +123,15 @@ export class Rail extends Ears {
       if (!line.held) {
         // his hook runs along the rail with him; the line bends over the edge he goes off
         if (foe.grounded) o.side = Math.sign(l.x) || 1;
-        Object.assign(line.at, this.roof.point(o.side * (this.roof.hx - 0.3), clamp(l.z, 0.4 - this.roof.hz, this.roof.hz - 0.4)));
+        const z = clamp(l.z, 0.4 - this.roof.hz, this.roof.hz - 0.4), { rail } = this.roof;
+        // Leave room to put his shoulders inside the pipe as he lands.
+        const inset = rail ? rail.in + M.bodyRadius + M.bodySkin + rail.tube : .3;
+        Object.assign(line.at, this.roof.point(o.side * (this.roof.hx - inset), z));
+        if (rail) {
+          const guide = this.roof.point(o.side * (this.roof.hx - rail.in), z);
+          guide.y += rail.high + rail.tube + .011;
+          line.guide = guide;
+        }
       }
       if (line.held) faces(foe, line.at);
       if (line.held !== o.was) { o.was = line.held; this.emit({ type: line.held ? 'taut' : 'up', foe, at: { ...foe.pos } }); }

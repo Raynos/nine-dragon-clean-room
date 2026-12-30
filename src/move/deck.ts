@@ -61,6 +61,7 @@ export class DeckFight {
     for (const f of fight.foes) if (!f.gone && f.nav === deck) {
       // (his line's clip rides on the deck, and he with it for as long as he hangs)
       if (f.line) Object.assign(f.line.at, move(f.line.at));
+      if (f.line?.guide) Object.assign(f.line.guide, move(f.line.guide));
       if (f.line?.held || deck.on(f.pos, true, 0.3)) f.carry(move, yaw);
     }
     for (const s of fight.shots.live) {
