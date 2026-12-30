@@ -1,5 +1,7 @@
 # Dragon Gate to the cable car roof
 
+[Watch the two runs side by side with the remastered sound](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v03-night-cable-car-roof.mp4) · 32 seconds · 56.5 MB
+
 Both runs started at **Play** on Normal and reached the next scene with 100 HP. Each pair shows the original on the left and the remaster on the right. The same keyboard driver followed the live fight in both runs. It reacted to the guards, so camera angles and the timing of individual blows vary. The pictures line up on the events named below.
 
 ## Boarding
