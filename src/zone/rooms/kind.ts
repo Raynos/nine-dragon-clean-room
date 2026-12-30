@@ -10,6 +10,7 @@ export interface Line<K extends string = string> {
   door: RoomCard['door']; /** m, as on a card; a storey up (3.3) if nothing is said, so that nobody of the street stands in it */ up?: number; aside?: number; behind?: number; /** m; the kind's own if nothing is said */ size?: RoomCard['size'];
   /** who keeps it, their two sentences, and which of the street's people they look like */ who: string; says: readonly [string, string]; voice?: StreetVoiceId;
   /** the district's own colours: the cloths, and the light */ cloth: RGB; light: RGB; /** a sign of src/look/signs.ts; the kind's own if nothing is said */ sign?: string;
+  /** What the seated patient does at a street clinic. */ patient?: Lives['pose'];
   taste?: Taste; finish?: number; mirror?: true; seed?: number;
   /** what lies hidden there, in one sentence, and how many coins (12) */ find: string; coins?: number; /** hours of the day when a guest sits there too */ guests?: readonly [number, number];
   /** which of the kind's things there is for his hands (`games` below). Left out: by the room's name */ game?: string;

@@ -5,6 +5,7 @@ import { MAT } from '../hero/geo';
 import { MORPHS } from '../hero/head';
 import type { Job } from '../town/jobs';
 import type { Cut } from './cut';
+import { offEye } from './compress';
 import { offerTime } from './offer';
 import type { Bend, Pose } from './poses';
 
@@ -52,7 +53,7 @@ export class Feeling {
     this.caught = looking && stare > 0 ? (fresh ? 0 : this.caught) + dt : 0;
     const f = this.face, breath = .5 + .5 * Math.sin(t * 1.64);
     f.smile = f.smileL = f.smileR = f.frown = f.browUp = f.browUpL = f.browUpR = f.browSad = 0;
-    f.jaw = f.wideEyes = f.press = f.round = 0;
+    f.jaw = f.shut = f.wideEyes = f.press = f.round = 0;
     f.squint = .04 + habit * .09; f.browDown = .04 + .08 * breath;
     if (this.caught > 0) {
       // Eyes lead the intake of breath. The jaw settles first, then the
@@ -68,6 +69,11 @@ export class Feeling {
       f.jaw = (pose === 'stares' ? .09 : .28) + .07 * breath;
     } else if (pose === 'flees' || pose === 'grips' || pose === 'shields' || job === 'duck') {
       f.browDown = .64; f.frown = .48; f.squint = .39; f.press = .38;
+    } else if (pose === 'compress') {
+      const press = 1 - offEye(t, habit);
+      f.browUpL = .29 - .16 * press; f.browSad = .14 + .12 * press;
+      f.frown = .13; f.shut = .32 * press; f.squint = .16 + .43 * press;
+      f.press = .18 + (.19 + .16 * breath) * press;
     } else if (pose === 'waits') {
       f.browSad = .21 + .09 * breath;
       f.frown = .13; f.press = .26 + .17 * breath;

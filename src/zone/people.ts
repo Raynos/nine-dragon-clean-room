@@ -43,7 +43,7 @@ export interface People {
 /** what the hands are at in the pose and what has to be in them */
 export interface Hands { pose: Pose | null; holds: readonly Thing[]; /** behind a door */ inside?: true }
 const JOBS: ReadonlySet<string> = new Set<Job>(['sit', 'carry', 'cook', 'sell', 'watch', 'drum', 'parcel', 'lean', 'kite', 'cheer', 'point', 'duck', 'wave', 'ride', 'astride']);
-const NEEDS: Partial<Record<Pose, readonly Thing[]>> = { offers: ['mandarin'], umbrella: ['umbrella'], bowl: ['bowl', 'sticks'], eat: ['bowl', 'sticks'], crate: ['crate'], sack: ['sack'], pole: ['pole'], phone: ['phone'], bag: ['bag'], fan: ['fan'], cage: ['cage'], pot: ['pan', 'ladle'], wash: ['tub'], strap: ['pack'], rakes: ['rod'], sweeps: ['broom'], smokes: ['smoke'] };
+const NEEDS: Partial<Record<Pose, readonly Thing[]>> = { compress: ['compress'], offers: ['mandarin'], umbrella: ['umbrella'], bowl: ['bowl', 'sticks'], eat: ['bowl', 'sticks'], crate: ['crate'], sack: ['sack'], pole: ['pole'], phone: ['phone'], bag: ['bag'], fan: ['fan'], cage: ['cage'], pot: ['pan', 'ladle'], wash: ['tub'], strap: ['pack'], rakes: ['rod'], sweeps: ['broom'], smokes: ['smoke'] };
 const NONE: Hands = { pose: null, holds: [] }, /** (a lamp hangs from the hand as a bag does) */ LAMP: Hands = { pose: 'bag', holds: [] }, UNDER: Hands = { pose: 'umbrella', holds: ['umbrella'] };
 const SHUT: Hands = { pose: 'bag', holds: ['furled'] };
 /** whoever carries an umbrella shut has it up where the rain falls on them */ export const opens = (h: Hands, falls: () => boolean): Hands => (h.holds[0] === 'furled' && falls() ? UNDER : h);

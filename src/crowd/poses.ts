@@ -4,11 +4,12 @@ import { Quaternion, Vector3 } from 'three/webgpu';
 import { basis } from '../hero/skeleton';
 import type { Doll } from '../town/jobs';
 import { steadyPole } from './yoke';
+import { offEye, PAD } from './compress';
 import { inspect, offerTime } from './offer';
 
 /** proud: the cage, the chin up and the eyes on what goes on at the side. over: far across a counter for the thing at the back. leads, led: a woman's left hand and a child's right.
  * pole: two baskets on a shoulder pole. tells, hears: two who talk as they walk, she on his right. eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. fan: the left hand on the hip. behind: the hands clasped behind the back. shades: a hand over the eyes. points: at something on the counter. listen and talk: two who have stopped */
-export type Pose = /** seated in a clinic */ 'waits' | /** turns a mandarin towards a buyer */ 'offers' | /** sweeps the ground before the feet from side to side (thing `broom`) */ 'sweeps' | /** a cigarette in the right hand: to the mouth now and then, the head goes back a little after it (thing `smoke`) */ 'smokes' | /** walks behind a loaded cart (things.ts), both hands on its bar */ 'cart' | /** puts a paper on a wall 0.65 m ahead: holds it with the left, strokes it flat with the right, twice, and looks whether it stays */ 'pastes' | /** laughs: throws the head back, a hand on the belly, and bends over it */ 'laughs' | /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
+export type Pose = /** seated in a clinic */ 'waits' | 'compress' | /** turns a mandarin towards a buyer */ 'offers' | /** sweeps the ground before the feet from side to side (thing `broom`) */ 'sweeps' | /** a cigarette in the right hand: to the mouth now and then, the head goes back a little after it (thing `smoke`) */ 'smokes' | /** walks behind a loaded cart (things.ts), both hands on its bar */ 'cart' | /** puts a paper on a wall 0.65 m ahead: holds it with the left, strokes it flat with the right, twice, and looks whether it stays */ 'pastes' | /** laughs: throws the head back, a hand on the belly, and bends over it */ 'laughs' | /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
 
 const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
@@ -93,7 +94,7 @@ function roll(d: Doll, bone: string, by: number): void {
 }
 /** Whoever stands has their weight on one leg, and now and then changes it; between the two they stand on both for a moment. Before carry().
  * Some poses have a stance of their own */
-const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'waits', 'wash', 'push', 'over', 'points', 'pressed', 'winds', 'startled', 'grips', 'shields', 'plays', 'sill', 'chats', 'sack', 'scolds', 'flings', 'scolds under', 'rakes', 'laughs', 'pastes', 'sweeps', 'smokes']);
+const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'waits', 'compress', 'wash', 'push', 'over', 'points', 'pressed', 'winds', 'startled', 'grips', 'shields', 'plays', 'sill', 'chats', 'sack', 'scolds', 'flings', 'scolds under', 'rakes', 'laughs', 'pastes', 'sweeps', 'smokes']);
 export function stance(d: Doll, habit: number, t: number, pose: Pose | Bend | null): void {
   if (typeof pose === 'function' || (pose && STANDS.has(pose))) return;
   const w = Math.max(-1, Math.min(1, 2.6 * Math.sin(t * (0.19 + 0.1 * habit) + habit * 40))), much = 0.7 + 0.45 * ((habit * 5.1) % 1);
@@ -106,7 +107,7 @@ export function carry(d: Doll, habit: number, t: number, pose: Pose | Bend | nul
   const shut = 0.5 + 0.3 * ((habit * 9.1) % 1);
   for (const k of ['L', 'R'] as const) { for (const [f, j, by] of [[2, 0, shut], [2, 1, shut * 1.5], [0, 0, 0.4], [0, 1, 0.3]] as const) d.q[d.rig.finger(k, f, j)].multiply(_r.setFromAxisAngle(X, -by)); d.q[d.rig.finger(k, 0, 0)].multiply(_r.setFromAxisAngle(Z, k === 'L' ? 0.36 : -0.36)); }
   if (pose === 'up') return;
-  const side = habit < 0.5 ? 1 : -1, much = 0.4 + 0.6 * ((habit * 7.3) % 1), heavy = pose === 'bag' ? -1.6 : pose === 'umbrella' ? 0.6 : side, sits = pose === 'eat' || pose === 'plays' || pose === 'chats' || pose === 'waits';
+  const side = habit < 0.5 ? 1 : -1, much = 0.4 + 0.6 * ((habit * 7.3) % 1), heavy = pose === 'bag' ? -1.6 : pose === 'umbrella' ? 0.6 : side, sits = pose === 'eat' || pose === 'plays' || pose === 'chats' || pose === 'waits' || pose === 'compress';
   if (!sits) { roll(d, 'spine', 0.035 * heavy * much); tip(d, 'chest', 0.035 + 0.06 * ((habit * 3.7) % 1)); d.solve(); }
   roll(d, 'clavL', -0.11 * heavy * much - 0.09); roll(d, 'clavR', -0.11 * heavy * much + 0.09); d.solve();
   // (a look aside lasts a second or two, and no two people's come together)
@@ -206,14 +207,26 @@ export function bend(d: Doll, pose: Pose, t: number, habit = 0): void {
       inspect(d, 1 - lift(u, 1, .154, .206, .755, .829));
       return;
     }
-    case 'waits': {
-      const shift = lift(t, 7.1 + habit, .27, .44, .56, .8);
+    case 'compress': case 'waits': {
+      const shift = offEye(t, habit);
       tip(d, 'spine', .13 + .052 * shift); d.solve();
       tip(d, 'chest', .079 + .014 * s(1.7 * t)); d.solve();
-      tip(d, 'neck', .16 - .19 * shift); d.solve();
+      tip(d, 'neck', pose === 'compress' ? .035 + .09 * shift : .16 - .19 * shift); d.solve();
       tip(d, 'head', -.05 * shift, .07 * s(.54 * t)); d.solve();
       onKnee(d, 'L', .3 * shift);
-      onKnee(d, 'R', shift);
+      if (pose === 'waits') { onKnee(d, 'R', shift); return; }
+      // Settle his weight against the towel, then lift it away and
+      // see how the fish is doing. Work back from the sore eye so he
+      // can still turn his head when somebody enters.
+      roll(d, 'head', .08 * (1 - shift)); d.solve();
+      const { id, m } = rig, head = d.wq[id.head];
+      basis(_p.set(.28 + .23 * shift, 1, .04 + .21 * shift), _b.set(-.22, 0, 1), _w).premultiply(head);
+      _p.set(-.013 - .024 * shift, -.006 - .118 * shift, .023 + .153 * shift)
+        .multiplyScalar(m.hk).applyQuaternion(head).add(d.wp[id.eyeR]);
+      _p.sub(_b.copy(PAD).multiplyScalar(m.hand / .189).applyQuaternion(_w));
+      hand(d, 'R', _p.x, _p.y, _p.z, .62, .12);
+      openHand(d, 'R', _w, .65);
+      inspect(d, shift);
       return;
     }
     case 'eat': case 'bowl': {
