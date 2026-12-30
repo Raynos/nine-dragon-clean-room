@@ -1,6 +1,6 @@
 // Which district's name stands over the map: by the boxes on the districts' cards.
 import { expect, it } from 'vitest';
-import { CARDS, settle, whose, type Box, type Card } from '../../src/zone/city/district';
+import { CARDS, laters, settle, whose, type Box, type Card } from '../../src/zone/city/district';
 import districts, { districtAt } from '../../src/zone/open/districts';
 import { spot } from '../../src/districts/west-market/where';
 
@@ -46,20 +46,25 @@ it('every card of the city names its own middle', () => {
       // treads must name it, while the air in between keeps its street.
       const middle = ({ min: a, max: b }: Box) =>
         ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 });
-      const walk = c.walk ?? [], centre = middle(c.box);
+      // The Receiving Floors have no landings until the gate opens. Test
+      // both the empty shaft and the actual floors provided by that mission.
+      const unlock = !c.open && !c.walk ? laters(c).find(s => s.card.open && s.card.walk) : undefined;
+      const walk = c.walk ?? unlock?.card.walk ?? [], centre = middle(c.box);
+      const opened = unlock ? all.map(q => q.id === id ? { ...q, ...unlock.card } : q) : all;
       expect(walk.length, id).toBeGreaterThan(0);
       for (const b of walk) {
         const p = middle(b);
-        expect(districtAt(p, null, all)?.id, id + ' at ' + JSON.stringify(p)).toBe(id);
+        if (unlock) expect(whose(p, id, CARDS)?.id, id + ' before the mission').not.toBe(id);
+        expect(districtAt(p, null, opened)?.id, id + ' at ' + JSON.stringify(p)).toBe(id);
       }
       const on = walk.some(b => (['x', 'y', 'z'] as const).every(k => b.min[k] <= centre[k] && centre[k] <= b.max[k]));
-      if (on) expect(districtAt(centre, null, all)?.id).toBe(id);
+      if (on) expect(districtAt(centre, null, opened)?.id).toBe(id);
       else {
-        const street = districtAt(centre, null, all.filter(q => q.id !== id));
-        expect(districtAt(centre, null, all)?.id, id + ' between landings').toBe(street?.id);
+        const street = districtAt(centre, null, opened.filter(q => q.id !== id));
+        expect(districtAt(centre, null, opened)?.id, id + ' between landings').toBe(street?.id);
         // The map holds the previous name during flight. The actual
         // street must release the player even when they just left it.
-        expect(whose(centre, id, all)?.id, id + ' leaving the stair').not.toBe(id);
+        expect(whose(centre, id, opened)?.id, id + ' leaving the stair').not.toBe(id);
       }
     } else if (!beside(floor, (min.x + max.x) / 2, (min.z + max.z) / 2)) expect(districtAt({ x: (min.x + max.x) / 2, y: (min.y + max.y) / 2, z: (min.z + max.z) / 2 }, null, all)?.id).toBe(id);
   }
