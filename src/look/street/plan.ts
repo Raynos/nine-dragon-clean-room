@@ -101,6 +101,31 @@ export function onWay(way: readonly WayPoint[], x: number, z: number): OnWay {
   }
   return best;
 }
+/** Like onWay, for the hundreds of thousands of lens samples along one
+ *  fixed street. Keep the original length and projection order. At a
+ *  junction equal distances must choose the same stair and paving. */
+export function preparedWay(way: readonly WayPoint[]): (x: number, z: number) => OnWay {
+  let run = 0;
+  const segments = way.slice(1).map((b, i) => {
+    const a = way[i]!, [x, y, z] = a.at, dx = b.at[0] - x, dy = b.at[1] - y, dz = b.at[2] - z;
+    const long = Math.hypot(dx, dz), start = run;
+    run += long;
+    return { x, y, z, dx, dy, dz, free: a.free, change: b.free - a.free, start, long, div: long * long || 1 };
+  });
+  return (x, z) => {
+    let along = 0, off = Infinity, y = 0, free = 0;
+    for (let i = 0; i < segments.length; i++) {
+      const a = segments[i]!, u = x - a.x, v = z - a.z;
+      const t = Math.min(1, Math.max(0, (u * a.dx + v * a.dz) / a.div));
+      const p = u - a.dx * t, q = v - a.dz * t;
+      if (Math.abs(p) > off || Math.abs(q) > off) continue;
+      const d = Math.hypot(p, q);
+      if (d < off) { off = d; along = a.start + a.long * t; y = a.y + a.dy * t; free = a.free + a.change * t; }
+    }
+    return { along, off, y, free };
+  };
+}
+
 /** A rail that stops up to 3.2 m before the next one goes on is led through to it, unless that would cross the free way or a house. */
 export function joinRails(plan: StreetPlan): Front[] {
   const rails = plan.fronts.filter((f) => f.kind === 'rail'), out: Front[] = [];

@@ -3,12 +3,27 @@ import { describe, expect, it } from 'vitest';
 import { Block } from '../../src/look/kit/block';
 import { Shape } from '../../src/look/parts/shape';
 import { build, dress, facade, winding } from '../../src/look/street/dress';
-import { HEAD, faults, joinRails, onWay, type StreetPlan } from '../../src/look/street/plan';
+import { HEAD, faults, joinRails, onWay, preparedWay, type StreetPlan, type WayPoint } from '../../src/look/street/plan';
 import { streetLook } from '../../src/look/street/look';
 import { highest } from '../../src/look/street/over-way';
 import { CUT, type StreetPrint } from '../../src/look/street/signs';
 import { EDGES, TRIAL } from '../../src/look/street/trial';
 import { inTheWay, whole } from './in-the-way';
+
+it('projects every lens sample exactly as a single step, including coincident points and ties', () => {
+  const bend: WayPoint[] = [
+    { at: [-8, 2, -1], free: 4 }, { at: [0, 3, -1], free: 3 },
+    { at: [0, 3, -1], free: 2 }, { at: [0, 5, 7], free: 6 },
+    { at: [-8, 4, 7], free: 2.75 }, { at: [-4, 1, -5], free: 5 },
+  ];
+  for (const way of [[], bend.slice(0, 1), bend, EDGES.way, TRIAL.way]) {
+    const project = preparedWay(way);
+    for (let i = -20; i <= 20; i++) for (let j = -20; j <= 20; j++) {
+      const x = i * .5, z = j * 1.5;
+      expect(project(x, z)).toEqual(onWay(way, x, z));
+    }
+  }
+});
 
 describe('a street\'s free way, its rock, rails, signs and ends', () => {
   it('leaves the free way free and every door clear, and would notice if it did not', () => {
