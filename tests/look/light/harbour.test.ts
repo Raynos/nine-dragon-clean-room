@@ -52,6 +52,9 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   const wall = n.fragmentShader as string;
   expect(wall.includes('plantRoom')).toBe(true);
   expect(wall).toContain('serviceShaft');
+  // The opaque stair core must cover glass and its interior lamps together.
+  expect(wall).toContain('stairCore');
+  expect(wall).toContain('mendedRender');
   expect(wall).toContain('harbourGlass');
   expect(n.vertexShader).toContain('gantryPoint');
   expect(n.vertexShader).toContain('harbourEnd');
