@@ -89,7 +89,7 @@ export class Fighter {
   reloading = 0;
   charge = 0;
   /** the swing it is in */
-  act: { move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number; /** s the step in takes before the swing's own clock starts */ late: number; hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number; /** the point met a face ahead */ checked?: boolean } | null = null;
+  act: { move: Move; weapon: WeaponId; t: number; yaw: number; lunge: number; /** s the step in takes before the swing's own clock starts */ late: number; hit: Set<Foe>; arc: number; kill?: Foe; grab?: Foe; cast?: number; /** this stroke already hit a surface */ checked?: boolean } | null = null;
   get paired(): Foe | undefined {
     const a = this.act;
     return a?.kill ?? (a && !a.hit.size ? a.grab : undefined);
@@ -555,7 +555,7 @@ export class Fighter {
       this.cut(a);
       // An enemy or a side check takes the stroke first. A miss against
       // a wall still has a sound and a reaction even on a straight thrust.
-      if (first && !a.hit.size && a.arc === move.arc && a.weapon === 'jian' && !a.kill && !a.grab &&
+      if (first && !a.hit.size && !a.checked && a.weapon === 'jian' && !a.kill && !a.grab &&
         (move.wide || move.id === 'thrust')) this.ahead(a);
     }
     // the stick takes over as soon as the next swing could
@@ -579,6 +579,12 @@ export class Fighter {
     if (!hit) return;
     a.arc = RULES.elbowArc;
     if (a.checked) return;
+    // A post beside his shoulder still restricts his reach. But if it
+    // ends behind his wrist, let the edge meet what is in front of it.
+    if (a.weapon === 'jian') {
+      const wrist = phys.cast(p.x-z*.27,y,p.z+x*.27,x*side,0,z*side,room);
+      if (!wrist || Math.abs(wrist.t-hit.t)>.2) return;
+    }
     const at = { x:p.x+x*side*hit.t, y, z:p.z+z*side*hit.t };
     if (a.weapon === 'jian' && out === side) {
       // Elbow room sets the arc, but the point touches the wall ahead
@@ -597,6 +603,7 @@ export class Fighter {
       }
     }
     const normal = { x:hit.nx, y:hit.ny, z:hit.nz };
+    a.checked = true;
     this.fight.emit({ type:'clang', wall:{ at, normal, floor:hit.floor ?? 'stone', heavy:!!a.move.heavy } });
   }
 
@@ -606,7 +613,7 @@ export class Fighter {
     const { move, yaw } = a, p = this.hero.pos, phys = this.fight.phys;
     const x = Math.sin(yaw), z = Math.cos(yaw), thrust = move.id === 'thrust';
     const reach = thrust ? 2.04 : move.heavy ? 1.86 : 1.71;
-    const hit = phys.cast(p.x,p.y+1.1,p.z,x,0,z,reach);
+    const hit = phys.cast(p.x,p.y+1.1,p.z,x,0,z,reach) ?? phys.cast(p.x,p.y+.96,p.z,x,0,z,Math.min(1.25,reach));
     if (!hit || hit.t < .1 || Math.abs(hit.ny) > .5) return;
     // The blade rolls up a close wall. Aim along the raised point, then
     // try the lower edge for a parapet or a post. Do not mark a second
@@ -619,9 +626,8 @@ export class Fighter {
       if (!h || h.collider !== hit.collider || Math.abs(h.t-hit.t)>.18) return;
       return { at:{ x:ox+x*h.t, y:p.y+y, z:oz+z*h.t }, normal:{ x:h.nx,y:h.ny,z:h.nz } };
     };
-    const face = edge(high,across) ?? edge(1.38,across*.5) ?? {
-      at:{ x:p.x+x*hit.t,y:p.y+1.1,z:p.z+z*hit.t }, normal:{ x:hit.nx,y:hit.ny,z:hit.nz },
-    };
+    const face = edge(high,across) ?? edge(1.38,across*.5) ?? edge(1.1,0) ?? edge(1.05,0) ?? edge(.96,0);
+    if (!face) return;
     a.checked = true;
     this.fight.emit({ type:'clang', wall:{ ...face, floor:hit.floor ?? 'stone', heavy:!!move.heavy } });
   }

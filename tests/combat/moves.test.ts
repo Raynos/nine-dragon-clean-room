@@ -171,6 +171,22 @@ describe('melee', () => {
     } finally { far.fight.phys.world.free(); }
   });
 
+  it('the edge meets the top bar in front without a second strike on a post behind the wrist', async () => {
+    const r = await ring({ boxes:[
+      { ...box(-.55,50.75,0,.2,.75,.2), floor:'wood' },
+      { ...box(0,50.55,-.42,5,.55,.07), floor:'metal' },
+    ] });
+    try {
+      r.hand.tap('attack'); r.run(.4);
+      expect(r.of('clang')).toHaveLength(1);
+      const { at, floor, normal } = r.of('clang')[0].wall!;
+      expect(floor).toBe('metal');
+      expect(normal.z).toBeCloseTo(1,3);
+      expect(at.z).toBeCloseTo(-.35,4);
+      expect(at.y).toBeCloseTo(51.1,1);
+    } finally { r.fight.phys.world.free(); }
+  });
+
   it('the butterfly heavy comes out behind the foe, where cuts are worth half as much again', async () => {
     const r = await ring({ level: 5 }), f = dummy(r, 2, 'red_pole', 5);
     r.hand.tap('nextMelee'); r.run(0.05);
