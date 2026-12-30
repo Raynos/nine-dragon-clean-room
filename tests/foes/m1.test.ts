@@ -7,7 +7,7 @@ import { Fight } from '../../src/combat/fight';
 import { Rides, toCar } from '../../src/core/rides';
 import { five, ho, readies, ROOF, ten, three } from '../../src/foes/m1';
 import { M } from '../../src/metrics';
-import { cableLine, CABLE_CAR, openingCar } from '../../src/move/cars';
+import { cableLine, CABLE_CAR, openingCar, ROOF_RAIL } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
 import { Deck, DeckFight } from '../../src/move/deck';
 import { farCar, twoCars } from '../../src/move/gap';
@@ -36,6 +36,31 @@ export async function roof(seed = 1) {
   };
   return { ring, fight, deck, hero, game, cues, worn, sounds, play, local: (f: { pos: { x: number; y: number; z: number } }) => toCar(deck.pose, f.pos), whole: () => { fight.fighter.hp = fight.fighter.maxHp; } };
 }
+
+it.each([[1, ROOF.edge], [-1, 1.1], [1, 2.6], [-1, 3.05]])('a throw on side %i starting %fm inside the car clears the handrail before the safety line catches', async (side, gap) => {
+  const r = await roof(), d = r.deck;
+  let thrown: (typeof r.fight.foes)[number] | undefined, sent = 0, held = 0, crest = 0, across = 0;
+  await r.play(three, 6, t => {
+    if (!thrown) {
+      thrown = r.fight.foes.find(f => f.line && f.grounded);
+      if (!thrown) return;
+      const p = d.point((d.hx - gap) * side, 2);
+      thrown.carry(at => ({ ...p, y: at.y }), 0);
+      thrown.hurl(4 * side, 0, 5.2);
+      sent = t;
+    } else if (!held) {
+      const at = r.local(thrown), lift = at.y - d.y;
+      crest = Math.max(crest, lift);
+      if (at.x * side >= d.hx && !across) across = lift;
+      if (thrown.line?.held) held = t - sent;
+    }
+  });
+  expect(across).toBeGreaterThan(ROOF_RAIL);
+  expect(crest).toBeLessThan(1.85);
+  expect(held).toBeGreaterThan(.4);
+  expect(held).toBeLessThan(1);
+  expect(r.sounds).toContain('line-tight');
+});
 
 it('all ten carry their actual descent velocity into the last step and clip only at the deck', async () => {
   const r = await roof(), land = new Map<number, number>(), fastest = new Map<number, number>();

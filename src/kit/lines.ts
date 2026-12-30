@@ -11,6 +11,7 @@ import type { Fight } from '../combat/fight';
 import type { Controls, Look } from '../actors/mover';
 import type { Vec } from '../core/hook';
 import { clamp, lerp } from '../core/rng';
+import { FOES } from '../foes/data';
 import type { Foe } from '../foes/foe';
 import type { Grip, Mind, OwnKind } from '../foes/mind';
 import { M } from '../metrics';
@@ -48,7 +49,13 @@ class Ears {
 
 // ---------------------------------------------------------------- a rail along a roof
 /** a level roof, however it lies and wherever it goes: src/move/deck.ts is one, and `still` below */
-export interface Roof { readonly hx: number; readonly hz: number; point(x: number, z: number): Vec; local(p: Vec): { x: number; z: number } }
+export interface Roof {
+  readonly hx: number; readonly hz: number;
+  /** A handrail to clear, in metres above the deck. */
+  readonly rail?: number;
+  point(x: number, z: number): Vec;
+  local(p: Vec): { x: number; z: number };
+}
 export const still = (at: Vec, hx: number, hz: number): Roof => ({ hx, hz, point: (x, z) => ({ x: at.x + x, y: at.y, z: at.z + z }), local: (p) => ({ x: p.x - at.x, z: p.z - at.z }) });
 
 export class Rail extends Ears {
@@ -85,8 +92,20 @@ export class Rail extends Ears {
     if (!o || foe.line?.held) return;
     const { roof } = this, l = roof.local(foe.pos), a = roof.local({ x: foe.pos.x + foe.vel.x, y: foe.pos.y, z: foe.pos.z + foe.vel.z }), vx = a.x - l.x;
     o.side = Math.abs(l.x) > 0.5 ? Math.sign(l.x) : Math.abs(vx) > 0.6 ? Math.sign(vx) : Math.sign(l.x) || 1;
-    const air = (2 * LINES.lift) / 32, out = roof.hx + LINES.beyond - l.x * o.side, to = roof.point(l.x + o.side * (out / air), l.z + clamp(a.z - l.z, -2.4, 2.4));
-    foe.hurl(to.x - foe.pos.x, to.z - foe.pos.z, LINES.lift);
+    const gap = roof.hx - l.x * o.side, g = FOES.gravity;
+    let out = gap + LINES.beyond, lift: number = LINES.lift, air = (2 * lift) / g;
+    if (roof.rail && gap > 0) {
+      // Cross the rail at fraction u of the flight. A long throw goes
+      // further past it so he clears it without hitting the overhead cable.
+      // At that point y = 2 * v² * u * (1-u) / g. Gravity acts before
+      // movement each tick, costing half a tick of ascent.
+      out = Math.max(out, gap * 1.5);
+      const u = Math.max(.22, gap / out), v = Math.sqrt((roof.rail + .12) * g / (2 * u * (1 - u)));
+      lift = v + .5 * g * DT;
+      air = 2 * v / g;
+    }
+    const to = roof.point(l.x + o.side * (out / air), l.z + clamp(a.z - l.z, -2.4, 2.4));
+    foe.hurl(to.x - foe.pos.x, to.z - foe.pos.z, lift);
     this.emit({ type: 'over', foe, at: to });
   }
   tick(): void {

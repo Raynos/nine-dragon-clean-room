@@ -10,6 +10,7 @@ import { toCar } from '../core/rides';
 import type { GangRole } from '../hero/gang';
 import { LINES, Rail, type Roof } from '../kit/lines';
 import { M } from '../metrics';
+import { ROOF_RAIL } from '../move/cars';
 import type { Deck } from '../move/deck';
 import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
@@ -153,7 +154,7 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
 }
 
 // ---------------------------------------------------------------- the crew of one car
-const roofOf = (d: Deck): Roof => ({ hx: d.hx, hz: d.hz, point: (x, z) => d.point(x, z), local: (p) => { const l = toCar(d.pose, p); return { x: l.x, z: l.z }; } });
+const roofOf = (d: Deck): Roof => ({ hx: d.hx, hz: d.hz, rail: ROOF_RAIL, point: (x, z) => d.point(x, z), local: (p) => { const l = toCar(d.pose, p); return { x: l.x, z: l.z }; } });
 /** out of the fight for good: down, or hanging on his line and staying there */
 const out = (f: Foe): boolean => !f.alive || f.gone || f.yielded || (!!f.line?.held && !f.line.climbs);
 
@@ -234,7 +235,7 @@ export class Crew {
   private beside(f: Foe, at: Vec): void {
     const z = this.wood(); if (z === null) return;
     const l = toCar(this.deck.pose, at); if (l.x < 0 || Math.abs(l.z - z) > CLEAR) return;
-    const to = this.deck.point(l.x, z + CLEAR * (Math.sign(l.z - z) || 1)); f.hurl(to.x - f.pos.x, to.z - f.pos.z, LINES.lift);
+    const to = this.deck.point(l.x, z + CLEAR * (Math.sign(l.z - z) || 1)); f.hurl(to.x - f.pos.x, to.z - f.pos.z, f.vel.y);
   }
   /** whoever is still here goes; `all`: those who lie or hang as well */
   clear(all: boolean): void { for (const f of this.men) if (!f.gone && (all || !out(f))) this.game.fight.remove(f); for (let i = this.men.length; i--;) if (this.men[i].gone) this.men.splice(i, 1); }
