@@ -9,7 +9,7 @@ import * as THREE from 'three/webgpu';
 import { Break, If, Loop, int, ivec2, textureLoad } from 'three/tsl';
 import { abs, clamp, dot, float, length, max, mix, normalize, smoothstep, step, texture, vec2, vec3 } from '../tsl';
 import { LAMP } from './bake';
-import { SIDE, TEXELS } from './round';
+import { reaches, SIDE, TEXELS } from './round';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -38,7 +38,7 @@ export class Near {
   private readonly round = new THREE.DataTexture(this.seen, ACROSS * SIDE, (NEAREST / ACROSS) * SIDE, THREE.RedFormat, THREE.HalfFloatType);
   /** the lowest cell of the list, and how far the 128 reach */
   private readonly low = common(new THREE.Vector3()); readonly edge = common(40); private readonly eye = common(new THREE.Vector3());
-  private readonly slots: ({ lamp: number; map: boolean; on: number } | null)[]; private readonly place = new Map<number, number>();
+  private readonly slots: ({ lamp: number; map: Float32Array | null; on: number } | null)[]; private readonly place = new Map<number, number>();
   private order: { n: number; d: number }[] = []; private readonly from = new THREE.Vector3(1e9, 0, 0); private radius = 0;
   /** only for the check that must fail: the lamps then come and go at once */
   sudden = false;
@@ -92,7 +92,7 @@ export class Near {
     const map = this.own.get(lamp) ?? reckoned;
     const c = this.carried.get(lamp), at = this.place.get(lamp); if (c) c.asked = false; if (at === undefined) return; const s = this.slots[at]!, x = (at % ACROSS) * SIDE, y = Math.floor(at / ACROSS) * SIDE, H = THREE.DataUtils.toHalfFloat;
     for (let i = 0; i < TEXELS; i++) this.seen[(y + Math.floor(i / SIDE)) * ACROSS * SIDE + x + (i % SIDE)] = H(map[i]);
-    s.map = true; this.round.needsUpdate = true;
+    s.map = map; this.round.needsUpdate = true;
   }
 
   /** Once a frame. About 0.1 ms, and 0.5 when he has gone a metre and the nearest are picked again. */
@@ -106,7 +106,7 @@ export class Near {
       this.radius = Math.min(56, this.order[this.most]?.d ?? 56); this.order.length = Math.min(this.order.length, this.most);
       const now = new Set(this.order.map((q) => q.n)), want = this.kept.splice(0).filter((n) => now.has(n));
       slots.forEach((s, i) => { if (s && !now.has(s.lamp)) { place.delete(s.lamp); slots[i] = null; } });
-      let free = 0; for (const { n } of this.order) if (!place.has(n)) { while (slots[free]) free++; slots[free] = { lamp: n, map: false, on: 0 }; place.set(n, free); want.push(n); }
+      let free = 0; for (const { n } of this.order) if (!place.has(n)) { while (slots[free]) free++; slots[free] = { lamp: n, map: null, on: 0 }; place.set(n, free); want.push(n); }
       for (const n of want) { const c = this.carried.get(n); if (c) { c.asked = true; c.told.fromArray(l, n * LAMP); } /* (whose shade is known needs no answer: a room he was put into stayed dark until the worker had been through all the others, 2 s and more) */ const map = this.own.get(n); if (map) this.saw(n, map); }
       if (want.length) this.ask(want);
     }
@@ -141,6 +141,29 @@ export class Near {
 
   /** TSL: how much of the grid's own lamp light a place still needs: 0 near the eye, where the 128 do it */
   rest(p: N): N { const d: N = length(p.sub(this.eye)); return smoothstep(this.edge.mul(0.7), this.edge, d); }
+
+  /** The same cell, power and visibility as each() below, for shadows beneath
+   * moving feet. Horizontal offset from the lamp, height over the floor and
+   * incident luminance on that floor. No walk over the city's light list. */
+  onFloor(x: number, y: number, z: number, light: (dx: number, h: number, dz: number, e: number) => void): void {
+    const low = this.low.value as THREE.Vector3;
+    const a = Math.floor(x / CELL) - low.x, b = Math.floor(y / CELL) - low.y, c = Math.floor(z / CELL) - low.z;
+    if (a < 0 || b < 0 || c < 0 || a >= NX || b >= NY || c >= NZ) return;
+    const cell = (c * NY + b) * NX + a, start = cell * NAMES;
+    for (let j = 0; j < this.count[cell]; j++) {
+      const i = this.names[start + j] - 1, map = this.slots[i]?.map;
+      if (!map) continue;
+      const p = this.data[i], h = p.y - y;
+      if (h <= 0) continue;
+      const dx = x - p.x, dz = z - p.z, dd = dx * dx + h * h + dz * dz, rr = p.w * p.w;
+      if (dd >= rr) continue;
+      const rgb = this.data[NEAREST + i], power = rgb.x * .2126 + rgb.y * .7152 + rgb.z * .0722;
+      if (power <= 0) continue;
+      const w = dd / rr, fall = 1 - w * w;
+      const e = power * fall * fall / Math.max(dd, CLOSE) * h / Math.sqrt(dd) * reaches(map, dx, -h, dz);
+      if (e > 0) light(dx, h, dz, e);
+    }
+  }
 
   /** TSL: every near lamp that reaches this place, given to `light(way, colour)`: the way to it and what arrives */
   each(p: N, light: (way: N, colour: N) => void): void {
