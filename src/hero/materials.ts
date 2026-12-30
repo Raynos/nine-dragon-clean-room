@@ -14,6 +14,7 @@ import { brocade } from './brocade';
 import { greyHair } from './grey-hair';
 import { ClothGPU } from './cloth';
 import { fabricAt } from './cloth-light';
+import { bootSurface } from './boot-surface';
 import { FaceMaterial } from '../faces/own';
 
 //                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face  polished leather, matt shell, silk
@@ -157,9 +158,11 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   const swell = (n: any): any => smoothstep(-0.55, 0.55, n);
   const foldH: any = swell(mx_noise_float(fq)).mul(0.7).add(swell(mx_noise_float(fq.mul(2.1).add(vec3(7.1, 3.3, 1.7)))).mul(0.3));
   const foldK: any = tab('fold');
+  const boot = o.courier && !o.cloth && !o.face ? bootSurface(matF, d.a) : null;
   {
     // (shallow: under a sun every swell has a lit side and a dark one, and deep ones make a plain coat look patched)
-    const h: any = foldH.mul(foldK).mul(0.008), sx = dFdx(positionView), sy = dFdy(positionView);
+    const height = foldH.mul(foldK).mul(.008);
+    const h: any = boot ? height.add(boot.height) : height, sx = dFdx(positionView), sy = dFdy(positionView);
     const r1 = cross(sy, N), r2 = cross(N, sx), det: any = dot(sx, r1);
     const grad = r1.mul(dFdx(h)).add(r2.mul(dFdy(h))).mul(det.sign());
     N = normalize(N.mul(det.abs()).sub(grad));
@@ -230,6 +233,7 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
       const cord = base.mul(wrap.g.mul(-0.64).add(1)).mul(wrap.a.mul(0.79).add(0.64));
       base = mix(base, mix(cord, vec3(0.71, 0.331, 0.093), wrap.r), smoothstep(5.8, 5.95, seam.x));
     }
+    if (boot) base = boot.dye(base);
     const edge = seam.x.sub(2.8).abs().sub(0.8).abs();
     const edgeAA: any = fwidth(edge).mul(0.5).add(0.005);
     const ink = smoothstep(edgeAA.add(0.039), float(0.032).sub(edgeAA), edge)
@@ -299,7 +303,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
     const shade = smoothstep(o.brim - 0.105, o.brim + 0.021, P0.y);
     base = base.mul(shade.mul(-0.39).add(1));
   }
-  let Nf: any = perturb(N, st, d.xy.mul(2).sub(1), tab('bump')), sweat: any = float(0);
+  const bump = boot ? tab('bump').mul(boot.wax.mul(-.59).add(1)) : tab('bump');
+  let Nf: any = perturb(N, st, d.xy.mul(2).sub(1), bump), sweat: any = float(0);
   if (o.arm) {
     const { map, there } = armSkin(), at: any = attribute('uv1', 'vec2'), on: any = smoothstep(0.4, 0.6, at.x).mul(isSkin).mul(there as any), look = (du: number, dv: number): any => texture(map, vec2(at.x.add(du), at.y.oneMinus().sub(dv)));
     // (once round the arm is 35 cm, its length 60; a vein stands out two millimetres)
@@ -341,7 +346,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   m.maskNode = grain.mul(0.98).add(0.01).greaterThan(GONE);
   // pores and patches break the shine up; a hollow is duller than a ridge; old skin is drier
   const skinR = mottle.mul(0.043).add(fine.mul(0.037)).add(age.mul(0.082)).add(vc.a.oneMinus().mul(0.25)).sub(lip.mul(0.125));
-  const r0 = tab('rough').add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
+  const dryRough = boot ? tab('rough').sub(boot.wax.mul(.19)) : tab('rough');
+  const r0 = dryRough.add(d.a.sub(0.5).mul(tab('roughV'))).add(d.b.oneMinus().mul(0.12)).add(skinR.mul(isSkin));
   m.roughnessNode = mix(float(1), mix(mix(r0.sub(sweat.mul(0.2)), float(0.31), nail), tab('wetRough'), rain).clamp(0.03, 1), inside);
   m.metalnessNode = o.courier ? mix(tab('metal').mul(0.68), 0.22, silk) : tab('metal');
   // Keep broad reflected light on dry cheeks below the eye glints. Bring
@@ -393,7 +399,8 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
     const back = thin.mul(side.negate().max(0)).mul(.24);
     const light = base.mul(direct.mul(.72).add(back).add(.053)).add(rim).add(glint);
     const flash = BURST.mul(light);
-    m.emissiveNode = (m.emissiveNode as any).add(trim.add(strip).add(spill).add(flash).mul(exposed).mul(cavity).mul(here));
+    const road = boot ? trim.add(boot.returnLight) : trim;
+    m.emissiveNode = (m.emissiveNode as any).add(road.add(strip).add(spill).add(flash).mul(exposed).mul(cavity).mul(here));
   }
   if (o.face) {
     // Reflection of a high window and small warm counter-light on the cornea.

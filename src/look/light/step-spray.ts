@@ -3,7 +3,8 @@
 // The waves also bend reflections in the desktop water film.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
-import { abs, attribute, clamp, float, fract, fwidth, length, min, mix, sin, smoothstep, step, uv, vec2 } from '../tsl';
+import { abs, attribute, length, mix, sin, smoothstep, step, uv } from '../tsl';
+import { bootPrint } from './boot-print';
 import { airborne, DryingSteps, front, MEMORY, waveStrength, type Impression, type Support } from './wet-steps';
 import type { Ripples } from './reflections';
 
@@ -18,17 +19,7 @@ const wet = () => {
   const q = uv().mul(2).sub(1);
   m.positionNode = base.xyz.add(right.xyz.mul(q.x)).add(axis.xyz.mul(q.y));
   const kind = light.w.toVarying(), side = right.w.toVarying(), variation = axis.w.toVarying();
-  // A narrower heel, the flex groove under the ball, and a medial cutout
-  // on the corresponding side. Fade the tread at a distance.
-  const v = q.y, u = q.x.mul(side);
-  const toe = length(vec2(u.add(.08), v.sub(.42).mul(1.62))).mul(1.12);
-  const heel = length(vec2(u.sub(.04).mul(1.26), v.add(.59).mul(2.44)));
-  const instep = length(vec2(u.sub(.33).mul(1.92), v.add(.13).mul(2.18)));
-  const width = clamp(fwidth(q).length(), .04, .44);
-  const rim = smoothstep(float(.91).sub(width), float(1).add(width), min(min(toe, heel), instep)).oneMinus();
-  const cut = fract(v.mul(6.3).sub(abs(u).mul(.73))).sub(.5).abs();
-  const lug = mix(float(.71), smoothstep(.08, .19, cut).mul(.64).add(.36), smoothstep(.04, .12, width).oneMinus());
-  const print = rim.mul(lug).mul(smoothstep(.02, .08, v.add(.255).abs()).mul(.7).add(.3));
+  const print = bootPrint(q, side);
   const r = length(q);
   // Only little facets along the crest catch a lamp. The broad moving
   // reflection comes from perturbing the water normal in the street pass.

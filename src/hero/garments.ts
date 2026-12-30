@@ -251,10 +251,12 @@ export function boots(W: Wardrobe) {
     const fwd = new Vector3(0, 1, 0).applyQuaternion(rig.restQ[toe]), up = new Vector3(0, 1, 0);
     const q = basis(fwd, up);
     const side = new Vector3().crossVectors(fwd, up);
-    const zs = [-0.072, -0.064, -0.045, -0.01, 0.035, 0.08, 0.12, 0.155, 0.185, 0.202, 0.209];
+    const zs = W.courier
+      ? [-.072, -.066, -.054, -.035, -.01, .024, .048, .066, .079, .093, .11, .124, .142, .16, .184, .199, .206, .209]
+      : [-0.072, -0.064, -0.045, -0.01, 0.035, 0.08, 0.12, 0.155, 0.185, 0.202, 0.209];
     const hw = (z: number) => spl([[-0.072, 0.012], [-0.062, 0.03], [-0.04, 0.038], [0, 0.041], [0.05, 0.044], [0.1, 0.05], [0.14, 0.049], [0.18, 0.04], [0.202, 0.024], [0.209, 0.008]], z);
     const th = (z: number) => spl([[-0.072, 0.04], [-0.06, 0.075], [-0.04, 0.1], [0, 0.105], [0.04, 0.082], [0.09, 0.06], [0.14, 0.05], [0.18, 0.042], [0.202, 0.032], [0.209, 0.018]], z);
-    const soleT = (z: number) => lerp(o.sole + 0.008, o.sole - 0.006, ss(-0.005, 0.045, z)) * (s > 0 ? 1 : 1);
+    const soleT = (z: number) => lerp(o.sole + .008, o.sole - .006, ss(-.005, .045, z)) + (W.courier ? .009 : 0);
     const at = (z: number, y: number) => new Vector3(ank.x, 0, ank.z).addScaledVector(fwd, z * s).addScaledVector(side, -0.004 * sx * s).setY(y);
     const skinFoot = (z: number, sk: Skin) => { const t = ss(0.095, 0.15, z); sk.add(foot, 1 - t).add(toe, t); };
     const upper: Ring[] = zs.map((z) => {
@@ -274,9 +276,13 @@ export function boots(W: Wardrobe) {
       // Double stitching across the toe cap, in the same thread as the cuffs.
       uv1: W.courier ? (_p, out, r, a) => {
         out[0] = Math.max(.86, Math.min(4.8, 2.8 + 54 * (r.s! - .115 - .009 * Math.cos(a))));
-        out[1] = a * 24 / (2 * Math.PI);
+        out[1] = 160 + a * 24 / (2 * Math.PI);
       } : undefined,
-      disp: (r, _i, a) => 0.0025 * s * gauss(r.s!, 0.1, 0.03) * Math.sin(a * 5 + seed) * ss(0, 0.6, Math.cos(a)),
+      disp: (r, _i, a) => {
+        const short = .0025 * gauss(r.s!, .1, .03) * Math.sin(a * 5 + seed);
+        const flex = W.courier ? .0031 * Math.sin(212 * r.s! + .58 * Math.sin(3 * a + seed)) * gauss(r.s!, .083, .035) : 0;
+        return s * (short + flex) * ss(0, .6, Math.cos(a));
+      },
     });
     g.smooth(m1);
     const m2 = g.mark();
@@ -286,12 +292,38 @@ export function boots(W: Wardrobe) {
     });
     const sole = o.soleCol ?? [.02, .018, .016];
     g.tube(soleR, Math.round(14 * B.q), { mat: MAT.sole, skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk),
+      // Reserve positive coordinates outside the sword, stitching and
+      // brocade. The sign of the arch follows the foot it belongs to.
+      uv1: W.courier ? (p, out, r) => {
+        const across = (p.x - r.c.x) * side.x + (p.z - r.c.z) * side.z;
+        out[0] = 1 + .75 * sx * across / (.062 * s);
+        out[1] = 4 + (r.s! - .067) / .153;
+      } : undefined,
       col: W.courier ? (_r, _i, a, c) => {
         // An umber welt, with dark rubber tread below it.
         const welt = ss(-.06, .36, Math.cos(a));
         c[0] = sole[0] + .068 * welt; c[1] = sole[1] + .029 * welt; c[2] = sole[2] + .011 * welt;
       } : flat(sole), cap0: true, cap1: true });
     g.smooth(m2);
+    if (W.courier) {
+      // A separate strip of vegetable-tanned hide rolls over the rubber
+      // edge. Both the strip and its outseam travel on the toe hinge.
+      const lip = g.mark();
+      const welt: Ring[] = zs.map(z => ({
+        c: at(z, (soleT(z) - .001) * s), q, rx: (hw(z) * 1.15 + .0068) * s,
+        rz: .0041 * s, n: 5, v: z * s, s: z,
+      }));
+      g.tube(welt, B.q < .9 ? 8 : 12, {
+        mat: MAT.leather, cap0: true, cap1: true,
+        skin: (r, _i, _a, _p, sk) => skinFoot(r.s!, sk),
+        uv1: (_p, out, r, a) => { out[0] = 2 + .2 * Math.cos(a); out[1] = 119 * r.s!; },
+        col: (r, _i, a, c) => {
+          const rub = (.8 + .19 * Math.sin(201 * r.s! + seed + a)) * (.75 + .38 * Math.cos(a));
+          c[0] = .18 * rub; c[1] = .089 * rub; c[2] = .043 * rub;
+        },
+      });
+      g.smooth(lip);
+    }
   }
 }
 
