@@ -1,0 +1,47 @@
+/* The finder is a layer over the glass. None of these marks go to film. */
+body.composing :is(.mmo:not(.reading), #menu, .fly-sign, .hint-box, #hp, #game .low, #game .top) { display: none !important; }
+.street-camera, .on-film {
+  --ivory: #fff8df; --gold: #ffd283;
+  position: fixed; z-index: 24; color: var(--ivory); pointer-events: none;
+  font: 600 14px/1.3 system-ui,sans-serif; user-select: none; -webkit-user-select: none;
+}
+.street-camera {
+  --top: calc(var(--safe-top) + clamp(12px,3vh,28px));
+  --base: calc(var(--safe-bottom) + clamp(20px,6vh,64px));
+  --l: calc(var(--safe-left) + clamp(16px,3vw,48px)); --r: calc(var(--safe-right) + clamp(16px,3vw,48px));
+  inset: 0;
+}
+.street-camera::before {
+  content: ''; position: absolute; inset: 43% 43%; opacity: .75;
+  --hair: linear-gradient(var(--ivory) 0 0);
+  background: var(--hair) top left, var(--hair) top left, var(--hair) top right, var(--hair) top right,
+    var(--hair) bottom left, var(--hair) bottom left, var(--hair) bottom right, var(--hair) bottom right;
+  background-repeat: no-repeat;
+  background-size: 12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px;
+  filter: drop-shadow(0 1px 2px #000);
+}
+.street-camera .controls, .street-camera button, .on-film {
+  background: #0b0c0dd9; border: 1px solid #f1ddae59; border-radius: 4px;
+  padding: 9px 15px; box-sizing: border-box; white-space: pre;
+}
+.street-camera button { position: absolute; min-height: 46px; color: var(--ivory); font: inherit; cursor: pointer; pointer-events: auto; touch-action: manipulation; }
+.street-camera .controls { position: absolute; bottom: var(--top); left: 50%; transform: translateX(-50%); }
+.street-camera .film { top: var(--top); right: var(--r); font-variant-numeric: tabular-nums; }
+.street-camera .down { top: var(--top); left: var(--l); }
+.street-camera button.lens { left: var(--l); bottom: var(--base); font-size: 19px; color: var(--gold); border-radius: 50%; width: 52px; height: 52px; padding: 0; }
+.street-camera button.shutter { right: var(--r); bottom: var(--base); width: 66px; height: 66px; border: 2px solid #f6ead3; border-radius: 50%; background: #d6442d; box-shadow: inset 0 0 0 5px #161414,0 2px 8px #0008; }
+.street-camera button:active { border-color: #ffcc7c; transform: scale(.94); }
+body.touch .street-camera .controls, body.paused .on-film { display: none; }
+body.touch .street-camera .lens { left: auto; right: calc(var(--r) + 7px); bottom: calc(var(--base) + 84px); }
+body.touch.left .street-camera :is(.lens,.shutter) { right: auto; left: var(--l); }
+body.touch.left .street-camera .lens { left: calc(var(--l) + 7px); }
+.on-film { top: calc(var(--safe-top) + 24px); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 13px; }
+.on-film img { max-width: 105px; max-height: 68px; border: 2px solid var(--ivory); }
+@media (max-width:740px) {
+  .on-film { top: calc(var(--safe-top) + 86px); max-width: 90%; white-space: normal; }
+  .street-camera .controls { max-width: 60%; text-align: center; font-size: 13px; white-space: pre-wrap; }
+}
+@media (max-height:460px) {
+  .on-film img { max-height: 44px; }
+  .on-film { top: calc(var(--safe-top) + 12px); }
+}

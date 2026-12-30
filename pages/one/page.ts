@@ -12,6 +12,7 @@ import { firstPictures } from '../../src/look/ready';
 import type { Mode } from '../../src/look/turns';
 import { headsRest } from '../../src/faces/file';
 import { Input } from '../../src/core/input';
+import { StreetCamera } from '../../src/photos/street';
 import { apart } from '../../src/life/shelf';
 import { M } from '../../src/metrics';
 import { firstHints, lesson } from '../../src/play/first-hints';
@@ -55,7 +56,7 @@ import { SKIP_HOLD } from '../../src/scene/player';
 import type { Action } from '../../src/core/input';
 import { alone } from './alone';
 import { nearest, settle } from '../../src/zone/city/district';
-import { after, ARRIVES, INSIDE, missionOf, partOf, placeName, PLACES, SEEN, ZONES } from './missions';
+import { after, ARRIVES, INSIDE, missionOf, partOf, placeName, PLACES, SEEN, TITLES, ZONES } from './missions';
 import beatPart from '../../src/zone/parts/beat';
 import { OneGame } from './game';
 import { byFinger } from './finger';
@@ -168,7 +169,20 @@ async function boot(): Promise<void> {
   if (q.has('new') || q.has('at') || ask) for (const k of ['heard', 'shown']) shelf?.removeItem(k);
   const one = new OneSound(audio); one.near(begins);
   screen.renderer.info.autoReset = false; visit.onEase((id) => now?.ease(id));
-  const pause: Pause = new Pause(input, () => now!.paused(), (on, beside) => { /* (he may have put something on) */ if (!on) now?.refits(); quiet.set(on, beside); });
+  const pause: Pause = new Pause(input, () => now!.paused(), (on, beside) => {
+    if (!on) now?.refits();
+    if (on && input.finder) {
+      photos.lower();
+      if (!beside) queueMicrotask(openFilm);
+    }
+    quiet.set(on, beside);
+  });
+  const photos = new StreetCamera(input,canvas,() => settings.keys,() => pause.stop(),
+    () => audio.play('shutter'),() => audio.prepare('shutter'));
+  function openFilm(): void {
+    const g = now?.game;
+    void pause.panel(photos.load(!!g && !g.hero.dead && !g.fight.fighting && !now?.talking));
+  }
   // (the end's button has the focus. Enter may still be down from leaving a film: that is not pressing it)
   addEventListener('keydown', (e) => { if (e.repeat && document.body.classList.contains('over') && !pause.on) e.preventDefault(); }, true);
   addEventListener('pagehide', () => now?.saves()); /* (a phone that puts the page away may end it without another word) */ document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') now?.keeps(); });
@@ -386,6 +400,7 @@ async function boot(): Promise<void> {
 
   const tick = (): void => {
     time += M.tick; input.update(time);
+    if (input.finder) photos.tick(!game || game.hero.dead || game.fight.fighting || words.talking || veiled || behind || round.hud.map.on);
     if (game) game.cam.shakes = settings.shake;
     const trial = drill();
     if (trial) { if (live()) trial.tick(M.tick); return; }
@@ -405,7 +420,13 @@ async function boot(): Promise<void> {
     const trial = drill(), now = trial?.game ?? game!, p = trial ?? playing, f = now.fight.fighter;
     const evening = mission.dusk?.[run.beat.id]; if (evening !== undefined) { const to = evening; dusk = !live() && Math.abs(to - dusk) > 0.25 || dusk - to > 0.2 ? to : dusk + Math.max(0, Math.min(dt * (dusk < to ? 0.03 : 0.004), to + 0.1 - dusk)); now.light.dusk(dusk); }
     // (from one film to the next its last picture stands until the next one is there: no flash of the game's own lens in between)
-    renderInfo(); play.fights = now.fight.fighting; if (run.phase !== 'opens' || !now.filmed) { if (living && !veiled && (input.move.x || input.move.y)) living.hurries(); steady.draws(() => now.draw(dt, clock.between, living ? living.through(p) : p)); if (living) { now.him.anim.onLeg = living.waits ? 1 : null; if (living.over && !living.mist) living = null; } beforeLens(now.camera, now.filmed ? null : now.hero.pos); fadeBodies(now.scene, now.him.group, now.fight.foes.filter((x) => x.alive && !x.yielded && !x.gone).map((x) => x.pos)); } one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && (free.sounds || (town && goes.place === 'city')) ? { apart: goes.place !== 'city', at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null); const heard = spoken?.gain.value ? voices?.sounds : null; audio.yields(!heard ? 0 : !words.talking && !words.saying && (words.passing || ASIDES.includes(heard.split('/')[0]!)) ? 1 : 2);
+    renderInfo(); play.fights = now.fight.fighting; if (run.phase !== 'opens' || !now.filmed) { if (living && !veiled && (input.move.x || input.move.y)) living.hurries(); steady.draws(() => now.draw(dt, clock.between, living ? living.through(p) : p));
+      const snap = input.consume('photo');
+      if ((snap || input.finder) && !veiled && !behind && !trial) {
+        const place = snap ? free?.where?.(now.hero.pos)?.name ?? free?.ground.name ?? TITLES[mission.id] ?? 'Nine Dragon City' : '';
+        photos.draw(now.fight,now.camera,snap,place);
+      }
+      if (living) { now.him.anim.onLeg = living.waits ? 1 : null; if (living.over && !living.mist) living = null; } beforeLens(now.camera, now.filmed ? null : now.hero.pos); fadeBodies(now.scene, now.him.group, now.fight.foes.filter((x) => x.alive && !x.yielded && !x.gone).map((x) => x.pos)); } one.update(dt, { eye: now.camera.position, look: now.cam.look }, free && (free.sounds || (town && goes.place === 'city')) ? { apart: goes.place !== 'city', at: now.hero.pos, foes: now.fight.foes, quiet: words.talking || filmed || veiled || covers > 0, said: !!words.saying } : null); const heard = spoken?.gain.value ? voices?.sounds : null; audio.yields(!heard ? 0 : !words.talking && !words.saying && (words.passing || ASIDES.includes(heard.split('/')[0]!)) ? 1 : 2);
     // (whose lens it was: a beat may bring one and use it only at its end, as the wreck does)
     // (a beat that follows in the same place opens for a picture or two: that is no film, and nobody's line is cut off by it)
     opening = run.phase === 'opens' ? opening + dt : 0; const film = live() ? now.filmed ?? !!p?.lens : run.phase === 'opens' && !veiled && !behind && run.beat.place === seen && opening < 0.3 ? filmed : run.phase !== 'over'; filmed = film;
@@ -438,9 +459,9 @@ async function boot(): Promise<void> {
   let wrote = 0; const saves = (): void => { haul.leaves(); keeper.now(); marksIt(); }, keeps = (): void => { keeper.now(); if (!veiled) marksIt(); };
   now = {
     get game() { return game; }, get talking() { return words.talking; }, get speaks() { return words.talking || !!words.saying || words.passing; }, get film() { return playingFilm(); }, get there() { return !veiled && !!game; }, frame, skip: () => (town ? town.skip() : run.skip()),
-    paused: () => paused({ endPractice: drill() ? () => drill()?.end() : undefined, shelf, here: where ? '' : mission.id, arc: !!game?.fight.fighter.arc?.ready, gear: () => gearPage(visit.gear, haul.level, haul.harness), unstuck: where && goes.place === 'city' ? unstuck : undefined, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, leaves: where ? undefined : () => enters(ARRIVES) }), refits: () => haul.refits(), ease(id) { for (const f of fights) { const is = f.deref(); if (is) is.ease = EASE[id]; } }, saves, keeps,
+    paused: () => paused({ camera: !veiled && game ? { note:photos.note,open:openFilm } : undefined, endPractice: drill() ? () => drill()?.end() : undefined, shelf, here: where ? '' : mission.id, arc: !!game?.fight.fighter.arc?.ready, gear: () => gearPage(visit.gear, haul.level, haul.harness), unstuck: where && goes.place === 'city' ? unstuck : undefined, resume: pause.resume, ease: () => visit.ease, setEase: (id) => { visit.ease = id; keeper.now(); }, leaves: where ? undefined : () => enters(ARRIVES) }), refits: () => haul.refits(), ease(id) { for (const f of fights) { const is = f.deref(); if (is) is.ease = EASE[id]; } }, saves, keeps,
     leave() {
-      if (gone) return; gone = true; saves(); haul.ends(); keep(); visit.before.splice(visit.before.indexOf(keep), 1);
+      if (gone) return; gone = true; photos.leave(); saves(); haul.ends(); keep(); visit.before.splice(visit.before.indexOf(keep), 1);
       town?.end(); if (words.talking) words.close(); words.enter(null); words.street(null); words.remove(); voices?.stop(); run.stop(); if (free) { if (stay && stand && game) kept.puts(stay, stand); else game?.stop(); } round.stop();
       for (const e of [...document.body.children]) if (!lasts.has(e) && e.id !== 'first') e.remove(); document.body.classList.remove('over', 'behind', 'watches', 'hurt', 'loading');
     },
