@@ -1,0 +1,66 @@
+import { expect, it } from 'vitest';
+import { Group } from 'three/webgpu';
+import { border, silver, paper, clip, Mount, location } from '../../src/zone/neighbourhood/dragon-gate/mount';
+
+it.each([[1440,900],[603,1311],[1679,711],[420,420]])('keeps the whole %d by %d photograph and a white edge', (w,h) => {
+  const box = border(w,h);
+  expect(box.innerW/box.innerH).toBeCloseTo(w/h,2);
+  expect(box.innerW + 2*box.x).toBeLessThanOrEqual(box.width+1);
+  expect(box.innerH + 2*box.y).toBeLessThan(box.height);
+  expect(box.x).toBeGreaterThan(12);
+  const sheet = paper(box), p = sheet.getAttribute('position');
+  sheet.computeBoundingBox();
+  expect(sheet.boundingBox!.min.y).toBeGreaterThan(-.34);
+  expect(sheet.boundingBox!.min.z).toBeGreaterThan(-.002);
+  expect(sheet.boundingBox!.max.x).toBeLessThan(.19);
+  expect(sheet.boundingBox!.min.x).toBeLessThan(-.06);
+  const uv = sheet.getAttribute('uv');
+  expect(uv.count).toBe(p.count);
+  expect(sheet.index!.count).toBeLessThan(2800);
+  for (let i = 0; i < p.count; i++) {
+    if (p.getY(i) > -.0001) expect(Math.abs(p.getZ(i))).toBeLessThan(.001);
+    expect(uv.getX(i)).toBeGreaterThanOrEqual(0);
+    expect(uv.getX(i)).toBeLessThanOrEqual(1);
+  }
+  sheet.dispose();
+});
+
+it('the two jaws straddle the paper and the bolt reaches the middle steel upright', () => {
+  const geometry = clip();
+  geometry.computeBoundingBox();
+  const b = geometry.boundingBox!;
+  expect(location.x + b.min.z).toBeLessThan(-13.318);
+  expect(location.x + b.min.z).toBeGreaterThan(-13.39);
+  expect(b.max.z).toBeGreaterThan(.004);
+  expect(b.min.y).toBeLessThan(-.006);
+  expect(b.max.y).toBeGreaterThan(.01);
+  expect(geometry.index!.count).toBeLessThan(5100);
+  geometry.dispose();
+});
+
+it('developer reveals the city and fogs it black when left in the tray too long', () => {
+  const print = (k: number) => {
+    const pixels = new Uint8ClampedArray([33,33,33,255,210,210,210,255]);
+    silver(pixels,k);
+    return pixels;
+  };
+  const blank = print(.01), clear = print(.69), fogged = print(1);
+  expect(blank[0]).toBeGreaterThan(215);
+  expect(clear[4]-clear[0]).toBeGreaterThan(121);
+  expect(fogged[4]).toBeLessThan(100);
+  expect(clear[3]).toBe(255);
+});
+
+it('hangs from the same anchor, damps the swing and releases the picture on departure', () => {
+  const canvas = {width:640,height:360} as HTMLCanvasElement;
+  const mount = new Mount(canvas,border(1440,900)), scene = new Group();
+  scene.add(mount.root);
+  const top = mount.root.position.clone();
+  mount.step(.1);
+  for (let i = 0; i < 180; i++) mount.step(1/60);
+  expect(mount.root.position.distanceTo(top)).toBeLessThan(1e-7);
+  expect(mount.root.children).toHaveLength(2);
+  mount.stop();
+  expect(scene.children).toHaveLength(0);
+  expect(canvas.width).toBe(1);
+});

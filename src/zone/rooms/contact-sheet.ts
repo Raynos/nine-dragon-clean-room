@@ -9,7 +9,7 @@ export interface Reader {
   decode(blob: Blob): Promise<ImageBitmap | HTMLImageElement>;
 }
 
-const browser: Reader = {
+export const browser: Reader = {
   canvas: () => document.createElement('canvas'),
   async decode(blob) {
     if (typeof createImageBitmap === 'function') return createImageBitmap(blob);
