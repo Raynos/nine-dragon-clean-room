@@ -42,6 +42,29 @@ const WALL: Record<Floor,SfxId> = {
 
 export interface Speaker { play(id: SfxId, opts?: PlayOpts): void }
 
+/** A check brings the stroke in towards his body. Let the sleeve and
+ * the air it moves travel along the near face, with less rush from
+ * the shorter sweep. In a recess the return can meet a second jamb. */
+function sweep(fight: Fight, out: Speaker, id: SfxId, x: number, y: number, z: number, pitch: number, delay=0, volume=1): void {
+  const p = fight.hero.pos, h = p.y+y, length = Math.hypot(x,z), gap = .04;
+  const strike = fight.phys.cast(p.x,h,p.z,x/length,0,z/length,length+gap);
+  if (strike) {
+    const normal = (x*strike.nx + z*strike.nz)*(1-strike.t/length);
+    x += (gap-normal)*strike.nx;
+    z += (gap-normal)*strike.nz;
+    const reach = Math.hypot(x,z);
+    if (reach > gap) {
+      const next = fight.phys.cast(p.x,h,p.z,x/reach,0,z/reach,reach+gap);
+      if (next) {
+        const share = Math.max(0,next.t-gap)/reach;
+        x *= share; z *= share;
+      }
+    }
+    volume *= .34 + .66*Math.min(1,Math.hypot(x,z)/length);
+  }
+  out.play(id, { pos:{x:p.x+x,y:h,z:p.z+z}, pitch, delay, volume });
+}
+
 /** Call once for a fight. All sounds come from its events, so a bot's fight and a replay sound the same. */
 export function fightCues(fight: Fight, out: Speaker): void {
   const next = new Map<SfxId, number>();
@@ -141,7 +164,7 @@ export function fightCues(fight: Fight, out: Speaker): void {
       case 'evade': if (e.slip) at('wind_rush', undefined, { volume: 0.5 }); break;
       // ---- the hero
       case 'swing': {
-        const { pos, facing } = fight.hero, act = fight.fighter.act;
+        const { facing } = fight.hero, act = fight.fighter.act;
         const yaw = act?.yaw ?? facing, x = Math.sin(yaw), z = Math.cos(yaw);
         const back = e.move === 'back cut' || e.move.startsWith('left');
         const side = (back ? -1 : 1) * (e.move.includes('thrust') ? .16 : .56);
@@ -150,11 +173,10 @@ export function fightCues(fight: Fight, out: Speaker): void {
         const wind = act ? act.move.wind - act.t : .15;
         // First the sleeve at the shoulder, then the tip over the other
         // side just before contact. A thrust stays close to the centreline.
-        at(long ? 'guandao_swing' : 'jian_swing', { x: pos.x - z * side, y: pos.y + 1.21, z: pos.z + x * side }, { pitch });
+        sweep(fight,out,long?'guandao_swing':'jian_swing',-z*side,1.21,x*side,pitch);
         const ahead = long ? 1.5 : 1;
-        at('blade_air', { x: pos.x + z * side + x * ahead, y: pos.y + 1.22, z: pos.z - x * side + z * ahead }, {
-          pitch: long ? .77 : pitch, delay: Math.max(0, Math.min(.29, wind - .065)), volume: long || e.heavy ? .9 : .66,
-        });
+        sweep(fight,out,'blade_air',z*side+x*ahead,1.22,z*ahead-x*side,
+          long ? .77 : pitch, Math.max(0,Math.min(.29,wind-.065)), long || e.heavy ? .9 : .66);
         break;
       }
       case 'hit': {

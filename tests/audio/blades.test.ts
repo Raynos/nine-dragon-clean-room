@@ -140,6 +140,36 @@ it('lets a human fall with cloth and equipment while a machine spins down', asyn
   expect(heard[1].opts.pos).toEqual(drone.pos);
 });
 
+it('keeps the sleeve and displaced air in the recess with him and softens a shortened stroke', async () => {
+  // At the tea house the blade hiss used to come from 65 cm behind
+  // the latched door. The knuckles were through the opposite jamb.
+  const r = await ring({ boxes:[
+    box(-.58,51.3,0,.1,1.3,1.1), box(.76,51.3,0,.1,1.3,1.1),
+    box(0,51.3,-.45,1.3,1.3,.1),
+  ] });
+  try {
+    const heard: PlayOpts[] = [];
+    fightCues(r.fight, { play:(_id,o={}) => heard.push(o) });
+    for (const move of ['cut','back cut']) {
+      const sign = move === 'cut' ? 1 : -1;
+      r.hero.facing = Math.PI;
+      heard.length = 0;
+      r.fight.emit({ type:'swing', move, weapon:'jian', heavy:false });
+      const [arm,air] = heard;
+      for (const h of [arm,air]) {
+        expect(h.pos!.x).toBeGreaterThan(-.47);
+        expect(h.pos!.x).toBeLessThan(.65);
+        expect(h.pos!.z).toBeGreaterThan(-.34);
+      }
+      expect(air.pos!.z).toBeLessThan(-.14);
+      expect(arm.pos!.x*sign).toBeGreaterThan(.29);
+      expect(air.pos!.x*sign).toBeLessThan(-.29);
+      expect(air.volume!).toBeLessThan(.53);
+      expect(air.delay!).toBeGreaterThan(.05);
+    }
+  } finally { r.fight.phys.world.free(); }
+});
+
 it('starts the sleeve on the leading side and carries the edge to the opposite side, reversed on the back cut', async () => {
   const { r, heard } = await stage();
   r.hero.facing = 0;
