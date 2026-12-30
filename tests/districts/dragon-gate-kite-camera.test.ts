@@ -40,11 +40,16 @@ it.each([false, true])('shows the two silks, clears the roof, tracks the two bur
   for (const { at } of Object.values(peg)) seen(1.31, at.x, at.y - .42, at.z);
   seen(3.93, -38, 278, 94);
   seen(4.58, -50, 275, 112);
-  expect(shot.at(3.93).eye.y).toBeGreaterThan(267);
+  const sky = shot.at(3.93);
+  expect(sky.eye.y).toBeGreaterThan(273.5);
+  expect(sky.eye.z).toBeCloseTo(114);
+  expect(sky.look.pitch).toBeGreaterThan(.05);
+  expect(sky.look.pitch).toBeLessThan(.11);
+  if (!phone) expect(sky.fov).toBe(48);
 });
 
 it('does not climb for the first delivery or through an overhang, and stays home if the way to the stall is blocked', () => {
-  const roof: typeof clear = { sweepBall: (_r, _x, _y, _z, _dx, dy, _dz, max) => dy === 1 ? .25 : max };
+  const roof: typeof clear = { sweepBall: (_r, _x, _y, _z, _dx, dy, _dz, max) => dy > .98 ? .25 : max };
   const blocked = { sweepBall: () => 0 };
   expect(kiteView(home(false), clear, 1.6, false)!.secs).toBeLessThan(4);
   expect(kiteView(home(false), roof, 1.6, true)!.secs).toBeLessThan(4);

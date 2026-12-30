@@ -55,20 +55,22 @@ export function kiteView(home: Camera, phys: Sweep, aspect: number, pair: boolea
   const x = -10.06, y = 251.46, z = 116.15;
   const bend = clear(home.eye, { x, y, z }, phys);
   if (!bend) return null;
-  const height = 17.29;
-  const high = pair && phys.sweepBall(M.lensRadius + .04, x, y, z, 0, 1, 0, height, G_WORLD | G_SHELL | G_PLATFORM) >= height;
+  // From street level the upper storeys on the west block both tails.
+  // Travel diagonally so the clear roof view also centres the two birds.
+  const height = 273.66 - y, across = 114 - z, length = Math.hypot(height, across);
+  const high = pair && phys.sweepBall(M.lensRadius + .04, x, y, z, 0, height / length, across / length, length, G_WORLD | G_SHELL | G_PLATFORM) >= length;
   const tall = smooth(1.20, .46, aspect);
-  const secs = high ? 9 : 3.18;
+  const secs = high ? 9.34 : 3.18;
   function at(t: number): Lens {
     const bank = smooth(0, 1.09, t) * (1 - smooth(secs - 1.09, secs, t));
-    const up = high ? smooth(1.50, 3.78, t) * (1 - smooth(5.60, 7.88, t)) : 0;
-    const head = high ? smooth(1.35, 2.93, t) * (1 - smooth(5.78, 7.68, t)) : 0;
+    const up = high ? smooth(1.34, 3.91, t) * (1 - smooth(5.67, 8.24, t)) : 0;
+    const head = high ? smooth(1.31, 2.98, t) * (1 - smooth(5.93, 8.1, t)) : 0;
     const follow = smooth(3.72, 4.86, t);
-    const yaw = lerp(.988, 1.146 + tall * (.417 * follow - .173), head);
+    const yaw = lerp(.988, 1.258 + tall * (.417 * follow - .213), head);
     return bridge(home, {
-      eye: { x, y: y + up * height, z },
-      look: { yaw, pitch: lerp(-.039, .239 - .076 * follow, head) },
-      fov: 39 + 50 * tall + (13 - 17 * tall) * head, hero: false,
+      eye: { x, y: y + up * height, z: z + up * across },
+      look: { yaw, pitch: lerp(-.039, .069 + tall * (.024 - .052 * follow), head) },
+      fov: 39 + 50 * tall + (9 - 13 * tall) * head, hero: false,
     }, bank, bend);
   }
   return { at, secs };
