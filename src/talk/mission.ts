@@ -22,7 +22,7 @@ import { isChoice, isLine, type TalkData } from './data';
 import type { Log } from './log';
 import { isSaid, type Outside, type Scene } from './lines';
 import { CALM, Moving, readFor, type Around } from './moving';
-import { NOTHING } from './talk';
+import { NOTHING, type Said } from './talk';
 import { holds, type Known } from '../zone/when';
 import type { Voices } from './voice';
 import './caption.css';
@@ -115,6 +115,12 @@ export class Words {
   get line(): string | null { const talk = this.box?.talk; return talk && !talk.silent ? talk.line?.id ?? null : null; }
   /** the caption that is up, by the name of its voice: 'm2/station.forty'. A screen shows the picture that goes with it */
   get saying(): string | null { return (this.one?.captions.talk.caption ?? this.anew?.talk.caption ?? this.on?.captions.talk.caption)?.said.voice ?? null; }
+  /** The actual words and their take for an actor on the screen. */
+  get speaker(): Said | null {
+    const t = this.box?.talk;
+    if (t) return t.silent ? null : t.said.at(-1) ?? null;
+    return (this.one?.captions.talk.caption ?? this.anew?.talk.caption ?? this.on?.captions.talk.caption)?.said ?? null;
+  }
   /** what he has heard, by scene, for the save */
   get heard(): Record<string, string[]> { this.keep(); return Object.fromEntries([...this.had].map(([id, s]) => [id, [...s]])); }
 

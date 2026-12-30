@@ -26,6 +26,7 @@ import { FallCam } from '../../src/move/fall-cam';
 import { hookPicture, Sight } from '../../src/move/sight';
 import { looksPast } from '../../src/rides/sight';
 import { HisSounds } from '../../src/audio/his-sounds';
+import { Speaking } from '../../src/one/speaking';
 import { weather } from '../../src/zone/city/now';
 import { fightCues } from '../../src/audio/fight-cues';
 import { Worn } from '../../src/faces/worn';
@@ -62,6 +63,7 @@ export interface Comes { place: Place; nav: Nav; /** is the ground there in yet?
 export interface Solid { readonly from: Physics; readonly which: readonly ReturnType<Physics['platform']>[] }
 /** pictures from one pose to the next of a man so far off who neither strikes nor was struck: as he goes, and as he stands. (The crowd's do the same, crowd/view.ts) */ const SELDOM = { goes: 2, stands: 3 } as const;
 export class OneGame implements PlayedGame {
+  private readonly speech = new Speaking();
   readonly phys: Physics; readonly place: Place; readonly hero: Carrier; readonly fight: Fight; readonly cam: SpringCamera; readonly rides: Rides; readonly deck: Deck | null; readonly marks: Readonly<Record<string, Mark>>;
   readonly kit: Kit; readonly back: Back; readonly sounds: HisSounds; readonly ways: Ways | null; readonly him: Hero; zhen?: Hero; armed = true; readonly extras = new Set<Extra>(); moves: (() => void) | null = null; aboard: (() => boolean) | null = null;
   /** where he is drawn */ readonly feet: Vec;
@@ -207,7 +209,15 @@ export class OneGame implements PlayedGame {
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
     c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
-    this.body.st.armed = this.armed && this.hero.swordFree; this.him.lifted = this.rides.carrying !== null; const own = p?.body?.(gone); this.taught.quiet = !!own; if (own) this.him.update(gone, own); else this.body.draw(gone, feet); this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
+    this.body.st.armed = this.armed && this.hero.swordFree; this.him.lifted = this.rides.carrying !== null; const own = p?.body?.(gone); this.taught.quiet = !!own;
+    if (own) this.him.update(gone, own);
+    else {
+      const { st } = this.body, feel = st.face;
+      st.face = this.speech.face(this.scene, gone, feel ?? null, true);
+      this.body.draw(gone, feet);
+      st.face = feel;
+    }
+    this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all'; this.sight.update(dt, hero, cam, c.aspect, { x: feet.x, y: feet.y + 1.4, z: feet.z }, near);

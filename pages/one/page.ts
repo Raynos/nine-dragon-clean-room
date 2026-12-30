@@ -29,6 +29,7 @@ import { Log } from '../../src/talk/log';
 import { Words } from '../../src/talk/mission';
 import { ASIDES } from '../../src/talk/asides';
 import { Voices } from '../../src/talk/voice';
+import { speaksHere } from '../../src/one/speaking';
 import { farNow } from './loading';
 import { FlySign } from '../../src/ui/fly';
 import { Fps } from '../../src/ui/fps';
@@ -208,7 +209,10 @@ async function boot(): Promise<void> {
   /** the frames over the picture: health, round map, slots, numbers (src/mmo). One board for all: what he is paid and finds is told on it too */
   const round = mmoPage({ input, visit, mission: free ? '' : mission.id, goal: goal.root, menu: () => pause.stop(), still: (on) => pause.aside(on) }), { mmo } = round, tells = board(haul, mmo);
   /** he is in this place now: its fights pay, and what falls lies there */
-  const pays = (g: PlayedGame): void => { haul.joins(g.fight); if (lit.has(g)) return; lit.add(g); g.extras.add(new ArcView(g, haul, input)); const lies = new HaulView(haul, () => (g as Partial<{ feet: PlayedGame['hero']['pos'] }>).feet ?? g.hero.pos, () => game === g, (s) => audio.play(s)); g.scene.add(lies.group); g.extras.add(lies); };
+  const pays = (g: PlayedGame): void => {
+    speaksHere(g.scene, () => words.speaker, voices);
+    haul.joins(g.fight); if (lit.has(g)) return; lit.add(g); g.extras.add(new ArcView(g, haul, input)); const lies = new HaulView(haul, () => (g as Partial<{ feet: PlayedGame['hero']['pos'] }>).feet ?? g.hero.pos, () => game === g, (s) => audio.play(s)); g.scene.add(lies.group); g.extras.add(lies);
+  };
   const said: { cue?: string; sound?: string; beat: string }[] = []; let game: PlayedGame | null = null, playing: Playing | null = null, passer: number | null = null, /** what a free place has its own people say */ says: string | null = null;
   const told = {
     hour: () => visit.hour,

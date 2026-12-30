@@ -150,7 +150,9 @@ describe('the words on a page', () => {
     // (the broken one: entered as a scene, it is not said at all)
     words.enter('kang'); expect(await until(() => words.saying !== null, 3, true)).toBeGreaterThan(2.9); expect(spoken).toEqual([]);
     words.say('m6/kang.late'); await until(() => words.saying !== null, 1, true); expect(words.saying).toBe('m6/kang.late'); expect(spoken).toEqual(['m6/kang.late']); expect(words.said('kang', 'late')).toBe(false);
+    expect(words.speaker?.voice).toBe('m6/kang.late');
     expect(await until(() => words.saying === null, 9, true)).toBeGreaterThan(3.9); expect(words.said('kang', 'late')).toBe(true);
+    expect(words.speaker).toBeNull();
     const ends = words.say('m6/kang.late'); await until(() => false, 0.5, true); expect(words.saying).toBe('m6/kang.late'); ends(); expect(words.saying).toBeNull(); ends();
     // (and one of a side story, by its full name: a lens of its own is on there too)
     words.say('whos-on-the-stairs/listening.lei'); await until(() => words.saying !== null, 1, true); expect(words.saying).toBe('whos-on-the-stairs/listening.lei'); await until(() => words.said('whos-on-the-stairs/listening', 'lei'), 9, true); expect(words.said('whos-on-the-stairs/listening', 'lei')).toBe(true);
