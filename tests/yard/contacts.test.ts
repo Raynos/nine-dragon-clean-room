@@ -56,6 +56,24 @@ it('a dry roof takes the weight quietly, while a wet one throws more water from 
   expect(tick(.72)).toBe(0);
 });
 
+it('a guard plants one boot on the wet sheet and the spray follows his car', async () => {
+  const { fight, guard, tick, marks } = await stage();
+  const pose = { x: 0, y: 47.1, z: 0, rot: turn('y', 0), yaw: 0 };
+  guard.nav = new Deck({ cars: [{ pose }] } as unknown as Ride, 0, 2.9, 2.6, 7.5);
+  const plant = (wet: number) => {
+    fight.emit({ type: 'deck_step', foe: guard, at: guard.pos, side: 'L', speed: 3.7, wet });
+    return tick(.035);
+  };
+  expect(plant(0)).toBe(0);
+  const n = plant(.64);
+  expect(n).toBeGreaterThan(0);
+  expect(n).toBeLessThan(12);
+  pose.x = 2;
+  expect(tick(.04)).toBeGreaterThan(0);
+  for (let i = 0; i < marks.bits.mesh.count; i++) expect(marks.bits.mesh.instanceMatrix.array[16 * i + 12]).toBeGreaterThan(1.6);
+  expect(tick(.68)).toBe(0);
+});
+
 it('a single wet plant follows the supporting panel and never splashes in the cabin or over the edge', async () => {
   const { fight, marks, tick } = await stage();
   const pose = { x: 0, y: 47.1, z: 0, rot: turn('y', 0), yaw: 0 };

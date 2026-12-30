@@ -156,6 +156,38 @@ it.each([[1, ROOF.edge], [-1, 1.1], [1, 2.6], [-1, 3.05]])('a throw on side %i s
   expect(r.sounds).toContain('line-tight');
 });
 
+it('a guard crossing the roof sounds his boot as it plants and goes quiet while the moving car carries him', async () => {
+  const r = await roof(12, true), crew = new Crew(r.game, r.deck);
+  let suit!: Parameters<Game['wears']>[1];
+  r.game.wears = (_, body) => { suit = body; };
+  const f = crew.comes({ role: CREW[0], hp: 1, way: t => ({
+    p: r.deck.point(.6, 2 - 3 * Math.min(1.7, t)), walks: true, rides: t > 1.7,
+  }) });
+  const events: { side: string; t: number }[] = [];
+  r.fight.on(e => {
+    if (e.type !== 'deck_step') return;
+    expect(e.foe).toBe(f);
+    expect(e.at.y).toBeCloseTo(r.deck.point(0, 0).y, 3);
+    expect(e.speed).toBeCloseTo(3, 2);
+    expect(e.wet).toBe(0);
+    const toe = suit.group.getObjectByName('toe' + e.side)!;
+    toe.updateWorldMatrix(true, false);
+    const m = toe.matrixWorld.elements;
+    expect(Math.hypot(e.at.x - m[12], e.at.z - m[14])).toBeLessThan(.08);
+    events.push({ side: e.side, t: r.fight.time });
+  });
+  const start = r.fight.time;
+  for (let i = 0; i < 210; i++) {
+    r.ring.tick();
+    crew.tick();
+    if (i % 2) suit.draw(1 / 30, r.hero.pos);
+  }
+  expect(events.length).toBeGreaterThan(2);
+  expect(new Set(events.map(e => e.side))).toEqual(new Set(['L', 'R']));
+  for (let i = 1; i < events.length; i++) expect(events[i].t - events[i - 1].t).toBeGreaterThan(.12);
+  expect(events.at(-1)!.t - start).toBeLessThan(1.9);
+});
+
 it('the car carries its water under cover and after the opening shower', async () => {
   const r = await roof(), { deck } = r, at = deck.point(0, .5);
   const air = { now: 0, wet: .61, dry: () => true, begins() {} };

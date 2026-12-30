@@ -6,7 +6,7 @@
 import * as THREE from 'three/webgpu';
 import type { Beat, Cue, Game, Playing } from '../../pages/one/types';
 import type { Vec } from '../core/hook';
-import { toCar } from '../core/rides';
+import { fromCar, toCar, type Pose } from '../core/rides';
 import type { GangRole } from '../hero/gang';
 import { LINES, Rail, type Roof } from '../kit/lines';
 import { M } from '../metrics';
@@ -125,7 +125,7 @@ function touchdown(f: Foe, speed: number): void {
 function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: Grip) => void, post?: Post): OwnKind {
   return { ...kind, mind: (f, b) => {
     const own = whole(kind.mind(f, b)), { move, blow: hurt, fight, land } = own;
-    let t = 0, on = false, was: Vec | null = null, ready = 0;
+    let t = 0, on = false, was: Vec | null = null, panel: Pose | undefined, ready = 0;
     own.fight = () => post?.moves(f, b) || fight?.() || false;
     own.land = fall => {
       if (on && f.line && !f.line.held && fall > .35) touchdown(f, -f.vel.y);
@@ -163,7 +163,11 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
         f.vel.x = f.vel.y = f.vel.z = 0;
         first?.(b); there(f); return false;
       }
-      const from = was ?? at.p; b.put(at.p); was = at.p;
+      // A step against a moving car still covers a full stride. Compare
+      // the previous print on this panel, never one left on the pylon.
+      const now = at.walks && at.landsIn === undefined && f.nav instanceof Deck && f.nav.on(at.p, false, .3) ? f.nav.pose : undefined;
+      const from = now && panel && now !== panel && was ? fromCar(now, toCar(panel, was)) : was ?? at.p;
+      b.put(at.p); was = at.p; panel = now;
       if (at.landsIn !== undefined) f.vel.y = (at.p.y - from.y) / DT;
       // (he strides as fast as he goes, and has his face to where he goes)
       f.vel.x = at.rides ? 0 : (at.p.x - from.x) / DT; f.vel.z = at.rides ? 0 : (at.p.z - from.z) / DT;
@@ -292,6 +296,29 @@ function guard(game: Game, deck: Deck, at: Vec, own: OwnKind): Foe { const f = g
  *  A fighter still has exclusive use of his body until he is gone. */
 const stock = new WeakMap<THREE.Scene, Map<GangRole, FoeBody[]>>();
 const stockOf = ({ scene }: Game, role: GangRole): FoeBody[] => { let all = stock.get(scene); if (!all) stock.set(scene, all = new Map()); let of = all.get(role); if (!of) all.set(role, of = []); return of; };
+/** His own stride across a sheet. A landing, the plank and a man
+ *  hanging on a line have separate contacts. */
+function steps(f: Foe, body: FoeBody): () => void {
+  let planted = 3, ready = f.fight.time + .12;
+  return () => {
+    const { L, R } = body.body.anim.feet;
+    const mask = (L.planted ? 1 : 0) | (R.planted ? 2 : 0);
+    const changed = mask & ~planted;
+    planted = mask;
+    if (!f.grounded || f.line?.held || !f.alive) {
+      ready = f.fight.time + .15;
+      return;
+    }
+    if (!changed || f.fight.time < ready || !(f.nav instanceof Deck)) return;
+    const speed = Math.hypot(body.st.vel.x, body.st.vel.z);
+    if (speed < .7) return;
+    const side = changed === 1 ? 'L' : changed === 2 ? 'R' : L.y < R.y ? 'L' : 'R';
+    const at = f.nav.surface(side === 'L' ? L : R);
+    if (!at) return;
+    ready = f.fight.time + .145;
+    f.fight.emit({ type: 'deck_step', foe: f, at, side, speed, wet: surfaceWater(at, f.nav) });
+  };
+}
 /** a guard in his own clothes instead of the plain body */
 export function dressed(game: Game, f: Foe, role: GangRole): FoeBody {
   const all = stockOf(game, role), free = all.find((b) => b.foe.gone && b.foe.kind.id === f.kind.id), body = free?.takes(f) ?? new FoeBody(f, 'npc', role);
@@ -299,7 +326,8 @@ export function dressed(game: Game, f: Foe, role: GangRole): FoeBody {
   if (role === BAND) bleeds(body);
   // (a frame of his own round it: the page takes the last man's out of the picture when it notices that he has gone, and that may be after this)
   const frame = new THREE.Group(); body.body.group.scale.setScalar(1); frame.add(body.body.group);
-  game.wears(f, { group: frame, draw: (dt, him) => body.draw(dt, him, '') });
+  const plant = steps(f, body);
+  game.wears(f, { group: frame, draw: (dt, him) => { body.draw(dt, him, ''); if (dt > 0) plant(); } });
   return body;
 }
 /** The second man of the ten: the first cut he takes goes across the hand with the red wool band. Somebody will know him by it later */

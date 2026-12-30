@@ -109,4 +109,6 @@ export type FightEvent =
   | { type: 'mask_crack'; at: Vec; foe: Foe }
   /** A pair of boots on the car roof. Downward speed in m/s at contact. */
   | { type: 'deck_impact'; at: Vec; foe: Foe; speed: number; wet: number }
+  /** An individual sole taking weight on the steel. Speed along the panel in m/s. */
+  | { type: 'deck_step'; at: Vec; foe: Foe; speed: number; wet: number; side: 'L' | 'R' }
   | { type: 'drop_strike'; at: Vec; height: number; hits: number };

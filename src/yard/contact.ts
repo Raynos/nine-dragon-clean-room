@@ -34,6 +34,12 @@ export class Contact {
     fight.on((e) => {
       const me = hero.pos;
       switch (e.type) {
+        case 'deck_step':
+          if (e.wet > 0 && e.foe.nav instanceof Deck) {
+            const strength = Math.min(.39, .09 + e.speed * .053);
+            bits.splash(e.at, e.foe.facing, strength * e.wet, e.foe.nav, e.side);
+          }
+          break;
         case 'deck_impact':
           if (e.wet > 0 && e.foe.nav instanceof Deck) {
             bits.splash(e.at, e.foe.facing, e.wet * Math.min(1, e.speed / 21), e.foe.nav);

@@ -48,6 +48,23 @@ it('sounds a heavier roof strike for the drop than for a vault, then water from 
   expect(heard[1].opts.pitch!).toBeLessThan(heard[0].opts.pitch!);
 });
 
+it('locates a guard’s approach on each heel without letting a squad mask a warning', async () => {
+  const { r, heard, guard } = await stage();
+  const foot = (side: 'L' | 'R', speed: number, wet: number) => {
+    const at = { ...guard.pos, x: side === 'L' ? 2.2 : 1.8 };
+    r.fight.emit({ type: 'deck_step', at, speed, wet, foe: guard, side });
+    at.x += 3;
+  };
+  foot('L', 2, 0);
+  foot('R', 4, 1);
+  r.run(.2);
+  foot('R', 4, .73);
+  expect(heard.map(h => h.id)).toEqual(['step_metal', 'step_metal', 'step_wet']);
+  expect(heard.map(h => h.opts.pos?.x)).toEqual([2.2, 1.8, 1.8]);
+  expect(heard[0].opts.volume!).toBeLessThan(heard[1].opts.volume!);
+  expect(heard[1].opts.delay ?? 0).toBe(0);
+});
+
 it('lets a human fall with cloth and equipment while a machine spins down', async () => {
   const { r, heard, guard, drone } = await stage();
   const down = (foe: typeof guard, cause: 'hero' | 'gave_up' | 'lost') =>

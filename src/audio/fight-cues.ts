@@ -40,6 +40,7 @@ export interface Speaker { play(id: SfxId, opts?: PlayOpts): void }
 /** Call once for a fight. All sounds come from its events, so a bot's fight and a replay sound the same. */
 export function fightCues(fight: Fight, out: Speaker): void {
   const next = new Map<SfxId, number>();
+  let nextBoot = 0;
   const warn = (id: SfxId, pos: Vec3, heavy = false) => {
     const t = Math.max(fight.time, next.get(id) ?? 0);
     next.set(id, t + APART);
@@ -50,6 +51,18 @@ export function fightCues(fight: Fight, out: Speaker): void {
   fight.on((e) => {
     switch (e.type) {
       // ---- the foes
+      case 'deck_step': {
+        // Coincident treads are one sound. Never queue a late footstep
+        // behind a warning or the impact of a blade.
+        if (fight.time < nextBoot) break;
+        nextBoot = fight.time + .072;
+        const pace = Math.min(1, e.speed / 5);
+        const pitch = .82 + (e.foe.id % 5) * .034 + (e.side === 'L' ? .03 : -.03);
+        const volume = (.17 + .35 * pace) * (e.foe.waits ? .62 : 1);
+        at('step_metal', e.at, { pitch, volume, spread: .64 });
+        if (e.wet > 0) at('step_wet', e.at, { pitch, volume: volume * e.wet * .73, delay: .014 });
+        break;
+      }
       case 'deck_impact': {
         const force = Math.min(1, e.speed / 21);
         at('deck_strike', e.at, { volume: .21 + .94 * force, pitch: 1.17 - .25 * force });
