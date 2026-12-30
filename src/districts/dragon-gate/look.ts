@@ -1,5 +1,7 @@
 // The square's look for the city (src/zone/city/district.ts): fetched when he is within 90 m of it. What is drawn and what is solid is in shapes.ts. The furniture of the home on the roof is in rooms.ts.
 import { gateAt } from '../../zone/neighbourhood/dragon-gate/day';
+import { describeScene } from '../../photos/subject';
+import { bothInView } from './birds';
 import { onShow } from '../../zone/neighbourhood/dragon-gate/show';
 import { Group, Mesh, Texture } from 'three/webgpu';
 import { clothMaterial, clothSheet } from '../../look/green/leaf-material';
@@ -116,6 +118,12 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
         caught: silk => { school.part(); sky.flow.caught(silk); },
         both: swallows,
       });
+      const forget = describeScene(game.fight, camera => {
+        const p = camera.position;
+        const both = bothInView(sky.flow, camera,
+          (d, far) => !!game.fight.phys.cast(p.x,p.y,p.z,d.x,d.y,d.z,far));
+        return both ? 'swallows' : undefined;
+      });
       const lower = onShow(game.scene, {
         swallows,
         get lamp() {
@@ -153,7 +161,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           square.tick(game, dt);
           gate.tick(dt,game.hero.pos,ring);
         },
-        draw() { dance.draw(); }, stop() { silk.end(); flight = undefined; hero = sounds = passing = rattle = shake = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); leave(); },
+        draw() { dance.draw(); }, stop() { silk.end(); flight = undefined; hero = sounds = passing = rattle = shake = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; forget(); lower(); dance.stop(); stop(); leave(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers, ...gate.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE, cover: shade?.cover }) },

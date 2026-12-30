@@ -4,6 +4,7 @@ import type { Input } from '../core/input';
 import { keyName, type Keys } from '../core/keys';
 import { press, type Device } from '../core/sheet';
 import { EXPOSURES } from './album';
+import { subjectOf } from './subject';
 import { CameraBack, type Print } from './expose';
 import { Finder } from './finder';
 import { notice } from './notice';
@@ -118,7 +119,7 @@ export class StreetCamera {
   draw(fight: Fight, view: PerspectiveCamera, snap: boolean, place: string): void {
     let clicked = false;
     if (snap && performance.now() - this.at >= 340) {
-      const job = this.back.expose(this.canvas,place);
+      const job = this.back.expose(this.canvas,place,subjectOf(fight,view));
       if (job) {
         clicked = true;
         this.at = performance.now();

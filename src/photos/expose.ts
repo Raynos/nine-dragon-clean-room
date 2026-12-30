@@ -11,13 +11,13 @@ export function filename(p: Photograph): string {
 
 // Request the snapshot before returning to the compositor. The browser owns
 // the pixel copy. Only the encoded Blob survives, with no HUD or page text.
-async function develop(source: Canvas, place: string, roll: Album): Promise<Print> {
+async function develop(source: Canvas, place: string, roll: Album, subject?: Photograph['subject']): Promise<Print> {
   try {
     const { width, height } = source, taken = Date.now();
     const id = taken.toString(36) + '-' + Math.random().toString(36).slice(2);
     const blob = await new Promise<Blob | null>(ok => source.toBlob(ok,'image/jpeg',.96));
     if (blob?.size) {
-      const photo = { width,height,taken,id,place,blob };
+      const photo = { width,height,taken,id,place,blob, ...(subject && {subject}) };
       const status = await roll.keep(photo);
       return status === 'full' ? { status } : { status,photo };
     }
@@ -29,9 +29,9 @@ export class CameraBack {
   private readonly working = new Set<Promise<Print>>();
   constructor(readonly store: Album = album) {}
 
-  expose(source: Canvas, place: string): Promise<Print> | null {
+  expose(source: Canvas, place: string, subject?: Photograph['subject']): Promise<Print> | null {
     if (this.working.size >= 2) return null;
-    const job = develop(source,place,this.store);
+    const job = develop(source,place,this.store,subject);
     this.working.add(job);
     void job.then(() => this.working.delete(job));
     return job;

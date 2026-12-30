@@ -1,5 +1,7 @@
 // A roll stays on this device, separate from progress and multiplayer.
 // A full roll must never evict a photograph the player chose to keep.
+import type { Subject } from './subject';
+
 export const EXPOSURES = 12;
 export interface Photograph {
   readonly id: string;
@@ -8,6 +10,7 @@ export interface Photograph {
   readonly width: number;
   readonly height: number;
   readonly blob: Blob;
+  readonly subject?: Subject;
 }
 export type Receipt = 'kept' | 'session' | 'full';
 
