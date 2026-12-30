@@ -16,6 +16,19 @@ it('goes on at the beat that was kept, or at the earlier one that this names', (
   const log: string[] = [], parts = [beat('a', log), beat('b', log), beat('c', log, 1, { back: 'b' })];
   expect(new Beats(parts, { at: 'b' }).beat).toBe('b'); expect(new Beats(parts, { at: 'c' }).beat).toBe('b'); expect(new Beats(parts, { at: 'gone' }).beat).toBe('a');
 });
+it('holds a continuous camera through an async handover without showing the hero or black for one frame', async () => {
+  const lens = { eye: { x: .62, y: 1.6, z: 3.05 }, look: { yaw: .5, pitch: -.2 }, fov: 44, hero: false };
+  const b = new Beats([beat('boarding', [], 1, {}, { lens: () => lens }),
+    { id: 'bucket', holdLens: true, start: async () => ({ tick: () => 'done', stop() {} }) }]);
+  expect(b.playing.lens?.(0)).toBe(lens);
+  b.playing.tick(.016);
+  expect(b.playing.lens?.(0)).toBe(lens);
+  expect(b.playing.black).toBeUndefined();
+  await null;
+  expect(b.playing.lens?.(0) ?? null).toBeNull();
+  b.playing.stop();
+});
+
 it('has the hands, the lens and the buttons of the beat that is on, and nobody has them while the next one is made', async () => {
   let ready = (_: Playing): void => undefined; const log: string[] = [], lens = { eye: { x: 1, y: 2, z: 3 }, look: { yaw: 0, pitch: 0 }, fov: 40 };
   const b = new Beats([beat('a', log, 1, {}, { hands: 'walk', lens: () => lens }), { id: 'b', start: () => new Promise<Playing>((r) => { ready = r; }) }]);
