@@ -13,7 +13,11 @@ const sources = ['src', 'pages'].flatMap((d) => (readdirSync(d, { recursive: tru
 describe('him, heard', () => {
   it('on every page that draws him in a fight, or it is written here why not', () => {
     const makers = sources.filter((s) => /new HeroBody\(/.test(s.text)), without = makers.filter((s) => !/HisSounds/.test(s.text)).map((s) => s.f);
-    expect(makers.length).toBeGreaterThan(1);
+    // The single game must actually construct and advance its sound, even
+    // after the last separate fight test page has gone.
+    const game = makers.find(s => s.f === 'pages/one/game.ts');
+    expect(game?.text).toMatch(/this\.sounds\s*=\s*new HisSounds\(this\.hero,\s*told\.audio/);
+    expect(game?.text).toMatch(/this\.sounds\.update\(/);
     expect(without.filter((f) => !SILENT[f])).toEqual([]);
   });
   it('and nobody new runs his steps by hand', () => {
