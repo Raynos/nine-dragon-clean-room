@@ -212,6 +212,39 @@ it.each(['coast', 'dive', 'stop'])('signals the player and the square once along
   d.remove();
 });
 
+it('keeps him over the rail in portrait when the arm trails the turn, without steering his controls', async () => {
+  const { d, h } = await opening(-10.3, 118.3);
+  const hero = Object.assign(h, { people: [] });
+  const cam = new SpringCamera(h.place.phys), aspect = 390 / 844;
+  for (let i = 0; i < 60; i++) cam.update(1 / 30, h.pos, aspect);
+  const game = { hero, cam, hand: d.pad, camera: { aspect } } as unknown as Game;
+  let ride!: Playing;
+  expect(rideWind({ game, plays: p => { ride = p; return true; } })).toBe(true);
+  // The arm traveling round the lookout at 20 Hz. Eye x,z / shoulder x,z
+  // / yaw from the unassisted lens. The camera's look is new each draw.
+  const frames = [
+    [19, -9.22, 122.95, -8.61, 117.79, -.328],
+    [31, -8.18, 122.94, -6.91, 117.26, -.55],
+    [36, -7.72, 122.72, -6.01, 116.96, -.68],
+    [47, -7.15, 121.85, -4.61, 116.45, -.88],
+    [56, -6.79, 121.08, -3.69, 116.10, -.98],
+  ];
+  let tick = 0;
+  for (const [when, x, z, hx, hz, yaw] of frames) {
+    while (tick < when) { d.tick(); ride.tick(M.tick); tick++; }
+    cam.look.yaw = yaw;
+    Object.assign(cam.eye, { x, z });
+    Object.assign(cam.hub, { x: hx, z: hz });
+    const control = cam.yaw;
+    ride.draw?.(.05, 0);
+    const error = cam.look.yaw - Math.atan2(x - hx, z - hz);
+    expect(Math.abs(Math.tan(error)) / (aspect * Math.tan(74 * Math.PI / 360))).toBeLessThan(.58);
+    expect(cam.yaw).toBe(control);
+  }
+  ride.stop();
+  d.remove();
+});
+
 it.each([1.6, 390 / 844])('keeps the chest in frame through the bottom turn at aspect %f', async aspect => {
   for (const stride of [2, 1, 3]) for (const delay of [23, 36, 42]) {
     const { d, h } = await opening();

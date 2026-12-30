@@ -14,7 +14,7 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
   const { hero, cam } = game;
   if (!holdsWind(hero, true)) return false;
   const wind = new LanternWind(hero, game.hand);
-  let skip = false, aimed = false;
+  let skip = false, aimed = false, pan = 0;
   let rise = false, pull = false, back = false;
   const shot = { boom: 1, rise: 0, tilt: 0, vista: false };
   const out = angDiff(-1.09, cam.yaw);
@@ -54,6 +54,21 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
         cam.leads(clamp(by, -1.93 * dt, 1.93 * dt));
       }
       return 'on';
+    },
+    draw(dt) {
+      // The sprung arm can still be rounding the post as the camera
+      // turns. Frame the hub from the actual eye. Keep the turn used
+      // for walking and the arm's collision response independent.
+      if (wind.age > 2.5 || game.camera.aspect >= 1) return;
+      const { eye, hub, look } = cam;
+      if (aimed || cam.handsOff < .16) pan *= Math.exp(-dt * 14);
+      else {
+        const x = eye.x - hub.x, z = eye.z - hub.z;
+        const weight = smooth(.02, .31, wind.age) * smooth(2.5, 1.3, wind.age)
+          * smooth(1, .5, game.camera.aspect) * smooth(.8, 3, Math.hypot(x, z));
+        pan = .79 * weight * clamp(angDiff(look.yaw, Math.atan2(x, z)), -.67, .67);
+      }
+      look.yaw += pan;
     },
     get prompt() {
       if (wind.diving) return { press: 'jump' as const, text: 'Catch the wind' };
