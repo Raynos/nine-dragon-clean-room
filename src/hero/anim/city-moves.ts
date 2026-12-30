@@ -15,7 +15,7 @@ const CYCLES = 1.3;
 /** Travel from one plant to the next by the same foot, in body-scale metres. */
 const VERTICAL = 1.52, LATERAL = 3;
 /** how fast each has him, and lets him go (1/s) */
-const IN = { wallrun: 22, hang: 20, mantle: 26, airdash: 30, swim: 7 } as const, OUT = { wallrun: 14, hang: 16, mantle: 14, airdash: 12, swim: 6 } as const;
+const IN = { wallrun: 52, hang: 20, mantle: 26, airdash: 30, swim: 7 } as const, OUT = { wallrun: 14, hang: 16, mantle: 14, airdash: 12, swim: 6 } as const;
 type Mode = keyof typeof IN;
 const MODES = Object.keys(IN) as Mode[];
 
@@ -59,7 +59,9 @@ export class CityMoves {
       this.gap = clamp(st.wall.gap ?? .37, .27, .7);
       this.grade = clamp(st.vel.y / Math.max(4, Math.hypot(st.vel.x, st.vel.z)), -.42, .42);
       const d = this.up ? y - a.y : (x - a.x) * sin + (z - a.z) * cos;
-      if (!this.running) this.stride = this.side < 0 ? .875 : .375;
+      // Bring the near boot down first, leaving the last eighth of the
+      // cycle to reach the wall. Straight up, lift the knee higher first.
+      if (!this.running) this.stride = this.up ? .68 : this.side > 0 ? .875 : .375;
       else this.stride += Math.max(0, d) / (this.s * (this.up ? VERTICAL : LATERAL));
       this.running = true;
       a.set(x, y, z);

@@ -226,7 +226,7 @@ it.each([[0, 1], [0, 2], [-1, 1], [1, 1], [-1, 2], [1, 2]])('plants both boots o
     h.pad.press('jump');
     const { body } = drawn;
     const boots = (['toeL', 'toeR'] as const).map(id => ({
-      bone: body.bones[body.rig.id[id]], last: [0, 0, 0], still: 0, best: 0, gap: Infinity,
+      bone: body.bones[body.rig.id[id]], last: [0, 0, 0], still: 0, best: 0, gap: Infinity, lands: Infinity,
     }));
     let seen = 0;
     for (let i = 0; i < 80; i += ticks) {
@@ -237,6 +237,7 @@ it.each([[0, 1], [0, 2], [-1, 1], [1, 1], [-1, 2], [1, 2]])('plants both boots o
         const [x, y, z] = a.bone.matrixWorld.elements.slice(12);
         const d = Math.hypot(x - a.last[0]!, y - a.last[1]!, z - a.last[2]!);
         a.last = [x, y, z];
+        if (z + 4 < .085) a.lands = Math.min(a.lands, seen);
         if (seen < 8) continue; // blending in from the jump
         // The ball joint lies inside the boot. There is about 6 cm of
         // leather and sole between this joint and the contact patch.
@@ -245,7 +246,11 @@ it.each([[0, 1], [0, 2], [-1, 1], [1, 1], [-1, 2], [1, 2]])('plants both boots o
         a.best = Math.max(a.best, a.still);
       }
     }
-    const got = JSON.stringify(boots.map(b => [b.best, b.gap]));
+    const got = JSON.stringify(boots.map(b => [b.best, b.gap, b.lands]));
+    // The boot beside the wall must take weight before he has gone a
+    // metre along it. A short run often ends before the other foot lands.
+    const first = side ? boots[side > 0 ? 0 : 1].lands : Math.min(boots[0].lands, boots[1].lands);
+    expect(first, got).toBeLessThanOrEqual(7);
     for (const a of boots) {
       expect(a.best, got).toBeGreaterThanOrEqual(4);
       expect(a.gap, got).toBeGreaterThan(.025);

@@ -699,7 +699,10 @@ export class Animator {
       this.actT = a ? a.t : 0; this.blowT = b ? b.t : Infinity;
       const cut = this.blow && !this.blow.out ? this.blow.name + this.cut : '', did = `${m} ${m === 'dodge' ? speed > 3 : st.grounded || stiff ? '' : 'up'} ${m === 'down' ? this.downWay : ''} ${act ? act.name + this.acts : ''} ${cut} ${b ? this.hits : ''}`;
       // (a blow of his own and one that lands on him are quick; anything else has a little longer)
-      if (did !== this.did) this.flow.begin(cut && !this.did.includes(cut) ? BLEND.in : b && this.hits !== this.hit ? BLEND.hurt : BLEND.over);
+      // The ordinary carry out of a jump lasts longer than a wall step.
+      // Give the first boot half that time to meet the wall.
+      if (did !== this.did) this.flow.begin(cut && !this.did.includes(cut) ? BLEND.in
+        : b && this.hits !== this.hit ? BLEND.hurt : m === 'wallrun' ? BLEND.over * .5 : BLEND.over);
       this.did = did; this.hit = this.hits;
     }
 
