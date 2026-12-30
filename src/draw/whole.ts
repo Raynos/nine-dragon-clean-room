@@ -9,6 +9,7 @@
 //
 // All pieces must have the same attributes and an index. They stand where they are: none has a matrix.
 import * as THREE from 'three/webgpu';
+import { Indexed } from './indexed';
 import { empties } from './uploaded';
 
 export interface Room { vertices: number; indices: number }
@@ -33,7 +34,7 @@ interface Inside {
 }
 
 /** three's own, but for how it picks what is drawn (three 0.187: nodes/accessors/Batch.js calls it, WebGPUBackend.js reads what it leaves) */
-export class Joined extends THREE.BatchedMesh {
+export class Joined extends Indexed {
   /** as they lie in the buffers */ readonly slots: Slot[] = [];
   _updateDrawParameters(camera: THREE.Camera): void {
     const me = this as unknown as Inside, starts = me._mergedDrawStarts, counts = me._mergedDrawCounts; let n = 0, end = -1, skipped = 0;

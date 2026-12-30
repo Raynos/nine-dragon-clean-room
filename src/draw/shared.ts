@@ -14,6 +14,7 @@
 // again. So a hole is kept, and given to the next piece that fits in it. When none fits and the buffers are full, another
 // set of buffers is opened, and never a big copy made in the middle of a frame.
 import * as THREE from 'three/webgpu';
+import { Indexed } from './indexed';
 import { oneBuild } from './one-build';
 
 export interface SharedOptions {
@@ -193,7 +194,7 @@ export class SharedMeshes {
     return best;
   }
   private open(vertices: number, indices: number): Set {
-    const { o } = this, most = { ...this.most, ...o.opens?.() }, mesh = new THREE.BatchedMesh(most.pieces, Math.max(most.vertices, vertices), Math.max(most.indices, indices), this.material);
+    const { o } = this, most = { ...this.most, ...o.opens?.() }, mesh = new Indexed(most.pieces, Math.max(most.vertices, vertices), Math.max(most.indices, indices), this.material);
     mesh.name = `${this.group.name} ${this.sets.length + 1}`;
     mesh.castShadow = mesh.receiveShadow = o.shadow ?? false;
     if (mesh.castShadow) separateShadow(mesh);
