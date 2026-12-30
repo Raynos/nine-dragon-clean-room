@@ -1,10 +1,27 @@
 // An arrow at the edge of a phone's picture lies on none of the buttons, and not on the stick: it lay on the blade, upright (23 December 2026).
 import { expect, it } from 'vitest';
-import { besideTasks, farAt, offTasks, offThumbs, pointerBox, underSaid } from '../../src/mmo/hud/over';
+import { aboveControls, besideTasks, farAt, offTasks, offThumbs, pointerBox, underSaid } from '../../src/mmo/hud/over';
 import { onThumbs } from '../../src/mmo/hud/signs';
 import { thumbLayout } from '../../src/ui/thumbs';
 
 const safe = { top: 0, right: 0, bottom: 0, left: 0 }, EDGE = 26, TOP = 118, LOW = 92;
+
+it('lifts the projected 27 m marker over the active discs as he rounds the turn to the cable car', () => {
+  for (const left of [false,true]) {
+    const { buttons } = thumbLayout(402,874,safe,left);
+    const controls = [buttons.grapple,buttons.attack,buttons.jump,buttons.dodge,buttons.parry].map(d =>
+      ({left:d.x-d.r,right:d.x+d.r,top:d.y-d.r,bottom:d.y+d.r}));
+    for (const [px,y] of [[372.1,789],[320.6,796.1]] as const) {
+      const x = left ? 402-px : px, marker = pointerBox(x,y,'27 m',402);
+      const dy = aboveControls(marker,controls,()=>false);
+      expect(dy).toBeLessThan(0);
+      expect(marker.foot+dy).toBeLessThan(buttons.grapple.y-buttons.grapple.r);
+      expect(aboveControls(marker,[],()=>false)).toBe(0);
+      expect(aboveControls(pointerBox(x,410,'23 m',402),controls,()=>false)).toBe(0);
+      expect(aboveControls(marker,controls,()=>true)).toBe(0);
+    }
+  }
+});
 for (const [w, h] of [[390, 844], [375, 667], [844, 390], [667, 375]] as const) for (const left of [false, true]) it(`stays off both thumbs, ${w}x${h}${left ? ', left hand' : ''}`, () => {
   const { buttons, rest } = thumbLayout(w, h, safe, left), cx = w / 2, cy = (TOP + h - LOW) / 2, on: string[] = [];
   for (let a = 0; a < 360; a += 3) {

@@ -35,6 +35,22 @@ export function pointerBox(x: number, y: number, text: string, w: number): Box {
   const left = Math.min(x-20,centre-half), right = Math.max(x+20,centre+half);
   return { x:(left+right)/2, foot:y+BELOW, half:(right-left)/2, high:ABOVE+BELOW };
 }
+const onControl = (b: Box, controls: readonly Frame[]): boolean => controls.some(r =>
+  b.foot-b.high < r.bottom+6 && b.foot > r.top-6 && b.x+b.half > r.left-6 && b.x-b.half < r.right+6);
+/** A visible destination can sweep across the controls as it enters the
+ * picture. Find the first free position above the discs in that column. */
+export function aboveControls(b: Box, controls: readonly Frame[], blocked: (b: Box) => boolean): number {
+  if (!onControl(b,controls)) return 0;
+  let best = -Infinity;
+  for (const r of controls) {
+    if (b.x+b.half <= r.left-6 || b.x-b.half >= r.right+6) continue;
+    const foot = r.top-7, dy = foot-b.foot;
+    if (dy>=0 || dy<=best || foot-b.high<6) continue;
+    const at = { ...b, foot };
+    if (!onControl(at,controls) && !blocked(at)) best = dy;
+  }
+  return Number.isFinite(best) ? best : 0;
+}
 /** When a hand spans the centre, the outward slide can put the arrow beyond
  * the edge even though farAt has brought its metres back into the picture. */
 export const onGlass = (x: number, w: number, h: number): number =>
@@ -76,8 +92,9 @@ interface Number { el: HTMLElement; at: Vec; t: number; dx: number; up: number }
 export class Over {
   /** Visible destinations in the current picture. Labels use these same coordinates. */
   readonly goals: Box[] = [];
+  private readonly controls: Frame[] = [];
   obstructsName(b: Box): boolean {
-    return this.covered(b.x,b.foot,b.half,b.high) || this.said.some(r =>
+    return onControl(b,this.controls) || this.covered(b.x,b.foot,b.half,b.high) || this.said.some(r =>
       b.foot-b.high < r.bottom && b.foot > r.top && b.x+b.half > r.left && b.x-b.half < r.right);
   }
   /** the signs that say what to press: nothing of the screen lies over them */ readonly front = h('div', 'mmo-front');
@@ -126,6 +143,7 @@ export class Over {
           if (y === null) return;
           s.y = y;
         }
+        if (this.controls.length) s.y += aboveControls(pointerBox(s.x,s.y,text,innerWidth),this.controls,b=>this.obstructsName(b));
       } else if (s.out) s.y = underSaid(s.x, s.y, this.said);
       if ((!s.out && !always) || all.length >= POINTERS || all.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < 46)) return;
       if (cls.startsWith('goal')) this.goals.push(pointerBox(s.x,s.y,text,innerWidth));
@@ -186,6 +204,17 @@ export class Over {
     this.dt = dt; const asks = this.asks(), is = `${innerWidth}x${innerHeight}|${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`;
     if ((this.framed -= dt) <= 0 || is !== this.asked) {
       this.framed = 0.15; this.asked = is;
+      // Use only the active discs. On short phones a spare weapon button
+      // could otherwise reserve the only free line for a street conversation.
+      this.controls.length = 0;
+      const touch = document.getElementById('touch');
+      if (touch && document.body.classList.contains('touch')) {
+        for (const e of touch.querySelectorAll<HTMLElement>('.button, .ring:not(.far)')) {
+          if (e.style.display==='none') continue;
+          const r = e.getBoundingClientRect();
+          if (r.width) this.controls.push(r);
+        }
+      }
       const box = document.querySelector('.mmo-track')?.getBoundingClientRect(); this.tasks = box && box.height > 4 ? box : null;
       this.title = document.querySelector('.mmo-toast.on')?.getBoundingClientRect() ?? null;
       this.said = [...document.querySelectorAll('.caption.on, .hint-box:not([hidden]), .mmo-log .reply')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);

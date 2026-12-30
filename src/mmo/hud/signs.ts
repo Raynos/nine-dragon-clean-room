@@ -143,7 +143,6 @@ export class Signs {
   readonly root = h('div', 'mmo-signs'); private readonly all = new Map<string, Sign>(); private readonly v = new Vector3();
   /** what a passer-by says, over their head */ private readonly line = h('div', 'mmo-spoken'); private words = ''; private wide = 0; private asks = 0; private box: { left: number; bottom: number } | null = null;
   private tall = 0; private width = 0; private height = 0;
-  private readonly controls: Box[] = [];
   constructor() { this.line.setAttribute('role', 'status'); this.root.append(this.line); }
   clear(): void { this.line.classList.remove('on'); for (const s of this.all.values()) s.el.remove(); this.all.clear(); }
   private speaks(dt: number, { camera, fight }: Seen, { spoken: s }: Mmo, goals: readonly Box[], blocked: (b: Box) => boolean): void {
@@ -158,23 +157,12 @@ export class Signs {
       this.wide = line.offsetWidth / 2 + 10; this.tall = line.offsetHeight;
       const b = document.querySelector('.mmo-track')?.getBoundingClientRect();
       this.box = b?.height ? b : null;
-      // On a short phone the spare weapon disc would occupy the only
-      // free line, even on the walk to the cable car before he has a bow.
-      this.controls.length = 0;
-      if (document.body.classList.contains('touch')) {
-        for (const e of document.querySelectorAll<HTMLElement>('#touch .button, #touch .ring:not(.far)')) {
-          if (e.style.display==='none') continue;
-          const r = e.getBoundingClientRect();
-          if (r.width) this.controls.push({x:r.left+r.width/2,half:r.width/2,foot:r.bottom,high:r.height});
-        }
-      }
     }
     const head = (v.x*0.5+0.5)*this.width, centre = Math.max(this.wide,Math.min(this.width-this.wide,head));
     const half = this.wide-10, high = this.tall;
     const foot = lower(centre,Math.max(high+8,(0.5-v.y*0.5)*this.height-8),half,high,this.box);
     const placed = clearSpeech({x:centre,foot,half,high},goals,b =>
-      b.x-b.half<10 || b.x+b.half>this.width-10 || b.foot>this.height-10 || b.foot-b.high<8 ||
-      blocked(b) || this.controls.some(d=>touch(b,d,6)));
+      b.x-b.half<10 || b.x+b.half>this.width-10 || b.foot>this.height-10 || b.foot-b.high<8 || blocked(b));
     const most = half-18;
     line.style.setProperty('--tail', `${Math.max(-most, Math.min(most, head - placed.x)).toFixed(0)}px`);
     line.style.transform = `translate(-50%, -100%) translate(${placed.x.toFixed(1)}px, ${placed.foot.toFixed(1)}px)`;
