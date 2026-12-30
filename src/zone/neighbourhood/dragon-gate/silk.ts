@@ -29,6 +29,9 @@ export interface KitePose {
   tail: readonly Vec[];
   held: boolean;
   home: boolean;
+  /** A folded parcel carried at the waist or being pulled up by the stallholder. */
+  pleat?: number;
+  cord?: readonly Vec[];
 }
 
 export interface Keeper {

@@ -6,7 +6,7 @@ import { normals } from './wash';
 type P = [number, number, number];
 const { sin, cos, PI } = Math;
 export const SLIPS = [2, 4, 6, 8];
-export const LINKS = 9;
+export const LINKS = 9, STRING = 5;
 
 export function cutKites(phone: boolean) {
   const g = new THREE.BufferGeometry();
@@ -100,6 +100,8 @@ export function cutKites(phone: boolean) {
   for (let k = 0; k < SLIPS.length; k++) {
     grid(4, 2, (i, j) => pt([0, 0, 0], 528 + k * 120 + j * 48, 766 + 58 * i, i ? 1 : .73, .87));
   }
+  const cord = p.length / 3;
+  grid(STRING, 1, (i, j) => pt([0, 0, 0], 21 + 19 * i, 957, .8 + .2 * j, 0));
   const n = p.length / 3, xyz = new Float32Array(2 * p.length), lit = new Float32Array(xyz.length);
   const pos = new THREE.BufferAttribute(xyz, 3), normal = new THREE.BufferAttribute(lit, 3);
   pos.setUsage(THREE.DynamicDrawUsage);
@@ -119,5 +121,5 @@ export function cutKites(phone: boolean) {
     if (live & 2) normals(b, faces, right);
     normal.needsUpdate = pos.needsUpdate = true;
   };
-  return { g, pos, free, relight, model: new Float32Array(p), points: n, indices: index.length };
+  return { g, pos, free, cord, relight, model: new Float32Array(p), points: n, indices: index.length };
 }

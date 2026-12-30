@@ -7,7 +7,7 @@ import type { KitePose } from '../../zone/neighbourhood/dragon-gate/silk';
 import { bumpNormal } from '../../look/surface';
 import { abs, attribute, dot, float, fract, max, mix, normalView, smoothstep, texture, uv, vec3 } from '../../look/tsl';
 import { kiteInk } from './kite-ink';
-import { cutKites, LINKS, SLIPS } from './kite-paper';
+import { cutKites, LINKS, SLIPS, STRING } from './kite-paper';
 
 const { sin, cos } = Math;
 const ORIGIN = new THREE.Vector3(-5, 250, 114);
@@ -80,6 +80,7 @@ export class Kites {
       const slot = p.silk === 'red' ? 0 : 1;
       live |= 1 << slot;
       ball.expandByPoint(at);
+      if (p.cord) for (const v of p.cord) ball.expandByPoint(this.edge.copy(v).sub(ORIGIN));
       for (const knot of p.tail) ball.expandByPoint(this.edge.copy(knot).sub(ORIGIN));
       this.bird(p, slot * cut.points, eye);
     }
@@ -93,6 +94,7 @@ export class Kites {
   private bird(p: KitePose, start: number, eye: Vec): void {
     const { normal: n, up, right, size, phase } = p;
     const { model, free, pos } = this.cut, at = this.here;
+    const pleat = p.pleat ?? 0;
     const fold = p.held ? 1 - size : 0;
     const wing = Math.min(1.34, 1.7 * fold), span = cos(wing), close = sin(wing);
     const wave = p.flutter * .46, ruffle = sin(phase + .37) * (p.home ? .007 : .021);
@@ -100,9 +102,16 @@ export class Kites {
     for (let i = 0; i < free; i++) {
       const across = model[3 * i]!, y = model[3 * i + 1]!, depth = model[3 * i + 2]!;
       const long = Math.max(0, Math.abs(across) - .112);
-      const x = across + Math.sign(across) * long * (span - 1);
+      let x = across + Math.sign(across) * long * (span - 1);
       const flex = long * long;
-      const z = depth + flex * (wave + twist * y) + ruffle * long * across + close * long;
+      let z = depth + flex * (wave + twist * y) + ruffle * long * across + close * long;
+      if (pleat) {
+        // Accordion folds around the central cane leave a stripe
+        // of each painted wing on the outside of the parcel.
+        const crease = Math.abs(across * 6 - Math.round(across * 6));
+        x += pleat * (across * .177 + Math.sign(across) * .238 * crease - x);
+        z += pleat * (depth * .52 + Math.abs(across) * .065 + .03 * crease - z);
+      }
       pos.setXYZ(start + i, at.x + size * (x * right.x + y * up.x + z * n.x),
         at.y + size * (x * right.y + y * up.y + z * n.y), at.z + size * (x * right.z + y * up.z + z * n.z));
     }
@@ -110,7 +119,27 @@ export class Kites {
       for (let i = free; i < this.cut.points; i++) pos.setXYZ(start + i, at.x, at.y, at.z);
       return;
     }
+    this.thread(p, start + this.cut.cord, eye);
     this.stream(p, start + free, eye);
+  }
+
+  private thread(p: KitePose, start: number, eye: Vec): void {
+    const { path, edge, front, here, cut: { pos } } = this;
+    here.addScaledVector(p.up, .51 * p.size);
+    if (!p.cord) {
+      for (let i = start; i < start + 2 * (STRING + 1); i++) pos.setXYZ(i,here.x,here.y,here.z);
+      return;
+    }
+    path.subVectors(p.cord[STRING]!,p.cord[0]!);
+    front.copy(eye).sub(ORIGIN).sub(here);
+    edge.crossVectors(front,path).normalize().multiplyScalar(.0034);
+    for (let i = 0; i <= STRING; i++) {
+      front.copy(p.cord[i]!).sub(ORIGIN);
+      for (let j = 0; j < 2; j++) {
+        const s = j ? 1 : -1;
+        pos.setXYZ(start + i * 2 + j, front.x + s * edge.x, front.y + s * edge.y, front.z + s * edge.z);
+      }
+    }
   }
 
   private stream(p: KitePose, first: number, eye: Vec): void {

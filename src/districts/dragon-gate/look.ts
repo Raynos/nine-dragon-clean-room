@@ -157,7 +157,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       const at = hero?.();
       if (flight && !covered) {
         flight.seat();
-        kites.draw(dt,flight.pair,eye,false);
+        kites.draw(dt,flight.paper,eye,false);
       } else kites.mesh.visible = false;
       ropes.draw(dt, eye, covered, passing, rattle);
       if (at && at.y < 247.5 && at.y > 233 && Math.abs(at.x - 1) < 11 && Math.abs(at.z - 114) < 11) lastPass = 2.5;

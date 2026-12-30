@@ -1,6 +1,7 @@
 import { Vector3 } from 'three/webgpu';
 import type { Game } from '../../../pages/one/types';
-import { keeperIn, type Keeper, type KiteHand, type Silk } from '../../zone/neighbourhood/dragon-gate/silk';
+import { keeperIn, type Keeper, type KiteHand, type Silk, type KitePose } from '../../zone/neighbourhood/dragon-gate/silk';
+import { Parcel } from './kite-sash';
 import { KiteFlight } from './kite-flight';
 
 interface Salute { caught(silk: Silk): void; both(): void }
@@ -10,6 +11,9 @@ interface Salute { caught(silk: Silk): void; both(): void }
 export class KiteDay {
   private readonly flight = new KiteFlight();
   readonly pair = this.flight.pair;
+  readonly paper: KitePose[] = [...this.pair];
+  private readonly parcels = this.pair.map(sail => new Parcel(sail));
+  private clock = 0;
   private readonly crown = new Vector3();
   private readonly axis = new Vector3();
   private readonly tip = new Vector3();
@@ -37,6 +41,7 @@ export class KiteDay {
   end(): void { this.flight.end(); }
 
   tick(dt: number, open: number): void {
+    this.clock += dt;
     const { hero, scene } = this.game, h = this.hand;
     h.pos = hero.pos; h.vel = hero.vel; h.open = open;
     h.st = hero.st; h.facing = hero.facing; h.grounded = hero.grounded;
@@ -55,6 +60,15 @@ export class KiteDay {
   }
 
   seat(): void {
+    this.onRib();
+    const shop = this.previous;
+    for (let i = 0; i < 2; i++) {
+      const sail = this.pair[i]!;
+      this.paper[i] = this.parcels[i]!.show(this.game, sail, shop?.parcel?.(sail.silk) ?? null, this.clock);
+    }
+  }
+
+  private onRib(): void {
     if (!this.pair[0].held && !this.pair[1].held) return;
     const h = this.hand, canopy = this.game.him.umbrella;
     if (canopy?.visible) {
