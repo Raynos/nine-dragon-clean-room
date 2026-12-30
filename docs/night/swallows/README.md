@@ -15,7 +15,7 @@ Land and press **E** or tap **Return red kite** or **Return jade kite**. Walk ba
 
 Each bird in the sky is a set of burning stars. The points start together with different velocities and fall under gravity and drag. The outline makes sense from the roof by the stall. From another angle it opens into a much narrower cloud. [San-en’s examples of shaped shells](https://san-en-fireworks.com/index/products/productse/) informed the effect.
 
-[After both returns](return.jpg) · [Touch play, save and Continue](continue.jpg)
+[Watch again and time your photograph](pair/README.md) · [After both returns](return.jpg) · [Touch play, save and Continue](continue.jpg)
 
 ## From the hills
 
