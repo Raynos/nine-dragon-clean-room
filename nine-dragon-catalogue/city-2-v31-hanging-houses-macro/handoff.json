@@ -1,0 +1,54 @@
+{
+  "package": "city-2-v31-hanging-macro-fields",
+  "source": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+  "districtScope": "group 2648 existing tower",
+  "stableSourceKeys": [
+    {
+      "group": "2648",
+      "piece": "21891",
+      "activeIndex": 21745,
+      "row": 260594,
+      "cell": "1,5,0"
+    }
+  ],
+  "uniqueModelDesigns": 5,
+  "glbs": 5,
+  "candidatePlacements": 69,
+  "sourceViews": 197,
+  "nativeWorkerOpenings": 201,
+  "nominalPaintedApertures": 204,
+  "candidateFootprintAreaM2": 385.53,
+  "nativeExtraTriangles": 4112,
+  "nativeExtraVerts": 8094,
+  "sourceCollisionChanges": 0,
+  "liveIntegratedDesigns": 0,
+  "tests": {
+    "nativeMountPasses": 69,
+    "wrongMountIdentitiesRejected": 483,
+    "nativeApproachChecks": 69,
+    "nativeApproachHolds": 0,
+    "geometryDegenerateTriangles": 0,
+    "geometryWrongWinding": 0,
+    "independentNormalizedGeometryHashes": 5
+  },
+  "sourceLensProof": {
+    "golden/carp-on-cables": {
+      "fullFirstHit": 3656,
+      "thumbnailFirstHit": 48
+    },
+    "golden/hanging-houses": {
+      "fullFirstHit": 1177,
+      "thumbnailFirstHit": 18
+    }
+  },
+  "separateOptionalMaterialOnly": {
+    "newModels": 0,
+    "mappedNativeFaces": 4,
+    "nonzeroAlphaFootprintM2": 657.5923815883316,
+    "protectedNonzeroAlphaTexels": 0,
+    "carpAdditionalNonzeroAlphaFirstHits": 2340,
+    "carpThumbnailAdditionalNonzeroAlphaFirstHits": 21
+  },
+  "evidence": "Current exact source native coarse Cells offline renders and model/texture CPU validation; no GPU, production renderer or gameplay claim",
+  "bestImage": "04-carp-optional-wall-treatment.jpg"
+}

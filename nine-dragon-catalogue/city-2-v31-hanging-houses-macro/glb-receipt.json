@@ -1,0 +1,92 @@
+[
+  {
+    "path": "01-charred-stone-plinth-far.glb",
+    "triangles": 44,
+    "bytes": 5528,
+    "bounds": [
+      [
+        0,
+        0,
+        0.006000000052154064
+      ],
+      [
+        2.700000047683716,
+        3.200000047683716,
+        0.2800000011920929
+      ]
+    ],
+    "paintPrimitives": 3
+  },
+  {
+    "path": "02-terracotta-rainscreen-far.glb",
+    "triangles": 84,
+    "bytes": 9028,
+    "bounds": [
+      [
+        0,
+        0,
+        0.006000000052154064
+      ],
+      [
+        2.700000047683716,
+        5.800000190734863,
+        0.2199999988079071
+      ]
+    ],
+    "paintPrimitives": 4
+  },
+  {
+    "path": "03-oxidized-folded-service-far.glb",
+    "triangles": 76,
+    "bytes": 8196,
+    "bounds": [
+      [
+        0,
+        0,
+        0.006000000052154064
+      ],
+      [
+        3.4000000953674316,
+        5.900000095367432,
+        0.25
+      ]
+    ],
+    "paintPrimitives": 4
+  },
+  {
+    "path": "04-chevron-pier-far.glb",
+    "triangles": 28,
+    "bytes": 4648,
+    "bounds": [
+      [
+        0,
+        0,
+        0.006000000052154064
+      ],
+      [
+        2.700000047683716,
+        3.299999952316284,
+        0.3700000047683716
+      ]
+    ],
+    "paintPrimitives": 3
+  },
+  {
+    "path": "05-roof-cornice-field-far.glb",
+    "triangles": 40,
+    "bytes": 6428,
+    "bounds": [
+      [
+        0,
+        0,
+        0.006000000052154064
+      ],
+      [
+        2.5,
+        3.9000000953674316,
+        0.41999998688697815
+      ]
+    ],
+    "paintPrimitives": 5
+  }
+]

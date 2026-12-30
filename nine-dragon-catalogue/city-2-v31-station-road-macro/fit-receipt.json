@@ -1,0 +1,128 @@
+{
+  "source": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "archiveSHA256": "a72768e4c3b355d6f0b3ab9c32fb3fa27f71c9a524c5b58b49ef90733e36a73f",
+  "targetPieces": [
+    "22427"
+  ],
+  "targetRows": [
+    261126
+  ],
+  "fitFamilies": {
+    "01-plinth": "Weathered sandstone battered podium field",
+    "02-buttress": "Chamfered indigo pilaster field",
+    "03-transfer": "Ceramic transfer-storey folded horizontal cladding",
+    "04-lattice": "Ivory upper cast concrete panel field",
+    "05-cap": "Deep green stepped penthouse crown field"
+  },
+  "attempts": {
+    "01-plinth": 80,
+    "02-buttress": 100,
+    "03-transfer": 60,
+    "04-lattice": 79,
+    "05-cap": 46
+  },
+  "rejections": {
+    "02-buttress: neighbor OBB": 25,
+    "01-plinth: neighbor OBB": 14,
+    "03-transfer: neighbor OBB": 16,
+    "04-lattice: neighbor OBB": 27,
+    "05-cap: neighbor OBB": 11
+  },
+  "counts": {
+    "01-plinth": 66,
+    "02-buttress": 75,
+    "03-transfer": 44,
+    "04-lattice": 52,
+    "05-cap": 35
+  },
+  "stats": {
+    "sourceFronts": 4,
+    "sourceBays": 225,
+    "sourceOpenings": 200,
+    "sourceClosedViews": 199,
+    "nominalApertures": 216,
+    "sourceCutBandCount": 3,
+    "nearComparisons": 29250,
+    "farComparisons": 44165,
+    "neighborCandidates": 493,
+    "satAxes": 3563,
+    "opaqueSqM": 461.71435782176553
+  },
+  "candidatePlacements": 272,
+  "sourceCuts": 289,
+  "sourceApproaches": 334,
+  "maxDepthM": 0.26,
+  "scope": "Actual far stock shell preserved. Five macro architectural fields clipped to both original near worker and CPU nominal stock aperture masks, plus native sill tests; lower cut level untouched. No live install.",
+  "activePostUndressSourcePieces": 59236,
+  "originalSourcePieces": 59506,
+  "sourceNativeRows": {
+    "22427": {
+      "activeIndex": 22277,
+      "row": 261126,
+      "cell": "7,4,6",
+      "center": [
+        230.3,
+        270.55,
+        152.505
+      ],
+      "half": [
+        5.4,
+        20.55,
+        5.75
+      ],
+      "yaw": 97.126,
+      "hash": "440c937048a148705f3a031a56c9dee9fa69e81e230945f30bd871310082c89a",
+      "stockTriangles": 12
+    }
+  },
+  "sourcePhaseFaces": 4,
+  "maxStockArchiveCornerErrorM": 0.000020776141163927304,
+  "stockTriangles": 12,
+  "accepted": 272,
+  "approachChecks": 272,
+  "approachHolds": 0,
+  "distinctDesigns": 5,
+  "vertices": 12342,
+  "triangles": 6624,
+  "maxOverrunM": 1.1825562040712612e-7,
+  "degenerate": 0,
+  "orientationErrors": 0,
+  "perCell": {
+    "7,4,6": {
+      "vertices": 12342,
+      "triangles": 6624,
+      "placements": 272
+    }
+  },
+  "perFamily": {
+    "01-plinth": {
+      "vertices": 1980,
+      "triangles": 1056,
+      "placements": 66
+    },
+    "02-buttress": {
+      "vertices": 2700,
+      "triangles": 1500,
+      "placements": 75
+    },
+    "03-transfer": {
+      "vertices": 1848,
+      "triangles": 1056,
+      "placements": 44
+    },
+    "04-lattice": {
+      "vertices": 3504,
+      "triangles": 1752,
+      "placements": 52
+    },
+    "05-cap": {
+      "vertices": 2310,
+      "triangles": 1260,
+      "placements": 35
+    }
+  },
+  "packedSlotAdmission": "not integrated; candidate is separate Shape render-only geometry. Reserve matching targeted slot/lifecycle before runtime integration; do not promote to live.",
+  "sourceStockGeometryChanged": false,
+  "physicalCollisionChanged": false
+}

@@ -1,0 +1,60 @@
+{
+  "sourceCommit": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+  "sourceGroups": [
+    "104",
+    "124"
+  ],
+  "uniqueDesigns": 5,
+  "placements": 8,
+  "uniqueSourcePieces": 6,
+  "sourceClosedAddresses": 624,
+  "sourceFaces": 16,
+  "matchedWindowAddresses": 624,
+  "actualCuts": 289,
+  "designs": {
+    "bridge-01-spandrel-laminate": {
+      "placements": 1,
+      "triangles": 512,
+      "stockTriangles": 12,
+      "pockets": 10
+    },
+    "bridge-02-tapered-shear-channels": {
+      "placements": 1,
+      "triangles": 1664,
+      "stockTriangles": 12,
+      "pockets": 24
+    },
+    "bridge-05-terraced-bearing-cap": {
+      "placements": 2,
+      "triangles": 88,
+      "stockTriangles": 24,
+      "pockets": 0
+    },
+    "bridge-03-stepped-plinth-plates": {
+      "placements": 2,
+      "triangles": 740,
+      "stockTriangles": 24,
+      "pockets": 12
+    },
+    "bridge-04-crown-cassette-rhythm": {
+      "placements": 2,
+      "triangles": 992,
+      "stockTriangles": 24,
+      "pockets": 20
+    }
+  },
+  "faces": 24,
+  "nominalProtectedTexels": 769548,
+  "actualProtectedTexels": 1249403,
+  "unionProtectedTexels": 1326201,
+  "changedOpaqueTexels": 176547,
+  "nonplanarTrianglesSafe": 1988,
+  "pockets": 66,
+  "profilePatchArea_m2": 148.81061561532948,
+  "addedTriangles": 3900,
+  "collisionChanged": false,
+  "productionChanged": false,
+  "nearChanged": false,
+  "sourceRenderChanged": false,
+  "scope": "Native actual source row fragments. All new vertices inside source envelope. Nominal and actual mask union byte-identical CPU proxy; no live shader/near/far runtime or physical collision change. Far-only candidates, hold until exact per-face runtime masks/handoff/Whole capacity proven."
+}

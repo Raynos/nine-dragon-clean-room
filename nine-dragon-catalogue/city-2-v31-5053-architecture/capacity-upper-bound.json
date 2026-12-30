@@ -1,0 +1,81 @@
+{
+  "artOnlyEstimate": true,
+  "source": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+  "desktopPhoneSameFarRepresentation": true,
+  "scope": "Selected replacement rows only; retained stock and source physics unchanged. GLB per-triangle vertex upper bound, not Whole mounted capacity validation. Reserve opt-in gated exact slot extents before buffer retirement, test dirty near/far/demolition and candidate-only slots.",
+  "perCell": {
+    "5,2,2": {
+      "rows": 32,
+      "stockVertices": 768,
+      "stockIndices": 1152,
+      "candidateVertices": 4176,
+      "candidateIndices": 4176,
+      "extraVertices": 3408,
+      "extraIndices": 3024,
+      "extraBytes20v4i": 80256
+    },
+    "5,3,2": {
+      "rows": 25,
+      "stockVertices": 600,
+      "stockIndices": 900,
+      "candidateVertices": 3204,
+      "candidateIndices": 3204,
+      "extraVertices": 2604,
+      "extraIndices": 2304,
+      "extraBytes20v4i": 61296
+    },
+    "5,1,2": {
+      "rows": 24,
+      "stockVertices": 576,
+      "stockIndices": 864,
+      "candidateVertices": 3240,
+      "candidateIndices": 3240,
+      "extraVertices": 2664,
+      "extraIndices": 2376,
+      "extraBytes20v4i": 62784
+    },
+    "4,1,2": {
+      "rows": 10,
+      "stockVertices": 240,
+      "stockIndices": 360,
+      "candidateVertices": 1080,
+      "candidateIndices": 1080,
+      "extraVertices": 840,
+      "extraIndices": 720,
+      "extraBytes20v4i": 19680
+    },
+    "4,0,2": {
+      "rows": 4,
+      "stockVertices": 96,
+      "stockIndices": 144,
+      "candidateVertices": 432,
+      "candidateIndices": 432,
+      "extraVertices": 336,
+      "extraIndices": 288,
+      "extraBytes20v4i": 7872
+    },
+    "4,2,2": {
+      "rows": 8,
+      "stockVertices": 192,
+      "stockIndices": 288,
+      "candidateVertices": 864,
+      "candidateIndices": 864,
+      "extraVertices": 672,
+      "extraIndices": 576,
+      "extraBytes20v4i": 15744
+    },
+    "5,0,2": {
+      "rows": 5,
+      "stockVertices": 120,
+      "stockIndices": 180,
+      "candidateVertices": 612,
+      "candidateIndices": 612,
+      "extraVertices": 492,
+      "extraIndices": 432,
+      "extraBytes20v4i": 11568
+    }
+  },
+  "totalExtraVertices": 11016,
+  "totalExtraIndices": 9720,
+  "totalExtraBytes20v4i": 259200
+}

@@ -1,0 +1,70 @@
+{
+  "validGLBs": 8,
+  "models": [
+    {
+      "file": "bridge-01-spandrel-laminate-382-2_1_2.glb",
+      "triangles": 512,
+      "meshes": 1,
+      "vertices": 324,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 3.4332275404835855e-06
+    },
+    {
+      "file": "bridge-02-tapered-shear-channels-383-2_1_2.glb",
+      "triangles": 1664,
+      "meshes": 1,
+      "vertices": 936,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 5.3405761732960855e-06
+    },
+    {
+      "file": "bridge-05-terraced-bearing-cap-384-2_2_2.glb",
+      "triangles": 44,
+      "meshes": 1,
+      "vertices": 40,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 9.5367431640625e-07
+    },
+    {
+      "file": "bridge-03-stepped-plinth-plates-486-2_0_1.glb",
+      "triangles": 12,
+      "meshes": 1,
+      "vertices": 24,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 4.6014785652914725e-06
+    },
+    {
+      "file": "bridge-03-stepped-plinth-plates-486-2_1_1.glb",
+      "triangles": 728,
+      "meshes": 1,
+      "vertices": 440,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 4.6014785652914725e-06
+    },
+    {
+      "file": "bridge-04-crown-cassette-rhythm-487-2_1_1.glb",
+      "triangles": 492,
+      "meshes": 1,
+      "vertices": 304,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 4.6014785652914725e-06
+    },
+    {
+      "file": "bridge-04-crown-cassette-rhythm-487-2_2_1.glb",
+      "triangles": 500,
+      "meshes": 1,
+      "vertices": 296,
+      "embeddedImages": 4,
+      "maxEnvelopeErrorMeters": 4.6014785652914725e-06
+    },
+    {
+      "file": "bridge-05-terraced-bearing-cap-488-2_2_1.glb",
+      "triangles": 44,
+      "meshes": 1,
+      "vertices": 40,
+      "embeddedImages": 0,
+      "maxEnvelopeErrorMeters": 1.0070800779971023e-06
+    }
+  ],
+  "scope": "Blender glTF import with embedded textures; actual source OBB validated, not a game mount"
+}

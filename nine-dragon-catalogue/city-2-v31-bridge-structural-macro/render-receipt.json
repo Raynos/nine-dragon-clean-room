@@ -1,0 +1,50 @@
+{
+  "currentPin": "b0ec1b3684f5fe68a23bcb1af2be871777c82794",
+  "images": [
+    {
+      "photo": "bridge-detail-raster-comparison.jpg",
+      "sha256": "7a91394eb318a2e664c219d215976bccb8cf479484e5ea7762075efd8334532e",
+      "mode": "detail",
+      "method": "raster",
+      "stockAndCandidateImageSha256": [
+        "6835ea651a9d0b87d298fda3851d4d76c7771d7f08d8a611f7e7ffd158d2df46",
+        "85377bd38be4db1476ab2144ab0b2c973fb3ab93fe18bec3ff2f48e8f453a243"
+      ],
+      "dimensions": [
+        1594,
+        905
+      ],
+      "scope": "matched native packed geometry/model context with original source paint CPU proxy; not gameplay"
+    },
+    {
+      "photo": "bridge-wide-raster-comparison.jpg",
+      "sha256": "4a5d4422e151c412d38c81a3ab3fc5f57529f3c434a26aa1c3ab7f034f52f224",
+      "mode": "wide",
+      "method": "raster",
+      "stockAndCandidateImageSha256": [
+        "7298f8cda96272c125bb063a75a053fcf85745844a639dca06040a8c5906506a",
+        "ecbcf5b3bc35ff3531b6564456d34e9e5e997309fcb8f6f9aeecbe117d4e94ce"
+      ],
+      "dimensions": [
+        1220,
+        1675
+      ],
+      "scope": "matched native packed geometry/model context with original source paint CPU proxy; not gameplay"
+    },
+    {
+      "photo": "bridge-detail-cycles-comparison.jpg",
+      "sha256": "e6c000cbba7c5c7ab9b4c67d785809e16aa808002483dfcfd3aa11f90a7331fd",
+      "mode": "detail",
+      "method": "cycles",
+      "stockAndCandidateImageSha256": [
+        "3e2d75814f3931d59a8d097ed4e908b0ff10ffa82086571dbbe9cf88bd324252",
+        "ee466ca7d737b0827c4c2e80e6839a816dbb6010bbd21eecb0c662435da8abc5"
+      ],
+      "dimensions": [
+        1574,
+        900
+      ],
+      "scope": "matched native packed geometry/model context with original source paint CPU proxy; not gameplay"
+    }
+  ]
+}
