@@ -12,7 +12,7 @@ import { inWay, passengers } from './crowds';
 import { CABLE_CAR } from '../move/cars';
 import { TALKS } from '../talk/book';
 import { isLine } from '../talk/data';
-import { partsOf, type Parts } from '../yard/parts';
+import { partsOf } from '../yard/parts';
 import { Standing, headed, shot } from './standing';
 
 export const PLACES = {
@@ -31,9 +31,9 @@ const DOORS = [CREW[0], CREW[3]];
 
 export class Cabin implements Extra {
   readonly ho: Standing; readonly all: Standing[]; /** Ho has his own head on */ private readonly faced: Promise<void>; private open = false;
-  private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>, parts: readonly (Parts | undefined)[]) {
-    const { scene } = game, him = () => game.hero.pos, [ho] = PLACES.ho, [boss] = PLACES.sergeant;
-    this.ho = new Standing(scene, HO, ho, { bucket: true, parts: parts[0] }); this.all = [this.ho, new Standing(scene, SERGEANT, boss, { parts: parts[1] }), ...PLACES.doors.map((d, i) => new Standing(scene, DOORS[i], d, { holds: true, parts: parts[2 + i] }))]; for (const s of this.all) s.looks = him;
+  private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>, actors: readonly (() => Standing)[]) {
+    const him = () => game.hero.pos;
+    this.all = actors.map(stand => stand()); this.ho = this.all[0]; for (const s of this.all) s.looks = him;
     // These four are separate actors. The passenger batch only shades
     // its own shoes. Contact shadows follow bones in the moving car.
     for (const person of this.all) game.light?.edge?.on(person.body.group);
@@ -54,11 +54,24 @@ export class Cabin implements Extra {
     this.all[2].looks = () => !this.open && game.line === 'other' && chief.spoken > .13 ? chief.pos : him();
     this.faced = headed(this.ho.body, 'ho'); game.extras.add(this);
   }
+  // Make each body alongside the passengers as soon as its parts arrive. Only attach the complete cast together.
+  private static async build(game: Game): Promise<Cabin> {
+    const { scene } = game;
+    const [people, ...actors] = await Promise.all([
+      passengers(game),
+      partsOf(HO, 'npc', true).then(parts => Standing.making(scene, HO, PLACES.ho[0], { bucket: true, parts })),
+      partsOf(SERGEANT).then(parts => Standing.making(scene, SERGEANT, PLACES.sergeant[0], { parts })),
+      ...DOORS.map((role, i) => partsOf(role).then(parts => Standing.making(scene, role, PLACES.doors[i], { holds: true, parts }))),
+    ]);
+    const cabin = new Cabin(game, people, actors);
+    cabins.set(game, cabin); return cabin;
+  }
   static async of(game: Game): Promise<Cabin> {
     let c = cabins.get(game);
     if (!c) {
-      const [people, ...parts] = await Promise.all([passengers(game), partsOf(HO, 'npc', true), ...[SERGEANT, ...DOORS].map((r) => partsOf(r))]);
-      c = cabins.get(game); if (!c) cabins.set(game, (c = new Cabin(game, people, parts)));
+      let job = building.get(game);
+      if (!job) { job = Cabin.build(game).finally(() => building.delete(game)); building.set(game, job); }
+      c = await job;
     }
     await c.faced; return c;
   }
@@ -100,7 +113,7 @@ export class Cabin implements Extra {
   }
   stop(): void { this.people.stop(); for (const s of this.all) s.stop(); cabins.delete(this.game); this.game.extras.delete(this); }
 }
-const cabins = new WeakMap<Game, Cabin>();
+const cabins = new WeakMap<Game, Cabin>(), building = new WeakMap<Game, Promise<Cabin>>();
 /** Ho, the sergeant, the guards and the passengers of this car, for the film before the talk: the same people, and they stay */
 export const cabinOf = (game: Game): Promise<Cabin> => Cabin.of(game);
 /** have they made room for him? Until then nothing points to the hatch */
