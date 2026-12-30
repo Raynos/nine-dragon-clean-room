@@ -12,6 +12,7 @@ import { artThings } from './art';
 import { card } from './card';
 import { Carp } from './carp';
 import { WishLights } from './wish-lights';
+import { Festival } from './wish-sounds';
 import { SquareDay } from './day-look';
 import { Dragon, Moves } from './dragon';
 import { MarketNet, marketNets } from './market-net';
@@ -52,10 +53,10 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   // into the player's lens. The lower walk sees the rest of the school.
   const school = new Carp(phone, -2.34), pilot = lamps.length;
   const wishes = new WishLights(phone);
-  lamps.push({ at: [-3, 252, 110], colour: [1, .245, .065], power: 41, reach: 10, kind: 'lamp' });
+  lamps.push({ at: [-3, 252, 110], colour: [1, .245, .065], power: 164, reach: 10, kind: 'lamp' });
   const banks = lamps.length;
   for (const _ of wishes.points) lamps.push({ at: [1, 237, 114], colour: [1, .303, .083], power: 51, reach: 12, kind: 'lamp' });
-  let hero: (() => Vec) | undefined;
+  let hero: (() => Vec) | undefined, sounds: Festival | undefined;
   return { ...drawn, lamps,
     ground: { ...drawn.ground, softs: marketNets() },
     carries(hands) {
@@ -71,12 +72,18 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     begin(game) {
       comes ??= aloft(up);
       hero = () => game.hero.pos;
+      const festival = sounds = new Festival((id, at) => game.sound(id, at));
       const lower = onShow(game.scene, {
         get lamp() {
           const p = wishes.points[0]!;
           return p.power > .33 && p.y >= 251.8 && p.y < 259 ? p : school.lamp;
         },
-        release: () => wishes.release(),
+        get ready() { return !wishes.flow.running; },
+        release: at => {
+          if (!wishes.release()) return;
+          festival.trigger(at);
+          game.sound('gong', { x: -4, y: 244, z: 116 });
+        },
       });
       const dance = new Dragon(game, dragon), stop = square.begin(game);
       return {
@@ -85,7 +92,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
         },
-        draw() { dance.draw(); }, stop() { hero = undefined; lower(); dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { hero = sounds = undefined; lower(); dance.stop(); stop(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
@@ -95,6 +102,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       const at = hero?.();
       school.advance(dt, at, covered);
       wishes.advance(dt, at, school.leader, covered);
+      if (!covered) sounds?.draw(dt, eye, school.lamp, wishes.flow);
     },
     end() { school.dispose(); wishes.dispose(); },
   };

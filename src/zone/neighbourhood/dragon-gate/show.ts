@@ -4,7 +4,7 @@ import { clamp, hash2, smooth } from '../../../core/rng';
 import type { Live } from '../../../crowd/view';
 import type { Lens } from '../../../../pages/one/types';
 
-interface Show { readonly lamp: Vec; release?(): boolean }
+interface Show { readonly lamp: Vec; readonly ready?: boolean; release?(at: Vec): void }
 const shows = new WeakMap<object, Show>();
 export const showIn = (scene: object): Show | undefined => shows.get(scene);
 export function onShow(scene: object, show: Show): () => void {
@@ -16,11 +16,11 @@ export function onShow(scene: object, show: Show): () => void {
  * Look down to see both galleries charge. Follow the first bank up and
  * widen the view as the two levels become one procession. */
 export function followWishes(at: Vec, t: number): Lens {
-  const up = smooth(.72, 5.36, t), pan = smooth(.09, 4.7, t);
-  const eye = { x: at.x + .92, y: at.y + 1.71 + .094 * up, z: at.z - .047 };
+  const up = smooth(.52, 5.08, t), pan = smooth(.09, 4.7, t);
+  const eye = { x: at.x + 1.33, y: at.y + 1.73 + .094 * up, z: at.z - .047 };
   return {
-    eye, look: { yaw: 5.13 - .45 * pan, pitch: -.79 + 1.23 * up },
-    fov: 55 + 7 * pan, hero: false,
+    eye, look: { yaw: 5.08 - .26 * pan, pitch: -.71 + 1.065 * up },
+    fov: 51 + 8 * pan, hero: false,
   };
 }
 

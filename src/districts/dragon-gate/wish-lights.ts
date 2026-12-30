@@ -29,7 +29,7 @@ function paper(map: THREE.Texture): THREE.MeshBasicNodeMaterial {
 export class WishLights {
   readonly mesh: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial>;
   readonly points = Array.from({ length: 3 }, () => ({ x: 0, y: 0, z: 0, power: 0 }));
-  private readonly flow = new Wishes();
+  readonly flow = new Wishes();
   private readonly map: THREE.Texture;
   private readonly stream: THREE.InstancedInterleavedBuffer;
   private readonly basis = new THREE.Matrix4();

@@ -116,11 +116,11 @@ export default {
       if ('base' in holds) haul.finds({ id: visit.gear.next++, base: holds.base, grade: holds.grade, level }, at); tells();
     };
     const out = (v: View, at: Vec): void => {
-      const launching = place === 'dragon-gate' && v.id === 'opening' && showIn(game.scene)?.release?.();
-      if (launching) game.sound('gong', { x: -4, y: 244, z: 116 });
-      o.plays({ hands: 'none', ...lookout(v, at, launching ? followWishes : undefined) }, () => {
+      const show = place === 'dragon-gate' && v.id === 'opening' ? showIn(game.scene) : undefined;
+      const starts = o.plays({ hands: 'none', ...lookout(v, at, show?.ready ? followWishes : undefined) }, () => {
         if (!keeps('view', v.id)) return; const level = haul.level, pay = { xp: errand('job', level).xp, coins: 0 }; visit.earner.take(pay); mmo.note({ type: 'found', name: v.name, word: 'Viewpoint', ...count('view') }); haul.gives(pay, v.name); tells();
       });
+      if (starts && show?.ready) show.release?.({ x: at.x, y: at.y + 1.42, z: at.z });
     };
     tells(); let next = o.beside;
     return { /* (he has gone over the border: its name comes, or goes) */ tick(dt) { laid?.tick(dt); /* (the mission has begun: its light comes) */ if (was && dims() !== was) tells(); if (next === o.beside) return; next = o.beside; if (!next) tells(); else if (mmo.area?.id === place) mmo.area = null; }, draw(dt) { lights.group.visible = !o.film; lights.draw(dt, game.camera); }, end() { lights.end(); laid?.end(); bags?.removeFromParent(); bags?.geometry.dispose(); mmo.pin(`explore ${place}`, []); if (mmo.area?.id === place) mmo.area = null; } };
