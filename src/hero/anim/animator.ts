@@ -1835,10 +1835,16 @@ export class Animator {
     p.neck.set(0.05, 0, 0); p.head.set(0.12, 0, -roll * 0.3); p.shrugL = p.shrugR = 0.3;
     S.trunk(p);
     // both hands on the umbrella's shaft over the head; legs trail and swing
-    S.dirFromChest(_blade.set(0.03, 1, 0.1).normalize()); S.dirFromChest(_edge.set(0, 0, 1));
-    S.grip(p, 'R', S.fromChest(-0.07, 0.5, 0.16, _hp), _blade, _edge);
+    const s = this.s;
+    S.dirFromChest(_blade.set(.03, 1, .058).normalize());
+    S.dirFromChest(_edge.set(.3, 0, 1));
+    // Fix the centres of both fists on the shaft. A wrist target leaves
+    // the lower palm a hand's breadth clear of the handle in the turns.
+    S.hold(p, 'R', S.fromChest(-.025 * s, .692 * s, .243 * s, _hp), _blade, _edge);
     p.handR.pole.set(-0.8, -0.2, 0.3); p.handR.curl = 1; p.handR.thumb = 0.9;
-    p.handL.pos.copy(p.handR.pos).addScaledVector(_blade, -0.085); p.handL.pos.x += 0.02; p.handL.pole.set(0.8, -0.2, 0.3); p.handL.curl = 1; p.handL.thumb = 0.9; p.handL.rotW = 0;
+    S.dirFromChest(_edge.set(-.37, 0, 1));
+    S.hold(p, 'L', _hp.addScaledVector(_blade, -.093 * s), _blade, _edge);
+    p.handL.pole.set(.8, -.2, .3); p.handL.curl = 1; p.handL.thumb = .9;
     S.leg(p, 'L', -0.08 + 0.1 * Math.sin(t * 1.3 + 1) - clamp(vf * 0.02, 0, 0.25), 0.05, 0.45 + 0.1 * Math.sin(t * 1.1));
     S.leg(p, 'R', 0.2 + 0.1 * Math.sin(t * 1.3) - clamp(vf * 0.02, 0, 0.25), 0.04, 0.7 + 0.1 * Math.sin(t * 1.1 + 2));
     p.footL.pitch = 0.6; p.footR.pitch = 0.5; p.footL.yaw = p.footR.yaw = 0; p.footL.spread = p.footR.spread = 0;
