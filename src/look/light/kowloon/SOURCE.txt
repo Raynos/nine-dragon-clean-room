@@ -1,0 +1,13 @@
+Made from: SRTM elevations courtesy of the U.S. Geological Survey, distributed through Mapzen Terrain Tiles (Skadi). Public domain elevations.
+
+SRTM data courtesy of the U.S. Geological Survey
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+https://s3.amazonaws.com/elevation-tiles-prod/skadi/N22/N22E113.hgt.gz
+https://s3.amazonaws.com/elevation-tiles-prod/skadi/N22/N22E114.hgt.gz
+
+tools/look/kowloon.py checks both tile editions and samples heights from
+1,170 to 34,700 metres around 22.33194 N, 114.19000 E. Zero degrees looks
+north. The game fits this relief to its fictional shore. The elevations
+come from the survey. The horizontal compression, surface details and
+lighting are original to Nine Dragon City.

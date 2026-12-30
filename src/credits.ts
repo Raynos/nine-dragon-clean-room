@@ -8,4 +8,5 @@ export const CREDITS: readonly Credit[] = [
   { what: 'New voices', text: 'VoxCPM2 by OpenBMB (Apache 2.0). Made from written descriptions. We gave the models no recording of a real person.' },
   { what: 'Music in layers', text: 'Demucs (code MIT; the model’s own terms are unclear)' },
   { what: 'Seven’s table', text: 'Board and pieces by Foundry · Noto Serif CJK HK' },
+  { what: 'Hills beyond the harbour', text: 'SRTM data courtesy of the U.S. Geological Survey · Mapzen Terrain Tiles. Adapted to the fictional city.' },
 ];
