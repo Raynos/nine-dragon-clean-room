@@ -13,8 +13,14 @@ describe('the passengers', () => {
       for (let i = 0; i < count; i++) { p.aisle.hear(line, T, spoken, g.hero.pos); p.tick(T); }
     };
     next('evening', 60);
-    const porter = p.people[6]!, shopper = p.people[7]!;
+    const porter = p.people[6]!, shopper = p.people[7]!, jacket = porter.wears!;
     expect(porter.look).not.toBe(shopper.look);
+    expect(porter.look?.x).toBe(shopper.pos.x);
+    expect(jacket.coat).not.toEqual(shopper.wears!.coat);
+    const child = p.people.find(q => q.who.kind === 'child')!;
+    const adult = p.people.find(q => q.pos.z === child.look?.z)!;
+    expect(adult.look?.z).toBe(child.pos.z);
+    expect(adult.look?.y).toBeLessThan(child.look!.y);
     let leads = false;
     for (let i = 0; i < 85; i++) {
       next('evening', 1, .7);
@@ -37,6 +43,7 @@ describe('the passengers', () => {
     expect(p.people.every(q => q.look === actor && !q.gaze)).toBe(true);
     p.watch(null); p.back(true);
     expect(p.people.every(q => !q.gaze)).toBe(true);
+    expect(p.people[6]!.wears).toBe(jacket);
     expect(p.people[0]!.look?.y).toBeGreaterThan(2.5);
   });
   it('leave a clear way from his seat to the hatch within two seconds, and nobody stands in anybody', async () => {

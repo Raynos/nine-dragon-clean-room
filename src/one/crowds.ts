@@ -18,7 +18,7 @@ import type { Dye, RGB } from '../town/clothes';
 import { mirrored } from '../town/figures';
 import type { StreetVoiceId } from '../town/lines';
 import { CANVAS } from './folk';
-import { Aisle } from './aisle';
+import { Aisle, type Glances } from './aisle';
 import { Startle, type Place } from './startle';
 
 /** what these need of the page's game (pages/one/types.ts, Game) */
@@ -51,13 +51,50 @@ export function inWay(eye: Vec, him: Vec, p: Vec, is = false): boolean {
 /** no light of an open street in here: only what the scene's own lamps give */
 const ownLight = (sky: number): void => { SHOPS.much.value = 0; SKY.much.value = sky; };
 
-/** the old woman first. Seats lie on the benches (kit/car.ts, CABIN); nobody where the guards, Ho or the sergeant stand */
-const CAR: readonly Spot[] = [
-  { who: 'granny', from: [-2.16, -3.2], seat: 0.45 }, { who: 'shop', from: [2.16, -2.3], seat: 0.45, holds: ['pack'] }, { who: 'porter', from: [2.16, -3.25], seat: 0.45 }, { who: 'tiles', from: [-2.16, -5.6], seat: 0.45 }, { who: 'bun', from: [-2.16, 4.5], seat: 0.45 }, { who: 'shop', from: [2.16, 5.2], seat: 0.45 },
-  { who: 'porter', from: [0.5, -1.7], to: [1.52, -1.6], pose: 'strap', holds: ['pack'] }, { who: 'shop', from: [-0.55, -2], to: [-1.5, -1.9], pose: 'bag', holds: ['bag'] }, { who: 'skewer', from: [0.35, -3], to: [1.55, -4.2], pose: 'pockets' }, { who: 'shop', from: [-0.45, -4.1], to: [-1.55, -4.4], pose: 'fold' },
-  { who: 'tiles', from: [0.6, -5.4], to: [1.6, -5.3], pose: 'strap', holds: ['pack'] }, { who: 'bun', from: [-0.3, -6.3], to: [-1.3, -6.6], pose: 'talk' }, { who: 'porter', from: [1.1, -6.6], to: [1.7, -6.5], pose: 'listen' }, { who: 'skewer', from: [1.55, 3.4], to: [1.62, 3.5], pose: 'fold' }, { who: 'tiles', from: [-1.05, 2.9], to: [-1.6, 3.1], pose: 'pockets' },
-  // (behind his seat they sit: the lens is there)
-  { who: 'shop', from: [-2.16, 6], seat: 0.45 }, { who: 'shop', child: true, from: [-1.72, 6.6] }, { who: 'porter', from: [2.16, 6.4], seat: 0.45 },
+// The two coats seen over Ho's shoulder belong to a porter and a
+// shopper. Keep their colours as they cross the aisle and change bodies.
+const jacket = (coat: number, trim: number): Dye => ({ coat: hex(coat), trim: hex(trim), legs: hex(0x27272a) });
+/** The old woman first. Seats lie on the benches (kit/car.ts, CABIN).
+ * Nobody where the guards, Ho or the sergeant stand. */
+const CAR: readonly (Spot & { glances: Glances })[] = [
+  { who: 'granny', from: [-2.16, -3.2], seat: 0.45, wears: jacket(0x5e404b, 0x837162),
+    glances: ['young', 'pail', 'sword', 'chief', 'tao'] },
+  { who: 'shop', from: [2.16, -2.3], seat: 0.45, holds: ['pack'],
+    glances: [null, 2, 'young', 'chief', 'tao'] },
+  { who: 'porter', from: [2.16, -3.25], seat: 0.45,
+    glances: [1, 'pail', 'tao', 'chief', 'chief'] },
+  { who: 'tiles', from: [-2.16, -5.6], seat: 0.45,
+    glances: [null, null, 'tao', 'tao', 'tao'] },
+  { who: 'bun', from: [-2.16, 4.5], seat: 0.45,
+    glances: ['young', 'pail', 'sword', 'chief', 'tao'] },
+  { who: 'shop', from: [2.16, 5.2], seat: 0.45,
+    glances: ['tao', 'tao', 'sword', 'tao', 'tao'] },
+  // Those in the aisle carry their bags back to the walls.
+  { who: 'porter', from: [0.5, -1.7], to: [1.52, -1.6], pose: 'strap', holds: ['pack'], wears: jacket(0x5c6860, 0x34443e),
+    glances: [7, 'pail', 'tao', 'chief', 'tao'] },
+  { who: 'shop', from: [-0.55, -2], to: [-1.5, -1.9], pose: 'bag', holds: ['bag'], wears: jacket(0x74372c, 0x946942),
+    glances: ['bag', 'pail', 6, 'chief', 'tao'] },
+  { who: 'skewer', from: [0.35, -3], to: [1.55, -4.2], pose: 'pockets',
+    glances: ['window', 'window', 'young', 'chief', 'tao'] },
+  { who: 'shop', from: [-0.45, -4.1], to: [-1.55, -4.4], pose: 'fold',
+    glances: ['young', 0, 'tao', 'tao', 'chief'] },
+  { who: 'tiles', from: [0.6, -5.4], to: [1.6, -5.3], pose: 'strap', holds: ['pack'],
+    glances: ['window', 'window', 'window', 'chief', 'tao'] },
+  { who: 'bun', from: [-0.3, -6.3], to: [-1.3, -6.6], pose: 'talk',
+    glances: [12, 12, 12, 'chief', 'tao'] },
+  { who: 'porter', from: [1.1, -6.6], to: [1.7, -6.5], pose: 'listen',
+    glances: [11, 11, 'young', 11, 'chief'] },
+  { who: 'skewer', from: [1.55, 3.4], to: [1.62, 3.5], pose: 'fold', wears: jacket(0x77756b, 0x743829),
+    glances: ['young', 'pail', 'sword', 'chief', 'tao'] },
+  { who: 'tiles', from: [-1.05, 2.9], to: [-1.6, 3.1], pose: 'pockets', wears: jacket(0x374957, 0x546264),
+    glances: ['tao', 'young', 'tao', 'chief', 'tao'] },
+  // Behind his seat they sit, where the lens has to go.
+  { who: 'shop', from: [-2.16, 6], seat: 0.45,
+    glances: [16, 'pail', 'tao', 16, 'tao'] },
+  { who: 'shop', child: true, from: [-1.72, 6.6], wears: jacket(0x855c2f, 0x624331),
+    glances: [15, 'pail', 'sword', 'chief', 'tao'] },
+  { who: 'porter', from: [2.16, 6.4], seat: 0.45,
+    glances: [null, 'young', 'tao', 'chief', 'tao'] },
 ];
 const SEAT = { x: 0, y: 1.45, z: 3.4 }, HATCH = { x: 0, y: 2.9, z: -4.6 }, STEP = 1.1;
 export async function passengers(game: Stage): Promise<Passengers> {
@@ -80,7 +117,7 @@ export async function passengers(game: Stage): Promise<Passengers> {
       if (k >= 1 && !p.holds.length) p.pose = i % 2 ? 'pressed' : 'fold';
       const wall = Math.sign((to ?? from)[0]) * (Math.PI / 2);
       if (!seat) p.facing = turn(p.facing, out ? wall : k >= 1 ? -wall : p.facing, 2.6 * dt);
-      if (!seen && !out && gone < 0 && aisle.direct(p, i, dt)) {
+      if (!seen && !out && gone < 0 && aisle.direct(p, i, dt, CAR[i]!.glances)) {
         if (aisle.quiet && p.pose === 'talk') p.pose = 'listen';
         return;
       }
