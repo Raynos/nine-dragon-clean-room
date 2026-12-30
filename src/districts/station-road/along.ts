@@ -47,6 +47,7 @@ export function field(wet: Shape, west: (z: number) => number, east: (z: number)
 const IRON = painted([.03, .07, .055], { wet: .6 }), SHADE = plain([.03, .1, .07], { wet: .9, grime: .8 }), INNER = plain([.95, .74, .48], { glow: .02 }), BULB = plain([1, .74, .42], { glow: .7 });
 /** a yard lamp on a tall iron post, its enamel shade 1.5 m out before it */
 export function yardLamp(s: Shape): void {
+  s.stem([0, 0, 0], .06, 4.7);
   turned(s, [0, 0, 0], [[.16, 0], [.16, .06], [.12, .1], [.1, .42], [.06, .5], [.05, 4.4], [.07, 4.44], [.03, 4.7], [0, 4.74]], IRON, 10);
   s.tube([[0, 4.3, 0], [0, 4.62, .5], [0, 4.7, 1.1], [0, 4.55, 1.5]], .024, IRON, 6, true); s.tube([[0, 3.7, 0], [0, 4.2, .3], [0, 4.63, .7]], .014, IRON, 5);
   turned(s, [0, 4.2, 1.5], [[.34, 0], [.35, .012], [.27, .1], [.09, .22], [.06, .34], [0, .35]], SHADE, 16); turned(s, [0, 4.2, 1.5], [[0, .2], [.09, .19], [.265, .085], [.335, .006]], INNER, 16); turned(s, [0, 4.17, 1.5], [[0, 0], [.04, .01], [.06, .06], [.04, .12], [.02, .16]], BULB, 8);

@@ -44,6 +44,8 @@ export class Shape {
   /** The finished mesh, instead of the blocks above. Whoever draws on after `build()` gets them back */
   private done: Done | null = null;
   readonly lamps: Lamp[] = [];
+  /** Thin uprights that can stand between the lens and a face. */
+  stems?: { x: number; y: number; z: number; hx: number; hy: number; hz: number; yaw: number }[];
   readonly panes: Pane[] = [];
   readonly boards: Board[] = [];
   /** old bills pasted on walls: `id` is '0' to '11', a cell of painted/bills.webp */
@@ -67,6 +69,10 @@ export class Shape {
   private turn(a: V3): V3 { this.v.set(...a).transformDirection(this.m); return [this.v.x, this.v.y, this.v.z]; }
 
   lamp(l: Lamp): void { if (this.dead) return; this.lamps.push({ ...l, at: this.move(l.at) }); }
+  stem(at: V3, radius: number, high: number): void {
+    const [x, y, z] = this.move([at[0], at[1] + high / 2, at[2]]);
+    (this.stems ??= []).push({ x, y, z, hx: radius, hy: high / 2, hz: radius, yaw: 0 });
+  }
   /** A window or a shop front: `at` is its lower left corner seen from outside. */
   pane(q: Omit<Pane, 'right' | 'up'> & { right?: V3; up?: V3 }): void {
     if (this.dead) q = { ...q, lit: 0 };

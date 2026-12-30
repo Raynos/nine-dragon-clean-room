@@ -36,6 +36,8 @@ export function streetShapes(given: StreetPlan, also?: (b: Block) => void): Omit
   const plan = withLane(given);
   const { pieces, solids } = dress(plan), b = new Block({ ground: plan.way[0]!.at[1] }), wet = new Shape(), prints: StreetPrint[] = []; let none = 0;
   b.walls.dead = !!plan.dead; for (const p of pieces) none += build(p, b, wet, prints); b.walls.dead = false; if (plan.dead) prints.splice(0, Infinity, ...prints.filter((q) => !TUBES.includes(q.name))); if (plan.day) byDay(b.walls); hangByHand(plan.id, b); also?.(b);
-  const lens = [...inTheLens(plan, pieces).map(yawed), ...overWay([b.walls, b.awnings], solids.map(yawed), plan.way, plan.yard)];
+  // The surface sampler skips a lamp's narrow shaft. Its own shape
+  // records that obstruction even on galleries high above the street.
+  const lens = [...inTheLens(plan, pieces).map(yawed), ...overWay([b.walls, b.awnings], solids.map(yawed), plan.way, plan.yard), ...(b.walls.stems ?? [])];
   return { look: { shapes: { [plan.id]: b.walls }, green: b.leaves, cloth: b.washing, awnings: b.awnings, goods: b.goods, rock: b.rock, wet, lens }, lamps: b.walls.lamps, prints, none, roofs: pieces.flatMap((p) => p.roofs), hung: pieces.flatMap((p) => p.hung), solids: [...solids.map(yawed), ...handSolids(plan.id)], lens };
 }
