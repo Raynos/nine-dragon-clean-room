@@ -6,7 +6,9 @@ import { dice } from '../look/stand/street';
 import type { Lamp, Paint, Shape, V3 } from '../look/parts/shape';
 import type { Block } from '../look/kit/block';
 
-const FLIGHTS = 8, RISE = 3, STEPS = 18, FOOT = 17.1, HEAD = 21.43, WEST = 14.62, EAST = 23.95, HALF = 3.24, SIDE = 1.575, WIDE = 2.8;
+// The last rise ends on the landing. The city's seventeen real treads
+// extend from x=13.6 to x=17.68, 3.5 metres west of these hall positions.
+const FLIGHTS = 8, RISE = 3, RISERS = 18, TREADS = RISERS - 1, FOOT = 17.1, HEAD = 21.18, WEST = 14.62, EAST = 23.95, HALF = 3.24, SIDE = 1.575, WIDE = 2.8;
 const STONE: Paint = { scan: 'paving-slabs', tint: [0.6, 0.57, 0.54], wet: 0.7, grime: 0.6 }, RAW: Paint = { scan: 'concrete-stained', tint: [0.95, 0.93, 0.9], wet: 0.5, grime: 0.8 }, TILE: Paint = { scan: 'tile-white', tint: [0.42, 0.66, 0.56], wet: 0.7, grime: 0.6 }, PALE: Paint = { scan: 'tile-worn', tint: [1.1, 1.06, 0.95], wet: 0.6, grime: 0.7 };
 const RED: Paint = { scan: 'wood-planks', tint: [0.9, 0.08, 0.05], wet: 0.45, grime: 0.25 }, IRON: Paint = { scan: 'metal-flaking', tint: [0.5, 0.12, 0.08], wet: 0.6, grime: 0.5 }, EDGE: Paint = { scan: 'plain', tint: [0.75, 0.5, 0.08], wet: 0.5 };
 const WARM: Lamp['colour'] = [1, 0.66, 0.34], ROSE: Lamp['colour'] = [1, 0.34, 0.2];
@@ -45,11 +47,11 @@ export const HOLE = [17.1, 0.1, 21.5, 3.1] as const;
 /** `down`: those flights are there. Else the floor goes over them */
 export function stairHouse(b: Block, down = false): void {
   const s = b.walls; well(b, down); for (const [a, c] of railings(down)) railing(s, a, c);
-  const r = dice(77), run = (HEAD - FOOT) / STEPS, w = WIDE / 2, up = RISE / STEPS;
+  const r = dice(77), run = (HEAD - FOOT) / TREADS, w = WIDE / 2, up = RISE / RISERS;
   s.box([WEST, -0.12, -HALF], [down ? HOLE[0] : FOOT + 1.6, 0.02, HALF], STONE, { bevel: 0.01 });
   for (let k = 0; k < FLIGHTS; k++) {
     const east = k % 2 === 0, y0 = k * RISE, y1 = y0 + RISE, z = east ? -SIDE : SIDE;
-    for (let i = 0; i < STEPS; i++) {
+    for (let i = 0; i < TREADS; i++) {
       const x = east ? FOOT + run * i : HEAD - run * (i + 1), y = y0 + up * (i + 1); s.box([x, y - up - 0.16, z - w], [x + run, y, z + w], STONE);
       const nose = east ? x : x + run; s.box([nose - 0.02, y - 0.035, z - w + 0.04], [nose + 0.02, y + 0.004, z + w - 0.04], EDGE);
     }
