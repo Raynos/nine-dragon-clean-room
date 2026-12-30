@@ -15,7 +15,8 @@ async function passage(width: number, stride: number, heavy = false, floor: 'woo
     const b = new HeroBody(r.fight, stride===1 ? 'hero' : 'heroPhone');
     const length = (SWORD.guard+SWORD.blade)*b.body.body.s;
     const point = new Vector3(), palm = new Vector3(), prior = new Vector3();
-    const result = { knuckles:0, left:0, right:0, reach:0, speed:0, after:0, strikes:0 };
+    const impacts: number[] = [];
+    const result = { knuckles:0, left:0, right:0, reach:0, speed:0, after:0, strikes:0, impacts };
     for (let i=-36; i<99; i++) {
       if (i===0 || (!heavy && (i===19 || i===39))) r.hand.tap(heavy ? 'heavy' : 'attack');
       r.tick();
@@ -24,7 +25,13 @@ async function passage(width: number, stride: number, heavy = false, floor: 'woo
       const grip = b.body.sockets.gripR;
       grip.updateWorldMatrix(true,false);
       palm.setFromMatrixPosition(grip.matrixWorld).sub(b.body.group.position);
-      point.set(0,length,0).applyMatrix4(grip.matrixWorld).sub(b.body.group.position);
+      point.set(0,length,0).applyMatrix4(grip.matrixWorld);
+      const strikes = r.of('clang'), latest = strikes.at(-1);
+      if (latest?.wall && r.fight.time-latest.t < .056) {
+        const i = strikes.length-1;
+        impacts[i] = Math.min(impacts[i] ?? Infinity, point.distanceTo(latest.wall.at));
+      }
+      point.sub(b.body.group.position);
       if (i>=0) {
         result.knuckles = Math.max(result.knuckles, Math.abs(palm.x));
         result.left = Math.max(result.left,-point.x);
@@ -65,4 +72,11 @@ it('the same cut springs farther off sheet steel than off a wooden board', async
   const steel = await passage(.85,1), plank = await passage(.85,1,false,'wood');
   expect(steel.left).toBeCloseTo(plank.left,3);
   expect(steel.after).toBeLessThan(plank.after-.07);
+});
+
+it('each mark on a long wall lands within a hand of the actual swept point', async () => {
+  const { impacts } = await passage(.85,1);
+  impacts.push(...(await passage(.85,1,true)).impacts);
+  expect(impacts).toHaveLength(3);
+  expect(Math.max(...impacts), impacts.join(' ')).toBeLessThan(.135);
 });

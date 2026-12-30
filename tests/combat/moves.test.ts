@@ -121,6 +121,20 @@ describe('melee', () => {
     } finally { r.fight.phys.world.free(); }
   });
 
+  it('a check against a short board stays there even with a steel post farther along the stroke', async () => {
+    const r = await ring({ boxes:[
+      { ...box(-.95,52,0,.1,2,.72), floor:'wood' },
+      { ...box(-.95,52,-1.62,.1,2,.59), floor:'metal' },
+    ] });
+    try {
+      r.hand.tap('attack'); r.run(.6);
+      const wall = r.of('clang')[0].wall!;
+      expect(wall.floor).toBe('wood');
+      expect(wall.at.x).toBeCloseTo(-.85,4);
+      expect(Math.abs(wall.at.z)).toBeLessThan(.72);
+    } finally { r.fight.phys.world.free(); }
+  });
+
   it('the butterfly heavy comes out behind the foe, where cuts are worth half as much again', async () => {
     const r = await ring({ level: 5 }), f = dummy(r, 2, 'red_pole', 5);
     r.hand.tap('nextMelee'); r.run(0.05);

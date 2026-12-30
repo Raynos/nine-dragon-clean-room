@@ -564,7 +564,8 @@ export class Fighter {
     // When both walls crowd him, give the outgoing edge priority. A
     // back cut finishes at the other hand. A narrow wind-up still counts.
     const y = p.y + 1.1, phys = this.fight.phys;
-    let side = a.move.id === 'back cut' ? -1 : 1;
+    const out = a.move.id === 'back cut' ? -1 : 1;
+    let side = out;
     let hit = phys.cast(p.x,y,p.z,x*side,0,z*side,room);
     if (!hit) {
       side = -side;
@@ -573,6 +574,22 @@ export class Fighter {
     if (!hit) return;
     a.arc = RULES.elbowArc;
     const at = { x:p.x+x*side*hit.t, y, z:p.z+z*side*hit.t };
+    if (a.weapon === 'jian' && out === side) {
+      // Elbow room sets the arc, but the point touches the wall ahead
+      // of him. Use the radius and height of the forward sweep measured
+      // on the two rigs. On a short board the elbow contact is all we
+      // have. Never move the mark off the board or through a nearer one.
+      const back = out < 0, width = hit.t;
+      const radius = back ? 1.75 : a.move.heavy ? 1.84 : 1.67;
+      const fore = Math.sqrt(Math.max(0,radius*radius-width*width));
+      const height = p.y + (back ? 1.33-.13*width : 1-.26*width);
+      const dx = (x*side*width-z*fore)/radius, dz = (z*side*width+x*fore)/radius;
+      const edge = phys.cast(p.x,height,p.z,dx,0,dz,radius+.08);
+      if (edge && edge.collider === hit.collider) {
+        hit = edge;
+        at.x=p.x+dx*edge.t; at.y=height; at.z=p.z+dz*edge.t;
+      }
+    }
     const normal = { x:hit.nx, y:hit.ny, z:hit.nz };
     this.fight.emit({ type:'clang', wall:{ at, normal, floor:hit.floor ?? 'stone', heavy:!!a.move.heavy } });
   }
