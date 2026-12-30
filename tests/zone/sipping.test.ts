@@ -62,7 +62,7 @@ it('keeps the tea level and inside the wall as the ceramic turns, losing volume 
   tea.dispose();
 });
 
-it.each([20,60])('takes three drinks from the actual rim after leaving a close sword guard at %i Hz', async hz => {
+it.each([20,30,60])('takes three drinks from the actual rim after leaving a close sword guard at %i Hz', async hz => {
   const r = await ring();
   try {
     const body = new HeroBody(r.fight,hz===20?'heroPhone':'hero').body;
@@ -79,7 +79,8 @@ it.each([20,60])('takes three drinks from the actual rim after leaving a close s
     };
     const game = { scene, extras, hero, him:body, fight, camera:new PerspectiveCamera(), light:{}, sound };
     const zone = { game, fight } as unknown as Zone;
-    const dt = 1/hz, facing = -.155, { pos } = hero;
+    // The 30 Hz case records an ordinary walk stopping one step early.
+    const dt = 1/hz, facing = hz===30 ? -.242834686 : -.155, { pos } = hero;
     // The service front measured on the way in pushes the left palm
     // 12 cm off the bowl if the old sword limit leaks into this action.
     body.update(dt,{pos,facing,mode:'move',armed:true,grounded:true,vel:{x:0,y:0,z:0},
@@ -92,7 +93,8 @@ it.each([20,60])('takes three drinks from the actual rim after leaving a close s
         .sub(body.rig.restPos[body.rig.id.head]);
     }
     const by = { x:pos.x+Math.sin(facing)*1.45, y:pos.y, z:pos.z+Math.cos(facing)*1.45 };
-    const shelf = { at:{x:pos.x-.25,y:pos.y+.978,z:pos.z+(hz===20?.625:.402)}, facing:0 };
+    const shelf = hz===30 ? { at:{x:pos.x-.24931323,y:pos.y+.981,z:pos.z+.68959062}, facing:0 }
+      : { at:{x:pos.x-.25,y:pos.y+.978,z:pos.z+(hz===20?.625:.402)}, facing:0 };
     const from = { id:'tea',at:pos,reach:1.7,by,shelf,stand:null };
     const drink = eats(zone,'herbal-tea',from), dish = scene.getObjectByName('held dish')!;
     scene.add(body.group);

@@ -44,13 +44,15 @@ export class Serving {
       // Outside arm's reach the dish still arrives in his hands.
       const { at, facing } = shelf, tx = Math.cos(facing), tz = -Math.sin(facing);
       const dx0 = feet.x-at.x, dz0 = feet.z-at.z;
-      const reach = (dx0*tz-dz0*tx) / (this.cos*tx-this.sin*tz);
+      const across = this.cos*tx-this.sin*tz;
+      if (Math.abs(across)<.04) return;
+      const reach = (dx0*tz-dz0*tx) / across;
       const u = clamp((dx0+reach*this.sin)*tx+(dz0+reach*this.cos)*tz,-.45,.45);
       const dx = at.x + u*tx - feet.x, dz = at.z + u*tz - feet.z;
       const x = (dx*this.cos-dz*this.sin)/this.scale;
       const y = (at.y-this.origin.y)/this.scale;
       const z = (dx*this.sin+dz*this.cos)/this.scale;
-      if (Math.abs(x)<.095 && y>.98 && y<1.15 && z>.26 && z<.695) {
+      if (Math.abs(x)<.095 && y>.98 && y<1.15 && z>.26 && z+.53*Math.abs(x)<.725) {
         this.rest = {x,y,z};
         this.supported = true;
       }
@@ -60,7 +62,9 @@ export class Serving {
   body(t: number): HeroState {
     const { facing, origin:p, scale, bowl, cos:c, sin:s } = this;
     const weight = smooth(.355,TAKES,t) * (1-smooth(RETURNS,4.33,t));
-    const lift = smooth(TAKES,1.21,t) * (1-smooth(3.53,RETURNS,t));
+    // A longer reach starts with an earlier release of his last sip.
+    const extra = .038*smooth(.62,.725,this.rest.z);
+    const lift = smooth(TAKES,1.21+extra,t) * (1-smooth(3.53-extra,RETURNS,t));
     const fill = DIPS.reduce((sum,at)=>sum+smooth(at-.08,at+.135,t),0);
     let sip=0, swallow=0;
     for (const at of DIPS) {
@@ -79,7 +83,7 @@ export class Serving {
     const from=this.rest;
     // Fold through the hips during the reach. Both palms must meet the
     // low counter even when the last walking step ends a little short.
-    const lean=clamp((from.z-.39)*2.25+Math.abs(from.x)*.58,0,.69)*(1-lift);
+    const lean=clamp((from.z-.39)*2.25+Math.abs(from.x)*.58,0,.72)*(1-lift);
     const x=lerp(from.x,-.043,lift), y=lerp(from.y,1.24,lift), z=lerp(from.z,.33,lift);
     const here=this.centre.set(p.x+(c*x+s*z)*scale,p.y+y*scale,p.z+(c*z-s*x)*scale);
     here.x=lerp(here.x,this.mouth.x+front*s*scale,sip);
