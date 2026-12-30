@@ -4,6 +4,7 @@
 import * as THREE from 'three/webgpu';
 import { attribute, float, smoothstep, uv } from 'three/tsl';
 import type { Vec } from '../core/hook';
+import type { Deck } from '../move/deck';
 import { sends } from './sends';
 
 const KEPT = 12, SMOOTH = 4, SEGS = (KEPT - 1) * SMOOTH, LASTS = 0.085;
@@ -47,19 +48,23 @@ export class SteelBlur {
 }
 
 type Kind = 'spark' | 'blood' | 'dust';
-interface Bit { kind: Kind; p: THREE.Vector3; v: THREE.Vector3; t: number; span: number; size: number; floor: number; down: boolean }
+type Roof = Pick<Deck, 'pose' | 'hx' | 'hz' | 'y'>;
+interface Bit { kind: Kind; p: THREE.Vector3; v: THREE.Vector3; t: number; span: number; size: number; floor: number; down: boolean; roof?: Roof; hue: THREE.Color }
 const HUES: Record<Kind, THREE.Color[]> = {
   spark: [new THREE.Color(1.5, 1.25, 0.85), new THREE.Color(1.4, 0.95, 0.45)],
   blood: [new THREE.Color(0x5c0508), new THREE.Color(0x3d0306), new THREE.Color(0x74090c)],
   dust: [new THREE.Color(0x8d8175)],
 };
-const MAX = 260;
+const MAX = 260, G = 9.81, LIFT = .008;
 /** Sparks, blood and dust: one mesh, drawn out along the way each bit flies. Blood that comes down stays a while as a stain. */
 export class Bits {
   readonly mesh: THREE.InstancedMesh;
   private readonly all: Bit[] = [];
   private readonly tint = new THREE.InstancedBufferAttribute(new Float32Array(MAX * 4), 4);
   private readonly m = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly sc = new THREE.Vector3(); private readonly dir = new THREE.Vector3();
+  private readonly mount = new THREE.Quaternion();
+  private readonly world = new THREE.Vector3();
+  private readonly axis = new THREE.Vector3(0, 0, 1);
   private seed = 1;
   constructor() {
     const g = new THREE.SphereGeometry(0.5, 7, 5), mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });
@@ -69,40 +74,69 @@ export class Bits {
     this.mesh = new THREE.InstancedMesh(g, mat, MAX); this.mesh.frustumCulled = false; this.mesh.count = 0;
   }
   private dice(a: number, b: number): number { this.seed = (this.seed * 16807) % 2147483647; return a + (b - a) * (this.seed / 2147483647); }
-  private add(kind: Kind, at: Vec, vx: number, vy: number, vz: number, span: number, size: number, floor: number): void {
+  private add(kind: Kind, at: Vec, vx: number, vy: number, vz: number, span: number, size: number, floor: number, roof?: Roof): void {
     if (this.all.length >= MAX) this.all.shift();
-    this.all.push({ kind, p: new THREE.Vector3(at.x, at.y, at.z), v: new THREE.Vector3(vx, vy, vz), t: 0, span, size, floor, down: false });
+    const p = new THREE.Vector3(at.x, at.y, at.z), v = new THREE.Vector3(vx, vy, vz), hues = HUES[kind];
+    // The spray inherits the car's motion. Integrate it relative to the
+    // roof so both falling drops and their marks travel with the boards.
+    if (roof) {
+      const { x, y, z, rot } = roof.pose;
+      this.mount.set(rot.x, rot.y, rot.z, rot.w).invert();
+      p.set(at.x - x, at.y - y, at.z - z).applyQuaternion(this.mount);
+      v.applyQuaternion(this.mount);
+    }
+    this.all.push({ kind, p, v, t: 0, span, size, floor: roof?.y ?? floor, down: false, roof, hue: hues[this.seed % hues.length] });
   }
   /** metal on metal at `at`, thrown mostly along (dx, dz): two or three bright pictures */
   sparks(at: Vec, dx: number, dz: number, n: number, floor: number): void {
     for (let i = 0; i < n; i++) { const s = this.dice(3, 9); this.add('spark', at, dx * s + this.dice(-3.5, 3.5), this.dice(-0.5, 4.5), dz * s + this.dice(-3.5, 3.5), this.dice(0.05, 0.11), this.dice(0.005, 0.01), floor); }
   }
   /** a cut on a man: thrown the way the blade was going, a fan of drops and never a cloud */
-  blood(at: Vec, dx: number, dz: number, n: number, floor: number): void {
-    for (let i = 0; i < n; i++) { const s = this.dice(1.2, 5.2), r = this.dice(-0.9, 0.9); this.add('blood', at, dx * s - dz * r, this.dice(0.3, 2.9), dz * s + dx * r, 5, this.dice(0.012, 0.03), floor); }
+  blood(at: Vec, dx: number, dz: number, n: number, floor: number, roof?: Roof): void {
+    for (let i = 0; i < n; i++) { const s = this.dice(1.2, 5.2), r = this.dice(-0.9, 0.9); this.add('blood', at, dx * s - dz * r, this.dice(0.3, 2.9), dz * s + dx * r, 5, this.dice(0.009, 0.022), floor, roof); }
   }
   /** under a hard step */
   dust(at: Vec, n: number): void {
     for (let i = 0; i < n; i++) { const a = this.dice(0, 6.28), s = this.dice(0.3, 1.1); this.add('dust', { x: at.x, y: at.y + 0.03, z: at.z }, Math.cos(a) * s, this.dice(0.1, 0.4), Math.sin(a) * s, this.dice(0.35, 0.7), this.dice(0.1, 0.22), at.y); }
   }
   update(dt: number): void {
-    const { all, m, q, sc, dir } = this, up = dir.set(0, 0, 1).clone();
+    const { all, m, q, sc, dir, axis, world, mount } = this;
     for (let i = all.length - 1; i >= 0; i--) {
       const b = all[i];
       b.t += dt;
       if (b.t > b.span) { all.splice(i, 1); continue; }
       if (b.down) continue;
-      if (b.kind !== 'dust') b.v.y -= 13 * dt; else b.v.multiplyScalar(Math.exp(-3 * dt));
-      b.p.addScaledVector(b.v, dt);
-      if (b.kind === 'blood' && b.p.y <= b.floor + 0.008) { b.down = true; b.p.y = b.floor + 0.008; }
+      if (b.kind === 'dust') { const drag = Math.exp(-3 * dt); b.p.addScaledVector(b.v, (1 - drag) / 3); b.v.multiplyScalar(drag); continue; }
+      // Solve the instant of impact rather than advancing to the next
+      // picture, which moved a mark a hand's breadth at phone frame rates.
+      const h = b.p.y - b.floor - LIFT, vy = b.v.y;
+      const hit = b.kind === 'blood' && h + dt * (vy - .5 * G * dt) <= 0;
+      const t = hit ? (vy + Math.sqrt(vy * vy + 2 * G * Math.max(0, h))) / G : dt;
+      b.p.addScaledVector(b.v, t);
+      b.p.y -= .5 * G * t * t;
+      b.v.y -= G * t;
+      if (hit) {
+        if (b.roof && (Math.abs(b.p.x) > b.roof.hx || Math.abs(b.p.z) > b.roof.hz)) {
+          b.floor = -Infinity;
+          b.span = Math.min(b.span, b.t + .45);
+        } else { b.down = true; b.p.y = b.floor + LIFT; }
+      }
     }
     this.mesh.count = all.length;
     all.forEach((b, i) => {
       const u = b.t / b.span, speed = b.v.length();
-      q.setFromUnitVectors(up, speed > 0.01 && !b.down && b.kind !== 'dust' ? dir.copy(b.v).multiplyScalar(1 / speed) : up);
-      if (b.down) sc.set(b.size * 3.2, 0.004, b.size * 3.2); else if (b.kind === 'dust') sc.setScalar(b.size * (1 + 2.2 * u)); else sc.set(b.size, b.size, b.size + speed * (b.kind === 'spark' ? 0.022 : 0.012));
-      m.compose(b.p, q, sc); this.mesh.setMatrixAt(i, m);
-      const hues = HUES[b.kind], c = hues[i % hues.length], a = b.kind === 'dust' ? 0.13 * (1 - u) : b.kind === 'spark' ? 1 : b.down ? Math.min(0.85, (1 - u) * 3) : 0.95;
+      q.setFromUnitVectors(axis, b.down ? dir.set(b.v.x, 0, b.v.z).normalize() : speed > 0.01 && b.kind !== 'dust' ? dir.copy(b.v).multiplyScalar(1 / speed) : axis);
+      if (b.down) sc.set(b.size * 1.5, .003, b.size * (1.9 + .32 * Math.hypot(b.v.x, b.v.z))); else if (b.kind === 'dust') sc.setScalar(b.size * (1 + 2.2 * u)); else sc.set(b.size, b.size, b.size + speed * (b.kind === 'spark' ? 0.022 : 0.012));
+      world.copy(b.p);
+      if (b.roof) {
+        const { x, y, z, rot } = b.roof.pose;
+        mount.set(rot.x, rot.y, rot.z, rot.w);
+        world.applyQuaternion(mount);
+        world.x += x; world.y += y; world.z += z;
+        q.premultiply(mount);
+      }
+      m.compose(world, q, sc); this.mesh.setMatrixAt(i, m);
+      const c = b.hue, a = b.kind === 'dust' ? 0.13 * (1 - u) : b.kind === 'spark' ? 1 : b.down ? Math.min(0.85, (1 - u) * 3) : 0.95;
       this.tint.setXYZW(i, c.r, c.g, c.b, a);
     });
     sends(all.length, this.mesh.instanceMatrix, this.tint);

@@ -5,6 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { Fight } from '../combat/fight';
 import { cuts } from '../combat/hurt';
+import { Deck } from '../move/deck';
 import { Bits } from './effects';
 import { Fire } from './fire';
 import { Flying } from './flying';
@@ -30,7 +31,7 @@ export class Contact {
           // (thrown the way the edge went: across him for a cut, straight on for a thrust)
           const dx = h.dx * (across ? 0.45 : 1) + h.dz * across * 0.9, dz = h.dz * (across ? 0.45 : 1) - h.dx * across * 0.9, off = h.blocked ? 0.75 : 0.18, at = { x: h.at.x - h.dx * off, y: h.at.y, z: h.at.z - h.dz * off }; // (steel meets steel an arm's length in front of whoever held it up, not in his chest)
           if (h.blocked) { bits.sparks(at, -h.dx * 0.4, -h.dz * 0.4, 14, h.foe.pos.y); this.flash(at, 0.7); }
-          else if (h.weapon !== 'hook') bits.blood(at, dx, dz, h.killed ? 26 : h.heavy ? 20 : 9, h.foe.pos.y);
+          else if (h.weapon !== 'hook') bits.blood(at, dx, dz, h.killed ? 26 : h.heavy ? 20 : 9, h.foe.pos.y, h.foe.nav instanceof Deck ? h.foe.nav : undefined);
           break;
         }
         case 'parry': bits.sparks(e.at, Math.sin(hero.facing) * 0.2, Math.cos(hero.facing) * 0.2, 18, me.y); this.flash(e.at, 1); break;
