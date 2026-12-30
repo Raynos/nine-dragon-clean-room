@@ -60,7 +60,10 @@ it.each([true,false])('sends two answering swallows across the west roofs withou
   expect(sky.flow.sites).toContain(silver);
   expect(silver).toMatchObject({ x: -48, y: 281, z: 106 });
   sky.flow.both();
-  sky.flow.advance(4.79, eye);
+  sky.flow.advance(4.9, eye);
+  expect(silver.power, 'clear of the second wing').toBe(0);
+  expect(jade.power).toBeGreaterThan(0);
+  sky.flow.advance(.36, eye);
   expect(silver.power).toBeGreaterThan(0);
   sky.flow.salute('return');
   expect(silver.power).toBe(0);

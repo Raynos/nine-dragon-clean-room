@@ -205,7 +205,7 @@ export class FireSky {
       new Flower(-32, 272, 82, 13, SILVER, 1.03, .8, phone),
       new Flower(-50, 275, 112, 19, GOLD, 1.68, 1.13, phone),
     ];
-    this.sites = [...this.shells, new Flower(-48, 281, 106, 13, SILVER, 4.71, .8, phone)];
+    this.sites = [...this.shells, new Flower(-48, 281, 106, 13, SILVER, 5.17, .68, phone)];
   }
   private silver(site: 4 | 6): void {
     const old = this.shells[4]!;
