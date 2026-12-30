@@ -52,11 +52,15 @@ export class Treads {
     // (and where he may not, he is in a fight or on a lift: how that goes up and down says nothing of a stair)
     if (!this.seen || !may || went > 1 || Math.abs(dy) > 0.6) { this.climb = 0; this.known.length = 0; }
     else if (went > 1e-4) { this.ux = dx / went; this.uz = dz / went; this.climb += (Math.max(-1.2, Math.min(1.2, dy / went)) - this.climb) * (1 - Math.exp(-went / 0.35)); }
-    this.x = x; this.y = y; this.z = z; this.seen = true; this.stands = st.vel.x * st.vel.x + st.vel.z * st.vel.z < 0.1; this.low = LOW + (this.stands ? 0 : AHEAD);
+    this.x = x; this.y = y; this.z = z; this.stands = st.vel.x * st.vel.x + st.vel.z * st.vel.z < 0.1; this.low = LOW + (this.stands ? 0 : AHEAD);
     this.speed = Math.hypot(st.vel.x, st.vel.z);
     this.soon = this.sees && this.speed > 0.3 ? Math.max(-PITCH, this.soon - (dt * PITCH) / TAKES) : Math.min(0, this.soon + (dt * PITCH) / TAKES); this.sees = false;
     const free = may && st.grounded && st.mode === 'move' && !st.action && !st.clip && !st.blow && !st.load && !st.pole && !st.contact && !st.carried;
     this.on = Math.max(0, Math.min(1, this.on + (free ? dt : -dt) / FADE));
+    // Keep the grade across a single skipped tread. After a whole
+    // flight the angle of his descent says nothing about the landing.
+    this.seen = this.on > 0;
+    if (!this.seen) this.soon = 0;
     return this.on > 0 && st.grounded ? this.probe : null;
   }
   /** how steep his way is: as he has come, or as he is about to go down */

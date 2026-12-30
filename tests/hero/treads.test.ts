@@ -162,6 +162,28 @@ describe('over the landings of a whole stair', () => {
   }, 60000);
 });
 
+it('running out of a jump or a glide does not carry its downward grade onto the pavement', async () => {
+  const place = await yard([floor(0)]);
+  for (const mode of ['move', 'glide'] as const) for (const hz of [20, 30, 60]) {
+    const h = person(), t = onTreads(h, place.phys, () => true);
+    const st: HeroState = { mode, grounded: false, facing: 0, pos: { x: 0, y: 0, z: 0 },
+      vel: { x: 0, y: -2.6, z: 2.7 }, armed: false };
+    for (let i = hz; i > 0; --i) {
+      st.pos.y = 2.6*i/hz; st.pos.z = -2.7*i/hz;
+      h.update(1/hz, st);
+    }
+    st.mode = 'move'; st.grounded = true;
+    st.pos.y = 0; st.vel.y = 0; st.vel.z = 6;
+    for (let i = 0; i < hz; ++i) {
+      st.pos.z = 6*i/hz;
+      h.update(1/hz, st);
+      expect(h.ground?.rise?.(), `${mode} ${hz} Hz frame ${i}`).toBe(0);
+      expect(h.group.position.y).toBeGreaterThan(-.002);
+      expect(t.rays).toBeLessThanOrEqual(RAYS);
+    }
+  }
+});
+
 it('on a lift he stands on its floor, up and down, and takes it for no stair', async () => {
   const hands = new Hands(await yard([floor(0)]), { x: 0, y: 0.05, z: 0 }), h = person(), t = onTreads(h, hands.place.phys, () => !h.lifted); let y = 6;
   for (let i = 0; i < 240; i++) {
