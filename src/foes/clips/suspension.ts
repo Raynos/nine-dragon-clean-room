@@ -25,10 +25,10 @@ export function suspension(k: number): THREE.Mesh {
     const theta = side * j * 2 * Math.PI / 84, x = Math.sin(theta), z = Math.cos(theta);
     const bottom = new THREE.Vector3(x * (.091 - .009 * Math.max(0, z)),
       .004 - .026 * Math.min(0, z) ** 2, z * .115);
-    const top = new THREE.Vector3(x * .123, .004, z * .145);
+    const top = new THREE.Vector3(x * .12, .004, z * .142);
     const dy = top.clone().sub(bottom);
     const join = top.lerp(bottom, .5);
-    const strip = new THREE.BoxGeometry(.013, dy.length() + .002, .002);
+    const strip = new THREE.BoxGeometry(.012, dy.length() + .002, .002);
     strip.rotateY(theta).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(Y, dy.normalize()));
     pieces.push(strip.translate(join.x, join.y, join.z));
   }

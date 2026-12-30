@@ -35,12 +35,29 @@ it('fits the band inside the tilted shell without hiding the later reveal', () =
   const ring = hat.getObjectByName('suspension') as THREE.Mesh;
   const k = ho.rig.m.hk, p = ring.geometry.getAttribute('position');
   expect(ring.visible).toBe(true);
+  const sockets = (hat.children[0] as THREE.Mesh).geometry;
+  const wall = sockets.attributes.position, triangles = sockets.index!.array;
+  const ray = new THREE.Ray(), hit = new THREE.Vector3();
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
   let lugs = 0;
   const v = new THREE.Vector3(), edge = (x: number, z: number) => Math.hypot(x / .93, z / 1.1);
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).divideScalar(k);
     expect(edge(v.x, v.z)).toBeLessThan(.135);
-    if (edge(v.x, v.z) > .128) lugs++;
+    if (edge(v.x, v.z) > .128) {
+      lugs++;
+      // Each outer end seats in one of the six raised sockets. A
+      // protruding corner left a black dash on the outside of the hat.
+      ray.origin.set(0, v.y * k, 0);
+      ray.direction.set(v.x, 0, v.z).normalize();
+      let gap = Infinity;
+      for (let j = 0; j < triangles.length; j += 3) {
+        a.fromBufferAttribute(wall, triangles[j]); b.fromBufferAttribute(wall, triangles[j + 1]); c.fromBufferAttribute(wall, triangles[j + 2]);
+        if (ray.intersectTriangle(a, b, c, false, hit)) gap = Math.min(gap, ray.origin.distanceTo(hit) / k - Math.hypot(v.x, v.z));
+      }
+      expect(gap).toBeGreaterThan(0);
+      expect(gap).toBeLessThan(.005);
+    }
     const y = v.applyQuaternion(hat.quaternion).y + hat.parent!.position.y / k;
     if (v.z > .05) expect(y).toBeGreaterThan(.052 + .018);
   }
