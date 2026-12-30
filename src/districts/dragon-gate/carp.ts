@@ -69,6 +69,7 @@ export class Carp {
   readonly mesh: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial>;
   readonly lamp = new THREE.Vector3();
   get leader() { return this.rig.rig(0); }
+  scatter(): void { this.rig.scatter(); }
   constructor(phone: boolean, from = 0) {
     this.rig = new Flight(from);
     const geometry = paperBody(phone);

@@ -3,7 +3,7 @@
 // Distances in metres along the centreline, +z towards a fish's nose.
 import { CatmullRomCurve3, Vector3 } from 'three/webgpu';
 import type { Vec } from '../../core/hook';
-import { clamp } from '../../core/rng';
+import { clamp, smooth } from '../../core/rng';
 
 export const SCHOOL = 9, LAP = 20.4;
 const TAU = 2 * Math.PI;
@@ -45,12 +45,29 @@ export class Rig {
 }
 
 export class Flight {
+  private wake = Infinity;
   private readonly fish = Array.from({ length: SCHOOL }, (_, i) => new Rig(i));
   private readonly fore = new Vector3();
   private readonly aft = new Vector3();
   private readonly bend = new Vector3();
   constructor(private time = 0) { this.pose(time); }
   rig(index: number): Rig { return this.fish[index]!; }
+  /** As the updraft opens for a rider the pilots clear the west side.
+   * The lower circuit continues and the whole school stays in time. */
+  scatter(): void { this.wake = 0; }
+  private yieldToRider(r: Rig): void {
+    const a = r.at;
+    const t = this.wake - .024 * (a.x + 6);
+    const near = smooth(249.7, 254.5, a.y) * (1 - smooth(2, 8, a.x)) * smooth(108, 114, a.z);
+    const wave = near * smooth(0, 1.38, t) * (1 - smooth(1.81, 3.83, t));
+    a.x += 3.45 * wave;
+    a.y -= 4.63 * wave;
+    a.z -= 2.62 * wave;
+    const pitch = near * (-.46 * smooth(0, .61, t) * (1 - smooth(.69, 1.4, t))
+      + .33 * smooth(1.8, 2.67, t) * (1 - smooth(2.8, 3.83, t)));
+    r.along.multiplyScalar(Math.cos(pitch)).addScaledVector(r.up, Math.sin(pitch));
+    r.up.crossVectors(r.along, r.side);
+  }
 
   /** Sample the chord and curvature of the route over the length of each
    * body. The head and tail cut inside a turn, out of phase with the fins. */
@@ -76,6 +93,7 @@ export class Flight {
         r.at.y += .64 * Math.cos(4 * p + k);
       }
       r.at.y += .089 * Math.sin(5 * p + k) + r.rise;
+      if (this.wake < 4.2) this.yieldToRider(r);
       const bank = -curveX * 1.98 + .07 * Math.sin(3 * p + k);
       r.side.multiplyScalar(Math.cos(bank)).addScaledVector(r.up, Math.sin(bank));
       r.up.crossVectors(r.along, r.side);
@@ -88,6 +106,7 @@ export class Flight {
    * dodge faster. Integrate a damped suspension in bounded substeps. */
   move(dt: number, hero?: Vec): void {
     if (!(dt > 0)) return;
+    this.wake += dt;
     for (const r of this.fish) {
       const d = hero ? Math.hypot(hero.x - r.at.x, hero.y + 1 - r.at.y, hero.z - r.at.z) : Infinity;
       const target = clamp((2.65 + .7 * r.size - d) * .89, 0, 1.42);

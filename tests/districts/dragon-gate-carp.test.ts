@@ -45,6 +45,30 @@ it('sends a common school up from below the galleries on a continuous route', ()
   rows.forEach((r, i) => expect(r.at.distanceTo(first[i]!)).toBeLessThan(.001));
 });
 
+it('dives under the departure from the viewer and returns to formation without interrupting the circuit', () => {
+  for (const hz of [24, 60]) {
+    const f = new Flight(2.81), still = new Flight(2.81);
+    const r = f.rig(0);
+    const at = r.at.clone();
+    f.scatter();
+    f.move(0);
+    expect(at.distanceTo(r.at)).toBe(0);
+    let low = 0, fastest = 0;
+    for (let j = 0; j < hz * 5; j++) {
+      const before = r.at.clone();
+      f.move(1 / hz);
+      still.move(1 / hz);
+      fastest = Math.max(fastest, before.distanceTo(r.at) * hz);
+      low = Math.min(low, r.at.y - still.rig(0).at.y);
+      expect(Math.abs(r.along.dot(r.side)) + Math.abs(r.up.dot(r.side))).toBeLessThan(.00001);
+      expect(r.along.lengthSq()).toBeCloseTo(1, 5);
+    }
+    expect(low).toBeLessThan(-3.8);
+    expect(fastest).toBeLessThan(9.8);
+    expect(r.at.distanceTo(still.rig(0).at)).toBeLessThan(.01);
+  }
+});
+
 it('allows time to stop, lifts and scatters away from a crossing and settles back to the same route', () => {
   const f = new Flight(), still = new Flight();
   f.pose(0); still.pose(0);

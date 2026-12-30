@@ -2,6 +2,7 @@ import type { Game, Playing } from '../../../../pages/one/types';
 import type { Zone } from '../../open';
 import { angDiff, clamp, smooth } from '../../../core/rng';
 import { LanternWind } from './wind';
+import { showIn } from './show';
 
 export function holdsWind(h: Game['hero'], rising: boolean): boolean {
   return rising && !h.busy && !h.rooted && !h.tied && !h.how && !h.people.length && LanternWind.ready(h);
@@ -39,6 +40,7 @@ export function rideWind({ game, plays }: Pick<Zone, 'game' | 'plays'>): boolean
     skip() { skip = true; },
     stop() { wind.stop(); },
   };
-  if (!plays(ride)) return false;
-  return wind.begin();
+  if (!plays(ride) || !wind.begin()) return false;
+  showIn(game.scene)?.scatter?.();
+  return true;
 }

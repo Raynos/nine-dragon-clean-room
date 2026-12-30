@@ -80,6 +80,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
         },
         get ready() { return !wishes.flow.running; },
         get rising() { return wishes.flow.age < 14.4; },
+        scatter: () => school.scatter(),
         release: at => {
           if (!wishes.release()) return;
           festival.trigger(at);
