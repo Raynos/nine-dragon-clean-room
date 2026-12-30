@@ -13,6 +13,7 @@ const Z = 2.5, HATCH = -4.6;
 const HIGH = 5.2, FALLS = Math.sqrt((2 * HIGH) / 9.8), JUMPS = 0.62, LANDS = JUMPS + FALLS;
 /** the cuts */
 const LANDING = 1.12, FIST = LANDS + 0.05, GRAB = LANDS + 0.24, WEIGHT = LANDS + 0.66, HELMET = 4.65, TURN = 7.2;
+export const STRAIGHT = HELMET + 1.55;
 
 /** where the pylon stands over the roof at the scene's start, for whoever builds it: she steps off it at JUMPS */
 export const PYLON = { z: Z - 0.3 + ROOF.speed * (FALLS + JUMPS), up: HIGH } as const;
@@ -113,7 +114,7 @@ export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
   sets: [
     { t: LANDS, set: 'dip', to: 2, over: 0.14 }, { t: LANDS + 0.5, set: 'dip', to: 0.7, over: 1.2 },
     // his helmet: over one ear, until she puts it straight
-    { t: 0, set: 'helmet', to: 1, over: 0.5 }, { t: HELMET + 1.55, set: 'helmet', to: 0, over: 0.3, stay: true },
+    { t: 0, set: 'helmet', to: 1, over: 0.5 }, { t: STRAIGHT, set: 'helmet', to: 0, over: 0.3, stay: true },
     { t: 0, set: 'drums', to: 0, over: 0.2, stay: true },
   ],
   shakes: [{ t: LANDS, power: 0.7, for: 0.5 }],
@@ -121,7 +122,7 @@ export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
     { t: 0, sound: 'slip', at: 'ho:feet' }, { t: 0.3, sound: 'hush' }, { t: 0.74, sound: 'snatch', at: 'hero:handL' },
     { t: LANDING + 0.02, sound: 'robe', at: 'zhen:chest' }, { t: LANDS, sound: 'land', at: 'zhen:feet' }, { t: GRAB, sound: 'grab', at: 'ho:collar' }, { t: GRAB + 0.06, sound: 'creak', at: 'zhen:feet' },
     { t: WEIGHT - 0.3, sound: 'roll', at: 'bucket:feet' }, { t: WEIGHT + 0.74, sound: 'stop', at: 'bucket:feet' },
-    { t: HELMET + 0.3, sound: 'heels', at: 'ho:feet' }, { t: HELMET + 1.62, sound: 'helmet', at: 'ho:top' },
+    { t: HELMET + 0.3, sound: 'heels', at: 'ho:feet' }, { t: STRAIGHT + .07, sound: 'helmet', at: 'ho:top' },
     { t: TURN + 0.85, sound: 'step', at: 'zhen:feet' }, { t: TURN + 1.25, sound: 'step', at: 'zhen:feet' },
   ],
   events: [{ t: LANDS, do: 'zhen lands' }, { t: HELMET, do: 'ho is safe' }, { t: 10.7, do: 'talk', with: 'm01-both-hands' }],

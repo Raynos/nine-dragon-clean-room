@@ -9,6 +9,7 @@ import type { SceneData } from '../scene/data';
 import { ScenePlayer } from '../scene/player';
 import { CABLE_CAR } from '../move/cars';
 import { people, readies } from './ready';
+import { straighten } from './straighten';
 import { Defeat } from './props';
 import { c02 } from './scenes/c02';
 import { c03, T3 } from './scenes/c03';
@@ -46,6 +47,8 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   } });
   let refused: string | null = 'not now', due = 0, waits = 0, lately = -1, where = -1;
   const here = Object.keys(scene.cast).flatMap((who) => { const p = cast.get(who); return p ? [[who, p] as const] : []; });
+  const setHat = third ? null : straighten(cast.get('ho')!.body, cast.get('zhen')!.body);
+  if (setHat) here.sort(([a], [b]) => Number(a === 'zhen') - Number(b === 'zhen'));
   for (const [, p] of here) { p.mesh.visible = false; g.scene.add(p.mesh); }
   can.visible = false; g.scene.add(can); if (props) g.scene.add(props.group);
   const begin = (): void => { if (refused) refused = scenes.play(scene, true, true); };
@@ -68,7 +71,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
       if (!scenes.main) return;
       const k = at(between), acting: Map<string, ActorPose> = scenes.actors(k), shot = scenes.staged(k)?.i ?? -1, fresh = shot !== lately; lately = shot;
       const air = { x: 0.8, y: 0, z: -g.drift.speed * 1.2 };
-      for (const [who, p] of here) { const a = acting.get(who); p.mesh.visible = !!a; if (!a) continue; if (who === 'ho') p.askew = nums.helmet; p.drawn = third; p.show(a, dt * scenes.pace, air, fresh); }
+      for (const [who, p] of here) { const a = acting.get(who); p.mesh.visible = !!a; if (!a) continue; if (who === 'ho') p.askew = nums.helmet; p.drawn = third; p.show(a, dt * scenes.pace, air, fresh, who === 'zhen' ? setHat?.(scenes.main.t + k * M.tick) : undefined); }
       if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(scenes.main.t, g.deck!.point(0, 0), [nums.sign1, nums.sign2, nums.sign3]); }
       const b = acting.get('bucket'); can.visible = !!b; if (b) { can.position.set(b.pos.x, b.pos.y + 0.16, b.pos.z); can.rotation.z = -b.pos.x / 0.16; }
     },

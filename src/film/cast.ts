@@ -3,6 +3,7 @@
 // the skeleton before the cloth is worked out, so the clothes go along. The same calls as the grey stand-ins (people.ts).
 import * as THREE from 'three/webgpu';
 import { ZHEN } from '../duel/body';
+import type { Touch } from './straighten';
 import { Worn } from '../faces/worn';
 import { CREW, HO, lidOn, ringOn } from '../foes/clips/crew';
 import { HIM } from '../hero/him';
@@ -56,6 +57,7 @@ export class RealPerson {
   askew = 0;
   private readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' };
   private held: Held = stands();
+  private touch?: Touch;
   private readonly lid: THREE.Object3D | null = null;
   private readonly at: THREE.Vector3[]; private readonly turn: THREE.Quaternion[];
   private readonly feet = V();
@@ -136,9 +138,18 @@ export class RealPerson {
       const fist = s === 'L' ? h.fistL : h.fistR;
       if (fist > 0.01 && !bound) for (let f = 1; f < 5; f++) for (let j = 0; j < 3; j++) { const b = rig.finger(s, f, j); S.localQ[b].copy(rig.localQ[b]).multiply(Q().setFromAxisAngle(ACROSS, -[1.25, 1.5, 0.95][j] * fist)); }
     }
+    if (this.touch) {
+      const { wrist, palm, fingers, reach } = this.touch;
+      const turn = this.turn[id.handR].clone().slerp(own.clone().multiply(palm), reach);
+      const point = this.at[id.handR].clone().lerp(local(wrist), reach);
+      const elbow = V(-.55, -.8, -.55).lerp(V(0, -1, 0).applyQuaternion(turn), .8 * Math.sin(reach * Math.PI / 2));
+      this.limb(id.armR, id.foreR, id.handR, point, elbow, turn);
+      for (const { joint, q } of fingers) S.localQ[joint].slerp(q, reach);
+    }
   }
   /** `air`: how the wind blows here (m/s). `dt` 0 draws the same moment again */
-  show(a: ActorPose, dt: number, air: P3, shot = false): void {
+  show(a: ActorPose, dt: number, air: P3, shot = false, touch?: Touch): void {
+    this.touch = touch;
     const { st } = this, blow = a.strike, cut = this.fresh || shot || this.feet.distanceToSquared(V(a.pos.x, a.pos.y, a.pos.z)) > 1.5;
     this.feet.set(a.pos.x, a.pos.y, a.pos.z); this.held = a.held ?? stands();
     st.pos = a.pos; st.facing = a.facing; st.vel = a.vel; st.grounded = !a.air; st.lookAt = a.lookAt; st.gaze = a.gaze; st.face = a.face; st.wind = air; st.talk = (a as { talk?: number }).talk ?? 0;
@@ -156,7 +167,7 @@ export class RealPerson {
   }
   get head(): Worn | null { return this.worn; }
   /** the scene is over: the body does its own clips again and no more, for whoever has it next */
-  let(): void { this.held = stands(); this.askew = 0; this.fresh = true; }
+  let(): void { this.held = stands(); this.askew = 0; this.touch = undefined; this.fresh = true; }
   /** when it goes, what the graphics card holds of it goes too */
   dispose(): void { for (const m of this.body.meshes) (m as THREE.Mesh).geometry.dispose(); }
 }

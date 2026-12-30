@@ -1,0 +1,63 @@
+import { type Mesh, type SkinnedMesh, Matrix4, Triangle, Vector3 } from 'three/webgpu';
+import { expect, it } from 'vitest';
+import { smooth } from '../../src/core/rng';
+import { ZHEN } from '../../src/duel/body';
+import { RealPerson } from '../../src/film/cast';
+import { C02, STRAIGHT } from '../../src/film/scenes/c02';
+import { straighten } from '../../src/film/straighten';
+import { HO, lidOf } from '../../src/foes/clips/crew';
+import { create, type Hero } from '../../src/hero/hero';
+import { Score } from '../../src/scene/score';
+
+const make = (name: 'zhen' | 'ho') => {
+  const { params, seed, outfit } = name === 'ho' ? HO : ZHEN;
+  const Film = RealPerson as unknown as new(kind: typeof name, body: Hero, worn: null) => RealPerson;
+  return new Film(name, create(params, seed, 'hero', { outfit }), null);
+};
+
+it('puts two pads under the brim and the thumb against the fold through the whole turn', () => {
+  const ho = make('ho'), zhen = make('zhen'), fit = straighten(ho.body, zhen.body);
+  const score = new Score(C02, { take: () => 1, length: () => 1 });
+  const zero = { x: 0, y: 0, z: 0 }, live = { aspect: 1.6, base: { ...zero, yaw: 0 }, hero: { pos: zero, facing: 0, vel: zero } };
+  const lid = lidOf(ho.body)!, shell = (lid.children[0] as Mesh).geometry;
+  const part = (i: number) => new Vector3().fromBufferAttribute(shell.attributes.position, shell.index!.getX(i));
+  const triangles: Triangle[] = [];
+  for (let i = 0; i < shell.index!.count; i += 3) {
+    const a = part(i);
+    if (a.y < .025 && a.z > .07) triangles.push(new Triangle(a, part(i + 1), part(i + 2)));
+  }
+  const { rig, bones } = zhen.body, wrist = bones[rig.id.handR], fore = bones[rig.id.foreR];
+  const skin = zhen.body.meshes.find(m => m.name === 'skin') as SkinnedMesh;
+  const { skinIndex, position } = skin.geometry.attributes;
+  const digits = [0, 1, 2].map(f => [0, 1, 2].map(k => rig.finger('R', f, k)));
+  const pad = Array.from({ length: position.count }, (_, i) => digits.findIndex(ids => ids.includes(skinIndex.getX(i))));
+  const p = new Vector3(), q = new Vector3();
+  let bend = 0, most = 0, checks = 0;
+  for (let i = -22; i < 33; i++) {
+    const t = STRAIGHT + i / 30;
+    ho.askew = 1 - smooth(STRAIGHT, STRAIGHT + .3, t);
+    ho.show(score.actor('ho', t, live), 1 / 30, zero);
+    zhen.show(score.actor('zhen', t, live), 1 / 30, zero, false, fit(t));
+    zhen.mesh.updateMatrixWorld();
+    const up = new Vector3(0, 1, 0).transformDirection(wrist.matrixWorld);
+    bend = Math.max(bend, up.angleTo(wrist.getWorldPosition(p).sub(fore.getWorldPosition(q))));
+    if (i < 0 || i > 10 || i % 2) continue;
+    const local = new Matrix4().copy(lid.matrixWorld).invert().multiply(skin.matrixWorld);
+    const gap = digits.map(() => Infinity);
+    pad.forEach((f, v) => {
+      if (f < 0) return;
+      skin.applyBoneTransform(v, p.fromBufferAttribute(position, v)).applyMatrix4(local);
+      if (p.z > .22 || Math.abs(p.y) > .04) return;
+      for (const triangle of triangles) {
+        triangle.closestPointToPoint(p, q);
+        gap[f] = Math.min(gap[f], p.distanceTo(q));
+      }
+    });
+    most = Math.max(most, ...gap);
+    checks++;
+  }
+  expect(checks).toBe(6);
+  expect(most).toBeLessThan(.0014);
+  expect(bend).toBeLessThan(1.12);
+  expect(fit(STRAIGHT + 1.1)).toBeUndefined();
+});
