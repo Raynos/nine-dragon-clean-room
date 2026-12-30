@@ -45,7 +45,7 @@ Each column is a separate score out of ten. The last column combines the reviewe
 | Physics | 6 | 6 | 7 | The catch now peaks at 39.47 and 39.82 m/s². Transfer more load through the elbows and shoulders as the [fabric opens](dive-rise8.jpg). |
 | Sound design | 7 | 6 | 7 | At 12–14 s in the portrait dive a cook's shout cuts off mid-sentence. Track height and let his voice decay through the intervening floors. |
 | Immersion | 7 | 7 | 7 | The second opening crosses washing at 11.8 and 12.7 s on desktop. Clear a gap around the moving hands. |
-| Gameplay | 8 | 8 | 7 | The [manual tilt](tall-rise7.jpg) keeps the well in view. A late swipe changed orientation by 41.55° in 46.5 ms. Limit pitch acceleration through the return. |
+| Gameplay | 8 | 8 | 7 | The [manual tilt](tall-rise7.jpg) keeps the well in view. A swipe changes the view by 41.5° over 317 ms of simulation. Measure the individual steps when several touch events arrive together. |
 | Art direction | 8 | 8 | 8 | The [red scarf and lanterns](dive-rise13.jpg) read from above. Distant towers still repeat at noon. Break up rooflines in silhouette. |
 | Performance | 5 | 5 | 5 | The [station approaches](platform-start.jpg) contain 24 intervals over 60 ms. Separate district activation cost from shader compilation. |
 | Overall wow factor | 8 | 8 | 9 | The [second ascent](touch-rise12.jpg) rewards a risky catch. Let the approach direction perturb the carp on the return path. |

@@ -33,7 +33,7 @@ All three reviewers examined the frozen build, gameplay recordings, stereo sound
 | Category | Graphics | Motion | Direction | Evidence and next correction |
 |---|---:|---:|---:|---|
 | Photorealism | 6 | 5 | 5 | In the [inspection](station-inspection.jpg) there is daylight between the glove and the pail wire. Close the thumb around the bail. |
-| Visual fidelity | 7 | 6 | 7 | The roof wedge is gone. A turn on [touch](tall-rise7.jpg) changes the view 41° in under 50 ms. Bound the change in pitch during steering. |
+| Visual fidelity | 7 | 6 | 7 | The roof wedge is gone. A turn on [touch](tall-rise7.jpg) changes the view 41° over 283 ms of simulation. Check the largest step on individual frames. |
 | Lighting | 7 | 6 | 7 | Smoke catches gold light, but the distant terraces remain nearly uniform. Vary atmospheric extinction with sheltered valleys. |
 | Materials and textures | 7 | 7 | 7 | The hemp now has a twist. The binding retains a hard edge and the roof rust ignores drainage. Let corrosion follow seams and screws. |
 | Environmental detail | 8 | 7 | 7 | Similar shirts repeat along the suspended village. Vary their spacing, replace some with heavy bedding and leave empty lines. |
@@ -48,6 +48,8 @@ All three reviewers examined the frozen build, gameplay recordings, stereo sound
 | Overall wow factor | 8 | 8 | 9 | The second release and the catch make a strong pair. The abrupt switch between the viewer and normal control still breaks the approach. |
 
 ## Recorded performance
+
+**Timing correction.** In the earlier flight tables, `elapsed_ms` marks the start of each batch of commands. The camera was read after dispatch. The apparent 47.6 ms swipe in this run spans 11.150 to 11.433 seconds on the simulation clock, with seven render callbacks in that interval. The [eighth](../crosswind/README.md) spans nine callbacks. Use `simulation_s` for camera travel and the separate callback log for pacing. The independent grades are unchanged.
 
 The six [timing windows](cost.csv) below match the previous review. These are intervals between render callbacks during recording on a Mac, with Chrome touch emulation for portrait. The [flight samples](controls.csv) include camera pose and the controls for the plunge. The two walks end before boarding. Flight windows span the first 11.2 simulated seconds, extended to 15 seconds for the dives.
 
