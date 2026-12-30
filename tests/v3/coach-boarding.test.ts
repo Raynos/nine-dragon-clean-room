@@ -49,5 +49,13 @@ it('already draws the bag carrier’s close mesh before cutting to Ho', async ()
     for (let i = 0; i < 14; i++) draw();
     expect(porter.anim.face.cur.smileL).toBeLessThan(.04);
     expect(porter.anim.face.cur.wideEyes).toBeGreaterThan(.28);
+    const [shopper] = fitted.mock.calls.find(([, name]) => name === 'carrier')!;
+    const wrist = () => shopper.doll.wp[shopper.rig.id.handR].y;
+    car.aisle.hear('other', 1.44, 0, hero.pos);
+    draw();
+    expect(wrist()).toBeGreaterThan(1.11);
+    car.back();
+    for (let i = 0; i < 14; i++) { car.tick(1 / 30); car.draw(1 / 30); }
+    expect(wrist()).toBeLessThan(1);
   } finally { car.stop(); fitted.mockRestore(); vi.unstubAllGlobals(); }
 }, 30000);

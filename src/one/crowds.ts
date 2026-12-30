@@ -20,6 +20,7 @@ import type { StreetVoiceId } from '../town/lines';
 import { CANVAS } from './folk';
 import { Aisle, type Glances } from './aisle';
 import { Canary } from './canary';
+import { Bracing } from './coach-pose';
 import { Startle, type Place } from './startle';
 
 /** what these need of the page's game (pages/one/types.ts, Game) */
@@ -34,6 +35,7 @@ interface Spot { who: StreetVoiceId; child?: boolean; from: readonly [x: number,
 class One implements Live {
   gaze?: Vec | null;
   expression: Live['expression'] = null;
+  afterPose?: Live['afterPose'];
   body?: string;
   readonly who: Live['who']; readonly pos: Vec; readonly vel: Vec = { x: 0, y: 0, z: 0 }; facing: number; doing: Live['doing'] = 'stand'; look: Vec | null = null; far = 0; readonly idle = true; act: Live['act'] = null; job: Live['job'] = null; readonly seat?: number;
   pose: Pose | null; holds: readonly Thing[]; own: RGB = hex(0x26231f); wears?: Dye;
@@ -106,7 +108,8 @@ export async function passengers(game: Stage): Promise<Passengers> {
   const heads = typeof createImageBitmap === 'function' ? FACES : undefined;
   const view = new CrowdView(game.scene, game.camera, { bodies: 16, roster: nightRoster(24).filter((o) => o.key !== HER), heads, most: 20, dye: nightDye, night: true, shade: new FloorShade(), things: new Things(24), heldOnPhone: true });
   const people = CAR.map((s, i) => new One(`car/${i}`, 610 + i * 13, { ...s, face: s.seat ? (s.from[0] > 0 ? -Math.PI / 2 : Math.PI / 2) : Math.atan2(SEAT.x - s.from[0], SEAT.z - s.from[1]) + (hash2(i, 5) - 0.5) }));
-  people.forEach((p, i) => { p.body = CAR[i]!.body; });
+  const bracing = new Bracing();
+  people.forEach((p, i) => { p.body = CAR[i]!.body; p.afterPose = bracing.pose(i, p); });
   await view.make();
   const byDoors = { x: 0, y: SEAT.y, z: 0 };
   const aisle = new Aisle(people), bird = new Canary(game);
@@ -117,6 +120,7 @@ export async function passengers(game: Stage): Promise<Passengers> {
   const step = (dt: number): void => {
     clock += dt; if (gone >= 0) gone += dt;
     bird.tick(dt, gone < 0 ? aisle.officer : null);
+    bracing.tick(dt, bird.group.rotation.x, gone < 0 ? aisle.officer : null, gone < 0 ? aisle.reply : null);
     // (once he is out on the roof they are at the windows, and see who goes past)
     const out = game.hero.pos.y > 2.5;
     people.forEach((p, i) => {

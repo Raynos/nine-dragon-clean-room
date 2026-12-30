@@ -74,6 +74,8 @@ export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonl
   gaze?: Vec | null;
   /** A reaction to someone else. Absent or null, their pose sets it. */
   expression?: FacePose | null;
+  /** A second motion over their own stance, job and grip. */
+  afterPose?: Bend;
 }
 /** Bodies past six metres have the light shader (lite.ts): five judges saw no loss (22 December). Off only to measure what it saves; set it before anybody is made */
 export const LITE = { on: true };
@@ -363,7 +365,7 @@ export class CrowdView {
     b.pose = a.pose ?? null;
     b.job = pace > 2.6 ? (a.job === 'parcel' ? 'parcel' : null) : pace > 0.25 && a.job !== 'carry' && a.job !== 'parcel' ? null : a.job;
     // (whoever is new begins in turn, so that not all of them come in the same picture)
-    b.waits = b.fresh ? 1 + (b.row % 3) : every; b.update(Math.min(0.1, b.due), ground, glides ? every : 1);
+    b.waits = b.fresh ? 1 + (b.row % 3) : every; b.update(Math.min(0.1, b.due), ground, glides ? every : 1, a.afterPose);
     b.due = 0;
   }
 }

@@ -58,6 +58,7 @@ export class Aisle {
   private offered = false;
   get quiet(): boolean { return this.line === 'other' && this.since > .38; }
   get officer(): number | null { return this.line === 'other' ? this.since : null; }
+  get reply(): number | null { return this.line === 'fit' ? this.since : null; }
   canary?: Vec;
 
   constructor(people: readonly Rider[]) {

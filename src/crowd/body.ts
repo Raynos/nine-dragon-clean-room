@@ -284,7 +284,7 @@ export class Body {
     d.q[id.eyeR].setFromEuler(_turn.set(down, around + focus, 0, 'YXZ'));
   }
   /** A step of their pose, and its bones into the picture. `steps`: they get there in so many pictures, this one and the next (glides) */
-  update(dt: number, ground: GroundProbe | null, steps = 1): void {
+  update(dt: number, ground: GroundProbe | null, steps = 1, afterPose?: Bend): void {
     const { st, anim, doll, rig, bones, row } = this, anew = this.fresh;
     if (steps > 1 && !anew) this.keeps(this.from ??= new Float32Array(doll.wq.length * 7));
     if (this.to) doll.stale();
@@ -320,6 +320,7 @@ export class Body {
     // (one pose goes over into the next: from the one they had a moment ago)
     if (this.pose !== this.was) { this.was = this.pose; this.last = anew || !this.drawn.length ? null : this.drawn.map((q) => q.clone()); this.lastHips.copy(this.drawnHips); this.turns = 0; }
     if (this.pose) { if (typeof this.pose === 'function') this.pose(doll, this.t); else bend(doll, this.pose, this.t); }
+    if (afterPose) { doll.solve(); afterPose(doll, this.t); }
     if (this.last) { this.turns += dt / OVER; if (this.turns >= 1) this.last = null; else { const k = this.turns * this.turns * (3 - 2 * this.turns); for (let i = 0; i < doll.q.length; i++) doll.q[i].copy(_q.copy(this.last[i]).slerp(doll.q[i], k)); doll.hips.copy(_v.copy(this.lastHips).lerp(doll.hips, k)); } }
     if (this.own) { doll.q.forEach((q, i) => { (this.drawn[i] ??= new THREE.Quaternion()).copy(q); }); this.drawnHips.copy(doll.hips); }
     if (this.serving && (st.lookAt || Math.abs(this.yaw) + Math.abs(this.pitch) > .001)) this.glance(dt);
