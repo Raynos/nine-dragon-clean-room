@@ -51,6 +51,15 @@ function thinned(m: HairMaterial, hard: N, half: N): void {
   m.alphaToCoverage = true; m.maskNode = either(hard, half.greaterThan(0)); m.opacityNode = either(float(1), half);
 }
 
+// The painted brow already carries the colour of a mass of hairs. Drawing a
+// tenth-of-a-pixel strip across it as one black pixel flickers as he talks.
+// strip.x spans one individual hair, so its change is hairs per pixel.
+function browCoverage(strip: N, single: N): N {
+  const p = t.positionGeometry, front = smoothstep(-.045, -.025, p.z);
+  const brow = smoothstep(.005, .011, p.y).mul(smoothstep(.038, .031, p.y)).mul(front);
+  return single.mul(brow).mul(smoothstep(2.5, 6, t.fwidth(strip.x))).oneMinus().toVar('browCoverage');
+}
+
 const v3 = (get: (f: Face) => readonly number[]): N => own(new THREE.Vector3(), once((f) => new THREE.Vector3(...get(f)))), n1 = (get: (f: Face) => number): N => own(0, get);
 /** how a head's hair looks, read from the head that is drawn (own.ts) */
 const look = { grey: v3((f) => f.look.hair?.grey ?? [0, 0, 0]), greys: n1((f) => (f.look.hair?.grey ? 1 : 0)), even: n1((f) => f.look.hair?.even ?? 0), under: n1((f) => f.look.hair?.under ?? .42), bound: n1((f) => (f.look.hair?.bound ? 1 : 0)) };
@@ -91,8 +100,8 @@ function makeHair(sheet: THREE.Texture, cards: boolean, over: Ground | null): TH
   const colour = mix(v3((f) => f.look.hair?.root ?? LOCKS.root), v3((f) => f.look.hair?.tip ?? LOCKS.tip), smoothstep(.1, 1, strip.y).mul(.6).add(shade.mul(.4)));
   const under = mix(1, look.under, on); // the shell lies in the shadow of the locks
   m.colorNode = colour.mul(under).mul(bright.mul(bright).mul(.85).add(.06)).mul(deep.mul(.75).add(.25));
-  const there = mix(lock.a, cover, one);
-  thinned(m, there.greaterThan(.42), smoothstep(.08, t.fwidth(there).add(.0801), there));
+  const there = mix(lock.a, cover, one), brow = browCoverage(strip, one);
+  thinned(m, there.mul(brow).greaterThan(.42), smoothstep(.08, t.fwidth(there).add(.0801), there).mul(brow));
   m.roughnessNode = mix(.62, .4, wet);
   m.specularIntensityNode = float(.25);
   m.aoNode = deep.mul(.5).add(.5);
@@ -155,7 +164,7 @@ function dressCards(m: HairMaterial, strip: N, along: N, atlas: THREE.Texture, w
   const unresolved = smoothstep(3, 19, footprint).mul(fill.oneMinus());
   const areaWeight = mix(.08, 1, unresolved);
   const covered = mix(mix(sharp, alpha, areaWeight), 1, solid.add(thread));
-  const coverage = covered.mul(spreadSingles(m, strip));
+  const coverage = covered.mul(spreadSingles(m, strip)).mul(browCoverage(strip, solid));
   const pixel = t.screenCoordinate.xy;
   const grid = pixel.add(vec2(pixel.y, pixel.x.negate()).mul(shade));
   const noise = t.interleavedGradientNoise(grid.add(vec2(shade.mul(157), shade.mul(391))));
