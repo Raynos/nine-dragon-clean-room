@@ -240,6 +240,17 @@ export const RECIPES: Record<SfxId, Recipe> = {
     s.ring({ f: rand(1400, 1700), r: [1, 2.67], dur: .083, peak: .065 });
     s.noise({ t: .01, dur: .18, a: .022, peak: .26, f: 3000, f2: 870, q: .89, lin: true });
   } },
+  deck_strike: { g: .78, sp: 1.25, ref: 7, fn: s => {
+    // Boot rubber stops first, then the panel bows between the ribs.
+    // The other foot takes less weight and lands a fraction later.
+    const other = rand(.032, .067), panel = rand(167, 186);
+    s.noise({ dur: .086, peak: .52, f: 1500, f2: 390, q: .75, type: 'lowpass' });
+    thump(s, .003, 139, 50, .185, .63);
+    s.ring({ t: .006, f: panel, r: [1, 1.72, 2.85, 4.1], dur: .29, peak: .143, tilt: 1.18 });
+    s.noise({ t: other, dur: .079, peak: .39, f: 2250, f2: 540, q: .94 });
+    thump(s, other, 178, 67, .13, .31);
+    s.ring({ t: other, f: panel, r: [1, 2.85], dur: .19, peak: .074 });
+  } },
   line_catch: { g: .81, sp: 1.6, ref: 7, fn: s => {
     // The hook loads first. Weight reaches the deck through the rail,
     // and the last stretch of cable vibrates against the ferrule.

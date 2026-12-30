@@ -50,6 +50,12 @@ export function fightCues(fight: Fight, out: Speaker): void {
   fight.on((e) => {
     switch (e.type) {
       // ---- the foes
+      case 'deck_impact': {
+        const force = Math.min(1, e.speed / 21);
+        at('deck_strike', e.at, { volume: .21 + .94 * force, pitch: 1.17 - .25 * force });
+        if (e.wet > 0) at('step_wet', e.at, { volume: e.wet * (.54 + 1.14 * force), pitch: .96 - .12 * force });
+        break;
+      }
       case 'mask_step':
         at('step_stone', e.at, { volume: 2.1, pitch: .73 + e.lane * .11 });
         at('step_metal', e.at, { volume: .9, pitch: 1.63 });

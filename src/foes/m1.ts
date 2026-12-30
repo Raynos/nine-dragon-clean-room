@@ -11,10 +11,11 @@ import type { GangRole } from '../hero/gang';
 import { LINES, Rail, type Roof } from '../kit/lines';
 import { M } from '../metrics';
 import { HANDRAIL } from '../move/cars';
-import type { Deck } from '../move/deck';
+import { Deck } from '../move/deck';
 import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
 import { partsOf } from '../yard/parts';
+import { weather } from '../zone/city/now';
 import { BAND, BRAKE, bucketIn, CREW, cutOn, HO, ringOf } from './clips/crew';
 import type { Foe } from './foe';
 import { OWN } from './kinds';
@@ -96,12 +97,28 @@ function whole(m: Mind): Mind {
 // full view. His overhead name and direction arrow wait for his turn.
 function reserve(f: Foe): void { f.hidden = true; f.hold(Infinity); }
 
+/** The pylon supplies his first descent. After a throw, gravity
+ * supplies the one from the rail. Catch both before his feet stop. */
+function touchdown(f: Foe, speed: number): void {
+  const deck = f.nav;
+  if (speed < 4 || !(deck instanceof Deck) || !deck.on(f.pos)) return;
+  const p = toCar(deck.pose, f.pos);
+  if (Math.abs(p.y - deck.y) > .12) return;
+  const at = deck.point(p.x, p.z), rain = weather();
+  const wet = rain && rain.now > .15 && !rain.dry(at) ? rain.now : 0;
+  f.fight.emit({ type: 'deck_impact', at, foe: f, speed, wet });
+}
+
 /** His kind, who first has to get here. Until he is on the roof and clipped nobody can hurt him, and he hurts nobody */
 function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: Grip) => void, post?: Post): OwnKind {
   return { ...kind, mind: (f, b) => {
-    const own = whole(kind.mind(f, b)), { move, blow: hurt, fight } = own;
+    const own = whole(kind.mind(f, b)), { move, blow: hurt, fight, land } = own;
     let t = 0, on = false, was: Vec | null = null, ready = 0;
     own.fight = () => post?.moves(f, b) || fight?.() || false;
+    own.land = fall => {
+      if (on && f.line && !f.line.held && fall > .35) touchdown(f, -f.vel.y);
+      land?.(fall);
+    };
     own.move = () => {
       if (on) {
         if (own.look?.landsIn !== undefined) {
@@ -121,7 +138,12 @@ function arrives(kind: OwnKind, way: Way, there: (f: Foe) => void, first?: (b: G
       if (!at || at.landsIn === 0) {
         // On the last tick the previous sample can still be a third of a
         // metre above the deck. Finish the step before the hook clicks.
-        if (at) { b.put(at.p); f.grounded = true; }
+        if (at) {
+          const speed = -f.vel.y;
+          b.put(at.p);
+          f.grounded = true;
+          touchdown(f, speed);
+        }
         on = true;
         if (f.st === 'air') b.enter('fight');
         ready = f.fight.time + ROOF.clips;

@@ -117,6 +117,12 @@ it.each([-1, 1])('the safety line bends over rail %i and catches without a jump,
   expect(back).toBeGreaterThan(RAIL.high);
   expect(f.grounded).toBe(true);
   expect(f.line?.held).toBe(false);
+  const decks = r.ring.of('deck_impact');
+  expect(decks).toHaveLength(1);
+  expect(decks[0].foe).toBe(f);
+  expect(decks[0].speed).toBeGreaterThan(6);
+  expect(decks[0].speed).toBeLessThan(12);
+  expect(toCar(d.pose, decks[0].at).y).toBeCloseTo(d.y, 2);
   expect(r.sounds.filter(s => s === 'line-tight')).toHaveLength(1);
   crew.lines.dispose();
 });
@@ -161,12 +167,18 @@ it('all ten carry their actual descent velocity into the last step and clip only
       } else if (!land.has(f.id)) {
         expect(fastest.get(f.id)).toBeLessThan(-18);
         expect(r.local(f).y - r.deck.y).toBeCloseTo(M.bodySkin, 2);
+        const impact = r.ring.of('deck_impact').at(-1)!;
+        expect(impact?.foe.id).toBe(f.id);
+        expect(impact.speed).toBeCloseTo(-fastest.get(f.id)!, 1);
+        expect(impact.wet).toBe(0);
+        expect(toCar(r.deck.pose, impact.at).y).toBeCloseTo(r.deck.y, 2);
         expect(left).toBe(0);
         land.set(f.id, t);
       } else if (left !== undefined && left < 0) settling++;
     }
   });
   expect(land.size).toBe(10);
+  expect(r.ring.of('deck_impact')).toHaveLength(10);
   expect(settling).toBeGreaterThan(100);
   const times = [...land.values()];
   for (const [i, t] of times.entries()) expect(Math.abs(t - times[0] - i * ROOF.apart.ten)).toBeLessThan(M.tick + .001);

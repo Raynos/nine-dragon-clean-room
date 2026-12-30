@@ -35,6 +35,19 @@ it('uses different contacts on cloth, plate, a raised baton and a machine', asyn
   expect(RECORDED.blade_air?.[0]).toBe('sword-swing');
 });
 
+it('sounds a heavier roof strike for the drop than for a vault, then water from the same spot if wet', async () => {
+  const { r, heard, guard } = await stage();
+  const at = { ...guard.pos }, p = { ...at };
+  const land = (speed: number, wet: number) => r.fight.emit({ type: 'deck_impact', at, speed, wet, foe: guard });
+  land(8, 0);
+  land(21, .94);
+  at.z += 4;
+  expect(heard.map(h => h.id)).toEqual(['deck_strike', 'deck_strike', 'step_wet']);
+  for (const hit of heard) expect(hit.opts.pos).toEqual(p);
+  expect(heard[1].opts.volume!).toBeGreaterThan(heard[0].opts.volume! * 1.35);
+  expect(heard[1].opts.pitch!).toBeLessThan(heard[0].opts.pitch!);
+});
+
 it('lets a human fall with cloth and equipment while a machine spins down', async () => {
   const { r, heard, guard, drone } = await stage();
   const down = (foe: typeof guard, cause: 'hero' | 'gave_up' | 'lost') =>

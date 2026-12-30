@@ -107,4 +107,6 @@ export type FightEvent =
   | { type: 'raid_strike'; tell: Tell; at: Vec }
   | { type: 'mask_step'; at: Vec; lane: number; foe: Foe }
   | { type: 'mask_crack'; at: Vec; foe: Foe }
+  /** A pair of boots on the car roof. Downward speed in m/s at contact. */
+  | { type: 'deck_impact'; at: Vec; foe: Foe; speed: number; wet: number }
   | { type: 'drop_strike'; at: Vec; height: number; hits: number };
