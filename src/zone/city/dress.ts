@@ -58,6 +58,7 @@ import { Again, didNotCome } from './again';
 import { Entering, bodiesFor } from './entering';
 import { Facades } from '../../look/towers/facades';
 import { inTurns, type ShadeInTurns } from '../../draw/shade-turns';
+import { showIn } from '../neighbourhood/dragon-gate/show';
 import { reachesMap, Stale } from './stale';
 import { lidsFor, type Lid } from './lid';
 import { talkShown } from '../../game/talk-view';
@@ -225,7 +226,20 @@ export class Dress {
   /** the districts round him as a phone weighs them; `at`: where he is, or is being put */
   private nearBy(at: Vec, not: ReadonlySet<string>, still = false): Near[] {
     const e = this.city.camera.matrixWorld.elements, looks = { x: -e[8]!, z: -e[10]! }, own = whose(at, this.on)?.id, rests = { x: 0, z: 0 };
-    return this.cards.flatMap((c) => { const q = this.all.get(c.id), must = this.needs.has(c.id), way = onFoot(c, at), box = must ? 0 : this.off(at, c), d = must ? 0 : q ? box : way.d; /* (by its box, as `next` asks: a hall under him whose stair is over 90 m off was on no list, came in, had to go for it was in, and came again, every 3.5 s) */ if (not.has(c.id) || c.id === GATES || c.id === SKYLINE || box > (q ? FAR : NEAR)) return []; if (q && typeof q !== 'string' && !q.entering) this.weighed(c.id, q.group); return [{ id: c.id, d, t: still ? way.d / 4 : reach(way, at, this.heads, looks), own: must || c.id === own, in: !!q, bytes: this.bytes.get(c.id) }]; });
+    // The telescope starts the rising lanterns before he can launch. Use
+    // that time to draw the hall under the well, so its floor is already
+    // lit when the player looks down. Normal phone limits still apply.
+    const rising = !still && showIn(this.city.scene)?.rising;
+    return this.cards.flatMap((c) => {
+      const q = this.all.get(c.id), must = this.needs.has(c.id);
+      const way = onFoot(c, at, rising && c.id === 'night-market');
+      const box = must ? 0 : this.off(at, c), d = must ? 0 : q ? box : way.d;
+      // Ask by the box as next() does. Otherwise a hall below him whose
+      // stair is over 90 m away can repeatedly arrive and leave again.
+      if (not.has(c.id) || c.id === GATES || c.id === SKYLINE || box > (q ? FAR : NEAR)) return [];
+      if (q && typeof q !== 'string' && !q.entering) this.weighed(c.id, q.group);
+      return [{ id: c.id, d, t: still ? way.d / 4 : reach(way, at, this.heads, looks), own: must || c.id === own, in: !!q, bytes: this.bytes.get(c.id) }];
+    });
   }
   /** On a phone: who is to stand there where he is being put. (Whoever is near the place he leaves came in while he waited for the other: the Night Market did, for nothing, and held up the district he landed in by seconds) */
   private there(to: Vec): Set<string> { const near = this.nearBy({ x: to.x, y: to.y + 1.7, z: to.z }, new Set(), true).map((n) => ({ ...n, in: false })), out = new Held().out(near, 0); const own = this.first(to); return new Set([...(own ? [own.id] : []), ...needs(this.cards, to, null), ...near.flatMap((n) => (out.has(n.id) ? [] : [n.id]))]); }

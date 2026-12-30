@@ -20,12 +20,12 @@ export function hallAt(cards: readonly Card[], at: Vec, was: string | null): Car
   return cards.find((c) => c.closed?.in.some((b) => away(at, b) <= (c.id === was ? OUT : 0))) ?? null;
 }
 /** How far a district is for somebody on foot (m), and the point he has to go to for it. A hall right under his feet of which he sees nothing is as far as the nearest way into it, for he must walk round to its stair. `eye`: 1.7 m over the floor */
-export function onFoot(c: Card, eye: Vec): { d: number; to: Vec } {
-  /* (and what it carries outside its box, reach.ts, is a floor of its own: there he is at it) */ const at = boxOnFoot(c, eye); let best = at; for (const { min, max } of carried(c)) { const to = { x: Math.min(max.x, Math.max(min.x, eye.x)), y: Math.min(max.y, Math.max(min.y, eye.y)), z: Math.min(max.z, Math.max(min.z, eye.z)) }, d = away(eye, { min, max }); if (d < best.d) best = { d, to }; } return best;
+export function onFoot(c: Card, eye: Vec, overhead = false): { d: number; to: Vec } {
+  /* (and what it carries outside its box, reach.ts, is a floor of its own: there he is at it) */ const at = boxOnFoot(c, eye, overhead); let best = at; for (const { min, max } of carried(c)) { const to = { x: Math.min(max.x, Math.max(min.x, eye.x)), y: Math.min(max.y, Math.max(min.y, eye.y)), z: Math.min(max.z, Math.max(min.z, eye.z)) }, d = away(eye, { min, max }); if (d < best.d) best = { d, to }; } return best;
 }
-function boxOnFoot(c: Card, eye: Vec): { d: number; to: Vec } {
+function boxOnFoot(c: Card, eye: Vec, overhead: boolean): { d: number; to: Vec } {
   const { min, max } = c.box, mid = (a: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, a)), d = away(eye, c.box), straight = { d, to: { x: mid(eye.x, min.x, max.x), y: mid(eye.y, min.y, max.y), z: mid(eye.z, min.z, max.z) } };
-  const in_ = [...(c.ways ?? []), ...(c.joins ?? [])]; if (!d || !in_.length || !hidden(c, { x: eye.x, y: eye.y - 1.7, z: eye.z })) return straight;
+  const in_ = [...(c.ways ?? []), ...(c.joins ?? [])]; if (!d || overhead || !in_.length || !hidden(c, { x: eye.x, y: eye.y - 1.7, z: eye.z })) return straight;
   const way = in_.map(({ at }) => ({ d: Math.hypot(at.x - eye.x, at.y + 1.7 - eye.y, at.z - eye.z), to: at })).reduce((a, b) => (b.d < a.d ? b : a)); return way.d > d ? way : straight;
 }
 /** m a second: standing he is taken to go so fast, for he may set off at any moment; and on his way so fast to what he doesn't head for (in Shutter Street two lanes beside him came before the square he ran to) */ const PACE = 4, ASIDE = 1;

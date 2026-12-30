@@ -5,6 +5,7 @@ import { empties } from '../../src/draw/uploaded';
 import { away, CARDS, FIRST, NEAR, whose } from '../../src/zone/city/district';
 import { Dress } from '../../src/zone/city/dress';
 import { Needs } from '../../src/zone/city/reach';
+import { onShow } from '../../src/zone/neighbourhood/dragon-gate/show';
 import { BESIDE, hallAt, Held, MORE, onFoot, PATIENCE, reach, ROOM, SOON, weighs, type Near } from '../../src/zone/city/held-back';
 
 const MB = 1e6, near = (id: string, d: number, more: Partial<Near> = {}): Near => ({ id, d, t: d / 7, own: d === 0, in: false, ...more }), out = (list: Near[], room = 900 * MB): string[] => [...new Held().out(list, 0, room)].sort();
@@ -38,6 +39,20 @@ test('the first look over Dragon Gate brings the stalls below even if the lens h
   }
   const start = { x: -10.3, y: 252.27, z: 123.21 };
   expect(reach(onFoot(market, start), start, moving, looks), 'closed by the deck until takeoff').toBeGreaterThan(SOON);
+});
+test('the telescope prepares the hall under its flight path while the lanterns rise, only for that trip', () => {
+  const scene = new THREE.Scene(), eye = { x: -8.32, y: 251.78, z: 117.55 };
+  const d = Object.assign(Object.create(Dress.prototype) as object, {
+    cards: CARDS, all: new Map(), needs: new Set(), bytes: new Map(), heads: { x: 0, z: 0 },
+    city: { phone: true, camera: new THREE.PerspectiveCamera(), scene },
+  }) as unknown as { nearBy(at: typeof eye, out: Set<string>, still: boolean): Near[] };
+  const waiting = (still = false) => new Held().out(d.nearBy(eye, new Set(), still), 0).has('night-market');
+  expect(waiting()).toBe(true);
+  const end = onShow(scene, { lamp: eye, rising: true });
+  expect(waiting()).toBe(false);
+  expect(waiting(true), 'a covered move to a different place').toBe(true);
+  end();
+  expect(waiting()).toBe(true);
 });
 test('what a district weighs is the same after the page has given its corners up', () => {
   const g = new THREE.BoxGeometry(), top = new THREE.Group().add(new THREE.Mesh(g), new THREE.Mesh(g)), was = weighs(top); expect(was).toBeGreaterThan(0); empties(g); expect(weighs(top)).toBe(was);
