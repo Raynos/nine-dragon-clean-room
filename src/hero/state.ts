@@ -169,6 +169,8 @@ export interface HeroState {
   teeter?: boolean;
   /** With mode 'sit': the seat's height over `pos`, metres. Omit for a chair or a bench: 0.46. */
   seat?: number;
+  /** Seconds to the surface beneath an open umbrella in descent. */
+  floorIn?: number;
   /** True while sprinting; only changes the style of the run. */
   sprinting?: boolean;
   /** Where the eyes want to go, in the world (a point). Omit to look where the body is going. */

@@ -5,7 +5,7 @@ import { SWORD } from '../../src/hero/garments';
 import { HIM } from '../../src/hero/him';
 import { idleState } from '../../src/hero/state';
 
-function glide(tier: 'heroPhone' | 'hero', hz: number) {
+function glide(tier: 'heroPhone' | 'hero', hz: number, seen = false) {
   const actor = create(HIM.params, HIM.seed, tier);
   const st = idleState();
   st.mode = 'glide';
@@ -17,8 +17,10 @@ function glide(tier: 'heroPhone' | 'hero', hz: number) {
   for (let i = 0; i < hz; i++) {
     st.pos.y += st.vel.y / hz;
     st.pos.x += st.vel.x / hz;
+    if (seen) st.floorIn = st.pos.y / -st.vel.y;
     actor.update(1/hz, st);
   }
+  st.floorIn = undefined;
   st.mode = 'move';
   st.grounded = true;
   st.vel.y = -2;
@@ -27,8 +29,8 @@ function glide(tier: 'heroPhone' | 'hero', hz: number) {
 }
 
 for (const [tier, hz] of [['heroPhone',20],['hero',30],['hero',60]] as const) {
-  it(`${tier} at ${hz} Hz folds above the brim and keeps the hook to the belt`, () => {
-    const { actor, st } = glide(tier,hz);
+  it.each([false,true])(`${tier} at ${hz} Hz folds above the brim and keeps the hook to the belt, sees floor %s`, seen => {
+    const { actor, st } = glide(tier,hz,seen);
     const shade = actor.umbrella!, { head, gripL, gripR } = actor.sockets;
     const q = new Quaternion(), v = new Vector3(), p = new Vector3(), socket = new Vector3();
     const ferrule = new Vector3(), last = new Vector3();

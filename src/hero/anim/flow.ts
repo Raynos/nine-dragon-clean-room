@@ -138,7 +138,7 @@ export class Flow {
   carried(x: number, y: number, z: number): void { this.at.set(x, y, z); }
 
   /** before the solve: the hips and the feet, of somebody who stands at (x, y, z). `stands`: which feet hold the floor. `trust`: his feet and hands keep to something in the world, and go with it as fast as it goes. `same`: may a foot stay so far from where it was meant to come down? */
-  lower(p: Pose, dt: number, x: number, y: number, z: number, facing: number, stands: Record<Side, boolean>, trust = false, quick = false, drops: Record<Side, boolean> | null = null, same: ((sd: Side, x: number, z: number) => boolean) | null = null): void {
+  lower(p: Pose, dt: number, x: number, y: number, z: number, facing: number, stands: Record<Side, boolean>, trust = false, quick = false, drops: Record<Side, boolean> | null = null, same: ((sd: Side, x: number, z: number) => boolean) | null = null, touchdown = false): void {
     const s = Math.sin(facing), c = Math.cos(facing), { v, at, k, fresh } = this, room = Math.max(1, dt * 60), anew = this.lowNew, held = !dt && !anew, how: How = { fresh, anew, trust, k, dt };
     const one = (r: Carry, sure = trust): Vector3 => {
       if (fresh) { r.rest(v); return v; }
@@ -174,7 +174,12 @@ export class Flow {
         // (a foot that comes down stands where it was seen to come down, it does not go on over the floor to where it was meant)
         const landing = holds && !this.stood[sd];
         const missed = landing && same && !same(sd, foot.off.x, foot.off.z);
-        if (landing && !missed) { set.set(foot.off.x, 0, foot.off.z); v.add(set); foot.raw.add(set); foot.off.sub(set); foot.speed.set(0, 0, 0); }
+        if (landing && !missed) {
+          set.set(foot.off.x, 0, foot.off.z); v.add(set); foot.raw.add(set); foot.off.sub(set); foot.speed.set(0, 0, 0);
+          // He has already extended this knee during the approach.
+          // Stop the boot with the floor and let the hip spring carry on.
+          if (touchdown) foot.off.y = 0;
+        }
         // If the old arc would carry him onto a different step, finish
         // that arc on impact instead of sliding across the riser.
         foot.ease(missed ? Math.max(k * STEPS, 96) : k * STEPS, dt);

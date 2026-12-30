@@ -210,6 +210,7 @@ export class Animator {
   private tuck = 0;
   closing = -1;
   private braceF = 0; private braceS = 0;
+  private reachFloor = 0; private loadAtFloor = 0; private bankAtFloor = 0;
   hooked = false;
   private readonly hung = new Suspension();
   /** The face: morph weights and the jaw, eye and lid angles. */
@@ -386,6 +387,16 @@ export class Animator {
         this.closing = -1;
         this.umbrella = 0;
       }
+    }
+    if (this.closing < 0) {
+      const reach = st.floorIn===undefined ? 0 : ss(.31,.054,st.floorIn);
+      this.reachFloor = warped || m!=='glide' ? 0 : clamp(reach,this.reachFloor-dt*6,this.reachFloor+dt*7);
+    } else if (touchdown) {
+      this.reachFloor = this.reachFloor>.4 ? 1 : 0;
+      // Keep the last suspended velocity and lateral swing through
+      // contact. The grounded controller already reports its stick force.
+      this.loadAtFloor = clamp(-this.lastVy*.385,0,1.32);
+      this.bankAtFloor = clamp(this.hung.side + .15*vs,-.7,.7);
     }
     this.reaching = m === 'glide' ? this.reaching + dt : 0;
     if (m === 'glide') {
@@ -568,6 +579,11 @@ export class Animator {
     const opening = sprint * .3 - .2 * (1 - sprint);
     p.handL.spread = opening + (carried ? p.handL.spread : 0);
     p.handR.spread = opening + (carried ? p.handR.spread : 0);
+    if (this.reachFloor > 0 && m==='glide') {
+      this.plantBoth(st,gnd,true);
+      this.feet.L.y += .052*s;
+      this.feet.L.planted = this.feet.R.planted = false;
+    }
     for (const sd of SIDES) this.footToPose(sd, st, sinF, cosF, p);
 
     // ---- off the ground and the special modes
@@ -607,7 +623,33 @@ export class Animator {
     if (this.wRope > 0.002 && st.rope) { this.poseRope(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, this.wRope); }
     if (this.wSit > 0.002) { this.poseSit(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, ease(this.wSit)); }
     if (this.wCower > 0.002) { this.poseCower(this.tmp, p); p.lerp(this.tmp, ease(this.wCower)); }
-    if (this.wGlide > 0.002) { this.poseGlide(this.tmp, vf, vs, st); p.lerp(this.tmp, this.wGlide); }
+    if (this.wGlide > 0.002) {
+      this.poseGlide(this.tmp, vf, vs, st);
+      if (this.reachFloor > 0) {
+        // Extend the leading leg first. Hold the other boot a little
+        // higher until it is time for that knee to come through.
+        if (!st.grounded) {
+          const flex = .024*s*this.reachFloor;
+          this.tmp.hips.y -= flex;
+          this.tmp.handR.pos.y -= flex;
+          this.tmp.handL.pos.y -= flex;
+        }
+        this.tmp.footR.lerp(p.footR,this.reachFloor);
+        this.tmp.footL.lerp(p.footL,this.reachFloor*(st.grounded ? 1 : .91));
+      }
+      p.lerp(this.tmp, this.wGlide);
+    }
+    if (this.closing>=0 && this.reachFloor>0) {
+      const t = this.closing;
+      const load = this.loadAtFloor * ss(0,.13,t) * ss(.46,.133,t);
+      p.hips.y -= .087*s*load;
+      p.hips.x += (-.038+.032*this.bankAtFloor)*s*load;
+      p.hips.z -= .043*s*load;
+      p.hipsRot.x += .062*load;
+      p.spine.x += .081*load;
+      p.chest.z += (-.034+.061*this.bankAtFloor)*load;
+      p.neck.x -= .082*load;
+    }
     if (this.wDive > 0.002) { this.poseDive(this.tmp, vs, st.peering ?? 0); p.lerp(this.tmp, this.wDive); }
     if (this.divingGrip) {
       // Lift out to the right before the elbow comes down. A straight
@@ -873,7 +915,8 @@ export class Animator {
     }
     const holds = onGround && m === 'move';
     // (while he still comes out of a dodge, the air or a wall his feet are on their way down, wherever they are to stand)
-    const there = holds && Math.max(this.wAir, this.wDodge, this.wGlide, this.wDive, this.wZip, this.wClimb, this.wLadder, this.wThrown) < 0.1;
+    const glide = this.closing<0 ? this.wGlide : this.wGlide*(1-this.reachFloor);
+    const there = holds && Math.max(this.wAir, this.wDodge, glide, this.wDive, this.wZip, this.wClimb, this.wLadder, this.wThrown) < 0.1;
     this.stands.L = there && this.feet.L.planted; this.stands.R = there && this.feet.R.planted;
     _hips.copy(p.hips).add(this.rig.restPos[this.rig.id.hips]); _unturn.setFromEuler(_eul.set(p.hipsRot.x, p.hipsRot.y, p.hipsRot.z, 'YXZ')).invert();
     // (hands at work on a bench or on a ledge, or hands and feet on rungs: they keep to what they hold, and a spring would drag them off it)
@@ -883,7 +926,8 @@ export class Animator {
     // A hopper has rigid legs but no external handhold. Let the pelvis
     // follow the shove out of hit-stop instead of snapping the whole torso.
     this.flow.lower(p, dt, st.pos.x, st.pos.y, st.pos.z, st.facing, this.stands, keeps, strides || (inBlow && !!st.clip), inBlow ? this.drops : null,
-      /* (on a stair a foot stays where it was seen to come down only if that is the tread it was meant for) */ this.stair && !inBlow ? (sd, x, z) => { const f = this.feet[sd], l = Math.hypot(x, z), k = l > 1e-3 ? 1 + KERB / l : 1, h = this.under?.(f.x + x * k, f.z + z * k, st.pos.y, 0.004) ?? null; return h !== null && Math.abs(h + this.ballH - f.y) < 0.05; } : null);
+      /* (on a stair a foot stays where it was seen to come down only if that is the tread it was meant for) */ this.stair && !inBlow ? (sd, x, z) => { const f = this.feet[sd], l = Math.hypot(x, z), k = l > 1e-3 ? 1 + KERB / l : 1, h = this.under?.(f.x + x * k, f.z + z * k, st.pos.y, 0.004) ?? null; return h !== null && Math.abs(h + this.ballH - f.y) < 0.05; } : null,
+      touchdown && this.reachFloor===1);
     for (const sd of SIDES) if (this.stands[sd]) { const f = this.feet[sd], at = this.flow.set[sd]; f.x += at.x; f.z += at.z; }
     this.settle(p, dt, keeps || stiff || !holds, inBlow);
     this.within(p, dt, stiff || keeps, inBlow, holds);
@@ -1016,11 +1060,11 @@ export class Animator {
 
   // ------------------------------------------------------------ feet
 
-  private plantBoth(st: HeroState, gnd: (x: number, z: number) => number) {
+  private plantBoth(st: HeroState, gnd: (x: number, z: number) => number, travel = st.travelling) {
     const sinF = Math.sin(st.facing), cosF = Math.cos(st.facing);
     for (const sd of SIDES) {
       const f = this.feet[sd], rb = this.restBall[sd];
-      const bx = rb.x + (st.travelling ? .072 : .045) * this.s * f.sx, bz = rb.z - (st.travelling ? .048 : .02) * this.s * f.sx;
+      const bx = rb.x + (travel ? .072 : .045) * this.s * f.sx, bz = rb.z - (travel ? .048 : .02) * this.s * f.sx;
       f.x = st.pos.x + cosF * bx + sinF * bz; f.z = st.pos.z - sinF * bx + cosF * bz;
       const step = this.plant?.(f.x, f.z, st.pos.y, st.facing);
       if (step) { f.x = step.x; f.z = step.z; }
@@ -1142,7 +1186,7 @@ export class Animator {
           const oErr = Math.hypot(other.x - (2 * base.x - tx), other.z - (2 * base.z - tz));
           lift = mark ? err > .004 * s || yawErr > .09
             : (err > /* (a heel in the step behind it is not left there) */ (step ? .025 : .09) * s || yawErr > .45) && (!!step || err >= oErr * .6 || !other.planted || yawErr > .45);
-          if (lift && !other.planted) lift = other.u > 0.9;
+          if (lift && !other.planted) lift = other.u > 0.9 && (this.closing<0 || !this.reachFloor);
           if (lift) { f.dur = clamp(0.2 + err * 0.25, 0.2, 0.34); f.lift = (clamp(0.03 + err * 0.12, 0.03, 0.09) + (st.life ? 0.045 * Math.min(1, yawErr) : 0)) * s; }
         }
         // (pushed off it, or drawn along by a blow of his own: whatever the other foot is doing, he cannot stand on this one. Getting up from a seat he can: they are out in front of it)

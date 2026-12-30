@@ -244,6 +244,13 @@ export class HeroBody {
     st.mode = fighter.down || floored ? 'down' : h.st; st.down = fighter.down ? { t: this.lain, up: Infinity, knee: true } : floored ? { t: floored.t, up: HURT.down - HURT.rise, way: floored.way } : null;
     st.travelling = !fighter.down && !floored && h.st === 'move'; st.load = h.pose;
     st.action = null; st.clip = null;
+    // Near the end of a glide he sees where to put his leading boot.
+    // This probe is visual only. The controller owns the landing.
+    st.floorIn = undefined;
+    if (h.st === 'glide' && !h.grounded && h.vel.y < -.65) {
+      const floor = fight.phys.cast(st.pos.x,st.pos.y+.08,st.pos.z,0,-1,0,1.12);
+      if (floor && floor.ny>.65) st.floorIn = Math.max(0,floor.t-.08) / -h.vel.y;
+    }
     this.room.touch = undefined;
     if (a?.kill) { const name = finisherOf(a.kill.id).hero; st.action = { name, t: setPiece(name, a.t, a.move.wind, a.move.end) }; }
     else if (a) {
