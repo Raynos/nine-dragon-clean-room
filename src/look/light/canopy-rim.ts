@@ -4,7 +4,7 @@ import type { Hero } from '../../hero/hero';
 import { SHADE } from '../../hero/props';
 import { movingShelter } from './moving-shelter';
 
-/** Read the flexed rib tips from the mesh attached to the right palm.
+/** Read the flexed rib tips from the mesh as it changes hands.
  * The footprint is the circle of equal area through the scallops. */
 export class CanopyRim {
   readonly tips = Array.from({ length: SHADE.ribs }, () => new Vector3());

@@ -17,6 +17,7 @@ import { tableOf } from '../faces/few';
 import { movesOf } from '../faces/own';
 import { heroMaterial, shadeMaterial, type HeroUniforms } from './materials';
 import { Animator } from './anim/animator';
+import { SASH } from './anim/stow';
 import { idleState, type GroundProbe, type HeroState } from './state';
 import { UmbrellaFrame } from './umbrella';
 import { buildHead, MORPHS, type HeadMarks, type HeadWorn } from './head';
@@ -185,10 +186,23 @@ export class Hero {
     if (this.head?.morphTargetInfluences) { const w = this.anim.face.weights, inf = this.head.morphTargetInfluences; for (let i = 0; i < w.length; i++) inf[i] = w[i]; }
     if (this.armedShown !== this.anim.swordInHand) { this.armedShown = this.anim.swordInHand; this.setWeapon(this.armedShown ? 'drawn' : 'sheathed'); }
     if (this.umbrella) {
-      const u = this.anim.umbrella, m = this.umbrella;
-      if (u > .02) m.frame.update(dt, u, st.vel, st.facing);
+      const { umbrella: u, closing, hooked } = this.anim, m = this.umbrella;
+      const hand = closing >= 0 ? closing < SASH.transfer ? 'gripR' : closing < SASH.hooked ? 'gripL' : null
+        : u > .02 ? 'gripR' : null;
+      const on = hand ? this.sockets[hand] : this.bones[this.rig.id.hips];
+      if ((hooked || hand) && m.parent !== on) {
+        on.add(m);
+        if (hand) {
+          m.position.set(0,hand === 'gripL' ? SASH.grip*s : 0,0);
+          m.quaternion.identity();
+        } else {
+          m.quaternion.copy(SASH.hang);
+          m.position.set(0,SASH.grip,0).applyQuaternion(SASH.hang).add(SASH.palm).multiplyScalar(s);
+        }
+      }
+      if (hand && u > 0) m.frame.update(dt, u, st.vel, st.facing);
       else if (m.visible) m.frame.stow();
-      m.visible = u > .02;
+      m.visible = !!hand || hooked;
     }
     for (const u of this.uniforms) u.glow.value = st.edgeGlow ?? 0;
     if (st.wind) this.wind.set(st.wind.x, st.wind.y, st.wind.z); else this.wind.set(0, 0, 0);

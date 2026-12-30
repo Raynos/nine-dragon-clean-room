@@ -8,6 +8,7 @@ import { staff } from './staff';
 import { ACTIONS, applyAction, type ActionCtx } from './clips';
 import { Flow } from './flow';
 import { Suspension } from './suspension';
+import { SASH, stow } from './stow';
 import { spread } from '../../move/canopy';
 import { BLOWS, MORE, hipsOf, poseBlow, type BlowName, type Blow, type Life, type Step } from './blows';
 import { oppose, release } from './opponent';
@@ -203,6 +204,8 @@ export class Animator {
   /** True while the sword belongs in the hand; 0..1 how far the umbrella is open. */
   swordInHand = false; umbrella = 0;
   private reaching = 0;
+  closing = -1;
+  hooked = false;
   private readonly hung = new Suspension();
   /** The face: morph weights and the jaw, eye and lid angles. */
   readonly face: Face;
@@ -354,15 +357,26 @@ export class Animator {
     // (when it is told no more that it is down, the fall's clock runs on: it finishes getting up, it does not lie down again)
     if (m === 'down') { this.downT = st.down?.t ?? this.downT + dt; this.downUp = st.down?.up ?? Infinity; this.downGets = st.down?.gets ?? 0; this.downKnee = !!st.down?.knee || st.down?.way === 'knee'; this.downWay = st.down?.way ?? 'back'; this.downTurn = st.down?.turn ?? 0; this.downLies = st.down?.lies ?? 0; this.downCrumples = !!st.down?.crumples; } else this.downT += dt;
     this.stunT = m === 'stun' ? this.stunT + dt : 0;
-    // Clear the brim with the folded shaft before releasing the runner.
-    // On landing keep the folding ribs with his palm until it drops.
+    // The boots can take his weight before his hands are done with the
+    // umbrella. A new action takes priority even halfway through the fold.
+    const touchdown = st.grounded && !this.wasGrounded && this.reaching > 0 && this.umbrella > .97;
+    if (touchdown) { this.closing = 0; this.hooked = true; }
+    if (this.closing >= 0) {
+      this.closing += dt;
+      if (this.closing >= SASH.free || warped || !st.grounded || m !== 'move' || st.action ||
+        st.blow || st.stance || st.pole || st.load || st.carry || st.tied || st.contact || st.rope) {
+        this.closing = -1;
+        this.umbrella = 0;
+      }
+    }
     this.reaching = m === 'glide' ? this.reaching + dt : 0;
     if (m === 'glide') {
       if (warped) this.hung.reset();
       this.hung.step(dt, st.vel, sinF, cosF);
     } else if (this.wGlide > .002) this.hung.reset();
     const drawn = spread(this.reaching);
-    this.umbrella = m === 'glide' ? Math.max(this.umbrella, drawn) : damp(this.umbrella, 0, 15, dt);
+    this.umbrella = m === 'glide' ? Math.max(this.umbrella, drawn)
+      : this.closing >= 0 ? 1-ss(.064,SASH.folded,this.closing) : damp(this.umbrella, 0, 15, dt);
     if (!st.grounded) { this.airT += dt; if (st.vel.y > this.lastVy + 3 && this.airT > 0.12) this.flip = 1; } else this.airT = 0;
     this.flip = Math.max(0, this.flip - dt * 2.6);
     // landing: the legs take the fall on a spring
@@ -572,7 +586,8 @@ export class Animator {
     }
     const carry = st.carry ?? this.carry;
     // (on his knee he hangs on the hilt, its point in the floor: poseKnee has that arm. And thrown or lying nobody holds it out as for a fight: it stood in the floor)
-    this.wArmed = damp(this.wArmed, st.armed && m !== 'glide' && m !== 'climb' && m !== 'ladder' && m !== 'down' ? 1 : 0, m === 'down' ? 16 : carry ? 6 : 12, dt);
+    const drawing = this.closing >= 0 && this.closing < SASH.folded;
+    this.wArmed = damp(this.wArmed, st.armed && !drawing && m !== 'glide' && m !== 'climb' && m !== 'ladder' && m !== 'down' ? 1 : 0, m === 'down' ? 16 : carry ? 6 : 12, dt);
     this.wCarry = damp(this.wCarry, carry && m !== 'down' ? 1 : 0, 10, dt);
     if (carry === 'long' && this.wCarry > 0.01) {
       // a long gun in both hands across the body, the muzzle up by the left shoulder; when there is a fight, lower and forward
@@ -664,7 +679,7 @@ export class Animator {
       this.tmp.handR.curl = 1; this.tmp.handR.thumb = 0.9;
       p.handR.lerp(this.tmp.handR, this.wCarry);
     }
-    if (m === 'glide' || this.umbrella > .02) this.swordInHand = false;
+    if (m === 'glide' || drawing || this.umbrella > .02) this.swordInHand = false;
     // (how he stands lies under a blow the whole time, so that the blow comes back to it and not to how anybody stands)
     // (nor does a reel end upright: he comes out of it into his stance, which begins under the last of it. Between the two he stood up straight for a moment and drew a foot off the floor)
     const rests = st.stance && m === 'move' && (!act || (act.name === 'stagger' && act.t > REEL_ENDS)) ? BLOWS[st.stance as BlowName] ?? MORE[st.stance] ?? null : null;
@@ -802,6 +817,7 @@ export class Animator {
       h.rot.premultiply(_turn); h.pole.applyQuaternion(_turn);
     }
     if (st.tied) this.bind(p);
+    if (this.closing >= 0) stow(p, this.tmp, S, this.rig.id.hips, this.rig.id.chest, s, this.closing);
     S.solve(p, st.contact?.leftSleeve, dt, st.facing);
     const on = both ? S.grasp() : 0;
     this.flow.upper(S.localQ, dt, keeps, inBlow && !!st.clip);

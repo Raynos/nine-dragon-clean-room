@@ -1,0 +1,51 @@
+import { Quaternion, Vector3 } from 'three/webgpu';
+import { basis } from '../skeleton';
+import { lerp, ss } from '../rng';
+import type { Pose, Solver } from './pose';
+
+// His scabbard is on the right. Catch the wooden crook on the other
+// side of the sash, with the tip trailing behind the boot.
+export const SASH = {
+  transfer: .138, folded: .424, hooked: .984, free: 1.235, grip: .093,
+  palm: new Vector3(.267, .086, -.036),
+  hang: basis(new Vector3(.125, -.731, -.671), new Vector3(-1, -.16, 0)),
+};
+const upright = basis(new Vector3(.03,1,.058), new Vector3(-.37,0,1));
+const out = basis(new Vector3(.493,.165,-.91), new Vector3(-.8,.49,-.32));
+const axis = new Vector3(), edge = new Vector3(), at = new Vector3(), belt = new Vector3();
+const rotation = new Quaternion(), finish = new Quaternion();
+
+/** The left fist already holds the handle just above the crook. Keep
+ * it there while the right hand lets go. Carry the folded canopy clear
+ * of the hat, then roll the wrist to hook it over the sash. */
+export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s: number, t: number): void {
+  const push = ss(.035,.315,t), lower = ss(.266,.632,t);
+  const tuck = ss(.63,SASH.hooked,t), release = ss(SASH.hooked,SASH.free,t);
+  const letGo = ss(.158,.502,t), around = ss(.296,.753,t);
+  p.shrugL = lerp(.3,p.shrugL,lower);
+  p.shrugR = lerp(.3,p.shrugR,letGo);
+  S.trunk(p);
+  q.copy(p);
+  // The handle goes forward past the hat before either wrist drops.
+  S.fromChest((-.028 + .235*push + .223*lower)*s, (.599-.046*push-.587*lower)*s, (.238+.226*push-.202*lower)*s, at);
+  belt.copy(SASH.palm).multiplyScalar(s).applyQuaternion(S.wq[hip]).add(S.wp[hip]);
+  at.lerp(belt,tuck);
+  rotation.copy(upright).slerp(out,around).premultiply(S.wq[chest]);
+  finish.copy(S.wq[hip]).multiply(SASH.hang);
+  rotation.slerp(finish,tuck);
+  axis.set(0,1,0).applyQuaternion(rotation);
+  edge.set(0,0,1).applyQuaternion(rotation);
+  S.hold(q,'L',at,axis,edge);
+  q.handL.pole.set(.8,-.2-.45*lower,.3-.92*lower);
+  q.handL.curl = 1 - .67*ss(.941,1.047,t);
+  q.handL.thumb = .9;
+  p.handL.lerp(q.handL,1-release);
+  if (letGo < 1) {
+    S.dirFromChest(edge.set(.3,0,1));
+    S.hold(q,'R',at.addScaledVector(axis,SASH.grip*s),axis,edge);
+    q.handR.pole.set(-.8,-.2,.3);
+    q.handR.curl = 1 - .65*ss(.142,.231,t);
+    q.handR.thumb = .9;
+    p.handR.lerp(q.handR,1-letGo);
+  }
+}

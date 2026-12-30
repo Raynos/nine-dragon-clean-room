@@ -106,7 +106,8 @@ export class CaseView {
     } else {
       const { hero, him, armed } = o.game, hand = him?.sockets?.gripR;
       // Leave his hands free for the campaign, an umbrella or a fight.
-      blue.visible = !!hand && !armed && !him.umbrella?.visible && o.calm && !o.film && !o.played;
+      const held = him?.umbrella?.visible && (him.umbrella.parent === hand || him.umbrella.parent === him.sockets.gripL);
+      blue.visible = !!hand && !armed && !held && o.calm && !o.film && !o.played;
       if (hand && blue.visible) {
         hand.getWorldPosition(blue.position);
         blue.position.y -= .38;

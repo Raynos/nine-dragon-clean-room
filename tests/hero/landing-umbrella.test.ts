@@ -1,0 +1,94 @@
+import { Matrix4, Quaternion, Vector3 } from 'three/webgpu';
+import { expect, it } from 'vitest';
+import { create } from '../../src/hero/hero';
+import { HIM } from '../../src/hero/him';
+import { idleState } from '../../src/hero/state';
+
+function glide(tier: 'heroPhone' | 'hero', hz: number) {
+  const actor = create(HIM.params, HIM.seed, tier);
+  const st = idleState();
+  st.mode = 'glide';
+  st.armed = tier === 'hero';
+  st.grounded = false;
+  st.pos.y = 2.6;
+  st.vel.y = -2.6;
+  st.vel.x = .4;
+  for (let i = 0; i < hz; i++) {
+    st.pos.y += st.vel.y / hz;
+    st.pos.x += st.vel.x / hz;
+    actor.update(1/hz, st);
+  }
+  st.mode = 'move';
+  st.grounded = true;
+  st.vel.y = -2;
+  st.vel.x = 0;
+  return { actor, st };
+}
+
+for (const [tier, hz] of [['heroPhone',20],['hero',30],['hero',60]] as const) {
+  it(`${tier} at ${hz} Hz folds above the brim and keeps the hook to the belt`, () => {
+    const { actor, st } = glide(tier,hz);
+    const shade = actor.umbrella!, { head, gripL, gripR } = actor.sockets;
+    const q = new Quaternion(), v = new Vector3(), p = new Vector3(), socket = new Vector3();
+    const ferrule = new Vector3(), last = new Vector3();
+    const inHat = new Matrix4();
+    const cloth = shade.geometry.getAttribute('position');
+    let clearance = 10, shared = 0, speed = 0, closed = 0, absent = 0, off = 0, rim = 0;
+    let opening = 1, rate = 0, reach = 0;
+    for (let j = 0; j <= hz * 1.25; j++) {
+      if (j) actor.update(1/hz, st);
+      actor.group.updateMatrixWorld(true);
+      if (!shade.visible) absent++;
+      const u = actor.anim.umbrella;
+      rate = Math.max(rate, (opening-u)*hz);
+      opening = u;
+      const t = j/hz;
+      shade.localToWorld(ferrule.set(0,.955,0));
+      if (t > .28) reach = Math.max(reach, Math.abs(ferrule.x - actor.group.position.x));
+      if (j) speed = Math.max(speed, last.distanceTo(ferrule)*hz);
+      last.copy(ferrule);
+      const axis = v.set(0,1,0).applyQuaternion(shade.getWorldQuaternion(q));
+      for (const hand of [gripL,gripR]) {
+        const offset = hand.getWorldPosition(socket).sub(shade.getWorldPosition(p));
+        offset.addScaledVector(axis,-offset.dot(axis));
+        if (t <= .13) shared = Math.max(shared,offset.length());
+        if (hand === gripL && t > .2 && t < .89) off = Math.max(off,offset.length());
+      }
+      if (u === 0 && !closed) closed = t;
+      inHat.copy(head.matrixWorld).invert().multiply(shade.matrixWorld);
+      for (let tip = 0; tip < shade.frame.layout.cloth; tip++) {
+        p.fromBufferAttribute(cloth,tip);
+        if (t > 1) rim = Math.max(rim, Math.hypot(p.x,p.z));
+        p.applyMatrix4(inHat);
+        const r = Math.hypot(p.x, p.z - .004), k = actor.rig.m.hk;
+        const crown = k*(.07-.15*Math.pow(r/(.294*k),.92));
+        const brim = Math.max(r-.294*k, p.y-crown, -p.y-.09*k);
+        const face = Math.hypot(r,p.y+.137*k)-.135*k;
+        clearance = Math.min(clearance,brim,face);
+      }
+    }
+    const got = JSON.stringify({ absent, rate, speed, shared, off, clearance, closed, rim, reach });
+    expect(absent, got).toBe(0);
+    expect(rate, got).toBeLessThan(5);
+    expect(closed, got).toBeGreaterThan(.32);
+    expect(closed, got).toBeLessThan(.53);
+    expect(reach, got).toBeLessThan(.96);
+    expect(speed, got).toBeLessThan(11);
+    expect(shared, got).toBeLessThan(.013);
+    expect(off, got).toBeLessThan(.017);
+    expect(clearance, got).toBeGreaterThan(.025);
+    expect(rim, got).toBeLessThan(.09);
+    expect(shade.parent).toBe(actor.bones[actor.rig.id.hips]);
+    expect(actor.anim.swordInHand).toBe(st.armed);
+  });
+}
+
+it('leaves both hands available for a cut even in the middle of folding', () => {
+  const { actor, st } = glide('hero',30);
+  for (let j=0; j<5; j++) actor.update(1/30,st);
+  st.action = { name: 'slash1', t: .07 };
+  actor.update(1/30,st);
+  expect(actor.anim.swordInHand).toBe(true);
+  expect(actor.umbrella!.parent).toBe(actor.bones[actor.rig.id.hips]);
+  expect(actor.sword!.parent).toBe(actor.sockets.gripR);
+});

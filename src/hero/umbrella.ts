@@ -1,10 +1,12 @@
 import { DynamicDrawUsage, type BufferAttribute, type BufferGeometry } from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import { Canopy, RIB } from '../move/canopy';
+import { ss } from './rng';
 import { Cut, JOINT, SHADE, umbrellaGeo } from './props';
 
 const STAY2 = (JOINT.r - .016) ** 2 + (JOINT.y - SHADE.runner) ** 2;
 const TOP = SHADE.hub;
+const bundle = (r: number, s: number) => Math.min(r, .017*s + .049*Math.sqrt(s*r/SHADE.radius));
 
 // The canopy has packed xyz streams and a fixed triangle list. Accumulate
 // the same area weights as BufferGeometry directly into the upload buffer.
@@ -38,6 +40,7 @@ export class UmbrellaFrame {
   private readonly radial: Float32Array;
   private readonly air = new Canopy();
   private phase = 0;
+  private packed = false;
 
   constructor(private readonly s: number, phone: boolean) {
     const geo = umbrellaGeo(s, phone, this.layout);
@@ -57,16 +60,23 @@ export class UmbrellaFrame {
       b[i * 5 + 4] = i < this.layout.cloth ? Math.abs(Math.sin(a * SHADE.ribs * .5)) : 0;
     }
   }
-  stow(): void { this.air.fold(); this.phase = 0; }
+  stow(): void {
+    if (this.packed) return;
+    this.air.fold(); this.phase = 0;
+    this.update(0,0,{ x: 0, y: 0, z: 0 },0);
+  }
   update(dt: number, open: number, v: Vec, facing: number): void {
     const { air, layout, s, rest, radial } = this;
+    this.packed = open === 0;
     air.open(dt, v);
     this.phase += dt * (12.6 + 22 * air.flow);
     const u = 1 - open;
     const angle = u * RIB.fold;
     const c = Math.cos(angle), d = Math.sin(angle), top = TOP * s;
-    const jr = JOINT.r * c - (TOP - JOINT.y) * d;
-    const jy = TOP - JOINT.r * d - (TOP - JOINT.y) * c;
+    const gather = ss(.285,0,open);
+    let jr = JOINT.r * c - (TOP - JOINT.y) * d;
+    jr += gather * (bundle(JOINT.r,1)-jr);
+    const jy = TOP - Math.sqrt(JOINT.r**2 + (TOP-JOINT.y)**2 - jr*jr);
     const slide = s * (jy - Math.sqrt(STAY2 - (jr - .016) ** 2) - SHADE.runner);
     const wave = Math.sin(this.phase), cross = Math.cos(this.phase);
     const left = air.lagX * Math.cos(facing) - air.lagZ * Math.sin(facing);
@@ -78,9 +88,17 @@ export class UmbrellaFrame {
       const x = radial[k + 1], z = radial[k + 2], r = radial[k], y = rest[j + 1] - top;
       const gust = billow + .016 * (left * x + fore * z) + fringe * (x * cross + z * wave) * radial[k + 4];
       const lift = open * s * radial[k + 3] * gust;
-      const w = r * c + y * d + lift * .36;
+      // Remove the bow from the ribs for the last part of the stroke.
+      // The silk pleats into the space between them. Keep each point on
+      // its arc about the ferrule as the bundle tightens.
+      let w = r * c + y * d, height = y * c - r * d;
+      if (gather > 0) {
+        w += gather * (bundle(r,s)*(1-.54*radial[k+4])-w);
+        height = -Math.sqrt(Math.max(0,r*r+y*y-w*w));
+      }
+      w += lift * .36;
       points[j] = x * w;
-      points[j + 1] = top - r * d + y * c + lift;
+      points[j + 1] = top + height + lift;
       points[j + 2] = z * w;
     }
     for (const i of layout.stays) {
