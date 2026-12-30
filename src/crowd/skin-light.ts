@@ -1,9 +1,10 @@
 // A street face shares one draw with its clothes. Reuse the visible lamps'
 // combined direction from CityLightNode, once, after the last light.
 // A TSL function on the material also enters its shader cache key.
-import type { Material } from 'three/webgpu';
-import { If, diffuseColor, positionViewDirection } from 'three/tsl';
+import { type Material, Vector3, Vector4 } from 'three/webgpu';
+import { If, diffuseColor, positionViewDirection, uniform } from 'three/tsl';
 import { Fn, abs, attribute, cameraViewMatrix, dot, length, max, mix, normalView, normalViewGeometry, positionGeometry, smoothstep, vec3, vec4 } from '../look/tsl';
+import { onStreet } from '../hero/cloth-light';
 
 // TSL's result width depends on its inputs, see look/tsl.ts.
 type N = any;
@@ -43,4 +44,42 @@ export function scatters(m: Material): void {
     });
     return result;
   });
+}
+
+// Repeat the broad light at the material change. A face in the second row
+// should not go cold the moment it is too small to show pores.
+const paper = uniform(new Vector3()).onObjectUpdate(({ scene, object }) => onStreet(scene, object).light);
+const axis = uniform(new Vector4()).onObjectUpdate(({ scene, object }) => onStreet(scene, object).axis);
+const burst = uniform(new Vector3()).onObjectUpdate(({ scene, object }) => onStreet(scene, object).burst);
+const source = uniform(new Vector3()).onObjectUpdate(({ scene, object }) => onStreet(scene, object).source);
+
+export function catchesLight(m: Material & { emissiveNode: N }, over: N): void {
+  const spill = Fn(() => {
+    const result = vec3(0).toVar('streetLight');
+    If(paper.x.add(burst.x).add(burst.y).add(burst.z).greaterThan(.001), () => {
+      const kind: N = attribute('mat', 'float');
+      const face = smoothstep(.51, .38, abs(kind.sub(10)));
+      const skin = face.add(smoothstep(.51, .38, abs(kind.sub(5))));
+      const eye = smoothstep(.51, .38, abs(kind.sub(6)));
+      const cloth = smoothstep(1.5, 1.1, kind);
+      const under = smoothstep(over.y.sub(.09), over.y.add(.14), positionGeometry.y).mul(over.x);
+      const turn = abs(dot(normalView, positionViewDirection)).oneMinus().clamp(0, 1);
+      const dye = (diffuseColor as N).rgb, reach = vec3(.31, .16, .078).mul(skin);
+      const from = (dir: N, light: N, peak: number): N => {
+        const ray = cameraViewMatrix.mul(vec4(dir, 0)).xyz;
+        const side = dot(normalView, ray);
+        const soft = max(vec3(side).add(reach), 0).div(reach.add(1));
+        const diffuse = dye.mul(soft.add(.045)).mul(.54);
+        const rim = turn.mul(turn).mul(smoothstep(-.33, .61, side));
+        const edge = cloth.mul(.064).add(skin.mul(.025)).add(.015).mul(rim);
+        const mirror = side.mul(dot(normalView, positionViewDirection)).mul(2).sub(dot(positionViewDirection, ray));
+        const glint = smoothstep(.89, 1, mirror).mul(side.max(0)).mul(skin.mul(.024).add(eye.mul(.35)));
+        const shade = under.mul(smoothstep(.08, .9, dir.y)).oneMinus();
+        return light.mul(peak).mul(diffuse.add(edge).add(glint)).mul(shade);
+      };
+      result.assign(from(axis.xyz, paper, .63).add(from(source, burst, .77)));
+    });
+    return result;
+  })();
+  m.emissiveNode = m.emissiveNode.add(spill);
 }
