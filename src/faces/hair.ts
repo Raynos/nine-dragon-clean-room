@@ -68,11 +68,17 @@ function lashes(strip: N, solid: N): { roots: N; coverage: N; colour(base: N): N
   const p = t.positionGeometry, width = t.fwidth(strip.x);
   const band = smoothstep(-.013, -.008, p.y).mul(smoothstep(.013, .008, p.y)).mul(smoothstep(-.009, -.002, p.z));
   const roots = solid.mul(step(strip.w, .003)).mul(band);
-  const coverage = roots.mul(smoothstep(2.6, 5, width)).oneMinus().toVar('lashCoverage');
-  // When the hair covers only part of a sample, let some of the warm
-  // lid through. Lashes pointing down lie across a brighter surface.
+  // The lower hairs are finer. The stored ribbons are broad enough for
+  // an upper lash. Resolve a narrower filament within each, widening
+  // the edge filter to a pixel as the camera pulls away.
   const lower = smoothstep(.1, -.21, attribute('tangent', 'vec4').y);
-  const through = roots.mul(smoothstep(.57, 2.1, width)).mul(lower.mul(.38).add(.4));
+  const radius = lower.mul(-.145).add(.443);
+  const aa = clamp(width.mul(.46), .03, .43);
+  const edge = t.abs(strip.x.sub(.5));
+  const fibre = smoothstep(radius.add(aa), radius.sub(aa), edge).toVar('lashFibre');
+  const coverage = mix(1, smoothstep(5, 2.6, width).mul(fibre), roots).toVar('lashCoverage');
+  // A partly covered sample on the lower lid returns more skin light.
+  const through = roots.mul(smoothstep(.24, 1.95, width)).mul(lower.mul(.41).add(.36));
   return { roots, coverage, colour: base => mix(base, vec3(.21, .098, .061), through) };
 }
 

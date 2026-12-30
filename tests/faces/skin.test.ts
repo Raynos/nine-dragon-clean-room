@@ -73,6 +73,8 @@ it.each([true, false])('filters individual lashes in the fragment without a seco
   const { vertex, fragment } = compile(hairMaterial(new THREE.Texture(), cards));
   expect(vertex.includes('lashCoverage')).toBe(false);
   expect(fragment.includes('lashCoverage')).toBe(true);
+  expect(fragment.includes('lashFibre')).toBe(true);
+  expect(vertex.includes('lashFibre')).toBe(false);
   expect(fragment.includes('festival')).toBe(true);
   // Three also samples the split-sum BRDF with roughness and N dot V.
   const samples = fragment.split('\n').filter(line => line.includes('textureSample'));
