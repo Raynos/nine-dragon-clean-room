@@ -49,6 +49,11 @@ it('projects the lower city from the moving eye in the existing sky shader', () 
   n.environmentNode = null; n.fogNode = null; n.clippingContext = null; n.build();
   const wall = n.fragmentShader as string;
   expect(wall.includes('plantRoom')).toBe(true);
+  expect(wall).toContain('serviceShaft');
+  expect(wall).toContain('harbourGlass');
+  // The glass uses the point already projected by the ferry vertex
+  // shader. It mustn't rotate every ferry again at each window pixel.
+  expect(wall).not.toContain('sin(');
   expect(wall.includes('textureSample')).toBe(false);
   bank.geometry.dispose(); bank.material.dispose(); day.dispose();
 });

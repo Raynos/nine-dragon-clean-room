@@ -265,17 +265,19 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const clip = (cameraProjectionMatrix as N).mul(cameraViewMatrix.mul(vec4(place, 1)));
   m.vertexNode = vec4(clip.xy, reversed ? 0 : clip.w, clip.w);
   const normal = rotate(normalGeometry), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).mul(step(-.5, turn.w)).toVar('plantRoom');
-  const to = place.toVarying().sub(cameraPosition), dist = length(to), east = dot(normal, sun);
+  const world = place.toVarying(), to = world.sub(cameraPosition), dist = length(to), east = dot(normal, sun);
   const lit = max(0, east), side = abs(normalGeometry.z), kind = fract(at.w.mul(57.77));
+  const ray = to.div(max(1, dist)), facing = max(0, dot(normal, ray).negate());
   const x = p.x.mul(normalGeometry.z).sub(p.z.mul(normalGeometry.x)), y = p.y.add(plot.y.mul(.5));
   const wide = mix(plot.z, plot.x, side), margin = wide.mul(.5).sub(abs(x));
   const inland = step(0, plot.w).oneMinus(), street = step(.5, plot.y.sub(20)), tower = step(68, plot.y);
   // The tight light wells of older flats, a hotel with long balcony
   // bands, and the paired vertical lights of new office towers.
-  const office = step(.52, kind).mul(tower), balcony = step(.63, fract(at.w.mul(21))).mul(office.oneMinus());
+  const office = max(step(.52, kind).mul(tower), step(.936, at.w).mul(step(turn.w, -.5)));
+  const balcony = step(.63, fract(at.w.mul(21))).mul(office.oneMinus());
   const period = mix(at.w.mul(1.9).add(2.6), 2.25, office);
   const uv = vec2(x.div(period), y.div(3.4)), room = floor(uv), q = abs(fract(uv).sub(.5));
-  const thick = length(fwidth(uv)), half = thick.mul(.22).clamp(.04, .29), clear = smoothstep(1.9, .74, thick);
+  const pixel = fwidth(uv), thick = length(pixel), half = thick.mul(.22).clamp(.04, .29), clear = smoothstep(1.9, .74, thick);
   const w = office.mul(.12).add(balcony.mul(.18)).add(.25), h = office.mul(.07).add(.28);
   const pane = smoothstep(w.add(half), w.sub(half), q.x).mul(smoothstep(h.add(half), h.sub(half), q.y));
   const row = hash(room.y.add(at.w.mul(997))), line = hash(room.x.add(1024).add(at.w.mul(851)));
@@ -284,22 +286,46 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const lights = mix(occupied.mul(who.mul(who).mul(1.6).add(.05)), step(.65, row).mul(.74), office.mul(.65));
   const officeLight = mix(mix(colour(fract(row.mul(131))), colour(at.w), .7), vec3(.97, .86, .67), step(.72, fract(who.mul(23))));
   const glow = officeLight.mul(mix(.093, max(lights, stair.mul(.25)).mul(pane), clear));
-  const pigment = mix(vec3(.94, .84, .71), vec3(.34, .61, .71), at.w);
-  const landing = mix(.26, .52, tower).mul(smoothstep(0, 110, y).mul(.53).add(.54));
-  const concrete = under.mul(pigment).mul(lit.mul(.65).add(landing));
-  const dark = mix(.82, pane.mul(.73).oneMinus(), clear).mul(mix(1, .64, stair.mul(clear)));
-  const covered = mix(.99, .60, smoothstep(.24, .43, q.y).mul(balcony).mul(clear));
-  const body = concrete.mul(dark).mul(covered);
+  // Group several rooms around a recessed service shaft. Its shaded wall
+  // and the sunlit cheek remain distinct long after the panes merge.
+  const bays = floor(wide.div(at.w.mul(6).add(9)).add(.5)).max(1);
+  const pitch = wide.div(bays), bay = fract(x.add(wide.mul(.5)).div(pitch)).sub(.5);
+  const shaft = mix(.25, 1, step(.39, fract(at.w.mul(19)))).mul(office.mul(.85).oneMinus());
+  const resolve = smoothstep(.9, .2, pixel.x.mul(period).div(pitch)).mul(shaft);
+  const recess = smoothstep(.22, .105, abs(bay)).mul(resolve).mul(tank.oneMinus()).toVar('serviceShaft');
+  const along = normal.z.mul(sun.x).sub(normal.x.mul(sun.z));
+  const reveal = smoothstep(.095, .015, abs(abs(bay).sub(.168))).mul(resolve);
+  const cheek = smoothstep(-.06, .1, bay.mul(along)).mul(reveal);
+  const tint = mix(vec3(.95, .85, .73), vec3(.52, .69, .73), at.w);
+  const pigment = mix(tint, vec3(.66, .46, .35), step(.88, fract(at.w.mul(37))).mul(.72));
+  const open = smoothstep(0, 120, world.y);
+  const landing = mix(.21, .38, tower).mul(open.mul(.65).add(.46));
+  const daylight = smoothstep(.05, .75, sun.y);
+  const raking = lit.mul(1.27).add(cheek.mul(.42)).mul(daylight.mul(.74).add(.26));
+  const wall = pigment.mul(under).mul(landing.add(raking));
+  const grate = smoothstep(.36, .49, q.y).mul(balcony).mul(clear);
+  const shadow = recess.mul(.65).add(stair.mul(clear).mul(.23)).oneMinus();
+  const concrete = wall.mul(grate.mul(.56).oneMinus()).mul(shadow);
+  // Blue curtain wall and windows reflect a different part of the sky
+  // from every terrace. At grazing angles the glass reflects more light.
+  const glint = pow(max(0, dot(ray, sun).add(east.mul(facing).mul(2))), 74);
+  const reflection = facing.oneMinus().mul(facing.oneMinus()).mul(.54).add(.10);
+  const sky = under.mul(vec3(.46, .77, .94)).mul(open.mul(.71).add(.29));
+  const glass = sky.mul(reflection.add(line.mul(.095))).add(vec3(1, .84, .54).mul(glint).mul(daylight.mul(1.2).add(.24))).toVar('harbourGlass');
+  const glazing = mix(office.mul(.46).add(.27), pane.add(office.mul(pane.oneMinus()).mul(.37)), clear);
+  const belt = smoothstep(1.3, .22, abs(fract(y.div(41)).sub(.5)).mul(12)).mul(office).mul(step(.55, fract(at.w.mul(14))));
+  const body = mix(concrete, glass.mul(shadow), glazing.mul(tank.oneMinus())).mul(belt.mul(.47).oneMinus());
   // Ground-floor awnings, strips of signs at the quay, and occasional
   // paired vertical lights at the outer edge of a glazed tower.
   const river = signal(plot.w).mul(inland.oneMinus());
   const low = smoothstep(3.1, .5, abs(y.sub(4.8)));
   const border = smoothstep(2.4, .25, margin).mul(smoothstep(7, 45, y));
   const cap = smoothstep(2.4, .6, abs(y.sub(plot.y).add(2.7)));
-  const electric = colour(fract(kind.mul(18))).mul(step(.76, at.w)).mul(border.mul(office).add(cap.mul(tower))).mul(1.15);
+  const edge = border.mul(office).mul(step(.42, fract(at.w.mul(36))));
+  const electric = colour(fract(kind.mul(18))).mul(step(.73, at.w)).mul(edge.add(cap.mul(tower))).mul(.94);
   const strip = river.mul(low.mul(1.7).add(cap.mul(.84)));
   const shops = colour(kind).mul(low.mul(street).mul(.4)).mul(who.mul(who).add(.25));
-  const window = mix(vec3(0), glow.add(shops).add(electric).add(strip), tank.oneMinus()).mul(lamps);
+  const window = mix(vec3(0), glow.mul(shadow).mul(belt.oneMinus()).add(shops).add(electric).add(strip), tank.oneMinus()).mul(lamps);
   // On the roofs: low parapets, their own shade and patches over vent
   // shafts, visible from the high terraces but nowhere near the horizon.
   const slab = plot.xz.mul(.5).sub(abs(p.xz)), rim = min(slab.x, slab.y);
@@ -309,8 +335,8 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const top = under.mul(pigment).mul(plate.mul(smoothstep(1, 3.6, rim).mul(.48).add(.53)).add(smoothstep(1, .2, rim).mul(.29)));
   const surface = promenade(mix(body.add(window), top, roof), plot, p, at.y, under, lamps);
   // The setting sun lights the haze on its own side of the harbour.
-  const sunset = pow(max(0, dot(to.div(max(1, dist)), sun)), 8);
-  const through = exp(dist.div(-2630));
+  const sunset = pow(max(0, dot(ray, sun)), 8);
+  const through = exp(dist.div(-3420));
   const air = under.mul(.64).add(amber().mul(sunset).mul(lamps).mul(.87));
   m.colorNode = mix(air, ferryColour(surface, turn.w, at.w, p, under, lamps), through);
   const mesh = new THREE.Mesh(g, m);
