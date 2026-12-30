@@ -187,6 +187,7 @@ export class Hero {
     }
     for (const u of this.uniforms) u.glow.value = st.edgeGlow ?? 0;
     if (st.wind) this.wind.set(st.wind.x, st.wind.y, st.wind.z); else this.wind.set(0, 0, 0);
+    this.sim.flying = st.mode === 'glide' || st.mode === 'dive';
     if (!this.caps.length && this.sim.patches.length) {
       // a skirt's thigh starts a hand below the hip: in the crease of a bent hip a real leg gives, and a capsule would not
       // (and is as thick as this body's own: on a heavy man a thigh of the usual girth lets his trousers through his coat)

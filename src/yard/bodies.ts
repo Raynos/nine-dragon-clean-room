@@ -6,6 +6,7 @@ import type { Fight } from '../combat/fight';
 import { HURT, type Reaction } from '../combat/hurt';
 import type { Vec } from '../core/hook';
 import { angDiff } from '../core/rng';
+import { draftAt } from '../move/draft';
 import { lukBlow, lukStands, turned } from '../foes/clips/luk';
 import { COUNTED, tsangBlow, tsangStands } from '../foes/clips/tsang';
 import { clockOf, FOE_BLOWS, FOE_CLIPS, STANDS } from '../foes/clips';
@@ -39,6 +40,7 @@ const TAKES: Readonly<Record<Reaction, number>> = { flinch: 0.4, stagger: 0.85, 
 
 export class HeroBody {
   readonly body: Hero;
+  private readonly air = { x: 0, y: 0, z: 0 };
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private hurt = Infinity; private from = 0; private power = 0; private wards = 0; private lain = 0;
   private readonly near = new Vector3(); private readonly far = new Vector3();
@@ -66,6 +68,7 @@ export class HeroBody {
     st.pos.x = feet.x; st.pos.y = feet.y - M.bodySkin; st.pos.z = feet.z; // (a body rides its skin's width over the floor; its soles do not)
     const wet = h.grounded ? (h as { wade?: number }).wade ?? 1 : 1; // (in water he strides as far as he gets; only move/climber.ts knows water)
     st.facing = h.facing; st.vel.x = h.vel.x * wet; st.vel.y = h.vel.y; st.vel.z = h.vel.z * wet; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
+    st.wind = h.st === 'glide' || h.st === 'dive' ? draftAt(feet, h.place.rising(feet), this.air) : null;
     // beaten he sinks to a knee and stays down; floored by a blow he lies the way it threw him, and is up again when his time on the ground ends
     const floored = fighter.down ? null : fighter.floored;
     st.mode = fighter.down || floored ? 'down' : h.st; st.down = fighter.down ? { t: this.lain, up: Infinity, knee: true } : floored ? { t: floored.t, up: HURT.down - HURT.rise, way: floored.way } : null;

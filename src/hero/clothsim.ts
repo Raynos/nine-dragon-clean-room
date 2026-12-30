@@ -181,24 +181,34 @@ export class Patch {
    */
   /** what its wearer sits on, if anything (ClothSim.seat) */
   seat: Seat | null = null;
-  step(dt: number, wind: Vector3, caps: Capsule[], floorY: number, u = 1, passes = ClothSim.PASSES) {
+  step(dt: number, wind: Vector3, caps: Capsule[], floorY: number, u = 1, passes = ClothSim.PASSES, slip = 0, flutter = 0) {
     const { cols, rows, hold, reach, skin, drag } = this.spec, pin = this.spec.pinRows ?? 1;
     const P = this.pos, O = this.prev, G = this.gs, G0 = this.goal0, G1 = this.goal, N = this.nrm;
     for (let i = 0; i < this.n * 3; i++) G[i] = G0[i] + (G1[i] - G0[i]) * u;
     const part = dt / ClothSim.STEP, keep = Math.pow(0.985, part), far = 0.25 * part;
-    const g = -9.8 * dt * dt, k = Math.min(1, drag * dt);
+    // At flying speed the wide, free end of the scarf fills. Pressure
+    // scales with speed squared. Limit it when he closes into a dive.
+    const tail = slip > 0 && this.spec.name === 'scarf', pressure = tail ? Math.min(1, slip / 4) : 0;
+    const g = -9.8 * dt * dt, gain = Math.min(1, drag * dt * (1 + Math.min(slip, 8) * (tail ? .4 : .048)));
+    const along = .25 + .21 * pressure;
     const ahead = this.spec.ahead, fx = Math.sin(this.yaw), fz = Math.cos(this.yaw);
     for (let r = 0; r < rows; r++) {
       // (over a lap there is nowhere to swing)
-      const lies = this.laps, h = 1 - Math.pow(1 - Math.max(hold[r], 0.3 * lies), part), far0 = reach[r] + (Math.min(reach[r], 0.04) - reach[r]) * lies;
+      const w = pressure * r / (rows - 1);
+      const k = slip && !tail ? gain * (.23 + .8 * r / (rows - 1)) : gain;
+      const lies = this.laps, h = 1 - Math.pow(1 - Math.max(hold[r] * (1 - .73 * w), 0.3 * lies), part);
+      const far0 = reach[r] + (Math.min(reach[r], 0.04) - reach[r]) * lies;
+      // The wake shed by the shoulder travels down the tail. Push
+      // across the warp, leaving the length and body constraints intact.
+      const gust = w ? w * Math.sin(flutter - r * 4.6 / (rows - 1)) * dt * (.52 + .24 * slip) : 0;
       for (let c = 0; c < cols; c++) {
         const i = (r * cols + c) * 3;
         if (r < pin) { O[i] = P[i]; O[i + 1] = P[i + 1]; O[i + 2] = P[i + 2]; P[i] = G[i]; P[i + 1] = G[i + 1]; P[i + 2] = G[i + 2]; continue; }
         let vx = P[i] - O[i], vy = P[i + 1] - O[i + 1], vz = P[i + 2] - O[i + 2];
         // air: the cloth is dragged toward the wind, mostly across its face
-        const rx = wind.x * dt - vx, ry = wind.y * dt - vy, rz = wind.z * dt - vz;
+        const rx = wind.x * dt - vx + fz * gust, ry = wind.y * dt - vy, rz = wind.z * dt - vz - fx * gust;
         const dn = rx * N[i] + ry * N[i + 1] + rz * N[i + 2];
-        vx += (rx * 0.25 + N[i] * dn * 0.75) * k; vy += (ry * 0.25 + N[i + 1] * dn * 0.75) * k; vz += (rz * 0.25 + N[i + 2] * dn * 0.75) * k;
+        vx += (rx * along + N[i] * dn * (1 - along)) * k; vy += (ry * along + N[i + 1] * dn * (1 - along)) * k; vz += (rz * along + N[i + 2] * dn * (1 - along)) * k;
         O[i] = P[i]; O[i + 1] = P[i + 1]; O[i + 2] = P[i + 2];
         P[i] += vx * keep + (G[i] - P[i]) * h; P[i + 1] += vy * keep + g + (G[i + 1] - P[i + 1]) * h; P[i + 2] += vz * keep + (G[i + 2] - P[i + 2]) * h;
         // never further from its cut than the row allows. Done first, so the body and the cloth's own length have the last word.
@@ -207,7 +217,7 @@ export class Patch {
         if (ahead) { const f = (P[i] - G[i]) * fx + (P[i + 2] - G[i + 2]) * fz - ahead[r]; if (f > 0) { P[i] -= fx * f; P[i + 2] -= fz * f; } }
       }
     }
-    this.relax(caps, floorY, passes);
+    this.relax(caps, floorY, passes, slip > 0);
     for (let i = pin * cols * 3; i < this.n * 3; i += 3) {
       // a particle that still moved too far this step has lost its speed
       const dx = P[i] - O[i], dy = P[i + 1] - O[i + 1], dz = P[i + 2] - O[i + 2], d = Math.sqrt(dx * dx + dy * dy + dz * dz);
@@ -217,7 +227,7 @@ export class Patch {
   }
 
   /** Length, then the body, a few times over: a knee under the cloth lifts it, and the cloth gives by sliding, not by stretching. */
-  relax(caps: Capsule[], floorY: number, times: number) {
+  relax(caps: Capsule[], floorY: number, times: number, flying = false) {
     const { cols, rows } = this.spec, pin = this.spec.pinRows ?? 1, P = this.pos, seat = this.seat, skin = this.spec.skin - 0.008 * this.laps; /* (a lap lies on the leg itself, or the hands on it sink in) */
     // The limbs it can touch, worked out once for all points and passes: this is the innermost loop of everybody who wears cloth.
     const end = this.n * 3; let many = 0;
@@ -234,7 +244,19 @@ export class Patch {
     for (let it = 0; it <= times; it++) {
       const push = it === times ? ClothSim.LAST : 1;
       for (let i = pin * cols * 3; i < end; i += 3) {
-        for (let k = 0; k < many; k += CAP) {
+        if (flying && it === times) {
+          // A crease can hide a stretched link even if the total length
+          // is sound. Take up any slack from the waistband down.
+          const t = i - cols * 3, l = this.lenV[t / 3] * 1.08;
+          const x = P[i] - P[t], y = P[i+1] - P[t+1], z = P[i+2] - P[t+2], d2 = x*x + y*y + z*z;
+          if (d2 > l*l) {
+            const f = l / Math.sqrt(d2);
+            P[i] = P[t] + x*f; P[i+1] = P[t+1] + y*f; P[i+2] = P[t+2] + z*f;
+          }
+        }
+        // Moving along the limb changes the closest point on it. Recheck
+        // only where a taut fold bridges a pair of moving capsules.
+        for (let pass = 0, count = 1; pass < count; pass++) for (let k = 0; k < many; k += CAP) {
           const x = P[i], y = P[i + 1], z = P[i + 2];
           // (outside the box round the capsule it is out of its reach)
           if (y < C[k + 10] || y > C[k + 11] || x < C[k + 8] || x > C[k + 9] || z < C[k + 12] || z > C[k + 13]) continue;
@@ -242,7 +264,17 @@ export class Patch {
           let w = ll > 0 ? ((x - ax) * bx + (y - ay) * by + (z - az) * bz) / ll : 0;
           w = w < 0 ? 0 : w > 1 ? 1 : w;
           const qx = x - (ax + bx * w), qy = y - (ay + by * w), qz = z - (az + bz * w), q2 = qx * qx + qy * qy + qz * qz;
-          if (q2 < rr * rr && q2 > 1e-10) { const s = (rr / Math.sqrt(q2) - 1) * push; P[i] += qx * s; P[i + 1] += qy * s; P[i + 2] += qz * s; }
+          if (q2 < rr * rr && q2 > 1e-10) {
+            const s = (rr / Math.sqrt(q2) - 1) * push;
+            P[i] += qx * s; P[i + 1] += qy * s; P[i + 2] += qz * s;
+            if (flying) {
+              if (it === times && pass < 2 && q2 < (rr - .008) ** 2) count = pass + 2;
+              const seam = (pin - 1) * cols * 3 + i % (cols * 3);
+              this.slide(i, seam, (this.lenTop[i / 3] - this.lenTop[seam / 3]) * 1.04, x - qx, y - qy, z - qz, rr);
+              const prev = i - cols * 3;
+              if (prev > seam) this.slide(i, prev, this.lenV[prev / 3] * 1.12, x - qx, y - qy, z - qz, rr);
+            }
+          }
         }
         if (P[i + 1] < floorY + skin) P[i + 1] = floorY + skin;
         if (seat && P[i + 1] < seat.y + skin && (P[i] - seat.x) * seat.fx + (P[i + 2] - seat.z) * seat.fz < seat.front) P[i + 1] = seat.y + skin;
@@ -261,6 +293,25 @@ export class Patch {
         if (d > max) { const s = max / d; P[i] = P[t] + dx * s; P[i + 1] = P[t + 1] + dy * s; P[i + 2] = P[t + 2] + dz * s; }
       }
     }
+  }
+
+  // A leg swings hard into the coat on catching air. If pushing along
+  // the limb normal would stretch the cloth, slide around it to the
+  // intersection of the limb and the sphere tethered at the seam.
+  private slide(i: number, t: number, l: number, x: number, y: number, z: number, r: number) {
+    const P = this.pos;
+    const dx = P[i] - P[t], dy = P[i + 1] - P[t + 1], dz = P[i + 2] - P[t + 2], d2 = dx*dx + dy*dy + dz*dz;
+    if (d2 <= l*l) return;
+    const ax = x - P[t], ay = y - P[t + 1], az = z - P[t + 2], a2 = ax*ax + ay*ay + az*az;
+    if (a2 < 1e-8) return;
+    const k = (l*l + a2 - r*r) / (2 * a2), q = (dx*ax + dy*ay + dz*az) / a2;
+    const f = l / Math.sqrt(d2);
+    if (f*q <= k) { P[i] = P[t] + dx*f; P[i+1] = P[t+1] + dy*f; P[i+2] = P[t+2] + dz*f; return; }
+    const across = Math.sqrt(Math.max(0, l*l - k*k*a2) / Math.max(1e-8, d2 - q*q*a2));
+    if (!across) return;
+    P[i] = P[t] + k*ax + (dx - q*ax)*across;
+    P[i+1] = P[t+1] + k*ay + (dy - q*ay)*across;
+    P[i+2] = P[t+2] + k*az + (dz - q*az)*across;
   }
 
   private link(a: number, b: number, rest: number, pa: boolean, pb: boolean, stiff: number) {
@@ -293,6 +344,9 @@ export class Patch {
 
 /** Every patch of one person, stepped on a fixed clock. */
 export class ClothSim {
+  flying = false;
+  private flutter = 0;
+  private readonly flow = new Vector3();
   readonly patches: Patch[] = [];
   readonly caps: Capsule[] = [];
   private acc = 0;
@@ -342,8 +396,22 @@ export class ClothSim {
     // Each 1/60 s is taken in parts, with the bones and the body's capsules moved a part of the way each time:
     // a leg at a sprint crosses its own width in 1/60 s, and would pass through cloth that only looked once.
     const parts = n * this.parts, h = ClothSim.STEP / this.parts;
+    let air = wind, slip = 0;
+    const carry = this.flying ? 1 : ClothSim.CARRY_MOVE;
+    if (this.flying && this.patches.length) {
+      // carry() adds some of the wearer's velocity to both Verlet
+      // samples. The relative flow sees that same moving frame.
+      const p = this.patches[0], vel = this.flow.subVectors(p.at, p.at0).multiplyScalar(1 / (n * ClothSim.STEP));
+      // Shielded by the body in free fall. Cap the flow through the
+      // folds, not the translation. Even a 32 m/s dive should never
+      // exceed the solver's 15 m/s limit in the frame of the cloth.
+      const speed = vel.distanceTo(wind), k = speed > 14 ? 14 / speed : 1;
+      slip = speed * k;
+      air = vel.multiplyScalar(1 - carry - k).addScaledVector(wind, k);
+    }
     for (let j = 1; j <= parts; j++) {
       const u = j / parts;
+      if (slip) this.flutter += h * (9 + 1.62 * slip);
       for (let i = 0; i < C.length; i++) {
         const c = C[i], k = i * 6;
         c.a.set(was[k] + (now[k] - was[k]) * u, was[k + 1] + (now[k + 1] - was[k + 1]) * u, was[k + 2] + (now[k + 2] - was[k + 2]) * u);
@@ -351,9 +419,9 @@ export class ClothSim {
       }
       for (const p of this.patches) {
         let dy = p.yaw - p.yaw0; dy -= Math.round(dy / (2 * Math.PI)) * 2 * Math.PI;
-        const m = ClothSim.CARRY_MOVE / parts;
+        const m = carry / parts;
         p.carry((dy * ClothSim.CARRY_TURN) / parts, (p.at.x - p.at0.x) * m, (p.at.y - p.at0.y) * m, (p.at.z - p.at0.z) * m);
-        p.step(h, wind, C, floorY, u, this.passes);
+        p.step(h, air, C, floorY, u, this.passes, slip, this.flutter);
       }
     }
     for (const p of this.patches) p.taken();
