@@ -139,7 +139,11 @@ function* shape(head: Head, name: string, turn: boolean, slim: boolean, prepare 
   g.setAttribute('position', new THREE.BufferAttribute(place, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
   if (p.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Uint16Array(data, p.uv[0], p.uv[1]), 2, true));
-  const scalar = (run: Run): THREE.BufferAttribute => new THREE.BufferAttribute(Float32Array.from(new Uint8Array(data, ...run), v => v / 255), 1);
+  const scalar = (run: Run): THREE.BufferAttribute => {
+    const from = new Uint8Array(data, ...run), values = new Float32Array(from.length);
+    for (let i = 0; i < from.length; i++) values[i] = from[i] / 255;
+    return new THREE.BufferAttribute(values, 1);
+  };
   if (p.shade) g.setAttribute('shade', scalar(p.shade));
   if (p.low) g.setAttribute('low', scalar(p.low));
   // Each strand brings exactly four bytes of mask coordinates and three
@@ -159,7 +163,10 @@ function* shape(head: Head, name: string, turn: boolean, slim: boolean, prepare 
   }
   // bone 0 is the body, 1 the head, then the joints of the hair
   const pair = p.bone && new Uint8Array(data, p.bone[0], p.bone[1]), share = p.share && new Uint8Array(data, p.share[0], p.share[1]);
-  const bones = new Uint16Array(p.points * 4), chin = head.file.lips.chin[1] / 1000;
+  // The source stores two bytes per root. Only an index of 255
+  // crosses the byte boundary when shifted past the body joint.
+  const Index = pair && share && pair.includes(255) ? Uint16Array : Uint8Array;
+  const bones = new Index(p.points * 4), chin = head.file.lips.chin[1] / 1000;
   const much = pair && share ? new Uint8Array(p.points * 4) : new Float32Array(p.points * 4);
   for (let i = 0; i < p.points; i++) {
     if (pair && share) { bones[i * 4] = pair[i * 2] + 1; bones[i * 4 + 1] = pair[i * 2 + 1] + 1; much[i * 4 + 1] = share[i]; much[i * 4] = 255 - share[i]; continue; }
