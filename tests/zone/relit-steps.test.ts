@@ -3,6 +3,7 @@ import * as THREE from 'three/webgpu';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { upright, uprights, type Turned } from '../../src/look/light/boxes';
 import { CityLight, type Source } from '../../src/look/light/light';
+import { Power } from '../../src/look/light/power';
 import { Dress } from '../../src/zone/city/dress';
 
 interface Ask { do: string; boxes?: Float32Array }
@@ -24,7 +25,9 @@ it('until the new list is whole every lamp stays as it was, and then all of it c
 });
 /** as much of the dress as listing needs */
 const dressed = (): { dress: { relit(): void }; all: Map<string, { first: number }>; listed: number[]; comes(id: string, n: number): void; goes(id: string): void } => {
-  const listed: number[] = [], on = new Map<string, { first: number }>(), stands = walls(30_000), dress = Object.assign(Object.create(Dress.prototype) as object, { all: on, bare: new Map(), beside: [], spare: 0, relisting: null, ended: false, stale: { now() {} }, city: { stands, there: () => true }, air: { power: { joins() {} }, light: { *relisted(solids: Turned[], l: Source[]) { yield; const n = l.length; expect(solids.length).toBeGreaterThan(29_000); return () => { listed.push(n); }; } } } }) as unknown as { relit(): void };
+  // A circuit can still be occupied while the old district leaves the scene.
+  const power = new Power(null, []);
+  const listed: number[] = [], on = new Map<string, { first: number }>(), stands = walls(30_000), dress = Object.assign(Object.create(Dress.prototype) as object, { all: on, bare: new Map(), beside: [], spare: 0, relisting: null, ended: false, stale: { now() {} }, city: { stands, there: () => true }, air: { power, light: { *relisted(solids: Turned[], l: Source[]) { yield; const n = l.length; expect(solids.length).toBeGreaterThan(29_000); return () => { listed.push(n); }; } } } }) as unknown as { relit(): void };
   const card = (id: string): object => ({ id, box: { min: { x: -1, y: -1, z: -1 }, max: { x: 1, y: 1, z: 1 } } }); return { dress, all: on, listed, comes(id, n) { on.set(id, { first: -1, card: card(id), looks: { lamps: lamps(n).map((l) => ({ ...l, kind: 'lamp' })), solids: walls(5) } } as never); dress.relit(); }, goes(id) { on.delete(id); dress.relit(); } };
 };
 it('while he plays nothing of it falls into the picture in which the district came, and its own lamps have their numbers only with the list', async () => {
