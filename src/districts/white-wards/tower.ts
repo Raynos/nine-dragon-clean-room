@@ -60,6 +60,12 @@ export function walls(s: Shape, light: Turned[]): void {
         s.box([-l / 2, -h / 2, -w / 2], [-half, h / 2, w / 2], paint); s.box([half, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint);
         for (let k = 0; k < n; k++) { const [a, b] = at(k), [c, d] = at(k + 1); for (const [side, e] of [[1, w / 2], [-1, -w / 2]] as const) { const p: V3[] = [[a, b, e], [c, d, e], [c, h / 2, e], [a, h / 2, e]]; if (side > 0) s.quad(p[0]!, p[1]!, p[2]!, p[3]!, paint, { u0: a }); else s.quad(p[1]!, p[0]!, p[3]!, p[2]!, paint, { u0: a }); } s.quad([a, b, -w / 2], [c, d, -w / 2], [c, d, w / 2], [a, b, w / 2], W.jade); }
         return; }
+      // The outer faces of the ring stay on the city. Keep the tiled lining
+      // clear of both surfaces, including the centimetre rounding of tower.json.
+      if (ring) {
+        s.box([-l / 2 + .025, -h / 2 + .01, -w / 2 - .035], [l / 2 - .025, h / 2 - .01, w / 2 - .075], paint);
+        return;
+      }
       s.box([-l / 2, -h / 2, -w / 2], [l / 2, h / 2, w / 2], paint, { top: slab ? W.walk : undefined, bevel: slab || step ? 0.02 : h > 1 ? 0.03 : 0 });
       // the slab's edge at the hollow: a band of jade tiles, and a gutter pipe under it
       if (slab) { const e = -w / 2; s.box([-l / 2 + 0.02, -h / 2 + 0.06, e - 0.03], [l / 2 - 0.02, h / 2 - 0.02, e], W.jade, { skip: 'Z' }); s.tube([[-l / 2, -h / 2 - 0.1, e + 0.3], [l / 2, -h / 2 - 0.1, e + 0.3]], 0.06, W.iron, 6); }

@@ -9,8 +9,10 @@ import type { V3 } from '../../look/parts/shape';
 
 export const RAD = Math.PI / 180;
 export const AT: Vec = { x: 0, y: 331, z: -140 };
-/** All that the city has at the top of the tower: its plain pieces wholly inside are not drawn, tower.json has them, clothed. The same box stands in tools/zone/wards.py */
-export const TOWER = { min: { x: -32, y: 296, z: -172 }, max: { x: 32, y: 372, z: -108 } } as const;
+/** The top of the tower keeps the city's apartments and sheets outside. The ward lines it and furnishes the rooms inside. The same box stands in tools/zone/wards.py */
+export const TOWER = { min: { x: -32, y: 296, z: -172 }, max: { x: 32, y: 372, z: -108 },
+  exterior: { surface: 80, span: 7.92, depth: 2.8, lineRadius: 30 },
+} as const;
 export const STEP = 23 / 24;
 /** m from the middle: the slab's inner edge, the fronts, the wall round it all */
 export const RING = { edge: 16.4, front: 20.9, wall: 27.2 } as const;

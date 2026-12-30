@@ -21,7 +21,11 @@ import type { BoxCol, Veil } from '../../core/physics';
 import type { Room } from '../../page/rock';
 import type { Ground } from '../grounds';
 
-export interface Box { min: Vec; max: Vec }
+export interface Box {
+  min: Vec; max: Vec;
+  /** When a district lines a tower from the inside, leave its numbered exterior panels in the city. */
+  exterior?: { surface: number; span: number; depth: number; lineRadius: number };
+}
 /** One rotated shop floor, centred on the inside of its own walls. The
  * surrounding block can cross several other streets at different heights. */
 export interface Interior {

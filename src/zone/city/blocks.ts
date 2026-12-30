@@ -4,11 +4,19 @@ import { away, inside, spread, type Box } from './district';
 
 const SIDE = 40;
 /** Both the painted walls and the light test the same complete house. */
-export function coveredBy(b: Turned, boxes: readonly Box[]): boolean {
+export function coveredBy(b: Turned & { paint?: { as: number } }, boxes: readonly Box[]): boolean {
   let s: ReturnType<typeof spread> | undefined;
   for (const box of boxes) {
-    const { min, max } = box;
-    if (b.x >= min.x && b.x <= max.x && b.y >= min.y && b.y <= max.y && b.z >= min.z && b.z <= max.z && inside(s ??= spread(b), box)) return true;
+    const { min, max, exterior } = box;
+    if (b.x < min.x || b.x > max.x || b.y < min.y || b.y > max.y || b.z < min.z || b.z > max.z) continue;
+    if (exterior && b.paint) {
+      if (b.paint.as === exterior.surface &&
+          Math.abs(2*b.hx - exterior.span) < .02 && Math.abs(2*b.hz - exterior.depth) < .02) continue;
+      // Surface 30 is cloth, including the sheets hung outside the ring.
+      if (b.paint.as === 30 &&
+          Math.hypot(b.x - (min.x + max.x)/2, b.z - (min.z + max.z)/2) > exterior.lineRadius) continue;
+    }
+    if (inside(s ??= spread(b), box)) return true;
   }
   return false;
 }
