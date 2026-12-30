@@ -98,6 +98,22 @@ export class BodySounds {
     out.play('grapple_zip', { pos: wrist, delay: .012, volume: .92, pitch: 1.1 - .21 * clamp(distance / M.grappleRange, 0, 1) });
   }
 
+  private followsRain = false;
+  /** A live rain simulation can give the position of the actual hit.
+   * Otherwise sample an opening over the courier's shoulder. */
+  catchRain(): (at: Vec3, radius: number) => void {
+    this.followsRain = true;
+    return (at, radius) => {
+      if (this.hero.st === 'glide') this.tap(at, radius);
+    };
+  }
+  private tap(at: Vec3, radius: number): void {
+    this.out.play('umbrella-rain', {
+      pos: { x: at.x, y: at.y, z: at.z },
+      volume: .73 + .29 * this.canopy.flow, pitch: 1.21 - radius * .41,
+    });
+  }
+
   private umbrella(dt: number, cut: boolean): void {
     const { hero, out, canopy } = this;
     if (cut || hero.st !== 'glide') {
@@ -116,13 +132,10 @@ export class BodySounds {
         volume: .51 + .47 * load, pitch: 1.075 - load * .179,
       });
     }
-    if (this.rains && (this.rainLeft -= dt) <= 0) {
+    if (!this.followsRain && this.rains && (this.rainLeft -= dt) <= 0) {
       this.rainLeft += (.21 + .257 * Math.random()) / (1 + flow * .37);
       const angle = Math.random() * Math.PI * 2, r = .76 * Math.sqrt(Math.random());
-      if (this.rains(x, y, z)) out.play('umbrella-rain', {
-        pos: { x: x + r * Math.cos(angle), y: y - .26 * r * r, z: z + r * Math.sin(angle) },
-        volume: .73 + .29 * flow, pitch: 1.21 - r * .51,
-      });
+      if (this.rains(x, y, z)) this.tap({ x: x + r * Math.cos(angle), y: y - .26 * r * r, z: z + r * Math.sin(angle) }, r / .76);
     }
   }
 
@@ -140,7 +153,9 @@ export class BodySounds {
     const hauled = this.was === 'vault';
     if (cut) this.taut = false; else this.cable(wrist);
     if (h.st !== this.was) {
-      if (h.st === 'glide') out.play('umbrella_open');
+      // Both recorded openings crest 100–120 ms in. The ribs spring
+      // out between 154 and 318 ms, after the handle clears his head.
+      if (h.st === 'glide') out.play('umbrella_open', { delay: .13 });
       if (this.was === 'glide') out.play('umbrella_close', { volume: 0.7 });
       this.was = h.st;
     }

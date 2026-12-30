@@ -16,6 +16,7 @@ export class HisSounds<A extends Heard = AudioEngine> {
   /** While the mission has a moving support under his feet. */
   onDeckStep?: (event: Footfall) => void;
   onLanding?: (event: Footfall) => void;
+  catchRain(): (at: Vec3, radius: number) => void { return this.body.catchRain(); }
   private readonly contact = (event: Footfall): void => {
     this.onStep?.(event);
     this.onDeckStep?.(event);

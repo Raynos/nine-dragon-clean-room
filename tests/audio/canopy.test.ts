@@ -20,8 +20,32 @@ function rig(hz: number, wet = false) {
     for (let i = 0; i < Math.round(hz * t); ++i) body.update(1 / hz, cut ? null : undefined);
     return { level, tone };
   };
-  return { h, hold, count: (id: SfxId) => events.filter(e => e.id === id) };
+  return { body, h, hold, count: (id: SfxId) => events.filter(e => e.id === id) };
 }
+
+it('lets the shaft clear the brim before the main fabric snap, then plays each actual strike just once', () => {
+  const r = rig(60, true), hit = r.body.catchRain();
+  r.hold(3, 4, 1.5);
+  const opens = r.count('umbrella_open');
+  expect(opens).toHaveLength(1);
+  // Loudest parts of the two recorded takes are at +100 and +120ms.
+  expect(opens[0].o?.delay).toBeCloseTo(.13, 2);
+  expect(r.count('umbrella-rain')).toHaveLength(0);
+  const position = { x: -4.25, y: 257.38, z: 11.91 };
+  hit(position, .33);
+  position.x = -3.34;
+  hit(position, .88);
+  r.hold(4, -2, 1.5);
+  const taps = r.count('umbrella-rain');
+  expect(taps).toHaveLength(2);
+  expect(taps[0].o?.pos?.x).toBe(-4.25);
+  expect(taps[1].o?.pos?.x).toBe(-3.34);
+  expect(taps[1].o!.pitch!).toBeLessThan(taps[0].o!.pitch!);
+  r.h.st = 'move';
+  r.hold(3, 0, .2);
+  hit(position, .5);
+  expect(r.count('umbrella-rain')).toHaveLength(2);
+});
 
 it('the rush falls away at the crest, returns with airspeed and stops on landing', () => {
   for (const hz of [24, 60, 120]) {
