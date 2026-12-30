@@ -256,8 +256,25 @@ export function bend(d: Doll, pose: Pose, t: number, habit = 0): void {
     case 'calls': {
       const u = t % 9.7, shout = Math.max(ease(u / 0.35) * (1 - ease((u - 1.35) / 0.35)), ease((u - 1.95) / 0.3) * (1 - ease((u - 3.5) / 0.45))), shows = ease((u - 3.9) / 0.5) * (1 - ease((u - 6.1) / 0.6)), beat = s(u * 7.4) * shout;
       tip(d, 'spine', -0.03 - 0.05 * shout + 0.09 * shows); d.solve(); tip(d, 'chest', -0.1 * shout + 0.05 * shows, 0.22 * s(t * 0.37) * shout - 0.14 * shows); d.solve(); tip(d, 'neck', -0.05 * shout); d.solve(); tip(d, 'head', -0.12 * shout + 0.03 * beat + 0.1 * shows, 0.35 * s(t * 0.41) * (1 - shows)); d.solve();
-      const h = d.wp[rig.id.head], hip: [number, number, number] = [-0.18 * tall, 0.94 * tall, 0.08], up = [h.x - 0.105, h.y + 0.005, h.z + 0.15], out = [-0.2 + 0.24 * s(u * 1.9), 1.0 * tall, 0.5];
-      const r = hip.map((v, i) => v + (up[i] - v) * shout + (out[i] - v) * shows) as [number, number, number]; hand(d, 'R', ...r, 0.8); hand(d, 'L', 0.2, (0.95 + 0.04 * shout) * tall, 0.02 + 0.06 * shows, 1.2, 0.7); return;
+      // Keep the hand up between the two calls. The pause is long
+      // enough to take a breath but too short to lower it to the hip.
+      const rest = d.wp[rig.id.hips], h = d.wp[rig.id.head];
+      const reach = Math.max(shout, ease((u - .91) / .44) * (1 - ease((u - 2.24) / .40)) * .64);
+      const idle = 1 - reach - shows, arc = reach * (1 - reach);
+      hand(d, 'R',
+        (rest.x - .177 * tall) * idle + (h.x - .12 * tall) * reach + (-.2 + .24 * s(u * 1.9)) * shows,
+        (rest.y + .021) * idle + (h.y - .108 * tall) * reach + 1.02 * tall * shows,
+        (rest.z + .122 * tall) * idle + (h.z + .127 * tall) * reach + .52 * shows + .45 * arc, .84 - .34 * reach, .25 - .66 * reach);
+      // Cup the hand beside the mouth. Turn the open palm to the goods
+      // on the way down. Keep both wrists outside the apron as he rests.
+      basis(_p.set(.34, -.53, .78), _b.set(-.74, -.61, -.06), _w);
+      if (reach) _w.slerp(basis(_p.set(.18, .98, -.08), _b.set(-1, .04, .35), _r), reach);
+      if (shows) _w.slerp(basis(_p.set(.29, -.14, 1), _b.set(-.12, -1, -.12), _r), shows);
+      openHand(d, 'R', _w, 1.25 + .54 * reach);
+      hand(d, 'L', rest.x + .214 * tall, rest.y + .033 * shout, rest.z + (.087 + .04 * shows) * tall, 1.2, .7);
+      basis(_p.set(-.40, -.81, .59), _b.set(.88, -.18, .48), _w);
+      openHand(d, 'L', _w, 1.6);
+      return;
     }
     // held up: so much. Then flat across: no. Then both hands open: take it or leave it. And the arms folded until the other one speaks
     case 'haggles': {
