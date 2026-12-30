@@ -149,13 +149,41 @@ function material(): THREE.Material {
   return (ofAll = m);
 }
 
-/** a thread of tears lying where the lower lid meets the ball */
-function tears(points: [number, number, number][], centre: [number, number, number], radius: number, size: Size): THREE.BufferGeometry {
-  const line = points.map((p) => {
-    const v = new THREE.Vector3(p[0] - centre[0], p[1] - centre[1] + .1, 0), r = radius * 1000 + .16;
-    v.z = Math.sqrt(Math.max(4, r * r - v.x * v.x - v.y * v.y)); return v.setLength(r).add(new THREE.Vector3(...centre)).divideScalar(1000);
-  });
-  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(line.slice(1, -1)), size === 'close' ? 28 : 8, .00020, size === 'close' ? 5 : 3);
+/** A wet lip between globe and lashes. The distance from skin to white
+ * differs by several mm from one face to the next. Both its cut edges
+ * tuck under the adjacent surface. Same triangles as the round thread. */
+function tears(low: [number, number, number][], centre: [number, number, number], radius: number, size: Size): THREE.BufferGeometry {
+  const steps = size === 'close' ? 28 : 8, rows = size === 'close' ? 6 : 4;
+  const g = new THREE.BufferGeometry(), place: number[] = [], color: number[] = [], index: number[] = [];
+  const edge = new THREE.CatmullRomCurve3(low.map(q => new THREE.Vector3(...q)));
+  const p = new THREE.Vector3(), inset = 1 / (low.length - 1);
+  for (let i = 0; i <= steps; i++) {
+    const s = i / steps;
+    edge.getPoint(inset + s * (1 - inset * 2), p);
+    const x = p.x - centre[0], y = p.y - centre[1], r = radius * 1000;
+    const globe = centre[2] + Math.sqrt(Math.max(2, r * r - x * x - y * y)), thickness = p.z - globe;
+    const rise = Math.min(1, 6 * s, 6 - 6 * s), red = .048 * (i === 0 || i === steps ? 1 : 0);
+    const put = (dy: number, z: number, light: number): void => {
+      place.push(p.x * .001, (p.y + dy * rise - .37 * (1 - rise)) * .001, z * .001);
+      color.push((.23 + red) * light, .087 * light, .071 * light);
+    };
+    put(.18, globe - (size === 'close' ? .54 : .91), .56);
+    put(.29, globe + thickness * .09, .71);
+    if (size === 'close') {
+      put(.13, globe + thickness * .28, .41);
+      put(.08, globe + thickness * .72, .56);
+    }
+    put(.21, p.z - Math.min(.35, thickness * .16), 1);
+    put(-.43, p.z - .024, .68);
+    if (i < steps) for (let k = 0; k < rows - 1; k++) {
+      const a = i * rows + k, b = a + rows;
+      index.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+  }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(place, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(color, 3));
+  g.setIndex(index); g.computeVertexNormals();
+  return g;
 }
 
 /** the flesh in the inner corner, between the lids and the ball: seen from the side one would look past the ball into the head */
@@ -194,21 +222,27 @@ export class Eyes {
   readonly group = new THREE.Group();
   private readonly balls: THREE.Mesh[] = [];
   private readonly each: Eye[] = [];
+  private readonly rims: THREE.Mesh[] = [];
+  private readonly rest: number[] = [];
+  private readonly narrows: boolean;
+  private readonly cheeks: boolean;
   /** where one of them is, in the head */ get at(): THREE.Vector3 { return this.balls[0]!.position; }
   readonly triangles: number;
   /** the colour of the small light in them: set it with the light of the place, black in the dark */
   readonly glint = uniform(new THREE.Color(.5, .5, .5));
   constructor(file: HeadFile, size: Size = 'close') {
-    const g = ball(file.radius / 1000, size), wet = (WET ??= new THREE.MeshPhysicalNodeMaterial({ color: 0x3a2019, roughness: .05, clearcoat: 1, clearcoatRoughness: .02, transparent: true, opacity: .55, name: 'head: tears' }));
+    this.narrows = file.moves.includes('eyeSquintLeft');
+    this.cheeks = file.moves.includes('cheekSquintLeft');
+    const g = ball(file.radius / 1000, size), wet = (WET ??= new THREE.MeshPhysicalNodeMaterial({ vertexColors: true, roughness: .28, clearcoat: .82, clearcoatRoughness: .12, transparent: true, opacity: .62, name: 'head: tears' }));
     const flesh = (FLESH ??= new THREE.MeshPhysicalNodeMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .3, clearcoat: .6, clearcoatRoughness: .1, name: 'head: corner of the eye' }));
     file.eyes.forEach((c, i) => {
       const [up, low] = i === 0 ? file.lids.slice(2) : file.lids.slice(0, 2), one: Eye = { up: curve(up, c), low: curve(low, c), shut: 0, back: new THREE.Matrix4(), glint: this.glint, room: new THREE.Vector4() };
       const eye = new THREE.Mesh(g, material()); eye.userData.eye = one;
       eye.position.set(c[0] / 1000, c[1] / 1000, c[2] / 1000); eye.receiveShadow = true;
       this.group.add(eye);
-      if (size !== 'far') { const tear = new THREE.Mesh(tears(low, c, file.radius / 1000, size), wet); tear.receiveShadow = true; this.group.add(tear); }
+      if (size !== 'far') { const tear = new THREE.Mesh(tears(low, c, file.radius / 1000, size), wet); tear.receiveShadow = true; this.group.add(tear); this.rims.push(tear); }
       if (size !== 'far') { const inner = new THREE.Mesh(corner(up, low, c, file.radius / 1000, size), flesh); inner.receiveShadow = true; this.group.add(inner); }
-       this.balls.push(eye); this.each.push(one);
+      this.balls.push(eye); this.each.push(one); this.rest.push(one.low.x);
     });
     this.triangles = g.index!.count / 3 * 2 + { close: 28 * 5, play: 8 * 3, far: 0 }[size] * 2 * 2 + { close: 240, play: 32, far: 0 }[size];
   }
@@ -222,5 +256,20 @@ export class Eyes {
     const span = this.balls[0]!.position.x - this.balls[1]!.position.x;
     this.look(up, left, Math.min(.062, Math.atan(.5 * span * size * inverse)));
   }
-  close(left: number, right: number): void { this.each[0].shut = left; this.each[1].shut = right; }
+  close(left: number, right: number, moves?: Record<string, number>, paired = false): void {
+    // The six-move speakers share the lower lid shape in diction.ts.
+    // Else only follow shapes present on this head. Keep the contact
+    // shadow at the same height, even on the cut without wet geometry.
+    const l = moves?.eyeSquintLeft ?? 0, r = moves?.eyeSquintRight ?? 0;
+    for (let i = 0; i < 2; i++) {
+      const e = this.each[i], rim = this.rims[i];
+      const squeeze = paired ? (l + r) * .5 : this.narrows ? (i ? r : l) : 0;
+      const cheek = this.cheeks ? (i ? moves?.cheekSquintRight : moves?.cheekSquintLeft) ?? 0 : 0;
+      const smile = (i ? moves?.mouthSmileRight : moves?.mouthSmileLeft) ?? 0;
+      const rise = .0028 * squeeze + .00088 * cheek + .0002 * smile;
+      e.shut = i ? right : left;
+      e.low.x = this.rest[i] + rise;
+      if (rim) rim.position.set(0, rise, rise * .38 - .0011 * e.shut * e.shut);
+    }
+  }
 }

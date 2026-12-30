@@ -194,7 +194,7 @@ export class Person {
     }
     this.mouth.value = Math.min(1, (moves.jawOpen ?? 0) * 6 + (moves.mouthUpperUpLeft ?? 0) * 3);
     this.shut.value.set(moves.eyeBlinkLeft ?? 0, moves.eyeBlinkRight ?? 0);
-    this.eyes.close(moves.eyeBlinkLeft ?? 0, moves.eyeBlinkRight ?? 0);
+    this.eyes.close(moves.eyeBlinkLeft ?? 0, moves.eyeBlinkRight ?? 0, moves, this.head.diction);
   }
 }
 
