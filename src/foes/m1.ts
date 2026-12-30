@@ -240,9 +240,10 @@ const crewOf = (g: Game): Crew => { let c = crews.get(g); if (!c) { if (!g.deck)
 
 /** one of them, awake, and with his own kind's rules (`send` knows only the plain ones) */
 function guard(game: Game, deck: Deck, at: Vec, own: OwnKind): Foe { const f = game.fight.spawn('cleaver_boy', 1, at, { own, nav: deck, facing: PI, committed: true }); f.falls = 'his'; f.wake(); return f; }
-/** the bodies of this game: each is somebody's as long as he is in the fight, and after that the next man's who looks the same */
-const stock = new WeakMap<Game, Map<GangRole, FoeBody[]>>();
-const stockOf = (game: Game, role: GangRole): FoeBody[] => { let all = stock.get(game); if (!all) stock.set(game, all = new Map()); let of = all.get(role); if (!of) all.set(role, of = []); return of; };
+/** Each return to Dragon Gate wraps the same scene in a new cable line. Keep the roof bodies with that scene.
+ *  A fighter still has exclusive use of his body until he is gone. */
+const stock = new WeakMap<THREE.Scene, Map<GangRole, FoeBody[]>>();
+const stockOf = ({ scene }: Game, role: GangRole): FoeBody[] => { let all = stock.get(scene); if (!all) stock.set(scene, all = new Map()); let of = all.get(role); if (!of) all.set(role, of = []); return of; };
 /** a guard in his own clothes instead of the plain body */
 export function dressed(game: Game, f: Foe, role: GangRole): FoeBody {
   const all = stockOf(game, role), free = all.find((b) => b.foe.gone && b.foe.kind.id === f.kind.id), body = free?.takes(f) ?? new FoeBody(f, 'npc', role);
@@ -268,7 +269,7 @@ export async function readies(game: Game): Promise<void> {
   const picture = (): Promise<void> => new Promise((r) => { if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => r()); else setTimeout(r); });
   const nobody = { kind: OWN.baton, id: 0, gone: true, struck: null } as unknown as Foe, eye = game.camera, at = new THREE.Vector3();
   // (the workers begin on all of them at once)
-  for (const role of [...CREW, BAND, BRAKE, HO]) void partsOf(role);
+  for (const role of [...CREW, BAND, BRAKE, HO]) if (!stockOf(game, role).length) void partsOf(role);
   for (const role of [...CREW, BAND, BRAKE, HO, ...CREW]) {
     const all = stockOf(game, role), most = CREW.includes(role) ? 2 : 1;
     if (all.length >= most) continue;

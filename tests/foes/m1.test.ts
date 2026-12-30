@@ -11,6 +11,7 @@ import { cableLine, CABLE_CAR, openingCar } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
 import { Deck, DeckFight } from '../../src/move/deck';
 import { farCar, twoCars } from '../../src/move/gap';
+import { as } from '../../src/zone/stories/as';
 import { Ring } from '../combat/ring';
 import { floor, yard } from '../move/hands';
 
@@ -183,6 +184,15 @@ it('the bodies are made beforehand, one a picture, and nobody is made in a fight
   }
   // thirteen made, and never another one
   expect(new Set(wears.filter((w) => w.group.children.length).map((w) => w.group.children[0])).size).toBeLessThanOrEqual(13);
+}, 60_000);
+
+it('returning to the same square through another cable line reuses the thirteen prepared roof bodies', async () => {
+  const { game } = await roof(8), prepared = new Set<THREE.Object3D>();
+  Object.assign(game, { camera: new THREE.PerspectiveCamera(), light: { edge: { on: (body: THREE.Object3D) => prepared.add(body) } } });
+  await readies(as(game, { id: 'car' }));
+  expect(prepared.size).toBe(13);
+  await readies(as(game, { id: 'car' }));
+  expect(prepared.size).toBe(13);
 }, 60_000);
 
 it.each([-1, 1])('the clipped reserve steps round Tao when he changes ends along rail %i', async side => {
