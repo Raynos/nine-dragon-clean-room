@@ -106,6 +106,8 @@ const i = (a: number): Paint => a < 0 ? RED : BLACK;
  *  and the doorways from z = -1.3 to 1.3 stay free. What is printed hangs at CABIN.prints and is no part of this */
 export const CABIN = { x: 2.4, z: 7.3, high: 2.6, door: 1.3, bench: { deep: .42, high: .45, back: .86 }, /** what is printed and hangs on the end wall at z = -7.3, its middle free for a door: the middle of each, and its size (prints.ts) */
   prints: { blades: { at: [1.4, 1.7, -7.296] as V3, wide: .5, tall: .75 }, reward: { at: [.95, 1.6, -7.297] as V3, wide: .3, tall: .45 }, line: { at: [0, 2.35, -7.296] as V3, wide: 1.2, tall: .323 }, number: { at: [-1.4, 2.05, -7.296] as V3, wide: .26, tall: .26 }, rail: { at: [-1.4, 1.55, -7.296] as V3, wide: .24, tall: .36 } } } as const;
+/** Forward and aft of the doors, a pair of ceiling tubes at each station. */
+export const TUBES = { at: [2.45, 5.35], y: CABIN.high - .2 } as const;
 /** Centres of the straps on each overhead rail. One missing strap leaves room for the cage to swing. */
 export const STRAPS = {
   x: CABIN.x - .72, y: 2.06, free: 3,
@@ -132,8 +134,8 @@ export function cabin(s: Shape, o: { seed: number } = { seed: 1 }): void {
       for (const f of [-1, 1]) s.quad([rail + f * .0165, 1.86, z + f * .013 + sw], [rail + f * .0165, 1.86, z - f * .013 + sw], [rail + f * .0165, 2.075, z - f * .013], [rail + f * .0165, 2.075, z + f * .013], c, { normal: [f, 0, 0] }); s.quad([rail - .0165, 2.076, z + .013], [rail + .0165, 2.076, z + .013], [rail + .0165, 2.076, z - .013], [rail - .0165, 2.076, z - .013], c);
       const tri: V3[] = [[rail, 1.865, z + sw], [rail, 1.85, z + sw + .012], [rail, 1.752, z + sw + .062], [rail, 1.742, z + sw + .05], [rail, 1.742, z + sw - .05], [rail, 1.752, z + sw - .062], [rail, 1.85, z + sw - .012], [rail, 1.865, z + sw]]; s.tube(tri, .0075, plain([.6, .55, .42], { wet: .7 }), 6); }
     // lamps along the ceiling: a tube in a pressed tray behind wire. One in eight is weak
-    for (const z of [2.45, 5.35]) { const x = a * .98, weak = r() < .14, zz = e * z; s.box([x - .085, H - .05, zz - .64], [x + .085, H, zz + .64], FRAME, { bevel: .012, skip: 'Y' }); s.tube([[x, H - .07, zz - .58], [x, H - .07, zz + .58]], .018, plain([1, .86, .62], { glow: weak ? .14 : .42 }), 8); for (const q of [-.6, .6]) s.box([x - .025, H - .095, zz + q - .018], [x + .025, H - .05, zz + q + .018], ENDS, { bevel: .004 }); for (let i = 0; i < 6; i++) { const w = zz - .5 + i * .2; s.tube([[x - .07, H - .05, w], [x - .045, H - .105, w], [x + .045, H - .105, w], [x + .07, H - .05, w]], .003, INOX, 4); }
-      s.lamp({ at: [x, H - .2, zz], colour: [1, .8, .55], power: weak ? 3 : 9, reach: 5, kind: 'lamp' }); }
+    for (const z of TUBES.at) { const x = a * .98, weak = r() < .14, zz = e * z; s.box([x - .085, H - .05, zz - .64], [x + .085, H, zz + .64], FRAME, { bevel: .012, skip: 'Y' }); s.tube([[x, H - .07, zz - .58], [x, H - .07, zz + .58]], .018, plain([1, .86, .62], { glow: weak ? .14 : .42 }), 8); for (const q of [-.6, .6]) s.box([x - .025, H - .095, zz + q - .018], [x + .025, H - .05, zz + q + .018], ENDS, { bevel: .004 }); for (let i = 0; i < 6; i++) { const w = zz - .5 + i * .2; s.tube([[x - .07, H - .05, w], [x - .045, H - .105, w], [x + .045, H - .105, w], [x + .07, H - .05, w]], .003, INOX, 4); }
+      s.lamp({ at: [x, TUBES.y, zz], colour: [1, .8, .55], power: weak ? 3 : 9, reach: 5, kind: 'lamp' }); }
   }
 }
 const ENDS = plain([.55, .53, .46], { wet: .5 });

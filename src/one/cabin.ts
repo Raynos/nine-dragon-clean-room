@@ -16,6 +16,7 @@ import { isLine } from '../talk/data';
 import { partsOf } from '../yard/parts';
 import { Standing, headed, shot } from './standing';
 import { Wire } from './wire';
+import { Tubes } from './tubes';
 
 export const PLACES = {
   /** during the talk, and after it */
@@ -36,6 +37,8 @@ export class Cabin implements Extra {
   private readonly local = new THREE.Matrix4();
   private readonly pail?: THREE.Object3D;
   private readonly wire = new Wire();
+  private readonly tubes = new Tubes();
+  private readonly origin = new THREE.Vector3();
   private readonly hand = new THREE.Vector3();
   readonly ho: Standing; readonly all: Standing[]; /** Both speakers are ready before the lens enters */ private readonly faced: Promise<void[]>; private open = false;
   private constructor(private readonly game: Game, private readonly people: Awaited<ReturnType<typeof passengers>>, actors: readonly (() => Standing)[]) {
@@ -126,6 +129,7 @@ export class Cabin implements Extra {
     const { camera, hero } = this.game; this.due += dt;
     // (the car hangs at the lookout all the time, and he may be anywhere in the square: from further off than this they move in every third picture)
     if (Math.hypot(hero.pos.x, hero.pos.y, hero.pos.z) > PLACES.off && ++this.turn % 3) return; dt = Math.min(0.1, this.due); this.due = 0;
+    if (this.game.cityOf) this.tubes.follow(hero.pos, this.game.cityOf(this.origin));
     this.people.draw(dt);
     // Hold it ready before the first word. Lower it when Tao answers.
     if (!this.open) {
@@ -159,7 +163,7 @@ export class Cabin implements Extra {
       aisle.hear(this.game.line, dt, ho.spoken, hero.pos);
     }
   }
-  stop(): void { this.people.stop(); for (const s of this.all) s.stop(); cabins.delete(this.game); this.game.extras.delete(this); }
+  stop(): void { this.tubes.stop(); this.people.stop(); for (const s of this.all) s.stop(); cabins.delete(this.game); this.game.extras.delete(this); }
 }
 const cabins = new WeakMap<Game, Cabin>(), building = new WeakMap<Game, Promise<Cabin>>();
 /** Ho, the sergeant, the guards and the passengers of this car, for the film before the talk: the same people, and they stay */
