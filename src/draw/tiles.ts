@@ -14,14 +14,25 @@ export function tilesOf(geometry: THREE.BufferGeometry, size: number): THREE.Buf
   return lists ? parted(geometry, lists) : [geometry];
 }
 /** Index lists in the original mesh, or null if this cut would keep them together. */
-function cells(place: THREE.BufferGeometry['attributes'][string], index: THREE.BufferAttribute['array'], size: number): Uint32Array[] | null {
+function cells(place: THREE.BufferGeometry['attributes'][string], index: THREE.BufferAttribute['array'], size: number, span = Infinity): Uint32Array[] | null {
   const n = index.length / 3, xs = new Float32Array(n), zs = new Float32Array(n), min = [Infinity, Infinity], max = [-Infinity, -Infinity];
+  // Long beams, slabs and whole walls pull a dense tile's bounds across the street. Let them share a draw, apart from their fittings.
+  const long = Number.isFinite(span) ? new Uint8Array(n) : undefined;
+  let apart = false;
   for (let t = 0; t < n; t++) {
-    const a = index[t * 3]!, b = index[t * 3 + 1]!, c = index[t * 3 + 2]!, x = xs[t] = (place.getX(a) + place.getX(b) + place.getX(c)) / 3, z = zs[t] = (place.getZ(a) + place.getZ(b) + place.getZ(c)) / 3;
+    const a = index[t * 3]!, b = index[t * 3 + 1]!, c = index[t * 3 + 2]!;
+    const ax = place.getX(a), bx = place.getX(b), cx = place.getX(c), az = place.getZ(a), bz = place.getZ(b), cz = place.getZ(c);
+    if (long) {
+      const ay = place.getY(a), by = place.getY(b), cy = place.getY(c);
+      if (Math.max(ax, bx, cx) - Math.min(ax, bx, cx) > span || Math.max(az, bz, cz) - Math.min(az, bz, cz) > span || Math.max(ay, by, cy) - Math.min(ay, by, cy) > span) {
+        long[t] = 1; apart = true; continue;
+      }
+    }
+    const x = xs[t] = (ax + bx + cx) / 3, z = zs[t] = (az + bz + cz) / 3;
     if (x < min[0]!) min[0] = x; if (x > max[0]!) max[0] = x; if (z < min[1]!) min[1] = z; if (z > max[1]!) max[1] = z;
   }
-  const [wide, deep] = [0, 1].map((k) => Math.max(1, Math.round((max[k]! - min[k]!) / size)) || 1) as [number, number]; if (wide * deep === 1) return null;
-  const at = (v: number, k: 0 | 1, of: number): number => Math.min(of - 1, Math.max(0, Math.floor((v - min[k]!) / (max[k]! - min[k]! || 1) * of))) || 0, key = (t: number): number => at(xs[t]!, 0, wide) * deep + at(zs[t]!, 1, deep), full = new Map<number, number>();
+  const [wide, deep] = [0, 1].map((k) => Math.max(1, Math.round((max[k]! - min[k]!) / size)) || 1) as [number, number]; if (wide * deep === 1 && !apart) return null;
+  const at = (v: number, k: 0 | 1, of: number): number => Math.min(of - 1, Math.max(0, Math.floor((v - min[k]!) / (max[k]! - min[k]! || 1) * of))) || 0, key = (t: number): number => long?.[t] ? -1 : at(xs[t]!, 0, wide) * deep + at(zs[t]!, 1, deep), full = new Map<number, number>();
   /* (counted first: lists that grow took more room than the geometry itself) */ for (let t = 0; t < n; t++) { const k = key(t); full.set(k, (full.get(k) ?? 0) + 3); } if (full.size < 2) return null;
   const tiles = new Map([...full].map(([k, many]) => [k, { corners: new Uint32Array(many), used: 0 }])); for (let t = 0; t < n; t++) { const mine = tiles.get(key(t))!; for (let k = 0; k < 3; k++) mine.corners[mine.used++] = index[t * 3 + k]!; }
   return [...tiles.values()].map((t) => t.corners);
@@ -47,13 +58,18 @@ export function storeys(geometry: THREE.BufferGeometry, floors: readonly number[
   for (let i = 0; i < index.length; i += 3) { const y = (place.getY(index[i]!) + place.getY(index[i + 1]!) + place.getY(index[i + 2]!)) / 3; let k = 0; while (k < up.length && y >= up[k]!) k++; const l = lists.get(k); if (l) l.push(index[i]!, index[i + 1]!, index[i + 2]!); else lists.set(k, [index[i]!, index[i + 1]!, index[i + 2]!]); }
   return parted(geometry, [...lists.values()]);
 }
-/** As `tilesOf`, and what is full of triangles cut once more: a coarser step begins for a whole tile at its nearest corner, so all the goods of the Night Market in one tile of 98 m were drawn
- *  to the last orange from everywhere in it (24 December 2026). `most`: triangles that a tile may have before it is cut again, to `fine` metres */
-export function finely(geometry: THREE.BufferGeometry, size: number, { most, fine }: { most: number; fine: number }): THREE.BufferGeometry[] {
+interface Grain { most: number; fine: number }
+/** Cut busy tiles once more at `fine` metres when they hold over `most` triangles. Where a few structural spans
+ *  keep thousands of small parts in view, `span` isolates triangles wider or taller than that many metres.
+ *  `packed` gives a smaller step to the busiest clusters. */
+export function finely(geometry: THREE.BufferGeometry, size: number, { most, fine, span, packed }: Grain & { span?: number; packed?: Grain }): THREE.BufferGeometry[] {
   const index = geometry.index?.array, place = geometry.attributes.position; if (!index) throw new Error('tilesOf needs an index');
-  const large = (length: number): boolean => fine < size && length / 3 > most;
-  const first = cells(place, index, size);
-  if (!first) return large(index.length) ? tilesOf(geometry, fine) : [geometry];
+  const step = (n: number): number => packed && n > packed.most ? packed.fine : n > most ? fine : size;
+  const first = cells(place, index, size, span);
+  if (!first) { const next = step(index.length / 3); return next < size ? tilesOf(geometry, next) : [geometry]; }
   // Subdivide before copying attributes. A corner travels only once per final tile.
-  return parted(geometry, first.flatMap((list) => large(list.length) ? cells(place, list, fine) ?? [list] : [list]));
+  return parted(geometry, first.flatMap((list) => {
+    const next = step(list.length / 3);
+    return next < size ? cells(place, list, next) ?? [list] : [list];
+  }));
 }

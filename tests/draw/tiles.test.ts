@@ -36,3 +36,21 @@ test('a dense street copies attributes only into the final tiles, preserving bot
     expect(indices).toHaveBeenCalledTimes(tiles.length);
   } finally { indices.mockRestore(); }
 });
+test('long structural panels stay together outside a tile of small fittings along any axis', () => {
+  for (const whole of [strip(8), strip(8).rotateY(Math.PI / 2), strip(8).rotateZ(Math.PI / 2)]) {
+    const fittings = triangles(whole);
+    whole.setIndex([...whole.index!.array, 0, 1, 16, 1, 17, 16]);
+    const blocks = finely(whole, 32, { most: 50, fine: 16, span: 6 });
+    expect(blocks.map((q) => q.index!.count / 3)).toEqual([16, 2]);
+    expect(triangles(blocks[0]!)).toEqual(fittings);
+    expect(blocks.flatMap(triangles)).toEqual(triangles(whole));
+    expect(finely(blocks[1]!, 32, { most: 50, fine: 16, span: 6 })[0]).toBe(blocks[1]);
+  }
+});
+test('the extra split is reserved for the single busiest section of a street', () => {
+  const whole = strip(95), index = whole.index!.array;
+  whole.setIndex([...index, ...index.slice(0, 72)]);
+  const tiles = finely(whole, 48, { most: 90, fine: 24, packed: { most: 100, fine: 12 } });
+  expect(tiles).toHaveLength(6);
+  expect(tiles.flatMap(triangles).sort()).toEqual(triangles(whole).sort());
+});

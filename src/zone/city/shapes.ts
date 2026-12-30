@@ -39,6 +39,8 @@ export type Shapes = (o: For) => Drawn;
 export const TILE = { walls: 32, rest: 80, whole: Infinity, near: SQUARE };
 /** what has more triangles than this in one of them is cut finer, m */
 const DENSE = { most: 25_000, fine: 24 };
+// The long spans on the largest sections can give a shop's fittings a bounding box the size of the block.
+const BLOCK = { ...DENSE, span: 6, packed: { most: 100_000, fine: 16 } };
 type Kind = 'shapes' | 'green' | 'cloth' | 'awnings' | 'sails' | 'goods' | 'near' | 'rock' | 'wet';
 const REST = ['green', 'cloth', 'awnings', 'sails', 'goods', 'near', 'rock', 'wet'] as const, sizeOf = (kind: Kind): number => (kind === 'shapes' ? TILE.walls : kind === 'sails' ? TILE.whole : TILE.rest);
 interface Cut extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> { kind: Kind; name: string; tiles: Plain[] }
@@ -48,7 +50,7 @@ interface Loose extends Pick<Shape, 'triangles' | 'panes' | 'boards' | 'bills'> 
 /** as much of a Shape as is needed to put it into the picture */
 class Ready { constructor(readonly tiles: THREE.BufferGeometry[], readonly triangles: number, readonly panes: Shape['panes'], readonly boards: Shape['boards'], readonly bills: Shape['bills']) {}
   build(): never { throw new Error('this shape is cut already (src/zone/city/shapes.ts): draw on it in the district\'s shapes.ts'); } }
-const tiled = (g: THREE.BufferGeometry, size: number): THREE.BufferGeometry[] => (size === TILE.whole ? [g] : finely(g, size, DENSE));
+const tiled = (g: THREE.BufferGeometry, size: number): THREE.BufferGeometry[] => (size === TILE.whole ? [g] : finely(g, size, size === TILE.walls && g.index && g.index.count / 3 > BLOCK.packed.most ? BLOCK : DENSE));
 /** a shape in tiles, whoever cut it */
 export const cut = (s: { build(): THREE.BufferGeometry }, size: number): THREE.BufferGeometry[] => (s instanceof Ready ? s.tiles : tiled(s.build(), size));
 /** The same for a look that stays: what was drawn on the page is let go once it is cut. Its lists of numbers are four times as large as its tiles, and nobody draws on it any more */
