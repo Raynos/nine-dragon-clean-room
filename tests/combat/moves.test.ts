@@ -98,6 +98,29 @@ describe('melee', () => {
     expect(r.of('clang').length).toBe(1);
   });
 
+  it('returns the actual wall on the follow-through and the other one on a back cut', async () => {
+    const r = await ring({ boxes: [
+      { ...box(-.95,52,0,.1,2,6), floor: 'wood' },
+      { ...box(.88,52,0,.1,2,6), floor: 'metal' },
+    ] });
+    try {
+      r.hand.tap('attack'); r.run(.32);
+      r.hand.tap('attack'); r.run(.6);
+      const [away,back] = r.of('clang').map(e=>e.wall!);
+      expect(r.of('clang')).toHaveLength(2);
+      expect([away.floor,back.floor]).toEqual(['wood','metal']);
+      expect(away.at.x).toBeCloseTo(-.85,4);
+      expect(back.at.x).toBeCloseTo(.78,4);
+      expect(away.normal.x).toBeCloseTo(1,4);
+      expect(back.normal.x).toBeCloseTo(-1,4);
+      // Contact stays on the board after the Courier has moved on.
+      const z = away.at.z;
+      r.hero.pos.z -= 1;
+      expect(away.at.z).toBe(z);
+      expect(away.heavy).toBe(false);
+    } finally { r.fight.phys.world.free(); }
+  });
+
   it('the butterfly heavy comes out behind the foe, where cuts are worth half as much again', async () => {
     const r = await ring({ level: 5 }), f = dummy(r, 2, 'red_pole', 5);
     r.hand.tap('nextMelee'); r.run(0.05);

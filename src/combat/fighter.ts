@@ -561,9 +561,20 @@ export class Fighter {
     const p = this.hero.pos, x = Math.cos(a.yaw), z = -Math.sin(a.yaw);
     const w: Melee | Ranged = WEAPONS[a.weapon];
     const room = (w.kind === 'melee' ? w.elbow : undefined) ?? RULES.elbow;
-    if (!this.fight.phys.cast(p.x, p.y + 1.1, p.z, x, 0, z, room) && !this.fight.phys.cast(p.x, p.y + 1.1, p.z, -x, 0, -z, room)) return;
+    // When both walls crowd him, give the outgoing edge priority. A
+    // back cut finishes at the other hand. A narrow wind-up still counts.
+    const y = p.y + 1.1, phys = this.fight.phys;
+    let side = a.move.id === 'back cut' ? -1 : 1;
+    let hit = phys.cast(p.x,y,p.z,x*side,0,z*side,room);
+    if (!hit) {
+      side = -side;
+      hit = phys.cast(p.x,y,p.z,x*side,0,z*side,room);
+    }
+    if (!hit) return;
     a.arc = RULES.elbowArc;
-    this.fight.emit({ type: 'clang' });
+    const at = { x:p.x+x*side*hit.t, y, z:p.z+z*side*hit.t };
+    const normal = { x:hit.nx, y:hit.ny, z:hit.nz };
+    this.fight.emit({ type:'clang', wall:{ at, normal, floor:hit.floor ?? 'stone', heavy:!!a.move.heavy } });
   }
 
   private cut(a: NonNullable<Fighter['act']>): void {

@@ -1,6 +1,7 @@
 // What a fight tells the rest of the game: sound, captions, screen shake, quests and the tests listen here.
 import type { BossCue } from './boss';
 import type { Vec } from '../core/hook';
+import type { Floor } from '../core/physics';
 import type { WayId } from '../core/sheet';
 import type { Foe } from '../foes/foe';
 import type { Attack } from '../foes/data';
@@ -39,6 +40,8 @@ export interface Tell {
 export const tellLive = (t: Tell): boolean => !t.done || t.flying > 0 || t.lingering === true;
 
 export type Cause = 'hero' | 'fall' | 'talisman' | 'lost' | 'gave_up';
+/** Where a wide swing ran out of room. The normal faces back into the street. */
+export interface WallStrike { at: Vec; normal: Vec; floor: Floor; heavy: boolean }
 /** Why a cut hardly did anything. An optional action lights the player's
  * binding on the second denial, while ordinary advice waits for three. */
 export interface Weak { word: string; line: string; way?: WayId }
@@ -84,7 +87,7 @@ export type FightEvent =
   // the hero's side
   | { type: 'swing'; weapon: WeaponId; move: Move['id']; heavy: boolean }
   | { type: 'hit'; hit: Hit }
-  | { type: 'clang' }
+  | { type: 'clang'; wall?: WallStrike }
   | { type: 'stagger'; foe: Foe; guard: boolean }
   | { type: 'thrown'; foe: Foe }
   /** the blade is up to turn a blow aside; and it did. `near`: by hand, not a bullet */
