@@ -11,6 +11,7 @@ import { t, type N } from './tsl';
 import { BODY_TINT } from '../hero/body';
 import { MAT } from '../hero/geo';
 import { MORPHS } from '../hero/head';
+import type { Face } from '../hero/anim/face';
 import type { Hero } from '../hero/hero';
 
 type Way = readonly (readonly [move: string, by: number])[];
@@ -24,6 +25,15 @@ const SAME: Record<typeof MORPHS[number], Way> = {
 };
 /** how far the body's jaw drops (radians) when it is wide open, and what that is here */
 const JAW = .24, OPEN = .55;
+/** Both leads and townspeople keep their performance when a painted head
+ * replaces the body's. A smaller head uses only the moves it has. */
+export function expression(face: Face, now: Record<string, number>): void {
+  for (const k of Object.keys(now)) now[k] = 0;
+  MORPHS.forEach((m, i) => { const w = face.weights[i]; if (w > .002) for (const [move, by] of SAME[m]) now[move] = Math.min(1, (now[move] ?? 0) + w * by); });
+  now.jawOpen = Math.min(1, (now.jawOpen ?? 0) + Math.max(0, face.jaw) / JAW * OPEN);
+  // (its lids already rest where the painting has them; only what goes past that closes them)
+  now.eyeBlinkLeft = now.eyeBlinkRight = Math.max(0, Math.min(1, (face.lid - .16) / .64));
+}
 /** from this many pixels of picture between chin and crown on, the finer size is drawn; and the finest, where it was asked for */
 const NEAR = 105, CLOSE = 300, /** from here on the finest size is fetched, if it came without */ SOON = 170, /** below it eyes and teeth are less than a pixel and are left out: three draws of the eight that somebody far off costs */ DOT = 16;
 /** Whoever goes ahead of the lens shows it the back of his head, and three draws for his eyes and teeth went into it in every picture. Farther round than this (the cosine to where the face looks: 120 degrees)
@@ -191,11 +201,7 @@ export class Worn {
     for (const q of this.people) q.group.visible = here && (q === p || this.raw.has(q));
     for (const q of this.raw.keys()) if (q !== p) { this.set(q); q.step(dt); }
     this.set(p); if (p !== this.now_) { this.now_ = p; p.settle(); } else p.step(dt);
-    for (const k of Object.keys(this.now)) this.now[k] = 0;
-    MORPHS.forEach((m, i) => { const w = face.weights[i]; if (w > .002) for (const [move, by] of SAME[m]) this.now[move] = Math.min(1, (this.now[move] ?? 0) + w * by); });
-    this.now.jawOpen = Math.min(1, (this.now.jawOpen ?? 0) + Math.max(0, face.jaw) / JAW * OPEN);
-    // (its lids already rest where the painting has them; only what goes past that closes them)
-    this.now.eyeBlinkLeft = this.now.eyeBlinkRight = Math.max(0, Math.min(1, (face.lid - .16) / .64));
+    expression(face, this.now);
     const dot = !this.raw.size && (!!this.turned?.away || this.tall < (this.small ? DOT * 1.15 : DOT)); this.small = this.tall < (this.small ? DOT * 1.15 : DOT); if (dot !== this.dot) { this.dot = dot; for (const m of this.fine) m.visible = !dot; }
     p.set(this.now); p.eyes.focus(p.up - face.eyePitch, face.eyeYaw, face.focus, this.size);
   }

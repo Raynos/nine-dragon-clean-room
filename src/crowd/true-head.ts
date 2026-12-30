@@ -2,7 +2,7 @@
 // are read from the body, as faces/worn.ts does for the hero's.
 import * as THREE from 'three/webgpu';
 import { Person } from '../faces/person';
-import { goes } from '../faces/worn';
+import { expression, goes } from '../faces/worn';
 import { staysOf } from '../town/clearing';
 import type { Body } from './body';
 
@@ -11,6 +11,7 @@ import type { Body } from './body';
 const TONE: Readonly<Record<string, readonly [number, number, number]>> = { roofer: [0.249, 0.085, 0.052], 'tea-seller': [0.327, 0.142, 0.102], porter: [0.231, 0.086, 0.056] };
 
 export class TrueHead {
+  private readonly now: Record<string, number> = {};
   private readonly was = new THREE.Vector3(); /** goes out of the lens with the body, in the same dots (town/clearing.ts) */ private readonly gone = { value: 0 };
   private constructor(private readonly body: Body, private readonly one: Person, name: string) {
     // (the eyes come where the body's eyes are)
@@ -39,8 +40,8 @@ export class TrueHead {
     // (hair that is let go of must not fly after somebody who was handed on)
     if (this.was.distanceToSquared(body.group.position) > 1) one.settle(); else one.step(dt);
     this.was.copy(body.group.position);
-    const lid = Math.max(0, Math.min(1, (face.lid - 0.16) / 0.64));
-    one.set({ eyeBlinkLeft: lid, eyeBlinkRight: lid, jawOpen: Math.min(1, (Math.max(0, face.jaw) / 0.24) * 0.55) }); one.eyes.look(one.up - face.eyePitch, face.eyeYaw);
+    expression(face, this.now);
+    one.set(this.now); one.eyes.focus(one.up - face.eyePitch, face.eyeYaw, face.focus, 1);
   }
 }
 const _a = new THREE.Matrix4();
