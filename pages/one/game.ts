@@ -104,12 +104,7 @@ export class OneGame implements PlayedGame {
     this.body = new HeroBody(fight, 'hero', made); this.him = this.body.body; /* (his feet on the treads of a stair: not in a fight, not on what moves, and not where a scene says how he stands) */ onTreads(this.him, phys, () => !this.deck && !this.him.lifted && !this.taught.quiet && !fight.fighting); register(); this.taught = new MovesBody(this.body, () => movesOf(this.fight.moves)); this.contact = new Contact(fight, view.flash); this.scene.add(this.him.group, this.sight.group, this.blur.mesh, this.contact.group); /* (what one sees through writes no slopes over the floor behind it, or that is shaded in specks) */ this.contact.clears(view.dark, this.blur.mesh); this.light.edge?.on(this.him.group);
     this.sounds = new HisSounds(this.hero, told.audio,
       id === 'city' ? (x, y, z) => surfaceWater({ x, y, z }, this.contact.deck) > 0 : undefined,
-      () => {
-        // Sample only when sounding a breath. His head may be well
-        // ahead of the controller on a wall or down on the landing.
-        const { bones, rig } = this.him, m = bones[rig.id.jaw].matrixWorld.elements, out = .076 * rig.m.hk;
-        return { x: m[12] + out*m[8], y: m[13] + out*m[9], z: m[14] + out*m[10] };
-      });
+      () => this.him.mouth());
     this.sounds.onLanding = impacts(fight, input);
     this.sounds.onWeight = step => this.viewpoint.eyes.stepOn(step);
     this.body.st.breathing = this.viewpoint.eyes.breathing = this.sounds.breath;

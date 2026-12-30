@@ -1,0 +1,124 @@
+import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { Mesh, PerspectiveCamera, Scene, Vector3 } from 'three/webgpu';
+import { ring } from '../combat/ring';
+import type { Extra } from '../../pages/one/types';
+import type { Zone } from '../../src/zone/open';
+import { eats } from '../../src/zone/open/food';
+import { Broth } from '../../src/zone/shops/broth';
+import { HeroBody } from '../../src/yard/bodies';
+import type { HeadFile } from '../../src/faces/file';
+import { atCollar } from '../../src/faces/worn';
+import { card } from '../../src/districts/dragon-gate/card';
+import { PLAN } from '../../src/districts/dragon-gate/plan';
+import { dress } from '../../src/look/street/dress';
+
+it('serves tea on the leading edge ahead of the lower glass rail', () => {
+  const ledge = card.spots!['tea-shelf']!.at;
+  const tea = dress(PLAN).pieces.flatMap(p=>p.hung).find(p =>
+    p.part==='shop' && p.ask.trade==='tea' && p.ask.open &&
+    Math.abs(p.at[0]-ledge.x)<1 && Math.abs(p.at[2]-ledge.z)<1)!;
+  expect(tea.turn).toBe(-180);
+  // See the worn top and lower rail in look/doors/fronts.ts.
+  expect(ledge.y).toBeCloseTo(tea.at[1]+.97,5);
+  expect(ledge.z).toBeGreaterThan(tea.at[2]-.12);
+  expect(ledge.z+.0685).toBeLessThan(tea.at[2]-.045);
+});
+
+it('keeps the tea level and inside the wall as the ceramic turns, losing volume only at the lips', () => {
+  const tea = new Broth();
+  let previous = Infinity;
+  for (const drunk of [0,.5,1,2,3]) {
+    let full = 0;
+    for (const lift of [0,.47,1]) {
+      const angle = tea.tip(lift,drunk);
+      const v = tea.getAttribute('position');
+      const h = v.getY(0), y = h*Math.cos(angle);
+      let high = 0;
+      for (let i=1;i<v.count;i++) {
+        const p = new Vector3().fromBufferAttribute(v,i);
+        const r = Math.hypot(p.x,p.z);
+        expect(r).toBeLessThanOrEqual(.066001);
+        expect(p.y).toBeCloseTo(Math.max(.026+.16*r,2*r-.066),6);
+        high = Math.max(high,p.y);
+        expect(p.applyAxisAngle(new Vector3(1,0,0),-angle).y).toBeCloseTo(y,6);
+      }
+      if (lift===1) expect(high).toBeCloseTo(.066,4);
+      // Independent 0.5 mm grid through the revolved profile. Each unit
+      // cell contributes its depth in mm times .25 mm² to volume in mm³.
+      let ml = 0;
+      for (let i=-132;i<=132;i++) for (let j=-132;j<=132;j++) {
+        const r = Math.sqrt(i*i+j*j)*.0005;
+        const depth = h - j*.0005*Math.tan(angle) - Math.max(.026+.16*r,2*r-.066);
+        if (depth>0) ml += depth*.25;
+      }
+      if (lift===0) {
+        expect(ml).toBeLessThan(previous);
+        expect(ml).toBeGreaterThan(30);
+        full = previous = ml;
+      } else expect(Math.abs(ml-full)).toBeLessThan(.2);
+    }
+  }
+  tea.dispose();
+});
+
+it.each([20,60])('takes three drinks from the actual rim after leaving a close sword guard at %i Hz', async hz => {
+  const r = await ring();
+  try {
+    const body = new HeroBody(r.fight,hz===20?'heroPhone':'hero').body;
+    const { hero, fight } = r, scene = new Scene(), extras = new Set<Extra>();
+    const game = { scene, extras, hero, him:body, fight, camera:new PerspectiveCamera(), light:{} };
+    const zone = { game, fight } as unknown as Zone;
+    const dt = 1/hz, facing = -.155, { pos } = hero;
+    // The service front measured on the way in pushes the left palm
+    // 12 cm off the bowl if the old sword limit leaks into this action.
+    body.update(dt,{pos,facing,mode:'move',armed:true,grounded:true,vel:{x:0,y:0,z:0},
+      elbowRoom:{front:.428,left:Infinity,right:Infinity,gap:Infinity,nx:0,nz:0,
+        overFront:false,overLeft:false,overRight:false}});
+    expect(body.anim.swordInHand).toBe(true);
+    if (hz===60) {
+      const file: HeadFile = JSON.parse(readFileSync('src/faces/heads/ren-tao/head.json','utf8'));
+      body.lip = atCollar(body,file,1,true).add(new Vector3(...file.lips.seam).multiplyScalar(.001))
+        .sub(body.rig.restPos[body.rig.id.head]);
+    }
+    const by = { x:pos.x+Math.sin(facing)*1.45, y:pos.y, z:pos.z+Math.cos(facing)*1.45 };
+    const shelf = { at:{x:pos.x-.25,y:pos.y+.978,z:pos.z+(hz===20?.625:.402)}, facing:0 };
+    const from = { id:'tea',at:pos,reach:1.7,by,shelf,stand:null };
+    const drink = eats(zone,'herbal-tea',from), dish = scene.getObjectByName('held dish')!;
+    scene.add(body.group);
+    let high = 0, contacts = 0, up = false, last: Vector3 | undefined, peak = 0;
+    for (let i=0;i<5*hz;i++) {
+      if (drink.tick(dt)==='done') break;
+      body.update(dt,drink.body!(dt));
+      body.group.updateMatrixWorld(true);
+      for (const e of extras) e.draw?.(dt);
+      expect(dish.visible).toBe(true);
+      if (last) peak = Math.max(peak,dish.position.distanceTo(last)/dt);
+      last = dish.position.clone();
+      const held = dish.position.y>shelf.at.y+1e-7;
+      if (!held) {
+        expect(dish.position.y).toBeCloseTo(shelf.at.y,5);
+        expect(dish.position.z).toBeCloseTo(shelf.at.z,4);
+        continue;
+      }
+      expect(body.anim.swordInHand).toBe(false);
+      for (const side of ['L','R'] as const) {
+        const grip = body.sockets[`grip${side}`].getWorldPosition(new Vector3());
+        const at = dish.worldToLocal(grip);
+        expect(at.distanceTo(new Vector3(side==='L'?.041:-.041,.009,-.013))).toBeLessThan(.003);
+      }
+      high = Math.max(high,dish.position.y-shelf.at.y);
+      const rim = dish.localToWorld(new Vector3(0,.066,-.068));
+      const near = rim.distanceTo(body.mouth())<.012;
+      if (near && !up) contacts++;
+      up = near;
+    }
+    expect(body.anim.swordInHand).toBe(true);
+    expect(contacts).toBe(3);
+    expect(high).toBeGreaterThan(.42);
+    expect(peak).toBeLessThan(2.78);
+    drink.stop();
+    expect(extras.size).toBe(0);
+    expect(dish.parent).toBeNull();
+  } finally { r.fight.phys.world.free(); }
+});

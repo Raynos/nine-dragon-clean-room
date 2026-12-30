@@ -69,6 +69,15 @@ export class Hero {
   umbrella: (THREE.Mesh & { frame: UmbrellaFrame }) | null = null;
   /** The head mesh; its morphTargetInfluences are the face (MORPHS order). */
   head: THREE.SkinnedMesh | null = null;
+  /** Resting lip seam in the head bone's frame. Fitted faces provide
+   * their own measurement when they replace the sculpted head. */
+  lip?: THREE.Vector3;
+  mouth(out = new THREE.Vector3()): THREE.Vector3 {
+    const { marks, rig } = this;
+    if (this.lip) out.copy(this.lip);
+    else out.set(0, marks?.yM ?? -.0185, marks?.zL ?? .0995).multiplyScalar(rig.m.hk);
+    return out.applyMatrix4(this.bones[rig.id.head].matrixWorld);
+  }
   readonly anim: Animator;
   /** Ground height under a world point; set it once, or leave null for flat ground at the feet. */
   ground: GroundProbe | null = null;
@@ -191,6 +200,9 @@ export class Hero {
     Object.assign(st, src); st.pos = { x: src.pos.x, y: this.visY - this.lower, z: src.pos.z };
     st.floorIn = src.floorIn;
     st.breathing = src.breathing;
+    // A wall measured along the sword belongs to that pose and facing.
+    // Reusing it at a counter pushes an empty palm off the dish.
+    st.elbowRoom = src.elbowRoom;
     // (what is left out of a state stays as it last was; these are for now only)
     // The rack authors two-handed constraints only while wielding a pole.
     // Letting the last one persist overrides later attacks and speaking hands.

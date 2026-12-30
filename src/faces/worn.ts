@@ -93,6 +93,8 @@ export class Worn {
     // the eyes of the head come where the body's eyes are
     const { rig } = body;
     for (const bone of ['chest', 'neck', 'head'] as const) this.rest[bone].compose(rig.restPos[rig.id[bone]], rig.restQ[rig.id[bone]], new THREE.Vector3(1, 1, 1)).invert();
+    body.lip = new THREE.Vector3(...this.now_.head.file.lips.seam)
+      .multiplyScalar(size / 1000).add(place).applyMatrix4(this.rest.head);
     for (const p of people) this.takes(p, place);
     this.hat(true); this.cut();
     const { update } = body; body.update = (dt, state = null): void => { update.call(body, dt, state); this.follow(dt); };

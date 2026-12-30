@@ -4,10 +4,11 @@ import * as THREE from 'three/webgpu';
 import type { Playing } from '../../../pages/one/types';
 import type { Vec } from '../../core/hook';
 import { Rng } from '../../core/rng';
-import type { HeroState } from '../../hero/state';
+import { MEAL, Serving } from '../shops/serving';
+import { Broth } from '../shops/broth';
 import { feed } from '../../life/fed';
 import { G_PLATFORM, G_VEIL, G_WORLD } from '../../core/physics';
-import { M } from '../../metrics';
+
 import { shot } from '../../one/standing';
 import { serves } from '../aside/aside';
 import type { Part, Zone } from '../open';
@@ -18,13 +19,17 @@ import { counter, faces, ours, plain, type Counter, type Keeper } from '../shops
 const mat = (color: number, roughness = 0.6): THREE.Material => new THREE.MeshStandardNodeMaterial({ color, roughness });
 const FILLED: Readonly<Record<string, number>> = { 'beef-noodles': 0x8a5526, 'wonton-soup': 0xc99b52, 'rice-porridge': 0xe9e2d0, 'herbal-tea': 0x4a2412, 'roast-goose-rice': 0x9a4a1c, 'fish-balls': 0xe09a20, 'clay-pot-rice': 0x6b4a2a, 'stinky-tofu': 0xb08038, 'snake-soup': 0x8f6a2c };
 /** what he has in his hand: a bowl with something in it, a bun, a stick of dough. In metres, for a hand of somebody 1.75 m tall */
-function food(id: string): THREE.Group {
+function food(id: string, broth?: Broth): THREE.Group {
   const g = new THREE.Group(), put = (geo: THREE.BufferGeometry, m: THREE.Material, y = 0): void => { const mesh = new THREE.Mesh(geo, m); mesh.position.y = y; mesh.castShadow = true; g.add(mesh); };
   if (id === 'steamed-buns') { put(new THREE.SphereGeometry(0.042, 20, 12).scale(1, 0.72, 1), mat(0xe9dfca, 0.8), 0.03); return g; }
   if (id === 'egg-tart') { put(new THREE.CylinderGeometry(0.036, 0.026, 0.02, 20), mat(0xc98a44, 0.8), 0.03); put(new THREE.CylinderGeometry(0.029, 0.029, 0.003, 20), mat(0xf2b93c, 0.4), 0.041); return g; }
   if (id === 'fried-dough') { put(new THREE.CapsuleGeometry(0.017, 0.2, 4, 12), mat(0xb87430, 0.7), 0.08); return g; }
   put(new THREE.LatheGeometry([[0.028, 0], [0.03, 0.008], [0.05, 0.022], [0.066, 0.05], [0.07, 0.066], [0.066, 0.066], [0.05, 0.034], [0, 0.026]].map(([x, y]) => new THREE.Vector2(x, y)), 28), mat(0xe8ecea, 0.25));
-  put(new THREE.CylinderGeometry(0.06, 0.055, 0.004, 24), mat(FILLED[id] ?? 0xc99b52, 0.35), 0.054);
+  if (broth) {
+    const cup = new THREE.Mesh(broth, mat(FILLED[id]!, .19));
+    cup.name = 'broth';
+    g.add(cup);
+  } else put(new THREE.CylinderGeometry(0.06, 0.055, 0.004, 24), mat(FILLED[id] ?? 0xc99b52, 0.35), 0.054);
   return g;
 }
 
@@ -65,29 +70,25 @@ export function eyeOf(cast: Cast, eyes: readonly Vec[], him: Vec): { n: number; 
   }), free = all.findIndex((a) => a.free);
   return { n: free >= 0 ? free : all.reduce((best, a, n) => (a.sum > all[best].sum ? n : best), 0), free: free >= 0 };
 }
-/** s: he takes it, so many mouthfuls, and is done */
-const TAKES = 0.5, BITE = 1.25, BITES = 3, LASTS = TAKES + BITE * BITES + 0.35;
+
 export function eats(o: Zone, id: string, from: Counter): Playing {
   const cook = from.by, given = from.stand?.tray?.getObjectByName('bowl');
-  const { game } = o, p = { ...game.hero.pos }, facing = Math.atan2(cook.x - p.x, cook.z - p.z), thing = food(id), { him } = game, bowl = id in FILLED; let t = 0, up = 0;
+  const broth = ['herbal-tea','wonton-soup','beef-noodles','rice-porridge','snake-soup'].includes(id) ? new Broth() : undefined;
+  const { game } = o, p = { ...game.hero.pos }, facing = Math.atan2(cook.x - p.x, cook.z - p.z), thing = food(id,broth), { him } = game;
+  const meal = new Serving(him,p,cook,thing,id in FILLED,broth,from.shelf);
+  let t = 0;
   const side = { x: Math.cos(facing), z: -Math.sin(facing) }, mid = (k: number): Vec => ({ x: p.x + (cook.x - p.x) * k, y: p.y + 1.32, z: p.z + (cook.z - p.z) * k });
   const eye = ([to, back]: readonly [number, number], m: Vec): Vec => ({ x: m.x + to * side.x - Math.sin(facing) * back, y: p.y + 1.6, z: m.z + to * side.z - Math.cos(facing) * back });
   const sees = eyeOf((f, d, max) => o.fight.place.phys.cast(f.x, f.y, f.z, d.x, d.y, d.z, max, G_WORLD | G_PLATFORM | G_VEIL)?.t ?? null, EYES.map((e) => eye(e, mid(0.12))), mid(0)), stands = EYES[sees.n];
-  // Before his fist and level, whatever the fist does: a bowl under the chin, tipped a little to the mouth as it comes up; dough and a bun at the lips
-  const carries = { draw(): void {
-    const { s } = him.body, out = bowl ? 0.085 : 0.06; him.sockets.gripR.getWorldPosition(thing.position); thing.position.x += Math.sin(facing) * out * s; thing.position.z += Math.cos(facing) * out * s; thing.position.y += (bowl ? 0.01 + 0.035 * up : 0.08) * s;
-    thing.rotation.set(bowl ? -0.3 * up : -0.5, facing, 0, 'YXZ'); thing.visible = t > 0.25; if (given) given.visible = !thing.visible;
-  }, stop(): void { thing.removeFromParent(); } };
-  thing.scale.setScalar(him.body.s); thing.visible = false; game.scene.add(thing); game.light.edge?.on(thing); game.extras.add(carries);
+  const carries = {
+    draw(): void { meal.carry(); if (given) given.visible = !thing.visible; },
+    stop(): void { thing.removeFromParent(); },
+  };
+  thing.name = 'held dish'; thing.scale.setScalar(him.body.s); thing.visible = false; game.scene.add(thing); game.light.edge?.on(thing); game.extras.add(carries);
   return {
-    hands: 'none', skip() { t = LASTS; }, tick(dt) { t += dt; if (t < LASTS) return 'on'; const { fighter } = game.fight; if (fighter.alive) fighter.hp = fighter.maxHp; return 'done'; },
+    hands: 'none', skip() { t = MEAL; }, tick(dt) { t += dt; if (t < MEAL) return 'on'; const { fighter } = game.fight; if (fighter.alive) fighter.hp = fighter.maxHp; return 'done'; },
     stop() { if (given) given.visible = true; game.extras.delete(carries); thing.removeFromParent(); thing.traverse((x) => { const m = x as THREE.Mesh; if (m.isMesh) { m.geometry.dispose(); (m.material as THREE.Material).dispose(); } }); },
-    body(): HeroState {
-      const k = t - TAKES, on = k >= 0 && k < BITE * BITES, lifts = Math.min(1, k / 0.3); up = on ? 0.5 - 0.5 * Math.cos((k / BITE) * Math.PI * 2) : 0;
-      // (only the beginning of that clip, where the hand comes up to the mouth: the bowl goes up and down before his chest)
-      const bite = on ? lifts * (0.17 + 0.13 * up) : null;
-      return { pos: { x: p.x, y: p.y - M.bodySkin, z: p.z }, facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false, lookAt: bite === null ? { x: cook.x, y: cook.y + 1.5, z: cook.z } : null, action: bite === null ? null : { name: 'cough', t: bite } };
-    },
+    body() { return meal.body(t); },
     // (upright on a phone there is only room for him; and in a corner the wall is what one would see beside him)
     lens() { const a = game.camera.aspect, m = mid(a < 1 || !(from.lens || sees.free) ? 0.12 : 0.35); return shot(from.lens ? { ...from.lens, y: p.y + 1.6 } : eye(stands, m), m, 40, a); },
   };

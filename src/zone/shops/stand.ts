@@ -59,7 +59,7 @@ export class Stand {
 }
 
 /** A counter: `at` is where one can press, `by` whoever serves there, `stand` their body if the place has nobody of its own */
-export interface Counter { id: string; at: Vec; reach: number; by: Vec; stand: Stand | null; /** where the lens stands while he eats, if the place says so */ lens?: Vec; /** its other end, where one gets the same */ end?: Vec }
+export interface Counter { id: string; at: Vec; reach: number; by: Vec; stand: Stand | null; /** The resting place for a dish. */ shelf?: Mark; /** where the lens stands while he eats, if the place says so */ lens?: Vec; /** its other end, where one gets the same */ end?: Vec }
 /** somebody of ours, if the place says that nobody of its own stands there */
 export const ours = ({ ground }: Zone, id: string, who?: Keeper): Keeper | undefined => (ground.keepers?.includes(id) ? who : undefined);
 
@@ -68,7 +68,7 @@ export const ours = ({ ground }: Zone, id: string, who?: Keeper): Keeper | undef
  *  `<id>-end` is a second place to stand, where one comes upon the counter from its side and it would be silent.
  *  `<id>-lens`, on the floor, is for a post or a cloth that only the builder knows of, since it stops nobody and no ray */
 export function counter(o: Zone, id: string, keeper?: Keeper): Counter | null {
-  const named = (n: string): Mark | undefined => o.ground.spots?.[n] ?? o.game.marks[n], m = named(id), k = named(`${id}-keeper`), lens = named(`${id}-lens`)?.at, end = named(`${id}-end`)?.at, more = { ...(lens && { lens }), ...(end && { end }) }; if (!m) return null;
+  const named = (n: string): Mark | undefined => o.ground.spots?.[n] ?? o.game.marks[n], m = named(id), k = named(`${id}-keeper`), shelf = named(`${id}-shelf`), lens = named(`${id}-lens`)?.at, end = named(`${id}-end`)?.at, more = { ...(shelf && { shelf }), ...(lens && { lens }), ...(end && { end }) }; if (!m) return null;
   if (k) return { id, at: m.at, reach: REACH, by: k.at, stand: keeper ? new Stand(o, keeper, k) : null, ...more };
   return keeper ? { id, at: m.at, reach: keeper.reach, by: m.at, stand: new Stand(o, keeper, m), ...more } : null;
 }
