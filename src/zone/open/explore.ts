@@ -32,13 +32,17 @@ class Lights {
   readonly group = new THREE.Group(); private readonly ring: THREE.InstancedMesh; private readonly shaft: THREE.InstancedMesh; private readonly glint: THREE.InstancedMesh; private readonly m = new THREE.Matrix4(); private readonly on: boolean[]; private readonly v = new THREE.Vector3(); private readonly k = new THREE.Vector3(); private t = 0;
   constructor(private readonly at: readonly Vec[], private readonly tall: (i: number) => boolean) {
     /* (the haze is laid over the finished picture as thick as it is at the wall behind: light in front of that wall has to be the stronger the further off it is) */ const through = positionWorld.distance(cameraPosition).mul(1 / 9).pow(1.7).add(1).min(16), gold = vec3(1.25, 0.72, 0.26), a = free(), r = uv().sub(0.5).length().mul(2), b = free(), h = uv().y, x = uv().x.sub(0.5).abs().mul(2), beat = time.mul(2.2).sin().mul(0.14).add(0.86);
-    a.colorNode = gold.mul(smoothstep(0.06, 0.02, r.sub(0.7).abs()).mul(0.7).add(smoothstep(1, 0, r).pow(2).mul(0.4))).mul(beat); b.colorNode = gold.mul(smoothstep(1, 0, x).pow(3)).mul(smoothstep(1, 0.1, h)).mul(smoothstep(0, 0.06, h)).mul(beat).mul(float(0.55)).mul(through);
-    const c = free(), y = uv().y.sub(0.5).abs().mul(2), ray = (along: typeof x, across: typeof x) => smoothstep(1, 0, along).pow(2).mul(smoothstep(0.09, 0, across)); c.colorNode = vec3(1.9, 1.35, 0.7).mul(smoothstep(0.42, 0, r).pow(2.4).mul(1.3).add(ray(x, y)).add(ray(y, x))).mul(through).mul(float(SEEN.far).sub(positionWorld.distance(cameraPosition)).div(SEEN.far - SEEN.fades).clamp(0, 1));
+    // Keep distant directions legible. At arm's length the case, its clasp
+    // and the action prompt should be the brightest things on the floor.
+    const read = smoothstep(2.7, 8.8, positionWorld.distance(cameraPosition)).mul(.88).add(.12);
+    a.colorNode = gold.mul(read).mul(smoothstep(0.06, 0.02, r.sub(0.7).abs()).mul(0.7).add(smoothstep(1, 0, r).pow(2).mul(0.4))).mul(beat);
+    b.colorNode = gold.mul(read).mul(smoothstep(1, 0, x).pow(3)).mul(smoothstep(1, 0.1, h)).mul(smoothstep(0, 0.06, h)).mul(beat).mul(float(0.55)).mul(through);
+    const c = free(), y = uv().y.sub(0.5).abs().mul(2), ray = (along: typeof x, across: typeof x) => smoothstep(1, 0, along).pow(2).mul(smoothstep(0.09, 0, across)); c.colorNode = vec3(1.9, 1.35, 0.7).mul(read).mul(smoothstep(0.42, 0, r).pow(2.4).mul(1.3).add(ray(x, y)).add(ray(y, x))).mul(through).mul(float(SEEN.far).sub(positionWorld.distance(cameraPosition)).div(SEEN.far - SEEN.fades).clamp(0, 1));
     const wide = new THREE.PlaneGeometry(0.26, 1).translate(0, 0.5, 0); this.ring = new THREE.InstancedMesh(new THREE.PlaneGeometry(1.5, 1.5).rotateX(-Math.PI / 2), a, at.length); this.shaft = new THREE.InstancedMesh(wide, b, at.length * 2); this.glint = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), c, at.length); this.on = at.map(() => true);
     for (const m of [this.ring, this.shaft, this.glint]) { m.renderOrder = 4; m.castShadow = m.receiveShadow = false; this.group.add(m); } this.glint.frustumCulled = false; this.group.name = 'finds';
   }
   show(on: (i: number) => boolean): void {
-    this.at.forEach((p, i) => { const k = (this.on[i] = on(i)) ? 1 : 0, tall = this.tall(i), high = tall ? SEEN.beam : 2.3, thick = tall ? 2.2 : 1; this.ring.setMatrixAt(i, this.m.makeScale(k, k, k).setPosition(p.x, p.y + 0.03, p.z)); for (const t of [0, 1]) this.shaft.setMatrixAt(i * 2 + t, this.m.makeRotationY(t * Math.PI / 2).scale(this.k.set(k * thick, k * high, k * thick)).setPosition(p.x, p.y, p.z)); });
+    this.at.forEach((p, i) => { const k = (this.on[i] = on(i)) ? 1 : 0, tall = this.tall(i), high = tall ? SEEN.beam : .54, thick = tall ? 2.2 : .52; this.ring.setMatrixAt(i, this.m.makeScale(k, k, k).setPosition(p.x, p.y + 0.03, p.z)); for (const t of [0, 1]) this.shaft.setMatrixAt(i * 2 + t, this.m.makeRotationY(t * Math.PI / 2).scale(this.k.set(k * thick, k * high, k * thick)).setPosition(p.x, p.y, p.z)); });
     for (const m of [this.ring, this.shaft]) { m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere(); m.computeBoundingBox(); }
   }
   draw(dt: number, camera: THREE.Camera): void {
