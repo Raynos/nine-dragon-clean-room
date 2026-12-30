@@ -135,6 +135,42 @@ it.each([false,true])('lets only the free steel clear a measured rim (post besid
   } finally { r.fight.phys.world.free(); }
 });
 
+// Recreate the three contacts still visible around the well after the
+// primary cut. A stall behind him, the edge of a guardrail on recovery,
+// and his palm starting a turn inside the box of the brass telescope.
+it.each([
+  ['stall',1,0], ['rail',2,0], ['post',1,68], ['post',1,71],
+] as const)('clears the %s through the whole return at %i ticks, turn %i', async (kind,stride,turn) => {
+  const rail = box(.435,50.54,0,.085,.54,6);
+  const boxes = turn ? [box(-.1,50.75,-.546,.2,.75,.2),rail]
+    : kind==='stall' ? [box(-1.64,50.52,1.33,1,.52,1.5)] : [rail];
+  const r = await ring({ level:5, boxes });
+  try {
+    const b = new HeroBody(r.fight,stride===1 ? 'hero' : 'heroPhone');
+    const grip = b.body.sockets.gripR, length = (SWORD.guard+SWORD.blade)*b.body.body.s;
+    const p = new Vector3(), tip = new Vector3(), axis = new Vector3(), prior = new Vector3();
+    const bearing = turn ? undefined : Math.PI+(kind==='stall' ? .047 : -.024);
+    let fastest = 0;
+    for (let i=-36;i<92;i++) {
+      if (turn && i===turn) r.hand.move.x = -1;
+      if (i===0 || (!turn && i===19)) r.hand.tap(turn ? 'heavy' : 'attack');
+      r.tick();
+      if ((i+1)%stride) continue;
+      b.draw(M.tick*stride,r.hero.pos,null,1,bearing);
+      grip.updateWorldMatrix(true,false);
+      p.setFromMatrixPosition(grip.matrixWorld);
+      tip.set(0,length,0).applyMatrix4(grip.matrixWorld);
+      axis.subVectors(tip,p).normalize();
+      expect(r.fight.phys.cast(p.x,p.y,p.z,axis.x,axis.y,axis.z,length),`tick ${i}`).toBeNull();
+      if (i>=0) fastest = Math.max(fastest,tip.distanceTo(prior)/(M.tick*stride));
+      prior.copy(tip);
+    }
+    expect(fastest).toBeLessThan(turn ? 55 : 72);
+    expect(r.of('swing').map(e=>e.move)).toEqual(turn ? ['draw cut'] : ['cut','back cut']);
+    if (turn) expect(r.hero.pos.x).toBeLessThan(-.45);
+  } finally { r.fight.phys.world.free(); }
+});
+
 it('lifts the point on the draw and holds it clear until the return to guard', async () => {
   const a = await passage(.47,3,true);
   expect(a.strikes).toBe(1);

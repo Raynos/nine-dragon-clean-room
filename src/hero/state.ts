@@ -127,6 +127,8 @@ export interface SwordSpace {
   touch?: Vec3Like;
   /** A measured top edge where the point can travel above the contact. */
   rim?: boolean;
+  /** The guard lifts the point while passing close to an obstacle. */
+  lifted?: boolean;
   /** Catch a bollard or upright missed by the shoulder feelers. */
   edge?(palm: Vec3Like, dir: Vec3Like, length: number): void;
 }

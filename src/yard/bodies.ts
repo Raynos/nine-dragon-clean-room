@@ -77,14 +77,29 @@ export class HeroBody {
   // probes while the grip and the tip each look clear. Check the carried
   // sword along its actual length after the walk and turn have blended.
   private readonly point = (palm: Vec, dir: Vec, length: number): void => {
+    // Behind his shoulder a back cut can pick up the corner of a stall.
+    // Ahead, the stroke follows its own contact plane and spring.
+    if (this.fight.fighter.act && palm.z+dir.z*length>=0) return;
     const { facing, pos:p } = this.st, c = Math.cos(facing), s = Math.sin(facing);
-    const h = this.fight.phys.cast(p.x+c*palm.x+s*palm.z,p.y+palm.y,p.z+c*palm.z-s*palm.x,
-      c*dir.x+s*dir.z,dir.y,c*dir.z-s*dir.x,length+.016);
-    if (!h || h.t<.002 || Math.abs(h.ny)>.01) return;
+    const x = c*palm.x+s*palm.z, z = c*palm.z-s*palm.x, y = p.y+palm.y;
+    const { phys } = this.fight;
+    let h = phys.cast(p.x+x,y,p.z+z,c*dir.x+s*dir.z,dir.y,c*dir.z-s*dir.x,length+.016);
+    if (!h) return;
+    let u = palm.x+dir.x*h.t, v = palm.z+dir.z*h.t;
+    // A quick turn can put the uncorrected palm just inside a post.
+    // The zero-distance hit has no normal. Find the near face from his ribs.
+    if (h.t<.002) {
+      const d = Math.hypot(x,z);
+      if (d<.01) return;
+      h = phys.cast(p.x,y,p.z,x/d,0,z/d,d+.002);
+      if (!h || h.t<.002) return;
+      u = palm.x*h.t/d; v = palm.z*h.t/d;
+    }
+    if (Math.abs(h.ny)>.01) return;
     const nx = s*h.nz-c*h.nx, nz = -s*h.nx-c*h.nz;
     this.room.nx = nx;
     this.room.nz = nz;
-    this.room.gap = (palm.x+dir.x*h.t)*nx+(palm.z+dir.z*h.t)*nz-.017;
+    this.room.gap = u*nx+v*nz-.017;
   };
   private recover = 0;
   private contact?: Vec;
@@ -119,7 +134,9 @@ export class HeroBody {
     } else if (this.recover > 0) this.recover -= dt;
     if (!st.armed || !st.travelling || (!a && (st.action || st.clip))) return;
     const room = this.room;
-    room.edge = !a && this.recover<=0 && st.grounded && !st.blow && !st.load && !st.pole && !fight.fighting ? this.point : undefined;
+    const carries = a ? this.recover>0 && a.move.wide : !fight.fighting;
+    room.edge = carries && st.grounded && !st.blow && !st.load && !st.pole ? this.point : undefined;
+    room.lifted = !a && !!st.guardRoom;
     room.overLeft = room.overRight = room.overFront = false;
     room.gap = Infinity;
     if (this.recover<=0 && !st.guardRoom) {

@@ -488,7 +488,7 @@ export class Solver {
     if (past>0) { x -= nx*past; z -= nz*past; }
     // A descending edge keeps descending along an angled side wall.
     // Only a head-on stop should roll the point back above the wrist.
-    const low = room.touch ? _d.y<grip.y : from.y<0 && (z>from.z-1e-5 || (past>0 && grip.z+blade*from.z<front));
+    const low = room.touch ? _d.y<grip.y : !room.lifted && from.y<0 && (z>from.z-1e-5 || (past>0 && grip.z+blade*from.z<front));
     const y = Math.sqrt(Math.max(0,1-z*z-x*x)) * (low ? -1 : 1);
     want.setFromUnitVectors(from,_b.set(x,y,z).normalize()).multiply(wq[h]);
     to.copy(this.gripAt.R).applyQuaternion(want).negate().add(grip);
