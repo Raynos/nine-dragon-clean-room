@@ -94,6 +94,33 @@ describe('a fall', () => {
       expect(head.y - hips.y).toBeLessThan(0.55);
     }
   });
+  it.each([-1, 1])('a throw across shoulder %i rolls the torso into the flight and gathers both boots', side => {
+    const { run, at, id } = body(), st = stand();
+    run(st, .4);
+    st.mode = 'down'; st.grounded = false; st.down = { t: 0 };
+    st.vel.x = 4.1 * side;
+    run(st, .27, t => { st.pos.x = st.vel.x * t; st.vel.y = 9 - 32 * t; st.pos.y = (9 - 16 * t) * t; });
+    expect((at(id.head).x - at(id.hips).x) * side).toBeGreaterThan(.23);
+    expect(Math.min(at(id.footL).y, at(id.footR).y) - st.pos.y).toBeGreaterThan(.19);
+    expect(Math.abs(at(id.handL).y - at(id.handR).y)).toBeGreaterThan(.13);
+  });
+  it('checks both boots against the cabin as the line catches and he hauls himself up', () => {
+    const { run, at, id } = body(), st = stand();
+    run(st, .4);
+    st.mode = 'down'; st.grounded = false; st.down = { t: 0 };
+    st.rope = { x: 0, y: 3.3, z: .44, up: false, wall: .38 };
+    let near = 0, travel = 0;
+    for (let i = 0; i < 120; i++) {
+      st.rope.up = i >= 70;
+      run(st, 1 / 60);
+      if (i < 10) continue;
+      near = Math.max(near, at(id.toeL).z, at(id.toeR).z);
+      travel = Math.max(travel, Math.abs(at(id.footL).y - at(id.footR).y));
+    }
+    expect(near).toBeLessThan(.38);
+    expect(near).toBeGreaterThan(.27);
+    expect(travel).toBeGreaterThan(.09);
+  });
 });
 
 it('the set pieces are short: a parry is up in two frames, a counter lands inside a quarter of a second, a finisher inside a third', () => {

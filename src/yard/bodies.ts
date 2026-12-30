@@ -190,7 +190,7 @@ export class FoeBody {
     const flies = thrown && !f.line?.held;
     st.vel.x = still && !flies ? 0 : f.vel.x * wet; st.vel.z = still && !flies ? 0 : f.vel.z * wet; st.vel.y = f.grounded ? 0 : f.vel.y; st.grounded = (f.grounded && !thrown) || lying;
     const line = f.line?.held ? f.line : null, grip = line?.guide ?? line?.at;
-    st.rope = grip ? { x: grip.x, y: grip.y, z: grip.z, up: f.pos.y - this.wasY > 1.2 * dt } : null; this.wasY = f.pos.y;
+    st.rope = grip && line ? { x: grip.x, y: grip.y, z: grip.z, up: f.pos.y - this.wasY > 1.2 * dt, wall: line.wall(f.pos) } : null; this.wasY = f.pos.y;
     st.mode = (lying && !fin) || thrown ? 'down' : 'move';
     st.down = thrown ? { t: 0, way: this.way } : lying && !fin ? { t: f.stT + this.tipped, up: f.st === 'down' ? FOES.down - GETS_UP + this.tipped : undefined, gets: GETS_UP, way: this.way, lies: dead ? f.id % 3 : 0, crumples: dead && this.sinks } : null;
     // (over the edge he comes on hands and knees, and gets up from them, whatever his line does with him meanwhile)

@@ -512,7 +512,7 @@ export class Animator {
       if (slow && this.downT > this.downUp) this.getsUp(this.tmp, p, (this.downT - this.downUp) / this.downGets, this.downWay);
       p.lerp(this.tmp, w);
     }
-    if (this.wThrown > 0.002) { this.poseThrown(this.tmp, p, vf); p.lerp(this.tmp, this.wThrown); }
+    if (this.wThrown > 0.002) { this.poseThrown(this.tmp, p, vf, vs); p.lerp(this.tmp, this.wThrown); }
     this.wRope = damp(this.wRope, st.rope ? 1 : 0, st.rope ? 14 : 9, dt); this.ropeT = st.rope ? this.ropeT + dt : 0;
     if (this.wRope > 0.002 && st.rope) { this.poseRope(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, this.wRope); }
     if (this.wSit > 0.002) { this.poseSit(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, ease(this.wSit)); }
@@ -749,7 +749,7 @@ export class Animator {
     this.stands.L = there && this.feet.L.planted; this.stands.R = there && this.feet.R.planted;
     _hips.copy(p.hips).add(this.rig.restPos[this.rig.id.hips]); _unturn.setFromEuler(_eul.set(p.hipsRot.x, p.hipsRot.y, p.hipsRot.z, 'YXZ')).invert();
     // (hands at work on a bench or on a ledge, or hands and feet on rungs: they keep to what they hold, and a spring would drag them off it)
-    const keeps = !!st.contact || m === 'ladder' || m === 'climb' || m === 'hang' || m === 'mantle';
+    const keeps = !!st.contact || st.rope?.wall !== undefined || m === 'ladder' || m === 'climb' || m === 'hang' || m === 'mantle';
     // (and in his stride a foot leaves the floor as fast as in a blow: held back there, the knee goes ahead without it and up through the coat)
     const strides = there && !inBlow && speed > 1 && !st.action;
     this.flow.lower(p, dt, st.pos.x, st.pos.y, st.pos.z, st.facing, this.stands, keeps || stiff, strides || (inBlow && !!st.clip), inBlow ? this.drops : null,
@@ -1442,19 +1442,25 @@ export class Animator {
    * Thrown: no weight on anything. Pulled or knocked forward it goes chest first, back arched, arms and legs trailing; knocked
    * backward it folds round the blow, arms and legs left behind in front of it. `vf`: its speed the way it faces.
    */
-  private poseThrown(p: Pose, ground: Pose, vf: number) {
+  private poseThrown(p: Pose, ground: Pose, vf: number, vs: number) {
     const S = this.S, s = this.s, t = this.thrownT, b = clamp(vf / 2.5, -1, 1), f = b >= 0 ? 1 : -1, a = Math.max(0.35, Math.abs(b)), roll = Math.sin(t * 2.6 + 0.4);
+    // A blow from the side takes that shoulder over first. He folds his
+    // legs up under him as he rolls and reaches with the trailing arm.
+    const side = clamp(vs / Math.max(3.2, Math.hypot(vf, vs)), -1, 1);
+    const turn = side * ss(0, .24, t), fold = Math.abs(turn) * (1 - ss(.38, .72, t));
     p.copy(ground);
     p.hips.set(0, 0.08 * s, 0);
-    p.hipsRot.set(f * a * (0.75 + 0.2 * Math.min(1, t * 1.5)) + this.downTurn, 0.12 * roll, 0.22 * roll);
-    p.spine.set(-0.2 * f * a, 0, 0.06 * roll); p.chest.set(-0.18 * f * a, 0.1 * roll, 0.05 * roll);
+    p.hipsRot.set(f * a * (0.75 + 0.2 * Math.min(1, t * 1.5)) + this.downTurn, 0.12 * roll + .23 * turn, 0.22 * roll * (1 - Math.abs(turn)) - .76 * turn);
+    p.spine.set(-0.2 * f * a, 0, 0.06 * roll + .12 * turn); p.chest.set(-0.18 * f * a, 0.1 * roll - .13 * turn, 0.05 * roll);
     p.neck.set(-0.12 * f * a, 0, 0); p.head.set(-0.2 * f * a, 0.15 * roll, 0);
     p.shrugL = p.shrugR = 0.2;
     S.trunk(p);
     const q = this.tmp2.copy(p), k1 = Math.sin(t * 7.3), k2 = Math.sin(t * 6.1 + 1.7);
-    S.leg(q, 'L', 0.25 - 0.45 * f * a + 0.22 * k1, 0.16, 0.55 + 0.3 * k2); S.leg(q, 'R', 0.1 - 0.4 * f * a - 0.22 * k1, 0.2, 0.75 - 0.3 * k2);
+    S.leg(q, 'L', 0.25 - 0.45 * f * a + 0.22 * k1 + fold * .72, 0.16, 0.55 + 0.3 * k2 + fold);
+    S.leg(q, 'R', 0.1 - 0.4 * f * a - 0.22 * k1 + fold * .81, 0.2, 0.75 - 0.3 * k2 + fold * .83);
     q.footL.pitch = 0.5; q.footR.pitch = 0.6; q.footL.yaw = q.footR.yaw = 0;
-    S.arm(q, 'L', lerp(1.5, -0.7, (f * a + 1) / 2) + 0.25 * k2, 0.75, 0.55 + 0.2 * k1); S.arm(q, 'R', lerp(1.7, -0.6, (f * a + 1) / 2) - 0.25 * k2, 0.6, 0.45 - 0.2 * k1);
+    S.arm(q, 'L', lerp(1.5, -0.7, (f * a + 1) / 2) + 0.25 * k2, 0.75 + .55 * Math.max(0, -turn), 0.55 + 0.2 * k1);
+    S.arm(q, 'R', lerp(1.7, -0.6, (f * a + 1) / 2) - 0.25 * k2, 0.6 + .55 * Math.max(0, turn), 0.45 - 0.2 * k1);
     p.footL.copy(q.footL); p.footR.copy(q.footR); p.handL.copy(q.handL); p.handR.copy(q.handR);
     p.handL.curl = p.handR.curl = 0.25; p.handL.spread = p.handR.spread = 0.5;
   }
@@ -1478,6 +1484,15 @@ export class Animator {
     const shot = Math.exp(-t * 5) * Math.cos(t * 6);
     S.leg(q, 'L', lerp(0.5 + 0.42 * k1 * (1 - shot) - 0.3 * shot, 0.85 + 0.45 * pull, h), 0.14, lerp(0.6 + 0.4 * k2 - 0.45 * shot, 1.25 + 0.3 * pull, h)); S.leg(q, 'R', lerp(0.24 - 0.42 * k1 * (1 - shot) - 0.2 * shot, 0.85 - 0.45 * pull, h), 0.17, lerp(0.5 - 0.35 * k2 - 0.35 * shot, 1.25 - 0.3 * pull, h));
     q.footL.pitch = 0.5; q.footR.pitch = 0.6; q.footL.yaw = 0.1; q.footR.yaw = -0.1;
+    if (a.wall !== undefined) for (const side of SIDES) {
+      // Fold the knee as the boot reaches the cabin. Leave the length
+      // of the toe in front of its ankle when he pushes off the wall.
+      const foot = q.foot(side), stop = a.wall - this.restVec[side].z - .025 * s;
+      const press = Math.max(0, foot.pos.z - stop);
+      foot.pos.z -= press;
+      foot.pos.y += .48 * press;
+      foot.pitch -= Math.min(.52, press * 3);
+    }
     // along the line, from the ring at his belt
     const dx = a.x - st.pos.x, dz = a.z - st.pos.z, ring = _hp.set(0.12 * s, 1.0 * s, 0.13 * s); _v.set(dx * cosF - dz * sinF, a.y - st.pos.y, dx * sinF + dz * cosF).sub(ring); _v.z = Math.max(_v.z, 0.1); _v.normalize();
     const on = (u: number, out: Vector3): Vector3 => out.copy(ring).addScaledVector(_v, u * s);

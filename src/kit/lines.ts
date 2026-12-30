@@ -130,7 +130,7 @@ export class Rail extends Ears {
         if (rail) {
           const guide = this.roof.point(o.side * (this.roof.hx - rail.in), z);
           guide.y += rail.high + rail.tube + .011;
-          line.guide = guide;
+          line.guide = Object.assign(guide, { inset: rail.in });
         }
       }
       if (line.held) faces(foe, line.at);

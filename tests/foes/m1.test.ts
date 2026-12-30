@@ -77,6 +77,8 @@ it.each([-1, 1])('the safety line bends over rail %i and catches without a jump,
   r.game.wears = (_, body) => { suit = body; };
   const f = crew.comes({ role: CREW[0], hp: 1, climbs: 1, way: t => t > 0 ? null : { p: at, walks: true } });
   let sent = false, held = false, snag = 0, over = 0, back = 0, sharpest = Infinity;
+  const boots = ['toeL', 'toeR'].map(id => suit.group.getObjectByName(id)!);
+  let catchAt = 0, brace = Infinity;
   const m = new THREE.Matrix4(), node = new THREE.Vector3();
   for (let t = 0; t < 8; t += M.tick) {
     const old = r.local(f);
@@ -92,13 +94,16 @@ it.each([-1, 1])('the safety line bends over rail %i and catches without a jump,
       if (!over && side * p.x >= rim) over = p.y - d.y;
       if (!held && f.line?.held) {
         snag = Math.hypot(p.x - old.x, p.y - old.y, p.z - old.z);
-        held = true;
+        held = true; catchAt = t;
         crew.lines.draw(crew.men);
         for (let i = 0; i < crew.lines.mesh.count; i++) {
           crew.lines.mesh.getMatrixAt(i, m);
           const q = toCar(d.pose, node.set(0, .5 / 1.02, 0).applyMatrix4(m));
           sharpest = Math.min(sharpest, Math.hypot(q.x * side - rim, q.y - d.y - RAIL.high));
         }
+      }
+      if (held && f.line?.held && t > catchAt + .2 && p.y < d.y - .5) for (const boot of boots) {
+        brace = Math.min(brace, toCar(d.pose, boot.getWorldPosition(node)).x * side - d.hx);
       }
       if (held && side * p.x < rim && !back) back = p.y - d.y;
       if (held && f.grounded) break;
@@ -107,6 +112,8 @@ it.each([-1, 1])('the safety line bends over rail %i and catches without a jump,
   expect(over).toBeGreaterThan(RAIL.high);
   expect(snag).toBeLessThan(.25);
   expect(sharpest).toBeLessThan(.045);
+  expect(brace).toBeGreaterThan(0);
+  expect(brace).toBeLessThan(.12);
   expect(back).toBeGreaterThan(RAIL.high);
   expect(f.grounded).toBe(true);
   expect(f.line?.held).toBe(false);

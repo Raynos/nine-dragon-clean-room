@@ -9,7 +9,14 @@ const HANGS = 1.6, HAULS = 2.4;
 
 export class SafetyLine {
   /** Where the rope rides over the upper pipe on a guarded roof. */
-  guide?: Vec;
+  guide?: Vec & { inset: number };
+  /** Horizontal clearance from the wall under the handrail. */
+  wall(p: Vec): number | undefined {
+    const { guide, at } = this;
+    if (!guide) return undefined;
+    const x = guide.x - at.x, z = guide.z - at.z;
+    return Math.max(0, ((p.x - guide.x) * x + (p.z - guide.z) * z) / Math.hypot(x, z) - guide.inset);
+  }
   /** hanging on it now */
   held = false;
   /** false: he hauls himself up no more, and hangs there until somebody else does something about it */

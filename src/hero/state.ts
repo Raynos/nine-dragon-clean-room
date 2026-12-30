@@ -153,7 +153,7 @@ export interface HeroState {
   /** How he carries himself between blows: hands, trunk and head as at the very start of this clip (anim/blows.ts), over whatever his legs do. */
   stance?: string | null;
   /** a line at his belt has him and he hangs on it: where it is fast, in the world, and whether he is hauling himself up it */
-  rope?: (Vec3Like & { up: boolean }) | null;
+  rope?: (Vec3Like & { up: boolean; /** Room for his boots against a wall, metres. */ wall?: number }) | null;
   /** Planned drop to a moving deck, seconds to touchdown. Negative as the legs take the weight. */
   landsIn?: number;
   /** he is alive in that stance: it breathes, gives with his steps and shifts its weight. `phase`: his own (s), so that no two of a crew move together; `heat`: 0 watching, 1 about to go for somebody */
