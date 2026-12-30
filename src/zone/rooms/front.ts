@@ -16,7 +16,9 @@ const HALF = 0.62, HIGH = 2.2, OUT = 0.13;
 function ajar(s: Shape, f: Front): void {
   const leaf: Paint = { scan: 'wood-planks', tint: [0.62, 0.55, 0.48], grime: 0.9 }, chalk = plain([0.62, 0.62, 0.58]);
   s.box([-HALF, 0, OUT - 0.04], [HALF, HIGH, OUT - 0.03], /* (a gap, not a lit window) */ plain([f.lamp[0] * 0.2, f.lamp[1] * 0.17, f.lamp[2] * 0.13], { glow: 0.35 }), { skip: 'z' }); for (const k of [-1, 1]) s.box([k * HALF - 0.06, 0, 0], [k * HALF + 0.06, HIGH + 0.1, OUT + 0.03], WOOD, { bevel: 0.012, skip: 'z' }); s.box([-HALF - 0.06, HIGH, 0], [HALF + 0.06, HIGH + 0.1, OUT + 0.03], WOOD, { bevel: 0.012, skip: 'z' });
-  s.at([HALF - 0.06, 0.02, OUT], 172, () => {
+  // The latch opens towards the street (+z). Swinging inwards put the
+  // wood and its chalk strokes behind the lit backing after 22 cm.
+  s.at([HALF - 0.06, 0.02, OUT], 188, () => {
     s.box([0, 0, -0.05], [HALF * 2 - 0.2, HIGH - 0.06, 0], leaf, { bevel: 0.008 }); for (const y of [0.35, 1.65]) s.box([0.05, y, -0.075], [HALF * 2 - 0.25, y + 0.12, -0.05], leaf, { bevel: 0.006 });
     // (seen from the street its face looks to -z here)
     for (let i = 0; i < 3; i++) s.at([0.5 + i * 0.1, 1.22 + (i % 2) * 0.02, -0.052], 0, () => { s.box([-0.008, 0, -0.002], [0.008, 0.22 - i * 0.03, 0.001], chalk); }); s.box([0.44, 1.18, -0.054], [0.76, 1.194, -0.051], chalk);
