@@ -97,19 +97,48 @@ export function paperBody(phone: boolean): THREE.InstancedBufferGeometry {
           z + scale * (-1.32 * u + spread * .71), .58 + .35 * v, u * .61, e * u * scale);
       });
     }
-    // Twisted gold barbels and a red end knot at the lip.
+    // A bend of gold cord at the lip and a trailing, frayed silk knot.
     grid(phone ? 7 : 13, 3, (u, v) => {
-      const spin = v * TAU, d = (1 - .62 * u) * .024;
-      return trim(e * (.08 + .61 * Math.sin(2.18 * u)) + d * Math.cos(spin),
-        -.188 - u * .56 + .092 * Math.sin(6.7 * u) + d * Math.sin(spin), 2.579 + .36 * Math.sin(4.4 * u) - .54 * u,
-        u > .9 ? SWATCH.red : SWATCH.ochre, .98, .6 * u);
+      const spin = v * TAU, d = (1 - .45 * u) * .021 + .028 * (u > .86 ? 1 : 0);
+      return trim(e * (.08 + .642 * Math.sin(1.52 * u)) + d * Math.cos(spin),
+        -.194 - u * .617 + .093 * Math.sin(6.28 * u) + d * Math.sin(spin), 2.579 + .334 * Math.sin(Math.PI * u) - .547 * u,
+        u > .91 ? SWATCH.red : SWATCH.ochre, .98, .58 * u);
     });
-    // Propeller shrouds under the belly.
+    for (const t of [-1, 1]) {
+      grid(phone ? 4 : 9, 1, (u, v) => {
+        const r = .07 - .058 * u;
+        return trim(e * (.721 + .12 * Math.sin(4.9 * u) + u * t * .163) + (v - .5) * r,
+          -.811 - .353 * u + .053 * u * Math.sin(4 * u + t) + (v - .5) * r, 2.032 - u * (.89 + t * .18),
+          u < .18 ? SWATCH.ochre : SWATCH.red, 1.23, .58 + .67 * u);
+      });
+    }
+    // A pair of suspended ducted fans. Braces under the blades connect
+    // each motor to the lower rim. aPress.z = ±2 marks just the blades.
+    const fan = (x: number, y: number, z: number, c: number, light: number, rotor = 0) =>
+      point(e * .43 + x, -1.028 + y, .26 + z, c, 442, light, 0, rotor);
     grid(phone ? 10 : 18, 5, (u, v) => {
-      const a = u * TAU, b = v * TAU, radius = .271 + .047 * Math.cos(b);
-      return trim(e * .43 + radius * Math.cos(a), -.8 + .088 * Math.sin(b), .26 + radius * Math.sin(a),
-        v < .5 ? SWATCH.cane : SWATCH.ochre, v < .5 ? .39 : .81);
+      const a = u * TAU, b = v * TAU, radius = .266 + .038 * Math.cos(b);
+      return fan(radius * Math.cos(a), .084 * Math.sin(b), radius * Math.sin(a),
+        v < .5 ? SWATCH.cane : SWATCH.ochre, .16 + .164 * Math.max(0, Math.cos(a + b * .5)));
     });
+    for (const t of [-1, 1]) {
+      grid(1, 3, (u, v) => fan(-e * (.16 + u * .051) + .025 * Math.cos(TAU * v), .039 + .35 * u,
+        t * (.216 + u * .035) + .028 * Math.sin(TAU * v), SWATCH.cane, .26));
+    }
+    grid(2, 6, (u, v) => {
+      const d = u === 1 ? 0 : .054;
+      return fan(d * Math.cos(TAU * v), .046 - .158 * u, d * Math.sin(TAU * v), SWATCH.ochre, .27);
+    });
+    for (let i = 0; i < 3; i++) {
+      const a = i * TAU / 3;
+      grid(1, 1, (u, v) => fan(u * .266 * Math.cos(a) - (v - .5) * .027 * Math.sin(a), -.056,
+        u * .266 * Math.sin(a) + (v - .5) * .027 * Math.cos(a), SWATCH.cane, .19));
+      grid(3, 1, (u, v) => {
+        const r = .031 + u * .18, b = a + u * .479 + (.5 - v) * (.62 - u * .48);
+        return fan(r * Math.cos(b), .011 + (v - .5) * .031, r * Math.sin(b),
+          u === 1 ? SWATCH.ochre : SWATCH.soot, .32, 2 * e);
+      });
+    }
   }
   g.setIndex(index);
   g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));

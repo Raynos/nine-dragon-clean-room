@@ -2,7 +2,7 @@
 // frame of the well. Only the pilot light competes for a lamp slot.
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
-import { abs, attribute, cameraPosition, clamp, dot, float, instanceIndex, length, mix, normalGeometry, normalize, positionGeometry, sin, smoothstep, texture, transformNormalToView, uniform, uv, vec3 } from '../../look/tsl';
+import { abs, attribute, cameraPosition, clamp, dot, float, instanceIndex, length, mix, normalGeometry, normalize, positionGeometry, sin, smoothstep, step, texture, transformNormalToView, uniform, uv, vec3 } from '../../look/tsl';
 import { Flight, SCHOOL } from './carp-flight';
 import { paintedCarp } from './carp-ink';
 import { paperBody } from './carp-paper';
@@ -15,7 +15,15 @@ function lantern(sheet: THREE.Texture, burn: ReturnType<typeof uniform>): THREE.
   m.name = 'Dragon Gate, paper carp';
   const from = attribute('iAt', 'vec4'), side = attribute('iSide', 'vec4');
   const up = attribute('iUp', 'vec4'), forward = attribute('iHead', 'vec4');
-  const p = positionGeometry, press = attribute('aPress', 'vec3');
+  const model = positionGeometry, press = attribute('aPress', 'vec3');
+  // Counter-rotate the fans about their hubs. Rotate before applying the
+  // body's motion so the tips follow the ducts even in the tightest turns.
+  const blade = step(1.5, abs(press.z)), pivot = press.z.mul(.215);
+  const spin = forward.w.mul(press.z).mul(4);
+  const along = sin(spin.add(Math.PI * .5)), across = sin(spin);
+  const rx = model.x.sub(pivot), rz = model.z.sub(.26);
+  const turned = vec3(rx.mul(along).sub(rz.mul(across)).add(pivot), model.y, rz.mul(along).add(rx.mul(across)).add(.26));
+  const p = mix(model, turned, blade);
   const back = clamp(float(2.68).sub(p.z).mul(1 / 6.71), 0, 1.2);
   // A travelling wave with a stiff head, supple wrist and long, loose
   // tail. The tips move after the ribs, with the fins hinged at the gills.
@@ -24,7 +32,8 @@ function lantern(sheet: THREE.Texture, burn: ReturnType<typeof uniform>): THREE.
   const cloth = sin(phase.sub(press.y.mul(1.44)).mul(2).add(p.y.mul(2.2))).mul(press.y);
   const bow = p.z.mul(p.z).mul(.81);
   const x = p.x.add(side.w.mul(bow)).add(beat).add(cloth.mul(.138));
-  const y = p.y.add(up.w.mul(bow)).add(sin(phase).mul(abs(press.z)).mul(.32)).add(cloth.mul(.078));
+  const flap = abs(press.z).sub(blade.mul(2));
+  const y = p.y.add(up.w.mul(bow)).add(sin(phase).mul(flap).mul(.32)).add(cloth.mul(.078));
   const z = p.z.mul(float(1).sub(side.w.mul(side.w).add(up.w.mul(up.w)).mul(bow).mul(.52)));
   const offset = side.xyz.mul(x).add(up.xyz.mul(y)).add(forward.xyz.mul(z));
   m.positionNode = from.xyz.add(offset.mul(from.w));

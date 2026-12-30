@@ -26,6 +26,23 @@ it('keeps the cane, eyes, crests, painted shell and streamers in a single indexe
   }
 });
 
+it('mounts two counter-rotating fans clear of the belly and inside their guards', () => {
+  for (const phone of [false, true]) {
+    const g = paperBody(phone), p = g.getAttribute('position'), ids = g.getAttribute('aPress');
+    for (const e of [-1, 1]) {
+      let radius = 0;
+      for (let i = 0; i < p.count; i++) {
+        if (ids.getZ(i) !== 2 * e) continue;
+        expect(p.getY(i)).toBeLessThan(-.97);
+        radius = Math.max(radius, Math.hypot(p.getX(i) - .43 * e, p.getZ(i) - .26));
+      }
+      expect(radius).toBeGreaterThan(.19);
+      expect(radius).toBeLessThan(.222);
+    }
+    g.dispose();
+  }
+});
+
 it('moves the pilot light with a real fish in the well and releases the mesh when the district leaves', () => {
   const carp = new Carp(false);
   const f = new Flight();
