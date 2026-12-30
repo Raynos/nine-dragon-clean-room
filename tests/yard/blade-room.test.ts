@@ -8,8 +8,12 @@ import { ring } from '../combat/ring';
 
 /** Read the actual props after IK, animation blending and inertia. Damage
  * and stamina still use the independent 60 Hz combat clock. */
-async function passage(width: number, stride: number, heavy = false, floor: 'wood' | 'metal' = 'metal') {
-  const walls = [-1,1].map(sign => ({ ...box((width+.1)*sign,52,0,.1,2,6), floor }));
+async function passage(width: number, stride: number, heavy = false, floor: 'wood' | 'metal' = 'metal', yaw = 0) {
+  const walls = [-1,1].map(sign => {
+    const offset = (width+.1)*sign;
+    return { ...box(offset*Math.cos(yaw),52,-offset*Math.sin(yaw),.1,2,6), floor,
+      rot:{ x:0, y:Math.sin(yaw/2), z:0, w:Math.cos(yaw/2) } };
+  });
   const r = await ring({ level:5, boxes:walls });
   try {
     const b = new HeroBody(r.fight, stride===1 ? 'hero' : 'heroPhone');
@@ -79,6 +83,14 @@ it('each mark on a long wall lands within a hand of the actual swept point', asy
   impacts.push(...(await passage(.85,1,true)).impacts);
   expect(impacts).toHaveLength(3);
   expect(Math.max(...impacts), impacts.join(' ')).toBeLessThan(.135);
+});
+
+it.each([-.075,.075])('keeps marks at the blade when he enters the alley at %d rad', async angle => {
+  // Four degrees off square at the market stall sent the splinters
+  // back to his hip, almost a metre from any part of the live blade.
+  const { impacts } = await passage(.54,2,false,'wood',angle);
+  expect(impacts).toHaveLength(2);
+  expect(Math.max(...impacts),impacts.join(' ')).toBeLessThan(.24);
 });
 
 // The long thrust used to put even the shoulder and planted boot through

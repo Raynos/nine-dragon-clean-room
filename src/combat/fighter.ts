@@ -593,9 +593,14 @@ export class Fighter {
       // have. Never move the mark off the board or through a nearer one.
       const back = out < 0, width = hit.t;
       const radius = back ? 1.75 : a.move.heavy ? 1.84 : 1.67;
-      const fore = Math.sqrt(Math.max(0,radius*radius-width*width));
+      // The wall may run away from the shoulder. Intersect the circle
+      // of reach with its plane, then check the actual length of board.
+      const planar = Math.hypot(hit.nx,hit.nz);
+      const nx = planar>.9 ? -hit.nx/planar : x*side, nz = planar>.9 ? -hit.nz/planar : z*side;
+      const across = width*side*(x*nx+z*nz);
+      const fore = Math.sqrt(Math.max(0,radius*radius-across*across));
       const height = p.y + (back ? 1.33-.13*width : 1-.26*width);
-      const dx = (x*side*width-z*fore)/radius, dz = (z*side*width+x*fore)/radius;
+      const dx = (nx*across-side*nz*fore)/radius, dz = (nz*across+side*nx*fore)/radius;
       const edge = phys.cast(p.x,height,p.z,dx,0,dz,radius+.08);
       if (edge && edge.collider === hit.collider) {
         hit = edge;
