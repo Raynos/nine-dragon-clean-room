@@ -18,7 +18,7 @@ export function fall(t: number, drag: number): number {
 }
 
 function star(rand: Rng, n: number, count: number, room: number, tint: Tint) {
-  const halo = n < Math.floor(.67 * count), willow = tint === GOLD;
+  const halo = n < Math.floor(.67 * count), willow = tint === GOLD, silver = tint === SILVER;
   // A loose Fibonacci sphere; inner sparks form a shorter second bloom.
   const u = (n + .5) / count;
   const h = halo ? 1 - 2 * u / .67 : rand.range(-1, 1);
@@ -27,13 +27,14 @@ function star(rand: Rng, n: number, count: number, room: number, tint: Tint) {
   const drag = rand.range(1.28, 1.67);
   const start = rand.range(0, .066) + (halo ? 0 : rand.range(.04, .24));
   const power = rand.range(.64, 1.45);
-  const speed = room * (halo ? rand.range(1.0, 1.31) : rand.range(.39, .95));
+  // Leave a dark gap between the amber pistil and the silver streaks.
+  const speed = room * (halo ? rand.range(1.0, 1.31) : silver ? rand.range(.48, .68) : rand.range(.39, .95));
   const vx = Math.cos(a) * rim * speed;
   const vy = (h * .92 + .09) * speed;
   const vz = Math.sin(a) * rim * speed;
   const phase = rand.range(0, 62);
-  const width = rand.range(.053, .095) * (halo ? 1 : .87);
-  const trail = (willow ? .69 : .37) * rand.range(.71, 1.35) * (halo ? 1 : .33);
+  const width = rand.range(.053, .095) * (silver && halo ? .74 : halo ? 1 : .87);
+  const trail = (willow ? .69 : silver ? .64 : .37) * rand.range(.71, 1.35) * (halo ? 1 : .33);
   let life = rand.range(1.35, 2.57) * (halo ? 1 : .6) * (willow ? 1 : .89);
   // Limit the burn in the lower hemisphere above the rooftops. Keep
   // the shape natural by quenching the light, never flattening the arc.
@@ -42,7 +43,7 @@ function star(rand: Rng, n: number, count: number, room: number, tint: Tint) {
     if (Math.hypot(vx * dt + w * .81, vy * dt - w * G / drag, vz * dt) < room - .35) break;
     life -= .08;
   }
-  const colour = halo ? tint : rand.chance(.58) ? SILVER : GOLD;
+  const colour = halo ? tint : !silver && rand.chance(.58) ? SILVER : GOLD;
   const flare = colour === CINNABAR || colour === JADE;
   const fade = .49 + .17 * Math.sin(phase);
   return { vx, vy, vz, start, power, phase, drag, width, trail, life, colour, flare, fade };
@@ -177,6 +178,9 @@ export class Flower {
     // A pattern has thin, short-burning points. It deposits much less
     // light into the intervening air than a bank of trailing flowers.
     if (this.patterned) this.power *= .25 + .23*Math.exp(-9*t);
+    // The white points are smaller than the orange long-burning stars.
+    // Account for their smaller radiating area when lighting the bank.
+    if (this.tint === SILVER) this.power *= .24 + .16 * Math.exp(-21 * t);
     this.radius = this.room * fall(t, 1.48);
     if (!this.heard && t >= time(this)) {
       this.heard = true;
