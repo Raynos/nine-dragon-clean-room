@@ -10,9 +10,9 @@ export const roosts: readonly Roost[] = [
   {name:'west-market', at:{x:-215.5574,y:251.302,z:154.2625}, yaw:1.433811,
     depth:6.1, feet:[0,-1.24,-.72,.83,1.61]},
   // Above the bird market's gorge and below the arcade.
-  {name:'bird-market', at:{x:189.395,y:125.28,z:209.953}, yaw:-1.543092,
-    depth:6.7, feet:[0,-2.89,-1.75,-.81,.92,1.89,2.73]},
+  {name:'bird-market', at:{x:189.379,y:125.223,z:209.363}, yaw:-1.543092,
+    depth:6.7, feet:[0,-3.61,-2.21,-1.29,.76,1.99,2.82]},
   // The high lip on Uncle Sang's street.
-  {name:'engine-row', at:{x:-223.26,y:451.212,z:-156.701}, yaw:1.578259,
-    depth:6, feet:[0,-3.53,-2.2,-1.08,.88,2.03,2.86,3.54]},
+  {name:'engine-row', at:{x:-223.23,y:451.212,z:-152.72}, yaw:1.578259,
+    depth:6, feet:[0,-6.64,-5.75,-4.32,-3.34,-1.04,.92,1.79]},
 ];
