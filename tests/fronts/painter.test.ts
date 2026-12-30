@@ -13,8 +13,8 @@ const parts = (of: Box[]): never => of.map((b, no) => ({ no, kind: 'house', cell
 /** the worker's part, answering when it is told to */
 function rig(phone = false): { is: Fronts; scene: THREE.Scene; answers(): void } {
   const m = new Maker(new CityFronts(packFronts([...houses, street])), phone), late: Answer[] = [], scene = new THREE.Scene(), mat = new THREE.MeshBasicMaterial() as THREE.Material;
-  const port = { onmessage: null as ((e: MessageEvent) => void) | null, onerror: null, terminate: () => undefined, postMessage: (w: Wish) => { if ('open' in w) return; if ('stands' in w) { m.stands(w.stands, w.houses); return; } late.push('digs' in w ? { n: w.n, ms: 0, tiles: [] } : 'flat' in w ? { n: w.n, ms: 0, flat: m.flat(w.flat, w.at, w.rest) } : { n: w.n, ms: 0, made: 'far' in w ? m.far(w.far) : 'dug' in w ? m.dug(w.dug) : m.near(w.near) }); } };
-  const is = new Fronts({ scene, phone, plain: mat } as never, '', { walls: mat, leaves: mat, washing: mat, awnings: mat, goods: mat }, mat, { solid: mat, bars: mat }, { atlas: { rect: () => [0, 0, 1, 1], get: () => [0, 0, 1, 1] } as never, mat }, port as never);
+  const port = { onmessage: null as ((e: MessageEvent) => void) | null, onerror: null, terminate: () => undefined, postMessage: (w: Wish) => { if ('open' in w) return; if ('stands' in w) { m.stands(w.stands, w.houses); return; } late.push('eaves' in w ? { n: w.n, ms: 0, eaves: m.eaves(w.eaves) } : 'digs' in w ? { n: w.n, ms: 0, tiles: [] } : 'flat' in w ? { n: w.n, ms: 0, flat: m.flat(w.flat, w.at, w.rest) } : { n: w.n, ms: 0, made: 'far' in w ? m.far(w.far) : 'dug' in w ? m.dug(w.dug) : m.near(w.near) }); } };
+  const is = new Fronts({ scene, phone, plain: mat, camera: new THREE.PerspectiveCamera(55, 1.6, .1, 600) } as never, '', { walls: mat, leaves: mat, washing: mat, awnings: mat, goods: mat }, mat, { solid: mat, bars: mat }, { atlas: { rect: () => [0, 0, 1, 1], get: () => [0, 0, 1, 1] } as never, mat }, port as never);
   return { is, scene, answers: () => { for (const data of late.splice(0)) port.onmessage?.({ data } as MessageEvent); } };
 }
 /** what of a mesh is drawn, and where it stands: of shared buffers each piece by itself, or holes and hidden pieces would count */
@@ -31,6 +31,26 @@ function walls(scene: THREE.Scene, x: number): number {
 }
 // (less what the street hides at its foot)
 const FULL = 12 * 13;
+
+test('drop distant hardware exactly when detailed walls take its place and invalidate it when its block goes', () => {
+  const { is, scene, answers } = rig(false);
+  const hardware = scene.getObjectByName('Fronts • distant ledges') as THREE.Mesh<THREE.InstancedBufferGeometry>;
+  const draw = () => is.draw(new THREE.Vector3(30, 28, 100));
+  is.stands(cell, parts(houses));
+  draw(); answers(); draw();
+  const n = hardware.geometry.instanceCount;
+  expect(n).toBeGreaterThan(0);
+  is.near(cell, true); draw();
+  expect(hardware.geometry.instanceCount).toBe(n);
+  answers(); draw();
+  expect(hardware.geometry.instanceCount).toBe(0);
+  is.near(cell, false); draw();
+  expect(hardware.geometry.instanceCount).toBe(n);
+  is.stands(cell, []); draw();
+  expect(hardware.geometry.instanceCount).toBe(0);
+  is.end();
+  expect(hardware.parent).toBeNull();
+});
 
 test('one empty draw keeps the temporary wall shader alive until the city leaves', () => {
   const { is, scene } = rig(true);
