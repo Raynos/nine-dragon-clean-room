@@ -34,14 +34,18 @@ function ropes(s: Shape, phone: boolean): void {
   }
 }
 
-/** On a phone fade the light from sill to ceiling across one face. */
-function cabinLight(s: Shape, w: number, z: number): void {
-  const corner = (x: number, high: boolean) => {
-    const y = high ? .92 : -.2;
-    return s.point([x, y, z], [0, 0, 1], x, y, ROOM[high ? 11 : 0]!);
+/** Fade the light from sill to ceiling. Three spans follow the curve,
+ * one on a phone, in place of twelve hard bands behind the riders. */
+function cabinLight(s: Shape, w: number, z: number, steps: number): void {
+  const corner = (x: number, t: number) => {
+    const y = -.2 + t * 1.12;
+    return s.point([x, y, z], [0, 0, 1], x, y, ROOM[Math.round(t * 11)]!);
   };
-  const a = corner(-w, false), b = corner(w, false), c = corner(w, true), d = corner(-w, true);
-  s.tri(a, b, c); s.tri(a, c, d);
+  let a = corner(-w, 0), b = corner(w, 0);
+  for (let i = 1; i <= steps; i++) {
+    const c = corner(w, i / steps), d = corner(-w, i / steps);
+    s.tri(a, b, c); s.tri(a, c, d); a = d; b = c;
+  }
 }
 
 /** `phone`: a light one, without ribs, soot and round edges, and with one who rides in it */
@@ -53,8 +57,7 @@ export function cabins(phone = false): Shape {
     s.box([-hx, -hy, -hz], [hx, -.22, hz], HULL, { skip: 'Y' }); s.box([-hx - .03, -.3, -hz - .03], [hx + .03, -.2, hz + .03], CREAM); s.box([-hx, .92, -hz], [hx, hy, hz], HULL, { skip: 'Y' });
     for (const [turn, half, z] of [[0, hx, hz], [180, hx, hz], [90, hz, hx], [270, hz, hx]] as const) s.at([0, 0, 0], turn, () => {
       const flat = (x0: number, y0: number, x1: number, y1: number, at: number, by: Paint): void => s.quad([x0, y0, at], [x1, y0, at], [x1, y1, at], [x0, y1, at], by), w = half - DEEP, back = z - DEEP;
-      if (phone) cabinLight(s, w, back);
-      else for (let i = 0; i < ROOM.length; i++) flat(-w, -.2 + i * .0934, w, -.2 + (i + 1) * .0934, back, ROOM[i]!);
+      cabinLight(s, w, back, phone ? 1 : 3);
       s.box([-w - .2, -.22, back], [w + .2, .02, back + .3], BENCH, { skip: 'zy' }); if (!phone) s.box([-w, .02, back], [w, .3, back + .05], BENCH, { skip: 'zy' }); s.box([-w * .6, .85, back + .1], [w * .6, .9, back + .18], LAMP, { skip: phone ? 'YzxX' : 'Y' });
       // its sheets: ribs pressed into them, soot that ran down from the sill, rust along the lower edge
       if (!phone) for (let x = -half + .45; x < half - .3; x += .56) s.box([x, -hy + .1, z], [x + .045, -.32, z + .022], HULL, { skip: 'z' }); flat(-half, -hy, half, -hy + .09, z + .012, RUST);
@@ -73,10 +76,17 @@ export function cabins(phone = false): Shape {
     // The rollers follow the local slope while the floor stays level.
     const t = no === 0 ? .65 : .35, slope = (DROP + BOW * (1 - 2 * t)) / Math.hypot(RUN, ACROSS);
     s.at([0, 0, 0], Math.atan2(ACROSS, RUN) * 180 / Math.PI - turn, () => {
-      const saddle = (x: number, z: number): V3 => [x, (phone ? 2.82 : 3.08) + x * slope, z];
-      for (const e of [-1, 1]) s.tube([[e * 1.1, hy + .15, 0], [e * .3, 2.3, 0], saddle(e * .3, 0)], .07, IRON, phone ? 3 : 6);
-      s.tube([saddle(-.7, 0), saddle(.7, 0)], .1, IRON, 4, true);
-      if (!phone) for (const e of [-1, 1]) s.tube([saddle(e * .5, -.09), saddle(e * .5, .09)], .2, IRON, 10, true);
+      // The steel runs up one side of the cable. The axles reach across
+      // from it, with 2 cm of cable seated in each groove.
+      const offset = phone ? 0 : .24, high = phone ? 2.82 : 2.8 + (.2 + .115 - .02) * Math.hypot(1, slope);
+      const saddle = (x: number, z: number): V3 => [x, high + x * slope, z];
+      for (const e of [-1, 1]) s.tube([[e * 1.1, hy + .15, offset], [e * .3, 2.3, offset], saddle(e * .3, offset)], .07, IRON, phone ? 3 : 6);
+      s.tube([saddle(-.7, offset), saddle(.7, offset)], .1, IRON, 4, true);
+      if (!phone) for (const x of [-.5, .5]) {
+        s.tube([saddle(x, -.095), saddle(x, .095)], .2, IRON, 10, true);
+        s.tube([saddle(x, -.143), saddle(x, .35)], .088, RUST, 6, true);
+        s.tube([saddle(x, -.174), saddle(x, .375)], .042, ROOF, 6, true);
+      }
     });
   });
   s.lamps.length = 0; return s;

@@ -2,6 +2,23 @@ import { expect, it } from 'vitest';
 import type { V3 } from '../../src/look/parts/shape';
 import { CABINS, cabins } from '../../src/zone/city/line-cabins';
 
+it('leaves the rope a clear path beside each hanger and under its two rollers', () => {
+  const shape = cabins(), flat = Math.hypot(250.55, 243.37), ux = 250.55 / flat, uz = -243.37 / flat;
+  for (const [[x, y, z]] of CABINS) {
+    const posts: number[] = [], wheels = new Set<number>();
+    shape.each((a, b, c) => {
+      for (const [i, j, k] of [a, b, c]) {
+        const along = (i - x) * ux + (k - z) * uz, across = (k - z) * ux - (i - x) * uz;
+        if (Math.abs(along) < .48 && j - y > 2.12 && j - y < 2.47) posts.push(Math.abs(across));
+        if (Math.abs(Math.abs(along) - .5) < .04 && j - y > 2.7 && across < -.15 && across > -.25) wheels.add(Math.sign(along));
+      }
+    });
+    expect(posts.length).toBeGreaterThan(0);
+    expect(Math.min(...posts)).toBeGreaterThan(.12);
+    expect(wheels.size).toBe(2);
+  }
+});
+
 it.each([false, true])('keeps both old cable cars on continuous ropes across the valley (phone %s)', (phone) => {
   const shape = cabins(phone), wires: [V3, V3][] = [];
   // The map has a few short sections near the player. Here, at a
