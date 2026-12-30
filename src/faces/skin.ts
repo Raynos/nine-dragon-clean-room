@@ -47,7 +47,7 @@ function makeSkin(clay: boolean): THREE.Material {
   const m = new SkinMaterial(); m.name = 'head: skin';
   const pictures = new Pictures(), painted = pictures.add((f) => f.head.color, true), fine = pictures.add((f) => f.head.detail), mask = pictures.add((f) => f.head.mask), p = positionGeometry.mul(1000), today = day, grain = own(0, (f) => f.look.grain ?? 0), shut = own(new THREE.Vector2(), (f) => f.shut.value);
   const eyes = [at3((h) => h.eyes[0]), at3((h) => h.eyes[1])], seam = at3((h) => h.lips.seam), chin = at3((h) => h.lips.chin);
-  const open = attribute('shade', 'float'), hairy = mask.b;
+  const open = attribute('shade', 'float');
   let colour: N = painted.rgb;
   // blood under the skin: nose, cheeks, ears; dirt gathers where the skin is folded
   const blotch = mx_noise_float(p.mul(.055)).mul(.6).add(mx_noise_float(p.mul(.16)).mul(.4));
@@ -77,6 +77,19 @@ function makeSkin(clay: boolean): THREE.Material {
     const off = p.sub(c).div(vec3(17, 10, 30)), on = smoothstep(1, .55, length(vec3(off.x, off.y.sub(.1), off.z.sub(.5).mul(.6)))).mul(i ? shut.y : shut.x);
     colour = mix(colour, painted.level(soft).rgb.mul(vec3(.80, .70, .66)).mul(blotch.mul(.12).add(1)), on.mul(.82));
   }
+  // Under the straw hat only loose locks are separate geometry. The
+  // swept roots meet the same hairline on the 2k and 20k heads. Anchor
+  // the comb in millimetres so it also crosses the scalp's UV seam.
+  const brim = own(0, f => (f.look.hat?.up ?? 0) * 1000);
+  const under = step(.01, brim).mul(smoothstep(brim.sub(85), brim.add(18), p.y)).toVar('underBrim');
+  const side = smoothstep(31, 64, abs(p.x)), sweep = p.x.add(p.z.mul(.16)).sub(p.y.mul(.09));
+  const lock = sin(sweep.mul(.54).add(blotch.mul(1.7))).mul(.6).add(sin(sweep.mul(.97)).mul(.4));
+  const thread = sin(sweep.mul(8.3).add(lock.mul(3.1)).add(next)).mul(smoothstep(.56, .15, mm));
+  const edge = p.y.sub(brim).add(side.mul(24)).add(lock.mul(2.4)).add(thread.mul(1.7)).add(blotch.mul(4));
+  const roots = smoothstep(-3, 8, edge).mul(step(.01, brim)).toVar('wetRoots');
+  const hairy = max(mask.b, roots);
+  const black = vec3(.011, .0085, .0076).mul(lock.mul(.34).add(thread.mul(.19)).add(1));
+  colour = mix(colour, black, roots);
   m.colorNode = pictures.use(clay ? vec3(.42, .39, .37) : colour.mul(own(new THREE.Color(), (f) => f.tint))); m.castShadowPositionNode = shadowMoves();
   // rain and sweat lie on the brow and the ridge of the nose
   const x = abs(p.x), brow = smoothstep(14, 30, p.y).mul(smoothstep(52, 30, x)), ridge = smoothstep(15, 6, x).mul(smoothstep(-52, -44, p.y)).mul(smoothstep(12, 0, p.y)), damp = max(brow, ridge).mul(max(today.wet.sub(.35), 0)).mul(1.6);
@@ -90,11 +103,13 @@ function makeSkin(clay: boolean): THREE.Material {
   m.metalness = 0; m.ior = 1.4;
   const slope = fine.rg.sub(.5).div(.7).mul(mix(.72, 1, specks)).mul(drop.oneMinus()).sub(away.div(big).mul(drop).mul(.75).mul(vec2(1, -1)));
   m.normalNode = normalMap(vec3(slope.negate(), 1).mul(.5).add(.5));
-  const shade = max(open, .08);
+  // A smaller patch of sky reaches the brow than the jaw. Keep the
+  // direct sun and the strip admitted by a cut in the rim independent.
+  const shade = max(open, .08).mul(under.mul(.48).oneMinus());
   m.specularIntensityNode = shade.mul(hairy.mul(.55).oneMinus());
   m.clearcoatNode = today.wet.mul(mix(.45, 1, pearl)).add(damp.mul(.8)).add(drop).mul(smoothstep(.62, .34, fine.b)).mul(shade).mul(hairy.mul(.8).oneMinus());
   m.clearcoatRoughnessNode = mix(mix(.26, .17, damp).add(spread), .05, drop);
-  m.aoNode = pow(shade, 1.15);
+  m.aoNode = pow(shade, 1.15).mul(roots.mul(.47).oneMinus());
   // light comes through the ears alone. The mask also calls lids, lips and cheeks thin, since the hollows of the eyes and the mouth
   // lie behind them; but behind those is the rest of the head, and no lamp shines through that
   // (and a trace through the wings of the nose, which are as thin, for a light from the side: with more of it, a lamp at somebody's back burned like two coals in a dark face)

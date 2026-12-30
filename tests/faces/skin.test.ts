@@ -44,6 +44,14 @@ it('filters pores in millimetres per pixel in the shared skin shader without ano
   expect(material).toBe(skinMaterial());
 });
 
+it('fits the dark swept roots under Tao’s hat to the skinned surface at every head size', () => {
+  const { fragment, vertex } = compile(skinMaterial(), true);
+  expect(vertex.includes('underBrim')).toBe(false);
+  expect(fragment.includes('underBrim')).toBe(true);
+  expect(fragment.includes('wetRoots')).toBe(true);
+  expect(fragment.match(/textureSample\w*\(/g)?.length).toBeLessThanOrEqual(6);
+});
+
 it('lets the painted brow carry the colour of single hairs thinner than one sample', () => {
   const { fragment } = compile(hairMaterial(new THREE.Texture(), false));
   expect(fragment.includes('browCoverage')).toBe(true);
