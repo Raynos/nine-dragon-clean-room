@@ -5,7 +5,7 @@ import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import { smooth } from '../../core/rng';
 import { attribute, exp, uv } from '../../look/tsl';
-import { fall, FireSky, type Flower, G, type SkyCall } from './festival-sky';
+import { fall, FireSky, type Flower, G, type SkyCall, split } from './festival-sky';
 import { Powder } from './powder';
 
 const STRIDE = 8;
@@ -32,13 +32,15 @@ export class SkyLights {
   private readonly data: THREE.InterleavedBuffer;
   readonly mesh = new THREE.Mesh(this.g, light());
   private eye: Vec = { x: 0, y: 0, z: 0 };
+  private readonly grain: Vec = { x: 0, y: 0, z: 0 };
   private n = 0;
   private priming = 0;
 
   constructor(phone: boolean) {
     this.flow = new FireSky(phone);
     this.smoke = new Powder(this.flow, phone);
-    const count = this.flow.shells.reduce((a, b) => a + 32 + b.stars.length * KNOTS.length, 0);
+    // One white core, a coloured tip and at most two shed grains.
+    const count = this.flow.shells.reduce((a, b) => a + 32 + b.stars.length * (KNOTS.length + 3), 0);
     const g = this.g;
     this.data = new THREE.InterleavedBuffer(new Float32Array(count * STRIDE * 4), STRIDE);
     this.data.setUsage(THREE.DynamicDrawUsage);
@@ -103,7 +105,24 @@ export class SkyLights {
     const t = b.age - a.start;
     if (t <= 0 || t >= a.life) return;
     const heat = a.power * (1 - smooth(.66 * a.life, a.life, t));
+    if (heat < .007) return;
     const glow = heat * (1 + .24 * Math.sin(a.phase + t * 36.5));
+    // The camera can resolve a few orange flecks behind a hot trail.
+    // Two generations, each alive for under half a second.
+    if (a.trail > .29) {
+      const period = .184 + .05 * Math.cos(a.phase);
+      const offset = (t + a.phase) % period;
+      for (let j = 0; j < 2; j++) {
+        const age = offset + j * period;
+        if (t < age) break;
+        const f = age / period;
+        const light = heat * smooth(.04, .64, f) * (1 - smooth(.62, 2, f));
+        if (light < .05) continue;
+        const p = this.grain;
+        split(p, a, t - age, age);
+        this.spot(b.x + p.x, b.y + p.y, b.z + p.z, a.width * 1.63, HOT, light * 7.2);
+      }
+    }
     const tail = Math.min(t, a.trail);
     let x = 0, y = 0, z = 0, e = 0;
     for (const u of KNOTS) {
@@ -113,8 +132,11 @@ export class SkyLights {
       const pz = b.z + a.vz * d;
       const cinder = .64 + .36 * Math.sin(a.phase + age * 55);
       const f = glow * (1 - u) * (1 - u) * (u === 0 ? 8.2 : 3.36 * cinder);
-      if (u > 0) this.streak(x, y, z, px, py, pz, a.width * (1.12 - u * .42), a.colour, e, f);
-      else this.spot(px, py, pz, a.width * 2.36, a.colour, glow * 9.1);
+      if (u > 0) this.streak(x, y, z, px, py, pz, a.width * (1.12 - u * .42), a.flare ? HOT : a.colour, e, f);
+      else if (a.flare) {
+        this.spot(px, py, pz, a.width * 3.12, a.colour, glow * 15);
+        this.spot(px, py, pz, a.width * 17, a.colour, glow * 1.65);
+      } else this.spot(px, py, pz, a.width * 2.36, a.colour, glow * 9.1);
       x = px; y = py; z = pz; e = f;
     }
   }

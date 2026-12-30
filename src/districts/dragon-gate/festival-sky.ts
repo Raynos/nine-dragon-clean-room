@@ -7,7 +7,7 @@ export const G = 9.81;
 export type SkyCall = 'charge' | 'break' | 'embers';
 type Hear = (cue: SkyCall, at: Vec) => void;
 type Tint = readonly [number, number, number];
-const GOLD: Tint = [1, .52, .155], CINNABAR: Tint = [1, .065, .022],
+const GOLD: Tint = [1, .52, .155], CINNABAR: Tint = [1, .029, .049],
   SILVER: Tint = [.73, .83, 1], JADE: Tint = [.13, 1, .68];
 
 /** Integrated velocity under linear drag. The light ash has a terminal
@@ -32,7 +32,7 @@ function star(rand: Rng, n: number, count: number, room: number, tint: Tint) {
   const vz = Math.sin(a) * rim * speed;
   const phase = rand.range(0, 62);
   const width = rand.range(.053, .095) * (halo ? 1 : .87);
-  const trail = (willow ? .66 : .33) * rand.range(.71, 1.35) * (halo ? 1 : .33);
+  const trail = (willow ? .69 : .37) * rand.range(.71, 1.35) * (halo ? 1 : .33);
   let life = rand.range(1.35, 2.57) * (halo ? 1 : .6) * (willow ? 1 : .89);
   // Limit the burn in the lower hemisphere above the rooftops. Keep
   // the shape natural by quenching the light, never flattening the arc.
@@ -42,7 +42,21 @@ function star(rand: Rng, n: number, count: number, room: number, tint: Tint) {
     life -= .08;
   }
   const colour = halo ? tint : rand.chance(.58) ? SILVER : GOLD;
-  return { vx, vy, vz, start, power, phase, drag, width, trail, life, colour };
+  const flare = colour === CINNABAR || colour === JADE;
+  return { vx, vy, vz, start, power, phase, drag, width, trail, life, colour, flare };
+}
+
+/** Position relative to the burst. A grain breaks loose at "at" with
+ * the star's momentum and a slight sideways kick. It has less mass per
+ * unit area, so the air catches it sooner. Integrate both legs exactly
+ * so a skipped frame or a slow phone can't displace it. */
+export function split(point: Vec, a: ReturnType<typeof star>, at: number, age: number): void {
+  const d = fall(at, a.drag), w = at - d, speed = 1 - d * a.drag;
+  const k = 6.5, grain = fall(age, k);
+  const bearing = a.phase + at * 37;
+  point.x = a.vx * d + .81 * (w + age) + ((a.vx - .81) * speed + 1.13 * Math.cos(bearing)) * grain;
+  point.y = a.vy * d - G / a.drag * w + (a.vy * speed - G * d) * grain - G / k * (age - grain);
+  point.z = a.vz * d + (a.vz * speed + 1.13 * Math.sin(bearing)) * grain;
 }
 
 export class Flower {

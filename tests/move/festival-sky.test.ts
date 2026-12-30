@@ -1,5 +1,23 @@
 import { expect, it } from 'vitest';
-import { FireSky, fall, G, type SkyCall } from '../../src/districts/dragon-gate/festival-sky';
+import { FireSky, fall, G, split, type SkyCall } from '../../src/districts/dragon-gate/festival-sky';
+
+it('dross starts on the star and falls behind while the same wind carries both', () => {
+  const point = { x: 0, y: 0, z: 0 };
+  for (const b of new FireSky(false).shells) {
+    let separated = 0;
+    for (const a of b.stars) {
+      const age = .44 * a.life, dt = fall(age, a.drag), w = age - dt;
+      const x = a.vx * dt + w * .81, y = a.vy * dt - w * G / a.drag, z = a.vz * dt;
+      split(point, a, age, 0);
+      expect(Math.hypot(point.x - x, point.y - y, point.z - z)).toBeLessThan(1e-6);
+      const t = Math.min(.235, age);
+      split(point, a, age - t, t);
+      if (Math.hypot(point.x - x, point.y - y, point.z - z) > .13) separated++;
+      expect(Math.hypot(point.x, point.y, point.z)).toBeLessThan(b.room);
+    }
+    expect(separated).toBeGreaterThan(b.stars.length * .48);
+  }
+});
 
 it('the embers bend over with gravity and lose horizontal speed to the air', () => {
   const k = 1.61;
