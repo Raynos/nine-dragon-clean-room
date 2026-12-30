@@ -12,14 +12,14 @@ export const FRUIT = { orange: [hex(0xd8701c), hex(0xe89a30)], apple: [hex(0xa82
 
 /** one leaf from 0 along +z, bent down at its tip; `pale` at its foot */
 function leaf(long: number, wide: number, bend: number, dark: RGB, pale: RGB, parts = 3): THREE.BufferGeometry {
-  const g = new THREE.PlaneGeometry(2, 1, 2, parts).rotateX(-Math.PI / 2), p = g.attributes.position!;
+  const g = new THREE.PlaneGeometry(2, 1, 2, parts).rotateX(Math.PI / 2), p = g.attributes.position!;
   for (let i = 0; i < p.count; i++) { const side = p.getX(i), k = 0.5 - p.getZ(i), w = Math.sin((k * 0.9 + 0.07) * Math.PI) ** 0.6 * (0.55 + 0.6 * k) * wide; p.setXYZ(i, side * w, Math.sin(k * 2.2) * bend + Math.abs(side) * w * 0.35, k * long); }
   g.computeVertexNormals(); return paints(g, (x, _, z) => between(pale, dark, Math.min(1, (z / long) ** 2 * 0.7 + Math.abs(x) / wide * 1.1)));
 }
 /** A loose fruit can turn over in the light. The stem sits below the
  * shoulder of the skin. Keep a slight green patch under its leaf. */
 export function mandarin(): THREE.BufferGeometry[] {
-  const g = new THREE.SphereGeometry(1, 14, 10), p = g.attributes.position!;
+  const slices = 14, belts = 10, g = new THREE.SphereGeometry(1, slices, belts), p = g.attributes.position!;
   for (let i = 0; i < p.count; i++) {
     const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
     const fold = Math.cos(8 * Math.atan2(z, x) + y * .35);
@@ -28,15 +28,47 @@ export function mandarin(): THREE.BufferGeometry[] {
     p.setXYZ(i, x * radius, y * (.036 - .0041 * dent) + .0007 * x, z * radius);
   }
   g.computeVertexNormals();
+  // The mould has separate points at its two edges. Share the light
+  // there and at the poles, including the unused corners of the UVs.
+  const n = g.attributes.normal, shared = new THREE.Vector3(), stride = slices + 1;
+  for (let j = 1; j < belts; j++) {
+    const a = j * stride, b = a + slices;
+    shared.set(n.getX(a) + n.getX(b), n.getY(a) + n.getY(b), n.getZ(a) + n.getZ(b)).normalize();
+    n.setXYZ(a, shared.x, shared.y, shared.z); n.setXYZ(b, shared.x, shared.y, shared.z);
+  }
+  for (let i = 0; i <= slices; i++) {
+    n.setXYZ(i, 0, 1, 0); n.setXYZ(belts * stride + i, 0, -1, 0);
+  }
   const amber = hex(0xef7213), gold = hex(0xffad26), patch = hex(0x829525);
   paints(g, (x, y, z) => {
     const light = .35 + .14 * Math.sin(x * 147 + z * 85) + .12 * Math.sin(y * 285 + z * 201);
     const under = Math.exp(-3100 * ((x - .007) ** 2 + (y - .034) ** 2 + z * z));
-    return times(between(between(amber, gold, light), patch, under), .86 + 6 * y);
+    // In the offer the fruit turns with the palm. These are the
+    // bearing points on its rind in mm, measured with the bent hand.
+    const close = (u: number, v: number, w: number, reach: number) =>
+      Math.exp(-((x * 1000 - u) ** 2 + (y * 1000 - v) ** 2 + (z * 1000 - w) ** 2) / (reach * reach));
+    const thumb = close(-39, -3, -4, 14), palm = close(5, -31, -17, 21);
+    const fingers = Math.max(close(-23, -26, 19, 13), close(-2, -28, 24, 14), close(19, -26, 20, 12));
+    const shade = Math.max(.52 * thumb, .48 * palm, .41 * fingers, .22 * close(36, -6, 23, 14));
+    return times(between(between(amber, gold, light), patch, under), (.86 + 6 * y) * (1 - shade));
   });
   const stem = paints(new THREE.CylinderGeometry(.0018, .004, .012, 6).translate(0, .037, 0), () => STEM);
-  const tip = leaf(.043, .011, .008, LEAF, times(LEAF, 1.44), 5).rotateY(.88).translate(0, .041, 0);
-  return [g, stem, tip];
+  // The five points of the calyx lie against the shoulder of the
+  // fruit. Turn its remaining leaf away from the thumb.
+  const crown = new THREE.RingGeometry(.002, .007, 10).rotateX(-Math.PI / 2), edge = crown.attributes.position;
+  for (let i = 0; i < edge.count; i++) {
+    const reach = i < 11 ? 1 : i % 2 ? 1.28 : .61;
+    const height = i < 11 ? .0321 : i % 2 ? .0344 : .0331;
+    edge.setXYZ(i, edge.getX(i) * reach, height, edge.getZ(i) * reach);
+  }
+  crown.computeVertexNormals();
+  paints(crown, (_, y) => times(STEM, .56 + (y - .032) * 430));
+  const tip = leaf(.043, .011, .008, LEAF, times(LEAF, 1.44), 5);
+  const blade = tip.attributes.position;
+  for (let i = 0; i < blade.count; i++)
+    blade.setY(i, blade.getY(i) + blade.getX(i) * Math.sin(blade.getZ(i) * 106) * .32);
+  tip.computeVertexNormals();
+  return [g, stem, tip.rotateY(.88).translate(0, .041, 0), crown];
 }
 
 /** So many fruit of `r` m heaped in a round basket `wide` m to its rim, in layers, the lowest at y 0; and a leaf here and there */
