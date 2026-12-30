@@ -11,6 +11,7 @@ import { comb } from './comb';
 import { Ground, Sway, type Chain } from './sway';
 import type { RIGS } from './light';
 import { movesOf, type Face, type Moves } from './own';
+import { speak } from './diction';
 
 export interface Look { /** the colour of the strip of cloth tied round the head */ band?: [number, number, number]; /** how grained clean skin is, 0 to 1 (skin.ts) */ grain?: number; eyes?: EyeLook; lips?: [number, number, number]; /** single drops of rain on the skin, 0 to 1 */ drops?: number;
   /** how the face rests: moves under every other, and how far the eyes look up from under the lids (radians) */ rest?: Record<string, number>; up?: number; /** short of sleep, 0 to 1 */ tired?: number; /** wears his body's cap always: no hair is drawn inside it, or it would come out through the cloth */ cap?: boolean; hair?: HairLook; dirt: number; wet: number; sun: number; round: 'scarf' | 'collar'; light: keyof typeof RIGS; comb?: boolean; hat?: { up: number; back: number; tilt: number } }
@@ -178,7 +179,10 @@ export class Person {
   set(asked: Record<string, number>): void {
     const moves = { ...asked }; for (const [n, v] of Object.entries(this.look.rest ?? {})) moves[n] = Math.max(v, moves[n] ?? 0);
     const names = this.head.file.moves;
-    for (const m of this.moving) names.forEach((n, i) => { m.much[i] = moves[n] ?? 0; });
+    for (const m of this.moving) {
+      names.forEach((n, i) => { m.much[i] = moves[n] ?? 0; });
+      if (this.head.diction && m.count > names.length) speak(m.much, names.length, moves);
+    }
     this.mouth.value = Math.min(1, (moves.jawOpen ?? 0) * 6 + (moves.mouthUpperUpLeft ?? 0) * 3);
     this.shut.value.set(moves.eyeBlinkLeft ?? 0, moves.eyeBlinkRight ?? 0);
     this.eyes.close(moves.eyeBlinkLeft ?? 0, moves.eyeBlinkRight ?? 0);

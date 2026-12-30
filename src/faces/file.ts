@@ -1,6 +1,7 @@
 // Reads a head that tools/faces/pack.py made: 16-bit places, moves kept only where the skin moves, three pictures. On the site its shapes are packed once more (tools/packed-heads.ts).
 // Millimetres in the file, metres on the page. Y is up, the face looks along +Z, the origin lies between the eyes.
 import { Few } from './few';
+import { diction } from './diction';
 import { atOnce, between } from '../core/breath';
 import { unpack } from '../core/packed';
 import * as THREE from 'three/webgpu';
@@ -41,7 +42,7 @@ export interface HeadFile {
   /** long hair: joints from the head down (mm), and how thick the hair is round each */
   chains: { joints: [number, number, number][]; fat: number[]; swing?: number[]; front?: number }[];
 }
-export interface Head { file: HeadFile; data: Record<string, ArrayBuffer>; color: THREE.Texture; detail: THREE.Texture; mask: THREE.Texture; teeth: THREE.Texture; locks: THREE.Texture }
+export interface Head { file: HeadFile; data: Record<string, ArrayBuffer>; color: THREE.Texture; detail: THREE.Texture; mask: THREE.Texture; teeth: THREE.Texture; locks: THREE.Texture; diction?: boolean }
 
 const urls = import.meta.glob<string>('./heads/**/*.{json,bin,webp,ktx2}', { query: '?url', import: 'default', eager: true });
 const url = (path: string): string => { const u = urls[`./heads/${path}`]; if (!u) throw new Error(`No such file: heads/${path}`); return u; };
@@ -87,7 +88,8 @@ async function load(name: string, sizes: string[]): Promise<Head> {
     info, Promise.all(sizes.map((f) => get(`${f}.bin`).then((r) => r.arrayBuffer()).then(unpack))),
     picture(`${name}/color${size}.ktx2`, true), picture(skinOf(name, `detail${size}`), false), picture(`${name}/mask${size}.ktx2`, false), picture(`${name}/teeth.webp`, true), info.then((f) => picture(f.cards ? 'cards.webp' : 'locks.webp', false)),
   ]);
-  return { file, data: Object.fromEntries(sizes.map((f, i) => [f, bins[i]])), color, detail, mask, teeth, locks };
+  return { file, data: Object.fromEntries(sizes.map((f, i) => [f, bins[i]])), color, detail, mask, teeth, locks,
+    diction: (name === 'ho' || name === 'officer') && !file.moves.includes('mouthPucker') };
 }
 
 const places = (data: ArrayBuffer, [at, count, reach]: Places): Float32Array => {
@@ -211,22 +213,34 @@ function* shape(head: Head, name: string, turn: boolean, slim: boolean): Generat
   const skin = under && p.root ? { under, roots: new Uint16Array(data, ...p.root), shift: new Float32Array(under.points * 3) } : undefined;
   let direct: Float32Array | undefined;
   const moved = rest ? new Float32Array(place.length) : undefined;
-  for (const move of head.file.moves) {
-    const rides = skin?.under.moves[move] ? skin : undefined;
-    const d = (rides?.shift ?? (direct ??= new Float32Array(place.length))).fill(0);
-    if (rides) offsets(head.data[rides.under.file], rides.under.moves[move], d);
-    else if (p.moves[move]) offsets(data, p.moves[move], d);
-    by.push(new Few(d, 0, rides?.roots));
+  const add = (d: Float32Array, roots?: Uint16Array): void => {
+    by.push(new Few(d, 0, roots));
     if (rest && same && moved) {
       for (let i = 0; i < place.length; i += 3) {
-        const j = rides ? rides.roots[i / 3] * 3 : i;
+        const j = roots ? roots[i / 3] * 3 : i;
         moved[i] = place[i] + d[j]; moved[i + 1] = place[i + 1] + d[j + 1]; moved[i + 2] = place[i + 2] + d[j + 2];
       }
       const delta = normals(moved, index, same);
       for (let i = 0; i < delta.length; i++) delta[i] -= rest[i];
       tilt.push(new Few(delta));
     }
+  };
+  for (const move of head.file.moves) {
+    const rides = skin?.under.moves[move] ? skin : undefined;
+    const d = (rides?.shift ?? (direct ??= new Float32Array(place.length))).fill(0);
+    if (rides) offsets(head.data[rides.under.file], rides.under.moves[move], d);
+    else if (p.moves[move]) offsets(data, p.moves[move], d);
+    add(d, rides?.roots);
     yield;
+  }
+  const face = skin?.under ?? p;
+  if (head.diction && face.shade && face.moves.jawOpen) {
+    const raw = head.data[face.file], jaw = (skin?.shift ?? direct!).fill(0);
+    offsets(raw, face.moves.jawOpen, jaw);
+    for (const d of diction(head.file, skin ? places(raw, face.place) : place, jaw)) {
+      add(d, skin?.roots);
+      yield;
+    }
   }
   g.morphAttributes.position = by;
   if (rest) g.morphAttributes.normal = tilt;
