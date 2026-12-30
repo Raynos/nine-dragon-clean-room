@@ -16,7 +16,7 @@ const BENDS = [[3, .8, 90], [5, -.6, 58], [11, 1, 24]] as const;
 export function coast(a: number): number { let r = 660; for (const [n, p, h] of BENDS) r += Math.sin(a * n + p) * h; return r; }
 function coastAt(a: N): N { let r = float(660); for (const [n, p, h] of BENDS) r = r.add(sin(a.mul(n).add(p)).mul(h)); return r; }
 
-interface View { eye: N; d: N; across: N; pixel: N; sun: N; under: N; sky: N; lamps: N; time: N }
+interface View { eye: N; d: N; across: N; sun: N; under: N; sky: N; lamps: N; time: N }
 
 // The roads between the warehouses, picked out at night by groups of
 // moving lamps. As a pixel covers more than a lane take their mean.
@@ -91,14 +91,26 @@ function water(v: View, p: N, px: N): N {
 /** The gorge has a river of its own which runs past the carriage even
  * when the camera is standing still (hills.ts). */
 export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N, time: N): N {
-  const across = d.xz.div(max(length(d.xz), .0001)).toVar();
-  const v: View = { eye, d, across, pixel: max(length(fwidth(d)).mul(.62), .00028), sun, under, sky, lamps, time };
-  const down = max(.0001, d.y.negate());
-  const t = min(9000, max(1, eye.y).div(down)).toVar('waterline');
-  const p = eye.xz.add(d.xz.mul(t)).toVar('shorePosition'), px = v.pixel.mul(t).div(max(.12, down));
-  const bank = length(p).sub(coastAt(atan(p.y, p.x)));
-  const below = mix(water(v, p, px), land(v, p, px, bank), smoothstep(px.negate(), px, bank));
-  return mix(air, below, exp(t.div(-3200)).mul(smoothstep(.003, .035, down)));
+  return Fn(() => {
+    // Take the derivative before the rays part. Only the narrow strip
+    // straddling the shore has to shade both water and streets.
+    const pixel = max(length(fwidth(d)).mul(.62), .00028).toVar('shorePixel');
+    const colour = air.toVar(), down = d.y.negate();
+    If(down.greaterThan(.003), () => {
+      const across = d.xz.div(max(length(d.xz), .0001)).toVar();
+      const v: View = { eye, d, across, sun, under, sky, lamps, time };
+      const t = min(9000, max(1, eye.y).div(down)).toVar('waterline');
+      const p = eye.xz.add(d.xz.mul(t)).toVar('shorePosition'), px = pixel.mul(t).div(max(.12, down));
+      const bank = length(p).sub(coastAt(atan(p.y, p.x)));
+      const below = vec3(0).toVar('shoreColour');
+      If(bank.lessThan(px), () => { below.assign(water(v, p, px)); });
+      If(bank.greaterThan(px.negate()), () => {
+        below.assign(mix(below, land(v, p, px, bank), smoothstep(px.negate(), px, bank)));
+      });
+      colour.assign(mix(colour, below, exp(t.div(-3200)).mul(smoothstep(.003, .035, down))));
+    });
+    return colour;
+  })();
 }
 
 // The flat of the wall follows a chord between two points on the bank.
