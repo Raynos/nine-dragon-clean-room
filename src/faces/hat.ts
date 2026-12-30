@@ -12,6 +12,25 @@ export const HAT: HatShape = { radius: .232, rise: .128, cut: .21, wide: .066, d
 export const WHOLE: HatShape = { ...HAT, deep: 0 };
 const RIM = .0056;
 
+/** Press just the upper centimetre of the loose locks into the band.
+ * Work in the tilted oval's coordinates when the groom is fitted, before
+ * the first upload. Ends outside the pad are still free to swing. */
+export function tuck(hair: THREE.BufferGeometry, hat: { up: number; back: number; tilt: number }): void {
+  const p = hair.getAttribute('position'), c = Math.cos(hat.tilt), s = Math.sin(hat.tilt);
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i) - hat.up;
+    if (y < -.019) continue;
+    const z = p.getZ(i) - hat.back, h = y * c + z * s;
+    if (h < -.009) continue;
+    const x = p.getX(i), back = z * c - y * s;
+    const r2 = (x / .070) ** 2 + (back / .093) ** 2;
+    if (r2 <= 1) continue;
+    const t = Math.min(1, (h + .009) / .010);
+    const scale = 1 + (1 / Math.sqrt(r2) - 1) * t * t * (3 - 2 * t);
+    p.setXYZ(i, x * scale, hat.up + h * c - back * s * scale, hat.back + h * s + back * c * scale);
+  }
+}
+
 const rough = (a: number, s: number): number => Math.sin(a * 91 + s) * .5 + Math.sin(a * 223 + s * 2.1) * .3 + Math.sin(a * 517 + s * 3.7) * .2;
 /** how deep the edge is cut at an angle round the hat (m) */
 export function cutAt(h: HatShape, a: number): number {

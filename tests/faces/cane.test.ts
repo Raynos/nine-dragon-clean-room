@@ -1,7 +1,32 @@
 import { readFileSync } from 'node:fs';
 import { Matrix4, Texture, Vector3, Vector4 } from 'three/webgpu';
 import { expect, it } from 'vitest';
-import { Cane, HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry } from '../../src/faces/hat';
+import { Cane, HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry, tuck } from '../../src/faces/hat';
+import { geometry, type Head, type HeadFile } from '../../src/faces/file';
+
+it('tucks the courier’s roots under the winding at every size without pulling the brows or loose ends', () => {
+  const read = (name: string) => readFileSync(new URL('../../src/faces/heads/ren-tao/' + name, import.meta.url));
+  const file = JSON.parse(read('head.json').toString()) as HeadFile;
+  const data = Object.fromEntries(['play', 'far', 'close', 'hair'].map(key => [key, new Uint8Array(read(key + '.bin')).buffer]));
+  const head = { file, data } as unknown as Head;
+  const hat = { up: .05, back: -.078, tilt: .05 }, c = Math.cos(hat.tilt), s = Math.sin(hat.tilt);
+  for (const part of ['hair play', 'hair far', 'hair']) {
+    const hair = geometry(head, part, false), p = hair.getAttribute('position'), before = p.clone();
+    tuck(hair, hat);
+    let under = 0;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i) - hat.up, z = p.getZ(i) - hat.back, h = y * c + z * s;
+      if (h >= .002 && (x / .071) ** 2 + ((z * c - y * s) / .094) ** 2 > 1) throw Error(part + ' through the band');
+      if (before.getX(i) !== x || before.getY(i) !== p.getY(i) || before.getZ(i) !== p.getZ(i)) {
+        if (before.getY(i) < .03) throw Error('pulled a loose end or brow');
+        under++;
+      }
+    }
+    expect(under).toBeGreaterThan(26);
+    expect(under).toBeLessThan(p.count * .15);
+    hair.dispose();
+  }
+});
 
 it('supports both crowns on the same oval winding without breaking through the upper weave or cut', () => {
   for (const size of ['close', 'play', 'far'] as const) for (const h of [HAT, WHOLE]) {

@@ -5,7 +5,7 @@ import { t } from './tsl';
 import { skinMaterial, teethMaterial, wear } from './skin';
 import { Eyes, type EyeLook, type Size } from './eyes';
 import { hairMaterial, type HairLook } from './hair';
-import { Cane, HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry } from './hat';
+import { Cane, HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry, tuck } from './hat';
 import { band, collar, scarf } from './cloth';
 import { comb } from './comb';
 import { Ground, Sway, type Chain } from './sway';
@@ -121,6 +121,7 @@ export class Person {
     round.traverse((m) => { if ((m as THREE.Mesh).isMesh && (m as THREE.Mesh).geometry.index) cloth.push(m as THREE.Mesh); });
     const lies = cloth.filter((m) => m.name === 'shoulders');
     const hair = geometry(head, `hair${size}`, false);
+    if (look.hat) tuck(hair, look.hat);
     if (o.top !== undefined) { const p = hair.attributes.position, from = hair.index!.array, to: number[] = []; for (let i = 0; i < from.length; i += 3) if (Math.max(p.getY(from[i]), p.getY(from[i + 1]), p.getY(from[i + 2])) < o.top) to.push(from[i], from[i + 1], from[i + 2]); hair.setIndex(to); }
     add('hair', hair, hairMaterial(head.locks, !!head.file.cards, lies.length ? Ground.under(lies) : null)).userData.play = cut === 'play';
     if (look.band && head.file.band) this.skull.add(band(head.file.band, look.band));
