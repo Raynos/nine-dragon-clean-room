@@ -5,6 +5,8 @@ import { cameraPosition, dot, normalWorldGeometry, positionWorld, smoothstep, un
 import type { AudioEngine } from '../../audio/engine';
 import { bulb } from './safelight';
 import { rinse } from './rinse';
+import { Draining } from './draining';
+import type { WetPaper } from './wet-paper';
 import { seeThrough } from '../../look/transparent';
 
 const width = .284, length = .214, depth = .015;
@@ -31,6 +33,7 @@ class Wave {
 export class Developer {
   readonly mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardNodeMaterial>;
   private readonly point: THREE.BufferAttribute;
+  private readonly drops: Draining;
   private readonly cross = new Wave(width, 1);
   private readonly third = new Wave(width, 3);
   private readonly draw = new Wave(length, 2);
@@ -87,9 +90,10 @@ export class Developer {
     seeThrough(scene, liquid);
     this.mesh = new THREE.Mesh(g,liquid);
     this.mesh.name = 'Developer in the tray';
+    this.drops = new Draining(this.mesh,.006+depth,depth);
   }
 
-  follow(tray: THREE.Object3D, lift: number, dt: number, audio?: AudioEngine): void {
+  follow(tray: THREE.Object3D, lift: number, dt: number, audio?: AudioEngine, paper?: WetPaper): void {
     if (this.mesh.parent !== tray) {
       tray.add(this.mesh);
       const top = tray.parent ?? tray;
@@ -104,7 +108,9 @@ export class Developer {
     this.previous = roll;
     this.quiet += dt;
     this.delay -= dt;
-    if (fraction > .43 && this.above <= .43) rinse(audio,.10,1,true);
+    const rising = fraction > .43, free = rising && this.above <= .43;
+    if (free) rinse(audio,.10,1,true);
+    this.drops.follow(dt,tray,paper,rising,free);
     const side = Math.sign(-roll);
     if (!lift && this.delay <= 0 && Math.abs(roll) > .024 && side !== this.lastSide) {
       this.lastSide = side;
@@ -130,7 +136,8 @@ export class Developer {
       for (let i = 0; i < across; i++) {
         const n = j*across + i;
         const wave = this.xs[i*2]! * this.cross.h + this.xs[i*2+1]! * this.third.h + end;
-        this.point.setY(n, this.still[n]! - .00011 * fraction + scale * wave);
+        const rings = rising ? this.drops.height(this.point.getX(n),this.point.getZ(n)) : 0;
+        this.point.setY(n, this.still[n]! - .00011 * fraction + scale * wave + rings);
       }
     }
     this.point.needsUpdate = true;
@@ -138,6 +145,7 @@ export class Developer {
   }
 
   stop(): void {
+    this.drops.stop();
     this.mesh.removeFromParent();
     this.mesh.geometry.dispose();
     this.mesh.material.dispose();

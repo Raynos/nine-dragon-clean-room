@@ -48,14 +48,11 @@ export async function contactSheet(
   const canvas = reader.canvas();
   let kept = false;
   try {
-    canvas.width = Math.max(624, Math.min(4, roll.length) * 240);
-    canvas.height = 444 + Math.ceil(roll.length / 4) * 316;
+    canvas.width = Math.max(666, Math.min(4, roll.length) * 240);
+    const rows = Math.ceil(roll.length / 4);
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.imageSmoothingQuality = 'high';
-    const enlargement = { x: 9, y: 9, w: 606, h: 426 }, contact: Box[] = [];
+    const enlargement = { x: 9, y: 9, w: 648, h: 462 }, contact: Box[] = [];
     for (const photo of roll) {
       if (!current()) return null;
       let image: ImageBitmap | HTMLImageElement | undefined;
@@ -64,9 +61,21 @@ export async function contactSheet(
         if (!current()) return null;
         if (!(image.width > 0 && image.height > 0)) continue;
         const i = contact.length;
-        const box = { x: 8 + i % 4 * 240, y: 452 + Math.floor(i / 4) * 316, w: 224, h: 300 };
+        if (!i) {
+          // Three texels to the millimetre. Cut a portrait sheet from
+          // the same stock, short enough to rock clear of the far wall.
+          const aspect = image.width / image.height;
+          const tall = aspect < 1;
+          enlargement.h = tall ? 564 : 462;
+          enlargement.w = tall ? 36 + Math.max(264,Math.round(528*aspect)) : 648;
+          canvas.height = enlargement.h + 18 + rows * 316;
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.imageSmoothingQuality = 'high';
+        }
+        const box = { x: 8 + i % 4 * 240, y: enlargement.h + 26 + Math.floor(i / 4) * 316, w: 224, h: 300 };
         expose(ctx, image, box);
-        if (!i) expose(ctx, image, enlargement);
+        if (!i) expose(ctx, image, { x:27, y:27, w:enlargement.w-36, h:enlargement.h-36 });
         contact.push(box);
       } catch { /* Skip a damaged negative and carry on with the others. */ }
       finally { if (image && 'close' in image) image.close(); }

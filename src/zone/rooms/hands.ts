@@ -16,7 +16,12 @@ export const STILL: Now = { x: 0, y: 0, held: false, press: false };
 export interface Round {
   readonly done: boolean;
   /** When a sheet is in the developer, this is the visible surface to print on. */
-  readonly print?: { readonly paper: THREE.Object3D | null; readonly exposure: number; readonly tray?: THREE.Object3D; readonly lift?: number };
+  readonly print?: {
+    readonly paper: THREE.Object3D | null; readonly exposure: number;
+    readonly tray?: THREE.Object3D; readonly lift?: number;
+    readonly tongs?: THREE.Object3D; readonly glove?: THREE.Object3D;
+    tall?: boolean; rest?(): void;
+  };
   /** Extra working distance as his hands lift a piece toward his face. */
   readonly pullBack?: number;
   /** in the corner: 'Parcels 1 of 3' */ readonly count: string | null;
@@ -82,8 +87,11 @@ export function plays(h: Hands, q: Round, place: Place, o: { input: Pick<Input, 
       const k = (1 - zoom) ** 3, { back, fov } = fits(h, o.aspect());
       const way = (i: number): number => h.to[i]! + (h.from[i]! - h.to[i]!) * (back + (q.pullBack ?? 0));
       const from = there(place, [way(0), way(1) + k * .25, way(2) + k * .5]);
-      return { ...shot(from, there(place, h.to), fov), near: .05, hero: false };
+      // On a narrow screen a tall negative can come closer to his eyes
+      // once the rocking is over and he holds it up to read it.
+      const reading = q.print?.tall ? (q.print.lift ?? 0) * Math.max(0,Math.min(1,2 - o.aspect()*2)) : 0;
+      return { ...shot(from, there(place, h.to), fov * (1 - .34*reading)), near: .05, hero: false };
     },
-    skip() { over = true; }, stop() { slid.stop(); how.stop(); o.input.consume('interact', 9); o.stops(); },
+    skip() { over = true; }, stop() { q.print?.rest?.(); slid.stop(); how.stop(); o.input.consume('interact', 9); o.stops(); },
   };
 }

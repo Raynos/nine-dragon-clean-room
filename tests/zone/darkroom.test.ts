@@ -111,7 +111,11 @@ it('decodes each negative once, keeps both orientations and develops the newest 
   expect(wall.children).toHaveLength(1);
   const line = wall.children[0] as Mesh, tray = paper.children[0] as Mesh;
   expect(line.geometry.index?.count).toBe(11*6);
-  expect(tray.geometry.index?.count).toBe(6);
+  expect(tray.geometry.index?.count).toBe(24*12*6);
+  const picture = tray.geometry.getAttribute('position');
+  expect(picture.getX(12) - picture.getX(0)).toBeCloseTo(.10);
+  expect(picture.getZ(0) - picture.getZ(picture.count-1)).toBeCloseTo(.188);
+  expect(drawImage.mock.calls[1][4]).toBeGreaterThan(510);
   expect(line.material).toBe(tray.material);
   const next = new Group();
   room.draw({paper: next, exposure: .91});

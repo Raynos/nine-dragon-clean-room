@@ -5,6 +5,7 @@ import { clamp } from '../../core/rng';
 import type { Shape, V3 } from '../../look/parts/shape';
 import { BARE, BLACK, BRASS, CHINA, DARK, PAPER, RED_WOOD, STEEL, WOOD, between, bowl, can, dye, dyed, p, plain, turned, type RGB } from '../../look/things/make';
 import { hood } from './safelight';
+import { gripEdge, printGlove } from './print-glove';
 import { STILL, type Hands, type Now } from './hands';
 import { endless } from '../../core/ends';
 
@@ -108,6 +109,7 @@ export const bath: Hands = {
     hood,
     tray: (s) => { const w = 0.15, d = 0.115, e = plain([0.5, 0.48, 0.42], { wet: 0.7 }); s.box([-w, 0, -d], [w, 0.006, d], e); for (const [x0, z0, x1, z1] of [[-w, -d, w, -d + 0.008], [-w, d - 0.008, w, d], [-w, -d, -w + 0.008, d], [w - 0.008, -d, w, d]] as const) s.box([x0, 0, z0], [x1, 0.036, z1], e, { bevel: 0.003 }); },
     ...Object.fromEntries(Array.from({ length: STEPS }, (_, i) => [`print ${i}`, (s: Shape): void => { picture(s, i / (STEPS - 1)); }])),
+    glove: printGlove,
     tongs: (s) => {
       // The rubber jaws bear on opposite faces of the paper. The bent
       // handles have to rise clear of the near lip even at full tilt.
@@ -117,15 +119,32 @@ export const bath: Hands = {
       const strip = [[-.004,-.0017],[.004,-.0017],[.004,.0017],[-.004,.0017]] as const;
       for (const a of [-1,1]) s.sweep(strip, [
         [0,.0011 + a*.0036,.067], [0,.0011 + a*.0036,.076],
-        [0,.033 + a*.005,.097], [0,.079 + a*.006,.136], [0,.114 + a*.002,.17],
+        [0,.036 + a*.005,.089], [0,.079 + a*.006,.136], [0,.114 + a*.002,.17],
       ], BARE, { ends: true });
+      const pinch = [[-.004,-.003],[.004,-.003],[.0056,-.0014],[.0056,.0014],
+        [.004,.003],[-.004,.003],[-.0056,.0014],[-.0056,-.0014]] as const;
+      for (const a of [-1,1]) {
+        const mid = .079 + a*.006, slope = (.035 - a*.004)/.034;
+        s.sweep(pinch, [[0,mid+.005*slope,.141],[0,mid+.028*slope,.164]],pad,{ends:true});
+        for (let i = 0; i < 5; i++) {
+          const z = .142 + i*.0047, y = mid + slope*(z-.136) + a*.004;
+          s.tube([[-.004,y,z],[.004,y,z]],.00055,dye(pad,1.25),6);
+        }
+      }
       s.box([-.006,.108,.165], [.006,.119,.176], BRASS, { bevel: .002 });
       s.tube([[-.007,.114,.171],[.007,.114,.171]], .0019, STEEL, 8, true);
     },
   },
   begins(r) {
     let k = 0, lean = 0, was = 0, rock = 0, up = 0, t = 0; const slow = between(r, 0.85, 1.15);
-    const print = { tray: undefined as Object3D | undefined, get lift() { return up * up * (3 - 2 * up); }, paper: null as Object3D | null, get exposure() { return k; } };
+    let resting = false;
+    const print = {
+      tray: undefined as Object3D | undefined, paper: null as Object3D | null,
+      glove: undefined as Object3D | undefined, tongs: undefined as Object3D | undefined,
+      get lift() { return resting ? 0 : up * up * (3 - 2 * up); },
+      get exposure() { return k; },
+      rest() { resting = true; }, tall: false,
+    };
     return {
       print, get done() { return up >= 1; }, count: null, word: 'Take it out',
       get says() { return k < 0.5 ? '“Too soon. They look like steam.” She hangs it up all the same.' : k > 0.82 ? '“Too long. That is a photograph of the night.”' : '“There they are. Three of them, and the door was still blue.”'; },
@@ -143,11 +162,14 @@ export const bath: Hands = {
           o.visible = i === on;
           if (!o.visible) continue;
           print.paper = o;
-          put(o, -roll * .012, .012 + lift * .17, .125 * lift ** 1.3);
+          // Raise it clear of the lip before drawing it towards his chest.
+          put(o, -roll * .012, .012 + lift * .17, .125 * lift ** 2.7);
           o.rotation.set(lift * .75, Math.sin(now * .9) * .01, -roll * .09);
-          const tongs = part('tongs');
-          tongs.position.set(.061,0,0).applyQuaternion(o.quaternion).add(o.position);
-          tongs.quaternion.copy(o.quaternion);
+          print.tall = false;
+          const tongs = print.tongs = part('tongs');
+          const glove = print.glove = part('glove');
+          glove.visible = t > 0 && !resting;
+          gripEdge(o,tongs,glove,.061,.065);
         }
       },
     };
