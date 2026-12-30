@@ -13,6 +13,8 @@ The cable car can wait a minute. Starting at **Dragon Gate Square**, take a coup
 3. For the second ascent, press **Shift** when **Dive into the well** appears. Give the umbrella about half a second to fold, then hit **Space** on **Catch the wind**. On touch, tap dodge then jump.
 4. Back on the paving, follow the cable car marker. Walk up the boarding ramp to start the inspection. You can also walk straight past the viewer at the start.
 
+For [Two swallows](swallows/README.md), bank left or right about a second after takeoff. Bring both lost kites back to the striped awning. The two hooks remember what you brought back.
+
 ## Watch the runs
 
 | Film | What to look for |
@@ -37,6 +39,7 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [Steering on the way home](crosswind/README.md) | Opposing steering trials, the hanging village, eleven runs and the eighth review |
 | [Back on the paving](sash/README.md) | [Landing comparison](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-umbrella-at-the-belt.mp4), smoke lighting, thirteen recorded routes and the ninth review |
 | [A roll across the harbour](peal/README.md) | [Two flights through the well](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-through-the-well.mp4), the woven brim, Ho’s hands and thunder from across the bay |
+| [Two swallows](swallows/README.md) | Both kite returns, the family’s answer in the sky, the mountain survey and the eleventh review |
 | [Cable car roof](roof/README.md) | Live route, boarding, contact, combat and landing |
 
 Each round records the build that actually ran. Later changes can affect the pictures, motion and timing. The phone measurements here use Chrome touch emulation on a Mac.

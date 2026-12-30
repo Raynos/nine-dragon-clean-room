@@ -1,0 +1,17 @@
+route,draws,first_draw_ms,last_draw_ms,sounds,first_offer,second_jade,both_replied,hp
+arm/desktop,121,8759,13070.5,,,False,False,100
+arm/portrait,121,8635.6,12914.4,,,False,False,100
+plummet/desktop,433,8461.7,24236,kite-red,red,False,False,100
+port/desktop,259,9254.1,18708.3,kite-red,red,False,False,100
+port/portrait,279,8812.9,18709.8,kite-red,red,False,False,100
+quiet/portrait,89,9026.4,13329.4,,,False,False,100
+sail/desktop,123,8693.9,13048.2,,,False,False,100
+sail/portrait,131,8438.6,12898.9,,,False,False,100
+shunt/portrait,446,8723.7,24422.6,kite-jade,jade,False,False,100
+starboard/desktop,286,8336.4,18623.7,kite-jade,jade,False,False,100
+starboard/portrait,286,8554.2,18669.5,kite-jade,jade,False,False,100
+steer/portrait,98,8652.8,12250.7,,,False,False,100
+trip/desktop,978,8743.9,51490.3,kite-red+kite-jade,red,True,True,100
+trip/portrait,994,8617.5,51197.7,kite-red+kite-jade,red,True,True,100
+water/desktop,63,9265.8,11489.7,,,False,False,100
+water/portrait,89,8681,13232.4,,,False,False,100
