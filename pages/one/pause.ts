@@ -137,13 +137,15 @@ export function readHeard(shelf: Shelf | null): Record<string, string[]> {
   return Object.fromEntries(Object.entries(parsed(shelf?.getItem('heard'))).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, strings(v)]));
 }
 
-export interface Does { endPractice?: () => void; arc?: boolean; shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** out of the mission he is in, back to where he stood in the city */ leaves?: () => void; /** he can't get on where he is: on his feet at the nearest safe place. Only in the city */ unstuck?: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void }
+export type Panel = (close: (then?: () => void) => void) => () => void;
+export interface Does { camera?: { note: string; open: () => void }; endPractice?: () => void; arc?: boolean; shelf: Shelf | null; here: string; /** what he wears and carries */ gear?: () => Page; resume: (held?: boolean) => void; /** out of the mission he is in, back to where he stood in the city */ leaves?: () => void; /** he can't get on where he is: on his feet at the nearest safe place. Only in the city */ unstuck?: () => void; /** how hard the fights are. It may change in the middle of one */ ease: () => EaseId; setEase: (id: EaseId) => void }
 /** No list of missions or places, and no new game: it is one world. He travels by its map, and takes a mission up where its mark stands */
 export const paused = (o: Does): Page => ({
   id: 'pause', title: 'Paused', han: '暫停', back: () => o.resume(false),
   rows: () => [
     { act: 'Go on', main: true, do: () => o.resume() },
     ...(o.endPractice ? [{ act: 'Back to smith', note: 'End train practice', do: () => { o.resume(); o.endPractice!(); } }] : []),
+    ...(!o.endPractice && o.camera ? [{ act: 'Camera', note: o.camera.note, do: o.camera.open }] : []),
     ...(!o.endPractice && o.unstuck ? [{ act: 'Unstuck', note: 'Stand at the nearest safe place', do: () => { o.resume(); o.unstuck!(); } }] : []),
     ...(!o.endPractice && o.gear ? [{ go: 'Gear', note: 'What you wear and carry', open: o.gear }] : []),
     ...(!o.endPractice && o.unstuck ? wireRows() : []),
@@ -170,6 +172,39 @@ export class Pause {
   }
   /** body.paused while the menu stands there: a talk, a table and the buttons of a side story leave its keys and its place alone */
   private says(on: boolean): void { document.body.classList.toggle('paused', on); }
+  private cover: (() => void) | null = null;
+  /** A contact sheet needs a grid and a large print. Leave the paused
+   * world, focus and scroll position in place underneath it. */
+  async panel(load: Promise<Panel>): Promise<void> {
+    const menu = this.menu;
+    let show: Panel;
+    try { show = await load; }
+    catch {
+      if (menu && menu === this.menu) menu.say('Could not open the camera. Please try again.');
+      return;
+    }
+    if (!menu || this.menu !== menu || menu.page.id !== 'pause' || this.cover) return;
+    menu.asleep = true;
+    menu.root.inert = true;
+    menu.root.style.visibility = 'hidden';
+    this.cover = show(then => {
+      if (menu !== this.menu) return;
+      this.uncover();
+      if (then) {
+        this.resume();
+        if (!this.menu) then();
+      }
+    });
+  }
+  private uncover(): void {
+    if (!this.cover) return;
+    this.cover();
+    this.cover = null;
+    if (!this.menu) return;
+    this.menu.root.inert = false;
+    this.menu.root.style.visibility = '';
+    this.menu.asleep = false;
+  }
   /** the mouse is his, for buttons, and that is no pause */
   private lets(): void { this.locked = false; this.input.frees(); }
   /** a window of somebody else's over the game (his bag): everything stands still as in the pause, without this menu. That window minds its own keys */
@@ -183,13 +218,13 @@ export class Pause {
   /** the next place begins: the game may have the mouse again */
   begins(): void { this.over = false; this.talks = false; }
   /** the menu is gone, and he does not go on where he was: he goes somewhere else */
-  shuts(): void { if (this.apart) this.apart = false; else if (this.menu) { this.menu.shut(); this.menu = null; this.says(false); } else return; this.quiet(false); }
+  shuts(): void { this.uncover(); if (this.apart) this.apart = false; else if (this.menu) { this.menu.shut(); this.menu = null; this.says(false); } else return; this.quiet(false); }
   /** once a frame: a talk has buttons too (Log, Skip, what he answers). After it the mouse looks again, if it did before */
   talking(on: boolean): void { if (on && !this.talks && document.pointerLockElement) { this.talks = true; this.lets(); } else if (!on && this.talks) { this.talks = false; if (!this.over && !this.menu) this.input.lock(); } }
   /** `held`: the mouse looks again at once. Not after Escape, with which the browser would take it back. (One press of it gives the mouse back,
    *  which opens the pause, and may be heard as a key as well) */
   readonly resume = (held = true): void => {
-    if (!this.menu || performance.now() - this.free < 300) return; this.menu.shut(); this.menu = null; this.says(false); this.quiet(false);
+    if (!this.menu || performance.now() - this.free < 300) return; this.uncover(); this.menu.shut(); this.menu = null; this.says(false); this.quiet(false);
     // (the button that chose "Go on" may still be down: known before the game listens again, so he does not jump, cut or look away)
     const { input } = this; input.update(input.now); input.letGo(); if (this.over) return; input.blocked = false; if (held) input.lock();
   };
