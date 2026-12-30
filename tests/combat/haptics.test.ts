@@ -1,0 +1,49 @@
+import { afterEach, expect, test, vi } from 'vitest';
+import type { Footfall } from '../../src/audio/body-sounds';
+import { impacts } from '../../src/combat/haptics';
+import { ring } from './ring';
+
+afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+const step: Footfall = { pos: { x: 0, y: 0, z: 0 }, speed: 0, facing: 0, side: 'L', landing: true, surface: 'metal', wet: false, strength: 1 };
+
+test('a hard drop has weight, metal rings more than dirt and a step never buzzes', async () => {
+  const { fight } = await ring({ level: 3, seed: 4 });
+  const playEffect = vi.fn(async (_type: string, _effect: GamepadEffectParameters) => 'complete');
+  vi.stubGlobal('navigator', { getGamepads: () => [null, { connected: true, vibrationActuator: { playEffect } }] });
+  const hand = { device: 'gamepad' as const, blocked: false, vibration: .5 };
+  const land = impacts(fight, hand);
+  vi.spyOn(performance, 'now').mockReturnValueOnce(10).mockReturnValueOnce(500).mockReturnValue(1000);
+  land(step); land({ ...step, surface: 'dirt' }); land({ ...step, strength: .7 });
+  const [iron, dirt, soft] = playEffect.mock.calls;
+  expect(iron![0]).toBe('dual-rumble');
+  expect(iron![1].weakMagnitude).toBeGreaterThan(dirt![1].weakMagnitude!);
+  expect(iron![1].strongMagnitude).toBeGreaterThan(soft![1].strongMagnitude!);
+  expect(iron![1].strongMagnitude).toBeLessThanOrEqual(.5);
+  land({ ...step, landing: false });
+  hand.blocked = true; land(step);
+  hand.blocked = false; hand.vibration = 0; land(step);
+  expect(playEffect).toHaveBeenCalledTimes(3);
+});
+
+test('a knockdown cuts through a glancing hit but multiple contacts never buzz over it', async () => {
+  const { fight } = await ring({ level: 3, seed: 1 });
+  const vibrate = vi.fn();
+  vi.stubGlobal('navigator', { vibrate });
+  impacts(fight, { device: 'touch', blocked: false, vibration: 1 });
+  vi.spyOn(performance, 'now').mockReturnValue(100);
+  fight.emit({ type: 'clang' });
+  fight.emit({ type: 'scathed', how: 'down', what: 'steam', amount: 25, hp: 75, dx: 1, dz: 0 });
+  fight.emit({ type: 'clang' });
+  expect(vibrate).toHaveBeenCalledTimes(2);
+  expect(vibrate.mock.calls[1]![0][0]).toBeGreaterThan(vibrate.mock.calls[0]![0][0]);
+});
+
+test('a controller that disappears during a hit cannot interrupt the fight', async () => {
+  const { fight } = await ring({ level: 3, seed: 5 });
+  const playEffect = vi.fn(async () => { throw new Error('lost'); });
+  vi.stubGlobal('navigator', { getGamepads: () => [{ connected: true, vibrationActuator: { playEffect } }] });
+  impacts(fight, { device: 'gamepad', blocked: false, vibration: 1 });
+  fight.emit({ type: 'clang' });
+  expect(playEffect).toHaveBeenCalledOnce();
+});

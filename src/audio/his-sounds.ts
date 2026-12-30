@@ -12,6 +12,11 @@ export class HisSounds<A extends Heard = AudioEngine> {
   private readonly body: BodySounds;
   /** Called for the street even while the mixer is muted or locked. */
   onStep?: (event: Footfall) => void;
+  onLanding?: (event: Footfall) => void;
+  private readonly contact = (event: Footfall): void => {
+    this.onStep?.(event);
+    if (event.landing) this.onLanding?.(event);
+  };
   /** `rains`: does rain fall on this spot? */
   constructor(hero: Moves, readonly audio: A, rains?: (x: number, y: number, z: number) => boolean) { this.body = new BodySounds(hero, audio, rains); }
   /** in a browser: with an audio engine of its own */
@@ -22,7 +27,7 @@ export class HisSounds<A extends Heard = AudioEngine> {
   /** once a frame, after the lens has moved */
   update(dt: number, { eye, look }: Ear, feet?: FootPlants | null): void {
     this.audio.setListener(eye, { x: -Math.sin(look.yaw), y: 0, z: -Math.cos(look.yaw) });
-    this.body.update(dt, feet, this.onStep);
+    this.body.update(dt, feet, this.contact);
     this.audio.update(dt);
   }
 }

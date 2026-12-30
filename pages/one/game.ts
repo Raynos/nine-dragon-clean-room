@@ -4,6 +4,7 @@ import { bowHands, bowLens, bowMode } from '../../src/bow/play';
 import type { Drill } from '../../src/bow/rail';
 import { SpringCamera } from '../../src/actors/camera';
 import { feel } from '../../src/combat/feel';
+import { impacts } from '../../src/combat/haptics';
 import { Fight } from '../../src/combat/fight';
 import type { FightControls } from '../../src/combat/fighter';
 import { Framing } from '../../src/combat/framing';
@@ -93,6 +94,7 @@ export class OneGame implements PlayedGame {
       const rain = weather();
       return !!rain && rain.now > .15 && !rain.dry({ x, y, z });
     } : undefined);
+    this.sounds.onLanding = impacts(fight, input);
     fightCues(fight, told.audio); this.walk = walks(input);
     this.born = new Set(phys.platforms.keys()); this.was = { ...spawn }; this.feet = { ...spawn }; this.cam.yaw = start.facing + Math.PI;
   }
