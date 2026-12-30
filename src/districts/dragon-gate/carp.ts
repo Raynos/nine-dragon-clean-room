@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
 import { abs, attribute, cameraPosition, clamp, dot, float, instanceIndex, length, mix, normalGeometry, normalize, positionGeometry, sin, smoothstep, step, texture, transformNormalToView, uniform, uv, vec3 } from '../../look/tsl';
-import { Flight, SCHOOL } from './carp-flight';
+import { Flight, type Rig, SCHOOL } from './carp-flight';
 import { paintedCarp } from './carp-ink';
 import { paperBody } from './carp-paper';
 
@@ -68,10 +68,13 @@ export class Carp {
   private readonly burn = uniform(1.61);
   readonly mesh: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial>;
   readonly lamp = new THREE.Vector3();
+  /** Positions and axes of all nine paper emitters, updated in place. */
+  readonly lights: readonly Rig[];
   get leader() { return this.rig.rig(0); }
   scatter(): void { this.rig.scatter(); }
   constructor(phone: boolean, from = 0) {
     this.rig = new Flight(from);
+    this.lights = Array.from({ length: SCHOOL }, (_, i) => this.rig.rig(i));
     const geometry = paperBody(phone);
     const stream = this.buffer;
     stream.setUsage(THREE.DynamicDrawUsage);

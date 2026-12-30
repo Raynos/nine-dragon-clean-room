@@ -13,6 +13,7 @@ import armUrl from './arm.webp';
 import { brocade } from './brocade';
 import { greyHair } from './grey-hair';
 import { ClothGPU } from './cloth';
+import { fabricAt } from './cloth-light';
 import { FaceMaterial } from '../faces/own';
 
 //                    cloth  wool  leather straw metal skin  eye   hair  sole  glow  face  polished leather, matt shell, silk
@@ -50,6 +51,10 @@ const DARK = new THREE.Color(0, 0, 0);
  * every mesh drawn (`mesh.userData.lit`, a Color; Hero.lit sets it), so it works for bodies that share one material too.
  */
 const LIT = uniform(new THREE.Color(0, 0, 0)).onObjectUpdate(({ object }) => (object?.userData.lit as THREE.Color | undefined) ?? DARK);
+// The canopy is a metre above the scarf and can be lit from below as a
+// lantern crosses between them. Both surfaces share the courier material.
+const PAPER = uniform(new THREE.Vector3()).onObjectUpdate(({ scene, object }) => fabricAt(scene, object?.name === 'umbrella').light);
+const INCIDENT = uniform(new THREE.Vector4()).onObjectUpdate(({ scene, object }) => fabricAt(scene, object?.name === 'umbrella').axis);
 /**
  * What somebody wears that shines by itself (material `glow`: a visor, a band of light) shines in its own colour, steadily;
  * and this much harder when it flares, 0 to 1 (`mesh.userData.neon`, { value }; Hero.neon). Asked for per mesh, as LIT is.
@@ -367,7 +372,14 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
     const trim = base.mul(bounce).mul(wet.mul(0.37).add(0.72)).mul(blotch.mul(0.37).add(0.79));
     const strip = mix(vec3(0.78, 0.5, 0.28), vec3(0.62, 0.78, 1), sky).mul(shop.mul(0.56).add(0.061))
       .mul(shine).mul(rain.mul(0.65).add(0.66));
-    m.emissiveNode = (m.emissiveNode as any).add(trim.add(strip).mul(exposed).mul(cavity).mul(here));
+    // Broad reflected paper light on the weave and a little transmission
+    // through the back. Preserve the dye in shadow and pick up a narrow
+    // wet sheen on the side facing the lanterns.
+    const facing = dot(Nw, INCIDENT.xyz), front = facing.max(0);
+    const weave = base.mul(.74).add(.022).mul(front.mul(.81).add(facing.negate().max(0).mul(.17)).add(.23));
+    const film = front.mul(turn.mul(turn).mul(.079).add(.018)).mul(wet.mul(.65).add(.55));
+    const spill = PAPER.mul(weave.add(film)).mul(isCloth.max(INCIDENT.w));
+    m.emissiveNode = (m.emissiveNode as any).add(trim.add(strip).add(spill).mul(exposed).mul(cavity).mul(here));
   }
   if (o.face) {
     // Reflection of a high window and small warm counter-light on the cornea.

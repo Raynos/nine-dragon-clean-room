@@ -11,6 +11,7 @@ import { insides } from './rooms-open';
 import { artThings } from './art';
 import { card } from './card';
 import { Carp } from './carp';
+import { ClothLight } from '../../hero/cloth-light';
 import { WishLights } from './wish-lights';
 import { Festival } from './wish-sounds';
 import { SquareDay } from './day-look';
@@ -56,7 +57,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   lamps.push({ at: [-3, 252, 110], colour: [1, .245, .065], power: 164, reach: 10, kind: 'lamp' });
   const banks = lamps.length;
   for (const _ of wishes.points) lamps.push({ at: [1, 237, 114], colour: [1, .303, .083], power: 51, reach: 12, kind: 'lamp' });
-  let hero: (() => Vec) | undefined, sounds: Festival | undefined;
+  let hero: (() => Vec) | undefined, sounds: Festival | undefined, spill: ClothLight | undefined;
   return { ...drawn, lamps,
     ground: { ...drawn.ground, softs: marketNets() },
     carries(hands) {
@@ -72,6 +73,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     begin(game) {
       comes ??= aloft(up);
       hero = () => game.hero.pos;
+      const source = spill = new ClothLight(game.scene, game.fight.phys);
       const festival = sounds = new Festival((id, at) => game.sound(id, at));
       const lower = onShow(game.scene, {
         get lamp() {
@@ -94,7 +96,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
         },
-        draw() { dance.draw(); }, stop() { hero = sounds = undefined; lower(); dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { hero = sounds = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
@@ -104,8 +106,10 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       const at = hero?.();
       school.advance(dt, at, covered);
       wishes.advance(dt, at, school.leader, covered);
+      if (at && !covered) spill?.draw(dt, at, school.lights, wishes.flow.running ? wishes.flow.all : []);
+      else spill?.cover();
       if (!covered) sounds?.draw(dt, eye, school.lamp, wishes.flow);
     },
-    end() { school.dispose(); wishes.dispose(); },
+    end() { spill?.end(); school.dispose(); wishes.dispose(); },
   };
 };
