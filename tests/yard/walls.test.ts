@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { BodySounds } from '../../src/audio/body-sounds';
 import { Fight } from '../../src/combat/fight';
 import { panelStop } from '../../src/districts/dragon-gate/eaves';
 import { GridNav } from '../../src/foes/nav';
@@ -30,6 +31,34 @@ async function course(height: number, x: number, z: number, support: 'wall' | 'e
   draw();
   return { h, hero, drawn, tick(ticks = 1) { for (let i = 0; i < ticks; i++) h.tick(); draw(ticks); } };
 }
+
+it.each([1,2,3])('holds his boots against a blocked rail until the first unblocked step (%i ticks)', async ticks => {
+  const { h, hero, drawn, tick } = await course(1.05,0,-2);
+  try {
+    let calls = 0;
+    const sound = new BodySounds(hero, { play() {}, loop() {} });
+    const advance = () => {
+      tick(ticks);
+      sound.update(ticks*M.tick, drawn.body.anim.feet, () => ++calls);
+    };
+    h.stick(0,-1);
+    for (let i=0; i<90; i+=ticks) advance();
+    const z = hero.pos.z;
+    calls = 0;
+    for (let i=0; i<120; i+=ticks) advance();
+    expect(hero.pos.z).toBeCloseTo(z,3);
+    // The controller retains some speed so that a glance can turn into
+    // a slide. It entered this case at 0.52 m/s for over two seconds.
+    expect(Math.abs(hero.vel.z)).toBeGreaterThan(.4);
+    expect(calls).toBe(0);
+    expect(drawn.st.vel.z).toBe(0);
+    h.stick(1,0);
+    advance();
+    expect(drawn.st.vel.x).toBeGreaterThan(.4);
+    for (let i=0; i<45; i+=ticks) advance();
+    expect(calls).toBeGreaterThan(0);
+  } finally { h.place.phys.world.free(); }
+});
 
 it.each(['wall', 'eave', 'half'] as const)('hangs from the actual support beneath a %s, one boot at a time', async support => {
   const { h, hero, drawn, tick } = await course(3, 0, -3.6, support);

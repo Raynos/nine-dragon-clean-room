@@ -66,6 +66,7 @@ class Footing {
 export class HeroBody {
   readonly body: Hero;
   private readonly footing = new Footing();
+  private blocked = 0;
   private readonly air = { x: 0, y: 0, z: 0 };
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: true };
   private hurt = Infinity; private from = 0; private power = 0; private wards = 0; private lain = 0;
@@ -91,10 +92,16 @@ export class HeroBody {
   draw(dt: number, feet: Vec, deck: Deck | null = null, k = 1): void {
     const { st, fight } = this, { hero: h, fighter } = fight, a = fighter.act;
     this.hurt += dt; this.wards = fighter.parrying > 0 ? this.wards + dt : 0; this.lain = fighter.down ? this.lain + dt : 0;
+    // The controller keeps some speed into a wall to permit a sliding
+    // turn. Give him time for a last step, then let the boots stand.
+    // A deck carries him in its own frame, already handled by Footing.
+    if (dt > 0) this.blocked = !deck && !a && h.grounded && h.st === 'move'
+      && Math.hypot(feet.x-st.pos.x, feet.z-st.pos.z) < dt*.1 ? this.blocked + dt : 0;
     st.pos.x = feet.x; st.pos.y = feet.y - M.bodySkin; st.pos.z = feet.z; // (a body rides its skin's width over the floor; its soles do not)
     this.footing.step(this.body, h.grounded ? deck : null, st.pos, k);
     const wet = h.grounded ? (h as { wade?: number }).wade ?? 1 : 1; // (in water he strides as far as he gets; only move/climber.ts knows water)
     st.facing = h.facing; st.vel.x = h.vel.x * wet; st.vel.y = h.vel.y; st.vel.z = h.vel.z * wet; st.grounded = h.grounded; st.sprinting = h.sprinting; st.hookTarget = h.zip?.a ?? h.hook ?? null;
+    if (this.blocked >= .07) st.vel.x = st.vel.z = 0;
     st.wind = h.st === 'glide' || h.st === 'dive' ? draftAt(feet, h.place.rising(feet), this.air) : null;
     // beaten he sinks to a knee and stays down; floored by a blow he lies the way it threw him, and is up again when his time on the ground ends
     const floored = fighter.down ? null : fighter.floored;
