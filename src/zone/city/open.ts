@@ -29,7 +29,7 @@ import { StairBodies } from './stair-bodies';
 import { Pools } from './pools';
 import { Shower } from './shower';
 import { StreetHour } from './street-hour';
-import { Dress } from './dress';
+import { Dress, districtShade } from './dress';
 import { Soles } from '../../look/light/soles';
 import { Contact } from '../../yard/contact';
 import { closed, shuts } from './edge';
@@ -104,7 +104,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
         dress.air.hours.set(sky.now, dress.air.storm.now);
         if (day.now !== sky.plain) day.set(sky.plain);
       }
-      dress.film = !!light.film; dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); ground.painted?.draw(camera.position, dt); bodies.draw(camera.position); soles.frame(scene, camera.position); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; moving?.draw(camera, feet, dt, { wind: dress.air.storm.now.wind, blows: blowing(dress.air.storm.now), station: [away(camera.position, STATION.box), there(STATION.id), there('kitchen-line')], power: dress.air.power.here(camera.position) }); day.dressed = [...dress.all.values()].some((q) => typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
+      dress.film = !!light.film; dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); ground.painted?.draw(camera.position, dt); bodies.draw(camera.position); soles.frame(scene, camera.position); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; moving?.draw(camera, feet, dt, { wind: dress.air.storm.now.wind, blows: blowing(dress.air.storm.now), station: [away(camera.position, STATION.box), there(STATION.id), there('kitchen-line')], power: dress.air.power.here(camera.position) }); day.dressed = districtShade(feet, dress.all.values(), game); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
     stop() { stopped = true; moving?.dispose(); looksThrough(null); behind.dispose(); forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); bodies.end(); scene.remove(soles.mesh); soles.dispose(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };
   looksThrough(camera); const parts: PlaceParts = { ground: { solids: [], catches: built.catches }, solids: [], lamps: [], marks, states: { show: (name, how) => dress.show(name, how) }, box: { min: { x: -250, y: 0, z: -250 }, max: { x: 250, y: 500, z: 250 } } };

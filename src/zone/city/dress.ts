@@ -116,6 +116,15 @@ const lotsOf = (things: readonly THREE.Object3D[]): Lot[] => { const all: Lot[] 
  *  were taken for people, and with the light that people got then The Well's wet paving turned pale, or not, by whether its shader was made before or after */
 export const comesIn = (o: THREE.Object3D, m: THREE.Material): boolean => !!(o as THREE.SkinnedMesh).isSkinnedMesh || !(m as THREE.Material & { lightsNode?: unknown }).lightsNode;
 
+/** The district sun shades the walking surface. Only the background uses the plain city's shadow map. */
+export function districtShade(feet: Vec, active: Iterable<{ card: Pick<Card, 'number' | 'box'> } | string>, game: Pick<Game, 'moves' | 'aboard'> | null): boolean {
+  // Cars and passengers keep the district lamps outside its bounds (greets).
+  // Some missions also set aboard to suspend a boundary check on foot.
+  if (game?.moves && game.aboard?.()) return true;
+  for (const q of active) if (typeof q !== 'string' && q.card.number > 0 && away(feet, q.card.box) === 0) return true;
+  return false;
+}
+
 /** Drawing.draw submits the city before town.draw poses the next crowd. Hold a
  * posed matrix until submission. No pose since the last submit means no hand. */
 export function followMover(v: Mover, set: (matrix: THREE.Matrix4) => void, own: { dispose(): void }[]): (t: number) => void {
