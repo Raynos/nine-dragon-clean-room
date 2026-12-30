@@ -625,6 +625,15 @@ export class Fighter {
       const height = p.y + (back ? 1.33-.13*width : 1-.26*width);
       const dx = (nx*across-side*nz*fore)/radius, dz = (nz*across+side*nx*fore)/radius;
       const edge = phys.cast(p.x,height,p.z,dx,0,dz,radius+.08);
+      // At the end of a narrow passage the leading sweep reaches
+      // the wall in front before it could reach the side. Let ahead()
+      // seat the tip there. A low rail or a short side post still
+      // takes the strike if the way down the middle stays clear.
+      if (edge && edge.collider !== hit.collider && edge.t < radius) {
+        // Two rays on the same face can hit separate collider cells.
+        const board = phys.cast(p.x,y,p.z,-z,0,x,fore);
+        if (board && board.nx*z-board.nz*x>.5) return;
+      }
       if (edge && edge.collider === hit.collider) {
         hit = edge;
         at.x=p.x+dx*edge.t; at.y=height; at.z=p.z+dz*edge.t;

@@ -494,6 +494,9 @@ export class Solver {
     // Only a head-on stop should roll the point back above the wrist.
     const low = room.touch ? _d.y<grip.y : !room.lifted && from.y<0 && (z>from.z-1e-5 || (past>0 && grip.z+blade*from.z<front));
     const y = Math.sqrt(Math.max(0,1-z*z-x*x)) * (low ? -1 : 1);
+    // A side jamb can push the hilt back in after the reach solve.
+    // Lift or lower the wrist on that same sphere around the point.
+    if (room.touch) grip.y = _d.y-reach*y;
     want.setFromUnitVectors(from,_b.set(x,y,z).normalize()).multiply(wq[h]);
     to.copy(this.gripAt.R).applyQuaternion(want).negate().add(grip);
     to.z = Math.min(to.z,front-.057);

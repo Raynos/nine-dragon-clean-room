@@ -164,6 +164,28 @@ describe('melee', () => {
     } finally { r.fight.phys.world.free(); }
   });
 
+  it.each([false,true])('a side wall cannot take a cut through a nearer door (eye level %s)', async eyes => {
+    // At the end of a 1.14 m vestibule, the shoulder ray sees the wall
+    // beside him. The actual sweep is intercepted by the leaf in front.
+    const r = await ring({ boxes:[
+      { ...box(-.79,51.3,0,.1,1.3,1.2), floor:'tile' },
+      { ...box(.55,51.3,0,.1,1.3,1.2), floor:'tile' },
+      { ...box(-.12,51.3,-.45,.57,1.3,.1), floor:'wood' },
+    ] });
+    try {
+      r.fighter.eyeLevel = eyes;
+      r.hand.tap('attack');
+      r.run(.18);
+      expect(r.fighter.act?.arc).toBe(RULES.elbowArc);
+      expect(r.of('clang')).toHaveLength(1);
+      const hit = r.of('clang')[0].wall!;
+      expect(hit.floor).toBe('wood');
+      expect(hit.at.z).toBeCloseTo(-.35,3);
+      expect(Math.abs(hit.at.x)).toBeLessThan(.27);
+      expect(hit.normal.z).toBeGreaterThan(.98);
+    } finally { r.fight.phys.world.free(); }
+  });
+
   it('at eye level a free cut follows the view while his feet take the same sidestep', async () => {
     const step = async (eyes:boolean) => {
       const r = await ring({ level:5 });

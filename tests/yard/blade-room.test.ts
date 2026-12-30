@@ -99,8 +99,10 @@ it.each([
 
 // Eye-level cuts used to put both splinters above the top of a
 // landscape phone. Check the actual first rendered blade and its ray.
-it.each([-.24,.24])('sets a close free cut under the eye at pitch %d', async pitch => {
-  const r = await ring({ level:5, boxes:[{ ...box(0,52,-.45,6,2,.1), floor:'wood' }] });
+it.each([[-.24,false],[.24,false],[-.24,true],[.24,true]] as const)('sets a close free cut under the eye at pitch %d, in a recess %s', async (pitch,recess) => {
+  const boxes = [{ ...box(0,52,-.45,6,2,.1), floor:'wood' as const }];
+  if (recess) for (const x of [-.79,.55]) boxes.push({ ...box(x,52,0,.1,2,1.2), floor:'wood' });
+  const r = await ring({ level:5, boxes });
   try {
     r.fighter.eyeLevel = true; r.look.pitch = pitch;
     const b = new HeroBody(r.fight,'heroPhone');
