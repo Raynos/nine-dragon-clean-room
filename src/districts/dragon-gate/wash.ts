@@ -1,6 +1,8 @@
 import { DynamicDrawUsage, type BufferAttribute, type BufferGeometry } from 'three/webgpu';
 import { clamp, smooth } from '../../core/rng';
+import type { Parted } from '../../look/market/states';
 import type { Passing, Rattle } from './garlands';
+import { DryingLine } from './drying-line';
 
 const DT = 1 / 60;
 const GRAVITY = 9.81;
@@ -29,6 +31,7 @@ export function normals(p: Float32Array, tris: ArrayLike<number>, n: Float32Arra
  * of trousers, take the load. Each stitch has a rest length. Across
  * a shared seam a much weaker tie resists folding back on itself. */
 export class Wash {
+  private readonly wires: DryingLine[];
   private readonly p: Float32Array;
   private readonly last: Float32Array;
   private readonly rest: Float32Array;
@@ -42,13 +45,14 @@ export class Wash {
   private left = 0;
   private hush = 0;
 
-  constructor(readonly g: BufferGeometry) {
+  constructor(readonly g: BufferGeometry, moving?: Parted['parts']) {
     const position = g.getAttribute('position') as BufferAttribute;
     const normal = g.getAttribute('normal') as BufferAttribute;
     position.setUsage(DynamicDrawUsage);
     normal.setUsage(DynamicDrawUsage);
     g.userData.writes = ['position', 'normal'];
     const p = this.p = position.array as Float32Array;
+    this.wires = moving ? DryingLine.of(moving, p.slice()) : [];
     this.last = p.slice(); this.rest = p.slice();
     this.here = new Float32Array(p.length);
     this.initial = new Float32Array(p.length);
@@ -99,6 +103,7 @@ export class Wash {
 
   private step(h?: Passing, hear?: Rattle): void {
     const { p, rest, last, free, breeze, time } = this;
+    for (const wire of this.wires) wire.step(h, rest, p, last, free);
     const breezeX = Math.cos(time * 2.04), breezeZ = Math.sin(time * 2.04);
     const speed = h ? Math.min(26, Math.hypot(h.vel.x, h.vel.y, h.vel.z)) : 0;
     const near = h && h.pos.y < 246 && h.pos.y > 233 && Math.abs(h.pos.x - 1) < 12 && Math.abs(h.pos.z - 114) < 12;

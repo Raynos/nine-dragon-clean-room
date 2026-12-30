@@ -60,7 +60,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     shapesOf(card.id, { phone }), props(), artThings(), Moves.drawn(phone),
     typeof document === 'undefined' ? new Texture() : clothSheet(), comes,
   ]);
-  const wash = new Wash(kept!.shirts!.g);
+  const wash = new Wash(kept!.shirts!.g, kept!.shirts!.parts);
   const shirts = new Mesh(wash.g, clothMaterial(cotton).material);
   shirts.material.positionNode = null;
   shirts.name = 'Dragon Gate, shirts on two lines';

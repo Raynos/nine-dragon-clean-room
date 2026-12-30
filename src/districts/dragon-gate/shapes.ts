@@ -27,7 +27,7 @@ export const SQUARE_SOLIDS = [box((DECK[0] - 9) / 2, FLOOR - .5, 114, (-9 - DECK
   ...[[-9.8, 114, .8, 11.6], [11.8, 114, .8, 11.6], [1, 103.2, 10, .8], [1, 124.8, 10, .8]].map(([cx, cz, hx, hz]) => box(cx!, 239.7, cz!, hx!, 7.5, hz!))];
 
 export const shapes: Shapes = ({ phone }) => {
-  const near = new Shape(), shirts = across(near), panels: CanopyPanel[] = [];
+  const near = new Shape(), shirts = across(), panels: CanopyPanel[] = [];
   const { look, solids, lamps, prints, roofs: kit, hung } = streetShapes(PLAN, (b) => { opening(b); neck(b); edges(b); south(b); houses(b); lives(b); temple(b, near); frontLights(b); gate(b); middle(b); roofs(b); rooms(b); openRooms(b, phone, near); drawBridge(b, EAST); bridgeRest(b); }, panels); paving(look.wet);
   const rails = bridgeRails(EAST).map(({ at, half, turn }) => { const yaw = turn * Math.PI / 180; return { tone: 'wall' as const, x: at[0], y: at[1] + half[1], z: at[2], hx: half[0], hy: half[1], hz: half[2], rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } }; });
   return { look: { ...look, near }, kept: { shirts }, lamps: pools(PLAN, lamps), prints, solids: [...solids, ...SQUARE_SOLIDS, ...openShade()], ground: { solids: [...stops(), ...roofStops(kit), ...roomStops(), ...openStops(), ...propStops(), ...artStops(), ...rails, ...guards(), ...eaves(hung, panels)] } };
