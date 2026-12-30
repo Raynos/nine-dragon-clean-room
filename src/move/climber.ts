@@ -430,7 +430,9 @@ export class Climber extends Mover {
     const now = hands ? this.reach(this.pos, Math.max(0, -v.y * DT)) : null;
     if (c.consume('jump')) {
       if (hands && seen) { this.taking = seen; this.takingT = this.timeTo(N.handLow + this.pos.y - seen.y) / 2; }
-      else if (this.legs && this.airJumps > 0 && !now) { this.airJump(wx, wz, wl); return false; }
+      // Between the automatic catch and the last air jump a dive still
+      // wants its first jump press to open the canopy (tickDive below).
+      else if (this.st !== 'dive' && this.legs && this.airJumps > 0 && !now) { this.airJump(wx, wz, wl); return false; }
       this.asked = N.ledgePress;
     }
     if (!hands) { this.taking = null; return false; }
