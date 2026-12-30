@@ -9,6 +9,9 @@ import { Pose, type Solver } from './pose';
 const SIDES: Side[] = ['L', 'R'];
 const damp = (a: number, b: number, rate: number, dt: number) => a + (b - a) * (1 - Math.exp(-rate * dt));
 const _v = new Vector3(), _w = new Vector3();
+const OVER_EDGE = new Vector3(0, -.35, .94).normalize();
+/** Full arm cycles per metre along a ledge. */
+const CYCLES = 1.3;
 /** how fast each has him, and lets him go (1/s) */
 const IN = { wallrun: 22, hang: 20, mantle: 26, airdash: 30, swim: 7 } as const, OUT = { wallrun: 14, hang: 16, mantle: 14, airdash: 12, swim: 6 } as const;
 type Mode = keyof typeof IN;
@@ -20,7 +23,7 @@ export class CityMoves {
   private wFall = 0;
   private t = 0;
   /** the stride on a wall, the hands along a lip (turns) */
-  private stride = 0; private along = 0;
+  private stride = 0; private along = 0; private travel = 0;
   private side = 0; private up = false;
   private readonly tmp = new Pose();
   private readonly lip = { x: 0, y: 1.9, z: 0.37 };
@@ -57,7 +60,9 @@ export class CityMoves {
       }
       this.held += dt;
       this.swing = (.32 + .12 * this.arriving) * Math.sin(3.7 * this.held) * Math.exp(-1.95 * this.held);
-      this.along += dt * (st.vel.x * cos - st.vel.z * sin) * (m === 'hang' ? 1.3 : 0);
+      const along = m === 'hang' ? st.vel.x * cos - st.vel.z * sin : 0;
+      this.along += dt * along * CYCLES;
+      this.travel = damp(this.travel, Math.min(1, Math.abs(along) / .5), 23, dt);
     } else {
       this.held = 0;
       this.arriving = Math.min(1, Math.hypot(st.vel.x, st.vel.z) / 7);
@@ -120,26 +125,31 @@ export class CityMoves {
   }
 
   /** both hands over a lip */
-  private grab(p: Pose, out: number, shift: number): void {
+  private grab(p: Pose, out: number, travel: number): void {
     const S = this.S, s = this.s, y = Math.min(this.lip.y, 2.02 * s);
     for (const sd of SIDES) {
-      const sx = sd === 'L' ? 1 : -1, h = p.hand(sd), go = Math.max(0, Math.sin((shift + (sd === 'L' ? 0 : 0.5)) * Math.PI * 2));
-      h.pos.set(sx * out * s + (Math.abs(shift) > 1e-4 ? sx * 0.05 * Math.cos((shift + (sd === 'L' ? 0 : 0.5)) * Math.PI * 2) : 0), y - 0.015 * s + 0.05 * go * s, this.lip.z - 0.03 * s);
+      const sx = sd === 'L' ? 1 : -1, h = p.hand(sd);
+      // Slightly overlapping holds. The planted hand goes back exactly
+      // as far as the body has moved, even when he reverses mid-reach.
+      const cycle = this.along + (sd === 'L' ? .27 : .77), u = cycle - Math.floor(cycle);
+      const reach = ss(.54, 1, u), go = 4 * reach * (1 - reach) * travel;
+      const x = (.27 - u + reach) * travel / CYCLES;
+      h.pos.set(sx * out * s + x, y - .015 * s + .085 * go * s, this.lip.z - (.03 + .055 * go) * s);
       // fingers over the edge, palm down
-      S.hold(p, sd, _v.copy(h.pos), _w.set(-sx, 0, 0), new Vector3(0, -0.35, 0.94).normalize());
+      S.hold(p, sd, _v.copy(h.pos), _w.set(-sx, 0, 0), OVER_EDGE);
       h.pole.set(sx * 0.55, -0.6, -0.55); h.curl = 0.62 - 0.4 * go; h.thumb = 0.35; h.spread = 0.12;
     }
   }
 
   /** By the hands. With both boots free, let the hips settle under the grip. */
   private hang(p: Pose): void {
-    const S = this.S, s = this.s, sway = Math.sin(this.t * 1.7) * 0.012, step = Math.sin(this.along * Math.PI * 2);
+    const S = this.S, s = this.s, sway = Math.sin(this.t * 1.7) * 0.012, step = Math.sin(this.along * Math.PI * 2) * this.travel;
     const { L, R } = this.loose, both = L * R, bias = R - L;
     p.hips.set((.03 * step + .03 * bias) * s, (-.02 - .055 * both) * s, (.02 + (.165 + this.swing * .37) * both) * s);
     p.hipsRot.set(-.04 + .1 * both, .09 * bias, sway + .05 * step); p.spine.set(-.05 + .09 * both, 0, 0); p.chest.set(-.07 + .1 * both, -.07 * bias, -.03 * step);
     p.neck.set(-0.12, 0, 0); p.head.set(-0.26, 0.05 * Math.sin(this.t * 0.7), 0); p.shrugL = p.shrugR = 0.42;
     S.trunk(p);
-    this.grab(p, 0.23, this.along);
+    this.grab(p, 0.23, this.travel);
     const wall = this.lip.z - .02 * s - this.rail;
     const swing = this.swing * (.35 + .65 * both);
     this.sole(p, 'L', (.13 + .03 * step) * s, lerp(.3, .117, L) * s, lerp(wall + this.depth.L, (.12 + swing) * s, L), lerp(-.25, .55 + swing, L), .12);

@@ -89,6 +89,37 @@ it('passes the real ledge and progress through the pull-up, freeing both hands a
   expect(drawn.body.anim.swordInHand).toBe(true);
 });
 
+it.each([-1, 1])('locks each palm to a patch of the ledge as he traverses in direction %i', async side => {
+  const { h, hero, drawn, tick } = await course(3, 0, -3.6);
+  try {
+    const lip = findLip(h.place.phys, { x: 0, y: 1, z: -3.6 }, 0, -1, 1, 2.2, .55)!;
+    hero.reviveOn(lip, 100);
+    for (let i = 0; i < 30; i++) tick();
+    const { gripL, gripR } = drawn.body.sockets;
+    const read = (grip: typeof gripL) => grip.matrixWorld.elements.slice(12);
+    const hands = [gripL, gripR].map(grip => ({ grip, prev: read(grip)[0]!, locked: 0, best: 0 }));
+    h.stick(side, 0);
+    for (let i = 0; i < 82; i++) {
+      tick();
+      for (const a of hands) {
+        const [x, y, z] = read(a.grip);
+        a.locked = Math.abs(x - a.prev) < .005 && Math.hypot(y - lip.y, z - lip.z) < .06 ? a.locked + 1 : 0;
+        a.best = Math.max(a.best, a.locked);
+        a.prev = x;
+      }
+    }
+    expect(side * hero.pos.x).toBeGreaterThan(1.8);
+    for (const a of hands) expect(a.best).toBeGreaterThan(9);
+    h.stick(0, 0);
+    for (let i = 0; i < 30; i++) tick();
+    for (const a of hands) {
+      const [x, y, z] = read(a.grip);
+      expect(Math.abs(x - hero.pos.x)).toBeCloseTo(.23, 1);
+      expect(Math.hypot(y - lip.y, z - lip.z)).toBeLessThan(.05);
+    }
+  } finally { h.place.phys.world.free(); }
+});
+
 it.each([-1, 1])('runs along a wall with the correct shoulder toward it (%i)', async side => {
   const { h, hero, drawn, tick } = await course(15, -8 * side, -3.4);
   h.stick(side, -.4); h.pad.press('sprint');
