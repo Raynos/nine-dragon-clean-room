@@ -1,0 +1,46 @@
+import { expect, it } from 'vitest';
+import type { Frame } from '../../src/mmo/hud/aside';
+import type { Box } from '../../src/mmo/hud/city-map';
+import { frameOf, openLabel } from '../../src/mmo/hud/float';
+
+const portrait = (b: Box, occupied: Frame[]) => {
+  const at = openLabel(b,390,844,occupied), f = frameOf(at);
+  expect(f.left).toBeGreaterThan(0);
+  expect(f.right).toBeLessThan(390);
+  expect(f.top).toBeGreaterThan(0);
+  expect(f.bottom).toBeLessThan(844);
+  for (const r of occupied) {
+    expect(f.left>r.right || f.right<r.left || f.top>r.bottom || f.bottom<r.top).toBe(true);
+  }
+  occupied.push(f);
+  return at;
+};
+
+it('keeps the three rooftop hits, the parry and the guard name readable together', () => {
+  // 390 × 844, first turn on the cable car. Two hits and the parry shared
+  // the guard's name while the active target frame was just above it.
+  const busy = [
+    { left:60, right:330, top:210, bottom:247 },
+    { left:150, right:238, top:299, bottom:331 },
+  ];
+  for (const b of [
+    { x:239, foot:341, half:56, high:18 }, { x:205, foot:342, half:25, high:38 },
+    { x:260, foot:339, half:25, high:38 }, { x:212, foot:346, half:25, high:38 },
+  ]) {
+    const at = portrait(b,busy);
+    expect(Math.hypot(at.x-b.x,at.foot-b.foot)).toBeLessThan(105);
+  }
+});
+
+it('keeps the whole value inside both edges and off Jump', () => {
+  const jump = { left:237, right:297, top:644, bottom:704 };
+  for (const x of [1,246,388]) portrait({ x, foot:674, half:33, high:20 },[jump]);
+});
+
+it('uses the nearest gap between the active readouts, without touching a free one', () => {
+  const b = {x:152,foot:320,half:31,high:26};
+  const at = portrait(b,[{left:116,right:202,top:300,bottom:330},{left:85,right:203,top:260,bottom:288}]);
+  expect(at.x).toBe(b.x);
+  expect(at.foot).toBeGreaterThan(330);
+  expect(openLabel(b,390,844,[])).toEqual(b);
+});

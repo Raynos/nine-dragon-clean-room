@@ -9,6 +9,7 @@ import type { Seen } from './hud';
 import type { Box } from './city-map';
 import { teaches, type Learned } from './answers';
 import { aside, besideHim, clearOfTitle, type Beside, type Frame } from './aside';
+import { frameOf, openLabel } from './float';
 import { deed } from '../../ui/icons';
 import { answer, breathless, comesIn, endless, fights, holdsOnce, known, named, pressNow, skull, threat } from './target';
 
@@ -87,12 +88,26 @@ export const underSaid = (x: number, y: number, boxes: readonly { left: number; 
 /** over the head of whoever strikes: what to do against it, in a shape and a colour of its own, and it fills up until the blow lands */
 interface Sign { el: HTMLElement; fill: HTMLElement; /** on glass: the picture that is on the button itself */ glyph: HTMLElement; shows: string; key: HTMLElement; word: HTMLElement; under: HTMLElement }
 const SIGNS = 5;
-interface Number { el: HTMLElement; at: Vec; t: number; dx: number; up: number }
+interface Number {
+  el: HTMLElement; at: Vec; t: number; dx: number; up: number;
+  width: number; height: number; shiftX: number; shiftY: number;
+}
+
+interface Guide {
+  to?: Vec | null; comes?: Vec | null; side?: Vec | null;
+  learned?: Learned | null;
+  key: (does: 'parry' | 'dodge' | 'jump') => string;
+  /** Distance according to the tracker, or null for a straight line. */
+  metres?: readonly [number | null, number | null];
+  /** Show keys for every attack while he is learning. */
+  fresh?: boolean;
+}
 
 export class Over {
   /** Visible destinations in the current picture. Labels use these same coordinates. */
   readonly goals: Box[] = [];
   private readonly controls: Frame[] = [];
+  private readonly occupied: Frame[] = [];
   obstructsName(b: Box): boolean {
     return onControl(b,this.controls) || this.covered(b.x,b.foot,b.half,b.high) || this.said.some(r =>
       b.foot-b.high < r.bottom && b.foot > r.top && b.x+b.half > r.left && b.x-b.half < r.right);
@@ -106,7 +121,8 @@ export class Over {
 
   number(at: Vec, text: string, cls: string): void {
     if (this.numbers.length > 22) this.gone(this.numbers.shift()!); const el = this.free.pop() ?? h('b'); el.className = `mmo-number ${cls}`; el.textContent = text; this.side = -this.side;
-    this.root.append(el); this.numbers.push({ el, at: { ...at }, t: 0, dx: this.side * (10 + Math.random() * 22), up: 46 + Math.random() * 16 });
+    this.root.append(el); this.numbers.push({ el, at: { ...at }, t: 0, dx: this.side * (10 + Math.random() * 22), up: 46 + Math.random() * 16,
+      width:0, height:0, shiftX:0, shiftY:0 });
   }
   hears(e: FightEvent, g: Seen): void {
     if (e.type === 'parry' && holdsOnce(g.fight) && this.holds()) this.used = true;
@@ -130,7 +146,7 @@ export class Over {
     const ex = cx + dx * k, ey = offThumbs(ex, cy + dy * k, w, h, settings.left); return { ...(w > h && h < 500 ? besideTasks(ex, ey, this.tasks) : clearOf(ex, ey, h, this.tasks)), out: true, turn: Math.atan2(dx, -dy) };
   }
   /** `to`: where he has to go; `comes`: where the next ones come from, before they are there; `learned`: what he knows of the bosses' blows; `key`: what he presses for it, '' on glass */
-  points(g: Seen, to: Vec | null, comes: Vec | null, side: Vec | null = null, learned: Learned | null = null, key: (does: 'parry' | 'dodge' | 'jump') => string = () => '', /** m the tracker tells for the one and for the other; null: straight there */ metres: readonly [number | null, number | null] = [null, null], /** he is new: the key stands on every sign, not only on a boss's */ fresh = false): void {
+  private points(g: Seen, { to, comes, side, learned=null, key, metres=[null,null], fresh=false }: Guide): void {
     const { hero, fight } = g, far = (p: Vec): number => Math.hypot(p.x - hero.pos.x, p.y - hero.pos.y, p.z - hero.pos.z), men = fight.foes.filter((f) => f.awake && fights(f) && known(f)).sort((a, b) => Number(!!b.act) - Number(!!a.act) || far(a.pos) - far(b.pos)), all: { x: number; y: number; turn: number; out: boolean; cls: string; text: string }[] = [];
     this.goals.length = 0;
     const add = (at: Vec, cls: string, always: boolean, m: number | null = null): void => {
@@ -146,7 +162,9 @@ export class Over {
         if (this.controls.length) s.y += aboveControls(pointerBox(s.x,s.y,text,innerWidth),this.controls,b=>this.obstructsName(b));
       } else if (s.out) s.y = underSaid(s.x, s.y, this.said);
       if ((!s.out && !always) || all.length >= POINTERS || all.some((o) => Math.hypot(o.x - s.x, o.y - s.y) < 46)) return;
-      if (cls.startsWith('goal')) this.goals.push(pointerBox(s.x,s.y,text,innerWidth));
+      const box = pointerBox(s.x,s.y,text,innerWidth);
+      if (cls.startsWith('goal')) this.goals.push(box);
+      if (this.numbers.length) this.occupied.push(frameOf(box));
       all.push({ ...s, cls: `${cls}${s.out ? '' : ' in'}`, text });
     };
     // (whoever strikes comes before everything else, the soonest first. One who only spars with another is `over` from the start)
@@ -177,6 +195,7 @@ export class Over {
       for (const r of this.frames) if (y - tall < r.bottom && y > r.top && x + wide / 2 > r.left && x - wide / 2 < r.right) { if (r.top > innerHeight * 0.5) { y = r.top - 6; continue; } y = r.bottom + tall + 6; /* (nor on his own name, which stands there already) */ if (!s.out && y > top) y = Math.max(y, top + 38 + tall); }
       if ((named(f) || f.rank === 'elite') && !s.out && Math.min(w, innerHeight) < 500) { const px = (at: Vec, up: number) => this.find(g, { x: at.x, y: at.y + up, z: at.z }), half = (at: Vec, tall: number): number => Math.min(60, Math.max(14, (px(at, 0.1).y - px(at, tall).y) * 0.2)), h = f.kind.height; const to = besideHim({ x: s.x, shoulder: px(f.pos, h * 0.8).y, knees: px(f.pos, h * 0.42).y, half: half(f.pos, h) }, { x: px(g.hero.pos, 1.2).x, half: half(g.hero.pos, 1.75) }, wide, tall, w, this.beside.get(f.act!) ?? null); this.beside.set(f.act!, to.at); ({ x, y } = to); down = true; }
       for (let n = 0; n < 6 && taken.some((o) => Math.abs(o.x - x) < (wide + o.wide) / 2 && y > o.y - o.tall && y - tall < o.y); n++) y += down ? tall : -tall; taken.push({ x, y, wide, tall });
+      if (this.numbers.length) this.occupied.push({left:x-wide/2,right:x+wide/2,top:y-tall,bottom:y});
       let sign = this.signs[i++]; if (!sign) { const fill = h('i'), glyph = h('em'), key = h('kbd'), word = h('span'), under = h('small'), el = h('div', '', h('b', '', fill), h('div', '', glyph, key, word), under); this.front.append(el); this.signs.push((sign = { el, fill, glyph, shows: '', key, word, under })); }
       const k = comesIn(g.fight, f), soon = pressNow(g.fight, f), cls = `mmo-warn ${says[0]}${full ? ' boss' : ''}${short ? ' short' : again ? ' again' : soon ? ' now' : ''}`; sign.el.hidden = false; if (sign.el.className !== cls) sign.el.className = cls; say(sign.word, word); say(sign.key, cap); say(sign.under, under); if (sign.shows !== shows) { sign.shows = shows; sign.glyph.innerHTML = shows ? deed(shows as 'parry' | 'dodge' | 'jump') : ''; } put(sign.fill, 'transform', `scaleY(${k.toFixed(3)})`); sign.el.style.transform = `translate(-50%, -100%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
     }
@@ -199,7 +218,7 @@ export class Over {
     for (const e of hints) if (!e.hasAttribute('hidden')) all.push(e); for (const list of [casts, says]) for (const e of list) if (e.classList.contains('on')) all.push(e); if (count && !count.hasAttribute('hidden')) all.push(count); return all;
   }
   /** `under`: what lies on top of the picture and has to be read, such as the frame of whom he fights. No name stands on it or behind it, nor on a prompt */
-  draw(dt: number, g: Seen, under: readonly HTMLElement[] = []): void {
+  draw(dt: number, g: Seen, under: readonly HTMLElement[] = [], guide?: Guide): void {
     // (at once when a frame or a prompt comes, or says something else: it is often there for a moment only. The strip under the big bar, with a boss's blow on it, is one of them, and so is what is said)
     this.dt = dt; const asks = this.asks(), is = `${innerWidth}x${innerHeight}|${under.filter((e) => !e.hidden).length}|${asks.map((e) => e.textContent).join('|')}`;
     if ((this.framed -= dt) <= 0 || is !== this.asked) {
@@ -220,6 +239,17 @@ export class Over {
       this.said = [...document.querySelectorAll('.caption.on, .hint-box:not([hidden]), .mmo-log .reply')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
       this.frames = [...[...under, ...asks, /* ("Travel stop" stood half under the button that lets him fly) */ ...document.querySelectorAll('#fly, .mmo-menu')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0), /* (on a phone held across the goals' box stands outside the round map's frame: a sign's name lay behind it) */ ...(this.tasks ? [this.tasks] : [])];
     }
+    // Measure new values together, before the plate transforms change.
+    // The same text and type size stay in place throughout each rise.
+    const occupied = this.occupied;
+    occupied.length = 0;
+    if (this.numbers.length) {
+      occupied.push(...this.frames,...this.said,...this.controls);
+      for (const n of this.numbers) if (!n.width) {
+        n.width = n.el.offsetWidth || 0;
+        n.height = n.el.offsetHeight || 0;
+      }
+    }
     // (as the camera stands now, not as it stood in the last picture)
     g.camera.updateMatrixWorld();
     const { camera, fight, hero } = g, w = innerWidth, height = innerHeight, v = this.v, at = (x: number, y: number, z: number): boolean => { v.set(x, y, z).project(camera); v.x = (v.x * 0.5 + 0.5) * w; v.y = (0.5 - v.y * 0.5) * height; return v.z < 1 && v.z > -1; };
@@ -239,12 +269,25 @@ export class Over {
       let up = 0; if (p.seen) { const wide = (p.big ? 122 : 62) * near, tall = (p.big ? 33 : 22) * near; for (let i = 0; i < 16 && taken.some((o) => Math.abs(o.x - v.x) < (o.w + wide) / 2 && v.y - up > o.y - o.h && v.y - up - tall < o.y); i++) up += 6; taken.push({ x: v.x, y: v.y - up, w: wide, h: tall }); } p.lift += (up - p.lift) * Math.min(1, dt * 9);
       if (this.covered(v.x, v.y - p.lift, (p.big ? 61 : 31) * near, 34 * near)) { p.el.hidden = true; continue; }
       if (p.seen) p.top = v.y - p.lift - (p.big ? 33 : 22) * near;
+      if (p.seen && this.numbers.length) {
+        const half = (p.big ? 61 : 31)*near;
+        occupied.push({left:v.x-half,right:v.x+half,top:p.top,bottom:v.y-p.lift});
+      }
       p.el.style.transform = `translate(-50%, -100%) translate(${v.x.toFixed(1)}px, ${(v.y - p.lift).toFixed(1)}px) scale(${near.toFixed(2)})`; put(p.hp, 'transform', `scaleX(${Math.max(0, f.hp / f.maxHp).toFixed(3)})`); put(p.stagger, 'transform', `scaleX(${f.stagger.toFixed(3)})`);
     }
+    // The player's response to an incoming blow takes priority over damage.
+    if (guide) this.points(g,guide);
+    const returnToArc = Math.exp(-dt*12);
     for (const n of [...this.numbers]) {
       if ((n.t += dt) >= FLIES || !at(n.at.x, n.at.y, n.at.z)) { if (n.t >= FLIES) { this.gone(n); this.numbers.splice(this.numbers.indexOf(n), 1); } else n.el.style.opacity = '0'; continue; }
       const k = n.t / FLIES, out = 1 - (1 - k) ** 3, pop = k < 0.12 ? 0.6 + 5 * k : Math.max(1, 1.2 - (k - 0.12) * 1.4);
-      const x = v.x + n.dx * out, y = underSaid(x, v.y - n.up * out, this.said);
+      const cx = v.x + n.dx*out, cy = underSaid(cx,v.y-n.up*out,this.said);
+      const size = k<0.12 ? 1.2 : pop, half = n.width*size/2, high = n.height*size;
+      if (cx+half<0 || cx-half>w || cy+high/2<0 || cy-high/2>height) { n.el.style.opacity = '0'; continue; }
+      const box = openLabel({x:cx+n.shiftX*returnToArc,foot:cy+high/2+n.shiftY*returnToArc,half,high},w,height,occupied);
+      const x = box.x, y = box.foot-high/2;
+      n.shiftX = x-cx; n.shiftY = y-cy;
+      occupied.push(frameOf(box));
       n.el.style.opacity = String(k < 0.6 ? 1 : (1 - k) / 0.4); n.el.style.transform = `translate(-50%, -50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${pop.toFixed(2)})`;
     }
   }

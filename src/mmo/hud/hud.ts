@@ -129,9 +129,10 @@ export class Hud {
       this.meters(dt, g); this.drawBar(g, now);
       this.root.classList.remove('resting', 'full', 'reading');
       this.target.draw(dt, g.fight, g.hero.pos);
-      this.over.draw(dt, g, [this.target.root, this.frame]);
-      this.over.points(g, null, null, null, null, does => this.input.device === 'touch' ? '' :
-        press(does, this.input.device, settings.keys).caps.map(c => SHORT[c] ?? c).join('+'));
+      this.over.draw(dt,g,[this.target.root,this.frame],{
+        key: does => this.input.device === 'touch' ? '' :
+          press(does,this.input.device,settings.keys).caps.map(c => SHORT[c] ?? c).join('+')
+      });
       this.lays(dt); return;
     }
     if (logs) { this.map.shut(); this.quests.turn(true); } if (this.mmo.shop && !this.shop.on) { this.map.shut(); this.shop.turn(true); } if (maps) this.map.turn(); if (this.mmo.trip) { this.mmo.trip = false; if (this.mmo.city) this.map.trip(); } if (bags) { this.map.shut(); this.bag.turn(true); }
@@ -146,8 +147,14 @@ export class Hud {
     this.root.classList.toggle('resting', safe >= NOTICE_SECONDS && this.clock - this.lastAction >= NOTICE_SECONDS);
     this.root.classList.toggle('reading', this.reading);
     this.root.classList.toggle('full', !metersNeeded(safe, f.hp, f.maxHp, hero.stamina, M.staminaMax, this.over.winded, settings.meters));
-    /* (the round map is drawn anew in every second picture) */ this.unseen += dt; if (this.odd = !this.odd) { this.compass.draw(this.unseen, g, now.to, now.comes, now.todo, now.only, now.share ?? null); this.unseen = 0; } this.over.draw(dt, g, [this.target.root, this.compass.root, this.frame, ...(this.toast.classList.contains('on') ? [this.toast] : [])]);
-    this.over.points(g, this.mmo.shows(now.to, hero.pos), now.comes ?? null, this.mmo.shows(followed(this.mmo)?.at ?? null, hero.pos), this.learned, (does) => (this.input.device === 'touch' ? '' : press(does, this.input.device, settings.keys).caps.map((c) => SHORT[c] ?? c).join('+')), [now.to, followed(this.mmo)?.at ?? null].map((at) => (at && !(g.cam.aloft && this.mmo.road(at)) ? this.mmo.metres(at, hero.pos) : null)) as [number | null, number | null], this.mmo.level < SURE);
+    /* (the round map is drawn anew in every second picture) */ this.unseen += dt; if (this.odd = !this.odd) { this.compass.draw(this.unseen, g, now.to, now.comes, now.todo, now.only, now.share ?? null); this.unseen = 0; }
+    const side = followed(this.mmo)?.at ?? null;
+    this.over.draw(dt,g,[this.target.root,this.compass.root,this.frame,...(this.toast.classList.contains('on') ? [this.toast] : [])],{
+      to:this.mmo.shows(now.to,hero.pos), comes:now.comes ?? null, side:this.mmo.shows(side,hero.pos), learned:this.learned,
+      key:does => this.input.device === 'touch' ? '' : press(does,this.input.device,settings.keys).caps.map(c => SHORT[c] ?? c).join('+'),
+      metres:[now.to,side].map(at => at && !(g.cam.aloft && this.mmo.road(at)) ? this.mmo.metres(at,hero.pos) : null) as [number | null,number | null],
+      fresh:this.mmo.level<SURE,
+    });
     this.signs.draw(dt,g,this.mmo,(x,low,half,tall) => this.over.covered(x,low,half,tall),
       this.over.goals,b => this.over.obstructsName(b));
     this.map.draw(dt, g, now.to); this.drawLog(dt, !g.hero.grounded); this.drawNotice(); this.lays(dt);
