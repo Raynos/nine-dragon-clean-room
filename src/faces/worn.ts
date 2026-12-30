@@ -197,7 +197,7 @@ export class Worn {
     // (its lids already rest where the painting has them; only what goes past that closes them)
     this.now.eyeBlinkLeft = this.now.eyeBlinkRight = Math.max(0, Math.min(1, (face.lid - .16) / .64));
     const dot = !this.raw.size && (!!this.turned?.away || this.tall < (this.small ? DOT * 1.15 : DOT)); this.small = this.tall < (this.small ? DOT * 1.15 : DOT); if (dot !== this.dot) { this.dot = dot; for (const m of this.fine) m.visible = !dot; }
-    p.set(this.now); p.eyes.look(p.up - face.eyePitch, face.eyeYaw);
+    p.set(this.now); p.eyes.focus(p.up - face.eyePitch, face.eyeYaw, face.focus, this.size);
   }
   /** chest, neck and head stand as the body's do */
   private set(p: Person): void {

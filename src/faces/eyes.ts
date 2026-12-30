@@ -152,7 +152,13 @@ export class Eyes {
   }
   /** turn both eyes: radians up and to his left; they meet a little, as eyes do on something near */
   look(up: number, left: number, meet = .02): void {
-    this.balls.forEach((b, i) => { b.rotation.set(-up, left + (i === 0 ? -meet : meet), 0); this.each[i].back.makeRotationFromEuler(b.rotation); });
+    this.balls.forEach((b, i) => { b.rotation.set(-up, left + (i === 0 ? -meet : meet), 0, 'YXZ'); this.each[i].back.makeRotationFromEuler(b.rotation); });
+  }
+  /** The acting body's focus is in metres. The distance between eyes
+   * belongs to the fitted head and scales with the body. */
+  focus(up: number, left: number, inverse: number, size: number): void {
+    const span = this.balls[0]!.position.x - this.balls[1]!.position.x;
+    this.look(up, left, Math.min(.062, Math.atan(.5 * span * size * inverse)));
   }
   close(left: number, right: number): void { this.each[0].shut = left; this.each[1].shut = right; }
 }

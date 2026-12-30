@@ -805,6 +805,8 @@ export class Animator {
     // with a gesture. Keep the eyes on the listener through that movement.
     // A director's explicit glance always takes precedence.
     const gz = st.gaze ?? (st.speak || st.listen ? st.lookAt : null);
+    const F = this.face;
+    F.focus = 0;
     let converge = 0;
     if (gz) {
       const dx = gz.x - st.pos.x, dz = gz.z - st.pos.z, l = this.rig.localPos[id.eyeL], r = this.rig.localPos[id.eyeR];
@@ -815,9 +817,11 @@ export class Animator {
       const reach = Math.hypot(_v.x, _v.z);
       gy = Math.atan2(_v.x, _v.z); gp = -Math.atan2(_v.y, reach);
       if (Math.abs(gy) > 1.3) { gy = 0; gp = 0; }
-      else converge = Math.min(0.062, Math.atan2(l.distanceTo(r) * 0.5 * Math.cos(gy), reach));
+      else {
+        F.focus = Math.cos(gy) / Math.max(.01, reach);
+        converge = Math.min(0.062, Math.atan(l.distanceTo(r) * 0.5 * F.focus));
+      }
     }
-    const F = this.face;
     let expression = st.face ?? (this.stW > 0.3 ? STARE.face : null);
     if (st.travelling && !expression && !st.talk && !st.speak && !st.listen && !st.lookAt) {
       // In play the eyes lead a glance. A slower breath opens the jaw when

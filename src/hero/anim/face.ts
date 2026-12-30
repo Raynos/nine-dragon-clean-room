@@ -30,6 +30,9 @@ export class Face {
   readonly weights = new Float32Array(MORPHS.length);
   /** Radians: jaw drop; eye turn (left positive) and tip (down positive); upper-lid closing. */
   jaw = 0; eyeYaw = 0; eyePitch = 0; lid = 0;
+  /** Inverse horizontal focus distance, projected across the eyes. The
+   * fitted head has its own eye spacing and shares this same target. */
+  focus = 0;
   readonly cur: Record<Key, number> = Object.fromEntries(FACE_KEYS.map((k) => [k, 0])) as Record<Key, number>;
   private t = 0; private blinkT: number; private blinkLen = 0.168; private dbl = false;
   private dartT = 0.5; private dartX = 0; private dartY = 0; private swallowT: number; private gy = 0; private gp = 0;
