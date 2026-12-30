@@ -1,0 +1,50 @@
+{
+  "source": "harbour/dive-4500ms",
+  "exactSourceCamera": [
+    4.84413,
+    244.006,
+    118.14002
+  ],
+  "target": [
+    -3.1908436892077,
+    244.2385001729937,
+    89.2369900293672
+  ],
+  "fov": 52.00192,
+  "sourceTriangles": 583222,
+  "contextCells": 128,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 873,
+  "trialTargetVisiblePixels": 855,
+  "stockVisibleOwnerFaces": 5,
+  "trialVisibleOwnerFaces": 5,
+  "exactGuardScreenPixels": 474,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 474,
+  "fullFrameSignificantChangePixels": 177,
+  "fullFrameSignificantChangePercent": 0.030729166666666665,
+  "recessGeomPixels": 91,
+  "visibleGeomPixelsByDesign": {
+    "01-chevron-rib-service-spine": 44,
+    "02-hooded-drip-fascia": 46,
+    "03-diamond-lantern-cassette": 1
+  },
+  "visibleStockOwnerPixelCounts": {
+    "0": 22,
+    "3": 751,
+    "5": 48,
+    "8": 35,
+    "11": 17
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "0": 17,
+    "3": 741,
+    "5": 46,
+    "8": 35,
+    "11": 16
+  },
+  "occlusionTransitionPixels": 18,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

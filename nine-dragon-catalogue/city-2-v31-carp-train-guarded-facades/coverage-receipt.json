@@ -1,0 +1,61 @@
+{
+  "priorArt": "d1aac27845bc2ae3e56907731877351ca0425def",
+  "priorQueue": "nine-dragon-catalogue/city-2-v31-hour10-review/ranked-remaining-21-lens-owners.json.gz",
+  "priorExcerptSHA256": "61bf6ad10deecb0bdcb80101aabe0f05e68d89f9d248241030b7cc9019b2d450",
+  "priorRows": 14,
+  "currentNativeRows": 14,
+  "priorMappedOverlap": 0,
+  "exactSourceMeshHashRejoins": 14,
+  "actualMappedOwners": 14,
+  "geometryOwners": 10,
+  "materialOwners": 14,
+  "fullyHeldOwners": 0,
+  "groups": {
+    "185": {
+      "faces": 44,
+      "stockHeldUnknownWorker": 10,
+      "geometryFaces": 17,
+      "pockets": 24,
+      "changedMaterialFaces": 32,
+      "changedTexels": 39719,
+      "changedM2": 434.9494190166624,
+      "changedGeometryM2": 64.5741774670233,
+      "exactOwners": 11,
+      "actualMappedOwners": 11,
+      "geometryOwners": 7,
+      "materialOwners": 11,
+      "fullyHeldOwners": 0
+    },
+    "2148": {
+      "faces": 8,
+      "stockHeldUnknownWorker": 0,
+      "geometryFaces": 8,
+      "pockets": 15,
+      "changedMaterialFaces": 8,
+      "changedTexels": 22226,
+      "changedM2": 271.6082843428038,
+      "changedGeometryM2": 116.13230667928154,
+      "exactOwners": 2,
+      "actualMappedOwners": 2,
+      "geometryOwners": 2,
+      "materialOwners": 2,
+      "fullyHeldOwners": 0
+    },
+    "2658": {
+      "faces": 4,
+      "stockHeldUnknownWorker": 0,
+      "geometryFaces": 3,
+      "pockets": 11,
+      "changedMaterialFaces": 4,
+      "changedTexels": 39863,
+      "changedM2": 522.4847384933621,
+      "changedGeometryM2": 36.39023555312299,
+      "exactOwners": 1,
+      "actualMappedOwners": 1,
+      "geometryOwners": 1,
+      "materialOwners": 1,
+      "fullyHeldOwners": 0
+    }
+  },
+  "scope": "Only rows marked exact residual uncovered in prior committed 21-lens nonduplication audit and independently joined to current native physical signature+hash; not a count of unique architectural designs, windows remastered, installations or game-ready live production."
+}

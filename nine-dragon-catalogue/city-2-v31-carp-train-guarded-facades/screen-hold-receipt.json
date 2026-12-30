@@ -1,0 +1,49 @@
+{
+  "holds": [
+    {
+      "faceId": 52,
+      "source": {
+        "piece": "21911",
+        "row": 260596,
+        "activePieceIndex": 21765,
+        "group": "2658",
+        "cell": "0,6,0",
+        "center": [
+          -215.848,
+          417.85,
+          -206.025
+        ],
+        "half": [
+          3.9,
+          17.85,
+          5.75
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.672670353094142,
+          "z": 0,
+          "w": 0.7399422923905636
+        },
+        "face": 0,
+        "paint": {
+          "as": 68,
+          "tint": 51,
+          "pitch": 2.9
+        },
+        "meshHash": "56b39e1a519866960ed70f1e91d302417ef23751541154a59218dffbbec28a18",
+        "phase": 0.3333333333333333,
+        "coords": [
+          0,
+          4
+        ],
+        "own": 233
+      },
+      "design": "05-deep-loggia-spandrel",
+      "rejectedPockets": 5,
+      "rejectedPocketM2": 19.519761799168503,
+      "rejectedTriangles": 172,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    }
+  ],
+  "scope": "Source-camera exact aperture guard failures held, stock geometry retained. No shader mask or game state changed."
+}

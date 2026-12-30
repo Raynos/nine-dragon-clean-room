@@ -1,0 +1,90 @@
+{
+  "source": "inspection/residual-5060",
+  "up": [
+    0,
+    1,
+    0
+  ],
+  "author": {
+    "hero": {
+      "x": 0.59213,
+      "y": 255.09753,
+      "z": 114.57376
+    },
+    "trace": {
+      "view": "wide",
+      "elapsed_ms": "2037.13742",
+      "simulation_s": "11.81667",
+      "x": "0.59213",
+      "y": "255.09753",
+      "z": "114.57376",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "2.22481",
+      "yaw": "5.50323",
+      "hands_off": "14.21596",
+      "eye_x": "-2.85676",
+      "eye_y": "256.35975",
+      "eye_z": "119.03657",
+      "qx": "-0.04518",
+      "qy": "0.37608",
+      "qz": "-0.01836",
+      "qw": "-0.9253",
+      "fov": "52",
+      "hp": "100",
+      "pitch": "",
+      "vy": "",
+      "opened": "",
+      "spray_quads": "",
+      "scarf_dx": "",
+      "scarf_dy": "",
+      "scarf_dz": ""
+    },
+    "scope": "Prior actual game recording camera sample, native current-pinned geometry diagnostic. Not matched to any exact archived frame/time.",
+    "id": "inspection/residual-5060",
+    "eye": [
+      -2.85676,
+      256.35975,
+      119.03657
+    ],
+    "target": [
+      214.68,
+      362.26,
+      -40.23
+    ],
+    "fov": 22,
+    "up": [
+      0,
+      1,
+      0
+    ]
+  },
+  "eye": [
+    -2.85676,
+    256.35975,
+    119.03657
+  ],
+  "at": [
+    214.68,
+    362.26,
+    -40.23
+  ],
+  "fov": 22,
+  "aspect": 1.6,
+  "W": 1200,
+  "H": 750,
+  "triangles": 7116,
+  "vertices": 14232,
+  "cells": 2,
+  "nearTarget": 0,
+  "farTarget": 108,
+  "nativeInfo": {
+    "source": "c4c9b91e473a8082a45cc3c315e0d6e098f93ec0",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Entire exact current desktop-FAR source-group geometry including all held owners, all original position/paint; prior archive eye re-aimed, unrelated city omitted. Isolated model QA, not full scene or gameplay."
+}

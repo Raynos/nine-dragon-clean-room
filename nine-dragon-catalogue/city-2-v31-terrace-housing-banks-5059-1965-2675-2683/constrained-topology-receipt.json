@@ -1,0 +1,51 @@
+{
+  "outerCornerWorldMaxErrorMeters": 0,
+  "actualSourceStockCornerComparisons": 496,
+  "sourceFaces": 124,
+  "oldFullStripCandidateTriangles": 14126,
+  "newConstrainedCandidateTriangles": 6312,
+  "actualNonPlanarGuardRectangleChecks": 486674,
+  "designs": {
+    "01-finned-cantilever-edge": {
+      "sourceFaces": 24,
+      "geometryCandidates": 16,
+      "pockets": 42,
+      "candidateTriangles": 1056,
+      "candidateVertices": 600,
+      "pocketM2": 491.7878974916623
+    },
+    "04-banded-west-housing-pilaster": {
+      "sourceFaces": 20,
+      "geometryCandidates": 11,
+      "pockets": 20,
+      "candidateTriangles": 720,
+      "candidateVertices": 420,
+      "pocketM2": 67.92837041382285
+    },
+    "03-faceted-tenement-pier": {
+      "sourceFaces": 52,
+      "geometryCandidates": 22,
+      "pockets": 102,
+      "candidateTriangles": 2540,
+      "candidateVertices": 1432,
+      "pocketM2": 297.7839766510655
+    },
+    "02-deep-drip-transfer-edge": {
+      "sourceFaces": 20,
+      "geometryCandidates": 20,
+      "pockets": 20,
+      "candidateTriangles": 680,
+      "candidateVertices": 400,
+      "pocketM2": 48.380284648191775
+    },
+    "05-bevelled-east-tower-spandrel": {
+      "sourceFaces": 8,
+      "geometryCandidates": 8,
+      "pockets": 50,
+      "candidateTriangles": 1316,
+      "candidateVertices": 682,
+      "pocketM2": 156.64158769772976
+    }
+  },
+  "scope": "Candidate constrained triangulation only. Every candidate reproduces actual native cell corner bytes; entire outer perimeter has four exact vertices. Five profile surfaces share pocket edges; no gameplay integration."
+}

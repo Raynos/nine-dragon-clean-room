@@ -1,0 +1,76 @@
+{
+  "validModels": 5,
+  "independentBinaryChecks": [
+    {
+      "file": "01-folded-shallow-transfer.glb",
+      "triangles": 756,
+      "minNormalDot": 1.0,
+      "minTriangleAreaM2": 0.022799970817573012,
+      "maxOBBOverrunM": 1.9073486257070726e-07,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "02-shear-key-welded-box.glb",
+      "triangles": 708,
+      "minNormalDot": 1.0,
+      "minTriangleAreaM2": 0.030149999266862793,
+      "maxOBBOverrunM": 1.9073486257070726e-07,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "03-stepped-splice-transfer.glb",
+      "triangles": 972,
+      "minNormalDot": 1.0,
+      "minTriangleAreaM2": 0.02173599955582617,
+      "maxOBBOverrunM": 1.9073486257070726e-07,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "04-warren-hanger-lattice.glb",
+      "triangles": 1344,
+      "minNormalDot": 1.0,
+      "minTriangleAreaM2": 0.033037177977846,
+      "maxOBBOverrunM": 0.0,
+      "sideProjectedOpenFraction": 0.5695729166666667,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 27552,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    },
+    {
+      "file": "05-standing-seam-shell.glb",
+      "triangles": 708,
+      "minNormalDot": 1.0,
+      "minTriangleAreaM2": 0.015599985742568379,
+      "maxOBBOverrunM": 1.9073486345888568e-07,
+      "sideProjectedOpenFraction": 0.0,
+      "sideTestPixels": 96000,
+      "topExactCoveragePixels": 96000,
+      "topTestPixels": 96000,
+      "bottomExactCoveragePixels": 96000,
+      "bottomTestPixels": 96000,
+      "duplicateOrientedTriangles": 0
+    }
+  ],
+  "scope": "per-mesh topology, open web ray-projection, top deck preserved, geometry bounded to exact original stock source pieces. Not collision."
+}

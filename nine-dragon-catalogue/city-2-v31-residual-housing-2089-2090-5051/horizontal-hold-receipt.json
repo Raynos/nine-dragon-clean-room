@@ -1,0 +1,455 @@
+{
+  "heldRows": [
+    {
+      "cell": "0,6,3",
+      "center": [
+        -208.715,
+        396.65,
+        -63.769
+      ],
+      "clearFAR": 19,
+      "clearFARwall": 0,
+      "coverByLens": [
+        {
+          "lens": "archive/dive-9000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/bridges",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/carp-on-cables",
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/hanging-houses",
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/mills",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/spiral-down",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/train-bridge",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "harbour/dive-4500ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/hanging-village",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/kitchen-line",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/lantern-terrace",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/spiral",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/station-road",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/west-market",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/white-wards",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        }
+      ],
+      "far": true,
+      "firstBuildGuard": "Preserve stock whole-owner desktop/phone FAR/near/roof/collision and current covers. Verify exact full Cells.make local corners, actual worker aperture and nominal-mask union before promoting.",
+      "group": "5051",
+      "half": [
+        2.71,
+        0.225,
+        3.2825
+      ],
+      "hull": false,
+      "inside": false,
+      "kind": "slab",
+      "nativeHoldReasons": [],
+      "nativeMeshHash": "5d47ad620810ff0e99e71a41ed3b372477b0c31f64bf1311cc50f22183101672",
+      "near": false,
+      "observations": [
+        {
+          "lens": "archive/dive-9000ms",
+          "nearCell": false,
+          "pixels": 8,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "rankGroup": "group:5051",
+          "skyline": false,
+          "wallPixels": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "nearCell": false,
+          "pixels": 11,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "rankGroup": "group:5051",
+          "skyline": false,
+          "wallPixels": 0
+        }
+      ],
+      "of": "5051",
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "phone": true,
+      "piece": "46836",
+      "pieceIndex": 46660,
+      "priorCoverage": {
+        "geometry": false,
+        "materialOnly": false,
+        "physicalLegacyHold": false,
+        "previousPhysicalRankMatch": true,
+        "targetHold": false
+      },
+      "rankGroup": "group:5051",
+      "rot": {
+        "w": 0.3939178465490399,
+        "x": 0,
+        "y": -0.9191456523153265,
+        "z": 0
+      },
+      "row": 300419,
+      "shape": "box",
+      "since": null,
+      "sourceOwnerGroup": "5051",
+      "staticSkyline": false,
+      "status": "conditional-horizontal-top",
+      "was": null,
+      "workerViewsOwnerOnly": 0
+    },
+    {
+      "cell": "0,6,3",
+      "center": [
+        -208.443,
+        390.4,
+        -63.51
+      ],
+      "clearFAR": 9,
+      "clearFARwall": 0,
+      "coverByLens": [
+        {
+          "lens": "archive/dive-9000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/bridges",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/carp-on-cables",
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/hanging-houses",
+          "nearCell": true,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/mills",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/spiral-down",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "golden/train-bridge",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "harbour/dive-4500ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "harbour/wide-1500ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "harbour/wide-6000ms",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/hanging-village",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/kitchen-line",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/lantern-terrace",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/mill-roofs",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/spiral",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/station-road",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/west-market",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        },
+        {
+          "lens": "zone/white-wards",
+          "nearCell": false,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "skyline": false
+        }
+      ],
+      "far": true,
+      "firstBuildGuard": "Preserve stock whole-owner desktop/phone FAR/near/roof/collision and current covers. Verify exact full Cells.make local corners, actual worker aperture and nominal-mask union before promoting.",
+      "group": "5051",
+      "half": [
+        2.71,
+        0.225,
+        2.9075
+      ],
+      "hull": false,
+      "inside": false,
+      "kind": "slab",
+      "nativeHoldReasons": [],
+      "nativeMeshHash": "59ea57e96fa92ddedf05ca3a4435a5e1403f53564a48fe902c7f18e2598ecd8e",
+      "near": false,
+      "observations": [
+        {
+          "lens": "archive/dive-9000ms",
+          "nearCell": false,
+          "pixels": 3,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "rankGroup": "group:5051",
+          "skyline": false,
+          "wallPixels": 0
+        },
+        {
+          "lens": "archive/wide-4000ms",
+          "nearCell": false,
+          "pixels": 6,
+          "possibleCards130": [],
+          "possibleCards90": [],
+          "rankGroup": "group:5051",
+          "skyline": false,
+          "wallPixels": 0
+        }
+      ],
+      "of": "5051",
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "phone": true,
+      "piece": "46824",
+      "pieceIndex": 46648,
+      "priorCoverage": {
+        "geometry": false,
+        "materialOnly": false,
+        "physicalLegacyHold": false,
+        "previousPhysicalRankMatch": true,
+        "targetHold": false
+      },
+      "rankGroup": "group:5051",
+      "rot": {
+        "w": 0.3939178465490399,
+        "x": 0,
+        "y": -0.9191456523153265,
+        "z": 0
+      },
+      "row": 300407,
+      "shape": "box",
+      "since": null,
+      "sourceOwnerGroup": "5051",
+      "staticSkyline": false,
+      "status": "conditional-horizontal-top",
+      "was": null,
+      "workerViewsOwnerOnly": 0
+    }
+  ],
+  "scope": "Two exact source queue rows are horizontal-top-only conditional and were excluded from facade commission, not silently omitted or treated as remastered."
+}

@@ -1,0 +1,78 @@
+{
+  "independentPocketRectangleChecks": 10820,
+  "inwardTriangles": 4112,
+  "exactProtectedTexels": 331594,
+  "sourceFaces": 104,
+  "sourceCornerByteComparisons": 832,
+  "verifiedCandidateTriangles": 5622,
+  "candidateRecessPockets": 224,
+  "nativeFractionalCoordCount": 2722,
+  "retainedGeometryFaces": 68,
+  "retainedGeometryPockets": 224,
+  "retainedGeometryAddedTriangles": 5414,
+  "screenHeldFaces": 4,
+  "models": {
+    "05-gabled-spandrel-cassettes": {
+      "hash": "5b830b7110684fb2bc044b861964b3a5ab8c06b2e35b014ce658ffc0e4c1c274",
+      "triangles": 146,
+      "vertices": 438,
+      "texture": [
+        73,
+        83
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 2,
+      "screenHeld": false
+    },
+    "03-dogleg-buttress-web": {
+      "hash": "2d0ac489e1b8c2db81e1822e073279d200ad195e69f9d9fcc4225a5d8f67dd8f",
+      "triangles": 226,
+      "vertices": 678,
+      "texture": [
+        79,
+        164
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 25,
+      "screenHeld": false
+    },
+    "02-vee-drainage-fascia": {
+      "hash": "80f7e4ae520b87a381dd77635c51e68b905ebae36479c94a388d6a9163be000f",
+      "triangles": 22,
+      "vertices": 66,
+      "texture": [
+        109,
+        24
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 84,
+      "screenHeld": false
+    },
+    "04-canted-apse-cassettes": {
+      "hash": "fb0fa63e61aada69775220bdf2969bd698698351553f4aae5477786b261279b1",
+      "triangles": 132,
+      "vertices": 396,
+      "texture": [
+        48,
+        156
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 59,
+      "screenHeld": false
+    },
+    "01-faceted-raked-stanchion": {
+      "hash": "71a8c267962b3789d3712202649752fcaf803e9787ee05ccbf57824953ea849e",
+      "triangles": 194,
+      "vertices": 582,
+      "texture": [
+        40,
+        164
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 100,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 26,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}

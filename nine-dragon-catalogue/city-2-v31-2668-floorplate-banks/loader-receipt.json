@@ -1,0 +1,30 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-rolled-outer-plate.glb",
+      "triangles": 188,
+      "meshes": 5,
+      "sha256": "0929411379bf175ca5b8085ffe6d6915c0143042fd840d4bde446b18b2902d0d"
+    },
+    {
+      "file": "02-deep-tee-outer-plate.glb",
+      "triangles": 432,
+      "meshes": 5,
+      "sha256": "01536848556eeac1bdb2233ad8994ebe3f84808924907de35c39f0fb6ecff7e3"
+    },
+    {
+      "file": "03-closed-inner-service-tray.glb",
+      "triangles": 252,
+      "meshes": 5,
+      "sha256": "f6589930c36264c12f914b0a990047b08855e01b7b4cf553623213fb9ac16dbf"
+    },
+    {
+      "file": "04-coursed-base-bearing.glb",
+      "triangles": 468,
+      "meshes": 4,
+      "sha256": "052d8506ee2ad37ca5c8858af36baa0f15a0b137e44f7c4da8810b7d0daca154"
+    }
+  ],
+  "validGLBs": 4
+}

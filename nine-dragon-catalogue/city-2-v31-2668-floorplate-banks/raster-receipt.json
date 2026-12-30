@@ -1,0 +1,142 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide actual native scene geometry CPU depth raster, recorded source camera, current native desktop cell and conservative cover masking; no live shader or gameplay; actual GLBs isolated separately.",
+  "results": {
+    "zone-station-road": {
+      "sourceVisibleStockPixels": 1799,
+      "candidatePixels": 1792,
+      "stockPixelsRevealingExistingDepth": 7,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 825,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 471,
+        "2": 284,
+        "3": 70,
+        "4": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "golden-mills": {
+      "sourceVisibleStockPixels": 746,
+      "candidatePixels": 713,
+      "stockPixelsRevealingExistingDepth": 33,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 81,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 49,
+        "2": 32,
+        "3": 0,
+        "4": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "zone-lantern-terrace": {
+      "sourceVisibleStockPixels": 60,
+      "candidatePixels": 59,
+      "stockPixelsRevealingExistingDepth": 1,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 36,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 36,
+        "4": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-station-road-2668-bank": {
+      "sourceVisibleStockPixels": 6428,
+      "candidatePixels": 6405,
+      "stockPixelsRevealingExistingDepth": 23,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 2561,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 1675,
+        "2": 723,
+        "3": 163,
+        "4": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-station-road-2668-upper": {
+      "sourceVisibleStockPixels": 23818,
+      "candidatePixels": 23725,
+      "stockPixelsRevealingExistingDepth": 93,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 8993,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 5933,
+        "2": 3060,
+        "3": 0,
+        "4": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    }
+  },
+  "photos": [
+    {
+      "file": "matched-golden-mills.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "00400211352e55028bd5b16268fe045329a9135896250ba897a0e56059da14f9"
+    },
+    {
+      "file": "matched-inspection-station-road-2668-bank.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "bf17c6aeb98f63aeaf8d8da16287a1412aa110ed2d25b02a7202a4f2cc96ae83"
+    },
+    {
+      "file": "matched-inspection-station-road-2668-upper.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "7b63cc5e1409f6b012509c64b74fbfef6f60302905c568eb43ed48e4b804a867"
+    },
+    {
+      "file": "matched-zone-lantern-terrace.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "4ff2f0334dd62153d0eefdc8b7ac7d265f75c687a5bfb0520f11dd912fe0df8a"
+    },
+    {
+      "file": "matched-zone-station-road.jpg",
+      "dimensions": [
+        2060,
+        1205
+      ],
+      "sha256": "45b2fe36a01f80b54df9582f4cde6adc03fa4d665468530998797905082b45a6"
+    },
+    {
+      "file": "model-board-01.jpg",
+      "dimensions": [
+        2040,
+        1062
+      ],
+      "sha256": "dad4e91f07f308550f7f9861e75a3c5b8a554b6e423544f597960f47f17713c4"
+    },
+    {
+      "file": "model-board-02.jpg",
+      "dimensions": [
+        2040,
+        1062
+      ],
+      "sha256": "d24b50d74fac1fadeaeeccd09e70102358fe441b1a3a6e998741bfaaf30acd4a"
+    }
+  ]
+}

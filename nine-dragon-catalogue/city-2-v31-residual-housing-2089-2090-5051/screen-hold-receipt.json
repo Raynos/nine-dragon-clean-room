@@ -1,0 +1,181 @@
+{
+  "holds": [
+    {
+      "faceId": 13,
+      "source": {
+        "piece": "46572",
+        "row": 299849,
+        "activePieceIndex": 46396,
+        "group": "5051",
+        "cell": "0,5,3",
+        "center": [
+          -203.059,
+          371.875,
+          -62.801
+        ],
+        "half": [
+          0.5,
+          9.375,
+          3.625
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9191456523153265,
+          "z": 0,
+          "w": 0.3939178465490399
+        },
+        "face": 1,
+        "paint": {
+          "as": 80,
+          "tint": 11,
+          "pitch": 2.9
+        },
+        "meshHash": "f00cd4541fedc17d7c0dcd3a66f856309415922fae6dcb9cf660825b1f68512e",
+        "phase": 0,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 146
+      },
+      "design": "03-dogleg-buttress-web",
+      "rejectedPockets": 4,
+      "rejectedPocketM2": 12.094434071788521,
+      "rejectedTriangles": 114,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 65,
+      "source": {
+        "piece": "46573",
+        "row": 299850,
+        "activePieceIndex": 46397,
+        "group": "5051",
+        "cell": "0,6,3",
+        "center": [
+          -203.059,
+          390.625,
+          -62.801
+        ],
+        "half": [
+          0.5,
+          9.375,
+          3.625
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9191456523153265,
+          "z": 0,
+          "w": 0.3939178465490399
+        },
+        "face": 1,
+        "paint": {
+          "as": 80,
+          "tint": 11,
+          "pitch": 2.9
+        },
+        "meshHash": "8bf49b22d0ecbd5e7fbff27635392c6af5a4428ba42eb6c5133715e8a70d20e2",
+        "phase": 0,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 183
+      },
+      "design": "03-dogleg-buttress-web",
+      "rejectedPockets": 7,
+      "rejectedPocketM2": 26.337879156332857,
+      "rejectedTriangles": 198,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 69,
+      "source": {
+        "piece": "46583",
+        "row": 299860,
+        "activePieceIndex": 46407,
+        "group": "5051",
+        "cell": "0,6,3",
+        "center": [
+          -207.473,
+          390.625,
+          -58.167
+        ],
+        "half": [
+          0.5,
+          9.375,
+          3.625
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9191456523153265,
+          "z": 0,
+          "w": 0.3939178465490399
+        },
+        "face": 1,
+        "paint": {
+          "as": 80,
+          "tint": 11,
+          "pitch": 2.9
+        },
+        "meshHash": "6431fe19cefdc2fa8c4ede00d5692ebd0751cc23c0173aa24242f995c8585e67",
+        "phase": 0,
+        "coords": [
+          0,
+          3
+        ],
+        "own": 254
+      },
+      "design": "03-dogleg-buttress-web",
+      "rejectedPockets": 8,
+      "rejectedPocketM2": 24.488739031673774,
+      "rejectedTriangles": 220,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    },
+    {
+      "faceId": 97,
+      "source": {
+        "piece": "46578",
+        "row": 299855,
+        "activePieceIndex": 46402,
+        "group": "5051",
+        "cell": "0,6,2",
+        "center": [
+          -208.034,
+          390.63,
+          -67.539
+        ],
+        "half": [
+          0.5,
+          9.38,
+          3.255
+        ],
+        "rot": {
+          "x": 0,
+          "y": -0.9191456523153265,
+          "z": 0,
+          "w": 0.3939178465490399
+        },
+        "face": 1,
+        "paint": {
+          "as": 80,
+          "tint": 11,
+          "pitch": 2.9
+        },
+        "meshHash": "25aa049b354712668c9cc81d076e83ac4ac24365acd609aa8965a1aa1b7d0bd6",
+        "phase": 0,
+        "coords": [
+          0,
+          2
+        ],
+        "own": 119
+      },
+      "design": "03-dogleg-buttress-web",
+      "rejectedPockets": 9,
+      "rejectedPocketM2": 31.01498555601528,
+      "rejectedTriangles": 254,
+      "reason": "One or more exact current source-lens protected first-hit samples moved/changed under constrained candidate. Exact stock outward plane retained; material still opaque masked."
+    }
+  ],
+  "scope": "Source-camera exact aperture guard failures held, stock geometry retained. No shader mask or game state changed."
+}

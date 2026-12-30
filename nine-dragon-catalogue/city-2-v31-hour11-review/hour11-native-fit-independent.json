@@ -1,0 +1,83 @@
+{
+  "ward": {
+    "references": 616,
+    "matchedReferences": 616,
+    "nativeRows": 154,
+    "stableSourcePieces": 154,
+    "geometryCandidateRows": 133,
+    "geometryCandidateStablePieces": 133,
+    "heldOnlyRows": 21
+  },
+  "structural": {
+    "references": 9,
+    "matchedReferences": 9,
+    "nativeRows": 9,
+    "stableSourcePieces": 8,
+    "geometryCandidateRows": 9,
+    "geometryCandidateStablePieces": 8,
+    "heldOnlyRows": 0
+  },
+  "structural2668": {
+    "references": 37,
+    "matchedReferences": 37,
+    "nativeRows": 37,
+    "stableSourcePieces": 37,
+    "geometryCandidateRows": 37,
+    "geometryCandidateStablePieces": 37,
+    "heldOnlyRows": 0
+  },
+  "banks128": {
+    "references": 120,
+    "matchedReferences": 120,
+    "nativeRows": 30,
+    "stableSourcePieces": 30,
+    "geometryCandidateRows": 24,
+    "geometryCandidateStablePieces": 24,
+    "heldOnlyRows": 6
+  },
+  "carp": {
+    "references": 56,
+    "matchedReferences": 56,
+    "nativeRows": 14,
+    "stableSourcePieces": 8,
+    "geometryCandidateRows": 10,
+    "geometryCandidateStablePieces": 8,
+    "heldOnlyRows": 4
+  },
+  "carp-extra": {
+    "references": 12,
+    "matchedReferences": 12,
+    "nativeRows": 3,
+    "stableSourcePieces": 3,
+    "geometryCandidateRows": 3,
+    "geometryCandidateStablePieces": 3,
+    "heldOnlyRows": 0
+  },
+  "houses": {
+    "references": 104,
+    "matchedReferences": 104,
+    "nativeRows": 26,
+    "stableSourcePieces": 26,
+    "geometryCandidateRows": 24,
+    "geometryCandidateStablePieces": 24,
+    "heldOnlyRows": 2
+  },
+  "terraces": {
+    "references": 124,
+    "matchedReferences": 124,
+    "nativeRows": 31,
+    "stableSourcePieces": 30,
+    "geometryCandidateRows": 28,
+    "geometryCandidateStablePieces": 27,
+    "heldOnlyRows": 3
+  },
+  "_total": {
+    "references": 1078,
+    "uniqueNativeRows": 304,
+    "uniqueStablePieces": 296,
+    "geometryCandidateRows": 268,
+    "geometryCandidateStablePieces": 264,
+    "heldOnlyRows": 36,
+    "scope": "Exact physical native mesh hash, cell and stable source plus current FAR/phone and uncut, no since. Alternate dormant cut rows identical hash are not counted."
+  }
+}

@@ -1,0 +1,574 @@
+[
+  {
+    "file": "01-spiral-arc-transfer-rim.glb",
+    "faceId": 48,
+    "source": {
+      "piece": "36513",
+      "row": 285043,
+      "activePieceIndex": 36340,
+      "group": "4931",
+      "cell": "3,1,1",
+      "center": [
+        -13.286,
+        92.975,
+        -157.315
+      ],
+      "half": [
+        3.5945,
+        0.4,
+        5.425
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9469301294951056,
+        "z": 0,
+        "w": 0.3214394653031617
+      },
+      "face": 0,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "4a7e45137beb7d1982fee597418ec9f84ceca53c9d0d73a97ef42980b8f2cfd3",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 253
+    },
+    "design": "01-spiral-arc-transfer-rim",
+    "triangles": 292,
+    "vertices": 876,
+    "sha256": "e88491a27f50acabbe172d413d43900e2016a9626c2c33a5262b6bbb7a9e5fc9",
+    "oldSingleFaceHash": "df784e1ebdf90e84064328ea751fa94162d9e6ff73f1b7897e2a79a276c6b3e0",
+    "wholeOwner": true,
+    "weldedVertices": 148,
+    "weldedEdges": 438,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 82,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 48,
+        "recessPockets": 4
+      },
+      {
+        "face": 1,
+        "triangles": 82,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 49,
+        "recessPockets": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 62,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 50,
+        "recessPockets": 3
+      },
+      {
+        "face": 5,
+        "triangles": 62,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 51,
+        "recessPockets": 3
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "8383cf6b01bcdf5af4b0172d34fa2eb5857afd9bcd30a49d528632bd8ed6b2a1"
+  },
+  {
+    "file": "06-ward-phase-octagonal-spandrel.glb",
+    "faceId": 427,
+    "source": {
+      "piece": "37270",
+      "row": 285800,
+      "activePieceIndex": 37097,
+      "group": "4931",
+      "cell": "4,2,1",
+      "center": [
+        8.673,
+        130.033,
+        -160.937
+      ],
+      "half": [
+        2.116,
+        9.825,
+        1.4625
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9807852804032304,
+        "z": 0,
+        "w": -0.1950903220161282
+      },
+      "face": 5,
+      "paint": {
+        "as": 65,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "d3f3b21d2374fac57fd2ccc30b6c519461ec8dd22d90dd40992b836df84240e0",
+      "phase": 0.08333333333333333,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 91
+    },
+    "design": "06-ward-phase-octagonal-spandrel",
+    "triangles": 284,
+    "vertices": 852,
+    "sha256": "8bff8e61b289020044732692a9894799979f2b583cd927c20a3f42bfe9934763",
+    "oldSingleFaceHash": "33547af349efec9e4e2619dbbca6a03994cc6f8c6e22c7bfe772b56bf55bbc45",
+    "wholeOwner": true,
+    "weldedVertices": 144,
+    "weldedEdges": 426,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 104,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 424,
+        "recessPockets": 3
+      },
+      {
+        "face": 1,
+        "triangles": 104,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 425,
+        "recessPockets": 3
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 426,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 70,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 427,
+        "recessPockets": 2
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "826d589805bfae1e0359390042fc52de3a5337d9af96612a67d01e8b911d44f1"
+  },
+  {
+    "file": "03-ward-segment-pilaster.glb",
+    "faceId": 261,
+    "source": {
+      "piece": "36750",
+      "row": 285280,
+      "activePieceIndex": 36577,
+      "group": "4931",
+      "cell": "3,2,1",
+      "center": [
+        -12.234,
+        176.416,
+        -161.189
+      ],
+      "half": [
+        0.7745,
+        4.292,
+        3.2675
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9659258262890683,
+        "z": 0,
+        "w": 0.25881904510252074
+      },
+      "face": 1,
+      "paint": {
+        "as": 16,
+        "tint": 2
+      },
+      "meshHash": "9222e19e2cdadc485c65e25d9d3f9882b7cd618814dc7940793230b029a418a4",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 5
+    },
+    "design": "03-ward-segment-pilaster",
+    "triangles": 100,
+    "vertices": 300,
+    "sha256": "a8e2846017cc950758e026017c7dc0c103754c316609ed167eb1fcae5d0ba3b9",
+    "oldSingleFaceHash": "794851a0181f344a90121a76b8db099a04452e5f65ae8e655c765b5ca95e9291",
+    "wholeOwner": true,
+    "weldedVertices": 52,
+    "weldedEdges": 150,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 46,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 260,
+        "recessPockets": 2
+      },
+      {
+        "face": 1,
+        "triangles": 46,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 261,
+        "recessPockets": 2
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 262,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 263,
+        "recessPockets": 0
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "2918a67d5fd296c9d294e40744230d1c19b14a0922bb0d2e9858e68bb9c5e447"
+  },
+  {
+    "file": "05-ward-blindback-rhythm.glb",
+    "faceId": 69,
+    "source": {
+      "piece": "36696",
+      "row": 285226,
+      "activePieceIndex": 36523,
+      "group": "4931",
+      "cell": "3,1,1",
+      "center": [
+        -12.359,
+        68.54,
+        -161.406
+      ],
+      "half": [
+        0.895,
+        4.54,
+        3.5175
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.9659258262890683,
+        "z": 0,
+        "w": 0.25881904510252074
+      },
+      "face": 1,
+      "paint": {
+        "as": 80,
+        "tint": 2,
+        "pitch": 2.9
+      },
+      "meshHash": "bbfa5475b8f8c0c144f5fc34f7df81f3c0381e29467bd9e3c378ddfb1e772499",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 8
+    },
+    "design": "05-ward-blindback-rhythm",
+    "triangles": 364,
+    "vertices": 1092,
+    "sha256": "f707c83fef0052aef88aff9558827a172a669c8a154baa3c839d0811ff09f9c3",
+    "oldSingleFaceHash": "3aa367d2b5f7b93e061a8123e9fbf55df30f781c7999e59b5819b6a901b81a3e",
+    "wholeOwner": true,
+    "weldedVertices": 184,
+    "weldedEdges": 546,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 130,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 68,
+        "recessPockets": 4
+      },
+      {
+        "face": 1,
+        "triangles": 130,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 69,
+        "recessPockets": 4
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 70,
+        "recessPockets": 0
+      },
+      {
+        "face": 5,
+        "triangles": 98,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 71,
+        "recessPockets": 3
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "01d8c98ab376bec7e94e9a51548153d95c597cdd29ed4f56674fb763c373d835"
+  },
+  {
+    "file": "04-ward-return-buttress.glb",
+    "faceId": 298,
+    "source": {
+      "piece": "35553",
+      "row": 284029,
+      "activePieceIndex": 35380,
+      "group": "4931",
+      "cell": "3,3,1",
+      "center": [
+        -26.629,
+        208.96,
+        -128.97
+      ],
+      "half": [
+        4.0165,
+        2.5,
+        1.623
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.5555702330196022,
+        "z": 0,
+        "w": 0.8314696123025452
+      },
+      "face": 4,
+      "paint": {
+        "as": 16,
+        "tint": 0
+      },
+      "meshHash": "ac11c6033500d61e2e54ff8853d2faf0fdd6f36c6721fbc00974fd61d0f6f943",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 159
+    },
+    "design": "04-ward-return-buttress",
+    "triangles": 116,
+    "vertices": 348,
+    "sha256": "4b2f0b7b9aca56d297dc8a4b229a78694b432c2c7dc6e63aa4a03441e790d8ac",
+    "oldSingleFaceHash": "69adf841c191349464ecb04f5ca80b9a0b21ff716009c245df29eb4409a6a125",
+    "wholeOwner": true,
+    "weldedVertices": 60,
+    "weldedEdges": 174,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 28,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 296,
+        "recessPockets": 1
+      },
+      {
+        "face": 1,
+        "triangles": 28,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 297,
+        "recessPockets": 1
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 28,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 298,
+        "recessPockets": 1
+      },
+      {
+        "face": 5,
+        "triangles": 28,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 299,
+        "recessPockets": 1
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "70368b86b9e6443cef399828d8edb5c8ef085ff21f56bf53b467c76e4fd31ffc"
+  },
+  {
+    "file": "02-wing-landing-drain-nose.glb",
+    "faceId": 546,
+    "source": {
+      "piece": "38206",
+      "row": 286763,
+      "activePieceIndex": 38033,
+      "group": "4931",
+      "cell": "4,2,1",
+      "center": [
+        32.72,
+        169.592,
+        -144.308
+      ],
+      "half": [
+        4.6635,
+        0.45,
+        2.35
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7518398074789774,
+        "z": 0,
+        "w": -0.6593458151000688
+      },
+      "face": 4,
+      "paint": {
+        "as": 18,
+        "tint": 3
+      },
+      "meshHash": "93e2e8409362d6af40216316837a054180315ff5a4d814ac7bfc05ed05d45b84",
+      "phase": 0,
+      "coords": [
+        0,
+        1
+      ],
+      "own": 75
+    },
+    "design": "02-wing-landing-drain-nose",
+    "triangles": 396,
+    "vertices": 1188,
+    "sha256": "2c029cb198976fc3b3512a0d2aba90c80f9abaef54a10a75b3d327b87b0bdb3a",
+    "oldSingleFaceHash": "c690c40309291029de3050555347d5a22d37db451193463006f3ecb1a4b24cd2",
+    "wholeOwner": true,
+    "weldedVertices": 200,
+    "weldedEdges": 594,
+    "closedManifold": true,
+    "faces": [
+      {
+        "face": 0,
+        "triangles": 74,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 544,
+        "recessPockets": 3
+      },
+      {
+        "face": 1,
+        "triangles": 74,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 545,
+        "recessPockets": 3
+      },
+      {
+        "face": 2,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 3,
+        "triangles": 2,
+        "unchangedStockTopOrBottom": true,
+        "fitFaceId": null,
+        "recessPockets": 0
+      },
+      {
+        "face": 4,
+        "triangles": 122,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 546,
+        "recessPockets": 5
+      },
+      {
+        "face": 5,
+        "triangles": 122,
+        "unchangedStockTopOrBottom": false,
+        "fitFaceId": 547,
+        "recessPockets": 5
+      }
+    ],
+    "exactOutwardCornerComparisons": 16,
+    "topAndBottomTrianglesExact": 4,
+    "stockPreviewSHA256": "ec840793a4fbe3c3b83493f0aeaa460edd425ac13f78df4c2226165fb93c53dc"
+  }
+]

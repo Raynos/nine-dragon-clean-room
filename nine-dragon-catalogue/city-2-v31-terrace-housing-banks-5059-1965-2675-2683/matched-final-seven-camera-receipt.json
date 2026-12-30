@@ -1,0 +1,76 @@
+{
+  "allPassed": true,
+  "scope": "Seven actual source-camera or real-eye re-aimed matched native CPU model renders, no live GPU/production integration. Protected source samples bit exact per camera; no claim of unique across angles.",
+  "photos": [
+    {
+      "lens": "inspection/residual-5059",
+      "scope": "Isolated actual source group",
+      "image": "03-existing-residual-5059-matched.jpg",
+      "imageSHA256": "a2b052022b5e52ea3325e7ec997a3c60bc8a9ddc0801e1ff30eb97219580bee3",
+      "protectedPixelCount": 12152,
+      "protectedChanges": 0,
+      "significantRGBChanges": 3254,
+      "physicalDepthShiftSamples": 2947
+    },
+    {
+      "lens": "inspection/residual-1965",
+      "scope": "Isolated actual source group",
+      "image": "03-existing-residual-1965-matched.jpg",
+      "imageSHA256": "2fb1ea0b13c0ffd53c34e39ac675c50dec6698c02a674f9a9c140577879eae9e",
+      "protectedPixelCount": 75768,
+      "protectedChanges": 0,
+      "significantRGBChanges": 8595,
+      "physicalDepthShiftSamples": 8747
+    },
+    {
+      "lens": "inspection/residual-2675",
+      "scope": "Isolated actual source group",
+      "image": "03-existing-residual-2675-matched.jpg",
+      "imageSHA256": "5dbd35ace116eab862496ebd7edf217c9f45429f00a843818c683e0c5ac8f52f",
+      "protectedPixelCount": 37455,
+      "protectedChanges": 0,
+      "significantRGBChanges": 5139,
+      "physicalDepthShiftSamples": 0
+    },
+    {
+      "lens": "inspection/residual-2683",
+      "scope": "Isolated actual source group",
+      "image": "03-existing-residual-2683-matched.jpg",
+      "imageSHA256": "5e49a3f2cc6bebb0c680252700f50dc8c5e10a09144d7d3e249251a234b9911d",
+      "protectedPixelCount": 60824,
+      "protectedChanges": 0,
+      "significantRGBChanges": 615,
+      "physicalDepthShiftSamples": 3261
+    },
+    {
+      "lens": "archive/wide-2000ms",
+      "scope": "Native source context",
+      "image": "01-wide-2000ms-existing-banks.jpg",
+      "imageSHA256": "cb1a7efca8f096b422a1a735489d245219cf6754f38929b4ee6ff8e5815a255f",
+      "protectedPixelCount": 3405,
+      "protectedChanges": 0,
+      "significantRGBChanges": 580,
+      "physicalDepthShiftSamples": 362
+    },
+    {
+      "lens": "harbour/wide-1500ms",
+      "scope": "Native source context",
+      "image": "01-wide-1500ms-existing-banks.jpg",
+      "imageSHA256": "eb038a5121dc966ed4c5fa947511e73dc480cc51edaa20709af3886c153bcd2e",
+      "protectedPixelCount": 2272,
+      "protectedChanges": 0,
+      "significantRGBChanges": 194,
+      "physicalDepthShiftSamples": 107
+    },
+    {
+      "lens": "harbour/wide-6000ms",
+      "scope": "Native source context",
+      "image": "01-wide-6000ms-existing-banks.jpg",
+      "imageSHA256": "5d13efa653acbb0583b0a3e4ba321dc264a53496ad308a0183cb33a18a6f6fff",
+      "protectedPixelCount": 953,
+      "protectedChanges": 0,
+      "significantRGBChanges": 115,
+      "physicalDepthShiftSamples": 63
+    }
+  ]
+}

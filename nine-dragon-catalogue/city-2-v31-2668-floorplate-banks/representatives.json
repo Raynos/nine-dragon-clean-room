@@ -1,0 +1,111 @@
+[
+  {
+    "id": "01-rolled-outer-plate",
+    "file": "01-rolled-outer-plate.glb",
+    "description": "Sixteen existing 0.5m outer-line plates with rolled fascia bevel and paired underside channels",
+    "group": "2668",
+    "piece": "22379",
+    "sourceOwners": [
+      "22379",
+      "22374",
+      "22371",
+      "22392",
+      "22357",
+      "22344",
+      "22339",
+      "22336",
+      "22384",
+      "22363",
+      "22366",
+      "22328",
+      "22331",
+      "22349",
+      "22387",
+      "22352"
+    ],
+    "sha256": "0929411379bf175ca5b8085ffe6d6915c0143042fd840d4bde446b18b2902d0d",
+    "normalizedGeometrySHA256": "b57a93129191caddd0b25812163458f30ee3335e8dd5bef6263ad436526d1c9e",
+    "candidateTriangles": 188,
+    "half": [
+      3.2945,
+      0.25,
+      7.552
+    ],
+    "memberPrisms": 15
+  },
+  {
+    "id": "02-deep-tee-outer-plate",
+    "file": "02-deep-tee-outer-plate.glb",
+    "description": "Ten existing 0.6m outer-line plates, deeper layered fascia and independent transverse tee beams",
+    "group": "2668",
+    "piece": "22381",
+    "sourceOwners": [
+      "22381",
+      "22376",
+      "22389",
+      "22346",
+      "22368",
+      "22341",
+      "22360",
+      "22333",
+      "22325",
+      "22354"
+    ],
+    "sha256": "01536848556eeac1bdb2233ad8994ebe3f84808924907de35c39f0fb6ecff7e3",
+    "normalizedGeometrySHA256": "413f24f5e261201bc04c304ed999d99a55c834b22b293ea5e5e52f65f42f640b",
+    "candidateTriangles": 432,
+    "half": [
+      3.2945,
+      0.3,
+      7.72
+    ],
+    "memberPrisms": 36
+  },
+  {
+    "id": "03-closed-inner-service-tray",
+    "file": "03-closed-inner-service-tray.glb",
+    "description": "Ten existing narrow inner-line plates, folded closed perimeter and triple longitudinal channels",
+    "group": "2668",
+    "piece": "22295",
+    "sourceOwners": [
+      "22295",
+      "22292",
+      "22319",
+      "22316",
+      "22322",
+      "22289",
+      "22313",
+      "22304",
+      "22310",
+      "22301"
+    ],
+    "sha256": "f6589930c36264c12f914b0a990047b08855e01b7b4cf553623213fb9ac16dbf",
+    "normalizedGeometrySHA256": "532f453ec33ee705184fe966f43590671a7b99bc90b75435aea06ad55794bc05",
+    "candidateTriangles": 252,
+    "half": [
+      3.1395,
+      0.25,
+      6.592
+    ],
+    "memberPrisms": 21
+  },
+  {
+    "id": "04-coursed-base-bearing",
+    "file": "04-coursed-base-bearing.glb",
+    "description": "One existing 4.1m tall solid support mass, closed core with structural piers and recessed masonry courses",
+    "group": "2668",
+    "piece": "22358",
+    "sourceOwners": [
+      "22358"
+    ],
+    "sha256": "052d8506ee2ad37ca5c8858af36baa0f15a0b137e44f7c4da8810b7d0daca154",
+    "normalizedGeometrySHA256": "ac8075a365caac9baa09f02bdedbd3260a990f26635db35e2a9f0b4842802b96",
+    "candidateTriangles": 468,
+    "half": [
+      3.2945,
+      2.05,
+      6.265
+    ],
+    "memberPrisms": 39
+  }
+]

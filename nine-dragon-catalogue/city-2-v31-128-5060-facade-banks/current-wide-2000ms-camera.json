@@ -1,0 +1,96 @@
+{
+  "source": "archive/wide-2000ms",
+  "up": [
+    -0.06795997325179098,
+    0.9952433302112391,
+    0.06980082883217359
+  ],
+  "author": {
+    "id": "archive/wide-2000ms",
+    "eye": [
+      -2.85676,
+      256.35975,
+      119.03657
+    ],
+    "target": [
+      17.972792081499566,
+      259.282358813216,
+      97.64526060087695
+    ],
+    "hero": {
+      "x": 0.59213,
+      "y": 255.09753,
+      "z": 114.57376
+    },
+    "fov": 52,
+    "trace": {
+      "view": "wide",
+      "elapsed_ms": "2037.13742",
+      "simulation_s": "11.81667",
+      "x": "0.59213",
+      "y": "255.09753",
+      "z": "114.57376",
+      "state": "glide",
+      "grounded": "False",
+      "facing": "2.22481",
+      "yaw": "5.50323",
+      "hands_off": "14.21596",
+      "eye_x": "-2.85676",
+      "eye_y": "256.35975",
+      "eye_z": "119.03657",
+      "qx": "-0.04518",
+      "qy": "0.37608",
+      "qz": "-0.01836",
+      "qw": "-0.9253",
+      "fov": "52",
+      "hp": "100",
+      "pitch": "",
+      "vy": "",
+      "opened": "",
+      "spray_quads": "",
+      "scarf_dx": "",
+      "scarf_dy": "",
+      "scarf_dz": ""
+    },
+    "scope": "Prior actual game recording camera sample, native current-pinned geometry diagnostic. Not matched to any exact archived frame/time.",
+    "quat": [
+      -0.045180122474442,
+      0.37608101948180944,
+      -0.018360049770490376,
+      -0.9253025083134393
+    ],
+    "up": [
+      -0.06795997325179098,
+      0.9952433302112391,
+      0.06980082883217359
+    ]
+  },
+  "eye": [
+    -2.85676,
+    256.35975,
+    119.03657
+  ],
+  "at": [
+    17.972792081499566,
+    259.282358813216,
+    97.64526060087695
+  ],
+  "fov": 52,
+  "aspect": 1.6,
+  "W": 960,
+  "H": 600,
+  "triangles": 427018,
+  "vertices": 901530,
+  "cells": 88,
+  "nearTarget": 0,
+  "farTarget": 108,
+  "nativeInfo": {
+    "source": "c4c9b91e473a8082a45cc3c315e0d6e098f93ec0",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "scope": "Prior recorded actual camera quaternion/eye + current native far/near cell admission; isolated CPU base mesh projection, not live gameplay/dynamic dressing."
+}

@@ -1,0 +1,58 @@
+{
+  "source": "archive/wide-4000ms",
+  "exactSourceCamera": [
+    7.29333,
+    262.50717,
+    114.73529
+  ],
+  "target": [
+    -5.540940756897808,
+    269.2507799959303,
+    88.47114679369255
+  ],
+  "fov": 52,
+  "sourceTriangles": 363480,
+  "contextCells": 93,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 351,
+  "trialTargetVisiblePixels": 331,
+  "stockVisibleOwnerFaces": 7,
+  "trialVisibleOwnerFaces": 8,
+  "exactGuardScreenPixels": 98,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 98,
+  "fullFrameSignificantChangePixels": 105,
+  "fullFrameSignificantChangePercent": 0.018229166666666668,
+  "recessGeomPixels": 161,
+  "visibleGeomPixelsByDesign": {
+    "01-spiral-arc-transfer-rim": 0,
+    "06-ward-phase-octagonal-spandrel": 24,
+    "03-ward-segment-pilaster": 0,
+    "05-ward-blindback-rhythm": 0,
+    "04-ward-return-buttress": 116,
+    "02-wing-landing-drain-nose": 21
+  },
+  "visibleStockOwnerPixelCounts": {
+    "298": 54,
+    "300": 1,
+    "302": 88,
+    "553": 48,
+    "555": 2,
+    "557": 132,
+    "559": 26
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "298": 54,
+    "300": 1,
+    "302": 88,
+    "553": 32,
+    "555": 1,
+    "557": 130,
+    "558": 2,
+    "559": 23
+  },
+  "occlusionTransitionPixels": 22,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched recorded source trace lens, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

@@ -1,0 +1,12 @@
+{
+  "sourcePin": "c4c9b91e473a8082a45cc3c315e0d6e098f93ec0",
+  "sourcePieces": [
+    "290",
+    "3103",
+    "497",
+    "552"
+  ],
+  "registerShards": 22,
+  "workerOwnedFronts": 0,
+  "scope": "Actual current stock source register; no aperture owner overlap."
+}

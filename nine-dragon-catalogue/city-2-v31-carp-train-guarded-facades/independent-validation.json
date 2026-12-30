@@ -1,0 +1,78 @@
+{
+  "exactProtectedTexels": 329027,
+  "sourceFaces": 56,
+  "sourceCornerByteComparisons": 448,
+  "verifiedCandidateTriangles": 1548,
+  "candidateRecessPockets": 50,
+  "nativeFractionalCoordCount": 711,
+  "independentPocketRectangleChecks": 7474,
+  "inwardTriangles": 1140,
+  "retainedGeometryFaces": 28,
+  "retainedGeometryPockets": 50,
+  "retainedGeometryAddedTriangles": 1436,
+  "screenHeldFaces": 1,
+  "models": {
+    "03-cruciform-service-web": {
+      "hash": "a9c7558061246125d3c38d1feb9b70d55d81e1289ae5073b068d0ca12308de00",
+      "triangles": 28,
+      "vertices": 84,
+      "texture": [
+        94,
+        57
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 22,
+      "screenHeld": false
+    },
+    "02-double-lip-deck-fascia": {
+      "hash": "db1ae0b702f94333599bfff83458af4ceac8be16eeff1edd7c4fc98211161cd5",
+      "triangles": 30,
+      "vertices": 90,
+      "texture": [
+        111,
+        24
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 40,
+      "screenHeld": false
+    },
+    "01-buttressed-pedestal-reveal": {
+      "hash": "1c62517785dd22db5506f099a15742dabd9f56f812d0807fa1c880bff1cc60b2",
+      "triangles": 28,
+      "vertices": 84,
+      "texture": [
+        88,
+        24
+      ],
+      "minimumNormalAlignment": 0.9999999403953552,
+      "faceId": 44,
+      "screenHeld": false
+    },
+    "04-faceted-terrace-cassette": {
+      "hash": "743bc59e93ab263a43b97acad0d74dd6ed449d1b2d389220976de5ee3d51bb43",
+      "triangles": 122,
+      "vertices": 366,
+      "texture": [
+        88,
+        212
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 49,
+      "screenHeld": false
+    },
+    "05-deep-loggia-spandrel": {
+      "hash": "433a38c32d8921c832d439bbaa812163cde61f926803495b144ec8cdde4f9f5f",
+      "triangles": 172,
+      "vertices": 516,
+      "texture": [
+        101,
+        311
+      ],
+      "minimumNormalAlignment": 0.9999998807907104,
+      "faceId": 53,
+      "screenHeld": false
+    }
+  },
+  "uniqueSourceOwners": 8,
+  "scope": "Independent exact source owner and cell corner validation, world OBB and projected UV coverage, complete real/nominal guard rectangle separation, protected texel byte equality, embedded GLB structure and flat-normal orientation. Fractional source coordinates must be reconstructed analytically; do not mount via rounded uint8 vertex coord. No live renderer/production claim."
+}
