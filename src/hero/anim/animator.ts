@@ -494,6 +494,15 @@ export class Animator {
 
     // ---- off the ground and the special modes
     if (this.wAir > 0.002) { this.poseAir(this.tmp, st, m === 'vault'); p.lerp(this.tmp, this.wAir); }
+    if (st.landsIn !== undefined && st.grounded) {
+      // He yields further than the passive landing spring, from the
+      // first boot to the second, before rising back into his guard.
+      const t = -st.landsIn, take = ss(0, .096, t) * (1 - ss(.115, .36, t));
+      const depth = .155 * s * take;
+      p.hips.y -= depth; p.hips.z -= .053 * s * take;
+      p.hipsRot.x += .21 * take; p.spine.x += .13 * take; p.neck.x -= .14 * take;
+      p.handL.pos.y -= depth; p.handR.pos.y -= depth;
+    }
     if (this.wDodge > 0.002) { this.poseDodge(this.tmp, vf, vs, speed); p.lerp(this.tmp, this.wDodge); }
     if (this.wStun > 0.002 && st.grounded) { this.poseStun(this.tmp, p); p.lerp(this.tmp, this.wStun); }
     if (this.wStiff > 0.002) { this.poseStiff(this.tmp, p, st, sinF, cosF, stiff); p.lerp(this.tmp, this.wStiff); }
@@ -1352,7 +1361,30 @@ export class Animator {
     set('L', this.cvL, G[0] - 0.06 * slow + 0.12 * beat, G[1] - 0.06 * slow, G[2] - b * beat * 0.85 + 0.1 * Math.sin(t * 5.3 + 1.9), G[3], 0.22, 0.28);
   }
 
+  /** A planned drop. Bring the leading knee up for clearance, reach
+   *  down with the other boot, then fold over it as it takes the load.
+   *  The ground spring and foot solver handle actual contact. */
+  private poseDrop(p: Pose, left: number): void {
+    const S = this.S, ready = ss(.4, .54, left), reach = ss(.26, .035, left);
+    const gather = (1 - ready) * (1 - reach);
+    p.hips.set(.025 * this.s * reach, -.072 * this.s * ready, 0);
+    p.hipsRot.set(.12 * ready + .085 * gather, -.19 * gather, -.061 * reach);
+    p.spine.set(.13 + .074 * gather, .09 * gather, -.06 * reach);
+    p.chest.set(.12 + .066 * ready, .21 * gather, .051 * reach);
+    p.neck.set(-.07, 0, 0); p.head.set(.07 - .13 * reach, 0, 0);
+    p.shrugL = .055 * gather; p.shrugR = .026 * gather;
+    S.trunk(p);
+    S.leg(p, 'L', .49 + .69 * gather, .13 + .09 * gather, 1.01 + .53 * gather);
+    S.leg(p, 'R', .44 * ready + .24 * gather + .11 * reach, .14, .91 * ready + 1.25 * gather + .35 * reach);
+    p.footL.pitch = .12 + .25 * gather; p.footR.pitch = .09 + .47 * gather;
+    p.footL.yaw = p.footR.yaw = p.footL.spread = p.footR.spread = 0;
+    S.arm(p, 'L', .64 + .41 * gather, .36 + .49 * gather + .35 * reach, .73 - .38 * gather, .14);
+    S.arm(p, 'R', -.36 + .51 * reach, .39 + .34 * gather, .78, .16);
+    p.handL.curl = .14; p.handL.spread = .61; p.handR.curl = 1; p.handR.spread = 0;
+  }
+
   private poseAir(p: Pose, st: HeroState, vault: boolean) {
+    if (st.landsIn !== undefined) return this.poseDrop(p, st.landsIn);
     const S = this.S, vy = st.vel.y, up = ss(1.5, 7, vy), down = ss(-2, -11, vy), mid = 1 - up - down;
     const t = this.t, flail = down * Math.min(1, this.airT * 0.7), fl = this.flip, tuck = Math.max(fl, vault ? 0.7 : 0);
     p.hips.set(0, 0.03 * this.s * mid, 0);

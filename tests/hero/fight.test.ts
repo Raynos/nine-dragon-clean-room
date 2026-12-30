@@ -38,6 +38,32 @@ describe('a blow that lands', () => {
 });
 
 describe('a fall', () => {
+  it('gathers for a planned roof landing, reaches with one boot and takes the weight on the deck', () => {
+    const b = body(), st = stand(), { id, at } = b;
+    st.armed = true;
+    b.run(st, .3);
+    const upright = at(id.hips).y;
+    st.grounded = false;
+    const drop = (t: number) => {
+      st.landsIn = .55 - t;
+      st.vel.y = -40 * t;
+      st.pos.y = 6.05 - 20 * t * t;
+    };
+    b.run(st, .29, drop);
+    const gathered = at(id.footL).z - at(id.footR).z;
+    expect(gathered).toBeGreaterThan(.33);
+    expect(at(id.handL).x - at(id.handR).x).toBeGreaterThan(.73);
+    b.run(st, .25, t => drop(t + .29));
+    expect(Math.abs(at(id.footL).z - at(id.footR).z)).toBeLessThan(gathered - .14);
+    expect(at(id.footL).y - at(id.footR).y).toBeGreaterThan(.045);
+    st.grounded = true; st.pos.y = st.vel.y = 0;
+    b.run(st, .1, t => { st.landsIn = -t; });
+    expect(at(id.hips).y).toBeLessThan(upright - .13);
+    expect(at(id.footR).y).toBeGreaterThan(.02);
+    st.landsIn = undefined;
+    b.run(st, .6);
+    expect(at(id.hips).y).toBeGreaterThan(upright - .04);
+  });
   it('goes four ways, lies where each puts him, and he gets up from each', () => {
     const lies: Record<FallWay, (head: Vector3, hips: Vector3) => boolean> = {
       back: (h, p) => h.z < p.z - 0.3, front: (h, p) => h.z > p.z + 0.3, left: (h, p) => h.x > p.x + 0.25, right: (h, p) => h.x < p.x - 0.25, knee: (h, p) => h.x > p.x + 0.2,

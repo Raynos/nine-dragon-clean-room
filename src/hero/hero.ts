@@ -158,7 +158,9 @@ export class Hero {
     const s = this.body.s, src = state ?? this.rest, st = this.st;
     // stairs arrive as jumps in height; the eye gets a ramp
     if (this.lifted) this.visY += src.pos.y - this.wasY; this.wasY = src.pos.y;
-    this.visY = Number.isNaN(this.visY) || !src.grounded || src.carried || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
+    // A planned drop has a measured instant of contact. Running the
+    // stair ramp over it leaves the boots hovering through the impact.
+    this.visY = Number.isNaN(this.visY) || !src.grounded || src.carried || src.landsIn !== undefined || Math.abs(src.pos.y - this.visY) > 0.6 ? src.pos.y : this.visY + (src.pos.y - this.visY) * (1 - Math.exp(-16 * dt));
     // (down a stair that ramp trails a hand's length over him, and his round body rides on the edges, another hand over the treads: his legs did not reach them)
     // (only while he goes: once he stands, the hips see to it)
     const down = src.grounded ? Math.max(0, -(this.ground?.rise?.() ?? 0)) : 0, goes = Math.hypot(src.vel.x, src.vel.z), low = down * (Math.min(6, goes) / 16 + RIDES * Math.min(1, goes));
@@ -167,7 +169,7 @@ export class Hero {
     // (what is left out of a state stays as it last was; these are for now only)
     // The rack authors two-handed constraints only while wielding a pole.
     // Letting the last one persist overrides later attacks and speaking hands.
-    st.pole = src.pole; st.clip = src.clip ?? null; st.contact = src.contact; st.opponent = src.opponent; st.load = src.load ?? null;
+    st.pole = src.pole; st.clip = src.clip ?? null; st.contact = src.contact; st.opponent = src.opponent; st.load = src.load ?? null; st.landsIn = src.landsIn;
     st.speak = src.speak ?? 0; st.listen = src.listen ?? 0; st.stare = src.stare ?? 0; st.blow = src.blow ?? null;
     this.group.position.set(st.pos.x, st.pos.y, st.pos.z);
     this.group.rotation.set(0, st.facing, 0);

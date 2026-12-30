@@ -205,6 +205,10 @@ export class FoeBody {
     // (who has not seen anybody yet has nothing to be on guard against)
     const stands = own ?? STANDS[f.kind.id], calm = !f.awake || (waits && as === 'wait'), easy = calm ? stands?.calm ?? stands?.waits : waits ? stands?.waits : null;
     st.stance = stands && (f.awake || f.st === 'idle') && !f.broken ? ((f.mind?.look?.k ?? 0) > 0 && own?.heavy?.[as]) || own?.stances?.[as] || (easy ? easy[f.id % easy.length] : stands.rest) : null; this.life.phase = f.id * 2.37; this.life.heat = calm ? 0.15 : 0.8; st.life = st.stance ? this.life : null;
+    // His fighting stance would otherwise cross both arms over his
+    // chest in mid-air and straighten his knees on the impact frame.
+    st.landsIn = busy ? undefined : f.mind?.look?.landsIn;
+    if (st.landsIn !== undefined && st.landsIn > -.18) st.stance = st.life = null;
     st.blow = hit ? b : null; st.action = null; st.clip = null; st.face = this.mien ?? (f.awake ? FACES.fight : null);
     st.lookAt = f.awake && !lying ? { x: hero.x, y: hero.y + 1.5, z: hero.z } : null;
     if (fin) { const k = finisherOf(f.id); st.action = { name: k.foe, t: setPiece(k.hero, fin.t, fin.move.wind, fin.move.end) }; st.face = FACES.hurt; }

@@ -154,6 +154,8 @@ export interface HeroState {
   stance?: string | null;
   /** a line at his belt has him and he hangs on it: where it is fast, in the world, and whether he is hauling himself up it */
   rope?: (Vec3Like & { up: boolean }) | null;
+  /** Planned drop to a moving deck, seconds to touchdown. Negative as the legs take the weight. */
+  landsIn?: number;
   /** he is alive in that stance: it breathes, gives with his steps and shifts its weight. `phase`: his own (s), so that no two of a crew move together; `heat`: 0 watching, 1 about to go for somebody */
   life?: { phase: number; heat: number; /** Place in the stance clip (0 to 3) when a gesture follows a spoken line. */ gesture?: number | null } | null;
   /** Live opponent's weapon constraints. Wind is the duration of this tell, in seconds. */
