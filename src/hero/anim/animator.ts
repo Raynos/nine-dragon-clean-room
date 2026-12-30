@@ -1163,13 +1163,33 @@ export class Animator {
           if (f.dur < was && e < 0.95) { const less = (left0 - f.dur * (1 - f.u)) * e / (1 - e); f.ox -= vx * less; f.oz -= vz * less; left0 = f.dur * (1 - f.u); }
         }
         f.u = Math.min(1, f.u + dt / f.dur);
+        // Stop the boot short of the door before sampling the floor.
+        // On level ground the ankle still swings with him until it too
+        // reaches that plane. Pulling the entire step back would put
+        // the trailing leg almost a metre behind him at a dead stop.
+        const room = st.elbowRoom;
+        let back = 0, shift = 0;
+        if (room) {
+          const x = tx - st.pos.x, z = tz - st.pos.z;
+          const side = x*cosF - z*sinF;
+          back = Math.max(0, x*sinF + z*cosF - (room.front - .1*s));
+          shift = clamp(side,.093*s-room.right,room.left-.093*s) - side;
+          tx += shift*cosF - back*sinF;
+          tz -= shift*sinF + back*cosF;
+        }
         f.tx = tx; f.tz = tz; f.ty = gnd(tx, tz) + this.ballH;
         const rise = f.ty - f.fy, run = g.run * (moving ? 1 : 0);
         // the swing is drawn from the body, not the ground: the foot trails, folds up behind, then comes
         // through under the hips to where it will land. (Drawn across the ground it reached a stride ahead.)
         const w = clamp((f.u - 0.04 * run) / (1 - 0.04 * run), 0, 1), e = w * w * (3 - 2 * w);
         /* (down a stair it is over its tread a picture before it stands there: it came past the last edge as it landed, and fell the whole step at once) */ const still = f.down ? Math.max(0, left0 - dt * SETTLED) : left0;
-        const lx = tx - still * vx - st.pos.x, lz = tz - still * vz - st.pos.z;
+        let lx = tx - still * vx - st.pos.x, lz = tz - still * vz - st.pos.z;
+        if (back || shift) {
+          const lead = clamp(still*(vx*sinF + vz*cosF),0,back);
+          const across = clamp(still*(vx*cosF - vz*sinF),Math.min(0,-shift),Math.max(0,-shift));
+          lx += across*cosF + lead*sinF;
+          lz += lead*cosF - across*sinF;
+        }
         const trail = moving ? -0.1 * run * s * Math.sin(Math.PI * Math.min(1, f.u / 0.5)) / Math.max(speed, 1) : 0;
         f.x = st.pos.x + lerp(f.ox, lx, e) + vx * trail; f.z = st.pos.z + lerp(f.oz, lz, e) + vz * trail;
         // clear whatever is between: lift more when stepping up; a runner's heel peaks early, behind
