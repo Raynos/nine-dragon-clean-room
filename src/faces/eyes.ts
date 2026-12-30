@@ -45,12 +45,19 @@ function curve(points: [number, number, number][], centre: [number, number, numb
 /** Every lamp that shines on an eye stands in it as a small light, between where he looks and where it would lie on a plain ball, so that it is on the
  *  iris of whoever looks past the lamp as well. It grows with the distance: a true one is less than a pixel wide from three steps away */
 class EyeLight extends THREE.PhysicalLightingModel {
-  constructor(private readonly ahead: N, private readonly round: N, private readonly free: N, private readonly panes: N) { super(true); }
+  constructor(private readonly ahead: N, private readonly round: N, private readonly free: N, private readonly panes: N,
+    private readonly radial: N, private readonly rim: N) { super(true); }
   override direct(data: N, builder: N): void {
     super.direct(data, builder);
     const { lightDirection: L, lightColor, reflectedLight } = data, at = normalize(this.ahead.add(normalize(L.add(positionViewDirection)).mul(.55)));
     const wide = clamp(positionView.z.negate().mul(.022).add(.055), .06, .14), off = acos(clamp(dot(this.round, at), -1, .99999));
-    reflectedLight.directSpecular.addAssign(lightColor.mul(smoothstep(wide, wide.mul(.55), off)).mul(smoothstep(.0, .45, dot(this.ahead, L))).mul(this.free).mul(.8));
+    const facing = smoothstep(0, .45, dot(this.ahead, L));
+    reflectedLight.directSpecular.addAssign(lightColor.mul(smoothstep(wide, wide.mul(.55), off)).mul(facing).mul(this.free).mul(.8));
+    // Refraction gathers the incident light on the far side of the
+    // pupil. A little of it travels across to the opposite limbus too.
+    // Approximate the two as one radial profile, driven by each lamp.
+    const across = clamp(dot(this.radial, L).mul(-1.26).sub(.08), 0, 1);
+    reflectedLight.directDiffuse.addAssign(lightColor.mul(this.rim).mul(facing.mul(across).mul(across)));
   }
   override indirectSpecular(builder: N): void {
     super.indirectSpecular(builder);
@@ -63,7 +70,8 @@ class EyeLight extends THREE.PhysicalLightingModel {
 }
 class EyeMaterial extends THREE.MeshPhysicalNodeMaterial {
   ahead: N = vec3(0, 0, 1); round: N = vec3(0, 0, 1); free: N = float(1); panes: N = float(0);
-  override setupLightingModel(): THREE.PhysicalLightingModel { return new EyeLight(this.ahead, this.round, this.free, this.panes); }
+  radial: N = vec3(0, 1, 0); rim: N = vec3(0);
+  override setupLightingModel(): THREE.PhysicalLightingModel { return new EyeLight(this.ahead, this.round, this.free, this.panes, this.radial, this.rim); }
 }
 
 export interface EyeLook { iris?: [number, number, number]; ring?: [number, number, number]; /** sine of elevation to the brim */ brim?: number }
@@ -98,17 +106,24 @@ function material(): THREE.Material {
   const collar = smoothstep(.62, .46, r).mul(smoothstep(.34, .44, r));
   let iris: N = mix(ring, tone, clamp(fibre.mul(1.25).mul(smoothstep(1.02, .5, r)).add(collar.mul(.35)), 0, 1));
   iris = iris.mul(smoothstep(1, .82, r).mul(.72).add(.28)).mul(smoothstep(.36, .44, r));
-  // light through the cornea gathers on the far side of the iris
-  iris = iris.mul(smoothstep(.006, -.006, hit.y).mul(.9).add(.6));
+  // At speaking distance a pixel can cover the entire limbus.
+  const pixel = clamp(length(t.fwidth(p.xy)).div(IRIS).mul(.36), .018, .27).toVar('eyePixel');
+  const boundary = pixel.add(.064);
+  const pigment = smoothstep(boundary.add(1), boundary.oneMinus(), out);
+  const irisEdge = max(0, abs(out.sub(.98)).sub(pixel.mul(.26)));
+  const scatter = smoothstep(pixel.add(.12), .008, irisEdge).mul(float(.12).div(pixel.add(.12)));
+  m.radial = normalize(transformNormalToView(vec3(hit, .00003)));
   const across = abs(p.x).div(radius);
   const vein = smoothstep(.60, .74, mx_noise_float(vec3(p.x.mul(420), p.y.mul(1500), p.z.mul(300)).add(mx_noise_float(p.mul(600)))).mul(.5).add(.5)).mul(smoothstep(.45, .85, across));
-  let white: N = mix(vec3(.245, .222, .208), vec3(.24, .145, .125), smoothstep(.66, .98, across).mul(.7));
+  let white: N = mix(vec3(.295, .270, .258), vec3(.278, .154, .142), smoothstep(.56, .97, across).mul(.81));
   white = mix(white, vec3(.30, .085, .065), vein.mul(.5));
   // the lids: a deep soft shade under the upper one, a thin one over the lower
   const q = turnBack.mul(vec4(p, 0)).xyz, line = (c: N): N => c.x.add(q.x.mul(c.y)).add(q.x.mul(q.x).mul(c.z));
   const top = mix(line(up), line(low), shut), bottom = line(low);
   const lid = smoothstep(0, .0052, top.sub(q.y)).mul(.86).add(.14).mul(smoothstep(-.0004, .0016, q.y.sub(bottom)).mul(.4).add(.6));
-  m.colorNode = mix(white, iris, smoothstep(1.07, .93, out)).mul(lid).mul(smoothstep(1.1, .62, across).mul(.42).add(.58));
+  m.colorNode = mix(white, iris, pigment).mul(lid).mul(smoothstep(1.1, .62, across).mul(.46).add(.54));
+  const caustic = iris.mul(smoothstep(.41, .73, r).mul(pigment).mul(.66));
+  m.rim = caustic.add(vec3(.048, .032, .023).mul(scatter)).mul(lid).toVar('irisCaustic');
   m.specularIntensityNode = lid; m.clearcoatNode = smoothstep(.0002, .0022, top.sub(q.y)).mul(.75).add(.25);
   m.envMapIntensity = 1.0;
   const room = own(new THREE.Vector4(), (_f, o) => ceiling.seen(o.matrixWorld, (o.userData.eye as Eye).room));
@@ -121,9 +136,14 @@ function material(): THREE.Material {
   // lamp's glint with the filaments actually visible under the brim.
   const ray = reflect(v.negate(), n), brow = turnBack.mul(vec4(ray, 0)).y;
   const { tubes, windows } = ceiling.glint(room, ray, brow, brim);
-  const clear = smoothstep(1.25, 1.05, out).mul(smoothstep(0, .0012, top.sub(q.y)));
+  // A tube or an opening in the car also reflects off the tear film
+  // over the whites. Only the small response to a distant lamp lives
+  // entirely on the raised cornea.
+  const clear = smoothstep(0, .0012, top.sub(q.y)).mul(smoothstep(-.0004, .00045, q.y.sub(bottom)))
+    .mul(smoothstep(.94, .72, across)).toVar('clearSclera');
   m.panes = windows.mul(clear);
-  m.emissiveNode = front.mul(room.w.mul(.92).oneMinus()).add(tubes).add(festival('eyes')).mul(clear);
+  const high = smoothstep(1.25, 1.05, out);
+  m.emissiveNode = front.mul(room.w.mul(.92).oneMinus()).add(festival('eyes')).mul(high).add(tubes).mul(clear);
   // under the lids there is nothing to see, and a cheek that rises would let the ball through
   m.maskNode = q.y.greaterThan(bottom.sub(.0009)).and(q.y.lessThan(line(up).add(.0016)));
   return (ofAll = m);

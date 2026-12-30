@@ -33,6 +33,10 @@ it('uses the existing indirect light for all 24 coach panes without a reflection
   const ball = eyes.group.children[0] as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
   const { fragment } = compile(ball.material, true);
   expect(fragment).toMatch(/indirectSpecular = .*fixedPanes/);
+  // The crescent on the far side of the iris comes from this lamp.
+  // No extra light probe, lookup, or painted patch on the surface.
+  expect(fragment).toMatch(/directDiffuse = .*irisCaustic/);
+  expect(fragment.includes('clearSclera')).toBe(true);
   expect(fragment.includes('festival')).toBe(true);
   expect(fragment.split('\n').filter(line => line.includes('textureSample') && !line.includes('Roughness'))).toHaveLength(0);
 });
