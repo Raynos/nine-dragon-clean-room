@@ -19,9 +19,11 @@ const rotation = new Quaternion(), finish = new Quaternion();
  * it there while the right hand lets go. Carry the folded canopy clear
  * of the hat, then roll the wrist to hook it over the sash. */
 export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s: number, t: number): void {
-  const push = ss(.035,.315,t), lower = ss(.266,.632,t);
-  const tuck = ss(.63,SASH.hooked,t), release = ss(SASH.hooked,SASH.free,t);
-  const letGo = ss(.158,.502,t), around = ss(.296,.753,t);
+  // Start turning while the hands are high and spread the drop over
+  // the full sweep. The ferrule is nearly a metre out from his palm.
+  const push = ss(.035,.315,t), lower = ss(.274,.745,t);
+  const tuck = ss(.65,SASH.hooked,t), release = ss(SASH.hooked,SASH.free,t);
+  const letGo = ss(.18,.62,t), around = ss(.216,.8,t);
   p.shrugL = lerp(.3,p.shrugL,lower);
   p.shrugR = lerp(.3,p.shrugR,letGo);
   S.trunk(p);
@@ -38,14 +40,18 @@ export function stow(p: Pose, q: Pose, S: Solver, hip: number, chest: number, s:
   S.hold(q,'L',at,axis,edge);
   q.handL.pole.set(.8,-.2-.45*lower,.3-.92*lower);
   q.handL.curl = 1 - .67*ss(.941,1.047,t);
-  q.handL.thumb = .9;
+  q.handL.thumb = 1;
   p.handL.lerp(q.handL,1-release);
   if (letGo < 1) {
     S.dirFromChest(edge.set(.3,0,1));
     S.hold(q,'R',at.addScaledVector(axis,SASH.grip*s),axis,edge);
-    q.handR.pole.set(-.8,-.2,.3);
-    q.handR.curl = 1 - .65*ss(.142,.231,t);
-    q.handR.thumb = .9;
+    // Unwrap and come around the outside of the other fist. The
+    // elbow leads back to clear the brim as the palm descends.
+    const away = ss(SASH.transfer,.28,t), open = ss(.142,.231,t);
+    q.handR.pos.addScaledVector(S.dirFromChest(edge.set(-.325,.008,.057)),s*away);
+    q.handR.pole.set(-.8,-.2,.3-.55*ss(.142,.256,t));
+    q.handR.curl = 1 - .65*open;
+    q.handR.thumb = .9 - .5*open;
     p.handR.lerp(q.handR,1-letGo);
   }
 }

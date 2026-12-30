@@ -31,10 +31,12 @@ for (const [tier, hz] of [['heroPhone',20],['hero',30],['hero',60]] as const) {
     const shade = actor.umbrella!, { head, gripL, gripR } = actor.sockets;
     const q = new Quaternion(), v = new Vector3(), p = new Vector3(), socket = new Vector3();
     const ferrule = new Vector3(), last = new Vector3();
+    const elbow = new Vector3(), wrist = new Vector3(), before = new Vector3();
     const inHat = new Matrix4();
     const cloth = shade.geometry.getAttribute('position');
     let clearance = 10, shared = 0, speed = 0, closed = 0, absent = 0, off = 0, rim = 0;
     let opening = 1, rate = 0, reach = 0;
+    let separation = 1, sleeve = 1, wristSpeed = 0;
     for (let j = 0; j <= hz * 1.25; j++) {
       if (j) actor.update(1/hz, st);
       actor.group.updateMatrixWorld(true);
@@ -47,6 +49,19 @@ for (const [tier, hz] of [['heroPhone',20],['hero',30],['hero',60]] as const) {
       if (t > .28) reach = Math.max(reach, Math.abs(ferrule.x - actor.group.position.x));
       if (j) speed = Math.max(speed, last.distanceTo(ferrule)*hz);
       last.copy(ferrule);
+      // A straight blend down to idle sends the right fist through the
+      // left at about 230 ms, then the forearm through the straw brim.
+      separation = Math.min(separation, gripL.getWorldPosition(v).distanceTo(gripR.getWorldPosition(p)));
+      actor.bones[actor.rig.id.foreR].getWorldPosition(elbow);
+      actor.bones[actor.rig.id.handR].getWorldPosition(wrist);
+      if (j) wristSpeed = Math.max(wristSpeed, before.distanceTo(wrist)*hz);
+      before.copy(wrist);
+      for (let i = 0; i <= 10; i++) {
+        head.worldToLocal(p.lerpVectors(elbow, wrist, i/10));
+        const r = Math.hypot(p.x, p.z - .004), k = actor.rig.m.hk;
+        const crown = k*(.07-.15*Math.pow(r/(.294*k),.92));
+        sleeve = Math.min(sleeve, Math.max(r-.294*k, Math.abs(p.y-crown)));
+      }
       const axis = v.set(0,1,0).applyQuaternion(shade.getWorldQuaternion(q));
       for (const hand of [gripL,gripR]) {
         const offset = hand.getWorldPosition(socket).sub(shade.getWorldPosition(p));
@@ -67,13 +82,16 @@ for (const [tier, hz] of [['heroPhone',20],['hero',30],['hero',60]] as const) {
         clearance = Math.min(clearance,brim,face);
       }
     }
-    const got = JSON.stringify({ absent, rate, speed, shared, off, clearance, closed, rim, reach });
+    const got = JSON.stringify({ absent, rate, speed, shared, off, clearance, closed, rim, reach, separation, sleeve, wristSpeed });
     expect(absent, got).toBe(0);
     expect(rate, got).toBeLessThan(5);
     expect(closed, got).toBeGreaterThan(.32);
     expect(closed, got).toBeLessThan(.53);
     expect(reach, got).toBeLessThan(.96);
-    expect(speed, got).toBeLessThan(11);
+    expect(separation, got).toBeGreaterThan(.082);
+    expect(sleeve, got).toBeGreaterThan(.05);
+    expect(wristSpeed, got).toBeLessThan(6.2);
+    expect(speed, got).toBeLessThan(7.3);
     expect(shared, got).toBeLessThan(.013);
     expect(off, got).toBeLessThan(.017);
     expect(clearance, got).toBeGreaterThan(.025);
