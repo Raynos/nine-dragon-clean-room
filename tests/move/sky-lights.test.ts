@@ -2,6 +2,35 @@ import { expect, it } from 'vitest';
 import { SkyLights } from '../../src/districts/dragon-gate/sky-lights';
 import { rank } from '../../src/look/turns';
 
+it('opens gently with reduced motion and keeps the salute and its reports', () => {
+  const s = new SkyLights(true), eye = { x: 4, y: 260, z: 112 };
+  const rise = (gentle: boolean) => {
+    s.flow.gentle = gentle;
+    s.flow.salute('return');
+    let peak = 0, sparks = 0, flash = 0, reports = 0, firstLight = 0;
+    for (let i = 0; i < 170; i++) {
+      s.advance(1/45, eye, cue => { if (cue === 'break') reports++; });
+      const g = s.mesh.geometry, light = g.getAttribute('aHeat');
+      for (let j = 0; j < g.drawRange.count/6*4; j += 4) {
+        const value = light.getX(j)+light.getY(j)+light.getZ(j);
+        sparks += value;
+        if (s.flow.shells[3]!.age < .083) firstLight = Math.max(firstLight,value);
+        peak = Math.max(peak,value);
+      }
+      for (const shell of s.flow.shells) flash = Math.max(flash,shell.power);
+    }
+    s.clear();
+    return { peak, sparks, flash, reports, firstLight };
+  };
+  const full = rise(false), low = rise(true);
+  expect(low.reports).toBe(3);
+  expect(low.peak).toBeLessThan(full.peak*.28);
+  expect(low.sparks).toBeGreaterThan(full.sparks*.04);
+  expect(low.firstLight).toBeLessThan(full.firstLight*.1);
+  expect(low.flash).toBeLessThan(.075);
+  s.dispose();
+});
+
 it('ranks the powder at the volley, before the first light leaves the rail', () => {
   const s = new SkyLights(false), hero = { x: -10.3, y: 250, z: 117.6 };
   try {

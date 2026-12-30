@@ -35,6 +35,7 @@ export class SkyLights {
   private readonly grain: Vec = { x: 0, y: 0, z: 0 };
   private n = 0;
   private priming = 0;
+  private readonly reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
 
   constructor(phone: boolean) {
     this.flow = new FireSky(phone);
@@ -109,10 +110,13 @@ export class SkyLights {
     if (t <= 0 || t >= a.life) return;
     const heat = heatAt(a, t);
     if (heat < .007) return;
-    const glow = heat * (1 + .24 * Math.sin(a.phase + t * 36.5));
+    // Keep the long arcs as a navigation cue with reduced motion.
+    // Lose the ignition flash, the pulsing tips and the flying dross.
+    const gentle = this.flow.gentle;
+    const glow = heat * (gentle ? .19 * smooth(.02, .46, t) : 1 + .24 * Math.sin(a.phase + t * 36.5));
     // The camera can resolve a few orange flecks behind a hot trail.
     // Two generations, each alive for under half a second.
-    if (a.trail > .29) {
+    if (!gentle && a.trail > .29) {
       const period = .184 + .05 * Math.cos(a.phase);
       const offset = (t + a.phase) % period;
       for (let j = 0; j < 2; j++) {
@@ -133,7 +137,7 @@ export class SkyLights {
       const px = b.x + a.vx * d + .81 * w;
       const py = b.y + a.vy * d - G / a.drag * w;
       const pz = b.z + a.vz * d;
-      const cinder = .64 + .36 * Math.sin(a.phase + age * 55);
+      const cinder = gentle ? .64 : .64 + .36 * Math.sin(a.phase + age * 55);
       const f = glow * (1 - u) * (1 - u) * (u === 0 ? 8.2 : 3.36 * cinder);
       if (u > 0) this.streak(x, y, z, px, py, pz, a.width * (1.12 - u * .42), a.flare ? HOT : a.colour, e, f);
       else if (a.flare) {
@@ -160,14 +164,14 @@ export class SkyLights {
         const px = b.x + Math.sin(u * 7) * .19 * (1 - u);
         const py = b.foot.y + (b.y - b.foot.y) * u * (1.5 - .5 * u);
         const pz = b.z + (1 - u) * 2;
-        const f = (5 + 2 * Math.sin(u * 138)) * (1 - j / 11) ** 2;
+        const f = (this.flow.gentle ? .33 : 5 + 2 * Math.sin(u * 138)) * (1 - j / 11) ** 2;
         if (e) this.streak(x, y, z, px, py, pz, .094, HOT, e, f);
         else this.spot(px, py, pz, .37, HOT, f * 2.7);
         x = px; y = py; z = pz; e = f;
       }
     }
     if (t < 0) return;
-    if (b.power > .001) {
+    if (b.power > .001 && !this.flow.gentle) {
       this.spot(b.x, b.y, b.z, 1.3 + 7 * t, HOT, b.power * 12 * Math.exp(-7.2 * t));
       this.spot(b.x, b.y, b.z, 6 + 8 * t, b.tint, b.power * (b.tint[0] < .3 ? .78 : 1.5));
     }
@@ -176,6 +180,7 @@ export class SkyLights {
 
   advance(dt: number, eye: Vec, hear?: (id: SkyCall, at: Vec) => void): void {
     if (!this.flow.live && !this.priming) { this.mesh.visible = this.smoke.mesh.visible = false; return; }
+    if (this.reduced) this.flow.gentle = this.reduced.matches;
     this.flow.advance(dt, eye, hear);
     this.smoke.draw(eye, this.priming > 0);
     this.eye = eye;

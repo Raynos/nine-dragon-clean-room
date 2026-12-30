@@ -93,7 +93,7 @@ export class Flower {
     this.plume = this.heard = this.crackle = false;
     this.power = this.radius = 0;
   }
-  update(dt: number, eye: Vec, hear?: Hear): void {
+  update(dt: number, eye: Vec, hear?: Hear, gentle = false): void {
     if (!this.live) return;
     const t = this.age += dt;
     if (t < -this.flight) return;
@@ -108,7 +108,9 @@ export class Flower {
     let burning = 0;
     for (const a of this.stars) burning += heatAt(a, t - a.start);
     const flash = t < .7 ? .91 * Math.exp(-18 * t) + .09 * Math.exp(-7.2 * t) : 0;
-    this.power = Math.min(1, flash + .35 * burning / this.stars.length);
+    this.power = gentle
+      ? .056 * smooth(0, .41, t) * burning / this.stars.length
+      : Math.min(1, flash + .35 * burning / this.stars.length);
     this.radius = this.room * fall(t, 1.48);
     if (!this.heard && t >= time(this)) {
       this.heard = true;
@@ -123,6 +125,7 @@ export class Flower {
 
 export class FireSky {
   readonly shells: Flower[];
+  gentle = false;
   constructor(phone: boolean) {
     // The second arc begins as the courier clears the roof a second time.
     this.shells = [
@@ -140,7 +143,7 @@ export class FireSky {
     for (let j = i; j < i + 3; j++) this.shells[j]!.start();
   }
   advance(dt: number, eye: Vec, hear?: Hear): void {
-    if (dt > 0) for (const b of this.shells) b.update(dt, eye, hear);
+    if (dt > 0) for (const b of this.shells) b.update(dt, eye, hear, this.gentle);
   }
   clear(): void {
     for (const b of this.shells) { b.age = Infinity; b.power = b.radius = 0; }
