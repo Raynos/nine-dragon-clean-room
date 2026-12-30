@@ -16,7 +16,7 @@ export function together(all: readonly SideRail[]): SideRail[][] { const out: Si
 class SideRails implements Painter {
   private readonly all: { mesh: THREE.Mesh; at: THREE.Vector3; round: number }[];
   constructor(site: Site, list: readonly SideRail[]) {
-    this.all = together(list).map((some) => { const g = whole(drawn(some).build()); g.computeBoundingSphere(); const { center, radius } = g.boundingSphere!, mesh = new THREE.Mesh(g, site.skin); mesh.name = `railing beside a way: ${some[0]!.of}`; mesh.visible = false; mesh.matrixAutoUpdate = false; site.scene.add(mesh); return { mesh, at: center.clone(), round: radius }; });
+    this.all = together(list).map((some) => { const g = whole(drawn(some).build()); g.computeBoundingSphere(); const { center, radius } = g.boundingSphere!, mesh = new THREE.Mesh(g, site.skin); mesh.name = `railing beside a way: ${some[0]!.of}`; mesh.receiveShadow = true; mesh.visible = false; mesh.matrixAutoUpdate = false; site.scene.add(mesh); return { mesh, at: center.clone(), round: radius }; });
   }
   stands(): void { /* it signs for none of the city's parts */ }
   near(): void { /* the same near and far */ }
