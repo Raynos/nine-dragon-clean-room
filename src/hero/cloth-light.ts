@@ -1,7 +1,7 @@
 // Light returning through a moving paper shade onto nearby cloth. A broad
 // emitter has a softer response than the point lamp at its centre. Retain
 // its incident colour and average direction at two heights on the wearer.
-import { Vector3, Vector4 } from 'three/webgpu';
+import { type Object3D, Vector3, Vector4 } from 'three/webgpu';
 import type { Vec } from '../core/hook';
 
 interface Solid {
@@ -16,6 +16,12 @@ const empty = { axis: new Vector4(0, 0, 0, 0), light: new Vector3(), source: new
 export function fabricAt(scene: object | null, canopy: boolean): typeof empty {
   const glow = scene && scenes.get(scene);
   return glow ? canopy ? glow.canopy : glow.coat : empty;
+}
+
+/** The three levels of a resident's mesh share their parent's light. */
+export function onStreet(scene: object | null, object: Object3D | null): typeof empty {
+  const glow = scene && scenes.get(scene);
+  return glow && object ? glow.resident(object.parent ?? object) : empty;
 }
 
 class Shade {
@@ -62,12 +68,44 @@ class Shade {
   }
 }
 
+// The square can carry dozens of lanterns. A resident sees the two with
+// most incident energy and the strongest shell. Recheck shelter as either
+// end of the ray moves, and periodically for a moving awning.
+class Sight {
+  private readonly eye = new Vector3();
+  private readonly source = new Vector3();
+  private until = -1;
+  private clear = false;
+  sees(world: Solid, time: number, at: Vector3, x: number, y: number, z: number): boolean {
+    if (time < this.until && at.distanceToSquared(this.eye) < .04 &&
+        (x + at.x - this.source.x) ** 2 + (y + at.y - this.source.y) ** 2 + (z + at.z - this.source.z) ** 2 < .16) return this.clear;
+    this.eye.copy(at); this.source.set(x + at.x, y + at.y, z + at.z);
+    this.until = time + .12;
+    const dy = y - 1.5, d = Math.hypot(x, dy, z);
+    this.clear = d <= .22 || !world.cast(at.x, at.y + 1.5, at.z, x / d, dy / d, z / d, d - .18);
+    return this.clear;
+  }
+}
+
+class Neighbour {
+  readonly lamp = [new Sight(), new Sight()];
+  readonly sky = new Sight();
+  readonly shade = new Shade(1.5, false);
+  readonly at = new Vector3();
+  when = -1;
+}
+
 /** Select by incident energy. Occlusion costs at most four short rays for
  * the whole school and both lantern galleries, shared across all clothing. */
 export class ClothLight {
   readonly canopy = new Shade(2.66, true);
   readonly coat = new Shade(1.27, false);
   private readonly best = Array.from({ length: 4 }, () => ({ x: 0, y: 0, z: 0, power: 0, green: 0, rank: 0 }));
+  private readonly neighbours = new WeakMap<Object3D, Neighbour>();
+  private clock = 0;
+  private lanterns: readonly Lantern[] = [];
+  private paper: readonly Paper[] = [];
+  private shell: Flash | null = null;
   private readonly last = new Vector3(Infinity, Infinity, Infinity);
   constructor(private readonly scene: object, private readonly solid: Solid) {
     scenes.set(scene, this);
@@ -85,25 +123,58 @@ export class ClothLight {
     a[j] = slot;
   }
 
+  private gather(at: Vec): void {
+    for (const s of this.best) s.rank = 0;
+    for (const { at: p, along, size } of this.lanterns) {
+      // Ribs over the nose and back filter the light towards jade.
+      const dx = p.x - at.x, dy = p.y - at.y, dz = p.z - at.z;
+      if (dx * dx + dz * dz > 49) continue;
+      const toward = Math.max(0, -(dx * along.x + (dy - 1.84) * along.y + dz * along.z) / Math.sqrt(1 + dx * dx + dy * dy + dz * dz));
+      this.offer(dx, dy, dz, 5.6 * size * size, .234 + .42 * toward);
+    }
+    for (const w of this.paper) if (w.heat > 0) this.offer(w.x - at.x, w.y - at.y, w.z - at.z, .66 * w.heat * w.size ** 2, .356);
+  }
+
+  resident(body: Object3D): typeof empty {
+    if (!Number.isFinite(this.last.x)) return empty;
+    let actor = this.neighbours.get(body);
+    if (!actor) { actor = new Neighbour(); this.neighbours.set(body, actor); }
+    const { at, shade } = actor;
+    if (actor.when === this.clock) return shade;
+    const m = body.matrixWorld.elements, dt = this.clock - actor.when;
+    const reset = dt > .25 || (at.x - m[12]) ** 2 + (at.y - m[13]) ** 2 + (at.z - m[14]) ** 2 > 1;
+    at.setFromMatrixPosition(body.matrixWorld); actor.when = this.clock;
+    this.gather(at);
+    for (let i = 0; i < actor.lamp.length; i++) {
+      const s = this.best[i]!;
+      if (s.rank < .001) break;
+      if (actor.lamp[i]!.sees(this.solid, this.clock, at, s.x, s.y, s.z)) shade.add(s.x, s.y, s.z, s.power, s.green);
+    }
+    shade.resetFlash();
+    const f = this.shell;
+    if (f) {
+      const x = f.x - at.x, y = f.y - at.y, z = f.z - at.z;
+      if (actor.sky.sees(this.solid, this.clock, at, x, y, z)) shade.flash(x, y, z, f);
+    }
+    shade.finish(reset ? 1 : 1 - Math.exp(-15 * dt));
+    return shade;
+  }
+
   draw(dt: number, at: Vec, lanterns: readonly Lantern[], paper: readonly Paper[], flashes: readonly Flash[] = dark): void {
     const reset = (this.last.x - at.x) ** 2 + (this.last.y - at.y) ** 2 + (this.last.z - at.z) ** 2 > 4;
     this.last.set(at.x, at.y, at.z);
     if (!reset && dt <= 0) return;
+    this.clock += reset ? 1 : dt;
+    this.lanterns = lanterns; this.paper = paper; this.shell = null;
     this.coat.resetFlash(); this.canopy.resetFlash();
     for (const f of flashes) {
       if (f.power <= .002) continue;
+      if (!this.shell || f.power > this.shell.power) this.shell = f;
       const x = f.x - at.x, y = f.y - at.y, z = f.z - at.z, dy = y - 1.61, d = Math.hypot(x, dy, z);
       if (d > .22 && this.solid.cast(at.x, at.y + 1.61, at.z, x / d, dy / d, z / d, d - .18)) continue;
       this.coat.flash(x, y, z, f); this.canopy.flash(x, y, z, f);
     }
-    for (const s of this.best) s.rank = 0;
-    for (const { at: p, along, size } of lanterns) {
-      // Ribs over the nose and back filter the light towards jade.
-      const dx = p.x - at.x, dy = p.y - at.y, dz = p.z - at.z;
-      const toward = Math.max(0, -(dx * along.x + (dy - 1.84) * along.y + dz * along.z) / Math.sqrt(1 + dx * dx + dy * dy + dz * dz));
-      this.offer(dx, dy, dz, 5.6 * size * size, .234 + .42 * toward);
-    }
-    for (const w of paper) if (w.heat > 0) this.offer(w.x - at.x, w.y - at.y, w.z - at.z, .66 * w.heat * w.size ** 2, .356);
+    this.gather(at);
     for (const s of this.best) {
       if (!s.rank) break;
       const dy = s.y - 1.61, d = Math.hypot(s.x, dy, s.z);
