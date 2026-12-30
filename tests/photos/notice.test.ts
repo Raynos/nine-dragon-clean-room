@@ -1,0 +1,113 @@
+// The camera is real, its owner only provides a clock and the collision ray.
+import { PerspectiveCamera, Vector3 } from 'three/webgpu';
+import { expect, it, vi } from 'vitest';
+import type { Fight } from '../../src/combat/fight';
+import type { Live } from '../../src/crowd/view';
+import { resolveParams } from '../../src/hero/params';
+import { buildRig } from '../../src/hero/skeleton';
+import { Doll } from '../../src/town/jobs';
+import { inFrame, notice } from '../../src/photos/notice';
+
+function street() {
+  const camera = new PerspectiveCamera(54, 1, .08, 100);
+  camera.position.set(0, 1.6, 0); camera.updateMatrixWorld();
+  const cast = vi.fn<(...args: number[]) => object | null>(() => null);
+  const fight = { time: 0, phys: { cast } } as unknown as Fight;
+  const person = (seed: number, x = 0): Live => ({
+    who: { id: 'local' + seed, seed, role: 'watcher', voice: 'bun', stops: [], walks: [], pace: 0 },
+    pos: { x, y: 0, z: -3.2 }, vel: { x: 0, y: 0, z: 0 },
+    doing: 'stand', facing: 0, far: 2, look: null, job: null, idle: true, act: null,
+  });
+  const step = (people: Live[], t: number, raised = true, pressed = false) => {
+    fight.time = t;
+    notice(fight, camera, raised, pressed);
+    const frame = inFrame(fight);
+    for (const p of people) {
+      p.look = p.gaze = p.expression = null;
+      if (typeof p.pose === 'function') p.pose = null;
+      frame?.react(p);
+    }
+  };
+  return { step, fight, camera, cast, person };
+}
+
+it('needs attention and line of sight, reacts in character, and settles even if the lens stays up', () => {
+  const { step, person, cast } = street();
+  const shy = person(2), willing = person(1), away = person(4), gone = person(6, 3);
+  away.facing = Math.PI;
+  const group = [shy, willing, away, gone];
+  for (let i = 0; i < 5; i++) step(group, i / 60);
+  expect(group.every(p => !p.gaze)).toBe(true);
+  for (let i = 5; i < 87; i++) step(group, i / 60);
+  expect(willing.gaze?.x).toBeCloseTo(0, 2);
+  expect(willing.expression?.smile).toBeGreaterThan(.4);
+  expect(typeof willing.pose).toBe('function');
+  expect(typeof shy.pose).toBe('function');
+  expect(Math.abs(shy.gaze!.x)).toBeGreaterThan(.6);
+  expect(shy.expression?.squint).toBeGreaterThan(.17);
+  expect(away.look).toBeNull();
+  expect(gone.look).toBeNull();
+  expect(cast.mock.calls.length).toBeLessThan(40);
+  for (let i = 87; i < 330; i++) step(group, i / 60);
+  expect(group.every(p => !p.gaze && !p.expression && !p.pose)).toBe(true);
+});
+
+it('respects the current optical crop and walls and leaves occupied hands at work', () => {
+  const { step, person, cast, camera } = street();
+  const a = person(1, .88);
+  a.holds = ['umbrella']; a.pose = 'umbrella';
+  camera.fov = 18; camera.updateProjectionMatrix();
+  for (let i = 0; i < 45; i++) step([a], i / 30);
+  expect(a.look).toBeNull();
+  expect(cast).not.toHaveBeenCalled();
+  camera.fov = 53; camera.updateProjectionMatrix();
+  cast.mockReturnValue({ t: .5 });
+  for (let i = 45; i < 81; i++) step([a], i / 30);
+  expect(cast).toHaveBeenCalled();
+  expect(a.look).toBeNull();
+  cast.mockReturnValue(null);
+  for (let i = 81; i < 122; i++) step([a], i / 30);
+  expect(a.gaze).not.toBeNull();
+  expect(a.pose).toBe('umbrella');
+  expect(a.holds).toEqual(['umbrella']);
+  a.stare = .56;
+  step([a], 4.1);
+  expect(a.expression).toBeNull();
+});
+
+it('a quick shutter produces a delayed glance without staging the photograph', () => {
+  const { step, person, fight, cast } = street();
+  const a = person(1);
+  step([a], 0, false);
+  expect(inFrame(fight)).toBeUndefined();
+  expect(cast).not.toHaveBeenCalled();
+  step([a], .1, false, true);
+  expect(a.look).toBeNull();
+  for (let i = 4; i <= 18; i++) step([a], i / 30, false);
+  expect(a.look).not.toBeNull();
+  expect(a.pose).toBeFalsy();
+  step([a], 3, false);
+  expect(a.look).toBeNull();
+  expect(inFrame(fight)).toBeUndefined();
+});
+
+it('the rolling shoulder lifts a real open palm and the timid sitter shades a cheek', () => {
+  const { person, step } = street();
+  const willing = person(1), shy = person(2);
+  const params = resolveParams({ height: 1.69, sex: 0, age: 38 } as Parameters<typeof resolveParams>[0], 12);
+  const rig = buildRig(params, .02, false), d = new Doll(rig);
+  for (let i = 0; i <= 84; i++) step([willing, shy], i / 60);
+  for (const [resident, side] of [[willing, 'R'], [shy, 'L']] as const) {
+    d.set(rig.localQ, rig.restPos[rig.id.hips]); d.solve();
+    expect(typeof resident.pose).toBe('function');
+    if (typeof resident.pose === 'function') resident.pose(d, 0);
+    d.solve();
+    const index = rig.id['hand' + side], hand = d.wp[index], head = d.wp[rig.id.head];
+    expect(hand.z - head.z).toBeGreaterThan(.19);
+    expect(hand.y).toBeGreaterThan(head.y - .14);
+    const outward = new Vector3(0, 0, -1).applyQuaternion(d.wq[index]);
+    expect(outward.z).toBeGreaterThan(.8);
+    if (resident === shy) expect(Math.abs(hand.x - head.x)).toBeLessThan(.12);
+    else expect(Math.abs(hand.x - head.x)).toBeGreaterThan(.21);
+  }
+});

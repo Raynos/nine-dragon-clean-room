@@ -3,6 +3,7 @@
 // A district's people come once all of its look stands there: before that they would sit in the air.
 // They step aside for him, run from a fight and come back when it is over. Near ones are bodies, far ones figures, from the one crowd the place has.
 import { drawsAfar } from '../../one/afar';
+import { inFrame } from '../../photos/notice';
 import type { Vec } from '../../core/hook';
 import { hash2 } from '../../core/rng';
 import type { CrowdView, Live } from '../../crowd/view';
@@ -91,7 +92,7 @@ export default {
         comes(); const { hero } = game, rain = weather(); danger.length = 0; if (!o.ground.people?.brave) for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
         const step = arrival.tick(dt, hero);
         crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, runs: street.runs ?? step, carriers, posts: street.posts, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
-        const show = showIn(game.scene);
+        const show = showIn(game.scene), frame = inFrame(o.fight);
         for (const a of crowd.awake as Iterable<Somebody>) {
           const h = own.get(a.who.id)!;
           /* (not their turn: as they were a moment ago. Whoever a story sends away goes at once) */ if (!a.turn && a.there !== null && !street.gone.size) { if (a.there) { if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a); } continue; }
@@ -106,6 +107,7 @@ export default {
           /* (whoever says something to him looks at him, and their hands speak too if there is nothing in them) */ if (street.speaks?.id === a.who.id && !flees) { a.look = street.speaks.to; if (!a.pose && !a.holds.length && !a.job && !a.seat && Math.hypot(a.vel.x, a.vel.z) < 0.4) a.pose = 'talk'; }
           if (arrival.visible && !flees && !post && street.speaks?.id !== a.who.id) arrival.notice(a);
           if (show && h.on === 'dragon-gate' && !flees && !a.haven && !post && street.speaks?.id !== a.who.id) followLight(a, show.lamp);
+          if (frame && !flees && !a.haven && !post && !h.lamp && street.speaks?.id !== a.who.id) frame.react(a);
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
         carriers.length = 0;
