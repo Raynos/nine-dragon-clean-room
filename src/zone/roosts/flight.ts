@@ -46,6 +46,8 @@ export interface Pigeon {
   /** head turns and downward reach */
   gaze: number;
   peck: number;
+  /** Foot offsets along a shelf and lift off it, in local metres. */
+  walk?: {negative: {x:number; y:number}; positive: {x:number; y:number}};
   /** Expansion of the upper crop in a coo. */
   throat: number;
   size: number;

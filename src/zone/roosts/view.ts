@@ -96,6 +96,12 @@ export class LoftView {
         for(let i=part.start;i<part.end;i+=3) {
           let x=cut.pos[i]!, y=cut.pos[i+1]!, z=cut.pos[i+2]!;
           let nx=cut.norm[i]!, ny=cut.norm[i+1]!, nz=cut.norm[i+2]!;
+          if(part.joint==='feet' && b.walk && y<.07) {
+            const step=x<0 ? b.walk.negative : b.walk.positive;
+            const w=Math.min(1,(.07-y)/.044);
+            x+=step.x*w;
+            y+=step.y*w;
+          }
           if(neck && b.throat>0 && y>.103 && y<.184) {
             const swell=b.throat*Math.max(0,1-Math.abs(y-.144)/.041);
             x*=1+.102*swell;

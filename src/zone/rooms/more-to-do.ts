@@ -163,7 +163,7 @@ export const feeds: Hands = {
     scoop: (s) => { turned(s, [0, 0, 0], [[0.03, 0], [0.036, 0.004], [0.042, 0.018], [0.039, 0.018], [0.033, 0.008], [0, 0.0085]], WOOD, 24); s.tube([[0, 0.01, 0.038], [0, 0.03, 0.15]], 0.008, WOOD, 10, true); for (let k = 0; k < 26; k++) { const a = k * 2.4, d = 0.027 * Math.sqrt(k / 26); s.tube([[Math.cos(a) * d, 0.011, Math.sin(a) * d], [Math.cos(a) * d + 0.004, 0.0125, Math.sin(a) * d]], 0.003, dyed([0.56, 0.4, 0.14]), 5, true); } },
   },
   begins(r) {
-    const seed = r() * 9; let t = 0, /* (out of its reach: it doesn't come to a hand that does nothing) */ x = 0.27, v = 0, near2 = 0, n = 0, peck = 0, scared = 0; const bird = (): number => Math.sin(t * 0.47 + seed) * 0.16 + Math.sin(t * 0.9 + seed * 2) * 0.05;
+    const seed = r() * 9; let t = 0, /* (out of its reach: it doesn't come to a hand that does nothing) */ x = 0.27, v = 0, near2 = 0, n = 0, peck = 0, scared = 0, last = Infinity; const bird = (): number => Math.sin(t * 0.47 + seed) * 0.16 + Math.sin(t * 0.9 + seed * 2) * 0.05;
     return {
       get done() { return n >= PECKS; }, get count() { return scared > 0 ? 'Too fast. She waits' : `Seeds ${n} of ${PECKS}`; }, word: null, says: '“She has never done that with me. I bring her every day.”',
       tick(dt, k) {
@@ -171,7 +171,19 @@ export const feeds: Hands = {
         const d = Math.abs(x - bird()); if (d < 0.1 && Math.abs(v) > 0.26) { scared = 1.3; near2 = 0; return 'wings'; } near2 = d < 0.045 ? near2 + dt : 0; if (near2 > 1.1 && n < PECKS) { near2 = 0.2; n++; peck = 1; return n >= PECKS ? 'coin' : 'table_tap'; } return null;
       },
       wise: (): Now => (n < PECKS ? { ...STILL, x: clamp((bird() - x) * 9, -0.62, 0.62) } : STILL),
-      shows(part, now) { const b = bird(), up = scared > 0 ? Math.abs(Math.sin(scared * 9)) * 0.03 : 0, bow = Math.sin(peck * Math.PI); put(part('shelf'), 0, 0, 0); put(part('bird'), b, up, -0.045).rotation.x = bow * 0.35; put(part('head'), b + Math.sin(now * 1.7) * 0.004, 0.148 + up - bow * 0.085, 0.014 + bow * 0.045).rotation.x = bow * 0.8; put(part('scoop'), x, 0.012, 0.055); },
+      shows(part, now) {
+        // She dips while the scoop is steady, touches the grain on the
+        // sound tick and rises again even after the fifth tick ends play.
+        const b = bird(), up = scared > 0 ? Math.abs(Math.sin(scared * 9)) * 0.03 : 0;
+        const reach = clamp((near2-.87)/.23,0,1);
+        if(n>=PECKS) last=Math.min(last,now);
+        const height = n>=PECKS ? Math.max(0,1-(now-last)/.34) : Math.max(peck,reach);
+        const bow = height*height*(3-2*height);
+        put(part('shelf'), 0, 0, 0);
+        put(part('bird'), b, up, -0.045).rotation.x = bow * 0.35;
+        put(part('head'), b + Math.sin(now * 1.7) * 0.004, 0.148 + up - bow * 0.085, 0.014 + bow * 0.045).rotation.x = bow * 0.8;
+        put(part('scoop'), x, 0.012, 0.055);
+      },
     };
   },
 };

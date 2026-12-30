@@ -31,6 +31,8 @@ import { comesIn, faces, goesOut, holds, hull, into, placeIn, type Does, type Li
 import { LAMP, POWER, front } from '../rooms/front';
 import { RoomLens } from '../rooms/lens';
 import type { Darkroom } from '../rooms/darkroom';
+import type { Meal } from '../roosts/feed';
+import { knows, loft } from '../roosts/ring';
 import { alone, before, behind, draws, dryingLine, shadeOf, sideOf, SIDES, solids, thing } from '../rooms/shell';
 import { dice } from '../../look/stand/street';
 import { plays, type Place, type Round } from '../rooms/hands';
@@ -57,7 +59,7 @@ const COMES = 9, GOES = 16, BURNS = 30;
 
 /** What his hands can do in a room, as it stands there: its pieces, and the round that is played now or was the last. */
 export class Table {
-  readonly place: Place; round: Round; private readonly pieces = new Map<string, THREE.Object3D>(); private t = 0; private readonly part = (n: string): THREE.Object3D => this.pieces.get(n)!;
+  readonly place: Place; round: Round; private readonly pieces = new Map<string, THREE.Object3D>(); private t = 0; readonly part = (n: string): THREE.Object3D => this.pieces.get(n)!;
   constructor(card: RoomCard, readonly does: Does, props: Props, private readonly seed: () => number) {
     const { what, at, turn = 0 } = does.hands!; this.place = { at: placeIn(card, at[0], at[2], at[1]), turn: card.door.out + turn * Math.PI / 180 }; const root = new THREE.Group(); root.name = `for his hands: ${does.id}`; root.position.set(this.place.at.x, this.place.at.y, this.place.at.z); root.rotation.y = this.place.turn; props.group.add(root); /* (for walks: what a good hand would do now) */ root.userData.round = () => this.round;
     for (const [n, draw] of Object.entries(what.parts)) { const g = seen(props.add(draw)); root.add(g); this.pieces.set(n, g); } this.round = this.again(); this.draw(0);
@@ -80,6 +82,8 @@ class Made {
 export const roomOf = (card: RoomCard): InRoom => ({ door: placeIn(card, 0, card.size[1] / 2 - 0.3), holds: (p) => holds(card, p, 0.5) });
 export class Within {
   private prints?: Darkroom;
+  private meal?: Meal;
+  private numbered=false;
   /** his hands are at one of them: the lens is there, and nothing stands before it */ busy = false; /** walls that are not drawn just now: a story has its own there, with an open door in it */ readonly without = new Set<Side>();
   private readonly body; private readonly off = new Set<number>(); private wait = 0; private readonly black: THREE.Mesh; private readonly gone: () => void;
   /** (no iron of the street's holds his line in here: it would pull him out through the wall) */ private readonly none = (): readonly Anchor[] => []; private readonly irons;
@@ -91,6 +95,13 @@ export class Within {
     indoors(card.lamps.map((l) => { const p = placeIn(card, l.at[0], l.at[2], l.at[1]); return { at: [p.x, p.y, p.z] as const, colour: l.colour, power: l.power, shade: shadeOf(card, l) }; }));
     const all = (card.lives ?? []).filter((l) => !l.hours || o.clock.between(l.hours[0], l.hours[1])).map((l, i) => this.man(l, i)), r = Math.hypot(m.hx, m.hz); this.gone = brings(o.game.scene, { on: of, box: { min: { x: m.x - r, y: m.y - m.hy, z: m.z - r }, max: { x: m.x + r, y: m.y + m.hy, z: m.z + r } }, now: () => all });
     o.mmo.within = this.his = roomOf(card); this.irons = o.game.hero.moreHooks; o.game.hero.moreHooks = this.none; this.was = o.fight.dens.quiet; o.fight.dens.quiet = this.quiet; o.game.hero.wade = PACE;
+    if (card.kit?.kind === 'pigeons') {
+      const tray = made.tables.find(t=>t.does.id==='do');
+      this.numbered = card.id === loft && knows(o.visit);
+      if (tray) void import('../roosts/feed').then(({Meal})=>{
+        if (o.mmo.within===this.his) this.meal=new Meal(tray.part,this.numbered);
+      }).catch(()=>{ /* Keep the original bird if the loft is offline. */ });
+    }
     const line = dryingLine(card);
     if (line) {
       o.audio?.prepare('bath-wave','bath-paper','bath-drip');
@@ -103,6 +114,7 @@ export class Within {
       }).catch(() => { /* Keep the original portraits if the room is offline. */ });
     }
   }
+  word(d:Does):string { return this.numbered && d.hands ? 'Feed Nineteen' : d.word; }
   get tables(): readonly Table[] { return this.made.tables; }
   finish(print: Round['print']) { return this.prints?.finish(print); }
   review(look = false): void {
@@ -125,6 +137,7 @@ export class Within {
   /** how the lens stands decides which walls are drawn, and what stands before it goes */
   draw(dt: number): void {
     for (const t of this.tables) { t.draw(dt); if (t.round.print) this.prints?.draw(t.round.print, dt, this.busy ? this.o.audio : undefined); }
+    this.meal?.draw(dt);
     const { card } = this, { camera, hero: { pos } } = this.o.game, hide = behind(card, camera.position), eye = into(card, camera.position), him = into(card, { x: pos.x, y: pos.y + 1.1, z: pos.z });
     for (const [side, g] of this.made.parts) g.visible = side === 'middle' || (!hide.has(side) && !this.without.has(side)); for (const [p, side, g] of this.made.things) g.visible = !(side && hide.has(side)) && (this.busy || !before(p, eye, him));
   }
@@ -133,6 +146,7 @@ export class Within {
   end(): void {
     const { phys, dens } = this.o.fight, { world } = phys; for (const h of this.off) { const c = world.getCollider(h); if (c?.isValid()) c.setEnabled(true); }
     this.prints?.stop();
+    this.meal?.end();
     world.removeRigidBody(this.body); phys.platforms.delete(this.body); this.props.stop(); this.black.removeFromParent(); this.black.geometry.dispose(); (this.black.material as THREE.Material).dispose(); indoors(null); this.gone(); this.o.game.hero.wade = 1; if (dens.quiet === this.quiet) dens.quiet = this.was; if (this.o.mmo.within === this.his) this.o.mmo.within = null; const { hero } = this.o.game; if (hero.moreHooks === this.none) hero.moreHooks = this.irons;
   }
 }
@@ -236,7 +250,7 @@ export default {
     const offers = (): void => {
       const w = room; if (over || busy || rest > 0) return; if (!w) { o.offers(open.map((d): Offer => { const { at: [x, y, z] } = d.card.door; return { id: `into ${d.of}/${d.card.id}`, at: { x, y, z }, reach: 1.5, word: 'Go in', press: () => { goes(d); } }; })); return; }
       const c = w.card, left = c.does.filter((d) => !d.coins || !!d.hands || !!d.says?.length || !took.took.includes(`${w.of}/${c.id}.${d.id}`));
-      o.offers([{ id: 'out of the room', at: placeIn(c, 0, c.size[1] / 2 - 0.3), reach: 1.2, word: 'Go out', always: true, press: () => { out(c); } }, /* (whoever stands at the door wants out: the scales beside it took his E) */ ...left.map((d): Offer => ({ id: `room ${d.id}`, at: placeIn(c, ...d.at), reach: Math.max(0.6, Math.min(1.2, Math.hypot(d.at[0], c.size[1] / 2 - 0.3 - d.at[1]) - 0.75)), word: d.word, press: () => { does(w, d); } }))]);
+      o.offers([{ id: 'out of the room', at: placeIn(c, 0, c.size[1] / 2 - 0.3), reach: 1.2, word: 'Go out', always: true, press: () => { out(c); } }, /* (whoever stands at the door wants out: the scales beside it took his E) */ ...left.map((d): Offer => ({ id: `room ${d.id}`, at: placeIn(c, ...d.at), reach: Math.max(0.6, Math.min(1.2, Math.hypot(d.at[0], c.size[1] / 2 - 0.3 - d.at[1]) - 0.75)), word: w.word(d), press: () => { does(w, d); } }))]);
     };
     /** the rooms of a district he comes near to */
     const release = (id: string): void => {
