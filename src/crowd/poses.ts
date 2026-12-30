@@ -7,7 +7,7 @@ import { steadyPole } from './yoke';
 
 /** proud: the cage, the chin up and the eyes on what goes on at the side. over: far across a counter for the thing at the back. leads, led: a woman's left hand and a child's right.
  * pole: two baskets on a shoulder pole. tells, hears: two who talk as they walk, she on his right. eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. fan: the left hand on the hip. behind: the hands clasped behind the back. shades: a hand over the eyes. points: at something on the counter. listen and talk: two who have stopped */
-export type Pose = /** sweeps the ground before the feet from side to side (thing `broom`) */ 'sweeps' | /** a cigarette in the right hand: to the mouth now and then, the head goes back a little after it (thing `smoke`) */ 'smokes' | /** walks behind a loaded cart (things.ts), both hands on its bar */ 'cart' | /** puts a paper on a wall 0.65 m ahead: holds it with the left, strokes it flat with the right, twice, and looks whether it stays */ 'pastes' | /** laughs: throws the head back, a hand on the belly, and bends over it */ 'laughs' | /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
+export type Pose = /** turns a mandarin towards a buyer */ 'offers' | /** sweeps the ground before the feet from side to side (thing `broom`) */ 'sweeps' | /** a cigarette in the right hand: to the mouth now and then, the head goes back a little after it (thing `smoke`) */ 'smokes' | /** walks behind a loaded cart (things.ts), both hands on its bar */ 'cart' | /** puts a paper on a wall 0.65 m ahead: holds it with the left, strokes it flat with the right, twice, and looks whether it stays */ 'pastes' | /** laughs: throws the head back, a hand on the belly, and bends over it */ 'laughs' | /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
 
 const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
@@ -155,6 +155,34 @@ export function reels(much: () => number, seed = 0): Bend {
 export function bend(d: Doll, pose: Pose, t: number, habit = 0): void {
   const { rig } = d, s = Math.sin, tall = (rig.m.H + rig.m.sole) / 1.7;
   switch (pose) {
+    case 'offers': {
+      // Study the skin, present the unbruised side, let the customer
+      // judge it. The elbow carries the reach. The wrist rolls last.
+      const period = 6.5 + 2.8 * habit;
+      const show = lift(t, period, .18, .33, .66, .79);
+      const turn = lift(t, period, .27, .39, .54, .71);
+      const ask = lift(t, period, .46, .55, .62, .75);
+      const liftUp = .07 * show + .11 * turn;
+      tip(d, 'spine', .042 + .063 * show); d.solve();
+      tip(d, 'chest', .052 - .062 * turn, .092 * show); d.solve();
+      tip(d, 'head', .265 * (1 - show) + .052 * ask, -.14 * (1 - show)); d.solve();
+      hand(d, 'R', (-.088 - .055 * show) * tall, (1.08 + liftUp + .012 * s(t * 3.1)) * tall,
+        (.25 + .219 * show) * tall, .47);
+      const palm = basis(_p.set(.45 - .48 * show, .25 - .23 * show, 1), _b.set(-.29 + .46 * turn, -1, 0), _w);
+      openHand(d, 'R', palm, 1);
+      const thumb = rig.finger('R', 0, 0);
+      basis(_p.set(-.32, .71, -.64), _b.set(-.66, .14, .71), d.q[thumb]);
+      basis(_p.set(.064 + .057 * turn, .97, -.19), _b.set(-.88, .09, .46), _w);
+      d.q[rig.finger('R', 0, 1)].copy(d.q[thumb]).invert().multiply(_w);
+      for (let k = 0; k < 2; k++) {
+        const j = rig.finger('R', 2, k);
+        d.q[j].copy(rig.localQ[j]).multiply(_r.setFromAxisAngle(X, k ? -.95 : -.72));
+      }
+      // An open hand by the belt lifts with the price.
+      hand(d, 'L', (.151 + .035 * ask) * tall, (.95 + .161 * ask) * tall, (.18 + .134 * ask) * tall, .84);
+      openHand(d, 'L', basis(_p.set(-.6 + .31 * ask, -.62 + .58 * ask, .72), _b.set(.8, -.27 - .5 * ask, 0), _w), 1.5);
+      return;
+    }
     case 'eat': case 'bowl': {
       // from the bowl to the mouth, chewing, and now and then a rest
       const sits = pose === 'eat', bite = lift(t, 3.4, 0.12, 0.3, 0.42, 0.62), low = sits ? 0.2 + 0.09 * bite : 0.05 + 0.05 * bite;

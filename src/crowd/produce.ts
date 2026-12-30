@@ -16,6 +16,29 @@ function leaf(long: number, wide: number, bend: number, dark: RGB, pale: RGB, pa
   for (let i = 0; i < p.count; i++) { const side = p.getX(i), k = 0.5 - p.getZ(i), w = Math.sin((k * 0.9 + 0.07) * Math.PI) ** 0.6 * (0.55 + 0.6 * k) * wide; p.setXYZ(i, side * w, Math.sin(k * 2.2) * bend + Math.abs(side) * w * 0.35, k * long); }
   g.computeVertexNormals(); return paints(g, (x, _, z) => between(pale, dark, Math.min(1, (z / long) ** 2 * 0.7 + Math.abs(x) / wide * 1.1)));
 }
+/** A loose fruit can turn over in the light. The stem sits below the
+ * shoulder of the skin. Keep a slight green patch under its leaf. */
+export function mandarin(): THREE.BufferGeometry[] {
+  const g = new THREE.SphereGeometry(1, 14, 10), p = g.attributes.position!;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    const fold = Math.cos(8 * Math.atan2(z, x) + y * .35);
+    const radius = .041 * (1 + .014 * fold + .021 * x * z);
+    const dent = Math.exp(-24 * (x * x + z * z));
+    p.setXYZ(i, x * radius, y * (.036 - .0041 * dent) + .0007 * x, z * radius);
+  }
+  g.computeVertexNormals();
+  const amber = hex(0xef7213), gold = hex(0xffad26), patch = hex(0x829525);
+  paints(g, (x, y, z) => {
+    const light = .35 + .14 * Math.sin(x * 147 + z * 85) + .12 * Math.sin(y * 285 + z * 201);
+    const under = Math.exp(-3100 * ((x - .007) ** 2 + (y - .034) ** 2 + z * z));
+    return times(between(between(amber, gold, light), patch, under), .86 + 6 * y);
+  });
+  const stem = paints(new THREE.CylinderGeometry(.0018, .004, .012, 6).translate(0, .037, 0), () => STEM);
+  const tip = leaf(.043, .011, .008, LEAF, times(LEAF, 1.44), 5).rotateY(.88).translate(0, .041, 0);
+  return [g, stem, tip];
+}
+
 /** So many fruit of `r` m heaped in a round basket `wide` m to its rim, in layers, the lowest at y 0; and a leaf here and there */
 export function fruit(of: keyof typeof FRUIT, seed: number, wide: number, r: number, leaves = 3): THREE.BufferGeometry[] {
   const out: THREE.BufferGeometry[] = [], [skin, light] = FRUIT[of]; let n = 0;

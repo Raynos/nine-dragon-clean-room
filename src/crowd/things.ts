@@ -3,14 +3,14 @@
 import * as THREE from 'three/webgpu';
 import { attribute, frontFacing, mix, normalize, select, transformNormalToView, uniform, vec3 } from 'three/tsl';
 import type { RGB } from '../town/clothes';
-import { fruit, greens, packing } from './produce';
+import { fruit, greens, mandarin, packing } from './produce';
 import { bow, yoke } from './yoke';
 import { basket, stave } from './bamboo';
 import type { Baskets } from './loads';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
-export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod', 'broom', 'smoke', 'furled', 'ice', 'block', 'half', 'chips', 'lion', 'cart'] as const;
+export const THINGS = ['umbrella', 'bowl', 'sticks', 'pan', 'ladle', 'bag', 'phone', 'sword', 'pack', 'crate', 'tub', 'cage', 'stand', 'pole', 'fan', 'cut hat', 'helmet', 'sack', 'rod', 'broom', 'smoke', 'furled', 'ice', 'block', 'half', 'chips', 'lion', 'cart', 'mandarin'] as const;
 export type Thing = (typeof THINGS)[number];
 /** it hangs from the left hand */ export const hung = (t: Thing): boolean => t === 'bag' || t === 'furled';
 export const onHead = (t: Thing): boolean => t === 'cut hat' || t === 'helmet';
@@ -108,6 +108,7 @@ const load = (): Bit[] => [...[[-0.18, -0.07], [-0.17, 0.08], [-0.04, 0.01], [0.
 const CHINA: RGB = hex(0xb9b4a6), WOOD: RGB = hex(0x6b4526), POLE: RGB = hex(0xa88a5c), IRON: RGB = hex(0x26262a), STEEL: RGB = hex(0x8d9094), HIDE: RGB = hex(0x3a2a1f);
 const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   umbrella: () => [...([[0, 1], [1, 0.74]] as const).flatMap(([odd, k]): Bit[] => [{ g: canopy(odd, [0, 0.3, 0.62, 0.9]), c: [k, k, k], own: 1, glow: -1, rough: 0.8 }, { g: canopy(odd, [0.9, 1]), c: [k * 0.5, k * 0.47, k * 0.52], own: 1, glow: -1, rough: 0.8 }]), ...Array.from({ length: 8 }, (_, i) => { const a = (i / 4) * Math.PI; return { g: rod(0.006, Math.sin(a) * 0.04, 0.885, Math.cos(a) * 0.04, Math.sin(a) * 0.32, 0.812, Math.cos(a) * 0.32, 3), c: IRON }; }), { g: rod(0.012, 0, 0.87, 0, 0, 0.93, 0, 5), c: IRON }, { g: rod(0.014, 0, -0.1, 0, 0, 0.93, 0), c: POLE, rough: 0.5 }, { g: rod(0.015, 0, -0.13, 0, 0, -0.02, 0, 6), c: WOOD }],
+  mandarin: () => laid(mandarin(), 0, 0, 0, .47),
   bowl: () => [{ g: new THREE.SphereGeometry(0.075, 14, 5, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.36).scale(1, 0.95, 1).translate(0, 0.035, 0), c: CHINA, rough: 0.3 }, { g: new THREE.CircleGeometry(0.068, 14).rotateX(-Math.PI / 2).translate(0, 0.022, 0), c: hex(0xc49a5c), rough: 0.35 }],
   sticks: () => [-0.006, 0.006].map((x) => ({ g: rod(0.0032, x, 0, -0.06, x * 0.4, -0.03, 0.17, 4), c: WOOD })),
   pan: () => [{ g: new THREE.SphereGeometry(0.2, 14, 4, 0, Math.PI * 2, Math.PI * 0.62, Math.PI * 0.38).scale(1, 0.75, 1).translate(0, 0.07, 0.3), c: IRON, rough: 0.45 }, { g: new THREE.CircleGeometry(0.165, 12).rotateX(-Math.PI / 2).translate(0, -0.025, 0.3), c: hex(0xb0702a) }, { g: rod(0.012, 0, 0.0, -0.04, 0, 0, 0.13), c: WOOD }],
@@ -249,10 +250,12 @@ export class Things {
     place(t, doll, tall, _p, _q); if (hand && (hung(t) || onHead(t))) _p.copy(hand);
     _p.applyAxisAngle(Y, facing); _p.x += x; _p.y += y; _p.z += z;
     // (a small person's umbrella is a little smaller, and no higher over the head)
-    this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, t === 'umbrella' ? Math.min(1, tall / 1.7) : 1, load, dt);
+    const size = t === 'umbrella' ? Math.min(1, tall / 1.7) : t === 'mandarin' && doll ? doll.rig.m.hand / .189 : 1;
+    this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, size, load, dt);
   }
   end(): void { this.kinds.forEach(({ geo, buf, n }, i) => { geo.instanceCount = n; this.meshes[i].visible = n > 0; if (n) { buf.clearUpdateRanges(); buf.addUpdateRange(0, n * STRIDE); buf.needsUpdate = true; } }); }
 }
+const UPTURN = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
 const _turn = new THREE.Quaternion(), _far = new THREE.Vector3(), _e = new THREE.Euler();
 
 /** where it is on them, in their own space: x is their left, y up, z ahead */
@@ -262,6 +265,15 @@ function place(t: Thing, d: Doll | null, tall: number, p: THREE.Vector3, q: THRE
   switch (t) {
     // (through the palm, and leaning back over the head)
     case 'umbrella': p.copy(w('handR', -0.23, 1.12, 0.2)); if (d) p.addScaledVector(along('R'), 0.085); else p.z += 0.085 * k; p.y -= 0.03; q.setFromEuler(_e.set(-0.14, 0, -0.2)); return;
+    case 'mandarin': {
+      if (!d) { p.set(-.12, 1.13, .39).multiplyScalar(k); return; }
+      // The fingers point up the palm's Y axis. The back of the hand
+      // faces +Z. Glue the rind to the heel of the fingers, not the wrist.
+      const i = d.rig.id.handR;
+      p.set(-.002, .09, -.051).multiplyScalar(d.rig.m.hand / .189).applyQuaternion(d.wq[i]).add(d.wp[i]);
+      q.copy(d.wq[i]).multiply(UPTURN);
+      return;
+    }
     case 'bowl': p.copy(w('handL', 0.09, 1.2, 0.3)); p.x -= 0.02; p.y += 0.03; p.z += 0.07; return;
     case 'sticks': {
       // from the fingers to the bowl, or to the mouth, whichever the hand is nearer to

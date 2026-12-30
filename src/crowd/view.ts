@@ -64,7 +64,7 @@ const SOLES = ['footL', 'footR'] as const;
 const FACE = 256, PHONE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 /** On a phone: bodies move from this near on in the plainer form (m before a common lens), figures are drawn no farther off than this (m), and no more of them than this. The Night Market's 256 lay under the first square and were drawn there, 237,000 triangles of 1.6 million (25 December 2026) */
 const PLAIN = 8, NEARER = 70, FEWER = 25, /** m: nearer than this somebody is there, whatever stands before them; and so many pictures in a row behind something until they are left out */ CLEAR = 10, SURE = 12; if (PHONE) THIN.from = PLAIN;
-const HANDS = new Set<Thing>(['bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle']);
+const HANDS = new Set<Thing>(['mandarin', 'bowl', 'sticks', 'phone', 'crate', 'pan', 'ladle']);
 
 /** somebody of the street; and, when somebody has placed them there, what they do, hold and wear */
 export interface Live extends Lives { pose?: Pose | Bend | null; holds?: readonly Thing[]; /** the colour of what they hold */ own?: RGB; /** in place of what their seed would wear */ wears?: Dye; /** the one body that is theirs alone (cut.ts, Wanted.key) */ body?: string; /** so many times as tall as they would be: 1 if it is left out */ tall?: number; /** one of many: farther off than MANY they are a figure, even if a body is free */ many?: boolean;

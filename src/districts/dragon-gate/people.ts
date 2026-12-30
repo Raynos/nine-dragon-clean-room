@@ -31,7 +31,7 @@ export const people: People = {
     // the three stalls he sees first
     sells(6, -2.05, 'calls', 'shop'), buys('oranges-1', 6, -.5, .28, 0, 'over', { voice: 'granny' }),
     sells(7, 2.05, 'haggles', 'bun'), buys('greens-1', 7, .85, .5, 20, 'haggles', { voice: 'porter' }), buys('greens-2', 7, .05, .75, 50, 'listen', { voice: 'shop' }),
-    sells(8, -2.05, 'sell', 'granny'), buys('fruit-1', 8, .4, .28, 0, 'over', { voice: 'skewer' }),
+    sells(8, -2.05, 'offers', 'granny'), buys('fruit-1', 8, .4, .28, 0, 'over', { voice: 'skewer' }),
     // tea at the wall of the tea house
     one('tea-1', -9.85, 95.1, E, 'cup', { role: 'customer', voice: 'porter' }),
     // where one looks first from the travel stop: two on the bench and one who stands before them, and two at the playbills (away from the contracts' own place)
@@ -40,8 +40,8 @@ export const people: People = {
     // one with his bird on the other bench; and in the shade of the old tree
     bench('bench-3', 1 - LEFT, .3, 0, 'cage', 'granny'), tree('tree-1', W + 12, 'fan', 'granny'),
     // down both sides of the opening
-    sells(0, 2.05, 'sell', 'tiles'), buys('west-1', 0, -.3, .28, 0, 'over', { voice: 'shop', hours: [8, 24] }), sells(1, 2.05, 'calls', 'skewer'),
-    sells(3, 2.05, 'calls', 'porter'), buys('east-1', 3, .3, .28, 0, 'over', { voice: 'tiles' }), sells(4, 2.05, 'sell', 'shop'), buys('east-2', 4, -.4, .55, 15, 'haggles', { voice: 'granny', hours: [8, 24] }),
+    sells(0, 2.05, 'offers', 'tiles'), buys('west-1', 0, -.3, .28, 0, 'over', { voice: 'shop', hours: [8, 24] }), sells(1, 2.05, 'calls', 'skewer'),
+    sells(3, 2.05, 'calls', 'porter'), buys('east-1', 3, .3, .28, 0, 'over', { voice: 'tiles' }), sells(4, 2.05, 'offers', 'shop'), buys('east-2', 4, -.4, .55, 15, 'haggles', { voice: 'granny', hours: [8, 24] }),
     sells(9, 2.05, 'sell', 'bun'), sells(5, -2.05, 'fold', 'granny'), sells(2, -2.05, 'behind', 'porter'),
     // looking down into the opening, and one who has lit his stick before the temple
     one('incense', 3.5, 128.6, 8, 'fold', { voice: 'granny' }),
