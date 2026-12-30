@@ -12,7 +12,7 @@ const home = (phone: boolean) => ({
 
 it.each([false, true])('shows the two silks, clears the roof, tracks the two bursts and settles back on the live lens, phone %s', phone => {
   const cam = home(phone), aspect = phone ? 402 / 874 : 1.6;
-  const shot = kiteView(cam, clear, aspect, true)!;
+  const shot = kiteView(cam, clear, aspect, 'pair')!;
   expect(shot).toBeTruthy();
   let prev = shot.at(0);
   expect(prev.eye).toEqual(cam.eye);
@@ -48,10 +48,22 @@ it.each([false, true])('shows the two silks, clears the roof, tracks the two bur
   if (!phone) expect(sky.fov).toBe(48);
 });
 
+it.each(['red', 'jade'] as const)('finds the %s kite in the centre of the narrow portrait frame, with space for the wings', colour => {
+  const aspect = 402 / 874;
+  const shot = kiteView(home(true), clear, aspect, colour)!;
+  const { eye, look, fov } = shot.at(1.5);
+  const at = peg[colour].at;
+  const side = (z: number) => Math.tan(angDiff(look.yaw, Math.atan2(eye.x - at.x, eye.z - z))) / (aspect * Math.tan(fov * Math.PI / 360));
+  expect(Math.abs(side(at.z))).toBeLessThan(.09);
+  for (const wing of [-.65, .65]) expect(Math.abs(side(at.z + wing))).toBeLessThan(.85);
+  expect(Math.abs(side(at.z + .65) - side(at.z - .65))).toBeGreaterThan(.98);
+  expect(eye.x).toBeLessThan(-10.80);
+});
+
 it('does not climb for the first delivery or through an overhang, and stays home if the way to the stall is blocked', () => {
   const roof: typeof clear = { sweepBall: (_r, _x, _y, _z, _dx, dy, _dz, max) => dy > .98 ? .25 : max };
   const blocked = { sweepBall: () => 0 };
-  expect(kiteView(home(false), clear, 1.6, false)!.secs).toBeLessThan(4);
-  expect(kiteView(home(false), roof, 1.6, true)!.secs).toBeLessThan(4);
-  expect(kiteView(home(false), blocked, 1.6, true)).toBeNull();
+  expect(kiteView(home(false), clear, 1.6, 'red')!.secs).toBeLessThan(4);
+  expect(kiteView(home(false), roof, 1.6, 'pair')!.secs).toBeLessThan(4);
+  expect(kiteView(home(false), blocked, 1.6, 'pair')).toBeNull();
 });

@@ -5,6 +5,8 @@ import { angDiff, lerp, smooth } from '../../../core/rng';
 import { M } from '../../../metrics';
 import type { Lens } from '../../../../pages/one/types';
 import { followWishes } from './show';
+import { peg } from './kite-stall';
+import type { Silk } from './silk';
 
 type Camera = Pick<SpringCamera, 'eye' | 'look' | 'near' | 'roll' | 'fov' | 'heroShown'>;
 type Sweep = Pick<Physics, 'sweepBall'>;
@@ -50,27 +52,34 @@ function bridge(home: Camera, view: Lens, k: number, rise: number): Lens {
  * Stay inside the line of lanterns at x -9.5 on the way up and back.
  * If the player has walked round the back of the stall a cloth or a
  * wall can be in the way. Leave the view in their hands in that case. */
-export function kiteView(home: Camera, phys: Sweep, aspect: number, pair: boolean) {
+export function kiteView(home: Camera, phys: Sweep, aspect: number, silk: Silk | 'pair') {
   if (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return null;
-  const x = -10.06, y = 251.46, z = 116.15;
+  // In portrait a full view of the stall puts the first catch on the
+  // very edge and a passing shopper between the lens and the counter.
+  // Step inside the foot traffic to follow the occupied hook instead.
+  const hook = silk === 'pair' ? null : peg[silk].at;
+  const close = hook ? smooth(1.075, .56, aspect) : 0;
+  const x = -10.06 - .93 * close, y = 251.46 - .19 * close, z = hook ? lerp(116.15, hook.z + 2.05, close) : 116.15;
+  const stall = hook ? lerp(.988, Math.atan2(x - hook.x, z - hook.z), close) : .988;
   const bend = clear(home.eye, { x, y, z }, phys);
   if (!bend) return null;
   // From street level the upper storeys on the west block both tails.
   // Travel diagonally so the clear roof view also centres the two birds.
   const height = 273.66 - y, across = 114 - z, length = Math.hypot(height, across);
-  const high = pair && phys.sweepBall(M.lensRadius + .04, x, y, z, 0, height / length, across / length, length, G_WORLD | G_SHELL | G_PLATFORM) >= length;
+  const high = !hook && phys.sweepBall(M.lensRadius + .04, x, y, z, 0, height / length, across / length, length, G_WORLD | G_SHELL | G_PLATFORM) >= length;
   const tall = smooth(1.20, .46, aspect);
+  const field = lerp(39 + 50 * tall, 64, close);
   const secs = high ? 9.34 : 3.18;
   function at(t: number): Lens {
     const bank = smooth(0, 1.09, t) * (1 - smooth(secs - 1.09, secs, t));
     const up = high ? smooth(1.34, 3.91, t) * (1 - smooth(5.67, 8.24, t)) : 0;
     const head = high ? smooth(1.31, 2.98, t) * (1 - smooth(5.93, 8.1, t)) : 0;
     const follow = smooth(3.72, 4.86, t);
-    const yaw = lerp(.988, 1.258 + tall * (.417 * follow - .213), head);
+    const yaw = lerp(stall, 1.258 + tall * (.417 * follow - .213), head);
     return bridge(home, {
       eye: { x, y: y + up * height, z: z + up * across },
       look: { yaw, pitch: lerp(-.039, .069 + tall * (.024 - .052 * follow), head) },
-      fov: 39 + 50 * tall + (9 - 13 * tall) * head, hero: false,
+      fov: field + (9 - 13 * tall) * head, hero: false,
     }, bank, bend);
   }
   return { at, secs };

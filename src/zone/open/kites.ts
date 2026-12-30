@@ -54,7 +54,7 @@ export default {
         ? '“Two kites, two children. Now I can go home without picking a favourite.”'
         : '“My youngest made that one. Seen a ' + other + ' kite up there too?”';
       const reply = () => { if (live) o.mmo.note({ type: 'say', text: line }); };
-      const shot = kiteView(game.cam, o.fight.phys, game.camera.aspect, both);
+      const shot = kiteView(game.cam, o.fight.phys, game.camera.aspect, both ? 'pair' : handed[0]!);
       let t = 0;
       if (!shot || !o.plays({
         hands: 'none',
