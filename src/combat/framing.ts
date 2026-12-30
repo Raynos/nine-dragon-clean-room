@@ -13,6 +13,10 @@ import { FRAME } from './data';
 import type { Fight } from './fight';
 
 const TOP = 2 * (M.bodyRadius + M.bodyHalfHeight);
+/** The car uses the same boom and pivot for a trial view and the real
+ *  view. A reserve just outside a longer boom can fill this shorter one. */
+interface RoofShot { readonly boom?: number; readonly tilt?: number; readonly rise?: number }
+export const roofTilt = (pitch: number): number => Math.min(0, -.2 - pitch);
 /**
  * A duel's own: how short the boom is, how much lower it looks (m), so that their feet are in the picture; how steeply it looks down (rad), and what it costs to look steeper; how far to the side of
  * the line it stands, what it costs to stand nearer to it, and the places it tries; where he will be in so long (s), so that it
@@ -84,6 +88,7 @@ export class Framing {
   private wait = 0;
   private on = 0;
   private lift = 0;
+  private cross = 0;
   /** how far the lens has come in over his head, for want of room behind him (0 to 1) */
   private near = 0;
   private readonly eye: Vec = { x: 0, y: 0, z: 0 };
@@ -123,7 +128,7 @@ export class Framing {
   private get rise(): number { return this.duel ? this.own.rise : FRAME.rise; }
 
   /** before cam.update() */
-  update(dt: number, feet: Vec, aspect: number): void {
+  update(dt: number, feet: Vec, aspect: number, roof?: RoofShot): void {
     const { cam, fight } = this, { shot } = cam; this.aspect = aspect;
     fight.halfView = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * aspect) + 0.05;
     this.choose(dt); this.loose = fight.hero.dodging >= 0 ? LOOSE : this.loose - dt;
@@ -133,7 +138,7 @@ export class Framing {
     // (he comes first, before calm and before the player's hand: out of the picture, or the lens right over his hat, and it looks for another place at once)
     cam.fights = true; cam.keeps = !!foe && !this.duel && !this.busy; this.gone = cam.keeps && dt > 0 && !cam.sees(feet, aspect) ? this.gone + dt : 0;
     if (!foe || this.busy) this.stuck = false; else if (this.lose && this.close(feet) && !this.stuck) this.wait = Math.min(this.wait, 0);
-    if ((this.wait -= dt) <= 0) { this.wait = this.duel ? this.own.every : FRAME.every; if (foe) this.plan(foe, feet, aspect, free); else this.room(feet, aspect); }
+    if ((this.wait -= dt) <= 0) { this.wait = this.duel ? this.own.every : FRAME.every; if (foe) this.plan(foe, feet, aspect, free, roof); else this.room(feet, aspect, roof); }
     this.upFor -= dt;
     const over = this.wantOver, going = over > this.over;
     this.climb.to(over, going ? FRAME.up : FRAME.down, dt, FRAME.climbPush);
@@ -147,15 +152,20 @@ export class Framing {
     shot.haste = this.over > 0.3 ? FRAME.haste : 1;
     // (and where the arm is short it comes in over his head: a step beside him and that near, he is out of the picture at its side)
     this.near = damp(this.near, foe && !this.duel && aspect >= 1 ? clamp((2 - cam.arm) / 1.2, 0, 1) * clamp(shot.rise / 0.8, 0, 1) : 0, 5, dt);
-    shot.side = this.duel ? -(aspect < 1 ? M.shoulderTall : M.shoulderWide) * this.on : aspect < 1 ? FRAME.sideTall * this.on : -M.shoulderWide * this.near; // (a duel has two people in it: neither shoulder)
+    // On the phone the player usually stands to the left. When a new
+    // guard arrives from that side, make room before the lens turns.
+    const left = roof && foe && free && aspect < 1 ? (feet.x - foe.pos.x) * Math.cos(cam.yaw) - (feet.z - foe.pos.z) * Math.sin(cam.yaw) : 0;
+    this.cross = roof ? damp(this.cross, clamp((left - .4) / .8, 0, 1), left > .4 ? 9 : 4, dt) : 0;
+    shot.side = this.duel ? -(aspect < 1 ? M.shoulderTall : M.shoulderWide) * this.on : aspect < 1 ? FRAME.sideTall * (1 - this.cross) * this.on : -M.shoulderWide * this.near; // (a duel has two people in it: neither shoulder)
     // (an upright phone is close in while they are, and steps back for whoever runs at them from further off)
     const h = fight.hero.pos, off = Math.max(0, ...[foe, this.also, ...(foe ? fight.director.tells.filter((t) => !t.done && t.foe.alive).map((t) => t.foe) : [])].map((f) => (f ? Math.hypot(f.pos.x - h.x, f.pos.z - h.z) : 0)));
     const [a, b] = FRAME.closeTall, near = this.duel ? this.own.boom + this.own.swing * clamp((Math.abs(angDiff(cam.yaw, this.wantYaw)) * (this.turning ? 1 : 0) - 0.3) / 0.9, 0, 1) : aspect < 1 ? FRAME.boomTall : FRAME.boom, want = near + ((this.duel ? this.own.far : FRAME.boom) - near) * clamp((off - a) / (b - a), 0, 1);
     // A narrow phone can cut the attacker out behind the player's shoulder
     // during a running blow. Let the arm out for the warning, ease it back
     // once the assailant crosses into the frame.
-    const room = aspect < 1 && late ? Math.max(want, FRAME.boom) : want;
-    this.boom = damp(this.boom, room, room > this.boom ? (this.duel ? 12 : 5) : 1.6, dt);
+    const swing = roof && foe && aspect < 1 && this.turning ? clamp((Math.abs(angDiff(cam.yaw, this.wantYaw)) - .18) / .65, 0, 1) : 0;
+    const room = aspect < 1 && late ? Math.max(want, FRAME.boom) : want + swing * (FRAME.boom + .18 - want);
+    this.boom = damp(this.boom, room, room > this.boom ? (this.duel ? 12 : swing ? 8 : 5) : 1.6, dt);
     const long = 1 + (this.boom - 1) * this.on;
     shot.boom = long + (foe ? (FRAME.overBoom - long) * clamp(this.over / FRAME.over[0], 0, 1) : 0);
     // (the look down comes with the climb, or it looks at the sky on the way)
@@ -182,19 +192,20 @@ export class Framing {
 
   /** Between attacks a wall or a guard changing ends may fill the view.
    *  Look down past the hat without changing the player's heading. */
-  private room(feet: Vec, aspect: number): void {
+  private room(feet: Vec, aspect: number, roof?: RoofShot): void {
     const { cam, fight } = this, { st } = fight.hero, { shot } = cam;
     if (this.busy || cam.riding || fight.fighter.fp || fight.fighter.sights || (st !== 'move' && st !== 'stun')) { this.wantOver = 0; this.restTilt = 0; return; }
     this.nearby(feet);
     const now = shot.boom;
     let best = Infinity, over = 0, tilt = 0;
     for (const up of [0, ...FRAME.walkOver]) for (const t of up ? FRAME.walkTilt : [0]) {
-      shot.boom = 1;
-      const pitch = clamp(cam.pitch + t, -1.35, 1.3);
-      cam.probe(feet, aspect, cam.yaw, pitch, this.eye, up);
+      shot.boom = roof?.boom ?? 1;
+      const pitch = clamp(cam.pitch + (roof ? Math.max(t, roofTilt(cam.pitch)) + (roof.tilt ?? 0) : t), -1.35, 1.3);
+      cam.probe(feet, aspect, cam.yaw, pitch, this.eye, up + (roof?.rise ?? 0));
       const cost = this.crowds(feet, aspect, pitch) + FRAME.lostCost * this.lost(feet, aspect, cam.yaw, pitch)
         + .48 * this.screened(feet) + (up ? 0.12 + up * 0.05 : 0) - t * 0.08 - (up === this.wantOver ? FRAME.hold : 0);
       if (cost < best - 1e-6) { best = cost; over = up; tilt = t; }
+      if (roof && t <= roofTilt(cam.pitch)) break;
     }
     shot.boom = now;
     // (once up it stays up a while: it must not bob as they walk by a row of doors)
@@ -234,7 +245,7 @@ export class Framing {
   /** where a foe who runs will be in a moment: one who comes past with his blow is followed as he passes, not once he is gone */
   private soon(foe: Foe): Vec { const t = foe.act ? FRAME.ahead : this.duel && (foe.mind as { walking?: boolean } | null)?.walking ? this.own.walks : 0; return { x: foe.pos.x + foe.vel.x * t, y: foe.pos.y, z: foe.pos.z + foe.vel.z * t }; }
   private floor(over: number): number { return this.duel ? (over > 0.3 ? FRAME.steepDuelOver : FRAME.steepDuel) : over > 0.3 ? FRAME.steepOver : FRAME.steep; }
-  private plan(foe: Foe, feet: Vec, aspect: number, free: boolean): void {
+  private plan(foe: Foe, feet: Vec, aspect: number, free: boolean, roof?: RoofShot): void {
     // On a change of attacker the first plan is for the new threat alone.
     // Once the camera has picked him up it makes room for the second man.
     const { cam } = this, also = this.acquiring ? null : this.also, will = this.soon(foe), v = this.fight.hero.vel, lead = this.duel ? this.own.ahead : 0, to = Math.atan2(feet.x + v.x * lead - will.x, feet.z + v.z * lead - will.z), near = Math.hypot(feet.x - foe.pos.x, feet.z - foe.pos.z);
@@ -244,19 +255,29 @@ export class Framing {
     // (two alone with a wall at his back: from the side both are seen, from over his hat neither is)
     let tight = false;
     const look = (y: number, s: number, up = 0) => {
-      cam.shot.boom = up ? FRAME.overBoom : this.boom;
+      cam.shot.boom = (up ? FRAME.overBoom : this.boom) * (roof?.boom ?? 1);
       // In a duel the attacker can fill the lens from behind the Courier.
       // Value a clear attack line, as well as the number of body points visible.
       const reverse = this.acquiring || also || near < .6 ? 0 : Math.max(0, Math.abs(angDiff(y, to)) - (this.duel && !tight ? Math.min(this.own.most, fightAngle) : fightAngle)) * (this.duel ? (tight ? SWING.beside : this.own.beside) : .35);
       // (straight behind him his own back is in front of both blades, however much of the foe shows round it)
       const behind = !this.duel || near < .6 || up ? 0 : this.own.line * Math.max(0, 1 - Math.abs(angDiff(y, to)) / this.own.aside);
       const open = this.duel ? (foe.mind as { open?: number } | null)?.open ?? 0 : 0, back = open && near > 0.6 && !up ? this.own.front * clamp(-angDiff(to, y) * open / 0.3, 0, 1) : 0;
+      let previous = NaN;
       for (const t of up ? FRAME.overTilt : FRAME.tilt) {
-        const pitch = clamp(Math.max(cam.pitch + t, this.floor(up)), -1.35, 1.3), arm = cam.probe(feet, aspect, y, pitch, this.eye, this.rise + up + this.lift), whole = cam.boom(aspect);
+        const wished = roof ? Math.max(t, roofTilt(cam.pitch)) + (roof.tilt ?? 0) : t;
+        const pitch = clamp(Math.max(cam.pitch + wished, this.floor(up)), -1.35, 1.3);
+        // Several steep trials become the very same image on the roof.
+        // Only the held tilt can score higher as we pitch past level.
+        if (roof && pitch === previous && t < FRAME.level && t !== this.wantTilt) continue;
+        previous = pitch;
+        const arm = cam.probe(feet, aspect, y, pitch, this.eye, this.rise + up + this.lift + (roof?.rise ?? 0)), whole = cam.boom(aspect);
         if (!up) longest = Math.max(longest, arm * whole);
+        // The next guard may run across the shot before the throw ends.
+        // Try his next two steps as well as where he stands this frame.
         const score = this.shows(foe, feet, aspect, y, pitch) * (this.acquiring ? 1 + FRAME.second : 1) - reverse - behind - back - FRAME.lostCost * this.lost(feet, aspect, y, pitch) + (also ? FRAME.second * this.shows(also, feet, aspect, y, pitch) : 0) - (this.duel ? this.own.turn : FRAME.turnCost) * Math.abs(angDiff(cam.yaw, y)) - (this.duel ? this.own.level * Math.abs(pitch - this.own.pitch) : FRAME.tiltCost * Math.abs(t - FRAME.level)) - FRAME.shortCost * (up ? 0.5 : 1 - arm) - this.crowds(feet, aspect, pitch) - FRAME.overCost * up - (this.duel ? 0 : FRAME.aboveCost * this.above(feet))
           + (s !== 0 && s === this.side ? (this.duel ? this.own.hold : FRAME.hold) : 0) + (t === this.wantTilt ? FRAME.hold / 2 : 0) + (up && up === this.wantOver ? FRAME.hold : 0)
-          - (this.bodies.length < 2 ? 0 : .48 * this.screened(feet) + .38 * this.screened(will, foe) + (also ? .12 * this.screened(also.pos, also) : 0));
+          - (this.bodies.length < 2 ? 0 : .48 * this.screened(feet) + .38 * this.screened(will, foe) + (also ? .12 * this.screened(also.pos, also) : 0)
+            + (roof ? .32 * this.screened(feet, undefined, .15) + .39 * this.screened(feet, undefined, .38) : 0));
         if (score > best) { best = score; yaw = y; tilt = t; side = s; over = up; }
       }
     };
@@ -272,6 +293,7 @@ export class Framing {
     else this.stuck = !this.duel && free && this.lose && this.close(feet) && here < FRAME.enough;
     // (nose to nose there is no line to step off)
     if (free && near > 0.6) for (const o of this.duel ? this.own.off : FRAME.off) for (const s of o ? [1, -1] : [0]) look(to + o * s, s);
+    if (free && roof && this.bodies.length > 1) for (const s of [1, -1]) look(cam.yaw + .42 * s, 0);
     if (free && also) { const b = Math.atan2(feet.x - also.pos.x, feet.z - also.pos.z); look(to + angDiff(to, b) / 2, 0); look(b, 0); }
     cam.shot.boom = now;
     this.wantTilt = tilt;
@@ -330,14 +352,14 @@ export class Framing {
   }
   /** How much of the line to a chest is hidden by another man. The soft
    *  edge lets a shot hold as a shoulder or helmet just grazes the line. */
-  private screened(p: Vec, target?: Foe): number {
+  private screened(p: Vec, target?: Foe, lead = 0): number {
     const e = this.eye, dx = p.x - e.x, dz = p.z - e.z, l = dx * dx + dz * dz;
     if (l < .01) return 0;
     const dy = p.y + (target ? target.kind.height * .65 : 1.14) - e.y;
     let most = 0;
     for (const m of this.bodies) {
       if (m === target) continue;
-      const x = m.pos.x - e.x, z = m.pos.z - e.z, t = (x * dx + z * dz) / l;
+      const x = m.pos.x - e.x + lead * m.vel.x, z = m.pos.z - e.z + lead * m.vel.z, t = (x * dx + z * dz) / l;
       if (t <= .01 || t >= .98) continue;
       const y = e.y + t * dy - m.pos.y;
       if (y < .18 || y > m.kind.height + .1) continue;

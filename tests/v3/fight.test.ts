@@ -20,6 +20,7 @@ import { Climber } from '../../src/move/climber';
 import { LAMPS } from '../../src/move/gap';
 import { FLOOR, Line, STOPS, X } from '../../src/one/m1/line';
 import { WeakCuts } from '../../src/play/weak-cuts';
+import { heroIn, seen } from '../combat/seen';
 import { box, floor, yard } from '../move/hands';
 
 vi.mock('../../src/look/kit/prints', async (real) => ({ ...(await real<object>()), prints: async () => new Group(), carPrints: () => new Group() }));
@@ -28,7 +29,7 @@ const DT = M.tick, rounded = (v: number) => Number(v.toFixed(2));
 const layouts = { desktop: 16 / 9, portrait: 390 / 844, landscape: 844 / 390 };
 type Layout = keyof typeof layouts;
 
-interface Input { passive?: boolean; press?: number; shelf?: boolean; answer?: boolean }
+interface Input { passive?: boolean; press?: number; shelf?: boolean; answer?: boolean; track?: boolean }
 async function play(layout: Layout, lamp: number, seed: number, input: Input = {}) {
   const { passive = false, press = layout === 'desktop' ? .29 : .4, shelf, answer } = input;
   const endZ = STOPS.out + CABLE_CAR.hz + 1.25;
@@ -49,7 +50,7 @@ async function play(layout: Layout, lamp: number, seed: number, input: Input = {
   const framing = new Framing(cam, fight);
   line.stands('out'); line.on(true);
   cam.yaw = player.look.yaw = Math.PI / 2;
-  if (thumb) player.holds(cam);
+  if (thumb || input.track) player.holds(cam);
   for (let i = 0; i < 18; i++) fight.tick(hand, cam);
   expect(hero.grounded && deck.on(hero.pos)).toBe(true);
   if (!shelf) line.goes('home');
@@ -78,9 +79,13 @@ async function play(layout: Layout, lamp: number, seed: number, input: Input = {
   const hint = new WeakCuts(fight);
   let cap: ReturnType<typeof binding> | undefined, respond = Infinity, responded = false, heavy = 0;
   let baton: Foe | undefined;
+  const sight = new Map<number, number>(), strikes: number[] = [];
   fight.on((e) => {
     if (e.type === 'swing') swings++;
-    if (e.type === 'hurt') hurt += e.amount;
+    if (e.type === 'hurt') {
+      hurt += e.amount;
+      if (e.amount > 0 && input.track) strikes.push(rounded(elapsed() - (sight.get(e.tell.id) ?? -10)));
+    }
     if (e.type === 'give_up') lost.push('gave up');
     if (e.type === 'kill' && e.cause !== 'hero') lost.push(e.cause);
     if (e.type !== 'hit') return;
@@ -132,13 +137,19 @@ async function play(layout: Layout, lamp: number, seed: number, input: Input = {
     }
     if (i % 2 === 0) {
       if (!thumb) { cam.yaw = player.look.yaw; cam.pitch = player.look.pitch; }
-      framing.update(2 * DT, hero.pos, aspect);
+      framing.update(2 * DT, hero.pos, aspect, beat.shot);
       const shot = { ...cam.shot };
       cam.shot.boom *= beat.shot?.boom ?? 1;
-      cam.shot.tilt += beat.shot?.tilt ?? 0;
+      cam.shot.tilt = Math.max(cam.shot.tilt, Math.min(0, -.2 - cam.pitch)) + (beat.shot?.tilt ?? 0);
       cam.shot.rise += beat.shot?.rise ?? 0;
       cam.update(2 * DT, hero.pos, aspect);
       Object.assign(cam.shot, shot);
+      if (input.track) for (const warning of fight.director.tells) {
+        if (warning.struck || warning.done || warning.cancelled) continue;
+        // Count only a view of this warning with both fighters in shot.
+        const him = heroIn(cam, place.phys, aspect, hero.pos), who = seen(cam, place.phys, aspect, hero.pos, warning.foe);
+        if (him >= 2 / 3 && who >= .6) sight.set(warning.id, elapsed());
+      }
     }
     maxAttackers = Math.max(maxAttackers, fight.director.attackers);
     engaged = Math.max(engaged, men.filter(m => m.awake && m.open && !m.line?.held).length);
@@ -165,7 +176,7 @@ async function play(layout: Layout, lamp: number, seed: number, input: Input = {
     });
   }
   const result = { layout, lamp, seed, passive, press, end, seconds: rounded(elapsed()), hp: fight.fighter.hp, hurt,
-    swings, hits, blocks, gap: rounded(Math.max(longest, elapsed() - last)), maxAttackers, drift: rounded(drift),
+    swings, hits, blocks, strikes, gap: rounded(Math.max(longest, elapsed() - last)), maxAttackers, drift: rounded(drift),
     clacks: sounds.filter((s) => s === 'clack').length, engaged, rescued, lost, stranded, hauled, returned,
     sweep: rounded(right - left), retreats, held, cap, heavy, plates,
     z, boots: boots.map(t => rounded(t - start)),
@@ -227,6 +238,12 @@ it('M1 still loses the fight on normal when the blade stays down', async () => {
   expect(r.hurt).toBeGreaterThan(0);
   expect(r.end).toBe('lost');
   expect(r.swings).toBe(0);
+}, 60_000);
+it.each(['desktop', 'portrait'] as const)('the roof camera shows each damaging attack before contact on %s', async layout => {
+  const r = await play(layout, 0, 7, { passive: true, track: true });
+  expect(r.end).toBe('lost');
+  expect(r.strikes.length).toBeGreaterThan(3);
+  expect(Math.max(...r.strikes)).toBeLessThan(.17);
 }, 60_000);
 it('retrieves a reserve stranded beyond the end of the car without spending his turn', async () => {
   const r = await play('desktop', 0, 7, { shelf: true });
