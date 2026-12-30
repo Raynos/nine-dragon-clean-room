@@ -4,6 +4,7 @@ import { geometry, geometryAhead, readHead, type Head, type HeadFile } from './f
 import { t } from './tsl';
 import { skinMaterial, teethMaterial, wear } from './skin';
 import { Eyes, type EyeLook, type Size } from './eyes';
+import { forelock } from './forelock';
 import { hairMaterial, type HairLook } from './hair';
 import { Cane, HAT, WHOLE, drops, hatGeometry, hatMaterial, sliceGeometry, tuck } from './hat';
 import { band, collar, scarf } from './cloth';
@@ -125,7 +126,15 @@ export class Person {
     const hair = geometry(head, `hair${size}`, false);
     if (look.hat) tuck(hair, look.hat);
     if (o.top !== undefined) { const p = hair.attributes.position, from = hair.index!.array, to: number[] = []; for (let i = 0; i < from.length; i += 3) if (Math.max(p.getY(from[i]), p.getY(from[i + 1]), p.getY(from[i + 2])) < o.top) to.push(from[i], from[i + 1], from[i + 2]); hair.setIndex(to); }
-    add('hair', hair, hairMaterial(head.locks, !!head.file.cards, lies.length ? Ground.under(lies) : null)).userData.play = cut === 'play';
+    const locks = hairMaterial(head.locks, !!head.file.cards, lies.length ? Ground.under(lies) : null);
+    add('hair', hair, locks).userData.play = cut === 'play';
+    if (look === LOOKS.ho && cut !== 'far') {
+      // The brow hairs ride on his moving expression. These longer
+      // strands hang from the skull, never from the eyebrows or hat.
+      const main = this.triangles.hair;
+      add('hair', forelock(cut === 'close'), locks, false).userData.play = cut === 'play';
+      this.triangles.hair += main;
+    }
     if (look.band && head.file.band) this.skull.add(band(head.file.band, look.band));
     if (look.comb) { const c = comb(); c.traverse((m) => { m.castShadow = m.receiveShadow = true; }); this.skull.add(c); }
     if (look.hat) {
