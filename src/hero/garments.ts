@@ -121,6 +121,8 @@ export interface Wardrobe {
   B: Body; gear: Geo; cloth: ClothGeo; sim: ClothSim; sheets: { slot: number; patch: number }[]; out: Outfit;
   /** Where the coat starts in `gear`, how many vertices go around it and how many rings it has. */
   coat?: { base: number; nu: number; rows: number };
+  /** The folded front, in rows of four from the collar down. */
+  placket?: { base: number; stations: readonly number[] };
 }
 
 const ID_Q = new Quaternion();
@@ -399,6 +401,23 @@ export function overlap(r: Ring, t: number, scale: number, across = 0): number {
   return Math.asin(Math.sign(ratio) * Math.pow(Math.abs(ratio), (r.n ?? 2) * 0.5));
 }
 
+/** Seat a fastening on the cut edge itself. Follow the raised middle of
+ * the fold, including the cloth's lean over the round of the chest. */
+export function fastening(W: Wardrobe, t: number) {
+  if (!W.placket) return null;
+  const { base, stations } = W.placket;
+  let i = 0;
+  while (i + 2 < stations.length && stations[i + 1] < t) i++;
+  const f = (t - stations[i]) / (stations[i + 1] - stations[i]);
+  const point = (k: number) => new Vector3().fromArray(W.gear.pos, (base + i * 4 + k) * 3);
+  const a = point(1), b = point(2), c = point(5), d = point(6);
+  const up = a.clone().add(b).sub(c).sub(d);
+  const p = a.lerp(c, f), q = b.lerp(d, f);
+  const across = q.clone().sub(p).normalize();
+  const out = across.clone().cross(up).normalize();
+  return { at: p.lerp(q, .5), across, up: up.crossVectors(out, across), out };
+}
+
 export function coatUpper(W: Wardrobe) {
   const { B, gear: g } = W, M = B.rig.m, s = B.s, c = W.out.coat, yb = beltY(B);
   const m0 = g.mark();
@@ -474,6 +493,7 @@ export function coatUpper(W: Wardrobe) {
   const samples = stations(0, 1, nt);
   if (B.q >= 0.25) samples.push((y0 - shTop) / (y0 - y1));
   samples.sort((a, b) => a - b);
+  W.placket = { base, stations: samples };
   for (const t of samples) {
     const y = lerp(y0, y1, t), ring = dressRing(W, y);
     const angle = (k: number) => W.out.sword ? lerp(0.62, -0.5, Math.pow(t, 0.75)) + k * wd / Math.hypot(ring.rx, ring.rz) : overlap(ring, t, s, k * wd);

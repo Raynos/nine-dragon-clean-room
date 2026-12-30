@@ -8,6 +8,7 @@ import type { FaceParams } from '../hero/params';
 import { MAT } from '../hero/geo';
 import { Forge, JADE, BONE, WINE, RED, GOLD, BRASS, HIDE, STEEL, INDIGO } from '../hero/raider';
 import { cut } from './clothes';
+import { frogs } from './fastenings';
 import { LOOKS, BODIES, type LookId, type LookSpec } from './looks';
 
 type Shape = { face: Partial<FaceParams>; skin: number; age?: number; hair?: Outfit['hair']['style']; cut?: Outfit['hair']['cut'] };
@@ -122,13 +123,7 @@ export function ornaments(w: Wardrobe, id: LookId, i: number) {
       p.rod([0.058, 0.095, 0.078], [0.085, 0.081, 0.034], 0.0045, BRASS, 5);
       p.rod([0.058, 0.106, 0.075], [0.085, 0.092, 0.031], 0.0045, JADE, 5);
     }
-    p.on('chest');
-    for (let j = 0; j < 3; j++) {
-      const z = 0.118 - j * 0.002,
-        x = 0.016 - j * 0.023;
-      p.rod([x - 0.02, 0.107 - j * 0.046, z], [x + 0.023, 0.113 - j * 0.046, z], 0.006, metal, 4);
-      p.rod([x + 0.012, 0.101 - j * 0.046, z], [x + 0.008, 0.122 - j * 0.046, z + 0.004], 0.006, drop, 5);
-    }
+    frogs(w, drop, id === 'granny' ? BONE : i ? BRASS : JADE);
   }
   if (id === 'porter') {
     if (i === 0) {

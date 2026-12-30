@@ -5,7 +5,7 @@
 // What they hold is part of their own mesh (skinned to the hand), so it costs no draw.
 import { Quaternion, Vector3 } from 'three/webgpu';
 import { Geo, MAT, Skin, type Ring } from './geo';
-import { beltY, coatRing, dressRing, neckLine, overlap, prism, type Outfit, type RGB, type Wardrobe } from './garments';
+import { beltY, coatRing, dressRing, fastening, neckLine, overlap, prism, type Outfit, type RGB, type Wardrobe } from './garments';
 import { hold, type GangRole } from './gang';
 import { lerp, ss } from './rng';
 import { basis } from './skeleton';
@@ -118,11 +118,17 @@ export function buttons(W: Wardrobe) {
   if (!c) return;
   const yb = beltY(B), neckTop = neckLine(W), p = new Vector3(), px = new Vector3(), n = new Vector3(), v = new Vector3(), sk = new Skin(), r = 0.0092 * s;
   for (const t of [0.14, 0.32, 0.5, 0.68, 0.85]) {
-    // (the edge's own line: garments.ts, coatUpper)
-    const y = lerp(neckTop - 0.003 * s, yb - 0.02 * s, t), ring = dressRing(W, y), a = overlap(ring, t, s), m0 = g.mark();
-    const lift = (0.007 + 0.0075 * ss(0.61, 0.85, t)) * s;
-    g.ringPoint(ring, a, lift, p); g.ringPoint(ring, a + 0.05, lift, px);
-    px.sub(p).normalize(); n.crossVectors(px, UP).normalize(); if (n.z < 0) n.negate();
+    // The last station lies underneath the residents' sash or waist seam.
+    if (W.resident && W.placket && t === .85) continue;
+    const fit = W.resident ? fastening(W, t) : null, m0 = g.mark();
+    if (fit) {
+      p.copy(fit.at); px.copy(fit.across); n.copy(fit.out);
+    } else {
+      const y = lerp(neckTop - 0.003 * s, yb - 0.02 * s, t), ring = dressRing(W, y), a = overlap(ring, t, s);
+      const lift = (0.007 + 0.0075 * ss(0.61, 0.85, t)) * s;
+      g.ringPoint(ring, a, lift, p); g.ringPoint(ring, a + 0.05, lift, px);
+      px.sub(p).normalize(); n.crossVectors(px, UP).normalize(); if (n.z < 0) n.negate();
+    }
     sk.clear(); B.torsoSkin(p, sk);
     // Recessed centre surrounded by a bright rolled brass edge.
     const steps = B.q < 0.6 ? 7 : 10;
@@ -133,7 +139,7 @@ export function buttons(W: Wardrobe) {
       const start = g.verts;
       for (let i = 0; i < steps; i++) {
         const theta = i * Math.PI * 2 / steps;
-        v.copy(p).addScaledVector(px, Math.cos(theta) * r * radius).addScaledVector(UP, Math.sin(theta) * r * radius).addScaledVector(n, depth * s);
+        v.copy(p).addScaledVector(px, Math.cos(theta) * r * radius).addScaledVector(fit?.up ?? UP, Math.sin(theta) * r * radius).addScaledVector(n, depth * s);
         g.vert(v, sk, 0, 0, MAT.metal, [c[0] * tone, c[1] * tone, c[2] * tone, 1]);
       }
       for (let i = 0; i < steps; i++) {
