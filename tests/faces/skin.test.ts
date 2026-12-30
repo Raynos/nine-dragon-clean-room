@@ -3,7 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { hairMaterial } from '../../src/faces/hair';
-import { skinMaterial } from '../../src/faces/skin';
+import { skinMaterial, teethMaterial } from '../../src/faces/skin';
 
 function compile(material: THREE.Material): { fragment: string; vertex: string } {
   const canvas = { width: 8, height: 8, style: {}, addEventListener() {}, removeEventListener() {}, getContext: () => null } as unknown as HTMLCanvasElement;
@@ -35,4 +35,11 @@ it('lets the painted brow carry the colour of single hairs thinner than one samp
   const { fragment } = compile(hairMaterial(new THREE.Texture(), false));
   expect(fragment.includes('browCoverage')).toBe(true);
   expect(fragment.includes('fwidth(')).toBe(true);
+});
+
+it('keeps black atlas borders out of distant teeth and breaks up the wet reflection', () => {
+  const material = teethMaterial() as THREE.MeshPhysicalNodeMaterial, { fragment } = compile(material);
+  expect(fragment.includes('enamel')).toBe(true);
+  expect(material.roughness).toBeGreaterThanOrEqual(.4);
+  expect(fragment.match(/textureSample\w*\(/g)?.length).toBe(1);
 });

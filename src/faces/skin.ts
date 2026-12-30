@@ -103,17 +103,34 @@ function makeSkin(clay: boolean): THREE.Material {
   return m;
 }
 
+/** Wet enamel diffuses part of the light across the crown. On the play mesh
+ * the crown is a handful of triangles, otherwise lit in black and white. */
+class ToothLight extends THREE.PhysicalLightingModel {
+  override direct(data: N, builder: N): void {
+    super.direct(data, builder);
+    const facing = dot(normalView, data.lightDirection);
+    const soft = clamp(facing.add(.62).div(1.62), 0, 1).mul(.82);
+    data.reflectedLight.directDiffuse.addAssign(soft.sub(clamp(facing, 0, 1)).mul(data.lightColor).mul(diffuseColor.rgb).div(PI));
+  }
+}
+class Teeth extends FaceMaterial {
+  override setupLightingModel(): THREE.PhysicalLightingModel { return new ToothLight(); }
+}
 let teeth: THREE.Material | null = null;
 /** the teeth of every head (own.ts) */
 export const teethMaterial = (): THREE.Material => (teeth ??= makeTeeth());
 function makeTeeth(): THREE.Material {
   // `open` is how far the lips are apart, 0 to 1: behind closed lips it is dark
-  const m = new FaceMaterial({ roughness: .28, metalness: 0, side: THREE.DoubleSide, name: 'head: teeth' }), z = positionGeometry.z.mul(1000), pictures = new Pictures(), open = own(0, (f) => f.mouth.value);
-  // the deeper in the mouth, the darker: no light gets there
-  const c = pictures.add((f) => f.head.teeth, true).rgb, gum = smoothstep(.08, .30, c.r.sub(c.g));
-  m.colorNode = c.mul(mix(vec3(.82, .76, .66), vec3(.30, .22, .22), gum)).mul(smoothstep(-22, 10, z).mul(.72).add(.03));
-  m.colorNode = pictures.use(mix(vec3(.075, .022, .018), m.colorNode as N, open)); m.castShadowPositionNode = shadowMoves(); // lips that touch have a soft red shadow between them, not a slit
-  m.specularIntensityNode = open.mul(.5); m.aoNode = max(open, .55);
+  const m = new Teeth({ roughness: .43, metalness: 0, side: THREE.DoubleSide, name: 'head: teeth' }), z = positionGeometry.z.mul(1000), pictures = new Pictures(), open = own(0, (f) => f.mouth.value);
+  // There is black between the individual teeth on the sheet. When one
+  // incisor is three pixels across, the mip covers it and the black beside
+  // it. Keep the ivory tint and soften its reflection under the lip.
+  const c = pictures.add((f) => f.head.teeth, true).rgb, gum = smoothstep(.22, .53, c.r.sub(c.g).div(max(.016, c.r)));
+  const small = smoothstep(.35, 1.5, max(length(t.dFdx(positionGeometry)), length(t.dFdy(positionGeometry))).mul(1000));
+  const enamel = mix(c.mul(vec3(.72, .67, .61)), vec3(.26, .235, .204), small.mul(.82)).toVar('enamel');
+  const front = smoothstep(-22, 10, z).mul(.78).add(.05), colour = mix(enamel, c.mul(vec3(.34, .23, .21)), gum);
+  m.colorNode = pictures.use(mix(vec3(.075, .022, .018), colour.mul(front), open)); m.castShadowPositionNode = shadowMoves(); // lips that touch have a soft red shadow between them, not a slit
+  m.specularIntensityNode = open.mul(front).mul(.18); m.aoNode = max(open, .55);
   m.envMapIntensity = .3;
   return m;
 }
