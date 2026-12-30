@@ -36,5 +36,13 @@ export class Signs implements Painter {
 }
 export default paints({
   kinds: ['sign'],
-  opens: (site) => { const letters = letterSheet(), signs = new Signs(site, (data) => signSkin(data, letters, site.wear.dirt.noise, uniform(BURNS))); signs.stands(RINGS, ringThings().filter((p) => p.kind === 'sign')); return signs; },
+  opens: (site) => {
+    const letters = letterSheet(), signs = new Signs(site, data => {
+      const material = signSkin(data, letters, site.wear.dirt.noise, uniform(BURNS));
+      material.addEventListener('dispose', () => letters.dispose());
+      return material;
+    });
+    signs.stands(RINGS, ringThings().filter((p) => p.kind === 'sign'));
+    return signs;
+  },
 });

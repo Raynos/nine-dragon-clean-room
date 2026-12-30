@@ -5,6 +5,8 @@
 import * as THREE from 'three/webgpu';
 import { abs, attribute, cos, dot, exp, float, floor, fract, fwidth, hash, ivec2, length, log2, max, min, mix, normalize, select, sin, smoothstep, step, texture, textureLoad, time, transformNormalToView, varying, vec2, vec3, vec4 } from 'three/tsl';
 import { faceAgain, signLetters } from '../look/signs';
+import { CELL, COLS, tubes } from './tubes';
+import { letterWork } from './letter-work';
 import type { V3 } from '../look/parts/shape';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -39,7 +41,7 @@ export const TELLS: ReadonlyMap<number, readonly string[]> = new Map(TRADES.flat
 const ALL: readonly (readonly [Face, string])[] = [...WORDS.flat(), ...TRADES.flatMap(([words]) => words.map((w) => ['song', w] as const))];
 /** every letter in its face, once: its number is its cell */
 const CELLS: readonly string[] = [...new Set(ALL.flatMap(([face, word]) => [...word].map((c) => face + c)))];
-const CELL = 96, COLS = 10, ROWS = Math.ceil(CELLS.length / COLS);
+const ROWS = Math.ceil(CELLS.length / COLS);
 
 export type Style = 'neon' | 'box' | 'paint';
 const STYLES: readonly Style[] = ['neon', 'box', 'paint'];
@@ -54,15 +56,18 @@ export function saysAt(no: number, l: number, h: number): Says {
 /** red: the glow round a letter's tubes; green: the tubes; blue: the letter, filled. The letters come a little later than the city; until then the boards are blank */
 export function letterSheet(): THREE.CanvasTexture {
   const canvas = Object.assign(document.createElement('canvas'), { width: CELL * COLS, height: CELL * ROWS }), t = new THREE.CanvasTexture(canvas), c = canvas.getContext('2d')!;
-  const paint = (): void => {
-    c.globalCompositeOperation = 'source-over'; c.shadowBlur = 0; c.fillStyle = '#000'; c.fillRect(0, 0, canvas.width, canvas.height); c.globalCompositeOperation = 'lighter'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
-    CELLS.forEach((is, i) => {
-      const kai = is.startsWith('kai'), letter = is.slice(kai ? 3 : 4), x = (i % COLS + 0.5) * CELL, y = (Math.floor(i / COLS) + 0.53) * CELL; c.save(); c.beginPath(); c.rect(x - CELL / 2 + 1, y - CELL * 0.53 + 1, CELL - 2, CELL - 2); c.clip(); c.font = kai ? `700 ${CELL * 0.8}px "Nine Dragon Kai", serif` : `900 ${CELL * 0.76}px "Nine Dragon Song", serif`;
-      c.shadowColor = c.strokeStyle = '#f00'; c.shadowBlur = 11; c.lineWidth = 3; c.strokeText(letter, x, y); c.shadowBlur = 0; c.strokeStyle = '#0f0'; c.lineWidth = 3.4; c.strokeText(letter, x, y); c.fillStyle = '#00f'; c.fillText(letter, x, y); c.restore();
-    }); t.needsUpdate = true;
-  };
+  let gone = false;
+  const paint = (): void => { if (!gone) { tubes(c, CELLS); t.needsUpdate = true; } };
   t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.colorSpace = THREE.NoColorSpace; t.name = 'letters of the city’s signs';
-  void import('../look/letters/signs.css').then(() => signLetters(ALL.map(([font, text]) => ({ font, text })), (font, text) => document.fonts.load(font, text).catch(() => faceAgain(font)), paint)).catch(paint); return t;
+  const stop = letterWork(CELLS, bitmap => {
+    if (bitmap) {
+      try { c.drawImage(bitmap, 0, 0); t.needsUpdate = true; return; }
+      catch { /* An invalidated bitmap can still be painted from its original faces here. */ }
+    }
+    void import('../look/letters/signs.css').then(() => signLetters(ALL.map(([font, text]) => ({ font, text })), (font, text) => document.fonts.load(font, text).catch(() => faceAgain(font)), paint)).catch(paint);
+  });
+  t.addEventListener('dispose', () => { gone = true; stop(); });
+  return t;
 }
 
 /** m, on a board .9 m wide; a smaller one has less of each: the tray's rim, how deep the board lies in it, and where the border's tube runs */
