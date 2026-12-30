@@ -68,6 +68,18 @@ export function parts(t: Tools, it: Here): BeatPart[] {
   const on = (id: string, beat: Beat, o: { step?: string; back?: string; scene?: string | null; where?: keyof typeof STOPS; goes?: keyof typeof STOPS } = {}): BeatPart => ({ id, ...(o.step ? { step: o.step } : {}), ...(o.back ? { back: o.back } : {}), start(fresh) { if (fresh) line.stands(o.where ?? 'out'); line.parts = OVER[id] ?? null; if (o.goes) line.goes(o.goes); if (o.scene !== undefined) t.scene(o.scene); return beat(cue(line.game, fresh)); } });
   /** told in the car's own frame: the people in the cabin */
   const inside = (beat: Beat): Beat => async (c) => { const p = await beat({ ...c, game: line.car, place: line.car }), { lens } = p; return lens ? Object.assign(p, { lens: (dt: number) => line.shows(lens.call(p, dt)) }) : p; };
+  // While Ho is loading, boarding holds the last lens in world space.
+  // Depart only when the new lens can travel with the car. A cancelled
+  // handover never gets a first tick and cannot set an empty car going.
+  const inspection: Beat = async c => {
+    const talk = await inside(bucket)(c), tick = talk.tick.bind(talk);
+    let waiting = true;
+    talk.tick = dt => {
+      if (waiting) { waiting = false; line.goes('out'); }
+      return tick(dt);
+    };
+    return talk;
+  };
   const out: Beat = async (c) => { const climbs = await hatch(c), { to } = climbs as { to?: Vec }, leave = await inside(leaves(() => climbs))(c); /* (the car goes, and the mark with it) */ return Object.defineProperty(leave, 'to', { get: () => to && fromCar(line.pose, to) }); };
   /** (nobody fights now: the hall's people are made meanwhile) */ const talks: Beat = (c) => { void peoples(it); return face(c); };
   /** down in the hall: the line is done with, and the stalls can break */
@@ -75,7 +87,7 @@ export function parts(t: Tools, it: Here): BeatPart[] {
     if (o.scene !== undefined) t.scene(o.scene); line.on(false); line.stands('home'); city.hat?.(false); if (id === 'wreck') { await comesTo(hall.marks.lies!.at); hall.put('lies'); fights(city, true); } await peoples(it); return beat(cue(hall, fresh));
   } });
   return [
-    on(FIRST, inside(bucket), { where: 'home', goes: 'out', scene: null }), on('hatch', out, { step: 'roof', goes: 'out' }), on('three', three, { scene: 'roof' }), on('five', roof.five, { step: 'three' }),
+    on(FIRST, inspection, { where: 'home', scene: null }), on('hatch', out, { step: 'roof', goes: 'out' }), on('three', three, { scene: 'roof' }), on('five', roof.five, { step: 'three' }),
     on('gap', gap, { step: 'car', scene: 'gap' }), on('over', over), on('ten', roof.ten, { goes: 'home' }), on('ho', roof.ho, { scene: 'ho', where: 'home' }), on('c2', filmed('c2'), { back: 'ho', scene: null, where: 'home' }),
     on('both-hands', talks, { step: 'ten', where: 'home' }), on('fight', duel, { step: 'zhen', scene: 'fight', where: 'home' }), on('c3', filmed('c3'), { scene: null, where: 'home' }),
     below('wreck', wreck, { scene: null }), below('dark', dark, { back: 'wreck' }), below('fong', fong, { step: 'stand', back: 'wreck' }),

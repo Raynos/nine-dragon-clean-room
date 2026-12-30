@@ -1,6 +1,8 @@
 // People on the square speak of One Hand while he is near its lookout: the runner measures how near from the story's places (src/zone/stories/run.ts, `away`).
-import { expect, it } from 'vitest';
+import { Group } from 'three/webgpu';
+import { expect, it, vi } from 'vitest';
 import type { Playing } from '../../pages/one/types';
+import { Cabin } from '../../src/one/cabin';
 import { finishes, parts, story, was, type Here } from '../../src/one/stories/city/one-hand';
 import { story as book } from '../../src/zone/book';
 import { LINES } from '../../src/talk/book';
@@ -10,6 +12,24 @@ import onward from '../../src/zone/open/onward';
 import { Beats } from '../../src/zone/stories/beats';
 import type { Tools } from '../../src/zone/stories/story';
 import { City, Visit } from '../../src/zone/visit';
+
+it('keeps the car under the held boarding lens until Ho is ready and the inspection actually plays', async () => {
+  const goes = vi.fn(), talk = () => ({ tick: () => 'on', stop() {} });
+  const car = { extras: new Set(), him: { body: { s: 1 }, sockets: { sheath: new Group() } }, talk };
+  const hand = parts({ o: { game: {} }, scene() {} } as unknown as Tools,
+    { line: { game: {}, car, goes }, hall: {} } as unknown as Here)[0]!;
+  const actor = vi.spyOn(Cabin, 'of').mockResolvedValue({} as Cabin);
+  try {
+    const loading = hand.start(false);
+    expect(goes).not.toHaveBeenCalled();
+    const ready = await loading;
+    expect(goes).not.toHaveBeenCalled();
+    ready.tick(1 / 60); ready.tick(1 / 60);
+    expect(goes).toHaveBeenCalledTimes(1);
+    expect(goes).toHaveBeenCalledWith('out');
+    ready.stop();
+  } finally { actor.mockRestore(); }
+});
 
 it('has a place near the square, words for the street, and no step that is done by standing there', () => {
   const at = Object.entries(story.places), { stop } = CARDS.find((c) => c.id === 'dragon-gate')!.spots!; expect(at.length).toBeGreaterThan(0);
