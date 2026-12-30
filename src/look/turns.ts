@@ -42,7 +42,11 @@ export function first(o: THREE.Object3D, m: THREE.Material, him: THREE.Object3D 
 /** what a shader is written for besides its material: how the thing is made. Two things alike in this share theirs */
 export function make(o: THREE.Object3D): string {
   const m = o as THREE.Mesh & { isInstancedMesh?: boolean; isBatchedMesh?: boolean; isSkinnedMesh?: boolean; isSprite?: boolean; isPoints?: boolean; count?: number }, g = m.geometry as THREE.BufferGeometry | undefined;
-  return `${m.isInstancedMesh ? 'i' : ''}${m.isBatchedMesh ? 'b' : ''}${m.isSkinnedMesh ? 's' : ''}${m.isSprite ? 'p' : ''}${m.isPoints ? 'o' : ''}${m.receiveShadow ? 'r' : ''}${g ? Object.keys(g.attributes).sort().join() : ''}${g?.morphAttributes && Object.keys(g.morphAttributes).length ? 'm' : ''}`;
+  // Three sizes the skinning matrix array from the actual armature.
+  // The people beside the gate and Ho in his car wear the same material,
+  // but one needs 36 bones and the other 58. Their programs differ.
+  const skin = m.isSkinnedMesh ? 's' + ((m as THREE.SkinnedMesh).skeleton?.bones.length ?? 0) : '';
+  return `${m.isInstancedMesh ? 'i' : ''}${m.isBatchedMesh ? 'b' : ''}${skin}${m.isSprite ? 'p' : ''}${m.isPoints ? 'o' : ''}${m.receiveShadow ? 'r' : ''}${g ? Object.keys(g.attributes).sort().join() : ''}${g?.morphAttributes && Object.keys(g.morphAttributes).length ? 'm' : ''}`;
 }
 
 const sent = new WeakSet<object>();

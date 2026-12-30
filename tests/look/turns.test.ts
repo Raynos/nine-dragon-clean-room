@@ -91,3 +91,16 @@ it('admits a second view of an uploaded buffer in the same frame', async () => {
   await rest();
   expect(gate.lets(next, stone)).toBe(true);
 });
+
+it('recognises the same skin shader on another rig only with as many joints', () => {
+  const gate = new Gate(personOf), material = lit('head');
+  const body = (n: number) => {
+    const o = new THREE.SkinnedMesh(box, material);
+    o.bind(new THREE.Skeleton(Array.from({ length: n }, () => new THREE.Bone())));
+    return o;
+  };
+  expect(gate.lets(body(36), material)).toBe(true);
+  gate.mode = 'slow';
+  expect(gate.lets(body(36), material)).toBe(true);
+  expect(gate.lets(body(58), material)).toBe(false);
+});
