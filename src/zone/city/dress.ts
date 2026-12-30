@@ -512,9 +512,9 @@ export class Dress {
     // Each set of buffers is as large as what goes into it. (They had room for 400,000 corners each, a small district's too, and a big one took a second set for the rest: 120 MB stood empty round the square, here and on the chip.) What moves has
     // a set of its own: the first ones are given back as soon as every tile is in order
     const count = (all: readonly { part: THREE.BufferGeometry }[]): { vertices: number; indices: number } => ({ vertices: all.reduce((n, t) => n + t.part.attributes.position!.count, 0), indices: all.reduce((n, t) => n + t.part.index!.count, 0) });
-    const batch = (all: readonly { part: THREE.BufferGeometry; projected?: boolean }[]): SharedMeshes => {
+    const batch = (all: readonly { part: THREE.BufferGeometry; projected?: boolean }[], walls = true): SharedMeshes => {
       const size = count(all), by = this.city.phone && fitsRain(all) ? this.rainSkin() : this.skin;
-      const set = new SharedMeshes(by, { shadow: true, pieces: all.length, opens: () => size });
+      const set = new SharedMeshes(by, { shadow: true, walls, pieces: all.length, opens: () => size });
       g.add(set.group); own.push(set);
       return set;
     };
@@ -530,7 +530,7 @@ export class Dress {
       let next: SharedMeshes | undefined;
       const arriving = { vertices: 0, indices: 0, raw: 0 };
       if (!this.city.phone) {
-        next = new SharedMeshes(this.skin, { shadow: true, pieces: all.length, opens: () => orderedWallRoom(count([...late]), arriving) });
+        next = new SharedMeshes(this.skin, { shadow: true, walls: true, pieces: all.length, opens: () => orderedWallRoom(count([...late]), arriving) });
         g.add(next.group); own.push(next);
       }
       const thin = (): SharedMeshes => next ??= batch([...made.values()].map(({ geometry: part, levels }) => ({
@@ -559,7 +559,7 @@ export class Dress {
       if (!late.size) { pieces.dispose(); tiled.length = all.length = 0; this.sent.add(...thin().full()); } return (start, n) => { if (!made.has(id)) thin().part(id, start, n); }; } }); await breath(); }
     for (const { pieces } of walls) this.sent.add(...pieces.full()); /* (on a slow phone the last tile is in order long after: until then the page held a district's walls twice, 66 and 81 MB for the Night Market, 24 December 2026) */
     if (movers.length) {
-      const all = movers.map((v) => ({ v, part: whole(v.shape.build()) })), moving = batch(all);
+      const all = movers.map((v) => ({ v, part: whole(v.shape.build()) })), moving = batch(all, false);
       const m = new THREE.Matrix4();
       for (const [i, { v, part }] of all.entries()) {
         const id = `mover ${i}`;

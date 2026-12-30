@@ -15,6 +15,7 @@
 // set of buffers is opened, and never a big copy made in the middle of a frame.
 import * as THREE from 'three/webgpu';
 import { Indexed } from './indexed';
+import { WallTiles } from './wall-tiles';
 import { oneBuild } from './one-build';
 
 export interface SharedOptions {
@@ -28,6 +29,8 @@ export interface SharedOptions {
   shadow?: boolean;
   /** near pieces first: saves the graphics chip work, costs the processor some */
   sort?: boolean;
+  /** Tighter bounds for the long, flat pieces of scanned districts. */
+  walls?: boolean;
 }
 interface Hole { geometry: number; vertices: number; indices: number }
 interface Set { mesh: THREE.BatchedMesh; holes: Hole[]; live: number; /** where its pieces' own corners lie */ box: THREE.Box3 }
@@ -194,7 +197,9 @@ export class SharedMeshes {
     return best;
   }
   private open(vertices: number, indices: number): Set {
-    const { o } = this, most = { ...this.most, ...o.opens?.() }, mesh = new Indexed(most.pieces, Math.max(most.vertices, vertices), Math.max(most.indices, indices), this.material);
+    const { o } = this, most = { ...this.most, ...o.opens?.() };
+    const Batch = o.walls ? WallTiles : Indexed;
+    const mesh = new Batch(most.pieces, Math.max(most.vertices, vertices), Math.max(most.indices, indices), this.material);
     mesh.name = `${this.group.name} ${this.sets.length + 1}`;
     mesh.castShadow = mesh.receiveShadow = o.shadow ?? false;
     if (mesh.castShadow) separateShadow(mesh);
