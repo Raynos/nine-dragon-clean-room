@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import * as THREE from 'three/webgpu';
-import { beforeAll, expect, test, vi } from 'vitest';
+import { afterEach, beforeAll, expect, test, vi } from 'vitest';
 import now from '../../pages/city/now.json';
 import places from '../../pages/city/places.json';
 import type { Vec } from '../../src/core/hook';
@@ -101,12 +101,19 @@ const near = (b: Solid, areas: readonly Box[]): boolean => { const e = Math.hypo
 const LATER: Readonly<Record<string, () => Promise<readonly Solid[]>>> = { 'coffin-row': async () => (await import('../../src/districts/coffin-row/life')).bodies() };
 /** a street's own rule that holds him where nothing solid stands, for the same reason */
 const RULE: Readonly<Record<string, (h: Climber) => Promise<{ tick(s: number): void }>>> = { 'temple-street': async (h) => (await import('../../src/districts/temple-street/rail')).holds({ hero: h } as unknown as Game) as { tick(s: number): void } };
+// These are separate Rapier worlds, each including the surrounding
+// districts' terrain. Free the native allocations even on a failed leap.
+const worlds: Physics[] = [];
+afterEach(() => { for (const p of worlds.splice(0)) p.world.free(); });
+
 /** the city round a district, with all that this one and its open neighbours have set there */
 async function placeOf(card: Card): Promise<{ place: Place; all: Solid[] }> {
   const areas = areasOf(card), s = M.cellSize / 2, all = solids.filter((b) => near(b, areas));
   for (const c of round(card)) all.push(...[...await solidsOf(c), ...await LATER[c.id]?.() ?? []].filter((b) => near(b, areas)));
   all.push(...(await bodiesOf(NOBODYS)).filter((b) => near(b, areas)));
-  const place = new Place(await Physics.create(), { solids: all, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } });
+  const physics = await Physics.create();
+  worlds.push(physics);
+  const place = new Place(physics, { solids: all, anchors: [], updrafts: [], labels: [], spawn: { x: 0, y: 0, z: 0 } });
   for (const [id, tris] of land) { const { x, y, z } = cellMid(id); if (areas.some((a) => meet(a, { min: { x: x - s, y: y - s, z: z - s }, max: { x: x + s, y: y + s, z: z + s } }))) place.phys.addStatic([], tris); }
   place.phys.step(); place.phys.refreshQueries(); return { place, all };
 }
