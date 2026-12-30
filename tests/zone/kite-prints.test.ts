@@ -10,7 +10,7 @@ const frame = (id: string, taken = 11): Photograph => ({
 function clip(p: Photograph) {
   const root = new Group();
   root.name = p.id;
-  return {root, step:vi.fn(), stop:vi.fn(() => root.removeFromParent())};
+  return {root, drawn:true, step:vi.fn(), stop:vi.fn(() => root.removeFromParent())};
 }
 it('only reads an active stall once per roll change and only offers a lifted pair', async () => {
   const shelf = new Album(null), scene = new Group(), read = vi.spyOn(shelf,'read');

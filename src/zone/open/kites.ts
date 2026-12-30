@@ -104,14 +104,18 @@ export default {
         seller.wave();
         game.sound('lantern-paper',{ ...counter, y:251.58 });
       }
-      let t = 0;
+      let t = 0, waiting = 0;
       const end = 4.1;
       if (!o.plays({
         hands:'none',
-        lens: () => printView(game.camera.aspect,photo.width,photo.height,t),
+        lens: () => prints.drawn ? printView(game.camera.aspect,photo.width,photo.height,t) : null,
         tick(dt) {
+          if (t >= end || prints.shown !== photo) return 'done';
+          // The workshop may have handed the colour pipeline to the
+          // driver without a frame ever containing this photograph.
+          if (!prints.drawn) return (waiting += dt) < 2 ? 'on' : 'done';
           t += dt;
-          return t < end && prints.shown === photo ? 'on' : 'done';
+          return t < end ? 'on' : 'done';
         },
         skip() { t = end; },
         stop() { t = end; },

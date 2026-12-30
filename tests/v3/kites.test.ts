@@ -302,6 +302,21 @@ test('the seller keeps the actual print, the encore is still free, and deletion 
     expect(maker).toHaveBeenCalledOnce();
     expect(b.scene.children).toHaveLength(1);
     const shot = shots.shift()!;
+    // A shader request, or even an attempted draw, does not mean the
+    // first frame actually included the paper and the jaws of the clip.
+    expect(shot.lens!(0)).toBeNull();
+    const scene = b.scene;
+    const record = {info:{render:{drawCalls:0}}};
+    for (const child of scene.children[0].children) {
+      Reflect.apply(child.onBeforeRender,child,[record,scene]);
+      Reflect.apply(child.onAfterRender,child,[record,scene]);
+      expect(shot.tick(.06)).toBe('on');
+      expect(shot.lens!(0)).toBeNull();
+      Reflect.apply(child.onBeforeRender,child,[record,scene]);
+      record.info.render.drawCalls++;
+      Reflect.apply(child.onAfterRender,child,[record,scene]);
+    }
+    expect(shot.tick(.04)).toBe('on');
     expect(shot.lens!(0)!.hero).toBe(false);
     expect(shot.tick(.43)).toBe('on');
     shot.skip!(); expect(shot.tick(.1)).toBe('done'); shot.stop();

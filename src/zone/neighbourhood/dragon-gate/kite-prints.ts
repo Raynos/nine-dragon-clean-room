@@ -4,10 +4,11 @@ import type { Object3D } from 'three/webgpu';
 import type { Album, Photograph } from '../../../photos/album';
 import type { Mount } from './mount';
 
-type Make = (frame: Photograph) => Promise<Pick<Mount,'root'|'step'|'stop'>>;
+type Make = (frame: Photograph) => Promise<Pick<Mount,'root'|'step'|'stop'|'drawn'>>;
 const makePrint: Make = async frame => (await import('./mount')).mount(frame);
 
 export class KitePrints {
+  get drawn(): boolean { return !!this.displayed?.drawn; }
   waiting: string | null = null;
   shown: Photograph | null = null;
   private displayed: Awaited<ReturnType<Make>> | null = null;

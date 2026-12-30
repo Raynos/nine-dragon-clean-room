@@ -1,6 +1,7 @@
 // The family keeps a print, never a copy of the negative. The developer
 // changes the paper. Light on it comes from the market, even in a blackout.
 import * as THREE from 'three/webgpu';
+import { onceDrawn } from '../../../hero/sight';
 import { smooth } from '../../../core/rng';
 import { Shape } from '../../../look/parts/shape';
 import type { Photograph } from '../../../photos/album';
@@ -145,9 +146,16 @@ export class Mount {
       map:this.map, roughness:.63, metalness:0,
     }));
     this.sheet.receiveShadow = this.clasp.receiveShadow = true;
+    for (const part of [this.sheet,this.clasp]) {
+      part.geometry.computeBoundingSphere();
+      onceDrawn(part,part.geometry.boundingSphere!);
+    }
     this.root.add(this.sheet,this.clasp);
     this.step(0);
   }
+
+  /** Only a submitted colour draw restores ordinary culling. */
+  get drawn(): boolean { return this.sheet.frustumCulled && this.clasp.frustumCulled; }
 
   step(dt: number): void {
     const t = this.age += dt;
