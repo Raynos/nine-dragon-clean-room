@@ -10,7 +10,7 @@ import { fall, type FireSky, type Flower } from './festival-sky';
 const STRIDE = 16, THREAD = 18, COUNT = 6 * (1 + 22 + THREAD);
 
 function ash(map: THREE.Texture) {
-  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false });
+  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
   m.forceSinglePass = true;
   m.name = 'Burnt powder';
   const p = attribute('iCloud', 'vec4'), right = attribute('iRight', 'vec4'), up = attribute('iUp', 'vec4');
