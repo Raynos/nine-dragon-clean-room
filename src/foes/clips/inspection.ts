@@ -3,6 +3,7 @@
 import * as THREE from 'three/webgpu';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { finish } from './galvanized';
+import { cutlery, patina } from './cutlery';
 
 const turned = (profile: number[][], segments: number): THREE.LatheGeometry =>
   new THREE.LatheGeometry(profile.map(([r, y]) => new THREE.Vector2(r, y)), segments);
@@ -68,8 +69,8 @@ function zinc(): THREE.BufferGeometry {
   return mergeGeometries([wall, bottom]);
 }
 
-/** The inspection starts with the pail filled. Three different knife handles
- * show above the lip, with pins through their tangs and a metal bolster. */
+/** The inspection starts with the pail filled. A tailor's shears
+ * between the cleaver and a kitchen knife, all resting on the floor. */
 export function pail(s: number, steel: THREE.Material, wood: THREE.Material): THREE.Group {
   const group = new THREE.Group();
   const add = (geo: THREE.BufferGeometry, material: THREE.Material) => {
@@ -86,7 +87,7 @@ export function pail(s: number, steel: THREE.Material, wood: THREE.Material): TH
     new THREE.Vector3(), ...bend.map(([x, y]) => new THREE.Vector3(x, y, 0)),
   ]);
   const hardware: THREE.BufferGeometry[] = [
-    new THREE.TubeGeometry(wire, 36, .0032, 8),
+    new THREE.TubeGeometry(wire, 32, .0032, 8),
   ];
   for (const side of [-1, 1]) {
     hardware.push(new THREE.CylinderGeometry(.008, .008, .004, 10).rotateZ(Math.PI / 2).translate(side * .05, 0, 0));
@@ -96,13 +97,16 @@ export function pail(s: number, steel: THREE.Material, wood: THREE.Material): TH
   const handles: THREE.BufferGeometry[] = [
     turned([[.006, -.049], [.009, -.047], [.008, -.034], [.008, .034], [.009, .047], [.006, .049]], 12).rotateZ(Math.PI / 2),
   ];
-  for (const [x, z, a, y, wide] of [[.05, .03, .35, -.082, 1], [-.04, .05, -.3, -.064, .94], [.01, -.06, .12, -.094, .8]]) {
-    const seat = (g: THREE.BufferGeometry) => g.scale(wide, 1, wide).rotateZ(a).translate(x, y, z);
-    handles.push(seat(turned([[.012, -.18], [.013, -.095], [.011, -.074], [.011, -.019], [.013, -.009], [.013, -.003], [.011, 0], [0, 0]], 14).scale(1, 1, .76)));
-    hardware.push(seat(new THREE.CylinderGeometry(.013, .014, .01, 14).scale(1, 1, .79).translate(0, -.095, 0)));
-    for (const pin of [-.02, -.067]) hardware.push(seat(new THREE.CylinderGeometry(.00245, .00245, .018, 8).rotateX(Math.PI / 2).translate(0, pin, 0)));
+  for (const piece of [...hardware, ...handles]) patina(piece);
+  for (const item of cutlery()) {
+    for (const part of [...item.iron, ...item.wood]) {
+      part.rotateX(item.lean).translate(0, -.416, item.foot).rotateY(item.yaw);
+    }
+    hardware.push(...item.iron); handles.push(...item.wood);
   }
-  add(mergeGeometries(hardware), steel);
-  add(mergeGeometries(handles), wood);
+  const iron = steel.clone(), timber = wood.clone();
+  iron.vertexColors = timber.vertexColors = true;
+  add(mergeGeometries(hardware), iron);
+  add(mergeGeometries(handles), timber);
   return group;
 }
