@@ -14,6 +14,7 @@ import type { Few } from '../faces/few';
 import type { Body } from './body';
 import type { Outfit } from './garments';
 import type { BodyParams } from './params';
+import { arc, earOf, sectors } from './pinna';
 import { clamp, fbm, lerp, rng, ss } from './rng';
 
 /** How high a brow stands, from its end by the nose (t 0) to its tail (1). It is lowest by the nose and highest past its middle: one that is highest by the nose and falls
@@ -443,13 +444,14 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   // it, the inner ridge, the bowl, the flap over the canal and the lobe.
   {
     const G1 = (x: number) => Math.exp(-x * x);
-    const rho = q >= 0.6 ? [0, 0.14, 0.27, 0.38, 0.47, 0.55, 0.63, 0.71, 0.79, 0.86, 0.92, 0.97, 1] : street ? [0, .27, .47, .63, .71, .79, .92, 1] : [0, 0.27, 0.47, 0.63, 0.79, 0.92, 1];
-    const nphi = Math.max(street ? 14 : 10, Math.round(22 * q));
+    const rho = q >= 0.6 ? [0, 0.14, 0.27, 0.38, 0.47, 0.55, 0.63, 0.71, 0.79, 0.86, 0.92, 0.97, 1] : street ? arc : [0, 0.27, 0.47, 0.63, 0.79, 0.92, 1];
+    const nphi = street ? sectors : Math.max(10, Math.round(22 * q));
     const earCol = [tone[0], tone[1] * 0.87, tone[2] * 0.84];
     for (const sgn of [1, -1]) {
       const al = 0.44, C = new Vector3(sgn * 0.0777, 0.039, -0.009), U = new Vector3(0, Math.cos(0.22), -Math.sin(0.22));
       const Fw = new Vector3(sgn * Math.sin(al), 0, -Math.cos(al)); Fw.addScaledVector(U, -Fw.dot(U)).normalize();
-      const Nr = new Vector3().crossVectors(Fw, U).multiplyScalar(sgn).normalize();
+      const ear = street ? earOf(p, sgn) : null;
+      const Nr = ear?.normal ?? new Vector3().crossVectors(Fw, U).multiplyScalar(sgn).normalize();
       const m0 = g.mark();
       const at2 = (r: number, phi: number, dh: number, out: Vector3) => {
         const cs = Math.cos(phi), sn = Math.sin(phi);
@@ -469,7 +471,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
       const rows: [number, number][] = [...rho.map((r): [number, number] => [r, 0]), ...((q >= 0.6 ? [[1.0, -0.0024], [0.93, -0.0042], [0.8, -0.0058], [0.64, -0.0075], [0.5, -1]] : [[1.0, -0.0024], [0.8, -0.0058], [0.5, -1]]) as [number, number][])];
       g.grid(nphi, rows.length - 1, (i, j) => {
         const [r, dh] = rows[i], phi = (j / nphi) * Math.PI * 2;
-        const h = at2(r, phi, dh < -0.5 ? -0.008 : dh, P);
+        const inset = dh < -0.5 ? -0.008 : dh;
+        const h = ear ? ear.place(P, i, j, inset) : at2(r, phi, inset, P);
         // the last ring is the root behind the ear: sink it into the head
         if (dh < -0.5) for (let k = 0; k < 24 && sdf(P.x, P.y, P.z) > -0.0015; k++) P.addScaledVector(Nr, -0.001);
         const deep = ss(0.002, -0.009, h) * (i < rho.length ? 1 : 0), back = i >= rho.length ? 0.6 : 1;
