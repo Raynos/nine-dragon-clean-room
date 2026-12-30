@@ -3,7 +3,7 @@ import { expect, it } from 'vitest';
 import { smooth } from '../../src/core/rng';
 import { ZHEN } from '../../src/duel/body';
 import { RealPerson } from '../../src/film/cast';
-import { C02, STRAIGHT } from '../../src/film/scenes/c02';
+import { AT_HATCH, C02, STRAIGHT } from '../../src/film/scenes/c02';
 import { straighten } from '../../src/film/straighten';
 import { HO, lidOf } from '../../src/foes/clips/crew';
 import { create, type Hero } from '../../src/hero/hero';
@@ -60,4 +60,48 @@ it('puts two pads under the brim and the thumb against the fold through the whol
   expect(most).toBeLessThan(.0014);
   expect(bend).toBeLessThan(1.12);
   expect(fit(STRAIGHT + 1.1)).toBeUndefined();
+});
+
+it('braces all five pads on the front of the carrier while his knees go', () => {
+  const ho = make('ho'), zhen = make('zhen'), fit = straighten(ho.body, zhen.body);
+  const score = new Score(C02, { take: () => 1, length: () => 1 });
+  const zero = { x: 0, y: 0, z: 0 }, live = { aspect: 1.6, base: { ...zero, yaw: 0 }, hero: { pos: zero, facing: 0, vel: zero } };
+  const plate = ho.body.meshes.find(m => m.name === 'gear') as SkinnedMesh;
+  const chest = ho.body.bones[ho.body.rig.id.chest];
+  const skin = zhen.body.meshes.find(m => m.name === 'skin') as SkinnedMesh;
+  const { skinIndex, position } = skin.geometry.attributes;
+  const digits = [0, 1, 2, 3, 4].map(f => [0, 1, 2].map(i => zhen.body.rig.finger('R', f, i)));
+  const which = Array.from({ length: position.count }, (_, i) => digits.findIndex(ids => ids.includes(skinIndex.getX(i))));
+  const face = plate.geometry.attributes.position, index = plate.geometry.index!;
+  const points = Array.from({ length: face.count }, () => new Vector3());
+  const p = new Vector3(), q = new Vector3();
+  let most = 0;
+  for (let i = 0; i <= 27; i++) {
+    const t = AT_HATCH + i / 30;
+    ho.show(score.actor('ho', t, live), 1 / 30, zero);
+    zhen.show(score.actor('zhen', t, live), 1 / 30, zero, false, fit(t));
+    if (i % 9) continue;
+    zhen.mesh.updateMatrixWorld();
+    const local = new Matrix4().copy(chest.matrixWorld).invert();
+    const carrier = local.clone().multiply(plate.matrixWorld);
+    const hand = local.multiply(skin.matrixWorld);
+    points.forEach((v, j) => plate.applyBoneTransform(j, v.fromBufferAttribute(face, j)).applyMatrix4(carrier));
+    const front: Triangle[] = [];
+    for (let j = 0; j < index.count; j += 3) {
+      const a = points[index.getX(j)], b = points[index.getX(j + 1)], c = points[index.getX(j + 2)];
+      if (Math.max(a.z, b.z, c.z) > .065 && Math.max(a.y, b.y, c.y) > .073 && Math.min(a.x, b.x, c.x) < .158 && Math.max(a.x, b.x, c.x) > 0)
+        front.push(new Triangle(a, b, c));
+    }
+    const gap = digits.map(() => Infinity);
+    which.forEach((f, j) => {
+      if (f < 0) return;
+      skin.applyBoneTransform(j, p.fromBufferAttribute(position, j)).applyMatrix4(hand);
+      for (const triangle of front) {
+        triangle.closestPointToPoint(p, q);
+        gap[f] = Math.min(gap[f], p.distanceTo(q));
+      }
+    });
+    most = Math.max(most, ...gap);
+  }
+  expect(most).toBeLessThan(.0015);
 });
