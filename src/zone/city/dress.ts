@@ -152,9 +152,18 @@ export class Dress {
   }
   /** made when the first district needs it, and kept */
   private readonly made = new Map<string, Promise<THREE.Material>>(); private readonly blown: Leaves[] = [];
-  private readonly load = new CanvasLoad();
+  private load?: CanvasLoad;
+  private awnings(): Promise<THREE.Material> {
+    return this.thins('awnings', async () => {
+      const sheets = await awningSheets();
+      this.load = new CanvasLoad();
+      return this.wind(awningMaterial(sheets, { load: this.load, wet: groundWater.rain }));
+    });
+  }
   private readonly toe = new THREE.Vector3();
   private press(dt: number): void {
+    // Before the first canvas is hung there is nothing for the boots to press.
+    if (!this.load) return;
     const game = this.city.game(), h = game?.hero, rig = game?.him;
     const feet = h?.grounded && rig?.anim.feet;
     let right: Vec | undefined = feet && feet.R.planted ? feet.R : undefined;
@@ -561,8 +570,8 @@ export class Dress {
     }
     if (look.green?.triangles) { mesh(cutIn(look, 'green', TILE.rest), await this.thins('leaves', async () => this.wind(leafMaterial(await leafSheet(), { calm: 1 }))), MANY.leaves, false, 'green'); await breath(); }
     if (look.cloth?.triangles) { mesh(cutIn(look, 'cloth', TILE.rest), await this.thins('cloth', async () => this.wind(clothMaterial(await clothSheet()))), true, false, 'cloth'); await breath(); }
-    if (look.awnings?.triangles) { mesh(cutIn(look, 'awnings', TILE.rest), await this.thins('awnings', async () => this.wind(awningMaterial(await awningSheets(), { load: this.load, wet: groundWater.rain }))), true, true, 'awnings'); await breath(); }
-    if (look.sails?.triangles) { mesh(cutIn(look, 'sails', TILE.whole), await this.thins('awnings', async () => this.wind(awningMaterial(await awningSheets(), { load: this.load, wet: groundWater.rain }))), true, false, 'sails'); await breath(); }
+    if (look.awnings?.triangles) { mesh(cutIn(look, 'awnings', TILE.rest), await this.awnings(), true, true, 'awnings'); await breath(); }
+    if (look.sails?.triangles) { mesh(cutIn(look, 'sails', TILE.whole), await this.awnings(), true, false, 'sails'); await breath(); }
     if (look.goods?.triangles) { mesh(cutIn(look, 'goods', TILE.rest), await this.thins('goods', async () => goodsMaterial(await goodsSheets(), { plain: false })), MANY.goods, false, 'goods'); await breath(); }
     if (look.near?.triangles) { mesh(cutIn(look, 'near', TILE.near), await this.thins('near', async () => scanMaterial(this.city.wear.scans, dirt, now)), SMALL, false, 'near'); await breath(); }
     if (look.rock?.triangles) { mesh(cutIn(look, 'rock', TILE.rest), await this.thins('rock', async () => rockMaterial(await rockSheets())), true, true, 'rock'); await breath(); }
