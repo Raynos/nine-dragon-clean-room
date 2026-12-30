@@ -72,19 +72,40 @@ const ROUND: Partial<Record<Heaped, { q: number; tall: number; skin: readonly RG
 /** can it lie in a tray fruit by fruit? Leaves and fish cannot */
 export const single = (of: Heaped): boolean => !!ROUND[of];
 /** Single fruit for a tray within reach, where a heap of one skin looks swollen: one close layer over a low mound, and under it the painted heap, for what shows between
- *  them. The middle of its foot is the origin, as with `heap`, and it stays inside `wide` and `deep`. 24 triangles each at a hand's reach (`near` 2), else 18.
+ *  them. The middle of its foot is the origin, as with `heap`, and it stays inside `wide` and `deep`. 24 triangles each at a hand's reach (`near` 2), else 18. Closed fruit uses 48 triangles at a hand’s reach, else 24.
  *  `slope`: how far its board falls towards +z, m to the metre */
-export function fruits(c: Green, of: Heaped, o: Heap & { slope?: number }): void {
-  const { q, tall, skin, cheek, top, tip } = ROUND[of]!, r = dice(o.seed * 61 + 7), n = o.near === 2 ? 8 : 6, W = o.wide / 2, D = o.deep / 2, slope = o.slope ?? 0, up0 = o.high ?? .09, k0 = 1.45, lit = (a: RGB, k: number): RGB => [Math.min(2, a[0] * k), Math.min(2, a[1] * k), Math.min(2, a[2] * k)];
-  const put = (at: V3, n1: V3, tint: RGB, open: number): number => c.point(at, n1, PLAIN[0], PLAIN[1], tint, open, 0, 0, 1), mound = (x: number, z: number): number => up0 * (1 - (x / W) ** 2) * (1 - (z / D) ** 2) - z * slope;
+export function fruits(c: Green, of: Heaped, o: Heap & { slope?: number; /** the crease under the fruit shows against a sloping tray */ closed?: boolean }): void {
+  const { q, tall, skin, cheek, top, tip: stalk } = ROUND[of]!, r = dice(o.seed * 61 + 7), n = o.near === 2 ? 8 : 6, W = o.wide / 2, D = o.deep / 2, slope = o.slope ?? 0, up0 = o.high ?? .09, k0 = o.closed ? 1.23 : 1.45, lit = (a: RGB, k: number): RGB => [Math.min(2, a[0] * k), Math.min(2, a[1] * k), Math.min(2, a[2] * k)];
+  const close = o.closed && o.near === 2;
+  const latitudes = close ? [.69, 1.38, 2.12] : o.closed ? [.79, 1.84] : [.78, 1.6];
+  const tip = o.closed ? stalk * .36 : stalk;
+  const coat = of === 'garlic' ? .05 : of === 'tomatoes' ? .85 : .53;
+  let gloss = 0;
+  const put = (at: V3, n1: V3, tint: RGB, open: number): number => c.point(at, n1, PLAIN[0], PLAIN[1], tint, open, 0, 0, 1, gloss), mound = (x: number, z: number): number => up0 * (1 - (x / W) ** 2) * (1 - (z / D) ** 2) - z * slope;
   c.at([0, 0, 0], 0, () => heap(c, of, { ...o, near: 0, high: up0, tint: [.62, .56, .5] }), slope ? new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.atan(slope)) : undefined);
   const one = (x: number, y: number, z: number, s: number, low: number): void => {
     const hue = pick(r, skin), g = between(r, .82, 1.1) * k0, sun = r() * 6.283, lean = [between(r, -.45, .45), between(r, -.45, .45)] as const, up = new THREE.Vector3(lean[0], 1, lean[1]).normalize(), side = new THREE.Vector3(1, 0, 0).addScaledVector(up, -up.x).normalize(), out = new THREE.Vector3().crossVectors(side, up), m = new THREE.Vector3(), w = new THREE.Vector3();
-    const rows = [.78, 1.6].map((t, j) => Array.from({ length: n }, (_, i) => {
+    if (o.closed) gloss = coat * (.85 + .14 * Math.sin(7 * sun));
+    const rows = latitudes.map((t, j) => Array.from({ length: n }, (_, i) => {
       const h = (i + j * .5) / n * 6.2832, red = Math.max(0, Math.cos(h - sun)) * between(r, .6, .95); m.copy(side).multiplyScalar(Math.cos(h) * Math.sin(t)).addScaledVector(out, Math.sin(h) * Math.sin(t)).addScaledVector(up, Math.cos(t)); w.copy(m).multiplyScalar(s); w.y *= tall;
-      return put([x + w.x, y + w.y, z + w.z], [m.x, m.y, m.z], lit([0, 1, 2].map((v) => hue[v]! + (cheek[v]! - hue[v]!) * red) as unknown as RGB, g * (j ? .5 : 1)), j ? low * .5 : 1); }));
+      const hidden = j === latitudes.length - 1;
+      const groove = close && stalk ? Math.cos(h * 4 + sun) : 0;
+      if (groove) w.multiplyScalar(.986 + .032 * groove);
+      return put([x + w.x, y + w.y, z + w.z], [m.x, m.y, m.z], lit([0, 1, 2].map((v) => hue[v]! + (cheek[v]! - hue[v]!) * red) as unknown as RGB, g * (hidden ? .5 : j ? .84 : 1) * (1 + .15 * groove)), hidden ? low * .5 : 1); }));
+    // The underside shows in the gaps. One dark point closes the fruit
+    // at the board and keeps oblique views off the painted skin below.
+    const foot = o.closed ? put([x - up.x * s * .84, y - up.y * .84 * s * tall, z - up.z * s * .84], [-up.x, -up.y, -up.z], lit(hue, .29), .32) : -1;
     const peak = put([x + up.x * s * (1 + tip) * .97, y + up.y * s * tall * (tip ? 1 + tip : .95), z + up.z * s * (1 + tip) * .97], [up.x, up.y, up.z], lit([0, 1, 2].map((v) => hue[v]! * .35 + top[v]! * .65) as unknown as RGB, g), 1);
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n, [p, u] = rows as [number[], number[]]; c.tri(peak, p[j]!, p[i]!); c.tri(p[i]!, p[j]!, u[i]!); c.tri(p[j]!, u[j]!, u[i]!); }
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, top = rows[0]!, bottom = rows[rows.length - 1]!;
+      c.tri(peak, top[j]!, top[i]!);
+      for (let k = 1; k < rows.length; k++) {
+        const p = rows[k - 1]!, u = rows[k]!;
+        c.tri(p[i]!, p[j]!, u[i]!);
+        c.tri(p[j]!, u[j]!, u[i]!);
+      }
+      if (foot >= 0) c.tri(bottom[i]!, bottom[j]!, foot);
+    }
   };
   // rows from the back to the front, every second one set off by half a fruit; the outermost lie against the tray's rim
   const w = W - q * 1.08, d = D - q * 1.08, rows = Math.max(1, Math.round(2 * d / (q * 1.72)) + 1), many = Math.max(1, Math.floor(w / (q * .97)) + 1), leaves: V3[] = [];
@@ -92,6 +113,7 @@ export function fruits(c: Green, of: Heaped, o: Heap & { slope?: number }): void
     const z0 = rows > 1 ? -d + 2 * d * j / (rows - 1) : 0, odd = j % 2, count = Math.max(1, many - odd), step = many > 1 ? 2 * w / (many - 1) : 0;
     for (let i = 0; i < count; i++) { const e = q * .07, s = q * between(r, .95, 1.06), x = Math.max(-w, Math.min(w, (i - (count - 1) / 2) * step + between(r, -e, e))), z = Math.max(-d, Math.min(d, z0 + between(r, -e, e))), y = mound(x, z) + q * between(r, .62, .92); one(x, y, z, s, .5 + .5 * Math.min(1, mound(x, z) / up0 + .3)); if (r() < .06) leaves.push([x, y + s * tall, z]); }
   }
+  gloss = 0;
   // a leaf here and there that came with them; it points into the tray
   if (of !== 'garlic') for (const [x, y, z] of leaves.slice(0, 3)) { const h = Math.atan2(-z, -x) + between(r, -.9, .9), L = q * .95, [u, v] = [Math.cos(h) * L, Math.sin(h) * L], green = lit([.055, .13, .025], between(r, .9, 1.5)), N: V3 = [0, 1, 0], P = [put([x, y - .002, z], N, green, 1), put([x + u - v * .38, y + .009, z + v + u * .38], N, green, 1), put([x + u * 2, y - .008, z + v * 2], N, green, 1), put([x + u + v * .38, y + .009, z + v - u * .38], N, green, 1)] as const; c.tri(P[0], P[1], P[2]); c.tri(P[0], P[2], P[3]); }
 }
@@ -102,7 +124,8 @@ export function goodsMaterial(sheets: { paint: THREE.Texture; form: THREE.Textur
   const mat = new THREE.MeshStandardNodeMaterial(), st: N = uv(), P: N = positionView, tint: N = attribute('aTint', 'vec4'), bare: N = attribute('aWind', 'vec4').z, shape: N = texture(sheets.form, st), away: N = length(P), c = o.calm ?? 0;
   const own: N = mix(texture(sheets.paint, st).rgb.mul(1.55), vec3(.42), bare).mul(tint.rgb).mul(2), held: N = mix(vec3(own.dot(vec3(.3, .6, .1))), own, 1 - .25 * c).mul(1 - .12 * c);
   mat.name = 'goods'; mat.metalness = 0; mat.colorNode = o.plain ? vec3(.6) : held.mul(1.12); mat.aoNode = tint.a.mul(mix(mix(float(.6), float(1), smoothstep(.1, .6, shape.b)), float(1), bare));
-  mat.roughnessNode = mix(mix(float(.72), float(.46), smoothstep(.45, .95, shape.b)), float(.8), smoothstep(6, 18, away)); // (the tops of the fruit shine, far away they would only glitter)
+  const wax: N = attribute('aWind', 'vec4').w.mul(bare);
+  mat.roughnessNode = mix(mix(float(.72), float(.46), smoothstep(.45, .95, shape.b)).sub(wax.mul(.21)), float(.8), smoothstep(6, 18, away)); // (the tops of the fruit shine, far away they would only glitter)
   const slope: N = shape.rg.sub(.5).mul(3.2).mul(bare.oneMinus()).mul(mix(float(.8), float(.35), smoothstep(5, 20, away))), px: N = dFdx(P), py: N = dFdy(P), ux: N = dFdx(st), uy: N = dFdy(st), turn: N = ux.x.mul(uy.y).sub(uy.x.mul(ux.y)).sign(), right: N = normalize(px.mul(uy.y).sub(py.mul(ux.y)).mul(turn).add(vec3(1e-9))), up: N = normalize(py.mul(ux.x).sub(px.mul(uy.x)).mul(turn).add(vec3(1e-9)));
   mat.normalNode = normalize(transformNormalToView(normalGeometry).sub(right.mul(slope.x)).sub(up.mul(slope.y)));
   return mat;

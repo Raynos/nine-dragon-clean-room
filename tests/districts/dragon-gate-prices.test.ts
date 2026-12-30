@@ -51,16 +51,21 @@ it('lays out separate garlic, oranges and mangoes along the near edge of the kit
   const square = new Block();
   middle(square);
   const goods = square.goods.build();
-  const at = goods.getAttribute('position'), kind = goods.getAttribute('aWind');
+  const at = goods.getAttribute('position'), kind = goods.getAttribute('aWind'), normals = goods.getAttribute('normal');
   const trays = [0, 0, 0, 0, 0];
+  const low = [0, 0, 0, 0, 0], high = [0, 0, 0, 0, 0];
   for (let i = 0; i < at.count; i++) {
     if (kind.getZ(i) < .99) continue;
     const x = at.getX(i) + 15, y = at.getY(i) - FLOOR, z = 114.4 - at.getZ(i);
     if (z < 0 || z >= 2.8 || x <= 0 || x >= 1.05) continue;
-    if (x < .45 || x > .93 || y < .74 || y > 1.07) throw new Error('A piece fell off its tray');
+    if (x < .025 || x > .93 || y < .74 || y > 1.07) throw new Error('A piece fell off its tray');
+    if (normals.getY(i) < -.8) (x < .475 ? high : low)[Math.floor(z / .56)]!++;
     trays[Math.floor(z / .56)]!++;
   }
   expect(trays.map(n => n > 150)).toEqual([true, true, false, true, false]);
+  // From a low angle the dark underside of the fruit shows in front of the painted mound.
+  for (const ends of [low, high])
+    expect(ends.map(n => n > 15)).toEqual([true, true, false, true, false]);
 });
 
 it('pins the kite seller’s apron to the counter with folds and a lifted hem inside the stand', () => {

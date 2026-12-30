@@ -29,7 +29,7 @@ import { basket, carton, cliffRail, gasBottle, handcart, plasticCrate, stack, st
 export interface Ask {
   seed: number; /** metres along the wall, held between what the part allows */ wide?: number; /** metres up or down, for what has a height of its own: a door's hole, a pipe's length, how far a climber hangs */ high?: number;
   /** lit, and open where one can go in. Shut and dark if left out */ open?: boolean; /** what a shop sells */ trade?: Trade; /** an awning's cloth, and how far it stands out from the wall: 2.3 to 2.8 m by its seed if left out */ cloth?: AwningCloth; reach?: number; /** the other end of a line or of lanterns, from the part's own place */ to?: V3; /** which board: an id out of src/look/signs.ts */ sign?: string;
-  /** a whole stall: its table alone, .74 m high, for goods that somebody else lays on it */ bare?: boolean; /** a stall he stands at: round fruit one by one in one tray (true) or along the whole counter ('front') */ pieces?: boolean | 'front'; /** Handwritten price cards on bamboo sticks */ priced?: boolean; /** a broken stall: what lies in it; its seed says if left out */ sells?: Heaped;
+  /** a whole stall: its table alone, .74 m high, for goods that somebody else lays on it */ bare?: boolean; /** round fruit in a single tray (true), along the front row, or covering the whole counter */ pieces?: boolean | 'front' | 'whole'; /** Handwritten price cards on bamboo sticks */ priced?: boolean; /** a broken stall: what lies in it; its seed says if left out */ sells?: Heaped;
   /** it may stand out no farther than this from the wall under HEAD (m). What cannot is not drawn, and `hang` says false */ out?: number;
 }
 /** a stall keeps its table's edge .1 m inside what it may stand out */

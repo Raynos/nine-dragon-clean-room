@@ -150,7 +150,7 @@ function apron(s: Shape, seed: number, w: number, d: number, h: number, colour: 
 const HEAPS: Partial<Record<Goods, Heaped>> = { oranges: 'oranges', tomatoes: 'tomatoes', mangoes: 'mangoes', greens: 'greens', garlic: 'garlic', limes: 'limes', fish: 'fish' };
 /** With `c`, its fruit, leaves and fish go there as painted heaps, at the same place as the table in `s`: c.at(where, turn, () => s.at(where, turn, () => stall(s, o, c))).
  *  A stall: a plank table with a cloth or boards before it, trays that slope to the buyer, and heaps of goods in them. */
-export function stall(s: Shape, o: Set & { wide?: number; deep?: number; goods?: readonly Goods[]; priced?: boolean; /** the table alone, for goods that somebody else lays on it: its top is .74 m high */ bare?: boolean; /** a bar over it with fish or bananas, from this height */ bar?: number; /** for painted heaps: 2 at a hand's reach, 1 if left out, 0 from 15 m */ near?: Near; /** true for the middle tray only. 'front' for every round fruit within reach of a buyer */ pieces?: boolean | 'front' }, c?: Green): void {
+export function stall(s: Shape, o: Set & { wide?: number; deep?: number; goods?: readonly Goods[]; priced?: boolean; /** the table alone, for goods that somebody else lays on it: its top is .74 m high */ bare?: boolean; /** a bar over it with fish or bananas, from this height */ bar?: number; /** for painted heaps: 2 at a hand's reach, 1 if left out, 0 from 15 m */ near?: Near; /** true for one tray, 'front' for the first row, 'whole' for both rows */ pieces?: boolean | 'front' | 'whole' }, c?: Green): void {
   const r = dice(o.seed * 23 + 4), w = (o.wide ?? 2.2) / 2, d = (o.deep ?? 1) / 2, h = .74, n = Math.max(2, Math.round(w * 2 / .62)), all: Goods[] = ['oranges', 'melons', 'greens', 'tomatoes', 'mangoes', 'garlic', 'bowls'];
   for (let i = 0; i < 4; i++) s.box([-w, h - .035, -d + i * d / 2 + .004], [w, h, -d + (i + 1) * d / 2 - .004], flat(PLANK, between(r, .9, 1.4)), { skip: o.far ? 'yxX' : '' }); for (const x of [-w + .05, w - .11]) for (const z of [-d + .04, d - .1]) s.box([x, 0, z], [x + .06, h - .035, z + .06], PLANK, { skip: 'yY' });
   if (r() < .6) {
@@ -160,18 +160,37 @@ export function stall(s: Shape, o: Set & { wide?: number; deep?: number; goods?:
   } else for (let i = 0; i < 3; i++) s.box([-w + .02, .14 + i * .19, d - .035], [w - .02, .31 + i * .19, d - .012], flat(PLANK, between(r, .8, 1.3)));
   if (o.bare) return;
   const what = (i: number): Goods => o.goods?.[i % o.goods.length] ?? all[(o.seed * 3 + i * 2) % all.length]!, loose = o.pieces !== true ? -1 : Array.from({ length: n }, (_, i) => i).filter((i) => { const kind = HEAPS[what(i)]; return !!kind && single(kind); }).sort((a, b) => Math.abs(a - (n - 1) / 2) - Math.abs(b - (n - 1) / 2))[0];
-  for (let i = 0; i < n; i++) { const W = w * 2 / n, x = -w + W * (i + .5), g = what(i), tray = d * 2 - .08, sloped = g !== 'melons' && g !== 'bowls', near: Near = o.near ?? (o.far ? 0 : 1); if (c && g !== 'bowls') c.at([x, h, 0], 0, () => heaped(c, g, { seed: o.seed * 7 + i, near, wide: W - .07, deep: tray, sloped, pieces: o.pieces === 'front' || i === loose })); s.at([x, h, 0], 0, () => { const lift = sloped ? .13 : .015, b = flat(PALE, between(r, .75, 1.15)); if (sloped) { s.quad([-W / 2 + .02, .03, tray / 2], [W / 2 - .02, .03, tray / 2], [W / 2 - .02, lift + .03, -tray / 2], [-W / 2 + .02, lift + .03, -tray / 2], b); for (const e of [-1, 1]) s.box([e * (W / 2 - .02) - .01, 0, -tray / 2], [e * (W / 2 - .02) + .01, .13, tray / 2], b); s.box([-W / 2 + .02, 0, tray / 2 - .01], [W / 2 - .02, .1, tray / 2 + .012], b); }
+  for (let i = 0; i < n; i++) { const W = w * 2 / n, x = -w + W * (i + .5), g = what(i), tray = d * 2 - .08, sloped = g !== 'melons' && g !== 'bowls', near: Near = o.near ?? (o.far ? 0 : 1); if (c && g !== 'bowls') c.at([x, h, 0], 0, () => heaped(c, g, { seed: o.seed * 7 + i, near, wide: W - .07, deep: tray, sloped, pieces: o.pieces === true ? i === loose : o.pieces, priced: o.priced })); s.at([x, h, 0], 0, () => { const lift = sloped ? .13 : .015, b = flat(PALE, between(r, .75, 1.15)); if (sloped) { s.quad([-W / 2 + .02, .03, tray / 2], [W / 2 - .02, .03, tray / 2], [W / 2 - .02, lift + .03, -tray / 2], [-W / 2 + .02, lift + .03, -tray / 2], b); for (const e of [-1, 1]) s.box([e * (W / 2 - .02) - .01, 0, -tray / 2], [e * (W / 2 - .02) + .01, .13, tray / 2], b); s.box([-W / 2 + .02, 0, tray / 2 - .01], [W / 2 - .02, .1, tray / 2 + .012], b); }
       if (!c || g === 'bowls') for (const k of sloped ? [0, 1] : [0]) s.at([0, sloped ? .035 + lift * (k ? .24 : .74) : .005, sloped ? (k ? 1 : -1) * tray / 4 : 0], 0, () => heapOf(s, g, { seed: o.seed * 7 + i * 2 + k, far: o.far, wide: W - .07, deep: sloped ? tray / 2 - .02 : tray }));
+      if (c && g === 'greens' && o.pieces === 'whole' && !o.far) {
+        const herbs = dice(o.seed * 51 + i);
+        for (const row of [-1, 1]) for (const side of [-1, 0, 1]) {
+          const z = row * tray / 4 + between(herbs, 0, .05);
+          const depth = .202 - z * .18 - Math.abs(side) * .042;
+          bunch(s, [side * .129, depth, z], between(herbs, 58, 117), between(herbs, .16, .233), herbs);
+        }
+      }
       if (!o.far && o.priced) price(s, g, o.seed, i, W, tray);
       else if (!o.far) { s.tube([[W * .3, .1, tray / 2 - .06], [W * .3, .42, tray / 2 - .07]], .005, PALE, 3); s.box([W * .3 - .09, .3, tray / 2 - .06], [W * .3 + .09, .43, tray / 2 - .055], CARD); s.box([W * .3 - .05, .335, tray / 2 - .055], [W * .3 + .04, .35, tray / 2 - .054], DARK, { skip: 'z' }); s.box([W * .3 - .03, .37, tray / 2 - .055], [W * .3 + .06, .385, tray / 2 - .054], DARK, { skip: 'z' }); } }); }
   if (o.bar) { s.at([w * .1, o.bar, d * .35], 0, () => fishStrings(s, { seed: o.seed, far: o.far, wide: w * 1.15 })); if (c) c.at([-w * .72, o.bar, d * .4], 0, () => fingers(c, { seed: o.seed, near: o.near ?? (o.far ? 0 : 1) })); else s.at([-w * .72, o.bar, d * .4], 0, () => bananas(s, o)); }
   if (!o.far) { s.tube([[w - .25, h, -d + .15], [w - .25, h + .32, -d + .15]], .012, INOX, 6); turned(s, [w - .25, h + .3, -d + .15], [[.02, 0], [.12, .03], [.125, .045], [.02, .03]], BRASS, 14); s.box([w - .32, h, -d + .08], [w - .18, h + .06, -d + .22], painted([.3, .06, .04]), { bevel: .01 }); }
 }
 /** a tray of painted goods: on a board that slopes to the buyer, or melons with leaves and limes round them on a flat one */
-function heaped(c: Green, g: Goods, o: { seed: number; near: Near; wide: number; deep: number; sloped: boolean; /** round fruit in its front half lies there one by one */ pieces: boolean }): void {
+function heaped(c: Green, g: Goods, o: { seed: number; near: Near; wide: number; deep: number; sloped: boolean; pieces?: boolean | 'front' | 'whole'; priced?: boolean }): void {
   const r = dice(o.seed * 5 + 1), { wide, deep, near } = o;
   if (g === 'melons') { const n = Math.max(1, Math.floor(wide / .36)); for (let i = 0; i < n; i++) for (let j = 0; j < 2; j++) c.at([(i - (n - 1) / 2) * wide / n + between(r, -.02, .02), .015, -deep * .3 + j * .27], between(r, -35, 35), () => melon(c, { seed: o.seed * 9 + i * 2 + j, long: between(r, .3, .38), near })); if (n > 1) c.at([between(r, -.06, .06), .17, -deep * .16], between(r, 50, 120), () => melon(c, { seed: o.seed + 77, long: .32, near })); c.at([0, .01, deep * .34], 0, () => heap(c, r() < .5 ? 'limes' : 'greens', { seed: o.seed, wide, deep: deep * .3, near, high: .07 })); return; }
-  const kind = HEAPS[g]!; for (const k of [0, 1]) c.at([0, .035 + .13 * (k ? .24 : .74), (k ? 1 : -1) * deep / 4], 0, () => { const q = { seed: o.seed * 2 + k, wide, deep: deep / 2 + .03, near, high: (kind === 'fish' ? .04 : .1) + (k ? 0 : .03) }; if (o.pieces && k && near && single(kind)) fruits(c, kind, { ...q, deep: deep / 2, near: 2, high: .06, slope: .13 / deep }); else heap(c, kind, q); });
+  const kind = HEAPS[g]!;
+  for (const k of [0, 1]) c.at([0, .035 + .13 * (k ? .24 : .74), (k ? 1 : -1) * deep / 4], 0, () => {
+    const q = { seed: o.seed * 2 + k, wide, deep: deep / 2 + .03, near, high: (kind === 'fish' ? .04 : .1) + (k ? 0 : .03) };
+    if (near && single(kind) && (o.pieces === 'whole' || (k && o.pieces))) {
+      fruits(c, kind, { ...q, deep: deep / 2, near: o.pieces === 'front' ? 1 : 2,
+        high: k ? .06 : .09, slope: .13 / deep, closed: typeof o.pieces === 'string' });
+      return;
+    }
+    // Save the fine grid on the sheltered back row of a back-to-back pair.
+    if (o.priced && !o.pieces && !k) q.near = 0;
+    heap(c, kind, q);
+  });
 }
 /** a hand of bananas on a hook */
 export function bananas(s: Shape, o: Set): void { const r = dice(o.seed + 66); wire(s, [0, 0, 0], [0, -.16, 0], 0, .004); for (let k = 0; k < (o.far ? 1 : 3); k++) for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + k * .4, y = -.17 - k * .09, L = between(r, .85, 1.1), q = (t: number): V3 => [Math.cos(a) * (.02 + Math.sin(t * 2.2) * .085) * L, y - t * .17 * L, Math.sin(a) * (.02 + Math.sin(t * 2.2) * .085) * L]; s.tube(o.far ? [q(0), q(1)] : [q(0), q(.3), q(.65), q(1)], .018, plain([.6, between(r, .38, .46), .03], { wet: .3 }), o.far ? 3 : 5, true); } }

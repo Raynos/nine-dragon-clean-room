@@ -89,9 +89,9 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
   // the market: at each of the city's kiosks two tables back to back under two cloths, with a lamp between them
   KIOSKS.forEach(([x, z, turn], i) => { for (const k of [0, 180]) {
     // The tenth awning faces the square. The other nine have their backs to it.
-    const buyer = k === (i === 9 ? 0 : 180);
+    const buyer = k === (i === 9 ? 0 : 180), pieces = !buyer ? false : i === 1 ? 'whole' : 'front';
     b.draw('stall', [x, FLOOR, z], turn + k, { seed: i === 5 || i === 8 ? 22 + k / 60 : 5 + i * 11 + k / 20,
-      wide: 2.8, out: 1.05, priced: true, pieces: buyer ? 'front' : false });
+      wide: 2.8, out: 1.05, priced: true, pieces });
     cover(b, i, k);
   }
   b.at([x, FLOOR, z], turn, () => {
