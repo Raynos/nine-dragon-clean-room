@@ -44,7 +44,7 @@ const whoOf = (role: Role, o: StandingOptions): Who => [role.params, role.seed, 
 export class Standing implements Extra {
   readonly body: Hero; readonly st: HeroState;
   readonly pos: Vec; facing: number;
-  private to: { x: number; z: number } | null = null; private turns: number; private speed = PACE; private readonly level: (() => void) | null;
+  private to: { x: number; z: number } | null = null; private turns: number; private speed = PACE; private readonly level: ((dt: number) => void) | null;
   /** whom he looks at */
   looks: (() => Vec | null) | null = null;
   /** how he stands and walks while he has not the word (bearing.ts); null: as the kit has it */
@@ -60,7 +60,7 @@ export class Standing implements Extra {
   static async making(scene: THREE.Object3D, role: Role, at: Stands, o: StandingOptions = {}): Promise<() => Standing> { const body = await between(creating(...whoOf(role, o))); return () => new Standing(scene, role, at, { ...o, body }); }
   constructor(private readonly scene: THREE.Object3D, role: Role, at: Stands, o: StandingOptions & { /** made already (making) */ body?: Hero } = {}) {
     this.seed = role.seed; this.body = o.body ?? create(...whoOf(role, o)); worn(role, this.body);
-    this.pos = { x: at.x, y: at.y ?? 0, z: at.z }; this.facing = this.turns = at.facing; this.level = o.bucket ? bucketIn(this.body).userData.level as () => void : null;
+    this.pos = { x: at.x, y: at.y ?? 0, z: at.z }; this.facing = this.turns = at.facing; this.level = o.bucket ? bucketIn(this.body).userData.level as (dt: number) => void : null;
     this.st = { pos: { ...this.pos }, facing: at.facing, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move', armed: false }; scene.add(this.body.group);
   }
   /** goes there, straight, and turns that way when he has come */
@@ -80,7 +80,7 @@ export class Standing implements Extra {
     if (this.under && ++this.warm > 30) { this.body.group.visible = false; return; }
     this.due += dt; const calm = !!this.idle && !this.under && !this.to && !this.speaks?.(); if (calm && (++this.turn + this.seed) % seldom(this.idle!, this.pos)) return; dt = calm ? Math.min(0.1, this.due) : dt; this.due = 0; this.body.calm = calm;
     const { st, pos } = this; Object.assign(st.pos, pos); st.pos.y -= this.under; st.facing = this.facing; const at = this.looks?.() ?? null; st.lookAt = at && { x: at.x, y: at.y + 1.5, z: at.z }; st.speak = this.speaks?.() ? 1 : 0; if (this.feels) st.face = this.feels(); if (this.bears || st.stance?.startsWith('bears')) bears(st, this.bears, this.seed);
-    emptyHands(this.body); this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(); }
+    emptyHands(this.body); this.body.update(dt, st); if (this.under) for (const o of this.body.group.children) o.visible = true; if (this.level) { this.body.group.updateMatrixWorld(true); this.level(dt); }
   }
   /** Not to be seen yet, but drawn, deep under the floor: a body that is first drawn when it is needed comes late by as long as its shader takes. Every size of a finished head too, or she stands there without one when the finest is wanted */
   hide(on: boolean): void {

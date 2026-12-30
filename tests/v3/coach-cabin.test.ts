@@ -44,10 +44,48 @@ it('offers the open bucket over the caption throughout the first line', async ()
     console.log({ bottom, side, tilt, slip });
     expect(bottom).toBeGreaterThan(-.5);
     expect(side).toBeLessThan(.98);
-    expect(tilt).toBeLessThan(.001);
+    // The wire is a pivot. A loaded pail must respond to the glove but
+    // cannot swing wide enough to strike the speaker or spill the knives.
+    expect(tilt).toBeGreaterThan(.008);
+    expect(tilt).toBeLessThan(.14);
     expect(slip).toBeLessThan(.001);
     expect(body.anim.S.shuts.L).toBe(true);
     room.room();
     expect(room.ho.bears).toBeNull();
+  } finally { room.stop(); }
+});
+
+it('keeps a fixed grip, lags a hand moved sideways, overshoots and settles at rest', async () => {
+  const scene = new Scene(), pos = { x: 0, y: .03, z: 3.4 };
+  const room = await Cabin.of({ scene, extras: new Set(), hero: { pos }, line: 'evening' } as unknown as Game);
+  const { body } = room.ho, grip = body.sockets.gripL;
+  const bucket = grip.children.find(c => c.userData.level)!;
+  const down = new Vector3(), pivot = new Vector3();
+  try {
+    const fall = (hz: number, x: number) => {
+      body.group.position.x = x;
+      scene.updateMatrixWorld();
+      bucket.userData.level(1 / hz);
+      scene.updateMatrixWorld();
+      expect(bucket.getWorldPosition(pivot).distanceTo(grip.getWorldPosition(down))).toBeLessThan(.0001);
+      return down.set(0, -1, 0).transformDirection(bucket.matrixWorld).x;
+    };
+    const angles: number[] = [];
+    for (const hz of [30, 60, 90]) {
+      expect(Math.abs(fall(hz, 0))).toBeLessThan(.001);
+      let late = 0, overshoot = 0, finish = 0;
+      for (let i = 1; i <= hz * 5; i++) {
+        const x = Math.min(.031, .155 * i / hz), tilt = fall(hz, x);
+        if (i === hz / 5) late = tilt;
+        if (i > hz / 5) overshoot = Math.max(overshoot, tilt);
+        finish = tilt;
+      }
+      expect(late).toBeLessThan(-.028);
+      expect(overshoot).toBeGreaterThan(.012);
+      expect(Math.abs(finish)).toBeLessThan(.001);
+      angles.push(late);
+      expect(Math.abs(fall(hz, 10))).toBeLessThan(.001);
+    }
+    expect(Math.max(...angles) - Math.min(...angles)).toBeLessThan(.004);
   } finally { room.stop(); }
 });

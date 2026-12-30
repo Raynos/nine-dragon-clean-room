@@ -2,6 +2,7 @@
 // to the hip, a plate carrier, caps on shoulders and knees (hero/guard.ts), a stick with a live tip. Ho is one of them in his first week, in a yellow helmet that is too big;
 // the sergeant is a head taller, in a peaked cap. Working people in working clothes. For src/yard/bodies.ts and the films.
 import * as THREE from 'three/webgpu';
+import { suspended } from './suspended';
 import type { GangRole } from '../../hero/gang';
 import type { Outfit, RGB } from '../../hero/garments';
 import type { Guard } from '../../hero/guard';
@@ -105,8 +106,8 @@ export function strawIn(body: Hero, lid: THREE.Object3D | undefined = lidOf(body
 /** the bucket for everybody's knives, in Ho's left hand */
 export function bucketIn(body: Hero): THREE.Object3D {
   const g = pail(body.body.s, STEEL, WOOD);
-  // (it hangs straight down, whatever the hand does: whoever draws him calls `level` after his body)
-  g.name = 'held'; body.sockets.gripL.add(g); g.userData.level = () => { body.sockets.gripL.getWorldQuaternion(g.quaternion).invert(); };
+  // Halfway between the lip (.175 m) and the pressed foot (.425 m).
+  g.name = 'held'; body.sockets.gripL.add(g); g.userData.level = suspended(body.sockets.gripL, g, .3 * body.body.s);
   return g;
 }
 /** what hangs on one of these besides his clothes. Once, after `create` */
