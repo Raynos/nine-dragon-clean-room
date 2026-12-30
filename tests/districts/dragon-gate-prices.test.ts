@@ -46,3 +46,19 @@ it('keeps the name facing its own tray through the market turn', () => {
     expect(card.at[0]).toBeGreaterThan(-14.3);
   }
 });
+
+it('lays out separate garlic, oranges and mangoes along the near edge of the kite counter', () => {
+  const square = new Block();
+  middle(square);
+  const goods = square.goods.build();
+  const at = goods.getAttribute('position'), kind = goods.getAttribute('aWind');
+  const trays = [0, 0, 0, 0, 0];
+  for (let i = 0; i < at.count; i++) {
+    if (kind.getZ(i) < .99) continue;
+    const x = at.getX(i) + 15, y = at.getY(i) - FLOOR, z = 114.4 - at.getZ(i);
+    if (z < 0 || z >= 2.8 || x <= 0 || x >= 1.05) continue;
+    if (x < .45 || x > .93 || y < .74 || y > 1.07) throw new Error('A piece fell off its tray');
+    trays[Math.floor(z / .56)]!++;
+  }
+  expect(trays.map(n => n > 150)).toEqual([true, true, false, true, false]);
+});
