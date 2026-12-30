@@ -509,6 +509,9 @@ export class Crowd {
   }
   /** some of those who are not far off come a few steps closer, as far as there is floor */
   private nearer(a: Person, on: Vec, p: Vec): void {
+    // They still turn to watch. Even an empty-handed doctor has
+    // a privacy screen and a bed between her and the procession.
+    if (!a.walk && (a.spot.snug || a.spot.kind === 'vendor')) return;
     const x = p.x - on.x, z = p.z - on.z, d = Math.hypot(x, z), go = Math.min(CLOSER, d - 12) * hash2(a.who.seed, 43);
     if (d < WONDER / 2 && go > 0.5 && !a.want.x && !a.want.z) { a.want.x = (x / d) * go; a.want.z = (z / d) * go; }
   }
