@@ -9,6 +9,7 @@
 //
 // All pieces must have the same attributes and an index. They stand where they are: none has a matrix.
 import * as THREE from 'three/webgpu';
+import { bounded } from './bounds';
 import { Indexed } from './indexed';
 import { empties } from './uploaded';
 
@@ -57,9 +58,14 @@ interface Chip {
   backend: { isWebGPUBackend?: boolean; device?: { queue: { writeBuffer(to: unknown, at: number, from: THREE.TypedArray): void } }; get(a: object): { buffer?: unknown } };
   _attributes?: { has(a: object): boolean; get(a: object): { version?: number } } | null;
 }
+function packed(g: THREE.BufferGeometry): boolean {
+  const p = g.attributes.position!;
+  return p instanceof THREE.BufferAttribute && p.itemSize === 3 && p.array instanceof Float32Array;
+}
 /** three's own `translate` goes through a matrix, for the slopes as well, which a move does not change: 0.2 s for the city's 470 cells while he waits */
 export function moves(g: THREE.BufferGeometry, [x, y, z]: readonly [number, number, number]): void {
-  const p = g.attributes.position as THREE.BufferAttribute; if (!(p.array instanceof Float32Array) || p.itemSize !== 3 || (p as unknown as { isInterleavedBufferAttribute?: boolean }).isInterleavedBufferAttribute) { g.translate(x, y, z); return; }
+  if (!packed(g)) { g.translate(x, y, z); return; }
+  const p = g.attributes.position!;
   const a = p.array; for (let i = 0; i < a.length; i += 3) { a[i]! += x; a[i + 1]! += y; a[i + 2]! += z; } p.needsUpdate = true; g.boundingBox = null;
 }
 export class Whole {
@@ -81,7 +87,11 @@ export class Whole {
     // Behind can ask for the first box long after tick has let the lists
     // go. Give three the bounds with the piece, in its final position.
     if (bare) { g.boundingBox = new THREE.Box3(); g.boundingSphere = new THREE.Sphere(); }
-    else { moves(g, at); g.computeBoundingBox(); g.computeBoundingSphere(); }
+    else {
+      moves(g, at);
+      if (packed(g) && !g.morphAttributes.position?.length) bounded(g);
+      else { g.computeBoundingBox(); g.computeBoundingSphere(); }
+    }
     const ball = g.boundingSphere!.clone();
     if (had === undefined) {
       if (this.chip) throw new Error(`${id} comes too late: nothing new goes in once the page's copy is gone`);

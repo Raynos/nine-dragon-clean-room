@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { inOrder, Whole, moves } from '../../src/draw/whole';
 import type { CellId } from '../../src/core/space';
 import { FarView } from '../../src/far/far';
@@ -70,4 +70,16 @@ it('the view from afar makes every cell once, near ones hidden, and forgets none
 it('moves a piece as three.js does, slopes and all', () => {
   const a = new THREE.SphereGeometry(2, 9, 7), b = a.clone(); a.translate(12.5, -300.25, 7); b.computeBoundingBox(); moves(b, [12.5, -300.25, 7]);
   expect([...b.attributes.position!.array]).toEqual([...a.attributes.position!.array]); a.attributes.normal!.array.forEach((v, i) => { expect(b.attributes.normal!.array[i]).toBeCloseTo(v, 5); }); expect(b.boundingBox).toBeNull();
+});
+
+it('measures the translated corners directly and preserves both bounds exactly', () => {
+  const { w } = row(1), g = box().rotateX(.25).rotateY(-.7), at = [345.2, 39.125, -531.39] as const;
+  const expected = g.clone().translate(...at);
+  expected.computeBoundingBox(); expected.computeBoundingSphere();
+  const read = vi.spyOn(g.attributes.position!, 'getX');
+  w.add('0', g, at);
+  expect(w.mesh.getBoundingBoxAt(0, new THREE.Box3())).toEqual(expected.boundingBox);
+  expect(w.mesh.getBoundingSphereAt(0, new THREE.Sphere())).toEqual(expected.boundingSphere);
+  expect(read).not.toHaveBeenCalled();
+  w.dispose();
 });
