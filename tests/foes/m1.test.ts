@@ -74,21 +74,26 @@ it('the first link stays threaded through the actual belt ring during a throw an
   crew.lines.dispose();
 });
 
-it.each([-1, 1])('the safety line bends over rail %i and catches without a jump, then he climbs over it', async side => {
-  const r = await roof(), d = r.deck, crew = new Crew(r.game, d);
+it.each([[-1, 60], [1, 60], [-1, 30], [1, 30]])('the safety line bends over rail %i and catches without a jump, then he climbs over it at %i Hz', async (side, hz) => {
+  const r = await roof(1, hz === 30), d = r.deck, crew = new Crew(r.game, d);
   const rim = d.hx - RAIL.in, at = d.point(-.45 * side, 5);
   let suit!: Parameters<Game['wears']>[1];
   r.game.wears = (_, body) => { suit = body; };
   const f = crew.comes({ role: CREW[0], hp: 1, climbs: 1, way: t => t > 0 ? null : { p: at, walks: true } });
   let sent = false, held = false, snag = 0, over = 0, back = 0, sharpest = Infinity;
   const boots = ['toeL', 'toeR'].map(id => suit.group.getObjectByName(id)!);
+  const hands = ['L', 'R'].map(s => suit.group.getObjectByName('socket:grip' + s)!);
+  const crossed = new Map<THREE.Object3D, number>();
+  const previous = new Map<THREE.Object3D, { x: number; y: number }>();
+  let planted = 0, stretch = 0;
   let catchAt = 0, brace = Infinity;
   const m = new THREE.Matrix4(), node = new THREE.Vector3();
   for (let t = 0; t < 8; t += M.tick) {
     const old = r.local(f);
     r.ring.tick();
     crew.tick();
-    suit.draw(M.tick, r.hero.pos);
+    const picture = hz === 60 || !(Math.round(t / M.tick) % 2);
+    if (picture) suit.draw(1 / hz, r.hero.pos);
     const p = r.local(f);
     if (!sent && f.line && f.grounded) {
       f.carry(h => ({ ...at, y: h.y }), 0);
@@ -106,8 +111,24 @@ it.each([-1, 1])('the safety line bends over rail %i and catches without a jump,
           sharpest = Math.min(sharpest, Math.hypot(q.x * side - rim, q.y - d.y - RAIL.high));
         }
       }
-      if (held && f.line?.held && t > catchAt + .2 && p.y < d.y - .5) for (const boot of boots) {
+      if (picture && held && f.line?.held && t > catchAt + .2 && p.y < d.y - .5) for (const boot of boots) {
         brace = Math.min(brace, toCar(d.pose, boot.getWorldPosition(node)).x * side - d.hx);
+      }
+      // On the way back the weight passes to the pipe. Use the actual
+      // rail measurement and both hand sockets, independent of the line.
+      if (picture && held && t > catchAt + 1 && p.y > d.y - .7) {
+        const local = (o: THREE.Object3D) => toCar(d.pose, o.getWorldPosition(node));
+        const holding = hands.every(o => {
+          const q = local(o);
+          return Math.hypot(q.x * side - rim, q.y - d.y - RAIL.high) < .1;
+        });
+        stretch = holding ? stretch + 1 / hz : 0;
+        planted = Math.max(planted, stretch);
+        for (const boot of boots) {
+          const q = local(boot), x = q.x * side - rim, y = q.y - d.y - RAIL.high, was = previous.get(boot);
+          if (!crossed.has(boot) && was && was.x >= 0 && x < 0) crossed.set(boot, was.y + (y - was.y) * was.x / (was.x - x));
+          previous.set(boot, { x, y });
+        }
       }
       if (held && side * p.x < rim && !back) back = p.y - d.y;
       if (held && f.grounded) break;
@@ -118,7 +139,11 @@ it.each([-1, 1])('the safety line bends over rail %i and catches without a jump,
   expect(sharpest).toBeLessThan(.045);
   expect(brace).toBeGreaterThan(0);
   expect(brace).toBeLessThan(.12);
-  expect(back).toBeGreaterThan(RAIL.high);
+  if (process.env.SAY) console.log({ planted, crossed: [...crossed.values()] });
+  expect(planted).toBeGreaterThan(.32);
+  expect(crossed.size).toBe(2);
+  expect(Math.min(...crossed.values())).toBeGreaterThan(RAIL.tube);
+  expect(back).toBeGreaterThan(RAIL.high + .1);
   expect(f.grounded).toBe(true);
   expect(f.line?.held).toBe(false);
   const decks = r.ring.of('deck_impact');

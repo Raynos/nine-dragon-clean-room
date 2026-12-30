@@ -24,7 +24,10 @@ export class SafetyLine {
   /** how soon he hangs still: what goes across dies away by e^-(this) a second. Less of it is a longer swing */
   swings = 1.6;
   private t = 0;
-  private crossing = false;
+  /** Horizontal distance to swing inside once his knees clear the pipe. */
+  private crossing = 0;
+  /** Phase of the vault from the moment the pipe comes within reach. */
+  over?: number;
   /** The jerk at the belt dies away after the safety line runs out. */
   get tremor(): number { return this.held ? Math.exp(-this.t * 4) * Math.sin(this.t * 36) : 0; }
   /**
@@ -40,13 +43,14 @@ export class SafetyLine {
    */
   tick(p: Vec, v: Vec, grounded: boolean): 'free' | 'held' | 'up' {
     const { at, guide } = this, pivot = guide ?? at;
+    this.over = undefined;
     if (grounded && !this.held) { this.t = 0; return 'free'; }
     // The rail takes his weight at belt height. Measure the vertical
     // drop of his feet from the deck and the swing from the guide.
     const dx = p.x - pivot.x, dy = p.y - at.y, dz = p.z - pivot.z, d = Math.hypot(dx, dy, dz);
     if (!this.held) {
       if (d < this.slack || dy > (guide ? 0 : -1)) return 'free';
-      this.held = true; this.t = 0; this.crossing = false;
+      this.held = true; this.t = 0; this.crossing = 0;
     }
     this.t += M.tick;
     // He starts hauling sooner to make the extra pull over the pipe
@@ -71,13 +75,21 @@ export class SafetyLine {
       p.x -= dx * k; p.z -= dz * k;
       p.y = Math.min(top, p.y + step);
       this.outside?.(p);
-      this.crossing = p.y >= top;
+      if (top - p.y <= 1.6) this.over = .64 * (1 - (top - p.y) / 1.6);
+      if (p.y >= top) this.crossing = Math.max(.04, Math.hypot(at.x - p.x, at.z - p.z));
     } else if (!guide && p.y < at.y) { p.y = Math.min(top, p.y + HAULS * M.tick); this.outside?.(p); }
     else {
       p.y = top;
       const l = Math.hypot(at.x - p.x, at.z - p.z), k = clamp((HAULS * M.tick) / Math.max(1e-6, l), 0, 1);
       p.x += (at.x - p.x) * k; p.z += (at.z - p.z) * k;
-      if (l < (guide ? .04 : .15)) { this.held = this.crossing = false; this.t = 0; return 'up'; }
+      if (guide) {
+        // Keep the lift of the last pull as he turns it into a vault.
+        // At the far side his knees tuck for the drop to the deck.
+        const across = clamp(1 - (l - HAULS * M.tick) / this.crossing, 0, 1);
+        p.y += this.crossing * across * (1 - across) ** 2;
+        this.over = .64 + .36 * across;
+      }
+      if (l < (guide ? .04 : .15)) { this.held = false; this.crossing = 0; this.t = 0; this.over = undefined; return 'up'; }
     }
     return 'held';
   }

@@ -225,7 +225,7 @@ export class FoeBody {
     st.mode = (lying && !fin) || thrown ? 'down' : 'move';
     st.down = thrown ? { t: 0, way: this.way } : lying && !fin ? { t: f.stT + this.tipped, up: f.st === 'down' ? FOES.down - GETS_UP + this.tipped : undefined, gets: GETS_UP, way: this.way, lies: dead ? f.id % 3 : 0, crumples: dead && this.sinks } : null;
     // (over the edge he comes on hands and knees, and gets up from them, whatever his line does with him meanwhile)
-    if (grip && f.pos.y > grip.y - 0.05) { if (this.edge > 9) this.edge = 0; } else if (line || dead || f.st === 'attack') this.edge = Infinity;
+    if (grip && !line?.guide && f.pos.y > grip.y - 0.05) { if (this.edge > 9) this.edge = 0; } else if (line || dead || f.st === 'attack') this.edge = Infinity;
     const crawls = (this.edge += dt) < EDGE && !fin; if (crawls) { st.rope = null; st.mode = 'down'; st.grounded = true; st.vel.x = st.vel.y = st.vel.z = 0; st.down = { t: 1 + this.edge, up: 1 - EDGE * 0.3, gets: EDGE * 1.3, way: 'front' }; }
     const own = FOE_CLIPS[f.kind.id];
     const as = f.mind?.look?.stance ?? '', flat = own?.lies !== undefined && as === own.lies; const rides = !!own?.perched?.includes(as); st.carried = (rides || this.rode) && !thrown && !lying; this.rode = rides; if (st.carried) st.grounded = true;
@@ -241,9 +241,17 @@ export class FoeBody {
     // chest in mid-air and straighten his knees on the impact frame.
     st.landsIn = busy ? undefined : f.mind?.look?.landsIn;
     if (st.landsIn !== undefined && st.landsIn > -.18) st.stance = st.life = null;
-    const chain = f.mind?.look?.chain;
+    const chain = f.mind?.look?.chain, over = line?.over;
     if (st.lip) { st.armed = true; st.lip = null; }
-    if (chain && f.nav instanceof Deck) {
+    if (over !== undefined && line?.guide) {
+      st.armed = false;
+      st.mode = 'mantle';
+      st.lip = { ...line.guide, over, rail: line.guide.inset };
+      // Keep his last step braced against the wall as his arms change
+      // from the line to the rail. A free fall here would kick through it.
+      if (over > .18) st.rope = null;
+      st.down = st.stance = st.life = null;
+    } else if (chain && f.nav instanceof Deck) {
       const { pose } = f.nav;
       st.armed = false;
       // Stay in a single pose while he waits, so his hands and heels
