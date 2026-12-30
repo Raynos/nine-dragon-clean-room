@@ -210,7 +210,7 @@ export class SpringCamera {
   private slide(p: Vec, floor: number, rx: number, rz: number, tall: boolean, dt?: number, over = this.over): number {
     // Keep the landing visible past the rim of a full-sized umbrella.
     // This target still has to clear the same fittings on both shoulders.
-    const side = lerp(tall ? M.shoulderTall : M.shoulderWide, 1.17, this.canopy) + this.shot.side;
+    const side = lerp(tall ? M.shoulderTall : M.shoulderWide, M.shoulderGlide, this.canopy) + this.shot.side;
     // (over his head it keeps a little to one side of him, whichever it is on)
     if (over > 0 && !this.riding && !this.aims && !this.placed) {
       const k = clamp(over / CRAMPED.over[1], 0, 1), s = this.tries || this.out.side || (this.side < -0.05 ? -1 : 1), own = k < 1 ? this.slide(p, floor, rx, rz, tall, undefined, 0) : 0, want = lerp(own, (tall ? CRAMPED.sideTall : CRAMPED.side) * s, k), step = dt === undefined ? 0 : .5 * M.runSpeed * dt, next = dt === undefined ? want : clamp(comes(this.side, want, CRAMPED.go, dt), this.side - step, this.side + step);
@@ -669,7 +669,7 @@ export class SpringCamera {
     // down past him to the net. Ease out of it as a wall reels him in.
     if (this.drifting) {
       const arc = own - clamp(this.pitch + this.shot.tilt, -1.35, 1.3);
-      this.look.pitch -= arc * (tall ? .57 : .31) * smooth(2.3, 5.6, this.arm);
+      this.look.pitch -= arc * (tall ? .57 : .31) * smooth(M.glideBoomNear, M.glideBoomFar, this.arm);
     }
     this.roll = n(31) * s * 0.05;
     this.fov = lerp(FOV_WIDE, FOV_TALL, tall ? 1 : 0) + this.speedFov + this.punched;

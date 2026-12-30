@@ -29,6 +29,9 @@ describe('the metrics file', () => {
     }
     expect(M.wellMin).toBeGreaterThan(M.gapDouble + 2);
     expect(M.headroomMin).toBeGreaterThan(2 * (M.bodyRadius + M.bodyHalfHeight + M.bodySkin) - 1e-9);
+    expect(M.shoulderGlide).toBeGreaterThan(Math.max(M.shoulderWide, M.shoulderTall));
+    expect(M.glideBoomNear).toBeLessThan(M.crampedBoom);
+    expect(M.glideBoomFar).toBeGreaterThan(Math.max(M.boomWide, M.boomTall));
   });
 
   it('is the only place in the moving code that spells a movement number out', () => {
