@@ -202,6 +202,9 @@ export class Hero {
       if (st.armed && this.idleHand.sword !== undefined) {
         st.action = this.idleHand.sword;
         st.armed = false;
+        // A low rail can stop a sword, but his open palm clears it.
+        // This is a copy of the state. The next strike still uses the rail.
+        st.elbowRoom = undefined;
       }
       if (this.idleHand.weight > 0) st.contact = this.idleHand;
     }

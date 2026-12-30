@@ -77,3 +77,23 @@ it.each(['hero','heroPhone'] as const)('raises a free palm, yields to work, then
   expect(him.idleHand).toBeUndefined();
   expect(low.y).toBeLessThan(raised.y-.14);
 },12000);
+
+it('keeps the bare hand clear of the low rail without bracing an absent blade',()=>{
+  const him=create(HIM.params,HIM.seed,'heroPhone'), offer=new Palm(him), state=idleState();
+  state.armed=true;
+  state.travelling=true;
+  state.facing=Math.PI-.21;
+  state.elbowRoom={
+    left:.85,right:.38,front:.39,overFront:true,overLeft:false,overRight:true,
+    nx:0,nz:1,gap:.39,
+  };
+  offer.offer(state.pos,state.facing,true,true);
+  offer.aim(state.pos,Math.PI,.61,true);
+  for(let i=0;i<88;i++) { offer.tick(1/60); him.update(1/60,state); }
+  const p=offer.where();
+  expect(him.anim.swordInHand).toBe(false);
+  expect(p.z).toBeLessThan(-.44);
+  expect(Math.abs(p.x)).toBeLessThan(.085);
+  expect(state.elbowRoom.front).toBe(.39);
+  offer.end();
+},12000);
