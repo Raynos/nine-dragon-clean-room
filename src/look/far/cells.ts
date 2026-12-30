@@ -26,6 +26,14 @@ export function whole(g: THREE.BufferGeometry): THREE.BufferGeometry {
   g.setAttribute('aFar', new THREE.BufferAttribute(far, 4, true)); return g;
 }
 
+/** A shared batch copies every corner synchronously. Keep the source for
+ *  the worker without a second set of flags it always discards. */
+export function wholeCopy(g: THREE.BufferGeometry, copy: () => void): void {
+  const was = g.attributes.aFar;
+  whole(g);
+  try { copy(); } finally { if (was) g.setAttribute('aFar', was); else g.deleteAttribute('aFar'); }
+}
+
 /** its script did not come: the browser drops whatever is under way when the network changes, and then says nothing of why (seen on the live address, 23 December 2026). ms before each new try */
 class NotHere extends Error {} const TRIES = [300, 1500] as const;
 let worker: Worker | null = null, last = 0; const waits = new Map<number, { yes(m: NonNullable<Answer['made']>): void; no(e: Error): void }>();

@@ -3,7 +3,7 @@ import { expect, test } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { SharedMeshes } from '../../src/draw/shared';
 import { tilesOf } from '../../src/draw/tiles';
-import { dearest, whole } from '../../src/look/far/cells';
+import { dearest, whole, wholeCopy } from '../../src/look/far/cells';
 import { inOrder, range, ready } from '../../src/look/far/hand-over';
 import { Shape } from '../../src/look/parts/shape';
 
@@ -19,6 +19,18 @@ test('a shared mesh can draw a part of a piece, and all of it again', async () =
   await ready(); const [o] = tilesOf(row().build(), 16).map((g) => inOrder(g)), shared = new SharedMeshes(new THREE.MeshBasicMaterial(), { vertices: 64, indices: 64 }); shared.add('a', o!.geometry, new THREE.Matrix4());
   const is = info(shared), all = is.count, near = range(o!, 0), far = range(o!, 60);
   shared.part('a', ...far); expect(is.start).toBe(far[0]); expect(is.count).toBe(far[1]); expect(far[1]).toBeLessThan(near[1]); shared.part('a', ...near); expect(is.count).toBe(near[1]); expect(near[1]).toBeLessThanOrEqual(all);
+});
+test('a waiting wall keeps its source for the worker with only the batch holding full-detail flags', () => {
+  const tile = tilesOf(row().build(), 32)[0]!, before = { ...tile.attributes }, shared = new SharedMeshes(new THREE.MeshBasicMaterial(), { vertices: 64, indices: 64 });
+  wholeCopy(tile, () => shared.add('wall', tile, new THREE.Matrix4()));
+  expect(tile.attributes).toEqual(before);
+  const far = shared.full()[0]!.attributes.aFar!;
+  expect(far.normalized).toBe(true);
+  expect(far.array.slice(0, tile.attributes.position!.count * 4)).toEqual(whole(tile).attributes.aFar!.array);
+  const own = tile.attributes.aFar;
+  expect(() => wholeCopy(tile, () => { throw new Error('interrupted'); })).toThrow('interrupted');
+  expect(tile.attributes.aFar).toBe(own);
+  shared.dispose();
 });
 test('of the tiles that wait, the one comes first that saves the most from where he stands', () => {
   const at = (x: number, triangles: number, seen = true) => ({ low: [x, 0, 0], high: [x + 10, 10, 10], triangles, seen }), near = (low: readonly number[]): number => Math.max(0, low[0]!);

@@ -32,7 +32,7 @@ import { wearsLight, type Forms } from '../../look/catalogue/forms';
 import { placed } from './placed';
 import { atOnce, between, seen as plays, Slowly, turn as share } from '../../core/breath';
 import { bounded } from '../../draw/bounds';
-import { dearest, ordered, rest, whole } from '../../look/far/cells';
+import { dearest, ordered, rest, whole, wholeCopy } from '../../look/far/cells';
 import { HandOver, range, thinning, type Many, type Ordered } from '../../look/far/hand-over';
 import { MANY } from '../../look/kit/blocks';
 import { NEAR as SMALL } from '../rooms/open/near';
@@ -469,7 +469,7 @@ export class Dress {
     // Leaves, washing and goods throw none: in Kitchen Line some 130,000 triangles of the sun's picture, for spots nobody misses. The walls and awnings do
     const mesh = (q: THREE.BufferGeometry[], by: THREE.Material, many?: Many | true, throws = true, name = 'rest'): void => { for (const part of q) { did('streets'); const x = new THREE.Mesh(many ? whole(part) : part, by); x.userData.still = many ? 'tile' : 'own'; x.castShadow = throws; x.receiveShadow = true; g.add(x);
       if (!many) this.sent.add(part); else tiles.push({ name, geometry: part, many: many === true ? undefined : many, puts: ({ geometry }) => { x.geometry = geometry; part.dispose(); empties(part); this.sent.add(geometry); return (start, count) => { geometry.setDrawRange(start, count); /* (an empty one is a draw all the same: the shops' goods are cut small, and most squares are too far off) */ if (many === SMALL) x.visible = count > 0; }; } }); } };
-    for (const { all, late, pieces, thin, made, arriving } of walls) for (const t of [...all]) { const { id, part } = t; did('streets'); put(pieces, id, whole(part), one); tiles.push({ name: id, geometry: part, lot: pieces, hides: (yes) => { pieces.show(id, !yes); }, puts: order => { const { geometry } = order; empties(part); late.delete(t);
+    for (const { all, late, pieces, thin, made, arriving } of walls) for (const t of [...all]) { const { id, part } = t; did('streets'); wholeCopy(part, () => put(pieces, id, part, one)); tiles.push({ name: id, geometry: part, lot: pieces, hides: (yes) => { pieces.show(id, !yes); }, puts: order => { const { geometry } = order; empties(part); late.delete(t);
       if (this.city.phone) {
         made.set(id, order); pieces.show(id, true);
         if (!late.size) {
