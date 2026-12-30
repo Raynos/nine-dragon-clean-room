@@ -26,9 +26,11 @@ export interface ScanSet { id: string; kind: string; metres: number; note: strin
   /** painted or tinned iron: rust breaks out in patches larger than the scan */
   rusts?: boolean }
 export const SCANS = list.sets as ScanSet[];
+// The same 24 names are looked up once per corner while drawing a district.
+const layers = new Map(SCANS.map((s, i) => [s.id, i]));
 export const layerOf = (id: string): number => {
-  const at = SCANS.findIndex((s) => s.id === id);
-  if (at < 0) throw new Error(`no scanned surface called ${id}`);
+  const at = layers.get(id);
+  if (at === undefined) throw new Error(`no scanned surface called ${id}`);
   return at;
 };
 

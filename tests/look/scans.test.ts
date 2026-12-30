@@ -2,7 +2,7 @@ import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import list from '../../src/look/scans/sets.json';
-import { place } from '../../src/look/scans/scans';
+import { layerOf, place } from '../../src/look/scans/scans';
 import * as THREE from 'three/webgpu';
 import { uniformArray, uv } from 'three/tsl';
 import { CLEARER, PIECES, RIBBED, scanMaterial, weather, ZINC } from '../../src/look/scans/material';
@@ -12,6 +12,10 @@ import { choices } from '../../tools/look/judge/prefer.mjs';
 const FILES = join(import.meta.dirname, '../../src/look/scans/files');
 
 describe('the 24 scanned surfaces', () => {
+  it('finds every surface at its published layer and reports unknown scans', () => {
+    for (const [layer, scan] of list.sets.entries()) expect(layerOf(scan.id)).toBe(layer);
+    expect(() => layerOf('missing')).toThrow('no scanned surface called missing');
+  });
   it('are the kinds the plan names, in their numbers', () => {
     const count: Record<string, number> = {};
     for (const s of list.sets) count[s.kind] = (count[s.kind] ?? 0) + 1;
