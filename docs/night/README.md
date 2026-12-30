@@ -33,6 +33,7 @@ The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with s
 | [First flight](lantern-wind/README.md) | Umbrella steering, return path and the view down the gorge |
 | [Second ascent](second-ascent/README.md) | Folding under load, catching the air, the wet canopy and the second salute |
 | [The galleries](galleries/README.md) | Occupied apartments, suspended lamps, stereo field, timings and the three scorecards |
+| [Above the harbour](harbour/README.md) | Matching weather, three wet-stone trials, six recorded routes and the seventh review |
 | [Cable car roof](roof/README.md) | Live route, boarding, contact, combat and landing |
 
 Each round records the build that actually ran. Later changes can affect the pictures, motion and timing. The phone measurements here use Chrome touch emulation on a Mac.
