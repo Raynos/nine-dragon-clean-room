@@ -70,8 +70,7 @@ export function opening(b: Block): void {
   });
   stairs(b);
   hangNet(s);
-  // The three strings of lamps between these lines swing in garlands.ts.
-  for (const [a, to, seed] of [[[X0 + 1.4, 243.6, 114], [X1 - X0 - 2.8, .2, .8], 24], [[5.4, 240.4, Z0 + 1.4], [-.8, .1, Z1 - Z0 - 2.8], 26]] as const) b.draw('line', a, 0, { seed, to });
+  // The washing and three strings of lamps move in across.ts and garlands.ts.
   b.distant = false;
 }
 /** the two stairs with their landings: open iron treads between two side beams, a rail towards the middle */

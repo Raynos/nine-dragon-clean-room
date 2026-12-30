@@ -1,7 +1,9 @@
 // The square's look for the city (src/zone/city/district.ts): fetched when he is within 90 m of it. What is drawn and what is solid is in shapes.ts. The furniture of the home on the roof is in rooms.ts.
 import { gateAt } from '../../zone/neighbourhood/dragon-gate/day';
 import { onShow } from '../../zone/neighbourhood/dragon-gate/show';
-import { Group } from 'three/webgpu';
+import { Group, Mesh, Texture } from 'three/webgpu';
+import { clothMaterial, clothSheet } from '../../look/green/leaf-material';
+import { Wash } from './wash';
 import { turn } from '../../core/breath';
 import type { Vec } from '../../core/hook';
 import type { Asked, Looks } from '../../zone/city/district';
@@ -52,7 +54,16 @@ const unseenFrom = ({ x, y, z }: Vec): boolean => Math.hypot(x - card.spots.star
 export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone: false }): Promise<Looks> => {
   const up = new Group(); let comes: Promise<void> | null = at && unseenFrom(at) ? null : aloft(up);
   // (all at once: none needs another, and whoever comes for the first time waits for the slowest only)
-  const [{ prints, ...drawn }, { things: pieces, draw }, art, dragon] = await Promise.all([shapesOf(card.id, { phone }), props(), artThings(), Moves.drawn(phone), comes]);
+  const [{ prints, kept, ...drawn }, { things: pieces, draw }, art, dragon, cotton] = await Promise.all([
+    shapesOf(card.id, { phone }), props(), artThings(), Moves.drawn(phone),
+    typeof document === 'undefined' ? new Texture() : clothSheet(), comes,
+  ]);
+  const wash = new Wash(kept!.shirts!.g);
+  const shirts = new Mesh(wash.g, clothMaterial(cotton).material);
+  shirts.material.positionNode = null;
+  shirts.name = 'Dragon Gate, shirts on two lines';
+  shirts.receiveShadow = shirts.userData.still = true;
+  let lastPass = 0;
   // the dragon that goes round the square (dragon.ts), with a light in its pearl and one in its middle
   const first = drawn.lamps?.length ?? 0, lamps: NonNullable<Looks['lamps']> = [...drawn.lamps ?? [], ...dragon.lights.map(({ x, y, z }, i) => ({ at: [x, y, z] as const, colour: [1, .5, .2] as const, power: i ? 22 : 18, reach: i ? 9 : 7, kind: 'lamp' as const }))];
   const net = new MarketNet(), square = new SquareDay(dragon);
@@ -68,7 +79,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   for (const p of ropes.lit) lamps.push({
     at: [p.body.x, p.body.y, p.body.z], colour: p.yellow ? [1, .53, .19] : [1, .17, .075], power: 13, reach: 5, kind: 'lamp',
   });
-  let passing: Passing | undefined, rattle: Rattle | undefined;
+  let passing: Passing | undefined, rattle: Rattle | undefined, shake: Rattle | undefined;
   let hero: (() => Vec) | undefined, sounds: Festival | undefined, spill: ClothLight | undefined;
   return { ...drawn, lamps,
     ground: { ...drawn.ground, softs: marketNets() },
@@ -89,6 +100,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       const visitor = passing = { pos: game.hero.pos, vel: game.hero.vel, open: 0 };
       let lifting = 0;
       rattle = p => game.sound('lantern-bamboo', p);
+      shake = p => game.sound('wet-snap', p);
       const fire = field = fromSky(game.scene, sky.flow.shells, game.fight.phys);
       seeThrough(game.scene, sky.mesh.material, sky.smoke.mesh.material);
       const source = spill = new ClothLight(game.scene, game.fight.phys);
@@ -124,15 +136,20 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
           if (net.tick(game.hero.pos, game.hero.grounded, dt)) gateAt(game.scene)?.netHit();
           square.tick(game, dt);
         },
-        draw() { dance.draw(); }, stop() { hero = sounds = passing = rattle = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
+        draw() { dance.draw(); }, stop() { hero = sounds = passing = rattle = shake = undefined; sky.clear(); fire?.end(); field = undefined; source.end(); spill = undefined; lower(); dance.stop(); stop(); },
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
-    things: [school.mesh, wishes.mesh, sky.mesh, sky.smoke.mesh, ropes.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
+    things: [school.mesh, wishes.mesh, sky.mesh, sky.smoke.mesh, ropes.mesh, shirts, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
     draw(dt, eye, covered) {
       draw(eye);
       const at = hero?.();
       ropes.draw(dt, eye, covered, passing, rattle);
+      if (at && at.y < 247.5 && at.y > 233 && Math.abs(at.x - 1) < 11 && Math.abs(at.z - 114) < 11) lastPass = 2.5;
+      if (!covered && lastPass > 0) {
+        wash.tick(dt, passing, shake);
+        lastPass -= dt;
+      }
       school.advance(dt, at, covered);
       wishes.advance(dt, at, school.leader, covered);
       if (!covered) sky.advance(dt, eye, sounds?.sky);
@@ -141,6 +158,9 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       else spill?.cover();
       if (!covered) sounds?.draw(dt, eye, school.lamp, wishes.flow);
     },
-    end() { sky.dispose(); field?.end(); spill?.end(); school.dispose(); wishes.dispose(); ropes.dispose(); },
+    end() {
+      sky.dispose(); field?.end(); spill?.end(); school.dispose(); wishes.dispose(); ropes.dispose();
+      wash.g.dispose(); shirts.material.dispose();
+    },
   };
 };
