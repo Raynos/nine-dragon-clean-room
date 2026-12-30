@@ -144,6 +144,12 @@ export class Mmo {
   get quests(): readonly Quest[] { return [...this.logged.values()].flat(); }
   /** writes the bag, coins and levels anew at once: under a window the game doesn't tick */ fresh: (() => void) | null = null;
   private readonly ears: ((n: Note) => void)[] = [];
+  /** The most recent remark addressed to the courier, for the timing of other street voices. */
+  private reply: Extract<Note, { type: 'say' }> | null = null;
+  get lastReply() { return this.reply; }
   on(f: (n: Note) => void): void { this.ears.push(f); }
-  note(n: Note): void { for (const f of this.ears) f(n); }
+  note(n: Note): void {
+    if (n.type === 'say') this.reply = n;
+    for (const f of this.ears) f(n);
+  }
 }
