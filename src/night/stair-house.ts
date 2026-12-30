@@ -10,7 +10,9 @@ import type { Block } from '../look/kit/block';
 // extend from x=13.6 to x=17.68, 3.5 metres west of these hall positions.
 const FLIGHTS = 8, RISE = 3, RISERS = 18, TREADS = RISERS - 1, FOOT = 17.1, HEAD = 21.18, WEST = 14.62, EAST = 23.95, HALF = 3.24, SIDE = 1.575, WIDE = 2.8;
 const STONE: Paint = { scan: 'paving-slabs', tint: [0.6, 0.57, 0.54], wet: 0.7, grime: 0.6 }, RAW: Paint = { scan: 'concrete-stained', tint: [0.95, 0.93, 0.9], wet: 0.5, grime: 0.8 }, TILE: Paint = { scan: 'tile-white', tint: [0.42, 0.66, 0.56], wet: 0.7, grime: 0.6 }, PALE: Paint = { scan: 'tile-worn', tint: [1.1, 1.06, 0.95], wet: 0.6, grime: 0.7 };
-const RED: Paint = { scan: 'wood-planks', tint: [0.9, 0.08, 0.05], wet: 0.45, grime: 0.25 }, IRON: Paint = { scan: 'metal-flaking', tint: [0.5, 0.12, 0.08], wet: 0.6, grime: 0.5 }, EDGE: Paint = { scan: 'plain', tint: [0.75, 0.5, 0.08], wet: 0.5 };
+const RED: Paint = { scan: 'wood-planks', tint: [0.9, 0.08, 0.05], wet: 0.45, grime: 0.25 }, IRON: Paint = { scan: 'metal-flaking', tint: [0.5, 0.12, 0.08], wet: 0.6, grime: 0.5 };
+const EDGE: Paint = { scan: 'concrete-plain', tint: [1.8, 1.04, .14], wet: .28, grime: .54 };
+const RIM: Paint = { scan: 'metal-flaking', tint: [1.54, 1.37, 1.11], wet: .44, metal: .6, grime: .28 };
 const WARM: Lamp['colour'] = [1, 0.66, 0.34], ROSE: Lamp['colour'] = [1, 0.34, 0.2];
 
 /** an iron railing from a to b, its posts upright */
@@ -44,6 +46,28 @@ export const WELL_WALLS = [[19.6, 5.3, 5, 24, 0.1], [24.5, -0.5, 0.1, 24, 5.8]] 
 
 /** the hole in this floor for the flights to the district below: x, z, x, z */
 export const HOLE = [17.1, 0.1, 21.5, 3.1] as const;
+
+// Twelve triangles, the old strip's box budget. Across the stair the
+// two walking lines have scoured the paint thinner and polished it.
+// The narrow bare bevel takes a glint as the player moves past it.
+function nosing(s: Shape, at: V3, east: boolean, seed: number): void {
+  const r = dice(seed), w = WIDE / 2 - .04, u = r() * 3, v = r() * 2;
+  s.at(at, east ? -90 : 90, () => {
+    s.quad([-w, -.022, .004], [w, -.022, .004], [w, 0, .004], [-w, 0, .004], EDGE, { u0: u, v0: v });
+    s.quad([-w, 0, .004], [w, 0, .004], [w, .004, 0], [-w, .004, 0], RIM, { u0: u, v0: v });
+    const xs = [-w, -.5 - .24 * r(), r() * .16 - .08, .5 + .24 * r(), w];
+    let a = 0, b = 0;
+    for (const [i, x] of xs.entries()) {
+      const wear = i % 2 ? .47 + .53 * r() : .15 * r();
+      const paint: Paint = { scan: 'concrete-plain', tint: [1.94 - wear, 1.23 - .58 * wear, .13 + .21 * wear], wet: .24 + .39 * wear, grime: .55 - .42 * wear, metal: .2 * wear };
+      const depth = .042 - .018 * wear;
+      const c = s.point([x, .004, 0], [0, 1, 0], u + x, v, paint);
+      const d = s.point([x, .004, -depth], [0, 1, 0], u + x, v + depth, paint);
+      if (i) { s.tri(a, c, d); s.tri(a, d, b); }
+      a = c; b = d;
+    }
+  });
+}
 /** `down`: those flights are there. Else the floor goes over them */
 export function stairHouse(b: Block, down = false): void {
   const s = b.walls; well(b, down); for (const [a, c] of railings(down)) railing(s, a, c);
@@ -53,7 +77,7 @@ export function stairHouse(b: Block, down = false): void {
     const east = k % 2 === 0, y0 = k * RISE, y1 = y0 + RISE, z = east ? -SIDE : SIDE;
     for (let i = 0; i < TREADS; i++) {
       const x = east ? FOOT + run * i : HEAD - run * (i + 1), y = y0 + up * (i + 1); s.box([x, y - up - 0.16, z - w], [x + run, y, z + w], STONE);
-      const nose = east ? x : x + run; s.box([nose - 0.02, y - 0.035, z - w + 0.04], [nose + 0.02, y + 0.004, z + w - 0.04], EDGE);
+      nosing(s, [east ? x : x + run, y, z], east, 107 + k * 577 + i * 37);
     }
     if (k === FLIGHTS - 1) break; // (its last landing is the square's deck)
     const [x0, x1] = east ? [HEAD, EAST] : [WEST, FOOT]; s.box([x0, y1 - 0.4, -HALF], [x1, y1 - 0.02, HALF], RAW, { bevel: 0.02 }); s.box([x0, y1 - 0.02, -HALF], [x1, y1 + 0.01, HALF], STONE);

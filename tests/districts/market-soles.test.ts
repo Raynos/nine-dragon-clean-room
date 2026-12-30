@@ -27,3 +27,25 @@ it.each([false, true])('the stair skin meets each footfall, lower well open %s',
   mesh.geometry.dispose();
   mesh.material.dispose();
 });
+
+it('wears through the paint on the walking lines while leaving the edge readable by the handrails', () => {
+  const b = new Block();
+  stairHouse(b);
+  const g = b.walls.build(), points = g.getAttribute('position'), surface = g.getAttribute('aSurf'), tint = g.getAttribute('aTint');
+  const tracks: number[] = [], sides: number[] = [];
+  const y = 24 - 1 / 6;
+  for (let i = 0; i < points.count; i++) {
+    if (Math.abs(points.getX(i) - 17.34) > .06 || points.getY(i) < y + .001 || points.getY(i) > y + .009) continue;
+    const distance = Math.abs(points.getZ(i) - 1.575);
+    if (distance > 1.37) continue;
+    if (distance > 1.3) sides.push(tint.getX(i));
+    if (distance > .3 && distance < .9) {
+      expect(surface.getX(i)).toBeLessThan(1); // real surface scan
+      tracks.push(tint.getX(i));
+    }
+  }
+  expect(sides.length).toBeGreaterThanOrEqual(2);
+  expect(tracks.length).toBeGreaterThanOrEqual(2);
+  expect(Math.min(...tracks)).toBeLessThan(.88 * Math.max(...sides));
+  g.dispose();
+});
