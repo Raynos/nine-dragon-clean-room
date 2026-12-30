@@ -108,35 +108,81 @@ export const landingRails = ({ flights, turns, landings, open, gap }: Pick<Stair
   if (k === open && gap) { const end = x - deep / 2 + .06, along = (a: number, b: number, side: number): Solid => box((a + b) / 2, z + side * .68, (b - a) / 2, .04); return [along(gap[1], out, e), along(end, gap[0], e), box(end, z, .04, .68), ...(flights && turns ? [along(end, flights[k]!.x - turns.wide / 2 - .06, -e)] : [])]; }
   return [...(k === open ? [] : [box(out, z, .04, .7)]), ...(k % 2 ? [] : [box((out + inner) / 2, z + e * .68, (out - inner) / 2, .04)])];
 });
+const LAY = 2.7, STRAND = .165, OFF = .16, THIRD = Math.PI * 2/3;
+const BANDS = [...new Set(HOUSES.map(h => floorOf(h.row)-1.4))];
+
+/** A continuous seizing. In cross section the binder hugs a strand, crosses
+ * the valley along their common tangent, then hugs the next strand. */
+function bind(s: Shape, i: number, y: number, turns: number, by: Paint, red: boolean): void {
+  const line: V3[] = [], r = STRAND + .029;
+  const to = Math.atan2(r*Math.sin(THIRD/2), OFF+r*.5);
+  const phase = (i ? .46 : -.43) + (luck('tie', Math.round(y*10))-.5) * .93;
+  const at = (a: number, h: number, out: number): V3 => {
+    const [x, , z] = ropeAt(i,h), delta = a - h*LAY;
+    const d = Math.abs(delta - THIRD * Math.round(delta/THIRD));
+    const u = OFF*Math.sin(d);
+    const radius = out + (d < to ? OFF*Math.cos(d) + Math.sqrt(r*r-u*u) : (r+OFF*.5)/Math.cos(THIRD/2-d));
+    return [x + Math.cos(a)*radius, h, z + Math.sin(a)*radius];
+  };
+  const steps = red ? 10 : 12, pitch = .061;
+  line.push(at(phase-.3, y+.018, -.07));
+  for (let k = 0; k <= turns*steps; k++) {
+    const t = k / steps, a = phase + t*Math.PI*2;
+    line.push(at(a, y+t*pitch, .007+.003*Math.sin(a*2)));
+  }
+  // Tuck the free end back across the last two wraps. The last few
+  // fibres escape the tuck and hang on the lee side.
+  const tip = y+turns*pitch;
+  line.push(at(phase+.24, tip-.01, .038), at(phase+.23, tip-.066, .071), at(phase+.06, tip-.139, .07),
+    at(phase-.1,tip-.15,-.04));
+  s.tube(line, .031, by, 5);
+  if (red) return;
+  const pen = at(phase-.16, tip-.176, .026);
+  const [x,h,z] = at(phase-.3, tip-.31, .062);
+  s.tube([pen, at(phase-.25, tip-.223, .078), [x,h,z]], .027, by, 5, true);
+  for (let j = 0; j < 7; j++) {
+    const a = 2*Math.PI*j/7, dx = Math.cos(a), dz = Math.sin(a), end = h-.055-.084*luck('tuft',j+i*13);
+    s.tube([[x+.018*dx,h+.022,z+.018*dz],[x+.032*dx,h-.036,z+.034*dz],
+      [x+.041*dx,end,z+.057*dz]], .004 + (j%3)*.002, by, 3);
+  }
+}
+
 /** A great rope: three strands as thick as a thigh laid round each other, each of them ridged with yarns, bound in red every few metres, tied off below the first row round a log with stones on it */
 export function greatRope(s: Shape, i: number, top: number): void {
-  const step = .15, n = Math.round((top - LOW) / step), LAY = 2.7, STRAND = .165, OFF = .16, SIDES = 14, laid = (k: number): Paint => ({ scan: 'rope-hemp', tint: [.99 * k, 1.02 * k, 1.02 * k], wet: .48, grime: .52 }), red: Paint = { scan: 'rope-hemp', tint: [.83, .18, .16], wet: .4, grime: .3 };
+  const step = .15, n = Math.round((top - LOW) / step), SIDES = 14, laid = (k: number): Paint => ({ scan: 'rope-hemp', tint: [.99 * k, 1.02 * k, 1.02 * k], wet: .48, grime: .52 }), red: Paint = { scan: 'rope-hemp', tint: [.83, .18, .16], wet: .4, grime: .3 };
   // (a strand's cut is no circle: seven yarns stand out of it, and the grooves between them are what makes it hemp)
   const cut = Array.from({ length: SIDES }, (_, k) => { const a = k / SIDES * Math.PI * 2, r = STRAND * (k % 2 ? .89 : 1); return [Math.cos(a) * r, Math.sin(a) * r] as const; });
   for (let q = 0; q < 3; q++) {
-    const angle = (y: number): number => y * LAY + q * 2.0944, line = Array.from({ length: n + 1 }, (_, k): V3 => { const y = LOW + (top - LOW) * k / n, [x, , z] = ropeAt(i, y), a = angle(y); return [x + Math.cos(a) * OFF, y, z + Math.sin(a) * OFF]; });
+    const angle = (y: number): number => y * LAY + q * THIRD, line = Array.from({ length: n + 1 }, (_, k): V3 => { const y = LOW + (top - LOW) * k / n, [x, , z] = ropeAt(i, y), a = angle(y); return [x + Math.cos(a) * OFF, y, z + Math.sin(a) * OFF]; });
     s.sweep(cut, line, laid(.94 + q * .07), { soft: true, ends: true, carry: true });
     // the groove between two strands is dark with tar and dust
-    s.tube(line.map(([, y], k): V3 => { const [x, , z] = ropeAt(i, y), a = angle(y) + 1.0472; return [x + Math.cos(a) * .162, y, z + Math.sin(a) * .162]; }), .034, { scan: 'plain', tint: [.085, .052, .024], wet: 0, grime: .5 }, 5);
+    s.tube(line.map(([, y], k): V3 => { const [x, , z] = ropeAt(i, y), a = angle(y) + THIRD/2; return [x + Math.cos(a) * .162, y, z + Math.sin(a) * .162]; }), .034, { scan: 'plain', tint: [.085, .052, .024], wet: 0, grime: .5 }, 4);
     // loose fibres stand off it all the way up
     for (let k = q; k + 2 < n; k += 2) { const [px, py, pz] = line[k]!, c = luck('yarn', i * 900 + k * 3 + q), a = angle(py) + (c - .5) * 2.4, r = STRAND * .93, out = r + .035 + luck('fray', i * 900 + k * 3 + q) * .05; s.tube([[px + Math.cos(a) * r, py, pz + Math.sin(a) * r], [px + Math.cos(a + .2) * (r + .012), py + .06, pz + Math.sin(a + .2) * (r + .012)], [px + Math.cos(a + .35) * out, py + .1 + c * .09, pz + Math.sin(a + .35) * out]], .0045, laid(1.25), 3); }
   }
-  for (let y = LOW + 2.2 + i * .37, k = 0; y < top - 1; y += 2.3 + luck('bound', i * 30 + k++) * .7) { const [x, , z] = ropeAt(i, y); lashing(s, [x, y, z], .325, 4, red); }
+  for (let y = LOW + 2.2 + i * .37, k = 0; y < top - 1; y += 2.3 + luck('bound', i * 30 + k++) * .7) {
+    const crossing = BANDS.find(b => y < b+.41 && y+.33 > b);
+    bind(s, i, crossing === undefined ? y : crossing-.39, 4, red, true);
+  }
   const [x, , z] = ropeAt(i, LOW); s.tube([[x, LOW + .55, z - 1.3], [x, LOW + .55, z + 1.3]], .2, OLD, 10, true);
   for (const e of [-1, 1]) { s.at([x, LOW - .35, z + e * .95], e * 20, () => s.box([-.3, -.45, -.27], [.3, .4, .27], { scan: 'rock-dark', tint: [1.4, 1.35, 1.25], wet: .4 }, { bevel: .11 })); lashing(s, [x, LOW + .1, z + e * .95], .3, 2); }
   for (let k = 0; k < 5; k++) lashing(s, [x, LOW + .75 + k * .12, z], .34, 1);
 }
 /** from every leg's head a line to the nearest great rope, and round it */
 export function ties(s: Shape): void {
+  const bound = new Set<number>();
   for (const h of HOUSES) {
     const y = floorOf(h.row) - .7, i = ROPES.map((r, k) => [Math.abs(r.z[0] - h.z), k] as const).sort((a, b) => a[0] - b[0])[0]![1], to = ropeAt(i, y - .5), t = h.turn * RAD;
     for (const e of [-1, 1]) { const u = e * (h.wide / 2 - .7), from: V3 = [h.x + Math.cos(t) * u + Math.sin(t) * 2.3, y, h.z - Math.sin(t) * u + Math.cos(t) * 2.3]; slack(s, from, [to[0], to[1] + e * .12, to[2]], .32, .045, HEMP, 9); }
-    lashing(s, [to[0], to[1] - .2, to[2]], .34, 5);
+    const key = h.row * ROPES.length + i;
+    if (bound.has(key)) continue;
+    bound.add(key);
+    bind(s, i, to[1]-.2, 5, HEMP, false);
   }
 }
 /** The rope makers' place, on the wide planks between stair and first house: hanks of combed hemp on a rack, three strands on their hooks, a wheel to twist them, coils ready to go */
 export function ropeWork(s: Shape): void {
-  const y = ROW + .03, x = -175.6, gold: Paint = { scan: 'plain', tint: [.62, .46, .22], wet: .02, grime: .3 }, r = .46;
+  const y = ROW + .03, x = -175.6, gold: Paint = { scan: 'rope-hemp', tint: [1.24, 1.35, 1.17], wet: .3, grime: .3 }, r = .46;
   for (const z of [-121.9, -118.6]) { s.tube([[x, y, z], [x, y + 2.15, z]], .05, wood(1.1), 7); s.tube([[x - .3, y, z], [x, y + 1.1, z]], .03, OLD, 5); }
   s.tube([[x, y + 2.08, -122.2], [x, y + 2.08, -118.3]], .045, wood(1.2), 7, true);
   // the strands from the wheel (things.ts) to a post at the first house
