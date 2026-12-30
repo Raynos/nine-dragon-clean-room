@@ -1,0 +1,160 @@
+// Two kites, one changing mesh. The moving tails hit the same places the
+// flight tests for contact, right down to the knot caught by the canopy.
+import * as THREE from 'three/webgpu';
+import { diffuseColor, positionViewDirection } from 'three/tsl';
+import type { Vec } from '../../core/hook';
+import type { KitePose } from '../../zone/neighbourhood/dragon-gate/silk';
+import { abs, attribute, dot, float, max, mix, normalView, smoothstep, texture, uv, vec3 } from '../../look/tsl';
+import { kiteInk } from './kite-ink';
+import { cutKites, LINKS, SLIPS } from './kite-paper';
+
+const { sin, cos } = Math;
+const ORIGIN = new THREE.Vector3(-5, 250, 114);
+
+// A paper panel admits a fraction of the daylight and moving lamps on
+// the reverse face. The dark ink and splints stop most of it.
+type N = any;
+class Backlight extends THREE.PhysicalLightingModel {
+  override direct(data: N, builder: N): void {
+    super.direct(data, builder);
+    const back = max(dot(normalView, data.lightDirection).negate(), 0);
+    const through = back.mul(attribute('lining', 'vec2').y).mul(.37 / Math.PI);
+    data.reflectedLight.directDiffuse.addAssign((diffuseColor as N).rgb.mul(data.lightColor).mul(through));
+  }
+}
+class Paper extends THREE.MeshStandardNodeMaterial {
+  override setupLightingModel(): THREE.PhysicalLightingModel { return new Backlight(); }
+  constructor(sheet: THREE.Texture) {
+    super({ side: THREE.DoubleSide });
+    this.name = 'Dragon Gate, lacquered swallow';
+    this.map = sheet;
+    const ink = texture(sheet, uv()).rgb, lining = attribute('lining', 'vec2');
+    const gold = smoothstep(.42, .84, ink.r).mul(smoothstep(.18, .47, ink.g)).mul(smoothstep(.31, .12, ink.b));
+    const leaf = lining.y, dull = lining.x;
+    this.colorNode = ink.mul(dull);
+    this.roughnessNode = mix(float(.58), float(.28), gold).add(dull.oneMinus().mul(.24));
+    this.metalnessNode = gold.mul(.41);
+    const through = abs(dot(normalView, positionViewDirection)).mul(.61).add(.39);
+    this.emissiveNode = ink.mul(vec3(1, .93, .82)).mul(dull).mul(leaf.mul(.33).add(.04)).mul(through);
+  }
+}
+
+export class Kites {
+  readonly mesh: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardNodeMaterial>;
+  private readonly cut: ReturnType<typeof cutKites>;
+  private readonly edge = new THREE.Vector3();
+  private readonly front = new THREE.Vector3();
+  private readonly path = new THREE.Vector3();
+  private readonly here = new THREE.Vector3();
+  private time = 0;
+
+  constructor(phone: boolean) {
+    this.cut = cutKites(phone);
+    this.mesh = new THREE.Mesh(this.cut.g, new Paper(kiteInk(phone)));
+    this.mesh.name = 'Dragon Gate, two swallows';
+    this.mesh.position.copy(ORIGIN);
+    this.mesh.visible = false;
+    this.mesh.receiveShadow = true;
+  }
+
+  draw(dt: number, pair: readonly KitePose[], eye: Vec, covered: boolean): void {
+    const { mesh, cut } = this;
+    mesh.visible = false;
+    if (covered) return;
+    this.time += dt;
+    const ball = cut.g.boundingSphere!;
+    ball.makeEmpty();
+    let live = 0;
+    for (const p of pair) {
+      if (!(p.size > .001)) continue;
+      const at = this.here.copy(p.at).sub(ORIGIN);
+      const slot = p.silk === 'red' ? 0 : 1;
+      live |= 1 << slot;
+      ball.expandByPoint(at);
+      for (const knot of p.tail) ball.expandByPoint(this.edge.copy(knot).sub(ORIGIN));
+      this.bird(p, slot * cut.points, eye);
+    }
+    if (!live) return;
+    ball.radius += 1;
+    cut.g.setDrawRange(live === 2 ? cut.indices : 0, live === 3 ? 2 * cut.indices : cut.indices);
+    cut.pos.needsUpdate = true;
+    cut.g.computeVertexNormals();
+    mesh.visible = true;
+  }
+
+  private bird(p: KitePose, start: number, eye: Vec): void {
+    const { normal: n, up, right, size, phase } = p;
+    const { model, free, pos } = this.cut, at = this.here;
+    const fold = p.held ? 1 - size : 0;
+    const wing = Math.min(1.34, 1.7 * fold), span = cos(wing), close = sin(wing);
+    const wave = p.flutter * .46, ruffle = sin(phase + .37) * (p.home ? .007 : .021);
+    const twist = cos(phase * .91) * (p.home ? .013 : .091);
+    for (let i = 0; i < free; i++) {
+      const across = model[3 * i]!, y = model[3 * i + 1]!, depth = model[3 * i + 2]!;
+      const long = Math.max(0, Math.abs(across) - .112);
+      const x = across + Math.sign(across) * long * (span - 1);
+      const flex = long * long;
+      const z = depth + flex * (wave + twist * y) + ruffle * long * across + close * long;
+      pos.setXYZ(start + i, at.x + size * (x * right.x + y * up.x + z * n.x),
+        at.y + size * (x * right.y + y * up.y + z * n.y), at.z + size * (x * right.z + y * up.z + z * n.z));
+    }
+    if (p.tail.length <= LINKS) {
+      for (let i = free; i < this.cut.points; i++) pos.setXYZ(start + i, at.x, at.y, at.z);
+      return;
+    }
+    this.stream(p, start + free, eye);
+  }
+
+  private stream(p: KitePose, first: number, eye: Vec): void {
+    const { pos } = this.cut;
+    const { edge, front, path, here } = this, { size, tail } = p;
+    const loose = p.home ? .2 : 1;
+    const detail = here.distanceToSquared(edge.copy(eye).sub(ORIGIN)) < 22 * 22;
+    edge.copy(p.right);
+    for (let i = 0; i <= LINKS; i++) {
+      const a = tail[i]!;
+      here.copy(a).sub(ORIGIN);
+      path.subVectors(tail[Math.min(i + 1, LINKS)]!, tail[Math.max(i - 1, 0)]!);
+      if (path.lengthSq() < 1e-8) path.set(0, -1, 0);
+      path.normalize();
+      // Transport the ribbon's width around the line. The billow rides
+      // down it, keeping the point caught at the end exactly in place.
+      edge.addScaledVector(path, -edge.dot(path));
+      if (edge.lengthSq() < .001) {
+        if (Math.abs(path.y) < .8) edge.set(-path.z, 0, path.x);
+        else edge.set(0, path.z, -path.y);
+      }
+      edge.normalize();
+      front.crossVectors(path, edge);
+      const curling = sin(p.phase - .81 * i) * .77 * loose;
+      const wide = (i === 0 ? .016 : i === LINKS ? .035 : .049) * size;
+      const put = (k: number, x: number, y: number, z: number, drop: number) => {
+        pos.setXYZ(k, here.x + edge.x * x + path.x * y + front.x * z,
+          here.y + edge.y * x + path.y * y + front.y * z - drop,
+          here.z + edge.z * x + path.z * y + front.z * z);
+      };
+      for (let j = -1; j <= 1; ++j) put(first + i * 3 + j + 1,
+        j * wide * cos(curling), 0, j * wide * sin(curling) + (j ? .007 * size : 0), 0);
+      const tag = SLIPS.indexOf(i);
+      if (tag < 0) continue;
+      const left = tag % 2 ? -1 : 1;
+      const slip = first + 3 * (LINKS + 1) + 15 * tag;
+      for (let k = 0; k <= 4; k++) {
+        const t = k / 4, billow = loose * sin(p.phase - .54 * i - 2.1 * t);
+        const long = t * size * (tag === 3 ? .136 : .202);
+        const turn = curling + (detail ? .46 * billow : 0);
+        for (let j = -1; j <= 1; j++) {
+          const x = size * (left * (.033 + t * (.061 + .018 * billow)) + j * (k ? .045 : .008));
+          const arch = t * (.015 * sin(this.time * 9 + i) * loose + .012) * size;
+          put(slip + k * 3 + j + 1, x * cos(turn), long * .72, x * sin(turn) + arch, long * .28);
+        }
+      }
+    }
+  }
+
+  dispose(): void {
+    this.mesh.material.map!.dispose();
+    this.mesh.geometry.dispose();
+    this.mesh.material.dispose();
+  }
+}
