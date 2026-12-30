@@ -73,8 +73,11 @@ export class StepSpray extends DryingSteps {
       // The decorative slate stands up to 23 mm above the physical floor.
       const floor = y + .026;
       const ink = water * (1 - age / life) ** 1.5 * (splash > 0 ? .37 : .53);
-      if (ink > .03) this.put(x, floor, z, ink, cos * .062, 0, -sin * .062, m.side,
-        sin * .153, 0, cos * .153, 1, .011, .015, .019, 0);
+      if (ink > .03) {
+        const across = .062 / Math.sqrt(1 + m.lean * m.lean), along = .153 / Math.sqrt(1 + m.rise * m.rise);
+        this.put(x, floor, z, ink, cos * across, m.lean * across, -sin * across, m.side,
+          sin * along, m.rise * along, cos * along, 1, .011, .015, .019, 0);
+      }
       if (age > .64 || splash === 0) continue;
       for (let j = 0; j <= (this.phone ? 0 : 1); j++) {
         const t = age - j * .092;
@@ -105,13 +108,16 @@ export class StepSpray extends DryingSteps {
     for (let j = 0; j < n; j++) {
       const u = (seed + .61803399 * j) % 1, v = (.3183 * j + seed * 7) % 1;
       const a = j * 2.39996 + seed * 6.28, vy = .48 + u * (splash * 1.57 + .23);
-      const h = airborne(t, vy);
+      const sx = Math.sin(a), sz = Math.cos(a);
+      const across = sx * (.3 + v * splash * 1.13), along = sz * (.19 + u * splash) - Math.min(.49, m.speed * .072);
+      // Ballistics in the world frame. A drop going uphill meets the roof sooner.
+      const h = airborne(t, vy - across * m.lean - along * m.rise);
       if (!h) continue;
-      const side = Math.sin(a) * (.054 + t * (.3 + v * splash * 1.13));
-      const ahead = Math.cos(a) * (.114 + t * (.19 + u * splash)) - t * Math.min(.49, m.speed * .072);
+      const side = sx * .054 + t * across, ahead = sz * .114 + t * along;
+      const floor = pos.y + side * m.lean + ahead * m.rise;
       const w = .0031 + v * .0067, height = w + Math.abs(vy - 9.81 * t) * .008;
       const glint = .29 + u * (1.12 + .84 * (dx * side + dz * ahead) / (l * Math.hypot(side, ahead) || 1));
-      this.put(pos.x + cos * side + sin * ahead, pos.y + .026 + h, pos.z - sin * side + cos * ahead,
+      this.put(pos.x + cos * side + sin * ahead, floor + .026 + h, pos.z - sin * side + cos * ahead,
         (.43 + .47 * v) * Math.min(1, h * 33), -dz / l * w, 0, dx / l * w, 1,
         0, height, 0, 1, glint, glint * .96, glint * .87, 2);
     }

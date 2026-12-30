@@ -7,6 +7,8 @@ import type { Vec } from '../../core/hook';
 export type Support = (x: number, y: number, z: number) => number | undefined;
 export interface Impression {
   pos: Vec; age: number; life: number; side: number; sin: number; cos: number;
+  /** Rise per metre along and across the boot. */
+  rise: number; lean: number;
   water: number; splash: number; spread: number; seed: number; speed: number;
 }
 export const MEMORY = 40;
@@ -40,19 +42,28 @@ export class DryingSteps {
     // The foot solver reports the ball, a little ahead of the sole centre.
     const foot = side === 'L' ? -1 : 1, angle = e.facing + foot * .065;
     const sin = Math.sin(angle), cos = Math.cos(angle);
-    const x = pos.x - sin * .058, z = pos.z - cos * .058, y = pos.y;
-    const level = (dx: number, dz: number): boolean => Math.abs((this.floor(x + dx, y, z + dz) ?? Infinity) - y) < .038;
-    if (!level(0, 0) || !level(sin * .142, cos * .142) || !level(-sin * .142, -cos * .142) ||
-        !level(cos * .058, -sin * .058) || !level(-cos * .058, sin * .058)) return;
-    // Stop a ripple on its own tread. Only wet contacts need the larger probes.
+    const x = pos.x - sin * .058, z = pos.z - cos * .058;
+    const y = this.floor(x, pos.y, z);
+    if (y === undefined || Math.abs(y - pos.y) > .038) return;
+    // Fit the plane through the same five probes that check for edges.
+    // Each opposing pair must also meet at the centre, or it's a step.
+    const toe = this.floor(x + sin * .142, y, z + cos * .142), heel = this.floor(x - sin * .142, y, z - cos * .142);
+    const right = this.floor(x + cos * .058, y, z - sin * .058), left = this.floor(x - cos * .058, y, z + sin * .058);
+    if (toe === undefined || heel === undefined || right === undefined || left === undefined ||
+        Math.abs((toe + heel) / 2 - y) > .012 || Math.abs((left + right) / 2 - y) > .012) return;
+    const rise = (toe - heel) / .284, lean = (right - left) / .116;
+    const slope = rise * rise + lean * lean;
+    if (slope > .45 ** 2) return;
+    // Only standing water sustains ripples. Stop them on their own tread.
     let spread = 0;
-    if (wet) for (const r of [.23, .48]) {
+    const level = (dx: number, dz: number): boolean => Math.abs((this.floor(x + dx, y, z + dz) ?? Infinity) - y) < .038;
+    if (wet && slope < .03 ** 2) for (const r of [.23, .48]) {
       if (!level(r, 0) || !level(-r, 0) || !level(0, r) || !level(0, -r)) break;
       spread = r;
     }
     const splash = wet ? Math.min(1, e.strength * (e.landing ? 1.3 : .84)) : 0;
     const mark: Impression = {
-      pos: { x, y, z }, age: 0, life: wet ? 4.2 : 10 + 13 * water, side: foot, sin, cos,
+      pos: { x, y, z }, age: 0, life: wet ? 4.2 : 10 + 13 * water, side: foot, sin, cos, rise, lean,
       water, splash, spread, seed: (this.serial++ * .61803398875) % 1, speed: e.speed,
     };
     if (this.marks.length === MEMORY) this.marks.shift();

@@ -38,6 +38,36 @@ it('never draws a print across two heights, on an absent platform or under a tel
   expect(road.marks).toHaveLength(1);
 });
 
+it.each([0, 1.1, 3.2, -1.4])('lays the tread and throws drops from a pitched eave at heading %f', facing => {
+  const board = (x: number, z: number) => 250 - .12 * (x - 10) + .33 * (z - 8);
+  let probes = 0;
+  const slope = new StepSpray((x, _, z) => { probes++; return board(x, z); }, false);
+  try {
+    const mark = slope.take(step({ facing, surface: 'wood' }));
+    expect(mark).toBeDefined();
+    expect(mark!.pos.y).toBeCloseTo(board(mark!.pos.x, mark!.pos.z), 5);
+    // A thin film on this pitch cannot sustain a circular puddle.
+    expect(mark!.spread).toBe(0);
+    expect(probes).toBeLessThanOrEqual(5);
+    slope.advance(.12);
+    slope.draw({ x: 9, y: 253, z: 6 }, 0);
+    const g = slope.mesh.geometry, base = g.getAttribute('iPoint');
+    expect(g.instanceCount).toBeGreaterThan(2);
+    for (const name of ['iAcross', 'iAlong']) {
+      const a = g.getAttribute(name);
+      const x = base.getX(0) + a.getX(0), z = base.getZ(0) + a.getZ(0);
+      expect(base.getY(0) + a.getY(0) - board(x, z)).toBeCloseTo(.026, 4);
+    }
+    for (let i = 1; i < g.instanceCount; i++)
+      expect(base.getY(i) - board(base.getX(i), base.getZ(i))).toBeGreaterThan(.026);
+  } finally { slope.dispose(); }
+});
+
+it('rejects the narrow step between two boards even if a single probe could read it as a pitch', () => {
+  const s = new DryingSteps((_, y, z) => z > 8.01 ? y + .053 : y);
+  expect(s.take(step({ facing: 0 }))).toBeUndefined();
+});
+
 it('keeps the fast front on the same tread and throws a higher crown on landing', () => {
   const road = new DryingSteps(paved);
   const run = road.take(step())!, jump = road.take(step({ strength: 1, landing: true }))!;
