@@ -1,5 +1,18 @@
 # The look kit
 
+## Night study · 30 December 2026
+
+The first walk enters a working market after rain. Keep the violet view between towers, the gold light in the cloth, the red scarf, the moving households and the sight line to the cable car. Judge the street and the inspection from Play, at the existing hour and exposure. In [Girard’s alley](https://www.mplus.org.hk/en/collection/objects/kowloon-walled-cityalley-view-2-20181/) the floor picks up small parts of the light between seams. Pipes change direction and diameter at joints. The [Yau Ma Tei market](https://commons.wikimedia.org/wiki/File:Yau_Ma_Tei_Fruit_Market_at_night_20231214.jpg) has stock pressed up against the edges of the passage.
+
+| Technique | Evidence at the start | Trial and rejection check |
+| --- | --- | --- |
+| §1.4, §1.8d, §2.1 | In one held inspection frame 251 of 443 draws and 3.20 of 4.06 million triangles went to shadow maps. | Separate city and district updates. Count submissions per pass. Keep moving shadows, the glass view and the roof fight. |
+| §2.4, §2.7 | The opening had 39, 55 and 5 contact instances but no convincing darkening around the nearest boots. | Find the actual receiver and test sole, load and lamp motion through a step and a landing. Keep shade off empty air. |
+| §2.6c, §4.9 | In the inspection close-up the eyes, glove and bucket measured 39, 11 and 18 in an 8-bit luma sample. | Tie task light to the moving car and distinguish scuffed metal, enamel, cloth and skin under one exposure. Reject a brighter wall when the speaker turns. |
+| §4.5–6, §1.7 | The illuminated paving appeared almost uniformly matte. Three selected lamps already supply analytic streaks. | Reflect nearby geometry using the existing depth and normal attachments. Test wet low spots against porous crowns, dry rooms and stairs. Keep the ordinary phone path in the comparison. |
+| §6.8, §9.1b | Streaks cross the car ceiling and feet leave the paving untouched. | Check moving shelter and an impulse from an actual foot plant. Reject rings that jump floors or arrive before the boot. |
+| §8.1–2, §9.5 | Ten of 23 step sounds were over 66 ms away from a plant in the second instrumented run. The crowd hides the courier at the turn. | Match tread to foot, surface, loading and carried weight. Check the passing shoulder, reversing, camera clearance and comfort settings. |
+
 The [V3 remake plan](plans/NINE-DRAGON-CITY-SAGA/2026-12-29-codex-v3-remake-PLAN.md) and [street graphics brief](plans/NINE-DRAGON-CITY-SAGA/v3/CITY.md#paint-a-working-city) set the visual targets. Use the actual game at `8a68d5ad6` for the first [paired frames](plans/NINE-DRAGON-CITY-SAGA/v3/CITY.md#the-two-cells-at-211-m) and [playback](plans/NINE-DRAGON-CITY-SAGA/v3/evidence/firstwalk.md).
 
 ## V3 · Blue hour, 29 December 2026
