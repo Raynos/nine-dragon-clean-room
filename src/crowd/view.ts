@@ -28,6 +28,7 @@ import { Specks } from './specks';
 import { dayAir, skyLight } from './sky';
 import { pressed, type SunShade } from './sun-shade';
 import { hung, onHead, type Thing, type Things } from './things';
+import { Baskets } from './loads';
 
 /** What counts is how tall somebody is in the picture, not how far off they are: a close-up through a long lens brings the whole street near. So nearness is
  * counted in metres before a common lens (46 degrees, 941 pixels high), where somebody is 1900 pixels tall at one metre. Below 60 pixels they are figures,
@@ -85,7 +86,7 @@ export interface ViewOptions {
 const covered = (o: Outfit | undefined): boolean => !o || !!(o.hat || o.cap);
 const WORN: RGB = [0.02, 0.02, 0.022];
 interface One { a: Live; key: string; look: LookId; dye: Dye; tall: number; beat: number; /** m */ far: number; /** m before a common lens */ near: number; /** m to the player or the lens */ reach: number; rank: number; /** in the picture, or no more than 4 m beside it */ inSight: boolean; seen: boolean }
-interface Shown { x: number; y: number; z: number; facing: number; vx: number; vz: number; round: number; frame: number }
+interface Shown { x: number; y: number; z: number; facing: number; vx: number; vz: number; round: number; frame: number; baskets?: Baskets }
 
 export class CrowdView {
   /** A named body belongs to one resident of this crowd alone. */
@@ -236,7 +237,14 @@ export class CrowdView {
       if (PHONE && b && this.o.night) { if (!this.o.heldOnPhone) continue; }
       else kit.add(s.x, s.y + (clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, tall, clip, s.round + x.beat, x.dye, !!b);
       if (!b) figures++;
-      if (things) for (const t of a.holds ?? []) if (onHead(t)) { if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + x.beat, tall, this.palm)); } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || !hung(t) ? undefined : kit.hand(clip, s.round + x.beat, tall, this.palm));
+      if (things) for (const t of a.holds ?? []) {
+        if (onHead(t)) {
+          if (t === 'helmet' || !covered(b ? b.o.outfit : this.heads.get(x.look))) things.held(t, b?.doll ?? null, s.x, s.y + (!b && clip === 'sit' && a.seat ? a.seat - SEAT : 0), s.z, s.facing, kit.tall, WORN, b ? undefined : kit.crown(clip, s.round + x.beat, tall, this.palm));
+        } else if (b || !HANDS.has(t) && (t !== 'umbrella' || clip === 'shade' || clip === 'shaded')) {
+          const load = t === 'pole' && b ? s.baskets ??= new Baskets() : undefined;
+          things.held(t, b?.doll ?? null, s.x, s.y, s.z, s.facing, b ? kit.tall : kit.tall * tall, a.own ?? WORN, b || !hung(t) ? undefined : kit.hand(clip, s.round + x.beat, tall, this.palm), load, dt);
+        }
+      }
     }
     for (const f of this.figures.values()) f.end();
     specks?.end(); shade?.end(); things?.end(); this.o.sun?.draw();

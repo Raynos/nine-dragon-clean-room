@@ -6,6 +6,7 @@ import type { RGB } from '../town/clothes';
 import { fruit, greens } from './produce';
 import { bow, yoke } from './yoke';
 import { basket, stave } from './bamboo';
+import type { Baskets } from './loads';
 import type { Doll } from '../town/jobs';
 import { steady } from '../look/before';
 
@@ -177,7 +178,16 @@ function points(name: Thing): Readonly<Record<'position' | 'normal' | 'aCol' | '
   const pos: number[] = [], nrm: number[] = [], col: number[] = [], how: number[] = [];
   for (const { g: raw, c, own = 0, glow = 0, rough = 0.75 } of BITS[name]()) {
     const g = raw.index ? raw.toNonIndexed() : raw, p = g.attributes.position, n = g.attributes.normal;
-    for (let i = 0; i < p.count; i++) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(n.getX(i), n.getY(i), n.getZ(i)); const paint = g.attributes.color; if (paint) col.push(paint.getX(i), paint.getY(i), paint.getZ(i), own); else col.push(...c, own); how.push(rough, glow); }
+    const paint = g.attributes.color;
+    for (let i = 0; i < p.count; i++) {
+      // Each rope has vertices at its two ends only. Mark the low end with
+      // its basket. The high end stays fixed to the bamboo.
+      const weight = name === 'pole' && p.getY(i) < -.35 ? -1 : own;
+      pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(n.getX(i), n.getY(i), n.getZ(i));
+      if (paint) col.push(paint.getX(i), paint.getY(i), paint.getZ(i), weight);
+      else col.push(...c, weight);
+      how.push(rough, glow);
+    }
   }
   const is = { position: new Float32Array(pos), normal: new Float32Array(nrm), aCol: new Float32Array(col), aHow: new Float32Array(how) }; POINTS.set(name, is); return is;
 }
@@ -202,10 +212,14 @@ export class Things {
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide }), a = (name: string, type: string): any => attribute(name, type as 'vec4');
     const x = a('iX', 'vec4'), y = a('iY', 'vec4'), z = a('iZ', 'vec4'), own = a('iOwn', 'vec4'), how = a('aHow', 'vec2'), col = a('aCol', 'vec4'), p = a('position', 'vec3'), n = a('normal', 'vec3');
-    const place: any = (vec3 as any)(x.xyz.dot(p).add(x.w), y.xyz.dot(p).add(y.w), z.xyz.dot(p).add(z.w)); m.positionNode = place;
+    // A pole has no dye. Its four instance floats carry two local offsets.
+    // Vertical lift follows the circular arc, h ~ r² / (2 * rope length).
+    const swing: any = select(p.z.greaterThan(0), own.xy, own.zw);
+    const point = p.add((vec3 as any)(swing.x, swing.dot(swing).mul(.69444), swing.y).mul(col.w.negate().max(0)));
+    const place: any = (vec3 as any)(x.xyz.dot(point).add(x.w), y.xyz.dot(point).add(y.w), z.xyz.dot(point).add(z.w)); m.positionNode = place;
     this.flat = (press) => { const f = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, depthTest: false, depthWrite: false }); f.positionNode = press(place); return f; };
     m.normalNode = transformNormalToView(normalize((vec3 as any)(x.xyz.dot(n), y.xyz.dot(n), z.xyz.dot(n)))).toVarying();
-    const colour = col.xyz.mul(mix(1, own.xyz, col.w)).toVarying();
+    const colour = col.xyz.mul(mix(1, own.xyz, col.w.max(0))).toVarying();
     m.roughnessNode = how.x.toVarying(); 
     // (a sunshade, `glow` below nothing, lets some of the sun through: that is all the light its underside has. The normal is its top's on both sides)
     const glow = how.y.toVarying(); m.emissiveNode = colour.mul(glow.max(0)); m.colorNode = colour.mul(mix(1, select(frontFacing, 1, this.through), glow.negate().clamp(0, 1)));
@@ -219,18 +233,21 @@ export class Things {
   readonly through = uniform(0.3);
   begin(): void { for (const k of this.kinds) k.n = 0; }
   /** at that place and turn of the world */
-  add(t: Thing, p: THREE.Vector3, q: THREE.Quaternion, own: RGB, size = 1): void {
+  add(t: Thing, p: THREE.Vector3, q: THREE.Quaternion, own: RGB, size = 1, load?: Baskets, dt = 0): void {
     const kind = this.kinds[THINGS.indexOf(t)]; if (kind.n >= this.most) return;
     const e = _m.compose(p, q, _s.setScalar(size)).elements, o = kind.n++ * STRIDE, d = kind.data;
     for (let r = 0; r < 3; r++) { d[o + r * 4] = e[r]; d[o + r * 4 + 1] = e[4 + r]; d[o + r * 4 + 2] = e[8 + r]; d[o + r * 4 + 3] = e[12 + r]; }
-    d[o + 12] = own[0]; d[o + 13] = own[1]; d[o + 14] = own[2];
+    if (t === 'pole') {
+      if (load) d.set(load.offset(p, q, dt), o + 12);
+      else d.fill(0, o + 12, o + 16);
+    } else { d[o + 12] = own[0]; d[o + 13] = own[1]; d[o + 14] = own[2]; }
   }
   /** in the hands of somebody whose pose is known (their feet at x, y, z), or of somebody far off, where the hands are as good as guessed */
-  held(t: Thing, doll: Doll | null, x: number, y: number, z: number, facing: number, tall: number, own: RGB, /** of somebody far off: where the left hand is, or the crown of the head */ hand?: THREE.Vector3): void {
+  held(t: Thing, doll: Doll | null, x: number, y: number, z: number, facing: number, tall: number, own: RGB, /** of somebody far off: where the left hand is, or the crown of the head */ hand?: THREE.Vector3, load?: Baskets, dt = 0): void {
     place(t, doll, tall, _p, _q); if (hand && (hung(t) || onHead(t))) _p.copy(hand);
     _p.applyAxisAngle(Y, facing); _p.x += x; _p.y += y; _p.z += z;
     // (a small person's umbrella is a little smaller, and no higher over the head)
-    this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, t === 'umbrella' ? Math.min(1, tall / 1.7) : 1);
+    this.add(t, _p, _q.premultiply(_turn.setFromAxisAngle(Y, facing)), own, t === 'umbrella' ? Math.min(1, tall / 1.7) : 1, load, dt);
   }
   end(): void { this.kinds.forEach(({ geo, buf, n }, i) => { geo.instanceCount = n; this.meshes[i].visible = n > 0; if (n) { buf.clearUpdateRanges(); buf.addUpdateRange(0, n * STRIDE); buf.needsUpdate = true; } }); }
 }
