@@ -14,7 +14,7 @@ const FAR = 30, CLOSE = 6, DEEP = 0.7, NEARER = 0.05;
 /** an ankle's and a toe joint's height over the floor when the sole is flat on it (m) */
 const ANKLE = 0.1, TOE = 0.035;
 /** where floors are: how far a ray gets, at most `far`; and whether a place lies inside something. The light's own boxes, or (the city) what one walks on */
-export interface Floors { /** m from the lens: nobody has it farther off */ far?: number; ray(x: number, y: number, z: number, dx: number, dy: number, dz: number, far: number): number; inside(x: number, y: number, z: number): boolean }
+export interface Floors { camera?: THREE.Camera; /** m from the lens: nobody has it farther off */ far?: number; ray(x: number, y: number, z: number, dx: number, dy: number, dz: number, far: number): number; inside(x: number, y: number, z: number): boolean }
 /** the light's boxes as floors */
 export const floorsOf = (boxes: Boxes): Floors => ({ ray: (x, y, z, dx, dy, dz, far) => boxes.ray(x, y, z, dx, dy, dz, far), inside: (x, y, z) => { const { at } = boxes; return boxes.near(x, y, z, x, y, z).some((n) => { const o = n * 6; return x > at[o]! && y > at[o + 1]! && z > at[o + 2]! && x < at[o + 3]! && y < at[o + 4]! && z < at[o + 5]!; }); } });
 type Put8 = Parameters<FloorShade['put']>;
@@ -24,6 +24,7 @@ export class Soles {
   readonly shade = new FloorShade(160);
   /** (held weakly: who has left for good must be free to go, and nobody has to say so; who comes back still has his feet) */
   private readonly all = new Set<WeakRef<THREE.Object3D>>(); private readonly feet = new WeakMap<THREE.Object3D, Feet>(); private readonly a = new THREE.Vector3(); private readonly t = new THREE.Vector3();
+  private readonly forward = new THREE.Vector3();
   private pictures = 0; private readonly far: number;
   constructor(private readonly boxes: Floors) {
     this.far = boxes.far ?? FAR;
@@ -41,9 +42,15 @@ export class Soles {
   /** once a picture */
   frame(scene: THREE.Object3D, eye: THREE.Vector3): void {
     const { shade, a, t, far: FAR } = this; shade.begin(scene, true); this.pictures++;
+    const forward = this.boxes.camera?.getWorldDirection(this.forward);
     for (const ref of this.all) {
       const body = ref.deref(), feet = body && this.feet.get(body); if (!body || !feet) { this.all.delete(ref); continue; }
       let top: THREE.Object3D | null = body, seen = true; while (top) { if (!top.visible) seen = false; if (top === scene) break; top = top.parent; } if (!seen || !top) { feet.puts.length = 0; continue; }
+      // Allow 2.6 m of cast shadow, a full stride and a soft edge. Twelve
+      // actors stood at the rail behind the opening camera, costing dozens of rays.
+      if (forward && a.setFromMatrixPosition(feet.all[0].ankle.matrixWorld).sub(eye).dot(forward) < -3.8) {
+        feet.puts.length = 0; continue;
+      }
       if (feet.puts.length && feet.far > CLOSE && this.pictures % 2 !== feet.turn) { for (const p of feet.puts) shade.put(...p); continue; }
       feet.puts.length = 0; const put = (...p: Put8): void => { feet.puts.push(p); shade.put(...p); };
       const stood: [number, number, number, number, number, number][] = []; let x = 0, z = 0, n = 0, floor = -Infinity, deepest = Infinity, far = 0;

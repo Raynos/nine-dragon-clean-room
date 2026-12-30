@@ -22,6 +22,18 @@ describe('soles', () => {
     const all = stand(floor(), 2); expect(all.length).toBe(3);
     for (const d of all) { expect(d.y).toBeCloseTo(2, 1); expect(d.dark).toBeGreaterThan(0.6); }
   });
+  it('spares the rays behind the lens while keeping a shadow that could reach into view', () => {
+    const camera = new THREE.PerspectiveCamera(), scene = new THREE.Scene(), body = person();
+    scene.add(body); camera.position.y = 1.6;
+    let rays = 0;
+    const s = new Soles({ camera, ray(_x, y) { rays++; return y; }, inside: () => false });
+    s.on(body);
+    const draw = (z: number) => { body.position.z = z; scene.updateMatrixWorld(true); s.frame(scene, camera.position); return drawn(s); };
+    expect(draw(5)).toHaveLength(0); expect(rays).toBe(0);
+    expect(draw(2)).toHaveLength(3);
+    camera.rotation.y = Math.PI;
+    expect(draw(5)).toHaveLength(3);
+  });
   it('fades as the foot lifts, and is none in a jump', () => {
     expect(stand(floor(), 2.06)[0]!.dark).toBeLessThan(0.6); expect(stand(floor(), 3.2).length).toBe(0);
   });
