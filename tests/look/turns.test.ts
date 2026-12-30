@@ -55,3 +55,21 @@ it('lets no more than so many bytes of new shapes into one picture while he walk
   const picture = async (): Promise<boolean[]> => { const is = all.map((o) => g.lets(o, stone)); await new Promise((r) => { setTimeout(r, 0); }); return is; };
   expect(await picture()).toEqual([true, false, false, false]); expect(await picture()).toEqual([true, true, false, true]); expect(await picture()).toEqual([true, true, true, true]);
 });
+it('lets an oversized wall through even if small props arrive ahead of it every frame', async () => {
+  const gate = new Gate(personOf), scene = new THREE.Scene(), stone = lit('stone');
+  const shape = (bytes: number): THREE.Mesh => {
+    const g = new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(bytes / 4), 3));
+    const wall = new THREE.Mesh(g, stone); scene.add(wall); return wall;
+  };
+  gate.mode = 'first'; expect(gate.lets(shape(1200), stone)).toBe(true);
+  gate.mode = 'slow';
+  const wall = shape(ROOM + 4), second = shape(1200);
+  expect(gate.lets(shape(1200), stone)).toBe(true);
+  expect(gate.lets(wall, stone)).toBe(false);
+  await rest();
+  expect(gate.lets(second, stone)).toBe(false);
+  expect(gate.lets(wall, stone)).toBe(true);
+  await rest();
+  expect(gate.lets(second, stone)).toBe(true);
+  expect(gate.held).toBe(0);
+});

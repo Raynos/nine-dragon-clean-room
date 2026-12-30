@@ -68,7 +68,10 @@ export class Gate {
   // Drop the references too. The absent piece may be a retired costume or
   // a child of a pooled body. A new request for it still goes through lets().
   private forget(now: number): void {
-    for (const [o, w] of this.waiting) if (now - w.t >= UNSEEN) this.waiting.delete(o);
+    for (const [o, w] of this.waiting) if (now - w.t >= UNSEEN) {
+      if (o.id === this.next) this.reserved = 0;
+      this.waiting.delete(o);
+    }
   }
   get held(): number { if (this.waiting.size) this.forget(performance.now()); return this.waiting.size; }
   /** A figure and the street wait for exactly the same outstanding pieces. */
@@ -94,13 +97,31 @@ export class Gate {
     this.goes(o, m); return true;
   }
   private opens(): void { if (!this.open) { this.open = true; void Promise.resolve().then(() => this.ends()); } }
-  /** is there room for its shape in this picture? */
-  private fits(o: THREE.Object3D): boolean { if (this.mode !== 'slow') return true; const n = weighs(o); if (n && this.room && this.room + n > ROOM) return false; if (n) { this.room += n; this.opens(); } return true; }
+  // Small shapes can arrive before the same large wall every frame. Reserve its upload on the next frame.
+  private reserved = 0; private next = -1; private blocked = false;
+  private fits(o: THREE.Object3D): boolean {
+    if (this.mode !== 'slow') return true;
+    if (o.id === this.next) this.reserved = 0;
+    const n = weighs(o), used = this.room + this.reserved;
+    if (n && used && used + n > ROOM) { this.blocked = true; return false; }
+    if (n) { this.room += n; this.opens(); }
+    return true;
+  }
+  private reserve(now: number): void {
+    this.reserved = 0; this.next = -1;
+    if (!this.blocked) return;
+    this.blocked = false;
+    for (const [o, w] of this.waiting) {
+      if (w.last !== now || !this.knows(o, w.m)) continue;
+      const n = weighs(o);
+      if (n) { this.next = o.id; this.reserved = n; return; }
+    }
+  }
   private knows(o: THREE.Object3D, m: THREE.Material): boolean { return !!this.known.get(m)?.has(make(o)); }
   private goes(o: THREE.Object3D, m: THREE.Material): void { this.through.add(o); this.waiting.delete(o); const g = (o as THREE.Mesh).geometry; if (g) sent.add(g); let k = this.known.get(m); if (!k) this.known.set(m, (k = new Set())); k.add(make(o)); }
   /** a picture is drawn in one go, so this comes right after it: who is next? */
   private ends(): void {
-    this.open = false; this.room = 0; const now = this.picture++; for (const [o, w] of this.waiting) if (now - w.last > 120) this.waiting.delete(o);
+    this.open = false; this.room = 0; const now = this.picture++; this.reserve(now); for (const [o, w] of this.waiting) if (now - w.last > 120) this.waiting.delete(o);
     if (this.mode !== 'slow' || now < this.due) return; if (full() && this.polite++ < POLITE) return; this.polite = 0; this.due = now + this.every; const at = new THREE.Vector3().setFromMatrixPosition(this.him()?.matrixWorld ?? new THREE.Matrix4());
     let best: THREE.Object3D | null = null, least = Infinity; for (const [o, w] of this.waiting) if (w.last === now && !this.knows(o, w.m)) { const r = rank(o, at); if (r < least) { least = r; best = o; } }
     if (best) { this.goes(best, this.waiting.get(best)!.m); takes(); }
