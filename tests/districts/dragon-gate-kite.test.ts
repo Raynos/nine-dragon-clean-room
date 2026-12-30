@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { Vector3 } from 'three/webgpu';
+import { Quaternion, Vector3 } from 'three/webgpu';
 import type { KiteHand, KitePose } from '../../src/zone/neighbourhood/dragon-gate/silk';
 import { KiteFlight } from '../../src/districts/dragon-gate/kite-flight';
 import { RIB } from '../../src/move/canopy';
@@ -20,6 +20,34 @@ function check(p: KitePose) {
   for (let j = 0; j < n; j++) length += new Vector3().copy(p.tail[j]!).distanceTo(p.tail[j+1]!);
   expect(length / p.size).toBeCloseTo(1.3, 1);
 }
+
+it('shows the silk while there is still time to choose the bank', () => {
+  // Real eye transforms during the steering prompt. Both targets fit
+  // the wide lens. The narrow one follows the chosen direction.
+  for (const [t,aspect,fov,which,x,y,z,a,b,c,d] of [
+    [1,1.6,52,2,-6.6847,254.13182,118.92785,.03585,.486,.01996,-.87299],
+    [1.5,1.6,52,2,-4.92929,255.09682,119.30119,-.00232,.48782,-.0013,-.87294],
+    [1,1.6,52,2,-6.72445,254.19812,118.63409,.03826,.49078,.02158,-.87018],
+    [1.45,1.6,52,2,-6.06194,255.01975,117.50909,-.00047,.4918,-.00026,-.87071],
+    [1.45,.46,74,0,-7.46709,255.05195,117.59732,.00764,.50058,.00442,-.86565],
+    [89/60,.46,74,1,-6.31216,255.4051,119.30474,.01458,.49127,.00822,-.87085],
+  ] as const) {
+    const f = new KiteFlight(), h = rider();
+    f.begin(true,true);
+    for (let j=0; j<Math.round(t*60); j++) f.tick(1/60,h,null,null);
+    const lens = new Quaternion(a,b,c,d).normalize().invert(), eye = new Vector3(x,y,z);
+    for (const [i,p] of f.pair.entries()) {
+      if (which < 2 && i !== which) continue;
+      expect(p.size).toBe(1);
+      for (const [dir,len] of [[p.up,.57],[p.up,-.6],[p.right,.76],[p.right,-.76]] as const) {
+        const v = p.at.clone().addScaledVector(dir,len).sub(eye).applyQuaternion(lens);
+        const high = -v.z*Math.tan(fov*Math.PI/360);
+        expect(Math.abs(v.y)).toBeLessThan(high);
+        expect(Math.abs(v.x)).toBeLessThan(aspect*high);
+      }
+    }
+  }
+});
 
 it.each([20,30,60,120])('catches only the streamer the open canopy actually crosses at %i Hz', hz => {
   // Three different approaches through the same two moving windblown tails.
