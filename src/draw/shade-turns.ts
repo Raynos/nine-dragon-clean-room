@@ -33,10 +33,29 @@ export function inTurns(sun: Sun): void { if (!sun.shadow.needsUpdate) waits.add
 /** in the next picture after all, though somebody has said it may wait */
 export function atOnce(sun: Sun): void { waits.delete(sun.shadow); sun.shadow.needsUpdate = true; }
 
+// A map can be the first use of a caster during play. The graphics driver
+// compiles its shader beside the frame and omits that draw. A cached map
+// then kept the gap for as long as he stood still. Wait for all the missing
+// shaders of this camera together and give its sun one more turn.
+const linking = new WeakMap<THREE.Camera, { sun: Sun; pending: Set<Promise<unknown>> }>();
+export function castAfter(camera: THREE.Camera, done: Promise<unknown>): void {
+  const map = linking.get(camera);
+  if (!map || map.pending.has(done)) return;
+  map.pending.add(done);
+  const finish = (): void => {
+    map.pending.delete(done);
+    if (!map.pending.size) inTurns(map.sun);
+  };
+  void done.then(finish, finish);
+}
+
 export class ShadeInTurns extends Base {
   /** what the lens can't see and the sun can: shown while the map is drawn, and only then */ around: ((on: boolean) => void) | null = null;
   /** maps drawn so far, for whoever measures */ maps = 0;
-  constructor(private readonly sun: Sun) { super(sun); }
+  constructor(private readonly sun: Sun) {
+    super(sun);
+    linking.set(sun.shadow.camera, { sun, pending: new Set() });
+  }
   override updateBefore(frame: THREE.NodeFrame): undefined {
     const { shadow } = this.sun; if (shadow.needsUpdate) { if (busy === frame.frameId && waits.has(shadow)) return; busy = frame.frameId; waits.delete(shadow); }
     super.updateBefore(frame);

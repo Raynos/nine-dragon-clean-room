@@ -2,6 +2,7 @@
 import { expect, it, vi } from 'vitest';
 import * as THREE from 'three/webgpu';
 import { firstPictures, inBackground, reaches } from '../../src/look/ready';
+import { ShadeInTurns } from '../../src/draw/shade-turns';
 
 const rest = (ms: number) => new Promise((done) => setTimeout(done, ms));
 function chip(webgpu = true, parallel = false) {
@@ -96,4 +97,36 @@ it('waits for what stands near him and for what lies over the whole picture, not
   const scene = new THREE.Scene(), house = (x: number): THREE.Mesh => { const m = new THREE.Mesh(new THREE.BoxGeometry(10, 10, 10)); m.position.x = x; scene.add(m); m.updateMatrixWorld(); m.geometry.computeBoundingSphere(); return m; }, him = { x: 0, y: 0, z: 0 };
   expect(reaches(house(20), him, 40)).toBe(true); /* (its wall is 39 m off, its middle 47) */ expect(reaches(house(47), him, 40)).toBe(true); expect(reaches(house(80), him, 40)).toBe(false);
   expect(reaches(new THREE.Mesh(new THREE.PlaneGeometry()), him, 40)).toBe(true); const bare = new THREE.Mesh(); scene.add(bare); bare.position.x = 500; bare.updateMatrixWorld(); expect(reaches(bare, him, 40)).toBe(true);
+});
+
+it('refreshes just the maps which missed a caster while the chip linked its shader, once per sun', async () => {
+  const a = new THREE.DirectionalLight(), b = new THREE.DirectionalLight();
+  new ShadeInTurns(a); new ShadeInTurns(b);
+  const finish: (() => void)[] = [];
+  const backend = {
+    isWebGPUBackend: true,
+    get: () => ({}),
+    createRenderPipeline(_item: object, promises: Promise<void>[] | null) {
+      promises!.push(new Promise<void>(done => finish.push(done)));
+    },
+  };
+  const lines = { isReady: (_item: object): boolean => false };
+  const ready = inBackground({ backend, _pipelines: lines } as unknown as THREE.WebGPURenderer);
+  const waits = (name = 'ShadowMaterial') => {
+    const caster = { pipeline: { usedTimes: 0 }, object: new THREE.Mesh(), material: { name } };
+    backend.createRenderPipeline(caster, null);
+    return (light: THREE.DirectionalLight) => lines.isReady({ ...caster, camera: light.shadow.camera });
+  };
+  const wall = waits(), body = waits(), coat = waits('cloth');
+  wall(a); wall(a); wall(b); body(a); coat(b);
+  expect([a.shadow.needsUpdate, b.shadow.needsUpdate]).toEqual([false, false]);
+  finish[0]!(); await rest(0);
+  expect([a.shadow.needsUpdate, b.shadow.needsUpdate]).toEqual([false, true]);
+  b.shadow.needsUpdate = false;
+  finish[1]!(); finish[2]!(); await rest(0);
+  expect([a.shadow.needsUpdate, b.shadow.needsUpdate]).toEqual([true, false]);
+  ready.gate.mode = 'first';
+  waits()(b);
+  finish[3]!(); await rest(0);
+  expect(b.shadow.needsUpdate).toBe(false);
 });

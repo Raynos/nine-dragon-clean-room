@@ -14,6 +14,7 @@
 // So cover the picture until all() has ended, or show only what may come piece by piece. Whatever is drawn only once in a
 // while (a sun's shadow, a meter's first reading) has to be drawn again after it. WebGL2 needs KHR_parallel_shader_compile to do this.
 import * as THREE from 'three/webgpu';
+import { castAfter } from '../draw/shade-turns';
 import { did, works } from '../core/works';
 import { letsTextsGo } from './modules';
 import { OnceMore, type Wants } from './once-more';
@@ -24,7 +25,7 @@ type Promises = Promise<unknown>[];
 /** three counts who needs it, and throws a finished shader away with the last one. One more is counted here: what the graphics chip has made once stays for as long as the page, and the next place finds it */
 interface Used { usedTimes: number }
 /** what three asks before it draws a thing */
-interface Pipelines { isReady(item: { object: THREE.Object3D }): boolean }
+interface Pipelines { isReady(item: Wants & { object: THREE.Object3D; camera?: THREE.Camera }): boolean }
 interface Backend { isWebGPUBackend?: boolean; isWebGLBackend?: boolean; parallel?: { COMPLETION_STATUS_KHR: number } | null; get(pipeline: object): { pipeline?: unknown; error?: boolean }; createRenderPipeline(item: unknown, promises: Promises | null): void }
 export interface Ready {
   /** what may be asked for now, and what waits its turn (turns.ts) */ readonly gate: Gate;
@@ -87,14 +88,28 @@ export function inBackground(renderer: THREE.WebGPURenderer): Ready {
   if (parallel) { const r = renderer as unknown as { renderObject?: (o: THREE.Object3D, scene: unknown, camera: unknown, geometry: unknown, m: THREE.Material, ...rest: unknown[]) => void }, draws = r.renderObject; if (draws) r.renderObject = function (o, scene, camera, geometry, m, ...rest) { if (gate.lets(o, m)) draws.call(this, o, scene, camera, geometry, m, ...rest); }; }
   const more = new OnceMore((p) => backend.get(p), (item) => backend.createRenderPipeline(item, null));
   const { _pipelines: lines } = renderer as unknown as { _pipelines?: Pipelines };
-  if (parallel && lines) { const is = lines.isReady; lines.isReady = function (item) { more.drawn(item as unknown as Wants); return !waits(item.object) && is.call(this, item); }; }
+  const linking = new WeakMap<object, Promise<unknown>>();
+  if (parallel && lines) {
+    const is = lines.isReady;
+    lines.isReady = function (item) {
+      more.drawn(item);
+      const ready = !waits(item.object) && is.call(this, item);
+      if (!ready && item.pipeline && item.camera) {
+        const waiting = linking.get(item.pipeline);
+        if (waiting) castAfter(item.camera, waiting);
+      }
+      return ready;
+    };
+  }
   if (parallel) backend.createRenderPipeline = function (item, promises) {
     const mine: Promises = promises ?? []; const from = mine.length;
     was.call(this, item, mine); asked++; works(); const { pipeline: p } = item as { pipeline?: Used & { vertexProgram?: Used; fragmentProgram?: Used } }; for (const x of [p, p?.vertexProgram, p?.fragmentProgram]) if (x) x.usedTimes++;
     const { material, object } = item as { material?: { name?: string; type?: string }; object?: { name?: string } }; const name = `${material?.name || material?.type || '?'} on ${object?.name || '?'}`; names.push(name);
     /* (nobody waits for his shade alone: it is drawn again when all have come) */ const thing = material?.name === 'ShadowMaterial' ? undefined : (item as { object?: THREE.Object3D }).object; if (thing) coming.set(thing, (coming.get(thing) ?? 0) + 1);
-    void Promise.allSettled(mine.slice(from))
-      .then(() => { more.answered(p, name); here++; moved = performance.now(); if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); did('shaders'); });
+    const done = Promise.allSettled(mine.slice(from))
+      .then(() => { if (p) linking.delete(p); more.answered(p, name); here++; moved = performance.now(); if (thing) { const n = coming.get(thing)! - 1; if (n) coming.set(thing, n); else coming.delete(thing); } works(); did('shaders'); });
+    // During the opening firstPictures already refreshes the maps.
+    if (p && mine.length > from && material?.name === 'ShadowMaterial' && gate.mode !== 'first') linking.set(p, done);
   };
   return {
     gate, get asked() { return asked; }, get here() { return here; }, names, failed: more.failed, get missing() { return more.missing; },
