@@ -31,7 +31,7 @@ export function first(o: THREE.Object3D, m: THREE.Material, him: THREE.Object3D 
   const root = top(o);
   // The soles are transparent and positioned in the shader. Their shared quad
   // ranks hundreds of metres from the square even when it is under his feet.
-  if (!root || within(o, him) || m.name === 'crowd, floor shade' || m.name === 'wet footfalls' || m.name === 'harbour, opposite bank') return true;
+  if (!root || within(o, him) || m.name === 'crowd, floor shade' || m.name === 'wet footfalls' || m.name === 'harbour, sky' || m.name === 'harbour, opposite bank') return true;
   // The first view looks through the hanging clothes and the trees. They appeared a second into the walk on a phone.
   if (m.name === 'Dragon Gate, paper carp' || (root.name === 'dragon-gate' && (m.name === 'leaves' || m.name === 'washing'))) return true;
   const lit = !!(m as { isMeshStandardMaterial?: boolean; isMeshStandardNodeMaterial?: boolean }).isMeshStandardNodeMaterial || !!(m as { isMeshStandardMaterial?: boolean }).isMeshStandardMaterial;
@@ -90,7 +90,7 @@ export class Gate {
   /** Is it drawn now? Asked for everything in every picture, before three.js looks at it */
   lets(o: THREE.Object3D, m: THREE.Material): boolean {
     if (this.through.has(o)) return true;
-    if (this.mode !== 'all' && (!this.knows(o, m) || !this.fits(o)) && !(this.mode === 'over' && !top(o)) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
+    if (this.mode !== 'all' && (!this.knows(o, m) || !this.fits(o)) && !(this.mode === 'over' && (m.name === 'harbour, sky' || !top(o))) && !(this.mode === 'first' && first(o, m, this.him(), !!this.personOf(o)))) {
       this.opens();
       const w = this.waiting.get(o), t = performance.now(); if (w) { w.m = m; w.last = this.picture; w.t = t; } else this.waiting.set(o, { m, last: this.picture, t }); return false;
     }

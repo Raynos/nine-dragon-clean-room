@@ -8,7 +8,8 @@ import { common } from '../../src/look/common';
 import * as THREE from 'three/webgpu';
 import { bytesOf } from '../../src/core/base64';
 import { If, normalWorld as faces } from 'three/tsl';
-import { Fn, cameraPosition, dot, exp, float, length, max, min, mix, normalize, output, positionWorld, positionWorldDirection, pow, smoothstep, sqrt, texture3D, vec3, vec4 } from '../../src/look/tsl';
+import { Fn, cameraPosition, dot, exp, float, length, max, min, mix, normalize, output, positionWorld, pow, smoothstep, sqrt, texture3D, vec3, vec4 } from '../../src/look/tsl';
+import { dome } from './dome';
 import { darkPicture, type Dark } from '../../src/look/dark';
 import { inTurns, ShadeInTurns } from '../../src/draw/shade-turns';
 import { softShade } from '../../src/look/light/soft-shade';
@@ -74,6 +75,7 @@ export class Day {
   /** Seconds of simulation time at the wharves. */
   readonly tide = common(0);
   private bank: ReturnType<typeof oppositeBank> | null = null;
+  private dome: ReturnType<typeof dome> | null = null;
 
   private behind(d: N): N { return this.horizon.behind(d, cameraPosition, this.tide); }
   /** TSL: 1 where no sky gets in, 0 in the open */ private shut(open: N): N { return smoothstep(0.02, 0.3, open).oneMinus(); }
@@ -120,15 +122,19 @@ export class Day {
       return this.pools ? all.add(this.pools.falls(positionWorld, normalWorld)) : all;
     })();
     (s as N).colorNode = Fn(() => { const two: N = (texture3D(this.suns, this.where(off)) as N).level(0); return this.sunColour.mul(smoothstep(0.08, 0.7, mix(two.r, two.g, this.which))).mul(mix(1, this.dusk, this.afar)); })();
-    scene.add(all, s, s.target); (scene as N).backgroundNode = Fn(() => this.behind(positionWorldDirection))(); (scene as N).fogNode = Fn(() => this.veil())();
+    scene.add(all, s, s.target); (scene as N).backgroundNode = null; (scene as N).fogNode = Fn(() => this.veil())();
     this.dark = darkPicture(renderer, scene, camera, { phone, shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
+    this.dome = dome(direction => this.behind(direction), renderer.reversedDepthBuffer);
+    this.dark.clear(this.dome.material); scene.add(this.dome);
     this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide); this.dark.clear(this.bank.material); scene.add(this.bank);
     this.set(this.now);
     return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.pools?.follow(feet); this.follow(feet); }, draw: () => { const e = camera.matrixWorld.elements; this.outside.value = outsideOf([e[12]!, e[13]!, e[14]!], this.file); this.dark!.render(); } };
   };
 
   /** the city is left: its pictures and passes go */
-  dispose(): void { this.bank?.removeFromParent(); this.bank?.geometry.dispose(); this.bank?.material.dispose(); this.bank = null; this.pools?.dispose(); this.firelight.dispose(); this.light.dispose(); this.suns.dispose(); this.streets.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
+  dispose(): void {
+    this.dome?.removeFromParent(); this.dome?.geometry.dispose(); this.dome?.material.dispose(); this.dome = null;
+    this.bank?.removeFromParent(); this.bank?.geometry.dispose(); this.bank?.material.dispose(); this.bank = null; this.pools?.dispose(); this.firelight.dispose(); this.light.dispose(); this.suns.dispose(); this.streets.dispose(); this.sun.dispose(); this.dark?.dispose(); this.dark = null; }
 
   set(name: keyof typeof HOURS): void {
     const h = HOURS[name]; this.now = name; const put = (u: N, v: readonly number[]): void => { (u.value as THREE.Color).setRGB(v[0]!, v[1]!, v[2]!); };
