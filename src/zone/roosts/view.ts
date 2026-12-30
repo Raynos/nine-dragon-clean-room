@@ -1,5 +1,7 @@
 import * as THREE from 'three/webgpu';
 import type { Vec } from '../../core/hook';
+import type { Drift } from './drift';
+import { Vanes } from './vanes';
 import { coat } from './down';
 import { Cut } from './feathers';
 import type { Pigeon } from './flight';
@@ -29,17 +31,20 @@ export class LoftView {
   private readonly pos: Float32Array;
   private readonly n: Float32Array;
   private readonly sphere: THREE.Sphere;
-  constructor(private readonly birds: readonly Pigeon[], at: Vec) {
+  private readonly loose?: Vanes;
+  constructor(private readonly birds: readonly Pigeon[], at: Vec, drift?: Drift) {
+    const loose=this.loose=drift ? new Vanes(drift) : undefined;
     this.cuts = birds.map(pattern);
     const g=new THREE.BufferGeometry();
-    const floats=this.cuts.reduce((s,c)=>s+c.pos.length,0);
-    const indices=this.cuts.reduce((s,c)=>s+c.index.length,0);
+    const floats=this.cuts.reduce((s,c)=>s+c.pos.length,loose?.floats ?? 0);
+    const indices=this.cuts.reduce((s,c)=>s+c.index.length,loose?.indices ?? 0);
     this.pos=new Float32Array(floats);
     this.n=new Float32Array(floats);
     const ink=new Uint8Array(floats);
     const idx=new Uint16Array(indices);
     const vane=new Float32Array(floats/3*4);
-    let next=0, f=0;
+    loose?.pattern(vane,ink,idx);
+    let next=loose?.indices ?? 0, f=loose?.floats ?? 0;
     for(const c of this.cuts) {
       vane.set(c.surface,f/3*4);
       for(const i of c.index) idx[next++]=f/3+i;
@@ -59,9 +64,14 @@ export class LoftView {
   }
 
   draw(leadOnly=false): void {
-    let f=0;
-    const {pos,n}=this;
+    const {pos,n,loose}=this;
+    let f=loose?.floats ?? 0;
     this.sphere.makeEmpty();
+    if(loose) {
+      const g=this.mesh.geometry;
+      const start=loose.draw(this.mesh.position,pos,n,this.sphere) ? 0 : loose.indices;
+      g.setDrawRange(start,g.index!.count-start);
+    }
     for(let q=0;q<this.birds.length;q++) {
       const b=this.birds[q]!, cut=this.cuts[q]!;
       const {pitch,yaw,roll,gaze,peck,spread,phase,stroke,size,tuck}=b;

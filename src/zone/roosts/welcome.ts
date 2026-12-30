@@ -1,5 +1,7 @@
 import type { Vec } from '../../core/hook';
 import type { Zone } from '../open';
+import { weather } from '../city/now';
+import { Drift } from './drift';
 import { streetLife } from '../street-life';
 import { ease, Loft, type Disturbance, type Roost } from './flight';
 import { Ring } from './call';
@@ -8,6 +10,11 @@ import { fed, knows, ring } from './ring';
 
 export class Welcome {
   readonly flock: Loft;
+  readonly drift=new Drift();
+  private readonly ground=(p:Vec,d:number):number|null=>{
+    const hit=this.o.fight.phys.cast(p.x,p.y,p.z,0,-1,0,d);
+    return hit ? p.y-hit.t : null;
+  };
   private readonly palm: Palm;
   private readonly ring: Ring;
   private readonly air: Disturbance;
@@ -109,9 +116,14 @@ export class Welcome {
     const first=this.flock.tick(dt,this.air,hand);
     this.ring.tick(dt,lead,this.air);
     if (first) {
+      this.drift.start(first,this.flock.birds);
       if (this.offered) this.stop();
       if (this.o.audio) this.o.audio.play('wings',{pos:first,volume:.31,pitch:.94,spread:1.2});
       else game.sound('wings',first);
+    }
+    if(this.drift.live) {
+      const sky=weather(), wet=sky?.wet ?? sky?.now ?? 0;
+      this.drift.tick(dt,p,this.air.speed,wet && sky?.dry(this.site.at) ? 0 : wet,this.ground);
     }
     if (this.offered) {
       if (lead.aboard) {
@@ -138,7 +150,7 @@ export class Welcome {
   follow(): boolean {
     const lead=this.flock.birds[0]!;
     if (this.offered && lead.aboard) Object.assign(lead.at,this.palm.where());
-    return this.flock.birds.some(b=>b.state!=='rest' || b.spread>0);
+    return this.drift.moving || this.flock.birds.some(b=>b.state!=='rest' || b.spread>0);
   }
   end(): void {
     this.ask('');
