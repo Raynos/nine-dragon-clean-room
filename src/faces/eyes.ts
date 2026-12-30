@@ -44,17 +44,25 @@ function curve(points: [number, number, number][], centre: [number, number, numb
 /** Every lamp that shines on an eye stands in it as a small light, between where he looks and where it would lie on a plain ball, so that it is on the
  *  iris of whoever looks past the lamp as well. It grows with the distance: a true one is less than a pixel wide from three steps away */
 class EyeLight extends THREE.PhysicalLightingModel {
-  constructor(private readonly ahead: N, private readonly round: N, private readonly free: N) { super(true); }
+  constructor(private readonly ahead: N, private readonly round: N, private readonly free: N, private readonly panes: N) { super(true); }
   override direct(data: N, builder: N): void {
     super.direct(data, builder);
     const { lightDirection: L, lightColor, reflectedLight } = data, at = normalize(this.ahead.add(normalize(L.add(positionViewDirection)).mul(.55)));
     const wide = clamp(positionView.z.negate().mul(.022).add(.055), .06, .14), off = acos(clamp(dot(this.round, at), -1, .99999));
     reflectedLight.directSpecular.addAssign(lightColor.mul(smoothstep(wide, wide.mul(.55), off)).mul(smoothstep(.0, .45, dot(this.ahead, L))).mul(this.free).mul(.8));
   }
+  override indirectSpecular(builder: N): void {
+    super.indirectSpecular(builder);
+    // The opening transmits the same light as its surroundings. The
+    // broad reflection changes with the street outside the moving car.
+    const { radiance, irradiance, reflectedLight } = builder.context;
+    const outside = t.min(vec3(.16), radiance.mul(.18).add(irradiance.mul(.05)));
+    reflectedLight.indirectSpecular.addAssign(outside.mul(this.panes));
+  }
 }
 class EyeMaterial extends THREE.MeshPhysicalNodeMaterial {
-  ahead: N = vec3(0, 0, 1); round: N = vec3(0, 0, 1); free: N = float(1);
-  override setupLightingModel(): THREE.PhysicalLightingModel { return new EyeLight(this.ahead, this.round, this.free); }
+  ahead: N = vec3(0, 0, 1); round: N = vec3(0, 0, 1); free: N = float(1); panes: N = float(0);
+  override setupLightingModel(): THREE.PhysicalLightingModel { return new EyeLight(this.ahead, this.round, this.free, this.panes); }
 }
 
 export interface EyeLook { iris?: [number, number, number]; ring?: [number, number, number]; /** sine of elevation to the brim */ brim?: number }
@@ -107,7 +115,10 @@ function material(): THREE.Material {
   // In the car replace the fixed catchlight and most of each point
   // lamp's glint with the filaments actually visible under the brim.
   const ray = reflect(v.negate(), n), brow = turnBack.mul(vec4(ray, 0)).y;
-  m.emissiveNode = front.mul(room.w.mul(.92).oneMinus()).add(ceiling.glint(room, ray, brow, brim)).mul(smoothstep(1.25, 1.05, out)).mul(smoothstep(0, .0012, top.sub(q.y)));
+  const { tubes, windows } = ceiling.glint(room, ray, brow, brim);
+  const clear = smoothstep(1.25, 1.05, out).mul(smoothstep(0, .0012, top.sub(q.y)));
+  m.panes = windows.mul(clear);
+  m.emissiveNode = front.mul(room.w.mul(.92).oneMinus()).add(tubes).mul(clear);
   // under the lids there is nothing to see, and a cheek that rises would let the ball through
   m.maskNode = q.y.greaterThan(bottom.sub(.0009)).and(q.y.lessThan(line(up).add(.0016)));
   return (ofAll = m);

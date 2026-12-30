@@ -1,11 +1,14 @@
 // Build the actual character graph with the same backend as the city.
 // Keep the footprint calculation in the fragment stage, independent of the lens.
+import { readFileSync } from 'node:fs';
 import * as THREE from 'three/webgpu';
 import { expect, it } from 'vitest';
 import { hairMaterial } from '../../src/faces/hair';
+import { Eyes } from '../../src/faces/eyes';
+import type { HeadFile } from '../../src/faces/file';
 import { skinMaterial, teethMaterial } from '../../src/faces/skin';
 
-function compile(material: THREE.Material): { fragment: string; vertex: string } {
+function compile(material: THREE.Material, lit = false): { fragment: string; vertex: string } {
   const canvas = { width: 8, height: 8, style: {}, addEventListener() {}, removeEventListener() {}, getContext: () => null } as unknown as HTMLCanvasElement;
   const renderer = new THREE.WebGPURenderer({ canvas }) as unknown as Record<string, any>;
   renderer.hasFeature = () => true; renderer._bindings = undefined;
@@ -19,9 +22,19 @@ function compile(material: THREE.Material): { fragment: string; vertex: string }
   const b = renderer.backend.createNodeBuilder(actor, renderer);
   b.scene = scene; b.camera = camera; b.material = actor.material; b.context.material = actor.material;
   b.lightsNode = renderer.lighting.getNode(scene, camera);
+  if (lit) b.lightsNode.setLights([new THREE.DirectionalLight()]);
   b.environmentNode = null; b.fogNode = null; b.clippingContext = null; b.build();
   return { fragment: b.fragmentShader as string, vertex: b.vertexShader as string };
 }
+
+it('uses the existing indirect light for all 24 coach panes without a reflection lookup', () => {
+  const file = JSON.parse(readFileSync(new URL('../../src/faces/heads/ho/head.json', import.meta.url), 'utf8')) as HeadFile;
+  const eyes = new Eyes(file, 'close');
+  const ball = eyes.group.children[0] as THREE.Mesh<THREE.BufferGeometry, THREE.Material>;
+  const { fragment } = compile(ball.material, true);
+  expect(fragment).toMatch(/indirectSpecular = .*fixedPanes/);
+  expect(fragment.split('\n').filter(line => line.includes('textureSample') && !line.includes('Roughness'))).toHaveLength(0);
+});
 
 it('filters pores in millimetres per pixel in the shared skin shader without another texture read', () => {
   const material = skinMaterial(), { fragment: code, vertex } = compile(material);

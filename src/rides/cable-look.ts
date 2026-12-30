@@ -27,6 +27,7 @@ import { LAMPS } from '../move/gap';
 import { leans } from './ripples';
 import { seenPast } from './sight';
 import { PaneView, rainOnGlass, REFRACT_RANGE, wetPane } from './wet-window';
+import { panes } from './panes';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -160,7 +161,7 @@ const hoop = (x0: number, y0: number, x1: number, y1: number, r: number, z: numb
 interface Glass { shape: Shape }
 /** A length of wall that looks to +z, from x0 to x1, with its windows: red below, cream above, a rubber seal round each pane. */
 function side(s: Shape, g: Glass, x0: number, x1: number, windows: readonly Hole[], high = roof - 0.3): void {
-  const t = 0.2;
+  const t = panes.depth;
   s.box([x0, -0.02, -t], [x1, 0.72, 0], PAINTS.red, { bevel: 0.015 }); s.box([x0, 0.72, -0.02], [x1, 0.775, 0.025], PAINTS.bright, { bevel: 0.012 });
   wallWith(s, [x0, 0.775, x1, high], windows, PAINTS.cream, t, PAINTS.inside);
   s.quad([x1, 0, -t - 0.004], [x0, 0, -t - 0.004], [x0, 0.95, -t - 0.004], [x1, 0.95, -t - 0.004], PAINTS.inside);
@@ -168,12 +169,14 @@ function side(s: Shape, g: Glass, x0: number, x1: number, windows: readonly Hole
     const line = hoop(a + 0.015, b + 0.015, c - 0.015, d - 0.015, 0.13, 0.005); s.tube([...line, line[0], line[1]], 0.032, PAINTS.rubber, 6);
     // (the corners of the hole are square, those of the seal are not)
     for (const [x, y, p, q] of [[a, b, 1, 1], [c, b, -1, 1], [c, d, -1, -1], [a, d, 1, -1]] as const) { const o: V3 = [x, y, -0.01], u: V3 = [x + p * 0.1, y, -0.01], v: V3 = [x, y + q * 0.1, -0.01]; if (p * q > 0) s.quad(o, u, [x + p * 0.045, y + q * 0.045, -0.01], v, PAINTS.cream); else s.quad(o, v, [x + p * 0.045, y + q * 0.045, -0.01], u, PAINTS.cream); }
-    s.box([a, (b + d) / 2 + 0.28, -0.03], [c, (b + d) / 2 + 0.31, 0.012], PAINTS.rubber); g.shape.quad([a, b, -0.02], [c, b, -0.02], [c, d, -0.02], [a, d, -0.02], PAINTS.lamp);
+    const bar = (b + d) / 2 + panes.bar, z = -panes.inset;
+    s.box([a, bar, -0.03], [c, bar + panes.thickness, 0.012], PAINTS.rubber);
+    g.shape.quad([a, b, z], [c, b, z], [c, d, z], [a, d, z], PAINTS.lamp);
   }
   // rivets in two rows
   for (let x = x0 + 0.1; x < x1; x += 0.34) for (const y of [0.66, high - 0.07]) s.box([x - 0.014, y - 0.014, -0.002], [x + 0.014, y + 0.014, 0.012], PAINTS.bright, { skip: 'z' });
 }
-const row = (from: number, n: number, wide: number, gap: number, y0 = 0.98, y1 = 2.24): Hole[] => Array.from({ length: n }, (_, i) => [from + i * (wide + gap), y0, from + i * (wide + gap) + wide, y1] as const);
+const row = (from: number, n: number, wide: number, gap: number, y0 = panes.sill, y1 = panes.top): Hole[] => Array.from({ length: n }, (_, i) => [from + i * (wide + gap), y0, from + i * (wide + gap) + wide, y1] as const);
 
 /** The hanger over one end: two legs, two cross pieces, plates with bolts, and four wheels on the rope. It looks to +z. */
 function hanger(s: Shape): void {
@@ -238,18 +241,24 @@ export function carShape(o: CableAsk = {}): { steel: Shape; glass: Shape; posts:
   s.sweep([[-0.15, 0.004], [-0.24, 0.004]], round(hx - 0.02, hz - 0.02, 0.42, y), dark, { loop: true, closed: false });
   // walls: two lengths and a door on each side, the ends, and round corners between them
   for (const turn of [90, -90]) s.at([turn > 0 ? hx : -hx, 0, 0], turn, () => glass.at([turn > 0 ? hx : -hx, 0, 0], turn, () => {
-    side(s, g, 1.3, 7.1, row(1.52, 4, 1.18, 0.2)); side(s, g, -7.1, -1.3, row(-7.0 + 0.1, 4, 1.18, 0.2)); s.box([-1.3, roof - 0.42, -0.2], [1.3, roof - 0.3, 0], PAINTS.cream);
+    const { first, last, count, width, gap } = panes.row;
+    side(s, g, 1.3, 7.1, row(first, count, width, gap)); side(s, g, -7.1, -1.3, row(last, count, width, gap)); s.box([-1.3, roof - 0.42, -0.2], [1.3, roof - 0.3, 0], PAINTS.cream);
     for (const e of [-1, 1]) s.box([e * 1.3 - 0.05, 0, -0.21], [e * 1.3 + 0.05, roof - 0.3, 0.03], bright, { bevel: 0.015 });
-    if (o.doors !== 'open') for (const e of [-1, 1]) s.at([0, 0, -0.09], 0, () => glass.at([0, 0, -0.09], 0, () => { const a = e < 0 ? -1.25 : 0.012, b = e < 0 ? -0.012 : 1.25; side(s, g, a, b, [[a + 0.2, 0.98, b - 0.2, 2.24]], roof - 0.42); s.box([e * 0.13 - 0.02, 0.9, 0.01], [e * 0.13 + 0.02, 1.3, 0.07], bright, { bevel: 0.01 }); }));
+    const { from, to, trim, inset } = panes.door;
+    if (o.doors !== 'open') for (const e of [-1, 1]) s.at([0, 0, -inset], 0, () => glass.at([0, 0, -inset], 0, () => {
+      const a = e < 0 ? -to : from, b = e < 0 ? -from : to;
+      side(s, g, a, b, [[a + trim, panes.sill, b - trim, panes.top]], roof - 0.42);
+      s.box([e * 0.13 - 0.02, 0.9, 0.01], [e * 0.13 + 0.02, 1.3, 0.07], bright, { bevel: 0.01 });
+    }));
     s.box([-1.3, -0.1, -0.1], [1.3, -0.02, 0.16], iron, { bevel: 0.02 });
   }));
   for (const turn of [0, 180]) s.at([0, 0, turn ? -hz : hz], turn, () => glass.at([0, 0, turn ? -hz : hz], turn, () => {
     if (turn || !o.boarding) {
-      side(s, g, -2.2, 2.2, row(-2.06, 3, 1.26, .17).filter((_, i) => !turn || i !== 1));
+      side(s, g, -2.2, 2.2, row(panes.rear.from, 3, panes.rear.width, panes.rear.gap).filter((_, i) => !turn || i !== 1));
       return;
     }
-    side(s, g, -2.2, -GATE, row(-2.074, 1, 1.16, 0));
-    side(s, g, GATE, 2.2, row(.914, 1, 1.16, 0));
+    side(s, g, -2.2, -GATE, row(-panes.front.from - panes.front.width, 1, panes.front.width, 0));
+    side(s, g, GATE, 2.2, row(panes.front.from, 1, panes.front.width, 0));
     s.box([-GATE, 2.229, -.2], [GATE, 2.6, .013], PAINTS.cream);
     s.box([-.704, 2.261, .01], [.704, 2.59, .075], PAINTS.rubber, { bevel: .03 });
     s.box([-.84, 2.58, .032], [.84, 2.626, .168], red, { bevel: .012 });

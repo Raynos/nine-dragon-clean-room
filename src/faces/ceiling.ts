@@ -3,6 +3,7 @@
 import { type Matrix4, Vector3, Vector4 } from 'three/webgpu';
 import type { Vec } from '../core/hook';
 import type { CABIN, TUBES } from '../look/kit/car';
+import { panes } from '../rides/panes';
 import { t, type N } from './tsl';
 
 class Ceiling {
@@ -34,7 +35,7 @@ class Ceiling {
   // Fold the hit into one quadrant. The nearest of two line segments
   // there gives all eight, without a lookup or a loop. Filter by the
   // angular width of a pixel and conserve a distant tube's brightness.
-  glint(room: N, localRay: N, brow: N, brim: N): N {
+  glint(room: N, localRay: N, brow: N, brim: N): { tubes: N; windows: N } {
     const shape = t.uniform(this.shape), light = t.uniform(this.light);
     const ray = t.normalize(t.modelWorldMatrix.mul(t.vec4(localRay, 0)).xyz);
     const distance = t.clamp(room.y.negate().div(t.max(.04, ray.y)), .18, 14);
@@ -45,7 +46,33 @@ class Ceiling {
     const width = radius.add(pixel);
     const shine = t.smoothstep(width, width.mul(.18), offset).mul(radius.div(width));
     const open = t.smoothstep(.04, .14, ray.y).mul(t.smoothstep(brim.add(.12), brim.sub(.08), brow));
-    return light.rgb.mul(shine.mul(7.5).mul(room.w).mul(open));
+    const tubes = light.rgb.mul(shine.mul(7.5).mul(room.w).mul(open));
+    const windows = this.panes(room, ray, pixel).mul(room.w);
+    return { tubes, windows };
+  }
+
+  // Project to the first wall in the reflected direction. Four equally
+  // spaced openings either side of the doors, two on each end wall.
+  // The sliding entrance at the stop is excluded from this fixed set.
+  private panes(room: N, ray: N, pixel: N): N {
+    const bounds = t.uniform(this.bounds), { row, door, front, rear, top, sill, bar, thickness } = panes;
+    const sign = t.step(0, ray.xz).mul(2).sub(1), speed = t.max(t.abs(ray.xz), .04);
+    const time = bounds.xz.add(panes.depth - panes.inset).sub(sign.mul(room.xz)).div(speed);
+    const side = t.step(time.x, time.y), d = t.min(time.x, time.y);
+    const z = room.z.add(d.mul(ray.z)).mul(sign.x.negate()), x = t.abs(room.x.add(d.mul(ray.x)));
+    const pitch = row.width + row.gap;
+    const from = z.sub(t.mix(row.last, row.first, t.step(0, z))).sub(row.width / 2);
+    const nearest = t.clamp(t.floor(from.div(pitch).add(.5)), 0, row.count - 1);
+    const seats = t.abs(from.sub(nearest.mul(pitch))).sub(row.width / 2);
+    const leaf = t.abs(t.abs(z).sub((door.to + door.from) / 2)).sub((door.to - door.from) / 2 - door.trim);
+    const into = t.step(0, ray.z), centre = t.mix(-rear.from - rear.width / 2, front.from + front.width / 2, into);
+    const end = t.abs(x.sub(centre)).sub(t.mix(rear.width / 2, front.width / 2, into));
+    const edge = t.mix(end, t.min(seats, leaf), side);
+    const height = room.y.add(bounds.y).add(d.mul(ray.y)).sub((top + sill) / 2);
+    const blur = t.clamp(pixel.mul(d), .025, .45);
+    const frame = t.max(edge, t.abs(height).sub((top - sill) / 2));
+    const rail = t.smoothstep(blur, 0, t.abs(height.sub(bar + thickness / 2))).mul(t.min(1, t.float(thickness).div(blur)));
+    return t.smoothstep(blur, blur.negate(), frame).mul(rail.oneMinus()).toVar('fixedPanes');
   }
 }
 

@@ -2,12 +2,39 @@ import { Matrix4, Vector4 } from 'three/webgpu';
 import { expect, it, vi } from 'vitest';
 import { ceiling } from '../../src/faces/ceiling';
 import { CABIN, cabin, TUBES } from '../../src/look/kit/car';
+import { carShape } from '../../src/rides/cable-look';
+import { panes } from '../../src/rides/panes';
+import { CABLE_CAR } from '../../src/move/cars';
 import { reaches } from '../../src/look/light/round';
 import { Shape } from '../../src/look/parts/shape';
 import { Lent, type Lends } from '../../src/zone/city/lent';
 import { SPARE } from '../../src/zone/city/indoors';
 import * as city from '../../src/zone/city/now';
 import { Tubes } from '../../src/one/tubes';
+
+it('places every fixed window at the same level and spacing in the coach and in the eye', () => {
+  const glass = carShape({ boarding: true }).glass.build();
+  const p = glass.getAttribute('position');
+  expect(p.count).toBe(24 * 4);
+  const front = [], ends = [];
+  for (let i = 0; i < p.count; i += 4) {
+    const x = (p.getX(i) + p.getX(i + 2)) / 2, z = (p.getZ(i) + p.getZ(i + 2)) / 2;
+    expect(p.getY(i)).toBeCloseTo(panes.sill);
+    expect(p.getY(i + 2)).toBeCloseTo(panes.top);
+    if (Math.abs(x) < 2.3) {
+      expect(Math.abs(z)).toBeCloseTo(CABLE_CAR.hz - panes.inset);
+      ends.push([Math.sign(z), Number(Math.abs(x).toFixed(3))]);
+    } else {
+      const door = Math.abs(z) < 1.3;
+      expect(Math.abs(x)).toBeCloseTo(CABLE_CAR.hx - panes.inset - (door ? .09 : 0));
+      front.push(Number((-z * Math.sign(x)).toFixed(3)));
+    }
+  }
+  expect(ends).toEqual([[1, 1.494], [1, 1.494], [-1, 1.43], [-1, 1.43]]);
+  const side = [-6.31, -4.93, -3.55, -2.17, -.631, .631, 2.11, 3.49, 4.87, 6.25];
+  expect(front.sort()).toEqual([...side, ...side].sort());
+  glass.dispose();
+});
 
 it('sees the eight tubes in the same places from a seat through the ride, never from the roof or platform', () => {
   const tubes = new Tubes(), car = { x: -8.9, y: 249, z: 66.4 }, feet = { x: .4, y: .03, z: 3.4 };
