@@ -145,17 +145,21 @@ function paintedSign(s: Shape, q: Hung, prints: StreetPrint[]): void {
 }
 
 const windowIn = (s: Shape, o: Opening): void => {
-  const trim: Paint = { scan: 'metal-flaking', tint: o.frame, wet: .8, grime: .7 }, z = o.z - (o.z ? 0 : .13); s.pane({ at: [o.x, o.y, z + .01], wide: o.w, tall: o.h, room: o.room, lit: o.lit, colour: o.colour });
+  // The street's outer skin can sit just 30 mm off a solid wall.
+  // A deep reveal buries the glass in the house. Leave 18 mm of air
+  // at the back and let the steel sections project over the sill.
+  const trim: Paint = { scan: 'metal-flaking', tint: o.frame, wet: .8, grime: .7 }, z = o.z || -.022;
+  s.pane({ at: [o.x, o.y, z + .01], wide: o.w, tall: o.h, room: o.room, lit: o.lit, colour: o.colour });
   if (o.grille) {
     const bars = Math.ceil(o.w / .145), y = o.y + Math.min(o.h * .72, .96);
     for (let i = 1; i < bars; i++) {
       const x = o.x + o.w * i / bars;
-      s.tube([[x, o.y, -.022], [x, o.y + o.h, -.022]], .009, IRON, 5);
+      s.tube([[x, o.y, .055], [x, o.y + o.h, .055]], .009, IRON, 5);
     }
     for (const rail of [o.y + .12, y]) {
-      s.box([o.x - .065, rail - .019, -.035], [o.x + o.w + .065, rail + .019, .035], trim);
+      s.box([o.x - .065, rail - .019, -.005], [o.x + o.w + .065, rail + .019, .069], trim);
       for (const x of [o.x - .036, o.x + o.w + .036])
-        s.tube([[x, rail, .035], [x, rail, .043]], .011, IRON, 6, true);
+        s.tube([[x, rail, .069], [x, rail, .077]], .011, IRON, 6, true);
     }
   }
   // head and shoulders, dark against the room
