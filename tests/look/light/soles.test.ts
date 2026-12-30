@@ -50,6 +50,30 @@ describe('soles', () => {
     expect(cast.dx).toBeCloseTo(1); expect(cast.length).toBeGreaterThan(1); expect(cast.dark).toBeGreaterThan(.2);
     expect(draw(.3)).toEqual([]);
   });
+  it('separates the moving legs and fades the broad contact through the airborne part of a stride', () => {
+    const scene = new THREE.Scene(), body = person(), s = floor();
+    const joint = (name: string, x: number, y: number) => {
+      const j = new THREE.Bone(); j.name = name; j.position.set(x, y, 0); body.add(j); return j;
+    };
+    const foot = body.getObjectByName('LeftFoot')!; foot.name = 'footL';
+    body.getObjectByName('RightFoot')!.name = 'footR';
+    joint('shinL', -.12, .48); joint('shinR', .12, .48); joint('hips', 0, .9); joint('head', 0, 1.55);
+    scene.add(body); body.position.y = 2; s.on(body);
+    underLamps(scene, { onFloor(_x, _y, _z, light) { light(2, 4, 0, 1.8); } });
+    const draw = () => {
+      scene.updateMatrixWorld(true); s.frame(scene, EYE);
+      const g = s.mesh.geometry as THREE.InstancedBufferGeometry, p = g.getAttribute('iHow'), a = g.getAttribute('iAt');
+      const all = drawn(s).map((d, i) => ({ ...d, x: a.getX(i), len: p.getZ(i), width: p.getW(i) }));
+      return { broad: all.find(p => p.len < -.6)!.dark, legs: all.filter(p => p.len > 0 && p.width < .6) };
+    };
+    const a = draw();
+    expect(a.broad).toBeLessThan(.45); expect(a.legs.length).toBeGreaterThanOrEqual(2);
+    foot.position.x -= .27;
+    const b = draw();
+    expect(Math.min(...b.legs.map(q => q.x))).toBeLessThan(Math.min(...a.legs.map(q => q.x)) - .2);
+    body.position.y += .15;
+    expect(draw().broad).toBeLessThan(a.broad * .6);
+  });
   it('lays one round each foot where they stand on two steps, each on its own', () => {
     const steps = new Soles({ ray: (x, y, _z, _dx, _dy, _dz, far) => Math.min(far, y - (x < 0 ? 2 : 1.83)), inside: () => false }), all = stand(steps, 2);
     // (this body holds both feet level: the lower one hangs 17 cm over its step, and has only the soft one, fainter)

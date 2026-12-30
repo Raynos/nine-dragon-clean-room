@@ -11,8 +11,8 @@ const ROUND = 0.35;
 const LONG = 2.6, LOW = 2;
 const STRIDE = 8;
 interface Lamp { x: number; y: number; z: number; power: number; reach: number }
-interface Cast { dx: number; dz: number; long: number; dark: number }
-const pair = (): Cast[] => [{ dx: 0, dz: 1, long: .5, dark: 0 }, { dx: 0, dz: 1, long: .5, dark: 0 }];
+interface Cast { dx: number; dz: number; long: number; dark: number; flat: number; h: number }
+const pair = (): Cast[] => Array.from({ length: 2 }, () => ({ dx: 0, dz: 1, long: .5, dark: 0, flat: 1, h: 3 }));
 type Grid = Pick<Near, 'onFloor'>;
 const lamps = new WeakMap<THREE.Object3D, Grid>();
 /** Bound to this space only. The riders of a car, in their own coordinates, see their own lights. */
@@ -29,10 +29,10 @@ export class FloorShade {
     this.geo.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, 0.5, 0, 1, -0.5, 0, 1], 3)); this.geo.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); this.geo.setIndex([0, 2, 1, 0, 3, 2]);
     this.geo.setAttribute('iAt', new THREE.InterleavedBufferAttribute(this.buf, 4, 0)); this.geo.setAttribute('iHow', new THREE.InterleavedBufferAttribute(this.buf, 4, 4)); this.geo.instanceCount = 0;
     /* eslint-disable @typescript-eslint/no-explicit-any */
-    const m = (this.material = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false })), at: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), p: any = attribute('position', 'vec3'), long: any = how.z.abs(), blob: any = float(1).sub(smoothstep(-0.01, 0.01, how.z)), wide: any = mix(float(0.95), how.w, blob);
+    const m = (this.material = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false })), at: any = attribute('iAt', 'vec4'), how: any = attribute('iHow', 'vec4'), p: any = attribute('position', 'vec3'), long: any = how.z.abs(), blob: any = float(1).sub(smoothstep(-0.01, 0.01, how.z));
     m.name = 'crowd, floor shade';
     // iAt: x, y, z, how dark. iHow: which way (x, z), how long, or less than 0 for the dark place under them
-    const a: any = p.x.mul(wide), b: any = p.z.mul(long.add(0.3)).sub(mix(float(0.15), long.mul(0.5).add(0.15), blob));
+    const a: any = p.x.mul(how.w), b: any = p.z.mul(long.add(0.3)).sub(mix(float(0.15), long.mul(0.5).add(0.15), blob));
     m.positionNode = (vec3 as any)(at.x.add(how.y.mul(a)).add(how.x.mul(b)), at.y, at.z.sub(how.x.mul(a)).add(how.y.mul(b)));
     const u: any = uv().x.sub(0.5).abs().mul(2), v: any = uv().y, far: any = v.mul(long.toVarying());
     // two legs at first, then a body, softer and fainter the farther it falls
@@ -59,15 +59,16 @@ export class FloorShade {
       for (const [key, k] of this.kept) if (this.frame - k.at > 90) this.kept.delete(key);
     }
   }
+  get inCity(): boolean { return !!this.grid; }
   /** somebody `tall`, standing there, `far` from the lens */
   add(key: string, x: number, y: number, z: number, tall: number, far: number): void {
-    this.put(x, y, z, 0, 1, -0.5, 0.62 * Math.min(1, Math.max(0, (60 - far) / 30)));
-    this.cast(key, x, y, z, tall, far, (dx, dz, long, dark) => this.put(x, y, z, dx, dz, long, dark));
+    this.put(x, y, z, 0, 1, -0.5, (this.grid ? .36 : .62) * Math.min(1, Math.max(0, (60 - far) / 30)));
+    this.cast(key, x, y, z, tall, far, (dx, dz, long, dark) => this.put(x, y, z, dx, dz, long, dark, .95));
   }
   /** Near the lens, sample every picture. Fade between lamps instead of sweeping a
    * shadow round the body when the nearest two exchange places. */
   cast(key: string | number, x: number, y: number, z: number, tall: number, far: number,
-    lay: (dx: number, dz: number, long: number, dark: number) => void): void {
+    lay: (dx: number, dz: number, long: number, dark: number, flat: number, height: number) => void): void {
     if (far >= 34 || (!this.grid && !this.lamps.length)) return;
     let k = this.kept.get(key);
     if (!k) this.kept.set(key, (k = { at: 0, now: pair(), to: pair() }));
@@ -87,9 +88,10 @@ export class FloorShade {
       if (!t.dark) c.dark *= .75;
       else if (c.dx * t.dx + c.dz * t.dz > .6) {
         c.dx += (t.dx - c.dx) * turn; c.dz += (t.dz - c.dz) * turn;
+        c.flat += (t.flat - c.flat) * turn; c.h += (t.h - c.h) * turn;
         c.long += (t.long - c.long) * turn; c.dark += (t.dark - c.dark) * .25;
       } else if ((c.dark *= .65) < .02) Object.assign(c, t, { dark: .02 });
-      if (c.dark > .03) lay(c.dx, c.dz, c.long, c.dark * Math.min(1, (34 - far) / 10));
+      if (c.dark > .03) lay(c.dx, c.dz, c.long, c.dark * Math.min(1, (34 - far) / 10), c.flat, c.h);
     }
   }
   /** one sole, so high over the floor (m): the dark line that says it stands there, gone as it lifts */
@@ -102,7 +104,7 @@ export class FloorShade {
     if (e <= b.dark || h < .7) return;
     const flat = Math.sqrt(dx * dx + dz * dz);
     if (flat < .04) return;
-    b.dx = dx / flat; b.dz = dz / flat; b.dark = e;
+    b.dx = dx / flat; b.dz = dz / flat; b.dark = e; b.flat = flat; b.h = h;
     b.long = h > this.tall ? Math.min(LONG, flat * this.tall / (h - this.tall)) : LONG;
     if (e > a.dark) { this.picks[0] = b; this.picks[1] = a; }
   };
@@ -119,8 +121,9 @@ export class FloorShade {
   /** A negative length marks the diffuse contact at the foot itself. */
   put(x: number, y: number, z: number, dx: number, dz: number, long: number, dark: number, wide = 1): void {
     if (this.n >= this.most || dark <= 0) return;
-    const l = Math.hypot(dx, dz) || 1;
-    this.data.set([x, y + 0.012, z, dark, dx / l, dz / l, long, wide], this.n++ * STRIDE);
+    const l = Math.hypot(dx, dz) || 1, i = this.n++ * STRIDE, data = this.data;
+    data[i] = x; data[i + 1] = y + .012; data[i + 2] = z; data[i + 3] = dark;
+    data[i + 4] = dx / l; data[i + 5] = dz / l; data[i + 6] = long; data[i + 7] = wide;
   }
   end(): void { this.geo.instanceCount = this.n; this.mesh.visible = this.n > 0; if (this.n) { this.buf.clearUpdateRanges(); this.buf.addUpdateRange(0, this.n * STRIDE); this.buf.needsUpdate = true; } }
 }
