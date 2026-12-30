@@ -214,10 +214,10 @@ class Sail implements KitePose {
     }
     this.at.copy(this.foot).addScaledVector(this.up,LOOP*this.size);
   }
-  place(h: KiteHand, draw: boolean): void {
+  place(h: KiteHand, draw: boolean, rib?: Vec): void {
     // The tassel catches where the two met, then slides out towards a
     // rib. A solved pose may refine that point, never determine a catch.
-    const posed = draw && h.crown && h.axis && (h.st === 'glide' || h.grounded);
+    const posed = draw && h.crown && h.axis;
     const open = clamp(h.open,0,1), move = smooth(.015,.506,this.age);
     const mast = posed ? h.axis! : UP;
     if (posed) this.knot.copy(h.crown!);
@@ -232,6 +232,7 @@ class Sail implements KitePose {
     const drop = RIB.drop*(r/RIB.radius)**1.9, turn = (1-open)*RIB.fold;
     this.knot.addScaledVector(this.bend,r*cos(turn)-drop*sin(turn))
       .addScaledVector(mast,-r*sin(turn)-drop*cos(turn));
+    if (rib) this.knot.lerp(rib,move);
     this.tether();
   }
 }
@@ -273,7 +274,7 @@ export class KiteFlight {
     }
     return found;
   }
-  seat(hero: KiteHand): void {
-    for (const p of this.pair) if (p.held) p.place(hero,true);
+  seat(hero: KiteHand, rib?: Vec): void {
+    for (const p of this.pair) if (p.held) p.place(hero,true,rib);
   }
 }

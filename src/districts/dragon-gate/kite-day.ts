@@ -12,6 +12,8 @@ export class KiteDay {
   readonly pair = this.flight.pair;
   private readonly crown = new Vector3();
   private readonly axis = new Vector3();
+  private readonly tip = new Vector3();
+  private rib = -1;
   private readonly hand: KiteHand;
   private previous?: Keeper;
   private complete = false;
@@ -22,6 +24,7 @@ export class KiteDay {
   }
 
   begin(): string | undefined {
+    this.rib = -1;
     const shop = keeperIn(this.game.scene);
     const red = !!shop?.available('red'), jade = !!shop?.available('jade');
     this.flight.begin(red, jade);
@@ -57,6 +60,28 @@ export class KiteDay {
     if (canopy?.visible) {
       h.crown = canopy.localToWorld(this.crown.set(0,.84,0));
       h.axis = this.axis.setFromMatrixColumn(canopy.matrixWorld,1).normalize();
+      const tips = canopy.frame?.layout.tips;
+      if (tips?.length) {
+        // The fixed step knows when the wind stops lifting. The
+        // animated ribs need a little longer to finish closing.
+        h.open = this.game.him.anim.umbrella;
+        // Once the knot has slid out to a tip it stays on that same
+        // moving vertex through gusts, the dive and the handoff.
+        const cloth = canopy.geometry.getAttribute('position');
+        if (this.rib < 0) {
+          const side = this.pair[0].held ? -1 : 1, angle = h.facing + side*.18;
+          const x = -side*Math.cos(angle), z = side*Math.sin(angle);
+          let best = -Infinity;
+          for (const i of tips) {
+            const p = this.tip.fromBufferAttribute(cloth,i).applyMatrix4(canopy.matrixWorld);
+            const dot = p.x*x + p.z*z;
+            if (dot > best) { best = dot; this.rib = i; }
+          }
+        }
+        this.tip.fromBufferAttribute(cloth,this.rib).applyMatrix4(canopy.matrixWorld);
+        this.flight.seat(h,this.tip);
+        return;
+      }
     } else h.crown = h.axis = undefined;
     this.flight.seat(h);
   }
