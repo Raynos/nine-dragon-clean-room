@@ -225,9 +225,9 @@ export class OneGame implements PlayedGame {
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all';
     // Read the left forearm after the pose is solved, in the same interpolated world as the car.
-    if (hero.zip) this.launcher.setFromMatrixPosition(this.him.sockets.hook.matrixWorld);
+    if (hero.zip || hero.st === 'vault') this.launcher.setFromMatrixPosition(this.him.sockets.hook.matrixWorld);
     this.sight.update(dt, hero, cam, c.aspect, this.launcher, near);
-    this.sounds.update(dt, { eye: c.position, look: lens.look }, own || given ? null : this.him.anim.feet); this.parts.draw?.(dt, k, this); this.view.draw(dt);
+    this.sounds.update(dt, { eye: c.position, look: lens.look }, own || given ? null : this.him.anim.feet, hero.zip || hero.st === 'vault' ? this.launcher : undefined); this.parts.draw?.(dt, k, this); this.view.draw(dt);
   }
   /** While the place is still covered: the men who stand there already get their heads and faces from the workers, as those get who come later. Made in the middle of a picture, twelve of them kept the page still for 1.5 s */
   private early = true; private drawnEarly = 0; private readonly heads = new WeakMap<Foe, Parts | undefined>();

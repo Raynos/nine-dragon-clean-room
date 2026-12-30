@@ -2,6 +2,7 @@
 // The shared page makes one by itself (page/engine.ts); a page that draws him in a fight (yard/bodies.ts) makes its own. Whoever
 // wants none says why (tests/audio/heard.test.ts reads every page).
 import { BodySounds, type Footfall, type FootPlants, type Moves } from './body-sounds';
+import type { Vec3 } from './types';
 import { AudioEngine, listenToPage, wantsSilence } from './engine';
 
 /** where the picture is taken from (actors/camera.ts) */
@@ -25,9 +26,9 @@ export class HisSounds<A extends Heard = AudioEngine> {
     return new HisSounds(hero, audio);
   }
   /** once a frame, after the lens has moved */
-  update(dt: number, { eye, look }: Ear, feet?: FootPlants | null): void {
+  update(dt: number, { eye, look }: Ear, feet?: FootPlants | null, wrist?: Vec3): void {
     this.audio.setListener(eye, { x: -Math.sin(look.yaw), y: 0, z: -Math.cos(look.yaw) });
-    this.body.update(dt, feet, this.contact);
+    this.body.update(dt, feet, this.contact, wrist);
     this.audio.update(dt);
   }
 }

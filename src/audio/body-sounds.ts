@@ -1,6 +1,7 @@
 // Read the same feet the player sees after the animator solves its last pose.
 // A movement test without a rig and a run up a wall still use distance.
 import type { MoveState } from '../actors/mover';
+import { M } from '../metrics';
 import { clamp, lerp } from '../core/rng';
 import type { LoopId, PlayOpts, SfxId, Vec3 } from './types';
 import { Effort } from './effort';
@@ -10,6 +11,7 @@ export interface Moves {
   readonly vel: Vec3; readonly pos: Vec3; readonly facing?: number;
   /** Carried mass as a fraction of capacity. */
   readonly heavy?: number;
+  readonly zip?: { readonly a: Vec3; readonly t: number } | null;
   readonly place?: { readonly phys: Under };
 }
 export interface Under { below(x: number, y: number, z: number, max: number): { t: number; floor?: Ground } | null }
@@ -34,6 +36,7 @@ const HARD = 4;
 
 export class BodySounds {
   private left = 0; private was: MoveState = 'move'; private down = true; private top: number; private wind = 0;
+  private taut = false;
   private planted = 3; private settle = 0;
   private readonly last: Vec3;
   private readonly effort: Effort;
@@ -68,9 +71,33 @@ export class BodySounds {
     if (!landing) this.effort.stride(h, speed);
   }
 
+  /** The hook, its bite across the gap and the reel on this arm are three
+   * different sources. An interrupted throw never gets the last two. */
+  private cable(wrist?: Vec3): void {
+    const { hero: h, out } = this;
+    if (h.st !== 'zip') {
+      if (this.taut) out.play('grapple_release', { pos: wrist, volume: .72, pitch: .91 });
+      this.taut = false;
+      return;
+    }
+    if (this.was !== 'zip') {
+      out.play('grapple_fire', { pos: wrist });
+      if (!h.zip) { // a simulation reporting only movement modes
+        out.play('grapple_hit', { delay: M.grappleWindup });
+        out.play('grapple_zip', { delay: M.grappleWindup + .06, volume: .8 });
+      }
+    }
+    if (this.taut || !h.zip || h.zip.t < M.grappleWindup) return;
+    this.taut = true;
+    const { x, y, z } = h.zip.a, from = wrist ?? h.pos;
+    const distance = Math.hypot(x - from.x, y - from.y, z - from.z);
+    out.play('grapple_hit', { pos: { x, y, z }, delay: distance / 343, volume: 1.35 });
+    out.play('grapple_zip', { pos: wrist, delay: .012, volume: .92, pitch: 1.1 - .21 * clamp(distance / M.grappleRange, 0, 1) });
+  }
+
   /** Omit feet on a simulation with no rig. Pass null while a film owns the pose. */
-  update(dt: number, feet?: FootPlants | null, onStep?: (event: Footfall) => void): void {
-    const { hero: h, out } = this, load = h.heavy ?? 0, pace = Math.hypot(h.vel.x, h.vel.z), falls = !h.grounded && (h.st === 'move' || h.st === 'dive' || h.st === 'stun' || h.st === 'airdash');
+  update(dt: number, feet?: FootPlants | null, onStep?: (event: Footfall) => void, wrist?: Vec3): void {
+    const { hero: h, out } = this, load = h.heavy ?? 0, pace = Math.hypot(h.vel.x, h.vel.z), falls = !h.grounded && (h.st === 'move' || h.st === 'dive' || h.st === 'stun' || h.st === 'airdash' || h.st === 'vault');
     const mask = feet ? (feet.L.planted ? 1 : 0) | (feet.R.planted ? 2 : 0) : 3;
     const changed = mask & ~this.planted;
     this.planted = mask;
@@ -79,8 +106,9 @@ export class BodySounds {
     if (cut) { this.top = h.pos.y; this.down = h.grounded; this.settle = 0; this.effort.reset(h); }
     const push = (!h.grounded && this.down && h.st === 'move' && h.vel.y > 3) ||
       (this.was !== h.st && (h.st === 'dodge' || h.st === 'airdash' || h.st === 'vault' || h.st === 'mantle'));
+    const hauled = this.was === 'vault';
+    if (cut) this.taut = false; else this.cable(wrist);
     if (h.st !== this.was) {
-      if (h.st === 'zip') { out.play('grapple_fire'); out.play('grapple_hit', { delay: 0.12 }); out.play('grapple_zip', { delay: 0.18, volume: 0.8 }); }
       if (h.st === 'glide') out.play('umbrella_open');
       if (this.was === 'glide') out.play('umbrella_close', { volume: 0.7 });
       this.was = h.st;
@@ -91,7 +119,7 @@ export class BodySounds {
     if (falls) this.top = Math.max(this.top, h.pos.y);
     else {
       const drop = this.top - h.pos.y;
-      if (h.grounded && !this.down && drop > .4) {
+      if (h.grounded && !this.down && drop > (hauled ? .16 : .4)) {
         landing = drop;
         const hard = drop > HARD || load > .2;
         out.play(hard ? 'land_heavy' : 'land', { volume: drop > HARD ? 1 : Math.min(1, .5 + .12 * drop + .4 * load) });
@@ -108,7 +136,8 @@ export class BodySounds {
       this.left -= pace * dt;
       if (this.left <= 0) { this.left = h.st === 'wallrun' ? 1.3 : lerp(1.1, 2.1, clamp(pace / 9, 0, 1)); out.play(`step_${h.st === 'wallrun' ? 'stone' : underfoot(h, this.rains)}`, { volume: h.st === 'wallrun' ? 0.9 : 0.5 + 0.5 * load, pitch: 1 - 0.22 * load }); }
     }
-    this.wind += ((falls ? clamp(-h.vel.y / 45, 0, 0.6) : 0) - this.wind) * (1 - Math.exp(-4 * dt));
+    const rush = this.taut ? .48 * clamp(Math.hypot(pace, h.vel.y) / M.topSpeed, 0, 1) : falls ? clamp(-h.vel.y / 45, 0, .6) : 0;
+    this.wind += (rush - this.wind) * (1 - Math.exp(-(this.taut ? 8 : 4) * dt));
     out.loop('wind', this.wind, 1 + 0.5 * this.wind); out.loop('glide', h.st === 'glide' ? 0.5 : 0);
   }
 }
