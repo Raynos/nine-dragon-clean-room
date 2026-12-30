@@ -5,6 +5,7 @@ import { t, type N } from './tsl';
 import type { Head } from './file';
 import { FaceMaterial, once, own, Pictures, shadowMoves } from './own';
 import { festival } from './festival';
+import { folds, raised } from './strain';
 
 const { abs, attribute, clamp, diffuseColor, dot, float, floor, fract, length, max, mix, mx_noise_float, normalMap, normalView, normalViewGeometry, normalize, positionGeometry, positionViewDirection, pow, sin, sign, smoothstep, step, vec2, vec3, uniform, PI } = t;
 
@@ -62,7 +63,8 @@ function makeSkin(clay: boolean): THREE.Material {
   // The colour and oil must agree or the highlights still crawl as we move.
   const mm = max(length(t.dFdx(p)), length(t.dFdy(p))).toVar('skinFootprint');
   const pores = smoothstep(.16, .72, mm).oneMinus(), specks = smoothstep(.45, 1.8, mm).oneMinus(), veins = smoothstep(1.2, 4.8, mm).oneMinus();
-  const small = mx_noise_float(p.mul(vec3(1.7, 1.5, 1.7))).mul(pores), next = mx_noise_float(p.mul(.62).add(4)).mul(specks), vessels = mx_noise_float(p.mul(.24).add(17));
+  const grain1 = mx_noise_float(p.mul(vec3(1.7, 1.5, 1.7))), grain2 = mx_noise_float(p.mul(.62).add(4));
+  const small = grain1.mul(pores), next = grain2.mul(specks), vessels = mx_noise_float(p.mul(.24).add(17));
   colour = colour.mul(small.mul(.11).add(next.mul(.09)).mul(grain).add(1)).mul(mix(vec3(1), vec3(1.05, .94, .92), smoothstep(-.25, .55, vessels).mul(grain).mul(veins)));
   const coarse = small.mul(.10).add(next.mul(.07)).add(.07).mul(grain); m.less = grain.mul(.5).oneMinus();
   const grime = smoothstep(.05, .75, mx_noise_float(p.mul(vec3(.05, .032, .05)).add(9)).mul(.55).add(mx_noise_float(p.mul(.21)).mul(.3)).add(float(1).sub(open).mul(.8))).mul(today.dirt);
@@ -78,6 +80,11 @@ function makeSkin(clay: boolean): THREE.Material {
     const off = p.sub(c).div(vec3(17, 10, 30)), on = smoothstep(1, .55, length(vec3(off.x, off.y.sub(.1), off.z.sub(.5).mul(.6)))).mul(i ? shut.y : shut.x);
     colour = mix(colour, painted.level(soft).rgb.mul(vec3(.80, .70, .66)).mul(blotch.mul(.12).add(1)), on.mul(.82));
   }
+  const skin = folds(p, eyes, shut, seam, at3(h => h.lips['under nose']), blotch, today.tired);
+  // Compression gathers colour and breaks up the wet reflection. A small
+  // ribbon of oil remains on the projecting rim either side of the fold.
+  const pocket = skin.pocket.mul(veins), oil = skin.oil.mul(veins);
+  colour = colour.mul(mix(vec3(1), vec3(.92, .83, .81), pocket));
   // Under the straw hat only loose locks are separate geometry. The
   // swept roots meet the same hairline on the 2k and 20k heads. Anchor
   // the comb in millimetres so it also crosses the scalp's UV seam.
@@ -103,15 +110,17 @@ function makeSkin(clay: boolean): THREE.Material {
   const pearl = mix(.4, smoothstep(.52, .60, mx_noise_float(p.mul(vec3(.9, .55, .9))).mul(.5).add(.5)), specks);
   // The missing normal variation spreads the specular lobe at a distance.
   const spread = specks.oneMinus().mul(.035);
-  m.roughnessNode = max(crown.mul(.79), clamp(fine.b.add(coarse).add(spread).sub(today.wet.mul(.10)).add(grime.mul(.12)).sub(damp.mul(.12)).sub(max(brow, ridge).mul(.07)).add(cool.mul(.05)).sub(drop.mul(.5)), .08, 1));
+  m.roughnessNode = max(crown.mul(.79), clamp(fine.b.add(coarse).add(spread).add(pocket.mul(.085)).sub(oil.mul(.13)).sub(today.wet.mul(.10)).add(grime.mul(.12)).sub(damp.mul(.12)).sub(max(brow, ridge).mul(.07)).add(cool.mul(.05)).sub(drop.mul(.5)), .08, 1));
   m.metalness = 0; m.ior = 1.4;
   const slope = fine.rg.sub(.5).div(.7).mul(mix(.72, 1, specks)).mul(drop.oneMinus()).sub(away.div(big).mul(drop).mul(.75).mul(vec2(1, -1)));
-  m.normalNode = normalMap(vec3(slope.negate(), 1).mul(.5).add(.5));
+  const fineNormal = normalMap(vec3(slope.negate(), 1).mul(.5).add(.5));
+  const poreHeight = grain1.mul(.016).add(grain2.mul(.021)).mul(grain.mul(.64).add(.36)).toVar('skinPores');
+  m.normalNode = raised(fineNormal, skin.height, veins, poreHeight, pores.mul(drop.oneMinus()).mul(hairy.oneMinus()));
   // A smaller patch of sky reaches the brow than the jaw. Keep the
   // direct sun and the strip admitted by a cut in the rim independent.
   const shade = max(open, .08).mul(under.mul(.48).oneMinus()).mul(crown.mul(.87).oneMinus());
   m.specularIntensityNode = shade.mul(hairy.mul(.55).oneMinus());
-  m.clearcoatNode = today.wet.mul(mix(.45, 1, pearl)).add(damp.mul(.8)).add(drop).mul(smoothstep(.62, .34, fine.b)).mul(shade).mul(hairy.mul(.8).oneMinus());
+  m.clearcoatNode = today.wet.mul(mix(.45, 1, pearl)).add(damp.mul(.8)).add(drop).add(oil.mul(.32)).mul(smoothstep(.62, .34, fine.b)).mul(shade).mul(hairy.mul(.8).oneMinus());
   m.clearcoatRoughnessNode = mix(mix(.26, .17, damp).add(spread), .05, drop);
   m.aoNode = pow(shade, 1.15).mul(roots.mul(.47).oneMinus());
   // light comes through the ears alone. The mask also calls lids, lips and cheeks thin, since the hollows of the eyes and the mouth

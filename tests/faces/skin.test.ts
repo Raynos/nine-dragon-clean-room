@@ -44,6 +44,10 @@ it('uses the existing indirect light for all 24 coach panes without a reflection
 it('filters pores in millimetres per pixel in the shared skin shader without another texture read', () => {
   const material = skinMaterial(), { fragment: code, vertex } = compile(material);
   expect(code.includes('skinFootprint')).toBe(true);
+  expect(code).toMatch(/dpdx\(\s*skinFolds/);
+  expect(code).toMatch(/dpdy\(\s*skinFolds/);
+  expect(code).toMatch(/dpdx\(\s*skinPores/);
+  expect(vertex.includes('skinFolds')).toBe(false);
   expect(vertex.includes('skinFootprint')).toBe(false);
   expect(code.match(/textureSample\w*\(/g)?.length).toBeLessThanOrEqual(6);
   expect(material).toBe(skinMaterial());

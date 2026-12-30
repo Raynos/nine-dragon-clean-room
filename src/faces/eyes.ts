@@ -32,7 +32,7 @@ function ball(radius: number, size: Size): THREE.BufferGeometry {
 }
 
 /** height of a lid's edge over the ball as a curve in x: a + b x + c x² (m) */
-function curve(points: [number, number, number][], centre: [number, number, number]): THREE.Vector3 {
+export function curve(points: [number, number, number][], centre: [number, number, number]): THREE.Vector3 {
   const s = Array.from({ length: 3 }, () => [0, 0, 0, 0]);
   for (const p of points) {
     const x = (p[0] - centre[0]) / 1000, y = (p[1] - centre[1]) / 1000, v = [1, x * 100, x * x * 1e4];
