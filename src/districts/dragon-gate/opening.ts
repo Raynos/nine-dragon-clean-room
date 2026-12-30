@@ -9,6 +9,7 @@ import { facade } from '../../look/street/dress';
 import { turned } from '../../look/things/make';
 import { bar } from '../../zone/city/railing';
 import { hangNet } from './market-net';
+import { garden } from './garden';
 import { FLOOR, WELL } from './plan';
 
 const [X0, X1, Z0, Z1] = WELL, MX = (X0 + X1) / 2, MZ = (Z0 + Z1) / 2;
@@ -66,7 +67,7 @@ export function opening(b: Block): void {
     SIGNS[i]!.forEach((sign, k) => b.draw('board', put((k ? .52 : -.5) * long / 2, BEAM[0] + .82, IN + .06), turn, { seed: 40 + i * 2 + k, wide: 4.4, high: .8, sign, open: true }));
     b.draw('sign', put((i % 2 ? .3 : -.28) * long, GALLERIES[1] + 1.9, .1), turn, { seed: 60 + i, sign: SIGNS[(i + 1) % 4]![0], high: 2 });
     b.draw('washing', put((i % 2 ? -.3 : .3) * long, GALLERIES[0] + 2.3, .1), turn, { seed: 70 + i, wide: 3 });
-    if (i < 3) b.draw('climber', put((i - 1) * 3.4, BEAM[1] + .1, IN), turn, { seed: 81 + i * 3, wide: 3.4, high: 3.2 });
+    if (i < 3) b.leaves.at(put((i - 1) * 3.4, BEAM[1] + .1, IN), turn, () => garden(b.leaves, 81 + i * 3, i === 0));
   });
   stairs(b);
   hangNet(s);
