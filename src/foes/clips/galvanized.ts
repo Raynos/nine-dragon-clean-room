@@ -2,9 +2,11 @@
 // facets of hot-dipped zinc. Above, Ho's molded yellow helmet. Each sample
 // carries a fourth channel so the two parts share a shader and two reads.
 import * as THREE from 'three/webgpu';
-import { normalMap, texture } from 'three/tsl';
+import { dot, mix, normalMap, smoothstep, step, texture, uniform, uv, vec2, vec3 } from 'three/tsl';
+import { workwear } from '../../look/light/workwear';
 import { rng } from '../../look/rng';
 import { helmetMark } from './helmet-mark';
+import { helmetRain } from './helmet-rain';
 
 const W = 512, H = 128;
 let kept: THREE.MeshStandardNodeMaterial | undefined;
@@ -73,6 +75,7 @@ export function finish(): THREE.MeshStandardNodeMaterial {
     form[j + 2] = 255;
   }
   helmetMark(pigment, form);
+  helmetRain(form);
   const sheet = (bytes: Uint8ClampedArray, name: string) => {
     const map = new THREE.DataTexture(new Uint8Array(bytes.buffer), W, H * 2);
     map.name = name; map.wrapS = THREE.RepeatWrapping; map.generateMipmaps = true;
@@ -81,7 +84,15 @@ export function finish(): THREE.MeshStandardNodeMaterial {
   };
   const paint = sheet(pigment, 'Inspection, linear colour and roughness'), slope = sheet(form, 'Inspection, normal and metalness');
   const m = kept = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide });
-  m.name = 'Galvanized pail and hard hat'; m.colorNode = paint.rgb; m.roughnessNode = paint.a;
-  m.normalNode = normalMap(slope.rgb); m.metalnessNode = slope.a;
+  m.name = 'Galvanized pail and hard hat';
+  const cap = step(.5, uv().y), wet = uniform(0).onObjectUpdate(({ object }) => workwear(object)?.shell ?? 0);
+  const drops = vec2(slope.b, slope.a).sub(128 / 255).mul(2);
+  const film = wet.mul(cap), rim = smoothstep(.01, .42, dot(drops, drops)).mul(film);
+  // The lower meniscus focuses a little of the light from above.
+  const fall = rim.mul(drops.y.mul(.53).add(.14));
+  m.colorNode = paint.rgb.mul(fall.oneMinus());
+  m.roughnessNode = mix(paint.a.mul(film.mul(.18).oneMinus()), .11, rim);
+  m.normalNode = normalMap(vec3(slope.rg.add(drops.mul(film).mul(.57)), mix(slope.b, 1, cap)));
+  m.metalnessNode = slope.a.mul(cap.oneMinus());
   return m;
 }
