@@ -20,8 +20,8 @@ export const HOUSES: Readonly<Record<string, readonly [number, number, number, n
 /** the temple: its hall, its upper storey, its six pillars and how high its two roofs begin */
 export const TEMPLE = { x: 1, z: 137, hall: [7.5, 4], upper: [5.7, 3.04], pillars: [[-7.7, 131.8], [1, 131.8], [9.7, 131.8], [-7.7, 142.2], [1, 142.2], [9.7, 142.2]], low: 255.2, floor: 256.4, high: 261.6 } as const;
 
-/** The city's kiosks, 3 x 2 m and 2.6 high, solid in its file: the market stands exactly there. x, z, turn. The ninth is ours and solid in
- *  `stops`: the city's stood at 9, 101.8, in the way to the stair down, and card.ts takes it away. (people.ts counts them: keep their order) */
+/** The market keeps the city's kiosk footprints. The ninth moved from
+ *  the way to the stair down. The sellers in people.ts count on this order. */
 export const KIOSKS = [[-15, 106.5, -90], [-15, 113, -90], [-15, 120, -90], [17, 106, 90], [17, 113.4, 90], [17, 121, 90], [-6, 101.6, 180], [1.4, 101.4, 180], [17, 126, 90], [6.4, 88.6, -14]] as const;
 /** where people fight in the morning, and where those he has beaten will wait for him */
 export const RING = [-1.6, 94.6] as const;

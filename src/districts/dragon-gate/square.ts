@@ -6,6 +6,7 @@ import type { Paint, Shape, V3 } from '../../look/parts/shape';
 import { facade } from '../../look/street/dress';
 import type { Solid } from '../../core/place';
 import { boardingStops } from './boarding';
+import { canvasStops, cover } from './canvas';
 import { hallStops } from './hall';
 import { openingStops } from './opening';
 import { ALLEYS, CORNER } from './rim';
@@ -86,13 +87,9 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
   // lanterns from house to post and over the opening from post to post
   const [nw, ne, sw, se] = POSTS.map(([x, z]): V3 => [x, up, z]) as [V3, V3, V3, V3]; for (const [a, c, count] of [[nw, ne, 11], [sw, se, 11], [nw, sw, 11], [ne, se, 10], [[-18.6, up + .9, 108], nw, 5], [[-18.6, up + 1.1, 120], sw, 5], [[20.6, up + .9, 109], ne, 5], [[20.6, up + 1.1, 120], se, 5], [[-10.4, up - .4, 95], [12.6, up + .2, 97], 11]] as const) lanterns(s, a as V3, c as V3, { seed: Math.round(a[0] * 7 + c[2]), count, /* (upright, the title's lens saw it exactly behind the game's name) */ ...(a === nw && c === sw && { low: [7, .5] as const }) });
   // the market: at each of the city's kiosks two tables back to back under two cloths, with a lamp between them
-  // (awnings by the city's own height: inside `at` the kit would take the ground to be 250 m farther down)
   KIOSKS.forEach(([x, z, turn], i) => { for (const k of [0, 180]) {
     b.draw('stall', [x, FLOOR, z], turn + k, { seed: /* (the two farthest from the way sell the plain goods: half the triangles) */ i === 5 || i === 8 ? 22 + k / 60 : 5 + i * 11 + k / 20, wide: 2.8, out: 1.05 });
-    // The angled kiosk's front corner otherwise hangs over the approach
-    // to the stairs. Pull that crossbar and its posts back under the cloth.
-    const reach = i === 9 && k === 0 ? 1.5 : 1.7;
-    b.draw('awning', [x, FLOOR + 3, z], turn + k, { seed: 5 + i * 7, wide: 3.3, reach });
+    cover(b, i, k);
   }
   b.at([x, FLOOR, z], turn, () => {
     for (const [px, pz] of [[-1.42, 0], [1.42, 0]] as const) s.tube([[px, 0, pz], [px, 3, pz]], .035, IRON, 7); s.tube([[-1.5, 3, 0], [1.5, 3, 0]], .03, IRON, 6);
@@ -109,13 +106,14 @@ export function middle(b: Block): void { stairHouse(b); stairway(b); b.draw('rai
   for (const [x, z, n, dx, dz] of [[-4.2, 84, 2, .9, 0], [3, 83.7, 2, 1.1, 0], [-14.4, 84, 2, -.9, 0], [-9.9, 131, 3, 0, 1], [12.4, 131, 3, 0, 1], [10.4, 150.7, 2, 4.6, 0], [-7.4, 150.7, 2, -5.4, 0]] as const) for (let i = 0; i < n; i++) b.draw('pot', [x + dx * i + (i % 2) * .08, FLOOR, z + dz * i + (i % 3) * .06], i * 71, { seed: (Math.round(x) * 7 + i * 5) | (z < 130 || z > 140 ? 1 : 0), high: .55 + (i * 5 % 4) * .2 });
   for (const [x, z, turn, seed] of CARTS) b.draw('cart', [x, FLOOR, z], turn, { seed });
 }
-/** What he bumps into besides the city's own walls: the railings, the lamp posts, the gate's pillars, carts, the bowl before the temple. (The kiosks are the city's) */
+/** The railings, lamp posts, pillars, carts, kiosks and bowl before the temple. */
 export function stops(): Solid[] {
   const box = (x: number, z: number, hx: number, hz: number, high: number, yaw = 0): Solid => ({ tone: 'wall', x, y: FLOOR + high / 2, z, hx, hy: high / 2, hz, rot: { x: 0, y: Math.sin(yaw / 2), z: 0, w: Math.cos(yaw / 2) } });
   return [
     ...openingStops(), ...hallStops(), ...southStops(), ...stairwayStops(), box(10.2, 103.9, .9, .07, 1.1), ...ALLEYS.map(({ x, z0, z1 }) => box(x, (z0 + z1) / 2, .07, (z1 - z0) / 2, 1.1)), box(CORNER.x, CORNER.z, CORNER.half, .07, 1.1, CORNER.turn * Math.PI / 180), ...PLAN.fronts.filter((f) => f.kind === 'rail').map((f) => box((f.left[0] + f.right[0]) / 2, (f.left[1] + f.right[1]) / 2, Math.max(.07, Math.abs(f.left[0] - f.right[0]) / 2), Math.max(.07, Math.abs(f.left[1] - f.right[1]) / 2), 1.1)),
     ...boardingStops(),
     ...POSTS.map(([x, z]) => box(x, z, .16, .16, 5.8)), ...[-1, 1].map((e) => box(-9.05 + e * 3.75, 83.6, .55, .75, 5.3)), box(1, 129, .6, .6, 1.1),
-    box(KIOSKS[8][0], KIOSKS[8][1], 1, 1.5, 2.6), ...CARTS.map(([x, z, turn]) => box(x, z, .45, .9, 1.1, turn * Math.PI / 180)),
+    ...KIOSKS.map(([x, z, turn]) => box(x, z, 1.5, 1, 2.26, turn * Math.PI / 180)), ...canvasStops(),
+    ...CARTS.map(([x, z, turn]) => box(x, z, .45, .9, 1.1, turn * Math.PI / 180)),
   ];
 }

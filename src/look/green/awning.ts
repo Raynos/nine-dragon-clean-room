@@ -11,7 +11,7 @@ import { between, dyed, p, type RGB } from '../things/make';
 import type { Green } from './green';
 
 export type AwningCloth = 'red' | 'teal' | 'rose';
-export interface Awning { seed: number; /** 2 to 5 m */ wide: number; /** 1.5 to 3 m from the wall */ out: number; cloth: AwningCloth; /** what hangs in front: the same cloth, or a piece of dark tarpaulin sewn on */ side?: 'same' | 'dark'; near: 0 | 1 | 2 }
+export interface Awning { seed: number; /** 2 to 5 m */ wide: number; /** 1.5 to 3 m from the wall */ out: number; cloth: AwningCloth; /** what hangs in front: the same cloth, or a piece of dark tarpaulin sewn on */ side?: 'same' | 'dark'; /** braced for a person to stand on */ taut?: boolean; near: 0 | 1 | 2 }
 /** columns, then rows of the top, round the bar and down the hanging edge */
 const GRID = [[28, 10, 2, 3], [48, 18, 3, 5], [96, 40, 5, 9]] as const;
 /** where each cloth begins on the sheet, and where its seam is: the top of the picture is the wall */
@@ -22,7 +22,7 @@ interface Fold { x: number; from: 'front' | 'wall' | -1 | 1; long: number; deep:
 interface Lobe { x0: number; x1: number; long: number; curl: number }
 /** How it lies. `bar(u)` is the middle of the bar in front; `top(u, v)` the cloth, v from the bar (0) to the wall (1); `hang(u, s)` its edge, s from the bar down */
 export function lieOf(o: Awning): { ties: number[]; lobes: Lobe[]; bar(u: number): V3; rest(u: number, v: number): number; crease(x: number, v: number): number; top(u: number, v: number): V3; round(u: number, r: number): V3; hang(u: number, s: number): V3 } {
-  const r = dice(o.seed * 19 + 3), W = o.wide, D = o.out, near = o.near === 2, dark = o.side === 'dark', drop = D * between(r, .26, .38), tight = near ? .42 : 1, lean = between(r, -.11, .11) * tight, sag = near ? between(r, .05, .08) : between(r, .15, .27), slack = between(r, .035, .08) * tight * .5 * (near ? 1 : 2), stands = W > 3.1 ? 2 : 1, bays = Math.max(2, Math.round(W / 1.3)), step = W / GRID[o.near][0], way = r() * 6, bow = between(r, .05, .12);
+  const r = dice(o.seed * 19 + 3), W = o.wide, D = o.out, taut = o.taut || o.near === 2, dark = o.side === 'dark', drop = D * between(r, .26, .38), tight = taut ? .42 : 1, lean = between(r, -.11, .11) * tight, sag = taut ? between(r, .05, .08) : between(r, .15, .27), slack = between(r, .035, .08) * tight * .5 * (taut ? 1 : 2), stands = W > 3.1 ? 2 : 1, bays = Math.max(2, Math.round(W / 1.3)), step = W / GRID[o.near][0], way = r() * 6, bow = between(r, .05, .12);
   const ties: number[] = [0]; for (let i = 1, n = Math.round(W * 2); i < n; i++) ties.push(i / n + between(r, -.28, .28) / n); ties.push(1);
   const folds: Fold[] = [], add = (x: number, from: Fold['from'], long: number, k = 1): void => { folds.push({ x, from, long, deep: between(r, .035, .085) * k * tight * (r() < .72 ? 1 : -1), wide: Math.max(step * 1.15, between(r, .05, .1)), drift: between(r, -.2, .2), bend: between(r, -.08, .08) }); };
   const pickTie = (): number => (ties[Math.floor(r() * ties.length)]! - .5) * W; for (let i = 0, n = Math.round(W * 1.7); i < n; i++) add(pickTie(), 'front', between(r, .35, 1.25) * D); for (let i = 0, n = Math.round(W * 1.1); i < n; i++) add(pickTie(), 'wall', between(r, .3, 1.1) * D); for (const e of [-1, 1] as const) add(between(r, .1, .8) * D, e, between(r, .4, 1.1), .7);

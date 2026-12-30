@@ -3,20 +3,21 @@ import { doorPlan } from '../../look/doors/doors';
 import type { CanopyPanel } from '../../look/parts/shape';
 import type { Hung } from '../../look/street/dress';
 
+export function panelStop({ at: [x, y, z], yaw, wide, run, drop, depth, floor }: CanopyPanel): Solid {
+  const slope = Math.atan2(drop, run), u = Math.sin(yaw / 2), v = Math.cos(yaw / 2);
+  const i = Math.sin(slope / 2), j = Math.cos(slope / 2);
+  return {
+    tone: 'wall', floor, inside: true, x, y: y - depth / 2, z,
+    hx: wide / 2, hy: depth / 2 * Math.cos(slope), hz: Math.hypot(run, drop) / 2,
+    rot: { x: v * i, y: u * j, z: -u * i, w: v * j },
+  };
+}
+
 /** The tiled hoods on the square, from the same door plans the street
  *  draws. The tiles fall .28 m in .55. Keep the timber at the front
  *  upright for his hands and leave the passage beneath it clear. */
 export function eaves(hung: readonly Hung[], panels: readonly CanopyPanel[]): Solid[] {
-  const all: Solid[] = [];
-  for (const { at: [x, y, z], yaw, wide, run, drop, depth, floor } of panels) {
-    const slope = Math.atan2(drop, run), u = Math.sin(yaw / 2), v = Math.cos(yaw / 2);
-    const i = Math.sin(slope / 2), j = Math.cos(slope / 2);
-    all.push({
-      tone: 'wall', floor, inside: true, x, y: y - depth / 2, z,
-      hx: wide / 2, hy: depth / 2 * Math.cos(slope), hz: Math.hypot(run, drop) / 2,
-      rot: { x: v * i, y: u * j, z: -u * i, w: v * j },
-    });
-  }
+  const all = panels.map(panelStop);
   for (const q of hung) {
     if (q.part !== 'door' || doorPlan(q.ask.seed, !!q.ask.open).hood !== 'tiles') continue;
     const { at: [x, y, z], ask } = q, a = q.turn * Math.PI / 180;

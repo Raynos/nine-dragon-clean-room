@@ -11,7 +11,7 @@
 //   next to    West Market below and south-west, Station Road, Kitchen Line
 import type { Card } from '../../zone/city/district';
 import { DOOR, OLD_POST, ROOM } from './hall';
-import { DECK, FLOOR, RING, STAIR, WELL } from './plan';
+import { DECK, FLOOR, KIOSKS, RING, STAIR, WELL } from './plan';
 
 const RAD = Math.PI / 180;
 /** `turn` in degrees: 0 looks south to the temple, 90 east */
@@ -31,6 +31,9 @@ export const card: Card = {
   unpainted: [{ min: { x: DECK[0] - 3, y: FLOOR + 3.2, z: DECK[2] - .4 }, max: { x: DECK[1] + 3, y: FLOOR + 34, z: DECK[3] + .6 } }, { min: { x: -32.5, y: FLOOR + 3.2, z: DECK[3] + .1 }, max: { x: 34.8, y: FLOOR + 20, z: 163 } },
     // and what comes up through the floor, which `covers` therefore misses: two bare columns beside the opening, three struts and a pipe before the slanted house
     ...([[-10, 250.8, 100, .5], [13.2, 250.8, 103.6, .5], [23.4, 249.8, 151.8, .6], [27.5, 249.8, 149.1, .6], [30, 249.8, 147.6, .6], [27.56, 253.1, 149.9, .4]] as const).map(([x, y, z, r]) => ({ min: { x: x - r, y: y - r, z: z - r }, max: { x: x + r, y: y + r, z: z + r } })),
+    // The old full-height counters and flat kiosk roofs. The square has
+    // its own counters and both pitches of the canvas on each one.
+    ...KIOSKS.map(([x, z]) => ({ min: { x: x - .02, y: FLOOR + 1.28, z: z - .02 }, max: { x: x + .02, y: FLOOR + 2.82, z: z + .02 } })),
     // The old narrow lookout's six uprights, five rails and lamp arm, and its two left kerbs.
     // The widened treads have their own continuous rail (boarding.ts).
     { min: { x: -10, y: 248.96, z: 74.4 }, max: { x: -7.3, y: 251.4, z: 77.2 } },

@@ -71,23 +71,31 @@ export function findLip(phys: Physics, feet: Vec, dx: number, dz: number, lo: nu
     const lip: Lip = { x, y: lipY, z, nx, nz, stand: null, collider: hit.collider };
     // in the open in front of it?
     if (!fits(phys, x + nx * OFF_WALL, Math.min(feet.y, lipY - 0.3), z + nz * OFF_WALL)) continue;
-    lip.stand = standBehind(phys, lip);
+    lip.stand = standBehind(phys, lip, (top.nx * nx + top.nz * nz) / top.ny);
     return lip;
   }
   return null;
 }
 
 /** the floor behind a lip, and a clear way over to it */
-function standBehind(phys: Physics, lip: Lip): Vec | null {
+function standBehind(phys: Physics, lip: Lip, grade: number): Vec | null {
   const over = lip.y + 0.05;
   if (!fits(phys, lip.x + lip.nx * OFF_WALL, over, lip.z + lip.nz * OFF_WALL)) return null;
   for (const inward of [M.bodyRadius + 0.14, M.bodyRadius + 0.34]) {
     const x = lip.x - lip.nx * inward, z = lip.z - lip.nz * inward;
-    if (!fits(phys, x, over, z)) return null;
-    const free = phys.sweepBall(M.bodyRadius - 0.03, x, over + M.bodyRadius, z, 0, -1, 0, 1.5);
+    let from = over;
+    if (!fits(phys, x, from, z)) {
+      // On an eave the slope itself can be in the way of a level step.
+      // Only follow that surface, never climb through a second ledge or a beam.
+      if (grade <= .06) return null;
+      from += inward * grade + .03;
+      const uphill = phys.cast(x, from, z, 0, -1, 0, .145, SOLID);
+      if (!uphill || uphill.collider.handle !== lip.collider.handle || uphill.ny < .8 || uphill.t < .018 || !fits(phys, x, from, z)) return null;
+    }
+    const free = phys.sweepBall(M.bodyRadius - 0.03, x, from + M.bodyRadius, z, 0, -1, 0, 1.5);
     // (nothing behind it to stand on: it is the top of a thin wall. He sits on it and is over: no)
     if (free >= 1.5) continue;
-    const y = over - free + 0.03;
+    const y = from - free + 0.03;
     if (fits(phys, x, y, z)) return { x, y, z };
   }
   return null;
