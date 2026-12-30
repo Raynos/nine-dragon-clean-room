@@ -1,7 +1,8 @@
 // The square can stream out while the courier is gone. Keep the catch
 // with his belongings, and hang it from the stall only on a real return.
 import { counter, hawker, peg } from '../neighbourhood/dragon-gate/kite-stall';
-import { kiteView } from '../neighbourhood/dragon-gate/approach';
+import { kiteView, swallowView } from '../neighbourhood/dragon-gate/approach';
+import { showIn } from '../neighbourhood/dragon-gate/show';
 import { KiteSeller } from '../neighbourhood/dragon-gate/kite-seller';
 import { keepSilk, type Keeper, type Silk } from '../neighbourhood/dragon-gate/silk';
 import type { Offer, Part } from '../open';
@@ -11,6 +12,7 @@ const red = 'secret/dragon-gate/red-kite', jade = 'secret/dragon-gate/jade-kite'
 const ticket = { red, jade };
 const colours: readonly Silk[] = ['red', 'jade'];
 const reach = 2.4;
+const settle = 12; // Let the last embers and their echoes die out, even after a skip.
 
 export default {
   id: 'kites', places: ['city'],
@@ -20,6 +22,7 @@ export default {
     const entry = (silk: Silk) => life.read(ticket[silk]);
     const pending = () => colours.filter(c => entry(c)?.step === 'caught' && !entry(c)?.result);
     let bag = pending(), offer: Offer | null = null, live = true, called = false;
+    let paired = colours.every(c => entry(c)?.result === 'won'), rest = 0;
     let giving: { silk: Silk[]; time: number } | null = null;
     const keeper: Keeper = {
       available(silk) { return live && !entry(silk); },
@@ -53,8 +56,11 @@ export default {
       bag = pending();
       clear();
       if (!handed.length) return;
-      const both = !!keeper.hook('red') && !!keeper.hook('jade');
-      if (both) o.haul.gives(visit.earner.errand('job'), 'A pair of kites');
+      const both = paired = !!keeper.hook('red') && !!keeper.hook('jade');
+      if (both) {
+        rest = settle;
+        o.haul.gives(visit.earner.errand('job'), 'A pair of kites');
+      }
       o.soon();
       seller.hang(handed[0]!, both);
       const other = handed[0] === 'red' ? 'jade' : 'red';
@@ -77,9 +83,45 @@ export default {
         stop: finish,
       }, reply)) { finish(); reply(); }
     }
+    // The seller can request another firing. No delivery, payout or
+    // album write here. The ordinary shutter takes the player's picture.
+    function ready() {
+      return live && rest <= 0 && o.calm && game.hero.grounded && o.near(counter, reach) && showIn(game.scene)?.swallows;
+    }
+    function watch() {
+      if (!ready()) return clear();
+      if (offer) return;
+      const encore: Offer = {
+        id: 'kites/swallows', at: counter, reach, word: 'Watch swallow fireworks', shut: false,
+        press() {
+          const fire = ready();
+          if (!fire || offer !== encore) return;
+          const shutter = { press: 'photo' as const, text: 'Take a photo' };
+          let age = 0;
+          const end = 7.45;
+          if (!o.plays({
+            hands: 'none',
+            lens: () => swallowView(game.camera.aspect),
+            get prompt() { return age >= 2.8 && age < 6.3 ? shutter : null; },
+            tick(dt) { age += dt; return age < end ? 'on' : 'done'; },
+            skip() { age = end; },
+            stop() { age = end; },
+          })) return;
+          rest = settle;
+          clear();
+          fire();
+        },
+      };
+      offer = encore;
+      o.offers([encore]);
+    }
     return {
       tick(dt: number) {
         seller.tick(dt);
+        if (paired) {
+          if (rest > 0) rest -= dt;
+          return watch();
+        }
         if (!bag.length || !o.calm || !game.hero.grounded) return;
         const what = bag.length === 2 ? 'both kites' : bag[0] + ' kite';
         if (!offer) {

@@ -12,6 +12,7 @@ interface Show {
   fold?(): void;
   pull?(at: Vec, speed: number): void;
   salute?(flight: 'rise' | 'return'): void;
+  swallows?(): void;
 }
 const shows = new WeakMap<object, Show>();
 export const showIn = (scene: object): Show | undefined => shows.get(scene);

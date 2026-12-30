@@ -110,11 +110,13 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       seeThrough(game.scene, sky.mesh.material, sky.smoke.mesh.material);
       const source = spill = new ClothLight(game.scene, game.fight.phys);
       const festival = sounds = new Festival((id, at) => game.sound(id, at));
+      const swallows = () => { sky.warm(); sky.flow.both(); };
       const silk = flight = new KiteDay(game, {
         caught: silk => { school.part(); sky.flow.caught(silk); },
-        both: () => { sky.warm(); sky.flow.both(); },
+        both: swallows,
       });
       const lower = onShow(game.scene, {
+        swallows,
         get lamp() {
           const p = wishes.points[0]!;
           return p.power > .33 && p.y >= 251.8 && p.y < 259 ? p : school.lamp;

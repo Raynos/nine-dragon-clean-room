@@ -2,6 +2,7 @@ import { expect, test } from 'vitest';
 import type { Playing } from '../../pages/one/types';
 import { keeperIn, type Silk } from '../../src/zone/neighbourhood/dragon-gate/silk';
 import { peg } from '../../src/zone/neighbourhood/dragon-gate/kite-stall';
+import { onShow } from '../../src/zone/neighbourhood/dragon-gate/show';
 import type { Offer, Zone } from '../../src/zone/open';
 import kites from '../../src/zone/open/kites';
 import { street } from '../../src/zone/people';
@@ -30,8 +31,9 @@ function square(book = new SaveShelf(), sceneStarts?: (shot: Playing) => boolean
     get serves() { return offers[0]; }, get signs() { return marks; }, get writes() { return saves; },
     fly() { hero.grounded = calm = false; run.tick(.1); },
     land() { hero.grounded = calm = true; run.tick(.1); },
+    wait(dt: number) { run.tick(dt); },
     end() { run.end(); },
-    resume() { run.end(); return square(book.copy()); },
+    resume(plays?: (shot: Playing) => boolean) { run.end(); return square(book.copy(), plays); },
   };
 }
 
@@ -192,4 +194,80 @@ test('the hawker waves to the courier, then turns toward the silk and leaves the
   a.end();
   expect(street.posts.get(id)).toBe(festival);
   street.posts.delete(id);
+});
+
+test('a photographer can ask for the swallows without another delivery, reward or forced picture', () => {
+  const shots: Playing[] = [];
+  const a = square(new SaveShelf(), shot => { shots.push(shot); return true; }, 402 / 874);
+  let launches = 0;
+  const stop = onShow(a.scene, { lamp: peg.red.at, swallows: () => launches++ });
+  for (const silk of ['jade', 'red'] as const) {
+    a.seller.take(silk); a.land(); a.serves!.press();
+    shots.shift()!.stop(); a.wait(1);
+    expect(a.serves).toBeUndefined();
+    if (silk === 'jade') { a.wait(15); expect(a.serves).toBeUndefined(); }
+  }
+  a.wait(12);
+  expect(a.serves?.word).toBe('Watch swallow fireworks');
+  expect(a.signs).toEqual([]);
+  const first = a.serves!;
+  a.hero.pos.z -= 9;
+  first.press(); a.wait(.1);
+  expect(a.serves).toBeUndefined();
+  a.hero.pos.z += 9;
+  a.fly(); first.press();
+  expect(a.serves).toBeUndefined();
+  a.land(); first.press();
+  expect(launches).toBe(0);
+  const retry = a.serves!;
+  retry.press(); retry.press();
+  expect(launches).toBe(1);
+  expect(a.serves).toBeUndefined();
+  const shot = shots.shift()!;
+  const roof = shot.lens!(0)!;
+  expect(roof.eye.y).toBeGreaterThan(273);
+  expect(roof.fov).toBeGreaterThan(96);
+  expect(shot.prompt).toBeNull();
+  expect(shot.tick(4.5)).toBe('on');
+  expect(shot.prompt).toEqual({ press: 'photo', text: 'Take a photo' });
+  expect(shot.lens!(0)).toEqual(roof);
+  expect(a.seller.parcel?.('red')).toBeNull();
+  shot.skip!();
+  expect(shot.prompt).toBeNull();
+  expect(shot.tick(.1)).toBe('done');
+  shot.stop(); a.wait(6); retry.press();
+  expect(launches).toBe(1);
+  expect(a.serves).toBeUndefined();
+  a.wait(7); a.serves!.press();
+  expect(launches).toBe(2);
+  const next = shots.shift()!;
+  expect(next.tick(8)).toBe('done');
+  next.stop();
+  expect(a.writes).toBe(4);
+  expect(a.pays).toHaveLength(1);
+  stop(); a.end();
+});
+
+test('a saved pair can be watched on return, only with a present display and an available lens', () => {
+  const a = square();
+  a.seller.take('red'); a.seller.take('jade');
+  a.land(); a.serves!.press();
+  let free = false, launches = 0;
+  const b = a.resume(() => free);
+  b.land();
+  expect(b.serves).toBeUndefined();
+  const display = { lamp: peg.jade.at, swallows: () => launches++ };
+  const stop = onShow(b.scene, display);
+  b.land();
+  const stale = b.serves!;
+  stale.press();
+  expect(launches).toBe(0);
+  free = true; stop(); stale.press(); b.land();
+  expect(b.serves).toBeUndefined();
+  const leave = onShow(b.scene, display);
+  b.land(); b.serves!.press();
+  expect(launches).toBe(1);
+  expect(b.writes).toBe(0);
+  expect(b.pays).toEqual([]);
+  b.end(); leave();
 });
