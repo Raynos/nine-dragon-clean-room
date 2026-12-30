@@ -7,13 +7,13 @@
 import { common } from '../../src/look/common';
 import * as THREE from 'three/webgpu';
 import { bytesOf } from '../../src/core/base64';
-import { If, mx_noise_float, normalWorld as faces } from 'three/tsl';
-import { Fn, cameraPosition, clamp, dot, exp, float, length, max, min, mix, normalize, output, positionWorld, positionWorldDirection, pow, smoothstep, sqrt, texture3D, vec2, vec3, vec4 } from '../../src/look/tsl';
+import { If, normalWorld as faces } from 'three/tsl';
+import { Fn, cameraPosition, dot, exp, float, length, max, min, mix, normalize, output, positionWorld, positionWorldDirection, pow, smoothstep, sqrt, texture3D, vec3, vec4 } from '../../src/look/tsl';
 import { darkPicture, type Dark } from '../../src/look/dark';
 import { inTurns, ShadeInTurns } from '../../src/draw/shade-turns';
 import { softShade } from '../../src/look/light/soft-shade';
-import { harbour, oppositeBank } from '../../src/look/light/harbour';
-import { headlands } from '../../src/look/light/hills';
+import { oppositeBank } from '../../src/look/light/harbour';
+import { HarbourLight } from './harbour-light';
 import type { Look } from '../../src/page/draw';
 import type { Tier } from '../../src/render/tier';
 import { HOURS, SUNS, type CityLightFile } from './hours';
@@ -50,8 +50,10 @@ export class Day {
   private readonly afar: N = smoothstep(55, 160, length(positionWorld.sub(cameraPosition)));
   /** for the walls (look.ts): how strongly windows, signs and lanterns shine; those far off more than by themselves, for the evening sun on the walls round them drowns them */
   readonly shines: N = this.lit.mul(mix(1, this.homes, this.afar));
-  private readonly sunColour = colour(); private readonly sky = colour(); private readonly ground = colour(); private readonly zenith = colour(); private readonly skyline = colour(); private readonly glow = colour(); private readonly strip = colour(); private readonly under = colour();
-  private readonly way = common(new THREE.Vector3(0, 1, 0)); private readonly which = common(0); private readonly cloud = common(0); private readonly thrown = common(1); private readonly far = common(0); private readonly least = common(0.2); private readonly own = common(0); private readonly he = common(new THREE.Vector3()); private readonly haze = common(new THREE.Vector2());
+  private readonly sunColour = colour(); private readonly sky = colour(); private readonly ground = colour();
+  readonly horizon = new HarbourLight();
+  private readonly skyline = this.horizon.skyline; private readonly under = this.horizon.under; private readonly glow = this.horizon.glow;
+  private readonly way = common(new THREE.Vector3(0, 1, 0)); private readonly which = common(0); private readonly thrown = common(1); private readonly far = this.horizon.lamps; private readonly least = common(0.2); private readonly own = common(0); private readonly he = common(new THREE.Vector3()); private readonly haze = common(new THREE.Vector2());
   private readonly sun = new THREE.DirectionalLight(0xffffff, 1); private readonly at = new THREE.Vector3(1e9, 0, 0); private readonly gets: Uint8Array<ArrayBuffer>;
   readonly shade = new ShadeInTurns(this.sun);
   private readonly light: THREE.Data3DTexture; /** the same in blocks of 16 m: what the streets round a place shine with, for the haze */ private readonly streets: THREE.Data3DTexture; private readonly suns: THREE.Data3DTexture;
@@ -71,15 +73,7 @@ export class Day {
   readonly tide = common(0);
   private bank: ReturnType<typeof oppositeBank> | null = null;
 
-  /** TSL: the sky along a way, as the first mission has it (src/look/light/hour-light.ts) */
-  private behind(d: N): N {
-    const up: N = clamp(d.y, 0, 1), to: N = max(dot(normalize(d), this.way), 0), low: N = exp(up.mul(-3.8)), at: N = d.xz.div(up.add(0.16));
-    const bank: N = (mx_noise_float(at.mul(vec2(0.55, 1.3))) as N).add((mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)) as N).mul(0.5)).mul(this.cloud).mul(0.75).mul(smoothstep(0, 0.07, up)).add(1).max(0.2);
-    const base: N = mix(this.zenith, this.skyline, low).mul(bank).add(this.strip.mul(exp(up.mul(-19))).mul(to.mul(0.75).add(0.25)).mul(bank).mul(smoothstep(-0.14, 0, d.y)));
-    const hills = headlands(base, this.under, this.skyline, d, cameraPosition, this.far, this.way);
-    const sunset = this.glow.mul(pow(to, 6).mul(0.55).add(pow(to, 90).mul(1.6))).mul(low.mul(0.8).add(0.2));
-    return harbour(hills.add(sunset), cameraPosition, d, this.way, this.under, this.skyline, this.far, this.tide);
-  }
+  private behind(d: N): N { return this.horizon.behind(d, cameraPosition, this.tide); }
   /** TSL: 1 where no sky gets in, 0 in the open */ private shut(open: N): N { return smoothstep(0.02, 0.3, open).oneMinus(); }
   /** TSL: 1 in the city, 0 from 8 m outside it on */
   private within(p: N): N { const { low, n, cell } = this.file, half = n.map((v) => (v * cell) / 2), off: N = p.sub(vec3(...low).add(vec3(...half))).abs().sub(vec3(...half)); return smoothstep(0, 8, max(off.x, max(off.y, off.z))).oneMinus(); }
@@ -92,7 +86,7 @@ export class Day {
   private hazed(to: N, long: N): N {
     const d: N = to.div(max(long, 1e-3)), height: N = positionWorld.y.add(cameraPosition.y).mul(0.5), thick: N = max(this.haze.x, this.haze.y.mul(exp(max(height.sub(120), 0).mul(-Math.LN2 / 130))));
     // (it has the colour of the streets nearest to what one sees: warm over shops, green by their signs. Asked some metres before the wall, on the eye's side, in blocks of 16 m)
-    const round: N = (texture3D(this.streets, this.where(positionWorld.sub(d.mul(min(long.mul(0.3), 12))))) as N).level(0).toVar(), lamps: N = round.rgb.mul(round.rgb).mul(SUNS.most), open: N = round.a, sunward: N = max(dot(d, this.way), 0), own: N = this.within(positionWorld).toVar(), sun: N = this.glow.mul(pow(sunward, 5)).mul(mix(0.45, this.walls.x, own));
+    const round: N = (texture3D(this.streets, this.where(positionWorld.sub(d.mul(min(long.mul(0.3), 12))))) as N).level(0).toVar(), lamps: N = round.rgb.mul(round.rgb).mul(SUNS.most), open: N = round.a, sunward: N = max(dot(d, this.horizon.way), 0), own: N = this.within(positionWorld).toVar(), sun: N = this.glow.mul(pow(sunward, 5)).mul(mix(0.45, this.walls.x, own));
     // (before the city's own walls it is darker and has less of the sun: towards the sunset it lay before whole towers as one flat pink sheet, and their dark sides and windows were gone)
     // (in the open it goes over into what stands behind it all, the dark plain below the skyline and the sky above it (`behind`), or a tower far off is a piece of pale paper before it)
     const far: N = mix(this.under.mul(mix(1.25, 0.5, smoothstep(-0.05, -0.42, d.y))), this.skyline, smoothstep(-0.09, 0.14, d.y)).add(sun).mul(mix(1, this.walls.y, own)), near: N = mix(this.under, this.skyline, smoothstep(-0.25, 0.2, d.y)).add(sun).mul(this.rows.x);
@@ -122,7 +116,7 @@ export class Day {
     (s as N).colorNode = Fn(() => { const two: N = (texture3D(this.suns, this.where(off)) as N).level(0); return this.sunColour.mul(smoothstep(0.08, 0.7, mix(two.r, two.g, this.which))).mul(mix(1, this.dusk, this.afar)); })();
     scene.add(all, s, s.target); (scene as N).backgroundNode = Fn(() => this.behind(positionWorldDirection))(); (scene as N).fogNode = Fn(() => this.veil())();
     this.dark = darkPicture(renderer, scene, camera, { phone, shade: !this.without.has('shade'), glow: !this.without.has('glow') }); for (const k of ['exposure', 'saturation', 'contrast', 'eye']) this.lens[k] = this.dark.tone[k].value as number;
-    this.bank = oppositeBank(this.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide); this.dark.clear(this.bank.material); scene.add(this.bank);
+    this.bank = oppositeBank(this.horizon.way, this.under, this.far, phone, renderer.reversedDepthBuffer, this.tide); this.dark.clear(this.bank.material); scene.add(this.bank);
     this.set(this.now);
     return { material, light: (feet) => { (this.he.value as THREE.Vector3).set(feet.x, feet.y + 1.1, feet.z); this.pools?.follow(feet); this.follow(feet); }, draw: () => { const e = camera.matrixWorld.elements; this.outside.value = outsideOf([e[12]!, e[13]!, e[14]!], this.file); this.dark!.render(); } };
   };
@@ -132,8 +126,9 @@ export class Day {
 
   set(name: keyof typeof HOURS): void {
     const h = HOURS[name]; this.now = name; const put = (u: N, v: readonly number[]): void => { (u.value as THREE.Color).setRGB(v[0]!, v[1]!, v[2]!); };
-    for (const [u, v] of [[this.sunColour, h.sun], [this.sky, h.sky], [this.ground, h.ground], [this.zenith, h.zenith], [this.skyline, h.skyline], [this.glow, h.glow], [this.strip, h.strip], [this.under, h.under]] as const) put(u, v);
-    (this.way.value as THREE.Vector3).set(...SUNS[name].dir); this.which.value = name === 'noon' ? 1 : 0; this.cloud.value = h.cloud; this.thrown.value = h.thrown; this.lit.value = h.lit; this.homes.value = h.homes; this.dusk.value = h.dusk; this.far.value = h.far; this.least.value = h.least; this.own.value = h.own; (this.haze.value as THREE.Vector2).set(...h.haze); (this.rows.value as THREE.Vector4).set(...h.rows); this.folk.value = h.folk; this.kept.value = h.kept; (this.walls.value as THREE.Vector2).set(...h.walls); this.at.setScalar(1e9);
+    for (const [u, v] of [[this.sunColour, h.sun], [this.sky, h.sky], [this.ground, h.ground]] as const) put(u, v);
+    this.horizon.fixed(name);
+    (this.way.value as THREE.Vector3).set(...SUNS[name].dir); this.which.value = name === 'noon' ? 1 : 0; this.thrown.value = h.thrown; this.lit.value = h.lit; this.homes.value = h.homes; this.dusk.value = h.dusk; this.least.value = h.least; this.own.value = h.own; (this.haze.value as THREE.Vector2).set(...h.haze); (this.rows.value as THREE.Vector4).set(...h.rows); this.folk.value = h.folk; this.kept.value = h.kept; (this.walls.value as THREE.Vector2).set(...h.walls); this.at.setScalar(1e9);
     const { dark } = this; if (!dark) return; ['exposure', 'saturation', 'contrast', 'eye'].forEach((k, i) => { dark.tone[k].value = this.lens[k]! * [...h.lens, h.eye][i]!; }); if (dark.tone.glowFrom) dark.tone.glowFrom.value = h.glowFrom; dark.anew();
   }
   /** He is in a district that is dressed. Its floor, its walls and everybody in it stand in the districts' own light (src/zone/city/dress.ts), and this sun's shadow

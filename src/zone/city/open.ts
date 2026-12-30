@@ -78,7 +78,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const land = landOf(now.city), rails = edgesOf(now.city, railings), goesOn = host.told.phone ? Promise.resolve(null) : rowsOf(now.city), { file, built, roofs } = await takes(); took('file'); if (host.told.phone) { begins(from, { phone: true, done }); void begunAll().then(districtsHere); } hollows(built.geo.solids); await rest(); if (built.dropped.length) console.warn(`${built.dropped.length} pieces of the city are not in it`, built.dropped.slice(0, 5));
   const sky = new StreetHour(host.told.hour, new URLSearchParams(location.search).get('clock'));
   const day = new Day(file.light), clock = sky.now, seen = file.seen ? new Seen(bytesOf(file.seen)) : null;
-  // (the plain city knows two hours, its evening and noon; the districts' lamps and sky know every one: `?clock=12`)
+  // The plain buildings have two baked suns. The sky, bay and district lamps share the clock.
   day.now = sky.plain;
   const climbs = stairLamps(file.city.pieces, CARDS.flatMap((c) => c.covers ?? [])), hung = climbs.map((l) => lightAt(l)); if (hung.length) day.pools = new Pools([{ lamps: hung }]);
   const ground = await CityGround.open(built, day.look(cityWalls(file.palette, day.shines, Object.values(CLOSE)[0]?.(screen.wear))), { renderer, camera, tier, seen, land: await land }), { scene } = ground.drawing; took('cells'); scene.add(waterSheet(waterOf(file)));
@@ -122,6 +122,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
         if (day.now !== sky.plain) day.set(sky.plain);
       }
       day.tide.value += dt;
+      day.horizon.follow(dress.air.hours, dress.air.storm, dt);
       trail.draw(camera.position, dt, day.dark?.ripples);
       if (game) shower.rim.follow(game.him, game.hero.vel);
       clothes.draw(dt, game?.hero.pos, dress.air.storm.now, shower.rim.radius > 0);
