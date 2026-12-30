@@ -148,15 +148,15 @@ function skyline(): Offshore[] {
     base += height;
   }
   for (let i = 1; i < 82; i++) {
-    const a = axis + i * TAU / 82, r = 2160 + next() * 250;
+    const a = axis + i * TAU / 82, r = 2230 + Math.sin(a * 7.0) * 122 + next() * 274;
     const ridge = .5 + .27 * Math.sin(a * 6) + .19 * Math.sin(a * 13 + .36);
     const count = 2 + Math.floor(next() * 3), span = r * TAU / 82 / count;
-    const turn = a + (next() - .5) * .97;
+    const turn = a + (next() - .5) * 1.42;
     for (let j = 0; j < count; j++) {
       const way = a + (j + .5 - count * .5) * span / r, metres = r + (next() - .5) * 96;
       const lot = { x: Math.cos(way) * metres, z: Math.sin(way) * metres, turn, seed: next(), pier: -1, part: -1 };
-      const wide = Math.min(72, span * (.61 + .22 * next())), deep = 33 + next() * 35;
-      const floors = 17 + next() * 28 + (28 + next() ** 2 * 77) * ridge;
+      const wide = Math.min(67, span * (.46 + .25 * next())), deep = 32 + next() * 26;
+      const floors = 10 + next() * 28 + (27 + next() ** 2 * 86) * ridge;
       const h = 3.4 * Math.floor(floors);
       high.push({ ...lot, base: 0, high: h, wide, deep });
       if (h > 226 && next() > .39) high.push({ ...lot, base: h, high: 9 + next() * 22, wide: wide * .68, deep: deep * .73 });
@@ -165,11 +165,35 @@ function skyline(): Offshore[] {
   return high;
 }
 
+// The foothills are shared by estates of two to four short, parallel
+// wings. Each has its own alignment and roof line. The long axes run
+// across the slope so the camera sees their ends as it rounds the coast.
+function estates(phone: boolean): Offshore[] {
+  const all: Offshore[] = [];
+  let seed = 966;
+  const next = (): number => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  for (let i = 0; i < (phone ? 81 : 168); i++) {
+    const a = TAU * ((i * .618034) % 1) + next() * .037;
+    const r = 1728 + Math.sin(6 * a + .2) * 58 + (next() - .5) * 327;
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    const turn = a + (next() - .5) * 1.4, dx = -Math.sin(turn), dz = Math.cos(turn);
+    const number = 2 + Math.floor(next() * 3), spacing = 45 + next() * 18;
+    const deep = 48 + next() * 37, wide = 22 + next() * 14;
+    const floors = 21 + next() * 29, paint = next();
+    for (let j = 0; j < number; j++) {
+      const along = (j - (number - 1) / 2) * spacing;
+      const high = Math.round(floors + next() * 5) * 3.4;
+      all.push({ x: x + dx * along, z: z + dz * along, base: 0, high, deep, wide, turn, seed: paint + j * .0017, pier: -1 });
+    }
+  }
+  return all;
+}
+
 /** Factories and warehouses on the shore, then clusters of housing on
  * longer streets up the hillside. Owners of neighbouring lots build to
  * the same line. The nearer rows are the same on a phone. */
 function blocks(phone: boolean): Offshore[] {
-  const all = seawall().concat(skyline());
+  const all = seawall().concat(skyline(), estates(phone));
   let seed = 2142;
   const next = (): number => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   for (let row = 0; row < (phone ? 9 : 15); row++) {
@@ -180,7 +204,7 @@ function blocks(phone: boolean): Offshore[] {
       const zone = .5 + .21 * Math.sin(a * 5 + .9) + .19 * Math.sin(a * 9 + .15 * row) + .1 * Math.sin(a * 17 + row);
       if (next() < .16 - zone * .15) continue;
       const block = r * TAU / count, n = Math.max(1, Math.round(block / (next() * 28 + 22)));
-      const angle = a + (next() - .5) * .46;
+      const angle = a + (next() - .5) * .46 + (row ? .42 * Math.sin(13 * a + .9 * row) : 0);
       for (let j = 0; j < n; j++) {
         const bearing = a + ((j + .5) / n - .5) * TAU / count;
         const deep = 21 + next() * 38, wide = block / n * (.62 + next() * .31);
@@ -190,7 +214,12 @@ function blocks(phone: boolean): Offshore[] {
         const high = 3.4 * Math.floor(3 + next() * 7 + next() ** 2 * zone * (row ? 66 : 22));
         const h = { x, z, base: 0, high, wide, deep, turn: angle, seed: next(), pier: row === 0 ? i : -1 };
         all.push(h);
-        if (high > 75 || next() < .23) all.push({ ...h, base: high, deep: deep * .53, wide: wide * .41, high: next() * 8 + 3, pier: -1 });
+        if (high > 75 || next() < .23) {
+          // Keep the skyline and streets on a phone. The back rows'
+          // little lift rooms disappear first at this distance.
+          const room = next() * 8 + 3;
+          if (!phone || metres < 1010 || high > 158) all.push({ ...h, base: high, deep: deep * .53, wide: wide * .41, high: room, pier: -1 });
+        }
       }
     }
   }

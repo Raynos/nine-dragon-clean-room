@@ -70,6 +70,23 @@ it('puts the skyline and stepped spire at the same world positions at both level
   day.dispose();
 });
 
+it('breaks up the empty ring between the waterfront and distant offices with streets of flats', () => {
+  const day = new Day();
+  for (const phone of [true, false]) {
+    const bank = oppositeBank(day['way'], day['under'], day['far'], phone), g = bank.geometry;
+    const p = g.getAttribute('iHarbour'), sizes = g.getAttribute('iPlot');
+    const districts = new Set<number>();
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z);
+      if (r < 1440 || r > 2040 || sizes.getY(i) < 76) continue;
+      districts.add(Math.floor(12 * Math.atan2(z, x) / Math.PI));
+    }
+    expect(districts.size).toBeGreaterThanOrEqual(21);
+    g.dispose(); bank.material.dispose();
+  }
+  day.dispose();
+});
+
 it('admits the whole bank behind the opening in one batch and leaves depth to the street', () => {
   const day = new Day();
   for (const phone of [true, false]) {
