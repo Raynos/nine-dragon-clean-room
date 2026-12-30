@@ -10,6 +10,7 @@ import type { AudioEngine, SfxId } from '../audio/engine';
 import { SFX_IDS } from '../audio/engine';
 import { loopNames, openLoop, takes } from '../sound/book';
 import { call } from '../sound/calls';
+import { CATCH } from './rescue-sound';
 import { CityMusic, type Street } from '../sound/city';
 import { PAGE } from '../sound/page';
 import { SPARE } from '../sound/loops';
@@ -100,14 +101,19 @@ export class OneSound {
     this.cut(); this.bed.out(); const bed = BEDS[mission]?.[beat] ?? BEDS[mission]?.[place]; if (!bed) console.warn(`no bed of sound for ${mission}.${beat} (${place}): src/one/beds.ts`); const [mix, secs] = bed ?? [{}, 1]; this.place = mix; this.low = false; this.next = TRAINS.first; for (const l of Object.keys(this.want) as Layer[]) this.want[l] = (mix[l] ?? 0) / LIFT; this.quiet = Infinity; this.secs = secs; this.apply();
   }
   sound(id: string, at?: V): void {
-    if (Object.hasOwn(IN_CAR, id)) {
-      const key = id as keyof typeof IN_CAR, near = key === 'pail-wire' || key === 'pail-blades';
+    const roof = Object.hasOwn(CATCH, id) ? CATCH[id] : null;
+    if (roof || Object.hasOwn(IN_CAR, id)) {
+      const key = id as keyof typeof IN_CAR, near = roof || key === 'pail-wire' || key === 'pail-blades';
       const bus = this.engine.into(near ? 'sfx' : 'ambience');
       if (!bus) return;
       const { gain, pan } = this.heard(at, near ? .95 : 4), { ctx, to } = bus;
       const side = ctx.createStereoPanner();
       side.pan.value = pan; side.connect(to);
-      const end = call(ctx, side, key, ctx.currentTime, gain * IN_CAR[key]);
+      const now = ctx.currentTime;
+      let end = now;
+      if (roof) {
+        for (const [amount, sound, after = 0] of roof) end = Math.max(end, call(ctx, side, sound, now + after, gain * amount));
+      } else end = call(ctx, side, key, now, gain * IN_CAR[key]);
       setTimeout(() => side.disconnect(), (end - ctx.currentTime + .1) * 1000);
       return;
     }

@@ -55,8 +55,8 @@ const noises = new WeakMap<BaseAudioContext, AudioBuffer>();
 function noise(ctx: BaseAudioContext): AudioBuffer { let b = noises.get(ctx); if (!b) { b = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate); const d = b.getChannelData(0); let s = 1979; for (let i = 0; i < d.length; i++) { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; d[i] = s / 2147483648 - 1; } noises.set(ctx, b); } return b; }
 
 /** Plays it into `out` from `when` on, and says when it is over (s, of the context's clock). `dice`: 0 to 1, for the number of blows and how even they are */
-export function call(ctx: BaseAudioContext, out: AudioNode, id: CallId, when: number, loud: number, dice: () => number = Math.random): number {
-  const { level = 1, tones = [], to = 1, noise: hiss, swell = .003, times = [1, 1], gap = 0 } = CALLS[id], n = times[0] + Math.floor(dice() * (times[1] - times[0] + 1)), tune = .96 + dice() * .08; let end = when;
+export function call(ctx: BaseAudioContext, out: AudioNode, id: CallId | Call, when: number, loud: number, dice: () => number = Math.random): number {
+  const { level = 1, tones = [], to = 1, noise: hiss, swell = .003, times = [1, 1], gap = 0 } = typeof id === 'string' ? CALLS[id] : id, n = times[0] + Math.floor(dice() * (times[1] - times[0] + 1)), tune = .96 + dice() * .08; let end = when;
   const falls = (share: number, long: number, t: number): GainNode => { const g = ctx.createGain(), up = Math.min(swell, long * .6), top = loud * level * share; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(top, t + up); g.gain.exponentialRampToValueAtTime(top * .001, t + long); g.gain.setValueAtTime(0, t + long); g.connect(out); end = Math.max(end, t + long); return g; };
   for (let i = 0; i < n; i++) {
     const t = when + i * gap * (.94 + dice() * .12), k = .7 + dice() * .3;

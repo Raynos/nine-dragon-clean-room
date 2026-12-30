@@ -18,13 +18,16 @@ export class RollingPail {
     this.mesh.add(this.pivot);
   }
 
-  roll(deck: Pose, pos: Vec): void {
+  /** True once each time a screw passes under the pail, including
+   * fast crossings between drawn frames. Redrawing in place is silent. */
+  roll(deck: Pose, pos: Vec): boolean {
     const { x, y, z, w } = deck.rot;
     this.mesh.position.set(pos.x, pos.y, pos.z);
     this.mesh.quaternion.set(x, y, z, w);
     // Distance across the car only. The car itself can still move by
     // hundreds of metres, even over the shot in which she stops it.
     const phase = (.7 - toCar(deck, pos).x) / (.1215 * this.scale);
+    const before = this.tin.rotation.y;
     this.tin.rotation.y = phase;
     const foot = .10321;
     const lip = (.1405 - foot) / .2485;
@@ -32,5 +35,6 @@ export class RollingPail {
     const tilt = Math.max(lip, screw);
     this.pivot.rotation.x = Math.PI / 2 - Math.atan(tilt);
     this.pivot.position.y = (foot + .1235 * tilt) * this.scale / Math.hypot(1, tilt);
+    return Math.floor(.5 - phase / Math.PI) > Math.floor(.5 - before / Math.PI);
   }
 }
