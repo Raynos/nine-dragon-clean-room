@@ -138,7 +138,14 @@ export class FallCam {
     // Steering across the gap often needs a small horizontal pan. Only
     // a deliberate vertical look takes over the tilt, until he lands.
     if (!roof) this.roofLook = 0;
-    else if (Math.abs(this.roofLook) < .028) this.roofLook += cam.pitchInput;
+    else if (Math.abs(this.roofLook) < .028) {
+      // A large lateral turn back to the horizon often includes some
+      // vertical travel. Absorb that in the shot so the landing doesn't
+      // jump out of frame. A look above or below this cone still wins.
+      const level = Math.abs(cam.pitch) < .1 && Math.abs(cam.yawInput) > 2 * Math.abs(cam.pitchInput);
+      if (level) cam.levelShot();
+      else this.roofLook += cam.pitchInput;
+    }
     const framing = roof && Math.abs(this.roofLook) < .028 && cam.pitch < .28;
     if (framing) {
       const range = Math.hypot(h.pos.x - roof.x, h.pos.z - roof.z);

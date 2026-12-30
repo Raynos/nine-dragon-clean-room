@@ -64,3 +64,31 @@ it('keeps the deck in view as the player pans, yields to a vertical look for the
   expect(cam.shot.tilt).toBeGreaterThan(-.04);
   h.remove();
 });
+
+it.each([-1, 1])('keeps the roof under the line through a quick turn back to level on side %i', async side => {
+  const place = await yard([floor(250, 2.6, -1.3), floor(250, 2.6, 15.9)]);
+  const h = new Hands(place, { x: 0, y: 250.03, z: 0 }), cam = new SpringCamera(place.phys), lens = new FallCam(h.hero, cam);
+  cam.pitch = -.067;
+  cam.yaw = -Math.PI / 2 + side * .333;
+  const frame = (pan = 0, tilt = 0) => {
+    h.tick(); h.tick();
+    cam.turn(pan, tilt);
+    lens.update(2 * M.tick, 16 / 9);
+    cam.update(2 * M.tick, h.hero.pos, 16 / 9);
+  };
+  for (let i = 0; i < 20; i++) frame();
+  h.hero.hookTo({ id: 'car', x: 13.5, y: 251.9, z: 0, land: { x: 14.6, y: 250, z: 0 }, rail: 1.1 });
+  for (let i = 0; i < 3; i++) frame();
+  const before = cam.look.pitch;
+  frame(side * .333, -.122);
+  expect(cam.look.pitch - before).toBeLessThan(.04);
+  for (let i = 0; i < 7; i++) frame();
+  expect(cam.look.pitch).toBeLessThan(-.12);
+  expect(cam.pitch).toBeCloseTo(.055);
+  expect(cam.yaw).toBeCloseTo(-Math.PI / 2);
+  // A diagonal look far enough above level still takes over.
+  frame(-side * .333, -.13);
+  for (let i = 0; i < 7; i++) frame();
+  expect(cam.shot.tilt).toBeGreaterThan(-.05);
+  h.remove();
+});
