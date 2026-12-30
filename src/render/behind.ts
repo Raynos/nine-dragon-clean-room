@@ -126,6 +126,12 @@ export class Behind {
   private hides(o: THREE.Mesh, material: THREE.Material): boolean {
     const { r } = this; if (r._compilationPromises || r.getRenderTarget() !== this.pass()?.renderTarget) return false; this.drew = true; /* (without a first answer nothing is hidden, so nothing is noted either) */ if (!this.has || this.off) return false;
     if (!this.tested) try { this.tests(); } catch (e) { /* (better all of it drawn than no picture) */ console.error('what is hidden is drawn from now on:', e); this.off = true; return false; }
+    // A kite flies all the way home with the same matrix and geometry.
+    // Only its points move. Three tests its live sphere, but a cached box
+    // could still describe its first flight high above the street.
+    const points = o.geometry.attributes.position;
+    if (points && ('isInterleavedBufferAttribute' in points ? points.data : points).usage !== THREE.StaticDrawUsage &&
+        !o.userData.room && !(o as unknown as Batch).isBatchedMesh) return false;
     let t = this.things.get(o); if (!t) { if (!this.may(o, material)) return false; this.things.set(o, t = { ...asked(), o, material, version: material.version, drawn: 0, last: 0, geometry: -1, places: -1, lively: 0, pieces: (o as unknown as Batch).isBatchedMesh ? [] : null }); if (t.pieces) this.wraps(o as unknown as Batch, t.pieces); }
     t.last = this.picture; if (t.material !== material || t.version !== material.version) { t.material = material; t.version = material.version; t.drawn = 0; }
     // A thing may return from outside the lens before tests() asks again.

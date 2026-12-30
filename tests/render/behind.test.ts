@@ -53,6 +53,23 @@ describe('what stands behind something', () => {
     await all(); expect(FOLK.hides!(0, -1, -30)).toBe(false); now.far = 0; await all(); expect(FOLK.hides!(0, -1, -30)).toBe(true); now.far = 1; await all(); expect(FOLK.hides!(0, -1, -30)).toBe(false); behind.dispose(); expect(FOLK.hides).toBeNull();
   });
   it('holds nothing where the depth is thrown away and no answer ever comes', async () => { const { picture, held } = drawn(4, false), o = box(); for (let i = 0; i < 20; i++) await picture(o); expect(held()).toBe(0); });
+  it.each([false, true])('a kite can fly home without moving its mesh, interleaved %s', async interleaved => {
+    const { picture, held, it: now } = drawn(1), kite = box();
+    const xyz = new Float32Array([0, 0, -10, 1, 0, -10, 0, 1, -10]);
+    const position = interleaved
+      ? new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(xyz, 3).setUsage(THREE.DynamicDrawUsage), 3, 0)
+      : new THREE.BufferAttribute(xyz, 3).setUsage(THREE.DynamicDrawUsage);
+    kite.geometry = new THREE.BufferGeometry().setAttribute('position', position);
+    now.far = 0;
+    for (let i = 0; i < 30; i++) await picture(kite);
+    const before = now.drawn;
+    for (let i = 0; i < 3; i++) position.setZ(i, -1);
+    position.needsUpdate = true;
+    kite.geometry.computeBoundingSphere();
+    await picture(kite);
+    expect(now.drawn).toBe(before + 1);
+    expect(held()).toBe(0);
+  });
   it('shows again what was hidden, also when only every fourth step is a picture', async () => {
     const { it: now, picture } = drawn(1), o = box(); o.position.z = -10; o.updateMatrixWorld(); const goes = async (n: number): Promise<number> => { const was = now.drawn; for (let i = 0; i < n; i++) { await picture(o); for (let k = 0; k < 3; k++) await picture(); } return now.drawn - was; };
     expect(await goes(20)).toBe(20); now.far = 0; await goes(20); expect(await goes(10)).toBe(0); now.far = 1; expect(await goes(20)).toBeGreaterThan(15);
