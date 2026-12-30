@@ -7,6 +7,7 @@ import { givesWay } from '../town/clearing';
 import { fruit, greens, mandarin, packing } from './produce';
 import { bow, yoke } from './yoke';
 import { inPalm } from './offer';
+import { rind } from './rind';
 import { basket, stave } from './bamboo';
 import type { Baskets } from './loads';
 import type { Doll } from '../town/jobs';
@@ -19,7 +20,7 @@ export const onHead = (t: Thing): boolean => t === 'cut hat' || t === 'helmet';
 
 const hex = (h: number): RGB => new THREE.Color(h).toArray() as RGB;
 const ICE = hex(0xb4d4de), CANE = hex(0xc4ab78), BAR = hex(0x55341f);
-interface Bit { g: THREE.BufferGeometry; c: RGB; /** 1: it takes the colour of its owner's own thing */ own?: number; /** it shines so much */ glow?: number; rough?: number }
+interface Bit { g: THREE.BufferGeometry; c: RGB; /** 1: it takes the colour of its owner's own thing */ own?: number; /** it shines so much */ glow?: number; rough?: number; peel?: boolean }
 const rod = (r: number, x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, n = 5): THREE.BufferGeometry => {
   const a = new THREE.Vector3(x0, y0, z0), b = new THREE.Vector3(x1, y1, z1), d = b.clone().sub(a), l = d.length();
   return new THREE.CylinderGeometry(r, r, l, n).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
@@ -110,7 +111,10 @@ const load = (): Bit[] => [...[[-0.18, -0.07], [-0.17, 0.08], [-0.04, 0.01], [0.
 const CHINA: RGB = hex(0xb9b4a6), WOOD: RGB = hex(0x6b4526), POLE: RGB = hex(0xa88a5c), IRON: RGB = hex(0x26262a), STEEL: RGB = hex(0x8d9094), HIDE: RGB = hex(0x3a2a1f);
 const BITS: Readonly<Record<Thing, () => Bit[]>> = {
   umbrella: () => [...([[0, 1], [1, 0.74]] as const).flatMap(([odd, k]): Bit[] => [{ g: canopy(odd, [0, 0.3, 0.62, 0.9]), c: [k, k, k], own: 1, glow: -1, rough: 0.8 }, { g: canopy(odd, [0.9, 1]), c: [k * 0.5, k * 0.47, k * 0.52], own: 1, glow: -1, rough: 0.8 }]), ...Array.from({ length: 8 }, (_, i) => { const a = (i / 4) * Math.PI; return { g: rod(0.006, Math.sin(a) * 0.04, 0.885, Math.cos(a) * 0.04, Math.sin(a) * 0.32, 0.812, Math.cos(a) * 0.32, 3), c: IRON }; }), { g: rod(0.012, 0, 0.87, 0, 0, 0.93, 0, 5), c: IRON }, { g: rod(0.014, 0, -0.1, 0, 0, 0.93, 0), c: POLE, rough: 0.5 }, { g: rod(0.015, 0, -0.13, 0, 0, -0.02, 0, 6), c: WOOD }],
-  mandarin: () => laid(mandarin(), 0, 0, 0, .47),
+  mandarin: () => {
+    const [peel, ...rest] = mandarin();
+    return [{ g: peel, c: [1, 1, 1], peel: true }, ...laid(rest, 0, 0, 0, .47)];
+  },
   bowl: () => [{ g: new THREE.SphereGeometry(0.075, 14, 5, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.36).scale(1, 0.95, 1).translate(0, 0.035, 0), c: CHINA, rough: 0.3 }, { g: new THREE.CircleGeometry(0.068, 14).rotateX(-Math.PI / 2).translate(0, 0.022, 0), c: hex(0xc49a5c), rough: 0.35 }],
   sticks: () => [-0.006, 0.006].map((x) => ({ g: rod(0.0032, x, 0, -0.06, x * 0.4, -0.03, 0.17, 4), c: WOOD })),
   pan: () => [{ g: new THREE.SphereGeometry(0.2, 14, 4, 0, Math.PI * 2, Math.PI * 0.62, Math.PI * 0.38).scale(1, 0.75, 1).translate(0, 0.07, 0.3), c: IRON, rough: 0.45 }, { g: new THREE.CircleGeometry(0.165, 12).rotateX(-Math.PI / 2).translate(0, -0.025, 0.3), c: hex(0xb0702a) }, { g: rod(0.012, 0, 0.0, -0.04, 0, 0, 0.13), c: WOOD }],
@@ -181,7 +185,7 @@ const BITS: Readonly<Record<Thing, () => Bit[]>> = {
 function points(name: Thing): Readonly<Record<'position' | 'normal' | 'aCol' | 'aHow', Float32Array>> {
   const had = POINTS.get(name); if (had) return had;
   const pos: number[] = [], nrm: number[] = [], col: number[] = [], how: number[] = [];
-  for (const { g: raw, c, own = 0, glow = 0, rough = 0.75 } of BITS[name]()) {
+  for (const { g: raw, c, own = 0, glow = 0, rough = 0.75, peel } of BITS[name]()) {
     const g = raw.index ? raw.toNonIndexed() : raw, p = g.attributes.position, n = g.attributes.normal;
     const paint = g.attributes.color;
     for (let i = 0; i < p.count; i++) {
@@ -191,7 +195,8 @@ function points(name: Thing): Readonly<Record<'position' | 'normal' | 'aCol' | '
       pos.push(p.getX(i), p.getY(i), p.getZ(i)); nrm.push(n.getX(i), n.getY(i), n.getZ(i));
       if (paint) col.push(paint.getX(i), paint.getY(i), paint.getZ(i), weight);
       else col.push(...c, weight);
-      how.push(rough, glow);
+      if (peel) how.push(-1 - g.attributes.uv.getX(i), g.attributes.uv.getY(i));
+      else how.push(rough, glow);
     }
   }
   const is = { position: new Float32Array(pos), normal: new Float32Array(nrm), aCol: new Float32Array(col), aHow: new Float32Array(how) }; POINTS.set(name, is); return is;
@@ -223,11 +228,13 @@ export class Things {
     const point = p.add((vec3 as any)(swing.x, swing.dot(swing).mul(.69444), swing.y).mul(col.w.negate().max(0)));
     const place: any = (vec3 as any)(x.xyz.dot(point).add(x.w), y.xyz.dot(point).add(y.w), z.xyz.dot(point).add(z.w)); m.positionNode = place;
     this.flat = (press) => { const f = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide, depthTest: false, depthWrite: false }); f.positionNode = press(place); return f; };
-    m.normalNode = transformNormalToView(normalize((vec3 as any)(x.xyz.dot(n), y.xyz.dot(n), z.xyz.dot(n)))).toVarying();
-    const colour = col.xyz.mul(mix(1, own.xyz, col.w.max(0))).toVarying();
-    m.roughnessNode = how.x.toVarying(); 
+    const normal = transformNormalToView(normalize((vec3 as any)(x.xyz.dot(n), y.xyz.dot(n), z.xyz.dot(n)))).toVarying();
+    const finish = how.toVarying(), peel = finish.x.lessThan(0), surface = rind(normal, finish);
+    m.normalNode = surface.xyz; m.roughnessNode = surface.w;
+    const dye = surface.w.sub(.365).mul(-.82).add(1);
+    const colour = col.xyz.mul(mix(1, own.xyz, col.w.max(0))).toVarying().mul(select(peel, dye, 1));
     // (a sunshade, `glow` below nothing, lets some of the sun through: that is all the light its underside has. The normal is its top's on both sides)
-    const glow = how.y.toVarying(); m.emissiveNode = colour.mul(glow.max(0)); m.colorNode = colour.mul(mix(1, select(frontFacing, 1, this.through), glow.negate().clamp(0, 1)));
+    const glow: any = select(peel, 0, finish.y); m.emissiveNode = colour.mul(glow.max(0)); m.colorNode = colour.mul(mix(1, select(frontFacing, 1, this.through), glow.negate().clamp(0, 1)));
     /* eslint-enable @typescript-eslint/no-explicit-any */
     m.name = 'crowd, things'; this.material = givesWay(steady(m), 'figure'); this.mesh.name = 'things';
     this.meshes = this.kinds.map(({ geo }, i) => { const own = new THREE.Mesh(geo, this.material); own.name = THINGS[i]; own.frustumCulled = false; own.visible = false; own.receiveShadow = true; return own; });
