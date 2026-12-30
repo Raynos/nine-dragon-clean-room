@@ -1,0 +1,77 @@
+[
+  {
+    "id": "01-shallow-paired-lattice",
+    "file": "01-shallow-paired-lattice.glb",
+    "group": "143",
+    "piece": "552",
+    "sha256": "5210b79148a2ee10ab4989241f4dff6d1c3ba302a695160f3e7394728911410e",
+    "normalizedGeometrySHA256": "566cdb5da352343f6c8bcda342e3ef14f42a0d4c5e61eb51db8975afc3578f3e",
+    "candidateTriangles": 2448,
+    "half": [
+      20.2395,
+      1.4,
+      2.5
+    ],
+    "memberPrisms": 204
+  },
+  {
+    "id": "02-k-diagonal-compression",
+    "file": "02-k-diagonal-compression.glb",
+    "group": "131",
+    "piece": "497",
+    "sha256": "d9dd7bcaf83e5709bb9ba10d3c0f70bf9f1d9ce9a935bb906a93007700ab3671",
+    "normalizedGeometrySHA256": "a0c79652c25098206ce0cf8152d115507bb4729346a932d49e5640e4f87c4517",
+    "candidateTriangles": 2328,
+    "half": [
+      26.921,
+      2.1,
+      2.5
+    ],
+    "memberPrisms": 194
+  },
+  {
+    "id": "03-double-storey-cross-lattice",
+    "file": "03-double-storey-cross-lattice.glb",
+    "group": "22",
+    "piece": "290",
+    "sha256": "04a91f31d5d161cc688c880ee883bb22a47de26e337633cc3fdd9202fc672704",
+    "normalizedGeometrySHA256": "751d8cbb87d98864447d80b90cff50f0b5a87b11d66ba1464dd16abf26b1d004",
+    "candidateTriangles": 2052,
+    "half": [
+      20.0,
+      3.0,
+      4.0
+    ],
+    "memberPrisms": 171
+  },
+  {
+    "id": "04-ribbed-floor-plate",
+    "file": "04-ribbed-floor-plate.glb",
+    "group": "1951",
+    "piece": "18028",
+    "sha256": "bb97fe5f90903ae88e866a2b3ce502698e771e0e388ea557695794620dbfa407",
+    "normalizedGeometrySHA256": "957dbbb3e79709345816655079eb6b2fc655a3d7aa70b23ed8fadccb5ea9a841",
+    "candidateTriangles": 156,
+    "half": [
+      3.8365,
+      0.4,
+      7.75
+    ],
+    "memberPrisms": 13
+  },
+  {
+    "id": "05-stepped-sheet-steel-shell",
+    "file": "05-stepped-sheet-steel-shell.glb",
+    "group": "443",
+    "piece": "3103",
+    "sha256": "1f118114762126b71b44604293bf05fcf7434184d6699bfe932211c3f9725b1d",
+    "normalizedGeometrySHA256": "a69907507b5802cd1c3a81a858eace811eaa0f20ac04e82f47769f841b1b6bf8",
+    "candidateTriangles": 516,
+    "half": [
+      4.75,
+      4.6,
+      4.75
+    ],
+    "memberPrisms": 43
+  }
+]

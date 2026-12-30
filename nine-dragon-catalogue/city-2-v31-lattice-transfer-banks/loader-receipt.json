@@ -1,0 +1,42 @@
+{
+  "loader": "Three 0.187 native GLTFLoader import (headless)",
+  "models": [
+    {
+      "file": "01-offset-belt-truss.glb",
+      "triangles": 1356,
+      "meshes": 5,
+      "sha256": "c74741f06e452f6347148f15526897b4c82d8fd27c7fc0c80b58c6825c6981bf"
+    },
+    {
+      "file": "02-double-intersection-web.glb",
+      "triangles": 852,
+      "meshes": 5,
+      "sha256": "463c23f370c3b3990b7c5bcb3fbcbe12b22138c2b572f8370d518bcee96e6804"
+    },
+    {
+      "file": "03-collared-pier-shaft.glb",
+      "triangles": 684,
+      "meshes": 3,
+      "sha256": "b4d903553d5976194e69d6c38a1e76a705a78574df104d1be1778581fc0abab5"
+    },
+    {
+      "file": "04-stepped-transfer-plate.glb",
+      "triangles": 264,
+      "meshes": 4,
+      "sha256": "9d9a3c6a91023fd2f85a794a8a5d1bbca4d75917b6bbd52e9191adb6da683e8e"
+    },
+    {
+      "file": "05-folded-balcony-tray.glb",
+      "triangles": 216,
+      "meshes": 5,
+      "sha256": "b0c045e8c678f4da4c9e5ea48912a78be6328a335bee82011a52cfbb9d711ba4"
+    },
+    {
+      "file": "06-long-transfer-deck.glb",
+      "triangles": 552,
+      "meshes": 5,
+      "sha256": "cdec03d718b5de5ea54894f029b723483aad211c4496cdc0e955de3b1ce29a00"
+    }
+  ],
+  "validGLBs": 6
+}

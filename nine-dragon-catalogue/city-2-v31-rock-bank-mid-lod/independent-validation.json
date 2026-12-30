@@ -1,0 +1,76 @@
+{
+  "source": "f34a16eb06df1f15f7fbcc147aa062fb73ea94d8",
+  "distinctBinaryGLBs": 5,
+  "distinctTopologyHashes": 5,
+  "allStockRockLedgerExact": 218,
+  "allOriginalPaneIdentities": 218,
+  "allOriginalNonSeatParts": 218,
+  "allNewAuthoredSeatTrianglesOutsideApertureAndInsideStockBounds": true,
+  "checks": [
+    {
+      "cell": "2,3,2",
+      "model": "01-compressed-masonry-rebates.glb",
+      "archiveSHA256": "2514b73a4ca8e593b25f7569cad9592947340826dbea88fb020180a25638f80f",
+      "binarySHA256": "faeb4b0f92bec95684f66a273a5cbb0133459200d5a5147fae50e8f283c8ff01",
+      "trianglePositionAndWindingExactExceptPreviewDegenerates": true,
+      "strictUnitNormalsAndPositiveWinding": true,
+      "droppedPreviewDegenerates": 252,
+      "addressesComparedToHour9Ledger": 54,
+      "newAuthoredSeats": 49,
+      "stockHewnMossTrianglesExact": 13350,
+      "stockNonSeatPartsUnchanged": 54
+    },
+    {
+      "cell": "5,3,2",
+      "model": "02-timber-rail-lintel-bands.glb",
+      "archiveSHA256": "b8366261092313f12a7f95e3f9514f3bc15bcde49d0868a3ea1461de76ff9bef",
+      "binarySHA256": "fc29650a0c3ca583133041f6bd51874da1f315dcf06d8e2b6ce1bdee718a18c9",
+      "trianglePositionAndWindingExactExceptPreviewDegenerates": true,
+      "strictUnitNormalsAndPositiveWinding": true,
+      "droppedPreviewDegenerates": 208,
+      "addressesComparedToHour9Ledger": 44,
+      "newAuthoredSeats": 44,
+      "stockHewnMossTrianglesExact": 12168,
+      "stockNonSeatPartsUnchanged": 44
+    },
+    {
+      "cell": "6,5,1",
+      "model": "03-faceted-exposed-hewn-collars.glb",
+      "archiveSHA256": "471af0ee65b9593f279beae9723817e93278bc48709e0f040a21deeeaddedab0",
+      "binarySHA256": "0e4c6aea81c609915d160dc82eddc59959815248522e99fc0a75522f2e3af900",
+      "trianglePositionAndWindingExactExceptPreviewDegenerates": true,
+      "strictUnitNormalsAndPositiveWinding": true,
+      "droppedPreviewDegenerates": 220,
+      "addressesComparedToHour9Ledger": 42,
+      "newAuthoredSeats": 42,
+      "stockHewnMossTrianglesExact": 11838,
+      "stockNonSeatPartsUnchanged": 42
+    },
+    {
+      "cell": "2,2,1",
+      "model": "04-walk-clearance-drainage-sills.glb",
+      "archiveSHA256": "03ef12101800504f48322214ff99bf7c7f2fc79a78fb16b3ea5e28b3eb843416",
+      "binarySHA256": "92bfb10921701c83020fbfe6a92eb42d4930c8791d614623cc8012839193095f",
+      "trianglePositionAndWindingExactExceptPreviewDegenerates": true,
+      "strictUnitNormalsAndPositiveWinding": true,
+      "droppedPreviewDegenerates": 184,
+      "addressesComparedToHour9Ledger": 39,
+      "newAuthoredSeats": 39,
+      "stockHewnMossTrianglesExact": 10584,
+      "stockNonSeatPartsUnchanged": 39
+    },
+    {
+      "cell": "7,1,7",
+      "model": "05-tapered-weathered-hood-seats.glb",
+      "archiveSHA256": "311637120d1644aac8efacbd91b9812d812acad690c36fe86b86bc7e581dccfc",
+      "binarySHA256": "7130632f8ab3725ae826775e8baf71f1012144d6428d1a72b63c230d8756fcdc",
+      "trianglePositionAndWindingExactExceptPreviewDegenerates": true,
+      "strictUnitNormalsAndPositiveWinding": true,
+      "droppedPreviewDegenerates": 160,
+      "addressesComparedToHour9Ledger": 39,
+      "newAuthoredSeats": 39,
+      "stockHewnMossTrianglesExact": 10236,
+      "stockNonSeatPartsUnchanged": 39
+    }
+  ]
+}

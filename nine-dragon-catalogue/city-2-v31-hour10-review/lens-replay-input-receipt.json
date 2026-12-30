@@ -1,0 +1,86 @@
+[
+  {
+    "file": "lenses/archive-dive-9000ms.json.gz",
+    "decodedSHA256": "03577b437ab1f805e80118b07f23af36e46eaff24c930c9716ea813f482db595"
+  },
+  {
+    "file": "lenses/archive-wide-2000ms.json.gz",
+    "decodedSHA256": "9d5850997fedb7f536fb4cc5da1db530e4666fdfa0ac5f9f21ea31d060c0d269"
+  },
+  {
+    "file": "lenses/archive-wide-4000ms.json.gz",
+    "decodedSHA256": "495189f107e4657452635f9ee12fc52d5b437dc3e0b506b2d2938954987cdaee"
+  },
+  {
+    "file": "lenses/golden-bridges.json.gz",
+    "decodedSHA256": "0f505b99fa0213fc50ced3036355a30c921a20ba8483f96b0c68fb385e18411b"
+  },
+  {
+    "file": "lenses/golden-carp-on-cables.json.gz",
+    "decodedSHA256": "2cb274689f467534b0e8994af2e3facf95e0f89415ce04b983576f490f77021a"
+  },
+  {
+    "file": "lenses/golden-hanging-houses.json.gz",
+    "decodedSHA256": "a6e56a3108a39a8bfa85c6ce9dcb8f7fa320070878987fc42dbc09b126d527f3"
+  },
+  {
+    "file": "lenses/golden-mills.json.gz",
+    "decodedSHA256": "1d1944687e55c7f42f96eaceb13e5b9ac6e4ae316efd3aa527e336a036bea686"
+  },
+  {
+    "file": "lenses/golden-spiral-down.json.gz",
+    "decodedSHA256": "765c08c3cd6d89ebebb2e28127f22b0612f26f8244eeb7aa905b5f087e40ad2f"
+  },
+  {
+    "file": "lenses/golden-train-bridge.json.gz",
+    "decodedSHA256": "ec55bbf1cb39b9c5a73e4a68410e49a85a40115135e891e7d233d84d2ab595c0"
+  },
+  {
+    "file": "lenses/harbour-dive-4500ms.json.gz",
+    "decodedSHA256": "37d2b3d88fbb4adbf1543a603b4fa0ab6d9a040ce1f575cb2e19f3c34dc35d35"
+  },
+  {
+    "file": "lenses/harbour-wide-1500ms.json.gz",
+    "decodedSHA256": "7689cb5fd9a4ec27d22191dc303abf1d548ae7db9384eb6b6bdd0e56ac3e069e"
+  },
+  {
+    "file": "lenses/harbour-wide-3000ms.json.gz",
+    "decodedSHA256": "84543acca2bddaedb8a176d12a3d91688f39930549bd442bc2c398581cba12f7"
+  },
+  {
+    "file": "lenses/harbour-wide-6000ms.json.gz",
+    "decodedSHA256": "c23228ecd571201865b1a837092aba7e28c1e98e3ae6651672db5e1cb84d70f6"
+  },
+  {
+    "file": "lenses/zone-hanging-village.json.gz",
+    "decodedSHA256": "7bc9bdf27e8800d58036597e62b9784b14e91c8026c9b59eb5a2cfbff985a2ec"
+  },
+  {
+    "file": "lenses/zone-kitchen-line.json.gz",
+    "decodedSHA256": "25c7450b54279683461f2aae8dcbe1d97b83fcbb36b5af0795315ef8f4ec390a"
+  },
+  {
+    "file": "lenses/zone-lantern-terrace.json.gz",
+    "decodedSHA256": "32788424644a01243388036cc8f1fc5e6ad0d0959dd89fec0c5f1c0c0318e505"
+  },
+  {
+    "file": "lenses/zone-mill-roofs.json.gz",
+    "decodedSHA256": "26ecf3504ecb70ddfdd94996bc04264057157bcb61b5659eab6a94f8bf359fb7"
+  },
+  {
+    "file": "lenses/zone-spiral.json.gz",
+    "decodedSHA256": "9292e69e8ff06966b18d20d7bfa49e4343b45180f5268ad857c958b8068b40c7"
+  },
+  {
+    "file": "lenses/zone-station-road.json.gz",
+    "decodedSHA256": "6dadf7343a4a8dae437a6b22848a242b8269150e779b96ef8b447534300e5b35"
+  },
+  {
+    "file": "lenses/zone-west-market.json.gz",
+    "decodedSHA256": "8d12253d806b78d52095820bb15895b383e65afc4d7831122ed27ce682063088"
+  },
+  {
+    "file": "lenses/zone-white-wards.json.gz",
+    "decodedSHA256": "452f9a22527286cc62c276b329495359659a562430115bb03bb074ac3f94f466"
+  }
+]

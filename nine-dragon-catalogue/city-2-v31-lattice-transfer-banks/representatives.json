@@ -1,0 +1,131 @@
+[
+  {
+    "id": "01-offset-belt-truss",
+    "file": "01-offset-belt-truss.glb",
+    "description": "46.8m existing wide low span; two-stage staggered web, center tie belt, paired side frames and original deck",
+    "group": "61",
+    "piece": "337",
+    "sourceOwners": [
+      "337"
+    ],
+    "sha256": "c74741f06e452f6347148f15526897b4c82d8fd27c7fc0c80b58c6825c6981bf",
+    "normalizedGeometrySHA256": "da43243f112c096637e458328979bff955b32d2522000c582c88b13c826660a5",
+    "candidateTriangles": 1356,
+    "half": [
+      23.4,
+      2.3,
+      4.0
+    ],
+    "memberPrisms": 113
+  },
+  {
+    "id": "02-double-intersection-web",
+    "file": "02-double-intersection-web.glb",
+    "description": "33m existing tall crossing; oblique double-intersection lattice, end posts and original full deck",
+    "group": "14",
+    "piece": "282",
+    "sourceOwners": [
+      "282"
+    ],
+    "sha256": "463c23f370c3b3990b7c5bcb3fbcbe12b22138c2b572f8370d518bcee96e6804",
+    "normalizedGeometrySHA256": "f7c32358dfe7b5be9423f6c2df1b585a6b0c6d69314b6b8012e92975330b9e99",
+    "candidateTriangles": 852,
+    "half": [
+      16.5,
+      3.0,
+      4.0
+    ],
+    "memberPrisms": 71
+  },
+  {
+    "id": "03-collared-pier-shaft",
+    "file": "03-collared-pier-shaft.glb",
+    "description": "34m existing opaque shaft; engaged corner pilasters, blind masonry cores and continuous cross-collars",
+    "group": "503",
+    "piece": "3441",
+    "sourceOwners": [
+      "3441"
+    ],
+    "sha256": "b4d903553d5976194e69d6c38a1e76a705a78574df104d1be1778581fc0abab5",
+    "normalizedGeometrySHA256": "7cc6d4ad6667cb64716b9637012e45bb2aecb9aba52e1068dd65134e8f1c3c58",
+    "candidateTriangles": 684,
+    "half": [
+      3.25,
+      17.0,
+      1.9
+    ],
+    "memberPrisms": 57
+  },
+  {
+    "id": "04-stepped-transfer-plate",
+    "file": "04-stepped-transfer-plate.glb",
+    "description": "Two existing thick cast transfer/storey plate profiles with deep fascia, full bearing body and stepped underside",
+    "group": "503",
+    "piece": "3470",
+    "sourceOwners": [
+      "3470",
+      "3472"
+    ],
+    "sha256": "9d9a3c6a91023fd2f85a794a8a5d1bbca4d75917b6bbd52e9191adb6da683e8e",
+    "normalizedGeometrySHA256": "22c573a5d69ff9b2975dc88b34f19082740929672230c7ec1bef370738a2af82",
+    "candidateTriangles": 264,
+    "half": [
+      5.75,
+      0.4,
+      17.2
+    ],
+    "memberPrisms": 22
+  },
+  {
+    "id": "05-folded-balcony-tray",
+    "file": "05-folded-balcony-tray.glb",
+    "description": "Existing fourteen steel square balcony trays; paired folded rims, two-direction understiffeners and corner seats",
+    "group": "2617",
+    "piece": "21523",
+    "sourceOwners": [
+      "21523",
+      "21521",
+      "21535",
+      "21536",
+      "21537",
+      "21534",
+      "21509",
+      "21538",
+      "21524",
+      "21522",
+      "21525",
+      "21508",
+      "21510",
+      "21512"
+    ],
+    "sha256": "b0c045e8c678f4da4c9e5ea48912a78be6328a335bee82011a52cfbb9d711ba4",
+    "normalizedGeometrySHA256": "f04e9497ed72989a64bec9c864792e7565724574220f97b485655ab2902af8c8",
+    "candidateTriangles": 216,
+    "half": [
+      3.41,
+      0.3,
+      3.4675
+    ],
+    "memberPrisms": 18
+  },
+  {
+    "id": "06-long-transfer-deck",
+    "file": "06-long-transfer-deck.glb",
+    "description": "Two existing 35.6m balcony carry-decks; longitudinal girder and transverse lattice of supports under stock plate",
+    "group": "2617",
+    "piece": "21527",
+    "sourceOwners": [
+      "21527",
+      "21514"
+    ],
+    "sha256": "cdec03d718b5de5ea54894f029b723483aad211c4496cdc0e955de3b1ce29a00",
+    "normalizedGeometrySHA256": "b3c80f3d99eb96c9175a739dcaa25b6a9e7045cf4295c7817ed84d55cb8ee698",
+    "candidateTriangles": 552,
+    "half": [
+      17.8,
+      0.3,
+      6.2
+    ],
+    "memberPrisms": 46
+  }
+]

@@ -1,0 +1,144 @@
+{
+  "resolution": [
+    1280,
+    800
+  ],
+  "renderMode": "FrontSide native geometry CPU depth raster, exact current source camera, stock desktop cell admission and conservative cover masks. No live game shader; GLB model profiles separate.",
+  "results": {
+    "archive-wide-2000ms": {
+      "sourceVisibleStockPixels": 4362,
+      "candidatePixels": 4162,
+      "stockPixelsRevealingExistingDepth": 200,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 2095,
+      "framePercentChanged": 0.20458984375000003,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 577,
+        "2": 0,
+        "3": 902,
+        "4": 0,
+        "5": 616
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "harbour-wide-3000ms": {
+      "sourceVisibleStockPixels": 4441,
+      "candidatePixels": 4037,
+      "stockPixelsRevealingExistingDepth": 404,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 2105,
+      "framePercentChanged": 0.20556640625,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 377,
+        "2": 985,
+        "3": 0,
+        "4": 0,
+        "5": 743
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "harbour-dive-4500ms": {
+      "sourceVisibleStockPixels": 5372,
+      "candidatePixels": 5246,
+      "stockPixelsRevealingExistingDepth": 126,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 848,
+      "framePercentChanged": 0.0828125,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 442,
+        "2": 145,
+        "3": 0,
+        "4": 261,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-harbour-west-span": {
+      "sourceVisibleStockPixels": 15175,
+      "candidatePixels": 13184,
+      "stockPixelsRevealingExistingDepth": 1991,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 6033,
+      "framePercentChanged": 0.5891601562500001,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 6033,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    },
+    "inspection-archive-east-span": {
+      "sourceVisibleStockPixels": 18384,
+      "candidatePixels": 17886,
+      "stockPixelsRevealingExistingDepth": 498,
+      "framePixels": 1024000,
+      "changedRGBAtLeast8": 7872,
+      "framePercentChanged": 0.76875,
+      "changedOutsideTargetOwnerUnion": 0,
+      "changedByStockDesign": {
+        "1": 0,
+        "2": 0,
+        "3": 7872,
+        "4": 0,
+        "5": 0
+      },
+      "nearOrCoveredTargetsHeld": 0
+    }
+  },
+  "photos": [
+    {
+      "file": "01-existing-east-crossing-wide.jpg",
+      "dimensions": [
+        2100,
+        1240
+      ],
+      "sha256": "e6ebda2ee4a14b28aa230f1b585a77c2cab251bca445d28e3d07355eb208996d"
+    },
+    {
+      "file": "02-native-crossings-harbour-wide.jpg",
+      "dimensions": [
+        2100,
+        1240
+      ],
+      "sha256": "e93e8e3d1e67eaad7e68146a80a32e04e69080f71b6dccb18f97946b3fe9be4f"
+    },
+    {
+      "file": "03-native-crossings-floor-plates.jpg",
+      "dimensions": [
+        2100,
+        1240
+      ],
+      "sha256": "de03f18dcc0eb8f07bcbbb736460f6f868e04bb8062f11778d8853d9614441f3"
+    },
+    {
+      "file": "04-five-native-structural-models.jpg",
+      "dimensions": [
+        1720,
+        1600
+      ],
+      "sha256": "883a4e6e8ebb8c32bd32bfec6c851a4d61c3734c58da52c2dbc8b10d050f97c7"
+    },
+    {
+      "file": "05-reaimed-harbour-west-span.jpg",
+      "dimensions": [
+        2100,
+        1240
+      ],
+      "sha256": "2ed559ae80f78d080127fb1e9d6c2ed75c7bc508404feda6ce21851521ef9032"
+    },
+    {
+      "file": "06-reaimed-archive-east-span.jpg",
+      "dimensions": [
+        2100,
+        1240
+      ],
+      "sha256": "f46c4b046c3e2bf119222591f216ef38ed1f90bcddf5882a15e9aec8095836d6"
+    }
+  ]
+}

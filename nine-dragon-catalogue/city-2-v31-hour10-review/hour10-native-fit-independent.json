@@ -1,0 +1,56 @@
+{
+  "plate": {
+    "references": 13,
+    "matchedReferences": 13,
+    "nativeRows": 13,
+    "stableSourcePieces": 13,
+    "geometricCandidateRows": 13,
+    "geometricCandidateStablePieces": 13,
+    "heldOnlyRows": 0
+  },
+  "steel": {
+    "references": 7,
+    "matchedReferences": 7,
+    "nativeRows": 7,
+    "stableSourcePieces": 6,
+    "geometricCandidateRows": 7,
+    "geometricCandidateStablePieces": 6,
+    "heldOnlyRows": 0
+  },
+  "lattice": {
+    "references": 29,
+    "matchedReferences": 29,
+    "nativeRows": 29,
+    "stableSourcePieces": 21,
+    "geometricCandidateRows": 29,
+    "geometricCandidateStablePieces": 21,
+    "heldOnlyRows": 0
+  },
+  "worker5053": {
+    "references": 56,
+    "matchedReferences": 56,
+    "nativeRows": 14,
+    "stableSourcePieces": 14,
+    "geometricCandidateRows": 11,
+    "geometricCandidateStablePieces": 11,
+    "heldOnlyRows": 3
+  },
+  "worker-banks": {
+    "references": 236,
+    "matchedReferences": 236,
+    "nativeRows": 59,
+    "stableSourcePieces": 59,
+    "geometricCandidateRows": 48,
+    "geometricCandidateStablePieces": 48,
+    "heldOnlyRows": 11
+  },
+  "_total": {
+    "references": 341,
+    "uniqueNativeRows": 122,
+    "uniqueStablePieces": 113,
+    "geometryCandidateRows": 108,
+    "geometryCandidateStablePieces": 99,
+    "heldOnlyRows": 14,
+    "note": "rock addressed meshes tracked separately; exact native box row claims not double-counted"
+  }
+}

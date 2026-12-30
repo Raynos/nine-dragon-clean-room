@@ -1,0 +1,46 @@
+{
+  "source": "archive/dive-9000ms",
+  "exactSourceCamera": [
+    7.99467,
+    268.94534,
+    109.7749
+  ],
+  "target": [
+    -20.088576213978136,
+    271.18284207555234,
+    99.46350501450064
+  ],
+  "fov": 52,
+  "sourceTriangles": 371920,
+  "contextCells": 73,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 2137,
+  "trialTargetVisiblePixels": 2132,
+  "stockVisibleOwnerFaces": 2,
+  "trialVisibleOwnerFaces": 2,
+  "exactGuardScreenPixels": 1268,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 1268,
+  "fullFrameSignificantChangePixels": 351,
+  "fullFrameSignificantChangePercent": 0.0609375,
+  "recessGeomPixels": 297,
+  "visibleGeomPixelsByDesign": {
+    "03-double-web-backwall": 0,
+    "02-folded-transfer-sill": 0,
+    "04-stepped-cassette-housebank": 297,
+    "01-channelled-support-face": 0,
+    "05-tiered-crown-housebank": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "188": 137,
+    "190": 2000
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "188": 137,
+    "190": 1995
+  },
+  "occlusionTransitionPixels": 5,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched recorded source trace lens, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

@@ -1,0 +1,15 @@
+{
+  "nativeInfo": {
+    "source": "f34a16eb06df1f15f7fbcc147aa062fb73ea94d8",
+    "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+    "cuts": 289,
+    "standingRoofs": 3123,
+    "cells": 330,
+    "activeCityPieces": 59236
+  },
+  "priorQueueRows": 59,
+  "exactCurrentMatches": 59,
+  "rowMoves": 59,
+  "indexMoves": 0,
+  "held": []
+}
