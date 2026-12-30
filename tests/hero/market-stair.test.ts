@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import { create } from '../../src/hero/hero';
+import { Flow } from '../../src/hero/anim/flow';
+import { Pose } from '../../src/hero/anim/pose';
 import { HIM } from '../../src/hero/him';
 import { onTreads, RAYS } from '../../src/hero/treads';
 import { M } from '../../src/metrics';
@@ -67,3 +69,24 @@ it.each([[1, .35], [2, .35], [1, 1], [2, 1]])(
     expect(Math.max(up.gap, down.gap), note).toBeLessThan(.04);
     expect(Math.max(up.worst, down.worst), note).toBeLessThan(.22);
   });
+
+it('keeps the same stone when the last swing frame cleared a high riser', () => {
+  // The old boot was high enough to delay the plant. It still reached
+  // its target in the next draw. Carrying the swing through a second
+  // frame then kicked that planted boot across the next riser.
+  const b = create(HIM.params, HIM.seed, 'npcPhone'), flow = new Flow(b.rig), dt = 1 / 30;
+  function draw(y: number, z: number, ankleY: number, ankleZ: number, stands: boolean) {
+    const p = new Pose();
+    p.footR.pos.set(-.1, ankleY, ankleZ);
+    flow.lower(p, dt, 0, y, z, 0, { L: false, R: stands }, false, true, null, () => false);
+    flow.upper(b.anim.S.localQ, dt);
+    return [p.footR.pos.y + y, p.footR.pos.z + z];
+  }
+  draw(0, 0, .46, .14, false);
+  const ankle = draw(.145, .21, .245, .34, true);
+  expect(ankle[0]).toBeCloseTo(.39, 3);
+  expect(ankle[1]).toBeCloseTo(.55, 3);
+  const after = draw(.3, .46, .09, .09, true);
+  expect(after[0]).toBeCloseTo(ankle[0], 3);
+  expect(after[1]).toBeCloseTo(ankle[1], 3);
+});

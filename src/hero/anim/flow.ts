@@ -181,6 +181,13 @@ export class Flow {
         if (missed) foot.speed.set(0, 0, 0);
         if (!holds && drops?.[sd]) { const fall = Math.exp(-DROPS * dt); foot.off.y *= fall; foot.speed.y *= fall; }
         if (holds) { const down = Math.exp(-LANDS * dt); foot.off.y *= down; foot.speed.y *= down; toe.off.multiplyScalar(down); toe.speed.multiplyScalar(down); }
+        // His previous boot may be a riser too high for `holds`, yet
+        // already be at its target by the end of this swing. Anchor that
+        // arrival now so the next rise cannot carry it over the edge.
+        if (same && stands[sd] && !holds && foot.off.lengthSq() < .01 ** 2) {
+          down[sd] = true;
+          foot.speed.set(0, 0, 0);
+        }
         v.add(foot.off); foot.show(v, dt);
         if (holds && dt > 0) foot.went.set(at.x - x, at.y - y, at.z - z).multiplyScalar(1 / dt);
         if (holds) foot.step.set(at.x - x, at.y - y, at.z - z).multiplyScalar(1 / room); // (seen from him it did go: when it is let go it may go on at that)
