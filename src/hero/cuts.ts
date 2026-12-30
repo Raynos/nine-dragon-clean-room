@@ -60,6 +60,7 @@ export interface Grow {
   g: Geo; sk: Skin; name: CutName; col: RGB; hk: number; origin: Vector3; head: number; neck: number; q: number; seed: number;
   /** The street mesh cut keeps only a single quad across a lock. */ street?: boolean;
   /** Linen tied around the brow leaves the crown uncovered. */ openTop?: boolean;
+  /** On close residents the sparse roots show some of the scalp. */ skin?: RGB;
   /** grey among the black, 0 to 1 */ grey: number; /** pressed flat by what is worn over it */ under: boolean;
   /** the skull's skin at an angle and a height */ cast(theta: number, Y: number, out: Vector3): void; /** the first free number for a lock */ card: number;
 }
@@ -119,18 +120,31 @@ export function growHair(o: Grow): void {
   };
   const place = (p: Vector3): Vector3 => p.multiplyScalar(hk).add(origin);
   {
+    const scalp = C.hang ? undefined : o.skin;
     const m = g.mark(), nu = n_(C.curls ? 40 : 34, 22), nv = n_(C.hang ? 13 : 11, 8);
     // (closer together where the edge drops from the temple)
     const at: number[] = []; { const w = (th: number): number => 1 + 1.6 * G(Math.abs(th) - 1.04, 0.2) + (Math.abs(th) > 2.2 ? -0.3 : 0), n = 240, sum = [0]; for (let i = 0; i < n; i++) sum.push(sum[i] + w(-Math.PI + ((i + 0.5) / n) * Math.PI * 2)); for (let i = 0, k = 0; i <= nu; i++) { const want = (i / nu) * sum[n]; while (k < n && sum[k + 1] < want) k++; at.push(-Math.PI + (Math.min(n, k + (want - sum[k]) / ((sum[k + 1] ?? sum[k] + 1) - sum[k])) / n) * Math.PI * 2); } at[nu] = Math.PI; }
     sk.one(o.head);
     g.grid(nu, nv, (i, j) => {
-      const th = at[j], s = i / nv, lo = low(th), Y = lerp(lo, TOP, s ** 0.9); on(th, Y, 0, P);
+      const th = at[j], s = i / nv, lo = low(th);
+      const Y = lerp(lo, TOP, s ** (scalp ? 1.07 : .9));
+      on(th, Y, 0, P);
       const u = across(P), f = C.curls ? curl(th, Y) : furrow(u, Y), deep = (C.curls ? 0.005 : 0.0026 * C.rough) * (o.under && Y > 0.07 ? 0.2 : 1) * ss(0, 0.2, s) * (i === nv ? 0 : 1);
       on(th, Y, deep * f, P);
       // (hair lies over to either side of its parting)
       if (C.comb === 'part' && Y > YC) P.y -= 0.0045 * G(P.x - AT.x, 0.007) * ss(0.02, 0.05, Y - lo);
       const k = tone(u, th, Y), c = dye(u, th, k);
-      return g.vert(place(P), sk, u * 0.085 * hk, Y * hk, MAT.hair, [...c, 0.92], -1, C.hang && lo < 0.03 ? 0.004 + (Y - lo) * 0.7 : Y - lo);
+      let depth = C.hang && lo < .03 ? .004 + (Y - lo) * .7 : Y - lo;
+      if (scalp && depth < .02) {
+        // The gaps between the first fibres show the skin beneath.
+        // Broader and less regular on the temples than over the brow.
+        const side = G(Math.abs(th) - 1.16, .34);
+        const part = .5 + .5 * Math.sin(19 * th + o.seed * .068 + Math.cos(7 * th));
+        const pale = ss(.011 + .006 * side, 0, depth) * (.16 + .04 * side + .10 * part);
+        for (let channel = 0; channel < 3; channel++) c[channel] = lerp(c[channel], scalp[channel] * .79, pale);
+        depth *= 1 - .21 * ss(.02, 0, depth) * (.51 + part);
+      }
+      return g.vert(place(P), sk, u * .085 * hk, Y * hk, MAT.hair, [...c, .92], -1, depth);
     }, false);
     g.smooth(m);
     // (the two ends of every row are one place)
