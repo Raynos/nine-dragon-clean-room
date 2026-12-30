@@ -154,6 +154,8 @@ export function wallWith(s: Shape, [x0, y0, x1, y1]: Hole, holes: readonly Hole[
     const edge = holes.filter((h) => h[0] < cx && h[2] > cx && h[1] >= ys[j + 1] - 1e-3).reduce((m, h) => Math.min(m, h[1]), y1);
     s.quad([xs[i], ys[j], 0], [xs[i + 1], ys[j], 0], [xs[i + 1], ys[j + 1], 0], [xs[i], ys[j + 1], 0], paint, { u0: xs[i], v0: ys[j], top: edge - ys[j + 1], base: ys[j] - y0 });
   }
+  // A pressed frame and its glass seal a shallow opening completely.
+  if (!thick) return;
   const inner = { ...soffit, wet: .15 };
   for (const [a, b, c, d] of holes) {
     s.quad([a, b, 0], [a, b, -thick], [a, d, -thick], [a, d, 0], inner, { v0: b }); s.quad([c, b, -thick], [c, b, 0], [c, d, 0], [c, d, -thick], inner, { v0: b });

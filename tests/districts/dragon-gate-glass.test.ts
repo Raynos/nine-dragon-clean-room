@@ -35,6 +35,22 @@ it('seats the glass between the solid city wall and the outer grille on all four
   expect(count).toBeGreaterThan(180);
 });
 
+it('fixes a projecting frame around each edge of the tea-house glass, under the grille', () => {
+  const street = streetShapes(PLAN).look.shapes[PLAN.id]!;
+  const p = street.panes.find(({at:[x,y,z],right:[u]}) =>
+    x > -17.9 && x < -10.5 && y > 253 && y < 259 && u > .99 && Math.abs(z - 97.7) < .04)!;
+  const [x,y,z] = p.at, ends = new Set<string>();
+  street.each((...points) => {
+    for (const [a,b,c] of points) {
+      if (c - z < .024 || c - z > .057) continue;
+      const left = a < x-.02 && a > x-.05, right = a > x+p.wide+.02 && a < x+p.wide+.05;
+      const low = b < y-.02 && b > y-.05, high = b > y+p.tall+.02 && b < y+p.tall+.05;
+      if ((left || right) && (low || high)) ends.add((left ? 'left' : 'right') + (low ? ' foot' : ' head'));
+    }
+  });
+  expect([...ends].sort()).toEqual(['left foot','left head','right foot','right head']);
+});
+
 it('keeps the residents and unlit rooms in their own windows when a street streams back in another order', () => {
   const { panes } = streetShapes(PLAN).look.shapes[PLAN.id]!;
   const read = (items: typeof panes) => {

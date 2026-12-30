@@ -150,6 +150,18 @@ const windowIn = (s: Shape, o: Opening): void => {
   // at the back and let the steel sections project over the sill.
   const trim: Paint = { scan: 'metal-flaking', tint: o.frame, wet: .8, grime: .7 }, z = o.z || -.022;
   s.pane({ at: [o.x, o.y, z + .01], wide: o.w, tall: o.h, room: o.room, lit: o.lit, colour: o.colour, who: o.who });
+  // Two slopes of pressed steel meet on a raised seam. Mitred corners
+  // shut out the light without end caps buried in the adjoining jamb.
+  const lip = (out: number, depth: number): V3[] => {
+    const x = o.x-out, y = o.y-out, X = o.x+o.w+out, Y = o.y+o.h+out;
+    return [[x,y,z+depth],[X,y,z+depth],[X,Y,z+depth],[x,Y,z+depth]];
+  };
+  const wall = lip(.048,.003), ridge = lip(.024,.061), glass = lip(-.018,.009);
+  for (let i = 0; i < 4; i++) {
+    const j = (i+1)%4;
+    s.quad(wall[i],wall[j],ridge[j],ridge[i],trim);
+    s.quad(ridge[i],ridge[j],glass[j],glass[i],trim);
+  }
   if (o.grille) {
     const bars = Math.ceil(o.w / .145), y = o.y + Math.min(o.h * .72, .96);
     for (let i = 1; i < bars; i++) {
@@ -246,7 +258,8 @@ function drawHouse(s: Shape, h: House, u: Upper, all: readonly House[] = [h], ro
     }
     s.box([0, h.ground - .12, 0], [W, h.ground + .1, .2], SLAB, { skip: 'z' });
     for (const f of u.storeys) {
-      wallWith(s, [0, f.y, W, f.y + f.tall], f.holes.map((q): Hole => [q.x, q.y, q.x + q.w, q.y + q.h]), u.paint, .16); for (const q of f.holes) { windowIn(s, q); s.box([q.x - .08, q.y - .09, 0], [q.x + q.w + .08, q.y, .11], SLAB, { skip: 'z' }); }
+      wallWith(s, [0, f.y, W, f.y + f.tall], f.holes.map((q): Hole => [q.x, q.y, q.x + q.w, q.y + q.h]), u.paint, 0);
+      for (const q of f.holes) { windowIn(s, q); s.box([q.x - .08, q.y - .09, 0], [q.x + q.w + .08, q.y, .11], SLAB, { skip: 'z' }); }
       for (const q of f.rooms) {
         rooms?.push(boxOf(h, q.x0, q.x1, q.y0, q.y1, 0, q.out));
         s.box([q.x0, q.y0, 0], [q.x1, q.y1, q.out], q.paint, { skip: 'z' }); roofed(q.x0, q.x1, q.y1, q.out); for (const o of q.holes) windowIn(s, o); }
