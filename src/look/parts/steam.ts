@@ -21,7 +21,14 @@ export function litBy(lamps: readonly Lamp[], [x, y, z]: V3): [number, number, n
 const PUFFS = 7;
 export function steamMesh(places: readonly Steam[], lamps: readonly Lamp[], noise: THREE.Texture, /** TSL: the sky's own light at a place, if the page knows it */ sky?: (p: N) => N, /** TSL: how much of the lamps' power there is at a place: steam goes dark with the signs beside it */ power?: (p: N) => N): { mesh: THREE.Mesh; time: N } {
   const n = places.length * PUFFS, at = new Float32Array(n * 4), how = new Float32Array(n * 4), low = new Float32Array(n * 3), top = new Float32Array(n * 3);
+  // The positions in the vertex buffer describe one card at the origin.
+  // Bound the whole rise instead. At full size a corner reaches 1.2 widths
+  // sideways and 1.5 high, with another .35 sideways for the drifting centre.
+  const room = new THREE.Box3(), point = new THREE.Vector3();
   places.forEach((s, i) => { const a = litBy(lamps, s.at), b = litBy(lamps, [s.at[0], s.at[1] + s.high * .8, s.at[2]]);
+    const [x, y, z] = s.at, edge = Math.abs(s.wide) * 1.55 + .01;
+    room.expandByPoint(point.set(x - edge, y + Math.min(0, s.high) - edge, z - edge));
+    room.expandByPoint(point.set(x + edge + .25, y + Math.max(0, s.high) + edge, z + edge));
     for (let k = 0; k < PUFFS; k++) { const q = i * PUFFS + k; at.set([...s.at, k / PUFFS], q * 4); how.set([s.high, s.wide, s.thick, (i * 7.31 + k * 3.17) % 1], q * 4); low.set(a, q * 3); top.set(b, q * 3); } });
   const g = new THREE.InstancedBufferGeometry(); g.instanceCount = n;
   g.setAttribute('position', new THREE.Float32BufferAttribute([-.5, -.5, 0, .5, -.5, 0, .5, .5, 0, -.5, .5, 0], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]);
@@ -37,6 +44,8 @@ export function steamMesh(places: readonly Steam[], lamps: readonly Lamp[], nois
   // (what is close to the eye fades, or a card fills the picture)
   mat.opacityNode = round.mul(body).mul(smoothstep(0, .14, age)).mul(smoothstep(1, .35, age)).mul(H.z).mul(smoothstep(.4, 1.6, positionWorld.distance(cameraPosition)));
   mat.colorNode = mix(attribute('aLow', 'vec3'), attribute('aTop', 'vec3').mul(2.2), smoothstep(.05, .45, age)).mul(power ? Fn(() => power(P).mul(.055))().toVertexStage() : .055).add(sky ? Fn(() => sky(P))().toVertexStage() : vec3(.006, .008, .011));
-  const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.renderOrder = 4; mesh.name = 'Steam';
+  g.boundingBox = room;
+  g.boundingSphere = room.getBoundingSphere(new THREE.Sphere());
+  const mesh = new THREE.Mesh(g, mat); mesh.renderOrder = 4; mesh.name = 'Steam';
   return { mesh, time };
 }
