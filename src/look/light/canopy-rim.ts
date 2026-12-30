@@ -10,10 +10,12 @@ export class CanopyRim {
   readonly tips = Array.from({ length: SHADE.ribs }, () => new Vector3());
   readonly centre = new Vector3();
   readonly velocity = new Vector3();
+  readonly air = new Vector3();
   radius = 0;
   private readonly shelter;
   constructor(scene: Scene) { this.shelter = movingShelter(scene); }
   follow(body: Hero, velocity: Vec): void {
+    this.air.copy(body.wind);
     const shade = body.umbrella;
     if (!shade?.visible || !body.group.visible || body.anim.umbrella < .14) {
       if (this.radius) this.shelter.canopy(this.centre, 0, this.velocity);

@@ -74,6 +74,11 @@ export class Rain {
 
   /** what a drop shows: the light of the air behind and around it */
   private lit(p: N): N { return Fn(() => { const a = this.grids.air(p); return a.light.mul(0.32).add((this.sky as N).mul(a.sky.mul(0.55).add(a.zenith.mul(0.25)))); })(); }
+  /** Nearby runoff sees the same sky and lamps as falling rain. */
+  beads(m: THREE.MeshBasicNodeMaterial, at: N, flash: N): void {
+    m.colorNode = this.lit(at).mul(flash).toVertexStage();
+    this.fresh(m, step(.055, m.opacityNode as N));
+  }
   readonly sky = uniform(new THREE.Color(0.1, 0.16, 0.26));
 
   /** A line so thin at such a distance: never drawn thinner than a pixel and a half, but fainter then, and with a pixel of nothing on both sides (`fresh`). */

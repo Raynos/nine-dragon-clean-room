@@ -6,6 +6,7 @@ import { idleState } from '../../../src/hero/state';
 import { CanopyRim } from '../../../src/look/light/canopy-rim';
 import { movingShelter } from '../../../src/look/light/moving-shelter';
 import { Runoff } from '../../../src/look/light/runoff';
+import { CanopySpray } from '../../../src/look/light/canopy-spray';
 
 function rider(tier: 'hero' | 'heroPhone') {
   const scene = new Scene(), body = create(HIM.params, HIM.seed, tier), st = idleState();
@@ -20,6 +21,33 @@ function rider(tier: 'hero' | 'heroPhone') {
   };
   return { body, st, rim, shield, step };
 }
+
+it('keeps the runoff on the moving tip in a single sleeping instance buffer', () => {
+  const { rim, step } = rider('hero');
+  let lit = 0;
+  const s = new CanopySpray({ beads() { lit++; } }), g = s.mesh.geometry;
+  const p = g.getAttribute('iBead'), wind = new Vector3(1, 3.4, -.3), eye = new Vector3(-9, 253, 121);
+  expect(lit).toBe(1);
+  for (let i = 0; i < 10; i++) s.draw(eye, 1/30, rim, 0, wind);
+  expect(s.mesh.visible).toBe(false);
+  let seen = 0;
+  for (let i = 0; i < 65; i++) {
+    step(1/30);
+    eye.x += .2;
+    s.draw(eye, 1/30, rim, 1.35, wind);
+    seen = Math.max(seen, g.instanceCount);
+    expect(g.instanceCount).toBeLessThanOrEqual(p.count);
+    for (let j = 0; j < g.instanceCount; j++) {
+      if (p.getY(j) < 245 || p.getY(j) > 262 || !(p.getW(j) >= 0)) throw Error('runoff left canopy');
+    }
+  }
+  expect(seen).toBeGreaterThan(10);
+  expect(s.mesh.visible).toBe(true);
+  for (let i = 0; i < 80; i++) s.draw(eye, 1/30, rim, 0, wind);
+  expect(g.getAttribute('iBead')).toBe(p);
+  expect(s.mesh.visible).toBe(false);
+  s.dispose();
+});
 
 it.each(['heroPhone', 'hero'] as const)('each of the ten channels on %s meets a real vertex of the moving umbrella', tier => {
   const { body, st, rim, shield, step } = rider(tier);
