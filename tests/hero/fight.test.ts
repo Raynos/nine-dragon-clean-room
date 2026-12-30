@@ -38,6 +38,23 @@ describe('a blow that lands', () => {
 });
 
 describe('a fall', () => {
+  it('a guard loads his knees on the service walk, then drives up without moving the planted boots', () => {
+    const { run, at, id } = body(), st = stand();
+    st.armed = true;
+    run(st, .45);
+    const up = at(id.hips), left = at(id.footL), right = at(id.footR), hand = at(id.handL);
+    // The upward push adds .62 s of flight above the deck.
+    run(st, .265, t => { st.landsIn = 1 - t; });
+    const crouch = at(id.hips);
+    expect(up.y - crouch.y).toBeGreaterThan(.116);
+    expect(hand.z - at(id.handL).z).toBeGreaterThan(.09);
+    expect(at(id.footL).distanceTo(left)).toBeLessThan(.03);
+    expect(at(id.footR).distanceTo(right)).toBeLessThan(.03);
+    run(st, .1, t => { st.landsIn = .735 - t; });
+    expect(at(id.hips).y - crouch.y).toBeGreaterThan(.077);
+    expect(at(id.handL).z).toBeGreaterThan(hand.z + .05);
+  });
+
   it('gathers for a planned roof landing, reaches with one boot and takes the weight on the deck', () => {
     const b = body(), st = stand(), { id, at } = b;
     st.armed = true;

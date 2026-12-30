@@ -507,6 +507,18 @@ export class Animator {
     // ---- off the ground and the special modes
     if (this.wAir > 0.002) { this.poseAir(this.tmp, st, m === 'vault'); p.lerp(this.tmp, this.wAir); }
     if (st.landsIn !== undefined && st.grounded) {
+      // On the service walk there are .62 s of flight ahead. Load
+      // both feet, send the free arm back, then through on take-off.
+      if (st.landsIn > .6) {
+        const load = ss(.96, .74, st.landsIn) * ss(.62, .74, st.landsIn);
+        const push = ss(.745, .632, st.landsIn);
+        p.hips.y -= .148 * s * load; p.hips.z -= .068 * s * load;
+        p.hipsRot.x += .2 * load; p.spine.x += .18 * load; p.neck.x -= .16 * load;
+        p.handL.pos.z += s * (.21 * push - .205 * load);
+        p.handR.pos.z += s * (.095 * push - .134 * load);
+        p.handL.pos.y += s * (.079 * push - .14 * load);
+        p.handR.pos.y -= .097 * s * load;
+      }
       // He yields further than the passive landing spring, from the
       // first boot to the second, before rising back into his guard.
       const t = -st.landsIn, take = ss(0, .096, t) * (1 - ss(.115, .36, t));
