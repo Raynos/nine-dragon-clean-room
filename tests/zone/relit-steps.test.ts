@@ -30,6 +30,22 @@ const dressed = (): { dress: { relit(): void }; all: Map<string, { first: number
   const listed: number[] = [], on = new Map<string, { first: number }>(), stands = walls(30_000), dress = Object.assign(Object.create(Dress.prototype) as object, { all: on, bare: new Map(), beside: [], spare: 0, relisting: null, ended: false, stale: { now() {} }, city: { stands, there: () => true }, air: { power, light: { *relisted(solids: Turned[], l: Source[]) { yield; const n = l.length; expect(solids.length).toBeGreaterThan(29_000); return () => { listed.push(n); }; } } } }) as unknown as { relit(): void };
   const card = (id: string): object => ({ id, box: { min: { x: -1, y: -1, z: -1 }, max: { x: 1, y: 1, z: 1 } } }); return { dress, all: on, listed, comes(id, n) { on.set(id, { first: -1, card: card(id), looks: { lamps: lamps(n).map((l) => ({ ...l, kind: 'lamp' })), solids: walls(5) } } as never); dress.relit(); }, goes(id) { on.delete(id); dress.relit(); } };
 };
+it('redraws the sun when the walls appear or change, never for the lamp list alone', () => {
+  const { all: on, comes, dress } = dressed(), now = vi.fn(), hides = vi.fn();
+  const stage = dress as unknown as { stale: { now(): void }; city: { hides(): void }; covers(q: object): void };
+  stage.stale.now = now; stage.city.hides = hides;
+  page.documentElement.dataset.shown = undefined;
+  comes('a', 3);
+  const block = on.get('a')!;
+  expect(block.first).toBe(0);
+  expect(now).not.toHaveBeenCalled();
+  stage.covers(Object.assign(block, { facades: { ready: () => false } }));
+  expect(now).toHaveBeenCalledTimes(1);
+  stage.covers(Object.assign(block, { facades: { ready: () => true } }));
+  expect(now).toHaveBeenCalledTimes(2);
+  dress.relit();
+  expect(now).toHaveBeenCalledTimes(2);
+});
 it('while he plays nothing of it falls into the picture in which the district came, and its own lamps have their numbers only with the list', async () => {
   const { all: on, listed, comes, goes } = dressed(); comes('a', 3); comes('b', 4); expect(listed).toEqual([]); expect(on.get('a')!.first).toBe(-1); for (let i = 0; i < 60 && listed.length < 1; i++) { expect(on.get('a')!.first).toBe(-1); await picture(); }
   expect(on.get('a')!.first).toBe(0); expect(on.get('b')!.first).toBe(3); for (let i = 0; i < 60 && waits.length; i++) await picture(); const n = listed.length, last = listed.at(-1)!; goes('a'); expect(listed).toHaveLength(n); for (let i = 0; i < 60 && listed.length === n; i++) await picture(); expect(listed.at(-1)).toBe(last - 3); expect(on.get('b')!.first).toBe(0);

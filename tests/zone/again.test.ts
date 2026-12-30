@@ -1,6 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { afterEach, expect, test, vi } from 'vitest';
 import type * as District from '../../src/zone/city/district';
+import { Stale } from '../../src/zone/city/stale';
 
 const looksOf = vi.hoisted(() => vi.fn<() => Promise<object>>());
 vi.mock('../../src/zone/city/district', async (all) => ({ ...await all<typeof District>(), looksOf }));
@@ -10,7 +11,7 @@ afterEach(() => { vi.restoreAllMocks(); looksOf.mockReset(); });
 /** the city with one district, 100 m wide, and nothing else. `goes` lets so many seconds pass with him there, and says how often its look has been asked for */
 function city(): { goes(s: number, x?: number): Promise<number>; is(): unknown; dress: InstanceType<typeof Dress> } {
   const card = { id: 'here', box: { min: { x: -50, y: 0, z: -50 }, max: { x: 50, y: 10, z: 50 } } }, all = new Map<string, unknown>();
-  const dress = Object.assign(Object.create(Dress.prototype) as object, { leaving: new Map(), lidsOf: [], lids: [], away: new Set(), asksAgain: 0, hall: null, bytes: new Map(), weighedAt: new Map(), all, cards: [card], again: new Again(), coming: new Map(), tiles: [], blown: [], took: {}, seconds: 0, busy: false, guests: false, stale: { tick: () => false }, over: { look() {}, near: () => 0 }, holds: new THREE.Scene(),
+  const dress = Object.assign(Object.create(Dress.prototype) as object, { leaving: new Map(), lidsOf: [], lids: [], away: new Set(), asksAgain: 0, hall: null, bytes: new Map(), weighedAt: new Map(), all, cards: [card], again: new Again(), coming: new Map(), tiles: [], blown: [], took: {}, seconds: 0, busy: false, guests: false, stale: new Stale(), over: { look() {}, near: () => 0 }, holds: new THREE.Scene(),
     make: () => Promise.resolve(new THREE.Group()), tends() {}, to: null, till: 0, order() {}, relit() {}, nets() {}, enters() {}, key: { draw() {} }, lent: { draw() {} }, indoors: { settles() {}, draw() {} }, film: false, filmed: 0, air: { follow() {}, storm: { wet: 0 }, light: { near: { lamps: [] }, filmed() {} }, hours: { sun: { shadow: {} }, hour: { sun: [0] } } },
     city: { scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(60), covered: () => false, game: () => null, cells: () => 0, hides() {}, unready() {}, *hiding() { yield; return () => { /* nothing is drawn of a city here */ }; } } }) as unknown as InstanceType<typeof Dress>;
   return { dress, is: () => all.get('here'), async goes(s, x = 0) { for (let t = 0; t < s; t += .5) { dress.draw(new THREE.Vector3(x, 1, 0), .5); await new Promise((r) => { setTimeout(r, 0); }); } return looksOf.mock.calls.length; } };

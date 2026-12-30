@@ -279,6 +279,9 @@ export class Dress {
    *  replacement houses stand. Keep the old walls until a colour submission.
    *  No part of the prepared change is left waiting on a failed shader. */
   private covers(q: In): void {
+    // Lamps are listed before any of these walls are shown. Redraw the sun
+    // here, including the later moment when the new fronts replace the old.
+    this.stale.now();
     const put = q.cover?.now();
     q.cover = undefined;
     if (q.facades && !q.facades.ready()) {
@@ -292,7 +295,7 @@ export class Dress {
   /** One thing with a new material in each picture, and of the others as many as fit */
   private enters(q: In, e: Entering, all = false): void {
     if (all) e.all(); else if (q.dark || !e.next(this.met) || q.facades?.holds(performance.now())) return;
-    q.entering = null; this.covers(q); this.stale.now(); const game = this.city.game(), need = bodiesFor(q.looks.zone); if (game && need) void game.readies?.(need).catch((x: unknown) => { console.warn(`district ${q.card.id}: its fighters`, x); });
+    q.entering = null; this.covers(q); const game = this.city.game(), need = bodiesFor(q.looks.zone); if (game && need) void game.readies?.(need).catch((x: unknown) => { console.warn(`district ${q.card.id}: its fighters`, x); });
   }
   /** every material that has been in a picture */ private readonly met = new WeakSet<THREE.Material>();
   /** What is kept, looked through once a second: what stands, the one he was in before this one, and what he may come to next. That is drawn in the worker while he is still on his way, one after the other */
@@ -387,7 +390,7 @@ export class Dress {
   private *going({ card, looks, group, body, own, lives, nets, entering }: In): Generator<undefined, true> {
     this.all.set(card.id, 'comes'); if (entering) this.city.unready(card); if (nets) yield* this.city.game()?.hero.catches.dropping(card.id) ?? [];
     if (lives && lives !== 'comes') { this.city.game()?.extras.delete(lives); lives.stop(); yield; }
-    if (!this.ended) (yield* this.city.hiding(card, false))(); /* (in the same picture) */ forgets(this.city.renderer, group); this.city.scene.remove(group); yield;
+    if (!this.ended) (yield* this.city.hiding(card, false))(); /* (in the same picture) */ forgets(this.city.renderer, group); this.city.scene.remove(group); this.stale.now(); yield;
     /* (only now, when no picture has it any more: it gives shapes back whose corners the page has given up (uploaded.ts). While they were still drawn, three sent them again, empty, and the chip threw the whole picture away) */ looks.end?.(); yield; this.undresses(looks); /* (its shapes were given up when they came in: whoever comes back has them drawn again) */ this.lets(card.id); const shapes: THREE.BufferGeometry[] = []; group.traverse((o) => { const g = (o as THREE.Mesh).geometry; if (g) shapes.push(g); }); yield; for (const g of shapes) { g.dispose(); yield; } for (const o of own) { o.dispose(); yield; } if (body) { yield* body.removing(); yield; } this.all.delete(card.id); if (this.ended) return true; this.air.power.leaves(card.id); this.relit(); return true;
   }
   /** What of the city this district hides: it stands in the light's way no longer, or walls that nobody sees would shade its shops */
@@ -423,7 +426,7 @@ export class Dress {
     }
     /* (its rooms are open as soon as it is on this list, as its walls are gone: the light is reckoned a moment before both change in the picture) */ const rooms = new Set(all.map(({ card }) => roomOf(card.id))), there = (b: BoxCol): boolean => (b.room && rooms.has(b.room) ? !!b.since : this.city.there(b));
     const { stands } = this.city, list: Turned[] = []; for (let i = 0; i < stands.length; i++) { if (i % 8000 === 7999) yield; if (!bare.has(stands[i]!) && there(stands[i]!)) list.push(stands[i]!); } for (const s of solids) list.push(s); yield;
-    const changes = yield* this.air.light.relisted(list, [...lamps, ...SPARE, KEY, ...this.beside]); return () => { for (const [i, q] of all.entries()) { q.first = firsts[i]!; q.dark = false; } changes(); this.spare = lamps.length; this.stale.now(); };
+    const changes = yield* this.air.light.relisted(list, [...lamps, ...SPARE, KEY, ...this.beside]); return () => { for (const [i, q] of all.entries()) { q.first = firsts[i]!; q.dark = false; } changes(); this.spare = lamps.length; };
   }
 
   private async make({ look = { shapes: {} }, things = [] }: Looks, slowly: boolean, own: In['own'], moves: In['moves'], tiles: Tile[]): Promise<THREE.Group> {
