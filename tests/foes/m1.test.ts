@@ -7,6 +7,7 @@ import { Fight } from '../../src/combat/fight';
 import { Rides, toCar } from '../../src/core/rides';
 import { CREW } from '../../src/foes/clips/crew';
 import { Crew, five, ho, readies, ROOF, ten, three } from '../../src/foes/m1';
+import { firstJump } from '../../src/foes/m1-view';
 import { M } from '../../src/metrics';
 import { cableLine, CABLE_CAR, openingCar, ROOF_RAIL } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
@@ -209,6 +210,60 @@ it('the ten launch from stationary walks, clearing the rim as the car accelerate
   expect(speed).toBeGreaterThan(1.5);
   expect(speed).toBeLessThan(6.5);
   expect(landed.size).toBe(10);
+});
+
+it('the first jump is readable before its descent without aiming the player or losing the roof', async () => {
+  const r = await roof(), { game, hero, deck } = r, { cam } = game;
+  const at = deck.point(1.4, -6);
+  hero.teleport({ ...at, y: at.y + M.bodySkin }, -Math.PI / 2);
+  cam.yaw = Math.PI / 2; cam.pitch = .054;
+  for (let i = 0; i < 30; i++) cam.update(1 / 30, hero.pos, 16 / 9);
+  const beat = await ten({ game, place: game, fresh: false, tries: 0, other: () => null });
+  const screen = (p: typeof at, up: number) => {
+    const dx = p.x - cam.eye.x, dz = p.z - cam.eye.z;
+    const d = -Math.sin(cam.look.yaw) * dx - Math.cos(cam.look.yaw) * dz;
+    return Math.tan(Math.atan2(p.y + up - cam.eye.y, d) - cam.look.pitch) / Math.tan(cam.fov * Math.PI / 360);
+  };
+  let seen = 0, top = 0, low = 0;
+  for (let i = 0; i < 105; i++) {
+    r.ring.tick(); beat.tick(M.tick);
+    if (i % 2) continue;
+    const t = i * M.tick, wish = beat.shot!;
+    // The preceding grapple is looking down over the rail on return.
+    const tilt = -.32 * Math.exp(-4.2 * t);
+    Object.assign(cam.shot, { boom: wish.boom, tilt: tilt + (wish.tilt ?? 0), rise: wish.rise });
+    cam.update(2 * M.tick, hero.pos, 16 / 9);
+    Object.assign(cam.shot, { boom: 1, tilt, rise: 0 });
+    if (t > .22 && t < .72) {
+      if (screen(r.fight.foes[0].pos, 1.72) < .99) seen += 2 * M.tick;
+      low = Math.min(low, screen(hero.pos, .14));
+      top = Math.max(top, screen(hero.pos, 1.68));
+    }
+  }
+  expect(seen).toBeGreaterThan(.25);
+  expect(top).toBeLessThan(1);
+  expect(low).toBeGreaterThan(-1);
+  expect(cam.pitch).toBeCloseTo(.054, 5);
+  expect(cam.yaw).toBeCloseTo(Math.PI / 2, 5);
+  expect(beat.shot?.boom).toBeCloseTo(.74, 4);
+  expect(beat.shot?.rise).toBeCloseTo(-.2, 4);
+  beat.stop();
+});
+
+it('leaves a deliberate look alone, even midway through the jump', async () => {
+  const { game: { cam }, hero } = await roof();
+  const at = { ...hero.pos, z: hero.pos.z - 3, y: hero.pos.y + 6 };
+  for (let i = 0; i < 20; i++) cam.update(1 / 30, hero.pos, 16 / 9);
+  const behind = firstJump(cam, hero.pos, { ...at, z: hero.pos.z + 3 });
+  const ahead = firstJump(cam, hero.pos, at);
+  for (let i = 0; i < 28; i++) { behind.tick(M.tick); ahead.tick(M.tick); }
+  expect(behind.shot.boom).toBe(.74);
+  expect(ahead.shot.boom).toBeGreaterThan(1.1);
+  cam.turn(.4, -.08);
+  for (let i = 0; i < 18; i++) ahead.tick(M.tick);
+  expect(ahead.shot.boom).toBe(.74);
+  expect(ahead.shot.rise).toBe(-.2);
+  expect(Math.abs(ahead.shot.tilt)).toBe(0);
 });
 
 it('all ten carry their actual descent velocity into the last step and clip only at the deck', async () => {

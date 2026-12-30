@@ -135,6 +135,7 @@ async function play(layout: Layout, lamp: number, seed: number, input: Input = {
       framing.update(2 * DT, hero.pos, aspect);
       const shot = { ...cam.shot };
       cam.shot.boom *= beat.shot?.boom ?? 1;
+      cam.shot.tilt += beat.shot?.tilt ?? 0;
       cam.shot.rise += beat.shot?.rise ?? 0;
       cam.update(2 * DT, hero.pos, aspect);
       Object.assign(cam.shot, shot);

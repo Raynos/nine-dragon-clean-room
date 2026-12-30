@@ -1,8 +1,30 @@
 // The safety lines of the roof crew (foes/m1.ts), all in one draw: slack over the roof while nothing is on them, straight and
 // shaking once they hold. Six straight pieces to a line. Cost: one draw and one shadow, whoever is there.
 import * as THREE from 'three/webgpu';
+import type { SpringCamera } from '../actors/camera';
+import type { Vec } from '../core/hook';
 import { clamp, lerp } from '../core/rng';
 import type { Foe } from './foe';
+
+/** Follow the first guard down from the walk over the far rail.
+ *  Leave aim alone. The same camera boom still tests every obstacle. */
+export function firstJump(cam: SpringCamera, feet: Vec, from: Vec) {
+  const shot = { boom: .74, tilt: 0, rise: -.2 };
+  const x = from.x - feet.x, z = from.z - feet.z;
+  const forward = -x * Math.sin(cam.yaw) - z * Math.cos(cam.yaw);
+  let active = forward > .58 * Math.hypot(x, z) && cam.handsOff > .18 && Math.abs(cam.pitch) < .28;
+  const ease = (t: number) => { const u = clamp(t, 0, 1); return u * u * (3 - 2 * u); };
+  let time = 0, weight = 0;
+  return { shot, tick(dt: number) {
+    if (time >= 1.55) return;
+    time += dt;
+    if (cam.handsOff < .08) active = false;
+    weight = active ? ease(time / .47) * (1 - ease((time - .62) / .93)) : Math.max(0, weight - 4 * dt);
+    shot.boom = .74 + .68 * weight;
+    shot.rise = -.2 + .915 * weight;
+    shot.tilt = clamp(.177 - cam.pitch - cam.shot.tilt, -.05, .295) * weight;
+  } };
+}
 
 const PARTS = 6, MOST = 20, UP = new THREE.Vector3(0, 1, 0);
 export class Lines {

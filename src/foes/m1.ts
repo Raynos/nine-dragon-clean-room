@@ -21,7 +21,7 @@ import type { Foe } from './foe';
 import { OWN } from './kinds';
 import { looksAt } from '../move/turns';
 import { landings, Pylon, TEN, type Post } from './m1-ten';
-import { Lines } from './m1-view';
+import { firstJump, Lines } from './m1-view';
 import type { Grip, Mind, OwnKind } from './mind';
 
 const DT = M.tick, PI = Math.PI;
@@ -409,7 +409,7 @@ export const five: Beat = (c) => {
 export const ten: Beat = (c) => {
   if (c.fresh) c.game.put('roof');
   const pylon = new Pylon(crewOf(c.game).deck, out, p => c.game.sound('boots', p));
-  return wave(c, (crew) => {
+  const beat = wave(c, (crew) => {
     const { deck } = crew, spots = landings(deck, c.game.hero.pos);
     c.game.sound('pylon', deck.point(0, deck.hz));
     let i = 0;
@@ -423,7 +423,9 @@ export const ten: Beat = (c) => {
         way: drops(deck, spots[i], .4 + i * ROOF.apart.ten),
       }));
     }
-  }, true, dt => pylon.tick(dt));
+  }, true, dt => { pylon.tick(dt); arrival.tick(dt); });
+  const arrival = firstJump(c.game.cam, c.game.hero.pos, pylon.groups[0][0].pos);
+  return { ...beat, shot: arrival.shot };
 };
 
 // ---------------------------------------------------------------- Ho
