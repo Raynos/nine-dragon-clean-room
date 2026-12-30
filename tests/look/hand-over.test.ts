@@ -1,6 +1,7 @@
 // The hand-over from near to far (row L10): what is cut off a far cell must have no width left at the distance where the cut is made,
 // or it would be seen to come and go. The shader's sums are done again here, in plain numbers.
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { MeshoptSimplifier } from 'meshoptimizer';
 import * as THREE from 'three/webgpu';
 import { FROM, SHOWS, cut, inOrder, range, ready, type Ordered } from '../../src/look/far/hand-over';
 import { Green } from '../../src/look/green/green';
@@ -57,6 +58,20 @@ describe('from near to far', () => {
   it('thins a hanging wire where it hangs', () => {
     const s = new Shape(), at = Array.from({ length: 9 }, (_, j) => [j / 8 * 4, -Math.sin(j / 8 * Math.PI) * .5, 0] as const); s.tube(at, .012, paint, 5); const o = inOrder(s.build()), n = o.geometry.attributes.position!.count;
     let low = 0; for (let i = 0; i < n; i++) low = Math.min(low, corner(o, i, 200).y); expect(low).toBeLessThan(-.48); expect(low).toBeGreaterThan(-.52); expect(upTo(o, 200)).toBe(0);
+  });
+  it('reuses a simplification while the permitted error holds steady across distances', () => {
+    const s = new Shape(), many = { from: 4, size: .3 };
+    s.tube([[0, 0, 0], [1, 2, 0], [2, 4, 0]], .25, paint, 12);
+    const g = s.build(), calls = vi.spyOn(MeshoptSimplifier, 'simplifyWithAttributes');
+    try {
+      inOrder(g, many, [0, 8]);
+      const once = calls.mock.calls.length;
+      expect(once).toBeGreaterThan(0);
+      calls.mockClear();
+      const far = inOrder(g, many, [0, 8, 16, 32]);
+      expect(far.levels).toHaveLength(4);
+      expect(calls).toHaveBeenCalledTimes(once);
+    } finally { calls.mockRestore(); }
   });
   it('keeps a far cell small, and draws from it what the whole one draws there', () => {
     const o = wall(), f = cut(o, 64), spot = (q: Ordered, i: number): string => { const v = q.geometry.index!.getX(i); return ['position', 'aFar', 'aTint', 'uv'].map((n) => { const a = q.geometry.attributes[n]!; return `${a.getX(v)},${a.getY(v)}`; }).join(); }; expect(f.geometry.attributes.position!.count).toBeLessThan(o.geometry.attributes.position!.count * .75);
