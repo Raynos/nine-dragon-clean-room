@@ -22,6 +22,7 @@ export const showsFar = (b: BoxCol & { near?: true }, thin = THIN): boolean => !
 export class FarView<T> {
   private readonly made = new Map<CellId, { on: boolean; used: number }>();
   private readonly near = new Set<CellId>();
+  private readonly dirty = new Set<CellId>();
   private readonly holes: { min: Vec; max: Vec }[] = [];
   private place = -1;
   private want: CellId[] = [];
@@ -34,9 +35,30 @@ export class FarView<T> {
   look(eye: Vec): void {
     this.n++; const p = placeOf(eye); if (p !== this.place) { this.place = p; this.list(eye); }
     let left = MAKE; const { all, ids } = this.source;
-    if (all) { if (this.made.size < ids.length) for (const id of ids) if (!this.made.has(id)) { this.out.add(id, this.source.make(id)); this.made.set(id, { on: true, used: this.n }); this.set(id); if (!--left) break; } return; }
+    if (all) {
+      // The joined mesh reserves its slots in file order. Fill holes first.
+      if (this.made.size < ids.length) for (const id of ids) if (!this.made.has(id)) {
+        this.fill(id);
+        if (!--left) return;
+      }
+      // The old skyline can stay until each new piece has reached the
+      // renderer. Give the nearest visible replacements the first turn.
+      if (this.dirty.size) {
+        for (const id of this.want) if (this.dirty.has(id) && !this.near.has(id)) {
+          this.fill(id);
+          if (!--left || !this.dirty.size) return;
+        }
+        for (const id of this.dirty) { this.fill(id); if (!--left) return; }
+      }
+      return;
+    }
     for (const id of this.want) if (!this.made.has(id) && !this.near.has(id)) { this.out.add(id, this.source.make(id)); this.made.set(id, { on: true, used: this.n }); if (!--left) break; }
     if (this.made.size > this.wanted.size + SPARE) { let old: CellId | null = null, used = Infinity; for (const [id, m] of this.made) if (!this.wanted.has(id) && m.used < used) { old = id; used = m.used; } if (old) { this.out.remove(old); this.made.delete(old); } }
+  }
+  private fill(id: CellId): void {
+    this.out.add(id, this.source.make(id));
+    this.made.set(id, { on: true, used: this.n }); this.set(id);
+    this.dirty.delete(id);
   }
   private list(eye: Vec): void {
     const { seen, source, place } = this, any = !seen || !seen.count(place), away = (id: CellId): number => { const c = cellMid(id); return Math.hypot(c.x - eye.x, c.y - eye.y, c.z - eye.z); };
@@ -50,8 +72,13 @@ export class FarView<T> {
   isNear(id: CellId, near: boolean): void { if (near) this.near.add(id); else this.near.delete(id); this.set(id); }
   /** Something large is gone, and what stood behind it shows now: the list knows nothing of that, so every cell on a line through the gap counts as seen */
   gap(min: Vec, max: Vec): void { this.holes.push({ min, max }); this.place = -1; }
-  /** what a cell holds has changed */
-  again(id: CellId): void { if (this.made.delete(id)) this.out.remove(id); }
+  /** Keep the previous mesh during a change of detail. A demolition
+   * must still remove the building immediately. */
+  again(id: CellId, keep = false): void {
+    if (keep && this.source.all && this.made.has(id)) { this.dirty.add(id); return; }
+    this.dirty.delete(id);
+    if (this.made.delete(id)) this.out.remove(id);
+  }
   private opened(e: Vec, id: CellId): boolean {
     if (!this.holes.length) return false; const c = cellMid(id), h = M.cellSize / 2;
     // the line from the eye to the cell's middle, against the gap grown by as much of the cell as shows there
@@ -61,5 +88,5 @@ export class FarView<T> {
     });
   }
   /** for tests and the page's corner */
-  get counts(): { wanted: number; shown: number; made: number; missing: number } { let shown = 0, missing = 0; for (const m of this.made.values()) if (m.on) shown++; const { all, ids } = this.source; for (const id of all ? ids : this.want) if ((all || !this.near.has(id)) && !this.made.has(id)) missing++; return { wanted: this.want.length, shown, made: this.made.size, missing }; }
+  get counts(): { wanted: number; shown: number; made: number; missing: number } { let shown = 0, missing = this.dirty.size; for (const m of this.made.values()) if (m.on) shown++; const { all, ids } = this.source; for (const id of all ? ids : this.want) if ((all || !this.near.has(id)) && !this.made.has(id)) missing++; return { wanted: this.want.length, shown, made: this.made.size, missing }; }
 }

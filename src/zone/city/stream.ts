@@ -57,7 +57,7 @@ export class CityGround {
     const all = await signed(); if (!all.length) return;
     this.painted = new Painted(city, solids, {
       there: (id) => { const bare = this.bareIn(id); return (b) => (b.was || b.room?.startsWith('cut ') ? !b.since : !this.phys.absent(b)) && !bare(b); /* (a house with an open shop in it still stands) */ },
-      again: (cells, far) => { this.turns++; for (const id of cells) { if (!this.cells.has(id)) continue; this.changed.set(id, this.turns); if (far) this.far.again(id); if (this.drawing.has(id)) this.drawing.again(id, this.fresh(id)); } },
+      again: (cells, far) => { this.turns++; for (const id of cells) { if (!this.cells.has(id)) continue; this.changed.set(id, this.turns); if (far) this.far.again(id, true); if (this.drawing.has(id)) this.drawing.again(id, this.fresh(id)); } },
     }, all); await this.painted.opens(site);
   }
   hides(card: Card, yes: boolean): void { atOnce(this.hiding(card, yes))(); }
@@ -78,7 +78,7 @@ export class CityGround {
     return () => {
       if (settled()) { this.drawing.unreadies(by); return; } this.turns++; if (cut.size && this.hidden.has(by) !== yes) this.phys.openRoom(room, yes); if (yes) this.hidden.set(by, covers); else this.hidden.delete(by);
       // (a cell that came in meanwhile, or in which something else has changed, is made now)
-      for (const id of its) { this.far.again(id); if (this.drawing.has(id) && ((this.changed.get(id) ?? 0) > at || !this.drawing.shows(id, by))) this.drawing.again(id, this.fresh(id)); this.changed.set(id, this.turns); this.painted?.again(id); } this.drawing.unreadies(by);
+      for (const id of its) { this.far.again(id, true); if (this.drawing.has(id) && ((this.changed.get(id) ?? 0) > at || !this.drawing.shows(id, by))) this.drawing.again(id, this.fresh(id)); this.changed.set(id, this.turns); this.painted?.again(id); } this.drawing.unreadies(by);
     };
   }
   /** what was made for that and is not shown goes again */ unready(card: Card): void { this.drawing.unreadies(card.id); }

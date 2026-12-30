@@ -36,6 +36,41 @@ describe('what is drawn of it', () => {
     const s = Seen.empty(), p = placeOf(here); for (const id of ['1,1,1', '0,1,3', '7,1,7'] as CellId[]) s.mark(p, cellIndex(id)); const { v, log, on } = view(s);
     v.look(here); expect(log).toEqual(['+1,1,1', '+0,1,3']); v.look(here); v.look(here); expect([...on].sort()).toEqual(['0,1,3', '1,1,1', '7,1,7']); expect(v.counts.missing).toBe(0);
   });
+  it('keeps the skyline intact while replacing a district in the joined city mesh', () => {
+    // Slots have to be reserved in file order. Later, the near cell can
+    // wait for its replacement while the two visible neighbours go first.
+    const order: CellId[] = ['3,1,3', '2,1,2', '1,1,1', '0,1,0'];
+    const on = new Set<CellId>(), made: CellId[] = [], removed: CellId[] = [];
+    const v = new FarView({ ids: order, all: true, make: (id) => { made.push(id); return 1; } }, {
+      add: (id) => { on.add(id); }, remove: (id) => { removed.push(id); on.delete(id); },
+      show: (id, yes) => { if (yes) on.add(id); else on.delete(id); },
+    });
+    v.isNear('0,1,0', true);
+    v.look(here); v.look(here);
+    expect(made).toEqual(order);
+    for (const id of order) { v.again(id, true); v.again(id, true); }
+    expect(v.counts.missing).toBe(4);
+    expect(on.size).toBe(3);
+    v.look(here);
+    expect(made.slice(4)).toEqual(['1,1,1', '2,1,2']);
+    expect(v.counts.missing).toBe(2);
+    expect(on.size).toBe(3);
+    v.look(here);
+    expect(v.counts.missing).toBe(0);
+    expect(on.has('0,1,0')).toBe(false);
+    expect(removed).toEqual([]);
+    v.isNear('0,1,0', false);
+    expect(on.size).toBe(4);
+    v.look(here);
+    expect(made).toHaveLength(8);
+    // A demolition, in contrast, must hide the old building immediately.
+    v.again('1,1,1', true); v.again('1,1,1');
+    expect(on.has('1,1,1')).toBe(false);
+    expect(v.counts.missing).toBe(1);
+    v.look(here);
+    expect(made).toHaveLength(9);
+    expect(v.counts.missing).toBe(0);
+  });
   it('a far cell gives way to the real one and comes back, with no frame between', () => { const { v, on } = view(); for (let n = 0; n < 40; n++) v.look(here); expect(on.size).toBe(64); v.isNear('3,1,3', true); expect(on.has('3,1,3')).toBe(false); v.isNear('3,1,3', false); expect(on.has('3,1,3')).toBe(true); });
   it('what nobody sees any more is kept for a while and then goes', () => {
     const s = Seen.empty(); for (const id of ids) s.mark(placeOf(here), cellIndex(id)); s.mark(placeOf(there), cellIndex('7,1,7')); const { v, on } = view(s); for (let n = 0; n < 40; n++) v.look(here); v.look(there); expect([...on]).toEqual(['7,1,7']); expect(v.counts.made).toBe(64); v.look(here); expect(on.size).toBe(64);
