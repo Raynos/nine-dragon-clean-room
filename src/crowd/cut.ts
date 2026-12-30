@@ -24,6 +24,7 @@ import { herOwn, openCoat } from './her';
 import { drawIn, looseTrousers, overSeam } from './loose';
 import { INNER, plainClothes, tiedApron, type Plain } from './near';
 import { hems, worn } from './seams';
+import { keepFeeling } from './feeling';
 
 /** who it is: town/tailor.ts's order, and which of the street's looks it is */
 export interface Wanted extends Order { look: LookId; variation: number; /** how far the arms keep off the coat: 1 is the day street's, for wide robes */ arms?: number; /** loose trousers over their own (loose.ts): how loose */ loose?: number; /** how deep the skirt's pleats are, 1 as the hero's: a shirt has next to none */ pleats?: number; /** a shirt, blouse or singlet in place of the kit's coat, and an apron tied behind (near.ts) */ plain?: Plain; tied?: boolean; /** what hangs from the belt has the trousers' colour: a jacket and a skirt */ skirted?: boolean; /** the woman in the middle of the street, who has a tailor of her own (her.ts), and more triangles */ hers?: boolean }
@@ -207,5 +208,6 @@ export async function make(o: Wanted): Promise<Cast> {
     // (how it moves stays the tailor's; its shape is cut for far off)
     Object.assign(figure, farFigure(rig, o));
   }
+  keepFeeling(body, m.head.morphs);
   return { key: o.key, body, face: m.face, figure, lidClose: m.head.marks.lidClose ?? 0.8, ms: performance.now() - from };
 }

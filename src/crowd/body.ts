@@ -4,7 +4,7 @@
 import { FREES } from '../core/frees';
 import { gives } from '../draw/uploaded';
 import * as THREE from 'three/webgpu';
-import { attribute, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, smoothstep, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
+import { If, attribute, int, ivec2, normalGeometry, normalLocal, normalize, positionGeometry, smoothstep, textureLoad, uniform, vec3, vec4 } from 'three/tsl';
 import { Animator } from '../hero/anim/animator';
 import { heroMaterial } from '../hero/materials';
 import { MAT } from '../hero/geo';
@@ -24,6 +24,7 @@ import { dayAir, skyLight } from './sky';
 import { clothed } from './cloth';
 import { placed } from '../look/before';
 import { endless } from '../core/ends';
+import { Feeling } from './feeling';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** s from one job to the next */
@@ -59,11 +60,28 @@ export class Bones {
 }
 
 /** what the one shader reads from whoever is being drawn */
-interface Mine { threads: THREE.Vector4; age: number; skinWet: number; face: THREE.Texture; row: number; /** the shadow of what is over them: how dark, and from which height up (m) */ under: THREE.Vector2 }
+interface Mine { threads: THREE.Vector4; age: number; skinWet: number; face: THREE.Texture; row: number; feeling: THREE.Vector4; /** the shadow of what is over them: how dark, and from which height up (m) */ under: THREE.Vector2 }
 const of = (o: THREE.Object3D | null | undefined): Mine | undefined => o?.userData.mine as Mine | undefined;
 interface Asked { value: unknown; isNode?: boolean; onObjectUpdate(f: (frame: { object: THREE.Object3D }) => unknown): unknown; getChildren(): Iterable<Asked> }
 /** every node of a shader once. (three's own `traverse` goes down a shared branch each time it meets it: 300 ms for this skin, in the middle of the first talk) */
 function each(from: Asked, f: (n: Asked) => void, seen: Set<Asked>): void { if (seen.has(from)) return; seen.add(from); f(from); for (const n of from.getChildren()) each(n, f, seen); }
+
+/** Four fields kept in the material number by keepFeeling. Apply them
+ * before the bones turn the head, on the near mesh alone. */
+function expression(f: any): any {
+  const p: any = positionGeometry.toVar('streetExpression');
+  const word: any = attribute('mat', 'float').fract().mul(1048576);
+  If(word.greaterThan(0), () => {
+    const fields: any = word.div(vec4(1, 16, 256, 4096)).floor().mod(16).div(vec4(2250, 4750, 2250, 3800));
+    const side = p.x.sign(), smile = f.x.add(side.mul(f.w).mul(.45)), lift = f.y.add(side.mul(f.w).mul(.6));
+    const corner = fields.x.mul(smile), cheek = fields.y.mul(smile.max(0)), brow = fields.z.mul(lift);
+    const x = corner.max(0).add(brow.min(0).mul(.28)).mul(side);
+    const y = corner.mul(5.2 / 5.8).add(cheek).add(brow).add(fields.w.mul(f.z));
+    const z = cheek.mul(.77).sub(corner.max(0).mul(.52)).sub(brow.mul(.11));
+    p.addAssign(vec3(x, y, z));
+  });
+  return p;
+}
 
 /** one material for all of them. `face`: any one of their faces. `light`: by night cloth is as dark as it is dyed and has the sky's edge; by day the old street's warm light thrown back; in the sun nothing but the scene's own light */
 export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day' | 'sun' = 'day', /** for six metres and more (lite.ts) */ lite = false): THREE.Material {
@@ -74,11 +92,14 @@ export function skinOf(bones: Bones, face: THREE.Texture, light: 'night' | 'day'
   const row: any = uniform(0, 'int').onObjectUpdate(({ object }) => of(object)?.row ?? 0);
   const one = (b: any, k: number, was: number): any => textureLoad(bones.picture, ivec2(int(b).mul(3).add(k), row.add(was)));
   const at = (k: number, was = 0): any => one(bone.x, k, was).mul(weight.x).add(one(bone.y, k, was).mul(weight.y)).add(one(bone.z, k, was).mul(weight.z)).add(one(bone.w, k, was).mul(weight.w));
+  const neutral = new THREE.Vector4(0, 0, 0, 0), feeling = uniform(neutral).onObjectUpdate(({ object }) => of(object)?.feeling ?? neutral);
+  let point: any;
   m.positionNode = placed(() => {
-    const a = at(0).toVar(), b = at(1).toVar(), c = at(2).toVar(), n: any = normalGeometry, p: any = vec4(positionGeometry, 1);
+    point = lite ? positionGeometry : expression(feeling);
+    const a = at(0).toVar(), b = at(1).toVar(), c = at(2).toVar(), n: any = normalGeometry, p: any = vec4(point, 1);
     (normalLocal as any).assign(normalize(vec3(a.xyz.dot(n), b.xyz.dot(n), c.xyz.dot(n))));
     return vec3(a.dot(p), b.dot(p), c.dot(p));
-  }, () => { const p: any = vec4(positionGeometry, 1), w = bones.rows; return vec3(at(0, w).dot(p), at(1, w).dot(p), at(2, w).dot(p)); });
+  }, () => { const p: any = vec4(point, 1), w = bones.rows; return vec3(at(0, w).dot(p), at(1, w).dot(p), at(2, w).dot(p)); });
   const own = u as unknown as Record<'age' | 'skinWet', Asked>;
   own.age.onObjectUpdate(({ object }) => of(object)?.age ?? 0);
   // (their own sunshade or hat keeps the sun off head and shoulders; the shadow on the ground knows nothing of that)
@@ -109,6 +130,8 @@ export function small(b: Pick<Cut, 'nrm' | 'weights' | 'bones' | 'mat' | 'idx' |
 
 export class Body {
   readonly group = new THREE.Group();
+  private readonly feeling = new Feeling();
+  private readonly moves = new THREE.Vector4(0, 0, 0, 0);
   readonly st: HeroState = { pos: { x: 0, y: 0, z: 0 }, facing: 0, vel: { x: 0, y: 0, z: 0 }, grounded: true, mode: 'move' };
   who: string | null = null;
   /** seconds since they were last moved */
@@ -141,7 +164,7 @@ export class Body {
     this.skull = b.head; this.colour = new THREE.BufferAttribute(b.col, 4); this.dyes = b.dye;
     const f = (a: Float32Array | Uint16Array, n: number): THREE.BufferAttribute => new THREE.BufferAttribute(a, n);
     const few = FREES.phone ? small(b) : null, parts = { position: f(b.pos, 3), normal: few?.normal ?? f(b.nrm, 3), uv: f(b.uv, 2), uv1: f(b.uv1, 2), mat: f(b.mat, 1), aBones: few?.aBones ?? f(b.bones, 4), aWeights: few?.aWeights ?? f(b.weights, 4) };
-    const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row, under: new THREE.Vector2() };
+    const mine: Mine = { threads: threads(o.look), age: Math.min(1, Math.max(0, (p.age - 30) / 48)), skinWet: o.outfit.hat ? 0.12 : 1, face, row, feeling: this.moves, under: new THREE.Vector2() };
     this.shaded = (umbrella) => { const tall = rig.m.H; if (umbrella) mine.under.set(0.56, 0.66 * tall); else if (o.outfit.hat) mine.under.set(0.5, 0.84 * tall); else mine.under.set(0, 9); };
     const mesh = (idx: Uint32Array, name: string, material: THREE.Material): THREE.Mesh => {
       const m = new THREE.Mesh(geometry(few?.tris(idx) ?? new THREE.BufferAttribute(idx, 1), this.colour, parts), material);
@@ -263,9 +286,18 @@ export class Body {
     if (steps > 1 && !anew) this.keeps(this.from ??= new Float32Array(doll.wq.length * 7));
     if (this.to) doll.stale();
     st.mode = modeOf(this.job);
+    const asked = st.face;
+    if (!asked && !st.talk && !st.speak && !st.listen && !st.stare) {
+      st.face = this.feeling.at(this.t, dt, this.pose, this.job, !!st.lookAt, this.serving, this.habit, anew);
+    }
     // (whoever is handed a body stands, walks or sits there already: nobody settles down as they come into sight)
     if (this.fresh) { for (let i = 0; i < 12; i++) anim.update(0.05, st, ground); this.fresh = false; }
     anim.update(dt, st, ground);
+    st.face = asked;
+    const f = anim.face.cur;
+    this.moves.set(f.smile + (f.smileL + f.smileR) * .5 - .88 * f.frown,
+      f.browUp + (f.browUpL + f.browUpR) * .5 - .64 * f.browDown + .46 * f.browSad,
+      f.squint + .3 * f.smile, (f.smileL - f.smileR + f.browUpL - f.browUpR) * .69);
     this.t += dt * this.haste;
     if (this.now !== this.job && (this.full = Math.max(0, this.full - dt / TURN)) === 0) this.now = this.job;
     else if (this.now === this.job) this.full = Math.min(1, this.full + dt / TURN);
