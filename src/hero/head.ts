@@ -214,7 +214,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   };
 
   // ---- columns: dense on the face, sparse behind
-  const nu = Math.max(28, Math.round((q >= 0.6 ? 98 : 72) * q / 2) * 2);
+  const fine = q >= 0.6, street = !fine && !!opts.street && !!opts.hair;
+  const nu = Math.max(28, Math.round((q >= 0.6 ? 98 : 72) * q / 2) * 2) + (street ? 2 : 0);
   // Keep the same number of columns, but spend more of a small mesh on
   // the eyes and lips. The cranium behind the ear needs far fewer.
   // Put the corners on the same anatomical landmarks at every resolution.
@@ -223,8 +224,11 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   const thE = Math.atan2(ex, ez + R - ZC), half = 0.0143 * (1 + 0.067 * F.eyeSize);
   const thIn = Math.atan2(ex - half, ez + 0.005 - ZC), thOut = Math.atan2(ex + half, ez + 0.0047 - ZC);
   const aE = 0.5 * (thOut - thIn);
-  const innerCols = q < 0.6 ? 2 : Math.round(5.7 * q);
-  const lidCols = q < 0.6 ? (q < 0.4 ? 4 : 5) : Math.round(10 * q);
+  // The street worker pins the face, then fits everything into its
+  // usual budget. Give the lip bow two shoulders either side of the
+  // philtrum and put a vertex over the pole of each eye.
+  const innerCols = street ? 4 : q < 0.6 ? 2 : Math.round(5.7 * q);
+  const lidCols = street ? 6 : q < 0.6 ? (q < 0.4 ? 4 : 5) : Math.round(10 * q);
   const jIn = nu / 2 + innerCols, jOut = jIn + lidCols;
   const thetaOf = (j: number) => {
     const k = Math.abs(j - nu / 2), side = Math.sign(j - nu / 2);
@@ -436,7 +440,8 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   // it, the inner ridge, the bowl, the flap over the canal and the lobe.
   {
     const G1 = (x: number) => Math.exp(-x * x);
-    const rho = q >= 0.6 ? [0, 0.14, 0.27, 0.38, 0.47, 0.55, 0.63, 0.71, 0.79, 0.86, 0.92, 0.97, 1] : [0, 0.27, 0.47, 0.63, 0.79, 0.92, 1], nphi = Math.max(10, Math.round(22 * q));
+    const rho = q >= 0.6 ? [0, 0.14, 0.27, 0.38, 0.47, 0.55, 0.63, 0.71, 0.79, 0.86, 0.92, 0.97, 1] : street ? [0, .27, .47, .63, .71, .79, .92, 1] : [0, 0.27, 0.47, 0.63, 0.79, 0.92, 1];
+    const nphi = Math.max(street ? 14 : 10, Math.round(22 * q));
     const earCol = [tone[0], tone[1] * 0.87, tone[2] * 0.84];
     for (const sgn of [1, -1]) {
       const al = 0.44, C = new Vector3(sgn * 0.0777, 0.039, -0.009), U = new Vector3(0, Math.cos(0.22), -Math.sin(0.22));
@@ -479,7 +484,6 @@ export function buildHead(B: Body, opts: { normals?: boolean; hair?: Outfit['hai
   // locks of the head), and they ride the skin they stand on.
   let cardNo = 0;
   const follow = new Set<number>();
-  const fine = q >= 0.6, street = !fine && !!opts.street && !!opts.hair;
   // Upper lashes and a wet lower rim catch the light at speaking distance.
   // Street heads go through a fixed triangle cut, so they can afford
   // one row of moving eyebrows. Fighters on the same tier skip the cut.
