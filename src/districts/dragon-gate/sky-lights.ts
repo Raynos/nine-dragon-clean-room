@@ -6,6 +6,7 @@ import type { Vec } from '../../core/hook';
 import { smooth } from '../../core/rng';
 import { attribute, exp, uv } from '../../look/tsl';
 import { fall, FireSky, type Flower, G, type SkyCall } from './festival-sky';
+import { Powder } from './powder';
 
 const STRIDE = 8;
 const KNOTS = [0, .064, .192, .42, .7, 1];
@@ -26,6 +27,7 @@ const light = () => {
 
 export class SkyLights {
   readonly flow: FireSky;
+  readonly smoke: Powder;
   private readonly g = new THREE.BufferGeometry();
   private readonly data: THREE.InterleavedBuffer;
   readonly mesh = new THREE.Mesh(this.g, light());
@@ -35,6 +37,7 @@ export class SkyLights {
 
   constructor(phone: boolean) {
     this.flow = new FireSky(phone);
+    this.smoke = new Powder(this.flow, phone);
     const count = this.flow.shells.reduce((a, b) => a + 32 + b.stars.length * KNOTS.length, 0);
     const g = this.g;
     this.data = new THREE.InterleavedBuffer(new Float32Array(count * STRIDE * 4), STRIDE);
@@ -143,8 +146,9 @@ export class SkyLights {
   }
 
   advance(dt: number, eye: Vec, hear?: (id: SkyCall, at: Vec) => void): void {
-    if (!this.flow.live && !this.priming) { this.mesh.visible = false; return; }
+    if (!this.flow.live && !this.priming) { this.mesh.visible = this.smoke.mesh.visible = false; return; }
     this.flow.advance(dt, eye, hear);
+    this.smoke.draw(eye, this.priming > 0);
     this.eye = eye;
     this.n = 0;
     if (this.priming) {
@@ -161,6 +165,6 @@ export class SkyLights {
     }
   }
 
-  clear(): void { this.priming = 0; this.flow.clear(); this.mesh.visible = false; }
-  dispose(): void { this.clear(); this.mesh.material.dispose(); this.g.dispose(); }
+  clear(): void { this.priming = 0; this.flow.clear(); this.mesh.visible = this.smoke.mesh.visible = false; }
+  dispose(): void { this.clear(); this.mesh.material.dispose(); this.g.dispose(); this.smoke.dispose(); }
 }

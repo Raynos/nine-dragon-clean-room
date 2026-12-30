@@ -75,7 +75,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
     begin(game) {
       comes ??= aloft(up);
       hero = () => game.hero.pos;
-      seeThrough(game.scene, sky.mesh.material);
+      seeThrough(game.scene, sky.mesh.material, sky.smoke.mesh.material);
       const source = spill = new ClothLight(game.scene, game.fight.phys);
       const festival = sounds = new Festival((id, at) => game.sound(id, at));
       const lower = onShow(game.scene, {
@@ -109,7 +109,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       };
     },
     look: { ...drawn.look, movers: [...dragon.movers, net, ...square.movers], damp: Object.assign(lines(shines(drawn.lamps)), { stone: STONE }) },
-    things: [school.mesh, wishes.mesh, sky.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
+    things: [school.mesh, wishes.mesh, sky.mesh, sky.smoke.mesh, ...streetThings(PLAN, prints), up, ...pieces, ...art], zone: ZONE,
     draw(dt, eye, covered) {
       draw(eye);
       const at = hero?.();
