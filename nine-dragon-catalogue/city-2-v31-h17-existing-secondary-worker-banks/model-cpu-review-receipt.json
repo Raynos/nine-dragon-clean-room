@@ -1,0 +1,225 @@
+{
+  "models": [
+    {
+      "file": "07-court-high-housing-pilasters.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8031527524884118,
+        0.18935332971898755,
+        0.5648813793130557
+      ],
+      "extentM": [
+        14.407353997919113,
+        26.68921203118006
+      ],
+      "stock": {
+        "binarySHA256": "be6ccc1733134ec656fb3527542f86c73ec761e6702324b2bf584baa9731e627",
+        "modelVisiblePixels": 63504
+      },
+      "candidate": {
+        "binarySHA256": "3cd4d9051bfb2040a8b346f1215bb82c20145e420a2096973e5db9ce54853771",
+        "modelVisiblePixels": 63504
+      }
+    },
+    {
+      "file": "12-phase64-tall-gallery-shell.glb",
+      "orthographicSourceNormalDirection": [
+        0.8274620117836642,
+        0.18935332971898758,
+        -0.5286321363474451
+      ],
+      "extentM": [
+        15.301596202555318,
+        32.04153768578856
+      ],
+      "stock": {
+        "binarySHA256": "3a78967acb8fd8e8fa703d835d7e001731fdb4daf267d4d19f868dbe66dcb1a9",
+        "modelVisiblePixels": 56402
+      },
+      "candidate": {
+        "binarySHA256": "c3660346ab80e619f4bdc97f79588b33a5c75682a5231b31a06081878f5cf636",
+        "modelVisiblePixels": 56402
+      }
+    },
+    {
+      "file": "02-bridge-backwall-fascia.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8232753466042937,
+        0.18935332971898755,
+        0.5351289752927909
+      ],
+      "extentM": [
+        17.829922722441196,
+        17.458544215887382
+      ],
+      "stock": {
+        "binarySHA256": "e2a84886ff17d343d7ed6c247f6cccc28179bf07961661819c426bbc2e26f7ab",
+        "modelVisiblePixels": 112408
+      },
+      "candidate": {
+        "binarySHA256": "e176c425289249d9d67eb35abf11ea7b2dddf95ee5a06299c39f3519aa4529c2",
+        "modelVisiblePixels": 112408
+      }
+    },
+    {
+      "file": "03-upper-compact-six-metre-housing.glb",
+      "orthographicSourceNormalDirection": [
+        0.8232753466042937,
+        0.18935332971898755,
+        -0.5351289752927909
+      ],
+      "extentM": [
+        8.633873138855812,
+        13.900380322694655
+      ],
+      "stock": {
+        "binarySHA256": "08b74ffea5ca254309ce26eb80c4d060bb2271de54434336eabd6a0f98bc46a5",
+        "modelVisiblePixels": 72499
+      },
+      "candidate": {
+        "binarySHA256": "e471f96f3aa0e85303f31fc7c0a97d41a9624ec6f7f5cf84ffca8ff62d3545c6",
+        "modelVisiblePixels": 72498
+      }
+    },
+    {
+      "file": "06-upper-wide-short-housing-fascia.glb",
+      "orthographicSourceNormalDirection": [
+        -0.5351289752927909,
+        0.18935332971898755,
+        -0.8232753466042937
+      ],
+      "extentM": [
+        11.608251867682322,
+        11.334491575027176
+      ],
+      "stock": {
+        "binarySHA256": "a67f5238256b8ed67a6aa6c6071baa64b6759200944e5b9f581d3a718e305829",
+        "modelVisiblePixels": 115570
+      },
+      "candidate": {
+        "binarySHA256": "324530be33b114268bfc0f690bddb46afac4e126abea48349bc41a4f14205301",
+        "modelVisiblePixels": 115570
+      }
+    },
+    {
+      "file": "05-upper-short-floor-spandrel.glb",
+      "orthographicSourceNormalDirection": [
+        0.5351289752927909,
+        0.18935332971898755,
+        0.8232753466042937
+      ],
+      "extentM": [
+        9.428298465300644,
+        11.06618364203459
+      ],
+      "stock": {
+        "binarySHA256": "ec3019ee0ad9b49721ba360d8d24ac3c6fcebf5ce7b0e4ffce1c0b376f90d28a",
+        "modelVisiblePixels": 97694
+      },
+      "candidate": {
+        "binarySHA256": "99d22f42a412bf3e6a3ba2ee17d3ea34ad98b305948adc54cd6ac63888565817",
+        "modelVisiblePixels": 97694
+      }
+    },
+    {
+      "file": "01-tall-backwall-gallery-spines.glb",
+      "orthographicSourceNormalDirection": [
+        0.3422960611534327,
+        0.18935332971898755,
+        0.9203144696478361
+      ],
+      "extentM": [
+        17.238400575164363,
+        62.91349753821477
+      ],
+      "stock": {
+        "binarySHA256": "bf4e8da48c7bca49c18195019644f8365ee050d30570ff8a188783d8d0de54f9",
+        "modelVisiblePixels": 32914
+      },
+      "candidate": {
+        "binarySHA256": "b2d1016944088e771bf4c451fa5d96400b21a558298b2ae419ff8026fa9e084c",
+        "modelVisiblePixels": 32914
+      }
+    },
+    {
+      "file": "11-high-phase72-terrace-panels.glb",
+      "orthographicSourceNormalDirection": [
+        -0.6435709255005128,
+        0.18935332971898755,
+        0.7415940805958108
+      ],
+      "extentM": [
+        18.67633158051981,
+        24.464099225188647
+      ],
+      "stock": {
+        "binarySHA256": "e1b3ae7a8f2f02d61bc179e38d00f022b520badb9e04da70185f0b18fd84f325",
+        "modelVisiblePixels": 88128
+      },
+      "candidate": {
+        "binarySHA256": "279d7d2f0fc8b5dea9778dd9fe9310bc691d20bf73cb29d55387c824ab356cdf",
+        "modelVisiblePixels": 88128
+      }
+    },
+    {
+      "file": "10-tall-occupied-service-spines.glb",
+      "orthographicSourceNormalDirection": [
+        -0.43790887833661374,
+        0.18935332971898758,
+        -0.8788521666345832
+      ],
+      "extentM": [
+        12.493774047357354,
+        60.29836968532689
+      ],
+      "stock": {
+        "binarySHA256": "3206ef606037cbad65434ba73cc06d3c582937a95c682e86cb499042c04b3b2e",
+        "modelVisiblePixels": 24885
+      },
+      "candidate": {
+        "binarySHA256": "c97ca4f8921a1347600f6f0bb5aebd8357dc1d66efe9f6ff34d9810222919be7",
+        "modelVisiblePixels": 24884
+      }
+    },
+    {
+      "file": "13-phase64-compact-house.glb",
+      "orthographicSourceNormalDirection": [
+        -0.8677924105164697,
+        0.18935332971898758,
+        -0.45943622927926303
+      ],
+      "extentM": [
+        13.53084496857565,
+        14.817302830977697
+      ],
+      "stock": {
+        "binarySHA256": "938e3907a2f27c39005815dcf291897ce63f91ac4b4162fb417ece7437989d91",
+        "modelVisiblePixels": 104088
+      },
+      "candidate": {
+        "binarySHA256": "74604225ef0f1d4724aea4c79c3f59079c79f431f57e96351abce3624fefa10e",
+        "modelVisiblePixels": 104088
+      }
+    },
+    {
+      "file": "09-crown-compact-and-low-housing.glb",
+      "orthographicSourceNormalDirection": [
+        -0.7263211808955651,
+        0.18935332971898758,
+        0.6607593046691089
+      ],
+      "extentM": [
+        16.649477946330602,
+        12.241388239538942
+      ],
+      "stock": {
+        "binarySHA256": "a219fd03068690a3078be57c952dabf8b22d9280c232d9edf54d2d7935e42d5d",
+        "modelVisiblePixels": 148552
+      },
+      "candidate": {
+        "binarySHA256": "13e7bb6317c2b42a5e2642dfff5d28faf1efe2806a2b3cbc6c6a3476bb1311d8",
+        "modelVisiblePixels": 148552
+      }
+    }
+  ],
+  "scope": "Deterministic CPU raster of real complete GLB model bytes with stock embedded proxy material, original exact geometry and UV, fixed matched stock OBB camera and flat-normal directional shading. Isolated model QA, not gameplay."
+}

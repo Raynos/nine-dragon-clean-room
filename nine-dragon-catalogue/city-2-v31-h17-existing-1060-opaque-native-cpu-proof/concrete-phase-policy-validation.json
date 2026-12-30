@@ -1,0 +1,799 @@
+{
+  "scope": "Known d00d9d5 cityWalls FAR concrete only: original source high endpoint verified, tall>=1.2m admitted saturates original stands. Candidate nonflat triangles constant-high checked in packed native bytes. Perspective analytical CPU gradient at projected vertices/centroids of nondegenerate overlapping-frustum source-lens triangles. No actual GPU fwidth, visibility, clipping or runtime proof; unknown material/near phase held.",
+  "concreteOwners": 14,
+  "sourceStandingUpperThresholdM": 0.7,
+  "candidateHeightDerivativeThresholdMPerPixel": 7e-07,
+  "testedProjectionTriangleInstances": 134064,
+  "testedProjectionSamples": 536256,
+  "minimumIdealSampledWorldYDerivativeMPerPixel": 0.026408864521032555,
+  "records": [
+    {
+      "piece": "8512",
+      "stockHeightM": 9.2,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1984,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1984,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5778553991534681,
+          "samples": 7936,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 1984,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.13418714398167636,
+          "samples": 7936,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "8427",
+      "stockHeightM": 9.2,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1984,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1984,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5866697077333373,
+          "samples": 7936,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 1984,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.13569416555925376,
+          "samples": 7936,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "8362",
+      "stockHeightM": 9.2,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1984,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1984,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5946117302740825,
+          "samples": 7936,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 1984,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.13698803616775218,
+          "samples": 7936,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21304",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 3432,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.861502377340343,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.41683664144169613,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.42040586760421345,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3632936445467497,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21307",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 3432,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8684503947950982,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4291939360068907,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4307608129602587,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3670596446516764,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21301",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 3432,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8545542395434286,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4044726181338435,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.41004483396933555,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.35952796067748544,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21303",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 3432,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8701305543341609,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.417028204286175,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.41290036711463635,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.36579166494784066,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21306",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 3432,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8770778665652247,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.42938832710181646,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.42325556999228525,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3695572823377113,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21300",
+      "stockHeightM": 42.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 3432,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8631826074228395,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4046672474637078,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4025396232001408,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 3432,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3620259754090852,
+          "samples": 13728,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21305",
+      "stockHeightM": 18.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1408,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8528552323905139,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4287842973372684,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.43435827422241413,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3646702438983804,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21302",
+      "stockHeightM": 18.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1408,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8459075695947946,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4164136408431808,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.423997024490312,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.3609036787100745,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21308",
+      "stockHeightM": 18.5,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1408,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8598031011126017,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4411604327760249,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4447195036259763,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 1408,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.36843644779340945,
+          "samples": 5632,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "21309",
+      "stockHeightM": 3.1,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 4184,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 4184,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.8418371822150018,
+          "samples": 16736,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 4184,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.4016579738579638,
+          "samples": 16736,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 4184,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.38077909961972267,
+          "samples": 16736,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 4184,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.36085350679537,
+          "samples": 16736,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    },
+    {
+      "piece": "59473",
+      "stockHeightM": 9.0,
+      "stockStandingSaturated": true,
+      "freshFacetConstantHigh": true,
+      "testedNonflatTriangles": 1232,
+      "lenses": [
+        {
+          "lens": "golden/whole-city",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.5550437622643526,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "harbour/wide-3000ms",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "archive/wide-2000ms",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.22301030416320816,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "golden/mills",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.1999822719977966,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-1060",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-golden-whole-city-2586",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.23914066899881684,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-harbour-wide-3000ms-2829",
+          "triangles": 0,
+          "viewCrossingOrDegenerate": 0
+        },
+        {
+          "lens": "inspection-archive-wide-2000ms-6831",
+          "triangles": 1232,
+          "idealSampledMinimumWorldYDerivativeMPerPixel": 0.026408864521032555,
+          "samples": 4928,
+          "viewCrossingOrDegenerate": 0
+        }
+      ]
+    }
+  ]
+}

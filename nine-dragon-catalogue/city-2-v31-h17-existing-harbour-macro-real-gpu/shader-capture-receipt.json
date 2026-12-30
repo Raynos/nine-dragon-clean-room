@@ -1,0 +1,2878 @@
+{
+  "status": "rendered",
+  "images": [
+    {
+      "name": "above-stock.png",
+      "sha256": "31449d123bcba53bced17f69a291f995ba864f636cb8d9ea89e2ba1a9e151e08",
+      "bytes": 305499
+    },
+    {
+      "name": "above-stock-repeat.png",
+      "sha256": "31449d123bcba53bced17f69a291f995ba864f636cb8d9ea89e2ba1a9e151e08",
+      "bytes": 305499
+    },
+    {
+      "name": "above-noop.png",
+      "sha256": "31449d123bcba53bced17f69a291f995ba864f636cb8d9ea89e2ba1a9e151e08",
+      "bytes": 305499
+    },
+    {
+      "name": "above-candidate.png",
+      "sha256": "8f34c438bed79f990171e72739398098f96dc414a452db5810847741529ed280",
+      "bytes": 311243
+    },
+    {
+      "name": "above-candidate-repeat.png",
+      "sha256": "8f34c438bed79f990171e72739398098f96dc414a452db5810847741529ed280",
+      "bytes": 311243
+    },
+    {
+      "name": "above-restored.png",
+      "sha256": "31449d123bcba53bced17f69a291f995ba864f636cb8d9ea89e2ba1a9e151e08",
+      "bytes": 305499
+    },
+    {
+      "name": "above-mask.png",
+      "sha256": "6eb12cd360d462c329eccfbafa6403e7ecf1740942432511d82ee344bcbefc8e",
+      "bytes": 4117
+    },
+    {
+      "name": "south-stock.png",
+      "sha256": "12b7fd6e2a1a52582e3d1e0db347668a8f645294cb9e8cb24412666d2e887e24",
+      "bytes": 278983
+    },
+    {
+      "name": "south-stock-repeat.png",
+      "sha256": "12b7fd6e2a1a52582e3d1e0db347668a8f645294cb9e8cb24412666d2e887e24",
+      "bytes": 278983
+    },
+    {
+      "name": "south-noop.png",
+      "sha256": "12b7fd6e2a1a52582e3d1e0db347668a8f645294cb9e8cb24412666d2e887e24",
+      "bytes": 278983
+    },
+    {
+      "name": "south-candidate.png",
+      "sha256": "c1e7711b8c095ddbda0c1b16ab32d813361b94d4381f87b01389ae62363a7e49",
+      "bytes": 292813
+    },
+    {
+      "name": "south-candidate-repeat.png",
+      "sha256": "c1e7711b8c095ddbda0c1b16ab32d813361b94d4381f87b01389ae62363a7e49",
+      "bytes": 292813
+    },
+    {
+      "name": "south-restored.png",
+      "sha256": "12b7fd6e2a1a52582e3d1e0db347668a8f645294cb9e8cb24412666d2e887e24",
+      "bytes": 278983
+    },
+    {
+      "name": "south-mask.png",
+      "sha256": "5709ed4ce9e640f435a544cb810ca7273759ead21e329de94bdcdaa9392ca82f",
+      "bytes": 3732
+    },
+    {
+      "name": "above-yaw-stock.png",
+      "sha256": "e38ab971ebe9fe32e60e49c7e6790909141b444c9387122bb70376bc69fba10d",
+      "bytes": 303520
+    },
+    {
+      "name": "above-yaw-candidate.png",
+      "sha256": "cee885030eb270d36ecca47347a64cf5b76d25ec9649400a04b37d7068f25957",
+      "bytes": 309595
+    },
+    {
+      "name": "above-yaw-mask.png",
+      "sha256": "dd9df0b541a1b6e119c85bafc47687b51398051d5d103d4f141e89ed862b538e",
+      "bytes": 4110
+    },
+    {
+      "name": "above-yaw-restored.png",
+      "sha256": "e38ab971ebe9fe32e60e49c7e6790909141b444c9387122bb70376bc69fba10d",
+      "bytes": 303520
+    }
+  ],
+  "events": [],
+  "scope": "Actual source oppositeBank stock renderer and isolated variant, matched source recorded eyes and actual dry day lighting inputs; complete original desktop opposite-bank instanced lot draw only. Fixed display curve, constant skyline color, no playable city, terrain, dome or full gameplay.",
+  "state": {
+    "stage": "ready stock",
+    "errors": [],
+    "frames": [
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 1771.5,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "noop",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 2807.7000000029802,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 3189,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 4156.800000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 4800.400000002235,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "noop",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 5393.800000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 6152.70000000298,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 7052.10000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 7695.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "mask",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 8503,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 9270.400000002235,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 10177,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "noop",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 10999.70000000298,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 12279.800000000745,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 13252.800000000745,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 14302.400000002235,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "mask",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 15323.60000000149,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 16396.400000002235,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 17365.60000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "mask",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 18221.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      },
+      {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 18580.800000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    ],
+    "source": "actual original oppositeBank + isolated optional source twin",
+    "backend": "WebGPU",
+    "geometry": {
+      "attributes": [
+        {
+          "name": "position",
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "normal",
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iHarbour",
+          "sha256": "25a091da9e1cb44ea4857e468b1726312ed2ca82bc2516360809d236fa82326b",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iPlot",
+          "sha256": "6a0738de01ec440840c8087e6d872933f32e10c4da250ca2ad5405c6517f36d8",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iTurn",
+          "sha256": "c83e86d72ececbe6a56283862ced377f60a5446f429baae2fdf6d19f7bddcad8",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iEast",
+          "sha256": "c1c53f5c1407f1b25ef8fbdbbc23a160fa3a1ee17bfff6dee85763f175145c5a",
+          "bytes": 28416,
+          "count": 7104,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iWest",
+          "sha256": "e33010abadb240017e2a60380ff9907bfe28f5534743a7498563f03e28d9b283",
+          "bytes": 28416,
+          "count": 7104,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "index",
+          "sha256": "1dfa303b7cc7d3b94e73b6dbb5c250387fe6432cdaf7e10b5fa7c02fe9a31fc0",
+          "bytes": 48,
+          "count": 24,
+          "type": "Uint16Array",
+          "itemSize": 1,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        }
+      ],
+      "stockInstances": 7104,
+      "candidateInstances": 7104,
+      "stockIndicesPerInstance": 24,
+      "candidateIndicesPerInstance": 24,
+      "triangles": 56832,
+      "selectorIndices": [
+        2,
+        35,
+        75,
+        93,
+        113,
+        251,
+        444,
+        598,
+        1590,
+        1637,
+        2277,
+        2488,
+        2501,
+        2672,
+        2691,
+        2850,
+        3470,
+        3950,
+        4605,
+        5847
+      ],
+      "selectorBytes": 28416,
+      "selectorSHA256": "5587392b80f709a50bdd982f8d13ab3aa621b1b7eb95332b767981c6bf8fbe7f",
+      "nativeDrawContract": {
+        "material": "Y8",
+        "depthWrite": false,
+        "depthTest": true,
+        "renderOrder": 1000,
+        "frustumCulled": false
+      }
+    },
+    "light": {
+      "clock": 14,
+      "rain": 0,
+      "tide": 0,
+      "sun": [
+        -0.38247429175393266,
+        0.7862651155020277,
+        0.48528402435265744
+      ],
+      "under": [
+        1.762531340690581,
+        1.9405711408998478,
+        2.236600991056798
+      ],
+      "lamps": 0.008995024973841631,
+      "constantBackgroundSkyline": [
+        2.8129034805440942,
+        2.9869731309103114,
+        3.225062681381162
+      ],
+      "exposure": 1,
+      "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+    },
+    "lens": "above",
+    "camera": {
+      "source": {
+        "id": "above",
+        "eye": [
+          21,
+          611,
+          -337
+        ],
+        "target": [
+          21.15643,
+          610.8949,
+          -337.98769
+        ],
+        "fov": 36,
+        "hour": 14,
+        "rain": 0,
+        "exactSource": "docs/night/silver/views.csv thirteenth"
+      },
+      "actualPosition": [
+        21,
+        611,
+        -337
+      ],
+      "quat": [
+        -0.052155656595312995,
+        -0.07436643290025323,
+        -0.004314598636835828,
+        0.9958568197192841
+      ],
+      "fov": 36,
+      "yawOffset": 0.008
+    },
+    "gpuGeometry": [
+      {
+        "name": "position",
+        "available": true,
+        "bytes": 288,
+        "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+        "exact": true
+      },
+      {
+        "name": "normal",
+        "available": true,
+        "bytes": 288,
+        "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+        "exact": true
+      },
+      {
+        "name": "iHarbour",
+        "available": true,
+        "bytes": 113664,
+        "sha256": "25a091da9e1cb44ea4857e468b1726312ed2ca82bc2516360809d236fa82326b",
+        "exact": true
+      },
+      {
+        "name": "iPlot",
+        "available": true,
+        "bytes": 113664,
+        "sha256": "6a0738de01ec440840c8087e6d872933f32e10c4da250ca2ad5405c6517f36d8",
+        "exact": true
+      },
+      {
+        "name": "iTurn",
+        "available": true,
+        "bytes": 113664,
+        "sha256": "c83e86d72ececbe6a56283862ced377f60a5446f429baae2fdf6d19f7bddcad8",
+        "exact": true
+      },
+      {
+        "name": "iEast",
+        "available": true,
+        "bytes": 28416,
+        "sha256": "c1c53f5c1407f1b25ef8fbdbbc23a160fa3a1ee17bfff6dee85763f175145c5a",
+        "exact": true
+      },
+      {
+        "name": "iWest",
+        "available": true,
+        "bytes": 28416,
+        "sha256": "e33010abadb240017e2a60380ff9907bfe28f5534743a7498563f03e28d9b283",
+        "exact": true
+      },
+      {
+        "name": "index",
+        "available": true,
+        "bytes": 48,
+        "sha256": "1dfa303b7cc7d3b94e73b6dbb5c250387fe6432cdaf7e10b5fa7c02fe9a31fc0",
+        "exact": true
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "above",
+      "label": "stock",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 4156.800000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "stock-repeat",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 4800.400000002235,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "noop",
+      "frame": {
+        "mode": "noop",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 5393.800000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "candidate",
+      "frame": {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 6152.70000000298,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "candidate-repeat",
+      "frame": {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 7052.10000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "restored",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 7695.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above",
+      "label": "mask",
+      "frame": {
+        "mode": "mask",
+        "id": "above",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 8503,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.05217249769914155,
+            -0.07834925462599616,
+            -0.004105942050038063,
+            0.995551387936989
+          ],
+          "fov": 36,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "stock",
+      "frame": {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 9270.400000002235,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "stock-repeat",
+      "frame": {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 10177,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "noop",
+      "frame": {
+        "mode": "noop",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 10999.70000000298,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "candidate",
+      "frame": {
+        "mode": "candidate",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 12279.800000000745,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "candidate-repeat",
+      "frame": {
+        "mode": "candidate",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 13252.800000000745,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "restored",
+      "frame": {
+        "mode": "stock",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 14302.400000002235,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "south",
+      "label": "mask",
+      "frame": {
+        "mode": "mask",
+        "id": "south",
+        "yaw": 0,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 15323.60000000149,
+        "camera": {
+          "source": {
+            "id": "south",
+            "eye": [
+              23,
+              273,
+              424
+            ],
+            "target": [
+              23,
+              273.01746,
+              425
+            ],
+            "fov": 24,
+            "hour": 12,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            23,
+            273,
+            424
+          ],
+          "quat": [
+            0,
+            0.9999619015346497,
+            -0.008729002188534573,
+            0
+          ],
+          "fov": 24,
+          "yawOffset": 0
+        },
+        "light": {
+          "clock": 12,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.0788494497528311,
+            0.8689196135908301,
+            0.4886322435030645
+          ],
+          "under": [
+            2,
+            2.25,
+            2.6
+          ],
+          "lamps": 0,
+          "constantBackgroundSkyline": [
+            3,
+            3.3,
+            3.7
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above-yaw",
+      "label": "stock",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 16396.400000002235,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above-yaw",
+      "label": "candidate",
+      "frame": {
+        "mode": "candidate",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 17365.60000000149,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above-yaw",
+      "label": "mask",
+      "frame": {
+        "mode": "mask",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 18221.300000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    },
+    {
+      "id": "above-yaw",
+      "label": "restored",
+      "frame": {
+        "mode": "stock",
+        "id": "above",
+        "yaw": 0.008,
+        "triangleCount": 0,
+        "drawCalls": 0,
+        "elapsed": 18580.800000000745,
+        "camera": {
+          "source": {
+            "id": "above",
+            "eye": [
+              21,
+              611,
+              -337
+            ],
+            "target": [
+              21.15643,
+              610.8949,
+              -337.98769
+            ],
+            "fov": 36,
+            "hour": 14,
+            "rain": 0,
+            "exactSource": "docs/night/silver/views.csv thirteenth"
+          },
+          "actualPosition": [
+            21,
+            611,
+            -337
+          ],
+          "quat": [
+            -0.052155656595312995,
+            -0.07436643290025323,
+            -0.004314598636835828,
+            0.9958568197192841
+          ],
+          "fov": 36,
+          "yawOffset": 0.008
+        },
+        "light": {
+          "clock": 14,
+          "rain": 0,
+          "tide": 0,
+          "sun": [
+            -0.38247429175393266,
+            0.7862651155020277,
+            0.48528402435265744
+          ],
+          "under": [
+            1.762531340690581,
+            1.9405711408998478,
+            2.236600991056798
+          ],
+          "lamps": 0.008995024973841631,
+          "constantBackgroundSkyline": [
+            2.8129034805440942,
+            2.9869731309103114,
+            3.225062681381162
+          ],
+          "exposure": 1,
+          "curve": "ACES fixed control; no full game film, atmosphere or foreground"
+        }
+      }
+    }
+  ]
+}

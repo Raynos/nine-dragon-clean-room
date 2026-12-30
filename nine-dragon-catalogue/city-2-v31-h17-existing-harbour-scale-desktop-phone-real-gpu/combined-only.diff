@@ -1,0 +1,103 @@
+--- source/harbour.ts
++++ candidate/harbour-combined.ts
+@@ -274,7 +274,7 @@
+  * projection. The 900 m camera still sees the far bank with true parallax.
+  * Draw it last so a street or a ceiling rejects the hidden pixels before
+  * lighting a single window. The depth buffer stays the playable city's. */
+-export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
++export function oppositeBankCombined(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0), bolt: N = vec4(0), selected: readonly number[] = [], strength: N = float(0), diagnostic: N = float(0), roofStrength: N = float(0), approvedPhoneSelection = false): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
+   const list = blocks(phone).concat(fleet()), n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
+   const sides = box.attributes.normal;
+   g.setIndex(Array.from(box.index!.array).filter(i => sides.getY(i) > -.5 && sides.getZ(i) < .5));
+@@ -291,6 +291,18 @@
+   const [eastSky, westSky] = terraces(list);
+   g.setAttribute('iEast', new THREE.InstancedBufferAttribute(eastSky, 4, true));
+   g.setAttribute('iWest', new THREE.InstancedBufferAttribute(westSky, 4, true));
++  // Opt-in only, exact source owner indices rejoined before use by caller.
++  // Source lot bytes, ordering and eight native triangles remain untouched.
++  const selector = new Float32Array(n);
++  if (!phone || approvedPhoneSelection) for (const i of selected) {
++    if (!Number.isInteger(i) || i < 0 || i >= n) throw Error('Stale opposite-bank owner index');
++    const b = list[i]!;
++    if ((b.velocity ?? 0) !== 0 || (b.part ?? 0) > 0 || b.pier < -1 || b.base >= .01 || b.high < 10) throw Error('Not an existing ground-static owner');
++    selector[i] = 1;
++  }
++  g.setAttribute('iMacro',new THREE.InstancedBufferAttribute(selector,1));
++  const macroSelection = attribute('iMacro','float').toVarying('harbourMacroSelection');
++
+   const m = new THREE.MeshBasicNodeMaterial({ fog: false, depthWrite: false });
+   m.name = 'harbour, opposite bank';
+   const at = attribute('iHarbour', 'vec4'), plot = attribute('iPlot', 'vec4'), turn = attribute('iTurn', 'vec4');
+@@ -405,10 +417,61 @@
+   const slab = plot.xz.mul(.5).sub(abs(p.xz)), rim = min(slab.x, slab.y);
+   const painted = hash(dot(floor(p.xz.add(80).div(4)), vec2(1, 337)).add(at.w.mul(8191)));
+   const runs = smoothstep(.11, .06, abs(fract(p.z.div(2.1)).sub(.5))).mul(smoothstep(2.2, .85, thick));
+-  const plate = painted.mul(.20).add(.22).sub(step(.935, painted).mul(.17)).sub(runs.mul(.09));
++  const stockPlate = painted.mul(.20).add(.22).sub(step(.935, painted).mul(.17)).sub(runs.mul(.09));
++  // Merge independent verified H17 roof-local footprint filter in this
++  // same original instanced draw. Existing p.xz hash/stripe means only.
++  const stripeFootprint = fwidth(p.z.div(2.1));
++  const tileFootprint = length(fwidth(p.xz.div(4)));
++  const stripeResolve = smoothstep(1.25,.32,stripeFootprint);
++  const tileResolve = smoothstep(1.45,.35,tileFootprint);
++  const hashPlate = painted.mul(.20).add(.22).sub(step(.935,painted).mul(.17));
++  const filteredPlate = mix(.30895,hashPlate,tileResolve).sub(mix(.17,runs,stripeResolve).mul(.09));
++  const plate = mix(stockPlate,filteredPlate,clamp(roofStrength,0,1).mul(macroSelection).mul(roof));
+   const top = under.mul(open.mul(.43).add(.33)).add(beam.mul(max(0,sun.y))).mul(pigment)
+     .mul(plate.mul(smoothstep(1, 3.6, rim).mul(.56).add(.41)).add(smoothstep(1, .2, rim).mul(.34)));
+-  const quay = promenade(mix(body.add(window.mul(crown.mul(.92).oneMinus())), top, roof), plot, actual, at.y, under, lamps);
++  // H17 macro architectural hierarchy: material-only, never shifts source
++  // pane/grid/occupancy/lighting/geometry, never enlarges micro windows.
++  // Existing service shafts and walls read differently across 4–6 floor
++  // zones; broad podium/crown finishes preserve the family seed.
++  const gate = clamp(strength,0,1).mul(macroSelection).mul(daylight);
++  const floorsPerBand = mix(mix(4,6,step(.48,kind)),5,office);
++  const zoneHeight = floorsPerBand.mul(3.4);
++  const macroY = y.div(zoneHeight);
++  const macroYpx = fwidth(macroY);
++  const macroFadeY = smoothstep(.9,.30,macroYpx);
++  const deckDist = abs(fract(macroY).sub(.5));
++  const edgeBand = smoothstep(.5,.32,deckDist).oneMinus().mul(macroFadeY);
++  const edgeLight = smoothstep(.09,.01,abs(deckDist.sub(.30))).mul(macroFadeY);
++  const zoneTint = mix(vec3(1.11,1.065,.94),vec3(.91,1.055,1.14),step(.50,kind));
++  const baseH = min(20,plot.y.mul(.20)), topH = min(25,plot.y.mul(.15));
++  const softY = max(2, fwidth(y).mul(.72));
++  const baseFinish = smoothstep(baseH.add(softY),baseH.sub(softY),y);
++  const crownFinish = smoothstep(plot.y.sub(topH).sub(softY),plot.y.sub(topH).add(softY),y);
++  const wholeFinish = max(baseFinish,crownFinish);
++  // Wide structural bay cheeks; no geometry is displaced. The fwidth
++  // fade is keyed to the existing source bay pitch before the branch.
++  const macroXpx = fwidth(x.div(max(1,pitch)));
++  const macroFadeX = smoothstep(.96,.24,macroXpx);
++  const pierFinish = smoothstep(.31,.45,abs(bay)).mul(macroFadeX).mul(mix(.76,1,office)).mul(core.oneMinus());
++  const insetFinish = smoothstep(.18,.03,abs(bay)).mul(macroFadeX).mul(core.oneMinus());
++  // Retain the underlying source glass/masonry mix; modify broad reflectance
++  // only, and add original window/terminal/ferry emissions untouched below.
++  const frameTone = edgeBand.mul(.32).add(insetFinish.mul(.16)).add(wholeFinish.mul(.24)).oneMinus()
++    .mul(edgeLight.mul(.17).add(pierFinish.mul(.17)).add(1));
++  const facadeMacro = body.mul(zoneTint).mul(frameTone);
++  // Roof treatment uses the actual original top plane; broad membrane and
++  // weathered parapet bands, never a fabricated roof cap or new building.
++  const roofWidth = min(plot.x,plot.z);
++  const roofBand = min(6,roofWidth.mul(.16));
++  const rimPx = max(.9, length(fwidth(p.xz)));
++  const rimBand = smoothstep(roofBand.add(rimPx),roofBand.sub(rimPx),rim);
++  const membrane = smoothstep(.18,.38,abs(fract(p.x.div(max(8,plot.x.mul(.62)))).sub(.5)));
++  const membraneFade = smoothstep(.95,.24,fwidth(p.x.div(max(8,plot.x.mul(.62)))));
++  const roofTone = rimBand.mul(.20).add(membrane.mul(membraneFade).mul(.08)).add(.83);
++  const roofMacro = top.mul(mix(vec3(1.12,1.02,.89),vec3(.94,1.02,1.13),step(.5,kind))).mul(roofTone);
++  const facade = mix(body,facadeMacro,gate);
++  const roofFinish = mix(top,roofMacro,gate);
++  const quay = promenade(mix(facade.add(window.mul(crown.mul(.92).oneMinus())), roofFinish, roof), plot, actual, at.y, under, lamps);
+   const surface = terminalColour(quay, turn.w, at.w, actual, plot, sun, normal, under, lamps, tide);
+   // The setting sun lights the haze on its own side of the harbour.
+   const sunset = pow(max(0, dot(ray, sun)), 8);
+@@ -420,7 +483,7 @@
+   const face = max(0, dot(arc, normal).div(radius));
+   const pulse = bolt.w.mul(face.mul(1.37).add(.13)).div(dot(arc, arc).mul(1 / (848 * 848)).add(.5)).toVarying();
+   const litBank = ferryColour(surface, turn.w, at.w, p, under, lamps).add(vec3(.21, .35, .62).mul(pulse).mul(open.mul(.69).add(.31)));
+-  m.colorNode = mix(air, litBank, through);
++  m.colorNode = mix(mix(air, litBank, through), vec3(macroSelection.mul(mix(1,roof,step(1.5,diagnostic)))), clamp(diagnostic,0,1));
+   const mesh = new THREE.Mesh(g, m);
+   mesh.name = m.name; mesh.frustumCulled = false; mesh.renderOrder = 1000;
+   return mesh;

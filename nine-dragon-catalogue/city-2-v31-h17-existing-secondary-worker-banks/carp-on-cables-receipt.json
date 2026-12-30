@@ -1,0 +1,65 @@
+{
+  "source": "golden/carp-on-cables",
+  "exactSourceCamera": [
+    -100,
+    392,
+    -80
+  ],
+  "target": [
+    -150,
+    378,
+    -122
+  ],
+  "fov": 50,
+  "sourceTriangles": 276515,
+  "contextCells": 19,
+  "framePixels": 1024000,
+  "stockTargetVisiblePixels": 3916,
+  "trialTargetVisiblePixels": 3907,
+  "stockVisibleOwnerFaces": 6,
+  "trialVisibleOwnerFaces": 6,
+  "exactGuardScreenPixels": 2746,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 2746,
+  "fullFrameSignificantChangePixels": 210,
+  "fullFrameSignificantChangePercent": 0.0205078125,
+  "recessGeomPixels": 313,
+  "visibleGeomPixelsByDesign": {
+    "08-court-low-housing-galleries": 0,
+    "07-court-high-housing-pilasters": 159,
+    "12-phase64-tall-gallery-shell": 0,
+    "02-bridge-backwall-fascia": 0,
+    "03-upper-compact-six-metre-housing": 0,
+    "04-upper-wide-housing-rainscreen": 0,
+    "06-upper-wide-short-housing-fascia": 0,
+    "05-upper-short-floor-spandrel": 0,
+    "01-tall-backwall-gallery-spines": 0,
+    "11-high-phase72-terrace-panels": 0,
+    "10-tall-occupied-service-spines": 0,
+    "13-phase64-compact-house": 0,
+    "09-crown-compact-and-low-housing": 154
+  },
+  "visibleStockOwnerPixelCounts": {
+    "64": 1,
+    "67": 1878,
+    "72": 45,
+    "75": 838,
+    "76": 656,
+    "79": 498
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "64": 1,
+    "67": 1878,
+    "72": 45,
+    "75": 831,
+    "76": 654,
+    "79": 498
+  },
+  "occlusionTransitionPixels": 9,
+  "offTargetNativePositionAndRGBBitExactPixels": 1020084,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched exact source camera, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

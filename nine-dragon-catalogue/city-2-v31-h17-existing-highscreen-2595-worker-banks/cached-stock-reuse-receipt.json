@@ -1,0 +1,97 @@
+{
+  "sourcePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+  "cachedLenses": 10,
+  "scope": "Exact current native stock source scene and first-hit raster SHA256 retained unchanged while final globally held/conforming replacement face sets were swapped. All final bad-context lists empty. Temporary cached source bytes are reproducible from native release and exact camera definitions, not shipped duplicate stock geometry.",
+  "rows": [
+    {
+      "lens": "golden/carp-on-cables",
+      "stockSceneSHA256": "ed19579b55f287ea16b27ab5696ddd98d47ab642c3f93a7c05babf4d0c7178f0",
+      "stockRasterSHA256": "c37fe15829ce45fb840ba2a8e929150f1236e60cec5decdb04b636335d04e018",
+      "stockSceneBytes": 16314903,
+      "stockRasterBytes": 27648000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    },
+    {
+      "lens": "archive/dive-9000ms",
+      "stockSceneSHA256": "e528bbb7ad2312f5a05d29b8bb600c7968d66374e38cb02fa2d9d8d9b662f58d",
+      "stockRasterSHA256": "a51d373a3ba3c72554c1e91b3ddaec624f65a03239ddb96c1338f72db3d2a2da",
+      "stockSceneBytes": 22610088,
+      "stockRasterBytes": 27648000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    },
+    {
+      "lens": "zone/low-bridge",
+      "stockSceneSHA256": "f65c3d5e205118676fa45ca7eaf0ca04134ba3ae2da3a1280975b2ce148c05e4",
+      "stockRasterSHA256": "148f20e3afb83e274c9ff0fca7faf56bffd405ceb3c96f05411efc804bff1d0b",
+      "stockSceneBytes": 39980952,
+      "stockRasterBytes": 27648000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    },
+    {
+      "lens": "golden/own-window",
+      "stockSceneSHA256": "13926eb5cda50a43dd4ebc89753515f43d33a5f33727e44d31b6141cfa869751",
+      "stockRasterSHA256": "e3e470d7dac587fe2505a07f12c83a2010e216ffabd2c9f33cb7c4aae9e91305",
+      "stockSceneBytes": 57439938,
+      "stockRasterBytes": 27648000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    },
+    {
+      "lens": "inspection/residual-2595",
+      "stockSceneSHA256": "fff3d5486e66e4e16054b15da8b664527c559af9019a3e98dc79f27d3f5b4dbf",
+      "stockRasterSHA256": "8da2470ba786e4c4328a1d03c8776b3008c2cd8e7385c14b4b426cbd49a13ff0",
+      "stockSceneBytes": 27888,
+      "stockRasterBytes": 49152000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    },
+    {
+      "lens": "inspection/residual-2647",
+      "stockSceneSHA256": "baa3301b1e4a11ba411c70341fdee742c36d8c66fd55ebb7e986731b57ba62ea",
+      "stockRasterSHA256": "f472c7508fd273ed7e427f39fe1179c44079b892cea7c3e2f9173eb45a5aed55",
+      "stockSceneBytes": 1416,
+      "stockRasterBytes": 49152000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    },
+    {
+      "lens": "zone/still-pool",
+      "stockSceneSHA256": "ba0d867f2c1f66c7dc58fef62ebc484466cfa57f4eab022706a294d5d8c6797a",
+      "stockRasterSHA256": "193e2fa6ade7a2743fa7d65ed160333e195c45160c91fe178c0b8b6251fef384",
+      "stockSceneBytes": 24095097,
+      "stockRasterBytes": 27648000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    },
+    {
+      "lens": "golden/tea-hill",
+      "stockSceneSHA256": "0e2bd3d820d33a0ff330419aeae622289e016b428fc9af8d5810480b479aa6b5",
+      "stockRasterSHA256": "59c768cf095f438baecfe7355868c6db29d0b41be2372700718ee1fc15dba464",
+      "stockSceneBytes": 27755910,
+      "stockRasterBytes": 27648000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    },
+    {
+      "lens": "harbour/wide-3000ms",
+      "stockSceneSHA256": "cc01b78d55ab740e5f4ef035581961c2495e18ca376ba24f5373928459a3b27e",
+      "stockRasterSHA256": "60dd4a14feb8f50b45f79c9f65bc42bd653e600fb2d877288265b5d8ba19da09",
+      "stockSceneBytes": 30344532,
+      "stockRasterBytes": 27648000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    },
+    {
+      "lens": "harbour/wide-6000ms",
+      "stockSceneSHA256": "008ea0db90e14c9d638bd73ceacdc62c2cd0be4939ce76422643d025700fba4f",
+      "stockRasterSHA256": "f1f93ae0671d2a22f84ad22aedef84d3881ea549930bf1b6a80dd7efae70e8fa",
+      "stockSceneBytes": 20806071,
+      "stockRasterBytes": 27648000,
+      "stockVerifiedUnchangedAcrossFinalRerender": true,
+      "finalProtectedSampleMismatches": 0
+    }
+  ]
+}

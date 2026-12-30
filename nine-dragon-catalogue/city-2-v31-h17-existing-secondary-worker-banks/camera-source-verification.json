@@ -1,0 +1,26 @@
+{
+  "currentPin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+  "routes": [
+    {
+      "id": "golden/tea-hill",
+      "exactCurrentRoute": true,
+      "fieldDrift": {}
+    },
+    {
+      "id": "golden/own-window",
+      "exactCurrentRoute": true,
+      "fieldDrift": {}
+    },
+    {
+      "id": "golden/whole-city",
+      "exactCurrentRoute": true,
+      "fieldDrift": {}
+    },
+    {
+      "id": "golden/carp-on-cables",
+      "exactCurrentRoute": true,
+      "fieldDrift": {}
+    }
+  ],
+  "scope": "Current true source stock collision and camera route rederived, archived harbour source pose replayed statically; no full game."
+}

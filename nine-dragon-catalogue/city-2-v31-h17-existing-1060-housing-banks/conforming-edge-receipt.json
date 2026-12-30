@@ -1,0 +1,72 @@
+{
+  "sourceFaces": 144,
+  "facesWithStitchedAlignedEdges": 9,
+  "trianglesAddedByConforming": 22,
+  "finalOutwardTriangles": 6184,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "08-bank1060-occupied-core-cassette": {
+      "faces": 20,
+      "finalTriangles": 1384,
+      "trianglesAddedByConforming": 0
+    },
+    "11-bank1060-upper-window-terrace": {
+      "faces": 24,
+      "finalTriangles": 1680,
+      "trianglesAddedByConforming": 16
+    },
+    "05-bank1060-upper-cast-spandrel": {
+      "faces": 12,
+      "finalTriangles": 856,
+      "trianglesAddedByConforming": 0
+    },
+    "06-bank1060-high-lintel-web": {
+      "faces": 16,
+      "finalTriangles": 864,
+      "trianglesAddedByConforming": 6
+    },
+    "07-bank1060-crown-reveal": {
+      "faces": 16,
+      "finalTriangles": 112,
+      "trianglesAddedByConforming": 0
+    },
+    "01-bank1060-lower-bearing-dado": {
+      "faces": 8,
+      "finalTriangles": 280,
+      "trianglesAddedByConforming": 0
+    },
+    "09-bank1060-lower-window-web": {
+      "faces": 16,
+      "finalTriangles": 224,
+      "trianglesAddedByConforming": 0
+    },
+    "02-bank1060-lower-service-courses": {
+      "faces": 8,
+      "finalTriangles": 256,
+      "trianglesAddedByConforming": 0
+    },
+    "12-bank1060-phase72-jamb-reveal": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    },
+    "10-bank1060-middle-occupied-dado": {
+      "faces": 8,
+      "finalTriangles": 400,
+      "trianglesAddedByConforming": 0
+    },
+    "03-bank1060-core-vertical-coffer": {
+      "faces": 8,
+      "finalTriangles": 112,
+      "trianglesAddedByConforming": 0
+    },
+    "04-bank1060-thin-return-bay": {
+      "faces": 4,
+      "finalTriangles": 8,
+      "trianglesAddedByConforming": 0
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

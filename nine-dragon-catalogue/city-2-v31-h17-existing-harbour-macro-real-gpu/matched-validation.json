@@ -1,0 +1,446 @@
+{
+  "scope": "Original full opposite-bank native mesh draw (not playable city), stock vs opt-in macro material only. CPU geometry verified against H16 exact source register and actual immutable backend GPU bytes verified identically. Both exact archived source cameras dry daylight; tiny same-eye yaw diagnostic separately labeled. Context pass adds native original mountain geometry, harbour-water and static sky dome, fixed exact source grade (no dynamic eye/glow/film grain/clouds or full game).",
+  "results": {
+    "isolated": {
+      "frames": 18,
+      "actualSourceNativeAttributes": [
+        {
+          "name": "position",
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "normal",
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iHarbour",
+          "sha256": "25a091da9e1cb44ea4857e468b1726312ed2ca82bc2516360809d236fa82326b",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iPlot",
+          "sha256": "6a0738de01ec440840c8087e6d872933f32e10c4da250ca2ad5405c6517f36d8",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iTurn",
+          "sha256": "c83e86d72ececbe6a56283862ced377f60a5446f429baae2fdf6d19f7bddcad8",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iEast",
+          "sha256": "c1c53f5c1407f1b25ef8fbdbbc23a160fa3a1ee17bfff6dee85763f175145c5a",
+          "bytes": 28416,
+          "count": 7104,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iWest",
+          "sha256": "e33010abadb240017e2a60380ff9907bfe28f5534743a7498563f03e28d9b283",
+          "bytes": 28416,
+          "count": 7104,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "index",
+          "sha256": "1dfa303b7cc7d3b94e73b6dbb5c250387fe6432cdaf7e10b5fa7c02fe9a31fc0",
+          "bytes": 48,
+          "count": 24,
+          "type": "Uint16Array",
+          "itemSize": 1,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        }
+      ],
+      "actualGPUAttributeParity": [
+        {
+          "name": "position",
+          "available": true,
+          "bytes": 288,
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "exact": true
+        },
+        {
+          "name": "normal",
+          "available": true,
+          "bytes": 288,
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "exact": true
+        },
+        {
+          "name": "iHarbour",
+          "available": true,
+          "bytes": 113664,
+          "sha256": "25a091da9e1cb44ea4857e468b1726312ed2ca82bc2516360809d236fa82326b",
+          "exact": true
+        },
+        {
+          "name": "iPlot",
+          "available": true,
+          "bytes": 113664,
+          "sha256": "6a0738de01ec440840c8087e6d872933f32e10c4da250ca2ad5405c6517f36d8",
+          "exact": true
+        },
+        {
+          "name": "iTurn",
+          "available": true,
+          "bytes": 113664,
+          "sha256": "c83e86d72ececbe6a56283862ced377f60a5446f429baae2fdf6d19f7bddcad8",
+          "exact": true
+        },
+        {
+          "name": "iEast",
+          "available": true,
+          "bytes": 28416,
+          "sha256": "c1c53f5c1407f1b25ef8fbdbbc23a160fa3a1ee17bfff6dee85763f175145c5a",
+          "exact": true
+        },
+        {
+          "name": "iWest",
+          "available": true,
+          "bytes": 28416,
+          "sha256": "e33010abadb240017e2a60380ff9907bfe28f5534743a7498563f03e28d9b283",
+          "exact": true
+        },
+        {
+          "name": "index",
+          "available": true,
+          "bytes": 48,
+          "sha256": "1dfa303b7cc7d3b94e73b6dbb5c250387fe6432cdaf7e10b5fa7c02fe9a31fc0",
+          "exact": true
+        }
+      ],
+      "verifiedNativeGPUBytes": 398448,
+      "stockPartCount": 7104,
+      "stockTriangles": 56832,
+      "candidatePartCount": 7104,
+      "candidateTriangles": 56832,
+      "newMaterialSelectorBytes": 28416,
+      "stockDrawContract": {
+        "material": "Y8",
+        "depthWrite": false,
+        "depthTest": true,
+        "renderOrder": 1000,
+        "frustumCulled": false
+      },
+      "selectedSourceLots": 20,
+      "actualRendererContext": null,
+      "cameraResults": [
+        {
+          "lens": "above",
+          "targetMaskPixels": 32468,
+          "totalRGBChangedPixels": 32341,
+          "changedAtLeast8": 2891,
+          "outsideTargetMaskAnyRGB": 0,
+          "outsideOnePixelDilationAnyRGB": 0,
+          "maxOffMaskRGBDiff": 0,
+          "changedAtLeast8OffMask": 0,
+          "maskDiagnosticActualGPU": true,
+          "stockAndCandidateChecks": {
+            "stock-repeat": true,
+            "noop": true,
+            "restored": true,
+            "candidate-repeat": true
+          }
+        },
+        {
+          "lens": "south",
+          "targetMaskPixels": 66437,
+          "totalRGBChangedPixels": 66253,
+          "changedAtLeast8": 19250,
+          "outsideTargetMaskAnyRGB": 0,
+          "outsideOnePixelDilationAnyRGB": 0,
+          "maxOffMaskRGBDiff": 0,
+          "changedAtLeast8OffMask": 0,
+          "maskDiagnosticActualGPU": true,
+          "stockAndCandidateChecks": {
+            "stock-repeat": true,
+            "noop": true,
+            "restored": true,
+            "candidate-repeat": true
+          }
+        },
+        {
+          "lens": "above-yaw",
+          "targetMaskPixels": 32418,
+          "totalRGBChangedPixels": 32279,
+          "changedAtLeast8": 2938,
+          "outsideTargetMaskAnyRGB": 0,
+          "outsideOnePixelDilationAnyRGB": 0,
+          "maxOffMaskRGBDiff": 0,
+          "changedAtLeast8OffMask": 0,
+          "maskDiagnosticActualGPU": true,
+          "stockAndCandidateChecks": {
+            "restored": true
+          }
+        }
+      ]
+    },
+    "context": {
+      "frames": 18,
+      "actualSourceNativeAttributes": [
+        {
+          "name": "position",
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "normal",
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "bytes": 288,
+          "count": 24,
+          "type": "Float32Array",
+          "itemSize": 3,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iHarbour",
+          "sha256": "25a091da9e1cb44ea4857e468b1726312ed2ca82bc2516360809d236fa82326b",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iPlot",
+          "sha256": "6a0738de01ec440840c8087e6d872933f32e10c4da250ca2ad5405c6517f36d8",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iTurn",
+          "sha256": "c83e86d72ececbe6a56283862ced377f60a5446f429baae2fdf6d19f7bddcad8",
+          "bytes": 113664,
+          "count": 7104,
+          "type": "Float32Array",
+          "itemSize": 4,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iEast",
+          "sha256": "c1c53f5c1407f1b25ef8fbdbbc23a160fa3a1ee17bfff6dee85763f175145c5a",
+          "bytes": 28416,
+          "count": 7104,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "iWest",
+          "sha256": "e33010abadb240017e2a60380ff9907bfe28f5534743a7498563f03e28d9b283",
+          "bytes": 28416,
+          "count": 7104,
+          "type": "Uint8Array",
+          "itemSize": 4,
+          "normalized": true,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        },
+        {
+          "name": "index",
+          "sha256": "1dfa303b7cc7d3b94e73b6dbb5c250387fe6432cdaf7e10b5fa7c02fe9a31fc0",
+          "bytes": 48,
+          "count": 24,
+          "type": "Uint16Array",
+          "itemSize": 1,
+          "normalized": false,
+          "exactStockCandidate": true,
+          "exactSourceRegister": true
+        }
+      ],
+      "actualGPUAttributeParity": [
+        {
+          "name": "position",
+          "available": true,
+          "bytes": 288,
+          "sha256": "684624d0687cbb7ce0a1119f1588586e3d1d758cf5bee26b78af640572a1e1bd",
+          "exact": true
+        },
+        {
+          "name": "normal",
+          "available": true,
+          "bytes": 288,
+          "sha256": "cf38d80691f04d52b9686807b830aec77584c7ecdc0ceed56144923548dd5593",
+          "exact": true
+        },
+        {
+          "name": "iHarbour",
+          "available": true,
+          "bytes": 113664,
+          "sha256": "25a091da9e1cb44ea4857e468b1726312ed2ca82bc2516360809d236fa82326b",
+          "exact": true
+        },
+        {
+          "name": "iPlot",
+          "available": true,
+          "bytes": 113664,
+          "sha256": "6a0738de01ec440840c8087e6d872933f32e10c4da250ca2ad5405c6517f36d8",
+          "exact": true
+        },
+        {
+          "name": "iTurn",
+          "available": true,
+          "bytes": 113664,
+          "sha256": "c83e86d72ececbe6a56283862ced377f60a5446f429baae2fdf6d19f7bddcad8",
+          "exact": true
+        },
+        {
+          "name": "iEast",
+          "available": true,
+          "bytes": 28416,
+          "sha256": "c1c53f5c1407f1b25ef8fbdbbc23a160fa3a1ee17bfff6dee85763f175145c5a",
+          "exact": true
+        },
+        {
+          "name": "iWest",
+          "available": true,
+          "bytes": 28416,
+          "sha256": "e33010abadb240017e2a60380ff9907bfe28f5534743a7498563f03e28d9b283",
+          "exact": true
+        },
+        {
+          "name": "index",
+          "available": true,
+          "bytes": 48,
+          "sha256": "1dfa303b7cc7d3b94e73b6dbb5c250387fe6432cdaf7e10b5fa7c02fe9a31fc0",
+          "exact": true
+        }
+      ],
+      "verifiedNativeGPUBytes": 398448,
+      "stockPartCount": 7104,
+      "stockTriangles": 56832,
+      "candidatePartCount": 7104,
+      "candidateTriangles": 56832,
+      "newMaterialSelectorBytes": 28416,
+      "stockDrawContract": {
+        "material": "Y8",
+        "depthWrite": false,
+        "depthTest": true,
+        "renderOrder": 1000,
+        "frustumCulled": false
+      },
+      "selectedSourceLots": 20,
+      "actualRendererContext": {
+        "terrainName": "harbour, hills",
+        "terrainTriangles": 122882,
+        "domeName": "harbour, sky",
+        "domeTriangles": 12,
+        "terrainRenderOrder": 999.5,
+        "domeRenderOrder": 999,
+        "terrainDepthWrite": false,
+        "domeDepthWrite": false
+      },
+      "cameraResults": [
+        {
+          "lens": "above",
+          "targetMaskPixels": 32468,
+          "totalRGBChangedPixels": 32324,
+          "changedAtLeast8": 15457,
+          "outsideTargetMaskAnyRGB": 1,
+          "outsideOnePixelDilationAnyRGB": 0,
+          "maxOffMaskRGBDiff": 1,
+          "changedAtLeast8OffMask": 0,
+          "maskDiagnosticActualGPU": true,
+          "stockAndCandidateChecks": {
+            "stock-repeat": true,
+            "noop": true,
+            "restored": true,
+            "candidate-repeat": true
+          }
+        },
+        {
+          "lens": "south",
+          "targetMaskPixels": 66437,
+          "totalRGBChangedPixels": 66270,
+          "changedAtLeast8": 34727,
+          "outsideTargetMaskAnyRGB": 0,
+          "outsideOnePixelDilationAnyRGB": 0,
+          "maxOffMaskRGBDiff": 0,
+          "changedAtLeast8OffMask": 0,
+          "maskDiagnosticActualGPU": true,
+          "stockAndCandidateChecks": {
+            "stock-repeat": true,
+            "noop": true,
+            "restored": true,
+            "candidate-repeat": true
+          }
+        },
+        {
+          "lens": "above-yaw",
+          "targetMaskPixels": 32418,
+          "totalRGBChangedPixels": 32278,
+          "changedAtLeast8": 15446,
+          "outsideTargetMaskAnyRGB": 2,
+          "outsideOnePixelDilationAnyRGB": 0,
+          "maxOffMaskRGBDiff": 1,
+          "changedAtLeast8OffMask": 0,
+          "maskDiagnosticActualGPU": true,
+          "stockAndCandidateChecks": {
+            "restored": true
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "source": "archive/dive-9000ms",
+  "exactSourceCamera": [
+    7.99467,
+    268.94534,
+    109.7749
+  ],
+  "target": [
+    -20.088576213978136,
+    271.18284207555234,
+    99.46350501450064
+  ],
+  "fov": 52,
+  "sourceTriangles": 371920,
+  "contextCells": 73,
+  "framePixels": 576000,
+  "stockTargetVisiblePixels": 2533,
+  "trialTargetVisiblePixels": 2527,
+  "stockVisibleOwnerFaces": 7,
+  "trialVisibleOwnerFaces": 7,
+  "exactGuardScreenPixels": 1681,
+  "guardGeometryMismatches": 0,
+  "guardLampMismatches": 0,
+  "guardRGBSubstantialChanged": 0,
+  "guardRGBBitExact": 1681,
+  "fullFrameSignificantChangePixels": 186,
+  "fullFrameSignificantChangePercent": 0.03229166666666666,
+  "recessGeomPixels": 222,
+  "visibleGeomPixelsByDesign": {
+    "01-still-pool-lower-core-deep-bay": 0,
+    "11-sky-housing-phase71-short-collar": 189,
+    "09-upper-city-phase68-terrace-spandrel": 33,
+    "08-upper-city-phase64-pier-bay": 0,
+    "07-low-bridge-phase68-gallery-face": 0,
+    "12-carp-cables-phase68-short-facade": 0,
+    "10-upper-city-phase64-wide-panel": 0,
+    "02-still-pool-lower-core-slim-plinth": 0,
+    "04-still-pool-phase72-spandrel-belt": 0,
+    "03-still-pool-phase71-jamb-rebates": 0,
+    "05-harbour-phase68-tall-narrow-cassettes": 0,
+    "06-harbour-phase68-tall-wide-cassettes": 0
+  },
+  "visibleStockOwnerPixelCounts": {
+    "8": 326,
+    "10": 434,
+    "12": 122,
+    "15": 405,
+    "19": 588,
+    "20": 271,
+    "22": 387
+  },
+  "visibleTrialOwnerPixelCounts": {
+    "8": 326,
+    "10": 433,
+    "12": 127,
+    "15": 403,
+    "19": 580,
+    "20": 271,
+    "22": 387
+  },
+  "occlusionTransitionPixels": 11,
+  "offTargetNativePositionAndRGBBitExactPixels": 573467,
+  "offTargetNativePositionMismatches": 0,
+  "offTargetRGBMismatches": 0,
+  "scope": "Exact current stock native source frustum and candidate outward face replacement triangles, software z-buffered matched recorded source trace lens, native phase-correct Thrown and actual worker protection union, original texture-proxy lamp hue/state unchanged; NOT live renderer, no dressed districts, moving train, weather or gameplay."
+}

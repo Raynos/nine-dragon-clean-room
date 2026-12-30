@@ -1,0 +1,72 @@
+{
+  "sourceFaces": 100,
+  "facesWithStitchedAlignedEdges": 16,
+  "trianglesAddedByConforming": 38,
+  "finalOutwardTriangles": 11384,
+  "allInternalEdgesIncidence2": true,
+  "onlyFourOuterStockEdgesBoundary": true,
+  "positionsUVDepthUnchanged": true,
+  "designs": {
+    "01-still-pool-lower-core-deep-bay": {
+      "faces": 12,
+      "finalTriangles": 1304,
+      "trianglesAddedByConforming": 6
+    },
+    "11-sky-housing-phase71-short-collar": {
+      "faces": 16,
+      "finalTriangles": 288,
+      "trianglesAddedByConforming": 0
+    },
+    "09-upper-city-phase68-terrace-spandrel": {
+      "faces": 8,
+      "finalTriangles": 1552,
+      "trianglesAddedByConforming": 12
+    },
+    "08-upper-city-phase64-pier-bay": {
+      "faces": 8,
+      "finalTriangles": 1312,
+      "trianglesAddedByConforming": 10
+    },
+    "07-low-bridge-phase68-gallery-face": {
+      "faces": 4,
+      "finalTriangles": 328,
+      "trianglesAddedByConforming": 0
+    },
+    "12-carp-cables-phase68-short-facade": {
+      "faces": 4,
+      "finalTriangles": 456,
+      "trianglesAddedByConforming": 0
+    },
+    "10-upper-city-phase64-wide-panel": {
+      "faces": 4,
+      "finalTriangles": 728,
+      "trianglesAddedByConforming": 6
+    },
+    "02-still-pool-lower-core-slim-plinth": {
+      "faces": 12,
+      "finalTriangles": 2016,
+      "trianglesAddedByConforming": 0
+    },
+    "04-still-pool-phase72-spandrel-belt": {
+      "faces": 8,
+      "finalTriangles": 376,
+      "trianglesAddedByConforming": 0
+    },
+    "03-still-pool-phase71-jamb-rebates": {
+      "faces": 16,
+      "finalTriangles": 1208,
+      "trianglesAddedByConforming": 2
+    },
+    "05-harbour-phase68-tall-narrow-cassettes": {
+      "faces": 4,
+      "finalTriangles": 1160,
+      "trianglesAddedByConforming": 0
+    },
+    "06-harbour-phase68-tall-wide-cassettes": {
+      "faces": 4,
+      "finalTriangles": 656,
+      "trianglesAddedByConforming": 2
+    }
+  },
+  "scope": "Defensive exact watertightness pass before complete source-owner closed GLB preview export. Candidate surfaces have no T junctions across disjoint aligned pocket borders."
+}

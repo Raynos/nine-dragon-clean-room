@@ -1,0 +1,530 @@
+[
+  {
+    "file": "01-still-pool-lower-core-deep-bay.glb",
+    "faceId": 0,
+    "source": {
+      "piece": "21395",
+      "row": 259980,
+      "activePieceIndex": 21247,
+      "group": "2595",
+      "cell": "6,5,1",
+      "center": [
+        180.036,
+        378.55,
+        -190.589
+      ],
+      "half": [
+        3.8635,
+        16.55,
+        3
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6942879103860016,
+        "z": 0,
+        "w": 0.7196973652111278
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "90f5fc1f5b0d3c5a510ef6fd1bc8d10b5c6ff5fe28860928f1ac56e12eff1c33",
+      "phase": 0,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 0
+    },
+    "design": "01-still-pool-lower-core-deep-bay",
+    "triangles": 194,
+    "vertices": 582,
+    "sha256": "35dbff859e077dd0e8e295740afc9332ef39a8e4db3980f80badfbcd25cc74c2"
+  },
+  {
+    "file": "11-sky-housing-phase71-short-collar.glb",
+    "faceId": 10,
+    "source": {
+      "piece": "19460",
+      "row": 257145,
+      "activePieceIndex": 19275,
+      "group": "2077",
+      "cell": "1,5,3",
+      "center": [
+        -152.3,
+        342.5,
+        -54.6
+      ],
+      "half": [
+        3.5749999999999886,
+        4.75,
+        3.1499999999999986
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 4,
+      "paint": {
+        "as": 71,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "636e38459a383b8d00937cc52232564793b751896a20c20d9956bba2c7c57aac",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        2
+      ],
+      "own": 226
+    },
+    "design": "11-sky-housing-phase71-short-collar",
+    "triangles": 50,
+    "vertices": 150,
+    "sha256": "98473f35e0c55eeb387045cd2df6180e211ba064c63f5ec17af8a72e3fdfdf5e"
+  },
+  {
+    "file": "09-upper-city-phase68-terrace-spandrel.glb",
+    "faceId": 18,
+    "source": {
+      "piece": "20728",
+      "row": 258736,
+      "activePieceIndex": 20533,
+      "group": "2160",
+      "cell": "1,5,2",
+      "center": [
+        -161.631,
+        338.85,
+        -102.239
+      ],
+      "half": [
+        6.4,
+        13.85,
+        5.2005
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7140145980512682,
+        "z": 0,
+        "w": 0.7001308118985236
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 244,
+        "pitch": 2.9
+      },
+      "meshHash": "076f86020b18b914190a3240db4caac1954371b2324f366c96e9a213d537229a",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 55
+    },
+    "design": "09-upper-city-phase68-terrace-spandrel",
+    "triangles": 290,
+    "vertices": 870,
+    "sha256": "546db6c13576dbd4c95670885fed52c84e1bc8b38858c5d105a981f4d868d10e"
+  },
+  {
+    "file": "08-upper-city-phase64-pier-bay.glb",
+    "faceId": 96,
+    "source": {
+      "piece": "22486",
+      "row": 261167,
+      "activePieceIndex": 22336,
+      "group": "2677",
+      "cell": "7,5,2",
+      "center": [
+        203.429,
+        347.65,
+        -73.566
+      ],
+      "half": [
+        3.9,
+        17.65,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.8227099748152923,
+        "z": 0,
+        "w": 0.5684613419920664
+      },
+      "face": 0,
+      "paint": {
+        "as": 64,
+        "tint": 123,
+        "pitch": 2.9
+      },
+      "meshHash": "090162738fbd140bbf0f0c039860721338a645323cc955b113fee69844891295",
+      "phase": 0,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 78
+    },
+    "design": "08-upper-city-phase64-pier-bay",
+    "triangles": 218,
+    "vertices": 654,
+    "sha256": "8a6434b44daf55f1319fdf8652e36197c3ce75f3da9344364329777736aa57c6"
+  },
+  {
+    "file": "07-low-bridge-phase68-gallery-face.glb",
+    "faceId": 38,
+    "source": {
+      "piece": "17577",
+      "row": 254170,
+      "activePieceIndex": 17394,
+      "group": "1867",
+      "cell": "4,1,2",
+      "center": [
+        36.53,
+        76,
+        -107.884
+      ],
+      "half": [
+        4.268999999999998,
+        12,
+        4.501000000000005
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 52,
+        "pitch": 2.9
+      },
+      "meshHash": "2a82378ef8f40b01b1e7acdc4ac1cc42dc87b8f906cf1cd8d6a82ce877f84b42",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 251
+    },
+    "design": "07-low-bridge-phase68-gallery-face",
+    "triangles": 82,
+    "vertices": 246,
+    "sha256": "76b5801b3d7eb80deb57c0e4c6f65a714fffc50a41ca26e4a8f7113d11abc8f7"
+  },
+  {
+    "file": "12-carp-cables-phase68-short-facade.glb",
+    "faceId": 41,
+    "source": {
+      "piece": "20708",
+      "row": 258716,
+      "activePieceIndex": 20513,
+      "group": "2150",
+      "cell": "1,5,0",
+      "center": [
+        -160.321,
+        333.75,
+        -211.141
+      ],
+      "half": [
+        5.4,
+        8.75,
+        5.373
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6731157789319351,
+        "z": 0,
+        "w": 0.7395371174950276
+      },
+      "face": 1,
+      "paint": {
+        "as": 68,
+        "tint": 149,
+        "pitch": 2.9
+      },
+      "meshHash": "8b13f4988a4e9b3f964fb41c09acc17bad9e1107ebbff1d2351618ac731742ac",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        4
+      ],
+      "own": 156
+    },
+    "design": "12-carp-cables-phase68-short-facade",
+    "triangles": 226,
+    "vertices": 678,
+    "sha256": "9da64c6e556847c4ed277d8771536d210a752e126b0b46abd8040968fdd1c3b5"
+  },
+  {
+    "file": "10-upper-city-phase64-wide-panel.glb",
+    "faceId": 46,
+    "source": {
+      "piece": "22500",
+      "row": 261181,
+      "activePieceIndex": 22350,
+      "group": "2684",
+      "cell": "7,5,4",
+      "center": [
+        224.463,
+        340.75,
+        20.941
+      ],
+      "half": [
+        7.4,
+        10.75,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.9096352909439566,
+        "z": 0,
+        "w": 0.4154077965918592
+      },
+      "face": 4,
+      "paint": {
+        "as": 64,
+        "tint": 51,
+        "pitch": 2.9
+      },
+      "meshHash": "f38e2f71dfb4a1e5f2279ab64ef2c7b28d1ebb95f93e06d0960ddb518eeacb19",
+      "phase": 0,
+      "coords": [
+        0,
+        5
+      ],
+      "own": 86
+    },
+    "design": "10-upper-city-phase64-wide-panel",
+    "triangles": 218,
+    "vertices": 654,
+    "sha256": "b53fdee3d4d7ecf80e5b28c7b792b5429706a02b7b3585d096f7f5c415b39e60"
+  },
+  {
+    "file": "02-still-pool-lower-core-slim-plinth.glb",
+    "faceId": 56,
+    "source": {
+      "piece": "21374",
+      "row": 259959,
+      "activePieceIndex": 21226,
+      "group": "2595",
+      "cell": "6,5,0",
+      "center": [
+        180.834,
+        378.55,
+        -204.541
+      ],
+      "half": [
+        2.688,
+        16.55,
+        4.9
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6809509705018311,
+        "z": 0,
+        "w": 0.7323290078732471
+      },
+      "face": 0,
+      "paint": {
+        "as": 80,
+        "tint": 0,
+        "pitch": 2.9
+      },
+      "meshHash": "f6f3deb39ab8006b8892d0339f62f76a07569abea862521ab0c9b8da39fca45a",
+      "phase": 0,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 223
+    },
+    "design": "02-still-pool-lower-core-slim-plinth",
+    "triangles": 218,
+    "vertices": 654,
+    "sha256": "05e384bc6591b71d80bfdac9bda175ddaa648b954a0c79de6879577fb9a83ce0"
+  },
+  {
+    "file": "04-still-pool-phase72-spandrel-belt.glb",
+    "faceId": 64,
+    "source": {
+      "piece": "21396",
+      "row": 259981,
+      "activePieceIndex": 21248,
+      "group": "2595",
+      "cell": "6,6,1",
+      "center": [
+        180.036,
+        407.05,
+        -190.589
+      ],
+      "half": [
+        3.8635,
+        12.05,
+        5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6942879103860016,
+        "z": 0,
+        "w": 0.7196973652111278
+      },
+      "face": 0,
+      "paint": {
+        "as": 72,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "d6b3b3b2de0b7e2af7beeafb8d7526e3205743edbeb5b7075f62ca926af60a3e",
+      "phase": 0.6666666666666666,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 94
+    },
+    "design": "04-still-pool-phase72-spandrel-belt",
+    "triangles": 74,
+    "vertices": 222,
+    "sha256": "13058d013374be39fa13d15de7354ad16d29aaf8cfb7ae14f8011ce324c14e17"
+  },
+  {
+    "file": "03-still-pool-phase71-jamb-rebates.glb",
+    "faceId": 80,
+    "source": {
+      "piece": "21382",
+      "row": 259967,
+      "activePieceIndex": 21234,
+      "group": "2595",
+      "cell": "6,6,0",
+      "center": [
+        180.834,
+        411.475,
+        -204.541
+      ],
+      "half": [
+        2.688,
+        7.625,
+        5
+      ],
+      "rot": {
+        "x": 0,
+        "y": 0.6809509705018311,
+        "z": 0,
+        "w": 0.7323290078732471
+      },
+      "face": 0,
+      "paint": {
+        "as": 71,
+        "tint": 28,
+        "pitch": 2.9
+      },
+      "meshHash": "9ecfb94f52e67d02c5629c6d07b2d3f954265489a5d465825de6f37e09827c23",
+      "phase": 0.5833333333333334,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 51
+    },
+    "design": "03-still-pool-phase71-jamb-rebates",
+    "triangles": 146,
+    "vertices": 438,
+    "sha256": "4639a9a0d00cb991b0698a3d993687a58f49b44cf7df1241bd10de56eaadcd45"
+  },
+  {
+    "file": "05-harbour-phase68-tall-narrow-cassettes.glb",
+    "faceId": 91,
+    "source": {
+      "piece": "21885",
+      "row": 260570,
+      "activePieceIndex": 21739,
+      "group": "2645",
+      "cell": "0,4,7",
+      "center": [
+        -238.628,
+        266.75,
+        207.519
+      ],
+      "half": [
+        3.9,
+        16.75,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7235878496756959,
+        "z": 0,
+        "w": 0.6902322969853718
+      },
+      "face": 5,
+      "paint": {
+        "as": 68,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "c8ff08a8d873cf2f1bfe59daf82369378d754f1fd29c55f8ee9ffd66dd32f7bb",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        3
+      ],
+      "own": 101
+    },
+    "design": "05-harbour-phase68-tall-narrow-cassettes",
+    "triangles": 290,
+    "vertices": 870,
+    "sha256": "5a5c397e7ce1caf522a9ed7fc8507b9d4fed1fae65880a0f8a1cf32166f0a9ba"
+  },
+  {
+    "file": "06-harbour-phase68-tall-wide-cassettes.glb",
+    "faceId": 94,
+    "source": {
+      "piece": "21889",
+      "row": 260574,
+      "activePieceIndex": 21743,
+      "group": "2647",
+      "cell": "0,4,7",
+      "center": [
+        -239.982,
+        270.55,
+        232.222
+      ],
+      "half": [
+        7.4,
+        20.55,
+        5.75
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7109406399198428,
+        "z": 0,
+        "w": 0.703252022044988
+      },
+      "face": 4,
+      "paint": {
+        "as": 68,
+        "tint": 111,
+        "pitch": 2.9
+      },
+      "meshHash": "9d797e60428179e402f6320d4df6d0cb5aceb4f76daca77bb8ba0181122c84e4",
+      "phase": 0.3333333333333333,
+      "coords": [
+        0,
+        5
+      ],
+      "own": 145
+    },
+    "design": "06-harbour-phase68-tall-wide-cassettes",
+    "triangles": 218,
+    "vertices": 654,
+    "sha256": "24f338d794bfe1bf0f479d5777e4fd4288a19d6a7fd2acbcf45b14d70558d86b"
+  }
+]

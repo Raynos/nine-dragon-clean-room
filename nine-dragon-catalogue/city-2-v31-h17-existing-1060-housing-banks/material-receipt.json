@@ -1,0 +1,7 @@
+{
+  "unionProtectedTexels": 297667,
+  "changedOpaqueTexels": 131801,
+  "opaqueSurfaceM2": 1704.2493416034288,
+  "technique": "Stock hue, existing source-phase opaque weather proxy and physical-pocket-only inset tone/lip variation. Every guard stock and source lamp byte remains exact; renderer shade/native paint unchanged.",
+  "physicalPocketContrastAdditionalTexels": 39123
+}

@@ -1,0 +1,8 @@
+{
+  "nativePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+  "nextPin": "00b9a6063df64a76ac9bfb73e15eab1d729b6e60",
+  "actualRerasterSourceDependencyCount": 660,
+  "actualRerasterSourceAllExact": true,
+  "changedActualRerasterSources": {},
+  "scope": "Actual loaded native source and camera/rank/cover modules from five d00d archived-eye reraster checked against next main Git object tree. Archived source camera inputs unchanged; no gameplay."
+}

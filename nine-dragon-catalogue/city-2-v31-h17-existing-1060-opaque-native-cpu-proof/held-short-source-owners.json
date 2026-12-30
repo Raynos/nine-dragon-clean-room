@@ -1,0 +1,171 @@
+{
+  "sourcePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+  "held": [
+    {
+      "group": "1060",
+      "piece": "8505",
+      "cell": "5,1,7",
+      "center": [
+        70.859,
+        119.6,
+        234.255
+      ],
+      "half": [
+        4.146,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.693860711154794,
+        "z": 0,
+        "w": 0.7201092372104134
+      },
+      "paint": {
+        "as": 16,
+        "tint": 12
+      },
+      "nativeHash": "34ee6e6a425603fc9ece483f46165491c54357f862a6a8baa32e3a8cf676695f",
+      "candidateTriangles": 1494,
+      "candidateVertices": 4482,
+      "positionScalarOffset": 211266,
+      "indexScalarOffset": 70422,
+      "linearColorScalarOffset": 281688,
+      "triangleOffset": 23474,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "1060",
+      "piece": "8493",
+      "cell": "5,1,7",
+      "center": [
+        70.859,
+        111.6,
+        234.255
+      ],
+      "half": [
+        4.146,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.693860711154794,
+        "z": 0,
+        "w": 0.7201092372104134
+      },
+      "paint": {
+        "as": 16,
+        "tint": 122
+      },
+      "nativeHash": "30438ce1ddc6650d41bce958374074e87caad65a28009510bbdcc86b57639bdd",
+      "candidateTriangles": 1494,
+      "candidateVertices": 4482,
+      "positionScalarOffset": 224712,
+      "indexScalarOffset": 74904,
+      "linearColorScalarOffset": 299616,
+      "triangleOffset": 24968,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "1060",
+      "piece": "8350",
+      "cell": "5,1,7",
+      "center": [
+        70.412,
+        111.6,
+        217.631
+      ],
+      "half": [
+        4.2645,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.7003488625866094,
+        "z": 0,
+        "w": 0.7138007219621191
+      },
+      "paint": {
+        "as": 16,
+        "tint": 12
+      },
+      "nativeHash": "29888aa0622f78af4bdf196194a1bf22abe9a1453d1f2def19ccc592b4f650cd",
+      "candidateTriangles": 1494,
+      "candidateVertices": 4482,
+      "positionScalarOffset": 251604,
+      "indexScalarOffset": 83868,
+      "linearColorScalarOffset": 335472,
+      "triangleOffset": 27956,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "1060",
+      "piece": "8423",
+      "cell": "5,1,7",
+      "center": [
+        70.599,
+        119.6,
+        225.997
+      ],
+      "half": [
+        4.1375,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.6979342167997811,
+        "z": 0,
+        "w": 0.7161618734755963
+      },
+      "paint": {
+        "as": 16,
+        "tint": 12
+      },
+      "nativeHash": "1b78c22115a4581ba78947b4b357c7ccded4c5421c26cc9f80b7df23816496f5",
+      "candidateTriangles": 1494,
+      "candidateVertices": 4482,
+      "positionScalarOffset": 265050,
+      "indexScalarOffset": 88350,
+      "linearColorScalarOffset": 353400,
+      "triangleOffset": 29450,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    },
+    {
+      "group": "1060",
+      "piece": "8466",
+      "cell": "5,1,7",
+      "center": [
+        70.859,
+        87.6,
+        234.255
+      ],
+      "half": [
+        4.146,
+        0.4,
+        2.5
+      ],
+      "rot": {
+        "x": 0,
+        "y": -0.693860711154794,
+        "z": 0,
+        "w": 0.7201092372104134
+      },
+      "paint": {
+        "as": 16,
+        "tint": 12
+      },
+      "nativeHash": "dd77c02b886bcc882b0a904c0cbde56bb9e01bff77f6d686de2e8590d3a50935",
+      "candidateTriangles": 1494,
+      "candidateVertices": 4482,
+      "positionScalarOffset": 305388,
+      "indexScalarOffset": 101796,
+      "linearColorScalarOffset": 407184,
+      "triangleOffset": 33932,
+      "reason": "short-code16 source concrete height phase; prospective native packing must preserve original high bit/height slope or remain stock"
+    }
+  ],
+  "reason": "Source code16 native standing-height policy intentionally excludes 0.8m short slabs in this batch; geometry remains stock in native adapter, not count new models or installation."
+}

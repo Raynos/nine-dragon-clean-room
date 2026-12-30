@@ -1,0 +1,38 @@
+{
+  "currentNativeLedger": {
+    "sha256": "d5398af7efad021a2e375766118d892b7abe352883d456e46e0ec38b0cebb04e",
+    "bytes": 1599648
+  },
+  "priorNativeLedger": {
+    "sha256": "cb82ef4521213a6bd35131d68af784569a70bdcc48f1548737dcc0ca60768aca",
+    "bytes": 1599626
+  },
+  "currentTargetIDs": {
+    "sha256": "8b8445a827f8da132456b2875c06332eedca073bd6ed9e3301ad3a74ab5e3a2d",
+    "bytes": 130625
+  },
+  "priorTargetIDs": {
+    "sha256": "e34aebeddc236aaf8c85762c2c6913029ad3848f7b32e493c2e85e5307046305",
+    "bytes": 130624
+  },
+  "currentRegisterSummary": {
+    "sha256": "2081e23f7642c0962aaeb867048ab1ba945c200d629543709c578c82cca32089",
+    "bytes": 12175
+  },
+  "priorRegisterSummary": {
+    "sha256": "b323ecb769b7fa42b883d6ed837a56c32dc5f31fb56d02af32d980272ff1c417",
+    "bytes": 12175
+  },
+  "currentRawViewManifest": {
+    "sha256": "e384a7d5672f684f25f1f8304e352108d36b0326d19ea4980d70538cb8d121e0",
+    "bytes": 10183
+  },
+  "priorRawViewManifest": {
+    "sha256": "e384a7d5672f684f25f1f8304e352108d36b0326d19ea4980d70538cb8d121e0",
+    "bytes": 10183
+  },
+  "priorCoverageKeys": {
+    "sha256": "8d70cbea7f9d2669f6f491d7f2a343cbc6b5e401cff290e9155f1bdb3900a70a",
+    "bytes": 227940
+  }
+}

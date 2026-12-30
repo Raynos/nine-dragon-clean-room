@@ -1,0 +1,270 @@
+{
+  "scope": "Identical archived eye/aim/hero/FOV at new actual native source. Five refreshed ranks for H17 scheduler; prior source rank untouched. Pixel owner count changes describe exact current native CPU first-hit rank; not live gameplay, proxy hero where archived fixed lens had no authored hero.",
+  "lenses": [
+    {
+      "lens": "golden/square-from-above",
+      "nativePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+      "archivedPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "archivedEyeExact": true,
+      "proxyHero": true,
+      "oldRankSHA256": "f8a59c95b9371d3ee3fd9379c436e81804e750fe6a0079225a75feaa9472c208",
+      "newRankSHA256": "a5c04a4dfb6005e5acdad07a9fcfaff4847fdbde205b84f0db63a9dff105a8ad",
+      "oldRasterSourceTriangles": 389717,
+      "currentRasterSourceTriangles": 389717,
+      "oldRasterSourceCells": 70,
+      "currentRasterSourceCells": 70,
+      "oldCorrectedOwners": {
+        "sourceKeys": 2,
+        "pixels": 6043,
+        "wallPixels": 5415,
+        "clear": 0,
+        "clearWall": 0,
+        "near": 0,
+        "covered": 6043,
+        "sky": 0,
+        "rows": 2
+      },
+      "currentCorrectedOwners": {
+        "sourceKeys": 2,
+        "pixels": 6020,
+        "wallPixels": 5414,
+        "clear": 0,
+        "clearWall": 0,
+        "near": 0,
+        "covered": 6020,
+        "sky": 0,
+        "rows": 2
+      },
+      "rankedOwnerKeysOld": 214,
+      "rankedOwnerKeysCurrent": 213,
+      "rankedOwnerKeysChanged": 33,
+      "changedNonCorrectedOwnerKeys": 31,
+      "changedCorrectedOwnerKeys": 2,
+      "nonCorrectedAbsolutePixelCountDelta": 1311,
+      "oldTerrain": {
+        "allTerrain": 16253,
+        "steepFarRock": 7594,
+        "actualNoBoxOwner": 7594,
+        "nearCellRock": 0
+      },
+      "currentTerrain": {
+        "allTerrain": 15830,
+        "steepFarRock": 7528,
+        "actualNoBoxOwner": 7528,
+        "nearCellRock": 0
+      }
+    },
+    {
+      "lens": "golden/masks",
+      "nativePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+      "archivedPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "archivedEyeExact": true,
+      "proxyHero": false,
+      "oldRankSHA256": "7f2bbdec445a21feda6405aed9392c18ba5bd06089247723922923c9eae3d085",
+      "newRankSHA256": "cf387b699803b213f80eb2e73c39f2193a23eb120723f3808fd4ba96879da88b",
+      "oldRasterSourceTriangles": 633581,
+      "currentRasterSourceTriangles": 633581,
+      "oldRasterSourceCells": 97,
+      "currentRasterSourceCells": 97,
+      "oldCorrectedOwners": {
+        "sourceKeys": 13,
+        "pixels": 10857,
+        "wallPixels": 10857,
+        "clear": 0,
+        "clearWall": 0,
+        "near": 0,
+        "covered": 10857,
+        "sky": 0,
+        "rows": 13
+      },
+      "currentCorrectedOwners": {
+        "sourceKeys": 13,
+        "pixels": 10826,
+        "wallPixels": 10826,
+        "clear": 0,
+        "clearWall": 0,
+        "near": 0,
+        "covered": 10826,
+        "sky": 0,
+        "rows": 13
+      },
+      "rankedOwnerKeysOld": 414,
+      "rankedOwnerKeysCurrent": 414,
+      "rankedOwnerKeysChanged": 8,
+      "changedNonCorrectedOwnerKeys": 0,
+      "changedCorrectedOwnerKeys": 8,
+      "nonCorrectedAbsolutePixelCountDelta": 0,
+      "oldTerrain": {
+        "allTerrain": 21380,
+        "steepFarRock": 21377,
+        "actualNoBoxOwner": 21377,
+        "nearCellRock": 0
+      },
+      "currentTerrain": {
+        "allTerrain": 21380,
+        "steepFarRock": 21377,
+        "actualNoBoxOwner": 21377,
+        "nearCellRock": 0
+      }
+    },
+    {
+      "lens": "zone/mask-yard",
+      "nativePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+      "archivedPin": "43c4aa16b63fff490a1ce5b805fa2e0a1005720e",
+      "archivedEyeExact": true,
+      "proxyHero": false,
+      "oldRankSHA256": "c4efe57b5bc3a023c9923ad60e71586a13000920c40fc8aa1fd19b6019dc0eb9",
+      "newRankSHA256": "64fcdaedca1f93229357ae8706f1fdcf10485c0134ea018cef84d1d97f4f49a5",
+      "oldRasterSourceTriangles": 702048,
+      "currentRasterSourceTriangles": 702048,
+      "oldRasterSourceCells": 112,
+      "currentRasterSourceCells": 112,
+      "oldCorrectedOwners": {
+        "sourceKeys": 6,
+        "pixels": 462,
+        "wallPixels": 462,
+        "clear": 462,
+        "clearWall": 462,
+        "near": 0,
+        "covered": 0,
+        "sky": 0,
+        "rows": 6
+      },
+      "currentCorrectedOwners": {
+        "sourceKeys": 6,
+        "pixels": 466,
+        "wallPixels": 466,
+        "clear": 466,
+        "clearWall": 466,
+        "near": 0,
+        "covered": 0,
+        "sky": 0,
+        "rows": 6
+      },
+      "rankedOwnerKeysOld": 370,
+      "rankedOwnerKeysCurrent": 370,
+      "rankedOwnerKeysChanged": 4,
+      "changedNonCorrectedOwnerKeys": 0,
+      "changedCorrectedOwnerKeys": 4,
+      "nonCorrectedAbsolutePixelCountDelta": 0,
+      "oldTerrain": {
+        "allTerrain": 55415,
+        "steepFarRock": 23441,
+        "actualNoBoxOwner": 23441,
+        "nearCellRock": 0
+      },
+      "currentTerrain": {
+        "allTerrain": 55415,
+        "steepFarRock": 23441,
+        "actualNoBoxOwner": 23441,
+        "nearCellRock": 0
+      }
+    },
+    {
+      "lens": "golden/whole-city",
+      "nativePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+      "archivedPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "archivedEyeExact": true,
+      "proxyHero": true,
+      "oldRankSHA256": "d7c5643d86ec4313a5d53d46adcc4bfab3ec094e72c7cca71561c3bc765c8680",
+      "newRankSHA256": "11abb4c5ea954d1b4209bd40ca7b890d97bd0e997be51a66039cf4e3e494c2a9",
+      "oldRasterSourceTriangles": 1425151,
+      "currentRasterSourceTriangles": 1425151,
+      "oldRasterSourceCells": 327,
+      "currentRasterSourceCells": 327,
+      "oldCorrectedOwners": {
+        "sourceKeys": 8,
+        "pixels": 741,
+        "wallPixels": 690,
+        "clear": 741,
+        "clearWall": 690,
+        "near": 0,
+        "covered": 0,
+        "sky": 0,
+        "rows": 8
+      },
+      "currentCorrectedOwners": {
+        "sourceKeys": 8,
+        "pixels": 742,
+        "wallPixels": 691,
+        "clear": 742,
+        "clearWall": 691,
+        "near": 0,
+        "covered": 0,
+        "sky": 0,
+        "rows": 8
+      },
+      "rankedOwnerKeysOld": 3204,
+      "rankedOwnerKeysCurrent": 3205,
+      "rankedOwnerKeysChanged": 13,
+      "changedNonCorrectedOwnerKeys": 7,
+      "changedCorrectedOwnerKeys": 6,
+      "nonCorrectedAbsolutePixelCountDelta": 7,
+      "oldTerrain": {
+        "allTerrain": 31852,
+        "steepFarRock": 29155,
+        "actualNoBoxOwner": 29155,
+        "nearCellRock": 0
+      },
+      "currentTerrain": {
+        "allTerrain": 31852,
+        "steepFarRock": 29155,
+        "actualNoBoxOwner": 29155,
+        "nearCellRock": 0
+      }
+    },
+    {
+      "lens": "golden/tea-hill",
+      "nativePin": "d00d9d57cf9b2e4a14218855803c5b120889d070",
+      "archivedPin": "31efbefbd4b70bad48fa5f8c984d63ebd2ba676f",
+      "archivedEyeExact": true,
+      "proxyHero": false,
+      "oldRankSHA256": "38d46cd45ab3e550860c040f2f8fc2ae0294d200d9a2dd96d71b4d9b2a16037a",
+      "newRankSHA256": "cfd9473911d50aa1835208941c483b6d1f3055ed11a0562f1df91f596dad46ec",
+      "oldRasterSourceTriangles": 456402,
+      "currentRasterSourceTriangles": 456402,
+      "oldRasterSourceCells": 111,
+      "currentRasterSourceCells": 111,
+      "oldCorrectedOwners": {
+        "sourceKeys": 2,
+        "pixels": 351,
+        "wallPixels": 51,
+        "clear": 351,
+        "clearWall": 51,
+        "near": 0,
+        "covered": 0,
+        "sky": 0,
+        "rows": 2
+      },
+      "currentCorrectedOwners": {
+        "sourceKeys": 2,
+        "pixels": 332,
+        "wallPixels": 53,
+        "clear": 332,
+        "clearWall": 53,
+        "near": 0,
+        "covered": 0,
+        "sky": 0,
+        "rows": 2
+      },
+      "rankedOwnerKeysOld": 1593,
+      "rankedOwnerKeysCurrent": 1593,
+      "rankedOwnerKeysChanged": 4,
+      "changedNonCorrectedOwnerKeys": 2,
+      "changedCorrectedOwnerKeys": 2,
+      "nonCorrectedAbsolutePixelCountDelta": 10,
+      "oldTerrain": {
+        "allTerrain": 55478,
+        "steepFarRock": 52324,
+        "actualNoBoxOwner": 52324,
+        "nearCellRock": 0
+      },
+      "currentTerrain": {
+        "allTerrain": 55478,
+        "steepFarRock": 52324,
+        "actualNoBoxOwner": 52324,
+        "nearCellRock": 0
+      }
+    }
+  ]
+}
