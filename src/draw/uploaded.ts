@@ -16,11 +16,11 @@ function none(was: THREE.TypedArray, who: string): THREE.TypedArray {
 }
 interface Sent { _attributes?: { has(a: object): boolean; get(a: object): { version?: number } } | null }
 /** Nobody looks at the points of this one again. What it is made of goes, whoever still holds it. (three asks later on for its kind and its count, and keeps the second as a number of its own) */
-export function empties(g: THREE.BufferGeometry, /** its lists may belong to other shapes too */ shared = false, who = g.name || 'a shape'): void { for (const a of [g.index, ...Object.values(g.attributes)] as (THREE.BufferAttribute | null)[]) if (a?.array.length) { const was = a.array; (a as { array: THREE.TypedArray }).array = none(was, who); if (!shared) frees(was); } }
+export function empties(g: THREE.BufferGeometry, /** its lists may belong to other shapes too */ shared = false, who = g.name || 'a shape'): void { for (const a of [g.index, ...Object.values(g.attributes)] as (THREE.BufferAttribute | null)[]) if (a?.array.length) { const was = a.array; (a as { array: THREE.TypedArray }).array = none(was, who); if (!shared) frees(was, 'upload'); } }
 /** The same list by list, for a shape some of whose lists are still written: gives up those of `all` that are on the chip as they are now, and says which are not there yet */
 export function gives(renderer: unknown, all: readonly THREE.BufferAttribute[], who = 'a list'): THREE.BufferAttribute[] {
   const on = (renderer as Sent)._attributes; if (!on) return [...all];
-  return all.filter((a) => { const was = a.array; if (!was.length) return false; if (!on.has(a) || on.get(a).version !== a.version) return true; (a as { array: THREE.TypedArray }).array = none(was, who); frees(was); return false; });
+  return all.filter((a) => { const was = a.array; if (!was.length) return false; if (!on.has(a) || on.get(a).version !== a.version) return true; (a as { array: THREE.TypedArray }).array = none(was, who); frees(was, 'upload'); return false; });
 }
 export class Uploaded {
   private waits: THREE.BufferGeometry[] = [];

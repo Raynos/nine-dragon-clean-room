@@ -1,9 +1,26 @@
-// Memory given back at once. A large array that nobody holds any more stays until the browser clears up, and it sees little reason to: 30 s after a phone's city stood there 700 MB of its 1,170 MB of arrays
-// were dead ones (25 December 2026), and a phone closes a page by what it holds, not by what it needs. Handing a buffer over to one of no length frees it there and then.
-//
-//   frees(array);      // nobody reads this again, whoever still has it. Only on a phone, and only where the array is all there is in its buffer
-/** said once, by the page (pages/one/page.ts) */ export const FREES = { phone: false };
-export function frees(a: ArrayBufferView | ArrayBuffer): void {
-  if (!FREES.phone) return; const own = a instanceof ArrayBuffer ? a : a.byteLength === a.buffer.byteLength ? a.buffer as ArrayBuffer : null;
-  /* (Safari has it since 17.4, Chrome since 114. Elsewhere it is cleared up later, as ever) */ try { (own as { transfer?(n: number): ArrayBuffer } | null)?.transfer?.(0); } catch { /* it is somebody else's just now */ }
+// Graphics uploads leave large backing stores alive until a later GC.
+// A phone takes them back immediately. On desktop let the current frame
+// finish and spread large batches over short tasks.
+export const FREES = { phone: false };
+const LARGE = 1 << 18; // 256 KiB
+const SHARE = .5; // ms before yielding between releases
+const pending: ArrayBuffer[] = [];
+
+function release(own: ArrayBuffer): void {
+  try { (own as { transfer?(n: number): ArrayBuffer }).transfer?.(0); } catch { /* in use */ }
+}
+function drain(): void {
+  const start = performance.now();
+  do { release(pending.pop()!); } while (pending.length && performance.now() - start < SHARE);
+  if (pending.length) setTimeout(drain, 0);
+}
+
+/** A complete buffer with no other readers. Shared views stay with their owner. */
+export function frees(a: ArrayBufferView | ArrayBuffer, after?: 'upload'): void {
+  if (!FREES.phone && (after !== 'upload' || a.byteLength < LARGE)) return;
+  const own = a instanceof ArrayBuffer ? a : a.byteLength === a.buffer.byteLength && a.buffer instanceof ArrayBuffer ? a.buffer : null;
+  // Browsers without transfer collect these buffers as before.
+  if (!own || !('transfer' in own)) return;
+  if (FREES.phone) release(own);
+  else if (pending.push(own) === 1) setTimeout(drain, 0);
 }
