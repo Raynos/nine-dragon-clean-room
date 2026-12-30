@@ -327,8 +327,13 @@ async function boot(): Promise<void> {
   };
   /** The city behind the title (living.ts): his place seen through the title's lens, and from Play on that lens going over into his own. Null: he is in the middle of a mission or in a narrow room, and the first picture stays until he has pressed Play */
   let living: Living | null = null; const rains = (secs: number): void => { void import('../../src/zone/city/now').then((m) => { if (!gone) m.weather()?.begins(secs, 1); }).catch(() => { /* (then without) */ }); };
+  let rainOnPlay = false;
   const lives = (): void => {
-    if (/* (a phone keeps the picture: no city behind it) */ coarse || !chosen || !free || goes.place !== 'city' || !(game instanceof OneGame) || amid || amidst(visit) || !town?.calm) return; const g = game, { pos: { x, y, z }, facing } = g.hero, feet = { x, y, z }, aspect = (): number => g.camera.aspect;
+    if (!chosen || !free || goes.place !== 'city' || !(game instanceof OneGame) || amid || amidst(visit) || !town?.calm) return;
+    // Touch players start loading after Play. The still title keeps
+    // its own lens but both arrivals should share the opening shower.
+    if (coarse) { rainOnPlay = true; return; }
+    const g = game, { pos: { x, y, z }, facing } = g.hero, feet = { x, y, z }, aspect = (): number => g.camera.aspect;
     const way = looksOut((...a) => g.phys.cast(...a), feet, facing, shotFor(aspect())); if (way === null) return; if (Math.abs(way - facing) > .01) g.put({ at: feet, facing: way }); living = new Living(g, feet, way, aspect); rains(1e6);
   };
   /** it stands whole: the first picture goes, and the living one is behind the name and the buttons */
@@ -344,7 +349,14 @@ async function boot(): Promise<void> {
       if (gone) return; if (chosen) input.blocked = true;
       /* (the first ticks ask for more: a shader of his own, whoever is near. Without them he was missing from the first two pictures. Before he may come in, and not after: whoever had read the title for a minute still waited half a second to two and a half for it when he pressed Play, 23 December 2026) */
       if (free) { rehearses = 0; const him = (game as OneGame | null)?.him?.group; if (him) await atMost(Promise.all([screen.shaders.stands(him, () => screen.pictures), stands40(() => screen.pictures)]), 2500); if (gone) return; }
-      /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; turns('slow'); if (chosen) { wait.textContent = ''; void shows().catch((e: unknown) => { console.warn('the title keeps its first picture:', e); }); if (!await chosen || gone) return; input.blocked = false; turns('slow'); rehearses = 0; living?.leaves(); if (living) { rains(24); /* (the place's name first, then his bars and the map: title.css) */ document.body.classList.add('arrives'); setTimeout(() => { document.body.classList.remove('arrives'); }, 8000); } }
+      /* (tools/open-pages.mjs counts until here) */ document.documentElement.dataset.shown = 'yes'; turns('slow');
+      if (chosen) {
+        wait.textContent = ''; void shows().catch((e: unknown) => { console.warn('the title keeps its first picture:', e); });
+        if (!await chosen || gone) return;
+        input.blocked = false; turns('slow'); rehearses = 0; living?.leaves();
+        if (living || rainOnPlay) rains(24);
+        if (living) { /* (the place's name first, then his bars and the map: title.css) */ document.body.classList.add('arrives'); setTimeout(() => { document.body.classList.remove('arrives'); }, 8000); }
+      }
       veiled = false; if (free) shelf?.removeItem('spot'); /* (not before he is seen standing there: who shut the page while the street was loading stood somewhere else the next time) */
       /* (his camera begins in the wall behind him, and comes out of it under the cover) */ document.body.classList.remove('loading'); wait.textContent = ''; if (!behind) dark(false);
       lifts(); followed();
