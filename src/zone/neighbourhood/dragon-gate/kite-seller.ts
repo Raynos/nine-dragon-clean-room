@@ -1,13 +1,15 @@
 // Let the ordinary seller stop work and follow the courier's hands.
-// Crowd posts keep her feet at the counter. Fear and shelter take priority.
+// Crowd posts keep the seller at the counter. Fear and shelter take priority.
 import type { Game } from '../../../../pages/one/types';
 import { street, type Called } from '../../people';
 import { hawker, peg } from './kite-stall';
 import type { Silk } from './silk';
 
 const id = 'dragon-gate/stall-1';
+const salute = { x: -38, y: 278, z: 94 };
 
 export class KiteSeller {
+  private readonly face = { x: 0, y: 0, z: 0 };
   private post: Called | null = null;
   private age = 0;
   private silk: Silk | null = null;
@@ -22,9 +24,15 @@ export class KiteSeller {
     street.posts.set(id, p);
   }
 
+  private courier() {
+    const { x, y, z } = this.game.hero.pos;
+    this.face.x = x; this.face.y = y + 1.56; this.face.z = z;
+    return this.face;
+  }
+
   wave(): void {
     this.silk = null;
-    this.show({ ...hawker, job: 'wave', look: { ...this.game.hero.pos } });
+    this.show({ ...hawker, job: 'wave', look: this.courier() });
   }
 
   hang(which: Silk, both: boolean): void {
@@ -43,19 +51,18 @@ export class KiteSeller {
     const before = this.age, t = this.age += dt;
     if (!this.silk) {
       if (t > 3) return this.clear();
-      const { x, y, z } = this.game.hero.pos;
-      p.look.x = x; p.look.y = y + 1.56; p.look.z = z;
+      this.courier();
       return;
     }
     if (before < .64 && t >= .64) this.game.sound('lantern-paper', p.look);
     if (t > (this.together ? 5.85 : 2.85)) return this.clear();
     if (this.together && t > 1.98) {
-      p.look = { x: -38, y: 278, z: 94 };
+      p.look = salute;
       p.job = 'cheer';
       p.pose = null;
     } else if (t > 1.05) {
       p.pose = this.together ? 'flings' : 'laughs';
-      p.look = this.game.hero.pos;
+      p.look = this.courier();
     }
   }
 
