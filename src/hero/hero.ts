@@ -84,6 +84,9 @@ export class Hero {
   /** how far it has gone out of the picture (fade) */
   readonly gone = { value: 0 };
   private armedShown: boolean | null = null;
+  /** A short-lived offer to a visitor. Work, the umbrella and authored
+   * gestures always take priority over an outstretched empty hand. */
+  idleHand?: HeroState['contact'];
   private rest = idleState();
   private st: HeroState = idleState();
   /** For the renderer, at the same instant as the current bones. */
@@ -189,6 +192,10 @@ export class Hero {
     // Letting the last one persist overrides later attacks and speaking hands.
     st.pole = src.pole; st.clip = src.clip ?? null; st.contact = src.contact; st.opponent = src.opponent; st.load = src.load ?? null; st.landsIn = src.landsIn;
     st.speak = src.speak ?? 0; st.listen = src.listen ?? 0; st.stare = src.stare ?? 0; st.blow = src.blow ?? null;
+    if (this.idleHand && this.anim.closing < 0 && !alighting && !this.lifted && st.grounded && st.mode === 'move'
+      && !st.contact && !st.pole && !st.action && !st.clip && !st.blow && !st.load && !st.carry && !st.rope && !st.tied && !st.stance) {
+      st.contact = this.idleHand;
+    }
     this.group.position.set(st.pos.x, st.pos.y, st.pos.z);
     this.group.rotation.set(0, st.facing, 0);
     this.anim.update(dt, st, this.ground);
