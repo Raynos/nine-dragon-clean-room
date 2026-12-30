@@ -94,10 +94,12 @@ function hand(g: CanvasRenderingContext2D) {
 }
 
 export function paintedCarp(phone: boolean): THREE.Texture {
-  if (typeof document === 'undefined') return new THREE.Texture();
+  // World surveys construct the same geometry with only a partial DOM.
+  if (typeof document === 'undefined' || typeof Path2D === 'undefined') return new THREE.Texture();
   const sheet = document.createElement('canvas'), k = phone ? .5 : 1;
   sheet.width = 1024 * k; sheet.height = 512 * k;
-  const g = sheet.getContext('2d')!;
+  const g = sheet.getContext('2d');
+  if (!g) return new THREE.Texture();
   g.scale(k, k);
   hand(g);
   const t = new THREE.CanvasTexture(sheet);

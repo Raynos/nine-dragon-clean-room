@@ -1,7 +1,17 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { paperBody } from '../../src/districts/dragon-gate/carp-paper';
 import { Flight, SCHOOL } from '../../src/districts/dragon-gate/carp-flight';
 import { Carp } from '../../src/districts/dragon-gate/carp';
+
+it('builds the school for collision surveys with a document but no canvas paths', () => {
+  vi.stubGlobal('document', { createElement: () => ({ getContext: () => null }) });
+  vi.stubGlobal('Path2D', undefined);
+  try {
+    const school = new Carp(false);
+    expect(school.mesh.geometry.instanceCount).toBe(SCHOOL);
+    school.dispose();
+  } finally { vi.unstubAllGlobals(); }
+});
 
 it('keeps the cane, eyes, crests, painted shell and streamers in a single indexed batch', () => {
   for (const phone of [false, true]) {
