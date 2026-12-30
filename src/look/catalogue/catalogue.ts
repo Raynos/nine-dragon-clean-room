@@ -9,10 +9,10 @@
 // its back there, at its lowest point, and one that hangs (`hang`) its top. `PROPS` says the size of each in metres, and its paints.
 import { turn } from '../../core/breath';
 import * as THREE from 'three/webgpu';
-import { once } from '../one-text';
+import { once, ownPicture } from '../one-text';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import type { Green } from '../green/green';
-import { attribute, float, max, mix, normalView, normalWorldGeometry, positionWorld, smoothstep, step, texture, uv, vec3 } from '../tsl';
+import { attribute, float, max, mix, normalView, normalWorldGeometry, positionWorld, smoothstep, step, texture, vec3 } from '../tsl';
 import { bakeNoise } from '../noise';
 import few from './few.json';
 import type { Forms } from './forms';
@@ -114,12 +114,15 @@ export const openProps = opener(PROPS, binUrl, pageUrl);
 const RIM = 1.4, MIDDLE = 4.5;
 /** They come new from the painter. Here the market gets at them: grime in the corners and along the foot, rubbed edges, a wet film on top */
 export function propsMaterial(page: THREE.Texture, /** where the grime is looked up: positionLocal for what slides past */ place: N = positionWorld): THREE.MeshStandardNodeMaterial {
-  const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide }); m.name = 'props'; m.userData.hangs = true; return Object.assign(m, once([propsMaterial, page, place], () => propsNodes(page, place)));
+  // The catalogues share a sampler and surface treatment. The luggage van can
+  // clone its own material without copying the atlas into userData.
+  const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide, map: page }); m.name = 'props'; m.userData.hangs = true;
+  return Object.assign(m, once([propsMaterial, place], () => propsNodes(page, place)));
 }
 /** one noise for all of them: it was baked twice for every page of every district */ let baked: THREE.Texture | null = null;
 function propsNodes(page: THREE.Texture, place: N): Pick<THREE.MeshStandardNodeMaterial, 'colorNode' | 'metalnessNode' | 'aoNode' | 'emissiveNode' | 'roughnessNode'> {
   const grain = baked ??= bakeNoise(), tint: N = attribute('aTint', 'vec4'), wear: N = attribute('aWind', 'vec4'), P: N = place, up: N = normalWorldGeometry.y, noise: N = texture(grain, P.xz.add(P.yy.mul(.73)).mul(.55)), fine: N = texture(grain, P.xy.add(P.zz.mul(.61)).mul(2.3));
-  const open: N = tint.a, dirt: N = tint.r, edge: N = tint.g, rough: N = wear.x, metal: N = wear.y.mul(1.004), over: N = vec3(tint.b, wear.z, wear.w), own: N = texture(page, uv()).rgb.mul(over.mul(over)), glows: N = step(rough, .002);
+  const open: N = tint.a, dirt: N = tint.r, edge: N = tint.g, rough: N = wear.x, metal: N = wear.y.mul(1.004), over: N = vec3(tint.b, wear.z, wear.w), own: N = ownPicture(page, 'map').rgb.mul(over.mul(over)), glows: N = step(rough, .002);
   // grime: thickest where little gets at it, in torn patches elsewhere; paint is off along edges where the noise says so
   const grime: N = smoothstep(.35, .95, open.oneMinus().mul(1.15).add(noise.r.mul(.62)).add(fine.r.mul(.18)).sub(.08)).mul(dirt).mul(1.3).min(.85), off: N = edge.mul(smoothstep(.5, .72, fine.r.add(noise.g.sub(.5).mul(.5)))).mul(dirt.mul(1.5).min(1)).mul(rough.oneMinus().mul(.5).add(.5));
   const worn: N = mix(own, own.mul(.45).add(vec3(.085, .078, .07)), off), held: N = mix(worn, worn.mul(.22).add(vec3(.012, .0095, .007)), grime);

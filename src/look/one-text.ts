@@ -18,8 +18,13 @@ export function once<T>(by: readonly object[], make: () => T): T {
   if (!at.has(IS)) at.set(IS, make()); return at.get(IS);
 }
 
-/** `material.userData.picture` of what is drawn just then. `like`: one of them. How it is read (its filters) belongs to the text, so it is told before the first is drawn */
-export function ownPicture(like: THREE.Texture): any { const n = materialReference('userData.picture', 'texture'); /* (it looks at once what is there, and nobody wears it yet) */ n.reference = { userData: { picture: like } }; n.setNodeType('texture'); n.node.value = like; return n; }
+/** The picture of the material being drawn. Use its map for anything that gets cloned.
+ * The first texture supplies the sampler even before a material is being worn. */
+export function ownPicture(like: THREE.Texture, slot: 'map' | 'userData.picture' = 'userData.picture'): any {
+  const n = materialReference(slot, 'texture');
+  n.reference = slot === 'map' ? { map: like } : { userData: { picture: like } };
+  n.setNodeType('texture'); n.node.value = like; return n;
+}
 
 /** a material of one's own with the nodes `make` gave for these the first time: it can hide, thin out and go by itself, and three knows its text */
 export function twin(by: readonly object[], make: () => THREE.MeshStandardNodeMaterial): THREE.MeshStandardNodeMaterial {
