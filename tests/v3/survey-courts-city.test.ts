@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
+import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import now from '../../pages/city/now.json';
 import type { Vec } from '../../src/core/hook';
@@ -9,22 +8,20 @@ import { shapes as engine } from '../../src/districts/engine-row/shapes';
 import { shapes as hum } from '../../src/districts/hum-street/shapes';
 import { machines } from '../../src/districts/last-roof/moving';
 import { shapes as terrace } from '../../src/districts/radio-lane/shapes';
-import type { Packed } from '../../src/page/city-file';
-import { columns, standing } from '../../src/zone/city/bake';
+import { columns } from '../../src/zone/city/bake';
 import { whose } from '../../src/zone/city/district';
 import { edgesOf } from '../../src/zone/city/edges';
 import { on } from '../../src/zone/rooms/street/courts';
 import { gallery } from '../../src/zone/rooms/street/gallery';
 import { Bot } from '../bot';
 import { houses } from './survey-courts';
+import { film, pavement } from './survey-ground';
 import { step } from './survey-walk';
 
-const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
 
 test.runIf(existsSync(film))('walk in and out through every gate and up and down every new stair under both lift states', async () => {
-  const file = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
   const cols = columns(houses.flatMap(b => b.card.walk!));
-  const physics = await standing(file, cols), place = new Place(physics), missed: string[] = [];
+  const physics = await pavement(cols), place = new Place(physics), missed: string[] = [];
   try {
     physics.addStatic(await edgesOf(now.city));
     for (const make of [engine, hum, terrace, ...houses.map(b => b.shapes)]) {

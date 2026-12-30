@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
+import { existsSync } from 'node:fs';
 import { Group, Scene } from 'three/webgpu';
 import { expect, test } from 'vitest';
 import now from '../../pages/city/now.json';
@@ -9,8 +8,7 @@ import { CaseView } from '../../src/districts/lost-luggage/case-view';
 import { LEFT, at, claim, recut, shelf, stops, within } from '../../src/districts/lost-luggage/casework';
 import { card, work } from '../../src/districts/lost-luggage/site';
 import type { Mark, Task } from '../../src/mmo/state';
-import type { Packed } from '../../src/page/city-file';
-import { columns, standing } from '../../src/zone/city/bake';
+import { columns } from '../../src/zone/city/bake';
 import { whose } from '../../src/zone/city/district';
 import { edgesOf } from '../../src/zone/city/edges';
 import type { Offer, Zone } from '../../src/zone/open';
@@ -18,6 +16,7 @@ import { counter } from '../../src/zone/open/left-luggage';
 import { streetLife } from '../../src/zone/street-life';
 import { Bot } from '../bot';
 import { SaveShelf } from './saves/shelf';
+import { film, pavement } from './survey-ground';
 import { step } from './survey-walk';
 
 function service(save: SaveShelf, makes?: () => Promise<void>) {
@@ -132,10 +131,8 @@ test('leaving during shader preparation releases every case once', async () => {
   expect(active.scene.children).toHaveLength(0);
 });
 
-const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
 test.runIf(existsSync(film))('walk the connected shift through both sheds and over the rear paving', async () => {
-  const map = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
-  const physics = await standing(map, columns(card.walk!)), place = new Place(physics);
+  const physics = await pavement(columns(card.walk!)), place = new Place(physics);
   const start = work[0]!, end = work[1]!;
   physics.addStatic(await edgesOf(now.city));
   physics.refreshQueries();

@@ -17,6 +17,7 @@ import type { Lane } from '../../ground/feel';
 import { bodyOf, type Row } from './bodies';
 import { hollowed, ROOMS } from './cuts-now';
 import { EVERY, withRooms, type Box, type Card } from './district';
+import type { Land } from './land';
 import type { Drawn, Shapes } from './shapes';
 import { undress } from './undress';
 
@@ -63,8 +64,8 @@ function setIn(round: ReadonlySet<CellId>): Solid[] {
 export const OPEN: readonly Column[] = columns([...FIRST, ...EVERY.flatMap(wide)]);
 
 /** All that stands in and round these columns, as he meets it in the game */
-export async function standing(file: Packed, open: readonly Column[]): Promise<Physics> {
-  undress(file, EVERY); const built = builtCity(file, places); /* (with every room open: until its floor is felt nobody but he comes into one) */ built.geo.solids = hollowed(built.geo.solids); const cells = new Cells(built), phys = await Physics.create(), place = new Place(phys);
+export async function standing(file: Packed, open: readonly Column[], land?: Land): Promise<Physics> {
+  undress(file, EVERY); const built = builtCity(file, places); /* (with every room open: until its floor is felt nobody but he comes into one) */ built.geo.solids = hollowed(built.geo.solids); const cells = new Cells(built, land), phys = await Physics.create(), place = new Place(phys);
   // (what stands within 3 m of a column counts, so the cells round it are in as well)
   const round = new Set<CellId>(); for (const { i, k, lo, hi } of open) for (let a = i - 1; a <= i + 1; a++) for (let c = k - 1; c <= k + 1; c++) for (let j = lo - 1; j <= hi + 1; j++) round.add(`${a},${j},${c}`);
   for (const id of round) if (cells.has(id)) place.addCell(id, cells.solid(id));

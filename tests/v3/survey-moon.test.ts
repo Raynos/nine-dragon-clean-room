@@ -1,5 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
+import { existsSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import now from '../../pages/city/now.json';
 import type { Vec } from '../../src/core/hook';
@@ -9,8 +8,7 @@ import { shapes } from '../../src/districts/moon-yard/shapes';
 import { zone } from '../../src/districts/moon-yard/zone';
 import { shapes as road } from '../../src/districts/station-road-end/shapes';
 import { MOONS } from '../../src/districts/station-road-end/where';
-import type { Packed } from '../../src/page/city-file';
-import { columns, standing } from '../../src/zone/city/bake';
+import { columns } from '../../src/zone/city/bake';
 import { whose } from '../../src/zone/city/district';
 import { edgesOf } from '../../src/zone/city/edges';
 import type { Address } from '../../src/zone/rooms/street/actions';
@@ -18,6 +16,7 @@ import { on } from '../../src/zone/rooms/street/courts';
 import { gallery } from '../../src/zone/rooms/street/gallery';
 import { Bot } from '../bot';
 import { railway, streets } from './survey-doors';
+import { film, pavement } from './survey-ground';
 import { step } from './survey-walk';
 
 test('Station Road has forty working addresses, including ten two-ended passages', async () => {
@@ -66,10 +65,8 @@ test.each([true, false])('both sides of the paper-moon bench meet the tray, phon
   expect(p.z - c.z - body.hx).toBeGreaterThan(.65);
 });
 
-const film = process.env.CITY ?? '.vite/films/' + now.file.split('/').pop()!;
 test.runIf(existsSync(film))('walk both road landings, the service crossings, the bakehouse and every return', async () => {
-  const city = JSON.parse(gunzipSync(readFileSync(film)).toString()) as Packed;
-  const physics = await standing(city, columns(card.walk!)), place = new Place(physics), failures: string[] = [];
+  const physics = await pavement(columns(card.walk!)), place = new Place(physics), failures: string[] = [];
   try {
     physics.addStatic(await edgesOf(now.city));
     for (const make of [road, shapes]) {
