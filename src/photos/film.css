@@ -1,0 +1,79 @@
+/* Black paper, porcelain type and a red studio stamp. No colour wash on the prints. */
+.city-roll {
+  --brass: #f0c67b; --milk: #faf4df; --line: #efe2bf45;
+  box-sizing: border-box; position: fixed; inset: 0; z-index: 69;
+  padding: calc(var(--safe-top) + 3vh) calc(var(--safe-right) + 4vw) calc(var(--safe-bottom) + 3vh) calc(var(--safe-left) + 4vw);
+  color: var(--milk); background: radial-gradient(ellipse at center, #111a19e8, #080a0a);
+  display: grid; place-items: center; font: 520 16px/1.4 system-ui, sans-serif;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.city-roll *, .city-roll *::before, .city-roll *::after { box-sizing: border-box; }
+.city-roll .negative { width: min(100%,1130px); height: 100%; min-height: 0; display: grid; grid-template-rows: auto minmax(0,1fr) auto; grid-template-columns: minmax(0,1fr); }
+.city-roll header, .city-roll footer, .city-roll .studio { display: flex; gap: 16px; align-items: center; }
+.city-roll header { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+.city-roll .studio { min-width: 0; margin-right: auto; }
+.city-roll .seal { display: grid; place-items: center; border: 2px solid #ed5339; box-shadow: inset 0 0 0 1px #20140b, inset 0 0 0 2px #ea533d; width: 30px; height: 48px; font: 700 17px/1.07 "Nine Dragon Song","Songti TC",serif; color: #ef6443; writing-mode: vertical-rl; letter-spacing: 1px; transform: rotate(-4deg); flex: none; }
+.city-roll h1, .city-roll h2 { margin: 0; font: 500 clamp(25px,3vw,40px)/1.12 Georgia,serif; }
+.city-roll .remaining, .city-roll .sequence { white-space: nowrap; letter-spacing: .05em; font: 600 15px/1.2 ui-monospace,monospace; color: var(--brass); }
+.city-roll button, .city-roll a { background: #101313d9; border-radius: 4px; border: 1px solid var(--line); color: var(--milk); min-height: 46px; display: inline-grid; place-items: center; padding: 8px 20px; font: 600 16px/1.15 system-ui,sans-serif; cursor: pointer; text-decoration: none; touch-action: manipulation; }
+.city-roll :is(button,a):focus-visible { outline: 2px solid var(--milk); outline-offset: 3px; }
+.city-roll :is(button,a):active { translate: 0 1px; }
+.city-roll .lift { background: var(--brass); color: #1a1510; }
+.city-roll .remove { background: #b7311c; border-color: #ec6543; }
+.city-roll button:disabled { opacity: .55; cursor: default; }
+.city-roll .proofs { position: relative; min-width: 0; min-height: 0; display: grid; align-items: center; overflow: auto; padding: 24px 8px; scrollbar-color: var(--brass) transparent; overscroll-behavior: contain; }
+.city-roll .unexposed { display: flex; justify-content: center; gap: min(6vw,86px); align-items: center; }
+.city-roll .unexposed p { max-width: 28em; margin: 14px 0 0; font-size: clamp(17px,2vw,20px); line-height: 1.6; text-wrap: pretty; }
+.city-roll .aperture {
+  flex: none; width: clamp(117px,min(20vw,33vh),208px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(ellipse at 35% 34%,#76d7c7b5 0%,#81b1a73d 5%,transparent 17%),
+    radial-gradient(circle,#061110 13%,#0c1c1ccc 14%,transparent 30%,#0b1110 52%,#070c0c 55%,#cfb978 56%, #0e1311 57% 60%,transparent 61% 65%,#191d17 66%,#daba7e 67%,#26251f 68%),
+    repeating-conic-gradient(from 5deg,#1d302e 0deg,#122123 44deg,#877457 45deg);
+  box-shadow: 0 8px 24px #0007,0 0 0 1px #887752,0 0 0 6px #111513,0 0 0 7px #c7ac6566;
+}
+.city-roll .strip { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(8px,1.45vw,20px); }
+.city-roll .print { position: relative; padding: 0; aspect-ratio: 1.5; text-align: left; border-radius: 0; min-width: 0; width: 100%; scroll-margin-block: 8px; }
+.city-roll img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.city-roll .print img { object-fit: cover; }
+.city-roll .sequence,.city-roll em { position: absolute; top: 0; left: 0; background: #13130ee6; padding: 5px 8px; font-size: 13px; }
+.city-roll em { left: auto; right: 0; font-style: normal; background: #a12b1c; }
+.city-roll .place { position: absolute; inset: auto 0 0; width: 100%; padding: 28px 10px 9px; background: linear-gradient(transparent,#020404ef); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.city-roll.reading .proofs { overflow: hidden; margin-block: 12px; }
+.city-roll.reading img { object-fit: contain; }
+.city-roll.reading .negative { width: 100%; }
+.city-roll button:is(.prev,.next) { position: absolute; width: 46px; font-size: 30px; line-height: 1; padding: 0; top: calc(50% - 23px); left: 8px; }
+.city-roll button.next { left: auto; right: 8px; }
+.city-roll footer { border-top: 1px solid var(--line); padding-top: 16px; }
+.city-roll .legend { margin: 0 auto 0 0; color: #dad0bd; font-size: 15px; text-wrap: pretty; }
+.city-roll footer :is(button,a) { flex: none; }
+@media (hover:hover) { .city-roll :is(button,a):hover { border-color: var(--brass); filter: brightness(1.1); } }
+@media (max-width:840px) {
+  .city-roll .strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .city-roll .place { font-size: 13px; }
+  .city-roll :is(header,footer,.studio) { gap: 10px; }
+  .city-roll .legend { font-size: 14px; }
+  .city-roll button,.city-roll a { padding-inline: 14px; }
+}
+@media (max-width:600px) {
+  .city-roll .strip { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .city-roll .proofs { padding-block: 14px; }
+  .city-roll .unexposed { flex-direction: column; text-align: center; gap: 36px; }
+  .city-roll .unexposed p { max-width: 18em; }
+  .city-roll .print { aspect-ratio: 1.27; }
+  .city-roll .remaining { font-size: 13px; }
+  .city-roll h1 { font-size: 21px; overflow-wrap:anywhere; }
+  .city-roll footer { flex-wrap: wrap; justify-content: center; }
+  .city-roll .legend { text-align: center; flex-basis: 100%; }
+  .city-roll footer :is(a,button) { flex-grow: 1; }
+  .city-roll .place { padding: 20px 5px 7px; }
+}
+@media (max-height:510px) {
+  .city-roll { padding: calc(var(--safe-top) + 8px) calc(var(--safe-right) + 17px) calc(var(--safe-bottom) + 8px) calc(var(--safe-left) + 17px); }
+  .city-roll :is(header,footer) { padding-block: 3px; }
+  .city-roll .proofs { padding-block: 12px; }
+  .city-roll .unexposed p { line-height: 1.35; margin-top: 6px; }
+  .city-roll .aperture { width: 86px; }
+  .city-roll .legend { font-size: 13px; }
+  .city-roll h1, .city-roll h2 { font-size: 20px; }
+}
+@media (max-height:480px) and (max-width:600px) { .city-roll .aperture { display:none; } }
