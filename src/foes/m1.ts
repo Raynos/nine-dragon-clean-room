@@ -10,7 +10,7 @@ import { toCar } from '../core/rides';
 import type { GangRole } from '../hero/gang';
 import { LINES, Rail, type Roof } from '../kit/lines';
 import { M } from '../metrics';
-import { HANDRAIL } from '../move/cars';
+import { HANDRAIL, PYLON } from '../move/cars';
 import { Deck } from '../move/deck';
 import { PLANK, twoCars } from '../move/gap';
 import { FoeBody } from '../yard/bodies';
@@ -42,7 +42,7 @@ export const ROOF = {
   slow: 1.4,
   ...TEN,
   /** over the plank (m/s), and off the pylon (m) */
-  walk: 3.8, drop: 6,
+  walk: 3.8, drop: PYLON.high,
   /** Ho: s he stands there and says that he can't, how fast he runs, and how far at most (m), and how fast the wet roof takes him to its edge */
   says: 5.6, runs: 3.7, most: 3, slips: 5.5,
 } as const;
@@ -76,13 +76,28 @@ const past = (him: () => Vec, way: Way): Way => (t) => {
   const k = ROUND / Math.max(d, 1e-3); return { ...at, p: d > 1e-3 ? { ...at.p, x: h.x + dx * k, z: h.z + dz * k } : { ...at.p, x: h.x + ROUND } };
 };
 const ROUND = 0.95;
-/** A point on the moving car. The last to drop was aiming six metres behind it. */
-const drops = (deck: Deck, at: Vec, high: number): Way => {
-  const all = Math.sqrt(2 * high / M.gravityDown);
+/** Each guard waits on a fixed service walk. Choose his station from
+ *  where the car will be at take-off. His boots must reach their panel
+ *  even if it starts moving a little late or checks during the fight. */
+const drops = (deck: Deck, at: Vec, delay: number): Way => {
+  const { high, up, mark } = PYLON, g = M.gravityDown;
+  const all = (up + Math.sqrt(up * up + 2 * g * high)) / g;
+  // Begin the push a little early to keep his hook on the same beat.
+  const wait = delay + Math.sqrt(2 * high / g) - all;
+  const { speed } = deck.ride.spec, accel = M.railAccel;
+  const ramp = Math.min(wait, (typeof speed === 'function' ? speed() : speed ?? 0) / accel);
+  const ahead = accel * ramp * (wait - .5 * ramp);
+  const from = deck.point(Math.sign(at.x) * mark, at.z + ahead);
+  from.y += high + M.bodySkin;
+  let launch: Vec | undefined;
   return (t) => {
-    const p = deck.point(at.x, at.z);
-    p.y += Math.max(0, high - M.gravityDown * t * t / 2) + M.bodySkin;
-    return { p, walks: t >= all, rides: true, landsIn: Math.max(0, all - t) };
+    t -= wait;
+    if (t <= 0) return { p: from, walks: true, landsIn: all - t };
+    launch ??= toCar(deck.pose, from);
+    const k = Math.min(1, t / all);
+    const p = deck.point(launch.x + (at.x - launch.x) * k, launch.z + (at.z - launch.z) * k);
+    p.y += Math.max(0, high + up * t - g * t * t / 2) + M.bodySkin;
+    return { p, walks: t >= all, landsIn: Math.max(0, all - t) };
   };
 };
 const after = (secs: number, way: Way): Way => (t) => way(Math.max(0, t - secs));
@@ -209,7 +224,10 @@ export class Crew {
     const { game, deck } = this, { baton } = OWN, kind = arrives({ ...baton, hp: baton.hp * o.hp, attacks: baton.attacks.map((a) => ({ ...a, mul: a.mul * (o.mul ?? 1), wind: a.wind * (o.slow ? ROOF.slow : 1), recover: a.recover * (o.slow ? ROOF.slow : 1) })) }, o.way, (f) => {
       this.again.set(f, o.climbs ?? 0); this.rail.clip(f, !!o.climbs); game.sound('clack', f.pos);
     }, o.first, o.post);
-    const f = guard(game, deck, o.way(0)!.p, this.rail.wants(kind));
+    // Fight.spawn adds the same skin clearance as the jump path.
+    const start = o.way(0)!;
+    const at = start.landsIn === undefined ? start.p : { ...start.p, y: start.p.y - M.bodySkin };
+    const f = guard(game, deck, at, this.rail.wants(kind));
     if (o.post) { this.pylon.add(f); reserve(f); }
     this.men.push(f); if (o.flies) this.flies.add(f);
     const ring = ringOf(dressed(game, f, o.role).body);
@@ -402,7 +420,7 @@ export const ten: Beat = (c) => {
         // The rear guard of each middle group stays on his line after a throw.
         climbs: (group === 1 || group === 2) && k === count - 1 ? 0 : 1,
         post: pylon.post(group, k, i),
-        way: after(.4 + i * ROOF.apart.ten, drops(deck, spots[i], ROOF.drop)),
+        way: drops(deck, spots[i], .4 + i * ROOF.apart.ten),
       }));
     }
   }, true, dt => pylon.tick(dt));

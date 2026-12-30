@@ -6,10 +6,10 @@ import type { Game } from '../../pages/one/types';
 import { Fight } from '../../src/combat/fight';
 import { Rides, toCar } from '../../src/core/rides';
 import { M } from '../../src/metrics';
-import { cableLine, CABLE_CAR, openingCar } from '../../src/move/cars';
+import { cableLine, CABLE_CAR, openingCar, PYLON } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
 import { Deck, DeckFight } from '../../src/move/deck';
-import { Line, X } from '../../src/one/m1/line';
+import { FLOOR, Line, STOPS, X } from '../../src/one/m1/line';
 import { RAIL, Rails } from '../../src/one/m1/rails';
 import { CableLook } from '../../src/rides/cable-look';
 import { Ring } from '../combat/ring';
@@ -75,8 +75,21 @@ it('sets him back on the roof of the car, wherever that is by then, and not on a
   const back: { aboard: (() => { at: { x: number; y: number; z: number } } | null) | null } = { aboard: null }, city = { scene: new Scene(), cam: { ease() {} }, hero, fight, back, marks: {}, sound() {}, cue() {}, talk() {}, put() {}, camera: { aspect: 1 } } as unknown as Game, line = new Line(city), goes = (secs: number): void => { for (let t = 0; t < secs; t += M.tick) (city as unknown as { moves(): void }).moves(); };
   const floors: (Deck | null)[] = [];
   city.movingDeck = deck => floors.push(deck);
+  // This fixture calls moves() directly, without a full fight tick.
+  place.phys.step();
   line.stands('out'); line.on(true); line.goes('home'); goes(2); const p = line.pose; hero.teleport({ x: p.x, y: p.y + roof + .05, z: p.z }, 0); goes(.2);
   expect(floors[0] === line.deck).toBe(true);
+  // The pylon floors stay with the bridge as the car leaves it.
+  const y = FLOOR + roof + PYLON.high;
+  for (const dz of [-6.4, 0, 5.2, 11.6]) {
+    const z = STOPS.out + dz;
+    for (const sign of [-1, 1]) {
+      const hit = place.phys.below(X + sign * PYLON.mark, y + .3, z, .6);
+      expect(hit?.t).toBeCloseTo(.3, 3);
+      expect(hit?.floor).toBe('metal');
+    }
+    expect(place.phys.below(X, y + .3, z, .6)).toBeNull();
+  }
   // (off it, on to a ledge 6 m lower, and the car goes on)
   hero.teleport({ x: X, y: 246.03, z: 77 }, 0); hero.grounded = true; goes(3); const now = line.pose, at = toCar(now, back.aboard!()!.at); expect(now.z).toBeGreaterThan(p.z + 1); expect(line.still).toBe(false);
   expect(at.y).toBeCloseTo(roof + .04, 1); expect(Math.abs(at.x)).toBeLessThan(hx - .5); expect(Math.abs(at.z)).toBeLessThan(hz - .5); line.stop();

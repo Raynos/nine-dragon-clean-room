@@ -14,6 +14,9 @@ import { menOf, Room } from './room';
 const box = (x: number, y: number, z: number, hx: number, hy: number, hz: number): BoxCol => ({ x, y, z, hx, hy, hz });
 /** half its width and length, and the height of its roof over its floor (m) */
 export const CABLE_CAR = { hx: 2.6, hz: 7.5, roof: 2.9 } as const;
+/** Fixed service walks above the moving car. Metres from the cable
+ *  to each inner edge and take-off mark, height over the roof, m/s up. */
+export const PYLON = { edge: 2.85, mark: 3.15, high: 6, up: 2.7 } as const;
 export const ROOF_RAIL = 1.1;
 /** Height, inset and pipe radius, shared by the handrail, throws and safety lines. */
 export const HANDRAIL = { high: ROOF_RAIL, in: .06, tube: .027 } as const;

@@ -15,7 +15,7 @@ import { ROOF, ten } from '../../src/foes/m1';
 import { TEN } from '../../src/foes/m1-ten';
 import { M } from '../../src/metrics';
 import { fights, known } from '../../src/mmo/hud/target';
-import { CABLE_CAR, HATCH } from '../../src/move/cars';
+import { CABLE_CAR, HATCH, PYLON } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
 import { LAMPS } from '../../src/move/gap';
 import { FLOOR, Line, STOPS, X } from '../../src/one/m1/line';
@@ -56,7 +56,19 @@ async function play(layout: Layout, lamp: number, seed: number, input: Input = {
   const beat = await ten({ game, place: game, fresh: false, tries: 0, other: () => null });
   expect(men.filter(f => f.awake && fights(f))).toHaveLength(10);
   const start = fight.time, elapsed = () => fight.time - start;
-  const flights = men.map((f) => toCar(line.pose, f.pos)), landed = new Set<Foe>(), out = new Map<Foe, number>();
+  // These are the original panels at each lamp (04354e3fa), in
+  // arrival order. The men now jump in from the side, so their spawn
+  // coordinates can no longer double as the expected touchdown.
+  const panels = lamp === 0
+    ? [[-1.7, -4.2], [1.7, -4.2], [-1.7, 0], [-1.7, 2.1], [1.7, 2.1], [1.7, -2.1], [-1.7, 4.2], [1.7, 4.2], [-1.7, 6.3], [1.7, 6.3]]
+    : [[-1.7, -4.2], [-1.7, -6.3], [-1.7, 0], [1.7, 0], [-1.7, 2.1], [1.7, 2.1], [-1.7, 4.2], [1.7, 4.2], [-1.7, 6.3], [1.7, 6.3]];
+  for (const f of men) {
+    const from = toCar(line.pose, f.pos);
+    expect(Math.abs(from.x)).toBeCloseTo(PYLON.mark, 2);
+    expect(Math.abs(from.x)).toBeGreaterThan(deck.hx);
+    expect(from.y - deck.y).toBeCloseTo(ROOF.drop + M.bodySkin, 2);
+  }
+  const z: number[] = [], landed = new Set<Foe>(), out = new Map<Foe, number>();
   const groups = [men.slice(0, 2), men.slice(2, 5), men.slice(5, 7), men.slice(7)];
   const starts = new Map<Foe, number>();
   let stranded = 0, hauled = 0, returned = 0;
@@ -141,7 +153,8 @@ async function play(layout: Layout, lamp: number, seed: number, input: Input = {
       if (f.awake && f.open && !starts.has(f)) starts.set(f, rounded(elapsed()));
       if (f.line && !landed.has(f)) {
         const l = toCar(line.pose, f.pos);
-        drift = Math.max(drift, Math.hypot(l.x - flights[index].x, l.z - flights[index].z));
+        z[index] = rounded(l.z);
+        drift = Math.max(drift, Math.hypot(l.x - panels[index][0], l.z - panels[index][1]));
         landed.add(f);
       }
       if ((!f.alive || f.gone || f.yielded) && !out.has(f)) {
@@ -154,7 +167,7 @@ async function play(layout: Layout, lamp: number, seed: number, input: Input = {
     swings, hits, blocks, gap: rounded(Math.max(longest, elapsed() - last)), maxAttackers, drift: rounded(drift),
     clacks: sounds.filter((s) => s === 'clack').length, engaged, rescued, lost, stranded, hauled, returned,
     sweep: rounded(right - left), retreats, held, cap, heavy, plates,
-    z: flights.map(p => rounded(p.z)), boots: boots.map(t => rounded(t - start)),
+    z, boots: boots.map(t => rounded(t - start)),
     first: groups.map(group => Math.min(...group.map(m => starts.get(m) ?? Infinity))),
     last: groups.map(group => Math.max(...group.map(m => out.get(m) ?? Infinity))),
     out: men.map((f) => out.get(f) ?? null) };
@@ -173,6 +186,7 @@ for (const layout of Object.keys(layouts) as Layout[]) {
     expect(r.sweep).toBeGreaterThan(1.2);
     expect(r.held).toBeGreaterThan(0);
     expect(r.retreats).toBeGreaterThan(0);
+    expect(r.z).toHaveLength(10);
     expect(r.z.slice(0, 2).every(z => Math.abs(z - HATCH.z) < 2)).toBe(true);
     expect(r.z.slice(2, 5).every(z => Math.abs(z) < 2.5)).toBe(true);
     expect(r.boots).toHaveLength(3);

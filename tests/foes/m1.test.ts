@@ -18,10 +18,11 @@ import { as } from '../../src/zone/stories/as';
 import { Ring } from '../combat/ring';
 import { floor, yard } from '../move/hands';
 
-export async function roof(seed = 1) {
+export async function roof(seed = 1, departing = false) {
   // (as the page lays them: his own stands still at the middle of everything, the other waits in the haze beside it)
   const place = await yard([floor(-60, 200)]), line = cableLine('roof', [{ x: 0, y: 0, z: -600 }, { x: 0, y: 0, z: 600 }], [{ id: 'roof-0', at: { x: 0, y: 0, z: 0 } }]);
-  const rides = new Rides(place.phys, [{ ...line, car: openingCar(), sway: undefined, speed: 0 }, farCar()]), deck = new Deck(rides.get('roof')!, 0, CABLE_CAR.roof), at = deck.point(0, -4), hero = new Climber(place, { ...at, y: at.y + 0.05 }, 0);
+  if (departing) line.stops.push({ id: 'home', at: { x: 0, y: 0, z: 38.4 }, doors: [] });
+  const rides = new Rides(place.phys, [{ ...line, car: openingCar(), sway: undefined, speed: departing ? 2.5 : 0 }, farCar()]), deck = new Deck(rides.get('roof')!, 0, CABLE_CAR.roof), at = deck.point(0, -4), hero = new Climber(place, { ...at, y: at.y + 0.05 }, 0);
   let all: DeckFight;
   const fight = new Fight({ level: 1, seed, hero, place, nav: deck, aboard: () => all.aboard, moved: () => { rides.tick(hero); all.moved(); } });
   all = new DeckFight(fight, deck);
@@ -31,6 +32,7 @@ export async function roof(seed = 1) {
   const game = { id: 'car', scene: new THREE.Scene(), cam: new SpringCamera(place.phys), hero, fight, deck, rides, drift: { gone: 0, speed: 4, to: 4 }, marks: {}, put: () => {}, cue: (n: string) => cues.push(n), sound: (n: string) => sounds.push(n), wears: (f: unknown) => worn.push(f) } as unknown as Game;
   const cue = { place: game, game, fresh: true } as unknown as Cue;
   ring.run(0.3);
+  if (departing) { deck.ride.at = null; deck.ride.to = 1; }
   /** the beat to its end: how it ended, and after how long */
   const play = async (beat: typeof three, secs: number, each?: (t: number) => void, fresh = true) => {
     const p = await beat({ ...cue, fresh });
@@ -177,6 +179,36 @@ it('the car carries its water under cover and after the opening shower', async (
     expect(surfaceWater(at, null)).toBe(1.35);
     expect(surfaceWater(at, deck)).toBe(1.35);
   } finally { cityIs(null); }
+});
+
+it('the ten launch from stationary walks, clearing the rim as the car accelerates away', async () => {
+  const r = await roof(1, true);
+  const waiting = new Map<number, { x: number; y: number; z: number }>(), rose = new Set<number>(), landed = new Set<number>();
+  let nearest = Infinity, drift = 0, speed = 0, low = Infinity;
+  await r.play(ten, 3.6, () => {
+    for (const f of r.fight.foes) {
+      const l = r.local(f), p = f.pos;
+      if (f.line) { landed.add(f.id); continue; }
+      if (!waiting.has(f.id)) waiting.set(f.id, { ...p });
+      const at = waiting.get(f.id)!;
+      if (f.grounded) {
+        drift = Math.max(drift, Math.hypot(p.x - at.x, p.y - at.y, p.z - at.z));
+        expect(Math.abs(l.x)).toBeGreaterThan(r.deck.hx + .2);
+      } else if (p.y > at.y + .045) rose.add(f.id);
+      if (Math.abs(l.x) > r.deck.hx - M.bodyRadius) low = Math.min(low, l.y - r.deck.y);
+      speed = Math.max(speed, Math.hypot(f.vel.x, f.vel.z));
+    }
+  });
+  for (const a of waiting.values()) for (const b of waiting.values()) if (a !== b) nearest = Math.min(nearest, Math.hypot(a.x - b.x, a.z - b.z));
+  expect(r.deck.pose.z).toBeGreaterThan(6);
+  expect(waiting.size).toBe(10);
+  expect(nearest).toBeGreaterThan(.8);
+  expect(drift).toBeLessThan(.002);
+  expect(rose.size).toBe(10);
+  expect(low).toBeGreaterThan(ROOF_RAIL + .3);
+  expect(speed).toBeGreaterThan(1.5);
+  expect(speed).toBeLessThan(6.5);
+  expect(landed.size).toBe(10);
 });
 
 it('all ten carry their actual descent velocity into the last step and clip only at the deck', async () => {
