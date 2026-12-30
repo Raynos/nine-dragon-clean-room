@@ -58,6 +58,23 @@ describe('what stands behind something', () => {
     expect(await goes(20)).toBe(20); now.far = 0; await goes(20); expect(await goes(10)).toBe(0); now.far = 1; expect(await goes(20)).toBeGreaterThan(15);
   });
   it('lets go what was not drawn for long', async () => { const { picture, held } = drawn(1), o = box(), other = box(); for (let i = 0; i < 20; i++) await picture(o); expect(held()).toBe(1); for (let i = 0; i < 1000; i++) await picture(other); expect(held()).toBe(1); });
+  it('releases a departed district promptly and keeps a street outside the field of view', async () => {
+    const { picture, held, it: now } = drawn(1);
+    const scene = new THREE.Scene(), district = new THREE.Group(), stall = box(), street = box();
+    district.add(stall);
+    scene.add(district, street);
+    for (let i = 0; i < 20; i++) await picture(stall);
+    for (let i = 0; i < 60; i++) await picture(street);
+    expect(held()).toBe(2);
+    scene.remove(district);
+    for (let i = 0; i < 60; i++) await picture(street);
+    expect(held()).toBe(1);
+    scene.add(district);
+    const before = now.drawn;
+    await picture(stall);
+    expect(now.drawn).toBe(before + 1);
+    expect(held()).toBe(2);
+  });
   it('hides what is always on its way in a room of its own, and shows it again', async () => {
     const run = async (roomy: boolean): Promise<[hidden: number, back: number]> => {
       const { it: now, picture } = drawn(1), o = new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial(), 3); if (roomy) staysIn(o, new THREE.Box3(new THREE.Vector3(-2, -2, -14), new THREE.Vector3(2, 2, -8))); let t = 0;

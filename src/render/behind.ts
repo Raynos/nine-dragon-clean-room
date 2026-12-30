@@ -112,7 +112,7 @@ export class Behind {
   /** once a picture, after it was drawn: how far one saw in it is worked out and sent for */
   looks(): void {
     /* (stills and tools take several steps of the game for one picture that is drawn. In the others the depth is still that of an older lens, and nothing is asked: they don't count) */ const { drew } = this; this.drew = this.tested = false; if (!drew) return;
-    if (++this.picture % 300 === 0) this.forgets(); const { gpu, camera } = this, target = this.pass()?.renderTarget; if (this.ended || !gpu || !target?.depthTexture) return;
+    if (++this.picture % 30 === 0) this.forgets(); const { gpu, camera } = this, target = this.pass()?.renderTarget; if (this.ended || !gpu || !target?.depthTexture) return;
     const from = gpu.free.pop(); if (!from) return; const { texture } = this.r.backend.get(target.depthTexture); if (!texture || !(texture.usage & READ)) { gpu.free.push(from); return; }
     const many = texture.sampleCount > 1, pipeline = gpu.pipelines[many ? 1 : 0] ??= gpu.device.createComputePipeline({ label: 'behind', layout: 'auto', compute: { module: gpu.device.createShaderModule({ label: 'behind', code: CODE(many) }), entryPoint: 'main' } });
     if (gpu.of !== texture) { gpu.of = texture; gpu.group = gpu.device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: texture.createView({ aspect: 'depth-only' }) }, { binding: 1, resource: { buffer: gpu.out } }] }); }
@@ -166,8 +166,20 @@ export class Behind {
     }
     told.ms = performance.now() - t0;
   }
-  /** What wasn't drawn for long is let go, whether answers come or not: held here, a district that went away kept every corner it had */
-  private forgets(): void { for (const t of this.things.values()) if (t.last < this.picture - 600 || (t.pieces && !(t.o as unknown as Batch)._matricesTexture)) { this.things.delete(t.o); this.unwraps(t.o); } }
+  /** A street behind the camera is useful when he turns back. Once it
+   * leaves the scene even one stall here holds its whole district. */
+  private forgets(): void {
+    for (const t of this.things.values()) {
+      if (t.last >= this.picture - 600 && !(t.pieces && !(t.o as unknown as Batch)._matricesTexture)) {
+        if (t.last >= this.picture - 2) continue;
+        let top: THREE.Object3D = t.o;
+        while (top.parent) top = top.parent;
+        if ((top as THREE.Scene).isScene) continue;
+      }
+      this.things.delete(t.o);
+      this.unwraps(t.o);
+    }
+  }
   private unwraps(o: THREE.Object3D): void { const b = o as unknown as Batch; if (this.batches.delete(b)) delete (b as { _updateDrawParameters?: unknown })._updateDrawParameters; }
   /** Its box, if it isn't known or no longer right; 1 if that took work. What was moved since is seen for now */
   private stands(t: Thing): number {
