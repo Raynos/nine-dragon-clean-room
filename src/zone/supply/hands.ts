@@ -75,7 +75,7 @@ export class Carrier {
     this.empty = props.add(s=>load(s,line.id,true));
     if (line.id === 'light') this.cart = props.add(trolley);
     const self = this;
-    this.leave = brings(o.game.scene, { get on(){return self.owner;}, box:run.box, wakes:41, mute:true, now:()=>self.live });
+    this.leave = brings(o.game.scene, { get on(){return self.owner;}, box:run.box, wakes:41, mute:true, carrying:true, now:()=>self.live });
   }
   private get owner(): string {
     const { id,district } = this.run, { x,z } = this.hand.pos;

@@ -101,6 +101,8 @@ export function folkOf(a: Live, walks: boolean, h: Pick<Own, 'way' | 'lamp'>, at
   return { id: who.id, pos: a.pos, free: hands.holds.every((x) => x === 'umbrella') && !h.lamp && who.kind !== 'child' && who.voice !== 'granny' };
 }
 export interface Guests {
+  /** They follow a freight route of their own. Shoppers leave their path clear. */
+  carrying?: true;
   /** These walkers clear their looks on each turn and may follow a descending umbrella. */
   arrivals?: true;
   on: string; box: Box; wakes?: number; now(dt: number): readonly Live[]; /** they carry or play something together: nobody of them says a line of the street */ mute?: true }

@@ -83,11 +83,14 @@ export default {
     const view = await crowdOf(o, () => list, asleep, () => roofs.find((r) => away(game.hero.pos, r.box) === 0)?.sky ?? OPEN_SKY), held = new LampsHeld(game.scene), afar = drawsAfar(game.scene); street.turns = (at, secs) => { crowd.notice(at, secs); };
     street.folk = () => (list as Somebody[]).flatMap((a) => { const h = own.get(a.who.id); if (a.scared || a.haven) return []; return [(h && folkOf(a, !!a.walk, h, h.at[a.i])) || { id: a.who.id, pos: a.pos, free: false, stays: true as const }]; });
     const mute = new Set<Live>(); street.all = () => list; street.mouths = () => (list as Somebody[]).filter((a) => !a.scared && !a.haven && a.who.kind !== 'child' && !mute.has(a));
+    // Keep the last live hands for the next tick. Each guest is still
+    // advanced once and the freight clock owns both the load and its carrier.
+    const carriers: Live[] = [];
     const all = {
       tick(dt: number) {
         comes(); const { hero } = game, rain = weather(); danger.length = 0; if (!o.ground.people?.brave) for (const f of o.fight.foes) if (f.alive && f.awake) danger.push({ x: f.pos.x, y: f.pos.y, z: f.pos.z, r: WIDE });
         const step = arrival.tick(dt, hero);
-        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, runs: street.runs ?? step, posts: street.posts, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
+        crowd.tick(dt, { hero: hero.pos, vel: hero.vel, rain: rain?.now ?? 0, ...(rain && { dry: (p: Vec) => rain.dry(p), covered }), danger, keep: none, runs: street.runs ?? step, carriers, posts: street.posts, ...(hero.people?.some((p) => p.how === 'back' && p.flat) && { berth: LOADED }), ready: () => true, feel }); const next: Live[] = [];
         const show = showIn(game.scene);
         for (const a of crowd.awake as Iterable<Somebody>) {
           const h = own.get(a.who.id)!;
@@ -100,8 +103,10 @@ export default {
           if (show && h.on === 'dragon-gate' && !flees && !a.haven && !post && street.speaks?.id !== a.who.id) followLight(a, show.lamp);
           if (h.lamp) held.holds(a.who.id, a.pos, a.facing); next.push(a);
         }
+        carriers.length = 0;
         mute.clear(); for (const g of guestsIn(game.scene)) if (stands(g.on) && away(hero.pos, g.box) < (g.wakes ?? GUESTS)) {
           const now = g.now(dt);
+          if (g.carrying) carriers.push(...now);
           if (g.arrivals && arrival.visible) for (const a of now) if (street.speaks?.id !== a.who.id) arrival.notice(a);
           next.push(...now); if (g.mute) for (const a of now) mute.add(a);
         }

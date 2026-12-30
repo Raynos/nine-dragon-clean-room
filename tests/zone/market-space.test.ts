@@ -4,6 +4,29 @@ import { people as well } from '../../src/districts/the-well/people';
 import { Crowd, type World } from '../../src/town/crowd';
 import { planOf } from '../../src/zone/people';
 
+test('a porter sorting freight in the aisle keeps his place while a shopper passes on foot', () => {
+  const at = (x: number, z: number) => ({ x, y: 0, z });
+  const c = new Crowd();
+  c.add(planOf({ stands: [], rounds: [{ id: 'by', along: [at(-14, 0), at(14, 0)], pace: 1.25 }] }, 'x').plan);
+  const porter = { pos: at(0, 0), vel: at(0, 0) };
+  const w = {
+    hero: at(0, 5), vel: at(0, 0), rain: 0, danger: [], keep: [], ready: () => true, feel: () => 0, carriers: [porter],
+  };
+  let near = Infinity, speed = 0, beside = 0;
+  for (let i = 0; i < 3600; i++) {
+    c.tick(1 / 60, w);
+    for (const a of c.awake) {
+      if (Math.abs(a.pos.x) > .4) continue;
+      near = Math.min(near, Math.hypot(a.pos.x, a.pos.z));
+      speed = Math.max(speed, Math.hypot(a.vel.x, a.vel.z));
+      beside++;
+    }
+  }
+  expect(near).toBeGreaterThan(.67);
+  expect(speed).toBeLessThan(1.8);
+  expect(beside).toBeGreaterThan(48);
+});
+
 for (const [id, people, hero] of [
   ['bird-market', birds, { x: 192.4, y: 124.06, z: 191.4 }],
   ['the-well', well, { x: 1.354, y: 211.03, z: 40.994 }],

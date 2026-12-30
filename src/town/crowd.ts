@@ -68,6 +68,8 @@ export interface World {
   /** how near the hero's way may come to somebody before they give way (m), when it is not the usual: he carries something wide */ berth?: number;
   danger: readonly Ball[]; keep: readonly Ball[];
   /** somebody else who comes running, and for whom they make way as for him */ runs?: { pos: Vec; vel: Vec } | null;
+  /** Porters on their own timetables share the same aisles as the walkers. */
+  carriers?: readonly { pos: Vec; vel: Vec }[];
   /** who has a post, by their id */ posts?: ReadonlyMap<string, Post>;
   /** is a place out of the rain, and does this one care? (an umbrella). Left out: they stop nowhere wet, and hurry, but look for no roof */ dry?(p: Vec): boolean; covered?(who: Resident): boolean;
   /** is this part of the city there? */
@@ -455,6 +457,7 @@ export class Crowd {
         if (b === a || b.far > 14 || b.there === false) continue;
         this.separate(a, on, b.pos, dt, w);
       }
+      if (w.carriers) for (const b of w.carriers) this.separate(a, on, b.pos, dt, w);
     }
 
     const fx = a.fore.x * a.fore.m, fz = a.fore.z * a.fore.m;
@@ -636,7 +639,10 @@ export class Crowd {
   /** Where to stand instead, off the round: out of the hero's way, out of what is kept free, past who comes the other way. */
   private aside(a: Person, on: Vec, way: { x: number; z: number }, pace: number, w: World): void {
     const berth = w.berth ?? ASIDE; let x = 0, z = 0, most = 1.5, round: [number, number] | null = null;
-    for (const h of a.spot.snug && !a.walk ? [] : w.runs ? [{ pos: w.hero, vel: w.vel }, w.runs] : [{ pos: w.hero, vel: w.vel }]) {
+    const passing = a.spot.snug && !a.walk ? [] : [{ pos: w.hero, vel: w.vel }];
+    if (w.runs && passing.length) passing.push(w.runs);
+    if (pace && a.far < 12 && !a.scared && w.carriers?.length) passing.push(...w.carriers);
+    for (const h of passing) {
       if (Math.abs(h.pos.y - on.y) >= 2 || Math.hypot(a.pos.x - h.pos.x, a.pos.y - h.pos.y, a.pos.z - h.pos.z) >= 9) continue;
       const speed = Math.hypot(h.vel.x, h.vel.z);
       // the nearest they come in the next second, each going on as they are; who is quick looks farther ahead
