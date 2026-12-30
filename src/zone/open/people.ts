@@ -4,11 +4,12 @@
 // They step aside for him, run from a fight and come back when it is over. Near ones are bodies, far ones figures, from the one crowd the place has.
 import { drawsAfar } from '../../one/afar';
 import type { Vec } from '../../core/hook';
-import type { Physics } from '../../core/physics';
 import { hash2 } from '../../core/rng';
 import type { CrowdView, Live } from '../../crowd/view';
 import type { Dye } from '../../town/clothes';
 import { Crowd, type Ball } from '../../town/crowd';
+import { footing, RISE } from '../footing';
+export { footing } from '../footing';
 import { followLight, showIn } from '../neighbourhood/dragon-gate/show';
 import type { Part, Zone } from '../open';
 import { away, CARDS, NEAR, type Card } from '../city/district';
@@ -27,15 +28,8 @@ type Somebody = Live & { /** the dry place they have run to */ haven: { x: numbe
 
 /** a district's own people (Guests) are asleep while he is further from them than this (m) */
 const GUESTS = 20;
-/** the highest that anybody steps up at once (m): a stair and a kerb, but no stool, bench or table. The feeler looks ahead over those, and took a table's top for the floor */
-const RISE = 0.4;
 /** how wide a way they give him while he has a door or the like across his back (m, from his middle): it stands out 0.4 m on either side */
 const LOADED = 1.7;
-/** the floor at x, z for whoever comes from there; null: a wall lies between, there is nothing to stand on, or it is too high to step up to */
-export function footing(phys: Pick<Physics, 'cast' | 'below'>, from: Vec, x: number, z: number): number | null {
-  const y = from.y + 0.9, dx = x - from.x, dz = z - from.z, d = Math.hypot(dx, dz); if (d > 0.02 && phys.cast(from.x, y, from.z, dx / d, 0, dz / d, d + 0.25)) return null;
-  const hit = phys.below(x, y, z, 1.7); return hit && y - hit.t - from.y <= RISE ? y - hit.t : null;
-}
 
 /** m: from there on one sees who somebody is; and how high a name hangs over the seat of whoever sits */ const KNOWN = 6, SITS = 1.05;
 /** whoever lives here in a body */ const BODIES = 12; /** m: farther off than this nobody is looked for (crowd/view.ts, which is fetched only with the crowd) */ const AFAR = 260; /** so tall in the picture somebody far off has to be, 1.7 m of them in shares of its height (12 of 927 pixels) */ const TALL = 12 / 927; /** m: so far to each side the rain knows what is dry (look/light/rain.ts) */ const ROOFS = 28; /** m: nearer than this they wait before their door until he is gone, for it has no leaf that opens */ const DOOR = 9;
