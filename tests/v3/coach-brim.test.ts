@@ -37,6 +37,14 @@ it('keeps two gloved fingers under the moving lip, then lets the helmet slip bac
       expect(at.distanceTo(prev)).toBeLessThan(.056);
       prev.copy(at);
       if (t < .21 || t > .312) continue;
+      // The leather still meets the sleeve when the palms turn in
+      // opposite directions to lift the two props.
+      for (const side of ['L', 'R'] as const) {
+        const hand = rig.id['hand' + side], turn = bones[rig.id['twist' + side]].rotation.y;
+        const q = bones[hand].quaternion.clone().multiply(rig.localQ[hand].clone().invert());
+        expect(Math.abs(turn)).toBeGreaterThan(.08);
+        expect(Math.tan(turn)).toBeCloseTo(q.y / q.w, 5);
+      }
       local.copy(hat.matrixWorld).invert().multiply(glove.matrixWorld);
       for (const pad of pads) {
         let gap = Infinity;

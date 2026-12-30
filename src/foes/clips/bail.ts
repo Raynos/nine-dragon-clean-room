@@ -14,10 +14,24 @@ const BEND = [
   [1.68, .97, .99, -.024, .019],
 ];
 
+/** Follow a hand corrected after the speaking pose. The normal pose
+ * solver shares half the roll with the sleeve. Preserve that share
+ * without taking the pail's swing or the helmet's pitch into the cuff. */
+export function turnCuff({ bones, rig }: Hero, side: 'L' | 'R') {
+  const hand = rig.id['hand' + side], twist = bones[rig.id['twist' + side]];
+  const undo = rig.localQ[hand].clone().invert(), delta = new Quaternion();
+  return () => {
+    delta.multiplyQuaternions(bones[hand].quaternion, undo);
+    const roll = Math.atan2(delta.y, delta.w);
+    twist.rotation.y = Math.atan2(Math.sin(2 * roll), Math.cos(2 * roll)) * .5;
+  };
+}
+
 /** Ho presents the opening to the passenger. As his arm drops he
  * turns the wire sideways, so the load can swing beside his leg. */
 export function carryPail(body: Hero, bucket: Object3D): (dt: number) => void {
   const { rig, bones, group } = body, { id } = rig;
+  const cuff = turnCuff(body, 'L');
   const grip = body.sockets.gripL, hand = bones[id.handL], fore = bones[id.foreL];
   const socket = basis(new Vector3(1, .1, 0), new Vector3(0, 1, 0));
   grip.position.set(.004, .072, -.024).multiplyScalar(rig.m.hand / .189);
@@ -52,6 +66,7 @@ export function carryPail(body: Hero, bucket: Object3D): (dt: number) => void {
     turn.setFromUnitVectors(up, tangent.set(-1, 0, 0).applyQuaternion(bucket.quaternion));
     hand.quaternion.multiply(grip.quaternion).multiply(turn).multiply(palm);
     bucket.quaternion.premultiply(turn.invert());
+    cuff();
     group.updateMatrixWorld(true);
   };
 }

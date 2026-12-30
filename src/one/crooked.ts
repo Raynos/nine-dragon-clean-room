@@ -1,5 +1,6 @@
 import { Euler, Matrix4, Quaternion, Vector3, type Object3D } from 'three/webgpu';
 import { smooth } from '../core/rng';
+import { turnCuff } from '../foes/clips/bail';
 import type { Hero } from '../hero/hero';
 import { basis, HAND } from '../hero/skeleton';
 import { Doll } from '../town/jobs';
@@ -18,6 +19,7 @@ const pose = [
  * speaking pose and the other hand has taken the pail. */
 export function crooked(body: Hero, hat: Object3D) {
   const { bones, rig, group } = body, { id, m } = rig;
+  const cuff = turnCuff(body, 'R');
   const d = new Doll(rig), now = bones.map(b => b.quaternion);
   const finger = pose.flatMap(([base, middle, tip, spread, roll], f) =>
     [base, middle, tip].map((bend, k) => {
@@ -66,6 +68,7 @@ export function crooked(body: Hero, hat: Object3D) {
       now[id.foreR].slerp(d.q[id.foreR], flex);
       now[id.handR].slerp(rotation.copy(d.wq[id.foreR]).invert().multiply(under), flex);
       for (const { i, q } of finger) now[i].slerp(q, flex);
+      cuff();
       bones[id.armR].updateMatrixWorld(true);
     }
     return lift;
