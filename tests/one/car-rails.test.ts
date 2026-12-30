@@ -9,6 +9,7 @@ import { M } from '../../src/metrics';
 import { cableLine, CABLE_CAR, openingCar, PYLON } from '../../src/move/cars';
 import { Climber } from '../../src/move/climber';
 import { Deck, DeckFight } from '../../src/move/deck';
+import { twoCars } from '../../src/move/gap';
 import { FLOOR, Line, STOPS, X } from '../../src/one/m1/line';
 import { RAIL, Rails } from '../../src/one/m1/rails';
 import { CableLook } from '../../src/rides/cable-look';
@@ -92,8 +93,21 @@ it('sets him back on the roof of the car, wherever that is by then, and not on a
   }
   // (off it, on to a ledge 6 m lower, and the car goes on)
   hero.teleport({ x: X, y: 246.03, z: 77 }, 0); hero.grounded = true; goes(3); const now = line.pose, at = toCar(now, back.aboard!()!.at); expect(now.z).toBeGreaterThan(p.z + 1); expect(line.still).toBe(false);
-  expect(at.y).toBeCloseTo(roof + .04, 1); expect(Math.abs(at.x)).toBeLessThan(hx - .5); expect(Math.abs(at.z)).toBeLessThan(hz - .5); line.stop();
-  expect(floors).toHaveLength(2);
-  expect(floors[1]).toBeNull();
+  expect(at.y).toBeCloseTo(roof + .04, 1); expect(Math.abs(at.x)).toBeLessThan(hx - .5); expect(Math.abs(at.z)).toBeLessThan(hz - .5);
+  // The two moving surfaces own separate boot sprays and blood marks.
+  // A change of carrier is reported once, in either direction.
+  const far = twoCars(line.game).far;
+  for (const deck of [far, line.deck]) {
+    place.phys.step(); // refresh the moving roof colliders for Ride.under
+    const panel = deck.point(0, 0);
+    hero.teleport({ ...panel, y: panel.y + .03 }, 0);
+    hero.grounded = true;
+    goes(.15);
+    expect(deck.ride.aboard).toBe(deck.car);
+    expect(floors.at(-1) === deck).toBe(true);
+  }
+  line.stop();
+  expect(floors).toHaveLength(4);
+  expect(floors[3]).toBeNull();
   expect(live()).toEqual(before);
 });

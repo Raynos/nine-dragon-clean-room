@@ -64,6 +64,7 @@ export class Line {
   private readonly sounds = new CabinSounds((id, at) => this.city.sound(id, at));
   private openDoor = 0;
   private crossing = false;
+  private support: Deck | null = null;
 
   /** `says`: a film's own spoken line, by the name of its voice */
   constructor(readonly city: Game, says: (id: string) => void = () => undefined) {
@@ -167,7 +168,7 @@ export class Line {
     const { city } = this, back = (city as unknown as { back?: Back }).back;
     if (yes === !!this.was) return;
     city.hero.cap.restOnDeck = yes;
-    city.movingDeck?.(yes ? this.deck : null);
+    this.underfoot(yes ? this.deck : null);
     if (yes) { this.was = { hooks: city.hero.moreHooks, aboard: back?.aboard ?? null }; twoCars(this.game); if (back) back.aboard = () => /* (he had touched other ground on his way down, a ledge under the lookout: there he was set back, and fell to his death again, three times over) */ this.again(); city.moves = () => this.moves(); city.aboard = () => this.fight.aboard || this.rides.get('far').aboard === 0; return; }
     city.hero.moreHooks = this.was!.hooks; if (back) back.aboard = this.was!.aboard; this.was = null; city.moves = city.aboard = null;
   }
@@ -176,9 +177,18 @@ export class Line {
   /** on his car's roof, as far from the men as it goes */
   private clear(): Vec { const men = this.city.fight.foes.filter((f) => f.alive), far = (v: Vec): number => Math.min(...men.map((f) => Math.hypot(f.pos.x - v.x, f.pos.z - v.z))), at = [-4.5, -2.5, 0, 2.5, 4.5].map((z) => this.deck.point(0, z)).sort((a, b) => (men.length ? far(b) - far(a) : 0))[0]!; return { ...at, y: at.y + 0.04 }; }
   private low = 0;
+  private underfoot(deck: Deck | null): void {
+    if (this.support === deck) return;
+    this.support = deck;
+    this.city.movingDeck?.(deck);
+  }
   private moves(): void {
     const { city, drift, rides } = this, r = rides.get('roof'); if (r.at !== null) { this.speed = 0; r.dwell({ least: M.railDwell }); }
     city.cam.ease(rides.tick(city.hero)); const out = this.rails.tick(this.pose, toCar(this.pose, city.hero.pos)); if (out && !city.hero.dead) { const p = city.hero.pos; city.hero.carry({ x: p.x + out.x, y: p.y, z: p.z + out.z }, 0); } this.fight.moved(); this.way.tick(); drift.speed = r.v; const { hero } = city;
+    // Keep the old surface through the jump. It changes when the other
+    // carriage takes his weight, before this tick's blows and footfalls.
+    if (this.fight.aboard) this.underfoot(this.deck);
+    else if (rides.get('far').aboard === 0) this.underfoot(twoCars(this.game).far);
     /* (a film may let him fall) */ if ((city as { filmed?: boolean }).filmed || hero.dead) return; const { y } = this.deck.point(0, 0); if (!hero.grounded) { /* (over the city there is always something his hook could take, and he hung on his umbrella all the way down into The Well: only on the rope is he left alone, and while a hook of the two cars offers itself) */ if (hero.st !== 'zip' && !CARS.test(hero.hook?.id ?? '') && hero.pos.y < y - UNDER) hero.die(hero.drop); return; }
     // (a fight on the roof does not find him on the platform behind the car, or on whatever stands under it: after a while there he is on the roof again, as far from the men as it goes)
     const { fight } = city; this.low = fight.fighting && hero.pos.y < y - 1 ? this.low + M.tick : 0; if (this.low < LOW) return; this.low = 0;
