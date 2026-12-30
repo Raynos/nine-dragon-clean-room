@@ -2,7 +2,7 @@
 // haze. One sun with one shadow map near the eye; past its edge the coarse grid says what stands in the sun, so far roofs and
 // walls are lit rightly without being drawn a second time.
 //
-// Cost: one shadow pass of what stands within 70 m, and only when he has gone 8 m or the sun has moved a degree.
+// The map follows in 8 m steps, or when the turning sun shifts a nearby shadow a texel.
 import { common } from '../common';
 import { lowCity, withHills } from './hills';
 import * as THREE from 'three/webgpu';
@@ -31,6 +31,7 @@ const mixed = (a: number, b: number, k: number): number => a + (b - a) * k;
 
 export class HourLight {
   readonly sun = new THREE.DirectionalLight(0xffffff, 1);
+  private readonly shadowWay = new THREE.Vector3();
   hour: Hour = hourAt(20); clock = 20;
   /** the lightning's own light, over the whole sky: 0 most of the time (storm.ts) */
   readonly flash = common(0);
@@ -69,13 +70,17 @@ export class HourLight {
   bearing: number | null = null;
   /** the hour by the clock, 0 to 24 */
   set(clock: number, weather: Weather = WEATHER.dry): void {
+    const daylight = this.hour.sun[0] > .02;
     this.clock = clock; const h = (this.hour = { ...under(hourAt(clock), weather), ...(this.bearing === null ? {} : { bearing: this.bearing }) }), sun = sunOf(h), { light, haze } = this, put = (u: N, c: readonly number[]): void => { (u.value as THREE.Color).setRGB(c[0], c[1], c[2]); };
     put(this.colour, h.sun); put(this.zenith, h.zenith); put(this.skyline, h.skyline); put(this.glow, h.glow); put(this.strip, [0, 0, 0]); this.sunk.value = 0; this.cloud.value = 0.6 * Math.min(1, weather.rain); (this.way.value as THREE.Vector3).set(...sun.dir);
     const k = lift(h); light.thrown.value = h.thrown / k; put(light.round, h.round.map((v) => v / k)); light.grids.lift.value = k; light.daylight(h.day); light.fill.value = clear(h.day); light.least = mixed(Math.min(0.6, SHADOWS / grey(h.sky)), NOON, clear(h.day)); (light.lift.value as THREE.Vector2).y = Math.max(light.least, this.night * 1.2); put(light.sky, h.sky); put(light.ground, h.ground); this.sun.visible = true;
     if (haze) { put(haze.sky, h.sky.map((v, i) => v * h.air[i])); put(haze.tint, h.tint); put(haze.sunLight, h.sun); (haze.sunWay.value as THREE.Vector3).set(...sun.dir); haze.thick.value = 0.0011 * h.haze; (haze.clear.value as THREE.Vector2).set(...h.clear); haze.over.value = h.over; haze.seen.value = h.seen; (haze.deep.value as THREE.Vector3).y = h.mist; } this.home.value = h.home;
     this.lens();
     if (another(light.sun, sun)) { light.sun = sun; light.again(); }
-    this.at.setScalar(1e9);
+    // A texel spans 2 * NEAR / size at a distance of NEAR / 2. Compare with the map itself,
+    // so many small clock ticks still move the shadow. Dawn always needs a fresh map.
+    const turn = Math.min(Math.PI / 180, 4 / this.sun.shadow.mapSize.x);
+    if (daylight !== (h.sun[0] > .02) || this.shadowWay.dot(this.way.value as THREE.Vector3) < Math.cos(turn)) this.at.setScalar(1e9);
   }
   /** Once a frame: how much sky stands open round the eye (CityLight.opens). The film follows as an eye does, in about two seconds; at once the first time. */
   sees(open: number, dt: number): void {
@@ -106,7 +111,7 @@ export class HourLight {
   follow(eye: THREE.Vector3): void {
     (this.eye.value as THREE.Vector3).copy(eye); const s = this.sun;
     if (this.at.distanceTo(eye) < STEP) return;
-    this.at.copy(eye); this.aims(eye, this.way.value as THREE.Vector3); if (this.hour.sun[0] > 0.02) inTurns(s); else s.shadow.needsUpdate = false;
+    this.at.copy(eye); this.shadowWay.copy(this.way.value as THREE.Vector3); this.aims(eye, this.shadowWay); if (this.hour.sun[0] > 0.02) inTurns(s); else s.shadow.needsUpdate = false;
   }
   private aims(eye: THREE.Vector3, w: THREE.Vector3): void {
     const s = this.sun;
