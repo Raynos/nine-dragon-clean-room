@@ -131,6 +131,7 @@ export const KNEE = { knee: 0.34, over: [1.15, 1.75], rise: [0, 0.5, 1.15] } as 
 export const BLOW = { peak: 0.034, hold: 0.05, dur: 0.8, hips: 0.2, spine: 0.36, chest: 0.6, head: 0.42, side: [0.55, 0.4], low: 0.26, step: 0.32 } as const;
 const TRUNK_ONLY: ReadonlySet<string> = new Set(['nod', 'shift', 'tilt', 'lean', 'bounce', 'sigh']);
 export const LAND = { k: 75, damp: 0.75, take: 0.48, most: 3.4 };
+const DECAY = LAND.damp * Math.sqrt(LAND.k), PULSE = Math.sqrt(LAND.k - DECAY * DECAY);
 /** seconds to sit down, to stand up, to drop into a cower or to come out of one */
 const SEAT_TIME = 0.45;
 /** how far the heels come up when it is down on them */
@@ -415,8 +416,16 @@ export class Animator {
       if (speed > 0.6) this.phase = gait(speed, !!st.sprinting).duty * 0.5;
     }
     this.wasGrounded = st.grounded; this.lastVy = st.vel.y;
-    const k = LAND.k, c = 2 * LAND.damp * Math.sqrt(k);
-    this.landV += (-k * this.land - c * this.landV) * dt; this.land = clamp(this.land + this.landV * dt, -0.42, 0.06);
+    // Advance the damped spring through the whole frame. A single
+    // Euler step gave half the bend at 20 Hz and actually sent the
+    // hips up on a frame longer than 77 ms.
+    if (this.land || this.landV) {
+      const x = this.land, v = this.landV;
+      const e = Math.exp(-DECAY * dt), a = e * Math.cos(PULSE * dt), b = e * Math.sin(PULSE * dt) / PULSE;
+      this.land = clamp(x*a + (v + DECAY*x)*b, -.42, .06);
+      this.landV = v*a - (LAND.k*x + DECAY*v)*b;
+      if (Math.abs(this.land) < .00001 && Math.abs(this.landV) < .0001) this.land = this.landV = 0;
+    }
 
     // ---- a blow: his feet, his trunk and his arms are its own while it lasts
     const clip = st.clip && m === 'move' ? st.clip : null;
