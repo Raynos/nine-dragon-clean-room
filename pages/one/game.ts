@@ -16,6 +16,7 @@ import { Place } from '../../src/core/place';
 import { Rides } from '../../src/core/rides';
 import type { Foe } from '../../src/foes/foe';
 import type { Nav } from '../../src/foes/nav';
+import { Inside } from '../../src/hero/inside';
 import { Carrier } from '../../src/kit/carry';
 import { Ways } from '../../src/kit/ways';
 import { M } from '../../src/metrics';
@@ -69,6 +70,7 @@ export interface Solid { readonly from: Physics; readonly which: readonly Return
 export class OneGame implements PlayedGame {
   private readonly speech = new Speaking();
   private readonly viewpoint = new Viewpoint();
+  private readonly inside = new Inside();
   talkPose?: Game['talkPose'];
   private readonly launcher = new THREE.Vector3();
   private readonly fold = { at: new THREE.Vector3(), left: 0, mouth: new THREE.Vector3(), exposed: 0 };
@@ -239,6 +241,7 @@ export class OneGame implements PlayedGame {
     // (he and the car stand level in the rules; what sways is the picture, round the car's own length and breadth)
     const sway = this.parts.sways?.(dt), n = Math.sin(lens.look.yaw), m = Math.cos(lens.look.yaw), tilt = sway ? sway.pitch * m + sway.roll * n : 0, roll = sway ? sway.roll * m - sway.pitch * n : 0;
     c.position.set(lens.eye.x, lens.eye.y + (sway?.lift ?? 0), lens.eye.z); c.rotation.set(lens.look.pitch + tilt, lens.look.yaw, (lens.roll ?? 0) + roll, 'YXZ'); c.fov = lens.fov; c.near = lens.near ?? 0.1; c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+    this.inside.restore();
     this.body.st.armed = this.armed && this.hero.swordFree; this.him.lifted = this.rides.carrying !== null; const own = p?.body?.(gone); this.taught.quiet = !!own;
     if (own) this.him.update(gone, own);
     else {
@@ -251,7 +254,9 @@ export class OneGame implements PlayedGame {
       this.body.draw(gone, feet, this.contact.deck ?? this.deck, k);
       st.face = feel;
     }
-    this.him.group.visible = lens.hero !== false; this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
+    if (this.viewpoint.inside) this.inside.show(this.him);
+    else this.him.group.visible = lens.hero !== false;
+    this.bodies(world); for (const e of [...this.extras]) e.draw?.(world);
     const edge = this.body.edge(); this.blur.draw(gone, edge?.[0] ?? null, edge?.[1] ?? null); this.contact.update(world);
     // (a man he could hook has no ring on him, until it is he whom the hook would take)
     const near = [...this.place.anchors.near(hero.eye, hero.hookReach + 9), ...hero.moreHooks(hero.eye)].filter((a) => a === hero.hook || !a.id.startsWith('foe-')); this.sight.group.visible = !fight.fighter.arc?.drawn && !given && !own && (p?.hands ?? 'all') === 'all';

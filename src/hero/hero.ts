@@ -44,6 +44,8 @@ export class Hero {
   /** Attachment points that ride the bones: parent weapons, the hook line or effects to them. */
   readonly sockets = {} as Record<SocketName, THREE.Object3D>;
   readonly meshes: THREE.Object3D[] = [];
+  /** First-person cut of the courier's gear, ending after the cuffs. */
+  cuffs = 0;
   /** The shell and its eye lamps occupy a suffix of the same indexed draw. */
   mask: { geometry: THREE.BufferGeometry; start: number } | null = null;
   wearMask(on: boolean): void {
@@ -346,8 +348,17 @@ export function* creating(...[params = {}, seed = 1, tier = 'hero', opts = {}]: 
     };
     yield; trousers(W);
     yield* piece('boots', () => boots(W));
-    if (!out.stripped) yield* piece('coat', () => coatUpper(W), () => sleeves(W, ['L']), () => sleeves(W, ['R']));
+    const start = gear.idx.length;
+    let collar = start;
+    if (!out.stripped) yield* piece('coat', () => { coatUpper(W); collar = gear.idx.length; }, () => sleeves(W, ['L']), () => sleeves(W, ['R']));
     if (out.bracers) yield* piece('bracers', () => bracers(W));
+    if (courier && !opts.oneBody) {
+      // Keep dye ranges and vertices in the same order. The chest can
+      // cross the eyes in a tumble, so draw its triangles after the limbs.
+      const chest = gear.idx.splice(start,collar-start);
+      hero.cuffs = gear.idx.length;
+      for (const i of chest) gear.idx.push(i);
+    }
     yield; sashBelt(W);
     if (W.courier) roadKit(W);
     if (!out.stripped) yield* piece('coat', () => skirt(W));
