@@ -77,8 +77,7 @@ export class Kites {
     if (!live) return;
     ball.radius += 1;
     cut.g.setDrawRange(live === 2 ? cut.indices : 0, live === 3 ? 2 * cut.indices : cut.indices);
-    cut.pos.needsUpdate = true;
-    cut.g.computeVertexNormals();
+    cut.relight(live);
     mesh.visible = true;
   }
 

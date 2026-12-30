@@ -1,6 +1,7 @@
 // The same frame for both swallows. Cut the scallops at the end feathers
 // into the paper. The sheet only carries ink.
 import * as THREE from 'three/webgpu';
+import { normals } from './wash';
 
 type P = [number, number, number];
 const { sin, cos, PI } = Math;
@@ -86,13 +87,24 @@ export function cutKites(phone: boolean) {
   for (let k = 0; k < SLIPS.length; k++) {
     grid(4, 2, (i, j) => pt([0, 0, 0], 528 + k * 120 + j * 48, 766 + 58 * i, i ? 1 : .73, .87));
   }
-  const n = p.length / 3, pos = new THREE.BufferAttribute(new Float32Array(2 * p.length), 3);
+  const n = p.length / 3, xyz = new Float32Array(2 * p.length), lit = new Float32Array(xyz.length);
+  const pos = new THREE.BufferAttribute(xyz, 3), normal = new THREE.BufferAttribute(lit, 3);
   pos.setUsage(THREE.DynamicDrawUsage);
   g.setAttribute('position', pos);
-  g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(2 * p.length), 3).setUsage(THREE.DynamicDrawUsage));
+  g.setAttribute('normal', normal.setUsage(THREE.DynamicDrawUsage));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(u.concat(u.map((y, i) => i % 2 ? y + .5 : y)), 2));
   g.setAttribute('lining', new THREE.Float32BufferAttribute(surface.concat(surface), 2));
   g.setIndex(index.concat(index.map(i => i + n)));
   g.boundingSphere = new THREE.Sphere();
-  return { g, pos, free, model: new Float32Array(p), points: n, indices: index.length };
+  // Each bird has the same local triangle numbers. Update only the halves
+  // that still fly or hang at the stall, straight into the upload arrays.
+  const faces = g.index!.array.subarray(0, index.length);
+  const a = xyz.subarray(0, p.length), b = xyz.subarray(p.length);
+  const left = lit.subarray(0, p.length), right = lit.subarray(p.length);
+  const relight = (live: number) => {
+    if (live & 1) normals(a, faces, left);
+    if (live & 2) normals(b, faces, right);
+    normal.needsUpdate = pos.needsUpdate = true;
+  };
+  return { g, pos, free, relight, model: new Float32Array(p), points: n, indices: index.length };
 }

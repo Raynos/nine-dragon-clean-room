@@ -70,3 +70,32 @@ it('survives a town survey without canvas paths and releases paper, mesh and mat
     expect(old).toHaveBeenCalledTimes(3);
   } finally { vi.unstubAllGlobals(); }
 });
+
+it.each([true, false])('rebuilds the lit surface of the flying, folded and returned sails without touching a sleeping one, phone %s', phone => {
+  const k = new Kites(phone), red = pose('red'), jade = pose('jade');
+  const g = k.mesh.geometry, n = g.getAttribute('normal');
+  const rebuild = vi.spyOn(g, 'computeVertexNormals');
+  const sample = () => {
+    k.draw(1/60, [red, jade], eye, false);
+    expect(rebuild).not.toHaveBeenCalled();
+    const check = g.clone();
+    check.computeVertexNormals();
+    const lit = check.getAttribute('normal').array;
+    let worst = 0;
+    for (const [i, bird] of [red, jade].entries()) {
+      if (bird.size <= 0) continue;
+      for (let j = i * lit.length/2; j < (i + 1) * lit.length/2; ++j) {
+        worst = Math.max(worst, Math.abs(n.array[j]! - lit[j]!));
+      }
+    }
+    expect(worst).toBeLessThan(.0001);
+    check.dispose();
+  };
+  sample();
+  red.home = false; red.held = true; red.size = .5; red.flutter = -.22;
+  jade.size = 0;
+  sample();
+  red.size = 0; jade.size = .84;
+  sample();
+  k.dispose();
+});

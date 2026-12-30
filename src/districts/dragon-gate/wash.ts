@@ -7,7 +7,7 @@ const GRAVITY = 9.81;
 
 /** Accumulate triangle area vectors. The mesh is indexed and both
  * sides of a piece share the same stitches. */
-function normals(p: Float32Array, tris: ArrayLike<number>, n: Float32Array) {
+export function normals(p: Float32Array, tris: ArrayLike<number>, n: Float32Array) {
   n.fill(0);
   for (let j = 0; j < tris.length; j += 3) {
     const a = 3*tris[j]!, b = 3*tris[j+1]!, c = 3*tris[j+2]!;
