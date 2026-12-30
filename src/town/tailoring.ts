@@ -57,5 +57,5 @@ export class Tailoring {
     if (this.worker) this.worker.postMessage({ heads: url });
     else void fetchHeads(url);
   }
-  private async here(o: Order): Promise<Made> { if (o.heads) await fetchHeads(o.heads); return (await import('./tailor')).tailor(o); }
+  private async here(o: Order): Promise<Made> { if (o.heads) await fetchHeads(o.heads); return (await import('./tailor')).prepared(o); }
 }

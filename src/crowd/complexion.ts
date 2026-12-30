@@ -3,7 +3,6 @@
 // worker. The street still has one draw and one face texture per person.
 import { MAT } from '../hero/geo';
 import { uvAtSkin, uvU, type HeadMarks } from '../hero/head';
-import type { Cut } from './cut';
 
 export const complexion = (age: number, sex: number, variation: number): number =>
   age < 18 ? -1 : (sex >= .5 ? 6 : 0) + (age < 32 ? 0 : age < 60 ? 2 : 4) + (variation & 1);
@@ -34,7 +33,8 @@ async function read(): Promise<ImageBitmap | null> {
 export const skinDetails = (): Promise<ImageBitmap | null> | null =>
   typeof OffscreenCanvas === 'undefined' || typeof createImageBitmap === 'undefined' ? null : pending ??= read();
 
-export function stain(map: ImageBitmap, tile: number, bitmap: ImageBitmap, marks: Partial<HeadMarks>, body: Cut): ImageBitmap {
+interface Painted { head: readonly [number, number]; mat: ArrayLike<number>; col: number[] | Float32Array }
+export function stain(map: ImageBitmap, tile: number, bitmap: ImageBitmap, marks: Partial<HeadMarks>, body: Painted): ImageBitmap {
   const pos = registration(marks);
   if (!pos) return bitmap;
   const size = bitmap.width, cv = new OffscreenCanvas(size, size), pen = cv.getContext('2d');

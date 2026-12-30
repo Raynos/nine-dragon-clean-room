@@ -2,6 +2,7 @@
 // every clip it can play. All of it is numbers, so it is done in a worker (tailor-worker.ts) while the city loads, or, where
 // there is none, here. A head takes 20 to 40 ms, a face map 60 and a figure 30 on a good computer; a phone has none to spare.
 import { hairUnder, isCut } from '../hero/cuts';
+import { skinDetails, stain } from '../crowd/complexion';
 import * as THREE from 'three/webgpu';
 import { Animator } from '../hero/anim/animator';
 import { makeBody } from '../hero/body';
@@ -23,7 +24,8 @@ import { Doll, holdUp, JOBS, LOOP, modeOf, work, type Job } from './jobs';
 import { PROPS, usedBy, type Prop } from './props';
 
 /** who it is: what create() is given */
-export interface Order { key: string; params: NonNullable<Parameters<typeof resolveParams>[0]>; variation?: number; seed: number; tier: Tier; outfit: wear.Outfit; /** the hero's own head (hero/hero.ts) */ courier?: boolean; /** another head goes over this one: its face is painted small */ covered?: boolean; /** the file its head is in (heads/): fetched before it is made */ heads?: string; /** a figure too, with these in hand now and then */ figure?: readonly Prop[]; /** px: their face is painted no larger than this */ face?: number }
+export interface Order { key: string; params: NonNullable<Parameters<typeof resolveParams>[0]>; variation?: number; seed: number; tier: Tier; outfit: wear.Outfit; /** the hero's own head (hero/hero.ts) */ courier?: boolean; /** another head goes over this one: its face is painted small */ covered?: boolean; /** the file its head is in (heads/): fetched before it is made */ heads?: string; /** a figure too, with these in hand now and then */ figure?: readonly Prop[]; /** px: their face is painted no larger than this */ face?: number;
+  /** A tile of the market skin atlas for a guard in a talk or fight. */ complexion?: number }
 /** px along a side of the painted face */
 export const faceSize = (o: Pick<Order, 'covered' | 'face' | 'tier'>): number => Math.min(o.face ?? Infinity, o.covered ? 256 : TIERS[o.tier].faceTex);
 /** the head as numbers; `marks` without its functions, which do not cross from a worker */
@@ -37,6 +39,19 @@ export function tailor(o: Order, { street = false } = {}): Made {
   return { key: o.key, head: { geo: cutOf(h.geo), shade: h.shade && cutOf(h.shade), morphs: h.morphs, normals: h.morphNormals, marks, verts: h.verts }, face: cv?.transferToImageBitmap?.() ?? null, figure: o.figure ? cutFigure(p, rig, o, h.marks.lidClose) : null };
 }
 const cutOf = (g: Geo): Cut => ({ pos: g.pos, nrm: g.nrm, uv: g.uv, uv1: g.uv1, col: g.col, si: g.si, sw: g.sw, mat: g.mat, idx: g.idx });
+
+/** Beneath a helmet the face has the same detail a market resident has.
+ * Eyes, hair and teeth keep their own paint. The worker still sends just
+ * one finished texture. */
+export async function prepared(o: Order): Promise<Made> {
+  const tile = o.complexion, loading = tile == null ? null : skinDetails();
+  const m = tailor(o);
+  if (tile != null && loading && m.face) {
+    const map = await loading, { geo, marks } = m.head;
+    if (map) m.face = stain(map, tile, m.face, marks, { head: [0, geo.mat.length], mat: geo.mat, col: geo.col });
+  }
+  return m;
+}
 
 function cutFigure(p: BodyParams, rig: Rig, o: Order, lidClose: number): Figure {
   const bones = reduced(rig.names);

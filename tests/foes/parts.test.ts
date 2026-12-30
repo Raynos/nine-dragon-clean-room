@@ -12,6 +12,12 @@ import * as THREE from 'three/webgpu';
 const meshes = (h: Hero): [string, number[]][] => (h.meshes as THREE.Mesh[]).filter((m) => m.name === 'head' || m.name === 'eyeShade').map((m) => [m.name, Array.from(m.geometry.attributes.position.array as Float32Array)]);
 
 describe('a head made beforehand', () => {
+  it('selects skin by age and sex under the helmet and leaves covered heads alone', () => {
+    const tiles = CREW.map(who => orderOf(who, 'npc').complexion);
+    expect(tiles).toEqual([1, 0, 3, 6, 3]);
+    expect(orderOf(HO, 'npc', true).complexion).toBeUndefined();
+    expect(orderOf(HIM, 'hero').complexion).toBeUndefined();
+  });
   it.each<[string, Whose, Tier]>([['a guard', CREW[0], 'npc'], ['Ho', HO, 'npc'], ['the hero', HIM, 'heroPhone']])('of %s is the one the body would have made', (_n, who, tier) => {
     // (what crosses to a worker is a copy without functions)
     const m = structuredClone(tailor(structuredClone(orderOf(who, tier)))), own = create(who.params, who.seed, tier, { outfit: who.outfit }), given = create(who.params, who.seed, tier, { outfit: who.outfit, head: headOf(m), face: new THREE.Texture() });

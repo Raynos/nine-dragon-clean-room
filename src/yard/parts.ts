@@ -6,6 +6,7 @@
 // Parts are for one body: create() goes on working on the head it is given.
 import { turn as free } from '../core/breath';
 import { did } from '../core/works';
+import { complexion } from '../crowd/complexion';
 import * as THREE from 'three/webgpu';
 import { COURIER_OUTFIT } from '../hero/garments';
 import type { GangRole } from '../hero/gang';
@@ -27,7 +28,8 @@ export interface Parts { head: HeadWorn; face: THREE.Texture }
 export function orderOf({ params, seed, outfit }: Whose, tier: Tier, covered = false): Order {
   const { boots, hair } = outfit, near = tier === 'hero' || tier === 'heroPhone';
   // (of his clothes a head needs the soles it stands on and the hair)
-  const o = { params, seed, tier, outfit: { boots, hair }, courier: near && outfit === COURIER_OUTFIT, covered } as unknown as Omit<Order, 'key'>;
+  const tile = !covered && outfit.guard && params.age != null && params.sex != null ? complexion(params.age, params.sex, seed) : -1;
+  const o = { params, seed, tier, outfit: { boots, hair }, courier: near && outfit === COURIER_OUTFIT, covered, ...(tile >= 0 ? { complexion: tile } : {}) } as unknown as Omit<Order, 'key'>;
   return { ...o, key: JSON.stringify(o) };
 }
 
