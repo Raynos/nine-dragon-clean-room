@@ -42,6 +42,8 @@ export interface Weather {
   cut?: N;
   /** the share of homes with a light in the window, by the hour (light/hours.ts) */
   home?: N;
+  /** Local elapsed time. Stands still while the player pauses. */
+  seconds?: N;
   /** 0 by evening and night, 1 in full day (light/light.ts `fill`) */
   day?: N;
 }

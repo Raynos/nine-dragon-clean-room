@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { FLOOR, HOUSES, PLAN } from '../../src/districts/dragon-gate/plan';
+import { paneMesh } from '../../src/look/parts/panes';
 import { streetShapes } from '../../src/look/street/look';
 
 it('seats the glass between the solid city wall and the outer grille on all four bearings', () => {
@@ -32,4 +33,36 @@ it('seats the glass between the solid city wall and the outer grille on all four
   }
   expect(sides.size).toBe(4);
   expect(count).toBeGreaterThan(180);
+});
+
+it('keeps the residents and unlit rooms in their own windows when a street streams back in another order', () => {
+  const { panes } = streetShapes(PLAN).look.shapes[PLAN.id]!;
+  const read = (items: typeof panes) => {
+    const g = paneMesh(items), home = g.getAttribute('aHome');
+    expect(home?.normalized).toBe(true);
+    expect(home.array).toBeInstanceOf(Uint8Array);
+    const data = items.map((p, i) => {
+      const a = i * 4;
+      const key = (n: number) => [home.getX(n), home.getY(n), home.getZ(n), home.getW(n)];
+      for (let j = 1; j < 4; j++) expect(key(a + j)).toEqual(key(a));
+      expect(Math.abs(home.getY(a) - (p.who ?? 0))).toBeLessThan(.002);
+      return key(a);
+    });
+    g.dispose();
+    return data;
+  };
+  const first = read(panes);
+  expect(read([...panes].reverse()).reverse()).toEqual(first);
+  const dark = new Set<string>();
+  let people = 0;
+  panes.forEach((p, i) => {
+    if (!p.lit) dark.add(first[i]!.join(','));
+    if (p.who !== undefined) {
+      expect(p.lit).toBeGreaterThan(0);
+      expect(p.room).toBeLessThan(8);
+      people++;
+    }
+  });
+  expect(dark.size).toBeGreaterThan(90);
+  expect(people).toBe(15);
 });

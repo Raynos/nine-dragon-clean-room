@@ -27,7 +27,7 @@ export interface Paint {
   turn?: boolean;
 }
 export interface Lamp { at: V3; colour: readonly [number, number, number]; power: number; reach: number; kind: 'sign' | 'lamp' | 'room'; /** no daylight reaches it: it burns by day too (src/look/light/light.ts, Source) */ inside?: true; /** it burns only while its street has no power */ spare?: true; /** one of a long row, such as the bulbs before each shop: of all these only the four nearest burn as real lamps (src/look/light/near.ts, FEW) */ few?: true }
-export interface Pane { at: V3; right: V3; up: V3; wide: number; tall: number; room: number; lit: number; colour?: readonly [number, number, number] }
+export interface Pane { at: V3; right: V3; up: V3; wide: number; tall: number; room: number; lit: number; /** a resident's place along the sill, 0..1 */ who?: number; colour?: readonly [number, number, number] }
 
 /** metres to the edge above and below that mean "no edge near" */
 const FAR = 60;

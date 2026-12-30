@@ -149,7 +149,7 @@ const windowIn = (s: Shape, o: Opening): void => {
   // A deep reveal buries the glass in the house. Leave 18 mm of air
   // at the back and let the steel sections project over the sill.
   const trim: Paint = { scan: 'metal-flaking', tint: o.frame, wet: .8, grime: .7 }, z = o.z || -.022;
-  s.pane({ at: [o.x, o.y, z + .01], wide: o.w, tall: o.h, room: o.room, lit: o.lit, colour: o.colour });
+  s.pane({ at: [o.x, o.y, z + .01], wide: o.w, tall: o.h, room: o.room, lit: o.lit, colour: o.colour, who: o.who });
   if (o.grille) {
     const bars = Math.ceil(o.w / .145), y = o.y + Math.min(o.h * .72, .96);
     for (let i = 1; i < bars; i++) {
@@ -162,8 +162,6 @@ const windowIn = (s: Shape, o: Opening): void => {
         s.tube([[x, rail, .069], [x, rail, .077]], .011, IRON, 6, true);
     }
   }
-  // head and shoulders, dark against the room
-  if (o.who !== undefined) { const dark: Paint = { scan: 'plain', tint: [.03, .025, .022] }, x = o.x + .25 + (o.w - .5) * o.who, h = Math.min(.95, o.h * .8), Z = z + .02; s.quad([x - .24, o.y, Z], [x + .24, o.y, Z], [x + .17, o.y + h * .62, Z], [x - .17, o.y + h * .62, Z], dark); s.tube([[x, o.y + h * .6, Z], [x, o.y + h, Z]], .085, dark, 7, true); }
   const m = o.x + o.w * .5; s.box([m - .03, o.y, z + .01], [m + .03, o.y + o.h, z + .06], trim, { skip: 'yYz' }); s.box([o.x, o.y + o.h * .66, z + .01], [o.x + o.w, o.y + o.h * .66 + .05, z + .055], trim, { skip: 'xXz' });
 };
 /** how far behind its front a shop reaches back (m) */ const SHOP = 1.6;

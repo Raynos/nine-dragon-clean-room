@@ -2,6 +2,8 @@
 // box behind the pane, so the room shifts as you walk past. Its back wall is one of eight painted rooms or six painted
 // shops, its side walls are that picture again, mirrored and darker, and floor and ceiling carry on from its edge. All panes of a place are one mesh.
 import * as THREE from 'three/webgpu';
+import { hash2 } from '../../core/rng';
+import { resident } from './resident';
 import { twin } from '../one-text';
 import { Fn, attribute, cameraPosition, clamp, dot, exp, float, floor, fract, hash, luminance, max, min, mix, normalize, normalWorldGeometry, positionWorld, sin, smoothstep, step, texture, uv, vec2, vec3 } from '../tsl';
 import { grad } from './grad';
@@ -9,6 +11,7 @@ import type { Pane } from './shape';
 import type { Weather } from '../scans/material';
 import { pictureAt } from '../pictures';
 import roomsUrl from '../painted/rooms.ktx2?url';
+import neighboursUrl from '../painted/neighbours.ktx2?url';
 import shopsUrl from '../painted/shops.ktx2?url';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -19,39 +22,57 @@ export const ROOMS = { kitchen: 0, living: 1, workshop: 2, bedroom: 3, noodles: 
 /** added to `room` of a home: close by a net curtain hangs in its window. (Not in others: the temple's windows over the market are looked through from the title) */
 export const NETTED = 16;
 
-export async function roomPictures(): Promise<{ rooms: THREE.Texture; shops: THREE.Texture }> {
-  const [rooms, shops] = await Promise.all([pictureAt(roomsUrl), pictureAt(shopsUrl)]);
+interface Pictures { rooms: THREE.Texture; shops: THREE.Texture; neighbours?: THREE.Texture }
+
+export async function roomPictures(): Promise<Pictures> {
+  const [rooms, shops, neighbours] = await Promise.all([pictureAt(roomsUrl), pictureAt(shopsUrl), pictureAt(neighboursUrl)]);
   for (const t of [rooms, shops]) { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; }
   rooms.name = 'Painted • rooms'; shops.name = 'Painted • shops';
-  return { rooms, shops };
+  // If decoding failed, don't put a rectangle of the fallback colour behind a window.
+  if (!(neighbours as THREE.CompressedTexture).isCompressedTexture) {
+    neighbours.dispose();
+    return { rooms, shops };
+  }
+  neighbours.name = 'The neighbours';
+  neighbours.colorSpace = THREE.NoColorSpace;
+  return { rooms, shops, neighbours };
 }
 
 export function paneMesh(panes: readonly Pane[]): THREE.BufferGeometry {
   const n = panes.length, p = new Float32Array(n * 12), normal = new Float32Array(n * 12), t = new Float32Array(n * 8), data = new Float32Array(n * 16), tint = new Float32Array(n * 12), index: number[] = [];
+  const homes = new Uint8Array(n * 16);
   panes.forEach((q, i) => {
+    // Don't identify a flat by the brightness of its lamps. Every
+    // dark window would have the same curtains and the same stains.
+    const [x,y,z] = q.at.map((m) => Math.round(m * 100));
+    const seed = hash2(x, z, y) * 0x1000000;
+    const home = [seed & 255, Math.round(255 * (q.who ?? 0)), (seed >> 8) & 255, seed >> 16];
     const [r, u] = [q.right, q.up], out = [r[1] * u[2] - r[2] * u[1], r[2] * u[0] - r[0] * u[2], r[0] * u[1] - r[1] * u[0]];
     [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([a, b], k) => {
       for (let c = 0; c < 3; c++) { p[i * 12 + k * 3 + c] = q.at[c] + r[c] * a * q.wide + u[c] * b * q.tall; normal[i * 12 + k * 3 + c] = out[c]; tint[i * 12 + k * 3 + c] = (q.colour ?? [1, 1, 1])[c]; }
+      homes.set(home, i * 16 + k * 4);
       t.set([a, b], i * 8 + k * 2); data.set([q.wide, q.tall, q.room, q.lit], i * 16 + k * 4);
     });
     index.push(i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3);
   });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(normal, 3)); g.setAttribute('uv', new THREE.BufferAttribute(t, 2));
+  g.setAttribute('aHome', new THREE.BufferAttribute(homes, 4, true));
   g.setAttribute('aPane', new THREE.BufferAttribute(data, 4)); g.setAttribute('aTint', new THREE.BufferAttribute(tint, 3)); g.setIndex(index);
   return g;
 }
 
 /** `day`, by day alone: the sky a pane mirrors, for the way it looks (read inside an Fn) */
-export function paneMaterial(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise: THREE.Texture, sky: Weather, day?: (way: N) => N): THREE.MeshStandardNodeMaterial {
+export function paneMaterial(pictures: Pictures, noise: THREE.Texture, sky: Weather, day?: (way: N) => N): THREE.MeshStandardNodeMaterial {
   return day ? glazed(pictures, noise, sky, day) : twin([paneMaterial, pictures, noise, sky], () => glazed(pictures, noise, sky));
 }
-function glazed(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise: THREE.Texture, sky: Weather, day?: (way: N) => N): THREE.MeshStandardNodeMaterial {
+function glazed(pictures: Pictures, noise: THREE.Texture, sky: Weather, day?: (way: N) => N): THREE.MeshStandardNodeMaterial {
   const mat = new THREE.MeshStandardNodeMaterial();
   mat.name = 'Panes';
   const pane: N = attribute('aPane', 'vec4'), tint: N = attribute('aTint', 'vec3'), at: N = uv(), W: N = pane.x, H: N = pane.y, code: N = floor(pane.z.add(.5)), /* 16 and more: a home that wants a net curtain close by (NETTED) */ netted: N = step(15.5, code), which: N = code.sub(netted.mul(16)), shop: N = step(7.5, which);
   const n: N = normalWorldGeometry, across: N = normalize(vec3(n.z, 0, n.x.negate()).add(vec3(1e-5, 0, 0))), eye: N = normalize(positionWorld.sub(cameraPosition));
-  const seed: N = fract(pane.w.mul(97.31)), h1: N = hash(seed.mul(9173).add(1)), h2: N = hash(seed.mul(5501).add(2)), h3: N = hash(seed.mul(3307).add(3));
+  const home: N = attribute('aHome', 'vec4');
+  const seed: N = mix(home.x, fract(pane.w.mul(97.31)), step(.0001, pane.w)), h1: N = hash(seed.mul(9173).add(1)), h2: N = hash(seed.mul(5501).add(2)), h3: N = hash(seed.mul(3307).add(3));
   // the room behind: a little wider and taller than the pane, 2.2 to 3.4 m deep (a shop 2.6)
   const dir: N = vec3(dot(eye, across), eye.y, max(dot(eye, n).negate(), .03)), from: N = vec3(at.x.mul(W), at.y.mul(H), 0);
   const spare: N = mix(h1.mul(.5).add(.35), float(.12), shop), deep: N = mix(h2.mul(1.2).add(2.2), float(2.4), shop), under: N = mix(float(.75), float(.1), shop), over: N = mix(float(.45), float(.25), shop);
@@ -74,7 +95,8 @@ function glazed(pictures: { rooms: THREE.Texture; shops: THREE.Texture }, noise:
   const cloth: N = drawn.mul(smoothstep(edge, edge.add(.015), x).oneMinus()), folds: N = sin(x.mul(W).mul(41).add(sin(at.y.mul(4)).mul(1.4))).mul(.25).add(.72);
   const dye: N = mix(vec3(.62, .4, .2), mix(vec3(.5, .16, .1), vec3(.28, .4, .36), step(.6, h1)), step(.45, h2));
   const blind: N = step(3.5, kind).mul(shop.oneMinus()).mul(step(h1.mul(.7).add(.1), at.y)), slat: N = smoothstep(.12, .3, fract(at.y.mul(H).mul(16)));
-  let seen: N = mix(room, dye.mul(folds).mul(.5), cloth);
+  const inside = pictures.neighbours ? resident(pictures.neighbours, room, home, from, dir, hit.z, W, sky.seconds ?? float(0)) : room;
+  let seen: N = mix(inside, dye.mul(folds).mul(.5), cloth);
   seen = mix(seen, vec3(.5, .4, .26).mul(slat).mul(.5), blind);
   // (nobody stands before a home and looks into a room that is only a picture: from some 13 m on a net curtain takes over, thin at first and whole at 9. What is behind it still moves a little)
   const net: N = netted.mul(smoothstep(13, 9, positionWorld.sub(cameraPosition).length())).mul(shop.oneMinus()).mul(max(cloth, blind).oneMinus()), weave: N = sin(at.x.mul(W).mul(29).add(sin(at.y.mul(3)).mul(1.1))).mul(.16).add(.84);
