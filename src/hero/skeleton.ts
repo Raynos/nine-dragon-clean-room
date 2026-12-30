@@ -143,9 +143,12 @@ export function buildRig(p: BodyParams, sole = 0, fullFingers = true): Rig {
     localPos.push(restPos[i].clone().sub(restPos[par]).applyQuaternion(pi));
     localQ.push(pi.multiply(restQ[i]));
   }
-  const finger = (side: Side, f: number, kk: number) => {
-    if (fullFingers) return id[FINGERS[f] + side + (kk + 1)];
-    return id[(f === 0 ? 'th' : 'mi') + side + (Math.min(kk, 1) + 1)];
+  // The bends are contiguous from each thumb. Address them directly during
+  // every pose. The mitt shares two bends between the four long fingers.
+  const left = id.thL1, right = id.thR1;
+  const finger = (side: Side, f: number, k: number) => {
+    const first = side === 'L' ? left : right;
+    return fullFingers ? first + f * 3 + k : first + (f === 0 ? 0 : 2) + Math.min(k, 1);
   };
   return { names, id, parent, restPos, restQ, localPos, localQ, m, fullFingers, finger };
 }

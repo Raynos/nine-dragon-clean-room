@@ -9,6 +9,15 @@ import { resolveParams, TIERS } from '../../src/hero/params';
 import { buildRig, fingerRest, HAND } from '../../src/hero/skeleton';
 import { M } from '../../src/metrics';
 
+it.each([true, false])('binds each bend to the named bone in both hands (full fingers %s)', (full) => {
+  const rig = buildRig(resolveParams({}, 5), .02, full);
+  const digits = full ? ['th', 'ix', 'mi', 'ri', 'pi'] : ['th', 'mi', 'mi', 'mi', 'mi'];
+  for (const side of ['L', 'R'] as const) for (let f = 0; f < 5; f++) for (let k = 0; k < 3; k++) {
+    const joint = full ? k + 1 : Math.min(2, k + 1);
+    expect(rig.names[rig.finger(side, f, k)]).toBe(digits[f] + side + joint);
+  }
+});
+
 /** Centre of the soft tissue of a fingertip after the live pose. */
 function pad(actor: Hero, side: 'L' | 'R', f: number) {
   const rig = actor.rig, scale = rig.m.hand / .189, wrist = rig.id['hand' + side];
