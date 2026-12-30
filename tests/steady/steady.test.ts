@@ -6,6 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { SpringCamera } from '../../src/actors/camera';
 import { pushAt, STEADY, SteadyLens } from '../../src/actors/steady';
+import { box, rig } from '../bot';
 import { climb, fall, fight, FIGHT_IDS, still, TALL, talk, TIGHT, WIDE } from './runs';
 import { Watch } from './watch';
 
@@ -43,6 +44,26 @@ describe.each(SCREENS)('the lens never starts, turns back or stops in one pictur
 });
 
 describe('the rule sees what is broken', () => {
+  // The running chop used to pass through him, making the bot turn
+  // through a wall on lane seed 3. Recreate that turn directly so both
+  // broken lenses must meet a real wall regardless of how a fight ends.
+  async function wallTurn(): Promise<Watch> {
+    const { phys } = await rig([box(.95, 53, 0, .2, 3, 14)]);
+    const cam = new SpringCamera(phys), w = new Watch(cam);
+    const feet = { x: 0, y: 50.03, z: 0 };
+    for (let i = 0; i < 120; i++) {
+      if (i >= 50 && i < 55) cam.turn(-.16, 0);
+      cam.update(1 / 60, feet, TALL);
+      w.see(1 / 60, cam.hub, 'turn beside the wall', phys);
+    }
+    return w;
+  }
+  it('the wall turn really crosses solid masonry and brings the lens back without losing him', async () => {
+    const w = await wallTurn();
+    expect(w.through).toBeGreaterThan(3);
+    expect(w.cam.behind).toBe(false);
+    expect(wrong(w, 60)).toEqual([]);
+  });
   /** the camera as it was: there at once, wherever it is wanted */
   async function without(run: () => Promise<Watch>): Promise<Watch> {
     const lens = SteadyLens.prototype as unknown as { step: unknown; put(...a: unknown[]): void }, cam = SpringCamera.prototype as unknown as { foresee: unknown }, was = [lens.step, cam.foresee];
@@ -59,12 +80,12 @@ describe('the rule sees what is broken', () => {
       step.apply(this, a); const pivot = a[5] as { x: number; y: number; z: number }, k = (a[8] as (p: unknown) => number)(this.eye);
       if (k < 1) { this.hurried = true; for (const c of ['x', 'y', 'z'] as const) this.eye[c] = pivot[c] + (this.eye[c] - pivot[c]) * k; }
     };
-    try { expect(wrong(await fight('lane', TALL, 60, 3), 60).join()).toMatch(/so far that it is a cut/); } finally { lens.step = step; }
+    try { expect(wrong(await wallTurn(), 60).join()).toMatch(/so far that it is a cut/); } finally { lens.step = step; }
   }, 60_000);
   it('a wall that is not cut away', async () => {
     const cam = SpringCamera.prototype as unknown as { cutAway(f: unknown): void }, cut = cam.cutAway;
     cam.cutAway = function (this: SpringCamera, f: unknown) { cut.call(this, f); this.near = 0.1; };
-    try { expect(wrong(await fight('lane', TALL, 60, 3), 60).join()).toMatch(/he is behind a wall/); } finally { cam.cutAway = cut; }
+    try { expect(wrong(await wallTurn(), 60).join()).toMatch(/he is behind a wall/); } finally { cam.cutAway = cut; }
   }, 60_000);
 });
 

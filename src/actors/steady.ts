@@ -46,6 +46,8 @@ export class SteadyLens {
   private readonly seen: Vec = { x: 0, y: 0, z: 0 };
   private yv = 0; private pv = 0;
   private readonly want: Vec = { x: 0, y: 0, z: 0 };
+  private readonly wallRate: Vec = { x: 0, y: 0, z: 0 };
+  private sliding = false;
   private readonly feet: Vec = { x: 0, y: 0, z: 0 };
   private readonly hub: Vec = { x: 0, y: 0, z: 0 };
   private wantYaw = 0; private wantPitch = 0;
@@ -77,11 +79,27 @@ export class SteadyLens {
     const n = Math.max(1, Math.ceil(dt * 60 - 1e-6)), h = dt / n, { v, eye, want } = this, old = { ...eye }, was = this.seen;
     // how fast he goes, and how fast what it wants goes round him: it goes with both, and does not trail behind
     const f = { x: (feet.x - this.feet.x) / dt, y: (feet.y - this.feet.y) / dt, z: (feet.z - this.feet.z) / dt };
-    const g = { x: (to.x - want.x) / dt - f.x, y: (to.y - want.y) / dt - f.y, z: (to.z - want.z) / dt - f.z }, fast = Math.hypot(g.x, g.y, g.z), k = fast > STEADY.gain[0] ? STEADY.gain[0] / fast : 1;
     const yr = clamp(angDiff(this.wantYaw, yaw) / dt, -6, 6), pr = clamp((pitch - this.wantPitch) / dt, -4, 4);
     // (a wall is coming, and it is farther out than it may be; once in a hurry it is so until it is there and at rest, or it would run past and come back)
     const stop = Math.hypot(to.x - pivot.x, to.y - pivot.y, to.z - pivot.z), over = Math.hypot(eye.x - pivot.x, eye.y - pivot.y, eye.z - pivot.z) - stop;
     const hurry = this.hurried = (wall && over > 0.25) || (had && (over > 0.05 || Math.hypot(v.x - f.x, v.y - f.y, v.z - f.z) > 3)), push = STEADY.push * (hurry ? STEADY.hurry : 1);
+    // When the shot rises over a fight the shoulder rises independently
+    // of his feet. Bound the wall pull relative to that moving shoulder.
+    // During a fast drop, including the lens still braking on landing,
+    // it has to follow the body directly.
+    const falling = Math.min(f.y, v.y) < -STEADY.gain[1];
+    if (hurry && !falling) f.y = (hub.y - this.hub.y) / dt;
+    const g = { x: (to.x - want.x) / dt - f.x, y: (to.y - want.y) / dt - f.y, z: (to.z - want.z) / dt - f.z };
+    // A sweep grazing trim may alternate between two nearby contact
+    // points. Average the two velocities, keeping position and thumb live.
+    const brush = wall && !falling && Math.hypot(g.x, g.y, g.z) * dt < STEADY.brush;
+    if (brush) for (const a of ['x', 'y', 'z'] as const) {
+      const rate = g[a];
+      if (this.sliding) g[a] = (rate + this.wallRate[a]) * .5;
+      this.wallRate[a] = rate;
+    }
+    this.sliding = brush;
+    const fast = Math.hypot(g.x, g.y, g.z), k = fast > STEADY.gain[0] ? STEADY.gain[0] / fast : 1;
     const gain = hurry ? Math.min(STEADY.gain[0], STEADY.reel / dt) : clamp(STEADY.gain[0] - 0.5 * Math.hypot(f.x, f.y, f.z), STEADY.gain[1], STEADY.gain[0]);
     for (let i = 1; i <= n; i++) {
       const u = i / n, ex = want.x + (to.x - want.x) * u - eye.x, ey = want.y + (to.y - want.y) * u - eye.y, ez = want.z + (to.z - want.z) * u - eye.z;
@@ -133,6 +151,7 @@ export class SteadyLens {
   /** it looks just so, from now */
   face(yaw: number, pitch: number): void { this.yaw = this.wantYaw = yaw; this.pitch = this.wantPitch = pitch; this.yv = this.pv = 0; }
   private put(to: Vec, yaw: number, pitch: number, feet: Vec, hub: Vec): void {
+    this.sliding = false;
     this.fresh = false; take(this.eye, to); take(this.want, to); take(this.feet, feet); take(this.hub, hub);
     this.yaw = this.wantYaw = yaw; this.pitch = this.wantPitch = pitch;
     take(this.seen, STILL);
