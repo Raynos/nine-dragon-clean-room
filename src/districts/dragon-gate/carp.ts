@@ -53,13 +53,14 @@ function lantern(sheet: THREE.Texture, burn: ReturnType<typeof uniform>): THREE.
 }
 
 export class Carp {
-  private readonly rig = new Flight();
+  private readonly rig: Flight;
   private readonly buffer = new THREE.InstancedInterleavedBuffer(new Float32Array(STRIDE * SCHOOL), STRIDE, 1);
   private readonly sheet: THREE.Texture;
   private readonly burn = uniform(1.61);
   readonly mesh: THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial>;
   readonly lamp = new THREE.Vector3();
-  constructor(phone: boolean) {
+  constructor(phone: boolean, from = 0) {
+    this.rig = new Flight(from);
     const geometry = paperBody(phone);
     const stream = this.buffer;
     stream.setUsage(THREE.DynamicDrawUsage);

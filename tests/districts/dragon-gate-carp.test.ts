@@ -3,6 +3,17 @@ import { Flight, LAP, SCHOOL } from '../../src/districts/dragon-gate/carp-flight
 import { WELL } from '../../src/districts/dragon-gate/plan';
 import { IN } from '../../src/districts/dragon-gate/opening';
 
+it('surfaces the leader during the title glide, with the rest still climbing', () => {
+  const walk = new Flight(-2.34);
+  expect(walk.rig(0).at.y).toBeLessThan(250);
+  for (let i = 0; i < 140; i++) walk.move(1 / 60);
+  const fish = walk.rig(0);
+  expect(fish.at.y).toBeGreaterThan(252);
+  expect(fish.at.x).toBeLessThan(-2.8);
+  expect(fish.along.x).toBeLessThan(-.8);
+  expect(walk.rig(1).at.y).toBeLessThan(251);
+});
+
 it('sends a common school up from below the galleries on a continuous route', () => {
   const f = new Flight();
   expect(SCHOOL).toBe(9);

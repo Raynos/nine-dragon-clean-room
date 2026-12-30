@@ -49,8 +49,7 @@ export class Flight {
   private readonly fore = new Vector3();
   private readonly aft = new Vector3();
   private readonly bend = new Vector3();
-  private time = 0;
-  constructor() { this.pose(0); }
+  constructor(private time = 0) { this.pose(time); }
   rig(index: number): Rig { return this.fish[index]!; }
 
   /** Sample the chord and curvature of the route over the length of each

@@ -46,7 +46,9 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
   // the dragon that goes round the square (dragon.ts), with a light in its pearl and one in its middle
   const first = drawn.lamps?.length ?? 0, lamps: NonNullable<Looks['lamps']> = [...drawn.lamps ?? [], ...dragon.lights.map(({ x, y, z }, i) => ({ at: [x, y, z] as const, colour: [1, .5, .2] as const, power: i ? 22 : 18, reach: i ? 9 : 7, kind: 'lamp' as const }))];
   const net = new MarketNet(), square = new SquareDay(dragon);
-  const school = new Carp(phone), pilot = lamps.length;
+  // Let the leader come up from the gallery through the title's glide
+  // into the player's lens. The lower walk sees the rest of the school.
+  const school = new Carp(phone, -2.34), pilot = lamps.length;
   let hero: (() => Vec) | undefined;
   return { ...drawn, lamps: [...lamps, { at: [-3, 252, 110], colour: [1, .245, .065], power: 41, reach: 10, kind: 'lamp' }],
     ground: { ...drawn.ground, softs: marketNets() },
