@@ -14,6 +14,7 @@ export const RECORDED: Partial<Record<SfxId, readonly [take: string, lift: numbe
   blade_air: ['sword-swing', 1], blade_cut: ['sword-hit', -1.5], blade_clash: ['sword-clash', -1],
   'cabin-seal': ['door-steel', .3],
   'lantern-paper': ['lantern-paper', 0],
+  'wet-snap': ['wet-snap', 1],
   'sky-burst': ['sky-burst', 1.5], 'sky-spark': ['sky-spark', 2.6],
   'umbrella-strain': ['umbrella-strain', 3.5],
   duel_breath: ['one-duel_breath', 3], duel_touch: ['one-duel_touch', 4], duel_roll: ['one-duel_roll', 3], duel_point: ['one-duel_point', 4],
@@ -38,6 +39,7 @@ export class Recorded {
     // Give the passing sleeves the climb from the lower rail to load.
     if (id === 'lantern-catch') {
       this.fetch('lantern-paper');
+      this.fetch('wet-snap');
       this.fetch('sky-burst');
       this.fetch('sky-spark');
     }

@@ -35,6 +35,14 @@ it('has three separate paper takes for the two levels and a fallback in the effe
   expect(RECIPES[id].ref).toBeGreaterThan(4);
 });
 
+it('puts the wet snaps in the well on their own voice with a cold-cache fallback', () => {
+  const id = 'wet-snap';
+  expect(SFX_IDS).toContain(id);
+  expect(new Set(takes('effects', RECORDED[id]?.[0] ?? '')).size).toBe(3);
+  expect(RECIPES[id].ref).toBeGreaterThan(4);
+  expect(RECIPES[id].fn).toBeTypeOf('function');
+});
+
 it('the catch sounds once and the fastenings release along the actual balconies, independent of frame cadence', () => {
   for (const fps of [24, 60, 90]) {
     const events: { id: string; at: Vec }[] = [];

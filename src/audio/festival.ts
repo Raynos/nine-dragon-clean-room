@@ -5,6 +5,11 @@ import { thump } from './synth';
 // Short-lived, spatial sound sources. The little metal escapement is
 // at the viewer. Each rattle and rustle belongs to its own moving bank.
 export const festival = {
+  'wet-snap': { g: .69, sp: 2.1, ref: 6.7, fn: s => {
+    s.noise({ dur: .24, a: .062, f: 1132, f2: 433, peak: .18, q: .76, type: 'bandpass' });
+    thump(s, .067, 175, 72, .122, .42);
+    s.noise({ t: .102, dur: .073, peak: .22, f: 1840, q: 1.5, type: 'bandpass' });
+  } },
   'sky-climb': { g: .53, sp: 1.12, ref: 26, fn: s => {
     thump(s, .004, 136, 66, .23, .46);
     s.noise({ t: .021, dur: .87, a: .104, f: 576, f2: 3328, peak: .147, q: 1.55, type: 'bandpass' });
