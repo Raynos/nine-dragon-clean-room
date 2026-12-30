@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite --config vite.pages.config.ts",
-    "build": "tsc --noEmit && node tools/site.mjs dist-site",
+    "build": "tsc --noEmit && node tools/site.mjs dist-site --playable",
+    "preview": "vite preview --outDir dist-site --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "site": "node tools/site.mjs dist-site",
+    "site": "node tools/site.mjs dist-site --playable",
     "next": "vite --config vite.pages.config.ts",
     "next:build": "vite build --config vite.pages.config.ts"
   },

@@ -10,6 +10,7 @@ import { basename, join, resolve } from 'node:path';
 import { deflateRawSync, gunzipSync, gzipSync } from 'node:zlib';
 import { isDeepStrictEqual } from 'node:util';
 import { packCity, packedName, unpackCity } from '../src/page/city-pack.ts';
+import { cityAsset } from './city-asset.ts';
 
 const out = process.argv[2];
 if (!out) throw new Error('usage: node tools/films.mjs <folder>');
@@ -28,10 +29,11 @@ async function fetched(film) {
 }
 const folder = resolve(import.meta.dirname, '../project/looks');
 const looks = readdirSync(folder).filter((name) => name.endsWith('.json')).map((name) => JSON.parse(readFileSync(join(folder, name), 'utf8')));
-const city = JSON.parse(readFileSync(resolve(import.meta.dirname, '../pages/city/now.json'), 'utf8')).file;
+const now = JSON.parse(readFileSync(resolve(import.meta.dirname, '../pages/city/now.json'), 'utf8')), city = now.file;
+const local = process.argv.includes('--playable');
 mkdirSync(out, { recursive: true });
-for (const film of new Set([...(process.argv.includes('--city') ? [] : looks.flatMap((look) => look.film ?? [])), city])) {
-  const bytes = await fetched(film);
+for (const film of new Set([...(local || process.argv.includes('--city') ? [] : looks.flatMap((look) => look.film ?? [])), city])) {
+  const bytes = local ? await cityAsset(now, resolve(import.meta.dirname, '../.vite/films'), fetched) : await fetched(film);
   writeFileSync(join(out, basename(film)), bytes);
   console.log(`${basename(film)}: ${(bytes.length / 1e6).toFixed(1)} MB`);
 }

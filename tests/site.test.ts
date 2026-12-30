@@ -1,12 +1,32 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { createHash } from 'node:crypto';
 import { afterAll, expect, test } from 'vitest';
 import { atTheRoot, publishGame } from '../tools/front-door';
+import { cityAsset } from '../tools/city-asset';
 import { findPages } from '../vite.pages.config';
 
 const work = mkdtempSync(join(tmpdir(), 'site-'));
 afterAll(() => rmSync(work, { recursive: true }));
+
+test('a playable package reuses exactly the current city and replaces a bad cache before packing', async () => {
+  const cache = join(work, 'cache'), blob = Buffer.from('city contents');
+  const hash = createHash('sha256').update(blob).digest('hex').slice(0, 8);
+  const name = `0011aabb-${hash}.city.gz`, release = { city: '0011aabb', bytes: blob.length, file: 'https://example.org/' + name };
+  let reads = 0;
+  const get = async (url: string) => { expect(url).toBe(release.file); reads++; return blob; };
+  expect(await cityAsset(release, cache, get)).toEqual(blob);
+  expect(await cityAsset(release, cache, get)).toEqual(blob);
+  expect(reads).toBe(1);
+  writeFileSync(join(cache, name), Buffer.alloc(blob.length));
+  expect(await cityAsset(release, cache, get)).toEqual(blob);
+  expect(reads).toBe(2);
+  expect(readFileSync(join(cache, name))).toEqual(blob);
+  writeFileSync(join(cache, name), 'short');
+  await expect(cityAsset(release, cache, async () => Buffer.alloc(blob.length))).rejects.toThrow(name);
+  expect(readFileSync(join(cache, name), 'utf8')).toBe('short');
+});
 
 test('a page is any folder with an index.html, at its own path', () => {
   const pages = join(work, 'pages');

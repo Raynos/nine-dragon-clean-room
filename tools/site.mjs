@@ -3,6 +3,7 @@
 //   next/         hashed assets, game data and films
 //
 //   node tools/site.mjs <out dir>          .github/workflows/pages.yml runs it on every push to main
+//   node tools/site.mjs <out dir> --playable    local release with the city, without the review films
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -29,3 +30,6 @@ run(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'build', '--
   '--outDir', join(out, 'next'), '--logLevel', 'warn']);
 
 publishGame(out);
+if (process.argv.includes('--playable')) {
+  run(process.execPath, [join(root, 'tools/films.mjs'), join(out, 'next/films'), '--playable']);
+}
