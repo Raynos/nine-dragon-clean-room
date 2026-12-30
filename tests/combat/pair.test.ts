@@ -129,3 +129,35 @@ it.each([-1, 1])('a reserve at shoulder %i stays clear of a sword cut while chan
   expect(f.waits).toBe(true);
   expect(r.of('hit')).toHaveLength(0);
 });
+
+it('a downed opponent stays put as an incoming sword arm clears him', async () => {
+  const r = await ring({ level: 3 }), [f] = r.face(['cleaver_boy'], .34);
+  f.grounded = true;
+  f.st = 'down';
+  f.stT = 0;
+  const { x, z } = f.pos;
+  r.hand.tap('attack');
+  r.tick();
+  expect(f.st).toBe('down');
+  expect(Math.hypot(f.pos.x - x, f.pos.z - z)).toBeLessThan(.002);
+});
+
+it('a guard can close over the fallen man during the follow-through of a finisher', async () => {
+  const r = await ring({ level: 3 }), [f] = r.face(['cleaver_boy'], 1.95);
+  r.run(.1);
+  f.turnedAside(true);
+  f.turnedAside(true);
+  r.run(.05);
+  r.hand.tap('attack');
+  r.run(1.05);
+  expect(f.alive).toBe(false);
+  expect(r.fighter.paired).toBe(f);
+  const next = r.fight.spawn('cleaver_boy', 3, { ...f.pos, x: f.pos.x + .57 });
+  next.wake();
+  next.grounded = true;
+  next.hold(1);
+  next.vel.x = -2;
+  const before = next.pos.x;
+  r.tick();
+  expect(next.pos.x).toBeLessThan(before - .02);
+});

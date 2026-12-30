@@ -1332,6 +1332,9 @@ export class Foe {
     }
     const { hero, fighter } = this.fight;
     if (fighter.act) {
+      // Only a man on his feet can plant one and turn away. A hit
+      // reaction already has its own impulse, as does a body going down.
+      if (this.st !== 'fight' && this.st !== 'attack') return;
       // A reserve walking along the roof has no target plate yet, but
       // still occupies the lane while the active pair change places.
       const reserve = this.waits && this.line && !this.line.held && this.st === 'fight';
@@ -1339,7 +1342,9 @@ export class Foe {
       const pair = fighter.paired;
       // A dash, dodge or cut meant to pass through still does. A guard
       // rushing a planted sword arm has to stop short or pass to one side.
-      if (pair && pair !== this) this.passBy(hero.pos, pair.pos);
+      // The shared mark outlasts the actual blow. Once the victim is
+      // down the next guard can step over him during the follow-through.
+      if (pair?.alive && pair !== this) this.passBy(hero.pos, pair.pos);
       else if (!fighter.act.move.through && this.act?.a.strike !== 'dash' && hero.st === 'move' && hero.grounded) this.passBy(hero.pos);
     } else if (this.act?.a.strike !== 'dash' && hero.st === 'move') apart(hero.pos, M.bodyRadius + 0.1, 3);
   }
