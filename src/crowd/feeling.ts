@@ -68,6 +68,10 @@ export class Feeling {
       f.jaw = (pose === 'stares' ? .09 : .28) + .07 * breath;
     } else if (pose === 'flees' || pose === 'grips' || pose === 'shields' || job === 'duck') {
       f.browDown = .64; f.frown = .48; f.squint = .39; f.press = .38;
+    } else if (pose === 'waits') {
+      f.browSad = .21 + .09 * breath;
+      f.frown = .13; f.press = .26 + .17 * breath;
+      f.squint = .17 + .1 * (1 - breath);
     } else if (pose === 'laughs') {
       const laugh = lift(t, 4.6, 0, .3, 3.5, 4);
       f.smile = .23 + .59 * laugh; f.squint = .13 + .44 * laugh;

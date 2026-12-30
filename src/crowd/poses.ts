@@ -8,7 +8,7 @@ import { inspect, offerTime } from './offer';
 
 /** proud: the cage, the chin up and the eyes on what goes on at the side. over: far across a counter for the thing at the back. leads, led: a woman's left hand and a child's right.
  * pole: two baskets on a shoulder pole. tells, hears: two who talk as they walk, she on his right. eat: at a table, sitting. bowl: the same, standing. umbrella: over the head, in the right hand. fan: the left hand on the hip. behind: the hands clasped behind the back. shades: a hand over the eyes. points: at something on the counter. listen and talk: two who have stopped */
-export type Pose = /** turns a mandarin towards a buyer */ 'offers' | /** sweeps the ground before the feet from side to side (thing `broom`) */ 'sweeps' | /** a cigarette in the right hand: to the mouth now and then, the head goes back a little after it (thing `smoke`) */ 'smokes' | /** walks behind a loaded cart (things.ts), both hands on its bar */ 'cart' | /** puts a paper on a wall 0.65 m ahead: holds it with the left, strokes it flat with the right, twice, and looks whether it stays */ 'pastes' | /** laughs: throws the head back, a hand on the belly, and bends over it */ 'laughs' | /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
+export type Pose = /** seated in a clinic */ 'waits' | /** turns a mandarin towards a buyer */ 'offers' | /** sweeps the ground before the feet from side to side (thing `broom`) */ 'sweeps' | /** a cigarette in the right hand: to the mouth now and then, the head goes back a little after it (thing `smoke`) */ 'smokes' | /** walks behind a loaded cart (things.ts), both hands on its bar */ 'cart' | /** puts a paper on a wall 0.65 m ahead: holds it with the left, strokes it flat with the right, twice, and looks whether it stays */ 'pastes' | /** laughs: throws the head back, a hand on the belly, and bends over it */ 'laughs' | /** both hands on a long iron that points down before him: pushes it out and draws it back (thing `rod`) */ 'rakes' | /** in a quarrel: leans in, one hand on the hip, and tells it to the other's face with a finger */ 'scolds' | /** throws up both hands: who would believe it */ 'flings' | /** as 'scolds', with the left hand, under an umbrella */ 'scolds under' | /** sits and talks: leans on the knees, tells it with a hand, sits back and hears */ 'chats' | /** a sack on the right shoulder, standing or walking */ 'sack' | /** calls out what is on the stall */ 'calls' | /** a price: so many fingers, no, that is the last word */ 'haggles' | /** one hand on the small of an old back, the other for the balance */ 'old' | 'push' | 'cage' | 'crate' | 'pot' | 'wash' | 'eat' | 'bowl' | 'umbrella' | 'talk' | 'listen' | 'phone' | 'up' | 'bag' | 'fold' | 'pockets' | 'rain' | 'strap' | 'proud' | 'over' | 'leads' | 'led' | 'pole' | 'tells' | 'hears' | 'child runs' | 'fan' | 'hip' | 'behind' | 'shades' | 'points' | 'pressed' | 'winds' | 'startled' | 'gasps' | 'stares' | 'grips' | 'shields' | 'flees' | 'plays' | 'sill' | 'cup' | 'rail';
 
 const _r = new Quaternion(), _w = new Quaternion(), _p = new Vector3(), _b = new Vector3(), X = new Vector3(1, 0, 0), Y = new Vector3(0, 1, 0), Z = new Vector3(0, 0, 1);
 /** turns one bone, and all that hangs on it: over 0 is down and forward, and to their left */
@@ -93,7 +93,7 @@ function roll(d: Doll, bone: string, by: number): void {
 }
 /** Whoever stands has their weight on one leg, and now and then changes it; between the two they stand on both for a moment. Before carry().
  * Some poses have a stance of their own */
-const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'wash', 'push', 'over', 'points', 'pressed', 'winds', 'startled', 'grips', 'shields', 'plays', 'sill', 'chats', 'sack', 'scolds', 'flings', 'scolds under', 'rakes', 'laughs', 'pastes', 'sweeps', 'smokes']);
+const STANDS: ReadonlySet<Pose> = new Set<Pose>(['pot', 'listen', 'up', 'fold', 'eat', 'waits', 'wash', 'push', 'over', 'points', 'pressed', 'winds', 'startled', 'grips', 'shields', 'plays', 'sill', 'chats', 'sack', 'scolds', 'flings', 'scolds under', 'rakes', 'laughs', 'pastes', 'sweeps', 'smokes']);
 export function stance(d: Doll, habit: number, t: number, pose: Pose | Bend | null): void {
   if (typeof pose === 'function' || (pose && STANDS.has(pose))) return;
   const w = Math.max(-1, Math.min(1, 2.6 * Math.sin(t * (0.19 + 0.1 * habit) + habit * 40))), much = 0.7 + 0.45 * ((habit * 5.1) % 1);
@@ -106,7 +106,7 @@ export function carry(d: Doll, habit: number, t: number, pose: Pose | Bend | nul
   const shut = 0.5 + 0.3 * ((habit * 9.1) % 1);
   for (const k of ['L', 'R'] as const) { for (const [f, j, by] of [[2, 0, shut], [2, 1, shut * 1.5], [0, 0, 0.4], [0, 1, 0.3]] as const) d.q[d.rig.finger(k, f, j)].multiply(_r.setFromAxisAngle(X, -by)); d.q[d.rig.finger(k, 0, 0)].multiply(_r.setFromAxisAngle(Z, k === 'L' ? 0.36 : -0.36)); }
   if (pose === 'up') return;
-  const side = habit < 0.5 ? 1 : -1, much = 0.4 + 0.6 * ((habit * 7.3) % 1), heavy = pose === 'bag' ? -1.6 : pose === 'umbrella' ? 0.6 : side, sits = pose === 'eat' || pose === 'plays' || pose === 'chats';
+  const side = habit < 0.5 ? 1 : -1, much = 0.4 + 0.6 * ((habit * 7.3) % 1), heavy = pose === 'bag' ? -1.6 : pose === 'umbrella' ? 0.6 : side, sits = pose === 'eat' || pose === 'plays' || pose === 'chats' || pose === 'waits';
   if (!sits) { roll(d, 'spine', 0.035 * heavy * much); tip(d, 'chest', 0.035 + 0.06 * ((habit * 3.7) % 1)); d.solve(); }
   roll(d, 'clavL', -0.11 * heavy * much - 0.09); roll(d, 'clavR', -0.11 * heavy * much + 0.09); d.solve();
   // (a look aside lasts a second or two, and no two people's come together)
@@ -161,6 +161,16 @@ export function reels(much: () => number, seed = 0): Bend {
     d.solve();
   };
 }
+/** Rest on the thigh just short of the kneecap, fingers falling over
+ * the edge. Follow the leg, whatever the height of this bench. */
+function onKnee(d: Doll, side: 'L' | 'R', slide: number): void {
+  const { id, m } = d.rig, knee = d.wp[id['shin' + side]], hip = d.wp[id['thigh' + side]];
+  const sign = side === 'L' ? 1 : -1, at = .78 + .066 * slide;
+  const x = hip.x + at * (knee.x - hip.x), z = hip.z + at * (knee.z - hip.z);
+  hand(d, side, x + sign * .008, hip.y + at * (knee.y - hip.y) + .097 * m.H / 1.7, z, .52, .5);
+  openHand(d, side, basis(_p.set(-sign * .17, -.085, 1), _b.set(.18 * sign, 1, 0), _w), 1.35);
+}
+
 /** bends a solved doll. `t`: seconds of their own */
 export function bend(d: Doll, pose: Pose, t: number, habit = 0): void {
   const { rig } = d, s = Math.sin, tall = (rig.m.H + rig.m.sole) / 1.7;
@@ -194,6 +204,16 @@ export function bend(d: Doll, pose: Pose, t: number, habit = 0): void {
       hand(d, 'L', (.151 + .035 * ask) * tall, (.95 + .161 * ask) * tall, (.18 + .134 * ask) * tall, .84);
       openHand(d, 'L', basis(_p.set(-.6 + .31 * ask, -.62 + .58 * ask, .72), _b.set(.8, -.27 - .5 * ask, 0), _w), 1.5);
       inspect(d, 1 - lift(u, 1, .154, .206, .755, .829));
+      return;
+    }
+    case 'waits': {
+      const shift = lift(t, 7.1 + habit, .27, .44, .56, .8);
+      tip(d, 'spine', .13 + .052 * shift); d.solve();
+      tip(d, 'chest', .079 + .014 * s(1.7 * t)); d.solve();
+      tip(d, 'neck', .16 - .19 * shift); d.solve();
+      tip(d, 'head', -.05 * shift, .07 * s(.54 * t)); d.solve();
+      onKnee(d, 'L', .3 * shift);
+      onKnee(d, 'R', shift);
       return;
     }
     case 'eat': case 'bowl': {
