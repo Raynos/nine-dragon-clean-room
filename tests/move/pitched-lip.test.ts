@@ -8,6 +8,22 @@ const slant = (run = 1.2) => panelStop({
   wide: 3, run, drop: run * .35, depth: .09, floor: 'wood',
 });
 
+it('keeps the same grip as he approaches a thin roof instead of pulling through its underside', async () => {
+  const { phys } = await yard([floor(0), slant()]);
+  try {
+    for (const far of [.11, .24, .4, .58]) for (const yaw of [-.45, 0, .45]) {
+      const p = { x: 0, y: .6, z: -4 + far };
+      const lip = findLip(phys, p, Math.sin(yaw), -Math.cos(yaw), .45, 2.2, .55);
+      const info = JSON.stringify([far, yaw, lip?.x, lip?.y, lip?.z]);
+      expect(lip?.z, info).toBeCloseTo(-4, 1);
+      expect(lip!.y, info).toBeCloseTo(2.49, 1);
+      expect(lip!.x, info).toBeCloseTo(far * Math.tan(yaw), 1);
+      expect(lip!.stand, info).toBeTruthy();
+    }
+    expect(findLip(phys, { x: 0, y: .3, z: -4.28 }, 0, -1, .45, 2.65, .55)).toBeNull();
+  } finally { phys.world.free(); }
+});
+
 it('allows the step up the pitch behind the fingers, only on the same slope with room overhead', async () => {
   for (const [where, pieces] of [
     ['open', [slant()]],

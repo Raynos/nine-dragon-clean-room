@@ -67,6 +67,27 @@ it('a late short jump under the canvas cannot hang from the air above the fruit 
   } finally { place.phys.world.free(); }
 });
 
+it('a slightly higher jump reaches the crossbar and clears it from the outside', async () => {
+  const place = await yard([floor(FLOOR, 10, -15, 120), ...stops()]);
+  const h = new Hands(place, { x: -10.3, y: FLOOR + .03, z: 119.93 });
+  try {
+    h.stick(-1, 0);
+    for (let j = 0; j < 55 && h.hero.pos.x > -12.61; j++) h.tick();
+    h.pad.press('jump');
+    let pushed = false;
+    for (let j = 0; j < 45; j++) {
+      if (j === 3) h.pad.release('jump');
+      h.tick();
+      if (h.hero.st !== 'mantle') continue;
+      pushed = true;
+      expect(h.hero.lip!.x).toBeCloseTo(-13.3, 1);
+      if (h.hero.pos.y < h.hero.lip!.y) expect(h.hero.pos.x).toBeGreaterThan(-13);
+    }
+    expect(pushed).toBe(true);
+    expect(h.hero.pos.y - FLOOR).toBeGreaterThan(2.52);
+  } finally { place.phys.world.free(); }
+});
+
 const path = `.vite/films/${now.file.split('/').pop()!}`;
 it.skipIf(!existsSync(path))('the old floating slab is gone, the counter and the walkway still work, and the canopy takes a grip', async () => {
   const file = JSON.parse(gunzipSync(readFileSync(path)).toString()) as Packed;

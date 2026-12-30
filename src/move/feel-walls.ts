@@ -53,15 +53,26 @@ export function findLip(phys: Physics, feet: Vec, dx: number, dz: number, lo: nu
     // the top of it must be flat enough to hold: straight down on it, a hand in
     const top = phys.cast(hit.witness1.x + dx * 0.03, y + 0.15, hit.witness1.z + dz * 0.03, 0, -1, 0, 0.3);
     if (!top || top.t < 1e-3 || top.ny < 0.8) continue;
-    const lipY = y + 0.15 - top.t;
-    // the face under it
-    const face = phys.cast(feet.x, lipY - 0.04, feet.z, dx, 0, dz, d + 0.4);
+    let lipY = y + 0.15 - top.t;
+    // Follow an uphill pitch just below its surface. A level ray can
+    // miss the hem and find a grip deep inside the cloth instead.
+    const pitch = -(top.nx * dx + top.nz * dz) / top.ny;
+    const rise = pitch > .06 && top.collider.handle === hit.collider.handle ? pitch : 0;
+    const start = rise ? lipY + ((hit.witness1.x + dx * .03 - feet.x) * top.nx +
+      (hit.witness1.z + dz * .03 - feet.z) * top.nz) / top.ny : lipY;
+    const scale = rise ? Math.sqrt(1 + rise * rise) : 1;
+    const face = phys.cast(feet.x, start - 0.04, feet.z, dx / scale, rise / scale, dz / scale, (d + 0.4) * scale);
     let nx = -dx, nz = -dz, x: number, z: number;
     if (face && face.t > 1e-3 && Math.abs(face.ny) < 0.5) {
       const l = Math.hypot(face.nx, face.nz);
       nx = face.nx / l; nz = face.nz / l;
       if (nx * dx + nz * dz > -0.42) continue;
-      x = feet.x + dx * face.t; z = feet.z + dz * face.t;
+      const far = face.t / scale;
+      x = feet.x + dx * far; z = feet.z + dz * far;
+      if (rise && face.collider.handle === top.collider.handle) {
+        lipY = start + rise * far;
+        if (lipY < feet.y + lo) continue;
+      }
     } else {
       // (no face, because he is under the thing and not in front of it: the top of a thin floor over his head is no lip)
       const head = feet.y + 2 * BODY_C;
