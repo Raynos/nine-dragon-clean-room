@@ -58,7 +58,7 @@ import { Again, didNotCome } from './again';
 import { Entering, bodiesFor } from './entering';
 import { Facades } from '../../look/towers/facades';
 import { inTurns } from '../../draw/shade-turns';
-import { Stale } from './stale';
+import { reachesMap, Stale } from './stale';
 import { lidsFor, type Lid } from './lid';
 import { talkShown } from '../../game/talk-view';
 import { Indoors, SPARE } from './indoors';
@@ -285,7 +285,7 @@ export class Dress {
   private covers(q: In): void {
     // Lamps are listed before any of these walls are shown. Redraw the sun
     // here, including the later moment when the new fronts replace the old.
-    this.stale.now();
+    if (reachesMap(this.air?.hours?.sun?.shadow, q.card)) this.stale.now();
     const put = q.cover?.now();
     q.cover = undefined;
     if (q.facades && !q.facades.ready()) {
@@ -394,7 +394,8 @@ export class Dress {
   private *going({ card, looks, group, body, own, lives, nets, entering }: In): Generator<undefined, true> {
     this.all.set(card.id, 'comes'); if (entering) this.city.unready(card); if (nets) yield* this.city.game()?.hero.catches.dropping(card.id) ?? [];
     if (lives && lives !== 'comes') { this.city.game()?.extras.delete(lives); lives.stop(); yield; }
-    if (!this.ended) (yield* this.city.hiding(card, false))(); /* (in the same picture) */ forgets(this.city.renderer, group); this.city.scene.remove(group); this.stale.now(); yield;
+    if (!this.ended) (yield* this.city.hiding(card, false))(); /* (in the same picture) */ forgets(this.city.renderer, group); this.city.scene.remove(group);
+    if (reachesMap(this.air?.hours?.sun?.shadow, card)) this.stale.now(); yield;
     /* (only now, when no picture has it any more: it gives shapes back whose corners the page has given up (uploaded.ts). While they were still drawn, three sent them again, empty, and the chip threw the whole picture away) */ looks.end?.(); yield; this.undresses(looks); /* (its shapes were given up when they came in: whoever comes back has them drawn again) */ this.lets(card.id); const shapes: THREE.BufferGeometry[] = []; group.traverse((o) => { const g = (o as THREE.Mesh).geometry; if (g) shapes.push(g); }); yield; for (const g of shapes) { g.dispose(); yield; } for (const o of own) { o.dispose(); yield; } if (body) { yield* body.removing(); yield; } this.all.delete(card.id); if (this.ended) return true; this.air.power.leaves(card.id); this.relit(); return true;
   }
   /** What of the city this district hides: it stands in the light's way no longer, or walls that nobody sees would shade its shops */

@@ -1,5 +1,20 @@
 // When the sun's shadow picture has to be drawn anew though he stands still. The light itself does it only when he has gone 8 m (HourLight.follow): what
 // comes or goes meanwhile, as after travel, would throw no shadow, and the evening sun would shine through new walls.
+import * as THREE from 'three/webgpu';
+import type { Box, Card } from './district';
+
+/** A street can load well beyond the last shadow map. Ask the sun, not the
+ *  player's lens. At dusk even distant towers can stand across its rays.
+ *  The next move of the sun or the map draws the whole city in range again. */
+export function reachesMap(shadow: THREE.LightShadow | undefined, card: Pick<Card, 'box' | 'covers' | 'gone'>): boolean {
+  if (!shadow?.map) return true;
+  const view = shadow.getFrustum(), box = new THREE.Box3();
+  const reaches = ({ min, max }: Box): boolean => {
+    box.min.set(min.x, min.y, min.z); box.max.set(max.x, max.y, max.z);
+    return view.intersectsBox(box.expandByScalar(2)); // room for overhanging eaves
+  };
+  return reaches(card.box) || !!card.covers?.some(reaches) || !!card.gone?.some(reaches);
+}
 
 /** cells of the city come one after another while he walks: for them it is drawn anew no more often than this (s): at every 0.4 s a lap of the Night Market drew it nearly as often for them as for his way, and whoever walks has a new one after 8 m anyway */
 const EVERY = 1.2;
