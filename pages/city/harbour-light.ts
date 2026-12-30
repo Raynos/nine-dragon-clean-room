@@ -10,6 +10,7 @@ import type { HourLight } from '../../src/look/light/hour-light';
 import type { Storm } from '../../src/look/light/storm';
 import { toSun, type RGB } from '../../src/look/light/hours';
 import { HOURS, SUNS, type Hour } from './hours';
+import { NightSky } from './night-sky';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type N = any;
@@ -34,6 +35,7 @@ const colour = (): N => common(new THREE.Color());
 const blend = (a: number, b: number, t: number) => a * (1 - t) + b * t;
 
 export class HarbourLight {
+  readonly sky = new NightSky();
   readonly way = common(new THREE.Vector3(0, 1, 0));
   readonly skyline = colour(); readonly under = colour(); readonly glow = colour();
   readonly lamps = common(0);
@@ -44,7 +46,7 @@ export class HarbourLight {
 
   /** The stand-alone city page has a fixed hour. */
   fixed(name: keyof typeof HOURS): void {
-    this.last = NaN;
+    this.sky.fixed(); this.last = NaN;
     this.way.value.set(...SUNS[name].dir);
     this.paint(HOURS[name], HOURS[name], 0, 0);
   }
@@ -69,11 +71,12 @@ export class HarbourLight {
     this.cloud.value = blend(blend(a.cloud, b.cloud, k), .88, wet);
   }
 
-  follow(sky: Pick<HourLight, 'clock' | 'hour'>, storm: Pick<Storm, 'now' | 'flash'>, dt: number): void {
+  follow(sky: Pick<HourLight, 'clock' | 'hour'>, storm: Pick<Storm, 'now' | 'flash'>, dt: number, date = 0): void {
     const { clock, hour } = sky, { rain, from, wind } = storm.now;
     const drift = this.drift.value;
     drift.x += Math.cos(from) * wind * dt / 1800;
     drift.y += Math.sin(from) * wind * dt / 1800;
+    this.sky.follow(clock, date, rain, dt);
     this.flash.value = storm.flash;
     if (this.last === clock && Math.abs(this.rain - rain) < .001) return;
     this.last = clock; this.rain = rain;
@@ -94,7 +97,7 @@ export class HarbourLight {
     const bank = (mx_noise_float(at.mul(vec2(.55, 1.3))) as N).add((mx_noise_float(at.mul(vec2(1.7, 3.4)).add(7)) as N).mul(.5)).mul(this.cloud).mul(.75).mul(smoothstep(0, .07, up)).add(1).max(.2);
     const strip = this.strip.mul(exp(up.mul(-19))).mul(to.mul(.75).add(.25)).mul(smoothstep(-.14, 0, d.y));
     const base = mix(this.zenith, this.skyline, low).add(strip).add(vec3(.54, .69, 1.12).mul(this.flash)).mul(bank);
-    const hills = headlands(base, this.under, this.skyline, d, eye, this.lamps, this.way);
+    const hills = headlands(base.add(this.sky.lights(d, bank)), this.under, this.skyline, d, eye, this.lamps, this.way);
     const sunset = this.glow.mul(pow(to, 6).mul(.55).add(pow(to, 90).mul(1.6))).mul(low.mul(.8).add(.2));
     return harbour(hills.add(sunset), eye, d, this.way, this.under, this.skyline, this.lamps, time);
   }

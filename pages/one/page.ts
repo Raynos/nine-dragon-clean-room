@@ -217,6 +217,7 @@ async function boot(): Promise<void> {
   const said: { cue?: string; sound?: string; beat: string }[] = []; let game: PlayedGame | null = null, playing: Playing | null = null, passer: number | null = null, /** what a free place has its own people say */ says: string | null = null;
   const told = {
     hour: () => visit.hour,
+    cityDate: () => visit.city.clock.day() + visit.city.clock.hour() / 24,
     /** gates and ways out that open after a mission ask this */ done, stood: () => (visit.spot.on === 'city' ? { ...visit.spot.at } : null), comes: () => shelf?.getItem('spot') ?? null,
     story: {
       mark: (name: string, option: string) => visit.quests.mark(mission.id, name, option), /* ('m7/forty': what he chose in an earlier mission) */ chose: (name: string) => { const [of, own] = name.includes('/') ? name.split('/') as [string, string] : [mission.id, name]; return visit.quests.chose(of, own); },

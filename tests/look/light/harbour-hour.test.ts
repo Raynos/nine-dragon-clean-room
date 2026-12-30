@@ -46,3 +46,28 @@ it('lets low cloud catch city light at night and mutes evening glare while the c
   at(18.5, 0, dusk);
   expect(dusk.glow.value.r).toBeCloseTo(glare);
 });
+
+it('lights the moon from the other side of the harbour and advances its phase with the saved date', () => {
+  const light = new HarbourLight(), sky = light.sky;
+  sky.follow(20, 0, 0, 0);
+  expect(sky.moon.value.length()).toBeCloseTo(1);
+  expect(sky.moon.value.x).toBeGreaterThan(.5);
+  expect(sky.visible.value).toBe(1);
+  const first = sky.moon.value.dot(sky.source.value);
+  expect(first).toBeLessThan(-.8);
+  sky.follow(20, 29.53059 / 2, 0, 0);
+  expect(sky.moon.value.dot(sky.source.value)).toBeGreaterThan(.8);
+  sky.follow(20, 0, 1.2, 0);
+  expect(sky.visible.value).toBe(0);
+});
+
+it('keeps the moon moving past midnight and reads the same date after loading a city', () => {
+  const a = new HarbourLight().sky, b = new HarbourLight().sky;
+  a.follow(23.999, .99996, 0, 1 / 30);
+  b.follow(.001, 1.00004, 0, 1 / 30);
+  expect(a.moon.value.distanceTo(b.moon.value)).toBeLessThan(.001);
+  const old = a.moon.value.clone();
+  a.follow(.001, 1.00004, 0, 1 / 30);
+  expect(a.moon.value.distanceTo(old)).toBeGreaterThan(0);
+  expect(a.moon.value.distanceTo(b.moon.value)).toBeLessThan(old.distanceTo(b.moon.value));
+});

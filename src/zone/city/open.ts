@@ -122,7 +122,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
         if (day.now !== sky.plain) day.set(sky.plain);
       }
       day.tide.value += dt;
-      day.horizon.follow(dress.air.hours, dress.air.storm, dt);
+      day.horizon.follow(dress.air.hours, dress.air.storm, dt, host.told.cityDate?.());
       trail.draw(camera.position, dt, day.dark?.ripples);
       if (game) shower.rim.follow(game.him, game.hero.vel);
       clothes.draw(dt, game?.hero.pos, dress.air.storm.now, shower.rim.radius > 0);
