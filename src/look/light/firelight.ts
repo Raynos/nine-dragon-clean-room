@@ -1,5 +1,5 @@
 // A point above the square has a much longer reach than the local lamps.
-// The six burst positions are known. Probe the static world before the
+// The burst positions are known. Probe the static world before the
 // festival and keep the distance to the first hit in each direction.
 import { DataTexture, LinearFilter, RedFormat, UnsignedByteType, Vector2, Vector4, type PerspectiveCamera } from 'three/webgpu';
 import { Fn, If, abs, atan, dot, exp, float, getViewPosition, length, max, min, mix, screenUV, smoothstep, step, texture, uniform, vec2, vec3, vec4 } from 'three/tsl';
@@ -15,7 +15,7 @@ interface Flash extends Vec {
 interface Walls {
   cast(x: number, y: number, z: number, dx: number, dy: number, dz: number, far: number, filter: number): { t: number } | null;
 }
-const SIDE = 32, AREA = SIDE*SIDE, BANKS = 6;
+const SIDE = 32, AREA = SIDE*SIDE, BANKS = 7;
 export const RANGE = 196;
 const fields = new WeakMap<object, Firelight>();
 const ways = new Float32Array(AREA*3);
@@ -77,7 +77,7 @@ export class Firelight {
           const v = (ray % AREA)*3, b = bursts[Math.floor(ray/AREA)]!;
           const hit = world.cast(b.x, b.y, b.z, ways[v]!, ways[v+1]!, ways[v+2]!, RANGE, G_WORLD);
           // Give the close rail and the distant viaduct different
-          // precision while keeping all six maps in six kilobytes.
+          // precision while keeping each map in one kilobyte.
           this.depth[ray] = hit ? Math.round(255*Math.sqrt(hit.t/RANGE)) : 255;
         }
         if (start < stop && stop % AREA === 0) this.map.needsUpdate = true;

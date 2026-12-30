@@ -54,7 +54,17 @@ it.each([true,false])('sends two answering swallows across the west roofs withou
     sky.advance(1/24,eye,(call,p) => { if (call==='break') reports.push(p.x); });
     if (g.drawRange.count>g.index!.count) throw Error('particle overflow');
   }
-  expect(reports).toEqual([-38,-50,-32]);
+  expect(reports).toEqual([-38,-50,-48]);
   expect(sky.flow.live).toBe(false);
+  const silver = sky.flow.shells[4]!;
+  expect(sky.flow.sites).toContain(silver);
+  expect(silver).toMatchObject({ x: -48, y: 281, z: 106 });
+  sky.flow.both();
+  sky.flow.advance(4.79, eye);
+  expect(silver.power).toBeGreaterThan(0);
+  sky.flow.salute('return');
+  expect(silver.power).toBe(0);
+  expect(sky.flow.shells[4]!.x).toBe(-32);
+  expect(sky.flow.shells).toHaveLength(6);
   sky.dispose();
 });

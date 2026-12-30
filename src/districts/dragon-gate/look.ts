@@ -105,7 +105,7 @@ export const load = async ({ phone, at }: Pick<Asked, 'phone' | 'at'> = { phone:
       let lifting = 0;
       rattle = p => game.sound('lantern-bamboo', p);
       shake = p => game.sound('wet-snap', p);
-      const fire = field = fromSky(game.scene, sky.flow.shells, game.fight.phys);
+      const fire = field = fromSky(game.scene, sky.flow.sites, game.fight.phys);
       seeThrough(game.scene, sky.mesh.material, sky.smoke.mesh.material);
       const source = spill = new ClothLight(game.scene, game.fight.phys);
       const festival = sounds = new Festival((id, at) => game.sound(id, at));

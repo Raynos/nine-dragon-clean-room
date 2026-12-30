@@ -191,6 +191,9 @@ export class Flower {
 
 export class FireSky {
   readonly shells: Flower[];
+  /** All possible sources for the precomputed shadow map. The silver
+   * shell uses a different roof when it follows the two swallows. */
+  readonly sites: readonly Flower[];
   gentle = false;
   constructor(phone: boolean) {
     // The second arc begins as the courier clears the roof a second time.
@@ -202,9 +205,17 @@ export class FireSky {
       new Flower(-32, 272, 82, 13, SILVER, 1.03, .8, phone),
       new Flower(-50, 275, 112, 19, GOLD, 1.68, 1.13, phone),
     ];
+    this.sites = [...this.shells, new Flower(-48, 281, 106, 13, SILVER, 4.71, .8, phone)];
+  }
+  private silver(site: 4 | 6): void {
+    const old = this.shells[4]!;
+    old.age = Infinity;
+    old.power = old.radius = 0;
+    this.shells[4] = this.sites[site]!;
   }
   get live(): boolean { return this.shells.some(b => b.live); }
   salute(bank: 'rise' | 'return'): void {
+    if (bank === 'return') this.silver(4);
     const i = bank === 'rise' ? 0 : 3;
     for (let j = i; j < i + 3; j++) this.shells[j]!.start();
   }
@@ -216,7 +227,8 @@ export class FireSky {
     const red = this.shells[2]!, jade = this.shells[5]!;
     red.start(3.24); red.pattern('red',roof,.35);
     jade.start(3.89); jade.pattern('jade',roof,-.41);
-    this.shells[4]!.start(4.71);
+    this.silver(6);
+    this.shells[4]!.start();
   }
   advance(dt: number, eye: Vec, hear?: Hear): void {
     if (dt > 0) for (const b of this.shells) b.update(dt, eye, hear, this.gentle);

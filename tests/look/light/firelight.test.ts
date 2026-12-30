@@ -4,6 +4,15 @@ import { Firelight, fromSky, RANGE } from '../../../src/look/light/firelight';
 
 const shell = (x: number) => ({ x, y: 70, z: 20, tint: [1, .04, .1] as const, power: 0 });
 
+test('the extra silver shell over the awning gets its own occlusion field', () => {
+  const light = new Firelight(), sites = Array.from({ length: 7 }, (_, i) => shell(i));
+  sites[6]!.power = .41;
+  const show = light.listen(sites, { cast: () => null });
+  for (let i = 0; i < 112; i++) show.draw();
+  expect(light.at.toArray()).toEqual([6, 70, 20, .41]);
+  show.end(); light.dispose();
+});
+
 test('the previous bank still lights the air as the next shell takes over', () => {
   const lamp = new Firelight(), a = shell(-10), b = shell(12), c = shell(30);
   const display = lamp.listen([a, b, c], { cast: () => null });
