@@ -1,0 +1,48 @@
+# Nine Dragon V3.1 — hour three independent review
+
+**Pinned main:** `6918843a7f12cf77fc128d400de2a045e9885719`. Exact packed city release 878defec SHA256 `7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c`. Later main may differ. No live GPU/movie capture, gameplay integration, collision changes, frame-time benchmark, or production-quality certification.
+
+## Scope and count
+
+27 independent reusable architectural model systems across five source-gated building cohorts (49 representative GLBs including deliberate close/phone variants), plus two separate zero-triangle renderer/material candidates. These counts do not relabel the 186,708 original window views, address instances, repeated modules, geometry files, shape tiers or material treatments as new models. Existing visual structure is remastered; no new skyline buildings. No proposed asset is proven installed or live.
+
+| Package | Distinct model systems | GLB representatives | Verified fit or renderer scope |
+|---|---:|---:|---|
+| Night Market group 1963 | 0 | 0 | Bounded render-identity patch on actual 68.3 m slab. 32 owner seed bytes changed; all other geometry, collision and default bytes intact. 417 original worker window footprints encoded in four analytical maps, not changed geometry. |
+| Drowned Market group 627 | 5 | 5 | 561 relief fits, 74 original housing pieces and 147 exact fronts of 93 actual lower arc target rows. 1,201 parts / +12,010 candidate triangles with original stock unchanged. 849 OBB +434 aperture/hung rejects held. |
+| White Wards group 4931 | 5 | 10 | Corrected post-undress addresses: 949 accepted /1,342 held; 163 existing houses and 1,349 original holes on passed fronts. Matching native worker cutaway retains all 3,458 stock triangles and 348 bars triangles, trial 6,048. Separate existing visible casing material treatment on 652 true addresses (zero triangles). |
+| Well / Tower Lift group 445 | 5 | 10 | 938 native row replacements from 929 unique original pieces; no window-owning piece remeshed. Existing 15,897 closed views intact. Selected boxes 11,256 →30,168 far triangles; near 49,080. |
+| Round Tower / group 4972 | 7 | 14 | Five structural families on 896 stock far rows, 888 distinct original addresses; two restored authored crown families (four candidate mounts). 10,752 stock selected →43,200 far candidate tris, incl 672 crown. All existing 8,148 aperture footprints retained; 8,067 closed views unchanged. |
+| New Tower group 2700 | 5 | 10 | 818 candidate segments of 223 exact original near-only architectural rows (5 families). 178 strict clear; 640 conditional where original nominal packed paint-mask crossings require continuity testing, 1,389 held because true source aperture intersects. 15,454 far vs 8,180 phone triangle candidates, not tested frame cost. |
+| **Total** | **27** | **49** | Heterogeneous uses are intentionally not summed. |
+
+## Independent checks and the corrected address defect
+
+- Reconstructed current native `unpackCity → undress → builtCity → hollows → cutRooms → standing roofs → Cells` from the verified 878defec packed asset and exact current source. There are **59,506 original** source pieces but **59,236 post-undress active** pieces; `BoxCol.piece` indexes the latter array. Found and held a White Wards earlier pre-undress index bug: original piece 33798 at y85.5 incorrectly associated native fragment at y331.038. Team fixed active ID mapping, matched row 282265 center (32.215,85.5,-135.759), corrected OBB self-exclusion and regenerated all fits/receipts/exports. All 184 rechecked native fragments now exact.
+- Independent exact stock row/cell/stable piece/center/dimensions verification checks Drowned 93/93, Well 938/938, Round 896/896, Night Market 2/2, White Wards 184/184 with zero mismatches. Also checked corrected White Wards casing native records and New Tower original near-only rows separately.
+- Direct source code investigation confirms all other package source mapping is post-undress, as is root current ray probe. The new-tower restoring existing drawn near-only forms is keyed by exact native row/cell/geometry because those original forms are ownerless; do not pretend they are source housing IDs.
+- Independent Drowned source fit recount checks 561 native front/seed addresses and 1,201 positive-volume relief part extents within the declared source front and 80 mm external depth. This supplements, does not rerun, its full native OBB/Passages collision-clearance proof. Well exact source row matches and all 1,061 window-owning piece IDs excluded, as documented. Round far receipt independently checks all 85,056 source-row vertices inside their exact oriented stock hull, positive index/triangle areas, 42,528 row triangles +672 crown triangles; original 8,148 apertures remain in source register. White Wards corrected 949 unique fit slots, 1,342 held, five designs, stock worker triangle-and-material keys independently subset of candidate keys.
+- The Night Market patch applies against exact current source with no fuzz. Independent preserved seed bytes verify 211/82→123, 16 byte changes per actual cell all at seed channel only. Pixel masks have disjoint RGBA channel occupancy and recorded widths/counts; no new geometry or apartment count inferred. The 327-cell and 654 default byte-identical native checks are the team's reproducible proof, not a live game render.
+
+## Visibility and photo scope
+
+Root's **current native nine fixed-camera** coarse sample trace gives group4931 185 weighted samples all blind-back, group2700 179.25 all homes, group1963 67, group445 9 mostly blind-back, group4972 4 blind-back Terrace, group627 zero qualifying first-hit broad far-wall samples. These are sampled stock geometry ray hits, not measured pixel coverage or live game visibility. The 4931 worker housing cutaway cannot establish distant improvement; visible casing material proxy is the pertinent long-view test. For 627, choose actual local source inspection, not fake stock game camera. For 445 and 4972, selected whole architectural modifications are scoped existing source forms; limited fixed-view evidence demands additional real viewpoints.
+
+All images visually inspected as offline model comparisons using actual current packed/worker source geometry and matched in-package lighting or CPU material proxies. They are **not gameplay or a shipped postprocessed screenshot**. New Tower comparison is re-aimed source Terrace lens: 640 nominal-paint-mask-crossing conditional segments represented, not cleared runtime. Its restored existing structural silhouette is the largest visible model improvement in this group. White Wards casing comparison covers actual first-hit blind-back structure, not separate hidden housing. Night Market comparison concerns seed identity, not new shape. Round distant crown is another high-value silhouette; Drowned and Well visual changes are more subtle.
+
+## Final binary, current-source, and native geometry results
+
+- **49/49** GLB containers decode correctly, with finite indexed triangle meshes and valid accessors, **49 distinct binary SHA-256s**, 3,190 triangles summed across representative preview files, zero repeated-index/degenerate triangles. Normalizing bounding extents and sorting triangle coordinates independently establishes **27/27 distinct far representative mesh geometries**. There is one intentionally shared normalized open-box topology among New Tower's five simplified phone carriers and light-slit far representation. It does not inflate the 27-design count.
+- **3,121 declared source-dependency hash checks** across six teams match the current Git tree exactly. This counts declarations, not 3,121 unique source paths. All **2,847** declared dependency instances present as working-tree files in the sparse checkout match exact Git blob bytes. No mismatched declared path. Packed city SHA checked independently.
+- Exact native reconstruction retained 17,881 group-scoped candidate/context rows incl New Tower ownerless drawn-near context. All **2,988** checked declared stable-piece or ownerless-drawn row/cell/geometry records match, including White Wards 652 visible casing records and New Tower 223 existing drawn-near-only structural rows. All 818 New Tower selected segments are contained by their corresponding original row envelope. Native New Tower combined mesh independently verifies 36,930 world-space vertices, 15,454 triangles, zero invalid/degenerate/inverted triangles, maximum original oriented box overrun approximately 0.000014 m from float precision; all five design families have strictly clear source candidates. The 640 conditional nominal-paint segments remain explicitly gated.
+- Renderer tests are not promoted. A same-current-build live WebGPU capture, actual camera residency/opaque masks, near/far replacement and reference lighting and measured draw/triangle/frame costs are still needed. Never globally enable all fitted geometry. Prior native stock lighting/shadow scheduling changed; use current same-build controls.
+
+`glb-independent.json`, `source-independent.json`, `native-row-independent.json`, `fit-independent.json` and executable read-only review scripts contain the independent receipts. To reproduce with a workspace holding these package directories, exact main checkout and release, run:
+```sh
+python verify_glbs.py /path/to/workspace
+python verify_source.py /path/to/workspace
+python recheck_fit.py /path/to/workspace
+CITY2_THREE_DIR=/path/to/three CITY2_RAPIER_FILE=/path/to/rapier.mjs \
+ node --experimental-transform-types recheck_native_rows.mjs \
+ /path/to/main-pinned /path/to/city.gz /path/to/workspace /tmp/native-row-independent.json
+```

@@ -1,0 +1,92 @@
+--- a/src/page/cells.ts
++++ b/src/page/cells.ts
+@@ -78,14 +78,16 @@
+ }
+ 
+ /** Which window a corner of a wall stands at: 0 at its left end, `many` at its right. A piece of a block that rooms are cut out of (`was`) counts along the whole of it, or every window on that house would change with the shop below */
+-function windowAt(b: BoxCol, side: 0 | 2, high: boolean, many: number): number {
+-  const { was: w } = b; if (!w) return high ? many : 0; const { x, y, z, w: q } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }, dx = b.x - w.x, dy = b.y - w.y, dz = b.z - w.z;
++function windowAt(b: BoxCol, side: 0 | 2, high: boolean, many: number, w = b.was): number {
++  if (!w) return high ? many : 0; const { x, y, z, w: q } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 }, dx = b.x - w.x, dy = b.y - w.y, dz = b.z - w.z;
+   const from = side ? dx * 2 * (x * z + q * y) + dy * 2 * (y * z - q * x) + dz * (1 - 2 * (x * x + y * y)) : dx * (1 - 2 * (y * y + z * z)) + dy * 2 * (x * y + q * z) + dz * 2 * (x * z - q * y), half = side ? w.hz : w.hx;
+   return Math.min(many, Math.max(0, Math.round(((from + (high ? 1 : -1) * (side ? b.hz : b.hx) + half) / (2 * half)) * many)));
+ }
+ 
+-/** boxes and land as one mesh about `at` */
+-export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 'paint'>>)[], land: TriCol | undefined, at: [number, number, number]): Mesh {
++/** Whole authored front identity from its exact worker archive; never a collider field. */
++type FrontIdentity = Readonly<Pick<BoxCol, 'x' | 'y' | 'z' | 'hx' | 'hy' | 'hz'> & { own: number }>;
++/** boxes and land as one mesh about `at`; `fronts` changes only painted side attributes */
++export function joinMesh(boxes: readonly (BoxCol & Partial<Pick<Solid, 'tone' | 'paint'>>)[], land: TriCol | undefined, at: [number, number, number], fronts?: ReadonlyMap<BoxCol, FrontIdentity>): Mesh {
+   const lv = land ? land.idx.length : 0, n = boxes.length * 24 + lv, pos = new Float32Array(n * 3), nrm = new Int8Array(n * 4), idx = new Uint32Array(boxes.length * 36 + lv);
+   const paint = boxes.some((b) => b.paint) ? new Uint8Array(n * 3) : undefined;
+   let v = 0, t = 0;
+@@ -93,13 +95,13 @@
+     const kind = b.paint?.as ?? Math.max(0, TONES.indexOf(b.tone ?? 'wall')), mid = b.was ?? b, own = (Math.abs(Math.round(mid.x * 7.3 + mid.y * 13.7 + mid.z * 5.9)) * 37) % 256, { x: qx, y: qy, z: qz, w: qw } = b.rot ?? { x: 0, y: 0, z: 0, w: 1 };
+     // (most stand upright and square: the same corners, without turning each one)
+     if (!b.rot && !b.hull) {
+-      const cx = b.x - at[0], cy = b.y - at[1], cz = b.z - at[2];
++      const cx = b.x - at[0], cy = b.y - at[1], cz = b.z - at[2], front = fronts?.get(b);
+       for (const { n: m, c } of FACES) {
+-        const side = m[0] ? 2 : 0, many = paint && b.paint ? (b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? mid.hz : mid.hx)) / b.paint.pitch))) : 1) : 0;
++        const side = m[0] ? 2 : 0, frame = m[1] ? undefined : front, span = frame ?? mid, many = paint && b.paint ? (b.paint.pitch ? Math.min(255, Math.max(1, Math.round((2 * (side ? span.hz : span.hx)) / b.paint.pitch))) : 1) : 0;
+         for (let i = 0; i < 4; i++) {
+           const p = c[i], o = (v + i) * 3, q = (v + i) * 4; pos[o] = cx + p[0] * b.hx; pos[o + 1] = cy + p[1] * b.hy; pos[o + 2] = cz + p[2] * b.hz;
+           nrm[q] = m[0] * 127; nrm[q + 1] = m[1] * 127; nrm[q + 2] = m[2] * 127; nrm[q + 3] = paint && b.paint ? kind + farEnd(m[1] ? 1 : 0, p[1], p[2]) : kind;
+-          if (paint && b.paint) { paint[o] = b.paint.tint; paint[o + 1] = b.was ? windowAt(b, side, p[side] > 0, many) : p[side] > 0 ? many : 0; paint[o + 2] = own; if (b.paint.board) [paint[o + 1], paint[o + 2]] = onBoard(m, p, b.hx, b.hy, b.hz, own); }
++          if (paint && b.paint) { paint[o] = b.paint.tint; paint[o + 1] = frame || b.was ? windowAt(b, side, p[side] > 0, many, frame ?? b.was) : p[side] > 0 ? many : 0; paint[o + 2] = frame?.own ?? own; if (b.paint.board) [paint[o + 1], paint[o + 2]] = onBoard(m, p, b.hx, b.hy, b.hz, own); }
+         }
+         idx[t++] = v; idx[t++] = v + 1; idx[t++] = v + 2; idx[t++] = v; idx[t++] = v + 2; idx[t++] = v + 3; v += 4;
+       }
+@@ -134,14 +136,41 @@
+   return { pos, nrm, idx, at, ...(paint ? { paint } : {}) };
+ }
+ 
++/** A deliberately bounded pilot based on worker archive 878defec row 6080 and original city
++ * piece id 18786 (array index 18603), group 1963. Source ID + complete surveyed size and paint
++ * must agree, then BOTH uncut-width cell fragments must agree. No fallback fuzzy gate, no
++ * horizontal fractional byte quantisation, no modification to BoxCol.was.
++ * Canonical seed is the exact archived worker value, not a float32 re-hash. */
++function marketFronts(geo: PlaceGeo, data: ReadonlyMap<CellId, CellData>): ReadonlyMap<BoxCol, FrontIdentity> {
++  const made = new Map<BoxCol, FrontIdentity>(), match = (b: BoxCol): boolean => {
++    const s = b as Solid;
++    return s.of === '1963' && s.piece === 18603 && !b.rot && !b.hull && !b.was && !b.room && !b.since && !s.near && !s.inside &&
++      s.paint?.as === 68 && s.paint.tint === 224 && s.paint.pitch === 2.9 &&
++      Math.abs(b.x + 162.6) < 1e-4 && Math.abs(b.z - 10.6) < 1e-4 &&
++      Math.abs(b.hx - 10.4) < 1e-4 && Math.abs(b.hz - 6.3) < 1e-4;
++  };
++  const source = geo.solids.filter(b => match(b) && Math.abs(b.y - 215.15) < 1e-4 && Math.abs(b.hy - 34.15) < 1e-4);
++  if (source.length !== 1) return made;
++  const frame: FrontIdentity = Object.freeze({ x: -162.6, y: 215.15, z: 10.6, hx: 10.4, hy: 34.15, hz: 6.3, own: 123 });
++  const candidates: BoxCol[] = [];
++  for (const [id, y, hy] of [['1,2,4', 186.5, 5.5], ['1,3,4', 220.65, 28.65]] as const) {
++    const exact = data.get(id)?.boxes.filter(b => match(b) && Math.abs(b.y - y) < 1e-4 && Math.abs(b.hy - hy) < 1e-4) ?? [];
++    if (exact.length !== 1) return made; candidates.push(exact[0]!);
++  }
++  for (const box of candidates) made.set(box, frame);
++  return made;
++}
++
+ /** every cell of a ground, what is solid in it now and its mesh when it is asked for */
+ export class Cells {
+   private readonly data: Map<CellId, CellData>;
++  private readonly fronts?: ReadonlyMap<BoxCol, FrontIdentity>;
+   private readonly by = new Map<string, Set<CellId>>();
+   /** `land`: its triangles by cell, when somebody cut them beforehand (src/zone/city/land.ts) */
+-  constructor(built: Pick<Built, 'geo' | 'land'>, land: ReadonlyMap<CellId, TriCol> | null = null) {
++  constructor(built: Pick<Built, 'geo' | 'land'>, land: ReadonlyMap<CellId, TriCol> | null = null, identityPilot = new URLSearchParams(globalThis.location?.search ?? '').get('marketFacadeIdentity') === '1') {
+     const geo: PlaceGeo = built.geo;
+     this.data = cutPlace(geo);
++    if (identityPilot) this.fronts = marketFronts(geo, this.data);
+     for (const [id, tris] of land ?? (built.land ? landByCell(built.land) : [])) { const c = this.data.get(id); this.data.set(id, { ...(c ?? { boxes: [], anchors: [], updrafts: [] }), tris }); }
+     for (const [id, c] of this.data) for (const b of c.boxes) for (const k of [b.of && `of ${b.of}`, b.room && `room ${b.room}`]) if (k) { const s = this.by.get(k); if (s) s.add(id); else this.by.set(k, new Set([id])); }
+   }
+@@ -155,7 +184,7 @@
+   /** `absent`: blocks to leave out of the picture (Physics.absent) */
+   make(id: CellId, absent?: (b: BoxCol) => boolean): PageCell {
+     const c = this.data.get(id)!, [i, j, k] = id.split(',').map(Number), s = M.cellSize, half = (Math.ceil(M.cubeSize / s) * s) / 2;
+-    const mesh = joinMesh(absent ? c.boxes.filter((b) => !absent(b)) : c.boxes, c.tris, [(i + 0.5) * s - half, (j + 0.5) * s, (k + 0.5) * s - half]);
++    const mesh = joinMesh(absent ? c.boxes.filter((b) => !absent(b)) : c.boxes, c.tris, [(i + 0.5) * s - half, (j + 0.5) * s, (k + 0.5) * s - half], this.fronts);
+     /* (only the outer ones reach a side, and their own is up to 6 m past it) */ if ([i, k].some((n) => n <= 0 || (n + 1) * s >= half * 2)) squeeze(mesh.pos, mesh.at); return { ...c, mesh };
+   }
+ }

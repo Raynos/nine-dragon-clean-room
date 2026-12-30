@@ -1,0 +1,4844 @@
+{
+  "pin": "6918843a7f12cf77fc128d400de2a045e9885719",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "scope": "Stock source-native broad-wall coarse first-hit only, original 48x30 nine fixed cameras, transparent/shader/story masks not rendered, discount Cube 0.25, drop potential district-cover samples and always-on Skyline covers, no retrace of covered samples. Direct stable source piece/group mapping from current native Cells, not assumed row index offset.",
+  "eligibleRows": 5690,
+  "eligibleFragments": 5747,
+  "rays": 12960,
+  "rawFirstHitRows": 490,
+  "rankedRows": 461,
+  "positiveOwnerGroups": 132,
+  "unmappedPositiveRows": 0,
+  "alwaysCoveredRows": [
+    257292,
+    257294,
+    257218
+  ],
+  "alwaysCoveredHitRows": [
+    257292,
+    257294,
+    257218
+  ],
+  "rankedGroups": [
+    {
+      "rank": 1,
+      "group": "4931",
+      "score": 185,
+      "positiveRows": 107,
+      "uniquePieces": 107,
+      "familyScores": {
+        "blind-back": 185
+      },
+      "familyPieces": {
+        "blind-back": 107
+      },
+      "cameraHits": {
+        "v3/title": 80,
+        "v3/canyon": 74,
+        "v3/terrace": 31
+      },
+      "registerHousingBlocks": 418,
+      "registerClosedViews": 18101,
+      "registerFaceAreaM2": 222106.33,
+      "registerCardCues": {
+        "unassigned": 206,
+        "ring-foot": 67,
+        "ring-below": 88,
+        "white-wards": 38,
+        "ring-above": 16,
+        "tower-bridge": 1,
+        "hum-street": 2
+      },
+      "exactRows": [
+        283178,
+        282995,
+        283176,
+        282628,
+        282811,
+        282812,
+        283177,
+        283123,
+        283151,
+        283332,
+        283711,
+        282423,
+        282433,
+        282980,
+        282993,
+        282994,
+        283552,
+        283726,
+        284104,
+        282839,
+        283499,
+        283137,
+        283318,
+        283696,
+        283138,
+        283319,
+        283697,
+        283150,
+        283331,
+        283698,
+        283525,
+        283893,
+        282618,
+        282797,
+        282810,
+        283163,
+        283164,
+        283346,
+        283553,
+        283554,
+        283724,
+        283739,
+        283740,
+        284092,
+        284103,
+        282451,
+        282646,
+        283399,
+        282769,
+        282939,
+        283306,
+        283682,
+        283864,
+        284050,
+        282770,
+        282954,
+        283511,
+        283878,
+        282771,
+        282955,
+        283512,
+        283879,
+        284065,
+        282782,
+        282967,
+        283524,
+        283880,
+        284066,
+        282188,
+        282783,
+        282968,
+        284077,
+        282410,
+        282411,
+        282422,
+        282617,
+        282798,
+        282981,
+        283152,
+        283333,
+        283347,
+        283359,
+        283360,
+        283361,
+        283526,
+        283539,
+        283540,
+        283712,
+        283725,
+        283894,
+        283906,
+        284090,
+        284091,
+        282923,
+        283106,
+        283022,
+        284782,
+        284354,
+        284569,
+        284796,
+        282752,
+        282935,
+        283107,
+        283290,
+        283666,
+        283023,
+        284797
+      ],
+      "exactPieces": [
+        "33721",
+        "33925",
+        "33926",
+        "33937",
+        "33938",
+        "33948",
+        "33966",
+        "34132",
+        "34133",
+        "34143",
+        "34161",
+        "34267",
+        "34284",
+        "34285",
+        "34286",
+        "34297",
+        "34298",
+        "34312",
+        "34313",
+        "34325",
+        "34326",
+        "34327",
+        "34354",
+        "34438",
+        "34450",
+        "34454",
+        "34469",
+        "34470",
+        "34482",
+        "34483",
+        "34495",
+        "34496",
+        "34508",
+        "34509",
+        "34510",
+        "34537",
+        "34538",
+        "34621",
+        "34622",
+        "34638",
+        "34652",
+        "34653",
+        "34665",
+        "34666",
+        "34667",
+        "34678",
+        "34679",
+        "34691",
+        "34692",
+        "34693",
+        "34805",
+        "34821",
+        "34833",
+        "34834",
+        "34846",
+        "34847",
+        "34848",
+        "34861",
+        "34862",
+        "34874",
+        "34875",
+        "34876",
+        "34905",
+        "35005",
+        "35017",
+        "35018",
+        "35030",
+        "35031",
+        "35032",
+        "35045",
+        "35046",
+        "35058",
+        "35059",
+        "35060",
+        "35172",
+        "35188",
+        "35202",
+        "35203",
+        "35204",
+        "35217",
+        "35218",
+        "35230",
+        "35231",
+        "35232",
+        "35245",
+        "35246",
+        "35370",
+        "35384",
+        "35385",
+        "35386",
+        "35399",
+        "35400",
+        "35412",
+        "35556",
+        "35571",
+        "35572",
+        "35583",
+        "35596",
+        "35597",
+        "35598",
+        "35609",
+        "35610",
+        "35851",
+        "36048",
+        "36234",
+        "36248",
+        "36249"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 2,
+      "group": "2700",
+      "score": 179.25,
+      "positiveRows": 88,
+      "uniquePieces": 88,
+      "familyScores": {
+        "homes": 179.25
+      },
+      "familyPieces": {
+        "homes": 88
+      },
+      "cameraHits": {
+        "v3/terrace": 170,
+        "v3/cube": 37
+      },
+      "registerHousingBlocks": 576,
+      "registerClosedViews": 11629,
+      "registerFaceAreaM2": 112075.85,
+      "registerCardCues": {
+        "unassigned": 530,
+        "new-tower": 24,
+        "hanging-galleries": 22
+      },
+      "exactRows": [
+        263368,
+        263372,
+        263373,
+        263375,
+        263376,
+        263377,
+        263388,
+        263389,
+        263349,
+        263354,
+        263355,
+        263358,
+        263359,
+        263369,
+        263370,
+        263386,
+        263387,
+        263353,
+        263371,
+        263374,
+        263313,
+        263319,
+        263332,
+        263334,
+        263339,
+        263341,
+        263351,
+        263357,
+        263390,
+        263392,
+        263393,
+        263320,
+        263333,
+        263335,
+        263336,
+        263338,
+        263340,
+        263350,
+        263352,
+        263356,
+        263367,
+        263385,
+        263391,
+        263312,
+        263314,
+        263321,
+        263330,
+        263337,
+        263348,
+        263394,
+        262372,
+        261420,
+        261422,
+        261424,
+        261426,
+        261427,
+        261429,
+        261431,
+        261448,
+        261450,
+        261452,
+        261470,
+        261472,
+        261473,
+        261475,
+        261477,
+        261479,
+        261481,
+        261499,
+        261501,
+        261503,
+        261505,
+        261506,
+        261508,
+        261510,
+        261512,
+        261514,
+        261532,
+        261551,
+        261553,
+        261555,
+        261557,
+        261558,
+        261560,
+        261562,
+        261582,
+        261584,
+        261586
+      ],
+      "exactPieces": [
+        "22723",
+        "22725",
+        "22727",
+        "22729",
+        "22730",
+        "22732",
+        "22734",
+        "22751",
+        "22753",
+        "22755",
+        "22773",
+        "22775",
+        "22776",
+        "22778",
+        "22780",
+        "22782",
+        "22784",
+        "22802",
+        "22804",
+        "22806",
+        "22808",
+        "22809",
+        "22811",
+        "22813",
+        "22815",
+        "22817",
+        "22835",
+        "22854",
+        "22856",
+        "22858",
+        "22860",
+        "22861",
+        "22863",
+        "22865",
+        "22885",
+        "22887",
+        "22889",
+        "23195",
+        "23555",
+        "23556",
+        "23557",
+        "23562",
+        "23563",
+        "23564",
+        "23573",
+        "23575",
+        "23576",
+        "23577",
+        "23578",
+        "23579",
+        "23580",
+        "23581",
+        "23582",
+        "23583",
+        "23584",
+        "23591",
+        "23592",
+        "23593",
+        "23594",
+        "23595",
+        "23596",
+        "23597",
+        "23598",
+        "23599",
+        "23600",
+        "23601",
+        "23602",
+        "23610",
+        "23611",
+        "23612",
+        "23613",
+        "23614",
+        "23615",
+        "23616",
+        "23617",
+        "23618",
+        "23619",
+        "23620",
+        "23628",
+        "23629",
+        "23630",
+        "23631",
+        "23632",
+        "23633",
+        "23634",
+        "23635",
+        "23636",
+        "23637"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 3,
+      "group": "1963",
+      "score": 67,
+      "positiveRows": 4,
+      "uniquePieces": 4,
+      "familyScores": {
+        "homes": 67
+      },
+      "familyPieces": {
+        "homes": 4
+      },
+      "cameraHits": {
+        "v3/market": 52,
+        "v3/flight": 4,
+        "v3/canyon": 10,
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 4,
+      "registerClosedViews": 801,
+      "registerFaceAreaM2": 9027.12,
+      "registerCardCues": {
+        "unassigned": 1,
+        "the-well-west": 1,
+        "kitchen-line": 2
+      },
+      "exactRows": [
+        256491,
+        256518,
+        256493,
+        256516
+      ],
+      "exactPieces": [
+        "18786",
+        "18788",
+        "18811",
+        "18813"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 4,
+      "group": "0",
+      "score": 52,
+      "positiveRows": 27,
+      "uniquePieces": 27,
+      "familyScores": {
+        "blind-back": 52
+      },
+      "familyPieces": {
+        "blind-back": 27
+      },
+      "cameraHits": {
+        "v3/title": 16,
+        "v3/canyon": 36
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 8185,
+      "registerFaceAreaM2": 172375.69,
+      "registerCardCues": {},
+      "exactRows": [
+        234984,
+        234986,
+        234927,
+        234928,
+        234985,
+        234925,
+        234939,
+        234941,
+        234942,
+        234961,
+        234962,
+        234963,
+        234964,
+        234968,
+        234972,
+        234982,
+        234983,
+        234906,
+        234919,
+        234920,
+        234946,
+        234947,
+        234949,
+        234950,
+        234960,
+        234969,
+        234971
+      ],
+      "exactPieces": [
+        "100",
+        "101",
+        "102",
+        "106",
+        "107",
+        "109",
+        "110",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "44",
+        "57",
+        "58",
+        "63",
+        "65",
+        "66",
+        "77",
+        "79",
+        "80",
+        "84",
+        "85",
+        "87",
+        "88",
+        "98",
+        "99"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 5,
+      "group": "2634",
+      "score": 29,
+      "positiveRows": 28,
+      "uniquePieces": 28,
+      "familyScores": {
+        "homes": 29
+      },
+      "familyPieces": {
+        "homes": 28
+      },
+      "cameraHits": {
+        "v3/canyon": 29
+      },
+      "registerHousingBlocks": 96,
+      "registerClosedViews": 867,
+      "registerFaceAreaM2": 16337.07,
+      "registerCardCues": {
+        "station-road-north": 96
+      },
+      "exactRows": [
+        260255,
+        260260,
+        260310,
+        260360,
+        260385,
+        260261,
+        260286,
+        260336,
+        260361,
+        260386,
+        260254,
+        260279,
+        260304,
+        260329,
+        260379,
+        260305,
+        260330,
+        260380,
+        260249,
+        260274,
+        260324,
+        260349,
+        260268,
+        260343,
+        260317,
+        260342,
+        260288,
+        260338
+      ],
+      "exactPieces": [
+        "21592",
+        "21597",
+        "21598",
+        "21603",
+        "21604",
+        "21611",
+        "21617",
+        "21622",
+        "21629",
+        "21631",
+        "21647",
+        "21648",
+        "21653",
+        "21660",
+        "21667",
+        "21672",
+        "21673",
+        "21679",
+        "21681",
+        "21685",
+        "21686",
+        "21692",
+        "21703",
+        "21704",
+        "21722",
+        "21723",
+        "21728",
+        "21729"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 6,
+      "group": "1966",
+      "score": 22,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "homes": 22
+      },
+      "familyPieces": {
+        "homes": 3
+      },
+      "cameraHits": {
+        "v3/terrace": 1,
+        "v3/market": 15,
+        "v3/flight": 6
+      },
+      "registerHousingBlocks": 3,
+      "registerClosedViews": 314,
+      "registerFaceAreaM2": 3201.6,
+      "registerCardCues": {
+        "kitchen-line": 2,
+        "unassigned": 1
+      },
+      "exactRows": [
+        256529,
+        256530,
+        256527
+      ],
+      "exactPieces": [
+        "18822",
+        "18824",
+        "18825"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 7,
+      "group": "2642",
+      "score": 22,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 22
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 4,
+        "v3/market": 15,
+        "v3/flight": 3
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 282,
+      "registerFaceAreaM2": 2887.74,
+      "registerCardCues": {
+        "west-market": 1
+      },
+      "exactRows": [
+        260582
+      ],
+      "exactPieces": [
+        "21879"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 8,
+      "group": "1443",
+      "score": 13,
+      "positiveRows": 9,
+      "uniquePieces": 9,
+      "familyScores": {
+        "blind-back": 13
+      },
+      "familyPieces": {
+        "blind-back": 9
+      },
+      "cameraHits": {
+        "v3/terrace": 4,
+        "v3/market": 4,
+        "v3/flight": 5
+      },
+      "registerHousingBlocks": 84,
+      "registerClosedViews": 586,
+      "registerFaceAreaM2": 11627.16,
+      "registerCardCues": {
+        "unassigned": 84
+      },
+      "exactRows": [
+        249299,
+        249265,
+        249565,
+        249425,
+        249562,
+        249520,
+        249381,
+        249517,
+        249403
+      ],
+      "exactPieces": [
+        "13221",
+        "13246",
+        "13292",
+        "13305",
+        "13318",
+        "13374",
+        "13377",
+        "13401",
+        "13404"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 9,
+      "group": "2649",
+      "score": 10,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 10
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 2,
+        "v3/terrace": 4,
+        "v3/flight": 4
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 255,
+      "registerFaceAreaM2": 2794.5,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260596
+      ],
+      "exactPieces": [
+        "21893"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 10,
+      "group": "2639",
+      "score": 10,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 10
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 2,
+        "v3/canyon": 5,
+        "v3/terrace": 1,
+        "v3/flight": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 212,
+      "registerFaceAreaM2": 2161.86,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260491
+      ],
+      "exactPieces": [
+        "21788"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 11,
+      "group": "445",
+      "score": 9.0,
+      "positiveRows": 8,
+      "uniquePieces": 8,
+      "familyScores": {
+        "blind-back": 8.0,
+        "homes": 1
+      },
+      "familyPieces": {
+        "blind-back": 7,
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/flight": 7,
+        "v3/canyon": 1,
+        "v3/cube": 4
+      },
+      "registerHousingBlocks": 312,
+      "registerClosedViews": 15897,
+      "registerFaceAreaM2": 216590.55,
+      "registerCardCues": {
+        "unassigned": 148,
+        "the-well": 125,
+        "tower-lift": 23,
+        "low-bridge": 16
+      },
+      "exactRows": [
+        281889,
+        281902,
+        281776,
+        281067,
+        279775,
+        280113,
+        279807,
+        279818
+      ],
+      "exactPieces": [
+        "31388",
+        "31420",
+        "31431",
+        "31717",
+        "32645",
+        "33336",
+        "33440",
+        "33453"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 12,
+      "group": "2287",
+      "score": 9,
+      "positiveRows": 8,
+      "uniquePieces": 8,
+      "familyScores": {
+        "blind-back": 9
+      },
+      "familyPieces": {
+        "blind-back": 8
+      },
+      "cameraHits": {
+        "v3/market": 2,
+        "v3/terrace": 4,
+        "v3/canyon": 2,
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 770,
+      "registerFaceAreaM2": 9842.83,
+      "registerCardCues": {},
+      "exactRows": [
+        257813,
+        257469,
+        257636,
+        257720,
+        257535,
+        257793,
+        257773,
+        257795
+      ],
+      "exactPieces": [
+        "19754",
+        "19784",
+        "19831",
+        "19870",
+        "19896",
+        "19907",
+        "19909",
+        "19918"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 13,
+      "group": "2653",
+      "score": 9,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 9
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 3,
+        "v3/flight": 6
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 192,
+      "registerFaceAreaM2": 2091.74,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260604
+      ],
+      "exactPieces": [
+        "21901"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 14,
+      "group": "2641",
+      "score": 9,
+      "positiveRows": 4,
+      "uniquePieces": 4,
+      "familyScores": {
+        "homes": 9
+      },
+      "familyPieces": {
+        "homes": 4
+      },
+      "cameraHits": {
+        "v3/market": 8,
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 12,
+      "registerClosedViews": 179,
+      "registerFaceAreaM2": 1872.67,
+      "registerCardCues": {
+        "unassigned": 5,
+        "kitchen-line-arm": 1,
+        "west-market": 6
+      },
+      "exactRows": [
+        260576,
+        260565,
+        260560,
+        260571
+      ],
+      "exactPieces": [
+        "21857",
+        "21862",
+        "21868",
+        "21873"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 15,
+      "group": "2637",
+      "score": 9,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 9
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 1,
+        "v3/terrace": 4,
+        "v3/flight": 4
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 134,
+      "registerFaceAreaM2": 1485.12,
+      "registerCardCues": {
+        "gold-street": 1
+      },
+      "exactRows": [
+        260487
+      ],
+      "exactPieces": [
+        "21784"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 16,
+      "group": "295",
+      "score": 7.25,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "blind-back": 7.25
+      },
+      "familyPieces": {
+        "blind-back": 3
+      },
+      "cameraHits": {
+        "v3/terrace": 4,
+        "v3/cube": 9,
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 807,
+      "registerFaceAreaM2": 8155.03,
+      "registerCardCues": {},
+      "exactRows": [
+        237736,
+        237735,
+        237734
+      ],
+      "exactPieces": [
+        "2923",
+        "2924",
+        "2925"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 17,
+      "group": "185",
+      "score": 7.25,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "blind-back": 7.25
+      },
+      "familyPieces": {
+        "blind-back": 3
+      },
+      "cameraHits": {
+        "v3/canyon": 4,
+        "v3/flight": 3,
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 272,
+      "registerFaceAreaM2": 2842.77,
+      "registerCardCues": {},
+      "exactRows": [
+        235579,
+        235580,
+        235578
+      ],
+      "exactPieces": [
+        "701",
+        "702",
+        "703"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 18,
+      "group": "5052",
+      "score": 7,
+      "positiveRows": 5,
+      "uniquePieces": 5,
+      "familyScores": {
+        "homes": 2,
+        "blind-back": 5
+      },
+      "familyPieces": {
+        "homes": 1,
+        "blind-back": 4
+      },
+      "cameraHits": {
+        "v3/market": 4,
+        "v3/terrace": 3
+      },
+      "registerHousingBlocks": 158,
+      "registerClosedViews": 1113,
+      "registerFaceAreaM2": 14589.46,
+      "registerCardCues": {
+        "foundry-stair": 42,
+        "the-arches": 54,
+        "rope-street": 62
+      },
+      "exactRows": [
+        302420,
+        301723,
+        301057,
+        301720,
+        301722
+      ],
+      "exactPieces": [
+        "47102",
+        "47381",
+        "47383",
+        "47384",
+        "47697"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 19,
+      "group": "2647",
+      "score": 7,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 7
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/market": 7
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 206,
+      "registerFaceAreaM2": 2161.86,
+      "registerCardCues": {
+        "porters-row": 1
+      },
+      "exactRows": [
+        260592
+      ],
+      "exactPieces": [
+        "21889"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 20,
+      "group": "2646",
+      "score": 7,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 7
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 3,
+        "v3/market": 4
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 190,
+      "registerFaceAreaM2": 2020.38,
+      "registerCardCues": {
+        "porters-row": 1
+      },
+      "exactRows": [
+        260590
+      ],
+      "exactPieces": [
+        "21887"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 21,
+      "group": "2093",
+      "score": 7,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 7
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 4,
+        "v3/terrace": 3
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 26,
+      "registerFaceAreaM2": 278.35,
+      "registerCardCues": {
+        "goodnight-bridge-east": 1
+      },
+      "exactRows": [
+        257177
+      ],
+      "exactPieces": [
+        "19476"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 22,
+      "group": "2651",
+      "score": 6.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 6.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 3,
+        "v3/cube": 1,
+        "v3/flight": 3
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 204,
+      "registerFaceAreaM2": 2091.74,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260600
+      ],
+      "exactPieces": [
+        "21897"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 23,
+      "group": "2648",
+      "score": 6,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 6
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/canyon": 1,
+        "v3/terrace": 3,
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 197,
+      "registerFaceAreaM2": 2163.1,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260594
+      ],
+      "exactPieces": [
+        "21891"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 24,
+      "group": "2650",
+      "score": 6,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 6
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 3,
+        "v3/flight": 3
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 226,
+      "registerFaceAreaM2": 2163.1,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260598
+      ],
+      "exactPieces": [
+        "21895"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 25,
+      "group": "2643",
+      "score": 6,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 6
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2,
+        "v3/market": 4
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 135,
+      "registerFaceAreaM2": 1543.51,
+      "registerCardCues": {
+        "west-market": 1
+      },
+      "exactRows": [
+        260584
+      ],
+      "exactPieces": [
+        "21881"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 26,
+      "group": "2076",
+      "score": 6,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 6
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 2,
+        "v3/canyon": 2,
+        "v3/terrace": 1,
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 30,
+      "registerFaceAreaM2": 416.95,
+      "registerCardCues": {
+        "goodnight-bridge-west": 1
+      },
+      "exactRows": [
+        257162
+      ],
+      "exactPieces": [
+        "19459"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 27,
+      "group": "2092",
+      "score": 6,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 6
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 4,
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 32,
+      "registerFaceAreaM2": 401.25,
+      "registerCardCues": {
+        "goodnight-bridge-east": 1
+      },
+      "exactRows": [
+        257176
+      ],
+      "exactPieces": [
+        "19475"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 28,
+      "group": "2663",
+      "score": 5.5,
+      "positiveRows": 6,
+      "uniquePieces": 6,
+      "familyScores": {
+        "homes": 5.5
+      },
+      "familyPieces": {
+        "homes": 6
+      },
+      "cameraHits": {
+        "v3/terrace": 5,
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 25,
+      "registerClosedViews": 414,
+      "registerFaceAreaM2": 3961.6,
+      "registerCardCues": {
+        "unassigned": 25
+      },
+      "exactRows": [
+        260752,
+        260738,
+        260757,
+        260743,
+        260762,
+        260746
+      ],
+      "exactPieces": [
+        "22039",
+        "22044",
+        "22047",
+        "22053",
+        "22058",
+        "22063"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 29,
+      "group": "2571",
+      "score": 5.5,
+      "positiveRows": 4,
+      "uniquePieces": 4,
+      "familyScores": {
+        "glass": 4.5,
+        "blind-back": 1
+      },
+      "familyPieces": {
+        "glass": 3,
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 5,
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 5,
+      "registerClosedViews": 43,
+      "registerFaceAreaM2": 1073.9,
+      "registerCardCues": {
+        "four-towers": 5
+      },
+      "exactRows": [
+        259694,
+        259708,
+        259707,
+        259802
+      ],
+      "exactPieces": [
+        "21082",
+        "21095",
+        "21096",
+        "21190"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 30,
+      "group": "5053",
+      "score": 5,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "blind-back": 5
+      },
+      "familyPieces": {
+        "blind-back": 3
+      },
+      "cameraHits": {
+        "v3/canyon": 5
+      },
+      "registerHousingBlocks": 124,
+      "registerClosedViews": 1050,
+      "registerFaceAreaM2": 14531.99,
+      "registerCardCues": {
+        "unassigned": 98,
+        "noodle-yard": 7,
+        "hum-stair": 17,
+        "hum-street": 2
+      },
+      "exactRows": [
+        303654,
+        303655,
+        303653
+      ],
+      "exactPieces": [
+        "48223",
+        "48224",
+        "48225"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 31,
+      "group": "5043",
+      "score": 5,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "blind-back": 4,
+        "homes": 1
+      },
+      "familyPieces": {
+        "blind-back": 1,
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 2,
+        "v3/flight": 2,
+        "v3/canyon": 1
+      },
+      "registerHousingBlocks": 106,
+      "registerClosedViews": 999,
+      "registerFaceAreaM2": 13600.19,
+      "registerCardCues": {
+        "boat-yards": 7,
+        "unassigned": 63,
+        "gorge-stairs": 36
+      },
+      "exactRows": [
+        294556,
+        295211
+      ],
+      "exactPieces": [
+        "44156",
+        "44430"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 32,
+      "group": "2638",
+      "score": 5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/terrace": 1,
+        "v3/flight": 3
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 177,
+      "registerFaceAreaM2": 1997.46,
+      "registerCardCues": {
+        "gold-street": 1
+      },
+      "exactRows": [
+        260489
+      ],
+      "exactPieces": [
+        "21786"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 33,
+      "group": "2316",
+      "score": 5,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "blind-back": 5
+      },
+      "familyPieces": {
+        "blind-back": 3
+      },
+      "cameraHits": {
+        "v3/terrace": 4,
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 162,
+      "registerFaceAreaM2": 1539,
+      "registerCardCues": {},
+      "exactRows": [
+        257887,
+        257888,
+        257889
+      ],
+      "exactPieces": [
+        "19965",
+        "19966",
+        "19967"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 34,
+      "group": "2576",
+      "score": 5,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "glass": 5
+      },
+      "familyPieces": {
+        "glass": 2
+      },
+      "cameraHits": {
+        "v3/canyon": 5
+      },
+      "registerHousingBlocks": 5,
+      "registerClosedViews": 80,
+      "registerFaceAreaM2": 1002.52,
+      "registerCardCues": {
+        "four-towers": 5
+      },
+      "exactRows": [
+        259841,
+        259845
+      ],
+      "exactPieces": [
+        "21228.1",
+        "21229"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 35,
+      "group": "2153",
+      "score": 5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/terrace": 2,
+        "v3/flight": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 37,
+      "registerFaceAreaM2": 795.93,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        258740
+      ],
+      "exactPieces": [
+        "20714"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 36,
+      "group": "2079",
+      "score": 5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 2,
+        "v3/canyon": 2,
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 42,
+      "registerFaceAreaM2": 454.15,
+      "registerCardCues": {
+        "goodnight-bridge-west": 1
+      },
+      "exactRows": [
+        257164
+      ],
+      "exactPieces": [
+        "19462"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 37,
+      "group": "2655",
+      "score": 4.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 4.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 4,
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 239,
+      "registerFaceAreaM2": 2472.16,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260608
+      ],
+      "exactPieces": [
+        "21905"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 38,
+      "group": "4972",
+      "score": 4,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "blind-back": 4
+      },
+      "familyPieces": {
+        "blind-back": 3
+      },
+      "cameraHits": {
+        "v3/terrace": 4
+      },
+      "registerHousingBlocks": 221,
+      "registerClosedViews": 8067,
+      "registerFaceAreaM2": 121401.71,
+      "registerCardCues": {
+        "scrap-yard": 23,
+        "unassigned": 12,
+        "round-tower": 185,
+        "return-flue": 1
+      },
+      "exactRows": [
+        287590,
+        287738,
+        287961
+      ],
+      "exactPieces": [
+        "38979",
+        "39109",
+        "39314"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 39,
+      "group": "1444",
+      "score": 4,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "blind-back": 4
+      },
+      "familyPieces": {
+        "blind-back": 2
+      },
+      "cameraHits": {
+        "v3/market": 4
+      },
+      "registerHousingBlocks": 44,
+      "registerClosedViews": 393,
+      "registerFaceAreaM2": 9521.63,
+      "registerCardCues": {
+        "unassigned": 41,
+        "west-market": 3
+      },
+      "exactRows": [
+        249914,
+        249894
+      ],
+      "exactPieces": [
+        "13679",
+        "13699"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 40,
+      "group": "5050",
+      "score": 4,
+      "positiveRows": 4,
+      "uniquePieces": 4,
+      "familyScores": {
+        "blind-back": 4
+      },
+      "familyPieces": {
+        "blind-back": 4
+      },
+      "cameraHits": {
+        "v3/terrace": 1,
+        "v3/canyon": 3
+      },
+      "registerHousingBlocks": 28,
+      "registerClosedViews": 373,
+      "registerFaceAreaM2": 5006.28,
+      "registerCardCues": {
+        "cliff-stair": 24,
+        "kitchen-line": 4
+      },
+      "exactRows": [
+        299152,
+        299171,
+        299163,
+        299164
+      ],
+      "exactPieces": [
+        "46265",
+        "46276",
+        "46277",
+        "46284"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 41,
+      "group": "2640",
+      "score": 4,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "homes": 4
+      },
+      "familyPieces": {
+        "homes": 3
+      },
+      "cameraHits": {
+        "v3/canyon": 4
+      },
+      "registerHousingBlocks": 39,
+      "registerClosedViews": 345,
+      "registerFaceAreaM2": 4527.59,
+      "registerCardCues": {
+        "north-road": 7,
+        "lunch-line": 2,
+        "unassigned": 30
+      },
+      "exactRows": [
+        260511,
+        260535,
+        260554
+      ],
+      "exactPieces": [
+        "21808",
+        "21832",
+        "21851"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 42,
+      "group": "1965",
+      "score": 4,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 4
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/market": 4
+      },
+      "registerHousingBlocks": 2,
+      "registerClosedViews": 127,
+      "registerFaceAreaM2": 1557.6,
+      "registerCardCues": {
+        "kitchen-line": 2
+      },
+      "exactRows": [
+        256525
+      ],
+      "exactPieces": [
+        "18820"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 43,
+      "group": "2644",
+      "score": 4,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 4
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 1,
+        "v3/market": 3
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 127,
+      "registerFaceAreaM2": 1468.48,
+      "registerCardCues": {
+        "porters-row": 1
+      },
+      "exactRows": [
+        260586
+      ],
+      "exactPieces": [
+        "21883"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 44,
+      "group": "2645",
+      "score": 4,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 4
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2,
+        "v3/market": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 139,
+      "registerFaceAreaM2": 1293.1,
+      "registerCardCues": {
+        "porters-row": 1
+      },
+      "exactRows": [
+        260588
+      ],
+      "exactPieces": [
+        "21885"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 45,
+      "group": "2652",
+      "score": 4,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 4
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2,
+        "v3/flight": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 94,
+      "registerFaceAreaM2": 1083.57,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260602
+      ],
+      "exactPieces": [
+        "21899"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 46,
+      "group": "2163",
+      "score": 4,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 4
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/canyon": 2,
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 68,
+      "registerFaceAreaM2": 905.37,
+      "registerCardCues": {
+        "goodnight-bridge-west": 1
+      },
+      "exactRows": [
+        258760
+      ],
+      "exactPieces": [
+        "20734"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 47,
+      "group": "2124",
+      "score": 4,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "homes": 4
+      },
+      "familyPieces": {
+        "homes": 2
+      },
+      "cameraHits": {
+        "v3/canyon": 4
+      },
+      "registerHousingBlocks": 3,
+      "registerClosedViews": 58,
+      "registerFaceAreaM2": 687.75,
+      "registerCardCues": {
+        "goodnight-bridge-end": 3
+      },
+      "exactRows": [
+        257215,
+        257216
+      ],
+      "exactPieces": [
+        "19518",
+        "19519"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 48,
+      "group": "2090",
+      "score": 4,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 4
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 3,
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 24,
+      "registerFaceAreaM2": 255.55,
+      "registerCardCues": {
+        "goodnight-bridge-east": 1
+      },
+      "exactRows": [
+        257174
+      ],
+      "exactPieces": [
+        "19473"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 49,
+      "group": "2693",
+      "score": 3.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 3,
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 130,
+      "registerFaceAreaM2": 1358.56,
+      "registerCardCues": {
+        "sky-cable": 1
+      },
+      "exactRows": [
+        261215
+      ],
+      "exactPieces": [
+        "22518"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 50,
+      "group": "2084",
+      "score": 3.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/canyon": 2,
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 28,
+      "registerFaceAreaM2": 311.25,
+      "registerCardCues": {
+        "goodnight-bridge": 1
+      },
+      "exactRows": [
+        257169
+      ],
+      "exactPieces": [
+        "19467"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 51,
+      "group": "5054",
+      "score": 3,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "blind-back": 3
+      },
+      "familyPieces": {
+        "blind-back": 2
+      },
+      "cameraHits": {
+        "v3/canyon": 3
+      },
+      "registerHousingBlocks": 38,
+      "registerClosedViews": 428,
+      "registerFaceAreaM2": 5624.16,
+      "registerCardCues": {
+        "station-road-north": 37,
+        "four-towers": 1
+      },
+      "exactRows": [
+        304246,
+        304247
+      ],
+      "exactPieces": [
+        "48492",
+        "48493"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 52,
+      "group": "2665",
+      "score": 3,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 3
+      },
+      "cameraHits": {
+        "v3/canyon": 3
+      },
+      "registerHousingBlocks": 57,
+      "registerClosedViews": 372,
+      "registerFaceAreaM2": 5434.65,
+      "registerCardCues": {
+        "dam-gardens": 24,
+        "unassigned": 33
+      },
+      "exactRows": [
+        260895,
+        260916,
+        260890
+      ],
+      "exactPieces": [
+        "22191",
+        "22196",
+        "22217"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 53,
+      "group": "140",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 3
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 3
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 512,
+      "registerFaceAreaM2": 5269.38,
+      "registerCardCues": {},
+      "exactRows": [
+        235419
+      ],
+      "exactPieces": [
+        "548"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 54,
+      "group": "2664",
+      "score": 3,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 3
+      },
+      "cameraHits": {
+        "v3/canyon": 3
+      },
+      "registerHousingBlocks": 64,
+      "registerClosedViews": 454,
+      "registerFaceAreaM2": 4963.47,
+      "registerCardCues": {
+        "unassigned": 64
+      },
+      "exactRows": [
+        260807,
+        260771,
+        260802
+      ],
+      "exactPieces": [
+        "22072",
+        "22103",
+        "22108"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 55,
+      "group": "5049",
+      "score": 3,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "blind-back": 3
+      },
+      "familyPieces": {
+        "blind-back": 2
+      },
+      "cameraHits": {
+        "v3/canyon": 2,
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 30,
+      "registerClosedViews": 229,
+      "registerFaceAreaM2": 3840.22,
+      "registerCardCues": {
+        "coffin-stair": 30
+      },
+      "exactRows": [
+        298459,
+        298458
+      ],
+      "exactPieces": [
+        "45955",
+        "45956"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 56,
+      "group": "2654",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 3
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 208,
+      "registerFaceAreaM2": 2091.74,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260606
+      ],
+      "exactPieces": [
+        "21903"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 57,
+      "group": "2692",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 3
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 139,
+      "registerFaceAreaM2": 1647.06,
+      "registerCardCues": {
+        "sky-cable": 1
+      },
+      "exactRows": [
+        261213
+      ],
+      "exactPieces": [
+        "22516"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 58,
+      "group": "2657",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 1,
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 142,
+      "registerFaceAreaM2": 1589.12,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260612
+      ],
+      "exactPieces": [
+        "21909"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 59,
+      "group": "2160",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/canyon": 1,
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 100,
+      "registerFaceAreaM2": 1285.34,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        258754
+      ],
+      "exactPieces": [
+        "20728"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 60,
+      "group": "2157",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 3
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 102,
+      "registerFaceAreaM2": 1141.32,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        258748
+      ],
+      "exactPieces": [
+        "20722"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 61,
+      "group": "2154",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 1,
+        "v3/terrace": 1,
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 75,
+      "registerFaceAreaM2": 1007.23,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        258742
+      ],
+      "exactPieces": [
+        "20716"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 62,
+      "group": "2150",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 1,
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 44,
+      "registerFaceAreaM2": 566.06,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        258734
+      ],
+      "exactPieces": [
+        "20708"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 63,
+      "group": "2104",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/canyon": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 38,
+      "registerFaceAreaM2": 416.95,
+      "registerCardCues": {
+        "goodnight-bridge-west": 1
+      },
+      "exactRows": [
+        257188
+      ],
+      "exactPieces": [
+        "19487"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 64,
+      "group": "2081",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/canyon": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 28,
+      "registerFaceAreaM2": 291.25,
+      "registerCardCues": {
+        "goodnight-bridge-west": 1
+      },
+      "exactRows": [
+        257166
+      ],
+      "exactPieces": [
+        "19464"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 65,
+      "group": "2083",
+      "score": 3,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 3
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/canyon": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 0,
+      "registerFaceAreaM2": 0,
+      "registerCardCues": {
+        "goodnight-bridge": 1
+      },
+      "exactRows": [
+        257168
+      ],
+      "exactPieces": [
+        "19466.0"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 66,
+      "group": "1",
+      "score": 2.75,
+      "positiveRows": 6,
+      "uniquePieces": 6,
+      "familyScores": {
+        "blind-back": 2.75
+      },
+      "familyPieces": {
+        "blind-back": 6
+      },
+      "cameraHits": {
+        "v3/cube": 11
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 3222,
+      "registerFaceAreaM2": 48838.33,
+      "registerCardCues": {},
+      "exactRows": [
+        234994,
+        235000,
+        235006,
+        235010,
+        235014,
+        235018
+      ],
+      "exactPieces": [
+        "132",
+        "138",
+        "144",
+        "148",
+        "152",
+        "156"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 67,
+      "group": "2581",
+      "score": 2.75,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "glass": 2.75
+      },
+      "familyPieces": {
+        "glass": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 2,
+        "v3/cube": 3
+      },
+      "registerHousingBlocks": 12,
+      "registerClosedViews": 64,
+      "registerFaceAreaM2": 1648.06,
+      "registerCardCues": {
+        "four-towers": 11,
+        "mill-roofs": 1
+      },
+      "exactRows": [
+        259890
+      ],
+      "exactPieces": [
+        "21278"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 68,
+      "group": "2656",
+      "score": 2.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2.5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2,
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 82,
+      "registerFaceAreaM2": 972.35,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260610
+      ],
+      "exactPieces": [
+        "21907"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 69,
+      "group": "471",
+      "score": 2.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2.5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2,
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 74,
+      "registerFaceAreaM2": 895.44,
+      "registerCardCues": {
+        "lantern-terrace": 1
+      },
+      "exactRows": [
+        238218
+      ],
+      "exactPieces": [
+        "3407"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 70,
+      "group": "459",
+      "score": 2.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2.5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2,
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 67,
+      "registerFaceAreaM2": 803.52,
+      "registerCardCues": {
+        "dragon-gate": 1
+      },
+      "exactRows": [
+        238195
+      ],
+      "exactPieces": [
+        "3386"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 71,
+      "group": "455",
+      "score": 2.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2,
+        "v3/cube": 1,
+        "v3/flight": 0
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 59,
+      "registerFaceAreaM2": 691.92,
+      "registerCardCues": {
+        "dragon-gate": 1
+      },
+      "exactRows": [
+        238191
+      ],
+      "exactPieces": [
+        "3382"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 72,
+      "group": "5051",
+      "score": 2,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "blind-back": 2
+      },
+      "familyPieces": {
+        "blind-back": 2
+      },
+      "cameraHits": {
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 39,
+      "registerClosedViews": 555,
+      "registerFaceAreaM2": 7381.93,
+      "registerCardCues": {
+        "unassigned": 38,
+        "sky-cable": 1
+      },
+      "exactRows": [
+        299876,
+        299877
+      ],
+      "exactPieces": [
+        "46581",
+        "46582"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 73,
+      "group": "5045",
+      "score": 2,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 2
+      },
+      "cameraHits": {
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 55,
+      "registerClosedViews": 430,
+      "registerFaceAreaM2": 6406.16,
+      "registerCardCues": {
+        "unassigned": 43,
+        "last-stair": 12
+      },
+      "exactRows": [
+        296722,
+        296702
+      ],
+      "exactPieces": [
+        "45105",
+        "45125"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 74,
+      "group": "128",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 2
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 2
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 485,
+      "registerFaceAreaM2": 5025.16,
+      "registerCardCues": {},
+      "exactRows": [
+        235364
+      ],
+      "exactPieces": [
+        "493"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 75,
+      "group": "2658",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 143,
+      "registerFaceAreaM2": 1378.02,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        260614
+      ],
+      "exactPieces": [
+        "21911"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 76,
+      "group": "457",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2,
+        "v3/flight": 0
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 47,
+      "registerFaceAreaM2": 580.32,
+      "registerCardCues": {
+        "dragon-gate": 1
+      },
+      "exactRows": [
+        238193
+      ],
+      "exactPieces": [
+        "3384"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 77,
+      "group": "466",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 35,
+      "registerFaceAreaM2": 458.64,
+      "registerCardCues": {
+        "lantern-terrace": 1
+      },
+      "exactRows": [
+        238216
+      ],
+      "exactPieces": [
+        "3402"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 78,
+      "group": "2688",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 27,
+      "registerFaceAreaM2": 439.96,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        261207
+      ],
+      "exactPieces": [
+        "22508"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 79,
+      "group": "2086",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 31,
+      "registerFaceAreaM2": 311.25,
+      "registerCardCues": {
+        "goodnight-bridge": 1
+      },
+      "exactRows": [
+        257171
+      ],
+      "exactPieces": [
+        "19469"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 80,
+      "group": "2087",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 23,
+      "registerFaceAreaM2": 311.25,
+      "registerCardCues": {
+        "goodnight-bridge": 1
+      },
+      "exactRows": [
+        257172
+      ],
+      "exactPieces": [
+        "19470"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 81,
+      "group": "2115",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 29,
+      "registerFaceAreaM2": 304.95,
+      "registerCardCues": {
+        "goodnight-bridge-east": 1
+      },
+      "exactRows": [
+        257198
+      ],
+      "exactPieces": [
+        "19498"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 82,
+      "group": "2089",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 24,
+      "registerFaceAreaM2": 278.35,
+      "registerCardCues": {
+        "goodnight-bridge-east": 1
+      },
+      "exactRows": [
+        257173
+      ],
+      "exactPieces": [
+        "19472"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 83,
+      "group": "2114",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 22,
+      "registerFaceAreaM2": 278.35,
+      "registerCardCues": {
+        "goodnight-bridge-east": 1
+      },
+      "exactRows": [
+        257197
+      ],
+      "exactPieces": [
+        "19497"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 84,
+      "group": "2077",
+      "score": 2,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 2
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1,
+        "v3/canyon": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 14,
+      "registerFaceAreaM2": 255.55,
+      "registerCardCues": {
+        "goodnight-bridge-west": 1
+      },
+      "exactRows": [
+        257163
+      ],
+      "exactPieces": [
+        "19460"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 85,
+      "group": "1951",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 72,
+      "registerClosedViews": 722,
+      "registerFaceAreaM2": 16795.35,
+      "registerCardCues": {
+        "unassigned": 72
+      },
+      "exactRows": [
+        255168
+      ],
+      "exactPieces": [
+        "18136"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 86,
+      "group": "1425",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 1
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 78,
+      "registerClosedViews": 761,
+      "registerFaceAreaM2": 15071.69,
+      "registerCardCues": {
+        "slag-road": 24,
+        "unassigned": 54
+      },
+      "exactRows": [
+        247885
+      ],
+      "exactPieces": [
+        "12201"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 87,
+      "group": "1427",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 1
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 66,
+      "registerClosedViews": 626,
+      "registerFaceAreaM2": 13872.96,
+      "registerCardCues": {
+        "temple-yard": 6,
+        "unassigned": 60
+      },
+      "exactRows": [
+        248807
+      ],
+      "exactPieces": [
+        "12835"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 88,
+      "group": "294",
+      "score": 1.0,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "blind-back": 1.0
+      },
+      "familyPieces": {
+        "blind-back": 2
+      },
+      "cameraHits": {
+        "v3/cube": 4
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 801,
+      "registerFaceAreaM2": 7980.84,
+      "registerCardCues": {},
+      "exactRows": [
+        237732,
+        237731
+      ],
+      "exactPieces": [
+        "2920",
+        "2921"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 89,
+      "group": "5058",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 1
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 1
+      },
+      "registerHousingBlocks": 42,
+      "registerClosedViews": 271,
+      "registerFaceAreaM2": 4116.88,
+      "registerCardCues": {
+        "stair-to-red-door": 41,
+        "unassigned": 1
+      },
+      "exactRows": [
+        306903
+      ],
+      "exactPieces": [
+        "49649"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 90,
+      "group": "2636",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/flight": 1
+      },
+      "registerHousingBlocks": 25,
+      "registerClosedViews": 142,
+      "registerFaceAreaM2": 1527.75,
+      "registerCardCues": {
+        "dam-meadow": 15,
+        "unassigned": 10
+      },
+      "exactRows": [
+        260483
+      ],
+      "exactPieces": [
+        "21780"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 91,
+      "group": "56",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 1
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 123,
+      "registerFaceAreaM2": 1209.31,
+      "registerCardCues": {},
+      "exactRows": [
+        235188
+      ],
+      "exactPieces": [
+        "326"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 92,
+      "group": "2152",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 66,
+      "registerFaceAreaM2": 1030.95,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        258738
+      ],
+      "exactPieces": [
+        "20712"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 93,
+      "group": "2161",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 43,
+      "registerFaceAreaM2": 967.34,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        258756
+      ],
+      "exactPieces": [
+        "20730"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 94,
+      "group": "2162",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 41,
+      "registerFaceAreaM2": 941.48,
+      "registerCardCues": {
+        "goodnight-bridge-west": 1
+      },
+      "exactRows": [
+        258758
+      ],
+      "exactPieces": [
+        "20732"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 95,
+      "group": "2159",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 87,
+      "registerFaceAreaM2": 843.16,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        258752
+      ],
+      "exactPieces": [
+        "20726"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 96,
+      "group": "2156",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 81,
+      "registerFaceAreaM2": 814.21,
+      "registerCardCues": {
+        "gold-street": 1
+      },
+      "exactRows": [
+        258746
+      ],
+      "exactPieces": [
+        "20720"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 97,
+      "group": "2689",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 37,
+      "registerFaceAreaM2": 440.8,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        261209
+      ],
+      "exactPieces": [
+        "22510"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 98,
+      "group": "502",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/title": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 29,
+      "registerFaceAreaM2": 378.18,
+      "registerCardCues": {
+        "north-road": 1
+      },
+      "exactRows": [
+        238248
+      ],
+      "exactPieces": [
+        "3439"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 99,
+      "group": "2109",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 40,
+      "registerFaceAreaM2": 361.15,
+      "registerCardCues": {
+        "goodnight-bridge": 1
+      },
+      "exactRows": [
+        257192
+      ],
+      "exactPieces": [
+        "19492"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 100,
+      "group": "461",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 29,
+      "registerFaceAreaM2": 355.32,
+      "registerCardCues": {
+        "dragon-gate": 1
+      },
+      "exactRows": [
+        238197
+      ],
+      "exactPieces": [
+        "3388"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 101,
+      "group": "475",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 28,
+      "registerFaceAreaM2": 349.44,
+      "registerCardCues": {
+        "lantern-terrace": 1
+      },
+      "exactRows": [
+        238222
+      ],
+      "exactPieces": [
+        "3411"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 102,
+      "group": "472",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/terrace": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 19,
+      "registerFaceAreaM2": 345.6,
+      "registerCardCues": {
+        "lantern-terrace": 1
+      },
+      "exactRows": [
+        238219
+      ],
+      "exactPieces": [
+        "3408"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 103,
+      "group": "2095",
+      "score": 1,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 1
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/canyon": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 22,
+      "registerFaceAreaM2": 278.35,
+      "registerCardCues": {
+        "goodnight-bridge-end": 1
+      },
+      "exactRows": [
+        257179
+      ],
+      "exactPieces": [
+        "19478"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 104,
+      "group": "212",
+      "score": 0.75,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "blind-back": 0.75
+      },
+      "familyPieces": {
+        "blind-back": 3
+      },
+      "cameraHits": {
+        "v3/cube": 3
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 4169,
+      "registerFaceAreaM2": 43392.76,
+      "registerCardCues": {},
+      "exactRows": [
+        235683,
+        236766,
+        236608
+      ],
+      "exactPieces": [
+        "1732",
+        "1890",
+        "807"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 105,
+      "group": "894",
+      "score": 0.75,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "homes": 0.5,
+        "blind-back": 0.25
+      },
+      "familyPieces": {
+        "homes": 2,
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/cube": 3
+      },
+      "registerHousingBlocks": 126,
+      "registerClosedViews": 955,
+      "registerFaceAreaM2": 25894.77,
+      "registerCardCues": {
+        "unassigned": 47,
+        "sparrow-town": 42,
+        "bird-market": 14,
+        "lampless-lane": 20,
+        "drowned-market": 3
+      },
+      "exactRows": [
+        240878,
+        241114,
+        240615
+      ],
+      "exactPieces": [
+        "5579",
+        "5842",
+        "6078"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 106,
+      "group": "1739",
+      "score": 0.75,
+      "positiveRows": 3,
+      "uniquePieces": 3,
+      "familyScores": {
+        "blind-back": 0.75
+      },
+      "familyPieces": {
+        "blind-back": 3
+      },
+      "cameraHits": {
+        "v3/cube": 3
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 734,
+      "registerFaceAreaM2": 8760.8,
+      "registerCardCues": {},
+      "exactRows": [
+        253834,
+        253811,
+        253824
+      ],
+      "exactPieces": [
+        "17231",
+        "17244",
+        "17254"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 107,
+      "group": "1273",
+      "score": 0.5,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "blind-back": 0.5
+      },
+      "familyPieces": {
+        "blind-back": 2
+      },
+      "cameraHits": {
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 136,
+      "registerClosedViews": 1144,
+      "registerFaceAreaM2": 27098.56,
+      "registerCardCues": {
+        "unassigned": 135,
+        "foundry-rolls": 1
+      },
+      "exactRows": [
+        246486,
+        246007
+      ],
+      "exactPieces": [
+        "10584",
+        "10874"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 108,
+      "group": "2554",
+      "score": 0.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 0.5
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 9,
+      "registerClosedViews": 454,
+      "registerFaceAreaM2": 5603.2,
+      "registerCardCues": {
+        "last-roof": 9
+      },
+      "exactRows": [
+        258764
+      ],
+      "exactPieces": [
+        "20738"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 109,
+      "group": "2617",
+      "score": 0.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 3,
+      "registerClosedViews": 354,
+      "registerFaceAreaM2": 3379.2,
+      "registerCardCues": {
+        "rain-garden": 1,
+        "unassigned": 1,
+        "cloud-gardens": 1
+      },
+      "exactRows": [
+        260118
+      ],
+      "exactPieces": [
+        "21513"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 110,
+      "group": "2674",
+      "score": 0.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 270,
+      "registerFaceAreaM2": 2924.56,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        261179
+      ],
+      "exactPieces": [
+        "22480"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 111,
+      "group": "156",
+      "score": 0.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 0.5
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 233,
+      "registerFaceAreaM2": 2447.17,
+      "registerCardCues": {},
+      "exactRows": [
+        235485
+      ],
+      "exactPieces": [
+        "596"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 112,
+      "group": "622",
+      "score": 0.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 0.5
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 252,
+      "registerFaceAreaM2": 2363.34,
+      "registerCardCues": {},
+      "exactRows": [
+        238703
+      ],
+      "exactPieces": [
+        "3863"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 113,
+      "group": "1907",
+      "score": 0.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 170,
+      "registerFaceAreaM2": 1907.36,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        254268
+      ],
+      "exactPieces": [
+        "17657"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 114,
+      "group": "1896",
+      "score": 0.5,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.5
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 120,
+      "registerFaceAreaM2": 1215.34,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        254246
+      ],
+      "exactPieces": [
+        "17635"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 115,
+      "group": "2586",
+      "score": 0.5,
+      "positiveRows": 2,
+      "uniquePieces": 2,
+      "familyScores": {
+        "glass": 0.5
+      },
+      "familyPieces": {
+        "glass": 2
+      },
+      "cameraHits": {
+        "v3/cube": 2
+      },
+      "registerHousingBlocks": 5,
+      "registerClosedViews": 8,
+      "registerFaceAreaM2": 674.54,
+      "registerCardCues": {
+        "four-towers": 4,
+        "mill-roofs": 1
+      },
+      "exactRows": [
+        259936,
+        259937
+      ],
+      "exactPieces": [
+        "21328",
+        "21329"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 116,
+      "group": "283",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 0.25
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 537,
+      "registerFaceAreaM2": 5292.29,
+      "registerCardCues": {},
+      "exactRows": [
+        237275
+      ],
+      "exactPieces": [
+        "2464"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 117,
+      "group": "5055",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 24,
+      "registerClosedViews": 311,
+      "registerFaceAreaM2": 4665.27,
+      "registerCardCues": {
+        "kite-stair": 24
+      },
+      "exactRows": [
+        305635
+      ],
+      "exactPieces": [
+        "49089"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 118,
+      "group": "625",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 0.25
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 242,
+      "registerFaceAreaM2": 2452.95,
+      "registerCardCues": {},
+      "exactRows": [
+        238706
+      ],
+      "exactPieces": [
+        "3866"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 119,
+      "group": "2669",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 18,
+      "registerClosedViews": 204,
+      "registerFaceAreaM2": 2445.72,
+      "registerCardCues": {
+        "unassigned": 18
+      },
+      "exactRows": [
+        261115
+      ],
+      "exactPieces": [
+        "22416"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 120,
+      "group": "2679",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 151,
+      "registerFaceAreaM2": 1919.7,
+      "registerCardCues": {
+        "goodnight-bridge-end": 1
+      },
+      "exactRows": [
+        261189
+      ],
+      "exactPieces": [
+        "22490"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 121,
+      "group": "1905",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 141,
+      "registerFaceAreaM2": 1628.03,
+      "registerCardCues": {
+        "unassigned": 1
+      },
+      "exactRows": [
+        254264
+      ],
+      "exactPieces": [
+        "17653"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 122,
+      "group": "120",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 0.25
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 157,
+      "registerFaceAreaM2": 1601.64,
+      "registerCardCues": {},
+      "exactRows": [
+        235352
+      ],
+      "exactPieces": [
+        "481"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 123,
+      "group": "503",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 0.25
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 4,
+      "registerClosedViews": 144,
+      "registerFaceAreaM2": 1567.11,
+      "registerCardCues": {
+        "station-road": 4
+      },
+      "exactRows": [
+        238283
+      ],
+      "exactPieces": [
+        "3456"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 124,
+      "group": "100",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "blind-back": 0.25
+      },
+      "familyPieces": {
+        "blind-back": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 0,
+      "registerClosedViews": 110,
+      "registerFaceAreaM2": 1300.11,
+      "registerCardCues": {},
+      "exactRows": [
+        235238
+      ],
+      "exactPieces": [
+        "376"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 125,
+      "group": "2698",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 103,
+      "registerFaceAreaM2": 972.36,
+      "registerCardCues": {
+        "kite-fall": 1
+      },
+      "exactRows": [
+        261225
+      ],
+      "exactPieces": [
+        "22528"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 126,
+      "group": "458",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1,
+        "v3/flight": 0
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 65,
+      "registerFaceAreaM2": 803.52,
+      "registerCardCues": {
+        "dragon-gate": 1
+      },
+      "exactRows": [
+        238194
+      ],
+      "exactPieces": [
+        "3385"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 127,
+      "group": "495",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 66,
+      "registerFaceAreaM2": 669.6,
+      "registerCardCues": {
+        "lantern-terrace": 1
+      },
+      "exactRows": [
+        238241
+      ],
+      "exactPieces": [
+        "3431"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 128,
+      "group": "2068",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 64,
+      "registerFaceAreaM2": 654.74,
+      "registerCardCues": {
+        "yard-stair": 1
+      },
+      "exactRows": [
+        257148
+      ],
+      "exactPieces": [
+        "19445"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 129,
+      "group": "500",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 39,
+      "registerFaceAreaM2": 567.84,
+      "registerCardCues": {
+        "radio-lane": 1
+      },
+      "exactRows": [
+        238245
+      ],
+      "exactPieces": [
+        "3436"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 130,
+      "group": "487",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 45,
+      "registerFaceAreaM2": 561.6,
+      "registerCardCues": {
+        "lantern-terrace": 1
+      },
+      "exactRows": [
+        238233
+      ],
+      "exactPieces": [
+        "3423"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 131,
+      "group": "2606",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 51,
+      "registerFaceAreaM2": 498.0,
+      "registerCardCues": {
+        "kite-roofs": 1
+      },
+      "exactRows": [
+        260047
+      ],
+      "exactPieces": [
+        "21444"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    },
+    {
+      "rank": 132,
+      "group": "1693",
+      "score": 0.25,
+      "positiveRows": 1,
+      "uniquePieces": 1,
+      "familyScores": {
+        "homes": 0.25
+      },
+      "familyPieces": {
+        "homes": 1
+      },
+      "cameraHits": {
+        "v3/cube": 1
+      },
+      "registerHousingBlocks": 1,
+      "registerClosedViews": 23,
+      "registerFaceAreaM2": 230.48,
+      "registerCardCues": {
+        "foundry": 1
+      },
+      "exactRows": [
+        252724
+      ],
+      "exactPieces": [
+        "16297"
+      ],
+      "scope": "stock native coarse base rays; not screen visibility or live admission"
+    }
+  ],
+  "cameraReport": [
+    {
+      "id": "v3/stair",
+      "pos": [
+        -19.07,
+        131.68,
+        31.58
+      ],
+      "at": [
+        -17.952689586960023,
+        128.27581001667934,
+        11.903539241053238
+      ],
+      "hero": [
+        -18.72,
+        129.02,
+        27.52
+      ],
+      "fov": 48,
+      "rays": 1440,
+      "nearFirst": 1440,
+      "misses": 0,
+      "firstHitCandidates": 0,
+      "coverRiskSamples": 0,
+      "candidateSamples": 0
+    },
+    {
+      "id": "v3/street",
+      "pos": [
+        34.12,
+        198.71,
+        -8.22
+      ],
+      "at": [
+        30.84047622726205,
+        195.06528949015706,
+        -27.6097088457637
+      ],
+      "hero": [
+        33.36,
+        196.1,
+        -12.95
+      ],
+      "fov": 42.6,
+      "rays": 1440,
+      "nearFirst": 1440,
+      "misses": 0,
+      "firstHitCandidates": 0,
+      "coverRiskSamples": 0,
+      "candidateSamples": 0
+    },
+    {
+      "id": "v3/title",
+      "pos": [
+        14.13,
+        260.76,
+        142.1
+      ],
+      "at": [
+        3.582196569138052,
+        258.808342004817,
+        125.21998596405396
+      ],
+      "hero": [
+        10,
+        256.5,
+        132
+      ],
+      "fov": 52,
+      "rays": 1440,
+      "nearFirst": 1014,
+      "misses": 53,
+      "firstHitCandidates": 91,
+      "coverRiskSamples": 4,
+      "candidateSamples": 123
+    },
+    {
+      "id": "v3/canyon",
+      "pos": [
+        3.8,
+        281,
+        132
+      ],
+      "at": [
+        1.0317860769783112,
+        278.90943073464695,
+        112.30313446704908
+      ],
+      "hero": [
+        3.8,
+        278,
+        132
+      ],
+      "fov": 58,
+      "rays": 1440,
+      "nearFirst": 210,
+      "misses": 100,
+      "firstHitCandidates": 203,
+      "coverRiskSamples": 19,
+      "candidateSamples": 287
+    },
+    {
+      "id": "v3/terrace",
+      "pos": [
+        240.4,
+        425.1,
+        -17.7
+      ],
+      "at": [
+        220.85065709282392,
+        422.66261313189705,
+        -14.252923390343192
+      ],
+      "hero": [
+        234.6,
+        422,
+        -15
+      ],
+      "fov": 50,
+      "rays": 1440,
+      "nearFirst": 0,
+      "misses": 619,
+      "firstHitCandidates": 155,
+      "coverRiskSamples": 0,
+      "candidateSamples": 346
+    },
+    {
+      "id": "v3/market",
+      "pos": [
+        5.6,
+        228.6,
+        87.4
+      ],
+      "at": [
+        -14.351281005196485,
+        227.20487052511749,
+        87.4
+      ],
+      "hero": [
+        -0.9,
+        226.1,
+        88.4
+      ],
+      "fov": 50,
+      "rays": 1440,
+      "nearFirst": 858,
+      "misses": 38,
+      "firstHitCandidates": 24,
+      "coverRiskSamples": 0,
+      "candidateSamples": 128
+    },
+    {
+      "id": "v3/cube",
+      "pos": [
+        -560,
+        350,
+        600
+      ],
+      "at": [
+        0,
+        222,
+        0
+      ],
+      "hero": [
+        -560,
+        347,
+        600
+      ],
+      "fov": 46,
+      "rays": 1440,
+      "nearFirst": 0,
+      "misses": 977,
+      "firstHitCandidates": 106,
+      "coverRiskSamples": 0,
+      "candidateSamples": 133
+    },
+    {
+      "id": "v3/flight",
+      "pos": [
+        126.3,
+        216.8,
+        89.8
+      ],
+      "at": [
+        106.67879475619186,
+        215.05688514504683,
+        86.34025212149821
+      ],
+      "hero": [
+        117,
+        215.2,
+        89.6
+      ],
+      "fov": 60,
+      "rays": 1440,
+      "nearFirst": 954,
+      "misses": 5,
+      "firstHitCandidates": 52,
+      "coverRiskSamples": 36,
+      "candidateSamples": 106
+    },
+    {
+      "id": "v3/dark",
+      "pos": [
+        -23.1,
+        135.7,
+        23.2
+      ],
+      "at": [
+        -32.46655907309006,
+        137.0951294748825,
+        5.584064462009735
+      ],
+      "hero": [
+        -25.4,
+        134.65,
+        19.4
+      ],
+      "fov": 55,
+      "rays": 1440,
+      "nearFirst": 1440,
+      "misses": 0,
+      "firstHitCandidates": 0,
+      "coverRiskSamples": 0,
+      "candidateSamples": 0
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "mainPin": "6918843a7f12cf77fc128d400de2a045e9885719",
+  "releaseSHA256": "7f242b7d2de694a7d050b0f17508550f157fd139ab58f7d04a52bd52048a978c",
+  "modelDesigns": 27,
+  "glbRepresentatives": 49,
+  "separateRendererMaterialTrials": 2,
+  "distinctFarGeometryHashes": 27,
+  "sourceDeclarationChecks": 3121,
+  "sparseSourceByteChecks": 2847,
+  "exactNativeRowMatches": 2988,
+  "allExactNativeRowMismatches": 0,
+  "allInvalidGLBMeshTriangles": 0,
+  "gameplayIntegrated": false,
+  "packages": [
+    {
+      "package": "night-market",
+      "distinctModelDesigns": 0,
+      "glbRepresentatives": 0,
+      "separateRendererMaterialTrials": 1,
+      "mountScope": "render identity patch",
+      "reviewImages": [
+        {
+          "file": "01-night-market-far-identity.jpg",
+          "sha256": "d480dafec7b23337cf5fbf2add3e08466b6f1c36af92dd41bea77d6b0ded6da2"
+        },
+        {
+          "file": "02-actual-frame-inset.jpg",
+          "sha256": "3528d6cf85571472482e2d51431d26f2d17b1f7e7ae3f04a03b71f42c74150b7"
+        }
+      ]
+    },
+    {
+      "package": "drowned",
+      "distinctModelDesigns": 5,
+      "glbRepresentatives": 5,
+      "separateRendererMaterialTrials": 0,
+      "mountScope": "561 relief placements",
+      "reviewImages": [
+        {
+          "file": "01-drowned-market-lower-arc.jpg",
+          "sha256": "e404201484fd471ac32423a582d1b8e31e3d0008b6e4eac39de8112f11def7e5"
+        }
+      ]
+    },
+    {
+      "package": "white-wards",
+      "distinctModelDesigns": 5,
+      "glbRepresentatives": 10,
+      "separateRendererMaterialTrials": 1,
+      "mountScope": "949 fit placements, 652 casing material addresses",
+      "reviewImages": [
+        {
+          "file": "01-white-wards-casing-material.jpg",
+          "sha256": "0ca09eba6759f61595a0e70d1b53f2a3629ad17322ffdd5c32c1589492aaaa3c"
+        },
+        {
+          "file": "02-white-wards-housing-cutaway.jpg",
+          "sha256": "001f92360cef4f4b3f45f485e1e481c11151dcb732c35e979ed4b834c8de07c9"
+        }
+      ]
+    },
+    {
+      "package": "well",
+      "distinctModelDesigns": 5,
+      "glbRepresentatives": 10,
+      "separateRendererMaterialTrials": 0,
+      "mountScope": "938 native row replacements",
+      "reviewImages": [
+        {
+          "file": "01-well-tower-lift-comparison.jpg",
+          "sha256": "4a6796c31ddd50ec593a7797ff9361985155e953d84d7ed1103815ddd592bf52"
+        }
+      ]
+    },
+    {
+      "package": "round",
+      "distinctModelDesigns": 7,
+      "glbRepresentatives": 14,
+      "separateRendererMaterialTrials": 0,
+      "mountScope": "896 stock visual rows and 4 authored mounts",
+      "reviewImages": [
+        {
+          "file": "01-round-tower-comparison.jpg",
+          "sha256": "1bb0d0c7065462da981ca8383b8393f74b82be92f985ac49afdbb394d99749d6"
+        },
+        {
+          "file": "02-round-tower-distant.jpg",
+          "sha256": "25289b25b53a8212f93fa3e584f0b10244ff578a8ad93f9b522bfb20a536323e"
+        }
+      ]
+    },
+    {
+      "package": "new-tower",
+      "distinctModelDesigns": 5,
+      "glbRepresentatives": 10,
+      "separateRendererMaterialTrials": 0,
+      "mountScope": "818 candidate segments; 178 clear, 640 conditional",
+      "reviewImages": [
+        {
+          "file": "01-new-tower-far-restoration.jpg",
+          "sha256": "3c6b3fef103b3a4bd44fb74d3e85d74b98a48072655bd4a6c69e6c9474e7c060"
+        }
+      ]
+    }
+  ]
+}

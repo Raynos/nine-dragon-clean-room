@@ -1,0 +1,560 @@
+{
+  "night-market": {
+    "files": [],
+    "glb_count": 0,
+    "triangles_sum_across_exports": 0,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 0
+  },
+  "drowned": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "a3d1a0664ca8c86b045d4674243be5f8f622ec9cd9aa172f2c9d5a5b2fc6e26f",
+        "file": "models/01-stringcourse-far.glb",
+        "bytes": 3404,
+        "sha256": "4e3d259bc2789115fed69ddb3f7f00132c9abf5dce87a27faf8b8a3579d2a1ee",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0021499982088801772
+      },
+      {
+        "normalized_geometry_sha256": "b55606ee58f0bfe36d163a9b11b7246b1b89f07798a8a8741b6a742053bb9d25",
+        "file": "models/02-pier-rib-far.glb",
+        "bytes": 3400,
+        "sha256": "67d1058bf2ec2f341e88b342677e9ab55a8802211c7a38b718742b50b7325041",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00495999578475903
+      },
+      {
+        "normalized_geometry_sha256": "d017ebc924ebe6e1813864649d0b905200a2e6247e8cf0ac4724aa667dbcbf4d",
+        "file": "models/03-blind-panel-far.glb",
+        "bytes": 4676,
+        "sha256": "04bd1f0e17d92ab7969bb8981cdc6f643af371a8a9eddf41b992d76294c58139",
+        "triangles": 30,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0028799992752075454
+      },
+      {
+        "normalized_geometry_sha256": "021679d450a32a070aa0a58a9ebf74a1a83fdb06fffc8f9ac6c8cf5f6822cb59",
+        "file": "models/04-crown-coping-far.glb",
+        "bytes": 3400,
+        "sha256": "46f597ede1db08f7b0601b7f099c5feef229d5fe564782a8c564226d0174d7b9",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.009390800390374654
+      },
+      {
+        "normalized_geometry_sha256": "75f2021e06b00c3b7e330ed98a6d81e58cddb9b43aaa0f71237efd8606ce9250",
+        "file": "models/05-flood-plinth-far.glb",
+        "bytes": 3408,
+        "sha256": "d9fab61e989a1446757b028021853ba8df0f9d714580483318a02f83ed5b884f",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0068040006211995685
+      }
+    ],
+    "glb_count": 5,
+    "triangles_sum_across_exports": 110,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 5
+  },
+  "white-wards": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "7e79dc9a42859b767e0a4f2d8b731b50fd9837ef6e91084db1ca43b606b29528",
+        "file": "models/01-corner-pier-far.glb",
+        "bytes": 3424,
+        "sha256": "4f4ec775afa138f175b1487e41509468997126a298c0fecc9a8dc8d7576f7642",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.014579998342394873
+      },
+      {
+        "normalized_geometry_sha256": "ced1909dc2ad1c77765a3c4379edeebe26b642a223e99755f71c7749a8d383df",
+        "file": "models/01-corner-pier-near.glb",
+        "bytes": 5396,
+        "sha256": "13af9af60f23c2639d30dd6e0b82f9068c41b8b77887fce4036de725fb010b86",
+        "triangles": 40,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.008549991738796336
+      },
+      {
+        "normalized_geometry_sha256": "8f2a1ca730429e3c5204fd555c6f8b6b5c38bbdf8c936a6fec8e5d817170cd8b",
+        "file": "models/02-storey-beam-far.glb",
+        "bytes": 3388,
+        "sha256": "ddb470f8e75ac5487a16e1faed731ea6f028879b7b17e4da69eb8c8cb79f63e2",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.00586500288102787
+      },
+      {
+        "normalized_geometry_sha256": "00d9674c96685c9e767bbef2a61fe0104a48046857ea98c640959fbc45e03015",
+        "file": "models/02-storey-beam-near.glb",
+        "bytes": 4660,
+        "sha256": "2b0bc283c02ef124e7a2877138325b282d168bb32f94f8c4e0cc7acd95150b9a",
+        "triangles": 30,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.001959998228549864
+      },
+      {
+        "normalized_geometry_sha256": "2fbe2b0c108bcf1b389e3fc608c1ea613d4caacb3d960a28fe641c6662ecff44",
+        "file": "models/03-blind-cassette-far.glb",
+        "bytes": 4692,
+        "sha256": "f1376d0ff8692db767686076d5f4240521b6b990caeca5935c107da609790474",
+        "triangles": 30,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0031960029103750287
+      },
+      {
+        "normalized_geometry_sha256": "c2c10a8c4b31d2337e25364674a5bc613db5c02baa5bbd533c831d01015874e6",
+        "file": "models/03-blind-cassette-near.glb",
+        "bytes": 6656,
+        "sha256": "477ec53e401fbfbc3aedb7e2e764507a465b96f8acfd52e2a911b2c35230ca97",
+        "triangles": 50,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0023399999177455832
+      },
+      {
+        "normalized_geometry_sha256": "048267720199f3c5f2e5994defa35600dccbbcba848f3c843f4be53e03d13d37",
+        "file": "models/04-sill-screen-far.glb",
+        "bytes": 3420,
+        "sha256": "6cd8146a34e37f1f176375da319e0432dddf3941d78dd3bf0712d44d75ab6fa9",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0026999997228384087
+      },
+      {
+        "normalized_geometry_sha256": "6c7304b0f7f33c678fed1a13838d66b012c4ef1e6c0aac3f0ad67c71d62d3f39",
+        "file": "models/04-sill-screen-near.glb",
+        "bytes": 9600,
+        "sha256": "95243345be4719d1431755a994b592a777fa5397e04fadf0841387201f373b9d",
+        "triangles": 100,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0011899989297985414
+      },
+      {
+        "normalized_geometry_sha256": "f07fb7aa6da626e77c681952e215c5e39ca88f1c60ad49c729d65eab33f9769c",
+        "file": "models/05-eave-crown-far.glb",
+        "bytes": 4684,
+        "sha256": "bc2ace263acaa259cdcb9d282aae6d395a0305ccdda063655bc9934ea004a2cc",
+        "triangles": 30,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.005979999913349743
+      },
+      {
+        "normalized_geometry_sha256": "b063d48b6a11048f90292f1a86d7caae0b1f7f9e5d52ee40a26865ce58d7d1e3",
+        "file": "models/05-eave-crown-near.glb",
+        "bytes": 5956,
+        "sha256": "3ab111c546f7c6d16692eece92288f7fddfb9c6b8254314cfcd18a6273fbe4ef",
+        "triangles": 40,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.005979999913349743
+      }
+    ],
+    "glb_count": 10,
+    "triangles_sum_across_exports": 380,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 10
+  },
+  "well": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "eaaba3e3e5945561018672e6b6317af6d578e717cb2ef9a1b6d4afe2fd6b2ced",
+        "file": "well-01-column-far.glb",
+        "bytes": 5736,
+        "sha256": "91535d02e24639ee8e14e38dff8abd9846dca0cf08fc31cc00d86f265d1729a5",
+        "triangles": 44,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.8340524465761909
+      },
+      {
+        "normalized_geometry_sha256": "640ba88b2065202622c7ed3a67d7b0e2f998beabc9a4a1fcc19ac5c98fb7a640",
+        "file": "well-01-column-near.glb",
+        "bytes": 8248,
+        "sha256": "77b4b9fce4bf1ff3267a187ab7857deb9d047515dc4616604bfc4c2663788b91",
+        "triangles": 76,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.4485158860336488
+      },
+      {
+        "normalized_geometry_sha256": "05ead78a31a27cda2ce5a550dce850c2862c5ba0f50bad8f7225380e63909e26",
+        "file": "well-02-gallery-beam-far.glb",
+        "bytes": 4468,
+        "sha256": "fee68087742defe77336b54a0dddc3f5cc7c5348a166ab8c91664ae11469cca1",
+        "triangles": 28,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.5273417875277496
+      },
+      {
+        "normalized_geometry_sha256": "2a1f05938efa1dfb96f53fbd647741bd26936bac27e42ae62f71dd9720dff556",
+        "file": "well-02-gallery-beam-near.glb",
+        "bytes": 6416,
+        "sha256": "9f3572f0b2dd32667e55b31579144deadfba9cf02aa61fb5644dab9fc30911be",
+        "triangles": 44,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.311294298975497
+      },
+      {
+        "normalized_geometry_sha256": "bad8316c8f1a9e8884a3a9a66ac55f36ddbe55e2b733cc7e965f1150c135feb2",
+        "file": "well-03-spandrel-far.glb",
+        "bytes": 4452,
+        "sha256": "bfb9ef02cf928ded2da274479d79bfaab70d779b6e18eef5f475be603704c582",
+        "triangles": 28,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 3.045957977376539
+      },
+      {
+        "normalized_geometry_sha256": "858a5400201c946dd777c9b0c2da29a080ea831931e7e9fa755eeaa461cf87f0",
+        "file": "well-03-spandrel-near.glb",
+        "bytes": 6396,
+        "sha256": "50e53329811d58d52c3a4ecef4c9ff1e9c7e9de63e954af6160fd950c47a1f4f",
+        "triangles": 44,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 1.6951931805948093
+      },
+      {
+        "normalized_geometry_sha256": "6fa31e2f88cb9ec28b66658bb9362d6b9be96f58b0b7f30f560fbaa731dab5ed",
+        "file": "well-04-radial-brace-far.glb",
+        "bytes": 4472,
+        "sha256": "b3ae5f480677385139971aa562b5dd74fecadede0d17a43902c3aff215b1773f",
+        "triangles": 28,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.19221040868889008
+      },
+      {
+        "normalized_geometry_sha256": "be146b93ec4e986f0e5763474d5d87efc5620049e283786cae6f5dcf422bb3ae",
+        "file": "well-04-radial-brace-near.glb",
+        "bytes": 6424,
+        "sha256": "1ac79356bd8f1e8c17af6e01e04f2774472b6476a3933917067519c34d4afc77",
+        "triangles": 44,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.11506292068486455
+      },
+      {
+        "normalized_geometry_sha256": "f2e9fdcf9f56886100b5998fd70851ac07b8c710cc9a178974e3a96eeeb410f1",
+        "file": "well-05-terrace-slab-far.glb",
+        "bytes": 5760,
+        "sha256": "bfb8ff4ba066644f56d740778e52c91d91c89109657649bc5a7f461b0cdfeec5",
+        "triangles": 44,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.1442924000596705
+      },
+      {
+        "normalized_geometry_sha256": "b85801f7369cb923342fc4466b57b22e27ede6cd7d469ff11128e92664e9f1bb",
+        "file": "well-05-terrace-slab-near.glb",
+        "bytes": 8272,
+        "sha256": "7a3ff393743409eea0d152f2204adebc81d44e6995c9c84545f7974ffc260d05",
+        "triangles": 76,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.09158142117728808
+      }
+    ],
+    "glb_count": 10,
+    "triangles_sum_across_exports": 456,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 10
+  },
+  "round": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "64b5f5bd6982125b6b241f67898cbf3d8e1ab8cef495b851ff859e51c4f8130a",
+        "file": "round-models.zip!round-01-cornice-close.glb",
+        "bytes": 16592,
+        "sha256": "24d608e4a45450a21d6f505abdb9bbd468ae6a1f304268ec932c9fef0d3f10e0",
+        "triangles": 176,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.002121758192333498
+      },
+      {
+        "normalized_geometry_sha256": "7850e9f8edb81d2cd654983edc9878dc9da5ddb92b35d977a1772d6eb0410538",
+        "file": "round-models.zip!round-01-cornice-far.glb",
+        "bytes": 6588,
+        "sha256": "4249eef757fdfb0560d1fc381c2f1e82da798e2b715efcc5ae0941faac81ed2d",
+        "triangles": 48,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.4469760864486716
+      },
+      {
+        "normalized_geometry_sha256": "af27351cb66ee042ba5a322d340297ac10ca19455fa9f2f6f3cd6d919e660f30",
+        "file": "round-models.zip!round-02-knee-close.glb",
+        "bytes": 12588,
+        "sha256": "1a7cc41331cbde2987f0506b95696012c8b15ba6036b30305cb627e6d1441f25",
+        "triangles": 132,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.002121760601224924
+      },
+      {
+        "normalized_geometry_sha256": "abc670752d7f2437ef982f11e68528f9bff5e1c17b99ad8430b152bcfab396d2",
+        "file": "round-models.zip!round-02-knee-far.glb",
+        "bytes": 5084,
+        "sha256": "e35e5cfd2fa1d59f063a22a0490a06f6f0b83e0ef5b914fad181d0b9f24b013a",
+        "triangles": 36,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.2277150043582914
+      },
+      {
+        "normalized_geometry_sha256": "8e11236b33813a548d3e0c849f18a20b4aa414116e48cf8921e38bd48378aa9d",
+        "file": "round-models.zip!round-03-corbel-close.glb",
+        "bytes": 16580,
+        "sha256": "c52548d1ccb362978856502396285cd77591fd81c02e631a8b8e72d586f8bb83",
+        "triangles": 176,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0010825331312412942
+      },
+      {
+        "normalized_geometry_sha256": "1ad244d9065e7b245c118409e033301ba52b439a2c64f609d98309ba3ed44614",
+        "file": "round-models.zip!round-03-corbel-far.glb",
+        "bytes": 6576,
+        "sha256": "30ee76dcf4ac70206a205f6e5dc26a609cb2a69a4c758fb820f754e979a9dd7f",
+        "triangles": 48,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.2129063848267556
+      },
+      {
+        "normalized_geometry_sha256": "2da56983254231f411b6cdd47a7bf34946eab5f26c55e5b0942b5cf05e5c488d",
+        "file": "round-models.zip!round-04-deck-close.glb",
+        "bytes": 10152,
+        "sha256": "ebad9774aebad5164a38aff1aac440ac0b43d5c4f3eb601f894fd20f13ae6892",
+        "triangles": 100,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0006928193457055767
+      },
+      {
+        "normalized_geometry_sha256": "967f6cbd7df602649c3418b167106aa9ea6d467edea498871385d3f931428302",
+        "file": "round-models.zip!round-04-deck-far.glb",
+        "bytes": 5148,
+        "sha256": "1c9c8db528e75a9f6eafcd87907b819d5b0157807db6fe85950eaea696ea622d",
+        "triangles": 36,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 1.4412259740231335
+      },
+      {
+        "normalized_geometry_sha256": "e7d8e34478f39305b185ab27ee6e8fc9096826adeb57bb03661b05d9ffcd2ad3",
+        "file": "round-models.zip!round-05-pier-close.glb",
+        "bytes": 23300,
+        "sha256": "dbe7290126575a200fca4fdd735c301d75c14200d135630efa49b6933620ce92",
+        "triangles": 276,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0010298838814123013
+      },
+      {
+        "normalized_geometry_sha256": "e290b0407d4470f9f2c18cdee453fb0b32045d6d5b598d6779ab674f238f71b4",
+        "file": "round-models.zip!round-05-pier-far.glb",
+        "bytes": 9076,
+        "sha256": "3b677d810b698aea2b9e7acfd71e88479dbc6845e480bc7cc953b2849d57286a",
+        "triangles": 84,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.3921560853001438
+      },
+      {
+        "normalized_geometry_sha256": "98a8b6670f3e6e1b50f91a36bc2223a6f6a5fd7c8877ce76b489a6264b4c4965",
+        "file": "round-models.zip!round-06-crown-arm-close.glb",
+        "bytes": 32260,
+        "sha256": "4db9923cd2e3ac361bf91eda054a9378f98b76e1265444e04c9c96fd12f88c57",
+        "triangles": 440,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.004330086928152263
+      },
+      {
+        "normalized_geometry_sha256": "d8fe9002bec18056c2637de1aee7f02fffa1bd6a594496eeb1376e750bb63dff",
+        "file": "round-models.zip!round-06-crown-arm-far.glb",
+        "bytes": 14332,
+        "sha256": "b759f38f6ed5a05378994c840b44c39470d2bed863fa4dfcaaaf1a81d17c7725",
+        "triangles": 184,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.0511998761523111
+      },
+      {
+        "normalized_geometry_sha256": "dcbb04004c808bae78b3eff368132ead523295d0070b66456d2a09ecaa4fb63b",
+        "file": "round-models.zip!round-07-crown-hub-close.glb",
+        "bytes": 20256,
+        "sha256": "34fb0245ad347860a267579a429cf343dfdd132d4c413299efb5361bcef2d0c0",
+        "triangles": 260,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.056706123208862924
+      },
+      {
+        "normalized_geometry_sha256": "5b4cfdb8ea5273ad70bcffe17d8f0e60369500898c6b0319765f288cd68286e5",
+        "file": "round-models.zip!round-07-crown-hub-far.glb",
+        "bytes": 10448,
+        "sha256": "fd03a380aae98890e478da82305d683aaa793fd29b18a61b58605a4d09219fe7",
+        "triangles": 120,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.11990010789716303
+      }
+    ],
+    "glb_count": 14,
+    "triangles_sum_across_exports": 2116,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 14
+  },
+  "new-tower": {
+    "files": [
+      {
+        "normalized_geometry_sha256": "6ebb685a4cd90ac4a1e78419e8ef22ae5dfc426cb5701b1dfad797b8f9ec6d19",
+        "file": "models/01-blade-rib-far.glb",
+        "bytes": 4120,
+        "sha256": "3cceaca24366f02aac3d42bf36858357d66bb7126e1582200c82b6887d37e38c",
+        "triangles": 20,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.24139502475738528
+      },
+      {
+        "normalized_geometry_sha256": "a90391cec5a0d6a58d7c6b88f49cd7014b2de4c51a68fc58140dcb0065d11e37",
+        "file": "models/01-blade-rib-phone.glb",
+        "bytes": 2052,
+        "sha256": "e3e43fef167a81cb45808dbacb05654f886cf03f8ef34f63717f7571b76a195a",
+        "triangles": 10,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 1.399363500407901
+      },
+      {
+        "normalized_geometry_sha256": "15ff7ea8d17915540c88b8eea335ec07e2eee871c18674e45c4af31f63d588a8",
+        "file": "models/02-floor-course-far.glb",
+        "bytes": 3812,
+        "sha256": "c4bacb11b17f789724ba37ad51e1479adab13c5f3dce4892c1ea235e2b52e588",
+        "triangles": 16,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.02148300194647912
+      },
+      {
+        "normalized_geometry_sha256": "a90391cec5a0d6a58d7c6b88f49cd7014b2de4c51a68fc58140dcb0065d11e37",
+        "file": "models/02-floor-course-phone.glb",
+        "bytes": 2092,
+        "sha256": "3da7a54db1e31849ab6473a7432424e558244c65a5c0a821c2d2cf945fa3e5cc",
+        "triangles": 10,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.09000000715255752
+      },
+      {
+        "normalized_geometry_sha256": "1ad3515726e17d6559209b342242cbaed0d9179f5ece0d34768fb25ee0677825",
+        "file": "models/03-capital-far.glb",
+        "bytes": 3776,
+        "sha256": "07be5e948885cbf1503df00976eaeb0c27d66043e0ede3b7b9bdf66ac67aa7c1",
+        "triangles": 16,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.31440001794546846
+      },
+      {
+        "normalized_geometry_sha256": "a90391cec5a0d6a58d7c6b88f49cd7014b2de4c51a68fc58140dcb0065d11e37",
+        "file": "models/03-capital-phone.glb",
+        "bytes": 2056,
+        "sha256": "23efb989d9d091789e6463ede57100d613a5f350ae56a07f41748e31e85d7f5a",
+        "triangles": 10,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 1.2000000476837158
+      },
+      {
+        "normalized_geometry_sha256": "0a1a01f2fa56fa8a1125cdcd14e581e7feb3e78829daa1152c434e4d458b5d37",
+        "file": "models/04-foot-ledge-far.glb",
+        "bytes": 3812,
+        "sha256": "1d6c80d924969a64cca3e9353b2982948cb9f57bee5f7d9c94665b3385fc3e0d",
+        "triangles": 16,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.9270000043809414
+      },
+      {
+        "normalized_geometry_sha256": "a90391cec5a0d6a58d7c6b88f49cd7014b2de4c51a68fc58140dcb0065d11e37",
+        "file": "models/04-foot-ledge-phone.glb",
+        "bytes": 2068,
+        "sha256": "a062eaf94686b202fd27a95b83fadc589c8efb9194d5a7763b541ca6aea9e449",
+        "triangles": 10,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 2.25
+      },
+      {
+        "normalized_geometry_sha256": "a90391cec5a0d6a58d7c6b88f49cd7014b2de4c51a68fc58140dcb0065d11e37",
+        "file": "models/05-light-slit-far.glb",
+        "bytes": 2680,
+        "sha256": "4e185bd785d15b39b085cf22cf4650821d2b1fdb80845f8d0469f387bed9c125",
+        "triangles": 10,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.20000000298023224
+      },
+      {
+        "normalized_geometry_sha256": "a90391cec5a0d6a58d7c6b88f49cd7014b2de4c51a68fc58140dcb0065d11e37",
+        "file": "models/05-light-slit-phone.glb",
+        "bytes": 2088,
+        "sha256": "e40ca8b23108fc86799652bf57e5be9bef6b2edc9b7cfeff144a312094dd9130",
+        "triangles": 10,
+        "zero_area_triangles": 0,
+        "repeated_index_triangles": 0,
+        "min_double_area": 0.20000000298023224
+      }
+    ],
+    "glb_count": 10,
+    "triangles_sum_across_exports": 128,
+    "zero_area_triangles": 0,
+    "unique_binary_hashes": 10
+  },
+  "_audit": {
+    "glb_count": 49,
+    "distinct_binary_sha256": 49,
+    "repeated_binary": {},
+    "repeated_normalized_geometry": {
+      "a90391cec5a0d6a58d7c6b88f49cd7014b2de4c51a68fc58140dcb0065d11e37": [
+        "new-tower/models/01-blade-rib-phone.glb",
+        "new-tower/models/02-floor-course-phone.glb",
+        "new-tower/models/03-capital-phone.glb",
+        "new-tower/models/04-foot-ledge-phone.glb",
+        "new-tower/models/05-light-slit-far.glb",
+        "new-tower/models/05-light-slit-phone.glb"
+      ]
+    },
+    "triangles_across_exports": 3190,
+    "zero_area_triangles": 0,
+    "repeated_index_triangles": 0,
+    "farRepresentatives": 27,
+    "uniqueNormalizedFarGeometries": 27,
+    "repeatedNormalizedFarGeometries": {}
+  }
+}
