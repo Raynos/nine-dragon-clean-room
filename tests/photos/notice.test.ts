@@ -52,6 +52,25 @@ it('needs attention and line of sight, reacts in character, and settles even if 
   expect(group.every(p => !p.gaze && !p.expression && !p.pose)).toBe(true);
 });
 
+it('gives two greeters different smiles and lets the cheeks relax before they look away', () => {
+  const { person, step } = street(), wide = person(1), small = person(3);
+  const people = [wide, small];
+  for (let i = 0; i <= 26; ++i) step(people, i / 48);
+  // Recognition first. The mouth should not rise in lockstep with the brow.
+  expect(wide.expression?.browUp).toBeGreaterThan(.13);
+  expect(wide.expression?.smile).toBeLessThan(.06);
+  for (let i = 27; i <= 70; ++i) step(people, i / 48);
+  const held = { ...wide.expression };
+  expect(held.smile).toBeGreaterThan(.53);
+  expect(held.squint).toBeGreaterThan(.21);
+  expect(held.jaw! - small.expression!.jaw!).toBeGreaterThan(.075);
+  expect(Math.abs(held.smileL! - held.smileR!)).toBeGreaterThan(.013);
+  for (let i = 71; i <= 141; ++i) step(people, i / 48);
+  expect(wide.expression?.smile).toBeGreaterThan(.36);
+  expect(wide.expression?.squint).toBeLessThan(held.squint! - .04);
+  expect(wide.expression?.jaw).toBeLessThan(held.jaw! - .05);
+});
+
 it('respects the current optical crop and walls and leaves occupied hands at work', () => {
   const { step, person, cast, camera } = street();
   const a = person(1, .88);

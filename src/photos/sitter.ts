@@ -21,6 +21,7 @@ export class Sitter {
   private readonly face: FacePose = {};
   private readonly shy: boolean;
   private readonly greets: boolean;
+  private readonly grin: number;
   private readonly side: 'L' | 'R';
   private readonly sideSign: number;
   private readonly wait: number;
@@ -35,6 +36,7 @@ export class Sitter {
     const nature = hash2(seed, 563), rhythm = hash2(seed, 564);
     this.shy = nature > (child ? .83 : .72);
     this.greets = nature < (child ? .74 : .44);
+    this.grin = hash2(seed, 568);
     this.sideSign = hash2(seed, 565) > .5 ? 1 : -1;
     this.side = this.sideSign > 0 ? 'L' : 'R';
     this.delay = .083 + .111 * rhythm;
@@ -55,10 +57,20 @@ export class Sitter {
     f.shut = blink * .88;
     f.browUp = k * (.11 + .35 * Math.exp(-3 * this.age)) + .19 * this.responds;
     f.browUpR = willing ? .12 * k : 0;
-    f.squint = (this.shy ? .26 : .11) * k + .07 * this.responds;
-    f.smile = willing ? (this.greets ? .55 : .24) * k + .14 * this.responds : .035 * k;
+    // The brows lead recognition. One corner of the mouth moves first.
+    // The cheek then bunches under the eye. Someone happy to wave may
+    // show their teeth at first, then hold a quieter smile for the shot.
+    const rise = willing ? k * smooth(.09, .39, this.age) : 0;
+    const ease = 1 - smooth(.78, 1.83, this.age);
+    const open = this.greets ? this.grin * this.grin : 0;
+    const cheek = rise * (.26 + .74 * ease);
+    const leading = (k - rise) * .052 + rise * .035;
+    f.smileL = willing && this.sideSign > 0 ? leading : 0;
+    f.smileR = willing && this.sideSign < 0 ? leading : 0;
+    f.squint = (this.shy ? .26 : .11) * k + cheek * (.057 + .13 * open) + .07 * this.responds;
+    f.smile = willing ? rise * (this.greets ? .46 : .19) + cheek * (.052 + .12 * open) + .14 * this.responds : .035 * k;
     f.press = this.shy ? .28 * k : 0;
-    f.jaw = willing ? .055 * k + .08 * this.responds : .064 * this.responds;
+    f.jaw = willing ? .044 * k + .18 * open * cheek + .08 * this.responds : .064 * this.responds;
     // Shy people catch the photographer's eye first, then look aside.
     const aside = this.posed && this.shy ? this.sideSign * smooth(.12, .59, this.age) : 0;
     this.eye.x = m[12]! + (a.pos.z - m[14]!) * .62 * aside;
