@@ -1,0 +1,50 @@
+# Nine Dragon City · The lantern wind
+
+**[Play Nine Dragon City](https://raynos.github.io/nine-dragon-clean-room/)** · [Watch a full flight](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4) · [See the changes side by side](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-dragon-gate-before-and-after.mp4)
+
+[![Ren Tao on the second ascent, above the lanterns of Dragon Gate Square](flight.jpg)](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4)
+
+## At the brass viewer
+
+The cable car can wait a minute. Starting at **Dragon Gate Square**, take a couple of steps straight ahead and stop when **Look out** appears. If you have a save elsewhere, a private browser window lets you try the opening separately.
+
+1. Press **E** or tap **Look out**. Watch the carp rise from the well.
+2. When the camera comes back, press **E** again or tap **Ride the lantern wind**. Steer with **WASD** or the stick. Let go to ride the current back to the market.
+3. For the second ascent, press **Shift** when **Dive into the well** appears. Give the umbrella about half a second to fold, then hit **Space** on **Catch the wind**. On touch, tap dodge then jump.
+4. Back on the paving, follow the cable car marker. Walk up the boarding ramp to start the inspection. You can also walk straight past the viewer at the start.
+
+## Watch the runs
+
+| Film | What to look for |
+|---|---|
+| [The lantern wind](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-the-lantern-wind.mp4) · 26 s · 75.7 MB | One take from the opening step to the landing. Watch the ribs shed rain as Ren dives at 11 seconds. The picture above comes from 16.28 seconds. |
+| [Dragon Gate, before and after](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v08-dragon-gate-before-and-after.mp4) · 24 s · 76.2 MB | Same starting point and controls. The first pair follows the boarding ramp. The second stops at the brass viewer. |
+| [Cable car roof, before and after](https://github.com/Raynos/nine-dragon-clean-room/releases/download/films/v03-night-cable-car-roof.mp4) · 32 s · 56.5 MB | Doors, boarding, the inspection and a fight on a moving roof. The two runs line up on the key actions. |
+
+The films show real gameplay. The flight uses a 1440 × 900 WebGPU canvas with stereo game audio. The paired films put the inherited game on the left and play the sound of the right side. The browser draws the controls, dialogue and prompts separately from the canvas. The stills in the reviews include these overlays. The first two films were captured before the new cloud and puddle work.
+
+## Compare the builds
+
+| Review | What changed |
+|---|---|
+| [Opening walk](first-walk.md) | Inherited game, first intervention, four matched camera pairs and both sets of independent ratings |
+| [Boarding](boarding/README.md) | The carriage threshold, voices and the inspection |
+| [The well](well/README.md) | Rain on glass, the paper carp and the view from the square |
+| [First flight](lantern-wind/README.md) | Umbrella steering, return path and the view down the gorge |
+| [Second ascent](second-ascent/README.md) | Folding under load, catching the air, the wet canopy and the second salute |
+| [The galleries](galleries/README.md) | Occupied apartments, suspended lamps, stereo field, timings and the three scorecards |
+| [Cable car roof](roof/README.md) | Live route, boarding, contact, combat and landing |
+
+Each round records the build that actually ran. Later changes can affect the pictures, motion and timing. The phone measurements here use Chrome touch emulation on a Mac.
+
+## Play a local build
+
+Use Node 24 and pnpm 10. From the repository root run the following commands, then open the address printed by the preview server.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm preview
+```
+
+The build checks types and writes the game to `dist-site/`. It downloads the current city on the first build if the local cache has no matching copy. For live editing, run `pnpm dev` and open [the game on port 47331](http://localhost:47331/one/).

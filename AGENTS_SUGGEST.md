@@ -17,7 +17,7 @@ where a company wants to drop the lower half.
 |---|---|
 | Where the work stands | [Next session](docs/NEXT.md) · [Status](project/README.md) |
 | The story and the city | [Zone](docs/ZONE-DESCRIPTION.md) · [Glossary](docs/GLOSSARY.md) |
-| The walk to the cable car | [Before and after, measurements and independent reviews](docs/night/first-walk.md) |
+| Ride the lantern wind | [How to play, three films, comparisons and independent reviews](docs/night/README.md) |
 | Everything written | [Documentation](docs/README.md) |
 | The first game, Dead Drop | [Tag dead-drop](https://github.com/Raynos/nine-dragon-clean-room/tree/dead-drop) |
 
