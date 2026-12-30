@@ -74,3 +74,33 @@ it('copies a finished thing with the same numbers as corner by corner', () => {
   }); for (let i = 0; i + 2 < 2 * n; i++) g.tri(i, i + 1, i + 2); return g; }, one = lay(false).build(), all = lay(true).build();
   for (const [name, a] of Object.entries(one.attributes)) expect(all.getAttribute(name).array, name).toEqual(a.array);
 });
+
+it('keeps exact positions across lots and promotes the index on a second build', () => {
+  const g = new Green();
+  const dot = (x: number) => g.point([x,1,0],[0,1,0],.2,.8,[.37,.65,.83],.8,.24,1.6);
+  const x = 505.2137189;
+  dot(x);
+  const n = 32757, bytes = new Uint8Array(n), triples = new Float32Array(n * 3);
+  const corners = { place: triples, normal: triples, at: new Float32Array(n * 2), own: triples,
+    mat: bytes, rough: bytes, open: bytes, edge: bytes, metal: bytes };
+  const first = g.copies(corners,.79,() => 0);
+  const last = dot(x + 1);
+  g.tri(last,0,first);
+  g.tri(first,0,last);
+  const xs: number[] = [];
+  g.each((a,b,c) => xs.push(a[0],b[0],c[0]));
+  expect(xs).toEqual([x+1,x,0,0,x,x+1]);
+  g.dyed([.72,.66,.92]);
+  const early = g.build();
+  expect(early.index!.array).toBeInstanceOf(Uint16Array);
+  expect(early.getAttribute('aTint').array[0]).toBe(Math.round(.37/2 * .72 * 255));
+  g.copies(corners,.79,() => 0);
+  for (let i = 0; i < 32; i++) dot(i);
+  const high = dot(x+2);
+  g.tri(first,last,high);
+  const late = g.build();
+  expect(late.index!.array).toBeInstanceOf(Uint32Array);
+  expect(late.index!.array.at(-1)).toBe(high);
+  expect(late.getAttribute('position').getX(high)).toBe(Math.fround(x+2));
+  expect(early.index!.count).toBe(6);
+});
