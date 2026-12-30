@@ -8,6 +8,40 @@ import { Inside } from '../../src/hero/inside';
 import { idleState } from '../../src/hero/state';
 
 for (const tier of ['heroPhone','hero'] as const) {
+  it(`keeps the ${tier} belt and chest behind the sightline when diving over the market`, () => {
+    const body = create(HIM.params,HIM.seed,tier), st = idleState(), view = new Viewpoint();
+    const near = new Inside(), ray = new Raycaster(), origin = new Vector3();
+    const gear = body.meshes.find(m=>m.name==='gear') as Mesh;
+    const arm = { eye:st.pos,look:{ yaw:0,pitch:0 },yaw:Math.PI,pitch:-1.35,near:.1,fov:76,roll:0,shakes:1,heroShown:true };
+    st.armed = true; st.grounded = false;
+    st.vel.z = 8;
+    view.toggle();
+    // Glide, release and reopen with the lens looking all the way down.
+    // The chest used to go right through the eyes as his hips tipped.
+    for (let i=0;i<77;i++) {
+      st.mode = i<32 || i>=56 ? 'glide' : 'dive';
+      st.vel.y = st.mode==='glide' ? -4 : -18;
+      st.pos.y += st.vel.y/30; st.pos.z += st.vel.z/30;
+      view.begin(st.mode,true,false);
+      const { eye } = view.lens(null,arm,st.pos,1/30,false,.46);
+      st.peering = view.eyes.bend;
+      st.facing = view.bearing(0);
+      near.restore();
+      body.update(1/30,st);
+      near.show(body,true);
+      body.group.updateMatrixWorld(true);
+      if (i<32 || i%3) continue;
+      for (const side of [-.32,0,.32]) {
+        ray.set(origin.copy(eye),new Vector3(side,-1,-.235).normalize());
+        // His wrist can cross the outer frame at arm's length.
+        ray.near = .035;
+        const d = ray.intersectObject(gear,false)[0]?.distance ?? Infinity;
+        expect(d,`gear at tick ${i}, side ${side}`).toBeGreaterThan(.26);
+      }
+    }
+    near.restore();
+  });
+
   it(`meets the front of the ${tier} coat across the lower edge of a downward view`, () => {
     const body = create(HIM.params,HIM.seed,tier), st = idleState(), view = new Viewpoint();
     const near = new Inside(), ray = new Raycaster(), origin = new Vector3();

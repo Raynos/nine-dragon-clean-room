@@ -603,7 +603,7 @@ export class Animator {
     if (this.wSit > 0.002) { this.poseSit(this.tmp, p, st, sinF, cosF, dt); p.lerp(this.tmp, ease(this.wSit)); }
     if (this.wCower > 0.002) { this.poseCower(this.tmp, p); p.lerp(this.tmp, ease(this.wCower)); }
     if (this.wGlide > 0.002) { this.poseGlide(this.tmp, vf, vs, st); p.lerp(this.tmp, this.wGlide); }
-    if (this.wDive > 0.002) { this.poseDive(this.tmp, vs); p.lerp(this.tmp, this.wDive); }
+    if (this.wDive > 0.002) { this.poseDive(this.tmp, vs, st.peering ?? 0); p.lerp(this.tmp, this.wDive); }
     if (this.divingGrip) {
       // Lift out to the right before the elbow comes down. A straight
       // wrist path takes the packet of folded silk through his brim.
@@ -2011,10 +2011,18 @@ export class Animator {
     p.footL.spread = p.footR.spread = 0;
   }
 
-  private poseDive(p: Pose, vs: number) {
+  private poseDive(p: Pose, vs: number, bow: number) {
     const S = this.S, t = this.t, roll = clamp(-vs * 0.03 - this.yawRate * 0.1, -0.5, 0.5), sh = Math.sin(t * 11) * 0.012;
     p.hips.set(0, 0.25 * this.s, 0);
     p.hipsRot.set(1.32 + sh, 0, roll); p.spine.set(-0.06, 0, 0); p.chest.set(-0.1, 0, 0); p.neck.set(-0.3, 0, 0); p.head.set(-0.42, 0, 0);
+    // When he peers straight down the eyes lead. Pitch around the
+    // shoulders, letting the hips trail instead of passing over his head.
+    if (bow > .001) {
+      p.hips.y -= .068 * bow * this.s;
+      p.hips.z -= .284 * bow * this.s;
+      p.hipsRot.x -= .461 * bow;
+      p.hipsRot.z *= 1 - .87 * bow;
+    }
     p.shrugL = p.shrugR = 0.05;
     S.trunk(p);
     S.arm(p, 'L', -0.42 + sh * 3, 0.24, 0.12, 0); S.arm(p, 'R', -0.42 - sh * 3, 0.24, 0.12, 0);
