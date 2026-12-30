@@ -33,7 +33,7 @@ export class CityMoves {
   private grade = 0;
   private readonly from = new Vector3();
   private readonly tmp = new Pose();
-  private readonly lip = { x: 0, y: 1.9, z: 0.37 };
+  private readonly lip = { x: 0, y: 1.9, z: 0.37, grade: 0 };
   private rail = 0;
   private held = 0;
   private arriving = 0;
@@ -69,6 +69,7 @@ export class CityMoves {
     if ((m === 'hang' || m === 'mantle') && st.lip) {
       const dx = st.lip.x - st.pos.x, dz = st.lip.z - st.pos.z;
       this.lip.y = st.lip.y - st.pos.y; this.lip.z = dx * sin + dz * cos;
+      this.lip.grade = st.lip.grade ?? 0;
       this.over = m === 'mantle' ? st.lip.over : 0;
       if (m === 'hang') this.hanging = this.lip.y;
       this.rail = st.lip.rail ?? 0;
@@ -222,13 +223,17 @@ export class CityMoves {
     const rise = Math.min(.59 * s, y + (.05 + .17 * (1 - over)) * s);
     const ry = this.rail ? lerp(.12 * s, y + .16 * s, ss(.3, .7, k)) : lerp(.12 * s, rise, knee);
     const rz = this.rail ? lerp(wall, z + .16 * s, ss(.5, .75, k)) : lerp(wall - .12 * knee * s, z + .16 * s, over);
-    this.sole(p, 'R', -.12 * s, ry, rz, lerp(-.1, .15, up), -.1);
+    // Set the leading foot at the height of the board under the toe,
+    // then drop the heel to the same pitch as the eave takes his weight.
+    const grade = this.lip.grade, pitch = Math.atan(grade);
+    this.sole(p, 'R', -.12 * s, ry + Math.max(0, rz - z) * grade, rz, lerp(-.1, .15, up) - pitch * over, -.1);
     // Push off with the high foot before swinging it clear. Its initial
     // purchase stays on the wall as the hips rise past it.
     const brace = (1 - this.loose.L) * (1 - ss(.12, .32, k));
     const ly = lerp(.3 * s - this.push(), Math.max(y + .06, .02), ss(.62, 1, k));
     const lz = lerp(wall + this.depth.L * brace, z + .05 * s, ss(.72, 1, k));
-    this.sole(p, 'L', .12 * s, ly, lz, lerp(-.25, .5, ss(.6, .85, k)) * (1 - ss(.9, 1, k)), .1);
+    const follow = lerp(-.25, .5, ss(.6, .85, k)) * (1 - ss(.9, 1, k));
+    this.sole(p, 'L', .12 * s, ly + Math.max(0, lz - z) * grade, lz, follow - pitch * ss(.87, 1, k), .1);
     if (this.over > 0.98) { p.footR.pos.y = Math.max(p.footR.pos.y, 0); }
     p.footR.pole.set(-0.3, 0.45, 1); p.footL.pole.set(0.4, 0.3, 1);
   }

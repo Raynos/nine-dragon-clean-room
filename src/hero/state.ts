@@ -139,6 +139,8 @@ export interface HeroState {
   /** With modes 'hang' and 'mantle': the middle of the lip in his hands, in the world, and how far over it he is, 0 to 1. */
   lip?: (Vec3Like & {
     over: number;
+    /** Rise per metre beyond the edge, for a pitched roof. */
+    grade?: number;
     /** A rail inset this far from the wall he braces against (m). */
     rail?: number;
     /** Depth of the wall behind the lip under each boot, in metres. Null where there is only air. */

@@ -29,6 +29,7 @@ export function holds(st: HeroState, h: Pick<Climber, 'vel'> & Partial<Pick<Clim
     gap: (st.pos.x - wall.x) * wall.nx + (st.pos.z - wall.z) * wall.nz,
   } : null;
   st.lip = lip ? { x: lip.x, y: lip.y, z: lip.z, over: h.over ?? 0 } : null;
+  if (lip && st.lip && lip.grade) st.lip.grade = lip.grade;
   if (lip && st.lip && h.place) st.lip.brace = { L: brace(h.place, lip, .13, .3), R: brace(h.place, lip, -.1, .12) };
   st.headroom = undefined;
   if (st.mode === 'move' && !st.grounded && h.vel.y > -5 && h.place) {

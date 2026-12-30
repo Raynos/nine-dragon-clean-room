@@ -20,6 +20,21 @@ function climb(hz = 60) {
   return { lip, hands, feet, steps, frame, hear: (what: string) => cues.filter(c => c.id === what) };
 }
 
+it('hears a boot coming down on the rising board behind a kiosk lip', () => {
+  const { lip, hands: { lead }, steps, frame } = climb(30);
+  const slope = { ...lip, grade: .35 };
+  const board = lip.y + .16 * slope.grade;
+  const place = { phys: { below: (_: number, y: number) => ({ t: y - board, floor: 'wood' as const }) } };
+  frame({ st: 'hang', lip: slope, place });
+  Object.assign(lead, { x: lip.x - .16, y: board + .155 });
+  frame({ st: 'mantle' });
+  expect(steps).toHaveLength(0);
+  lead.y = board + .052; frame(); frame();
+  expect(steps).toHaveLength(1);
+  expect(steps[0].pos.y).toBeCloseTo(board);
+  expect(steps[0].surface).toBe('wood');
+});
+
 it.each([30, 60, 120])('the lead boot takes weight on the wet roof before he stands (%i Hz)', hz => {
   const { lip, hands: { lead }, frame, hear, steps } = climb(hz);
   frame({ st: 'hang', lip });

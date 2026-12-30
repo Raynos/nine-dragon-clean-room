@@ -60,7 +60,8 @@ export class ClimbSounds {
       return 0;
     }
     const last = this.height, before = this.outside;
-    const y = this.height = toe.y - lip.y, d = this.outside = distance(lip, toe);
+    const d = this.outside = distance(lip, toe);
+    const y = this.height = toe.y - lip.y + Math.min(0, d) * (lip.grade ?? 0);
     if (last === undefined) { this.planted = h.pos.y > lip.y - .12; return 0; }
     if (this.planted || y > .086 || y < -.02 || d > -.04) return 0;
     // The swing can pass its apex between two pictures. Count crossing

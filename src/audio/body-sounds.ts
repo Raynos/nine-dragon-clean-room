@@ -15,7 +15,7 @@ export interface Moves {
   readonly heavy?: number;
   readonly zip?: { readonly a: Vec3; readonly t: number } | null;
   readonly wall?: Face | null;
-  readonly lip?: (Face & Vec3) | null;
+  readonly lip?: (Face & Vec3 & { grade?: number }) | null;
   readonly place?: { readonly phys: Under };
 }
 export interface Under {

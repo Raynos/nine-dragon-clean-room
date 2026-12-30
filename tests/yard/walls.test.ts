@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import { Fight } from '../../src/combat/fight';
+import { panelStop } from '../../src/districts/dragon-gate/eaves';
 import { GridNav } from '../../src/foes/nav';
 import { M } from '../../src/metrics';
 import { findLip } from '../../src/move/feel-walls';
@@ -8,9 +9,11 @@ import { box, floor, Hands, yard } from '../move/hands';
 
 // The main game draws the player's fighting body even outside combat.
 // Exercise that path with a real controller and his sword drawn.
-async function course(height: number, x: number, z: number, support: 'wall' | 'eave' | 'half' = 'wall') {
+async function course(height: number, x: number, z: number, support: 'wall' | 'eave' | 'half' | 'slope' = 'wall') {
   const front = [box(0, height / 2, -8, 15, height / 2, 4)];
-  if (support !== 'wall') {
+  if (support === 'slope') {
+    front[0] = panelStop({ at: [0, height + .21, -4.6], yaw: 0, wide: 3, run: 1.2, drop: .42, depth: .09, floor: 'wood' });
+  } else if (support !== 'wall') {
     front[0] = box(0, height / 2, -8.55, 15, height / 2, 4);
     front.push(box(0, height - .065, -4.32, 15, .065, .32));
     if (support === 'half') front.push(box(-.25, height / 2, -4.3, .25, height / 2, .3));
@@ -128,6 +131,27 @@ it.each([1, 2])('loads the grips and keeps purchase until a boot takes over at %
     expect(brace, detail).toBeGreaterThanOrEqual(4);
     expect(support, detail).toBeGreaterThanOrEqual(9);
     expect(topDepth, detail).toBeGreaterThan(.035);
+  } finally { h.place.phys.world.free(); }
+});
+
+it.each([1, 2])('plants on the actual inclined surface beyond the grip at %i ticks per frame', async ticks => {
+  const { h, hero, drawn, tick } = await course(3, 0, -3.6, 'slope');
+  try {
+    const lip = findLip(h.place.phys, { x: 0, y: 1, z: -3.6 }, 0, -1, 1, 2.2, .55)!;
+    hero.reviveOn(lip, 100);
+    for (let j = 0; j < 46; j += ticks) tick(ticks);
+    const b = drawn.body, toe = b.bones[b.rig.id.toeR], gaps = [];
+    h.stick(0, -1);
+    for (let j = 0; j < 52; j += ticks) {
+      tick(ticks);
+      const [, y, z] = toe.matrixWorld.elements.slice(12);
+      if (hero.st !== 'mantle' || z > -4.09) continue;
+      // The panel rises by .42 in 1.2 m. Measure after solving the bones.
+      gaps.push(y - (3 + (-4 - z) * .35));
+    }
+    const info = JSON.stringify(gaps.map(g => Math.round(1000 * g)));
+    expect(Math.min(...gaps), info).toBeGreaterThan(.03);
+    expect(gaps.filter(g => g < .084).length * ticks, info).toBeGreaterThanOrEqual(8);
   } finally { h.place.phys.world.free(); }
 });
 

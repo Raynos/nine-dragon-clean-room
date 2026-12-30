@@ -33,6 +33,8 @@ export interface Lip {
   nx: number; nz: number;
   /** where he stands when he is over it; null: there is only room for hands */
   stand: Vec | null;
+  /** Rise per metre inwards on a continuous uphill surface. */
+  grade?: number;
   collider: RAPIER.Collider;
 }
 
@@ -71,7 +73,9 @@ export function findLip(phys: Physics, feet: Vec, dx: number, dz: number, lo: nu
     const lip: Lip = { x, y: lipY, z, nx, nz, stand: null, collider: hit.collider };
     // in the open in front of it?
     if (!fits(phys, x + nx * OFF_WALL, Math.min(feet.y, lipY - 0.3), z + nz * OFF_WALL)) continue;
-    lip.stand = standBehind(phys, lip, (top.nx * nx + top.nz * nz) / top.ny);
+    const grade = (top.nx * nx + top.nz * nz) / top.ny;
+    lip.stand = standBehind(phys, lip, grade);
+    if (lip.stand && grade > .06 && lip.stand.y > lip.y && top.collider.handle === lip.collider.handle) lip.grade = grade;
     return lip;
   }
   return null;
