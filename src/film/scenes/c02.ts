@@ -13,7 +13,7 @@ const Z = 2.5, HATCH = -4.6;
 const HIGH = 5.2, FALLS = Math.sqrt((2 * HIGH) / 9.8), JUMPS = 0.62, LANDS = JUMPS + FALLS;
 /** the cuts */
 const LANDING = 1.12, FIST = LANDS + 0.05, GRAB = LANDS + 0.24, WEIGHT = LANDS + 0.66, HELMET = 4.65, TURN = 7.2;
-export const STRAIGHT = HELMET + 1.55;
+export const STRAIGHT = HELMET + 1.55, TAKES = GRAB, AT_HATCH = HELMET;
 
 /** where the pylon stands over the roof at the scene's start, for whoever builds it: she steps off it at JUMPS */
 export const PYLON = { z: Z - 0.3 + ROOF.speed * (FALLS + JUMPS), up: HIGH } as const;
@@ -39,7 +39,7 @@ export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
   moves: {
     hero: [{ t: 0, to: [1.62, 0, Z + 0.42], speed: 3 }],
     // it lies where he dropped it, until the roof tips
-    bucket: [{ t: WEIGHT - 0.36, to: [LIP - .354, 0, Z - .85], speed: 1.5 }],
+    bucket: [{ t: WEIGHT - 0.36, to: [LIP - .353, 0, Z - .85], speed: 1.5 }],
   },
   flights: {
     hero: [{ t: LANDING, how: 'cut', to: 'stood' }],
@@ -94,7 +94,7 @@ export const c02 = (edge: number = ROOF.hx, up = 0): SceneData => { const LIP = 
       // one hand is tied behind her, from first to last
       { t: 0, left: 'zhen:back', fistL: 1, right: { by: [-0.55, 1.5, 0.1] }, over: 0 },
       { t: LANDS - 0.32, right: { by: [-0.12, 1.25, 0.66] }, over: 0.3 },
-      { t: LANDS, crouch: 0.42, bend: 38, twist: 24, lean: [11, 90], over: 0.1, how: 'snap' },
+      { t: LANDS, crouch: .29, bend: 38, twist: 24, lean: [15, 90], over: 0.1, how: 'snap' },
       { t: LANDS + 0.02, right: { by: [-0.1, 1.32, 0.5] }, over: 0.1 },
       { t: GRAB - 0.08, right: 'ho:collar', over: 0.08, how: 'fall' }, { t: GRAB, fistR: 1, over: 0.06, how: 'snap' },
       // she takes his weight: up, and back from the edge, on one straight arm

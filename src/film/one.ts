@@ -10,6 +10,7 @@ import { ScenePlayer } from '../scene/player';
 import { CABLE_CAR } from '../move/cars';
 import { people, readies } from './ready';
 import { straighten } from './straighten';
+import { takeWeight } from './take-weight';
 import { Defeat } from './props';
 import { c02 } from './scenes/c02';
 import { c03, T3 } from './scenes/c03';
@@ -40,6 +41,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
   let refused: string | null = 'not now', due = 0, waits = 0, lately = -1, where = -1;
   const here = Object.keys(scene.cast).flatMap((who) => { const p = cast.get(who); return p ? [[who, p] as const] : []; });
   const setHat = third ? null : straighten(cast.get('ho')!.body, cast.get('zhen')!.body);
+  const pull = third ? null : takeWeight(cast.get('ho')!.body, cast.get('zhen')!.body);
   if (setHat) here.sort(([a], [b]) => Number(a === 'zhen') - Number(b === 'zhen'));
   for (const [, p] of here) { p.mesh.visible = false; g.scene.add(p.mesh); }
   if (can) { can.mesh.visible = false; g.scene.add(can.mesh); }
@@ -63,8 +65,8 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
     draw(dt, between) {
       if (!scenes.main) return;
       const k = at(between), acting: Map<string, ActorPose> = scenes.actors(k), shot = scenes.staged(k)?.i ?? -1, fresh = shot !== lately; lately = shot;
-      const air = { x: 0.8, y: 0, z: -g.drift.speed * 1.2 };
-      for (const [who, p] of here) { const a = acting.get(who); p.mesh.visible = !!a; if (!a) continue; if (who === 'ho') p.askew = nums.helmet; p.drawn = third; p.show(a, dt * scenes.pace, air, fresh, who === 'zhen' ? setHat?.(scenes.main.t + k * M.tick) : undefined); }
+      const air = { x: 0.8, y: 0, z: -g.drift.speed * 1.2 }, t = scenes.main.t + k * M.tick;
+      for (const [who, p] of here) { const a = acting.get(who); p.mesh.visible = !!a; if (!a) continue; if (who === 'ho') p.askew = nums.helmet; p.drawn = third; p.show(a, dt * scenes.pace, air, fresh, who === 'zhen' ? pull?.(t) ?? setHat?.(t) : undefined); }
       if (props) { if (acting.get('hero')?.strike?.clip === 'c3 push' && acting.get('zhen')?.strike?.clip === 'c3 holds') meet(cast.get('hero')!.body, cast.get('zhen')!.body); props.draw(scenes.main.t, g.deck!.point(0, 0), [nums.sign1, nums.sign2, nums.sign3]); }
       if (can) { const b = acting.get('bucket'); can.mesh.visible = !!b; if (b) can.roll(g.deck!.pose, b.pos); }
     },
@@ -74,7 +76,7 @@ const film = (data: (g: Game) => SceneData): Beat => async (c: Cue) => {
       const l = scenes.lens(dt * scenes.pace, g.camera.aspect, at(0)); return { eye: l.eye, look: l.look, roll: l.roll, fov: l.fov, near: l.near, hero: false };
     },
     skip() { if (scenes.main) scenes.stop('skip'); refused = null; },
-    stop() { for (const [, p] of here) { p.let(); g.scene.remove(p.mesh); } if (can) g.scene.remove(can.mesh); props?.close(); },
+    stop() { pull?.(0); for (const [, p] of here) { p.let(); g.scene.remove(p.mesh); } if (can) g.scene.remove(can.mesh); props?.close(); },
   };
 };
 

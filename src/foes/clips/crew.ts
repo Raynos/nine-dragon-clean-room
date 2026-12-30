@@ -9,6 +9,7 @@ import type { Guard } from '../../hero/guard';
 import type { Hero } from '../../hero/hero';
 import { suspension } from './suspension';
 import { hardHat, pail } from './inspection';
+import { collar } from './collar';
 
 const hex = (h: number): RGB => [h >> 16, (h >> 8) & 255, h & 255].map((v) => (v / 255) ** 2.2) as RGB;
 // (the company is slate blue with pale bands on chest, back and sleeves: they fight at dusk on a dark roof, and have to be seen at 20 m)
@@ -79,6 +80,7 @@ export function cutOn(body: Hero): THREE.Object3D {
 /** Ho's helmet, a size too big, a little over one ear. `lid.rotation` is his to push straight */
 export function lidOn(body: Hero): THREE.Object3D {
   const { id, m, restPos, restQ } = body.rig, k = m.hk, lid = new THREE.Group(), back = restQ[id.head].clone().invert(); lid.name = 'lid';
+  collar(body);
   lid.add(hardHat(k), suspension(k));
   const turn = new THREE.Group(); turn.add(lid); lid.rotation.set(.079, 0, .13);
   turn.position.set(0, m.headY + .108 * k, -.008 * k).sub(restPos[id.head]).applyQuaternion(back); turn.quaternion.copy(back); body.bones[id.head].add(turn);

@@ -6,7 +6,7 @@ import { basis } from '../../hero/skeleton';
 // The little finger is shorter, the index takes the pressure nearer
 // the end of the grip. Curl each around the 16 mm shaft. The thumb
 // folds across the first two fingers.
-const BEND = [
+export const WRAP_GRIP = [
   [.33, .79, 1.09, .09, .31],
   [1.7, 1.22, .98, .01, -.008],
   [1.74, 1.24, .91, .01, -.007],
@@ -46,7 +46,7 @@ export function carryPail(body: Hero, bucket: Object3D): (dt: number) => void {
   else grip.position.set(.0068, .0711, -.0204);
   grip.position.multiplyScalar(rig.m.hand / .189);
   grip.quaternion.copy(socket);
-  const palm = socket.invert(), held = (full ? BEND : MITT).flatMap(([base, middle, tip, across, roll], i) =>
+  const palm = socket.invert(), held = (full ? WRAP_GRIP : MITT).flatMap(([base, middle, tip, across, roll], i) =>
     (full ? [base, middle, tip] : [base, middle]).map((a, k) => {
       const joint = rig.finger('L', full ? i : i * 2, k);
       const bend = new Quaternion().setFromEuler(new Euler(-a, k ? 0 : roll, k ? 0 : across, 'ZYX'));
