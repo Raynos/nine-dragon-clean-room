@@ -2,6 +2,7 @@
 // and the low city are now in metres, in the same place from every terrace.
 // The ground is part of the sky. The houses are one batch of solid shapes.
 import * as THREE from 'three/webgpu';
+import { ferryColour, fleet, sailing, wake, type Offshore } from './ferry';
 import { cameraProjectionMatrix, mx_noise_float } from 'three/tsl';
 import { abs, atan, attribute, cameraPosition, cameraViewMatrix, clamp, dot, exp, float, floor, fract, fwidth, hash, length, max, min, mix, normalGeometry, positionGeometry, pow, sin, smoothstep, sqrt, step, vec2, vec3, vec4 } from '../tsl';
 
@@ -61,7 +62,7 @@ function water(v: View, p: N, px: N): N {
   const narrow = smoothstep(.42, .02, abs(fract(projected).sub(.5)));
   const source = signal(floor(projected).mod(PIERS));
   const light = source.mul(smoothstep(190, 6, h)).mul(narrow).mul(rough.mul(1.42).add(.22).max(0)).mul(v.lamps);
-  return sky.add(vec3(1, .53, .25).mul(glow).mul(.72)).add(light);
+  return wake(sky.add(vec3(1, .53, .25).mul(glow).mul(.72)).add(light), p, rough, v.time, v.sky);
 }
 
 /** The gorge has a river of its own which runs past the carriage even
@@ -77,13 +78,11 @@ export function harbour(air: N, eye: N, d: N, sun: N, under: N, sky: N, lamps: N
   return mix(air, below, exp(t.div(-3200)).mul(smoothstep(.003, .035, down)));
 }
 
-interface House { x: number; z: number; base: number; high: number; wide: number; deep: number; turn: number; seed: number; pier: number }
-
 /** Factories and warehouses on the shore, then clusters of housing on
  * longer streets up the hillside. Owners of neighbouring lots build to
  * the same line. The nearer rows are the same on a phone. */
-function blocks(phone: boolean): House[] {
-  const all: House[] = [];
+function blocks(phone: boolean): Offshore[] {
+  const all: Offshore[] = [];
   let seed = 2142;
   const next = (): number => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
   for (let row = 0; row < (phone ? 9 : 15); row++) {
@@ -116,28 +115,28 @@ function blocks(phone: boolean): House[] {
  * projection. The 900 m camera still sees the far bank with true parallax.
  * Draw it last so a street or a ceiling rejects the hidden pixels before
  * lighting a single window. The depth buffer stays the playable city's. */
-export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
-  const list = blocks(phone), n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
+export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reversed = false, tide: N = float(0)): THREE.Mesh<THREE.InstancedBufferGeometry, THREE.MeshBasicNodeMaterial> {
+  const list = blocks(phone).concat(fleet()), n = list.length, box = new THREE.BoxGeometry(1, 1, 1), g = new THREE.InstancedBufferGeometry();
   g.setIndex(Array.from(box.index!.array).filter((i) => box.attributes.normal.getY(i) > -.5));
   for (const k of ['position', 'normal']) g.setAttribute(k, box.attributes[k]);
   const centre = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
   const size = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
-  const style = new THREE.InstancedBufferAttribute(new Float32Array(n * 2), 2);
+  const style = new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4);
   list.forEach((b, i) => {
     centre.setXYZW(i, b.x, b.base + b.high / 2, b.z, b.seed);
     size.setXYZW(i, b.deep, b.high, b.wide, b.pier);
-    style.setXY(i, Math.cos(b.turn), Math.sin(b.turn));
+    style.setXYZW(i, Math.cos(b.turn), Math.sin(b.turn), b.velocity ?? 0, b.part ?? 0);
   });
   g.setAttribute('iHarbour', centre); g.setAttribute('iPlot', size); g.setAttribute('iTurn', style); g.instanceCount = n;
   const m = new THREE.MeshBasicNodeMaterial({ fog: false, depthWrite: false });
   m.name = 'harbour, opposite bank';
-  const at = attribute('iHarbour', 'vec4'), plot = attribute('iPlot', 'vec4'), turn = attribute('iTurn', 'vec2');
+  const at = attribute('iHarbour', 'vec4'), plot = attribute('iPlot', 'vec4'), turn = attribute('iTurn', 'vec4');
   const rotate = (v: N): N => vec3(v.x.mul(turn.x).sub(v.z.mul(turn.y)), v.y, v.z.mul(turn.x).add(v.x.mul(turn.y)));
-  const p = positionGeometry.mul(plot.xyz), place = rotate(p).add(at.xyz);
+  const p = positionGeometry.mul(plot.xyz), place = sailing(at, p, turn, tide);
   const clip = (cameraProjectionMatrix as N).mul(cameraViewMatrix.mul(vec4(place, 1)));
   m.vertexNode = vec4(clip.xy, reversed ? 0 : clip.w, clip.w);
   const normal = rotate(normalGeometry), roof = step(.5, normalGeometry.y), tank = step(.5, at.y.sub(plot.y.mul(.5))).toVar('plantRoom');
-  const to = place.sub(cameraPosition), dist = length(to), east = dot(normal, sun);
+  const to = place.toVarying().sub(cameraPosition), dist = length(to), east = dot(normal, sun);
   const lit = max(0, east), side = abs(normalGeometry.z), kind = fract(at.w.mul(57.77));
   const x = p.x.mul(normalGeometry.z).sub(p.z.mul(normalGeometry.x)), y = p.y.add(plot.y.mul(.5));
   const wide = mix(plot.z, plot.x, side), margin = wide.mul(.5).sub(abs(x));
@@ -184,7 +183,7 @@ export function oppositeBank(sun: N, under: N, lamps: N, phone: boolean, reverse
   const sunset = pow(max(0, dot(to.div(max(1, dist)), sun)), 8);
   const through = exp(dist.div(-2630));
   const air = under.mul(.64).add(amber().mul(sunset).mul(lamps).mul(.87));
-  m.colorNode = mix(air, surface, through);
+  m.colorNode = mix(air, ferryColour(surface, turn.w, at.w, p, under, lamps), through);
   const mesh = new THREE.Mesh(g, m);
   mesh.name = m.name; mesh.frustumCulled = false; mesh.renderOrder = 1000;
   return mesh;

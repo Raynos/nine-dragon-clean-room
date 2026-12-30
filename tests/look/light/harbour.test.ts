@@ -51,7 +51,7 @@ it('admits the whole bank behind the opening in one batch and leaves depth to th
     expect(bank.renderOrder).toBeGreaterThan(0);
     // The base has no underside above the ground.
     expect(bank.geometry.getIndex()!.count).toBe(30);
-    const g = bank.geometry, at = g.getAttribute('iHarbour'), plot = g.getAttribute('iPlot');
+    const g = bank.geometry, at = g.getAttribute('iHarbour'), plot = g.getAttribute('iPlot'), turn = g.getAttribute('iTurn');
     expect(g.instanceCount).toBe(at.count);
     expect(g.instanceCount).toBeGreaterThan(1000);
     const triangles = g.instanceCount * g.getIndex()!.count / 3;
@@ -59,6 +59,7 @@ it('admits the whole bank behind the opening in one batch and leaves depth to th
     let near = Infinity, far = 0, last = Infinity;
     for (let i = 0; i < g.instanceCount; i++) {
       const r = Math.hypot(at.getX(i), at.getZ(i));
+      if (turn.itemSize > 2 && turn.getZ(i) !== 0) continue;
       if (r > last + .01) throw new Error('A back row would cover the roof in front of it');
       last = r;
       const half = Math.hypot(plot.getX(i), plot.getZ(i)) / 2;
@@ -70,4 +71,24 @@ it('admits the whole bank behind the opening in one batch and leaves depth to th
     g.dispose(); bank.material.dispose();
   }
   day.dispose();
+});
+
+it('keeps the ferries in clear water on both banks of the channel and sends them opposite ways', () => {
+  const day = new Day(), bank = oppositeBank(day['way'], day['under'], day['far'], true);
+  const g = bank.geometry, at = g.getAttribute('iHarbour'), plot = g.getAttribute('iPlot'), turn = g.getAttribute('iTurn');
+  expect(turn.itemSize).toBe(4);
+  const lanes = new Set<number>();
+  let ferries = 0;
+  for (let i = 0; i < turn.count; i++) {
+    const velocity = turn.getZ(i);
+    if (velocity === 0) continue;
+    lanes.add(Math.sign(velocity));
+    const r = Math.hypot(at.getX(i), at.getZ(i)), reach = Math.hypot(plot.getX(i), plot.getZ(i)) / 2;
+    expect(r - reach).toBeGreaterThan(Math.hypot(256, 256));
+    expect(r + reach).toBeLessThan(660 - 90 - 58 - 24);
+    if (turn.getW(i) === 1) ferries++;
+  }
+  expect([...lanes].sort()).toEqual([-1, 1]);
+  expect(ferries).toBeGreaterThan(4);
+  g.dispose(); bank.material.dispose(); day.dispose();
 });
