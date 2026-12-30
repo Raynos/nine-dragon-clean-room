@@ -3,6 +3,7 @@
 // metal, skin, eye, hair, sole, glow, face); detail comes from the array
 // texture made in textures.ts; rain wets what faces the sky.
 import { common, commonList } from '../look/common';
+import { wornIn } from '../look/light/wet-clothes';
 import * as THREE from 'three/webgpu';
 import {
   atan, attribute, cameraViewMatrix, cross, dFdx, dFdy, dot, float, frontFacing, fwidth, int, inverseSqrt, max, mix, mx_noise_float, normalize, normalView, normalWorld,
@@ -34,18 +35,22 @@ const T = {
   fold:    [1,    0.55, 0.2,  0,    0,    0,    0,    0,    0,    0,    0, 0, 0, 0.8],
 };
 
-export interface HeroUniforms { /** the page's one wetness (setWet): the same for everybody */ wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };
+export interface HeroUniforms { /** the page's wetness (setWet) outside the city */ wet: { value: number }; glow: { value: number }; glowColor: { value: THREE.Color };
   /** 0 young skin .. 1 old: rougher, more mottled. */ age: { value: number };
   /** How much rain reaches skin drawn with this material: 1 bare-headed, near 0 under a hat or hood. */ skinWet: { value: number };
   /** Unused now: each card carries its own fullness. */ hairBody: { value: number };
   /** the painted face, where the head shares its material (`MaterialOpts.shares`) */ face?: THREE.Texture }
 
 /**
- * How wet everybody is, 0 dry .. 1 soaked: one number for the whole page, since it rains on all or on none. The city is
- * sunny, so people are dry until somebody says it rains.
+ * Default for pages without the city's weather. Zero dry, one soaked.
  */
 const WET = common(0);
 export const setWet = (v: number): void => { WET.value = Math.min(1, Math.max(0, v)); };
+const page = new THREE.Vector4(0, 0, 0, 0);
+const COAT = uniform(new THREE.Vector4()).onObjectUpdate(({ scene, object }) => {
+  const rain = wornIn(scene);
+  return rain ? object?.name === 'umbrella' ? rain.canopy : rain.coat : page.set(WET.value, WET.value, 0, 0);
+});
 const DARK = new THREE.Color(0, 0, 0);
 /**
  * A light of somebody's own, added to all of them: a hit's white flash, the glow of a blow that is coming. Asked for anew for
@@ -119,7 +124,7 @@ export function heroMaterial(o: MaterialOpts = {}): { material: THREE.MeshPhysic
 const EMBER = new THREE.Color(1, 0.35, 0.12);
 function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uniforms: HeroUniforms } {
   const m = o.shares ? new FaceMaterial() : new THREE.MeshPhysicalNodeMaterial(); m.name = 'head';
-  const alone = !!o.face && !o.shares, wet = WET, glow: any = alone ? uniform(0) : GLOW, glowColor = uniform(EMBER), age: any = alone ? uniform(0) : AGE, skinWet: any = o.shares ? SKIN_WET : uniform(1), hairBody = uniform(1);
+  const alone = !!o.face && !o.shares, glow: any = alone ? uniform(0) : GLOW, glowColor = uniform(EMBER), age: any = alone ? uniform(0) : AGE, skinWet: any = o.shares ? SKIN_WET : uniform(1), hairBody = uniform(1);
   const id = int(attribute('mat', 'float').add(0.5));
   // the table rides in three vec4 arrays: one uniform buffer each (a stage may hold only 12)
   const keys = Object.keys(T) as (keyof typeof T)[];
@@ -133,6 +138,7 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
   const matF = attribute('mat', 'float');
   /** skin of the body and of the face */
   const isSkin: any = smoothstep(4.5, 4.9, matF).mul(smoothstep(5.5, 5.1, matF)).add(isFace).min(1);
+  const wet: any = o.courier || o.brim !== undefined ? mix(COAT.x, COAT.y, isSkin) : WET;
 
   let N: any = normalView, Nw: any = normalWorld; // the world normal says what the rain reaches
   if (o.cloth) {
@@ -437,7 +443,7 @@ function build(o: MaterialOpts): { material: THREE.MeshPhysicalNodeMaterial; uni
       .mul(eye).add(tissue).mul(here));
   }
   void vec2; void vec3;
-  return { material: m, uniforms: { wet, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };
+  return { material: m, uniforms: { wet: WET, glow, glowColor, age, skinWet, hairBody } as unknown as HeroUniforms };
 }
 
 /** The lids' shade on the eyes (head.ts): black, see-through by the vertex colour's alpha. */

@@ -28,6 +28,7 @@ import { lightAt, stairLamps } from './stair-lamps';
 import { StairBodies } from './stair-bodies';
 import { Pools } from './pools';
 import { Shower } from './shower';
+import { WetClothes } from '../../look/light/wet-clothes';
 import { StreetHour } from './street-hour';
 import { Dress, districtShade } from './dress';
 import { Soles } from '../../look/light/soles';
@@ -98,6 +99,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
   const onRoofs = new RoofNear(dress['skin'], roofs, { phone: host.told.phone }); scene.add(onRoofs.group);
   const bodies = new StairBodies(scene, dress['skin'], climbs, host.told.phone); dress.beside = hung.map((l) => ({ ...l, circuit: 0 }));
   const shower = new Shower(scene, dress.air, day.dark, host.told.phone); void coversOf(now.city).then((b) => { if (b) dress.air.light.covers(b); });
+  const clothes = new WetClothes(scene, shower);
   // A ride would leave a wet footprint suspended in mid air after it left.
   const trail = new StepSpray((x, y, z) => {
     const hit = ground.phys.cast(x, y + .12, z, 0, -1, 0, .2, G_WORLD);
@@ -121,6 +123,7 @@ export async function openCity(host: Host, at = 'start'): Promise<OneGame> {
       day.tide.value += dt;
       trail.draw(camera.position, dt, day.dark?.ripples);
       if (game) shower.rim.follow(game.him, game.hero.vel);
+      clothes.draw(dt, game?.hero.pos, dress.air.storm.now, shower.rim.radius > 0);
       dress.film = !!light.film; dress.draw(camera.position, dt); onRoofs.draw(camera.position, dt); ground.painted?.draw(camera.position, dt); bodies.draw(camera.position); soles.frame(scene, camera.position); shower.draw(camera.position, dt); ground.far.look(camera.position); const feet = game?.feet ?? from; moving?.draw(camera, feet, dt, { wind: dress.air.storm.now.wind, blows: blowing(dress.air.storm.now), station: [away(camera.position, STATION.box), there(STATION.id), there('kitchen-line')], power: dress.air.power.here(camera.position) }); day.dressed = districtShade(feet, dress.all.values(), game); ground.drawing.light(feet); ground.drawing.draw(); behind.looks(); drawn++; screen.pictures++; },
     stop() { stopped = true; releaseAir?.(); if (game) game.sounds.onStep = undefined; trail.dispose(); moving?.dispose(); looksThrough(null); behind.dispose(); forgetsScene(renderer, scene); shower.dispose(); onRoofs.end(); bodies.end(); scene.remove(soles.mesh); soles.dispose(); dress.dispose(); /* (what is being made just now is made for its picture) */ ahead.shop.shuts(() => { day.dispose(); }); scene.traverse((o) => { ((o as THREE.Mesh).geometry as THREE.BufferGeometry | undefined)?.dispose(); }); scene.clear(); ground.end(); cityIs(null); delete (window as { __city?: unknown }).__city; },
   };

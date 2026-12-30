@@ -1,0 +1,52 @@
+import { type Scene, Vector4 } from 'three/webgpu';
+import type { Vec } from '../../core/hook';
+import { movingShelter } from './moving-shelter';
+import { leanOf, type Weather } from './storm';
+
+type Shower = { readonly now: number; dry(feet: Vec): boolean };
+const scenes = new WeakMap<object, WetClothes>();
+export const wornIn = (scene: object | null): WetClothes | undefined => scene ? scenes.get(scene) : undefined;
+
+// The skin takes a film very quickly. The coat holds much more water,
+// especially after stepping under a roof. A lacquered umbrella sheds it.
+function soak(p: Vector4, rain: number, dt: number, time: number, lacquer = false): void {
+  if (dt <= 0 || !(rain || p.x || p.y)) return;
+  const to = Math.min(1, rain);
+  p.x += (to - p.x) * -Math.expm1(-dt / (to > p.x ? lacquer ? .68 : 6.4 : lacquer ? 11 : 52));
+  p.y += (to - p.y) * -Math.expm1(-dt / (to > p.y ? .94 : 4.8));
+  if (!to && p.x < .001) p.x = 0;
+  if (!to && p.y < .001) p.y = 0;
+  p.z = rain;
+  p.w = time;
+}
+
+export class WetClothes {
+  /** Garment saturation, skin film, falling rain and seconds in this scene. */
+  readonly coat = new Vector4(0, 0, 0, 0);
+  readonly canopy = new Vector4(0, 0, 0, 0);
+  private readonly sky;
+  private readonly head = { x: 0, y: 0, z: 0 };
+  private time = 0;
+  private windX = 0;
+  private windZ = 0;
+  constructor(scene: Scene, private readonly shower: Shower) {
+    this.sky = movingShelter(scene);
+    scenes.set(scene, this);
+  }
+
+  // The roof map takes a person's feet and already allows for their
+  // height. The moving canopy takes the point the drop would have hit.
+  private covered(at: Vec, height: number): boolean {
+    const p = this.head;
+    p.x = at.x; p.y = at.y + height; p.z = at.z;
+    return this.sky.covers(p, this.windX, this.windZ);
+  }
+
+  draw(dt: number, at: Vec | undefined, air: Weather, open = false): void {
+    this.time += dt;
+    if (this.shower.now) [this.windX, this.windZ] = leanOf(air);
+    const falling = at && this.shower.now && !this.shower.dry(at) ? this.shower.now : 0;
+    soak(this.coat, falling && at && !this.covered(at, 1.59) ? falling : 0, dt, this.time);
+    soak(this.canopy, open ? falling : 0, dt, this.time, true);
+  }
+}
