@@ -20,6 +20,18 @@ export class Workwear {
     for (const u of body.uniforms) u.wet = this.coat;
   }
 
+  /** Back on the roof, water beads on the lacquer before the canvas
+   * darkens. Water runs off his brow first when the rain stops. */
+  outside(dt: number, scene: Object3D): void {
+    const rain = wornIn(scene)?.falling;
+    if (!dt || rain === undefined) return;
+    const seek = (at: number, to: number, wet: number, dry: number) =>
+      at + (to - at) * -Math.expm1(-dt / (to > at ? wet : dry));
+    this.shell = seek(this.shell, Math.min(1, rain * 1.44), .38, 24);
+    this.brow = seek(this.brow, Math.min(.39, rain * .44), 1.2, 15);
+    this.coat.value = seek(this.coat.value, Math.min(.94, rain * .96), 3.2, 78);
+  }
+
   draw(dt: number, frame: Object3D): void {
     if (dt <= 0) return;
     if (!this.inside) {
